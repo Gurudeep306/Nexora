@@ -711,6 +711,12 @@
       "kind": "services",
       "ats": [
         {
+          "kind": "workday",
+          "host": "accenture.wd103.myworkdayjobs.com",
+          "tenant": "accenture",
+          "site": "AccentureCareers"
+        },
+        {
           "kind": "pages",
           "urls": [
             "https://www.accenture.com/in-en/careers/jobdetails?id=R00357314_en&title=Associate+Engineer+-+Manual+Testing",
@@ -737,6 +743,12 @@
       "kind": "enterprise",
       "ats": [
         {
+          "kind": "workday",
+          "host": "vanguard.wd5.myworkdayjobs.com",
+          "tenant": "vanguard",
+          "site": "vanguard_external"
+        },
+        {
           "kind": "pages",
           "urls": [
             "https://www.vanguardjobs.com/job/24102457/ai-investigations-enforcement-analyst-hyderabad-in/",
@@ -747,6 +759,3134 @@
         }
       ],
       "why": "Checked 2026-12-21 from the owner's list of open India CS roles: vanguardjobs.com posting pages with JobPosting data, read again every run"
+    },
+    {
+      "name": "Visa",
+      "domain": "visa.com",
+      "kind": "fintech",
+      "ats": [
+        {
+          "kind": "workday",
+          "host": "visa.wd5.myworkdayjobs.com",
+          "tenant": "visa",
+          "site": "Visa"
+        }
+      ],
+      "verify": true,
+      "why": "2026-12-22: India postings on its own Workday careers site found by web search; live after the first read"
+    },
+    {
+      "name": "Dell Technologies",
+      "domain": "dell.com",
+      "kind": "big-tech",
+      "ats": [
+        {
+          "kind": "workday",
+          "host": "dell.wd1.myworkdayjobs.com",
+          "tenant": "dell",
+          "site": "External"
+        }
+      ],
+      "verify": true,
+      "why": "2026-12-22: India postings on its own Workday careers site found by web search; live after the first read"
+    },
+    {
+      "name": "Hewlett Packard Enterprise",
+      "domain": "hpe.com",
+      "kind": "big-tech",
+      "ats": [
+        {
+          "kind": "workday",
+          "host": "hpe.wd5.myworkdayjobs.com",
+          "tenant": "hpe",
+          "site": "Jobsathpe"
+        }
+      ],
+      "verify": true,
+      "why": "2026-12-22: India postings on its own Workday careers site found by web search; live after the first read"
+    },
+    {
+      "name": "Qualcomm",
+      "domain": "qualcomm.com",
+      "kind": "big-tech",
+      "ats": [
+        {
+          "kind": "workday",
+          "host": "qualcomm.wd12.myworkdayjobs.com",
+          "tenant": "qualcomm",
+          "site": "External"
+        }
+      ],
+      "verify": true,
+      "why": "2026-12-22: India postings on its own Workday careers site found by web search; live after the first read"
+    },
+    {
+      "name": "Broadcom",
+      "domain": "broadcom.com",
+      "kind": "big-tech",
+      "ats": [
+        {
+          "kind": "workday",
+          "host": "broadcom.wd1.myworkdayjobs.com",
+          "tenant": "broadcom",
+          "site": "External_Career"
+        }
+      ],
+      "verify": true,
+      "why": "2026-12-22: India postings on its own Workday careers site found by web search; live after the first read"
+    },
+    {
+      "name": "Samsung",
+      "domain": "samsung.com",
+      "kind": "big-tech",
+      "ats": [
+        {
+          "kind": "workday",
+          "host": "sec.wd3.myworkdayjobs.com",
+          "tenant": "sec",
+          "site": "Samsung_Careers"
+        }
+      ],
+      "verify": true,
+      "why": "2026-12-22: India postings on its own Workday careers site found by web search; live after the first read"
+    },
+    {
+      "name": "Workday",
+      "domain": "workday.com",
+      "kind": "big-tech",
+      "ats": [
+        {
+          "kind": "workday",
+          "host": "workday.wd5.myworkdayjobs.com",
+          "tenant": "workday",
+          "site": "Workday"
+        }
+      ],
+      "verify": true,
+      "why": "2026-12-22: India postings on its own Workday careers site found by web search; live after the first read"
+    },
+    {
+      "name": "Expedia Group",
+      "domain": "expediagroup.com",
+      "kind": "big-tech",
+      "ats": [
+        {
+          "kind": "workday",
+          "host": "expedia.wd108.myworkdayjobs.com",
+          "tenant": "expedia",
+          "site": "search"
+        }
+      ],
+      "verify": true,
+      "why": "2026-12-22: India postings on its own Workday careers site found by web search; live after the first read"
+    },
+    {
+      "name": "Autodesk",
+      "domain": "autodesk.com",
+      "kind": "big-tech",
+      "ats": [
+        {
+          "kind": "workday",
+          "host": "autodesk.wd1.myworkdayjobs.com",
+          "tenant": "autodesk",
+          "site": "Ext"
+        }
+      ],
+      "verify": true,
+      "why": "2026-12-22: India postings on its own Workday careers site found by web search; live after the first read"
+    },
+    {
+      "name": "Target",
+      "domain": "target.com",
+      "kind": "enterprise",
+      "ats": [
+        {
+          "kind": "workday",
+          "host": "target.wd5.myworkdayjobs.com",
+          "tenant": "target",
+          "site": "targetcareers"
+        }
+      ],
+      "verify": true,
+      "why": "2026-12-22: India postings on its own Workday careers site found by web search; live after the first read"
+    },
+    {
+      "name": "Genpact",
+      "domain": "genpact.com",
+      "kind": "services",
+      "ats": [
+        {
+          "kind": "workday",
+          "host": "genpact.wd108.myworkdayjobs.com",
+          "tenant": "genpact",
+          "site": "External_Careers"
+        }
+      ],
+      "verify": true,
+      "why": "2026-12-22: India postings on its own Workday careers site found by web search; live after the first read"
+    },
+    {
+      "name": "DXC Technology",
+      "domain": "dxc.com",
+      "kind": "services",
+      "ats": [
+        {
+          "kind": "workday",
+          "host": "dxctechnology.wd1.myworkdayjobs.com",
+          "tenant": "dxctechnology",
+          "site": "DXCJobs"
+        }
+      ],
+      "verify": true,
+      "why": "2026-12-22: India postings on its own Workday careers site found by web search; live after the first read"
+    },
+    {
+      "name": "Synechron",
+      "domain": "synechron.com",
+      "kind": "services",
+      "ats": [
+        {
+          "kind": "workday",
+          "host": "synechron.wd1.myworkdayjobs.com",
+          "tenant": "synechron",
+          "site": "SynechronCareers"
+        }
+      ],
+      "verify": true,
+      "why": "2026-12-22: India postings on its own Workday careers site found by web search; live after the first read"
+    },
+    {
+      "name": "Fractal",
+      "domain": "fractal.ai",
+      "kind": "services",
+      "ats": [
+        {
+          "kind": "workday",
+          "host": "fractal.wd1.myworkdayjobs.com",
+          "tenant": "fractal",
+          "site": "Careers"
+        }
+      ],
+      "verify": true,
+      "why": "2026-12-22: India postings on its own Workday careers site found by web search; live after the first read"
+    },
+    {
+      "name": "Techwave",
+      "domain": "techwave.net",
+      "kind": "services",
+      "ats": [
+        {
+          "kind": "workday",
+          "host": "techwave.wd108.myworkdayjobs.com",
+          "tenant": "techwave",
+          "site": "techwave_careers"
+        }
+      ],
+      "verify": true,
+      "why": "2026-12-22: India postings on its own Workday careers site found by web search; live after the first read"
+    },
+    {
+      "name": "Guidehouse",
+      "domain": "guidehouse.com",
+      "kind": "services",
+      "ats": [
+        {
+          "kind": "workday",
+          "host": "guidehouse.wd1.myworkdayjobs.com",
+          "tenant": "guidehouse",
+          "site": "External"
+        }
+      ],
+      "verify": true,
+      "why": "2026-12-22: India postings on its own Workday careers site found by web search; live after the first read"
+    },
+    {
+      "name": "Astreya",
+      "domain": "astreya.com",
+      "kind": "services",
+      "ats": [
+        {
+          "kind": "workday",
+          "host": "astreya.wd5.myworkdayjobs.com",
+          "tenant": "astreya",
+          "site": "life-at-astreya-opportunities"
+        }
+      ],
+      "verify": true,
+      "why": "2026-12-22: India postings on its own Workday careers site found by web search; live after the first read"
+    },
+    {
+      "name": "Crowe",
+      "domain": "crowe.com",
+      "kind": "services",
+      "ats": [
+        {
+          "kind": "workday",
+          "host": "crowe.wd12.myworkdayjobs.com",
+          "tenant": "crowe",
+          "site": "External_Careers"
+        }
+      ],
+      "verify": true,
+      "why": "2026-12-22: India postings on its own Workday careers site found by web search; live after the first read"
+    },
+    {
+      "name": "Capital One",
+      "domain": "capitalone.com",
+      "kind": "fintech",
+      "ats": [
+        {
+          "kind": "workday",
+          "host": "capitalone.wd12.myworkdayjobs.com",
+          "tenant": "capitalone",
+          "site": "Capital_One"
+        }
+      ],
+      "verify": true,
+      "why": "2026-12-22: India postings on its own Workday careers site found by web search; live after the first read"
+    },
+    {
+      "name": "Morgan Stanley",
+      "domain": "morganstanley.com",
+      "kind": "fintech",
+      "ats": [
+        {
+          "kind": "workday",
+          "host": "ms.wd5.myworkdayjobs.com",
+          "tenant": "ms",
+          "site": "External"
+        }
+      ],
+      "verify": true,
+      "why": "2026-12-22: India postings on its own Workday careers site found by web search; live after the first read"
+    },
+    {
+      "name": "Bank of America (BA Continuum India)",
+      "domain": "bankofamerica.com",
+      "kind": "fintech",
+      "ats": [
+        {
+          "kind": "workday",
+          "host": "ghr.wd1.myworkdayjobs.com",
+          "tenant": "ghr",
+          "site": "lateral-ba_continuum"
+        }
+      ],
+      "verify": true,
+      "why": "2026-12-22: India postings on its own Workday careers site found by web search; live after the first read"
+    },
+    {
+      "name": "Wells Fargo",
+      "domain": "wellsfargo.com",
+      "kind": "fintech",
+      "ats": [
+        {
+          "kind": "workday",
+          "host": "wd1.myworkdaysite.com",
+          "tenant": "wf",
+          "site": "WellsFargoJobs"
+        }
+      ],
+      "verify": true,
+      "why": "2026-12-22: India postings on its own Workday careers site found by web search; live after the first read"
+    },
+    {
+      "name": "Fidelity Investments",
+      "domain": "fidelity.com",
+      "kind": "fintech",
+      "ats": [
+        {
+          "kind": "workday",
+          "host": "wd1.myworkdaysite.com",
+          "tenant": "fmr",
+          "site": "FidelityCareers"
+        }
+      ],
+      "verify": true,
+      "why": "2026-12-22: India postings on its own Workday careers site found by web search; live after the first read"
+    },
+    {
+      "name": "Citi",
+      "domain": "citi.com",
+      "kind": "fintech",
+      "ats": [
+        {
+          "kind": "workday",
+          "host": "citi.wd5.myworkdayjobs.com",
+          "tenant": "citi",
+          "site": "2"
+        }
+      ],
+      "verify": true,
+      "why": "2026-12-22: India postings on its own Workday careers site found by web search; live after the first read"
+    },
+    {
+      "name": "Barclays",
+      "domain": "barclays.com",
+      "kind": "fintech",
+      "ats": [
+        {
+          "kind": "workday",
+          "host": "barclays.wd3.myworkdayjobs.com",
+          "tenant": "barclays",
+          "site": "External_Career_Site_Barclays"
+        }
+      ],
+      "verify": true,
+      "why": "2026-12-22: India postings on its own Workday careers site found by web search; live after the first read"
+    },
+    {
+      "name": "Deutsche Bank",
+      "domain": "db.com",
+      "kind": "fintech",
+      "ats": [
+        {
+          "kind": "workday",
+          "host": "db.wd3.myworkdayjobs.com",
+          "tenant": "db",
+          "site": "DBWebsite"
+        }
+      ],
+      "verify": true,
+      "why": "2026-12-22: India postings on its own Workday careers site found by web search; live after the first read"
+    },
+    {
+      "name": "Lloyds Technology Centre",
+      "domain": "lloydsbankinggroup.com",
+      "kind": "fintech",
+      "ats": [
+        {
+          "kind": "workday",
+          "host": "lbg.wd3.myworkdayjobs.com",
+          "tenant": "lbg",
+          "site": "Lloyds_Technology_Centre"
+        }
+      ],
+      "verify": true,
+      "why": "2026-12-22: India postings on its own Workday careers site found by web search; live after the first read"
+    },
+    {
+      "name": "U.S. Bank",
+      "domain": "usbank.com",
+      "kind": "fintech",
+      "ats": [
+        {
+          "kind": "workday",
+          "host": "usbank.wd1.myworkdayjobs.com",
+          "tenant": "usbank",
+          "site": "US_Bank_Careers"
+        }
+      ],
+      "verify": true,
+      "why": "2026-12-22: India postings on its own Workday careers site found by web search; live after the first read"
+    },
+    {
+      "name": "BlackRock",
+      "domain": "blackrock.com",
+      "kind": "fintech",
+      "ats": [
+        {
+          "kind": "workday",
+          "host": "blackrock.wd1.myworkdayjobs.com",
+          "tenant": "blackrock",
+          "site": "BlackRock_Professional"
+        }
+      ],
+      "verify": true,
+      "why": "2026-12-22: India postings on its own Workday careers site found by web search; live after the first read"
+    },
+    {
+      "name": "State Street",
+      "domain": "statestreet.com",
+      "kind": "fintech",
+      "ats": [
+        {
+          "kind": "workday",
+          "host": "statestreet.wd1.myworkdayjobs.com",
+          "tenant": "statestreet",
+          "site": "Global"
+        }
+      ],
+      "verify": true,
+      "why": "2026-12-22: India postings on its own Workday careers site found by web search; live after the first read"
+    },
+    {
+      "name": "Northern Trust",
+      "domain": "northerntrust.com",
+      "kind": "fintech",
+      "ats": [
+        {
+          "kind": "workday",
+          "host": "ntrs.wd1.myworkdayjobs.com",
+          "tenant": "ntrs",
+          "site": "northerntrust"
+        }
+      ],
+      "verify": true,
+      "why": "2026-12-22: India postings on its own Workday careers site found by web search; live after the first read"
+    },
+    {
+      "name": "Nasdaq",
+      "domain": "nasdaq.com",
+      "kind": "fintech",
+      "ats": [
+        {
+          "kind": "workday",
+          "host": "nasdaq.wd1.myworkdayjobs.com",
+          "tenant": "nasdaq",
+          "site": "Global_External_Site"
+        }
+      ],
+      "verify": true,
+      "why": "2026-12-22: India postings on its own Workday careers site found by web search; live after the first read"
+    },
+    {
+      "name": "LSEG",
+      "domain": "lseg.com",
+      "kind": "fintech",
+      "ats": [
+        {
+          "kind": "workday",
+          "host": "lseg.wd3.myworkdayjobs.com",
+          "tenant": "lseg",
+          "site": "Careers"
+        }
+      ],
+      "verify": true,
+      "why": "2026-12-22: India postings on its own Workday careers site found by web search; live after the first read"
+    },
+    {
+      "name": "S&P Global",
+      "domain": "spglobal.com",
+      "kind": "fintech",
+      "ats": [
+        {
+          "kind": "workday",
+          "host": "spgi.wd5.myworkdayjobs.com",
+          "tenant": "spgi",
+          "site": "SPGI_Careers"
+        }
+      ],
+      "verify": true,
+      "why": "2026-12-22: India postings on its own Workday careers site found by web search; live after the first read"
+    },
+    {
+      "name": "Morningstar",
+      "domain": "morningstar.com",
+      "kind": "fintech",
+      "ats": [
+        {
+          "kind": "workday",
+          "host": "morningstar.wd5.myworkdayjobs.com",
+          "tenant": "morningstar",
+          "site": "morningstar"
+        }
+      ],
+      "verify": true,
+      "why": "2026-12-22: India postings on its own Workday careers site found by web search; live after the first read"
+    },
+    {
+      "name": "LPL Financial",
+      "domain": "lpl.com",
+      "kind": "fintech",
+      "ats": [
+        {
+          "kind": "workday",
+          "host": "lplfinancial.wd1.myworkdayjobs.com",
+          "tenant": "lplfinancial",
+          "site": "India_Ext"
+        }
+      ],
+      "verify": true,
+      "why": "2026-12-22: India postings on its own Workday careers site found by web search; live after the first read"
+    },
+    {
+      "name": "Ameriprise Financial",
+      "domain": "ameriprise.com",
+      "kind": "fintech",
+      "ats": [
+        {
+          "kind": "workday",
+          "host": "ameriprise.wd5.myworkdayjobs.com",
+          "tenant": "ameriprise",
+          "site": "Ameriprise"
+        }
+      ],
+      "verify": true,
+      "why": "2026-12-22: India postings on its own Workday careers site found by web search; live after the first read"
+    },
+    {
+      "name": "Fiserv",
+      "domain": "fiserv.com",
+      "kind": "fintech",
+      "ats": [
+        {
+          "kind": "workday",
+          "host": "fiserv.wd5.myworkdayjobs.com",
+          "tenant": "fiserv",
+          "site": "EXT"
+        }
+      ],
+      "verify": true,
+      "why": "2026-12-22: India postings on its own Workday careers site found by web search; live after the first read"
+    },
+    {
+      "name": "Global Payments",
+      "domain": "globalpayments.com",
+      "kind": "fintech",
+      "ats": [
+        {
+          "kind": "workday",
+          "host": "tsys.wd1.myworkdayjobs.com",
+          "tenant": "tsys",
+          "site": "TSYS"
+        }
+      ],
+      "verify": true,
+      "why": "2026-12-22: India postings on its own Workday careers site found by web search; live after the first read"
+    },
+    {
+      "name": "Worldpay",
+      "domain": "worldpay.com",
+      "kind": "fintech",
+      "ats": [
+        {
+          "kind": "workday",
+          "host": "worldpay.wd5.myworkdayjobs.com",
+          "tenant": "worldpay",
+          "site": "Worldpay_External_Careers_Site"
+        }
+      ],
+      "verify": true,
+      "why": "2026-12-22: India postings on its own Workday careers site found by web search; live after the first read"
+    },
+    {
+      "name": "Finastra",
+      "domain": "finastra.com",
+      "kind": "fintech",
+      "ats": [
+        {
+          "kind": "workday",
+          "host": "finastra.wd3.myworkdayjobs.com",
+          "tenant": "finastra",
+          "site": "FINC"
+        }
+      ],
+      "verify": true,
+      "why": "2026-12-22: India postings on its own Workday careers site found by web search; live after the first read"
+    },
+    {
+      "name": "Alegeus",
+      "domain": "alegeus.com",
+      "kind": "fintech",
+      "ats": [
+        {
+          "kind": "workday",
+          "host": "alegeus.wd1.myworkdayjobs.com",
+          "tenant": "alegeus",
+          "site": "Alegeus_External_Careers"
+        }
+      ],
+      "verify": true,
+      "why": "2026-12-22: India postings on its own Workday careers site found by web search; live after the first read"
+    },
+    {
+      "name": "Trintech",
+      "domain": "trintech.com",
+      "kind": "fintech",
+      "ats": [
+        {
+          "kind": "workday",
+          "host": "trintech.wd501.myworkdayjobs.com",
+          "tenant": "trintech",
+          "site": "Trintech"
+        }
+      ],
+      "verify": true,
+      "why": "2026-12-22: India postings on its own Workday careers site found by web search; live after the first read"
+    },
+    {
+      "name": "Sun Life",
+      "domain": "sunlife.com",
+      "kind": "fintech",
+      "ats": [
+        {
+          "kind": "workday",
+          "host": "sunlife.wd3.myworkdayjobs.com",
+          "tenant": "sunlife",
+          "site": "Experienced-Jobs"
+        }
+      ],
+      "verify": true,
+      "why": "2026-12-22: India postings on its own Workday careers site found by web search; live after the first read"
+    },
+    {
+      "name": "The Hartford",
+      "domain": "thehartford.com",
+      "kind": "fintech",
+      "ats": [
+        {
+          "kind": "workday",
+          "host": "thehartford.wd5.myworkdayjobs.com",
+          "tenant": "thehartford",
+          "site": "Careers_External"
+        }
+      ],
+      "verify": true,
+      "why": "2026-12-22: India postings on its own Workday careers site found by web search; live after the first read"
+    },
+    {
+      "name": "Assurant",
+      "domain": "assurant.com",
+      "kind": "fintech",
+      "ats": [
+        {
+          "kind": "workday",
+          "host": "assurant.wd1.myworkdayjobs.com",
+          "tenant": "assurant",
+          "site": "assurant_careers"
+        }
+      ],
+      "verify": true,
+      "why": "2026-12-22: India postings on its own Workday careers site found by web search; live after the first read"
+    },
+    {
+      "name": "Duck Creek Technologies",
+      "domain": "duckcreek.com",
+      "kind": "product",
+      "ats": [
+        {
+          "kind": "workday",
+          "host": "duckcreek.wd1.myworkdayjobs.com",
+          "tenant": "duckcreek",
+          "site": "duckcreekcareers"
+        }
+      ],
+      "verify": true,
+      "why": "2026-12-22: India postings on its own Workday careers site found by web search; live after the first read"
+    },
+    {
+      "name": "Guidewire",
+      "domain": "guidewire.com",
+      "kind": "product",
+      "ats": [
+        {
+          "kind": "workday",
+          "host": "guidewire.wd5.myworkdayjobs.com",
+          "tenant": "guidewire",
+          "site": "external"
+        }
+      ],
+      "verify": true,
+      "why": "2026-12-22: India postings on its own Workday careers site found by web search; live after the first read"
+    },
+    {
+      "name": "Automation Anywhere",
+      "domain": "automationanywhere.com",
+      "kind": "product",
+      "ats": [
+        {
+          "kind": "workday",
+          "host": "automationanywhere.wd5.myworkdayjobs.com",
+          "tenant": "automationanywhere",
+          "site": "AutomationAnywhereJobs"
+        }
+      ],
+      "verify": true,
+      "why": "2026-12-22: India postings on its own Workday careers site found by web search; live after the first read"
+    },
+    {
+      "name": "Postman",
+      "domain": "postman.com",
+      "kind": "product",
+      "ats": [
+        {
+          "kind": "workday",
+          "host": "postman.wd108.myworkdayjobs.com",
+          "tenant": "postman",
+          "site": "careers"
+        }
+      ],
+      "verify": true,
+      "why": "2026-12-22: India postings on its own Workday careers site found by web search; live after the first read"
+    },
+    {
+      "name": "F5",
+      "domain": "f5.com",
+      "kind": "product",
+      "ats": [
+        {
+          "kind": "workday",
+          "host": "ffive.wd5.myworkdayjobs.com",
+          "tenant": "ffive",
+          "site": "f5jobs"
+        }
+      ],
+      "verify": true,
+      "why": "2026-12-22: India postings on its own Workday careers site found by web search; live after the first read"
+    },
+    {
+      "name": "CrowdStrike",
+      "domain": "crowdstrike.com",
+      "kind": "product",
+      "ats": [
+        {
+          "kind": "workday",
+          "host": "crowdstrike.wd5.myworkdayjobs.com",
+          "tenant": "crowdstrike",
+          "site": "crowdstrikecareers"
+        }
+      ],
+      "verify": true,
+      "why": "2026-12-22: India postings on its own Workday careers site found by web search; live after the first read"
+    },
+    {
+      "name": "Proofpoint",
+      "domain": "proofpoint.com",
+      "kind": "product",
+      "ats": [
+        {
+          "kind": "workday",
+          "host": "proofpoint.wd5.myworkdayjobs.com",
+          "tenant": "proofpoint",
+          "site": "ProofpointCareers"
+        }
+      ],
+      "verify": true,
+      "why": "2026-12-22: India postings on its own Workday careers site found by web search; live after the first read"
+    },
+    {
+      "name": "NETSCOUT",
+      "domain": "netscout.com",
+      "kind": "product",
+      "ats": [
+        {
+          "kind": "workday",
+          "host": "netscout.wd108.myworkdayjobs.com",
+          "tenant": "netscout",
+          "site": "Careers"
+        }
+      ],
+      "verify": true,
+      "why": "2026-12-22: India postings on its own Workday careers site found by web search; live after the first read"
+    },
+    {
+      "name": "PTC",
+      "domain": "ptc.com",
+      "kind": "product",
+      "ats": [
+        {
+          "kind": "workday",
+          "host": "ptc.wd1.myworkdayjobs.com",
+          "tenant": "ptc",
+          "site": "PTC"
+        }
+      ],
+      "verify": true,
+      "why": "2026-12-22: India postings on its own Workday careers site found by web search; live after the first read"
+    },
+    {
+      "name": "Omnissa",
+      "domain": "omnissa.com",
+      "kind": "product",
+      "ats": [
+        {
+          "kind": "workday",
+          "host": "omnissa.wd501.myworkdayjobs.com",
+          "tenant": "omnissa",
+          "site": "Omnissa_External_Career_Site"
+        }
+      ],
+      "verify": true,
+      "why": "2026-12-22: India postings on its own Workday careers site found by web search; live after the first read"
+    },
+    {
+      "name": "OutSystems",
+      "domain": "outsystems.com",
+      "kind": "product",
+      "ats": [
+        {
+          "kind": "workday",
+          "host": "outsystems.wd5.myworkdayjobs.com",
+          "tenant": "outsystems",
+          "site": "OutSystems"
+        }
+      ],
+      "verify": true,
+      "why": "2026-12-22: India postings on its own Workday careers site found by web search; live after the first read"
+    },
+    {
+      "name": "RingCentral",
+      "domain": "ringcentral.com",
+      "kind": "product",
+      "ats": [
+        {
+          "kind": "workday",
+          "host": "ringcentral.wd1.myworkdayjobs.com",
+          "tenant": "ringcentral",
+          "site": "RingCentral_Careers"
+        }
+      ],
+      "verify": true,
+      "why": "2026-12-22: India postings on its own Workday careers site found by web search; live after the first read"
+    },
+    {
+      "name": "Vertex Inc.",
+      "domain": "vertexinc.com",
+      "kind": "product",
+      "ats": [
+        {
+          "kind": "workday",
+          "host": "vertexinc.wd1.myworkdayjobs.com",
+          "tenant": "vertexinc",
+          "site": "VertexInc"
+        }
+      ],
+      "verify": true,
+      "why": "2026-12-22: India postings on its own Workday careers site found by web search; live after the first read"
+    },
+    {
+      "name": "SOTI",
+      "domain": "soti.net",
+      "kind": "product",
+      "ats": [
+        {
+          "kind": "workday",
+          "host": "soti.wd3.myworkdayjobs.com",
+          "tenant": "soti",
+          "site": "India-Delhi-Careers"
+        }
+      ],
+      "verify": true,
+      "why": "2026-12-22: India postings on its own Workday careers site found by web search; live after the first read"
+    },
+    {
+      "name": "AVEVA",
+      "domain": "aveva.com",
+      "kind": "product",
+      "ats": [
+        {
+          "kind": "workday",
+          "host": "aveva.wd3.myworkdayjobs.com",
+          "tenant": "aveva",
+          "site": "AVEVA_careers"
+        }
+      ],
+      "verify": true,
+      "why": "2026-12-22: India postings on its own Workday careers site found by web search; live after the first read"
+    },
+    {
+      "name": "Aspen Technology",
+      "domain": "aspentech.com",
+      "kind": "product",
+      "ats": [
+        {
+          "kind": "workday",
+          "host": "aspentech.wd5.myworkdayjobs.com",
+          "tenant": "aspentech",
+          "site": "aspentech"
+        }
+      ],
+      "verify": true,
+      "why": "2026-12-22: India postings on its own Workday careers site found by web search; live after the first read"
+    },
+    {
+      "name": "Bentley Systems",
+      "domain": "bentley.com",
+      "kind": "product",
+      "ats": [
+        {
+          "kind": "workday",
+          "host": "bentleysystems.wd5.myworkdayjobs.com",
+          "tenant": "bentleysystems",
+          "site": "bentley"
+        }
+      ],
+      "verify": true,
+      "why": "2026-12-22: India postings on its own Workday careers site found by web search; live after the first read"
+    },
+    {
+      "name": "Cadence",
+      "domain": "cadence.com",
+      "kind": "product",
+      "ats": [
+        {
+          "kind": "workday",
+          "host": "cadence.wd1.myworkdayjobs.com",
+          "tenant": "cadence",
+          "site": "External_Careers"
+        }
+      ],
+      "verify": true,
+      "why": "2026-12-22: India postings on its own Workday careers site found by web search; live after the first read"
+    },
+    {
+      "name": "Comscore",
+      "domain": "comscore.com",
+      "kind": "product",
+      "ats": [
+        {
+          "kind": "workday",
+          "host": "comscore.wd5.myworkdayjobs.com",
+          "tenant": "comscore",
+          "site": "External"
+        }
+      ],
+      "verify": true,
+      "why": "2026-12-22: India postings on its own Workday careers site found by web search; live after the first read"
+    },
+    {
+      "name": "Uniphore",
+      "domain": "uniphore.com",
+      "kind": "product",
+      "ats": [
+        {
+          "kind": "workday",
+          "host": "wd1.myworkdaysite.com",
+          "tenant": "uniphore",
+          "site": "Uniphore"
+        }
+      ],
+      "verify": true,
+      "why": "2026-12-22: India postings on its own Workday careers site found by web search; live after the first read"
+    },
+    {
+      "name": "Lytx",
+      "domain": "lytx.com",
+      "kind": "product",
+      "ats": [
+        {
+          "kind": "workday",
+          "host": "lytx.wd1.myworkdayjobs.com",
+          "tenant": "lytx",
+          "site": "Lytx"
+        }
+      ],
+      "verify": true,
+      "why": "2026-12-22: India postings on its own Workday careers site found by web search; live after the first read"
+    },
+    {
+      "name": "Sabre",
+      "domain": "sabre.com",
+      "kind": "product",
+      "ats": [
+        {
+          "kind": "workday",
+          "host": "sabre.wd1.myworkdayjobs.com",
+          "tenant": "sabre",
+          "site": "SabreJobs"
+        }
+      ],
+      "verify": true,
+      "why": "2026-12-22: India postings on its own Workday careers site found by web search; live after the first read"
+    },
+    {
+      "name": "Pitney Bowes",
+      "domain": "pitneybowes.com",
+      "kind": "product",
+      "ats": [
+        {
+          "kind": "workday",
+          "host": "pitneybowes.wd1.myworkdayjobs.com",
+          "tenant": "pitneybowes",
+          "site": "PBCareers"
+        }
+      ],
+      "verify": true,
+      "why": "2026-12-22: India postings on its own Workday careers site found by web search; live after the first read"
+    },
+    {
+      "name": "Thomson Reuters",
+      "domain": "thomsonreuters.com",
+      "kind": "product",
+      "ats": [
+        {
+          "kind": "workday",
+          "host": "thomsonreuters.wd5.myworkdayjobs.com",
+          "tenant": "thomsonreuters",
+          "site": "External_Career_Site"
+        }
+      ],
+      "verify": true,
+      "why": "2026-12-22: India postings on its own Workday careers site found by web search; live after the first read"
+    },
+    {
+      "name": "Cotality",
+      "domain": "cotality.com",
+      "kind": "product",
+      "ats": [
+        {
+          "kind": "workday",
+          "host": "corelogic.wd5.myworkdayjobs.com",
+          "tenant": "corelogic",
+          "site": "Global"
+        }
+      ],
+      "verify": true,
+      "why": "2026-12-22: India postings on its own Workday careers site found by web search; live after the first read"
+    },
+    {
+      "name": "Mavenir",
+      "domain": "mavenir.com",
+      "kind": "product",
+      "ats": [
+        {
+          "kind": "workday",
+          "host": "mavenir.wd1.myworkdayjobs.com",
+          "tenant": "mavenir",
+          "site": "Mavenir_Careers"
+        }
+      ],
+      "verify": true,
+      "why": "2026-12-22: India postings on its own Workday careers site found by web search; live after the first read"
+    },
+    {
+      "name": "Calix",
+      "domain": "calix.com",
+      "kind": "product",
+      "ats": [
+        {
+          "kind": "workday",
+          "host": "calix.wd1.myworkdayjobs.com",
+          "tenant": "calix",
+          "site": "ExternalInternational"
+        }
+      ],
+      "verify": true,
+      "why": "2026-12-22: India postings on its own Workday careers site found by web search; live after the first read"
+    },
+    {
+      "name": "Motorola Solutions",
+      "domain": "motorolasolutions.com",
+      "kind": "product",
+      "ats": [
+        {
+          "kind": "workday",
+          "host": "motorolasolutions.wd5.myworkdayjobs.com",
+          "tenant": "motorolasolutions",
+          "site": "Careers"
+        }
+      ],
+      "verify": true,
+      "why": "2026-12-22: India postings on its own Workday careers site found by web search; live after the first read"
+    },
+    {
+      "name": "Zebra Technologies",
+      "domain": "zebra.com",
+      "kind": "product",
+      "ats": [
+        {
+          "kind": "workday",
+          "host": "zebra.wd501.myworkdayjobs.com",
+          "tenant": "zebra",
+          "site": "Zebra_careers"
+        }
+      ],
+      "verify": true,
+      "why": "2026-12-22: India postings on its own Workday careers site found by web search; live after the first read"
+    },
+    {
+      "name": "Itron",
+      "domain": "itron.com",
+      "kind": "product",
+      "ats": [
+        {
+          "kind": "workday",
+          "host": "itron.wd5.myworkdayjobs.com",
+          "tenant": "itron",
+          "site": "Itron"
+        }
+      ],
+      "verify": true,
+      "why": "2026-12-22: India postings on its own Workday careers site found by web search; live after the first read"
+    },
+    {
+      "name": "Applied Materials",
+      "domain": "appliedmaterials.com",
+      "kind": "big-tech",
+      "ats": [
+        {
+          "kind": "workday",
+          "host": "amat.wd1.myworkdayjobs.com",
+          "tenant": "amat",
+          "site": "External"
+        }
+      ],
+      "verify": true,
+      "why": "2026-12-22: India postings on its own Workday careers site found by web search; live after the first read"
+    },
+    {
+      "name": "KLA",
+      "domain": "kla.com",
+      "kind": "big-tech",
+      "ats": [
+        {
+          "kind": "workday",
+          "host": "kla.wd1.myworkdayjobs.com",
+          "tenant": "kla",
+          "site": "Search"
+        }
+      ],
+      "verify": true,
+      "why": "2026-12-22: India postings on its own Workday careers site found by web search; live after the first read"
+    },
+    {
+      "name": "Analog Devices",
+      "domain": "analog.com",
+      "kind": "big-tech",
+      "ats": [
+        {
+          "kind": "workday",
+          "host": "analogdevices.wd1.myworkdayjobs.com",
+          "tenant": "analogdevices",
+          "site": "External"
+        }
+      ],
+      "verify": true,
+      "why": "2026-12-22: India postings on its own Workday careers site found by web search; live after the first read"
+    },
+    {
+      "name": "NXP Semiconductors",
+      "domain": "nxp.com",
+      "kind": "big-tech",
+      "ats": [
+        {
+          "kind": "workday",
+          "host": "nxp.wd3.myworkdayjobs.com",
+          "tenant": "nxp",
+          "site": "careers"
+        }
+      ],
+      "verify": true,
+      "why": "2026-12-22: India postings on its own Workday careers site found by web search; live after the first read"
+    },
+    {
+      "name": "Marvell",
+      "domain": "marvell.com",
+      "kind": "big-tech",
+      "ats": [
+        {
+          "kind": "workday",
+          "host": "marvell.wd1.myworkdayjobs.com",
+          "tenant": "marvell",
+          "site": "MarvellCareers"
+        }
+      ],
+      "verify": true,
+      "why": "2026-12-22: India postings on its own Workday careers site found by web search; live after the first read"
+    },
+    {
+      "name": "Altera",
+      "domain": "altera.com",
+      "kind": "big-tech",
+      "ats": [
+        {
+          "kind": "workday",
+          "host": "altera.wd1.myworkdayjobs.com",
+          "tenant": "altera",
+          "site": "Altera"
+        }
+      ],
+      "verify": true,
+      "why": "2026-12-22: India postings on its own Workday careers site found by web search; live after the first read"
+    },
+    {
+      "name": "athenahealth",
+      "domain": "athenahealth.com",
+      "kind": "product",
+      "ats": [
+        {
+          "kind": "workday",
+          "host": "athenahealth.wd1.myworkdayjobs.com",
+          "tenant": "athenahealth",
+          "site": "External"
+        }
+      ],
+      "verify": true,
+      "why": "2026-12-22: India postings on its own Workday careers site found by web search; live after the first read"
+    },
+    {
+      "name": "R1 RCM",
+      "domain": "r1rcm.com",
+      "kind": "product",
+      "ats": [
+        {
+          "kind": "workday",
+          "host": "r1rcm.wd1.myworkdayjobs.com",
+          "tenant": "r1rcm",
+          "site": "R1RCM"
+        }
+      ],
+      "verify": true,
+      "why": "2026-12-22: India postings on its own Workday careers site found by web search; live after the first read"
+    },
+    {
+      "name": "Veradigm",
+      "domain": "veradigm.com",
+      "kind": "product",
+      "ats": [
+        {
+          "kind": "workday",
+          "host": "veradigm.wd12.myworkdayjobs.com",
+          "tenant": "veradigm",
+          "site": "VR"
+        }
+      ],
+      "verify": true,
+      "why": "2026-12-22: India postings on its own Workday careers site found by web search; live after the first read"
+    },
+    {
+      "name": "Dedalus",
+      "domain": "dedalus.com",
+      "kind": "product",
+      "ats": [
+        {
+          "kind": "workday",
+          "host": "dedalus.wd3.myworkdayjobs.com",
+          "tenant": "dedalus",
+          "site": "External"
+        }
+      ],
+      "verify": true,
+      "why": "2026-12-22: India postings on its own Workday careers site found by web search; live after the first read"
+    },
+    {
+      "name": "agilon health",
+      "domain": "agilonhealth.com",
+      "kind": "enterprise",
+      "ats": [
+        {
+          "kind": "workday",
+          "host": "agilonhealth.wd1.myworkdayjobs.com",
+          "tenant": "agilonhealth",
+          "site": "External"
+        }
+      ],
+      "verify": true,
+      "why": "2026-12-22: India postings on its own Workday careers site found by web search; live after the first read"
+    },
+    {
+      "name": "Alight",
+      "domain": "alight.com",
+      "kind": "services",
+      "ats": [
+        {
+          "kind": "workday",
+          "host": "alight.wd5.myworkdayjobs.com",
+          "tenant": "alight",
+          "site": "Careers"
+        }
+      ],
+      "verify": true,
+      "why": "2026-12-22: India postings on its own Workday careers site found by web search; live after the first read"
+    },
+    {
+      "name": "GE HealthCare",
+      "domain": "gehealthcare.com",
+      "kind": "enterprise",
+      "ats": [
+        {
+          "kind": "workday",
+          "host": "gehc.wd5.myworkdayjobs.com",
+          "tenant": "gehc",
+          "site": "GEHC_ExternalSite"
+        }
+      ],
+      "verify": true,
+      "why": "2026-12-22: India postings on its own Workday careers site found by web search; live after the first read"
+    },
+    {
+      "name": "GE Vernova",
+      "domain": "gevernova.com",
+      "kind": "enterprise",
+      "ats": [
+        {
+          "kind": "workday",
+          "host": "gevernova.wd5.myworkdayjobs.com",
+          "tenant": "gevernova",
+          "site": "Vernova_ExternalSite"
+        }
+      ],
+      "verify": true,
+      "why": "2026-12-22: India postings on its own Workday careers site found by web search; live after the first read"
+    },
+    {
+      "name": "Philips",
+      "domain": "philips.com",
+      "kind": "enterprise",
+      "ats": [
+        {
+          "kind": "workday",
+          "host": "philips.wd3.myworkdayjobs.com",
+          "tenant": "philips",
+          "site": "jobs-and-careers"
+        }
+      ],
+      "verify": true,
+      "why": "2026-12-22: India postings on its own Workday careers site found by web search; live after the first read"
+    },
+    {
+      "name": "Siemens Healthineers",
+      "domain": "siemens-healthineers.com",
+      "kind": "enterprise",
+      "ats": [
+        {
+          "kind": "workday",
+          "host": "onehealthineers.wd3.myworkdayjobs.com",
+          "tenant": "onehealthineers",
+          "site": "SHSJB"
+        }
+      ],
+      "verify": true,
+      "why": "2026-12-22: India postings on its own Workday careers site found by web search; live after the first read"
+    },
+    {
+      "name": "Medtronic",
+      "domain": "medtronic.com",
+      "kind": "enterprise",
+      "ats": [
+        {
+          "kind": "workday",
+          "host": "medtronic.wd1.myworkdayjobs.com",
+          "tenant": "medtronic",
+          "site": "MedtronicCareers"
+        }
+      ],
+      "verify": true,
+      "why": "2026-12-22: India postings on its own Workday careers site found by web search; live after the first read"
+    },
+    {
+      "name": "Stryker",
+      "domain": "stryker.com",
+      "kind": "enterprise",
+      "ats": [
+        {
+          "kind": "workday",
+          "host": "stryker.wd1.myworkdayjobs.com",
+          "tenant": "stryker",
+          "site": "StrykerCareers"
+        }
+      ],
+      "verify": true,
+      "why": "2026-12-22: India postings on its own Workday careers site found by web search; live after the first read"
+    },
+    {
+      "name": "ResMed",
+      "domain": "resmed.com",
+      "kind": "enterprise",
+      "ats": [
+        {
+          "kind": "workday",
+          "host": "resmed.wd3.myworkdayjobs.com",
+          "tenant": "resmed",
+          "site": "ResMed_External_Careers"
+        }
+      ],
+      "verify": true,
+      "why": "2026-12-22: India postings on its own Workday careers site found by web search; live after the first read"
+    },
+    {
+      "name": "Alcon",
+      "domain": "alcon.com",
+      "kind": "enterprise",
+      "ats": [
+        {
+          "kind": "workday",
+          "host": "alcon.wd5.myworkdayjobs.com",
+          "tenant": "alcon",
+          "site": "careers_alcon"
+        }
+      ],
+      "verify": true,
+      "why": "2026-12-22: India postings on its own Workday careers site found by web search; live after the first read"
+    },
+    {
+      "name": "Edwards Lifesciences",
+      "domain": "edwards.com",
+      "kind": "enterprise",
+      "ats": [
+        {
+          "kind": "workday",
+          "host": "edwards.wd5.myworkdayjobs.com",
+          "tenant": "edwards",
+          "site": "EdwardsCareers"
+        }
+      ],
+      "verify": true,
+      "why": "2026-12-22: India postings on its own Workday careers site found by web search; live after the first read"
+    },
+    {
+      "name": "Dexcom",
+      "domain": "dexcom.com",
+      "kind": "enterprise",
+      "ats": [
+        {
+          "kind": "workday",
+          "host": "dexcom.wd1.myworkdayjobs.com",
+          "tenant": "dexcom",
+          "site": "Dexcom"
+        }
+      ],
+      "verify": true,
+      "why": "2026-12-22: India postings on its own Workday careers site found by web search; live after the first read"
+    },
+    {
+      "name": "Illumina",
+      "domain": "illumina.com",
+      "kind": "enterprise",
+      "ats": [
+        {
+          "kind": "workday",
+          "host": "illumina.wd1.myworkdayjobs.com",
+          "tenant": "illumina",
+          "site": "illumina-careers"
+        }
+      ],
+      "verify": true,
+      "why": "2026-12-22: India postings on its own Workday careers site found by web search; live after the first read"
+    },
+    {
+      "name": "Danaher",
+      "domain": "danaher.com",
+      "kind": "enterprise",
+      "ats": [
+        {
+          "kind": "workday",
+          "host": "danaher.wd1.myworkdayjobs.com",
+          "tenant": "danaher",
+          "site": "DanaherJobs"
+        }
+      ],
+      "verify": true,
+      "why": "2026-12-22: India postings on its own Workday careers site found by web search; live after the first read"
+    },
+    {
+      "name": "ZEISS",
+      "domain": "zeiss.com",
+      "kind": "enterprise",
+      "ats": [
+        {
+          "kind": "workday",
+          "host": "zeissgroup.wd3.myworkdayjobs.com",
+          "tenant": "zeissgroup",
+          "site": "External"
+        }
+      ],
+      "verify": true,
+      "why": "2026-12-22: India postings on its own Workday careers site found by web search; live after the first read"
+    },
+    {
+      "name": "Amgen",
+      "domain": "amgen.com",
+      "kind": "enterprise",
+      "ats": [
+        {
+          "kind": "workday",
+          "host": "amgen.wd1.myworkdayjobs.com",
+          "tenant": "amgen",
+          "site": "Careers"
+        }
+      ],
+      "verify": true,
+      "why": "2026-12-22: India postings on its own Workday careers site found by web search; live after the first read"
+    },
+    {
+      "name": "Eli Lilly",
+      "domain": "lilly.com",
+      "kind": "enterprise",
+      "ats": [
+        {
+          "kind": "workday",
+          "host": "lilly.wd5.myworkdayjobs.com",
+          "tenant": "lilly",
+          "site": "LLY"
+        }
+      ],
+      "verify": true,
+      "why": "2026-12-22: India postings on its own Workday careers site found by web search; live after the first read"
+    },
+    {
+      "name": "MSD",
+      "domain": "msd.com",
+      "kind": "enterprise",
+      "ats": [
+        {
+          "kind": "workday",
+          "host": "msd.wd5.myworkdayjobs.com",
+          "tenant": "msd",
+          "site": "SearchJobs"
+        }
+      ],
+      "verify": true,
+      "why": "2026-12-22: India postings on its own Workday careers site found by web search; live after the first read"
+    },
+    {
+      "name": "Sanofi",
+      "domain": "sanofi.com",
+      "kind": "enterprise",
+      "ats": [
+        {
+          "kind": "workday",
+          "host": "sanofi.wd3.myworkdayjobs.com",
+          "tenant": "sanofi",
+          "site": "SanofiCareers"
+        }
+      ],
+      "verify": true,
+      "why": "2026-12-22: India postings on its own Workday careers site found by web search; live after the first read"
+    },
+    {
+      "name": "Takeda",
+      "domain": "takeda.com",
+      "kind": "enterprise",
+      "ats": [
+        {
+          "kind": "workday",
+          "host": "takeda.wd3.myworkdayjobs.com",
+          "tenant": "takeda",
+          "site": "External"
+        }
+      ],
+      "verify": true,
+      "why": "2026-12-22: India postings on its own Workday careers site found by web search; live after the first read"
+    },
+    {
+      "name": "IQVIA",
+      "domain": "iqvia.com",
+      "kind": "enterprise",
+      "ats": [
+        {
+          "kind": "workday",
+          "host": "iqvia.wd1.myworkdayjobs.com",
+          "tenant": "iqvia",
+          "site": "IQVIA"
+        }
+      ],
+      "verify": true,
+      "why": "2026-12-22: India postings on its own Workday careers site found by web search; live after the first read"
+    },
+    {
+      "name": "Cigna (Evernorth)",
+      "domain": "cigna.com",
+      "kind": "enterprise",
+      "ats": [
+        {
+          "kind": "workday",
+          "host": "cigna.wd5.myworkdayjobs.com",
+          "tenant": "cigna",
+          "site": "cignacareers"
+        }
+      ],
+      "verify": true,
+      "why": "2026-12-22: India postings on its own Workday careers site found by web search; live after the first read"
+    },
+    {
+      "name": "Cardinal Health",
+      "domain": "cardinalhealth.com",
+      "kind": "enterprise",
+      "ats": [
+        {
+          "kind": "workday",
+          "host": "cardinalhealth.wd1.myworkdayjobs.com",
+          "tenant": "cardinalhealth",
+          "site": "EXT"
+        }
+      ],
+      "verify": true,
+      "why": "2026-12-22: India postings on its own Workday careers site found by web search; live after the first read"
+    },
+    {
+      "name": "McKesson",
+      "domain": "mckesson.com",
+      "kind": "enterprise",
+      "ats": [
+        {
+          "kind": "workday",
+          "host": "mckesson.wd3.myworkdayjobs.com",
+          "tenant": "mckesson",
+          "site": "External_Careers"
+        }
+      ],
+      "verify": true,
+      "why": "2026-12-22: India postings on its own Workday careers site found by web search; live after the first read"
+    },
+    {
+      "name": "Airbus",
+      "domain": "airbus.com",
+      "kind": "enterprise",
+      "ats": [
+        {
+          "kind": "workday",
+          "host": "ag.wd3.myworkdayjobs.com",
+          "tenant": "ag",
+          "site": "Airbus"
+        }
+      ],
+      "verify": true,
+      "why": "2026-12-22: India postings on its own Workday careers site found by web search; live after the first read"
+    },
+    {
+      "name": "Rolls-Royce",
+      "domain": "rolls-royce.com",
+      "kind": "enterprise",
+      "ats": [
+        {
+          "kind": "workday",
+          "host": "rollsroyce.wd3.myworkdayjobs.com",
+          "tenant": "rollsroyce",
+          "site": "professional"
+        }
+      ],
+      "verify": true,
+      "why": "2026-12-22: India postings on its own Workday careers site found by web search; live after the first read"
+    },
+    {
+      "name": "Rockwell Automation",
+      "domain": "rockwellautomation.com",
+      "kind": "enterprise",
+      "ats": [
+        {
+          "kind": "workday",
+          "host": "rockwellautomation.wd1.myworkdayjobs.com",
+          "tenant": "rockwellautomation",
+          "site": "External_Rockwell_Automation"
+        }
+      ],
+      "verify": true,
+      "why": "2026-12-22: India postings on its own Workday careers site found by web search; live after the first read"
+    },
+    {
+      "name": "Johnson Controls",
+      "domain": "johnsoncontrols.com",
+      "kind": "enterprise",
+      "ats": [
+        {
+          "kind": "workday",
+          "host": "jci.wd5.myworkdayjobs.com",
+          "tenant": "jci",
+          "site": "JCI"
+        }
+      ],
+      "verify": true,
+      "why": "2026-12-22: India postings on its own Workday careers site found by web search; live after the first read"
+    },
+    {
+      "name": "KONE",
+      "domain": "kone.com",
+      "kind": "enterprise",
+      "ats": [
+        {
+          "kind": "workday",
+          "host": "kone.wd3.myworkdayjobs.com",
+          "tenant": "kone",
+          "site": "Careers"
+        }
+      ],
+      "verify": true,
+      "why": "2026-12-22: India postings on its own Workday careers site found by web search; live after the first read"
+    },
+    {
+      "name": "Otis",
+      "domain": "otis.com",
+      "kind": "enterprise",
+      "ats": [
+        {
+          "kind": "workday",
+          "host": "otis.wd5.myworkdayjobs.com",
+          "tenant": "otis",
+          "site": "REC_Ext_Gateway"
+        }
+      ],
+      "verify": true,
+      "why": "2026-12-22: India postings on its own Workday careers site found by web search; live after the first read"
+    },
+    {
+      "name": "Aptiv",
+      "domain": "aptiv.com",
+      "kind": "enterprise",
+      "ats": [
+        {
+          "kind": "workday",
+          "host": "aptiv.wd5.myworkdayjobs.com",
+          "tenant": "aptiv",
+          "site": "APTIV_CAREERS"
+        }
+      ],
+      "verify": true,
+      "why": "2026-12-22: India postings on its own Workday careers site found by web search; live after the first read"
+    },
+    {
+      "name": "Magna",
+      "domain": "magna.com",
+      "kind": "enterprise",
+      "ats": [
+        {
+          "kind": "workday",
+          "host": "magna.wd3.myworkdayjobs.com",
+          "tenant": "magna",
+          "site": "Magna"
+        }
+      ],
+      "verify": true,
+      "why": "2026-12-22: India postings on its own Workday careers site found by web search; live after the first read"
+    },
+    {
+      "name": "Nissan Digital",
+      "domain": "nissan-global.com",
+      "kind": "enterprise",
+      "ats": [
+        {
+          "kind": "workday",
+          "host": "alliance.wd3.myworkdayjobs.com",
+          "tenant": "alliance",
+          "site": "nissanjobs"
+        }
+      ],
+      "verify": true,
+      "why": "2026-12-22: India postings on its own Workday careers site found by web search; live after the first read"
+    },
+    {
+      "name": "Cubic",
+      "domain": "cubic.com",
+      "kind": "enterprise",
+      "ats": [
+        {
+          "kind": "workday",
+          "host": "cubic.wd1.myworkdayjobs.com",
+          "tenant": "cubic",
+          "site": "cubic_global_careers"
+        }
+      ],
+      "verify": true,
+      "why": "2026-12-22: India postings on its own Workday careers site found by web search; live after the first read"
+    },
+    {
+      "name": "Chevron",
+      "domain": "chevron.com",
+      "kind": "enterprise",
+      "ats": [
+        {
+          "kind": "workday",
+          "host": "chevron.wd5.myworkdayjobs.com",
+          "tenant": "chevron",
+          "site": "jobs"
+        }
+      ],
+      "verify": true,
+      "why": "2026-12-22: India postings on its own Workday careers site found by web search; live after the first read"
+    },
+    {
+      "name": "Dow",
+      "domain": "dow.com",
+      "kind": "enterprise",
+      "ats": [
+        {
+          "kind": "workday",
+          "host": "dow.wd1.myworkdayjobs.com",
+          "tenant": "dow",
+          "site": "ExternalCareers"
+        }
+      ],
+      "verify": true,
+      "why": "2026-12-22: India postings on its own Workday careers site found by web search; live after the first read"
+    },
+    {
+      "name": "AB InBev GCC India",
+      "domain": "ab-inbev.com",
+      "kind": "enterprise",
+      "ats": [
+        {
+          "kind": "workday",
+          "host": "wd1.myworkdaysite.com",
+          "tenant": "abinbev",
+          "site": "ind"
+        }
+      ],
+      "verify": true,
+      "why": "2026-12-22: India postings on its own Workday careers site found by web search; live after the first read"
+    },
+    {
+      "name": "JLL",
+      "domain": "jll.com",
+      "kind": "enterprise",
+      "ats": [
+        {
+          "kind": "workday",
+          "host": "jll.wd1.myworkdayjobs.com",
+          "tenant": "jll",
+          "site": "jllcareers"
+        }
+      ],
+      "verify": true,
+      "why": "2026-12-22: India postings on its own Workday careers site found by web search; live after the first read"
+    },
+    {
+      "name": "United Airlines",
+      "domain": "united.com",
+      "kind": "enterprise",
+      "ats": [
+        {
+          "kind": "workday",
+          "host": "united.wd108.myworkdayjobs.com",
+          "tenant": "united",
+          "site": "India_External"
+        }
+      ],
+      "verify": true,
+      "why": "2026-12-22: India postings on its own Workday careers site found by web search; live after the first read"
+    },
+    {
+      "name": "Advance Auto Parts",
+      "domain": "advanceautoparts.com",
+      "kind": "enterprise",
+      "ats": [
+        {
+          "kind": "workday",
+          "host": "advanceauto.wd5.myworkdayjobs.com",
+          "tenant": "advanceauto",
+          "site": "AdvanceExternalCareers"
+        }
+      ],
+      "verify": true,
+      "why": "2026-12-22: India postings on its own Workday careers site found by web search; live after the first read"
+    },
+    {
+      "name": "Ingram Micro",
+      "domain": "ingrammicro.com",
+      "kind": "enterprise",
+      "ats": [
+        {
+          "kind": "workday",
+          "host": "ingrammicro.wd5.myworkdayjobs.com",
+          "tenant": "ingrammicro",
+          "site": "IngramMicro"
+        }
+      ],
+      "verify": true,
+      "why": "2026-12-22: India postings on its own Workday careers site found by web search; live after the first read"
+    },
+    {
+      "name": "Toro",
+      "domain": "toro.com",
+      "kind": "enterprise",
+      "ats": [
+        {
+          "kind": "workday",
+          "host": "ttc.wd1.myworkdayjobs.com",
+          "tenant": "ttc",
+          "site": "Toro_External_Careers"
+        }
+      ],
+      "verify": true,
+      "why": "2026-12-22: India postings on its own Workday careers site found by web search; live after the first read"
+    },
+    {
+      "name": "RELX (Elsevier)",
+      "domain": "elsevier.com",
+      "kind": "product",
+      "ats": [
+        {
+          "kind": "workday",
+          "host": "relx.wd3.myworkdayjobs.com",
+          "tenant": "relx",
+          "site": "ElsevierJobs"
+        }
+      ],
+      "verify": true,
+      "why": "2026-12-22: India postings on its own Workday careers site found by web search; live after the first read"
+    },
+    {
+      "name": "LexisNexis",
+      "domain": "lexisnexis.com",
+      "kind": "product",
+      "ats": [
+        {
+          "kind": "workday",
+          "host": "relx.wd3.myworkdayjobs.com",
+          "tenant": "relx",
+          "site": "LexisNexisLegal"
+        }
+      ],
+      "verify": true,
+      "why": "2026-12-22: India postings on its own Workday careers site found by web search; live after the first read"
+    },
+    {
+      "name": "PwC",
+      "domain": "pwc.com",
+      "kind": "services",
+      "ats": [
+        {
+          "kind": "workday",
+          "host": "pwc.wd3.myworkdayjobs.com",
+          "tenant": "pwc",
+          "site": "Global_Campus_Careers"
+        }
+      ],
+      "verify": true,
+      "why": "2026-12-22: India postings on its own Workday careers site found by web search; live after the first read"
+    },
+    {
+      "name": "JPMorganChase",
+      "domain": "jpmorganchase.com",
+      "kind": "fintech",
+      "ats": [
+        {
+          "kind": "oracle",
+          "host": "jpmc.fa.oraclecloud.com",
+          "site": "CX_1001"
+        }
+      ],
+      "verify": true,
+      "why": "2026-12-22: its own Oracle Recruiting careers site found by web search; live after the first read"
+    },
+    {
+      "name": "Oracle",
+      "domain": "oracle.com",
+      "kind": "big-tech",
+      "ats": [
+        {
+          "kind": "oracle",
+          "host": "eeho.fa.us2.oraclecloud.com",
+          "site": "jobsearch",
+          "siteNumber": "CX_45001"
+        }
+      ],
+      "verify": true,
+      "why": "2026-12-22: its own Oracle Recruiting careers site found by web search; live after the first read"
+    },
+    {
+      "name": "Texas Instruments",
+      "domain": "ti.com",
+      "kind": "big-tech",
+      "ats": [
+        {
+          "kind": "oracle",
+          "host": "edbz.fa.us2.oraclecloud.com",
+          "site": "CX"
+        }
+      ],
+      "verify": true,
+      "why": "2026-12-22: its own Oracle Recruiting careers site found by web search; live after the first read"
+    },
+    {
+      "name": "Nokia",
+      "domain": "nokia.com",
+      "kind": "big-tech",
+      "ats": [
+        {
+          "kind": "oracle",
+          "host": "fa-evmr-saasfaprod1.fa.ocs.oraclecloud.com",
+          "site": "CX_1"
+        }
+      ],
+      "verify": true,
+      "why": "2026-12-22: its own Oracle Recruiting careers site found by web search; live after the first read"
+    },
+    {
+      "name": "Fortinet",
+      "domain": "fortinet.com",
+      "kind": "product",
+      "ats": [
+        {
+          "kind": "oracle",
+          "host": "edel.fa.us2.oraclecloud.com",
+          "site": "CX_2001"
+        }
+      ],
+      "verify": true,
+      "why": "2026-12-22: its own Oracle Recruiting careers site found by web search; live after the first read"
+    },
+    {
+      "name": "Honeywell",
+      "domain": "honeywell.com",
+      "kind": "enterprise",
+      "ats": [
+        {
+          "kind": "oracle",
+          "host": "ibqbjb.fa.ocs.oraclecloud.com",
+          "site": "Honeywell"
+        }
+      ],
+      "verify": true,
+      "why": "2026-12-22: its own Oracle Recruiting careers site found by web search; live after the first read"
+    },
+    {
+      "name": "Honeywell Aerospace",
+      "domain": "aerospace.honeywell.com",
+      "kind": "enterprise",
+      "ats": [
+        {
+          "kind": "oracle",
+          "host": "icfcjb.fa.ocs.oraclecloud.com",
+          "site": "Aerospace"
+        }
+      ],
+      "verify": true,
+      "why": "2026-12-22: its own Oracle Recruiting careers site found by web search; live after the first read"
+    },
+    {
+      "name": "Kotak Mahindra Bank",
+      "domain": "kotak.com",
+      "kind": "fintech",
+      "ats": [
+        {
+          "kind": "oracle",
+          "host": "hcbt.fa.em2.oraclecloud.com",
+          "site": "CX_1001"
+        }
+      ],
+      "verify": true,
+      "why": "2026-12-22: its own Oracle Recruiting careers site found by web search; live after the first read"
+    },
+    {
+      "name": "EXL",
+      "domain": "exlservice.com",
+      "kind": "services",
+      "ats": [
+        {
+          "kind": "oracle",
+          "host": "fa-ewjt-saasfaprod1.fa.ocs.oraclecloud.com",
+          "site": "CX_2"
+        }
+      ],
+      "verify": true,
+      "why": "2026-12-22: its own Oracle Recruiting careers site found by web search; live after the first read"
+    },
+    {
+      "name": "Bristlecone",
+      "domain": "bristlecone.com",
+      "kind": "services",
+      "ats": [
+        {
+          "kind": "oracle",
+          "host": "iaagiz.fa.ocs.oraclecloud.com",
+          "site": "bristlecone-careers"
+        }
+      ],
+      "verify": true,
+      "why": "2026-12-22: its own Oracle Recruiting careers site found by web search; live after the first read"
+    },
+    {
+      "name": "Citco",
+      "domain": "citco.com",
+      "kind": "fintech",
+      "ats": [
+        {
+          "kind": "oracle",
+          "host": "fa-euxc-saasfaprod1.fa.ocs.oraclecloud.com",
+          "site": "CX_1"
+        }
+      ],
+      "verify": true,
+      "why": "2026-12-22: its own Oracle Recruiting careers site found by web search; live after the first read"
+    },
+    {
+      "name": "DTCC",
+      "domain": "dtcc.com",
+      "kind": "fintech",
+      "ats": [
+        {
+          "kind": "oracle",
+          "host": "ebxr.fa.us2.oraclecloud.com",
+          "site": "CX_1"
+        }
+      ],
+      "verify": true,
+      "why": "2026-12-22: its own Oracle Recruiting careers site found by web search; live after the first read"
+    },
+    {
+      "name": "Emerson",
+      "domain": "emerson.com",
+      "kind": "enterprise",
+      "ats": [
+        {
+          "kind": "oracle",
+          "host": "hdjq.fa.us2.oraclecloud.com",
+          "site": "CX_1"
+        }
+      ],
+      "verify": true,
+      "why": "2026-12-22: its own Oracle Recruiting careers site found by web search; live after the first read"
+    },
+    {
+      "name": "Vertiv",
+      "domain": "vertiv.com",
+      "kind": "enterprise",
+      "ats": [
+        {
+          "kind": "oracle",
+          "host": "egup.fa.us2.oraclecloud.com",
+          "site": "CX"
+        }
+      ],
+      "verify": true,
+      "why": "2026-12-22: its own Oracle Recruiting careers site found by web search; live after the first read"
+    },
+    {
+      "name": "Verint",
+      "domain": "verint.com",
+      "kind": "product",
+      "ats": [
+        {
+          "kind": "oracle",
+          "host": "fa-epcb-saasfaprod1.fa.ocs.oraclecloud.com",
+          "site": "CX"
+        }
+      ],
+      "verify": true,
+      "why": "2026-12-22: its own Oracle Recruiting careers site found by web search; live after the first read"
+    },
+    {
+      "name": "IGT Solutions",
+      "domain": "igtsolutions.com",
+      "kind": "services",
+      "ats": [
+        {
+          "kind": "oracle",
+          "host": "igtsolutions-iadriz.fa.ocs.oraclecloud.com",
+          "site": "IGTCareers"
+        }
+      ],
+      "verify": true,
+      "why": "2026-12-22: its own Oracle Recruiting careers site found by web search; live after the first read"
+    },
+    {
+      "name": "Liquidity Services",
+      "domain": "liquidityservices.com",
+      "kind": "product",
+      "ats": [
+        {
+          "kind": "oracle",
+          "host": "ebwi.fa.us2.oraclecloud.com",
+          "site": "careers-liquidityservices"
+        }
+      ],
+      "verify": true,
+      "why": "2026-12-22: its own Oracle Recruiting careers site found by web search; live after the first read"
+    },
+    {
+      "name": "DNV",
+      "domain": "dnv.com",
+      "kind": "enterprise",
+      "ats": [
+        {
+          "kind": "oracle",
+          "host": "ecyq.fa.em2.oraclecloud.com",
+          "site": "CX_1"
+        }
+      ],
+      "verify": true,
+      "why": "2026-12-22: its own Oracle Recruiting careers site found by web search; live after the first read"
+    },
+    {
+      "name": "Fluxon",
+      "domain": "fluxon.com",
+      "kind": "product",
+      "ats": [
+        {
+          "kind": "greenhouse",
+          "slug": "fluxon"
+        }
+      ],
+      "verify": true,
+      "why": "2026-12-22: the board's own postings name the company (web search); live after the first read"
+    },
+    {
+      "name": "CommerceIQ",
+      "domain": "commerceiq.ai",
+      "kind": "product",
+      "ats": [
+        {
+          "kind": "greenhouse",
+          "slug": "commerceiq"
+        }
+      ],
+      "verify": true,
+      "why": "2026-12-22: the board's own postings name the company (web search); live after the first read"
+    },
+    {
+      "name": "Dialpad",
+      "domain": "dialpad.com",
+      "kind": "product",
+      "ats": [
+        {
+          "kind": "greenhouse",
+          "slug": "dialpad"
+        }
+      ],
+      "verify": true,
+      "why": "2026-12-22: the board's own postings name the company (web search); live after the first read"
+    },
+    {
+      "name": "Instawork",
+      "domain": "instawork.com",
+      "kind": "product",
+      "ats": [
+        {
+          "kind": "greenhouse",
+          "slug": "instawork"
+        }
+      ],
+      "verify": true,
+      "why": "2026-12-22: the board's own postings name the company (web search); live after the first read"
+    },
+    {
+      "name": "Degreed",
+      "domain": "degreed.com",
+      "kind": "product",
+      "ats": [
+        {
+          "kind": "greenhouse",
+          "slug": "degreed"
+        }
+      ],
+      "verify": true,
+      "why": "2026-12-22: the board's own postings name the company (web search); live after the first read"
+    },
+    {
+      "name": "Konovo",
+      "domain": "konovo.com",
+      "kind": "product",
+      "ats": [
+        {
+          "kind": "greenhouse",
+          "slug": "konovo"
+        }
+      ],
+      "verify": true,
+      "why": "2026-12-22: the board's own postings name the company (web search); live after the first read"
+    },
+    {
+      "name": "EarnIn",
+      "domain": "earnin.com",
+      "kind": "product",
+      "ats": [
+        {
+          "kind": "greenhouse",
+          "slug": "earnin"
+        }
+      ],
+      "verify": true,
+      "why": "2026-12-22: the board's own postings name the company (web search); live after the first read"
+    },
+    {
+      "name": "Envoy Global",
+      "domain": "envoyglobal.com",
+      "kind": "product",
+      "ats": [
+        {
+          "kind": "greenhouse",
+          "slug": "envoyglobalinc"
+        }
+      ],
+      "verify": true,
+      "why": "2026-12-22: the board's own postings name the company (web search); live after the first read"
+    },
+    {
+      "name": "DoorDash India",
+      "domain": "doordash.com",
+      "kind": "product",
+      "ats": [
+        {
+          "kind": "greenhouse",
+          "slug": "doordashindia"
+        }
+      ],
+      "verify": true,
+      "why": "2026-12-22: the board's own postings name the company (web search); live after the first read"
+    },
+    {
+      "name": "Definian",
+      "domain": "definian.com",
+      "kind": "product",
+      "ats": [
+        {
+          "kind": "greenhouse",
+          "slug": "definian"
+        }
+      ],
+      "verify": true,
+      "why": "2026-12-22: the board's own postings name the company (web search); live after the first read"
+    },
+    {
+      "name": "GHX",
+      "domain": "ghx.com",
+      "kind": "product",
+      "ats": [
+        {
+          "kind": "greenhouse",
+          "slug": "globalhealthcareexchangeinc"
+        }
+      ],
+      "verify": true,
+      "why": "2026-12-22: the board's own postings name the company (web search); live after the first read"
+    },
+    {
+      "name": "Truveta",
+      "domain": "truveta.com",
+      "kind": "product",
+      "ats": [
+        {
+          "kind": "greenhouse",
+          "slug": "truveta"
+        }
+      ],
+      "verify": true,
+      "why": "2026-12-22: the board's own postings name the company (web search); live after the first read"
+    },
+    {
+      "name": "Deliveroo",
+      "domain": "deliveroo.co.uk",
+      "kind": "product",
+      "ats": [
+        {
+          "kind": "greenhouse",
+          "slug": "deliveroo"
+        }
+      ],
+      "verify": true,
+      "why": "2026-12-22: the board's own postings name the company (web search); live after the first read"
+    },
+    {
+      "name": "Fictiv",
+      "domain": "fictiv.com",
+      "kind": "product",
+      "ats": [
+        {
+          "kind": "greenhouse",
+          "slug": "fictiv"
+        }
+      ],
+      "verify": true,
+      "why": "2026-12-22: the board's own postings name the company (web search); live after the first read"
+    },
+    {
+      "name": "Sonatus",
+      "domain": "sonatus.com",
+      "kind": "product",
+      "ats": [
+        {
+          "kind": "greenhouse",
+          "slug": "sonatus"
+        }
+      ],
+      "verify": true,
+      "why": "2026-12-22: the board's own postings name the company (web search); live after the first read"
+    },
+    {
+      "name": "DeepIntent",
+      "domain": "deepintent.com",
+      "kind": "product",
+      "ats": [
+        {
+          "kind": "greenhouse",
+          "slug": "deepintent"
+        }
+      ],
+      "verify": true,
+      "why": "2026-12-22: the board's own postings name the company (web search); live after the first read"
+    },
+    {
+      "name": "Arkose Labs",
+      "domain": "arkoselabs.com",
+      "kind": "product",
+      "ats": [
+        {
+          "kind": "greenhouse",
+          "slug": "arkoselabs"
+        }
+      ],
+      "verify": true,
+      "why": "2026-12-22: the board's own postings name the company (web search); live after the first read"
+    },
+    {
+      "name": "Ethernovia",
+      "domain": "ethernovia.com",
+      "kind": "product",
+      "ats": [
+        {
+          "kind": "greenhouse",
+          "slug": "ethernovia"
+        }
+      ],
+      "verify": true,
+      "why": "2026-12-22: the board's own postings name the company (web search); live after the first read"
+    },
+    {
+      "name": "NeuraFlash",
+      "domain": "neuraflash.com",
+      "kind": "product",
+      "ats": [
+        {
+          "kind": "greenhouse",
+          "slug": "neuraflash"
+        }
+      ],
+      "verify": true,
+      "why": "2026-12-22: the board's own postings name the company (web search); live after the first read"
+    },
+    {
+      "name": "DevRev",
+      "domain": "devrev.ai",
+      "kind": "product",
+      "ats": [
+        {
+          "kind": "greenhouse",
+          "slug": "devrev"
+        }
+      ],
+      "verify": true,
+      "why": "2026-12-22: the board's own postings name the company (web search); live after the first read"
+    },
+    {
+      "name": "PayPay India",
+      "domain": "paypay.ne.jp",
+      "kind": "product",
+      "ats": [
+        {
+          "kind": "greenhouse",
+          "slug": "pay2dc"
+        }
+      ],
+      "verify": true,
+      "why": "2026-12-22: the board's own postings name the company (web search); live after the first read"
+    },
+    {
+      "name": "Capco",
+      "domain": "capco.com",
+      "kind": "product",
+      "ats": [
+        {
+          "kind": "greenhouse",
+          "slug": "capco"
+        }
+      ],
+      "verify": true,
+      "why": "2026-12-22: the board's own postings name the company (web search); live after the first read"
+    },
+    {
+      "name": "Verifone",
+      "domain": "verifone.com",
+      "kind": "product",
+      "ats": [
+        {
+          "kind": "greenhouse",
+          "slug": "verifone"
+        }
+      ],
+      "verify": true,
+      "why": "2026-12-22: the board's own postings name the company (web search); live after the first read"
+    },
+    {
+      "name": "Vonage",
+      "domain": "vonage.com",
+      "kind": "product",
+      "ats": [
+        {
+          "kind": "greenhouse",
+          "slug": "vonage"
+        }
+      ],
+      "verify": true,
+      "why": "2026-12-22: the board's own postings name the company (web search); live after the first read"
+    },
+    {
+      "name": "Verve",
+      "domain": "verve.com",
+      "kind": "product",
+      "ats": [
+        {
+          "kind": "greenhouse",
+          "slug": "verve"
+        }
+      ],
+      "verify": true,
+      "why": "2026-12-22: the board's own postings name the company (web search); live after the first read"
+    },
+    {
+      "name": "Atomicwork",
+      "domain": "atomicwork.com",
+      "kind": "product",
+      "ats": [
+        {
+          "kind": "greenhouse",
+          "slug": "atomicwork"
+        }
+      ],
+      "verify": true,
+      "why": "2026-12-22: the board's own postings name the company (web search); live after the first read"
+    },
+    {
+      "name": "Everpure (Pure Storage)",
+      "domain": "purestorage.com",
+      "kind": "product",
+      "ats": [
+        {
+          "kind": "greenhouse",
+          "slug": "purestorage"
+        }
+      ],
+      "verify": true,
+      "why": "2026-12-22: the board's own postings name the company (web search); live after the first read"
+    },
+    {
+      "name": "The Trade Desk",
+      "domain": "thetradedesk.com",
+      "kind": "product",
+      "ats": [
+        {
+          "kind": "greenhouse",
+          "slug": "thetradedesk"
+        }
+      ],
+      "verify": true,
+      "why": "2026-12-22: the board's own postings name the company (web search); live after the first read"
+    },
+    {
+      "name": "Zimperium",
+      "domain": "zimperium.com",
+      "kind": "product",
+      "ats": [
+        {
+          "kind": "lever",
+          "slug": "zimperium"
+        }
+      ],
+      "verify": true,
+      "why": "2026-12-22: the board's own postings name the company (web search); live after the first read"
+    },
+    {
+      "name": "Acceldata",
+      "domain": "acceldata.io",
+      "kind": "product",
+      "ats": [
+        {
+          "kind": "lever",
+          "slug": "acceldata"
+        }
+      ],
+      "verify": true,
+      "why": "2026-12-22: the board's own postings name the company (web search); live after the first read"
+    },
+    {
+      "name": "Endpoint Clinical",
+      "domain": "endpointclinical.com",
+      "kind": "product",
+      "ats": [
+        {
+          "kind": "lever",
+          "slug": "endpointclinical"
+        }
+      ],
+      "verify": true,
+      "why": "2026-12-22: the board's own postings name the company (web search); live after the first read"
+    },
+    {
+      "name": "Saviynt",
+      "domain": "saviynt.com",
+      "kind": "product",
+      "ats": [
+        {
+          "kind": "lever",
+          "slug": "saviynt"
+        }
+      ],
+      "verify": true,
+      "why": "2026-12-22: the board's own postings name the company (web search); live after the first read"
+    },
+    {
+      "name": "Smarsh",
+      "domain": "smarsh.com",
+      "kind": "product",
+      "ats": [
+        {
+          "kind": "lever",
+          "slug": "smarsh"
+        }
+      ],
+      "verify": true,
+      "why": "2026-12-22: the board's own postings name the company (web search); live after the first read"
+    },
+    {
+      "name": "Kobie",
+      "domain": "kobie.com",
+      "kind": "product",
+      "ats": [
+        {
+          "kind": "lever",
+          "slug": "kobie"
+        }
+      ],
+      "verify": true,
+      "why": "2026-12-22: the board's own postings name the company (web search); live after the first read"
+    },
+    {
+      "name": "Acron Aviation",
+      "domain": "acronaviation.com",
+      "kind": "product",
+      "ats": [
+        {
+          "kind": "lever",
+          "slug": "acronaviation"
+        }
+      ],
+      "verify": true,
+      "why": "2026-12-22: the board's own postings name the company (web search); live after the first read"
+    },
+    {
+      "name": "Beghou Consulting",
+      "domain": "beghouconsulting.com",
+      "kind": "product",
+      "ats": [
+        {
+          "kind": "lever",
+          "slug": "beghouconsulting"
+        }
+      ],
+      "verify": true,
+      "why": "2026-12-22: the board's own postings name the company (web search); live after the first read"
+    },
+    {
+      "name": "Smart Working Solutions",
+      "domain": "smartworking.io",
+      "kind": "product",
+      "ats": [
+        {
+          "kind": "lever",
+          "slug": "smart-working-solutions"
+        }
+      ],
+      "verify": true,
+      "why": "2026-12-22: the board's own postings name the company (web search); live after the first read"
+    },
+    {
+      "name": "Brillio",
+      "domain": "brillio.com",
+      "kind": "product",
+      "ats": [
+        {
+          "kind": "lever",
+          "slug": "brillio-2"
+        }
+      ],
+      "verify": true,
+      "why": "2026-12-22: the board's own postings name the company (web search); live after the first read"
+    },
+    {
+      "name": "Entrata",
+      "domain": "entrata.com",
+      "kind": "product",
+      "ats": [
+        {
+          "kind": "lever",
+          "slug": "entrata"
+        }
+      ],
+      "verify": true,
+      "why": "2026-12-22: the board's own postings name the company (web search); live after the first read"
+    },
+    {
+      "name": "Dun & Bradstreet",
+      "domain": "dnb.com",
+      "kind": "product",
+      "ats": [
+        {
+          "kind": "lever",
+          "slug": "dnb"
+        }
+      ],
+      "verify": true,
+      "why": "2026-12-22: the board's own postings name the company (web search); live after the first read"
+    },
+    {
+      "name": "Resilinc",
+      "domain": "resilinc.com",
+      "kind": "product",
+      "ats": [
+        {
+          "kind": "lever",
+          "slug": "resilinc"
+        }
+      ],
+      "verify": true,
+      "why": "2026-12-22: the board's own postings name the company (web search); live after the first read"
+    },
+    {
+      "name": "ION Group",
+      "domain": "iongroup.com",
+      "kind": "product",
+      "ats": [
+        {
+          "kind": "lever",
+          "slug": "ion"
+        }
+      ],
+      "verify": true,
+      "why": "2026-12-22: the board's own postings name the company (web search); live after the first read"
+    },
+    {
+      "name": "Lingaro",
+      "domain": "lingarogroup.com",
+      "kind": "product",
+      "ats": [
+        {
+          "kind": "lever",
+          "slug": "lingarogroup"
+        }
+      ],
+      "verify": true,
+      "why": "2026-12-22: the board's own postings name the company (web search); live after the first read"
+    },
+    {
+      "name": "HighLevel",
+      "domain": "gohighlevel.com",
+      "kind": "product",
+      "ats": [
+        {
+          "kind": "lever",
+          "slug": "gohighlevel"
+        }
+      ],
+      "verify": true,
+      "why": "2026-12-22: the board's own postings name the company (web search); live after the first read"
+    },
+    {
+      "name": "Neuron7",
+      "domain": "neuron7.ai",
+      "kind": "product",
+      "ats": [
+        {
+          "kind": "lever",
+          "slug": "neuron7"
+        }
+      ],
+      "verify": true,
+      "why": "2026-12-22: the board's own postings name the company (web search); live after the first read"
+    },
+    {
+      "name": "AiPrise",
+      "domain": "aiprise.com",
+      "kind": "product",
+      "ats": [
+        {
+          "kind": "ashby",
+          "slug": "aiprise"
+        }
+      ],
+      "verify": true,
+      "why": "2026-12-22: the board's own postings name the company (web search); live after the first read"
+    },
+    {
+      "name": "Ema",
+      "domain": "ema.ai",
+      "kind": "product",
+      "ats": [
+        {
+          "kind": "ashby",
+          "slug": "ema"
+        }
+      ],
+      "verify": true,
+      "why": "2026-12-22: the board's own postings name the company (web search); live after the first read"
+    },
+    {
+      "name": "Parspec",
+      "domain": "parspec.io",
+      "kind": "product",
+      "ats": [
+        {
+          "kind": "ashby",
+          "slug": "parspec"
+        }
+      ],
+      "verify": true,
+      "why": "2026-12-22: the board's own postings name the company (web search); live after the first read"
+    },
+    {
+      "name": "Reo.Dev",
+      "domain": "reo.dev",
+      "kind": "product",
+      "ats": [
+        {
+          "kind": "ashby",
+          "slug": "reo-dev"
+        }
+      ],
+      "verify": true,
+      "why": "2026-12-22: the board's own postings name the company (web search); live after the first read"
+    },
+    {
+      "name": "Axelera AI",
+      "domain": "axelera.ai",
+      "kind": "product",
+      "ats": [
+        {
+          "kind": "ashby",
+          "slug": "axelera"
+        }
+      ],
+      "verify": true,
+      "why": "2026-12-22: the board's own postings name the company (web search); live after the first read"
+    },
+    {
+      "name": "qlub",
+      "domain": "qlub.io",
+      "kind": "product",
+      "ats": [
+        {
+          "kind": "ashby",
+          "slug": "qlub"
+        }
+      ],
+      "verify": true,
+      "why": "2026-12-22: the board's own postings name the company (web search); live after the first read"
+    },
+    {
+      "name": "CertifyOS",
+      "domain": "certifyos.com",
+      "kind": "product",
+      "ats": [
+        {
+          "kind": "ashby",
+          "slug": "certifyos"
+        }
+      ],
+      "verify": true,
+      "why": "2026-12-22: the board's own postings name the company (web search); live after the first read"
+    },
+    {
+      "name": "Secfix",
+      "domain": "secfix.com",
+      "kind": "product",
+      "ats": [
+        {
+          "kind": "ashby",
+          "slug": "secfix"
+        }
+      ],
+      "verify": true,
+      "why": "2026-12-22: the board's own postings name the company (web search); live after the first read"
+    },
+    {
+      "name": "Certa",
+      "domain": "certa.ai",
+      "kind": "product",
+      "ats": [
+        {
+          "kind": "ashby",
+          "slug": "Certa"
+        }
+      ],
+      "verify": true,
+      "why": "2026-12-22: the board's own postings name the company (web search); live after the first read"
+    },
+    {
+      "name": "Ciroos",
+      "domain": "ciroos.ai",
+      "kind": "product",
+      "ats": [
+        {
+          "kind": "ashby",
+          "slug": "ciroos"
+        }
+      ],
+      "verify": true,
+      "why": "2026-12-22: the board's own postings name the company (web search); live after the first read"
+    },
+    {
+      "name": "SPAN",
+      "domain": "span.io",
+      "kind": "product",
+      "ats": [
+        {
+          "kind": "ashby",
+          "slug": "span"
+        }
+      ],
+      "verify": true,
+      "why": "2026-12-22: the board's own postings name the company (web search); live after the first read"
+    },
+    {
+      "name": "NETGEAR",
+      "domain": "netgear.com",
+      "kind": "product",
+      "ats": [
+        {
+          "kind": "ashby",
+          "slug": "netgear"
+        }
+      ],
+      "verify": true,
+      "why": "2026-12-22: the board's own postings name the company (web search); live after the first read"
+    },
+    {
+      "name": "Glomopay",
+      "domain": "glomopay.com",
+      "kind": "product",
+      "ats": [
+        {
+          "kind": "ashby",
+          "slug": "glomo"
+        }
+      ],
+      "verify": true,
+      "why": "2026-12-22: the board's own postings name the company (web search); live after the first read"
+    },
+    {
+      "name": "PhonePe",
+      "domain": "phonepe.com",
+      "kind": "product",
+      "ats": [
+        {
+          "kind": "smartrecruiters",
+          "slug": "PHONEPELIMITED"
+        }
+      ],
+      "verify": true,
+      "why": "2026-12-22: the board's own postings name the company (web search); live after the first read"
+    },
+    {
+      "name": "Intuit",
+      "domain": "intuit.com",
+      "kind": "product",
+      "ats": [
+        {
+          "kind": "smartrecruiters",
+          "slug": "Intuit2"
+        }
+      ],
+      "verify": true,
+      "why": "2026-12-22: the board's own postings name the company (web search); live after the first read"
+    },
+    {
+      "name": "Procore",
+      "domain": "procore.com",
+      "kind": "product",
+      "ats": [
+        {
+          "kind": "smartrecruiters",
+          "slug": "ProcoreTechnologies"
+        }
+      ],
+      "verify": true,
+      "why": "2026-12-22: the board's own postings name the company (web search); live after the first read"
+    },
+    {
+      "name": "Palo Alto Networks",
+      "domain": "paloaltonetworks.com",
+      "kind": "product",
+      "ats": [
+        {
+          "kind": "smartrecruiters",
+          "slug": "PaloAltoNetworks2"
+        }
+      ],
+      "verify": true,
+      "why": "2026-12-22: the board's own postings name the company (web search); live after the first read"
+    },
+    {
+      "name": "Netcentric",
+      "domain": "netcentric.biz",
+      "kind": "product",
+      "ats": [
+        {
+          "kind": "smartrecruiters",
+          "slug": "Netcentric"
+        }
+      ],
+      "verify": true,
+      "why": "2026-12-22: the board's own postings name the company (web search); live after the first read"
+    },
+    {
+      "name": "Proximity Works",
+      "domain": "proximity.works",
+      "kind": "product",
+      "ats": [
+        {
+          "kind": "workable",
+          "slug": "prox-works"
+        }
+      ],
+      "verify": true,
+      "why": "2026-12-22: the board's own postings name the company (web search); live after the first read"
+    },
+    {
+      "name": "Mercari India",
+      "domain": "mercari.com",
+      "kind": "product",
+      "ats": [
+        {
+          "kind": "workable",
+          "slug": "mercari-india"
+        }
+      ],
+      "verify": true,
+      "why": "2026-12-22: the board's own postings name the company (web search); live after the first read"
+    },
+    {
+      "name": "GSSTech Group",
+      "domain": "gsstechgroup.com",
+      "kind": "product",
+      "ats": [
+        {
+          "kind": "workable",
+          "slug": "gsstech-group"
+        }
+      ],
+      "verify": true,
+      "why": "2026-12-22: the board's own postings name the company (web search); live after the first read"
+    },
+    {
+      "name": "Innovaccer",
+      "domain": "innovaccer.com",
+      "kind": "product",
+      "ats": [
+        {
+          "kind": "workable",
+          "slug": "innovaccer-analytics"
+        }
+      ],
+      "verify": true,
+      "why": "2026-12-22: the board's own postings name the company (web search); live after the first read"
+    },
+    {
+      "name": "Trexquant",
+      "domain": "trexquant.com",
+      "kind": "product",
+      "ats": [
+        {
+          "kind": "workable",
+          "slug": "trexquant"
+        }
+      ],
+      "verify": true,
+      "why": "2026-12-22: the board's own postings name the company (web search); live after the first read"
+    },
+    {
+      "name": "Trackier",
+      "domain": "trackier.com",
+      "kind": "product",
+      "ats": [
+        {
+          "kind": "workable",
+          "slug": "cloudstuff"
+        }
+      ],
+      "verify": true,
+      "why": "2026-12-22: the board's own postings name the company (web search); live after the first read"
+    },
+    {
+      "name": "YouTrip",
+      "domain": "you.co",
+      "kind": "product",
+      "ats": [
+        {
+          "kind": "workable",
+          "slug": "youtrip"
+        }
+      ],
+      "verify": true,
+      "why": "2026-12-22: the board's own postings name the company (web search); live after the first read"
     }
   ]
 }

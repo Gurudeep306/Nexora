@@ -210,7 +210,7 @@ process (667 MB before big boards were read incrementally).
   charges), a WhatsApp, Telegram or personal email contact, promises of daily
   income, a description under 200 characters, pay far from normal; the sweep
   adds a posting still open 150 days after it was posted and one title listed
-  12 or more times by a company. Flagged openings wait in **Admin → Jobs →
+  12 or more times by a company without requisition numbers of its own. Flagged openings wait in **Admin → Jobs →
   Check** (with a count on the tab and the overview); staff open the company's
   page and **Keep** or **Remove**. Nothing is hidden by a rule alone. A
   removal is kept in core by the opening's lasting key, so the same posting

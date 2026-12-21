@@ -72,25 +72,30 @@ async function recleanAll({ batch = 400 } = {}) {
 // of our own reading) is kept as it is.
 // 3 (2026-12-21): "L2/L3" in networking titles is not a job level; a
 // beginner word in a title no longer beats 3+ stated years.
-const FACTS_VERSION = 3;
+// 4 (2026-12-22): one exact pay figure is stored as both ends, a floor or a
+// top as one; the other readings of READER_VERSION 1 (pipeline.js). Openings
+// today's reader has already read in full are left alone.
+const FACTS_VERSION = 4;
 
 async function rereadFacts({ batch = 400 } = {}) {
   await ensureJobsSchema();
   const N = require('./normalize');
+  const { READER_VERSION } = require('./pipeline');
   const { plainText } = require('./text');
   const get1 = async (k) => (await all('SELECT value FROM jobs_settings WHERE key = ?', [k]))[0]?.value;
   const set1 = (k, v) => run('INSERT INTO jobs_settings (key, value) VALUES (?, ?) ON CONFLICT(key) DO UPDATE SET value = excluded.value', [k, String(v)]);
   if (Number(await get1('facts_v')) >= FACTS_VERSION) return { done: true, changed: 0 };
   const after = Number(await get1('facts_cursor')) || 0;
-  const rows = await all('SELECT id, title, type, level, exp_min, exp_max, exp_quote, pay_min, pay_max, pay_currency, pay_period, pay_quote, description_html FROM jobs_openings WHERE id > ? ORDER BY id LIMIT ?', [after, batch]);
+  const rows = await all('SELECT id, title, type, level, exp_min, exp_max, exp_quote, pay_min, pay_max, pay_currency, pay_period, pay_quote, reader_v, description_html FROM jobs_openings WHERE id > ? ORDER BY id LIMIT ?', [after, batch]);
   let changed = 0;
   for (const [i, r] of rows.entries()) {
     await breathe(i);
+    if ((r.reader_v ?? 0) >= READER_VERSION) continue;
     const text = plainText(r.description_html || '');
     // Pay that came from our reading of the words (its quote is in the text) is read again; a board's own figure is kept.
     const fromWords = r.pay_quote && text.includes(String(r.pay_quote).trim().slice(0, 40));
     const stored = r.pay_min != null || r.pay_max != null || r.pay_quote ? { min: r.pay_min, max: r.pay_max, currency: r.pay_currency, period: r.pay_period, quote: r.pay_quote } : null;
-    const { exp, pay } = N.reconcile(r.title, r.type, N.experience(text), fromWords ? N.pay(text) : stored);
+    const { exp, pay } = N.reconcile(r.title, r.type, N.experience(`${r.title} experience`) || N.experience(text), fromWords ? N.pay(text) : stored);
     const level = N.level(r.title, exp, r.type);
     const set = { exp_min: exp?.min ?? null, exp_max: exp?.max ?? null, exp_quote: exp?.quote ? String(exp.quote).slice(0, 300) : null, level };
     {

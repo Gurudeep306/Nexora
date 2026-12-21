@@ -458,6 +458,8 @@ function payFact(o) {
   const lo = o.pay_min;
   const hi = o.pay_max;
   if (lo != null || hi != null) {
+    // A lone figure is a floor or a top; an exact one is stored as both ends.
+    const edge = hi == null ? 'From ' : lo == null ? 'Up to ' : '';
     const range = (f) => {
       const a = lo != null ? f(lo) : null;
       const b = hi != null ? f(hi) : null;
@@ -465,14 +467,14 @@ function payFact(o) {
     };
     if (o.pay_currency === 'INR' && o.pay_period === 'year') {
       const lakh = (n) => String(+(n / 1e5).toFixed(n % 1e5 ? 1 : 0));
-      return { label: 'CTC', value: `₹${range(lakh)} LPA` };
+      return { label: 'CTC', value: `${edge}₹${range(lakh)} LPA` };
     }
     if (o.pay_currency === 'INR' && o.pay_period === 'month') {
-      return { label: intern ? 'Stipend' : 'Pay', value: `₹${range((n) => Math.round(n).toLocaleString('en-IN'))} a month` };
+      return { label: intern ? 'Stipend' : 'Pay', value: `${edge}₹${range((n) => Math.round(n).toLocaleString('en-IN'))} a month` };
     }
     const sym = { USD: '$', GBP: '£', EUR: '€', SGD: 'S$', CAD: 'C$', AUD: 'A$', INR: '₹' }[o.pay_currency] || `${o.pay_currency || ''} `;
     const per = o.pay_period === 'month' ? ' a month' : o.pay_period === 'hour' ? ' an hour' : ' a year';
-    return { label: 'Pay', value: `${sym}${range((n) => (n >= 1000 ? `${Math.round(n / 1000)}k` : String(n)))}${per}` };
+    return { label: 'Pay', value: `${edge}${sym}${range((n) => (n >= 1000 ? `${Math.round(n / 1000)}k` : String(n)))}${per}` };
   }
   if (o.pay_quote) return { label: intern ? 'Stipend' : 'Pay', value: String(o.pay_quote).replace(/\s+/g, ' ').trim().slice(0, 60) };
   return null;
