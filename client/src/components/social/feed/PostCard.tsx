@@ -118,8 +118,8 @@ function PostCardImpl({ post, repostedBy, onChange, onRemove, onCreated, onHideA
         /* dismissed */
       }
     }
-    if (await copyText(url)) toast.success('Link copied', url)
-    else toast.info('Post link', url)
+    if (await copyText(url)) toast.done('Link copied', url)
+    else toast.done('Post link', url)
   }
   const vote = async (option: number) => {
     try {
@@ -155,7 +155,7 @@ function PostCardImpl({ post, repostedBy, onChange, onRemove, onCreated, onHideA
       const already = cur.some((p) => p.type === 'post' && p.id === post.id)
       const next = already ? cur.filter((p) => !(p.type === 'post' && p.id === post.id)) : [{ type: 'post', id: post.id }, ...cur].slice(0, 3)
       await api.put('/api/profiles/me', { pinned: next })
-      toast.success(already ? 'Unpinned from your profile' : 'Pinned to your profile', already ? undefined : 'Up to 3 pins — the oldest drops off.')
+      toast.done(already ? 'Unpinned from your profile' : 'Pinned to your profile', already ? undefined : 'Up to 3 pins — the oldest drops off.')
     } catch (e) {
       toast.error('Could not pin', errorText(e))
     }
@@ -164,7 +164,7 @@ function PostCardImpl({ post, repostedBy, onChange, onRemove, onCreated, onHideA
     try {
       await api.put(`/api/social/${kind}/${encodeURIComponent(post.author.username)}`)
       onHideAuthor?.(post.author.username)
-      toast.success(kind === 'mute' ? `Muted @${post.author.username}` : `Blocked @${post.author.username}`, kind === 'mute' ? "You won't see their posts in your feeds." : "They can't see or interact with you.")
+      toast.done(kind === 'mute' ? `Muted @${post.author.username}` : `Blocked @${post.author.username}`, kind === 'mute' ? "You won't see their posts in your feeds." : "They can't see or interact with you.")
     } catch (e) {
       toast.error('Something went wrong', errorText(e))
     }
@@ -191,7 +191,7 @@ function PostCardImpl({ post, repostedBy, onChange, onRemove, onCreated, onHideA
     try {
       await api.post(`/api/social/posts/${post.id}/less`)
       onRemove?.(post.id)
-      toast.success('You will see fewer posts like this')
+      toast.done('You will see fewer posts like this')
     } catch (e) {
       toast.error('Could not update', errorText(e))
     }
@@ -201,7 +201,7 @@ function PostCardImpl({ post, repostedBy, onChange, onRemove, onCreated, onHideA
     try {
       await api.post(`/api/social/posts/${post.id}/feature`, { on: !post.featured })
       onChange({ ...post, featured: !post.featured })
-      toast.success(post.featured ? 'Unpinned from Explore' : 'Pinned to the top of Explore')
+      toast.done(post.featured ? 'Unpinned from Explore' : 'Pinned to the top of Explore')
     } catch (e) {
       toast.error('Could not update', errorText(e))
     }
@@ -297,7 +297,7 @@ function PostCardImpl({ post, repostedBy, onChange, onRemove, onCreated, onHideA
                 </button>
               </MenuTrigger>
               <MenuContent>
-                <MenuItem icon={<Link2 />} onSelect={() => void copyText(url).then((ok) => ok && toast.success('Link copied'))}>
+                <MenuItem icon={<Link2 />} onSelect={() => void copyText(url).then((ok) => ok && toast.done('Link copied'))}>
                   Copy link
                 </MenuItem>
                 {mine && !post.removed && (
@@ -514,13 +514,12 @@ const Action = forwardRef<
   {
     label: string
     count?: number
-    onClick?: () => void
+    onClick?: (e: React.MouseEvent<HTMLButtonElement>) => void
     children: React.ReactNode
     tone: keyof typeof TONES
     active?: boolean
   } & Omit<React.ButtonHTMLAttributes<HTMLButtonElement>, 'onClick' | 'children'>
 >(function Action({ label, count, onClick, children, tone, active, className, ...rest }, ref) {
-  const slotClick = (rest as { onClick?: React.MouseEventHandler<HTMLButtonElement> }).onClick
   return (
     <button
       ref={ref}
@@ -530,8 +529,8 @@ const Action = forwardRef<
       aria-pressed={rest['aria-haspopup'] ? undefined : active}
       onClick={(e) => {
         e.stopPropagation()
-        slotClick?.(e)
-        onClick?.()
+        // A menu trigger hands its own handler down as onClick and reads the event.
+        onClick?.(e)
       }}
       className={cn('so-act group/act inline-flex h-9 min-w-9 cursor-pointer items-center gap-1 rounded-full px-2 text-[13px] text-text-muted transition-colors [&_svg]:size-[18px]', TONES[tone], active && ACTIVE[tone], className)}
     >

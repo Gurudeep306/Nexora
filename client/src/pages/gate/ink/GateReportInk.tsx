@@ -116,7 +116,7 @@ export default function GateReportInk() {
     if (top?.stat) parts.push(`You're strongest in ${top.name} (${pct(top.right ?? 0)} over ${top.stat.attempted} answers).`)
     const n = next.weak[0]
     if (n) parts.push(`The most marks are waiting in ${topicName(n.subject, n.topic)}: ${pct(n.weight)} of past questions, you're at ${pct(n.accuracy ?? 0)}.`)
-    if (!parts.length) parts.push(`${answered} answers so far. Subjects are judged after ${MIN_SUBJECT} answers each.`)
+    if (!parts.length) parts.push(`${answered} ${answered === 1 ? 'answer' : 'answers'} so far. Subjects are judged after ${MIN_SUBJECT} answers each.`)
     return parts.join(' ')
   })()
   const practiseFirst = next.weak[0] ?? next.unstarted[0]

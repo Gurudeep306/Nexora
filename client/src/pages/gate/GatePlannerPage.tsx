@@ -74,10 +74,10 @@ function GatePlannerOld() {
       const r = await gateApi.savePlan(plan)
       stored.query.setData(r.plan)
       setDraft(r.plan)
-      toast.success('Plan saved', 'Your countdown and daily tasks are updated.')
+      toast.done('Plan saved', 'Your countdown and daily tasks are updated.')
     } catch {
       stored.query.setData(plan)
-      toast.info('Saved on this device', 'We couldn’t reach the server — the plan is kept in this browser for now.')
+      toast.done('Saved on this device', 'We couldn’t reach the server — the plan is kept in this browser for now.')
     } finally {
       setSaving(false)
     }

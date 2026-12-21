@@ -356,7 +356,7 @@ export default function SolvePage({ custom: customProp = false, learn = false }:
         const added = res?.added ?? 0
         if (added > 0) {
           problemApi.refetch()
-          toast.success(`Imported ${added} sample${added > 1 ? 's' : ''} as testcases`)
+          toast.done(`Imported ${added} sample${added > 1 ? 's' : ''} as testcases`)
         }
         return added
       } catch (e) {
@@ -474,7 +474,7 @@ export default function SolvePage({ custom: customProp = false, learn = false }:
         { timeoutMs: 180000 },
       )
       setJudgeResult(res)
-      if (contestId && res.contest && !res.contest.counted) toast.info('Not counted in the contest', res.contest.reason)
+      if (contestId && res.contest && !res.contest.counted) toast.done('Not counted in the contest', res.contest.reason)
       if (!custom) void saveReplay(code)
       // Only what the server awarded: never a guess.
       const xp = res.xp ? res.xp.gainedXp || null : null

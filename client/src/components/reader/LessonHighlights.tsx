@@ -338,7 +338,7 @@ export function LessonHighlights({ target, subject, lesson, enabled }: { target:
               aria-label="Copy the selected text"
               onClick={() => {
                 const t = selectedText()
-                void navigator.clipboard?.writeText(t).then(() => toast.success('Copied'))
+                void navigator.clipboard?.writeText(t).then(() => toast.done('Copied'))
                 setPick(null)
               }}
             >

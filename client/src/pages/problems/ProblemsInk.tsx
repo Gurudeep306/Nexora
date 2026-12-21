@@ -418,7 +418,7 @@ export default function ProblemsInk() {
                 <DropdownMenuItem
                   onClick={() => {
                     void navigator.clipboard?.writeText(`${location.origin}/solve/${r.id}`)
-                    toast.success('Link copied')
+                    toast.done('Link copied')
                   }}
                 >
                   Copy link

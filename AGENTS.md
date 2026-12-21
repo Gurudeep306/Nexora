@@ -231,6 +231,12 @@ from a range, since test files run in parallel and a clash fails the run.
   wrappers over it. Never write a plain `<select>` or a hand-built menu;
   `tests/dropdown-pack.test.js` lists the few places a native list stays
   (full-screen players and the live call's stage).
+- **No button may seem dead (2026-12-21).** `useToast().success/info` are silent, so an
+  action whose result shows nowhere on the page (a link copied, a report sent, added to a
+  set) answers with `toast.done(…)`; if the page shows the result, say nothing. Lay a page
+  out by its own width (`@container`, `ResizeObserver`), not the window's: a docked Inbox or
+  Ask panel leaves ~520 px in a 1280 px window. Check both with the panel open
+  (`tests/quiet-buttons.test.js`).
 - Grids that hold one column on phones need `grid-template-columns:
   minmax(0, 1fr)`; an auto column grows to its widest child and makes the
   page scroll sideways.

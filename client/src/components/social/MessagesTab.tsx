@@ -218,7 +218,7 @@ export function MessagesTab({ me, socket, compact = false, nav, onOpenChange, in
       })
     }
     const onMention = (p: { conversationId: number; from: string }) => {
-      if (p.conversationId !== openId) toast.success(`${p.from} mentioned you`)
+      if (p.conversationId !== openId) toast.done(`${p.from} mentioned you`)
     }
     socket.on('chat:message', onMessage)
     socket.on('chat:typing', onTyping)
@@ -308,7 +308,7 @@ export function MessagesTab({ me, socket, compact = false, nav, onOpenChange, in
       patchConv(c.id, { muted })
       api
         .put(`/api/chat/conversations/${c.id}/mute`, { muted })
-        .then(() => toast.success(muted ? 'Muted' : 'Unmuted'))
+        .then(() => toast.done(muted ? 'Muted' : 'Unmuted'))
         .catch((e) => {
           patchConv(c.id, { muted: !muted })
           toast.error(e instanceof ApiError ? e.message : 'Could not change that')
