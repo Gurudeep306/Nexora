@@ -34,6 +34,9 @@ const SOURCES = [
   })),
   { id: 'workday', kind: 'workday', tier: 2, label: 'Workday careers site', reader: ats.workday, enabled: 1, terms_note: 'The JSON the company\'s own careers page loads; read gently, one request at a time.' },
   { id: 'notice', kind: 'notice', tier: 3, label: 'Official notice', reader: null, enabled: 1, terms_note: 'Recruitment notices from PSU and government bodies’ own sites (content/jobs/notice-bodies.json); each is checked by staff before it shows.' },
+  { id: 'phenom', kind: 'phenom', tier: 2, label: 'Careers site', reader: careers.phenom, enabled: 1, terms_note: 'The JSON the company\'s own Phenom careers page loads, and each job page; read gently.' },
+  { id: 'google', kind: 'google', tier: 2, label: 'Google Careers', reader: careers.google, enabled: 1, terms_note: 'Google\'s careers results page, first page of each search only, as its robots.txt allows.' },
+  { id: 'pages', kind: 'pages', tier: 2, label: 'Careers site', reader: careers.pages, enabled: 1, terms_note: 'Named posting pages on the company\'s own careers site, read for their schema.org JobPosting data; robots.txt respected.' },
   { id: 'amazon', kind: 'amazon', tier: 2, label: 'amazon.jobs', reader: careers.amazon, enabled: 1, terms_note: 'The JSON amazon.jobs search loads; read gently.' },
   ...['remoteok', 'jobicy', 'himalayas', 'arbeitnow', 'adzuna'].map((k) => ({
     id: k, kind: k, tier: 4, label: boards[k].label, reader: boards[k], board: true,
@@ -296,6 +299,7 @@ let timer = null;
 function startJobsFetcher({ everyMs = 5 * 60e3 } = {}) {
   if (timer) return;
   syncRegistry()
+    .then(() => require('./repair').repairDescriptions().then((r) => r.fixed && console.log(`[jobs] re-read ${r.fixed} descriptions that showed raw tags`)).catch(() => {}))
     .then(() => {
       timer = setInterval(() => tick().catch((e) => console.warn('[jobs] tick failed:', e.message)), everyMs);
       timer.unref?.();

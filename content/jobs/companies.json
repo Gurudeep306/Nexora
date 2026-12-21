@@ -63,6 +63,32 @@
    }
   },
   {
+   "id": "accenture",
+   "name": "Accenture",
+   "domain": "accenture.com",
+   "kind": "services",
+   "ats": [
+    {
+     "kind": "pages",
+     "urls": [
+      "https://www.accenture.com/in-en/careers/jobdetails?id=R00357314_en&title=Associate+Engineer+-+Manual+Testing",
+      "https://www.accenture.com/in-en/careers/jobdetails?id=ATCI-5618897-S2031111_en&title=Custom+Software+Engineer",
+      "https://www.accenture.com/in-en/careers/jobdetails?id=AIOC-S01675864_en&title=Packaged+App+Development+Associate",
+      "https://www.accenture.com/in-en/careers/jobdetails?id=ATCI-5781497-S2073563_en&title=Technology+Architect",
+      "https://www.accenture.com/in-en/careers/jobdetails?id=ATCI-5781494-S2073562_en&title=Technology+Architect",
+      "https://www.accenture.com/in-en/careers/jobdetails?id=ATCI-5781496-S2073565_en&title=Technology+Architect",
+      "https://www.accenture.com/in-en/careers/jobdetails?id=ATCI-5781495-S2073564_en&title=Technology+Architect",
+      "https://www.accenture.com/in-en/careers/jobdetails?id=AIOC-S01668456_en&title=Web+Developer+Associate",
+      "https://www.accenture.com/in-en/careers/jobdetails?id=AIOC-S01677223_en&title=Web+Developer+Associate",
+      "https://www.accenture.com/in-en/careers/jobdetails?id=AIOC-S01674394_en&title=Web+Developer+Associate",
+      "https://www.accenture.com/in-en/careers/jobdetails?id=AIOC-S01674393_en&title=Web+Developer+Associate",
+      "https://www.accenture.com/in-en/careers/jobdetails?id=AIOC-S01674392_en&title=Web+Developer+New+Associate",
+      "https://www.accenture.com/in-en/careers/jobdetails?id=AIOC-S01674390_en&title=Web+Developer+New+Associate"
+     ]
+    }
+   ]
+  },
+  {
    "id": "adobe",
    "name": "Adobe",
    "domain": "adobe.com",
@@ -73,6 +99,12 @@
      "host": "adobe.wd5.myworkdayjobs.com",
      "tenant": "adobe",
      "site": "external_experienced"
+    },
+    {
+     "kind": "pages",
+     "urls": [
+      "https://careers.adobe.com/us/en/job/R174197/Full-Stack-Engineer"
+     ]
     }
    ]
   },
@@ -924,6 +956,24 @@
    }
   },
   {
+   "id": "cisco",
+   "name": "Cisco",
+   "domain": "cisco.com",
+   "kind": "big-tech",
+   "ats": [
+    {
+     "kind": "phenom",
+     "host": "careers.cisco.com",
+     "lang": "en_global",
+     "site": "global",
+     "path": "/global/en",
+     "countries": [
+      "India"
+     ]
+    }
+   ]
+  },
+  {
    "id": "clerk",
    "name": "Clerk",
    "domain": "clerk.com",
@@ -1528,6 +1578,21 @@
    }
   },
   {
+   "id": "enterpret",
+   "name": "Enterpret",
+   "domain": null,
+   "ats": [
+    {
+     "kind": "greenhouse",
+     "slug": "enterpret"
+    }
+   ],
+   "seen": {
+    "jobs": 0,
+    "india": 0
+   }
+  },
+  {
    "id": "epic-games",
    "name": "Epic Games",
    "domain": "epicgames.com",
@@ -1888,6 +1953,17 @@
    }
   },
   {
+   "id": "google",
+   "name": "Google",
+   "domain": "google.com",
+   "kind": "big-tech",
+   "ats": [
+    {
+     "kind": "google"
+    }
+   ]
+  },
+  {
    "id": "grab",
    "name": "Grab",
    "domain": "grab.com",
@@ -2094,12 +2170,30 @@
     {
      "kind": "greenhouse",
      "slug": "hp"
+    },
+    {
+     "kind": "workday",
+     "host": "hp.wd5.myworkdayjobs.com",
+     "tenant": "hp",
+     "site": "ExternalCareerSite"
+    },
+    {
+     "kind": "pages",
+     "urls": [
+      "https://hp.wd5.myworkdayjobs.com/en-US/ExternalCareerSite/job/Bengaluru-Karnataka-India/AI-and-Automation-Developer_3170449-1",
+      "https://hp.wd5.myworkdayjobs.com/en-US/ExternalCareerSite/job/Bengaluru-Karnataka-India/Data-Analytics--AI-Platforms_3165880-1",
+      "https://hp.wd5.myworkdayjobs.com/en-US/ExternalCareerSite/job/Bengaluru-Karnataka-India/IGA-Engineer_3149122-1",
+      "https://hp.wd5.myworkdayjobs.com/en-US/ExternalCareerSite/job/Bengaluru-Karnataka-India/India-Development-Centre---IDC_3168584-1",
+      "https://hp.wd5.myworkdayjobs.com/en-US/ExternalCareerSite/job/Bengaluru-Karnataka-India/India-Development-Centre--IDC-_3159851",
+      "https://hp.wd5.myworkdayjobs.com/en-US/ExternalCareerSite/job/Bengaluru-Karnataka-India/Open-AI-Platform-Engineer-and-Infrastructure-Support_3169566-1"
+     ]
     }
    ],
    "seen": {
     "jobs": 26,
     "india": 0
-   }
+   },
+   "kind": "big-tech"
   },
   {
    "id": "hudson-river-trading",
@@ -2292,6 +2386,21 @@
      "host": "intel.wd1.myworkdayjobs.com",
      "tenant": "intel",
      "site": "External"
+    },
+    {
+     "kind": "pages",
+     "urls": [
+      "https://intel.wd1.myworkdayjobs.com/en-US/External/job/India-Bangalore/Android-HAL-Camera-Domain-Engineer_JR0289181",
+      "https://intel.wd1.myworkdayjobs.com/en-US/External/job/India-Bangalore/BT-System-Integration-Engineer_JR0289488",
+      "https://intel.wd1.myworkdayjobs.com/en-US/External/job/India-Bangalore/Data-Platform-Capability-Engineer_JR0289992",
+      "https://intel.wd1.myworkdayjobs.com/en-US/External/job/India-Bangalore/Diagnostics-Firmware-Engineer_JR0287984",
+      "https://intel.wd1.myworkdayjobs.com/en-US/External/job/India-Bangalore/EDA-Tools-License-Management_JR0289056",
+      "https://intel.wd1.myworkdayjobs.com/en-US/External/job/India-Bangalore/Embedded-Firmware-Engineer_JR0289547",
+      "https://intel.wd1.myworkdayjobs.com/en-US/External/job/India-Bangalore/Linux-Integration-and-Automation-Engineer_JR0289173",
+      "https://intel.wd1.myworkdayjobs.com/en-US/External/job/India-Bangalore/OS-Development-Engineer_JR0288723",
+      "https://intel.wd1.myworkdayjobs.com/en-US/External/job/India-Bangalore/Software-Enabling-and-Optimization-Engineer_JR0287256",
+      "https://intel.wd1.myworkdayjobs.com/en-US/External/job/India-Bangalore/Systems-and-Solutions-Engineer_JR0289787"
+     ]
     }
    ],
    "verify": true
@@ -2697,6 +2806,12 @@
      "host": "mastercard.wd1.myworkdayjobs.com",
      "tenant": "mastercard",
      "site": "CorporateCareers"
+    },
+    {
+     "kind": "pages",
+     "urls": [
+      "https://mastercard.wd1.myworkdayjobs.com/en-US/CorporateCareers/job/Pune-India/Software-Engineer--Database-Developer-_R-294983"
+     ]
     }
    ],
    "verify": true
@@ -2820,6 +2935,38 @@
     "jobs": 60,
     "india": 0
    }
+  },
+  {
+   "id": "merkle-science",
+   "name": "Merkle Science",
+   "domain": null,
+   "ats": [
+    {
+     "kind": "lever",
+     "slug": "merklescience"
+    }
+   ],
+   "seen": {
+    "jobs": 0,
+    "india": 0
+   }
+  },
+  {
+   "id": "microsoft",
+   "name": "Microsoft",
+   "domain": "microsoft.com",
+   "kind": "big-tech",
+   "ats": [
+    {
+     "kind": "pages",
+     "urls": [
+      "https://apply.careers.microsoft.com/careers/job/1970393557074078",
+      "https://apply.careers.microsoft.com/careers/job/1970393556917519",
+      "https://apply.careers.microsoft.com/careers/job/1970393557022190",
+      "https://apply.careers.microsoft.com/careers/job/1970393557050388"
+     ]
+    }
+   ]
   },
   {
    "id": "midjourney",
@@ -3021,6 +3168,29 @@
    }
   },
   {
+   "id": "nationwide",
+   "name": "Nationwide",
+   "domain": "nationwide.com",
+   "kind": "enterprise",
+   "ats": [
+    {
+     "kind": "workday",
+     "host": "nationwide.wd1.myworkdayjobs.com",
+     "tenant": "nationwide",
+     "site": "Nationwide_Career_India"
+    },
+    {
+     "kind": "pages",
+     "urls": [
+      "https://nationwide.wd1.myworkdayjobs.com/en-US/Nationwide_Career_India/job/Telangana---Hyderabad-Building-No-14-Mindspace-Madhapur-HITEC-City/Engineer--Cybersecurity_101520",
+      "https://nationwide.wd1.myworkdayjobs.com/en-US/Nationwide_Career_India/job/Telangana---Hyderabad-Building-No-14-Mindspace-Madhapur-HITEC-City/Software-Engineer---Java-Full-Stack--Java--Angular--AWS-_100553",
+      "https://nationwide.wd1.myworkdayjobs.com/en-US/Nationwide_Career_India/job/Telangana---Hyderabad-Building-No-14-Mindspace-Madhapur-HITEC-City/Software-Engineer---Java-Full-Stack--Java--Angular--AWS-_100936"
+     ]
+    }
+   ],
+   "verify": true
+  },
+  {
    "id": "navan",
    "name": "Navan",
    "domain": "navan.com",
@@ -3034,6 +3204,31 @@
     "jobs": 233,
     "india": 12
    }
+  },
+  {
+   "id": "ncr-voyix",
+   "name": "NCR Voyix",
+   "domain": "ncrvoyix.com",
+   "kind": "product",
+   "ats": [
+    {
+     "kind": "workday",
+     "host": "ncr.wd1.myworkdayjobs.com",
+     "tenant": "ncr",
+     "site": "ext_apac"
+    },
+    {
+     "kind": "pages",
+     "urls": [
+      "https://ncr.wd1.myworkdayjobs.com/en-US/ext_apac/job/CHENNAI-IND/Application-Development-Engineer--I-_R0158911",
+      "https://ncr.wd1.myworkdayjobs.com/en-US/ext_apac/job/CHENNAI-IND/Cyber-Security-Incident-Response---Threat-Intelligence-Manager_R0157407",
+      "https://ncr.wd1.myworkdayjobs.com/en-US/ext_apac/job/CHENNAI-IND/Infrastructure-Design-Engineer_R0159324",
+      "https://ncr.wd1.myworkdayjobs.com/en-US/ext_apac/job/CHENNAI-IND/Network-Engineer-I_R0157185",
+      "https://ncr.wd1.myworkdayjobs.com/en-US/ext_apac/job/CHENNAI-IND/Telecom-Networking-Engineer_R0157244"
+     ]
+    }
+   ],
+   "verify": true
   },
   {
    "id": "neo4j",
@@ -3219,6 +3414,12 @@
      "host": "nvidia.wd5.myworkdayjobs.com",
      "tenant": "nvidia",
      "site": "NVIDIAExternalCareerSite"
+    },
+    {
+     "kind": "pages",
+     "urls": [
+      "https://nvidia.wd5.myworkdayjobs.com/en-US/NVIDIAExternalCareerSite/job/India-Bengaluru/PhD-Intern--AI-ML-in-Wireless-L1-L2---Fall-2026_JR2024423"
+     ]
     }
    ],
    "verify": true
@@ -3493,6 +3694,20 @@
      "host": "paypal.wd1.myworkdayjobs.com",
      "tenant": "paypal",
      "site": "jobs"
+    },
+    {
+     "kind": "pages",
+     "urls": [
+      "https://paypal.wd1.myworkdayjobs.com/en-US/jobs/job/Bangalore-Karnataka-India/Cybersecurity-Threat-Analyst_R0139124",
+      "https://paypal.wd1.myworkdayjobs.com/en-US/jobs/job/Bangalore-Karnataka-India/Data-Scientist_R0137569",
+      "https://paypal.wd1.myworkdayjobs.com/en-US/jobs/job/Bangalore-Karnataka-India/Machine-Learning-Engineer--Fraud--Crypto---Debit-Card-_R0139149",
+      "https://paypal.wd1.myworkdayjobs.com/en-US/jobs/job/Bangalore-Karnataka-India/Software-Engineer--Android_R0139456",
+      "https://paypal.wd1.myworkdayjobs.com/en-US/jobs/job/Bangalore-Karnataka-India/Software-Engineer--iOS_R0139494-1",
+      "https://paypal.wd1.myworkdayjobs.com/en-US/jobs/job/Bangalore-Karnataka-India/Software-Engineer--iOS_R0139495",
+      "https://paypal.wd1.myworkdayjobs.com/en-US/jobs/job/Bangalore-Karnataka-India/Software-Engineer_R0139513",
+      "https://paypal.wd1.myworkdayjobs.com/en-US/jobs/job/Chennai-Tamil-Nadu-India/Data-Science-Intern_R0139639",
+      "https://paypal.wd1.myworkdayjobs.com/en-US/jobs/job/Chennai-Tamil-Nadu-India/Software-Engineer--Fullstack_R0139730-1"
+     ]
     }
    ],
    "verify": true
@@ -3712,6 +3927,55 @@
    }
   },
   {
+   "id": "qualys",
+   "name": "Qualys",
+   "domain": "qualys.com",
+   "kind": "product",
+   "ats": [
+    {
+     "kind": "workday",
+     "host": "qualys.wd5.myworkdayjobs.com",
+     "tenant": "qualys",
+     "site": "Careers"
+    },
+    {
+     "kind": "pages",
+     "urls": [
+      "https://qualys.wd5.myworkdayjobs.com/en-US/Careers/job/Pune/Associate-Technical-Implementation-Engineer_R0005352",
+      "https://qualys.wd5.myworkdayjobs.com/en-US/Careers/job/Pune/Associate-Technical-Implementation-Engineer_R0005356",
+      "https://qualys.wd5.myworkdayjobs.com/en-US/Careers/job/Pune/Associate-Technical-Implementation-Engineer_R0005357",
+      "https://qualys.wd5.myworkdayjobs.com/en-US/Careers/job/Pune/Associate-Threat-Research-Engineer_R0005445",
+      "https://qualys.wd5.myworkdayjobs.com/en-US/Careers/job/Pune/GTM-BI-Analyst_R0005103",
+      "https://qualys.wd5.myworkdayjobs.com/en-US/Careers/job/Pune/IT-Services-Engineer_R0005134",
+      "https://qualys.wd5.myworkdayjobs.com/en-US/Careers/job/Pune/Patch-Research-Engineer_R0004771",
+      "https://qualys.wd5.myworkdayjobs.com/en-US/Careers/job/Pune/Performance-QA-Engineer_R0005388",
+      "https://qualys.wd5.myworkdayjobs.com/en-US/Careers/job/Pune/QA-Automation-Engineer_R0005387",
+      "https://qualys.wd5.myworkdayjobs.com/en-US/Careers/job/Pune/QA-Engineer_R0005324-1",
+      "https://qualys.wd5.myworkdayjobs.com/en-US/Careers/job/Pune/QA-Engineer_R0005354",
+      "https://qualys.wd5.myworkdayjobs.com/en-US/Careers/job/Pune/Security-Research-Engineer_R0004967",
+      "https://qualys.wd5.myworkdayjobs.com/en-US/Careers/job/Pune/Site-Reliability-Engineer--Incident-Management_R0005217",
+      "https://qualys.wd5.myworkdayjobs.com/en-US/Careers/job/Pune/Site-Reliability-Engineer_R0005076",
+      "https://qualys.wd5.myworkdayjobs.com/en-US/Careers/job/Pune/Software--Engineer_R0004888",
+      "https://qualys.wd5.myworkdayjobs.com/en-US/Careers/job/Pune/Software-Automation-QA-Engineer_R0005105-1",
+      "https://qualys.wd5.myworkdayjobs.com/en-US/Careers/job/Pune/Software-Engineer_R0004959",
+      "https://qualys.wd5.myworkdayjobs.com/en-US/Careers/job/Pune/Software-Engineer_R0004973",
+      "https://qualys.wd5.myworkdayjobs.com/en-US/Careers/job/Pune/Software-Engineer_R0004998",
+      "https://qualys.wd5.myworkdayjobs.com/en-US/Careers/job/Pune/Software-Engineer_R0005096",
+      "https://qualys.wd5.myworkdayjobs.com/en-US/Careers/job/Pune/Software-Engineer_R0005294",
+      "https://qualys.wd5.myworkdayjobs.com/en-US/Careers/job/Pune/Software-Engineer_R0005295",
+      "https://qualys.wd5.myworkdayjobs.com/en-US/Careers/job/Pune/Software-Engineer_R0005297",
+      "https://qualys.wd5.myworkdayjobs.com/en-US/Careers/job/Pune/Software-Engineer_R0005382",
+      "https://qualys.wd5.myworkdayjobs.com/en-US/Careers/job/Pune/System-Administrator_R0005136",
+      "https://qualys.wd5.myworkdayjobs.com/en-US/Careers/job/Pune/System-Administrator_R0005149",
+      "https://qualys.wd5.myworkdayjobs.com/en-US/Careers/job/Pune/Technical-Implementation-Engineer_R0005095",
+      "https://qualys.wd5.myworkdayjobs.com/en-US/Careers/job/Pune/Technical-Implementation-Engineer_R0005131",
+      "https://qualys.wd5.myworkdayjobs.com/en-US/Careers/job/Pune/Technical-Implementation-Engineer_R0005277"
+     ]
+    }
+   ],
+   "verify": true
+  },
+  {
    "id": "railway",
    "name": "Railway",
    "domain": "railway.app",
@@ -3755,6 +4019,28 @@
     "jobs": 1,
     "india": 0
    }
+  },
+  {
+   "id": "red-hat",
+   "name": "Red Hat",
+   "domain": "redhat.com",
+   "kind": "big-tech",
+   "ats": [
+    {
+     "kind": "workday",
+     "host": "redhat.wd5.myworkdayjobs.com",
+     "tenant": "redhat",
+     "site": "jobs"
+    },
+    {
+     "kind": "pages",
+     "urls": [
+      "https://redhat.wd5.myworkdayjobs.com/en-US/jobs/job/Pune---Tower-6/Apprentice---Associate-Data-Scientist--AI---Data-_R-061138",
+      "https://redhat.wd5.myworkdayjobs.com/en-US/jobs/job/Pune---Tower-6/Apprentice---Associate-Software-Engineer_R-061139"
+     ]
+    }
+   ],
+   "verify": true
   },
   {
    "id": "reddit",
@@ -3962,6 +4248,14 @@
      "host": "salesforce.wd12.myworkdayjobs.com",
      "tenant": "salesforce",
      "site": "External_Career_Site"
+    },
+    {
+     "kind": "pages",
+     "urls": [
+      "https://salesforce.wd12.myworkdayjobs.com/en-US/External_Career_Site/job/India---Bangalore/Solution-Builder--Technical-Builder----BLR_JR371417",
+      "https://salesforce.wd12.myworkdayjobs.com/en-US/External_Career_Site/job/India---Gurgaon/Solution-Builder--Technical-Builder-_JR371416",
+      "https://salesforce.wd12.myworkdayjobs.com/en-US/External_Career_Site/job/India---Mumbai/Solution-Builder--Technical-Builder----MUM_JR371414"
+     ]
     }
    ]
   },
@@ -4915,6 +5209,23 @@
    }
   },
   {
+   "id": "vanguard",
+   "name": "Vanguard",
+   "domain": "vanguard.com",
+   "kind": "enterprise",
+   "ats": [
+    {
+     "kind": "pages",
+     "urls": [
+      "https://www.vanguardjobs.com/job/24102457/ai-investigations-enforcement-analyst-hyderabad-in/",
+      "https://www.vanguardjobs.com/job/23550204/application-engineer-fund-treasury-banking-services-hyderabad-in/",
+      "https://www.vanguardjobs.com/job/23877398/data-ai-engineer-databricks-aws-python-ai-hyderabad-in/",
+      "https://www.vanguardjobs.com/job/24301258/iam-oracle-cloud-devops-engineer-hyderabad-in/"
+     ]
+    }
+   ]
+  },
+  {
    "id": "vanta",
    "name": "Vanta",
    "domain": "vanta.com",
@@ -4997,9 +5308,15 @@
    "ats": [
     {
      "kind": "workday",
-     "host": "walmart.wd5.myworkdayjobs.com",
+     "host": "walmart.wd504.myworkdayjobs.com",
      "tenant": "walmart",
      "site": "WalmartExternal"
+    },
+    {
+     "kind": "pages",
+     "urls": [
+      "https://walmart.wd504.myworkdayjobs.com/en-US/WalmartExternal/job/IN-TN-CHENNAI-Home-Office-Capita-Land/SYSTEMS-ADMINISTRATOR--TECHNOLOGY-SERVICES_R-2694458"
+     ]
     }
    ],
    "verify": true
@@ -5016,6 +5333,21 @@
    ],
    "seen": {
     "jobs": 5,
+    "india": 0
+   }
+  },
+  {
+   "id": "wayground",
+   "name": "Wayground",
+   "domain": null,
+   "ats": [
+    {
+     "kind": "lever",
+     "slug": "Wayground"
+    }
+   ],
+   "seen": {
+    "jobs": 0,
     "india": 0
    }
   },

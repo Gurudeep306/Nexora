@@ -49,12 +49,15 @@ function brandIcons() {
 const LOCAL = path.join(__dirname, '../../content/jobs/logos');
 const domainOf = (c) => String(c?.domain || '').toLowerCase().replace(/^https?:\/\//, '').replace(/^www\./, '').replace(/\/.*$/, '');
 
-/** A full-colour logo kept in the repository (svgl, built by scripts/jobs/build-logos.mjs), or null. */
+/** A full-colour logo kept in the repository (svgl and SVG Logos by build-logos.mjs, Wikidata PNGs by fill-logos.cjs), or null. */
 function localLogo(company) {
   const d = domainOf(company);
   if (!/^[a-z0-9.-]+\.[a-z]{2,}$/.test(d)) return null;
-  const file = path.join(LOCAL, `${d}.svg`);
-  return fs.existsSync(file) ? { file, type: 'image/svg+xml', age: 0 } : null;
+  for (const [ext, type] of [['svg', 'image/svg+xml'], ['png', 'image/png']]) {
+    const file = path.join(LOCAL, `${d}.${ext}`);
+    if (fs.existsSync(file)) return { file, type, age: 0 };
+  }
+  return null;
 }
 
 /** The company's Simple Icons mark as an SVG in its brand colour (a near-white brand colour is drawn in ink). */

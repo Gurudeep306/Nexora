@@ -64,7 +64,14 @@ for (const a of over.add) {
 
 const list = [...companies.values()].map((c) => ({ id: c.id, name: c.name, domain: c.domain, ats: c.ats, seen: { jobs: c.jobs, india: c.india } }));
 for (const e of over.extra) {
-  if (list.some((c) => c.id === idOf(e.name))) throw new Error(`Extra ${e.name} is already in the list`);
+  const have = list.find((c) => c.id === idOf(e.name));
+  if (have) {
+    // A company already found on a job board gains its careers-site feed too.
+    for (const a of e.ats) if (!have.ats.some((x) => JSON.stringify(x) === JSON.stringify(a))) have.ats.push(a);
+    have.kind = have.kind || e.kind;
+    have.domain = have.domain || e.domain;
+    continue;
+  }
   list.push({ id: idOf(e.name), name: e.name, domain: e.domain, kind: e.kind, ats: e.ats, ...(e.verify ? { verify: true } : {}) });
 }
 const ids = new Set();
