@@ -1,0 +1,202 @@
+# The Engineering browser checks (moved out of ci.yml, owner's call
+# 2026-12-21): the "How Software Works" lessons in Chromium, Firefox and
+# WebKit, and every lesson in every set-up. They take about 40 minutes, so
+# they run beside CI instead of inside it: "Deploy site" waits only for CI.
+# Same filter as CI: they do their work only when a change can reach a lesson.
+name: Engineering browser checks
+
+on:
+  push:
+    branches: [main, staging]
+  pull_request:
+  workflow_dispatch:
+
+concurrency:
+  group: eng-browser-${{ github.ref }}
+  cancel-in-progress: true
+
+env:
+  PUPPETEER_SKIP_DOWNLOAD: "1"
+  DISABLE_SCRAPER: "1"
+  DISABLE_PUPPETEER: "1"
+
+jobs:
+  changes:
+    name: What this change touches
+    runs-on: ubuntu-24.04
+    timeout-minutes: 5
+    permissions:
+      pull-requests: read
+    outputs:
+      engineering: ${{ steps.areas.outputs.engineering }}
+      notes: ${{ steps.areas.outputs.notes }}
+      languages: ${{ steps.areas.outputs.languages }}
+    steps:
+      - id: areas
+        env:
+          GH_TOKEN: ${{ github.token }}
+          EVENT: ${{ github.event_name }}
+          PR: ${{ github.event.pull_request.number }}
+          BEFORE: ${{ github.event.before }}
+          AFTER: ${{ github.sha }}
+        run: |
+          if [ "$EVENT" = "pull_request" ]; then
+            files=$(gh api --paginate "repos/$GITHUB_REPOSITORY/pulls/$PR/files" --jq '.[].filename')
+          elif [ "$EVENT" = "push" ] && [ -n "$BEFORE" ] && [ "${BEFORE#0000000}" = "$BEFORE" ]; then
+            # A merge to main: only what it changed, as for its pull request (the deploy waits
+            # for this run, so the hour-long browser checks run only when they can be affected).
+            files=$(gh api "repos/$GITHUB_REPOSITORY/compare/$BEFORE...$AFTER" --jq '.files[].filename' || true)
+            if [ -z "$files" ] || [ "$(printf '%s\n' "$files" | grep -c .)" -ge 300 ]; then
+              for a in engineering notes languages; do echo "$a=true" >> "$GITHUB_OUTPUT"; done
+              echo "Push with no or too many changed files listed: every check runs."; exit 0
+            fi
+          else
+            for a in engineering notes languages; do echo "$a=true" >> "$GITHUB_OUTPUT"; done
+            echo "Not a pull request or a push: every check runs."; exit 0
+          fi
+          n=$(printf '%s\n' "$files" | grep -c . || true)
+          echo "$n files changed"
+          # The list stops at 3000 files: then run everything.
+          if [ "$n" -ge 3000 ]; then
+            for a in engineering notes languages; do echo "$a=true" >> "$GITHUB_OUTPUT"; done; exit 0
+          fi
+          # Shared by everything: dependencies, the Node version, this workflow.
+          shared='^(package(-lock)?\.json|client/package(-lock)?\.json|\.node-version|\.github/workflows/(ci|engineering-browser)\.yml)$'
+          # The lessons run in the whole site (its frame, sign-in and progress API), so any client
+          # change and the sign-in path count, as do the course's own engines, content and scripts.
+          engineering='^(client/|src/engineering/|src/routes/engineering\.js|src/middleware/|src/authz/|src/auth|src/session-store\.js|content/engineering/|scripts/engineering/|tests/fixtures/engineering/|tests/engineering-shots/)'
+          notes='^(content/gate-notes/|scripts/gate-notes/)'
+          languages='^(client/src/learn/|scripts/languages/|docs/languages/)'
+          # Client folders that only their own pages load (no shared code, the site frame or an
+          # Engineering page imports them; checked 2026-12-17, Jobs and the Admin console 2026-12-21):
+          # a change only there can't reach a lesson.
+          pageonly='^client/src/(dryrun/|pages/(gate|hand|jobs)/|components/admin/console/|pages/(Gate|GateCbt|Landing|Auth|ResetPassword|Contests|Workshop|Achievements|Analytics|Submissions)Page\.tsx|components/(hand|landing|auth|contests|workshop|solve|submissions|achievements|analytics|profile)/)'
+          hit() { printf '%s\n' "$files" | grep -Ev "$2" | grep -Eq "$1|$shared" && echo true || echo false; }
+          for a in engineering notes languages; do
+            skip='^$'; [ "$a" = engineering ] && skip="$pageonly"
+            v=$(hit "${!a}" "$skip"); echo "$a=$v" >> "$GITHUB_OUTPUT"; echo "$a: $v"
+          done
+
+  # The same seeds must give byte-identical event logs in Chromium, Firefox and
+  # WebKit (docs/engineering/RISKS.md R38). Playwright is pinned here only.
+  engineering-determinism:
+    needs: changes
+    name: Engineering in every browser (Chromium, Firefox, WebKit)
+    runs-on: ubuntu-24.04
+    timeout-minutes: 15
+    steps:
+      - if: needs.changes.outputs.engineering == 'true'
+        uses: actions/checkout@v7
+      - if: needs.changes.outputs.engineering == 'true'
+        uses: actions/setup-node@v7
+        with:
+          node-version-file: .node-version
+          cache: npm
+          cache-dependency-path: client/package-lock.json
+      - if: needs.changes.outputs.engineering == 'true'
+        run: npm ci --prefix client --no-audit --no-fund
+      - if: needs.changes.outputs.engineering == 'true'
+        name: Playwright and its three browsers
+        run: |
+          npm install --prefix "$RUNNER_TEMP/pw" --no-audit --no-fund playwright@1.65.1
+          "$RUNNER_TEMP/pw/node_modules/.bin/playwright" install --with-deps chromium firefox webkit
+      - if: needs.changes.outputs.engineering == 'true'
+        name: Same seeds, same bytes in every browser
+        env:
+          PLAYWRIGHT_MODULE: ${{ runner.temp }}/pw/node_modules/playwright
+        run: node scripts/engineering/determinism.mjs --require-all
+      # jsrun through its real Worker in all three browsers: every event-order
+      # program prints what Node prints, with a byte-identical event log, and
+      # 10,000 steps record in under 1 s on the phone profile (ENGINES.md §5).
+      - if: needs.changes.outputs.engineering == 'true'
+        name: jsrun in every browser
+        env:
+          PLAYWRIGHT_MODULE: ${{ runner.temp }}/pw/node_modules/playwright
+        run: node scripts/engineering/jsrun-browser.mjs --require-all
+      # The Browser model against real Chromium, Firefox and WebKit on the lab
+      # server: every difference must be listed in
+      # content/engineering/browser-differences.json (ENGINES.md §2, RISKS.md R11).
+      - if: needs.changes.outputs.engineering == 'true'
+        run: npm ci --no-audit --no-fund
+      # The app preview frame (P31): isolated from the site in every browser, its fetch through the bridge.
+      - if: needs.changes.outputs.engineering == 'true'
+        name: App preview isolation
+        env:
+          PLAYWRIGHT_MODULE: ${{ runner.temp }}/pw/node_modules/playwright
+        run: node scripts/engineering/preview-browser.mjs --require-all
+      - if: needs.changes.outputs.engineering == 'true'
+        name: Browser model vs real browsers
+        env:
+          PLAYWRIGHT_MODULE: ${{ runner.temp }}/pw/node_modules/playwright
+        run: node scripts/engineering/differential/run.mjs --require-all
+      - if: needs.changes.outputs.engineering != 'true'
+        run: echo "Not needed, this pull request changes nothing the Engineering course runs on. main runs it after merging."
+
+  # Every Engineering lesson played start to finish in a real browser
+  # (phase P10; LESSON-SPEC.md §8; VISUALS.md §6): light, dark, 360 px and
+  # reduced motion; axe; console errors; marked done; the stage of every step
+  # compared with its approved picture; smoothness on the phone profile; key
+  # events against the stored copies. Then the lesson broken on purpose must
+  # fail every check. One pinned browser and font image, so pictures compare.
+  # The lessons are split over four shards that run side by side (lesson-run's
+  # --shard: together they play every lesson, so a new lesson is never left
+  # out); each shard uploads its own pictures, engineering-pictures-<shard>.
+
+  engineering-lessons:
+    needs: changes
+    name: Engineering lessons in a browser
+    runs-on: ubuntu-24.04
+    timeout-minutes: 40
+    strategy:
+      fail-fast: false
+      matrix:
+        shard: [1, 2, 3, 4]
+    container:
+      image: mcr.microsoft.com/playwright:v1.65.1-noble
+      options: --user 1001
+    steps:
+      - if: needs.changes.outputs.engineering == 'true'
+        uses: actions/checkout@v7
+      - if: needs.changes.outputs.engineering == 'true'
+        uses: actions/setup-node@v7
+        with:
+          node-version-file: .node-version
+          cache: npm
+          cache-dependency-path: |
+            package-lock.json
+            client/package-lock.json
+      - if: needs.changes.outputs.engineering == 'true'
+        run: npm ci --no-audit --no-fund
+      - if: needs.changes.outputs.engineering == 'true'
+        run: npm ci --prefix client --no-audit --no-fund
+      - if: needs.changes.outputs.engineering == 'true'
+        name: Playwright (the image's own version)
+        run: npm install --prefix "$RUNNER_TEMP/pw" --no-audit --no-fund playwright@1.65.1
+      - if: needs.changes.outputs.engineering == 'true'
+        name: Build the site
+        run: npm run build --prefix client
+      - if: needs.changes.outputs.engineering == 'true'
+        name: Key events (the course and the fixture)
+        run: |
+          node scripts/engineering/e2e/key-events.mjs
+          node scripts/engineering/e2e/key-events.mjs --content tests/fixtures/engineering/content
+      - if: needs.changes.outputs.engineering == 'true'
+        name: Every lesson, every set-up
+        env:
+          PLAYWRIGHT_MODULE: ${{ runner.temp }}/pw/node_modules/playwright
+        run: node scripts/engineering/e2e/lesson-run.mjs --serve --require-baselines --shard ${{ matrix.shard }}/4 --out e2e-out/lessons
+      - name: The lesson broken on purpose fails every check
+        if: ${{ needs.changes.outputs.engineering == 'true' && !cancelled() && matrix.shard == 1 }}
+        env:
+          PLAYWRIGHT_MODULE: ${{ runner.temp }}/pw/node_modules/playwright
+        run: node scripts/engineering/e2e/lesson-run.mjs --serve --expect-broken --require-baselines --out e2e-out/broken
+      # The pictures (new ones to approve, and the differences) for review.
+      - uses: actions/upload-artifact@v7
+        if: ${{ needs.changes.outputs.engineering == 'true' && !cancelled() }}
+        with:
+          name: engineering-pictures-${{ matrix.shard }}
+          path: e2e-out
+          retention-days: 14
+      - if: needs.changes.outputs.engineering != 'true'
+        run: echo "Not needed, this pull request changes nothing the Engineering lessons run on. main runs them after merging."
+

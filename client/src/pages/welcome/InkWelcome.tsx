@@ -61,6 +61,7 @@ import {
   type Step,
 } from './welcomeData'
 import './welcome.css'
+import { visibleTree } from '@/components/courses/tree'
 
 /** Each reason's icon, in the quiet container (neutral tile, grey glyph): colour is kept for the chosen answer. */
 const CHOICE_LOOK: Record<Focus, { icon: LucideIcon }> = {
@@ -591,7 +592,7 @@ function StepProfile(p: {
 /** The plan: the answers read back (each with Change), and the first lesson. */
 function StepPlan({ first, focus, year, pace, photo, avatar, name, next, edit }: { first: string; focus: Focus | null; year: string; pace: string; photo: string | null; avatar: AvatarId; name: string; next: string; edit: (s: Step) => void }) {
   const navigate = useNavigate()
-  const tree = useApi<CourseTree>(() => api.get('/api/courses/tree'), [], { cacheKey: 'courses:tree' })
+  const tree = useApi<CourseTree>(() => api.get<CourseTree>('/api/courses/tree').then((t) => visibleTree(t as never) as unknown as CourseTree), [], { cacheKey: 'courses:tree' })
   const start = startFor(focus, tree.data)
   const goal = goalLine(focus, year)
   const paceLine = PACE_CHOICES.find((c) => c.value === pace)

@@ -99,7 +99,8 @@ export default function EngineeringPage() {
     if (page) return wrap(<Suspense fallback={null}>{page}</Suspense>)
   }
   // A draft waits for the owner's approval (LESSON-SPEC.md §7): staff open it, everyone else sees "coming soon".
-  const lesson = found && (!found.draft || isStaff) ? found : null
+  // While the course is hidden (release.ts), only staff open its lessons.
+  const lesson = found && (!found.draft || isStaff) && (HUB_OPEN || isStaff) ? found : null
   // A module address (02-http) is "coming soon" until it is published; anything else unknown is missing.
   if (!lesson) return <ComingSoon missing={!!slug && !/^([0-9]{2}-[a-z][a-z0-9-]*|interview|labs|daily)$/.test(slug)} />
   return wrap(

@@ -49,7 +49,7 @@ Built:
   text with preview, checks, key events, health)
 - `tests/fixtures/engineering/broken/` (the lesson broken on purpose),
   `tests/engineering-rig.test.js`, `tests/engineering-shots/`
-- the CI job "Engineering lessons in a browser" (`.github/workflows/ci.yml`)
+- the CI job "Engineering lessons in a browser" (`.github/workflows/engineering-browser.yml`, beside CI so the deploy never waits for it)
 
 ## Steps
 

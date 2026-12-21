@@ -235,6 +235,8 @@ test('every area page is a real route, lights only inside its own area, and neve
 
 test('the page under an area lit for an address', async () => {
   const { subPageOf } = await nav();
+  // How Software Works is in the Courses menu only while the course is open (pages/engineering/release.ts).
+  const { HUB_OPEN } = await import(pathToFileURL(path.join(SRC, 'pages', 'engineering', 'release.ts')).href);
   const cases = [
     ['gate', '/gate/pyqs', '', 'pyqs'],
     ['gate', '/gate/practice', '?subject=os', 'pyqs'],
@@ -244,7 +246,7 @@ test('the page under an area lit for an address', async () => {
     ['gate', '/gate/daily', '', null],
     ['courses', '/courses/dsa/arrays/2', '', 'dsa'],
     ['courses', '/courses/os/process-states', '', null],
-    ['courses', '/engineering/02-01-refresh-warning', '', 'engineering'],
+    ['courses', '/engineering/02-01-refresh-warning', '', HUB_OPEN ? 'engineering' : null],
     ['practice', '/problems/sets/abc', '', 'sets'],
     ['practice', '/solve/123', '', null],
     ['community', '/social', '?tab=messages', 'messages'],

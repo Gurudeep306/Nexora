@@ -770,8 +770,13 @@ the model farm.
   `pages/engineering/hub/`: the live panel on the visitor's own request, the
   path of all 17 modules from `content/engineering/curriculum.json`, built by
   `scripts/engineering/build-curriculum.mjs` from `CURRICULUM.md`), module
-  pages, interview practice and labs, open to everyone (`release.ts`) with a
-  menu item and a Dock pin; visitors without an account may try the hub, the
+  pages, interview practice and labs (**hidden since 2026-12-21**, owner's
+  call while few lessons are published: `HUB_OPEN = false` in
+  `pages/engineering/release.ts` takes it out of the menu, Home, ⌘K, Explore,
+  search and the Courses map and shows "coming soon" to everyone but staff;
+  set it to true to bring it all back; its browser checks run in
+  `.github/workflows/engineering-browser.yml`, beside CI, so a deploy never
+  waits for them); visitors without an account may try the hub, the
   labs and lessons 00-00 and 00-01 (`guest.ts`, the same list in
   `src/authz/access.js`), and their device progress joins their account on
   sign-in, graded again (`POST /api/engineering/me/join`), the progress API (`src/routes/engineering.js`, done

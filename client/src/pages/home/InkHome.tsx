@@ -66,6 +66,7 @@ import { activeLine, dateLine, daysToExam, dayKey, headline, lastWeekSum, LAUNCH
 import { WeekGrid } from './WeekGrid'
 import { HomeSkeleton } from './HomeSkeleton'
 import './home.css'
+import { HUB_OPEN } from '@/pages/engineering/release'
 
 type Stats = StatsResponse & { fetchedAt?: number }
 type LiveRoom = { code: string; title: string; kind?: 'room' | 'lecture'; people?: number }
@@ -363,7 +364,7 @@ export default function InkHome() {
 
       <Section id="home-all" title="Everything on NexoraGuru" line="Every part of the site, one tap away." action={<Link to="/explore" className="home-link">All features →</Link>}>
         <ul className="pm-grid home-launch" data-cols="4">
-          {LAUNCH.map((t) => (
+          {LAUNCH.filter((t) => HUB_OPEN || t.id !== 'engineering').map((t) => (
             <li key={t.id}>
               <Link to={t.to} className="pm-card home-tile" data-area={t.area}>
                 <AreaTile icon={LAUNCH_ICON[t.id] ?? Compass} area={t.area} />
