@@ -752,6 +752,9 @@ the model farm.
   only (owner's decision 2026-12-21: job families in `src/jobs/families.js`),
   read by a queue with per-system limits and kept clean by `src/jobs/upkeep.js`
   (expired closed, old deleted, suspicious flagged for Admin → Jobs → Check).
+  New openings can post themselves to the owner's Telegram channel
+  (`src/jobs/telegram.js`, Admin → Jobs → Telegram; token sealed, filters,
+  per-tick and per-day limits, never twice, never an old backlog).
   A statement may not join a jobs table with a core one (trackers, reports,
   hand-added rows live in core): match rows with `src/jobs/keys.js`.
   Progress and what is left: `docs/jobs/README.md` §19. Its

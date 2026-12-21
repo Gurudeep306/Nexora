@@ -660,6 +660,32 @@ function createJobsRouter({ runCompany = (...a) => require('../jobs/run').runCom
     } catch (e) { next(e); }
   });
 
+  // Telegram (src/jobs/telegram.js): the channel new openings are posted to.
+  // The bot token is sealed and never sent back; only its last four characters.
+  router.get('/api/jobs/admin/telegram', staff, async (req, res, next) => {
+    try { res.set('Cache-Control', 'no-store'); res.json(await require('../jobs/telegram').status()); } catch (e) { next(e); }
+  });
+  router.post('/api/jobs/admin/telegram', staff, express.json({ limit: '4kb' }), async (req, res, next) => {
+    try {
+      const T = require('../jobs/telegram');
+      const b = req.body || {};
+      const action = String(b.action || 'save');
+      let out;
+      if (action === 'save') out = await T.save(b, who(req));
+      else if (action === 'test') out = await T.testPost();
+      else if (action === 'post') out = await T.step({ force: true });
+      else return res.status(400).json({ error: 'Unknown action.' });
+      // Never write the token to the audit log.
+      const { token, ...logged } = b;
+      await audit(req, `jobs.telegram.${action}`, 'telegram', { ...logged, token: token ? 'changed' : undefined });
+      res.json({ ok: true, result: action === 'save' ? undefined : out, status: await T.status() });
+    } catch (e) {
+      if (e.status) return res.status(e.status).json({ error: e.message });
+      if (/^Telegram/.test(e.message || '')) return res.status(502).json({ error: e.message });
+      next(e);
+    }
+  });
+
   // Logos: how many companies have one, and fetch the missing ones now (src/jobs/logo.js).
   router.get('/api/jobs/admin/logos', staff, async (req, res, next) => {
     try { res.json(await require('../jobs/logo').coverage()); } catch (e) { next(e); }
