@@ -33,10 +33,25 @@ const greenhouse = {
       return { jobs: data.jobs?.length || 0, name: data.jobs?.[0]?.company_name || null };
     } catch { return null; }
   },
+  // The light list first (no descriptions: small even for 3,000+ jobs). Up
+  // to BIG jobs the descriptions come in one more request; a bigger board
+  // reads each job's detail only when it is new or its updated_at changed
+  // (run.js fetchDetails), so one huge answer never has to be held at once.
   async list(company, { cache } = {}) {
-    const r = await getJson(`https://boards-api.greenhouse.io/v1/boards/${enc(company.ats.slug)}/jobs?content=true`, { cache });
+    const base = `https://boards-api.greenhouse.io/v1/boards/${enc(company.ats.slug)}/jobs`;
+    const r = await getJson(base, { cache, timeoutMs: 60000 });
     if (r.notModified) return { notModified: true };
-    const postings = (r.data.jobs || []).map((j) => ({
+    const light = r.data.jobs || [];
+    let full = null;
+    if (light.length <= greenhouse.BIG) {
+      full = (await getJson(`${base}?content=true`, { timeoutMs: 90000, maxBytes: 30 * 1024 * 1024 })).data.jobs || [];
+    }
+    const postings = (full || light).map((j) => ({ ...greenhouse.posting(j), needsDetail: !full }));
+    return { postings, etag: r.etag, lastModified: r.lastModified };
+  },
+  BIG: 300,
+  posting(j) {
+    return {
       externalId: String(j.id),
       title: j.title,
       url: j.absolute_url,
@@ -53,8 +68,11 @@ const greenhouse = {
       descriptionHtml: j.content || '',
       salary: null,
       companyName: j.company_name || null,
-    }));
-    return { postings, etag: r.etag, lastModified: r.lastModified };
+    };
+  },
+  async detail(company, p) {
+    const { data } = await getJson(`https://boards-api.greenhouse.io/v1/boards/${enc(company.ats.slug)}/jobs/${enc(p.externalId)}`, { timeoutMs: 30000 });
+    return { ...p, ...greenhouse.posting(data), needsDetail: false };
   },
 };
 
@@ -77,7 +95,7 @@ const lever = {
   async list(company) {
     const out = [];
     for (let skip = 0; skip < 5000; skip += 100) {
-      const { data } = await getJson(`${this.base(company)}/v0/postings/${enc(company.ats.slug)}?mode=json&skip=${skip}&limit=100`);
+      const { data } = await getJson(`${this.base(company)}/v0/postings/${enc(company.ats.slug)}?mode=json&skip=${skip}&limit=100`, { timeoutMs: 60000 });
       if (!Array.isArray(data) || !data.length) break;
       for (const j of data) {
         out.push({
@@ -116,7 +134,8 @@ const ashby = {
     } catch { return null; }
   },
   async list(company, { cache } = {}) {
-    const r = await getJson(`https://api.ashbyhq.com/posting-api/job-board/${enc(company.ats.slug)}?includeCompensation=true`, { cache });
+    // One answer with every description: big boards (900+ jobs) need time.
+    const r = await getJson(`https://api.ashbyhq.com/posting-api/job-board/${enc(company.ats.slug)}?includeCompensation=true`, { cache, timeoutMs: 90000, maxBytes: 40 * 1024 * 1024 });
     if (r.notModified) return { notModified: true };
     const postings = (r.data.jobs || []).filter((j) => j.isListed !== false).map((j) => {
       const tier = j.compensation?.summaryComponents?.find((c) => c.compensationType === 'Salary') || null;

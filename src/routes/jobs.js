@@ -8,6 +8,10 @@
     GET  /api/jobs/companies/:id          → { company, openings, timeline }
     GET  /api/jobs/stats                  → { openings, india, companies, lastRun, sources }
     GET  /api/jobs/logo/:companyId        → the company's icon (our copy) | 404
+    GET  /api/jobs/admin/check            → openings flagged for a check (staff)
+    POST /api/jobs/admin/check/:id        { decision: keep | remove }
+    GET  /api/jobs/admin/fetch            → the fetcher's state: queue, running, pass, last hour (staff)
+    POST /api/jobs/admin/fetch            { action: all | source(kind) | company(companyId) | pause | resume | settings }
     GET  /api/jobs/admin/logos            → logo coverage (staff)
     POST /api/jobs/admin/companies/:id/logo   (image bytes) → staff logo saved in the database
     DELETE /api/jobs/admin/companies/:id/logo → back to automatic logos
@@ -150,6 +154,8 @@ function createJobsRouter({ runCompany = (...a) => require('../jobs/run').runCom
           closedAt: o.closed_at,
           field: o.field,
           fieldLabel: FIELD_LABELS[o.field] || null,
+          family: o.family || null,
+          familyLabel: o.family ? require('../jobs/families').FAMILY_LABELS[o.family] || null : null,
           level: o.level,
           levelLabel: feed.LEVEL_LABELS[o.level] || null,
           type: o.type,
@@ -269,12 +275,32 @@ function createJobsRouter({ runCompany = (...a) => require('../jobs/run').runCom
 
   router.get('/api/jobs/me/tracker', auth, async (req, res, next) => {
     try {
-      const rows = await all(
-        `SELECT t.opening_id, t.state, t.note, t.applied_at, t.created_at, t.updated_at, t.history,
-                o.title, o.company_id, o.status, o.closes_at, o.apply_url, o.places, o.posted_at, o.first_seen
-           FROM jobs_tracker t JOIN jobs_openings o ON o.id = t.opening_id WHERE t.username = ? ORDER BY t.updated_at DESC`,
+      const K = require('../jobs/keys');
+      await K.ensureTrackerColumns();
+      const saved = await all(
+        `SELECT opening_id, state, note, applied_at, created_at, updated_at, history, opening_key, title_snap, company_snap
+           FROM jobs_tracker WHERE username = ? ORDER BY updated_at DESC`,
         [req.sessionUser.username],
       );
+      const cols = 'id, title, company_id, status, closes_at, apply_url, places, posted_at, first_seen';
+      let openings = await K.openingsByIds(saved.map((t) => t.opening_id), cols);
+      // A row whose opening is not there (the local jobs file was rebuilt) finds it again by its lasting key.
+      for (const t of saved) {
+        if (openings.has(Number(t.opening_id)) || !t.opening_key) continue;
+        const now = await K.idOfKey(t.opening_key);
+        if (now && now !== Number(t.opening_id)) {
+          await run('UPDATE jobs_tracker SET opening_id = ? WHERE username = ? AND opening_id = ?', [now, req.sessionUser.username, t.opening_id]).catch(() => {});
+          t.opening_id = now;
+          openings = new Map([...openings, ...(await K.openingsByIds([now], cols))]);
+        }
+      }
+      const rows = saved.map((t) => {
+        const o = openings.get(Number(t.opening_id));
+        // Gone for good: shown from the snapshot, as closed.
+        return o
+          ? { ...t, ...o, opening_id: t.opening_id }
+          : { ...t, title: t.title_snap || 'An opening no longer listed', company_id: t.company_snap || null, status: 'closed', closes_at: null, apply_url: null, places: '[]' };
+      });
       const companies = new Map((await all('SELECT id, name, domain FROM jobs_companies')).map((c) => [c.id, c]));
       res.set('Cache-Control', 'no-store');
       res.json({
@@ -287,7 +313,7 @@ function createJobsRouter({ runCompany = (...a) => require('../jobs/run').runCom
           updatedAt: r.updated_at,
           history: parseJson(r.history, []),
           title: r.title,
-          company: companies.get(r.company_id) || { id: r.company_id, name: r.company_id },
+          company: companies.get(r.company_id) || { id: r.company_id || '', name: r.company_id || 'Unknown company' },
           status: r.status,
           closesAt: r.closes_at,
           applyUrl: r.apply_url,
@@ -304,8 +330,11 @@ function createJobsRouter({ runCompany = (...a) => require('../jobs/run').runCom
       const state = String(req.body?.state || '');
       if (!id || !TRACK_STATES.includes(state)) return res.status(400).json({ error: 'Choose a valid state.' });
       const note = req.body?.note == null ? null : String(req.body.note).slice(0, 2000);
-      const o = await get("SELECT id FROM jobs_openings WHERE id = ? AND review_state IN ('none','approved')", [id]);
+      const o = await get("SELECT id, title, company_id FROM jobs_openings WHERE id = ? AND review_state IN ('none','approved')", [id]);
       if (!o) return res.status(404).json({ error: 'Not found' });
+      const K = require('../jobs/keys');
+      await K.ensureTrackerColumns();
+      const key = await K.keyOf(id);
       const me = req.sessionUser.username;
       const at = new Date().toISOString();
       const prev = await get('SELECT state, history, applied_at FROM jobs_tracker WHERE username = ? AND opening_id = ?', [me, id]);
@@ -313,9 +342,10 @@ function createJobsRouter({ runCompany = (...a) => require('../jobs/run').runCom
       if (!prev || prev.state !== state) history.push({ state, at });
       const appliedAt = prev?.applied_at || (state !== 'saved' ? at : null);
       await run(
-        `INSERT INTO jobs_tracker (username, opening_id, state, note, applied_at, created_at, updated_at, history) VALUES (?,?,?,?,?,?,?,?)
-         ON CONFLICT(username, opening_id) DO UPDATE SET state = excluded.state, note = COALESCE(excluded.note, jobs_tracker.note), applied_at = excluded.applied_at, updated_at = excluded.updated_at, history = excluded.history`,
-        [me, id, state, note, appliedAt, at, at, JSON.stringify(history.slice(-30))],
+        `INSERT INTO jobs_tracker (username, opening_id, state, note, applied_at, created_at, updated_at, history, opening_key, title_snap, company_snap) VALUES (?,?,?,?,?,?,?,?,?,?,?)
+         ON CONFLICT(username, opening_id) DO UPDATE SET state = excluded.state, note = COALESCE(excluded.note, jobs_tracker.note), applied_at = excluded.applied_at, updated_at = excluded.updated_at, history = excluded.history,
+           opening_key = COALESCE(excluded.opening_key, jobs_tracker.opening_key), title_snap = excluded.title_snap, company_snap = excluded.company_snap`,
+        [me, id, state, note, appliedAt, at, at, JSON.stringify(history.slice(-30)), key, String(o.title || '').slice(0, 200), o.company_id],
       );
       res.json({ item: { id, state, note, appliedAt, updatedAt: at, history } });
     } catch (e) { next(e); }
@@ -364,7 +394,8 @@ function createJobsRouter({ runCompany = (...a) => require('../jobs/run').runCom
       // has_logo: a logo staff uploaded, one kept in the repository, or one fetched (src/jobs/logo.js).
       const { localLogo } = require('../jobs/logo');
       for (const c of companies) c.has_logo = ['staff', 'site', 'wikidata', 'simple-icons', 'repo'].includes(c.logo_source) || !!localLogo(c) ? 1 : 0;
-      res.json({ sources, companies, runs, queue, pending: pending?.n || 0, reports: reports?.n || 0, totals });
+      const check = await require('../jobs/upkeep').flaggedCount();
+      res.json({ sources, companies, runs, queue, pending: pending?.n || 0, reports: reports?.n || 0, check, totals });
     } catch (e) { next(e); }
   });
 
@@ -393,6 +424,8 @@ function createJobsRouter({ runCompany = (...a) => require('../jobs/run').runCom
       const state = String(req.body?.state || '');
       if (!['live', 'hidden'].includes(state)) return res.status(400).json({ error: 'Choose live or hidden.' });
       await run('UPDATE jobs_companies SET state = ?, updated_at = ? WHERE id = ?', [state, new Date().toISOString(), c.id]);
+      // Also kept in core, so a rebuilt local jobs file keeps staff's choice (src/jobs/run.js syncRegistry).
+      await require('../jobs/run').rememberCompanyState(c.id, state, who(req));
       feed.invalidate();
       await audit(req, 'jobs.company.state', c.id, { state });
       res.json({ ok: true });
@@ -517,10 +550,12 @@ function createJobsRouter({ runCompany = (...a) => require('../jobs/run').runCom
 
   router.get('/api/jobs/admin/reports', staff, async (req, res, next) => {
     try {
-      const rows = await all(
-        `SELECT r.id, r.opening_id, r.reason, r.note, r.created_at, o.title, o.company_id, o.status, o.apply_url
-           FROM jobs_reports r LEFT JOIN jobs_openings o ON o.id = r.opening_id WHERE r.resolved_at IS NULL ORDER BY r.id DESC LIMIT 300`,
-      );
+      const reports = await all('SELECT id, opening_id, reason, note, created_at FROM jobs_reports WHERE resolved_at IS NULL ORDER BY id DESC LIMIT 300');
+      const openings = await require('../jobs/keys').openingsByIds(reports.map((r) => r.opening_id), 'id, title, company_id, status, apply_url');
+      const rows = reports.map((r) => {
+        const o = openings.get(Number(r.opening_id)) || {};
+        return { ...r, title: o.title ?? null, company_id: o.company_id ?? null, status: o.status ?? null, apply_url: o.apply_url ?? null };
+      });
       res.json({ items: rows });
     } catch (e) { next(e); }
   });
@@ -571,6 +606,57 @@ function createJobsRouter({ runCompany = (...a) => require('../jobs/run').runCom
   router.get('/api/jobs/admin/notices', staff, async (req, res, next) => {
     try {
       res.json(await require('../jobs/notices').listNotices({ state: ['new', 'published', 'rejected'].includes(req.query.state) ? req.query.state : 'new' }));
+    } catch (e) { next(e); }
+  });
+
+  // Check (src/jobs/upkeep.js): openings with signs of a scam or a broken
+  // posting; staff keep or remove each one.
+  router.get('/api/jobs/admin/check', staff, async (req, res, next) => {
+    try { res.json({ items: await require('../jobs/upkeep').listFlagged() }); } catch (e) { next(e); }
+  });
+  router.post('/api/jobs/admin/check/:id', staff, express.json({ limit: '2kb' }), async (req, res, next) => {
+    try {
+      const id = idParam(req.params.id);
+      if (!id) return res.status(404).json({ error: 'Not found' });
+      const decision = String(req.body?.decision || '');
+      const r = await require('../jobs/upkeep').decide(id, decision, who(req));
+      if (!r.ok) return res.status(r.error === 'Not found' ? 404 : 400).json(r);
+      await audit(req, `jobs.check.${decision}`, String(id));
+      res.json(r);
+    } catch (e) { next(e); }
+  });
+
+  // Fetching (src/jobs/run.js queue): status, fetch everything / one source /
+  // one company now, pause and resume, how often a company is read.
+  router.get('/api/jobs/admin/fetch', staff, async (req, res, next) => {
+    try { res.set('Cache-Control', 'no-store'); res.json(await require('../jobs/run').status()); } catch (e) { next(e); }
+  });
+  router.post('/api/jobs/admin/fetch', staff, express.json({ limit: '4kb' }), async (req, res, next) => {
+    try {
+      const R = require('../jobs/run');
+      const b = req.body || {};
+      const action = String(b.action || '');
+      let out;
+      if (action === 'all') out = await R.requestFetch({ all: true });
+      else if (action === 'source') {
+        const kind = String(b.kind || '');
+        if (!R.SOURCE_BY_ID.has(kind)) return res.status(400).json({ error: 'Unknown source.' });
+        out = await R.requestFetch({ kind });
+      } else if (action === 'company') {
+        if (!companyIdOk(b.companyId)) return res.status(400).json({ error: 'Unknown company.' });
+        out = await R.requestFetch({ companyId: String(b.companyId) });
+      } else if (action === 'pause' || action === 'resume') out = await R.setSetting('paused', action === 'pause' ? '1' : '0');
+      else if (action === 'settings') {
+        const minutes = Number(b.baseMinutes);
+        const conc = Number(b.concurrency);
+        if (b.baseMinutes != null && !(minutes >= 15 && minutes <= 1440)) return res.status(400).json({ error: 'Read each company every 15 minutes to 24 hours.' });
+        if (b.concurrency != null && !(conc >= 1 && conc <= 16)) return res.status(400).json({ error: 'Read 1 to 16 companies at once.' });
+        if (b.baseMinutes != null) await R.setSetting('base_minutes', Math.round(minutes));
+        if (b.concurrency != null) await R.setSetting('concurrency', Math.round(conc));
+        out = await R.settings();
+      } else return res.status(400).json({ error: 'Unknown action.' });
+      await audit(req, `jobs.fetch.${action}`, String(b.kind || b.companyId || 'all'), out);
+      res.json({ ok: true, ...out, status: await R.status() });
     } catch (e) { next(e); }
   });
 

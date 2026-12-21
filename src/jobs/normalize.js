@@ -245,7 +245,8 @@ function pay(text) {
   if (m) return { min: +m[2] * 1e7, max: +m[3] * 1e7, currency: 'INR', period: 'year', quote: m[0] };
   // A currency amount range with k/K or full digits: "$120k – $150k", "INR 15,00,000 - 20,00,000".
   const AMT = '(\\d{1,3}(?:[,\\d]{0,12})(?:\\.\\d+)?)\\s*([kKmM])?';
-  const CURS = '(₹|rs\\.?|inr|\\$|usd|£|gbp|€|eur|sgd|s\\$|cad|aud|aed|chf)';
+  // Letter currencies must start a word: "yrs 1–7" (years) is not "rs 1–7".
+  const CURS = '(₹|(?<![a-z])rs\\.?|(?<![a-z])inr|\\$|(?<![a-z])usd|£|(?<![a-z])gbp|€|(?<![a-z])eur|(?<![a-z])sgd|(?<![a-z])s\\$|(?<![a-z])cad|(?<![a-z])aud|(?<![a-z])aed|(?<![a-z])chf)';
   const re = new RegExp(`${CURS}\\s*${AMT}\\s*(?:-|–|—|to)\\s*${CURS}?\\s*${AMT}(?:\\s*(?:per|/|a)\\s*(year|annum|yr|month|mo|hour|hr))?`, 'i');
   m = re.exec(t);
   if (m) {
@@ -255,7 +256,10 @@ function pay(text) {
     const period = /mo/.test(per) ? 'month' : /h/.test(per) ? 'hour' : 'year';
     const min = val(m[2], m[3]);
     const max = val(m[5], m[6]);
-    if (cur && min > 0 && max >= min) return { min, max, currency: cur, period, quote: m[0] };
+    // A yearly rupee "salary" under ₹10,000 with no lakh or thousand unit is
+    // not pay at all (a count, a range of years): never shown as pay.
+    const implausible = cur === 'INR' && period === 'year' && max < 1e4;
+    if (cur && min > 0 && max >= min && !implausible) return { min, max, currency: cur, period, quote: m[0] };
   }
   // A single stipend / salary: "Stipend: ₹40,000 per month".
   m = /(stipend|salary|ctc|compensation)\s*(?:of|:|-)?\s*(₹|rs\.?|inr|\$|usd)\s*(\d{1,3}(?:[,\d]{0,12}))\s*(?:\/|per)\s*(month|annum|year)/i.exec(t);

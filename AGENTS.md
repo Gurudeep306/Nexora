@@ -747,7 +747,14 @@ the model farm.
   companies with a hiring timeline, a tracker, PSU and government notices
   (staff publish each) and Admin → Jobs. Server `src/jobs/*`,
   `src/routes/jobs.js`; client `client/src/pages/jobs/`; content
-  `content/jobs/`. Progress and what is left: `docs/jobs/README.md` §19. Its
+  `content/jobs/`. Job data lives in a local file on the server (store
+  `jobs`, never Turso; `docs/jobs/research/fetching.md`), technical roles
+  only (owner's decision 2026-12-21: job families in `src/jobs/families.js`),
+  read by a queue with per-system limits and kept clean by `src/jobs/upkeep.js`
+  (expired closed, old deleted, suspicious flagged for Admin → Jobs → Check).
+  A statement may not join a jobs table with a core one (trackers, reports,
+  hand-added rows live in core): match rows with `src/jobs/keys.js`.
+  Progress and what is left: `docs/jobs/README.md` §19. Its
   data quality rules (§5.8) are binding: nothing guessed, every fact sourced,
   only sources whose terms allow it. Locally, `DB_PATH=… node
   scripts/jobs/dev-seed.cjs` fills sample openings from made-up `.example`

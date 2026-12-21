@@ -16,6 +16,7 @@ const N = require('./normalize');
 const { sanitize, structure, plainText } = require('./text');
 const { skillsIn } = require('./skills');
 const { classify } = require('./cse');
+const { familyOf } = require('./families');
 const { minhash, findDuplicate } = require('./dedupe');
 const trust = require('./trust');
 
@@ -34,7 +35,12 @@ const cityKey = (c) => String(c || '').toLowerCase().normalize('NFKD').replace(/
  * Returns the classify() verdict on title and department only.
  */
 function quickCheck(posting) {
-  return classify({ title: posting.title, department: posting.department, text: '' });
+  const fam = familyOf({ title: posting.title, department: posting.department, text: '' });
+  // A title that names a non-technical family is surely not one; "Other"
+  // (no rule placed it) is read in full, and the description decides.
+  if (fam.tech) return { keep: true, sure: true, family: fam.family };
+  if (fam.family === 'other') return { keep: false, sure: false, family: null };
+  return { keep: false, sure: true, family: fam.family };
 }
 
 /** A posting → the opening row we store, or why not. */
@@ -44,8 +50,12 @@ function shape(company, source, p, now = Date.now()) {
   const rawHtml = String(p.descriptionHtml || '').slice(0, MAX_HTML);
   const html = sanitize(rawHtml);
   const text = plainText(html);
-  const verdict = classify({ title, department: p.department, text });
-  if (!verdict.keep && verdict.sure) return { drop: true, reason: verdict.reason };
+  // Technical roles only (owner, 2026-12-21: every role would make the
+  // database too big and the site slow on a 1 GB server). The family says
+  // which technical area (software, data and AI, IT and security, hardware);
+  // the CSE field narrows software roles further.
+  const fam = familyOf({ title, department: p.department, text });
+  if (!fam.tech) return { drop: true, reason: `not a technical role (${fam.familyLabel.toLowerCase()})` };
 
   const places = N.parsePlaces(p.locations || []);
   const codes = [...(p.countryCodes || []), ...(p.countryNames || []).map((n) => N.parsePlace(n).country).filter(Boolean)];
@@ -92,7 +102,9 @@ function shape(company, source, p, now = Date.now()) {
     company_id: company.id,
     title,
     title_key: titleKey,
-    field: verdict.field || null,
+    field: fam.field || null,
+    family: fam.family,
+    tech: fam.tech ? 1 : 0,
     level,
     type,
     workplace,
@@ -121,23 +133,25 @@ function shape(company, source, p, now = Date.now()) {
     req_id: p.reqId || null,
     trust: t.score,
     trust_reasons: JSON.stringify(t.reasons),
-    review_state: !verdict.sure ? 'cse' : t.score < trust.PUBLISH ? 'trust' : 'none',
-    cse_reason: verdict.reason,
+    review_state: t.score < trust.PUBLISH ? 'trust' : 'none',
+    cse_reason: fam.reason,
     description_html: html,
     sections: JSON.stringify(sections),
     skills: JSON.stringify(skills.map(({ id, name, group, quote }) => ({ id, name, group, quote }))),
-    search_text: [title, company.name, p.department, ...skills.map((s) => s.name), ...places.map((x) => x.text)].filter(Boolean).join(' ').toLowerCase().slice(0, 2000),
+    search_text: [title, company.name, fam.familyLabel, p.department, ...skills.map((s) => s.name), ...places.map((x) => x.text)].filter(Boolean).join(' ').toLowerCase().slice(0, 600),
     content_hash: sha(JSON.stringify([title, html, places, pay, exp, p.applyUrl, p.closesAt])),
     minhash: minhash(text || title),
   };
+  // Signs of a scam or a broken posting, for staff to check (src/jobs/upkeep.js).
+  const flags = require('./upkeep').flagsOf(opening, text);
+  opening.flags = flags.length ? JSON.stringify(flags) : null;
   for (const k of ['apply_url', 'url']) if (opening[k] && !/^https:\/\//i.test(opening[k])) opening[k] = null;
   if (!opening.apply_url) return { drop: true, reason: 'no safe apply link' };
-  if (!verdict.sure) return { hold: true, reason: verdict.reason, opening };
   return { opening };
 }
 
 const COLS = [
-  'company_id', 'title', 'title_key', 'field', 'level', 'type', 'workplace', 'places', 'countries', 'in_india', 'remote', 'city_keys',
+  'company_id', 'title', 'title_key', 'field', 'family', 'tech', 'flags', 'level', 'type', 'workplace', 'places', 'countries', 'in_india', 'remote', 'city_keys',
   'department', 'pay_min', 'pay_max', 'pay_currency', 'pay_period', 'pay_quote', 'pay_inr_min', 'pay_inr_max', 'exp_min', 'exp_max',
   'exp_quote', 'posted_at', 'closes_at', 'apply_url', 'url', 'source_id', 'tier', 'req_id', 'trust', 'trust_reasons', 'review_state',
   'cse_reason', 'description_html', 'sections', 'skills', 'search_text', 'content_hash', 'minhash',
@@ -146,14 +160,17 @@ const COLS = [
 const WATCHED = ['title', 'places', 'pay_min', 'pay_max', 'exp_min', 'exp_max', 'closes_at', 'apply_url', 'type', 'workplace'];
 
 async function insertOpening(o, at) {
-  const cols = [...COLS, 'first_seen', 'last_seen', 'last_checked', 'status', 'version', 'updated_at'];
-  const vals = [...COLS.map((c) => o[c] ?? null), at, at, at, 'open', 1, at];
+  const cols = [...COLS, 'first_seen', 'last_seen', 'last_checked', 'status', 'version', 'updated_at', 'flag_review'];
+  const vals = [...COLS.map((c) => o[c] ?? null), at, at, at, 'open', 1, at, o.flag_review || null];
   const r = await run(`INSERT INTO jobs_openings (${cols.join(',')}) VALUES (${cols.map(() => '?').join(',')})`, vals);
   return r.lastID;
 }
 
-async function updateOpening(row, o, at) {
+async function updateOpening(row, o, at, { deferSeen = false } = {}) {
   if (row.content_hash === o.content_hash) {
+    // Unchanged and open: the caller marks it seen with the others in one
+    // statement (storeRun); a closed one that is listed again reopens now.
+    if (deferSeen && row.status !== 'closed') return false;
     await run("UPDATE jobs_openings SET last_seen = ?, last_checked = ?, missing_runs = 0, status = CASE WHEN status = 'closed' THEN 'open' ELSE status END, closed_at = NULL WHERE id = ?", [at, at, row.id]);
     return false;
   }
@@ -188,8 +205,16 @@ async function storeRun(company, source, shaped, { at = nowIso(), keep = [] } = 
     "SELECT id, req_id, title_key, city_keys, minhash, content_hash, source_id FROM jobs_openings WHERE company_id = ? AND status = 'open'",
     [company.id],
   );
-  const links = await all('SELECT opening_id, external_id FROM jobs_opening_sources WHERE source_id = ? AND company_id = ?', [source.id, company.id]);
+  const links = await all('SELECT opening_id, external_id, url, src_updated FROM jobs_opening_sources WHERE source_id = ? AND company_id = ?', [source.id, company.id]);
   const byExternal = new Map(links.map((l) => [l.external_id, l.opening_id]));
+  const linkUrl = new Map(links.map((l) => [l.external_id, l.url]));
+  const linkUpdated = new Map(links.map((l) => [l.external_id, l.src_updated]));
+  // Unchanged openings and links are marked seen together at the end, a few
+  // hundred per statement, instead of two writes per posting per run.
+  const seenOpenings = [];
+  const seenLinks = [];
+  // Staff removed or kept some of these postings before (Admin → Jobs → Check).
+  const decisions = await require('./upkeep').decisionsFor(source.id, company.id);
   const byId = new Map(open.map((o) => [o.id, o]));
   const seenIds = new Set(keep);
 
@@ -203,7 +228,7 @@ async function storeRun(company, source, shaped, { at = nowIso(), keep = [] } = 
     counts.kept++;
     const ext = String(posting.externalId);
     let id = byExternal.get(ext);
-    let row = id ? byId.get(id) || (await get('SELECT id, content_hash FROM jobs_openings WHERE id = ?', [id])) : null;
+    let row = id ? byId.get(id) || (await get('SELECT id, content_hash, status FROM jobs_openings WHERE id = ?', [id])) : null;
     if (!row) {
       // Openings already seen in this run count too: one feed often lists a job
       // twice (once per city, or a repost with the same requisition id).
@@ -219,19 +244,41 @@ async function storeRun(company, source, shaped, { at = nowIso(), keep = [] } = 
       }
     }
     if (!id) {
+      const decided = decisions.get(ext);
+      if (decided === 'remove') continue; // staff removed this posting: it never comes back
+      if (decided === 'keep') o.flag_review = 'kept';
       id = await insertOpening(o, at);
       counts.added++;
       open.push({ id, req_id: o.req_id, title_key: o.title_key, city_keys: o.city_keys, minhash: o.minhash, content_hash: o.content_hash, source_id: source.id });
     } else if (row) {
-      if (await updateOpening(row, o, at)) counts.updated++;
+      if (await updateOpening(row, o, at, { deferSeen: true })) counts.updated++;
+      else if (row.status !== 'closed') seenOpenings.push(id);
     }
     seenIds.add(id);
-    await run(
-      `INSERT INTO jobs_opening_sources (opening_id, source_id, company_id, external_id, url, first_seen, last_seen)
-       VALUES (?,?,?,?,?,?,?)
-       ON CONFLICT(source_id, company_id, external_id) DO UPDATE SET opening_id = excluded.opening_id, url = excluded.url, last_seen = excluded.last_seen`,
-      [id, source.id, company.id, ext, posting.url || null, at, at],
-    );
+    const updatedAt = posting.updatedAt || null;
+    if (byExternal.get(ext) === id && (linkUrl.get(ext) || null) === (posting.url || null) && (linkUpdated.get(ext) || null) === updatedAt) {
+      seenLinks.push(ext);
+    } else {
+      // src_updated: the source's own "updated" time, so the detail is read
+      // again only when it changes (run.js fetchDetails).
+      await run(
+        `INSERT INTO jobs_opening_sources (opening_id, source_id, company_id, external_id, url, first_seen, last_seen, src_updated)
+         VALUES (?,?,?,?,?,?,?,?)
+         ON CONFLICT(source_id, company_id, external_id) DO UPDATE SET opening_id = excluded.opening_id, url = excluded.url, last_seen = excluded.last_seen, src_updated = excluded.src_updated`,
+        [id, source.id, company.id, ext, posting.url || null, at, at, updatedAt],
+      );
+      linkUpdated.set(ext, updatedAt);
+      byExternal.set(ext, id);
+      linkUrl.set(ext, posting.url || null);
+    }
+  }
+  for (let i = 0; i < seenOpenings.length; i += 400) {
+    const part = seenOpenings.slice(i, i + 400);
+    await run(`UPDATE jobs_openings SET last_seen = ?, last_checked = ?, missing_runs = 0 WHERE id IN (${part.map(() => '?').join(',')})`, [at, at, ...part]);
+  }
+  for (let i = 0; i < seenLinks.length; i += 400) {
+    const part = seenLinks.slice(i, i + 400);
+    await run(`UPDATE jobs_opening_sources SET last_seen = ? WHERE source_id = ? AND company_id = ? AND external_id IN (${part.map(() => '?').join(',')})`, [at, source.id, company.id, ...part]);
   }
 
   // Openings this source listed before and does not list now.
