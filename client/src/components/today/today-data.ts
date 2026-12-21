@@ -48,6 +48,9 @@ export function figureFor(subject: { id: string; name: string; domain?: string }
 export interface Continue {
   /** Subject name, e.g. "Data Structures & Algorithms". */
   subject: string
+  /** Its Courses id and stream, for its picture (SubjectArt). */
+  subjectId?: string
+  stream?: string
   /** What comes next: a chapter or a skill. */
   title: string
   to: string
@@ -77,12 +80,12 @@ export function findContinue(items: Record<string, ItemState>, clusters: WebClus
     const of = t?.pages ?? 0
     const read = Object.keys(items).filter((k) => k.startsWith(`page:${dsa!.topic}/`) && isDone(items[k])).length
     if (t && of > 0 && read < of) {
-      dsaPick = { subject: 'Data Structures & Algorithms', title: t.title, to: `/courses/dsa/${t.id}`, figure: 'search', page: { read, of }, days: dsa.at ? (now - dsa.at) / DAY : Infinity }
+      dsaPick = { subject: 'Data Structures & Algorithms', subjectId: 'dsa', stream: 'core-cs', title: t.title, to: `/courses/dsa/${t.id}`, figure: 'search', page: { read, of }, days: dsa.at ? (now - dsa.at) / DAY : Infinity }
     } else if (t) {
       // Chapter finished: the next ready chapter in course order.
       const i = DSA_TOPICS.findIndex((x) => x.id === t.id)
       const nx = DSA_TOPICS.slice(i + 1).find((x) => x.load && x.pages)
-      if (nx) dsaPick = { subject: 'Data Structures & Algorithms', title: nx.title, to: `/courses/dsa/${nx.id}`, figure: 'search', page: { read: 0, of: nx.pages ?? 0 }, days: dsa.at ? (now - dsa.at) / DAY : Infinity }
+      if (nx) dsaPick = { subject: 'Data Structures & Algorithms', subjectId: 'dsa', stream: 'core-cs', title: nx.title, to: `/courses/dsa/${nx.id}`, figure: 'search', page: { read: 0, of: nx.pages ?? 0 }, days: dsa.at ? (now - dsa.at) / DAY : Infinity }
     }
   }
   // Nexus: the subject studied most recently that still has a next skill.
@@ -96,7 +99,7 @@ export function findContinue(items: Record<string, ItemState>, clusters: WebClus
     if (!nexusPick || days < nexusPick.days) {
       // A skill with written notes opens them in the full reader.
       const lesson = c.gate?.notes && nx.ls?.length ? `/courses/${c.gate.notes}/${nx.ls[0]}` : null
-      nexusPick = { subject: c.name, title: nx.n, to: lesson ?? subjectHref(c, nx.id), figure: figureFor(c), pct: progressOf(c), days }
+      nexusPick = { subject: c.name, subjectId: c.id, stream: c.stream, title: nx.n, to: lesson ?? subjectHref(c, nx.id), figure: figureFor(c), pct: progressOf(c), days }
     }
   }
   const pick = !dsaPick ? nexusPick : !nexusPick ? dsaPick : dsaPick.days <= nexusPick.days ? dsaPick : nexusPick

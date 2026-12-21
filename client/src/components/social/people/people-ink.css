@@ -3,7 +3,8 @@
   §4–§6): row R1 (56px, avatar 40, hairline inset to the text), E1 empties,
   L1 skeleton rows, the leaderboard table with the vermilion stop.
 */
-:root[data-ui='ink'] .ppl { min-inline-size: 0; max-inline-size: 880px; }
+/* Fills the Community column like its header and tabs, so nothing sits to the left (owner, 2026-12-20). */
+:root[data-ui='ink'] .ppl { min-inline-size: 0; max-inline-size: none; }
 :root[data-ui='ink'] .ppl-head { display: flex; flex-wrap: wrap; align-items: center; justify-content: space-between; gap: var(--s2) var(--s4); margin-block: 0 var(--s3); }
 :root[data-ui='ink'] .ppl-head .ph-tabs { margin: 0; }
 :root[data-ui='ink'] .ppl-fact { margin: 0; color: var(--text-3); font: var(--w-ui) var(--t-sm) / var(--lh-sm) var(--font-ui); }

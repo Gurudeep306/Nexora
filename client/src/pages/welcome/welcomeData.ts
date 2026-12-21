@@ -1,6 +1,6 @@
 /*
   Welcome under Nexora Ink (docs/redesign/03-learn.md §B2): the rules behind
-  the three steps. Pure, with no imports from the app, so
+  the four steps (goal, pace, profile, plan). Pure, with no imports from the app, so
   tests/settings-focus.test.js can load this file directly. The server keeps
   the same list of focus values (src/member-focus.js).
 */
@@ -26,9 +26,43 @@ export function gateYears(now: Date): number[] {
   return [first, first + 1, first + 2]
 }
 
-/** The step from `?step=`, 1–3 (anything else is step 1). */
-export function stepFrom(v: string | null): 1 | 2 | 3 {
-  return v === '2' ? 2 : v === '3' ? 3 : 1
+export type Step = 1 | 2 | 3 | 4
+export const STEP_COUNT = 4
+
+/** The four stages, named on the progress bar (named stages, as Monzo's sign-up does). */
+export const STEP_NAMES = ['Goal', 'Pace', 'Profile', 'Plan'] as const
+
+/** The step from `?step=`, 1–4 (anything else is step 1). */
+export function stepFrom(v: string | null): Step {
+  return v === '2' ? 2 : v === '3' ? 3 : v === '4' ? 4 : 1
+}
+
+/**
+ * The daily goal: problems a day, the same `daily_goal` setting that Home counts and
+ * Settings → Learning changes (its options are 1, 2, 3, 5, 8 and 10).
+ */
+export const PACE_CHOICES: { value: string; title: string; hint: string }[] = [
+  { value: '1', title: 'Light', hint: '1 problem a day' },
+  { value: '3', title: 'Steady', hint: '3 problems a day' },
+  { value: '5', title: 'Serious', hint: '5 problems a day' },
+  { value: '8', title: 'Intense', hint: '8 problems a day' },
+]
+export const DEFAULT_PACE = '3'
+
+export function isPace(v: unknown): v is string {
+  return typeof v === 'string' && PACE_CHOICES.some((c) => c.value === v)
+}
+
+/** The GATE paper store's value for a focus (gate/shell/examStore.ts), or null when it isn't GATE. */
+export function examFor(focus: Focus | null): 'CSE' | 'DA' | null {
+  return focus === 'gate-cse' ? 'CSE' : focus === 'gate-da' ? 'DA' : null
+}
+
+/** The one line the plan step shows for the member's goal ("GATE CSE 2027"). */
+export function goalLine(focus: Focus | null, year: string): string | null {
+  const c = FOCUS_CHOICES.find((f) => f.id === focus)
+  if (!c) return null
+  return c.year ? `${c.title} ${year}` : c.title
 }
 
 /** A display name is optional; when given it is 1–40 characters after trimming. */
