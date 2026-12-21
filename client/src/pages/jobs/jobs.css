@@ -443,6 +443,8 @@
 :root[data-ui='ink'] .jo-when { color: var(--text-3); font: var(--w-ui) var(--t-cap) / 1.6 var(--font-ui); }
 
 /* Quick picks: quiet text links under the search, only while nothing is chosen. */
+:root[data-ui='ink'] .jb-mode { display: flex; flex-wrap: wrap; align-items: center; gap: var(--s2) var(--s3); min-inline-size: 0; }
+:root[data-ui='ink'] .jb-mode-note { color: var(--text-3); font: var(--w-ui) var(--t-cap) / 1.3 var(--font-ui); }
 :root[data-ui='ink'] .jb-picks { display: flex; flex-wrap: wrap; align-items: center; gap: 2px var(--s1); margin-block-start: calc(-1 * var(--s2)); }
 :root[data-ui='ink'] .jb-picks > span { margin-inline-end: var(--s1); color: var(--text-3); font: var(--w-ui) var(--t-cap) / 1 var(--font-ui); }
 :root[data-ui='ink'] .jb-picks button { min-block-size: 30px; padding-inline: 10px; border: 0; border-radius: var(--r-full); cursor: pointer; background-color: transparent; color: var(--text-2); font: var(--w-label) var(--t-cap) / 1 var(--font-ui); transition: background-color 120ms ease, color 120ms ease; }

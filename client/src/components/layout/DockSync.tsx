@@ -1,5 +1,6 @@
 import { useEffect, useState } from 'react'
 import { api } from '@/lib/api'
+import { getSettingsOnce } from '@/lib/settingsOnce'
 import { useAuth } from '@/context/AuthContext'
 import { sanitizeDock, setDock, useDock } from './dockStore'
 
@@ -16,8 +17,7 @@ export function DockSync() {
   useEffect(() => {
     if (!username) return
     let cancelled = false
-    api
-      .get<{ settings?: Record<string, string> }>('/api/settings')
+    getSettingsOnce()
       .then((r) => {
         if (cancelled) return
         const raw = r.settings?.[KEY]

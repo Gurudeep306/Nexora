@@ -50,6 +50,8 @@ export interface Facets {
   posted: { value: number; label: string; count: number }[]
   closing: { value: number; label: string; count: number }[]
   source: FacetValue[]
+  /** How many openings match with Early career only on. */
+  early?: number
 }
 
 export interface FeedResponse {
@@ -194,6 +196,8 @@ export interface JobFilters {
   posted: number | null
   closing: number | null
   source: 'all' | 'own'
+  /** Early career only: internships, apprenticeships, fresher roles, 0–1 years. */
+  early: boolean
   sort: Sort | ''
 }
 
@@ -225,6 +229,7 @@ export function fromParams(p: URLSearchParams): JobFilters {
     posted: num(p.get('posted')),
     closing: num(p.get('closing')),
     source: p.get('source') === 'own' ? 'own' : 'all',
+    early: p.get('early') === '1',
     sort: sort === 'new' || sort === 'early' || sort === 'pay' || sort === 'closing' || sort === 'exp' || sort === 'relevance' ? sort : '',
   }
 }
@@ -243,6 +248,7 @@ export function toParams(f: JobFilters, base?: URLSearchParams): URLSearchParams
   set('posted', f.posted != null ? String(f.posted) : '')
   set('closing', f.closing != null ? String(f.closing) : '')
   set('source', f.source === 'own' ? 'own' : '')
+  set('early', f.early ? '1' : '')
   set('sort', f.sort)
   p.delete('offset')
   return p
@@ -265,7 +271,7 @@ export function apiQuery(f: JobFilters, offset = 0, limit = 30): Record<string, 
 export const EMPTY: JobFilters = fromParams(new URLSearchParams())
 
 export function clearFilters(f: JobFilters): JobFilters {
-  return { ...EMPTY, q: f.q, where: f.where, sort: f.sort }
+  return { ...EMPTY, q: f.q, where: f.where, early: f.early, sort: f.sort }
 }
 
 /** Applied filters as removable chips. */

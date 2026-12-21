@@ -1303,6 +1303,23 @@ Phase 1 (the feed) is being built on the branch of pull request 660. Not merged.
   opening's page on NexoraGuru (§5.8). A bot Telegram refuses (401/403)
   switches posting off and says why. Tests: `tests/jobs-telegram.test.js`
   (Telegram faked).
+- **Freshers first, the Company filter and less lag (2026-12-21, owner's
+  ask)**: the feed has an **Early career · N** switch under the search
+  (`early=1`: internships, apprenticeships, entry roles and 0–1 years;
+  `isEarly` in `src/jobs/feed.js`, its count is the facet `early` and always
+  equals the results, `tests/jobs-routes.test.js`), "Early career first" stays
+  the default order, and Quick picks gained Apprenticeships. Company is its
+  own filter pill (and open in the side rail). Lag: the live feed index was
+  rebuilt in one go after every company run and blocked the server for 1–2 s
+  on the VM; it now reads in slices of 800 rows and yields between them
+  (longest block 392 ms → about 80 ms locally), rebuilds at most every 90 s
+  (staff edits still show at once), and the fetcher yields while shaping
+  postings. The client starts the feed request with the page's code and asks
+  `/api/settings` once for all four settings readers (`lib/settingsOnce.ts`).
+  Glean and HackerRank (Indian fresher hiring, boards confirmed by
+  `probe-ats.mjs`) joined `companies.json`. Many Indian fresher employers use
+  Keka, Darwinbox, Zoho Recruit or their own sites; those can't be read yet
+  and are added by hand or through Import links.
 - **Import links, fetch from the assistant, and the accuracy pass
   (2026-12-21, owner's asks)**: Admin → Jobs → **Import links** takes a CSV,
   Excel (.xlsx), PDF, Word (.docx) or text file, or pasted links; the links

@@ -765,7 +765,11 @@ the model farm.
   (`src/jobs/importer.js`; companies' own job pages only). Experience, level
   and pay readers were checked on 10,611 live openings
   (`tests/jobs-accuracy.test.js`); never guess a unit or a number.
-  Jobs pages are open to visitors without an
+  Freshers come first (owner, 2026-12-21): the feed's Early career switch
+  (`early=1`, `isEarly` in `src/jobs/feed.js`) and "Early career first" order.
+  The feed index is rebuilt in slices, at most every 90 s; never rebuild it
+  in one synchronous pass or after every fetch (it blocked the live server
+  for seconds). Jobs pages are open to visitors without an
   account, even in private mode (`client/src/pages/jobs/guest.ts`, the same
   list in `src/authz/access.js`, `tests/jobs-guest.test.js`).
   A statement may not join a jobs table with a core one (trackers, reports,

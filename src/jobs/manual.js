@@ -238,7 +238,7 @@ async function add(body, user, now = Date.now()) {
      ON CONFLICT(opening_id) DO UPDATE SET page_url = excluded.page_url, checked_by = excluded.checked_by, checked_at = excluded.checked_at, check_by = excluded.check_by, closed_by = NULL, closed_at = NULL, posting = excluded.posting`,
     [id, r.company.id, r.posting.url, user, at, user, at, r.checkBy, JSON.stringify(r.posting)],
   );
-  require('./feed').invalidate();
+  require('./feed').invalidate(true);
   return { ok: true, id, held: !!r.result.hold, updated: !!link };
 }
 
@@ -252,7 +252,7 @@ async function confirm(id, checkByDay, user, now = Date.now()) {
   const at = new Date(now).toISOString();
   await run('UPDATE jobs_manual SET checked_by = ?, checked_at = ?, check_by = ?, closed_by = NULL, closed_at = NULL WHERE opening_id = ?', [user, at, new Date(t).toISOString(), id]);
   await run("UPDATE jobs_openings SET status = 'open', closed_at = NULL, last_seen = ?, last_checked = ? WHERE id = ? AND (closes_at IS NULL OR closes_at > ?)", [at, at, id, at]);
-  require('./feed').invalidate();
+  require('./feed').invalidate(true);
   return { ok: true };
 }
 
@@ -263,7 +263,7 @@ async function close(id, user, now = Date.now()) {
   const r = await run('UPDATE jobs_manual SET closed_by = ?, closed_at = ? WHERE opening_id = ?', [user, at, id]);
   if (!r.changes) return { ok: false, error: 'Not found' };
   await run("UPDATE jobs_openings SET status = 'closed', closed_at = ?, last_checked = ? WHERE id = ?", [at, at, id]);
-  require('./feed').invalidate();
+  require('./feed').invalidate(true);
   return { ok: true };
 }
 
@@ -279,7 +279,7 @@ async function closeExpired(now = Date.now()) {
     return o && o.status === 'open' && (m.check_by < at || (o.closes_at && o.closes_at < at));
   });
   for (const d of due) await run("UPDATE jobs_openings SET status = 'closed', closed_at = ?, last_checked = ? WHERE id = ? AND status = 'open'", [at, at, d.opening_id]);
-  if (due.length) require('./feed').invalidate();
+  if (due.length) require('./feed').invalidate(true);
   return due.length;
 }
 
@@ -314,7 +314,7 @@ async function restoreMissing(now = Date.now()) {
     );
     n++;
   }
-  if (n) require('./feed').invalidate();
+  if (n) require('./feed').invalidate(true);
   return n;
 }
 

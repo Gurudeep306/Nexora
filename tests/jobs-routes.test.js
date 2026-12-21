@@ -67,6 +67,16 @@ test('the feed answers with openings, counts and filters', async () => {
   anyId = r.body.items[0].id;
   const intern = await call('GET', '/api/jobs/openings?where=world&type=internship', jar);
   assert.ok(intern.body.items.every((j) => j.type === 'internship'));
+  // Early career only: its count is exactly what the switch then shows, and
+  // every row is an internship, apprenticeship, entry role or 0–1 years.
+  const all = await call('GET', '/api/jobs/openings?where=world&limit=5', jar);
+  const early = await call('GET', '/api/jobs/openings?where=world&early=1&limit=200', jar);
+  assert.ok(all.body.facets.early > 0 && all.body.facets.early < all.body.total);
+  assert.equal(early.body.total, all.body.facets.early);
+  for (const j of early.body.items) {
+    const ok = j.type === 'internship' || j.type === 'apprentice' || j.level === 'internship' || j.level === 'entry' || (j.exp && j.exp.min <= 1);
+    assert.ok(ok, `${j.title} is early career`);
+  }
 });
 
 test('an opening has its structured description, sources and no staff fields', async () => {

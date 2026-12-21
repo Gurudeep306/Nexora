@@ -51,7 +51,7 @@ const named = (values: FacetValue[], chosen: string[], fallback: string) => {
 export function FilterBar({ f, facets, onChange, onClearAll, active }: { f: JobFilters; facets?: Facets; onChange: (next: JobFilters) => void; onClearAll: () => void; active: number }) {
   const toggle = (k: ListKey) => (v: string) => onChange({ ...f, [k]: f[k].includes(v) ? f[k].filter((x) => x !== v) : [...f[k], v] })
   const one = <K extends 'exp' | 'ctcMin' | 'posted' | 'closing'>(k: K, v: JobFilters[K]) => onChange({ ...f, [k]: f[k] === v ? (k === 'exp' ? '' : null) : v })
-  const more = f.level.length + f.field.length + f.kind.length + f.company.length + f.skills.length + (f.closing != null ? 1 : 0) + (f.source === 'own' ? 1 : 0)
+  const more = f.level.length + f.field.length + f.kind.length + f.skills.length + (f.closing != null ? 1 : 0) + (f.source === 'own' ? 1 : 0)
   const places = useMemo(() => [...f.city, ...f.country], [f.city, f.country])
   if (!facets) return <div className="jp-bar is-loading" aria-hidden="true" />
   return (
@@ -75,6 +75,9 @@ export function FilterBar({ f, facets, onChange, onClearAll, active }: { f: JobF
       <Pill label={named([...facets.city, ...facets.country], places, 'Location')} active={places.length > 0} onClear={() => onChange({ ...f, city: [], country: [] })} wide>
         <ListGroup title="City" values={facets.city} chosen={f.city} onToggle={toggle('city')} find="Find a city" top={10} />
         {f.where !== 'india' && <ListGroup title="Country" values={facets.country} chosen={f.country} onToggle={toggle('country')} find="Find a country" top={8} />}
+      </Pill>
+      <Pill label={named(facets.company, f.company, 'Company')} active={f.company.length > 0} onClear={() => onChange({ ...f, company: [] })} wide>
+        <ListGroup title="Company" values={facets.company} chosen={f.company} onToggle={toggle('company')} find="Find a company" top={12} />
       </Pill>
       <Pill label={named(facets.workplace, f.workplace, 'Work mode')} active={f.workplace.length > 0} onClear={() => onChange({ ...f, workplace: [] })}>
         <div role="group" aria-label="Work mode">
@@ -104,12 +107,11 @@ export function FilterBar({ f, facets, onChange, onClearAll, active }: { f: JobF
         label={more ? `More · ${more}` : 'More'}
         active={more > 0}
         wide
-        onClear={() => onChange({ ...f, level: [], field: [], kind: [], company: [], skills: [], closing: null, source: 'all' })}
+        onClear={() => onChange({ ...f, level: [], field: [], kind: [], skills: [], closing: null, source: 'all' })}
       >
         <ListGroup title="Level" values={facets.level} chosen={f.level} onToggle={toggle('level')} top={8} />
         <ListGroup title="Field" values={facets.field} chosen={f.field} onToggle={toggle('field')} top={6} open={false} />
         <ListGroup title="Employer type" values={facets.kind ?? []} chosen={f.kind} onToggle={toggle('kind')} open={false} />
-        <ListGroup title="Company" values={facets.company} chosen={f.company} onToggle={toggle('company')} find="Find a company" open={false} />
         <ListGroup title="Skills" values={facets.skills} chosen={f.skills} onToggle={toggle('skills')} find="Find a skill" open={false} top={10} />
         <div className="jf-group" data-open>
           <p className="jf-group-head is-static">Last date</p>

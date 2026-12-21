@@ -5506,6 +5506,14 @@
   "domain": "glean.com",
   "found": [
    {
+    "system": "greenhouse",
+    "slug": "gleanwork",
+    "jobs": 113,
+    "india": 15,
+    "confirmed": true,
+    "seenName": "Glean"
+   },
+   {
     "system": "smartrecruiters",
     "slug": "glean",
     "jobs": 1,
@@ -5514,7 +5522,7 @@
     "seenName": "Glean"
    }
   ],
-  "at": "2026-12-21T05:07:35.503Z"
+  "at": "2026-12-21T15:35:37.225Z"
  },
  "Writer": {
   "domain": "writer.com",
@@ -10142,5 +10150,27 @@
   "domain": "magicpin.in",
   "found": [],
   "at": "2026-12-21T05:13:58.712Z"
+ },
+ "HackerRank": {
+  "domain": "hackerrank.com",
+  "found": [
+   {
+    "system": "greenhouse",
+    "slug": "hackerrank",
+    "jobs": 29,
+    "india": 17,
+    "confirmed": true,
+    "seenName": "HackerRank Careers"
+   },
+   {
+    "system": "smartrecruiters",
+    "slug": "hackerrank",
+    "jobs": 29,
+    "india": 7,
+    "confirmed": true,
+    "seenName": "HackerRank"
+   }
+  ],
+  "at": "2026-12-21T15:35:39.190Z"
  }
 }

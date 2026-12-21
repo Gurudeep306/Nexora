@@ -200,6 +200,10 @@ async function runCompany(row) {
           continue;
         }
         shaped.push({ posting: p, result: shape(c, source, p) });
+        // Cleaning a description is CPU work in the process that answers
+        // visitors: give the event loop a turn every few postings, so a big
+        // board never holds a click up (2026-12-21: 8–13 s waits on live).
+        if (shaped.length % 8 === 0) await new Promise((r) => setImmediate(r));
       }
       const counts = await storeRun(company, source, shaped, { at, keep: shaped.filter((s) => s.keepId).map((s) => s.keepId) });
       for (const k of Object.keys(total)) total[k] += counts[k] || 0;
@@ -286,7 +290,11 @@ async function runBoard(source) {
     }
     const total = { seen: (res.postings || []).length, kept: 0, added: 0, updated: 0, closed: 0, held: 0 };
     for (const { company, list } of groups.values()) {
-      const shaped = list.map((p) => ({ posting: p, result: shape(company, source, p) }));
+      const shaped = [];
+      for (const p of list) {
+        shaped.push({ posting: p, result: shape(company, source, p) });
+        if (shaped.length % 8 === 0) await new Promise((r) => setImmediate(r));
+      }
       const counts = await storeRun(company, source, shaped, { at });
       for (const k of ['kept', 'added', 'updated', 'closed', 'held']) total[k] += counts[k] || 0;
     }

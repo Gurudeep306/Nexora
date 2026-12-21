@@ -725,7 +725,7 @@ Tabnine | tabnine.com
 Codeium | codeium.com
 Cursor | cursor.com | anysphere
 Cognition | cognition.ai
-Glean | glean.com
+Glean | glean.com | gleanwork
 Writer | writer.com
 Jasper | jasper.ai
 Character.AI | character.ai | characterai
@@ -1281,3 +1281,4 @@ AlmaBetter | almabetter.com
 Doubtnut | doubtnut.com
 Embibe | embibe.com
 Tricog | tricog.com
+HackerRank | hackerrank.com

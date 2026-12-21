@@ -1923,6 +1923,21 @@
    }
   },
   {
+   "id": "glean",
+   "name": "Glean",
+   "domain": "glean.com",
+   "ats": [
+    {
+     "kind": "greenhouse",
+     "slug": "gleanwork"
+    }
+   ],
+   "seen": {
+    "jobs": 113,
+    "india": 15
+   }
+  },
+  {
    "id": "gocardless",
    "name": "GoCardless",
    "domain": "gocardless.com",
@@ -2055,6 +2070,25 @@
    "seen": {
     "jobs": 82,
     "india": 0
+   }
+  },
+  {
+   "id": "hackerrank",
+   "name": "HackerRank",
+   "domain": "hackerrank.com",
+   "ats": [
+    {
+     "kind": "greenhouse",
+     "slug": "hackerrank"
+    },
+    {
+     "kind": "smartrecruiters",
+     "slug": "hackerrank"
+    }
+   ],
+   "seen": {
+    "jobs": 58,
+    "india": 24
    }
   },
   {

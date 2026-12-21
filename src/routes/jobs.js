@@ -417,7 +417,7 @@ function createJobsRouter({ runCompany = (...a) => require('../jobs/run').runCom
       if (!c) return res.status(404).json({ error: 'Not found' });
       if (req.body?.run) {
         const result = await runCompany(c);
-        feed.invalidate();
+        feed.invalidate(true);
         await audit(req, 'jobs.company.run', c.id, { seen: result.seen, added: result.added });
         return res.json({ ok: true, result });
       }
@@ -426,7 +426,7 @@ function createJobsRouter({ runCompany = (...a) => require('../jobs/run').runCom
       await run('UPDATE jobs_companies SET state = ?, updated_at = ? WHERE id = ?', [state, new Date().toISOString(), c.id]);
       // Also kept in core, so a rebuilt local jobs file keeps staff's choice (src/jobs/run.js syncRegistry).
       await require('../jobs/run').rememberCompanyState(c.id, state, who(req));
-      feed.invalidate();
+      feed.invalidate(true);
       await audit(req, 'jobs.company.state', c.id, { state });
       res.json({ ok: true });
     } catch (e) { next(e); }
@@ -509,7 +509,7 @@ function createJobsRouter({ runCompany = (...a) => require('../jobs/run').runCom
       const d = req.body?.decision;
       if (!id || !['approve', 'reject'].includes(d)) return res.status(400).json({ error: 'Choose approve or reject.' });
       await run('UPDATE jobs_openings SET review_state = ? WHERE id = ?', [d === 'approve' ? 'approved' : 'rejected', id]);
-      feed.invalidate();
+      feed.invalidate(true);
       await audit(req, `jobs.review.${d}`, id);
       res.json({ ok: true });
     } catch (e) { next(e); }
@@ -568,7 +568,7 @@ function createJobsRouter({ runCompany = (...a) => require('../jobs/run').runCom
       const at = new Date().toISOString();
       if (req.body?.action === 'close-opening' && r.opening_id) {
         await run("UPDATE jobs_openings SET review_state = 'rejected' WHERE id = ?", [r.opening_id]);
-        feed.invalidate();
+        feed.invalidate(true);
       }
       await run('UPDATE jobs_reports SET resolved_at = ?, resolved_by = ? WHERE opening_id = ?', [at, getSessionUser(req).username, r.opening_id]);
       await audit(req, `jobs.report.${req.body?.action === 'close-opening' ? 'close' : 'resolve'}`, r.opening_id);
@@ -799,7 +799,7 @@ function createJobsRouter({ runCompany = (...a) => require('../jobs/run').runCom
       const closesAt = req.body.closesAt ? String(req.body.closesAt) : null;
       if (closesAt && !Number.isFinite(Date.parse(closesAt))) return res.status(400).json({ error: 'The last date is not a date.' });
       const openingId = await require('../jobs/notices').publishNotice(id, { title: req.body.title ? String(req.body.title) : null, closesAt }, who);
-      feed.invalidate();
+      feed.invalidate(true);
       await audit(req, 'jobs.notice.publish', id, { openingId });
       res.json({ ok: true, openingId });
     } catch (e) {
