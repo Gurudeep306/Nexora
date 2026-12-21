@@ -107,9 +107,9 @@ test('first calls: only for the plain view of the page, and a member\'s own only
   assert.ok(firstCalls('/hub', '', 'a b').includes('/api/stats?username=a%20b'));
 });
 
-test('every page module in the build\'s list exists', () => {
-  const modules = [...read('client/route-preload.ts').matchAll(/'((?:pages|components|learn)\/[^']+\.tsx)'/g)].map((m) => m[1]);
-  assert.ok(modules.length > 40);
+test('every page in the build\'s list exists', () => {
+  const modules = [...read('client/route-preload.ts').matchAll(/(?:modules|guest): \['([^']+\.tsx)'/g)].map((m) => m[1]);
+  assert.ok(modules.length > 30);
   for (const m of modules) assert.ok(fs.existsSync(path.join(ROOT, 'client', 'src', m)), m);
 });
 

@@ -30,7 +30,8 @@ for is worked out on the spot when it could have been ready.
 - Load it with `pageLazy(() => import(…))`, not `lazy`. A part the page always
   draws gets `{ withParent: true }`. Things opened later stay `lazy`.
 - Add its address to `PAGE_MODULES` in `client/route-preload.ts`. If you move or
-  delete a module listed there, the build stops and names it.
+  delete a page listed there, the build stops and names it; for a part listed
+  after its page it only warns.
 - If its first view makes a call that depends only on the address, add the exact
   URL to `DATA` in `src/route-preload.js`. The text must equal what the page
   asks for, or the call is made twice. GET only.

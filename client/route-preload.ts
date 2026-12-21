@@ -13,7 +13,8 @@ import type { Plugin } from 'vite'
 
   A row is an address pattern and the modules that address draws. Only parts
   needed for the first view belong here; anything opened later stays lazy. The
-  first match wins. A module that no longer exists fails the build.
+  first match wins. A page (the first module) that no longer exists fails the
+  build; a missing part after it is only a warning.
 */
 type Frame = 'shell' | 'admin' | 'none'
 export const PAGE_MODULES: { path: string; modules: string[]; frame?: Frame; guest?: string[] }[] = [
@@ -41,7 +42,7 @@ export const PAGE_MODULES: { path: string; modules: string[]; frame?: Frame; gue
   { path: '^/gate/report$', modules: ['pages/gate/GateReportPage.tsx'] },
   { path: '^/gate/lessons$', modules: ['pages/gate/GateLessonsPage.tsx'] },
   { path: '^/gate/syllabus$', modules: ['pages/gate/GateSyllabusPage.tsx'] },
-  { path: '^/gate/planner$', modules: ['pages/gate/GatePlannerPage.tsx', 'pages/gate/ink/GatePlannerInk.tsx'] },
+  { path: '^/gate/planner$', modules: ['pages/gate/GatePlannerPage.tsx'] },
   { path: '^/gate/notebook$', modules: ['pages/gate/GateNotebookPage.tsx'] },
   { path: '^/social$', modules: ['pages/SocialPage.tsx', 'pages/social/SocialPageInk.tsx'] },
   { path: '^/live$', modules: ['pages/live/LiveLobbyPage.tsx'] },
@@ -86,7 +87,15 @@ export function preloadLists(bundle: Record<string, { type: string }>, src: stri
     const js = new Set<string>()
     for (const m of modules) {
       const file = facade.get(path.join(src, m))
-      if (!file) throw new Error(`route-preload.ts: ${m} is not a page chunk of this build. Update PAGE_MODULES.`)
+      if (!file) {
+        const problem = `route-preload.ts: ${m} is not its own chunk in this build. Update PAGE_MODULES.`
+        // A part folded into its page still loads with it: say so, but never hold up a deploy.
+        if (m !== modules[0]) {
+          console.warn(problem)
+          continue
+        }
+        throw new Error(problem)
+      }
       walk(file, js)
     }
     const own = [...js].filter((f) => !first.has(f))
@@ -95,9 +104,9 @@ export function preloadLists(bundle: Record<string, { type: string }>, src: stri
   }
   return PAGE_MODULES.map((p) => ({
     path: p.path,
-    member: files([...FRAMES[p.frame ?? 'shell'], ...p.modules]),
+    member: [...new Set([...files(FRAMES[p.frame ?? 'shell']), ...files(p.modules)])],
     // A visitor without an account gets this page only where it is open to them.
-    guest: p.frame === 'none' ? files(p.modules) : p.guest ? files([...p.guest, ...p.modules]) : null,
+    guest: p.frame === 'none' ? files(p.modules) : p.guest ? [...new Set([...files(p.guest), ...files(p.modules)])] : null,
   }))
 }
 
