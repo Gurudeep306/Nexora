@@ -22,6 +22,11 @@ const trust = require('./trust');
 
 const MISSING_TO_CLOSE = 2;
 const MAX_HTML = 200_000;
+// Goes up when the readers (normalize.js) improve: every stored opening is then
+// read again once, quietly, as its company is next fetched.
+// 1 (2026-12-22): every city of a list, places abroad with Indian names, contract
+// titles, company money read as pay, levels such as "Engineer II".
+const READER_VERSION = 1;
 
 const sha = (s) => crypto.createHash('sha256').update(s).digest('hex').slice(0, 32);
 const csv = (list) => (list.length ? `,${[...new Set(list)].join(',')},` : null);
@@ -70,8 +75,9 @@ function shape(company, source, p, now = Date.now()) {
   const countries = [...new Set(places.map((x) => x.country).filter(Boolean))];
   const workplace = N.workMode(p.workplace, places, text);
   const remote = workplace === 'remote' || places.some((x) => x.remote);
-  const type = N.jobType(p.typeText, title) || N.jobType('', text.slice(0, 600)) || null;
-  let exp = N.experience(text);
+  const type = N.jobType(p.typeText, title) || N.typeInText(text) || null;
+  // The years a title itself states ("Java Developer (3-5 years)") come first.
+  let exp = N.experience(`${title} experience`) || N.experience(text);
   // Pay: the source's own structured figure first, else the posting's words.
   let pay = null;
   if (p.salary && (p.salary.min || p.salary.max) && p.salary.currency) {
@@ -82,7 +88,7 @@ function shape(company, source, p, now = Date.now()) {
   // Contradictions settled by the clearer fact (src/jobs/normalize.js reconcile).
   ({ exp, pay } = N.reconcile(title, type, exp, pay));
   const inr = N.yearlyInr(pay);
-  const level = N.level(title, exp, type);
+  const level = N.level(title, exp, type, p.levelText);
   const sections = structure(html);
   const skills = skillsIn(text).slice(0, 40);
   const titleKey = N.titleKey(title);
@@ -99,6 +105,10 @@ function shape(company, source, p, now = Date.now()) {
     sourceLabel: source.label,
     companyConfirmed: company.state !== 'checking',
   }, now);
+
+  // What the company itself published, apart from how today's reader reads it:
+  // only a change here is shown to students as "Updated" (updateOpening).
+  const srcHash = sha(JSON.stringify([title, html, p.locations || [], p.salary || null, p.payText || null, p.applyUrl || p.url || null, p.closesAt || null, p.typeText || null, p.workplace || null]));
 
   const opening = {
     company_id: company.id,
@@ -141,7 +151,9 @@ function shape(company, source, p, now = Date.now()) {
     sections: JSON.stringify(sections),
     skills: JSON.stringify(skills.map(({ id, name, group, quote }) => ({ id, name, group, quote }))),
     search_text: [title, company.name, fam.familyLabel, p.department, ...skills.map((s) => s.name), ...places.map((x) => x.text)].filter(Boolean).join(' ').toLowerCase().slice(0, 600),
-    content_hash: sha(JSON.stringify([title, html, places, pay, exp, p.applyUrl, p.closesAt])),
+    content_hash: sha(`${srcHash}:${READER_VERSION}`),
+    src_hash: srcHash,
+    reader_v: READER_VERSION,
     minhash: minhash(text || title),
   };
   // Signs of a scam or a broken posting, for staff to check (src/jobs/upkeep.js).
@@ -156,7 +168,7 @@ const COLS = [
   'company_id', 'title', 'title_key', 'field', 'family', 'tech', 'flags', 'level', 'type', 'workplace', 'places', 'countries', 'in_india', 'remote', 'city_keys',
   'department', 'pay_min', 'pay_max', 'pay_currency', 'pay_period', 'pay_quote', 'pay_inr_min', 'pay_inr_max', 'exp_min', 'exp_max',
   'exp_quote', 'posted_at', 'closes_at', 'apply_url', 'url', 'source_id', 'tier', 'req_id', 'trust', 'trust_reasons', 'review_state',
-  'cse_reason', 'description_html', 'sections', 'skills', 'search_text', 'content_hash', 'minhash',
+  'cse_reason', 'description_html', 'sections', 'skills', 'search_text', 'content_hash', 'minhash', 'src_hash', 'reader_v',
 ];
 // Fields whose change is shown to students as "Updated" (§13.3).
 const WATCHED = ['title', 'places', 'pay_min', 'pay_max', 'exp_min', 'exp_max', 'closes_at', 'apply_url', 'type', 'workplace'];
@@ -177,6 +189,23 @@ async function updateOpening(row, o, at, { deferSeen = false } = {}) {
     return false;
   }
   const full = await get('SELECT * FROM jobs_openings WHERE id = ?', [row.id]);
+  // Did the company change its posting, or only our reading of it? Rows stored
+  // before src_hash existed are compared by their own words.
+  const edit = await require('./edit').activeEdit(row.id);
+  const was = edit ? edit.original : full;
+  const same = full.src_hash
+    ? full.src_hash === o.src_hash
+    : ['title', 'description_html', 'apply_url', 'closes_at'].every((k) => String(was[k] ?? '') === String(o[k] ?? ''));
+  if (same) {
+    // Our reading only: the facts are corrected quietly, with no "Updated" mark.
+    // A staff correction stays as staff wrote it.
+    const sets = edit ? ['content_hash', 'src_hash', 'reader_v'] : COLS.filter((c) => !(['approved', 'rejected'].includes(full.review_state) && c === 'review_state'));
+    await run(
+      `UPDATE jobs_openings SET ${sets.map((c) => `${c} = ?`).join(', ')}, last_seen = ?, last_checked = ?, missing_runs = 0, status = 'open', closed_at = NULL WHERE id = ?`,
+      [...sets.map((c) => o[c] ?? null), at, at, row.id],
+    );
+    return false;
+  }
   const changed = {};
   for (const k of WATCHED) if (String(full[k] ?? '') !== String(o[k] ?? '')) changed[k] = { was: full[k] ?? null, now: o[k] ?? null };
   const descChanged = full.description_html !== o.description_html;
@@ -310,4 +339,4 @@ async function storeRun(company, source, shaped, { at = nowIso(), keep = [] } = 
   return counts;
 }
 
-module.exports = { shape, quickCheck, storeRun, cityKey, MISSING_TO_CLOSE, COLS };
+module.exports = { READER_VERSION, shape, quickCheck, storeRun, cityKey, MISSING_TO_CLOSE, COLS };

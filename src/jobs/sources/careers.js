@@ -334,4 +334,115 @@ const google = {
   },
 };
 
-module.exports = { amazon, AMAZON_CATEGORIES, phenom, phenomDdo, pages, readJobPage, jobPostingsIn, postingFromPage, google, googleJobs };
+/* ── Oracle Recruiting careers sites (JPMorganChase, Texas Instruments…) ─── */
+// The careers page loads its jobs from two documented REST resources
+// (docs.oracle.com, "Recruiting CE job requisitions" and "… details").
+// Config: { kind: 'oracle', host, site: 'CX_1001' } with the name in the page's
+// address after /sites/; a site with a friendly name ("jobsearch") has a
+// number too, given as siteNumber or read from its page. India only, by the
+// site's own Locations facet. robots.txt respected.
+const ORACLE_PAGE = 100;
+const oracleSites = new Map(); // host/site → site number
+
+const oraclePage = ({ host, site }) => `https://${host}/hcmUI/CandidateExperience/en/sites/${encodeURIComponent(site)}`;
+const oracleApi = (host, resource, query) => `https://${host}/hcmRestApi/resources/latest/${resource}?onlyData=true&${query}`;
+
+async function oracleSite(a) {
+  if (a.siteNumber) return a.siteNumber;
+  if (/^CX(_\d+)?$/.test(a.site)) return a.site;
+  const key = `${a.host}/${a.site}`;
+  if (!oracleSites.has(key)) {
+    const { text } = await getText(`${oraclePage(a)}/jobs`, { timeoutMs: 20000, maxBytes: 3 * 1024 * 1024 });
+    const n = /siteNumber["']?\s*[:=]\s*["'](CX(?:_\d+)?)["']/.exec(text)?.[1];
+    if (!n) throw new Error(`the site number of ${key} was not on its page`);
+    oracleSites.set(key, n);
+  }
+  return oracleSites.get(key);
+}
+
+async function oracleSearch(a, siteNumber, extra) {
+  const finder = `findReqs;siteNumber=${siteNumber},${extra}`;
+  const url = oracleApi(a.host, 'recruitingCEJobRequisitions', `expand=requisitionList.secondaryLocations,locationsFacet&finder=${finder}`);
+  if (!(await robotsAllows(url))) throw new Error(`robots.txt does not allow ${a.host}`);
+  const { data } = await getJson(url, { timeoutMs: 40000 });
+  const r = data.items?.[0];
+  if (!r) throw new Error('the careers site answered without a search result');
+  return { ...r, list: listOf(r.requisitionList), facets: listOf(r.locationsFacet) };
+}
+// Child lists come as an array, or as { items: [...] }.
+const listOf = (v) => (Array.isArray(v) ? v : v?.items || []);
+
+const oracle = {
+  kind: 'oracle',
+  label: 'Oracle careers site',
+  hostOf: (c) => c.ats.host,
+  async probe() { return null; },
+  async list(company) {
+    const a = company.ats;
+    const siteNumber = await oracleSite(a);
+    // The site's own list of places gives the id of India; without one, every job is read and its country decides.
+    const first = await oracleSearch(a, siteNumber, 'facetsList=LOCATIONS,limit=1,offset=0');
+    const india = first.facets.find((f) => /^india$/i.test(String(f.Name || '').trim()));
+    const where = india ? `,selectedLocationsFacet=${encodeURIComponent(india.Id)}` : '';
+    const out = new Map();
+    let total = null;
+    for (let offset = 0; offset < 5000;) {
+      const r = await oracleSearch(a, siteNumber, `facetsList=LOCATIONS,limit=${ORACLE_PAGE},offset=${offset},sortBy=POSTING_DATES_DESC${where}`);
+      if (total == null) total = Number(r.TotalJobsCount) || 0;
+      for (const j of r.list) {
+        const second = listOf(j.secondaryLocations);
+        const codes = [...new Set([j.PrimaryLocationCountry, ...second.map((s) => s.CountryCode)].filter((c) => /^[A-Z]{2}$/.test(c || '')))];
+        if (!j.Id || !j.Title || (!india && !codes.includes('IN'))) continue;
+        out.set(String(j.Id), {
+          externalId: String(j.Id),
+          title: j.Title,
+          url: `${oraclePage(a)}/job/${encodeURIComponent(j.Id)}`,
+          applyUrl: `${oraclePage(a)}/job/${encodeURIComponent(j.Id)}`,
+          locations: [j.PrimaryLocation, ...second.map((s) => s.Name)].filter(Boolean),
+          countryCodes: codes,
+          workplace: oracleMode(j),
+          department: [j.JobFamily, j.JobFunction].filter(Boolean).join(' · '),
+          typeText: [j.JobSchedule, j.JobType].filter(Boolean).join(' '),
+          postedAt: iso(j.PostedDate),
+          closesAt: iso(j.PostingEndDate),
+          updatedAt: null,
+          reqId: String(j.Id),
+          descriptionHtml: '',
+          needsDetail: true,
+          salary: null,
+          companyName: company.name,
+        });
+      }
+      offset += r.list.length;
+      if (!r.list.length || offset >= total) break;
+      await new Promise((res) => setTimeout(res, 400));
+    }
+    return { postings: [...out.values()] };
+  },
+  async detail(company, p) {
+    const a = company.ats;
+    const siteNumber = await oracleSite(a);
+    const { data } = await getJson(oracleApi(a.host, 'recruitingCEJobRequisitionDetails', `expand=all&finder=ById;Id=%22${encodeURIComponent(p.externalId)}%22,siteNumber=${siteNumber}`), { timeoutMs: 30000 });
+    const j = data.items?.[0];
+    const part = (title, html) => (html ? `<h3>${title}</h3>${html}` : '');
+    const html = j ? [j.ExternalDescriptionStr, part('Responsibilities', j.ExternalResponsibilitiesStr), part('Qualifications', j.ExternalQualificationsStr), part('About us', j.CorporateDescriptionStr)].filter(Boolean).join('') : '';
+    if (!html) throw new Error('the job page has no description');
+    return {
+      ...p,
+      title: j.Title || p.title,
+      workplace: oracleMode(j) || p.workplace,
+      typeText: [j.JobSchedule, j.JobType, j.ContractType].filter(Boolean).join(' ') || p.typeText,
+      levelText: j.JobLevel || '',
+      postedAt: iso(j.ExternalPostedStartDate) || p.postedAt,
+      closesAt: iso(j.ExternalPostedEndDate) || p.closesAt,
+      descriptionHtml: html,
+      needsDetail: false,
+    };
+  },
+};
+function oracleMode(j) {
+  const s = `${j.WorkplaceTypeCode || ''} ${j.WorkplaceType || ''}`.toLowerCase();
+  return /hybrid/.test(s) ? 'hybrid' : /remote/.test(s) ? 'remote' : /on[-_ ]?site/.test(s) ? 'onsite' : null;
+}
+
+module.exports = { oracle, amazon, AMAZON_CATEGORIES, phenom, phenomDdo, pages, readJobPage, jobPostingsIn, postingFromPage, google, googleJobs };

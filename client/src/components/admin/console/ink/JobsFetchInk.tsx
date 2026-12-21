@@ -36,6 +36,7 @@ const SOURCES: { kind: string; label: string }[] = [
   { kind: 'smartrecruiters', label: 'SmartRecruiters' },
   { kind: 'workable', label: 'Workable' },
   { kind: 'workday', label: 'Workday' },
+  { kind: 'oracle', label: 'Oracle' },
   { kind: 'amazon', label: 'amazon.jobs' },
 ]
 const EVERY = [

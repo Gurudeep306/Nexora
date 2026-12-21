@@ -75,6 +75,14 @@ function classify(raw) {
     const s = seg.filter((x) => !/^[a-z]{2}-[A-Z]{2}$/.test(x));
     if (s[0] && slugOk(s[0])) return { kind: 'workday', host, tenant: wd[1], site: s[0], job: s.includes('job') ? s.at(-1) : null };
   }
+  if (/^wd\d+\.myworkdaysite\.com$/.test(host)) {
+    const s = seg.filter((x) => !/^[a-z]{2}-[A-Z]{2}$/.test(x));
+    if (s[0] === 'recruiting' && slugOk(s[1]) && slugOk(s[2])) return { kind: 'workday', host, tenant: s[1], site: s[2], job: s.includes('job') ? s.at(-1) : null };
+  }
+  if (/(^|\.)oraclecloud\.com$/.test(host) && seg.includes('sites')) {
+    const site = seg[seg.indexOf('sites') + 1];
+    if (slugOk(site)) return { kind: 'oracle', host, site, job: seg.includes('job') ? seg[seg.indexOf('job') + 1] || null : null };
+  }
   return { kind: 'page' };
 }
 
@@ -125,10 +133,11 @@ async function checkBoard(c) {
     // Workday answers only a real careers site; the first read tells.
     return { jobs: null, name: title(c.tenant) };
   }
+  if (c.kind === 'oracle') return { jobs: null, name: title(/^CX/.test(c.site) ? c.host.split('.')[0] : c.site) };
   return null;
 }
 
-const atsKey = (a) => (a.kind === 'workday' ? `workday:${a.host}:${a.site}`.toLowerCase() : `${a.kind}:${String(a.slug || '').toLowerCase()}`);
+const atsKey = (a) => (a.kind === 'oracle' ? `oracle:${a.host}:${a.site}`.toLowerCase() : a.kind === 'workday' ? `workday:${a.host}:${a.site}`.toLowerCase() : `${a.kind}:${String(a.slug || '').toLowerCase()}`);
 
 /** The company that already reads this board, if any. */
 async function companyWithBoard(c) {
@@ -207,7 +216,7 @@ async function attach({ name, domain, entry }, by) {
 
 /* ── One link ───────────────────────────────────────────────────────────── */
 
-const ATS_IN_PAGE = /https?:\/\/(?:boards\.greenhouse\.io|job-boards\.greenhouse\.io|jobs\.lever\.co|jobs\.ashbyhq\.com|jobs\.smartrecruiters\.com|careers\.smartrecruiters\.com|apply\.workable\.com|[a-z0-9-]+\.recruitee\.com|[a-z0-9-]+\.wd\d+\.myworkdayjobs\.com)\/[^\s"'<>)]*/gi;
+const ATS_IN_PAGE = /https?:\/\/(?:boards\.greenhouse\.io|job-boards\.greenhouse\.io|jobs\.lever\.co|jobs\.ashbyhq\.com|jobs\.smartrecruiters\.com|careers\.smartrecruiters\.com|apply\.workable\.com|[a-z0-9-]+\.recruitee\.com|[a-z0-9-]+\.wd\d+\.myworkdayjobs\.com|wd\d+\.myworkdaysite\.com|[a-z0-9.-]+\.oraclecloud\.com)\/[^\s"'<>)]*/gi;
 
 async function oneBoard(c, by, url) {
   const have = await companyWithBoard(c);
@@ -215,7 +224,7 @@ async function oneBoard(c, by, url) {
   const b = await checkBoard(c);
   if (!b) return { url, status: 'failed', note: `No ${c.kind} board answers for “${c.slug || c.tenant}”.` };
   if (b.jobs === 0) return { url, status: 'failed', note: `${b.name}'s ${c.kind} board has no open jobs right now.` };
-  const entry = c.kind === 'workday' ? { kind: 'workday', host: c.host, tenant: c.tenant, site: c.site } : { kind: c.kind, slug: c.slug };
+  const entry = c.kind === 'workday' ? { kind: 'workday', host: c.host, tenant: c.tenant, site: c.site } : c.kind === 'oracle' ? { kind: 'oracle', host: c.host, site: c.site } : { kind: c.kind, slug: c.slug };
   const row = await attach({ name: b.name, domain: b.domain || null, entry }, by);
   const logo = row.domain ? '' : ' No website found to fetch its logo from: add one in Companies → Upload.';
   return { url, status: 'added', company: row.name, companyId: row.id, note: `${b.jobs != null ? `${b.jobs} jobs on its board; technical ones join the site.` : 'Its careers site joins the fetcher.'}${logo}` };
