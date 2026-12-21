@@ -756,7 +756,10 @@ the model farm.
   (`src/jobs/telegram.js`, Admin → Jobs → Telegram; token sealed, filters,
   per-tick and per-day limits, never twice, never an old backlog), each as a
   picture card (`src/jobs/tgcard.js`) with its details; staff also pick any
-  job and send it now or on a schedule, and closed jobs' posts say Closed.
+  job and send it now or on a schedule (also from a job's own page), and
+  closed jobs' posts say Closed. Jobs pages are open to visitors without an
+  account, even in private mode (`client/src/pages/jobs/guest.ts`, the same
+  list in `src/authz/access.js`, `tests/jobs-guest.test.js`).
   A statement may not join a jobs table with a core one (trackers, reports,
   hand-added rows live in core): match rows with `src/jobs/keys.js`.
   Progress and what is left: `docs/jobs/README.md` §19. Its

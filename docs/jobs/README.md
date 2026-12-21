@@ -1303,6 +1303,28 @@ Phase 1 (the feed) is being built on the branch of pull request 660. Not merged.
   opening's page on NexoraGuru (§5.8). A bot Telegram refuses (401/403)
   switches posting off and says why. Tests: `tests/jobs-telegram.test.js`
   (Telegram faked).
+- **Jobs audit and Telegram v3 (2026-12-21, owner's asks)**: on 10,611 live
+  descriptions the cleaner (`src/jobs/text.js`) now reads an escaped block
+  inside real HTML (Thoughtworks' AI note showed as code), text and links
+  escaped twice (`&amp;amp;`, `&amp;#39;`), and drops empty headings, bullets,
+  paragraphs and lists (none left; no employer word lost);
+  stored descriptions are read again a batch per housekeeping run when
+  `CLEAN_VERSION` rises (`src/jobs/repair.js` `recleanAll`). Every filter
+  count was checked against its results on the live data (1,696
+  combinations, 0 wrong); a search with no order chosen is one list (no
+  repeated level headings). **Jobs open to everyone**: the openings, each
+  opening and the companies need no account, even in private mode
+  (`client/src/pages/jobs/guest.ts`, `JobsGuestFrame.tsx`, `isJobsRead` in
+  `src/authz/access.js`, `tests/jobs-guest.test.js`); saving and reporting
+  ask for an account only when used. **Telegram**: Apply opens the
+  company's own application page, Full details our page; a CTC or stipend
+  the company does not state reads "Not disclosed" (never guessed); the
+  owner's filters for automatic posts (experience bands, pay stated, minimum
+  CTC, work mode, cities, words to include or leave out); every automatic
+  run is logged (`jobs_telegram_runs`) and Admin → Telegram → Automatic shows
+  the activity and the next jobs to post; "Fetch all jobs now" sits beside
+  it; a job's own page has **Post to Telegram** for staff (preview, now or
+  scheduled; `TelegramPost.tsx`).
 - **Telegram v2 (2026-12-21, owner's ask)**: every post is a **picture
   card** (`src/jobs/tgcard.js`, 1200×630 drawn with satori and resvg like the
   site's Open Graph card: the company's logo on a white tile, the role, up to

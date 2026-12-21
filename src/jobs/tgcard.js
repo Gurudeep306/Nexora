@@ -63,6 +63,8 @@ function initials(name) {
   const words = String(name || '?')
     .replace(/\b(private|pvt|limited|ltd|inc|llc|llp|corp(oration)?|co|plc|gmbh|technologies|solutions)\b\.?/gi, ' ')
     .replace(/[^A-Za-z0-9 ]/g, ' ').trim().split(/\s+/).filter(Boolean);
+  // One word ("100ms", "Okta"): its first two characters; more: the first letters of two.
+  if (words.length === 1) return words[0].slice(0, 2).replace(/^(.)(.)$/, (_m, a, b) => a.toUpperCase() + b.toLowerCase());
   return ((words[0]?.[0] || '?') + (words[1]?.[0] || '')).toUpperCase();
 }
 

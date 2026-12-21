@@ -4,9 +4,11 @@ import { LegacyGateRedirect } from '@/gate/LegacyGateRedirect'
 import { createBrowserRouter, createRoutesFromElements, RouterProvider, ScrollRestoration, Route, Navigate, Outlet, useLocation, useParams } from 'react-router-dom'
 import { AppLayout } from '@/components/layout/AppLayout'
 import { guestAllowed } from '@/pages/engineering/guest'
+import { jobsGuestAllowed } from '@/pages/jobs/guest'
 // Only signed-out visitors on the Engineering try-out pages need this frame, and it brings the
 // lesson translations with it: loaded on demand, so it stays out of every member's first load.
 const GuestFrame = lazy(() => import('@/pages/engineering/GuestFrame').then((m) => ({ default: m.GuestFrame })))
+const JobsGuestFrame = lazy(() => import('@/pages/jobs/JobsGuestFrame').then((m) => ({ default: m.JobsGuestFrame })))
 import { MarkLoader } from '@/components/brand/Logo'
 import { useAuth } from '@/context/AuthContext'
 import { idlePrefetchCommonRoutes, pageLoaders } from '@/routes'
@@ -252,7 +254,8 @@ function ThemeRoute() {
 }
 
 /**
-  The app's frame for members; for a visitor without an account, the
+  The app's frame for members; for a visitor without an account, Jobs
+  (pages/jobs/guest.ts) and the
   Engineering pages they may try first open in a light frame of their own
   (pages/engineering/guest.ts, PRESENTATION.md §4); every other page asks
   them to sign in.
@@ -266,6 +269,13 @@ function AppOrGuest() {
       return (
         <Suspense fallback={<PageLoader />}>
           <GuestFrame />
+        </Suspense>
+      )
+    // Jobs open to everyone (a link from the Telegram channel never asks for an account).
+    if (jobsGuestAllowed(location.pathname))
+      return (
+        <Suspense fallback={<PageLoader />}>
+          <JobsGuestFrame />
         </Suspense>
       )
     return <Navigate to="/auth" state={{ from: location }} replace />

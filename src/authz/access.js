@@ -71,7 +71,13 @@ const isExplainDevice = (p) => /^\/api\/explain\/device\/[A-Za-z0-9_-]{20,64}(\/
 const isResetCheck = (p) => /^\/api\/user\/reset\/[A-Za-z0-9_-]{40,64}$/.test(canon(p));
 // Confirming a new email from the link in the email (src/email-change.js): the token is the key.
 const isEmailConfirm = (p) => /^\/api\/user\/email\/confirm\/[A-Za-z0-9_-]{40,64}$/.test(canon(p));
-const isPublicApi = (p) => isResetCheck(p) || isEmailConfirm(p) || isHandDevice(p) || isLiveDevice(p) || isExplainDevice(p) || PUBLIC_API.has(canon(p).toLowerCase());
+// Jobs open to everyone, even while the site is private, so a link from the
+// Telegram channel always opens (client/src/pages/jobs/guest.ts): reading the
+// openings, one opening, the companies, the counts and logos. Saving, the
+// tracker and reports keep their own sign-in check (src/routes/jobs.js).
+const isJobsRead = (p) => /^\/api\/jobs\/(openings(\/\d+)?|stats|companies(\/[A-Za-z0-9._-]+)?|logo\/[A-Za-z0-9._-]+)$/.test(canon(p));
+const JOBS_GUEST_PATH = /^\/jobs(\/(psu|companies(\/[^/]+)?|\d[^/]*))?\/?$/;
+const isPublicApi = (p) => isJobsRead(p) || isResetCheck(p) || isEmailConfirm(p) || isHandDevice(p) || isLiveDevice(p) || isExplainDevice(p) || PUBLIC_API.has(canon(p).toLowerCase());
 // The Engineering pages a visitor may try without an account: the hub, the labs and
 // the first lessons (BLUEPRINT.md §6 decision 7). Kept identical to the client's list in
 // client/src/pages/engineering/guest.ts (tests/engineering-guest.test.js).
@@ -86,6 +92,7 @@ function isPublicPath(p) {
   if (/^\/explain\/pad\/[A-Za-z0-9_-]{20,64}\/?$/.test(p)) return true; // a tablet recording an explanation
   if (p === "/lab" || p.startsWith("/lab/")) return true; // the Engineering lab (src/engineering/lab.js, RISKS.md R13)
   if (ENGINEERING_GUEST_PATH.test(p)) return true; // try Engineering before signing up (client/src/pages/engineering/guest.ts)
+  if (JOBS_GUEST_PATH.test(p)) return true; // Jobs, open to everyone (client/src/pages/jobs/guest.ts)
   if (p.startsWith("/uploads/")) return false;
   // Static assets (scripts, styles, fonts, images, manifest) — not pages.
   return /\.(js|mjs|css|map|woff2?|ttf|otf|eot|svg|png|jpe?g|gif|webp|avif|ico|webmanifest|json|txt|wasm)$/i.test(p);

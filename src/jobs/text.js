@@ -40,7 +40,8 @@ const DROP_WITH_CONTENT = 'script,style,noscript,template,iframe,object,embed,sv
 const RENAME = { h1: 'h2', h5: 'h4', h6: 'h4', strong: 'strong', b: 'strong', i: 'em' };
 
 function safeHref(href) {
-  const h = String(href || '').trim();
+  // A link escaped twice ("…?v=X&amp;feature=…" inside the attribute) is read once more.
+  const h = decodeEntities(String(href || '')).trim();
   if (/^https:\/\//i.test(h) || /^mailto:[^\s<>"]+$/i.test(h)) return h.slice(0, 2000);
   if (/^http:\/\//i.test(h)) return h.replace(/^http:/i, 'https:').slice(0, 2000);
   return null;
@@ -82,14 +83,20 @@ function sanitize(html) {
     }
     if ((want === 'td' || want === 'th') && /^\d{1,2}$/.test(attrs.colspan || '')) el.attribs.colspan = attrs.colspan;
   }
+  decodeLeftoverEntities($);
   typedBullets($);
-  let out = $('#jr').first().html() || '';
-  out = out
-    .replace(/(&nbsp;|\u00a0)+/g, ' ')
-    .replace(/<p>\s*(<br\s*\/?>\s*)*<\/p>/gi, '')
-    .replace(/(<br\s*\/?>\s*){3,}/gi, '<br><br>')
-    .replace(/<(strong|em|u)>\s*<\/\1>/gi, '')
-    .trim();
+  let out = ($('#jr').first().html() || '').replace(/(&nbsp;|\u00a0)+/g, ' ');
+  // Empty boxes left by the employer's editor (an empty bold inside an empty
+  // heading inside an empty list item…): removed until nothing changes.
+  for (let i = 0; i < 4; i++) {
+    const before = out;
+    out = out
+      .replace(/<(strong|em|u|b|i|sub|sup|code)>\s*<\/\1>/gi, '')
+      .replace(/<(p|h2|h3|h4|li|blockquote)>\s*(<br\s*\/?>\s*)*<\/\1>/gi, '')
+      .replace(/<(ul|ol)>\s*<\/\1>/gi, '');
+    if (out === before) break;
+  }
+  out = out.replace(/(<br\s*\/?>\s*){3,}/gi, '<br><br>').trim();
   return out;
 }
 
@@ -152,7 +159,28 @@ function decodeIfEscaped(s) {
     if (escaped >= 2 && escaped >= real / 2) out = decodeEntities(out.replace(/&amp;(?=(?:amp;)*(?:lt|gt|quot|#\d+|#x[0-9a-f]+|[a-z]+);)/gi, '&'));
     else break;
   }
-  return out;
+  return decodeEscapedIsland(out);
+}
+
+// Real HTML with one escaped block inside it (Thoughtworks adds its "Responsible
+// use of AI" note as "&lt;h2&gt;…&lt;/h2&gt;&lt;div&gt;…" after real paragraphs):
+// three or more escaped tags, a closing one among them, decode just that stretch.
+function decodeEscapedIsland(s) {
+  const hits = [...s.matchAll(ESCAPED_TAG)];
+  if (hits.length < 3 || !hits.some((m) => /&(?:amp;)*lt;\//i.test(m[0]))) return s;
+  const from = hits[0].index;
+  const to = hits[hits.length - 1].index + hits[hits.length - 1][0].length;
+  const island = s.slice(from, to).replace(/&amp;(?=(?:amp;)*(?:lt|gt|quot|#\d+|#x[0-9a-f]+|[a-z]+);)/gi, '&');
+  return s.slice(0, from) + decodeEntities(island) + s.slice(to);
+}
+
+// Text whose entities were escaped twice by the job system ("India&amp;#39;s",
+// "Analytics &amp;amp; Data") shows the code: read such text once more.
+const LEFTOVER_ENTITY = /&(?:amp|quot|apos|nbsp|lt|gt|#\d{2,5}|#x[0-9a-f]{2,4});/i;
+function decodeLeftoverEntities($) {
+  $('*').contents().each((_, n) => {
+    if (n.type === 'text' && LEFTOVER_ENTITY.test(n.data || '')) n.data = decodeEntities(n.data);
+  });
 }
 
 /* ── Structure: standard sections ───────────────────────────────────────── */
