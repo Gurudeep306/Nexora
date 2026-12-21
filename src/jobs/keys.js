@@ -40,12 +40,12 @@ async function idOfKey(key) {
 }
 
 let trackerReady = null;
-/** Older tracker tables get the key and a small snapshot (title, company) once. */
+/** Older tracker tables get the key, a small snapshot (title, company) and the next step once. */
 function ensureTrackerColumns() {
   if (!trackerReady) {
     trackerReady = (async () => {
       const have = new Set((await all('PRAGMA table_info(jobs_tracker)')).map((c) => c.name));
-      for (const [col, type] of [['opening_key', 'TEXT'], ['title_snap', 'TEXT'], ['company_snap', 'TEXT']]) {
+      for (const [col, type] of [['opening_key', 'TEXT'], ['title_snap', 'TEXT'], ['company_snap', 'TEXT'], ['next_at', 'TEXT'], ['next_what', 'TEXT'], ['reminded', 'TEXT']]) {
         if (!have.has(col)) await run(`ALTER TABLE jobs_tracker ADD COLUMN ${col} ${type}`);
       }
     })().catch((e) => {

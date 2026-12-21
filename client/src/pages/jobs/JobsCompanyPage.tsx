@@ -2,12 +2,13 @@
   /jobs/companies/<id> — one company (docs/jobs/README.md §13.4, §13.6):
   its logo, what it does, its own careers site, the facts from our records,
   the hiring timeline (openings first seen each month, India marked), and its
-  open CSE roles. "Usually opens in …" is said only from two years or more of
+  open CSE roles, which can be searched and load a page at a time. Follow keeps
+  the company as a saved search, so a new opening reaches the Inbox. "Usually opens in …" is said only from two years or more of
   our own data; before that the page shows just the months we have.
 */
-import { useMemo } from 'react'
-import { Link, useParams } from 'react-router-dom'
-import { ArrowUpRight } from '@/components/icon/lucide'
+import { useMemo, useState } from 'react'
+import { Link, useNavigate, useParams } from 'react-router-dom'
+import { ArrowUpRight, Bell, BellRing } from '@/components/icon/lucide'
 import { ErrorRow } from '@/components/page/ErrorRow'
 import { Illustrated } from '@/components/page/Illustrated'
 import { BoxSkeleton, RowsSkeleton } from '@/components/page/Skeletons'
@@ -16,7 +17,12 @@ import { useApi } from '@/hooks/useApi'
 import { CompanyLogo, Facts, JobRow, fmtDate } from './parts'
 import { jobsApi } from './jobsApi'
 import { useTracker } from './useTracker'
-import { agoWords, fmtCount, hostOf, type CompanyDetail } from './jobsData'
+import { useJobsMe } from './useJobsMe'
+import { PAGE, useFeed } from './useFeed'
+import { AppliedPrompt } from './AppliedPrompt'
+import { SearchInput } from '@/components/ui'
+import { Segmented } from '@/components/sc/segmented'
+import { EMPTY, agoWords, companyHref, fmtCount, hostOf, known, type CompanyDetail, type JobFilters } from './jobsData'
 import { StaffAssistant } from './StaffAssistant'
 import './jobs.css'
 
@@ -59,10 +65,90 @@ function Timeline({ data }: { data: CompanyDetail['timeline'] }) {
   )
 }
 
+/** The company's open roles: in India first when it has some, a search, and more as asked. */
+function Roles({ id, india, open }: { id: string; india: number; open: number }) {
+  const [where, setWhere] = useState<'india' | 'world'>(india ? 'india' : 'world')
+  const [q, setQ] = useState('')
+  const f = useMemo<JobFilters>(() => ({ ...EMPTY, company: [id], where, q }), [id, where, q])
+  const feed = useFeed(f)
+  const tracker = useTracker()
+  const me = useJobsMe()
+  if (!open) return <p className="jb-note">No open technical roles right now. We check about once an hour.</p>
+  return (
+    <>
+      {open > 6 && (
+        <div className="jco-tools">
+          <SearchInput containerClassName="jb-search" value={q} onChange={(e) => setQ(e.target.value)} onClear={() => setQ('')} placeholder="Search these roles" aria-label="Search these roles" />
+          {india > 0 && india < open && (
+            <Segmented
+              size="sm"
+              label="Where"
+              value={where}
+              onValueChange={(v) => setWhere(v as 'india' | 'world')}
+              options={[
+                { value: 'india', label: `In India · ${fmtCount(india)}` },
+                { value: 'world', label: `Everywhere · ${fmtCount(open)}` },
+              ]}
+            />
+          )}
+        </div>
+      )}
+      {feed.error && !feed.data ? (
+        <ErrorRow message="Couldn't load the openings." onRetry={feed.refetch} />
+      ) : !feed.data ? (
+        <RowsSkeleton rows={4} />
+      ) : feed.items.length ? (
+        <div className="jb-items" data-updating={feed.loading || undefined}>
+          {feed.items.map((j) => (
+            <JobRow key={j.id} job={j} track={tracker.states[j.id]} match={known(j.skills, me.mine)} hideCompany />
+          ))}
+        </div>
+      ) : (
+        <p className="jb-note">No role here matches that.</p>
+      )}
+      {feed.more && (
+        <button type="button" className="jr-btn jco-morebtn" disabled={feed.moreState === 'loading'} onClick={() => void feed.loadMore()}>
+          {feed.moreState === 'loading' ? 'Loading…' : feed.moreState === 'error' ? "Couldn't load more. Try again" : `Show ${fmtCount(Math.min(PAGE, feed.total - feed.items.length))} more of ${fmtCount(feed.total)}`}
+        </button>
+      )}
+    </>
+  )
+}
+
+function Follow({ id, name }: { id: string; name: string }) {
+  const me = useJobsMe()
+  const navigate = useNavigate()
+  const [busy, setBusy] = useState(false)
+  const [err, setErr] = useState<string | null>(null)
+  const query = new URLSearchParams({ where: 'world', company: id }).toString()
+  const on = me.searches.find((s) => s.query === query)
+  const flip = async () => {
+    if (!me.signedIn) return navigate(`/auth?next=${encodeURIComponent(companyHref(id))}`)
+    setBusy(true)
+    setErr(null)
+    try {
+      if (on) await me.removeSearch(on.id)
+      else await me.saveSearch(name, query, true)
+    } catch (e) {
+      setErr((e as Error).message)
+    } finally {
+      setBusy(false)
+    }
+  }
+  return (
+    <span className="jco-follow">
+      <button type="button" className="jb-keep" data-on={on ? true : undefined} aria-pressed={!!on} disabled={busy} onClick={() => void flip()} title={on ? 'New openings reach your Inbox' : 'Hear when this company posts a new opening'}>
+        {on ? <BellRing aria-hidden="true" /> : <Bell aria-hidden="true" />}
+        <span>{on ? 'Following' : 'Follow'}</span>
+      </button>
+      {err && <small role="alert">{err}</small>}
+    </span>
+  )
+}
+
 export default function JobsCompanyPage() {
   const { id = '' } = useParams()
   const d = useApi(() => jobsApi.company(id), [id], { cacheKey: `jobs:company:${id}` })
-  const tracker = useTracker()
   const c = d.data?.company
   useCrumbs(c ? [{ label: 'Companies', to: '/jobs/companies' }, { label: c.name }] : null)
 
@@ -105,6 +191,8 @@ export default function JobsCompanyPage() {
             <span>Checked {agoWords(c.checkedAt)}</span>
           </p>
         </div>
+        <div className="jco-acts">
+        <Follow id={c.id} name={c.name} />
         {site && (
           <a className="jco-site" href={site} target="_blank" rel="noopener noreferrer">
             <span className="jco-site-main">
@@ -113,12 +201,13 @@ export default function JobsCompanyPage() {
             <span className="jco-site-host">{hostOf(site)}</span>
           </a>
         )}
+        </div>
       </header>
 
       <div className="jco-stats">
         <div className="jco-stat">
           <span className="jco-stat-n">{fmtCount(f.open)}</span>
-          <span className="jco-stat-l">open CSE roles</span>
+          <span className="jco-stat-l">open roles</span>
         </div>
         <div className="jco-stat">
           <span className="jco-stat-n">{fmtCount(f.india)}</span>
@@ -129,31 +218,23 @@ export default function JobsCompanyPage() {
           <span className="jco-stat-l">closed in 30 days</span>
         </div>
         <div className="jco-stat">
-          <span className="jco-stat-n">{f.medianAgeDays != null ? `${f.medianAgeDays}d` : '—'}</span>
-          <span className="jco-stat-l">typical age of an opening</span>
+          <span className="jco-stat-n">{f.medianAgeDays != null ? fmtCount(f.medianAgeDays) : '—'}</span>
+          <span className="jco-stat-l">days, an opening’s typical age</span>
         </div>
       </div>
+
+      <section className="jb-block" aria-labelledby="jco-open">
+        <h2 id="jco-open" className="jb-block-title">
+          Open roles <span className="jco-count">{fmtCount(f.open)}</span>
+        </h2>
+        <Roles key={c.id} id={c.id} india={f.india} open={f.open} />
+      </section>
 
       <section className="jb-block jco-card" aria-labelledby="jco-tl">
         <h2 id="jco-tl" className="jb-block-title">
           Hiring timeline
         </h2>
         <Timeline data={d.data.timeline} />
-      </section>
-
-      <section className="jb-block" aria-labelledby="jco-open">
-        <h2 id="jco-open" className="jb-block-title">
-          Open roles <span className="jco-count">{fmtCount(d.data.openings.length)}</span>
-        </h2>
-        {d.data.openings.length ? (
-          <div className="jb-items">
-            {d.data.openings.map((j) => (
-              <JobRow key={j.id} job={j} saved={!!tracker.states[j.id]} hideCompany />
-            ))}
-          </div>
-        ) : (
-          <p className="jb-note">No open computer science roles right now. We check about once an hour.</p>
-        )}
       </section>
 
       <section className="jb-block" aria-labelledby="jco-facts">
@@ -168,6 +249,7 @@ export default function JobsCompanyPage() {
           ]}
         />
       </section>
+      <AppliedPrompt />
     </div>
   )
 }

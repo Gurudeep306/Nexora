@@ -154,7 +154,9 @@ function parseFilters(q = {}) {
     // Early career only (owner, 2026-12-21: freshers first): internships,
     // apprenticeships, entry roles and anything asking a year or less.
     early: q.early === '1',
-    sort: ['early', 'new', 'pay', 'closing', 'relevance', 'exp'].includes(q.sort) ? q.sort : q.q ? 'relevance' : 'early',
+    // Best match: the member's own skills, sent by the page (src/jobs/member.js).
+    have: q.sort === 'match' ? list(q.have) : [],
+    sort: ['early', 'new', 'pay', 'closing', 'relevance', 'exp', 'match'].includes(q.sort) ? q.sort : q.q ? 'relevance' : 'early',
   };
   return f;
 }
@@ -240,6 +242,22 @@ function relevance(r, f) {
     if (r.skills.some((x) => x.name.toLowerCase() === w || x.id === w)) s += 2;
   }
   return s;
+}
+
+/**
+ * Best match for the skills a member says they know: the share of the asked
+ * skills they have, counted over at least four so a posting that names one
+ * skill does not beat one that names six and matches five. Early career
+ * first between equals.
+ */
+function byMatch(rows, f) {
+  const have = new Set(f.have);
+  const score = (r) => {
+    let n = 0;
+    for (const s of r.skills) if (have.has(s.id)) n++;
+    return n / Math.max(4, r.skills.length);
+  };
+  return rows.map((r) => [score(r), r]).sort((a, b) => b[0] - a[0] || SORTS.early(a[1], b[1])).map((x) => x[1]);
 }
 
 const tally = (rows, keyFn) => {
@@ -349,7 +367,8 @@ function payText(r) {
   };
   const a = fmt(r.pay_min);
   const b = fmt(r.pay_max);
-  return `${a && b && a !== b ? `${a}–${b}` : a || b}${per}`;
+  // Only one end stated: say which, so "up to 10 LPA" never reads as a fixed pay.
+  return `${a && b ? (a === b ? a : `${a}–${b}`) : b ? `Up to ${b}` : `From ${a}`}${per}`;
 }
 
 /** The light form of an opening sent to the feed. */
@@ -374,7 +393,7 @@ function card(r) {
     lastChecked: r.last_checked,
     closesAt: r.closes_at,
     updated: r.version > 1,
-    skills: r.skills.slice(0, 8).map((s) => s.name),
+    skills: r.skills.map((s) => s.name),
     trust: r.trust,
     own: r.tier <= 2,
     source: r.source_id,
@@ -394,7 +413,8 @@ async function search(query = {}, { limit = 30, offset = 0, withFacets = true } 
   if (hit && hit.idx === idx && Date.now() - hit.at < 60e3) return hit.value;
   const split = sortByFailure(rows, f);
   let hits = split.pass.slice();
-  if (f.sort === 'relevance') hits = hits.map((r) => [relevance(r, f), r]).sort((a, b) => b[0] - a[0] || b[1].when - a[1].when).map((x) => x[1]);
+  if (f.sort === 'match') hits = byMatch(hits, f);
+  else if (f.sort === 'relevance') hits = hits.map((r) => [relevance(r, f), r]).sort((a, b) => b[0] - a[0] || b[1].when - a[1].when).map((x) => x[1]);
   else hits.sort(SORTS[f.sort]);
   const lim = Math.max(1, Math.min(100, Number(limit) || 30));
   const off = Math.max(0, Number(offset) || 0);

@@ -12,7 +12,7 @@ import './jobs.css'
 export function JobsGuestFrame() {
   const location = useLocation()
   return (
-    <div className="jgf">
+    <div className="jgf" data-area="career">
       <header className="jgf-bar">
         <Link to="/jobs" className="jgf-brand" aria-label="NexoraGuru Jobs">
           <LogoMark size={26} />
@@ -31,7 +31,7 @@ export function JobsGuestFrame() {
       </main>
       <footer className="jgf-foot">
         <span>Every opening comes from the company's own job page. Apply goes straight to it.</span>
-        <Link to="/auth" state={{ from: location }}>Create a free account to save jobs and track applications</Link>
+        <Link to={`/auth?next=${encodeURIComponent(location.pathname + location.search)}`}>Create a free account to save jobs and track applications</Link>
       </footer>
     </div>
   )

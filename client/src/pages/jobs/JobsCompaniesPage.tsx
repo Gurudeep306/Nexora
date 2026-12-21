@@ -18,12 +18,15 @@ import { Select, SelectContent, SelectItem, SelectTrigger, SelectValue } from '@
 import { useApi } from '@/hooks/useApi'
 import { CompanyLogo } from './parts'
 import { JOBS_TABS } from './JobsFeedPage'
+import { useJobsMe } from './useJobsMe'
 import { jobsApi } from './jobsApi'
 import { agoWords, companyHref, fmtCount, type CompanyRow } from './jobsData'
 import { StaffAssistant } from './StaffAssistant'
 import './jobs.css'
 
 const KIND: Record<string, string> = { startup: 'Startup', product: 'Product company', enterprise: 'Enterprise', studio: 'Studio', trading: 'Trading firm', psu: 'PSU', govt: 'Government', service: 'IT services' }
+/** Cards drawn at first; more come with one tap, so a long list opens at once. */
+const ROOM = 60
 type By = 'india' | 'open' | 'name'
 const BY: { value: By; label: string }[] = [
   { value: 'india', label: 'Most openings in India' },
@@ -44,6 +47,10 @@ export default function JobsCompaniesPage() {
     setParams(p, { replace: true })
   }
   const kind = params.get('kind') ?? ''
+  const me = useJobsMe()
+  // Following a company is a saved search for that company alone (JobsCompanyPage Follow).
+  const followed = useMemo(() => new Set(me.searches.map((s) => new URLSearchParams(s.query)).filter((p) => p.get('company') && [...p.keys()].every((k) => k === 'company' || k === 'where')).map((p) => p.get('company') as string)), [me.searches])
+  const [room, setRoom] = useState(ROOM)
   const all = useMemo(() => list.data?.items ?? [], [list.data])
   // Pills by kind of company, biggest first; only kinds that are present.
   const kinds = useMemo(() => {
@@ -54,14 +61,14 @@ export default function JobsCompaniesPage() {
   const totals = useMemo(() => ({ india: all.reduce((n, c) => n + c.here, 0), week: all.reduce((n, c) => n + (c.week ?? 0), 0) }), [all])
   const items = useMemo(() => {
     const t = text.trim().toLowerCase()
-    const rows = all.filter((c) => (!t || c.name.toLowerCase().includes(t) || (c.domain ?? '').includes(t)) && (!kind || c.kind === kind))
+    const rows = all.filter((c) => (!t || c.name.toLowerCase().includes(t) || (c.domain ?? '').includes(t)) && (!kind || (kind === 'following' ? followed.has(c.id) : c.kind === kind)))
     const cmp: Record<By, (a: CompanyRow, b: CompanyRow) => number> = {
       india: (a, b) => b.here - a.here || b.open - a.open || a.name.localeCompare(b.name),
       open: (a, b) => b.open - a.open || a.name.localeCompare(b.name),
       name: (a, b) => a.name.localeCompare(b.name),
     }
     return rows.sort(cmp[by])
-  }, [all, text, by, kind])
+  }, [all, text, by, kind, followed])
   const hiring = all.filter((c) => c.open > 0).length
   const lastChecked = all.reduce<string | null>((m, c) => (c.checkedAt && (!m || c.checkedAt > m) ? c.checkedAt : m), null)
 
@@ -116,11 +123,16 @@ export default function JobsCompaniesPage() {
               <dd>{fmtCount(totals.week)}</dd>
             </div>
           </dl>
-          {kinds.length > 1 && (
+          {(kinds.length > 1 || followed.size > 0) && (
             <div className="jk-stages jc-kinds" role="group" aria-label="Kind of company">
               <button type="button" aria-pressed={!kind} onClick={() => set('kind', '')}>
                 All <span>{fmtCount(all.length)}</span>
               </button>
+              {followed.size > 0 && (
+                <button type="button" aria-pressed={kind === 'following'} onClick={() => set('kind', kind === 'following' ? '' : 'following')}>
+                  Following <span>{fmtCount(followed.size)}</span>
+                </button>
+              )}
               {kinds.map(([k, n]) => (
                 <button key={k} type="button" aria-pressed={kind === k} onClick={() => set('kind', kind === k ? '' : k)}>
                   {KIND[k] ?? k} <span>{fmtCount(n)}</span>
@@ -142,10 +154,10 @@ export default function JobsCompaniesPage() {
           ))}
         </div>
       ) : items.length === 0 ? (
-        <Illustrated scene="people" title="No company by that name yet" text="We add companies every week. Try part of the name." />
+        <Illustrated scene="people" title={text.trim() ? 'No company by that name yet' : 'Nothing here yet'} text={text.trim() ? 'We add companies every week. Try part of the name.' : 'Open a company and choose Follow to keep it here.'} />
       ) : (
         <ul className="jc-grid">
-          {items.map((c) => (
+          {items.slice(0, room).map((c) => (
             <li key={c.id}>
               <Link className="jc-card" to={companyHref(c.id)} data-quiet={c.open === 0 || undefined}>
                 <CompanyLogo id={c.id} name={c.name} size="md" />
@@ -170,6 +182,11 @@ export default function JobsCompaniesPage() {
             </li>
           ))}
         </ul>
+      )}
+      {items.length > room && (
+        <button type="button" className="jr-btn jco-morebtn" onClick={() => setRoom(room + 120)}>
+          Show {fmtCount(Math.min(120, items.length - room))} more of {fmtCount(items.length)}
+        </button>
       )}
     </div>
   )

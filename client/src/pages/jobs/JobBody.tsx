@@ -10,10 +10,11 @@
 */
 import { useEffect, useMemo, useRef, useState } from 'react'
 import { Link } from 'react-router-dom'
-import { ArrowUpRight, BadgeCheck, Bookmark, BookmarkCheck, Briefcase, Building2, ChevronDown, Flag, GraduationCap, History, IndianRupee, Layers, ListChecks, MapPin, Route, Scale, Send, Share2, ShieldCheck, Sparkles, Target, type LucideIcon } from '@/components/icon/lucide'
+import { ArrowUpRight, BadgeCheck, Bookmark, BookmarkCheck, Briefcase, Building2, ChevronDown, Flag, GraduationCap, History, IndianRupee, Layers, CalendarPlus, Check, ListChecks, MapPin, Plus, Route, Scale, Send, Share2, ShieldCheck, Sparkles, Target, type LucideIcon } from '@/components/icon/lucide'
 import { sanitizeHtml } from '@/lib/sanitize'
 import { Chip, CompanyLogo, closesWords, fmtDate } from './parts'
-import { WORKPLACE_LABEL, agoWords, closingSoon, companyHref, expText, hostOf, isNew, type JobDetail, type JobSection, type TrackState } from './jobsData'
+import { downloadIcs, icsCalendar } from '@/lib/ics'
+import { TRACK_LABEL, WORKPLACE_LABEL, agoWords, calmHeading, closingSoon, companyHref, expText, hostOf, isNew, jobHref, type JobDetail, type JobSection, type JobSkill, type TrackState } from './jobsData'
 
 const ORDER = ['intro', 'role', 'do', 'need', 'nice', 'stack', 'eligibility', 'pay', 'location', 'process', 'apply', 'company', 'legal']
 
@@ -31,22 +32,44 @@ export function orderedSections(list: JobSection[]): (JobSection & { label: stri
     .sort((a, b) => a.rank - b.rank || a.i - b.i)
   return ranked.map(({ s }, n) => ({
     ...s,
-    label: s.id === 'other' ? s.heading || 'More' : s.id === 'intro' ? 'Overview' : s.title,
+    label: s.id === 'other' ? calmHeading(s.heading || '') || 'More' : s.id === 'intro' ? 'Overview' : s.title,
     anchor: `jd-${n}`,
   }))
 }
 
-function placesText(o: JobDetail['opening']): string {
+/** Every place, each once ("Remote", "Pune"). */
+function placeList(o: JobDetail['opening']): string[] {
   const list = o.places.map((p) => (p.remote ? `Remote${p.country && p.country !== 'IN' ? ` (${p.country})` : ''}` : p.city || p.text))
   const uniq = [...new Set(list.filter(Boolean))]
-  return uniq.length ? uniq.join(', ') : o.workplace === 'remote' ? 'Remote' : ''
+  return uniq.length ? uniq : o.workplace === 'remote' ? ['Remote'] : []
+}
+
+/** The first places in a few words: "Pune, Chennai, Noida +9". */
+function placesText(o: JobDetail['opening'], most = 3): string {
+  const all = placeList(o)
+  // One more name reads better than "+1".
+  return all.length <= most + 1 ? all.join(', ') : `${all.slice(0, most).join(', ')} +${all.length - most}`
+}
+
+/** Every place, folded after the first few when an employer lists many. */
+function AllPlaces({ places }: { places: string[] }) {
+  const [open, setOpen] = useState(false)
+  if (places.length <= 7) return <>{places.join(', ')}</>
+  return (
+    <>
+      <span>{(open ? places : places.slice(0, 6)).join(', ')}</span>
+      <button type="button" className="jb-clear" aria-expanded={open} onClick={() => setOpen(!open)}>
+        {open ? 'Show fewer' : `All ${places.length} places`}
+      </button>
+    </>
+  )
 }
 
 /** "Apply", with the destination host under it: the button names where it goes. */
-export function ApplyButton({ url, company, block }: { url: string; company?: string; block?: boolean }) {
+export function ApplyButton({ url, company, block, onApply }: { url: string; company?: string; block?: boolean; onApply?: () => void }) {
   const host = hostOf(url)
   return (
-    <a className="jb-apply" data-block={block || undefined} href={url} target="_blank" rel="noopener noreferrer nofollow" title={`Opens ${host || 'the company site'} in a new tab`}>
+    <a className="jb-apply" data-block={block || undefined} href={url} target="_blank" rel="noopener noreferrer nofollow" onClick={onApply} title={`Opens ${host || 'the company site'} in a new tab`}>
       <span className="jb-apply-label">
         {host ? 'Apply' : `Apply on ${company ? `${company}'s site` : 'the company site'}`}
         <ArrowUpRight aria-hidden="true" />
@@ -122,35 +145,54 @@ export function Highlights({ data }: { data: JobDetail }) {
 
 /* ── The side panel: Apply, save, facts ────────────────────────────────── */
 
-export function ApplyPanel({ data, track, onSave, onShare, onReport, saving }: { data: JobDetail; track: TrackState | null; onSave: () => void; onShare: () => void; onReport: () => void; saving?: boolean }) {
+/** The last date as an all-day event with a link back, for any calendar app. */
+function addToCalendar(data: JobDetail) {
   const o = data.opening
+  if (!o.closesAt) return
+  // The day as the member's own clock reads it, like the date on the page.
+  const d = new Date(o.closesAt)
+  const date = `${d.getFullYear()}-${String(d.getMonth() + 1).padStart(2, '0')}-${String(d.getDate()).padStart(2, '0')}`
+  const url = `${window.location.origin}${jobHref(o.id, o.title)}`
+  downloadIcs(`apply-by-${date}.ics`, icsCalendar('Job last dates', [{ id: `job-${o.id}`, date, title: `Last date: ${o.title}, ${data.company?.name ?? ''}`, description: url }], new Date()))
+}
+
+export function ApplyPanel({ data, track, onSave, onShare, onReport, onApply, onApplied }: { data: JobDetail; track: TrackState | null; onSave: () => void; onShare: () => void; onReport: () => void; onApply: () => void; onApplied: () => void }) {
+  const o = data.opening
+  // The strip under the title already says pay, experience, type or place, and
+  // the date; the panel adds the rest, and the employer's own words for them.
   const facts = [
-    { k: 'Experience', v: o.exp ? expText(o.exp) : null, q: o.exp?.quote },
-    { k: 'Pay', v: o.pay?.text ?? null, q: o.pay?.quote },
-    { k: 'Level', v: o.levelLabel },
-    { k: 'Job type', v: o.typeLabel && o.typeLabel !== o.levelLabel ? o.typeLabel : null },
+    { k: 'Experience', v: o.exp?.quote ? expText(o.exp) : null, q: o.exp?.quote },
+    { k: 'Pay', v: o.pay?.quote ? o.pay.text : null, q: o.pay?.quote },
+    { k: 'Level', v: o.levelLabel && o.exp ? o.levelLabel : null },
     { k: 'Work mode', v: o.workplace ? WORKPLACE_LABEL[o.workplace] ?? o.workplace : null },
-    { k: 'Locations', v: placesText(o) || null },
+    { k: 'Locations', v: placeList(o).length ? <AllPlaces places={placeList(o)} /> : null },
     { k: 'Team', v: o.department },
     { k: 'Field', v: o.fieldLabel },
-    { k: 'Posted', v: o.postedAt ? fmtDate(o.postedAt, true) : null },
-    { k: 'Last date', v: o.closesAt ? fmtDate(o.closesAt, true) : null },
+    { k: 'Posted', v: o.closesAt && o.postedAt ? fmtDate(o.postedAt, true) : null },
     { k: 'Job id', v: o.reqId },
   ].filter((x) => x.v)
   const Saved = track ? BookmarkCheck : Bookmark
+  const past = track && track !== 'saved'
   return (
     <aside className="jo-panel" aria-label="Apply and key facts">
       <div className="jo-panel-card">
         {o.status === 'closed' ? (
           <p className="jo-closed">This opening has closed. It stays here so old links still explain what it was.</p>
         ) : (
-          <ApplyButton url={o.applyUrl} company={data.company?.name} block />
+          <ApplyButton url={o.applyUrl} company={data.company?.name} block onApply={onApply} />
         )}
         <div className="jo-panel-acts">
-          <button type="button" className="jo-act" data-on={track || undefined} aria-pressed={!!track} disabled={saving} onClick={onSave}>
-            <Saved aria-hidden="true" />
-            {track ? 'Saved' : 'Save'}
-          </button>
+          {past ? (
+            <Link className="jo-act" data-on to={`/jobs/tracker?open=${o.id}`}>
+              <Check aria-hidden="true" />
+              {TRACK_LABEL[track]}
+            </Link>
+          ) : (
+            <button type="button" className="jo-act" data-on={track || undefined} aria-pressed={!!track} onClick={onSave}>
+              <Saved aria-hidden="true" />
+              {track ? 'Saved' : 'Save'}
+            </button>
+          )}
           <button type="button" className="jo-act" onClick={onShare}>
             <Share2 aria-hidden="true" />
             Share
@@ -159,6 +201,18 @@ export function ApplyPanel({ data, track, onSave, onShare, onReport, saving }: {
             <Flag aria-hidden="true" />
           </button>
         </div>
+        {o.status === 'open' && !past && (
+          <div className="jo-panel-more">
+            <button type="button" className="jb-clear" onClick={onApplied}>
+              I already applied
+            </button>
+            {o.closesAt && (
+              <button type="button" className="jb-clear" onClick={() => addToCalendar(data)}>
+                <CalendarPlus aria-hidden="true" /> Last date to calendar
+              </button>
+            )}
+          </div>
+        )}
         <dl className="jo-facts" id={`jb-facts-${o.id}`}>
           {facts.map((x) => (
             <div key={x.k}>
@@ -187,19 +241,68 @@ export function ApplyPanel({ data, track, onSave, onShare, onReport, saving }: {
           </Link>
         </div>
       )}
-      {o.skills.length > 0 && (
-        <div className="jo-panel-skills">
-          <p className="jo-panel-h">Skills it asks for</p>
-          <ul className="jb-skills">
-            {o.skills.map((s) => (
-              <li key={s.id} title={s.quote ? `“${s.quote}”` : undefined}>
-                <Link to={`/jobs?skills=${encodeURIComponent(s.id)}`}>{s.name}</Link>
-              </li>
-            ))}
-          </ul>
-        </div>
-      )}
     </aside>
+  )
+}
+
+/* ── The skills, and how many the member knows ─────────────────────────── */
+
+/**
+ * Every skill the posting names. A member taps the ones they know; the line
+ * above counts them, and under it, where Nexora teaches the others. Visitors
+ * see the skills as links to other openings that ask for them.
+ */
+export function SkillsMatch({ skills, mine, signedIn, onToggle }: { skills: JobSkill[]; mine: Set<string>; signedIn: boolean; onToggle: (s: JobSkill) => void }) {
+  if (!skills.length) return null
+  const have = skills.filter((s) => mine.has(s.name)).length
+  const gaps = skills.filter((s) => !mine.has(s.name) && s.learn)
+  const learn = new Map<string, { to: string; names: string[] }>()
+  for (const s of gaps) {
+    const at = learn.get(s.learn!.label) ?? { to: s.learn!.to, names: [] }
+    at.names.push(s.name)
+    learn.set(s.learn!.label, at)
+  }
+  return (
+    <section className="jo-match" aria-labelledby="jo-match-h">
+      <div className="jo-match-top">
+        <h2 id="jo-match-h" className="jo-h2">
+          Skills it asks for
+        </h2>
+        {signedIn && <span className="jo-match-n">{have ? `You know ${have} of ${skills.length}` : 'Tap the ones you know'}</span>}
+      </div>
+      {signedIn && (
+        <span className="jo-match-bar" aria-hidden="true">
+          <span style={{ inlineSize: `${Math.round((have / skills.length) * 100)}%` }} />
+        </span>
+      )}
+      <ul className="jb-skills">
+        {skills.map((s) => (
+          <li key={s.id}>
+            {signedIn ? (
+              <button type="button" className="jd-chip" aria-pressed={mine.has(s.name)} title={s.quote ? `“${s.quote}”` : undefined} onClick={() => onToggle(s)}>
+                {mine.has(s.name) ? <Check aria-hidden="true" /> : <Plus aria-hidden="true" />}
+                {s.name}
+              </button>
+            ) : (
+              <Link to={`/jobs?skills=${encodeURIComponent(s.id)}`} title={s.quote ? `“${s.quote}”` : undefined}>
+                {s.name}
+              </Link>
+            )}
+          </li>
+        ))}
+      </ul>
+      {learn.size > 0 && (
+        <p className="jo-learn">
+          Learn on Nexora:{' '}
+          {[...learn.entries()].map(([label, x], i) => (
+            <span key={label}>
+              {i > 0 && ' · '}
+              <Link to={x.to}>{label}</Link> ({x.names.join(', ')})
+            </span>
+          ))}
+        </p>
+      )}
+    </section>
   )
 }
 
@@ -310,7 +413,7 @@ export function Description({ data }: { data: JobDetail }) {
                     </span>
                     <span className="jo-h3-text">
                       {s.label}
-                      {s.heading && s.id !== 'other' && s.heading.toLowerCase() !== s.label.toLowerCase() && <span className="jo-orig">as “{s.heading}”</span>}
+                      {s.heading && s.id !== 'other' && s.heading.toLowerCase() !== s.label.toLowerCase() && <span className="jo-orig">as “{calmHeading(s.heading)}”</span>}
                     </span>
                   </h3>
                 )}
