@@ -772,6 +772,11 @@ the model farm.
   (`src/jobs/importer.js`; companies' own job pages only). Experience, level
   and pay readers were checked on 10,611 live openings
   (`tests/jobs-accuracy.test.js`); never guess a unit or a number.
+  When a reader in `normalize.js` improves, raise `READER_VERSION`
+  (`pipeline.js`): stored openings are read again quietly. Companies are added
+  in `content/jobs/companies-overrides.json` (then
+  `node scripts/jobs/build-companies.mjs`), with `verify: true` until the live
+  server has read them; one feed per job system per company.
   Freshers come first (owner, 2026-12-21): the feed's Early career switch
   (`early=1`, `isEarly` in `src/jobs/feed.js`) and "Early career first" order.
   The feed index is rebuilt in slices, at most every 90 s; never rebuild it

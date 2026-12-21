@@ -14,6 +14,7 @@
 'use strict';
 
 const { getJson, postJson } = require('../net');
+const { parsePlace } = require('../normalize');
 
 const iso = (v) => {
   if (v == null || v === '') return null;
@@ -330,9 +331,12 @@ const workday = {
   kind: 'workday',
   label: 'Workday',
   hostOf: (c) => c.ats.host,
+  // Job pages: {tenant}.wdN.myworkdayjobs.com/{site}, or wdN.myworkdaysite.com/recruiting/{tenant}/{site}.
+  pageBase: ({ host, tenant, site }) => (/myworkdaysite\.com$/.test(host) ? `https://${host}/recruiting/${enc(tenant)}/${enc(site)}` : `https://${host}/${enc(site)}`),
   async probe() { return null; },
   async list(company) {
     const { host, tenant, site } = company.ats;
+    const page = workday.pageBase(company.ats);
     const base = `https://${host}/wday/cxs/${enc(tenant)}/${enc(site)}`;
     const out = [];
     // India only, by Workday's own country filter. A search returns at most
@@ -341,7 +345,9 @@ const workday = {
     // 2,000+ jobs, 197 of them in India). The first page names the filter.
     let facets = company.ats.facets || null;
     if (!facets && company.ats.everywhere !== true) facets = await indiaFacet(base, company.ats.search || '');
+    const indiaOnly = !!facets;
     facets = facets || {};
+    const seen = new Set();
     let total = null; // Workday sends the total on the first page only
     for (let offset = 0; offset < 2000; offset += 20) {
       const { data } = await postJson(`${base}/jobs`, { appliedFacets: facets, limit: 20, offset, searchText: company.ats.search || '' });
@@ -349,19 +355,28 @@ const workday = {
       if (total == null) total = Number(data.total) || 0;
       for (const j of list) {
         if (!j.externalPath) continue;
+        // The requisition number, wherever this site puts it among the job's
+        // bullet lines: the one its address ends with. (Some sites list the
+        // place first, which many jobs share.)
+        const req = (j.bulletFields || []).find((b) => b && new RegExp(`_${String(b).replace(/[^A-Za-z0-9]+/g, '[^A-Za-z0-9]*').replace(/\[\^A-Za-z0-9\]\*$/, '')}(-\\d+)?$`, 'i').test(j.externalPath)) || null;
+        const id = req || j.externalPath;
+        if (seen.has(id)) continue; // one requisition listed once per place: its page names them all
+        seen.add(id);
+        // A big site with no country filter: only the jobs whose place may be in India.
+        if (!indiaOnly && total > 400 && company.ats.everywhere !== true && !/^\d+ locations$/i.test(String(j.locationsText || '').trim()) && parsePlace(j.locationsText).country !== 'IN') continue;
         out.push({
-          externalId: j.bulletFields?.[0] || j.externalPath,
+          externalId: id,
           title: j.title,
-          url: `https://${host}/${enc(site)}${j.externalPath}`,
-          applyUrl: `https://${host}/${enc(site)}${j.externalPath}/apply`,
+          url: `${page}${j.externalPath}`,
+          applyUrl: `${page}${j.externalPath}/apply`,
           locations: [j.locationsText].filter(Boolean),
-          countryCodes: [],
-          workplace: /remote/i.test(j.locationsText || '') ? 'remote' : null,
+          countryCodes: indiaOnly ? ['IN'] : [], // Workday's own India filter lists it
+          workplace: workdayMode(j.remoteType) || (/remote/i.test(j.locationsText || '') ? 'remote' : null),
           department: '',
           typeText: '',
           postedAt: workdayPosted(j.postedOn),
           updatedAt: null,
-          reqId: j.bulletFields?.[0] || null,
+          reqId: req,
           descriptionHtml: '',
           needsDetail: true,
           path: j.externalPath,
@@ -384,7 +399,8 @@ const workday = {
       url: j.externalUrl || p.url,
       applyUrl: j.externalUrl ? `${j.externalUrl}/apply` : p.applyUrl,
       locations: locs.length ? locs : p.locations,
-      countryCodes: [j.jobRequisitionLocation?.country?.alpha2Code].filter(Boolean),
+      countryCodes: [...new Set([j.jobRequisitionLocation?.country?.alpha2Code, ...(p.countryCodes || [])].filter(Boolean))],
+      workplace: workdayMode(j.remoteType) || p.workplace,
       typeText: j.timeType || '',
       postedAt: iso(j.startDate) || p.postedAt,
       reqId: j.jobReqId || p.reqId,
@@ -402,18 +418,27 @@ const workday = {
  */
 async function indiaFacet(base, searchText) {
   const { data } = await postJson(`${base}/jobs`, { appliedFacets: {}, limit: 1, offset: 0, searchText });
-  const walk = (values, param) => {
+  const walk = (values, param, named) => {
     for (const v of values || []) {
-      if (v.values) { const hit = walk(v.values, v.facetParameter || param); if (hit) return hit; continue; }
-      if (/country/i.test(param || '') && /^india$/i.test(String(v.descriptor || '').trim()) && v.id) return { [param]: [v.id] };
+      if (v.values) { const hit = walk(v.values, v.facetParameter || param, named); if (hit) return hit; continue; }
+      if (named.test(param || '') && /^india$/i.test(String(v.descriptor || '').trim()) && v.id) return { [param]: [v.id] };
     }
     return null;
   };
-  for (const f of data.facets || []) {
-    const hit = walk(f.values, f.facetParameter);
-    if (hit) return hit;
+  // The country filter first; some sites call it a region or a location level.
+  for (const named of [/country/i, /location|region|hierarchy/i]) {
+    for (const f of data.facets || []) {
+      const hit = walk(f.values, f.facetParameter, named);
+      if (hit) return hit;
+    }
   }
   return null;
+}
+
+/** Workday's own remote field ("Hybrid", "Fully Remote", "On-Site"), or null. */
+function workdayMode(v) {
+  const s = String(v || '').toLowerCase();
+  return /hybrid|flex/.test(s) ? 'hybrid' : /remote/.test(s) ? 'remote' : /on-?\s?site|office/.test(s) ? 'onsite' : null;
 }
 
 function workdayPosted(s) {

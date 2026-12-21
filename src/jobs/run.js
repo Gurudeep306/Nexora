@@ -12,7 +12,7 @@ const path = require('path');
 const crypto = require('crypto');
 const { run, get, all } = require('../db');
 const { ensureJobsSchema } = require('./schema');
-const { shape, quickCheck, storeRun } = require('./pipeline');
+const { shape, quickCheck, storeRun, READER_VERSION } = require('./pipeline');
 const ats = require('./sources/ats');
 const careers = require('./sources/careers');
 const boards = require('./sources/boards');
@@ -33,6 +33,7 @@ const SOURCES = [
     terms_note: 'Public job-board feed the job system publishes for showing a company\'s openings on other sites.',
   })),
   { id: 'workday', kind: 'workday', tier: 2, label: 'Workday careers site', reader: ats.workday, enabled: 1, terms_note: 'The JSON the company\'s own careers page loads; read gently, one request at a time.' },
+  { id: 'oracle', kind: 'oracle', tier: 2, label: 'Oracle careers site', reader: careers.oracle, enabled: 1, terms_note: 'The documented REST resources the company\'s own Oracle Recruiting careers page loads; robots.txt respected, read gently.' },
   { id: 'notice', kind: 'notice', tier: 3, label: 'Official notice', reader: null, enabled: 1, terms_note: 'Recruitment notices from PSU and government bodies’ own sites (content/jobs/notice-bodies.json); each is checked by staff before it shows.' },
   { id: 'phenom', kind: 'phenom', tier: 2, label: 'Careers site', reader: careers.phenom, enabled: 1, terms_note: 'The JSON the company\'s own Phenom careers page loads, and each job page; read gently.' },
   { id: 'google', kind: 'google', tier: 2, label: 'Google Careers', reader: careers.google, enabled: 1, terms_note: 'Google\'s careers results page, first page of each search only, as its robots.txt allows.' },
@@ -114,8 +115,9 @@ async function rememberCompanyState(companyId, state, by) {
 // Detail requests per company per run, by job system: Greenhouse answers
 // fast; SmartRecruiters and Workday are read more gently. A big board's first
 // full read is spread over a few runs.
-const DETAIL_LIMITS = { greenhouse: 500, smartrecruiters: 150, workday: 120 };
+const DETAIL_LIMITS = { greenhouse: 500, smartrecruiters: 150, workday: 120, oracle: 120 };
 const DETAIL_PAUSE = { greenhouse: 50 };
+const UNREAD_WAIT = 6 * 60e3;
 
 /**
  * Read the detail (the description) of postings that need one: new postings,
@@ -128,8 +130,19 @@ async function fetchDetails(reader, company, postings) {
   const pause = DETAIL_PAUSE[reader.kind] ?? 150;
   let used = 0;
   const known = new Map(
-    (await all('SELECT external_id, src_updated FROM jobs_opening_sources WHERE company_id = ? AND source_id = ?', [company.id, company._sourceId])).map((r) => [r.external_id, r.src_updated]),
+    (await all(
+      `SELECT s.external_id, s.src_updated, o.reader_v FROM jobs_opening_sources s LEFT JOIN jobs_openings o ON o.id = s.opening_id
+        WHERE s.company_id = ? AND s.source_id = ?`,
+      [company.id, company._sourceId],
+    )).map((r) => [r.external_id, r]),
   );
+  // Postings read by an older reader are read again a few a run, after the new ones.
+  const REREAD = Math.ceil(limit / 4);
+  let reread = 0;
+  let failed = 0; // new postings whose detail could not be read: tried again at the usual time
+  let left = 0; // new postings this run could not read: the list must be read again
+  // New postings first, so a big board's fresh jobs never wait behind re-reads.
+  postings = [...postings].sort((a, b) => known.has(String(a.externalId)) - known.has(String(b.externalId)));
   const out = [];
   for (const p of postings) {
     if (!p.needsDetail) { out.push(p); continue; }
@@ -138,21 +151,26 @@ async function fetchDetails(reader, company, postings) {
     if (!q.keep && q.sure) { out.push(p); continue; }
     const ext = String(p.externalId);
     if (known.has(ext)) {
-      const prev = known.get(ext);
-      const unchanged = p.updatedAt ? prev === p.updatedAt : idHash(`${ext}:${Math.floor(Date.now() / 3600e3)}`) % 24 !== 0;
+      const { src_updated: prev, reader_v: readBy } = known.get(ext);
+      let unchanged = p.updatedAt ? prev === p.updatedAt : idHash(`${ext}:${Math.floor(Date.now() / 3600e3)}`) % 24 !== 0;
+      if (unchanged && (readBy ?? 0) < READER_VERSION && reread < REREAD) { unchanged = false; reread++; }
       if (unchanged || used >= limit) { out.push({ ...p, keepStored: true }); continue; }
     } else if (used >= limit) {
+      left++;
       continue; // a new posting past this run's limit is read in a later run
     }
     used++;
     try {
       out.push(await reader.detail(company, p));
-    } catch {
+    } catch (e) {
+      if (!known.has(ext)) failed++;
       out.push({ ...p, keepStored: true });
+      // Asked to slow down: no more details from this company this time.
+      if (e.status === 429 || e.code === 'rate_limited') used = limit;
     }
     await new Promise((r) => setTimeout(r, pause));
   }
-  return out;
+  return { postings: out, left: failed ? 0 : left, complete: !left && !failed };
 }
 
 async function logRun(r) {
@@ -168,6 +186,7 @@ async function runCompany(row) {
   const at = new Date().toISOString();
   const total = { seen: 0, kept: 0, added: 0, updated: 0, closed: 0, held: 0 };
   let ok = true;
+  let unread = 0;
   let lastError = null;
   for (const a of company.ats) {
     const source = SOURCE_BY_ID.get(a.kind);
@@ -177,7 +196,8 @@ async function runCompany(row) {
     const t0 = Date.now();
     const c = { ...company, ats: a, _sourceId: source.id };
     try {
-      const cacheKey = `${source.id}:${a.slug || a.tenant || a.kind}`;
+      // The reader's version is part of the key: better readers read every board once more in full.
+      const cacheKey = `${source.id}:${a.slug || a.tenant || a.host || a.kind}:r${READER_VERSION}`;
       const cached = await get('SELECT etag, last_modified FROM jobs_fetch_cache WHERE key = ?', [cacheKey]);
       const res = await source.reader.list(c, { cache: cached ? { etag: cached.etag, lastModified: cached.last_modified } : null });
       if (res.notModified) {
@@ -186,7 +206,12 @@ async function runCompany(row) {
         continue;
       }
       let postings = res.postings || [];
-      if (source.reader.detail) postings = await fetchDetails(source.reader, c, postings);
+      let complete = true;
+      if (source.reader.detail) {
+        const d = await fetchDetails(source.reader, c, postings);
+        ({ postings, complete } = d);
+        unread += d.left;
+      }
       const shaped = [];
       for (const p of postings) {
         if (p.keepStored) {
@@ -207,7 +232,9 @@ async function runCompany(row) {
       }
       const counts = await storeRun(company, source, shaped, { at, keep: shaped.filter((s) => s.keepId).map((s) => s.keepId) });
       for (const k of Object.keys(total)) total[k] += counts[k] || 0;
-      if (res.etag || res.lastModified) {
+      // While some postings are still unread, the list is asked for in full next
+      // time: a "not modified" answer would leave them out until it changed.
+      if (complete && (res.etag || res.lastModified)) {
         await run(
           'INSERT INTO jobs_fetch_cache (key, etag, last_modified, at) VALUES (?,?,?,?) ON CONFLICT(key) DO UPDATE SET etag = excluded.etag, last_modified = excluded.last_modified, at = excluded.at',
           [cacheKey, res.etag || null, res.lastModified || null, at],
@@ -228,7 +255,8 @@ async function runCompany(row) {
   const changed = total.added + total.updated + total.closed > 0;
   const quietRuns = ok ? (changed ? 0 : (row.quiet_runs || 0) + 1) : row.quiet_runs || 0;
   const { baseMinutes } = await settings();
-  const wait = nextDelay({ ok, changed, quietRuns, streak, baseMinutes });
+  // A big employer's first reads follow each other closely until every posting is in.
+  const wait = ok && unread ? UNREAD_WAIT : nextDelay({ ok, changed, quietRuns, streak, baseMinutes });
   // Spread by id (up to 5 minutes) so companies due together do not stay together.
   const due = new Date(Date.now() + wait + (idHash(company.id) % 300) * 1e3).toISOString();
   const state = row.state === 'checking' ? (ok && total.seen > 0 ? 'live' : streak >= 3 ? 'broken' : 'checking') : row.state === 'broken' && ok ? 'live' : row.state;
@@ -322,7 +350,7 @@ async function runBoard(source) {
 const SLOT_MS = 20e3;
 const HOUSEKEEPING_MS = 10 * 60e3;
 // Requests at once per job system (one company = one slot of its system).
-const HOST_LIMIT = { greenhouse: 2, lever: 2, ashby: 2, smartrecruiters: 2, workable: 2, recruitee: 2, personio: 2, workday: 1, amazon: 1, phenom: 1, google: 1, pages: 1 };
+const HOST_LIMIT = { greenhouse: 2, lever: 2, ashby: 2, smartrecruiters: 2, workable: 2, recruitee: 2, personio: 2, workday: 1, oracle: 1, amazon: 1, phenom: 1, google: 1, pages: 1 };
 const DEFAULTS = { paused: '0', base_minutes: '60', concurrency: '8' };
 
 const running = new Map(); // company id → { id, name, kind, since }

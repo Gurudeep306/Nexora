@@ -9,9 +9,9 @@ const path = require('node:path')
 const dir = path.join(__dirname, '..', 'client', 'src', 'components', 'share')
 const read = (f) => fs.readFileSync(path.join(dir, f), 'utf8')
 
-test('ShareSheet keeps its props and draws the Ink sheet under the switch', () => {
+test('ShareSheet is the Ink sheet (the old look is gone)', () => {
   const s = read('ShareSheet.tsx')
-  assert.match(s, /useInk\(\) \? <ShareSheetInk \{\.\.\.props\} \/>/)
+  assert.match(s, /export \{ ShareSheetInk as ShareSheet \} from '\.\/ShareSheetInk'/)
 })
 
 test('every target has a spoken name', () => {

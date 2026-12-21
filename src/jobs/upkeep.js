@@ -113,17 +113,21 @@ async function purge(now = Date.now()) {
 /**
  * Flags that need more than one opening or the clock: a posting still open
  * long after it was posted, and one company listing the same title many
- * times. Added to each opening's stored flags.
+ * times with no requisition numbers of its own. Added to each opening's stored flags.
  */
 async function scanFlags(now = Date.now()) {
   await ensureTables();
   const old = new Date(now - OLD_DAYS * DAY).toISOString();
   const rows = await all(
-    `SELECT id, company_id, title_key, posted_at, flags FROM jobs_openings
+    `SELECT id, company_id, title_key, posted_at, flags, tier, req_id FROM jobs_openings
       WHERE status = 'open' AND review_state IN ('none','approved') AND flag_review IS NULL`,
   );
   const repeats = new Map();
+  // A big employer really does open one title many times, each with its own
+  // requisition number in its own job system: that is hiring, not spam.
+  const ownRequisition = (r) => r.tier <= 2 && !!r.req_id;
   for (const r of rows) {
+    if (ownRequisition(r)) continue;
     const k = `${r.company_id}|${r.title_key}`;
     repeats.set(k, (repeats.get(k) || 0) + 1);
   }
@@ -134,7 +138,7 @@ async function scanFlags(now = Date.now()) {
     const before = JSON.stringify(flags);
     flags = flags.filter((f) => f.id !== 'old' && f.id !== 'repeat');
     if (r.posted_at && r.posted_at < old) flags.push({ id: 'old', text: `Posted more than ${OLD_DAYS} days ago and still open: check it is still hiring` });
-    const n = repeats.get(`${r.company_id}|${r.title_key}`) || 0;
+    const n = ownRequisition(r) ? 0 : repeats.get(`${r.company_id}|${r.title_key}`) || 0;
     if (n >= REPEAT_AT) flags.push({ id: 'repeat', text: `The same title is listed ${n} times by this company` });
     const after = JSON.stringify(flags);
     if (after !== before) {
