@@ -291,7 +291,7 @@
   {
    "id": "amazon",
    "name": "Amazon",
-   "domain": "amazon.jobs",
+   "domain": "amazon.com",
    "kind": "big-tech",
    "ats": [
     {
@@ -1580,7 +1580,7 @@
   {
    "id": "enterpret",
    "name": "Enterpret",
-   "domain": null,
+   "domain": "enterpret.com",
    "ats": [
     {
      "kind": "greenhouse",
@@ -2939,7 +2939,7 @@
   {
    "id": "merkle-science",
    "name": "Merkle Science",
-   "domain": null,
+   "domain": "merklescience.com",
    "ats": [
     {
      "kind": "lever",
@@ -5339,7 +5339,7 @@
   {
    "id": "wayground",
    "name": "Wayground",
-   "domain": null,
+   "domain": "wayground.com",
    "ats": [
     {
      "kind": "lever",

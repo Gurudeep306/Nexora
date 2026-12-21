@@ -118,7 +118,7 @@ function parseFilters(q = {}) {
     posted: numOr(q.posted), // days
     closing: numOr(q.closing), // days
     source: q.source === 'own' ? 'own' : 'all',
-    sort: ['new', 'pay', 'closing', 'relevance', 'exp'].includes(q.sort) ? q.sort : q.q ? 'relevance' : 'new',
+    sort: ['early', 'new', 'pay', 'closing', 'relevance', 'exp'].includes(q.sort) ? q.sort : q.q ? 'relevance' : 'early',
   };
   return f;
 }
@@ -174,7 +174,18 @@ function matches(r, f, except = null) {
   return true;
 }
 
+// Early career first (the default for students): internships, then roles for
+// freshers, then by the least experience asked; openings that state no level
+// or experience sit after junior roles. Newest first within each step.
+const LEVEL_STEP = { internship: 0, entry: 1, junior: 2, mid: 4, senior: 5, lead: 6, manager: 6, director: 7 };
+function earlyStep(r) {
+  if (r.type === 'internship' || r.type === 'apprentice') return 0;
+  if (r.level && LEVEL_STEP[r.level] != null) return LEVEL_STEP[r.level];
+  if (r.exp_min != null) return r.exp_min <= 1 ? 1 : r.exp_min <= 3 ? 2 : r.exp_min <= 5 ? 4 : 5;
+  return 3;
+}
 const SORTS = {
+  early: (a, b) => earlyStep(a) - earlyStep(b) || b.when - a.when || b.id - a.id,
   new: (a, b) => b.when - a.when || b.id - a.id,
   pay: (a, b) => (b.pay_inr_max ?? b.pay_inr_min ?? -1) - (a.pay_inr_max ?? a.pay_inr_min ?? -1) || b.when - a.when,
   closing: (a, b) => (Date.parse(a.closes_at || '') || 9e15) - (Date.parse(b.closes_at || '') || 9e15) || b.when - a.when,

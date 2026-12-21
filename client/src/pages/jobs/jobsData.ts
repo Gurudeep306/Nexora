@@ -173,7 +173,7 @@ export interface JobStats {
 /* ── Filters in the address ─────────────────────────────────────────────── */
 
 export type Where = 'india' | 'world' | 'abroad'
-export type Sort = 'new' | 'pay' | 'closing' | 'exp' | 'relevance'
+export type Sort = 'new' | 'pay' | 'closing' | 'exp' | 'relevance' | 'early'
 
 export interface JobFilters {
   q: string
@@ -225,7 +225,7 @@ export function fromParams(p: URLSearchParams): JobFilters {
     posted: num(p.get('posted')),
     closing: num(p.get('closing')),
     source: p.get('source') === 'own' ? 'own' : 'all',
-    sort: sort === 'new' || sort === 'pay' || sort === 'closing' || sort === 'exp' || sort === 'relevance' ? sort : '',
+    sort: sort === 'new' || sort === 'early' || sort === 'pay' || sort === 'closing' || sort === 'exp' || sort === 'relevance' ? sort : '',
   }
 }
 
