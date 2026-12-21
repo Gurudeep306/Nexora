@@ -133,8 +133,9 @@ own data), fresh (the moment a role is taken down it disappears) and cheap.
 | Workable | `apply.workable.com/api/v3/accounts/{slug}/jobs` | Listing lacks full description; fetch each job. |
 | Recruitee | `{slug}.recruitee.com/api/offers/` | Full offers. |
 | Personio | `{slug}.jobs.personio.de/xml` | XML feed. |
-| Workday | `{tenant}.wd{n}.myworkdayjobs.com/wday/cxs/{tenant}/{site}/jobs` (POST, paged) | The feed the careers page itself calls; not a published API. Slow, rate limited, max ~2,000 per search: fetch gently, and only for companies with no better source. |
-| Others to check per company | Zoho Recruit, Darwinbox, Keka, Freshteam, iCIMS, Oracle Taleo/ORC, SuccessFactors, Eightfold | Many Indian companies use these. Each gets an adapter only once at least 10 of our companies need it. |
+| Workday | `{tenant}.wd{n}.myworkdayjobs.com/wday/cxs/{tenant}/{site}/jobs` (POST, paged) | The feed the careers page itself calls; not a published API. Slow, rate limited, max ~2,000 per search: fetch gently, and only for companies with no better source. India only, by the site's own place filter. Some employers use `wd{n}.myworkdaysite.com/recruiting/{tenant}/{site}`: the same reader. |
+| Oracle Recruiting | `{host}.oraclecloud.com/hcmRestApi/resources/latest/recruitingCEJobRequisitions` (100 a page) + `…JobRequisitionDetails` | Documented REST resources the careers page itself loads (`careers.js` `oracle`). India only, by the site's own Locations list; robots.txt respected; one company at a time. |
+| Others to check per company | Zoho Recruit, Darwinbox, Keka, Freshteam, iCIMS, Oracle Taleo, SuccessFactors, Eightfold | Many Indian companies use these. Each gets an adapter only once at least 10 of our companies need it. |
 
 Each adapter is one file, `src/jobs/sources/<ats>.js`, with the same shape:
 
@@ -1685,6 +1686,34 @@ Phase 1 (the feed) is being built on the branch of pull request 660. Not merged.
   five minutes, 40 at a time. Wikidata refuses the build container (429), so
   `scripts/jobs/fill-logos.cjs` should be run from the server or another
   network to keep more of them in the repository.
+
+### Pass of 2026-12-22: more openings, read more exactly
+
+- **Registry**: 372 → 591 companies (617 feeds). The new ones are employers
+  with offices in India whose own job boards were found by web search
+  (Workday, Oracle, Greenhouse, Lever, Ashby, SmartRecruiters, Workable), each
+  in `content/jobs/companies-overrides.json` with its reason. All carry
+  `verify: true`: none of them could be read from the build container, so each
+  stays hidden until the live server has read real openings from it. A board
+  that never answers turns to "broken" in Admin → Jobs and is never shown.
+  "500+ companies" may be written only when Admin → Jobs counts 500 live.
+- **Readings** (`tests/jobs-supply.test.js`): every city of a list is kept;
+  places abroad with Indian names (Hyderabad in Sindh, NCR in the
+  Philippines) are not India; "smart contract" is not contract work;
+  "Engineer II" has a level; company revenue, budgets and customer counts are
+  not pay; "up to 10 LPA" is a top, not a start; ages and contract lengths
+  are not experience.
+- **Better readers reach stored openings**: raise `READER_VERSION`
+  (`pipeline.js`) whenever `normalize.js` reads better. Each stored opening is
+  then read again once, a few a run, and corrected with no "Updated" mark;
+  `src_hash` tells the company's own changes from ours. Staff corrections stay.
+- **Big boards fill sooner**: while new postings are still unread the company
+  is read again after 6 minutes, and an unfinished read never saves its ETag.
+- **Check** no longer flags one title listed many times when each has its own
+  requisition number in the company's own system.
+- One feed per job system per company: two feeds of one kind under one company
+  would close each other's openings (`storeRun`), so list the second as its
+  own company.
 
 ### Left
 

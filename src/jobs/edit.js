@@ -27,7 +27,7 @@ const manual = require('./manual');
 const { COLS } = pipeline;
 // Columns that stay the employer's: the hash that tells a real change from
 // the feed, where it came from and when it was posted.
-const KEEP = new Set(['content_hash', 'source_id', 'tier', 'company_id', 'posted_at', 'req_id', 'department', 'url']);
+const KEEP = new Set(['content_hash', 'src_hash', 'reader_v', 'source_id', 'tier', 'company_id', 'posted_at', 'req_id', 'department', 'url']);
 const TYPE_LABEL = { fulltime: 'Full time', internship: 'Internship', contract: 'Contract', parttime: 'Part time', apprentice: 'Apprenticeship' };
 
 let ready = null;
@@ -271,6 +271,13 @@ async function restore(id, user, now = Date.now()) {
   return { ok: true };
 }
 
+/** A correction still in force, with the company's own version as stored: { original } | null. */
+async function activeEdit(id) {
+  await ensureTable();
+  const e = await get('SELECT original FROM jobs_staff_edits WHERE opening_id = ? AND stale_at IS NULL', [id]);
+  return e ? { original: parse(e.original, {}) } : null;
+}
+
 /** Called by the pipeline when the employer changed an edited posting: their version now shows. */
 async function markStale(id, at) {
   await run('UPDATE jobs_staff_edits SET stale_at = ? WHERE opening_id = ? AND stale_at IS NULL', [at, id]).catch(() => {});
@@ -297,4 +304,4 @@ async function list() {
   }));
 }
 
-module.exports = { ensureTable, htmlToText, load, preview, save, restore, markStale, list };
+module.exports = { ensureTable, htmlToText, load, preview, save, restore, activeEdit, markStale, list };

@@ -93,8 +93,16 @@ const SUB = '₀₁₂₃₄₅₆₇₈₉'
 
 export function snippet(text: string | undefined, max = 140): string {
   if (!text) return ''
+  // Code keeps every character (`#include <stdio.h>`, `*p`, `a_b`): parked before the markup is stripped.
+  const code: string[] = []
+  const park = (c: string) => `\u0004${code.push(c.replace(/\s+/g, ' ').trim()) - 1}\u0005`
   const t = text
+    .replace(/```[^\n`]*\n([\s\S]*?)(?:```|$)/g, (_, c: string) => park(c))
+    .replace(/`([^`\n]+)`/g, (_, c: string) => park(c))
     .replace(/!\[[^\]]*\]\([^)]*\)/g, '')
+    // Heading and quote marks only mean something at the start of a line.
+    .replace(/^[ \t]*#{1,6}[ \t]+/gm, '')
+    .replace(/^[ \t]*>[ \t]?/gm, '')
     // List markers at the start of a line are layout, not words.
     .replace(/^[ \t]*(?:[-+]|\d+[.)])[ \t]+/gm, '')
     // Braces from maths are real (a set); park them while stray markup braces go.
@@ -106,10 +114,11 @@ export function snippet(text: string | undefined, max = 140): string {
         .replace(/\}/g, '\u0002'),
     )
     .replace(/\\[a-zA-Z]+/g, ' ')
-    .replace(/[*_`#>{}]/g, '')
+    .replace(/[*_`{}]/g, '')
     .replace(/\u0001/g, '{')
     .replace(/\u0002/g, '}')
     .replace(/\u0003/g, '_')
+    .replace(/\u0004(\d+)\u0005/g, (_, i: string) => code[Number(i)] ?? '')
     .replace(/\s+/g, ' ')
     .trim()
   return t.length > max ? `${t.slice(0, max - 1)}…` : t
