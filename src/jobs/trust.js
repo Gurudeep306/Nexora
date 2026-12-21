@@ -11,7 +11,7 @@ const PUBLISH = 60;
 // Hosts of the job systems we read; an apply link there is the company's own.
 const SYSTEM_HOSTS = [
   'greenhouse.io', 'lever.co', 'ashbyhq.com', 'smartrecruiters.com', 'workable.com',
-  'recruitee.com', 'jobs.personio.de', 'jobs.personio.com', 'myworkdayjobs.com', 'amazon.jobs',
+  'recruitee.com', 'jobs.personio.de', 'jobs.personio.com', 'myworkdayjobs.com', 'myworkdaysite.com', 'oraclecloud.com', 'amazon.jobs',
 ];
 
 function hostOf(u) {
