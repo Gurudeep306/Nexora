@@ -5,6 +5,7 @@ Expressions and machines are compared exactly (minimal DFAs). A counterexample n
 import itertools
 import re
 
+import ch04_examples  # noqa: F401  the folded examples prove themselves on import
 from _lib04 import accepts, equal, grammar_words, language, left_linear_nfa, min_dfa, right_linear_nfa, separator, subset, thompson, parse, to_nfa, words
 from _tricks import finish, proves
 from ch04_pyqs import AB, B, G1, G2, G39, G41, G88, M04, M07, M08, M14, M15, M21, M22, M23, M24, M24E, M71, M72, M94, R, RX08, nfa
