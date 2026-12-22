@@ -311,6 +311,7 @@
           "reason": "Only the unbounded $\\{0^n1^n2^n\\mid n\\ge1\\}$ is non-CFL."
         }
       ],
+      "shortcut": "Read the limit before the shape. $n \\le 10^6$ allows only a million strings. A finite language is regular: **A**.\n\n- **Works when:** the limit covers every exponent.\n- **Fails when:** it covers only one. $\\{0^n1^m2^m : n \\le 10^6\\}$ is infinite and not regular.",
       "pitfalls": [
         "Reacting to the $0^n1^n2^n$ pattern and ignoring the upper bound."
       ],
@@ -2330,6 +2331,7 @@
           "reason": "Correct: neither lemma is a sufficient condition."
         }
       ],
+      "shortcut": "Both lemmas point one way: regular **implies** pumpable. So passing them proves nothing, and every option with “necessarily” is out: **D**.\n\n- **Works when:** the text says that $L$ **satisfies** the lemma.\n- **Fails when:** it says that $L$ does **not** satisfy the lemma for regular languages. Then “necessarily non-regular” is correct.",
       "verification": "C is refuted by any regular L (e.g. $a^*$); A and B by the standard counterexamples."
     },
     "it-2005-cs-41": {

@@ -1748,6 +1748,7 @@
           "reason": "Regular: two modular counters, 35-state product DFA."
         }
       ],
+      "shortcut": "Start with $0^{1000}$. B: already lost after `000`. A: more than 997 zeros are lost too. D: a few symbols repair it, only remainders count. C: it needs at least 996 ones, so the count has no limit: **C**.\n\n- **Works when:** you also ask **how many** symbols the repair needs.\n- **Fails when:** you stop at “it can be repaired”. That is true for D as well, and D is regular.",
       "pitfalls": [
         "Treating (B) like (C): in (B) the bound applies to every prefix, so the counter never grows."
       ],

@@ -105,7 +105,7 @@ function Dots({ p }: { p: Extract<Panel, { kind: 'dots' }> }) {
         {p.name}
         {p.note && <span>{p.note}</span>}
       </p>
-      <div className="rg-dotline" style={v({ '--n': p.upto + 1 })}>
+      <div className="rg-dotline" data-long={p.upto > 24 || undefined} style={v({ '--n': p.upto + 1 })}>
         {Array.from({ length: p.upto + 1 }, (_, n) => {
           const on = p.lit.includes(n)
           return (
@@ -121,7 +121,7 @@ function Dots({ p }: { p: Extract<Panel, { kind: 'dots' }> }) {
 }
 
 /** aaa as a³, so that a row of endings fits a phone. */
-const power = (w: string) => (w.length < 2 ? w || 'ε' : `${w[0]}${'²³⁴⁵⁶⁷⁸⁹'[w.length - 2]}`)
+const power = (w: string) => w.replace(/([a-z01])\1+/g, (run) => run[0] + [...String(run.length)].map((d) => '⁰¹²³⁴⁵⁶⁷⁸⁹'[+d]).join('')) || 'ε'
 
 function View({ p }: { p: Panel }) {
   switch (p.kind) {
@@ -181,7 +181,7 @@ function View({ p }: { p: Panel }) {
               {p.cols.map((c) => (
                 <th key={c}>{power(c)}</th>
               ))}
-              <th className="rg-binname">bin</th>
+              <th className="rg-binname">{p.last ?? 'bin'}</th>
             </tr>
           </thead>
           <tbody>

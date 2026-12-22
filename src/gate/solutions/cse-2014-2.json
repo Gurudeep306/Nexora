@@ -2948,6 +2948,7 @@
           "reason": "$L_1$ is regular."
         }
       ],
+      "shortcut": "Try two in a row. `0000` has two `000` and no `111`: $L_2$ counts without limit. Between two `110` there is always a `011`, and the other way round: $L_1$ keeps a small difference. **A**.\n\n- **Works when:** neither pattern is contained in the other.\n- **Fails when:** one contains the other. `0` can come twice without `01`, but “at least as many `0` as `01`” is true for every string: regular.",
       "pitfalls": [
         "Both definitions look like \"compare two counts\", but the two patterns in $L_1$ are tied to the same runs, so only one is truly unbounded."
       ],

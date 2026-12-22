@@ -59,6 +59,83 @@ After ε: ab or ba. After `a`: b. After `b`: a. After `ab` or `ba`: only ε. Aft
 :::
 ::::
 
+:::trick{#trick-endings title="Count lists of endings" depth="quick"}
+Next to each prefix write **all** endings that complete it. Different lists are different classes. Add one for the empty list.
+
+- **Works when:** the language is finite, or the lists have short names.
+- **Fails when:** you compare only the shortest ending. In $\{ab, bb, bab\}$ both `a` and `b` can end with b, but `b` can also end with ab: two classes.
+- **Example:** $\{aa, ba\}$: after `a` and after `b` the list is {a}. In all 4 classes.
+:::
+
+::::example{#ex-classes-blocks view="row" level="easy" title="Classes of a*b*" adds="the dead class counts" depth="quick"}
+How many Myhill–Nerode classes has $a^*b^*$ over $\{a,b\}$?
+
+:::step{why="After only a’s, everything of the form a*b* may follow."}
+After a b, only b’s.
+:::
+
+:::step{why="After an a that follows a b, nothing helps."}
+That is the dead class.
+:::
+
+:::answer
+**3 classes**: of ε, b and ba.
+:::
+
+:::pattern{#fig-x-classes-blocks spec="toc-05-x-bins-blocks" depth="quick"}
+:::
+::::
+
+::::example{#ex-classes-ab view="row" level="medium" title="Contains ab" adds="name a class by what is achieved so far" depth="quick"}
+How many classes has “contains ab”?
+
+:::step{why="What has been achieved so far?"}
+Nothing, an a at the end, or ab already seen.
+:::
+
+:::step{why="Separate the first two by one ending."}
+b: from “a at the end” it completes ab, from “nothing” it does not.
+:::
+
+:::answer
+**3 classes.**
+:::
+
+:::pattern{#fig-x-classes-ab spec="toc-05-x-bins-ab" depth="quick"}
+:::
+::::
+
+::::example{#ex-classes-finite view="row" level="gate" title="Each string is a prefix of the next" adds="compare whole lists of endings" depth="quick"}
+$L = \{a, aa, aab\}$ over $\{a,b\}$. How many classes?
+
+:::step{why="Write what may still follow after each prefix."}
+ε: {a, aa, aab}. a: {ε, a, ab}. aa: {ε, b}. aab: {ε}.
+:::
+
+:::step{why="Everything else can never be completed."}
+One more class, the empty list.
+:::
+
+:::answer
+**5 classes.** Four different lists and the dead class.
+:::
+
+:::machine{#fig-x-classes-finite spec="toc-05-x-finite" depth="quick"}
+:::
+::::
+
+::::example{#ex-classes-two view="row" level="gate" title="Same answer, different class" adds="two rejected strings in different classes" depth="quick"}
+$L$ = strings over $\{a,b\}$ whose length is divisible by 4. a and aa are both rejected. Are they in one class?
+
+:::step{why="Look for an ending that completes only one."}
+aa: aa·aa has length 4, a·aa has length 3.
+:::
+
+:::answer
+**No.** There are 4 classes, one for each remainder, and three of them reject.
+:::
+::::
+
 :::trap{#trap-accept title="Two groups are not two classes" depth="quick"}
 “In $L$” and “not in $L$” is only the first cut, made by the ending ε. Strings that are both rejected can still be separated by a longer ending.
 :::
@@ -79,35 +156,111 @@ After ε: ab or ba. After `a`: b. After `b`: a. After `ab` or `ba`: only ε. Aft
 
 **Spot it:** “prove that $L$ is not regular”, when pumping gets messy.
 
-Find an endless list of strings in which every two are separated. Then no finite number of states is
-enough.
+Find endlessly many strings, every two of them separated. No DFA is enough.
 
 :::pattern{#fig-grid spec="toc-05-grid" depth="quick"}
 :::
 
-Switch to $n - m$ divisible by 3. The rows start to repeat, and that is a regular language.
+Switch to $n - m$ divisible by 3: the rows repeat, so that one is regular.
 
-**Rule:** name the strings $x_0, x_1, x_2, \ldots$, and for every pair the ending that separates it.
+**Rule:** name the strings $x_0, x_1, x_2, \ldots$, and an ending for every pair.
 
 ::::example{#ex-palindromes level="gate" title="Palindromes in three lines" depth="quick"}
 Prove that the palindromes over $\{a, b\}$ are not regular.
 
-:::step{why="The start must be remembered exactly, so use starts of different lengths, closed by a b."}
+:::step{why="The start must be remembered, so use starts of different lengths."}
 Take $x_i = a^ib$ for $i = 0, 1, 2, \ldots$
 :::
 
-:::step{why="Complete one of the two to a palindrome."}
+:::step{why="Complete one of the two."}
 For $i \ne j$ use $z = a^i$: $a^iba^i$ is a palindrome, $a^jba^i$ is not.
 :::
 
 :::answer
-Endless classes, so **not regular**. No $p$, no cuts.
+Endless classes: **not regular**.
 :::
 ::::
 
-:::trick{#trick-mn title="It never gets stuck" depth="quick"}
-The pumping lemma can fail to prove that a language is not regular. Myhill–Nerode works in both directions, so such a list always exists.
+:::trick{#trick-mn title="Finish the shorter one" depth="quick"}
+Take the part that must be remembered as $x_i$. For a pair $i < j$ use the ending that **just** completes $x_i$.
+
+- **Works when:** this ending does not complete $x_j$ as well.
+- **Fails when:** you complete the longer one. For $a^nb^m$ with $n \le m$, the ending $b^j$ completes both $a^i$ and $a^j$. The ending $b^i$ completes only $a^i$.
+- **Example:** $a^nb^n$: $x_i = a^i$, ending $b^i$.
 :::
+
+::::example{#ex-mn-double view="row" level="easy" title="Proof in two lines" adds="a proof in two lines" depth="quick"}
+Prove with classes that $\{a^nb^{2n}\}$ is not regular.
+
+:::step{why="Name the starts."}
+$x_i = a^i$.
+:::
+
+:::step{why="Name the ending that completes only this start."}
+$b^{2i}$: $a^ib^{2i}$ is in, $a^jb^{2i}$ is out for $j \ne i$.
+:::
+
+:::answer
+Endlessly many classes: **not regular**.
+:::
+::::
+
+::::example{#ex-mn-ww view="row" level="medium" title="Copies" adds="a bad list of starts, and how to repair it" depth="quick"}
+Prove with classes that $\{ww : w \in \{a,b\}^*\}$ is not regular.
+
+:::step{why="Starts of a’s only are a bad list: any even number of a’s is in L."}
+Close the start with a b: $x_i = a^ib$.
+:::
+
+:::step{why="Repeat the start as the ending."}
+$a^ib\,a^ib$ is in. $a^jb\,a^ib$ is not, since the halves differ.
+:::
+
+:::answer
+**Not regular.**
+:::
+
+:::pattern{#fig-x-mn-ww spec="toc-05-x-mn-ww" depth="quick"}
+:::
+::::
+
+::::example{#ex-mn-more view="row" level="gate" title="More a’s than b’s" adds="the ending may complete the longer start instead" depth="quick"}
+Prove with classes that “more a’s than b’s” is not regular.
+
+:::step{why="Use the shorter start to choose the ending."}
+$x_i = a^i$, and for $i < j$ the ending $b^i$.
+:::
+
+:::step{why="Check both."}
+$a^ib^i$: equal, so out. $a^jb^i$: more a’s, so in.
+:::
+
+:::answer
+**Not regular.** Here the ending completes the longer start, and that is just as good.
+:::
+
+:::pattern{#fig-x-mn-more spec="toc-05-x-mn-more" depth="quick"}
+:::
+::::
+
+::::example{#ex-mn-divides view="row" level="gate" title="Divisibility between two blocks" adds="a divisor that is not fixed" depth="quick"}
+Is $\{a^nb^m : n, m \ge 1,\ m \text{ is a multiple of } n\}$ regular?
+
+:::step{why="A remainder is harmless only when the divisor is fixed. Here it is n."}
+Take $x_i = a^i$ for $i \ge 1$.
+:::
+
+:::step{why="For i smaller than j, use i b’s as the ending."}
+i is a multiple of i, but not of the larger j.
+:::
+
+:::answer
+**Not regular.**
+:::
+
+:::pattern{#fig-x-mn-divides spec="toc-05-x-mn-divides" depth="quick"}
+:::
+::::
 
 :::practice{id="nx-toc-05-04-q04" view="row" title="Which list of strings proves it?" depth="quick"}
 :::

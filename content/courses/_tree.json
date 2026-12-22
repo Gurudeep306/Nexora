@@ -2483,8 +2483,8 @@
     1452,
     689
    ],
-   "lessons": 20,
-   "pyqs": 74,
+   "lessons": 21,
+   "pyqs": 68,
    "written": 2,
    "size": {
     "w": 1622,
@@ -2493,10 +2493,10 @@
    "links": [
     [
      "02-finite-automata",
-     "04-regular-expressions"
+     "05-regular-or-not"
     ],
     [
-     "04-regular-expressions",
+     "05-regular-or-not",
      "z3"
     ],
     [
@@ -2546,50 +2546,60 @@
      ]
     },
     {
-     "id": "04-regular-expressions",
-     "title": "Regular expressions",
+     "id": "05-regular-or-not",
+     "title": "Regular or not?",
      "written": true,
      "lessons": [
       {
-       "id": "regex",
-       "title": "Read, write and compare expressions",
-       "href": "/courses/toc/regex",
-       "minutes": 45,
+       "id": "closure-regular",
+       "title": "Closure of regular languages",
+       "href": "/courses/toc/closure-regular",
+       "minutes": 50,
        "pyq": [
+        "toc/pumping",
         "toc/regular"
        ],
-       "pyqs": 22
+       "pyqs": 15
       },
       {
-       "id": "regex-to-automaton",
-       "title": "From an expression to a machine",
-       "href": "/courses/toc/regex-to-automaton",
-       "minutes": 20,
+       "id": "is-it-regular",
+       "title": "Is it regular? The patterns",
+       "href": "/courses/toc/is-it-regular",
+       "minutes": 60,
        "pyq": [
+        "toc/pumping",
         "toc/regular"
        ],
-       "pyqs": 3
+       "pyqs": 17
       },
       {
-       "id": "automaton-to-regex",
-       "title": "From a machine to an expression",
-       "href": "/courses/toc/automaton-to-regex",
+       "id": "pumping-lemma",
+       "title": "The pumping lemma as a game",
+       "href": "/courses/toc/pumping-lemma",
+       "minutes": 40,
+       "pyq": [
+        "toc/pumping"
+       ],
+       "pyqs": 2
+      },
+      {
+       "id": "myhill-nerode",
+       "title": "Myhill–Nerode: states are classes of strings",
+       "href": "/courses/toc/myhill-nerode",
        "minutes": 35,
        "pyq": [
         "toc/regular"
        ],
-       "pyqs": 10
+       "pyqs": 1
       },
       {
-       "id": "regular-grammars",
-       "title": "Regular grammars",
-       "href": "/courses/toc/regular-grammars",
-       "minutes": 30,
+       "id": "regular-shortcuts",
+       "title": "Shortcuts: simplify, combine, rename",
+       "href": "/courses/toc/regular-shortcuts",
+       "minutes": 40,
        "pyq": [
-        "toc/cfg",
         "toc/regular"
-       ],
-       "pyqs": 6
+       ]
       }
      ],
      "zone": 2,

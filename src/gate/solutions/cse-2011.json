@@ -2015,6 +2015,7 @@
           "reason": "If $\\Sigma^*-Q$ were regular then $Q$ would be regular too."
         }
       ],
+      "shortcut": "Take $P = \\Sigma^*$ and $Q = \\{p^nq^n\\}$, which the question allows. A becomes $Q$. B and D become the complement of $Q$. All three are not regular. What is left is **C**.\n\n- **Works when:** $P$ can be any regular language that contains $Q$.\n- **Fails when:** $P$ is finite. Then $P \\cap Q$ and $P - Q$ are finite, so A and B are always regular as well.",
       "pitfalls": [
         "Assuming a subset of a regular language is regular."
       ],

@@ -3457,6 +3457,7 @@
         "value": "No. Counter-example: $L_1 = \\Sigma^*$, $L_2 = \\{a^n b^n\\}$; $L_1 \\cup L_2 = \\Sigma^*$ is regular but $L_2$ is not.",
         "matchesKey": true
       },
+      "shortcut": "Choose $L_2$ first, $\\{a^nb^n\\}$, then any regular $L_1$ around it, such as $a^*b^*$. The union is $L_1$, so the answer is **no**.\n\n- **Works when:** a regular language that contains $L_2$ is allowed as $L_1$.\n- **Fails when:** $L_1$ is finite. Then it can hide only finitely many strings of $L_2$, and $L_2$ is always regular.",
       "pitfalls": [
         "Arguing $L_2 = (L_1 \\cup L_2) - L_1$ — that is only true when $L_1 \\cap L_2 = \\emptyset$."
       ],

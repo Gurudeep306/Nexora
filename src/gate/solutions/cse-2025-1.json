@@ -5216,7 +5216,7 @@
           "reason": "$L_2$ is regular: any $a^k\\beta a^k$ is $a\\beta'a$, and every $a\\beta a$ is in $L_2$."
         }
       ],
-      "shortcut": "When $\\alpha$ ranges over a one-letter alphabet, $\\alpha\\beta\\alpha$ shrinks to $\\alpha=$ single letter → regular. Over $\\{a,b\\}$ a string like $ab^m\\,ab^n$ forces $\\alpha = ab^n$, so a DFA would need to compare $m$ with $n$ → not regular.",
+      "shortcut": "Shrink $\\alpha$ to one letter. In $L_2$ this always works: the string starts and ends with a, length at least 3. In $L_1$ it fails for `abbab`, where $\\alpha = ab$ is needed. So **C**.\n\n- **Works when:** shrinking works for **every** string of the language.\n- **Fails when:** you reject everything over two letters. $\\alpha\\beta\\alpha^R$ over $\\{a,b\\}$ does shrink, because first and last letter are equal: regular.",
       "pitfalls": [
         "Assuming \"first letter = last letter\" describes $L_1$; it misses strings such as $abbab$ with different end letters.",
         "Thinking $L_2$ needs counting because both $\\alpha$'s must match — the $\\beta$ in the middle absorbs the extra $a$'s."

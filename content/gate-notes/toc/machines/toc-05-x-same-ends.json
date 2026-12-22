@@ -1,0 +1,88 @@
+{
+  "title": "First letter = last letter, length at least 2",
+  "hint": "Each state is named after the shortest string that leads to it.",
+  "tabs": [
+    "run"
+  ],
+  "tries": [
+    "aba",
+    "abb",
+    "bb",
+    "a"
+  ],
+  "machine": {
+    "alphabet": [
+      "a",
+      "b"
+    ],
+    "start": "e",
+    "accept": [
+      "aa",
+      "bb"
+    ],
+    "states": [
+      {
+        "id": "e",
+        "label": "ε",
+        "at": [
+          0,
+          0
+        ]
+      },
+      {
+        "id": "a",
+        "label": "a",
+        "at": [
+          1.5,
+          0
+        ]
+      },
+      {
+        "id": "b",
+        "label": "b",
+        "at": [
+          0,
+          1.4
+        ]
+      },
+      {
+        "id": "aa",
+        "label": "aa",
+        "at": [
+          3,
+          0
+        ]
+      },
+      {
+        "id": "bb",
+        "label": "bb",
+        "at": [
+          1.5,
+          1.4
+        ]
+      }
+    ],
+    "delta": {
+      "e": {
+        "a": "a",
+        "b": "b"
+      },
+      "a": {
+        "a": "aa",
+        "b": "a"
+      },
+      "b": {
+        "a": "b",
+        "b": "bb"
+      },
+      "aa": {
+        "a": "aa",
+        "b": "a"
+      },
+      "bb": {
+        "a": "b",
+        "b": "bb"
+      }
+    }
+  }
+}

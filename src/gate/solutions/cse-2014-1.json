@@ -1293,6 +1293,7 @@
           "reason": "$ww$ needs unbounded memory to compare the halves; it is not even context-free."
         }
       ],
+      "shortcut": "Spot $3k + 1$: only the remainder of the number of b’s matters, and 3 states can hold it. **C**. The others need a count, the primes, or a whole copy of $w$.\n\n- **Works when:** $k$ appears in no other place of the string.\n- **Fails when:** $k$ is used twice. $\\{a^{3k+1}b^k\\}$ also contains $3k + 1$, but it compares two counts: not regular.",
       "verification": "Built the 3-state mod-3 DFA for (C); pumping arguments rule out A, B, D."
     },
     "cse-2014-1-cs-16": {
