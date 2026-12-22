@@ -145,6 +145,8 @@ export interface PracticeQuestion {
   answer: string | string[] | number | [number, number]
   solution: Node[][]
   concept: string
+  /** The concept compiled, when it holds maths, code or bold. */
+  idea?: Inline[]
   common_wrong: { answer: string | string[] | number; why: Node[] }[]
   blocks: string[]
   /** The lesson to open again when this question of a mixed test goes wrong. */
