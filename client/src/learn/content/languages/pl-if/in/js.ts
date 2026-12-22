@@ -7,34 +7,34 @@ const pack: LangPack = {
   animations: {
     'pl-if-gate': prog`
 if (marks >= 40) {   // @start,ask
-  console.log("pass");   // @yes
+  console.log("pass");   // @yes,!no
 } else {
-  console.log("fail");   // @no
+  console.log("fail");   // @no,!yes
 }
 console.log("done");   // @after
 `,
     'pl-if-ladder': prog`
 if (marks >= 90) {   // @start,t0
   console.log("A");   // @y0
-} else if (marks >= 75) {   // @t1
-  console.log("B");   // @y1
-} else if (marks >= 60) {   // @t2
-  console.log("C");   // @y2
-} else if (marks >= 40) {   // @t3
-  console.log("D");   // @y3
+} else if (marks >= 75) {   // @t1,!y0
+  console.log("B");   // @y1,!y0
+} else if (marks >= 60) {   // @t2,!y0,!y1
+  console.log("C");   // @y2,!y0,!y1
+} else if (marks >= 40) {   // @t3,!y0,!y1,!y2
+  console.log("D");   // @y3,!y0,!y1,!y2
 } else {
-  console.log("F");   // @y4
+  console.log("F");   // @y4,!y0,!y1,!y2,!y3
 }
 `,
     'pl-if-nested': prog`
 if (ticket === 1) {   // @start,q1
-  if (age >= 18) {   // @q2
-    console.log("come in");   // @in
+  if (age >= 18) {   // @q2,!buy
+    console.log("come in");   // @in,!young,!buy
   } else {
-    console.log("too young");   // @young
+    console.log("too young");   // @young,!in,!buy
   }
 } else {
-  console.log("buy a ticket");   // @buy
+  console.log("buy a ticket");   // @buy,!in,!young
 }
 `,
     'pl-if-jump': prog`

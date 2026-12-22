@@ -11,21 +11,23 @@ let marks: i32 = line            // @start
 let passed = marks >= 40;       // @ask,answer,store
 `,
     'pl-cond-range': prog`
-let ok = 3 <= x                 // @start,low
-    && x <= 7;                  // @high,both
+let ok = 3 <= x                 // @start,low,out
+    && x <= 7;                  // @high,both,!out
 `,
     'pl-cond-leap': prog`
-let leap = (y % 4 == 0          // @start,d4
-    && y % 100 != 0)            // @d100,skip100,and
-    || y % 400 == 0;            // @d400,skip400,done
+let leap = (y % 4 == 0          // @start,d4,skip100
+    && y % 100 != 0)            // @d100,and,skip400,!skip100
+    || y % 400 == 0;            // @d400,done,!skip400
 `,
     'pl-cond-short': prog`
-let big = x != 0                // @start,left
-    && 10 / x >= 2;             // @right,skip,done
+let big = x != 0                // @start,left,skip,done
+    && 10 / x >= 2;             // @right,!skip
 `,
     'pl-cond-demorgan': prog`
-let left = !(a && b);           // @start,row
-let right = !a || !b;           // @same
+let left1 = !(a && b);          // @start1,row1
+let right1 = !a || !b;          // @same1
+let left2 = !(a || b);          // @start2,row2
+let right2 = !a && !b;          // @same2
 `,
     'pl-cond-truthy': prog`
 let truth: bool = value;        // @start,test,done
@@ -126,7 +128,7 @@ fn main() {
 }
 `,
       out: 'false\nstill running\n',
-      ask: { options: ['`true`, then `still running`', '`false`, then `still running`', 'it stops: division by zero'] },
+      ask: { options: ['`true`, then `still running`', '`false`, then `still running`', 'it stops: division by zero'], miss: ['x is 0, so the first question already says no.', '', 'It would, with the sides swapped. The guard goes first.'] },
     },
     truthy: {
       code: prog`

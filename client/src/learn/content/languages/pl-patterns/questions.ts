@@ -27,6 +27,7 @@ export const questions: Question[] = [
     prompt: 'The inner loop counts columns 1 to 4. The program has just printed row 2, column 4. Which cell is printed next?',
     options: ['row 3, column 4', 'row 3, column 1', 'row 2, column 5', 'row 1, column 1'],
     answer: 1,
+    miss: ['The columns start again at 1 on a new row.', '', 'The row has only 4 columns.', 'The outer counter goes on. It never goes back.'],
     explain: 'Column 4 was the last, so the line ends and the outer counter moves to 3. The inner loop then starts again at 1.',
   },
   {
@@ -39,6 +40,7 @@ export const questions: Question[] = [
     prompt: 'The program should print 3 rows of 5 stars. Where does the line that ends the row belong?',
     options: ['inside the inner loop, after the star', 'inside the outer loop, after the inner loop', 'after both loops', 'before both loops'],
     answer: 1,
+    miss: ['Then every star stands on a line of its own.', '', 'Then all 15 stars stand on one line.', 'Then it runs once, before any star is printed.'],
     explain: 'It has to run once per row, after the last star. Inside the inner loop it runs 15 times; after both loops, only once.',
   },
 
@@ -64,6 +66,7 @@ export const questions: Question[] = [
     prompt: 'The rows have 3, 4, 5, 6 stars. Rows are counted from r = 1. Where does the inner loop stop?',
     options: ['at r', 'at r + 2', 'at r * 3', 'at 3 - r'],
     answer: 1,
+    miss: ['Row 1 would have 1 star, and it needs 3.', '', 'It fits row 1, but row 2 would have 6 stars.', 'Row 1 would have 2 stars, and later rows fewer still.'],
     explain: 'It grows by 1 a row, so it is r plus something. Row 1 needs 3, so that something is 2.',
   },
   {
@@ -76,6 +79,7 @@ export const questions: Question[] = [
     prompt: 'By mistake the inner loop stops at n instead of r. n is 3. What is printed?',
     options: ['the same triangle', 'a square of 3 by 3', 'nothing', 'it never ends'],
     answer: 1,
+    miss: ['A triangle needs a stop that changes from row to row.', '', 'Both loops still run, so stars are printed.', 'c still goes up to 3 and stops.'],
     explain: 'n is 3 on every row, so each row gets 3 stars. The slope came from r.',
   },
 
@@ -112,6 +116,7 @@ export const questions: Question[] = [
     prompt: 'Someone puts the loop for the stars before the loop for the spaces. What does the pyramid look like now?',
     options: ['the same, a space can’t be seen', 'every row starts at the left edge', 'it stands upside down', 'it has a hole in the middle'],
     answer: 1,
+    miss: ['Spaces push only what is printed after them.', '', 'The number of stars in each row has not changed.', 'No space is printed between two stars.'],
     explain: 'The stars are printed first, from the left edge. The spaces come after them, where they push nothing.',
   },
 
@@ -126,6 +131,7 @@ export const questions: Question[] = [
     prompt: 'The output should be `1`, then `22`, then `333`. r counts the rows, c counts the columns. What does the inner loop print?',
     options: ['c', 'r', 'r * c', 'r + c'],
     answer: 1,
+    miss: ['c changes along the row: 1, 12, 123.', '', 'Row 2 would be 24.', 'Row 1 would be 2.'],
     explain: 'The digit is the same along a row and changes from row to row, so it is the row number.',
   },
   {
@@ -149,6 +155,7 @@ export const questions: Question[] = [
     prompt: 'A program prints `1`, then `23`, then `456`. A third number k starts at 1 and goes up after every print. Where is k set to 1?',
     options: ['before both loops', 'inside the outer loop, before the inner one', 'inside the inner loop'],
     answer: 0,
+    miss: ['', 'Then every row starts at 1 again: 1, 12, 123.', 'Then every cell prints 1.'],
     explain: 'k must not start again on a new row, so it is set once, before both loops. Inside the outer loop the rows would be 1, 12, 123.',
   },
 
@@ -174,6 +181,7 @@ export const questions: Question[] = [
     prompt: 'The if asks only whether the row equals the column. What do the stars draw?',
     options: ['a line from top left to bottom right', 'a line from top right to bottom left', 'a full square', 'a frame'],
     answer: 0,
+    miss: ['', 'There the column gets smaller as the row grows.', 'Most cells have a row and a column that differ.', 'Only the corners (1, 1) and (4, 4) of a frame have equal numbers.'],
     explain: 'The cells are (1, 1), (2, 2), (3, 3): one step right for each step down.',
   },
   {
@@ -186,6 +194,7 @@ export const questions: Question[] = [
     prompt: 'A frame of 4 by 4 prints a star on the edges and nothing at all inside. What does row 2 look like?',
     options: ['`*  *`', '`**`', '`****`', 'an empty line'],
     answer: 1,
+    miss: ['That needs two spaces printed in the middle.', '', 'The two cells inside are not on an edge, so they get no star.', 'Columns 1 and 4 are edges, so row 2 has two stars.'],
     explain: 'With no spaces printed, the two edge stars stand next to each other. Empty places have to be printed too.',
   },
 ]

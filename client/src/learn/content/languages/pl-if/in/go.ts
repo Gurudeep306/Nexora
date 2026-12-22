@@ -7,34 +7,34 @@ const pack: LangPack = {
   animations: {
     'pl-if-gate': prog`
 if marks >= 40 { // @start,ask
-    fmt.Println("pass") // @yes
+    fmt.Println("pass") // @yes,!no
 } else {
-    fmt.Println("fail") // @no
+    fmt.Println("fail") // @no,!yes
 }
 fmt.Println("done") // @after
 `,
     'pl-if-ladder': prog`
 if marks >= 90 { // @start,t0
     fmt.Println("A") // @y0
-} else if marks >= 75 { // @t1
-    fmt.Println("B") // @y1
-} else if marks >= 60 { // @t2
-    fmt.Println("C") // @y2
-} else if marks >= 40 { // @t3
-    fmt.Println("D") // @y3
+} else if marks >= 75 { // @t1,!y0
+    fmt.Println("B") // @y1,!y0
+} else if marks >= 60 { // @t2,!y0,!y1
+    fmt.Println("C") // @y2,!y0,!y1
+} else if marks >= 40 { // @t3,!y0,!y1,!y2
+    fmt.Println("D") // @y3,!y0,!y1,!y2
 } else {
-    fmt.Println("F") // @y4
+    fmt.Println("F") // @y4,!y0,!y1,!y2,!y3
 }
 `,
     'pl-if-nested': prog`
 if ticket == 1 { // @start,q1
-    if age >= 18 { // @q2
-        fmt.Println("come in") // @in
+    if age >= 18 { // @q2,!buy
+        fmt.Println("come in") // @in,!young,!buy
     } else {
-        fmt.Println("too young") // @young
+        fmt.Println("too young") // @young,!in,!buy
     }
 } else {
-    fmt.Println("buy a ticket") // @buy
+    fmt.Println("buy a ticket") // @buy,!in,!young
 }
 `,
     'pl-if-jump': prog`
@@ -47,8 +47,8 @@ default: fmt.Println("thanks") // @c3,l3
 `,
     'pl-if-choose': prog`
 bigger := b                       // @start
-if a > b {                        // @fill,answer
-    bigger = a
+if a > b {                        // @fill,answer,leave
+    bigger = a                    // @take,!leave
 }
 fmt.Println(bigger)               // @pick
 `,

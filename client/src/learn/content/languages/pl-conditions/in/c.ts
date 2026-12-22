@@ -10,21 +10,23 @@ scanf("%d", &marks);            // @start
 bool passed = marks >= 40;      // @ask,answer,store
 `,
     'pl-cond-range': prog`
-bool ok = 3 <= x                // @start,low
-       && x <= 7;               // @high,both
+bool ok = 3 <= x                // @start,low,out
+       && x <= 7;               // @high,both,!out
 `,
     'pl-cond-leap': prog`
-bool leap = (y % 4 == 0         // @start,d4
-         && y % 100 != 0)       // @d100,skip100,and
-         || y % 400 == 0;       // @d400,skip400,done
+bool leap = (y % 4 == 0         // @start,d4,skip100
+         && y % 100 != 0)       // @d100,and,skip400,!skip100
+         || y % 400 == 0;       // @d400,done,!skip400
 `,
     'pl-cond-short': prog`
-bool big = x != 0               // @start,left
-        && 10 / x >= 2;         // @right,skip,done
+bool big = x != 0               // @start,left,skip,done
+        && 10 / x >= 2;         // @right,!skip
 `,
     'pl-cond-demorgan': prog`
-bool left  = !(a && b);         // @start,row
-bool right = !a || !b;          // @same
+bool left1 = !(a && b);         // @start1,row1
+bool right1 = !a || !b;         // @same1
+bool left2 = !(a || b);         // @start2,row2
+bool right2 = !a && !b;         // @same2
 `,
     'pl-cond-truthy': prog`
 bool truth = value;             // @start,test,done
@@ -96,7 +98,7 @@ int main(void) {
 }
 `,
       out: '1\n0\n',
-      ask: { options: ['`0`, then `1`', '`1`, then `0`', '`true`, then `false`', '`72`, then `72`'], why: 'In C a true comparison is the number 1 and a false one is 0.' },
+      ask: { options: ['`0`, then `1`', '`1`, then `0`', '`true`, then `false`', '`72`, then `72`'], miss: ['It is the other way round: 72 >= 40 is a yes.', '', 'printf with %d prints a number, never the word.', 'A comparison gives an answer, not the number.'], why: 'In C a true comparison is the number 1 and a false one is 0.' },
     },
     edges: {
       code: prog`
@@ -111,7 +113,7 @@ int main(void) {
 }
 `,
       out: '0\n1\n0\n',
-      ask: { options: ['`1`, then `1`, then `0`', '`0`, then `1`, then `1`', '`0`, then `1`, then `0`', '`0`, then `0`, then `1`'] },
+      ask: { options: ['`1`, then `1`, then `0`', '`0`, then `1`, then `1`', '`0`, then `1`, then `0`', '`0`, then `0`, then `1`'], miss: ['10 is not below 10. It stands right on the edge.', '`!=` asks whether they differ, and 10 is 10.', '', '`<=` includes the edge itself.'] },
     },
     not: {
       code: prog`
@@ -127,7 +129,7 @@ int main(void) {
 }
 `,
       out: '0\n1\n',
-      ask: { options: ['`0`, then `1`', '`1`, then `1`', '`0`, then `0`', '`1`, then `0`'] },
+      ask: { options: ['`0`, then `1`', '`1`, then `1`', '`0`, then `0`', '`1`, then `0`'], miss: ['', 'Without brackets, `!` flips rain only. Then && still needs cold.', '`!` flips the whole answer in the second line, from 0 to 1.', 'The two lines are the wrong way round.'] },
     },
     guard: {
       code: prog`
@@ -141,7 +143,7 @@ int main(void) {
 }
 `,
       out: '0\nstill running\n',
-      ask: { options: ['`1`, then `still running`', '`0`, then `still running`', 'it crashes: division by zero'] },
+      ask: { options: ['`1`, then `still running`', '`0`, then `still running`', 'it crashes: division by zero'], miss: ['x is 0, so the first question already says no.', '', 'It would, with the sides swapped. The guard goes first.'] },
     },
     truthy: {
       code: prog`
@@ -159,7 +161,7 @@ int main(void) {
 }
 `,
       out: '0\n1\n',
-      ask: { options: ['`0`, then `0`', '`1`, then `0`', '`0`, then `1`', '`0`, then `-1`'], why: 'Zero is false. Every other number, negative ones too, is true, and bool stores true as 1.' },
+      ask: { options: ['`0`, then `0`', '`1`, then `0`', '`0`, then `1`', '`0`, then `-1`'], miss: ['-1 is not zero, so it counts as true.', 'It is the other way round: zero is the false one.', '', 'A bool keeps only 0 or 1. The -1 is gone.'], why: 'Zero is false. Every other number, negative ones too, is true, and bool stores true as 1.' },
     },
   },
   breaks: {

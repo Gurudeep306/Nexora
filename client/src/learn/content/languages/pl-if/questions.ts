@@ -16,6 +16,7 @@ export const questions: Question[] = [
     prompt: 'An if with an else is followed by one more print. The answer to the question is **no**. What runs?',
     options: ['the if block and the last print', 'the else block and the last print', 'only the else block', 'only the last print'],
     answer: 1,
+    miss: ['The if block needs a yes.', '', 'There is one more print after the if statement.', 'A no is exactly what the else block waits for.'],
     explain: 'A no runs the else block. The print after the if statement belongs to neither block, so it always runs.',
   },
   {
@@ -28,6 +29,7 @@ export const questions: Question[] = [
     prompt: 'Can the if block and its else block both run in one pass?',
     options: ['Yes, when the answer changes half way', 'No, exactly one of them runs', 'No, and sometimes neither runs'],
     answer: 1,
+    miss: ['The question is asked once, at the top. Changing a value later does not ask again.', '', 'That is an if without an else.'],
     explain: 'The question is answered once, before either block. One of the two runs, always.',
   },
   {
@@ -40,6 +42,7 @@ export const questions: Question[] = [
     prompt: 'x is 5. The question is `x > 3`. Its block sets x to 1. The else block sets x to 9. What is x after the if statement?',
     options: ['5', '1', '9'],
     answer: 1,
+    miss: ['The question got a yes, so its block ran and changed x.', '', 'x is 1 now, but the question is not asked a second time.'],
     explain: '5 is above 3, so the first block runs and x becomes 1. The question is not asked again, so else stays out.',
   },
 
@@ -76,6 +79,7 @@ export const questions: Question[] = [
     prompt: 'A chain asks: t > 30 gives hot, t > 20 gives warm, t > 35 gives very hot, else cool. Which answer can never come out?',
     options: ['hot', 'warm', 'very hot', 'cool'],
     answer: 2,
+    miss: ['31 gives it: the first question says yes.', '25 gives it: no to the first, yes to the second.', '', '20 or less says no to all three questions.'],
     explain: 'Anything above 35 is above 30 too, so the first question takes it. Most compilers say nothing about this.',
   },
 
@@ -90,6 +94,7 @@ export const questions: Question[] = [
     prompt: 'Which of these suits a switch or match best?',
     options: ['Is the total above 500?', 'Which of the menu choices 1, 2, 3 or 4 was picked?', 'Is x inside the range and y outside it?'],
     answer: 1,
+    miss: ['A range is not one of a few fixed values.', '', 'Two values and two ranges: that is a job for "and" in an if.'],
     explain: 'One value compared with a short list of fixed ones: that is what it is for. The others are ordinary questions for an if.',
   },
   {
@@ -102,6 +107,7 @@ export const questions: Question[] = [
     prompt: 'There are cases for 1, 2 and 3, and a last one for every other value. The value is -7. What runs?',
     options: ['The case nearest to it, 1', 'The last case', 'Nothing', 'All of them'],
     answer: 1,
+    miss: ['A case fits exactly or not at all. There is no nearest.', '', 'That happens only when the last case is missing.', 'At most one case is picked.'],
     explain: 'A case matches exactly or not at all. Everything else goes to the last one, so always write it.',
   },
   {
@@ -138,6 +144,7 @@ export const questions: Question[] = [
     prompt: 'Which of these is a good use of choosing a value in one line?',
     options: ['Print a report on a yes, delete a file on a no', 'A word that is "day" for 1 and "days" otherwise', 'Pick a grade from five ranges'],
     answer: 1,
+    miss: ['Those are two jobs, not two values.', '', 'Five ranges need four questions, and one line holds one.'],
     explain: 'Two values, one question. Different work belongs in an if and else, and five ranges in a chain.',
   },
   {
@@ -150,6 +157,7 @@ export const questions: Question[] = [
     prompt: 'bigger is a if a > b, otherwise b. Both are 5. What is bigger?',
     options: ['5, taken from a', '5, taken from b', 'nothing, because neither is bigger'],
     answer: 1,
+    miss: ['a is taken only on a yes, and 5 > 5 is a no.', '', 'A no still picks a value: the second one.'],
     explain: '5 is not above 5, so the answer is no and b is taken. There is always a value: that is what else is for.',
   },
 
@@ -164,6 +172,7 @@ export const questions: Question[] = [
     prompt: 'An if about a sits around an if about b, with no else anywhere. Which single question does the same?',
     options: ['a **and** b', 'a **or** b', '**not** a **and** b'],
     answer: 0,
+    miss: ['', 'With "or", b alone would be enough. The outer if stops that.', 'This runs when a is false, and then the inner if is never reached.'],
     explain: 'The inner block needs both yeses, one after the other. That is "and", which also asks a first.',
   },
   {
@@ -187,6 +196,7 @@ export const questions: Question[] = [
     prompt: 'An if asks `n > 0`. On a yes it stores true in `ok`, on a no it stores false. What is the shortest way to say it?',
     options: ['Keep the if: there is no shorter way', 'Store the answer itself: ok gets n > 0', 'Store n in ok'],
     answer: 1,
+    miss: ['The question gives true or false already, so the if only repeats it.', '', 'That keeps the number, not the answer about it.'],
     explain: 'The question already gives true or false. Keep its answer and drop the if.',
   },
 ]

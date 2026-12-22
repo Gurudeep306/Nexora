@@ -7,31 +7,31 @@ const pack: LangPack = {
   animations: {
     'pl-if-gate': prog`
 if marks >= 40:   # @start,ask
-    print("pass")   # @yes
+    print("pass")   # @yes,!no
 else:
-    print("fail")   # @no
+    print("fail")   # @no,!yes
 print("done")   # @after
 `,
     'pl-if-ladder': prog`
 if marks >= 90:   # @start,t0
     print("A")   # @y0
-elif marks >= 75:   # @t1
-    print("B")   # @y1
-elif marks >= 60:   # @t2
-    print("C")   # @y2
-elif marks >= 40:   # @t3
-    print("D")   # @y3
+elif marks >= 75:   # @t1,!y0
+    print("B")   # @y1,!y0
+elif marks >= 60:   # @t2,!y0,!y1
+    print("C")   # @y2,!y0,!y1
+elif marks >= 40:   # @t3,!y0,!y1,!y2
+    print("D")   # @y3,!y0,!y1,!y2
 else:
-    print("F")   # @y4
+    print("F")   # @y4,!y0,!y1,!y2,!y3
 `,
     'pl-if-nested': prog`
 if ticket == 1:   # @start,q1
-    if age >= 18:   # @q2
-        print("come in")   # @in
+    if age >= 18:   # @q2,!buy
+        print("come in")   # @in,!young,!buy
     else:
-        print("too young")   # @young
+        print("too young")   # @young,!in,!buy
 else:
-    print("buy a ticket")   # @buy
+    print("buy a ticket")   # @buy,!in,!young
 `,
     'pl-if-jump': prog`
 match place:                      # @start

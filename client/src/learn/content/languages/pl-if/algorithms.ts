@@ -217,7 +217,7 @@ export const choose: Algorithm = {
         for (let k = 0; k < i; k++) g.role(k, 0, 'done')
         g.set(i, 0, lines[i])
         g.role(i, 0, 'active')
-        t.step(id, notes[i], i === 3 ? { a, b, bigger: yes ? a : b } : { a, b })
+        t.step(id === 'answer' && lang === 'go' ? (yes ? 'take' : 'leave') : id, notes[i], i === 3 ? { a, b, bigger: yes ? a : b } : { a, b })
       })
     })
   },

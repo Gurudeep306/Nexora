@@ -10,21 +10,23 @@ const marks = Number(text);     // @start
 const passed = marks >= 40;     // @ask,answer,store
 `,
     'pl-cond-range': prog`
-const ok = 3 <= x               // @start,low
-        && x <= 7;              // @high,both
+const ok = 3 <= x               // @start,low,out
+        && x <= 7;              // @high,both,!out
 `,
     'pl-cond-leap': prog`
-const leap = (y % 4 === 0       // @start,d4
-          && y % 100 !== 0)     // @d100,skip100,and
-          || y % 400 === 0;     // @d400,skip400,done
+const leap = (y % 4 === 0       // @start,d4,skip100
+          && y % 100 !== 0)     // @d100,and,skip400,!skip100
+          || y % 400 === 0;     // @d400,done,!skip400
 `,
     'pl-cond-short': prog`
-const big = x !== 0             // @start,left
-         && 10 / x >= 2;        // @right,skip,done
+const big = x !== 0             // @start,left,skip,done
+         && 10 / x >= 2;        // @right,!skip
 `,
     'pl-cond-demorgan': prog`
-const left  = !(a && b);        // @start,row
-const right = !a || !b;         // @same
+const left1 = !(a && b);        // @start1,row1
+const right1 = !a || !b;        // @same1
+const left2 = !(a || b);        // @start2,row2
+const right2 = !a && !b;        // @same2
 `,
     'pl-cond-truthy': prog`
 const truth = Boolean(value);   // @start,test,done
@@ -116,7 +118,7 @@ console.log(name !== null && name.length > 3);
 console.log("still running");
 `,
       out: 'false\nstill running\n',
-      ask: { options: ['`true`, then `still running`', '`false`, then `still running`', 'it crashes: null has no length'], why: 'name !== null is false, so && already knows the answer. name.length is never read.' },
+      ask: { options: ['`true`, then `still running`', '`false`, then `still running`', 'it crashes: null has no length'], miss: ['name is null, so the first question already says no.', '', 'It would, with the sides swapped. The guard goes first.'], why: 'name !== null is false, so && already knows the answer. name.length is never read.' },
     },
     truthy: {
       code: prog`
@@ -125,7 +127,7 @@ console.log(Boolean("0"));
 console.log(Boolean([]));
 `,
       out: 'false\ntrue\ntrue\n',
-      ask: { options: ['`false`, then `false`, then `false`', '`false`, then `true`, then `false`', '`false`, then `true`, then `true`', '`true`, then `true`, then `false`'], why: 'The number 0 is false. "0" is text with a character in it, so true. And every array is true, even an empty one.' },
+      ask: { options: ['`false`, then `false`, then `false`', '`false`, then `true`, then `false`', '`false`, then `true`, then `true`', '`true`, then `true`, then `false`'], miss: ['`"0"` is text with a character in it, so it is not empty.', 'Empty text is false in JavaScript, but an empty array is not.', '', 'The number 0 is the false one among numbers.'], why: 'The number 0 is false. "0" is text with a character in it, so true. And every array is true, even an empty one.' },
     },
   },
   breaks: {

@@ -10,21 +10,23 @@ std::cin >> marks;              // @start
 bool passed = marks >= 40;      // @ask,answer,store
 `,
     'pl-cond-range': prog`
-bool ok = 3 <= x                // @start,low
-       && x <= 7;               // @high,both
+bool ok = 3 <= x                // @start,low,out
+       && x <= 7;               // @high,both,!out
 `,
     'pl-cond-leap': prog`
-bool leap = (y % 4 == 0         // @start,d4
-         && y % 100 != 0)       // @d100,skip100,and
-         || y % 400 == 0;       // @d400,skip400,done
+bool leap = (y % 4 == 0         // @start,d4,skip100
+         && y % 100 != 0)       // @d100,and,skip400,!skip100
+         || y % 400 == 0;       // @d400,done,!skip400
 `,
     'pl-cond-short': prog`
-bool big = x != 0               // @start,left
-        && 10 / x >= 2;         // @right,skip,done
+bool big = x != 0               // @start,left,skip,done
+        && 10 / x >= 2;         // @right,!skip
 `,
     'pl-cond-demorgan': prog`
-bool left  = !(a && b);         // @start,row
-bool right = !a || !b;          // @same
+bool left1 = !(a && b);         // @start1,row1
+bool right1 = !a || !b;         // @same1
+bool left2 = !(a || b);         // @start2,row2
+bool right2 = !a && !b;         // @same2
 `,
     'pl-cond-truthy': prog`
 bool truth = value;             // @start,test,done
@@ -153,7 +155,7 @@ int main() {
 }
 `,
       out: 'false\ntrue\n',
-      ask: { options: ['`false`, then `false`', '`true`, then `false`', '`false`, then `true`', '`0`, then `-1`'], why: 'Zero is false. Every other number, negative ones too, is true.' },
+      ask: { options: ['`false`, then `false`', '`true`, then `false`', '`false`, then `true`', '`0`, then `-1`'], miss: ['-1 is not zero, so it counts as true.', 'It is the other way round: zero is the false one.', '', 'A bool keeps only true or false. The -1 is gone.'], why: 'Zero is false. Every other number, negative ones too, is true.' },
     },
   },
   breaks: {

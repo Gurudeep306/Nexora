@@ -10,21 +10,23 @@ int marks = in.nextInt();       // @start
 boolean passed = marks >= 40;   // @ask,answer,store
 `,
     'pl-cond-range': prog`
-boolean ok = 3 <= x             // @start,low
-          && x <= 7;            // @high,both
+boolean ok = 3 <= x             // @start,low,out
+          && x <= 7;            // @high,both,!out
 `,
     'pl-cond-leap': prog`
-boolean leap = (y % 4 == 0      // @start,d4
-         && y % 100 != 0)       // @d100,skip100,and
-         || y % 400 == 0;       // @d400,skip400,done
+boolean leap = (y % 4 == 0      // @start,d4,skip100
+         && y % 100 != 0)       // @d100,and,skip400,!skip100
+         || y % 400 == 0;       // @d400,done,!skip400
 `,
     'pl-cond-short': prog`
-boolean big = x != 0            // @start,left
-           && 10 / x >= 2;      // @right,skip,done
+boolean big = x != 0            // @start,left,skip,done
+           && 10 / x >= 2;      // @right,!skip
 `,
     'pl-cond-demorgan': prog`
-boolean left  = !(a && b);      // @start,row
-boolean right = !a || !b;       // @same
+boolean left1 = !(a && b);      // @start1,row1
+boolean right1 = !a || !b;      // @same1
+boolean left2 = !(a || b);      // @start2,row2
+boolean right2 = !a && !b;      // @same2
 `,
     'pl-cond-truthy': prog`
 boolean truth = value;          // @start,test,done

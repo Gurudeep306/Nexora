@@ -16,7 +16,7 @@ const ifElse: Page = {
       t: 'lab',
       id: 'branch',
       title: 'Which lines run?',
-      ask: { q: 'marks is 35. What does it print?', options: ['`fail`, then `needs 5 more`', '`pass`, then `done`', '`fail`, then `needs 5 more`, then `done`', '`pass`, then `fail`, then `done`'], answer: 2, why: '35 is not at least 40, so only the else block runs, both lines of it. "done" stands after the if and always runs.' },
+      ask: { q: 'marks is 35. What does it print?', options: ['`fail`, then `needs 5 more`', '`pass`, then `done`', '`fail`, then `needs 5 more`, then `done`', '`pass`, then `fail`, then `done`'], answer: 2, miss: ['`done` stands after the if statement, so it runs too.', '35 is below 40, so the answer is no.', '', 'Only one of the two blocks can run.'], why: '35 is not at least 40, so only the else block runs, both lines of it. "done" stands after the if and always runs.' },
     },
     { t: 'breakit', id: 'block', title: 'No second try', say: 'marks is 72. Nobody has to try again.' },
     {
@@ -67,7 +67,7 @@ const chains: Page = {
       t: 'lab',
       id: 'order',
       title: 'The easiest question first',
-      ask: { q: 'marks is 82. What does it print?', options: ['`B`', '`D`', '`D`, then `C`, then `B`', '`F`'], answer: 1, why: 'The first yes wins, and 82 is at least 40. The questions below are never asked: start with the hardest one.' },
+      ask: { q: 'marks is 82. What does it print?', options: ['`B`', '`D`', '`D`, then `C`, then `B`', '`F`'], answer: 1, miss: ['82 is above 75, but that question is never reached.', '', 'One yes ends the chain. The rest is skipped.', '`F` needs a no from every question.'], why: 'The first yes wins, and 82 is at least 40. The questions below are never asked: start with the hardest one.' },
     },
     { t: 'breakit', id: 'separate', title: 'One mark, one grade', say: 'marks is 82, so it should print B and nothing else.' },
     { t: 'arrange', id: 'grades', title: 'Grades in order', goal: 'Print `B` from 75 up, `D` from 40 up, and `F` below that.', stdin: '40\n' },
@@ -119,7 +119,7 @@ const switchMatch: Page = {
       t: 'lab',
       id: 'days',
       title: 'Two days, one block',
-      ask: { q: 'day is 6. What does it print?', options: ['`weekend`', '`weekday`', '`weekend`, then `weekday`', 'nothing at all'], answer: 0, why: '6 and 7 share one block, and only that block runs.' },
+      ask: { q: 'day is 6. What does it print?', options: ['`weekend`', '`weekday`', '`weekend`, then `weekday`', 'nothing at all'], answer: 0, miss: ['', '6 is on the list, so the case for the rest is not used.', 'Only one block runs.', '6 is on the list, so its block runs.'], why: '6 and 7 share one block, and only that block runs.' },
     },
     { t: 'breakit', id: 'stop', title: 'One place, one line' },
     {
@@ -172,7 +172,7 @@ const ternary: Page = {
       t: 'lab',
       id: 'plural',
       title: 'None of them',
-      ask: { q: 'count is 0. What does it print?', options: ['`0 item`', '`1 item`', '`0 items`', '`items`'], answer: 2, why: 'The question is "is it exactly 1?". 0 is not, so the second value is chosen.' },
+      ask: { q: 'count is 0. What does it print?', options: ['`0 item`', '`1 item`', '`0 items`', '`items`'], answer: 2, miss: ['`item` is for exactly 1. 0 is not 1.', 'Nothing changes count.', '', 'The number is printed as well.'], why: 'The question is "is it exactly 1?". 0 is not, so the second value is chosen.' },
     },
     { t: 'breakit', id: 'half', title: 'A single item' },
     {
@@ -224,7 +224,7 @@ const clearBranches: Page = {
       t: 'lab',
       id: 'nested',
       title: 'At the door',
-      ask: { q: 'There is a ticket, and age is 12. What does it print?', options: ['`come in`', '`too young`', '`buy a ticket`', '`too young`, then `buy a ticket`'], answer: 1, why: 'There is a ticket, so the outer else is out. Inside, 12 is not at least 18.' },
+      ask: { q: 'There is a ticket, and age is 12. What does it print?', options: ['`come in`', '`too young`', '`buy a ticket`', '`too young`, then `buy a ticket`'], answer: 1, miss: ['The ticket is fine, but 12 is below 18.', '', 'That belongs to the outer question, and its answer was yes.', 'The two elses belong to different questions. Only one is reached.'], why: 'There is a ticket, so the outer else is out. Inside, 12 is not at least 18.' },
     },
     { t: 'breakit', id: 'dangling', title: 'Turned away', say: 'Someone with a ticket is told to buy one.' },
     {

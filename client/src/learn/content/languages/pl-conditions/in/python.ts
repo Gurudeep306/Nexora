@@ -10,21 +10,23 @@ marks = int(input())            # @start
 passed = marks >= 40            # @ask,answer,store
 `,
     'pl-cond-range': prog`
-ok = (3 <= x                    # @start,low
-      and x <= 7)               # @high,both
+ok = (3 <= x                    # @start,low,out
+      and x <= 7)               # @high,both,!out
 `,
     'pl-cond-leap': prog`
-leap = ((y % 4 == 0             # @start,d4
-         and y % 100 != 0)      # @d100,skip100,and
-        or y % 400 == 0)        # @d400,skip400,done
+leap = ((y % 4 == 0             # @start,d4,skip100
+         and y % 100 != 0)      # @d100,and,skip400,!skip100
+        or y % 400 == 0)        # @d400,done,!skip400
 `,
     'pl-cond-short': prog`
-big = (x != 0                   # @start,left
-       and 10 / x >= 2)         # @right,skip,done
+big = (x != 0                   # @start,left,skip,done
+       and 10 / x >= 2)         # @right,!skip
 `,
     'pl-cond-demorgan': prog`
-left = not (a and b)            # @start,row
-right = (not a) or (not b)      # @same
+left1 = not (a and b)           # @start1,row1
+right1 = (not a) or (not b)     # @same1
+left2 = not (a or b)            # @start2,row2
+right2 = (not a) and (not b)    # @same2
 `,
     'pl-cond-truthy': prog`
 truth = bool(value)             # @start,test,done
@@ -90,7 +92,7 @@ print(passed)
 print(topper)
 `,
       out: 'True\nFalse\n',
-      ask: { options: ['`False`, then `True`', '`True`, then `False`', '`1`, then `0`', '`72`, then `72`'], why: '72 is at least 40 but not above 90. Python prints the answers with capitals.' },
+      ask: { options: ['`False`, then `True`', '`True`, then `False`', '`1`, then `0`', '`72`, then `72`'], miss: ['It is the other way round: 72 >= 40 is a yes.', '', 'That is how C prints them. Python prints the words.', 'A comparison gives an answer, not the number.'], why: '72 is at least 40 but not above 90. Python prints the answers with capitals.' },
     },
     edges: {
       code: prog`
@@ -100,7 +102,7 @@ print(x <= 10)
 print(x != 10)
 `,
       out: 'False\nTrue\nFalse\n',
-      ask: { options: ['`True`, then `True`, then `False`', '`False`, then `True`, then `True`', '`False`, then `True`, then `False`', '`False`, then `False`, then `True`'] },
+      ask: { options: ['`True`, then `True`, then `False`', '`False`, then `True`, then `True`', '`False`, then `True`, then `False`', '`False`, then `False`, then `True`'], miss: ['10 is not below 10. It stands right on the edge.', '`!=` asks whether they differ, and 10 is 10.', '', '`<=` includes the edge itself.'] },
     },
     not: {
       code: prog`
@@ -110,7 +112,7 @@ print(not rain and cold)
 print(not (rain and cold))
 `,
       out: 'False\nTrue\n',
-      ask: { options: ['`False`, then `True`', '`True`, then `True`', '`False`, then `False`', '`True`, then `False`'], why: 'not binds before and. Without brackets it flips rain alone; with them, the whole answer.' },
+      ask: { options: ['`False`, then `True`', '`True`, then `True`', '`False`, then `False`', '`True`, then `False`'], miss: ['', 'Without brackets, `not` flips rain only. Then `and` still needs cold.', '`not` flips the whole answer in the second line, from False to True.', 'The two lines are the wrong way round.'], why: 'not binds before and. Without brackets it flips rain alone; with them, the whole answer.' },
     },
     guard: {
       code: prog`
@@ -119,7 +121,7 @@ print(x != 0 and 10 / x >= 2)
 print("still running")
 `,
       out: 'False\nstill running\n',
-      ask: { options: ['`True`, then `still running`', '`False`, then `still running`', 'it crashes: division by zero'], why: 'x != 0 is false, so and already knows the answer. The division never runs.' },
+      ask: { options: ['`True`, then `still running`', '`False`, then `still running`', 'it crashes: division by zero'], miss: ['x is 0, so the first question already says no.', '', 'It would, with the sides swapped. The guard goes first.'], why: 'x != 0 is false, so and already knows the answer. The division never runs.' },
     },
     truthy: {
       code: prog`
@@ -128,7 +130,7 @@ print(bool("0"))
 print(bool([]))
 `,
       out: 'False\nTrue\nFalse\n',
-      ask: { options: ['`False`, then `False`, then `False`', '`False`, then `True`, then `True`', '`False`, then `True`, then `False`', '`True`, then `True`, then `False`'], why: 'The number 0 and the empty list are false. "0" is text with one character in it, so it is true.' },
+      ask: { options: ['`False`, then `False`, then `False`', '`False`, then `True`, then `True`', '`False`, then `True`, then `False`', '`True`, then `True`, then `False`'], miss: ['`"0"` is text with a character in it, so it is not empty.', '`[]` has nothing in it, and empty things are false.', '', 'The number 0 is the false one among numbers.'], why: 'The number 0 and the empty list are false. "0" is text with one character in it, so it is true.' },
     },
   },
   breaks: {

@@ -16,7 +16,7 @@ const booleans: Page = {
       t: 'lab',
       id: 'store',
       title: 'Two questions about 72',
-      ask: { q: 'What does it print?', options: ['`false`, then `true`', '`true`, then `false`', '`1`, then `0`', '`72`, then `72`'], answer: 1, why: '72 is at least 40 but not above 90.' },
+      ask: { q: 'What does it print?', options: ['`false`, then `true`', '`true`, then `false`', '`1`, then `0`', '`72`, then `72`'], answer: 1, miss: ['It is the other way round: 72 >= 40 is a yes.', '', 'That is how C prints them. Here they come out as words.', 'A comparison gives an answer, not the number.'], why: '72 is at least 40 but not above 90.' },
     },
     { t: 'breakit', id: 'spelling', title: 'Did they pass?', say: 'It should print that the answer is yes.' },
     {
@@ -69,7 +69,7 @@ const comparison: Page = {
       t: 'lab',
       id: 'edges',
       title: 'Standing on the edge',
-      ask: { q: 'x is 10. What do the three lines print?', options: ['`true`, then `true`, then `false`', '`false`, then `true`, then `true`', '`false`, then `true`, then `false`', '`false`, then `false`, then `true`'], answer: 2, why: '10 is not below 10, but it is "below or equal". And it is not different from 10.' },
+      ask: { q: 'x is 10. What do the three lines print?', options: ['`true`, then `true`, then `false`', '`false`, then `true`, then `true`', '`false`, then `true`, then `false`', '`false`, then `false`, then `true`'], answer: 2, miss: ['10 is not below 10. It stands right on the edge.', '`!=` asks whether they differ, and 10 is 10.', '', '`<=` includes the edge itself.'], why: '10 is not below 10, but it is "below or equal". And it is not different from 10.' },
     },
     { t: 'breakit', id: 'assign', title: 'Is x equal to 5?', say: 'x is 3, so the answer should be no.' },
     { t: 'arrange', id: 'range', title: 'All teenagers?', goal: 'The input is the youngest and the oldest age in a group. Print `yes` when everyone is 13 to 19, both included.', stdin: '13 19\n' },
@@ -121,7 +121,7 @@ const logic: Page = {
       t: 'lab',
       id: 'not',
       title: 'What does not hold on to?',
-      ask: { q: 'It is neither raining nor cold. What does it print?', options: ['`false`, then `true`', '`true`, then `true`', '`false`, then `false`', '`true`, then `false`'], answer: 0, why: '! grabs only what touches it. Without brackets it flips rain alone; with them, the whole answer.' },
+      ask: { q: 'It is neither raining nor cold. What does it print?', options: ['`false`, then `true`', '`true`, then `true`', '`false`, then `false`', '`true`, then `false`'], answer: 0, miss: ['', 'Without brackets, `!` flips rain only. Then && still needs cold.', '`!` flips the whole answer in the second line, from false to true.', 'The two lines are the wrong way round.'], why: '! grabs only what touches it. Without brackets it flips rain alone; with them, the whole answer.' },
     },
     { t: 'breakit', id: 'either', title: 'Saturday or Sunday', say: 'Day 6 is Saturday and 7 is Sunday. Today is day 2.' },
     {
@@ -148,7 +148,7 @@ const logic: Page = {
       t: 'deeper',
       title: 'Turning a condition inside out',
       blocks: [
-        { t: 'viz', algo: 'pl-cond-demorgan', caption: 'Moving a not inside brackets swaps and with or. Try or as well.' },
+        { t: 'viz', algo: 'pl-cond-demorgan', caption: 'Moving a not inside brackets swaps and with or. Try law 2 as well.' },
         {
           t: 'md',
           md: `These are **De Morgan's laws**. "Not (from 3 to 7)" becomes "below 3 or above 7".
@@ -175,7 +175,7 @@ const shortCircuit: Page = {
       t: 'lab',
       id: 'guard',
       title: 'Is it safe?',
-      ask: { q: 'What happens when it runs?', options: ['`true`, then `still running`', '`false`, then `still running`', 'it crashes: division by zero'], answer: 1, why: 'x != 0 is false, so && already knows the answer. The division never runs.' },
+      ask: { q: 'What happens when it runs?', options: ['`true`, then `still running`', '`false`, then `still running`', 'it crashes: division by zero'], answer: 1, miss: ['x is 0, so the first question already says no.', '', 'It would, with the sides swapped. The guard goes first.'], why: 'x != 0 is false, so && already knows the answer. The division never runs.' },
     },
     { t: 'breakit', id: 'order', title: 'Is 10 / x at least 2?', stdin: '0\n' },
     {
@@ -224,7 +224,7 @@ const truthiness: Page = {
       t: 'lab',
       id: 'truthy',
       title: 'True or false?',
-      ask: { q: 'What does it print?', options: ['`false`, then `false`', '`true`, then `true`', '`true`, then `false`', 'it does not compile'], answer: 2, why: 'Each line asks a real question: -1 is not 0, and the name is empty.' },
+      ask: { q: 'What does it print?', options: ['`false`, then `false`', '`true`, then `true`', '`true`, then `false`', 'it does not compile'], answer: 2, miss: ['`-1` is not 0, and != 0 asks just that.', 'The name has no characters in it, so it is empty.', '', 'Both lines ask a question, and a question is what it wants.'], why: 'Each line asks a real question: -1 is not 0, and the name is empty.' },
     },
     { t: 'breakit', id: 'truthy', title: 'Yes or no?' },
     {

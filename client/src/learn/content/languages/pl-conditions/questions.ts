@@ -16,6 +16,7 @@ export const questions: Question[] = [
     prompt: 'age is 21, and `adult` keeps the answer to `age >= 18`. What is in adult?',
     options: ['21', '18', 'true', 'the words "age >= 18"'],
     answer: 2,
+    miss: ['That is age. adult keeps an answer, not the number asked about.', 'That is the number it was compared with.', '', 'The question itself is not kept, only what came out of it.'],
     explain: 'The question is worked out first. Only its answer is kept.',
   },
   {
@@ -39,6 +40,7 @@ export const questions: Question[] = [
     prompt: 'marks is 72. `passed` keeps the answer to `marks >= 40`. Then marks becomes 10. What is in passed now?',
     options: ['true', 'false', 'nothing', '10'],
     answer: 0,
+    miss: ['', 'That needs the question to be asked again. Nobody asked it.', 'A value stays until something new is stored in it.', 'That is marks. The two are not tied together.'],
     explain: 'passed holds the answer from when the question was asked. It is not asked again unless you ask it.',
   },
 
@@ -65,6 +67,7 @@ export const questions: Question[] = [
     prompt: 'Which question is true exactly when `x < 10` is false?',
     options: ['`x > 10`', '`x >= 10`', '`x <= 10`', '`10 > x`'],
     answer: 1,
+    miss: ['Try 10: both questions say no, and one of them should say yes.', '', 'Try 5: both questions say yes.', 'That is `x < 10` written from the other side.'],
     explain: 'When x is not below 10, it is 10 or more. x > 10 forgets the 10 itself.',
   },
   {
@@ -77,6 +80,7 @@ export const questions: Question[] = [
     prompt: 'Which one asks whether x is **outside** 3 to 7?',
     options: ['x < 3 **and** x > 7', 'x < 3 **or** x > 7', 'x <= 3 **or** x >= 7', 'x > 3 **or** x < 7'],
     answer: 1,
+    miss: ['Try any number: it can’t be below 3 and above 7 at once.', '', '3 and 7 belong to the range, and this counts them as outside.', 'Try 5: it is above 3, so this says yes to an inside number.'],
     explain: 'No number is below 3 and above 7 at once, so "and" is never true. One of the two is enough: "or".',
   },
 
@@ -91,6 +95,7 @@ export const questions: Question[] = [
     prompt: 'a is true, b and c are false. What is a **or** b **and** c, with no brackets?',
     options: ['true', 'false'],
     answer: 0,
+    miss: ['', 'That is reading from left to right. The two words are not equal: one binds first.'],
     explain: 'and binds first: b and c is false, then true or false is true. Read left to right it would be false, so write the brackets.',
   },
   {
@@ -115,6 +120,7 @@ export const questions: Question[] = [
     prompt: 'Which means the same as **not** (x > 0 **and** y > 0)?',
     options: ['x <= 0 **and** y <= 0', 'x <= 0 **or** y <= 0', 'x < 0 **or** y < 0', 'x < 0 **and** y < 0'],
     answer: 1,
+    miss: ['Try x = 5, y = -1: the first says true and this says false.', '', 'Try 0 and 0: not above 0, but not below 0 either.', 'The zero is lost, and it asks for both where one is enough.'],
     explain: '"Not both are positive" means at least one is not. And the opposite of x > 0 is x <= 0, with the zero.',
   },
 
@@ -140,6 +146,7 @@ export const questions: Question[] = [
     prompt: 'In a **or** b, when does b run?',
     options: ['always', 'only when a is true', 'only when a is false', 'never'],
     answer: 2,
+    miss: ['When a is true the answer is known already.', 'That is how "and" works.', '', 'A false a decides nothing, so b is needed then.'],
     explain: 'One true settles an "or". Only a false a leaves the answer open.',
   },
   {
@@ -152,6 +159,7 @@ export const questions: Question[] = [
     prompt: 'A list has n items, numbered from 0. You want to know whether item i is above 0, but i may be past the end. Which order is safe?',
     options: ['item i is above 0, **and** i < n', 'i < n, **and** item i is above 0', 'both', 'neither'],
     answer: 1,
+    miss: ['It reads item i before it checks that there is one.', '', 'They give the same answer on paper, but the left side runs first.', 'A guard can protect the other question, if it goes first.'],
     explain: 'The guard goes first. When i < n is false, item i is never read.',
   },
 
@@ -166,6 +174,7 @@ export const questions: Question[] = [
     prompt: 'Which condition asks "is there at least one?" and works in every language here?',
     options: ['`count`', '`count > 0`', '`count == true`', '`true`'],
     answer: 1,
+    miss: ['Java, Go and Rust refuse a number here, and -1 counts as true elsewhere.', '', 'A number is not the value true: most languages refuse this or say no to 2.', 'That is always yes. It never looks at count.'],
     explain: 'A written question needs no rules about what counts as true, and it says no for a negative count too.',
   },
   {
@@ -178,6 +187,7 @@ export const questions: Question[] = [
     prompt: 'Someone presses the space bar once and then Enter. The program keeps that one space in `name`. Is name empty?',
     options: ['Yes, there is nothing to see', 'No, it holds one character', 'Only after printing it'],
     answer: 1,
+    miss: ['What you can’t see can still be there.', '', 'Printing does not change what is stored.'],
     explain: 'A space is a character like any other. Cut the spaces off first if you want to treat this as empty.',
   },
   {
@@ -190,6 +200,7 @@ export const questions: Question[] = [
     prompt: 'The input is the word `false`, kept as text in `answer`. What is in answer?',
     options: ['The value false', 'Text of five characters', 'Nothing, because false means empty', 'The number 0'],
     answer: 1,
+    miss: ['Input arrives as text. Nobody turned it into a true or false.', '', 'Empty means no characters at all. Here there are five.', 'Text is not turned into a number by itself.'],
     explain: 'It is text that happens to spell a word. To use it as true or false, compare it with the text you expect.',
   },
 ]

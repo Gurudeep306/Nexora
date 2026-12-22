@@ -85,7 +85,7 @@ export const range: Algorithm = {
       const high = x <= 7
       if (!low) t.ask({ q: 'The first answer is no. Can the second question still save x?', answer: 'No', wrong: ['Yes, if x <= 7', 'Only if x is above 0'], why: `${w.and} needs two yeses, and one is already missing.` })
       if (!low) {
-        t.step('high', `The first answer is ${w.bool(false)}, so x is outside already. The second question can't change that.`, { x, '3 <= x': w.bool(false), ok: w.bool(false) })
+        t.step('out', `The first answer is ${w.bool(false)}, so x is outside already. The second question can't change that.`, { x, '3 <= x': w.bool(false), ok: w.bool(false) })
         return
       }
       paint((i) => i <= 7)
@@ -221,12 +221,13 @@ export const deMorgan: Algorithm = {
   title: 'Moving a not inside brackets',
   blurb: 'Two yes-or-no values have only four combinations, so trying all four proves the rule.',
   legend: { compare: 'the two sides', done: 'they agree' },
-  inputs: [{ name: 'law', label: 'Which: and / or', type: 'string', default: 'and' }],
-  random: () => ({ law: pick(['and', 'or']) }),
+  inputs: [{ name: 'law', label: 'law: 1 or 2', type: 'number', default: '1', min: 1, max: 2 }],
+  random: () => ({ law: pick(['1', '2']) }),
   code: {},
   run: (inp, lang) => {
     const w = words(lang)
-    const isOr = typeof inp.law === 'string' && inp.law.trim().toLowerCase().startsWith('o')
+    const law = num(inp.law, 1, 1, 2)
+    const isOr = law === 2
     const op = isOr ? w.or : w.and
     const flip = isOr ? w.and : w.or
     const tf = (b: boolean) => (b ? 'T' : 'F')
@@ -237,8 +238,8 @@ export const deMorgan: Algorithm = {
         [true, false],
         [true, true],
       ]
-      const g = t.grid('tt', rows.map(() => ['', '', '', '']), { label: 'T is true, F is false', colLabels: ['a', 'b', 'left', 'right'] })
-      t.step('start', `left is ${w.not(`(a ${op} b)`)}. right is ${w.not('a')} ${flip} ${w.not('b')}. Do they always agree?`)
+      const g = t.grid('tt', rows.map(() => ['', '', '', '']), { label: 'T is true, F is false', colLabels: ['a', 'b', `left${law}`, `right${law}`] })
+      t.step(`start${law}`, `left${law} is ${w.not(`(a ${op} b)`)}. right${law} is ${w.not('a')} ${flip} ${w.not('b')}. Do they always agree?`)
       rows.forEach(([a, b], i) => {
         const left = !(isOr ? a || b : a && b)
         const right = isOr ? !a && !b : !a || !b
@@ -246,14 +247,14 @@ export const deMorgan: Algorithm = {
         ;[tf(a), tf(b), tf(left), tf(right)].forEach((v, c) => g.set(i, c, v))
         g.role(i, 2, 'compare')
         g.role(i, 3, 'compare')
-        t.step('row', `a is ${w.bool(a)}, b is ${w.bool(b)}: both sides give ${w.bool(left)}.`, { a: w.bool(a), b: w.bool(b) })
+        t.step(`row${law}`, `a is ${w.bool(a)}, b is ${w.bool(b)}: both sides give ${w.bool(left)}.`, { a: w.bool(a), b: w.bool(b) })
       })
       g.clear()
       for (let i = 0; i < 4; i++) {
         g.role(i, 2, 'done')
         g.role(i, 3, 'done')
       }
-      t.step('same', `They agree in all four rows, so they are the same condition. ${isOr ? '"Not either" means "neither".' : '"Not both" means "at least one is not".'}`)
+      t.step(`same${law}`, `They agree in all four rows, so they are the same condition. ${isOr ? '"Not either" means "neither".' : '"Not both" means "at least one is not".'}`)
     })
   },
 }

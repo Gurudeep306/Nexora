@@ -7,35 +7,35 @@ const pack: LangPack = {
   animations: {
     'pl-if-gate': prog`
 if (marks >= 40) {   // @start,ask
-  System.out.println("pass");   // @yes
+  System.out.println("pass");   // @yes,!no
 } else {
-  System.out.println("fail");   // @no
+  System.out.println("fail");   // @no,!yes
 }
 System.out.println("done");   // @after
 `,
     'pl-if-ladder': prog`
 if (marks >= 90) {   // @start,t0
   System.out.println("A");   // @y0
-} else if (marks >= 75) {   // @t1
-  System.out.println("B");   // @y1
-} else if (marks >= 60) {   // @t2
-  System.out.println("C");   // @y2
-} else if (marks >= 40) {   // @t3
-  System.out.println("D");   // @y3
+} else if (marks >= 75) {   // @t1,!y0
+  System.out.println("B");   // @y1,!y0
+} else if (marks >= 60) {   // @t2,!y0,!y1
+  System.out.println("C");   // @y2,!y0,!y1
+} else if (marks >= 40) {   // @t3,!y0,!y1,!y2
+  System.out.println("D");   // @y3,!y0,!y1,!y2
 } else {
-  System.out.println("F");   // @y4
+  System.out.println("F");   // @y4,!y0,!y1,!y2,!y3
 }
 `,
     'pl-if-nested': prog`
 if (ticket == 1) {   // @start,q1
-  if (age >= 18) {   // @q2
-    System.out.println("come in");   // @in
+  if (age >= 18) {   // @q2,!buy
+    System.out.println("come in");   // @in,!young,!buy
   } else {
-    System.out.println(   // @young
+    System.out.println(   // @young,!in,!buy
         "too young");
   }
 } else {
-  System.out.println(   // @buy
+  System.out.println(   // @buy,!in,!young
       "buy a ticket");
 }
 `,

@@ -10,21 +10,23 @@ fmt.Scan(&marks)                // @start
 passed := marks >= 40           // @ask,answer,store
 `,
     'pl-cond-range': prog`
-ok := 3 <= x &&                 // @start,low
-	x <= 7                      // @high,both
+ok := 3 <= x &&                 // @start,low,out
+	x <= 7                      // @high,both,!out
 `,
     'pl-cond-leap': prog`
-leap := (y%4 == 0 &&            // @start,d4
-	y%100 != 0) ||              // @d100,skip100,and
-	y%400 == 0                  // @d400,skip400,done
+leap := (y%4 == 0 &&            // @start,d4,skip100
+	y%100 != 0) ||              // @d100,and,skip400,!skip100
+	y%400 == 0                  // @d400,done,!skip400
 `,
     'pl-cond-short': prog`
-big := x != 0 &&                // @start,left
-	10/x >= 2                   // @right,skip,done
+big := x != 0 &&                // @start,left,skip,done
+	10/x >= 2                   // @right,!skip
 `,
     'pl-cond-demorgan': prog`
-left := !(a && b)               // @start,row
-right := !a || !b               // @same
+left1 := !(a && b)              // @start1,row1
+right1 := !a || !b              // @same1
+left2 := !(a || b)              // @start2,row2
+right2 := !a && !b              // @same2
 `,
     'pl-cond-truthy': prog`
 var truth bool = value          // @start,test,done

@@ -16,7 +16,7 @@ const rowsColumns: Page = {
       t: 'lab',
       id: 'rect',
       title: 'Which number is which?',
-      ask: { q: 'What does it print?', options: ['`**`, then `**`, then `**`, then `**`', '`****`, then `****`', '`********`'], answer: 1, why: 'The outer loop makes 2 rows. For each one the inner loop prints 4 stars, and then the line ends.' },
+      ask: { q: 'What does it print?', options: ['`**`, then `**`, then `**`, then `**`', '`****`, then `****`', '`********`'], answer: 1, miss: ['Rows and columns are swapped: the outer loop makes 2 rows.', '', 'The line ends after every row.'], why: 'The outer loop makes 2 rows. For each one the inner loop prints 4 stars, and then the line ends.' },
     },
     { t: 'breakit', id: 'newline', title: 'Two rows of three', say: 'It should print a small rectangle.' },
     {
@@ -67,7 +67,7 @@ const triangles: Page = {
       t: 'lab',
       id: 'down',
       title: 'What if c starts at r?',
-      ask: { q: 'What does it print?', options: ['`***`, then `**`, then `*`', '`*`, then `**`, then `***`', '`***`, then `***`, then `***`'], answer: 0, why: 'The inner loop starts at r and ends at 3. Every row starts one later, so it has one star less.' },
+      ask: { q: 'What does it print?', options: ['`***`, then `**`, then `*`', '`*`, then `**`, then `***`', '`***`, then `***`, then `***`'], answer: 0, miss: ['', 'That needs a row that grows. Here c starts later each time.', 'c starts at r, not at 1, so the rows differ.'], why: 'The inner loop starts at r and ends at 3. Every row starts one later, so it has one star less.' },
     },
     { t: 'breakit', id: 'zero', title: 'One, two, three', say: 'It should print rows of 1, 2 and 3 stars.' },
     { t: 'arrange', id: 'triangle', title: 'Build the triangle', goal: 'Print a triangle with 1 star in the first row and n in the last.', stdin: '3\n' },
@@ -122,7 +122,7 @@ const spaces: Page = {
       t: 'lab',
       id: 'lean',
       title: 'Which way does it lean?',
-      ask: { q: 'What shape does it print?', options: ['A triangle leaning on the left edge', 'A pyramid with its top in the middle', 'A triangle leaning on the right edge', 'A square'], answer: 2, why: 'Each row has n - r spaces and then r stars. Together they are always 3 wide, so every row ends in the same place.' },
+      ask: { q: 'What shape does it print?', options: ['A triangle leaning on the left edge', 'A pyramid with its top in the middle', 'A triangle leaning on the right edge', 'A square'], answer: 2, miss: ['The spaces come first and push the stars away from that edge.', 'A pyramid needs 1, 3, 5 stars. Here it is 1, 2, 3.', '', 'The rows have 1, 2 and 3 stars.'], why: 'Each row has n - r spaces and then r stars. Together they are always 3 wide, so every row ends in the same place.' },
     },
     { t: 'breakit', id: 'slope', title: 'Against the right wall', say: 'The right edge should be straight.' },
     {
@@ -172,7 +172,7 @@ const numbers: Page = {
       t: 'lab',
       id: 'digits',
       title: 'Row or column?',
-      ask: { q: 'What does it print?', options: ['`1`, then `22`, then `333`', '`1`, then `12`, then `123`', '`1`, then `23`, then `456`'], answer: 1, why: 'It prints c, the column, and c starts again at 1 on every row. Printing r would give 1, 22, 333.' },
+      ask: { q: 'What does it print?', options: ['`1`, then `22`, then `333`', '`1`, then `12`, then `123`', '`1`, then `23`, then `456`'], answer: 1, miss: ['That is r printed again and again. Here it prints c.', '', 'c starts at 1 again on every row.'], why: 'It prints c, the column, and c starts again at 1 on every row. Printing r would give 1, 22, 333.' },
     },
     { t: 'breakit', id: 'columns', title: 'Three times, four times', say: 'Two rows of a times table that should line up.' },
     {
@@ -223,7 +223,7 @@ const frames: Page = {
       t: 'lab',
       id: 'count',
       title: 'Count before you run',
-      ask: { q: 'How many stars does it print?', options: ['16', '8', '12', '4'], answer: 2, why: 'Two full rows of 4 and two rows with 2 stars each: 8 + 4 = 12.' },
+      ask: { q: 'How many stars does it print?', options: ['16', '8', '12', '4'], answer: 2, miss: ['That is the full square. The four cells inside are spaces.', 'That is the top and bottom rows alone. The sides have stars too.', '', 'Those are the empty cells inside.'], why: 'Two full rows of 4 and two rows with 2 stars each: 8 + 4 = 12.' },
     },
     { t: 'breakit', id: 'corners', title: 'A whole frame', say: 'It should be 4 by 4, with a hole in the middle.' },
     {
