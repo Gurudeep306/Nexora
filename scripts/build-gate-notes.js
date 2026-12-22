@@ -18,6 +18,7 @@
  *   content/gate-notes/<subject>/viz/<name>.json        Nexora Viz scene specs
  *   content/gate-notes/<subject>/machines/<name>.json   automata figures (:::machine; docs/ui/automata.md)
  *   content/gate-notes/<subject>/strings/<name>.json    strings and languages (:::strings; docs/ui/strings-figures.md)
+ *   content/gate-notes/<subject>/patterns/<name>.json   regular-or-not figures (:::pattern; docs/ui/regular-figures.md)
  *   content/gate-notes/<subject>/[NN-chapter/]_name.md  internal planning notes (_outline.md, _plan.md): skipped
  *
  * Output: src/gate/notes/<subject>.json (lesson tree, pre-parsed AST per
@@ -78,6 +79,8 @@ const BLOCKS = {
   machine: { attrs: { spec: "ref" }, required: ["spec"], leaf: true },
   // Strings and languages (client/src/motion/strings).
   strings: { attrs: { spec: "ref" }, required: ["spec"], leaf: true },
+  // Regular or not (client/src/motion/regular): strings, meters, bins and the pumping game.
+  pattern: { attrs: { spec: "ref" }, required: ["spec"], leaf: true },
   // Interactive Live Labs (client/src/gate/notes/labs): :::lab{#id lab="gate-bench" tab="bench"}.
   // tab must be one of that lab's tabs (LAB_TABS); the check is in Compiler.directive.
   lab: { attrs: { lab: LABS, tab: "text", title: "text" }, required: ["lab"], leaf: true },
@@ -251,6 +254,7 @@ class Compiler {
     this.viz = [];
     this.machines = [];
     this.strings = [];
+    this.patterns = [];
     this.text = [];
   }
 
@@ -553,6 +557,7 @@ class Compiler {
     if (name === "viz" && attrs.spec) this.viz.push({ spec: attrs.spec, line, node });
     if (name === "machine" && attrs.spec) this.machines.push({ spec: attrs.spec, line });
     if (name === "strings" && attrs.spec) this.strings.push({ spec: attrs.spec, line });
+    if (name === "pattern" && attrs.spec) this.patterns.push({ spec: attrs.spec, line });
     if ((name === "pyq" || name === "practice") && attrs.view === "row" && !attrs.title) this.err(n, `:::${name} view="row" needs title="…" (what the question asks, in a few words)`);
     if (label) this.text.push(this.plain(label));
     return node;
@@ -685,12 +690,13 @@ function compilePractice(file, raw, list, ctx) {
 /* ── The build ───────────────────────────────────────────────────────── */
 
 async function loadTools() {
-  let parse, parseYaml, validateVizSpec, machineSpecProblems, stringsSpecProblems, katex, iconNames;
+  let parse, parseYaml, validateVizSpec, machineSpecProblems, stringsSpecProblems, patternSpecProblems, katex, iconNames;
   try {
     ({ parseMarkdown: parse, parseYaml } = await import(pathToFileURL(path.join(CLIENT, "scripts", "notes-parse.mjs")).href));
     ({ validateVizSpec } = await import(pathToFileURL(path.join(CLIENT, "src", "viz", "schema.ts")).href));
     ({ machineSpecProblems } = await import(pathToFileURL(path.join(CLIENT, "src", "motion", "automata", "spec.ts")).href));
     ({ stringsSpecProblems } = await import(pathToFileURL(path.join(CLIENT, "src", "motion", "strings", "spec.ts")).href));
+    ({ patternSpecProblems } = await import(pathToFileURL(path.join(CLIENT, "src", "motion", "regular", "spec.ts")).href));
     iconNames = new Set((await import(pathToFileURL(path.join(CLIENT, "src", "components", "icon", "names.ts")).href)).ICON_NAMES);
   } catch (e) {
     throw new Error(`cannot load the Markdown tooling (run npm ci --prefix client): ${e.message}`);
@@ -700,7 +706,7 @@ async function loadTools() {
   } catch {
     katex = null;
   }
-  return { parse, parseYaml, validateVizSpec, machineSpecProblems, stringsSpecProblems, katex, iconNames };
+  return { parse, parseYaml, validateVizSpec, machineSpecProblems, stringsSpecProblems, patternSpecProblems, katex, iconNames };
 }
 
 function loadBank(file) {
@@ -810,6 +816,10 @@ async function build(opts = {}) {
         if (s.strings.has(v.spec)) s.stringsUsed.add(v.spec);
         else report.error(file, v.line, `:::strings spec "${v.spec}" — no file content/gate-notes/${s.id}/strings/${v.spec}.json`);
       }
+      for (const v of c.patterns) {
+        if (s.patterns.has(v.spec)) s.patternsUsed.add(v.spec);
+        else report.error(file, v.line, `:::pattern spec "${v.spec}" — no file content/gate-notes/${s.id}/patterns/${v.spec}.json`);
+      }
     }
     // Practice questions point at blocks of their own lesson.
     for (const q of s.practice) {
@@ -823,6 +833,7 @@ async function build(opts = {}) {
     for (const name of s.viz.keys()) if (!s.vizUsed.has(name)) report.warn(path.join(s.dir, "viz", `${name}.json`), 1, "viz spec is not used by any lesson");
     for (const name of s.machines.keys()) if (!s.machinesUsed.has(name)) report.warn(path.join(s.dir, "machines", `${name}.json`), 1, "machine is not used by any lesson");
     for (const name of s.strings.keys()) if (!s.stringsUsed.has(name)) report.warn(path.join(s.dir, "strings", `${name}.json`), 1, "strings figure is not used by any lesson");
+    for (const name of s.patterns.keys()) if (!s.patternsUsed.has(name)) report.warn(path.join(s.dir, "patterns", `${name}.json`), 1, "pattern is not used by any lesson");
   }
 
   // PYQ coverage: every PYQ in a subject's scope → the lesson blocks that teach it.
@@ -951,6 +962,7 @@ async function build(opts = {}) {
         viz: [...new Set(l.c.viz.map((v) => v.spec))],
         ...(l.c.machines.length ? { machines: [...new Set(l.c.machines.map((v) => v.spec))] } : {}),
         ...(l.c.strings.length ? { strings: [...new Set(l.c.strings.map((v) => v.spec))] } : {}),
+        ...(l.c.patterns.length ? { patterns: [...new Set(l.c.patterns.map((v) => v.spec))] } : {}),
         body: l.body,
       };
       search.push({
@@ -971,6 +983,8 @@ async function build(opts = {}) {
     for (const name of [...s.machinesUsed].sort()) machines[name] = s.machines.get(name);
     const strings = {};
     for (const name of [...s.stringsUsed].sort()) strings[name] = s.strings.get(name);
+    const patterns = {};
+    for (const name of [...s.patternsUsed].sort()) patterns[name] = s.patterns.get(name);
     const doc = {
       version: 1,
       subject: { id: s.id, ...s.meta, coverage: { total: coverage[s.id].total, covered: coverage[s.id].covered } },
@@ -986,6 +1000,7 @@ async function build(opts = {}) {
       viz,
       ...(Object.keys(machines).length ? { machines } : {}),
       ...(Object.keys(strings).length ? { strings } : {}),
+      ...(Object.keys(patterns).length ? { patterns } : {}),
     };
     outputs.set(`${s.id}.json`, `${JSON.stringify(doc)}\n`);
     // Other languages and lecture scripts (docs/lecture/DESIGN.md).
@@ -1068,7 +1083,7 @@ function loadSubject(dir, id, ctx) {
   // Which bank PYQs this subject must teach: explicit, else the bank subject with the same id.
   const pyqScope = Array.isArray(m.pyq_scope) ? m.pyq_scope : ctx.bank.subjects.has(id) ? [id] : [];
 
-  const subject = { id, dir, meta, pyqScope, chapters: [], lessons: [], practice: [], pyqMap: [], viz: new Map(), vizUsed: new Set(), machines: new Map(), machinesUsed: new Set(), strings: new Map(), stringsUsed: new Set() };
+  const subject = { id, dir, meta, pyqScope, chapters: [], lessons: [], practice: [], pyqMap: [], viz: new Map(), vizUsed: new Set(), machines: new Map(), machinesUsed: new Set(), strings: new Map(), stringsUsed: new Set(), patterns: new Map(), patternsUsed: new Set() };
 
   // Viz specs.
   for (const ent of listDir(path.join(dir, "viz"))) {
@@ -1121,8 +1136,23 @@ function loadSubject(dir, id, ctx) {
     if (!problems.length) subject.strings.set(mm[1], j.value);
   }
 
+  // Regular-or-not figures.
+  for (const ent of listDir(path.join(dir, "patterns"))) {
+    const file = path.join(dir, "patterns", ent.name);
+    const pm = /^([a-z0-9-]+)\.json$/.exec(ent.name);
+    if (!ent.isFile() || !pm) {
+      report.error(file, 1, "patterns/ holds only <name>.json figures (lower-case, dashes)");
+      continue;
+    }
+    const j = readJson(file, report);
+    if (!j) continue;
+    const problems = ctx.patternSpecProblems(j.value);
+    for (const p of problems) report.error(file, 1, `pattern: ${p}`);
+    if (!problems.length) subject.patterns.set(pm[1], j.value);
+  }
+
   for (const ent of listDir(dir)) {
-    if (ent.name === "_meta.json" || ent.name === "_coverage.md" || ent.name === "viz" || ent.name === "machines" || ent.name === "strings" || ent.name.startsWith(".")) continue;
+    if (ent.name === "_meta.json" || ent.name === "_coverage.md" || ent.name === "viz" || ent.name === "machines" || ent.name === "strings" || ent.name === "patterns" || ent.name.startsWith(".")) continue;
     if (ent.isDirectory() && (ent.name === "_i18n" || ent.name === "_lecture")) continue; // translations and lectures: scripts/gate-notes/locales.js
     if (ent.isFile() && PLANNING_FILE_RE.test(ent.name)) continue; // internal planning notes (_outline.md …): never built
     const cm = /^(\d{2})-([a-z0-9]+(?:-[a-z0-9]+)*)$/.exec(ent.name);

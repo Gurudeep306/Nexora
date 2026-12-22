@@ -42,7 +42,7 @@ const SectionExplain = lazy(() => import('@/explain/SectionExplain').then((m) =>
 
 const BLOCK_LABEL: Record<string, string> = {
   intuition: 'Intuition', definition: 'Definition', theorem: 'Theorem', proof: 'Proof', derivation: 'Derivation',
-  example: 'Example', check: 'Check', trick: 'Trick', trap: 'Trap', table: 'Table', machine: 'Animation', strings: 'Animation', summary: 'Summary', note: 'Note', aside: 'Aside',
+  example: 'Example', check: 'Check', trick: 'Trick', trap: 'Trap', table: 'Table', machine: 'Animation', strings: 'Animation', pattern: 'Animation', summary: 'Summary', note: 'Note', aside: 'Aside',
 }
 function conceptTitles(lesson: Lesson): Record<string, string> {
   const out: Record<string, string> = {}
@@ -75,8 +75,8 @@ export default function InkNotesReader({ data, chapters }: { data: LessonPayload
   const focus = useFocusMode(prose, lesson.id)
 
   const ctx = useMemo<NotesContext>(
-    () => ({ subject, lessonId: lesson.id, practice: data.practice, viz: data.viz, machines: data.machines, strings: data.strings, pyqTopics: lesson.pyq_topics, pyqLinks: lesson.pyqLinks, concepts: conceptTitles(lesson) }),
-    [subject, lesson, data.practice, data.viz, data.machines, data.strings],
+    () => ({ subject, lessonId: lesson.id, practice: data.practice, viz: data.viz, machines: data.machines, strings: data.strings, patterns: data.patterns, pyqTopics: lesson.pyq_topics, pyqLinks: lesson.pyqLinks, concepts: conceptTitles(lesson) }),
+    [subject, lesson, data.practice, data.viz, data.machines, data.strings, data.patterns],
   )
 
   // Reading position → the top line, time left and the saved place.
@@ -101,7 +101,7 @@ export default function InkNotesReader({ data, chapters }: { data: LessonPayload
   const outline: OutlineEntry[] = lesson.outline.filter((h) => h.level === 2 || h.level === 3).map((h) => ({ id: domId(h.id), text: h.text, level: h.level === 3 ? 3 : 2 }))
   const active = useScrollSpy(outline.map((h) => h.id))
   const pyqCount = lesson.pyqLinks.length
-  const figures = lesson.viz.length + (lesson.machines?.length ?? 0) + (lesson.strings?.length ?? 0)
+  const figures = lesson.viz.length + (lesson.machines?.length ?? 0) + (lesson.strings?.length ?? 0) + (lesson.patterns?.length ?? 0)
 
   // Done is earned: read to the end and answer the lesson's checks (the server decides).
   const checkIds = Object.keys(data.practice)

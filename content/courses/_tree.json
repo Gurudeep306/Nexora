@@ -2483,8 +2483,8 @@
     1452,
     689
    ],
-   "lessons": 17,
-   "pyqs": 38,
+   "lessons": 20,
+   "pyqs": 68,
    "written": 2,
    "size": {
     "w": 1622,
@@ -2492,12 +2492,12 @@
    },
    "links": [
     [
-     "01-foundations",
-     "z3"
+     "02-finite-automata",
+     "05-regular-or-not"
     ],
     [
-     "02-finite-automata",
-     "01-foundations"
+     "05-regular-or-not",
+     "z3"
     ],
     [
      "z3",
@@ -2546,19 +2546,51 @@
      ]
     },
     {
-     "id": "01-foundations",
-     "title": "Strings and languages",
+     "id": "05-regular-or-not",
+     "title": "Regular or not?",
      "written": true,
      "lessons": [
       {
-       "id": "strings-languages",
-       "title": "Strings, languages and the operations on them",
-       "href": "/courses/toc/strings-languages",
+       "id": "closure-regular",
+       "title": "Closure of regular languages",
+       "href": "/courses/toc/closure-regular",
+       "minutes": 50,
+       "pyq": [
+        "toc/pumping",
+        "toc/regular"
+       ],
+       "pyqs": 15
+      },
+      {
+       "id": "is-it-regular",
+       "title": "Is it regular? The patterns",
+       "href": "/courses/toc/is-it-regular",
+       "minutes": 60,
+       "pyq": [
+        "toc/pumping",
+        "toc/regular"
+       ],
+       "pyqs": 17
+      },
+      {
+       "id": "pumping-lemma",
+       "title": "The pumping lemma as a game",
+       "href": "/courses/toc/pumping-lemma",
+       "minutes": 40,
+       "pyq": [
+        "toc/pumping"
+       ],
+       "pyqs": 2
+      },
+      {
+       "id": "myhill-nerode",
+       "title": "Myhill–Nerode: states are classes of strings",
+       "href": "/courses/toc/myhill-nerode",
        "minutes": 35,
        "pyq": [
         "toc/regular"
        ],
-       "pyqs": 5
+       "pyqs": 1
       }
      ],
      "zone": 2,

@@ -1,0 +1,6 @@
+{
+  "title": "The same numbers in binary and in unary",
+  "hint": "Squares on the line are lengths in the unary language.",
+  "scene": "numbers",
+  "numbers": "powers"
+}
