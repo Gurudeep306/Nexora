@@ -1,6 +1,6 @@
 {
  "title": "Starts with a or ends with a",
- "hint": "The upper branch has already won.",
+ "hint": "A first a has already won.",
  "tabs": [
   "build",
   "run"

@@ -93,7 +93,7 @@
    ]
   },
   {
-   "title": "a moves across, b moves down",
+   "title": "a changes the first number, b the second",
    "text": "Two of the same bring you back.",
    "arcs": [
     [
