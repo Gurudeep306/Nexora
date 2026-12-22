@@ -11,6 +11,7 @@
 */
 import type { LineIconName } from '@/icons/line/data'
 import { HUB_OPEN } from '../../pages/engineering/release.ts'
+import { languageName } from '../../pages/learn-ink/languages/slugs.ts'
 
 export type AreaId = 'home' | 'courses' | 'gate' | 'practice' | 'community' | 'live' | 'career' | 'progress' | 'saved'
 export type NavGroup = 'none' | 'Learn' | 'People' | 'You'
@@ -375,6 +376,7 @@ const LEVELS: Level[] = [
   [/^\/workshop\/?$/, () => [{ label: 'Workshop' }]],
   [/^\/submissions\/?$/, () => [{ label: 'Submissions' }]],
   // GATE
+  [/^\/gate\/tests\/build\/?$/, () => [{ label: 'Tests', to: '/gate/tests' }, { label: 'Build a mock' }]],
   [/^\/gate\/tests\/([^/]+)/, (m) => [{ label: 'Tests', to: '/gate/tests' }, { label: humanize(m[1]) }]],
   [/^\/gate\/cbt\/([^/]+)/, (m) => [{ label: 'Exam console', to: '/gate/cbt' }, { label: humanize(m[1]) }]],
   [/^\/gate\/(?:notes|subjects)\/([^/]+)(?:\/([^/]+))?/, (m) => [{ label: humanize(m[1]) }, ...(m[2] ? [{ label: humanize(m[2]) }] : [])]],
@@ -389,7 +391,7 @@ const LEVELS: Level[] = [
   [/^\/courses\/([^/]+)\/?$/, (m) => [{ label: humanize(m[1]) }]],
   [/^\/learn\/ai-courses\/([^/]+)(?:\/([^/]+))?(?:\/([^/]+))?/, (m) => [{ label: 'AI courses', to: '/learn/ai-courses' }, ...[m[1], m[2], m[3]].filter(Boolean).map((s) => ({ label: humanize(s) }))]],
   [/^\/learn\/ai-courses\/?$/, () => [{ label: 'AI courses' }]],
-  [/^\/learn\/languages\/([^/]+)(?:\/([^/]+))?/, (m) => [{ label: 'Languages', to: '/learn/languages' }, ...[m[1], m[2]].filter(Boolean).map((s) => ({ label: humanize(s) }))]],
+  [/^\/learn\/languages\/([^/]+)(?:\/([^/]+))?/, (m) => [{ label: 'Languages', to: '/learn/languages' }, ...[m[1], m[2]].filter(Boolean).map((s) => ({ label: languageName(s) ?? humanize(s.replace(/^pl-/, '')) }))]],
   [/^\/learn\/languages\/?$/, () => [{ label: 'Languages' }]],
   [/^\/learn\/(.+)$/, (m) => [{ label: humanize(m[1].split('/').pop() ?? m[1]) }]],
   [/^\/engineering\/labs\/?$/, () => [{ label: 'How Software Works', to: '/engineering' }, { label: 'Labs' }]],

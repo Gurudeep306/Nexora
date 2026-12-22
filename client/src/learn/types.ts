@@ -52,10 +52,12 @@ export type Block =
   | { t: 'lab'; id: string; title: string; ask: Ask; stdin?: string }
   /** A common mistake: tap the line that is wrong, run it, read the real message, see the fix. `title` and `say` never give it away. */
   | { t: 'breakit'; id: string; title: string; say?: string; stdin?: string }
+  /** A program of several files: read each one, then the commands that build and run it and what they really print. */
+  | { t: 'project'; id: string; title: string; say?: string }
   /** Shuffled lines to put in order, some with a blank to fill. */
   | { t: 'arrange'; id: string; title: string; goal: string; stdin?: string }
   /** A small program to write, judged on several inputs. */
-  | { t: 'make'; id: string; title: string; task: string; /** `input: ''` for a program that reads nothing. */ tests: { input: string; output: string }[]; /** Spaces at the ends of lines count (star patterns). */ exact?: boolean; hints: [string, string, string]; /** Mistakes students make here, each with its own reply. */ slips?: Slip[] }
+  | { t: 'make'; id: string; title: string; task: string; /** `input: ''` for a program that reads nothing. */ tests: { input: string; output: string }[]; /** Spaces at the ends of lines count (star patterns). */ exact?: boolean; /** Reading input is not taught yet at this stop, so the task has none. */ noInput?: true; hints: [string, string, string]; /** Mistakes students make here, each with its own reply. */ slips?: Slip[] }
   /** A way into another stop or a track's chapter, for readers of these languages; hidden until that topic is written. */
   | { t: 'door'; topic: string; langs?: PlLang[]; say: string }
   /** A closed fold with the longer story: derivations, details, history, sources. */

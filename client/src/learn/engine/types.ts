@@ -310,9 +310,23 @@ export interface FrameVar {
   id: string
   name: string
   v: Scalar
-  /** The object this box refers to (its value is then an arrow). */
+  /** The object, or the box of another call, that this box refers to (its value is then an arrow). */
   ref?: string
   role?: Role
+}
+
+/**
+ * Code in its files: a band per file, and in it a box per function. A box can
+ * move to another file, and an arrow says that one uses the other.
+ */
+export interface FilesState {
+  kind: 'files'
+  id: string
+  label?: string
+  /** Top to bottom. A file with nothing in it is not drawn. */
+  files: { id: string; name: string }[]
+  parts: { id: string; text: string; file: string; role?: Role }[]
+  uses: { from: string; to: string; label?: string; role?: Role }[]
 }
 
 export interface OutputState {
@@ -338,6 +352,7 @@ export type Structure =
   | CallsState
   | LoopState
   | FramesState
+  | FilesState
 
 export interface Frame {
   /** Step id; code lines tagged `@step` light up. */
@@ -410,4 +425,6 @@ export interface Algorithm {
   legend?: Partial<Record<Role, string>>
   /** Random input generator (for the shuffle button). */
   random?: () => Record<string, string>
+  /** Languages course: there is a method to choose here, so the reader may describe their own and watch it run (Mirror Run). */
+  approach?: true
 }

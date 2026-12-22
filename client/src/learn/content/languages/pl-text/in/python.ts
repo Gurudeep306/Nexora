@@ -1,0 +1,276 @@
+import type { LangPack } from '../../pack'
+import { prog } from '../../prog'
+
+/* Characters and strings in Python. Outputs and messages are recorded from real runs. */
+const pack: LangPack = {
+  lang: 'python',
+  animations: {
+    'pl-text-codes': prog`
+word = "Cab 7"   # @start,read
+print(ord(word[0]))   # @print
+`,
+    'pl-text-utf8': prog`
+s = "aéन🙂"   # @start,char
+print(len(s))   # @count
+`,
+    'pl-text-escape': prog`
+s = "a\t\"b"   # @start,plain,pair
+print(s)   # @print
+`,
+    'pl-text-join': prog`
+name = "Asha"   # @start
+score = 92   # @number
+line = name + ": " + str(score)   # @convert,join
+print(line)   # @print
+`,
+    'pl-text-change': prog`
+s = "cat"   # @start
+t = "b" + s[1:]   # @change
+print(s, t)   # @print
+`,
+  },
+  syntax: {
+    bytes: [
+      ['len', 'how many there are: 18'],
+      '(',
+      ['s', 'the text नमस्ते'],
+      '.',
+      ['encode()', 'the text as a row of UTF-8 bytes'],
+      ')',
+    ],
+    code: [
+      ['ord', 'the code of one character: 65'],
+      '(',
+      ['"A"', 'a text of length 1'],
+      ')',
+    ],
+    length: [
+      ['len', 'counts characters: 6'],
+      '(',
+      ['"नमस्ते"', 'a text'],
+      ')',
+    ],
+    escape: [
+      '"',
+      ['C:', 'ordinary characters'],
+      ['\\\\', 'two typed, one kept: a backslash'],
+      ['docs', 'ordinary again'],
+      '"',
+    ],
+    template: [
+      ['f', 'text with gaps'],
+      '"',
+      ['{name}', 'replaced by what the variable holds'],
+      ': ',
+      ['{score}', 'numbers work too'],
+      '"',
+    ],
+    equal: [
+      ['a', 'one text'],
+      ' ',
+      ['==', 'same letters?'],
+      ' ',
+      ['b', 'the other text'],
+    ],
+  },
+  bridge: {
+    characters: {
+      code: 'ord("A")\nchr(ord("A") + 1)',
+      rows: {
+        type: { none: true, instead: 'No type of its own: a text of length 1.' },
+        quote: { code: '"A"', look: '"A"', note: 'Single and double quotes mean the same.' },
+        code: { code: 'ord("A")', look: 'ord' },
+        next: { code: 'chr(ord("A") + 1)', look: 'chr' },
+      },
+    },
+    lengths: {
+      code: 'len(s)',
+      rows: {
+        length: { code: 'len(s)', look: 'len(s)', means: 'points', note: 'Counts characters.' },
+        chars: { code: 'len(s)', look: 'len(s)' },
+        bytes: { code: 'len(s.encode())', look: 'encode()' },
+      },
+    },
+    literals: {
+      code: '"say \\"hi\\""\n"C:\\\\docs"\nr"C:\\docs"',
+      rows: {
+        quote: { code: '"say \\"hi\\""', look: '\\"' },
+        back: { code: '"C:\\\\docs"', look: '\\\\' },
+        raw: { code: 'r"C:\\docs"', look: 'r"…"' },
+        many: { code: '"""one\ntwo"""', look: '"""' },
+      },
+    },
+    joining: {
+      code: 'a + b\nstr(n)',
+      rows: {
+        join: { code: 'a + b', look: 'a + b' },
+        number: { code: 'str(n)', look: 'str' },
+        template: { code: 'f"{name}: {n}"', look: 'f"…"' },
+      },
+    },
+    changing: {
+      code: 'a == b\nt = "b" + s[1:]',
+      rows: {
+        same: { code: 'a == b', look: '==' },
+        order: { code: 'a < b', look: '<' },
+        change: { code: 't = "b" + s[1:]', look: '"b" + …', means: 'new', note: 'Makes a new text.' },
+        upper: { code: 's.upper()', look: 'upper' },
+      },
+    },
+  },
+  labs: {
+    'two-on': {
+      code: prog`
+print(chr(ord("A") + 2))
+`,
+      out: 'C\n',
+    },
+    namaste: {
+      code: prog`
+s = "नमस्ते"
+print(len(s))
+`,
+      out: '6\n',
+      ask: { options: ['18', '4', '1', '6'], answer: 3, why: 'There are 6 characters: न, म, स, a joining sign, त and a vowel sign. On screen some of them melt together.' },
+    },
+    'count-escape': {
+      code: prog`
+s = "a\tb"
+print(len(s))
+`,
+      out: '3\n',
+    },
+    'one-two': {
+      code: prog`
+a = "1"
+b = "2"
+print(a + b)
+`,
+      out: '12\n',
+    },
+    zebra: {
+      code: prog`
+a = "Zebra"
+b = "apple"
+print(a < b)
+`,
+      out: 'True\n',
+      ask: { options: ['False', 'True'] },
+    },
+  },
+  breaks: {
+    'next-letter': {
+      code: prog`
+print("A" + 1)
+`,
+      kind: 'runtime',
+      shows: 'Traceback (most recent call last):\n  File "main.py", line 1, in <module>\n    print("A" + 1)\n          ~~~~^~~\nTypeError: can only concatenate str (not "int") to str',
+      match: 'can only concatenate str',
+      why: 'Text and a number can\'t be added. Go to the code with ord, add, and come back with chr.',
+      fix: prog`
+print(chr(ord("A") + 1))
+`,
+      out: 'B\n',
+    },
+    face: { none: true, instead: 'Python counts characters, so one emoji has length 1. C and Go say 4, Java and JavaScript say 2.' },
+    path: {
+      code: prog`
+print("D:\notes")
+`,
+      kind: 'wrong',
+      shows: 'D:\notes\n',
+      why: '\\n is a new line, even in the middle of a path. Type the backslash twice.',
+      fix: prog`
+print("D:\\notes")
+`,
+      out: 'D:\\notes\n',
+    },
+    total: {
+      code: prog`
+print("Total: " + 3 + 4)
+`,
+      kind: 'runtime',
+      shows: 'Traceback (most recent call last):\n  File "main.py", line 1, in <module>\n    print("Total: " + 3 + 4)\n          ~~~~~~~~~~^~~\nTypeError: can only concatenate str (not "int") to str',
+      match: 'can only concatenate str',
+      why: '+ won\'t join a text and a number. A template does it for you.',
+      fix: prog`
+print(f"Total: {3 + 4}")
+`,
+      out: 'Total: 7\n',
+    },
+    classic: {
+      code: prog`
+s = "cat"
+s[0] = "b"
+print(s)
+`,
+      kind: 'runtime',
+      shows: 'Traceback (most recent call last):\n  File "main.py", line 2, in <module>\n    s[0] = "b"\n    ~^^^\nTypeError: \'str\' object does not support item assignment',
+      match: 'does not support item assignment',
+      why: 'A Python text never changes. Make a new one, and let s point to it.',
+      fix: prog`
+s = "cat"
+s = "b" + s[1:]
+print(s)
+`,
+      out: 'bat\n',
+    },
+  },
+  arrange: {
+    'three-on': {
+      lines: [
+        'code = ord("a")',
+        'code = code + {{3|2|4}}',
+        'print(chr(code))',
+      ],
+      out: 'd\n',
+    },
+    build: {
+      before: 'line = "Asha"',
+      lines: [
+        'line += {{": "|" : "|":"}}',
+        'line += "92"',
+        'print(line)',
+      ],
+      out: 'Asha: 92\n',
+    },
+  },
+  makes: {
+    twice: {
+      starter: prog`
+d = "7"
+print(d * 2)
+`,
+    },
+    room: {
+      starter: prog`
+s = "नमस्ते"
+left = 20
+print(s, left)
+`,
+    },
+    quoted: {
+      starter: prog`
+print("C: temp")
+`,
+    },
+    report: {
+      starter: prog`
+name = "Asha"
+right = 37
+total = 40
+print(name, right, total)
+`,
+    },
+    hat: {
+      starter: prog`
+s = "cat"
+print(s)
+`,
+    },
+  },
+  questions: {
+    'pt-lit-count': { code: '"x\\ny\\\\"' },
+  },
+}
+export default pack

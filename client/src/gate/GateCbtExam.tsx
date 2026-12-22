@@ -1,14 +1,14 @@
 import { PageLoading } from '@/components/page/Loading'
 import { useCallback, useEffect, useRef, useState } from 'react'
+import { useNavigate } from 'react-router-dom'
 import { api } from '@/lib/api'
 import { useInk } from '@/lib/ink'
+import { writeApiCache } from '@/hooks/useApi'
 import { useAuth } from '@/context/AuthContext'
-import { gateApi, type PaperAttempt } from './api'
+import { GATE_ROUTES, gateApi, type PaperAttempt } from './api'
 import { fromServerState, toServerState, type Saved } from './cbt/cbtCore'
-import { agentTask } from '@/lib/agent'
-import { useAgentPageContext } from '@/context/AgentContext'
 import { Icon } from '@/components/icon/Icon'
-import { GateAiReport, type ExamEvaluation, type AiDiagnostic } from './GateAiReport'
+import { PaperReport, type PaperResult } from './report/PaperReport'
 import { CbtConsole, type CbtResponse } from './cbt/CbtConsole'
 import { paperLabel, type GateQuestion, type GatePaper } from './types'
 
@@ -16,7 +16,7 @@ import { paperLabel, type GateQuestion, type GatePaper } from './types'
  * An official past paper as a timed mock, in the TCS iON console
  * (cbt/CbtConsole). The server sends the paper without answers; it grades
  * via /api/gate/evaluate (which also records the attempts — nothing is
- * recorded from here) and the AI report follows.
+ * recorded from here) and the report follows (report/PaperReport).
  *
  * Under Nexora Ink a signed-in member's attempt lives on the server (04
  * §3.5.9): it starts or resumes there with a fixed end, the console's state
@@ -73,9 +73,8 @@ export function GateCbtExam({ paperId, onExit }: { paperId: string; onExit: () =
   const [data, setData] = useState<CbtPaperData | null>(null)
   const [loading, setLoading] = useState(true)
   const [error, setError] = useState<string | null>(null)
-  const [attempt, setAttempt] = useState(0)
-  const [evalResult, setEvalResult] = useState<ExamEvaluation | null>(null)
-  const [aiAnalysis, setAiAnalysis] = useState<AiDiagnostic | null>(null)
+  const [evalResult, setEvalResult] = useState<PaperResult | null>(null)
+  const navigate = useNavigate()
   const ink = useInk()
   const { user } = useAuth()
   const onServer = ink && !!user
@@ -93,7 +92,7 @@ export function GateCbtExam({ paperId, onExit }: { paperId: string; onExit: () =
     return () => {
       live = false
     }
-  }, [onServer, paperId, attempt])
+  }, [onServer, paperId])
 
   useEffect(() => {
     let unmounted = false
@@ -114,43 +113,15 @@ export function GateCbtExam({ paperId, onExit }: { paperId: string; onExit: () =
     }
   }, [paperId])
 
-  useAgentPageContext(evalResult ? { examReview: true, title: `${data?.paper.exam ?? 'GATE'} ${data?.paper.year ?? ''} mock — results` } : null)
-
   const submit = async (responses: Record<string, CbtResponse>, timeSpent: Record<string, number>, full: Saved) => {
-    let evalRes: ExamEvaluation
     if (server) {
       // Graded once on the server; a retried submit with the same key returns the first result.
-      const key = `submit:${server.id}`
-      const r = await gateApi.submitPaper(server.id, key, toServerState(full))
+      const r = await gateApi.submitPaper(server.id, `submit:${server.id}`, toServerState(full))
       if (!r.attempt.result) throw new Error('The attempt was saved, but its result is not ready. Try again.')
-      evalRes = r.attempt.result as unknown as ExamEvaluation
-    } else evalRes = await api.post<ExamEvaluation>('/api/gate/evaluate', { paperId, responses, timeSpent })
-    setEvalResult(evalRes)
-    try {
-      const diagRes = await api.post<{ ok: true; analysis: AiDiagnostic }>('/api/gate/ai-analysis', { evalResult: evalRes })
-      setAiAnalysis(diagRes.analysis)
-      const a = diagRes.analysis
-      agentTask<string>(
-        'gate_narrative',
-        {
-          analysis: {
-            score: `${evalRes.totalScore}/${evalRes.maxMarks}`,
-            accuracy: evalRes.accuracy,
-            negativeMarks: evalRes.negativeMarks,
-            attempted: evalRes.attemptedCount,
-            profile: a.speedAccuracyProfile,
-            strengths: a.strengths,
-            weaknesses: a.vulnerabilities,
-            sections: evalRes.sectionStats,
-          },
-        },
-        { timeoutMs: 45000 },
-      )
-        .then((narrative) => narrative && setAiAnalysis((prev) => (prev ? { ...prev, narrative } : prev)))
-        .catch(() => undefined)
-    } catch {
-      /* the score report works without the diagnostic */
-    }
+      writeApiCache('gate:me:papers', null)
+      // Its report has its own address, so it can be opened again later.
+      navigate(GATE_ROUTES.test(server.id), { replace: true, state: { fresh: true } })
+    } else setEvalResult(await api.post<PaperResult>('/api/gate/evaluate', { paperId, responses, timeSpent }))
   }
 
   const ga = data?.sections.find((s) => s.id === 'ga')?.id ?? 'ga'
@@ -176,26 +147,10 @@ export function GateCbtExam({ paperId, onExit }: { paperId: string; onExit: () =
     )
   }
 
-  if (evalResult) {
-    const questionsMap = new Map(data.questions.map((q) => [q.id, q]))
-    return (
-      <GateAiReport
-        evalResult={evalResult}
-        aiAnalysis={aiAnalysis}
-        questionsMap={questionsMap}
-        onRetake={() => {
-          setEvalResult(null)
-          setAiAnalysis(null)
-          setAttempt((n) => n + 1)
-        }}
-        onBackToBank={onExit}
-      />
-    )
-  }
+  if (evalResult) return <PaperReport result={evalResult} />
 
   return (
     <CbtConsole
-      key={attempt}
       kind="paper"
       title={paperLabel(data.paper)}
       questions={data.questions}

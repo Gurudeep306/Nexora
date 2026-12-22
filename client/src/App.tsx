@@ -16,6 +16,7 @@ import { LoadingHost } from '@/components/page/LoadingHost'
 import { openingPage } from '@/lib/pageWait'
 import { useAuth } from '@/context/AuthContext'
 import { idlePrefetchCommonRoutes, pageLoaders } from '@/routes'
+import { LANGUAGE_SLUGS } from '@/pages/learn-ink/languages/slugs'
 import { BookmarksRoute, SavedRoute } from '@/pages/saved/SavedRoute'
 import { SiteGate } from '@/components/site/SiteGate'
 import { CallRinger } from '@/components/live/CallRinger'
@@ -69,6 +70,8 @@ const AchievementsPage = pageLazy(pageLoaders.AchievementsPage)
 const LearnTopicPage = pageLazy(pageLoaders.LearnTopicPage)
 const AiCoursesPage = pageLazy(pageLoaders.AiCoursesPage)
 const LanguagesCoursePage = pageLazy(pageLoaders.LanguagesCoursePage)
+const LanguageCheckpointPage = pageLazy(pageLoaders.LanguageCheckpointPage)
+const LanguagePage = pageLazy(pageLoaders.LanguagePage)
 const LearnPracticePage = pageLazy(pageLoaders.LearnPracticePage)
 const GatePage = pageLazy(pageLoaders.GatePage)
 const GateCbtPage = pageLazy(pageLoaders.GateCbtPage)
@@ -84,6 +87,7 @@ const GateLeaderboardPage = pageLazy(pageLoaders.GateLeaderboardPage)
 const GateReviewPage = pageLazy(pageLoaders.GateReviewPage)
 const GateDailyPage = pageLazy(pageLoaders.GateDailyPage)
 const GateTestsPage = pageLazy(pageLoaders.GateTestsPage)
+const GateBuildPage = pageLazy(pageLoaders.GateBuildPage)
 const GateTestPage = pageLazy(pageLoaders.GateTestPage)
 const NotesLessonPage = pageLazy(pageLoaders.NotesLessonPage)
 const EngineeringPage = pageLazy(pageLoaders.EngineeringPage)
@@ -379,6 +383,11 @@ const router = createBrowserRouter(
         <Route path="/learn/ai-courses/:course/:topic/practice" element={<LearnPracticePage />} />
         <Route path="/learn/ai-courses/:course/:topic/:page?" element={<LearnTopicPage />} />
         <Route path="/learn/languages" element={<LanguagesCoursePage />} />
+        {/* A language's own page; topics (pl-…) keep the same address shape below. */}
+        {LANGUAGE_SLUGS.map((s) => (
+          <Route key={s} path={`/learn/languages/${s}`} element={<LanguagePage />} />
+        ))}
+        <Route path="/learn/languages/checkpoint/:stage" element={<LanguageCheckpointPage />} />
         <Route path="/learn/languages/:topic/practice" element={<LearnPracticePage />} />
         <Route path="/learn/languages/:topic/:page?" element={<LearnTopicPage />} />
         <Route path="/learn/dsa" element={<Navigate to="/courses/dsa" replace />} />
@@ -400,6 +409,7 @@ const router = createBrowserRouter(
         <Route path="/gate/review" element={<GateReviewPage />} />
         <Route path="/gate/daily" element={<GateDailyPage />} />
         <Route path="/gate/tests" element={<GateTestsPage />} />
+        <Route path="/gate/tests/build" element={<GateBuildPage />} />
         <Route path="/gate/tests/:testId" element={<GateTestPage />} />
         <Route path="/gate/analytics" element={<GateAnalyticsPage />} />
         <Route path="/gate/syllabus" element={<GateSyllabusPage />} />

@@ -27,6 +27,7 @@
  *   node scripts/languages/verify.mjs --since=<ref>   # topics changed since a commit (all, when the format changed)
  *   node scripts/languages/verify.mjs --shape         # shape only, no compilers
  *   node scripts/languages/verify.mjs --lang=go       # run one language only
+ *   node scripts/languages/verify.mjs --strict        # before the launch: what is still owed is an error
  *   node scripts/languages/verify.mjs --record        # print what each lab and mistake really says
  */
 import { spawn, spawnSync } from 'node:child_process'
@@ -40,6 +41,7 @@ const client = path.join(repo, 'client')
 const args = process.argv.slice(2)
 let shapeOnly = args.includes('--shape')
 const record = args.includes('--record')
+const strict = args.includes('--strict')
 const onlyLang = args.find((a) => a.startsWith('--lang='))?.slice(7)
 const since = args.find((a) => a.startsWith('--since='))?.slice(8)
 const only = args.filter((a) => !a.startsWith('--'))
@@ -107,9 +109,11 @@ async function slot(work) {
     waiting.shift()?.()
   }
 }
-function exec([cmd, a], dir, { input = '', timeout = TIMEOUT } = {}) {
+function exec([cmd, a], dir, { input = '', timeout = TIMEOUT, env: own = {} } = {}) {
   return new Promise((resolve) => {
-    const env = { ...process.env, ...goEnv, LC_ALL: 'C.UTF-8', PYTHONHASHSEED: '0', PYTHONIOENCODING: 'utf-8', NO_COLOR: '1' }
+    const env = { ...process.env, ...goEnv, LC_ALL: 'C.UTF-8', PYTHONHASHSEED: '0', PYTHONIOENCODING: 'utf-8', NO_COLOR: '1', ...own }
+    // Java programs running side by side fight over a statistics file in /tmp, and say so in the middle of the output.
+    if (cmd === 'java') a = ['-XX:-UsePerfData', ...a]
     // Its own process group, so a program started by a wrapper ends with it.
     const p = spawn(cmd, a, { cwd: dir, env, detached: true })
     const out = { stdout: '', stderr: '', status: null, ended: false }
@@ -169,7 +173,10 @@ function build(lang, code) {
         const b = await exec(t.build, dir)
         if (b.error || b.ended) return { dir, error: b.error ?? 'the compiler never finished' }
         const said = quiet(b.stderr || b.stdout)
-        return b.status === 0 ? { dir, noise: said } : { dir, error: said || `exited with ${b.status}` }
+        if (b.status !== 0) return { dir, error: said || `exited with ${b.status}` }
+        // Go has one layout, the one gofmt writes; a program that differs is reported in the second format.
+        const layout = lang === 'go' ? (await exec(['gofmt', ['-d', t.file]], dir)).stdout : ''
+        return { dir, noise: said, layout }
       }),
     )
   return builds.get(key)
@@ -180,15 +187,36 @@ async function runProgram(lang, code, stdin, timeout) {
   const b = await build(lang, code)
   if (b.error) return { refused: b.error, stdout: '', said: b.error }
   const r = await slot(() => exec(TOOLS[lang].run, b.dir, { input: stdin ?? '', timeout }))
-  return { ...r, noise: b.noise, said: quiet(r.stderr) }
+  return { ...r, noise: b.noise, layout: b.layout, said: quiet(r.stderr) }
+}
+/** A project (pack.ts, PackProject): its files in a fresh folder, then its commands in order. No network. */
+async function runProject({ files, run }) {
+  const dir = path.join(tmp, `project-${++made}`)
+  for (const f of files) {
+    const at = path.join(dir, f.name)
+    fs.mkdirSync(path.dirname(at), { recursive: true })
+    fs.writeFileSync(at, f.code)
+  }
+  const offline = { GO111MODULE: 'on', GOFLAGS: '', GOPROXY: 'off', GOTOOLCHAIN: 'local', PYTHONDONTWRITEBYTECODE: '1' }
+  const said = []
+  for (const { cmd } of run) {
+    totals.runs++
+    const [tool, ...a] = cmd.split(' ')
+    const r = await slot(() => exec([tool.startsWith('./') ? path.join(dir, tool) : tool, a], dir, { env: offline }))
+    if (r.error) return [...said, { ...r, status: 1, said: r.error }]
+    const err = quiet(r.stderr)
+    said.push({ ...r, said: r.stdout + (err && `${err}\n`) })
+  }
+  return said
 }
 /** What is wrong with a program that should print `out`, or null. */
-function faultOf(r, out, { clean = true } = {}) {
+function faultOf(r, out, { clean = true, tidy = false } = {}) {
   if (r.refused) return `does not compile:\n${r.refused}`
   if (clean && r.noise) return `compiles with warnings (it must build cleanly):\n${r.noise}`
   if (r.ended) return 'never stops'
   if (r.status !== 0) return `exited with ${r.status}:\n${r.said}`
   if (r.stdout !== out) return `prints something else\n      expected ${JSON.stringify(out)}\n      got      ${JSON.stringify(r.stdout.slice(0, 2000))}`
+  if (tidy && r.layout) return `is not laid out as gofmt leaves it:\n${r.layout.split('\n').slice(3).join('\n')}`
   return null
 }
 
@@ -365,7 +393,7 @@ try {
           if (fs.existsSync(path.join(client, file))) slips[l] = (await server.ssrLoadModule(file)).default
         }
         const runs = (l) => !shapeOnly && !missing.has(l) && (!onlyLang || l === onlyLang)
-        totals.labs += checkStop({ T, topic, second, covered, packs, solutions, slips, format, err, warn, runs, checks, record, runProgram, faultOf, defaultsOf, FOREVER })
+        totals.labs += checkStop({ T, topic, second, covered, packs, solutions, slips, format, err, warn, runs, checks, record, runProgram, runProject, strict, faultOf, defaultsOf, FOREVER })
       }
       console.log(`· ${T}: ${topic.pages.length} pages, ${topic.questions.length} questions, ${(topic.algorithms ?? []).length} animations`)
     }

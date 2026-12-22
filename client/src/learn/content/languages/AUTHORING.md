@@ -6,13 +6,14 @@ stop in the lesson format. `pl-loops` is the example: copy its folder.
 ## The folder
 
 ```
-<topic>/meta.ts              { ready, pages }
+<topic>/meta.ts              { ready, pages, format: 2 }
 <topic>/index.ts             assembleTopic({ id, title, blurb, pages, questions, algorithms })
 <topic>/pages.ts             the beats and the shared words; everything in a language is named by id
 <topic>/algorithms.ts        the animations: Algorithm with code: {}; run(inputs, lang)
 <topic>/questions.ts         the question bank
 <topic>/in/<language>.ts     LangPack (pack.ts): everything in one language
 <topic>/solutions/<language>.ts   PackSolutions: a solution per `make`, downloaded only when asked for
+<topic>/slips/<language>.ts       PackSlips: the known wrong programs; only the checker reads them
 ```
 
 Folders are found by name: no list to edit. The stop's title and place are in `path/<stage>.ts` or
@@ -22,15 +23,19 @@ Folders are found by name: no list to edit. The stop's title and place are in `p
 
 Types: `learn/types.ts` (what a page writes) and `pack.ts` (what a language writes).
 
+In the order they stand on a page:
+
 | Beat | In `pages.ts` | In `in/<language>.ts` |
 |---|---|---|
-| Watch | `{ t: 'viz', algo, caption? }` | `animations[algo]`: code tagged `@step`, or `{ code, words }` when the drawing shows code itself (`run(inputs, lang, words)`) |
+| Watch | `{ t: 'viz', algo, caption? }`; the animation asks once (below) | `animations[algo]`: code tagged `@step`, or `{ code, words }` when the drawing shows code itself (`run(inputs, lang, words)`) |
 | Syntax | `{ t: 'syntax', id }` | `syntax[id]`: text, or `[text, job]` with a job of at most 12 words |
-| Switch | `{ t: 'bridge', id, rows: [{ id, name }] }` | `bridge[id]`: the code, and a cell per row |
 | Predict | `{ t: 'lab', id, title, ask }` | `labs[id]`: `code`, `out`; `ask` where this language's answer differs |
-| Break | `{ t: 'breakit', id, title }` | `breaks[id]`: the mistake, the real message, why, the fix |
+| Break | `{ t: 'breakit', id, title, say }` | `breaks[id]`: the mistake, its wrong `line`, the real message, why, the fix |
+| Project | `{ t: 'project', id, title, say? }` | `projects[id]`: `files` and `run`, a program of several files |
 | Arrange | `{ t: 'arrange', id, title, goal }` | `arrange[id]`: lines in the right order, blanks as `{{right\|wrong}}` |
-| Make | `{ t: 'make', id, title, task, tests, hints }` | `makes[id].starter`, and `solutions/<language>.ts` |
+| Make | `{ t: 'make', id, title, task, tests, hints, slips }` | `makes[id]`: `starter`, `idiom`; also `solutions/` and `slips/` |
+| Switch | `{ t: 'bridge', id, rows: [{ id, name }] }` | `bridge[id]`: the code, and a cell per row |
+| Check | `{ t: 'check', ids }` | `questions[id]` where this language asks it differently |
 | Deeper | `{ t: 'deeper', title, blocks }` | |
 
 - **Steps that differ by language**: `run(inputs, lang)` gets the reader's language, so the frames can differ, not
@@ -43,7 +48,77 @@ Types: `learn/types.ts` (what a page writes) and `pack.ts` (what a language writ
 - **A door to a track chapter**: `{ t: 'door', topic: 'pl-rust-ownership', langs: ['rust'], say }`, hidden until that
   chapter is written.
 
+- **A program of several files** (`project`): `files` are the tabs, `run` the commands with everything they say. The
+  checker writes the files into an empty folder and runs each command there, with no network and no shell: `gcc`, `g++`,
+  `javac`, `java`, `python3`, `node`, `go`, `rustc`, or the program just built (`./shop`). `fails: true` for one that must end
+  with an error. Write `…` for what changes from run to run (`Ran 3 tests in …s`); a line of only `…` stands for any lines.
+- **Drawing files** in an animation: `t.files(id, [{ id, name }])`, then `put(part, text, file)`, `move(part, file)`,
+  `use(from, to, { label })` and `role(part, role)`. A file is a band, its functions are boxes, and an arrow says
+  that one uses the other.
+
 Questions in the bank can speak the reader's language: `questions[id]` in the pack goes over the shared one.
+
+## The second format
+
+`format: 2` in `meta.ts` says a stop is written this way and turns its checks on. A stop without it gets one warning.
+`node scripts/languages/second-format.mjs <topic>` moves the bridges and takes out typed minutes; the rest is yours.
+
+**The animation asks once.** In `algorithms.ts`, just before the step that shows the answer:
+
+```ts
+t.ask({ q: `n is ${n}. Does the body run again?`, answer: 'No', wrong: ['Yes, once', 'Yes, forever'] })
+t.step('stop', …)
+```
+
+`answer` and `wrong` are text worked out from the input, so a changed input asks again and is still right. A wrong
+option that becomes right is dropped, and the order on screen is chosen for you. `why?` is one short line for when the
+step's own sentence does not explain it. At most 16 words in `q` and 32 characters in an option. The first animation of
+every page asks, never before the first step; the checker tries 25 random inputs. Three short options share one row on a
+phone; longer ones push the buttons off the first screen.
+
+**The code follows the reader's input.** Where a program holds an input's default, write `{=n}` in its place, in `code`
+and in `words`: `int n = {=n};`. It is filled with the value the reader typed (a list becomes `4, 0, 7`). The checker
+refuses code that types the default itself. In `words`, a plain `{n}` is for your own `run` to fill in at each step.
+
+**A line that is skipped is struck through, not lit.** `// @!step` marks a line the program passes over at that step:
+`if (a != 0 && b / a > 1)  // @test,!short`, for example, or a branch that is not taken.
+
+**Every wrong option says why it is wrong.** `miss` in an `ask` and in a multiple-choice question: one short line per
+option, in the same order, `''` for the right one. Say what the mistaken idea is ("10 is the end, and the end is left
+out"), not what the right answer is. When a pack gives its own `options` it gives its own `miss` too.
+
+**A task that only one answer can't pass.** The tests of a make need different outputs, or a program that prints the
+answer passes. Before reading input is taught, give the reading lines in the starter. `noInput: true` is only for the
+first stop, where printing is the lesson.
+
+**"Have your own approach?"** shows under an animation only when its algorithm says `approach: true`. Use it where there
+is a method to choose (find the largest, reverse a list), not where a picture explains a word.
+
+**The reader taps the wrong line before running.** `line` in `breaks[id]` counts from 1 in `code`. Give a list when
+several lines are fair answers (a missing update: the test, or the body), the one to point at first. The fix must
+change one of them or sit right next to it. The title says what the program is for and `say` what it should print;
+neither says what is wrong.
+
+**Known mistakes get their own reply.** At least two `slips` for every make:
+
+```ts
+slips: [{ id: 'one-more', out: ['5\n', '4\n', '1\n', '11\n'], say: 'Each answer is one day too many. When do you stop?' }]
+```
+
+`out` has one output per test, in order; `null` for a test it never finishes. When a student's program prints exactly
+this, they read `say` (at most 25 words: what the output shows and where to look, never the answer). The wrong program
+is `slips/<language>.ts`, `{ [makeId]: { [slipId]: code } }`, and the checker runs it. `langs` limits a slip to the
+languages where it can be made. No two slips of a make may print the same.
+`swap.ts` writes a slip as the solution with one piece changed, and throws when that piece is not there.
+
+**How this language's programmers write it.** `makes[id].idiom`: one line of at most 20 words, shown after the tests
+pass, `code` allowed.
+
+**Minutes are worked out** (`learn/minutes.ts`). Leave `minutes` out of a page.
+
+**Everything on the first screen.** Picture, sentence and buttons show on arrival at 1280×800 and 390×844, and no line
+of an animation's code is cut off. Keep a line of animation code to about 28 characters (two-space steps, short names)
+and the drawing under 300 px high at 330 px wide; `first-screen.cjs` below measures it.
 
 ## The bridge's labels are worked out, not written
 
@@ -55,8 +130,8 @@ languages where it does the same; leave it out when all agree). Same look and me
 ## Limits (the checker enforces them)
 
 At most 150 words of visible prose a page and 45 words between two things to look at or do. The first block is a
-`viz`, every page has a `lab`, every stop has a `make` and an `arrange`, and everything exists in every language
-the topic covers. Record every output and every error from a real run.
+`viz`, every page has a `lab` and a `make`, every stop has two `arrange`, the bridge comes after the make and the check
+after the bridge, and everything exists in every language the topic covers. Record every output and every error from a real run.
 
 - **The options of a prediction are shown in the order you write them.** Move the right one around, or everyone
   learns to pick the first.
@@ -72,12 +147,15 @@ the topic covers. Record every output and every error from a real run.
 ```bash
 node scripts/languages/verify.mjs pl-loops            # everything, about a minute a topic
 node scripts/languages/verify.mjs pl-loops --shape    # the word limits and what is missing, no compilers
+node scripts/languages/verify.mjs pl-loops --strict   # before the launch: everything still owed is an error
 node scripts/languages/verify.mjs pl-loops --lang=go  # one language
 node scripts/languages/verify.mjs pl-loops --record   # what each lab and mistake really says, to paste in
+LOOK_USER=… LOOK_PASS=… node scripts/languages/first-screen.cjs pl-loops   # with the site running: what fits on arrival
 node --test tests/nexora-motion-*.test.js             # every animation, in every language, at 760 and 330 px
 ```
 
-It runs every lab, mistake, fix, arrange and make. What it accepts as each kind of mistake:
+It runs every lab, mistake, fix, arrange and make. In the second format, Go programs must also be laid out as `gofmt`
+leaves them. What it accepts as each kind of mistake:
 
 - `compile`: the compiler refuses it. In Python and JavaScript, it stops with an error before printing anything.
 - `runtime`: it runs, then stops with an error. If it printed first, `shows` starts with that output. A crash in C

@@ -466,6 +466,11 @@ export function QuestionCard({ q, index, titleAs = 'h4' }: { q: Question; index?
               >
                 {verdictLine}
               </Verdict>
+              {!result && q.kind === 'mcq' && choice !== null && q.miss?.[choice] && (
+                <div className="qc-miss">
+                  <Markdown md={q.miss[choice]} />
+                </div>
+              )}
               {!result && (
                 <QuestionActions>
                   <TextAction onClick={reset}>

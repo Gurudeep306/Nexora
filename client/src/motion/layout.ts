@@ -1457,9 +1457,9 @@ const frames: Builder = (s, f, m, width) => {
   if (!g) return { blocks: [], trays: [], w: 0, h: 0 }
   const { pad, gap, cap, box, between, join } = CALL
   const left = pad + g.name + 16
-  const wide = (far: boolean) => Math.max(0, ...g.objects.filter((o) => !!o.far === far).map((o) => o.w))
-  const nearW = wide(false)
-  const farW = wide(true)
+  const colW = (far: boolean) => Math.max(0, ...g.objects.filter((o) => !!o.far === far).map((o) => o.w))
+  const nearW = colW(false)
+  const farW = colW(true)
   const FAR = 56
   const objW = nearW + (nearW && farW ? FAR : 0) + farW
   const full = (rows: number[][]) => Math.max(0, ...rows.map((r) => r.reduce((a, x) => a + x + gap, -gap)))
@@ -1485,7 +1485,9 @@ const frames: Builder = (s, f, m, width) => {
     })
   }
   const rowH = cap + box
-  const tallOf = g.levels.map((rows, k) => (Math.max(0, ...rows.flatMap((r) => flow(r, k).map((p) => p[1]))) + 1) * (rowH + 6) - 6 + 2 * pad - 4)
+  // A call that never has a variable (main, waiting) needs only its name's height.
+  const bare = (k: number) => !s.rooms && (g.levels[k] ?? []).every((r) => !r.length)
+  const tallOf = g.levels.map((rows, k) => bare(k) ? 48 : (Math.max(0, ...rows.flatMap((r) => flow(r, k).map((p) => p[1]))) + 1) * (rowH + 6) - 6 + 2 * pad - 4)
   const H = Math.max(0, tallOf.reduce((a, h) => a + h + between, s.rooms ? 0 : -between))
   const out: Placed[] = []
   const trays: Tray[] = []
@@ -1500,36 +1502,85 @@ const frames: Builder = (s, f, m, width) => {
     flow(sizes.map((z) => z.w), k).forEach(([x, line], i) => out.push({ id: ids[i], x: x + dx, y: y + pad - 4 + cap + line * (rowH + 6), w: sizes[i].w, h: box, tagSide: 'bottom', enter: [0, -10] }))
     trays.push({ id: `${s.id}-call${k}`, x: dx, y, w: w - 2 * dx, h: s.rooms ? H - y - k * between : tallOf[k], named: true })
     const under = s.rooms ? c.note : k < all.length - 1 ? CALL.waits : undefined
-    const mid = y + pad - 4 + cap + box / 2 + 5
+    const mid = bare(k) ? y + 29 : y + pad - 4 + cap + box / 2 + 5
     marks.push({ id: `${s.id}-name${k}`, text: c.name, x: pad + dx, y: under ? mid - 8 : mid, anchor: 'start', clear: true })
     if (under) marks.push({ id: `${s.id}-wait${k}`, text: under, x: pad + dx, y: mid + 9, anchor: 'start', sans: true, tone: 'muted' })
     y -= between
   })
-  // Two columns when they fit: objects, then the objects they point at.
-  const cols = beside || 24 + objW <= Math.max(w, width)
-  const from = beside ? 0 : none ? 0 : H + 34
-  const start = beside ? w + 72 : none ? 0 : 24
-  const at = { near: from, far: from }
-  for (const slot of g.objects) {
-    const col = slot.far && cols ? 'far' : 'near'
-    const ox = col === 'far' && nearW ? start + nearW + FAR : start
-    const oy = at[col]
-    const o = s.objects?.find((q) => q.id === slot.id)
-    if (o) {
-      // The label goes under the cells: an arrow to an object comes in from above or from the left.
-      const top = oy + slot.h - box - 24
-      const last = o.cells.length * (size(f, m, s, o.cells[0]).w + join) - join
-      marks.push({ id: `${s.id}-obj-${o.id}`, text: o.label, x: slot.aims ? ox + last + 10 : ox, y: slot.aims ? top + box / 2 + 4 : oy + slot.h - 6, anchor: 'start', sans: true, clear: true })
-      o.cells.forEach((id, i) => {
-        const z = size(f, m, s, id)
-        out.push({ id, x: ox + i * (z.w + join), y: top, w: z.w, h: box, tagSide: 'bottom', enter: [0, 10] })
-      })
+  // Objects that point at objects (or stand alone): two columns when they fit, then the objects they point at.
+  if (none || g.objects.some((o) => o.far || o.aims)) {
+    const cols = beside || 24 + objW <= Math.max(w, width)
+    const from = beside ? 0 : none ? 0 : H + 34
+    const start = beside ? w + 72 : none ? 0 : 24
+    const at = { near: from, far: from }
+    for (const slot of g.objects) {
+      const col = slot.far && cols ? 'far' : 'near'
+      const ox = col === 'far' && nearW ? start + nearW + FAR : start
+      const oy = at[col]
+      const o = s.objects?.find((q) => q.id === slot.id)
+      if (o) {
+        const last = o.cells.length * (size(f, m, s, o.cells[0]).w + join) - join
+        marks.push({ id: `${s.id}-obj-${o.id}`, text: o.label, x: slot.aims ? ox + last + 10 : ox, y: slot.aims ? oy + box / 2 + 4 : oy + slot.h - 4, anchor: 'start', sans: true, clear: true })
+        o.cells.forEach((id, i) => {
+          const z = size(f, m, s, id)
+          out.push({ id, x: ox + i * (z.w + join), y: oy, w: z.w, h: box, tagSide: 'top', enter: [0, 10] })
+        })
+      }
+      at[col] += slot.h + 22
     }
-    at[col] += slot.h + 22
+    const objH = g.objects.length ? Math.max(at.near, at.far) - 22 : 0
+    const objSpan = cols ? objW : Math.max(nearW, farW)
+    return { blocks: out, trays, marks, w: beside ? start + objW : Math.max(w, objW ? start + objSpan : 0), h: Math.max(H, objH) }
   }
-  const objH = g.objects.length ? Math.max(at.near, at.far) - 22 : 0
-  const objSpan = cols ? objW : Math.max(nearW, farW)
-  return { blocks: out, trays, marks, w: beside ? start + objW : Math.max(w, objW ? start + objSpan : 0), h: Math.max(H, objH) }
+  // Beside the stack the first object stands level with the first call and later
+  // ones above it, so each call's arrow finds its own row; the stack moves down
+  // when the objects need more height. Under the stack they stand side by side
+  // where they fit. Names (of fields too) go below the cells: arrows come from above and the left.
+  const spots: { x: number; y: number }[] = []
+  const ox = beside ? w + 72 : 24
+  let drop = 0
+  let wide = w
+  let H2 = H
+  if (beside && !s.rooms) {
+    // The cells are level with the call's boxes; field names and the name hang below them.
+    let top = H - pad - box
+    for (const slot of g.objects) {
+      if (spots.length) top -= slot.h + 19
+      spots.push({ x: ox, y: top })
+    }
+    drop = Math.max(0, -Math.min(...spots.map((p) => p.y)))
+    for (const p of [...out, ...trays, ...marks]) p.y += drop
+    for (const p of spots) p.y += drop
+    wide = ox + objW
+    H2 = Math.max(H + drop, ...g.objects.slice(0, 1).map((o) => spots[0].y + o.h))
+  } else {
+    let x = ox
+    let y = beside ? 0 : H + 34
+    let row = 0
+    for (const slot of g.objects) {
+      if (row && (beside || x + slot.w > width)) {
+        x = ox
+        y += row + 22
+        row = 0
+      }
+      spots.push({ x, y })
+      wide = Math.max(wide, x + slot.w)
+      x += slot.w + 24
+      row = Math.max(row, slot.h)
+    }
+    H2 = Math.max(H, g.objects.length ? y + row : 0)
+  }
+  g.objects.forEach((slot, n) => {
+    const o = s.objects?.find((q) => q.id === slot.id)
+    if (!o) return
+    const { x: sx, y: sy } = spots[n]
+    marks.push({ id: `${s.id}-obj-${o.id}`, text: o.label, x: sx, y: sy + slot.h - 4, anchor: 'start', sans: true })
+    o.cells.forEach((id, i) => {
+      const z = size(f, m, s, id)
+      out.push({ id, x: sx + i * (z.w + join), y: sy, w: z.w, h: box, tagSide: 'top', enter: [0, 10] })
+    })
+  })
+  return { blocks: out, trays, marks, w: wide, h: H2 }
 }
 
 /** Text between structures: an operator between matrices. */
@@ -1700,6 +1751,9 @@ export function layoutFrame(f: Frame, m: Metrics, width: number, slots?: Slots):
     if (p.tagSide === 'bottom') rects.push({ x: p.x, y: p.y + p.h, w: p.w, h: TAG_BAND + 18 })
     if (p.tagSide === 'right') rects.push({ x: p.x + p.w, y: p.y, w: 70, h: p.h })
   }
+  // The words under a tree's lowest nodes belong to the picture too.
+  for (const t of f.structures)
+    if (t.kind === 'tree') for (const p of Object.values(blocks)) if (f.blocks[p.id]?.of === t.id && f.blocks[p.id].under) rects.push({ x: p.x, y: p.y + p.h, w: p.w, h: 22 })
   for (const t of titles) rects.push({ x: t.x, y: t.y - 12, w: textWidth(t.text, 12, false, 600), h: 16 })
   // Room for values passing each other along a row (one over, one under).
   for (const p of Object.values(blocks)) {

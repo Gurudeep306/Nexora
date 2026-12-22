@@ -27,7 +27,7 @@ class Timer {
 public:
   Timer(int total)           // @memory
       : min(total / 60),     // @min
-        sec(total % 60) {
+        sec(total % 60) {    // @sec
   }                          // @body
 };
 Timer t(n);                  // @start,after

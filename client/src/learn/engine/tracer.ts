@@ -2,6 +2,7 @@ import type {
   Arrow,
   ArrayState,
   Cell,
+  FilesState,
   Frame,
   GraphEdge,
   GraphNode,
@@ -848,6 +849,11 @@ export class TCalls {
     this.box(name, up)!.ref = object
     return this
   }
+  /** Make a variable refer to a box of a call further down (a pointer or reference to a local). */
+  refTo(name: string, target: string, down = 1) {
+    const box = this.box(target, down)
+    return box ? this.ref(name, box.id) : this
+  }
   /** What the running call hands back is a reference to an object. */
   givesRef(object: string) {
     this.gives(null)
@@ -919,6 +925,62 @@ export class TCalls {
       objects: this.s.objects.map((o) => ({ ...o, cells: o.cells.map((x) => ({ ...x })) })),
       copies: this.s.copies.map((x) => ({ ...x })),
     }
+  }
+}
+
+/**
+ * Code in its files (FilesState).
+ *
+ *   const F = t.files('F', [{ id: 'main', name: 'main.py' }, { id: 'prices', name: 'prices.py' }])
+ *   F.put('total', 'total()', 'main')
+ *   F.move('total', 'prices')
+ */
+export class TFiles {
+  private s: FilesState
+  constructor(id: string, files: FilesState['files'], label?: string) {
+    this.s = { kind: 'files', id, label, files, parts: [], uses: [] }
+  }
+  /** A new part, at the end of a file. */
+  put(id: string, text: string, file: string, role?: Role) {
+    this.s.parts.push({ id, text, file, role })
+    return this
+  }
+  /** The part leaves its file and joins the end of another. */
+  move(id: string, file: string) {
+    const p = this.s.parts.find((x) => x.id === id)
+    if (p) this.s.parts = [...this.s.parts.filter((x) => x !== p), { ...p, file }]
+    return this
+  }
+  text(id: string, text: string) {
+    this.s.parts = this.s.parts.map((p) => (p.id === id ? { ...p, text } : p))
+    return this
+  }
+  remove(id: string) {
+    this.s.parts = this.s.parts.filter((p) => p.id !== id)
+    this.s.uses = this.s.uses.filter((u) => u.from !== id && u.to !== id)
+    return this
+  }
+  role(id: string, role: Role | null) {
+    this.s.parts = this.s.parts.map((p) => (p.id === id ? { ...p, role: role ?? undefined } : p))
+    return this
+  }
+  /** An arrow from the part that uses to the part it uses; called again, it changes the arrow. */
+  use(from: string, to: string, o: { label?: string; role?: Role } = {}) {
+    this.s.uses = [...this.s.uses.filter((u) => u.from !== from || u.to !== to), { from, to, ...o }]
+    return this
+  }
+  unuse(from: string, to: string) {
+    this.s.uses = this.s.uses.filter((u) => u.from !== from || u.to !== to)
+    return this
+  }
+  /** Every part and arrow back to rest. */
+  clear() {
+    this.s.parts = this.s.parts.map((p) => ({ ...p, role: undefined }))
+    this.s.uses = this.s.uses.map((u) => ({ ...u, role: undefined }))
+    return this
+  }
+  snap(): FilesState {
+    return { ...this.s, parts: [...this.s.parts], uses: [...this.s.uses] }
   }
 }
 
@@ -1003,6 +1065,12 @@ export class Tracer {
     const s = new TCalls(id, label, true)
     this.live.push(s)
     return s
+  }
+  /** Code in its files: a band per file, a box per part (TFiles). */
+  files(id: string, files: FilesState['files'], label?: string) {
+    const f = new TFiles(id, files, label)
+    this.live.push(f)
+    return f
   }
   meter(id: string, label?: string, marks?: { label: string; value: number }[]) {
     const m = new TMeter(id, label, marks)

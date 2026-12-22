@@ -703,3 +703,12 @@ path.nm-zone-line { fill: none; }
 @media (prefers-reduced-motion: reduce) {
   :root[data-ui='ink'] .nm-face { transition: none; }
 }
+
+/* A label on its own arrow: the halo is enough on a plain figure; a lesson of the languages course breaks the line under it. */
+:root[data-ui='ink'] .nm-label-paper { display: none; }
+:root[data-ui='ink'] .vzi[data-compact] .nm-label-paper { display: block; fill: var(--fig-paper); }
+:root[data-ui='ink'] .nr-figure:hover .vzi[data-compact] .nm,
+:root[data-ui='ink'] .nr-figure:focus-within .vzi[data-compact] .nm { --fig-paper: var(--color-bg-surface); }
+@media (hover: none) {
+  :root[data-ui='ink'] .nr-figure .vzi[data-compact] .nm { --fig-paper: var(--color-bg-surface); }
+}

@@ -37,8 +37,13 @@ export const ring: Algorithm = {
       let pass = 0
       for (;;) {
         R.pass(pass + 1).go('test')
-        // Before the last test: does the body run again with n at 0?
-        if (n <= 0 && pass) t.ask({ q: `n is now ${n}. Does the body run again?`, answer: 'No', wrong: ['Yes, once', 'Yes, forever'] })
+        // Belief to meet: the body runs once more, or at least once.
+        if (n <= 0)
+          t.ask(
+            pass
+              ? { q: `n is now ${n}. Does the body run again?`, answer: 'No', wrong: ['Yes, once', 'Yes, forever'] }
+              : { q: `n is ${n} before the first test. How many times does the body run?`, answer: '0', wrong: ['1', '2'] },
+          )
         if (n <= 0) {
           t.step('stop', `Is ${n} above 0? No. Leave the loop.`, { n })
           break
@@ -84,6 +89,8 @@ export const doRing: Algorithm = {
       let count = 0
       R.go('in').count(n)
       t.step('start', `Count the digits of ${n}.`, { n, count })
+      const digits = String(n).length
+      t.ask({ q: `n is ${n}. How many times will the body run?`, answer: String(digits), wrong: [String(digits - 1), String(digits + 1)] })
       for (;;) {
         count++
         R.pass(count).go('body')
@@ -148,6 +155,12 @@ export const forRing: Algorithm = {
         }
       }
       R.pass(n + 1).go('test')
+      // Belief to meet: the end counts too.
+      t.ask(
+        range
+          ? { q: n ? `What does the range give after ${n - 1}?` : 'What does the range give first?', answer: 'Nothing', wrong: [String(n), n ? '0' : '1'] }
+          : { q: `i is ${n}. Does the body run?`, answer: 'No', wrong: ['Yes', 'Yes, from 0'] },
+      )
       t.step('exit', range ? 'No number is left. Leave.' : `Is ${n} less than ${n}? No. Leave.`, range ? { n } : { i, n })
       R.go('out')
       t.step('after', `${passes(n)}, and ${n + 1} question${n ? 's' : ''}: the last one said no.`, { n })
@@ -175,6 +188,8 @@ export const each: Algorithm = {
       let total = 0
       t.step('start', `${a.length} marks, and a total of 0.`, { total })
       a.forEach((v, i) => {
+        // Belief to meet: the name holds a position.
+        if (i === 1) t.ask({ q: 'What will m be on the second pass?', answer: String(v), wrong: ['1', String(a[0])] })
         A.clear()
         for (let k = 0; k < i; k++) A.role(k, 'done')
         A.role(i, 'active')
@@ -226,6 +241,7 @@ export const jump: Algorithm = {
       R.go('in').count(0)
       t.step('start', 'total starts at 0.', { total })
       let broke = false
+      let asked = false
       for (let i = 0; i < a.length; i++) {
         const v = a[i]
         A.clear()
@@ -238,6 +254,10 @@ export const jump: Algorithm = {
         if (v === 0) {
           R.go('look', 'removed')
           t.step('skip', 'It is 0: continue. Skip the rest of this pass and take the next value.', { v, total })
+          if (!asked && i < a.length - 1) {
+            asked = true
+            t.ask({ q: 'That was continue. What runs next?', answer: 'The next pass', wrong: ['The add', 'The print'] })
+          }
           continue
         }
         if (v < 0) {
@@ -278,7 +298,13 @@ export const nested: Algorithm = {
       const G = t.grid('grid', grid, { label: 'grid', rowLabels: ['r 0', 'r 1', 'r 2'], colLabels: ['c 0', 'c 1', 'c 2'] })
       t.step('start', `Look for ${x} in every row.`)
       let seen = 0
+      let hit = false
+      let asked = false
       for (let r = 0; r < 3; r++) {
+        if (hit && !asked) {
+          asked = true
+          t.ask({ q: 'That was break. Where does it go on?', answer: `Row ${r}`, wrong: ['After both loops', 'The next box'] })
+        }
         t.step('row', r ? `Next row: r is ${r}, and c starts at 0 again.` : 'The outer loop takes row 0.', { r })
         for (let c = 0; c < 3; c++) {
           seen++
@@ -287,7 +313,8 @@ export const nested: Algorithm = {
           if (grid[r][c] === x) {
             G.role(r, c, 'found')
             for (let k = c + 1; k < 3; k++) G.role(r, k, 'dim')
-            t.print(`row ${r}, column ${c}`)
+            hit = true
+            t.print(String(r))
             t.step('hit', c < 2 ? 'Yes: break. The rest of this row is skipped, not the rows below.' : 'Yes: break. This row was over anyway.', { r, c })
             break
           }
@@ -309,36 +336,41 @@ export const largest: Algorithm = {
   inputs: [{ name: 'a', label: 'Numbers', type: 'array', default: '31 74 12 90 55', maxLen: 8 }],
   random: () => ({ a: rarr(rint(4, 7), 1, 99).join(' ') }),
   code: {},
-  run: (inp) => {
+  run: (inp, lang) => {
     const raw = list(inp, [31, 74, 12, 90, 55], 8)
+    // C walks by position, from the second item; the others are handed every item, the first one too.
+    const counted = lang === 'c'
     return trace((t) => {
       const A = t.array('a', raw, { label: 'a' })
       let at = 0
       const paint = (upto: number, cmp?: number) => {
         A.clear()
-        A.range([{ from: 0, to: upto - 1, role: 'window', label: 'looked at' }])
+        A.range(upto ? [{ from: 0, to: upto - 1, role: 'window', label: 'looked at' }] : [])
         A.role(at, 'best')
         if (cmp != null) A.role(cmp, 'compare')
       }
+      const vars = (i: number): Record<string, number> => (counted ? { best: raw[at], i } : { best: raw[at], x: raw[i] })
       paint(1)
       A.ptr('best', at)
       t.step('start', `One item looked at. best is ${raw[0]}, the largest so far. True.`, { best: raw[0] })
-      for (let i = 1; i < raw.length; i++) {
-        paint(i, i)
-        A.ptr('i', i)
-        t.step('cmp', `Is ${raw[i]} larger than ${raw[at]}?`, { best: raw[at], i })
+      const asked = Math.min(2, raw.length - 1)
+      for (let i = counted ? 1 : 0; i < raw.length; i++) {
+        paint(Math.max(i, 1), i)
+        A.ptr(counted ? 'i' : 'x', i)
+        t.step('cmp', `Is ${raw[i]} larger than ${raw[at]}?`, vars(i))
+        if (i === asked && i) t.ask({ q: `best is ${raw[at]}. What is it after this pass?`, answer: String(Math.max(raw[at], raw[i])), wrong: [String(Math.min(raw[at], raw[i])), String(raw[at] + raw[i])] })
         if (raw[i] > raw[at]) {
           at = i
           paint(i + 1)
           A.ptr('best', at)
-          t.step('new', `Yes. best is now ${raw[i]}: the largest so far. Still true.`, { best: raw[at], i })
+          t.step('new', `Yes. best is now ${raw[i]}: the largest so far. Still true.`, vars(i))
         } else {
           paint(i + 1)
-          t.step('hold', `No. best stays ${raw[at]}: the largest so far. Still true.`, { best: raw[at], i })
+          t.step('hold', `No. best stays ${raw[at]}: the largest so far. Still true.`, vars(i))
         }
       }
       paint(raw.length)
-      A.ptr('i', null)
+      A.ptr(counted ? 'i' : 'x', null)
       t.print(String(raw[at]))
       t.step('done', `Every item is looked at, so ${raw[at]} is the largest of them all.`, { best: raw[at] })
     })
