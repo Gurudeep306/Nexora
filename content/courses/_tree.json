@@ -2484,7 +2484,7 @@
     689
    ],
    "lessons": 20,
-   "pyqs": 66,
+   "pyqs": 67,
    "written": 2,
    "size": {
     "w": 1622,
@@ -2591,18 +2591,18 @@
        "id": "is-it-context-free",
        "title": "Is it context-free? The patterns",
        "href": "/courses/toc/is-it-context-free",
-       "minutes": 60,
+       "minutes": 70,
        "pyq": [
         "toc/cfg",
         "toc/pumping"
        ],
-       "pyqs": 17
+       "pyqs": 18
       },
       {
        "id": "cfl-pumping",
        "title": "Pumping lemma for context-free languages",
        "href": "/courses/toc/cfl-pumping",
-       "minutes": 35,
+       "minutes": 45,
        "pyq": [
         "toc/pumping"
        ],
@@ -2612,7 +2612,7 @@
        "id": "closure-cfl",
        "title": "Closure of context-free and deterministic languages",
        "href": "/courses/toc/closure-cfl",
-       "minutes": 50,
+       "minutes": 65,
        "pyq": [
         "toc/cfg",
         "toc/pumping",
