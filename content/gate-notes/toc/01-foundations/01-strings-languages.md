@@ -132,7 +132,7 @@ The windows are `aab`, `aba` and `bab`.
 :::
 
 :::step{why="abb can be picked out in order, but only by skipping a letter."}
-So `abb` is a subsequence, not a substring.
+`abb` is a subsequence, not a substring.
 :::
 
 :::answer
@@ -284,7 +284,7 @@ Take the first `a` away: $\varepsilon$ and `b`.
 :::
 
 :::step{why="Every product string has the letter a in front."}
-So $\varepsilon$ can never be in it.
+$\varepsilon$ can never be in it.
 :::
 
 :::answer
@@ -380,7 +380,7 @@ The shortest product string is `ab`.
 :::
 
 :::step{why="ε and a have no b, and the second set must give at least one."}
-They are out. `abb` is `a` and `bb`.
+$\varepsilon$ and `a` are out. `abb` is `a`, then `bb`.
 :::
 
 :::answer
@@ -498,7 +498,7 @@ $\varepsilon$, `ab` and `abab`.
 $L = \{aa, ab, ba, bb\}$. Which of `abbaab`, `abb` and `bbbb` are in $L^*$?
 
 :::step{why="L has every string of length 2."}
-So any string of even length can be cut into pairs.
+Any string of even length can be cut into pairs.
 :::
 
 :::step{why="Every piece adds 2 to the length."}

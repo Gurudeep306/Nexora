@@ -574,7 +574,7 @@ Count lengths 1 to 4 by hand and put them into every option. Wrong recurrences d
 How many binary strings of length 5 do not contain `01`?
 
 :::step{why="After a 0, a 1 would make 01."}
-So a good string is some 1s, then some 0s.
+A good string is some 1s, then some 0s.
 :::
 
 :::step{why="Only the place of the change is free."}
@@ -697,7 +697,7 @@ Choose the place of the equal pair: 4 ways.
 :::
 
 :::step{why="At every other place the symbol must change."}
-So the first symbol decides the rest: 2 ways.
+The first symbol decides the rest: 2 ways.
 :::
 
 :::answer
