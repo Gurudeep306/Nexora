@@ -1717,6 +1717,7 @@
           "reason": "Correct: PDA × DFA product construction."
         }
       ],
+      "shortcut": "Try the two extremes for $M$. With $M = \\Sigma^*$ the result is $L$, any CFL at all: A and C are out. With $M = \\varnothing$ it is empty, so regular: B is out. D.\n\n- **Works when:** you test “always” and “never”. One case kills each.\n- **Fails when:** $M$ is only context-free. The extremes look just as harmless, but then D is wrong too.",
       "verification": "Standard closure table: CFL ∩ regular = CFL, but CFL ∩ CFL need not be CFL."
     },
     "it-2006-cs-33": {

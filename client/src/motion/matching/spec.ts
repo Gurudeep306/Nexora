@@ -2,13 +2,14 @@
   Nexora Motion, matching: what an author writes in machines/<name>.json with
   "kind": "matching", and the check the notes build runs on it.
 */
-import { LENGTH_SETS, OPS, PUMP, RELS, SET_OPS, type LengthSet, type Op, type Pair, type PrefixLanguage, type PumpId, type Rel, type SetOp } from './rules.ts'
-import type { Check, Closure, Mirror } from './frames.ts'
+import { CURVE_SETS, IMAGES, LENGTH_SETS, OPS, PUMP, RELS, SET_OPS, type CurveSet, type Image, type LengthSet, type Op, type Pair, type PrefixLanguage, type PumpId, type Rel, type SetOp } from './rules.ts'
+import type { Check, Closure, Deterministic, Mirror } from './frames.ts'
 
 export const MAX_WORD = 12
 export const MAX_STEP = 8
 export const MAX_REPEAT = 4
 export const MAX_WEIGHT = 2
+export const MAX_JUMP = 4
 
 export type Match =
   /** One signed counter over blocks. */
@@ -21,12 +22,26 @@ export type Match =
   | { figure: 'mirror'; tries: Record<Mirror, string[]> }
   | { figure: 'lengths'; set: LengthSet; step: number }
   | { figure: 'pump'; languages: PumpId[] }
-  | { figure: 'tree'; repeat: number }
+  /** `letters` are p, a, c, b, q of S → pRq and R → aRb | c. */
+  | { figure: 'tree'; repeat: number; letters?: string }
   | { figure: 'closure'; ops: Closure[] }
   /** aⁿbⁿ in step with "an even number of a’s". */
   | { figure: 'step'; tries: string[] }
   | { figure: 'overlap'; left: Rel; right: Rel; op: SetOp }
   | { figure: 'prefix'; language: PrefixLanguage; tries: string[] }
+  /** aⁱbʲ with a straight or a curved condition, and one jump repeated. */
+  | { figure: 'curve'; set: CurveSet; step: [number, number] }
+  /** A language that passes the pumping lemma and is not context-free. */
+  | { figure: 'loose'; tries: string[] }
+  | { figure: 'deterministic'; ops: Deterministic[] }
+  /** What a and b of aⁿbⁿ are replaced by. */
+  | { figure: 'rename'; a: Image; b: Image }
+  /** S → vSy | x with the first rule used again and again. */
+  | { figure: 'grow'; v: string; y: string; x: string; times: number }
+  /** Strings of a language and a regular filter (letters, * and |). */
+  | { figure: 'sift'; from: string; words: string[]; filter: string; left: string }
+  /** aⁿbⁿ with an ending of b’s cut off. */
+  | { figure: 'cutoff'; n: number; least: 0 | 1 }
   /** Build it yourself: a stack job for each block. */
   | { figure: 'jobs'; ask: string; hint?: string; syms: string[]; answer: number[] }
   /** Build it yourself: two context-free languages with a given intersection. */
@@ -49,6 +64,13 @@ const FIELDS: Record<Match['figure'], string[]> = {
   step: ['tries'],
   overlap: ['left', 'right', 'op'],
   prefix: ['language', 'tries'],
+  curve: ['set', 'step'],
+  loose: ['tries'],
+  deterministic: ['ops'],
+  rename: ['a', 'b'],
+  grow: ['v', 'y', 'x', 'times'],
+  sift: ['from', 'words', 'filter', 'left'],
+  cutoff: ['n', 'least'],
   jobs: ['ask', 'syms', 'answer'],
   meet: ['ask', 'syms', 'answer'],
 }
@@ -59,7 +81,7 @@ export function matchProblems(v: unknown): string[] {
   const out: string[] = []
   const fields = FIELDS[s.figure]
   if (!fields) return [`figure must be one of ${Object.keys(FIELDS).join(' | ')}`]
-  for (const k of Object.keys(s)) if (!['kind', 'title', 'hint', 'figure', ...fields].includes(k)) out.push(`unknown field "${k}"`)
+  for (const k of Object.keys(s)) if (!['kind', 'title', 'hint', 'figure', ...(s.figure === 'tree' ? ['letters'] : []), ...fields].includes(k)) out.push(`unknown field "${k}"`)
   for (const k of fields) if (!(k in s)) out.push(`${k} is required`)
   if (!str(s.title, 80)) out.push('title is required (at most 80 characters)')
   if (s.hint !== undefined && !str(s.hint, 160)) out.push('hint must be at most 160 characters')
@@ -96,6 +118,7 @@ export function matchProblems(v: unknown): string[] {
       break
     case 'tree':
       if (!whole(s.repeat, 0, MAX_REPEAT)) out.push(`repeat must be 0 to ${MAX_REPEAT}`)
+      if (s.letters !== undefined && (typeof s.letters !== 'string' || [...s.letters].length !== 5)) out.push('letters must be 5 symbols: p, a, c, b, q')
       break
     case 'closure':
       if (!Array.isArray(s.ops) || !s.ops.length || s.ops.some((o) => !['union', 'concat', 'star', 'meet', 'complement'].includes(o))) out.push('ops must list union | concat | star | meet | complement')
@@ -108,8 +131,32 @@ export function matchProblems(v: unknown): string[] {
       if (!SET_OPS.includes(s.op)) out.push(`op must be ${SET_OPS.join(' | ')}`)
       break
     case 'prefix':
-      if (!['equal', 'blocks'].includes(s.language)) out.push('language must be equal | blocks')
-      words(s.tries, ['a', 'b'])
+      if (!['equal', 'blocks', 'marker'].includes(s.language)) out.push('language must be equal | blocks | marker')
+      words(s.tries, s.language === 'marker' ? ['0', '1', 'c'] : ['a', 'b'])
+      break
+    case 'curve':
+      if (!CURVE_SETS.includes(s.set)) out.push(`set must be ${CURVE_SETS.join(' | ')}`)
+      if (!Array.isArray(s.step) || s.step.length !== 2 || !s.step.every((n) => whole(n, 0, MAX_JUMP)) || !(s.step[0] + s.step[1])) out.push(`step: two whole numbers from 0 to ${MAX_JUMP}, not both 0`)
+      break
+    case 'loose':
+      words(s.tries, ['a', 'b', 'c', 'd'])
+      break
+    case 'deterministic':
+      if (!Array.isArray(s.ops) || !s.ops.length || s.ops.some((o) => !['swap', 'guess', 'union', 'reverse'].includes(o))) out.push('ops must list swap | guess | union | reverse')
+      break
+    case 'rename':
+      if (!IMAGES.includes(s.a) || !IMAGES.includes(s.b)) out.push('a and b must be 0, 1, 01 or empty')
+      break
+    case 'grow':
+      if (![s.v, s.y].every((w) => typeof w === 'string' && w.length <= 2) || !(s.v + s.y) || !str(s.x, 2)) out.push('v and y have at most 2 symbols and are not both empty; x has 1 or 2')
+      if (!whole(s.times, 1, MAX_REPEAT)) out.push(`times must be 1 to ${MAX_REPEAT}`)
+      break
+    case 'sift':
+      if (!str(s.from, 40) || !str(s.left, 30) || !str(s.filter, 20) || !/^[a-z0-9*|]+$/.test(s.filter)) out.push('from, left and a filter of letters, * and | are required')
+      if (!Array.isArray(s.words) || s.words.length < 3 || s.words.length > 9 || s.words.some((w) => typeof w !== 'string' || w.length > 6)) out.push('words: 3 to 9 strings of at most 6 symbols')
+      break
+    case 'cutoff':
+      if (!whole(s.n, 2, 4) || !whole(s.least, 0, 1)) out.push('n must be 2 to 4, least 0 or 1')
       break
     case 'jobs':
       if (!str(s.ask, 200)) out.push('ask is required (at most 200 characters)')

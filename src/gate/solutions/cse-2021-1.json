@@ -565,6 +565,7 @@
           "reason": "Union of two CFLs is CFL."
         }
       ],
+      "shortcut": "Put $L_1 = \\Sigma^*$, which is regular. A becomes $L_2$, D becomes $\\Sigma^*$, but C becomes $\\overline{L_2}$, a bare complement. That is not always context-free: C.\n\n- **Works when:** you look for the option that can fail.\n- **Fails when:** you use it to prove “always”. For two CFLs, $\\Sigma^* \\cap L_2 = L_2$ looks harmless, and intersection still fails.",
       "pitfalls": [
         "Confusing $L_1-L_2$ with $L_2-L_1=L_2\\cap\\overline{L_1}$, which IS context-free."
       ],

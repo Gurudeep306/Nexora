@@ -6,7 +6,7 @@
 import type { Arc, Card, Cell, MatchFrame, Part, Picture, Tone } from './picture.ts'
 import {
   balanced, blocksOf, brokenStep, classes, combine, condition, cut, ending, firstDifference, inSet, isContextFree, killer, pumped, relHas, relText,
-  shapeOf, total, verdictOf, type Balance, type LengthSet, type Pair, type PrefixLanguage, type PumpLanguage, type Rel, type SetOp, type Split,
+  shapeOf, total, verdictOf, CURVE, leavesAfter, looseHas, renamedRegular, type Balance, type LengthSet, type Pair, type PrefixLanguage, type PumpLanguage, type Rel, type SetOp, type Split, type CurveSet, type Image,
 } from './rules.ts'
 
 const cellsOf = (word: string, tone: (i: number) => Cell['tone'] = () => undefined): Cell[] => [...word].map((ch, i) => ({ id: `s${i}`, ch, tone: tone(i) }))
@@ -288,31 +288,31 @@ const where = (word: string, s: Split) => {
 /** Splits worth watching: the window at each block and each border. */
 export function tour(l: PumpLanguage): Split[] {
   if (l.id === 'ab') return [{ at: 0, v: 1, x: 1, y: 1 }, { at: 5, v: 1, x: 1, y: 1 }, { at: 3, v: 1, x: 0, y: 1 }]
-  const size = l.p === 4 ? 4 : 3
-  const block = l.id === 'abc' ? 4 : 3
-  const out: Split[] = []
-  for (let b = 0; b * block + size <= l.word.length; b++) {
-    out.push({ at: b * block + (block - size) / 2, v: 1, x: size - 2, y: 1 })
-    if ((b + 1) * block < l.word.length && out.length < 6) out.push({ at: (b + 1) * block - Math.ceil(size / 2), v: 1, x: size - 2, y: 1 })
-  }
-  return l.id === 'abc' ? out : out.filter((_, i) => i % 2 === 1)
+  const size = l.p
+  const runs = [...l.word.matchAll(/(.)\1*/g)].map((m) => ({ at: m.index, n: m[0].length }))
+  const window = (at: number): Split => ({ at, v: 1, x: size - 2, y: 1 })
+  const out = runs.flatMap((r, b) => [...(runs.length < 4 ? [window(r.at + Math.floor((r.n - size) / 2))] : []), ...(runs[b + 1] ? [window(runs[b + 1].at - Math.ceil(size / 2))] : [])])
+  return out
 }
 
 export function tourFrames(l: PumpLanguage): MatchFrame[] {
   const out: MatchFrame[] = [{ title: `You choose the string, for p = ${l.p}`, text: `The opponent marks a window of at most ${l.p} symbols and names its pieces v, x and y. You then choose how often v and y repeat.`, pic: { cells: cellsOf(l.word) } }]
+  const halves = l.id === 'copy'
   for (const s of tour(l)) {
     const i = killer(l, s)
-    const w = pumped(l.word, s, 2)
+    // Twice shows the growth best; another number only where twice is not enough.
+    const times = l.has(pumped(l.word, s, 2)) ? (i ?? 2) : 2
+    const w = pumped(l.word, s, times)
     out.push({
       title: `Window on ${where(l.word, s)}`,
-      text: i === null ? `Twice gives ${tally(w)}: still equal. Zero times and three times stay equal too.` : `Repeat v and y twice: ${tally(w)}. ${l.id === 'copy' ? 'The two halves are no longer equal.' : 'A block outside the window did not grow with it.'}`,
-      pic: { cells: pumpCells(l.word, s, 2), parts: splitParts(l.word, s, 2) },
+      text: i === null ? `Twice gives ${tally(w)}: still equal. Zero times and three times stay equal too.` : `${times ? `Repeat v and y ${times === 2 ? 'twice' : 'three times'}` : 'Remove v and y'}: ${tally(w)}. ${halves ? 'The two halves are no longer equal.' : l.id === 'square' ? 'The b’s are no longer the square of the a’s.' : 'A block outside the window did not change with it.'}`,
+      pic: { cells: pumpCells(l.word, s, times), parts: splitParts(l.word, s, times) },
     })
   }
   out.push(
     l.contextFree
       ? { title: 'The opponent has a good split', text: 'v sits in one block and y in its partner, so both grow together. You cannot win.', result: 'No contradiction. The language is context-free.', pic: { cells: cellsOf(l.word), parts: splitParts(l.word, tour(l)[2]) }, stamp: { ok: true, text: 'Context-free' } }
-      : { title: 'Every window fails', text: `A window of ${l.p} symbols reaches at most two neighbouring blocks. A block that must match them is always left behind.`, result: 'You win for every split: not context-free.', pic: { cells: cellsOf(l.word) }, stamp: { ok: false, text: 'Not context-free' } },
+      : { title: 'Every window fails', text: l.id === 'square' ? 'One more a would need many more b’s than a window can add.' : `A window of ${l.p} symbols reaches at most two neighbouring blocks. A block that must fit them is always left behind.`, result: 'You win for every split: not context-free.', pic: { cells: cellsOf(l.word) }, stamp: { ok: false, text: 'Not context-free' } },
   )
   return out
 }
@@ -336,22 +336,26 @@ export function splitFrames(l: PumpLanguage, s: Split): MatchFrame[] {
 
 /* ── Why the lemma holds ────────────────────────────────────────────────── */
 
-export function treeFrames(i: number): MatchFrame[] {
-  const yieldOf = (k: number) => ['p', ...Array(k).fill('a'), 'c', ...Array(k).fill('b'), 'q'] as string[]
+/** The letters of S → pRq and R → aRb | c, in the order p, a, c, b, q. */
+export const TREE_LETTERS = 'pacbq'
+
+export function treeFrames(i: number, letters = TREE_LETTERS): MatchFrame[] {
+  const [p, a, c, b, q] = letters
+  const yieldOf = (k: number) => [p, ...Array(k).fill(a), c, ...Array(k).fill(b), q] as string[]
   const once = yieldOf(1)
   const parts = (k: number): Part[] => {
     const w = [1, k, 1, k, 1]
     let at = 0
     return w.flatMap((n, j) => {
       if (!n) return []
-      const p: Part = { from: at, to: at + n - 1, text: j % 2 && k > 1 ? `${NAMES[j]}${['', '', '²', '³', '⁴'][k]}` : NAMES[j], tone: j % 2 ? 'now' : 'quiet' }
+      const part: Part = { from: at, to: at + n - 1, text: j % 2 && k > 1 ? `${NAMES[j]}${['', '', '²', '³', '⁴'][k]}` : NAMES[j], tone: j % 2 ? 'now' : 'quiet' }
       at += n
-      return [p]
+      return [part]
     })
   }
   const word = yieldOf(i).join('')
   return [
-    { title: 'A parse tree of pacbq', text: 'The rules are S → pRq and R → aRb | c. A long string needs a tall tree.', pic: { tree: { yield: once, depth: 2 } } },
+    { title: `A parse tree of ${letters}`, text: `The rules are S → ${p}R${q} and R → ${a}R${b} | ${c}. A long string needs a tall tree.`, pic: { tree: { yield: once, depth: 2 } } },
     { title: 'A tall tree repeats a variable', text: 'A path longer than the number of variables must use one of them twice. Here it is R.', pic: { tree: { yield: once, depth: 2, tone: 'path' } } },
     { title: 'The two R’s cut the string', text: 'Inside the lower R is x. Between the two R’s are v and y. Outside the upper R are u and z.', pic: { tree: { yield: once, depth: 2, tone: 'cut' }, parts: parts(1) } },
     {
@@ -474,9 +478,153 @@ export function overlapFrames(l: Rel, r: Rel, op: SetOp): MatchFrame[] {
   ]
 }
 
+/* ── Straight or curved ─────────────────────────────────────────────────── */
+
+export const CURVE_GRID = 10
+
+const jump = ([di, dj]: [number, number]) => list([...(di ? [many(di, 'a')] : []), ...(dj ? [many(dj, 'b')] : [])])
+
+export function curveFrames(set: CurveSet, step: [number, number]): MatchFrame[] {
+  const { name, has, first, works } = CURVE[set]
+  const out = leavesAfter(set, step)
+  const spot = (t: number) => `${first[0] + t * step[0]}, ${first[1] + t * step[1]}`
+  const grid = (hops: number): Picture => {
+    const hopped = new Set(Array.from({ length: hops + 1 }, (_, t) => spot(t)))
+    return { grid: { size: CURVE_GRID, at: (i, j) => (hops >= 0 && hopped.has(`${i}, ${j}`) ? (has(i, j) ? 'hop' : 'miss') : has(i, j) ? 'result' : 'none') } }
+  }
+  const frames: MatchFrame[] = [{ title: `All strings aⁱbʲ with ${name}`, text: 'One square is one string. Its column is i and its row is j. The filled squares are in the language.', pic: grid(-1) }]
+  const last = out ?? 3
+  for (let t = 1; t <= last; t++) {
+    const gone = t === out
+    frames.push({ title: `Add ${jump(step)}: now (${spot(t)})`, text: gone ? 'This pair is not in the language.' : 'Still in the language. Pumping adds the same piece again.', pic: grid(t) })
+  }
+  if (works)
+    frames.push(
+      out === null
+        ? { title: 'This jump stays inside for ever', text: 'The set is built from equal steps, so one stack can follow it.', result: 'Context-free.', pic: grid(last), stamp: { ok: true, text: 'Context-free' } }
+        : { title: 'This jump leaves the set', text: `But another one stays inside: add ${jump(works)}. The opponent would choose that one.`, result: 'Context-free. One jump that works is enough.', pic: grid(last), stamp: { ok: true, text: 'Context-free' } },
+    )
+  else frames.push({ title: 'No jump stays on a curve', text: 'Equal jumps run along a straight line. A line meets this curve in at most two squares, so every jump leaves it.', result: 'Not context-free.', pic: grid(last), stamp: { ok: false, text: 'Not context-free' } })
+  return frames
+}
+
+/* ── What the pumping lemma cannot see ──────────────────────────────────── */
+
+export function looseFrames(word: string): MatchFrame[] {
+  if (!word || !looseHas(word))
+    return [
+      { title: word ? `You choose ${word}` : 'You choose the empty string', text: 'The string must be in L and at least p symbols long.', pic: { cells: cellsOf(word) } },
+      { title: 'This string is not allowed', text: word ? 'It is not in L. After an a, the blocks of b, c and d must be equal.' : 'It is too short for any p.', result: 'Choose another one.', pic: { cells: cellsOf(word) }, stamp: { ok: false, text: 'Not a legal choice' } },
+    ]
+  const v = word[0]
+  const s: Split = { at: 0, v: 1, x: 0, y: 0 }
+  const a = v === 'a'
+  return [
+    { title: `You choose ${word}`, text: 'It is in L. Now the opponent cuts it.', pic: { cells: cellsOf(word) } },
+    { title: `The opponent takes v = ${v}, and y is empty`, text: a ? 'The rest, with its equal blocks, is not touched.' : 'There is no a, so the other blocks may have any length.', pic: { cells: pumpCells(word, s, 1), parts: splitParts(word, s) } },
+    { title: 'Write v twice', text: a ? `One more a. b, c and d are still equal, so ${pumped(word, s, 2)} is in L.` : `One more ${v}. Without an a, no block has to equal another.`, pic: { cells: pumpCells(word, s, 2), parts: splitParts(word, s, 2) } },
+    { title: 'Remove v', text: a ? 'One a fewer. If none is left, any lengths are allowed.' : `One ${v} fewer. Still no condition to break.`, pic: { cells: pumpCells(word, s, 0), parts: splitParts(word, s, 0) } },
+    { title: 'You never win this game', text: 'The same cut works for every string of L. So L passes the lemma, and the lemma says nothing about it.', pic: { cells: cellsOf(word) } },
+    { title: 'A filter finds the truth', text: 'Keep only the strings with exactly one a: L ∩ ab*c*d* is abⁿcⁿdⁿ. That is three counts for one stack.', result: 'L is not context-free, although it passes the lemma.', pic: { cells: cellsOf('abbccdd', (i) => (i ? 'ink' : undefined)), over: [[2, 3], [1, 4]].map(([from, to]) => ({ from, to, tone: 'bad' as const })), under: [[4, 5], [3, 6]].map(([from, to]) => ({ from, to, tone: 'bad' as const })) }, stamp: { ok: false, text: 'Not context-free' } },
+  ]
+}
+
+/* ── Deterministic languages ────────────────────────────────────────────── */
+
+export type Deterministic = 'swap' | 'guess' | 'union' | 'reverse'
+
+export function deterministicFrames(op: Deterministic): MatchFrame[] {
+  if (op === 'swap') {
+    const walk = (w: string) => [...w].reduce((h, c) => [...h, h[h.length - 1] + (c === 'a' ? 1 : -1)], [0])
+    const pic = (w: string, tone: Tone): Picture => ({ cells: cellsOf(w), walk: { heights: walk(w), tone } })
+    return [
+      { title: 'No guessing: one run for each string', text: 'A deterministic PDA for aⁿbⁿ reads aabb. The counter ends at 0, so it says yes.', pic: pic('aabb', 'ok'), stamp: { ok: true, text: 'Yes' } },
+      { title: 'On aab it says no', text: 'The counter ends at +1. This is its only run.', pic: pic('aab', 'bad'), stamp: { ok: false, text: 'No' } },
+      { title: 'Swap yes and no', text: 'The same run on aab now says yes, and aabb gets no. That is exactly the complement.', result: 'DCFLs are closed under complement.', pic: pic('aab', 'ok'), stamp: { ok: true, text: 'Closed under complement' } },
+    ]
+  }
+  if (op === 'guess') {
+    const word: Card = { id: 'w', title: 'the string', lines: ['abbcc'], row: 1 }
+    const one: Card = { id: 'one', title: 'guess: a = b?', lines: ['no'], row: 0, uses: ['w'] }
+    const two: Card = { id: 'two', title: 'guess: b = c?', lines: ['yes'], row: 0, uses: ['w'] }
+    return [
+      { title: 'A PDA with guesses has many runs', text: 'This one accepts aⁱbʲcᵏ with i = j or j = k, by guessing which pair to check. abbcc is accepted: one guess says yes.', pic: { cards: [word, one, { ...two, tone: 'ok' }] } },
+      { title: 'After the swap abbcc is still accepted', text: 'Now the other guess says yes. But no string is in a language and in its complement.', result: 'The swap needs a machine without guesses.', pic: { cards: [word, { ...one, lines: ['yes'], tone: 'bad' }, { ...two, lines: ['no'] }] }, stamp: { ok: false, text: 'Only for deterministic machines' } },
+    ]
+  }
+  if (op === 'union') {
+    const a: Card = { id: 'a', title: 'two DCFLs on aⁱbʲcᵏ', lines: ['i ≠ j', 'j ≠ k'], row: 2 }
+    const b: Card = { id: 'b', title: 'their union', lines: ['i ≠ j or j ≠ k'], row: 1, uses: ['a'] }
+    const c: Card = { id: 'c', title: 'complement, blocks in order', lines: ['i = j = k'], row: 0, uses: ['b'] }
+    return [
+      { title: 'Two deterministic languages', text: 'Each one compares a single pair of blocks. No guess is needed.', pic: { cards: [a] } },
+      { title: 'Suppose their union were deterministic', text: 'It is context-free: guess the pair that differs. But can it be done without a guess?', pic: { cards: [a, { ...b, tone: 'now' }] } },
+      { title: 'Then its complement would be too', text: 'Complement is safe for DCFLs, and so is the filter a*b*c*. What is left is aⁿbⁿcⁿ.', pic: { cards: [a, b, { ...c, tone: 'now' }] } },
+      { title: 'aⁿbⁿcⁿ is not even context-free', text: 'So the union is not deterministic.', result: 'DCFLs are not closed under union.', pic: { cards: [a, b, { ...c, tone: 'bad' }] }, stamp: { ok: false, text: 'Not closed' } },
+    ]
+  }
+  const nested = (n: number, from: number): Arc[] => Array.from({ length: n }, (_, k) => ({ from: from + n - 1 - k, to: from + n + k, tone: 'ink' as const }))
+  const twice: Arc[] = [{ from: 2, to: 3 }, { from: 2, to: 4 }, { from: 1, to: 5 }, { from: 1, to: 6 }].map((a) => ({ ...a, tone: 'ink' as const }))
+  const mark = (w: string, at: number) => cellsOf(w, (i) => (i === at ? 'now' : undefined))
+  return [
+    { title: 'The mark comes first: 1', text: '1 means “as many b’s as a’s”. The PDA reads the mark and knows its job: pop one a for each b.', pic: { cells: mark('1aabb', 0), over: nested(2, 1) } },
+    { title: 'The mark comes first: 2', text: '2 means “twice as many b’s”. Again it knows the job before it starts.', pic: { cells: mark('2aabbbb', 0), over: twice } },
+    { title: 'Reverse the string', text: 'Now the b’s come first and the mark comes last.', pic: { cells: mark('bbbbaa2', 6) } },
+    { title: 'After the b’s the job is still unknown', text: 'Should an a pop one b, or two? The mark would tell, but it has not been read.', pic: { cells: cellsOf('bbbbaa2', (i) => (i < 4 ? 'read' : i === 6 ? 'extra' : 'now')), parts: [{ from: 0, to: 3, text: 'pushed' }, { from: 4, to: 5, text: 'pop 1 or 2?' , tone: 'now' }] } },
+    { title: 'A guess solves it, but a DCFL has none', text: 'With a guess the reversed language is still context-free.', result: 'DCFLs are not closed under reversal.', pic: { cells: cellsOf('bbbbaa2') }, stamp: { ok: false, text: 'Not closed' } },
+  ]
+}
+
+/* ── Renaming ───────────────────────────────────────────────────────────── */
+
+export function renameFrames(x: Image, y: Image): MatchFrame[] {
+  const show = (w: string) => w || 'ε'
+  const rule = (p: string, q: string) => [`S → ${p}S${q}`, 'S → ε']
+  const before: Card = { id: 'g', title: 'L = aⁿbⁿ', lines: rule('a', 'b'), row: 0 }
+  const after: Card = { id: 'h', title: 'h(L)', lines: rule(x, y), row: 0 }
+  const word = x + x + y + y
+  const parts: Part[] = [...(x ? [{ from: 0, to: 2 * x.length - 1, text: 'from aa' }] : []), ...(y ? [{ from: 2 * x.length, to: word.length - 1, text: 'from bb' }] : [])]
+  const pow = (w: string) => (w.length > 1 ? `(${w})ⁿ` : w ? `${w}ⁿ` : '')
+  const regular = renamedRegular(x, y)
+  const name = !x && !y ? '{ε}' : `${pow(x)}${pow(y)}`
+  return [
+    { title: 'Start with a grammar for L', text: 'It writes one a and one b together.', pic: { cards: [before] } },
+    { title: `Write ${show(x)} for every a and ${show(y)} for every b`, text: 'Change the letters inside the rules. The variables stay, so the result is a grammar again.', pic: { cards: [before, { ...after, tone: 'now' }] } },
+    {
+      title: `aabb becomes ${show(word)}`,
+      text: `h(L) is ${name}. ${!regular ? 'The two sides still have to match.' : !x && !y ? 'Every letter is erased.' : !x || !y ? 'One side is erased, so nothing is left to compare.' : 'Both sides use the same word, so only an even number of copies is asked for.'}`,
+      result: regular ? 'Context-free, and even regular.' : 'Context-free.',
+      pic: { cards: [before, after], cells: cellsOf(word), parts },
+      stamp: { ok: true, text: regular ? 'Regular' : 'Context-free' },
+    },
+  ]
+}
+
 /* ── Prefixes ───────────────────────────────────────────────────────────── */
 
+/** Prefixes of w c wᴿ: the marker decides how much of the ending is still open. */
+function markerFrames(u: string): MatchFrame[] {
+  const v = ending('marker', u)
+  const at = u.indexOf('c')
+  const pairs = (full: string, upto: number): Arc[] => {
+    const c = full.indexOf('c')
+    return c < 0 ? [] : Array.from({ length: Math.max(0, upto - c - 1) }, (_, k) => ({ from: c - 1 - k, to: c + 1 + k, tone: 'ink' as const })).filter((a) => a.from >= 0)
+  }
+  const good = at < 0 ? u.length : [...u.slice(at + 1)].findIndex((ch, k) => ch !== u[at - 1 - k])
+  const wrongAt = at >= 0 && good >= 0 ? at + 1 + good : -1
+  const out: MatchFrame[] = [
+    { title: u ? `Take u = ${u}` : 'Take the empty string', text: 'Is u the start of some string w c wᴿ?', pic: { cells: cellsOf(u) } },
+    at < 0
+      ? { title: 'There is no c yet', text: 'So u is a part of w, and the rest is still ours to choose.', pic: { cells: cellsOf(u, () => 'now') } }
+      : { title: 'The c has been read', text: v === null ? 'Now every symbol must mirror one before the c. Here one does not.' : 'Now every symbol must mirror one before the c. So far all of them do.', pic: { cells: cellsOf(u, (i) => (i === wrongAt ? 'bad' : i === at ? 'now' : 'read')), over: pairs(u, wrongAt < 0 ? u.length : wrongAt) } },
+  ]
+  if (v === null) return [...out, { title: 'No ending helps', text: 'What stands after the c cannot be changed any more.', result: 'Not in init(L).', pic: { cells: cellsOf(u, (i) => (i === wrongAt ? 'bad' : 'read')), over: pairs(u, wrongAt) }, stamp: { ok: false, text: 'Not a prefix' } }]
+  const full = u + v
+  return [...out, { title: v ? `Add ${v}` : 'Add nothing', text: `${full} is w c wᴿ with w = ${full.slice(0, full.indexOf('c')) || 'ε'}.`, result: at < 0 ? 'u is in init(L), like every string without a c.' : 'u is in init(L).', pic: { cells: [...cellsOf(u), ...[...v].map((ch, i): Cell => ({ id: `v${i}`, ch, tone: 'extra' }))], over: pairs(full, full.length) }, stamp: { ok: true, text: 'A prefix' } }]
+}
+
 export function prefixFrames(lang: PrefixLanguage, u: string): MatchFrame[] {
+  if (lang === 'marker') return markerFrames(u)
   const heights = [0]
   for (const c of u) heights.push(heights[heights.length - 1] + (c === 'a' ? 1 : -1))
   const d = heights[u.length]
@@ -500,6 +648,57 @@ export function prefixFrames(lang: PrefixLanguage, u: string): MatchFrame[] {
     })
   }
   return out
+}
+
+/* ── One rule used again and again ──────────────────────────────────────── */
+
+/** S → vSy | x, with the rule S → vSy used `times` times. */
+export function growFrames(v: string, y: string, x: string, times: number): MatchFrame[] {
+  const row = (k: number, mid: string, tone: Cell['tone'], fresh = false): Cell[] => [
+    ...Array.from({ length: k }, (_, t) => [...v].map((ch, j): Cell => ({ id: `v${t}-${j}`, ch, tone: fresh && t === k - 1 ? 'now' : undefined }))).flat(),
+    ...[...mid].map((ch, j): Cell => ({ id: `m${j}`, ch, tone })),
+    ...Array.from({ length: k }, (_, t) => [...y].map((ch, j): Cell => ({ id: `y${k - 1 - t}-${j}`, ch, tone: fresh && t === 0 ? 'now' : undefined }))).flat(),
+  ]
+  const word = v.repeat(times) + x + y.repeat(times)
+  const [a, b] = [v.length * times, y.length * times]
+  const sup = ['⁰', '', '²', '³', '⁴'][times]
+  const parts: Part[] = [...(a ? [{ from: 0, to: a - 1, text: `v${sup}`, tone: 'now' as const }] : []), { from: a, to: a + x.length - 1, text: 'x' }, ...(b ? [{ from: a + x.length, to: a + x.length + b - 1, text: `y${sup}`, tone: 'now' as const }] : [])]
+  return [
+    { title: 'Start with S', text: `The rules are S → ${v}S${y} and S → ${x}.`, pic: { cells: row(0, 'S', 'ink') } },
+    ...Array.from({ length: times }, (_, k): MatchFrame => ({ title: `Use S → ${v}S${y}`, text: `${v ? `One more ${v} on the left` : 'Nothing on the left'}, ${y ? `one more ${y} on the right` : 'nothing on the right'}. S is still there.`, pic: { cells: row(k + 1, 'S', 'ink', true) } })),
+    { title: `End with S → ${x}`, text: `v = ${v || 'ε'} and y = ${y || 'ε'}. The string is ${word}.`, result: 'Every number of copies gives a string of the language.', pic: { cells: row(times, x, undefined), parts } },
+  ]
+}
+
+/* ── Sift: which strings pass a regular filter ──────────────────────────── */
+
+export function siftFrames(from: string, words: string[], filter: string, left: string): MatchFrame[] {
+  const passes = new RegExp(`^(?:${filter})$`)
+  const cards = (tone: (w: string) => Tone | undefined, lines: (w: string) => string): Card[] => words.map((w, i) => ({ id: `w${i}`, lines: [w || 'ε', lines(w)], row: Math.floor(i / 3), tone: tone(w) }))
+  const kept = words.filter((w) => passes.test(w))
+  return [
+    { title: `Some strings of ${from}`, text: 'They belong to the language in this form, before any filter.', pic: { cards: cards(() => undefined, () => ' ') } },
+    { title: `Filter with ${filter}`, text: `Keep a string only when it also fits ${filter}. A DFA can check that.`, pic: { cards: cards((w) => (passes.test(w) ? 'now' : undefined), (w) => (passes.test(w) ? 'stays' : 'out')) } },
+    { title: `Left: ${left}`, text: `Here ${list(kept.map((w) => w || 'ε'))}.`, result: 'If this is not context-free, the language before the filter was not either.', pic: { cards: cards((w) => (passes.test(w) ? 'ok' : undefined), (w) => (passes.test(w) ? 'stays' : 'out')) }, stamp: { ok: true, text: left } },
+  ]
+}
+
+/* ── Quotient: cut an ending off ────────────────────────────────────────── */
+
+/** aⁿbⁿ with endings of `least` or more b's cut off. */
+export function cutFrames(n: number, least: 0 | 1): MatchFrame[] {
+  const word = 'a'.repeat(n) + 'b'.repeat(n)
+  const left = (k: number) => word.slice(0, word.length - k) || 'ε'
+  const cuts = Array.from({ length: n + 1 - least }, (_, i) => i + least)
+  return [
+    { title: `Take ${word} from L`, text: `Cut off any ending that is in R = ${least ? 'bb*' : 'b*'}. What stays in front is in L / R.`, pic: { cells: cellsOf(word) } },
+    ...cuts.map((k): MatchFrame => ({
+      title: k ? `Cut ${many(k, 'b')}: ${left(k)} is left` : `Cut nothing: ${left(0)} is left`,
+      text: k ? `The ending ${'b'.repeat(k)} is in R.` : 'The empty ending is in b*, so the whole string stays.',
+      pic: { cells: cellsOf(word, (i) => (i >= word.length - k ? 'extra' : undefined)), parts: [{ from: 0, to: word.length - k - 1, text: 'in L / R', tone: 'now' }, ...(k ? [{ from: word.length - k, to: word.length - 1, text: 'cut' }] : [])] },
+    })),
+    { title: least ? 'Always fewer b’s than a’s' : 'At most as many b’s as a’s', text: `From this string: ${list(cuts.map(left))}. Every n gives such a list.`, result: `L / R is all aⁿbᵏ with k ${least ? '<' : '≤'} n: context-free.`, pic: { cells: cellsOf(word) }, stamp: { ok: true, text: least ? 'k < n' : 'k ≤ n' } },
+  ]
 }
 
 /* ── Program the stack (build it yourself) ──────────────────────────────── */

@@ -1,0 +1,17 @@
+{
+ "kind": "matching",
+ "figure": "sift",
+ "title": "Sort the letters with a filter",
+ "hint": "Only the strings in the order a, b, c stay.",
+ "from": "strings with equal counts",
+ "words": [
+  "abc",
+  "cab",
+  "bca",
+  "aabbcc",
+  "abcabc",
+  "ccbbaa"
+ ],
+ "filter": "a*b*c*",
+ "left": "aⁿbⁿcⁿ"
+}

@@ -58,10 +58,11 @@ text.mt-num { font-weight: 500; fill: var(--text-2); }
 /* rules, trees, the grid */
 .mt-card { fill: var(--surface-3); }
 .mt-card[data-tone='now'] { fill: var(--fig-accent); }
+.mt-card[data-tone='ok'] { fill: var(--ok); }
 .mt-card[data-tone='bad'] { fill: var(--err); }
-.mt-card-line:is([data-tone='now'], [data-tone='bad']) { fill: var(--fig-on-ink); }
+.mt-card-line:is([data-tone='now'], [data-tone='ok'], [data-tone='bad']) { fill: var(--fig-on-ink); }
 text.mt-card-title { font-family: var(--fig-sans); font-weight: 500; fill: var(--text-2); }
-.mt-card:is([data-tone='now'], [data-tone='bad']) + text.mt-card-title { fill: var(--fig-on-ink); }
+.mt-card:is([data-tone='now'], [data-tone='ok'], [data-tone='bad']) + text.mt-card-title { fill: var(--fig-on-ink); }
 .mt-join, .mt-branch { stroke: var(--fig-quiet); stroke-width: 1.5; }
 .mt-branch[data-tone='ink'] { stroke: var(--fig-ink); stroke-width: 2.5; }
 .mt-branch[data-tone='now'] { stroke: var(--fig-accent); stroke-width: 2; }
@@ -74,6 +75,8 @@ text.mt-node-name[data-tone='on'] { fill: var(--fig-on-ink); }
 .mt-sq[data-tone='two'] { stroke: var(--fig-accent); }
 .mt-sq[data-tone='both'] { fill: var(--fig-faint); stroke: var(--fig-accent); }
 .mt-sq[data-tone='result'] { fill: var(--fig-ink); }
+.mt-sq[data-tone='hop'] { fill: var(--fig-accent); }
+.mt-sq[data-tone='miss'] { fill: transparent; stroke: var(--err); stroke-dasharray: 4 3; }
 .mt-sq[data-tone='gone'] { fill: var(--fig-wash); stroke: var(--fig-faint); }
 
 :root[data-ui='ink'] .am .mt-stamp { min-height: 22px; margin: 0; font: 600 14px/22px var(--fig-sans); text-align: center; color: var(--text-2); }
@@ -81,6 +84,7 @@ text.mt-node-name[data-tone='on'] { fill: var(--fig-on-ink); }
 :root[data-ui='ink'] .am .mt-stamp[data-ok='false'] { color: var(--err); }
 
 /* controls of its own */
+.mt-swap { display: inline-flex; align-items: center; gap: 8px; }
 [data-figure] > * { min-width: 0; }
 .mt-seg-wrap { max-width: 100%; }
 .mt-seg-wrap .am-seg { flex-wrap: wrap; }

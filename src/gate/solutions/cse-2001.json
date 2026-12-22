@@ -259,6 +259,7 @@
           "reason": "False: closure under complement plus union would give closure under intersection."
         }
       ],
+      "shortcut": "A PDA may **guess**. So “or” is easy, while “and” and “not” are not promised, and a machine without guesses is weaker. Only B, the union, is left.\n\n- **Works when:** the statement is about all context-free languages.\n- **Fails when:** it is about deterministic ones. There “not” is safe and “or” is not.",
       "verification": "Standard closure results (Hopcroft–Ullman)."
     },
     "cse-2001-a-6": {

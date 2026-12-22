@@ -6083,7 +6083,7 @@
           "reason": "Push for $a, b$; pop for $c, d$ — one counter. Grammar $S \\to aSd \\mid T \\mid V$, $T \\to aTc \\mid U$, $V \\to bVd \\mid U$, $U \\to bUc \\mid \\epsilon$."
         }
       ],
-      "shortcut": "Draw arcs between the blocks each constraint links. Equalities of sums (A, D) are a single counter — CFL. Arcs that nest (C: $a$–$d$ outside $b$–$c$) — CFL. Arcs that cross (B: $a$–$c$ and $b$–$d$) — not CFL.",
+      "shortcut": "A and D are single equations: yes at sight. Only “and” can hurt, so write B and C as brackets. C is `( [ ] )`, closed properly. B is `( [ ) ]`, crossed. So A, C, D.\n\n- **Works when:** both pairs in the “and” can grow without limit.\n- **Fails when:** one count is limited. With $i = k$ and $j = \\ell \\le 5$ the brackets still cross, but the states remember $j$: context-free.",
       "pitfalls": [
         "Rejecting (A) because $a$ and $c$ both \"add\" and are not adjacent — a signed counter does not care where the $+1$ and $-1$ symbols are.",
         "Treating the question as single-answer: it is multiple-select (three constraints work)."

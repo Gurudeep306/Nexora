@@ -1,0 +1,11 @@
+{
+ "kind": "matching",
+ "figure": "closure",
+ "title": "One new rule for each step",
+ "hint": "Go through the three operations.",
+ "ops": [
+  "union",
+  "concat",
+  "star"
+ ]
+}

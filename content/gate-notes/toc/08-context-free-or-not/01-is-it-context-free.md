@@ -6,7 +6,7 @@ title: "Is it context-free? The patterns"
 order: 1
 prerequisites: [dfa]
 pyq_topics: [toc/cfg, toc/pumping]
-est_minutes: 60
+est_minutes: 70
 difficulty: core
 status: published
 needs_review: false
@@ -18,7 +18,7 @@ updated: "2026-12-22"
 ---
 
 GATE writes a language in set notation and asks: *is it context-free?* You rarely need a grammar or a
-proof. You need to see what one stack has to do. There are five patterns, and each one is decided at
+proof. You need to see what one stack has to do. There are six patterns, and each one is decided at
 sight.
 
 ## One stack, one job at a time
@@ -37,6 +37,7 @@ of the stack. To compare with something deeper, you must first throw away what l
 | a word, then the same word | no | $ww$ |
 | one letter, lengths in equal steps | yes, even regular | $a^{3n+2}$ |
 | one letter, growing gaps | no | $a^{n^2}$ |
+| a square or a product of counts | no | $a^n b^{n^2}$ |
 :::
 
 ## One balance of counts
@@ -67,8 +68,73 @@ At the end, accept when the score is not negative.
 :::
 ::::
 
+:::trick{#trick-same-sign title="All signs the same: no stack at all" depth="quick"}
+Move all counts to one side and the number to the other. If every count has the **same sign**, the language is even **regular**.
+
+- **Works when:** the right side is a fixed number and the counts are only added: $2i + 3j \le 20$.
+- **Fails when:** one sign differs. $i - j = 3$ also has a fixed number, but it needs the stack: not regular.
+- **Example:** $\{a^i b^j c^k : i + j + k = 10\}$ has finitely many strings: regular.
+:::
+
 :::machine{#try-jobs spec="toc-08-try-stack-jobs" depth="quick"}
 :::
+::::example{#ex-more-twice view="row" level="easy" title="Two b’s for every a" adds="one a can be worth two pushes" depth="quick"}
+Is $\{a^i b^j : j = 2i\}$ context-free? Is it regular?
+
+:::step{why="Bring both counts to one side."}
+$2i - j = 0$. Each `a` adds 2, each `b` takes 1.
+:::
+
+:::step{why="A regular language would need only finitely many different scores."}
+After $a^i$ the score is $2i$. It can be any even number, so finitely many states are not enough.
+:::
+
+:::answer
+Context-free, **not regular**.
+:::
+
+:::machine{#fig-ex-more-twice spec="toc-08-ex-more-twice" depth="quick"}
+:::
+::::
+
+::::example{#ex-more-against-two view="row" level="medium" title="One block against the other two" adds="two different letters may pop the same stack" depth="quick"}
+Is $\{0^i 1^j 2^k : i > j + k\}$ context-free?
+
+:::step{why="There is one inequality, although three counts are in it."}
+Write $i - j - k > 0$.
+:::
+
+:::step{why="Pushing only happens in the first block."}
+Push for every `0`. Pop for every `1` and every `2`. At the end something must be left.
+:::
+
+:::answer
+**Yes**, and even deterministic: the PDA never has to guess.
+:::
+
+:::machine{#fig-ex-more-against-two spec="toc-08-ex-more-against-two" depth="quick"}
+:::
+::::
+
+::::example{#ex-unequal-with-twos view="row" level="gate" title="“Not equal” in the middle of three blocks" adds="“not equal” is as easy as “equal”, and so is the complement" depth="quick"}
+Is $\{a^i b^j c^k : 2i + k \ne 2j\}$ context-free? Is its complement context-free?
+
+:::step{why="The sign ≠ does not change the work of the stack."}
+The score is $2i - 2j + k$. Accept when it does not end at 0.
+:::
+
+:::step{why="The complement has two kinds of strings."}
+Either the blocks are out of order, which is regular, or $2i + k = 2j$, which is one balance.
+:::
+
+:::answer
+**Both** are context-free. One signed counter decides them, so both are deterministic.
+:::
+
+:::machine{#fig-ex-unequal-with-twos spec="toc-08-ex-unequal-with-twos" depth="quick"}
+:::
+::::
+
 :::pyq{id="cse-2013-cs-32" view="row" title="Unequal outer blocks of 0s" tests="fig-balance" depth="quick"}
 :::
 :::pyq{id="cse-2010-cs-40" view="row" title="Four conditions on 0ⁱ1ʲ" tests="fig-balance,ex-balance" depth="quick"}
@@ -112,10 +178,90 @@ The arcs $a$ to $b$ and $b$ to $c$ stand side by side.
 :::
 ::::
 
+:::trick{#trick-brackets title="Write the pairs as brackets" depth="quick"}
+Give each pair its own bracket: `(` for the first block, `)` for its partner. Properly closed brackets: context-free. `( [ ) ]`: not.
+
+- **Works when:** each block belongs to one pair, and both pairs can grow without limit.
+- **Fails when:** there is only **one** equation. $i + k = j + \ell$ is one balance: context-free, whatever arcs you draw.
+- **Example:** $a^m b^n c^n d^m$ is `( [ ] )`: yes. $a^m b^n c^m d^n$ is `( [ ) ]`: no.
+:::
+
 :::trap{#trap-pairs title="Two conditions are not the problem" depth="quick"}
 $m = n$ and $p = q$ on $a^m b^n c^p d^q$ is context-free: the pairs stand side by side. $m = p$ and
 $n = q$ is not: they cross. Look at the **places**, not at the number of conditions.
 :::
+
+::::example{#ex-side-by-side view="row" level="easy" title="Two pairs, one after the other" adds="arcs side by side use the stack one after the other" depth="quick"}
+Is $\{a^n b^n c^m d^m\}$ context-free?
+
+:::step{why="Draw one arc for each pair."}
+a to b, and c to d. The first pair is closed before the second one opens.
+:::
+
+:::answer
+**Yes.** It is $\{a^n b^n\}$ followed by $\{c^m d^m\}$.
+:::
+
+:::machine{#fig-ex-side-by-side spec="toc-08-ex-side-by-side" depth="quick"}
+:::
+::::
+
+::::example{#ex-outer-pair-only view="row" level="medium" title="Only the outer blocks must match" adds="free blocks between a pair are simply read past" depth="quick"}
+Is $\{a^i b^j c^k d^\ell : i = \ell\}$ context-free?
+
+:::step{why="A free block needs no stack."}
+Push the a's, read all b's and c's without touching the stack.
+:::
+
+:::step{why="The a's are still there, untouched."}
+Pop one a for every d.
+:::
+
+:::answer
+**Yes.** The length of what lies between a pair does not matter.
+:::
+
+:::machine{#fig-ex-outer-pair-only spec="toc-08-ex-outer-pair-only" depth="quick"}
+:::
+::::
+
+::::example{#ex-chain-of-equals view="row" level="gate" title="Two arcs that share a block" adds="a block with two partners is as bad as a crossing" depth="quick"}
+Is $\{a^i b^j c^k d^\ell : i = k \text{ and } k = \ell\}$ context-free?
+
+:::step{why="The arcs do not cross, but one block has two partners."}
+a to c, and c to d. The c's are needed twice.
+:::
+
+:::step{why="Put the free block to 0."}
+With $j = 0$ the rest is $a^n c^n d^n$: three counts tied together.
+:::
+
+:::answer
+**No.** Arcs may nest or stand side by side, but each block may have only one partner.
+:::
+
+:::machine{#fig-ex-chain-of-equals spec="toc-08-ex-chain-of-equals" depth="quick"}
+:::
+::::
+
+::::example{#ex-crossing-or view="row" level="gate" title="Crossing pairs joined by “or”" adds="“or” lets the PDA guess and check one pair only" depth="quick"}
+Is $\{a^i b^j c^k d^\ell : i = k \text{ or } j = \ell\}$ context-free?
+
+:::step{why="“Or” is a union."}
+Split it: strings with $i = k$, together with strings with $j = \ell$.
+:::
+
+:::step{why="Each half has one arc only."}
+Guess at the start which condition to check. Ignore the other two blocks.
+:::
+
+:::answer
+**Yes.** With “and” the same two pairs would cross, and the answer would be no.
+:::
+
+:::machine{#fig-ex-crossing-or spec="toc-08-ex-crossing-or" depth="quick"}
+:::
+::::
 
 :::pyq{id="cse-2026-2-cs-38" view="row" title="Which conditions keep aⁱbʲcᵏdˡ context-free?" tests="fig-arcs,trap-pairs" depth="quick"}
 :::
@@ -158,6 +304,64 @@ Six states count the c's from 0 to 5. The stack is not needed.
 
 :::answer
 **Yes**, context-free. Only counts that can grow without limit fight for the stack.
+:::
+::::
+
+:::trick{#trick-zero title="Set one count to 0" depth="quick"}
+Drop one block. If what is left is **not** context-free, the whole language is not either.
+
+- **Works when:** the rest is a known bad pattern. Dropping a block is a filter with a regular language, so it is allowed.
+- **Fails when:** the rest is harmless. $a^n b^n c^n$ with $n = 0$ is only $\varepsilon$. That proves nothing: the language is still not context-free.
+- **Example:** $a^n b^n c^n d^q$ with $q \ne n$: put $q = 0$ and $a^n b^n c^n$ with $n \ge 1$ is left. Not context-free.
+:::
+
+::::example{#ex-third-is-free view="row" level="easy" title="The third block is free" adds="three blocks are not three counts" depth="quick"}
+Is $\{a^n b^n c^m\}$ context-free?
+
+:::step{why="Three blocks are not yet three counts."}
+Only a and b are tied. $m$ appears once, so the c's are free.
+:::
+
+:::answer
+**Yes**: $a^n b^n$ followed by $c^*$.
+:::
+
+:::machine{#fig-ex-third-is-free spec="toc-08-ex-third-is-free" depth="quick"}
+:::
+::::
+
+::::example{#ex-bounded-n view="row" level="medium" title="aⁿbⁿcⁿ with a limit" adds="a limit on n makes any pattern finite" depth="quick"}
+Is $\{a^n b^n c^n : n \le 1000\}$ context-free?
+
+:::step{why="Look at how many strings there are."}
+One string for each $n$ from 0 to 1000: that is 1001 strings.
+:::
+
+:::step{why="A finite language is always regular."}
+A very large DFA can simply list them.
+:::
+
+:::answer
+**Yes**, and even **regular**. The pattern only hurts when $n$ has no limit.
+:::
+::::
+
+::::example{#ex-double-middle view="row" level="gate" title="A fixed ratio does not help" adds="the same n in two pairs is a third count" depth="quick"}
+Is $\{a^n b^{2n} c^n\}$ context-free? It looks like $a^n b^n$ followed by $b^n c^n$.
+
+:::step{why="Compare with the case that works."}
+$a^m b^{m+n} c^n$ splits into two independent pairs. Here both parts of the b's must use the **same** $n$.
+:::
+
+:::step{why="One number controls three growing blocks."}
+Whatever window you pump, at least one block keeps its old length.
+:::
+
+:::answer
+**No.** $a^m b^m b^n c^n$ is context-free, but asking for $m = n$ is a third count.
+:::
+
+:::machine{#fig-ex-double-middle spec="toc-08-ex-double-middle" depth="quick"}
 :::
 ::::
 
@@ -212,9 +416,69 @@ So the even strings that are not copies are $AB \cup BA$, where $A \to cAc \mid 
 symbols $c$. In the other direction, any such $PQ$ has different symbols at places $i$ and $n + i$.
 :::
 
+:::trick{#trick-swallow title="Make w one symbol, let x swallow the rest" depth="quick"}
+When a free $x$ stands inside, give it all symbols of $w$ except the outermost one. Often only the ends are left to compare.
+
+- **Works when:** the symbols you hand over touch $x$ on both sides, as in $w x w^R$.
+- **Fails when:** the second $w$ is not reversed. $w x w$ contains `abbab`, whose first and last symbols differ. It is not regular.
+- **Example:** $\{w x w^R : w, x \in \{a,b\}^+\}$ is “first symbol = last symbol, length at least 3”: regular.
+:::
+
+::::example{#ex-odd-palindromes view="row" level="easy" title="Palindromes of every length" adds="the middle of a palindrome may be one symbol" depth="quick"}
+Is the set of **all** palindromes over $\{a, b\}$ context-free?
+
+:::step{why="The first symbol must equal the last one, and so on inwards."}
+$S \to aSa \mid bSb$ writes both ends together.
+:::
+
+:::step{why="The middle may be empty or one symbol."}
+Add $S \to a \mid b \mid \varepsilon$.
+:::
+
+:::answer
+**Yes.** One grammar covers even and odd lengths.
+:::
+
+:::machine{#fig-ex-odd-palindromes spec="toc-08-ex-odd-palindromes" depth="quick"}
+:::
+::::
+
+::::example{#ex-short-copies view="row" level="medium" title="Copies of a word of length 3" adds="a copy of fixed length needs no queue" depth="quick"}
+Is $\{ww : w \in \{a,b\}^*,\ \lvert w\rvert = 3\}$ context-free?
+
+:::step{why="Count the strings before you use a pattern."}
+There are $2^3 = 8$ words $w$, so 8 strings $ww$.
+:::
+
+:::answer
+**Yes**, finite and so regular. The copy needs a queue only when $w$ can grow.
+:::
+
+:::machine{#fig-ex-short-copies spec="toc-08-ex-short-copies" depth="quick"}
+:::
+::::
+
+::::example{#ex-three-mirrors view="row" level="gate" title="A word, its reverse, and the word again" adds="a stack is empty after one comparison" depth="quick"}
+Is $\{w\,w^R\,w : w \in \{0,1\}^*\}$ context-free?
+
+:::step{why="Each neighbouring pair is a palindrome, but the middle part is used twice."}
+After $w w^R$ is checked the stack is empty. Nothing is left to compare the last $w$ with.
+:::
+
+:::step{why="Confirm it with one string."}
+Take $w = 0^p1^p$, so $s = 0^p\,1^{2p}\,0^{2p}\,1^p$. A short window changes at most two neighbouring blocks, and the ratio $1 : 2 : 2 : 1$ breaks.
+:::
+
+:::answer
+**No.** It is the word version of three counts.
+:::
+::::
+
 :::pyq{id="cse-2022-cs-38" view="row" title="ww, aⁿbⁿcᵐ and aᵐbⁿcⁿ: what is false?" tests="fig-copy,fig-three" depth="quick"}
 :::
 :::pyq{id="cse-2020-cs-32" view="row" title="wxyx, and halves that differ" tests="fig-copy,why-not-copy" depth="quick"}
+:::
+:::pyq{id="cse-1994-a-18" view="row" title="What can a grammar not check?" tests="fig-copy" depth="quick"}
 :::
 :::practice{id="nx-toc-08-01-q06" view="row" title="With a marker in the middle" depth="quick"}
 :::
@@ -249,6 +513,14 @@ If this were context-free, the primes together with 0 and 1 would be regular. Th
 :::
 ::::
 
+:::trick{#trick-star title="One letter under a star is always regular" depth="quick"}
+See a star around a one-letter language? Answer **regular**, whatever the lengths inside are.
+
+- **Works when:** there is one letter only and the star is outside: sums of lengths settle into equal steps.
+- **Fails when:** there are two letters. $\{a^n b^n\}^*$ is not regular. Without the star, $a^p$ for primes $p$ is not even context-free.
+- **Example:** $\{a^p : p \text{ prime}\}^*$ has every length except 1, because sums of 2s and 3s reach all of them.
+:::
+
 :::trap{#trap-one-letter title="“Context-free but not regular” over one letter" depth="quick"}
 Over a **one-letter** alphabet, every context-free language is regular. So an option that says
 “context-free but not regular” about $a^{\ldots}$ is always wrong.
@@ -265,6 +537,52 @@ accepted.
 So $L$ is a finite set together with at most $K$ sequences of equal step $K$. That is regular.
 :::
 
+::::example{#ex-equal-steps view="row" level="easy" title="Lengths 2, 5, 8, 11, …" adds="a constant gap means a cycle of states" depth="quick"}
+Is $\{a^{3n+2} : n \ge 0\}$ regular?
+
+:::step{why="Look at the gaps between the lengths."}
+Every gap is 3, so a cycle of 3 states counts the remainder.
+:::
+
+:::answer
+**Yes**, regular, and so context-free.
+:::
+
+:::machine{#fig-ex-equal-steps spec="toc-08-ex-equal-steps" depth="quick"}
+:::
+::::
+
+::::example{#ex-powers-of-two view="row" level="medium" title="Lengths 1, 2, 4, 8, …" adds="growing gaps beat every fixed step" depth="quick"}
+Is $\{a^{2^n} : n \ge 0\}$ context-free?
+
+:::step{why="Look at the gaps."}
+They are 1, 2, 4, 8, … and grow without limit.
+:::
+
+:::step{why="Pumping adds a step of at most p."}
+From a large power $2^n > p$, one step lands before $2^{n+1}$: in the gap.
+:::
+
+:::answer
+**No**, neither regular nor context-free.
+:::
+
+:::machine{#fig-ex-powers-of-two spec="toc-08-ex-powers-of-two" depth="quick"}
+:::
+::::
+
+::::example{#ex-square-plus-free view="row" level="gate" title="A square plus something free" adds="a free summand can hide the square" depth="quick"}
+Is $\{a^{n^2 + m} : n, m \ge 0\}$ context-free?
+
+:::step{why="Before you say “square, so no”, try the smallest n."}
+With $n = 0$ the length is $m$, and $m$ is any number.
+:::
+
+:::answer
+**Yes**, it is $a^*$: regular. The free $m$ fills every gap.
+:::
+::::
+
 :::pyq{id="cse-2017-2-cs-40" view="row" title="Four languages, four claims" tests="fig-lengths,trap-one-letter,fig-three" depth="quick"}
 :::
 :::pyq{id="cse-2008-cs-9" view="row" title="Prime lengths" tests="fig-lengths,trap-one-letter" depth="quick"}
@@ -274,6 +592,102 @@ So $L$ is a finite set together with at most $K$ sequences of equal step $K$. Th
 :::practice{id="nx-toc-08-01-q09" view="row" title="Context-free but not regular?" depth="quick"}
 :::
 
+## A square, a power or a product of counts
+
+**Spot it:** counts are multiplied or raised: $j = i^2$, $j = 2^i$, $k = i \cdot j$.
+
+Pumping adds the same few symbols again and again. In a picture of all pairs $(i, j)$, that is one jump repeated along
+a **straight line**. A curve cannot hold such a line.
+
+:::machine{#fig-curve spec="toc-08-straight-or-curved" depth="quick"}
+:::
+
+**Rule:** a square, a power or a product that ties growing counts together: not context-free.
+
+::::example{#ex-product level="gate" title="A product that is not one" depth="quick"}
+Is $\{a^m b^n : m \cdot n \text{ is even}\}$ context-free?
+
+:::step{why="Say the condition without the multiplication."}
+$m \cdot n$ is even exactly when $m$ is even **or** $n$ is even.
+:::
+
+:::answer
+**Yes**, and it is even **regular**. Four states remember both remainders.
+:::
+::::
+
+:::trick{#trick-fake-product title="Is the product real?" depth="quick"}
+Ask what the product is compared with. A fixed number or a remainder leaves only finitely many cases: **regular**.
+
+- **Works when:** the other side is fixed: $ij = 12$, $ij$ is even, $ij \le 5$.
+- **Fails when:** the other side is a count that grows. $a^i b^j c^{ij}$ is not context-free.
+- **Example:** $\{a^i b^j : ij = 12\}$ has six strings, one for each way to write 12 as a product.
+:::
+
+:::proof{#why-curve of="aⁿ with n² b’s is not context-free" depth="deep"}
+Let $L = \{a^i b^{i^2}\}$ and take a long string of $L$. Pumping $v$ and $y$ stays in $L$, so neither piece mixes the two
+letters. Together they add $x$ a's and $y$ b's each time, with $x + y \ge 1$.
+
+So all pairs $(i + tx,\; i^2 + ty)$ for $t = 0, 1, 2, \ldots$ satisfy the condition. They are infinitely many points on one
+straight line. But a line meets the curve $j = i^2$ in at most two points. Contradiction.
+:::
+
+::::example{#ex-straight-line view="row" level="easy" title="A straight line on the grid" adds="one repeating jump gives the grammar rule" depth="quick"}
+Which jump keeps $\{a^i b^j : j = 2i\}$ going for ever?
+
+:::step{why="One more a needs two more b's."}
+The jump is 1 a and 2 b's: from $(0,0)$ to $(1,2)$, $(2,4)$, $(3,6)$ and on.
+:::
+
+:::answer
+Add `a` in front and `bb` behind: $S \to aSbb \mid \varepsilon$. Context-free.
+:::
+
+:::machine{#fig-ex-straight-line spec="toc-08-ex-straight-line" depth="quick"}
+:::
+::::
+
+::::example{#ex-between-two-lines view="row" level="medium" title="Between two straight lines" adds="a choice of two rules fills the space between two lines" depth="quick"}
+Is $\{a^i b^j : i \le j \le 2i\}$ context-free?
+
+:::step{why="Two conditions, but both speak about the same pair of blocks."}
+Each a may be paid with one b or with two b's.
+:::
+
+:::step{why="Write exactly that as rules."}
+$S \to aSb \mid aSbb \mid \varepsilon$.
+:::
+
+:::answer
+**Yes.** Two inequalities are fine when one pairing satisfies both.
+:::
+
+:::machine{#fig-ex-between-two-lines spec="toc-08-ex-between-two-lines" depth="quick"}
+:::
+::::
+
+::::example{#ex-false-square view="row" level="gate" title="Two squares that cancel" adds="simplify the condition before you judge it" depth="quick"}
+Which are context-free: $L_1 = \{a^i b^j : i^2 = j^2\}$ and $L_2 = \{a^i b^j : j = 2^i\}$?
+
+:::step{why="Counts are never negative, so the squares can be removed."}
+$i^2 = j^2$ is the same as $i = j$. So $L_1 = \{a^n b^n\}$.
+:::
+
+:::step{why="This one cannot be simplified."}
+$j = 2^i$ is a curve, and equal jumps leave it.
+:::
+
+:::answer
+Only $L_1$.
+:::
+
+:::machine{#fig-ex-false-square spec="toc-08-ex-false-square" depth="quick"}
+:::
+::::
+
+:::practice{id="nx-toc-08-01-q10" view="row" title="Real products and false ones" depth="quick"}
+:::
+
 :::summary{#summary title="On one screen" depth="quick"}
 - One equation or inequality between counts: context-free, in any order of blocks.
 - Draw the arcs. Nested or side by side: yes. Crossing: no.
@@ -281,5 +695,5 @@ So $L$ is a finite set together with at most $K$ sequences of equal step $K$. Th
 - $ww^R$ yes, $ww$ no, “not $ww$” yes.
 - A count with a fixed limit goes into the states and costs nothing.
 - One letter: context-free means regular. Growing gaps mean neither.
-- First simplify: small or strange-looking languages are often regular.
+- A square, power or product of growing counts: no. First check that the product is real.
 :::

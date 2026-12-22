@@ -159,7 +159,7 @@ export function brokenStep(set: LengthSet, step: number, from = 0, max = 200): n
 
 /* ── The pumping game ───────────────────────────────────────────────────── */
 
-export type PumpId = 'ab' | 'abc' | 'cross' | 'copy'
+export type PumpId = 'ab' | 'abc' | 'cross' | 'copy' | 'atmost' | 'ratio' | 'climb' | 'square'
 
 export interface PumpLanguage {
   id: PumpId
@@ -178,6 +178,10 @@ export const PUMP: Record<PumpId, PumpLanguage> = {
   ab: { id: 'ab', name: 'aⁿbⁿ', p: 4, word: run('a', 4) + run('b', 4), contextFree: true, has: (w) => { const e = shape(w, /^(a*)(b*)$/); return !!e && e[0] === e[1] } },
   abc: { id: 'abc', name: 'aⁿbⁿcⁿ', p: 4, word: run('a', 4) + run('b', 4) + run('c', 4), contextFree: false, has: (w) => { const e = shape(w, /^(a*)(b*)(c*)$/); return !!e && e[0] === e[1] && e[1] === e[2] } },
   cross: { id: 'cross', name: 'aⁱbʲcⁱdʲ', p: 3, word: 'aaabbbcccddd', contextFree: false, has: (w) => { const e = shape(w, /^(a*)(b*)(c*)(d*)$/); return !!e && e[0] === e[2] && e[1] === e[3] } },
+  atmost: { id: 'atmost', name: 'aⁿbⁿcᵐ, m ≤ n', p: 4, word: run('a', 4) + run('b', 4) + run('c', 4), contextFree: false, has: (w) => { const e = shape(w, /^(a*)(b*)(c*)$/); return !!e && e[0] === e[1] && e[2] <= e[0] } },
+  ratio: { id: 'ratio', name: 'aⁿb²ⁿcⁿ', p: 3, word: 'aaabbbbbbccc', contextFree: false, has: (w) => { const e = shape(w, /^(a*)(b*)(c*)$/); return !!e && e[1] === 2 * e[0] && e[0] === e[2] } },
+  climb: { id: 'climb', name: 'aⁱbʲcᵏ, i < j < k', p: 3, word: 'aaabbbbccccc', contextFree: false, has: (w) => { const e = shape(w, /^(a*)(b*)(c*)$/); return !!e && e[0] < e[1] && e[1] < e[2] } },
+  square: { id: 'square', name: 'aⁿbᵐ, m = n²', p: 3, word: 'aaabbbbbbbbb', contextFree: false, has: (w) => { const e = shape(w, /^(a*)(b*)$/); return !!e && e[1] === e[0] ** 2 } },
   copy: { id: 'copy', name: 'ww', p: 3, word: 'aaabbbaaabbb', contextFree: false, has: (w) => w.length % 2 === 0 && firstDifference(w) < 0 },
 }
 
@@ -254,12 +258,53 @@ export function verdictOf(has: (i: number, j: number) => boolean): Verdict {
   return { kind: rows.size > 8 ? 'cfl' : 'regular' }
 }
 
+/* ── Straight or curved: aⁱbʲ with a square or a power ──────────────────── */
+
+export type CurveSet = 'double' | 'between' | 'square' | 'power'
+export const CURVE_SETS: CurveSet[] = ['double', 'between', 'square', 'power']
+export const CURVE: Record<CurveSet, { name: string; has: (i: number, j: number) => boolean; first: [number, number]; works?: [number, number] }> = {
+  double: { name: 'j = 2i', has: (i, j) => j === 2 * i, first: [0, 0], works: [1, 2] },
+  between: { name: 'i ≤ j ≤ 2i', has: (i, j) => i <= j && j <= 2 * i, first: [0, 0], works: [1, 1] },
+  square: { name: 'j = i²', has: (i, j) => j === i * i, first: [0, 0] },
+  power: { name: 'j = 2ⁱ', has: (i, j) => j === 2 ** i, first: [0, 1] },
+}
+
+/** The first number of jumps by `step` from the first pair of the set that leaves it, or null when none does. */
+export function leavesAfter(set: CurveSet, [di, dj]: [number, number], max = 40): number | null {
+  const { has, first } = CURVE[set]
+  for (let t = 1; t <= max; t++) if (!has(first[0] + t * di, first[1] + t * dj)) return t
+  return null
+}
+
+/* ── A language the pumping lemma cannot catch ──────────────────────────── */
+
+/** aⁱbʲcᵏdˡ where one a or more forces j = k = ℓ. */
+export function looseHas(w: string): boolean {
+  const e = shape(w, /^(a*)(b*)(c*)(d*)$/)
+  return !!e && (e[0] === 0 || (e[1] === e[2] && e[2] === e[3]))
+}
+
+/* ── Renaming the letters of aⁿbⁿ ───────────────────────────────────────── */
+
+export const IMAGES = ['0', '1', '01', ''] as const
+export type Image = (typeof IMAGES)[number]
+
+/** xⁿyⁿ is regular exactly when a side disappears or both sides are the same word (of these four). */
+export const renamedRegular = (x: Image, y: Image) => !x || !y || x === y
+
 /* ── Prefixes ───────────────────────────────────────────────────────────── */
 
-export type PrefixLanguage = 'equal' | 'blocks'
+export type PrefixLanguage = 'equal' | 'blocks' | 'marker'
 
 /** The shortest ending that carries `u` into the language, or null when nothing can. */
 export function ending(lang: PrefixLanguage, u: string): string | null {
+  if (lang === 'marker') {
+    // w c wᴿ: before the c everything can be saved, after it only the start of wᴿ.
+    const [w, x, more] = u.split('c')
+    const back = [...w].reverse().join('')
+    if (x === undefined) return `c${back}`
+    return more === undefined && back.startsWith(x) ? back.slice(x.length) : null
+  }
   const d = [...u].reduce((s, c) => s + (c === 'a' ? 1 : -1), 0)
   if (lang === 'blocks') return /^a*b*$/.test(u) && d >= 0 ? (u ? 'b'.repeat(d) : 'ab') : null
   return u ? (d >= 0 ? 'b'.repeat(d) : 'a'.repeat(-d)) : 'ab'

@@ -245,6 +245,45 @@ init = {w[:i] for w in made(lambda i: "a" * i + "b" * 2 * i, 1, 3 * n) for i in 
 sets = {"A": lambda i, j: True, "B": lambda i, j: j <= 2 * i, "C": lambda i, j: j >= 2 * i, "D": lambda i, j: i <= 2 * j}
 got["03-q07"] = "".join(k for k, ok in sets.items() if all((w in init) == bool(blocks(AB, ok)(w)) for w in words(AB, 9)))
 
+# ── Added in the second pass ────────────────────────────────────────────────
+assert len(made(lambda i, j: "a" * i + "b" * j, 2, 40, lambda i, j: i * j == 36)) == 9
+got["01-q10"] = picks({
+    "A": YES,  # nine strings
+    "B": bad(blocks(ABC, lambda i, j, k: k == i * j), lambda p: abc(p, p, p * p), upto=5),
+    "C": bad(blocks(AB, lambda i, j: j == 2 ** i), lambda p: "a" * (p + 1) + "b" * 2 ** (p + 1), upto=5),
+    "D": cf(made(abc, 3, 12, lambda i, j, k: k == 2 * i + 3 * j), {"S": "aScc|X", "X": "bXccc|"}, 12),
+})
+
+loose = blocks("abcd", lambda i, j, k, l: i == 0 or j == k == l)
+assert all(survivor(loose, w, 1) for w in words("abcd", 6, 1) if loose(w))  # A: it passes, and is not context-free (ch08_lessons.py)
+assert all(survivor(lambda w: set(w) <= {"a"}, "a" * n, 5) for n in range(5, 12))  # C: a* is regular and passes with p = 5
+got["02-q07"] = "D"  # B: {ab} has no string of length 5, so there is nothing to check
+
+fixed = {"abc", "aabbcc"}  # D: a finite set taken away is a regular filter
+context_free(made(abc, 3, 8) - fixed, {"S": "|".join(sorted(made(abc, 3, 8) - fixed))}, 8)
+got["03-q08"] = picks({"A": bad(equal3, lambda p: abc(p, p, p)), "B": YES, "C": NO, "D": YES})
+
+noncopy = {w for w in words(AB, 8) if not copy(w)}
+cf(noncopy, {"S": "PQ|QP|P|Q", "P": "aPa|aPb|bPa|bPb|a", "Q": "aQa|aQb|bQa|bQb|b"}, 8)
+bad(copy, lambda p: ("a" * p + "b" * p) * 2)
+got["03-q09"] = "B"
+
+image = lambda x, y: (lambda w: any(w == x * n + y * n for n in range(len(w) + 1)))
+regular("0", image("0", "0"))
+regular("0", image("0", ""))
+not_regular(image("0", "1"), lambda i: "0" * i, lambda i: "1" * i)
+not_regular(image("01", "0"), lambda i: "01" * i, lambda i: "0" * i)
+got["03-q10"] = ["A", "B"]
+
+cube = made(lambda n: abc(n, n, n), 1, 60)
+cutoff = {w[:len(w) - k] for w in cube for k in range(w.count("c") + 1)}
+forms = {
+    "A": lambda i, j, k: i == j and k == 0, "B": lambda i, j, k: i == j,
+    "C": lambda i, j, k: i == j and k <= i, "D": lambda i, j, k: i == j == k,
+}
+got["03-q11"] = "".join(x for x, ok in forms.items() if {w for w in cutoff if len(w) <= 18} == made(abc, 3, 18, ok))
+bad(blocks(ABC, forms["C"]), lambda p: abc(p, p, p))
+
 assert set(got) == set(P), set(got) ^ set(P)
 for k, v in got.items():
     assert P[k]["answer"] == v, (k, v, P[k]["answer"])

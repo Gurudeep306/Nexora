@@ -1,0 +1,9 @@
+{
+ "kind": "matching",
+ "figure": "overlap",
+ "title": "Few squares survive",
+ "hint": "Change the second language to “i is even”. Now infinitely many are left.",
+ "left": "i=j",
+ "right": "j≤2",
+ "op": "∩"
+}

@@ -11,16 +11,16 @@ import { MachineStage, Tape } from '../automata/MachineStage.tsx'
 import type { Machine } from '../automata/machine.ts'
 import type { MachineFrame } from '../automata/frames.ts'
 import {
-  closureFrames, countFrames, jobFrames, lengthFrames, mirrorFrames, overlapFrames, pairFrames, prefixFrames, splitFrames, stepFrames, threeFrames, tourFrames, treeFrames,
-  type Check, type Closure, type Mirror,
+  closureFrames, countFrames, curveFrames, cutFrames, deterministicFrames, growFrames, jobFrames, lengthFrames, looseFrames, mirrorFrames, overlapFrames, pairFrames, prefixFrames, renameFrames, siftFrames, splitFrames, stepFrames, threeFrames, tourFrames, treeFrames,
+  type Check, type Closure, type Deterministic, type Mirror,
 } from './frames.ts'
 import {
-  allSplits, blockName, classes, condition, equalOn, EXP, isContextFree, killer, PUMP, RELS, relText, SET_OPS, shapeOf, shortestBlocks, splitOk, stackAccepts, JOB_LOOK,
-  type LengthSet, type Pair, type PrefixLanguage, type PumpId, type Rel, type SetOp, type Split,
+  allSplits, blockName, classes, condition, CURVE, CURVE_SETS, equalOn, EXP, IMAGES, isContextFree, killer, PUMP, RELS, relText, SET_OPS, shapeOf, shortestBlocks, splitOk, stackAccepts, JOB_LOOK,
+  type CurveSet, type Image, type LengthSet, type Pair, type PrefixLanguage, type PumpId, type Rel, type SetOp, type Split,
 } from './rules.ts'
 import { MatchStage } from './MatchStage.tsx'
 import { asLesson, type MatchFrame } from './picture.ts'
-import { MAX_REPEAT, MAX_STEP, MAX_WEIGHT, type MatchSpec } from './spec.ts'
+import { MAX_JUMP, MAX_REPEAT, MAX_STEP, MAX_WEIGHT, type MatchSpec } from './spec.ts'
 
 type Of<F extends MatchSpec['figure']> = Extract<MatchSpec, { figure: F }>
 
@@ -276,7 +276,7 @@ function Pump({ spec }: { spec: Of<'pump'> }) {
 
 function Tree({ spec }: { spec: Of<'tree'> }) {
   const [i, setI] = useState(spec.repeat)
-  const frames = useMemo(() => treeFrames(i), [i])
+  const frames = useMemo(() => treeFrames(i, spec.letters), [i, spec.letters])
   return (
     <>
       <div className="am-vary">
@@ -372,9 +372,114 @@ function Prefix({ spec }: { spec: Of<'prefix'> }) {
   const frames = useMemo(() => prefixFrames(lang, w.word), [lang, w.word])
   return (
     <>
-      <Tabs label="Language" value={lang} options={[['equal', 'Equal a’s and b’s'], ['blocks', 'aⁿbⁿ']]} onChange={setLang} />
-      <RunRow machine={reads(['a', 'b'])} tries={spec.tries} word={w.word} onRun={w.run} />
+      {lang === 'marker' ? (
+        <Language>
+          L: all strings <b>w c wᴿ</b> with w over 0 and 1
+        </Language>
+      ) : (
+        <Tabs label="Language" value={lang} options={[['equal', 'Equal a’s and b’s'], ['blocks', 'aⁿbⁿ']]} onChange={setLang} />
+      )}
+      <RunRow machine={reads(lang === 'marker' ? ['0', '1', 'c'] : ['a', 'b'])} tries={spec.tries} word={w.word} onRun={w.run} />
       <Show title={spec.title} hint={spec.hint} frames={frames} asked={w.asked} />
+    </>
+  )
+}
+
+function Curve({ spec }: { spec: Of<'curve'> }) {
+  const [set, setSet] = useState<CurveSet>(spec.set)
+  const [step, setStep] = useState(spec.step)
+  const frames = useMemo(() => curveFrames(set, step), [set, step])
+  // A jump of nothing is no jump, so the last one left cannot go to 0.
+  const knob = (k: 0 | 1, label: string) => <Stepper label={label} value={step[k]} min={step[1 - k] ? 0 : 1} max={MAX_JUMP} onChange={(v) => setStep(k ? [step[0], v] : [v, step[1]])} />
+  return (
+    <>
+      <Tabs label="Condition on aⁱbʲ" value={set} options={CURVE_SETS.map((x): [CurveSet, string] => [x, CURVE[x].name])} onChange={setSet} />
+      <div className="am-vary">
+        <span>One jump adds</span>
+        {knob(0, 'a’s')}
+        {knob(1, 'b’s')}
+      </div>
+      <Show title={spec.title} hint={spec.hint} frames={frames} end />
+    </>
+  )
+}
+
+function Loose({ spec }: { spec: Of<'loose'> }) {
+  const w = useWord(spec.tries[0])
+  const frames = useMemo(() => looseFrames(w.word), [w.word])
+  return (
+    <>
+      <Language>
+        L: all strings <b>aⁱbʲcᵏdˡ</b> where, if there is an a, <b>j = k = ℓ</b>
+      </Language>
+      <RunRow machine={reads(['a', 'b', 'c', 'd'])} tries={spec.tries} word={w.word} onRun={w.run} />
+      <Show title={spec.title} hint={spec.hint} frames={frames} asked={w.asked} />
+    </>
+  )
+}
+
+const DETERMINISTIC: Record<Deterministic, string> = { swap: 'Complement', guess: 'With guesses', union: 'Union', reverse: 'Reversal' }
+function DeterministicFig({ spec }: { spec: Of<'deterministic'> }) {
+  const [op, setOp] = useState<Deterministic>(spec.ops[0])
+  const frames = useMemo(() => deterministicFrames(op), [op])
+  return (
+    <>
+      <Tabs label="What to look at" value={op} options={spec.ops.map((o): [Deterministic, string] => [o, DETERMINISTIC[o]])} onChange={setOp} />
+      <Show title={spec.title} hint={spec.hint} frames={frames} end />
+    </>
+  )
+}
+
+function Rename({ spec }: { spec: Of<'rename'> }) {
+  const [a, setA] = useState<Image>(spec.a)
+  const [b, setB] = useState<Image>(spec.b)
+  const frames = useMemo(() => renameFrames(a, b), [a, b])
+  const pick = (letter: string, value: Image, set: (v: Image) => void) => (
+    <span className="mt-swap">
+      <span>h({letter}) =</span>
+      <Tabs label={`Write for ${letter}`} value={value} options={IMAGES.map((x): [Image, string] => [x, x || 'ε'])} onChange={set} />
+    </span>
+  )
+  return (
+    <>
+      <div className="am-vary">
+        {pick('a', a, setA)}
+        {pick('b', b, setB)}
+      </div>
+      <Show title={spec.title} hint={spec.hint} frames={frames} end />
+    </>
+  )
+}
+
+function Grow({ spec }: { spec: Of<'grow'> }) {
+  const [times, setTimes] = useState(spec.times)
+  const frames = useMemo(() => growFrames(spec.v, spec.y, spec.x, times), [spec, times])
+  return (
+    <>
+      <div className="am-vary">
+        <Stepper label="Uses of the rule" value={times} min={1} max={MAX_REPEAT} onChange={setTimes} />
+      </div>
+      <Show title={spec.title} hint={spec.hint} frames={frames} />
+    </>
+  )
+}
+
+function Sift({ spec }: { spec: Of<'sift'> }) {
+  const frames = useMemo(() => siftFrames(spec.from, spec.words, spec.filter, spec.left), [spec])
+  return <Show title={spec.title} hint={spec.hint} frames={frames} />
+}
+
+function Cutoff({ spec }: { spec: Of<'cutoff'> }) {
+  const [n, setN] = useState(spec.n)
+  const [least, setLeast] = useState(spec.least)
+  const frames = useMemo(() => cutFrames(n, least), [n, least])
+  return (
+    <>
+      <div className="am-vary">
+        <Stepper label="n" value={n} min={2} max={4} onChange={setN} />
+        <Tabs label="R" value={String(least)} options={[['1', 'R = bb*'], ['0', 'R = b*']]} onChange={(v) => setLeast(v === '1' ? 1 : 0)} />
+      </div>
+      <Show title={spec.title} hint={spec.hint} frames={frames} />
     </>
   )
 }
@@ -498,7 +603,8 @@ const Wrong = ({ word, children }: { word: string; children: ReactNode }) => (
 )
 
 const FIGURES: { [F in MatchSpec['figure']]: (p: { spec: Of<F> }) => ReactNode } = {
-  count: Count, pairs: Pairs, three: Three, mirror: MirrorFig, lengths: Lengths, pump: Pump, tree: Tree, closure: ClosureFig, step: InStep, overlap: Overlap, prefix: Prefix, jobs: Jobs, meet: Meet,
+  count: Count, pairs: Pairs, three: Three, mirror: MirrorFig, lengths: Lengths, pump: Pump, tree: Tree, closure: ClosureFig, step: InStep, overlap: Overlap, prefix: Prefix,
+  curve: Curve, loose: Loose, deterministic: DeterministicFig, rename: Rename, grow: Grow, sift: Sift, cutoff: Cutoff, jobs: Jobs, meet: Meet,
 }
 
 export function MatchingFigure({ spec }: { spec: MatchSpec }) {

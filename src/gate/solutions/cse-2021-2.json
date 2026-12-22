@@ -1335,6 +1335,7 @@
           "reason": "CFL: equals $L_2$."
         }
       ],
+      "shortcut": "Simplify before you use the table. B is $L_1 \\cap L_2$ by De Morgan. C is $\\Sigma^*$. D is just $L_2$. Only A keeps a bar over $L_2$: B, C, D.\n\n- **Works when:** the bars over the context-free language cancel or disappear.\n- **Fails when:** one stays. In $\\overline{L_1} \\cup \\overline{L_2}$ take $L_1 = \\Sigma^*$: $\\overline{L_2}$ is left, and that is not promised.",
       "verification": "Each of (B), (C), (D) reduces to a set known to be context-free for every choice of $L_1, L_2$."
     },
     "cse-2021-2-cs-13": {
@@ -3203,6 +3204,7 @@
           "reason": "Equals the even palindromes (wx)(wx)^R — context-free."
         }
       ],
+      "shortcut": "Try $w = \\varepsilon$ first. C then gives every $x$, so C is all strings. D is $(wx)(wx)^R$, one even palindrome. B is two palindromes side by side. Only A must cross: B, C, D.\n\n- **Works when:** $w$ may be empty.\n- **Fails when:** $w$ must be non-empty. Then C asks for equal first and last symbols, and `01` is no longer in it.",
       "pitfalls": [
         "Calling C non-CFL because it \"looks like\" ww^R with junk in the middle — the free x absorbs everything."
       ],

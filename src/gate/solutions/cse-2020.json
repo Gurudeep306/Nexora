@@ -2688,6 +2688,7 @@
           "reason": "L2 is context-free, unlike {ww}."
         }
       ],
+      "shortcut": "Let $x$ be **one symbol**: $w$ and $y$ swallow the rest. So $L_1$ only says “the last symbol has appeared before, with a gap on each side”: regular. $L_2$ is “the halves differ”: context-free. A.\n\n- **Works when:** a free non-empty word stands in front of each $x$.\n- **Fails when:** the first $x$ has no free word in front of it. For $\\{xyx\\}$ the same move gives “regular”, but `01101` needs a longer $x$: not regular.",
       "pitfalls": [
         "Assuming the repeated x forces a copy language; only its last symbol matters.",
         "Confusing L2 with {ww}, which is not CFL."
