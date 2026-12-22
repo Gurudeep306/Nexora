@@ -17,7 +17,8 @@ import { ChevronDown } from '@/components/icon/lucide'
 import { cn } from '@/lib/utils'
 import { VizBlock } from '@/viz/VizBlock'
 import type { VizSpec } from '@/viz/schema'
-import type { MachineSpec } from '@/motion/automata/spec'
+import { FigureByKind } from '@/motion/FigureByKind'
+import type { FigureSpec } from '@/motion/figures'
 import { mathLabelled } from '@/learn/mathLabelled'
 import type { BlockName, DirectiveNode, Inline, Node, NotesSubject, PracticeQuestion, PyqLink } from '../types'
 import { PracticeEmbed } from './PracticeEmbed'
@@ -27,7 +28,6 @@ import './question-row.css'
 import { domId } from './ids'
 
 const PyqEmbed = lazy(() => import('./PyqEmbed'))
-const MachineFigure = lazy(() => import('@/motion/automata/MachineFigure').then((m) => ({ default: m.MachineFigure })))
 
 export interface NotesContext {
   subject: NotesSubject
@@ -35,7 +35,7 @@ export interface NotesContext {
   practice: Record<string, PracticeQuestion>
   viz: Record<string, VizSpec>
   /** Automata figures by name (:::machine). */
-  machines?: Record<string, MachineSpec>
+  machines?: Record<string, FigureSpec>
   pyqTopics: string[]
   /** Year, marks and type of each past question, for the folded rows. */
   pyqLinks?: PyqLink[]
@@ -663,7 +663,7 @@ function MachineSlot({ node }: { node: DirectiveNode }) {
         {spec.title}
       </p>
       <Suspense fallback={<div className="nb-machine-wait" aria-busy="true" />}>
-        <MachineFigure spec={spec} />
+        <FigureByKind spec={spec} />
       </Suspense>
     </div>
   )
