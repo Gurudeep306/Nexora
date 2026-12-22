@@ -1358,5 +1358,399 @@
     "blocks": [],
     "revise": "grammars",
     "source": "nexora"
+  },
+  {
+    "id": "nx-toc-11-02-q01",
+    "type": "NAT",
+    "marks": 1,
+    "text": "How many **different** substrings does $abba$ have, counting $\\varepsilon$?",
+    "answer": 9,
+    "solution": [
+      "Length 1: a, b. Length 2: ab, bb, ba. Length 3: abb, bba. Length 4: abba.",
+      "That is $2+3+2+1=8$, and $\\varepsilon$ makes 9."
+    ],
+    "concept": "Multiplying the blocks needs a letter that never comes back",
+    "common_wrong": [
+      {
+        "answer": 12,
+        "why": "$2\\cdot 3\\cdot 2$ multiplies three blocks. The letter a comes back, so $a$ and $\\varepsilon$ are counted more than once."
+      },
+      {
+        "answer": 11,
+        "why": "This counts 10 places and $\\varepsilon$. The strings a and b appear twice each."
+      }
+    ],
+    "blocks": [],
+    "revise": "strings-languages",
+    "source": "nexora"
+  },
+  {
+    "id": "nx-toc-11-02-q02",
+    "type": "MCQ",
+    "marks": 1,
+    "text": "Which expression describes the same language as $(a^*b)^*$?",
+    "options": [
+      {
+        "l": "A",
+        "t": "$(a+b)^*$"
+      },
+      {
+        "l": "B",
+        "t": "$\\varepsilon+(a+b)^*b$"
+      },
+      {
+        "l": "C",
+        "t": "$a^*b^*$"
+      },
+      {
+        "l": "D",
+        "t": "$(ab^*)^*$"
+      }
+    ],
+    "answer": "B",
+    "solution": [
+      "Every piece $a^*b$ ends in b. So every string except $\\varepsilon$ ends in b.",
+      "Any string that ends in b can be cut after each b, so all of them are there.",
+      "That is $\\varepsilon+(a+b)^*b$."
+    ],
+    "concept": "A star over a mixture gives all strings only when each part stands alone in it",
+    "common_wrong": [
+      {
+        "answer": "A",
+        "why": "The single a is missing: a piece needs its b."
+      },
+      {
+        "answer": "D",
+        "why": "$(ab^*)^*$ holds a, and all its strings start with a."
+      }
+    ],
+    "blocks": [],
+    "revise": "regex",
+    "source": "nexora"
+  },
+  {
+    "id": "nx-toc-11-02-q03",
+    "type": "NAT",
+    "marks": 1,
+    "text": "How many states has the smallest DFA for the binary numbers divisible by 6, read from the most significant bit? Take $\\varepsilon$ as 0.",
+    "answer": 4,
+    "solution": [
+      "$6=2\\cdot 3$. The remainder by 3 needs 3 states.",
+      "The factor 2 asks only that the last bit is 0. It matters just for remainder 0 by 3, where the number may be 0 or 3 by 6.",
+      "So $3+1=4$ states."
+    ],
+    "concept": "An odd factor keeps its remainders, a power of 2 only looks at the last bits",
+    "common_wrong": [
+      {
+        "answer": 6,
+        "why": "Six remainders can be merged: 1 and 4 have the same next states and are both rejected, and so have 2 and 5."
+      },
+      {
+        "answer": 2,
+        "why": "Looking at the last bit is enough for 2, not for 6."
+      }
+    ],
+    "blocks": [],
+    "revise": "dfa-design",
+    "source": "nexora"
+  },
+  {
+    "id": "nx-toc-11-02-q04",
+    "type": "MSQ",
+    "marks": 1,
+    "text": "Which of these languages are context-free? All exponents are at least 0.",
+    "options": [
+      {
+        "l": "A",
+        "t": "$\\{a^mb^nc^nd^m\\}$"
+      },
+      {
+        "l": "B",
+        "t": "$\\{a^mb^nc^md^n\\}$"
+      },
+      {
+        "l": "C",
+        "t": "$\\{a^mb^mc^nd^n\\}$"
+      },
+      {
+        "l": "D",
+        "t": "$\\{a^nb^nc^n\\}$"
+      }
+    ],
+    "answer": [
+      "A",
+      "C"
+    ],
+    "solution": [
+      "Draw an arc between blocks that must be equal.",
+      "A: the arc b–c lies inside a–d. One stack does both. C: the arcs stand side by side.",
+      "B: the arcs cross. D: three blocks share one count."
+    ],
+    "concept": "Two comparisons fit one stack when the arcs do not cross",
+    "common_wrong": [
+      {
+        "answer": [
+          "C"
+        ],
+        "why": "A also has two comparisons, but they are nested."
+      },
+      {
+        "answer": [
+          "A",
+          "B",
+          "C"
+        ],
+        "why": "In B the b’s lie on top of the a’s when the c’s come."
+      }
+    ],
+    "blocks": [],
+    "revise": "is-it-context-free",
+    "source": "nexora"
+  },
+  {
+    "id": "nx-toc-11-02-q05",
+    "type": "MSQ",
+    "marks": 1,
+    "text": "Which problems are decidable?",
+    "options": [
+      {
+        "l": "A",
+        "t": "A Turing machine $M$ halts on $w$ within 1000 steps."
+      },
+      {
+        "l": "B",
+        "t": "A Turing machine $M$ accepts $w$."
+      },
+      {
+        "l": "C",
+        "t": "A linear bounded automaton $M$ accepts $w$."
+      },
+      {
+        "l": "D",
+        "t": "A linear bounded automaton $M$ accepts at least one string."
+      }
+    ],
+    "answer": [
+      "A",
+      "C"
+    ],
+    "solution": [
+      "A: run $M$ for 1000 steps and look.",
+      "B: this is the acceptance problem of Turing machines, undecidable.",
+      "C: an LBA has finitely many configurations on $w$. Run it until it stops or repeats.",
+      "D: emptiness of an LBA is undecidable."
+    ],
+    "concept": "One given word can be run only when the run must end or repeat",
+    "common_wrong": [
+      {
+        "answer": [
+          "A",
+          "B",
+          "C"
+        ],
+        "why": "B gives the word, but the machine may run for ever."
+      },
+      {
+        "answer": [
+          "A",
+          "C",
+          "D"
+        ],
+        "why": "D asks about all words, not one."
+      }
+    ],
+    "blocks": [],
+    "revise": "decision-table",
+    "source": "nexora"
+  },
+  {
+    "id": "nx-toc-11-02-q06",
+    "type": "NAT",
+    "marks": 2,
+    "text": "How many binary strings of length 7 have no two 1s next to each other?",
+    "answer": 34,
+    "solution": [
+      "A good string ends in 0 after any good string, or in 01. So $x_n=x_{n-1}+x_{n-2}$.",
+      "2, 3, 5, 8, 13, 21, 34."
+    ],
+    "concept": "Only one pair is banned, so 0 may follow 0",
+    "common_wrong": [
+      {
+        "answer": 2,
+        "why": "$2\\cdot 1^6$ is for strings where no two neighbours are equal. Here 00 is allowed."
+      },
+      {
+        "answer": 21,
+        "why": "This is length 6."
+      }
+    ],
+    "blocks": [],
+    "revise": "language-laws",
+    "source": "nexora"
+  },
+  {
+    "id": "nx-toc-11-02-q07",
+    "type": "MCQ",
+    "marks": 2,
+    "text": "An NFA over $\\{a,b\\}$ has start state $p$ and accepting state $q$. It has the moves $p\\xrightarrow{a,b}p$ and $p\\xrightarrow{a}q$. Now $p$ is made accepting and $q$ is made not accepting, and nothing else changes. Which language does the new NFA accept?",
+    "options": [
+      {
+        "l": "A",
+        "t": "the strings that do not end in $a$"
+      },
+      {
+        "l": "B",
+        "t": "all strings"
+      },
+      {
+        "l": "C",
+        "t": "the empty language"
+      },
+      {
+        "l": "D",
+        "t": "the strings that end in $b$"
+      }
+    ],
+    "answer": "B",
+    "solution": [
+      "The first NFA accepts the strings that end in a.",
+      "In the new one, the run that stays in $p$ can read any string and ends in an accepting state.",
+      "So it accepts every string. The complement would need a DFA first."
+    ],
+    "concept": "Swap the answers only in a complete DFA",
+    "common_wrong": [
+      {
+        "answer": "A",
+        "why": "This is the complement. The NFA still has the run that stays in $p$."
+      },
+      {
+        "answer": "D",
+        "why": "Strings that end in b are accepted, and so are $\\varepsilon$ and the strings that end in a."
+      }
+    ],
+    "blocks": [],
+    "revise": "product-and-complement",
+    "source": "nexora"
+  },
+  {
+    "id": "nx-toc-11-02-q08",
+    "type": "MSQ",
+    "marks": 2,
+    "text": "$L_1\\cup L_2$ and $L_1\\cap L_2$ are both regular. Which statements must be true?",
+    "options": [
+      {
+        "l": "A",
+        "t": "$L_1$ and $L_2$ are both regular."
+      },
+      {
+        "l": "B",
+        "t": "At least one of $L_1$ and $L_2$ is regular."
+      },
+      {
+        "l": "C",
+        "t": "If $L_1$ is regular, then $L_2$ is regular."
+      },
+      {
+        "l": "D",
+        "t": "The strings that are in exactly one of $L_1$ and $L_2$ form a regular language."
+      }
+    ],
+    "answer": [
+      "C",
+      "D"
+    ],
+    "solution": [
+      "Take $L_1=\\{a^nb^n\\}$ and $L_2=\\overline{L_1}$. The union is $\\Sigma^*$, the intersection is $\\varnothing$, and neither language is regular. So A and B are false.",
+      "C: $L_2=((L_1\\cup L_2)-L_1)\\cup(L_1\\cap L_2)$. If $L_1$ is regular, every part is.",
+      "D: the strings in exactly one of them are the union minus the intersection."
+    ],
+    "concept": "Use a language and its complement when ∅ and Σ* do not break a claim",
+    "common_wrong": [
+      {
+        "answer": [
+          "A",
+          "C",
+          "D"
+        ],
+        "why": "$\\varnothing$ and $\\Sigma^*$ do not break A, but $a^nb^n$ and its complement do."
+      },
+      {
+        "answer": [
+          "D"
+        ],
+        "why": "C was missed: $L_2$ can be built from the three known sets."
+      }
+    ],
+    "blocks": [],
+    "revise": "closure-regular",
+    "source": "nexora"
+  },
+  {
+    "id": "nx-toc-11-02-q09",
+    "type": "NAT",
+    "marks": 2,
+    "text": "How many parse trees does $aaabbbb$ have in $S\\to aSb\\mid aSbb\\mid\\varepsilon$?",
+    "answer": 3,
+    "solution": [
+      "Three a’s mean three steps. Four b’s mean that exactly one of them is $aSbb$.",
+      "That step can be the first, the second or the third: 3 trees."
+    ],
+    "concept": "Fixing the string can leave the order of the steps open",
+    "common_wrong": [
+      {
+        "answer": 1,
+        "why": "The number of each kind of step is fixed, but not their order."
+      },
+      {
+        "answer": 8,
+        "why": "$2^3$ counts all choices of three steps. Most give another number of b’s."
+      }
+    ],
+    "blocks": [],
+    "revise": "ambiguity",
+    "source": "nexora"
+  },
+  {
+    "id": "nx-toc-11-02-q10",
+    "type": "MCQ",
+    "marks": 2,
+    "text": "$L=\\{0^n\\mid n\\ge 2\\}$, $L^0=\\{\\varepsilon\\}$ and $L^i=L^{i-1}L$ for $i>0$. What is the smallest $k$ with $L^k=L^{k+1}$?",
+    "options": [
+      {
+        "l": "A",
+        "t": "1"
+      },
+      {
+        "l": "B",
+        "t": "2"
+      },
+      {
+        "l": "C",
+        "t": "3"
+      },
+      {
+        "l": "D",
+        "t": "There is no such $k$."
+      }
+    ],
+    "answer": "D",
+    "solution": [
+      "The shortest string of $L$ has length 2, so the shortest string of $L^k$ has length $2k$.",
+      "Every power loses the shortest strings of the one before. No two are equal."
+    ],
+    "concept": "Without ε the powers of a non-empty language do not settle",
+    "common_wrong": [
+      {
+        "answer": "A",
+        "why": "That is the answer for $\\{\\varepsilon\\}\\cup L$, where joining adds nothing new."
+      },
+      {
+        "answer": "B",
+        "why": "$L^2$ starts at length 4 and $L^3$ at length 6."
+      }
+    ],
+    "blocks": [],
+    "revise": "language-laws",
+    "source": "nexora"
   }
 ]

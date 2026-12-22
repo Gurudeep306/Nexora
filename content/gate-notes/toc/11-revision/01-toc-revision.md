@@ -658,3 +658,5 @@ From 1 variable to 8: 7 steps.
 - An always-halting machine or an LBA: only membership. Any Turing machine: nothing in the table.
 - A difference is an intersection with a complement. A step limit makes a question decidable.
 :::
+
+Next: [every trick on one page](lesson:toc-tricks), and a test where they fail.
