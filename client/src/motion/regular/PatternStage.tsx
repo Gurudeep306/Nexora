@@ -111,7 +111,7 @@ function Dots({ p }: { p: Extract<Panel, { kind: 'dots' }> }) {
           return (
             <span key={n} className="rg-len" data-on={on || undefined} data-hot={n === p.hot || undefined} data-bad={n === p.bad || undefined} data-early={(p.from !== undefined && n < p.from) || undefined} data-p={n === p.from || undefined}>
               <i />
-              {(on || n === 0) && <b>{n}</b>}
+              {(on || (n === 0 && !p.lit.includes(1))) && <b>{n}</b>}
             </span>
           )
         })}
@@ -119,6 +119,9 @@ function Dots({ p }: { p: Extract<Panel, { kind: 'dots' }> }) {
     </div>
   )
 }
+
+/** aaa as a³, so that a row of endings fits a phone. */
+const power = (w: string) => (w.length < 2 ? w || 'ε' : `${w[0]}${'²³⁴⁵⁶⁷⁸⁹'[w.length - 2]}`)
 
 function View({ p }: { p: Panel }) {
   switch (p.kind) {
@@ -176,7 +179,7 @@ function View({ p }: { p: Panel }) {
             <tr>
               <td />
               {p.cols.map((c) => (
-                <th key={c}>{c || 'ε'}</th>
+                <th key={c}>{power(c)}</th>
               ))}
               <th className="rg-binname">bin</th>
             </tr>
@@ -184,7 +187,7 @@ function View({ p }: { p: Panel }) {
           <tbody>
             {Array.from({ length: p.slots }, (_, i) => (
               <tr key={i} data-hot={i === p.hot || undefined} data-off={i >= p.rows.length || undefined}>
-                <th>{i < p.rows.length ? p.rows[i] || 'ε' : ''}</th>
+                <th>{i < p.rows.length ? power(p.rows[i]) : ''}</th>
                 {p.cols.map((c, j) => (
                   <td key={c} data-in={p.cells[i]?.[j] || undefined}>
                     {p.cells[i]?.[j] ? '✓' : ''}

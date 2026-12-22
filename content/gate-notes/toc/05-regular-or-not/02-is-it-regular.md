@@ -26,14 +26,14 @@ Read a string from left to right and stop anywhere. Ask what you must know about
 read. A fixed amount means regular. An amount that keeps growing means not regular.
 
 :::table{#patterns title="The six patterns" depth="quick"}
-| The question shows | Remember | Verdict |
+| The question shows | Verdict | Remember |
 |:--|:--|:--|
-| a limit, such as $n \le 10^6$ | a number up to the limit | regular |
-| two counts compared, no limit | the difference | not regular |
-| counts only modulo $k$ | the remainders | regular |
-| a limit at **every prefix** | a number inside a band | regular |
-| $w \ldots w^R$ with a free middle | often one letter | test it |
-| two patterns that take turns | $-1$, 0 or 1 | regular |
+| a limit, such as $n \le 10^6$ | regular | a number up to it |
+| two counts compared, no limit | not regular | the difference |
+| counts only modulo $k$ | regular | the remainders |
+| a limit at **every prefix** | regular | a number in a band |
+| $w \ldots w^R$, free middle | test it | often one letter |
+| two patterns that take turns | regular | $-1$, 0 or 1 |
 :::
 
 ## Finite, or bounded by a constant

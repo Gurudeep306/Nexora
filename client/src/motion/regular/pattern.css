@@ -57,9 +57,9 @@
 
 /* lengths on a line */
 .rg-dotline { display: grid; grid-template-columns: repeat(var(--n), minmax(0, 1fr)); height: 40px; }
-.rg-len { position: relative; display: grid; justify-items: center; align-content: start; gap: 4px; padding-top: 4px; }
+.rg-len { position: relative; display: grid; grid-template-columns: minmax(0, 1fr); justify-items: center; align-content: start; gap: 4px; padding-top: 4px; }
 .rg-len i { width: 4px; height: 4px; margin: 4px 0; border-radius: 50%; background: var(--fig-faint); transition: background-color 240ms; }
-.rg-len b { font: 500 11px/14px var(--fig-mono); color: var(--text-3); }
+.rg-len b { justify-self: center; margin-inline: -12px; font: 500 11px/14px var(--fig-mono); color: var(--text-3); }
 .rg-len[data-on] i { width: min(12px, 90%); height: 12px; margin: 0; border-radius: 3px; background: var(--fig-ink); }
 .rg-len[data-on] b { color: var(--text-2); }
 .rg-len[data-early][data-on] i { background: transparent; box-shadow: inset 0 0 0 1.5px var(--fig-quiet); }
@@ -76,14 +76,16 @@
 .rg-bin > div { display: flex; flex-wrap: wrap; gap: 4px; }
 .rg-bin .rg-chip:not([data-hot]) { background: var(--surface-1); }
 .rg-bin .rg-chip { animation: rg-in 240ms ease-out; }
-.rg-grid { border-collapse: separate; border-spacing: 3px; font: 500 13px var(--fig-mono); color: var(--text-2); }
-.rg-grid :is(th, td) { height: 28px; min-width: 38px; padding: 0 4px; text-align: center; font-weight: 500; }
-.rg-grid tbody th { text-align: end; color: var(--fig-ink); font-weight: 600; }
-.rg-grid tbody td:not(.rg-binname) { border-radius: 4px; background: var(--fig-wash); transition: background-color 240ms; }
-.rg-grid tbody td[data-in]:not(.rg-binname) { background: var(--fig-ink); color: var(--fig-on-ink); }
-.rg-grid tbody tr[data-off] td { background: transparent; }
-.rg-grid tbody tr[data-hot] th, .rg-grid tbody tr[data-hot] .rg-binname { color: var(--fig-accent); font-weight: 700; }
-.rg-grid thead .rg-binname { font-family: var(--fig-sans); color: var(--text-3); }
+/* (specific on purpose: the reader styles every table it holds) */
+:root[data-ui='ink'] .nm.rg .rg-grid.rg-grid { width: auto; table-layout: auto; border-collapse: separate; border-spacing: 3px; background: none; font: 500 13px var(--fig-mono); color: var(--text-2); }
+:root[data-ui='ink'] .nm.rg .rg-grid.rg-grid :is(thead, tbody, tr) { background: none; border: 0; }
+:root[data-ui='ink'] .nm.rg .rg-grid.rg-grid :is(th, td) { width: auto; height: 30px; min-width: 38px; padding: 0 2px; border: 0; background: none; font: 500 13px var(--fig-mono); text-align: center; vertical-align: middle; color: var(--text-2); }
+:root[data-ui='ink'] .nm.rg .rg-grid.rg-grid tbody th { padding-inline-end: 6px; text-align: end; color: var(--fig-ink); font-weight: 600; }
+:root[data-ui='ink'] .nm.rg .rg-grid.rg-grid tbody td:not(.rg-binname) { border-radius: 4px; background: var(--fig-wash); transition: background-color 240ms; }
+:root[data-ui='ink'] .nm.rg .rg-grid.rg-grid tbody td[data-in]:not(.rg-binname) { background: var(--fig-ink); color: var(--fig-on-ink); }
+:root[data-ui='ink'] .nm.rg .rg-grid.rg-grid tbody tr[data-off] td { background: none; }
+:root[data-ui='ink'] .nm.rg .rg-grid.rg-grid tbody tr[data-hot] :is(th, .rg-binname) { color: var(--fig-accent); font-weight: 700; }
+:root[data-ui='ink'] .nm.rg .rg-grid.rg-grid thead .rg-binname { font-family: var(--fig-sans); color: var(--text-3); }
 
 /* a set inside a set */
 .rg-region { display: grid; gap: 10px; width: 100%; padding: 14px; border-radius: 14px; background: var(--fig-wash); transition: background-color 280ms; }
@@ -111,7 +113,8 @@
 @container (max-width: 480px) {
   .rg-bins { gap: 6px; }
   .rg-bin { padding: 8px; }
-  .rg-grid :is(th, td) { min-width: 30px; padding: 0 1px; font-size: 12px; }
+  :root[data-ui='ink'] .nm.rg .rg-grid.rg-grid :is(th, td) { min-width: 25px; padding: 0; font-size: 12px; }
+  :root[data-ui='ink'] .nm.rg .rg-grid.rg-grid tbody th { padding-inline-end: 4px; }
   .rg-region { padding: 10px; }
   .rg-row[data-named] { --side: 42px; grid-template-columns: 36px minmax(0, auto) 34px; }
   .rg-row[data-long] { --side: 0px; grid-template-columns: minmax(0, auto) 34px; }
