@@ -124,7 +124,7 @@ struct Node* insert(struct Node* root, int key) {
           t.step('root', `The tree is empty, so ${key} becomes the root. Every later key starts its walk here.`, { key })
           return
         }
-        let cur = T.root
+        let cur: string = T.root
         const path = [cur]
         for (;;) {
           const cv = T.v(cur) as number
@@ -308,7 +308,7 @@ struct Node* search(struct Node* node, int key) {
       const ks = keysOf(keys)
       const k = Number(key)
       const T = bstOf(t, ks)
-      let cur = T.root
+      let cur: string | null = T.root
       const path: string[] = []
       let steps = 0
       while (cur) {
@@ -439,14 +439,14 @@ struct Node* del(struct Node* node, int key) {
       const k = Number(key)
       const T = bstOf(t, ks)
       // walk to the node, remembering the parent
-      let cur = T.root
+      let cur: string | null = T.root
       let parent: string | null = null
       const path: string[] = []
       while (cur && T.v(cur) !== k) {
         path.push(cur)
         T.clear().role(cur, 'active')
         pathEdges(T, path)
-        const left = k < (T.v(cur) as number)
+        const left: boolean = k < (T.v(cur) as number)
         t.step('find', `${k} ${left ? '<' : '>'} ${T.v(cur)}: look ${left ? 'left' : 'right'}.`, { key: k })
         parent = cur
         cur = left ? T.left(cur) : T.right(cur)
@@ -711,7 +711,7 @@ struct Node* successor(struct Node* root, int key) {
       const k = Number(key)
       const T = bstOf(t, ks)
       let succ: string | null = null
-      let cur = T.root
+      let cur: string | null = T.root
       const path: string[] = []
       while (cur) {
         path.push(cur)
@@ -810,7 +810,7 @@ void floorCeil(struct Node* root, int x, int* fl, int* ce) {  /* NONE = INT_MIN 
       const T = bstOf(t, ks)
       let fl: string | null = null
       let ce: string | null = null
-      let cur = T.root
+      let cur: string | null = T.root
       const path: string[] = []
       const show = (id: string | null) => (id ? (T.v(id) as number) : 'none')
       while (cur) {

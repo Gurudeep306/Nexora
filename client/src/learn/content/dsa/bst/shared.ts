@@ -31,7 +31,7 @@ export function insertQuiet(T: TTree, key: number): string {
     T.setRoot(id)
     return id
   }
-  let cur = T.root
+  let cur: string = T.root
   for (;;) {
     const side = key < (T.v(cur) as number) ? 0 : 1
     const next = side === 0 ? T.left(cur) : T.right(cur)
@@ -52,7 +52,7 @@ export function bstOf(t: Tracer, keys: number[], opts: { id?: string; label?: st
 
 /** Find the node holding `key`, or null. */
 export function findKey(T: TTree, key: number): string | null {
-  let cur = T.root
+  let cur: string | null = T.root
   while (cur && T.v(cur) !== key) cur = key < (T.v(cur) as number) ? T.left(cur) : T.right(cur)
   return cur
 }
