@@ -1,15 +1,10 @@
-import { lazy } from 'react'
+import { lazy, type ReactNode } from 'react'
 import { LoadingBlock } from '@/components/ui'
 import { useSite } from '@/context/SiteContext'
 import { pageLoaders } from '@/routes'
 
 const AdminPage = lazy(pageLoaders.AdminPage)
 const AuthorProblemPage = lazy(pageLoaders.AuthorProblemPage)
-const EngineeringPrototypePage = lazy(pageLoaders.EngineeringPrototypePage)
-const EngineeringGalleryPage = lazy(pageLoaders.EngineeringGalleryPage)
-const EngineeringPreviewPage = lazy(pageLoaders.EngineeringPreviewPage)
-const EngineeringStudioPage = lazy(pageLoaders.EngineeringStudioPage)
-const EngineeringDesignPage = lazy(pageLoaders.EngineeringDesignPage)
 const NotFoundPage = lazy(pageLoaders.NotFoundPage)
 
 /**
@@ -45,13 +40,8 @@ export function AuthorRoute() {
   return <AuthorProblemPage />
 }
 
-/**
- * /engineering-prototype — Nexora Engineering's design prototype (phase P28),
- * staff only until the owner approves it; removed after P30 builds the real
- * pages. Same rule as /admin: everyone else sees the 404 page and never
- * downloads the chunk.
- */
-export function EngineeringPrototypeRoute() {
+/** The builders' own pages (App.tsx, only where config/labs.ts opens them): staff only, else the 404 page. */
+export function LabRoute({ children }: { children: ReactNode }) {
   const { status, loading, isStaff } = useSite()
   if (loading && !status) {
     return (
@@ -61,61 +51,5 @@ export function EngineeringPrototypeRoute() {
     )
   }
   if (!isStaff) return <NotFoundPage />
-  return <EngineeringPrototypePage />
-}
-
-/** /engineering-gallery: the engineering course's view gallery (P06). Staff only; to anyone else the ordinary 404 page. */
-export function EngineeringGalleryRoute() {
-  const { status, loading, isStaff } = useSite()
-  if (loading && !status) {
-    return (
-      <div className="py-8" aria-busy="true">
-        <LoadingBlock rows={6} />
-      </div>
-    )
-  }
-  if (!isStaff) return <NotFoundPage />
-  return <EngineeringGalleryPage />
-}
-
-/** The lesson player on the fixture lesson, before any lesson is published (P08). Staff only. */
-export function EngineeringPreviewRoute() {
-  const { status, loading, isStaff } = useSite()
-  if (loading && !status) {
-    return (
-      <div className="py-8" aria-busy="true">
-        <LoadingBlock rows={6} />
-      </div>
-    )
-  }
-  if (!isStaff) return <NotFoundPage />
-  return <EngineeringPreviewPage />
-}
-
-/** /engineering-studio: the lesson studio (P10): every lesson, its checks, key events and text, and the health job. Staff only. */
-export function EngineeringStudioRoute() {
-  const { status, loading, isStaff } = useSite()
-  if (loading && !status) {
-    return (
-      <div className="py-8" aria-busy="true">
-        <LoadingBlock rows={6} />
-      </div>
-    )
-  }
-  if (!isStaff) return <NotFoundPage />
-  return <EngineeringStudioPage />
-}
-
-/** /engineering-design: the Design Studio (P43). Staff only until the course is presented (P30). */
-export function EngineeringDesignRoute() {
-  const { status, loading, isStaff } = useSite()
-  if (loading && !status) {
-    return (
-      <div className="py-8" aria-busy="true">
-        <LoadingBlock rows={6} />
-      </div>
-    )
-  }
-  if (!isStaff) return <NotFoundPage />
-  return <EngineeringDesignPage />
+  return children
 }

@@ -83,7 +83,8 @@ function pagesFiles(apiUrl: string | undefined): Plugin {
 
 export default defineConfig(({ mode }) => ({
   plugins: [react(), tailwindcss(), themeLayer(), pagesFiles(loadEnv(mode, process.cwd(), 'VITE_').VITE_API_URL), versionFile(), routePreload()],
-  define: { __BUILD_ID__: JSON.stringify(BUILD_ID) },
+  // VITE_LABS is always defined, so a build without it drops the labs' chunks (src/config/labs.ts).
+  define: { __BUILD_ID__: JSON.stringify(BUILD_ID), 'import.meta.env.VITE_LABS': JSON.stringify(process.env.VITE_LABS ?? '') },
   resolve: {
     alias: [
       { find: '@', replacement: path.resolve(__dirname, './src') },

@@ -108,7 +108,6 @@ export function SourceGaps() {
     try {
       const r = await api.post<{ reimport: Reimport }>('/api/problem-sources/reimport', { ids: list.problems.map((p) => p.id) })
       setJob(r.reimport)
-      toast.success(`Re-importing ${list.problems.length} problems`, 'A few seconds apart, to be polite to the judge.')
     } catch (e) {
       toast.error(e instanceof ApiError ? e.message : 'Could not start the re-import')
     } finally {
@@ -120,7 +119,7 @@ export function SourceGaps() {
     setBusy(true)
     try {
       const r = await api.post<{ started: number }>('/api/problem-sources/keep-images', { ids: list.problems.map((p) => p.id) })
-      toast.success(`Storing the images of ${r.started} statements`, 'Check again in a minute.')
+      toast.done(`Storing the images of ${r.started} statements`, 'Check again in a minute.')
     } catch (e) {
       toast.error(e instanceof ApiError ? e.message : 'Could not store the images')
     } finally {
