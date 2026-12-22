@@ -1,0 +1,78 @@
+{
+ "kind": "pushdown",
+ "title": "Pushing before reading",
+ "show": "machine",
+ "tabs": [
+  "run"
+ ],
+ "view": "stack",
+ "picks": [
+  {
+   "says": "aⁿ with n ≥ 0",
+   "tries": [
+    "aaa",
+    "a",
+    ""
+   ],
+   "machine": {
+    "alphabet": [
+     "a"
+    ],
+    "states": [
+     {
+      "id": "p"
+     },
+     {
+      "id": "q"
+     },
+     {
+      "id": "f"
+     }
+    ],
+    "start": "p",
+    "bottom": "Z",
+    "accept": [
+     "f"
+    ],
+    "by": "final",
+    "moves": [
+     [
+      "p",
+      "",
+      "Z",
+      "p",
+      "XZ"
+     ],
+     [
+      "p",
+      "",
+      "X",
+      "p",
+      "XX"
+     ],
+     [
+      "p",
+      "",
+      "",
+      "q",
+      ""
+     ],
+     [
+      "q",
+      "a",
+      "X",
+      "q",
+      ""
+     ],
+     [
+      "q",
+      "",
+      "Z",
+      "f",
+      "Z"
+     ]
+    ]
+   }
+  }
+ ]
+}

@@ -648,7 +648,7 @@
         }
       ],
       "answer": {
-        "value": "(ba*a + ab*b)*(ab* + ba*)",
+        "value": "$(ba^*a + ab^*b)^*(ab^* + ba^*)$",
         "choice": [
           "D"
         ],
@@ -676,6 +676,7 @@
           "reason": "Exactly the loop-then-exit structure derived above."
         }
       ],
+      "shortcut": "Use $\\varepsilon$, `a` and `abbaa`. The start does not accept, but C makes $\\varepsilon$. The machine accepts `a`, which A cannot make. `abbaa` is a trip over the left, a trip over the right, and then a, and B cannot mix the two trips. D is left.\n\n- **Works when:** three options can be dropped by strings you have run on the machine.\n- **Fails when:** you trust what is left without an option list. $(ab^*b+ba^*a)^*(a+b)$ passes all three tests, but it loses `ab`.",
       "pitfalls": [
         "Forgetting that the start state is non-final — expressions ending in $(a^*+b^*)$ accept $\\varepsilon$."
       ],
@@ -1409,6 +1410,7 @@
           "reason": "True: $L_1 \\cap L_2$ is regular, hence deterministic context-free."
         }
       ],
+      "shortcut": "“Every subset” is the warning sign: $\\Sigma^*$ has all languages as subsets, so A is false. B is the rule of two yes-machines. For C and D climb to a class that is closed: every CFL is recursive, and every regular language is a DCFL. So B, C, D.\n\n- **Works when:** the sentence says **every** subset and the language may be infinite.\n- **Fails when:** it says every **finite** subset. That is always regular, and the statement is true.",
       "pitfalls": [
         "Confusing \"complement of a CFL is a CFL\" (false) with \"complement of a CFL is recursive\" (true)."
       ],
@@ -2715,7 +2717,8 @@
       "pitfalls": [
         "Applying Rice's theorem to D — it is a property of the machine's running time, not of its language."
       ],
-      "verification": "Rice applies only to properties of L(M); A–C are such properties, D is about step counts, which bounded simulation decides."
+      "verification": "Rice applies only to properties of L(M); A–C are such properties, D is about step counts, which bounded simulation decides.",
+      "shortcut": "Look for a number of **steps**. D has one (1073), so it is decidable. A, B and C speak only about $L(M)$, and the answer differs from machine to machine: undecidable. So A, B, C.\n\n- **Works when:** the number limits the steps, or the cells.\n- **Fails when:** the number counts strings. “$L(M)$ has more than 1073 strings” has a number too, and is undecidable."
     },
     "cse-2022-cs-37": {
       "approach": "Simplify each language to a regular expression: the inner free strings $w$ (in $L_1$) and $x$ (in $L_2$) swallow everything except the outermost matching symbols.",
@@ -2769,6 +2772,7 @@
           "reason": "False: both languages are regular."
         }
       ],
+      "shortcut": "Put the smallest value. $L_1$ with $n = 0$ is $\\Sigma^*$. $L_2$ with $|w| = 1$ is “first letter = last letter, length at least 3”. Both are regular, and so also context-free: **A, B, C**.\n\n- **Works when:** the middle part is **any** string, so that it swallows the rest.\n- **Fails when:** the middle is restricted. $\\{a^nwa^n : w \\in b^+\\}$ is $a^nb^ka^n$, and the two ends must match: not regular.",
       "pitfalls": [
         "Seeing $a^n \\dots a^n$ or $w \\dots w^R$ and assuming non-regular — the unrestricted middle string absorbs the matching."
       ],
@@ -2839,6 +2843,7 @@
           "reason": "Selected (statement is FALSE): the complement of $\\{ww\\}$ is context-free."
         }
       ],
+      "shortcut": "An option joined by “and” is false as soon as one part is. $L_2$ is context-free, so B is false. $L_2 \\cap L_3 = a^nb^nc^n$ is not, so C is false. “Not a copy” is context-free, so D is false. A holds: B, C, D.\n\n- **Works when:** the option says “and”, “all” or “neither”.\n- **Fails when:** it says “or”. “$L_1$ or $L_2$ is context-free” is true, although $L_1$ is not.",
       "pitfalls": [
         "The question asks for FALSE statements.",
         "Assuming CFLs are closed under intersection."

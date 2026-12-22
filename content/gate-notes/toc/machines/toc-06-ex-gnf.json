@@ -1,0 +1,14 @@
+{
+  "kind": "grammar",
+  "view": "derive",
+  "title": "The front is written first",
+  "rules": [
+    "S → bA | b",
+    "A → aA | a"
+  ],
+  "tries": [
+    "baaa",
+    "ba",
+    "b"
+  ]
+}

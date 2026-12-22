@@ -1,0 +1,138 @@
+{
+ "title": "A robot on three cells",
+ "hint": "L steps left, R steps right. The state is the cell.",
+ "tabs": [
+  "build",
+  "run"
+ ],
+ "tries": [
+  "RR",
+  "RLRR",
+  "L"
+ ],
+ "machine": {
+  "alphabet": [
+   "L",
+   "R"
+  ],
+  "start": "1",
+  "accept": [
+   "3"
+  ],
+  "states": [
+   {
+    "id": "1",
+    "at": [
+     0,
+     0
+    ],
+    "means": "on cell 1"
+   },
+   {
+    "id": "2",
+    "at": [
+     1.5,
+     0
+    ],
+    "means": "on cell 2"
+   },
+   {
+    "id": "3",
+    "at": [
+     3,
+     0
+    ],
+    "means": "on cell 3"
+   },
+   {
+    "id": "x",
+    "label": "✕",
+    "at": [
+     1.5,
+     1.3
+    ],
+    "means": "fell off the strip",
+    "dead": true
+   }
+  ],
+  "delta": {
+   "1": {
+    "L": "x",
+    "R": "2"
+   },
+   "2": {
+    "L": "1",
+    "R": "3"
+   },
+   "3": {
+    "L": "2",
+    "R": "x"
+   },
+   "x": {
+    "L": "x",
+    "R": "x"
+   }
+  }
+ },
+ "steps": [
+  {
+   "title": "The state is the cell",
+   "text": "How the robot got there does not matter.",
+   "states": [
+    "1",
+    "2",
+    "3"
+   ],
+   "arcs": [
+    [
+     "1",
+     "R"
+    ],
+    [
+     "2",
+     "L"
+    ],
+    [
+     "2",
+     "R"
+    ],
+    [
+     "3",
+     "L"
+    ]
+   ]
+  },
+  {
+   "title": "Off the strip",
+   "text": "L on cell 1 or R on cell 3: the robot falls and never returns.",
+   "states": [
+    "x"
+   ],
+   "arcs": [
+    [
+     "1",
+     "L"
+    ],
+    [
+     "3",
+     "R"
+    ],
+    [
+     "x",
+     "L"
+    ],
+    [
+     "x",
+     "R"
+    ]
+   ]
+  },
+  {
+   "title": "Accept cell 3",
+   "text": "Three cells and one dead state: 4.",
+   "accept": [
+    "3"
+   ]
+  }
+ ]
+}

@@ -1,0 +1,49 @@
+{
+  "title": "The last bit is the remainder",
+  "kind": "remove",
+  "cases": [
+    {
+      "name": "Divisible by 2",
+      "machine": {
+        "alphabet": [
+          "0",
+          "1"
+        ],
+        "states": [
+          {
+            "id": "r0",
+            "at": [
+              0.0,
+              0
+            ]
+          },
+          {
+            "id": "r1",
+            "at": [
+              1.5,
+              0
+            ]
+          }
+        ],
+        "start": "r0",
+        "accept": [
+          "r0"
+        ],
+        "delta": {
+          "r0": {
+            "0": "r0",
+            "1": "r1"
+          },
+          "r1": {
+            "0": "r0",
+            "1": "r1"
+          }
+        }
+      },
+      "order": [
+        "r1",
+        "r0"
+      ]
+    }
+  ]
+}

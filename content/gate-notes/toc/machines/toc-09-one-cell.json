@@ -1,0 +1,8 @@
+{
+  "kind": "turing",
+  "show": "snapshots",
+  "title": "One work cell is two states",
+  "hint": "Try 2 and 3 cells: the number of states doubles each time.",
+  "tries": ["abaa", "abba"],
+  "cells": 1
+}

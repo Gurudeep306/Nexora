@@ -1,0 +1,60 @@
+{
+ "kind": "pushdown",
+ "title": "Even two strings can be too many",
+ "show": "machine",
+ "tabs": [
+  "run"
+ ],
+ "view": "stack",
+ "picks": [
+  {
+   "says": "aa and ab",
+   "tries": [
+    "aa",
+    "ab",
+    "a"
+   ],
+   "machine": {
+    "alphabet": [
+     "a",
+     "b"
+    ],
+    "states": [
+     {
+      "id": "p"
+     },
+     {
+      "id": "q"
+     }
+    ],
+    "start": "p",
+    "bottom": "Z",
+    "accept": [],
+    "by": "empty",
+    "moves": [
+     [
+      "p",
+      "a",
+      "Z",
+      "q",
+      "Z"
+     ],
+     [
+      "q",
+      "a",
+      "Z",
+      "q",
+      ""
+     ],
+     [
+      "q",
+      "b",
+      "Z",
+      "q",
+      ""
+     ]
+    ]
+   }
+  }
+ ]
+}

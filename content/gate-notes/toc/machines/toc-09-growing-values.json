@@ -1,0 +1,8 @@
+{
+  "kind": "turing",
+  "show": "sift",
+  "title": "Values that only grow",
+  "hint": "Try 16 and 17: one ends with yes, the other with no.",
+  "what": "square",
+  "start": 20
+}

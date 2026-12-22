@@ -1,0 +1,18 @@
+{
+  "kind": "grammar",
+  "view": "two-trees",
+  "title": "The first string in both lists",
+  "hint": "ab has one tree, aabb has two.",
+  "rules": [
+    "S → A | B",
+    "A → aAb | ab",
+    "B → aB | aC",
+    "C → bbC | bb"
+  ],
+  "tries": [
+    "aabb",
+    "ab",
+    "abb"
+  ],
+  "max": 6
+}

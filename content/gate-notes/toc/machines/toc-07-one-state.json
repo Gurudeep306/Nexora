@@ -1,0 +1,66 @@
+{
+ "kind": "pushdown",
+ "title": "The stack holds what is still to come",
+ "hint": "S on top is replaced by a rule. A letter on top must match the next input letter.",
+ "show": "machine",
+ "tabs": [
+  "run"
+ ],
+ "view": "stack",
+ "picks": [
+  {
+   "says": "what S → aSb | ab generates",
+   "tries": [
+    "aabb",
+    "ab",
+    "aaabbb",
+    "abb"
+   ],
+   "machine": {
+    "alphabet": [
+     "a",
+     "b"
+    ],
+    "states": [
+     {
+      "id": "work"
+     }
+    ],
+    "start": "work",
+    "bottom": "S",
+    "accept": [],
+    "by": "empty",
+    "moves": [
+     [
+      "work",
+      "",
+      "S",
+      "work",
+      "aSb"
+     ],
+     [
+      "work",
+      "",
+      "S",
+      "work",
+      "ab"
+     ],
+     [
+      "work",
+      "a",
+      "a",
+      "work",
+      ""
+     ],
+     [
+      "work",
+      "b",
+      "b",
+      "work",
+      ""
+     ]
+    ]
+   }
+  }
+ ]
+}

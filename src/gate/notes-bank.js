@@ -22,14 +22,27 @@ function textOf(n) {
 }
 
 /** Maths source made readable in plain text (previews only; the question itself is drawn with KaTeX). */
-const SYM = { times: "×", le: "≤", leq: "≤", ge: "≥", geq: "≥", neq: "≠", ne: "≠", cdot: "·", ldots: "…", cdots: "…", dots: "…", infty: "∞", rightarrow: "→", to: "→", leftarrow: "←", oplus: "⊕", land: "∧", lor: "∨", lnot: "¬", neg: "¬", alpha: "α", beta: "β", lambda: "λ", mu: "μ", sum: "Σ", pm: "±" };
+const SYM = { times: "×", le: "≤", leq: "≤", ge: "≥", geq: "≥", neq: "≠", ne: "≠", cdot: "·", ldots: "…", cdots: "…", dots: "…", infty: "∞", rightarrow: "→", to: "→", leftarrow: "←", oplus: "⊕", land: "∧", lor: "∨", lnot: "¬", neg: "¬", alpha: "α", beta: "β", lambda: "λ", mu: "μ", sum: "Σ", pm: "±",
+  Sigma: "Σ", Gamma: "Γ", Delta: "Δ", delta: "δ", epsilon: "ε", varepsilon: "ε", pi: "π", cup: "∪", cap: "∩", in: "∈", notin: "∉", subseteq: "⊆", subset: "⊂", varnothing: "∅", emptyset: "∅", mid: "|", langle: "⟨", rangle: "⟩", Rightarrow: "⇒", iff: "⇔", Leftrightarrow: "⇔", sqcup: "⊔" };
+/** Small raised and lowered signs that exist as characters. A power with any other sign stays as it is written. */
+const small = (from, to) => { const map = Object.fromEntries([...from].map((c, i) => [c, [...to][i]])); return (m, braced, one) => { const s = [...(braced ?? one)]; return s.every((c) => map[c]) ? s.map((c) => map[c]).join("") : m; }; };
+const RAISED = small("0123456789+-nikmjpR*", "⁰¹²³⁴⁵⁶⁷⁸⁹⁺⁻ⁿⁱᵏᵐʲᵖᴿ*");
+const LOWERED = small("0123456789+-", "₀₁₂₃₄₅₆₇₈₉₊₋");
 function plain(t) {
+  // A table is its cells; the bars and the line under the head are only layout.
+  if (/\|\s*:?-{3,}|\|\s*:-+:/.test(t)) t = t.replace(/\|(?:\s*:?-+:?\s*\|)+/g, " ").replace(/\|/g, " ");
   return t
     .replace(/\\[,;:! ]/g, " ")
+    .replace(/\\([{}])/g, (m, b) => (b === "{" ? "\u0001" : "\u0002"))
+    .replace(/\\([#%&_$])/g, "$1")
     .replace(/\\(?:text|mathrm|mathbf|mathit|operatorname|textbf|texttt)\{([^}]*)\}/g, "$1")
     .replace(/\\(?:overline|bar)\{([^}]*)\}/g, "$1'")
     .replace(/\\([a-zA-Z]+)/g, (m, w) => SYM[w] ?? "")
-    .replace(/[{}$]/g, "");
+    .replace(/\^(?:\{([^{}]*)\}|([^\s{}]))/g, RAISED)
+    .replace(/_(?:\{([^{}]*)\}|(\d))/g, LOWERED)
+    .replace(/[{}$]/g, "")
+    .replace(/\u0001/g, "{")
+    .replace(/\u0002/g, "}");
 }
 
 const clip = (s, n) => {

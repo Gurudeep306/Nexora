@@ -3583,6 +3583,7 @@
         "Counting suffix",
         "Dead state"
       ],
+      "shortcut": "At most 2 in a row takes $2 + 2 = 4$ states. Draw a path of b's: 0, 1, 2, dead. Every a goes back to 0, except from dead. The first three accept.\n\n- **Works when:** the limit is on b's **in a row**, so one a wipes the count.\n- **Fails when:** the limit is on all b's in the string. “At most two b's” also has 4 states, but then a must loop where it is.",
       "animation": {
         "kind": "automaton",
         "layout": "row",

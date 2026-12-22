@@ -1,0 +1,8 @@
+{
+  "title": "Write it yourself",
+  "kind": "ask",
+  "ask": "Write an expression for all strings of a’s and b’s whose first and last symbols are different.",
+  "answer": "expression",
+  "target": "a(a+b)*b+b(a+b)*a",
+  "tip": "There are two cases. Join them with +."
+}

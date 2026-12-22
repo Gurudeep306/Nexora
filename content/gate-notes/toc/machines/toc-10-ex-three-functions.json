@@ -1,0 +1,21 @@
+{
+  "kind": "decide",
+  "title": "Functions from {1, 2, 3} to {0, 1}",
+  "scene": "choices",
+  "places": [
+    "1",
+    "2",
+    "3"
+  ],
+  "options": 2,
+  "endless": false,
+  "start": {
+    "title": "One function is three choices",
+    "text": "It sends 1, 2 and 3 each to 0 or to 1."
+  },
+  "end": {
+    "title": "The row ends",
+    "text": "With numbers in place of 0 and 1 each place has endlessly many ways, but there are still only three places.",
+    "result": "8 functions."
+  }
+}

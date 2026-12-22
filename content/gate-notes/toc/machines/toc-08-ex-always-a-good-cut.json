@@ -1,0 +1,12 @@
+{
+ "kind": "matching",
+ "figure": "loose",
+ "title": "The first symbol can always repeat",
+ "hint": "Run a string without a’s too. The same cut works.",
+ "tries": [
+  "aabbccdd",
+  "abcd",
+  "bccdddd",
+  "aaa"
+ ]
+}
