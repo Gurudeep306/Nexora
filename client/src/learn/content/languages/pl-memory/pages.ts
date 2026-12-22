@@ -13,6 +13,24 @@ export const stack: Page = {
     { t: 'viz', algo: 'pl-mem-stack', caption: 'A call takes the next free slots. When it returns, the next call uses them again.' },
     { t: 'syntax', id: 'stack', title: 'What lands in the frame' },
     {
+      t: 'make',
+      id: 'digits',
+      title: 'Every call starts at 0',
+      task: 'Finish `digit_sum`: it adds the digits of n, so 472 gives 13. The program calls it once for each number it reads.',
+      tests: [
+        { input: '3\n472 8 90\n', output: '13\n8\n9\n' },
+        { input: '1\n5\n', output: '5\n' },
+        { input: '2\n11 11\n', output: '2\n2\n' },
+        { input: '3\n0 999 70\n', output: '0\n27\n7\n' },
+      ],
+      hints: ['You need a sum of your own in each call, starting at 0.', 'n % 10 is the last digit. Dividing n by 10 drops it.', 'While n is above 0: add n % 10 to the sum, then divide n by 10.'],
+      slips: [
+        { id: 'carries-over', out: ['13\n21\n30\n', '5\n', '2\n4\n', '0\n27\n34\n'], say: 'The first answer is right, then they grow. Where does the sum start in the second call?', langs: ['c', 'cpp', 'java', 'python', 'js', 'go'] },
+        { id: 'first-digit', out: ['9\n0\n0\n', '0\n', '1\n1\n', '0\n18\n0\n'], say: 'The first digit of each number is missing. When does your loop stop?' },
+        { id: 'counts', out: ['3\n1\n2\n', '1\n', '2\n2\n', '0\n3\n2\n'], say: 'That is how many digits there are. The task wants them added.' },
+      ],
+    },
+    {
       t: 'bridge',
       id: 'stack',
       title: 'A local without a value',
@@ -27,7 +45,7 @@ export const stack: Page = {
       title: 'In and out',
       ask: { q: 'quarter calls half twice. What is the fourth line?', options: ['half out', 'half in', 'quarter out', 'quarter in'], answer: 1, why: 'The first half is finished and its frame is gone. The second half now starts, in the same place.' },
     },
-    { t: 'breakit', id: 'stack', title: 'A local that holds nothing useful' },
+    { t: 'breakit', id: 'stack', title: 'One number from a call', say: 'A call works out one number and hands it back. The program prints it.' },
     {
       t: 'deeper',
       title: 'Why the stack is so quick',
@@ -56,7 +74,7 @@ export const heap: Page = {
       title: 'Two calls, two blocks',
       ask: { q: 's[0] is changed to 100. What does the second line, t, print?', options: ['100 1 4', '0 1 4', '100 1 4 9', '0 1 4 9'], answer: 1, why: 'Every call of squares makes a block of its own. Changing one cannot touch the other.' },
     },
-    { t: 'breakit', id: 'heap', title: 'An arrow to nothing' },
+    { t: 'breakit', id: 'heap', title: 'Store a 5', say: 'It should put 5 at place 0 and print it.' },
     { t: 'arrange', id: 'doubles', title: 'Make it, fill it, hand it back', goal: 'Build a function that hands back the doubles of 1 to n. The program prints 2 4 6.' },
     {
       t: 'make',
@@ -70,6 +88,10 @@ export const heap: Page = {
         { input: '8\n', output: '8 7 6 5 4 3 2 1\n' },
       ],
       hints: ['The list needs n numbers. The first is n, the last is 1.', 'At position i, counting from 0, the number is n − i.', 'Loop i from 0 up to n, not including n, and store n − i.'],
+      slips: [
+        { id: 'up', out: ['1 2 3 4 5\n', '1\n', '1 2 3\n', '1 2 3 4 5 6 7 8\n'], say: 'The right numbers, but they go up. What belongs at position 0?' },
+        { id: 'to-zero', out: ['4 3 2 1 0\n', '0\n', '2 1 0\n', '7 6 5 4 3 2 1 0\n'], say: 'Every number is one too small. At position 0, what should n − i give?' },
+      ],
     },
     {
       t: 'bridge',
@@ -111,7 +133,8 @@ export const objects: Page = {
       title: 'Three names',
       ask: { q: 'b is a, c is a copy of a. b[0] becomes 9, c[1] becomes 7. What does the first line, a, print?', options: ['1 2 3', '9 7 3', '9 2 3', '1 7 3'], answer: 2, why: 'a and b are one list, so the 9 shows in both. c is a list of its own, so the 7 stays there.' },
     },
-    { t: 'breakit', id: 'objects', title: 'When = does not do what you meant' },
+    { t: 'breakit', id: 'objects', title: 'A change in the right place', say: 'Every change should land, and nothing else should move.' },
+    { t: 'arrange', id: 'own', title: 'A copy of its own', goal: 'Copy the list, change only the copy, then print both.' },
     {
       t: 'make',
       id: 'raised',
@@ -123,6 +146,10 @@ export const objects: Page = {
         { input: '4\n0 -10 33 2\n', output: '0 -10 33 2\n10 0 43 12\n' },
       ],
       hints: ['The first line printed is the old list. It must come out untouched.', 'Make a new list first, then fill it.', 'Each new number is the old one plus 10, at the same position.'],
+      slips: [
+        { id: 'shared', out: ['80 90 100\n80 90 100\n', '15\n15\n', '10 0 43 12\n10 0 43 12\n'], say: 'The old list changed too. Is the one you hand back a list of its own?' },
+        { id: 'copy-only', out: ['70 80 90\n70 80 90\n', '5\n5\n', '0 -10 33 2\n0 -10 33 2\n'], say: 'Both lines are the same. The copy is there, but nobody added anything.' },
+      ],
     },
     {
       t: 'bridge',
@@ -159,6 +186,24 @@ export const cleanup: Page = {
     { t: 'viz', algo: 'pl-mem-free', caption: 'Someone has to give each block back. Who that is depends on the language.' },
     { t: 'syntax', id: 'cleanup', title: 'The line that lets go' },
     {
+      t: 'make',
+      id: 'remember',
+      title: 'Hold only three pages',
+      task: 'Each number makes a page of 1000 values. Finish `remember` so only the **newest three** pages are held, and the oldest is let go.',
+      tests: [
+        { input: '5\n1 2 3 4 5\n', output: '3 4 5\n' },
+        { input: '2\n7 8\n', output: '7 8\n' },
+        { input: '3\n4 4 6\n', output: '4 4 6\n' },
+        { input: '4\n9 1 2 3\n', output: '1 2 3\n' },
+      ],
+      hints: ['The new page is already stored at the end.', 'If more than three are held now, the first one is the oldest.', 'Take out the page at position 0, and only when there are more than three.'],
+      slips: [
+        { id: 'keeps-all', out: ['1 2 3 4 5\n', '7 8\n', '4 4 6\n', '9 1 2 3\n'], say: 'Every page is still held. This program would grow for as long as it runs.' },
+        { id: 'keeps-first', out: ['1 2 3\n', '7 8\n', '4 4 6\n', '9 1 2\n'], say: 'Three pages, but the oldest ones. Which end of the list did you take from?' },
+        { id: 'one-short', out: ['4 5\n', '7 8\n', '4 6\n', '2 3\n'], say: 'Only two pages are left. Three are allowed: look at your test.' },
+      ],
+    },
+    {
       t: 'bridge',
       id: 'cleanup',
       title: 'Who does it elsewhere',
@@ -174,7 +219,7 @@ export const cleanup: Page = {
       title: 'Which blocks are still held?',
       ask: { q: 'Four rounds make a block each. Only even rounds are kept. How many are held at the end?', options: ['0', '1', '4', '2'], answer: 3, why: 'kept still leads to the blocks of rounds 2 and 4. The other two were let go in their own round.' },
     },
-    { t: 'breakit', id: 'cleanup', title: 'Given back twice, or never' },
+    { t: 'breakit', id: 'cleanup', title: 'Blocks in and out', say: 'Each block should go back once, as soon as nobody needs it.' },
     {
       t: 'deeper',
       title: 'How a collector knows',
@@ -204,7 +249,7 @@ export const depth: Page = {
       title: 'Half each time',
       ask: { q: 'steps calls itself with half of n until n is 1. How many calls for 1,000,000?', options: ['1000000', '20', '1000', '500000'], answer: 1, why: 'Halving gets to 1 in no time: 20 frames at most. Depth that halves is safe; depth that grows with n is not.' },
     },
-    { t: 'breakit', id: 'depth', title: 'The stop that is never reached' },
+    { t: 'breakit', id: 'depth', title: 'Down by twos', say: 'It should take 2 off each time and then stop.' },
     {
       t: 'make',
       id: 'total',
@@ -217,6 +262,11 @@ export const depth: Page = {
         { input: '1000000\n', output: '500000500000\n' },
       ],
       hints: ['One variable collects the sum, so no call has to wait.', 'Start at 0 and add each number from 1 to n.', 'The last answer is larger than two billion, so the sum needs the wide number type already in the code.'],
+      slips: [
+        { id: 'stops-early', out: ['45\n', '0\n', '0\n', '499999500000\n'], say: 'The answer is too small by exactly n. Does the loop reach n itself?' },
+        { id: 'only-last', out: ['10\n', '1\n', '0\n', '1000000\n'], say: 'This is just n. Does each number get added, or does it replace the sum?' },
+        { id: 'narrow', out: ['55\n', '1\n', '0\n', '1784293664\n'], say: 'Right for small n, wrong for a million. How large a number fits in an int?', langs: ['java'] },
+      ],
     },
     {
       t: 'bridge',

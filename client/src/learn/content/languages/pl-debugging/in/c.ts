@@ -311,6 +311,7 @@ int main(void) {
 }
 `,
       kind: 'runtime',
+      line: 21,
       shows: '82\nSegmentation fault (core dumped)',
       match: 'Segmentation fault',
       why: 'The first report worked. For Zoya, find handed back NULL, and s->mark followed an arrow to nothing. The message names no line, so the last thing printed is your clue.',
@@ -362,6 +363,7 @@ int main(void) {
 }
 `,
       kind: 'wrong',
+      line: 5,
       shows: '2\n',
       why: 'There are three. Make the list smaller: {4} gives 0. The loop starts at 1 and never sees number 0.',
       fix: prog`
@@ -403,6 +405,7 @@ int main(void) {
 }
 `,
       kind: 'forever',
+      line: [11, 9],
       shows: 'looking at 70\nlooking at 30\nlooking at 30\nlooking at 30\nlooking at 30\n',
       why: 'The printed line gives it away: i stops moving at 30. The step to the next mark sits inside the if.',
       fix: prog`
@@ -439,6 +442,7 @@ int main(void) {
 }
 `,
       kind: 'wrong',
+      line: 6,
       shows: '1 h 62 min 5 s\n',
       why: 'Hours and seconds are right, so the middle step is broken. 62 minutes still contain the full hour.',
       fix: prog`
@@ -477,6 +481,7 @@ int main(void) {
 }
 `,
       kind: 'wrong',
+      line: 10,
       shows: '2 3 ok\n3 4 ok\n5 1 got 5 want 6\n',
       why: '5 times 1 is 5, so area is right. The expected answer was wrong. Check the test too before you change the code.',
       fix: prog`
@@ -563,6 +568,7 @@ int main(void) {
   },
   makes: {
     message: {
+      idiom: '`if (s == NULL)` on the line after every call that may find nothing.',
       starter: prog`
 #include <stdio.h>
 #include <string.h>
@@ -593,6 +599,7 @@ int main(void) {
 `,
     },
     repeat: {
+      idiom: 'Start from `xs[0]`, and check first that n is not 0.',
       starter: prog`
 #include <stdio.h>
 
@@ -615,6 +622,7 @@ int main(void) {
 `,
     },
     look: {
+      idiom: '`run = marks[i] >= 40 ? run + 1 : 0;` keeps both cases on one line.',
       starter: prog`
 #include <stdio.h>
 
@@ -641,6 +649,7 @@ int main(void) {
 `,
     },
     halve: {
+      idiom: 'Money as whole paise in an int. No floats.',
       starter: prog`
 #include <stdio.h>
 
@@ -667,6 +676,7 @@ int main(void) {
 `,
     },
     tests: {
+      idiom: 'A table of structs and one loop: every edge is a row.',
       starter: prog`
 #include <stdio.h>
 

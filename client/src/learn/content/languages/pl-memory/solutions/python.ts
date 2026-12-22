@@ -2,6 +2,35 @@ import { prog } from '../../prog'
 import type { PackSolutions } from '../../pack'
 
 const solutions: PackSolutions = {
+  digits: prog`
+def digit_sum(n):
+    total = 0
+    while n > 0:
+        total += n % 10
+        n //= 10
+    return total
+
+
+input()
+for word in input().split():
+    print(digit_sum(int(word)))
+`,
+  remember: prog`
+held = []
+
+
+def remember(number):
+    page = [number] * 1000
+    held.append(page)
+    if len(held) > 3:
+        held.pop(0)
+
+
+input()
+for word in input().split():
+    remember(int(word))
+print(*[page[0] for page in held])
+`,
   countdown: prog`
 def countdown(n):
     xs = [0] * n

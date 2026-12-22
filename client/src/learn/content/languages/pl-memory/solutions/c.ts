@@ -2,6 +2,56 @@ import { prog } from '../../prog'
 import type { PackSolutions } from '../../pack'
 
 const solutions: PackSolutions = {
+  digits: prog`
+#include <stdio.h>
+
+int digit_sum(int n) {
+    int total = 0;
+    while (n > 0) {
+        total += n % 10;
+        n /= 10;
+    }
+    return total;
+}
+
+int main(void) {
+    int count, n;
+    if (scanf("%d", &count) != 1) return 1;
+    while (count-- > 0 && scanf("%d", &n) == 1) printf("%d\n", digit_sum(n));
+    return 0;
+}
+`,
+  remember: prog`
+#include <stdio.h>
+#include <stdlib.h>
+
+int *held[100];
+int count = 0;
+
+void remember(int number) {
+    int *page = malloc(1000 * sizeof *page);
+    if (page == NULL) exit(1);
+    page[0] = number;
+    held[count++] = page;
+    if (count > 3) {
+        free(held[0]);
+        for (int i = 1; i < count; i++) held[i - 1] = held[i];
+        count--;
+    }
+}
+
+int main(void) {
+    int n, number;
+    if (scanf("%d", &n) != 1 || n > 100) return 1;
+    while (n-- > 0 && scanf("%d", &number) == 1) remember(number);
+    for (int i = 0; i < count; i++) {
+        printf("%d ", held[i][0]);
+        free(held[i]);
+    }
+    printf("\n");
+    return 0;
+}
+`,
   countdown: prog`
 #include <stdio.h>
 #include <stdlib.h>

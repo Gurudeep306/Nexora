@@ -244,6 +244,7 @@ int main(void) {
 }
 `,
       kind: 'compile',
+      line: 10,
       shows: "error: 'struct student' has no member named 'marks'; did you mean 'mark'?",
       match: 'has no member named',
       why: 'The compiler knows every field, so it even offers the right one.',
@@ -284,6 +285,7 @@ int main(void) {
 }
 `,
       kind: 'wrong',
+      line: [8, 9],
       shows: '82\n',
       why: 'The function got a copy and raised that. Pass the address, and it reaches the real one.',
       fix: prog`
@@ -327,6 +329,7 @@ int main(void) {
 }
 `,
       kind: 'wrong',
+      line: [12, 11],
       shows: 'Asha 82\nRavi 74\n',
       why: 's is a copy of the record. The copy grows and is thrown away.',
       fix: prog`
@@ -356,7 +359,7 @@ enum light { RED, GREEN, YELLOW };
 
 int main(void) {
     enum light light = YELLOW;
-    light = light + 1;          // round to red again?
+    light = light + 1;
     if (light == RED) puts("stop");
     else if (light == GREEN) puts("go");
     else puts("slow down");
@@ -364,6 +367,7 @@ int main(void) {
 }
 `,
       kind: 'wrong',
+      line: 7,
       shows: 'slow down\n',
       why: 'YELLOW is 2, so light became 3: no colour at all. C stores it without a word.',
       fix: prog`
@@ -384,6 +388,32 @@ int main(void) {
     },
   },
   arrange: {
+    good: {
+      before: prog`
+#include <stdio.h>
+
+struct student {
+    const char *name;
+    int mark;
+};
+
+struct student s[] = {{"Asha", 82}, {"Ravi", 74}, {"Meena", 80}};
+
+int main(void) {`,
+      lines: [
+        '    int n = sizeof s / sizeof s[0];',
+        '    for (int i = 0; i < n; i++) {',
+        '        if ({{s[i].mark >= 80|s[i].mark > 80|s.mark >= 80}}) {',
+        '            printf("%s\\n", {{s[i].name|s.name|name}});',
+      ],
+      after: prog`
+        }
+    }
+    return 0;
+}
+`,
+      out: 'Asha\nMeena\n',
+    },
     box: {
       before: prog`
 #include <stdio.h>
@@ -407,6 +437,7 @@ int main(void) {`,
   },
   makes: {
     bigger: {
+      idiom: 'A small struct goes in and out by value, like a number.',
       starter: prog`
 #include <stdio.h>
 
@@ -431,6 +462,7 @@ int main(void) {
 `,
     },
     raised: {
+      idiom: 'The parameter is already a copy: change it and hand it back.',
       starter: prog`
 #include <stdio.h>
 
@@ -455,6 +487,7 @@ int main(void) {
 `,
     },
     top: {
+      idiom: 'In large programs keep a pointer or the position of the best, not a copy.',
       starter: prog`
 #include <stdio.h>
 
@@ -481,6 +514,7 @@ int main(void) {
 `,
     },
     seconds: {
+      idiom: 'A `switch` without default: `-Wall` warns about a forgotten case.',
       starter: prog`
 #include <stdio.h>
 

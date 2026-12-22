@@ -5,7 +5,7 @@ const pack: LangPack = {
   lang: 'js',
   animations: {
     'pl-dbg-crash': {
-      words: { none: 'undefined', msg: 'TypeError' },
+      words: { none: 'nothing', msg: 'TypeError' },
       code: prog`
 function report(name) {
   const s = find(students, name); // @find,back
@@ -253,6 +253,7 @@ for (const name of ["Asha", "Zoya", "Ravi"]) {
 }
 `,
       kind: 'runtime',
+      line: 10,
       shows: "82\nTypeError: Cannot read properties of undefined (reading 'mark')",
       match: "Cannot read properties of undefined (reading 'mark')",
       why: 'The first report worked. For Zoya, find handed back `undefined`, which has no fields. Ravi was never reached.',
@@ -285,6 +286,7 @@ function evens(xs) {
 console.log(evens([4, 7, 8, 10]));
 `,
       kind: 'wrong',
+      line: 3,
       shows: '2\n',
       why: 'There are three. Make the list smaller: [4] gives 0. The loop starts at 1 and never sees number 0.',
       fix: prog`
@@ -315,6 +317,7 @@ while (i < marks.length) {
 console.log(passed, "passed");
 `,
       kind: 'forever',
+      line: [8, 6],
       shows: 'looking at 70\nlooking at 30\nlooking at 30\nlooking at 30\nlooking at 30\n',
       why: 'The printed line gives it away: i stops moving at 30. The step to the next mark sits inside the if.',
       fix: prog`
@@ -341,6 +344,7 @@ const seconds = total % 60;
 console.log(hours, "h", minutes, "min", seconds, "s");
 `,
       kind: 'wrong',
+      line: 3,
       shows: '1 h 62 min 5 s\n',
       why: 'Hours and seconds are right, so the middle step is broken. 62 minutes still contain the full hour.',
       fix: prog`
@@ -363,6 +367,7 @@ for (const [w, h, want] of [[2, 3, 6], [3, 4, 12], [5, 1, 6]]) {
 }
 `,
       kind: 'wrong',
+      line: 3,
       shows: '2 3 ok\n3 4 ok\n5 1 got 5 want 6\n',
       why: '5 times 1 is 5, so area is right. The expected answer was wrong. Check the test too before you change the code.',
       fix: prog`
@@ -421,6 +426,7 @@ console.log(failed, "failed");
   },
   makes: {
     message: {
+      idiom: '`s?.mark ?? "unknown"` does both steps in one.',
       starter: prog`
 const [, ...names] = require("fs").readFileSync(0, "utf8").trim().split("\n");
 const students = [{ name: "Asha", mark: 82 }, { name: "Ravi", mark: 74 }, { name: "Meena", mark: 91 }];
@@ -437,6 +443,7 @@ for (const name of names) {
 `,
     },
     repeat: {
+      idiom: '`Math.min(...xs)` is ready. In your own loop, start from `xs[0]`.',
       starter: prog`
 const [, line] = require("fs").readFileSync(0, "utf8").split("\n");
 
@@ -452,6 +459,7 @@ console.log(smallest(line.split(" ").map(Number)));
 `,
     },
     look: {
+      idiom: '`best = Math.max(best, run)` replaces the inner if.',
       starter: prog`
 const [, line] = require("fs").readFileSync(0, "utf8").split("\n");
 
@@ -471,6 +479,7 @@ console.log(streak(line.split(" ").map(Number)));
 `,
     },
     halve: {
+      idiom: 'Money in whole paise, so `0.1 + 0.2` never matters.',
       starter: prog`
 const [count, price] = require("fs").readFileSync(0, "utf8").split(" ").map(Number);
 
@@ -492,6 +501,7 @@ console.log(delivery(discount(subtotal(count, price))));
 `,
     },
     tests: {
+      idiom: 'Edges first in the tests: `[[4, 0], [5, 50], …]`.',
       starter: prog`
 const age = Number(require("fs").readFileSync(0, "utf8"));
 

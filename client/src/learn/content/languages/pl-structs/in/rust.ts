@@ -244,6 +244,7 @@ fn main() {
 }
 `,
       kind: 'compile',
+      line: 8,
       shows: 'error[E0609]: no field `marks` on type `Student`',
       match: 'no field',
       why: 'The compiler knows every field. Below the message it also offers the right one, mark.',
@@ -276,6 +277,7 @@ fn main() {
 }
 `,
       kind: 'compile',
+      line: 8,
       shows: 'error[E0382]: borrow of moved value: `s`',
       match: 'E0382',
       why: 'The record moved to t, so s has nothing left to read. Ask for a clone when you need two.',
@@ -315,6 +317,7 @@ fn main() {
 }
 `,
       kind: 'compile',
+      line: [9, 10],
       shows: 'error[E0594]: cannot assign to `s.mark`, which is behind a `&` reference',
       match: 'E0594',
       why: 'With & you may only look. Rust refuses the loop that other languages run for nothing.',
@@ -359,6 +362,7 @@ fn main() {
 }
 `,
       kind: 'compile',
+      line: [10, 8, 9],
       shows: 'error[E0004]: non-exhaustive patterns: `Light::Yellow` not covered',
       match: 'non-exhaustive patterns',
       why: 'Yellow was forgotten. Rust knows every choice, so it can tell.',
@@ -387,6 +391,31 @@ fn main() {
     },
   },
   arrange: {
+    good: {
+      before: prog`
+struct Student {
+    name: String,
+    mark: i32,
+}
+
+fn student(name: &str, mark: i32) -> Student {
+    Student { name: name.to_string(), mark }
+}
+
+fn main() {`,
+      lines: [
+        '    let students = [student("Asha", 82), student("Ravi", 74), student("Meena", 80)];',
+        '    for s in &students {',
+        '        if {{s.mark >= 80|s.mark > 80|mark >= 80}} {',
+        '            println!("{}", {{s.name|s.mark|name}});',
+      ],
+      after: prog`
+        }
+    }
+}
+`,
+      out: 'Asha\nMeena\n',
+    },
     box: {
       before: 'fn main() {',
       lines: [
@@ -405,6 +434,7 @@ fn main() {
   },
   makes: {
     bigger: {
+      idiom: '`if … { b } else { a }` is a value, so no return is needed.',
       starter: prog`
 struct Rect {
     width: i32,
@@ -427,6 +457,7 @@ fn main() {
 `,
     },
     raised: {
+      idiom: '`Student { mark: …, ..s.clone() }` fills in the fields you leave out.',
       starter: prog`
 #[derive(Clone)]
 struct Student {
@@ -451,6 +482,7 @@ fn main() {
 `,
     },
     top: {
+      idiom: '`max_by_key` hands back the last best one, so mind the ties.',
       starter: prog`
 struct Student {
     name: String,
@@ -475,6 +507,7 @@ fn main() {
 `,
     },
     seconds: {
+      idiom: '`match` must cover every case, so a new light can’t be forgotten.',
       starter: prog`
 enum Light {
     Red,

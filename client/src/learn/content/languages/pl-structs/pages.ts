@@ -18,7 +18,7 @@ export const record: Page = {
       title: 'Two students',
       ask: { q: 'Asha gets 5 more marks. What does the second line print?', options: ['Ravi 79', 'Asha 87', 'Ravi 74', 'Asha 82'], answer: 2, why: 'Each record has a mark of its own. Changing the one of Asha leaves the one of Ravi alone.' },
     },
-    { t: 'breakit', id: 'record', title: 'A field that does not exist' },
+    { t: 'breakit', id: 'record', title: 'The mark of Asha', say: 'Asha has 82 marks, and the program prints them.' },
     { t: 'arrange', id: 'box', title: 'Build a box', goal: 'Make a box of 4 by 3, make it one wider and print 5 x 3.' },
     {
       t: 'make',
@@ -32,6 +32,10 @@ export const record: Page = {
         { input: '1 9\n5 2\n', output: '5 2\n' },
       ],
       hints: ['The area is width times height. You need it for both.', 'Hand back a whole record, not a number.', 'Hand back the second only when its area is strictly larger; otherwise the first.'],
+      slips: [
+        { id: 'ties', out: ['4 5\n', '6 2\n', '3 4\n', '5 2\n'], say: 'With 2 by 6 and 3 by 4 both areas are 12. Which one should win a tie?' },
+        { id: 'adds', out: ['4 5\n', '6 2\n', '2 6\n', '1 9\n'], say: '1 by 9 is long but thin. How do you work out an area from the two sides?' },
+      ],
     },
     {
       t: 'bridge',
@@ -74,7 +78,7 @@ export const copies: Page = {
       title: 'A better mark for t',
       ask: { q: 's has 82. Then t = s, and t.mark becomes 95. What does the first line, s.mark, print?', options: ['82', '95', '0', '177'], answer: 1, why: 't and s are two names for one record, so there is only one mark.' },
     },
-    { t: 'breakit', id: 'copies', title: 'A change that gets lost, or spreads' },
+    { t: 'breakit', id: 'copies', title: 'A change to one student', say: 'The change should reach one student, and no other.' },
     {
       t: 'make',
       id: 'raised',
@@ -87,6 +91,11 @@ export const copies: Page = {
         { input: 'Tara 0\n', output: 'Tara 0\nTara 5\n' },
       ],
       hints: ['The first line printed is the old student. It has to stay as it was.', 'Make a second record with the same name.', 'Its mark is mark + 5, or 100 if that is more.'],
+      slips: [
+        { id: 'no-limit', out: ['Asha 82\nAsha 87\n', 'Ravi 98\nRavi 103\n', 'Meena 95\nMeena 100\n', 'Tara 0\nTara 5\n'], say: 'Ravi now has 103. What is the highest mark there is?' },
+        { id: 'always-full', out: ['Asha 82\nAsha 100\n', 'Ravi 98\nRavi 103\n', 'Meena 95\nMeena 100\n', 'Tara 0\nTara 100\n'], say: 'Tara goes from 0 to 100. Did you take the larger of the two where you need the smaller?' },
+        { id: 'old-too', out: ['Asha 87\nAsha 87\n', 'Ravi 100\nRavi 100\n', 'Meena 100\nMeena 100\n', 'Tara 5\nTara 5\n'], say: 'The first line changed as well. How many students are there really?', langs: ['python', 'js', 'java'] },
+      ],
     },
     {
       t: 'bridge',
@@ -127,7 +136,8 @@ export const lists: Page = {
       title: 'Only the good ones',
       ask: { q: 'The marks are 82, 74 and 91. Everyone with at least 80 is printed. What is the second line?', options: ['Ravi', 'Asha', '91', 'Meena'], answer: 3, why: 'Asha has 82, Ravi is left out with 74, and Meena has 91. The name is printed, not the mark.' },
     },
-    { t: 'breakit', id: 'lists', title: 'A loop that changes nothing' },
+    { t: 'breakit', id: 'lists', title: 'Five marks for everyone', say: 'Asha has 82 and Ravi 74. It should print 87 and 79.' },
+    { t: 'arrange', id: 'good', title: 'Who has 80 or more?', goal: 'Print the names of everyone with at least 80. Here that is Asha and Meena.' },
     {
       t: 'make',
       id: 'top',
@@ -140,6 +150,10 @@ export const lists: Page = {
         { input: '2\nAsha 12\nRavi 99\n', output: 'Ravi 99\n' },
       ],
       hints: ['Start with the first student as the best.', 'Go through the others and compare marks.', 'Replace the best only when the mark is strictly higher, so the first one wins a tie.'],
+      slips: [
+        { id: 'last-tie', out: ['Ravi 91\n', 'Tara 40\n', 'Meena 88\n', 'Ravi 99\n'], say: 'Ravi and Meena both have 88, and Ravi came first. When may a new best replace the old one?' },
+        { id: 'lowest', out: ['Meena 74\n', 'Tara 40\n', 'Tara 61\n', 'Asha 12\n'], say: 'That is the lowest mark. Which way does your comparison point?' },
+      ],
     },
     {
       t: 'bridge',
@@ -178,7 +192,7 @@ export const enums: Page = {
       title: 'Four changes',
       ask: { q: 'red goes to green, green to yellow, yellow to red. The light starts at red and changes four times. What is printed?', options: ['red', 'yellow', 'green', 'nothing'], answer: 2, why: 'green, yellow, red, green. After three changes it is back at red, so the fourth is green.' },
     },
-    { t: 'breakit', id: 'enums', title: 'A value nobody planned for' },
+    { t: 'breakit', id: 'enums', title: 'What does the light say?', say: 'The light changes, and the program says what to do.' },
     {
       t: 'make',
       id: 'seconds',
@@ -192,6 +206,10 @@ export const enums: Page = {
         { input: '7\n', output: '150\n' },
       ],
       hints: ['There are three cases, one for each colour.', 'Compare with the names of the enum, not with text or numbers.', 'Hand back 30 for red, 25 for green and 5 for yellow. The loop already does the adding.'],
+      slips: [
+        { id: 'swapped', out: ['30\n', '0\n', '35\n', '60\n', '150\n'], say: 'Two lights should last 55 seconds. Red is right; look at the second one.' },
+        { id: 'no-yellow', out: ['30\n', '0\n', '55\n', '80\n', '190\n'], say: 'Right up to two lights, wrong from the third. How long is yellow?' },
+      ],
     },
     {
       t: 'bridge',

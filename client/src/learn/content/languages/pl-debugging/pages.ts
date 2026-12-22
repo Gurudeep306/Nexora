@@ -18,7 +18,7 @@ export const message: Page = {
       title: 'A program that asks first',
       ask: { q: 'Ravi has 74 and Zoya is not in the list. What is the second line?', options: ['74', 'an error', 'no Zoya', '0'], answer: 2, why: 'This version checks what find handed back before it reads the mark.' },
     },
-    { t: 'breakit', id: 'message', title: 'Three reports' },
+    { t: 'breakit', id: 'message', title: 'Three reports', say: 'Three names are looked up, and each should get an answer.' },
     {
       t: 'make',
       id: 'message',
@@ -31,6 +31,10 @@ export const message: Page = {
         { input: '2\nKabir\nTara\n', output: 'unknown\nunknown\n' },
       ],
       hints: ['Run it with a name that is not in the list, and read which line it stops on.', 'That line reads a mark from nothing. Decide before it.', 'If find handed back nothing, print unknown. Otherwise print the mark.'],
+      slips: [
+        { id: 'stops', out: ['82\n74\n', '82\nunknown\n', 'unknown\n', 'unknown\n'], say: 'It says unknown and then leaves the loop. Someone may still be waiting after that name.' },
+        { id: 'silent', out: ['82\n74\n', '82\n91\n', '', ''], say: 'Names that are not in the list leave no trace. What should be printed for them?' },
+      ],
     },
     {
       t: 'bridge',
@@ -71,7 +75,7 @@ export const repeat: Page = {
       title: 'Two short lists',
       ask: { q: 'Both lines should be 9. What does the second one print?', options: ['4', '9', '0', 'an error'], answer: 0, why: 'The loop ends one too early, so the last number is never looked at. In [9, 4] that does no harm.' },
     },
-    { t: 'breakit', id: 'repeat', title: 'Counting the even numbers' },
+    { t: 'breakit', id: 'repeat', title: 'Counting the even numbers', say: 'The list is 4, 7, 8, 10. It should print 3.' },
     { t: 'arrange', id: 'case', title: 'A case that speaks up', goal: 'Run `largest` on 4 and 9, compare with what you want, and report the difference.' },
     {
       t: 'make',
@@ -82,9 +86,13 @@ export const repeat: Page = {
         { input: '3\n-5 2 -9\n', output: '-9\n' },
         { input: '1\n7\n', output: '7\n' },
         { input: '4\n12 8 30 9\n', output: '8\n' },
-        { input: '2\n3 3\n', output: '3\n' },
+        { input: '2\n640 500\n', output: '500\n' },
       ],
       hints: ['Try one number: 7. Then try −7.', 'Look at the value smallest starts with. Is it in your list?', 'Start with the first number of the list instead of 0.'],
+      slips: [
+        { id: 'from-zero', out: ['-9\n', '0\n', '0\n', '0\n'], say: 'Right only when a number is below 0. What does best hold before the first number?' },
+        { id: 'from-hundred', out: ['-9\n', '7\n', '8\n', '100\n'], say: 'A list of only large numbers gives 100. No fixed start is safe: where could the first best come from?' },
+      ],
     },
     {
       t: 'bridge',
@@ -121,7 +129,7 @@ export const look: Page = {
       title: 'Look inside the loop',
       ask: { q: 'The marks are 70, 80 and 60, and total should add them up. Which line is the first with a wrong total?', options: ['the first', 'the second', 'the third', 'none'], answer: 1, why: 'After the first mark, 70 is right. After the second it should be 150, but total shows 80.' },
     },
-    { t: 'breakit', id: 'look', title: 'How many passed?' },
+    { t: 'breakit', id: 'look', title: 'How many passed?', say: 'The marks are 70, 30 and 90. It should say 2 passed.' },
     {
       t: 'make',
       id: 'look',
@@ -134,6 +142,10 @@ export const look: Page = {
         { input: '5\n45 10 45 10 45\n', output: '1\n' },
       ],
       hints: ['Use 45 10 45. The answer should be 1.', 'Print run and best at the end of each round. What should run be after the 10?', 'A fail ends the row: set run back to 0. Remove your extra prints before you test.'],
+      slips: [
+        { id: 'counts-all', out: ['5\n', '0\n', '3\n', '3\n'], say: 'That counts every pass in the list. What should happen to run at a fail?' },
+        { id: 'last-row', out: ['3\n', '0\n', '1\n', '1\n'], say: 'With 40, 41, 39, 55 you get 1. Which of the two variables remembers the longest row?' },
+      ],
     },
     {
       t: 'bridge',
@@ -170,7 +182,7 @@ export const halve: Page = {
       title: 'A bill in three steps',
       ask: { q: 'The price is 200. First 10% off, then 40 for delivery, then 10% tax. It prints the value after each step. Which step is broken?', options: ['the tax', 'the delivery', 'none', 'the discount'], answer: 3, why: 'After the first step it should be 180. It is 220, so the steps after it only pass the mistake on.' },
     },
-    { t: 'breakit', id: 'halve', title: '3725 seconds' },
+    { t: 'breakit', id: 'halve', title: '3725 seconds', say: 'It should say 1 h 2 min 5 s.' },
     {
       t: 'make',
       id: 'halve',
@@ -183,6 +195,10 @@ export const halve: Page = {
         { input: '7 30\n', output: '209\n' },
       ],
       hints: ['Take 5 20 and work out by hand: 100, then 90, then 110.', 'Print the value after the second step. Is it 90?', 'The step hands back only the 10%. It should hand back what is left to pay.'],
+      slips: [
+        { id: 'tenth', out: ['80\n', '30\n', '50\n', '41\n'], say: '100 should become 90 before delivery, and here it becomes 10. Which step does that?' },
+        { id: 'ten-off', out: ['80\n', '110\n', '290\n', '200\n'], say: 'Right for 100, wrong for 300. Is it 10 off, or 10%?' },
+      ],
     },
     {
       t: 'bridge',
@@ -219,7 +235,7 @@ export const tests: Page = {
       title: 'The second version',
       ask: { q: 'This version says: divisible by 4, but not by 100. Which year gets the wrong answer?', options: ['2023', '1900', '2000', 'none'], answer: 2, why: '2000 is divisible by 400, and such years are leap years after all.' },
     },
-    { t: 'breakit', id: 'tests', title: 'One of three fails' },
+    { t: 'breakit', id: 'tests', title: 'Three tests for area', say: 'All three should say ok.' },
     { t: 'arrange', id: 'table', title: 'Count the failures', goal: 'Run `leap` on 2024, 2023 and 1900 and print how many answers are wrong.' },
     {
       t: 'make',
@@ -235,6 +251,10 @@ export const tests: Page = {
         { input: '65\n', output: '70\n' },
       ],
       hints: ['Mistakes like to sit on the edges: try 4, 5, 17, 18, 64 and 65.', 'One edge is off by one year. Repair it and test again.', 'The other mistake is a condition that catches people who belong to a later line.'],
+      slips: [
+        { id: 'one-left', out: ['0\n', '50\n', '50\n', '100\n', '100\n', '100\n'], say: 'One mistake is gone. The oldest visitor still pays too much: which line can never be reached?' },
+        { id: 'other-left', out: ['0\n', '50\n', '100\n', '100\n', '100\n', '70\n'], say: 'One mistake is gone. At 17 it is still wrong: check the edge between 50 and 100.' },
+      ],
     },
     {
       t: 'bridge',

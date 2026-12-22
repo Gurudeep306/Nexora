@@ -280,7 +280,7 @@ int main(void) {
 
 int *make(void) {
     int n = 42;
-    return &n;          // the address of a local
+    return &n;
 }
 
 int main(void) {
@@ -289,6 +289,7 @@ int main(void) {
 }
 `,
       kind: 'runtime',
+      line: [5, 4],
       shows: 'Segmentation fault (core dumped)',
       match: 'Segmentation fault',
       why: 'n is gone when make returns, so its address leads nowhere. The compiler warned: "function returns address of local variable".',
@@ -320,6 +321,7 @@ int main(void) {
 }
 `,
       kind: 'runtime',
+      line: [3, 6],
       shows: 'Segmentation fault (core dumped)',
       match: 'Segmentation fault',
       why: 'No block was ever made, so xs is NULL. Writing through it ends the program.',
@@ -353,6 +355,7 @@ int main(void) {
 }
 `,
       kind: 'wrong',
+      line: [5, 4],
       shows: '1 0\n1 0\n',
       why: 'Both rows of grid hold the address of the one array called empty, so both show the 1.',
       fix: prog`
@@ -380,11 +383,12 @@ int main(void) {
     strcpy(b, "hi");
     puts(a);
     free(a);
-    free(b);            // the same block again
+    free(b);
     return 0;
 }
 `,
       kind: 'runtime',
+      line: [12, 11],
       shows: 'hi\nfree(): double free detected in tcache 2\nAborted (core dumped)',
       match: 'Aborted',
       why: 'a and b are one block, and it was given back twice. This time the library noticed; often it does not.',
@@ -421,6 +425,7 @@ int main(void) {
 }
 `,
       kind: 'runtime',
+      line: [4, 5],
       shows: 'Segmentation fault (core dumped)',
       match: 'Segmentation fault',
       why: '5, 3, 1, −1, −3: the test for 0 is jumped over, so the calls never stop.',
@@ -442,6 +447,33 @@ int main(void) {
     },
   },
   arrange: {
+    own: {
+      before: prog`
+#include <stdio.h>
+#include <stdlib.h>
+#include <string.h>
+
+void show(const int *xs) {
+    printf("%d %d %d\n", xs[0], xs[1], xs[2]);
+}
+
+int main(void) {`,
+      lines: [
+        '    int a[] = {1, 2, 3};',
+        '    int *b = {{malloc(sizeof a)|a}};',
+        '    memcpy(b, a, sizeof a);',
+        '    b[0] = 9;',
+        '    show(a);',
+        '    show(b);',
+      ],
+      after: prog`
+    free(b);
+    return 0;
+}
+`,
+      free: [[3, 4]],
+      out: '1 2 3\n9 2 3\n',
+    },
     doubles: {
       before: prog`
 #include <stdio.h>
@@ -469,7 +501,56 @@ int main(void) {
     },
   },
   makes: {
+    digits: {
+      idiom: '`n /= 10` and `n % 10`: the usual pair for walking through digits.',
+      starter: prog`
+#include <stdio.h>
+
+int digit_sum(int n) {
+    // add the digits of n
+    return n;
+}
+
+int main(void) {
+    int count, n;
+    if (scanf("%d", &count) != 1) return 1;
+    while (count-- > 0 && scanf("%d", &n) == 1) printf("%d\n", digit_sum(n));
+    return 0;
+}
+`,
+    },
+    remember: {
+      idiom: 'Large programs keep a ring: one index that wraps round, and nothing is moved.',
+      starter: prog`
+#include <stdio.h>
+#include <stdlib.h>
+
+int *held[100];
+int count = 0;
+
+void remember(int number) {
+    int *page = malloc(1000 * sizeof *page);
+    if (page == NULL) exit(1);
+    page[0] = number;
+    held[count++] = page;
+    // more than three? free the oldest and close the gap
+}
+
+int main(void) {
+    int n, number;
+    if (scanf("%d", &n) != 1 || n > 100) return 1;
+    while (n-- > 0 && scanf("%d", &number) == 1) remember(number);
+    for (int i = 0; i < count; i++) {
+        printf("%d ", held[i][0]);
+        free(held[i]);
+    }
+    printf("\n");
+    return 0;
+}
+`,
+    },
     countdown: {
+      idiom: 'The caller frees what the function made. Say so in a comment above it.',
       starter: prog`
 #include <stdio.h>
 #include <stdlib.h>
@@ -492,6 +573,7 @@ int main(void) {
 `,
     },
     raised: {
+      idiom: '`const int *marks` promises the caller that the old numbers stay.',
       starter: prog`
 #include <stdio.h>
 #include <stdlib.h>
@@ -523,6 +605,7 @@ int main(void) {
 `,
     },
     total: {
+      idiom: '`long long` for sums: an int ends near two billion.',
       starter: prog`
 #include <stdio.h>
 

@@ -2,6 +2,44 @@ import { prog } from '../../prog'
 import type { PackSolutions } from '../../pack'
 
 const solutions: PackSolutions = {
+  digits: prog`
+#include <iostream>
+
+int digit_sum(int n) {
+    int total = 0;
+    while (n > 0) {
+        total += n % 10;
+        n /= 10;
+    }
+    return total;
+}
+
+int main() {
+    int count, n;
+    std::cin >> count;
+    while (count-- > 0 && std::cin >> n) std::cout << digit_sum(n) << "\n";
+}
+`,
+  remember: prog`
+#include <iostream>
+#include <vector>
+
+std::vector<std::vector<int>> held;
+
+void remember(int number) {
+    std::vector<int> page(1000, number);
+    held.push_back(page);
+    if (held.size() > 3) held.erase(held.begin());
+}
+
+int main() {
+    int n, number;
+    std::cin >> n;
+    while (n-- > 0 && std::cin >> number) remember(number);
+    for (const auto& page : held) std::cout << page[0] << " ";
+    std::cout << "\n";
+}
+`,
   countdown: prog`
 #include <iostream>
 #include <vector>

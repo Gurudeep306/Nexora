@@ -247,6 +247,7 @@ int main() {
 }
 `,
       kind: 'compile',
+      line: 11,
       shows: "error: 'struct Student' has no member named 'marks'; did you mean 'mark'?",
       match: 'has no member named',
       why: 'The compiler knows every field, so it even offers the right one.',
@@ -287,6 +288,7 @@ int main() {
 }
 `,
       kind: 'wrong',
+      line: [9, 10],
       shows: '82\n',
       why: 'The function got a copy and raised that. With an & it reaches the real one.',
       fix: prog`
@@ -328,6 +330,7 @@ int main() {
 }
 `,
       kind: 'wrong',
+      line: 12,
       shows: 'Asha 82\nRavi 74\n',
       why: 's is a copy of each record. The copies grow and are thrown away.',
       fix: prog`
@@ -356,11 +359,12 @@ enum class Light { red, green, yellow };
 
 int main() {
     Light light = Light::yellow;
-    light = light + 1;          // round to red again?
+    light = light + 1;
     std::cout << (light == Light::red ? "stop" : "drive") << "\n";
 }
 `,
       kind: 'compile',
+      line: 7,
       shows: "error: no match for 'operator+' (operand types are 'Light' and 'int')",
       match: 'no match for',
       why: 'A Light is not a number, so there is no yellow + 1. That is the point of `enum class`.',
@@ -384,6 +388,31 @@ int main() {
     },
   },
   arrange: {
+    good: {
+      before: prog`
+#include <iostream>
+#include <string>
+#include <vector>
+
+struct Student {
+    std::string name;
+    int mark;
+};
+
+int main() {`,
+      lines: [
+        '    std::vector<Student> students = { {"Asha", 82}, {"Ravi", 74}, {"Meena", 80} };',
+        '    for (const Student& s : students) {',
+        '        if ({{s.mark >= 80|s.mark > 80|mark >= 80}}) {',
+        '            std::cout << {{s.name|s.mark|name}} << "\\n";',
+      ],
+      after: prog`
+        }
+    }
+}
+`,
+      out: 'Asha\nMeena\n',
+    },
     box: {
       before: prog`
 #include <iostream>
@@ -404,6 +433,7 @@ int main() {`,
   },
   makes: {
     bigger: {
+      idiom: 'Small records by value, large ones as `const Rect&`.',
       starter: prog`
 #include <iostream>
 
@@ -427,6 +457,7 @@ int main() {
 `,
     },
     raised: {
+      idiom: '`return {s.name, …};` builds the new student in place.',
       starter: prog`
 #include <iostream>
 #include <string>
@@ -452,6 +483,7 @@ int main() {
 `,
     },
     top: {
+      idiom: '`std::max_element` with a comparison hands back the first best one.',
       starter: prog`
 #include <iostream>
 #include <string>
@@ -478,6 +510,7 @@ int main() {
 `,
     },
     seconds: {
+      idiom: 'A `switch` over an `enum class`, one line for each case.',
       starter: prog`
 #include <iostream>
 

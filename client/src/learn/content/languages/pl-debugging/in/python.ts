@@ -257,6 +257,7 @@ for name in ["Asha", "Zoya", "Ravi"]:
     print(s.mark)
 `,
       kind: 'runtime',
+      line: 18,
       shows: "82\nAttributeError: 'NoneType' object has no attribute 'mark'",
       match: "'NoneType' object has no attribute 'mark'",
       why: 'The first report worked. For Zoya, find handed back None, and None has no mark. Ravi was never reached.',
@@ -297,6 +298,7 @@ def evens(xs):
 print(evens([4, 7, 8, 10]))
 `,
       kind: 'wrong',
+      line: 3,
       shows: '2\n',
       why: 'There are three. Make the list smaller: [4] gives 0. The loop starts at 1 and never sees number 0.',
       fix: prog`
@@ -324,6 +326,7 @@ while i < len(marks):
 print(passed, "passed")
 `,
       kind: 'forever',
+      line: [8, 6],
       shows: 'looking at 70\nlooking at 30\nlooking at 30\nlooking at 30\nlooking at 30\n',
       why: 'The printed line gives it away: i stops moving at 30. The step to the next mark sits inside the if.',
       fix: prog`
@@ -348,6 +351,7 @@ seconds = total % 60
 print(hours, "h", minutes, "min", seconds, "s")
 `,
       kind: 'wrong',
+      line: 3,
       shows: '1 h 62 min 5 s\n',
       why: 'Hours and seconds are right, so the middle step is broken. 62 minutes still contain the full hour.',
       fix: prog`
@@ -372,6 +376,7 @@ for w, h, want in [(2, 3, 6), (3, 4, 12), (5, 1, 6)]:
         print(w, h, "got", got, "want", want)
 `,
       kind: 'wrong',
+      line: 4,
       shows: '2 3 ok\n3 4 ok\n5 1 got 5 want 6\n',
       why: '5 times 1 is 5, so area is right. The expected answer was wrong. Check the test too before you change the code.',
       fix: prog`
@@ -427,6 +432,7 @@ tests = [(2024, True), (2023, False), (1900, False)]`,
   },
   makes: {
     message: {
+      idiom: '`if s is None:` right after the call, before the first use.',
       starter: prog`
 from dataclasses import dataclass
 
@@ -449,6 +455,7 @@ for _ in range(int(input())):
 `,
     },
     repeat: {
+      idiom: '`min(xs)` is ready. In a loop of your own, start from `xs[0]`.',
       starter: prog`
 def smallest(xs):
     best = 0
@@ -462,6 +469,7 @@ print(smallest([int(word) for word in input().split()]))
 `,
     },
     look: {
+      idiom: '`best = max(best, run)` replaces the inner if.',
       starter: prog`
 def streak(marks):
     run = 0
@@ -478,6 +486,7 @@ print(streak([int(word) for word in input().split()]))
 `,
     },
     halve: {
+      idiom: 'Whole rupees and `//`: money is not kept in floats.',
       starter: prog`
 def subtotal(count, price):
     return count * price
@@ -497,6 +506,7 @@ print(delivery(discount(subtotal(count, price))))
 `,
     },
     tests: {
+      idiom: 'Edges first in the tests: `for age, want in [(4, 0), (5, 50), …]`.',
       starter: prog`
 def price(age):
     if age < 5:

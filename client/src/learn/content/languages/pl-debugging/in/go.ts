@@ -333,6 +333,7 @@ func main() {
 }
 `,
       kind: 'runtime',
+      line: 24,
       shows: '82\npanic: runtime error: invalid memory address or nil pointer dereference',
       match: 'nil pointer dereference',
       why: 'The first report worked. For Zoya, find handed back `nil`, an arrow to nothing. Ravi was never reached.',
@@ -391,6 +392,7 @@ func main() {
 }
 `,
       kind: 'wrong',
+      line: 7,
       shows: '2\n',
       why: 'There are three. Make the list smaller: {4} gives 0. The loop starts at 1 and never sees number 0.',
       fix: prog`
@@ -435,6 +437,7 @@ func main() {
 }
 `,
       kind: 'forever',
+      line: [13, 11],
       shows: 'looking at 70\nlooking at 30\nlooking at 30\nlooking at 30\nlooking at 30\n',
       why: 'The printed line gives it away: i stops moving at 30. The step to the next mark sits inside the if.',
       fix: prog`
@@ -473,6 +476,7 @@ func main() {
 }
 `,
       kind: 'wrong',
+      line: 8,
       shows: '1 h 62 min 5 s\n',
       why: 'Hours and seconds are right, so the middle step is broken. 62 minutes still contain the full hour.',
       fix: prog`
@@ -513,6 +517,7 @@ func main() {
 }
 `,
       kind: 'wrong',
+      line: 10,
       shows: '2 3 ok\n3 4 ok\n5 1 got 5 want 6\n',
       why: '5 times 1 is 5, so area is right. The expected answer was wrong. Check the test too before you change the code.',
       fix: prog`
@@ -606,6 +611,7 @@ func main() {
   },
   makes: {
     message: {
+      idiom: 'Lookups often hand back two values: `s, ok := …`.',
       starter: prog`
 package main
 
@@ -640,6 +646,7 @@ func main() {
 `,
     },
     repeat: {
+      idiom: '`slices.Min(xs)` is ready. In your own loop, start from `xs[0]`.',
       starter: prog`
 package main
 
@@ -667,6 +674,7 @@ func main() {
 `,
     },
     look: {
+      idiom: '`best = max(best, run)` replaces the inner if.',
       starter: prog`
 package main
 
@@ -698,6 +706,7 @@ func main() {
 `,
     },
     halve: {
+      idiom: 'Money as whole paise in an `int`. No floats.',
       starter: prog`
 package main
 
@@ -729,6 +738,7 @@ func main() {
 `,
     },
     tests: {
+      idiom: 'A table of cases is the usual test in Go: every edge is a row.',
       starter: prog`
 package main
 

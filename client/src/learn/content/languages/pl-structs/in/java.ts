@@ -230,6 +230,7 @@ public class Main {
 }
 `,
       kind: 'compile',
+      line: 6,
       shows: 'error: cannot find symbol\n  symbol:   method marks()\n  location: variable s of type Student',
       match: 'method marks()',
       why: 'The field is called mark. The message names the missing word and the type it looked in.',
@@ -262,6 +263,7 @@ public class Main {
 }
 `,
       kind: 'wrong',
+      line: 9,
       shows: 'Ravi Ravi\n',
       why: 'ravi = asha made no second student. There is one object, and it has been renamed.',
       fix: prog`
@@ -295,6 +297,7 @@ public class Main {
 }
 `,
       kind: 'wrong',
+      line: [7, 6],
       shows: 'Asha 82\nRavi 74\n',
       why: 's = … points the name s at a new record. The array still leads to the old ones.',
       fix: prog`
@@ -329,6 +332,7 @@ public class Main {
 }
 `,
       kind: 'compile',
+      line: [8, 6, 7],
       shows: 'error: the switch expression does not cover all possible input values',
       match: 'does not cover all possible input values',
       why: 'YELLOW was forgotten. Java knows every choice, so it can tell.',
@@ -351,6 +355,26 @@ public class Main {
     },
   },
   arrange: {
+    good: {
+      before: prog`
+public class Main {
+    record Student(String name, int mark) {}
+
+    public static void main(String[] args) {`,
+      lines: [
+        '        Student[] students = { new Student("Asha", 82), new Student("Ravi", 74), new Student("Meena", 80) };',
+        '        for (Student s : students) {',
+        '            if ({{s.mark() >= 80|s.mark() > 80|mark >= 80}}) {',
+        '                System.out.println({{s.name()|s.mark()|s}});',
+      ],
+      after: prog`
+            }
+        }
+    }
+}
+`,
+      out: 'Asha\nMeena\n',
+    },
     box: {
       before: prog`
 public class Main {
@@ -370,6 +394,7 @@ public class Main {
   },
   makes: {
     bigger: {
+      idiom: 'A helper `area(Rect r)` reads better than two long products.',
       starter: prog`
 import java.util.Scanner;
 
@@ -392,6 +417,7 @@ public class Main {
 `,
     },
     raised: {
+      idiom: 'With a record, a new one is the only way, so nothing changes by surprise.',
       starter: prog`
 import java.util.Scanner;
 
@@ -419,6 +445,7 @@ public class Main {
 `,
     },
     top: {
+      idiom: '`Collections.max` with `Comparator.comparingInt(Student::mark)` does it for lists.',
       starter: prog`
 import java.util.Scanner;
 
@@ -442,6 +469,7 @@ public class Main {
 `,
     },
     seconds: {
+      idiom: '`switch` as a value, without a default: the compiler checks that none is missing.',
       starter: prog`
 import java.util.Scanner;
 

@@ -189,6 +189,7 @@ console.log(s.marks);
 console.log(s.marks + 5);
 `,
       kind: 'wrong',
+      line: [2, 3],
       shows: 'undefined\nNaN\n',
       why: 'The field is called mark. JavaScript answers `undefined` for a field that is not there, and the sum becomes NaN.',
       fix: prog`
@@ -206,6 +207,7 @@ ravi.name = "Ravi";
 console.log(asha.name, ravi.name);
 `,
       kind: 'wrong',
+      line: 2,
       shows: 'Ravi Ravi\n',
       why: 'ravi = asha made no second student. There is one record, and it has been renamed.',
       fix: prog`
@@ -224,6 +226,7 @@ for (let s of students) {
 for (const s of students) console.log(s.name, s.mark);
 `,
       kind: 'wrong',
+      line: [3, 2],
       shows: 'Asha 82\nRavi 74\n',
       why: 's = … points the name s at a new record. The list still leads to the old ones.',
       fix: prog`
@@ -244,6 +247,7 @@ if (light === Light.GREEN) console.log("go");
 else console.log("stop");
 `,
       kind: 'wrong',
+      line: 3,
       shows: 'stop\n',
       why: 'Light.GREN does not exist, so light is `undefined` and lands in the else. No error tells you.',
       fix: prog`
@@ -257,6 +261,19 @@ else console.log("stop");
     },
   },
   arrange: {
+    good: {
+      lines: [
+        'const students = [{ name: "Asha", mark: 82 }, { name: "Ravi", mark: 74 }, { name: "Meena", mark: 80 }];',
+        'for (const s of students) {',
+        '  if ({{s.mark >= 80|s.mark > 80|mark >= 80}}) {',
+        '    console.log({{s.name|s.mark|s}});',
+      ],
+      after: prog`
+  }
+}
+`,
+      out: 'Asha\nMeena\n',
+    },
     box: {
       lines: [
         'const b = {',
@@ -272,6 +289,7 @@ else console.log("stop");
   },
   makes: {
     bigger: {
+      idiom: '`b.width * b.height > a.width * a.height ? b : a` on one line.',
       starter: prog`
 const lines = require("fs").readFileSync(0, "utf8").split("\n");
 
@@ -290,6 +308,7 @@ console.log(r.width, r.height);
 `,
     },
     raised: {
+      idiom: '`{ ...s, mark: … }` copies the fields and replaces one.',
       starter: prog`
 const [name, mark] = require("fs").readFileSync(0, "utf8").trim().split(" ");
 
@@ -306,6 +325,7 @@ console.log(t.name, t.mark);
 `,
     },
     top: {
+      idiom: '`students.reduce((best, s) => (s.mark > best.mark ? s : best))` in one line.',
       starter: prog`
 const [count, ...lines] = require("fs").readFileSync(0, "utf8").trim().split("\n");
 
@@ -323,6 +343,7 @@ console.log(best.name, best.mark);
 `,
     },
     seconds: {
+      idiom: 'An object `{ red: 30, green: 25, yellow: 5 }` often replaces the switch.',
       starter: prog`
 const n = Number(require("fs").readFileSync(0, "utf8"));
 const Light = Object.freeze({ RED: "red", GREEN: "green", YELLOW: "yellow" });

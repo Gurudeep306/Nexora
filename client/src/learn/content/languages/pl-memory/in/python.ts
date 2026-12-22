@@ -227,6 +227,7 @@ def add_up(numbers):
 print(add_up([1, 2, 3]))
 `,
       kind: 'runtime',
+      line: [3, 2],
       shows: "UnboundLocalError: cannot access local variable 'total' where it is not associated with a value",
       match: 'UnboundLocalError',
       why: 'total += n reads total first, but this frame has no value for it yet.',
@@ -249,6 +250,7 @@ xs[0] = 5
 print(xs[0])
 `,
       kind: 'runtime',
+      line: [1, 2],
       shows: "TypeError: 'NoneType' object does not support item assignment",
       match: "'NoneType' object does not support item assignment",
       why: 'No list was ever made. None is not a place to put a number.',
@@ -267,6 +269,7 @@ for row in grid:
     print(*row)
 `,
       kind: 'wrong',
+      line: 1,
       shows: '1 0\n1 0\n',
       why: '* 2 copies the arrow, not the row. Both rows are one list, so both show the 1.',
       fix: prog`
@@ -283,8 +286,8 @@ history = []
 
 
 def handle(request):
-    page = [request] * 1000
-    history.append(page)     # only the last page is ever needed
+    page = [request] * 1000    # we only need the newest
+    history.append(page)
 
 
 for request in range(500):
@@ -292,6 +295,7 @@ for request in range(500):
 print("pages held:", len(history))
 `,
       kind: 'wrong',
+      line: 6,
       shows: 'pages held: 500\n',
       why: 'history still leads to every page, so none can be freed. With enough requests the memory runs out.',
       fix: prog`
@@ -320,6 +324,7 @@ def countdown(n):
 print(countdown(5))
 `,
       kind: 'runtime',
+      line: [2, 4],
       shows: 'RecursionError: maximum recursion depth exceeded',
       match: 'RecursionError: maximum recursion depth exceeded',
       why: '5, 3, 1, −1, −3: the test for 0 is jumped over, so the calls never stop.',
@@ -336,6 +341,17 @@ print(countdown(5))
     },
   },
   arrange: {
+    own: {
+      lines: [
+        'a = [1, 2, 3]',
+        'b = {{a[:]|a}}',
+        'b[0] = 9',
+        'print(*a)',
+        'print(*b)',
+      ],
+      free: [[2, 3]],
+      out: '1 2 3\n9 2 3\n',
+    },
     doubles: {
       lines: [
         'def doubles(n):',
@@ -353,7 +369,39 @@ print(*doubles(3))
     },
   },
   makes: {
+    digits: {
+      idiom: '`total += n % 10`, or in one line `sum(int(d) for d in str(n))`.',
+      starter: prog`
+def digit_sum(n):
+    # add the digits of n
+    return n
+
+
+input()
+for word in input().split():
+    print(digit_sum(int(word)))
+`,
+    },
+    remember: {
+      idiom: '`collections.deque(maxlen=3)` lets the oldest go by itself.',
+      starter: prog`
+held = []
+
+
+def remember(number):
+    page = [number] * 1000
+    held.append(page)
+    # more than three? let the oldest go
+
+
+input()
+for word in input().split():
+    remember(int(word))
+print(*[page[0] for page in held])
+`,
+    },
     countdown: {
+      idiom: '`list(range(n, 0, -1))` builds the same list.',
       starter: prog`
 def countdown(n):
     xs = [0] * n
@@ -366,6 +414,7 @@ print(*countdown(n))
 `,
     },
     raised: {
+      idiom: '`[m + 10 for m in marks]` is a new list in one line.',
       starter: prog`
 def raised(marks):
     # this changes the old list; make a new one instead
@@ -382,6 +431,7 @@ print(*new)
 `,
     },
     total: {
+      idiom: '`sum(range(1, n + 1))` says it in one line.',
       starter: prog`
 def total(n):
     # add 1 to n with a loop

@@ -262,7 +262,7 @@ int main() {
 
 int& make() {
     int n = 42;
-    return n;           // a reference to a local
+    return n;
 }
 
 int main() {
@@ -270,6 +270,7 @@ int main() {
 }
 `,
       kind: 'runtime',
+      line: [5, 3],
       shows: 'Segmentation fault (core dumped)',
       match: 'Segmentation fault',
       why: 'n is gone when make returns, so the reference leads nowhere. The compiler warned: "reference to local variable \'n\' returned".',
@@ -299,6 +300,7 @@ int main() {
 }
 `,
       kind: 'runtime',
+      line: [5, 6],
       shows: 'Segmentation fault (core dumped)',
       match: 'Segmentation fault',
       why: 'xs is empty, so it has no block yet. xs[0] writes through an arrow to nothing.',
@@ -327,6 +329,7 @@ int main() {
 }
 `,
       kind: 'wrong',
+      line: 6,
       shows: '70 80 90 \n',
       why: 'm is a copy of each number. The copies grow, and the vector never hears of it.',
       fix: prog`
@@ -351,10 +354,11 @@ int main() {
     char* b = a;
     std::cout << b << "\n";
     delete[] a;
-    delete[] b;         // the same block again
+    delete[] b;
 }
 `,
       kind: 'runtime',
+      line: [8, 7],
       shows: 'hi\nfree(): double free detected in tcache 2\nAborted (core dumped)',
       match: 'Aborted',
       why: 'a and b are one block, and it was given back twice. A string or vector owns its block and frees it once.',
@@ -385,6 +389,7 @@ int main() {
 }
 `,
       kind: 'runtime',
+      line: [5, 6],
       shows: 'Segmentation fault (core dumped)',
       match: 'Segmentation fault',
       why: '5, 3, 1, −1, −3: the test for 0 is jumped over, so the calls never stop.',
@@ -405,6 +410,30 @@ int main() {
     },
   },
   arrange: {
+    own: {
+      before: prog`
+#include <iostream>
+#include <vector>
+
+void show(const std::vector<int>& xs) {
+    for (int x : xs) std::cout << x << " ";
+    std::cout << "\n";
+}
+
+int main() {`,
+      lines: [
+        '    std::vector<int> a = {1, 2, 3};',
+        '    {{std::vector<int>|auto&}} b = a;',
+        '    b[0] = 9;',
+        '    show(a);',
+        '    show(b);',
+      ],
+      after: prog`
+}
+`,
+      free: [[2, 3]],
+      out: '1 2 3 \n9 2 3 \n',
+    },
     doubles: {
       before: prog`
 #include <iostream>
@@ -430,7 +459,48 @@ int main() {
     },
   },
   makes: {
+    digits: {
+      idiom: 'Declare `total` inside the function, as late as you can.',
+      starter: prog`
+#include <iostream>
+
+int digit_sum(int n) {
+    // add the digits of n
+    return n;
+}
+
+int main() {
+    int count, n;
+    std::cin >> count;
+    while (count-- > 0 && std::cin >> n) std::cout << digit_sum(n) << "\n";
+}
+`,
+    },
+    remember: {
+      idiom: '`std::deque` has `pop_front()`, so nothing has to move up.',
+      starter: prog`
+#include <iostream>
+#include <vector>
+
+std::vector<std::vector<int>> held;
+
+void remember(int number) {
+    std::vector<int> page(1000, number);
+    held.push_back(page);
+    // more than three? let the oldest go
+}
+
+int main() {
+    int n, number;
+    std::cin >> n;
+    while (n-- > 0 && std::cin >> number) remember(number);
+    for (const auto& page : held) std::cout << page[0] << " ";
+    std::cout << "\n";
+}
+`,
+    },
     countdown: {
+      idiom: 'Return the vector by value. It is moved out, not copied.',
       starter: prog`
 #include <iostream>
 #include <vector>
@@ -450,6 +520,7 @@ int main() {
 `,
     },
     raised: {
+      idiom: '`const std::vector<int>&` lends the marks without a copy, and without changes.',
       starter: prog`
 #include <iostream>
 #include <vector>
@@ -477,6 +548,7 @@ int main() {
 `,
     },
     total: {
+      idiom: '`long long` for sums, and a plain `for` loop.',
       starter: prog`
 #include <iostream>
 

@@ -259,7 +259,7 @@ fn main() {
       code: prog`
 fn make() -> &'static i32 {
     let n = 42;
-    &n // a reference to a local
+    &n
 }
 
 fn main() {
@@ -267,6 +267,7 @@ fn main() {
 }
 `,
       kind: 'compile',
+      line: [3, 1],
       shows: 'error[E0515]: cannot return reference to local variable `n`',
       match: 'cannot return reference to local variable',
       why: 'n is gone when make returns, so a reference to it would lead nowhere. Rust refuses to build it.',
@@ -291,6 +292,7 @@ fn main() {
 }
 `,
       kind: 'runtime',
+      line: [2, 3],
       shows: "thread 'main' panicked at main.rs:3:7:\nindex out of bounds: the len is 0 but the index is 0",
       match: 'index out of bounds: the len is 0 but the index is 0',
       why: 'xs is empty and has no block yet. There is no place 0 to write to.',
@@ -313,6 +315,7 @@ fn main() {
 }
 `,
       kind: 'compile',
+      line: 3,
       shows: 'error[E0382]: borrow of moved value: `a`',
       match: 'borrow of moved value: `a`',
       why: 'The list moved from a to b, so a has nothing left to read. Clone it if you want two.',
@@ -331,11 +334,12 @@ fn main() {
 fn main() {
     let a = vec![1, 2, 3];
     drop(a);
-    drop(a); // the same block again
+    drop(a);
     println!("done");
 }
 `,
       kind: 'compile',
+      line: [4, 3],
       shows: 'error[E0382]: use of moved value: `a`',
       match: 'use of moved value: `a`',
       why: 'drop takes the list and frees it. a has nothing to give a second time, so Rust refuses.',
@@ -362,6 +366,7 @@ fn main() {
 }
 `,
       kind: 'runtime',
+      line: [2, 5],
       shows: "thread 'main' has overflowed its stack\nfatal runtime error: stack overflow, aborting",
       match: 'has overflowed its stack',
       why: '5, 3, 1, −1, −3: the test for 0 is jumped over, so the calls never stop.',
@@ -381,6 +386,22 @@ fn main() {
     },
   },
   arrange: {
+    own: {
+      before: prog`
+fn main() {`,
+      lines: [
+        '    let a = vec![1, 2, 3];',
+        '    let mut b = {{a.clone()|a}};',
+        '    b[0] = 9;',
+        '    println!("{a:?}");',
+        '    println!("{b:?}");',
+      ],
+      after: prog`
+}
+`,
+      free: [[2, 3]],
+      out: '[1, 2, 3]\n[9, 2, 3]\n',
+    },
     doubles: {
       lines: [
         'fn doubles(n: i32) -> Vec<i32> {',
@@ -401,7 +422,46 @@ fn main() {
     },
   },
   makes: {
+    digits: {
+      idiom: '`mut n` in the parameter list: the copy of n is yours to change.',
+      starter: prog`
+fn digit_sum(n: u32) -> u32 {
+    // add the digits of n (write mut n to change it)
+    n
+}
+
+fn main() {
+    let text = std::io::read_to_string(std::io::stdin()).unwrap();
+    for word in text.split_whitespace().skip(1) {
+        println!("{}", digit_sum(word.parse().unwrap()));
+    }
+}
+`,
+    },
+    remember: {
+      idiom: '`VecDeque` has `pop_front()`, so nothing has to move up.',
+      starter: prog`
+fn remember(held: &mut Vec<Vec<i32>>, number: i32) {
+    let page = vec![number; 1000];
+    held.push(page);
+    // more than three? let the oldest go
+}
+
+fn main() {
+    let text = std::io::read_to_string(std::io::stdin()).unwrap();
+    let mut held = Vec::new();
+    for word in text.split_whitespace().skip(1) {
+        remember(&mut held, word.parse().unwrap());
+    }
+    for page in &held {
+        print!("{} ", page[0]);
+    }
+    println!();
+}
+`,
+    },
     countdown: {
+      idiom: '`(1..=n).rev().collect()` builds the same Vec.',
       starter: prog`
 fn countdown(n: usize) -> Vec<usize> {
     let xs = vec![0; n];
@@ -421,6 +481,7 @@ fn main() {
 `,
     },
     raised: {
+      idiom: '`marks.iter().map(|m| m + 10).collect()` builds the new Vec.',
       starter: prog`
 fn raised(marks: &mut Vec<i32>) -> Vec<i32> {
     // this changes the old list; make a new one instead
@@ -447,6 +508,7 @@ fn main() {
 `,
     },
     total: {
+      idiom: '`(1..=n).sum()` says it in one line.',
       starter: prog`
 fn total(n: u64) -> u64 {
     // add 1 to n with a loop

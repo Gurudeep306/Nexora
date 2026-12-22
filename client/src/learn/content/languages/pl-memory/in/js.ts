@@ -233,6 +233,7 @@ function addUp(numbers) {
 console.log(addUp([1, 2, 3]));
 `,
       kind: 'wrong',
+      line: 2,
       shows: 'NaN\n',
       why: 'total starts as undefined. undefined + 1 is NaN, and NaN stays NaN.',
       fix: prog`
@@ -253,6 +254,7 @@ xs[0] = 5;
 console.log(xs[0]);
 `,
       kind: 'runtime',
+      line: [1, 2],
       shows: "TypeError: Cannot set properties of undefined (setting '0')",
       match: 'Cannot set properties of undefined',
       why: 'No array was ever made, so xs is undefined. There is no place 0 in nothing.',
@@ -270,6 +272,7 @@ grid[0][0] = 1;
 for (const row of grid) console.log(row.join(" "));
 `,
       kind: 'wrong',
+      line: 1,
       shows: '1 0\n1 0\n',
       why: 'fill puts the same arrow in every place. Both rows are one array, so both show the 1.',
       fix: prog`
@@ -285,14 +288,15 @@ for (const row of grid) console.log(row.join(" "));
 const history = [];
 
 function handle(request) {
-  const page = new Array(1000).fill(request);
-  history.push(page); // only the last page is ever needed
+  const page = new Array(1000).fill(request); // we only need the newest
+  history.push(page);
 }
 
 for (let request = 0; request < 500; request++) handle(request);
 console.log("pages held: " + history.length);
 `,
       kind: 'wrong',
+      line: 5,
       shows: 'pages held: 500\n',
       why: 'history still leads to every page, so none can be freed. With enough requests the memory runs out.',
       fix: prog`
@@ -318,6 +322,7 @@ function countdown(n) {
 console.log(countdown(5));
 `,
       kind: 'runtime',
+      line: [2, 3],
       shows: 'RangeError: Maximum call stack size exceeded',
       match: 'Maximum call stack size exceeded',
       why: '5, 3, 1, −1, −3: the test for 0 is jumped over, so the calls never stop.',
@@ -333,6 +338,17 @@ console.log(countdown(5));
     },
   },
   arrange: {
+    own: {
+      lines: [
+        'const a = [1, 2, 3];',
+        'const b = {{[...a]|a}};',
+        'b[0] = 9;',
+        'console.log(a.join(" "));',
+        'console.log(b.join(" "));',
+      ],
+      free: [[2, 3]],
+      out: '1 2 3\n9 2 3\n',
+    },
     doubles: {
       before: 'function doubles(n) {',
       lines: [
@@ -351,7 +367,36 @@ console.log(doubles(3).join(" "));
     },
   },
   makes: {
+    digits: {
+      idiom: '`total` with `let` inside the function: every call gets a fresh one.',
+      starter: prog`
+function digitSum(n) {
+  // add the digits of n
+  return n;
+}
+
+const [, line] = require("fs").readFileSync(0, "utf8").split("\n");
+for (const word of line.split(" ")) console.log(digitSum(Number(word)));
+`,
+    },
+    remember: {
+      idiom: '`held.shift()` takes the first item out, `held.push()` adds at the end.',
+      starter: prog`
+const held = [];
+
+function remember(number) {
+  const page = new Array(1000).fill(number);
+  held.push(page);
+  // more than three? let the oldest go
+}
+
+const [, line] = require("fs").readFileSync(0, "utf8").split("\n");
+for (const word of line.split(" ")) remember(Number(word));
+console.log(held.map((page) => page[0]).join(" "));
+`,
+    },
     countdown: {
+      idiom: '`Array.from({ length: n }, (_, i) => n - i)` does it in one line.',
       starter: prog`
 function countdown(n) {
   const xs = new Array(n).fill(0);
@@ -364,6 +409,7 @@ console.log(countdown(n).join(" "));
 `,
     },
     raised: {
+      idiom: '`marks.map((m) => m + 10)` hands back a new array.',
       starter: prog`
 function raised(marks) {
   // this changes the old array; make a new one instead
@@ -379,6 +425,7 @@ console.log(fresh.join(" "));
 `,
     },
     total: {
+      idiom: 'A plain loop. `n * (n + 1) / 2` needs none at all.',
       starter: prog`
 function total(n) {
   // add 1 to n with a loop

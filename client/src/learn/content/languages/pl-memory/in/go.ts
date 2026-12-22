@@ -290,6 +290,7 @@ func main() {
 }
 `,
       kind: 'wrong',
+      line: 6,
       shows: '0\n',
       why: 'An unfilled int is 0 in Go. Nothing in the list is smaller than 0, so best never changes.',
       fix: prog`
@@ -326,6 +327,7 @@ func main() {
 }
 `,
       kind: 'runtime',
+      line: [6, 7],
       shows: 'panic: runtime error: index out of range [0] with length 0',
       match: 'index out of range [0] with length 0',
       why: 'xs is nil: a list with no block and no places. There is no place 0 to write to.',
@@ -358,6 +360,7 @@ func main() {
 }
 `,
       kind: 'wrong',
+      line: [7, 6],
       shows: '1 0\n1 0\n',
       why: 'Both rows of grid lead to the one list called empty, so both show the 1.',
       fix: prog`
@@ -384,8 +387,8 @@ import "fmt"
 var history [][]int
 
 func handle() {
-	page := make([]int, 1000)
-	history = append(history, page) // only the last page is ever needed
+	page := make([]int, 1000) // we only need the newest
+	history = append(history, page)
 }
 
 func main() {
@@ -396,6 +399,7 @@ func main() {
 }
 `,
       kind: 'wrong',
+      line: 9,
       shows: 'pages held: 500\n',
       why: 'history still leads to every page, so none can be freed. With enough requests the memory runs out.',
       fix: prog`
@@ -441,6 +445,7 @@ func main() {
 }
 `,
       kind: 'runtime',
+      line: [9, 12],
       shows: 'runtime: goroutine stack exceeds 8388608-byte limit\nfatal error: stack overflow',
       match: 'fatal error: stack overflow',
       why: '5, 3, 1, −1, −3: the test for 0 is jumped over, so the calls never stop.',
@@ -464,6 +469,29 @@ func main() {
     },
   },
   arrange: {
+    own: {
+      before: prog`
+package main
+
+import (
+	"fmt"
+	"slices"
+)
+
+func main() {`,
+      lines: [
+        '\ta := []int{1, 2, 3}',
+        '\tb := {{slices.Clone(a)|a}}',
+        '\tb[0] = 9',
+        '\tfmt.Println(a)',
+        '\tfmt.Println(b)',
+      ],
+      after: prog`
+}
+`,
+      free: [[2, 3]],
+      out: '[1 2 3]\n[9 2 3]\n',
+    },
     doubles: {
       before: prog`
 package main
@@ -489,7 +517,60 @@ func main() {
     },
   },
   makes: {
+    digits: {
+      idiom: '`for n > 0` is Go’s while loop.',
+      starter: prog`
+package main
+
+import "fmt"
+
+func digitSum(n int) int {
+	// add the digits of n
+	return n
+}
+
+func main() {
+	var count, n int
+	fmt.Scan(&count)
+	for i := 0; i < count; i++ {
+		fmt.Scan(&n)
+		fmt.Println(digitSum(n))
+	}
+}
+`,
+    },
+    remember: {
+      idiom: '`held[0] = nil` first: otherwise the array below still leads to the old page.',
+      starter: prog`
+package main
+
+import "fmt"
+
+var held [][]int
+
+func remember(number int) {
+	page := make([]int, 1000)
+	page[0] = number
+	held = append(held, page)
+	// more than three? let the oldest go
+}
+
+func main() {
+	var n, number int
+	fmt.Scan(&n)
+	for i := 0; i < n; i++ {
+		fmt.Scan(&number)
+		remember(number)
+	}
+	for _, page := range held {
+		fmt.Print(page[0], " ")
+	}
+	fmt.Println()
+}
+`,
+    },
     countdown: {
+      idiom: '`make([]int, n)` when you know the length, `append` when you do not.',
       starter: prog`
 package main
 
@@ -512,6 +593,7 @@ func main() {
 `,
     },
     raised: {
+      idiom: 'A slice parameter shares its array, so write into one you made.',
       starter: prog`
 package main
 
@@ -546,6 +628,7 @@ func main() {
 `,
     },
     total: {
+      idiom: '`int` has 64 bits on today’s machines, so the sum fits.',
       starter: prog`
 package main
 

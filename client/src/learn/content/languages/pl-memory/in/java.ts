@@ -273,6 +273,7 @@ public class Main {
 }
 `,
       kind: 'compile',
+      line: [4, 3],
       shows: 'error: variable total might not have been initialized',
       match: 'variable total might not have been initialized',
       why: 'The slot is there, but nothing was put in it. Java refuses to read it.',
@@ -303,6 +304,7 @@ public class Main {
 }
 `,
       kind: 'runtime',
+      line: [2, 5],
       shows: 'Exception in thread "main" java.lang.NullPointerException:\n  Cannot store to int array because "Main.xs" is null',
       match: 'Cannot store to int array because "Main.xs" is null',
       why: 'No array was ever made, so xs is null: an arrow to nothing.',
@@ -330,6 +332,7 @@ public class Main {
 }
 `,
       kind: 'wrong',
+      line: [4, 3],
       shows: '1 0\n1 0\n',
       why: 'Both rows of grid lead to the one array called empty, so both show the 1.',
       fix: prog`
@@ -352,8 +355,8 @@ public class Main {
     static final List<int[]> history = new ArrayList<>();
 
     static void handle() {
-        int[] page = new int[1000];
-        history.add(page);       // only the last page is ever needed
+        int[] page = new int[1000]; // we only need the newest
+        history.add(page);      
     }
 
     public static void main(String[] args) {
@@ -363,6 +366,7 @@ public class Main {
 }
 `,
       kind: 'wrong',
+      line: 9,
       shows: 'pages held: 500\n',
       why: 'history still leads to every page, so none can be freed. With enough requests the memory runs out.',
       fix: prog`
@@ -400,6 +404,7 @@ public class Main {
 }
 `,
       kind: 'runtime',
+      line: [3, 4],
       shows: 'Exception in thread "main" java.lang.StackOverflowError',
       match: 'java.lang.StackOverflowError',
       why: '5, 3, 1, −1, −3: the test for 0 is jumped over, so the calls never stop.',
@@ -419,6 +424,26 @@ public class Main {
     },
   },
   arrange: {
+    own: {
+      before: prog`
+import java.util.Arrays;
+
+public class Main {
+    public static void main(String[] args) {`,
+      lines: [
+        '        int[] a = {1, 2, 3};',
+        '        int[] b = {{a.clone()|a}};',
+        '        b[0] = 9;',
+        '        System.out.println(Arrays.toString(a));',
+        '        System.out.println(Arrays.toString(b));',
+      ],
+      after: prog`
+    }
+}
+`,
+      free: [[2, 3]],
+      out: '[1, 2, 3]\n[9, 2, 3]\n',
+    },
     doubles: {
       before: prog`
 public class Main {`,
@@ -443,7 +468,54 @@ public class Main {`,
     },
   },
   makes: {
+    digits: {
+      idiom: '`n /= 10` drops the last digit: dividing an int leaves an int.',
+      starter: prog`
+import java.util.Scanner;
+
+public class Main {
+    static int digitSum(int n) {
+        // add the digits of n
+        return n;
+    }
+
+    public static void main(String[] args) {
+        Scanner in = new Scanner(System.in);
+        int count = in.nextInt();
+        for (int i = 0; i < count; i++) System.out.println(digitSum(in.nextInt()));
+    }
+}
+`,
+    },
+    remember: {
+      idiom: 'An `ArrayDeque` is quicker at both ends than a list.',
+      starter: prog`
+import java.util.ArrayList;
+import java.util.List;
+import java.util.Scanner;
+
+public class Main {
+    static final List<int[]> held = new ArrayList<>();
+
+    static void remember(int number) {
+        int[] page = new int[1000];
+        page[0] = number;
+        held.add(page);
+        // more than three? let the oldest go
+    }
+
+    public static void main(String[] args) {
+        Scanner in = new Scanner(System.in);
+        int count = in.nextInt();
+        for (int i = 0; i < count; i++) remember(in.nextInt());
+        for (int[] page : held) System.out.print(page[0] + " ");
+        System.out.println();
+    }
+}
+`,
+    },
     countdown: {
+      idiom: 'Making the array with `new int[n]` and filling it by position is the usual way.',
       starter: prog`
 import java.util.Scanner;
 
@@ -463,6 +535,7 @@ public class Main {
 `,
     },
     raised: {
+      idiom: '`Arrays.stream(marks).map(m -> m + 10).toArray()` hands back a new array.',
       starter: prog`
 import java.util.Scanner;
 
@@ -490,6 +563,7 @@ public class Main {
 `,
     },
     total: {
+      idiom: '`long` for sums: an int ends near two billion.',
       starter: prog`
 import java.util.Scanner;
 

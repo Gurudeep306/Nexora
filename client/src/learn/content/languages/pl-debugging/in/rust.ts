@@ -287,6 +287,7 @@ fn main() {
 }
 `,
       kind: 'runtime',
+      line: 17,
       shows: '82\ncalled `Option::unwrap()` on a `None` value',
       match: 'on a `None` value',
       why: 'The first report worked. For Zoya, find handed back None, and `unwrap` claims there is a value. Ravi was never reached.',
@@ -333,6 +334,7 @@ fn main() {
 }
 `,
       kind: 'wrong',
+      line: 3,
       shows: '2\n',
       why: 'There are three. Make the list smaller: [4] gives 0. The loop starts at 1 and never sees number 0.',
       fix: prog`
@@ -369,6 +371,7 @@ fn main() {
 }
 `,
       kind: 'forever',
+      line: [9, 7],
       shows: 'looking at 70\nlooking at 30\nlooking at 30\nlooking at 30\nlooking at 30\n',
       why: 'The printed line gives it away: i stops moving at 30. The step to the next mark sits inside the if.',
       fix: prog`
@@ -399,6 +402,7 @@ fn main() {
 }
 `,
       kind: 'wrong',
+      line: 4,
       shows: '1 h 62 min 5 s\n',
       why: 'Hours and seconds are right, so the middle step is broken. 62 minutes still contain the full hour.',
       fix: prog`
@@ -430,6 +434,7 @@ fn main() {
 }
 `,
       kind: 'wrong',
+      line: 6,
       shows: '2 3 ok\n3 4 ok\n5 1 got 5 want 6\n',
       why: '5 times 1 is 5, so area is right. The expected answer was wrong. Check the test too before you change the code.',
       fix: prog`
@@ -505,6 +510,7 @@ fn main() {
   },
   makes: {
     message: {
+      idiom: '`match` or `if let Some(s)`. Keep `unwrap()` for what can’t fail.',
       starter: prog`
 struct Student {
     name: &'static str,
@@ -531,6 +537,7 @@ fn main() {
 `,
     },
     repeat: {
+      idiom: '`xs.iter().min()` hands back an Option, because the list may be empty.',
       starter: prog`
 fn smallest(xs: &[i32]) -> i32 {
     let mut best = 0;
@@ -550,6 +557,7 @@ fn main() {
 `,
     },
     look: {
+      idiom: '`best = best.max(run)` replaces the inner if.',
       starter: prog`
 fn streak(marks: &[i32]) -> i32 {
     let mut run = 0;
@@ -573,6 +581,7 @@ fn main() {
 `,
     },
     halve: {
+      idiom: 'Money as whole paise in an integer. No floats.',
       starter: prog`
 fn subtotal(count: i32, price: i32) -> i32 {
     count * price
@@ -600,6 +609,7 @@ fn main() {
 `,
     },
     tests: {
+      idiom: 'A list of pairs and `assert_eq!`: every edge is a pair.',
       starter: prog`
 fn price(age: i32) -> i32 {
     if age < 5 {

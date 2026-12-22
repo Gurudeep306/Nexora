@@ -2,6 +2,59 @@ import { prog } from '../../prog'
 import type { PackSolutions } from '../../pack'
 
 const solutions: PackSolutions = {
+  digits: prog`
+package main
+
+import "fmt"
+
+func digitSum(n int) int {
+	total := 0
+	for n > 0 {
+		total += n % 10
+		n /= 10
+	}
+	return total
+}
+
+func main() {
+	var count, n int
+	fmt.Scan(&count)
+	for i := 0; i < count; i++ {
+		fmt.Scan(&n)
+		fmt.Println(digitSum(n))
+	}
+}
+`,
+  remember: prog`
+package main
+
+import "fmt"
+
+var held [][]int
+
+func remember(number int) {
+	page := make([]int, 1000)
+	page[0] = number
+	held = append(held, page)
+	if len(held) > 3 {
+		held[0] = nil
+		held = held[1:]
+	}
+}
+
+func main() {
+	var n, number int
+	fmt.Scan(&n)
+	for i := 0; i < n; i++ {
+		fmt.Scan(&number)
+		remember(number)
+	}
+	for _, page := range held {
+		fmt.Print(page[0], " ")
+	}
+	fmt.Println()
+}
+`,
   countdown: prog`
 package main
 

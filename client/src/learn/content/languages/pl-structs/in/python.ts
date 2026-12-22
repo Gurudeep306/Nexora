@@ -229,6 +229,7 @@ s = Student("Asha", 82)
 print(s.marks)
 `,
       kind: 'runtime',
+      line: 9,
       shows: "AttributeError: 'Student' object has no attribute 'marks'. Did you mean: 'mark'?",
       match: "has no attribute 'marks'",
       why: 'The field is called mark. Python only notices when this line runs.',
@@ -260,6 +261,7 @@ ravi.name = "Ravi"
 print(asha.name, ravi.name)
 `,
       kind: 'wrong',
+      line: 9,
       shows: 'Ravi Ravi\n',
       why: 'ravi = asha made no second student. There is one record, and it has been renamed.',
       fix: prog`
@@ -292,6 +294,7 @@ for s in students:
     print(s.name, s.mark)
 `,
       kind: 'wrong',
+      line: [10, 9],
       shows: 'Asha 82\nRavi 74\n',
       why: 's = … points the name s at a new record. The list still leads to the old ones.',
       fix: prog`
@@ -323,6 +326,7 @@ light = Light("gren")
 print(light.name)
 `,
       kind: 'runtime',
+      line: 8,
       shows: "ValueError: 'gren' is not a valid Light",
       match: "'gren' is not a valid Light",
       why: 'No choice has that value. As plain text, the slip would have gone unnoticed.',
@@ -341,6 +345,23 @@ print(light.name)
     },
   },
   arrange: {
+    good: {
+      before: prog`
+from dataclasses import dataclass
+
+@dataclass
+class Student:
+    name: str
+    mark: int
+`,
+      lines: [
+        'students = [Student("Asha", 82), Student("Ravi", 74), Student("Meena", 80)]',
+        'for s in students:',
+        '    if {{s.mark >= 80|s.mark > 80|mark >= 80}}:',
+        '        print({{s.name|s.mark|s}})',
+      ],
+      out: 'Asha\nMeena\n',
+    },
     box: {
       before: prog`
 from dataclasses import dataclass
@@ -359,6 +380,7 @@ from dataclasses import dataclass
   },
   makes: {
     bigger: {
+      idiom: 'A small `area(r)` function lets you write `max(a, b, key=area)`.',
       starter: prog`
 from dataclasses import dataclass
 
@@ -380,6 +402,7 @@ print(r.width, r.height)
 `,
     },
     raised: {
+      idiom: '`replace(s, mark=…)` copies the record and changes one field.',
       starter: prog`
 from dataclasses import dataclass
 
@@ -401,6 +424,7 @@ print(t.name, t.mark)
 `,
     },
     top: {
+      idiom: '`max(students, key=lambda s: s.mark)` hands back the first best one.',
       starter: prog`
 from dataclasses import dataclass
 
@@ -422,6 +446,7 @@ print(best.name, best.mark)
 `,
     },
     seconds: {
+      idiom: 'A dictionary `{Light.RED: 30, …}` often replaces the ifs.',
       starter: prog`
 from enum import Enum
 

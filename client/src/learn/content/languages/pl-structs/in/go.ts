@@ -272,6 +272,7 @@ func main() {
 }
 `,
       kind: 'compile',
+      line: 12,
       shows: 's.marks undefined (type Student has no field or method marks)',
       match: 's.marks undefined',
       why: 'The field is called mark. The message names the type and the word it could not find.',
@@ -314,6 +315,7 @@ func main() {
 }
 `,
       kind: 'wrong',
+      line: [10, 11],
       shows: '82\n',
       why: 'The function got a copy and raised that. Pass the address, and it reaches the real one.',
       fix: prog`
@@ -360,6 +362,7 @@ func main() {
 }
 `,
       kind: 'wrong',
+      line: [13, 12],
       shows: 'Asha 82\nRavi 74\n',
       why: 'range hands you a copy of each record. The copies grow and are thrown away.',
       fix: prog`
@@ -400,7 +403,7 @@ const (
 
 func main() {
 	light := Yellow
-	light = light + 1 // round to red again?
+	light = light + 1
 	switch light {
 	case Red:
 		fmt.Println("stop")
@@ -412,6 +415,7 @@ func main() {
 }
 `,
       kind: 'wrong',
+      line: 15,
       shows: 'slow down\n',
       why: 'Yellow is 2, so light became 3: no colour at all. Go stores it without a word.',
       fix: prog`
@@ -444,6 +448,31 @@ func main() {
     },
   },
   arrange: {
+    good: {
+      before: prog`
+package main
+
+import "fmt"
+
+type Student struct {
+	name string
+	mark int
+}
+
+func main() {`,
+      lines: [
+        '\tstudents := []Student{ {"Asha", 82}, {"Ravi", 74}, {"Meena", 80} }',
+        '\tfor _, s := range students {',
+        '\t\tif {{s.mark >= 80|s.mark > 80|mark >= 80}} {',
+        '\t\t\tfmt.Println({{s.name|s.mark|s}})',
+      ],
+      after: prog`
+		}
+	}
+}
+`,
+      out: 'Asha\nMeena\n',
+    },
     box: {
       before: prog`
 package main
@@ -467,6 +496,7 @@ func main() {`,
   },
   makes: {
     bigger: {
+      idiom: 'Small structs go by value. An early `return b` needs no else.',
       starter: prog`
 package main
 
@@ -490,6 +520,7 @@ func main() {
 `,
     },
     raised: {
+      idiom: '`t := *s` copies the struct; then set the one field.',
       starter: prog`
 package main
 
@@ -516,6 +547,7 @@ func main() {
 `,
     },
     top: {
+      idiom: '`slices.MaxFunc` hands back the first best one.',
       starter: prog`
 package main
 
@@ -544,6 +576,7 @@ func main() {
 `,
     },
     seconds: {
+      idiom: '`switch light` needs no break: a case ends by itself.',
       starter: prog`
 package main
 

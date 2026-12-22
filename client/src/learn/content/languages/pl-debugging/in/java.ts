@@ -287,6 +287,7 @@ public class Main {
 }
 `,
       kind: 'runtime',
+      line: 14,
       shows: '82\nException in thread "main" java.lang.NullPointerException',
       match: 'java.lang.NullPointerException',
       why: 'The first report worked. For Zoya, find handed back `null`, and null has no mark. Ravi was never reached.',
@@ -329,6 +330,7 @@ public class Main {
 }
 `,
       kind: 'wrong',
+      line: 4,
       shows: '2\n',
       why: 'There are three. Make the list smaller: {4} gives 0. The loop starts at 1 and never sees number 0.',
       fix: prog`
@@ -367,6 +369,7 @@ public class Main {
 }
 `,
       kind: 'forever',
+      line: [10, 8],
       shows: 'looking at 70\nlooking at 30\nlooking at 30\nlooking at 30\nlooking at 30\n',
       why: 'The printed line gives it away: i stops moving at 30. The step to the next mark sits inside the if.',
       fix: prog`
@@ -401,6 +404,7 @@ public class Main {
 }
 `,
       kind: 'wrong',
+      line: 5,
       shows: '1 h 62 min 5 s\n',
       why: 'Hours and seconds are right, so the middle step is broken. 62 minutes still contain the full hour.',
       fix: prog`
@@ -436,6 +440,7 @@ public class Main {
 }
 `,
       kind: 'wrong',
+      line: 9,
       shows: '2 3 ok\n3 4 ok\n5 1 got 5 want 6\n',
       why: '5 times 1 is 5, so area is right. The expected answer was wrong. Check the test too before you change the code.',
       fix: prog`
@@ -517,6 +522,7 @@ public class Main {
   },
   makes: {
     message: {
+      idiom: 'Newer code hands back an `Optional<Student>`, so nobody can forget the check.',
       starter: prog`
 import java.util.Scanner;
 
@@ -542,6 +548,7 @@ public class Main {
 `,
     },
     repeat: {
+      idiom: '`Arrays.stream(xs).min()` is ready. In your own loop, start from `xs[0]`.',
       starter: prog`
 import java.util.Scanner;
 
@@ -564,6 +571,7 @@ public class Main {
 `,
     },
     look: {
+      idiom: '`best = Math.max(best, run)` replaces the inner if.',
       starter: prog`
 import java.util.Scanner;
 
@@ -590,6 +598,7 @@ public class Main {
 `,
     },
     halve: {
+      idiom: 'Money in whole paise as `long`, or `BigDecimal`. Never `double`.',
       starter: prog`
 import java.util.Scanner;
 
@@ -616,6 +625,7 @@ public class Main {
 `,
     },
     tests: {
+      idiom: 'In JUnit, `@ParameterizedTest` runs one test for each edge.',
       starter: prog`
 import java.util.Scanner;
 

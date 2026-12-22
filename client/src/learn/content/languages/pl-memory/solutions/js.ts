@@ -2,6 +2,32 @@ import { prog } from '../../prog'
 import type { PackSolutions } from '../../pack'
 
 const solutions: PackSolutions = {
+  digits: prog`
+function digitSum(n) {
+  let total = 0;
+  while (n > 0) {
+    total += n % 10;
+    n = Math.floor(n / 10);
+  }
+  return total;
+}
+
+const [, line] = require("fs").readFileSync(0, "utf8").split("\n");
+for (const word of line.split(" ")) console.log(digitSum(Number(word)));
+`,
+  remember: prog`
+const held = [];
+
+function remember(number) {
+  const page = new Array(1000).fill(number);
+  held.push(page);
+  if (held.length > 3) held.shift();
+}
+
+const [, line] = require("fs").readFileSync(0, "utf8").split("\n");
+for (const word of line.split(" ")) remember(Number(word));
+console.log(held.map((page) => page[0]).join(" "));
+`,
   countdown: prog`
 function countdown(n) {
   const xs = new Array(n).fill(0);
