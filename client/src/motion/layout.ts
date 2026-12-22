@@ -1499,14 +1499,15 @@ const frames: Builder = (s, f, m, width) => {
   // Beside the stack the first object stands level with the first call and later
   // ones above it, so each call's arrow finds its own row; the stack moves down
   // when the objects need more height. Under the stack they stand side by side
-  // where they fit, their names below, clear of the arrows coming from above.
+  // where they fit. Names go below the cells: arrows come from above and the left.
   const spots: { x: number; y: number }[] = []
   const ox = beside ? w + 72 : 24
   let drop = 0
   let wide = w
   let H2 = H
   if (beside && !s.rooms) {
-    let foot = H - pad
+    // The cells are level with the call's boxes; the name hangs 24 below them.
+    let foot = H - pad + 24
     for (const slot of g.objects) {
       spots.push({ x: ox, y: foot - slot.h })
       foot -= slot.h + 19
@@ -1515,7 +1516,7 @@ const frames: Builder = (s, f, m, width) => {
     for (const p of [...out, ...trays, ...marks]) p.y += drop
     for (const p of spots) p.y += drop
     wide = ox + objW
-    H2 = H + drop
+    H2 = H + drop + (g.objects.length ? 14 : 0)
   } else {
     let x = ox
     let y = beside ? 0 : H + 34
@@ -1537,10 +1538,10 @@ const frames: Builder = (s, f, m, width) => {
     const o = s.objects?.find((q) => q.id === slot.id)
     if (!o) return
     const { x: sx, y: sy } = spots[n]
-    marks.push({ id: `${s.id}-obj-${o.id}`, text: o.label, x: sx, y: beside ? sy + 12 : sy + slot.h - 4, anchor: 'start', sans: true })
+    marks.push({ id: `${s.id}-obj-${o.id}`, text: o.label, x: sx, y: sy + slot.h - 4, anchor: 'start', sans: true })
     o.cells.forEach((id, i) => {
       const z = size(f, m, s, id)
-      out.push({ id, x: sx + i * (z.w + join), y: beside ? sy + slot.h - box : sy + slot.h - 24 - box, w: z.w, h: box, tagSide: 'bottom', enter: [0, 10] })
+      out.push({ id, x: sx + i * (z.w + join), y: sy + slot.h - 24 - box, w: z.w, h: box, tagSide: 'bottom', enter: [0, 10] })
     })
   })
   return { blocks: out, trays, marks, w: wide, h: H2 }
