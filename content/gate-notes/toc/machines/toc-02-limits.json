@@ -125,8 +125,8 @@
    ]
   },
   {
-   "title": "b moves down",
-   "text": "Each b adds one. After two b’s, more of them change nothing, so the last row loops.",
+   "title": "b adds to the second number",
+   "text": "Each b adds one. After two b’s, more of them change nothing, so the states with 2 loop.",
    "arcs": [
     [
      "0,0",
@@ -155,7 +155,7 @@
    ]
   },
   {
-   "title": "The first a moves right",
+   "title": "The first a is welcome",
    "text": "One a is what the question wants, whatever the number of b’s so far.",
    "arcs": [
     [
