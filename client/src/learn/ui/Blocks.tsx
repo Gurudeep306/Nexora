@@ -8,7 +8,7 @@ import './learn-ink.css'
 import '../algorithms'
 import { getAlgorithm } from '../engine/registry'
 import { VizPlayer } from '../engine/VizPlayer'
-import { Markdown } from '../md'
+import { Inline, Markdown } from '../md'
 import { codeKey, isDone, useProgress } from '../progress'
 import type { Question } from '../questions/types'
 import type { Block, CalloutKind } from '../types'
@@ -85,7 +85,7 @@ function Figure({ b, syncTo }: { b: Extract<Block, { t: 'viz' }>; syncTo?: numbe
         {algo.title}
       </figcaption>
       {t && !own ? <div className="plb-wait-viz" aria-busy="true" aria-label={`Loading: ${algo.title}`} /> : <VizPlayer key={own?.lang} algo={algo} initial={b.initial} syncTo={syncTo} own={own} />}
-      {b.caption && <p className="nr-figure-caption">{b.caption}</p>}
+      {b.caption && <p className="nr-figure-caption"><Inline text={b.caption} /></p>}
     </figure>
   )
 }
