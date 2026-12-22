@@ -508,7 +508,7 @@ int x = 1;
     x += 10;
 }
 printf("%d\n", x);` },
-    'sc-sh-rust': { options: ['`best = 9;`', '`int best = 9;`', '`static int best = 9;`'], answer: 0, explain: 'No type in front, so it is the variable that already exists.' },
+    'sc-sh-rust': { options: ['`best = 9;`', '`int best = 9;`', '`static int best = 9;`'], answer: 0, miss: ['', 'int makes a new best, which hides the outer one.', 'That makes a new best too. This one only lives longer.'], explain: 'No type in front, so it is the variable that already exists.' },
     'sc-life-dangle': {
       code: prog`
 int *make(void) {
@@ -517,7 +517,7 @@ int *make(void) {
 }`,
       prompt: 'What is wrong with this function?',
       options: ['Nothing', 'It hands back the address of a local that is gone after the return', 'value has no type', 'A pointer cannot be returned'],
-      answer: 1,
+      answer: 1, miss: ['Ask who owns value, and what happens to it at the end.', '', 'It has one: int.', 'It can. The question is what it points at.'],
       explain: 'The frame of make is gone, and value with it. Return 42 itself instead of its address.',
     },
     'sc-look-lexical': { code: prog`

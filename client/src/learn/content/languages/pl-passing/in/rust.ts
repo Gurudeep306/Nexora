@@ -206,7 +206,7 @@ fn main() {
 }
 `,
       out: '[0]\n',
-      ask: { q: 'change writes 9 into the first place, then puts a new list where xs leads. What does the caller print?', options: ['[9, 2, 3]', '[1, 2, 3]', '[0]'], answer: 2, why: '*xs is the caller\'s own list. Assigning to it replaces nums, 9 and all.' },
+      ask: { q: 'change writes 9 into the first place, then puts a new list where xs leads. What does the caller print?', options: ['[9, 2, 3]', '[1, 2, 3]', '[0]'], answer: 2, miss: ['xs was given a new list, and xs leads to the caller\'s.', 'Both lines reach the caller\'s list.', ''], why: '*xs is the caller\'s own list. Assigning to it replaces nums, 9 and all.' },
     },
     readonly: {
       code: prog`

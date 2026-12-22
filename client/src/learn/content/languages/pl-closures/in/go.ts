@@ -471,6 +471,7 @@ func main() {
       lines: ['\tfor _, x := range []int{1, 2, 3, 4} {', '\t\tif {{x%2 != 0|x%2 == 0|x > 2}} {', '\t\t\tfmt.Println(x * 10)', '\t\t}', '\t}'],
       after: '}',
       out: '10\n30\n',
+      free: [[3, 4]],
     },
   },
   makes: {

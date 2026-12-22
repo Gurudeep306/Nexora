@@ -26,7 +26,7 @@ export const blocksPage: Page = {
       t: 'lab',
       id: 'blocks',
       title: 'Two loops, one counter name',
-      ask: { q: 'Both loops call their counter i. What does the last line print?', options: ['35', '14', '21', 'Nothing: i is taken'], answer: 0, why: 'The second loop has an i of its own, and total lives outside both: 14 + 10 + 11 = 35.' },
+      ask: { q: 'Both loops call their counter i. What does the last line print?', options: ['35', '14', '21', 'Nothing: i is taken'], answer: 0, miss: ['', 'That is after the first loop only.', 'That is what the second loop adds. total already held 14.', 'Each loop has an i of its own, so nothing is taken.'], why: 'The second loop has an i of its own, and total lives outside both: 14 + 10 + 11 = 35.' },
     },
     { t: 'breakit', id: 'blocks', title: 'A name used outside its room' },
     { t: 'arrange', id: 'rows', title: 'Put each name in the right room', goal: 'Add up each row from zero, then add the row to the total. The program prints 18.' },
@@ -59,7 +59,7 @@ export const globalsPage: Page = {
       t: 'lab',
       id: 'globals',
       title: 'Two functions, one till',
-      ask: { q: 'Two sales and a refund. What is printed?', options: ['80', '50', '30', '0'], answer: 1, why: 'All calls change the same till: 30 + 50 − 30 = 50.' },
+      ask: { q: 'Two sales and a refund. What is printed?', options: ['80', '50', '30', '0'], answer: 1, miss: ['The refund is missing: it takes 30 away again.', '', 'One sale is missing.', 'A shared till does not start again for every call.'], why: 'All calls change the same till: 30 + 50 − 30 = 50.' },
     },
     { t: 'breakit', id: 'globals', title: 'A shared name that surprises' },
     {
@@ -113,7 +113,7 @@ export const shadowingPage: Page = {
       t: 'lab',
       id: 'shadowing',
       title: 'One change, one new x',
-      ask: { q: 'First x is changed to 5, then an inner x is made with 9. What does the last line print?', options: ['1', '5', '9'], answer: 1, why: 'The first inner room changed the outer x. The second made its own, and took it away again.' },
+      ask: { q: 'First x is changed to 5, then an inner x is made with 9. What does the last line print?', options: ['1', '5', '9'], answer: 1, miss: ['The first inner room changed the outer x.', '', 'The x with 9 was a new one, and it went away with its room.'], why: 'The first inner room changed the outer x. The second made its own, and took it away again.' },
     },
     { t: 'breakit', id: 'shadowing', title: 'The best score that never lands' },
     {
@@ -167,7 +167,7 @@ export const lifetimePage: Page = {
       t: 'lab',
       id: 'lifetime',
       title: 'Three calls',
-      ask: { q: 'Each call adds 1 to both and prints fresh, then kept. What does the third call print?', options: ['1 1', '3 3', '1 3', '3 1'], answer: 2, why: 'fresh starts again at 0 in every call. The other one remembers the two calls before.' },
+      ask: { q: 'Each call adds 1 to both and prints fresh, then kept. What does the third call print?', options: ['1 1', '3 3', '1 3', '3 1'], answer: 2, miss: ['fresh starts again. The other one does not.', 'Only one of them remembers.', '', 'The first number is the one that starts again.'], why: 'fresh starts again at 0 in every call. The other one remembers the two calls before.' },
     },
     { t: 'breakit', id: 'lifetime', title: 'The counter that forgets' },
     {
@@ -231,7 +231,7 @@ export const lookupPage: Page = {
       t: 'lab',
       id: 'lookup',
       title: 'Whose x does f see?',
-      ask: { q: 'g has its own x and calls f, which hands back x. What is printed?', options: ['1 2', '2 2', '1 1', '2 1'], answer: 0, why: 'The rooms are the ones around the place where f is written. Who calls f makes no difference.' },
+      ask: { q: 'g has its own x and calls f, which hands back x. What is printed?', options: ['1 2', '2 2', '1 1', '2 1'], answer: 0, miss: ['', 'f does not see into g, even when g calls it.', 'The second one is printed by g itself, and g has its own.', 'It is the other way round: f sees the outer one.'], why: 'The rooms are the ones around the place where f is written. Who calls f makes no difference.' },
     },
     { t: 'breakit', id: 'lookup', title: 'Asked too early' },
     {

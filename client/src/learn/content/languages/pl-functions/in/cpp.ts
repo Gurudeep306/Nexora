@@ -11,11 +11,13 @@ int square(int x) {
 int y = square(a) + square(b);   // @start,call,ret,add
 std::cout << y << "\n";          // @done`,
     'pl-fn-args': prog`
-std::pair<int, int> divide(int total, int size) { // @bind
-    return {total / size, total % size}; // @work,pack
+std::pair<int, int>
+divide(int total, int size) {    // @bind
+    return {total / size,        // @work1,pack
+            total % size};       // @work2
 }
 auto [q, r] = divide(a, b);      // @start,call,unpack
-std::cout << q << " " << r << "\n"; // @done`,
+std::cout << q << " " << r;      // @done`,
     'pl-fn-stack': prog`
 int max2(int a, int b) {
     return a > b ? a : b;        // @m2,ret2
@@ -24,7 +26,7 @@ int max3(int a, int b, int c) {
     int first = max2(a, b);      // @m3,got1
     return max2(first, c);       // @got2
 }
-std::cout << max3(a, b, c) << "\n"; // @start,done`,
+std::cout << max3(a, b, c);      // @start,done`,
     'pl-fn-overload': prog`
 int area(int side) { … }         // @one
 int area(int w, int h) { … }     // @two
@@ -32,11 +34,13 @@ double area(double r) { … }      // @three
 
 area(args);                      // @start,count,types,pick,error`,
     'pl-fn-default': prog`
-int total(int price, int percent = 18) { // @bind,fill
-    return price + price * percent / 100; // @work
+int total(int price,             // @bind
+          int percent = 18) {    // @fill
+    return price                 // @work
+        + price * percent / 100;
 }
-std::cout << total(a) << "\n";   // @call1,done1
-std::cout << total(a, b) << "\n"; // @call2,done2`,
+total(a);                        // @call1,done1
+total(a, b);                     // @call2,done2`,
   },
   syntax: {
     define: [
@@ -271,6 +275,7 @@ int main() {
 }
 `,
       kind: 'compile',
+      line: [3, 4],
       shows: 'main.cpp:8:19: error: void value not ignored as it ought to be',
       match: 'void value not ignored',
       why: 'void promises nothing back, so there is no value to put in y. Changing x inside does not help: x is square’s own.',
@@ -301,6 +306,7 @@ int main() {
 }
 `,
       kind: 'compile',
+      line: 8,
       shows: 'main.cpp:8:26: error: too few arguments to function ‘int quotient(int, int)’',
       match: 'too few arguments to function',
       why: 'Two parameters need two arguments. The compiler counts them.',
@@ -321,39 +327,41 @@ int main() {
       code: prog`
 #include <iostream>
 
-int half(int n) {
-    return n / 2;
+int area(int side) {
+    return side * side;
 }
 
-double half(int n) {
-    return n / 2.0;
+double area(int radius) {
+    return 3.14159 * radius * radius;
 }
 
 int main() {
-    std::cout << half(5) << "\n";
+    std::cout << area(4) << "\n";
+    std::cout << area(1) << "\n";
 }
 `,
       kind: 'compile',
-      shows: 'main.cpp:7:8: error: ambiguating new declaration of ‘double half(int)’',
+      line: [7, 13],
+      shows: 'main.cpp:7:8: error: ambiguating new declaration of ‘double area(int)’',
       match: 'ambiguating new declaration',
-      why: 'half(5) fits both. The result type never helps to choose.',
+      why: 'area(4) fits both. The result type never helps to choose.',
       fix: prog`
 #include <iostream>
 
-int half(int n) {
-    return n / 2;
+int area(int side) {
+    return side * side;
 }
 
-double exact_half(int n) {
-    return n / 2.0;
+double circle_area(int radius) {
+    return 3.14159 * radius * radius;
 }
 
 int main() {
-    std::cout << half(5) << "\n";
-    std::cout << exact_half(5) << "\n";
+    std::cout << area(4) << "\n";
+    std::cout << circle_area(1) << "\n";
 }
 `,
-      out: '2\n2.5\n',
+      out: '16\n3.14159\n',
     },
     defaults: {
       code: prog`
@@ -369,6 +377,7 @@ int main() {
 }
 `,
       kind: 'compile',
+      line: 4,
       shows: 'main.cpp:4:56: error: default argument missing for parameter 2',
       match: 'default argument missing',
       why: 'Arguments fill from the left, so defaults must come last.',
@@ -411,6 +420,27 @@ int main() {
 `,
       out: '25\n',
     },
+    minutes: {
+      before: prog`
+#include <iostream>
+#include <utility>
+`,
+      lines: [
+        'std::pair<int, int> split(int all) {',
+        '    int minutes = {{all / 60|all % 60}};',
+        '    int seconds = all % 60;',
+        '    return { {{minutes, seconds|seconds, minutes}} };',
+        '}',
+      ],
+      free: [[1, 2]],
+      after: prog`
+int main() {
+    auto [m, s] = split(130);
+    std::cout << m << " " << s << "\n";
+}
+`,
+      out: '2 10\n',
+    },
   },
   makes: {
     cube: {
@@ -428,6 +458,7 @@ int main() {
     std::cout << cube(n) << "\n";
 }
 `,
+      idiom: 'Small functions like this are often `constexpr`: the compiler can work them out itself.',
     },
     order: {
       starter: prog`
@@ -446,6 +477,7 @@ int main() {
     std::cout << low << " " << high << "\n";
 }
 `,
+      idiom: 'The library has it: `std::minmax(a, b)`.',
     },
     total: {
       starter: prog`
@@ -463,6 +495,49 @@ int main() {
     else std::cout << total(price) << "\n";
 }
 `,
+      idiom: 'One function with `percent = 18` is all it takes.',
+    },
+    four: {
+      starter: prog`
+#include <iostream>
+
+int max2(int a, int b) {
+    return a > b ? a : b;
+}
+
+int max4(int a, int b, int c, int d) {
+    // only call max2 in here
+    return max2(a, b);
+}
+
+int main() {
+    int a, b, c, d;
+    std::cin >> a >> b >> c >> d;
+    std::cout << max4(a, b, c, d) << "\n";
+}
+`,
+      idiom: '`std::max({a, b, c, d})` takes a whole list.',
+    },
+    area: {
+      starter: prog`
+#include <iostream>
+
+int area(int w, int h) {
+    return w * h;
+}
+
+int area(int side) {
+    return side;
+}
+
+int main() {
+    int w, h;
+    std::cin >> w;
+    if (std::cin >> h) std::cout << area(w, h) << "\n";
+    else std::cout << area(w) << "\n";
+}
+`,
+      idiom: 'Letting one overload call the other keeps the sum in one place.',
     },
   },
   questions: {
@@ -479,7 +554,7 @@ int main() {
 }` },
     'fn-def-c': { answer: 2, explain: 'The compiler reads top to bottom. Put int square(int x); above the call, or move the definition up.' },
     'fn-ovl-which': { answer: 0, explain: 'One argument fits only the one-parameter version, so that one runs.' },
-    'fn-par-two': { options: ['`int low, high = order(9, 4);`', '`auto [low, high] = order(9, 4);`', '`auto (low, high) = order(9, 4);`'], answer: 1, explain: 'Square brackets after auto take the pair apart: low is 4, high is 9.' },
+    'fn-par-two': { options: ['`int low, high = order(9, 4);`', '`auto [low, high] = order(9, 4);`', '`auto (low, high) = order(9, 4);`'], answer: 1, miss: ['That makes low without a value, and a pair does not fit into an int.', '', 'Round brackets are not allowed here.'], explain: 'Square brackets after auto take the pair apart: low is 4, high is 9.' },
   },
 }
 export default pack

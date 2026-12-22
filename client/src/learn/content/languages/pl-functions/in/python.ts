@@ -12,7 +12,9 @@ y = square(a) + square(b)        # @start,call,ret,add
 print(y)                         # @done`,
     'pl-fn-args': prog`
 def divide(total, size):         # @bind
-    return total // size, total % size   # @work,pack
+    q = total // size            # @work1
+    r = total % size             # @work2
+    return q, r                  # @pack
 
 q, r = divide(a, b)              # @start,call,unpack
 print(q, r)                      # @done`,
@@ -35,10 +37,11 @@ def area(w, h):                  # @two
 print(area(args))                # @call,stop`,
     'pl-fn-default': prog`
 def total(price, percent=18):    # @bind,fill
-    return price + price * percent // 100   # @work
+    tax = price * percent // 100 # @work
+    return price + tax
 
-print(total(a))                  # @call1,done1
-print(total(a, b))               # @call2,done2`,
+total(a)                         # @call1,done1
+total(a, b)                      # @call2,done2`,
   },
   syntax: {
     define: [
@@ -231,6 +234,7 @@ def square(x):
 print(square(7))
 `,
       kind: 'wrong',
+      line: 2,
       shows: 'None\n',
       why: '49 is worked out, then thrown away. A function without return gives None.',
       fix: prog`
@@ -244,26 +248,25 @@ print(square(7))
     },
     params: {
       code: prog`
-def divide(total, size):
-    return total // size, total % size
+def quotient(total, size):
+    return total // size
 
 
-q, r = divide(17)
-print(q, r)
+print(quotient(17))
 `,
       kind: 'runtime',
-      shows: "TypeError: divide() missing 1 required positional argument: 'size'",
+      line: 5,
+      shows: "TypeError: quotient() missing 1 required positional argument: 'size'",
       match: 'missing 1 required positional argument',
       why: 'Two parameters need two arguments. Python only notices when the call runs.',
       fix: prog`
-def divide(total, size):
-    return total // size, total % size
+def quotient(total, size):
+    return total // size
 
 
-q, r = divide(17, 5)
-print(q, r)
+print(quotient(17, 5))
 `,
-      out: '3 2\n',
+      out: '3\n',
     },
     overloading: {
       code: prog`
@@ -278,6 +281,7 @@ def area(w, h):
 print(area(4))
 `,
       kind: 'runtime',
+      line: [1, 5, 9],
       shows: "TypeError: area() missing 1 required positional argument: 'h'",
       match: 'missing 1 required positional argument',
       why: 'The second def replaced the first. The one-parameter area is gone.',
@@ -305,6 +309,7 @@ add("pen")
 print(add("book"))
 `,
       kind: 'wrong',
+      line: 1,
       shows: '[\'pen\', \'book\']\n',
       why: 'The list is made once, when def runs. Every call shares it.',
       fix: prog`
@@ -336,6 +341,18 @@ def square(x):
       ],
       out: '25\n',
     },
+    minutes: {
+      lines: [
+        'def split(all):',
+        '    minutes = {{all // 60|all % 60}}',
+        '    seconds = all % 60',
+        '    return {{minutes, seconds|seconds, minutes}}',
+        'm, s = split(130)',
+        'print(m, s)',
+      ],
+      free: [[1, 2]],
+      out: '2 10\n',
+    },
   },
   makes: {
     cube: {
@@ -348,6 +365,7 @@ def cube(n):
 n = int(input())
 print(cube(n))
 `,
+      idiom: 'Python has a sign for powers: `n ** 3`.',
     },
     order: {
       starter: prog`
@@ -360,6 +378,7 @@ a, b = map(int, input().split())
 low, high = order(a, b)
 print(low, high)
 `,
+      idiom: '`return min(a, b), max(a, b)`, or `sorted((a, b))`.',
     },
     total: {
       starter: prog`
@@ -374,6 +393,43 @@ if len(numbers) == 1:
 else:
     print(total(numbers[0], numbers[1]))
 `,
+      idiom: '`percent=18` in the definition is all it takes.',
+    },
+    four: {
+      starter: prog`
+def max2(a, b):
+    if a > b:
+        return a
+    return b
+
+
+def max4(a, b, c, d):
+    # only call max2 in here
+    return max2(a, b)
+
+
+a, b, c, d = map(int, input().split())
+print(max4(a, b, c, d))
+`,
+      idiom: '`max(a, b, c, d)` takes as many as you like.',
+    },
+    area: {
+      starter: prog`
+def area_rect(w, h):
+    return w * h
+
+
+def area_square(side):
+    return side
+
+
+sizes = [int(word) for word in input().split()]
+if len(sizes) == 2:
+    print(area_rect(sizes[0], sizes[1]))
+else:
+    print(area_square(sizes[0]))
+`,
+      idiom: 'Many would write one function: `def area(w, h=None)`.',
     },
   },
   questions: {
@@ -388,7 +444,7 @@ print(x + y)` },
     'fn-def-void': { answer: 0, explain: 'A Python function always hands something back. Without return it is None.' },
     'fn-def-c': { answer: 1, explain: 'A def is a line that runs. Until it has run, the name square does not exist, so the call raises NameError.' },
     'fn-ovl-which': { answer: 1, explain: 'The name area now means the two-parameter function. One argument is too few: TypeError.' },
-    'fn-par-two': { options: ['`low, high = order(9, 4)`', '`low = order(9, 4), high`', '`order(9, 4) = low, high`'], answer: 0, explain: 'The tuple is taken apart in order: low is 4, high is 9.' },
+    'fn-par-two': { options: ['`low, high = order(9, 4)`', '`low = order(9, 4), high`', '`order(9, 4) = low, high`'], answer: 0, miss: ['', 'That puts both numbers into low, and high does not exist yet.', 'The names go on the left of the =.'], explain: 'The tuple is taken apart in order: low is 4, high is 9.' },
   },
 }
 export default pack

@@ -485,7 +485,7 @@ let x = 1;
     x += 10;
 }
 println!("{x}");` },
-    'sc-sh-rust': { options: ['`best = 9;`', '`let best = 9;`', '`let mut best = 9;`'], answer: 0, explain: 'No let in front, so it is the variable that already exists. It must have been made with let mut.' },
+    'sc-sh-rust': { options: ['`best = 9;`', '`let best = 9;`', '`let mut best = 9;`'], answer: 0, miss: ['', 'let makes a new best, which hides the outer one.', 'let makes a new best, whether it may change or not.'], explain: 'No let in front, so it is the variable that already exists. It must have been made with let mut.' },
     'sc-look-lexical': { explain: 'f was written where X is 1, so that is the X it sees. The X inside g belongs to g alone.', code: prog`
 const X: i32 = 1;
 

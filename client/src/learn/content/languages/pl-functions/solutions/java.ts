@@ -54,5 +54,43 @@ public class Main {
     }
 }
 `,
+  four: prog`
+import java.util.Scanner;
+
+public class Main {
+    static int max2(int a, int b) {
+        return a > b ? a : b;
+    }
+
+    static int max4(int a, int b, int c, int d) {
+        return max2(max2(a, b), max2(c, d));
+    }
+
+    public static void main(String[] args) {
+        Scanner in = new Scanner(System.in);
+        System.out.println(max4(in.nextInt(), in.nextInt(), in.nextInt(), in.nextInt()));
+    }
+}
+`,
+  area: prog`
+import java.util.Scanner;
+
+public class Main {
+    static int area(int w, int h) {
+        return w * h;
+    }
+
+    static int area(int side) {
+        return area(side, side);
+    }
+
+    public static void main(String[] args) {
+        Scanner in = new Scanner(System.in);
+        int w = in.nextInt();
+        if (in.hasNextInt()) System.out.println(area(w, in.nextInt()));
+        else System.out.println(area(w));
+    }
+}
+`,
 }
 export default solutions

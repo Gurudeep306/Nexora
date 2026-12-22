@@ -11,8 +11,10 @@ fn square(x: i32) -> i32 {
 let y = square(a) + square(b);   // @start,call,ret,add
 println!("{y}");                 // @done`,
     'pl-fn-args': prog`
-fn divide(total: i32, size: i32) -> (i32, i32) { // @bind
-    (total / size, total % size) // @work,pack
+fn divide(total: i32, size: i32) // @bind
+    -> (i32, i32) {
+    (total / size,               // @work1,pack
+     total % size)               // @work2
 }
 let (q, r) = divide(a, b);       // @start,call,unpack
 println!("{q} {r}");             // @done`,
@@ -20,7 +22,8 @@ println!("{q} {r}");             // @done`,
 fn max2(a: i32, b: i32) -> i32 {
     if a > b { a } else { b }    // @m2,ret2
 }
-fn max3(a: i32, b: i32, c: i32) -> i32 {
+fn max3(a: i32, b: i32, c: i32)
+    -> i32 {
     let first = max2(a, b);      // @m3,got1
     max2(first, c)               // @got2
 }
@@ -33,12 +36,13 @@ fn area(w: i32, h: i32) -> i32 { // @two,stop
     w * h
 }`,
     'pl-fn-default': prog`
-fn total(price: i32, percent: Option<i32>) -> i32 { // @bind
-    let percent = percent.unwrap_or(18); // @fill
-    price + price * percent / 100 // @work
+fn total(price: i32,             // @bind
+    percent: Option<i32>) -> i32 {
+    let p = percent.unwrap_or(18); // @fill
+    price + price * p / 100      // @work
 }
-println!("{}", total(a, None));  // @call1,done1
-println!("{}", total(a, Some(b))); // @call2,done2`,
+total(a, None);                  // @call1,done1
+total(a, Some(b));               // @call2,done2`,
   },
   syntax: {
     define: [
@@ -254,6 +258,7 @@ fn main() {
 }
 `,
       kind: 'compile',
+      line: 2,
       shows: 'error[E0308]: mismatched types\n  help: remove this semicolon to return this value',
       match: 'mismatched types',
       why: 'The semicolon throws the value away, so nothing is handed back.',
@@ -279,6 +284,7 @@ fn main() {
 }
 `,
       kind: 'compile',
+      line: 6,
       shows: 'error[E0061]: this function takes 2 arguments but 1 argument was supplied',
       match: 'takes 2 arguments but 1 argument',
       why: 'Two parameters need two arguments. The compiler counts them.',
@@ -308,6 +314,7 @@ fn main() {
 }
 `,
       kind: 'compile',
+      line: [1, 5, 10],
       shows: 'error[E0428]: the name `area` is defined multiple times',
       match: 'defined multiple times',
       why: 'In Rust a name belongs to one function only.',
@@ -338,6 +345,7 @@ fn main() {
 }
 `,
       kind: 'compile',
+      line: [1, 6],
       shows: 'error: parameter defaults are not supported',
       match: 'error',
       why: 'Rust has no default values. An Option says "or use the default".',
@@ -376,6 +384,23 @@ fn main() {
 `,
       out: '25\n',
     },
+    minutes: {
+      lines: [
+        'fn split(all: i32) -> (i32, i32) {',
+        '    let minutes = {{all / 60|all % 60}};',
+        '    let seconds = all % 60;',
+        '    ({{minutes, seconds|seconds, minutes}})',
+        '}',
+      ],
+      free: [[1, 2]],
+      after: prog`
+fn main() {
+    let (m, s) = split(130);
+    println!("{m} {s}");
+}
+`,
+      out: '2 10\n',
+    },
   },
   makes: {
     cube: {
@@ -392,6 +417,7 @@ fn main() {
     println!("{}", cube(n));
 }
 `,
+      idiom: 'Rust would say `n.pow(3)`.',
     },
     order: {
       starter: prog`
@@ -408,6 +434,7 @@ fn main() {
     println!("{low} {high}");
 }
 `,
+      idiom: '`(a.min(b), a.max(b))` says it without an if.',
     },
     total: {
       starter: prog`
@@ -423,6 +450,50 @@ fn main() {
     println!("{}", total(numbers[0], numbers.get(1).copied()));
 }
 `,
+      idiom: '`unwrap_or(18)` is the usual way to fill in what is missing.',
+    },
+    four: {
+      starter: prog`
+fn max2(a: i32, b: i32) -> i32 {
+    if a > b { a } else { b }
+}
+
+fn max4(a: i32, b: i32, c: i32, d: i32) -> i32 {
+    // only call max2 in here
+    max2(a, b)
+}
+
+fn main() {
+    let mut line = String::new();
+    std::io::stdin().read_line(&mut line).unwrap();
+    let n: Vec<i32> = line.split_whitespace().map(|word| word.parse().unwrap()).collect();
+    println!("{}", max4(n[0], n[1], n[2], n[3]));
+}
+`,
+      idiom: '`a.max(b).max(c).max(d)` reads from left to right.',
+    },
+    area: {
+      starter: prog`
+fn area_rect(w: i32, h: i32) -> i32 {
+    w * h
+}
+
+fn area_square(side: i32) -> i32 {
+    side
+}
+
+fn main() {
+    let mut line = String::new();
+    std::io::stdin().read_line(&mut line).unwrap();
+    let sizes: Vec<i32> = line.split_whitespace().map(|word| word.parse().unwrap()).collect();
+    if sizes.len() == 2 {
+        println!("{}", area_rect(sizes[0], sizes[1]));
+    } else {
+        println!("{}", area_square(sizes[0]));
+    }
+}
+`,
+      idiom: 'Bigger programs would use a trait: `Square` and `Rect` each with their own `area`.',
     },
   },
   questions: {
@@ -439,7 +510,7 @@ fn main() {
 }` },
     'fn-def-void': { answer: 2, explain: 'Without -> the function hands back (), called unit: a value that holds nothing.' },
     'fn-dflt-how': { answer: 3, explain: 'None means nothing was chosen, and unwrap_or supplies the usual value.' },
-    'fn-par-two': { options: ['`let (low, high) = order(9, 4);`', '`let low, high = order(9, 4);`', '`let [low, high] = order(9, 4);`'], answer: 0, explain: 'Round brackets take the tuple apart: low is 4, high is 9.' },
+    'fn-par-two': { options: ['`let (low, high) = order(9, 4);`', '`let low, high = order(9, 4);`', '`let [low, high] = order(9, 4);`'], answer: 0, miss: ['', 'Two names need brackets around them.', 'Square brackets are for arrays. This is a tuple.'], explain: 'Round brackets take the tuple apart: low is 4, high is 9.' },
   },
 }
 export default pack

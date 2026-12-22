@@ -171,7 +171,7 @@ for i in range(10, 12):       # the same i, used again
 print(total)
 `,
       out: '35\n',
-      ask: { options: ['35', '14', '21', '38'], why: 'The second loop simply gives i new values. total is never reset: 14 + 10 + 11 = 35.' },
+      ask: { options: ['35', '14', '21', '38'], miss: ['', 'That is after the first loop only.', 'That is what the second loop adds. total already held 14.', 'total never starts again, but nothing else is added either.'], why: 'The second loop simply gives i new values. total is never reset: 14 + 10 + 11 = 35.' },
     },
     globals: {
       code: prog`
@@ -465,7 +465,7 @@ def f():
 f()
 print(x)` },
     'sc-sh-java': { answer: 2, explain: 'An if makes no room in Python. There is one x in the function, and it gets the new value.' },
-    'sc-sh-rust': { prompt: 'You wanted a function to change the outer best. What must stand in the function?', options: ['`global best`, then `best = 9`', '`best = 9` alone', '`new best = 9`'], answer: 0, explain: 'The global line says that no new best is wanted.' },
+    'sc-sh-rust': { prompt: 'You wanted a function to change the outer best. What must stand in the function?', options: ['`global best`, then `best = 9`', '`best = 9` alone', '`new best = 9`'], answer: 0, miss: ['', 'That makes a best of its own inside the function.', 'Python has no word new.'], explain: 'The global line says that no new best is wanted.' },
     'sc-look-start': { answer: 1, explain: 'The later assignment makes n local in the whole function. Reading it early raises UnboundLocalError.' },
     'sc-look-lexical': { code: prog`
 x = 1

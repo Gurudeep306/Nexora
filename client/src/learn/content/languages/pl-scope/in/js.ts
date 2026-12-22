@@ -428,7 +428,7 @@ let x = 1;
   x += 10;
 }
 console.log(x);` },
-    'sc-sh-rust': { options: ['`best = 9;`', '`let best = 9;`', '`const best = 9;`'], answer: 0, explain: 'No let in front, so it is the variable that already exists.' },
+    'sc-sh-rust': { options: ['`best = 9;`', '`let best = 9;`', '`const best = 9;`'], answer: 0, miss: ['', 'let makes a new best, which hides the outer one.', 'const makes a new best, which hides the outer one.'], explain: 'No let in front, so it is the variable that already exists.' },
     'sc-look-start': { answer: 1, explain: 'A let owns its whole block. Using it above its line is a ReferenceError.' },
     'sc-look-lexical': { code: prog`
 const x = 1;

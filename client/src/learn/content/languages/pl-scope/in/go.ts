@@ -555,7 +555,7 @@ x := 1
 	x += 10
 }
 fmt.Println(x)` },
-    'sc-sh-rust': { options: ['`best = 9`', '`best := 9`', '`var best = 9`'], answer: 0, explain: 'No colon and no var, so it is the variable that already exists.' },
+    'sc-sh-rust': { options: ['`best = 9`', '`best := 9`', '`var best = 9`'], answer: 0, miss: ['', 'The colon makes a new best, which hides the outer one.', 'var makes a new best, which hides the outer one.'], explain: 'No colon and no var, so it is the variable that already exists.' },
     'sc-look-lexical': { code: prog`
 var x = 1
 
