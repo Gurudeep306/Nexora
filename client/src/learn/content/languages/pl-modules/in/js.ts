@@ -358,8 +358,8 @@ export function show(price, quantity) {
     wallet: { starter: "const input = require('fs').readFileSync(0, 'utf8')\n\n// ---- the module ----\nlet balance = 100\nfunction take(amount) {\n  return balance    // your code here\n}\n\n// ---- main ----\nfor (const word of input.trim().split(/\\s+/)) {\n  console.log(take(Number(word)))\n}\n", idiom: '`balance` without `export` can\'t be reached from another file. Only `take` would be exported.' },
   },
   questions: {
-    'md-names-default': { answer: 2, explain: 'A module shows only what it exports. Without `export`, no other file can name it.' },
-    'md-build-late': { answer: 1, explain: 'A name is looked up when its line runs, not before. That is why a line that rarely runs needs a test.' },
+    'md-names-default': { answer: 2, miss: ['That needs the word `export`.', 'The folder makes no difference in JavaScript.', ''], explain: 'A module shows only what it exports. Without `export`, no other file can name it.' },
+    'md-build-late': { answer: 1, miss: ['JavaScript does not check names before it runs.', '', 'main starts well. The wrong line is not reached yet.', 'On a Sunday the line runs, and the name is looked up.'], explain: 'A name is looked up when its line runs, not before. That is why a line that rarely runs needs a test.' },
     'md-build-once': { explain: 'The first import runs the file. After that the module is kept, and every later import gets the kept one.' },
     'md-build-link': { code: 'Error [ERR_MODULE_NOT_FOUND]: Cannot find module \'/shop/prices.mjs\' imported from /shop/main.mjs', explain: 'Node looked for exactly that path. In an import, the ending `.mjs` and the `./` are part of the name.' },
     'md-lay-list': { options: ['package.json', 'main.js', 'README.md', '.gitignore'], explain: 'package.json names the project and its packages under "dependencies".' },

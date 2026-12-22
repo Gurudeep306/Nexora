@@ -185,7 +185,6 @@ print("user", next_id())
 print("order", next_id())
 `,
       out: 'order 1\nuser 2\norder 3\n',
-      ask: { options: ['order 1', 'order 2', 'order 3'] },
     },
     before: {
       code: prog`
@@ -363,7 +362,7 @@ def show(price, quantity):
   },
   questions: {
     'md-names-default': { explain: 'Python has no closed names. A leading `_` asks others to stay away, and nothing stops them.' },
-    'md-build-late': { answer: 1, explain: 'A name is looked up when its line runs, not before. That is why a line that rarely runs needs a test.' },
+    'md-build-late': { answer: 1, miss: ['Python does not check names before it runs.', '', 'main starts well. The wrong line is not reached yet.', 'On a Sunday the line runs, and the name is looked up.'], explain: 'A name is looked up when its line runs, not before. That is why a line that rarely runs needs a test.' },
     'md-build-once': { explain: 'The first import runs the file. After that the module is kept, and every later import gets the kept one.' },
     'md-build-link': { code: 'ModuleNotFoundError: No module named \'prices\'', explain: 'Python looked beside the file you started, and then among the installed packages. There was no prices.py in either.' },
     'md-lay-list': { options: ['pyproject.toml', 'main.py', 'README.md', '.gitignore'], explain: 'pyproject.toml lists them under dependencies. Older projects have requirements.txt.' },

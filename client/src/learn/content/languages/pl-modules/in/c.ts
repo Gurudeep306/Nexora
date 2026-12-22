@@ -229,7 +229,7 @@ int main(void) {
 }
 `,
       out: 'main starts\nready\n',
-      ask: { answer: 1, why: 'Nothing you write runs before main in C. set_up is higher in the file, but it runs only when it is called.' },
+      ask: { answer: 1, miss: ['set_up is only made there. Nobody has called it yet.', ''], why: 'Nothing you write runs before main in C. set_up is higher in the file, but it runs only when it is called.' },
     },
     users: {
       code: prog`
@@ -443,9 +443,9 @@ void show(int price, int quantity) {
   questions: {
     'md-names-default': { explain: 'C is open unless you write `static`. Another file only has to declare the function first.' },
     'md-build-late': { explain: 'The compiler or, at the latest, the linker finds no `totl`. No program is made.' },
-    'md-build-once': { prompt: 'main and report both use `total` from the prices module. How many copies of its code are in the finished program?', options: ['None', 'One', 'Two', 'Three'], explain: 'prices.c is compiled once, into prices.o, and the linker puts it in once. Both callers jump to the same code.' },
-    'md-build-link': { code: 'undefined reference to `total\'', explain: 'The compiler knew what `total` looks like. The linker then looked for its code in the files it was given. prices.c was not one of them.' },
-    'md-lay-list': { prompt: 'Your C project uses CMake. Which file says what it is built from?', options: ['CMakeLists.txt', 'main.c', 'README.md', '.gitignore'], explain: 'C itself has no such list. CMakeLists.txt names the files and the libraries the project is built from.' },
+    'md-build-once': { prompt: 'main and report both use `total` from the prices module. How many copies of its code are in the finished program?', options: ['None', 'One', 'Two', 'Three'], miss: ['Then nobody could call it.', '', 'Two callers are not two copies: both jump to the same code.', 'There are two callers, and one copy for both.'], explain: 'prices.c is compiled once, into prices.o, and the linker puts it in once. Both callers jump to the same code.' },
+    'md-build-link': { code: 'undefined reference to `total\'', miss: ['Then the compiler would have stopped earlier, with a line number.', '', 'Nothing ran yet, so nothing crashed.', 'Nothing ran yet, so nothing was given back.'], explain: 'The compiler knew what `total` looks like. The linker then looked for its code in the files it was given. prices.c was not one of them.' },
+    'md-lay-list': { prompt: 'Your C project uses CMake. Which file says what it is built from?', options: ['CMakeLists.txt', 'main.c', 'README.md', '.gitignore'], miss: ['', 'That is where the program starts. It does not say how it is built.', 'It is written for people, and may be out of date.', 'It says which files Git should leave alone.'], explain: 'C itself has no such list. CMakeLists.txt names the files and the libraries the project is built from.' },
   },
 }
 export default pack

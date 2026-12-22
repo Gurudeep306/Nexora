@@ -422,7 +422,7 @@ public class Report {
     pairs: { starter: 'import java.util.ArrayList;\nimport java.util.List;\nimport java.util.Scanner;\n\npublic class Main {\n    public static void main(String[] args) {\n        Scanner in = new Scanner(System.in);\n        List<String[]> pairs = new ArrayList<>();\n        while (in.hasNext()) pairs.add(new String[] {in.next(), in.next()});\n\n        // your code here\n    }\n}\n', idiom: 'A small `record Pair(String user, String used)` reads better than `a[0]` and `a[1]`.' },
   },
   questions: {
-    'md-names-default': { answer: 1, explain: 'Without a word, a Java method is open to its own package, the classes in the same folder. `public` opens it to all, `private` closes it.' },
+    'md-names-default': { answer: 1, miss: ['That needs the word `public`.', '', 'That needs the word `private`.'], explain: 'Without a word, a Java method is open to its own package, the classes in the same folder. `public` opens it to all, `private` closes it.' },
     'md-build-late': { explain: 'javac checks every name in the class, whether its line ever runs or not.' },
     'md-build-once': { explain: 'The JVM loads a class once, when it is first used, and its `static` block runs then.' },
     'md-build-link': { code: 'error: package shop does not exist\nimport shop.Prices;', explain: 'javac looked for a folder called shop, with Prices in it, from the folder you are in. It was not there.' },

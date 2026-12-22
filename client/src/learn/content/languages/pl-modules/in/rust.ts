@@ -203,7 +203,7 @@ fn main() {
 }
 `,
       out: 'main starts\nready\n',
-      ask: { answer: 1, why: 'Rust runs none of your code before main. set_up is higher in the file, but it runs only when it is called.' },
+      ask: { answer: 1, miss: ['set_up is only made there. Nobody has called it yet.', ''], why: 'Rust runs none of your code before main. set_up is higher in the file, but it runs only when it is called.' },
     },
     users: {
       code: prog`
@@ -394,9 +394,9 @@ pub fn show(price: i32, quantity: i32) {
     pairs: { starter: 'use std::io::read_to_string;\n\nfn main() {\n    let text = read_to_string(std::io::stdin()).unwrap();\n    let words: Vec<&str> = text.split_whitespace().collect();\n    let pairs: Vec<(&str, &str)> = words.chunks(2).map(|w| (w[0], w[1])).collect();\n\n    // your code here\n    println!("{}", pairs.len());\n}\n', idiom: '`any` stops at the first match, and `contains` compares whole pairs at once.' },
   },
   questions: {
-    'md-names-default': { answer: 2, explain: 'Rust is closed until you write `pub`. Only the module itself, and modules inside it, can use the function.' },
+    'md-names-default': { answer: 2, miss: ['That needs the word `pub`.', 'The folder makes no difference in Rust. The module does.', ''], explain: 'Rust is closed until you write `pub`. Only the module itself, and modules inside it, can use the function.' },
     'md-build-late': { explain: 'The Rust compiler checks every name, whether its line ever runs or not.' },
-    'md-build-once': { prompt: 'main and report both use `total` from the prices module. How many copies of its code are in the finished program?', options: ['None', 'One', 'Two', 'Three'], explain: '`mod prices;` is written once, and the module is compiled once. Both callers use the same function.' },
+    'md-build-once': { prompt: 'main and report both use `total` from the prices module. How many copies of its code are in the finished program?', options: ['None', 'One', 'Two', 'Three'], miss: ['Then nobody could call it.', '', 'Two callers are not two copies: both use the same function.', 'There are two callers, and one copy for both.'], explain: '`mod prices;` is written once, and the module is compiled once. Both callers use the same function.' },
     'md-build-link': { code: 'error[E0583]: file not found for module `prices`', explain: '`mod prices;` sent the compiler to prices.rs. There was no such file beside main.rs.' },
     'md-lay-list': { options: ['Cargo.toml', 'main.rs', 'README.md', '.gitignore'], explain: 'Cargo.toml names the package and lists the crates it uses under [dependencies].' },
   },

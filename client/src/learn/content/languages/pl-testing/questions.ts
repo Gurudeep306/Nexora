@@ -13,6 +13,7 @@ export const questions: Question[] = [
     prompt: 'All 12 tests of a program pass. What do you know?',
     options: ['The program has no mistakes', 'It gives the right answer in those 12 cases', 'The next version will be right too', 'It gives the right answer in most cases'],
     answer: 1,
+    miss: ['The tests say nothing about the cases nobody wrote down.', '', 'A change can break any of them. That is why you run them again.', '“Most” is a guess: 12 cases out of very many were tried.'],
     explain: 'A test speaks about its own case and no other. Twelve well-chosen cases tell you a lot, but they prove nothing about the rest.',
   },
   {
@@ -37,6 +38,7 @@ export const questions: Question[] = [
     prompt: 'Your 40 tests take two seconds. When do you run them?',
     options: ['Once, when the program is finished', 'Before showing it to somebody', 'After every small change', 'When a user reports a mistake'],
     answer: 2,
+    miss: ['By then a mistake can be anywhere in the program.', 'Better than never, but many changes have piled up by then.', '', 'Then a user has done the test’s work.'],
     explain: 'If a test turns red after five changed lines, the mistake is in those five lines. After a week of changes it could be anywhere.',
   },
   {
@@ -49,6 +51,7 @@ export const questions: Question[] = [
     prompt: 'Under 18, a ticket costs 50. From 18 on it costs 100. You may write two tests. Which two find the most?',
     options: ['5 and 60', '17 and 18', '18 and 19', '10 and 17'],
     answer: 1,
+    miss: ['Both are far from 18, so a limit of 17 or 19 passes too.', '', 'Both cost 100. If the limit were 17, both would still pass.', 'Both cost 50. If the limit were 19, both would still pass.'],
     explain: '17 is the last one on one side and 18 the first on the other. If the limit is off by one in either direction, one of the two fails.',
   },
   {
@@ -95,6 +98,7 @@ export const questions: Question[] = [
     prompt: 'You write a test for something the program can’t do yet. It passes straight away. What now?',
     options: ['Good: one thing less to do', 'Look at the test: it may be checking nothing', 'Delete it', 'Write the code anyway'],
     answer: 1,
+    miss: ['Perhaps, but you have not seen this test fail even once.', '', 'The question it asks may be a good one. Repair it first.', 'A test that can’t fail won’t tell you whether that code works.'],
     explain: 'Either the program could do it already, or the test compares the wrong things. Find out which before you trust it.',
   },
   {
@@ -107,6 +111,7 @@ export const questions: Question[] = [
     prompt: 'You give a variable a better name and split a long function in two. Which tests have to change?',
     options: ['All of them', 'Those that use the function', 'None', 'The last one'],
     answer: 2,
+    miss: ['The answers are the same, so the tests are too.', 'They call the function and compare its answer. Neither has changed.', '', 'No test looks at how the code is written.'],
     explain: 'Tidying changes how the code is written, not what it answers. The same tests, still green, are your proof.',
   },
   {
@@ -119,6 +124,7 @@ export const questions: Question[] = [
     prompt: 'A test passes when you run it alone, and fails when all tests run. What do you look for first?',
     options: ['A slow computer', 'Something that tests share: a list, a file, a global variable', 'A mistake in the test tool', 'Too many tests'],
     answer: 1,
+    miss: ['A slow computer is slow for one test as well.', '', 'The tool runs both in the same way. Look at your own code first.', 'The number is no problem. What they leave behind is.'],
     explain: 'The test itself did not change, only what ran before it. So something was left behind.',
   },
   {
@@ -131,6 +137,7 @@ export const questions: Question[] = [
     prompt: '`greet()` looks at the clock and says "Good morning" or "Good evening". Its test fails every evening. What is the best cure?',
     options: ['Run the tests in the morning', 'Let the test accept both', 'Hand the hour in: `greet(hour)`', 'Delete the test'],
     answer: 2,
+    miss: ['The test still depends on the clock, and so does everyone else.', 'Then “Good morning” at midnight passes as well.', '', 'Then nobody checks the greeting at all.'],
     explain: 'Then the test chooses the hour, and you can check 11 and 12 one after the other. A test that accepts both would never catch a mistake.',
   },
   {
@@ -155,6 +162,7 @@ export const questions: Question[] = [
     prompt: 'The tool says that 100% of the lines ran during the tests, and all tests pass. Can there still be a mistake?',
     options: ['No, every line was tested', 'Yes: a line can run and be wrong for a value nobody tried', 'Only in the tests', 'Only if the program is very long'],
     answer: 1,
+    miss: ['Every line ran. Not every value was tried.', '', 'A line of the program can be wrong and still run.', 'One short line is enough: `weight < 500`.'],
     explain: '`weight < 500` runs for 100 and for 900, so it counts as covered. It is still wrong for 500.',
   },
   {
@@ -167,6 +175,7 @@ export const questions: Question[] = [
     prompt: 'A computer runs your tests every night. How does it know that something failed, without reading the text?',
     options: ['By how long it took', 'By the number the tool ends with: 0 is good', 'By the colour of the text', 'It can’t'],
     answer: 1,
+    miss: ['A failing run can be as quick as a good one.', '', 'The colour is there for people.', 'It can: the tool leaves a number behind.'],
     explain: 'Every program ends with a number, the exit code. 0 means that all went well. Test tools end with another number when a test fails.',
   },
   {
@@ -179,6 +188,7 @@ export const questions: Question[] = [
     prompt: 'Which message helps you most next year, when this test fails?',
     options: ['test failed', 'assertion error in line 88', 'cost(500) gave 70, not 40', 'something is wrong with cost'],
     answer: 2,
+    miss: ['You learn that something is wrong, and nothing else.', 'You know where to look, but not what came back.', '', 'You know the function, but not the value or the answer.'],
     explain: 'It says what was asked, what came back, and what was wanted. You may not even have to open the test.',
   },
 ]

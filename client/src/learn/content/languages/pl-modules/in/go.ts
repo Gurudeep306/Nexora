@@ -422,7 +422,7 @@ func Offer() int { return cart.Price() / 10 }
     pairs: { starter: 'package main\n\nimport "fmt"\n\nfunc main() {\n\tpairs := [][2]string{}\n\tvar user, used string\n\tfor {\n\t\tif _, err := fmt.Scan(&user, &used); err != nil {\n\t\t\tbreak\n\t\t}\n\t\tpairs = append(pairs, [2]string{user, used})\n\t}\n\n\t// your code here\n}\n', idiom: 'As soon as a circle is found, Go programmers return from a small function instead of setting a variable.' },
   },
   questions: {
-    'md-names-default': { prompt: 'You write a helper called `tax` in the package prices. Which files can use it?', options: ['Any file of the project', 'Only files of the same package', 'No other file'], answer: 1, explain: 'The small first letter closes it to other packages. Files in the same folder are the same package, so they can use it.' },
+    'md-names-default': { prompt: 'You write a helper called `tax` in the package prices. Which files can use it?', options: ['Any file of the project', 'Only files of the same package', 'No other file'], answer: 1, miss: ['That needs a capital first letter: `Tax`.', '', 'Files of the same package can use it.'], explain: 'The small first letter closes it to other packages. Files in the same folder are the same package, so they can use it.' },
     'md-build-late': { explain: 'The Go compiler checks every name, whether its line ever runs or not.' },
     'md-build-once': { explain: 'A package is set up once, before main, however many others import it. Its `init` runs then.' },
     'md-build-link': { code: 'main.go:3:8: package shop/prices is not in std', explain: 'Go looked for a folder called prices in your module, and then among its own packages. It was in neither.' },
