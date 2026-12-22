@@ -9,7 +9,6 @@ export const stack: Page = {
   id: 'stack',
   title: 'The stack',
   summary: 'Where a call keeps its variables, and why they end with it.',
-  minutes: 6,
   blocks: [
     { t: 'viz', algo: 'pl-mem-stack', caption: 'A call takes the next free slots. When it returns, the next call uses them again.' },
     { t: 'syntax', id: 'stack', title: 'What lands in the frame' },
@@ -48,20 +47,9 @@ export const heap: Page = {
   id: 'heap',
   title: 'The heap',
   summary: 'Memory that does not end with the call that asked for it.',
-  minutes: 7,
   blocks: [
     { t: 'viz', algo: 'pl-mem-heap', caption: 'A list made in a function can outlive it, because it is not in the frame.' },
     { t: 'syntax', id: 'heap', title: 'Asking for a block' },
-    {
-      t: 'bridge',
-      id: 'heap',
-      title: 'Asking for a block elsewhere',
-      rows: [
-        { id: 'make', name: 'A block of n numbers' },
-        { id: 'fresh', name: 'What is in it at first' },
-        { id: 'back', name: 'Giving it back' },
-      ],
-    },
     {
       t: 'lab',
       id: 'heap',
@@ -82,6 +70,16 @@ export const heap: Page = {
         { input: '8\n', output: '8 7 6 5 4 3 2 1\n' },
       ],
       hints: ['The list needs n numbers. The first is n, the last is 1.', 'At position i, counting from 0, the number is n − i.', 'Loop i from 0 up to n, not including n, and store n − i.'],
+    },
+    {
+      t: 'bridge',
+      id: 'heap',
+      title: 'Asking for a block elsewhere',
+      rows: [
+        { id: 'make', name: 'A block of n numbers' },
+        { id: 'fresh', name: 'What is in it at first' },
+        { id: 'back', name: 'Giving it back' },
+      ],
     },
     { t: 'door', topic: 'pl-pointers', langs: ['c', 'cpp'], say: 'The arrow is a value of its own in C and C++: a pointer.' },
     {
@@ -104,20 +102,9 @@ export const objects: Page = {
   id: 'objects',
   title: 'One list or two?',
   summary: 'What b = a really copies when a is a list.',
-  minutes: 7,
   blocks: [
     { t: 'viz', algo: 'pl-mem-copy', caption: 'The same line, b = a, shares in some languages, copies in C++ and moves in Rust.' },
     { t: 'syntax', id: 'objects', title: 'The same list, and a new one' },
-    {
-      t: 'bridge',
-      id: 'objects',
-      title: 'b = a elsewhere',
-      rows: [
-        { id: 'assign', name: 'b = a' },
-        { id: 'copy', name: 'A separate list' },
-        { id: 'same', name: 'Is it the same block?' },
-      ],
-    },
     {
       t: 'lab',
       id: 'objects',
@@ -136,6 +123,16 @@ export const objects: Page = {
         { input: '4\n0 -10 33 2\n', output: '0 -10 33 2\n10 0 43 12\n' },
       ],
       hints: ['The first line printed is the old list. It must come out untouched.', 'Make a new list first, then fill it.', 'Each new number is the old one plus 10, at the same position.'],
+    },
+    {
+      t: 'bridge',
+      id: 'objects',
+      title: 'b = a elsewhere',
+      rows: [
+        { id: 'assign', name: 'b = a' },
+        { id: 'copy', name: 'A separate list' },
+        { id: 'same', name: 'Is it the same block?' },
+      ],
     },
     { t: 'door', topic: 'pl-rust-ownership', langs: ['rust'], say: 'One owner at a time is the idea Rust is built on.' },
     {
@@ -158,7 +155,6 @@ export const cleanup: Page = {
   id: 'cleanup',
   title: 'Giving it back',
   summary: 'By hand, at the closing brace, or by a collector.',
-  minutes: 7,
   blocks: [
     { t: 'viz', algo: 'pl-mem-free', caption: 'Someone has to give each block back. Who that is depends on the language.' },
     { t: 'syntax', id: 'cleanup', title: 'The line that lets go' },
@@ -199,20 +195,9 @@ export const depth: Page = {
   id: 'depth',
   title: 'When the stack is full',
   summary: 'How deep calls can go, and what happens one call later.',
-  minutes: 7,
   blocks: [
     { t: 'viz', algo: 'pl-mem-depth', caption: 'Every call that waits keeps its frame. Too many waiting calls, and the stack is full.' },
     { t: 'syntax', id: 'depth', title: 'The line that keeps a frame waiting' },
-    {
-      t: 'bridge',
-      id: 'depth',
-      title: 'One call too many elsewhere',
-      rows: [
-        { id: 'says', name: 'What you see' },
-        { id: 'room', name: 'Usual room' },
-        { id: 'catch', name: 'Can the program carry on?' },
-      ],
-    },
     {
       t: 'lab',
       id: 'depth',
@@ -232,6 +217,16 @@ export const depth: Page = {
         { input: '1000000\n', output: '500000500000\n' },
       ],
       hints: ['One variable collects the sum, so no call has to wait.', 'Start at 0 and add each number from 1 to n.', 'The last answer is larger than two billion, so the sum needs the wide number type already in the code.'],
+    },
+    {
+      t: 'bridge',
+      id: 'depth',
+      title: 'One call too many elsewhere',
+      rows: [
+        { id: 'says', name: 'What you see' },
+        { id: 'room', name: 'Usual room' },
+        { id: 'catch', name: 'Can the program carry on?' },
+      ],
     },
     {
       t: 'deeper',

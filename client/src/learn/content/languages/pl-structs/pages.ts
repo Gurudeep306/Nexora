@@ -9,21 +9,9 @@ export const record: Page = {
   id: 'record',
   title: 'One name for several values',
   summary: 'A record keeps values together that belong together.',
-  minutes: 7,
   blocks: [
     { t: 'viz', algo: 'pl-rec-snap', caption: 'A record has **fields**. Each field has a name, and the dot reaches it.' },
     { t: 'syntax', id: 'record', title: 'Describe it, then make one' },
-    {
-      t: 'bridge',
-      id: 'record',
-      title: 'The same record elsewhere',
-      rows: [
-        { id: 'define', name: 'Describing it' },
-        { id: 'make', name: 'Making one' },
-        { id: 'read', name: 'Reading a field' },
-        { id: 'change', name: 'Changing a field' },
-      ],
-    },
     {
       t: 'lab',
       id: 'record',
@@ -46,6 +34,17 @@ export const record: Page = {
       hints: ['The area is width times height. You need it for both.', 'Hand back a whole record, not a number.', 'Hand back the second only when its area is strictly larger; otherwise the first.'],
     },
     {
+      t: 'bridge',
+      id: 'record',
+      title: 'The same record elsewhere',
+      rows: [
+        { id: 'define', name: 'Describing it' },
+        { id: 'make', name: 'Making one' },
+        { id: 'read', name: 'Reading a field' },
+        { id: 'change', name: 'Changing a field' },
+      ],
+    },
+    {
       t: 'deeper',
       title: 'What your language calls it',
       blocks: [
@@ -66,20 +65,9 @@ export const copies: Page = {
   id: 'copies',
   title: 'Copied or shared?',
   summary: 'What happens to a record when you give it a second name.',
-  minutes: 7,
   blocks: [
     { t: 'viz', algo: 'pl-rec-copy', caption: 'In C, C++ and Go the fields are copied. In Java, Python and JavaScript only the arrow is.' },
     { t: 'syntax', id: 'copies', title: 'A second student on purpose' },
-    {
-      t: 'bridge',
-      id: 'copies',
-      title: 't = s elsewhere',
-      rows: [
-        { id: 'assign', name: 't = s' },
-        { id: 'copy', name: 'A separate record' },
-        { id: 'equal', name: 'Are the fields equal?' },
-      ],
-    },
     {
       t: 'lab',
       id: 'copies',
@@ -101,6 +89,16 @@ export const copies: Page = {
       hints: ['The first line printed is the old student. It has to stay as it was.', 'Make a second record with the same name.', 'Its mark is mark + 5, or 100 if that is more.'],
     },
     {
+      t: 'bridge',
+      id: 'copies',
+      title: 't = s elsewhere',
+      rows: [
+        { id: 'assign', name: 't = s' },
+        { id: 'copy', name: 'A separate record' },
+        { id: 'equal', name: 'Are the fields equal?' },
+      ],
+    },
+    {
       t: 'deeper',
       title: 'Records that hold lists',
       blocks: [
@@ -120,20 +118,9 @@ export const lists: Page = {
   id: 'lists',
   title: 'Lists of records',
   summary: 'The shape of most real data: many things, each with the same fields.',
-  minutes: 7,
   blocks: [
     { t: 'viz', algo: 'pl-rec-scan', caption: 'One row, one record. The loop looks at a field but remembers the whole record.' },
     { t: 'syntax', id: 'lists', title: 'A list of students' },
-    {
-      t: 'bridge',
-      id: 'lists',
-      title: 'The same list elsewhere',
-      rows: [
-        { id: 'type', name: 'The list' },
-        { id: 'add', name: 'Adding one' },
-        { id: 'each', name: 'Going through it' },
-      ],
-    },
     {
       t: 'lab',
       id: 'lists',
@@ -155,6 +142,16 @@ export const lists: Page = {
       hints: ['Start with the first student as the best.', 'Go through the others and compare marks.', 'Replace the best only when the mark is strictly higher, so the first one wins a tie.'],
     },
     {
+      t: 'bridge',
+      id: 'lists',
+      title: 'The same list elsewhere',
+      rows: [
+        { id: 'type', name: 'The list' },
+        { id: 'add', name: 'Adding one' },
+        { id: 'each', name: 'Going through it' },
+      ],
+    },
+    {
       t: 'deeper',
       title: 'One list of records, or many lists?',
       blocks: [
@@ -172,20 +169,9 @@ export const enums: Page = {
   id: 'enums',
   title: 'A fixed set of choices',
   summary: 'When a value can only be one of a few things, name them all.',
-  minutes: 7,
   blocks: [
     { t: 'viz', algo: 'pl-enum-light', caption: 'An **enum** lists every value there is. The arrows say which one follows.' },
     { t: 'syntax', id: 'enums', title: 'Naming the choices' },
-    {
-      t: 'bridge',
-      id: 'enums',
-      title: 'The same light elsewhere',
-      rows: [
-        { id: 'define', name: 'Naming the choices' },
-        { id: 'use', name: 'Using one' },
-        { id: 'under', name: 'What it is underneath' },
-      ],
-    },
     {
       t: 'lab',
       id: 'enums',
@@ -206,6 +192,16 @@ export const enums: Page = {
         { input: '7\n', output: '150\n' },
       ],
       hints: ['There are three cases, one for each colour.', 'Compare with the names of the enum, not with text or numbers.', 'Hand back 30 for red, 25 for green and 5 for yellow. The loop already does the adding.'],
+    },
+    {
+      t: 'bridge',
+      id: 'enums',
+      title: 'The same light elsewhere',
+      rows: [
+        { id: 'define', name: 'Naming the choices' },
+        { id: 'use', name: 'Using one' },
+        { id: 'under', name: 'What it is underneath' },
+      ],
     },
     {
       t: 'deeper',

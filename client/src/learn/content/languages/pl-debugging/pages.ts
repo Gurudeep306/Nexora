@@ -9,7 +9,6 @@ export const message: Page = {
   id: 'message',
   title: 'Read the message',
   summary: 'An error message says what happened and where. The reason may be somewhere else.',
-  minutes: 9,
   blocks: [
     { t: 'viz', algo: 'pl-dbg-crash', caption: 'Move 1, **read**. The program stops where it can’t go on, not where the mistake was made.' },
     { t: 'syntax', id: 'message', title: 'A real message, part by part' },
@@ -63,7 +62,6 @@ export const repeat: Page = {
   id: 'repeat',
   title: 'Make it happen again, smaller',
   summary: 'A mistake you can repeat with two numbers is nearly found.',
-  minutes: 8,
   blocks: [
     { t: 'viz', algo: 'pl-dbg-shrink', caption: 'Move 2, **repeat**. Throw away half. Still wrong? Then that half was not needed.' },
     { t: 'syntax', id: 'repeat', title: 'Write the failing case down' },
@@ -114,7 +112,6 @@ export const look: Page = {
   id: 'look',
   title: 'Guess, then look',
   summary: 'Say what a variable should be. Then freeze the program and compare.',
-  minutes: 9,
   blocks: [
     { t: 'viz', algo: 'pl-dbg-freeze', caption: 'Moves 3 and 4, **guess** and **look**. The first difference is where the mistake happens.' },
     { t: 'syntax', id: 'look', title: 'A line that shows you' },
@@ -164,7 +161,6 @@ export const halve: Page = {
   id: 'halve',
   title: 'Halve the search',
   summary: 'Look in the middle. Right there? Then the mistake comes later.',
-  minutes: 8,
   blocks: [
     { t: 'viz', algo: 'pl-dbg-halves', caption: 'Still **guess** and **look**, but each look throws away half of the program.' },
     { t: 'syntax', id: 'halve', title: 'The middle of what is left' },
@@ -214,7 +210,6 @@ export const tests: Page = {
   id: 'tests',
   title: 'Fix one thing, test everything',
   summary: 'A repair can break what worked. A table of tests notices.',
-  minutes: 9,
   blocks: [
     { t: 'viz', algo: 'pl-dbg-table', caption: 'Moves 5 and 6, **fix** and **test all**. One change, then every test, old ones too.' },
     { t: 'syntax', id: 'tests', title: 'Tests in a table' },
