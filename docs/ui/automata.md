@@ -50,7 +50,8 @@ The notes build refuses a bad file (`machineSpecProblems` in `spec.ts`). Gallery
 | `MachineStage.tsx` | Draws one step and plays the change to it |
 | `MachineFigure.tsx`, `Challenge.tsx`, `Compare.tsx`, `RunRow.tsx` | The figure a lesson shows, in the library's `Figure` shell |
 
-Give states a grid place and nothing else. Never place an arrow or a label.
+Give states a grid place and nothing else. Never place an arrow or a label. On a phone the drawing may turn, so no
+text may say left, right, up or down.
 
 **A new family** needs a case in `make`, `describe`, `familyProblems` and `Vary`, and a rule written from its
 words in `tests/automata.test.js`. The tests then check, for every value a student can set: the language against

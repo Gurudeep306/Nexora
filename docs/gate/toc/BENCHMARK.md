@@ -80,6 +80,7 @@ A category that does not fit is two categories, or has a sentence too many. Cut 
 - Build it yourself: at least one per lesson where the student makes something. The check is exact, and a wrong
   answer gets the **shortest string it gets wrong**, which they can watch.
 - Nothing plays before it is asked to.
+- No text in a figure says left, right, up, down or “top row”: on a phone the drawing turns. Name the state instead.
 
 ## 5. Questions
 
@@ -120,7 +121,8 @@ From `aa`, reading a keeps the last two symbols `aa`: a loop.
 - **At least two of them move** (M): a figure of **this** example, built or run with its own machine, tree, tape or stack.
   Put it in the problem when the question is about the figure. Put it after the `:::answer` when it shows the
   solution; it then appears with the answer.
-- Steps are revealed one at a time, so write each step as the next thing the student would do.
+- Steps are revealed one at a time, so write each step as the next thing the student would do. Its `why` appears
+  **under** the step: write a reason, not a question that the step answers.
 - Place them after the trick and before the past questions.
 - **Every answer is worked out by program**, with `@proves("ex-id")` in `_checks/toc/`, the same way as a trick. `finish()`
   fails while one is missing (M).
