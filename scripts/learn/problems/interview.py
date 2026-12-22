@@ -1,0 +1,552 @@
+"""Interview playbook: judged problems, mixed across the whole course.
+
+The problems are grouped by the lesson they practise, but inside a lesson the
+patterns are mixed on purpose: the learner chooses the idea. Statements are
+written in our own words; classic interview problems are labelled "classic"
+only by being familiar, never with a company's name.
+"""
+import random
+from collections import Counter, deque
+import heapq
+from lib import *  # noqa: F401,F403
+
+T = 'interview'
+BIG = 30000  # one performance test per problem that needs it: O(n^2) fails, the tests stay small
+
+
+def two_lines(a, b):
+    return f"{a}\n{b}\n"
+
+
+# ─────────────────────────── The solving routine ───────────────────────────
+
+
+def sol_two_sum(s):
+    v = ints(s)
+    n, t = v[0], v[1]
+    a = v[2:2 + n]
+    first = {}
+    for j, x in enumerate(a):
+        if t - x in first:
+            return f"{first[t - x]} {j}"
+        if x not in first:
+            first[x] = j
+    return '-1'
+
+
+def gen_two_sum(n, lo=-10**9, hi=10**9, hit=True):
+    a = [random.randint(lo, hi) for _ in range(n)]
+    if hit and n >= 2:
+        i, j = sorted(random.sample(range(n), 2))
+        t = a[i] + a[j]
+    else:
+        t = random.randint(2 * lo, 2 * hi)
+    return f"{n} {t}\n{fmt(a)}\n"
+
+
+add('int-c-two-sum', 'Two tickets for the budget', T, 'solving-routine', 900, ['hash map', 'arrays'],
+    '<p>A railway counter lists the prices of n tickets in order. You have exactly T rupees and want two <b>different</b> tickets whose prices add up to exactly T.</p>'
+    '<p>Among all such pairs (i, j) with i &lt; j, report the one with the <b>smallest j</b>; if several share that j, the one with the smallest i. Indexes are 0-based. If no pair exists, print <code>-1</code>.</p>',
+    '<p>The first line holds n and T (2 ≤ n ≤ 2·10<sup>5</sup>, |T| ≤ 2·10<sup>9</sup>). The second line holds n integers a<sub>i</sub> (|a<sub>i</sub>| ≤ 10<sup>9</sup>).</p>',
+    '<p>Print <code>i j</code>, or <code>-1</code>.</p>', sol_two_sum,
+    samples=['7 14\n9 4 12 6 1 15 8\n', '4 6\n3 1 3 5\n'],
+    edge=['2 6\n3 3\n', '2 7\n3 3\n', '5 0\n0 0 0 0 0\n', '3 -2000000000\n-1000000000 5 -1000000000\n', '4 10\n1 2 3 4\n', '6 4\n2 2 2 1 3 2\n'],
+    rand=lambda: gen_two_sum(random.randint(2, SIZE), hit=random.random() < 0.8),
+    n_rand=8, large=lambda: gen_two_sum(BIG, -10**5, 10**5, hit=True), viz='int-two-sum-race')
+
+
+def sol_stock(s):
+    v = ints(s)
+    p = v[1:1 + v[0]]
+    low, best = p[0], 0
+    for x in p[1:]:
+        if x < low:
+            low = x
+        elif x - low > best:
+            best = x - low
+    return str(best)
+
+
+add('int-c-stock', 'One buy, one sell', T, 'solving-routine', 900, ['arrays', 'running minimum'],
+    '<p>You know the price of a share for each of the next n days. You may buy once and sell once, on a <b>later</b> day. What is the largest profit you can make? If no trade makes money, the answer is 0.</p>',
+    '<p>The first line holds n (1 ≤ n ≤ 2·10<sup>5</sup>). The second line holds n prices, each between 1 and 10<sup>9</sup>.</p>',
+    '<p>Print the largest profit.</p>', sol_stock,
+    samples=[arr_input([7, 2, 5, 1, 6, 4, 3, 8, 2, 9, 5]), arr_input([9, 7, 4, 1])],
+    edge=[arr_input([5]), arr_input([3, 3, 3]), arr_input([1, 10**9]), arr_input([10**9, 1]), arr_input([2, 9, 1, 5])],
+    rand=lambda: arr_input([random.randint(1, random.choice([20, 10**9])) for _ in range(random.randint(1, SIZE))]),
+    n_rand=8, large=lambda: arr_input([random.randint(1, 10**5) for _ in range(BIG)]), viz='int-stock-one-pass')
+
+
+def sol_near_dup(s):
+    v = ints(s)
+    n, k = v[0], v[1]
+    a = v[2:2 + n]
+    last = {}
+    for i, x in enumerate(a):
+        if x in last and i - last[x] <= k:
+            return 'YES'
+        last[x] = i
+    return 'NO'
+
+
+def gen_near_dup():
+    n = random.randint(1, SIZE)
+    k = random.randint(0, n)
+    a = [random.randint(1, random.choice([n * 3, 10**9])) for _ in range(n)]
+    return f"{n} {k}\n{fmt(a)}\n"
+
+
+add('int-c-near-dup', 'Repeat within reach', T, 'solving-routine', 1000, ['hash map', 'sliding window'],
+    '<p>A list of n roll numbers was scanned at a gate. A scan is suspicious if the same roll number appears twice with the two scans at most k positions apart, that is, indexes i &lt; j with a<sub>i</sub> = a<sub>j</sub> and j − i ≤ k.</p><p>Print <code>YES</code> if there is a suspicious pair, otherwise <code>NO</code>.</p>',
+    '<p>The first line holds n and k (1 ≤ n ≤ 2·10<sup>5</sup>, 0 ≤ k ≤ n). The second line holds n integers, each between 1 and 10<sup>9</sup>.</p>',
+    '<p><code>YES</code> or <code>NO</code>.</p>', sol_near_dup,
+    samples=['6 2\n4 7 1 4 9 1\n', '6 3\n4 7 1 4 9 1\n'],
+    edge=['1 1\n5\n', '2 0\n5 5\n', '2 1\n5 5\n', '5 4\n1 2 3 4 1\n', '5 3\n1 2 3 4 1\n'],
+    rand=gen_near_dup, n_rand=8,
+    large=lambda: f"{BIG} 1000\n{fmt(random.sample(range(1, 10**6), BIG))}\n")
+
+
+def sol_move_zeros(s):
+    v = ints(s)
+    a = v[1:1 + v[0]]
+    nz = [x for x in a if x != 0]
+    return fmt(nz + [0] * (len(a) - len(nz)))
+
+
+add('int-c-move-zeros', 'Zeros to the back', T, 'solving-routine', 800, ['two pointers', 'arrays'],
+    '<p>Move every 0 in the array to the end, keeping the other values in their original order. Do it in place with O(1) extra memory if you can, then print the array.</p>',
+    N_SPEC + '<p>|a<sub>i</sub>| ≤ 10<sup>9</sup>.</p>', '<p>The n values after the move, space-separated.</p>', sol_move_zeros,
+    samples=[arr_input([0, 3, 0, 5, 7, 0, 2]), arr_input([4, 0])],
+    edge=[arr_input([0]), arr_input([7]), arr_input([0, 0, 0]), arr_input([1, 2, 3]), arr_input([-1, 0, -2, 0])],
+    rand=lambda: arr_input([random.choice([0, 0, random.randint(-10**9, 10**9)]) for _ in range(random.randint(1, SIZE))]),
+    n_rand=8)
+
+
+def sol_missing(s):
+    v = ints(s)
+    n = v[0]
+    return str(n * (n + 1) // 2 - sum(v[1:1 + n]))
+
+
+def gen_missing(n):
+    a = list(range(n + 1))
+    a.remove(random.randint(0, n))
+    random.shuffle(a)
+    return arr_input(a)
+
+
+add('int-c-missing', 'The missing seat number', T, 'solving-routine', 900, ['math', 'xor'],
+    '<p>A coach has seats numbered 0 to n. Exactly n distinct seat numbers were booked, so exactly one number from 0 to n is missing. Find it in O(n) time and O(1) extra memory.</p>',
+    '<p>The first line holds n (1 ≤ n ≤ 2·10<sup>5</sup>). The second line holds n distinct integers from 0 to n.</p>',
+    '<p>Print the missing number.</p>', sol_missing,
+    samples=[arr_input([3, 0, 1]), arr_input([0, 1, 2, 4, 5, 6, 7, 8, 3])],
+    edge=[arr_input([0]), arr_input([1]), arr_input([1, 2]), arr_input([0, 1])],
+    rand=lambda: gen_missing(random.randint(1, SIZE)), n_rand=8, large=lambda: gen_missing(BIG))
+
+
+MOD = 10**9 + 7
+
+
+def sol_product_except(s):
+    v = ints(s)
+    a = v[1:1 + v[0]]
+    n = len(a)
+    pre = [1] * (n + 1)
+    for i, x in enumerate(a):
+        pre[i + 1] = pre[i] * x % MOD
+    out = [0] * n
+    suf = 1
+    for i in range(n - 1, -1, -1):
+        out[i] = pre[i] * suf % MOD
+        suf = suf * a[i] % MOD
+    return fmt(out)
+
+
+add('int-c-product-except', 'Product of all the others', T, 'solving-routine', 1200, ['prefix products', 'arrays'],
+    '<p>For every index i, print the product of all the values <b>except</b> a<sub>i</sub>, modulo 1,000,000,007. Values may be zero or negative, so dividing the total product by a<sub>i</sub> does not work.</p>'
+    '<p>Print each result as a number from 0 to 1,000,000,006 (for a negative product, add 1,000,000,007 until it is non-negative).</p>',
+    '<p>The first line holds n (2 ≤ n ≤ 2·10<sup>5</sup>). The second line holds n integers, |a<sub>i</sub>| ≤ 10<sup>9</sup>.</p>',
+    '<p>n numbers, space-separated.</p>', sol_product_except,
+    samples=[arr_input([1, 2, 3, 4]), arr_input([-1, 1, 0, -3, 3])],
+    edge=[arr_input([5, 7]), arr_input([0, 0]), arr_input([0, 4, 5]), arr_input([10**9, 10**9, 10**9]), arr_input([-1, -1, -1]), arr_input([2, -10**9, 3])],
+    rand=lambda: arr_input([random.choice([0, random.randint(-10**9, 10**9), random.randint(-3, 3)]) for _ in range(random.randint(2, SIZE))]),
+    n_rand=8, large=lambda: arr_input([random.randint(-10**5, 10**5) for _ in range(20000)]))
+
+
+def sol_max_subarray(s):
+    v = ints(s)
+    a = v[1:1 + v[0]]
+    cur = best = a[0]
+    for x in a[1:]:
+        cur = max(x, cur + x)
+        best = max(best, cur)
+    return str(best)
+
+
+add('int-c-max-subarray', 'Best stretch of the season', T, 'solving-routine', 1000, ['kadane', 'arrays'],
+    '<p>A team\'s net run rate change for each of n matches is listed in order. Find the largest total of a <b>non-empty</b> run of consecutive matches.</p><p>Careful: every value may be negative.</p>',
+    N_SPEC + '<p>|a<sub>i</sub>| ≤ 10<sup>9</sup>.</p>', '<p>Print the largest sum.</p>', sol_max_subarray,
+    samples=[arr_input([-2, 1, -3, 4, -1, 2, 1, -5, 4]), arr_input([-8, -3, -6])],
+    edge=[arr_input([-5]), arr_input([7]), arr_input([10**9] * 6), arr_input([-10**9] * 6), arr_input([0, -1, 0])],
+    rand=lambda: arr_input([random.randint(-10**9, 10**9) if random.random() < 0.5 else random.randint(-9, 9) for _ in range(random.randint(1, SIZE))]),
+    n_rand=8, large=lambda: arr_input([random.randint(-10**5, 10**5) for _ in range(BIG)]), viz='int-kadane')
+
+
+def sol_anagram(s):
+    a, b = (s.split('\n') + ['', ''])[:2]
+    return 'YES' if sorted(a.strip()) == sorted(b.strip()) else 'NO'
+
+
+def rword(n, alpha='abcdefghijklmnopqrstuvwxyz'):
+    return ''.join(random.choice(alpha) for _ in range(n))
+
+
+def gen_anagram():
+    n = random.randint(1, 2000)
+    a = rword(n, 'abcde' if random.random() < 0.5 else 'abcdefghijklmnopqrstuvwxyz')
+    if random.random() < 0.5:
+        b = ''.join(random.sample(a, len(a)))
+    else:
+        b = list(a)
+        random.shuffle(b)
+        b[random.randrange(len(b))] = random.choice('abcdefghijklmnopqrstuvwxyz')
+        b = ''.join(b)
+    return two_lines(a, b)
+
+
+add('int-c-anagram', 'Same letters?', T, 'solving-routine', 800, ['counting', 'strings'],
+    '<p>Two words are given. Print <code>YES</code> if one is a rearrangement of the other (the same letters, each used the same number of times), otherwise <code>NO</code>.</p>',
+    '<p>Two lines, each a word of 1 to 10<sup>5</sup> lowercase English letters.</p>', '<p><code>YES</code> or <code>NO</code>.</p>', sol_anagram,
+    samples=[two_lines('listen', 'silent'), two_lines('rat', 'car')],
+    edge=[two_lines('a', 'a'), two_lines('a', 'b'), two_lines('ab', 'abb'), two_lines('aabb', 'abab'), two_lines('aab', 'abb')],
+    rand=gen_anagram, n_rand=8)
+
+
+# ─────────────────────────── Spotting the pattern ───────────────────────────
+
+
+def sol_eat_speed(s):
+    v = ints(s)
+    n, h = v[0], v[1]
+    p = v[2:2 + n]
+    lo, hi = 1, max(p)
+    while lo < hi:
+        mid = (lo + hi) // 2
+        if sum((x + mid - 1) // mid for x in p) <= h:
+            hi = mid
+        else:
+            lo = mid + 1
+    return str(lo)
+
+
+def gen_eat(n, big):
+    p = [random.randint(1, big) for _ in range(n)]
+    h = random.randint(n, max(n, min(10**9, sum(p))))
+    return f"{n} {h}\n{fmt(p)}\n"
+
+
+add('int-c-eat-speed', 'Slowest reading speed', T, 'pattern-recognition', 1400, ['binary search on the answer'],
+    '<p>Before an exam you must read n chapters; chapter i has p<sub>i</sub> pages. You pick a speed s (pages per hour). Each hour you read up to s pages of <b>one</b> chapter; if a chapter has fewer pages left, you finish it and rest for the rest of that hour.</p>'
+    '<p>You have h hours. Print the <b>smallest</b> speed s that lets you finish every chapter within h hours.</p>',
+    '<p>The first line holds n and h (1 ≤ n ≤ 10<sup>5</sup>, n ≤ h ≤ 10<sup>9</sup>). The second line holds n integers p<sub>i</sub> (1 ≤ p<sub>i</sub> ≤ 10<sup>9</sup>).</p>',
+    '<p>Print the smallest speed.</p>', sol_eat_speed,
+    samples=['4 8\n3 6 7 11\n', '5 5\n30 11 23 4 20\n'],
+    edge=['1 1\n1\n', '1 1\n1000000000\n', '1 1000000000\n1000000000\n', '3 3\n5 5 5\n', '2 1000000000\n1000000000 1000000000\n'],
+    rand=lambda: gen_eat(random.randint(1, 1000), random.choice([30, 10**9])), n_rand=8,
+    large=lambda: gen_eat(20000, 10**9), viz='int-binary-answer', viz_input={'piles': '3 6 7 11', 'h': '8'})
+
+
+def sol_flip_k(s):
+    v = ints(s)
+    n, k = v[0], v[1]
+    a = v[2:2 + n]
+    left = zeros = best = 0
+    for r, x in enumerate(a):
+        zeros += x == 0
+        while zeros > k:
+            zeros -= a[left] == 0
+            left += 1
+        best = max(best, r - left + 1)
+    return str(best)
+
+
+def gen_flip(n):
+    p = random.random()
+    return f"{n} {random.randint(0, n)}\n{fmt([1 if random.random() < p else 0 for _ in range(n)])}\n"
+
+
+add('int-c-flip-k', 'Longest working streak', T, 'pattern-recognition', 1300, ['sliding window'],
+    '<p>A machine\'s log has n entries: 1 means it worked that hour, 0 means it failed. A technician can repair at most k failed hours, turning those 0s into 1s. What is the longest run of consecutive 1s you can get?</p>',
+    '<p>The first line holds n and k (1 ≤ n ≤ 2·10<sup>5</sup>, 0 ≤ k ≤ n). The second line holds n values, each 0 or 1.</p>',
+    '<p>Print the longest run.</p>', sol_flip_k,
+    samples=['11 2\n1 1 1 0 0 0 1 1 1 1 0\n', '5 0\n0 0 0 0 0\n'],
+    edge=['1 0\n0\n', '1 1\n0\n', '1 0\n1\n', '6 6\n0 0 0 0 0 0\n', '6 1\n1 0 1 0 1 1\n'],
+    rand=lambda: gen_flip(random.randint(1, SIZE)), n_rand=8, large=lambda: gen_flip(BIG * 2))
+
+
+def sol_islands(s):
+    lines = lines_of(s)
+    R, C = map(int, lines[0].split())
+    g = [list(lines[1 + r].strip()) for r in range(R)]
+    seen = [[False] * C for _ in range(R)]
+    count = 0
+    for r in range(R):
+        for c in range(C):
+            if g[r][c] == '#' and not seen[r][c]:
+                count += 1
+                seen[r][c] = True
+                st = [(r, c)]
+                while st:
+                    x, y = st.pop()
+                    for nx, ny in ((x + 1, y), (x - 1, y), (x, y + 1), (x, y - 1)):
+                        if 0 <= nx < R and 0 <= ny < C and g[nx][ny] == '#' and not seen[nx][ny]:
+                            seen[nx][ny] = True
+                            st.append((nx, ny))
+    return str(count)
+
+
+def grid_input(rows):
+    return f"{len(rows)} {len(rows[0])}\n" + '\n'.join(rows) + '\n'
+
+
+def gen_islands(R, C, p):
+    return grid_input([''.join('#' if random.random() < p else '.' for _ in range(C)) for _ in range(R)])
+
+
+add('int-c-islands', 'Count the islands', T, 'pattern-recognition', 1200, ['dfs', 'bfs', 'grid'],
+    '<p>A satellite map is a grid of <code>#</code> (land) and <code>.</code> (water). Land cells that touch up, down, left or right belong to the same island. How many islands are there?</p>',
+    '<p>The first line holds R and C (1 ≤ R, C ≤ 500). Then R lines of C characters each.</p>',
+    '<p>Print the number of islands.</p>', sol_islands,
+    samples=[grid_input(['##..#', '#...#', '..#..', '.....', '##.##']), grid_input(['...'])],
+    edge=[grid_input(['#']), grid_input(['.']), grid_input(['#.#', '.#.', '#.#']), grid_input(['###', '###']),
+          grid_input(['#' * 500] * 1), grid_input(['#.' * 150 + '#'] * 3)],
+    rand=lambda: gen_islands(random.randint(1, 60), random.randint(1, 60), random.choice([0.3, 0.5, 0.6])), n_rand=7,
+    large=lambda: grid_input([''.join('#' if (r // 2 + c) % 3 else '.' for c in range(400)) if r % 7 else '#' * 400 for r in range(400)]))
+
+
+def sol_kth_largest(s):
+    v = ints(s)
+    n, k = v[0], v[1]
+    return str(sorted(v[2:2 + n], reverse=True)[k - 1])
+
+
+add('int-c-kth-largest', 'The k-th highest score', T, 'pattern-recognition', 1100, ['heap', 'quickselect', 'sorting'],
+    '<p>n students took a test. Print the k-th highest score, counting repeated scores separately (so in <code>9 9 7</code> the 2nd highest is 9).</p>',
+    '<p>The first line holds n and k (1 ≤ k ≤ n ≤ 2·10<sup>5</sup>). The second line holds n integers, |a<sub>i</sub>| ≤ 10<sup>9</sup>.</p>',
+    '<p>Print the k-th highest value.</p>', sol_kth_largest,
+    samples=['6 2\n3 2 1 5 6 4\n', '3 2\n9 9 7\n'],
+    edge=['1 1\n-5\n', '5 5\n1 2 3 4 5\n', '5 1\n1 2 3 4 5\n', '4 3\n7 7 7 7\n'],
+    rand=lambda: (lambda n: f"{n} {random.randint(1, n)}\n{fmt([random.randint(-10**9, 10**9) for _ in range(n)])}\n")(random.randint(1, SIZE)),
+    n_rand=8, large=lambda: f"{BIG} {BIG // 3}\n{fmt([random.randint(-10**5, 10**5) for _ in range(BIG)])}\n")
+
+
+def sol_course_order(s):
+    v = ints(s)
+    n, m = v[0], v[1]
+    adj = [[] for _ in range(n + 1)]
+    indeg = [0] * (n + 1)
+    for i in range(m):
+        a, b = v[2 + 2 * i], v[3 + 2 * i]
+        adj[a].append(b)
+        indeg[b] += 1
+    h = [u for u in range(1, n + 1) if indeg[u] == 0]
+    heapq.heapify(h)
+    out = []
+    while h:
+        u = heapq.heappop(h)
+        out.append(u)
+        for w in adj[u]:
+            indeg[w] -= 1
+            if indeg[w] == 0:
+                heapq.heappush(h, w)
+    return fmt(out) if len(out) == n else '-1'
+
+
+def gen_courses(n, m, cyc):
+    perm = list(range(1, n + 1))
+    random.shuffle(perm)
+    pos = {u: i for i, u in enumerate(perm)}
+    edges = set()
+    while len(edges) < m:
+        a, b = random.sample(range(1, n + 1), 2) if n >= 2 else (1, 1)
+        if n < 2:
+            break
+        if pos[a] > pos[b]:
+            a, b = b, a
+        edges.add((a, b))
+    edges = list(edges)
+    if cyc and edges:
+        a, b = edges[0]
+        edges.append((b, a))
+    random.shuffle(edges)
+    return f"{n} {len(edges)}\n" + ''.join(f"{a} {b}\n" for a, b in edges)
+
+
+add('int-c-course-order', 'Plan the semester', T, 'pattern-recognition', 1500, ['topological sort', 'heap'],
+    '<p>There are n courses, numbered 1 to n, and m rules "a b": course a must be finished before course b. Print an order to take all n courses that obeys every rule. If several orders work, print the one that is <b>smallest in dictionary order</b> (at each step, take the smallest-numbered course that is allowed). If no order works, print <code>-1</code>.</p>',
+    '<p>The first line holds n and m (1 ≤ n ≤ 10<sup>5</sup>, 0 ≤ m ≤ 2·10<sup>5</sup>). Then m lines, each with a and b (a ≠ b).</p>',
+    '<p>The n course numbers, space-separated, or <code>-1</code>.</p>', sol_course_order,
+    samples=['4 3\n1 2\n3 2\n2 4\n', '3 3\n1 2\n2 3\n3 1\n'],
+    edge=['1 0\n', '3 0\n', '2 1\n2 1\n', '2 2\n1 2\n2 1\n', '5 4\n5 4\n4 3\n3 2\n2 1\n'],
+    rand=lambda: (lambda n: gen_courses(n, random.randint(0, min(n * (n - 1) // 2, 2 * n)), random.random() < 0.3))(random.randint(1, 300)),
+    n_rand=8, large=lambda: gen_courses(BIG // 2, BIG // 2, False))
+
+
+def sol_coins(s):
+    v = ints(s)
+    m, amt = v[0], v[1]
+    coins = v[2:2 + m]
+    INF = float('inf')
+    dp = [0] + [INF] * amt
+    for x in range(1, amt + 1):
+        for c in coins:
+            if c <= x and dp[x - c] + 1 < dp[x]:
+                dp[x] = dp[x - c] + 1
+    return str(dp[amt]) if dp[amt] != INF else '-1'
+
+
+add('int-c-fewest-coins', 'Fewest coins', T, 'pattern-recognition', 1300, ['dp', 'unbounded knapsack'],
+    '<p>You have coins of m different values, as many of each as you like. Print the fewest coins that add up to exactly the amount A, or <code>-1</code> if it cannot be done. (Greedy, always taking the largest coin, is not always right.)</p>',
+    '<p>The first line holds m and A (1 ≤ m ≤ 50, 0 ≤ A ≤ 10<sup>4</sup>). The second line holds m distinct coin values, each between 1 and 10<sup>4</sup>.</p>',
+    '<p>Print the fewest coins, or <code>-1</code>.</p>', sol_coins,
+    samples=['3 6\n1 3 4\n', '1 3\n2\n'],
+    edge=['1 0\n5\n', '1 1\n1\n', '2 7\n2 4\n', '3 10000\n1 2 5\n', '2 9999\n10000 9999\n'],
+    rand=lambda: f"{(m := random.randint(1, 12))} {random.randint(0, 3000)}\n{fmt(random.sample(range(1, 200), m))}\n",
+    n_rand=8, large=lambda: f"50 10000\n{fmt(random.sample(range(2, 10001), 50))}\n")
+
+
+def sol_brackets(s):
+    t = s.strip()
+    pair = {')': '(', ']': '[', '}': '{'}
+    st = []
+    for ch in t:
+        if ch in '([{':
+            st.append(ch)
+        elif not st or st.pop() != pair[ch]:
+            return 'NO'
+    return 'YES' if not st else 'NO'
+
+
+def gen_brackets(n, good):
+    if good:
+        st, out = [], []
+        for _ in range(n):
+            if st and (random.random() < 0.5):
+                out.append({'(': ')', '[': ']', '{': '}'}[st.pop()])
+            else:
+                c = random.choice('([{')
+                st.append(c)
+                out.append(c)
+        while st:
+            out.append({'(': ')', '[': ']', '{': '}'}[st.pop()])
+        return ''.join(out) + '\n'
+    return ''.join(random.choice('()[]{}') for _ in range(n)) + '\n'
+
+
+add('int-c-brackets', 'Balanced brackets', T, 'pattern-recognition', 900, ['stack'],
+    '<p>A line of code has only the characters <code>()[]{}</code>. Print <code>YES</code> if every bracket is closed by the matching kind, in the right order, otherwise <code>NO</code>.</p>',
+    '<p>One line of 1 to 2·10<sup>5</sup> bracket characters.</p>', '<p><code>YES</code> or <code>NO</code>.</p>', sol_brackets,
+    samples=['{[()()]}\n', '([)]\n'],
+    edge=['(\n', ')\n', '()\n', '((((((\n', '(]\n', '{}[]()\n', '))((\n'],
+    rand=lambda: gen_brackets(random.randint(1, 1000), random.random() < 0.6), n_rand=8,
+    large=lambda: gen_brackets(BIG * 2, True))
+
+
+def sol_subset_count(s):
+    v = ints(s)
+    n, k = v[0], v[1]
+    a = v[2:2 + n]
+    cnt = 0
+    for mask in range(1, 1 << n):
+        if sum(a[i] for i in range(n) if mask >> i & 1) == k:
+            cnt += 1
+    return str(cnt)
+
+
+def fast_subset_count(s):
+    v = ints(s)
+    n, k = v[0], v[1]
+    a = v[2:2 + n]
+    sums = Counter({0: 1})
+    for x in a:
+        nxt = Counter(sums)
+        for t, c in sums.items():
+            nxt[t + x] += c
+        sums = nxt
+    return str(sums[k] - (1 if k == 0 else 0))
+
+
+for _ in range(200):
+    _n = random.randint(1, 8)
+    _s = f"{_n} {random.randint(-6, 6)}\n{fmt([random.randint(-3, 3) for _ in range(_n)])}\n"
+    assert sol_subset_count(_s) == fast_subset_count(_s)
+
+
+add('int-c-subset-count', 'Pick a team with exact total', T, 'pattern-recognition', 1200, ['backtracking', 'bitmask'],
+    '<p>n players have skill scores (some may be negative). How many <b>non-empty</b> groups of players have a total score of exactly k? Two groups are different if some player is in one but not the other, even when their scores match.</p>',
+    '<p>The first line holds n and k (1 ≤ n ≤ 20, |k| ≤ 2·10<sup>7</sup>). The second line holds n integers, |a<sub>i</sub>| ≤ 10<sup>6</sup>.</p>',
+    '<p>Print the number of groups.</p>', fast_subset_count,
+    samples=['4 5\n1 2 3 4\n', '3 0\n1 -1 0\n'],
+    edge=['1 5\n5\n', '1 0\n0\n', '1 0\n3\n', '20 0\n' + fmt([0] * 20) + '\n', '20 10\n' + fmt([1] * 20) + '\n'],
+    rand=lambda: (lambda n: f"{n} {random.randint(-10, 10)}\n{fmt([random.randint(-5, 5) for _ in range(n)])}\n")(random.randint(1, 20)),
+    n_rand=8)
+
+
+def sol_merge(s):
+    v = ints(s)
+    n = v[0]
+    iv = sorted((v[1 + 2 * i], v[2 + 2 * i]) for i in range(n))
+    out = []
+    for l, r in iv:
+        if out and l <= out[-1][1]:
+            out[-1][1] = max(out[-1][1], r)
+        else:
+            out.append([l, r])
+    return f"{len(out)}\n" + '\n'.join(f"{l} {r}" for l, r in out)
+
+
+def gen_intervals(n, span):
+    out = []
+    for _ in range(n):
+        l = random.randint(0, span)
+        out.append((l, l + random.randint(0, max(1, span // 20))))
+    return f"{n}\n" + ''.join(f"{l} {r}\n" for l, r in out)
+
+
+add('int-c-merge-intervals', 'Merge the bookings', T, 'pattern-recognition', 1100, ['intervals', 'sorting'],
+    '<p>A hall has n bookings, each a closed time range [l, r]. Bookings that overlap or touch (one ends exactly when the other starts) merge into one. Print the merged ranges in increasing order.</p>',
+    '<p>The first line holds n (1 ≤ n ≤ 10<sup>5</sup>). Then n lines, each with l and r (0 ≤ l ≤ r ≤ 10<sup>9</sup>).</p>',
+    '<p>First the number of merged ranges, then one range per line.</p>', sol_merge,
+    samples=['4\n1 3\n8 10\n2 6\n15 18\n', '2\n1 4\n4 5\n'],
+    edge=['1\n5 5\n', '2\n1 2\n3 4\n', '3\n1 10\n2 3\n4 5\n', '3\n5 5\n5 5\n5 5\n', '2\n0 1000000000\n1000000000 1000000000\n'],
+    rand=lambda: gen_intervals(random.randint(1, 800), random.choice([50, 10**9])), n_rand=8,
+    large=lambda: gen_intervals(BIG // 2, 10**6))
+
+
+def sol_group_anagrams(s):
+    v = s.split()
+    n = int(v[0])
+    groups = {}
+    for w in v[1:1 + n]:
+        groups.setdefault(''.join(sorted(w)), []).append(w)
+    gs = sorted(sorted(g) for g in groups.values())
+    return f"{len(gs)}\n" + '\n'.join(' '.join(g) for g in gs)
+
+
+def gen_words(n, L, alpha):
+    base = [rword(random.randint(1, L), alpha) for _ in range(max(1, n // 3))]
+    out = []
+    for _ in range(n):
+        b = random.choice(base)
+        out.append(''.join(random.sample(b, len(b))) if random.random() < 0.7 else rword(random.randint(1, L), alpha))
+    return f"{n}\n" + '\n'.join(out) + '\n'
+
+
+add('int-c-group-anagrams', 'Group the jumbled words', T, 'pattern-recognition', 1200, ['hash map', 'strings', 'sorting'],
+    '<p>Group n words so that words made of exactly the same letters (with the same counts) are together. Inside a group, list the words in dictionary order (repeated words are kept). List the groups in dictionary order of their first word.</p>',
+    '<p>The first line holds n (1 ≤ n ≤ 10<sup>4</sup>). Then n words of 1 to 20 lowercase letters.</p>',
+    '<p>First the number of groups, then one group per line, words separated by spaces.</p>', sol_group_anagrams,
+    samples=['6\neat\ntea\ntan\nate\nnat\nbat\n', '1\na\n'],
+    edge=['3\nab\nba\nab\n', '3\na\nb\nc\n', '2\nabc\nabcc\n'],
+    rand=lambda: gen_words(random.randint(1, 600), 6, 'abcde'), n_rand=8,
+    large=lambda: gen_words(10000, 12, 'abcdefghijklmnopqrstuvwxyz'))
