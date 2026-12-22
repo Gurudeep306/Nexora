@@ -3378,6 +3378,7 @@
           "reason": "Requires ≥ 2 ones; misses ε and 0."
         }
       ],
+      "shortcut": "Try the string with 0s at every possible place, `0110110`, and then $\\varepsilon$. A must end in 1, and C allows no 0 between two pairs, so the first string drops both. D cannot make $\\varepsilon$. B is left.\n\n- **Works when:** the condition says nothing about the other symbol.\n- **Fails when:** it does. For “empty, or an even number of 1s and ending in 1”, A is the right answer, and `0110110` would drop it.",
       "verification": "B generates 0110 as 0·(1 1 0) and 1001 as (1 00 1); every block adds exactly two 1s, so strings with an odd number of 1s (1, 0111) are impossible."
     },
     "cse-2010-cs-40": {

@@ -5131,6 +5131,7 @@
           "reason": "Requires exactly two a's; $a$ and $aaa$ are accepted but not in this set."
         }
       ],
+      "shortcut": "Once the machine accepts, every arrow leads to an accepting state again. So the accepting states act as one, and the machine only waits for the first a: $b^*a(a+b)^*$.\n\n- **Works when:** no arrow leaves the group of accepting states.\n- **Fails when:** one does. If the second a goes back to the start, `aa` is rejected, but $b^*a(a+b)^*$ makes it.",
       "pitfalls": [
         "Reading the q1/q2 a-cycle as a parity counter — both states are accepting, so parity does not matter."
       ],

@@ -1,0 +1,10 @@
+{
+  "title": "One start, two ways, one end",
+  "kind": "thompson",
+  "expr": "a+b",
+  "tries": [
+    "a",
+    "b",
+    "ab"
+  ]
+}

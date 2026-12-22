@@ -17,9 +17,8 @@ sources:
 updated: "2026-12-22"
 ---
 
-A regular expression is a recipe for strings. GATE asks five things about it: what it makes, how to
-write one, whether two are equal, what it misses, and how many short strings it makes. Each has a
-fixed method, and none needs a machine.
+A regular expression is a recipe for strings. GATE asks what it makes, how to write one, whether two are
+equal, what it misses, and how many strings it makes. Each has a fixed method, and none needs a machine.
 
 ## Three operations
 
@@ -64,6 +63,109 @@ All strings that contain a 1 and end with 0.
 :::
 ::::
 
+:::trick{#trick-shortest title="Shortest string first" depth="quick"}
+Let every star run zero times. The string that is left must fit the sentence. If it does not, drop the sentence.
+
+- **Works when:** the sentences differ on short strings.
+- **Fails when:** two sentences agree there. `00` fits “exactly two 0s” and “at least two 0s”. Then a longer string, `000`, decides.
+- **Example:** $(0+1)^*1(0+1)^*0$ leaves `10`, so “at least two 1s” is wrong at once.
+:::
+
+::::example{#ex-read-order view="row" level="easy" title="A fixed order of stars" adds="two stars in a row fix an order" depth="quick"}
+Describe $a^*b^*$ in words.
+
+:::step{why="Two stars one behind the other fix an order. Nothing can come back."}
+First all a's, then all b's.
+:::
+
+:::step{why="Say it as a condition on neighbours, because options are written like that."}
+No b stands directly before an a, so `ba` never appears.
+:::
+
+:::answer
+All strings without `ba` inside. $\varepsilon$, `aa` and `b` belong to it, because either star may be empty.
+:::
+
+:::regex{#fig-read-order spec="toc-04-ex-read-order" depth="quick"}
+:::
+::::
+
+::::example{#ex-read-pairs view="row" level="medium" title="Two at a time" adds="a star can count: one round writes two of a symbol" depth="quick"}
+Describe $b^*(ab^*ab^*)^*$ in words.
+
+:::step{why="Count what one round of the outer star must bring."}
+Each round brings exactly two a's, and any number of b's.
+:::
+
+:::step{why="Any number of rounds means any multiple of that count."}
+0, 2, 4, … a's. The $b^*$ in front lets b's come before the first a.
+:::
+
+:::answer
+All strings with an even number of a's, also none.
+:::
+
+:::regex{#fig-read-pairs spec="toc-04-ex-read-pairs" depth="quick"}
+:::
+::::
+
+::::example{#ex-read-length view="row" level="medium" title="Pairs of free symbols" adds="free symbols still fix the length" depth="quick"}
+Describe $((a+b)(a+b))^*a$ in words.
+
+:::step{why="A round writes two free symbols, so it says nothing about which ones."}
+The star part makes every string of even length.
+:::
+
+:::step{why="Now add the fixed symbol."}
+Even length plus one a at the end.
+:::
+
+:::answer
+All strings of odd length that end with a.
+:::
+
+:::regex{#fig-read-length spec="toc-04-ex-read-length" depth="quick"}
+:::
+::::
+
+::::example{#ex-read-follow view="row" level="gate" title="What must follow a 1?" adds="a block ties one symbol to the next" depth="quick"}
+Describe $(0+10)^*$ in words.
+
+:::step{why="Look at the blocks. A 1 exists only inside `10`."}
+Every 1 brings a 0 directly behind it.
+:::
+
+:::step{why="Check the reverse too: can every such string be cut?"}
+Cut `10` at each 1. Everything left is a single 0.
+:::
+
+:::answer
+All strings in which every 1 is directly followed by a 0. So no `11`, and the last symbol is not 1.
+:::
+
+:::regex{#fig-read-follow spec="toc-04-ex-read-follow" depth="quick"}
+:::
+::::
+
+::::example{#ex-read-short view="row" level="gate" title="The extra + a" adds="why some answers carry an extra short string" depth="quick"}
+Why does $a(a+b)^*a + a$ need its last part?
+
+:::step{why="The first part writes two fixed a's, so its shortest string has length 2."}
+It makes every string of length 2 or more that starts and ends with a.
+:::
+
+:::step{why="Ask whether a shorter string fits the same sentence."}
+`a` starts with a and ends with a, but one symbol cannot fill two places.
+:::
+
+:::answer
+The language is “starts and ends with a”, and the $+\,a$ adds the one string of length 1.
+:::
+
+:::regex{#fig-read-short spec="toc-04-ex-read-short" depth="quick"}
+:::
+::::
+
 :::pyq{id="cse-2009-cs-15" view="row" title="Two fixed 0s" tests="ex-read,fig-read" depth="quick"}
 :::
 :::pyq{id="it-2008-it-5" view="row" title="Exactly two 1s" tests="ex-read" depth="quick"}
@@ -104,6 +206,130 @@ $(b+abb)^*$. It makes $\varepsilon$, `b` and `abb`, and it cannot make `ab`.
 :::
 ::::
 
+:::trick{#trick-glue title="Glue the demand to its symbol" depth="quick"}
+If every a needs something beside it, make one block of both. Then star the union of that block and the free symbols.
+
+- **Works when:** every a has the same demand, and it is met on one side.
+- **Fails when:** the last a is excused. For “no two a's together”, $(b+ab)^*$ loses `a`. Add $(\varepsilon+a)$ at the end.
+- **Example:** every 1 has a 0 directly before it: $(0+01)^*$.
+:::
+
+:::trick{#trick-how-many title="Exactly, at least, at most" depth="quick"}
+Start from “exactly two a's”: $b^*ab^*ab^*$. For “at least”, make the gaps $(a+b)^*$. For “at most”, write each a as $(\varepsilon+a)$.
+
+- **Works when:** the condition counts one symbol up to a fixed number.
+- **Fails when:** it asks for a remainder. An even number of a's needs a star over pairs: $(b+ab^*a)^*$.
+- **Example:** at most one a is $b^*(\varepsilon+a)b^*$.
+:::
+
+:::table{#patterns title="Patterns to know on sight" depth="quick"}
+| Strings over $\{0,1\}$ that… | Expression |
+|:--|:--|
+| end with 01 | $(0+1)^*01$ |
+| do not contain 01 | $1^*0^*$ |
+| have no two 1s together | $(0+10)^*(\varepsilon+1)$ |
+| have exactly two 1s | $0^*10^*10^*$ |
+| have an even number of 1s | $(0+10^*1)^*$ |
+| have length divisible by 3 | $((0+1)(0+1)(0+1))^*$ |
+| have 1 as third symbol from the end | $(0+1)^*1(0+1)(0+1)$ |
+| start and end with the same symbol | $0+1+0(0+1)^*0+1(0+1)^*1$ |
+:::
+
+::::example{#ex-write-ends view="row" level="easy" title="Fix both ends" adds="two demands at two places, with a free middle" depth="quick"}
+Write an expression over $\{a,b\}$ for “starts with a and ends with b”.
+
+:::step{why="Two symbols are fixed at two different places."}
+Write them down: a in front and b behind.
+:::
+
+:::step{why="Nothing is said about the middle."}
+The middle is free: $(a+b)^*$.
+:::
+
+:::answer
+$a(a+b)^*b$. The shortest string is `ab`.
+:::
+
+:::regex{#fig-write-ends spec="toc-04-ex-write-ends" depth="quick"}
+:::
+::::
+
+::::example{#ex-write-second-last view="row" level="easy" title="A place counted from the end" adds="a place counted from the end needs free symbols behind it" depth="quick"}
+Write an expression for “the second symbol from the end is 0”.
+
+:::step{why="Count from the end: one symbol stands behind the fixed one."}
+0, then one free symbol: $0(0+1)$.
+:::
+
+:::step{why="In front of it anything may stand."}
+$(0+1)^*$ goes first.
+:::
+
+:::answer
+$(0+1)^*0(0+1)$. For the n-th symbol from the end, $n-1$ free symbols stand behind.
+:::
+
+:::regex{#fig-write-second-last spec="toc-04-ex-write-second-last" depth="quick"}
+:::
+::::
+
+::::example{#ex-write-at-most view="row" level="medium" title="At most two 1s" adds="“at most” means a symbol that may be missing" depth="quick"}
+Write an expression for “at most two 1s”.
+
+:::step{why="Start with exactly two and ask which part may be missing."}
+$0^*\,1\,0^*\,1\,0^*$, and each 1 may be missing.
+:::
+
+:::step{why="“May be missing” is a union with $\varepsilon$."}
+Replace each 1 by $(\varepsilon+1)$.
+:::
+
+:::answer
+$0^*(\varepsilon+1)0^*(\varepsilon+1)0^*$
+:::
+
+:::regex{#fig-write-at-most spec="toc-04-ex-write-at-most" depth="quick"}
+:::
+::::
+
+::::example{#ex-write-one-ab view="row" level="gate" title="Exactly one ab" adds="count the changes, not the symbols" depth="quick"}
+Write an expression for the strings over $\{a,b\}$ that contain `ab` exactly once.
+
+:::step{why="Each `ab` is a change from a's to b's. Only one such change is allowed."}
+The string has a's, then b's, with at least one of each: $aa^*bb^*$.
+:::
+
+:::step{why="Before it b's are allowed, and after it a's, because `ba` is free."}
+b's in front, a's behind.
+:::
+
+:::answer
+$b^*aa^*bb^*a^*$. Test: `bab` and `aba` are in, `abab` is out.
+:::
+
+:::regex{#fig-write-one-ab spec="toc-04-ex-write-one-ab" depth="quick"}
+:::
+::::
+
+::::example{#ex-write-both view="row" level="gate" title="At least one of each" adds="“both appear” becomes one place where the string changes" depth="quick"}
+Write an expression for the strings over $\{a,b\}$ that contain an a and a b.
+
+:::step{why="If both symbols appear, the string changes from one to the other somewhere."}
+`ab` or `ba` stands somewhere inside.
+:::
+
+:::step{why="Around that place everything is free."}
+$(a+b)^*$ on both sides.
+:::
+
+:::answer
+$(a+b)^*(ab+ba)(a+b)^*$. No counting is needed.
+:::
+
+:::regex{#fig-write-both spec="toc-04-ex-write-both" depth="quick"}
+:::
+::::
+
 :::pyq{id="cse-2020-cs-7" view="row" title="Odd number of 1s" tests="fig-write,trap-lost" depth="quick"}
 :::
 
@@ -126,6 +352,144 @@ As printed, no option is perfect. D makes only strings with an odd number of 1s,
 :::practice{id="nx-toc-04-01-q02" view="row" title="Every 1 needs a 0 behind it" depth="quick"}
 :::
 :::practice{id="nx-toc-04-01-q03" view="row" title="Even length, two ways" depth="quick"}
+:::
+
+## Shorten it first
+
+**Spot it:** an expression with $\varnothing$, with $\varepsilon$ inside a star, or with a star inside a star.
+
+Work from the inside outwards. $\varnothing$ kills a concatenation and vanishes from a union.
+$\varepsilon$ vanishes from a concatenation.
+
+:::regex{#fig-shorten spec="toc-04-simplify" depth="quick"}
+:::
+
+**Rule:** $\varnothing^* = \varepsilon^* = \varepsilon$. A star always allows zero rounds, even when no round is possible.
+
+::::example{#ex-shorten level="medium" title="Two lines instead of five" depth="quick"}
+Shorten $(\varepsilon+a)^*(a+\varnothing b)$.
+
+:::step{why="Zero rounds already make ε, so ε inside a star adds nothing."}
+$(\varepsilon+a)^* = a^*$
+:::
+
+:::step{why="∅ in a concatenation leaves no string, and ∅ in a union adds none."}
+$a+\varnothing b = a+\varnothing = a$
+:::
+
+:::answer
+$a^*a$, which is one or more a's.
+:::
+::::
+
+:::trick{#trick-swallow title="Drop what the others can build" depth="quick"}
+Under a star, remove every piece of the union that the other pieces can build together.
+
+- **Works when:** the star covers the whole union.
+- **Fails when:** you remove a short piece because a longer one contains it. $(a+ab)^*$ is not $(ab)^*$, which loses `a`.
+- **Example:** $(0+1+01+110)^* = (0+1)^*$.
+:::
+
+::::example{#ex-short-dead view="row" level="easy" title="What ∅ does" adds="∅ kills a concatenation, and its star is ε" depth="quick"}
+Shorten $\varnothing a + b\varnothing^*$.
+
+:::step{why="A concatenation needs a string from each part, and $\varnothing$ has none."}
+$\varnothing a = \varnothing$, and it vanishes from the union.
+:::
+
+:::step{why="A star may do zero rounds."}
+$\varnothing^* = \varepsilon$, so $b\varnothing^* = b$.
+:::
+
+:::answer
+$b$
+:::
+
+:::regex{#fig-short-dead spec="toc-04-ex-short-dead" depth="quick"}
+:::
+::::
+
+::::example{#ex-short-eps view="row" level="easy" title="ε beside one or more" adds="“none” and “one or more” together are a star" depth="quick"}
+Shorten $\varnothing^* + aa^*$.
+
+:::step{why="A star may always do zero rounds."}
+$\varnothing^* = \varepsilon$
+:::
+
+:::step{why="$aa^*$ is one or more a's. Only the case with none is missing."}
+$\varepsilon$ is exactly that case.
+:::
+
+:::answer
+$a^*$
+:::
+
+:::regex{#fig-short-eps spec="toc-04-ex-short-eps" depth="quick"}
+:::
+::::
+
+::::example{#ex-short-inner view="row" level="medium" title="Stars under a star" adds="one outer star makes every inner star useless" depth="quick"}
+Shorten $((a^*)^*+b)^*$.
+
+:::step{why="Rounds of rounds are just rounds."}
+$(a^*)^* = a^*$
+:::
+
+:::step{why="The outer star already repeats, so the inner star adds no string."}
+Remove the star over a as well.
+:::
+
+:::answer
+$(a+b)^*$: every string over $\{a,b\}$.
+:::
+
+:::regex{#fig-short-inner spec="toc-04-ex-short-inner" depth="quick"}
+:::
+::::
+
+::::example{#ex-short-extra view="row" level="medium" title="A block that can be built" adds="a block that other blocks can build adds nothing" depth="quick"}
+Shorten $(a+ab+b+bba)^*$.
+
+:::step{why="Ask of each block: can the other blocks build it?"}
+`ab` is an a-round and then a b-round. `bba` is three rounds.
+:::
+
+:::step{why="The two long blocks add nothing. The short blocks stay."}
+Drop `ab` and `bba`.
+:::
+
+:::answer
+$(a+b)^*$
+:::
+
+:::regex{#fig-short-extra spec="toc-04-ex-short-extra" depth="quick"}
+:::
+::::
+
+::::example{#ex-short-long view="row" level="gate" title="Five rules in one line" adds="several rules in one expression, and in which order" depth="quick"}
+Shorten $(a^*b^*)^*(\varepsilon+\varnothing b) + aa$.
+
+:::step{why="Work inside the brackets first."}
+$\varnothing b = \varnothing$, so the second bracket is $\varepsilon$ and vanishes.
+:::
+
+:::step{why="In each round one of the two stars may stay empty."}
+$(a^*b^*)^* = (a+b)^*$.
+:::
+
+:::step{why="A union with everything is everything."}
+`aa` is already inside.
+:::
+
+:::answer
+$(a+b)^*$
+:::
+
+:::regex{#fig-short-long spec="toc-04-ex-short-long" depth="quick"}
+:::
+::::
+
+:::practice{id="nx-toc-04-01-q08" view="row" title="What is left of it?" depth="quick"}
 :::
 
 ## Equal, contained or different?
@@ -157,6 +521,113 @@ Left: `ab`, then `a`. Right: after `ab` only more `ab` may follow, so no.
 
 :::answer
 Different. $a^*(ab)^*$ is a proper subset, with witness `aba`.
+:::
+::::
+
+:::trick{#trick-singles title="One big star: test single symbols" depth="quick"}
+If the whole expression is a star, ask only whether it makes each symbol alone. If it does, it makes every string.
+
+- **Works when:** the star covers the whole expression.
+- **Fails when:** it does not. $a^*b^*$ makes `a` and `b`, but not `ba`.
+- **Example:** $(a^*+ba^*)^*$ makes `a` and `b`, so it is $(a+b)^*$.
+:::
+
+:::trick{#trick-backwards title="Write the order backwards" depth="quick"}
+One side fixes an order of blocks, the other is free. Put the blocks in the opposite order, and you have a witness.
+
+- **Works when:** the fixed order cannot make that string in another way.
+- **Fails when:** a star in the middle makes it. $a^*(ba)^*b^*$ does make `ba`. Its witness is `baa`.
+- **Example:** $(0+11)^*$ against $0^*(11)^*$: take `110`.
+:::
+
+::::example{#ex-same-union view="row" level="easy" title="A star over a union" adds="choosing once is not choosing in every round" depth="quick"}
+Is $a^*+b^*$ the same as $(a+b)^*$?
+
+:::step{why="Left: choose once, then repeat. Right: repeat, and choose in every round."}
+Look for a string that needs two different choices.
+:::
+
+:::answer
+Different. `ab` is only on the right. The left side is a proper subset.
+:::
+
+:::regex{#fig-same-union spec="toc-04-ex-same-union" depth="quick"}
+:::
+::::
+
+::::example{#ex-same-shift view="row" level="medium" title="Move the brackets" adds="two different cuts of the same string prove equality" depth="quick"}
+Is $(ab)^*a$ the same as $a(ba)^*$?
+
+:::step{why="Write out two rounds on each side."}
+`ab ab a` and `a ba ba`: both are `ababa`.
+:::
+
+:::step{why="The cuts stand at other places, but the string is the same for every number of rounds."}
+This is the identity $(rs)^*r = r(sr)^*$ with $r = a$, $s = b$.
+:::
+
+:::answer
+Equal.
+:::
+
+:::regex{#fig-same-shift spec="toc-04-ex-same-shift" depth="quick"}
+:::
+::::
+
+::::example{#ex-same-neither view="row" level="medium" title="Neither inside the other" adds="“neither contains the other” needs two witnesses" depth="quick"}
+How are $a^*b^*$ and $b^*a^*$ related?
+
+:::step{why="One witness shows that the first is not inside the second."}
+`ab` is only on the left.
+:::
+
+:::step{why="You need a second witness for the other direction."}
+`ba` is only on the right.
+:::
+
+:::answer
+Neither contains the other. They share only the strings of one symbol and $\varepsilon$.
+:::
+
+:::regex{#fig-same-neither spec="toc-04-ex-same-neither" depth="quick"}
+:::
+::::
+
+::::example{#ex-same-first view="row" level="gate" title="Find the first a" adds="“some a” may be replaced by “the first a”" depth="quick"}
+Is $(a+b)^*a(a+b)^*$ the same as $b^*a(a+b)^*$?
+
+:::step{why="The left side says: an a somewhere. Any a may take that role."}
+Choose the first one.
+:::
+
+:::step{why="In front of the first a only b's can stand."}
+The free part in front may shrink to $b^*$ and nothing is lost.
+:::
+
+:::answer
+Equal: both mean “contains an a”. The second one points at a fixed a, so a DFA can follow it.
+:::
+
+:::regex{#fig-same-first spec="toc-04-ex-same-first" depth="quick"}
+:::
+::::
+
+::::example{#ex-same-ends view="row" level="gate" title="Blocks that end the same way" adds="an outer star whose rounds all end alike" depth="quick"}
+Is $(a^*b)^*$ the same as $\varepsilon + (a+b)^*b$?
+
+:::step{why="Each round on the left ends with b."}
+A string that is not empty ends with b.
+:::
+
+:::step{why="Now the reverse: cut any string that ends with b behind every b."}
+Each piece is some a's and one b: one round.
+:::
+
+:::answer
+Equal. The left side is $(a+b)^*$ only if you add $a^*$ behind it.
+:::
+
+:::regex{#fig-same-ends spec="toc-04-ex-same-ends" depth="quick"}
 :::
 ::::
 
@@ -210,6 +681,90 @@ Length 3, for example `baa`.
 :::
 ::::
 
+:::trick{#trick-runs title="Count the runs" depth="quick"}
+With k stars over single symbols that take turns, the first gap has length k. It alternates and begins with the symbol of the second star.
+
+- **Works when:** each star covers one symbol, and neighbours differ.
+- **Fails when:** a star covers a block. $a^*(ba)^*b^*$ makes every alternating string, and its first gap is `baa`.
+- **Example:** $a^*b^*a^*$ has three stars. It first misses `bab`.
+:::
+
+::::example{#ex-miss-one view="row" level="easy" title="Two stars side by side" adds="a union of two stars gives up one symbol at once" depth="quick"}
+What is the length of the shortest string over $\{a,b\}$ that $a^*+b^*$ cannot make?
+
+:::step{why="Each side makes strings of one symbol only."}
+$\varepsilon$, `a` and `b` are made.
+:::
+
+:::step{why="The first string with two different symbols is a gap."}
+At length 2 `aa` and `bb` are fine, `ab` is not.
+:::
+
+:::answer
+Length 2, for example `ab`.
+:::
+
+:::regex{#fig-miss-one spec="toc-04-ex-miss-one" depth="quick"}
+:::
+::::
+
+::::example{#ex-miss-fits view="row" level="medium" title="Does this string fit?" adds="testing one given string by cutting it into blocks" depth="quick"}
+Does `10111` belong to $(10+11)^*1$?
+
+:::step{why="Every block has two symbols. The last 1 stands alone."}
+Cut from the left in pairs: `10`, `11`, `1`.
+:::
+
+:::step{why="Each pair must be one of the blocks."}
+Both are, and one 1 is left for the end.
+:::
+
+:::answer
+Yes. `101101` does not fit: after `10` and `11` the pair `01` is no block.
+:::
+
+:::regex{#fig-miss-fits spec="toc-04-ex-miss-fits" depth="quick"}
+:::
+::::
+
+::::example{#ex-miss-union view="row" level="gate" title="Out of both parts" adds="a gap of a union must be a gap of both sides" depth="quick"}
+Find the shortest string that $a^*b^* + b^*a^*$ cannot make.
+
+:::step{why="A gap of a union must be a gap of **both** parts."}
+The first part misses strings with `ba`. The second misses strings with `ab`.
+:::
+
+:::step{why="Find the shortest string that has both."}
+`ba` and `ab` can share a symbol: `aba` and `bab`.
+:::
+
+:::answer
+Length 3: `aba` or `bab`.
+:::
+
+:::regex{#fig-miss-union spec="toc-04-ex-miss-union" depth="quick"}
+:::
+::::
+
+::::example{#ex-miss-word view="row" level="gate" title="The gap is the condition" adds="the first gap tells you the condition" depth="quick"}
+Find the shortest string that $(b+ab+aab)^*(\varepsilon+a+aa)$ cannot make.
+
+:::step{why="Look at how many a's can stand together."}
+Inside: at most 2 before a b. At the end: at most 2.
+:::
+
+:::step{why="No bracket can join two groups of a's without a b between them."}
+The first string that fails has three a's together.
+:::
+
+:::answer
+`aaa`, length 3. The expression means “no three a's in a row”.
+:::
+
+:::regex{#fig-miss-word spec="toc-04-ex-miss-word" depth="quick"}
+:::
+::::
+
 :::pyq{id="cse-2014-3-cs-15" view="row" title="Length of the shortest gap" tests="fig-miss,ex-miss" depth="quick"}
 :::
 :::pyq{id="cse-1998-a-12" view="row" title="Where does 1101 not fit?" tests="fig-miss" depth="quick"}
@@ -249,13 +804,221 @@ $4 + 4 - 1 = 7$.
 :::
 ::::
 
+:::trick{#trick-per-length title="Know the count per length" depth="quick"}
+For length n: one star and fixed symbols give 1 string, $a^*b^*$ gives $n+1$, and $(a+b)^*$ gives $2^n$.
+
+- **Works when:** each string can be made in only one way.
+- **Fails when:** both stars hold the same symbol. $a^*a^*$ has 1 string of each length, not $n+1$.
+- **Example:** $a^*b^*$ up to length 3 makes $1+2+3+4 = 10$ strings.
+:::
+
+::::example{#ex-count-fixed-end view="row" level="easy" title="One symbol is fixed" adds="one fixed place halves the count of each length" depth="quick"}
+How many strings of length at most 3 does $(a+b)^*a$ make?
+
+:::step{why="For length n the last symbol is fixed and $n-1$ symbols are free."}
+$2^{n-1}$ strings: 1, 2 and 4.
+:::
+
+:::answer
+$1 + 2 + 4 = 7$. There is none of length 0.
+:::
+
+:::regex{#fig-count-fixed-end spec="toc-04-ex-count-fixed-end" depth="quick"}
+:::
+::::
+
+::::example{#ex-count-place view="row" level="medium" title="Where does the b stand?" adds="count the places of one special symbol" depth="quick"}
+How many strings of length at most 4 does $a^*ba^*$ make?
+
+:::step{why="Everything but one symbol is an a, so only the place of the b matters."}
+For length n there are n places.
+:::
+
+:::answer
+$1 + 2 + 3 + 4 = 10$.
+:::
+
+:::regex{#fig-count-place spec="toc-04-ex-count-place" depth="quick"}
+:::
+::::
+
+::::example{#ex-count-outside view="row" level="medium" title="Count the other side" adds="count the simple side and take it away from all" depth="quick"}
+How many strings over $\{a,b\}$ of length at most 4 are **not** in $a^*b^*$?
+
+:::step{why="Count the strings inside, because their shape is simple."}
+For length n choose where the b's begin: $n+1$ ways. $1+2+3+4+5 = 15$.
+:::
+
+:::step{why="Take them away from all strings."}
+There are $2^5 - 1 = 31$ strings of length at most 4.
+:::
+
+:::answer
+$31 - 15 = 16$.
+:::
+
+:::regex{#fig-count-outside spec="toc-04-ex-count-outside" depth="quick"}
+:::
+::::
+
+::::example{#ex-count-overlap view="row" level="gate" title="An overlap that grows" adds="an overlap that grows with the length" depth="quick"}
+How many strings of length at most 3 are in $a^*b^*$ or in $b^*a^*$?
+
+:::step{why="Each side makes $1+2+3+4 = 10$ strings."}
+Together 20, but some were counted twice.
+:::
+
+:::step{why="The overlap is not one string. Here it grows with the length."}
+$\varepsilon$, three strings of a's and three of b's: 7.
+:::
+
+:::answer
+$10 + 10 - 7 = 13$.
+:::
+
+:::regex{#fig-count-overlap spec="toc-04-ex-count-overlap" depth="quick"}
+:::
+::::
+
+::::example{#ex-count-neither view="row" level="gate" title="In neither of two" adds="“neither, nor” turned into one condition" depth="quick"}
+How many strings of length at most 3 are neither in $(a+b)^*a$ nor in $a(a+b)^*$?
+
+:::step{why="Turn “neither” into one condition."}
+Not ending with a and not starting with a: it starts and ends with b, or it is empty.
+:::
+
+:::step{why="Count that condition for each length."}
+$\varepsilon$, `b`, `bb`, and `bab`, `bbb`.
+:::
+
+:::answer
+$1 + 1 + 1 + 2 = 5$.
+:::
+
+:::regex{#fig-count-neither spec="toc-04-ex-count-neither" depth="quick"}
+:::
+::::
+
 :::pyq{id="cse-2024-1-cs-51" view="row" title="In neither r nor s" tests="fig-count,ex-count" depth="quick"}
 :::
 :::pyq{id="cse-2024-2-cs-52" view="row" title="Length 4 or less" tests="ex-count,ex-read" depth="quick"}
 :::
 :::practice{id="nx-toc-04-01-q06" view="row" title="What a three-part star misses" depth="quick"}
 :::
+:::practice{id="nx-toc-04-01-q10" view="row" title="In both expressions" depth="quick"}
+:::
+
+## Count strings of one length
+
+**Spot it:** “how many strings of length 10”, too long to list, and a star over blocks.
+
+Look at the **last block**. Take it away and a shorter string of the same kind is left. So each count is a
+sum of earlier counts.
+
+:::regex{#fig-blocks spec="toc-04-blocks" depth="quick"}
+:::
+
+**Rule:** for $(u+v)^*$, $f(n) = f(n-|u|) + f(n-|v|)$ with $f(0) = 1$, if no string can be cut into blocks in two ways.
+
+::::example{#ex-blocks level="gate" title="Blocks of two and three" depth="quick"}
+How many strings of length 7 does $(00+111)^*$ make?
+
+:::step{why="The last block is 00 or 111, so look back 2 and 3."}
+$f(n) = f(n-2) + f(n-3)$, and $f(0) = 1$, $f(1) = 0$, $f(2) = 1$.
+:::
+
+:::step{why="Fill the row from the left. Nothing has to be listed."}
+$f(3) = 1$, $f(4) = 1$, $f(5) = 2$, $f(6) = 2$
+:::
+
+:::answer
+$f(7) = f(5) + f(4) = 3$.
+:::
+::::
+
+:::trick{#trick-same-length title="Blocks of one size: use a power" depth="quick"}
+If all m blocks have length k, a string of length n has $n/k$ blocks. So there are $m^{n/k}$ strings, or none if k does not divide n.
+
+- **Works when:** the blocks are different and equally long.
+- **Fails when:** their lengths differ. $(a+ab)^*$ makes 5 strings of length 4. Look back from the last block instead.
+- **Example:** $(aa+ab+ba)^*$ makes $3^3 = 27$ strings of length 6, and none of length 7.
+:::
+
+::::example{#ex-blocks-equal view="row" level="easy" title="Two blocks of the same length" adds="blocks of equal length are free choices" depth="quick"}
+How many strings of length 6 does $(ab+ba)^*$ make?
+
+:::step{why="Every block has length 2, so a string of length 6 has three blocks."}
+Each block is a free choice between two.
+:::
+
+:::answer
+$2^3 = 8$. For length 5 or 7 there is none.
+:::
+
+:::regex{#fig-blocks-equal spec="toc-04-ex-blocks-equal" depth="quick"}
+:::
+::::
+
+::::example{#ex-blocks-one-three view="row" level="medium" title="Blocks of one and three" adds="look back by the length of each block" depth="quick"}
+How many strings of length 6 does $(0+100)^*$ make?
+
+:::step{why="The last block is 0 or `100`, so look back 1 and 3."}
+$f(n) = f(n-1) + f(n-3)$, with $f(0) = f(1) = f(2) = 1$.
+:::
+
+:::step{why="Fill the row."}
+$f(3) = 2$, $f(4) = 3$, $f(5) = 4$
+:::
+
+:::answer
+$f(6) = f(5) + f(3) = 6$.
+:::
+
+:::regex{#fig-blocks-one-three spec="toc-04-ex-blocks-one-three" depth="quick"}
+:::
+::::
+
+::::example{#ex-blocks-late view="row" level="medium" title="A long block starts late" adds="a long block changes nothing until it fits" depth="quick"}
+How many strings of length 7 does $(1+0001)^*$ make?
+
+:::step{why="The long block needs four symbols, so nothing changes before length 4."}
+$f(0)$ to $f(3)$ are all 1.
+:::
+
+:::step{why="From there on add $f(n-4)$."}
+$f(4) = 2$, $f(5) = 3$, $f(6) = 4$
+:::
+
+:::answer
+$f(7) = f(6) + f(3) = 5$.
+:::
+
+:::regex{#fig-blocks-late spec="toc-04-ex-blocks-late" depth="quick"}
+:::
+::::
+
+::::example{#ex-blocks-twice view="row" level="gate" title="When the sum is wrong" adds="the sum is wrong when a string has two cuts" depth="quick"}
+How many strings of length 4 does $(0+00)^*$ make?
+
+:::step{why="The rule would add: $f(2) = f(1) + f(0) = 2$. List length 2 to check."}
+There is only one string, `00`.
+:::
+
+:::step{why="`00` can be cut as 0, 0 or as `00`. It was counted twice."}
+The rule needs one way of cutting, so do not use it here. Shorten first.
+:::
+
+:::answer
+$(0+00)^* = 0^*$, so there is 1 string of each length.
+:::
+
+:::regex{#fig-blocks-twice spec="toc-04-ex-blocks-twice" depth="quick"}
+:::
+::::
+
 :::practice{id="nx-toc-04-01-q07" view="row" title="Blocks of length 1 and 2" depth="quick"}
+:::
+:::practice{id="nx-toc-04-01-q09" view="row" title="No two 1s together" depth="quick"}
 :::
 
 ## Now write one
@@ -269,10 +1032,10 @@ Any correct answer passes. A wrong one gets the shortest string it gets wrong.
 - Star first, then concatenation, then union. Every round of a star chooses again.
 - Read: ignore the free parts. The fixed symbols are the condition.
 - Write: cut a string at the special symbol, one piece for each kind of block, star the repeating one.
+- Shorten: $\varnothing r = \varnothing$, $\varepsilon r = r$, $\varnothing^* = \varepsilon$. A star swallows inner stars.
 - Compare: $\varepsilon$ and short strings first. One witness proves “different”.
-- $r^*s^*$ fixes an order. $(r+s)^*$ does not.
 - Missing string: go length by length and stop at the first gap.
-- Count: by length, and take the overlap away once.
+- Count up to a length: one row each, overlap away once. Count one length: look back from the last block.
 :::
 
 Next: [turn an expression into a machine](lesson:regex-to-automaton).

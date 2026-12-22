@@ -1,0 +1,21 @@
+{
+  "title": "Every 1 brings its 0",
+  "kind": "expression",
+  "expr": "(0+10)*",
+  "tabs": [
+    "make",
+    "match"
+  ],
+  "samples": [
+    "0",
+    "10",
+    "0100",
+    "1010"
+  ],
+  "tries": [
+    "0100",
+    "011",
+    "101"
+  ],
+  "means": "A 1 can only be written together with the 0 behind it."
+}

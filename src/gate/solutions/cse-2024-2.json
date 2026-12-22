@@ -2243,7 +2243,7 @@
           "reason": "Every string starts with $0$, so $1$ is missing; also $0$ itself is generated but rejected."
         }
       ],
-      "shortcut": "Test $\\varepsilon$, $1$, $111$: the DFA gives reject, accept, accept. Only (A) agrees on all three — (B) accepts ε, (D) rejects 1, (C) rejects 111.",
+      "shortcut": "Run $\\varepsilon$, `1` and `111` on the DFA: no, yes, yes. B makes $\\varepsilon$, D cannot make `1`, and C cannot make `111`. A is left.\n\n- **Works when:** one option is sure to be right.\n- **Fails when:** you accept an expression because it passes. $0^*1(0+11)^*$ gives the same three answers, but it loses `1101`.",
       "pitfalls": [
         "Forgetting that the DFA is over $\\{0, 1\\}$ with 0-loops on **both** states, so 0s may appear anywhere.",
         "Checking only strings that an option *generates* — also check strings in $L$ that it misses."
@@ -4591,7 +4591,7 @@
           "reason": "Rejects $\\epsilon$ (accepted at state 2) and $00011$; it allows only a single $0$ before the $11$ pairs."
         }
       ],
-      "shortcut": "Test three strings: $\\epsilon$ (kills D), $0$ (kills A), $11$ (kills C).",
+      "shortcut": "Run $\\varepsilon$, `0` and `11`: yes, yes, no. D cannot make $\\varepsilon$, A cannot make `0`, and C makes `11`. B is left.\n\n- **Works when:** you follow the $\\varepsilon$-arrows before the first symbol and after each one.\n- **Fails when:** you accept an expression because it passes. $0^*+1(11)^*$ gives the same three answers, but it loses `011`.",
       "pitfalls": [
         "Ignoring the $\\epsilon$-edge $3 \\to 5$, which makes odd numbers of 0s acceptable (and allows $11$ pairs after them).",
         "Thinking the run can go back from 5 to the 0-loop — there is no such edge, so 0s can never follow 1s.",
@@ -7409,7 +7409,7 @@
         "number": 15,
         "matchesKey": true
       },
-      "shortcut": "Exactly half of the $2^n$ strings of each length $n\\ge1$ have odd parity of $a$: $\\frac{2+4+8+16}{2}=15$.",
+      "shortcut": "$L_1$ is “an odd number of a's”. Exchange the first symbol of a string and odd becomes even, so exactly half of the strings of each length count: $1+2+4+8 = 15$.\n\n- **Works when:** the alphabet has two symbols and the length is at least 1.\n- **Fails when:** there is a third symbol. Over $\\{a,b,c\\}$ only 1 of the 3 strings of length 1 has an odd number of a's.",
       "pitfalls": [
         "Reading $L_1$ as \"odd length\" or \"exactly one $a$\": strings with 3 $a$'s such as $aaab$ are in $L_1$ too.",
         "Counting $\\varepsilon$ — it has zero (even) $a$'s, so it is not in $L_1$."

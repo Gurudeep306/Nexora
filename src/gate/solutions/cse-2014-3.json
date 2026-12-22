@@ -1819,6 +1819,7 @@
         "number": 3,
         "matchesKey": true
       },
+      "shortcut": "All strings of length 2 fit. At length 3 test the alternating strings first, because fixed orders break there. `aba` is $a \\cdot ba$. In `bab`, the last b would need an a behind it. So 3.\n\n- **Works when:** you have checked all shorter lengths, and one alternating string fails.\n- **Fails when:** both alternating strings fit. For $a^*(ba)^*b^*$ `aba` and `bab` are made, and the gap is `baa`. Alternating strings alone would send you on to a longer length.",
       "pitfalls": [
         "Missing that $ba$ is in the language via $(ba)^*$ or $b^*a^*$."
       ],

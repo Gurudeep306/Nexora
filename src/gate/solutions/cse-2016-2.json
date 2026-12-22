@@ -1295,6 +1295,7 @@
           "reason": "$L_2=(ab)^*$ is regular; the grammar is right-linear."
         }
       ],
+      "shortcut": "Look behind the variable. In $S_1 \\to aS_1b$ a b piles up for each a, and must match it: not regular. In $S_2 \\to abS_2$ nothing stands behind: $(ab)^*$, regular. So C.\n\n- **Works when:** the symbols in front and behind are different.\n- **Fails when:** they are equal. $S \\to aSa \\mid \\varepsilon$ also piles up symbols, but it makes $(aa)^*$, which is regular.",
       "verification": "$S_2\\to abS_2$ is right-linear, which always generates a regular language."
     },
     "cse-2016-2-cs-18": {

@@ -441,6 +441,7 @@
           "reason": "(iii) contains $\\varepsilon$, (iv) does not."
         }
       ],
+      "shortcut": "There is only one symbol, so a string is just a length. (i) even or odd, (ii) even, (iii) every length, (iv) odd. (i) and (iii) agree: C.\n\n- **Works when:** the alphabet has one symbol.\n- **Fails when:** there are two symbols. $(ab)^*$ and $(ba)^*$ have the same lengths, but they are different languages.",
       "verification": "Any $0^n$: if n even take $(00)^{n/2}\\varepsilon$, if odd take $(00)^{(n-1)/2}0$ — so (i) ⊇ $0^*$.",
       "answer": {
         "value": "(i) and (iii)",

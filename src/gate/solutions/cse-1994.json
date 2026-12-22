@@ -174,6 +174,7 @@
         "value": "$0^*1^*$",
         "matchesKey": true
       },
+      "shortcut": "Drop the dead state. The two states left go only one way and both accept, so write their loops in order: $0^*1^*$.\n\n- **Works when:** the arrow between them carries the same symbol as the loop it leads to.\n- **Fails when:** it carries another one. With a loop on 0, an arrow on 1 and again a loop on 0, the answer is $0^*(\\varepsilon+10^*)$, not $0^*0^*$.",
       "pitfalls": [
         "Writing $(0+1)^*$ or $0^*1^+$ — the empty string and pure-0 strings are accepted at A."
       ],

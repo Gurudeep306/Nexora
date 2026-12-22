@@ -3523,6 +3523,7 @@
           "reason": "P uses $01^*1$ and $00$ — expression 1, not 3."
         }
       ],
+      "shortcut": "Look at how the machine enters its accepting states. P loops on 1 at C: only expression 1 ends in $01^*$. Q comes home on 0: expression 2. R comes home on 1: expression 3. S loops on 0 at C: expression 4.\n\n- **Works when:** the four expressions have four different endings.\n- **Fails when:** two of them end alike. $\\varepsilon+0(10^*1+00)^*1$ also ends in 1 like expression 3, and then only the round trips at B can decide.",
       "pitfalls": [
         "Missing that the loop $B\\to A\\to B$ reads $00$ in P/Q but $10$ in R/S.",
         "Ignoring whether C is final (decides between 3 and 4)."

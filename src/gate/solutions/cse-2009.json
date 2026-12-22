@@ -894,6 +894,7 @@
           "reason": "$1$ begins and ends with 1 but has no 0, so it is not matched."
         }
       ],
+      "shortcut": "Let the three free parts vanish. `00` is left, so two 0s are the minimum, and the free parts may add anything. That is “at least two 0s”. `010` shows that the 0s need not touch.\n\n- **Works when:** the free parts hold every symbol of the alphabet.\n- **Fails when:** they do not. $1^*01^*01^*$ has the same shortest string `00`, but it means exactly two 0s.",
       "verification": "Counter-examples above rule out A, B, D."
     },
     "cse-2009-cs-16": {

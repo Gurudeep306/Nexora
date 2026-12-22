@@ -1,0 +1,6 @@
+{
+  "title": "The outer star repeats already",
+  "kind": "simplify",
+  "expr": "((a*)*+b)*",
+  "more": []
+}

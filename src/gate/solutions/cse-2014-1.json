@@ -2870,7 +2870,7 @@
           "reason": "II does not generate all strings ending in 1."
         }
       ],
-      "shortcut": "A two-state DFA where every 1 goes to the final state and every 0 to the start state recognises \"ends in 1\".",
+      "shortcut": "Every 1 leads to the accepting state and every 0 to the start, whatever the state was. So the machine only remembers the last symbol: “ends in 1”. II loses `0101`. I and III are left.\n\n- **Works when:** the target depends on the symbol only, for all states.\n- **Fails when:** one arrow breaks the pattern. If the accepting state goes back to the start on 1, `11` ends in 1 and is rejected.",
       "pitfalls": [
         "Checking only that each expression generates strings ending in 1 (soundness) and forgetting completeness — II is sound but incomplete."
       ],
