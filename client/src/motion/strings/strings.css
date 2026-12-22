@@ -102,7 +102,7 @@
 .st-law { display: grid; gap: 6px; padding: 10px 0; border-top: 1px solid var(--hair); }
 .st-law > * { visibility: hidden; }
 .st-law[data-on] > * { visibility: visible; }
-.st-law-side > p { padding-bottom: 6px; }
+:root[data-ui='ink'] .st-law-side > p { margin: 0; padding-bottom: 6px; font: 400 13px/20px var(--font-ui, inherit); color: var(--text-3); }
 .st-law-name { font: 500 13px/20px var(--fig-mono); color: var(--text-2); }
 .st-law[data-whole] .st-law-name { font-weight: 700; color: var(--fig-ink); }
 .st-sets .am-input { width: 7em; }
@@ -127,7 +127,7 @@
 .am .am-run.st-run { margin-bottom: 0; }
 
 @container (max-width: 560px) {
-  .st-laws { grid-template-columns: minmax(0, 1fr); }
+  .st-laws { gap: 20px 16px; }
   .st-dials { grid-template-columns: minmax(0, 1fr); }
   .st-row { grid-template-columns: 22px minmax(0, 1fr) 24px; }
   .st-tile { padding: 0 5px; min-width: 24px; }

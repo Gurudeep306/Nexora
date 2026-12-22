@@ -127,7 +127,7 @@ export function readSet(text: string, most: number, longest: number, special: bo
 export const GROWS = {
   no11: { name: 'no 11', letters: '01', bad: ['11'], upTo: 5, how: 'A 0 may follow every string. A 1 may follow only a string that does not end in 1.', rule: 'xₙ = xₙ₋₁ + xₙ₋₂' },
   no111: { name: 'no 111', letters: '01', bad: ['111'], upTo: 4, how: 'A 0 may follow every string. A 1 may follow unless the string already ends in 11.', rule: 'xₙ = xₙ₋₁ + xₙ₋₂ + xₙ₋₃' },
-  noTwin: { name: 'no two equal neighbours, over a, b, c', letters: 'abc', bad: ['aa', 'bb', 'cc'], upTo: 3, how: 'Any symbol may follow except the last one, so every string grows in two ways.', rule: 'xₙ = 2xₙ₋₁' },
+  noTwin: { name: 'no equal neighbours, a b c', letters: 'abc', bad: ['aa', 'bb', 'cc'], upTo: 3, how: 'Any symbol may follow except the last one, so every string grows in two ways.', rule: 'xₙ = 2xₙ₋₁' },
 } as const
 export type Grow = keyof typeof GROWS
 export function growRows(id: Grow): { s: string; ok: boolean }[][] {

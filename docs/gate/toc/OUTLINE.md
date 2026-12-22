@@ -67,7 +67,7 @@ cse-2016-1-cs-2, cse-2015-1-cs-49, cse-2025-1-cs-20, cse-1999-a-3.
 |---|---|---|
 | L⁰, L¹, L², … and when they stop growing | Lengths light up on a number line power by power until two rows are equal | **`cse-2018-cs-52`** |
 | Read a language backwards | (LM)ᴿ worked out one operation at a time on the student's own sets, next to the wrong order | — |
-| True for every language? | Both sides of ten claims, and the shortest string that is on one side only | — |
+| True for every language? | Both sides of six claims, and the shortest string that is on one side only | — |
 | Count subsequences and languages | Every symbol is kept or left; a repeated letter gives the same string twice | — |
 | Count strings that avoid a pattern | Only good strings grow; a bad one is struck out and nothing follows it | — |
 | No equal neighbours, and at least one pair | The same growth over three letters: every string has two good followers | — |

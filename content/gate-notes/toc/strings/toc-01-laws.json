@@ -8,7 +8,6 @@
     "starUnion",
     "starSplit",
     "shift",
-    "starProduct",
-    "order"
+    "starProduct"
   ]
 }
