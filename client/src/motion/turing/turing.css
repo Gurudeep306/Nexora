@@ -220,3 +220,51 @@
 }
 
 .am-run .am-field { font-size: 14px; color: var(--text-2); }
+
+/* other memories: counters and a queue */
+.tm-lanes { display: grid; gap: 10px; }
+.tm-mem { display: grid; gap: 6px; padding: 10px 12px; border-radius: 10px; background: var(--fig-wash); }
+.tm-mem-name { display: flex; justify-content: space-between; gap: 12px; font: 500 14px/20px var(--fig-sans); color: var(--text-2); }
+.tm-mem-name b { font: 700 15px/20px var(--fig-mono); color: var(--text); }
+.tm-mem-cells { display: flex; flex-wrap: wrap; gap: 3px 0; min-height: 34px; }
+.tm-mem-cells .tm-cell { --cell: 32px; height: 34px; background: var(--surface-1); }
+.tm-mem-none { font: 400 14px/34px var(--fig-sans); color: var(--text-3); }
+.tm-mem-cells[data-change='out'] .tm-cell:first-child { animation: tm-shift var(--ms, 0ms) cubic-bezier(0.2, 0, 0.1, 1); }
+@keyframes tm-shift { from { margin-left: 32px; } }
+
+/* a folded tape */
+.tm-fold .tm-tcell { height: 34px; }
+.tm-fold > div { --c: min(40px, calc(100cqi / var(--n))); }
+.tm-fold .tm-track-cells + .tm-track-cells { margin-top: 3px; }
+
+/* two reading heads */
+.tm-heads { --c: min(40px, calc(100cqi / var(--n))); position: relative; display: flex; padding: 34px 0; }
+.tm-heads .tm-cell { width: calc(var(--c) - 3px); margin: 0 3px 0 0; }
+.tm-heads .tm-cell[data-read] { box-shadow: inset 0 0 0 2px var(--fig-ink); }
+.tm-eye { position: absolute; top: 2px; left: 0; display: grid; place-items: center; width: calc(var(--c) - 3px); transform: translateX(calc(var(--at) * var(--c))); transition: transform var(--ms, 0ms) cubic-bezier(0.2, 0, 0.1, 1); font: 600 13px/26px var(--fig-mono); color: var(--fig-on-ink); }
+.tm-eye::before { content: ''; position: absolute; z-index: -1; width: 26px; height: 26px; border-radius: 6px; background: var(--fig-ink); }
+.tm-eye[data-below] { top: auto; bottom: 2px; }
+.tm-heads { isolation: isolate; width: max-content; margin-inline: auto; }
+
+/* machines that take turns */
+.tm-turns { gap: 6px; }
+.tm-turn { display: grid; grid-template-columns: minmax(48px, max-content) minmax(0, 1fr) 62px; align-items: center; gap: 12px; padding: 7px 10px; border-radius: 8px; background: var(--fig-wash); }
+.tm-turns { grid-template-columns: minmax(0, 1fr); }
+:root[data-ui='ink'] .tm .tm-turn.tm-turn code { padding: 0; background: none; font: 600 14px/20px var(--fig-mono); color: var(--text); }
+.tm-ticks { display: grid; grid-template-columns: repeat(var(--n), minmax(0, 26px)); gap: 4px; }
+.tm-ticks i { height: 14px; border-radius: 3px; background: var(--surface-3); transition: background-color var(--ms, 0ms); }
+.tm-ticks i[data-on] { background: var(--fig-line); }
+.tm-ticks i[data-new] { background: var(--fig-accent); }
+.tm-turn[data-yes] .tm-ticks i[data-on] { background: var(--ok); }
+.tm-turn .am-verdict { font-size: 14px; color: var(--text-3); text-align: right; }
+.tm-turn .am-verdict[data-verdict='accept'] { color: var(--ok); }
+
+/* a word and its cuts */
+.tm-cuts { display: flex; justify-content: center; padding-bottom: 22px; }
+.tm-cuts .tm-cell { --cell: 34px; margin: 0; }
+.tm-gap { position: relative; flex: none; width: 10px; height: 38px; }
+.tm-gap::before { content: ''; position: absolute; inset: -4px 4px; border-radius: 1px; background: transparent; transition: background-color var(--ms, 0ms); }
+.tm-gap[data-good]::before { background: var(--fig-line); }
+.tm-gap[data-here]::before { inset-inline: 3px; background: var(--fig-accent); }
+:root[data-ui='ink'] .tm-gap small { position: absolute; top: 42px; left: 50%; transform: translateX(-50%); font: 500 12px/18px var(--fig-mono); color: var(--text-3); }
+:root[data-ui='ink'] .tm-gap[data-good] small { font-weight: 700; color: var(--text); }

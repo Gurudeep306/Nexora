@@ -90,6 +90,74 @@ If one box steps right and the next box steps back left into the first, the head
 - **Example:** in GATE 2003, $q_1$ on B steps left into $q_0$, and $q_0$ on 1 steps right into $q_1$.
 :::
 
+::::example{#ex-missing-box view="row" level="easy" title="A box that is not there" adds="a missing move is a no" depth="quick"}
+For which strings does M say yes?
+
+| | 0 | 1 | ⊔ |
+|:-:|:-:|:-:|:-:|
+| p | p, 0, R | q, 1, R | yes |
+| q | p, 0, R |  | yes |
+
+:::step{why="Every other box moves right, so M always reaches the empty box or the end."}
+The empty box is q on 1. State q means: the last symbol was 1.
+:::
+
+:::answer
+Exactly the strings without `11`. The empty box halts and says no.
+:::
+
+:::machine{#fig-ex-missing-box spec="toc-09-missing-box" depth="quick"}
+:::
+::::
+
+::::example{#ex-blank-start view="row" level="medium" title="Start on an empty tape" adds="no input does not mean no work" depth="quick"}
+M starts in A on a tape of blanks. How many 1s are there when it halts?
+
+| | 1 | ⊔ |
+|:-:|:-:|:-:|
+| A | B, 1, L | B, 1, R |
+| B | halt, 1, R | A, 1, L |
+
+:::step{why="Every blank that is read becomes a 1."}
+A, B, A, B, A read ⊔, ⊔, 1, ⊔, ⊔
+:::
+
+:::step{why="The only halting box is B on 1, and now B stands on a 1."}
+The sixth move halts.
+:::
+
+:::answer
+**4** ones after 6 moves. No machine with two working states and these two symbols leaves more and still halts.
+:::
+
+:::machine{#fig-ex-blank-start spec="toc-09-blank-start" depth="quick"}
+:::
+::::
+
+::::example{#ex-odd-ones view="row" level="gate" title="On how many inputs does it halt?" adds="count the halting inputs without tracing them" depth="quick"}
+On how many of the 16 strings of length 4 does M halt?
+
+| | 0 | 1 | ⊔ |
+|:-:|:-:|:-:|:-:|
+| p | p, 0, R | q, 1, R | p, ⊔, R |
+| q | q, 0, R | p, 1, R | halt |
+
+:::step{why="A 1 changes the state, a 0 does not."}
+p means an even number of 1s so far, q an odd number.
+:::
+
+:::step{why="The head never turns back, so the state on the first blank decides."}
+In q it halts. In p it walks over blanks for ever.
+:::
+
+:::answer
+On the strings with an odd number of 1s: $4 + 4 = $ **8**.
+:::
+
+:::machine{#fig-ex-odd-ones spec="toc-09-odd-ones" depth="quick"}
+:::
+::::
+
 :::pyq{id="cse-2003-cs-53" view="row" title="Two states, one Halt box" tests="ex-trace,fig-trace" depth="quick"}
 :::
 :::practice{id="nx-toc-09-01-q01" view="row" title="When does it reach the halt box?" depth="quick"}
@@ -129,6 +197,56 @@ Ask what the option promises for a string that is **not** in L. Nothing: M recog
 - **Fails when:** it only says “M halts on every input”. M may halt with the wrong answer.
 - **Example:** “M accepts every string in L” promises nothing outside L.
 :::
+
+::::example{#ex-halts-but-wrong view="row" level="easy" title="Always halts, still not a decider" adds="halting is only half of deciding" depth="quick"}
+L is the set of strings of even length. A says yes to every input. Does A decide L? Does A recognise L?
+
+:::step{why="Take a string outside L, such as 0."}
+A says yes to `0`. That is a wrong yes.
+:::
+
+:::answer
+Neither. A decides another language: $\Sigma^*$. Machine B gives the right answer both times.
+:::
+
+:::machine{#fig-ex-halts-but-wrong spec="toc-09-halts-but-wrong" depth="quick"}
+:::
+::::
+
+::::example{#ex-repair view="row" level="medium" title="One bad machine, one good language" adds="the machine may loop although the language is easy" depth="quick"}
+A loops on every string that does not start with 1, and accepts the rest. Is its language recursive?
+
+:::step{why="The class belongs to the language, not to the machine."}
+Ask: is there **some** machine that always answers?
+:::
+
+:::step{why="B reads one symbol and says yes or no."}
+B decides the same language.
+:::
+
+:::answer
+Yes, even regular. One looping machine proves nothing about L.
+:::
+
+:::machine{#fig-ex-repair spec="toc-09-repair" depth="quick"}
+:::
+::::
+
+::::example{#ex-clock view="row" level="gate" title="Yes within n² moves" adds="a known time limit turns silence into a no" depth="quick"}
+M recognises L. Every $w \in L$ is accepted within $|w|^2$ moves. Outside L, M may loop. Is L recursive?
+
+:::step{why="A yes would have come by then."}
+Run M on w, but only for $|w|^2$ moves.
+:::
+
+:::step{why="Counting moves is itself a simple computation, so the new machine always halts."}
+No yes so far? Say no.
+:::
+
+:::answer
+Yes. Any limit that you can **compute** is enough.
+:::
+::::
 
 :::pyq{id="cse-2026-2-cs-3" view="row" title="Which sentence means “decides”?" tests="ex-words,fig-three" depth="quick"}
 :::
@@ -183,6 +301,63 @@ For the growth of the running time, multiply the number of rounds by the length 
 - **Example:** halving needs about $\log n$ rounds of $n$ moves: $n \log n$. Crossing off pairs needs about $n$ rounds: $n^2$.
 :::
 
+::::example{#ex-ends-equal view="row" level="easy" title="First and last letter" adds="the state is a pocket for one letter" depth="quick"}
+Design a machine for the strings over $\{a, b\}$ whose first and last letters are equal. How many moves does it need on n letters?
+
+:::step{why="The tape need not change: one letter fits into the state."}
+Read the first letter, keep it in the state, walk right.
+:::
+
+:::step{why="The first blank says that the end was one step back."}
+Step left and compare.
+:::
+
+:::answer
+$n + 2$ moves: n to the blank, one back, one to answer.
+:::
+
+:::machine{#fig-ex-ends-equal spec="toc-09-ends-equal" depth="quick"}
+:::
+::::
+
+::::example{#ex-equal-ab view="row" level="medium" title="As many a’s as b’s, in any order" adds="the partner may stand on either side" depth="quick"}
+Design a machine for the strings with as many a’s as b’s, such as `abba`.
+
+:::step{why="The first letter left tells which partner is wanted."}
+Cross off the first letter that is left. Remember “need b” or “need a”.
+:::
+
+:::step{why="Walk right to the first letter of the other kind."}
+Cross it off, go back to the left end, start again.
+:::
+
+:::answer
+Yes when nothing is left. No when a letter finds no partner. After every round, equally many of both are crossed off.
+:::
+
+:::machine{#fig-ex-equal-ab spec="toc-09-equal-ab" depth="quick"}
+:::
+::::
+
+::::example{#ex-copy-check view="row" level="gate" title="How often is the # crossed?" adds="carry letters over a border and count the trips" depth="quick"}
+A machine checks $w\#w$ by carrying one letter per round. How often does the head step over # when it accepts and $|w| = 5$?
+
+:::step{why="One trip carries the letter over, one brings the head back."}
+Each letter costs 2 crossings: 10.
+:::
+
+:::step{why="After the last letter the right part must be checked too."}
+One more crossing.
+:::
+
+:::answer
+**11**, in general $2|w| + 1$. A stack cannot do this check, because it returns w in reverse.
+:::
+
+:::machine{#fig-ex-copy-check spec="toc-09-copy-check" depth="quick"}
+:::
+::::
+
 :::practice{id="nx-toc-09-01-q05" view="row" title="Where does the halving stop?" depth="quick"}
 :::
 :::practice{id="nx-toc-09-01-q06" view="row" title="Count every move on six a's" depth="quick"}
@@ -222,6 +397,64 @@ Run `1` and `10`. Strike out every option that disagrees.
 - **Fails when:** a probe is too even. On `11`, “reversed” and “unchanged” look the same.
 - **Example:** a table that turns `10` into `01` may swap or reverse. On `1` one of them gives `0`, the other `1`.
 :::
+
+::::example{#ex-parity view="row" level="easy" title="A long input, a short answer" adds="the answer can replace the input" depth="quick"}
+What is on the tape when M halts on $1^n$?
+
+| | 1 | ⊔ |
+|:-:|:-:|:-:|
+| p | q, ⊔, R | halt, 0 |
+| q | p, ⊔, R | halt, 1 |
+
+:::step{why="Every stroke is erased and the state changes."}
+p: an even number erased. q: an odd number.
+:::
+
+:::answer
+One symbol: $n \bmod 2$.
+:::
+
+:::machine{#fig-ex-parity spec="toc-09-parity" depth="quick"}
+:::
+::::
+
+::::example{#ex-negate view="row" level="medium" title="Two phases from the right end" adds="name the moment when the job changes" depth="quick"}
+M walks to the right end. Then it goes left: it copies 0s, copies the first 1, and flips every bit after that. What does it make of `010100`?
+
+:::step{why="The end 100 is copied: two 0s and the first 1."}
+`100` stays.
+:::
+
+:::step{why="The rest is flipped."}
+`010` becomes `101`.
+:::
+
+:::answer
+`101100`. This is the **two’s complement**, the negative number in 6 bits.
+:::
+
+:::machine{#fig-ex-negate spec="toc-09-negate" depth="quick"}
+:::
+::::
+
+::::example{#ex-subtract view="row" level="gate" title="What if the second number is larger?" adds="test the case where one side runs out" depth="quick"}
+On $1^m\#1^n$ each round erases one stroke at the right end and one at the left end. If the left number runs out, M erases the rest. What remains?
+
+:::step{why="A round takes 1 from both numbers."}
+After n rounds $m - n$ strokes are left, if $m \ge n$.
+:::
+
+:::step{why="If m < n, the machine wipes everything."}
+The tape is empty: 0.
+:::
+
+:::answer
+$\max(m - n, 0)$. An option that says $m - n$ or $|m - n|$ fails on `1#111`.
+:::
+
+:::machine{#fig-ex-subtract spec="toc-09-subtract" depth="quick"}
+:::
+::::
 
 :::practice{id="nx-toc-09-01-q07" view="row" title="What does this machine compute?" depth="quick"}
 :::
@@ -266,6 +499,56 @@ It is a possible next state, so it belongs in the base. It has no row, so it is 
 - **Fails when:** boxes may stay empty. “No move” is then one more choice per box.
 - **Example:** 2 working states, 1 halting, symbols 1 and ⊔: $(2 \cdot 2 \cdot 3)^{4}$, or $13^4$ with empty boxes.
 :::
+
+::::example{#ex-double view="row" level="easy" title="Double a binary number" adds="writing on a blank makes the output longer" depth="quick"}
+Build a machine that turns n into 2n, in binary.
+
+:::step{why="Doubling in binary is what multiplying by 10 is in base 10."}
+Add one 0 at the end.
+:::
+
+:::answer
+One state: walk right over 0 and 1, write 0 on the first blank, halt.
+:::
+
+:::machine{#fig-ex-double spec="toc-09-try-double" depth="quick"}
+:::
+::::
+
+::::example{#ex-even-length view="row" level="medium" title="Even or odd length" adds="two boxes in a row may be the same" depth="quick"}
+Build a decider for the strings of even length over $\{0, 1\}$.
+
+:::step{why="The letters do not matter, only how many there are."}
+Two states: *even* and *odd*. Each symbol changes the state.
+:::
+
+:::step{why="A decider needs both answers."}
+On the blank: *even* says yes, *odd* says no.
+:::
+
+:::answer
+In every row the boxes for 0 and 1 are the same.
+:::
+
+:::machine{#fig-ex-even-length spec="toc-09-try-even-length" depth="quick"}
+:::
+::::
+
+::::example{#ex-count-right view="row" level="gate" title="Tables with a rule" adds="a restriction shrinks one factor of the base" depth="quick"}
+2 working states, 1 halting state, 3 symbols, moves L and R, every box filled. How many tables never move left **and** never change the tape?
+
+:::step{why="What to write is fixed by what is read, and so is the direction."}
+One box: $1 \times 1 \times 3 = 3$ choices.
+:::
+
+:::step{why="The number of boxes has not changed."}
+$2 \times 3 = 6$ boxes.
+:::
+
+:::answer
+$3^6 = 729$ of the $18^6$ tables.
+:::
+::::
 
 :::practice{id="nx-toc-09-01-q10" view="row" title="Count the tables" depth="quick"}
 :::

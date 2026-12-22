@@ -12,6 +12,7 @@ sys.path.insert(0, os.path.dirname(__file__))
 from _closure import CLASSES, closed, smallest, within
 from _lib09 import *
 from _tricks import finish, proves
+import _examples09  # noqa: F401  the folded examples prove themselves on import
 
 steps = lambda m, w: len(m.run(w)[0]) - 1
 W = list(words('01', 7))

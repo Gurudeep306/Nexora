@@ -30,7 +30,7 @@ const said = (frames, name) => {
 
 test('every figure of the chapter passes its check, and a broken one is refused', async () => {
   const { turingSpecProblems } = await load('turing/spec.ts');
-  assert.ok(specs.length >= 23);
+  assert.ok(specs.length >= 73);
   for (const [f, s] of specs) assert.deepEqual(turingSpecProblems(s), [], f);
   const bad = structuredClone(specs.find(([f]) => f === 'toc-09-abc.json')[1]);
   bad.machine.rules.mark.a[0] = 'nowhere';
@@ -73,8 +73,13 @@ test('every input a reader can type gives steps that end with the true answer', 
     if (s.show === 'trio') for (const w of strings('01', 6)) {
       const frames = trioFrames(s.machines, w);
       said(frames, `${f} on ${w}`);
-      const yes = w.includes('1');
-      assert.deepEqual(frames.at(-1).each.map((e) => e.end), [yes ? 'accept' : 'reject', yes ? 'accept' : 'open', yes ? 'accept' : 'loop'], w);
+      const [one, first] = [w.includes('1'), w[0] === '1'];
+      const want = {
+        'toc-09-three-machines.json': [one ? 'accept' : 'reject', one ? 'accept' : 'open', one ? 'accept' : 'loop'],
+        'toc-09-halts-but-wrong.json': ['accept', w.length % 2 ? 'reject' : 'accept'],
+        'toc-09-repair.json': [first ? 'accept' : 'loop', first ? 'accept' : 'reject'],
+      }[f];
+      assert.deepEqual(frames.at(-1).each.map((e) => e.end), want, `${f} on ${w}`);
     }
   }
 });
@@ -94,6 +99,9 @@ test('tracks, tree, snapshots, printers, graph and certificates agree with brute
     said(levels, `tree ${w}`);
     said(F.treeFrames(w, 'deep'), `deep ${w}`);
     assert.equal(levels.at(-1).verdict, w.includes('aa') ? 'accept' : 'open', w);
+    const swap = F.treeFrames(w, 'swap');
+    said(swap, `swap ${w}`);
+    assert.equal(swap.at(-1).verdict, /a(?!a)/.test(w) ? 'accept' : 'open', `swapped on ${w}`);
   }
   for (const k of [1, 2, 3]) {
     const m = F.snapMachine(k);
@@ -225,4 +233,82 @@ test('the rings hold every language once, and each quiz answer matches the pictu
     assert.equal(Object.keys(ring).length, s.drops.flatMap((d) => d.items).length, `${f}: a language is there twice`);
     for (const q of s.quiz ?? []) if (ring[q.label]) assert.equal(q.ring, ring[q.label], q.label);
   }
+});
+
+test('counters, the queue and the two heads answer right on every string a reader can type', async () => {
+  const M = await load('turing/more.ts');
+  const { INPUT_MAX } = await load('turing/spec.ts');
+  const spec = (name) => specs.find(([f]) => f === `toc-09-${name}.json`)[1];
+  const abc = (w) => { const n = w.length / 3; return Number.isInteger(n) && w === 'a'.repeat(n) + 'b'.repeat(n) + 'c'.repeat(n); };
+  const same = (frames, ok, name) => { said(frames, name); assert.equal(frames.at(-1).verdict, ok ? 'accept' : 'reject', name); };
+  for (const w of strings('abc', 7)) {
+    same(M.counterFrames(spec('two-counters').machine, w), abc(w), `counters ${w}`);
+    same(M.headsFrames(w), abc(w), `heads ${w}`);
+  }
+  for (const w of strings('abcd', 6)) {
+    const m = /^(a*)(b*)(c*)(d*)$/.exec(w);
+    same(M.counterFrames(spec('crossing').machine, w), !!m && m[1].length === m[3].length && m[2].length === m[4].length, `crossing ${w}`);
+  }
+  for (const w of strings('()', INPUT_MAX.counters)) {
+    let r = w;
+    while (r.includes('()')) r = r.replaceAll('()', '');
+    same(M.counterFrames(spec('nested').machine, w), !r, `nested ${w}`);
+  }
+  for (const w of strings('ab#', INPUT_MAX.queue)) {
+    const [x, y, more] = w.split('#');
+    same(M.queueFrames(w), y !== undefined && more === undefined && x === y, `queue ${w}`);
+  }
+});
+
+test('the folded tape, the turns, the sifted lists and the cuts tell the truth', async () => {
+  const M = await load('turing/more.ts');
+  for (let goal = -4; goal <= 3; goal++) {
+    const frames = M.foldFrames(goal);
+    said(frames, `fold ${goal}`);
+    assert.equal(frames.at(-1).at, goal);
+    frames.slice(1).forEach((f, i) => assert.ok(Math.abs(M.foldAt(f.at).col - M.foldAt(frames[i].at).col) <= 1));
+  }
+  assert.equal(new Set(Array.from({ length: 2 * M.FOLD }, (_, k) => JSON.stringify(M.foldAt(k - M.FOLD)))).size, 2 * M.FOLD);
+  for (const [f, s] of specs) if (s.show === 'turns') for (let who = 0; who < s.rows.length; who++) for (let yes = 0; yes <= 5; yes++) {
+    const rows = s.rows.map((r, i) => (i === who ? { label: r.label, yes: yes || undefined } : s.together ? { label: r.label } : r));
+    const frames = M.turnsFrames({ ...s, rows });
+    said(frames, `${f} row ${who} ${yes}`);
+    const last = frames.at(-1);
+    if (rows.some((r) => r.yes)) assert.equal(last.result, s.done); else assert.match(last.result, /never/);
+    if (s.until === 'all') assert.deepEqual(last.yes, rows.flatMap((r, i) => (r.yes ? [i] : [])));
+    for (const i of last.yes) assert.equal(last.moves[i], rows[i].yes);
+  }
+  for (const [what, [lo, hi]] of Object.entries(M.SIFTS)) for (let n = lo; n <= hi; n++) {
+    const frames = M.siftFrames(what, n);
+    said(frames, `${what} ${n}`);
+    const { rows, verdict } = frames.at(-1).cols[0];
+    if (what === 'divisor') assert.equal(verdict, [2, 3, 5, 7, 11].includes(n) ? 'no' : 'yes');
+    if (what === 'square') assert.equal(verdict, Number.isInteger(Math.sqrt(n)) ? 'yes' : 'no');
+    if (what === 'digit') assert.equal(verdict, String(Math.PI)[n + 1] === '9' ? 'yes' : 'no');
+    if (what === 'print') assert.deepEqual(rows.filter((r) => r.mark === 'yes').map((r) => r.text.replace('ε', '')), strings('ab', 4).filter((w) => w.split('a').length % 2).slice(0, n));
+  }
+  const { a, b } = specs.find(([f]) => f === 'toc-09-cut-two.json')[1];
+  const pieces = specs.find(([f]) => f === 'toc-09-cut-star.json')[1].a;
+  for (const w of strings('ab', 6)) {
+    const two = M.cutFrames(a, b, w);
+    said(two, `cut ${w}`);
+    assert.equal(two.at(-1).verdict, a.some((x) => b.some((y) => x + y === w)) ? 'accept' : 'reject', w);
+    const star = M.starFrames(pieces, w);
+    said(star, `star ${w}`);
+    assert.equal(star.at(-1).verdict, new RegExp(`^(${pieces.join('|')})*$`).test(w) ? 'accept' : 'reject', w);
+  }
+});
+
+test('the new machines compute what their examples say, and the loose grammars make what they say', async () => {
+  const { runTm, output } = await load('turing/tm.ts');
+  const { derive } = await load('turing/frames.ts');
+  const { parseGrammar } = await load('turing/grammar.ts');
+  const tape = (name, w) => { const r = runTm(machine(name), w, 500); assert.equal(r.end, 'accept', `${name} on ${w}`); return output(r.confs.at(-1)); };
+  assert.equal(tape('blank-start', ''), '1111');
+  assert.equal(tape('negate', '010100'), '101100');
+  for (let m = 0; m < 6; m++) for (let n = 0; n < 4; n++) assert.equal(tape('subtract', `${'1'.repeat(m)}#${'1'.repeat(n)}`), '1'.repeat(Math.max(0, m - n)));
+  for (let n = 0; n < 10; n++) assert.equal(tape('parity', '1'.repeat(n)), String(n % 2));
+  const made = (name, w) => !!derive(parseGrammar(specs.find(([f]) => f === `toc-09-${name}.json`)[1].grammar), w).path;
+  for (const w of strings('ab', 6)) if (w) assert.equal(made('derive-regular', w), /^a+b$/.test(w), w);
+  assert.deepEqual(strings('abc', 6).filter((w) => w.length === 6 && made('derive-loose', w)), ['aabbcc', 'aabcbc']);
 });

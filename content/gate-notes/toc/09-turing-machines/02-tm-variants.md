@@ -80,6 +80,56 @@ More tapes, tracks or heads: answer “the same languages”. If the question is
 - **Example:** a 5-tape machine that needs $n^3$ moves becomes a one-tape machine with about $n^6$.
 :::
 
+::::example{#ex-fold view="row" level="easy" title="A tape without a left end" adds="two endless halves fit under each other" depth="quick"}
+A tape that is endless both ways is kept on a tape with a left end. Cell 0 goes to column 1, cell 1 to column 2, and so on. Where does cell −3 go?
+
+:::step{why="Fold the left half under the right half: −1 comes under 0."}
+−1, −2, −3 go to columns 1, 2, 3 of the lower track.
+:::
+
+:::answer
+Column 3, lower track. On that track the head moves the other way round.
+:::
+
+:::machine{#fig-ex-fold spec="toc-09-fold" depth="quick"}
+:::
+::::
+
+::::example{#ex-sweep view="row" level="medium" title="How long can one sweep get?" adds="the heads can run away from each other" depth="quick"}
+Two heads start on the same cell of their tapes. After 10 moves, how many cells can lie between and under the two marks on the one tape?
+
+:::step{why="In the worst case one head only goes left and the other only right."}
+They are 20 cells apart.
+:::
+
+:::step{why="Count both end cells."}
+$20 + 1 = 21$
+:::
+
+:::answer
+**21** cells, in general $2t + 1$. So a sweep after t moves costs about 2t, and all sweeps together about $t^2$.
+:::
+::::
+
+::::example{#ex-two-heads view="row" level="gate" title="Two heads that cannot write" adds="more heads help a DFA, but not a Turing machine" depth="quick"}
+A finite automaton has two reading heads that only move right. Can it accept $a^nb^nc^n$?
+
+:::step{why="The distance between the heads is a memory without a limit."}
+Send head 2 to the first b. Then move both together: one a against one b.
+:::
+
+:::step{why="Head 1 is now on the first b, head 2 on the first c."}
+Go on: one b against one c.
+:::
+
+:::answer
+Yes, although no PDA can. “More heads add nothing” is true only for machines that write.
+:::
+
+:::machine{#fig-ex-two-heads spec="toc-09-two-heads" depth="quick"}
+:::
+::::
+
 :::practice{id="nx-toc-09-02-q01" view="row" title="Three tapes as tracks" depth="quick"}
 :::
 :::practice{id="nx-toc-09-02-q02" view="row" title="Which machines are as strong as a TM?" depth="quick"}
@@ -128,6 +178,56 @@ No unlimited memory: regular. One stack: context-free. Two of any kind, or one q
 - **Example:** a PDA with a second stack of height at most 10 is still an ordinary PDA.
 :::
 
+::::example{#ex-two-counters view="row" level="easy" title="Three letters, two counters" adds="one letter can pay one counter and fill another" depth="quick"}
+Show that a finite automaton with two counters accepts $a^nb^nc^n$ in one pass.
+
+:::step{why="Counter 1 compares a with b."}
+a: add 1 to counter 1. b: take 1 from it.
+:::
+
+:::step{why="Counter 2 compares b with c, at the same time."}
+b: add 1 to counter 2. c: take 1 from it.
+:::
+
+:::answer
+Accept if both are 0 at the end. The states check the order of the letters.
+:::
+
+:::machine{#fig-ex-two-counters spec="toc-09-two-counters" depth="quick"}
+:::
+::::
+
+::::example{#ex-queue-copy view="row" level="medium" title="First in, first out" adds="a queue keeps the order that a stack reverses" depth="quick"}
+Which single memory checks $w\#w$ in one pass without guessing: a stack or a queue?
+
+:::step{why="The letter needed first after # is the one stored first."}
+A stack has it at the bottom. A queue has it in front.
+:::
+
+:::answer
+A queue. The stack is right for $w\#w^R$.
+:::
+
+:::machine{#fig-ex-queue-copy spec="toc-09-queue-copy" depth="quick"}
+:::
+::::
+
+::::example{#ex-stack-number view="row" level="gate" title="A stack inside a number" adds="two counters can play a stack" depth="quick"}
+A stack over $\{0, 1\}$ is kept as a binary number with a 1 in front, the top as last digit. The stack is 1 0 1, top on the right. Push 0. Which number is it now?
+
+:::step{why="Read 1 and then the stack in binary."}
+`1101` is 13.
+:::
+
+:::step{why="A push adds a digit at the end."}
+Doubling gives `11010`.
+:::
+
+:::answer
+**26**. The second counter does it: take 1 from the first, add 2 to the second. Popping halves the number. One stack takes two counters, and in the end two counters can hold a whole tape.
+:::
+::::
+
 :::practice{id="nx-toc-09-02-q08" view="row" title="Who accepts aⁿbⁿcⁿ?" depth="quick"}
 :::
 
@@ -173,6 +273,63 @@ If two options differ only in “deterministic”, treat them as equal, except f
 - **Example:** “every nondeterministic Turing machine has an equal deterministic one” is true. For a PDA it is false.
 :::
 
+::::example{#ex-tree-no view="row" level="easy" title="Do dead branches mean no?" adds="one endless branch keeps the answer open" depth="quick"}
+The machine guesses where `aa` starts: walk on, or check. Its walk goes on over the blanks. What happens on `aba`?
+
+:::step{why="A check starts at each a."}
+Two checks start, and both meet a wrong symbol. Two dead branches.
+:::
+
+:::step{why="The walking branch never ends."}
+No yes, and no end.
+:::
+
+:::answer
+Not accepted, but not rejected in finite time either. A decider needs **every** branch to halt.
+:::
+
+:::machine{#fig-ex-tree-no spec="toc-09-tree-no" depth="quick"}
+:::
+::::
+
+::::example{#ex-guess-divisor view="row" level="medium" title="Guess a divisor" adds="count the choices of one guess, not of one move" depth="quick"}
+A machine accepts $1^n$ if n is composite: it guesses d with $1 < d < n$ and divides. How many branches does it have for $n = 9$, and how many say yes?
+
+:::step{why="One branch for each d from 2 to 8."}
+7 branches.
+:::
+
+:::step{why="Only 3 divides 9."}
+1 of them says yes.
+:::
+
+:::answer
+7 branches, 1 yes: accepted. One yes among many no is enough.
+:::
+
+:::machine{#fig-ex-guess-divisor spec="toc-09-guess-divisor" depth="quick"}
+:::
+::::
+
+::::example{#ex-tree-swap view="row" level="gate" title="Swap yes and no" adds="a swap does not give the complement here" depth="quick"}
+In a guessing machine for “contains `aa`” every yes becomes no and every no becomes yes. Does the new machine accept the complement?
+
+:::step{why="Accepted means that some branch says yes. Test a string of the language."}
+On `baa` one check finds aa. The check at the last a fails.
+:::
+
+:::step{why="After the swap the failed check says yes."}
+So `baa` is accepted by **both** machines.
+:::
+
+:::answer
+No. Swapping works only for deterministic machines that always halt.
+:::
+
+:::machine{#fig-ex-tree-swap spec="toc-09-tree-swap" depth="quick"}
+:::
+::::
+
 :::practice{id="nx-toc-09-02-q04" view="row" title="Three choices, four moves" depth="quick"}
 :::
 :::practice{id="nx-toc-09-02-q05" view="row" title="Yes, no and never in one tree" depth="quick"}
@@ -212,6 +369,52 @@ Ask whether the head can **return to something it wrote**. If not, the tape is n
 - **Fails when:** it may write and return, even if only inside the input. Then $a^nb^nc^n$ is possible.
 - **Example:** a machine that writes but only moves right never sees its own marks: a DFA.
 :::
+
+::::example{#ex-one-cell view="row" level="easy" title="One cell of scratch paper" adds="each cell multiplies the states by the alphabet" depth="quick"}
+A machine reads its input once from left to right. It has one state and one work cell that holds 0 or 1. What can it remember?
+
+:::step{why="The cell is the only thing that changes."}
+Two situations: 0 and 1.
+:::
+
+:::answer
+As much as a DFA with **2 states**, such as “an even number of a’s”. Each further cell doubles that.
+:::
+
+:::machine{#fig-ex-one-cell spec="toc-09-one-cell" depth="quick"}
+:::
+::::
+
+::::example{#ex-third-last view="row" level="medium" title="Walking back saves states" adds="a two-way head is shorter, not stronger" depth="quick"}
+A read-only machine tests whether the third symbol from the end is 1: walk to the first blank, then three steps back. A DFA for the same language needs how many states?
+
+:::step{why="A DFA cannot go back, so it must always know the last three symbols."}
+$2^3 = 8$
+:::
+
+:::answer
+**8** states, against 4 working states here. The language is regular in both cases.
+:::
+
+:::machine{#fig-ex-third-last spec="toc-09-third-last" depth="quick"}
+:::
+::::
+
+::::example{#ex-log-space view="row" level="gate" title="What if the work tape may grow?" adds="a little growing space already breaks the rule" depth="quick"}
+The input is read-only. The work tape may use about $\log_2 n$ cells for an input of length n. Are all such languages regular?
+
+:::step{why="A binary counter up to n fits into that space."}
+Count the a’s in binary, then count down on the b’s.
+:::
+
+:::step{why="Fixed means the same number for every input."}
+For 1000 a’s the counter needs 10 cells, for 2000 it needs 11.
+:::
+
+:::answer
+No: $a^nb^n$ is accepted. The rule “only regular” needs a **constant** work tape.
+:::
+::::
 
 :::pyq{id="cse-1991-b-17-a" view="row" title="Prove it: exactly the regular languages" tests="ex-space,two-way" depth="quick"}
 :::

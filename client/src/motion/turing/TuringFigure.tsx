@@ -10,6 +10,8 @@ import { asLesson } from '../automata/frames.ts'
 import { Make } from './Make.tsx'
 import { CLASS_NAME, CLASSES, type Cls } from './classes.ts'
 import { boxFrames, changeFrames, climbFrames, deriveFrames, dropFrames, gateFrames, graphFrames, moveFrames, printerFrames, snapFrames, stacksFrames, subsetFrames, switchFrames, tracksFrames, treeFrames, trioFrames, type BoxOp, type Chip, type ClimbAsk, type Said } from './frames.ts'
+import { counterFrames, cutFrames, foldFrames, headsFrames, queueFrames, siftFrames, SIFTS, starFrames, turnsFrames } from './more.ts'
+import { CutStage, FoldStage, HeadsStage, MemoryStage, TurnsStage } from './moreStages.tsx'
 import { parseGrammar, terminals } from './grammar.ts'
 import { INPUT_MAX, type RunTab, type TuringSpec } from './spec.ts'
 import { BoxStage, DeriveStage, GateStage, ListStage, Rings, RingStage, SnapStage, StacksStage, SwitchStage, TapeStage, TracksStage, TreeStage, TrioStage } from './stages.tsx'
@@ -38,6 +40,13 @@ export function TuringFigure({ spec }: { spec: TuringSpec }) {
     case 'gates': return <Gates spec={spec} />
     case 'stacks': return <Stacks spec={spec} />
     case 'derive': return <Derive spec={spec} />
+    case 'counters':
+    case 'queue': return <Memory spec={spec} />
+    case 'fold': return <Fold spec={spec} />
+    case 'heads': return <Heads spec={spec} />
+    case 'turns': return <Turns spec={spec} />
+    case 'sift': return <SiftFigure spec={spec} />
+    case 'cut': return <Cut spec={spec} />
   }
 }
 
@@ -202,19 +211,20 @@ function Tracks({ spec }: { spec: Of<'tracks'> }) {
 }
 
 function Tree({ spec }: { spec: Of<'tree'> }) {
-  const [how, setHow] = useState<'levels' | 'deep'>('levels')
+  const [how, setHow] = useState<'levels' | 'deep' | 'swap'>(spec.swap ? 'swap' : 'levels')
   const [word, setWord] = useState(spec.tries[0])
   const [asked, setAsked] = useState(false)
   const id = useId()
   const frames = useMemo(() => treeFrames(word, how), [word, how])
+  const names: ['levels' | 'deep' | 'swap', string][] = spec.swap ? [['levels', 'The machine'], ['swap', 'Yes and no swapped']] : [['levels', 'Level by level'], ['deep', 'One branch first']]
   return (
     <div className="am tm nm">
       <div className="am-bar">
-        <Tabs label={spec.title} value={how} options={[['levels', 'Level by level'], ['deep', 'One branch first']]} panel={id} onChange={(h) => (setAsked(false), setHow(h))} />
+        <Tabs label={spec.title} value={how} options={names} panel={id} onChange={(h) => (setAsked(false), setHow(h))} />
       </div>
-      <div id={id} role="tabpanel" aria-label={how === 'levels' ? 'Level by level' : 'One branch first'}>
+      <div id={id} role="tabpanel" aria-label={names.find(([h]) => h === how)![1]}>
         <Words alphabet={['a', 'b']} max={INPUT_MAX.tree} tries={spec.tries} word={word} onRun={(w) => (setAsked(true), setWord(w))} />
-        <Shown spec={spec} frames={frames} asked={asked} start={frames.length - 1} draw={(s) => <TreeStage s={s} frames={frames} word={word} />} />
+        <Shown spec={spec} frames={frames} asked={asked} start={frames.length - 1} draw={(s) => <TreeStage s={s} frames={frames} word={word} swap={how === 'swap'} />} />
       </div>
     </div>
   )
@@ -492,6 +502,90 @@ function Derive({ spec }: { spec: Of<'derive'> }) {
     <div className="am tm nm">
       <Words alphabet={terminals(rules)} max={INPUT_MAX.derive} tries={spec.tries} word={goal} empty={false} onRun={(w) => (setAsked(true), setGoal(w))} />
       <Shown spec={spec} frames={frames} asked={asked} dwell={1300} draw={(s) => <DeriveStage s={s} frames={frames} rules={rules} />} />
+    </div>
+  )
+}
+
+function Memory({ spec }: { spec: Of<'counters'> | Of<'queue'> }) {
+  const [word, setWord] = useState(spec.tries[0])
+  const [asked, setAsked] = useState(false)
+  const frames = useMemo(() => (spec.show === 'queue' ? queueFrames(word) : counterFrames(spec.machine, word)), [spec, word])
+  return (
+    <div className="am tm nm">
+      <Words alphabet={spec.show === 'queue' ? ['a', 'b', '#'] : spec.machine.input} max={INPUT_MAX[spec.show]} tries={spec.tries} word={word} onRun={(w) => (setAsked(true), setWord(w))} />
+      <Shown spec={spec} frames={frames} asked={asked} dwell={1200} draw={(s) => <MemoryStage s={s} frames={frames} word={word} />} />
+    </div>
+  )
+}
+
+function Fold({ spec }: { spec: Of<'fold'> }) {
+  const [goal, setGoal] = useState(spec.goal)
+  const frames = useMemo(() => foldFrames(goal), [goal])
+  return (
+    <div className="am tm nm">
+      <div className="tm-controls">
+        <Stepper label="Walk to cell" value={goal} min={-4} max={3} onChange={setGoal} />
+      </div>
+      <Shown spec={spec} frames={frames} asked={false} start={frames.length - 1} draw={(s) => <FoldStage s={s} frames={frames} />} />
+    </div>
+  )
+}
+
+function Heads({ spec }: { spec: Of<'heads'> }) {
+  const [word, setWord] = useState(spec.tries[0])
+  const [asked, setAsked] = useState(false)
+  const frames = useMemo(() => headsFrames(word), [word])
+  return (
+    <div className="am tm nm">
+      <Words alphabet={['a', 'b', 'c']} max={INPUT_MAX.heads} tries={spec.tries} word={word} onRun={(w) => (setAsked(true), setWord(w))} />
+      <Shown spec={spec} frames={frames} asked={asked} dwell={1100} draw={(s) => <HeadsStage s={s} frames={frames} word={word} />} />
+    </div>
+  )
+}
+
+function Turns({ spec }: { spec: Of<'turns'> }) {
+  const [rows, setRows] = useState(spec.rows)
+  const [who, setWho] = useState(0)
+  const [asked, setAsked] = useState(false)
+  const frames = useMemo(() => turnsFrames({ ...spec, rows: spec.together ? rows.map((r, i) => (i === who ? r : { label: r.label })) : rows }), [spec, rows, who])
+  const labels = useMemo(() => spec.rows.map((r) => r.label), [spec])
+  return (
+    <div className="am tm nm">
+      <div className="tm-controls">
+        <span className="tm-where">
+          <span>{spec.together ? 'The one that answers' : 'Change'}</span>
+          <Choice label={spec.together ? 'The machine that answers' : 'The machine to change'} value={String(who)} options={labels.map((l, i) => [String(i), l])} onChange={(v) => (spec.together && setAsked(true), setWho(Number(v)))} />
+        </span>
+        <Stepper label={spec.together ? 'Moves it needs' : 'Moves until its yes (0: never)'} value={rows[who].yes ?? 0} min={spec.together ? 1 : 0} max={5} onChange={(v) => (setAsked(false), setRows(rows.map((r, i) => (i === who ? { label: r.label, yes: v || undefined } : r))))} />
+      </div>
+      <Shown spec={spec} frames={frames} asked={asked} dwell={1200} start={frames.length - 1} draw={(s) => <TurnsStage s={s} frames={frames} labels={labels} />} />
+    </div>
+  )
+}
+
+const SIFT_ASK = { divisor: 'The number n', square: 'The wanted square', digit: 'Digit', print: 'Strings to print' }
+function SiftFigure({ spec }: { spec: Of<'sift'> }) {
+  const [n, setN] = useState(spec.start)
+  const frames = useMemo(() => siftFrames(spec.what, n), [spec, n])
+  const [lo, hi] = SIFTS[spec.what]
+  return (
+    <div className="am tm nm">
+      <div className="tm-controls">
+        <Stepper label={SIFT_ASK[spec.what]} value={n} min={lo} max={hi} onChange={setN} />
+      </div>
+      <Shown spec={spec} frames={frames} asked={false} dwell={1000} start={frames.length - 1} draw={(s) => <ListStage s={s} frames={frames} />} />
+    </div>
+  )
+}
+
+function Cut({ spec }: { spec: Of<'cut'> }) {
+  const [word, setWord] = useState(spec.tries[0])
+  const [asked, setAsked] = useState(false)
+  const frames = useMemo(() => (spec.b ? cutFrames(spec.a, spec.b, word) : starFrames(spec.a, word)), [spec, word])
+  return (
+    <div className="am tm nm">
+      <Words alphabet={['a', 'b']} max={INPUT_MAX.cut} tries={spec.tries} word={word} onRun={(w) => (setAsked(true), setWord(w))} />
+      <Shown spec={spec} frames={frames} asked={asked} dwell={1300} draw={(s) => <CutStage s={s} frames={frames} word={word} />} />
     </div>
   )
 }
