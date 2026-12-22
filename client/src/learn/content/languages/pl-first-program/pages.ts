@@ -288,7 +288,7 @@ const errors: Page = {
 
 **The three kinds have names**: compile-time errors, run-time errors and logic errors. The last kind is the hardest, because only you know what the answer should be.
 
-**Sources**, read for this topic and explained in our own words:
+**Sources** for this topic, explained in our own words:
 
 - Kernighan & Ritchie, *The C Programming Language* (2e), ch. 1.1 and 7.1–7.2.
 - Bryant & O'Hallaron, *Computer Systems* (3e), ch. 1.1–1.4.

@@ -239,7 +239,7 @@ const conversions: Page = {
         { t: 'only', langs: ['js'], blocks: [{ t: 'md', md: '`parseInt("42px")` reads as far as it can and gives 42. `Number("42px")` gives `NaN`. Prefer `Number` when the whole text should be a number.' }] },
         {
           t: 'md',
-          md: `**Sources**, read for this topic and explained in our own words:
+          md: `**Sources** for this topic, explained in our own words:
 
 - Bryant & O'Hallaron, *Computer Systems* (3e), ch. 2.2–2.4. Kernighan & Ritchie, *The C Programming Language* (2e), ch. 2.2, 2.5–2.7 and 2.12. Stroustrup, *A Tour of C++* (3e), ch. 1.4. Bloch, *Effective Java* (3e), item 60. Flanagan, *JavaScript: The Definitive Guide* (7e), ch. 3.2. Donovan & Kernighan, *The Go Programming Language*, ch. 3.1–3.2. Klabnik & Nichols, *The Rust Programming Language*, ch. 3.2.
 - Official: the C17 standard (6.3.1, 6.5.5), the Java Language Specification (§4.2, §15.17), the Python tutorial (§15) and Language Reference (§6.7), ECMAScript (the Number type), the Go specification, the Rust Reference and IEEE 754-2019.`,

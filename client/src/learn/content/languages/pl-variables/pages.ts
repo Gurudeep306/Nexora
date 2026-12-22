@@ -246,7 +246,7 @@ const names: Page = {
         { t: 'only', langs: ['go'], blocks: [{ t: 'md', md: 'Go prefers short names close to where they are used. A capital first letter is not style but a rule: `Score` can be used by other packages, `score` can\'t.' }] },
         {
           t: 'md',
-          md: `**Sources**, read for this topic and explained in our own words:
+          md: `**Sources** for this topic, explained in our own words:
 
 - Kernighan & Ritchie, *The C Programming Language* (2e), ch. 2.1–2.4. Stroustrup, *A Tour of C++* (3e), ch. 1.4–1.6. Horstmann, *Core Java* (12e), vol. I, ch. 3.3–3.4. Lutz, *Learning Python* (5e), ch. 6. Haverbeke, *Eloquent JavaScript* (4e), ch. 2. Donovan & Kernighan, *The Go Programming Language*, ch. 2.1–2.4. Klabnik & Nichols, *The Rust Programming Language*, ch. 3.1–3.2.
 - Official: the Java Language Specification (§4.12), the Python Language Reference (§4.2, naming and binding), MDN (let, const), the Go specification (constants, zero value) and the Rust Reference.`,
