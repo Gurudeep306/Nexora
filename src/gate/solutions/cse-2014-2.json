@@ -1479,7 +1479,8 @@
       "pitfalls": [
         "The top rule $S\\to T*P$ uses $*$ once; associativity comes from the repeated (recursive) use inside $T$."
       ],
-      "verification": "Drew the parse tree of $Id*Id*Id$: the nested $*$ is on the left; for $Id+Id+Id$ the nested $+$ is on the right."
+      "verification": "Drew the parse tree of $Id*Id*Id$: the nested $*$ is on the left; for $Id+Id+Id$ the nested $+$ is on the right.",
+      "shortcut": "Look for the variable that comes back. T comes back on the left in `T * U`: * is left associative. P comes back on the right in `Q + P`: + is right associative. Mark B.\n\n- **Works when:** the left side of the rule appears again on the right.\n- **Fails when:** you read it from `S → T * P`. S does not come back there, so that rule says nothing."
     },
     "cse-2014-2-cs-18": {
       "approach": "Classify each activity as compile time or run time. Dynamic memory allocation (malloc/new, heap growth) happens only when the program runs.",

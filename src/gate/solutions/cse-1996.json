@@ -2130,7 +2130,8 @@
           "reason": "Correct."
         }
       ],
-      "verification": "Only two ifs exist for one else to bind to, giving exactly two trees."
+      "verification": "Only two ifs exist for one else to bind to, giving exactly two trees.",
+      "shortcut": "Count ifs and elses. With two ifs and one else, the else can join either if: exactly two trees. D says this. In B there is no else, so there is one tree. Mark D.\n\n- **Works when:** there is one else and it comes after both ifs.\n- **Fails when:** every if has its else. Two ifs with two elses at the end have one tree."
     },
     "cse-1996-a-36": {
       "approach": "Check which positions break the max-heap property; only 70 (the last element) is out of place, so sift it up and count swaps.",
@@ -3879,7 +3880,8 @@
         "Removing ε-rules creates the unit rule $S\\to C$; it must be replaced by $S\\to d$.",
         "Dropping $A_1,B$ and dropping $B,A_2$ both give $AC$ — list it once."
       ],
-      "verification": "$L(G)=a^*b^*a^*d$; G' generates the same strings, e.g. $d$ via $S\\to d$ and $ad$ via $S\\to AC$."
+      "verification": "$L(G)=a^*b^*a^*d$; G' generates the same strings, e.g. $d$ via $S\\to d$ and $ad$ via $S\\to AC$.",
+      "shortcut": "A (twice) and B can vanish: 2 · 2 · 2 = 8 versions of `ABAC`. Subtract 1, because `AC` appears twice. `C` alone is a unit rule, so write `d`. S has 7 right sides.\n\n- **Works when:** you compare the versions and write equal ones once.\n- **Fails when:** all variables differ. `S → ABEC`, with E also vanishing, keeps all 8."
     },
     "cse-1996-b-60": {
       "approach": "Concatenation: ε-move from every final state of $M_1$ to the start of $M_2$ and make $M_1$'s finals non-final. Star: add ε-moves from $M_2$'s final states back to $M_1$'s start. Because $\\varepsilon\\in L_1L_2$ already, no new start state is needed.",

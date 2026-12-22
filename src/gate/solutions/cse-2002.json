@@ -4831,7 +4831,8 @@
       "pitfalls": [
         "Writing the leaves as $id$ only — the question asks for the trees of $i+j*k$ (each leaf is $id$ with lexeme $i$, $j$, $k$)."
       ],
-      "verification": "Two distinct leftmost derivations confirm the grammar is ambiguous for this string."
+      "verification": "Two distinct leftmost derivations confirm the grammar is ambiguous for this string.",
+      "shortcut": "Any operator may stand at the top. There are two, + and *, and each cuts the string into parts with one tree. So draw exactly two trees.\n\n- **Works when:** there are at most two operators.\n- **Fails when:** there are three. `i + j * k + l` has 3 tops, but 5 trees."
     },
     "cse-2002-b-70-b": {
       "approach": "Precedence is encoded by grammar levels (higher-precedence operators derived deeper). Here both operators come from the same non-terminal at the same level.",
@@ -4856,7 +4857,8 @@
       "pitfalls": [
         "Answering \"* is higher\" from arithmetic convention — the grammar itself does not enforce it."
       ],
-      "verification": "Both parse trees from part (a) are valid, so neither operator is forced to bind tighter."
+      "verification": "Both parse trees from part (a) are valid, so neither operator is forced to bind tighter.",
+      "shortcut": "See which variable writes each operator. Both come from E, so they stand on the same level, and the grammar gives neither one precedence.\n\n- **Works when:** you compare the variables on the left sides.\n- **Fails when:** you go by the order of the rules on paper. Writing `E → E * E` first changes nothing."
     },
     "cse-2002-b-70-c": {
       "approach": "Stratify the grammar: one non-terminal per precedence level, with left recursion for left associativity. The result is unambiguous and LALR(1).",
@@ -4886,7 +4888,8 @@
       "pitfalls": [
         "Right-recursive rules ($E\\to T+E$) are also unambiguous but make $+$ right-associative."
       ],
-      "verification": "The LALR(1) table for the layered grammar has no conflicts (standard expression grammar)."
+      "verification": "The LALR(1) table for the layered grammar has no conflicts (standard expression grammar).",
+      "shortcut": "Use one variable per level, the weakest operator at the start, and repeat on the left only: `E → E + T | T`, `T → T * F | F`, `F → id`.\n\n- **Works when:** both operators group from the left.\n- **Fails when:** you add levels and keep `E → E + E | T`. Then `id + id + id` still has two trees."
     }
   }
 }

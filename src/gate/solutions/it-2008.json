@@ -1959,7 +1959,8 @@
       "pitfalls": [
         "Thinking $A\\to0A\\mid A0$ keeps the 0's balanced — the two rules are applied independently."
       ],
-      "verification": "\"0110\" $=A A$ with $A\\Rightarrow01$, $A\\Rightarrow10$ ✓; \"0010000\" from $B\\Rightarrow0B00\\Rightarrow00B0000\\Rightarrow0010000$ ✓."
+      "verification": "\"0110\" $=A A$ with $A\\Rightarrow01$, $A\\Rightarrow10$ ✓; \"0010000\" from $B\\Rightarrow0B00\\Rightarrow00B0000\\Rightarrow0010000$ ✓.",
+      "shortcut": "Take the shortest string of each choice. `AA` gives `11` at once. Only B contains `11`: the other two sets with a 1 hold exactly one 1 or need a 0 beside it, and D needs two 0's.\n\n- **Works when:** a short string of the grammar lies in one option only.\n- **Fails when:** the string lies in several options. `0100` comes from `B → 0B00` and is in all four."
     },
     "it-2008-it-35": {
       "approach": "Finite languages are regular; parity counting needs only a 4-state DFA; palindromes need unbounded memory.",
@@ -5199,7 +5200,8 @@
           "reason": "\"a\" + \"abbaab\": pairs (a,b), (b,a), (b,a) are all mismatched, so A derives it."
         }
       ],
-      "verification": "Explicit derivation (Q.79): $S \\Rightarrow aS \\Rightarrow aA \\Rightarrow aaAb \\Rightarrow aabAab \\Rightarrow aabbAaab \\Rightarrow aabbaab$."
+      "verification": "Explicit derivation (Q.79): $S \\Rightarrow aS \\Rightarrow aA \\Rightarrow aaAb \\Rightarrow aabAab \\Rightarrow aabbAaab \\Rightarrow aabbaab$.",
+      "shortcut": "A keeps the counts equal, so the extra a's come from `S → aS`, all in front. Remove #a − #b a's from the front, then peel: the ends must differ every time. D leaves `abbaab`, then `bbaa`, `ba`, ε. The others fail.\n\n- **Works when:** extra letters can enter on one side only.\n- **Fails when:** `S → Sa` is allowed too. Then `aabba` is generated, although removing one a in front leaves `abba`."
     },
     "it-2008-it-79": {
       "approach": "Write the derivation of aabbaab explicitly; at each step only one production can match, so the parse tree is unique.",
@@ -5247,7 +5249,8 @@
           "reason": "Four steps cannot produce 7 terminals; each step adds at most two."
         }
       ],
-      "verification": "Terminal count: 1 from $S\\to aS$ plus 2 from each of three A-wrappings $= 7$ = length of aabbaab."
+      "verification": "Terminal count: 1 from $S\\to aS$ plus 2 from each of three A-wrappings $= 7$ = length of aabbaab.",
+      "shortcut": "Charge the steps to `aabbaab`: one extra a, one `S → A`, three pairs, one ε. That is 6. After the extra a, both ends name the next rule each time, so there is one tree. Mark A.\n\n- **Works when:** the ends leave only one rule in every step.\n- **Fails when:** two rules write the same letter. With `A → aA` added, `a` has two trees."
     },
     "it-2008-it-80": {
       "approach": "Split the physical address: word offset from block size, set bits from (cache lines ÷ associativity), the rest is tag.",

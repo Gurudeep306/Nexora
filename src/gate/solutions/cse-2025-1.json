@@ -2123,7 +2123,8 @@
             }
           }
         ]
-      }
+      },
+      "shortcut": "Put in the shortest A and B: `aab` and `abb`. C has neither, and D has neither. One more b gives `aabb`. It is $a^2b^2$, so A has it, and B does not. Mark A.\n\n- **Works when:** the options already differ on strings of length 4 or less.\n- **Fails when:** you stop after the shortest strings. A and B both contain `aab` and `abb`. Only `aabb` tells them apart."
     },
     "cse-2025-1-cs-10": {
       "approach": "Divide by $2^n$: with $U(n) = T(n)/2^n$ the recurrence becomes $U(n) = U(n-1) + n$, a plain sum. This gives the exact closed form, so the $\\Theta$ bound is immediate.",

@@ -2395,7 +2395,8 @@
           "reason": "II is regular and $L$ is not, so they differ."
         }
       ],
-      "verification": "$L$ is not regular (pumping lemma), while II and III are regular expressions, so neither can equal $L$."
+      "verification": "$L$ is not regular (pumping lemma), while II and III are regular expressions, so neither can equal $L$.",
+      "shortcut": "A plain expression with `+` cannot tie two counts. II contains `xxxyy` and III contains `xxy`, so both are out. Only the grammar I ties each x to a y. Mark A.\n\n- **Works when:** $n$ has no upper limit.\n- **Fails when:** $n$ is bounded. For $n \\le 2$ the expression `xy | xxyy` is exactly right."
     },
     "cse-1995-a-46": {
       "approach": "Convert with operator precedence: $A + ((B*(C+D))/F) + (D*E)$. Strict left-to-right gives ABCD+*F/+DE*+, which is not listed; option B is the equivalent form $A + (\\,B(C+D)/F + DE\\,)$, valid because + is associative.",

@@ -5396,7 +5396,7 @@
           "reason": "$S \\to aSb$ looks like $a^nb^n$, but X freely adds extra $a$'s and $b$'s, so the counts need not match; the language $a^*(a+b)b^*$ is regular."
         }
       ],
-      "shortcut": "G can output $ab$, $aab$, $abb$, … with any counts, but never $ba$ and never $\\varepsilon$. Only (B) excludes exactly those.",
+      "shortcut": "X alone already adds a's in front and b's behind. `S → aSb` does nothing new, so drop it. X makes a's, then b's, but never `ba` and never ε. A and C contain `ba`. Mark B.\n\n- **Works when:** the inner variable can already grow freely on the same two sides.\n- **Fails when:** the inner variable is fixed. With `X → a | b` the ends are tied, and D, not regular, is right.",
       "pitfalls": [
         "Seeing $S \\to aSb$ and concluding \"not regular\" — a grammar with a non-regular-looking rule can still generate a regular language.",
         "Forgetting that X always ends in a terminal, so $\\varepsilon \\notin L(G)$.",

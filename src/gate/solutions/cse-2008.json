@@ -3267,7 +3267,8 @@
       "pitfalls": [
         "Forgetting the $\\epsilon\\in L$ exception in II."
       ],
-      "verification": "Counterexample for II: $S\\to\\epsilon\\mid a$ generates $\\{\\epsilon,a\\}$, impossible without an $\\epsilon$-rule."
+      "verification": "Counterexample for II: $S\\to\\epsilon\\mid a$ generates $\\{\\epsilon,a\\}$, impossible without an $\\epsilon$-rule.",
+      "shortcut": "Test II with ε. If ε is in the language, some ε-rule must stay, so “all” is false. A, B and D contain II. Mark C without reading the rest.\n\n- **Works when:** the statement says *any* grammar and *all* ε-rules.\n- **Fails when:** it says “for the language without ε”. Then II is true, and all four hold."
     },
     "cse-2008-cs-51": {
       "approach": "Map each compiler/language property to the abstract language that models it: copy languages model declare-before-use, crossed counts model parameter matching, nested pairs model expressions, mirror strings model palindromes.",

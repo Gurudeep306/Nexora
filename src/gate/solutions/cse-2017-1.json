@@ -1025,7 +1025,8 @@
           "reason": "Ties the block length to $n$ and the block count to an independent $m$; $ab\\,cbb$ ($n=1$, block length 2) is generated but not in D."
         }
       ],
-      "verification": "Derivation of $abab\\,cb\\,cbb$: $S\\Rightarrow abScT\\Rightarrow ab\\,abcT\\,cT\\Rightarrow abab\\,cb\\,cbb$ — in B, outside A, C and D."
+      "verification": "Derivation of $abab\\,cb\\,cbb$: $S\\Rightarrow abScT\\Rightarrow ab\\,abcT\\,cT\\Rightarrow abab\\,cb\\,cbb$ — in B, outside A, C and D.",
+      "shortcut": "Each use of an S rule leaves one new T behind, and every T chooses its own number of b's. So the block sizes need separate names $m_1, m_2, \\ldots$ Only B has them.\n\n- **Works when:** the variable left behind is free, as in `T → bT | b`.\n- **Fails when:** it writes one fixed string. With only `T → b` all blocks are equal, and the answer would be A."
     },
     "cse-2017-1-cs-11": {
       "approach": "`grade` sits at a fixed, compile-time-known offset from the struct base, which is exactly what base + displacement (index) addressing does in one access without modifying R1.",
@@ -2455,7 +2456,8 @@
           "reason": "More b’s than a’s violates #a ≥ #b."
         }
       ],
-      "verification": "Each derivation above was expanded symbol by symbol."
+      "verification": "Each derivation above was expanded symbol by symbol.",
+      "shortcut": "Compare counts. No rule writes more b's than a's. `babba` has three b's and two a's, so it cannot be made. Mark D.\n\n- **Works when:** every rule keeps #a at least as large as #b.\n- **Fails when:** a string passes the count. The count only rejects: `S → aSb | SS | ε` never makes `ba`, although its counts are equal."
     },
     "cse-2017-1-cs-35": {
       "approach": "Trace the calls: each function prints n on the way down and n again on the way up — but fun2 prints the incremented n after ++n.",
