@@ -1,0 +1,28 @@
+<svg xmlns="http://www.w3.org/2000/svg" viewBox="0 0 402 284" role="img" aria-label="Transition diagram of an NFA with start state A, accepting state B and transitions A to B on b; A to C on b; C to D on a; D to C on ε; A to C on a; C to A on b; B to A on b; C to C on b" fill="none" stroke="currentColor" stroke-width="1.6" font-family="Arial, Helvetica, sans-serif" font-size="16">
+<title>Transition diagram of an NFA with start state A, accepting state B and transitions A to B on b; A to C on b; C to D on a; D to C on ε; A to C on a; C to A on b; B to A on b; C to C on b</title>
+<defs><marker id="ah" viewBox="0 0 10 10" refX="9" refY="5" markerWidth="7" markerHeight="7" orient="auto"><path d="M0,0.8 L10,5 L0,9.2 z" fill="currentColor" stroke="none"/></marker></defs>
+<path d="M79.4,167.4 Q123.3,222.4 192.7,233.9" marker-end="url(#ah)"/>
+<text x="118.8" y="235.1" text-anchor="middle" fill="currentColor" stroke="none" font-size="15">b</text>
+<path d="M84.3,148.9 Q153.7,137.4 197.6,82.4" marker-end="url(#ah)"/>
+<text x="158.2" y="150.1" text-anchor="middle" fill="currentColor" stroke="none" font-size="15">b, a</text>
+<path d="M224.4,82.4 Q268.3,137.4 337.7,148.9" marker-end="url(#ah)"/>
+<text x="263.8" y="150.1" text-anchor="middle" fill="currentColor" stroke="none" font-size="15">a</text>
+<path d="M342.6,140.6 Q298.7,85.6 229.3,74.1" marker-end="url(#ah)"/>
+<text x="303.2" y="82.9" text-anchor="middle" fill="currentColor" stroke="none" font-size="15">ε</text>
+<path d="M192.7,74.1 Q123.3,85.6 79.4,140.6" marker-end="url(#ah)"/>
+<text x="118.8" y="82.9" text-anchor="middle" fill="currentColor" stroke="none" font-size="15">b</text>
+<path d="M197.6,225.6 Q153.7,170.6 84.3,159.1" marker-end="url(#ah)"/>
+<text x="158.2" y="167.9" text-anchor="middle" fill="currentColor" stroke="none" font-size="15">b</text>
+<path d="M202,52 C185,16 237,16 220,51" marker-end="url(#ah)"/>
+<text x="211" y="20" fill="currentColor" stroke="none" text-anchor="middle" >b</text>
+<circle cx="66" cy="154" r="19"/>
+<line x1="17" y1="154" x2="46" y2="154" marker-end="url(#ah)"/>
+<text x="66" y="159" fill="currentColor" stroke="none" text-anchor="middle" >A</text>
+<circle cx="211" cy="239" r="19"/>
+<circle cx="211" cy="239" r="15"/>
+<text x="211" y="244" fill="currentColor" stroke="none" text-anchor="middle" >B</text>
+<circle cx="211" cy="69" r="19"/>
+<text x="211" y="74" fill="currentColor" stroke="none" text-anchor="middle" >C</text>
+<circle cx="356" cy="154" r="19"/>
+<text x="356" y="159" fill="currentColor" stroke="none" text-anchor="middle" >D</text>
+</svg>

@@ -37,16 +37,19 @@ symbols; the reader can also type one. Then either a `scene` or a `task`:
 | `swallow` | `form`: wxwR, wxw, xwwR | the middle takes letters from w |
 | `pair` | `pair`: "110,011", "10,01", "000,111" | do two patterns take turns? |
 | `numbers` | `numbers`: powers, threes | binary against unary |
-| `game` | `language`: anbn, palindromes, squares, even-length; `p`: 2 to 4 | every legal cut of the pumping lemma |
+| `game` | `language`: anbn, palindromes, squares, even-length, ww, fewer-a, powers; `p`: 2 to 4 | every legal cut of the pumping lemma |
 | `lengths` | `loops`: two of `{ letter, first, loop }`; `p` | does p work as a pumping length? |
 | `survive` | | a language that passes the lemma and is not regular |
-| `bins` | `language`: even-a, ends-ab, length-3 | Myhill–Nerode classes, one string at a time |
+| `bins` | `language`: even-a, ends-ab, length-3, a-star-b-star, has-ab | Myhill–Nerode classes, one string at a time |
 | `grid` | `language`: anbn, a-at-least-b, same-mod-3 | strings against endings |
 | `endless` | `loop`: useful, lost, unreachable | finite or infinite: is there a loop an accepted string can use? |
-| `sieve` | `hard`: equal, unequal, double | a mixed-up language cut with a regular one |
-| `mix` | `op`: union, intersection, product, star | non-regular parts, a regular result |
-| `tiles` | `lengths`: "3,5", "4,7", "4,6", "6,9", "6,10,15" | which lengths the star of a one-letter language reaches |
+| `sieve` | `hard`: equal, unequal, double, palindromes, more | a mixed-up language cut with a regular one |
+| `mix` | `op`: union, intersection, cover, product, star | non-regular parts, a regular result |
+| `tiles` | `lengths`: "2,3", "3,5", "4,7", "5,8", "4,6", "6,9", "3,6", "3,5,7", "6,10,15" | which lengths the star of a one-letter language reaches |
 | `letters` | `op`: image, preimage, quotient | the machine edits for h(L), h⁻¹(L) and L / R |
+| `rows` | `set`: double-b, marker, never-below, pairs, divides, sum, copy, more-a, shield | starts against endings: every row is new, so no finite number of states is enough |
+| `line` | `set`: powers, oblong, fibonacci, coprime, either | the lengths of a one-letter language and their gaps |
+| `follows` | `given`: 1 to 3 expressions in A and B; `want`: one; `link`: none, apart, inside | does knowing the given sets fix the wanted one? |
 
 | `task` | Fields | The reader |
 |---|---|---|

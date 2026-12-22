@@ -11,11 +11,15 @@
       "steps": [
         {
           "title": "Write the total",
-          "body": "Boys $=7k$, girls $=3k$, total $=7k+3k=10k$ with $k$ a positive integer."
+          "body": "With $7k$ boys and $3k$ girls the class has $10k$ students, where $k$ is a whole number."
         },
         {
-          "title": "Check the options",
-          "body": "$21, 37, 73$ are not multiples of $10$. $50=10\\times5$ gives $k=5$: $35$ boys and $15$ girls."
+          "title": "Use it",
+          "body": "The total must be a multiple of $10$. Among $21, 37, 50, 73$ only $50$ is."
+        },
+        {
+          "title": "Check",
+          "body": "$k = 5$ gives $35$ boys and $15$ girls: option (C)."
         }
       ],
       "answer": {
@@ -60,12 +64,20 @@
       ],
       "steps": [
         {
-          "title": "Inspect each shape",
-          "body": "Triangle, square and trapezium have all interior angles below $180^\\circ$, so any segment between two of their points stays inside."
+          "title": "What convex means",
+          "body": "Join any two points of the shape: the line must stay inside. In a polygon this means that no corner points inwards."
         },
         {
-          "title": "Find the dent",
-          "body": "Shape (A) is a chevron: its left side has a V-shaped notch whose vertex has an interior angle greater than $180^\\circ$. Join a point near the top-left corner to a point near the bottom-left corner: the segment passes through the notch, outside the shape. So (A) is not convex."
+          "title": "Look at the shapes",
+          "body": "The triangle, the square and the trapezium have no such corner."
+        },
+        {
+          "title": "Shape (A)",
+          "body": "It has a notch on the left side. Join a point above the notch to one below it: the line leaves the shape."
+        },
+        {
+          "title": "Answer",
+          "body": "Option (A)."
         }
       ],
       "answer": {
@@ -111,11 +123,15 @@
       "steps": [
         {
           "title": "Sentence (i)",
-          "body": "\"Everybody\" is a singular indefinite pronoun, so \"Everybody … *is* prepared\" is grammatically correct."
+          "body": "*Everybody* is singular in grammar, so \"Everybody ... **is** prepared\" is correct."
         },
         {
           "title": "Sentence (ii)",
-          "body": "\"he\" can refer to either Babu or Danish — we cannot tell who enjoys chess. The sentence is ambiguous."
+          "body": "\"He\" can mean Babu or Danish. We cannot tell who enjoys chess, so the sentence has two meanings: it is ambiguous."
+        },
+        {
+          "title": "Answer",
+          "body": "Option (C)."
         }
       ],
       "answer": {
@@ -217,12 +233,16 @@
       ],
       "steps": [
         {
-          "title": "Find the relation",
-          "body": "A writer creates/performs writing (a book); the professional who performs surgery is a doctor."
+          "title": "Read the full pair",
+          "body": "\"Writer is to ___\": a writer produces a **book**. The first blank must be the person who does surgery: a **doctor**."
         },
         {
-          "title": "Fill the blanks",
-          "body": "\"*Doctor* is to surgery as writer is to *book*\" — practitioner : work."
+          "title": "Check the relation",
+          "body": "Doctor : surgery and writer : book are both \"person : the work they do\"."
+        },
+        {
+          "title": "Rule out the others",
+          "body": "A plan, a hospital and a medicine are not persons. The answer is (C)."
         }
       ],
       "answer": {
@@ -375,12 +395,20 @@
       ],
       "steps": [
         {
-          "title": "All distinct",
-          "body": "Total outcomes $10^5$. All different: $10\\cdot9\\cdot8\\cdot7\\cdot6=30240$. $P=\\dfrac{30240}{100000}=0.3024$."
+          "title": "Work with the opposite",
+          "body": "\"At least two identical\" has many cases. \"All five different\" is one simple case."
         },
         {
-          "title": "Complement",
-          "body": "$P(\\text{at least two identical})=1-0.3024=0.6976$."
+          "title": "Count all outcomes",
+          "body": "$10$ choices from each of $5$ bags: $10^5 = 100000$."
+        },
+        {
+          "title": "Count \"all different\"",
+          "body": "$10 \\times 9 \\times 8 \\times 7 \\times 6 = 30240$, so its probability is $0.3024$."
+        },
+        {
+          "title": "Subtract",
+          "body": "$1 - 0.3024 = 0.6976$, option (C). Option (A) is the opposite case."
         }
       ],
       "answer": {
@@ -467,7 +495,8 @@
         }
       ],
       "pitfalls": [
-        "Inferring overlap just because both sets lie inside the same larger set."
+        "Inferring overlap just because both sets lie inside the same larger set.",
+        "The official key accepts **C or D**. C comes from reading II as \"no more than some\": then one of I and II always holds. Strict logic gives D."
       ],
       "verification": "Counter-diagrams: disjoint circles kill I; overlapping circles kill II."
     },
@@ -478,12 +507,16 @@
       ],
       "steps": [
         {
-          "title": "Key phrase",
-          "body": "\"Such measures sidestep addressing the core problems\" — they avoid the root causes (poverty, inequality)."
+          "title": "Find the main claim",
+          "body": "\"Such measures **sidestep** addressing the core problems\": they avoid the real causes, which are poverty and income inequality."
         },
         {
-          "title": "Match",
-          "body": "Only (D) says AOM address the problem superficially."
+          "title": "Test the options",
+          "body": "(A) and (C) say that the measures do address the core problems: the opposite. (B) says that less obesity reduces poverty: the passage does not say this."
+        },
+        {
+          "title": "Answer",
+          "body": "(D): the measures deal with the problem only on the surface."
         }
       ],
       "answer": {
@@ -528,12 +561,20 @@
       ],
       "steps": [
         {
-          "title": "Closed cases",
-          "body": "$L_1\\cap L_2$: CFL ∩ regular is CFL (product of PDA and DFA). $L_1\\cdot L_2$ and $L_1\\cup L_2$: every regular language is CFL, and CFLs are closed under concatenation and union."
+          "title": "(A)",
+          "body": "A context-free and a regular language together: the pushdown automaton and the DFA can run side by side. Context-free."
         },
         {
-          "title": "Difference",
-          "body": "$L_1-L_2=L_1\\cap\\overline{L_2}$. With $L_1=\\Sigma^*$ this is $\\overline{L_2}$, and the complement of a CFL need not be context-free (e.g. $\\overline{\\{ww\\}}$ is CFL but $\\{ww\\}$ is not). So $L_1-L_2$ is not necessarily CFL."
+          "title": "(B) and (D)",
+          "body": "Every regular language is also context-free, and joining or uniting two such languages is allowed."
+        },
+        {
+          "title": "(C)",
+          "body": "$L_1 - L_2 = L_1 \\cap \\overline{L_2}$. For $L_1 = \\Sigma^*$ this is the complement of $L_2$, and it need not be context-free."
+        },
+        {
+          "title": "Answer",
+          "body": "Option (C). The other order, $L_2 - L_1$, would be context-free."
         }
       ],
       "answer": {
@@ -578,12 +619,20 @@
       ],
       "steps": [
         {
-          "title": "Pairing algorithm",
-          "body": "Compare the two elements of each pair (1 comparison), then the smaller with the current min and the larger with the current max (2 comparisons): 3 per pair, so $t=\\lceil 3n/2\\rceil-2$ (adversary argument shows this is also a lower bound)."
+          "title": "The best method",
+          "body": "Take the numbers in pairs. One comparison inside the pair, then the smaller with the minimum and the larger with the maximum: $3$ for each two numbers."
         },
         {
-          "title": "Place it",
-          "body": "For $n\\ge 5$: $\\lceil 3n/2\\rceil-2>n$, and $\\lceil 3n/2\\rceil-2\\le 3\\lceil n/2\\rceil$. Hence $n<t\\le 3\\lceil n/2\\rceil$."
+          "title": "Number of comparisons",
+          "body": "$t = \\left\\lceil \\frac{3n}{2} \\right\\rceil - 2$. It is known that fewer are not enough."
+        },
+        {
+          "title": "Compare with the options",
+          "body": "This is about $1.5n$. So it is more than $n$ (for $n \\ge 5$) and at most $3\\left\\lceil \\frac n2 \\right\\rceil$."
+        },
+        {
+          "title": "Answer",
+          "body": "Option (C). With $n = 10$: $t = 13$, and $10 < 13 \\le 15$."
         }
       ],
       "answer": {
@@ -628,12 +677,16 @@
       ],
       "steps": [
         {
-          "title": "Take logs",
-          "body": "$\\log f_1=n\\log 10=\\Theta(n)$, $\\log f_2=\\log^2 n$, $\\log f_3=\\sqrt n\\,\\log n$."
+          "title": "Take logarithms",
+          "body": "$\\log f_1 = n \\log 10$. $\\log f_2 = (\\log n)^2$. $\\log f_3 = \\sqrt n \\log n$."
         },
         {
-          "title": "Order the logs",
-          "body": "$\\log^2 n \\ll \\sqrt n\\log n \\ll n$ (since $\\log n\\ll\\sqrt n$ and $\\sqrt n\\log n\\ll n$). Because the gaps are not just constant factors, the functions themselves follow the same order: $f_2<f_3<f_1$."
+          "title": "Compare",
+          "body": "$(\\log n)^2$ is smallest, since $\\log n$ grows more slowly than $\\sqrt n$. Then comes $\\sqrt n \\log n$, and $n$ is largest."
+        },
+        {
+          "title": "Answer",
+          "body": "$f_2, f_3, f_1$: option (D). The logarithms differ by more than a constant factor, so the order of the functions is the same."
         }
       ],
       "answer": {
@@ -678,12 +731,20 @@
       ],
       "steps": [
         {
+          "title": "Activation tree",
+          "body": "The main procedure is the root, and the children of a node are the procedures it calls, from left to right in time."
+        },
+        {
           "title": "Calls",
-          "body": "A procedure is called before any procedure it calls, and siblings are called left to right: that is preorder."
+          "body": "A procedure is called first, and then it calls its children one after another. Parent before children is **preorder**: $S_1$ is true."
         },
         {
           "title": "Returns",
-          "body": "A procedure returns only after all its callees have returned: that is postorder."
+          "body": "A procedure returns only after all its children have returned. Children before parent is **postorder**: $S_2$ is true."
+        },
+        {
+          "title": "Answer",
+          "body": "Both are true: option (C)."
         }
       ],
       "answer": {
@@ -729,12 +790,20 @@
       ],
       "steps": [
         {
-          "title": "$S_1$",
-          "body": "An SLR(1) table has no conflicts, so each string has exactly one rightmost derivation: SLR(1) ⇒ unambiguous. The converse fails: e.g. $S\\to L=R\\mid R,\\ L\\to *R\\mid id,\\ R\\to L$ is unambiguous (it is LALR(1)) but has an SLR(1) shift/reduce conflict. True."
+          "title": "S1, first part",
+          "body": "An SLR(1) table has at most one action in each entry. So each word has one parse only, and the grammar is unambiguous."
         },
         {
-          "title": "$S_2$",
-          "body": "Convert the grammar to CNF and run CYK: $O(n^3)$ for a fixed grammar (Earley is also $O(n^3)$). True."
+          "title": "S1, second part",
+          "body": "$S \\to L = R \\mid R$, $L \\to {*}R \\mid id$, $R \\to L$ is unambiguous, but its SLR(1) table has a conflict. So $S_1$ is true."
+        },
+        {
+          "title": "Statement S2",
+          "body": "Every context-free grammar can be brought into Chomsky normal form. The CYK algorithm then needs $O(n^3)$. True."
+        },
+        {
+          "title": "Answer",
+          "body": "Both true: option (C)."
         }
       ],
       "answer": {
@@ -892,12 +961,20 @@
       ],
       "steps": [
         {
-          "title": "Request",
-          "body": "The sender knows only the target IP, so it sends to `FF:FF:FF:FF:FF:FF`. $S_2$ true."
+          "title": "What ARP does",
+          "body": "It finds the MAC address that belongs to a known IP address."
         },
         {
-          "title": "Reply",
-          "body": "The target learned the requester's MAC from the request and replies directly (unicast). $S_1$ false."
+          "title": "The request",
+          "body": "The sender does not know the MAC address yet, so it asks everyone: the destination is the broadcast address `FF:FF:FF:FF:FF:FF`. $S_2$ is true."
+        },
+        {
+          "title": "The reply",
+          "body": "The request contained the sender's MAC address, so the reply goes only to that machine (unicast). $S_1$ is false."
+        },
+        {
+          "title": "Answer",
+          "body": "Option (C)."
         }
       ],
       "answer": {
@@ -942,8 +1019,12 @@
       ],
       "steps": [
         {
+          "title": "Look at the array",
+          "body": "It is already sorted."
+        },
+        {
           "title": "Insertion sort",
-          "body": "Each new key is compared once with its left neighbour, which is smaller, so it stays: $n-1=7$ comparisons.",
+          "body": "Each element is compared once with its left neighbour and stays: $7$ comparisons.",
           "scene": {
             "hl": [
               {
@@ -958,8 +1039,12 @@
           }
         },
         {
-          "title": "Others",
-          "body": "Selection sort: always $\\binom{8}{2}=28$. Quicksort with last pivot on sorted input: worst case $7+6+\\dots+1=28$. Mergesort on sorted input: each merge exhausts the left run first: $4\\cdot1+2\\cdot2+1\\cdot4=12$."
+          "title": "The others",
+          "body": "Selection sort always needs $28$. Quicksort with the last element as pivot has its worst case: $28$. Mergesort needs $4 + 4 + 4 = 12$."
+        },
+        {
+          "title": "Answer",
+          "body": "Insertion sort: option (C)."
         }
       ],
       "answer": {
@@ -1018,12 +1103,16 @@
       ],
       "steps": [
         {
-          "title": "Constant-time choice",
-          "body": "Look at the root (assume $n\\ge2$). If it has a right child, the root is smaller than that child, so it is not the maximum — pick the root. Otherwise the root is the maximum and has a left child; pick that left child."
+          "title": "What is asked",
+          "body": "**Any** element that is not the maximum. We need not find the maximum."
+        },
+        {
+          "title": "How to get one",
+          "body": "Look at the root. If it has a right child, that child is larger, so the root is a good choice. If it has none, the root is the maximum, and its left child is a good choice."
         },
         {
           "title": "Cost",
-          "body": "At most one comparison/pointer check: $\\Theta(1)$."
+          "body": "A fixed number of steps: $\\Theta(1)$, option (D). (There must be at least two elements.)"
         }
       ],
       "answer": {
@@ -1069,12 +1158,24 @@
       ],
       "steps": [
         {
-          "title": "A and B",
-          "body": "Any free frame can hold any page, so external fragmentation disappears (A true). The last page of a process is partly empty — on average half a page — so larger pages mean more internal fragmentation (B false)."
+          "title": "(A)",
+          "body": "A page fits into every free frame. So no free piece is too small. True."
         },
         {
-          "title": "C and D",
-          "body": "Page tables (and TLB/frame tables) occupy memory: overhead (C true). Multi-level paging exists to shrink page-table size; supporting different page sizes is a separate mechanism (e.g. huge-page bits), not a necessity of multi-level paging (D false)."
+          "title": "(B)",
+          "body": "The last page of a process is usually not full. The larger the page, the more is lost. False."
+        },
+        {
+          "title": "(C)",
+          "body": "The page tables themselves need memory. True."
+        },
+        {
+          "title": "(D)",
+          "body": "Several levels make the table **smaller**. Different page sizes are another matter. False."
+        },
+        {
+          "title": "Answer",
+          "body": "(A) and (C)."
         }
       ],
       "answer": {
@@ -1121,12 +1222,24 @@
       ],
       "steps": [
         {
-          "title": "DFA problems",
-          "body": "Emptiness: check reachability of a final state. Universality: complement the DFA and test emptiness. Both decidable (A, B recursive)."
+          "title": "What the four languages ask",
+          "body": "For DFAs and for PDAs: is the language empty, and does it contain all words?"
         },
         {
-          "title": "PDA problems",
-          "body": "Emptiness: convert to CFG and mark generating variables — decidable (C recursive). Universality $L(M)=\\Sigma^*$ for PDAs (CFGs) is undecidable (reduction from PCP / computation histories), so D is not recursive."
+          "title": "DFA",
+          "body": "Empty: can a final state be reached? All words: exchange final and non-final states and test for empty. Both can be decided."
+        },
+        {
+          "title": "PDA, empty",
+          "body": "Change it into a grammar and mark the variables that can produce a word. Decidable."
+        },
+        {
+          "title": "PDA, all words",
+          "body": "Undecidable. The trick with the complement fails, because context-free languages are not closed under it."
+        },
+        {
+          "title": "Answer",
+          "body": "Only (D) is not recursive."
         }
       ],
       "answer": {
@@ -1164,7 +1277,7 @@
       "verification": "Standard results (Sipser Thm 4.4, 4.8, 5.13)."
     },
     "cse-2021-1-cs-13": {
-      "approach": "Without checkpoints, the log is the only record of what to undo/redo, and log-based undo/redo operations are idempotent; so a second recovery simply rebuilds its lists from the same log and runs again.",
+      "approach": "Without checkpoints the log is the only record, and a restarted recovery reads it from the beginning again. Undo and redo only write fixed old or new values, so repeating them does no harm.",
       "concepts": [
         "Log-based recovery",
         "Undo/redo lists",
@@ -1173,23 +1286,26 @@
       ],
       "steps": [
         {
-          "title": "Where the lists come from",
-          "body": "After a crash the recovery manager scans the log: transactions with `<T start>` and `<T commit>` go to the **redo list**, those with `<T start>` but no commit go to the **undo list**. With no checkpoint written (neither during normal work nor during recovery), the second recovery scans the same log from the beginning and builds the **same undo and redo lists** — (A)."
+          "title": "First crash: how the lists are made",
+          "body": "The recovery manager scans the log. A transaction with both `start` and `commit` goes to the **redo list**; one with `start` but no `commit` goes to the **undo list**."
         },
         {
-          "title": "Why recovery still succeeds",
-          "body": "Redo writes the new value and undo writes the old value logged for each update. Doing this twice gives the same result as doing it once (idempotent), so a crash in the middle of recovery is harmless: the system just recovers again. So (B) and (D) are false."
+          "title": "Second crash, during recovery",
+          "body": "No checkpoint was written, so nothing in the log says how far the first recovery got. The second recovery scans the same log from the beginning and finds the same commits, so it builds the **same undo and redo lists**. Statement (A) is true."
         },
         {
-          "title": "Statement C",
-          "body": "The stored key also includes (C), read as: work that the interrupted recovery has already completed does not need to be recovered as a separate, extra step — the restarted recovery just reapplies the same lists, which leaves those items unchanged. (Read literally, the restarted recovery does re-run idempotent operations over them, which is why this statement is debated.)"
+          "title": "Is any finished work skipped?",
+          "body": "Because the lists are the same, the second recovery undoes and redoes **every** transaction in them again, including those the first recovery had already finished. So \"will not be recovered again\" is false: (C) is wrong."
+        },
+        {
+          "title": "Is it safe to repeat?",
+          "body": "Undo writes the logged old value and redo writes the logged new value. Writing the same value twice gives the same result as writing it once (these operations are *idempotent*). So the system can recover, and the database ends consistent: (B) and (D) are false."
         }
       ],
       "answer": {
-        "value": "A, C",
+        "value": "Only **(A)**",
         "choice": [
-          "A",
-          "C"
+          "A"
         ],
         "matchesKey": true
       },
@@ -1197,28 +1313,29 @@
         {
           "option": "A",
           "correct": true,
-          "reason": "No checkpoint means the same log scan produces the same undo and redo lists."
+          "reason": "The same log is scanned from the start, so the same two lists come out."
         },
         {
           "option": "B",
           "correct": false,
-          "reason": "Undo/redo are idempotent, so recovery can simply be restarted."
+          "reason": "Recovery can be restarted any number of times, because undo and redo are idempotent."
         },
         {
           "option": "C",
-          "correct": true,
-          "reason": "Included in the stored key: already undone/redone work needs no separate recovery; reapplying idempotent operations changes nothing."
+          "correct": false,
+          "reason": "With no checkpoint the system cannot know what was already done, so it undoes and redoes those transactions again."
         },
         {
           "option": "D",
           "correct": false,
-          "reason": "Once recovery completes the database is consistent; a repeated crash does not corrupt it."
+          "reason": "Repeating idempotent writes leaves the same final values, so the database is consistent after recovery."
         }
       ],
       "pitfalls": [
-        "Thinking a crash during recovery is unrecoverable — idempotent redo/undo make restarting safe."
+        "Thinking the first recovery leaves a record of its progress. That is what a checkpoint would do, and the question rules it out.",
+        "Mixing up \"it is harmless to repeat\" (true) with \"it is not repeated\" (false)."
       ],
-      "verification": "The log is unchanged except for appended records, and with no checkpoint the restart scans it from the start, giving identical lists; idempotence makes repeated application safe."
+      "verification": "Example: T1 committed with x: 5 → 8, T2 not committed with y: 3 → 9. Every recovery run sets x = 8 and y = 3, however many times it is interrupted and restarted."
     },
     "cse-2021-1-cs-14": {
       "approach": "A library call always enters the kernel only if its job inherently needs a kernel service every time; check each function for a path that stays in user space.",
@@ -1229,12 +1346,24 @@
       ],
       "steps": [
         {
-          "title": "Always kernel",
-          "body": "`exit` must terminate the process, which only the kernel can do (it ends in the `_exit`/`exit_group` system call). `sleep` must block the process for a time, which needs the scheduler (`nanosleep` system call). Both always trap into the kernel."
+          "title": "exit",
+          "body": "Ending a process is something only the kernel can do. Always a system call."
         },
         {
-          "title": "Not always",
-          "body": "`malloc` serves most requests from the heap already obtained by the process and calls `brk`/`mmap` only when the free pool is exhausted. `strlen` just walks bytes in user memory and never needs the kernel."
+          "title": "sleep",
+          "body": "The process must be put aside for some time. Only the scheduler in the kernel can do that. Always."
+        },
+        {
+          "title": "malloc",
+          "body": "It usually takes memory that the process already has. Only when this is used up does it ask the kernel. Not always."
+        },
+        {
+          "title": "strlen",
+          "body": "It just counts characters. Never."
+        },
+        {
+          "title": "Answer",
+          "body": "(A) and (C)."
         }
       ],
       "answer": {
@@ -1281,12 +1410,20 @@
       ],
       "steps": [
         {
-          "title": "Operations that must prove absence",
-          "body": "**Create**: the new name must not already be in `foo`, so every entry must be examined before appending. **Rename**: the new name must not clash with any existing file, so again every entry must be checked. Both need a full scan."
+          "title": "Creating",
+          "body": "The new name must not be there yet. To be sure we must look at **all** entries."
         },
         {
-          "title": "Operations that look up one existing name",
-          "body": "**Delete** and **open** only need to locate the given file; the scan stops as soon as the name is found, which can be the first node. So a full scan is not necessary."
+          "title": "Renaming",
+          "body": "The same holds for the new name: all entries."
+        },
+        {
+          "title": "Deleting and opening",
+          "body": "We look for a name that is there. We can stop when it is found, perhaps at the very first entry."
+        },
+        {
+          "title": "Answer",
+          "body": "(A) and (C)."
         }
       ],
       "answer": {
@@ -1332,12 +1469,16 @@
       ],
       "steps": [
         {
-          "title": "Euler's formula",
-          "body": "For a connected planar graph, $V - E + F = 2$."
+          "title": "Choose the formula",
+          "body": "For a connected planar graph Euler's formula says $V - E + F = 2$, where $F$ counts every face, including the outer one."
         },
         {
           "title": "Substitute",
-          "body": "$8 - E + 5 = 2 \\Rightarrow E = 8 + 5 - 2 = 11$."
+          "body": "$V = 8$ and $F = 5$: $8 - E + 5 = 2$."
+        },
+        {
+          "title": "Solve",
+          "body": "$E = 8 + 5 - 2 = 11$. It is possible for a simple graph, because $11 \\le 3V - 6 = 18$."
         }
       ],
       "answer": {
@@ -1547,12 +1688,20 @@
       ],
       "steps": [
         {
-          "title": "Mean",
-          "body": "With rate $\\lambda = 2$: $f(x) = 2e^{-2x}$ for $x \\ge 0$ and $E[X] = \\frac{1}{\\lambda} = \\frac{1}{2}$."
+          "title": "Expected lifetime",
+          "body": "For an exponential variable with parameter $\\lambda$ the mean is $\\frac1\\lambda = \\frac12$."
         },
         {
-          "title": "Tail probability",
-          "body": "$P(X > \\tfrac12) = \\int_{1/2}^{\\infty} 2e^{-2x}\\,dx = e^{-2 \\cdot \\frac12} = e^{-1} \\approx 0.3679 \\approx 0.37$."
+          "title": "Chance to live longer than t",
+          "body": "$P(X > t) = e^{-\\lambda t}$."
+        },
+        {
+          "title": "Put in the mean",
+          "body": "$P\\left(X > \\frac12\\right) = e^{-2 \\times \\frac12} = e^{-1} \\approx 0.37$."
+        },
+        {
+          "title": "Remark",
+          "body": "The answer is $e^{-1}$ for every $\\lambda$. It is not $0.5$, because the mean is not the middle value of this distribution."
         }
       ],
       "answer": {
@@ -1605,12 +1754,20 @@
       ],
       "steps": [
         {
-          "title": "Rationalise",
-          "body": "$\\dfrac{\\sqrt{2x+22}-4}{x+3} \\cdot \\dfrac{\\sqrt{2x+22}+4}{\\sqrt{2x+22}+4} = \\dfrac{2x+22-16}{(x+3)(\\sqrt{2x+22}+4)} = \\dfrac{2(x+3)}{(x+3)(\\sqrt{2x+22}+4)} = \\dfrac{2}{\\sqrt{2x+22}+4}$."
+          "title": "Put x = −3",
+          "body": "We get $\\frac{4 - 4}{0} = \\frac00$. So we must simplify first."
         },
         {
-          "title": "Substitute",
-          "body": "At $x=-3$: $\\sqrt{-6+22} = \\sqrt{16} = 4$, so the limit is $\\dfrac{2}{4+4} = \\dfrac14 = 0.25$."
+          "title": "Multiply above and below by the sum",
+          "body": "$\\dfrac{(2x + 22) - 16}{(x+3)(\\sqrt{2x+22} + 4)} = \\dfrac{2(x+3)}{(x+3)(\\sqrt{2x+22}+4)} = \\dfrac{2}{\\sqrt{2x+22}+4}$."
+        },
+        {
+          "title": "Now put x = −3",
+          "body": "$\\dfrac{2}{4 + 4} = 0.25$."
+        },
+        {
+          "title": "Check with derivatives",
+          "body": "L'Hôpital: the derivative of the top is $\\frac{1}{\\sqrt{2x+22}} = \\frac14$, and that of the bottom is $1$."
         }
       ],
       "answer": {
@@ -1685,12 +1842,20 @@
       ],
       "steps": [
         {
-          "title": "Offset and index",
-          "body": "Offset: $64 = 2^6$ bytes → 6 bits. Lines: $\\dfrac{32\\text{ KB}}{64\\text{ B}} = \\dfrac{2^{15}}{2^6} = 2^9$ → 9 index bits."
+          "title": "Address length",
+          "body": "$2^{32}$ bytes of memory need $32$-bit addresses."
+        },
+        {
+          "title": "Offset",
+          "body": "A block has $64 = 2^6$ bytes: $6$ bits."
+        },
+        {
+          "title": "Index",
+          "body": "The cache has $2^{15} / 2^6 = 2^9$ lines, and it is direct mapped: $9$ bits."
         },
         {
           "title": "Tag",
-          "body": "Address is 32 bits, so tag $= 32 - 9 - 6 = 17$ bits."
+          "body": "$32 - 9 - 6 = 17$ bits."
         }
       ],
       "answer": {
@@ -1773,8 +1938,12 @@
       ],
       "steps": [
         {
-          "title": "Order by burst",
-          "body": "Run 10, then 16, then 20 ms.",
+          "title": "Choose the schedule",
+          "body": "All processes arrive together and the burst lengths are known. Shortest Job First gives the least average waiting time, because a short job placed early delays the others the least."
+        },
+        {
+          "title": "Order the jobs",
+          "body": "Run the $10$ ms job, then $16$ ms, then $20$ ms.",
           "scene": {
             "upto": 46,
             "cursor": 46,
@@ -1783,7 +1952,11 @@
         },
         {
           "title": "Waiting times",
-          "body": "Waits are $0$, $10$, $10+16 = 26$. Average $= \\frac{0+10+26}{3} = \\frac{36}{3} = 12$ ms."
+          "body": "The first waits $0$. The second waits for the first: $10$. The third waits for both: $10 + 16 = 26$."
+        },
+        {
+          "title": "Average",
+          "body": "$\\dfrac{0 + 10 + 26}{3} = \\dfrac{36}{3} = 12$ ms."
         }
       ],
       "animation": {
@@ -1796,17 +1969,20 @@
               {
                 "start": 0,
                 "end": 10,
-                "label": "P3 (10)"
+                "label": "P3 (10)",
+                "tone": "cat1"
               },
               {
                 "start": 10,
                 "end": 26,
-                "label": "P1 (16)"
+                "label": "P1 (16)",
+                "tone": "cat2"
               },
               {
                 "start": 26,
                 "end": 46,
-                "label": "P2 (20)"
+                "label": "P2 (20)",
+                "tone": "cat3"
               }
             ]
           }
@@ -1886,11 +2062,19 @@
       "steps": [
         {
           "title": "What the join pairs",
-          "body": "$empAge \\bowtie_{age > age1} \\rho_{empNo1,age1}(empAge)$ pairs each employee $e$ with every employee $e'$ whose age is strictly less than $e$'s age."
+          "body": "Every employee with every **younger** employee."
         },
         {
-          "title": "Projection",
-          "body": "$\\Pi_{empNo}$ keeps $e$ iff at least one such $e'$ exists, i.e. $e$'s age is not the minimum. Employees with the minimum age have no partner and disappear."
+          "title": "Who is left",
+          "body": "An employee appears if there is at least one younger person. Those with the minimum age have no partner and disappear."
+        },
+        {
+          "title": "Answer",
+          "body": "All employees whose age is not the minimum: option (C)."
+        },
+        {
+          "title": "Remark",
+          "body": "To get those with the minimum age, take away this result from all employee numbers."
         }
       ],
       "answer": {
@@ -2084,12 +2268,20 @@
       ],
       "steps": [
         {
-          "title": "Work per level",
-          "body": "Level 0 does $7n$. Level 1 does $7(\\frac n2 + \\frac{2n}{5}) = 7n \\cdot \\frac{9}{10}$. Level $k$ does at most $7n(\\frac{9}{10})^k$."
+          "title": "Work at the top",
+          "body": "$7n$."
         },
         {
-          "title": "Sum",
-          "body": "$T(n) \\le 7n \\sum_{k \\ge 0} (0.9)^k = 7n \\cdot \\frac{1}{1 - 0.9} = 70n$ (plus $O(n)$ leaves). Also $T(n) \\ge 7n$. Hence $T(n) = \\Theta(n)$."
+          "title": "Work one level lower",
+          "body": "The two parts have together $\\frac n2 + \\frac{2n}{5} = \\frac{9n}{10}$ elements, so the work is $7n \\times 0.9$. Each level has at most $0.9$ times the work of the one above."
+        },
+        {
+          "title": "Add",
+          "body": "$7n(1 + 0.9 + 0.9^2 + \\dots) \\le 7n \\times 10 = 70n$. And the first level alone is $7n$."
+        },
+        {
+          "title": "Answer",
+          "body": "$\\Theta(n)$, option (C). When the parts together are smaller than the whole, the top level decides."
         }
       ],
       "answer": {
@@ -2266,8 +2458,12 @@
       ],
       "steps": [
         {
-          "title": "S1 conflicts",
-          "body": "$r_1(y)$ before $w_2(y)$ → $T_1 \\to T_2$. $r_2(x)$ before $w_1(x)$ → $T_2 \\to T_1$. Cycle, so $S_1$ is **not** conflict serializable.",
+          "title": "What to do",
+          "body": "Two operations conflict when they come from different transactions, use the same item, and at least one writes. Draw an arrow from the earlier to the later transaction. No circle means conflict serializable."
+        },
+        {
+          "title": "Schedule S1",
+          "body": "$r_1(y)$ before $w_2(y)$: $T_1 \\to T_2$. And $r_2(x)$ before $w_1(x)$: $T_2 \\to T_1$. This is a circle, so $S_1$ is not conflict serializable.",
           "scene": {
             "edgeTones": {
               "T1>T2": "error",
@@ -2277,8 +2473,8 @@
           }
         },
         {
-          "title": "S2 conflicts",
-          "body": "$w_2(y)$ before $r_1(y)$ → $T_2 \\to T_1$. $r_2(x)$ before $w_1(x)$ → $T_2 \\to T_1$. (No $T_1 \\to T_2$ edge: $r_1(x)$ precedes only a read $r_2(x)$.) Acyclic, so $S_2$ is conflict serializable, equivalent to $T_2\\,T_1$.",
+          "title": "Schedule S2",
+          "body": "$w_2(y)$ before $r_1(y)$: $T_2 \\to T_1$. And $r_2(x)$ before $w_1(x)$: $T_2 \\to T_1$ again. No circle. The order is $T_2$, then $T_1$.",
           "scene": {
             "kind": "graph",
             "directed": true,
@@ -2305,6 +2501,10 @@
             },
             "caption": "S2: only T2 → T1 (acyclic)"
           }
+        },
+        {
+          "title": "Answer",
+          "body": "Option (B). Two reads, such as $r_1(x)$ and $r_2(x)$, never conflict."
         }
       ],
       "animation": {
@@ -2374,12 +2574,20 @@
       ],
       "steps": [
         {
-          "title": "D1: chain of lossless joins",
-          "body": "$(Q,Y) \\bowtie (Y,Z,W)$: common $Y$, $Y \\to ZW$ → lossless, gives $QYZW$. Join with $(P,Q,S,T)$: common $Q$, $Q \\to Y \\to ZW$, so $Q$ is a key of $QYZW$ → $PQSTYZW$. Join with $(P,T,X)$: common $PT$, and $P \\to X$ gives $PT \\to PTX$ → lossless, giving all of $R$."
+          "title": "The rule",
+          "body": "A join of two parts is lossless if their common attributes determine one of the parts completely."
         },
         {
-          "title": "D2: isolated fragment",
-          "body": "$(T,X)$ shares only $T$ or $X$ with nothing: the other fragments $PQS, QY, YZW$ contain neither $T$ nor $X$. Joining with no common attribute is a Cartesian product, so spurious tuples appear — $D_2$ is lossy."
+          "title": "Decomposition D1",
+          "body": "- $(Q, Y)$ and $(Y, Z, W)$: common $Y$, and $Y \\to ZW$. Fine\n- with $(P, Q, S, T)$: common $Q$, and $Q \\to Y \\to ZW$. Fine\n- with $(P, T, X)$: common $P, T$, and $P \\to X$. Fine"
+        },
+        {
+          "title": "Decomposition D2",
+          "body": "$(T, X)$ has no attribute in common with any other part. Joining only gives all combinations, also wrong ones. Lossy."
+        },
+        {
+          "title": "Answer",
+          "body": "Option (A)."
         }
       ],
       "answer": {
@@ -2422,12 +2630,20 @@
       ],
       "steps": [
         {
-          "title": "Order of H",
-          "body": "$|H|$ divides 6 and $1 < |H| < 6$, so $|H| \\in \\{2, 3\\}$. Every group of prime order is cyclic (any non-identity element generates it). So $H$ is always cyclic."
+          "title": "Size of H",
+          "body": "It divides $6$ and lies between $1$ and $6$: $2$ or $3$. Both are prime."
+        },
+        {
+          "title": "H is cyclic",
+          "body": "In a group of prime order every element except the identity generates the whole group."
         },
         {
           "title": "G need not be cyclic",
-          "body": "$S_3$ has order 6 but no element of order 6 (its elements have orders 1, 2, 3), so it is not cyclic. Hence $G$ may not be cyclic."
+          "body": "The group $S_3$ of all permutations of three things has $6$ elements, but none of order $6$."
+        },
+        {
+          "title": "Answer",
+          "body": "Option (B)."
         }
       ],
       "answer": {
@@ -2799,12 +3015,20 @@
       ],
       "steps": [
         {
-          "title": "Key observation",
-          "body": "In its first 2021 steps the head visits at most 2021 cells. So whether $M$ runs more than 2021 steps on $w$ depends only on the first 2021 symbols of $w$: any $w$ with $|w| > 2021$ behaves like its prefix of length 2021 padded as seen by the head (the head never reaches the rest)."
+          "title": "What 2021 steps can see",
+          "body": "The head moves by one place in each step. So the first $2021$ steps depend only on about the first $2021$ letters. What comes later plays no role."
         },
         {
-          "title": "Decide L₁ and L₂",
-          "body": "Enumerate all inputs of length $\\le 2022$ (finitely many, $\\sum_{k\\le 2022} |\\Sigma|^k$) and simulate $M$ on each for 2022 steps.\n- $L_1$: accept iff $M$ is still running after step 2021 on **every** such input.\n- $L_2$: accept iff it is still running on **some** such input.\n\nBoth procedures always halt, so both languages are decidable."
+          "title": "What follows",
+          "body": "Only finitely many words must be tested: all up to this length. On each we let $M$ run for $2022$ steps and look whether it is still running."
+        },
+        {
+          "title": "L1 and L2",
+          "body": "$L_1$: still running on **all** of them? $L_2$: on **some**? Both tests always come to an end."
+        },
+        {
+          "title": "Answer",
+          "body": "Both are decidable: option (A). A limit on the steps makes such questions decidable."
         }
       ],
       "answer": {
@@ -3106,12 +3330,24 @@
       ],
       "steps": [
         {
-          "title": "Reflexive + circular (C)",
-          "body": "Symmetric: from $aRb$ and $bRb$ (reflexive), circularity gives $bRa$. Transitive: from $aRb$, $bRc$ circularity gives $cRa$, and symmetry gives $aRc$. So S is an equivalence relation: (C) true."
+          "title": "(C), symmetric",
+          "body": "Let $aRb$. Reflexive gives $bRb$. From $aRb$ and $bRb$ follows $bRa$."
         },
         {
-          "title": "The other options",
-          "body": "- (A) reflexive + symmetric need not be transitive: $\\{(1,1),(2,2),(3,3),(1,2),(2,1),(2,3),(3,2)\\}$ lacks $(1,3)$.\n- (B), (D): the empty relation on $\\{1\\}$ is symmetric, transitive and (vacuously) circular, but not reflexive."
+          "title": "(C), transitive",
+          "body": "Let $aRb$ and $bRc$. Circular gives $cRa$, and symmetric gives $aRc$. So it is an equivalence relation. True."
+        },
+        {
+          "title": "(A)",
+          "body": "On $\\{1, 2, 3\\}$: all $(x, x)$, and $1$–$2$, $2$–$3$ both ways. It is reflexive and symmetric, but $(1, 3)$ is missing. False."
+        },
+        {
+          "title": "(B) and (D)",
+          "body": "The empty relation is symmetric, transitive and circular, but not reflexive. False."
+        },
+        {
+          "title": "Answer",
+          "body": "Only (C)."
         }
       ],
       "answer": {
@@ -3157,12 +3393,24 @@
       ],
       "steps": [
         {
-          "title": "Client that only waits (A)",
-          "body": "The rebooted server knows nothing of the connection and sends nothing. Without keepalive, a client that is only reading never sends a segment, so it can wait forever. (A) possible."
+          "title": "(A)",
+          "body": "After the restart the server knows nothing of the old connection and sends nothing. A client that only waits, without keepalive, may wait for ever. Possible."
         },
         {
-          "title": "Server side (B, C, D)",
-          "body": "- (B) After reboot the server application can bind and listen on port P again — possible.\n- (C) A segment for a connection the host does not know is answered with RST — possible.\n- (D) FIN is sent only by an endpoint closing a connection it knows about; the rebooted host has no such connection, so no FIN."
+          "title": "(B)",
+          "body": "The server program can start again and listen on the same port. Possible."
+        },
+        {
+          "title": "(C)",
+          "body": "A packet for an unknown connection is answered with RST. Possible."
+        },
+        {
+          "title": "(D)",
+          "body": "FIN means \"I am closing **our** connection\". The server knows of none. Not possible."
+        },
+        {
+          "title": "Answer",
+          "body": "(A), (B) and (C)."
         }
       ],
       "answer": {
@@ -3384,12 +3632,20 @@
       ],
       "steps": [
         {
-          "title": "Recognise Horner",
-          "body": "$\\text{total} = (\\dots((Y_0 x + Y_1)x + Y_2)\\dots)x + Y_9 = \\sum_{k=0}^{9} Y_k\\,x^{9-k}$."
+          "title": "What the loop does",
+          "body": "`total = x * total + Y[i]` with $x = 2$ and all $Y[i] = 1$: each step doubles the total and adds $1$."
         },
         {
-          "title": "Evaluate",
-          "body": "With $Y_k = 1$, $x = 2$: $\\sum_{k=0}^{9} 2^k = 2^{10} - 1 = 1023$. (Trace: 1, 3, 7, 15, …, each step $2t+1$, giving $2^{i+1}-1$ after index $i$.)"
+          "title": "Follow the values",
+          "body": "$1, 3, 7, 15, 31, 63, 127, 255, 511, 1023$. The start and $9$ steps give $10$ values."
+        },
+        {
+          "title": "See the rule",
+          "body": "After $k$ values the total is $2^k - 1$. For $k = 10$ it is $1023$."
+        },
+        {
+          "title": "Remark",
+          "body": "This is Horner's rule for a polynomial: here $2^9 + 2^8 + \\dots + 1$."
         }
       ],
       "answer": {
@@ -3412,12 +3668,16 @@
       "given": "| Quantity | Value |\n|---|---|\n| Data frame $T_t$ | 2000 / 10⁶ = 2 ms |\n| ACK $T_{ack}$ | 10 / 10⁶ = 0.01 ms |\n| $T_p$ | 100 ms |",
       "steps": [
         {
-          "title": "Cycle time",
-          "body": "Time from the start of a frame until its ACK is fully received: $T_t + 2T_p + T_{ack} = 2 + 200 + 0.01 = 202.01$ ms."
+          "title": "One cycle",
+          "body": "Send a frame, wait until it arrives, and get the acknowledgement back: $T_t + 2 T_p + T_{ack} = 2 + 200 + 0.01 = 202.01$ ms."
         },
         {
-          "title": "Solve for W",
-          "body": "$\\dfrac{W \\times 2}{202.01} = 0.5 \\Rightarrow W = \\dfrac{0.5 \\times 202.01}{2} = 50.5025$. Rounded to the nearest integer: $W = 51$ (50 frames give only $100/202.01 \\approx 49.5\\%$, so at least 51 are needed)."
+          "title": "Use of the link",
+          "body": "In this time $W$ frames are sent, which takes $2W$ ms. Half of the cycle must be used: $\\dfrac{2W}{202.01} = 0.5$."
+        },
+        {
+          "title": "Solve",
+          "body": "$W = 50.5$, so $51$ frames are needed. With $50$ the use is only $49.5\\%$."
         }
       ],
       "answer": {
@@ -3439,12 +3699,24 @@
       ],
       "steps": [
         {
-          "title": "Build the DAG",
-          "body": "- Leaves: `b`, `c`, `1` (3 nodes).\n- `+(b, c)` labelled a, d (1 node).\n- `+(a, 1)` labelled e, f — since d is the same node as a, `d + 1` is the same as `a + 1` (1 node).\n- `+(e, f)` labelled g (1 node)."
+          "title": "Leaves",
+          "body": "`b`, `c` and the constant `1`: $3$ nodes."
+        },
+        {
+          "title": "First sums",
+          "body": "`b + c` is computed twice, but a DAG keeps one node for it, with the labels a and d."
+        },
+        {
+          "title": "Next sums",
+          "body": "`a + 1` and `d + 1` are the same, since a and d are one node. One node with the labels e and f."
+        },
+        {
+          "title": "Last sum",
+          "body": "`e + f` is a node for g. Both its edges go to the same node."
         },
         {
           "title": "Count",
-          "body": "$3 + 1 + 1 + 1 = 6$ nodes."
+          "body": "$3 + 1 + 1 + 1 = 6$."
         }
       ],
       "answer": {
@@ -3466,12 +3738,20 @@
       ],
       "steps": [
         {
-          "title": "Language",
-          "body": "$q_0 \\to q_1$ pushes #. In $q_1$ each $a$ pushes A ($n$ times). In $q_2$ each $b$ pops an A ($m \\le n$). The move to accepting $q_3$ needs A on top, i.e. $m < n$. Input must be fully read, so $L = \\{a^n b^m \\mid 0 \\le m < n\\}$."
+          "title": "What the automaton does",
+          "body": "It puts an $A$ on the stack for each $a$ and takes one away for each $b$. At the end at least one $A$ must be left."
         },
         {
-          "title": "Count length 100",
-          "body": "$n + m = 100$ with $m < n \\Rightarrow m < 50$, so $m \\in \\{0, 1, \\dots, 49\\}$: **50** strings."
+          "title": "Language",
+          "body": "$a^n b^m$ with $n > m$ (and $m$ may be $0$)."
+        },
+        {
+          "title": "Length 100",
+          "body": "$n + m = 100$ and $m < n$ means $m < 50$. So $m = 0, 1, \\dots, 49$."
+        },
+        {
+          "title": "Answer",
+          "body": "$50$ strings, one for each $m$."
         }
       ],
       "answer": {
@@ -3493,12 +3773,20 @@
       ],
       "steps": [
         {
-          "title": "Eigenvalues of J",
-          "body": "$J$ has rank 1 with eigenvector $(1,1,1,1)^T$: $J\\mathbf 1 = 4\\cdot\\mathbf 1$, so its eigenvalues are $4, 0, 0, 0$."
+          "title": "See the pattern",
+          "body": "The matrix is $J - I$, where $J$ has all entries $1$ and $I$ is the identity."
         },
         {
-          "title": "Shift by I",
-          "body": "$(J - I)v = (\\lambda - 1)v$, so eigenvalues are $3, -1, -1, -1$. Largest $= 3$. Check: trace $= 3 - 3 = 0$ ✓."
+          "title": "Eigenvalues of J",
+          "body": "Each row adds up to $4$, so $(1,1,1,1)$ has eigenvalue $4$. $J$ has rank $1$, so the others are $0, 0, 0$."
+        },
+        {
+          "title": "Subtract I",
+          "body": "Every eigenvalue goes down by $1$: $3, -1, -1, -1$. The largest is **3**."
+        },
+        {
+          "title": "Check",
+          "body": "They add up to $0$, which is the trace of the matrix."
         }
       ],
       "answer": {
@@ -3519,12 +3807,16 @@
       ],
       "steps": [
         {
-          "title": "Cycle time",
-          "body": "$\\max(150,120,150,160,140) + 5 = 160 + 5 = 165$ ns."
+          "title": "Clock cycle",
+          "body": "All stages move together, so the cycle must fit the slowest stage plus one register delay: $160 + 5 = 165$ ns."
+        },
+        {
+          "title": "Number of cycles",
+          "body": "The first instruction needs $5$ cycles to pass through all stages. After that one instruction finishes in every cycle, so the other $99$ need $99$ cycles: $5 + 99 = 104$."
         },
         {
           "title": "Total time",
-          "body": "$(k + n - 1)\\times t = (5 + 100 - 1) \\times 165 = 104 \\times 165 = 17160$ ns."
+          "body": "$104 \\times 165 = 17160$ ns."
         }
       ],
       "answer": {
@@ -3545,12 +3837,20 @@
       ],
       "steps": [
         {
-          "title": "P(received H)",
-          "body": "$P(H_r) = 0.1 \\times 0.3 + 0.9 \\times 0.8 = 0.03 + 0.72 = 0.75$."
+          "title": "What is asked",
+          "body": "We know the received signal is $H$ and want the chance that $H$ was sent: $P(H_s \\mid H_r)$. This reverses the given probabilities, so use Bayes' theorem."
         },
         {
-          "title": "Posterior",
-          "body": "$P(H_s \\mid H_r) = \\dfrac{0.03}{0.75} = 0.04$."
+          "title": "Two ways to receive H",
+          "body": "Sent $H$ and received $H$: $0.1 \\times 0.3 = 0.03$. Sent $L$ and received $H$: $0.9 \\times 0.8 = 0.72$."
+        },
+        {
+          "title": "Total probability",
+          "body": "$P(H_r) = 0.03 + 0.72 = 0.75$."
+        },
+        {
+          "title": "Bayes' theorem",
+          "body": "$$P(H_s \\mid H_r) = \\frac{0.03}{0.75} = 0.04$$ It is small because $H$ is rarely sent and $L$ is usually received wrongly as $H$."
         }
       ],
       "answer": {

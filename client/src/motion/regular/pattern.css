@@ -80,6 +80,7 @@
 :root[data-ui='ink'] .nm.rg .rg-grid.rg-grid { width: auto; table-layout: auto; border-collapse: separate; border-spacing: 3px; background: none; font: 500 13px var(--fig-mono); color: var(--text-2); }
 :root[data-ui='ink'] .nm.rg .rg-grid.rg-grid :is(thead, tbody, tr) { background: none; border: 0; }
 :root[data-ui='ink'] .nm.rg .rg-grid.rg-grid :is(th, td) { width: auto; height: 30px; min-width: 38px; padding: 0 2px; border: 0; background: none; font: 500 13px var(--fig-mono); text-align: center; vertical-align: middle; color: var(--text-2); }
+:root[data-ui='ink'] .nm.rg .rg-grid.rg-grid thead th { padding-inline: 6px; white-space: nowrap; }
 :root[data-ui='ink'] .nm.rg .rg-grid.rg-grid tbody th { padding-inline-end: 6px; text-align: end; color: var(--fig-ink); font-weight: 600; }
 :root[data-ui='ink'] .nm.rg .rg-grid.rg-grid tbody td:not(.rg-binname) { border-radius: 4px; background: var(--fig-wash); transition: background-color 240ms; }
 :root[data-ui='ink'] .nm.rg .rg-grid.rg-grid tbody td[data-in]:not(.rg-binname) { background: var(--fig-ink); color: var(--fig-on-ink); }
@@ -116,6 +117,7 @@
   .rg-bins { gap: 6px; }
   .rg-bin { padding: 8px; }
   :root[data-ui='ink'] .nm.rg .rg-grid.rg-grid :is(th, td) { min-width: 25px; padding: 0; font-size: 12px; }
+  :root[data-ui='ink'] .nm.rg .rg-grid.rg-grid thead th { padding-inline: 4px; }
   :root[data-ui='ink'] .nm.rg .rg-grid.rg-grid tbody th { padding-inline-end: 4px; }
   .rg-region { padding: 10px; }
   .rg-row[data-named] { --side: 42px; grid-template-columns: 36px minmax(0, auto) 34px; }

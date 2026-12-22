@@ -50,7 +50,7 @@ already have?
 ::::example{#ex-classes level="medium" title="A language with two strings" depth="quick"}
 How many classes does $L = \{ab, ba\}$ have?
 
-:::step{why="Write what may still follow. Equal lists mean equal classes."}
+:::step{why="Equal lists of endings mean equal classes."}
 After ε: ab or ba. After `a`: b. After `b`: a. After `ab` or `ba`: only ε. After anything else: nothing.
 :::
 
@@ -70,11 +70,11 @@ Next to each prefix write **all** endings that complete it. Different lists are 
 ::::example{#ex-classes-blocks view="row" level="easy" title="Classes of a*b*" adds="the dead class counts" depth="quick"}
 How many Myhill–Nerode classes has $a^*b^*$ over $\{a,b\}$?
 
-:::step{why="After only a’s, everything of the form a*b* may follow."}
-After a b, only b’s.
+:::step{why="After only a’s everything of the form a*b* may follow. After a b, only b’s."}
+The strings ε and b are in different classes.
 :::
 
-:::step{why="After an a that follows a b, nothing helps."}
+:::step{why="After ba nothing helps any more."}
 That is the dead class.
 :::
 
@@ -89,12 +89,12 @@ That is the dead class.
 ::::example{#ex-classes-ab view="row" level="medium" title="Contains ab" adds="name a class by what is achieved so far" depth="quick"}
 How many classes has “contains ab”?
 
-:::step{why="What has been achieved so far?"}
-Nothing, an a at the end, or ab already seen.
+:::step{why="Only the progress towards ab matters."}
+There are three situations: nothing yet, an a at the end, or ab already seen.
 :::
 
-:::step{why="Separate the first two by one ending."}
-b: from “a at the end” it completes ab, from “nothing” it does not.
+:::step{why="The ending b completes ab in one case and not in the other."}
+“An a at the end” and “nothing yet” are different classes. “Already seen” accepts everything.
 :::
 
 :::answer
@@ -108,11 +108,11 @@ b: from “a at the end” it completes ab, from “nothing” it does not.
 ::::example{#ex-classes-finite view="row" level="gate" title="Each string is a prefix of the next" adds="compare whole lists of endings" depth="quick"}
 $L = \{a, aa, aab\}$ over $\{a,b\}$. How many classes?
 
-:::step{why="Write what may still follow after each prefix."}
+:::step{why="Equal lists of endings mean equal classes. These four lists are all different."}
 ε: {a, aa, aab}. a: {ε, a, ab}. aa: {ε, b}. aab: {ε}.
 :::
 
-:::step{why="Everything else can never be completed."}
+:::step{why="Every other string can never be completed."}
 One more class, the empty list.
 :::
 
@@ -127,7 +127,7 @@ One more class, the empty list.
 ::::example{#ex-classes-two view="row" level="gate" title="Same answer, different class" adds="two rejected strings in different classes" depth="quick"}
 $L$ = strings over $\{a,b\}$ whose length is divisible by 4. a and aa are both rejected. Are they in one class?
 
-:::step{why="Look for an ending that completes only one."}
+:::step{why="The ending aa completes one of them and not the other."}
 aa: aa·aa has length 4, a·aa has length 3.
 :::
 
@@ -172,7 +172,7 @@ Prove that the palindromes over $\{a, b\}$ are not regular.
 Take $x_i = a^ib$ for $i = 0, 1, 2, \ldots$
 :::
 
-:::step{why="Complete one of the two."}
+:::step{why="The ending completes one start and not the other."}
 For $i \ne j$ use $z = a^i$: $a^iba^i$ is a palindrome, $a^jba^i$ is not.
 :::
 
@@ -192,11 +192,11 @@ Take the part that must be remembered as $x_i$. For a pair $i < j$ use the endin
 ::::example{#ex-mn-double view="row" level="easy" title="Proof in two lines" adds="a proof in two lines" depth="quick"}
 Prove with classes that $\{a^nb^{2n}\}$ is not regular.
 
-:::step{why="Name the starts."}
+:::step{why="Starts with different numbers of a’s must be told apart."}
 $x_i = a^i$.
 :::
 
-:::step{why="Name the ending that completes only this start."}
+:::step{why="The ending pays exactly for its own start."}
 $b^{2i}$: $a^ib^{2i}$ is in, $a^jb^{2i}$ is out for $j \ne i$.
 :::
 
@@ -208,11 +208,11 @@ Endlessly many classes: **not regular**.
 ::::example{#ex-mn-ww view="row" level="medium" title="Copies" adds="a bad list of starts, and how to repair it" depth="quick"}
 Prove with classes that $\{ww : w \in \{a,b\}^*\}$ is not regular.
 
-:::step{why="Starts of a’s only are a bad list: any even number of a’s is in L."}
-Close the start with a b: $x_i = a^ib$.
+:::step{why="Starts of a’s only are a bad list, because any even number of a’s is in L."}
+Close every start with a b: $x_i = a^ib$.
 :::
 
-:::step{why="Repeat the start as the ending."}
+:::step{why="The start itself, written once more, completes only this start."}
 $a^ib\,a^ib$ is in. $a^jb\,a^ib$ is not, since the halves differ.
 :::
 
@@ -227,11 +227,11 @@ $a^ib\,a^ib$ is in. $a^jb\,a^ib$ is not, since the halves differ.
 ::::example{#ex-mn-more view="row" level="gate" title="More a’s than b’s" adds="the ending may complete the longer start instead" depth="quick"}
 Prove with classes that “more a’s than b’s” is not regular.
 
-:::step{why="Use the shorter start to choose the ending."}
+:::step{why="The shorter start chooses the ending, so that it just fails."}
 $x_i = a^i$, and for $i < j$ the ending $b^i$.
 :::
 
-:::step{why="Check both."}
+:::step{why="The longer start has more a’s than the ending has b’s."}
 $a^ib^i$: equal, so out. $a^jb^i$: more a’s, so in.
 :::
 
@@ -250,8 +250,8 @@ Is $\{a^nb^m : n, m \ge 1,\ m \text{ is a multiple of } n\}$ regular?
 Take $x_i = a^i$ for $i \ge 1$.
 :::
 
-:::step{why="For i smaller than j, use i b’s as the ending."}
-i is a multiple of i, but not of the larger j.
+:::step{why="The smaller number divides itself, and a larger one never divides it."}
+For $i < j$ take the ending $b^i$: i is a multiple of i, but not of j.
 :::
 
 :::answer

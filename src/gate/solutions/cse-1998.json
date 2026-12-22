@@ -10,12 +10,16 @@
       ],
       "steps": [
         {
-          "title": "Probability of odd on one roll",
-          "body": "Odd faces are $\\{1,3,5\\}$, so $p=\\frac{3}{6}=\\frac12$ and $q=1-p=\\frac12$."
+          "title": "One roll",
+          "body": "Three of the six faces are odd, so odd and even each have probability $\\frac12$."
+        },
+        {
+          "title": "One fixed pattern",
+          "body": "Odd on the first roll and even on the other two: $\\frac12 \\times \\frac12 \\times \\frac12 = \\frac18$."
         },
         {
           "title": "Choose which roll is odd",
-          "body": "$$P(X=1)=\\binom{3}{1}p^1q^2=3\\cdot\\frac12\\cdot\\frac14=\\frac{3}{8}$$"
+          "body": "It may be the first, second or third, so there are $3$ such patterns: $3 \\times \\frac18 = \\frac38$, option (B). Option (C) counts only one pattern."
         }
       ],
       "answer": {
@@ -60,12 +64,20 @@
       ],
       "steps": [
         {
-          "title": "Scale the first equation",
-          "body": "Multiply $x+2y=5$ by 4: $4x+8y=20$."
+          "title": "Compare the first two equations",
+          "body": "Their left sides are multiples: $4 \\times (x + 2y) = 4x + 8y$."
+        },
+        {
+          "title": "Multiply the first by 4",
+          "body": "It gives $4x + 8y = 20$."
         },
         {
           "title": "Contradiction",
-          "body": "The second equation says $4x+8y=12$. Both cannot hold since $20\\ne12$, so no $(x,y,z)$ satisfies the set. In rank terms, $\\operatorname{rank}(A)=2<\\operatorname{rank}([A\\mid b])=3$."
+          "body": "The second equation says $4x + 8y = 12$. The same quantity cannot be both $20$ and $12$."
+        },
+        {
+          "title": "Answer",
+          "body": "There is no solution: option (B). The third equation cannot repair this."
         }
       ],
       "answer": {
@@ -110,12 +122,28 @@
       ],
       "steps": [
         {
-          "title": "How bisection works",
-          "body": "Start with $[a,b]$, $f(a)f(b)<0$. Take $m=\\frac{a+b}{2}$; keep $[a,m]$ if $f(a)f(m)<0$, else $[m,b]$. The error halves each iteration: after $k$ steps it is $\\le\\frac{b-a}{2^k}$."
+          "title": "How it works",
+          "body": "Begin with an interval where $f$ has different signs at the ends. Take the middle, look at its **sign**, and keep the half with the change of sign."
         },
         {
-          "title": "Check each statement",
-          "body": "- Convergence is only linear (one bit per step), not 'a few iterations'.\n- It needs a sign change $f(a)f(b)<0$; e.g. $f(x)=x^2$ has a root but no bracketing interval, so it does not work for *all* continuous functions.\n- Newton–Raphson converges quadratically, so it is usually faster.\n- Every decision depends only on the **sign** of $f(m)$; one sign error discards the half containing the root. So it requires the sign to be determined correctly."
+          "title": "(D)",
+          "body": "If one sign is wrong, the wrong half is kept, and the root is lost. So the sign must be right. True."
+        },
+        {
+          "title": "(A)",
+          "body": "Each step gives only one more binary place. It is slow."
+        },
+        {
+          "title": "(B)",
+          "body": "$f(x) = x^2$ has a root but never changes its sign. It does not work there."
+        },
+        {
+          "title": "(C)",
+          "body": "Newton-Raphson is usually much faster."
+        },
+        {
+          "title": "Answer",
+          "body": "Option (D)."
         }
       ],
       "answer": {
@@ -161,12 +189,16 @@
       ],
       "steps": [
         {
-          "title": "Continuity",
-          "body": "$\\lim_{x\\to0^-}|x|=\\lim_{x\\to0^+}|x|=0=|0|$, and $|x|$ is $\\pm x$ elsewhere, so it is continuous on $[-1,1]$."
+          "title": "Continuous?",
+          "body": "Near $0$ the value $|x|$ goes to $0$ from both sides, and $|0| = 0$. Everywhere else it is a straight line. Yes."
         },
         {
-          "title": "Derivative at 0",
-          "body": "$$f'(0^-)=\\lim_{h\\to0^-}\\frac{|h|}{h}=-1,\\qquad f'(0^+)=\\lim_{h\\to0^+}\\frac{|h|}{h}=+1$$ They differ, so $f$ is not differentiable at $0$ (a corner)."
+          "title": "Differentiable?",
+          "body": "On the left of $0$ the slope is $-1$ and on the right it is $+1$. At $0$ there is a corner, so no slope exists."
+        },
+        {
+          "title": "Answer",
+          "body": "Continuous but not differentiable: option (B)."
         }
       ],
       "answer": {
@@ -268,12 +300,16 @@
       ],
       "steps": [
         {
-          "title": "Largest relation",
-          "body": "Any relation on $A$ is a subset of $A\\times A$. $A\\times A$ itself is reflexive, symmetric and transitive (one single class)."
+          "title": "What the relation may contain",
+          "body": "A relation on $A$ is a set of ordered pairs from $A \\times A$, so $A \\times A$ is the largest relation of all."
+        },
+        {
+          "title": "Is it an equivalence relation?",
+          "body": "It contains every pair, so it is reflexive, symmetric and transitive. It puts all elements in one class."
         },
         {
           "title": "Count",
-          "body": "$|A\\times A|=n\\cdot n=n^2$."
+          "body": "$|A \\times A| = n \\times n = n^2$, option (B). The smallest equivalence relation has $n$ pairs, only $(a, a)$."
         }
       ],
       "answer": {
@@ -318,12 +354,16 @@
       ],
       "steps": [
         {
-          "title": "Intersection is an equivalence",
-          "body": "Both contain all $(a,a)$, so $R_1\\cap R_2$ is reflexive. If $(a,b)$ is in both, so is $(b,a)$. If $(a,b),(b,c)$ are in both, transitivity of each gives $(a,c)$ in both."
+          "title": "Intersection",
+          "body": "A pair in both relations has its mirror in both. Two pairs that follow each other are in both, so the joined pair is too. And all $(a, a)$ are in both. (ii) is true."
         },
         {
-          "title": "Union can fail",
-          "body": "On $\\{1,2,3\\}$ take $R_1$ with classes $\\{1,2\\},\\{3\\}$ and $R_2$ with classes $\\{1\\},\\{2,3\\}$. Then $(1,2),(2,3)\\in R_1\\cup R_2$ but $(1,3)\\notin R_1\\cup R_2$, so the union is not transitive."
+          "title": "Union",
+          "body": "On $\\{1, 2, 3\\}$ let $R_1$ connect $1$ and $2$, and $R_2$ connect $2$ and $3$. The union has $(1, 2)$ and $(2, 3)$, but not $(1, 3)$. Not transitive. (i) is false."
+        },
+        {
+          "title": "Answer",
+          "body": "Option (C)."
         }
       ],
       "answer": {
@@ -368,12 +408,20 @@
       ],
       "steps": [
         {
-          "title": "Product rule",
-          "body": "For a function $f:X\\to Y$ with $|X|=m$, $|Y|=n$, every $x\\in X$ has $n$ choices for $f(x)$:\n$$\\underbrace{n\\cdot n\\cdots n}_{m}=n^m$$"
+          "title": "What a function must do",
+          "body": "It gives every element of the first set exactly one image in the second set."
         },
         {
-          "title": "Sanity check",
-          "body": "$m=1,\\ n=3$: exactly 3 functions, and $n^m=3^1=3$ while $m^n=1$."
+          "title": "Choices",
+          "body": "Each of the $m$ elements has $n$ possible images, and the choices do not affect each other."
+        },
+        {
+          "title": "Multiply",
+          "body": "$n \\times n \\times \\dots$ ($m$ times) $= n^m$, option (C)."
+        },
+        {
+          "title": "Check",
+          "body": "From $1$ element to $3$ elements there are $3$ functions: $3^1 = 3$, while $1^3 = 1$ is wrong."
         }
       ],
       "answer": {
@@ -474,12 +522,24 @@
       ],
       "steps": [
         {
-          "title": "(a) binary powers of two",
-          "body": "$2^n$ in binary is a 1 followed by $n$ zeros: $1, 10, 100,\\ldots$, i.e. the regular expression $10^*$. A 2-state DFA (plus a dead state) accepts it."
+          "title": "(A)",
+          "body": "In binary these are $1, 10, 100, 1000, \\dots$: a $1$ and then zeros, $10^*$. Regular."
         },
         {
-          "title": "(b), (c), (d) are not regular",
-          "body": "- (b) $\\{1^{2^n}\\}$: the gaps between lengths grow without bound; pumping $1^{2^k}$ gives lengths strictly between $2^k$ and $2^{k+1}$.\n- (c) equal numbers of 0s and 1s needs an unbounded counter (pump $0^p1^p$).\n- (d) $\\{1^n01^n\\}$: pump the leading 1s of $1^p01^p$ to unbalance the two sides."
+          "title": "(B)",
+          "body": "In unary the lengths are $1, 2, 4, 8, \\dots$ The gaps grow, and a finite automaton can only repeat the same length. Not regular."
+        },
+        {
+          "title": "(C)",
+          "body": "Zeros and ones must be compared. Not regular."
+        },
+        {
+          "title": "(D)",
+          "body": "The ones on both sides of the $0$ must be equally many. Not regular."
+        },
+        {
+          "title": "Answer",
+          "body": "Option (A). The way of writing decides: the same numbers are regular in binary and not in unary."
         }
       ],
       "answer": {
@@ -526,12 +586,20 @@
       ],
       "steps": [
         {
-          "title": "Known equivalences",
-          "body": "- NFA = DFA (subset construction).\n- NTM = DTM (breadth-first simulation of the computation tree).\n- Multi-tape TM = single-tape TM (track encoding, quadratic slowdown)."
+          "title": "Where guessing does not help",
+          "body": "Finite automata: an NFA can be changed into a DFA. Turing machines: a normal machine can try all choices one after the other. (A) and (C) are true."
         },
         {
-          "title": "The exception",
-          "body": "DPDAs accept only deterministic CFLs. $\\{ww^R\\mid w\\in\\{a,b\\}^*\\}$ is accepted by an NPDA (guess the middle) but by no DPDA. So statement (b) is false."
+          "title": "More tapes",
+          "body": "They make a Turing machine faster but not more powerful. (D) is true."
+        },
+        {
+          "title": "Pushdown automata",
+          "body": "For the language $ww^R$ the machine must guess where the middle is. A deterministic one cannot do that. So the two kinds are **not** equivalent."
+        },
+        {
+          "title": "Answer",
+          "body": "(B) is the false statement."
         }
       ],
       "answer": {
@@ -691,6 +759,10 @@
         {
           "title": "One input per pattern",
           "body": "Each select value connects a different data input to the output, so the MUX has 16 data inputs and one output: a 16:1 MUX."
+        },
+        {
+          "title": "Match the option",
+          "body": "Going the other way, a $16:1$ multiplexer needs $\\log_2 16 = 4$ select bits, which is what the question gives. The answer is option (C)."
         }
       ],
       "answer": {
@@ -833,11 +905,15 @@
       "steps": [
         {
           "title": "Bits per character",
-          "body": "$1\\ (\\text{start})+8\\ (\\text{data})+1\\ (\\text{parity})+2\\ (\\text{stop})=12$ bits."
+          "body": "$1$ start $+ 8$ data $+ 1$ parity $+ 2$ stop $= 12$ bits. The start bit is always there, even if the question does not name it."
         },
         {
-          "title": "Required rate",
-          "body": "$12\\times300=3600$ bits/s. Among the options, $2400<3600$ is too slow and $4800$ is the smallest that suffices."
+          "title": "Rate needed",
+          "body": "$12 \\times 300 = 3600$ bits per second."
+        },
+        {
+          "title": "Choose from the options",
+          "body": "$1200$ and $2400$ are too slow. The smallest that is enough is $4800$ baud: option (C)."
         }
       ],
       "answer": {
@@ -938,12 +1014,16 @@
       ],
       "steps": [
         {
-          "title": "Compare speeds",
-          "body": "Hard disk (MB/s) $\\gg$ floppy disk $\\gg$ printer, keyboard (human/mechanical speed)."
+          "title": "What decides priority",
+          "body": "A fast device gives data quickly. If the CPU is late, new data can overwrite the old. So the faster the device, the higher its priority."
         },
         {
-          "title": "Assign priority",
-          "body": "A hard disk's data stream overruns its buffer fastest, so it must be serviced first and gets the highest priority."
+          "title": "Compare the devices",
+          "body": "A keyboard and a printer are very slow and can wait. A floppy disk is faster, and a hard disk is much faster still."
+        },
+        {
+          "title": "Answer",
+          "body": "The hard disk: option (A)."
         }
       ],
       "answer": {
@@ -988,12 +1068,20 @@
       ],
       "steps": [
         {
-          "title": "PC-relative",
-          "body": "Effective address $=\\text{PC}+\\text{offset}$. Moving the whole program shifts PC and the target by the same amount, so the offset, and hence the code, stays identical."
+          "title": "PC relative",
+          "body": "The address is given as a distance from the present instruction. If the whole program moves, the distance stays the same. Nothing has to be changed."
         },
         {
-          "title": "Other modes",
-          "body": "Indirect and indexed addressing hold absolute addresses that must be patched. Base-register addressing also relocates, but needs the base register to be loaded with the new start address, i.e. some setup change."
+          "title": "Base register",
+          "body": "The code stays the same too, but somebody must put the new start address in the register."
+        },
+        {
+          "title": "Indirect and indexed",
+          "body": "They use full addresses, which become wrong after moving."
+        },
+        {
+          "title": "Answer",
+          "body": "Option (D)."
         }
       ],
       "answer": {
@@ -1098,12 +1186,16 @@
       ],
       "steps": [
         {
-          "title": "Recurrence",
-          "body": "Let $d^{(k)}_{ij}$ be the shortest $i\\to j$ distance using only vertices $1..k$ as intermediates:\n$$d^{(k)}_{ij}=\\min\\left(d^{(k-1)}_{ij},\\; d^{(k-1)}_{ik}+d^{(k-1)}_{kj}\\right)$$"
+          "title": "Idea of the method",
+          "body": "Allow more and more vertices as stops in between. The best way from $i$ to $j$ with stop $k$ allowed is the old one, or the way through $k$: $d_{ij} = \\min(d_{ij},\\ d_{ik} + d_{kj})$."
         },
         {
-          "title": "Why it is DP",
-          "body": "Each table $d^{(k)}$ reuses the overlapping subproblems stored in $d^{(k-1)}$, filled bottom-up in $O(V^3)$ — this is dynamic programming."
+          "title": "What kind of method is this?",
+          "body": "Small results are stored in a table and used again for larger ones: **dynamic programming**."
+        },
+        {
+          "title": "Answer",
+          "body": "Option (A). This is the Floyd–Warshall algorithm."
         }
       ],
       "answer": {
@@ -1150,12 +1242,20 @@
       ],
       "steps": [
         {
-          "title": "Match each complexity",
-          "body": "| Complexity | Algorithm |\n|---|---|\n| $O(\\log n)$ | 3. Binary search |\n| $O(n)$ | 1. Selection (median-of-medians / k-th element) |\n| $O(n\\log n)$ | 4. Merge sort |\n| $O(n^2)$ | 2. Insertion sort |"
+          "title": "Binary search",
+          "body": "It halves the list in each step: $O(\\log n)$. So A–3."
         },
         {
-          "title": "Read the option",
-          "body": "A–3, B–1, C–4, D–2 is option (B)."
+          "title": "Selection",
+          "body": "Finding the $k$-th smallest element can be done in linear time, $O(n)$. So B–1."
+        },
+        {
+          "title": "The two sorts",
+          "body": "Merge sort takes $O(n \\log n)$: C–4. Insertion sort takes $O(n^2)$: D–2."
+        },
+        {
+          "title": "Answer",
+          "body": "A–3, B–1, C–4, D–2: option (B). \"Selection\" here is not selection sort."
         }
       ],
       "answer": {
@@ -1200,12 +1300,16 @@
       ],
       "steps": [
         {
-          "title": "Count per length",
-          "body": "A substring of length $\\ell$ is fixed by its starting position, which can be $1,2,\\dots,n-\\ell+1$, so there are $n-\\ell+1$ of them."
+          "title": "Substrings of one length",
+          "body": "A substring of length $\\ell$ can start at positions $1$ to $n - \\ell + 1$: $n - \\ell + 1$ substrings."
         },
         {
-          "title": "Sum over all lengths",
-          "body": "$$\\sum_{\\ell=1}^{n}(n-\\ell+1)=n+(n-1)+\\dots+1=\\frac{n(n+1)}{2}$$"
+          "title": "Add over all lengths",
+          "body": "$n + (n-1) + \\dots + 1 = \\dfrac{n(n+1)}{2}$, option (D)."
+        },
+        {
+          "title": "Check",
+          "body": "\"abc\" has a, b, c, ab, bc, abc: $6 = \\frac{3 \\cdot 4}{2}$. This counts substrings by position, so equal letters count separately."
         }
       ],
       "answer": {
@@ -1252,12 +1356,28 @@
       ],
       "steps": [
         {
-          "title": "Counterexample for (B)",
-          "body": "Tree 1: root $a$ with **left** child $b$. Tree 2: root $a$ with **right** child $b$.\nBoth have preorder $a\\,b$ and postorder $b\\,a$, yet they are different trees — so preorder + postorder do not determine a binary tree uniquely."
+          "title": "(B) with an example",
+          "body": "The root $a$ with only a **left** child $b$, and the root $a$ with only a **right** child $b$. Both have the preorder $ab$ and the postorder $ba$. So the tree is not unique: false."
         },
         {
-          "title": "Other statements are true",
-          "body": "- (A) Every tree on $n$ nodes has $n-1$ edges.\n- (C) In a full (\"complete\" in the old sense) binary tree each internal node has 2 children: edges $=2i = (i+L)-1 \\Rightarrow L=i+1$.\n- (D) Levels $0..h$ hold at most $1+2+\\dots+2^h=2^{h+1}-1$ nodes."
+          "title": "What is needed",
+          "body": "Inorder together with preorder or postorder."
+        },
+        {
+          "title": "(A)",
+          "body": "Each node except the root has exactly one edge above it. True."
+        },
+        {
+          "title": "(C)",
+          "body": "Each inner node has two children, so there is one leaf more than inner nodes. True."
+        },
+        {
+          "title": "(D)",
+          "body": "$1 + 2 + 4 + \\dots + 2^h = 2^{h+1} - 1$. True."
+        },
+        {
+          "title": "Answer",
+          "body": "Option (B)."
         }
       ],
       "answer": {
@@ -1303,12 +1423,16 @@
       ],
       "steps": [
         {
-          "title": "Who loads whom",
-          "body": "Assembler, linker and compiler are themselves programs that must be loaded before they run. The loader is what places them (and user programs) into main memory."
+          "title": "Ask who loads whom",
+          "body": "An assembler, a linker and a compiler are ordinary programs. Each of them must be brought into memory before it runs."
         },
         {
-          "title": "Conclusion",
-          "body": "So the loader is the system software that must be resident at all times; the others can be brought in on demand."
+          "title": "Who does that?",
+          "body": "The loader. So the loader itself must already be there."
+        },
+        {
+          "title": "Answer",
+          "body": "Loader: option (C)."
         }
       ],
       "answer": {
@@ -1352,12 +1476,16 @@
       ],
       "steps": [
         {
-          "title": "Hierarchy",
-          "body": "$$\\text{SLR}(1)\\subsetneq\\text{LALR}(1)\\subsetneq\\text{CLR}(1)$$\nLALR is obtained by merging CLR states with the same core; merging can introduce reduce–reduce conflicts, so some CLR grammars are not LALR."
+          "title": "The order",
+          "body": "SLR is weaker than LALR, and LALR is weaker than canonical LR."
         },
         {
-          "title": "Pick the true statement",
-          "body": "Canonical LR is strictly more powerful than LALR — option (C)."
+          "title": "Why LALR is weaker",
+          "body": "It joins states of the canonical LR parser that differ only in their lookaheads. This saves space, but it can bring in new conflicts."
+        },
+        {
+          "title": "Answer",
+          "body": "Option (C). (A) and (B) turn the order round."
         }
       ],
       "answer": {
@@ -1403,12 +1531,16 @@
       ],
       "steps": [
         {
-          "title": "Where type checks live",
-          "body": "Types are computed as attributes (e.g. $E.type$) by semantic rules attached to productions; these rules are evaluated in syntax-directed translation (the semantic-analysis phase)."
+          "title": "What each phase sees",
+          "body": "Lexical analysis sees only single tokens. Syntax analysis checks only the grammar."
         },
         {
-          "title": "Conclusion",
-          "body": "Option (C), syntax directed translation."
+          "title": "What type checking needs",
+          "body": "The type of each part of an expression, for example that both sides of `+` are numbers. Types are attributes computed by rules attached to the grammar."
+        },
+        {
+          "title": "Where those rules run",
+          "body": "Evaluating rules attached to productions is **syntax directed translation**: option (C). Code optimization comes later and needs correct types already."
         }
       ],
       "answer": {
@@ -1450,12 +1582,16 @@
       ],
       "steps": [
         {
-          "title": "Prefix sums",
-          "body": "| Module | Length | Relocation constant |\n|---|---|---|\n| 1 | 200 | $0$ |\n| 2 | 800 | $0+200=200$ |\n| 3 | 600 | $200+800=1000$ |\n| 4 | 500 | $1000+600=1600$ |"
+          "title": "What a relocation constant is",
+          "body": "Each module was written as if it starts at address $0$. The constant is the address where it really starts, and it is added to its addresses."
+        },
+        {
+          "title": "Place the modules",
+          "body": "The first starts at $0$. The second starts after it, at $200$. The third starts at $200 + 800 = 1000$. The fourth starts at $1000 + 600 = 1600$."
         },
         {
           "title": "Answer",
-          "body": "0, 200, 1000, 1600 — option (B)."
+          "body": "$0, 200, 1000, 1600$: option (B). The last length ($500$) is not needed."
         }
       ],
       "answer": {
@@ -1497,12 +1633,20 @@
       ],
       "steps": [
         {
-          "title": "What spooling is for",
-          "body": "A printer cannot interleave jobs, so each job writes to a spool file on disk and the spooler prints the files one after another."
+          "title": "Why a printer is spooled",
+          "body": "It can print only one job at a time, but many jobs want to print. So each job writes its output to a file on the disk."
         },
         {
-          "title": "Match",
-          "body": "An output device printing the output of a number of jobs is the spooled device — option (B)."
+          "title": "What happens next",
+          "body": "A program called the spooler sends these files to the printer one after another."
+        },
+        {
+          "title": "Answer",
+          "body": "An output device that prints the output of a number of jobs: option (B)."
+        },
+        {
+          "title": "Why not the others",
+          "body": "A terminal works with one user directly. The other two are parts of memory management."
         }
       ],
       "answer": {
@@ -1544,12 +1688,16 @@
       ],
       "steps": [
         {
-          "title": "Definition",
-          "body": "A race condition occurs when several processes access shared data concurrently and the final result depends on the order (speed) in which they execute."
+          "title": "What the question describes",
+          "body": "Several processes work on shared data, and the result depends on who comes first."
         },
         {
-          "title": "Answer",
-          "body": "The result depends on which process wins the \"race\" to the shared data, so this is a race condition — option (B)."
+          "title": "Name",
+          "body": "This is a **race condition**: option (B)."
+        },
+        {
+          "title": "The others",
+          "body": "In a deadlock the processes wait for ever and give no result. Cycle stealing is a way of doing DMA."
         }
       ],
       "answer": {
@@ -1591,12 +1739,20 @@
       ],
       "steps": [
         {
-          "title": "Effect of each operation",
-          "body": "P (wait): $S \\leftarrow S-1$ (blocks only if the value would go below 0). V (signal): $S \\leftarrow S+1$. Even if all 6 P's come first the value is $10-6=4\\ge0$, so nothing blocks."
+          "title": "Effect of P",
+          "body": "Each P (wait) lowers the value by $1$."
         },
         {
-          "title": "Apply the operations",
-          "body": "$$S = 10 - 6\\times1 + 4\\times1 = 10-6+4 = 8$$"
+          "title": "Effect of V",
+          "body": "Each V (signal) raises it by $1$."
+        },
+        {
+          "title": "Can a P block?",
+          "body": "No. Even if all six P come first, the value is $10 - 6 = 4$, which is not negative."
+        },
+        {
+          "title": "Result",
+          "body": "$10 - 6 + 4 = 8$, option (B)."
         }
       ],
       "answer": {
@@ -1693,12 +1849,20 @@
       ],
       "steps": [
         {
-          "title": "What the join keeps",
-          "body": "A pair $(t_1,t_2)$ survives iff $t_1.A=t_2.C$ and $t_1.B=t_2.D$, i.e. $t_1$ and $t_2$ are the same tuple of values."
+          "title": "What the join tests",
+          "body": "A pair of rows is kept if $A = C$ **and** $B = D$. So the row of $R_1$ and the row of $R_2$ have the same values."
         },
         {
-          "title": "Result",
-          "body": "The surviving tuples are those occurring in both relations, so (projecting the duplicated columns away) the result is $R_1\\cap R_2$."
+          "title": "What this means",
+          "body": "A row appears in the result only if it is in both relations. That is the intersection."
+        },
+        {
+          "title": "Answer",
+          "body": "$R_1 \\cap R_2$, option (D)."
+        },
+        {
+          "title": "Remark",
+          "body": "Strictly, the join shows each value twice (columns $A, B, C, D$). Removing the copies gives exactly the intersection."
         }
       ],
       "answer": {
@@ -1744,12 +1908,20 @@
       ],
       "steps": [
         {
-          "title": "Why 3NF",
-          "body": "3NF removes most update anomalies, and every schema has a lossless-join, dependency-preserving 3NF decomposition (BCNF cannot always preserve dependencies; 4NF/5NF address rare multivalued/join dependencies)."
+          "title": "What we want",
+          "body": "Little redundancy, no loss of information in joins, and dependencies that are easy to check."
+        },
+        {
+          "title": "3NF gives all of it",
+          "body": "Every relation can be split into 3NF so that joins are lossless **and** all dependencies are kept."
+        },
+        {
+          "title": "The others",
+          "body": "2NF still has too much redundancy. Higher forms help only in special cases, and already BCNF may lose dependencies."
         },
         {
           "title": "Answer",
-          "body": "Because 3NF balances anomaly removal with dependency preservation, it is the form considered adequate — option (D)."
+          "body": "3NF: option (D)."
         }
       ],
       "answer": {
@@ -1791,12 +1963,16 @@
       ],
       "steps": [
         {
-          "title": "Sort by each field",
-          "body": "Records numbered 1 Rama, 2 Abdul, 3 Jeniffer, 4 Maya, 5 Dev.\n\n| Field | Sorted values | Record order |\n|---|---|---|\n| Age | 22, 24, 27, 28, 32 | 2, 5, 1, 3, 4 |\n| Name | Abdul, Dev, Jeniffer, Maya, Rama | 2, 5, 3, 4, 1 |\n| Occupation | CON, DOC, ENG, MUS, SER | **1, 3, 2, 5, 4** |\n| Category | A, A, B, C, D | 1, 2, 3, 5, 4 |"
+          "title": "Idea",
+          "body": "The index lists the record numbers in the order of the sorted field. Records: 1 Rama, 2 Abdul, 3 Jeniffer, 4 Maya, 5 Dev."
         },
         {
-          "title": "Match",
-          "body": "Only Occupation gives 1, 3, 2, 5, 4 — option (C)."
+          "title": "Sort by each field",
+          "body": "- Age: 2, 5, 1, 3, 4\n- Name: 2, 5, 3, 4, 1\n- Occupation (CON, DOC, ENG, MUS, SER): **1, 3, 2, 5, 4**\n- Category: 1, 2, 3, 5, 4"
+        },
+        {
+          "title": "Answer",
+          "body": "Occupation: option (C)."
         }
       ],
       "answer": {
@@ -1891,12 +2067,20 @@
       ],
       "steps": [
         {
-          "title": "Factor-theorem view",
-          "body": "Put $a=b$: rows 1 and 2 become identical ($1,a,ac$ twice), so $\\Delta=0$. Hence $(a-b)$ divides $\\Delta$; similarly $(b-c)$ and $(c-a)$."
+          "title": "Idea",
+          "body": "$(a - b)$ is a factor if the determinant becomes $0$ when $a = b$."
         },
         {
-          "title": "Explicit value",
-          "body": "$R_2-R_1=(0,\\;b-a,\\;c(a-b))=(b-a)(0,1,-c)$ and $R_3-R_1=(0,\\;c-a,\\;b(a-c))=(c-a)(0,1,-b)$.\n$$\\Delta=(b-a)(c-a)\\begin{vmatrix}1&-c\\\\1&-b\\end{vmatrix}=(b-a)(c-a)(c-b)$$"
+          "title": "Test",
+          "body": "With $a = b$ the first row is $1, a, ac$ and the second is $1, a, ca$. Two equal rows give $0$. So $(a - b)$ is a factor."
+        },
+        {
+          "title": "Answer",
+          "body": "Option (B)."
+        },
+        {
+          "title": "In full",
+          "body": "$\\Delta = (a - b)(b - c)(c - a)$. It has no other factor, so $a + b$, $a + b + c$ and $abc$ are wrong."
         }
       ],
       "answer": {
@@ -1994,11 +2178,19 @@
       "steps": [
         {
           "title": "Set up",
-          "body": "$$|E\\cup H\\cup K|=|E|+|H|+|K|-|E\\cap H|-|H\\cap K|-|K\\cap E|+|E\\cap H\\cap K|$$"
+          "body": "Let $x$ people speak all three languages. Everyone in the room is taken to speak at least one, so the union of the three groups is $28$."
         },
         {
-          "title": "Substitute",
-          "body": "$$28 = 18+15+22-9-11-13+x = 55-33+x = 22+x$$\n$$x = 28-22 = 6$$"
+          "title": "Inclusion–exclusion",
+          "body": "$$|E \\cup H \\cup K| = |E| + |H| + |K| - |E \\cap H| - |H \\cap K| - |K \\cap E| + x$$ We add the groups, remove the pairs counted twice, and add back those removed once too often."
+        },
+        {
+          "title": "Put in the numbers",
+          "body": "$28 = 18 + 15 + 22 - 9 - 11 - 13 + x = 22 + x$."
+        },
+        {
+          "title": "Solve",
+          "body": "$x = 6$, option (D)."
         }
       ],
       "answer": {
@@ -2070,7 +2262,7 @@
           }
         }
       ],
-      "shortcut": "The good endings are `00` and `11`. Write down every different start of them: ε, `0`, `1`, `00`, `11`. That is 5 states.\n\n- **Works when:** the endings need different things to finish, as here.\n- **Fails when:** endings differ only at the front. For `01` and `11` the list has 5 names, but only the last symbol and “at least 2 symbols” matter: 3 states.",
+      "shortcut": "The good endings are `00` and `11`. Write down every different start of them: ε, `0`, `1`, `00`, `11`. That is 5 states.\n\n- **Works when:** the two endings finish with different symbols, as here.\n- **Fails when:** they finish with the same symbol. For `01` and `11` the list has 5 names, but only the last symbol and “at least 2 symbols” matter: 3 states.",
       "animation": {
         "kind": "automaton",
         "layout": "circle",
@@ -2401,12 +2593,20 @@
       ],
       "steps": [
         {
-          "title": "What formatting does",
-          "body": "Formatting writes the identification information (track number, sector number, sync/address marks, CRC) for every sector on every track so the controller can locate sectors later."
+          "title": "A new disk",
+          "body": "It is only a magnetic surface. The controller could not find any sector on it."
         },
         {
-          "title": "Eliminate the rest",
-          "body": "Arranging data contiguously is defragmentation; writing the directory/erasing the system area are at most side-effects of high-level formatting, not its definition."
+          "title": "Formatting",
+          "body": "It writes marks and numbers for all tracks and sectors. With them the controller finds its way later."
+        },
+        {
+          "title": "The others",
+          "body": "(A) describes defragmentation. The directory (B) is part of the file system, which is set up on top of it."
+        },
+        {
+          "title": "Answer",
+          "body": "Option (D)."
         }
       ],
       "answer": {
@@ -2449,12 +2649,16 @@
       ],
       "steps": [
         {
-          "title": "Physical address width",
-          "body": "Physical address $=\\text{segment}\\times16+\\text{offset}$ gives a 20-bit address on lines $A_0$–$A_{19}$."
+          "title": "How the 8086 makes an address",
+          "body": "Its registers have only $16$ bits, so it joins two of them: physical address $=$ segment $\\times 16 +$ offset."
+        },
+        {
+          "title": "Width of the result",
+          "body": "Multiplying by $16$ shifts the segment by $4$ bits, giving a $20$-bit address on lines $A_0$ to $A_{19}$."
         },
         {
           "title": "Size",
-          "body": "$2^{20}=1\\,048\\,576$ bytes $=1$ MB."
+          "body": "$2^{20} = 1{,}048{,}576$ bytes $= 1$ MB, option (A). $64$ KB is the size of one segment only."
         }
       ],
       "answer": {
@@ -2499,12 +2703,20 @@
       ],
       "steps": [
         {
-          "title": "Count children",
-          "body": "With $x$ internal nodes each having $n$ children, the number of non-root nodes is $nx$, so total nodes $N=nx+1$."
+          "title": "Count the nodes that are children",
+          "body": "Each of the $x$ internal nodes has exactly $n$ children, so there are $nx$ children."
         },
         {
-          "title": "Leaves",
-          "body": "$L=N-x=nx+1-x=x(n-1)+1$."
+          "title": "Count all nodes",
+          "body": "Every node except the root is somebody's child, so the total is $nx + 1$."
+        },
+        {
+          "title": "Subtract the internal nodes",
+          "body": "Leaves $= (nx + 1) - x = x(n - 1) + 1$, option (A)."
+        },
+        {
+          "title": "Check",
+          "body": "For $n = 2$ and $x = 1$ (a root with two leaves) the formula gives $2$."
         }
       ],
       "answer": {
@@ -2715,12 +2927,16 @@
       ],
       "steps": [
         {
-          "title": "Formula",
-          "body": "$\\text{addr}(A[i][j])=100+[(i-1)\\times15+(j-1)]\\times1$"
+          "title": "Skip the full rows",
+          "body": "In row-major order the rows are stored one after another, $15$ elements each. Before row $i$ there are $i - 1$ full rows, which is $15(i - 1)$ elements."
         },
         {
-          "title": "Simplify",
-          "body": "$=100+15i-15+j-1=15i+j+84$."
+          "title": "Skip inside the row",
+          "body": "Before column $j$ there are $j - 1$ elements of row $i$."
+        },
+        {
+          "title": "Add to the start address",
+          "body": "Each element takes one location: $$100 + 15(i - 1) + (j - 1) = 100 + 15i - 15 + j - 1 = 15i + j + 84$$ Check: $i = j = 1$ gives $15 + 1 + 84 = 100$ ✓. Option (A)."
         }
       ],
       "answer": {
@@ -2763,12 +2979,20 @@
       ],
       "steps": [
         {
-          "title": "Non-local access",
-          "body": "With access links, reaching a variable $k$ levels out costs $k$ pointer hops."
+          "title": "The slow way",
+          "body": "A nested procedure can reach a variable of an outer procedure through access links. If the variable is $k$ levels out, $k$ links must be followed."
         },
         {
-          "title": "Display",
-          "body": "A display keeps one pointer per nesting level, so the variable is found with one array index plus offset — exactly \"an array of pointers to activation records\"."
+          "title": "The fast way",
+          "body": "Keep an array with one pointer for each nesting level. Entry $i$ points to the current activation record of level $i$. One look in the array is enough."
+        },
+        {
+          "title": "Name",
+          "body": "This array is the **display**: option (C)."
+        },
+        {
+          "title": "Do not confuse",
+          "body": "The activation tree shows which procedure called which. It is not used to reach variables."
         }
       ],
       "answer": {
@@ -2811,12 +3035,16 @@
       "given": "| Node | Size |\n|---|---|\n| Root | 2 KB |\n| A, B, C | 4, 6, 8 KB |\n| D, E (under A) | 6, 8 KB |\n| F (under B) | 2 KB |\n| G (under C) | 4 KB |",
       "steps": [
         {
-          "title": "Path sums",
-          "body": "Root–A–D: $2+4+6=12$\n\nRoot–A–E: $2+4+8=14$\n\nRoot–B–F: $2+6+2=10$\n\nRoot–C–G: $2+8+4=14$"
+          "title": "How overlays work",
+          "body": "Only the modules on one path from the root need to be in memory together. Modules on other branches can replace each other."
         },
         {
-          "title": "Maximum",
-          "body": "Largest path $=14$ KB, so a 14 KB partition suffices to load and run the program."
+          "title": "Size of each path",
+          "body": "Root–A–D: $2 + 4 + 6 = 12$. Root–A–E: $2 + 4 + 8 = 14$. Root–B–F: $2 + 6 + 2 = 10$. Root–C–G: $2 + 8 + 4 = 14$."
+        },
+        {
+          "title": "Take the largest",
+          "body": "The partition must hold the biggest path: $14$ KB, option (B)."
         }
       ],
       "answer": {
@@ -2913,12 +3141,16 @@
       ],
       "steps": [
         {
-          "title": "Fault rate",
-          "body": "Fault probability per instruction $=1/k$."
+          "title": "Look at k instructions together",
+          "body": "On average exactly one of them causes a page fault. Without the fault they would take $k \\cdot i$ microseconds, and the fault adds $j$."
         },
         {
-          "title": "Effective time",
-          "body": "$T=i+\\dfrac{1}{k}\\,j=i+\\dfrac{j}{k}$ microseconds."
+          "title": "Divide by k",
+          "body": "$$\\frac{k \\cdot i + j}{k} = i + \\frac{j}{k}$$ This is option (A)."
+        },
+        {
+          "title": "Check the size",
+          "body": "If faults are very rare ($k$ large) the time goes to $i$. If every instruction faults ($k = 1$) it is $i + j$. Both make sense."
         }
       ],
       "answer": {
@@ -2962,12 +3194,24 @@
       ],
       "steps": [
         {
-          "title": "Valid rewrites",
-          "body": "**A**: selections commute, $\\sigma_{C_1}\\sigma_{C_2}=\\sigma_{C_2}\\sigma_{C_1}$.\n\n**B**: the l.h.s. is only defined if $C_1$ uses attributes in $A_1$, so $\\pi_{A_1}\\sigma_{C_1}$ gives the same result.\n\n**C**: selection distributes over union."
+          "title": "(A)",
+          "body": "The order of two selections does not matter. Correct."
         },
         {
-          "title": "Invalid rewrite",
-          "body": "**D**: $\\pi_{A_2}(\\sigma_{C_1}(R_1))$ is always defined, but on the r.h.s. $\\pi_{A_2}$ drops all attributes except $A_2$; if $C_1$ refers to $A_1\\ne A_2$, $\\sigma_{C_1}$ can no longer be evaluated. So D is incorrect in general."
+          "title": "(B)",
+          "body": "On the left side the condition can only use $A_1$, because nothing else is left. Then the exchange is allowed. Correct."
+        },
+        {
+          "title": "(C)",
+          "body": "We may select before or after the union. Correct."
+        },
+        {
+          "title": "(D)",
+          "body": "On the left side the condition may use **any** attribute. On the right side only $A_2$ is left. If $C_1$ needs $A_1$, it can no longer be tested. Incorrect."
+        },
+        {
+          "title": "Answer",
+          "body": "Option (D)."
         }
       ],
       "answer": {
@@ -3554,12 +3798,20 @@
       ],
       "steps": [
         {
-          "title": "Symmetry",
-          "body": "$g(x) = x\\cos x$ gives $g(-x) = (-x)\\cos(-x) = -x\\cos x = -g(x)$, so $\\int_{-\\pi}^{\\pi} g = 0$."
+          "title": "Look at the limits",
+          "body": "They are symmetric: from $-\\pi$ to $\\pi$. So check whether the function is odd or even."
         },
         {
-          "title": "By parts",
-          "body": "$\\int x\\cos x\\,dx = x\\sin x + \\cos x$. So $[x\\sin x + \\cos x]_{-\\pi}^{\\pi} = (0 + (-1)) - (0 + (-1)) = 0$."
+          "title": "Test the function",
+          "body": "$(-x)\\cos(-x) = -x\\cos x$, so it is odd."
+        },
+        {
+          "title": "Answer",
+          "body": "The areas on the two sides cancel: the integral is $0$."
+        },
+        {
+          "title": "Check by integrating",
+          "body": "$\\int x\\cos x\\,dx = x\\sin x + \\cos x$. Its value is $-1$ at both $\\pi$ and $-\\pi$, so the difference is $0$."
         }
       ],
       "answer": {
@@ -3672,12 +3924,20 @@
       ],
       "steps": [
         {
-          "title": "Block $\\{a,b,c\\}$",
-          "body": "$\\{a,b,c\\}^2$ gives $3^2 = 9$ pairs: $(a,a),(a,b),(a,c),(b,a),(b,b),(b,c),(c,a),(c,b),(c,c)$."
+          "title": "Rule",
+          "body": "In the relation made from a partition, two elements are related exactly when they are in the same block."
         },
         {
-          "title": "Block $\\{d\\}$ and union",
-          "body": "$\\{d\\}^2 = \\{(d,d)\\}$. Total $9 + 1 = 10$ ordered pairs."
+          "title": "Block {a, b, c}",
+          "body": "Every element is related to every element, itself included: $(a,a),(a,b),(a,c),(b,a),(b,b),(b,c),(c,a),(c,b),(c,c)$, which is $3^2 = 9$ pairs."
+        },
+        {
+          "title": "Block {d}",
+          "body": "Only $(d,d)$: $1$ pair."
+        },
+        {
+          "title": "Together",
+          "body": "The relation has the $9 + 1 = 10$ pairs listed above."
         }
       ],
       "answer": {
@@ -3694,8 +3954,12 @@
       ],
       "steps": [
         {
-          "title": "Arcs from the 10 pairs",
-          "body": "Loops at $a, b, c, d$ (4 arcs). Opposite arcs $a \\leftrightarrow b$, $a \\leftrightarrow c$, $b \\leftrightarrow c$ (6 arcs). Nothing joins $d$ to the others.",
+          "title": "From a partition to a relation",
+          "body": "Two elements are related when they are in the same block. So $a, b, c$ are all related to each other, and $d$ only to itself."
+        },
+        {
+          "title": "Count the arrows",
+          "body": "A loop at each of the $4$ vertices. Between $a$ and $b$, $a$ and $c$, $b$ and $c$ there are arrows both ways: $6$. Together $10$, which is $3^2 + 1^2$.",
           "scene": {
             "edgeTones": {
               "a>b": "accent",
@@ -3709,8 +3973,8 @@
           }
         },
         {
-          "title": "Shape",
-          "body": "The graph has two components, one per block: a complete symmetric cluster on $\\{a,b,c\\}$ with loops, and the single looped vertex $d$ — the picture of the partition $\\Pi_1$.",
+          "title": "What the graph looks like",
+          "body": "It has two separate pieces, one for each block: the three vertices $a, b, c$ joined in all ways, and $d$ alone with its loop.",
           "scene": {
             "tones": {
               "a": "cat1",
@@ -4581,12 +4845,20 @@
       ],
       "steps": [
         {
-          "title": "Structure",
-          "body": "Root + minimal AVL tree of height $h-1$ + minimal AVL tree of height $h-2$ (heights may differ by at most 1)."
+          "title": "What the smallest tree looks like",
+          "body": "It has a root. To have height $h$, one subtree must have height $h - 1$."
+        },
+        {
+          "title": "The other subtree",
+          "body": "In an AVL tree the two heights may differ by $1$. To save nodes we take height $h - 2$. Both subtrees are as small as possible too."
         },
         {
           "title": "Recurrence",
-          "body": "Height = edges on the longest root–leaf path (single node has height 0):\n\n$$N(h) = N(h-1) + N(h-2) + 1,\\quad N(0) = 1,\\ N(1) = 2$$\n\nThis gives $N(h) = F_{h+3} - 1$ (Fibonacci)."
+          "body": "$N(h) = N(h-1) + N(h-2) + 1$, with $N(0) = 1$ and $N(1) = 2$."
+        },
+        {
+          "title": "Check",
+          "body": "$N(2) = 2 + 1 + 1 = 4$: a root with two children, one of which has a child."
         }
       ],
       "answer": {
@@ -4606,12 +4878,20 @@
       ],
       "steps": [
         {
-          "title": "Iterate",
-          "body": "$N(2) = 2+1+1 = 4$\n\n$N(3) = 4+2+1 = 7$\n\n$N(4) = 7+4+1 = 12$\n\n$N(5) = 12+7+1 = 20$\n\n$N(6) = 20+12+1 = 33$\n\n$N(7) = 33+20+1 = 54$\n\n$N(8) = 54+33+1 = 88$"
+          "title": "Rule",
+          "body": "The smallest AVL tree of height $h$ has a root, one smallest tree of height $h - 1$ and one of height $h - 2$: $N(h) = N(h-1) + N(h-2) + 1$."
+        },
+        {
+          "title": "Start",
+          "body": "A single node has height $0$: $N(0) = 1$, $N(1) = 2$."
+        },
+        {
+          "title": "Go on",
+          "body": "$N(2) = 4$, $N(3) = 7$, $N(4) = 12$, $N(5) = 20$, $N(6) = 33$, $N(7) = 54$."
         },
         {
           "title": "Answer",
-          "body": "Smallest AVL tree of height 8 has **88** nodes (height in edges). With height counted in levels it would be $N(8) = 54$."
+          "body": "$N(8) = 54 + 33 + 1 = 88$. (If the height were counted in levels, it would be $54$.)"
         }
       ],
       "answer": {
@@ -4631,12 +4911,20 @@
       ],
       "steps": [
         {
-          "title": "Build",
-          "body": "Let $L = (a+b+\\dots+z+A+\\dots+Z)$, $D = (0+1+\\dots+9)$. First character: $L$. Remaining $0$–$5$ characters, each $L$ or $D$: $(L+D+\\epsilon)^5$."
+          "title": "First character",
+          "body": "It must be a letter: $L$, where $L$ stands for any letter."
         },
         {
-          "title": "Expression",
-          "body": "$$L\\,(L+D+\\epsilon)^5 \\;=\\; L\\big(\\epsilon + (L+D) + (L+D)^2 + \\dots + (L+D)^5\\big)$$"
+          "title": "Other characters",
+          "body": "There can be $0$ to $5$ more, each a letter or a digit. One such place, which may be empty, is $(L + D + \\epsilon)$."
+        },
+        {
+          "title": "Join",
+          "body": "$$L\\,(L + D + \\epsilon)^5$$"
+        },
+        {
+          "title": "Check",
+          "body": "With all five places empty we get one letter. With all filled we get six characters."
         }
       ],
       "answer": {
@@ -4656,12 +4944,20 @@
       ],
       "steps": [
         {
-          "title": "FIRST and FOLLOW",
-          "body": "| Non-terminal | FIRST | FOLLOW |\n|---|---|---|\n| Program | begin | \\$ |\n| X | d, s | end |\n| Y | semi, ε | end |\n\nFOLLOW(X) = {end} (from Program), FOLLOW(Y) = FOLLOW(X) = {end} (Y ends X → sY)."
+          "title": "With what can each side begin?",
+          "body": "- Program: `begin`\n- X: `d` or `s`\n- Y: `semi`, or it is empty"
         },
         {
-          "title": "Table",
-          "body": "| | begin | d | s | semi | end |\n|---|---|---|---|---|---|\n| Program | Program → begin d semi X end | | | | |\n| X | | X → d semi X | X → sY | | |\n| Y | | | | Y → semi s Y | Y → ε |\n\nNo cell has two entries, confirming the grammar is LL(1)."
+          "title": "What can follow Y?",
+          "body": "Y stands at the end of X, and after X comes `end`. So the empty production goes under `end`."
+        },
+        {
+          "title": "The table",
+          "body": "- M[Program, begin]: Program $\\to$ begin d semi X end\n- M[X, d]: X $\\to$ d semi X\n- M[X, s]: X $\\to$ s Y\n- M[Y, semi]: Y $\\to$ semi s Y\n- M[Y, end]: Y $\\to \\varepsilon$"
+        },
+        {
+          "title": "Check",
+          "body": "All other entries are errors. No entry has two productions, so the grammar is really LL(1)."
         }
       ],
       "answer": {
@@ -4711,12 +5007,20 @@
       ],
       "steps": [
         {
-          "title": "Why SJF",
-          "body": "With jobs run back-to-back, the $i$-th job's completion adds its run time to every later job, so the total is $\\sum (n-i+1)\\,t_i$; it is minimised by running the shortest job first (exchange argument)."
+          "title": "Which rule?",
+          "body": "A long job at the front makes all the others wait. So run the shortest job first."
         },
         {
-          "title": "Order",
-          "body": "- $x \\le 3$: $x, 3, 5, 6$\n- $3 < x \\le 5$: $3, x, 5, 6$\n- $5 < x \\le 6$: $3, 5, x, 6$\n- $x > 6$: $3, 5, 6, x$"
+          "title": "Sort the known jobs",
+          "body": "$3, 5, 6$. Now put $x$ in its place."
+        },
+        {
+          "title": "Answer",
+          "body": "$x \\le 3$: $x, 3, 5, 6$. $3 < x \\le 5$: $3, x, 5, 6$. $5 < x \\le 6$: $3, 5, x, 6$. $x > 6$: $3, 5, 6, x$."
+        },
+        {
+          "title": "Why it is best",
+          "body": "If a longer job stands just before a shorter one, exchanging them lowers the sum of the times. So the best order is sorted."
         }
       ],
       "answer": {
@@ -4737,14 +5041,18 @@
       ],
       "steps": [
         {
-          "title": "Dependencies",
-          "body": "Edges: $S_1\\to S_2, S_1\\to S_3, S_1\\to S_4, S_1\\to S_5, S_2\\to S_4, S_3\\to S_5, S_4\\to S_5$. $S_1\\to S_4$ follows from $S_1\\to S_2\\to S_4$ and $S_1\\to S_5$ from $S_1\\to S_3\\to S_5$, so they need no extra code.",
+          "title": "Read the graph",
+          "body": "$S_1$ comes first. $S_4$ must wait for $S_2$. $S_5$ must wait for $S_3$ and $S_4$. The edges $S_1 \\to S_4$ and $S_1 \\to S_5$ follow from these.",
           "scene": {
             "edgeTones": {
               "S1>S4": "muted",
               "S1>S5": "muted"
             }
           }
+        },
+        {
+          "title": "What can run together",
+          "body": "$S_3$ on one side, and $S_2$ followed by $S_4$ on the other side."
         },
         {
           "title": "Program",
@@ -4760,6 +5068,10 @@
               "S1>S5": "muted"
             }
           }
+        },
+        {
+          "title": "Why it is right",
+          "body": "`parend` waits for both sides, so $S_5$ starts only after $S_3$ and $S_4$."
         }
       ],
       "answer": {
@@ -4841,12 +5153,20 @@
       ],
       "steps": [
         {
-          "title": "Sizes",
-          "body": "Free list: $F \\cdot D$ bits. Bit map: one bit per block $= 13$ bits (in general $B$ bits for $B$ blocks)."
+          "title": "Size of the free list",
+          "body": "It stores the address of each free block: $F$ addresses of $D$ bits each, $F \\cdot D$ bits."
+        },
+        {
+          "title": "Size of the bit map",
+          "body": "It has one bit for every block, free or not: $13$ bits."
         },
         {
           "title": "Condition",
-          "body": "Free list is smaller when $F\\cdot D < 13$ (generally $F \\cdot D < B$, i.e. $F/B < 1/D$)."
+          "body": "The free list is smaller when $F \\cdot D < 13$. For a disk with $B$ blocks the condition is $F \\cdot D < B$."
+        },
+        {
+          "title": "Meaning",
+          "body": "The free list is better only when few blocks are free."
         }
       ],
       "answer": {
@@ -4896,12 +5216,20 @@
       ],
       "steps": [
         {
-          "title": "FDs",
-          "body": "Book-id → Subject-Category, Name-of-Author; Name-of-Author → Nationality-of-Author."
+          "title": "Dependencies",
+          "body": "Book-id gives the subject and the author. The author gives the nationality."
         },
         {
-          "title": "Test",
-          "body": "Key is the single attribute Book-id, so no partial dependency → **2NF**. But Book-id → Name-of-Author → Nationality-of-Author is transitive (Nationality is non-prime and Author is not a superkey) → not 3NF."
+          "title": "Test 2NF",
+          "body": "The key is a single attribute, so nothing can depend on a part of it. 2NF holds."
+        },
+        {
+          "title": "Test 3NF",
+          "body": "Book-id gives the author, and the author gives the nationality. This is a chain through an attribute that is not a key. 3NF fails."
+        },
+        {
+          "title": "Answer",
+          "body": "The highest normal form is **2NF**."
         }
       ],
       "answer": {
@@ -4922,12 +5250,20 @@
       ],
       "steps": [
         {
-          "title": "FDs",
-          "body": "Name-of-Author → Nationality-of-Author, Author-address (author facts); (Name-of-Author, Book-title) → Book-id, Subject-Category."
+          "title": "Dependencies now",
+          "body": "The name of the author gives the nationality and the address of the author. The whole key (Name-of-Author, Book-title) gives the rest."
         },
         {
-          "title": "Test",
-          "body": "Nationality and Author-address are non-prime and depend on **part** of the key (Name-of-Author) → partial dependency → not 2NF. Attributes are atomic → **1NF**."
+          "title": "Test 2NF",
+          "body": "No other attribute may depend on only a **part** of the key. But nationality and address depend on the author's name alone. So 2NF fails."
+        },
+        {
+          "title": "Test 1NF",
+          "body": "All values are single values. It holds."
+        },
+        {
+          "title": "Answer",
+          "body": "The highest normal form is **1NF**. The address of an author would be stored again for each of the books."
         }
       ],
       "answer": {

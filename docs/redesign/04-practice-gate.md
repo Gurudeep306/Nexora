@@ -1891,20 +1891,19 @@ Desktop
 │ 16 Dec   Sectional · OS   14.67 / 25   59%   41 m   Report ›                  │
 └───────────────────────────────────────────────────────────────────────────────┘
 
-Builder (Sheet 560px desktop / full-screen Drawer phone)
+Builder (Sheet 560px desktop / 94dvh sheet on a phone), rebuilt 2026-12-22 (research/gate-mock-builder.md)
 ┌────────────────────────────────────────────┐
-│ Build a test                          ×    │
-│ 1 What    2 How                            │ steps as tabs (both reachable)
-│ From   All · Not tried · Mistakes · Weak   │
-│ Subjects  ☑ Operating systems  312         │ list with counts
-│ Years     1991 ━━━●━━━━━━●━ 2026            │
-│ Types     ☑ MCQ ☑ MSQ ☑ NAT                │
-│ Right %   any · under 30% · 30–60% · over 60% │ facts, not Easy/Medium/Hard
+│ Build a mock                          ×    │
+│ 1 Topics    2 Filters    3 Marks and time  │ steps as tabs (all reachable)
+│ ⌕ Find a subject or topic                  │
+│ ☑ Operating Systems              283   ⌄   │ a subject opens into its topics
+│    ☑ Deadlock                     32       │ counts follow the other filters
+│ ☐ Databases                      234   ›   │
 │ ───────────────────────────────            │
-│ Questions 20 ━━●━━   Time 55 min (GATE pace) │
-│ ☑ Negative marking   ☐ Strict GATE mode    │
-│ 20 questions · 55 min · from 312 matching  │ live summary line
-│                         [Start test]       │
+│ 2: questions from · your history · types · marks per question · years · figures · level · right %
+│ 3: total marks (5–100) or a number of questions · time · spread over topics · negative marking
+│ 25 marks · 16 questions · 45 min · from 283 matching │ live summary line
+│                         [Start mock]       │
 └────────────────────────────────────────────┘
 ```
 
@@ -1922,8 +1921,10 @@ Builder (Sheet 560px desktop / full-screen Drawer phone)
     shows the real interface; it does not grade answers." (https://gate2027.iitm.ac.in/mock_test_links).
   - Papers filtered by the paper menu (§3.0.2); IT papers under CSE.
   - Keys: `b` build, `f` full paper, `j`/`k` in tables, `Enter` sit/resume.
-  - URL: `?build=1&step=what|how&from=&subjects=&years=&types=&count=&minutes=` (a shared link opens
-    the builder filled in), `#papers`.
+  - URL: `?build=1&step=filters|size&subjects=&topics=os/deadlock&bank=&from=&types=&each=&years=&figures=
+    &level=&right=&marks=` (or `&count=`) `&minutes=&spread=&negative=` (a shared link opens the builder
+    filled in), `#papers`.
+  - "Mock by subject": a card per subject opens the builder on it (this replaced the Sectional row).
 - **States:** no history → that section is absent; resumable attempt → Resume row; error starting a
   paper → inline on that row "This paper couldn't be loaded. [Try again]"; unknown paper id in the URL
   → not-found page "No paper called cse-2024. Did you mean GATE CSE 2024 Set 1 or Set 2?" (ids are
