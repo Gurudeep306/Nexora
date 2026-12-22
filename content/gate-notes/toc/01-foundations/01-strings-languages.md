@@ -6,7 +6,7 @@ title: Strings, languages and the operations on them
 order: 1
 prerequisites: []
 pyq_topics: [toc/regular]
-est_minutes: 35
+est_minutes: 30
 difficulty: basic
 status: published
 needs_review: false
@@ -39,8 +39,11 @@ empty set.
 :::
 
 :::trick{#read-sets title="Read set notation with small numbers" depth="quick"}
-For $\{a^nb^n \mid n \ge 0\}$, put $n = 0, 1, 2$ and write the strings: $\varepsilon$, `ab`, `aabb`.
-Three strings show the pattern, and they are the first thing to test against the options.
+Put 0, 1 and 2 for the count and write the strings. Three strings show the pattern, and you can test the options with them.
+
+- **Works when:** one letter, such as $n$, sets every count.
+- **Fails when:** the counts are free, as in $a^ib^jc^k$ with $i = j$ or $j = k$. Equal values hide `abcc`, so try unequal ones.
+- **Example:** $\{a^nb^n \mid n \ge 0\}$ gives $\varepsilon$, `ab`, `aabb`.
 :::
 
 ## Three ways to combine languages
@@ -94,7 +97,16 @@ Length 1 gives only `a`, length 2 only `aa`, and so on up to `aaaaa`.
 If symbols can repeat, count different strings, not places. Then check whether $\varepsilon$ is
 counted: the two readings differ by exactly 1.
 :::
+:::trick{#two-blocks title="Two blocks of letters: multiply" depth="quick"}
+In a string $a^mb^n$, every substring keeps some of the a's and some of the b's. So there are $(m+1)(n+1)$ different substrings, with $\varepsilon$.
+
+- **Works when:** the string is one block of a letter, then one block of another.
+- **Fails when:** a letter comes back later. `aabaa` would give $3 \cdot 2 \cdot 3 = 18$, and the answer is 12.
+- **Example:** `aaabbbb` has $4 \cdot 5 = 20$.
+:::
 :::pyq{id="cse-1994-a-15" view="row" title="Substrings of a string of length n" tests="fig-substrings,trap-places" depth="quick"}
+:::
+:::pyq{id="cse-1998-a-23" view="row" title="The same count, asked again" tests="fig-substrings,trap-places" depth="quick"}
 :::
 :::practice{id="nx-toc-01-01-q01" view="row" title="Only length 3 or more" depth="quick"}
 :::
@@ -136,6 +148,13 @@ $\{\varepsilon\}\{a, b\}\{\varepsilon\} = \{a, b\}$
 $\varnothing^* = \{\varepsilon\}$ has **one** string. But $\varnothing^+ = \varnothing$, because plus needs at least
 one string to join.
 :::
+:::trick{#zero-one title="Write 0 and 1" depth="quick"}
+Write 0 for $\varnothing$ and 1 for $\{\varepsilon\}$. Joining is multiplying, union is adding, and $0^* = 1^* = 1$.
+
+- **Works when:** you clear products and stars with these two sets.
+- **Fails when:** you add. $1 + 1$ is 1, not 2, and $1 + a$ stays $\{\varepsilon, a\}$.
+- **Example:** $\varnothing a^* \cup \{\varepsilon\}b$ is $0 \cdot a^* + 1 \cdot b = b$.
+:::
 :::pyq{id="cse-2013-cs-8" view="row" title="An expression with ∅ and a star" tests="fig-empty,ex-empty,trap-empty-star" depth="quick"}
 :::
 :::practice{id="nx-toc-01-01-q04" view="row" title="Three small sets, one expression" depth="quick"}
@@ -170,6 +189,13 @@ All $a^ib^k$ with $k \ge i$. For example `abb` is in, and `aab` is not.
 :::
 ::::
 
+:::trick{#take-shortest title="Break the claim with one short string" depth="quick"}
+Take the shortest string of one set and a longer one of the other. If the claim ties the counts, this string breaks it.
+
+- **Works when:** each set has its own count.
+- **Fails when:** you take $\varepsilon$ from a set that starts at $n = 1$. `a` is not in $\{a^n \mid n \ge 1\}\{b^n \mid n \ge 1\}$, but `abb` is.
+- **Example:** $\varepsilon \cdot$ `b` $=$ `b` shows $a^*b^* \ne \{a^nb^n\}$.
+:::
 :::pyq{id="cse-2014-2-cs-15" view="row" title="Two claims about one product" tests="fig-dials,ex-dials" depth="quick"}
 :::
 :::practice{id="nx-toc-01-01-q06" view="row" title="How many strings in the product?" depth="quick"}
@@ -187,9 +213,20 @@ another piece. **One good cut is enough; to say no, every cut must fail.**
 :::strings{#fig-cut spec="toc-01-cut" depth="quick"}
 :::
 
-:::trick{#forced-cut title="Fast way: is the cut forced?" depth="quick"}
-Check whether any piece of $L$ is the beginning of another. If none is, only one piece can fit at each
-place. Cut once from the left: the first time you are stuck, the answer is no.
+:::trick{#forced-cut title="Is the cut forced?" depth="quick"}
+If no piece begins another, only one piece fits at each place. Cut once from the left. The first time you are stuck, the answer is no.
+
+- **Works when:** no piece of $L$ is the beginning of another.
+- **Fails when:** one is. With $\{a, ab, ba\}$, `aab` gets stuck after `a · a`, yet `a · ab` works.
+- **Example:** see the eleven symbols below.
+:::
+
+:::trick{#cut-from-right title="Or cut from the right" depth="quick"}
+Pieces begin each other? Check the ends. If no piece ends another, cut from the right end, and that cut is forced.
+
+- **Works when:** no piece of $L$ is the end of another.
+- **Fails when:** one is, as with $\{a, ab, ba\}$. Then try every cut.
+- **Example:** with $\{a, ab\}$, cut `abaab` from the right: `ab · a · ab`.
 :::
 
 ::::example{#ex-cut level="gate" title="Eleven symbols, one pass" depth="quick"}
@@ -215,47 +252,6 @@ No piece starts with `bb`, so the string is **not** in $L^*$.
 :::practice{id="nx-toc-01-01-q09" view="row" title="Count the strings of length 6" depth="quick"}
 :::
 
-## Powers, and when they stop growing
-
-**Spot it:** $L^0$, $L^i = L^{i-1}L$, and “the smallest $k$ with $L^k = L^{k+1}$”.
-
-Over one letter, a string is just its length. So joining strings means **adding lengths**. Draw a dot
-for each length and add one power at a time.
-
-:::strings{#fig-powers spec="toc-01-powers" depth="quick"}
-:::
-
-**Rule:** if $\varepsilon \in L$, each power contains the one before. Stop at the first that adds nothing.
-
-::::example{#ex-powers level="gate" title="It settles, but not at 0*" depth="quick"}
-$L = \{\varepsilon\} \cup \{0^n \mid n \ge 2\}$. Find the smallest $k$ with $L^k = L^{k+1}$.
-
-:::step{why="L⁰ is always {ε}. Never skip it."}
-$L^0 = \{\varepsilon\} \ne L^1$, so $k = 0$ fails.
-:::
-
-:::step{why="Add two lengths from 0, 2, 3, 4, … and look for something new."}
-Every sum is 0 or at least 2. So $L^2 = L^1$.
-:::
-
-:::answer
-$k = 1$. The length 1 never appears, so the powers settle without reaching $0^*$.
-:::
-::::
-
-:::trick{#machine-lengths title="When L is drawn as a machine" depth="quick"}
-Start at length 0 and add 1 for every arrow. Each time you stand on a double circle, that length is in
-$L$. Then work with the lengths.
-:::
-:::pyq{id="cse-2018-cs-52" view="row" title="The order of a language" tests="fig-powers,ex-powers,machine-lengths" depth="quick"}
-:::
-:::practice{id="nx-toc-01-01-q10" view="row" title="Remainders 1 and 2" depth="quick"}
-:::
-:::practice{id="nx-toc-01-01-q11" view="row" title="When is L⁺ the same as L*?" depth="quick"}
-:::
-:::practice{id="nx-toc-01-01-q12" view="row" title="Which language never settles?" depth="quick"}
-:::
-
 ## Now make one
 
 Work backwards: here is $L^*$, find $L$. If your set is wrong, you get the shortest string it gets
@@ -271,7 +267,6 @@ wrong.
 - Joining two sets: rename the counts first, because they are not tied.
 - In $L^*$? Cut from the left. To say no, every cut must fail.
 - $L^0 = \{\varepsilon\}$ for every $L$. And $\varepsilon \in L^+$ exactly when $\varepsilon \in L$.
-- Powers over one letter: add lengths until nothing is new.
 :::
 
-Next: [read and run a DFA](lesson:dfa), a machine that decides whether a string is in a language.
+Next: [powers, laws and counting](lesson:language-laws), the questions that ask about whole languages at once.

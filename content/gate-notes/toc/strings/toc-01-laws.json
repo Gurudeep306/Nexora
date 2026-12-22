@@ -1,0 +1,14 @@
+{
+  "title": "Is it true for every language?",
+  "hint": "Work out both sides. One string on one side only is enough to say no.",
+  "kind": "laws",
+  "laws": [
+    "overUnion",
+    "overCap",
+    "starUnion",
+    "starSplit",
+    "shift",
+    "starProduct",
+    "order"
+  ]
+}

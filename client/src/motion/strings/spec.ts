@@ -5,7 +5,7 @@
   `stringsSpecProblems`; the guide is docs/ui/strings-figures.md.
 */
 import { LAWS, type LawId } from './laws.ts'
-import { READINGS, spare, type Lengths, type Reading } from './rules.ts'
+import { GROWS, READINGS, spare, type Grow, type Lengths, type Reading } from './rules.ts'
 
 interface Base {
   title: string
@@ -22,6 +22,7 @@ export type StringsSpec = Base &
     | { kind: 'powers'; lengths: Lengths }
     | { kind: 'laws'; laws: LawId[] }
     | { kind: 'choose'; word: string }
+    | { kind: 'grow'; start: Grow }
     | { kind: 'make'; ask: string; clue?: string; want: string[] }
   )
 export type StringsKind = StringsSpec['kind']
@@ -29,7 +30,7 @@ export type StringsKind = StringsSpec['kind']
 /** What a reader (and an author) can set. Everything inside these limits fits a phone. */
 export const LIMITS = { word: 6, pieces: 4, piece: 4, set: 4, setWord: 3, input: 12, dial: 5, every: 4, first: 2, choose: 5, lawSet: 3, lawWord: 2 }
 
-const FIELDS: Record<StringsKind, string[]> = { language: ['reading'], parts: ['word'], join: ['a', 'b'], dials: ['i', 'j'], cut: ['pieces', 'tries'], powers: ['lengths'], laws: ['laws'], choose: ['word'], make: ['ask', 'clue', 'want'] }
+const FIELDS: Record<StringsKind, string[]> = { language: ['reading'], parts: ['word'], join: ['a', 'b'], dials: ['i', 'j'], cut: ['pieces', 'tries'], powers: ['lengths'], laws: ['laws'], choose: ['word'], grow: ['start'], make: ['ask', 'clue', 'want'] }
 const str = (v: unknown, max: number) => typeof v === 'string' && v.trim().length > 0 && v.length <= max
 const letters = (v: unknown, max: number, min = 1) => typeof v === 'string' && new RegExp(`^[a-z0-9]{${min},${max}}$`).test(v)
 const whole = (v: unknown, lo: number, hi: number) => Number.isInteger(v) && (v as number) >= lo && (v as number) <= hi
@@ -53,6 +54,7 @@ export function stringsSpecProblems(v: unknown): string[] {
   }
   if (s.kind === 'powers' && !(whole(s.lengths?.first, 1, LIMITS.first) && whole(s.lengths.every, 0, LIMITS.every) && typeof s.lengths.eps === 'boolean')) out.push(`lengths needs first (1 to ${LIMITS.first}), every (0 to ${LIMITS.every}) and eps`)
   if (s.kind === 'laws' && !(s.laws?.length && new Set(s.laws).size === s.laws.length && s.laws.every((l) => typeof l === 'string' && Object.hasOwn(LAWS, l)))) out.push(`laws must list different ones of ${Object.keys(LAWS).join(' | ')}`)
+  if (s.kind === 'grow' && !Object.hasOwn(GROWS, s.start)) out.push(`start must be one of ${Object.keys(GROWS).join(' | ')}`)
   if (s.kind === 'choose' && !letters(s.word, LIMITS.choose)) out.push(`word must be 1 to ${LIMITS.choose} letters or digits`)
   if (s.kind === 'make') {
     if (!str(s.ask, 200)) out.push('ask is required (at most 200 characters)')

@@ -1,0 +1,10 @@
+{
+  "title": "Backwards, half by half",
+  "hint": "Change L and M. The first and the third claim are laws, the second is not.",
+  "kind": "laws",
+  "laws": [
+    "reverse",
+    "reverseSame",
+    "reverseStar"
+  ]
+}

@@ -54,6 +54,7 @@ export function StringsStage({ frames, index, speed = 1, still = false, label, o
       {pic.kind === 'cut' && <Cut p={pic} />}
       {pic.kind === 'powers' && <Powers p={pic} />}
       {pic.kind === 'laws' && <Laws p={pic} />}
+      {pic.kind === 'grow' && <GrowRows p={pic} />}
       {pic.kind === 'choose' && <Choose p={pic} />}
     </div>
   )
@@ -342,6 +343,24 @@ function Choose({ p }: { p: Pic<'choose'> }) {
         <Row key={k} name={k ? p.word[k - 1] : '–'} on={k <= p.on} end={chips.length}>
           {chips.map((c, i) => (
             <Tile key={i} s={c.s} state={c.again ? 'again' : k === p.on ? 'new' : undefined} wait={i / chips.length} />
+          ))}
+        </Row>
+      ))}
+    </div>
+  )
+}
+
+function GrowRows({ p }: { p: Pic<'grow'> }) {
+  return (
+    <div className="st-rows">
+      <div className="st-head">
+        <span>Length</span>
+        <span className="st-row-end">Good strings</span>
+      </div>
+      {p.rows.map((words, k) => (
+        <Row key={k} name={k} on={k <= p.on} end={words.filter((w) => w.ok).length}>
+          {words.map((w, i) => (
+            <Tile key={w.s} s={w.s} state={!w.ok ? 'again' : k === p.on ? 'new' : undefined} wait={i / words.length} />
           ))}
         </Row>
       ))}

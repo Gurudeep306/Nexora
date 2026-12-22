@@ -342,7 +342,7 @@
     "source": "nexora"
   },
   {
-    "id": "nx-toc-01-01-q10",
+    "id": "nx-toc-01-02-q01",
     "type": "NAT",
     "marks": 2,
     "text": "Let $L=\\{\\varepsilon\\}\\cup\\{0^n\\mid n\\bmod 5\\in\\{1,2\\}\\}$. Take $L^0=\\{\\varepsilon\\}$ and $L^i=L^{i-1}L$ for $i>0$. What is the smallest $k$ with $L^k=L^{k+1}$?",
@@ -366,12 +366,12 @@
     ],
     "blocks": [
       "fig-powers",
-      "star-def"
+      "ex-powers"
     ],
     "source": "nexora"
   },
   {
-    "id": "nx-toc-01-01-q11",
+    "id": "nx-toc-01-02-q02",
     "type": "MSQ",
     "marks": 1,
     "text": "For which languages is $L^+=L^*$?",
@@ -421,12 +421,12 @@
     ],
     "blocks": [
       "fig-powers",
-      "star-def"
+      "ex-powers"
     ],
     "source": "nexora"
   },
   {
-    "id": "nx-toc-01-01-q12",
+    "id": "nx-toc-01-02-q03",
     "type": "MCQ",
     "marks": 2,
     "text": "For most languages below, some $k\\ge 0$ gives $L^k=L^{k+1}$. For which language is there **no** such $k$?",
@@ -468,7 +468,384 @@
     ],
     "blocks": [
       "fig-powers",
-      "star-def"
+      "ex-powers"
+    ],
+    "source": "nexora"
+  },
+  {
+    "id": "nx-toc-01-02-q04",
+    "type": "MCQ",
+    "marks": 1,
+    "text": "For all languages $L_1$ and $L_2$, which one equals $(L_1L_2^*)^R$?",
+    "options": [
+      {
+        "l": "A",
+        "t": "$L_1^R(L_2^R)^*$"
+      },
+      {
+        "l": "B",
+        "t": "$(L_2^R)^*L_1^R$"
+      },
+      {
+        "l": "C",
+        "t": "$(L_2^RL_1^R)^*$"
+      },
+      {
+        "l": "D",
+        "t": "$L_2^*L_1$"
+      }
+    ],
+    "answer": "B",
+    "solution": [
+      "It is a join of $L_1$ and $L_2^*$. Reversal turns the join round: $(L_2^*)^R\\,L_1^R$.",
+      "The star stays outside: $(L_2^*)^R=(L_2^R)^*$. So the answer is $(L_2^R)^*L_1^R$.",
+      "Check with $L_1=\\{a\\}$ and $L_2=\\{b\\}$: `abb` backwards is `bba`, which is in $b^*a$. Options A and C would put the a first or star it."
+    ],
+    "concept": "Reversal turns a join round and passes through a star",
+    "common_wrong": [
+      {
+        "answer": "A",
+        "why": "The two parts must change places."
+      },
+      {
+        "answer": "D",
+        "why": "The strings of each part must be read backwards too. Take $L_1=\\{ab\\}$."
+      }
+    ],
+    "blocks": [
+      "fig-reverse",
+      "read-back"
+    ],
+    "source": "nexora"
+  },
+  {
+    "id": "nx-toc-01-02-q05",
+    "type": "NAT",
+    "marks": 1,
+    "text": "How many strings $w$ of length 7 over $\\{a,b\\}$ satisfy $w=w^R$?",
+    "answer": 16,
+    "solution": [
+      "$w=w^R$ says that symbol 1 equals symbol 7, symbol 2 equals symbol 6, and symbol 3 equals symbol 5.",
+      "So the first 4 symbols are free, the middle one included, and the last 3 are forced.",
+      "$2^4=16$."
+    ],
+    "concept": "In a palindrome the first half decides the rest",
+    "common_wrong": [
+      {
+        "answer": 8,
+        "why": "The middle symbol was forgotten. It has no partner, so it is free."
+      },
+      {
+        "answer": 128,
+        "why": "This counts every string of length 7."
+      }
+    ],
+    "blocks": [
+      "fig-reverse",
+      "ex-reverse"
+    ],
+    "source": "nexora"
+  },
+  {
+    "id": "nx-toc-01-02-q06",
+    "type": "MSQ",
+    "marks": 2,
+    "text": "Which statements are true for **all** languages $L_1$ and $L_2$?",
+    "options": [
+      {
+        "l": "A",
+        "t": "$(L_1^*L_2^*)^*=(L_1\\cup L_2)^*$"
+      },
+      {
+        "l": "B",
+        "t": "$(L_1^*L_2)^*=(L_1\\cup L_2)^*$"
+      },
+      {
+        "l": "C",
+        "t": "$(L_1L_2)^*L_1=L_1(L_2L_1)^*$"
+      },
+      {
+        "l": "D",
+        "t": "$(L_1L_2)^*=L_1^*L_2^*$"
+      }
+    ],
+    "answer": [
+      "A",
+      "C"
+    ],
+    "solution": [
+      "A is true: the inside $L_1^*L_2^*$ holds every piece of $L_1$ and of $L_2$ and is built only from them, so its star is $(L_1\\cup L_2)^*$.",
+      "B is false: with $L_1=\\{a\\}$ and $L_2=\\{b\\}$, the string $a$ is on the right only. On the left every string except $\\varepsilon$ ends in $b$.",
+      "C is true: both sides read $L_1$, then any number of times $L_2L_1$.",
+      "D is false: with $\\{a\\}$ and $\\{b\\}$, $abab$ is on the left only."
+    ],
+    "concept": "Break a claim with tiny sets, prove it by reading the pieces",
+    "common_wrong": [
+      {
+        "answer": [
+          "A",
+          "B",
+          "C"
+        ],
+        "why": "In B the inside does not hold $L_1$ alone."
+      },
+      {
+        "answer": [
+          "A",
+          "C",
+          "D"
+        ],
+        "why": "In D the right side needs all pieces of $L_1$ first."
+      }
+    ],
+    "blocks": [
+      "fig-laws",
+      "test-small",
+      "sandwich"
+    ],
+    "source": "nexora"
+  },
+  {
+    "id": "nx-toc-01-02-q07",
+    "type": "MSQ",
+    "marks": 1,
+    "text": "Which statements are true for **every** language $L$?",
+    "options": [
+      {
+        "l": "A",
+        "t": "$L^*L^*=L^*$"
+      },
+      {
+        "l": "B",
+        "t": "$(L^*)^*=L^*$"
+      },
+      {
+        "l": "C",
+        "t": "$L^+L^+=L^+$"
+      },
+      {
+        "l": "D",
+        "t": "$L^+L^*=L^+$"
+      }
+    ],
+    "answer": [
+      "A",
+      "B",
+      "D"
+    ],
+    "solution": [
+      "A is true: any number of pieces, then any number again, is any number.",
+      "B is true: a piece of $L^*$ is itself made of pieces of $L$.",
+      "C is false: $L^+L^+$ needs at least two pieces. With $L=\\{a\\}$ it has no $a$.",
+      "D is true: at least one piece, then any number, is at least one."
+    ],
+    "concept": "Read star as “any number” and plus as “at least one”",
+    "common_wrong": [
+      {
+        "answer": [
+          "A",
+          "B"
+        ],
+        "why": "D was missed: one or more, then zero or more, is one or more."
+      },
+      {
+        "answer": [
+          "A",
+          "B",
+          "C",
+          "D"
+        ],
+        "why": "$L^+L^+$ has at least two pieces, so it can lose the single ones."
+      }
+    ],
+    "blocks": [
+      "fig-laws",
+      "test-small"
+    ],
+    "source": "nexora"
+  },
+  {
+    "id": "nx-toc-01-02-q08",
+    "type": "NAT",
+    "marks": 2,
+    "text": "How many **different** subsequences does the string $abac$ have, counting $\\varepsilon$?",
+    "answer": 14,
+    "solution": [
+      "Double for each letter: $1$, then $2$ after a, $4$ after b.",
+      "The next a came before. Double to 8 and take back the 1 you had before the first a: 7.",
+      "c is new: $2\\cdot 7=14$."
+    ],
+    "concept": "A repeated letter gives some subsequences twice",
+    "common_wrong": [
+      {
+        "answer": 16,
+        "why": "$2^4$ counts $a$, $ac$ twice: once with each a."
+      },
+      {
+        "answer": 10,
+        "why": "This counts substrings with $\\varepsilon$, which may not skip a symbol."
+      }
+    ],
+    "blocks": [
+      "fig-choose",
+      "double-take-back"
+    ],
+    "source": "nexora"
+  },
+  {
+    "id": "nx-toc-01-02-q09",
+    "type": "NAT",
+    "marks": 1,
+    "text": "How many languages over $\\{a,b\\}$ contain only strings of length 2 or less?",
+    "answer": 128,
+    "solution": [
+      "The strings to choose from: $\\varepsilon$, 2 of length 1 and 4 of length 2. That is $2^3-1=7$.",
+      "Each one is in the language or not: $2^7=128$. The empty language is one of them."
+    ],
+    "concept": "Count the strings first, then the sets of strings",
+    "common_wrong": [
+      {
+        "answer": 64,
+        "why": "$\\varepsilon$ was left out. Its length is 0, so it may be chosen."
+      },
+      {
+        "answer": 16,
+        "why": "Only the four strings of length 2 were used."
+      }
+    ],
+    "blocks": [
+      "fig-choose",
+      "ex-choose",
+      "one-less"
+    ],
+    "source": "nexora"
+  },
+  {
+    "id": "nx-toc-01-02-q10",
+    "type": "NAT",
+    "marks": 2,
+    "text": "How many binary strings of length 6 do **not** contain $111$?",
+    "answer": 44,
+    "solution": [
+      "A good string is ε, 1, 11, or ends in $0$, $01$ or $011$ after a good string. So $x_n=x_{n-1}+x_{n-2}+x_{n-3}$.",
+      "Start with $x_0,x_1,x_2=1,2,4$.",
+      "Then $7,13,24,44$. So $x_6=44$."
+    ],
+    "concept": "Grow only the good strings",
+    "common_wrong": [
+      {
+        "answer": 21,
+        "why": "This is the count for no $11$."
+      },
+      {
+        "answer": 24,
+        "why": "This is length 5. Start counting at $x_0$."
+      }
+    ],
+    "blocks": [
+      "fig-grow",
+      "ex-grow"
+    ],
+    "source": "nexora"
+  },
+  {
+    "id": "nx-toc-01-02-q11",
+    "type": "NAT",
+    "marks": 2,
+    "text": "How many binary strings of length 6 contain $00$ at least once?",
+    "answer": 43,
+    "solution": [
+      "At least one is everything minus none. There are $2^6=64$ strings.",
+      "With no $00$ the counts are $x_1=2$, $x_2=3$, then $5,8,13,21$. So $x_6=21$.",
+      "$64-21=43$."
+    ],
+    "concept": "At least one: count the strings with none",
+    "common_wrong": [
+      {
+        "answer": 21,
+        "why": "These are the strings without $00$."
+      },
+      {
+        "answer": 80,
+        "why": "5 places times $2^4$ counts a string once for each $00$ in it."
+      }
+    ],
+    "blocks": [
+      "fig-twins",
+      "fig-grow"
+    ],
+    "source": "nexora"
+  },
+  {
+    "id": "nx-toc-01-02-q12",
+    "type": "MCQ",
+    "marks": 2,
+    "text": "Let $x_n$ be the number of strings of length $n$ over $\\{a,b,c\\}$ that do not contain $aa$. Which recurrence holds for all $n\\ge 2$, with $x_0=1$?",
+    "options": [
+      {
+        "l": "A",
+        "t": "$x_n=2x_{n-1}+x_{n-2}$"
+      },
+      {
+        "l": "B",
+        "t": "$x_n=2x_{n-1}+2x_{n-2}$"
+      },
+      {
+        "l": "C",
+        "t": "$x_n=3x_{n-1}-x_{n-2}$"
+      },
+      {
+        "l": "D",
+        "t": "$x_n=x_{n-1}+x_{n-2}$"
+      }
+    ],
+    "answer": "B",
+    "solution": [
+      "A good string ends in b or c after any good string: $2x_{n-1}$ ways.",
+      "Or it ends in a. The symbol before is b or c, after any good string: $2x_{n-2}$ ways.",
+      "So $x_n=2x_{n-1}+2x_{n-2}$. Check: $x_1=3$, $x_2=2\\cdot 3+2\\cdot 1=8=9-1$."
+    ],
+    "concept": "Split by the last symbol",
+    "common_wrong": [
+      {
+        "answer": "C",
+        "why": "It fits $x_2=8$ and then gives 21. The real $x_3$ is 22, so test one length more."
+      },
+      {
+        "answer": "A",
+        "why": "The symbol before the last a has two choices, b or c."
+      }
+    ],
+    "blocks": [
+      "fig-grow",
+      "test-recurrence"
+    ],
+    "source": "nexora"
+  },
+  {
+    "id": "nx-toc-01-02-q13",
+    "type": "NAT",
+    "marks": 2,
+    "text": "How many binary strings have six 0s and three 1s, with no two 1s next to each other?",
+    "answer": 35,
+    "solution": [
+      "Put down the six 0s. They leave 7 gaps, the two ends included.",
+      "Each gap takes at most one 1, so choose 3 of the 7 gaps: $\\binom{7}{3}=35$."
+    ],
+    "concept": "Place the free symbols first, then fill the gaps",
+    "common_wrong": [
+      {
+        "answer": 20,
+        "why": "$\\binom{6}{3}$ forgets one end. Six 0s leave 7 gaps, not 6."
+      },
+      {
+        "answer": 84,
+        "why": "$\\binom{9}{3}$ places the 1s anywhere, so they may touch."
+      }
+    ],
+    "blocks": [
+      "fig-twins",
+      "ex-gaps"
     ],
     "source": "nexora"
   }

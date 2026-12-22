@@ -5,10 +5,10 @@
   Figure shell.
 */
 import { useId, useMemo, useState, type ReactNode } from 'react'
-import { chooseFrames, cutFrames, describeLengths, dialsFrames, joinFrames, languageFrames, lawFrames, partsFrames, powersFrames } from './frames.ts'
+import { chooseFrames, cutFrames, describeLengths, dialsFrames, growFrames, joinFrames, languageFrames, lawFrames, partsFrames, powersFrames } from './frames.ts'
 import { claim, LAWS, usedNames, type Expr, type Law, type LawId, type Sets } from './laws.ts'
 import { Make } from './Make.tsx'
-import { READINGS, show, type Lengths, type Part, type Reading } from './rules.ts'
+import { GROWS, READINGS, show, type Grow, type Lengths, type Part, type Reading } from './rules.ts'
 import { LIMITS, type StringsSpec } from './spec.ts'
 import { SetField } from './SetField.tsx'
 import { Shown } from './Shown.tsx'
@@ -35,6 +35,8 @@ export function StringsFigure({ spec }: { spec: StringsSpec }) {
       return <LawsFigure spec={spec} />
     case 'choose':
       return <Choose spec={spec} />
+    case 'grow':
+      return <GrowFigure spec={spec} />
     case 'make':
       return <Make spec={spec} />
   }
@@ -298,6 +300,23 @@ function Choose({ spec }: { spec: Of<'choose'> }) {
             }}
           />
         </label>
+      </div>
+      <Shown spec={spec} frames={frames} built />
+    </div>
+  )
+}
+
+function GrowFigure({ spec }: { spec: Of<'grow'> }) {
+  const [id, setId] = useState<Grow>(spec.start)
+  const frames = useMemo(() => growFrames(id), [id])
+  return (
+    <div className="am nm">
+      <div className="am-run st-run" role="group" aria-label="Choose a rule">
+        {(Object.keys(GROWS) as Grow[]).map((k) => (
+          <button key={k} type="button" className="am-try" aria-pressed={k === id} onClick={() => setId(k)}>
+            {GROWS[k].name}
+          </button>
+        ))}
       </div>
       <Shown spec={spec} frames={frames} built />
     </div>

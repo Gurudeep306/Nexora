@@ -5,7 +5,7 @@
 */
 import type { Lesson } from '../model.ts'
 import { claim, LAWS, lawDifference, lawRows, type Law, type LawId, type LawRow, type Sets } from './laws.ts'
-import { cut, layer, orderOf, partsOf, powerRows, products, READINGS, setOf, show, showSet, type Lengths, type Part, type Reading } from './rules.ts'
+import { cut, growRows, GROWS, layer, orderOf, partsOf, powerRows, products, READINGS, setOf, show, showSet, type Grow, type Lengths, type Part, type Reading } from './rules.ts'
 
 /** The longest strings listed by the language figure, and the last length on the powers line. */
 export const LAYERS = 4
@@ -24,6 +24,7 @@ export type Picture =
   | { kind: 'cut'; word: string; pieces: string[]; laid: string[]; gone?: string; stuckAt?: number; dead: number[]; verdict?: 'in' | 'out' }
   | { kind: 'powers'; rows: { k: number; on: boolean[]; fresh: boolean[] }[]; total: number; same?: [number, number] }
   | { kind: 'laws'; rows: LawRow[]; on: number; verdict?: 'equal' | 'differ'; witness?: { word: string; left: boolean } }
+  | { kind: 'grow'; rows: { s: string; ok: boolean }[][]; on: number }
   | { kind: 'choose'; word: string; rows: { chips: Chip[] }[]; on: number }
 
 export interface StringsFrame {
@@ -271,6 +272,20 @@ export function chooseFrames(word: string): StringsFrame[] {
   })
   const n = word.length
   out.push({ title: plural(seen.size, 'different subsequence'), text: seen.size === 2 ** n ? `All symbols differ, so all 2${sup(n)} = ${2 ** n} choices give different strings.` : `2${sup(n)} = ${2 ** n} choices, but a repeated symbol lets two choices write the same string.`, pic: { kind: 'choose', word, rows, on: n } })
+  return out
+}
+
+/* ── Grow the good strings only ── */
+export function growFrames(id: Grow): StringsFrame[] {
+  const g = GROWS[id]
+  const rows = growRows(id)
+  const good = rows.map((r) => r.filter((w) => w.ok).length)
+  const out: StringsFrame[] = rows.map((r, n) => ({
+    title: n ? `Length ${n}: ${good[n]} good` : 'Length 0: only ε',
+    text: n ? `Put each symbol behind the ${good[n - 1]} above.${r.length > good[n] ? ` ${r.length - good[n]} of ${r.length} ${r.length - good[n] === 1 ? 'breaks' : 'break'} the rule and never ${r.length - good[n] === 1 ? 'grows' : 'grow'} again.` : ' All are good.'}` : 'One string, and it breaks no rule.',
+    pic: { kind: 'grow', rows, on: n },
+  }))
+  out.push({ title: `The counts: ${good.join(', ')}, …`, text: g.how, result: `${g.rule}.`, pic: { kind: 'grow', rows, on: rows.length - 1 } })
   return out
 }
 
