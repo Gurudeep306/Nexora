@@ -36,8 +36,10 @@ A nondeterministic Turing machine that never leaves the cells of its input. It m
 new ones.
 :::
 
-An LBA has finitely many configurations, so a decider can count its moves and notice when it loops. That is why
-**every context-sensitive language is recursive**.
+With $q$ states, $g$ tape symbols and $n$ cells an LBA has at most $q \cdot n \cdot g^n$ configurations. A longer
+branch repeats itself, so a decider can stop there. That is why **every context-sensitive language is recursive**.
+
+Context-sensitive languages are closed under union, intersection, **complement**, concatenation and star.
 
 ## Which type is this grammar?
 
@@ -71,6 +73,14 @@ $S \to aA \mid \varepsilon$ with $A \to Sb$ makes exactly $a^n b^n$. Each rule a
 are only type 2.
 :::
 
+:::trick{#trick-two-looks title="Left sides first, then lengths" depth="quick"}
+Look down the left sides. Two symbols somewhere: not context-free. Then look for a rule that shrinks: type 0.
+
+- **Works when:** the question asks for the type of the **grammar**.
+- **Fails when:** it asks for the **language**. A grammar with $aB \to ab$ can still make a regular language.
+- **Example:** $S \to aB,\ aB \to ab$ is type 1, but its language is only {ab}.
+:::
+
 :::pyq{id="cse-1995-a-10" view="row" title="Productions with two symbols on the left" tests="ex-gates" depth="quick"}
 :::
 
@@ -81,6 +91,47 @@ key is C, because the grammar has rules with a context on the left.
 :::practice{id="nx-toc-09-04-q01" view="row" title="Two linear rules together" depth="quick"}
 :::
 :::practice{id="nx-toc-09-04-q02" view="row" title="Which rules may a type 1 grammar have?" depth="quick"}
+:::
+
+## What does a type 1 grammar make?
+
+**Spot it:** rules such as $cB \to Bc$, and “which language is generated?”
+
+A rule may look at the neighbours of a variable. So letters can **pass each other**, and a letter can wait until it
+stands in the right place.
+
+:::machine{#fig-derive spec="toc-09-derive-abc" depth="quick"}
+:::
+
+Try `aabbc`: the search ends without it. Rules that never shrink leave finitely many forms to try.
+
+::::example{#ex-derive level="medium" title="Ask what each rule is for" depth="quick"}
+How many steps does $a^3b^3c^3$ take in this grammar?
+
+:::step{why="The first rule adds one a, one B and one c. The second ends the growing."}
+$S \to aSBc$ twice, $S \to abc$ once: 3 steps.
+:::
+
+:::step{why="Each B must pass every c that stands before it."}
+One B passes 1 c, the other passes 2: 3 swaps. Then both B become b: 2 steps.
+:::
+
+:::answer
+$3 + 3 + 2 = 8$ steps.
+:::
+::::
+
+:::trick{#trick-balance title="Follow the numbers, not the rules" depth="quick"}
+Write down what each rule adds: so many a, b and c. Options with other numbers are out.
+
+- **Works when:** the options differ in how many letters they allow.
+- **Fails when:** they differ only in the **order**. Then ask which swaps the rules allow.
+- **Example:** $S \to aSBc$ adds one a, one b, one c. So $a^nb^nc^{2n}$ is impossible.
+:::
+
+:::practice{id="nx-toc-09-04-q07" view="row" title="Count the steps of a derivation" depth="quick"}
+:::
+:::practice{id="nx-toc-09-04-q08" view="row" title="Letters that swap freely" depth="quick"}
 :::
 
 ## Programming-language features and their class
@@ -106,6 +157,14 @@ $ww$, and that needs type 1.
 :::
 ::::
 
+:::trick{#trick-arcs title="Draw the arcs" depth="quick"}
+Join the letters that must match. Arcs that nest: context-free. Arcs that cross: context-sensitive.
+
+- **Works when:** every letter has at most one partner.
+- **Fails when:** a letter has two partners. In $a^nb^nc^n$ each b must match an a **and** a c: not context-free.
+- **Example:** $ww^R$ nests. $ww$ and $a^nb^mc^nd^m$ cross.
+:::
+
 :::pyq{id="cse-2008-cs-51" view="row" title="Match features with languages" tests="fig-features" depth="quick"}
 :::
 :::pyq{id="cse-2002-a-43" view="row" title="What class is the C language?" tests="fig-features" depth="quick"}
@@ -128,8 +187,6 @@ Always an answer? A yes when it is yes?
 :::machine{#fig-map spec="toc-09-whole-map" depth="quick"}
 :::
 
-*Place them yourself* gives you a language and asks for its ring.
-
 ::::example{#ex-map level="gate" title="The square lengths" depth="quick"}
 Which is the smallest class for $\{a^{n^2} \mid n \ge 1\}$?
 
@@ -147,13 +204,22 @@ Context-sensitive.
 ::::
 
 :::trap{#trap-csl title="Recursive is larger than context-sensitive" depth="quick"}
-Every context-sensitive language is recursive. The converse is false: some decidable problems need far more cells
-than the input has.
+Some decidable problems need far more cells than the input has.
+:::
+
+:::trick{#trick-gaps title="One letter: look at the gaps" depth="quick"}
+List the lengths. Gaps that repeat: regular. Gaps that keep growing: not context-free.
+
+- **Works when:** the alphabet has **one** letter.
+- **Fails when:** there are two letters. $a^nb^n$ has lengths 0, 2, 4, … and is not regular.
+- **Example:** lengths 1, 4, 9, 16: gaps 3, 5, 7. Lengths 2, 5, 8: regular.
 :::
 
 :::practice{id="nx-toc-09-04-q04" view="row" title="Context-sensitive but not context-free" depth="quick"}
 :::
 :::practice{id="nx-toc-09-04-q05" view="row" title="Which statements about the map are true?" depth="quick"}
+:::
+:::practice{id="nx-toc-09-04-q09" view="row" title="What stays context-sensitive?" depth="quick"}
 :::
 :::practice{id="nx-toc-09-04-q06" view="row" title="How long can an LBA run without looping?" depth="quick"}
 :::
@@ -174,6 +240,6 @@ impossible.
 - Two symbols on the left: not context-free. A right side that shrinks: type 0.
 - Left linear and right linear rules together: only type 2.
 - Nested pairs are context-free. **Copies and crossing matches** are context-sensitive.
-- An LBA uses only the input cells. All its languages are recursive.
+- An LBA uses only the input cells. Its languages are recursive, and closed under complement.
 - Regular ⊂ DCFL ⊂ CFL ⊂ CSL ⊂ recursive ⊂ RE ⊂ all languages. Every step is strict.
 :::

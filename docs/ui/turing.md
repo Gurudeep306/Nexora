@@ -26,6 +26,8 @@ content/gate-notes/<subject>/machines/<name>.json   →   :::machine{#fig-x spec
 | `climb` | Two classes and an operation: the smallest class that is certain | `op`, `a`, `b`, `notA`, `notB` |
 | `rings` | Languages dropped into the class rings, with an optional quiz | `drops`, `quiz` |
 | `gates` | A grammar at the gates of types 3, 2, 1, 0. The reader types one | `tries` |
+| `stacks` | One tape cut at the head into two stacks | `machine`, `tries` |
+| `derive` | The shortest derivation of a string, or a search that ends without it | `grammar` (rules that never shrink), `says` (one line per rule), `tries` |
 
 A machine is `input`, `symbols`, `states` (`id`, `means`), `start`, `accept`, `reject`, and `rules`:
 `rules[state][symbol] = [next state, what to write, "L" | "R" | "S", reason]`. `"="` writes back what was read.

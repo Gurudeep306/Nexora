@@ -39,6 +39,9 @@ export function parseGrammar(text: string): GRule[] {
   return out
 }
 
+/** The letters that may stay: every symbol of the rules that is not a variable. */
+export const terminals = (rules: GRule[]) => [...new Set(rules.flatMap((r) => [...r.left, ...r.right]))].filter((c) => !isVar(c)).sort()
+
 /** right: at most one variable, at the end. left: at most one, at the front. */
 function linear(right: string): 'both' | 'right' | 'left' | 'no' {
   const vars = [...right].filter(isVar).length

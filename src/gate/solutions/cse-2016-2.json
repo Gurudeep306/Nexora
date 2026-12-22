@@ -1256,6 +1256,7 @@
           "reason": "Exactly I, II and III hold."
         }
       ],
+      "shortcut": "Take the larger class and doubt it only at a danger. IV puts a bar over a CFL and still claims context-free: false. I and II have a bar over a recursive language, or climb to recursive: true. III is regular ∩ CFL: true. So D.\n\n- **Works when:** you replace a barred CFL by “recursive” first.\n- **Fails when:** $L_2$ is a **deterministic** CFL. Its bar is safe, and IV would be true.",
       "pitfalls": [
         "Confusing \"complement of a CFL is not always CFL\" with \"not decidable\" — it is always recursive."
       ],

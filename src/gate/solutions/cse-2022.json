@@ -1294,6 +1294,7 @@
           "reason": "True: $L_1 \\cap L_2$ is regular, hence deterministic context-free."
         }
       ],
+      "shortcut": "“Every subset” is the warning sign: $\\Sigma^*$ has all languages as subsets, so A is false. B is the rule of two yes-machines. For C and D climb to a class that is closed: every CFL is recursive, and every regular language is a DCFL. So B, C, D.\n\n- **Works when:** the sentence says **every** subset and the language may be infinite.\n- **Fails when:** it says every **finite** subset. That is always regular, and the statement is true.",
       "pitfalls": [
         "Confusing \"complement of a CFL is a CFL\" (false) with \"complement of a CFL is recursive\" (true)."
       ],

@@ -541,3 +541,92 @@ export function gateFrames(rules: GRule[]): GateFrame[] {
   out.push({ rules: checks, shown: checks.length, done: true, title: `The grammar is type ${type}`, text: why || (checks.length === low.length ? 'Every rule passes the same gate.' : `One rule decides: ${ruleText(low[0].rule)}. A grammar is only as good as its weakest rule.`), result: `${TYPE_NAME[type]}.` })
   return out
 }
+
+/* ── A tape cut in two stacks ─────────────────────────────────────────── */
+
+export interface StacksFrame extends Said {
+  conf: Conf
+  /** Bottom first. The right stack has the cell under the head on top. */
+  left: string[]
+  right: string[]
+  /** The stack that got a symbol in this step. */
+  pushed?: 'left' | 'right'
+  end?: End
+}
+/** The tape of one configuration, cut just left of the head. Blanks at the bottom are left out. */
+export function cutTape(c: Conf): { left: string[]; right: string[] } {
+  const at = Object.keys(c.tape).map(Number)
+  const [a, b] = [Math.min(c.head, ...at), Math.max(c.head - 1, ...at)]
+  const cells = (from: number, to: number) => Array.from({ length: Math.max(0, to - from + 1) }, (_, i) => symbolAt(c, from + i))
+  return { left: cells(a, c.head - 1), right: cells(c.head, b).reverse() }
+}
+export function stacksFrames(m: Tm, input: string): StacksFrame[] {
+  const { confs, end } = runTm(m, input, SHOWN)
+  const out = confs.map((conf, i): StacksFrame => {
+    const by = conf.by
+    const cut = cutTape(conf)
+    if (!by) return { conf, ...cut, title: 'Cut the tape just left of the head', text: 'The left part is one stack, the right part is the other. The cell under the head is on top of the right stack.' }
+    const read = by.read === BLANK ? 'The right stack is empty, so read a blank' : `Pop ${by.read} from the right stack`
+    const [title, text] =
+      by.move === 'R'
+        ? ['The head moves right', `${read}. Push ${by.write} on the left stack.`]
+        : by.move === 'L'
+          ? ['The head moves left', `${read}. Push ${by.write} back. Then carry the top of the left stack over to the right one.`]
+          : ['The head stays', `${read}. Push ${by.write} back.`]
+    return { conf, ...cut, pushed: by.move === 'R' ? 'left' : 'right', title, text, ...(i === confs.length - 1 && end !== 'open' && end !== 'loop' ? { end, result: 'Halt. Every move was a few pushes and pops, so two stacks do all a tape can.' } : {}) }
+  })
+  return out
+}
+
+/* ── A derivation with rules of any shape ─────────────────────────────── */
+
+export interface DeriveFrame extends Said {
+  form: string
+  /** The part that is replaced next, as [from, length], and the rule that does it. */
+  next?: [number, number]
+  /** The part that was just written. */
+  fresh?: [number, number]
+  rule?: number
+  steps: number
+  verdict?: 'yes' | 'no'
+}
+/** Forms a search may meet before it gives up. The figure's grammars stay far below. */
+const SEARCH_MAX = 60_000
+/** The shortest derivation of `goal`, or how many forms were tried. The rules must never shrink a form. */
+export function derive(rules: GRule[], goal: string): { path: { form: string; rule: number; at: number }[] | null; tried: number } {
+  const start = rules[0].left
+  const from = new Map<string, { prev: string; rule: number; at: number } | null>([[start, null]])
+  const todo = [start]
+  for (let k = 0; k < todo.length && k < SEARCH_MAX && !from.has(goal); k++)
+    rules.forEach((r, rule) => {
+      for (let at = todo[k].indexOf(r.left); at >= 0; at = todo[k].indexOf(r.left, at + 1)) {
+        const form = todo[k].slice(0, at) + r.right + todo[k].slice(at + r.left.length)
+        if (form.length > goal.length || from.has(form)) continue
+        from.set(form, { prev: todo[k], rule, at })
+        todo.push(form)
+      }
+    })
+  if (!from.has(goal)) return { path: null, tried: from.size }
+  const path = []
+  for (let f = goal, by = from.get(f); by; f = by.prev, by = from.get(f)) path.unshift({ form: f, rule: by.rule, at: by.at })
+  return { path, tried: from.size }
+}
+export function deriveFrames(rules: GRule[], says: string[], goal: string): DeriveFrame[] {
+  const start = rules[0].left
+  const { path, tried } = derive(rules, goal)
+  if (!path) return [{ form: start, steps: 0, verdict: 'no', title: `${goal} cannot be derived`, text: `No rule makes a string shorter, so only forms of length ${goal.length} or less matter. All ${tried} of them were tried.`, result: 'The search ends, so the answer is no.' }]
+  const next = (k: number) => (path[k] ? { next: [path[k].at, rules[path[k].rule].left.length] as [number, number] } : {})
+  return [
+    { form: start, steps: 0, title: `Start with ${start}`, text: 'The marked part is replaced next.', ...next(0) },
+    ...path.map((p, k): DeriveFrame => ({
+      form: p.form,
+      steps: k + 1,
+      rule: p.rule,
+      fresh: [p.at, rules[p.rule].right.length],
+      ...next(k + 1),
+      title: `Use ${ruleText(rules[p.rule])}`,
+      text: says[p.rule],
+      ...(k === path.length - 1 ? { verdict: 'yes' as const, result: `Only terminals are left. ${goal} took ${path.length} steps.` } : {}),
+    })),
+  ]
+}

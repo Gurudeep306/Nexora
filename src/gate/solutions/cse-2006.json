@@ -1828,6 +1828,7 @@
           "reason": "True: RE languages are closed under intersection, and $L_1 \\cap L_2$ is recursive hence RE."
         }
       ],
+      "shortcut": "Put the easiest language in: $L_1 = \\Sigma^*$. Then $L_3 \\cap L_1$ is $L_3$ itself, which is not recursive. So B is false, and it is the answer.\n\n- **Works when:** you want to **break** a statement. One choice is enough.\n- **Fails when:** you use one choice to **confirm** a statement. With $L_1 = \\varnothing$ the same option B looks true.",
       "verification": "Counter-example $L_1=\\Sigma^*$ is valid since $\\Sigma^*$ is regular."
     },
     "cse-2006-cs-34": {

@@ -2176,6 +2176,7 @@
           "reason": "CFLs are not closed under complement (e.g. complement of $\\{ww\\}$ is CFL but $\\{ww\\}$ is not)."
         }
       ],
+      "shortcut": "Learn who survives a bar: regular, deterministic context-free, context-sensitive and recursive do. Context-free and RE do not. That kills B and D. A says all that C says and more, so mark A.\n\n- **Works when:** the option speaks about **every** language of the class.\n- **Fails when:** the option is weaker but still true, like C. In a question with several right answers you would have to mark it too.",
       "pitfalls": [
         "Choosing (C) — it is trivially implied by (A), and the intended single answer is (A)."
       ],
@@ -2368,6 +2369,7 @@
           "reason": "A linear-bounded automaton suffices; no full Turing machine is needed."
         }
       ],
+      "shortcut": "Ask for the hardest rule of the language: a name must be declared before use. That is the pattern $wcw$, which is not context-free, so A and C are out. A compiler always answers, with memory that fits the program, so D says too much. Mark B.\n\n- **Works when:** the question is about the **whole** language, with all its rules.\n- **Fails when:** it asks about the grammar or the parser of C. Those are context-free.",
       "pitfalls": [
         "Confusing \"C has a CFG for parsing\" with \"the language of valid C programs is a CFL\"."
       ],

@@ -3167,6 +3167,7 @@
           "reason": "(iv) Deciding non-membership needs a guarantee about all of pi's infinitely many digits; not provable, and it would make (ii) true too."
         }
       ],
+      "shortcut": "Read the word **maximal**: the block has exactly x fives. So S may have holes, and A is not certain. Search the digits: if such a block exists you will meet it. A yes always shows itself, so S is RE: B.\n\n- **Works when:** the block must have **exactly** x fives.\n- **Fails when:** it says **at least** x fives. Then S has no holes: it is all numbers, or all up to a largest one, and that is regular.",
       "pitfalls": [
         "Dropping the word \"maximal\": for non-maximal blocks $S$ is downward closed, hence $\\mathbb{N}$ or $\\{0..k\\}$, hence regular.",
         "Forgetting regular ⇒ recursive ⇒ r.e. when only one option may be chosen."

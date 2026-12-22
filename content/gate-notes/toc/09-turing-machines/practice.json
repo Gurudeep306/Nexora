@@ -281,6 +281,104 @@
   "source": "nexora"
  },
  {
+  "id": "nx-toc-09-01-q08",
+  "type": "MCQ",
+  "marks": 2,
+  "text": "M starts in s on the first symbol of a string over $\\{0, 1\\}$, which is not empty. An entry such as (z, 0, R) means: go to z, write 0, move right.\n\n| | 0 | 1 | ⊔ |\n|:-:|:-:|:-:|:-:|\n| → s | (z, 0, R) | (e, 0, R) | halt |\n| z | (z, 0, R) | (e, 0, R) | (halt, 0, R) |\n| e | (z, 1, R) | (e, 1, R) | (halt, 1, R) |\n\nWhat is on the tape when M halts?",
+  "options": [
+   {
+    "l": "A",
+    "t": "Every 0 and 1 swapped"
+   },
+   {
+    "l": "B",
+    "t": "The string reversed"
+   },
+   {
+    "l": "C",
+    "t": "The string with a 1 added at the end"
+   },
+   {
+    "l": "D",
+    "t": "The string moved one cell to the right, with a 0 in the first cell"
+   }
+  ],
+  "answer": "D",
+  "solution": [
+   "Run `1`: it becomes 0, and e writes a 1 on the blank. The tape holds `01`.",
+   "Run `10`: the tape holds `010`.",
+   "State e means “a 1 was just picked up”, and z means “a 0 was just picked up”. Each cell gets the symbol that stood before it, and the last one goes on the blank.",
+   "So the string moves one cell to the right, and a 0 fills the first cell."
+  ],
+  "concept": "Name each state by what it carries.",
+  "common_wrong": [
+   {
+    "answer": "A",
+    "why": "On `1` that would leave `0`, but M leaves `01`."
+   },
+   {
+    "answer": "B",
+    "why": "On `011` the reverse is `110`, but M leaves `0011`."
+   }
+  ],
+  "blocks": [
+   "ex-compute",
+   "fig-unary"
+  ],
+  "source": "nexora"
+ },
+ {
+  "id": "nx-toc-09-01-q09",
+  "type": "NAT",
+  "marks": 2,
+  "text": "The palindrome machine of this lesson needs $\\frac{(n+1)(n+2)}{2}$ moves on $a^n$. Another machine needs $6n$ moves on $a^n$. What is the smallest $n \\ge 1$ for which the second machine is faster?",
+  "answer": 9,
+  "solution": [
+   "Compare $(n+1)(n+2)$ with $12n$.",
+   "$n = 8$: $90 < 96$, so the first machine is still faster.",
+   "$n = 9$: $110 > 108$, so the second machine is faster."
+  ],
+  "concept": "Crossing the tape once per symbol costs about n², and n² beats every fixed multiple of n in the end.",
+  "common_wrong": [
+   {
+    "answer": 8,
+    "why": "At $n = 8$ the counts are 45 and 48. The palindrome machine still wins."
+   }
+  ],
+  "blocks": [
+   "fig-pal",
+   "ex-halve"
+  ],
+  "source": "nexora"
+ },
+ {
+  "id": "nx-toc-09-01-q10",
+  "type": "NAT",
+  "marks": 2,
+  "text": "A Turing machine has 2 working states and 1 halting state. Its tape alphabet is $\\{1, ⊔\\}$ and every move is L or R. Every box of the table is filled, and the start state is fixed. How many different tables are there?",
+  "answer": 20736,
+  "solution": [
+   "One box holds a symbol to write (2), a move (2) and a next state (3): $2 \\times 2 \\times 3 = 12$ choices.",
+   "There are $2 \\times 2 = 4$ boxes. The halting state has no row.",
+   "$12^4 = 20736$"
+  ],
+  "concept": "(symbols × moves × states) to the power (working states × symbols).",
+  "common_wrong": [
+   {
+    "answer": 4096,
+    "why": "The next state may also be the halting state, so there are 3 choices, not 2."
+   },
+   {
+    "answer": 2985984,
+    "why": "The halting state has no boxes: 4 boxes, not 6."
+   }
+  ],
+  "blocks": [
+   "ex-count"
+  ],
+  "source": "nexora"
+ },
+ {
   "id": "nx-toc-09-02-q01",
   "type": "NAT",
   "marks": 1,
@@ -539,6 +637,102 @@
   "blocks": [
    "changes",
    "ex-space"
+  ],
+  "source": "nexora"
+ },
+ {
+  "id": "nx-toc-09-02-q08",
+  "type": "MSQ",
+  "marks": 2,
+  "text": "Which of these machines can accept $\\{a^n b^n c^n \\mid n \\ge 0\\}$?",
+  "options": [
+   {
+    "l": "A",
+    "t": "A nondeterministic finite automaton with one stack"
+   },
+   {
+    "l": "B",
+    "t": "A finite automaton with two counters"
+   },
+   {
+    "l": "C",
+    "t": "A finite automaton with one queue"
+   },
+   {
+    "l": "D",
+    "t": "A nondeterministic finite automaton with one counter"
+   }
+  ],
+  "answer": [
+   "B",
+   "C"
+  ],
+  "solution": [
+   "The language is not context-free, so one stack is not enough. A counter is a weak stack, so one counter is not enough either.",
+   "Two counters: add on every a. For each b, take one from the first counter and add one to the second. For each c, take one from the second. Both must end at 0.",
+   "A queue: put the whole string in. Then turn it round again and again, and cross off one a, one b and one c in each turn."
+  ],
+  "concept": "One stack is the limit of context-free. A second memory without a limit gives everything.",
+  "common_wrong": [
+   {
+    "answer": "A",
+    "why": "With one stack the machine can match the b's with the a's, but then the count is gone."
+   },
+   {
+    "answer": "D",
+    "why": "One counter forgets the number while it checks the b's."
+   }
+  ],
+  "blocks": [
+   "fig-stacks",
+   "memory",
+   "ex-extra"
+  ],
+  "source": "nexora"
+ },
+ {
+  "id": "nx-toc-09-02-q09",
+  "type": "MSQ",
+  "marks": 1,
+  "text": "For which machines do the deterministic and the nondeterministic version accept exactly the same class of languages?",
+  "options": [
+   {
+    "l": "A",
+    "t": "Finite automata"
+   },
+   {
+    "l": "B",
+    "t": "Pushdown automata"
+   },
+   {
+    "l": "C",
+    "t": "One-tape Turing machines"
+   },
+   {
+    "l": "D",
+    "t": "Turing machines with 3 tapes"
+   }
+  ],
+  "answer": [
+   "A",
+   "C",
+   "D"
+  ],
+  "solution": [
+   "Finite automata: the subset construction removes the guess.",
+   "Pushdown automata: $ww^R$ needs a guess for the middle, so guessing adds languages.",
+   "Turing machines, with one tape or many: search the tree of choices level by level."
+  ],
+  "concept": "Guessing adds languages only for the PDA. For linear bounded automata nobody knows.",
+  "common_wrong": [
+   {
+    "answer": "B",
+    "why": "$\\{ww^R\\}$ is context-free, and no deterministic PDA accepts it."
+   }
+  ],
+  "blocks": [
+   "guess",
+   "fig-tree"
   ],
   "source": "nexora"
  },
@@ -1009,6 +1203,145 @@
   "source": "nexora"
  },
  {
+  "id": "nx-toc-09-03-q12",
+  "type": "MCQ",
+  "marks": 2,
+  "text": "$L_1$ and $L_2$ are recursively enumerable. Both $L_1 \\cup L_2$ and $L_1 \\cap L_2$ are recursive. What follows?",
+  "options": [
+   {
+    "l": "A",
+    "t": "Both $L_1$ and $L_2$ are recursive."
+   },
+   {
+    "l": "B",
+    "t": "At least one of them is recursive, but not always both."
+   },
+   {
+    "l": "C",
+    "t": "$L_1 - L_2$ is recursively enumerable but not always recursive."
+   },
+   {
+    "l": "D",
+    "t": "Nothing beyond recursively enumerable."
+   }
+  ],
+  "answer": "A",
+  "solution": [
+   "Take a string w. First decide whether it is in the union. If not, it is in neither language.",
+   "Then decide whether it is in the intersection. If so, it is in both.",
+   "Otherwise w is in exactly one of the two. Run both machines in turns: one of them must say yes, and that tells which.",
+   "So both languages are decided."
+  ],
+  "concept": "If exactly one of two machines is certain to say yes, waiting always ends.",
+  "common_wrong": [
+   {
+    "answer": "B",
+    "why": "Nothing distinguishes $L_1$ from $L_2$ here. The same argument decides both."
+   },
+   {
+    "answer": "D",
+    "why": "RE alone would leave this open. The two recursive sets remove the only case where both machines stay silent."
+   }
+  ],
+  "blocks": [
+   "fig-both",
+   "ex-both",
+   "fig-closure"
+  ],
+  "source": "nexora"
+ },
+ {
+  "id": "nx-toc-09-03-q13",
+  "type": "MSQ",
+  "marks": 2,
+  "text": "The homomorphism $h$ replaces every letter by a fixed string, which may be empty. Which statements are true for every such $h$?",
+  "options": [
+   {
+    "l": "A",
+    "t": "If L is recursively enumerable, so is $h(L)$."
+   },
+   {
+    "l": "B",
+    "t": "If L is recursive, so is $h(L)$."
+   },
+   {
+    "l": "C",
+    "t": "If L is recursive, so is $h^{-1}(L)$."
+   },
+   {
+    "l": "D",
+    "t": "If L is recursively enumerable, so is $h^{-1}(L)$."
+   }
+  ],
+  "answer": [
+   "A",
+   "C",
+   "D"
+  ],
+  "solution": [
+   "RE: list the language and print the image of each string.",
+   "Recursive: let $L$ hold the strings $x\\#^t$ where machine number x halts within t steps. L is recursive. Erase the # and only “x halts” is left, which is not recursive.",
+   "Backwards: to test w for $h^{-1}(L)$, compute $h(w)$ and ask the machine of L. This keeps both classes."
+  ],
+  "concept": "Erasing can throw away the bound that made a question decidable.",
+  "common_wrong": [
+   {
+    "answer": "B",
+    "why": "Erasing the step count turns a decidable question into the halting problem."
+   }
+  ],
+  "blocks": [
+   "fig-closure"
+  ],
+  "source": "nexora"
+ },
+ {
+  "id": "nx-toc-09-03-q14",
+  "type": "MCQ",
+  "marks": 2,
+  "text": "L is infinite and recursively enumerable. A new machine runs the printer of L, and prints a string only if it is longer than every string it has printed so far. The set K of the strings it prints is",
+  "options": [
+   {
+    "l": "A",
+    "t": "finite"
+   },
+   {
+    "l": "B",
+    "t": "an infinite recursive subset of L"
+   },
+   {
+    "l": "C",
+    "t": "infinite and recursively enumerable, but never recursive"
+   },
+   {
+    "l": "D",
+    "t": "always equal to L"
+   }
+  ],
+  "answer": "B",
+  "solution": [
+   "L is infinite, so a longer string always comes sooner or later. K is infinite.",
+   "The lengths only grow, so the strings of K come in length order.",
+   "A list in length order can be waited for: once a longer string is printed, w can no longer come. So K is recursive."
+  ],
+  "concept": "Every infinite RE language has an infinite recursive subset.",
+  "common_wrong": [
+   {
+    "answer": "A",
+    "why": "L never runs out of longer strings, because only finitely many strings have at most a given length."
+   },
+   {
+    "answer": "C",
+    "why": "The order of the new list lets you say no."
+   }
+  ],
+  "blocks": [
+   "fig-print",
+   "ex-print"
+  ],
+  "source": "nexora"
+ },
+ {
   "id": "nx-toc-09-04-q01",
   "type": "NAT",
   "marks": 1,
@@ -1240,6 +1573,122 @@
    }
   ],
   "blocks": [
+   "lba-def"
+  ],
+  "source": "nexora"
+ },
+ {
+  "id": "nx-toc-09-04-q07",
+  "type": "NAT",
+  "marks": 2,
+  "text": "The grammar is $S \\to aSBc \\mid abc$, $\\;cB \\to Bc$, $\\;bB \\to bb$. How many steps does a derivation of $a^4b^4c^4$ have?",
+  "answer": 13,
+  "solution": [
+   "Growing: $S \\to aSBc$ three times and $S \\to abc$ once, 4 steps.",
+   "Swaps: the three B's pass 1, 2 and 3 c's, 6 steps.",
+   "Each of the three B's becomes b, 3 steps. Together $4 + 6 + 3 = 13$."
+  ],
+  "concept": "Give each rule its job, then count each job.",
+  "common_wrong": [
+   {
+    "answer": 7,
+    "why": "The 6 swaps $cB \\to Bc$ are steps too."
+   }
+  ],
+  "blocks": [
+   "fig-derive",
+   "ex-derive"
+  ],
+  "source": "nexora"
+ },
+ {
+  "id": "nx-toc-09-04-q08",
+  "type": "MCQ",
+  "marks": 2,
+  "text": "The grammar is $S \\to SABC \\mid ABC$, with the rules $XY \\to YX$ for any two different variables X, Y from A, B, C, and $A \\to a$, $B \\to b$, $C \\to c$. Which language does it generate?",
+  "options": [
+   {
+    "l": "A",
+    "t": "$\\{a^n b^n c^n \\mid n \\ge 1\\}$"
+   },
+   {
+    "l": "B",
+    "t": "$\\{(abc)^n \\mid n \\ge 1\\}$"
+   },
+   {
+    "l": "C",
+    "t": "Nonempty strings with equally many a's, b's and c's"
+   },
+   {
+    "l": "D",
+    "t": "All nonempty strings over $\\{a, b, c\\}$"
+   }
+  ],
+  "answer": "C",
+  "solution": [
+   "The S rules make the same number of A's, B's and C's.",
+   "The swaps never change these numbers, and they can bring the variables into any order.",
+   "So the language is all nonempty strings with as many a's as b's as c's."
+  ],
+  "concept": "Ask what a rule keeps the same, then ask what it can reach.",
+  "common_wrong": [
+   {
+    "answer": "A",
+    "why": "`cba` can be derived: swap until $CBA$, then replace."
+   },
+   {
+    "answer": "D",
+    "why": "Every step of S adds one of each letter, so `ab` is impossible."
+   }
+  ],
+  "blocks": [
+   "fig-derive",
+   "ex-derive"
+  ],
+  "source": "nexora"
+ },
+ {
+  "id": "nx-toc-09-04-q09",
+  "type": "MSQ",
+  "marks": 1,
+  "text": "$L_1$ and $L_2$ are context-sensitive. Which of these languages must be context-sensitive?",
+  "options": [
+   {
+    "l": "A",
+    "t": "$L_1 \\cap L_2$"
+   },
+   {
+    "l": "B",
+    "t": "$\\overline{L_1}$"
+   },
+   {
+    "l": "C",
+    "t": "$L_1 - L_2$"
+   },
+   {
+    "l": "D",
+    "t": "$h(L_1)$, where $h$ may erase letters"
+   }
+  ],
+  "answer": [
+   "A",
+   "B",
+   "C"
+  ],
+  "solution": [
+   "Intersection: a linear bounded automaton checks one, cleans the tape and checks the other.",
+   "Complement: this is a theorem (Immerman and Szelepcsényi). Difference is an intersection with a complement.",
+   "A homomorphism that erases letters can turn a context-sensitive language into any RE language."
+  ],
+  "concept": "Context-sensitive languages behave like recursive ones: only erasing breaks them.",
+  "common_wrong": [
+   {
+    "answer": "D",
+    "why": "Erasing removes the padding that gave the automaton its work space."
+   }
+  ],
+  "blocks": [
+   "types",
    "lba-def"
   ],
   "source": "nexora"

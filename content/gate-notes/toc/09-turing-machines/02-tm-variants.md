@@ -30,13 +30,14 @@ The test is always the same: can the plain machine **imitate** the new one, move
 |:--|:--|
 | more tapes, more heads, tape endless both ways | the same |
 | nondeterministic moves | the same |
-| a finite automaton with **two stacks** | the same |
+| a finite automaton with **two stacks**, a queue, or two counters | the same |
 | it may not leave the cells of the input | context-sensitive only |
 | it may not write, or the head never goes left | regular only |
 | read-only input and a fixed amount of work tape | regular only |
 :::
 
-Two stacks are a tape cut at the head: one stack holds the left part, the other holds the right part.
+**Church–Turing thesis:** whatever a step-by-step procedure can compute, a Turing machine can compute. Nobody can
+prove this, because “procedure” has no exact definition. Every model tried so far agrees with it.
 
 ## Many tapes on one tape
 
@@ -71,11 +72,63 @@ Two tapes check a palindrome in about $3n$ moves. One tape needs about $n^2$. Eq
 about time.
 :::
 
+:::trick{#trick-square title="Same languages, squared time" depth="quick"}
+More tapes, tracks or heads: answer “the same languages”. If the question is about time, turn $t$ into $t^2$.
+
+- **Works when:** the machine can write.
+- **Fails when:** it can only read. A finite automaton with **two reading heads** accepts $a^nb^n$, and one with a single head does not.
+- **Example:** a 5-tape machine that needs $n^3$ moves becomes a one-tape machine with about $n^6$.
+:::
+
 :::practice{id="nx-toc-09-02-q01" view="row" title="Three tapes as tracks" depth="quick"}
 :::
 :::practice{id="nx-toc-09-02-q02" view="row" title="Which machines are as strong as a TM?" depth="quick"}
 :::
 :::practice{id="nx-toc-09-02-q03" view="row" title="Two tapes against one" depth="quick"}
+:::
+
+## Two stacks, a queue, two counters
+
+**Spot it:** “a PDA with two stacks”, “a finite automaton with a queue”, “with two counters”.
+
+One stack loses what it pops. A second stack can keep it.
+
+:::machine{#fig-stacks spec="toc-09-two-stacks" depth="quick"}
+:::
+
+:::table{#memory title="A finite automaton with extra memory" depth="quick"}
+| Extra memory | Languages it accepts |
+|:--|:--|
+| none | regular |
+| one counter | more than regular, fewer than context-free |
+| one stack | context-free |
+| two stacks, one queue, or two counters | all RE languages |
+:::
+
+A queue works because it can be turned round and round: take from the front, put back at the end, until every
+symbol has been seen.
+
+::::example{#ex-extra level="gate" title="One small gift to a PDA" depth="quick"}
+A PDA gets one extra counter. Which languages does it accept now?
+
+:::step{why="A stack that holds only one kind of symbol is a counter."}
+So this machine can do everything that two counters can do.
+:::
+
+:::answer
+All RE languages. The smallest second memory without a limit is enough.
+:::
+::::
+
+:::trick{#trick-memories title="Count the memories without a limit" depth="quick"}
+No unlimited memory: regular. One stack: context-free. Two of any kind, or one queue: everything a Turing machine can do.
+
+- **Works when:** the memory can really grow for ever, and it can be read again.
+- **Fails when:** the second memory has a fixed size. It then fits into the states and adds nothing.
+- **Example:** a PDA with a second stack of height at most 10 is still an ordinary PDA.
+:::
+
+:::practice{id="nx-toc-09-02-q08" view="row" title="Who accepts aⁿbⁿcⁿ?" depth="quick"}
 :::
 
 ## Nondeterministic machines
@@ -90,6 +143,15 @@ branch** accepts. A plain machine can search all branches, if it does so level b
 
 Never follow one branch to its end first: that branch may run for ever, and the accepting one is never seen.
 
+:::table{#guess title="Does guessing add languages?" depth="quick"}
+| Machine | |
+|:--|:--|
+| finite automaton | no |
+| pushdown automaton | **yes**: $ww^R$ needs a guess |
+| linear bounded automaton | nobody knows |
+| Turing machine | no |
+:::
+
 ::::example{#ex-tree level="medium" title="How much is there to search?" depth="quick"}
 A machine has at most 2 choices per move. Its shortest accepting branch has 5 moves. How many configurations
 can the search visit before it is done?
@@ -103,9 +165,19 @@ At most 63. So the search ends whenever some branch accepts, but the time can gr
 :::
 ::::
 
+:::trick{#trick-dn title="D or N matters only for the PDA" depth="quick"}
+If two options differ only in “deterministic”, treat them as equal, except for pushdown automata.
+
+- **Works when:** the question compares **classes of languages**.
+- **Fails when:** it asks about time or number of states. There the difference can be exponential.
+- **Example:** “every nondeterministic Turing machine has an equal deterministic one” is true. For a PDA it is false.
+:::
+
 :::practice{id="nx-toc-09-02-q04" view="row" title="Three choices, four moves" depth="quick"}
 :::
 :::practice{id="nx-toc-09-02-q05" view="row" title="Yes, no and never in one tree" depth="quick"}
+:::
+:::practice{id="nx-toc-09-02-q09" view="row" title="Where does guessing help?" depth="quick"}
 :::
 
 ## Read-only input and constant work space
@@ -132,6 +204,14 @@ $4 \times 3 \times 2^3$
 96 states. The head may still walk both ways on the input. The proof below shows that this adds nothing.
 :::
 ::::
+
+:::trick{#trick-pencil title="No pencil, or no way back: regular" depth="quick"}
+Ask whether the head can **return to something it wrote**. If not, the tape is no memory and only the states count.
+
+- **Works when:** the machine never writes, or never moves left.
+- **Fails when:** it may write and return, even if only inside the input. Then $a^nb^nc^n$ is possible.
+- **Example:** a machine that writes but only moves right never sees its own marks: a DFA.
+:::
 
 :::pyq{id="cse-1991-b-17-a" view="row" title="Prove it: exactly the regular languages" tests="ex-space,two-way" depth="quick"}
 :::
@@ -161,7 +241,7 @@ This machine cannot write, so the table has no write column. It may still walk b
 :::
 
 :::summary{#summary title="On one screen" depth="quick"}
-- More tapes, more heads, a two-way tape, guessing, two stacks: **the same languages**.
+- More tapes or heads, guessing, two stacks, a queue, two counters: **the same languages**.
 - Tapes become tracks. The new alphabet is large but finite.
 - A guessing machine accepts when one branch accepts. Search the tree level by level.
 - One tape instead of many: about $t^2$ moves. No guessing: up to exponential time.

@@ -129,6 +129,42 @@ test('tracks, tree, snapshots, printers, graph and certificates agree with brute
   }
 });
 
+test('two stacks always spell the tape, and halt where the machine does', async () => {
+  const { stacksFrames } = await load('turing/frames.ts');
+  const { runTm, symbolAt } = await load('turing/tm.ts');
+  for (const [f, s] of specs) if (s.show === 'stacks') for (const w of strings(s.machine.input, 6)) {
+    const frames = stacksFrames(s.machine, w);
+    said(frames, `${f} on ${w}`);
+    assert.equal(frames.at(-1).end, runTm(s.machine, w).end);
+    for (const { conf, left, right } of frames) {
+      left.forEach((c, i) => assert.equal(c, symbolAt(conf, conf.head - left.length + i)));
+      right.forEach((c, i) => assert.equal(c, symbolAt(conf, conf.head + right.length - 1 - i)));
+      const inside = Object.keys(conf.tape).map(Number);
+      assert.ok(inside.every((i) => i >= conf.head - left.length && i < conf.head + right.length), `${f} on ${w}: a symbol fell off`);
+    }
+  }
+});
+
+test('a derivation uses one rule at a time and ends in the string, or the search ends', async () => {
+  const { deriveFrames } = await load('turing/frames.ts');
+  const { parseGrammar } = await load('turing/grammar.ts');
+  const { grammar, says } = specs.find(([f]) => f === 'toc-09-derive-abc.json')[1];
+  const rules = parseGrammar(grammar);
+  for (const w of [...strings('abc', 6), 'aaabbbccc', 'aaabbbbcc', 'abcabcabc']) if (w) {
+    const frames = deriveFrames(rules, says, w);
+    said(frames, w);
+    const n = w.length / 3;
+    const inside = Number.isInteger(n) && w === 'a'.repeat(n) + 'b'.repeat(n) + 'c'.repeat(n);
+    assert.equal(frames.at(-1).verdict, inside ? 'yes' : 'no', w);
+    if (inside) assert.equal(frames.at(-1).steps, 2 * n - 1 + (n * (n - 1)) / 2);
+    frames.slice(1).forEach((g, k) => {
+      const [at, len] = frames[k].next;
+      assert.equal(frames[k].form.slice(0, at) + rules[g.rule].right + frames[k].form.slice(at + len), g.form, w);
+      assert.equal(frames[k].form.slice(at, at + len), rules[g.rule].left, w);
+    });
+  }
+});
+
 test('the wired boxes light the lamp that is true, and stay dark where nothing can be known', async () => {
   const { boxFrames, switchFrames } = await load('turing/frames.ts');
   for (const cls of ['REC', 'RE']) for (const a of [true, false]) for (const b of [true, false]) {

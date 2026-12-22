@@ -3043,7 +3043,7 @@
           "reason": "(iii)–(b) is false: regular languages are closed under complementation (complement the final states of a DFA)."
         }
       ],
-      "shortcut": "Among the three classes only CFLs fail complementation, so (b) can pair only with (i). That kills (A) and (D) immediately; (B) and (C) contain only true facts.",
+      "shortcut": "Of the three classes only the CFLs break under a bar. So (b) can stand only beside (i). That kills A and D at once. B and C use only true facts: unions are safe in all three classes, and ∩ is safe for recursive and regular.\n\n- **Works when:** the list has regular, context-free and recursive languages.\n- **Fails when:** deterministic CFLs or RE languages are in the list. DCFLs keep the bar but lose the union. RE loses the bar.",
       "pitfalls": [
         "Treating it as a one-to-one matching and rejecting (B) or (C) because each class can satisfy several properties.",
         "Forgetting that CFLs are closed under union but not intersection."

@@ -2597,6 +2597,7 @@
           "reason": "Possible: recursive languages are closed under complement."
         }
       ],
+      "shortcut": "Count the machines that say yes. If L and $\\overline{L}$ are both RE, run both in turns and one must answer. That is a decider, so “both RE but not recursive” cannot happen: C.\n\n- **Works when:** the option gives RE to **both** sides.\n- **Fails when:** the option gives RE to neither side. It looks just as extreme, but it is possible, so A is viable.",
       "verification": "Matches the standard classification: exactly one of A, B, D holds for each language; C never does."
     },
     "cse-2014-1-cs-36": {

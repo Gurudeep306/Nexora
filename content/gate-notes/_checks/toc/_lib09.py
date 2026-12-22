@@ -113,6 +113,64 @@ def is_abc(w):
     return w == 'a' * n + 'b' * n + 'c' * n
 
 
+# ---- Other memories that hold a tape: two stacks, one queue --------------------------------------
+def on_two_stacks(m, word, limit=20_000):
+    """m run with two stacks only. The right stack has the cell under the head on top."""
+    left, right, q = [], list(reversed(word)), m.start
+    for _ in range(limit):
+        if q in m.accept or q in m.reject:
+            break
+        read = right.pop() if right else B
+        if (q, read) not in m.rules:
+            q = None
+            break
+        q, w, mv = m.rules[(q, read)]
+        if mv == 'R':
+            left.append(w)
+        else:
+            right.append(w)
+            if mv == 'L':
+                right.append(left.pop() if left else B)
+    return q in m.accept, ''.join(left + right[::-1]).strip(B)
+
+
+def on_a_queue(m, word, limit=20_000):
+    """m run with one queue only: take from the front, put at the back, and hold one symbol in the state.
+
+    The queue holds the tape and an end mark. The cell under the head carries a dot. One full turn is one move.
+    """
+    queue = [(c, i == 0) for i, c in enumerate(word or B)] + ['|']
+    q, held, push_dot = m.start, None, False
+    for _ in range(limit):
+        if held is None and not push_dot and (q in m.accept or q in m.reject):
+            break
+        c = queue.pop(0)
+        if c == '|':
+            if held:
+                queue.append(held)
+            if push_dot:
+                queue.append((B, True))       # the head walked off the right end
+            held, push_dot = None, False
+            queue.append('|')
+            continue
+        sym, dot = c
+        if push_dot:                          # the head moved right, onto this cell
+            c, push_dot, dot = (sym, True), False, False
+        if dot:
+            if (q, sym) not in m.rules:
+                return False, None
+            q, w, mv = m.rules[(q, sym)]
+            c = (w, mv == 'S')
+            if mv == 'L':
+                held = (held[0] if held else B, True)
+            push_dot = mv == 'R'
+        if held:
+            queue.append(held)
+        held = c
+    cut = queue.index('|')
+    return q in m.accept, ''.join(s for s, _ in queue[cut + 1:] + queue[:cut]).strip(B)
+
+
 # ---- Many tapes: palindromes with two tapes, counted against one ------------------------------
 def two_tape_palindrome_steps(w):
     """Copy to tape 2, rewind tape 1, compare in opposite directions. One step per simultaneous move."""
@@ -177,6 +235,26 @@ def generated(rules, n, start='S', slack=0):
                     todo.append(new)
                 i = form.find(l, i + 1)
     return {w for w in seen if len(w) <= n and not any(c.isupper() for c in w)}
+
+
+def derivation_length(rules, goal, start='S'):
+    """Steps of a shortest derivation, for rules that never shrink. None when there is none."""
+    seen, level, n = {start}, [start], 0
+    while level:
+        if goal in seen:
+            return n
+        nxt = []
+        for form in level:
+            for l, r in rules:
+                i = form.find(l)
+                while i >= 0:
+                    new = form[:i] + r + form[i + len(l):]
+                    if len(new) <= len(goal) and new not in seen:
+                        seen.add(new)
+                        nxt.append(new)
+                    i = form.find(l, i + 1)
+        level, n = nxt, n + 1
+    return None
 
 
 def grammar_type(rules, start='S'):

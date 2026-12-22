@@ -6,7 +6,7 @@
 */
 import { CLASSES, type Cls, type Op } from './classes.ts'
 import type { BoxCls, BoxOp, Drop, Ring, RunWords } from './frames.ts'
-import { parseGrammar } from './grammar.ts'
+import { parseGrammar, terminals } from './grammar.ts'
 import { tmProblems, type Tm } from './tm.ts'
 
 export type RunTab = 'changes' | 'moves'
@@ -33,10 +33,12 @@ export type TuringSpec = Base &
     | { show: 'climb'; op: Op; a: Cls; b: Cls; notA?: boolean; notB?: boolean }
     | { show: 'rings'; drops: Drop[]; quiz?: { label: string; ring: Ring; why: string }[] }
     | { show: 'gates'; tries: string[] }
+    | { show: 'stacks'; machine: Tm; tries: string[] }
+    | { show: 'derive'; /** Rules that never shrink, like "S -> aSBc | abc, cB -> Bc". */ grammar: string; /** What each rule does, in the order of the rules. */ says: string[]; tries: string[] }
   )
 
 /** Longest input a reader may type. */
-export const INPUT_MAX = { run: 10, trio: 6, tracks: 6, tree: 4, snapshots: 9, printers: 3, graph: 3 } as const
+export const INPUT_MAX = { run: 10, trio: 6, tracks: 6, tree: 4, snapshots: 9, printers: 3, graph: 3, stacks: 6, derive: 9 } as const
 
 const FIELDS: Record<TuringSpec['show'], string[]> = {
   run: ['machine', 'tabs', 'tries', 'table', 'computes', 'rounds', 'forever'],
@@ -53,6 +55,8 @@ const FIELDS: Record<TuringSpec['show'], string[]> = {
   climb: ['op', 'a', 'b', 'notA', 'notB'],
   rings: ['drops', 'quiz'],
   gates: ['tries'],
+  stacks: ['machine', 'tries'],
+  derive: ['grammar', 'says', 'tries'],
 }
 const str = (v: unknown, max: number) => typeof v === 'string' && v.trim().length > 0 && v.length <= max
 
@@ -107,6 +111,18 @@ export function turingSpecProblems(v: unknown): string[] {
         } catch (e) {
           out.push(`grammar "${g}": ${(e as Error).message}`)
         }
+  } else if (s.show === 'stacks') {
+    out.push(...tmProblems(s.machine))
+    if (!out.length) tries(s.machine.input, INPUT_MAX.stacks)
+  } else if (s.show === 'derive') {
+    try {
+      const rules = parseGrammar(s.grammar)
+      if (rules.some((r) => r.right.length < r.left.length)) out.push('no rule may make the string shorter')
+      if (!Array.isArray(s.says) || s.says.length !== rules.length || s.says.some((x) => !str(x, 160))) out.push(`says needs one line for each of the ${rules.length} rules`)
+      tries(terminals(rules), INPUT_MAX.derive)
+    } catch (e) {
+      out.push((e as Error).message)
+    }
   } else if (s.show === 'subsets' && !(Number.isInteger(s.goal) && s.goal >= 0 && s.goal <= 14)) out.push('goal must be from 0 to 14')
   return out
 }

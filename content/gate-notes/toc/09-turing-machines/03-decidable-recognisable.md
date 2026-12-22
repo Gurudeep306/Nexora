@@ -32,6 +32,10 @@ may run for ever.
 Every recursive language is RE. Not every RE language is recursive: “M halts on w” is the standard example,
 because you can run M and wait, but you never know when to stop waiting.
 
+:::trap{#trap-not title="“Not recursive” is not “not RE”" depth="quick"}
+Undecidable means not recursive. Such a language may still be RE. Read which of the two words the option uses.
+:::
+
 ## L and its complement
 
 **Spot it:** L and $\overline{L}$ in one question, or “which pair is impossible?”
@@ -65,6 +69,14 @@ Neither L nor $\overline{L}$ is RE.
 :::
 ::::
 
+:::trick{#trick-wait title="Wait for a yes on each side" depth="quick"}
+If the answer is yes, will I see it one day? And if it is no? Two times yes: recursive. Only the first: RE.
+
+- **Works when:** for a “never” you can name a known hard question, such as “runs for ever”.
+- **Fails when:** a step limit is in the question. “M halts on w within 100 steps” is recursive.
+- **Example:** “M halts on w”: a yes shows itself, a no does not. RE, not recursive.
+:::
+
 :::pyq{id="cse-2022-cs-13" view="row" title="Four claims about subsets and complements" tests="pairs,fig-both" depth="quick"}
 :::
 :::pyq{id="cse-2014-1-cs-35" view="row" title="Which pair is impossible?" tests="pairs" depth="quick"}
@@ -94,6 +106,9 @@ Wire the old machines into a new box. If you can always light its lamps from the
 **Rule:** recursive: closed under union, intersection, complement, difference, concatenation, star. RE: all of
 these **except complement and difference**.
 
+One surprise: replace letters by strings, and allow erasing (a **homomorphism**). RE stays closed. **Recursive does
+not**: erasing can delete the step count that made the question decidable. Going backwards ($h^{-1}$) is safe for both.
+
 ::::example{#ex-closure level="medium" title="A difference is a hidden complement" depth="quick"}
 $R$ is recursive, $E$ is RE and not recursive. Which of $E - R$ and $R - E$ must be RE?
 
@@ -110,6 +125,14 @@ Only $E - R$ must be RE.
 :::
 ::::
 
+:::trick{#trick-bar title="Look for the hidden bar" depth="quick"}
+Write $A - B$ as $A \cap \overline{B}$. A bar over a language that is only RE breaks the promise.
+
+- **Works when:** the barred language is RE and not recursive.
+- **Fails when:** the barred language is recursive. Its complement is recursive, so nothing breaks.
+- **Example:** $E - R$ stays RE. $R - E$ does not.
+:::
+
 :::pyq{id="cse-2018-cs-7" view="row" title="The set of all RE languages is…" tests="fig-closure" depth="quick"}
 :::
 :::pyq{id="cse-2013-cs-17" view="row" title="Four statements on power and closure" tests="fig-closure" depth="quick"}
@@ -119,6 +142,10 @@ Only $E - R$ must be RE.
 :::practice{id="nx-toc-09-03-q03" view="row" title="What must stay RE?" depth="quick"}
 :::
 :::practice{id="nx-toc-09-03-q04" view="row" title="Cutting an RE set out of a recursive one" depth="quick"}
+:::
+:::practice{id="nx-toc-09-03-q12" view="row" title="Union and intersection are recursive" depth="quick"}
+:::
+:::practice{id="nx-toc-09-03-q13" view="row" title="After erasing letters" depth="quick"}
 :::
 
 ## Mixing regular, CFL, recursive and RE
@@ -149,6 +176,14 @@ It is recursive. “Context-free” is not certain.
 :::
 ::::
 
+:::trick{#trick-dangers title="Larger class, three dangers" depth="quick"}
+Take the larger of the two classes. Doubt it only if you see CFL ∩ CFL, a bar over a CFL, or a bar over RE.
+
+- **Works when:** the classes are regular, CFL, recursive and RE, with ∪, ∩, · and bars.
+- **Fails when:** a **deterministic** CFL is there. Even the union of two need not be a DCFL.
+- **Example:** regular ∪ recursive: recursive. CFL · CFL: CFL. CFL ∩ CFL: danger.
+:::
+
 :::pyq{id="cse-2025-2-cs-20" view="row" title="Match the class with its closure" tests="fig-mix" depth="quick"}
 :::
 :::pyq{id="cse-2023-cs-14" view="row" title="Intersection in four classes" tests="fig-mix" depth="quick"}
@@ -171,6 +206,8 @@ It is recursive. “Context-free” is not certain.
 :::machine{#fig-print spec="toc-09-printers" depth="quick"}
 :::
 
+A machine that prints L is called an **enumerator** for L.
+
 **Rule:** a list in any order means **RE**. A list in length order means **recursive**.
 
 ::::example{#ex-print level="medium" title="When may you stop looking?" depth="quick"}
@@ -189,6 +226,14 @@ The wait always ends, so the question is decided.
 :::
 ::::
 
+:::trick{#trick-stop title="Ask when you may stop waiting" depth="quick"}
+In a list, look for the moment after which your string can no longer come. If there is one, the language is recursive.
+
+- **Works when:** the list is in length order.
+- **Fails when:** it is in dictionary order: a, aa, aaa, … never lets b come.
+- **Example:** printed so far: ab, ba, aaa. Then bb will never come.
+:::
+
 :::pyq{id="cse-2004-cs-89" view="row" title="Pairs taken from a list" tests="fig-print,ex-print" depth="quick"}
 :::
 :::pyq{id="cse-2003-cs-15" view="row" title="Listed in lexicographic order" tests="ex-print" depth="quick"}
@@ -199,6 +244,8 @@ Read “lexicographic” as length order: shorter strings first. In plain dictio
 (a, aa, aaa, …) can stand before b, and the wait need not end.
 :::
 :::practice{id="nx-toc-09-03-q07" view="row" title="Which lists let you say no?" depth="quick"}
+:::
+:::practice{id="nx-toc-09-03-q14" view="row" title="Print only what is longer" depth="quick"}
 :::
 
 ## Computable functions and their graphs
@@ -225,6 +272,14 @@ Wait for that yes and print its $y$.
 Yes. So for such an $f$, “the graph is RE” already gives “the graph is recursive”.
 :::
 ::::
+
+:::trick{#trick-total title="Defined everywhere? Then RE is enough" depth="quick"}
+For a function defined on every input, three things are the same: $f$ computable, graph RE, graph recursive.
+
+- **Works when:** the question says “total”, or gives a value for every input.
+- **Fails when:** $f$ may be undefined. Then the graph can be RE and not recursive.
+- **Example:** $f(x) = 0$ only when program x halts. The graph is as hard as halting.
+:::
 
 :::pyq{id="cse-2017-1-cs-39" view="row" title="f is computable if and only if…" tests="fig-graph,ex-graph" depth="quick"}
 :::
@@ -260,6 +315,14 @@ Both are regular. Nobody knows which one it is, and L is regular anyway.
 :::
 ::::
 
+:::trick{#trick-cases title="Solve it once for yes, once for no" depth="quick"}
+Suppose the unknown fact is true and name the class of L. Then suppose it is false. The larger class is certain.
+
+- **Works when:** the fact is one fixed yes or no, the same for every input.
+- **Fails when:** the fact changes with the input, as in “program x halts”.
+- **Example:** L is $\Sigma^*$ or ∅. Both are regular, so L is regular.
+:::
+
 :::pyq{id="cse-2003-cs-13" view="row" title="A language built on P = NP" tests="fig-switch" depth="quick"}
 :::
 :::pyq{id="cse-1994-b-41-a" view="row" title="Blocks of 5s in π" tests="ex-switch" depth="quick"}
@@ -294,6 +357,14 @@ So H sits between two regular languages, and neither of them makes it recursive.
 :::
 ::::
 
+:::trick{#trick-subset title="“Every subset”: try Σ*" depth="quick"}
+$\Sigma^*$ is regular and has **all** languages as subsets. So “every subset of a … language is …” is false.
+
+- **Works when:** the class holds an infinite language such as $\Sigma^*$.
+- **Fails when:** the sentence says “finite”. Every subset of a finite set is finite, so regular.
+- **Example:** “every subset of a regular set is regular” fails: $a^nb^n$ is inside $\Sigma^*$.
+:::
+
 :::pyq{id="cse-2015-2-cs-21" view="row" title="NP and decidable" tests="fig-cert" depth="quick"}
 :::
 :::pyq{id="cse-2008-cs-48" view="row" title="Which statement is false?" tests="ex-subset" depth="quick"}
@@ -310,7 +381,7 @@ Both answers are needed. A machine that only says yes is not enough here.
 
 :::summary{#summary title="On one screen" depth="quick"}
 - L and $\overline{L}$ both RE: both recursive. RE but not recursive: $\overline{L}$ is **not RE**.
-- RE is not closed under complement and difference. Recursive is closed under all the usual operations.
+- RE is not closed under complement and difference. Recursive fails only when letters are erased.
 - Mixing: complement first, then climb to the smallest class that is closed.
 - Listed in any order: RE. Listed in length order: recursive.
 - $f$ defined everywhere: computable ⟺ its graph is recursive.

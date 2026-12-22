@@ -6046,6 +6046,7 @@
           "reason": "Both are true."
         }
       ],
+      "shortcut": "Give every word the same partner. A word w is in $L_1$ exactly when $w = w_1$ or $w_1\\#w$ is in $L_2$, so $S_2$ is true. For $S_1$, test both words, then run the list until both have come and see which came first. So A.\n\n- **Works when:** the first word $w_1$ is known and stands before all others.\n- **Fails when:** $L_2$ is only RE. The same test then shows only that $L_1$ is RE.",
       "pitfalls": [
         "In S1, searching the enumeration without first deciding membership could run forever — the recursiveness of $L_1$ is what makes it halt."
       ],
