@@ -10,6 +10,7 @@
   progress ring, the next lesson, the subject's weight in GATE) and the
   chapters as cards (docs/redesign/polish/research/subject-pages.md).
 */
+import { subjectLanguageHref } from '@/pages/learn-ink/languages/slugs'
 import { useCrumbs } from '@/components/shell/crumbsStore'
 import { lazy, Suspense, useEffect, useMemo, useRef } from 'react'
 import { Link, Navigate, useLocation, useNavigate } from 'react-router-dom'
@@ -138,13 +139,20 @@ function SubjectBook({ subject, data }: { subject: string; data: SubjectData }) 
   // questions are real, so they stay one click away.
   if (!hasBook) {
     const pyq = cluster?.gate?.pyq ?? null
+    // A language is taught in the programming languages course, not here.
+    const taught = subjectLanguageHref(nexus.subject?.id ?? '')
     return (
       <BookTemplate className="sj" header={<PageHeader title={name} art={art} fact={firstLineOf(nexus.subject?.description ?? '') || undefined} />}>
         <div className="pm-card sj-soon" data-area="learn">
-          <span className="sj-soon-badge">Coming soon</span>
-          <p className="sj-soon-title">The lessons for {name} are being written.</p>
-          <p className="sj-soon-line">They will appear here, chapter by chapter, as each one is finished.</p>
+          {!taught && <span className="sj-soon-badge">Coming soon</span>}
+          <p className="sj-soon-title">{taught ? `${name} is part of the programming languages course.` : `The lessons for ${name} are being written.`}</p>
+          <p className="sj-soon-line">{taught ? `Every idea step by step, with each example in ${name}.` : 'They will appear here, chapter by chapter, as each one is finished.'}</p>
           <div className="sj-soon-acts">
+            {taught && (
+              <Link to={taught} className="sj-soon-link">
+                Open {name}
+              </Link>
+            )}
             {pyq && (
               <Link to={`/gate/practice?subject=${encodeURIComponent(pyq)}`} className="sj-soon-link">
                 Practise its past GATE questions

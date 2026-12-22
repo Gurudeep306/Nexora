@@ -33,6 +33,7 @@ export const pageLoaders = {
   LearnTopicPage: () => import('@/learn/ui/TopicPage'),
   AiCoursesPage: () => import('@/pages/AiCoursesPage'),
   LanguagesCoursePage: () => import('@/pages/LanguagesCoursePage'),
+  LanguagePage: () => import('@/pages/LanguagePage'),
   LearnPracticePage: () => import('@/learn/ui/PracticePage'),
   GatePage: () => import('@/pages/GatePage'),
   GateCbtPage: () => import('@/pages/GateCbtPage'),
