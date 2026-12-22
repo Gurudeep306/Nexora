@@ -52,5 +52,40 @@ int main() {
     std::cout << "\n";
 }
 `,
+  middle: prog`
+#include <algorithm>
+#include <iostream>
+#include <vector>
+
+int middle(std::vector<int> own) {
+    std::sort(own.begin(), own.end());
+    return own[own.size() / 2];
+}
+
+int main() {
+    std::vector<int> xs;
+    int x;
+    while (std::cin >> x) xs.push_back(x);
+    std::cout << middle(xs) << "\n";
+    for (std::size_t i = 0; i < xs.size(); i++) std::cout << (i ? " " : "") << xs[i];
+    std::cout << "\n";
+}
+`,
+  cheer: prog`
+#include <iostream>
+#include <string>
+
+std::string shout(std::string s) {
+    return s + "!";
+}
+
+int main() {
+    std::string word;
+    int n;
+    std::cin >> word >> n;
+    for (int i = 0; i < n; i++) word = shout(word);
+    std::cout << word << "\n";
+}
+`,
 }
 export default solutions

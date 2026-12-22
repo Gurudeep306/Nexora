@@ -469,6 +469,28 @@ import "fmt"
       ],
       out: 'hi!!\n',
     },
+    swap: {
+      before: prog`
+package main
+
+import "fmt"
+`,
+      lines: [
+        'func swap(p, q *int) {',
+        '\told := *p',
+        '\t*p = {{*q|q|&q}}',
+        '\t*q = old',
+        '}',
+      ],
+      after: prog`
+func main() {
+	a, b := 1, 2
+	swap(&a, &b)
+	fmt.Println(a, b)
+}
+`,
+      out: '2 1\n',
+    },
   },
   makes: {
     thrice: {
@@ -541,6 +563,56 @@ func main() {
 		fmt.Print(x)
 	}
 	fmt.Println()
+}
+`,
+    },
+    middle: {
+      starter: prog`
+package main
+
+import (
+	"fmt"
+	"slices"
+	"strings"
+)
+
+func middle(xs []int) int {
+	slices.Sort(xs)
+	return xs[len(xs)/2]
+}
+
+func main() {
+	xs := []int{}
+	var x int
+	for {
+		if _, err := fmt.Scan(&x); err != nil {
+			break
+		}
+		xs = append(xs, x)
+	}
+	fmt.Println(middle(xs))
+	fmt.Println(strings.Trim(fmt.Sprint(xs), "[]"))
+}
+`,
+    },
+    cheer: {
+      starter: prog`
+package main
+
+import "fmt"
+
+func shout(s string) string {
+	return s + "!"
+}
+
+func main() {
+	var word string
+	var n int
+	fmt.Scan(&word, &n)
+	for range n {
+		shout(word)
+	}
+	fmt.Println(word)
 }
 `,
     },

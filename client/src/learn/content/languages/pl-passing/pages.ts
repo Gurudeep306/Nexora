@@ -29,7 +29,7 @@ export const valuesPage: Page = {
       title: 'Called twice, stored once',
       ask: { q: 'x starts at 5 and grow adds 10. What are the two printed numbers?', options: ['5, then 15', '15, then 25', '5, then 5', '15, then 15'], answer: 0, why: 'The first result is dropped. The second one is stored in x.' },
     },
-    { t: 'breakit', id: 'values', title: 'The price that will not drop' },
+    { t: 'breakit', id: 'values', title: 'Half price' },
     {
       t: 'make',
       id: 'thrice',
@@ -82,7 +82,8 @@ export const referencesPage: Page = {
       title: 'A total that grows',
       ask: { q: 'total starts at 5. Then 3 and 4 are added. What is printed?', options: ['5', '8', '9', '12'], answer: 3, why: 'Both calls work on the same total: 5 + 3 + 4 = 12.' },
     },
-    { t: 'breakit', id: 'references', title: 'The swap that stays inside' },
+    { t: 'breakit', id: 'references', title: 'Two numbers, one swap' },
+    { t: 'arrange', id: 'swap', title: 'Build the swap', goal: 'Put the lines in order so the program prints 2 1.' },
     {
       t: 'make',
       id: 'swap',
@@ -138,7 +139,7 @@ export const sharingPage: Page = {
       title: 'A 9, then a new list',
       ask: { q: 'change writes 9 into the first place, then sets xs to a new list. What does the caller print?', options: ['9 2 3', '1 2 3', '0'], answer: 0, why: 'The 9 went into the shared list. After that only the name xs moved on.' },
     },
-    { t: 'breakit', id: 'sharing', title: 'A list that is not what it was' },
+    { t: 'breakit', id: 'sharing', title: 'A small helper' },
     {
       t: 'make',
       id: 'raise',
@@ -190,7 +191,19 @@ export const readonlyPage: Page = {
       title: 'Sort without a trace',
       ask: { q: 'smallest sorts a copy of its own. What does the last line print?', options: ['3 1 2', '1 2 3', '1'], answer: 0, why: 'Only the copy was sorted. The caller\'s list keeps its order.' },
     },
-    { t: 'breakit', id: 'readonly', title: 'Writing where you may only read' },
+    { t: 'breakit', id: 'readonly', title: 'The first number' },
+    {
+      t: 'make',
+      id: 'middle',
+      title: 'The middle number',
+      task: 'Print the middle number by size, then the list in its **own** order. The program spoils that order.',
+      tests: [
+        { input: '30 10 20\n', output: '20\n30 10 20\n' },
+        { input: '5\n', output: '5\n5\n' },
+        { input: '9 -4 7 0 7\n', output: '7\n9 -4 7 0 7\n' },
+      ],
+      hints: ['middle sorts. Whose list does it sort?', 'The caller\'s list must stay as it is, so the function needs one of its own.', 'Copy the list first, sort the copy, and take the middle of that.'],
+    },
     {
       t: 'deeper',
       title: 'Which one to choose',
@@ -233,8 +246,20 @@ export const stringsPage: Page = {
       title: 'Inside and outside',
       ask: { q: 'shout prints its text, then the caller prints its own. What comes out?', options: ['hi! then hi', 'hi! then hi!', 'hi then hi!'], answer: 0, why: 'shout made a new text for itself. The caller still has the old one.' },
     },
-    { t: 'breakit', id: 'strings', title: 'The text that will not change' },
+    { t: 'breakit', id: 'strings', title: 'One word, changed' },
     { t: 'arrange', id: 'twice', title: 'Shout twice', goal: 'Put the lines in order so the program prints hi!!' },
+    {
+      t: 'make',
+      id: 'cheer',
+      title: 'Louder and louder',
+      task: 'Read a word and a number. Print the word with that many exclamation marks, by calling `shout`.',
+      tests: [
+        { input: 'go 3\n', output: 'go!!!\n' },
+        { input: 'hello 1\n', output: 'hello!\n' },
+        { input: 'hush 0\n', output: 'hush\n' },
+      ],
+      hints: ['What does word look like after one call?', 'The caller\'s word has to be longer after each call.', 'Take the new text back into word. In C, let shout write into the letters it was given.'],
+    },
     {
       t: 'deeper',
       title: 'Why text stands still',

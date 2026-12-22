@@ -448,6 +448,26 @@ int main() {
       free: [[3, 4]],
       out: 'hi!!\n',
     },
+    swap: {
+      before: prog`
+#include <iostream>
+`,
+      lines: [
+        'void swap_them({{int& p, int& q|int p, int q}}) {',
+        '    int old = p;',
+        '    p = q;',
+        '    q = old;',
+        '}',
+      ],
+      after: prog`
+int main() {
+    int a = 1, b = 2;
+    swap_them(a, b);
+    std::cout << a << " " << b << "\n";
+}
+`,
+      out: '2 1\n',
+    },
   },
   makes: {
     thrice: {
@@ -502,6 +522,45 @@ int main() {
     raise_all(xs, k);
     for (std::size_t i = 0; i < xs.size(); i++) std::cout << (i ? " " : "") << xs[i];
     std::cout << "\n";
+}
+`,
+    },
+    middle: {
+      starter: prog`
+#include <algorithm>
+#include <iostream>
+#include <vector>
+
+int middle(std::vector<int>& xs) {
+    std::sort(xs.begin(), xs.end());
+    return xs[xs.size() / 2];
+}
+
+int main() {
+    std::vector<int> xs;
+    int x;
+    while (std::cin >> x) xs.push_back(x);
+    std::cout << middle(xs) << "\n";
+    for (std::size_t i = 0; i < xs.size(); i++) std::cout << (i ? " " : "") << xs[i];
+    std::cout << "\n";
+}
+`,
+    },
+    cheer: {
+      starter: prog`
+#include <iostream>
+#include <string>
+
+std::string shout(std::string s) {
+    return s + "!";
+}
+
+int main() {
+    std::string word;
+    int n;
+    std::cin >> word >> n;
+    for (int i = 0; i < n; i++) shout(word);
+    std::cout << word << "\n";
 }
 `,
     },

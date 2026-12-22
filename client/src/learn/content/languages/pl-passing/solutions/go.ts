@@ -69,5 +69,52 @@ func main() {
 	fmt.Println()
 }
 `,
+  middle: prog`
+package main
+
+import (
+	"fmt"
+	"slices"
+	"strings"
+)
+
+func middle(xs []int) int {
+	own := slices.Clone(xs)
+	slices.Sort(own)
+	return own[len(own)/2]
+}
+
+func main() {
+	xs := []int{}
+	var x int
+	for {
+		if _, err := fmt.Scan(&x); err != nil {
+			break
+		}
+		xs = append(xs, x)
+	}
+	fmt.Println(middle(xs))
+	fmt.Println(strings.Trim(fmt.Sprint(xs), "[]"))
+}
+`,
+  cheer: prog`
+package main
+
+import "fmt"
+
+func shout(s string) string {
+	return s + "!"
+}
+
+func main() {
+	var word string
+	var n int
+	fmt.Scan(&word, &n)
+	for range n {
+		word = shout(word)
+	}
+	fmt.Println(word)
+}
+`,
 }
 export default solutions

@@ -344,6 +344,16 @@ word = "hi"
       ],
       out: 'hi!!\n',
     },
+    swap: {
+      lines: [
+        'def swapped(p, q):',
+        '    return {{q, p|p, q|q}}',
+        'a, b = 1, 2',
+        'a, b = swapped(a, b)',
+        'print(a, b)',
+      ],
+      out: '2 1\n',
+    },
   },
   makes: {
     thrice: {
@@ -383,6 +393,30 @@ k = int(input())
 xs = [int(word) for word in input().split()]
 raise_all(xs, k)
 print(*xs)
+`,
+    },
+    middle: {
+      starter: prog`
+def middle(xs):
+    xs.sort()
+    return xs[len(xs) // 2]
+
+
+xs = [int(word) for word in input().split()]
+print(middle(xs))
+print(*xs)
+`,
+    },
+    cheer: {
+      starter: prog`
+def shout(s):
+    return s + "!"
+
+
+word, n = input().split()
+for i in range(int(n)):
+    shout(word)
+print(word)
 `,
     },
   },
