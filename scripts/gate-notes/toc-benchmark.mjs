@@ -28,6 +28,10 @@ export const LIMITS = {
   tricks: 2,
   trick: 75,
   shortcut: 90,
+  /** Folded examples in one category, how many of them hold a figure, and words in one. */
+  examples: 3,
+  moving: 2,
+  example: 130,
   /** Practice questions in a lesson. */
   practice: 5,
 }
@@ -57,7 +61,8 @@ export function lessonProblems(source, { practice = [], years = {}, shortcuts } 
   for (const m of deep) if (!/depth="deep"/.test(m[2])) out.push('a proof must be depth="deep": the lesson must work without it')
   const all = body.replace(/^(:{3,})proof\{[^]*?^\1$/gm, '')
   const TRICK = /^(:{3,})trick\{(.*)\}\n([^]*?)^\1$/gm
-  const plain = (s) => s.replace(TRICK, '')
+  const MORE = /^(:{4,})example\{(.*\bview="row".*)\}\n([^]*?)^\1$/gm
+  const plain = (s) => s.replace(TRICK, '').replace(MORE, '')
   const seen = plain(all)
   for (const [, , head, text] of all.matchAll(TRICK)) {
     const id = /#([a-z0-9-]+)/.exec(head)?.[1]
@@ -67,6 +72,17 @@ export function lessonProblems(source, { practice = [], years = {}, shortcuts } 
 
   if (wordsIn(prose(seen)) > LIMITS.lesson) out.push(`${wordsIn(prose(seen))} words; the limit is ${LIMITS.lesson}`)
   for (const re of BANNED) if (re.test(source)) out.push(`the text uses ${re.source.replace(/\\b/g, '')}`)
+
+  const added = new Set()
+  for (const [, , head, text] of all.matchAll(MORE)) {
+    const id = /#([a-z0-9-]+)/.exec(head)?.[1] ?? attr(head, 'title')
+    if (wordsIn(prose(text)) > LIMITS.example) out.push(`the example ${id}: ${wordsIn(prose(text))} words; the limit is ${LIMITS.example}`)
+    const adds = attr(head, 'adds')?.toLowerCase()
+    if (!adds) out.push(`the example ${id}: adds="…" says what is new in it`)
+    else if (added.has(adds)) out.push(`the example ${id}: another example already adds the same`)
+    added.add(adds)
+    if ((attr(head, 'title') ?? '').length > LIMITS.title) out.push(`the example ${id}: its title is over ${LIMITS.title} characters`)
+  }
 
   const [, ...sections] = all.split(/^## /m)
   for (const s of sections) {
@@ -86,9 +102,17 @@ export function lessonProblems(source, { practice = [], years = {}, shortcuts } 
     }
     if (!pyqs.length && !own.length && !/\*\*Spot it:\*\*/.test(s)) continue // not a category
     if (!/\*\*Spot it:\*\*/.test(s)) say('a category starts with **Spot it:**, the words in a question that give it away')
-    if (!FIGURE.test(s)) say('a category needs its own animated figure')
+    const more = [...s.matchAll(MORE)]
+    const levels = more.map(([, , head]) => ['easy', 'medium', 'gate'].indexOf(attr(head, 'level')))
+    if (more.length < LIMITS.examples) say(`${more.length} folded examples; a category has at least ${LIMITS.examples}`)
+    else {
+      if (new Set(levels).size < 3) say('its folded examples must include an easy, a medium and a GATE-level one')
+      if (levels.some((l, i) => i && l < levels[i - 1])) say('its folded examples go from easy to GATE level')
+      if (more.filter(([, , , text]) => FIGURE.test(text)).length < LIMITS.moving) say(`at least ${LIMITS.moving} of its folded examples hold an animated figure`)
+    }
+    if (!FIGURE.test(plain(s))) say('a category needs its own animated figure')
     if (!tricks || tricks > LIMITS.tricks) say(`${tricks} tricks; a category has 1 to ${LIMITS.tricks}`)
-    if (!/^:{3,}example\{/m.test(s)) say('a category needs a worked example')
+    if (!/^:{3,}example\{/m.test(plain(s))) say('a category needs a worked example')
     const recent = pyqs.some((q) => years[attr(q, 'id')] >= 2016)
     if (own.length < (recent ? 2 : 1)) say(recent ? 'a past question from 2016 or later is here, so two practice questions are needed' : 'a category needs a practice question of our own')
   }

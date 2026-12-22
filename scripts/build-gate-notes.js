@@ -63,7 +63,8 @@ const BLOCKS = {
   theorem: { attrs: { name: "text" } },
   proof: { attrs: { of: "text", open: ["true", "false"] } },
   derivation: { attrs: { of: "text" } },
-  example: { attrs: { level: ["easy", "medium", "gate"], title: "text" } },
+  // view="row" folds a further example to one line that opens in place; adds="…" says what it teaches that the others do not.
+  example: { attrs: { level: ["easy", "medium", "gate"], title: "text", view: ["full", "row"], adds: "text" } },
   check: { attrs: { title: "text" } },
   // Worked-example steps: :::step{why="…"} inside :::example, then a final :::answer.
   step: { attrs: { why: "long" } },
@@ -538,9 +539,14 @@ class Compiler {
       const answers = c.filter((x) => x.t === "block" && x.name === "answer");
       if (answers.length > 1) this.err(n, `:::example has ${answers.length} :::answer blocks (at most one)`);
       if (steps.length && answers.length !== 1) this.err(n, ":::example with steps needs a final :::answer");
-      if (answers.length && c[c.length - 1] !== answers[0]) this.err(n, ":::answer must be the last thing in its :::example");
+      const row = attrs.view === "row";
+      if (row && (!attrs.title || !attrs.level || !attrs.adds || !steps.length)) this.err(n, ':::example view="row" needs title, level, adds="what is new here" and steps');
+      // A folded example may end with the figure that shows its answer.
+      const FIGURES = ["machine", "regex", "viz"];
+      const ending = answers.length ? c.slice(c.indexOf(answers[0]) + 1) : [];
+      if (ending.length && !(row && ending.length === 1 && FIGURES.includes(ending[0].name))) this.err(n, row ? "after its :::answer, a folded :::example takes one figure and nothing else" : ":::answer must be the last thing in its :::example");
       const firstStep = c.findIndex((x) => x.t === "block" && x.name === "step");
-      if (firstStep >= 0 && c.slice(firstStep).some((x) => !(x.t === "block" && (x.name === "step" || x.name === "answer"))))
+      if (firstStep >= 0 && c.slice(firstStep, c.length - ending.length).some((x) => !(x.t === "block" && (x.name === "step" || x.name === "answer"))))
         this.err(n, "in an :::example, put the problem first, then only :::step blocks and the :::answer");
       if (steps.length && firstStep === 0) this.err(n, ":::example needs the problem statement before its first :::step");
     }

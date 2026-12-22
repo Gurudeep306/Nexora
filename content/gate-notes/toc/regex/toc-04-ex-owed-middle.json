@@ -1,0 +1,29 @@
+{
+  "title": "A b shows the middle",
+  "kind": "owed",
+  "pairs": [
+    {
+      "name": "With a marker, or in pairs",
+      "sides": [
+        {
+          "rule": "S → aSa | b",
+          "left": "a",
+          "variable": "S",
+          "right": "a",
+          "base": "b",
+          "regular": false,
+          "makes": "aⁿbaⁿ"
+        },
+        {
+          "rule": "S → aaS | aa",
+          "left": "aa",
+          "variable": "S",
+          "right": "",
+          "base": "aa",
+          "regular": true,
+          "makes": "aa(aa)*"
+        }
+      ]
+    }
+  ]
+}

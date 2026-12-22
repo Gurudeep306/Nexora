@@ -1,0 +1,75 @@
+{
+  "title": "Escape in the first two symbols",
+  "kind": "remove",
+  "cases": [
+    {
+      "name": "Not ab at the start",
+      "machine": {
+        "alphabet": [
+          "a",
+          "b"
+        ],
+        "states": [
+          {
+            "id": "S",
+            "at": [
+              0,
+              0
+            ]
+          },
+          {
+            "id": "A",
+            "at": [
+              1.6,
+              0
+            ]
+          },
+          {
+            "id": "F",
+            "at": [
+              0,
+              1.5
+            ]
+          },
+          {
+            "id": "D",
+            "at": [
+              1.6,
+              1.5
+            ],
+            "dead": true
+          }
+        ],
+        "start": "S",
+        "accept": [
+          "S",
+          "A",
+          "F"
+        ],
+        "delta": {
+          "S": {
+            "a": "A",
+            "b": "F"
+          },
+          "A": {
+            "a": "F",
+            "b": "D"
+          },
+          "F": {
+            "a": "F",
+            "b": "F"
+          },
+          "D": {
+            "a": "D",
+            "b": "D"
+          }
+        }
+      },
+      "order": [
+        "A",
+        "F",
+        "S"
+      ]
+    }
+  ]
+}

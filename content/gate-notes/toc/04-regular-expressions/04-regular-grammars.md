@@ -79,6 +79,82 @@ Write every rule of a left-linear grammar backwards. The new grammar is right-li
 - **Example:** $S \to S0 \mid 1$ mirrored is $S \to 0S \mid 1$, which makes $0^*1$. So the answer is $10^*$.
 :::
 
+::::example{#ex-convert-expression view="row" level="easy" title="From an expression to rules" adds="a star becomes a variable that calls itself" depth="quick"}
+Write a right-linear grammar for $a(a+b)^*$.
+
+:::step{why="The first a is written once, so it needs its own variable."}
+$S \to aA$
+:::
+
+:::step{why="The star is a variable that calls itself and may stop."}
+$A \to aA \mid bA \mid \varepsilon$
+:::
+
+:::answer
+$S \to aA$, $\;A \to aA \mid bA \mid \varepsilon$
+:::
+
+:::regex{#fig-convert-expression spec="toc-04-ex-convert-expression" depth="quick"}
+:::
+::::
+
+::::example{#ex-convert-chain view="row" level="medium" title="A rule with two symbols" adds="a rule with two symbols needs a state between" depth="quick"}
+Turn $S \to abS \mid b$ into a machine. How many states does it need?
+
+:::step{why="One arrow reads one symbol, so `ab` needs a state in the middle."}
+S to M on a, M to S on b.
+:::
+
+:::step{why="$S \to b$ ends the string."}
+An arrow on b to a new accepting state.
+:::
+
+:::answer
+3 states, without a dead state. It accepts $(ab)^*b$.
+:::
+
+:::regex{#fig-convert-chain spec="toc-04-ex-convert-chain" depth="quick"}
+:::
+::::
+
+::::example{#ex-convert-left view="row" level="medium" title="A left-linear grammar" adds="a left-linear grammar grows at its end" depth="quick"}
+What does $S \to Sa \mid b$ make?
+
+:::step{why="S stands at the left, so every use adds an a at the **end**."}
+S, then Sa, then Saa.
+:::
+
+:::step{why="The only way to stop writes the first symbol."}
+b goes to the front.
+:::
+
+:::answer
+$ba^*$. Written backwards the rules would make $a^*b$.
+:::
+
+:::regex{#fig-convert-left spec="toc-04-ex-convert-left" depth="quick"}
+:::
+::::
+
+::::example{#ex-convert-unit view="row" level="gate" title="A rule without a symbol" adds="a rule without a symbol is an ε-arrow" depth="quick"}
+Which language does $S \to aS \mid A$, $\;A \to bA \mid \varepsilon$ make?
+
+:::step{why="$S \to A$ reads nothing: it is an $\varepsilon$-arrow from S to A."}
+You may change from S to A at any time, but never back.
+:::
+
+:::step{why="Before the change only a's are written, after it only b's."}
+$a^*$, then $b^*$.
+:::
+
+:::answer
+$a^*b^*$. Without the $\varepsilon$-arrow the rules are $S \to aS \mid bA \mid \varepsilon$, $A \to bA \mid \varepsilon$.
+:::
+
+:::regex{#fig-convert-unit spec="toc-04-ex-convert-unit" depth="quick"}
+:::
+::::
+
 :::pyq{id="it-2004-it-41" view="row" title="Rules for a two-state machine" tests="ex-convert" depth="quick"}
 :::
 
@@ -124,6 +200,86 @@ Read $A \to rA \mid s$ as $r^*s$ at once. For $A \to Ar \mid s$ it is $sr^*$.
 - **Example:** $S \to abS \mid bA$, $A \to aA \mid \varepsilon$ makes $(ab)^*ba^*$.
 :::
 
+::::example{#ex-lang-last view="row" level="easy" title="Where can it stop?" adds="the rule that stops decides the last symbol" depth="quick"}
+What does $S \to aS \mid bS \mid a$ make?
+
+:::step{why="S may write anything and call itself again."}
+A free part: $(a+b)^*$.
+:::
+
+:::step{why="The only rule that stops writes an a."}
+So the last symbol is a.
+:::
+
+:::answer
+All strings that end with a.
+:::
+
+:::regex{#fig-lang-last spec="toc-04-ex-lang-last" depth="quick"}
+:::
+::::
+
+::::example{#ex-lang-even view="row" level="medium" title="Two variables that take turns" adds="two variables that take turns" depth="quick"}
+What does $S \to aA \mid bS \mid \varepsilon$, $\;A \to aS \mid bA$ make?
+
+:::step{why="See which symbol changes the variable."}
+a changes it. b keeps it.
+:::
+
+:::step{why="Only S may stop, and S is where it began."}
+So the a's come in pairs.
+:::
+
+:::answer
+All strings with an even number of a's.
+:::
+
+:::regex{#fig-lang-even spec="toc-04-ex-lang-even" depth="quick"}
+:::
+::::
+
+::::example{#ex-lang-first-last view="row" level="gate" title="A start that never returns" adds="a start that no rule returns to" depth="quick"}
+What does $S \to aA$, $\;A \to aA \mid bA \mid b$ make?
+
+:::step{why="No rule leads back to S."}
+So its a is written once, at the front.
+:::
+
+:::step{why="A writes anything, and it stops with b."}
+Free middle, fixed end.
+:::
+
+:::answer
+$a(a+b)^*b$: starts with a and ends with b.
+:::
+
+:::regex{#fig-lang-first-last spec="toc-04-ex-lang-first-last" depth="quick"}
+:::
+::::
+
+::::example{#ex-lang-remember view="row" level="gate" title="Three variables that remember an ending" adds="a variable that knows how the string ends" depth="quick"}
+What does $S \to aA \mid bS$, $\;A \to aA \mid bB$, $\;B \to aA \mid bS \mid \varepsilon$ make?
+
+:::step{why="Look at the arrows into each variable."}
+A is reached only by a. B is reached only by b from A.
+:::
+
+:::step{why="So the variable tells how the string ends."}
+A: ends in a. B: ends in `ab`. S: neither.
+:::
+
+:::step{why="Only B may stop."}
+The whole string ends in `ab`.
+:::
+
+:::answer
+$(a+b)^*ab$
+:::
+
+:::regex{#fig-lang-remember spec="toc-04-ex-lang-remember" depth="quick"}
+:::
+::::
+
 :::pyq{id="it-2007-cs-46" view="row" title="Two grammars over x, y, z" tests="ex-language" depth="quick"}
 :::
 :::pyq{id="cse-2004-cs-88" view="row" title="Three variables in a ring" tests="fig-language" depth="quick"}
@@ -168,6 +324,82 @@ If one round trip is a multiple of another, cross it out. It adds no new length.
 - **Example:** $S \to aaS \mid aaaaS \mid \varepsilon$ makes the even lengths, so 2 states.
 :::
 
+::::example{#ex-ring-odd view="row" level="easy" title="Odd lengths" adds="read r and k from the rules" depth="quick"}
+$S \to aaS \mid a$. How many states does the smallest DFA need?
+
+:::step{why="A round adds 2, and the exit adds 1."}
+Lengths 1, 3, 5, …
+:::
+
+:::step{why="$r = 1$ and $k = 2$."}
+$\max(2, 1+1) = 2$
+:::
+
+:::answer
+2 states.
+:::
+
+:::regex{#fig-ring-odd spec="toc-04-ex-ring-odd" depth="quick"}
+:::
+::::
+
+::::example{#ex-ring-no-chain view="row" level="medium" title="The exit fits into the ring" adds="a short exit costs no extra state" depth="quick"}
+$S \to aaaS \mid aa$. How many states does the smallest DFA need?
+
+:::step{why="Lengths 2, 5, 8, …"}
+$r = 2$ and $k = 3$.
+:::
+
+:::step{why="Lengths 0, 1, 2 are three states, and length 3 behaves like length 0."}
+The chain is already part of the ring.
+:::
+
+:::answer
+$\max(3, 2+1) = 3$ states.
+:::
+
+:::regex{#fig-ring-no-chain spec="toc-04-ex-ring-no-chain" depth="quick"}
+:::
+::::
+
+::::example{#ex-ring-chain view="row" level="gate" title="A chain before the ring" adds="a long exit costs a chain" depth="quick"}
+$S \to aaS \mid aaaa$. How many states does the smallest DFA need?
+
+:::step{why="Lengths 4, 6, 8, …"}
+$r = 4$ and $k = 2$.
+:::
+
+:::step{why="Lengths 0 and 2 are even too, but they must be rejected."}
+So they cannot share a state with 4. A chain comes first.
+:::
+
+:::answer
+$\max(2, 4+1) = 5$ states, not 2.
+:::
+
+:::regex{#fig-ring-chain spec="toc-04-ex-ring-chain" depth="quick"}
+:::
+::::
+
+::::example{#ex-ring-zero view="row" level="gate" title="The empty string stops it" adds="ε as the exit, through three variables" depth="quick"}
+$S \to aP \mid \varepsilon$, $\;P \to aQ$, $\;Q \to aaS$. How many states does the smallest DFA need?
+
+:::step{why="Follow the only path back to S."}
+$1 + 1 + 2 = 4$ a's in one round.
+:::
+
+:::step{why="The exit adds nothing."}
+Lengths 0, 4, 8, …: $r = 0$ and $k = 4$.
+:::
+
+:::answer
+$\max(4, 0+1) = 4$ states. The start is the accepting state.
+:::
+
+:::regex{#fig-ring-zero spec="toc-04-ex-ring-zero" depth="quick"}
+:::
+::::
+
 :::pyq{id="it-2005-cs-39" view="row" title="Two paths back to S" tests="ex-ring,fig-ring" depth="quick"}
 :::
 :::practice{id="nx-toc-04-04-q03" view="row" title="A long exit" depth="quick"}
@@ -209,6 +441,63 @@ If a context-free grammar writes only a's, its language is regular, whatever the
 - **Fails when:** a second terminal appears, even once. $S \to aSa \mid b$ makes $a^nba^n$, which is not regular.
 - **Example:** $S \to aSa \mid aa$ makes all even lengths from 2: regular.
 :::
+
+::::example{#ex-owed-one-side view="row" level="easy" title="Both symbols on one side" adds="the same symbols, on one side or around" depth="quick"}
+Is the language of $S \to abS \mid \varepsilon$ regular? And of $S \to aSb \mid \varepsilon$?
+
+:::step{why="Look only at what stands behind S."}
+First grammar: nothing. Second: a b for every a.
+:::
+
+:::step{why="The b's behind must match the a's in front."}
+A finite machine cannot count them.
+:::
+
+:::answer
+The first is regular: $(ab)^*$. The second makes $a^nb^n$ and is not.
+:::
+
+:::regex{#fig-owed-one-side spec="toc-04-ex-owed-one-side" depth="quick"}
+:::
+::::
+
+::::example{#ex-owed-double view="row" level="medium" title="Two behind, one in front" adds="equal counts, but another place" depth="quick"}
+Is $S \to aSbb \mid \varepsilon$ regular? And $S \to abbS \mid \varepsilon$?
+
+:::step{why="Both add one a and two b's in each round."}
+The counts are the same, so counts alone do not decide.
+:::
+
+:::step{why="Ask where the b's stand."}
+Behind S they pile up. In front they are written at once.
+:::
+
+:::answer
+$a^nb^{2n}$ is not regular. $(abb)^*$ is.
+:::
+
+:::regex{#fig-owed-double spec="toc-04-ex-owed-double" depth="quick"}
+:::
+::::
+
+::::example{#ex-owed-middle view="row" level="gate" title="A marker in the middle" adds="a marker in the middle breaks regularity" depth="quick"}
+$S \to aSa \mid aa$ is regular. Is $S \to aSa \mid b$ regular too?
+
+:::step{why="In the first grammar all symbols are a's, so only the total length counts."}
+$aa, aaaa, \dots$: $aa(aa)^*$.
+:::
+
+:::step{why="In the second one the b shows where the middle is."}
+Now the a's on both sides must be equal: $a^nba^n$.
+:::
+
+:::answer
+No. The b in the middle makes the two sides comparable.
+:::
+
+:::regex{#fig-owed-middle spec="toc-04-ex-owed-middle" depth="quick"}
+:::
+::::
 
 :::pyq{id="cse-2016-2-cs-17" view="row" title="Two small grammars" tests="fig-owed" depth="quick"}
 :::

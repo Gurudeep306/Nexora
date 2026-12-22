@@ -1,0 +1,6 @@
+{
+  "title": "Two rounds instead of one block",
+  "kind": "simplify",
+  "expr": "(a+ab+b+bba)*",
+  "more": []
+}
