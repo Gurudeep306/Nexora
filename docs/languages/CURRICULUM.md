@@ -1,5 +1,8 @@
 # The Programming Languages course: curriculum
 
+> **Being replaced (2026-12-22).** The new order, the language tracks and the split of the work are in
+> [PLAN.md](PLAN.md) and [PARTS.md](PARTS.md). This page describes what is live until part 1 moves it.
+
 The source of truth is `client/src/learn/content/languages/curriculum.ts`
 (units → topics, with the languages each topic covers). This file explains
 the order and the choices. The writing rules are in [README.md](README.md).
@@ -70,8 +73,7 @@ folder exists and `meta.ready` is true.
 | `pl-dynamic-memory` Dynamic memory in C and C++ | written: 5 pages, 5 labs (10 programs), 3 animations, 20 questions |
 | everything else | not written |
 
-Next in order: `pl-raii` (C++), then `pl-ownership` (Rust) and the rest of the Memory unit. Write one topic per pull request, to the quality bar in
-the README, and update this table in the same pull request.
+Don't write new topics in this order. Take a part from [PARTS.md](PARTS.md).
 
 ## Checking a topic
 

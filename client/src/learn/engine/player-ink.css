@@ -112,3 +112,11 @@
 :root[data-ui='ink'] .vzi .viz-call-top { color: var(--text); box-shadow: inset 2px 0 0 var(--text); }
 :root[data-ui='ink'] .vzi .viz-call-line { color: var(--text-2); }
 :root[data-ui='ink'] .vzi .viz-call-ret { color: var(--ok); }
+
+/* The compact player (languages course): the code column grows to its longest line, so no line is cut,
+   while the drawing keeps at least 45%. Only the code sets that width: variables and output change
+   from step to step, and the columns must stand still. */
+@media (width >= 64rem) {
+  :root[data-ui='ink'] .vzi[data-compact]:not(.viz-focus) > .grid { grid-template-columns: minmax(45%, 1fr) minmax(38%, max-content); }
+  :root[data-ui='ink'] .vzi[data-compact]:not(.viz-focus) .viz-side > :not(.viz-code, :has(.viz-code)) { contain: inline-size; }
+}
