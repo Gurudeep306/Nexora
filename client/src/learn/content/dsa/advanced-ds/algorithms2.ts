@@ -209,7 +209,7 @@ void set(int i, long long x) { sum[i / B] += x - a[i]; a[i] = x; }   // @set`,
           i++
         }
         A.clear()
-        t.step('done', `sum(${p}, ${q}) = ${s} with ${reads} additions instead of ${q - p + 1}. At most B − 1 loose cells per end plus n/B blocks: O(√n).`, { l: p, r: q, s })
+        t.step('done', `sum(${p}, ${q}) = ${s} with ${reads} addition${reads === 1 ? '' : 's'} instead of ${q - p + 1}. At most B − 1 loose cells per end plus n/B blocks: O(√n).`, { l: p, r: q, s })
       }
     }),
 }

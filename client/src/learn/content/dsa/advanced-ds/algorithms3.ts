@@ -169,7 +169,7 @@ int update(int node, int lo, int hi, int i, long long x) {   /* returns a new no
 }
 
 /** 1st, 2nd, 3rd, 4th … */
-const nth = (k: number) => `${k}${k % 100 >= 11 && k % 100 <= 13 ? 'th' : ['th', 'st', 'nd', 'rd'][k % 10] ?? 'th'}`
+export const nth = (k: number) => `${k}${k % 100 >= 11 && k % 100 <= 13 ? 'th' : ['th', 'st', 'nd', 'rd'][k % 10] ?? 'th'}`
 
 /* ───────────────────────── Persistent segment tree: k-th smallest ───────────────────────── */
 

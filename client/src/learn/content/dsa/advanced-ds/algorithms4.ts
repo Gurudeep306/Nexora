@@ -3,6 +3,7 @@ import type { Algorithm, Range } from '../../../engine/types'
 import { rint } from '../../../algorithms/util'
 import { drawTree, levelsFor, parentsOf, rtree } from './algorithms1'
 import { numsOf } from './algorithms2'
+import { nth } from './algorithms3'
 
 /*
  * Advanced data structures, part 4: the k-th ancestor, heavy-light
@@ -89,7 +90,7 @@ int kth_ancestor(int v, int k) {            /* -1 if v has fewer than k ancestor
       })
       T.ptr('v', ids[v])
       if (k > depth[v]) {
-        t.step('none', `Node ${v} is at depth ${depth[v]}, so it has only ${depth[v]} ancestors: the ${k}-th does not exist.`, { v, k })
+        t.step('none', `Node ${v} is at depth ${depth[v]}, so it has only ${depth[v]} ancestors: the ${nth(k)} does not exist.`, { v, k })
         return
       }
       t.step('bits', `k = ${k} = ${k.toString(2)} in binary${k ? ` = ${[...Array(LOG).keys()].filter((b) => (k >> b) & 1).map((b) => 2 ** b).reverse().join(' + ')}` : ''}. One table jump per 1-bit.`, { v, k })
@@ -105,7 +106,7 @@ int kth_ancestor(int v, int k) {            /* -1 if v has fewer than k ancestor
       }
       G.clear()
       T.clear().role(ids[v], 'found')
-      t.step('done', `The ${k}-th ancestor is ${v}, after ${k.toString(2).split('').filter((c) => c === '1').length} jumps instead of ${k} single steps: O(log k).`, { v, k })
+      t.step('done', `The ${nth(k)} ancestor is ${v}, after ${k.toString(2).split('').filter((c) => c === '1').length} jumps instead of ${k} single steps: O(log k).`, { v, k })
     }),
 }
 
