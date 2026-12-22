@@ -140,10 +140,14 @@ Test 4 has ten such questions. In each one, a trick you know gives a wrong answe
 
 
 UPPER = {"dfa", "nfa", "pda", "dpda", "cfg", "cfl", "cyk", "tm", "toc"}
+NAMES = {"strings-languages": "Strings", "regex-to-automaton": "Regex to DFA", "automaton-to-regex": "DFA to regex",
+         "decidable-recognisable": "Decidable or RE", "cfg-and-pda": "CFG and PDA", "myhill-nerode": "Myhill–Nerode"}
 
 
 def short(lesson):
     """The lesson's id in plain words: "is-it-regular" → "Is it regular"."""
+    if lesson in NAMES:
+        return NAMES[lesson]
     said = " ".join(w.upper() if w in UPPER else w for w in lesson.split("-"))
     return said[0].upper() + said[1:]
 

@@ -222,11 +222,15 @@ function Filling({ pane, step }: { pane: Extract<Pane, { kind: 'table' }>; step:
       {pane.head.length > 0 && (
         <thead>
           <tr>
-            {pane.head.map((h) => (
-              <th key={h} scope="col">
-                {h}
-              </th>
-            ))}
+            {pane.head.map((h) =>
+              h ? (
+                <th key={h} scope="col">
+                  {h}
+                </th>
+              ) : (
+                <td key="corner" />
+              ),
+            )}
           </tr>
         </thead>
       )}
