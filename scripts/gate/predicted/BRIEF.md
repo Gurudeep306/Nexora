@@ -53,3 +53,9 @@ Final reply: the list of families (id, marks, template), anything left uncovered
 ## How many
 Each family is used about 15 times across the 100 papers, so breadth matters: a big subject (db, cn, toc, cd, dm, os, algo, pds, coa, dl)
 needs at least 28 families in all, with both 1-mark and 2-mark ones, all three types (MCQ, MSQ, NAT), and at least 7 at `lv: 3`.
+
+## Working economically
+Write the file in several saves (append families in groups of 4 to 6) so that nothing is lost if you are cut off, and run
+`node try.mjs <file> 15` after each group. Read only what you need: this brief, `lib.mjs`, about 120 lines of one model file and the
+templates of your subject. One screenshot sheet of figures at the end is enough. A loop that draws random parts must always be able to end.
+`r.item`, when it is a number, is the index of the written item to use (families with an `items` count).

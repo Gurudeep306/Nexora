@@ -4,16 +4,16 @@
    and chk() tries the strings themselves. */
 import { F, pool, R, k, tbl, range, sum, C, gcd, graphFig, rawFig } from '../lib.mjs'
 const s = 'toc'
-const EPS = 'ε'
-const show = (w) => (w === '' ? '$\\varepsilon$' : k(w))
-const need = (ok, m) => { if (!ok) throw new Error(m) }
+export const EPS = 'ε'
+export const show = (w) => (w === '' ? '$\\varepsilon$' : k(w))
+export const need = (ok, m) => { if (!ok) throw new Error(m) }
 
 /* ── Finite automata: a DFA is { sig, d: [[target per symbol]], s, f: [bool] } ── */
 /** Every string over sig of length 0..n, shortest first. */
-function words(sig, n) { let l = ['']; const out = ['']; for (let i = 0; i < n; i++) { l = l.flatMap((w) => sig.map((c) => w + c)); out.push(...l) } return out }
-const ofLen = (sig, n) => { let l = ['']; for (let i = 0; i < n; i++) l = l.flatMap((w) => sig.map((c) => w + c)); return l }
+export function words(sig, n) { let l = ['']; const out = ['']; for (let i = 0; i < n; i++) { l = l.flatMap((w) => sig.map((c) => w + c)); out.push(...l) } return out }
+export const ofLen = (sig, n) => { let l = ['']; for (let i = 0; i < n; i++) l = l.flatMap((w) => sig.map((c) => w + c)); return l }
 /** DFA from a step function on any state that JSON can name. */
-function mk(sig, init, step, acc) {
+export function mk(sig, init, step, acc) {
   const id = new Map([[JSON.stringify(init), 0]])
   const st = [init]
   const d = []
@@ -23,10 +23,10 @@ function mk(sig, init, step, acc) {
   }
   return { sig, d, s: 0, f: st.map((x) => !!acc(x)), st }
 }
-const run = (D, w) => { let q = D.s; for (const c of w) q = D.d[q][D.sig.indexOf(c)]; return q }
-const acc = (D, w) => D.f[run(D, w)]
+export const run = (D, w) => { let q = D.s; for (const c of w) q = D.d[q][D.sig.indexOf(c)]; return q }
+export const acc = (D, w) => D.f[run(D, w)]
 /** Reachable part, merged by partition refinement, states in BFS order. */
-function minim(D) {
+export function minim(D) {
   const M0 = mk(D.sig, D.s, (q, c) => D.d[q][D.sig.indexOf(c)], (q) => D.f[q])
   let cls = M0.f.map(Number)
   let rounds = 0
@@ -42,11 +42,11 @@ function minim(D) {
   M.rounds = rounds
   return M
 }
-const canon = (D) => { const M = minim(D); return JSON.stringify([M.d, M.f]) }
-const same = (a, b) => canon(a) === canon(b)
-const prod = (a, b, fn) => mk(a.sig, [a.s, b.s], ([p, q], c) => { const i = a.sig.indexOf(c); return [a.d[p][i], b.d[q][i]] }, ([p, q]) => fn(a.f[p], b.f[q]))
+export const canon = (D) => { const M = minim(D); return JSON.stringify([M.d, M.f]) }
+export const same = (a, b) => canon(a) === canon(b)
+export const prod = (a, b, fn) => mk(a.sig, [a.s, b.s], ([p, q], c) => { const i = a.sig.indexOf(c); return [a.d[p][i], b.d[q][i]] }, ([p, q]) => fn(a.f[p], b.f[q]))
 /** Shortest accepted string, or null. */
-function shortest(D) {
+export function shortest(D) {
   const seen = new Set([D.s])
   let l = [[D.s, '']]
   while (l.length) {
@@ -57,13 +57,13 @@ function shortest(D) {
   }
   return null
 }
-const witness = (a, b) => shortest(prod(a, b, (x, y) => x && !y))
-const access = (D) => { const at = { [D.s]: '' }; const q = [D.s]; for (const x of q) D.sig.forEach((c, i) => { const t = D.d[x][i]; if (!(t in at)) { at[t] = at[x] + c; q.push(t) } }); return at }
+export const witness = (a, b) => shortest(prod(a, b, (x, y) => x && !y))
+export const access = (D) => { const at = { [D.s]: '' }; const q = [D.s]; for (const x of q) D.sig.forEach((c, i) => { const t = D.d[x][i]; if (!(t in at)) { at[t] = at[x] + c; q.push(t) } }); return at }
 const infinite = (D) => { const n = D.d.length; for (let l = n; l < 2 * n; l++) if (countLen(D, l)) return true; return false }
-const levels = (D, n) => { let v = D.d.map((_, i) => (i === D.s ? 1 : 0)); const out = [v]; for (let i = 0; i < n; i++) { const w = D.d.map(() => 0); D.d.forEach((t, q) => t.forEach((x) => (w[x] += v[q]))); v = w; out.push(v) } return out }
-const countLen = (D, n) => sum(levels(D, n)[n].filter((_, i) => D.f[i]))
+export const levels = (D, n) => { let v = D.d.map((_, i) => (i === D.s ? 1 : 0)); const out = [v]; for (let i = 0; i < n; i++) { const w = D.d.map(() => 0); D.d.forEach((t, q) => t.forEach((x) => (w[x] += v[q]))); v = w; out.push(v) } return out }
+export const countLen = (D, n) => sum(levels(D, n)[n].filter((_, i) => D.f[i]))
 /** Number of Myhill-Nerode classes seen by brute force on a string predicate. */
-function mnBrute(p, sig, a, b) {
+export function mnBrute(p, sig, a, b) {
   const Z = words(sig, b)
   return new Set(words(sig, a).map((x) => Z.map((z) => (p(x + z) ? 1 : 0)).join(''))).size
 }
@@ -94,12 +94,12 @@ function rxNfa(src, sig) {
   return { sig, n, e, s: a, f: [b] }
 }
 const rcache = new Map()
-const rx = (src, sig) => { const key = src + sig.join(); if (!rcache.has(key)) rcache.set(key, minim(det(rxNfa(src, sig)))); return rcache.get(key) }
-const js = (src) => new RegExp(`^(?:${src.replace(/\+/g, '|').replace(/ε/g, '')})$`)
-const tx = (src) => `$${src.replace(/\*/g, '^*').replace(/ε/g, '\\varepsilon ').replace(/\+/g, ' + ')}$`
+export const rx = (src, sig) => { const key = src + sig.join(); if (!rcache.has(key)) rcache.set(key, minim(det(rxNfa(src, sig)))); return rcache.get(key) }
+export const js = (src) => new RegExp(`^(?:${src.replace(/\+/g, '|').replace(/ε/g, '')})$`)
+export const tx = (src) => `$${src.replace(/\*/g, '^*').replace(/ε/g, '\\varepsilon ').replace(/\+/g, ' + ')}$`
 
 /** State elimination: regular expression of a DFA, with the log of each elimination. */
-function elim(D, name) {
+export function elim(D, name) {
   const M = D
   const n = M.d.length
   const lab = {}
@@ -132,11 +132,11 @@ function elim(D, name) {
 }
 
 /* ── Conditions on strings: a DFA and, separately, a direct test of the string ── */
-const occ = (w, u) => { let c = 0; for (let i = 0; i + u.length <= w.length; i++) if (w.startsWith(u, i)) c++; return c }
-const cnt = (w, c) => w.split(c).length - 1
+export const occ = (w, u) => { let c = 0; for (let i = 0; i + u.length <= w.length; i++) if (w.startsWith(u, i)) c++; return c }
+export const cnt = (w, c) => w.split(c).length - 1
 const kmp = (u) => (st, c) => { let t = u.slice(0, st) + c; while (!u.startsWith(t)) t = t.slice(1); return t.length }
 const rem = (r, m) => (r ? `leaves remainder ${r} when divided by ${m}` : `is divisible by ${m}`)
-const K = {
+export const K = {
   mod: (sig, c, m, r = 0) => ({ t: `the number of ${c}'s in $w$ ${rem(r, m)}`, D: mk(sig, 0, (q, x) => (x === c ? (q + 1) % m : q), (q) => q === r), p: (w) => cnt(w, c) % m === r }),
   notmod: (sig, c, m) => ({ t: `the number of ${c}'s in $w$ is not divisible by ${m}`, D: mk(sig, 0, (q, x) => (x === c ? (q + 1) % m : q), (q) => q !== 0), p: (w) => cnt(w, c) % m !== 0 }),
   len: (sig, m, r = 0) => ({ t: `$|w|$ ${rem(r, m)}`, D: mk(sig, 0, (q) => (q + 1) % m, (q) => q === r), p: (w) => w.length % m === r }),
@@ -150,14 +150,14 @@ const K = {
   ends2: (sig) => ({ t: `$w$ is not empty and its first and last symbols are the same`, D: mk(sig, '', (q, x) => (q ? q[0] + x : x + x), (q) => q !== '' && q[0] === q[1]), p: (w) => w !== '' && w[0] === w[w.length - 1] }),
   diff: (sig, m) => ({ t: `the number of ${sig[0]}'s minus the number of ${sig[1]}'s in $w$ is divisible by ${m}`, D: mk(sig, 0, (q, x) => (q + (x === sig[0] ? 1 : m - 1)) % m, (q) => q === 0), p: (w) => (cnt(w, sig[0]) - cnt(w, sig[1])) % m === 0 }),
 }
-const both = (a, b, op = 'and') => ({ t: `${a.t} ${op} ${b.t}`, D: prod(a.D, b.D, op === 'and' ? (x, y) => x && y : (x, y) => x || y), p: op === 'and' ? (w) => a.p(w) && b.p(w) : (w) => a.p(w) || b.p(w) })
+export const both = (a, b, op = 'and') => ({ t: `${a.t} ${op} ${b.t}`, D: prod(a.D, b.D, op === 'and' ? (x, y) => x && y : (x, y) => x || y), p: op === 'and' ? (w) => a.p(w) && b.p(w) : (w) => a.p(w) || b.p(w) })
 const agree = (c, n = 9) => { for (const w of words(c.D.sig, n)) if (acc(c.D, w) !== !!c.p(w)) return false; return true }
-const SIGS = [['0', '1'], ['a', 'b']]
-const sigTx = (sig) => `$\\{${sig.join(', ')}\\}$`
-const star = (sig) => `$\\{${sig.join(', ')}\\}^*$`
+export const SIGS = [['0', '1'], ['a', 'b']]
+export const sigTx = (sig) => `$\\{${sig.join(', ')}\\}$`
+export const star = (sig) => `$\\{${sig.join(', ')}\\}^*$`
 
 /** The minimal DFA as a table: shortest string that reaches each state, and moves. */
-const minTable = (M, nm = (i) => `q${i}`) => { const a = access(M); return tbl(['State', 'Shortest string that reaches it', ...M.sig.map((c) => `on ${c}`), 'Accepts?'], M.d.map((t, i) => [nm(i), show(a[i]), ...t.map(nm), M.f[i] ? 'yes' : 'no'])) }
+export const minTable = (M, nm = (i) => `q${i}`) => { const a = access(M); return tbl(['State', 'Shortest string that reaches it', ...M.sig.map((c) => `on ${c}`), 'Accepts?'], M.d.map((t, i) => [nm(i), show(a[i]), ...t.map(nm), M.f[i] ? 'yes' : 'no'])) }
 
 /* ── Figures ── */
 const LAY = {
@@ -190,7 +190,7 @@ function clash(svg, r) {
 }
 function* perms(a, i = 0) { if (i >= a.length - 1) { yield [...a]; return } for (let j = i; j < a.length; j++) { ;[a[i], a[j]] = [a[j], a[i]]; yield* perms(a, i + 1); [a[i], a[j]] = [a[j], a[i]] } }
 /** Draws states 0..n-1 without label clashes, or returns null. e: [from, label, to]. */
-function autoFig(n, e, { start = 0, accept, name = (i) => `q${i}`, title }) {
+export function autoFig(n, e, { start = 0, accept, name = (i) => `q${i}`, title }) {
   const m = new Map()
   for (const [a, c, b] of e) { const key = `${a}>${b}`; m.set(key, [...(m.get(key) ?? []), c]) }
   const E = [...m].map(([key, v]) => { const [a, b] = key.split('>').map(Number); return [name(a), name(b), v.join(', ')] })
@@ -218,14 +218,14 @@ function autoFig(n, e, { start = 0, accept, name = (i) => `q${i}`, title }) {
 }
 const dEdges = (D) => D.d.flatMap((t, q) => t.map((x, i) => [q, D.sig[i], x]))
 const altOf = (n, e, start, accept, name, what) => `Transition diagram of ${what} with start state ${name(start)}, accepting ${accept.length > 1 ? 'states' : 'state'} ${accept.map(name).join(', ')} and transitions ${e.map(([a, c, b]) => `${name(a)} to ${name(b)} on ${c}`).join('; ')}`
-const dfaFig = (D, name, what = 'a DFA') => { const a = range(0, D.d.length - 1).filter((i) => D.f[i]); const e = dEdges(D); return autoFig(D.d.length, e, { start: D.s, accept: a, name, title: altOf(D.d.length, e, D.s, a, name, what) }) }
+export const dfaFig = (D, name, what = 'a DFA') => { const a = range(0, D.d.length - 1).filter((i) => D.f[i]); const e = dEdges(D); return autoFig(D.d.length, e, { start: D.s, accept: a, name, title: altOf(D.d.length, e, D.s, a, name, what) }) }
 const nfaFig = (N, name) => autoFig(N.n, N.e, { start: N.s, accept: N.f, name, title: altOf(N.n, N.e, N.s, N.f, name, 'an NFA') })
 const scene = (n, e, start, accept, name, extra = {}) => { const m = new Map(); for (const [a, c, b] of e) m.set(`${a}>${b}`, [...(m.get(`${a}>${b}`) ?? []), c]); return { kind: 'automaton', states: range(0, n - 1).map((i) => ({ id: name(i), ...(i === start ? { start: true } : {}), ...(accept.includes(i) ? { accept: true } : {}) })), edges: [...m].map(([key, v]) => { const [a, b] = key.split('>').map(Number); return { from: name(a), to: name(b), label: v.join(',') } }), ...extra } }
-const dScene = (D, name, extra) => scene(D.d.length, dEdges(D), D.s, range(0, D.d.length - 1).filter((i) => D.f[i]), name, extra)
-const NAMES = [(i) => `q${i}`, (i) => 'ABCDEFGH'[i], (i) => 'pqrstuvw'[i], (i) => `${i + 1}`]
+export const dScene = (D, name, extra) => scene(D.d.length, dEdges(D), D.s, range(0, D.d.length - 1).filter((i) => D.f[i]), name, extra)
+export const NAMES = [(i) => `q${i}`, (i) => 'ABCDEFGH'[i], (i) => 'pqrstuvw'[i], (i) => `${i + 1}`]
 const path = (D, w, name) => { let q = D.s; return [name(q), ...[...w].map((c) => name((q = D.d[q][D.sig.indexOf(c)])))].join(' → ') }
 /** Random minimal DFA with exactly n states that can be drawn. */
-function rdfa(r, n, sig, ok = () => true) {
+export function rdfa(r, n, sig, ok = () => true) {
   for (let i = 0; i < 4000; i++) {
     const D = { sig, s: 0, d: range(1, n).map(() => sig.map(() => r.int(0, n - 1))), f: range(1, n).map(() => r.bool(0.4)) }
     const M = minim(D)
@@ -234,7 +234,7 @@ function rdfa(r, n, sig, ok = () => true) {
   }
   throw new Error('no DFA found')
 }
-const drawn = (make, draw) => { for (let i = 0; i < 60; i++) { const x = make(); const fig = draw(x); if (fig) return [x, fig] } throw new Error('no clean drawing') }
+export const drawn = (make, draw) => { for (let i = 0; i < 60; i++) { const x = make(); const fig = draw(x); if (fig) return [x, fig] } throw new Error('no clean drawing') }
 /** Two figures, one above the other. */
 function stack2(a, b, la, lb, title) {
   const dim = (f) => f.svg.match(/viewBox="0 0 ([\d.]+) ([\d.]+)"/).slice(1).map(Number)
@@ -247,7 +247,7 @@ function stack2(a, b, la, lb, title) {
 
 /* ── Grammars: { S: ['aSb', ''] }, capitals are variables ── */
 /** Every string of length ≤ n each variable derives (least fixed point). */
-function genG(G, n) {
+export function genG(G, n) {
   const L = Object.fromEntries(Object.keys(G).map((v) => [v, new Set()]))
   for (let ch = true; ch;) {
     ch = false
@@ -266,9 +266,9 @@ function trees(G, w, S = 'S') {
   const seq = (b, i, j) => { if (!b) return i === j ? 1 : 0; const c = b[0]; if (b.length === 1) return G[c] ? V(c, i, j) : j === i + 1 && w[i] === c ? 1 : 0; let t = 0; for (let m = i + 1; m <= j - (b.length - 1); m++) { const x = G[c] ? V(c, i, m) : m === i + 1 && w[i] === c ? 1 : 0; if (x) t += x * seq(b.slice(1), m, j) } return t }
   return V(S, 0, w.length)
 }
-const gTx = (G) => `$$\\begin{aligned} ${Object.entries(G).map(([v, rs]) => `${v} &\\to ${rs.map((b) => b || '\\varepsilon').join(' \\mid ')}`).join(' \\\\ ')} \\end{aligned}$$`
-const mapG = (G, m) => Object.fromEntries(Object.entries(G).map(([v, rs]) => [v, rs.map((b) => [...b].map((c) => m[c] ?? c).join(''))]))
-const blocks = (w, L) => { const m = new RegExp(`^${[...L].map((c) => `(${c}*)`).join('')}$`).exec(w); return m ? m.slice(1).map((x) => x.length) : null }
+export const gTx = (G) => `$$\\begin{aligned} ${Object.entries(G).map(([v, rs]) => `${v} &\\to ${rs.map((b) => b || '\\varepsilon').join(' \\mid ')}`).join(' \\\\ ')} \\end{aligned}$$`
+export const mapG = (G, m) => Object.fromEntries(Object.entries(G).map(([v, rs]) => [v, rs.map((b) => [...b].map((c) => m[c] ?? c).join(''))]))
+export const blocks = (w, L) => { const m = new RegExp(`^${[...L].map((c) => `(${c}*)`).join('')}$`).exec(w); return m ? m.slice(1).map((x) => x.length) : null }
 
 /* ── Fewest states in a DFA ── */
 const DD = ['cse-2020-cs-51', 'cse-2023-cs-53', 'cse-2025-2-cs-50', 'cse-2017-2-cs-25']
@@ -316,7 +316,7 @@ F({
     }
   },
 })
-function cap(t) { return t[0] === '$' ? t : t[0].toUpperCase() + t.slice(1) }
+export function cap(t) { return t[0] === '$' ? t : t[0].toUpperCase() + t.slice(1) }
 F({
   id: 'toc-dfa-kth-symbol', s, tp: 'regular', m: 1, w: 0.7, tpl: 'toc.dfacount', tags: ['minimal-dfa', 'nfa', 'dfa'], basis: ['cse-2016-2-cs-16', 'cse-2017-1-cs-22', 'cse-2023-cs-53'],
   gen(r) {
@@ -648,8 +648,8 @@ F({
     }
   },
 })
-const condPool = (sig) => { const [x, y] = sig; return [K.mod(sig, x, 2), K.mod(sig, y, 2), K.mod(sig, x, 2, 1), K.mod(sig, y, 2, 1), K.mod(sig, x, 3), K.mod(sig, y, 3, 1), K.len(sig, 2), K.len(sig, 3), K.len(sig, 2, 1), ...[x + y, y + x, x + x, y + y, x + y + x, y + x + y, x + x + y, y + y + x].flatMap((u) => [K.ends(sig, u), K.has(sig, u), K.hasnt(sig, u)]), K.begins(sig, x + y), K.begins(sig, y + x), K.begins(sig, x + x), K.atleast(sig, x, 2), K.atleast(sig, y, 2), K.exactly(sig, x, 1), K.exactly(sig, y, 1), K.kth(sig, 2, x), K.kth(sig, 2, y), K.ends2(sig), K.diff(sig, 3), both(K.mod(sig, x, 2), K.mod(sig, y, 2)), both(K.mod(sig, x, 2, 1), K.mod(sig, y, 2)), both(K.begins(sig, x), K.ends(sig, y)), both(K.mod(sig, x, 2), K.ends(sig, y))] }
-const CP = Object.fromEntries(SIGS.map((g) => [g.join(''), condPool(g)]))
+export const condPool = (sig) => { const [x, y] = sig; return [K.mod(sig, x, 2), K.mod(sig, y, 2), K.mod(sig, x, 2, 1), K.mod(sig, y, 2, 1), K.mod(sig, x, 3), K.mod(sig, y, 3, 1), K.len(sig, 2), K.len(sig, 3), K.len(sig, 2, 1), ...[x + y, y + x, x + x, y + y, x + y + x, y + x + y, x + x + y, y + y + x].flatMap((u) => [K.ends(sig, u), K.has(sig, u), K.hasnt(sig, u)]), K.begins(sig, x + y), K.begins(sig, y + x), K.begins(sig, x + x), K.atleast(sig, x, 2), K.atleast(sig, y, 2), K.exactly(sig, x, 1), K.exactly(sig, y, 1), K.kth(sig, 2, x), K.kth(sig, 2, y), K.ends2(sig), K.diff(sig, 3), both(K.mod(sig, x, 2), K.mod(sig, y, 2)), both(K.mod(sig, x, 2, 1), K.mod(sig, y, 2)), both(K.begins(sig, x), K.ends(sig, y)), both(K.mod(sig, x, 2), K.ends(sig, y))] }
+export const CP = Object.fromEntries(SIGS.map((g) => [g.join(''), condPool(g)]))
 F({
   id: 'toc-dfa-describe', s, tp: 'regular', m: 2, w: 1, tpl: 'toc.dfaread', tags: ['dfa', 'regular-languages', 'language-of-automaton'], basis: ['cse-2025-1-cs-40', 'cse-2021-1-cs-38', 'cse-2014-1-cs-16'],
   gen(r) {
