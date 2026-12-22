@@ -1150,6 +1150,7 @@
         "number": 2,
         "matchesKey": true
       },
+      "shortcut": "Count the factors without a star: one $(0+1)$. So the language is “length at least 1”: $1 + 1 = 2$ states.\n\n- **Works when:** **every** factor is the whole alphabet, with or without a star.\n- **Fails when:** a factor is a single symbol. $(0+1)^*1(0+1)$ has two factors without a star, but it asks for the second symbol from the end: 4 states, not 3.",
       "pitfalls": [
         "Counting the three factors of the expression as three states.",
         "Forgetting that the language excludes $\\varepsilon$, so the start state cannot accept."

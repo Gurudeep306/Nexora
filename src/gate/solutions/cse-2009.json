@@ -3355,6 +3355,7 @@
           }
         }
       ],
+      "shortcut": "Test `0`, `00` and `001`. `0` is rejected, so A and B are out. `00` is accepted but `001` is not, so “contain 00” is out. C is left.\n\n- **Works when:** the answer must be one of the options. Each short string removes some of them.\n- **Fails when:** you stop at `00`. Options C and D both fit so far; only a symbol **after** the pattern separates them.",
       "animation": {
         "kind": "automaton",
         "layout": "row",

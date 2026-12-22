@@ -13,6 +13,9 @@ val = lambda w: int(w or "0", 2)
 agree(figure("toc-02-first-dfa"), lambda w: w.count("1") % 2 == 0)
 agree(figure("toc-02-read-a-machine"), lambda w: w.endswith("00"))
 agree(figure("toc-02-try-a-to-b"), lambda w: w.startswith("a") and w.endswith("b"))
+agree(figure("toc-02-limits"), lambda w: w.count("a") == 1 and w.count("b") >= 2)
+assert figure("toc-02-limits").size() == 7 == len(figure("toc-02-limits").delta)
+agree(figure("toc-02-how-many"), lambda w: w.endswith("0"))
 run = figure("toc-02-first-dfa")
 assert [next(iter(run.run("11010"[:i]))) for i in range(6)] == ["E", "O", "E", "E", "O", "O"]
 assert [next(iter(figure("toc-02-read-a-machine").run("1001"[:i]))) for i in range(5)] == ["q0", "q0", "q1", "q2", "q0"]
@@ -81,4 +84,8 @@ assert size(AB, lambda s: s.count("a") % 2 == s.count("b") % 2) == 2
 assert size(B, lambda s: val(s) % 4 == 0) == 3
 assert size("a", lambda s: len(s) != 1) == 3
 assert size(B, lambda s: (s.count("0") - s.count("1")) % 3 == 0) == 3
+assert size(AB, lambda s: s.count("a") == 2 and s.count("b") % 3 == 0) == 10
+for n in range(1, 5):
+    assert size(AB, lambda s: s.count("a") >= n) == n + 1
+    assert size(AB, lambda s: s.count("a") == n) == size(AB, lambda s: s.count("a") <= n) == n + 2
 print("rules, examples and figures agree")

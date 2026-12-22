@@ -19,7 +19,7 @@ problem category. `content/gate-notes/_checks/toc/outline_pyq_assignment.py` fai
 | # | Chapter | Folder | Built by | Lessons | Categories | PYQs | 2016 or later |
 |---|---|---|---|---|---|---|---|
 | 1 | Strings and languages | `01-foundations` | Part I | 1 | 5 | 5 | 1 |
-| 2 | Deterministic finite automata | `02-finite-automata` | Benchmark | 2 | 14 | 33 | 10 |
+| 2 | Deterministic finite automata | `02-finite-automata` | Benchmark | 2 | 17 | 33 | 10 |
 | 3 | Nondeterminism and the smallest DFA | `03-nfa-and-minimisation` | Part A | 6 | 21 | 34 | 8 |
 | 4 | Regular expressions | `04-regular-expressions` | Part B | 4 | 14 | 40 | 10 |
 | 5 | Regular or not? | `05-regular-or-not` | Part C | 4 | 15 | 35 | 9 |
@@ -29,7 +29,7 @@ problem category. `content/gate-notes/_checks/toc/outline_pyq_assignment.py` fai
 | 9 | Turing machines and language classes | `09-turing-machines` | Part G | 4 | 15 | 27 | 7 |
 | 10 | Undecidability | `10-undecidability` | Part H | 6 | 13 | 34 | 11 |
 | 11 | Revision | `11-revision` | Part I | 1 | 3 | 0 | 0 |
-| | **Total** | | | **38** | **136** | **306** | **85** |
+| | **Total** | | | **38** | **139** | **306** | **85** |
 
 ## Chapter 1: Strings and languages
 
@@ -68,6 +68,7 @@ problem category. `content/gate-notes/_checks/toc/outline_pyq_assignment.py` fai
 | Run a given string | The tape head reads one symbol, the arrow lights, the state moves; accept or reject at the end | `it-2006-cs-3` |
 | Say in words what a DFA accepts | Each state gets a memory label (“just read ba”) as sample strings pass through; the labels add up to the language | `cse-2004-cs-86` `cse-2005-cs-53` `it-2007-cs-47` `cse-2009-cs-41` **`cse-2025-1-cs-40`** |
 | Count accepted strings of a fixed length | A number sits on every state (how many strings end here); each step pushes the counts along the arrows | `cse-2003-cs-50` **`cse-2021-2-cs-17`** |
+| How many DFAs are possible | One machine is built choice by choice; the count multiplies at every arrow and every ring | — |
 | Compare the languages of two machines | Both machines run on the same string side by side; the first string that splits them is kept as the witness | **`cse-2026-2-cs-37`** |
 
 ### toc-02-02-dfa-design · Design a minimal DFA: every category
@@ -84,11 +85,13 @@ problem category. `content/gate-notes/_checks/toc/outline_pyq_assignment.py` fai
 |---|---|---|
 | Starts with a given string | The chain for the prefix is laid state by state; any wrong symbol drops to the dead state | — |
 | Ends with a given string | After each symbol the machine keeps the longest suffix that is still a prefix of the pattern; the fall-back arrows appear one by one | `cse-1998-a-40` `cse-2015-2-cs-53` **`cse-2021-1-cs-38`** |
+| The first and the last symbol together | One branch per first symbol; inside it only the latest symbol moves | — |
 | Contains a substring | Same matching chain, but the last state locks; complementing it afterwards keeps the state count | `cse-2001-b-53-a` `cse-2015-3-cs-18` |
 | Avoids a substring or a run | The “contains” machine is built, then its accepting and other states swap: the locked state becomes the trap | `cse-1993-ii-c-27` `cse-2000-b-7-a` `cse-2012-cs-46` **`cse-2023-cs-53`** |
 | A given symbol at the k-th place from the left | A counter chain walks to position k, tests it, then checks the length that remains | **`cse-2017-2-cs-25`** |
 | Conditions on length: exactly, at least, divisible | A chain for “exactly n” and a ring for “divisible by n”, morphing from one to the other | `cse-1999-a-4` `cse-2002-a-38` **`cse-2016-2-cs-16`** |
 | Counts of two symbols, each modulo something | A grid of states: one symbol moves along the row, the other down the column, both wrapping round; accepting cells are shaded for and / or / but not | `cse-1997-b-65` `cse-2001-a-30` `cse-2001-b-53-b` `cse-2007-cs-29` **`cse-2020-cs-51`** |
+| Counts with a limit: exactly, at least, at most | Two counts walk down and across; passing an upper limit drops into one shared dead state | — |
 | A binary number modulo n | The value r becomes (2r + b) mod n; the arithmetic is shown on the arrow as it is drawn | `cse-1998-a-57` `cse-2006-cs-30` |
 | One-letter alphabets: lengths that can be made | A number line where reachable lengths light up; the line curls into a tail and a loop once the pattern repeats | `cse-2006-cs-34` `cse-2011-cs-42` |
 | A running value (product mod 7, composed functions) | Each symbol turns a dial to the next value; only the values the dial can reach become states | **`cse-2019-cs-48`** **`cse-2025-2-cs-50`** |
