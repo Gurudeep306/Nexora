@@ -1,8 +1,8 @@
 /*
-  Tests under Nexora Ink (docs/redesign/04-practice-gate.md §3.4): start a
-  timed test, sit a past paper as a mock, see your tests. Rows, not tiles;
-  a row's own action is its primary (Resume outranks Sit). The papers list
-  that used to be /gate/cbt lives here (#papers). Keys: b builds, f starts
+  Tests under Nexora Ink (docs/redesign/04-practice-gate.md §3.4): carry on
+  with a test, start one, sit a predicted mock or a past paper, and open the
+  report of any you finished. "Build a mock" is the page's one primary. The
+  papers list that used to be /gate/cbt lives here (#papers). Keys: b builds, f starts
   a full paper.
 */
 import { PageLoading } from '@/components/page/Loading'
@@ -10,14 +10,16 @@ import { useEffect, useMemo, useState } from 'react'
 import { Link, useNavigate, useSearchParams } from 'react-router-dom'
 import { tinykeys } from 'tinykeys'
 import { Button } from '@/components/sc/button'
-import { Table, TableBody, TableCell, TableHead, TableHeader, TableRow } from '@/components/sc/table'
 import { ErrorRow } from '@/components/page/ErrorRow'
 import { isTyping } from '@/components/shell/keys/keymap'
 import { useShell } from '@/components/shell/shellStore'
 import { useApi } from '@/hooks/useApi'
 import { api } from '@/lib/api'
-import { GATE_ROUTES, gateApi, type GateTest, type TestConfig } from '@/gate/api'
+import { GATE_ROUTES, gateApi, type TestConfig } from '@/gate/api'
 import { OFFICIAL_MOCK_URL } from '@/gate/examSchedule'
+import { SubjectArt } from '@/components/ink/SubjectArt'
+import { Icon } from '@/components/icon/Icon'
+import { FileText, SlidersHorizontal, Timer } from '@/components/icon/lucide'
 import { GateFrame } from '@/gate/ink/GateFrame'
 import { PredictedMocks } from './PredictedMocks'
 import { TestBuilderSheet } from '@/gate/ink/TestBuilderSheet'
@@ -33,8 +35,9 @@ const clock = (ms: number) => {
   const m = Math.floor((s % 3600) / 60)
   return `${h}:${String(m).padStart(2, '0')}:${String(s % 60).padStart(2, '0')}`
 }
-const mins = (ms: number) => `${Math.max(1, Math.round(ms / 60000))} min`
 const score = (n: number) => (Math.round(n * 100) / 100).toLocaleString('en-IN')
+/** Years on show before "Show older papers": the pattern of today's exam. */
+const RECENT = 8
 const paperName = (p: GatePaper) => `${p.exam === 'IT' ? 'IT' : p.exam}${p.set ? ` · Set ${p.set}` : ''}`
 
 export default function GateTestsInk() {
@@ -79,9 +82,9 @@ export default function GateTestsInk() {
       setBusy(null)
     }
   }
-  const STARTS: { key: string; name: string; line: string; config: () => TestConfig }[] = [
-    { key: 'full', name: 'Full paper', line: '65 questions · 3 h · GATE pattern', config: () => ({ title: 'Full mock', exam, count: 65, durationMin: 180, negativeMarking: true, focus: 'any' }) },
-    { key: 'quick', name: 'Quick', line: '15 questions · 30 min', config: () => ({ title: 'Quick 30', exam, count: 15, durationMin: 30, negativeMarking: true, focus: 'unseen' }) },
+  const STARTS: { key: string; icon: typeof FileText; name: string; line: string; config: () => TestConfig }[] = [
+    { key: 'full', icon: FileText, name: 'Full paper', line: '65 questions in 3 hours, in the GATE pattern.', config: () => ({ title: 'Full mock', exam, count: 65, durationMin: 180, negativeMarking: true, focus: 'any' }) },
+    { key: 'quick', icon: Timer, name: 'Quick test', line: '15 questions in 30 minutes, ones you haven\'t tried.', config: () => ({ title: 'Quick 30', exam, count: 15, durationMin: 30, negativeMarking: true, focus: 'unseen' }) },
   ]
   const build = (subject?: string) => setParams((p) => new URLSearchParams([...p, ['build', '1'], ...(subject ? [['subjects', subject]] : [])]), { replace: false })
 
@@ -98,9 +101,30 @@ export default function GateTestsInk() {
     })
   }, [account.singleKeys, setParams])
 
-  const tests = history.data ?? []
-  const done = tests.filter((t): t is GateTest & { result: NonNullable<GateTest['result']> } => !!t.result)
+  const tests = useMemo(() => history.data ?? [], [history.data])
   const pending = tests.filter((t) => !t.result)
+  const [all, setAll] = useState(false)
+  const [older, setOlder] = useState(false)
+  const years = older ? byYear : byYear.slice(0, RECENT)
+  const titleOf = useMemo(() => {
+    const m = new Map<string, string>()
+    for (const p of meta.data?.papers ?? []) m.set(p.id, `GATE ${p.exam} ${p.year}${p.set ? ` Set ${p.set}` : ''}`)
+    for (const p of meta.data?.mocks ?? []) m.set(p.id, p.title)
+    return m
+  }, [meta.data])
+  // Whole papers left open: a paper's own clock keeps running, so they stand first.
+  const sittings = (mine.data?.open ?? []).filter((o) => titleOf.has(o.paperId))
+  // Built tests and whole papers in one list, newest first.
+  const done = useMemo(() => {
+    const built = tests.flatMap((t) => (t.result ? [{ id: t.id, title: t.title, at: t.submittedAt ?? t.createdAt, score: t.result.score, max: t.result.maxScore }] : []))
+    const whole = (mine.data?.papers ?? []).flatMap((p) => {
+      const title = titleOf.get(p.paperId)
+      if (!title) return []
+      const sat = p.best.attemptId === p.last.attemptId ? [p.last] : [p.last, p.best]
+      return sat.map((a) => ({ id: a.attemptId, title, at: a.submittedAt, score: a.score, max: 100 }))
+    })
+    return [...built, ...whole].sort((a, b) => b.at - a.at)
+  }, [tests, mine.data, titleOf])
 
   return (
     <GateFrame
@@ -113,40 +137,66 @@ export default function GateTestsInk() {
       }
     >
       <div className="tsi">
+        {pending.length + sittings.length > 0 && (
+          <section aria-labelledby="tsi-open-h">
+            <h2 id="tsi-open-h" className="tsi-h">
+              Carry on
+            </h2>
+            <ul className="pm-card tsi-rows">
+              {sittings.map((o) => {
+                const left = o.endsAt - mine.data!.now
+                return (
+                  <li key={o.attemptId} className="tsi-row">
+                    <span className="tsi-name">{titleOf.get(o.paperId)}</span>
+                    <span className="tsi-line tnum">{o.overdue || left <= 0 ? 'Time is over. Open it to get your marks.' : `${clock(left)} left`}</span>
+                    <Button variant="secondary" render={<Link to={`${GATE_ROUTES.cbt}/${encodeURIComponent(o.paperId)}`} />} aria-label={`${o.overdue || left <= 0 ? 'Finish' : 'Resume'} ${titleOf.get(o.paperId)}`}>
+                      {o.overdue || left <= 0 ? 'Finish' : 'Resume'}
+                    </Button>
+                  </li>
+                )
+              })}
+              {pending.map((t) => (
+                <li key={t.id} className="tsi-row">
+                  <span className="tsi-name">{t.title}</span>
+                  <span className="tsi-line tnum">
+                    {t.questionIds.length} questions · {t.config.durationMin} min · started {day(t.createdAt)}
+                  </span>
+                  <Button variant="secondary" render={<Link to={GATE_ROUTES.test(t.id)} />} aria-label={`Resume ${t.title}`}>
+                    Resume
+                  </Button>
+                </li>
+              ))}
+            </ul>
+          </section>
+        )}
+
         <section aria-labelledby="tsi-start-h">
           <h2 id="tsi-start-h" className="tsi-h">
             Start a test
           </h2>
-          <ul className="tsi-rows">
-            {pending.map((t) => (
-              <li key={t.id} className="tsi-row">
-                <span className="tsi-name">{t.title}</span>
-                <span className="tsi-line tnum">
-                  {t.questionIds.length} questions · {t.config.durationMin} min · started {day(t.createdAt)}
-                </span>
-                <Button render={<Link to={GATE_ROUTES.test(t.id)} />}>Resume</Button>
-              </li>
-            ))}
+          <ul className="tsi-starts">
             {STARTS.map((s) => (
-              <li key={s.key} className="tsi-row">
-                <span className="tsi-name">{s.name}</span>
-                <span className="tsi-line tnum">
-                  {s.line}
-                </span>
-                <Button id={`tsi-start-${s.key}`} variant="outline" disabled={busy !== null} onClick={() => void start(s.key, s.config())} aria-keyshortcuts={s.key === 'full' ? 'f' : undefined}>
-                  {busy === s.key ? 'Building…' : 'Start'}
-                </Button>
+              <li key={s.key}>
+                <button type="button" id={`tsi-start-${s.key}`} className="tsi-start" disabled={busy !== null} onClick={() => void start(s.key, s.config())} aria-keyshortcuts={s.key === 'full' ? 'f' : undefined}>
+                  <span className="tsi-start-i" aria-hidden="true">
+                    <Icon icon={s.icon} size={20} />
+                  </span>
+                  <span className="tsi-name">{busy === s.key ? 'Building…' : s.name}</span>
+                  <span className="tsi-line tnum">{s.line}</span>
+                </button>
                 {failed?.key === s.key && <ErrorRow compact message={failed.message} onRetry={() => start(s.key, s.config())} />}
               </li>
             ))}
+            <li>
+              <button type="button" className="tsi-start" onClick={() => build()}>
+                <span className="tsi-start-i" aria-hidden="true">
+                  <Icon icon={SlidersHorizontal} size={20} />
+                </span>
+                <span className="tsi-name">Your own mix</span>
+                <span className="tsi-line">Any topics, marks and time. Or only your mistakes and saved questions.</span>
+              </button>
+            </li>
           </ul>
-          <p className="tsi-quiet">
-            Your mistakes, weak topics, saved questions and questions you haven't tried are in{' '}
-            <button type="button" className="tsi-link" onClick={() => build()}>
-              Build a mock
-            </button>{' '}
-            under Filters.
-          </p>
         </section>
 
         {exam !== 'DA' && !!meta.data?.mocks?.length && <PredictedMocks papers={meta.data.mocks} stats={stats} open={open} />}
@@ -161,9 +211,12 @@ export default function GateTestsInk() {
               {subjects.map((s) => (
                 <li key={s.id}>
                   <button type="button" className="tsi-subject" onClick={() => build(s.id)}>
-                    <span className="tsi-name">{s.name}</span>
-                    <span className="tsi-line tnum">
-                      {s.topics} topics{s.questions ? ` · ${s.questions.toLocaleString('en-IN')} questions` : ''}
+                    <SubjectArt id={s.id} hue="amber" size={44} />
+                    <span className="tsi-subject-text">
+                      <span className="tsi-name">{s.name}</span>
+                      <span className="tsi-line tnum">
+                        {s.topics} topics{s.questions ? ` · ${s.questions.toLocaleString('en-IN')} questions` : ''}
+                      </span>
                     </span>
                   </button>
                 </li>
@@ -189,8 +242,9 @@ export default function GateTestsInk() {
           ) : (
             // One card per year (the sweep, 2026-12-19: a card per paper made 5,700 px of near-identical rows):
             // the year, the question count, and a button per set; a paper you started shows Resume instead.
-            <ul className="tsi-years">
-              {byYear.map(([year, papers]) => (
+            <>
+            <ul className="tsi-years" id="tsi-years">
+              {years.map(([year, papers]) => (
                 <li key={year} className="tsi-ycard" aria-labelledby={`tsi-y-${year}`}>
                   <h3 id={`tsi-y-${year}`} className="tsi-ycard-year tnum">
                     {year}
@@ -204,7 +258,7 @@ export default function GateTestsInk() {
                     <p className="tsi-ycard-best tnum">
                       {papers
                         .filter((p) => stats.get(p.id))
-                        .map((p) => `${p.set ? `Set ${p.set}: ` : ''}best ${score(stats.get(p.id)!.best.score)} / 100`)
+                        .map((p) => `${p.set ? `Set ${p.set}: ` : ''}best ${score(stats.get(p.id)!.best.score)}`)
                         .join(' · ')}
                     </p>
                   )}
@@ -230,6 +284,12 @@ export default function GateTestsInk() {
                 </li>
               ))}
             </ul>
+            {byYear.length > RECENT && (
+              <Button variant="secondary" className="tsi-more" aria-expanded={older} aria-controls="tsi-years" onClick={() => setOlder((v) => !v)}>
+                {older ? 'Show recent papers only' : `Show older papers (${byYear.at(-1)![0]} to ${byYear[RECENT]![0]})`}
+              </Button>
+            )}
+            </>
           )}
         </section>
 
@@ -238,42 +298,25 @@ export default function GateTestsInk() {
             <h2 id="tsi-mine-h" className="tsi-h">
               Your tests
             </h2>
-            <Table>
-              <TableHeader>
-                <TableRow>
-                  <TableHead>Date</TableHead>
-                  <TableHead>Test</TableHead>
-                  <TableHead className="tsi-num">Score</TableHead>
-                  <TableHead className="tsi-num tsi-wide">Right</TableHead>
-                  <TableHead className="tsi-num tsi-wide">Time</TableHead>
-                  <TableHead>
-                    <span className="sr-only">Report</span>
-                  </TableHead>
-                </TableRow>
-              </TableHeader>
-              <TableBody>
-                {done.slice(0, 30).map((t) => {
-                  const r = t.result
-                  const tried = r.correct + r.wrong
-                  return (
-                    <TableRow key={t.id}>
-                      <TableCell className="tnum">{day(t.submittedAt ?? t.createdAt)}</TableCell>
-                      <TableCell>{t.title}</TableCell>
-                      <TableCell className="tsi-num">
-                        {score(r.score)} / {score(r.maxScore)}
-                      </TableCell>
-                      <TableCell className="tsi-num tsi-wide">{tried ? `${Math.round((r.correct / tried) * 100)}%` : '–'}</TableCell>
-                      <TableCell className="tsi-num tsi-wide">{mins(r.timeMs)}</TableCell>
-                      <TableCell>
-                        <Link to={GATE_ROUTES.test(t.id)} className="tsi-link" aria-label={`Report for ${t.title}, ${day(t.submittedAt ?? t.createdAt)}`}>
-                          Report
-                        </Link>
-                      </TableCell>
-                    </TableRow>
-                  )
-                })}
-              </TableBody>
-            </Table>
+            <ul className="pm-card tsi-rows">
+              {done.slice(0, all ? undefined : 10).map((t) => (
+                <li key={t.id}>
+                  <Link to={GATE_ROUTES.test(t.id)} className="tsi-row tsi-done">
+                    <span className="tsi-name">{t.title}</span>
+                    <span className="tsi-line tnum">{day(t.at)}</span>
+                    <span className="tsi-done-n tnum">
+                      <strong>{score(t.score)}</strong> / {score(t.max)}
+                      <span className="sr-only">, open the report</span>
+                    </span>
+                  </Link>
+                </li>
+              ))}
+            </ul>
+            {done.length > 10 && (
+              <Button variant="secondary" className="tsi-more" aria-expanded={all} onClick={() => setAll((v) => !v)}>
+                {all ? 'Show the last 10' : `Show all ${done.length}`}
+              </Button>
+            )}
           </section>
         )}
       </div>
