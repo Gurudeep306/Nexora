@@ -1850,7 +1850,7 @@
         }
       ],
       "answer": {
-        "value": "2^(Σ*) is uncountable and Σ* is countable",
+        "value": "$2^{\\Sigma^*}$ is uncountable and $\\Sigma^*$ is countable",
         "choice": [
           "C"
         ],

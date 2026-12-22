@@ -17,6 +17,7 @@ export interface BoxItem {
   y: number
   w: number
   h: number
+  label: string
   lines: string[]
   size: number
   mono: boolean
@@ -55,7 +56,39 @@ export interface BoardFrame {
 /** The widest a board is drawn; wider columns centre it. */
 export const BOARD_MAX = 640
 export const LINE = 1.25
-const PAD = 5
+const PAD = 2
+
+const MIN_SIZE = 11
+/** The width left for words in a box. */
+const room = (w: number, look: BoxItem['look']) => (look === 'left' ? w - 16 : w - 2 * PAD)
+
+/** Lines that break only at spaces; null when a word is wider than the line. */
+function wordLines(label: string, size: number, max: number, mono: boolean): string[] | null {
+  const out: string[] = []
+  for (const part of label.split('\n')) {
+    let line = ''
+    for (const word of part.split(' ')) {
+      if (word.length > 1 && textWidth(word, size, mono, 600) > max) return null
+      const next = line ? `${line} ${word}` : word
+      if (line && textWidth(next, size, mono, 600) > max) {
+        out.push(line)
+        line = word
+      } else line = next
+    }
+    out.push(line)
+  }
+  return out
+}
+
+/** The largest size, down to 11 px, at which no word is cut and the lines fit the height. */
+function fitLabel(label: string, size: number, max: number, height: number, mono: boolean): { size: number; lines: string[] } {
+  if (!label) return { size, lines: [] }
+  for (let s = size; s >= MIN_SIZE; s--) {
+    const lines = wordLines(label, s, max, mono)
+    if (lines && lines.length * s * LINE <= height) return { size: s, lines }
+  }
+  return { size: MIN_SIZE, lines: wordLines(label, MIN_SIZE, max, mono) ?? wrapLines(label, MIN_SIZE, Math.max(max, 24), mono, 600) }
+}
 
 export class Pen {
   items: Item[] = []
@@ -68,9 +101,9 @@ export class Pen {
     return this.w < 480
   }
   box(id: string, x: number, y: number, w: number, h: number, label: string, tone: Tone = 'rest', o: { size?: number; mono?: boolean; look?: BoxItem['look'] } = {}) {
-    const { size = 13, mono = false, look = 'cell' } = o
-    const lines = label ? label.split('\n').flatMap((l) => (l.length < 2 ? [l] : wrapLines(l, size, Math.max(w - 2 * PAD, 24), mono, 600).map((s) => s.trim()))) : []
-    this.items.push({ k: 'box', id, x, y, w, h, lines, size, mono, tone, look })
+    const { mono = false, look = 'cell' } = o
+    const { size, lines } = fitLabel(label, o.size ?? 13, room(w, look), look === 'frame' ? Infinity : h, mono)
+    this.items.push({ k: 'box', id, x, y, w, h, label, lines, size, mono, tone, look })
     return this
   }
   text(id: string, x: number, y: number, text: string, o: { size?: number; mono?: boolean; bold?: boolean; tone?: Tone; anchor?: TextItem['anchor'] } = {}) {
@@ -135,6 +168,9 @@ export function boardProblems(items: Item[], w: number): string[] {
       continue
     }
     if (b.lines.length * b.size * LINE > b.h + 1) out.push(`the words of ${b.id} are taller than it (${b.lines.join(' / ')})`)
+    // A browser's font can be a little wider than the widths used without one: the smallest size keeps 5% spare.
+    const spare = b.size > MIN_SIZE ? 1 : 1.05
+    if (b.label.split(/\s/).some((word) => word.length > 1 && (!b.lines.some((l) => l.includes(word)) || textWidth(word, b.size, b.mono, 600) * spare > room(b.w, b.look)))) out.push(`a word of ${b.id} is cut (${b.lines.join(' / ')})`)
     for (const l of b.lines) if (textWidth(l, b.size, b.mono) > b.w - 4) out.push(`the words of ${b.id} are wider than it (${l})`)
   }
   solid.forEach((a, i) => solid.slice(i + 1).forEach((b) => meet(a, b) && out.push(`${a.id} and ${b.id} overlap`)))

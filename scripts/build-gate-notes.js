@@ -290,7 +290,6 @@ class Compiler {
     }
   }
 
-  /** A step's why="…" with maths, code or bold in it, as inline nodes. Plain words need none: null. */
   blocksOf(children) {
     const out = [];
     for (const n of children || []) {

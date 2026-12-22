@@ -58,8 +58,10 @@ function Row({ children }: { children: ReactNode }) {
 }
 
 function Seg<T extends string>({ label, value, options, onChange }: { label: string; value: T; options: [T, string][]; onChange: (v: T) => void }) {
+  // One case is no choice.
+  if (options.length < 2) return null
   return (
-    <span className="am-field">
+    <span className="am-field dc-choice">
       <span className="dc-label">{label}</span>
       <span className="am-seg" role="group" aria-label={label}>
         {options.map(([v, t]) => (
@@ -156,7 +158,7 @@ function Controls({ scene: s, pick, onChange, onPick }: { scene: Scene; pick: nu
     case 'dominoes':
       return <Row><Seg label="Tiles" value={String(pick)} options={s.sets.map((t, i) => [String(i), t.name])} onChange={(i) => onPick(Number(i))} /></Row>
     case 'twin':
-      return <Row><Seg label="Order of tiles" value={String(pick)} options={s.orders.map((o, i) => [String(i), o.name])} onChange={(i) => onPick(Number(i))} /></Row>
+      return <Row><Seg label="Order" value={String(pick)} options={s.orders.map((o, i) => [String(i), o.name])} onChange={(i) => onPick(Number(i))} /></Row>
   }
 }
 

@@ -2368,7 +2368,7 @@
       "verification": "$2^{18} = 262144 = 256 \\times 1024$."
     },
     "cse-2019-cs-34": {
-      "approach": "Anything describable by a finite string (programs, Turing machines) is countable. The power set of the countable set {0,1}* is uncountable, and removing a countable subset from it leaves it uncountable.",
+      "approach": "Anything describable by a finite string (programs, Turing machines) is countable. The power set of the countable set $\\{0,1\\}^*$ is uncountable, and removing a countable subset from it leaves it uncountable.",
       "concepts": [
         "Countable vs uncountable sets",
         "Cantor diagonalisation"
