@@ -102,10 +102,14 @@ export interface NotHere {
 }
 export const isNotHere = (x: unknown): x is NotHere => !!x && typeof x === 'object' && 'none' in x
 
+/** `words` reach the animation as run(inputs, lang, words): the code it draws inside its boxes ("n > 0"). */
+export type PackAnimation = string | { code: string; words: Record<string, string> }
+export const animationOf = (a: PackAnimation) => (typeof a === 'string' ? { code: a, words: {} as Record<string, string> } : a)
+
 export interface LangPack {
   lang: PlLang
-  /** Animation id → its code, lines tagged `@step`. */
-  animations: Record<string, string>
+  /** Animation id → its code, lines tagged `@step`; with the words the drawing itself shows, when it shows code. */
+  animations: Record<string, PackAnimation>
   syntax: Record<string, SyntaxPart[] | NotHere>
   bridge: Record<string, BridgeSide>
   labs: Record<string, PackLab | NotHere>
