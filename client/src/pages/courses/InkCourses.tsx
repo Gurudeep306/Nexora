@@ -160,7 +160,13 @@ function IndexView({
                 <Link to={c.to} className="cx-card-link" data-lk-row-link="">
                   {c.title}
                 </Link>
-                <span className="cx-card-facts t-num">{c.fact}</span>
+                {c.place && <span className="cx-card-line">{c.place}</span>}
+                <span className="cx-card-read">
+                  <span className="cx-bar" aria-hidden>
+                    <span style={{ inlineSize: `${Math.round(c.share * 100)}%` }} />
+                  </span>
+                  <span className="cx-card-facts t-num">{c.fact}</span>
+                </span>
                 <span className="cx-card-go" aria-hidden>
                   Continue
                   <Icon icon={ArrowRight} size={16} />
