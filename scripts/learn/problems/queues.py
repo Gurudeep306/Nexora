@@ -1074,3 +1074,217 @@ add('que-c-printer', 'Printer queue with priorities', T, 'queue-simulations', 13
     edge=["1 0\n5\n", "3 1\n2 2 2\n"],
     rand=lambda: (lambda n: f"{n} {random.randint(0, n - 1)}\n{fmt(random.randint(1, 9) for _ in range(n))}\n")(random.randint(2, 40)), n_rand=7,
     large=lambda: f"2000 1000\n{fmt(random.randint(1, 9) for _ in range(2000))}\n", viz='que-printer')
+
+
+# ═══════════════════════════════ more problems ═══════════════════════════════
+
+def sol_binary(s):
+    n = int(s.split()[0])
+    q, out = deque(['1']), []
+    for _ in range(n):
+        x = q.popleft()
+        out.append(x)
+        q.append(x + '0')
+        q.append(x + '1')
+    return fmt(out)
+
+
+check(sol_binary, lambda s: fmt(bin(i)[2:] for i in range(1, int(s) + 1)), lambda: f"{random.randint(1, 200)}\n", 50)
+
+add('que-c-binary', 'Binary numbers from 1 to n', T, 'fifo', 900, ['queue', 'BFS', 'strings'],
+    '<p>Print the binary forms of 1, 2, …, n in order, without converting numbers to binary one by one: start a queue with <code>1</code>; each time you take a string x from the front, print it and add <code>x0</code> and <code>x1</code> at the back.</p>',
+    '<p>One line: <code>n</code> (1 ≤ n ≤ 2·10<sup>4</sup>).</p>',
+    '<p>n binary strings on one line, separated by spaces.</p>',
+    sol_binary,
+    samples=["5\n"],
+    edge=["1\n", "2\n", "8\n"],
+    rand=lambda: f"{random.randint(3, 500)}\n", n_rand=5,
+    large=lambda: "20000\n", viz='que-binary')
+
+
+def sol_tour(s):
+    v = ints(s)
+    n = v[0]
+    gas, cost = v[1:1 + n], v[1 + n:1 + 2 * n]
+    if sum(gas) < sum(cost):
+        return '-1'
+    start = tank = 0
+    for i in range(n):
+        tank += gas[i] - cost[i]
+        if tank < 0:
+            start, tank = i + 1, 0
+    return str(start)
+
+
+def brute_tour(s):
+    v = ints(s)
+    n = v[0]
+    gas, cost = v[1:1 + n], v[1 + n:1 + 2 * n]
+    for st in range(n):
+        tank, ok = 0, True
+        for k in range(n):
+            i = (st + k) % n
+            tank += gas[i] - cost[i]
+            if tank < 0:
+                ok = False
+                break
+        if ok:
+            return str(st)
+    return '-1'
+
+
+def gen_tour(n, hi=9):
+    return f"{n}\n{fmt(random.randint(0, hi) for _ in range(n))}\n{fmt(random.randint(0, hi) for _ in range(n))}\n"
+
+
+check(sol_tour, brute_tour, lambda: gen_tour(random.randint(1, 8), 5), 600)
+
+add('que-c-tour', 'Petrol pumps on a circle', T, 'circular-buffer', 1400, ['queue', 'greedy', 'circular'],
+    '<p>n petrol pumps stand on a circular road. Pump i gives <code>gas[i]</code> litres, and driving from pump i to pump i + 1 (pump n − 1 to pump 0) burns <code>cost[i]</code> litres. A truck starts empty at some pump and drives round once, filling up at every pump, and the tank may never go below zero. Print the smallest starting pump that works, or −1.</p>',
+    '<p>The first line contains <code>n</code> (1 ≤ n ≤ 2·10<sup>5</sup>). The second line holds gas, the third cost; every value is from 0 to 10<sup>4</sup>.</p>',
+    '<p>One integer.</p>',
+    sol_tour,
+    samples=["5\n1 2 3 4 5\n3 4 5 1 2\n", "3\n2 3 4\n3 4 3\n"],
+    edge=["1\n0\n0\n", "1\n1\n2\n", "3\n1 1 1\n1 1 1\n"],
+    rand=lambda: gen_tour(random.randint(3, 40)), n_rand=7,
+    large=lambda: gen_tour(LARGE, 10**4), viz='que-tour')
+
+
+def sol_deque_min(s):
+    a = arr_of(s)
+    d = deque([a[0]])
+    for x in a[1:]:
+        if x < d[0]:
+            d.appendleft(x)
+        else:
+            d.append(x)
+    return fmt(d)
+
+
+def brute_deque_min(s):
+    a = arr_of(s)
+    best = None
+    for mask in range(1 << (len(a) - 1)):
+        d = deque([a[0]])
+        for i, x in enumerate(a[1:]):
+            if mask >> i & 1:
+                d.appendleft(x)
+            else:
+                d.append(x)
+        if best is None or list(d) < best:
+            best = list(d)
+    return fmt(best)
+
+
+check(sol_deque_min, brute_deque_min, lambda: arr_input(random.sample(range(1, 9), random.randint(1, 8))), 300)
+
+add('que-c-deque-min', 'Smallest order through a deque', T, 'deque', 1100, ['deque', 'greedy'],
+    '<p>Distinct numbers arrive one by one. The first goes into an empty deque; each later one must be added either at the front or at the back. Print the lexicographically smallest sequence the deque can hold at the end.</p>',
+    '<p>The first line contains <code>n</code> (1 ≤ n ≤ 2·10<sup>5</sup>). The second line holds n distinct integers from 1 to 10<sup>9</sup>.</p>',
+    '<p>n integers: the deque, front first.</p>',
+    sol_deque_min,
+    samples=["4\n3 1 2 4\n", "3\n3 2 1\n"],
+    edge=["1\n7\n", "2\n1 2\n", "2\n2 1\n"],
+    rand=lambda: arr_input(random.sample(range(1, 100), random.randint(3, 40))), n_rand=7,
+    large=lambda: arr_input(random.sample(range(1, 10**9), LARGE)), viz='que-deque-min')
+
+
+def sol_zero_one(s):
+    L = s.split()
+    r, c = int(L[0]), int(L[1])
+    g = L[2:2 + r]
+    INF = float('inf')
+    dist = [[INF] * c for _ in range(r)]
+    dist[0][0] = int(g[0][0] == '#')
+    d = deque([(0, 0)])
+    while d:
+        i, j = d.popleft()
+        for a, b in ((i + 1, j), (i - 1, j), (i, j + 1), (i, j - 1)):
+            if 0 <= a < r and 0 <= b < c:
+                w = int(g[a][b] == '#')
+                if dist[i][j] + w < dist[a][b]:
+                    dist[a][b] = dist[i][j] + w
+                    if w:
+                        d.append((a, b))
+                    else:
+                        d.appendleft((a, b))
+    return str(dist[r - 1][c - 1])
+
+
+def brute_zero_one(s):
+    import heapq
+    L = s.split()
+    r, c = int(L[0]), int(L[1])
+    g = L[2:2 + r]
+    dist = {(0, 0): int(g[0][0] == '#')}
+    h = [(dist[(0, 0)], 0, 0)]
+    while h:
+        dd, i, j = heapq.heappop(h)
+        if dd > dist[(i, j)]:
+            continue
+        for a, b in ((i + 1, j), (i - 1, j), (i, j + 1), (i, j - 1)):
+            if 0 <= a < r and 0 <= b < c:
+                nd = dd + (g[a][b] == '#')
+                if nd < dist.get((a, b), 10**9):
+                    dist[(a, b)] = nd
+                    heapq.heappush(h, (nd, a, b))
+    return str(dist[(r - 1, c - 1)])
+
+
+def gen_walls(r, c, p=0.4):
+    return f"{r} {c}\n" + '\n'.join(''.join('#' if random.random() < p else '.' for _ in range(c)) for _ in range(r)) + '\n'
+
+
+check(sol_zero_one, brute_zero_one, lambda: gen_walls(random.randint(1, 6), random.randint(1, 6)))
+
+add('que-c-zero-one', 'Fewest walls to break', T, 'deque', 1700, ['deque', '0-1 BFS', 'grid', 'shortest path'],
+    '<p>A grid has open cells (<code>.</code>) and walls (<code>#</code>). You walk from the top-left cell to the bottom-right cell, moving up, down, left or right. Stepping onto a wall means breaking it. What is the smallest number of walls you must break (the start and end cells count if they are walls)?</p>',
+    '<p>The first line contains <code>r</code> and <code>c</code> (1 ≤ r, c and r·c ≤ 2·10<sup>5</sup>). Then r lines of c characters.</p>',
+    '<p>One integer.</p>',
+    sol_zero_one,
+    samples=["3 4\n.#..\n.##.\n...#\n", "2 2\n.#\n#.\n"],
+    edge=["1 1\n.\n", "1 1\n#\n", "1 3\n###\n"],
+    rand=lambda: gen_walls(random.randint(2, 12), random.randint(2, 12)), n_rand=7,
+    large=lambda: gen_walls(400, 400, 0.45), viz='que-zero-one')
+
+
+def sol_constrained(s):
+    v = ints(s)
+    n, k = v[0], v[1]
+    a = v[2:2 + n]
+    dp = [0] * n
+    d = deque()
+    for i in range(n):
+        if d and d[0] < i - k:
+            d.popleft()
+        dp[i] = a[i] + max(0, dp[d[0]] if d else 0)
+        while d and dp[d[-1]] <= dp[i]:
+            d.pop()
+        d.append(i)
+    return str(max(dp))
+
+
+def brute_constrained(s):
+    v = ints(s)
+    n, k = v[0], v[1]
+    a = v[2:2 + n]
+    best = None
+    for mask in range(1, 1 << n):
+        idx = [i for i in range(n) if mask >> i & 1]
+        if all(idx[t + 1] - idx[t] <= k for t in range(len(idx) - 1)):
+            sm = sum(a[i] for i in idx)
+            best = sm if best is None else max(best, sm)
+    return str(best)
+
+
+check(sol_constrained, brute_constrained, lambda: gen_nk(random.randint(1, 10), -9, 9))
+
+add('que-c-constrained', 'Best sum with gaps of at most k', T, 'monotonic-queue', 1900, ['deque', 'monotonic queue', 'dynamic programming'],
+    '<p>Choose a non-empty subsequence of the array such that any two neighbouring chosen indices are at most <code>k</code> apart. Print the largest possible sum.</p>',
+    '<p>The first line contains <code>n</code> and <code>k</code> (1 ≤ k ≤ n ≤ 2·10<sup>5</sup>). The second line holds n integers from −10<sup>4</sup> to 10<sup>4</sup>.</p>',
+    '<p>One integer.</p>',
+    sol_constrained,
+    samples=["5 2\n10 2 -10 5 20\n", "3 1\n-1 -2 -3\n", "5 2\n10 -2 -10 -5 20\n"],
+    edge=["1 1\n-4\n", "4 4\n1 2 3 4\n"],
+    rand=lambda: gen_nk(random.randint(5, 50), -30, 30), n_rand=7,
+    large=lambda: f"{LARGE} 400\n{fmt(random.randint(-10**4, 10**4) for _ in range(LARGE))}\n", viz='que-jump')
