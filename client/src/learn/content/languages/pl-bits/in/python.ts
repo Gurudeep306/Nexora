@@ -222,6 +222,15 @@ print((color >> 8) & 0xFF)
     },
   },
   arrange: {
+    'take-green': {
+      before: 'color = 0x0A1405',
+      lines: [
+        'color = color >> 8',
+        'green = color & {{0xFF|0x0F|8}}',
+        'print(green)',
+      ],
+      out: '20\n',
+    },
     'on-then-slide': {
       before: 'p = 1',
       lines: [

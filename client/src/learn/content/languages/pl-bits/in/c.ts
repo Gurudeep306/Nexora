@@ -310,6 +310,16 @@ int main(void) {
     },
   },
   arrange: {
+    'take-green': {
+      before: '#include <stdio.h>\n\nint main(void) {\n    int color = 0x0A1405;',
+      lines: [
+        '    color = color >> 8;',
+        '    int green = color & {{0xFF|0x0F|8}};',
+        '    printf("%d\\n", green);',
+      ],
+      after: '    return 0;\n}',
+      out: '20\n',
+    },
     'on-then-slide': {
       before: '#include <stdio.h>\n\nint main(void) {\n    int p = 1;',
       lines: [

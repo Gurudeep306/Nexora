@@ -141,12 +141,11 @@ print("Mumbai")  # last stop
 `,
       out: 'Pune\nMumbai\n',
     },
-    average: {
+    change: {
       code: prog`
-print("Average:", 70 + 90 // 2)
+print("Change:", 100 - 30 + 20)
 `,
-      out: 'Average: 115\n',
-      ask: { q: 'It should print the average of 70 and 90. What does it print? (// divides and gives a whole number.)' },
+      out: 'Change: 90\n',
     },
   },
   breaks: {
@@ -223,6 +222,14 @@ print(total)
     },
   },
   arrange: {
+    total: {
+      lines: [
+        'print("{{Total: |Total:\\n|Total:\\t}}", end="")',
+        'print(92 + 85)',
+        'print("\\"pass\\"")',
+      ],
+      out: 'Total: 177\n"pass"\n',
+    },
     ticket: {
       lines: [
         'print("NexoraGuru Express")',
@@ -249,8 +256,8 @@ print("Marks saved")
 print("debug: step 2")
 print("Goodbye")
 ` },
-    'fix-average': { starter: prog`
-print("Average:", 70 + 90 // 2)
+    'fix-change': { starter: prog`
+print("Change:", 100 - 30 + 20)
 ` },
   },
   questions: {

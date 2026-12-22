@@ -311,6 +311,16 @@ int main() {
     },
   },
   arrange: {
+    buses: {
+      before: '#include <iostream>\n\nint main() {\n    const int SEATS = 40;',
+      lines: [
+        '    int buses = 3;',
+        '    buses = buses + {{1|3|4}};',
+        '    std::cout << SEATS * buses << "\\n";',
+      ],
+      after: '}',
+      out: '160\n',
+    },
     swap: {
       before: '#include <iostream>\n\nint main() {\n    int a = 5;\n    int b = 9;',
       lines: [

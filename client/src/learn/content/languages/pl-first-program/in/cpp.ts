@@ -189,15 +189,15 @@ int main() {
 `,
       out: 'Pune\nMumbai\n',
     },
-    average: {
+    change: {
       code: prog`
 #include <iostream>
 
 int main() {
-    std::cout << "Average: " << 70 + 90 / 2 << "\n";
+    std::cout << "Change: " << 100 - 30 + 20 << "\n";
 }
 `,
-      out: 'Average: 115\n',
+      out: 'Change: 90\n',
     },
   },
   breaks: {
@@ -314,6 +314,16 @@ int main() {
     },
   },
   arrange: {
+    total: {
+      before: '#include <iostream>\n\nint main() {',
+      lines: [
+        '    std::cout << "{{Total: |Total:\\n|Total:\\t}}";',
+        '    std::cout << 92 + 85 << "\\n";',
+        '    std::cout << "\\"pass\\"\\n";',
+      ],
+      after: '}',
+      out: 'Total: 177\n"pass"\n',
+    },
     ticket: {
       before: '#include <iostream>\n',
       lines: [
@@ -359,11 +369,11 @@ int main() {
     std::cout << "Goodbye\n";
 }
 ` },
-    'fix-average': { starter: prog`
+    'fix-change': { starter: prog`
 #include <iostream>
 
 int main() {
-    std::cout << "Average: " << 70 + 90 / 2 << "\n";
+    std::cout << "Change: " << 100 - 30 + 20 << "\n";
 }
 ` },
   },

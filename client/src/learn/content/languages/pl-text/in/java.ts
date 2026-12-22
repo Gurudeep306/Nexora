@@ -30,6 +30,15 @@ System.out.println(s + " " + t);   // @print
 `,
   },
   syntax: {
+    bytes: [
+      ['s', 'the text नमस्ते'],
+      '.',
+      ['getBytes', 'the text as a row of bytes'],
+      '(',
+      ['StandardCharsets.UTF_8', 'written in UTF-8'],
+      ').',
+      ['length', 'how many there are: 18'],
+    ],
     code: [
       ['(int)', 'the character as a number: 65'],
       ' ',
@@ -278,6 +287,16 @@ public class Main {
     },
   },
   arrange: {
+    'three-on': {
+      before: 'public class Main {\n    public static void main(String[] args) {',
+      lines: [
+        '        int code = \'a\';',
+        '        code = code + {{3|2|4}};',
+        '        System.out.println((char) code);',
+      ],
+      after: '    }\n}',
+      out: 'd\n',
+    },
     build: {
       before: 'public class Main {\n    public static void main(String[] args) {\n        String line = "Asha";',
       lines: [
@@ -332,7 +351,7 @@ public class Main {
 }
 `,
     },
-    cut: {
+    hat: {
       starter: prog`
 public class Main {
     public static void main(String[] args) {

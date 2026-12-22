@@ -13,6 +13,23 @@ const chars: Page = {
   blocks: [
     { t: 'viz', algo: 'pl-text-codes', caption: 'Type your own word and watch its numbers.' },
     { t: 'syntax', id: 'code', title: 'The number behind a letter' },
+    { t: 'md', md: 'The letters stand in order, and so do the digits: the character 7 comes 7 places after the character 0.' },
+    {
+      t: 'lab',
+      id: 'two-on',
+      title: 'Two letters on',
+      ask: { q: 'What is printed?', options: ['A2', '67', 'C', 'B'], answer: 2, why: 'A is 65. Two more is 67, and 67 is the code of C.' },
+    },
+    { t: 'breakit', id: 'next-letter', title: 'The letter after A', say: 'It should print B.' },
+    { t: 'arrange', id: 'three-on', title: 'From a to d', goal: 'Start at the letter a, go three letters on, and print d.' },
+    {
+      t: 'make',
+      id: 'twice',
+      title: 'Twice seven',
+      task: '`d` holds the *character* 7. Print twice its value, as a number: `14`.',
+      tests: [{ input: '', output: '14\n' }],
+      hints: ['Run it first. Which number does the computer see behind the character 7?', 'You need the value 7, not the code 55 and not the text.', 'The digits stand in order from 0. In C, C++, Java, Go and Rust, take away the character 0. In Python and JavaScript, turn the text into a number.'],
+    },
     {
       t: 'bridge',
       id: 'characters',
@@ -23,21 +40,6 @@ const chars: Page = {
         { id: 'code', name: 'Letter to number' },
         { id: 'next', name: 'The next letter' },
       ],
-    },
-    {
-      t: 'lab',
-      id: 'two-on',
-      title: 'Two letters on',
-      ask: { q: 'What is printed?', options: ['A2', '67', 'C', 'B'], answer: 2, why: 'A is 65. Two more is 67, and 67 is the code of C.' },
-    },
-    { t: 'breakit', id: 'next-letter', title: 'The letter after A', say: 'It should print B.' },
-    {
-      t: 'make',
-      id: 'twice',
-      title: 'Twice seven',
-      task: '`d` holds the *character* 7. Print twice its value, as a number: `14`.',
-      tests: [{ input: '', output: '14\n' }],
-      hints: ['Run it first. Which number does the computer see behind the character 7?', 'You need the value 7, not the code 55 and not the text.', 'The digits stand in order from 0. In C, C++, Java and Go, take away the code of 0. The others have a ready-made way to turn text into a number.'],
     },
     { t: 'check', ids: ['pt-char-code', 'pt-char-digit', 'pt-char-order'] },
     {
@@ -62,6 +64,17 @@ const unicode: Page = {
   blocks: [
     { t: 'viz', algo: 'pl-text-utf8', caption: 'UTF-8 uses one byte for English letters and up to four for the rest.' },
     { t: 'syntax', id: 'length', title: 'Ask for the length' },
+    { t: 'syntax', id: 'bytes', title: 'Count the bytes' },
+    { t: 'lab', id: 'namaste', title: 'How long is नमस्ते?', ask: { q: 'What is printed?', options: ['6', '4', '18', '1'], answer: 0, why: 'It has 6 characters.' } },
+    { t: 'breakit', id: 'face', title: 'One smile', say: 'One emoji, so the length should be 1.' },
+    {
+      t: 'make',
+      id: 'room',
+      title: 'Room for more',
+      task: 'A message has room for 20 **bytes**. Work out how many are left after `नमस्ते`, and print the text and the number: `नमस्ते 2`.',
+      tests: [{ input: '', output: 'नमस्ते 2\n' }],
+      hints: ['How many bytes does the text take? Not characters: bytes.', 'The syntax card "Count the bytes" shows how your language does it.', 'Take that number away from 20.'],
+    },
     {
       t: 'bridge',
       id: 'lengths',
@@ -71,16 +84,6 @@ const unicode: Page = {
         { id: 'chars', name: 'Count characters' },
         { id: 'bytes', name: 'Count bytes' },
       ],
-    },
-    { t: 'lab', id: 'namaste', title: 'How long is नमस्ते?', ask: { q: 'What is printed?', options: ['6', '4', '18', '1'], answer: 0, why: 'It has 6 characters.' } },
-    { t: 'breakit', id: 'face', title: 'One smile', say: 'One emoji, so the length should be 1.' },
-    {
-      t: 'make',
-      id: 'room',
-      title: 'Room for more',
-      task: 'A message has room for 20 **bytes**. Work out how many are left after `नमस्ते`, and print the text and the number: `नमस्ते 2`.',
-      tests: [{ input: '', output: 'नमस्ते 2\n' }],
-      hints: ['How many bytes does the text take? Not characters: bytes.', 'Look at the row "Count bytes" for your language.', 'Take that number away from 20.'],
     },
     { t: 'check', ids: ['pt-uni-bytes', 'pt-uni-ascii', 'pt-uni-why'] },
     {
@@ -104,6 +107,16 @@ const literals: Page = {
   blocks: [
     { t: 'viz', algo: 'pl-text-escape', caption: 'A backslash and the character after it are kept as one.' },
     { t: 'syntax', id: 'escape', title: 'A path in a text' },
+    { t: 'lab', id: 'count-escape', title: 'How long?', ask: { q: 'What is printed?', options: ['4', '3', '2', '5'], answer: 1, why: 'a, one tab, b. The backslash and the t are kept as a single character.' } },
+    { t: 'breakit', id: 'path', title: 'A folder called notes', say: 'It should print D:\\notes, on one line.' },
+    {
+      t: 'make',
+      id: 'quoted',
+      title: 'A path in quotes',
+      task: 'Print the path with its backslash, and with the double quotes around it.',
+      tests: [{ input: '', output: '"C:\\temp"\n' }],
+      hints: ['Two things need a backslash in front: the quote and the backslash itself.', 'Each quote you want to see is typed as \\".', 'The backslash you want to see is typed twice.'],
+    },
     {
       t: 'bridge',
       id: 'literals',
@@ -114,16 +127,6 @@ const literals: Page = {
         { id: 'raw', name: 'Raw: nothing special' },
         { id: 'many', name: 'Several lines' },
       ],
-    },
-    { t: 'lab', id: 'count-escape', title: 'How long?', ask: { q: 'What is printed?', options: ['4', '3', '2', '5'], answer: 1, why: 'a, one tab, b. The backslash and the t are kept as a single character.' } },
-    { t: 'breakit', id: 'path', title: 'A folder called notes', say: 'It should print D:\\notes, on one line.' },
-    {
-      t: 'make',
-      id: 'quoted',
-      title: 'A path in quotes',
-      task: 'Print the path with its backslash, and with the double quotes around it.',
-      tests: [{ input: '', output: '"C:\\temp"\n' }],
-      hints: ['Two things need a backslash in front: the quote and the backslash itself.', 'Each quote you want to see is typed as \\".', 'The backslash you want to see is typed twice.'],
     },
     { t: 'check', ids: ['pt-lit-count', 'pt-lit-end', 'pt-lit-match'] },
     {
@@ -147,16 +150,6 @@ const joining: Page = {
   blocks: [
     { t: 'viz', algo: 'pl-text-join', caption: 'A number has to become text before it can be joined to one.' },
     { t: 'syntax', id: 'template', title: 'A text with gaps' },
-    {
-      t: 'bridge',
-      id: 'joining',
-      title: 'Joining in another language',
-      rows: [
-        { id: 'join', name: 'Text and text' },
-        { id: 'number', name: 'Number to text' },
-        { id: 'template', name: 'With gaps' },
-      ],
-    },
     { t: 'lab', id: 'one-two', title: 'One and two', ask: { q: 'Look at the quotes. What is printed?', options: ['3', 'An error', '1 2', '12'], answer: 3, why: 'The quotes make them texts, so they are put side by side. Nothing is added up.' } },
     { t: 'breakit', id: 'total', title: 'Total: 7', say: 'It should print "Total: 7".' },
     { t: 'arrange', id: 'build', title: 'Piece by piece', goal: 'Start with "Asha" and build "Asha: 92".' },
@@ -167,6 +160,16 @@ const joining: Page = {
       task: 'Use the three variables to print `Asha scored 37 of 40`.',
       tests: [{ input: '', output: 'Asha scored 37 of 40\n' }],
       hints: ['Write the sentence, with a gap for each variable.', 'Mind the spaces around the words.', 'The syntax card shows a text with two gaps. You need three.'],
+    },
+    {
+      t: 'bridge',
+      id: 'joining',
+      title: 'Joining in another language',
+      rows: [
+        { id: 'join', name: 'Text and text' },
+        { id: 'number', name: 'Number to text' },
+        { id: 'template', name: 'With gaps' },
+      ],
     },
     { t: 'check', ids: ['pt-join-plus', 'pt-join-space', 'pt-join-gap'] },
     {
@@ -191,6 +194,21 @@ const changing: Page = {
     { t: 'viz', algo: 'pl-text-change', caption: 'In Java, Python, JavaScript and Go a text never changes. In C, C++ and Rust your own can.' },
     { t: 'syntax', id: 'equal', title: 'Are they the same?' },
     {
+      t: 'lab',
+      id: 'zebra',
+      title: 'Does Zebra come before apple?',
+      ask: { q: 'What is printed?', options: ['false', 'true'], answer: 1, why: 'Letters are compared by their codes, and every capital letter comes before every small one.' },
+    },
+    { t: 'breakit', id: 'classic', title: 'The classic mistake', say: 'Every language has one with texts. This is yours.' },
+    {
+      t: 'make',
+      id: 'hat',
+      title: 'From cat to hat',
+      task: 'Change the first letter of the text and print the result: `hat`.',
+      tests: [{ input: '', output: 'hat\n' }],
+      hints: ['Counting starts at 0, so the first letter is at place 0.', 'The animation turns cat into bat. What would you change in its program?', 'Can your text change? Then store a new first letter. If not, join `h` and the rest into a new text.'],
+    },
+    {
       t: 'bridge',
       id: 'changing',
       title: 'Change and compare in another language',
@@ -200,21 +218,6 @@ const changing: Page = {
         { id: 'change', name: 'c becomes b' },
         { id: 'upper', name: 'In capitals' },
       ],
-    },
-    {
-      t: 'lab',
-      id: 'zebra',
-      title: 'Does Zebra come before apple?',
-      ask: { q: 'What is printed?', options: ['false', 'true'], answer: 1, why: 'Letters are compared by their codes, and every capital letter comes before every small one.' },
-    },
-    { t: 'breakit', id: 'classic', title: 'The classic mistake', say: 'Every language has one with texts. This is yours.' },
-    {
-      t: 'make',
-      id: 'cut',
-      title: 'From cat to cut',
-      task: 'Change the middle letter of the text and print the result: `cut`.',
-      tests: [{ input: '', output: 'cut\n' }],
-      hints: ['Counting starts at 0, so the middle letter is at place 1.', 'In C and C++ you can store a new letter at that place.', 'The other languages have a ready-made replace: the old letter, then the new one.'],
     },
     { t: 'check', ids: ['pt-chg-still', 'pt-chg-order', 'pt-chg-same'] },
     {

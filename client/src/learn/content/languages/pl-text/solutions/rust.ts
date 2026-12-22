@@ -5,7 +5,7 @@ const solutions: PackSolutions = {
   twice: prog`
 fn main() {
     let d = '7';
-    println!("{}", d.to_digit(10).unwrap() * 2);
+    println!("{}", (d as u32 - '0' as u32) * 2);
 }
 `,
   room: prog`
@@ -28,10 +28,11 @@ fn main() {
     println!("{} scored {} of {}", name, right, total);
 }
 `,
-  cut: prog`
+  hat: prog`
 fn main() {
-    let s = String::from("cat");
-    println!("{}", s.replace("a", "u"));
+    let mut s = String::from("cat");
+    s.replace_range(0..1, "h");
+    println!("{}", s);
 }
 `,
 }

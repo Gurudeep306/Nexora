@@ -336,6 +336,16 @@ func main() {
     },
   },
   arrange: {
+    buses: {
+      before: 'package main\n\nimport "fmt"\n\nfunc main() {\n\tconst seats = 40',
+      lines: [
+        '\tbuses := 3',
+        '\tbuses = buses + {{1|3|4}}',
+        '\tfmt.Println(seats * buses)',
+      ],
+      after: '}',
+      out: '160\n',
+    },
     swap: {
       before: 'package main\n\nimport "fmt"\n\nfunc main() {\n\ta := 5\n\tb := 9',
       lines: [

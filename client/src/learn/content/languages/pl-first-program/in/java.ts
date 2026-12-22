@@ -188,15 +188,15 @@ public class Main {
 `,
       out: 'Pune\nMumbai\n',
     },
-    average: {
+    change: {
       code: prog`
 public class Main {
     public static void main(String[] args) {
-        System.out.println("Average: " + (70 + 90 / 2));
+        System.out.println("Change: " + (100 - 30 + 20));
     }
 }
 `,
-      out: 'Average: 115\n',
+      out: 'Change: 90\n',
     },
   },
   breaks: {
@@ -313,6 +313,16 @@ public class Main {
     },
   },
   arrange: {
+    total: {
+      before: 'public class Main {\n    public static void main(String[] args) {',
+      lines: [
+        '        System.out.print("{{Total: |Total:\\n|Total:\\t}}");',
+        '        System.out.println(92 + 85);',
+        '        System.out.println("\\"pass\\"");',
+      ],
+      after: '    }\n}',
+      out: 'Total: 177\n"pass"\n',
+    },
     ticket: {
       before: 'public class Main {',
       lines: [
@@ -359,10 +369,10 @@ public class Main {
     }
 }
 ` },
-    'fix-average': { starter: prog`
+    'fix-change': { starter: prog`
 public class Main {
     public static void main(String[] args) {
-        System.out.println("Average: " + (70 + 90 / 2));
+        System.out.println("Change: " + (100 - 30 + 20));
     }
 }
 ` },

@@ -305,6 +305,16 @@ int main(void) {
     },
   },
   arrange: {
+    average: {
+      before: '#include <stdio.h>\n\nint main(void) {\n    int a = 70;\n    int b = 85;',
+      lines: [
+        '    int total = a + b;',
+        '    double average = total / {{2.0|2|20}};',
+        '    printf("%.1f\\n", average);',
+      ],
+      after: '    return 0;\n}',
+      out: '77.5\n',
+    },
     digits: {
       before: '#include <stdio.h>\n\nint main(void) {\n    int n = 472;',
       lines: [

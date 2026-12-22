@@ -230,6 +230,16 @@ fn main() {
     },
   },
   arrange: {
+    'take-green': {
+      before: 'fn main() {\n    let mut color = 0x0A1405;',
+      lines: [
+        '    color = color >> 8;',
+        '    let green = color & {{0xFF|0x0F|8}};',
+        '    println!("{}", green);',
+      ],
+      after: '}',
+      out: '20\n',
+    },
     'on-then-slide': {
       before: 'fn main() {\n    let mut p = 1;',
       lines: [

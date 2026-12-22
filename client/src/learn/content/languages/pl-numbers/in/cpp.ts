@@ -295,6 +295,16 @@ int main() {
     },
   },
   arrange: {
+    average: {
+      before: '#include <iostream>\n\nint main() {\n    int a = 70;\n    int b = 85;',
+      lines: [
+        '    int total = a + b;',
+        '    double average = total / {{2.0|2|20}};',
+        '    std::cout << average << "\\n";',
+      ],
+      after: '}',
+      out: '77.5\n',
+    },
     digits: {
       before: '#include <iostream>\n\nint main() {\n    int n = 472;',
       lines: [

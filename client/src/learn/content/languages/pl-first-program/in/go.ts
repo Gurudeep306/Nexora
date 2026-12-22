@@ -200,17 +200,17 @@ func main() {
 `,
       out: 'Pune\nMumbai\n',
     },
-    average: {
+    change: {
       code: prog`
 package main
 
 import "fmt"
 
 func main() {
-	fmt.Println("Average:", 70 + 90 / 2)
+	fmt.Println("Change:", 100 - 30 + 20)
 }
 `,
-      out: 'Average: 115\n',
+      out: 'Change: 90\n',
     },
   },
   breaks: {
@@ -348,6 +348,16 @@ func main() {
     },
   },
   arrange: {
+    total: {
+      before: 'package main\n\nimport "fmt"\n\nfunc main() {',
+      lines: [
+        '\tfmt.Print("{{Total: |Total:\\n|Total:\\t}}")',
+        '\tfmt.Println(92 + 85)',
+        '\tfmt.Println("\\"pass\\"")',
+      ],
+      after: '}',
+      out: 'Total: 177\n"pass"\n',
+    },
     ticket: {
       before: 'package main\n\nimport "fmt"\n',
       lines: [
@@ -401,13 +411,13 @@ func main() {
 	fmt.Println("Goodbye")
 }
 ` },
-    'fix-average': { starter: prog`
+    'fix-change': { starter: prog`
 package main
 
 import "fmt"
 
 func main() {
-	fmt.Println("Average:", 70 + 90 / 2)
+	fmt.Println("Change:", 100 - 30 + 20)
 }
 ` },
   },

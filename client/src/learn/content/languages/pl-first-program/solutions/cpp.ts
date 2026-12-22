@@ -37,11 +37,11 @@ int main() {
     std::cout << "Goodbye\n";
 }
 `,
-  'fix-average': prog`
+  'fix-change': prog`
 #include <iostream>
 
 int main() {
-    std::cout << "Average: " << (70 + 90) / 2 << "\n";
+    std::cout << "Change: " << 100 - (30 + 20) << "\n";
 }
 `,
 }

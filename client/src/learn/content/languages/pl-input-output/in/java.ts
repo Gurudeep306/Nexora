@@ -38,6 +38,13 @@ out.flush();   // @flush
 `,
   },
   syntax: {
+    'read-two': [
+      'int a = ',
+      ['in.nextInt()', 'the first number'],
+      ';\nint b = ',
+      ['in.nextInt()', 'the next one, after the space'],
+      ';',
+    ],
     'read-line': [
       ['new Scanner', 'a helper that reads'],
       '(',
@@ -344,6 +351,16 @@ public class Main {
     },
   },
   arrange: {
+    multiply: {
+      before: 'import java.io.BufferedReader;\nimport java.io.InputStreamReader;\nimport java.io.PrintWriter;\nimport java.util.StringTokenizer;\n\npublic class Main {\n    public static void main(String[] args) throws java.io.IOException {\n        BufferedReader in = new BufferedReader(new InputStreamReader(System.in));\n        PrintWriter out = new PrintWriter(System.out);\n        StringTokenizer st = new StringTokenizer(in.readLine());\n        long a = Long.parseLong(st.nextToken());',
+      lines: [
+        '        long b = Long.parseLong(st.nextToken());',
+        '        out.println(a {{*|+|-}} b);',
+        '        out.flush();',
+      ],
+      after: '    }\n}',
+      out: '42\n',
+    },
     double: {
       before: 'import java.util.Scanner;\n\npublic class Main {\n    public static void main(String[] args) {\n        Scanner in = new Scanner(System.in);',
       lines: [

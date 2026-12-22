@@ -249,6 +249,15 @@ console.log(bestScore);
     },
   },
   arrange: {
+    buses: {
+      before: 'const SEATS = 40;',
+      lines: [
+        'let buses = 3;',
+        'buses = buses + {{1|3|4}};',
+        'console.log(SEATS * buses);',
+      ],
+      out: '160\n',
+    },
     swap: {
       before: 'let a = 5;\nlet b = 9;',
       lines: [

@@ -45,13 +45,13 @@ func main() {
 	fmt.Println("Goodbye")
 }
 `,
-  'fix-average': prog`
+  'fix-change': prog`
 package main
 
 import "fmt"
 
 func main() {
-	fmt.Println("Average:", (70 + 90) / 2)
+	fmt.Println("Change:", 100 - (30 + 20))
 }
 `,
 }

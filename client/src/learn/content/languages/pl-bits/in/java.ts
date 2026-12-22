@@ -295,6 +295,16 @@ public class Main {
     },
   },
   arrange: {
+    'take-green': {
+      before: 'public class Main {\n    public static void main(String[] args) {\n        int color = 0x0A1405;',
+      lines: [
+        '        color = color >> 8;',
+        '        int green = color & {{0xFF|0x0F|8}};',
+        '        System.out.println(green);',
+      ],
+      after: '    }\n}',
+      out: '20\n',
+    },
     'on-then-slide': {
       before: 'public class Main {\n    public static void main(String[] args) {\n        int p = 1;',
       lines: [

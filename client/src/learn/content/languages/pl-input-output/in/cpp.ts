@@ -38,6 +38,14 @@ std::cout << std::flush;   // @flush
 `,
   },
   syntax: {
+    'read-two': [
+      ['std::cin', 'the input'],
+      ' ',
+      ['>> a', 'the first number goes into a'],
+      ' ',
+      ['>> b', 'the next one goes into b'],
+      ';',
+    ],
     'read-line': [
       ['std::string name;', 'an empty text'],
       '\n',
@@ -292,6 +300,16 @@ int main() {
     flush: { none: true, instead: 'std::cout hands over by itself when the program ends. Java and Go writers wait for you to say so.' },
   },
   arrange: {
+    multiply: {
+      before: '#include <iostream>\n\nint main() {\n    std::ios::sync_with_stdio(false);\n    std::cin.tie(nullptr);\n    long long a = 0;\n    long long b = 0;',
+      lines: [
+        '    std::cin >> a >> b;',
+        '    long long area = a {{*|+|-}} b;',
+        '    std::cout << area << "\\n";',
+      ],
+      after: '}',
+      out: '42\n',
+    },
     double: {
       before: '#include <iostream>\n\nint main() {\n    int n = 0;',
       lines: [

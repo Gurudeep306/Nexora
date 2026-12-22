@@ -21,8 +21,8 @@ print("Marks saved")
 # print("debug: step 2")
 print("Goodbye")
 `,
-  'fix-average': prog`
-print("Average:", (70 + 90) // 2)
+  'fix-change': prog`
+print("Change:", 100 - (30 + 20))
 `,
 }
 export default solutions

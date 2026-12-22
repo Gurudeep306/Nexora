@@ -38,13 +38,13 @@ int main() {
     std::cout << name << " scored " << right << " of " << total << "\n";
 }
 `,
-  cut: prog`
+  hat: prog`
 #include <iostream>
 #include <string>
 
 int main() {
     std::string s = "cat";
-    s[1] = 'u';
+    s[0] = 'h';
     std::cout << s << "\n";
 }
 `,

@@ -318,6 +318,16 @@ func main() {
     },
   },
   arrange: {
+    average: {
+      before: 'package main\n\nimport "fmt"\n\nfunc main() {\n\ta := 70\n\tb := 85',
+      lines: [
+        '\ttotal := a + b',
+        '\taverage := {{float64|int}}(total) / 2',
+        '\tfmt.Println(average)',
+      ],
+      after: '}',
+      out: '77.5\n',
+    },
     digits: {
       before: 'package main\n\nimport "fmt"\n\nfunc main() {\n\tn := 472',
       lines: [

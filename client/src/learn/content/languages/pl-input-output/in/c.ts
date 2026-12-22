@@ -41,6 +41,13 @@ return 0;   // @flush
 `,
   },
   syntax: {
+    'read-two': [
+      'scanf(',
+      ['"%d %d"', 'two whole numbers, with space between them'],
+      ', ',
+      ['&a, &b', 'where to put the first, and the second'],
+      ')',
+    ],
     'read-line': [
       ['char name[50];', 'room for 49 letters and the end mark'],
       '\n',
@@ -265,15 +272,15 @@ int main(void) {
 #include <stdio.h>
 
 int main(void) {
-    int a = getchar();
-    int b = getchar();
+    char a, b;
+    if (scanf("%c %c", &a, &b) != 2) return 1;
     printf("%d\n", a + b);
     return 0;
 }
 `,
       kind: 'wrong',
-      shows: '84\n',
-      why: 'getchar reads single characters: the 4 (code 52) and the space (code 32). scanf reads numbers.',
+      shows: '105\n',
+      why: '%c reads single characters, so their codes 52 and 53 were added. %d reads whole numbers.',
       fix: prog`
 #include <stdio.h>
 
@@ -315,6 +322,16 @@ int main(void) {
     flush: { none: true, instead: 'C hands over its output by itself when the program ends. Java and Go writers wait for you to say so.' },
   },
   arrange: {
+    multiply: {
+      before: '#include <stdio.h>\n\nint main(void) {\n    long long a = 0;\n    long long b = 0;',
+      lines: [
+        '    if (scanf("%lld %lld", &a, &b) != 2) return 1;',
+        '    long long area = a {{*|+|-}} b;',
+        '    printf("%lld\\n", area);',
+      ],
+      after: '    return 0;\n}',
+      out: '42\n',
+    },
     double: {
       before: '#include <stdio.h>\n\nint main(void) {\n    int n = 0;',
       lines: [

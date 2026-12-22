@@ -36,6 +36,14 @@ console.log(out.join("\n"));   // @flush
 `,
   },
   syntax: {
+    'read-two': [
+      'const ',
+      ['[a, b]', 'two names for two numbers'],
+      ' = line',
+      ['.split(" ")', 'cut into pieces at the spaces'],
+      ['.map(Number)', 'makes a number out of every piece'],
+      ';',
+    ],
     'read-line': [
       'fs.',
       ['readFileSync', 'reads everything at once'],
@@ -224,6 +232,15 @@ console.log(a, b);
     flush: { none: true, instead: 'console.log hands over at once, so nothing is left behind. Java and Go writers wait for you to say so.' },
   },
   arrange: {
+    multiply: {
+      before: 'const fs = require("fs");',
+      lines: [
+        'const [a, b] = fs.readFileSync(0, "utf8").split(" ").map(Number);',
+        'const area = a {{*|+|-}} b;',
+        'console.log(area);',
+      ],
+      out: '42\n',
+    },
     double: {
       before: 'const fs = require("fs");',
       lines: [

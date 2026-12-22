@@ -41,6 +41,15 @@ out.Flush()   // @flush
 `,
   },
   syntax: {
+    'read-two': [
+      'fmt.',
+      ['Scan', 'reads as many as you name'],
+      '(',
+      ['&a', 'the first number goes into a'],
+      ', ',
+      ['&b', 'the next one goes into b'],
+      ')',
+    ],
     'read-line': [
       ['bufio.NewScanner', 'a helper that reads line by line'],
       '(',
@@ -386,6 +395,16 @@ func main() {
     },
   },
   arrange: {
+    multiply: {
+      before: 'package main\n\nimport (\n\t"bufio"\n\t"fmt"\n\t"os"\n)\n\nfunc main() {\n\tin := bufio.NewReader(os.Stdin)\n\tout := bufio.NewWriter(os.Stdout)\n\tvar a, b int64',
+      lines: [
+        '\tfmt.Fscan(in, &a, &b)',
+        '\tfmt.Fprintln(out, a {{*|+|-}} b)',
+        '\tout.Flush()',
+      ],
+      after: '}',
+      out: '42\n',
+    },
     double: {
       before: 'package main\n\nimport "fmt"\n\nfunc main() {\n\tn := 0',
       lines: [

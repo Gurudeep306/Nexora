@@ -44,17 +44,14 @@ func main() {
 	fmt.Printf("%s scored %d of %d\n", name, right, total)
 }
 `,
-  cut: prog`
+  hat: prog`
 package main
 
-import (
-	"fmt"
-	"strings"
-)
+import "fmt"
 
 func main() {
 	s := "cat"
-	fmt.Println(strings.Replace(s, "a", "u", 1))
+	fmt.Println("h" + s[1:])
 }
 `,
 }

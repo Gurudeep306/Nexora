@@ -214,6 +214,15 @@ print(float("72.5"))
     },
   },
   arrange: {
+    average: {
+      before: 'a = 70\nb = 85',
+      lines: [
+        'total = a + b',
+        'average = total {{/|//|%}} 2',
+        'print(average)',
+      ],
+      out: '77.5\n',
+    },
     digits: {
       before: 'n = 472',
       lines: [

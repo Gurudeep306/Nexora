@@ -229,6 +229,15 @@ console.log(Number("72.5"));
     },
   },
   arrange: {
+    average: {
+      before: 'const a = 70;\nconst b = 85;',
+      lines: [
+        'const total = a + b;',
+        'const average = total {{/|%|*}} 2;',
+        'console.log(average);',
+      ],
+      out: '77.5\n',
+    },
     digits: {
       before: 'const n = 472;',
       lines: [

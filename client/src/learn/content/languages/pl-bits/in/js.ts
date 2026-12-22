@@ -234,6 +234,15 @@ console.log((color >> 8) & 0xFF);
     },
   },
   arrange: {
+    'take-green': {
+      before: 'let color = 0x0A1405;',
+      lines: [
+        'color = color >> 8;',
+        'const green = color & {{0xFF|0x0F|8}};',
+        'console.log(green);',
+      ],
+      out: '20\n',
+    },
     'on-then-slide': {
       before: 'let p = 1;',
       lines: [

@@ -20,9 +20,9 @@ const right = 37;
 const total = 40;
 console.log(${BT}${'$'}{name} scored ${'$'}{right} of ${'$'}{total}${BT});
 `,
-  cut: prog`
+  hat: prog`
 const s = "cat";
-console.log(s.replace("a", "u"));
+console.log("h" + s.slice(1));
 `,
 }
 export default solutions

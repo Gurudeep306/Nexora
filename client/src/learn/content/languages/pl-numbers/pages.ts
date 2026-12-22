@@ -13,7 +13,6 @@ const integers: Page = {
   blocks: [
     { t: 'viz', algo: 'pl-num-limit', caption: 'Most languages give a whole number a fixed number of bits, so there is a largest one.' },
     { t: 'syntax', id: 'big', title: 'A number that needs more room' },
-    { t: 'bridge', id: 'limits', title: 'Sizes in another language', rows: [{ id: 'usual', name: 'The usual type' }, { id: 'big', name: 'More room' }, { id: 'past', name: 'Past the limit' }] },
     {
       t: 'lab',
       id: 'limit',
@@ -25,7 +24,7 @@ const integers: Page = {
         why: 'There is no room for a larger number, so the counter rolls over to the smallest one.',
       },
     },
-    { t: 'breakit', id: 'too-big', title: 'A wrong answer, no warning', say: 'Multiply it on paper, or trust the program?' },
+    { t: 'breakit', id: 'too-big', title: 'A large product', say: 'Multiply it on paper, or trust the program?' },
     {
       t: 'make',
       id: 'century',
@@ -34,6 +33,7 @@ const integers: Page = {
       tests: [{ input: '', output: '3153600000\n' }],
       hints: ['Change the number of days first and run it. Is the answer right?', 'The answer is more than 2.1 billion. Does it fit in the type?', 'Use the wider type from the syntax card, and make sure the sum itself is worked out in it.'],
     },
+    { t: 'bridge', id: 'limits', title: 'Sizes in another language', rows: [{ id: 'usual', name: 'The usual type' }, { id: 'big', name: 'More room' }, { id: 'past', name: 'Past the limit' }] },
     { t: 'check', ids: ['pn-int-size', 'pn-int-why', 'pn-int-next'] },
     {
       t: 'deeper',
@@ -60,7 +60,6 @@ const division: Page = {
     { t: 'viz', algo: 'pl-num-share', caption: 'Whole division counts the full bags. The remainder is what doesn\'t fill one.' },
     { t: 'md', md: 'The remainder sign is `%`. It has nothing to do with percent.' },
     { t: 'syntax', id: 'divide', title: 'Both answers' },
-    { t: 'bridge', id: 'division', title: 'Division in another language', rows: [{ id: 'whole', name: 'Whole division' }, { id: 'slash', name: 'The / sign' }, { id: 'minus', name: 'A negative number' }] },
     {
       t: 'lab',
       id: 'share',
@@ -82,6 +81,7 @@ const division: Page = {
       tests: [{ input: '', output: '8 20\n' }],
       hints: ['How many times does 60 fit into 500?', 'That is the whole division by 60. The rest is the remainder.', 'Print both on one line, with a space between.'],
     },
+    { t: 'bridge', id: 'division', title: 'Division in another language', rows: [{ id: 'whole', name: 'Whole division' }, { id: 'slash', name: 'The / sign' }, { id: 'minus', name: 'A negative number' }] },
     { t: 'check', ids: ['pn-div-clock', 'pn-div-even', 'pn-div-range'] },
     {
       t: 'deeper',
@@ -105,9 +105,8 @@ const floats: Page = {
   minutes: 9,
   blocks: [
     { t: 'viz', algo: 'pl-num-stored', caption: 'Decimals are stored in binary with limited room, so most are a tiny bit off.' },
-    { t: 'md', md: 'The value stays a little off. You choose how many digits to show.' },
+    { t: 'md', md: 'The value stays a little off. You choose how many digits to show. `==` asks: are both sides the same?' },
     { t: 'syntax', id: 'round-print', title: 'Show two digits' },
-    { t: 'bridge', id: 'decimals', title: 'Decimals in another language', rows: [{ id: 'type', name: 'The type' }, { id: 'two', name: 'Show two digits' }, { id: 'near', name: 'Nearly equal?' }] },
     {
       t: 'lab',
       id: 'equal',
@@ -128,6 +127,7 @@ const floats: Page = {
       tests: [{ input: '', output: '82.3\n' }],
       hints: ['Add the three marks, then divide by 3. Brackets first.', 'The full answer is 82.333…, so the digits must be limited.', 'Use the syntax card above, with 1 where it has 2.'],
     },
+    { t: 'bridge', id: 'decimals', title: 'Decimals in another language', rows: [{ id: 'type', name: 'The type' }, { id: 'two', name: 'Show two digits' }, { id: 'near', name: 'Nearly equal?' }] },
     { t: 'check', ids: ['pn-fl-money', 'pn-fl-exact', 'pn-fl-near'] },
     {
       t: 'deeper',
@@ -152,7 +152,6 @@ const operators: Page = {
   blocks: [
     { t: 'viz', algo: 'pl-num-order', caption: 'As in maths: brackets, then * and /, then + and -.' },
     { t: 'syntax', id: 'order', title: 'Read it in the right order' },
-    { t: 'bridge', id: 'operators', title: 'Powers and roots in another language', rows: [{ id: 'power', name: '5 squared' }, { id: 'root', name: 'Square root' }, { id: 'caret', name: 'The ^ sign' }] },
     {
       t: 'lab',
       id: 'left-to-right',
@@ -173,6 +172,7 @@ const operators: Page = {
       tests: [{ input: '', output: '290\n' }],
       hints: ['What does one order cost? 40 * 3 + 25.', 'The whole order must be doubled, not only the delivery.', 'Put brackets around the order.'],
     },
+    { t: 'bridge', id: 'operators', title: 'Powers and roots in another language', rows: [{ id: 'power', name: '5 squared' }, { id: 'root', name: 'Square root' }, { id: 'caret', name: 'The ^ sign' }] },
     { t: 'check', ids: ['pn-op-trace', 'pn-op-brackets', 'pn-op-left'] },
     {
       t: 'deeper',
@@ -198,17 +198,6 @@ const conversions: Page = {
     { t: 'viz', algo: 'pl-num-convert', caption: 'Converting to a whole number cuts the fraction off. Rounding is something else.' },
     { t: 'syntax', id: 'cut', title: 'Cut the fraction off' },
     {
-      t: 'bridge',
-      id: 'conversions',
-      title: 'Conversions in another language',
-      rows: [
-        { id: 'cut', name: 'Cut' },
-        { id: 'round', name: 'Round' },
-        { id: 'back', name: 'Whole to decimal' },
-        { id: 'text', name: 'Text to number' },
-      ],
-    },
-    {
       t: 'lab',
       id: 'cut',
       title: 'Above and below zero',
@@ -219,7 +208,8 @@ const conversions: Page = {
         why: 'The fraction is cut off on both sides of zero, so both move towards 0.',
       },
     },
-    { t: 'breakit', id: 'late', title: 'Where did the half go?', say: 'It should print 72.5.' },
+    { t: 'breakit', id: 'late', title: 'Seventy-two and a half', say: 'It should print 72.5.' },
+    { t: 'arrange', id: 'average', title: 'Keep the half', goal: 'Print the average of 70 and 85. The answer is 77.5.' },
     {
       t: 'make',
       id: 'percent',
@@ -227,6 +217,17 @@ const conversions: Page = {
       task: '45 of 60 answers are right. Print the percentage as a whole number: `75`.',
       tests: [{ input: '', output: '75\n' }],
       hints: ['Percent means "out of 100", so multiply by 100.', 'In which order? 45 divided by 60 is less than 1.', 'Multiply by 100 first, then divide. In Python use `//` for a whole number.'],
+    },
+    {
+      t: 'bridge',
+      id: 'conversions',
+      title: 'Conversions in another language',
+      rows: [
+        { id: 'cut', name: 'Cut' },
+        { id: 'round', name: 'Round' },
+        { id: 'back', name: 'Whole to decimal' },
+        { id: 'text', name: 'Text to number' },
+      ],
     },
     { t: 'check', ids: ['pn-conv-order', 'pn-conv-cut', 'pn-conv-text'] },
     {

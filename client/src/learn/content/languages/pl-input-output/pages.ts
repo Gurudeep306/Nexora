@@ -14,16 +14,7 @@ const streams: Page = {
   blocks: [
     { t: 'viz', algo: 'pl-io-streams', caption: 'Type another name and run it again.' },
     { t: 'syntax', id: 'read-line', title: 'Read one line' },
-    {
-      t: 'bridge',
-      id: 'streams',
-      title: 'In and out in another language',
-      rows: [
-        { id: 'line', name: 'Read a line' },
-        { id: 'out', name: 'The answer' },
-        { id: 'err', name: 'A note on the side' },
-      ],
-    },
+    { t: 'only', langs: ['c'], blocks: [{ t: 'md', md: '`if (…) return 1;` stops the program when there is nothing to read. You meet `if` soon.' }] },
     {
       t: 'lab',
       id: 'greet',
@@ -31,7 +22,7 @@ const streams: Page = {
       stdin: 'Asha\n',
       ask: { q: 'The input is Asha. What is printed?', options: ['Hello, name!', 'Hello, Asha!', 'Asha', 'Hello, !'], answer: 1, why: 'The variable name holds what was typed, and its value goes into the sentence.' },
     },
-    { t: 'breakit', id: 'judge', title: 'Right answer, marked wrong', say: 'A judge gives the input "Asha" and expects "Hello, Asha!" and nothing else.', stdin: 'Asha\n' },
+    { t: 'breakit', id: 'judge', title: 'Hello, judge', say: 'A judge gives the input "Asha" and expects "Hello, Asha!" and nothing else.', stdin: 'Asha\n' },
     {
       t: 'make',
       id: 'welcome',
@@ -43,13 +34,22 @@ const streams: Page = {
       ],
       hints: ['The program already reads the city. Only the print has to change.', 'Put "Welcome to " in front and "!" behind.', 'Mind the space after "to", and don\'t put one before the "!".'],
     },
+    {
+      t: 'bridge',
+      id: 'streams',
+      title: 'In and out in another language',
+      rows: [
+        { id: 'line', name: 'Read a line' },
+        { id: 'out', name: 'The answer' },
+        { id: 'err', name: 'A note on the side' },
+      ],
+    },
     { t: 'check', ids: ['pio-st-three', 'pio-st-wait', 'pio-st-debug'] },
     {
       t: 'deeper',
       title: 'Input from a file',
       blocks: [
         { t: 'md', md: 'Every program starts with three open channels: **standard input**, **standard output** and **standard error**, the one for notes. The program doesn\'t know what they are connected to. You decide, when you start it:\n\n- `./hello < name.txt` takes the input from a file.\n- `./hello > out.txt` sends the answers to a file. Notes still go to the screen.\n- `./names | ./hello` feeds one program\'s answers to the next.\n\nA judge does exactly this with your program and its test files.' },
-        { t: 'only', langs: ['c'], blocks: [{ t: 'md', md: 'The part `if (!fgets(…)) return 1;` ends the program if there was nothing to read. You meet `if` in the next stage.' }] },
         { t: 'only', langs: ['js'], blocks: [{ t: 'md', md: 'The `0` stands for standard input. In a web page there is none: there, input comes from boxes and buttons.' }] },
         { t: 'only', langs: ['python'], blocks: [{ t: 'md', md: '`input("Your name? ")` prints the question for you. It is nice for people, and wrong for a judge.' }] },
       ],
@@ -66,23 +66,13 @@ const lines: Page = {
     { t: 'viz', algo: 'pl-io-lines', caption: 'Enter is a character too. Some languages hand it to you, others drop it.' },
     { t: 'syntax', id: 'trim', title: 'Clean ends' },
     {
-      t: 'bridge',
-      id: 'lines',
-      title: 'Lines in another language',
-      rows: [
-        { id: 'kept', name: 'The line end' },
-        { id: 'trim', name: 'Clean the ends' },
-        { id: 'end', name: 'No line left' },
-      ],
-    },
-    {
       t: 'lab',
       id: 'swap',
       title: 'Two cities',
       stdin: 'Pune\nGoa\n',
       ask: { q: 'The input is Pune, then Goa. What is printed?', options: ['Pune Goa', 'Pune, then Goa on a new line', 'Goa Pune', 'Goa Goa'], answer: 2, why: 'The first line goes into a and the second into b. The program prints b first.' },
     },
-    { t: 'breakit', id: 'greeting', title: 'A greeting gone wrong', say: 'The input is "Asha Rao". It should print "Hello, Asha Rao!".', stdin: 'Asha Rao\n' },
+    { t: 'breakit', id: 'greeting', title: 'A longer name', say: 'The input is "Asha Rao". It should print "Hello, Asha Rao!".', stdin: 'Asha Rao\n' },
     {
       t: 'make',
       id: 'surname',
@@ -93,6 +83,16 @@ const lines: Page = {
         { input: 'Kabir\nMehta\n', output: 'Mehta, Kabir\n' },
       ],
       hints: ['Both lines are read already. Look only at the print.', 'Which variable has to come first now?', 'The comma stands right after the surname, and the space comes after the comma.'],
+    },
+    {
+      t: 'bridge',
+      id: 'lines',
+      title: 'Lines in another language',
+      rows: [
+        { id: 'kept', name: 'The line end' },
+        { id: 'trim', name: 'Clean the ends' },
+        { id: 'end', name: 'No line left' },
+      ],
     },
     { t: 'check', ids: ['pio-ln-order', 'pio-ln-empty', 'pio-ln-yes'] },
     {
@@ -118,17 +118,7 @@ const numbers: Page = {
   blocks: [
     { t: 'viz', algo: 'pl-io-numbers', caption: 'Spaces and line ends stand between the numbers. They are not part of them.' },
     { t: 'syntax', id: 'read-int', title: 'Read one number' },
-    {
-      t: 'bridge',
-      id: 'numbers',
-      title: 'Numbers in another language',
-      rows: [
-        { id: 'one', name: 'One number' },
-        { id: 'two', name: 'Two on a line' },
-        { id: 'bad', name: 'If it is no number' },
-        { id: 'then', name: 'A line after a number' },
-      ],
-    },
+    { t: 'syntax', id: 'read-two', title: 'Two numbers on one line' },
     {
       t: 'lab',
       id: 'add',
@@ -147,7 +137,18 @@ const numbers: Page = {
         { input: '3 4\n', output: '12\n' },
         { input: '10 25\n', output: '250\n' },
       ],
-      hints: ['The last line can stay. Only the way width and height get their values changes.', 'Look at the row "Two on a line" for your language.', 'The program under "Add them" reads two numbers from one line. Use the same lines, with your names.'],
+      hints: ['The last line can stay. Only the way width and height get their values changes.', 'The syntax card above reads two numbers from one line.', 'The program under "Add them" reads two numbers from one line. Use the same lines, with your names.'],
+    },
+    {
+      t: 'bridge',
+      id: 'numbers',
+      title: 'Numbers in another language',
+      rows: [
+        { id: 'one', name: 'One number' },
+        { id: 'two', name: 'Two on a line' },
+        { id: 'bad', name: 'If it is no number' },
+        { id: 'then', name: 'A line after a number' },
+      ],
     },
     { t: 'check', ids: ['pio-num-text', 'pio-num-spaces', 'pio-num-left'] },
     {
@@ -172,22 +173,12 @@ const printing: Page = {
     { t: 'viz', algo: 'pl-io-width', caption: 'Tables, bills and scoreboards line up because every value gets the same width.' },
     { t: 'syntax', id: 'width', title: 'Give it a width' },
     {
-      t: 'bridge',
-      id: 'printing',
-      title: 'Printing in another language',
-      rows: [
-        { id: 'stay', name: 'Stay on the line' },
-        { id: 'between', name: 'Two values' },
-        { id: 'width', name: '4 places wide' },
-      ],
-    },
-    {
       t: 'lab',
       id: 'brackets',
       title: '42 in four places',
       ask: { q: 'What is printed between the brackets?', options: ['[  42]', '[42  ]', '[0042]', '[42]'], answer: 0, why: 'Numbers are pushed to the right end. Two spaces fill the other two places.' },
     },
-    { t: 'breakit', id: 'one-space', title: 'One space, please', say: 'It should print "3 4".' },
+    { t: 'breakit', id: 'one-space', title: 'Three and four', say: 'It should print "3 4".' },
     {
       t: 'make',
       id: 'column',
@@ -196,6 +187,16 @@ const printing: Page = {
       tests: [{ input: '', output: '    5\n   50\n  500\n' }],
       exact: true,
       hints: ['The syntax card uses 4 places. You need 5.', 'Do it for all three prints.', 'Don\'t type the spaces yourself: the width adds the right number.'],
+    },
+    {
+      t: 'bridge',
+      id: 'printing',
+      title: 'Printing in another language',
+      rows: [
+        { id: 'stay', name: 'Stay on the line' },
+        { id: 'between', name: 'Two values' },
+        { id: 'width', name: '4 places wide' },
+      ],
     },
     { t: 'check', ids: ['pio-pr-many', 'pio-pr-wide', 'pio-pr-judge'] },
     {
@@ -221,23 +222,14 @@ const fast: Page = {
     { t: 'viz', algo: 'pl-io-buffer', caption: 'The trip is what costs time, not the text. So send one full box.' },
     { t: 'syntax', id: 'fast', title: 'The fast way' },
     {
-      t: 'bridge',
-      id: 'fast',
-      title: 'Fast in another language',
-      rows: [
-        { id: 'read', name: 'Fast reading' },
-        { id: 'write', name: 'Fast printing' },
-        { id: 'now', name: 'Hand it over now' },
-      ],
-    },
-    {
       t: 'lab',
       id: 'template',
       title: 'A start for every contest',
       stdin: '5 7\n',
       ask: { q: 'The input is 5 7. What is printed?', options: ['12', '35', '57', 'Nothing'], answer: 1, why: 'Only the way in and out is new. In the middle it still multiplies: 5 * 7.' },
     },
-    { t: 'breakit', id: 'flush', title: 'Not a word', say: 'The input is "5 7", and it should print 35.', stdin: '5 7\n' },
+    { t: 'breakit', id: 'flush', title: 'Five times seven', say: 'The input is "5 7", and it should print 35.', stdin: '5 7\n' },
+    { t: 'arrange', id: 'multiply', title: 'Read, work out, hand over', goal: 'Read two numbers and print them multiplied. For 6 and 7 it prints 42.', stdin: '6 7\n' },
     {
       t: 'make',
       id: 'three',
@@ -248,6 +240,16 @@ const fast: Page = {
         { input: '2000000000 2000000000 2000000000\n', output: '6000000000\n' },
       ],
       hints: ['Reading and printing are already right.', 'One sign in the calculation is wrong.', 'Try it with 1 2 3: it should give 6, not 0.'],
+    },
+    {
+      t: 'bridge',
+      id: 'fast',
+      title: 'Fast in another language',
+      rows: [
+        { id: 'read', name: 'Fast reading' },
+        { id: 'write', name: 'Fast printing' },
+        { id: 'now', name: 'Hand it over now' },
+      ],
     },
     { t: 'check', ids: ['pio-fast-why', 'pio-fast-flush', 'pio-fast-when'] },
     {

@@ -14,7 +14,6 @@ const runs: Page = {
     { t: 'viz', algo: 'pl-run-pipeline', caption: 'Your file is translated on its way to the CPU, the part that does the work.' },
     { t: 'md', md: 'One command starts the whole trip.' },
     { t: 'syntax', id: 'command', title: 'The command that runs it' },
-    { t: 'bridge', id: 'command', title: 'The same trip in another language', rows: [{ id: 'translate', name: 'Translate' }, { id: 'run', name: 'Run' }] },
     {
       t: 'lab',
       id: 'hello',
@@ -26,7 +25,7 @@ const runs: Page = {
         why: 'The quotes tell the computer where the text begins and ends. They are not printed.',
       },
     },
-    { t: 'breakit', id: 'typo', title: 'One letter out of place', say: 'The second name is misspelled. Does the first line still print?' },
+    { t: 'breakit', id: 'typo', title: 'Start and end', say: 'It should print start, then end. What appears?' },
     {
       t: 'make',
       id: 'two-lines',
@@ -35,6 +34,7 @@ const runs: Page = {
       tests: [{ input: '', output: 'I can code\nThis is my first program\n' }],
       hints: ['Copy the line that prints `I can code`.', 'Change only the text between the quotes.', 'Your new line goes under the first one, in place of the comment.'],
     },
+    { t: 'bridge', id: 'command', title: 'The same trip in another language', rows: [{ id: 'translate', name: 'Translate' }, { id: 'run', name: 'Run' }] },
     { t: 'check', ids: ['pf-runs-cpu', 'pf-runs-when', 'pf-runs-order'] },
     {
       t: 'deeper',
@@ -65,16 +65,6 @@ const anatomy: Page = {
     { t: 'md', md: 'Tap each piece to see what it is for.' },
     { t: 'syntax', id: 'program', title: 'The smallest whole program' },
     {
-      t: 'bridge',
-      id: 'program',
-      title: 'The same program in another language',
-      rows: [
-        { id: 'start', name: 'Where it starts' },
-        { id: 'tools', name: 'Bring in printing' },
-        { id: 'print', name: 'Print a line' },
-      ],
-    },
-    {
       t: 'lab',
       id: 'swapped',
       title: 'Order matters',
@@ -85,7 +75,7 @@ const anatomy: Page = {
         why: 'The computer follows the order you wrote. It does not know that a ticket starts with its title.',
       },
     },
-    { t: 'breakit', id: 'open-quote', title: 'The missing quote', say: 'One quote is gone. Where does the text end?' },
+    { t: 'breakit', id: 'open-quote', title: 'Leaving Pune', say: 'It should print From: Pune.' },
     { t: 'arrange', id: 'ticket', title: 'Build the ticket', goal: 'Print the train, then where it leaves from, then where it goes.' },
     {
       t: 'make',
@@ -94,6 +84,16 @@ const anatomy: Page = {
       task: 'Print these three lines, exactly.',
       tests: [{ input: '', output: 'Train 12951\nMumbai to Delhi\nPlatform 3\n' }],
       hints: ['You need three statements, one for each line.', 'Each one looks like the line that printed `From: Pune`.', 'Check capitals and spaces: `Platform 3`, not `platform3`.'],
+    },
+    {
+      t: 'bridge',
+      id: 'program',
+      title: 'The same program in another language',
+      rows: [
+        { id: 'start', name: 'Where it starts' },
+        { id: 'tools', name: 'Bring in printing' },
+        { id: 'print', name: 'Print a line' },
+      ],
     },
     { t: 'check', ids: ['pf-anat-main', 'pf-anat-twice', 'pf-anat-count'] },
     {
@@ -128,16 +128,6 @@ const printing: Page = {
     { t: 'md', md: 'Text goes in quotes. A sum without quotes is worked out first.' },
     { t: 'syntax', id: 'value', title: 'Text and a number together' },
     {
-      t: 'bridge',
-      id: 'printing',
-      title: 'Printing in another language',
-      rows: [
-        { id: 'stay', name: 'Stay on the line' },
-        { id: 'next', name: 'Start a new line' },
-        { id: 'value', name: 'Text and a number' },
-      ],
-    },
-    {
       t: 'lab',
       id: 'loading',
       title: 'Three prints',
@@ -148,8 +138,9 @@ const printing: Page = {
         why: 'Only the last print ends its line, so all three pieces land next to each other.',
       },
     },
-    { t: 'breakit', id: 'inner-quotes', title: 'Quotes inside quotes', say: 'The text itself contains quotes. How does the computer know which one ends it?' },
+    { t: 'breakit', id: 'inner-quotes', title: 'She said go', say: 'It should print: She said "go"' },
     { t: 'md', md: 'A backslash gives the next character a special job: `\\n` new line, `\\t` tab, `\\"` a quote, `\\\\` a backslash.' },
+    { t: 'arrange', id: 'total', title: 'One line, then another', goal: 'Print Total: 177 on one line, and "pass" in quotes below it.' },
     {
       t: 'make',
       id: 'marks-table',
@@ -157,6 +148,16 @@ const printing: Page = {
       task: 'Print a table with a **tab** between the columns, then the result in quotes.',
       tests: [{ input: '', output: 'Name\tMarks\nAsha\t92\nResult: "pass"\n' }],
       hints: ['A tab inside text is written `\\t`.', 'The first line is `Name\\tMarks`, with no spaces.', 'In the last line, write each quote as `\\"`.'],
+    },
+    {
+      t: 'bridge',
+      id: 'printing',
+      title: 'Printing in another language',
+      rows: [
+        { id: 'stay', name: 'Stay on the line' },
+        { id: 'next', name: 'Start a new line' },
+        { id: 'value', name: 'Text and a number' },
+      ],
     },
     { t: 'check', ids: ['pf-print-end', 'pf-print-escape', 'pf-print-judge'] },
     {
@@ -191,16 +192,6 @@ const layout: Page = {
     { t: 'md', md: 'A **statement** is one complete instruction. A **comment** explains why it is there.' },
     { t: 'syntax', id: 'comment', title: 'A statement and a note' },
     {
-      t: 'bridge',
-      id: 'layout',
-      title: 'Layout in another language',
-      rows: [
-        { id: 'comment', name: 'A comment' },
-        { id: 'end', name: 'End a statement' },
-        { id: 'block', name: 'Group statements' },
-      ],
-    },
-    {
       t: 'lab',
       id: 'switched-off',
       title: 'A station switched off',
@@ -211,7 +202,7 @@ const layout: Page = {
         why: 'The middle line is behind a comment mark, so it never runs. The note after Mumbai is skipped too.',
       },
     },
-    { t: 'breakit', id: 'layout', title: 'A small slip in the layout', say: 'It looks almost right. Your language disagrees.' },
+    { t: 'breakit', id: 'layout', title: 'Two stations', say: 'It should print Pune, then Mumbai.' },
     {
       t: 'make',
       id: 'quiet',
@@ -219,6 +210,16 @@ const layout: Page = {
       task: 'The `debug` line was only for testing. Stop it from printing, but keep it in the file.',
       tests: [{ input: '', output: 'Marks saved\nGoodbye\n' }],
       hints: ['You don\'t need to delete anything.', 'Put a comment mark at the start of the line.', 'In the editor, Ctrl + / (⌘ + / on a Mac) does it for you.'],
+    },
+    {
+      t: 'bridge',
+      id: 'layout',
+      title: 'Layout in another language',
+      rows: [
+        { id: 'comment', name: 'A comment' },
+        { id: 'end', name: 'End a statement' },
+        { id: 'block', name: 'Group statements' },
+      ],
     },
     { t: 'check', ids: ['pf-layout-why', 'pf-layout-inside', 'pf-layout-off'] },
     {
@@ -243,9 +244,28 @@ const errors: Page = {
   minutes: 9,
   blocks: [
     { t: 'viz', algo: 'pl-three-gates', caption: 'A mistake can stop you before the run, during it, or not at all.' },
-    { t: 'md', md: 'An error message is an address and a reason. Read the first one, fix it, run again.' },
+    { t: 'md', md: 'An error message is an address and a reason. Below, `total` is a name for a sum: the next lesson explains names.' },
     { t: 'syntax', id: 'message', title: 'A real message, taken apart' },
     { t: 'breakit', id: 'wrong-name', title: 'Where that message came from', say: 'Run it and find the line it names.' },
+    {
+      t: 'lab',
+      id: 'change',
+      title: 'No message at all',
+      ask: {
+        q: 'You pay 100 for two things, at 30 and 20. It should print the change, 50. What does it print?',
+        options: ['Change: 50', 'Change: 70', 'Change: 90', 'An error'],
+        answer: 2,
+        why: 'It goes from left to right: 100 - 30 is 70, and 70 + 20 is 90. The computer did exactly what was written.',
+      },
+    },
+    {
+      t: 'make',
+      id: 'fix-change',
+      title: 'Fix the change',
+      task: 'Change the program so that it prints `Change: 50`. Let the computer do the sum.',
+      tests: [{ input: '', output: 'Change: 50\n' }],
+      hints: ['What do the two things cost together?', 'That sum has to happen first, and brackets are always worked out first.', 'Put brackets around `30 + 20`.'],
+    },
     {
       t: 'bridge',
       id: 'message',
@@ -255,25 +275,6 @@ const errors: Page = {
         { id: 'what', name: 'What is wrong' },
         { id: 'when', name: 'When you hear of it' },
       ],
-    },
-    {
-      t: 'lab',
-      id: 'average',
-      title: 'No message at all',
-      ask: {
-        q: 'It should print the average of 70 and 90. What does it print?',
-        options: ['Average: 80', 'Average: 160', 'Average: 115', 'An error'],
-        answer: 2,
-        why: 'Division happens before addition: half of 90 is 45, and 70 + 45 is 115. The computer did exactly what was written.',
-      },
-    },
-    {
-      t: 'make',
-      id: 'fix-average',
-      title: 'Fix the average',
-      task: 'Change the program so that it prints `Average: 80`. Let the computer do the sum.',
-      tests: [{ input: '', output: 'Average: 80\n' }],
-      hints: ['The addition has to happen first.', 'Brackets are always worked out first.', 'Put brackets around `70 + 90`.'],
     },
     { t: 'check', ids: ['pf-err-kinds', 'pf-err-line', 'pf-err-first'] },
     {

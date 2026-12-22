@@ -238,6 +238,15 @@ print(best_score)
     },
   },
   arrange: {
+    buses: {
+      before: 'SEATS = 40',
+      lines: [
+        'buses = 3',
+        'buses = buses + {{1|3|4}}',
+        'print(SEATS * buses)',
+      ],
+      out: '160\n',
+    },
     swap: {
       before: 'a = 5\nb = 9',
       lines: [

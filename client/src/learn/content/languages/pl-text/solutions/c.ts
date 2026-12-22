@@ -41,12 +41,12 @@ int main(void) {
     return 0;
 }
 `,
-  cut: prog`
+  hat: prog`
 #include <stdio.h>
 
 int main(void) {
     char s[] = "cat";
-    s[1] = 'u';
+    s[0] = 'h';
     printf("%s\n", s);
     return 0;
 }

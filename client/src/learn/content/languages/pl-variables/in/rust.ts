@@ -287,6 +287,16 @@ fn main() {
     },
   },
   arrange: {
+    buses: {
+      before: 'fn main() {\n    const SEATS: i32 = 40;',
+      lines: [
+        '    let mut buses = 3;',
+        '    buses = buses + {{1|3|4}};',
+        '    println!("{}", SEATS * buses);',
+      ],
+      after: '}',
+      out: '160\n',
+    },
     swap: {
       before: 'fn main() {\n    let mut a = 5;\n    let mut b = 9;',
       lines: [

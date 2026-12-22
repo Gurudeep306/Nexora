@@ -260,6 +260,16 @@ fn main() {
     },
   },
   arrange: {
+    average: {
+      before: 'fn main() {\n    let a = 70;\n    let b = 85;',
+      lines: [
+        '    let total = a + b;',
+        '    let average = {{total as f64|total}} / 2.0;',
+        '    println!("{}", average);',
+      ],
+      after: '}',
+      out: '77.5\n',
+    },
     digits: {
       before: 'fn main() {\n    let n = 472;',
       lines: [

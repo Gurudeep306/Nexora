@@ -29,9 +29,9 @@ fn main() {
     println!("Goodbye");
 }
 `,
-  'fix-average': prog`
+  'fix-change': prog`
 fn main() {
-    println!("Average: {}", (70 + 90) / 2);
+    println!("Change: {}", 100 - (30 + 20));
 }
 `,
 }

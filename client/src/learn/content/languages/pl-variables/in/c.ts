@@ -325,6 +325,16 @@ int main(void) {
     },
   },
   arrange: {
+    buses: {
+      before: '#include <stdio.h>\n\nint main(void) {\n    const int SEATS = 40;',
+      lines: [
+        '    int buses = 3;',
+        '    buses = buses + {{1|3|4}};',
+        '    printf("%d\\n", SEATS * buses);',
+      ],
+      after: '    return 0;\n}',
+      out: '160\n',
+    },
     swap: {
       before: '#include <stdio.h>\n\nint main(void) {\n    int a = 5;\n    int b = 9;',
       lines: [

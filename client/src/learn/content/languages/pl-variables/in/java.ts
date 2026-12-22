@@ -311,6 +311,16 @@ public class Main {
     },
   },
   arrange: {
+    buses: {
+      before: 'public class Main {\n    public static void main(String[] args) {\n        final int SEATS = 40;',
+      lines: [
+        '        int buses = 3;',
+        '        buses = buses + {{1|3|4}};',
+        '        System.out.println(SEATS * buses);',
+      ],
+      after: '    }\n}',
+      out: '160\n',
+    },
     swap: {
       before: 'public class Main {\n    public static void main(String[] args) {\n        int a = 5;\n        int b = 9;',
       lines: [

@@ -13,7 +13,6 @@ const idea: Page = {
   blocks: [
     { t: 'viz', algo: 'pl-var-copy', caption: 'A variable is a name for a value. The value can change while the program runs.' },
     { t: 'syntax', id: 'make', title: 'Make a variable' },
-    { t: 'bridge', id: 'idea', title: 'Variables in another language', rows: [{ id: 'make', name: 'Make it' }, { id: 'change', name: 'Change it' }, { id: 'show', name: 'Print it' }] },
     {
       t: 'lab',
       id: 'copy',
@@ -25,7 +24,7 @@ const idea: Page = {
         why: '`b = a` copies what a holds at that moment. When a changes later, b does not hear about it.',
       },
     },
-    { t: 'breakit', id: 'quoted', title: 'A name in quotes', say: 'It should print 19.' },
+    { t: 'breakit', id: 'quoted', title: 'How old is Asha?', say: 'It should print 19.' },
     {
       t: 'make',
       id: 'apples',
@@ -34,6 +33,7 @@ const idea: Page = {
       tests: [{ input: '', output: '7\n12\n' }],
       hints: ['You need two new lines: one to change, one to print.', 'The new value is the old one plus 5: `apples + 5`.', 'Store it back under the same name: `apples = apples + 5`.'],
     },
+    { t: 'bridge', id: 'idea', title: 'Variables in another language', rows: [{ id: 'make', name: 'Make it' }, { id: 'change', name: 'Change it' }, { id: 'show', name: 'Print it' }] },
     { t: 'check', ids: ['pv-idea-copy', 'pv-idea-order', 'pv-idea-later'] },
     {
       t: 'deeper',
@@ -56,9 +56,8 @@ const declare: Page = {
   minutes: 9,
   blocks: [
     { t: 'viz', algo: 'pl-var-swap', caption: 'Storing a value replaces the old one. To swap two, keep one safe first.' },
-    { t: 'md', md: 'The right side is always worked out first. Only then is the result stored on the left.' },
+    { t: 'md', md: '`*` means times. The right side is always worked out first. Only then is the result stored on the left.' },
     { t: 'syntax', id: 'update', title: 'A name on both sides' },
-    { t: 'bridge', id: 'declare', title: 'Short forms in another language', rows: [{ id: 'add', name: 'Add to it' }, { id: 'one', name: 'Add one' }, { id: 'empty', name: 'No value yet' }] },
     {
       t: 'lab',
       id: 'trace',
@@ -70,7 +69,7 @@ const declare: Page = {
         why: '3 + 4 is 7, stored in x. Then 7 * 2 is 14. Each line starts from what the line above left behind.',
       },
     },
-    { t: 'breakit', id: 'lost', title: 'A swap that loses a value', say: 'It should print 9 5. No error appears.' },
+    { t: 'breakit', id: 'lost', title: 'Trading places', say: 'It should print 9 5.' },
     { t: 'arrange', id: 'swap', title: 'Build the swap', goal: 'Swap a and b so that it prints 9 5.' },
     {
       t: 'make',
@@ -80,6 +79,7 @@ const declare: Page = {
       tests: [{ input: '', output: '2 3 1\n' }],
       hints: ['It is a swap with one more step. Which value would be lost first?', 'Save a in a new variable, `temp`.', 'Then a takes b, b takes c, and c takes temp.'],
     },
+    { t: 'bridge', id: 'declare', title: 'Short forms in another language', rows: [{ id: 'add', name: 'Add to it' }, { id: 'one', name: 'Add one' }, { id: 'empty', name: 'No value yet' }] },
     { t: 'check', ids: ['pv-dec-trace', 'pv-dec-equal', 'pv-dec-first'] },
     {
       t: 'deeper',
@@ -106,18 +106,6 @@ const types: Page = {
     { t: 'viz', algo: 'pl-var-types', caption: 'A type says what kind of value it is, and so what you can do with it.' },
     { t: 'syntax', id: 'typed', title: 'A decimal number' },
     {
-      t: 'bridge',
-      id: 'types',
-      title: 'The same four types in another language',
-      rows: [
-        { id: 'whole', name: 'Whole number' },
-        { id: 'decimal', name: 'Decimal' },
-        { id: 'text', name: 'Text' },
-        { id: 'truth', name: 'Yes or no' },
-        { id: 'infer', name: 'Let the language decide' },
-      ],
-    },
-    {
       t: 'lab',
       id: 'number-or-text',
       title: 'With and without quotes',
@@ -128,7 +116,7 @@ const types: Page = {
         why: 'Without quotes it is a sum, so it is worked out. With quotes it is text, printed as it stands.',
       },
     },
-    { t: 'breakit', id: 'wrong-type', title: 'The wrong kind of value', say: 'The value doesn\'t fit how it is used. Does your language speak up?' },
+    { t: 'breakit', id: 'wrong-type', title: 'Value and type', say: 'What does your language make of this?' },
     {
       t: 'make',
       id: 'half-rupee',
@@ -136,6 +124,18 @@ const types: Page = {
       task: 'The price is now 99.5. Change the program so that it prints `99.5`.',
       tests: [{ input: '', output: '99.5\n' }],
       hints: ['Change the value first.', 'If your language names the type, a whole-number type won\'t do.', 'Look at the syntax card above for the decimal type.'],
+    },
+    {
+      t: 'bridge',
+      id: 'types',
+      title: 'The same four types in another language',
+      rows: [
+        { id: 'whole', name: 'Whole number' },
+        { id: 'decimal', name: 'Decimal' },
+        { id: 'text', name: 'Text' },
+        { id: 'truth', name: 'Yes or no' },
+        { id: 'infer', name: 'Let the language decide' },
+      ],
     },
     { t: 'check', ids: ['pv-types-kind', 'pv-types-static', 'pv-types-phone'] },
     {
@@ -163,7 +163,6 @@ const constants: Page = {
   blocks: [
     { t: 'viz', algo: 'pl-var-locked', caption: 'A constant keeps its first value. Most languages guard it for you.' },
     { t: 'syntax', id: 'constant', title: 'Make a constant' },
-    { t: 'bridge', id: 'constants', title: 'Constants in another language', rows: [{ id: 'make', name: 'Make it' }, { id: 'change', name: 'Try to change it' }] },
     {
       t: 'lab',
       id: 'one-place',
@@ -175,7 +174,8 @@ const constants: Page = {
         why: 'The number is written once. Both sums use its name, so they follow. That is what constants are for.',
       },
     },
-    { t: 'breakit', id: 'change', title: 'Changing it anyway', say: 'What does your language say?' },
+    { t: 'breakit', id: 'change', title: 'Seats on the bus', say: 'It should print 72.' },
+    { t: 'arrange', id: 'buses', title: 'One more bus', goal: 'Three buses, 40 seats in each. One more bus comes. Print all the seats: 160.' },
     {
       t: 'make',
       id: 'bigger-bus',
@@ -184,6 +184,7 @@ const constants: Page = {
       tests: [{ input: '', output: '50\n100\n350\n' }],
       hints: ['Leave the three print lines alone.', 'They all use the constant.', 'Change the value where the constant is made.'],
     },
+    { t: 'bridge', id: 'constants', title: 'Constants in another language', rows: [{ id: 'make', name: 'Make it' }, { id: 'change', name: 'Try to change it' }] },
     { t: 'check', ids: ['pv-const-why', 'pv-const-which', 'pv-const-error'] },
     {
       t: 'deeper',
@@ -209,7 +210,6 @@ const names: Page = {
   blocks: [
     { t: 'viz', algo: 'pl-var-names', caption: 'The computer has three rules for names. The rest is for people.' },
     { t: 'syntax', id: 'name', title: 'A name that explains itself' },
-    { t: 'bridge', id: 'names', title: 'Naming style in another language', rows: [{ id: 'var', name: 'A variable' }, { id: 'const', name: 'A constant' }, { id: 'case', name: 'Capitals' }] },
     {
       t: 'lab',
       id: 'capitals',
@@ -221,7 +221,7 @@ const names: Page = {
         why: 'Capitals count, so `max` and `MAX` are two different names. The first print uses `max`.',
       },
     },
-    { t: 'breakit', id: 'space', title: 'A space in the name', say: 'It reads well to you. What does the computer see?' },
+    { t: 'breakit', id: 'space', title: 'The best score', say: 'It should print 92.' },
     {
       t: 'make',
       id: 'room',
@@ -230,6 +230,7 @@ const names: Page = {
       tests: [{ input: '', output: '60\n34\n' }],
       hints: ['You already have `length` and `width`.', 'Add them first, then double: brackets decide the order.', 'Print `2 * (length + width)`.'],
     },
+    { t: 'bridge', id: 'names', title: 'Naming style in another language', rows: [{ id: 'var', name: 'A variable' }, { id: 'const', name: 'A constant' }, { id: 'case', name: 'Capitals' }] },
     { t: 'check', ids: ['pv-names-valid', 'pv-names-best', 'pv-names-case'] },
     {
       t: 'deeper',

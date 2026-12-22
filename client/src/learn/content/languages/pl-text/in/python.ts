@@ -30,6 +30,14 @@ print(s, t)   # @print
 `,
   },
   syntax: {
+    bytes: [
+      ['len', 'how many there are: 18'],
+      '(',
+      ['s', 'the text नमस्ते'],
+      '.',
+      ['encode()', 'the text as a row of UTF-8 bytes'],
+      ')',
+    ],
     code: [
       ['ord', 'the code of one character: 65'],
       '(',
@@ -209,6 +217,14 @@ print(s)
     },
   },
   arrange: {
+    'three-on': {
+      lines: [
+        'code = ord("a")',
+        'code = code + {{3|2|4}}',
+        'print(chr(code))',
+      ],
+      out: 'd\n',
+    },
     build: {
       before: 'line = "Asha"',
       lines: [
@@ -246,7 +262,7 @@ total = 40
 print(name, right, total)
 `,
     },
-    cut: {
+    hat: {
       starter: prog`
 s = "cat"
 print(s)

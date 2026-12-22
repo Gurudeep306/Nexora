@@ -34,6 +34,14 @@ sys.stdout.flush()   # @flush
 `,
   },
   syntax: {
+    'read-two': [
+      ['a, b', 'two names for two numbers'],
+      ' = ',
+      ['map(int, ', 'makes a number out of every piece'],
+      ['input()', 'one line, as text'],
+      ['.split()', 'cut into pieces at the spaces'],
+      ')',
+    ],
     'read-line': [
       ['name', 'where to keep it'],
       ' = ',
@@ -209,6 +217,15 @@ print(a, b)
     flush: { none: true, instead: 'Python hands over its output by itself when the program ends. Java and Go writers wait for you to say so.' },
   },
   arrange: {
+    multiply: {
+      before: 'import sys',
+      lines: [
+        'a, b = map(int, sys.stdin.read().split())',
+        'area = a {{*|+|-}} b',
+        'print(area)',
+      ],
+      out: '42\n',
+    },
     double: {
       lines: [
         'n = int(input())',

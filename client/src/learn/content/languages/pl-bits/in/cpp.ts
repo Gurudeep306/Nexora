@@ -294,6 +294,16 @@ int main() {
     },
   },
   arrange: {
+    'take-green': {
+      before: '#include <iostream>\n\nint main() {\n    int color = 0x0A1405;',
+      lines: [
+        '    color = color >> 8;',
+        '    int green = color & {{0xFF|0x0F|8}};',
+        '    std::cout << green << "\\n";',
+      ],
+      after: '}',
+      out: '20\n',
+    },
     'on-then-slide': {
       before: '#include <iostream>\n\nint main() {\n    int p = 1;',
       lines: [

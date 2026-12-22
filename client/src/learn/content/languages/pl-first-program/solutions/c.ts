@@ -41,11 +41,11 @@ int main(void) {
     return 0;
 }
 `,
-  'fix-average': prog`
+  'fix-change': prog`
 #include <stdio.h>
 
 int main(void) {
-    printf("Average: %d\n", (70 + 90) / 2);
+    printf("Change: %d\n", 100 - (30 + 20));
     return 0;
 }
 `,

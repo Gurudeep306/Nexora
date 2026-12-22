@@ -30,6 +30,13 @@ console.log(s, t);   // @print
 `,
   },
   syntax: {
+    bytes: [
+      ['new TextEncoder()', 'a helper that writes UTF-8'],
+      '.',
+      ['encode(s)', 'the text नमस्ते as a row of bytes'],
+      '.',
+      ['length', 'how many there are: 18'],
+    ],
     code: [
       ['"A"', 'a text of length 1'],
       '.',
@@ -218,6 +225,14 @@ console.log(s);
     },
   },
   arrange: {
+    'three-on': {
+      lines: [
+        'let code = "a".codePointAt(0);',
+        'code = code + {{3|2|4}};',
+        'console.log(String.fromCodePoint(code));',
+      ],
+      out: 'd\n',
+    },
     build: {
       before: 'let line = "Asha";',
       lines: [
@@ -255,7 +270,7 @@ const total = 40;
 console.log(name, right, total);
 `,
     },
-    cut: {
+    hat: {
       starter: prog`
 const s = "cat";
 console.log(s);

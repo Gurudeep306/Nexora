@@ -21,8 +21,8 @@ console.log("Marks saved");
 // console.log("debug: step 2");
 console.log("Goodbye");
 `,
-  'fix-average': prog`
-console.log("Average:", (70 + 90) / 2);
+  'fix-change': prog`
+console.log("Change:", 100 - (30 + 20));
 `,
 }
 export default solutions

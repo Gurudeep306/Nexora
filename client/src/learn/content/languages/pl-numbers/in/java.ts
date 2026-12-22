@@ -289,6 +289,16 @@ public class Main {
     },
   },
   arrange: {
+    average: {
+      before: 'public class Main {\n    public static void main(String[] args) {\n        int a = 70;\n        int b = 85;',
+      lines: [
+        '        int total = a + b;',
+        '        double average = total / {{2.0|2|20}};',
+        '        System.out.println(average);',
+      ],
+      after: '    }\n}',
+      out: '77.5\n',
+    },
     digits: {
       before: 'public class Main {\n    public static void main(String[] args) {\n        int n = 472;',
       lines: [

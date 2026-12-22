@@ -20,9 +20,9 @@ right = 37
 total = 40
 print(f"{name} scored {right} of {total}")
 `,
-  cut: prog`
+  hat: prog`
 s = "cat"
-print(s.replace("a", "u"))
+print("h" + s[1:])
 `,
 }
 export default solutions

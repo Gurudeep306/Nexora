@@ -30,6 +30,12 @@ fmt.Println(s, t)   // @print
 `,
   },
   syntax: {
+    bytes: [
+      ['len', 'len counts bytes already: 18'],
+      '(',
+      ['s', 'the text नमस्ते'],
+      ')',
+    ],
     code: [
       ['\'A\'', 'one character, in single quotes: already a number, 65'],
     ],
@@ -313,6 +319,16 @@ func main() {
     },
   },
   arrange: {
+    'three-on': {
+      before: 'package main\n\nimport "fmt"\n\nfunc main() {',
+      lines: [
+        '\tcode := \'a\'',
+        '\tcode = code + {{3|2|4}}',
+        '\tfmt.Println(string(code))',
+      ],
+      after: '}',
+      out: 'd\n',
+    },
     build: {
       before: 'package main\n\nimport "fmt"\n\nfunc main() {\n\tline := "Asha"',
       lines: [
@@ -375,7 +391,7 @@ func main() {
 }
 `,
     },
-    cut: {
+    hat: {
       starter: prog`
 package main
 

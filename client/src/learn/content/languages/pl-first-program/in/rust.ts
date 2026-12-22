@@ -173,13 +173,13 @@ fn main() {
 `,
       out: 'Pune\nMumbai\n',
     },
-    average: {
+    change: {
       code: prog`
 fn main() {
-    println!("Average: {}", 70 + 90 / 2);
+    println!("Change: {}", 100 - 30 + 20);
 }
 `,
-      out: 'Average: 115\n',
+      out: 'Change: 90\n',
     },
   },
   breaks: {
@@ -276,6 +276,16 @@ fn main() {
     },
   },
   arrange: {
+    total: {
+      before: 'fn main() {',
+      lines: [
+        '    print!("{{Total: |Total:\\n|Total:\\t}}");',
+        '    println!("{}", 92 + 85);',
+        '    println!("{}", "\\"pass\\"");',
+      ],
+      after: '}',
+      out: 'Total: 177\n"pass"\n',
+    },
     ticket: {
       lines: [
         'fn main() {',
@@ -312,9 +322,9 @@ fn main() {
     println!("Goodbye");
 }
 ` },
-    'fix-average': { starter: prog`
+    'fix-change': { starter: prog`
 fn main() {
-    println!("Average: {}", 70 + 90 / 2);
+    println!("Change: {}", 100 - 30 + 20);
 }
 ` },
   },

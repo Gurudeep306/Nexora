@@ -196,16 +196,16 @@ int main(void) {
 `,
       out: 'Pune\nMumbai\n',
     },
-    average: {
+    change: {
       code: prog`
 #include <stdio.h>
 
 int main(void) {
-    printf("Average: %d\n", 70 + 90 / 2);
+    printf("Change: %d\n", 100 - 30 + 20);
     return 0;
 }
 `,
-      out: 'Average: 115\n',
+      out: 'Change: 90\n',
     },
   },
   breaks: {
@@ -332,6 +332,16 @@ int main(void) {
     },
   },
   arrange: {
+    total: {
+      before: '#include <stdio.h>\n\nint main(void) {',
+      lines: [
+        '    printf("{{Total: |Total:\\n|Total:\\t}}");',
+        '    printf("%d\\n", 92 + 85);',
+        '    printf("\\"pass\\"\\n");',
+      ],
+      after: '    return 0;\n}',
+      out: 'Total: 177\n"pass"\n',
+    },
     ticket: {
       before: '#include <stdio.h>\n',
       lines: [
@@ -382,11 +392,11 @@ int main(void) {
     return 0;
 }
 ` },
-    'fix-average': { starter: prog`
+    'fix-change': { starter: prog`
 #include <stdio.h>
 
 int main(void) {
-    printf("Average: %d\n", 70 + 90 / 2);
+    printf("Change: %d\n", 100 - 30 + 20);
     return 0;
 }
 ` },

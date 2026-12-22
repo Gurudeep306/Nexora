@@ -143,11 +143,11 @@ console.log("Mumbai");  // last stop
 `,
       out: 'Pune\nMumbai\n',
     },
-    average: {
+    change: {
       code: prog`
-console.log("Average:", 70 + 90 / 2);
+console.log("Change:", 100 - 30 + 20);
 `,
-      out: 'Average: 115\n',
+      out: 'Change: 90\n',
     },
   },
   breaks: {
@@ -224,6 +224,14 @@ console.log(total);
     },
   },
   arrange: {
+    total: {
+      lines: [
+        'process.stdout.write("{{Total: |Total:\\n|Total:\\t}}");',
+        'console.log(92 + 85);',
+        'console.log("\\"pass\\"");',
+      ],
+      out: 'Total: 177\n"pass"\n',
+    },
     ticket: {
       lines: [
         'console.log("NexoraGuru Express");',
@@ -250,8 +258,8 @@ console.log("Marks saved");
 console.log("debug: step 2");
 console.log("Goodbye");
 ` },
-    'fix-average': { starter: prog`
-console.log("Average:", 70 + 90 / 2);
+    'fix-change': { starter: prog`
+console.log("Change:", 100 - 30 + 20);
 ` },
   },
   questions: {

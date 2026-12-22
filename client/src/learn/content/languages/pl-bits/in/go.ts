@@ -276,6 +276,16 @@ func main() {
     },
   },
   arrange: {
+    'take-green': {
+      before: 'package main\n\nimport "fmt"\n\nfunc main() {\n\tcolor := 0x0A1405',
+      lines: [
+        '\tcolor = color >> 8',
+        '\tgreen := color & {{0xFF|0x0F|8}}',
+        '\tfmt.Println(green)',
+      ],
+      after: '}',
+      out: '20\n',
+    },
     'on-then-slide': {
       before: 'package main\n\nimport "fmt"\n\nfunc main() {\n\tp := 1',
       lines: [

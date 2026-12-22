@@ -38,11 +38,11 @@ public class Main {
     }
 }
 `,
-  cut: prog`
+  hat: prog`
 public class Main {
     public static void main(String[] args) {
         String s = "cat";
-        System.out.println(s.replace('a', 'u'));
+        System.out.println("h" + s.substring(1));
     }
 }
 `,

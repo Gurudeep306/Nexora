@@ -30,6 +30,11 @@ println!("{}", s);   // @print
 `,
   },
   syntax: {
+    bytes: [
+      ['s', 'the text नमस्ते'],
+      '.',
+      ['len()', 'len counts bytes already: 18'],
+    ],
     code: [
       ['\'A\'', 'one character, in single quotes'],
       ' ',
@@ -250,6 +255,16 @@ fn main() {
     },
   },
   arrange: {
+    'three-on': {
+      before: 'fn main() {',
+      lines: [
+        '    let mut code = b\'a\';',
+        '    code = code + {{3|2|4}};',
+        '    println!("{}", code as char);',
+      ],
+      after: '}',
+      out: 'd\n',
+    },
     build: {
       before: 'fn main() {\n    let mut line = String::from("Asha");',
       lines: [
@@ -296,7 +311,7 @@ fn main() {
 }
 `,
     },
-    cut: {
+    hat: {
       starter: prog`
 fn main() {
     let s = String::from("cat");

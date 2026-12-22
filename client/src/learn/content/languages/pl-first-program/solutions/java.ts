@@ -37,10 +37,10 @@ public class Main {
     }
 }
 `,
-  'fix-average': prog`
+  'fix-change': prog`
 public class Main {
     public static void main(String[] args) {
-        System.out.println("Average: " + ((70 + 90) / 2));
+        System.out.println("Change: " + (100 - (30 + 20)));
     }
 }
 `,

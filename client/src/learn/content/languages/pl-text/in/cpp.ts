@@ -30,6 +30,14 @@ std::cout << s << "\n";   // @print
 `,
   },
   syntax: {
+    bytes: [
+      ['static_cast<int>', 'make it an ordinary int'],
+      '(',
+      ['s', 'the text नमस्ते'],
+      '.',
+      ['size()', 'size counts bytes already: 18'],
+      ')',
+    ],
     code: [
       ['static_cast<int>', 'the character as a number: 65'],
       '(',
@@ -287,6 +295,16 @@ int main() {
     },
   },
   arrange: {
+    'three-on': {
+      before: '#include <iostream>\n\nint main() {',
+      lines: [
+        '    int code = \'a\';',
+        '    code = code + {{3|2|4}};',
+        '    std::cout << static_cast<char>(code) << "\\n";',
+      ],
+      after: '}',
+      out: 'd\n',
+    },
     build: {
       before: '#include <iostream>\n#include <string>\n\nint main() {\n    std::string line = "Asha";',
       lines: [
@@ -343,7 +361,7 @@ int main() {
 }
 `,
     },
-    cut: {
+    hat: {
       starter: prog`
 #include <iostream>
 #include <string>

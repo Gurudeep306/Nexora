@@ -31,6 +31,14 @@ printf("%s\n", s);   // @print
 `,
   },
   syntax: {
+    bytes: [
+      ['(int)', 'make it an ordinary int'],
+      ' ',
+      ['strlen', 'strlen counts bytes already: 18'],
+      '(',
+      ['s', 'the text नमस्ते'],
+      ')',
+    ],
     code: [
       'printf("%',
       ['d', 'show it as a number: 65'],
@@ -303,6 +311,16 @@ int main(void) {
     },
   },
   arrange: {
+    'three-on': {
+      before: '#include <stdio.h>\n\nint main(void) {',
+      lines: [
+        '    int code = \'a\';',
+        '    code = code + {{3|2|4}};',
+        '    printf("%c\\n", code);',
+      ],
+      after: '    return 0;\n}',
+      out: 'd\n',
+    },
     build: {
       before: '#include <stdio.h>\n#include <string.h>\n\nint main(void) {\n    char line[32] = "Asha";',
       lines: [
@@ -362,7 +380,7 @@ int main(void) {
 }
 `,
     },
-    cut: {
+    hat: {
       starter: prog`
 #include <stdio.h>
 

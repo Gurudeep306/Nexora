@@ -43,6 +43,17 @@ out.flush().unwrap();   // @flush
 `,
   },
   syntax: {
+    'read-two': [
+      'let mut parts = line',
+      ['.split_whitespace()', 'cut into pieces at the spaces'],
+      ';\nlet a: i32 = parts',
+      ['.next()', 'the next piece'],
+      ['.unwrap()', 'stop if there is none'],
+      '\n    ',
+      ['.parse()', 'makes a number out of it'],
+      ['.unwrap()', 'stop if it is no number'],
+      ';',
+    ],
     'read-line': [
       ['String::new()', 'an empty text'],
       '\n',
@@ -281,6 +292,16 @@ fn main() {
     flush: { none: true, instead: 'A BufWriter hands over by itself when its variable goes away. Java and Go writers wait for you to say so.' },
   },
   arrange: {
+    multiply: {
+      before: 'use std::io::Write;\n\nfn main() {\n    let text = std::io::read_to_string(std::io::stdin()).unwrap();\n    let mut parts = text.split_whitespace();\n    let mut out = std::io::BufWriter::new(std::io::stdout());\n    let a: i64 = parts.next().unwrap().parse().unwrap();',
+      lines: [
+        '    let b: i64 = parts.next().unwrap().parse().unwrap();',
+        '    let area = a {{*|+|-}} b;',
+        '    writeln!(out, "{}", area).unwrap();',
+      ],
+      after: '}',
+      out: '42\n',
+    },
     double: {
       before: 'fn main() {\n    let mut line = String::new();',
       lines: [
