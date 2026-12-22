@@ -3,8 +3,9 @@ import { Navigate, useParams } from 'react-router-dom'
 import { useAgentPageContext } from '@/context/AgentContext'
 import { codeKey, isDone, qKey, useProgress } from '../progress'
 import { KIND_LABEL, type Question, type QuestionKind } from '../questions/types'
-import { QuestionCard } from './QuestionCard'
 import { useTopic } from './useTopic'
+import { LocalQuestion } from './pl/LocalQuestion'
+import { PackProvider } from './pl/packs'
 import { PageHeader as InkPageHeader } from '@/components/page/PageHeader'
 import { ErrorRow } from '@/components/page/ErrorRow'
 import { PageSkeleton } from '@/components/page/Skeletons'
@@ -100,11 +101,13 @@ export default function PracticePage() {
         </span>
       </div>
       {list.length ? (
-        <div className="lbi-list">
-          {list.map((q, i) => (
-            <QuestionCard key={q.id} q={q} index={i + 1} titleAs="h2" />
-          ))}
-        </div>
+        <PackProvider topic={topic.id}>
+          <div className="lbi-list">
+            {list.map((q, i) => (
+              <LocalQuestion key={q.id} q={q} index={i + 1} titleAs="h2" />
+            ))}
+          </div>
+        </PackProvider>
       ) : (
         <Empty
           kind="no-results"

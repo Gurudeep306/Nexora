@@ -453,6 +453,31 @@ export function boundary(r: Rect, toward: Pt, round: boolean): Pt {
   return [cx + (dx / d) * d * k, cy + (dy / d) * d * k]
 }
 
+/** The points of a quadratic curve. */
+function curve(s: Pt, ctrl: Pt, e: Pt, steps: number): Pt[] {
+  return Array.from({ length: steps + 1 }, (_, i) => {
+    const t = i / steps
+    const u = 1 - t
+    return [u * u * s[0] + 2 * u * t * ctrl[0] + t * t * e[0], u * u * s[1] + 2 * u * t * ctrl[1] + t * t * e[1]] as Pt
+  })
+}
+
+/** One curve from a named place on `a` to a named place on `b` (model.ts Arc). */
+export function routeArc(a: Rect, b: Rect, arc: { from: [number, number]; to: [number, number]; turn: 'h' | 'v' | number }, directed = true): Path {
+  const at = (r: Rect, [u, v]: [number, number]): Pt => [r.x + r.w * u, r.y + r.h * v]
+  const s = at(a, arc.from)
+  let e = at(b, arc.to)
+  const { turn } = arc
+  const ctrl: Pt = turn === 'h' ? [e[0], s[1]] : turn === 'v' ? [s[0], e[1]] : [(turn < 0 ? Math.min(s[0], e[0]) : turn > 0 ? Math.max(s[0], e[0]) : (s[0] + e[0]) / 2) + turn * 2, (s[1] + e[1]) / 2]
+  if (directed) {
+    const d = Math.hypot(e[0] - ctrl[0], e[1] - ctrl[1]) || 1
+    e = [e[0] - ((e[0] - ctrl[0]) / d) * GAP, e[1] - ((e[1] - ctrl[1]) / d) * GAP]
+  }
+  const pts = turn === 0 ? [s, e] : curve(s, ctrl, e, 24)
+  const len = polyLength(pts)
+  return { d: toD(directed ? slice(pts, Math.max(0, len - HEAD_LEN + 1)) : pts), pts, len }
+}
+
 /**
  * A straight (or, for two-way pairs, gently bent) link between two shapes.
  * `bend` > 0 bows to the left of the direction of travel.
@@ -475,16 +500,7 @@ export function routeStraight(a: Rect, b: Rect, roundA: boolean, roundB: boolean
     const el = Math.hypot(ex, ey) || 1
     e = [e[0] - (ex / el) * GAP, e[1] - (ey / el) * GAP]
   }
-  let pts: Pt[]
-  if (!bend) pts = [s, e]
-  else {
-    pts = []
-    for (let i = 0; i <= 16; i++) {
-      const t = i / 16
-      const u = 1 - t
-      pts.push([u * u * s[0] + 2 * u * t * ctrl[0] + t * t * e[0], u * u * s[1] + 2 * u * t * ctrl[1] + t * t * e[1]])
-    }
-  }
+  const pts = bend ? curve(s, ctrl, e, 16) : [s, e]
   const len = polyLength(pts)
   return { d: toD(directed ? slice(pts, Math.max(0, len - HEAD_LEN + 1)) : pts), pts, len }
 }

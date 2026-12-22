@@ -168,7 +168,9 @@ export const WRAP_MAX = 196
 const PIPE_WRAP_MAX = 120
 /** A file's path wraps at its folders, so two files sit side by side on a phone. */
 const FILE_WRAP_MAX = 140
-const wrapMax = (s: Structure | undefined) => s?.wrapMax ?? (s?.kind === 'pipeline' ? PIPE_WRAP_MAX : s?.kind === 'filemap' ? FILE_WRAP_MAX : WRAP_MAX)
+/** A loop's stations: two side by side and the counter between them still fit a phone. */
+const LOOP_WRAP_MAX = 140
+const wrapMax = (s: Structure | undefined) => s?.wrapMax ?? (s?.kind === 'pipeline' ? PIPE_WRAP_MAX : s?.kind === 'filemap' ? FILE_WRAP_MAX : s?.kind === 'loop' ? LOOP_WRAP_MAX : WRAP_MAX)
 /** Line height for wrapped text at a size. */
 export const lineHeight = (size: number) => Math.round(size * 1.25)
 
@@ -227,7 +229,7 @@ function breakLines(text: string, size: number, max: number, mono: boolean, weig
 /** Is this structure's text in wrap mode (its own setting, or the whole run's)? */
 const wraps = (s: Structure | undefined, m: { wrapAll?: boolean }) => !!s && (s.textMode === 'wrap' || (!!m.wrapAll && s.textMode !== 'fit'))
 /** The size a structure's values are drawn at in wrap mode. */
-const wrapSize = (s: Structure | undefined) => (s?.kind === 'table' || s?.kind === 'grid' ? 15 : FONT.valueSize)
+const wrapSize = (s: Structure | undefined) => (s?.kind === 'table' || s?.kind === 'grid' || s?.kind === 'loop' ? 15 : FONT.valueSize)
 
 /** How far a value moving along its row leaves it (choreo.ts): past a neighbour, half a box each way; further, a whole box. */
 export function rowLift(dx: number, w: number, h: number) {
@@ -417,7 +419,7 @@ export function measureFrames(frames: Frame[], opts: { wrap?: boolean } = {}): M
       else if (s?.dense) need = Math.max(26, textWidth(text, 15) + 12)
       else need = Math.max(s?.kind === 'stack' ? 96 : s?.kind === 'hash' ? 46 : b.group === 'io' ? 44 : CELL, tw + 24)
       // A variable's box is at least as wide as its name (the caption above it).
-      if (s?.kind === 'scope' && b.caption) need = Math.max(need, textWidth(b.caption, FONT.small, true, 500) + 14)
+      if ((s?.kind === 'scope' || s?.kind === 'loop') && b.caption) need = Math.max(need, textWidth(b.caption, FONT.small, true, 500) + 14)
       data[key] = Math.max(data[key] ?? 0, Math.min(need, 220))
     }
   // Pipelines: a lane per request token, given when it first appears and kept
@@ -488,6 +490,7 @@ function baseSize(b: Block, m: Metrics, s?: Structure): { w: number; h: number }
   if (s?.kind === 'stack') return { w: d, h: 44 }
   if (s?.kind === 'hash') return { w: d, h: 46 }
   if (s?.dense) return { w: d, h: 34 }
+  if (s?.kind === 'loop' && b.group !== 'counter') return { w: d, h: 42 }
   return { w: d, h: CELL }
 }
 
@@ -1367,6 +1370,50 @@ const scope: Builder = (s, f, m, width) => {
   return { blocks: out, trays: [{ id: `${s.id}-tray`, x: 0, y: 0, w: widest, h, named: true }], w: widest, h }
 }
 
+/**
+ * A loop as a ring: the stations clockwise from the top, the counter in the
+ * middle, what runs before and after the loop above the ring. One
+ * size for the whole run.
+ */
+const loop: Builder = (s, f, m, width) => {
+  const ids = (s.order ?? []).filter((x): x is string => !!x && !!f.blocks[x])
+  if (!ids.length) return { blocks: [], trays: [], w: 0, h: 0 }
+  const st = size(f, m, s, ids[0])
+  const mid = s.centre && f.blocks[s.centre] ? size(f, m, s, s.centre) : { w: 0, h: 0 }
+  const gates = (s.gates ?? []).filter((id) => f.blocks[id])
+  const gate = gates.length ? size(f, m, s, gates[0]) : { w: 0, h: 0 }
+  const four = ids.length > 3
+  const NAME = 18
+  // Two stations side by side, with an arrow (or the counter) between them; wider apart where there is room, so the ring looks round.
+  const room = Math.max(46, Math.min(96, width - 2 * st.w - 16))
+  const across = ids.length < 3 ? st.w + 2 * 62 : 2 * st.w + (four && mid.w ? Math.max(room, mid.w + 2 * 22) : room)
+  const w = Math.max(across, 2 * gate.w + 56)
+  const cx = w / 2
+  const top = gates.length ? gate.h + 44 : TAG_BAND
+  // Down the middle: the first station and its job, the counter with its name and old value, then the last row.
+  const inner = NAME + 26 + mid.h + 22 + NAME
+  const low = top + st.h + (four ? inner + 34 : inner)
+  const midY = top + st.h + NAME + 26
+  const place: [number, number][] = four
+    ? [[cx - st.w / 2, top], [cx + across / 2 - st.w, midY + mid.h / 2 - st.h / 2], [cx - st.w / 2, low], [cx - across / 2, midY + mid.h / 2 - st.h / 2]]
+    : ids.length === 3
+      ? [[cx - st.w / 2, top], [cx + across / 2 - st.w, low], [cx - across / 2, low]]
+      : [[cx - st.w / 2, top], [cx - st.w / 2, low]]
+  const out: Placed[] = []
+  const marks: Mark[] = []
+  ids.forEach((id, i) => {
+    const [x, y] = place[i] ?? place[0]
+    const last = y === low
+    out.push({ id, x, y, w: st.w, h: st.h, tagSide: last ? 'bottom' : 'top', enter: [0, 0] })
+    const job = s.jobs?.[id]
+    // Under the top and side stations, over the bottom ones: inside the ring, where no arrow runs.
+    if (job) marks.push({ id: `${id}-job`, text: job, x: x + st.w / 2, y: last ? y - 8 : y + st.h + 15, anchor: 'middle', sans: true, clear: true })
+  })
+  if (s.centre && mid.w) out.push({ id: s.centre, x: cx - mid.w / 2, y: midY, w: mid.w, h: mid.h, tagSide: 'bottom', enter: [0, 0] })
+  gates.forEach((id, i) => out.push({ id, x: i ? w - gate.w : 0, y: 0, w: gate.w, h: gate.h, tagSide: 'top', enter: [0, 0] }))
+  return { blocks: out, trays: [], marks, w, h: low + st.h + TAG_BAND }
+}
+
 /** Text between structures: an operator between matrices. */
 const note: Builder = (s) => {
   const t = s.text ?? ''
@@ -1374,7 +1421,7 @@ const note: Builder = (s) => {
   return { blocks: [], trays: [], w, h: 40, marks: [{ id: `${s.id}-t`, text: t, x: w / 2, y: 28, anchor: 'middle', big: true }], centre: true }
 }
 
-const BUILDERS: Record<Structure['kind'], Builder> = { list, array, tree, graph, stack, queue, hash, table, grid, timeline, circuit, axis, venn, sequence, note, free: graph, scope, wire, pipeline, filemap, classes }
+const BUILDERS: Record<Structure['kind'], Builder> = { list, array, tree, graph, stack, queue, hash, table, grid, timeline, circuit, axis, venn, sequence, note, free: graph, scope, wire, pipeline, filemap, classes, loop }
 
 /** Where each structure sits for a whole run (foresighted layout): its corner and the height of its row. */
 export type Slots = Map<string, { x: number; y: number; rowH: number }>

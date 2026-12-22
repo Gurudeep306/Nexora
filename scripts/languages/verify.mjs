@@ -1,27 +1,31 @@
 #!/usr/bin/env node
 /**
- * Checks the Programming Languages course (docs/languages/README.md).
+ * Checks the Programming Languages course (docs/languages/PLAN.md,
+ * client/src/learn/content/languages/AUTHORING.md).
  *
  * Loads every written topic through Vite (TypeScript and the @/ alias just
- * work), then:
+ * work), then checks:
  *
- *   • checks its shape: meta agrees with the topic, ids are unique and start
- *     with the topic's own prefix, every check block names real questions,
- *     every viz block a real animation that runs, every question is well
- *     formed, and every page has at least one lab;
- *   • checks every lab has a program and an expected output for every
- *     language the topic covers (and no others);
- *   • compiles and runs every lab in every language with the real toolchain
- *     (gcc C17, g++ C++20, Java 21, Python 3, Node, Go, Rust) and fails on any
- *     difference from the recorded output, byte for byte.
+ *   • its shape: meta agrees with the topic, ids are unique, every check block
+ *     names real questions, every animation runs in every language, every
+ *     question is well formed, every page has a lab;
+ *   • in the lesson format (a topic with an in/ folder): the word limits, a
+ *     viz first on each page, a make and an arrange in each stop, and every
+ *     block written (or marked as missing) in every language;
+ *   • every program, really built and run (gcc C17, g++ C++20, Java 21,
+ *     Python 3, Node, Go, Rust): labs print what the page says; mistakes fail
+ *     the way the page says and their fixes work; an arrange works in the
+ *     right order and in no neighbouring one; a make's solution passes its
+ *     tests and its starter doesn't.
  *
  *   node scripts/languages/verify.mjs                 # every written topic
  *   node scripts/languages/verify.mjs pl-variables    # one topic
+ *   node scripts/languages/verify.mjs --since=<ref>   # topics changed since a commit (all, when the format changed)
  *   node scripts/languages/verify.mjs --shape         # shape only, no compilers
  *   node scripts/languages/verify.mjs --lang=go       # run one language only
- *   node scripts/languages/verify.mjs --record        # print each lab's actual output (to paste into `out`)
+ *   node scripts/languages/verify.mjs --record        # print what each lab and mistake really says
  */
-import { spawnSync } from 'node:child_process'
+import { spawn, spawnSync } from 'node:child_process'
 import fs from 'node:fs'
 import os from 'node:os'
 import path from 'node:path'
@@ -30,20 +34,24 @@ import { fileURLToPath, pathToFileURL } from 'node:url'
 const repo = path.resolve(path.dirname(fileURLToPath(import.meta.url)), '..', '..')
 const client = path.join(repo, 'client')
 const args = process.argv.slice(2)
-const shapeOnly = args.includes('--shape')
+let shapeOnly = args.includes('--shape')
 const record = args.includes('--record')
 const onlyLang = args.find((a) => a.startsWith('--lang='))?.slice(7)
+const since = args.find((a) => a.startsWith('--since='))?.slice(8)
 const only = args.filter((a) => !a.startsWith('--'))
 
 const ALL = ['c', 'cpp', 'java', 'python', 'js', 'go', 'rust']
 const TIMEOUT = 60_000
+/** Programs that should never stop, and broken orders of lines, are ended after this. */
+const FOREVER = 2_500
+const MAX_OUT = 1 << 20
 
 /** How each language is built and run; `file` is the source name inside a fresh folder. */
 const TOOLS = {
-  c: { file: 'main.c', build: ['gcc', ['-std=c17', '-Wall', '-Wextra', '-O1', '-o', 'prog', 'main.c', '-lm']], run: ['./prog', []], version: ['gcc', ['--version']] },
-  cpp: { file: 'main.cpp', build: ['g++', ['-std=c++20', '-Wall', '-Wextra', '-O1', '-o', 'prog', 'main.cpp']], run: ['./prog', []], version: ['g++', ['--version']] },
+  c: { file: 'main.c', build: ['gcc', ['-std=c17', '-Wall', '-Wextra', '-O1', '-o', 'prog', 'main.c', '-lm']], run: ['stdbuf', ['-oL', './prog']], version: ['gcc', ['--version']] },
+  cpp: { file: 'main.cpp', build: ['g++', ['-std=c++20', '-Wall', '-Wextra', '-O1', '-o', 'prog', 'main.cpp']], run: ['stdbuf', ['-oL', './prog']], version: ['g++', ['--version']] },
   java: { file: 'Main.java', build: ['javac', ['-Xlint:all', 'Main.java']], run: ['java', ['-cp', '.', 'Main']], version: ['java', ['-version']] },
-  python: { file: 'main.py', run: ['python3', ['main.py']], version: ['python3', ['--version']] },
+  python: { file: 'main.py', run: ['python3', ['-u', 'main.py']], version: ['python3', ['--version']] },
   js: { file: 'main.js', run: ['node', ['main.js']], version: ['node', ['--version']] },
   go: { file: 'main.go', build: ['go', ['build', '-o', 'prog', 'main.go']], run: ['./prog', []], version: ['go', ['version']] },
   rust: { file: 'main.rs', build: ['rustc', ['--edition', '2021', '-O', '-o', 'prog', 'main.rs']], run: ['./prog', []], version: ['rustc', ['--version']] },
@@ -60,11 +68,11 @@ const warn = (where, msg) => {
   console.log(`  ! [${where}] ${msg}`)
 }
 
-/** Every block, including the ones inside `only`. */
+/** Every block, including the ones inside `only` and folds. */
 function* blocksOf(list) {
   for (const b of list) {
     yield b
-    if (b.t === 'only') yield* blocksOf(b.blocks)
+    if (b.t === 'only' || b.t === 'deeper') yield* blocksOf(b.blocks)
   }
 }
 
@@ -81,39 +89,119 @@ function have(lang) {
     ?.trim()
 }
 
-/** Builds and runs one program; returns { out } or { error }. */
-function runLab(lang, code, stdin, n) {
-  const t = TOOLS[lang]
-  const dir = path.join(tmp, `${lang}-${n}`)
-  fs.mkdirSync(dir, { recursive: true })
-  fs.writeFileSync(path.join(dir, t.file), code)
-  const env = { ...process.env, ...goEnv, LC_ALL: 'C.UTF-8', PYTHONHASHSEED: '0', PYTHONIOENCODING: 'utf-8' }
-  if (t.build) {
-    const b = spawnSync(t.build[0], t.build[1], { cwd: dir, encoding: 'utf8', timeout: TIMEOUT, env })
-    if (b.error) return { error: `could not build: ${b.error.message}` }
-    if (b.status !== 0) return { error: `does not compile:\n${(b.stderr || b.stdout).trim()}` }
-    // The JVM announces JAVA_TOOL_OPTIONS on stderr in some environments; that is not the program's warning.
-    const noise = (b.stderr || '')
-      .split('\n')
-      .filter((l) => l.trim() && !/^Picked up (JAVA_TOOL_OPTIONS|_JAVA_OPTIONS|JDK_JAVA_OPTIONS)/.test(l))
-      .join('\n')
-    if (noise) return { error: `compiles with warnings (a lab must build cleanly):\n${noise}` }
+/* Programs are built once each and run side by side, one per processor. */
+const slots = os.availableParallelism()
+let busy = 0
+const waiting = []
+async function slot(work) {
+  if (busy >= slots) await new Promise((go) => waiting.push(go))
+  busy++
+  try {
+    return await work()
+  } finally {
+    busy--
+    waiting.shift()?.()
   }
-  const r = spawnSync(t.run[0], t.run[1], { cwd: dir, encoding: 'utf8', timeout: TIMEOUT, input: stdin ?? '', env })
-  if (r.error) return { error: `could not run: ${r.error.message}` }
-  if (r.status !== 0) return { error: `exited with ${r.status ?? r.signal}:\n${(r.stderr || '').trim()}` }
-  return { out: r.stdout }
 }
+function exec([cmd, a], dir, { input = '', timeout = TIMEOUT } = {}) {
+  return new Promise((resolve) => {
+    const env = { ...process.env, ...goEnv, LC_ALL: 'C.UTF-8', PYTHONHASHSEED: '0', PYTHONIOENCODING: 'utf-8', NO_COLOR: '1' }
+    // Its own process group, so a program started by a wrapper ends with it.
+    const p = spawn(cmd, a, { cwd: dir, env, detached: true })
+    const out = { stdout: '', stderr: '', status: null, ended: false }
+    const kill = () => {
+      out.ended = true
+      try {
+        process.kill(-p.pid, 'SIGKILL')
+      } catch {
+        /* already gone */
+      }
+    }
+    const timer = setTimeout(kill, timeout)
+    for (const k of ['stdout', 'stderr']) {
+      p[k].setEncoding('utf8')
+      p[k].on('data', (d) => {
+        if (out[k].length < MAX_OUT) out[k] += d
+        else kill()
+      })
+    }
+    p.stdin.on('error', () => {})
+    p.stdin.end(input)
+    p.on('error', (e) => {
+      clearTimeout(timer)
+      resolve({ ...out, error: e.message })
+    })
+    p.on('close', (status, signal) => {
+      clearTimeout(timer)
+      // A program stopped by the system says nothing itself; a terminal's shell says this.
+      if (!out.ended && SIGNALS[signal]) out.stderr += `${SIGNALS[signal]} (core dumped)\n`
+      resolve({ ...out, status: status ?? signal })
+    })
+  })
+}
+// The JVM announces JAVA_TOOL_OPTIONS on stderr in some environments; that is not the program's.
+const SIGNALS = { SIGFPE: 'Floating point exception', SIGSEGV: 'Segmentation fault', SIGABRT: 'Aborted', SIGILL: 'Illegal instruction', SIGBUS: 'Bus error' }
+const quiet = (text) =>
+  text
+    .split('\n')
+    .filter((l) => !/^Picked up (JAVA_TOOL_OPTIONS|_JAVA_OPTIONS|JDK_JAVA_OPTIONS)/.test(l))
+    .join('\n')
+    .trim()
+
+const builds = new Map()
+let made = 0
+/** Builds a program (once): { dir, error?, noise? }. */
+function build(lang, code) {
+  const key = `${lang}\0${code}`
+  if (!builds.has(key))
+    builds.set(
+      key,
+      slot(async () => {
+        const t = TOOLS[lang]
+        const dir = path.join(tmp, `${lang}-${++made}`)
+        fs.mkdirSync(dir, { recursive: true })
+        fs.writeFileSync(path.join(dir, t.file), code)
+        if (!t.build) return { dir }
+        const b = await exec(t.build, dir)
+        if (b.error || b.ended) return { dir, error: b.error ?? 'the compiler never finished' }
+        const said = quiet(b.stderr || b.stdout)
+        return b.status === 0 ? { dir, noise: said } : { dir, error: said || `exited with ${b.status}` }
+      }),
+    )
+  return builds.get(key)
+}
+/** Builds and runs a program: { refused } when it doesn't build, else what it printed and how it ended. */
+async function runProgram(lang, code, stdin, timeout) {
+  totals.runs++
+  const b = await build(lang, code)
+  if (b.error) return { refused: b.error, stdout: '', said: b.error }
+  const r = await slot(() => exec(TOOLS[lang].run, b.dir, { input: stdin ?? '', timeout }))
+  return { ...r, noise: b.noise, said: quiet(r.stderr) }
+}
+/** What is wrong with a program that should print `out`, or null. */
+function faultOf(r, out, { clean = true } = {}) {
+  if (r.refused) return `does not compile:\n${r.refused}`
+  if (clean && r.noise) return `compiles with warnings (it must build cleanly):\n${r.noise}`
+  if (r.ended) return 'never stops'
+  if (r.status !== 0) return `exited with ${r.status}:\n${r.said}`
+  if (r.stdout !== out) return `prints something else\n      expected ${JSON.stringify(out)}\n      got      ${JSON.stringify(r.stdout.slice(0, 2000))}`
+  return null
+}
+
+const defaultsOf = (a) => Object.fromEntries(a.inputs.map((f) => [f.name, f.type === 'number' ? Number(f.default) : f.type === 'array' ? f.default.trim().split(/[\s,]+/).map(Number) : f.default]))
 
 const vitePath = path.join(client, 'node_modules', 'vite', 'dist', 'node', 'index.js')
 const { createServer } = await import(pathToFileURL(vitePath).href)
-const server = await createServer({ root: client, configFile: path.join(client, 'vite.config.ts'), server: { middlewareMode: true, hmr: false }, appType: 'custom', logLevel: 'error' })
+const server = await createServer({ root: client, configFile: path.join(client, 'vite.config.ts'), server: { middlewareMode: true, hmr: false }, appType: 'custom', logLevel: 'error', cacheDir: path.join(tmp, 'vite'), optimizeDeps: { noDiscovery: true, include: [] } })
 
 const totals = { topics: 0, pages: 0, labs: 0, runs: 0, questions: 0 }
+const checks = []
 try {
   const { PL_CURRICULUM } = await server.ssrLoadModule('/src/learn/content/languages/curriculum.ts')
   const reg = await server.ssrLoadModule('/src/learn/content/languages/registry.ts')
   const engine = await server.ssrLoadModule('/src/learn/engine/registry.ts')
+  const format = await server.ssrLoadModule('/src/learn/content/languages/pack.ts')
+  const { checkStop } = await import('./lesson-format.mjs')
 
   // The curriculum itself: unique ids, the pl- prefix, known languages.
   const ids = new Set()
@@ -124,9 +212,29 @@ try {
       if (ids.has(t.id)) err(t.id, 'listed twice in the curriculum')
       ids.add(t.id)
       for (const l of t.langs ?? []) if (!ALL.includes(l)) err(t.id, `unknown language "${l}"`)
+      if (u.lang && !t.langs?.includes(u.lang)) err(t.id, `a chapter of the ${u.lang} track that does not list ${u.lang} in its langs`)
     }
   }
   for (const o of only) if (!ids.has(o)) err(o, 'not in the curriculum')
+
+  if (since) {
+    const diff = spawnSync('git', ['diff', '--name-only', `${since}...HEAD`], { cwd: repo, encoding: 'utf8' })
+    if (diff.status !== 0) err('--since', diff.stderr.trim())
+    const files = diff.stdout.split('\n').filter(Boolean)
+    const course = 'client/src/learn/content/languages/'
+    const shared = files.some((f) => f.startsWith('scripts/languages/') || (f.startsWith(course) && /^(pack|prog|registry|langs)\.ts$/.test(f.slice(course.length))))
+    if (!shared) {
+      for (const f of files) {
+        const id = f.startsWith(course) ? f.slice(course.length).split('/')[0] : ''
+        if (ids.has(id) && !only.includes(id)) only.push(id)
+      }
+      if (!only.length) {
+        console.log('No topic changed: checking every topic without running its programs.')
+        shapeOnly = true
+      }
+    }
+    if (only.length) console.log(`Topics changed: ${only.join(', ')}`)
+  }
 
   const versions = {}
   const missing = new Set()
@@ -140,6 +248,8 @@ try {
     console.log('Toolchains:')
     for (const [l, v] of Object.entries(versions)) console.log(`  ${l.padEnd(6)} ${v}`)
     for (const l of missing) err(l, 'toolchain not found (install it, or pass --shape)')
+    // Go builds its standard library on first use; do it once, before the programs run side by side.
+    if (versions.go) await build('go', 'package main\n\nimport "fmt"\n\nfunc main() { fmt.Println() }\n')
   }
 
   for (const u of PL_CURRICULUM) {
@@ -147,13 +257,16 @@ try {
       if (only.length && !only.includes(info.id)) continue
       const entry = reg.findPlTopic(info.id)
       if (!entry?.load) {
-        if (only.length) err(info.id, 'not written yet (meta.ready is false or the topic is not in registry.ts)')
+        if (only.length && !since) err(info.id, 'not written yet (its meta.ts is missing or says ready: false)')
         continue
       }
       const T = info.id
       totals.topics++
       const topic = await entry.load()
       const covered = info.langs?.length ? info.langs : ALL
+      const packs = {}
+      for (const l of reg.packLangs(T)) packs[l] = await reg.loadPack(T, l)
+      const fresh = Object.keys(packs).length > 0
       if (topic.id !== T) err(T, `topic.id is "${topic.id}"`)
       if (entry.pages !== topic.pages.length) err(T, `meta.pages = ${entry.pages} but the topic has ${topic.pages.length} pages`)
       if (topic.pages.length < 3 || topic.pages.length > 8) warn(T, `${topic.pages.length} pages (the bar is 3–8)`)
@@ -161,9 +274,9 @@ try {
       engine.registerAlgorithms(topic.algorithms)
       const algos = new Set((topic.algorithms ?? []).map((a) => a.id))
       for (const a of topic.algorithms ?? []) {
-        const defaults = Object.fromEntries(a.inputs.map((f) => [f.name, f.type === 'number' ? Number(f.default) : f.type === 'array' ? f.default.split(',').map(Number) : f.default]))
+        if (fresh) continue
         try {
-          const frames = a.run(defaults)
+          const frames = a.run(defaultsOf(a))
           if (!frames.length) err(T, `animation ${a.id} records no frames`)
           for (const f of frames) if (!f.note) err(T, `animation ${a.id} has a frame with no note (step ${f.step})`)
         } catch (e) {
@@ -213,7 +326,7 @@ try {
             for (const r of b.rows) for (const l of covered) if (!r.cells[l]) err(where, `compare "${b.title ?? ''}" row "${r.aspect}" has no ${l} cell`)
           }
         }
-        for (const [i, lab] of labs.entries()) {
+        for (const [i, lab] of labs.filter((b) => b.code).entries()) {
           totals.labs++
           const name = `${where} lab ${i + 1}${lab.title ? ` "${lab.title}"` : ''}`
           // A lab inside an `only` block covers only those languages.
@@ -227,24 +340,26 @@ try {
           if (shapeOnly) continue
           for (const l of want) {
             if (!lab.code[l] || missing.has(l) || (onlyLang && l !== onlyLang)) continue
-            totals.runs++
-            const r = runLab(l, lab.code[l], lab.stdin, `${totals.labs}`)
-            if (r.error) {
-              err(name, `${l} ${r.error}`)
-              continue
-            }
-            if (record) console.log(`--- ${name} [${l}]\n${r.out}`)
-            if (r.out !== lab.out[l]) {
-              const exp = JSON.stringify(lab.out[l] ?? '')
-              const got = JSON.stringify(r.out)
-              err(name, `${l} prints something else\n      expected ${exp}\n      got      ${got}`)
-            }
+            checks.push(
+              runProgram(l, lab.code[l], lab.stdin).then((r) => {
+                if (record) console.log(`--- ${name} [${l}]\n${r.stdout}`)
+                const bad = faultOf(r, lab.out[l])
+                if (bad) err(name, `${l} ${bad}`)
+              }),
+            )
           }
         }
+      }
+      if (fresh) {
+        const solutions = {}
+        for (const l of Object.keys(packs)) solutions[l] = await reg.loadSolutions(T, l).catch(() => ({}))
+        const runs = (l) => !shapeOnly && !missing.has(l) && (!onlyLang || l === onlyLang)
+        totals.labs += checkStop({ T, topic, covered, packs, solutions, format, err, warn, runs, checks, record, runProgram, faultOf, defaultsOf, FOREVER })
       }
       console.log(`· ${T}: ${topic.pages.length} pages, ${topic.questions.length} questions, ${(topic.algorithms ?? []).length} animations`)
     }
   }
+  await Promise.all(checks)
 } finally {
   await server.close()
   fs.rmSync(tmp, { recursive: true, force: true })

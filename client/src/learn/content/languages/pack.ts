@@ -1,0 +1,193 @@
+import type { Question } from '../../questions/types'
+import type { PlLang } from './langs'
+
+/*
+ * One topic in one language: <topic>/in/<language>.ts (docs/languages/PLAN.md
+ * §8). The topic's pages hold the shared words and name things by id; the
+ * pack holds what those ids are in this language. A reader downloads only the
+ * languages on screen, and adding a language adds one file.
+ *
+ * How to write one: AUTHORING.md, with pl-loops as the example.
+ */
+
+/** Plain text, or a part to tap: its text and its job in at most 12 words. */
+export type SyntaxPart = string | [text: string, job: string]
+
+/** How one row of a bridge reads in this language. */
+export type BridgeCell =
+  | {
+      /** The smallest piece of code that shows it. */
+      code: string
+      /** How it looks, as a key shared by the languages that write it the same way ("while (c)"). */
+      look: string
+      /** What it does, as a key shared by the languages where it does the same; leave out when every language agrees. */
+      means?: string
+      /** One short sentence: what to watch for in this language. */
+      note?: string
+      /** Exists in this language alone. */
+      only?: true
+    }
+  /** Missing here, with what to write instead. */
+  | NotHere
+
+export interface BridgeSide {
+  /** The whole piece of code that changes shape. Lines match by content, so write it in the same order everywhere. */
+  code: string
+  rows: Record<string, BridgeCell>
+}
+
+export interface PackLab {
+  code: string
+  /** Recorded from a real run; the checker compares byte for byte. */
+  out: string
+  /** Where this language's prediction differs from the page's: its own options, answer or reason. */
+  ask?: Partial<Ask>
+}
+
+export interface Ask {
+  q: string
+  options: string[]
+  /** Index of the right option. */
+  answer: number
+  why: string
+}
+
+/**
+ * A mistake that is really made, and what really happens:
+ * compile: it is refused; runtime: it stops with an error; wrong: it prints
+ * the wrong thing; forever: it never stops and the time limit ends it.
+ */
+export interface PackBreak {
+  code: string
+  kind: 'compile' | 'runtime' | 'wrong' | 'forever'
+  /** What the reader sees: the real message (paths trimmed) or the output. */
+  shows: string
+  /** Words the real message must contain, on any compiler version (compile and runtime). */
+  match?: string
+  /** One or two sentences: what the message is telling you. */
+  why: string
+  /** The repaired program, and what it prints. */
+  fix: string
+  out: string
+}
+
+/**
+ * Lines to put in order. `lines` is the solution; a blank is
+ * `{{right|wrong|wrong}}`. Lines with the same text can stand in for each other.
+ */
+export interface PackArrange {
+  /** Code already in place around the lines (shown, not moved). */
+  before?: string
+  lines: string[]
+  after?: string
+  /** What the finished program prints. */
+  out: string
+  /** Groups of line numbers (from 0) whose order doesn't matter. */
+  free?: number[][]
+}
+
+export interface PackMake {
+  /** What the editor opens with: it runs, reads the input if that is not the point, and fails the tests. */
+  starter: string
+}
+
+/**
+ * This language has nothing to show here (no closures in C, no reference
+ * parameters in Java): one or two sentences on what to do instead. The page
+ * shows them in the block's place, and the checker accepts it.
+ */
+export interface NotHere {
+  none: true
+  instead: string
+}
+export const isNotHere = (x: unknown): x is NotHere => !!x && typeof x === 'object' && 'none' in x
+
+/** `words` reach the animation as run(inputs, lang, words): the code it draws inside its boxes ("n > 0"). */
+export type PackAnimation = string | { code: string; words: Record<string, string> }
+export const animationOf = (a: PackAnimation) => (typeof a === 'string' ? { code: a, words: {} as Record<string, string> } : a)
+
+export interface LangPack {
+  lang: PlLang
+  /** Animation id → its code, lines tagged `@step`; with the words the drawing itself shows, when it shows code. */
+  animations: Record<string, PackAnimation>
+  syntax: Record<string, SyntaxPart[] | NotHere>
+  bridge: Record<string, BridgeSide>
+  labs: Record<string, PackLab | NotHere>
+  breaks: Record<string, PackBreak | NotHere>
+  arrange: Record<string, PackArrange | NotHere>
+  makes: Record<string, PackMake | NotHere>
+  /** Question id → what it says in this language, over the shared question. `code` is shown under the prompt. */
+  questions?: Record<string, QuestionIn>
+}
+
+export interface QuestionIn {
+  code?: string
+  prompt?: string
+  options?: string[]
+  answer?: number | string
+  accept?: string[]
+  explain?: string
+  hint?: string
+}
+
+/** <topic>/solutions/<language>.ts: make id → a solution that passes its tests. */
+export type PackSolutions = Record<string, string>
+
+/** A question as this language asks it. */
+export function questionIn(q: Question, pack: LangPack | null, fence: string): Question {
+  const own = pack?.questions?.[q.id]
+  if (!own) return q
+  const { code, ...rest } = own
+  const prompt = own.prompt ?? q.prompt
+  return { ...q, ...rest, prompt: code ? `${prompt}\n\n\`\`\`${fence}\n${code}\n\`\`\`` : prompt } as Question
+}
+
+/* ── The bridge's five labels ── */
+
+export type BridgeLabel = 'same' | 'words' | 'trap' | 'only' | 'not'
+export const BRIDGE_LABEL: Record<BridgeLabel, string> = {
+  same: 'Same',
+  words: 'New words',
+  trap: 'Trap',
+  only: 'Only here',
+  not: 'Not here',
+}
+
+/** What a reader who knows `from` meets in `to`. */
+export function bridgeLabel(from: BridgeCell | undefined, to: BridgeCell): BridgeLabel {
+  if ('none' in to) return 'not'
+  if (to.only) return 'only'
+  if (!from || 'none' in from) return 'words'
+  if (from.look !== to.look) return 'words'
+  return (from.means ?? '') === (to.means ?? '') ? 'same' : 'trap'
+}
+
+/* ── Arrange: lines with blanks ── */
+
+export type ArrangePiece = string | { options: string[] }
+/** A line split at its blanks; a blank's first option is the right one. */
+export function arrangePieces(line: string): ArrangePiece[] {
+  return line
+    .split(/(\{\{.*?\}\})/)
+    .filter(Boolean)
+    .map((p) => (p.startsWith('{{') && p.endsWith('}}') ? { options: p.slice(2, -2).split('|') } : p))
+}
+/** A line with every blank filled in (the right answers by default). */
+export const arrangeLine = (line: string, pick: (blank: number, options: string[]) => string = (_, o) => o[0]) => {
+  let n = 0
+  return arrangePieces(line)
+    .map((p) => (typeof p === 'string' ? p : pick(n++, p.options)))
+    .join('')
+}
+/** The finished program. */
+export const arrangeProgram = (a: PackArrange, lines = a.lines.map((l) => arrangeLine(l))) =>
+  [a.before, lines.join('\n'), a.after].filter((s): s is string => s !== undefined && s !== '').join('\n')
+
+/** Which places hold the wrong line: [] when the order is right. `order` holds line numbers. */
+export function arrangeWrong(a: PackArrange, order: number[]): number[] {
+  const group = (i: number) => a.free?.findIndex((g) => g.includes(i)) ?? -1
+  return order.flatMap((line, place) => {
+    if (line === place || a.lines[line] === a.lines[place]) return []
+    return group(line) >= 0 && group(line) === group(place) ? [] : [place]
+  })
+}

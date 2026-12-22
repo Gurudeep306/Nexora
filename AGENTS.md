@@ -234,6 +234,12 @@ from a range, since test files run in parallel and a clash fails the run.
   `client/src/styles/nexora-ui.css`) because the older code already uses
   `accent` and `secondary` with other meanings. What to fix next per page:
   `docs/ui/audit-2026-12.md`.
+- **A wait never looks stuck (owner, 2026-12-22; `docs/ui/loading.md`).** One loading
+  picture for the whole site: `<PageLoading label="…" />` where a page's content will
+  be, `<PageWait label="…" />` inside a page-size skeleton; opening a page and the top
+  line are handled for you (`components/page/LoadingHost.tsx`). Never a blank area, a
+  bare "Loading…" line or `Suspense fallback={null}` around a page's own part, and
+  never a minimum time on screen (`tests/page-wait.test.js`).
 - **Every dropdown uses the dropdown pack** (`components/sc/dropdown.tsx`,
   rules in `dropdown-rules.ts`, styles `styles/ink-dropdown.css`, gallery
   `/kit?section=dropdowns`; owner's ask, 2026-12-20): `Dropdown` to choose a
@@ -743,6 +749,10 @@ from a range, since test files run in parallel and a clash fails the run.
   (`README.md`, `animations.md`, one file per subject). Digital Logic is the
   bar. The reference notes PDFs are third-party: they live in a private repo,
   never in this one.
+- **Theory of Computation** (being built, 2026-12) is short and to the point, not a notes-style
+  course: every topic is taught by its categories of problems, each animated. Job book, the split
+  into parallel parts and the shared-file rules: `docs/gate/notes-pipeline/toc.md`; every category and
+  its past questions: `docs/gate/toc/OUTLINE.md`.
 - In TypeScript template strings, escape math backslashes (`\\infty`).
 
 ## Hive (moved out)
@@ -770,14 +780,18 @@ the model farm.
   lessons. The blueprint, defaults and phases are in `docs/voice/BLUEPRINT.md`,
   with the research in `docs/voice/research/`. Training data must not come
   from closed models' outputs (their terms forbid it).
-- **Programming languages course (being rebuilt; plan 2026-12-22):** the plan is
-  `docs/languages/PLAN.md` (one shared path without OOP, then library, OOP and
-  language-only tracks per language, animation first, little text) and
-  `docs/languages/PARTS.md` splits it, one part per thread; take a part from
-  there, not the next old topic. What is live today: `/learn/languages`, one
-  course for C, C++, Java, Python, JavaScript, Go and Rust (spec
-  `docs/languages/README.md`, order and status `docs/languages/CURRICULUM.md`,
-  41 topics in `curriculum.ts`). Every lab is compiled, run and compared byte
+- **Programming languages course (being rebuilt):** the plan and the quality
+  bar are `docs/languages/PLAN.md`, the split into parts `docs/languages/PARTS.md`;
+  take a part from there. `/learn/languages`, one
+  course for C, C++, Java, Python, JavaScript, Go and Rust: a shared path, then
+  a track per language (OOP and the library live there). **How to write a stop:
+  `client/src/learn/content/languages/AUTHORING.md`, with `pl-loops` as the
+  example**: shared pages name things by id, `in/<language>.ts` holds
+  everything in one language, and the blocks are watch, syntax,
+  predict, break it, arrange, make, bridge. At most 150 words a page. Folders are
+  found by name; the order is in `path/` and `tracks/`. Topics without an
+  `in/` folder are in the old format and keep working (old spec
+  `docs/languages/README.md`). Every lab is compiled, run and compared byte
   for byte by `node scripts/languages/verify.mjs <topic>` (CI job "Languages
   course labs"; a lab that compiles with warnings fails). Written so far:
   `pl-first-program`, `pl-variables`, `pl-numbers`, `pl-text`, `pl-input-output`, `pl-conditions`, `pl-if`, `pl-loops`, `pl-functions`, `pl-scope`, `pl-passing`, `pl-recursion`, `pl-closures`, `pl-arrays`, `pl-strings`, `pl-maps-sets`, `pl-iteration`, `pl-memory`, `pl-pointers`, `pl-dynamic-memory` (a lab's `stdin` is fed to every language); labs share `prog` from `languages/prog.ts` (write a backtick inside one as `${BT}`); `t.array(…, { dense: true })` gives narrow cells for bits and digits. One topic per pull request.
@@ -812,6 +826,9 @@ the model farm.
   server has read them; one feed per job system per company.
   Freshers come first (owner, 2026-12-21): the feed's Early career switch
   (`early=1`, `isEarly` in `src/jobs/feed.js`) and "Early career first" order.
+  Freshers (`early=fresher`, `isFresher`; owner, 2026-12-22) holds only what
+  someone with no experience can apply to, and "0–1 years" ends by 1: never
+  let 1+, 0–2 or 1–3 years into either band again (`inBand`).
   The feed index is rebuilt in slices, at most every 90 s; never rebuild it
   in one synchronous pass or after every fetch (it blocked the live server
   for seconds). Jobs pages are open to visitors without an

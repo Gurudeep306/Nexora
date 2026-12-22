@@ -231,6 +231,18 @@ async function loadRuns(which = ['library', 'dsa', 'gate']) {
     const { loadAlgorithms, defaults } = require('./dsa-algorithms.js');
     for (const a of await loadAlgorithms()) runs.push({ set: 'dsa', id: a.id ?? a.name, frames: T.traceFrames(a.run(defaults(a))) });
   }
+  if (which.includes('languages')) {
+    const T = await src('motion/adapt/trace.ts');
+    const { loadLanguageRuns } = require('./dsa-algorithms.js');
+    const seen = new Set();
+    for (const a of await loadLanguageRuns()) {
+      const frames = T.traceFrames(a.run());
+      // Languages that draw the same thing are checked once (cell ids differ from run to run).
+      const key = JSON.stringify(frames).replace(/"?\bc\d+\b/g, '');
+      if (!seen.has(key)) runs.push({ set: 'languages', id: a.id, frames });
+      seen.add(key);
+    }
+  }
   if (which.includes('gate')) {
     const [G, E] = await Promise.all([src('motion/adapt/gate.ts'), src('gate/solution/engine.ts')]);
     const DIR = path.join(__dirname, '..', '..', 'src', 'gate', 'solutions');

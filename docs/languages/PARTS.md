@@ -1,23 +1,36 @@
 # One course for every language: the parts
 
-[PLAN.md](PLAN.md) split so that **one thread builds one part**. Each part owns its files, so parts in the
-same wave never edit the same file.
+[PLAN.md](PLAN.md) split so that **one thread builds one part**. Each part owns its files, so two parts
+never edit the same file.
 
 ## Order
 
-| Wave | Parts | Starts when |
-|---|---|---|
-| 0 | **1** Foundation and the gold lesson | now, alone |
-| 1 | **2** Home · **3** Values · **4** Decisions · **5** Functions | part 1 is merged and the owner likes the gold lesson |
-| 2 | **6** Collections · **7** Memory and errors · **8** Real programs · **9** C++ track | a wave 1 part finishes |
-| 3 | **10** Python · **11** Java · **12** C · **13** JavaScript | a wave 2 part finishes |
-| 4 | **14** Go · **15** Rust · **16** TypeScript · **17** C# | parts 3–8 are merged (16, 17) |
-| 5 | **18** Kotlin · **19** Swift · **20** Atlas A · **21** Atlas B | parts 3–8 are merged (18, 19); part 2 is merged (20, 21) |
-| 6 | **22** Final pass | everything else is merged |
+**Everything goes live together** (owner, 2026-12-22). Every part bases its pull requests on the launch branch
+`claude/project-thread-lh0kda`, and the Loops thread (part 1) merges them there. Nothing goes to `main` before the launch.
 
-Four parts at a time at most: more open pull requests only make each other wait for the checks. After
-part 1, a free slot takes the next part whose condition holds. Part 1 is alone because every other part
-writes in the format it creates; a mistake there would be repeated on every page.
+| Can start | Parts |
+|---|---|
+| running | **1** Format and Loops · **2** Home · **3** Values · **4** Decisions · **5** Functions · **6** Collections · **7** Memory and errors · **8** Real programs |
+| any time | the tracks: **9** C++ · **10** Python · **11** Java · **12** C · **13** JavaScript · **14** Go · **15** Rust. The atlas: **20** · **21** |
+| after the second format (below) is on the launch branch | **23** Checkpoints · **24**, **25** Practice sets · **26** Keep it and lesson health |
+| after parts 3–8 are on the launch branch | **16** TypeScript · **17** C# · **18** Kotlin · **19** Swift |
+| as soon as one part says it is finished | **27** Fresh eyes, part by part |
+| last | **22** Final pass, then the launch |
+
+### The second format (2026-12-22)
+
+Comparing the first lessons with the best courses changed the format (PLAN §5, §6, §10). Part 1 builds it; every
+other part then brings its finished topics up to it. In short:
+
+1. The first animation of a page stops once and asks what comes next (`asks`).
+2. In Break, the student taps the wrong line before running (`line`); titles and `say` don't give it away.
+3. Each `make` has two or more `slips`: common wrong programs, each with its own reply.
+4. After passing, a line on how this language's programmers write it.
+5. The bridge moves to after `make`.
+6. Picture, sentence and buttons fit the first screen.
+7. A `make` on every page, two `arrange` a stop. Minutes come from the blocks.
+
+Until it is on the launch branch, go on in the first format: nothing you write is thrown away, only added to.
 
 ## Rules for every part
 
@@ -26,12 +39,12 @@ writes in the format it creates; a mistake there would be repeated on every page
 2. Before starting, check the open pull requests so no part is built twice.
 3. **Edit only the files your part owns.** Need something from the format, a block or Nexora Motion? Open a
    small separate pull request for it named `Languages format: …`, one at a time, before using it.
-4. One topic per pull request, finished fully before the next. At most two open per part. Title:
+4. One topic per pull request, finished fully before the next, based on the launch branch. At most two open per part. Title:
    `Languages <part>: <topic>`.
 5. A rebuilt topic keeps its id, and keeps a page's id while the page teaches the same idea, so
    nobody loses their progress. Reuse the live topic's programs, questions and research; cut its prose.
-6. Meet the quality bar in PLAN §9. Merging puts it on the live site: merge only on green checks, then
-   open the page on nexoraguru.in.
+6. Meet the quality bar in PLAN §9. Write its twelve answers for each topic in your status file, with the three wrong
+   beliefs the topic beats. A no is allowed there; hiding one is not.
 7. Keep your own status in `docs/languages/status/<part number>.md` (done, open, next, problems). Nobody else edits it.
    Push work in progress often; a thread that stops must leave that file true.
 
@@ -58,9 +71,11 @@ writes in the format it creates; a mistake there would be repeated on every page
 (only what this needs), `content/languages/{registry,curriculum,langs,prog}.ts`, `path/`, `tracks/`
 (created here, then handed over), `pl-loops/`, `scripts/languages/`, the languages job in CI.
 **Also** the DSA and AI courses use the same blocks: they must look and work as before.
-**Done when** the owner has seen `pl-loops` live and said yes. That yes opens wave 1.
-
-**Pull requests**: (a) layout and loading, (b) blocks and checker, (c) `pl-loops`.
+**Then the second format** (above): the blocks, the checker, `AUTHORING.md`, `pl-loops` rebuilt in it, and one script that
+moves the bridges of finished topics. Also **Words** (PLAN §10): the tap-a-word meaning and its one list, `words.ts`; other
+parts send words in their status file. **Seen on 2026-12-22, to fix here:** at 1280 × 900 the step sentence starts at the
+bottom edge and the buttons are below it; a large empty band sits between picture and input; the C++ code in
+`pl-patterns` is cut off at the side of the animation; "Yours prints 4" is all a wrong program gets.
 
 ## Part 2 · The course home
 
@@ -69,6 +84,9 @@ template; the "Your next language" view with its "same as" marks; search, ⌘K, 
 Courses. Research note in `docs/redesign/polish/research/languages-home.md` first (owner's rule).
 **Owns** `pages/learn-ink/InkLanguages.tsx` and new files beside it, `LanguagesCoursePage.tsx`, the
 `/learn/languages` routes in `App.tsx`, its lines in `nav.ts`, `features.ts` and the sitemap.
+**Second format**: a place on the home for each stage's checkpoint, for Keep it, and *Your language on one page* (PLAN §10),
+made from the syntax cards. **Seen on 2026-12-22, to fix here:** the sidebar's Continue card says "Pl functions"
+instead of the stop's title.
 **Done when** the way from home to a stop to the next stop needs no menu, at 1280 and 360 px.
 
 ## Parts 3–8 · The path
@@ -82,8 +100,8 @@ and its topics' folders, nothing else.
 | **4 · Decide and repeat** | `pl-conditions`, `pl-if`, `pl-patterns` (new) | the smallest path part; `pl-loops` is done in part 1. Patterns: rows, columns and the rule linking them |
 | **5 · Functions** | `pl-functions`, `pl-scope`, `pl-passing`, `pl-recursion`, `pl-closures` | `pl-passing` is where languages differ most: the animation itself changes. The early door to Rust ownership opens here |
 | **6 · Collections** | `pl-arrays`, `pl-grids` (new), `pl-strings`, `pl-maps-sets`, `pl-iteration` | the shared idea only; each language's full toolbox is its Library track. C has no built-in map: say so and show what C programmers do |
-| **7 · Memory, records, errors** | `pl-memory`, `pl-structs` (new), `pl-debugging` (new), `pl-errors` (new), `pl-files` (new) | records without methods. Error messages are recorded from real compilers. Files: check what the runner's sandbox allows first |
-| **8 · Real programs** | `pl-modules` (new), `pl-testing` (new), `pl-projects` (new), `pl-next-language` (new) | the judge runs one file: modules are shown with real recorded builds. Three projects × seven languages, each in 5–8 judged steps |
+| **7 · Memory, records, errors** | `pl-memory`, `pl-structs` (new), `pl-debugging` (new), `pl-errors` (new), `pl-files` (new) | records without methods. Error messages are recorded from real compilers. Files: check what the runner's sandbox allows first. `pl-debugging` teaches one fixed way to debug: read the message, make it happen again, guess, check the guess, fix, run every test |
+| **8 · Real programs** | `pl-modules` (new), `pl-testing` (new), `pl-projects` (new), `pl-next-language` (new) | the judge runs one file: modules are shown with real recorded builds. Three projects × seven languages, each in 5–8 judged steps, ending in a check of the design and style of your own code (names, small functions, no repeats) |
 
 ## Parts 9–15 · The language tracks
 
@@ -123,15 +141,55 @@ interpreter in our checks. One without that stays unlisted, and the status file 
 free public runners for bulk checking; they ask for gentle use. Part 20 builds the shared check, so it
 starts a little before 21.
 
+## Part 23 · Checkpoints
+
+Six, one after each of stages 2 to 7 (PLAN §10): *Build it*, one useful program in four judged steps, and
+*Prove it*, ten mixed questions and two tasks without hints or labels. All in seven languages. A build uses only what the
+path has taught by then, and is a thing someone would really use. Passing first try marks the stage's stops as known,
+without hiding them.
+**Owns** `content/languages/checkpoints/<stage>/` and its page. The route and the place on the home come from part 2.
+**Done when** someone who only read the lessons fails, and someone who did the tasks passes.
+
+## Parts 24 and 25 · Practice sets
+
+Four judged problems for each stop, under its last page: two like the lesson, one that mixes in an earlier stop, one hard.
+Each with tests that catch the usual slips, three hints, two slips, and a solution in seven languages.
+
+- **24**: stages 1 to 4 (15 stops, 60 problems). Builds the block that shows a set.
+- **25**: stages 5 to 7, `pl-modules` and `pl-testing` (12 stops, 48 problems). A module or test problem is judged as one file.
+
+**Owns** `content/languages/practice/<topic>/`. Problems are our own; never copied from a site or a book.
+**Look out for**: no problem may be one of the lesson's own tasks with new numbers.
+
+## Part 26 · Keep it, and lesson health
+
+- **Keep it** (PLAN §10): what to bring back and when, from the stored attempts; the card for the home. India's day.
+- **Lesson health**: a staff page in Admin: per page and language, wrong first answers, tries per task, where people stop.
+  Counts only, no names; a page is shown only once at least ten people have used it.
+
+**Owns** `src/learn/keep.js`, `src/learn/health.js`, their routes and tests, and its own components. It records what the format
+does not store yet (which wrong option, which slip) through a format pull request.
+
+## Part 27 · Fresh eyes
+
+Reviews every finished stop, chapter, checkpoint and set against the twelve lines of PLAN §9. Someone who wrote none of it.
+It takes each lesson as a student would, in Python and in one of C, Go or Rust: answers wrongly on purpose, writes the
+tasks without the hints, covers the words and watches. It looks for what a checker can't: a true but confusing
+picture, a task that doesn't need the idea, unnatural code, a jump too big.
+**Writes** `docs/languages/review/<part>.md`: the line, the page, what is wrong, how to fix it. It changes no lesson; the part
+that wrote it fixes it, and part 27 looks again. **A topic launches only with twelve yeses.** Two threads can share this
+part: one for the path, one for the tracks.
+
 ## Part 22 · The final pass
 
-Walk the whole course as a new student in Python, then again in Go as someone who knows Python, then one
-track from start to end. Fix what jars: repeated words, one thing drawn two ways, a missing link, a slow page.
-Remove the old format, blocks nobody uses and `curriculum.ts`'s leftovers. Link the language subjects'
-skills in Courses to these lessons. Update `AGENTS.md`. Report what is live, with numbers counted, not guessed.
+After part 27. Walk the whole course as a new student in Python, then again in Go as someone who knows Python, then one
+track from start to end. Fix what only shows when it is all together: repeated words, one thing drawn two ways,
+a missing link, a slow page, a term used before its stop. Remove the old format, blocks nobody uses and
+`curriculum.ts`'s leftovers. Link the language subjects' skills in Courses to these lessons. Update `AGENTS.md`. Report what
+is there, with numbers counted, not guessed. Then the launch.
 
 ## Starting a thread
 
 > Build **part N** of the programming languages course in Gurudeep306/Nexora. Read `AGENTS.md`,
 > `docs/languages/PLAN.md`, then part N in `docs/languages/PARTS.md`, and follow them. Edit only the files your
-> part owns. One topic per pull request. Keep `docs/languages/status/<N>.md` true.
+> part owns. One topic per pull request, based on the launch branch `claude/project-thread-lh0kda`. Keep `docs/languages/status/<N>.md` true.

@@ -38,7 +38,7 @@ export function PageStepper({ page, pages, onFinish, className }: PageStepperPro
   return (
     <nav aria-label="Pages in this lesson" className={cn('lk-stepper', className)}>
       {prev ? (
-        <Button variant="ghost" size="icon-sm" aria-label={`Previous page: ${prev.title}`} render={<Link to={prev.to} />}>
+        <Button nativeButton={false} variant="ghost" size="icon-sm" aria-label={`Previous page: ${prev.title}`} render={<Link to={prev.to} />}>
           <Icon icon={ChevronLeft} size={16} />
         </Button>
       ) : (
@@ -72,7 +72,7 @@ export function PageStepper({ page, pages, onFinish, className }: PageStepperPro
         </PopoverContent>
       </Popover>
       {next ? (
-        <Button variant="ghost" size="icon-sm" aria-label={`Next page: ${next.title}`} render={<Link to={next.to} />}>
+        <Button nativeButton={false} variant="ghost" size="icon-sm" aria-label={`Next page: ${next.title}`} render={<Link to={next.to} />}>
           <Icon icon={ChevronRight} size={16} />
         </Button>
       ) : (

@@ -10,7 +10,7 @@
   Variables, output and the call stack stay beside the code (FramePlayer);
   only what belongs on the stage is converted here.
 */
-import type { Block, Field, Frame as MFrame, Link, Pointer, Region, Structure as MStructure, Tone } from '../model.ts'
+import type { Arc, Block, Field, Frame as MFrame, Link, Pointer, Region, Structure as MStructure, Tone } from '../model.ts'
 import type { Frame as TFrame, Role, Scalar, Structure as TStructure } from '../../learn/engine/types.ts'
 import { layeredLayout, type GraphPositions } from '../graphLayout.ts'
 
@@ -71,7 +71,7 @@ function array(c: Ctx, s: Extract<TStructure, { kind: 'array' }>): MStructure {
     const id = bid(s.id, x.id)
     const addr = s.address ? String(s.address.base + i * s.address.size) : undefined
     c.blocks[id] = cell(id, s.id, x.v, tone(s.roles?.[i]), {
-      under: String(i),
+      under: s.index === false ? undefined : String(i),
       caption: addr,
       level: s.bars && typeof x.v === 'number' ? Math.abs(x.v) / max : undefined,
     })
@@ -274,6 +274,47 @@ function map(c: Ctx, s: Extract<TStructure, { kind: 'map' }>): MStructure {
   return { id: s.id, kind: 'table', title: `${s.label ?? 'Map'}${more}`, columns, rows }
 }
 
+/** The ring's arrows, by how many parts it has: each leaves one station's side and lands on the next one's. */
+const RING: Record<number, (Arc | undefined)[]> = {
+  2: [{ from: [0, 0.5], to: [0, 0.5], turn: -44 }, { from: [1, 0.5], to: [1, 0.5], turn: 44 }],
+  3: [{ from: [1, 0.5], to: [0.82, 0], turn: 'h' }, undefined, { from: [0.18, 0], to: [0, 0.5], turn: 'v' }],
+  4: [{ from: [1, 0.5], to: [0.5, 0], turn: 'h' }, { from: [0.82, 1], to: [1, 0.5], turn: 'v' }, { from: [0, 0.5], to: [0.18, 1], turn: 'h' }, { from: [0.5, 0], to: [0, 0.5], turn: 'v' }],
+}
+/** The ways out and the shortcuts of a three-part ring, by the station they leave: outside the ring, or straight across it. */
+const JUMP_OUT: Record<number, Arc> = { 1: { from: [1, 0.5], to: [0.85, 1], turn: 40 }, 2: { from: [0, 0.5], to: [0.15, 1], turn: -40 } }
+const JUMP_BACK: Record<number, Arc> = { 1: { from: [0.16, 0], to: [0.9, 1], turn: 0 }, 2: { from: [0.84, 0], to: [0.1, 1], turn: 0 } }
+
+function loop(c: Ctx, s: Extract<TStructure, { kind: 'loop' }>): MStructure {
+  const id = (k: string) => bid(s.id, k)
+  const lit = (k: string): Tone => (s.at === k ? tone(s.role ?? 'active') : 'base')
+  const put = (k: string, text: string, group: string) => {
+    c.blocks[id(k)] = { id: id(k), of: s.id, shape: 'cell', group, fields: [{ key: 'v', value: text }], tone: lit(k) }
+    return id(k)
+  }
+  const order = s.parts.map((p) => put(p.id, p.text, 'station'))
+  const gates: [string, string] = [put('in', s.before, 'gate'), put('out', s.after, 'gate')]
+  const wire = (from: string, to: string, o: Partial<Link> = {}) => {
+    const key = `${s.id}~${from}>${to}`
+    c.links[key] = { id: key, from: id(from), to: id(to), directed: true, tone: s.via === `${from}>${to}` ? 'active' : 'base', ...o }
+  }
+  const n = s.parts.length
+  wire('in', s.parts[0].id)
+  s.parts.forEach((p, i) => wire(p.id, s.parts[(i + 1) % n].id, { arc: RING[Math.min(4, Math.max(2, n))][i], label: i === 0 ? s.yes : undefined }))
+  const place = (part: string) => s.parts.findIndex((p) => p.id === part)
+  for (const j of s.jumps) wire(j.from, j.to, { label: j.label, dashed: j.dashed, arc: n !== 3 ? undefined : j.to === 'out' ? JUMP_OUT[place(j.from)] : place(j.to) === 0 ? JUMP_BACK[place(j.from)] : undefined })
+  // The way out is on the side it leaves from, so its arrow never crosses the ring.
+  if (n === 3 && s.jumps.some((j) => j.to === 'out' && place(j.from) === 2)) gates.reverse()
+  let centre: string | undefined
+  if (s.counter) {
+    centre = id('counter')
+    const { name, v, was } = s.counter
+    const moved = was !== undefined && was !== v
+    c.blocks[centre] = { id: centre, of: s.id, shape: 'cell', group: 'counter', caption: name, fields: [{ key: 'v', value: fmt(v) }], tone: moved ? 'focus' : 'base', under: moved ? `was ${fmt(was)}` : undefined }
+  }
+  if (s.at) c.pointers.push({ name: `${s.id}.at`, label: s.pass ? `pass ${s.pass}` : 'here', to: id(s.at), tone: 'base' })
+  return { id: s.id, kind: 'loop', textMode: 'wrap', title: s.label, order, centre, gates, jobs: Object.fromEntries(s.parts.filter((p) => p.job).map((p) => [id(p.id), p.job!])) }
+}
+
 /**
  * The running function's variables as a Motion scope: a box per name, in
  * the order they were made. A box made or changed on this step is lit (with
@@ -338,6 +379,9 @@ export function traceFrame(f: TFrame, maxOf: Map<string, number>, spaced = new S
         break
       case 'map':
         structures.push(map(c, s))
+        break
+      case 'loop':
+        structures.push(loop(c, s))
         break
     }
   }
