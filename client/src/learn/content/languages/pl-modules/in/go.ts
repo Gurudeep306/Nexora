@@ -36,23 +36,23 @@ const pack: LangPack = {
   animations: {
     'pl-mod-split': {
       code: prog`
-// main.go                                 @start
-import "shop/prices"                    // @join
+// main.go                              @start
+import "shop/prices"                 // @join
 import "shop/report"
-amount := prices.Total(price, 3)        // @call
-report.Show(amount)                     // @print
+amount := prices.Total({=price}, 3)  // @call
+report.Show(amount)                  // @print
 
 // prices/prices.go
-func Total(price, quantity int) int {   // @total
-	amount := price * quantity
+func Total(price, n int) int {       // @total
+	amount := price * n
 	return amount + tax(amount)         // @add
 }
-func tax(amount int) int {              // @tax
+func tax(amount int) int {           // @tax
 	return amount * 5 / 100             // @later
 }
 
 // report/report.go
-func Show(amount int) {                 // @show
+func Show(amount int) {              // @show
 	fmt.Println("to pay:", amount)
 }
 `,
@@ -60,8 +60,8 @@ func Show(amount int) {                 // @show
     },
     'pl-mod-door': {
       code: prog`
-// prices/prices.go                        @start
-func tax(amount int) int {              // @inner,free
+// prices/prices.go                     @start
+func tax(amount int) int {           // @inner,free
 	return amount * 5 / 100
 }
 func Total(amount int) int {
@@ -69,41 +69,46 @@ func Total(amount int) int {
 }
 
 // main.go
-import "shop/prices"                    // @open
-fmt.Println(prices.Total(price))        // @back
-fmt.Println(prices.tax(price))          // @closed
+import "shop/prices"                 // @open
+fmt.Println(prices.Total({=price}))  // @back
+fmt.Println(prices.tax({=price}))    // @closed
 `,
       words: { main: 'main.go', prices: 'prices/prices.go', start: 'main', total: 'Total', tax: 'tax', newTax: 'vat' },
     },
     'pl-mod-build': {
       code: prog`
-// two packages: main and prices           @start
-go build                                // @two,one,join
+// two packages: main and prices     @start
+go build                          // @two,one,join
 
-// prices.go was changed                   @change
-go build                                // @again
-./shop                                  // @done
+// prices.go was changed             @change
+go build                          // @again
+./shop                            // @done
 `,
-      words: { main: 'main.go', prices: 'prices.go', mainOut: 'package main', pricesOut: 'package prices', exe: 'shop', total: 'Total', hole: 'The compiler already knows what prices offers.', join: 'The linker joins the packages into one program.', again: 'prices is compiled again, then main, because it uses prices. Every other package comes from the cache.' },
+      words: { main: 'main.go', prices: 'prices.go', mainOut: 'package main', pricesOut: 'package prices', exe: 'shop', total: 'Total', hole: 'The compiler knows what prices offers.', join: 'The linker joins the packages into one program.', again: 'prices, then main, because main uses it. The rest is cached.' },
     },
     'pl-mod-circle': {
       code: prog`
 // main.go
-import "shop/cart"                      // @start
+import "shop/cart"               // @start
 
 // cart/cart.go
-import "shop/offers"                    // @there
-func Price() int { return 200 }         // @look
-func Pay() int { return Price() - offers.Offer() }
+import "shop/offers"             // @there
+func Price() int { return 200 }  // @look
+func Pay() int {
+	return Price() -
+		offers.Offer()
+}
 
 // offers/offers.go
-import "shop/cart"                      // @back,stuck
-func Offer() int { return cart.Price() / 10 }
+import "shop/cart"               // @back,stuck
+func Offer() int {
+	return cart.Price() / 10
+}
 
 // prices/prices.go
-func Price() int { return 200 }         // @move,done
+func Price() int { return 200 }  // @move,done
 `,
-      words: { main: 'main.go', cart: 'cart/cart.go', offers: 'offers/offers.go', prices: 'prices/prices.go', sum: 'Pay', offer: 'Offer', price: 'Price', stuck: 'Which package is compiled first? Each one waits for the other. Go refuses: import cycle not allowed.' },
+      words: { main: 'main.go', cart: 'cart/cart.go', offers: 'offers/offers.go', prices: 'prices/prices.go', sum: 'Pay', offer: 'Offer', price: 'Price', stuck: 'Each waits for the other. Go refuses: import cycle not allowed.' },
     },
   },
   syntax: {

@@ -8,7 +8,7 @@ import type { Page } from '@/learn/types'
 const split: Page = {
   id: 'split',
   title: 'One file becomes three',
-  summary: 'Put things that belong together in a file, and import them where you need them.',
+  summary: 'What belongs together shares a file.',
   blocks: [
     { t: 'viz', algo: 'pl-mod-split', caption: 'The program stays the same. Only where things live changes.' },
     { t: 'syntax', id: 'import', title: 'Asking for a name from another file' },
@@ -75,7 +75,7 @@ Signs of a bad cut: every change touches three files, or a file is called \`util
 const names: Page = {
   id: 'names',
   title: 'What others may use',
-  summary: 'A module shows a few names and keeps the rest to itself.',
+  summary: 'A module shows some names, hides others.',
   blocks: [
     { t: 'viz', algo: 'pl-mod-door', caption: 'The fewer names a module shows, the more of it you can change later.' },
     { t: 'syntax', id: 'public', title: 'Open and closed names' },
@@ -140,7 +140,7 @@ Published packages say this with numbers. In **semantic versioning**, 2.4.1 mean
 const build: Page = {
   id: 'build',
   title: 'From files to a program',
-  summary: 'What the tools do with your files before the first line prints.',
+  summary: 'What happens before the first line prints.',
   blocks: [
     { t: 'viz', algo: 'pl-mod-build' },
     { t: 'syntax', id: 'tie', title: 'The line that ties a file in' },
@@ -204,8 +204,8 @@ Newer tools compare a **hash** of the content instead of the time. Then saving a
 
 const layout: Page = {
   id: 'layout',
-  title: 'Folders, circles and other people’s code',
-  summary: 'Keep the arrows going one way, and know where outside packages are listed.',
+  title: 'Folders and circles',
+  summary: 'Keep every import going one way.',
   blocks: [
     { t: 'viz', algo: 'pl-mod-circle', caption: 'When two files need each other, a third one is missing.' },
     { t: 'project', id: 'circle', title: 'The same circle, for real' },

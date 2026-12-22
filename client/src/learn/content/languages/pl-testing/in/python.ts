@@ -6,14 +6,14 @@ const pack: LangPack = {
   lang: 'python',
   animations: {
     'pl-test-guard': prog`
-# version 1                        @start
+# version 1                      @start
 def cost(weight):
-    if weight <= 500: return 40  # @v1,fix
-    if weight <= 2000: return 70
-    return 100
+  if weight <= 500: return 40  # @v1,fix
+  if weight <= 2000: return 70
+  return 100
 
-# version 2: only this line differs
-    if weight < 500: return 40   # @change,run,miss
+# version 2: one line differs
+  if weight < 500: return 40   # @change,run,miss
 
 # the tests
 check(cost(100), 40)
@@ -21,62 +21,66 @@ check(cost(middle), want)
 check(cost(3000), 100)
 `,
     'pl-test-edges': prog`
-def up_to(weight, limit):        # @start
-    if weight <= limit: return 40
-    return 70
+# limit is {=limit}                  @start
+def up_to(w):                      # @start
+  if w <= limit: return 40
+  return 70
 
-def below(weight, limit):
-    if weight < limit: return 40 # @differ
-    return 70
+def below(w):
+  if w < limit: return 40          # @differ
+  return 70
 
-for weight in range(limit - 2, limit + 3):
-    check(below(weight, limit),  # @same
-          up_to(weight, limit))
-# keep: limit - 1, limit, limit + 1   @done
+for d in range(-2, 3):
+  w = limit + d
+  check(below(w), up_to(w))        # @same
+# keep: limit, and its neighbours    @done
 `,
     'pl-test-ring': prog`
-# tests                                    @start
-check(plural(3, "pen"), "3 pens")        # @red1
-check(plural(5, "pen"), "5 pens")        # @red2
-check(plural(1, "pen"), "1 pen")         # @red3
+# tests                              @start
+check(plural(3, "pen"), "3 pens")  # @red1
+check(plural(5, "pen"), "5 pens")  # @red2
+check(plural(1, "pen"), "1 pen")   # @red3
 
 # round 1
-return "3 pens"                          # @green1,tidy1
+return "3 pens"                    # @green1,tidy1
 # round 2
-return f"{n} {word}s"                    # @green2
+return f"{n} {word}s"              # @green2
 # round 3
-if n == 1: return f"{n} {word}"          # @green3
+if n == 1: return f"{n} {word}"    # @green3
 return f"{n} {word}s"
 # tidied
-ending = "" if n == 1 else "s"           # @tidy3
-return f"{n} {word}{ending}"             # @done
+ending = "" if n == 1 else "s"     # @tidy3
+return f"{n} {word}{ending}"       # @done
 `,
     'pl-test-fresh': prog`
-cart = []                   # @shared
+cart = []                # @shared
 
 def test_1():
-    cart.extend([40, 20])   # @one
-    check(sum(cart), 60)
+  cart.extend([40, 20])  # @one
+  check(sum(cart), 60)
 
 def test_2():
-    cart.append(5)          # @two
-    check(sum(cart), 5)     # @why
+  cart.append(5)         # @two
+  check(sum(cart), 5)    # @why
 
-# better: the first line of each test
-    cart = []               # @fresh
+# better: first in each test
+  cart = []              # @fresh
 `,
     'pl-test-tool': {
       code: prog`
-class TestCost(unittest.TestCase):       # @start,find
+class TestCost(unittest.TestCase):  # @start,find
 
-    def test_small(self):                # @small
-        self.assertEqual(cost(100), 40)
+  def test_small(self):             # @small
+    self.assertEqual(
+      cost(100), 40)
 
-    def test_edge(self):                 # @edge
-        self.assertEqual(cost(500), 40)  # @report
+  def test_edge(self):              # @edge
+    self.assertEqual(               # @report
+      cost(500), 40)                # @report
 
-    def test_large(self):                # @large
-        self.assertEqual(cost(3000), 100)
+  def test_large(self):             # @large
+    self.assertEqual(
+      cost(3000), 100)
 `,
       words: {
         tool: 'python3 -m unittest',
@@ -85,7 +89,7 @@ class TestCost(unittest.TestCase):       # @start,find
         small: 'test_small',
         edge: 'test_edge',
         large: 'test_large',
-        finds: 'unittest opens files named test…, and in them every method named test_….',
+        finds: 'unittest opens files named test… and runs methods named test_….',
         report: 'The report: AssertionError: 70 != 40, and FAILED (failures=1).',
       },
     },

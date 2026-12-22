@@ -22,73 +22,84 @@ const pack: LangPack = {
   animations: {
     'pl-mod-split': {
       code: prog`
-// Main.java                                       @start
-import shop.Prices;                             // @join
+// Main.java                       @start
+import shop.Prices;             // @join
 import shop.Report;
-int amount = Prices.total(price, 3);            // @call
-Report.show(amount);                            // @print
+int amount =                    // @call
+  Prices.total({=price}, 3);    // @call
+Report.show(amount);            // @print
 
 // shop/Prices.java
-public static int total(int price, int quantity) {  // @total
-    int amount = price * quantity;
-    return amount + tax(amount);                // @add
+public static int               // @total
+    total(int price, int n) {   // @total
+  int amount = price * n;
+  return amount + tax(amount);  // @add
 }
-private static int tax(int amount) {            // @tax
-    return amount * 5 / 100;                    // @later
+private static int              // @tax
+    tax(int amount) {           // @tax
+  return amount * 5 / 100;      // @later
 }
 
 // shop/Report.java
-public static void show(int amount) {           // @show
-    System.out.println("to pay: " + amount);
+public static void              // @show
+    show(int amount) {          // @show
+  System.out.println(
+      "to pay: " + amount);
 }
 `,
       words: { main: 'Main.java', prices: 'Prices.java', report: 'Report.java', start: 'main' },
     },
     'pl-mod-door': {
       code: prog`
-// shop/Prices.java                                @start
-private static int tax(int amount) {            // @inner,free
-    return amount * 5 / 100;
+// shop/Prices.java                   @start
+private static int                 // @inner,free
+    tax(int amount) {              // @inner,free
+  return amount * 5 / 100;
 }
-public static int total(int amount) {
-    return amount + tax(amount);
+public static int
+    total(int amount) {
+  return amount + tax(amount);
 }
 
 // Main.java
-import shop.Prices;                             // @open
-System.out.println(Prices.total(price));        // @back
-System.out.println(Prices.tax(price));          // @closed
+import shop.Prices;                // @open
+int pay = Prices.total({=price});  // @back
+int t = Prices.tax({=price});      // @closed
 `,
       words: { main: 'Main.java', prices: 'Prices.java', start: 'main', tax: 'tax', newTax: 'vat' },
     },
     'pl-mod-build': {
       code: prog`
-// Main.java and shop/Prices.java                  @start
-javac Main.java shop/Prices.java                // @one,two
-java Main                                       // @join
+// Main.java and shop/Prices.java     @start
+javac Main.java shop/Prices.java   // @one,two
+java Main                          // @join
 
-// Prices.java was changed                         @change
-javac shop/Prices.java                          // @again
-java Main                                       // @done
+// Prices.java was changed            @change
+javac shop/Prices.java             // @again
+java Main                          // @done
 `,
-      words: { main: 'Main.java', prices: 'Prices.java', mainOut: 'Main.class', pricesOut: 'Prices.class', exe: 'JVM', total: 'total', hole: 'It only notes a name: Prices.total.', join: 'No linker: the JVM starts Main.class, and loads Prices.class when it is first used.' },
+      words: { main: 'Main.java', prices: 'Prices.java', mainOut: 'Main.class', pricesOut: 'Prices.class', exe: 'JVM', total: 'total', hole: 'It only notes a name: Prices.total.', join: 'No linker: the JVM loads Prices.class when it is first used.' },
     },
     'pl-mod-circle': {
       code: prog`
 // Main.java
-Cart.pay();                                     // @start
+Cart.pay();                         // @start
 
 // Cart.java
-static int pay() { return price() - Offers.offer(); }  // @there
-static int price() { return 200; }              // @look
+static int pay() {                  // @there
+  return price() - Offers.offer();  // @there
+}
+static int price() { return 200; }  // @look
 
 // Offers.java
-static int offer() { return Cart.price() / 10; }  // @back,stuck
+static int offer() {                // @back,stuck
+  return Cart.price() / 10;         // @back,stuck
+}
 
 // Prices.java
-static int price() { return 200; }              // @move,done
+static int price() { return 200; }  // @move,done
 `,
-      words: { main: 'Main.java', cart: 'Cart.java', offers: 'Offers.java', prices: 'Prices.java', stuck: 'It builds, but neither class can be used, tested or understood without the other.' },
+      words: { main: 'Main.java', cart: 'Cart.java', offers: 'Offers.java', prices: 'Prices.java', stuck: 'It builds, but neither class can be used or tested without the other.' },
     },
   },
   syntax: {

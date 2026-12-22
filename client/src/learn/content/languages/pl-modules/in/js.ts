@@ -18,23 +18,25 @@ const pack: LangPack = {
   animations: {
     'pl-mod-split': {
       code: prog`
-// main.mjs                                  @start
-import { total } from './prices.mjs'      // @join
-import { show } from './report.mjs'
-const amount = total(price, 3)            // @call
-show(amount)                              // @print
+// main.mjs                           @start
+import { total }                   // @join
+  from './prices.mjs'              // @join
+import { show }
+  from './report.mjs'
+const amount = total({=price}, 3)  // @call
+show(amount)                       // @print
 
 // prices.mjs
-export function total(price, quantity) {  // @total
-  const amount = price * quantity
-  return amount + tax(amount)             // @add
+export function total(price, n) {  // @total
+  const amount = price * n
+  return amount + tax(amount)      // @add
 }
-function tax(amount) {                    // @tax
-  return Math.floor(amount * 5 / 100)     // @later
+function tax(amount) {             // @tax
+  return Math.floor(amount / 20)   // @later
 }
 
 // report.mjs
-export function show(amount) {            // @show
+export function show(amount) {     // @show
   console.log('to pay:', amount)
 }
 `,
@@ -42,56 +44,62 @@ export function show(amount) {            // @show
     },
     'pl-mod-door': {
       code: prog`
-// prices.mjs                                @start
-function tax(amount) {                    // @inner,free
-  return Math.floor(amount * 5 / 100)
+// prices.mjs                          @start
+function tax(amount) {              // @inner,free
+  return Math.floor(amount / 20)
 }
 export function total(amount) {
   return amount + tax(amount)
 }
 
 // main.mjs
-import { total } from './prices.mjs'      // @open
-console.log(total(price))                 // @back
-import { tax } from './prices.mjs'        // @closed
+import { total }                    // @open
+  from './prices.mjs'               // @open
+console.log(total({=price}))        // @back
+import { tax } from './prices.mjs'  // @closed
 `,
       words: { main: 'main.mjs', prices: 'prices.mjs', start: 'main', tax: 'tax', newTax: 'vat' },
     },
     'pl-mod-build': {
       code: prog`
 // main.mjs
-import { show } from './report.mjs'       // @start
-import { total } from './prices.mjs'      // @again
-show(total(40, 3))                        // @go
+import { show }                     // @start
+  from './report.mjs'               // @start
+import { total }                    // @again
+  from './prices.mjs'               // @again
+show(total(40, 3))                  // @go
 
 // report.mjs
-import { total } from './prices.mjs'      // @report
-export function show(amount) { … }        // @keep2
+import { total }                    // @report
+  from './prices.mjs'               // @report
+export function show(amount) { … }  // @keep2
 
 // prices.mjs
-console.log('prices ready')               // @prices
-export function total(price, n) { … }     // @keep
+console.log('prices ready')         // @prices
+export function total(p, n) { … }   // @keep
 `,
       words: { main: 'main.mjs', prices: 'prices.mjs', report: 'report.mjs' },
     },
     'pl-mod-circle': {
       code: prog`
 // main.mjs
-import { pay } from './cart.mjs'          // @start
+import { pay } from './cart.mjs'    // @start
 
 // cart.mjs
-import { offer } from './offers.mjs'      // @there
-export const price = 200                  // @look
-export const pay = () => price - offer
+import { offer }                    // @there
+  from './offers.mjs'               // @there
+export const price = 200            // @look
+export const pay =
+  () => price - offer
 
 // offers.mjs
-import { price } from './cart.mjs'        // @back,stuck
+import { price } from './cart.mjs'  // @back,stuck
 export const offer = price / 10
 
 // prices.mjs
-export const price = 200                  // @move,done
+export const price = 200            // @move,done
 `,
-      words: { main: 'main.mjs', cart: 'cart.mjs', offers: 'offers.mjs', prices: 'prices.mjs', stuck: 'offers.mjs runs first and reads price, but cart.mjs has not run yet. The name exists and has no value: ReferenceError.' },
+      words: { main: 'main.mjs', cart: 'cart.mjs', offers: 'offers.mjs', prices: 'prices.mjs', stuck: 'offers.mjs reads price before cart.mjs has run: ReferenceError.' },
     },
   },
   syntax: {

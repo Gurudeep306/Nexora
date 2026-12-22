@@ -6,15 +6,15 @@ const pack: LangPack = {
   lang: 'java',
   animations: {
     'pl-test-guard': prog`
-// version 1                          @start
+// version 1                        @start
 static int cost(int weight) {
-    if (weight <= 500) return 40;  // @v1,fix
-    if (weight <= 2000) return 70;
-    return 100;
+  if (weight <= 500) return 40;  // @v1,fix
+  if (weight <= 2000) return 70;
+  return 100;
 }
 
-// version 2: only this line differs
-    if (weight < 500) return 40;   // @change,run,miss
+// version 2: one line differs
+  if (weight < 500) return 40;   // @change,run,miss
 
 // the tests
 check(cost(100), 40);
@@ -22,63 +22,67 @@ check(cost(middle), want);
 check(cost(3000), 100);
 `,
     'pl-test-edges': prog`
-static int upTo(int weight, int limit) { // @start
-    return weight <= limit ? 40 : 70;
+// limit is {=limit}                   @start
+static int upTo(int w) {            // @start
+  return w <= limit ? 40 : 70;
 }
-static int below(int weight, int limit) {
-    return weight < limit ? 40 : 70;     // @differ
+static int below(int w) {
+  return w < limit ? 40 : 70;       // @differ
 }
 
-for (int w = limit - 2; w <= limit + 2; w++) {
-    check(below(w, limit), upTo(w, limit)); // @same
+for (int d = -2; d <= 2; d++) {
+  int w = limit + d;
+  check(below(w), upTo(w));         // @same
 }
-// keep: limit - 1, limit, limit + 1   @done
+// keep: limit, and its neighbours     @done
 `,
     'pl-test-ring': prog`
-// tests                                   @start
-check(plural(3, "pen"), "3 pens");      // @red1
-check(plural(5, "pen"), "5 pens");      // @red2
-check(plural(1, "pen"), "1 pen");       // @red3
+// tests                               @start
+check(plural(3, "pen"), "3 pens");  // @red1
+check(plural(5, "pen"), "5 pens");  // @red2
+check(plural(1, "pen"), "1 pen");   // @red3
 
 // round 1
-return "3 pens";                        // @green1,tidy1
+return "3 pens";                    // @green1,tidy1
 // round 2
-return n + " " + word + "s";            // @green2
+return n + " " + word + "s";        // @green2
 // round 3
-if (n == 1) return n + " " + word;      // @green3
+if (n == 1) return n + " " + word;  // @green3
 return n + " " + word + "s";
 // tidied
-String ending = n == 1 ? "" : "s";      // @tidy3
-return n + " " + word + ending;         // @done
+String ending = n == 1 ? "" : "s";  // @tidy3
+return n + " " + word + ending;     // @done
 `,
     'pl-test-fresh': prog`
-static List<Integer> cart = new ArrayList<>(); // @shared
+static List<Integer> cart =      // @shared
+    new ArrayList<>();           // @shared
 
 @Test void one() {
-    cart.addAll(List.of(40, 20));   // @one
-    check(sum(cart), 60);
+  cart.addAll(List.of(40, 20));  // @one
+  check(sum(cart), 60);
 }
 @Test void two() {
-    cart.add(5);                    // @two
-    check(sum(cart), 5);            // @why
+  cart.add(5);                   // @two
+  check(sum(cart), 5);           // @why
 }
 
-// better: the first line of each test
-    var cart = new ArrayList<Integer>();       // @fresh
+// better: first in each test
+  List<Integer> cart =           // @fresh
+      new ArrayList<>();         // @fresh
 `,
     'pl-test-tool': {
       code: prog`
-class PricesTest {                         // @start,find
+class PricesTest {                // @start,find
 
-    @Test void small() {                   // @small
-        assertEquals(40, Prices.cost(100));
-    }
-    @Test void edge() {                    // @edge
-        assertEquals(40, Prices.cost(500)); // @report
-    }
-    @Test void large() {                   // @large
-        assertEquals(100, Prices.cost(3000));
-    }
+  @Test void small() {            // @small
+    assertEquals(40, cost(100));
+  }
+  @Test void edge() {             // @edge
+    assertEquals(40, cost(500));  // @report
+  }
+  @Test void large() {            // @large
+    assertEquals(100, cost(3000));
+  }
 }
 `,
       words: {
@@ -89,7 +93,7 @@ class PricesTest {                         // @start,find
         edge: 'edge()',
         large: 'large()',
         finds: 'JUnit looks through the test classes for methods marked @Test.',
-        report: 'The report: expected: <40> but was: <70>, and Tests run: 3, Failures: 1.',
+        report: 'It reports: expected: <40> but was: <70>, Failures: 1.',
       },
     },
   },

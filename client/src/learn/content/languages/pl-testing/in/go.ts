@@ -6,15 +6,15 @@ const pack: LangPack = {
   lang: 'go',
   animations: {
     'pl-test-guard': prog`
-// version 1                         @start
-func cost(weight int) int {
-	if weight <= 500 { return 40 }  // @v1,fix
-	if weight <= 2000 { return 70 }
+// version 1                        @start
+func cost(w int) int {
+	if w <= 500 { return 40 }  // @v1,fix
+	if w <= 2000 { return 70 }
 	return 100
 }
 
-// version 2: only this line differs
-	if weight < 500 { return 40 }   // @change,run,miss
+// version 2: one line differs
+	if w < 500 { return 40 }   // @change,run,miss
 
 // the tests
 check(t, cost(100), 40)
@@ -22,68 +22,78 @@ check(t, cost(middle), want)
 check(t, cost(3000), 100)
 `,
     'pl-test-edges': prog`
-func upTo(weight, limit int) int {   // @start
-	if weight <= limit { return 40 }
+// limit is {=limit}                   @start
+func upTo(w int) int {              // @start
+	if w <= limit { return 40 }
 	return 70
 }
-func below(weight, limit int) int {
-	if weight < limit { return 40 }  // @differ
+func below(w int) int {
+	if w < limit { return 40 }         // @differ
 	return 70
 }
 
-for w := limit - 2; w <= limit+2; w++ {
-	check(t, below(w, limit),        // @same
-		upTo(w, limit))
+for d := -2; d <= 2; d++ {
+	w := limit + d
+	check(t, below(w), upTo(w))        // @same
 }
-// keep: limit - 1, limit, limit + 1   @done
+// keep: limit, and its neighbours     @done
 `,
     'pl-test-ring': prog`
-// tests                                        @start
-check(t, plural(3, "pen"), "3 pens")         // @red1
-check(t, plural(5, "pen"), "5 pens")         // @red2
-check(t, plural(1, "pen"), "1 pen")          // @red3
+// tests                             @start
+check(t, plural(3, "pen"),        // @red1
+      "3 pens")                   // @red1
+check(t, plural(5, "pen"),        // @red2
+      "5 pens")                   // @red2
+check(t, plural(1, "pen"),        // @red3
+      "1 pen")                    // @red3
 
 // round 1
-return "3 pens"                              // @green1,tidy1
+return "3 pens"                   // @green1,tidy1
 // round 2
-return fmt.Sprintf("%d %ss", n, word)        // @green2
+return fmt.Sprintf("%d %ss",      // @green2
+  n, word)                        // @green2
 // round 3
-if n == 1 { return "1 " + word }             // @green3
-return fmt.Sprintf("%d %ss", n, word)
+if n == 1 { return "1 " + word }  // @green3
+return fmt.Sprintf("%d %ss",
+  n, word)
 // tidied
-if n != 1 { word += "s" }                    // @tidy3
-return fmt.Sprintf("%d %s", n, word)         // @done
+if n != 1 { word += "s" }         // @tidy3
+return fmt.Sprintf("%d %s",       // @done
+  n, word)                        // @done
 `,
     'pl-test-fresh': prog`
-var cart []int                    // @shared
+var cart []int                // @shared
 
 func TestOne(t *testing.T) {
-	cart = append(cart, 40, 20)   // @one
+	cart = append(cart, 40, 20)  // @one
 	check(t, sum(cart), 60)
 }
 func TestTwo(t *testing.T) {
-	cart = append(cart, 5)        // @two
-	check(t, sum(cart), 5)        // @why
+	cart = append(cart, 5)       // @two
+	check(t, sum(cart), 5)       // @why
 }
 
-// better: the first line of each test
-	var cart []int                // @fresh
+// better: first in each test
+	var cart []int               // @fresh
 `,
     'pl-test-tool': {
       code: prog`
-func TestSmall(t *testing.T) {            // @start,find,small
-	if got := cost(100); got != 40 {
-		t.Errorf("got %d, want 40", got)
+func TestSmall(t *testing.T) {  // @start,find,small
+	g := cost(100)
+	if g != 40 {
+		t.Errorf("%d, not 40", g)
 	}
 }
-func TestEdge(t *testing.T) {             // @edge
-	if got := cost(500); got != 40 {
-		t.Errorf("got %d, want 40", got) // @report
+func TestEdge(t *testing.T) {   // @edge
+	g := cost(500)
+	if g != 40 {
+		t.Errorf("%d, not 40", g)   // @report
 	}
 }
-func TestLarge(t *testing.T) {            // @large
-	if got := cost(3000); got != 100 {
-		t.Errorf("got %d, want 100", got)
+func TestLarge(t *testing.T) {  // @large
+	g := cost(3000)
+	if g != 100 {
+		t.Errorf("%d, not 100", g)
 	}
 }
 `,
@@ -94,7 +104,7 @@ func TestLarge(t *testing.T) {            // @large
         small: 'TestSmall',
         edge: 'TestEdge',
         large: 'TestLarge',
-        finds: 'go test opens every file ending in _test.go, and in them every function named Test….',
+        finds: 'go test opens files ending in _test.go and runs functions Test….',
         report: 'The report: --- FAIL: TestEdge, and your own message: got 70, want 40.',
       },
     },

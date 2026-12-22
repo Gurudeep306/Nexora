@@ -76,7 +76,7 @@ export const edges: Algorithm = {
         G.keep('removed')
         const a = w <= limit ? 40 : 70
         const b = w < limit ? 40 : 70
-        if (w === limit) t.ask({ q: `Now ${limit} itself. Do they agree?`, answer: 'No', wrong: ['Yes, both say 40', 'Yes, both say 70'] })
+        if (w === limit) t.ask({ q: `Now ${limit}. "up to" says 40. And "below"?`, answer: '70', wrong: ['40'] })
         G.set(0, c, a)
         G.set(1, c, b)
         G.role(1, c, a === b ? 'active' : 'removed')
@@ -119,7 +119,7 @@ export const ring: Algorithm = {
       t.step('green1', 'The least that passes: always give back "3 pens". Really!')
       R.go('tidy')
       t.step('tidy1', 'Nothing to tidy yet.')
-      t.ask({ q: 'Which test shows that plural is not finished?', answer: 'plural(5, "pen")', wrong: ['plural(3, "pen") once more'], why: 'It would answer "3 pens" to five as well.' })
+      t.ask({ q: 'Which number shows that it is not finished?', answer: '5', wrong: ['3'], why: 'It would answer "3 pens" to five as well.' })
       R.pass(2).go('red', 'removed').count(2)
       t.step('red2', 'The next test: 5 pens. The answer is "3 pens". Red.')
       R.go('green', 'found')
@@ -205,7 +205,7 @@ export const tool: Algorithm = {
     return trace((t) => {
       const F = t.files('files', [{ id: 'tool', name: 'You type' }, { id: 'tests', name: w.tests }, { id: 'code', name: w.code }])
       F.put('run', w.tool, 'tool').put('small', w.small, 'tests').put('edge', w.edge, 'tests').put('large', w.large, 'tests').put('cost', w.cost, 'code')
-      t.step('start', 'The program in one file, its tests in another. The program knows nothing about them.')
+      t.step('start', 'The program is in one file, its tests in another.')
       F.role('run', 'active')
       t.step('find', w.finds)
       /** One test at a time: the arrows of the last one go, its result stays. */

@@ -6,15 +6,15 @@ const pack: LangPack = {
   lang: 'c',
   animations: {
     'pl-test-guard': prog`
-// version 1                         @start
+// version 1                        @start
 int cost(int weight) {
-    if (weight <= 500) return 40; // @v1,fix
-    if (weight <= 2000) return 70;
-    return 100;
+  if (weight <= 500) return 40;  // @v1,fix
+  if (weight <= 2000) return 70;
+  return 100;
 }
 
-// version 2: only this line differs
-    if (weight < 500) return 40;  // @change,run,miss
+// version 2: one line differs
+  if (weight < 500) return 40;   // @change,run,miss
 
 // the tests
 check(cost(100), 40);
@@ -22,63 +22,71 @@ check(cost(middle), want);
 check(cost(3000), 100);
 `,
     'pl-test-edges': prog`
-int up_to(int weight, int limit) {    // @start
-    return weight <= limit ? 40 : 70;
+// limit is {=limit}                   @start
+int up_to(int w) {                  // @start
+  return w <= limit ? 40 : 70;
 }
-int below(int weight, int limit) {
-    return weight < limit ? 40 : 70;  // @differ
+int below(int w) {
+  return w < limit ? 40 : 70;       // @differ
 }
 
-for (int w = limit - 2; w <= limit + 2; w++) {
-    check(below(w, limit), up_to(w, limit)); // @same
+for (int d = -2; d <= 2; d++) {
+  int w = limit + d;
+  check(below(w), up_to(w));        // @same
 }
-// keep: limit - 1, limit, limit + 1   @done
+// keep: limit, and its neighbours     @done
 `,
     'pl-test-ring': prog`
-// tests: plural writes its text into out      @start
-check(plural(out, 3, "pen"), "3 pens");     // @red1
-check(plural(out, 5, "pen"), "5 pens");     // @red2
-check(plural(out, 1, "pen"), "1 pen");      // @red3
+// tests (the text goes into out)     @start
+check(plural(out, 3, "pen"),       // @red1
+      "3 pens");                   // @red1
+check(plural(out, 5, "pen"),       // @red2
+      "5 pens");                   // @red2
+check(plural(out, 1, "pen"),       // @red3
+      "1 pen");                    // @red3
 
 // round 1
-strcpy(out, "3 pens");                      // @green1,tidy1
+strcpy(out, "3 pens");             // @green1,tidy1
 // round 2
-sprintf(out, "%d %ss", n, word);            // @green2
+sprintf(out, "%d %ss", n, word);   // @green2
 // round 3
-if (n == 1) sprintf(out, "%d %s", n, word); // @green3
-else sprintf(out, "%d %ss", n, word);
+if (n == 1)                        // @green3
+  sprintf(out, "%d %s", n, word);  // @green3
+else                               // @green3
+  sprintf(out, "%d %ss", n, word);
 // tidied
-const char *ending = n == 1 ? "" : "s";     // @tidy3
-sprintf(out, "%d %s%s", n, word, ending);   // @done
+char *end = n == 1 ? "" : "s";     // @tidy3
+sprintf(out, "%d %s%s",            // @done
+        n, word, end);             // @done
 `,
     'pl-test-fresh': prog`
-struct cart cart;             // @shared
+struct cart cart;          // @shared
 
 void test_1(void) {
-    add(&cart, 40);           // @one
-    add(&cart, 20);
-    check(total(&cart), 60);
+  add(&cart, 40);          // @one
+  add(&cart, 20);
+  check(total(&cart), 60);
 }
 void test_2(void) {
-    add(&cart, 5);            // @two
-    check(total(&cart), 5);   // @why
+  add(&cart, 5);           // @two
+  check(total(&cart), 5);  // @why
 }
 
-// better: the first line of each test
-    struct cart cart = {0};   // @fresh
+// better: first in each test
+  struct cart cart = {0};  // @fresh
 `,
     'pl-test-tool': {
       code: prog`
-int main(void) {               // @start,find
+int main(void) {            // @start,find
 
-    // small                      @small
-    assert(cost(100) == 40);
+  // small                     @small
+  assert(cost(100) == 40);
 
-    // edge                       @edge
-    assert(cost(500) == 40);   // @stop,report
+  // edge                      @edge
+  assert(cost(500) == 40);  // @stop,report
 
-    // large                      @large
-    assert(cost(3000) == 100);
+  // large                     @large
+  assert(cost(3000) == 100);
 }
 `,
       words: {
@@ -91,7 +99,7 @@ int main(void) {               // @start,find
         finds: 'C has no test tool of its own. The tests are a small program with its own main.',
         stops: 'yes',
         why: 'assert ends the whole program. What large would have said, nobody knows.',
-        report: 'The report: one line with the file, the line and the check that failed. Test frameworks such as Unity go on instead.',
+        report: 'The report: the file, the line and the check. Tools such as Unity go on instead.',
       },
     },
   },

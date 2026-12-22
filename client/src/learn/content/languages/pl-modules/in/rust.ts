@@ -19,75 +19,81 @@ const pack: LangPack = {
   animations: {
     'pl-mod-split': {
       code: prog`
-// main.rs                                    @start
-mod prices;                                // @join
+// main.rs                        @start
+mod prices;                    // @join
 mod report;
-let amount = prices::total(price, 3);      // @call
-report::show(amount);                      // @print
+let amount =                   // @call
+  prices::total({=price}, 3);  // @call
+report::show(amount);          // @print
 
 // prices.rs
-pub fn total(price: i32, quantity: i32) -> i32 {  // @total
-    let amount = price * quantity;
-    amount + tax(amount)                   // @add
+pub fn total(price: i32,       // @total
+             n: i32) -> i32 {  // @total
+  let amount = price * n;
+  amount + tax(amount)         // @add
 }
-fn tax(amount: i32) -> i32 {               // @tax
-    amount * 5 / 100                       // @later
+fn tax(amount: i32) -> i32 {   // @tax
+  amount * 5 / 100             // @later
 }
 
 // report.rs
-pub fn show(amount: i32) {                 // @show
-    println!("to pay: {amount}");
+pub fn show(amount: i32) {     // @show
+  println!("to pay: {amount}");
 }
 `,
       words: { main: 'main.rs', prices: 'prices.rs', report: 'report.rs', start: 'main' },
     },
     'pl-mod-door': {
       code: prog`
-// prices.rs                                  @start
-fn tax(amount: i32) -> i32 {               // @inner,free
-    amount * 5 / 100
+// prices.rs                           @start
+fn tax(amount: i32) -> i32 {        // @inner,free
+  amount * 5 / 100
 }
 pub fn total(amount: i32) -> i32 {
-    amount + tax(amount)
+  amount + tax(amount)
 }
 
 // main.rs
-mod prices;                                // @open
-println!("{}", prices::total(price));      // @back
-println!("{}", prices::tax(price));        // @closed
+mod prices;                         // @open
+let pay = prices::total({=price});  // @back
+let t = prices::tax({=price});      // @closed
 `,
       words: { main: 'main.rs', prices: 'prices.rs', start: 'main', tax: 'tax', newTax: 'vat' },
     },
     'pl-mod-build': {
       code: prog`
-// main.rs and prices.rs                      @start
-mod prices;            // in main.rs          @one
-cargo build                                // @two,join
+// main.rs and prices.rs          @start
+mod prices;     // in main.rs  // @one
+cargo build                    // @two,join
 
-// prices.rs was changed                      @change
-cargo build                                // @again
-./shop                                     // @done
+// prices.rs was changed          @change
+cargo build                    // @again
+./shop                         // @done
 `,
       words: { main: 'main.rs', prices: 'prices.rs', mainOut: 'the crate', exe: 'shop' },
     },
     'pl-mod-circle': {
       code: prog`
 // main.rs
-println!("{}", cart::pay());               // @start
+println!("{}", cart::pay());   // @start
 
 // cart.rs
-use crate::offers;                         // @there
-pub fn price() -> i32 { 200 }              // @look
-pub fn pay() -> i32 { price() - offers::offer() }
+use crate::offers;             // @there
+pub fn price() -> i32 { 200 }  // @look
+pub fn pay() -> i32 {
+  price() - offers::offer()
+}
 
 // offers.rs
-use crate::cart;                           // @back,stuck
-pub fn offer() -> i32 { cart::price() / 10 }
+use crate::cart;               // @back,stuck
+pub fn offer() -> i32 {
+  cart::price() / 10
+}
 
 // prices.rs
-pub fn price() -> i32 { 200 }              // @move,done
+pub fn price() -> i32 { 200 }  // @move,done
 `,
-      words: { main: 'main.rs', cart: 'cart.rs', offers: 'offers.rs', prices: 'prices.rs', stuck: 'Inside one crate it builds, but neither file can be used, tested or understood without the other.' },
+      words: { main: 'main.rs', cart: 'cart.rs', offers: 'offers.rs', prices: 'prices.rs', stuck: 'It builds, but neither file can be used or tested without the other.' },
     },
   },
   syntax: {

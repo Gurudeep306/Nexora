@@ -16,75 +16,76 @@ const pack: LangPack = {
   animations: {
     'pl-mod-split': {
       code: prog`
-# main.py                      @start
-from prices import total     # @join
+# main.py                        @start
+from prices import total       # @join
 from report import show
-amount = total(price, 3)     # @call
-show(amount)                 # @print
+amount = total({=price}, 3)    # @call
+show(amount)                   # @print
 
 # prices.py
-def total(price, quantity):  # @total
-    amount = price * quantity
-    return amount + tax(amount)   # @add
-def tax(amount):             # @tax
-    return amount * 5 // 100 # @later
+def total(price, n):           # @total
+  amount = price * n
+  return amount + tax(amount)  # @add
+def tax(amount):               # @tax
+  return amount * 5 // 100     # @later
 
 # report.py
-def show(amount):            # @show
-    print("to pay:", amount)
+def show(amount):              # @show
+  print("to pay:", amount)
 `,
       words: { main: 'main.py', prices: 'prices.py', report: 'report.py', start: 'main' },
     },
     'pl-mod-door': {
       code: prog`
-# prices.py                    @start
-def _tax(amount):            # @inner,free
-    return amount * 5 // 100
+# prices.py                 @start
+def _tax(amount):         # @inner,free
+  return amount * 5 // 100
 def total(amount):
-    return amount + _tax(amount)
+  return amount + _tax(amount)
 
 # main.py
-from prices import total     # @open
-print(total(price))          # @back
-from prices import _tax      # @closed
+from prices import total  # @open
+print(total({=price}))    # @back
+from prices import _tax   # @closed
 `,
       words: { main: 'main.py', prices: 'prices.py', start: 'main', tax: '_tax', newTax: '_vat' },
     },
     'pl-mod-build': {
       code: prog`
 # main.py
-from report import show      # @start
-from prices import total     # @again
-show(total(40, 3))           # @go
+from report import show   # @start
+from prices import total  # @again
+show(total(40, 3))        # @go
 
 # report.py
-from prices import total     # @report
-def show(amount): ...        # @keep2
+from prices import total  # @report
+def show(amount): ...     # @keep2
 
 # prices.py
-print("prices ready")        # @prices
-def total(price, n): ...     # @keep
+print("prices ready")     # @prices
+def total(price, n): ...  # @keep
 `,
       words: { main: 'main.py', prices: 'prices.py', report: 'report.py' },
     },
     'pl-mod-circle': {
       code: prog`
 # main.py
-from cart import pay         # @start
+from cart import pay      # @start
 
 # cart.py
-from offers import offer     # @there
-def price(): return 200      # @look
-def pay(): return price() - offer()
+from offers import offer  # @there
+def price(): return 200   # @look
+def pay():
+  return price() - offer()
 
 # offers.py
-from cart import price       # @back,stuck
+from cart import price    # @back,stuck
 def offer(): return price() // 10
 
 # prices.py
-def price(): return 200      # @move,done
+def price(): return 200   # @move,done
 `,
-      words: { main: 'main.py', cart: 'cart.py', offers: 'offers.py', prices: 'prices.py', stuck: 'cart.py is half loaded when offers.py asks it for price. The name is not there yet: ImportError.' },
+      words: { main: 'main.py', cart: 'cart.py', offers: 'offers.py', prices: 'prices.py', stuck: 'cart.py is only half loaded, so price is not there yet: ImportError.' },
     },
   },
   syntax: {

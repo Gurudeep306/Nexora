@@ -9,7 +9,7 @@ import type { Page } from '@/learn/types'
 const guard: Page = {
   id: 'guard',
   title: 'Tests that stand guard',
-  summary: 'You write a test once. It checks every later version of the program for you.',
+  summary: 'Write it once, and it checks every version.',
   blocks: [
     { t: 'viz', algo: 'pl-test-guard', caption: 'Now type 499 for the middle test, and run it again.' },
     { t: 'syntax', id: 'check', title: 'One check' },
@@ -74,7 +74,7 @@ So a good test is one that *could* fail. If you can’t think of a mistake it wo
 const edges: Page = {
   id: 'edges',
   title: 'Where mistakes hide',
-  summary: 'A few numbers chosen well find more than a thousand chosen anyhow.',
+  summary: 'Three good numbers beat a thousand others.',
   blocks: [
     { t: 'viz', algo: 'pl-test-edges', caption: 'Two versions, thousands of weights, and one place to look.' },
     {
@@ -139,7 +139,7 @@ A **property test** goes further. You give a rule that must always hold, such as
 const first: Page = {
   id: 'first',
   title: 'The test comes first',
-  summary: 'Write a test that fails, make it pass, tidy up. Then the next one.',
+  summary: 'See it fail, make it pass, tidy up.',
   blocks: [
     { t: 'viz', algo: 'pl-test-ring', caption: 'Small rounds. After each one you have a program that works.' },
     { t: 'syntax', id: 'texts', title: 'Is this the text I wanted?' },
@@ -202,7 +202,7 @@ It works best when you know what the answer should be. When you are still explor
 const fresh: Page = {
   id: 'fresh',
   title: 'Every test starts fresh',
-  summary: 'A test must not depend on what another test left behind.',
+  summary: 'No test may need what another left behind.',
   blocks: [
     { t: 'viz', algo: 'pl-test-fresh', caption: 'Let test 2 go first. Which one fails now?' },
     { t: 'syntax', id: 'setup', title: 'A new cart for each test' },
@@ -265,7 +265,7 @@ The cure is the same each time: hand the thing in. A function \`greet(hour)\` ca
 const tools: Page = {
   id: 'tools',
   title: 'The real tools',
-  summary: 'One command finds every test, runs it, and says what is wrong.',
+  summary: 'One command finds and runs every test.',
   blocks: [
     { t: 'viz', algo: 'pl-test-tool' },
     { t: 'syntax', id: 'tool', title: 'A test the tool can find' },

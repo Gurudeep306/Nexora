@@ -36,78 +36,82 @@ const pack: LangPack = {
   animations: {
     'pl-mod-split': {
       code: prog`
-// main.c                                @start
-#include "prices.h"                   // @join
+// main.c                              @start
+#include "prices.h"                 // @join
 #include "report.h"
 int main(void) {
-    int amount = total(price, 3);     // @call
-    show(amount);                     // @print
+  int amount = total({=price}, 3);  // @call
+  show(amount);                     // @print
 }
 
 // prices.c
-int total(int price, int quantity) {  // @total
-    int amount = price * quantity;
-    return amount + tax(amount);      // @add
+int total(int price, int n) {       // @total
+  int amount = price * n;
+  return amount + tax(amount);      // @add
 }
-static int tax(int amount) {          // @tax
-    return amount * 5 / 100;          // @later
+static int tax(int amount) {        // @tax
+  return amount * 5 / 100;          // @later
 }
 
 // report.c
-void show(int amount) {               // @show
-    printf("to pay: %d\n", amount);
+void show(int amount) {             // @show
+  printf("to pay: %d\n", amount);
 }
 `,
       words: { main: 'main.c', prices: 'prices.c', report: 'report.c', start: 'main' },
     },
     'pl-mod-door': {
       code: prog`
-// prices.c                              @start
-static int tax(int amount) {          // @inner,free
-    return amount * 5 / 100;
+// prices.c                       @start
+static int tax(int amount) {   // @inner,free
+  return amount * 5 / 100;
 }
 int total(int amount) {
-    return amount + tax(amount);
+  return amount + tax(amount);
 }
 
 // main.c
-int total(int amount);                // @open
-printf("%d\n", total(price));         // @back
-int tax(int amount);                  // @closed
+int total(int amount);         // @open
+printf("%d\n", total({=price})); // @back
+int tax(int amount);           // @closed
 `,
       words: { main: 'main.c', prices: 'prices.c', start: 'main', tax: 'tax', newTax: 'vat' },
     },
     'pl-mod-build': {
       code: prog`
-// two files: main.c and prices.c        @start
-gcc -c main.c                         // @one
-gcc -c prices.c                       // @two
-gcc main.o prices.o -o shop           // @join
+// two files: main.c and prices.c     @start
+gcc -c main.c                      // @one
+gcc -c prices.c                    // @two
+gcc main.o prices.o -o shop        // @join
 
-// prices.c was changed                  @change
-gcc -c prices.c                       // @again
-gcc main.o prices.o -o shop           // @done
+// prices.c was changed               @change
+gcc -c prices.c                    // @again
+gcc main.o prices.o -o shop        // @done
 `,
       words: { main: 'main.c', prices: 'prices.c', mainOut: 'main.o', pricesOut: 'prices.o', exe: 'shop', total: 'total', hole: 'It has a gap: where is total?', join: 'The linker joins them and fills the gap.' },
     },
     'pl-mod-circle': {
       code: prog`
 // main.c
-#include "cart.h"                     // @start
+#include "cart.h"                // @start
 
 // cart.c
-#include "offers.h"                   // @there
-int price(void) { return 200; }       // @look
-int pay(void) { return price() - offer(); }
+#include "offers.h"              // @there
+int price(void) { return 200; }  // @look
+int pay(void) {
+  return price() - offer();
+}
 
 // offers.c
-#include "cart.h"                     // @back,stuck
-int offer(void) { return price() / 10; }
+#include "cart.h"                // @back,stuck
+int offer(void) {
+  return price() / 10;
+}
 
 // prices.c
-int price(void) { return 200; }       // @move,done
+int price(void) { return 200; }  // @move,done
 `,
-      words: { main: 'main.c', cart: 'cart.c', offers: 'offers.c', prices: 'prices.c', stuck: 'It builds, but neither file can be used, tested or understood without the other.' },
+      words: { main: 'main.c', cart: 'cart.c', offers: 'offers.c', prices: 'prices.c', stuck: 'It builds, but neither file can be used or tested without the other.' },
     },
   },
   syntax: {

@@ -6,15 +6,15 @@ const pack: LangPack = {
   lang: 'js',
   animations: {
     'pl-test-guard': prog`
-// version 1                        @start
+// version 1                       @start
 function cost(weight) {
-  if (weight <= 500) return 40   // @v1,fix
+  if (weight <= 500) return 40  // @v1,fix
   if (weight <= 2000) return 70
   return 100
 }
 
-// version 2: only this line differs
-  if (weight < 500) return 40    // @change,run,miss
+// version 2: one line differs
+  if (weight < 500) return 40   // @change,run,miss
 
 // the tests
 check(cost(100), 40)
@@ -22,60 +22,62 @@ check(cost(middle), want)
 check(cost(3000), 100)
 `,
     'pl-test-edges': prog`
-const upTo = (weight, limit) =>    // @start
-  weight <= limit ? 40 : 70
+// limit is {=limit}                   @start
+const upTo = (w) =>                 // @start
+  w <= limit ? 40 : 70
 
-const below = (weight, limit) =>
-  weight < limit ? 40 : 70         // @differ
+const below = (w) =>
+  w < limit ? 40 : 70               // @differ
 
-for (let w = limit - 2; w <= limit + 2; w++) {
-  check(below(w, limit), upTo(w, limit)) // @same
+for (let d = -2; d <= 2; d++) {
+  const w = limit + d
+  check(below(w), upTo(w))          // @same
 }
-// keep: limit - 1, limit, limit + 1   @done
+// keep: limit, and its neighbours     @done
 `,
     'pl-test-ring': prog`
-// tests                                    @start
-check(plural(3, 'pen'), '3 pens')        // @red1
-check(plural(5, 'pen'), '5 pens')        // @red2
-check(plural(1, 'pen'), '1 pen')         // @red3
+// tests                                                  @start
+check(plural(3, 'pen'), '3 pens')                      // @red1
+check(plural(5, 'pen'), '5 pens')                      // @red2
+check(plural(1, 'pen'), '1 pen')                       // @red3
 
 // round 1
-return '3 pens'                          // @green1,tidy1
+return '3 pens'                                        // @green1,tidy1
 // round 2
-return ${BT}${'$'}{n} ${'$'}{word}s${BT}                   // @green2
+return ${BT}${'$'}{n} ${'$'}{word}s${BT}               // @green2
 // round 3
-if (n === 1) return ${BT}${'$'}{n} ${'$'}{word}${BT}       // @green3
+if (n === 1) return ${BT}${'$'}{n} ${'$'}{word}${BT}   // @green3
 return ${BT}${'$'}{n} ${'$'}{word}s${BT}
 // tidied
-const ending = n === 1 ? '' : 's'        // @tidy3
-return ${BT}${'$'}{n} ${'$'}{word}${'$'}{ending}${BT}           // @done
+const ending = n === 1 ? '' : 's'                      // @tidy3
+return ${BT}${'$'}{n} ${'$'}{word}${'$'}{ending}${BT}  // @done
 `,
     'pl-test-fresh': prog`
-const cart = []             // @shared
+const cart = []        // @shared
 
 test('one', () => {
-  cart.push(40, 20)         // @one
+  cart.push(40, 20)    // @one
   check(sum(cart), 60)
 })
 test('two', () => {
-  cart.push(5)              // @two
-  check(sum(cart), 5)       // @why
+  cart.push(5)         // @two
+  check(sum(cart), 5)  // @why
 })
 
-// better: the first line of each test
-  const cart = []           // @fresh
+// better: first in each test
+  const cart = []      // @fresh
 `,
     'pl-test-tool': {
       code: prog`
-import test from 'node:test'       // @start,find
+import test from 'node:test'   // @start,find
 
-test('small', () => {              // @small
+test('small', () => {          // @small
   assert.equal(cost(100), 40)
 })
-test('edge', () => {               // @edge
-  assert.equal(cost(500), 40)      // @report
+test('edge', () => {           // @edge
+  assert.equal(cost(500), 40)  // @report
 })
-test('large', () => {              // @large
+test('large', () => {          // @large
   assert.equal(cost(3000), 100)
 })
 `,

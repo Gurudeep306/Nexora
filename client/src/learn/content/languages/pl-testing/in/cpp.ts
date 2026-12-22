@@ -6,15 +6,15 @@ const pack: LangPack = {
   lang: 'cpp',
   animations: {
     'pl-test-guard': prog`
-// version 1                         @start
+// version 1                        @start
 int cost(int weight) {
-    if (weight <= 500) return 40; // @v1,fix
-    if (weight <= 2000) return 70;
-    return 100;
+  if (weight <= 500) return 40;  // @v1,fix
+  if (weight <= 2000) return 70;
+  return 100;
 }
 
-// version 2: only this line differs
-    if (weight < 500) return 40;  // @change,run,miss
+// version 2: one line differs
+  if (weight < 500) return 40;   // @change,run,miss
 
 // the tests
 check(cost(100), 40);
@@ -22,63 +22,68 @@ check(cost(middle), want);
 check(cost(3000), 100);
 `,
     'pl-test-edges': prog`
-int up_to(int weight, int limit) {    // @start
-    return weight <= limit ? 40 : 70;
+// limit is {=limit}                   @start
+int up_to(int w) {                  // @start
+  return w <= limit ? 40 : 70;
 }
-int below(int weight, int limit) {
-    return weight < limit ? 40 : 70;  // @differ
+int below(int w) {
+  return w < limit ? 40 : 70;       // @differ
 }
 
-for (int w = limit - 2; w <= limit + 2; w++) {
-    check(below(w, limit), up_to(w, limit)); // @same
+for (int d = -2; d <= 2; d++) {
+  int w = limit + d;
+  check(below(w), up_to(w));        // @same
 }
-// keep: limit - 1, limit, limit + 1   @done
+// keep: limit, and its neighbours     @done
 `,
     'pl-test-ring': prog`
-// tests                                          @start
-check(plural(3, "pen"), "3 pens");             // @red1
-check(plural(5, "pen"), "5 pens");             // @red2
-check(plural(1, "pen"), "1 pen");              // @red3
+// tests                               @start
+check(plural(3, "pen"), "3 pens");  // @red1
+check(plural(5, "pen"), "5 pens");  // @red2
+check(plural(1, "pen"), "1 pen");   // @red3
 
 // round 1
-return "3 pens";                               // @green1,tidy1
+return "3 pens";                    // @green1,tidy1
 // round 2
-return std::to_string(n) + " " + word + "s";   // @green2
+return to_string(n) + " "           // @green2
+       + word + "s";                // @green2
 // round 3
-if (n == 1) return "1 " + word;                // @green3
-return std::to_string(n) + " " + word + "s";
+if (n == 1) return "1 " + word;     // @green3
+return to_string(n) + " "
+       + word + "s";
 // tidied
-std::string ending = n == 1 ? "" : "s";        // @tidy3
-return std::to_string(n) + " " + word + ending; // @done
+string end = n == 1 ? "" : "s";     // @tidy3
+return to_string(n) + " "           // @done
+       + word + end;                // @done
 `,
     'pl-test-fresh': prog`
-std::vector<int> cart;        // @shared
+std::vector<int> cart;    // @shared
 
 void test_1() {
-    cart.push_back(40);       // @one
-    cart.push_back(20);
-    check(sum(cart), 60);
+  cart.push_back(40);     // @one
+  cart.push_back(20);
+  check(sum(cart), 60);
 }
 void test_2() {
-    cart.push_back(5);        // @two
-    check(sum(cart), 5);      // @why
+  cart.push_back(5);      // @two
+  check(sum(cart), 5);    // @why
 }
 
-// better: the first line of each test
-    std::vector<int> cart;    // @fresh
+// better: first in each test
+  std::vector<int> cart;  // @fresh
 `,
     'pl-test-tool': {
       code: prog`
-int main() {                   // @start,find
+int main() {                // @start,find
 
-    // small                      @small
-    assert(cost(100) == 40);
+  // small                     @small
+  assert(cost(100) == 40);
 
-    // edge                       @edge
-    assert(cost(500) == 40);   // @stop,report
+  // edge                      @edge
+  assert(cost(500) == 40);  // @stop,report
 
-    // large                      @large
-    assert(cost(3000) == 100);
+  // large                     @large
+  assert(cost(3000) == 100);
 }
 `,
       words: {
@@ -91,7 +96,7 @@ int main() {                   // @start,find
         finds: 'C++ brings no test tool. The tests are a small program with its own main.',
         stops: 'yes',
         why: 'assert ends the whole program. What large would have said, nobody knows.',
-        report: 'The report: one line with the file, the line and the check that failed. GoogleTest and Catch2 go on instead.',
+        report: 'The report: the file, the line and the check. GoogleTest and Catch2 go on instead.',
       },
     },
   },

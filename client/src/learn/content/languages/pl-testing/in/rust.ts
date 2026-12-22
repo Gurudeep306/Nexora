@@ -8,13 +8,13 @@ const pack: LangPack = {
     'pl-test-guard': prog`
 // version 1                          @start
 fn cost(weight: u32) -> u32 {
-    if weight <= 500 { return 40; }   // @v1,fix
-    if weight <= 2000 { return 70; }
-    100
+  if weight <= 500 { return 40; }  // @v1,fix
+  if weight <= 2000 { return 70; }
+  100
 }
 
-// version 2: only this line differs
-    if weight < 500 { return 40; }    // @change,run,miss
+// version 2: one line differs
+  if weight < 500 { return 40; }   // @change,run,miss
 
 // the tests
 assert_eq!(cost(100), 40);
@@ -22,65 +22,81 @@ assert_eq!(cost(middle), want);
 assert_eq!(cost(3000), 100);
 `,
     'pl-test-edges': prog`
-fn up_to(weight: u32, limit: u32) -> u32 { // @start
-    if weight <= limit { 40 } else { 70 }
+// LIMIT is {=limit}                   @start
+fn up_to(w: u32) -> u32 {           // @start
+  if w <= LIMIT { return 40; }
+  70
 }
-fn below(weight: u32, limit: u32) -> u32 {
-    if weight < limit { 40 } else { 70 }   // @differ
+fn below(w: u32) -> u32 {
+  if w < LIMIT { return 40; }       // @differ
+  70
 }
 
-for w in limit - 2..=limit + 2 {
-    assert_eq!(below(w, limit),          // @same
+for w in LIMIT - 2..=LIMIT + 2 {
+  assert_eq!(below(w), up_to(w));   // @same
                up_to(w, limit));
 }
-// keep: limit - 1, limit, limit + 1   @done
+// keep: LIMIT, and its neighbours     @done
 `,
     'pl-test-ring': prog`
-// tests                                      @start
-assert_eq!(plural(3, "pen"), "3 pens");    // @red1
-assert_eq!(plural(5, "pen"), "5 pens");    // @red2
-assert_eq!(plural(1, "pen"), "1 pen");     // @red3
+// tests                             @start
+assert_eq!(plural(3, "pen"),      // @red1
+           "3 pens");             // @red1
+assert_eq!(plural(5, "pen"),      // @red2
+           "5 pens");             // @red2
+assert_eq!(plural(1, "pen"),      // @red3
+           "1 pen");              // @red3
 
 // round 1
-"3 pens".to_string()                       // @green1,tidy1
+"3 pens".to_string()              // @green1,tidy1
 // round 2
-format!("{n} {word}s")                     // @green2
+format!("{n} {word}s")            // @green2
 // round 3
-if n == 1 { format!("{n} {word}") }        // @green3
-else { format!("{n} {word}s") }
+if n == 1 {                       // @green3
+  format!("{n} {word}")           // @green3
+} else {                          // @green3
+  format!("{n} {word}s")
+}
 // tidied
-let ending = if n == 1 { "" } else { "s" }; // @tidy3
-format!("{n} {word}{ending}")              // @done
+let ending =                      // @tidy3
+  if n == 1 { "" } else { "s" };  // @tidy3
+format!("{n} {word}{ending}")     // @done
 `,
     'pl-test-fresh': prog`
-static CART: Mutex<Vec<u32>> = …;     // @shared
+static CART: Mutex<Vec<u32>> = …;  // @shared
 
 #[test]
 fn one() {
-    put(&CART, &[40, 20]);            // @one
-    assert_eq!(total(&CART), 60);
+  put(&CART, &[40, 20]);           // @one
+  assert_eq!(total(&CART), 60);
 }
 #[test]
 fn two() {
-    put(&CART, &[5]);                 // @two
-    assert_eq!(total(&CART), 5);      // @why
+  put(&CART, &[5]);                // @two
+  assert_eq!(total(&CART), 5);     // @why
 }
 
-// better: the first line of each test
-    let mut cart = Vec::new();        // @fresh
+// better: first in each test
+  let mut cart = Vec::new();       // @fresh
 `,
     'pl-test-tool': {
       code: prog`
 #[cfg(test)]                      // @start
 mod tests {
-    use super::*;
+  use super::*;
 
-    #[test]                       // @find
-    fn small() { assert_eq!(cost(100), 40); }   // @small
-    #[test]
-    fn edge() { assert_eq!(cost(500), 40); }    // @edge,report
-    #[test]
-    fn large() { assert_eq!(cost(3000), 100); } // @large
+  #[test]                         // @find
+  fn small() {                    // @small
+    assert_eq!(cost(100), 40);    // @small
+  }
+  #[test]
+  fn edge() {                     // @edge,report
+    assert_eq!(cost(500), 40);    // @edge,report
+  }
+  #[test]
+  fn large() {                    // @large
+    assert_eq!(cost(3000), 100);  // @large
+  }
 }
 `,
       words: {
@@ -90,8 +106,8 @@ mod tests {
         small: 'small',
         edge: 'edge',
         large: 'large',
-        finds: 'Every function marked #[test] is found. In Rust the tests often live at the end of the same file.',
-        report: 'The report: left: 70, right: 40, and test result: FAILED. 2 passed; 1 failed.',
+        finds: 'It finds every function marked #[test].',
+        report: 'It reports: left: 70, right: 40, then 2 passed; 1 failed.',
       },
     },
   },
