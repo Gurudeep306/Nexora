@@ -1269,7 +1269,7 @@
 }
 
 /* ───────────── 11.32 Skeleton ───────────── */
-:root[data-ui='ink'] [data-slot='skeleton'] { border-radius: var(--r-xs); background-color: var(--surface-2); animation: ink-skeleton 1.2s ease-in-out infinite; }
+:root[data-ui='ink'] [data-slot='skeleton'] { border-radius: var(--r-xs); background-color: color-mix(in srgb, var(--text) 9%, transparent); animation: ink-skeleton 1.2s ease-in-out infinite; }
 @keyframes ink-skeleton { 50% { opacity: 0.6; } }
 @media (prefers-reduced-motion: reduce) {
   :root[data-ui='ink'] [data-slot='skeleton'] { animation: none; }

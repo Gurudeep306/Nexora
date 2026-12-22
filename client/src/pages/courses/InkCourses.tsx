@@ -9,6 +9,7 @@
   Premium polish (docs/redesign/polish/research/courses-index.md): Continue
   and Paths are cards, and the subjects are cards in a grid (CourseIndex).
 */
+import { PageLoading } from '@/components/page/Loading'
 import { lazy, Suspense, useEffect, useMemo, useRef } from 'react'
 import { useNavigate, useSearchParams } from 'react-router-dom'
 import { useApi } from '@/hooks/useApi'
@@ -83,9 +84,9 @@ export default function InkCourses() {
         tree.error && !tree.data ? (
           <ErrorRow message="Couldn't load the courses." onRetry={tree.refetch} />
         ) : !tree.data ? (
-          <p className="cx-empty">Laying out the map…</p>
+          <PageLoading label="Laying out the map" />
         ) : (
-          <Suspense fallback={<p className="cx-empty">Laying out the map…</p>}>
+          <Suspense fallback={<PageLoading label="Laying out the map" />}>
             <div className="cx-map">
               <CourseMap tree={tree.data} progress={progress} />
             </div>
