@@ -538,8 +538,8 @@ export function deterministicFrames(op: Deterministic): MatchFrame[] {
     const walk = (w: string) => [...w].reduce((h, c) => [...h, h[h.length - 1] + (c === 'a' ? 1 : -1)], [0])
     const pic = (w: string, tone: Tone): Picture => ({ cells: cellsOf(w), walk: { heights: walk(w), tone } })
     return [
-      { title: 'No guessing: one run for each string', text: 'A deterministic PDA for aⁿbⁿ reads aabb. The counter ends at 0, so it says yes.', pic: pic('aabb', 'ok') },
-      { title: 'On aab it says no', text: 'The counter ends at +1. This is its only run.', pic: pic('aab', 'bad') },
+      { title: 'No guessing: one run for each string', text: 'A deterministic PDA for aⁿbⁿ reads aabb. The counter ends at 0, so it says yes.', pic: pic('aabb', 'ok'), stamp: { ok: true, text: 'Yes' } },
+      { title: 'On aab it says no', text: 'The counter ends at +1. This is its only run.', pic: pic('aab', 'bad'), stamp: { ok: false, text: 'No' } },
       { title: 'Swap yes and no', text: 'The same run on aab now says yes, and aabb gets no. That is exactly the complement.', result: 'DCFLs are closed under complement.', pic: pic('aab', 'ok'), stamp: { ok: true, text: 'Closed under complement' } },
     ]
   }
