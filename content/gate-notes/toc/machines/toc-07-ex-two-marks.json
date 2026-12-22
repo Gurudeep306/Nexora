@@ -8,11 +8,11 @@
  "view": "stack",
  "picks": [
   {
-   "says": "aⁿcbⁿ or aⁿdb²ⁿ",
+   "says": "aⁿcbⁿ or aⁿdbᵐ",
    "tries": [
     "aacbb",
-    "adbb",
-    "adb"
+    "aadb",
+    "aacb"
    ],
    "machine": {
     "alphabet": [
@@ -29,19 +29,20 @@
       "id": "o"
      },
      {
-      "id": "t"
-     },
-     {
       "id": "f"
      },
      {
-      "id": "u"
+      "id": "t"
+     },
+     {
+      "id": "free"
      }
     ],
     "start": "p",
     "bottom": "Z",
     "accept": [
-     "f"
+     "f",
+     "free"
     ],
     "by": "final",
     "moves": [
@@ -67,6 +68,20 @@
       "X"
      ],
      [
+      "o",
+      "b",
+      "X",
+      "o",
+      ""
+     ],
+     [
+      "o",
+      "",
+      "Z",
+      "f",
+      "Z"
+     ],
+     [
       "p",
       "d",
       "X",
@@ -74,39 +89,18 @@
       "X"
      ],
      [
-      "o",
-      "b",
-      "X",
-      "o",
-      ""
-     ],
-     [
-      "o",
-      "",
-      "Z",
-      "f",
-      "Z"
-     ],
-     [
       "t",
       "b",
       "X",
-      "u",
+      "free",
       "X"
      ],
      [
-      "u",
+      "free",
       "b",
       "X",
-      "t",
-      ""
-     ],
-     [
-      "t",
-      "",
-      "Z",
-      "f",
-      "Z"
+      "free",
+      "X"
      ]
     ]
    }

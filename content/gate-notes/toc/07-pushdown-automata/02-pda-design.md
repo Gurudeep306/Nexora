@@ -66,6 +66,82 @@ Put $n = 1$ and list the possible $m$. Each value is one push move.
 - **Example:** there $n = 1$ gives 1, 2, 3, but three push moves would also accept `00111111`. Push one or two, and allow **one** free 1 at the end.
 :::
 
+::::example{#ex-triple view="row" level="easy" title="Three b’s for each a" adds="a larger ratio changes only the push" depth="quick"}
+Design a PDA for $\{a^nb^{3n} \mid n \ge 1\}$.
+
+:::step{why="One a owes three b’s."}
+Push XXX for each a.
+:::
+
+:::step{why="One b pays one X."}
+Pop X for each b, and accept when Z shows.
+:::
+
+:::answer
+Only the push changes from $a^nb^n$.
+:::
+
+:::machine{#fig-x-triple spec="toc-07-ex-triple" depth="quick"}
+:::
+::::
+
+::::example{#ex-plus-two view="row" level="medium" title="Two b’s more than a’s" adds="a constant is one debt at the start, not one for each letter" depth="quick"}
+Design a PDA for $\{a^nb^{n+2} \mid n \ge 0\}$.
+
+:::step{why="A constant does not belong on the stack for each a."}
+Put XX on the stack **once**, before the first letter.
+:::
+
+:::step{why="Then work as for equal numbers."}
+Push X for each a, pop X for each b.
+:::
+
+:::answer
+Start with two debts. A constant is paid once, a ratio for every letter.
+:::
+
+:::machine{#fig-x-plus-two spec="toc-07-ex-plus-two" depth="quick"}
+:::
+::::
+
+::::example{#ex-at-most view="row" level="medium" title="At most needs no guess" adds="a range that starts at 0 needs no guess" depth="quick"}
+Design a **deterministic** PDA for $\{a^nb^m \mid n \ge 1, \; m \le 3n\}$.
+
+:::step{why="Nobody asks for a lower limit."}
+Always push the most: XXX.
+:::
+
+:::step{why="X’s may be left over."}
+Make both states accept, whatever is on top.
+:::
+
+:::answer
+The b’s get stuck only when all X’s are used up. A range from 0 is a limit, not a choice.
+:::
+
+:::machine{#fig-x-at-most spec="toc-07-ex-at-most" depth="quick"}
+:::
+::::
+
+::::example{#ex-once view="row" level="gate" title="Choose once, not for every letter" adds="a choice made once, against a choice made for every letter" depth="quick"}
+Design a PDA for $\{a^nb^m \mid m = n \text{ or } m = 2n, \; n \ge 1\}$.
+
+:::step{why="If each a may choose, $m$ can be anything between."}
+`aabbb` would get in, and 3 is neither 2 nor 4.
+:::
+
+:::step{why="So the choice must be made once and remembered."}
+Use one state that pushes X and one that pushes XX.
+:::
+
+:::answer
+The guess is in the **first move**. After it, both branches are deterministic.
+:::
+
+:::machine{#fig-x-once spec="toc-07-ex-once" depth="quick"}
+:::
+::::
+
 :::pyq{id="cse-2001-b-54" view="row" title="Two b’s for each a, no guessing" tests="ex-ratio,fig-range" depth="quick"}
 :::
 :::pyq{id="cse-2000-b-8-b" view="row" title="Between one and two 1s for each 0" tests="fig-range" depth="quick"}
@@ -106,6 +182,86 @@ It reads nothing: even length. It reads one letter: odd length. It reads a mark:
 - **Fails when:** different letters push the same symbol. Then the stack holds only a length, not the letters.
 - **Example:** if a and b both push X, the even machine accepts `aabb`, which is no palindrome.
 :::
+
+::::example{#ex-same-length view="row" level="easy" title="Same length, any letters" adds="comparing lengths needs only one stack symbol" depth="quick"}
+Design a PDA for $\{wcx \mid w, x \in \{a, b\}^*, \; |w| = |x|\}$.
+
+:::step{why="The letters are not compared."}
+Push the same X for a and for b.
+:::
+
+:::step{why="c says when to change."}
+Then pop one X for every letter.
+:::
+
+:::answer
+One stack symbol is enough. A second symbol is needed only when the **letters** must agree.
+:::
+
+:::machine{#fig-x-same-length spec="toc-07-ex-same-length" depth="quick"}
+:::
+::::
+
+::::example{#ex-mirror-tail view="row" level="medium" title="The mirror, and then anything" adds="Z on top can mean that the rest is free" depth="quick"}
+Design a PDA for $\{wcx \mid x \text{ begins with } w^R\}$ with $w, x \in \{a, b\}^*$.
+
+:::step{why="Match as usual after c."}
+Each letter must equal the top.
+:::
+
+:::step{why="When Z shows, the condition is met."}
+Go to an accepting state that reads any letter.
+:::
+
+:::answer
+Z on top means the job is done, not that the string is over.
+:::
+
+:::machine{#fig-x-mirror-tail spec="toc-07-ex-mirror-tail" depth="quick"}
+:::
+::::
+
+::::example{#ex-free-middle view="row" level="medium" title="A free block in the middle" adds="a whole block can be the mark" depth="quick"}
+Design a PDA for $\{a^nb^ma^n \mid n, m \ge 1\}$. Must it guess?
+
+:::step{why="The outer blocks are a mirror."}
+Push X for each a and pop X for each a after the b’s.
+:::
+
+:::step{why="The first b shows that the first half is over."}
+The b’s leave the stack alone.
+:::
+
+:::answer
+No guess. The b’s are a **mark**, however many there are.
+:::
+
+:::machine{#fig-x-free-middle spec="toc-07-ex-free-middle" depth="quick"}
+:::
+::::
+
+::::example{#ex-not-mirror view="row" level="gate" title="Every string that is not a palindrome" adds="to show that two things differ, guess one place" depth="quick"}
+Design a PDA for all strings over {a, b} with $w \ne w^R$.
+
+:::step{why="One bad pair is enough."}
+Two places at the same distance from the two ends must differ.
+:::
+
+:::step{why="Guess the first place, and count its distance."}
+Push X for each letter before it. Remember the letter in the state.
+:::
+
+:::step{why="Skip some letters, then guess the partner."}
+It must be the other letter. After it, one letter for each X must follow.
+:::
+
+:::answer
+The stack stores a **distance**, not the letters. “Not equal” is often easier than “equal”: guess one mistake.
+:::
+
+:::machine{#fig-x-not-mirror spec="toc-07-ex-not-mirror" depth="quick"}
+:::
+::::
 
 :::pyq{id="cse-2000-b-8-a" view="row" title="Add two edges" tests="fig-mirror" depth="quick"}
 :::
@@ -156,6 +312,82 @@ Never test $n \ne m$ directly. Write it as $n > m$ **or** $n < m$, and keep both
 - **Example:** $a^ib^jc^k$ with $i \ne j$ and $j \ne k$. Two endings joined by a guess would accept `abbcc`, where $j = k$.
 :::
 
+::::example{#ex-one-more view="row" level="easy" title="Exactly one a too many" adds="test an exact difference by looking under the top" depth="quick"}
+Accept $\{a^{m+1}b^m \mid m \ge 0\}$.
+
+:::step{why="After matching, exactly one X must be left."}
+Pop one X without reading.
+:::
+
+:::step{why="Now Z must show."}
+If X shows, there were more a’s left.
+:::
+
+:::answer
+To test “exactly one”, take it away and look **under** it.
+:::
+
+:::machine{#fig-x-one-more spec="toc-07-ex-one-more" depth="quick"}
+:::
+::::
+
+::::example{#ex-near view="row" level="medium" title="Nearly equal" adds="a small tolerance is a few more endings" depth="quick"}
+Accept $\{a^nb^m \mid |n - m| \le 1\}$.
+
+:::step{why="Split it into three cases."}
+$n = m$, $n = m + 1$ and $m = n + 1$.
+:::
+
+:::step{why="Give each case its own way out."}
+Z on top; one X above Z; one b more with Z on top.
+:::
+
+:::answer
+Three endings after the same matching.
+:::
+
+:::machine{#fig-x-near spec="toc-07-ex-near" depth="quick"}
+:::
+::::
+
+::::example{#ex-state-helps view="row" level="medium" title="Equal, and an even number" adds="a remainder goes into the state, the comparison into the stack" depth="quick"}
+Accept $\{a^nb^n \mid n \ge 2 \text{ is even}\}$.
+
+:::step{why="“Even” needs one bit."}
+Let two states take turns while the a’s are read.
+:::
+
+:::step{why="Equality needs the stack."}
+Only the second a of a pair may lead on to the b’s.
+:::
+
+:::answer
+Conditions about remainders go into the **state**. The stack stays free for the comparison.
+:::
+
+:::machine{#fig-x-state-helps spec="toc-07-ex-state-helps" depth="quick"}
+:::
+::::
+
+::::example{#ex-not-double view="row" level="gate" title="Not twice as many" adds="different endings work for a ratio too" depth="quick"}
+Accept $\{a^nb^m \mid m \ne 2n\}$.
+
+:::step{why="First build the machine for $m = 2n$."}
+Push XX for each a, pop X for each b.
+:::
+
+:::step{why="Then keep the two unequal endings."}
+X left over means $m < 2n$. A b with Z on top means $m > 2n$.
+:::
+
+:::answer
+“Not equal” always reuses the matching for “equal”.
+:::
+
+:::machine{#fig-x-not-double spec="toc-07-ex-not-double" depth="quick"}
+:::
+::::
+
 :::practice{id="nx-toc-07-02-q03" view="row" title="Which last moves are right?" depth="quick"}
 :::
 
@@ -191,6 +423,82 @@ Choose weights so that a good string adds up to 0. A push adds, a pop subtracts.
 - **Fails when:** the order matters too.
 - **Example:** for $\#b = 2 \cdot \#a$ take $a = +2$, $b = -1$. For brackets take $+1$ and $-1$: `)(` adds up to 0 and is still wrong.
 :::
+
+::::example{#ex-plus-one view="row" level="easy" title="One a more, in any order" adds="any order, with a fixed difference" depth="quick"}
+Accept all strings with $\#a = \#b + 1$.
+
+:::step{why="The stack holds the lead."}
+At the end the lead must be one A.
+:::
+
+:::step{why="Look under it."}
+Pop A without reading, and check for Z.
+:::
+
+:::answer
+The lead machine, with another ending.
+:::
+
+:::machine{#fig-x-plus-one spec="toc-07-ex-plus-one" depth="quick"}
+:::
+::::
+
+::::example{#ex-must-lead view="row" level="medium" title="When the order does matter" adds="the order of the letters returns when one side may not lead" depth="quick"}
+Change the lead machine so that it accepts balanced brackets.
+
+:::step{why="A closing bracket may never be ahead."}
+Delete the moves that push a lead for “)”.
+:::
+
+:::step{why="Then “)” with Z on top gets stuck."}
+Only “(” can lead.
+:::
+
+:::answer
+Balanced = equal numbers **and** no beginning with more “)”. Two deleted moves say exactly that.
+:::
+
+:::machine{#fig-x-must-lead spec="toc-07-ex-must-lead" depth="quick"}
+:::
+::::
+
+::::example{#ex-two-kinds view="row" level="gate" title="Two kinds of brackets" adds="the stack must know which symbol is open, not only how many" depth="quick"}
+Accept balanced strings over ( ) [ ]. Is one counter for each kind enough?
+
+:::step{why="Test a string with equal numbers."}
+`([)]` has one pair of each kind, but the pairs cross.
+:::
+
+:::step{why="So the order of the open brackets matters."}
+Push the bracket itself. A closing bracket must meet its own kind on top.
+:::
+
+:::answer
+No. The stack must remember **which** bracket is open, not only how many.
+:::
+
+:::machine{#fig-x-two-kinds spec="toc-07-ex-two-kinds" depth="quick"}
+:::
+::::
+
+::::example{#ex-unequal view="row" level="gate" title="Different numbers, any order" adds="any order, and the lead must not be zero" depth="quick"}
+Accept all strings with $\#a \ne \#b$.
+
+:::step{why="The stack shows who is ahead."}
+At the end, A or B must be on top.
+:::
+
+:::step{why="Z on top means equal."}
+Give Z no way out.
+:::
+
+:::answer
+Two endings: `ε, A/A` and `ε, B/B`.
+:::
+
+:::machine{#fig-x-unequal spec="toc-07-ex-unequal" depth="quick"}
+:::
+::::
 
 :::practice{id="nx-toc-07-02-q04" view="row" title="Strings of length 8" depth="quick"}
 :::
@@ -228,6 +536,82 @@ Join the blocks that must match. Arcs side by side or nested: one stack is enoug
 - **Example:** push for a and b, pop for c and d.
 :::
 
+::::example{#ex-free-c view="row" level="easy" title="The third block is free" adds="a block without a partner" depth="quick"}
+Accept $\{a^ib^ic^k \mid i, k \ge 1\}$.
+
+:::step{why="Only the first two blocks are linked."}
+Match them as always.
+:::
+
+:::step{why="With Z on top, the c’s come."}
+Read them and leave the stack alone.
+:::
+
+:::answer
+A free block needs a loop, not a counter.
+:::
+
+:::machine{#fig-x-free-c spec="toc-07-ex-free-c" depth="quick"}
+:::
+::::
+
+::::example{#ex-weighted view="row" level="medium" title="Different prices" adds="two letters that owe different amounts" depth="quick"}
+Accept $\{a^ib^jc^k \mid k = 2i + j, \; i, j \ge 1\}$.
+
+:::step{why="Each a owes two c’s, each b owes one."}
+Push XX for a, X for b.
+:::
+
+:::step{why="Every c pays one debt."}
+Pop X for each c.
+:::
+
+:::answer
+The c’s do not care who made the debt.
+:::
+
+:::machine{#fig-x-weighted spec="toc-07-ex-weighted" depth="quick"}
+:::
+::::
+
+::::example{#ex-four view="row" level="gate" title="Four blocks, one equation" adds="crossing arcs are harmless when only a sum counts" depth="quick"}
+Accept $\{a^ib^jc^kd^l \mid i + j = k + l\}$.
+
+:::step{why="Write all on one side."}
+$i + j - k - l = 0$: two blocks push, two blocks pop.
+:::
+
+:::step{why="All debts are alike."}
+One symbol X is enough.
+:::
+
+:::answer
+Arcs from a to c and from b to d would cross. But nobody asks for those pairs: only the **sum** counts.
+:::
+
+:::machine{#fig-x-four spec="toc-07-ex-four" depth="quick"}
+:::
+::::
+
+::::example{#ex-inequality view="row" level="gate" title="More than both together" adds="an inequality between one block and two others" depth="quick"}
+Accept $\{a^ib^jc^k \mid i > j + k\}$.
+
+:::step{why="b and c are paid from the same debts."}
+Push X for a, pop X for b and for c.
+:::
+
+:::step{why="“More” means something is left."}
+Accept with X on top.
+:::
+
+:::answer
+An equation tests for Z. An inequality tests for X.
+:::
+
+:::machine{#fig-x-inequality spec="toc-07-ex-inequality" depth="quick"}
+:::
+::::
+
 :::practice{id="nx-toc-07-02-q05" view="row" title="Count one length" depth="quick"}
 :::
 
@@ -259,6 +643,63 @@ For “or”, build one machine per rule and guess. For “and” of two rules a
 - **Fails when:** the rules use it one after the other, or one of them needs no stack.
 - **Example:** $i = j$ **and** $k = l$ in $a^ib^jc^kd^l$ is easy. The stack is empty again before the c’s begin.
 :::
+
+::::example{#ex-first-letter view="row" level="easy" title="An “or” without a guess" adds="an “or” that the first letter decides" depth="quick"}
+Accept $\{a^nb^n\} \cup \{b^na^n\}$ with $n \ge 1$.
+
+:::step{why="Look at the first letter."}
+a means the first language, b the second.
+:::
+
+:::step{why="So nothing has to be guessed."}
+A stack of A’s means the a’s came first, a stack of B’s means the b’s did.
+:::
+
+:::answer
+“Or” needs a guess only when the beginnings look the same.
+:::
+
+:::machine{#fig-x-first-letter spec="toc-07-ex-first-letter" depth="quick"}
+:::
+::::
+
+::::example{#ex-and-after view="row" level="medium" title="An “and” that works" adds="an “and” that uses the stack twice in a row" depth="quick"}
+Accept $\{a^ib^jc^kd^l \mid i = j \text{ and } k = l\}$ with all at least 1.
+
+:::step{why="The first pair is finished before the second begins."}
+Match a with b until Z shows.
+:::
+
+:::step{why="The stack is empty again."}
+Use it a second time for c and d.
+:::
+
+:::answer
+“And” is a problem only when both rules need the stack **at the same time**.
+:::
+
+:::machine{#fig-x-and-after spec="toc-07-ex-and-after" depth="quick"}
+:::
+::::
+
+::::example{#ex-unequal-pair view="row" level="gate" title="One of two differences" adds="a PDA for almost everything except aⁿbⁿcⁿ" depth="quick"}
+Accept $\{a^ib^jc^k \mid i \ne j \text{ or } j \ne k\}$ with $i, j, k \ge 1$. Which strings are left out?
+
+:::step{why="Guess which pair is different."}
+Then use the two unequal endings for that pair, and let the other block pass. The figure shows the half for a and b.
+:::
+
+:::step{why="Left out are the strings where neither pair differs."}
+$i = j$ and $j = k$.
+:::
+
+:::answer
+It has a PDA. Only $a^nb^nc^n$ is left out, and that language has none. So CFLs are **not closed under complement**.
+:::
+
+:::machine{#fig-x-unequal-pair spec="toc-07-ex-unequal-pair" depth="quick"}
+:::
+::::
 
 :::practice{id="nx-toc-07-02-q06" view="row" title="Count strings that obey “or”" depth="quick"}
 :::

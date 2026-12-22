@@ -1,0 +1,139 @@
+{
+ "title": "Contains 00 or 11",
+ "hint": "Only the latest symbol is remembered until two are equal.",
+ "tabs": [
+  "build",
+  "run"
+ ],
+ "tries": [
+  "0100",
+  "0101",
+  "11"
+ ],
+ "machine": {
+  "alphabet": [
+   "0",
+   "1"
+  ],
+  "start": "ε",
+  "accept": [
+   "ok"
+  ],
+  "states": [
+   {
+    "id": "ε",
+    "at": [
+     0,
+     0.8
+    ],
+    "means": "nothing read"
+   },
+   {
+    "id": "0",
+    "at": [
+     1.4,
+     0
+    ],
+    "means": "ends in 0, no pair yet"
+   },
+   {
+    "id": "1",
+    "at": [
+     1.4,
+     1.6
+    ],
+    "means": "ends in 1, no pair yet"
+   },
+   {
+    "id": "ok",
+    "label": "✓",
+    "at": [
+     2.8,
+     0.8
+    ],
+    "means": "a pair was found, final"
+   }
+  ],
+  "delta": {
+   "ε": {
+    "0": "0",
+    "1": "1"
+   },
+   "0": {
+    "0": "ok",
+    "1": "1"
+   },
+   "1": {
+    "0": "0",
+    "1": "ok"
+   },
+   "ok": {
+    "0": "ok",
+    "1": "ok"
+   }
+  }
+ },
+ "steps": [
+  {
+   "title": "The latest symbol",
+   "text": "A pair can start at any place, so remember only the last symbol.",
+   "states": [
+    "ε",
+    "0",
+    "1"
+   ],
+   "arcs": [
+    [
+     "ε",
+     "0"
+    ],
+    [
+     "ε",
+     "1"
+    ]
+   ]
+  },
+  {
+   "title": "No pair: switch",
+   "text": "01 or 10 breaks one search and starts the other.",
+   "arcs": [
+    [
+     "0",
+     "1"
+    ],
+    [
+     "1",
+     "0"
+    ]
+   ]
+  },
+  {
+   "title": "A pair is final",
+   "text": "Both patterns lead to the same loop. Total: 4, though 3 + 3 came from the two patterns alone.",
+   "states": [
+    "ok"
+   ],
+   "arcs": [
+    [
+     "0",
+     "0"
+    ],
+    [
+     "1",
+     "1"
+    ],
+    [
+     "ok",
+     "0"
+    ],
+    [
+     "ok",
+     "1"
+    ]
+   ],
+   "accept": [
+    "ok"
+   ]
+  }
+ ]
+}

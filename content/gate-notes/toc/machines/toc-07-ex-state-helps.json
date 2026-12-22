@@ -8,11 +8,11 @@
  "view": "stack",
  "picks": [
   {
-   "says": "aⁿbⁿ with n even",
+   "says": "aⁿbⁿ with n ≥ 2 even",
    "tries": [
     "aabb",
     "ab",
-    ""
+    "aaaabbbb"
    ],
    "machine": {
     "alphabet": [
@@ -51,15 +51,15 @@
       "o",
       "a",
       "",
-      "e",
+      "q",
       "X"
      ],
      [
+      "o",
+      "a",
+      "",
       "e",
-      "",
-      "",
-      "q",
-      ""
+      "X"
      ],
      [
       "q",

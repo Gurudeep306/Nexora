@@ -80,6 +80,63 @@ Cross out the finite and the Turing pairs. The pair with “pushdown” is the o
 - **Example:** an NFA with 4 states finds “third letter from the end is a”. A DFA needs 8. The same languages, not the same size.
 :::
 
+::::example{#ex-dfa-inside view="row" level="easy" title="A DFA in disguise" adds="how a DFA is written as a DPDA" depth="quick"}
+Turn the DFA for “an odd number of a’s” into a DPDA.
+
+:::step{why="Keep the states and arrows."}
+Let every move see Z and put Z back.
+:::
+
+:::step{why="Nothing else may move."}
+No ε-moves, so there is never a choice.
+:::
+
+:::answer
+Every DFA becomes a DPDA in this way, so every regular language is a DCFL.
+:::
+
+:::machine{#fig-x-dfa-inside spec="toc-07-ex-dfa-inside" depth="quick"}
+:::
+::::
+
+::::example{#ex-unneeded-guess view="row" level="medium" title="A guess that was not needed" adds="removing a guess that the letters make unnecessary" depth="quick"}
+A PDA pushes X for each a and may go to the matching state at any time without reading. Does its language $a^nb^n$, $n \ge 1$, need a guess?
+
+:::step{why="The machine guesses when the a’s end."}
+But the first b shows it.
+:::
+
+:::step{why="Go to the matching state **on** the first b."}
+`b, X/ε` from p to q. No choice is left.
+:::
+
+:::answer
+No. A machine that guesses proves nothing about the language. In the figure you see the version without a guess.
+:::
+
+:::machine{#fig-x-unneeded-guess spec="toc-07-ex-unneeded-guess" depth="quick"}
+:::
+::::
+
+::::example{#ex-complement view="row" level="gate" title="Turn yes into no" adds="exchange yes and no, and why a guess would break it" depth="quick"}
+A DPDA accepts $\{a^nb^m \mid n \ge m\}$: it stores the a’s, pops for the b’s, and both states accept. Build one for **all other** strings over {a, b}.
+
+:::step{why="First let every string be read to its end."}
+A b with Z on top, or an a after a b, has no move. Send it to a dead state that reads everything.
+:::
+
+:::step{why="Then exchange accepting and other states."}
+Only “dead” accepts now.
+:::
+
+:::answer
+It works because a DPDA has exactly **one** run. With a guess, a string may have a good run and a bad one, and the exchange fails.
+:::
+
+:::machine{#fig-x-complement spec="toc-07-ex-complement" depth="quick"}
+:::
+::::
+
 :::pyq{id="cse-2025-2-cs-14" view="row" title="What can a DPDA always accept?" tests="trap-regular" depth="quick"}
 :::
 :::pyq{id="cse-2011-cs-8" view="row" title="Which pair differs?" tests="fig-power" depth="quick"}
@@ -151,6 +208,82 @@ The strings with a, b and c that it accepts are $a^nb^nc^n$ and nothing else. Th
 context-free, so $D$ cannot exist.
 :::
 
+::::example{#ex-zero-one view="row" level="easy" title="The first 1 is the signal" adds="two different letters are their own signal" depth="quick"}
+Is $\{0^n1^n \mid n \ge 1\}$ a DCFL?
+
+:::step{why="While 0s come, store."}
+There is nothing else to do.
+:::
+
+:::step{why="The first 1 says: match now."}
+A 0 after it is an error.
+:::
+
+:::answer
+Yes. Two blocks of different letters always carry their own signal.
+:::
+
+:::machine{#fig-x-zero-one spec="toc-07-ex-zero-one" depth="quick"}
+:::
+::::
+
+::::example{#ex-more-b view="row" level="medium" title="More is allowed" adds="a deterministic machine with a free end" depth="quick"}
+Is $\{a^nb^m \mid m \ge n \ge 1\}$ a DCFL?
+
+:::step{why="Match b’s until Z shows."}
+Then the condition is met.
+:::
+
+:::step{why="More b’s may follow."}
+A loop `b, Z/Z` reads them.
+:::
+
+:::answer
+Yes. When Z shows, go to an accepting state and stay there.
+:::
+
+:::machine{#fig-x-more-b spec="toc-07-ex-more-b" depth="quick"}
+:::
+::::
+
+::::example{#ex-two-marks view="row" level="medium" title="Two marks, two jobs" adds="a signal in the middle that chooses the job" depth="quick"}
+Is $\{a^ncb^n\} \cup \{a^ndb^m\}$ with $n, m \ge 1$ a DCFL? After d the number of b’s is free.
+
+:::step{why="Before the mark, both parts look the same."}
+Store one X for each a, in case it is needed.
+:::
+
+:::step{why="The mark tells which job to do."}
+After c, each b pops an X. After d, the b’s leave the stack alone.
+:::
+
+:::answer
+Yes. The signal may come late, as long as it comes **before** the first different action.
+:::
+
+:::machine{#fig-x-two-marks spec="toc-07-ex-two-marks" depth="quick"}
+:::
+::::
+
+::::example{#ex-no-mark view="row" level="gate" title="The mark comes too late" adds="a signal that comes after it is needed" depth="quick"}
+Is $\{a^nb^nc\} \cup \{a^nb^{2n}d\}$, $n \ge 1$, a DCFL?
+
+:::step{why="The mark is the **last** letter."}
+While the b’s are read, the machine does not know whether one or two b’s belong to each a.
+:::
+
+:::step{why="Can the state keep both possibilities open?"}
+No. After n b’s one possibility needs an empty stack, the other needs n more.
+:::
+
+:::answer
+No. It is context-free, because a PDA may guess first. A mark at the end does not help a machine that reads from the left.
+:::
+
+:::machine{#fig-x-no-mark spec="toc-07-ex-no-mark" depth="quick"}
+:::
+::::
+
 :::pyq{id="cse-2014-3-cs-36" view="row" title="Three languages over 0, 1 and c" tests="fig-signal" depth="quick"}
 :::
 :::pyq{id="cse-2007-cs-30" view="row" title="A 2 in the middle" tests="fig-signal" depth="quick"}
@@ -212,6 +345,78 @@ each string has exactly one parse tree. Now erase $\#$ from the rules. Every str
 end, so the trees stay different.
 :::
 
+::::example{#ex-ab-star view="row" level="easy" title="It looks like matching" adds="equal numbers can still be regular" depth="quick"}
+Where does $\{(ab)^n \mid n \ge 0\}$ stand?
+
+:::step{why="Each a is answered at once."}
+No count has to be kept: two states are enough.
+:::
+
+:::answer
+It is **regular**. Equal numbers alone do not make a language hard; the distance between the partners does.
+:::
+
+:::machine{#fig-x-ab-star spec="toc-07-ex-ab-star" depth="quick"}
+:::
+::::
+
+::::example{#ex-plus-tail view="row" level="medium" title="Matching, then a free block" adds="joining two LL parts" depth="quick"}
+Where does $\{a^nb^nc^m \mid n, m \ge 0\}$ stand?
+
+:::step{why="It counts, so it is not regular."}
+Look for an LL grammar next.
+:::
+
+:::step{why="Write one part after the other."}
+S → AC, A → aAb | ε, C → cC | ε. One letter always picks the rule.
+:::
+
+:::answer
+It has an **LL(1)** grammar, so it is deterministic and unambiguous too.
+:::
+
+:::machine{#fig-x-plus-tail spec="toc-07-ex-plus-tail" depth="quick"}
+:::
+::::
+
+::::example{#ex-dangling view="row" level="gate" title="More a’s than b’s" adds="the “else” of programs: deterministic, but not LL" depth="quick"}
+Where does $\{a^nb^m \mid n \ge m \ge 0\}$ stand? It is the pattern of “if … else” in programs.
+
+:::step{why="A DPDA is easy."}
+Push the a’s, pop for the b’s, accept with anything left.
+:::
+
+:::step{why="An LL parser must decide at each a whether a b will answer it."}
+The answer may come after any number of letters, so no fixed $k$ is enough.
+:::
+
+:::answer
+It is a **DCFL** with no LL($k$) grammar. That is why parsers treat “else” with a special rule.
+:::
+
+:::machine{#fig-x-dangling spec="toc-07-ex-dangling" depth="quick"}
+:::
+::::
+
+::::example{#ex-palindromes view="row" level="gate" title="All palindromes" adds="one tree for each string, and still a guess" depth="quick"}
+Where do all palindromes over {a, b} stand?
+
+:::step{why="No letter marks the middle."}
+So no DPDA accepts them.
+:::
+
+:::step{why="But each palindrome is built in one way only: from outside to inside."}
+S → aSa | bSb | a | b | ε gives one tree for each string.
+:::
+
+:::answer
+**Unambiguous, but not deterministic**, like $ww^R$.
+:::
+
+:::machine{#fig-x-palindromes spec="toc-07-ex-palindromes" depth="quick"}
+:::
+::::
+
 :::pyq{id="cse-2020-cs-10" view="row" title="Three statements about one language" tests="fig-no-guess,fig-rings" depth="quick"}
 :::
 :::practice{id="nx-toc-07-04-q06" view="row" title="Four statements about grammars" depth="quick"}
@@ -252,6 +457,63 @@ If one accepted string begins another, no DPDA accepts the language by empty sta
 - **Fails when:** it may guess, or it accepts by final state.
 - **Example:** `a` begins `aa`, so no DPDA accepts $a^+$ by empty stack. A PDA that may guess does: it pops Z only when it bets that the string is over.
 :::
+
+::::example{#ex-last-letter view="row" level="easy" title="A last letter saves it" adds="a last letter works as an end mark" depth="quick"}
+Can a DPDA accept $\{a^nc \mid n \ge 0\}$ by empty stack?
+
+:::step{why="Does one string begin another?"}
+No: c comes only at the end.
+:::
+
+:::step{why="So the machine knows when to stop."}
+`a, Z/Z` and `c, Z/ε`
+:::
+
+:::answer
+Yes. The c works as an end mark.
+:::
+
+:::machine{#fig-x-last-letter spec="toc-07-ex-last-letter" depth="quick"}
+:::
+::::
+
+::::example{#ex-finite view="row" level="medium" title="Even two strings can be too many" adds="even a finite language can fail" depth="quick"}
+Which can a DPDA accept by empty stack: {a, ab} or {aa, ab}?
+
+:::step{why="`a` begins `ab`."}
+After `a` the stack must be empty, and then b cannot be read.
+:::
+
+:::step{why="`aa` and `ab` have the same length."}
+Neither begins the other. Empty the stack after the second letter.
+:::
+
+:::answer
+Only {aa, ab}. So a DPDA with empty stack fails even on some **finite** languages.
+:::
+
+:::machine{#fig-x-finite spec="toc-07-ex-finite" depth="quick"}
+:::
+::::
+
+::::example{#ex-closed-last view="row" level="gate" title="Closed at the last letter" adds="two bracket languages, one possible and one not" depth="quick"}
+Accept by empty stack, without guessing: (a) all balanced strings except ε, (b) those where the first bracket closes at the very end.
+
+:::step{why="(a) `()` begins `()()`, and both are balanced."}
+So (a) is impossible.
+:::
+
+:::step{why="(b) The depth is 0 only after the last letter."}
+So no string begins another. Pop the last symbol together with the last bracket.
+:::
+
+:::answer
+Only (b). In the figure the symbol 1 is the first bracket. When it is popped, the stack is empty.
+:::
+
+:::machine{#fig-x-closed-last spec="toc-07-ex-closed-last" depth="quick"}
+:::
+::::
 
 :::practice{id="nx-toc-07-04-q08" view="row" title="Which can it accept by empty stack?" depth="quick"}
 :::

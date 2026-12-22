@@ -6,6 +6,7 @@ import sys
 
 sys.path.insert(0, os.path.dirname(__file__))
 from _examples07 import X
+from _tricks import proves
 from _lib07 import PDA, cfg_to_pda, counts, tree_counts, triples, words
 
 OUT = os.path.join(os.path.dirname(__file__), "../../toc/machines")
@@ -115,10 +116,17 @@ BY = {e["slug"]: e for e in X}
 det = lambda s: BY[s]["machine"].deterministic()
 # What the answers say beyond the language.
 for s in ("leftover", "free-middle", "at-most", "first-letter", "dfa-inside", "unneeded-guess", "complement", "zero-one", "two-marks", "last-letter", "finite", "closed-last",
-          "triple", "same-length", "prefix", "free-c", "weighted", "and-after", "more-b"):
+          "triple", "same-length", "mirror-tail", "free-c", "weighted", "and-after", "more-b"):
     clash = BY[s]["machine"].clashes()
     assert not clash, (s, clash)
-for s in ("once", "not-mirror", "unequal-pair", "no-mark"):
+either = PDA(parse(
+    "s:a,Z/XZ>a s:a,Z/Z>A a:a,X/XX>a a:b,X/ε>b b:b,X/ε>b b:c,X/X>f b:b,Z/Z>m m:b,Z/Z>m m:c,Z/Z>f f:c,ε/ε>f A:a,Z/Z>A A:b,Z/XZ>B B:b,X/XX>B B:c,X/ε>C C:c,X/ε>C C:ε,X/X>g C:c,Z/Z>g g:c,Z/Z>g"
+), "s", "Z", ("f", "g"), "final")
+assert not either.deterministic()
+for w in words("abc", 8):
+    c = counts(w, "abc")
+    assert either.accepts(w) == (c is not None and min(c) >= 1 and not c[0] == c[1] == c[2]), w
+for s in ("once", "not-mirror", "no-mark"):
     assert not det(s)
 both = BY["both-ends"]["machine"]
 assert both.language(9, by="empty") == {"a" * n + "b" * n for n in range(5)}
@@ -148,4 +156,42 @@ for states, want in ((2, 8), (3, 27)):
 # Unambiguous and LL(1) claims of the rings examples: one tree per string.
 assert set(tree_counts({"S": ["aSa", "bSb", "a", "b", ""]}, 8).values()) == {1}
 assert set(tree_counts({"S": ["AC"], "A": ["aAb", ""], "C": ["cC", ""]}, 7).values()) == {1}
+
+
+@proves(*("ex-" + e["slug"] for e in X))
+def every_example():
+    """Each machine or grammar was compared with its language above, and each number counted."""
+
+
+LESSONS = {"01-pda": {"run": "Run a string", "lang": "Which language", "accept": "Final state against", "count": "Count the accepted", "limit": "A stack with a limit"},
+           "02-pda-design": {"worth": "What is one letter", "mirror": "Mirrors", "ends": "Equal, more", "order": "The letters come", "blocks": "Three blocks", "or": "Two rules"},
+           "03-cfg-and-pda": {"expand": "Grammar to machine", "triple": "Machine to grammar"},
+           "04-dpda": {"power": "Does guessing add", "signal": "Which language is det", "rings": "Between regular", "empty": "Empty stack without"}}
+LEVEL = ["easy", "medium", "gate"]
+
+
+def block(e):
+    """The example as the lesson writes it."""
+    fig = f':::machine{{#fig-x-{e["slug"]} spec="toc-07-ex-{e["slug"]}" depth="quick"}}\n:::\n'
+    steps = "".join(f':::step{{why="{why}"}}\n{do}\n:::\n\n' for why, do in e["steps"])
+    return (f'::::example{{#ex-{e["slug"]} view="row" level="{e["level"]}" title="{e["title"]}" adds="{e["adds"]}" depth="quick"}}\n{e["prob"]}\n\n'
+            f'{steps}:::answer\n{e["ans"]}\n:::\n\n{fig}::::\n')
+
+
+for file, parts in LESSONS.items():
+    path = os.path.join(OUT, "../07-pushdown-automata", file + ".md")
+    with open(path, encoding="utf-8") as g:
+        text = g.read()
+    fresh = re.sub(r'^::::example\{[^\n]*view="row".*?^::::\n\n?', "", text, flags=re.S | re.M)
+    for sec, head in parts.items():
+        mine = sorted((e for e in X if e["sec"] == sec), key=lambda e: LEVEL.index(e["level"]))
+        assert len(mine) >= 3, sec
+        a = fresh.index("\n## " + head)
+        end = fresh.find("\n## ", a + 1)
+        spot = min(i for i in (fresh.find("\n:::pyq{", a, end), fresh.find("\n:::practice{", a, end)) if i > 0) + 1
+        fresh = fresh[:spot] + "\n".join(map(block, mine)) + "\n" + fresh[spot:]
+    if "--write" in sys.argv:
+        open(path, "w", encoding="utf-8").write(fresh)
+    else:
+        assert text == fresh, f"{file}: the extra examples are not current: run ch07_examples.py --write"
 print(f"chapter 7: {len(X)} extra examples, every machine, grammar and count agrees")
