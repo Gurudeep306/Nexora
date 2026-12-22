@@ -1,0 +1,8 @@
+{
+  "kind": "turing",
+  "show": "boxes",
+  "title": "Wire a new machine from old ones",
+  "hint": "A machine for an RE language has no “no” lamp. Switch the class and watch what breaks.",
+  "ops": ["complement", "union", "intersection"],
+  "cls": "RE"
+}

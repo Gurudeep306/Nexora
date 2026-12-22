@@ -109,10 +109,10 @@ export function trioFrames(ms: { name: string; machine: Tm; forever?: string }[]
     const yes = ms.filter((_, k) => each[k].end === 'accept').map((m) => m.name)
     const no = ms.filter((_, k) => each[k].end === 'reject').map((m) => m.name)
     const rest = ms.filter((_, k) => !yes.includes(ms[k].name) && !no.includes(ms[k].name))
-    const parts = [yes.length ? `${names(yes)} said yes.` : '', no.length ? `${names(no)} said no.` : '', rest.length && i ? `${names(rest.map((m) => m.name))} still running.`.replace(/^(\S+) still/, '$1 is still') : ''].filter(Boolean)
+    const parts = [yes.length ? `${names(yes)} said yes.` : '', no.length ? `${names(no)} said no.` : '', rest.length && i ? `${names(rest.map((m) => m.name))} ${rest.length === 1 ? 'is' : 'are'} still running.` : ''].filter(Boolean)
     if (i === steps && rest.length) return { each, title: `After ${i} moves`, text: rest.map((m) => m.forever).filter(Boolean).join(' '), result: `${names(rest.map((m) => m.name))} will never answer.` }
     if (i === steps) return { each, title: `After ${i} moves`, text: parts.join(' '), result: 'Every machine has answered.' }
-    return { each, title: i ? `After ${i} move${i === 1 ? '' : 's'}` : 'Three machines get the same input', text: i ? parts.join(' ') : 'They run side by side, one move at a time.' }
+    return { each, title: i ? `After ${i} move${i === 1 ? '' : 's'}` : `${ms.length === 2 ? 'Two' : 'Three'} machines get the same input`, text: i ? parts.join(' ') : 'They run side by side, one move at a time.' }
   })
 }
 
@@ -247,7 +247,7 @@ export function snapFrames(k: number, w: string): SnapFrame[] {
     q = to
   })
   const ok = q === m.start
-  out.push({ bits: q, read: w.length, active: [q], verdict: ok ? 'accept' : 'reject', title: 'The same answer', text: `The machine with work cells and the automaton with ${n} states agreed at every step.`, result: `So this language is regular: a's divisible by ${n}.` })
+  out.push({ bits: q, read: w.length, active: [q], verdict: ok ? 'accept' : 'reject', title: 'The same answer', text: `The machine with work cells and the automaton with ${n} states agreed at every step.`, result: `So the language is regular: the number of a’s is divisible by ${n}.` })
   return out
 }
 
@@ -265,7 +265,7 @@ export interface Box {
 }
 export interface BoxFrame extends Said {
   boxes: Box[]
-  outer: { name: string; rule: string; hasNo: boolean; lamp?: 'yes' | 'no'; broken?: boolean }
+  outer: { name: string; rule: string; hasNo: boolean; lamp?: 'yes' | 'no' }
 }
 const OUTER: Record<BoxOp, [string, string]> = {
   union: ['A ∪ B', 'yes when either says yes'],
@@ -285,13 +285,13 @@ export function boxFrames(op: BoxOp, cls: BoxCls, inA: boolean, inB: boolean): B
   const frame = (t: number, over: Partial<BoxFrame['outer']>, said: Said): BoxFrame => ({
     ...said,
     boxes: parts.map((p) => ({ name: p.name, hasNo: rec, moves: p.t === null ? t : Math.min(t, p.t), lamp: p.t !== null && t >= p.t ? (p.yes ? 'yes' : 'no') : undefined, running: t > 0 && (p.t === null || t < p.t) })),
-    outer: { name, rule, hasNo, broken, ...over },
+    outer: { name, rule, hasNo: hasNo || broken, ...over },
   })
   const label = (p: (typeof parts)[number]) => p.name.replace('Machine for ', 'the machine for ')
   const out: BoxFrame[] = [
     frame(0, {}, {
       title: parts.length > 1 ? 'The string goes into both machines' : 'The string goes into the machine',
-      text: rec ? 'Both lamps are there: a machine for a recursive language always answers.' : 'There is only a yes lamp. For a string outside the language the machine may stay silent for ever.',
+      text: rec ? 'Both lamps are there: a machine for a recursive language always answers.' : 'The machine can light yes and nothing else. For a string outside the language it may stay silent for ever.',
     }),
   ]
   if (parts.length > 1) out.push(frame(1, {}, { title: 'One move each, in turns', text: rec ? 'Taking turns works, and so would running one after the other, since both always halt.' : 'Never wait for one machine to finish first: it may never finish.' }))
@@ -314,7 +314,7 @@ export function boxFrames(op: BoxOp, cls: BoxCls, inA: boolean, inB: boolean): B
   }
   if (broken) {
     const said = inA ? { title: 'A yes becomes a no', text: 'This half can be wired. The other half cannot: for a string outside A there is nothing to connect to the big yes.' } : { title: 'Nothing ever lights up', text: 'The string is outside A, so the big box should say yes. But silence is not a signal: you never know if the machine is slow or lost.' }
-    out.push(frame(end?.t ?? 6, {}, { ...said, result: 'RE is not closed under complement.' }))
+    out.push(frame(end?.t ?? 6, { lamp: end?.lamp }, { ...said, result: 'RE is not closed under complement.' }))
     return out
   }
   const ops = { union: 'union', intersection: 'intersection', complement: 'complement' }

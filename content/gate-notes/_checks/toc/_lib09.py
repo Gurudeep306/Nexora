@@ -3,6 +3,8 @@
 Moves are (state, read) -> (next state, write, 'L' | 'R' | 'S'). A missing move halts and rejects.
 The tape has no left end. '⊔' is the blank.
 """
+import json
+import pathlib
 from itertools import product
 
 B = '⊔'
@@ -82,73 +84,28 @@ q1 1 q0 1 L
 q1 {B} q0 {B} L
 ''', '01')
 
-# ---- One language, three machines: strings over {{0,1}} that contain a 1 -----------------------
-HAS1_DECIDES = TM('has1-decides', 'q0', ['yes'], f'''
-q0 0 q0 0 R
-q0 1 yes 1 S
-q0 {B} no {B} S
-''', '01', reject=['no'])
-HAS1_RUNS_OFF = TM('has1-runs-off', 'q0', ['yes'], f'''
-q0 0 q0 0 R
-q0 1 yes 1 S
-q0 {B} q0 {B} R
-''', '01')
-HAS1_BOUNCES = TM('has1-bounces', 'q0', ['yes'], f'''
-q0 0 q0 0 R
-q0 1 yes 1 S
-q0 {B} q1 {B} L
-q1 0,1,{B} q0 = R
-''', '01')
+MACHINES = pathlib.Path(__file__).resolve().parents[2] / 'toc' / 'machines'
 
-# ---- The classic machines ---------------------------------------------------------------------
-ABC = TM('abc', 'q0', ['yes'], f'''
-q0 a q1 X R
-q0 Y q4 Y R
-q0 {B} yes {B} S
-q1 a,Y q1 = R
-q1 b q2 Y R
-q2 b,Z q2 = R
-q2 c q3 Z L
-q3 a,b,Y,Z q3 = L
-q3 X q0 X R
-q4 Y,Z q4 = R
-q4 {B} yes {B} S
-''', 'abc')
 
-PAL = TM('palindrome', 'q0', ['yes'], f'''
-q0 a a1 {B} R
-q0 b b1 {B} R
-q0 {B} yes {B} S
-a1 a,b a1 = R
-a1 {B} a2 {B} L
-a2 a back {B} L
-a2 {B} yes {B} S
-b1 a,b b1 = R
-b1 {B} b2 {B} L
-b2 b back {B} L
-b2 {B} yes {B} S
-back a,b back = L
-back {B} q0 {B} R
-''', 'ab')
+def spec(name):
+    return json.loads((MACHINES / f'toc-09-{name}.json').read_text(encoding='utf-8'))
 
-ADD1 = TM('add-one', 'right', ['done'], f'''
-right 0,1 right = R
-right {B} carry {B} L
-carry 1 carry 0 L
-carry 0 done 1 S
-carry {B} done 1 S
-''', '01')
 
-COPY = TM('copy', 'q0', ['done'], f'''
-q0 1 q1 X R
-q0 0 q4 0 L
-q1 1,0 q1 = R
-q1 {B} q2 1 L
-q2 1,0 q2 = L
-q2 X q0 X R
-q4 X q4 1 L
-q4 {B} done {B} R
-''', '10')
+def of(m, name=''):
+    """The machine of a figure file, exactly as the lesson shows it."""
+    rules = '\n'.join(f"{q.replace(' ', '_')} {read} {r[0].replace(' ', '_')} {r[1]} {r[2]}" for q, row in m['rules'].items() for read, r in row.items())
+    return TM(name, m['start'].replace(' ', '_'), m['accept'], rules, ''.join(m['input']), reject=m.get('reject'))
+
+
+def figure(name):
+    return of(spec(name)['machine'], name)
+
+
+def table(start, rows, sigma='01', symbols=None, halt='halt'):
+    """A machine typed as in a question: rows = {state: ['q,1,R', …]} in the order of `symbols`."""
+    symbols = symbols or list(sigma) + [B]
+    lines = [f"{q} {s} {c.replace(',', ' ')}" for q, row in rows.items() for s, c in zip(symbols, row) if c]
+    return TM('question', start, [halt], '\n'.join(lines), sigma)
 
 
 def is_abc(w):

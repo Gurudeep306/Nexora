@@ -1,0 +1,7 @@
+{
+  "kind": "turing",
+  "show": "tree",
+  "title": "A nondeterministic machine as a tree: does the string contain aa?",
+  "hint": "Each box is a configuration: the tape, the head and the state.",
+  "tries": ["baa", "bba"]
+}
