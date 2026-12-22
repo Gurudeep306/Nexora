@@ -28,8 +28,8 @@ problem category. `content/gate-notes/_checks/toc/outline_pyq_assignment.py` fai
 | 8 | Context-free or not? | `08-context-free-or-not` | Part F | 3 | 11 | 33 | 14 |
 | 9 | Turing machines and language classes | `09-turing-machines` | Part G | 4 | 15 | 27 | 7 |
 | 10 | Undecidability | `10-undecidability` | Part H | 6 | 13 | 34 | 11 |
-| 11 | Revision | `11-revision` | Part I | 1 | 4 | 0 | 0 |
-| | **Total** | | | **39** | **145** | **306** | **85** |
+| 11 | Revision | `11-revision` | Part I | 2 | 5 | 0 | 0 |
+| | **Total** | | | **40** | **146** | **306** | **85** |
 
 ## Chapter 1: Strings and languages
 
@@ -678,7 +678,7 @@ cse-2016-1-cs-2, cse-2015-1-cs-49, cse-2025-1-cs-20, cse-1999-a-3.
 ### toc-11-01-toc-revision · The whole subject on one page
 
 - Scope: GATE
-- Goal: Revise in an hour: the decision steps, the closure table, the decidability table, and four mixed tests.
+- Goal: Revise in an hour: the decision steps, the closure table, the decidability table, and three mixed tests.
 - Needs first: all
 - `pyq_topics`: none
 - PYQs: 0
@@ -688,4 +688,16 @@ cse-2016-1-cs-2, cse-2015-1-cs-49, cse-2025-1-cs-20, cse-1999-a-3.
 | The full closure table | Hide any cell and fill it from its reason | — |
 | Which class? One decision path for every language | A language walks through the questions: finite? bounded memory? one stack? halts? | — |
 | The decidability table: seven questions, six kinds of machine | Column by column, or from memory; each example shows only the rows it needs | — |
-| Four mixed tests of our own (10 questions each, GATE timing) | none | — |
+| Three mixed tests of our own (10 questions each, GATE timing) | none | — |
+
+### toc-11-02-toc-tricks · Every trick on one page
+
+- Scope: GATE
+- Goal: Say every trick of the subject and the case where it breaks, then sit a test where tricks fail. The tables are written by `_checks/toc/ch11_trick_page.py --write`.
+- Needs first: toc-revision
+- `pyq_topics`: none
+- PYQs: 0
+
+| Category | The animation | PYQs |
+|---|---|---|
+| When a trick fails | The machine for “the k-th symbol from the end is a”: change k and count the states | — |

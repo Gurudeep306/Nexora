@@ -1360,7 +1360,7 @@
     "source": "nexora"
   },
   {
-    "id": "nx-toc-11-01-q34",
+    "id": "nx-toc-11-02-q01",
     "type": "NAT",
     "marks": 1,
     "text": "How many **different** substrings does $abba$ have, counting $\\varepsilon$?",
@@ -1385,7 +1385,7 @@
     "source": "nexora"
   },
   {
-    "id": "nx-toc-11-01-q35",
+    "id": "nx-toc-11-02-q02",
     "type": "MCQ",
     "marks": 1,
     "text": "Which expression describes the same language as $(a^*b)^*$?",
@@ -1429,7 +1429,7 @@
     "source": "nexora"
   },
   {
-    "id": "nx-toc-11-01-q36",
+    "id": "nx-toc-11-02-q03",
     "type": "NAT",
     "marks": 1,
     "text": "How many states has the smallest DFA for the binary numbers divisible by 6, read from the most significant bit? Take $\\varepsilon$ as 0.",
@@ -1455,7 +1455,7 @@
     "source": "nexora"
   },
   {
-    "id": "nx-toc-11-01-q37",
+    "id": "nx-toc-11-02-q04",
     "type": "MSQ",
     "marks": 1,
     "text": "Which of these languages are context-free? All exponents are at least 0.",
@@ -1508,7 +1508,7 @@
     "source": "nexora"
   },
   {
-    "id": "nx-toc-11-01-q38",
+    "id": "nx-toc-11-02-q05",
     "type": "MSQ",
     "marks": 1,
     "text": "Which problems are decidable?",
@@ -1564,7 +1564,7 @@
     "source": "nexora"
   },
   {
-    "id": "nx-toc-11-01-q39",
+    "id": "nx-toc-11-02-q06",
     "type": "NAT",
     "marks": 2,
     "text": "How many binary strings of length 7 have no two 1s next to each other?",
@@ -1589,7 +1589,7 @@
     "source": "nexora"
   },
   {
-    "id": "nx-toc-11-01-q40",
+    "id": "nx-toc-11-02-q07",
     "type": "MCQ",
     "marks": 2,
     "text": "An NFA over $\\{a,b\\}$ has start state $p$ and accepting state $q$. It has the moves $p\\xrightarrow{a,b}p$ and $p\\xrightarrow{a}q$. Now $p$ is made accepting and $q$ is made not accepting, and nothing else changes. Which language does the new NFA accept?",
@@ -1633,7 +1633,7 @@
     "source": "nexora"
   },
   {
-    "id": "nx-toc-11-01-q41",
+    "id": "nx-toc-11-02-q08",
     "type": "MSQ",
     "marks": 2,
     "text": "$L_1\\cup L_2$ and $L_1\\cap L_2$ are both regular. Which statements must be true?",
@@ -1686,7 +1686,7 @@
     "source": "nexora"
   },
   {
-    "id": "nx-toc-11-01-q42",
+    "id": "nx-toc-11-02-q09",
     "type": "NAT",
     "marks": 2,
     "text": "How many parse trees does $aaabbbb$ have in $S\\to aSb\\mid aSbb\\mid\\varepsilon$?",
@@ -1711,10 +1711,10 @@
     "source": "nexora"
   },
   {
-    "id": "nx-toc-11-01-q43",
+    "id": "nx-toc-11-02-q10",
     "type": "MCQ",
     "marks": 2,
-    "text": "$L=\\{0^n\\mid n\\text{ is odd}\\}$, $L^0=\\{\\varepsilon\\}$ and $L^i=L^{i-1}L$ for $i>0$. What is the smallest $k$ with $L^k=L^{k+1}$?",
+    "text": "$L=\\{0^n\\mid n\\ge 2\\}$, $L^0=\\{\\varepsilon\\}$ and $L^i=L^{i-1}L$ for $i>0$. What is the smallest $k$ with $L^k=L^{k+1}$?",
     "options": [
       {
         "l": "A",
@@ -1735,18 +1735,18 @@
     ],
     "answer": "D",
     "solution": [
-      "Odd plus odd is even, so $L^2$ has only even lengths, $L^3$ only odd ones, and so on.",
-      "Two powers in a row share no string, and none is empty. So they are never equal."
+      "The shortest string of $L$ has length 2, so the shortest string of $L^k$ has length $2k$.",
+      "Every power loses the shortest strings of the one before. No two are equal."
     ],
     "concept": "Without ε the powers of a non-empty language do not settle",
     "common_wrong": [
       {
-        "answer": "B",
-        "why": "That is the answer for $\\{\\varepsilon\\}\\cup L$, where $L^2$ holds every length."
+        "answer": "A",
+        "why": "That is the answer for $\\{\\varepsilon\\}\\cup L$, where joining adds nothing new."
       },
       {
-        "answer": "A",
-        "why": "$L^1$ has odd lengths and $L^2$ even ones."
+        "answer": "B",
+        "why": "$L^2$ starts at length 4 and $L^3$ at length 6."
       }
     ],
     "blocks": [],

@@ -270,4 +270,51 @@ def cnf_steps():
     assert trees(8) == {(7, 8)} and 7 + 8 == 15
 
 
+def third_from_the_end():
+    """8 states over two letters, 4 over one."""
+    rule = lambda w: len(w) >= 3 and w[-3] == "a"
+    assert len(smallest("ab", rule).states()) == 8 and len(smallest("a", rule).states()) == 4
+
+
+@proves("smallest-case")
+def small_cases():
+    """Divisible by n takes n states for 1, 2 and 3, and 3 states for 4. The open example is checked here too."""
+    third_from_the_end()
+    sizes = [len(smallest("01", lambda w: int(w or "0", 2) % n == 0).states()) for n in range(1, 5)]
+    assert sizes == [1, 2, 3, 3]
+
+
+@proves("ex-not-double")
+def ends_with_ab():
+    """The smallest DFA for strings that end with ab has 3 states."""
+    assert len(smallest("ab", lambda w: w.endswith("ab")).states()) == 3
+
+
+@proves("ex-one-inside")
+def four_and_two():
+    """Divisible by 4 and by 2 is divisible by 4."""
+    assert len(smallest("ab", lambda w: w.count("a") % 4 == 0 == w.count("a") % 2).states()) == 4
+
+
+@proves("ex-short-arc")
+def short_arc():
+    """A deterministic machine with n in its states and the b's on a stack accepts exactly L."""
+    def accepts(w):
+        phase, n, stack = "a", 0, 0
+        for c in w:
+            if c == "a" and phase == "a" and n < 2:
+                n += 1
+            elif c == "b" and phase in "ab":
+                phase, stack = "b", stack + 1
+            elif c == "c" and phase in "abc" and n:
+                phase, n = "c", n - 1
+            elif c == "d" and not n and stack:
+                phase, stack = "d", stack - 1
+            else:
+                return False
+        return not n and not stack
+    L = {"a" * n + "b" * m + "c" * n + "d" * m for n in range(3) for m in range(6)}
+    assert {w for w in words("abcd", 8) if accepts(w)} == {w for w in L if len(w) <= 8}
+
+
 finish("11-revision")

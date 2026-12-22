@@ -36,8 +36,10 @@ assert OUT.read_text(encoding="utf-8") == as_typescript(), "run _tables11.py --w
 folder = os.path.join(ROOT, "content/gate-notes/toc/11-revision")
 with open(os.path.join(folder, "practice.json"), encoding="utf-8") as f:
     marks = {q["id"]: (q["marks"], q["type"]) for q in json.load(f)}
-with open(os.path.join(folder, "01-toc-revision.md"), encoding="utf-8") as f:
-    tests = re.findall(r'^::::mock\{.*?minutes="(\d+)".*?\}\n(.*?)^::::$', f.read(), re.S | re.M)
+tests = []
+for lesson in ("01-toc-revision.md", "02-toc-tricks.md"):
+    with open(os.path.join(folder, lesson), encoding="utf-8") as f:
+        tests += re.findall(r'^::::mock\{.*?minutes="(\d+)".*?\}\n(.*?)^::::$', f.read(), re.S | re.M)
 assert len(tests) == 4
 for minutes, body in tests:
     got = [marks[i] for i in re.findall(r'practice\{id="([^"]+)"', body)]

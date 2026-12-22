@@ -478,12 +478,12 @@ Run $\lvert w\rvert + q + 1$ steps. No left move so far means none later.
 :::practice{id="nx-toc-11-01-q03" view="row" title="Count the decidable problems" depth="quick"}
 :::
 
-## Four mixed tests
+## Three mixed tests
 
 **Spot it:** nothing here names the chapter. Name it yourself before you calculate.
 
 Each test has 5 questions of 1 mark and 5 of 2 marks, in 27 minutes: GATE's own pace. Go round once for the
-quick ones, then come back. In Test 4 a trick you know gives a wrong answer in every question.
+quick ones, then come back.
 
 ::::example{#ex-name level="easy" title="Three questions, three chapters" depth="quick"}
 Name the tool only. (1) How many parse trees has `aaaa`? (2) $L$ and $\overline{L}$ are both RE. (3) A CFG and a
@@ -649,29 +649,6 @@ From 1 variable to 8: 7 steps.
 :::
 ::::
 
-::::mock{#test-4 title="Test 4: where the quick way fails" minutes="27" depth="quick"}
-:::practice{id="nx-toc-11-01-q34" view="row" title="Question 1" depth="quick"}
-:::
-:::practice{id="nx-toc-11-01-q35" view="row" title="Question 2" depth="quick"}
-:::
-:::practice{id="nx-toc-11-01-q36" view="row" title="Question 3" depth="quick"}
-:::
-:::practice{id="nx-toc-11-01-q37" view="row" title="Question 4" depth="quick"}
-:::
-:::practice{id="nx-toc-11-01-q38" view="row" title="Question 5" depth="quick"}
-:::
-:::practice{id="nx-toc-11-01-q39" view="row" title="Question 6" depth="quick"}
-:::
-:::practice{id="nx-toc-11-01-q40" view="row" title="Question 7" depth="quick"}
-:::
-:::practice{id="nx-toc-11-01-q41" view="row" title="Question 8" depth="quick"}
-:::
-:::practice{id="nx-toc-11-01-q42" view="row" title="Question 9" depth="quick"}
-:::
-:::practice{id="nx-toc-11-01-q43" view="row" title="Question 10" depth="quick"}
-:::
-::::
-
 :::summary{#summary title="On one screen" depth="quick"}
 - Regular: closed under everything in the table except subset.
 - DCFL: complement, ∩ regular and h⁻¹. CFL: all except ∩, complement, difference and subset.
@@ -681,3 +658,5 @@ From 1 variable to 8: 7 steps.
 - An always-halting machine or an LBA: only membership. Any Turing machine: nothing in the table.
 - A difference is an intersection with a complement. A step limit makes a question decidable.
 :::
+
+Next: [every trick on one page](lesson:toc-tricks), and a test where they fail.

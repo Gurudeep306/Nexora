@@ -329,9 +329,10 @@ _None._
 
 _None._
 
-## Lessons with no PYQs (4)
+## Lessons with no PYQs (5)
 
 - cyk
 - cfg-and-pda
 - post-correspondence
 - toc-revision
+- toc-tricks

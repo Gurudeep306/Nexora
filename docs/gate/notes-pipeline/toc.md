@@ -164,7 +164,7 @@ files named `toc-NN-…` in `toc/machines/` and `toc/viz/`; your drawing folder
 
 Once A to H are on the shared branch: turn plain names into links; link every lesson to its concept in
 `content/nexus/toc.json` and set `notesSubject` and `syllabus` there; write the revision lesson; check
-that `_coverage.md` says 306 of 306; read all 39 lessons in order as a student would, and list anything
+that `_coverage.md` says 306 of 306; read all 40 lessons in order as a student would, and list anything
 below the benchmark; then mark the subject complete.
 
 ## Live Labs

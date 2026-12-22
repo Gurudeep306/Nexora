@@ -903,7 +903,8 @@
         "halting-reductions"
       ],
       "lessons": [
-        "toc-revision"
+        "toc-revision",
+        "toc-tricks"
       ],
       "xpReward": 50
     }
