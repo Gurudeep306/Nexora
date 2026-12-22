@@ -771,9 +771,15 @@ the model farm.
   with the research in `docs/voice/research/`. Training data must not come
   from closed models' outputs (their terms forbid it).
 - **Programming languages course (being written):** `/learn/languages`, one
-  course for C, C++, Java, Python, JavaScript, Go and Rust (spec
-  `docs/languages/README.md`, order and status `docs/languages/CURRICULUM.md`,
-  41 topics in `curriculum.ts`). Every lab is compiled, run and compared byte
+  course for C, C++, Java, Python, JavaScript, Go and Rust: a shared path, then
+  a track per language (OOP and the library live there). **How to write a stop:
+  `client/src/learn/content/languages/AUTHORING.md`, with `pl-loops` as the
+  example**: shared pages name things by id, `in/<language>.ts` holds
+  everything in one language, and the blocks are watch, syntax, bridge,
+  predict, break it, arrange, make. At most 150 words a page. Folders are
+  found by name; the order is in `path/` and `tracks/`. Topics without an
+  `in/` folder are in the old format and keep working (old spec
+  `docs/languages/README.md`). Every lab is compiled, run and compared byte
   for byte by `node scripts/languages/verify.mjs <topic>` (CI job "Languages
   course labs"; a lab that compiles with warnings fails). Written so far:
   `pl-first-program`, `pl-variables`, `pl-numbers`, `pl-text`, `pl-input-output`, `pl-conditions`, `pl-if`, `pl-loops`, `pl-functions`, `pl-scope`, `pl-passing`, `pl-recursion`, `pl-closures`, `pl-arrays`, `pl-strings`, `pl-maps-sets`, `pl-iteration`, `pl-memory`, `pl-pointers`, `pl-dynamic-memory` (a lab's `stdin` is fed to every language); labs share `prog` from `languages/prog.ts` (write a backtick inside one as `${BT}`); `t.array(…, { dense: true })` gives narrow cells for bits and digits. One topic per pull request.
