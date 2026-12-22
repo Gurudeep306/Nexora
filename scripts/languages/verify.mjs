@@ -131,13 +131,16 @@ function exec([cmd, a], dir, { input = '', timeout = TIMEOUT } = {}) {
       clearTimeout(timer)
       resolve({ ...out, error: e.message })
     })
-    p.on('close', (status) => {
+    p.on('close', (status, signal) => {
       clearTimeout(timer)
-      resolve({ ...out, status })
+      // A program stopped by the system says nothing itself; a terminal's shell says this.
+      if (!out.ended && SIGNALS[signal]) out.stderr += `${SIGNALS[signal]} (core dumped)\n`
+      resolve({ ...out, status: status ?? signal })
     })
   })
 }
 // The JVM announces JAVA_TOOL_OPTIONS on stderr in some environments; that is not the program's.
+const SIGNALS = { SIGFPE: 'Floating point exception', SIGSEGV: 'Segmentation fault', SIGABRT: 'Aborted', SIGILL: 'Illegal instruction', SIGBUS: 'Bus error' }
 const quiet = (text) =>
   text
     .split('\n')
@@ -209,6 +212,7 @@ try {
       if (ids.has(t.id)) err(t.id, 'listed twice in the curriculum')
       ids.add(t.id)
       for (const l of t.langs ?? []) if (!ALL.includes(l)) err(t.id, `unknown language "${l}"`)
+      if (u.lang && !t.langs?.includes(u.lang)) err(t.id, `a chapter of the ${u.lang} track that does not list ${u.lang} in its langs`)
     }
   }
   for (const o of only) if (!ids.has(o)) err(o, 'not in the curriculum')

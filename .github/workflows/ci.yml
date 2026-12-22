@@ -168,6 +168,8 @@ jobs:
     steps:
       - if: needs.changes.outputs.languages == 'true'
         uses: actions/checkout@v7
+        with:
+          fetch-depth: 0 # the checker compares with the base
       - if: needs.changes.outputs.languages == 'true'
         uses: actions/setup-node@v7
         with:
@@ -190,7 +192,9 @@ jobs:
           if [ -n "$go_root" ]; then echo "$go_root/bin" >> "$GITHUB_PATH"; fi
       - if: needs.changes.outputs.languages == 'true'
         name: Every lab compiles, runs and prints what the lesson says
-        run: node scripts/languages/verify.mjs
+        # Only the topics this change touches (every topic when the format or
+        # the checker changed); languages-weekly.yml runs the whole course.
+        run: node scripts/languages/verify.mjs --since=${{ github.event.pull_request.base.sha || 'HEAD^' }}
       - if: needs.changes.outputs.languages != 'true'
         run: echo "Not needed, this pull request changes nothing in the Languages course. main runs it after merging."
 
