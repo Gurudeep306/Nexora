@@ -1,7 +1,7 @@
 {
  "kind": "sets",
  "title": "Two ways to s",
- "hint": "Read `a`, then look at what is already live.",
+ "hint": "Read a, then look at what is already live.",
  "tries": [
   "a",
   "ab",

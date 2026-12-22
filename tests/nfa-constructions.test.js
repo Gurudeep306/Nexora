@@ -207,3 +207,33 @@ test('a construction file that cannot be drawn is refused', async () => {
   assert.match(broken((s) => { s.machines[0].machine.delta.e.a = 'z'; }), /z, which does not exist/);
   assert.match(broken((s) => { s.extra = 1; }), /unknown field/);
 });
+
+test('a start state with a neighbour before it takes its start arrow from the other side', async () => {
+  const { layoutMachine } = await load('automata/layout.ts');
+  const states = [{ id: 'o', at: [0, 0] }, { id: 'e', at: [1.3, 0] }];
+  const delta = { o: { a: 'e' }, e: { a: 'o' } };
+  const from = (start) => layoutMachine({ alphabet: ['a'], start, accept: ['e'], states, delta }, 640);
+  const [last, first] = [from('e'), from('o')];
+  assert.ok(last.start[0][0] > last.states[1].x, 'comes from the right');
+  assert.ok(first.start[0][0] < first.states[0].x, 'comes from the left as usual');
+});
+
+test('worked steps and answers stay hidden until asked for, wherever the lesson is shown', () => {
+  const css = fs.readFileSync(path.join(ROOT, 'client/src/gate/notes/notes.css'), 'utf8');
+  const rule = css.match(/([^{}]+)\{\s*display: none;\s*\}/g).find((r) => r.includes('.nb-ex-step[data-concealed]'));
+  for (const part of ['.nb-answer', '.nb-ex-step', '.nb-ex-answer']) assert.ok(rule?.includes(`\n${part}[data-concealed]`), `${part} does not depend on a wrapper`);
+});
+
+test('the reason of a step is built as maths and code, never raw', () => {
+  const steps = [];
+  const walk = (n) => {
+    if (Array.isArray(n)) return n.forEach(walk);
+    if (!n || typeof n !== 'object') return;
+    if (n.t === 'block' && n.name === 'step') steps.push(n);
+    Object.values(n).forEach(walk);
+  };
+  for (const s of ['toc', 'os', 'dl']) walk(JSON.parse(fs.readFileSync(path.join(ROOT, `src/gate/notes/${s}.json`), 'utf8')));
+  const marked = steps.filter((s) => /`[^`]+`|\$[^$]+\$/.test(s.attrs.why ?? ''));
+  assert.ok(marked.length > 20);
+  for (const s of marked) assert.ok(s.why?.some((x) => typeof x === 'object'), s.attrs.why);
+});

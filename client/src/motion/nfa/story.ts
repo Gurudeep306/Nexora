@@ -434,7 +434,7 @@ export function windowStory(k: number, sym: string, alphabet: string[], dfa: Mac
 }
 
 /** One NFA with n states whose smallest DFA has exactly m: which claims about n and m survive it? */
-export function sizesStory(m: Machine): Story {
+export function sizesStory(m: Machine, more = true): Story {
   const n = m.states.length
   const small = smallest(subsets(m).machine)
   const d = place({ ...small, states: small.states.map((s, i) => ({ ...s, id: s.id, label: String(i + 1) })) })
@@ -444,7 +444,7 @@ export function sizesStory(m: Machine): Story {
   const steps: StoryStep[] = [
     { title: `An NFA with n = ${n} states`, text: 'Nothing says it is the smallest one for its language.' },
     { title: `Its smallest DFA has m = ${k}`, text: 'Found by the subset construction, then by merging states that behave alike.' },
-    { title: 'Test every claim on this pair', text: 'One pair that breaks a claim is enough: the claim is not “necessarily true”.', result: k === 2 ** n ? 'The limit 2ⁿ is reached. Nothing larger is possible.' : `Change m: every value from 1 to ${2 ** n} can happen.` },
+    { title: 'Test every claim on this pair', text: 'One pair that breaks a claim is enough: the claim is not “necessarily true”.', result: k === 2 ** n ? 'The limit 2ⁿ is reached. Nothing larger is possible.' : `${more ? 'Change m: every' : 'Every'} value from 1 to ${2 ** n} can happen.` },
   ]
   return { steps, rest: 'last', panes: [{ kind: 'machine', name: `NFA, n = ${n}`, machine: m, frames: steps.map(() => ({ title: '' })) }, { kind: 'machine', name: `Smallest DFA, m = ${k}`, machine: d, frames: [{ title: '', states: [], arcs: [] }, { title: '' }, { title: '' }] }, { kind: 'table', name: 'Claims', head: ['Claim', 'This pair'], frames: [[], [], rows], wide: true }] }
 }
@@ -674,7 +674,7 @@ export function pairTableStory(m: Machine): Story {
     table.push(rows(r))
   }
   const same = list2.filter((x) => x.round === null)
-  steps.push({ title: 'A round with no new mark: stop', text: same.length ? `Empty ${same.length > 1 ? 'boxes' : 'box'}: ${list(same.map((x) => `${x.p}${x.q}`))}. Nothing tells them apart, so merge them.` : 'No box is empty, so nothing merges.', result: `The smallest DFA has ${plural(smallest(m).states.length, 'state')}.` })
+  steps.push({ title: 'A round with no new mark: stop', text: same.length ? `${same.length > 1 ? 'Boxes' : 'Box'} without a mark, shown as =: ${list(same.map((x) => `${x.p}${x.q}`))}. Nothing tells the two states apart, so merge them.` : 'No box is empty, so nothing merges.', result: `The smallest DFA has ${plural(smallest(m).states.length, 'state')}.` })
   frames.push({ title: '', named: [...new Set(same.flatMap((x) => [x.p, x.q]))] })
   table.push(rows(last, true))
   return { steps, rest: 'last', panes: [{ kind: 'machine', machine: m, frames }, { kind: 'table', name: 'Pairs', head: ['', ...names.slice(0, -1)], frames: table, mono: true, grid: true }] }
@@ -723,7 +723,7 @@ export function changed(m: Machine, how: Change, w: string): Machine {
   }
   return smallest(productOf(m, completed(one), how === 'remove' ? 'minus' : 'or').machine)
 }
-export function changeStory(m: Machine, how: Change, w: string, name: string): Story {
+export function changeStory(m: Machine, how: Change, w: string, name: string, more = true): Story {
   const numbered = (x: Machine) => place({ ...x, states: x.states.map((s, i) => ({ ...s, label: String(i + 1) })) })
   const before = numbered(smallest(m))
   const after = numbered(changed(m, how, w))
@@ -733,7 +733,7 @@ export function changeStory(m: Machine, how: Change, w: string, name: string): S
   const steps: StoryStep[] = [
     { title: `L: ${name}`, text: `Its smallest DFA has ${plural(x, 'state')}.` },
     { title: `Now ${what}`, text: why },
-    { title: `Compare: ${x} and ${y}`, text: how === 'complement' ? 'Swapping back gives L again, so neither of the two can be the smaller one.' : 'The count depends on L. Pick another language above and look again.', result: x === y ? `Still ${plural(y, 'state')}${how === 'complement' ? ', for every L.' : ' for this L.'}` : `${x} became ${y}.` },
+    { title: `Compare: ${x} and ${y}`, text: how === 'complement' ? 'Swapping back gives L again, so neither of the two can be the smaller one.' : `The count depends on L.${more ? ' Pick another language above and look again.' : ''}`, result: x === y ? `Still ${plural(y, 'state')}${how === 'complement' ? ', for every L.' : ' for this L.'}` : `${x} became ${y}.` },
   ]
   return { steps, rest: 'last', panes: [{ kind: 'machine', name: `L: ${plural(x, 'state')}`, machine: before, frames: [{ title: '' }, { title: '' }, { title: '' }] }, { kind: 'machine', name: `${what[0].toUpperCase()}${what.slice(1)}: ${plural(y, 'state')}`, machine: after, frames: [{ title: '', states: [], arcs: [], accept: [] }, { title: '' }, { title: '' }] }] }
 }

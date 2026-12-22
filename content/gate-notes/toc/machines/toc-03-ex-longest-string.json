@@ -1,7 +1,7 @@
 {
  "kind": "change",
  "title": "Take the longest string away",
- "hint": "Without `aab` only {b} is left: 3 states.",
+ "hint": "Without aab only {b} is left: 3 states.",
  "how": "remove",
  "w": "aab",
  "machines": [
