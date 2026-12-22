@@ -1,0 +1,519 @@
+import type { Page } from '@/learn/types'
+
+/*
+ * Working with strings, in the seven-beat format (../AUTHORING.md): the
+ * shared words. Everything written in a language is in in/<language>.ts.
+ */
+
+const search: Page = {
+  id: 'search',
+  title: 'Where is it?',
+  summary: 'Finding a piece of text, and what you get when it is not there.',
+  minutes: 9,
+  blocks: [
+    { t: 'viz', algo: 'pl-str-find', caption: 'Then look for something that isn’t there.' },
+    { t: 'syntax', id: 'search', title: 'Asking where, asking whether' },
+    {
+      t: 'bridge',
+      id: 'search',
+      title: 'Searching in another language',
+      rows: [
+        { id: 'first', name: 'The first place' },
+        { id: 'missing', name: 'Not there' },
+        { id: 'whether', name: 'Yes or no' },
+        { id: 'begins', name: 'Begins with' },
+        { id: 'last', name: 'The last place' },
+      ],
+    },
+    {
+      t: 'lab',
+      id: 'where',
+      title: 'Where is “at”?',
+      ask: {
+        q: 'In “the cat sat”, at which position does the first “at” start?',
+        options: ['4', '5', '6', '9'],
+        answer: 1,
+        why: 'Count from 0, and count the space: t 0, h 1, e 2, space 3, c 4, a 5.',
+      },
+    },
+    { t: 'breakit', id: 'at-zero', title: 'Found, but at 0', say: 'The text starts with “the”. The program says it isn’t there.' },
+    { t: 'arrange', id: 'count-all', title: 'Count them all', goal: 'Count “aa” in “aaaa”, using each letter only once: 2.' },
+    {
+      t: 'make',
+      id: 'every-start',
+      title: 'Every place it starts',
+      task: 'The program has read a line `text` and a word `w`. Print every position where `w` starts, one on each line. Matches may overlap. If there is none, print `none`.',
+      tests: [
+        { input: 'banana\nana\n', output: '1\n3\n' },
+        { input: 'the cat sat\nat\n', output: '5\n9\n' },
+        { input: 'hello\nxyz\n', output: 'none\n' },
+        { input: 'hi\nhello\n', output: 'none\n' },
+        { input: 'aaa\na\n', output: '0\n1\n2\n' },
+      ],
+      hints: ['Search once, print the place, then search again from further on.', 'Matches may overlap, so go on **one** place after the start of the last match, not after its end.', 'Remember whether you printed anything. If not, print `none` at the end.'],
+    },
+    { t: 'check', ids: ['st-sea-first', 'st-sea-minus', 'st-sea-zero', 'st-sea-next'] },
+    {
+      t: 'deeper',
+      title: 'What is one position?',
+      blocks: [
+        {
+          t: 'only',
+          langs: ['c', 'cpp', 'go', 'rust'],
+          blocks: [
+            {
+              t: 'callout',
+              kind: 'note',
+              title: 'Positions count bytes',
+              md: 'For plain English a letter is one byte, and nothing changes. In “नमस्ते” each sign takes 3 bytes, so the second one starts at position 3.',
+            },
+          ],
+        },
+        {
+          t: 'only',
+          langs: ['java', 'js'],
+          blocks: [
+            {
+              t: 'callout',
+              kind: 'note',
+              title: 'Positions count 16-bit pieces',
+              md: 'Almost every letter is one piece, “न” too. An emoji such as 🚀 is two, so everything after it is one position further than it looks.',
+            },
+          ],
+        },
+        {
+          t: 'only',
+          langs: ['python'],
+          blocks: [
+            {
+              t: 'callout',
+              kind: 'note',
+              title: 'Positions count code points',
+              md: '“न” is one and 🚀 is one. But “नि” is two: the letter, and the vowel sign written on it.',
+            },
+          ],
+        },
+        {
+          t: 'md',
+          md: `The search in the drawing can compare n × m letters at worst. Real libraries are smarter: they use what they saw in one try to skip several starts. *Introduction to Algorithms* has a chapter on how (Knuth, Morris and Pratt, 1977).`,
+        },
+      ],
+    },
+  ],
+}
+
+const slice: Page = {
+  id: 'slice',
+  title: 'Cutting out a piece',
+  summary: 'Two cuts, one in front of the start and one in front of the end.',
+  minutes: 9,
+  blocks: [
+    { t: 'viz', algo: 'pl-str-slice', caption: 'Try 0 and 6. Then put the start after the end.' },
+    { t: 'syntax', id: 'slice', title: 'From here to there' },
+    {
+      t: 'bridge',
+      id: 'slice',
+      title: 'Cutting in another language',
+      rows: [
+        { id: 'middle', name: 'Positions 5 and 6' },
+        { id: 'tail', name: 'From 8 to the end' },
+        { id: 'three', name: 'The last 3' },
+        { id: 'copy', name: 'Is it a copy?' },
+      ],
+    },
+    {
+      t: 'lab',
+      id: 'date',
+      title: 'Take a date apart',
+      ask: {
+        q: 'The date is 2026-12-11. What is at positions 5 and 6?',
+        options: ['-1', '12', '2-', '11'],
+        answer: 1,
+        why: 'Positions 0 to 3 are the year and 4 is the dash. So 5 and 6 are the month.',
+      },
+    },
+    { t: 'breakit', id: 'month', title: 'That is not the month', say: 'It should print 12.' },
+    { t: 'arrange', id: 'last-dot', title: 'Name and ending', goal: 'Cut “report.final.pdf” at its last dot. Print the name, then the ending.' },
+    {
+      t: 'make',
+      id: 'after-at',
+      title: 'After the @',
+      task: 'The program has read an address `s`. Print the part after the first `@`. If there is no `@`, print `none`.',
+      tests: [
+        { input: 'asha@example.com\n', output: 'example.com\n' },
+        { input: 'hello\n', output: 'none\n' },
+        { input: '@x\n', output: 'x\n' },
+        { input: 'a@b\n', output: 'b\n' },
+      ],
+      hints: ['First find out where the `@` is.', 'Ask whether it was found before you cut. It may be at position 0.', 'The part you want starts one place **after** the `@` and goes to the end.'],
+    },
+    { t: 'check', ids: ['st-slc-len', 'st-slc-take', 'st-slc-join', 'st-slc-neg'] },
+    {
+      t: 'deeper',
+      title: 'Cuts that go wrong',
+      blocks: [
+        {
+          t: 'only',
+          langs: ['python', 'js'],
+          blocks: [
+            {
+              t: 'callout',
+              kind: 'note',
+              title: 'Too far is fine',
+              md: 'A slice past the end is quietly made shorter: positions 5 to 100 of “report.pdf” give “t.pdf”. Handy, but a wrong number goes unnoticed.',
+            },
+          ],
+        },
+        {
+          t: 'only',
+          langs: ['js'],
+          blocks: [
+            {
+              t: 'callout',
+              kind: 'pitfall',
+              title: 'slice, substring, substr',
+              md: 'Use `slice`. `substring` turns negative numbers into 0 and swaps the two ends if they are the wrong way round. `substr` takes a length and is out of date.',
+            },
+          ],
+        },
+        {
+          t: 'only',
+          langs: ['cpp'],
+          blocks: [
+            {
+              t: 'callout',
+              kind: 'tip',
+              title: 'Looking without copying',
+              md: '`std::string_view` is a start and a length, and copies nothing. Don’t keep one longer than the string it looks at.',
+            },
+          ],
+        },
+        {
+          t: 'only',
+          langs: ['c'],
+          blocks: [
+            {
+              t: 'callout',
+              kind: 'note',
+              title: 'A real copy',
+              md: 'To keep a piece, make an array with one place more than the piece, `memcpy` the letters, and put `\'\\0\'` after them. Forget the last step and printing runs on into whatever comes next.',
+            },
+          ],
+        },
+        {
+          t: 'only',
+          langs: ['rust', 'go'],
+          blocks: [
+            {
+              t: 'callout',
+              kind: 'pitfall',
+              title: 'Through the middle of a letter',
+              md: 'Cuts count bytes, and “न” is 3 of them. Cut after the first byte and Go gives you a broken letter; Rust stops with a panic instead.',
+            },
+          ],
+        },
+        {
+          t: 'only',
+          langs: ['java'],
+          blocks: [
+            {
+              t: 'callout',
+              kind: 'note',
+              title: 'Too far is an error',
+              md: '`substring` never makes the piece shorter for you. A position past the end stops the program with a `StringIndexOutOfBoundsException`, so check `length()` first.',
+            },
+          ],
+        },
+      ],
+    },
+  ],
+}
+
+const split: Page = {
+  id: 'split',
+  title: 'Splitting and joining',
+  summary: 'One line becomes many fields, and many become one again.',
+  minutes: 10,
+  blocks: [
+    { t: 'viz', algo: 'pl-str-split', caption: 'Two commas side by side: is there anything between them?' },
+    { t: 'syntax', id: 'split', title: 'Apart and together' },
+    {
+      t: 'bridge',
+      id: 'split',
+      title: 'Splitting in another language',
+      rows: [
+        { id: 'comma', name: 'At every comma' },
+        { id: 'end', name: 'A comma at the end' },
+        { id: 'words', name: 'Into words' },
+        { id: 'join', name: 'Join with commas' },
+      ],
+    },
+    {
+      t: 'lab',
+      id: 'fields',
+      title: 'Fields of a line',
+      ask: {
+        q: 'How many fields are in ravi,19,,Pune?',
+        options: ['3', '4', '5'],
+        answer: 1,
+        why: 'Three commas, four fields. The third is empty, and Pune keeps its place as the fourth.',
+      },
+    },
+    { t: 'breakit', id: 'two-spaces', title: 'One word too many', say: '“red  blue” is two words, with two spaces between them.' },
+    { t: 'arrange', id: 'join', title: 'Commas only between', goal: 'Join red, green and blue, with a comma and a space between them: red, green, blue.' },
+    {
+      t: 'make',
+      id: 'sum-fields',
+      title: 'A sum with gaps',
+      task: 'The program has read a line `s` of whole numbers with commas between them. Some fields are empty: they count as 0. Print the sum.',
+      tests: [
+        { input: '4,,6\n', output: '10\n' },
+        { input: '7\n', output: '7\n' },
+        { input: '1,2,3,\n', output: '6\n' },
+        { input: ',\n', output: '0\n' },
+        { input: '-5,20\n', output: '15\n' },
+      ],
+      hints: ['Cut the line at the commas and go over the fields.', 'An empty field can’t be turned into a number. Test for it first and skip it.', 'Turn each other field into a number before you add, or you will join text.'],
+    },
+    { t: 'check', ids: ['st-spl-count', 'st-spl-back', 'st-spl-words', 'st-spl-only'] },
+    {
+      t: 'deeper',
+      title: 'When a plain cut is not enough',
+      blocks: [
+        {
+          t: 'only',
+          langs: ['java'],
+          blocks: [
+            {
+              t: 'callout',
+              kind: 'pitfall',
+              title: 'split takes a pattern',
+              md: 'In a pattern a dot means **any character**, so `"a.b.c".split(".")` gives no fields at all. Write `split("\\\\.")`. The same goes for `|`, `+`, `*`, `?`, `$`, `(` and `[`.',
+            },
+          ],
+        },
+        {
+          t: 'only',
+          langs: ['c'],
+          blocks: [
+            {
+              t: 'callout',
+              kind: 'pitfall',
+              title: 'strtok and columns',
+              md: '`strtok` treats several commas as one, so an empty field disappears and the next ones move up. It also writes into your text. Use it for words, not for columns.',
+            },
+          ],
+        },
+        {
+          t: 'md',
+          md: `In a real CSV file a field can hold a comma of its own, inside quotes: \`"Rao, Asha",19\`. A plain cut makes three fields of that instead of two. Use a CSV reader for such files. The rules are in a short standard, RFC 4180.`,
+        },
+      ],
+    },
+  ],
+}
+
+const build: Page = {
+  id: 'build',
+  title: 'Building a long text',
+  summary: 'Adding letters in a loop can copy the same text again and again.',
+  minutes: 10,
+  blocks: [
+    { t: 'viz', algo: 'pl-str-build', caption: 'Look at the triangle. Those are the letters handled again.' },
+    { t: 'syntax', id: 'build', title: 'Room to grow' },
+    {
+      t: 'bridge',
+      id: 'build',
+      title: 'Building in another language',
+      rows: [
+        { id: 'change', name: 'Change one letter' },
+        { id: 'add', name: 'Add a piece' },
+        { id: 'finish', name: 'The finished text' },
+        { id: 'reverse', name: 'Backwards' },
+      ],
+    },
+    {
+      t: 'lab',
+      id: 'cost',
+      title: 'Count the copies',
+      ask: {
+        q: 'A text grows from 0 to 1000 letters, and every step goes over the old letters again. How many is that in all?',
+        options: ['1000', 'about 10,000', 'about 500,000', 'about a million'],
+        answer: 2,
+        why: '0 + 1 + 2 + … + 999 is 499,500. Double the length, and it is four times as much.',
+      },
+    },
+    { t: 'breakit', id: 'capital', title: 'A capital J', say: 'The name should start with a big letter.' },
+    { t: 'arrange', id: 'backwards', title: 'Backwards', goal: 'Build “stressed” backwards, letter by letter: desserts.' },
+    {
+      t: 'make',
+      id: 'squeeze',
+      title: 'No letter twice in a row',
+      task: 'The program has read a word `s`. Where the same letter comes several times in a row, keep it once. Print the new word.',
+      tests: [
+        { input: 'aaabbc\n', output: 'abc\n' },
+        { input: 'hello\n', output: 'helo\n' },
+        { input: 'aabaa\n', output: 'aba\n' },
+        { input: 'x\n', output: 'x\n' },
+      ],
+      hints: ['Go over the letters by position and build a new text.', 'Add a letter only if it differs from the one before it.', 'The first letter has none before it: always add it.'],
+    },
+    { t: 'check', ids: ['st-bld-why', 'st-bld-cost', 'st-bld-mut', 'st-bld-order'] },
+    {
+      t: 'deeper',
+      title: 'How bad is it really?',
+      blocks: [
+        {
+          t: 'only',
+          langs: ['python'],
+          blocks: [
+            {
+              t: 'callout',
+              kind: 'note',
+              title: 'Python has a trick, sometimes',
+              md: 'When no one else uses the text, CPython may grow it in place, and `s = s + c` is quick. Its own documentation says not to count on that, and to use `join`.',
+            },
+          ],
+        },
+        {
+          t: 'only',
+          langs: ['js'],
+          blocks: [
+            {
+              t: 'callout',
+              kind: 'note',
+              title: 'JavaScript puts it off',
+              md: 'Engines such as V8 only remember that two texts belong together, and copy once when you read the result. So `+=` in a loop is fine in practice. `join` says what you mean.',
+            },
+          ],
+        },
+        {
+          t: 'only',
+          langs: ['java', 'go'],
+          blocks: [
+            {
+              t: 'callout',
+              kind: 'note',
+              title: 'One line is fine',
+              md: '`a + b + c` on a single line makes one new text, not two. The cost comes only from a loop. *Effective Java* gives the same rule: item 63.',
+            },
+          ],
+        },
+        {
+          t: 'only',
+          langs: ['c', 'cpp', 'rust'],
+          blocks: [
+            {
+              t: 'callout',
+              kind: 'note',
+              title: 'It is about how you add',
+              md: 'In C++ and Rust `+=` adds in place; only making a new text each time is slow. In C, `strcat` is slow because it looks for the end from the start. Remember the length yourself.',
+            },
+          ],
+        },
+        {
+          t: 'md',
+          md: `The room can run out here too. Then the text moves house and gets about double the space, exactly like a list. A few moves, instead of one for every letter.`,
+        },
+      ],
+    },
+  ],
+}
+
+const parse: Page = {
+  id: 'parse',
+  title: 'From text to number',
+  summary: 'Clean it, check it, and only then count with it.',
+  minutes: 10,
+  blocks: [
+    { t: 'viz', algo: 'pl-str-parse', caption: 'Then type 12x.' },
+    { t: 'syntax', id: 'parse', title: 'Clean, then turn into a number' },
+    {
+      t: 'bridge',
+      id: 'parse',
+      title: 'The same tools in another language',
+      rows: [
+        { id: 'trim', name: 'Spaces off both ends' },
+        { id: 'lower', name: 'Small letters' },
+        { id: 'replace', name: 'Replace them all' },
+        { id: 'number', name: 'To a number' },
+        { id: 'bad', name: 'Given “12x”' },
+      ],
+    },
+    {
+      t: 'lab',
+      id: 'clean',
+      title: 'A name for a web address',
+      ask: {
+        q: 'The text is “  Asha Rao ”. Spaces off the ends, small letters, then every space becomes a dash. What is printed?',
+        options: ['--asha-rao-', 'Asha-Rao', 'asha-rao', 'asharao'],
+        answer: 2,
+        why: 'Trimming goes first, so only the space in the middle is left to become a dash.',
+      },
+    },
+    { t: 'breakit', id: 'text-sum', title: '5 and 3 is not 8', say: 'Both came in as text.' },
+    { t: 'arrange', id: 'digits', title: 'One digit at a time', goal: 'Turn “407” into a number without any help, then add 1: 408.' },
+    {
+      t: 'make',
+      id: 'double',
+      title: 'Only real numbers',
+      task: 'The program has read a line `s`. If the whole line is a whole number, print its double. If not, print `bad`.',
+      tests: [
+        { input: '21\n', output: '42\n' },
+        { input: '12x\n', output: 'bad\n' },
+        { input: '-4\n', output: '-8\n' },
+        { input: 'abc\n', output: 'bad\n' },
+      ],
+      hints: ['Use your language’s way to turn text into a number, and find out how it says “no”.', 'Test `12x` with care: some tools read the 12 and stay silent about the x.', 'Only double it after you know that the whole line was used.'],
+    },
+    { t: 'check', ids: ['st-prs-step', 'st-prs-join', 'st-prs-match', 'st-prs-order'] },
+    {
+      t: 'deeper',
+      title: 'A number that does not fit',
+      blocks: [
+        {
+          t: 'only',
+          langs: ['c'],
+          blocks: [
+            {
+              t: 'callout',
+              kind: 'pitfall',
+              title: 'atoi can’t say no',
+              md: '`atoi("abc")` is 0, and so is `atoi("0")`. `strtol` tells you where it stopped, and sets `errno` to `ERANGE` if the number is too big.',
+            },
+          ],
+        },
+        {
+          t: 'only',
+          langs: ['js'],
+          blocks: [
+            {
+              t: 'callout',
+              kind: 'pitfall',
+              title: 'Two ways, two answers',
+              md: '`parseInt("12x")` is 12. `Number("12x")` is `NaN`, but `Number("")` is 0. Check for an empty text first.',
+            },
+          ],
+        },
+        {
+          t: 'only',
+          langs: ['python'],
+          blocks: [
+            {
+              t: 'callout',
+              kind: 'note',
+              title: 'int is generous',
+              md: '`int(" 42 ")` is 42: spaces at the ends are allowed. So is `int("1_000")`, which is 1000.',
+            },
+          ],
+        },
+        {
+          t: 'md',
+          md: `Three billion is a fine number, but it is too big for 32 bits. Java, Rust and C++ then say no, just as they do for \`12x\`. Use a wider type if your numbers can be that large. Python’s whole numbers have no limit.`,
+        },
+      ],
+    },
+  ],
+}
+
+export const pages: Page[] = [search, slice, split, build, parse]

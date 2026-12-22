@@ -57,7 +57,7 @@ export const line: Algorithm = {
   id: 'pl-grid-line',
   title: 'Where a grid lives',
   blurb: 'Memory has no rows and columns. It is one long line.',
-  legend: { active: 'the item', dim: 'not filled yet' },
+  legend: { active: 'the item', compare: 'the same item', dim: 'not filled yet' },
   inputs: [
     { name: 'r', label: 'row', type: 'number', default: '1', min: 0, max: 1 },
     { name: 'c', label: 'column', type: 'number', default: '2', min: 0, max: 2 },
@@ -82,11 +82,12 @@ export const line: Algorithm = {
             M.set(k * 3 + j, v)
             M.role(k * 3 + j, null)
           })
-          M.range(Array.from({ length: k + 1 }, (_, q) => ({ from: q * 3, to: q * 3 + 2, role: 'window' as const, label: `row ${q}` })))
+          M.range([{ from: k * 3, to: k * 3 + 2, role: 'window' as const, label: `row ${k}` }])
           t.step('row', k ? 'Row 1 follows right behind it.' : 'Row 0 goes in first.')
         })
+        M.range(r ? [{ from: 0, to: r * 3 - 1, role: 'window' as const, label: r === 1 ? 'skip 1 row' : `skip ${r} rows` }] : [])
         t.step('where', `Where is g[${r}][${c}]? Skip ${r} row${r === 1 ? '' : 's'} of 3, then ${c} more: ${r} × 3 + ${c} = ${r * 3 + c}.`, { r, c })
-        G.role(r, c, 'dim')
+        G.role(r, c, 'compare')
         M.ptr('here', r * 3 + c).role(r * 3 + c, 'active')
         t.print(String(g[r][c]))
         t.step('item', `Position ${r * 3 + c} of the line holds ${g[r][c]}. One sum, whatever the size.`, { r, c })
