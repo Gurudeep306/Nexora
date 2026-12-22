@@ -96,6 +96,8 @@ export interface Link {
   traffic?: 1 | 2 | 3
   /** UML ends (class diagrams): a hollow triangle at `to` (extends, implements) in place of the arrowhead, a hollow diamond at `from` (the whole that has the part). */
   ends?: { head?: 'triangle'; tail?: 'diamond' }
+  /** Curve the line by this many pixels (negative: to the left of its direction), kept while it clears the blocks. A loop's ring sets it. */
+  bow?: number
 }
 
 /** A named variable (head, prev, i, lo, mid…) shown as a tag on the block it points at. */
@@ -114,7 +116,13 @@ export interface Pointer {
  * `cell`s whose `caption` is the name and whose `under` says what the value
  * was before this step.
  */
-export type StructureKind = 'list' | 'array' | 'tree' | 'graph' | 'stack' | 'queue' | 'hash' | 'table' | 'grid' | 'timeline' | 'circuit' | 'axis' | 'venn' | 'sequence' | 'note' | 'free' | 'scope' | 'wire' | 'pipeline' | 'filemap' | 'classes'
+/*
+ * loop: a loop as the ring it is. The stations (test, body, update…) are
+ * `order`, clockwise from the top; the counter sits in the middle (`centre`);
+ * what runs before and after the loop hangs above the ring (`gates`). The
+ * arrows are the frame's links.
+ */
+export type StructureKind = 'list' | 'array' | 'tree' | 'graph' | 'stack' | 'queue' | 'hash' | 'table' | 'grid' | 'timeline' | 'circuit' | 'axis' | 'venn' | 'sequence' | 'note' | 'free' | 'scope' | 'wire' | 'pipeline' | 'filemap' | 'classes' | 'loop'
 
 /** A shaded region over cells of a grid (a K-map group, a DP range). */
 export interface Region {
@@ -221,6 +229,11 @@ export interface Structure {
   layers?: { id: string; label: string }[]
   /** pipeline: the words over the line before the first stage and over the answered requests ("Waiting", "Answered"). */
   ends?: [string, string]
+  /** loop: the counter's block, and the blocks for what runs before and after the loop. */
+  centre?: string
+  gates?: [before: string, after: string]
+  /** loop: what each station does ("test", "body"), written inside the ring beside it. */
+  jobs?: Record<string, string>
   /** list: records without a slot, shown floating under the row, beside the record they join. */
   float?: Record<string, string | null>
 }

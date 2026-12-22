@@ -11,6 +11,7 @@ import type {
   HashState,
   ListNode,
   ListState,
+  LoopState,
   MeterState,
   OutputState,
   QueueState,
@@ -721,6 +722,50 @@ export class THash {
  * Records frames. Structures are registered once; every `step()` snapshots
  * all of them, plus the variables passed in, so the player can scrub freely.
  */
+/**
+ * A loop as a ring (LoopState). `go(part)` walks the marker along the arrow to
+ * that part; `count(v)` changes the counter in the middle.
+ */
+export class TLoop {
+  private s: LoopState
+  constructor(id: string, o: Pick<LoopState, 'parts' | 'before' | 'after'> & { label?: string; counter?: string; yes?: string; jumps?: LoopState['jumps'] }) {
+    const first = o.parts[0].id
+    this.s = {
+      kind: 'loop',
+      id,
+      label: o.label,
+      parts: o.parts,
+      before: o.before,
+      after: o.after,
+      yes: o.yes ?? 'true',
+      jumps: o.jumps ?? [{ from: first, to: 'out', label: 'false' }],
+      ...(o.counter ? { counter: { name: o.counter, v: null } } : {}),
+    }
+  }
+  /** Walk to a part ('in' and 'out' are before and after the loop). */
+  go(part: string, role?: Role) {
+    this.s.via = this.s.at && this.s.at !== part ? `${this.s.at}>${part}` : undefined
+    this.s.at = part
+    this.s.role = role
+    if (this.s.counter) this.s.counter.was = undefined
+    return this
+  }
+  /** The marker reads "pass n". */
+  pass(n: number) {
+    this.s.pass = n
+    return this
+  }
+  /** The counter's new value; the old one shows under it on this step. */
+  count(v: Scalar) {
+    const c = this.s.counter
+    if (c) this.s.counter = { name: c.name, v, was: c.v === null ? undefined : c.v }
+    return this
+  }
+  snap(): LoopState {
+    return { ...this.s, counter: this.s.counter && { ...this.s.counter } }
+  }
+}
+
 export class Tracer {
   frames: Frame[] = []
   private live: { snap(): Structure }[] = []
@@ -769,6 +814,11 @@ export class Tracer {
     const h = new THash(id, m, opts)
     this.live.push(h)
     return h
+  }
+  loop(id: string, o: ConstructorParameters<typeof TLoop>[1]) {
+    const l = new TLoop(id, o)
+    this.live.push(l)
+    return l
   }
   meter(id: string, label?: string, marks?: { label: string; value: number }[]) {
     const m = new TMeter(id, label, marks)

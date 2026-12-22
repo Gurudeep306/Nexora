@@ -17,7 +17,7 @@ import { SearchInput } from '@/components/ui'
 import { IndexRow, ReadingLine } from '@/components/learn-kit'
 import { useViewport } from '@/components/shell/useViewport'
 import { useAuth } from '@/context/AuthContext'
-import { PL_CURRICULUM } from '@/learn/content/languages/curriculum'
+import { PL_PATH, PL_TRACKS, type PlUnit } from '@/learn/content/languages/curriculum'
 import { findPlTopic } from '@/learn/content/languages/registry'
 import { PL_LANGS, isPlLang, plInfo, setPlLang, usePlLang, type PlLang } from '@/learn/content/languages/langs'
 import { isDone, useProgress } from '@/learn/progress'
@@ -26,8 +26,15 @@ import './courses-ink.css'
 
 const forLang = (langs: PlLang[] | undefined, l: PlLang) => !langs?.length || langs.includes(l)
 
-/** Topic numbers in teaching order: "01" … "41". */
-const NUMBER = new Map(PL_CURRICULUM.flatMap((u) => u.topics).map((t, i) => [t.id, two(i + 1)]))
+/**
+ * What a reader of `l` walks: the shared path, then their language's own
+ * track. A chapter kept in another track that also covers `l` (pointers, in
+ * the C track, for C++) closes theirs.
+ */
+function unitsFor(l: PlLang): PlUnit[] {
+  const extra = PL_TRACKS.filter((u) => u.lang !== l).flatMap((u) => u.topics.filter((t) => t.langs?.includes(l)))
+  return [...PL_PATH, ...PL_TRACKS.filter((u) => u.lang === l).map((u) => ({ ...u, topics: [...u.topics, ...extra] }))]
+}
 
 export default function InkLanguages() {
   const lang = usePlLang()
@@ -55,11 +62,13 @@ export default function InkLanguages() {
   const read = (id: string) => pagesRead(done, id)
 
   // Every topic with whether it applies in this language and is written.
-  const units = PL_CURRICULUM.map((u) => ({
+  let no = 0
+  const units = unitsFor(lang).map((u, at) => ({
     u,
+    label: u.lang ? 'Track' : `Stage ${at + 1}`,
     topics: u.topics.map((t) => {
       const entry = findPlTopic(t.id)
-      return { ...t, no: NUMBER.get(t.id) ?? '', pages: entry?.load ? entry.pages : undefined, applies: forLang(t.langs, lang) }
+      return { ...t, no: two(++no), pages: entry?.load ? entry.pages : undefined, applies: forLang(t.langs, lang) }
     }),
   }))
   const all = units.flatMap((x) => x.topics)
@@ -87,7 +96,7 @@ export default function InkLanguages() {
           <Segmented label="Language" value={lang} onValueChange={choose} options={PL_LANGS.map((l) => ({ value: l.id, label: l.label, content: l.label }))} />
         )}
         <p className="lc-lang-line">
-          {info.label}: {info.blurb.charAt(0).toLowerCase() + info.blurb.slice(1)}. {applies} of {all.length} topics apply.
+          {info.label}: {info.blurb.charAt(0).toLowerCase() + info.blurb.slice(1)}. {applies} topics.
         </p>
       </div>
 
@@ -110,10 +119,10 @@ export default function InkLanguages() {
         )}
       </div>
 
-      {shownUnits.map(({ u, topics }) => (
+      {shownUnits.map(({ u, label, topics }) => (
         <section key={u.id} className="lc-unit" aria-labelledby={`u-${u.id}`}>
           <h2 id={`u-${u.id}`} className="lc-unit-h">
-            <span className="lc-unit-n t-num">Unit {PL_CURRICULUM.indexOf(u) + 1}</span> {u.title}
+            <span className="lc-unit-n t-num">{label}</span> {u.title}
           </h2>
           <p className="lc-unit-sum">{u.summary}</p>
           <ol className="lk-index lc-rows">

@@ -8,7 +8,6 @@ import { parseDiagnostics } from '@/lib/diagnostics'
 import { compareOutput, diffSummary, showTrailing, splitLines, type OutputCompare } from '@/lib/lineDiff'
 import type { RunResult } from '@/components/solve/types'
 import { tokenize } from '../engine/code'
-import type { Lang } from '../engine/types'
 import { PL_LANGS, plInfo, usePlLang, type PlLang } from '../content/languages/langs'
 import './lab-ink.css'
 
@@ -23,7 +22,6 @@ import './lab-ink.css'
 const CodeEditor = lazy(() => import('@/components/solve/CodeEditor').then((m) => ({ default: m.CodeEditor })))
 const DryRunPanel = lazy(() => import('@/components/solve/dryrun/DryRunPanel').then((m) => ({ default: m.DryRunPanel })))
 
-const HL: Record<PlLang, Lang | 'go' | 'rust'> = { c: 'c', cpp: 'cpp', java: 'java', python: 'python', js: 'js', go: 'go', rust: 'rust' }
 const RETRY_S = 5
 const UNDO_MS = 6000
 
@@ -36,7 +34,7 @@ function Highlighted({ code, lang, marks }: { code: string; lang: PlLang; marks?
             {i + 1}
           </span>
           <span>
-            {tokenize(l, HL[lang]).map((t, k) => (
+            {tokenize(l, lang).map((t, k) => (
               <span key={k} className={t.k ? `tok-${t.k}` : undefined}>
                 {t.t}
               </span>

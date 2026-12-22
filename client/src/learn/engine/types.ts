@@ -1,3 +1,5 @@
+import type { PlLang } from '../content/languages/langs'
+
 /**
  * The animation pipeline's data model.
  *
@@ -254,6 +256,36 @@ export interface CallsState {
   frames: { id: string; name: string; args?: string; line?: number; ret?: string }[]
 }
 
+/**
+ * A loop as a ring: its parts clockwise from the test at the top, the counter
+ * in the middle, and what runs before and after it. The marker walks from part
+ * to part, so one lap of the ring is one pass.
+ */
+export interface LoopState {
+  kind: 'loop'
+  id: string
+  label?: string
+  /** Clockwise from the top. `text` is the reader's own code; `job` says what it is ("test"). */
+  parts: { id: string; text: string; job?: string }[]
+  /** What runs before and after the loop (ids 'in' and 'out'). */
+  before: string
+  after: string
+  /** The counter in the middle: its name, its value, and the value before this step. */
+  counter?: { name: string; v: Scalar; was?: Scalar }
+  /** The part, 'in' or 'out' the run is at. */
+  at?: string
+  /** How `at` is coloured (active when absent; removed: this pass is cut short). */
+  role?: Role
+  /** The arrow just taken, "from>to". */
+  via?: string
+  /** Which pass this is, shown on the marker. */
+  pass?: number
+  /** Arrows besides the ring's own: the ways out and the shortcuts ("body>out" for break). `label` is written on the line. */
+  jumps: { from: string; to: string; label?: string; dashed?: boolean }[]
+  /** The label on the arrow from the first part to the second ("true"). */
+  yes?: string
+}
+
 export interface OutputState {
   kind: 'output'
   id: string
@@ -275,6 +307,7 @@ export type Structure =
   | HashState
   | MapState
   | CallsState
+  | LoopState
 
 export interface Frame {
   /** Step id; code lines tagged `@step` light up. */
@@ -326,8 +359,12 @@ export interface Algorithm {
   inputs: InputField[]
   /** Code per language, lines tagged with `@step` markers in a trailing comment. */
   code: Partial<Record<Lang, string>>
-  /** Runs the algorithm on the inputs and records the frames. */
-  run: (inp: Inputs) => Frame[]
+  /**
+   * Runs the algorithm on the inputs and records the frames. The languages
+   * course passes the reader's language: the steps may differ by language, not
+   * only the code beside them.
+   */
+  run: (inp: Inputs, lang?: PlLang) => Frame[]
   /** What each colour means in this animation, where the generic word would mislead. */
   legend?: Partial<Record<Role, string>>
   /** Random input generator (for the shuffle button). */
