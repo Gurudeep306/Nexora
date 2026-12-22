@@ -16,6 +16,7 @@
   /api/admin/audit/export, unchanged. No retention line: the log keeps
   everything today. Words in ./audit.ts (tested).
 */
+import { PageLoading } from '@/components/page/Loading'
 import { useEffect, useMemo, useRef, useState } from 'react'
 import { useNavigate, useParams, useSearchParams } from 'react-router-dom'
 import { Ellipsis, ListFilter, X } from '@/components/icon/lucide'
@@ -223,7 +224,7 @@ export function AuditInk() {
           </Button>
         </div>
       ) : !entries ? (
-        <p className="ali-quiet">Loading the audit log…</p>
+        <PageLoading label="Loading the audit log" />
       ) : entries.length === 0 ? (
         <div className="ali-empty" aria-live="polite">
           {filtered ? (

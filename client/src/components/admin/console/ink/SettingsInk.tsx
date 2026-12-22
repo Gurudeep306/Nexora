@@ -13,6 +13,7 @@
       elsewhere (Google and GitHub sign-in, Web Push), read-only.
   Everything calls the existing /api/admin/site endpoints.
 */
+import { PageLoading } from '@/components/page/Loading'
 import { useState } from 'react'
 import { Link, useSearchParams } from 'react-router-dom'
 import { Ellipsis, ExternalLink, Plus } from '@/components/icon/lucide'
@@ -61,7 +62,7 @@ export function SettingsInk() {
       ) : tab === 'appearance' ? (
         <AppearanceTab />
       ) : loading && !data ? (
-        <div className="set-skel" aria-busy="true" />
+        <PageLoading label="Loading the settings" />
       ) : error || !data ? (
         <div className="set-part">
           <p className="set-muted">Couldn&rsquo;t load the settings. {error}</p>
@@ -407,7 +408,7 @@ type EmailSettings = {
 
 function EmailTab() {
   const { data, loading, error, refetch } = useApi(() => api.get<{ email: EmailSettings }>('/api/admin/site/email'), [])
-  if (loading && !data) return <div className="set-skel" aria-busy="true" />
+  if (loading && !data) return <PageLoading label="Loading the settings" />
   if (error || !data)
     return (
       <div className="set-part">

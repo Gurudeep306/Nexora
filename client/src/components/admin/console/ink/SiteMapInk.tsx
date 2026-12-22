@@ -17,6 +17,7 @@
   API: GET/PUT /api/admin/sitemap (src/sitemap.js), unchanged; the server
   holds to every choice. Words and the tree in ./sitemap.ts (tested).
 */
+import { PageLoading } from '@/components/page/Loading'
 import { useEffect, useMemo, useRef, useState } from 'react'
 import { Link, useSearchParams } from 'react-router-dom'
 import { ChevronDown, ChevronRight, Ellipsis } from '@/components/icon/lucide'
@@ -133,7 +134,7 @@ export function SiteMapInk() {
         </Button>
       </div>
     )
-  if (!data) return <p className="smi-quiet">Loading the site map…</p>
+  if (!data) return <PageLoading label="Loading the site map" />
 
   return (
     <div className="smi">

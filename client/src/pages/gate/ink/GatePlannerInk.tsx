@@ -10,6 +10,7 @@
   today's first task". Not yet: dragging blocks (the "Move to…" menu is the
   way to move one) and the progress chart.
 */
+import { PageLoading } from '@/components/page/Loading'
 import { useEffect, useMemo, useRef, useState, type ReactNode } from 'react'
 import { Link, useSearchParams } from 'react-router-dom'
 import { Button } from '@/components/sc/button'
@@ -429,7 +430,7 @@ export default function GatePlannerInk() {
               </DrawerContent>
             </Drawer>
             {loading ? (
-              <p className="pli-note">Laying out your plan…</p>
+              <PageLoading label="Laying out your plan" />
             ) : (
               <div className="pli-list">
                 {Array.from({ length: 8 }, (_, i) => shiftDay(today, i)).map((d) => (
@@ -464,7 +465,7 @@ export default function GatePlannerInk() {
                 {saved}
               </div>
               {loading ? (
-                <p className="pli-note">Laying out your plan…</p>
+                <PageLoading label="Laying out your plan" />
               ) : (
                 <div className="pli-week">
                   {week.map((d) => (

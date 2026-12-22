@@ -20,6 +20,6 @@ test('the server keeps the same list, and lets Jobs reads through private mode',
   const { isPublicPath } = require('../src/authz/access');
   const server = fs.readFileSync(path.join(__dirname, '../src/authz/access.js'), 'utf8').match(/const JOBS_GUEST_PATH = \/(.+)\/;/)[1];
   assert.equal(server, re.source, 'client and server lists match');
-  for (const p of ['/jobs', '/jobs/11854-x', '/api/jobs/openings', '/api/jobs/openings/12', '/api/jobs/stats', '/api/jobs/companies/cloudsek', '/api/jobs/logo/okta']) assert.ok(isPublicPath(p), p);
+  for (const p of ['/jobs', '/jobs/11854-x', '/api/jobs/openings', '/api/jobs/openings/12', '/api/jobs/stats', '/api/jobs/suggest', '/api/jobs/companies/cloudsek', '/api/jobs/logo/okta']) assert.ok(isPublicPath(p), p);
   for (const p of ['/api/jobs/me/tracker', '/api/jobs/openings/12/report', '/api/jobs/admin/telegram', '/jobs/tracker']) assert.equal(isPublicPath(p), false, p);
 });

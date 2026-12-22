@@ -119,8 +119,11 @@ export function VizPlayer({
         setApplied({ ...draft })
       }}
     >
-      {algo.inputs.map((f) => (
-        <label key={f.name} className={cn('flex min-w-0 flex-col gap-1', f.type === 'array' && 'flex-1 basis-48')}>
+      {algo.inputs.map((f) => {
+        // Lists and text get the room they need; a single number stays a small box.
+        const wide = f.type === 'array' || f.type === 'string'
+        return (
+        <label key={f.name} className={cn('flex min-w-0 flex-col gap-1', wide && 'flex-1 basis-48')}>
           <span className="vzi-field-label">{f.label}</span>
           <input
             value={draft[f.name] ?? ''}
@@ -128,10 +131,11 @@ export function VizPlayer({
             title={f.hint}
             spellCheck={false}
             inputMode={f.type === 'string' ? 'text' : 'numeric'}
-            className={cn('vzi-input', f.type === 'array' ? 'w-full' : 'w-20')}
+            className={cn('vzi-input', wide ? 'w-full' : 'w-20')}
           />
         </label>
-      ))}
+        )
+      })}
       <div className="flex gap-2">
         {/* Ink: Run is a secondary button; the lesson keeps its one primary (03-learn §G2). */}
         <button type="submit" className="vzi-btn">

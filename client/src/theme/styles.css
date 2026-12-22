@@ -1665,18 +1665,3 @@
   text-transform: none;
 }
 
-/* ── Field Journal — page changes: an ink line with a clay nib at its tip ── */
-[data-kit='journal'] .route-progress {
-  background: var(--color-text-primary);
-  border-radius: 0;
-}
-[data-kit='journal'] .route-progress::after {
-  content: '';
-  position: absolute;
-  right: -3px;
-  top: -2px;
-  width: 6px;
-  height: 6px;
-  border-radius: 999px;
-  background: var(--color-accent-brand);
-}
