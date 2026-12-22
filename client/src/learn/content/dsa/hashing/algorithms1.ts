@@ -117,10 +117,10 @@ export const hashString: Algorithm = {
   random: () => ({ word: Array.from({ length: rint(3, 6) }, () => String.fromCharCode(97 + rint(0, 25))).join(''), m: '101' }),
   code: {
     pseudo: `
-function hash(word, m)
+function hash(word, m)        (value(a) = 1 … value(z) = 26)
   h ← 0                                         // @init
   for each letter c in word
-    h ← (h · 31 + value(c)) mod m               // @add      value(a) = 1 … value(z) = 26
+    h ← (h · 31 + value(c)) mod m               // @add
   return h                                      // @done`,
     cpp: `
 long long hashWord(const string& w, long long m) {

@@ -398,9 +398,7 @@ export const cheatsheet: Page = {
   blocks: [
     {
       t: 'md',
-      md: `**If the problem says… think…**
-
-| The problem says | Reach for |
+      md: `| The problem says | Reach for |
 |---|---|
 | "is there a duplicate", "seen before", "distinct" | a **set** |
 | "how many times", "most / least frequent", "anagram" | a **count map** |
@@ -408,7 +406,7 @@ export const cheatsheet: Page = {
 | "group", "same pattern", "classify" | a map from a **canonical key** to a list |
 | "longest consecutive run" | a set, start only where x − 1 is missing |
 | "subarray with sum k" | prefix sum + map (next chapter) |
-| keys from an adversary, or must be sorted | a seeded hash, or a tree map |`,
+| hostile keys, or sorted order needed | a seeded hash, or a tree map |`,
     },
     {
       t: 'complexity',

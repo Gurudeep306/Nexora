@@ -651,7 +651,8 @@
       {
        "id": "hashing",
        "title": "Hashing",
-       "href": "/courses/dsa/hashing"
+       "href": "/courses/dsa/hashing",
+       "pages": 11
       },
       {
        "id": "prefix-sums",
