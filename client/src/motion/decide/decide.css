@@ -62,7 +62,11 @@
 .dc-row > span:first-child { flex: 0 0 60px; font-size: 13px; color: var(--text-3); }
 .dc-row i { display: grid; place-items: center; flex: 0 0 24px; height: 30px; border-radius: 4px; background: var(--surface-3); font: 600 14px var(--fig-mono); color: var(--text); }
 .dc-row i[data-bad] { background: color-mix(in oklab, var(--err) 12%, var(--surface-1)); color: var(--err); }
-:root[data-ui='ink'] .rf-prose .dc-grid { display: table; margin: 0; }
+:root[data-ui='ink'] .rf-prose .dc-grid { display: table; margin: 0; border-collapse: separate; border-spacing: 4px; }
+/* the reader pads every table cell; here that made a table wider than a phone */
+:root[data-ui='ink'] .rf-prose .dc-grid :is(th, td) { padding: 0; border: 0; box-shadow: none; }
+:root[data-ui='ink'] .rf-prose .dc-grid th { padding: 4px 6px; }
+:root[data-ui='ink'] .rf-prose .dc-grid tr[data-out] :is(td, th) { padding-top: 10px; }
 :root[data-ui='ink'] .rf-prose .dc-order li { margin: 0; }
 @media (prefers-reduced-motion: reduce) {
   .dc-stage * { transition: none !important; }

@@ -45,7 +45,7 @@
     ],
     "blocks": [
       "ex-count-sets",
-      "trap-complement"
+      "trick-subtract"
     ],
     "source": "nexora"
   },
@@ -92,7 +92,7 @@
     ],
     "blocks": [
       "ex-count-sets",
-      "trap-complement"
+      "trick-subtract"
     ],
     "source": "nexora"
   },
@@ -190,6 +190,87 @@
     ],
     "blocks": [
       "ex-decode"
+    ],
+    "source": "nexora"
+  },
+  {
+    "id": "nx-toc-10-01-q06",
+    "type": "MSQ",
+    "marks": 2,
+    "text": "Which of these sets are countable?",
+    "options": [
+      {
+        "l": "A",
+        "t": "Functions from $\\{0,1,2\\}$ to the set of all strings over $\\{a,b\\}$"
+      },
+      {
+        "l": "B",
+        "t": "Functions from the set of all strings over $\\{a,b\\}$ to $\\{0,1,2\\}$"
+      },
+      {
+        "l": "C",
+        "t": "Functions from $\\mathbb{N}$ to $\\{0,1\\}$ that are 0 from some place on"
+      },
+      {
+        "l": "D",
+        "t": "Functions from $\\mathbb{N}$ to $\\{0,1\\}$ that some C program computes"
+      }
+    ],
+    "answer": [
+      "A",
+      "C",
+      "D"
+    ],
+    "solution": [
+      "A: such a function is three strings, one after the other. Finitely many choices from a countable set: countable.",
+      "B: the domain is infinite, and each string has three possible values. Uncountable, like the set of all languages.",
+      "C: write down the places of the 1s. That is a finite list, so the set is countable.",
+      "D: each function is named by a program, and a program is a finite string. Countable."
+    ],
+    "concept": "An infinite domain gives an uncountable set only if every place is a free choice.",
+    "common_wrong": [
+      {
+        "answer": "B",
+        "why": "The values are few, but the domain is infinite. The domain decides."
+      },
+      {
+        "answer": [
+          "A"
+        ],
+        "why": "C and D have an infinite domain too, but each member still has a finite description."
+      }
+    ],
+    "blocks": [
+      "trick-domain",
+      "ex-sequences"
+    ],
+    "source": "nexora"
+  },
+  {
+    "id": "nx-toc-10-01-q07",
+    "type": "NAT",
+    "marks": 2,
+    "text": "All pairs $(a,b)$ of natural numbers are listed by the sum $a+b$, and within one sum by $a$, the smallest $a$ first. The list begins $(0,0), (0,1), (1,0), (0,2), \\dots$ and $(0,0)$ has number 0. The pair with number 50 is $(a,b)$. What is $a \\cdot b$?",
+    "answer": 20,
+    "solution": [
+      "The lines with sums 0 to 8 hold $1 + 2 + \\dots + 9 = 45$ pairs, with numbers 0 to 44.",
+      "So number 45 is $(0,9)$, the first pair with sum 9.",
+      "Number 50 is five places later: $(5,4)$. The product is 20."
+    ],
+    "concept": "Count the finished lines, then walk along the last one.",
+    "common_wrong": [
+      {
+        "answer": "0",
+        "why": "This stops at number 45, the first pair of the line."
+      },
+      {
+        "answer": "18",
+        "why": "This takes $(6,3)$, one place too far: the first pair of a line has $a = 0$."
+      }
+    ],
+    "blocks": [
+      "ex-pair-number",
+      "fig-pairs"
     ],
     "source": "nexora"
   },
@@ -620,6 +701,105 @@
     "source": "nexora"
   },
   {
+    "id": "nx-toc-10-03-q06",
+    "type": "MSQ",
+    "marks": 2,
+    "text": "$M$ is a Turing machine. Which of these problems are undecidable?",
+    "options": [
+      {
+        "l": "A",
+        "t": "Does $M$ halt when it is started on a blank tape?"
+      },
+      {
+        "l": "B",
+        "t": "Does $M$ halt on a blank tape within $10^6$ steps?"
+      },
+      {
+        "l": "C",
+        "t": "Does $M$ halt on at least one input?"
+      },
+      {
+        "l": "D",
+        "t": "$M$ is known never to change a tape symbol. Does it halt on a blank tape?"
+      }
+    ],
+    "answer": [
+      "A",
+      "C"
+    ],
+    "solution": [
+      "A: a machine can write $w$ on the blank tape and then run $M$. So this is as hard as halting on $w$.",
+      "B: run $10^6$ steps and look. Decidable.",
+      "C: the machine that erases its input, writes $w$ and runs $M$ halts on some input exactly when $M$ halts on $w$. Undecidable.",
+      "D: such a machine sees only blanks. With $k$ states it halts within $k$ steps or never. Decidable."
+    ],
+    "concept": "No input is no help, but no writing or a limit on steps is.",
+    "common_wrong": [
+      {
+        "answer": [
+          "A"
+        ],
+        "why": "“At least one input” hides halting in the same way: the built machine does the same on every input."
+      },
+      {
+        "answer": "D",
+        "why": "A machine that cannot write has no memory on a blank tape except its state."
+      }
+    ],
+    "blocks": [
+      "ex-blank",
+      "trick-input-inside"
+    ],
+    "source": "nexora"
+  },
+  {
+    "id": "nx-toc-10-03-q07",
+    "type": "MCQ",
+    "marks": 2,
+    "text": "$X = \\{\\langle M\\rangle : M$ halts on some input$\\}$ and $Y = \\{\\langle M\\rangle : M$ halts on every input$\\}$. Which statement is true?",
+    "options": [
+      {
+        "l": "A",
+        "t": "Both are recursive"
+      },
+      {
+        "l": "B",
+        "t": "Both are RE, and neither is recursive"
+      },
+      {
+        "l": "C",
+        "t": "$X$ is RE but not recursive, and $Y$ is not RE"
+      },
+      {
+        "l": "D",
+        "t": "Neither $X$ nor $Y$ is RE"
+      }
+    ],
+    "answer": "C",
+    "solution": [
+      "Both are undecidable: build $N$ that ignores its input and runs $M$ on $w$. It halts on all inputs or on none.",
+      "$X$: run $M$ on all inputs in turns. If one run halts, we see it. RE.",
+      "$Y$: use the input as a stopwatch. $N$ on $x$ runs $M$ on $w$ for $|x|$ steps and loops if it has halted, otherwise it halts. So $N$ halts on every input exactly when $M$ loops on $w$.",
+      "“Loops on $w$” is not RE, and it reduces to $Y$. So $Y$ is not RE."
+    ],
+    "concept": "Some: a yes can be seen. Every: it cannot.",
+    "common_wrong": [
+      {
+        "answer": "B",
+        "why": "Being able to test each input for as long as you like does not finish the work: there are infinitely many inputs."
+      },
+      {
+        "answer": "D",
+        "why": "For “some input”, one halting run is enough to say yes."
+      }
+    ],
+    "blocks": [
+      "ex-blank",
+      "ex-stopwatch"
+    ],
+    "source": "nexora"
+  },
+  {
     "id": "nx-toc-10-04-q01",
     "type": "MSQ",
     "marks": 2,
@@ -1033,6 +1213,56 @@
     ],
     "blocks": [
       "always-yes"
+    ],
+    "source": "nexora"
+  },
+  {
+    "id": "nx-toc-10-05-q06",
+    "type": "MSQ",
+    "marks": 2,
+    "text": "$G$ is a context-free grammar, $B$ is an LBA, $P$ is a deterministic PDA and $R$ is a regular expression. Which problems are decidable?",
+    "options": [
+      {
+        "l": "A",
+        "t": "Is $L(P) = L(R)$?"
+      },
+      {
+        "l": "B",
+        "t": "Is $L(G) = L(R)$?"
+      },
+      {
+        "l": "C",
+        "t": "Does $B$ accept some string of length at most 10?"
+      },
+      {
+        "l": "D",
+        "t": "Does $B$ accept some string?"
+      }
+    ],
+    "answer": [
+      "A",
+      "C"
+    ],
+    "solution": [
+      "A: deterministic CFLs are closed under complement. So both $L(P) - L(R)$ and $L(R) - L(P)$ can be tested for emptiness.",
+      "B: with $R$ for all strings it asks whether $G$ generates every string. Undecidable.",
+      "C: there are finitely many strings of length at most 10, and membership is decidable for an LBA. Test each.",
+      "D: emptiness is undecidable for an LBA."
+    ],
+    "concept": "Look for the test that always answers, and check that it runs finitely many times.",
+    "common_wrong": [
+      {
+        "answer": "B",
+        "why": "A regular expression on one side is not enough: the complement of $L(G)$ would be needed."
+      },
+      {
+        "answer": "D",
+        "why": "Each single string can be tested, but there are infinitely many."
+      }
+    ],
+    "blocks": [
+      "ex-mixed",
+      "other-classes"
     ],
     "source": "nexora"
   },

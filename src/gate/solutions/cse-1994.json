@@ -1005,7 +1005,8 @@
       "pitfalls": [
         "Thinking a subset might be 'bigger' — a subset can only be finite or countably infinite."
       ],
-      "verification": "Examples: evens, primes, $\\emptyset$ — all subsets of $\\mathbb{N}$, all countable."
+      "verification": "Examples: evens, primes, $\\emptyset$ — all subsets of $\\mathbb{N}$, all countable.",
+      "shortcut": "Write the big set as a list and **cross out** what is not in the subset. What is left is still a list. True.\n\n- **Works when:** you go from a countable set down to a part of it.\n- **Fails when:** you turn it round. “Every subset of an uncountable set is uncountable” is false: $\\mathbb{N}$ is a subset of the real numbers."
     },
     "cse-1994-a-4": {
       "approach": "For arbitrary events only inclusion–exclusion is guaranteed; dropping the non-negative intersection term gives Boole's inequality.",

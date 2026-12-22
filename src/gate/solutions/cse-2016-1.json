@@ -1361,7 +1361,8 @@
       "pitfalls": [
         "Confusing CFG emptiness/membership (decidable) with CFG equivalence (undecidable)."
       ],
-      "verification": "Matches the standard decidability table: for CFLs, membership and emptiness are decidable; equivalence is not."
+      "verification": "Matches the standard decidability table: for CFLs, membership and emptiness are decidable; equivalence is not.",
+      "shortcut": "Cross out the easy ones first. I has only NFAs: decidable, so A falls. II is membership in a CFG: decidable, so B and D fall. C.\n\n- **Works when:** you read the machine before the question.\n- **Fails when:** you read only the question. With PDAs in place of the NFAs, the same words “is the intersection empty?” are undecidable."
     },
     "cse-2016-1-cs-18": {
       "approach": "The string must contain both 00 and 11 as substrings, in either order, possibly far apart (or overlapping in a block like 0011). Check each regex for missing or extra strings.",
@@ -3001,7 +3002,8 @@
       "pitfalls": [
         "Reversing the direction of a reduction: A ≤ B transfers hardness from A to B and easiness from B to A."
       ],
-      "verification": "Both conclusions are the contrapositive / direct forms of the standard reduction theorem."
+      "verification": "Both conclusions are the contrapositive / direct forms of the standard reduction theorem.",
+      "shortcut": "Place each arrow. $\\overline{Y}$ is not RE and stands on the left, so $W$ is **not RE**: A and B fall. $\\overline{X}$ is recursive and stands on the right, so $Z$ is **recursive**: D falls. C.\n\n- **Works when:** the hard language is on the left, or the easy one is on the right.\n- **Fails when:** the arrow is turned round. If $W$ reduces to $\\overline{Y}$, then $W$ may be anything from recursive to not RE."
     },
     "cse-2016-1-cs-45": {
       "approach": "Parenthesise by precedence (+ first, then −, then ∗), using right-associativity for the two minus signs, then evaluate.",

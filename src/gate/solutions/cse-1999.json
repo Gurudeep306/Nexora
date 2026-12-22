@@ -1939,7 +1939,8 @@
           "reason": "if-then-else is harmless, and arbitrary goto (v) is missing."
         }
       ],
-      "verification": "The remaining constructs form a LOOP-like language in which every program halts."
+      "verification": "The remaining constructs form a LOOP-like language in which every program halts.",
+      "shortcut": "Cross out every option with a harmless construct. A has the fixed for loop and if, C has the non-recursive call, D has if. Only B is left: arbitrary goto, recursion, repeat.\n\n- **Works when:** each option lists what must be left out.\n- **Fails when:** the question asks what is enough to leave out. Then (iii), (v), (vii), (viii) together would also do, although if is harmless."
     },
     "cse-1999-a-31": {
       "approach": "Draw the precedence (conflict) graph; a cycle means not conflict-serialisable. Then check view equivalence against both serial orders, and recall that 2PL only yields conflict-serialisable schedules.",
@@ -3965,7 +3966,8 @@
         "value": "HALTS always terminates; if it says TRUE then f f terminates so not(f f) terminates, otherwise FUNNY returns TRUE immediately.",
         "matchesKey": true
       },
-      "verification": "Both branches are covered and each one terminates."
+      "verification": "Both branches are covered and each one terminates.",
+      "shortcut": "Look at the only call that could run for ever: $f\\,f$. It stands behind the test HALTS($f\\,f$), so it runs only when it is known to end. The other branch returns TRUE at once. So FUNNY always ends.\n\n- **Works when:** the test asks about exactly the call it protects.\n- **Fails when:** they differ. IF HALTS($f\\,f$) THEN not($f\\,g$) can still loop, because nobody tested $f\\,g$."
     },
     "cse-1999-b-58-b": {
       "approach": "Use diagonalization: apply FUNNY to itself. By (a) the call halts, and then its own definition makes it equal its own negation.",
@@ -3996,7 +3998,8 @@
         "value": "Consider FUNNY(FUNNY): since it halts, HALTS(FUNNY FUNNY) = TRUE, so FUNNY(FUNNY) = not(FUNNY(FUNNY)) — a contradiction.",
         "matchesKey": true
       },
-      "verification": "The only assumption used, besides the definition of FUNNY, was that HALTS exists. So that assumption is false."
+      "verification": "The only assumption used, besides the definition of FUNNY, was that HALTS exists. So that assumption is false.",
+      "shortcut": "Put FUNNY in for $f$ and call the value $v$. By part (a) the call ends, so the THEN branch is taken, and it says $v = \\text{not } v$. No truth value does that. So HALTS cannot exist.\n\n- **Works when:** the branch that is taken returns the opposite of the value itself.\n- **Fails when:** the *not* is missing. Then the line only says $v = v$, and there is no contradiction."
     },
     "cse-1999-b-59-a": {
       "approach": "Write the recurrence. The recursion runs $n$ levels deep, and each level does a constant amount of control work plus a call to B. That constant work dominates.",

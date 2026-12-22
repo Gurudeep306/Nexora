@@ -1,0 +1,51 @@
+{
+  "kind": "decide",
+  "title": "One question turned into the other",
+  "scene": "sheet",
+  "cols": [
+    "L(M₁)",
+    "L(M₂)",
+    "Equal?"
+  ],
+  "rows": [
+    {
+      "name": "L(M) = ∅",
+      "cells": [
+        "∅",
+        "∅",
+        "+yes"
+      ],
+      "title": "Say L(M) = ∅",
+      "text": "M₁ is M itself, and M₂ rejects everything. The two languages are equal."
+    },
+    {
+      "name": "L(M) = {0}",
+      "cells": [
+        "{0}",
+        "∅",
+        "-no"
+      ],
+      "title": "Say L(M) = {0}",
+      "text": "M₁ is M itself, and M₂ rejects everything. The two languages are different."
+    },
+    {
+      "name": "L(M) = Σ*",
+      "cells": [
+        "Σ*",
+        "∅",
+        "-no"
+      ],
+      "title": "Say L(M) = Σ*",
+      "text": "M₁ is M itself, and M₂ rejects everything. The two languages are different."
+    }
+  ],
+  "start": {
+    "title": "M₁ = M, and M₂ rejects everything",
+    "text": "We only write the two machines down. Nothing is run."
+  },
+  "end": {
+    "title": "Equal exactly when L(M) is empty",
+    "text": "A decider for equality would answer the emptiness question.",
+    "result": "Emptiness ≤ equality."
+  }
+}

@@ -1,0 +1,7 @@
+{
+  "kind": "decide",
+  "title": "Moving the input into the machine",
+  "hint": "Choose another w: N gets one more state for each symbol.",
+  "scene": "blank",
+  "w": "10"
+}

@@ -27,9 +27,9 @@ problem category. `content/gate-notes/_checks/toc/outline_pyq_assignment.py` fai
 | 7 | Pushdown automata | `07-pushdown-automata` | Part E | 4 | 17 | 29 | 5 |
 | 8 | Context-free or not? | `08-context-free-or-not` | Part F | 3 | 11 | 33 | 14 |
 | 9 | Turing machines and language classes | `09-turing-machines` | Part G | 4 | 15 | 27 | 7 |
-| 10 | Undecidability | `10-undecidability` | Part H | 6 | 13 | 34 | 11 |
+| 10 | Undecidability | `10-undecidability` | Part H | 6 | 16 | 34 | 11 |
 | 11 | Revision | `11-revision` | Part I | 2 | 5 | 0 | 0 |
-| | **Total** | | | **42** | **167** | **306** | **85** |
+| | **Total** | | | **42** | **170** | **306** | **85** |
 
 ## Chapter 1: Strings and languages
 
@@ -653,6 +653,7 @@ The lessons of this chapter also embed 19 past questions on grammars that the ba
 |---|---|---|
 | Which of these sets is countable? | Strings are listed by length; the diagonal builds a language that differs from every row | `cse-1997-a-19` `cse-2014-3-cs-16` **`cse-2019-cs-34`** |
 | Numbers that encode strings and machines | The number is split into prime powers and each exponent is decoded; an impossible exponent stops it | `cse-2003-cs-39` |
+| Fractions, finite subsets, functions | Pairs of numbers are put in one list by their sum; one row of choices, ending or endless | related, from other subjects: CSE 2018 Q27, CSE 1994 A3.9 |
 
 ### toc-10-02-halting · The halting problem
 
@@ -683,6 +684,7 @@ The lessons of this chapter also embed 19 past questions on grammars that the ba
 | What follows from A ≤ B? | An arrow from A to B: “easy” flows back along it, “hard” flows forward; the four statements are tested on it | `cse-2005-cs-45` `cse-2014-2-cs-16` **`cse-2016-1-cs-44`** |
 | Build the machine for a reduction | A new machine is assembled around M and w: ignore the input, run M on w, then act | `cse-2002-b-62-a` `cse-2002-b-62-b` `cse-2002-b-62-c` |
 | Does M ever enter state q? | Halting is rewired as entering a marked state; simulation answers yes but never no | `cse-2001-a-32` |
+| Halting on the blank tape | The input is moved inside the machine, letter by letter, and the tape starts empty | related, from other subjects: CSE 2003 Q52 |
 
 ### toc-10-04-rice · Rice’s theorem and the step-limit trap
 
@@ -710,6 +712,7 @@ The lessons of this chapter also embed 19 past questions on grammars that the ba
 | Category | The animation | PYQs |
 |---|---|---|
 | Membership, emptiness, finiteness, equality and the rest, for each class | The table fills cell by cell, each with its algorithm or its reduction; then one row is hidden and you fill it | `cse-1996-a-9` `cse-1997-a-45` `cse-2000-a-2-9` `cse-2007-cs-6` `cse-2008-cs-10` `cse-2012-cs-24` `cse-2013-cs-41` `cse-2014-3-cs-35` **`cse-2016-1-cs-17`** **`cse-2017-2-cs-41`** **`cse-2018-cs-36`** **`cse-2021-1-cs-12`** **`cse-2025-2-cs-15`** |
+| A regex beside the grammar, and the machines in between | Two boxes per question: the grammar inside or outside the regular set; then linear bounded and deterministic machines | — |
 
 ### toc-10-06-post-correspondence · Post’s correspondence problem
 

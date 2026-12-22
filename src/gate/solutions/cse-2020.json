@@ -2334,7 +2334,8 @@
       "pitfalls": [
         "Thinking L4 is decidable because it is semi-decidable."
       ],
-      "verification": "Each of L1, L3, L4 depends only on L(M) and has a yes and a no instance; L2 has a finite-time decider."
+      "verification": "Each of L1, L3, L4 depends only on L(M) and has a yes and a no instance; L2 has a finite-time decider.",
+      "shortcut": "$L_2$ has a fixed 100 steps: decidable, so C and D fall. A and B differ only in $L_4$. It is about $L(M)$ and true for some machines only: undecidable. So A.\n\n- **Works when:** the question asks what is **undecidable**.\n- **Fails when:** it asks what is not RE. At least 21 members can be seen in a run, so $L_4$ would drop out, and $L_1$ and $L_3$ remain."
     },
     "cse-2020-cs-27": {
       "approach": "Test each identity with standard theorems or a 2×2 counterexample.",

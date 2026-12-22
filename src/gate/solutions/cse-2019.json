@@ -2419,7 +2419,8 @@
       "pitfalls": [
         "Thinking \"non-regular\" is a small class — it is almost all languages."
       ],
-      "verification": "If S4 were countable, S3 = S4 ∪ (regular languages) would be a union of two countable sets and hence countable — a contradiction."
+      "verification": "If S4 were countable, S3 = S4 ∪ (regular languages) would be a union of two countable sets and hence countable — a contradiction.",
+      "shortcut": "**Subtract.** S3 is all languages: uncountable. S4 is S3 minus the regular languages, a countable set, so S4 stays uncountable. In S1 and S2 each member has a machine or a text: countable. So B.\n\n- **Works when:** what is taken away has one finite description per member.\n- **Fails when:** the starting set is countable. “Context-free languages that are not regular” also says “non-regular”, and is countable."
     },
     "cse-2019-cs-35": {
       "approach": "Concept tested: **reading a number-theory sentence and checking it on different domains**. φ says: every 'prime' x (all its divisors are x or 1) has a larger 'prime' w: there is no largest prime.",

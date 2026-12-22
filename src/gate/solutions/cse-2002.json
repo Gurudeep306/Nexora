@@ -4002,7 +4002,8 @@
         "value": "Ignore (erase) $w$, write $x$ on the tape and simulate $M'$ on $x$",
         "matchesKey": true
       },
-      "verification": "This is the standard reduction from HALT; the map $\\langle M',x\\rangle\\mapsto M$ is computable since it only writes out a fixed program around $M'$ and $x$."
+      "verification": "This is the standard reduction from HALT; the map $\\langle M',x\\rangle\\mapsto M$ is computable since it only writes out a fixed program around $M'$ and $x$.",
+      "shortcut": "Read the words “**irrespective of the input**”. They tell you that M must not care about $w$. So the first step is: ignore $w$ and run $M'$ on $x$.\n\n- **Works when:** the property treats all inputs alike.\n- **Fails when:** the property compares inputs, as in “accepts a language that is not regular”. If M forgets $w$, it accepts everything or nothing, and both are regular."
     },
     "cse-2002-b-62-b": {
       "approach": "If the simulation finishes, output 1 and halt; if it never finishes, $M$ never halts.",
@@ -4036,7 +4037,8 @@
       "pitfalls": [
         "Outputting $M'$’s own result — it must be 1 regardless of what $M'$ outputs."
       ],
-      "verification": "Both directions: $M'$ halts on $x$ ⇒ $M$ outputs 1 on all $w$; $M'$ loops on $x$ ⇒ $M$ halts on no $w$."
+      "verification": "Both directions: $M'$ halts on $x$ ⇒ $M$ outputs 1 on all $w$; $M'$ loops on $x$ ⇒ $M$ halts on no $w$.",
+      "shortcut": "Copy the last words of the property. It says “halts and **outputs a 1**”, so after the simulation has stopped, M outputs a 1 and halts.\n\n- **Works when:** M gets the property by doing this after the simulation.\n- **Fails when:** the property is a “never”. For “M never outputs a 1” M still outputs a 1 at the end, and now it has the property exactly when $M'$ **loops**."
     },
     "cse-2002-b-62-c": {
       "approach": "Reduce HALT $\\le$ L: from $\\langle M',x\\rangle$ build $M$ that ignores its own input $w$, runs $M'$ on the hard-wired $x$, and prints 1 if that run halts. Then $M$'s behaviour is the same on every $w$, and it is \"halt and output 1\" exactly when $M'$ halts on $x$.",
@@ -4067,7 +4069,8 @@
         "Letting $M$ actually use $w$ — then its behaviour can depend on the input and the \"irrespective of input\" property breaks.",
         "Reducing in the wrong direction (L to HALT proves nothing about L)."
       ],
-      "verification": "Checked both cases: halting run gives output 1 for all $w$; non-halting run gives no output for any $w$."
+      "verification": "Checked both cases: halting run gives output 1 for all $w$; non-halting run gives no output for any $w$.",
+      "shortcut": "Write the two cases as two lines. $M'$ halts on $x$: M outputs 1 on every $w$. $M'$ loops on $x$: M outputs 1 on no $w$. Opposite answers, so “exactly when” is proved.\n\n- **Works when:** you check both lines.\n- **Fails when:** you check only the first. A machine that prints 1 at once also outputs 1 when $M'$ halts, but it does so when $M'$ loops too, and proves nothing."
     },
     "cse-2002-b-63-a-i": {
       "approach": "Take the roll numbers that appear in INTERVIEW, subtract those that appear in OFFER, then join with STUDENT to pick up the names.",

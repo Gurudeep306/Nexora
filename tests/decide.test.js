@@ -23,12 +23,15 @@ async function cases() {
   for (const e of [[4, 108, 8], [36, 0, 8], [5, 8, 0], [0, 0, 0], [0, 0, 4], [1, 0, 0], [4, 0, 0], [8, 9, 999], [997, 4, 4], [900, 0, 0], [180, 4, 4], [999, 999, 999], [512, 4, 1], [100, 100, 100], [54, 540, 108]]) out.push([`code ${e}`, S.codeFrames(e)]);
   for (let n = 0; n <= 999; n += 7) out.push([`code ${n}`, S.codeFrames([4, n, n])]);
   for (const a of ['halts', 'loops']) {
+    for (const mode of ['copy', 'print']) out.push([`halt ${a} ${mode}`, S.haltFrames(a, mode)]);
     out.push([`halt ${a}`, S.haltFrames(a)], [`assemble ${a}`, S.assembleFrames(a)]);
     for (let n = 1; n <= 6; n++) out.push([`turns ${a} ${n}`, S.turnFrames(a, n)]);
   }
   for (const on of subsets(S.FEATURES.map((f) => f.id))) out.push([`features ${on}`, S.featureFrames(on)]);
   for (const f of FACTS) out.push([`reduce ${f}`, S.reduceFrames(f)]);
   for (const r of Object.keys(S.ENTER)) out.push([`enter ${r}`, S.enterFrames(r)]);
+  for (let a = 0; a <= S.PAIR_MAX; a++) for (let b = 0; a + b <= S.PAIR_MAX; b++) out.push([`pairs ${a} ${b}`, S.pairFrames(a, b)]);
+  for (const w of S.BLANK_WORDS) out.push([`blank ${w}`, S.blankFrames(w)]);
   for (const p of S.PROPERTIES) out.push([`sort ${p.id}`, S.sortFrames(p.id)]);
   for (const m of Object.keys(S.LIMITED)) for (let k = 1; k <= S.LIMIT_MAX; k++) out.push([`limit ${m} ${k}`, S.limitFrames(m, k)]);
   const { framesOf } = await load('spec.ts');
@@ -144,4 +147,10 @@ test('dominoes: the search agrees with trying every order, and the stories are t
   assert.ok(shown[1].tiles.every(([a, b]) => a.length > b.length), 'the reason given in the figure');
   const lay = files.find(([f]) => f === 'toc-10-try-dominoes.json')[1];
   assert.equal(lay.tiles.filter((_, i) => agrees(rowsOf(lay.tiles, [i]))).length, 1, 'only one tile can come first');
+});
+
+test('pairs: the number of a pair is its place in the list by sum', async () => {
+  const { pairNumber } = await load('rules.ts');
+  let k = 0;
+  for (let d = 0; d < 40; d++) for (let a = 0; a <= d; a++) assert.equal(pairNumber(a, d - a), k++);
 });

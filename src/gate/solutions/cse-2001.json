@@ -1809,7 +1809,8 @@
       "pitfalls": [
         "Confusing \"not decidable\" with \"not even semi-decidable\" — the complement (never visits q) is the non-r.e. one."
       ],
-      "verification": "Same structure as the state-entry problem in standard texts."
+      "verification": "Same structure as the state-entry problem in standard texts.",
+      "shortcut": "Take $q$ to be a state that M enters just when it stops. Then X is halting: A falls. Run M and watch for $q$: a yes is seen, so C falls. It is a yes or no question, so D falls. B.\n\n- **Works when:** nothing limits the run.\n- **Fails when:** there is a limit. “Does M on $w$ visit $q$ within $|w|$ steps?” is decidable: run and look."
     },
     "cse-2001-a-33": {
       "approach": "Concept tested: **what an edge samples**. With hold time 0, an input that changes exactly at an edge is read as its **old** value (it was stable through the setup window before the edge). Read every flip-flop input just before each rising edge and update both flip-flops together.",
@@ -3427,7 +3428,8 @@
       "pitfalls": [
         "Malformed encodings are a fixed decidable set and do not affect the argument."
       ],
-      "verification": "Consistent with part (b): X is co-RE (its complement HALT is RE) but neither recursive nor RE."
+      "verification": "Consistent with part (b): X is co-RE (its complement HALT is RE) but neither recursive nor RE.",
+      "shortcut": "X is halting with **yes and no swapped**. A decider for X, followed by a swap, would decide halting. So X is undecidable.\n\n- **Works when:** you talk about deciding. A decider always answers, so its answer can be swapped.\n- **Fails when:** you swap a recogniser. Halting is partially decidable, and its swapped version X is not: silence cannot be swapped."
     },
     "cse-2001-b-55-b": {
       "approach": "Use the theorem: if a language and its complement are both partially decidable (RE), it is decidable. HALT is RE but undecidable, so its complement X cannot be RE.",
@@ -3457,7 +3459,8 @@
       "pitfalls": [
         "Just running $M$ on $w$ cannot confirm looping: the simulation never gives a \"yes, it loops\" answer in finite time."
       ],
-      "verification": "Standard classification: HALT is RE but not recursive, so its complement is co-RE, not recursive and not RE."
+      "verification": "Standard classification: HALT is RE but not recursive, so its complement is co-RE, not recursive and not RE.",
+      "shortcut": "One line: halting is partially decidable and undecidable, X is its complement, so X is **not** partially decidable. Otherwise the two recognisers in turns would decide halting.\n\n- **Works when:** the complement is known to be partially decidable.\n- **Fails when:** all you know is that a problem is undecidable. Halting is undecidable as well, and it **is** partially decidable."
     },
     "cse-2001-b-56-a": {
       "approach": "Capacity is simply the product of surfaces, tracks, sectors and sector size.",
