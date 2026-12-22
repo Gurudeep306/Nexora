@@ -248,7 +248,7 @@ lessons keep their old page id where the lesson still exists.
 | 36 | String algorithms | planned |
 | 37 | Advanced data structures | planned |
 | 38 | Geometry | planned |
-| 39 | Interview playbook | planned |
+| 39 | Interview playbook | done: 9 pages, 13 animations, 64 questions, 60 judged problems |
 | 40 | Company rounds | planned |
 | 41 | Whole-course pass | planned |
 

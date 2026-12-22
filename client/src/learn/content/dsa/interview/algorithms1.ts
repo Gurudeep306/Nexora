@@ -144,6 +144,7 @@ int two_sum_map(const int *a, int n, int T, int *oi, int *oj) {
         { label: 'n', value: a.length },
         { label: 'n(n−1)/2', value: (a.length * (a.length - 1)) / 2 },
       ])
+      meter.role = 'done' // a quiet counter: the cells carry the step
       t.step('init', `Brute force first: try every pair i < j and ask whether a[i] + a[j] = ${T}. Correct, and the easiest thing to say out loud.`, { T })
       let brute = -1
       outer: for (let i = 0; i < a.length; i++) {
@@ -181,7 +182,7 @@ int two_sum_map(const int *a, int n, int T, int *oi, int *oj) {
           break
         }
         t.step('look', `a[${j}] = ${a[j]} needs a partner ${T} − ${a[j]} = ${need}. Is ${need} in the map? Not yet.`, { T, j, need, checks: meter.value })
-        seen.set(a[j], j).mark(a[j], 'new')
+        seen.set(a[j], j).mark(a[j], 'best') // map rows stay quiet: a lit row lights key and value
         t.step('store', `Remember ${a[j]} at index ${j}, in case a later value needs it.`, { T, j, need, checks: meter.value })
       }
       if (!found) {

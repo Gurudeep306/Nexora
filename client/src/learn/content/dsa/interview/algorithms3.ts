@@ -156,7 +156,7 @@ long long count_sum_k(const long long *a, int n, long long k) {
         if (hits) seen.mark(P - K, 'found')
         count += hits
         t.step('p-look', `P = ${P}. Earlier prefixes equal to ${P} − ${K} = ${P - K}: ${hits}. Each one starts a subarray ending here that sums to ${K}.`, { k: K, P, count })
-        seen.add(P).mark(P, 'new')
+        seen.add(P).mark(P, 'best') // map rows stay quiet: a lit row lights key and value
         t.step('p-store', `Record prefix ${P} (seen ${seen.get(P)} time${seen.get(P) === 1 ? '' : 's'} now).`, { k: K, P, count })
       }
       seen.clear()
@@ -251,7 +251,7 @@ void warmer(const int *T, int n, int *ans) {
         A.clear().ptr('i', i).role(i, 'active')
         ans.clear()
         st.clear()
-        for (const d of stIdx) A.role(d, 'compare')
+        if (stIdx.length) A.role(stIdx[stIdx.length - 1], 'compare') // only the top is looked at
         t.step('visit', `Day ${i} is ${T[i]}°. ${stIdx.length ? `The top waiting day is day ${stIdx[stIdx.length - 1]} at ${T[stIdx[stIdx.length - 1]]}°.` : 'Nobody is waiting.'}`, { i })
         while (stIdx.length && T[i] > T[stIdx[stIdx.length - 1]]) {
           const d = stIdx.pop() as number
@@ -263,7 +263,7 @@ void warmer(const int *T, int n, int *ans) {
         }
         stIdx.push(i)
         st.push(`${i}:${T[i]}`)
-        st.role(st.items.length - 1, 'active')
+        st.role(st.items.length - 1, 'compare')
         t.step('push', `Day ${i} now waits too. Everything below it on the stack is warmer.`, { i })
       }
       A.clear().ptr('i', null)
@@ -434,7 +434,6 @@ int minutes_to_rot(int R, int C, int g[R][C]) {
       while (q.length && fresh > 0) {
         minute++
         G.keep('found', 'dim')
-        for (const [r, c] of q) G.role(r, c, 'active')
         t.step('minute', `Minute ${minute}: every cell that rotted last minute spreads to its fresh neighbours.`, { minute, fresh })
         const next: [number, number][] = []
         for (const [r, c] of q)
@@ -449,8 +448,9 @@ int minutes_to_rot(int R, int C, int g[R][C]) {
               fresh--
               next.push([x, y])
               G.set(x, y, minute)
-              G.role(x, y, 'new')
+              G.role(r, c, 'compare').role(x, y, 'active') // one spreader, one newly rotten cell
               t.step('rot', `(${r}, ${c}) rots its neighbour (${x}, ${y}) at minute ${minute}. ${fresh} fresh left.`, { minute, fresh })
+              G.role(r, c, 'found').role(x, y, 'found')
             }
         for (const [x, y] of next) G.role(x, y, 'found')
         q = next
@@ -548,7 +548,7 @@ long long trap(const int *h, int n) {
           const add = lmax - H[L]
           water += add
           W.set(L, add)
-          W.role(L, 'write')
+          W.role(L, 'found')
           A.role(L, 'active').role(R, 'best')
           t.step('left', `h[L] = ${H[L]} < h[R] = ${H[R]}: the right side has a wall at least ${H[R]}, so the left wall decides. Water here = ${lmax} − ${H[L]} = ${add}.`, { lmax, rmax, water })
           L++
@@ -557,7 +557,7 @@ long long trap(const int *h, int n) {
           const add = rmax - H[R]
           water += add
           W.set(R, add)
-          W.role(R, 'write')
+          W.role(R, 'found')
           A.role(R, 'active').role(L, 'best')
           t.step('right', `h[R] = ${H[R]} ≤ h[L] = ${H[L]}: the left side has a wall at least ${H[L]}, so the right wall decides. Water here = ${rmax} − ${H[R]} = ${add}.`, { lmax, rmax, water })
           R--
@@ -673,6 +673,7 @@ int rooms(int (*m)[2], int k) {
       ]).sort((x, y) => x[0] - y[0] || x[1] - y[1])
       const E = t.array('ev', ev.map(([tm, d]) => `${tm}${d > 0 ? '+' : '−'}`), { label: 'events (time, + start, − end)' })
       const meter = t.meter('rooms', 'rooms in use', [{ label: 'meetings', value: ms.length }])
+      meter.role = 'done' // a quiet gauge: the event row carries the step
       t.step('init', `${ms.length} meetings become ${ev.length} events, sorted by time. At the same time an end comes first: a room freed at 11 can host a meeting starting at 11.`, { cur: 0, best: 0 })
       let cur = 0
       let best = 0
@@ -805,7 +806,7 @@ int slowest(const int *piles, int n, long long h) {
         })
         S.clear().range([{ from: lo - 1, to: hi - 1, role: 'window', label: 'possible' }]).ptr('mid', mid - 1).role(mid - 1, 'active')
         hrs.clear()
-        for (let i = 0; i < P.length; i++) hrs.role(i, 'compare')
+        hrs.range([{ from: 0, to: P.length - 1, role: 'window', label: 'hours' }])
         t.step('mid', `Try speed ${mid}: the piles take ${P.map((p) => Math.ceil(p / mid)).join(' + ')} = ${hours} hours.`, { lo, hi, mid, hours, h: H })
         if (hours <= H) {
           hi = mid

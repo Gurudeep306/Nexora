@@ -235,7 +235,7 @@ const char *pattern(const struct problem *p) {             // @card
           T.role(ids[key], 'compare')
           T.edgeRole(ids[key], ids[next], 'active')
           t.step('ask', `${q.ask} ${yes ? 'Yes' : 'No'}: ${why}.`, { problem: num })
-          T.role(ids[key], 'active')
+          T.role(ids[key], 'done') // answered: the path stays quiet, one node is lit at a time
           key = next
         }
         T.role(ids[key], 'found')
@@ -353,11 +353,11 @@ int longest_unique(const char *s) {
         if (at >= left) {
           paint()
           A.role(at, 'compare')
-          last.mark(c, 'compare')
+          last.mark(c, 'found')
           t.step('jump', `Say: "'${c}' was last at ${at}, inside my window, so left jumps to ${at + 1}. Everything before that would repeat it."`, { left: at + 1, right, best })
           left = at + 1
         }
-        last.set(c, right).mark(c, 'new')
+        last.set(c, right).mark(c, 'best') // map rows stay quiet: a lit row lights key and value
         paint()
         t.step('see', `Say: "Window is now ${left} to ${right}: '${chars.slice(left, right + 1).join('')}', length ${right - left + 1}."`, { left, right, best })
         if (right - left + 1 > best) {
@@ -485,7 +485,7 @@ puts("no difference found");                                 // @done`,
         while (A.length) A.remove(0)
         for (const v of a) A.push(v)
         A.clear()
-        for (let i = 0; i < n; i++) A.role(i, 'active')
+        A.range([{ from: 0, to: n - 1, role: 'window', label: 'test' }])
         t.step('gen', `Test ${test}: [${a.join(', ')}].`, { test })
         const want = bruteRun(a)
         t.step('brute', `Brute force tries every subarray: the largest sum is ${want}.`, { test, want })
@@ -497,7 +497,7 @@ puts("no difference found");                                 // @done`,
           continue
         }
         A.clear()
-        for (let i = 0; i < n; i++) A.role(i, 'removed')
+        A.range([{ from: 0, to: n - 1, role: 'removed', label: 'fails' }])
         t.print(`test ${test}: [${a.join(', ')}] → want ${want}, got ${got}`)
         t.step('fail', `Mismatch: want ${want}, got ${got}. Every subarray here sums below 0, but best = 0 claims a sum nobody can make. Start best at a[0], not 0.`, { test, want, got })
         return
@@ -611,30 +611,39 @@ for (int k = 0; k < 9; k++) {
       const G = t.grid('table', CLASSES.map((c) => [c.name, '', '']), { label: `n = ${N}`, colLabels: ['class', 'steps', 'verdict'] })
       const meter = t.meter('steps', 'steps, as a power of 10 (capped at 12)', [{ label: '10⁸ ≈ 1 second', value: 8 }, { label: '10⁹', value: 9 }])
       t.step('init', `A judge runs roughly 10⁸ simple steps per second. With n = ${N}, how many steps would each complexity take?`, { n: N })
+      meter.role = 'done' // a quiet gauge: the table row carries the step
       let pick = ''
+      const settled = () => {
+        // Earlier verdicts stay as words in their cells; only fitting rows keep a mark.
+        G.clear()
+        CLASSES.forEach((_, k) => {
+          if (G.rows[k][2] === 'fits') G.role(k, 2, 'found')
+          else if (G.rows[k][2]) G.role(k, 2, 'dim')
+        })
+      }
       CLASSES.forEach((c, r) => {
         const lg = c.log10(N)
-        G.clear().keep('found', 'compare', 'removed')
+        settled()
         G.role(r, 0, 'active')
         G.set(r, 1, showOps(lg))
         meter.value = Math.round(Math.min(12, lg) * 10) / 10
         t.step('try', `${c.name} with n = ${N} is about ${showOps(lg)} steps.`, { n: N })
         if (lg <= 8) {
           G.set(r, 2, 'fits')
-          G.role(r, 0, 'found').role(r, 2, 'found')
+          G.role(r, 2, 'found')
           pick = c.name
           t.step('fits', `${c.name} is within 10⁸: it fits in a second.`, { n: N })
         } else if (lg <= 9) {
           G.set(r, 2, 'risky')
-          G.role(r, 0, 'compare').role(r, 2, 'compare')
+          G.role(r, 2, 'compare')
           t.step('risky', `${c.name} needs up to 10× the budget: only with a very simple inner loop.`, { n: N })
         } else {
           G.set(r, 2, 'too slow')
-          G.role(r, 0, 'removed').role(r, 2, 'removed')
+          G.role(r, 2, 'removed')
           t.step('slow', `${c.name} is far past 10⁸: a solution this slow gets Time Limit Exceeded.`, { n: N })
         }
       })
-      G.clear().keep('found', 'compare', 'removed')
+      settled()
       t.step('done', `For n = ${N}, aim for ${pick} or faster. The constraints quietly tell you the intended solution.`, { n: N })
     }),
 }
