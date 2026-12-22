@@ -7,7 +7,7 @@
 import type { BuildStep } from '../automata/families.ts'
 import { buildFrames, type MachineFrame } from '../automata/frames.ts'
 import { EPS, targets, type Machine } from '../automata/machine.ts'
-import { breaksAt, count, cuts, failsAt, fits, found, languageOf, pick, pump, reverse, separator, smallestLength, starLengths, starLoop, statesOfFinite, widths, words, type Cut, type Form, type LanguageId } from './rules.ts'
+import { EXPRS, ROWS, SETS, breaksAt, count, cuts, failsAt, fits, found, languageOf, pick, pump, reverse, separator, smallestLength, starLengths, starLoop, statesOfFinite, widths, words, type Cut, type Expr, type Form, type LanguageId, type RowsId, type SetId } from './rules.ts'
 
 export type Verdict = 'yes' | 'no'
 export interface Span {
@@ -23,7 +23,7 @@ export type Panel =
   | { kind: 'facts'; items: { label: string; value: string; verdict?: Verdict }[] }
   | { kind: 'dots'; name: string; upto: number; lit: number[]; hot?: number; from?: number; bad?: number; note?: string }
   | { kind: 'bins'; bins: { name: string; items: string[] }[]; hot: number; fresh?: string; slots: number }
-  | { kind: 'grid'; rows: string[]; cols: string[]; cells: boolean[][]; bins: number[]; hot: number; slots: number }
+  | { kind: 'grid'; rows: string[]; cols: string[]; cells: boolean[][]; bins: number[]; hot: number; slots: number; last?: string }
   | { kind: 'regions'; outer: string; inner: string; shade: ('in' | 'ring' | 'out')[]; strings: { w: string; at: 'in' | 'ring' | 'out' }[] }
   | { kind: 'machine'; name?: string; machine: Machine; frame: MachineFrame }
 
@@ -418,6 +418,9 @@ const letters = (w: string, c: string) => some(count(w, c), c)
 export function why(id: LanguageId, w: string): string {
   if (id === 'anbn') return `${letters(w, 'a')} and ${letters(w, 'b')}`
   if (id === 'squares') return `length ${w.length} is not a square`
+  if (id === 'fewer-a') return `${letters(w, 'a')} and ${letters(w, 'b')}`
+  if (id === 'powers') return `length ${w.length} is not a power of 2`
+  if (id === 'ww') return `${some(w.indexOf('b'), 'a')} before the first b, ${w.length - 2 - w.indexOf('b')} before the second`
   if (id === 'palindromes') return `${some(w.indexOf('b'), 'a')} before the b, ${w.length - 1 - w.indexOf('b')} after`
   return `length ${w.length} is odd`
 }
@@ -570,13 +573,15 @@ export function gridFrames(id: LanguageId): PatternFrame[] {
 
 /* -------------------------------------- shortcuts: make it simpler first */
 
-export type Sieve = 'equal' | 'unequal' | 'double'
+export type Sieve = 'equal' | 'unequal' | 'double' | 'palindromes' | 'more'
 const FEW = [...words(['a', 'b'], 3), 'aabb', 'abab', 'abba', 'bbaa']
 const isAb = (w: string) => /^a*b*$/.test(w)
 export const SIEVES: Record<Sieve, { name: string; test: (w: string) => boolean; flip?: string; by: string; keep: (w: string) => boolean; left: string }> = {
   equal: { name: 'as many a’s as b’s', test: (w) => count(w, 'a') === count(w, 'b'), by: 'a*b*', keep: isAb, left: 'aⁿbⁿ' },
   unequal: { name: 'aⁿbᵐ with n ≠ m', test: (w) => isAb(w) && !languageOf('anbn').test(w), flip: 'not of the form aⁿbᵐ with n ≠ m', by: 'a*b*', keep: isAb, left: 'aⁿbⁿ' },
   double: { name: 'ww', test: (w) => w.length % 2 === 0 && w.slice(0, w.length / 2) === w.slice(w.length / 2), by: 'a*ba*b', keep: (w) => /^a*ba*b$/.test(w), left: 'aⁿbaⁿb' },
+  palindromes: { name: 'palindromes', test: (w) => w === reverse(w), by: 'a*ba*', keep: (w) => /^a*ba*$/.test(w), left: 'aⁿbaⁿ' },
+  more: { name: 'more a’s than b’s', test: (w) => count(w, 'a') > count(w, 'b'), by: 'a*b*', keep: isAb, left: 'aⁿbᵐ with n > m' },
 }
 export function sieveFrames(id: Sieve): PatternFrame[] {
   const s = SIEVES[id]
@@ -588,7 +593,7 @@ export function sieveFrames(id: Sieve): PatternFrame[] {
   const both = chips('In both', (w) => now(w) && s.keep(w))
   const none = (name: string) => chips(name, () => false)
   return [
-    { title: 'Suppose L were regular', text: `L holds the strings ${s.name === 'ww' ? 'of the form ww' : s.name === SIEVES.equal.name ? 'with as many a’s as b’s, in any order' : s.name}. We look for a contradiction.`, panels: [first, none('The sieve'), none('In both')] },
+    { title: 'Suppose L were regular', text: `L holds the strings ${{ equal: 'with as many a’s as b’s, in any order', unequal: s.name, double: 'of the form ww', palindromes: 'that read the same backwards', more: 'with more a’s than b’s, in any order' }[id]}. We look for a contradiction.`, panels: [first, none('The sieve'), none('In both')] },
     ...(s.flip ? [{ title: 'Take the complement', text: 'The complement of a regular language is regular, so this one would be regular too.', panels: [shown, none('The sieve'), none('In both')] }] : []),
     { title: `Pick a sieve: ${s.by}`, text: 'The sieve is a regular language that you choose. It should let only one simple shape through.', panels: [shown, sieve, none('In both')] },
     { title: `Only ${s.left} falls through`, text: 'The intersection of two regular languages is regular. So this one would have to be regular.', panels: [shown, sieve, both] },
@@ -598,12 +603,24 @@ export function sieveFrames(id: Sieve): PatternFrame[] {
 
 /* ------------------------------------ shortcuts: two hard ones together */
 
-export type Mix = 'union' | 'intersection' | 'product' | 'star'
+export type Mix = 'union' | 'intersection' | 'cover' | 'product' | 'star'
 const isPrime = (n: number) => n > 1 && Array.from({ length: n }, (_, i) => i).slice(2).every((d) => n % d)
 export const NON_SQUARES = Array.from({ length: 31 }, (_, n) => n).filter((n) => !Number.isInteger(Math.sqrt(n)))
 export const PRIMES = Array.from({ length: 31 }, (_, n) => n).filter(isPrime)
 export function mixFrames(op: Mix): PatternFrame[] {
   const facts = (names: string[], known: number): Panel => ({ kind: 'facts', items: names.map((label, i) => ({ label, value: i < known ? (i === names.length - 1 ? 'Regular' : 'Not regular') : '?', verdict: i < known ? yes(i === names.length - 1) : undefined })) })
+  if (op === 'cover') {
+    const chips = (name: string, test: (w: string) => boolean): Panel => ({ kind: 'chips', name, items: FEW, on: FEW.filter(test) })
+    const less = (w: string) => isAb(w) && count(w, 'a') <= count(w, 'b')
+    const more = (w: string) => isAb(w) && count(w, 'a') >= count(w, 'b')
+    const names = ['A', 'B', 'A ∪ B']
+    const off = () => false
+    return [
+      { title: 'A is aⁿbᵐ with n ≤ m', text: 'Not regular: the machine must remember n.', panels: [chips('A: n ≤ m', less), chips('B', off), chips('A ∪ B', off), facts(names, 1)] },
+      { title: 'B is aⁿbᵐ with n ≥ m', text: 'Not regular for the same reason.', panels: [chips('A: n ≤ m', less), chips('B: n ≥ m', more), chips('A ∪ B', off), facts(names, 2)] },
+      { title: 'Every pair n, m is in one of them', text: 'For any two numbers, n ≤ m or n ≥ m. So no string of a*b* is left out.', result: 'A ∪ B = a*b*: regular.', panels: [chips('A: n ≤ m', less), chips('B: n ≥ m', more), chips('A ∪ B', isAb), facts(names, 3)] },
+    ]
+  }
   if (op === 'union' || op === 'intersection') {
     const union = op === 'union'
     const a = languageOf('anbn').test
@@ -637,7 +654,7 @@ export function mixFrames(op: Mix): PatternFrame[] {
 
 /* ------------------------------------- shortcuts: the star of one letter */
 
-export type Lengths = '3,5' | '4,7' | '4,6' | '6,9' | '6,10,15'
+export type Lengths = '2,3' | '3,6' | '5,8' | '3,5,7' | '3,5' | '4,7' | '4,6' | '6,9' | '6,10,15'
 export function tileFrames(id: Lengths): PatternFrame[] {
   const list = id.split(',').map(Number)
   const upto = 34
@@ -653,8 +670,8 @@ export function tileFrames(id: Lengths): PatternFrame[] {
   })
   const lit = starLengths(list, upto)
   out.push(
-    { title: lastGap === null ? 'There is no gap' : `The last gap is ${lastGap}`, text: step > 1 ? `Every length is a multiple of ${step}. After ${lastGap}, all multiples of ${step} are there.` : `After ${lastGap}, every length is there.`, panels: [dots(lit, lastGap === null ? undefined : lastGap + step)] },
-    { title: `A tail, then a loop of ${step}`, text: `The DFA remembers the exact length up to the last gap, and then ${step > 1 ? `only the remainder by ${step}` : 'nothing at all'}.`, result: `Regular, with ${states} states.`, panels: [dots(lit)] },
+    { title: lastGap === null ? 'There is no gap' : `The last gap is ${lastGap}`, text: lastGap === null ? `Every multiple of ${step} is there from the start.` : step > 1 ? `Every length is a multiple of ${step}. After ${lastGap}, all multiples of ${step} are there.` : `After ${lastGap}, every length is there.`, panels: [dots(lit, lastGap === null ? undefined : lastGap + step)] },
+    { title: lastGap === null ? `Only a loop of ${step}` : `A tail, then a loop of ${step}`, text: lastGap === null ? 'The DFA only counts round the loop.' : `The DFA remembers the exact length up to the last gap, and then ${step > 1 ? `only the remainder by ${step}` : 'nothing at all'}.`, result: `Regular, with ${states} states.`, panels: [dots(lit)] },
   )
   return out
 }
@@ -735,5 +752,83 @@ export function endlessFrames(id: Endless): PatternFrame[] {
     { title: `Useful states: ${useful.join(', ')}`, text: 'A state is useful when the start leads to it and it can still reach a double ring.', panels: [draw({ active: useful })] },
     { title: `There is a loop at ${where}`, text: infinite ? 'It is useful: walk the loop as often as you like, then finish.' : loop === 'D' ? 'It is not useful: nothing gets out of the dead state.' : 'It is not useful: no string gets there from the start.', panels: [draw({ named: [loop] })] },
     { title: infinite ? 'A useful loop: infinite' : 'No useful loop: finite', text: infinite ? 'The language is aa*b.' : 'The language is only ab.', result: infinite ? `Infinite, so some accepted string has length ${n} to ${2 * n - 1}.` : `Finite, so no accepted string has length ${n} or more.`, panels: [draw({ active: useful })] },
+  ]
+}
+
+/* ------------------------------- examples: endless starts, sets of lengths */
+
+/** Starts against the endings that complete them: every row is new, so no DFA is large enough. */
+export function rowsFrames(id: RowsId): PatternFrame[] {
+  const { name, test, start, end } = ROWS[id]
+  const n = 5
+  const rows = Array.from({ length: n }, (_, i) => start(i))
+  const cols = Array.from({ length: n }, (_, j) => end(j))
+  const cells = rows.map((x) => cols.map((z) => test(x + z)))
+  const panel = (k: number, hot: number): Panel => ({ kind: 'grid', rows: rows.slice(0, k), cols, cells: cells.slice(0, k), bins: rows.slice(0, k).map((_, i) => i + 1), hot, slots: n })
+  return [
+    ...rows.map((x, i) => {
+      const j = i ? cells[i].findIndex((v, c) => v !== cells[i - 1][c]) : 0
+      return {
+        title: i ? `${say(x)}: a new row` : `Start with ${say(x)}`,
+        text: i ? `Ending ${say(cols[j])} separates it from ${say(rows[i - 1])}: ${say(rows[i - 1] + cols[j])} is ${test(rows[i - 1] + cols[j]) ? 'in' : 'out'}, ${say(x + cols[j])} is ${test(x + cols[j]) ? 'in' : 'out'}.` : `Rows are starts, columns are endings. A mark means: start plus ending is in ${name}.`,
+        panels: [panel(i + 1, i)],
+      }
+    }),
+    { title: 'Every row is new, for ever', text: 'Take any two starts. Some ending is right for one and wrong for the other, so they need different states.', result: 'No finite number of states is enough: not regular.', panels: [panel(n, -1)] },
+  ]
+}
+
+export function lineFrames(id: SetId): PatternFrame[] {
+  const { name, has, step } = SETS[id]
+  const upto = 34
+  const lit = Array.from({ length: upto + 1 }, (_, n) => n).filter(has)
+  const gaps = lit.slice(1).map((n, i) => n - lit[i])
+  const shown = gaps.slice(0, 8).join(', ')
+  const dots = (k: number, hot?: number): Panel => ({ kind: 'dots', name: `Lengths: ${name}`, upto, lit: lit.slice(0, k), hot })
+  return [
+    { title: 'Mark the first lengths', text: 'With one letter a string is only its length. So look at the numbers.', panels: [dots(3, lit[2])] },
+    { title: 'Mark all of them', text: `Up to ${upto} these are ${lit.slice(0, 8).join(', ')}${lit.length > 8 ? ', …' : ''}`, panels: [dots(lit.length)] },
+    step
+      ? { title: `The gaps repeat: ${shown}, …`, text: `The picture from 0 to ${step - 1} comes back again and again. A ring of ${step} states is enough.`, result: `Regular: the lengths repeat every ${step}.`, panels: [dots(lit.length, lit.find((n) => n >= step))] }
+      : { title: `The gaps: ${shown}, …`, text: 'They grow for ever. A DFA with one letter ends in a ring, and a ring repeats with a fixed step.', result: 'No fixed step fits: not regular.', panels: [dots(lit.length)] },
+  ]
+}
+
+/* ------------------------ examples: does one language follow from others? */
+
+export type Link = 'none' | 'apart' | 'inside'
+const KINDS: { name: string; a: boolean; b: boolean }[] = [
+  { name: 'A only', a: true, b: false },
+  { name: 'B only', a: false, b: true },
+  { name: 'both', a: true, b: true },
+  { name: 'none', a: false, b: false },
+]
+/** Can `want` be built from the `given` languages? Exactly when no two kinds of strings look alike in all of them but differ in `want`. */
+export function follows(given: Expr[], want: Expr, link: Link): { kinds: typeof KINDS; groups: number[]; clash: [number, number] | null } {
+  const kinds = KINDS.filter((k) => (link === 'apart' ? !(k.a && k.b) : link === 'inside' ? !(k.b && !k.a) : true))
+  const looks = kinds.map((k) => given.map((g) => EXPRS[g](k.a, k.b)).join())
+  const seen = [...new Set(looks)]
+  const groups = looks.map((l) => seen.indexOf(l) + 1)
+  for (let i = 0; i < kinds.length; i++)
+    for (let j = i + 1; j < kinds.length; j++)
+      if (groups[i] === groups[j] && EXPRS[want](kinds[i].a, kinds[i].b) !== EXPRS[want](kinds[j].a, kinds[j].b)) return { kinds, groups, clash: [i, j] }
+  return { kinds, groups, clash: null }
+}
+export function followFrames(given: Expr[], want: Expr, link: Link): PatternFrame[] {
+  const { kinds, groups, clash } = follows(given, want, link)
+  const all = [...given, want]
+  const panel = (cols: number, withGroups: boolean, hot = -1): Panel => ({
+    kind: 'grid', rows: kinds.map((k) => k.name), cols: all, last: 'looks', slots: kinds.length, hot,
+    cells: kinds.map((k) => all.map((e, i) => i < cols && EXPRS[e](k.a, k.b))),
+    bins: withGroups ? groups : [],
+  })
+  const list = given.join(' and ')
+  const why = { none: '', apart: ' No string is in both, so that row is missing.', inside: ' B lies inside A, so “B only” is missing.' }[link]
+  return [
+    { title: `${kinds.length} kinds of strings`, text: `Each row is one kind of string.${why} The marks show where it belongs. Known to be regular: ${list}.`, panels: [panel(given.length, false)] },
+    { title: 'Which kinds look alike?', text: `Compare only ${given.length > 1 ? 'the columns' : 'the column'} ${list}. Rows with the same marks get the same number.`, panels: [panel(given.length, true)] },
+    clash
+      ? { title: `“${kinds[clash[0]].name}” and “${kinds[clash[1]].name}” look alike`, text: `But ${want} holds the one and not the other. Put aⁿbⁿ in one kind and everything else in the other: ${list} ${given.length > 1 ? 'stay' : 'stays'} regular, ${want} does not.`, result: `${want} need not be regular.`, panels: [panel(all.length, true, clash[1])] }
+      : { title: 'Rows that look alike agree', text: `Whenever two rows have the same number, ${want} holds both or neither. So it can be built from ${list}.`, result: `${want} is always regular.`, panels: [panel(all.length, true)] },
   ]
 }

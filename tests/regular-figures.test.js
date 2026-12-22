@@ -105,6 +105,7 @@ test('edited machines accept exactly the prefixes, suffixes, reversals and halve
 test('every setting of every scene gives steps that can be read', async () => {
   const { framesOf, frameProblems, symbolsOf, GAME, BINS, GRID, mostP } = await load('regular/spec.ts');
   const { MIXES, TILES, LETTERS } = await load('regular/spec.ts');
+  const { ROWS, SETS, EXPRS } = await load('regular/rules.ts');
   const { SIEVES, ENDLESS } = await load('regular/frames.ts');
   const { SOURCES, METERS, FORMS } = await load('regular/frames.ts');
   const { words } = await load('regular/rules.ts');
@@ -129,6 +130,9 @@ test('every setting of every scene gives steps that can be read', async () => {
     ...TILES.map((lengths) => ({ scene: 'tiles', lengths })),
     ...LETTERS.map((op) => ({ scene: 'letters', op })),
     ...Object.keys(ENDLESS).map((loop) => ({ scene: 'endless', loop })),
+    ...Object.keys(ROWS).map((rows) => ({ scene: 'rows', rows })),
+    ...Object.keys(SETS).map((set) => ({ scene: 'line', set })),
+    ...Object.keys(EXPRS).flatMap((g) => Object.keys(EXPRS).flatMap((want) => ['none', 'apart', 'inside'].flatMap((link) => [{ scene: 'follows', given: [g], want, link }, { scene: 'follows', given: ['A', g], want, link }]))),
   ];
   for (const s of scenes) {
     const symbols = symbolsOf(s);
@@ -151,7 +155,7 @@ test('verdicts in the figures are true', async () => {
   const { framesOf } = await load('regular/spec.ts');
   const { words, found, languageOf, pump } = await load('regular/rules.ts');
   const { savingCut } = await load('regular/frames.ts');
-  const states = { 'even-a': 2, 'ends-ab': 3, 'length-3': 3 };
+  const states = { 'even-a': 2, 'ends-ab': 3, 'length-3': 3, 'a-star-b-star': 3, 'has-ab': 3 };
   for (const [language, n] of Object.entries(states)) assert.equal(framesOf({ scene: 'bins', language }, '').at(-1).result, `The smallest DFA has ${n} states.`);
   for (const w of words(['0', '1'], 10)) for (const [f, g] of [['110', '011'], ['10', '01']]) assert.ok(Math.abs(found(w, f) - found(w, g)) <= 1, w);
   const { test: tricky } = languageOf('tricky');
@@ -173,7 +177,9 @@ test('the shortcut figures say what brute force says', async () => {
   const { test: anbn } = languageOf('anbn');
   const short = words(['a', 'b'], 9);
   // the sieves leave exactly the shape that is named
-  const shape = { equal: anbn, unequal: anbn, double: (w) => /^(a*)b\1b$/.test(w) };
+  const { test: more } = languageOf('fewer-a');
+  const flip = (w) => [...reverse(w)].map((c) => (c === 'a' ? 'b' : 'a')).join('');
+  const shape = { palindromes: (w) => /^(a*)b\1$/.test(w), more: (w) => more(flip(w)), equal: anbn, unequal: anbn, double: (w) => /^(a*)b\1b$/.test(w) };
   for (const [id, s] of Object.entries(SIEVES)) for (const w of short) assert.equal((s.flip ? !s.test(w) : s.test(w)) && s.keep(w), shape[id](w), `${id}: ${w}`);
   // sums of lengths, and the states of the smallest DFA by counting different futures
   for (const id of TILES) {
@@ -209,6 +215,41 @@ test('the shortcut figures say what brute force says', async () => {
   }
   for (const m of [IMAGE.from, IMAGE.to, PREIMAGE.from, PREIMAGE.to, QUOTIENT.from, ...Object.values(ENDLESS).map((e) => e.machine)])
     for (const w of [254, 292, 640]) assert.deepEqual(layoutProblems(layoutMachine(m, w), w), []);
+});
+
+test('the example figures say what brute force says', async () => {
+  const { ROWS, SETS, EXPRS, languageOf, words, pick, cuts, breaksAt } = await load('regular/rules.ts');
+  const { follows } = await load('regular/frames.ts');
+  // rows: the ending of the earlier start completes it and none of the later ones
+  for (const [id, r] of Object.entries(ROWS))
+    for (const i of range(0, 9)) for (const j of range(i + 1, 10)) {
+      const separated = range(0, 10).some((k) => r.test(r.start(i) + r.end(k)) !== r.test(r.start(j) + r.end(k)));
+      assert.ok(separated, `${id}: ${r.start(i)} and ${r.start(j)}`);
+    }
+  // lengths: a fixed step from the start, or no start and step that fit
+  for (const [id, s] of Object.entries(SETS)) {
+    if (s.step) for (const n of range(0, 300)) assert.equal(s.has(n), s.has(n + s.step), `${id} at ${n}`);
+    else for (const from of range(0, 40)) for (const step of range(1, 40)) assert.ok(!range(0, 200).every((k) => s.has(from + k * step)), `${id}: ${from} + ${step}k`);
+  }
+  // the new languages of the pumping game break at every cut
+  for (const id of ['ww', 'fewer-a', 'powers']) for (const p of range(1, 7)) {
+    const { test: inL } = languageOf(id);
+    const s = pick(id, p);
+    assert.ok(inL(s) && s.length >= p);
+    assert.ok(cuts(s, p).every((c) => breaksAt(inL, s, c) !== null), `${id}, p = ${p}`);
+  }
+  // follows: against every pair of sets of four points. Forced means: equal givens, equal wanted
+  const sets = range(0, 15).map((m) => range(0, 3).map((i) => ((m >> i) & 1) === 1));
+  const ok = { none: () => true, apart: (a, b) => !a.some((x, i) => x && b[i]), inside: (a, b) => b.every((x, i) => !x || a[i]) };
+  for (const g of Object.keys(EXPRS)) for (const want of Object.keys(EXPRS)) for (const link of Object.keys(ok)) for (const given of [[g], ['A', g]]) {
+    let forced = true;
+    for (const a of sets) for (const b of sets) if (ok[link](a, b)) {
+      const seen = new Map();
+      a.forEach((x, i) => { const k = given.map((e) => EXPRS[e](x, b[i])).join(); const v = EXPRS[want](x, b[i]); if (seen.has(k) && seen.get(k) !== v) forced = false; seen.set(k, v); });
+    }
+    assert.equal(follows(given, want, link).clash === null, forced, `${given} → ${want}, ${link}`);
+  }
+  assert.ok(words(['a', 'b'], 8).every((w) => ROWS.copy.test(w) === languageOf('ww').test(w)));
 });
 
 test('the figure files of the course are sound, and bad ones are refused', async () => {

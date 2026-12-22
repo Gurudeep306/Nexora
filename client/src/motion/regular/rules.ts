@@ -34,6 +34,11 @@ export const LANGUAGES = {
   palindromes: { name: 'palindromes', alphabet: ['a', 'b'], test: (w: string) => w === reverse(w) },
   squares: { name: 'aⁿ, n a square', alphabet: ['a'], test: (w: string) => /^a*$/.test(w) && isSquare(w.length) },
   'even-length': { name: '(aa)*', alphabet: ['a'], test: (w: string) => /^(aa)*$/.test(w) },
+  ww: { name: 'ww', alphabet: ['a', 'b'], test: (w: string) => w.length % 2 === 0 && w.slice(0, w.length / 2) === w.slice(w.length / 2) },
+  'fewer-a': { name: 'aⁿbᵐ, n < m', alphabet: ['a', 'b'], test: (w: string) => { const b = blocks(w, /^(a*)(b*)$/); return !!b && b[0] < b[1] } },
+  powers: { name: 'aⁿ, n a power of 2', alphabet: ['a'], test: (w: string) => /^a+$/.test(w) && Number.isInteger(Math.log2(w.length)) },
+  'a-star-b-star': { name: 'a*b*', alphabet: ['a', 'b'], test: (w: string) => /^a*b*$/.test(w) },
+  'has-ab': { name: 'contains ab', alphabet: ['a', 'b'], test: (w: string) => w.includes('ab') },
   'even-a': { name: 'an even number of a’s', alphabet: ['a', 'b'], test: (w: string) => count(w, 'a') % 2 === 0 },
   'ends-ab': { name: 'ends with ab', alphabet: ['a', 'b'], test: (w: string) => w.endsWith('ab') },
   'length-3': { name: 'length divisible by 3', alphabet: ['a', 'b'], test: (w: string) => w.length % 3 === 0 },
@@ -69,6 +74,9 @@ export function pick(id: LanguageId, p: number): string {
   if (id === 'anbn') return 'a'.repeat(p) + 'b'.repeat(p)
   if (id === 'palindromes') return `${'a'.repeat(p)}b${'a'.repeat(p)}`
   if (id === 'squares') return 'a'.repeat(p * p)
+  if (id === 'ww') return `${'a'.repeat(p)}b${'a'.repeat(p)}b`
+  if (id === 'fewer-a') return 'a'.repeat(p) + 'b'.repeat(p + 1)
+  if (id === 'powers') return 'a'.repeat(2 ** p)
   return 'a'.repeat(p + (p % 2))
 }
 
@@ -137,4 +145,36 @@ export function starLoop(list: number[]): { step: number; tail: number; states: 
   let lastGap: number | null = null
   for (let n = 0; n <= far; n += step) if (!has.has(n)) lastGap = n
   return { step, tail, states: tail + step, lastGap }
+}
+
+/* ------------------------------------ endless lists of starts (Myhill–Nerode) */
+
+/** Row i is a start, column j an ending. The ending of row i completes it and none of the later rows. */
+export const ROWS = {
+  'double-b': { name: 'aⁿb²ⁿ', test: (w: string) => { const b = blocks(w, /^(a*)(b*)$/); return !!b && b[1] === 2 * b[0] }, start: (i: number) => 'a'.repeat(i), end: (j: number) => 'b'.repeat(2 * j) },
+  marker: { name: 'wcwᴿ', test: (w: string) => /^[ab]*c[ab]*$/.test(w) && w === reverse(w), start: (i: number) => 'a'.repeat(i), end: (j: number) => 'c' + 'a'.repeat(j) },
+  'never-below': { name: 'the set “never more b’s than a’s”', test: (w: string) => [...w].every((_, k) => 2 * count(w.slice(0, k + 1), 'b') <= k + 1), start: (i: number) => 'a'.repeat(i), end: (j: number) => 'b'.repeat(j) },
+  pairs: { name: 'the set “as many 00 as 11”', test: (w: string) => found(w, '00') === found(w, '11'), start: (i: number) => '0'.repeat(i + 1), end: (j: number) => '1'.repeat(j + 1) },
+  divides: { name: 'aⁿbᵐ with m a multiple of n', test: (w: string) => { const b = blocks(w, /^(a+)(b+)$/); return !!b && b[1] % b[0] === 0 }, start: (i: number) => 'a'.repeat(i + 1), end: (j: number) => 'b'.repeat(j + 1) },
+  sum: { name: 'aⁿbᵐcⁿ⁺ᵐ', test: (w: string) => { const b = blocks(w, /^(a*)(b*)(c*)$/); return !!b && b[2] === b[0] + b[1] }, start: (i: number) => 'a'.repeat(i) + 'b', end: (j: number) => 'c'.repeat(j + 1) },
+  copy: { name: 'ww', test: (w: string) => LANGUAGES.ww.test(w), start: (i: number) => 'a'.repeat(i) + 'b', end: (j: number) => 'a'.repeat(j) + 'b' },
+  'more-a': { name: 'the set “more a’s than b’s”', test: (w: string) => count(w, 'a') > count(w, 'b'), start: (i: number) => 'a'.repeat(i), end: (j: number) => 'b'.repeat(j) },
+  shield: { name: 'the language', test: (w: string) => { const b = blocks(w, /^(c*)(a*)(b*)$/); return /^[ab]*$/.test(w) || (!!b && b[0] > 0 && b[1] === b[2]) }, start: (i: number) => 'c' + 'a'.repeat(i), end: (j: number) => 'b'.repeat(j) },
+} satisfies Record<string, { name: string; test: Test; start: (i: number) => string; end: (j: number) => string }>
+export type RowsId = keyof typeof ROWS
+
+/** Sets of lengths for one-letter languages. `step`: from the start they repeat with this step. */
+export const SETS = {
+  powers: { name: 'powers of 2', has: (n: number) => n > 0 && Number.isInteger(Math.log2(n)), step: null },
+  oblong: { name: 'n(n + 1)', has: (n: number) => { const k = Math.floor(Math.sqrt(n)); return k * (k + 1) === n }, step: null },
+  fibonacci: { name: 'Fibonacci numbers', has: (n: number) => n > 0 && (isSquare(5 * n * n + 4) || isSquare(5 * n * n - 4)), step: null },
+  coprime: { name: 'not divisible by 2 or 3', has: (n: number) => n % 2 !== 0 && n % 3 !== 0, step: 6 },
+  either: { name: 'divisible by 2 or 5', has: (n: number) => n % 2 === 0 || n % 5 === 0, step: 10 },
+} satisfies Record<string, { name: string; has: (n: number) => boolean; step: number | null }>
+export type SetId = keyof typeof SETS
+
+/** A and B as sets of kinds of strings: [only in A, only in B, in both, in neither]. */
+export type Expr = 'A' | 'B' | 'A ∪ B' | 'A ∩ B' | 'A − B' | 'B − A' | 'A ⊕ B' | 'not A' | 'not B'
+export const EXPRS: Record<Expr, (a: boolean, b: boolean) => boolean> = {
+  A: (a) => a, B: (_, b) => b, 'A ∪ B': (a, b) => a || b, 'A ∩ B': (a, b) => a && b, 'A − B': (a, b) => a && !b, 'B − A': (a, b) => b && !a, 'A ⊕ B': (a, b) => a !== b, 'not A': (a) => !a, 'not B': (_, b) => !b,
 }
