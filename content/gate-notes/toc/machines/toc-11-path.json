@@ -1,0 +1,18 @@
+{
+  "kind": "revision",
+  "show": "path",
+  "cases": [
+    "parity",
+    "hundred",
+    "equal",
+    "either",
+    "mirror",
+    "three",
+    "copy",
+    "sums",
+    "halts",
+    "loops"
+  ],
+  "title": "The first yes is the class",
+  "hint": "Each question is answered only after all questions above it got a no."
+}

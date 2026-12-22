@@ -78,6 +78,8 @@ const BLOCKS = {
   machine: { attrs: { spec: "ref" }, required: ["spec"], leaf: true },
   // Strings and languages (client/src/motion/strings).
   strings: { attrs: { spec: "ref" }, required: ["spec"], leaf: true },
+  // A timed test of our own questions (client/src/gate/notes/render/TimedTest.tsx): holds :::practice rows only.
+  mock: { attrs: { title: "text", minutes: "ref" }, required: ["title", "minutes"] },
   // Interactive Live Labs (client/src/gate/notes/labs): :::lab{#id lab="gate-bench" tab="bench"}.
   // tab must be one of that lab's tabs (LAB_TABS); the check is in Compiler.directive.
   lab: { attrs: { lab: LABS, tab: "text", title: "text" }, required: ["lab"], leaf: true },
@@ -545,6 +547,11 @@ class Compiler {
       if (steps.length && firstStep === 0) this.err(n, ":::example needs the problem statement before its first :::step");
     }
 
+    if (name === "mock") {
+      if (!/^[1-9]\d{0,2}$/.test(attrs.minutes || "")) this.err(n, ":::mock: minutes must be a whole number");
+      if (c.length < 2 || c.some((x) => x.t !== "block" || x.name !== "practice" || x.attrs.view !== "row")) this.err(n, ':::mock holds only :::practice{view="row"} questions, at least two');
+    }
+
     const node = { t: "block", name, id, depth, attrs, ...(label ? { label } : {}), c, line };
     const blockTitle = label ? this.plain(label) : attrs.term || attrs.name || attrs.title || attrs.of || "";
     this.blocks.push({ id, name, depth, line, title: String(blockTitle).trim() });
@@ -595,7 +602,7 @@ function splitFrontmatter(src) {
 
 /* ── Practice questions ──────────────────────────────────────────────── */
 
-const PRACTICE_KEYS = new Set(["id", "type", "text", "options", "answer", "solution", "concept", "common_wrong", "blocks", "source", "marks"]);
+const PRACTICE_KEYS = new Set(["id", "type", "text", "options", "answer", "solution", "concept", "common_wrong", "blocks", "source", "marks", "revise"]);
 
 function compilePractice(file, raw, list, ctx) {
   const { report, katex, subject, chapterNum } = ctx;
@@ -659,10 +666,13 @@ function compilePractice(file, raw, list, ctx) {
     });
     if (!strList(q.blocks, 20, 48) && !(Array.isArray(q.blocks) && q.blocks.length === 0)) err("blocks must be a list of lesson block ids");
 
+    if (q.revise !== undefined && !isStr(q.revise, 60)) err("revise must be the id of the lesson to open again");
+
     out.push({
       id: q.id,
       lessonNum: m[2],
       line,
+      revise: q.revise,
       blocks: Array.isArray(q.blocks) ? q.blocks : [],
       compiled: {
         id: q.id,
@@ -819,6 +829,11 @@ async function build(opts = {}) {
         continue;
       }
       for (const b of q.blocks) if (!lesson.c.ids.has(b)) report.error(q.file, q.line, `${q.id}: block "${b}" is not in ${lesson.fm.id}`);
+      if (q.revise) {
+        const again = s.lessons.find((l) => l.fm.id === q.revise);
+        if (again) q.compiled.revise = { id: again.fm.id, title: again.fm.title };
+        else report.error(q.file, q.line, `${q.id}: revise "${q.revise}" is not a lesson of ${s.id}`);
+      }
     }
     for (const name of s.viz.keys()) if (!s.vizUsed.has(name)) report.warn(path.join(s.dir, "viz", `${name}.json`), 1, "viz spec is not used by any lesson");
     for (const name of s.machines.keys()) if (!s.machinesUsed.has(name)) report.warn(path.join(s.dir, "machines", `${name}.json`), 1, "machine is not used by any lesson");

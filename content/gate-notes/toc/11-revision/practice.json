@@ -1,0 +1,1362 @@
+[
+  {
+    "id": "nx-toc-11-01-q01",
+    "type": "MSQ",
+    "marks": 2,
+    "text": "$L$ is context-free, $D$ is deterministic context-free and $E$ is recursively enumerable. Which of these are **always** recursively enumerable?",
+    "options": [
+      {
+        "l": "A",
+        "t": "$\\overline{L} \\cap E$"
+      },
+      {
+        "l": "B",
+        "t": "$E - D$"
+      },
+      {
+        "l": "C",
+        "t": "$D - E$"
+      },
+      {
+        "l": "D",
+        "t": "$\\overline{D} \\cap L$"
+      }
+    ],
+    "answer": [
+      "A",
+      "B",
+      "D"
+    ],
+    "solution": [
+      "Give every complement its class first. $\\overline{L}$ is recursive (context-sensitive, in fact). $\\overline{D}$ is deterministic context-free. $\\overline{E}$ may not even be RE.",
+      "A and D are intersections of RE languages, so they are RE. B is $E \\cap \\overline{D}$, also RE.",
+      "C is $D \\cap \\overline{E}$. Take $D = \\Sigma^*$ and $E$ the halting problem: the result is $\\overline{E}$, which is not RE."
+    ],
+    "concept": "Write a difference as an intersection with a complement",
+    "common_wrong": [
+      {
+        "answer": [
+          "A",
+          "B"
+        ],
+        "why": "$\\overline{D}$ is deterministic context-free, so D is an intersection of two recursive languages."
+      },
+      {
+        "answer": [
+          "B",
+          "D"
+        ],
+        "why": "CFLs are not closed under complement, but $\\overline{L}$ is still recursive. That is enough for A."
+      }
+    ],
+    "blocks": [
+      "fig-closure",
+      "ex-closure"
+    ],
+    "revise": "decidable-recognisable",
+    "source": "nexora"
+  },
+  {
+    "id": "nx-toc-11-01-q02",
+    "type": "MCQ",
+    "marks": 2,
+    "text": "Match each language with the smallest class that contains it.\n\nP. $\\{w \\in \\{a,b\\}^* : w \\text{ has equally many a's and b's}\\}$\n\nQ. $\\{a^ib^j : j = i \\text{ or } j = 2i\\}$\n\nR. $\\{a^nb^nc^n : n \\ge 0\\}$\n\nS. $\\{a^ib^j : i + j \\text{ is even}\\}$\n\nThe classes are 1: regular, 2: deterministic context-free, 3: context-free, 4: context-sensitive.",
+    "options": [
+      {
+        "l": "A",
+        "t": "P-3, Q-2, R-4, S-1"
+      },
+      {
+        "l": "B",
+        "t": "P-2, Q-3, R-4, S-1"
+      },
+      {
+        "l": "C",
+        "t": "P-2, Q-3, R-4, S-2"
+      },
+      {
+        "l": "D",
+        "t": "P-3, Q-3, R-4, S-1"
+      }
+    ],
+    "answer": "B",
+    "solution": [
+      "S needs one bit: the length is even or odd. So S is regular.",
+      "P needs one count, and every letter says what to do with it. So one stack without guessing is enough: deterministic context-free.",
+      "Q must choose between one and two b's for each a before it has seen the b's. That is a guess: context-free, not deterministic.",
+      "R ties three counts together, and one stack compares two. The cells of the input are enough: context-sensitive."
+    ],
+    "concept": "Walk down the path and stop at the first yes",
+    "common_wrong": [
+      {
+        "answer": "A",
+        "why": "P and Q are the wrong way round. P never has to guess; Q does."
+      },
+      {
+        "answer": "C",
+        "why": "S does not compare i with j. It only needs to know whether their sum is even."
+      }
+    ],
+    "blocks": [
+      "fig-path",
+      "ex-path"
+    ],
+    "revise": "chomsky-hierarchy",
+    "source": "nexora"
+  },
+  {
+    "id": "nx-toc-11-01-q03",
+    "type": "NAT",
+    "marks": 2,
+    "text": "How many of these six problems are decidable?\n\n1. A deterministic PDA accepts every string.\n2. A CFG generates infinitely many strings.\n3. A linear bounded automaton accepts no string.\n4. $L(G) \\subseteq L(D)$, for a CFG $G$ and a DFA $D$.\n5. Two deterministic PDAs accept a common string.\n6. A Turing machine halts on $w$ within $2^{|w|}$ steps.",
+    "answer": 4,
+    "solution": [
+      "1 is decidable: complement the machine, then test emptiness. 2 is decidable: look for a cycle of useful variables.",
+      "3 is not: an LBA can check a complete run of any Turing machine. 5 is not: two deterministic grammars can hold the two sides of Post's dominoes.",
+      "4 is decidable: $L(G) \\cap \\overline{L(D)}$ is context-free, so test it for emptiness.",
+      "6 is decidable: run the machine for that many steps and look. So 1, 2, 4 and 6 are decidable."
+    ],
+    "concept": "A limit on the steps makes a question decidable",
+    "common_wrong": [
+      {
+        "answer": 3,
+        "why": "The usual slip is 6. The number of steps is huge, but it is fixed before the run starts."
+      },
+      {
+        "answer": 5,
+        "why": "The usual slip is 5. Meeting two deterministic CFLs gives a language that need not be context-free."
+      }
+    ],
+    "blocks": [
+      "fig-decidable",
+      "ex-decidable"
+    ],
+    "revise": "decision-table",
+    "source": "nexora"
+  },
+  {
+    "id": "nx-toc-11-01-q04",
+    "type": "NAT",
+    "marks": 1,
+    "text": "$L$ is the set of strings over $\\{a, b\\}$ that do **not** contain an a, later a b, and later another a. Other letters may stand in between. What is the minimum number of states in a DFA for $L$?",
+    "answer": 4,
+    "solution": [
+      "Remember how much of a, b, a has been met in this order: nothing, a, or a then b.",
+      "Once the last a arrives, nothing can repair the string: a dead state.",
+      "That is $3 + 1 = 4$ states, and each pair is separated by some ending."
+    ],
+    "concept": "Remember the progress through the pattern",
+    "common_wrong": [
+      {
+        "answer": 3,
+        "why": "The dead state was left out. A DFA needs an arrow for every symbol."
+      },
+      {
+        "answer": 5,
+        "why": "All strings that already contain the pattern share one dead state."
+      }
+    ],
+    "blocks": [],
+    "revise": "dfa-design",
+    "source": "nexora"
+  },
+  {
+    "id": "nx-toc-11-01-q05",
+    "type": "MCQ",
+    "marks": 1,
+    "text": "Which expression describes exactly the strings over $\\{a, b\\}$ in which every a is followed at once by a b?",
+    "options": [
+      {
+        "l": "A",
+        "t": "$(ab^*)^*$"
+      },
+      {
+        "l": "B",
+        "t": "$(b + ab)^*$"
+      },
+      {
+        "l": "C",
+        "t": "$b^*(ab)^*$"
+      },
+      {
+        "l": "D",
+        "t": "$(a^*b)^*$"
+      }
+    ],
+    "answer": "B",
+    "solution": [
+      "Every a brings its own b, so the string is built from the pieces `ab` and `b`.",
+      "Any order and any number of these pieces is allowed: $(b + ab)^*$.",
+      "Test the others with `aab` and `abb`. A and D accept `aab`. C cannot make `abb`."
+    ],
+    "concept": "Build the string from pieces that are safe on their own",
+    "common_wrong": [
+      {
+        "answer": "C",
+        "why": "$b^*(ab)^*$ puts all free b's in front. The string `abb` is in the language and cannot be made."
+      },
+      {
+        "answer": "D",
+        "why": "$a^*b$ allows many a's before one b, so `aab` gets in."
+      }
+    ],
+    "blocks": [],
+    "revise": "regex",
+    "source": "nexora"
+  },
+  {
+    "id": "nx-toc-11-01-q06",
+    "type": "MSQ",
+    "marks": 1,
+    "text": "$L_1$ is regular, $L_2$ is context-free, $L_3$ is recursive and $L_4$ is recursively enumerable. Which statements are always true?",
+    "options": [
+      {
+        "l": "A",
+        "t": "$L_3 - L_4$ is recursively enumerable."
+      },
+      {
+        "l": "B",
+        "t": "$L_1 \\cap L_2$ is context-free."
+      },
+      {
+        "l": "C",
+        "t": "$L_3 \\cap \\overline{L_2}$ is recursive."
+      },
+      {
+        "l": "D",
+        "t": "$L_2 \\cup L_4$ is recursively enumerable."
+      }
+    ],
+    "answer": [
+      "B",
+      "C",
+      "D"
+    ],
+    "solution": [
+      "A: $L_3 - L_4 = L_3 \\cap \\overline{L_4}$, and $\\overline{L_4}$ may not be RE. False.",
+      "B: a CFL meets a regular language in a CFL. True.",
+      "C: $\\overline{L_2}$ is recursive, and recursive languages are closed under intersection. True.",
+      "D: a CFL is RE, and RE is closed under union. True."
+    ],
+    "concept": "Climb to the class that is closed",
+    "common_wrong": [
+      {
+        "answer": [
+          "B",
+          "D"
+        ],
+        "why": "$\\overline{L_2}$ need not be context-free, but it is recursive, so C is true."
+      },
+      {
+        "answer": [
+          "A",
+          "B",
+          "C",
+          "D"
+        ],
+        "why": "A needs the complement of an RE language, which may not be RE."
+      }
+    ],
+    "blocks": [],
+    "revise": "decidable-recognisable",
+    "source": "nexora"
+  },
+  {
+    "id": "nx-toc-11-01-q07",
+    "type": "MCQ",
+    "marks": 1,
+    "text": "$G$ and $H$ are context-free grammars, and $P$ is a pushdown automaton. Which problem is **undecidable**?",
+    "options": [
+      {
+        "l": "A",
+        "t": "$G$ generates some string longer than 100."
+      },
+      {
+        "l": "B",
+        "t": "$G$ generates every string of length at most 100."
+      },
+      {
+        "l": "C",
+        "t": "$G$ and $H$ generate a common string."
+      },
+      {
+        "l": "D",
+        "t": "$P$ accepts a given string $w$."
+      }
+    ],
+    "answer": "C",
+    "solution": [
+      "A: meet $L(G)$ with the regular set of strings longer than 100. The result is context-free, so test it for emptiness.",
+      "B: there are finitely many such strings. Run CYK on each one.",
+      "D is membership, decidable by CYK.",
+      "C asks whether an intersection of two CFLs is empty. That one is undecidable."
+    ],
+    "concept": "Two grammars together are dangerous",
+    "common_wrong": [
+      {
+        "answer": "A",
+        "why": "A length limit is a regular condition, and a CFL with a regular condition is still a CFL."
+      },
+      {
+        "answer": "B",
+        "why": "Long work is not undecidable work. The list of strings is finite."
+      }
+    ],
+    "blocks": [],
+    "revise": "decision-table",
+    "source": "nexora"
+  },
+  {
+    "id": "nx-toc-11-01-q08",
+    "type": "NAT",
+    "marks": 1,
+    "text": "The grammar is $S \\to SSS \\mid a$. How many parse trees does the string $a^7$ have?",
+    "answer": 12,
+    "solution": [
+      "Let $T(n)$ be the number of trees for $a^n$. Then $T(1) = 1$ and $T(3) = 1$.",
+      "For $a^5$ the three parts have lengths 3, 1, 1 in some order: $T(5) = 3$.",
+      "For $a^7$: lengths 5, 1, 1 in 3 orders give $3 \\cdot 3 = 9$. Lengths 3, 3, 1 in 3 orders give $3 \\cdot 1 = 3$. Together $T(7) = 12$."
+    ],
+    "concept": "Split at the root and multiply the parts",
+    "common_wrong": [
+      {
+        "answer": 9,
+        "why": "The splits with lengths 3, 3, 1 are missing."
+      },
+      {
+        "answer": 5,
+        "why": "That is the count for a rule with **two** S's on $a^4$. Here every rule use adds two letters."
+      }
+    ],
+    "blocks": [],
+    "revise": "ambiguity",
+    "source": "nexora"
+  },
+  {
+    "id": "nx-toc-11-01-q09",
+    "type": "NAT",
+    "marks": 2,
+    "text": "What is the minimum number of states in a DFA over $\\{a\\}$ for $\\{a^n : n = 5x + 6y,\\ x, y \\ge 0\\}$?",
+    "answer": 21,
+    "solution": [
+      "The largest length that 5 and 6 cannot make is $5 \\cdot 6 - 5 - 6 = 19$.",
+      "So the lengths 0 to 19 are a tail that must be told apart from what follows, and every length from 20 on is accepted.",
+      "The tail has 20 states (0 to 19) and one accepting state with a loop: $20 + 1 = 21$."
+    ],
+    "concept": "Tail up to the last impossible length, then one loop",
+    "common_wrong": [
+      {
+        "answer": 20,
+        "why": "The accepting state with the loop was not counted."
+      },
+      {
+        "answer": 30,
+        "why": "30 is the product of 5 and 6. The pattern settles earlier, at length 20."
+      }
+    ],
+    "blocks": [],
+    "revise": "dfa-design",
+    "source": "nexora"
+  },
+  {
+    "id": "nx-toc-11-01-q10",
+    "type": "MCQ",
+    "marks": 2,
+    "text": "Let $m, n \\ge 0$.\n\n$L_1 = \\{a^mb^nc^md^n\\}$, $\\quad L_2 = \\{a^mb^mc^nd^n\\}$, $\\quad L_3 = \\{a^mb^nc^nd^m\\}$\n\nWhich of them are context-free?",
+    "options": [
+      {
+        "l": "A",
+        "t": "only $L_2$"
+      },
+      {
+        "l": "B",
+        "t": "only $L_3$"
+      },
+      {
+        "l": "C",
+        "t": "$L_1$, $L_2$ and $L_3$"
+      },
+      {
+        "l": "D",
+        "t": "only $L_2$ and $L_3$"
+      }
+    ],
+    "answer": "D",
+    "solution": [
+      "Join the blocks that must match with arcs.",
+      "$L_2$: a to b and c to d stand side by side. $L_3$: b to c lies inside a to d. One stack does both.",
+      "$L_1$: a to c and b to d cross. When the c's arrive, the b's lie on top of the a's. Not context-free."
+    ],
+    "concept": "Arcs may nest, never cross",
+    "common_wrong": [
+      {
+        "answer": "A",
+        "why": "$L_3$ is nested: the stack closes b with c first, then a with d."
+      },
+      {
+        "answer": "C",
+        "why": "In $L_1$ the arcs cross, so the a's are buried when they are needed."
+      }
+    ],
+    "blocks": [],
+    "revise": "is-it-context-free",
+    "source": "nexora"
+  },
+  {
+    "id": "nx-toc-11-01-q11",
+    "type": "MSQ",
+    "marks": 2,
+    "text": "Which statements are true?",
+    "options": [
+      {
+        "l": "A",
+        "t": "$\\{a^mb^n : m \\ne n\\}$ is deterministic context-free."
+      },
+      {
+        "l": "B",
+        "t": "$\\{ww^R : w \\in \\{a,b\\}^*\\}$ is deterministic context-free."
+      },
+      {
+        "l": "C",
+        "t": "Every regular language is deterministic context-free."
+      },
+      {
+        "l": "D",
+        "t": "Every deterministic context-free language has an unambiguous grammar."
+      }
+    ],
+    "answer": [
+      "A",
+      "C",
+      "D"
+    ],
+    "solution": [
+      "A: $a^nb^n$ is a DCFL, and so is its complement. Meeting that with $a^*b^*$ keeps it a DCFL. True.",
+      "B: the machine cannot know where $w$ ends and $w^R$ begins without guessing. False.",
+      "C: a DFA is a deterministic PDA that never uses its stack. True.",
+      "D: a deterministic PDA has one run for each string, and this gives a grammar with one tree for each string. True."
+    ],
+    "concept": "Deterministic means: no guess, one run",
+    "common_wrong": [
+      {
+        "answer": [
+          "A",
+          "B",
+          "C",
+          "D"
+        ],
+        "why": "$ww^R$ has no marker in the middle, so a guess is needed. $wcw^R$ would be deterministic."
+      },
+      {
+        "answer": [
+          "C",
+          "D"
+        ],
+        "why": "Unequal counts are as easy as equal counts here: DCFLs are closed under complement."
+      }
+    ],
+    "blocks": [],
+    "revise": "dpda",
+    "source": "nexora"
+  },
+  {
+    "id": "nx-toc-11-01-q12",
+    "type": "MCQ",
+    "marks": 2,
+    "text": "Which language does $S \\to aSbb \\mid Sb \\mid \\varepsilon$ generate?",
+    "options": [
+      {
+        "l": "A",
+        "t": "$\\{a^nb^m : m = 2n\\}$"
+      },
+      {
+        "l": "B",
+        "t": "$\\{a^nb^m : m \\ge n\\}$"
+      },
+      {
+        "l": "C",
+        "t": "$\\{a^nb^m : m \\ge 2n\\}$"
+      },
+      {
+        "l": "D",
+        "t": "$\\{a^nb^m : n \\le m \\le 2n\\}$"
+      }
+    ],
+    "answer": "C",
+    "solution": [
+      "The rule $S \\to aSbb$ adds one a and two b's. The rule $S \\to Sb$ adds one more b.",
+      "All a's stay in front of all b's, and there are at least two b's for each a: $m \\ge 2n$.",
+      "Any such string can be made: use $S \\to Sb$ for the extra $m - 2n$ b's, then $S \\to aSbb$ n times."
+    ],
+    "concept": "Ask what each rule adds",
+    "common_wrong": [
+      {
+        "answer": "A",
+        "why": "The rule $S \\to Sb$ adds b's with no a, so more than $2n$ is possible."
+      },
+      {
+        "answer": "B",
+        "why": "`ab` has $m \\ge n$, but every a brings two b's, so it cannot be made."
+      }
+    ],
+    "blocks": [],
+    "revise": "grammars",
+    "source": "nexora"
+  },
+  {
+    "id": "nx-toc-11-01-q13",
+    "type": "MSQ",
+    "marks": 2,
+    "text": "Which of these sets are recursively enumerable?",
+    "options": [
+      {
+        "l": "A",
+        "t": "$\\{\\langle M\\rangle : L(M) \\text{ has at least 3 strings}\\}$"
+      },
+      {
+        "l": "B",
+        "t": "$\\{\\langle M\\rangle : L(M) \\text{ has at most 3 strings}\\}$"
+      },
+      {
+        "l": "C",
+        "t": "$\\{\\langle M\\rangle : M \\text{ on a blank tape visits at least 3 cells}\\}$"
+      },
+      {
+        "l": "D",
+        "t": "$\\{\\langle M\\rangle : L(M) \\text{ is infinite}\\}$"
+      }
+    ],
+    "answer": [
+      "A",
+      "C"
+    ],
+    "solution": [
+      "A: run $M$ on all strings in turns and say yes when three have been accepted. RE.",
+      "B: no finite run can show that a fourth string will never come. Its complement, “at least 4 strings”, is RE and not recursive, so B is not RE.",
+      "C: on two cells there are finitely many configurations. Run until a third cell is visited or a configuration repeats. Even decidable, so RE.",
+      "D: no finite number of accepted strings proves “infinitely many”. Not RE."
+    ],
+    "concept": "Can a finite run prove a yes?",
+    "common_wrong": [
+      {
+        "answer": [
+          "A"
+        ],
+        "why": "C is about the run on one input with bounded space. That can be decided, and decidable sets are RE."
+      },
+      {
+        "answer": [
+          "A",
+          "B",
+          "C"
+        ],
+        "why": "“At most 3” would need a proof that no other string is ever accepted."
+      }
+    ],
+    "blocks": [],
+    "revise": "rice",
+    "source": "nexora"
+  },
+  {
+    "id": "nx-toc-11-01-q14",
+    "type": "MSQ",
+    "marks": 1,
+    "text": "Which of these languages are regular?",
+    "options": [
+      {
+        "l": "A",
+        "t": "$\\{a^mb^n : m \\ge n \\text{ or } m \\le n\\}$"
+      },
+      {
+        "l": "B",
+        "t": "binary strings whose value is a power of 2"
+      },
+      {
+        "l": "C",
+        "t": "$\\{a^{n!} : n \\ge 1\\}$"
+      },
+      {
+        "l": "D",
+        "t": "$\\{a^ib^j : i \\cdot j \\text{ is even}\\}$"
+      }
+    ],
+    "answer": [
+      "A",
+      "B",
+      "D"
+    ],
+    "solution": [
+      "A: one of the two conditions always holds, so this is all of $a^*b^*$. Regular.",
+      "B: these are the numbers $0^*10^*$. Regular.",
+      "C: the gaps between the factorials grow without end, and a loop has a fixed size. Not regular.",
+      "D: it is enough to know whether i is even and whether j is even. Regular."
+    ],
+    "concept": "Simplify the condition before you judge it",
+    "common_wrong": [
+      {
+        "answer": [
+          "B",
+          "D"
+        ],
+        "why": "In A, m ≥ n or m ≤ n is true for every pair, so nothing is compared."
+      },
+      {
+        "answer": [
+          "A",
+          "D"
+        ],
+        "why": "In binary a power of 2 is a single 1 with zeros around it."
+      }
+    ],
+    "blocks": [],
+    "revise": "is-it-regular",
+    "source": "nexora"
+  },
+  {
+    "id": "nx-toc-11-01-q15",
+    "type": "MCQ",
+    "marks": 1,
+    "text": "$B$ is recursively enumerable. $A \\le_m B$ and also $A \\le_m \\overline{B}$. What is certain about $A$?",
+    "options": [
+      {
+        "l": "A",
+        "t": "$A$ is recursive."
+      },
+      {
+        "l": "B",
+        "t": "$A$ is RE but not recursive."
+      },
+      {
+        "l": "C",
+        "t": "$A$ is not RE."
+      },
+      {
+        "l": "D",
+        "t": "None of these is certain."
+      }
+    ],
+    "answer": "A",
+    "solution": [
+      "$A \\le_m B$ and $B$ is RE, so $A$ is RE.",
+      "$A \\le_m \\overline{B}$ gives $\\overline{A} \\le_m B$ by the same function. So $\\overline{A}$ is RE as well.",
+      "A language is recursive when it and its complement are both RE."
+    ],
+    "concept": "The same function reduces the complements",
+    "common_wrong": [
+      {
+        "answer": "B",
+        "why": "This uses only the first reduction. The second one also makes $\\overline{A}$ RE."
+      },
+      {
+        "answer": "D",
+        "why": "Together the two reductions settle it."
+      }
+    ],
+    "blocks": [],
+    "revise": "reductions",
+    "source": "nexora"
+  },
+  {
+    "id": "nx-toc-11-01-q16",
+    "type": "NAT",
+    "marks": 1,
+    "text": "Over $\\{a, b\\}$, let $L$ be the strings for which (number of a's mod 2) equals (number of b's mod 3). How many Myhill–Nerode classes does $L$ have?",
+    "answer": 6,
+    "solution": [
+      "The two remainders decide everything, so there are at most $2 \\cdot 3 = 6$ classes.",
+      "Can two pairs share a class? Add b's until exactly one of them has equal values.",
+      "For any two pairs such an ending exists, so all 6 classes are different."
+    ],
+    "concept": "Count the remainders, then try to merge",
+    "common_wrong": [
+      {
+        "answer": 5,
+        "why": "This adds the remainders, 2 + 3. They come in pairs, so multiply."
+      },
+      {
+        "answer": 2,
+        "why": "That counts only in or not in L. Two strings of L can still need different endings."
+      }
+    ],
+    "blocks": [],
+    "revise": "myhill-nerode",
+    "source": "nexora"
+  },
+  {
+    "id": "nx-toc-11-01-q17",
+    "type": "MCQ",
+    "marks": 1,
+    "text": "P is the start state and only Q accepts.\n\n| | a | b |\n|:-:|:-:|:-:|\n| → P | P | Q |\n| **Q** (accepts) | Q | P |\n\nWhich expression describes its language?",
+    "options": [
+      {
+        "l": "A",
+        "t": "$a^*b(a + b)^*$"
+      },
+      {
+        "l": "B",
+        "t": "$a^*b(a + ba^*b)^*$"
+      },
+      {
+        "l": "C",
+        "t": "$(a + ba^*b)^*$"
+      },
+      {
+        "l": "D",
+        "t": "$a^*b(a^*b)^*$"
+      }
+    ],
+    "answer": "B",
+    "solution": [
+      "To reach Q the first time: $a^*b$.",
+      "From Q back to Q: read a, or go to P with b, loop there with $a^*$, and return with b: $a + ba^*b$.",
+      "So the language is $a^*b(a + ba^*b)^*$: an odd number of b's."
+    ],
+    "concept": "First arrival, then the loops at the accepting state",
+    "common_wrong": [
+      {
+        "answer": "A",
+        "why": "$a^*b(a + b)^*$ accepts `bb`, which ends in P."
+      },
+      {
+        "answer": "D",
+        "why": "In $a^*b(a^*b)^*$ the string may hold two b's, and it can never end with a."
+      }
+    ],
+    "blocks": [],
+    "revise": "automaton-to-regex",
+    "source": "nexora"
+  },
+  {
+    "id": "nx-toc-11-01-q18",
+    "type": "NAT",
+    "marks": 1,
+    "text": "A grammar in Chomsky normal form derives a string of letters in exactly 23 steps. How long is the string?",
+    "answer": 12,
+    "solution": [
+      "Each rule $A \\to BC$ makes the string one symbol longer. From one symbol to $n$ takes $n - 1$ steps.",
+      "Each of the $n$ variables then turns into a letter: $n$ more steps.",
+      "$2n - 1 = 23$, so $n = 12$."
+    ],
+    "concept": "2n − 1 steps in Chomsky normal form",
+    "common_wrong": [
+      {
+        "answer": 23,
+        "why": "That is the number of steps. About half of them make the string longer."
+      },
+      {
+        "answer": 11,
+        "why": "That is the number of $A \\to BC$ steps, $n - 1$."
+      }
+    ],
+    "blocks": [],
+    "revise": "normal-forms",
+    "source": "nexora"
+  },
+  {
+    "id": "nx-toc-11-01-q19",
+    "type": "NAT",
+    "marks": 2,
+    "text": "What is the minimum number of states in a DFA for the strings over $\\{a, b\\}$ that have an even number of a's and do **not** contain `bb`?",
+    "answer": 5,
+    "solution": [
+      "Even or odd number of a's: 2 states. “No `bb`”: last letter not b, last letter b, or dead: 3 states.",
+      "The product has $2 \\cdot 3 = 6$ pairs.",
+      "The two pairs with the dead part both reject for ever, so they merge: 5 states."
+    ],
+    "concept": "Product first, then merge the dead pairs",
+    "common_wrong": [
+      {
+        "answer": 6,
+        "why": "The two dead pairs can be merged."
+      },
+      {
+        "answer": 4,
+        "why": "The dead state has to be counted."
+      }
+    ],
+    "blocks": [],
+    "revise": "product-and-complement",
+    "source": "nexora"
+  },
+  {
+    "id": "nx-toc-11-01-q20",
+    "type": "NAT",
+    "marks": 2,
+    "text": "The grammar is in Chomsky normal form:\n\n$S \\to AB \\mid BC$, $\\quad A \\to BA \\mid a$, $\\quad B \\to CC \\mid b$, $\\quad C \\to AB \\mid a$\n\nCYK fills its triangle for the string `abaab`. In how many of the 15 cells does S appear?",
+    "answer": 5,
+    "solution": [
+      "Length 1: `a` gives {A, C} and `b` gives {B}. No S.",
+      "Length 2: `ab` {S, C}, `ba` {S, A}, `aa` {B}, `ab` {S, C}. S appears 3 times.",
+      "Length 3: `aba` {B}, `baa` is empty, `aab` {B}. No S.",
+      "Length 4: `abaa` {S, A}, `baab` is empty. Length 5: `abaab` {S, C}. In total $3 + 2 = 5$."
+    ],
+    "concept": "Fill by length, and use every cut",
+    "common_wrong": [
+      {
+        "answer": 1,
+        "why": "That is only the top cell, which says that the whole string is generated."
+      },
+      {
+        "answer": 4,
+        "why": "Check `abaa`: `aba` gives B and the last `a` gives C, so S → BC fits."
+      }
+    ],
+    "blocks": [],
+    "revise": "cyk",
+    "source": "nexora"
+  },
+  {
+    "id": "nx-toc-11-01-q21",
+    "type": "MCQ",
+    "marks": 2,
+    "text": "A PDA pushes one X for each a. After the a's come the b's, and for each b it pops one X or two X's, as it likes. It accepts when the input has ended and no X is left. Which language does it accept?",
+    "options": [
+      {
+        "l": "A",
+        "t": "$\\{a^nb^m : n \\le m \\le 2n\\}$"
+      },
+      {
+        "l": "B",
+        "t": "$\\{a^nb^m : n = m \\text{ or } n = 2m\\}$"
+      },
+      {
+        "l": "C",
+        "t": "$\\{a^nb^m : m \\le n\\}$"
+      },
+      {
+        "l": "D",
+        "t": "$\\{a^nb^m : m \\le n \\le 2m\\}$"
+      }
+    ],
+    "answer": "D",
+    "solution": [
+      "With $m$ b's it pops at least $m$ and at most $2m$ X's.",
+      "Every number in between is possible, because each b chooses on its own.",
+      "The $n$ X's must all go, so $m \\le n \\le 2m$."
+    ],
+    "concept": "Least and most that the b's can pop",
+    "common_wrong": [
+      {
+        "answer": "A",
+        "why": "This is the machine that pushes one or two for each a. Here the choice is on the b's."
+      },
+      {
+        "answer": "B",
+        "why": "The choice may change from one b to the next, so the values between m and 2m are possible too."
+      }
+    ],
+    "blocks": [],
+    "revise": "pda",
+    "source": "nexora"
+  },
+  {
+    "id": "nx-toc-11-01-q22",
+    "type": "MSQ",
+    "marks": 2,
+    "text": "$L$ is recursively enumerable and **not** recursive. Which statements must be true?",
+    "options": [
+      {
+        "l": "A",
+        "t": "No infinite subset of $L$ is recursive."
+      },
+      {
+        "l": "B",
+        "t": "$L$ is infinite."
+      },
+      {
+        "l": "C",
+        "t": "$\\overline{L}$ is not recursively enumerable."
+      },
+      {
+        "l": "D",
+        "t": "$L \\cup \\overline{L}$ is recursive."
+      }
+    ],
+    "answer": [
+      "B",
+      "C",
+      "D"
+    ],
+    "solution": [
+      "B: every finite language is recursive, so $L$ is infinite. True.",
+      "C: if $L$ and $\\overline{L}$ were both RE, $L$ would be recursive. True.",
+      "D: the union is $\\Sigma^*$, which is regular. True.",
+      "A: list $L$ and keep a string only when it is longer than the last one kept. The kept strings come in order of length, so this infinite subset is recursive. False."
+    ],
+    "concept": "RE in order of length is recursive",
+    "common_wrong": [
+      {
+        "answer": [
+          "C",
+          "D"
+        ],
+        "why": "Can $L$ be finite? A finite language is regular, so it would be recursive."
+      },
+      {
+        "answer": [
+          "A",
+          "B",
+          "C",
+          "D"
+        ],
+        "why": "A subset can be much simpler than the whole set."
+      }
+    ],
+    "blocks": [],
+    "revise": "decidable-recognisable",
+    "source": "nexora"
+  },
+  {
+    "id": "nx-toc-11-01-q23",
+    "type": "NAT",
+    "marks": 2,
+    "text": "A Turing machine starts in p on the first digit. An entry (q, 0, L) means: go to q, write 0, move left.\n\n| | 0 | 1 | ⊔ |\n|:-:|:-:|:-:|:-:|\n| → p | (p, 0, R) | (p, 1, R) | (q, ⊔, L) |\n| q | (h, 1, L) | (q, 0, L) | (h, 1, L) |\n\nIt halts in h. How many moves does it make on the input 10111?",
+    "answer": 10,
+    "solution": [
+      "p walks right over the 5 digits: 5 moves. On the blank it turns round: 1 move.",
+      "q changes the three 1s at the end into 0s: 3 moves.",
+      "Then it changes the 0 into 1 and halts: 1 move. In total $5 + 1 + 3 + 1 = 10$. The tape now holds 11000: the machine adds 1."
+    ],
+    "concept": "Walk, turn, carry, stop",
+    "common_wrong": [
+      {
+        "answer": 9,
+        "why": "The move on the blank, where the machine turns round, counts too."
+      },
+      {
+        "answer": 11,
+        "why": "The carry stops at the first 0 from the right. The leading 1 is never changed."
+      }
+    ],
+    "blocks": [],
+    "revise": "turing-machine",
+    "source": "nexora"
+  },
+  {
+    "id": "nx-toc-11-01-q24",
+    "type": "MCQ",
+    "marks": 1,
+    "text": "Which of these sets is **uncountable**?",
+    "options": [
+      {
+        "l": "A",
+        "t": "all regular languages over $\\{a\\}$"
+      },
+      {
+        "l": "B",
+        "t": "all languages over $\\{a\\}$"
+      },
+      {
+        "l": "C",
+        "t": "all Turing machines"
+      },
+      {
+        "l": "D",
+        "t": "all finite sets of natural numbers"
+      }
+    ],
+    "answer": "B",
+    "solution": [
+      "A regular language has a DFA, a Turing machine is a finite text, and a finite set is a finite list. Finite descriptions can be listed: A, C and D are countable.",
+      "A language over $\\{a\\}$ is any set of lengths. By the diagonal argument these sets cannot be listed: B is uncountable."
+    ],
+    "concept": "Finite descriptions are countable",
+    "common_wrong": [
+      {
+        "answer": "A",
+        "why": "Each regular language has a finite description, even though the language may be infinite."
+      },
+      {
+        "answer": "D",
+        "why": "Only the finite subsets are asked for. All subsets would be uncountable."
+      }
+    ],
+    "blocks": [],
+    "revise": "countability",
+    "source": "nexora"
+  },
+  {
+    "id": "nx-toc-11-01-q25",
+    "type": "NAT",
+    "marks": 1,
+    "text": "An ε-NFA starts in p.\n\n| | ε | a | b |\n|:-:|:-:|:-:|:-:|\n| → p | q | p | – |\n| q | – | – | r |\n| r | p | s | – |\n| **s** (accepts) | q | – | s |\n\nHow many states are live after reading `ab`?",
+    "answer": 3,
+    "solution": [
+      "Start: the closure of p is {p, q}.",
+      "Read a: p goes to p, and its closure is {p, q}.",
+      "Read b: q goes to r. From r an ε-arrow leads to p, and from p one leads to q. So {p, q, r}: 3 states."
+    ],
+    "concept": "Close after every symbol",
+    "common_wrong": [
+      {
+        "answer": 1,
+        "why": "r alone is the target of b. Its ε-arrows must still be followed."
+      },
+      {
+        "answer": 2,
+        "why": "Follow ε-arrows until nothing new appears: r to p, and then p to q."
+      }
+    ],
+    "blocks": [],
+    "revise": "epsilon-nfa",
+    "source": "nexora"
+  },
+  {
+    "id": "nx-toc-11-01-q26",
+    "type": "MCQ",
+    "marks": 1,
+    "text": "What does the grammar $S \\to aS \\mid bA$, $\\;A \\to aA \\mid bS \\mid \\varepsilon$ generate over $\\{a, b\\}$?",
+    "options": [
+      {
+        "l": "A",
+        "t": "strings that end with b"
+      },
+      {
+        "l": "B",
+        "t": "strings with exactly one b"
+      },
+      {
+        "l": "C",
+        "t": "strings with at least one b"
+      },
+      {
+        "l": "D",
+        "t": "strings with an odd number of b's"
+      }
+    ],
+    "answer": "D",
+    "solution": [
+      "Read the variables as states: b switches between S and A, and a stays.",
+      "Only A may end, because of $A \\to \\varepsilon$.",
+      "A is reached after an odd number of b's."
+    ],
+    "concept": "A right linear grammar is an automaton",
+    "common_wrong": [
+      {
+        "answer": "B",
+        "why": "After two more b's the grammar is in A again, so `bbb` is generated."
+      },
+      {
+        "answer": "A",
+        "why": "$A \\to aA$ lets the string end with a."
+      }
+    ],
+    "blocks": [],
+    "revise": "regular-grammars",
+    "source": "nexora"
+  },
+  {
+    "id": "nx-toc-11-01-q27",
+    "type": "MSQ",
+    "marks": 1,
+    "text": "Which statements are true?",
+    "options": [
+      {
+        "l": "A",
+        "t": "Some context-free language has only ambiguous grammars."
+      },
+      {
+        "l": "B",
+        "t": "Every regular language has an unambiguous grammar."
+      },
+      {
+        "l": "C",
+        "t": "An algorithm can turn every CFG into an equal unambiguous one."
+      },
+      {
+        "l": "D",
+        "t": "A grammar with two leftmost derivations of one string is ambiguous."
+      }
+    ],
+    "answer": [
+      "A",
+      "B",
+      "D"
+    ],
+    "solution": [
+      "A: $\\{a^ib^jc^k : i = j \\text{ or } j = k\\}$ is such a language. True.",
+      "B: the grammar of a DFA gives one derivation for each string. True.",
+      "D: a leftmost derivation and a parse tree are the same information, so two derivations are two trees. True.",
+      "C: for a language as in A there is no unambiguous grammar to find. False."
+    ],
+    "concept": "Ambiguity of a grammar and of a language",
+    "common_wrong": [
+      {
+        "answer": [
+          "A",
+          "B"
+        ],
+        "why": "D is the definition of ambiguity, said with leftmost derivations."
+      },
+      {
+        "answer": [
+          "A",
+          "B",
+          "C",
+          "D"
+        ],
+        "why": "C contradicts A."
+      }
+    ],
+    "blocks": [],
+    "revise": "ambiguity",
+    "source": "nexora"
+  },
+  {
+    "id": "nx-toc-11-01-q28",
+    "type": "MCQ",
+    "marks": 1,
+    "text": "$X$ is the set of all pairs $(G, w)$, written as strings, where $G$ is a context-free grammar that generates $w$. Which statement is true?",
+    "options": [
+      {
+        "l": "A",
+        "t": "$X$ is regular."
+      },
+      {
+        "l": "B",
+        "t": "$X$ is context-free but not regular."
+      },
+      {
+        "l": "C",
+        "t": "$X$ is recursive but not context-free."
+      },
+      {
+        "l": "D",
+        "t": "$X$ is RE but not recursive."
+      }
+    ],
+    "answer": "C",
+    "solution": [
+      "Bring $G$ into Chomsky normal form and run CYK on $w$. This always halts, so $X$ is recursive.",
+      "$X$ itself is not context-free. Look only at grammars with the single rule $S \\to x$: the pair is in $X$ exactly when $w = x$, and that is the copy pattern."
+    ],
+    "concept": "The class of the problem is not the class of its grammars",
+    "common_wrong": [
+      {
+        "answer": "B",
+        "why": "The languages of the grammars are context-free. The set of pairs has to compare a rule with $w$, as in $ww$."
+      },
+      {
+        "answer": "D",
+        "why": "CYK halts with yes or no on every pair."
+      }
+    ],
+    "blocks": [],
+    "revise": "chomsky-hierarchy",
+    "source": "nexora"
+  },
+  {
+    "id": "nx-toc-11-01-q29",
+    "type": "NAT",
+    "marks": 2,
+    "text": "A is the start state. D and E accept.\n\n| | a | b |\n|:-:|:-:|:-:|\n| → A | B | C |\n| B | D | E |\n| C | E | D |\n| **D** | F | B |\n| **E** | F | C |\n| F | F | F |\n\nHow many states does the minimal DFA have?",
+    "answer": 4,
+    "solution": [
+      "Start with {A, B, C, F} and {D, E}.",
+      "On a, B and C go to accepting states, A and F do not: {A, F}, {B, C}, {D, E}.",
+      "A goes to B on a, and F stays in F: they split. D and E go to F on a, and to B or C on b, which are together: they stay.",
+      "Nothing splits any more: {A}, {F}, {B, C}, {D, E}. 4 states."
+    ],
+    "concept": "Split until nothing splits",
+    "common_wrong": [
+      {
+        "answer": 3,
+        "why": "A and F look alike after one round. The next round separates them."
+      },
+      {
+        "answer": 6,
+        "why": "B and C behave alike, and so do D and E."
+      }
+    ],
+    "blocks": [],
+    "revise": "minimise-dfa",
+    "source": "nexora"
+  },
+  {
+    "id": "nx-toc-11-01-q30",
+    "type": "MSQ",
+    "marks": 2,
+    "text": "Let $i, j, k \\ge 0$. Which of these languages are context-free?",
+    "options": [
+      {
+        "l": "A",
+        "t": "$\\{a^ib^jc^k : i = j \\text{ and } j \\le k\\}$"
+      },
+      {
+        "l": "B",
+        "t": "$\\{a^ib^jc^k : i = j \\text{ or } j = k\\}$"
+      },
+      {
+        "l": "C",
+        "t": "$\\{a^ib^jc^k : i < j < k\\}$"
+      },
+      {
+        "l": "D",
+        "t": "$\\{a^ib^jc^k : i = j + k\\}$"
+      }
+    ],
+    "answer": [
+      "B",
+      "D"
+    ],
+    "solution": [
+      "B: guess which pair is equal, then compare that pair with the stack. Context-free.",
+      "D: push for a's, pop for b's, then pop for c's: $i = j + k$ is one balance. Context-free.",
+      "A and C put two conditions on three blocks, and both need the number of b's. After one comparison it is gone. Not context-free."
+    ],
+    "concept": "“Or” is a guess, “and” needs two comparisons",
+    "common_wrong": [
+      {
+        "answer": [
+          "B"
+        ],
+        "why": "$i = j + k$ is one equation. The a's are pushed and both other blocks pop."
+      },
+      {
+        "answer": [
+          "A",
+          "B",
+          "D"
+        ],
+        "why": "In A the b's are used up against the a's before the c's arrive."
+      }
+    ],
+    "blocks": [],
+    "revise": "is-it-context-free",
+    "source": "nexora"
+  },
+  {
+    "id": "nx-toc-11-01-q31",
+    "type": "MSQ",
+    "marks": 2,
+    "text": "Which of these classes are closed under **both** complement and reversal?",
+    "options": [
+      {
+        "l": "A",
+        "t": "regular"
+      },
+      {
+        "l": "B",
+        "t": "deterministic context-free"
+      },
+      {
+        "l": "C",
+        "t": "context-free"
+      },
+      {
+        "l": "D",
+        "t": "context-sensitive"
+      }
+    ],
+    "answer": [
+      "A",
+      "D"
+    ],
+    "solution": [
+      "Regular languages are closed under everything in the table except subset.",
+      "DCFLs are closed under complement, but not under reversal: a marker that says which rule to use may come last.",
+      "CFLs are closed under reversal, but not under complement.",
+      "Context-sensitive languages are closed under both."
+    ],
+    "concept": "DCFL and CFL fail in opposite places",
+    "common_wrong": [
+      {
+        "answer": [
+          "A",
+          "B",
+          "D"
+        ],
+        "why": "Read backwards, a DCFL may show its marker only at the end, and then a guess is needed."
+      },
+      {
+        "answer": [
+          "A"
+        ],
+        "why": "The complement of a context-sensitive language is context-sensitive. This was proved in 1987."
+      }
+    ],
+    "blocks": [],
+    "revise": "closure-cfl",
+    "source": "nexora"
+  },
+  {
+    "id": "nx-toc-11-01-q32",
+    "type": "MSQ",
+    "marks": 2,
+    "text": "$M$ is a Turing machine with one tape. Which problems are decidable?",
+    "options": [
+      {
+        "l": "A",
+        "t": "$M$ ever prints the symbol 1 on the input $w$."
+      },
+      {
+        "l": "B",
+        "t": "$M$ ever moves its head to the left on the input $w$."
+      },
+      {
+        "l": "C",
+        "t": "$M$, started on a blank tape, ever writes a symbol that is not blank."
+      },
+      {
+        "l": "D",
+        "t": "Every string of a DFA $D$ is generated by a CFG $G$."
+      }
+    ],
+    "answer": [
+      "B",
+      "C"
+    ],
+    "solution": [
+      "B: until the first left move, the head only goes right. After the input it sees blanks only, so within as many moves as there are states it repeats itself. Decidable.",
+      "C: until it writes, the tape stays blank, so only the state changes. Watch as many moves as there are states. Decidable.",
+      "A: let a machine print a new symbol just before it halts. Then A would decide halting. Undecidable.",
+      "D: let the DFA accept every string. Then D asks whether $L(G) = \\Sigma^*$. Undecidable."
+    ],
+    "concept": "Finitely many situations before the event: decidable",
+    "common_wrong": [
+      {
+        "answer": [
+          "C"
+        ],
+        "why": "Before its first left move the machine is as simple as a finite automaton, so B can be watched too."
+      },
+      {
+        "answer": [
+          "B",
+          "C",
+          "D"
+        ],
+        "why": "$L(G) \\subseteq L(D)$ is decidable. The other direction is not."
+      }
+    ],
+    "blocks": [],
+    "revise": "reductions",
+    "source": "nexora"
+  },
+  {
+    "id": "nx-toc-11-01-q33",
+    "type": "NAT",
+    "marks": 2,
+    "text": "How many strings of length 8 does the grammar $S \\to aSbS \\mid bSaS \\mid \\varepsilon$ generate?",
+    "answer": 70,
+    "solution": [
+      "Each rule adds one a and one b, so every string has equally many of both.",
+      "Every such string can be generated: match the first letter with the place where the counts are equal again.",
+      "So count the strings with 4 a's and 4 b's: $\\binom{8}{4} = 70$."
+    ],
+    "concept": "Name the language first, then count",
+    "common_wrong": [
+      {
+        "answer": 14,
+        "why": "That is the count for balanced brackets, with only the first rule."
+      },
+      {
+        "answer": 256,
+        "why": "That counts all strings of length 8, also those with unequal counts."
+      }
+    ],
+    "blocks": [],
+    "revise": "grammars",
+    "source": "nexora"
+  }
+]

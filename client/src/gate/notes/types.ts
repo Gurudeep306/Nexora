@@ -49,6 +49,7 @@ export type BlockName =
   | 'viz'
   | 'machine'
   | 'strings'
+  | 'mock'
   | 'lab'
   | 'table'
   | 'summary'
@@ -140,6 +141,8 @@ export interface PracticeQuestion {
   concept: string
   common_wrong: { answer: string | string[] | number; why: Node[] }[]
   blocks: string[]
+  /** The lesson to open again when this question of a mixed test goes wrong. */
+  revise?: { id: string; title: string }
   source: 'nexora'
 }
 
