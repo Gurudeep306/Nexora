@@ -9,8 +9,8 @@ import { Beat, FromPack } from './packs'
 /** Source files get the language's colours; go.mod, package.json and the like are plain text. */
 const SOURCE = /\.(c|h|cpp|hpp|java|py|js|mjs|cjs|ts|go|rs|cs|kt|swift)$/
 
-/** A compiler marks the place with ^ under the line. Wrapped, the mark would point at nothing, so those lines scroll. */
-const POINTS = /^[\s|~+]*\^/m
+/** A compiler marks the place with ^ under the line, and a test tool draws ===== rules. Wrapped, both read as noise, so that output scrolls. */
+const POINTS = /^[\s|~+]*\^|^([=-])\1{40,}$/m
 
 /** A program of several files: a tab for each, then the commands that build and run it and what they said (recorded). */
 export function ProjectBlock({ id, title, say }: { id: string; title: string; say?: string }) {
