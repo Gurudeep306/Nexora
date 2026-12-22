@@ -3,6 +3,40 @@ import { codeQ } from '../../assemble'
 const T = 'backtracking'
 
 /** Judged coding problems — one per problem in scripts/learn/problems/backtracking.py. */
-export const codeQuestions: ReturnType<typeof codeQ>[] = []
-void codeQ
-void T
+export const codeQuestions = [
+  codeQ(T, 'bk-c-binary', 'choose-explore-unchoose', 'Every binary string', 'easy', 'Print all strings of 0s and 1s of length n in dictionary order.'),
+  codeQ(T, 'bk-c-no-adjacent', 'choose-explore-unchoose', 'No two 1s together', 'easy', 'List the binary strings of length n with no two neighbouring 1s.'),
+  codeQ(T, 'bk-c-digit-sum', 'choose-explore-unchoose', 'Numbers with a given digit sum', 'medium', 'List every n-digit number whose digits add up to S, pruning hopeless digits.'),
+  codeQ(T, 'bk-c-happy', 'choose-explore-unchoose', 'The k-th happy string', 'medium', 'Find the k-th string over a, b, c with no two equal neighbours.'),
+  codeQ(T, 'bk-c-subsets', 'subsets', 'All non-empty subsets', 'easy', 'List every non-empty subset of n different numbers in dictionary order.'),
+  codeQ(T, 'bk-c-subset-sum', 'subsets', 'Subsets with a given sum', 'easy', 'Count the subsets whose sum is exactly T, negatives allowed.'),
+  codeQ(T, 'bk-c-min-diff', 'subsets', 'Two teams, closest totals', 'medium', 'Split the numbers into two groups with the smallest difference of totals.'),
+  codeQ(T, 'bk-c-subsets-dup', 'subsets', 'Subsets without repeats', 'medium', 'List each different subset once when the numbers repeat.'),
+  codeQ(T, 'bk-c-closest', 'subsets', 'Closest subset sum', 'medium', 'Choose a subset whose sum is as close to T as possible.'),
+  codeQ(T, 'bk-c-perms', 'permutations', 'All orders', 'easy', 'List every order of n different numbers in dictionary order.'),
+  codeQ(T, 'bk-c-perms-dup', 'permutations', 'Orders without repeats', 'medium', 'List each different order once when the numbers repeat.'),
+  codeQ(T, 'bk-c-next-perm', 'permutations', 'Next order', 'medium', 'Rearrange a sequence into the next one in dictionary order.'),
+  codeQ(T, 'bk-c-kth-perm', 'permutations', 'The k-th order', 'medium', 'Find the k-th order of 1 to n without listing the ones before it.'),
+  codeQ(T, 'bk-c-beautiful', 'permutations', 'Divisible arrangements', 'medium', 'Count orders where each number divides or is divided by its position.'),
+  codeQ(T, 'bk-c-comb', 'combinations', 'k numbers from 1 to n', 'easy', 'List every way to choose k numbers from 1 to n.'),
+  codeQ(T, 'bk-c-comb-sum3', 'combinations', 'k digits, one total', 'easy', 'Choose k different digits 1 to 9 that add up to T.'),
+  codeQ(T, 'bk-c-comb-sum', 'combinations', 'Make the total, reuse allowed', 'medium', 'List the multisets of candidates that add up to T, each candidate reusable.'),
+  codeQ(T, 'bk-c-comb-sum2', 'combinations', 'Make the total, each number once', 'medium', 'List the different multisets adding up to T, each number used at most once.'),
+  codeQ(T, 'bk-c-factors', 'combinations', 'Products of factors', 'medium', 'Count the ways to write n as a product of two or more factors.'),
+  codeQ(T, 'bk-c-queens', 'n-queens', 'Count the N-queens boards', 'medium', 'Count the ways to place n non-attacking queens, using bit masks.'),
+  codeQ(T, 'bk-c-queens-first', 'n-queens', 'The first N-queens board', 'medium', 'Find the dictionary-smallest N-queens board, or say there is none.'),
+  codeQ(T, 'bk-c-queens-blocked', 'n-queens', 'Queens on a board with holes', 'medium', 'Count N-queens boards when some squares cannot hold a queen.'),
+  codeQ(T, 'bk-c-kings', 'n-queens', 'Kings that do not touch', 'medium', 'Count the ways to place k kings so that no two are neighbours.'),
+  codeQ(T, 'bk-c-mini-sudoku', 'sudoku', 'How many ways to finish?', 'medium', 'Count the completions of a 4 × 4 sudoku.'),
+  codeQ(T, 'bk-c-sudoku', 'sudoku', 'Solve the sudoku', 'medium', 'Solve a 9 × 9 sudoku with bit masks and the fewest-options cell first.'),
+  codeQ(T, 'bk-c-latin', 'sudoku', 'Complete the Latin square', 'hard', 'Count the ways to finish a partly filled Latin square.'),
+  codeQ(T, 'bk-c-phone', 'word-search', 'Phone keypad words', 'easy', 'List every letter string a phone number can stand for.'),
+  codeQ(T, 'bk-c-parens', 'word-search', 'Every balanced bracket string', 'easy', 'List all balanced strings of n bracket pairs.'),
+  codeQ(T, 'bk-c-word-search', 'word-search', 'Is the word in the grid?', 'medium', 'Decide whether a word can be traced through neighbouring grid cells.'),
+  codeQ(T, 'bk-c-ip', 'word-search', 'Restore the IP addresses', 'medium', 'Insert three dots to make every valid IPv4 address.'),
+  codeQ(T, 'bk-c-word-count', 'word-search', 'Count the spellings', 'medium', 'Count every path in the grid that spells the word.'),
+  codeQ(T, 'bk-c-pal-count', 'pruning', 'Palindrome cuttings', 'medium', 'Count the ways to cut a string into palindromes.'),
+  codeQ(T, 'bk-c-word-break', 'pruning', 'Every way to split into words', 'medium', 'List every split of a string into dictionary words, skipping dead ends.'),
+  codeQ(T, 'bk-c-k-partition', 'pruning', 'Equal-sum groups', 'hard', 'Decide whether numbers split into k groups with equal sums.'),
+  codeQ(T, 'bk-c-workers', 'pruning', 'Share the jobs fairly', 'hard', 'Give jobs to k workers so the largest load is smallest, with branch and bound.'),
+]

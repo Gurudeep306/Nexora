@@ -241,7 +241,7 @@ lessons keep their old page id where the lesson still exists.
 | 29 | Union-find and MST | planned |
 | 30 | Advanced graphs | planned |
 | 31 | Greedy | done: 9 lessons, 18 animations, 64 quiz questions, 42 judged problems |
-| 32 | Backtracking | planned |
+| 32 | Backtracking | done: 8 lessons + cheatsheet + test, 18 animations, 71 quiz questions, 35 judged problems |
 | 33 | DP I | planned |
 | 34 | DP II | planned |
 | 35 | DP III | planned |

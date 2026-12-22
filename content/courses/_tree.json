@@ -812,7 +812,8 @@
       {
        "id": "backtracking",
        "title": "Backtracking",
-       "href": "/courses/dsa/backtracking"
+       "href": "/courses/dsa/backtracking",
+       "pages": 10
       },
       {
        "id": "dp-1",
