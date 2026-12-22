@@ -77,3 +77,18 @@ test('every language the site runs has one address, and none can be a topic', as
   const { crumbs } = await import(pathToFileURL(path.join(ROOT, 'client/src/components/shell/nav.ts')).href)
   assert.equal(crumbs('/learn/languages/cpp', '').at(-1).label, 'C++', 'the trail names the language, not its address')
 })
+
+test('a stop\'s line is read whole: short, and never cut inside a thought', async () => {
+  const { brief } = await load('brief.ts')
+  assert.equal(brief('A loop inside a loop: rows and columns.'), 'A loop inside a loop: rows and columns.')
+  assert.equal(brief('Numbers as rows of bits: and, or, xor, not, shifts, and the masks built from them.'), 'Numbers as rows of bits.')
+  assert.equal(brief('Fixed arrays and growable lists (vector, ArrayList, list, slice, Vec), indexing, bounds and how they grow.'), 'Fixed arrays and growable lists, indexing.')
+  const root = path.join(ROOT, 'client/src/learn/content/languages')
+  for (const dir of ['path', 'tracks'])
+    for (const f of fs.readdirSync(path.join(root, dir)))
+      for (const [, , line] of fs.readFileSync(path.join(root, dir, f), 'utf8').matchAll(/blurb: (['"])(.*?)\1[,} ]/g)) {
+        const short = brief(line)
+        assert.ok(short.length <= 66 && short.length > 10, `${f}: ${short}`)
+        assert.match(short, /[^.…]\.$|\?$/, `${f}: ${short}`)
+      }
+})

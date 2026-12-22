@@ -12,6 +12,7 @@ import { Icon } from '@/components/icon/Icon'
 import { Check, ChevronRight } from '@/components/icon/lucide'
 import { StateGlyph } from '@/components/learn-kit'
 import { Collapsible, CollapsibleContent, CollapsibleTrigger } from '@/components/sc/collapsible'
+import { brief } from './brief'
 import { finished, written, type Stage, type Stop } from './course'
 
 export function PathLine({ stages, next }: { stages: Stage[]; next?: Stop }) {
@@ -77,7 +78,7 @@ function StopRow({ stop, current }: { stop: Stop; current: boolean }) {
       </span>
       <span className="lh-stop-text">
         <span className="lh-stop-title">{stop.title}</span>
-        <span className="lh-stop-line">{stop.blurb}</span>
+        <span className="lh-stop-line">{brief(stop.blurb)}</span>
       </span>
       <span className="lh-stop-fact t-num">{fact}</span>
       {stop.pages ? <StateGlyph state={stop.state === 'none' && current ? 'current' : stop.state} className="lh-stop-state" /> : <span className="lh-stop-state" />}

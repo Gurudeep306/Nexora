@@ -21,7 +21,7 @@ export function NextStopCard({ lang, next, done, total, started }: { lang: PlLan
             You have read everything written so far
           </h2>
           <p className="lh-next-line">
-            All {total} lessons in {label}. New ones appear here as they are finished.
+            All {total} stops in {label}. New ones appear here as they are finished.
           </p>
         </div>
       </section>
@@ -41,9 +41,9 @@ export function NextStopCard({ lang, next, done, total, started }: { lang: PlLan
           </Button>
           {started ? (
             <span className="lh-next-prog">
-              <ProgressRing value={total ? done / total : 0} size={24} stroke={3} label={`${done} of ${total} lessons done`} />
+              <ProgressRing value={total ? done / total : 0} size={24} stroke={3} label={`${done} of ${total} stops done`} />
               <span className="t-num" aria-hidden="true">
-                {done} of {total} lessons done
+                {done} of {total} stops done
               </span>
             </span>
           ) : (

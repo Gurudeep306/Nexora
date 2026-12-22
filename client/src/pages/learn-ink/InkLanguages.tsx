@@ -53,6 +53,7 @@ export default function InkLanguages() {
   const hits = q.trim() ? everything.filter((s) => matchesAll(`${s.title} ${s.blurb}`, q)) : null
   const atlas = ATLAS_IDS.filter((id) => ATLAS_LANGS[id])
   const stops = path.reduce((n, s) => n + s.stops.length, 0)
+  const ready = path.reduce((n, s) => n + written(s.stops).length, 0)
 
   return (
     <IndexTemplate variant="narrow" header={<PageHeader title="Programming languages" fact="One course. The ideas are shared; you see them in your language." />}>
@@ -77,7 +78,7 @@ export default function InkLanguages() {
         <Section
           id="path"
           title="The path"
-          line={`${stops} stops, the same for every language.`}
+          line={`${stops} stops, the same for every language${ready < stops ? `. ${ready} are ready.` : '.'}`}
           action={
             <div className="lh-search">
               <SearchInput value={q} onChange={(e) => setQ(e.target.value)} onClear={() => setQ('')} placeholder="Find a stop" aria-label="Find a stop" />
