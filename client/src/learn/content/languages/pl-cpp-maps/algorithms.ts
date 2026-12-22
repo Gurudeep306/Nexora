@@ -68,7 +68,7 @@ export const search: Algorithm = {
           return
         }
         T.role(at, 'active')
-        const next = x < v ? T.left(at) : T.right(at)
+        const next: string | null = x < v ? T.left(at) : T.right(at)
         t.step('find', `${x} is ${x < v ? 'smaller' : 'larger'} than ${v}. Go ${x < v ? 'left' : 'right'}${next ? '' : ', but nothing is there'}.`)
         T.role(at, 'done')
         at = next
