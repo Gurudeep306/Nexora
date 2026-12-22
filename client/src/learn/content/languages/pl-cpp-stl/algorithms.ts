@@ -175,7 +175,7 @@ export const stale: Algorithm = {
       t.step('it', 'it is a place inside that block: the first item.')
       S.clear().object('new', 'Heap: room for 6', [10, 20, 30, x]).put('new', 3, x, 'active').ref('v', 'new')
       t.step('push', `No room for ${x}. The vector takes a bigger block, moves the items and adds ${x}.`)
-      t.ask({ q: 'v points at the new block now. Where does it point?', answer: 'Still at the old block', wrong: ['At the first item of the new block', 'At end'], why: 'Nobody told it. An iterator is only a place, and does not follow the vector.' })
+      t.ask({ q: 'v points at the new block now. Where does it point?', answer: 'Still at the old block', wrong: ['At the new first item', 'At end'], why: 'Nobody told it. An iterator is only a place, and does not follow the vector.' })
       S.clear().drop('old').set('it', 'old place').role('it', 'removed')
       t.step('push', 'Then it gives the old block back. it still names a place in it: it is not valid any more.')
       S.clear().ref('it', 'new').role('it', 'active')

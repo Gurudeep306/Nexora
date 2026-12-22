@@ -353,7 +353,7 @@ int main() {
     },
     'last-one': {
       starter: '#include <iostream>\n#include <queue>\n\nint main() {\n    int n, k;\n    std::cin >> n >> k;\n\n    // your code here\n}\n',
-      idiom: '`while (q.size() > 1)` says exactly when to stop. A counter for the rounds would be one more thing to get wrong.',
+      idiom: '`while (q.size() > 1)` says exactly when to stop. No counter for the rounds is needed.',
     },
     doctor: {
       starter: '#include <iostream>\n#include <queue>\n\nint main() {\n    std::priority_queue<int> waiting;\n    for (int x; std::cin >> x; ) {\n        // your code here\n    }\n}\n',

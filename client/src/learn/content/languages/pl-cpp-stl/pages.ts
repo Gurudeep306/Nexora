@@ -200,7 +200,7 @@ const valid: Page = {
         { input: '5 5 5 5\n', output: '5 \n' },
       ],
       slips: [
-        { id: 'once', out: ['4 7 7 4 \n', '1 2 3 \n', '5 5 \n'], say: 'Runs of three or more are not cleaned up. After an erase, the new item at this place has to be compared too, so do not step.' },
+        { id: 'once', out: ['4 7 7 4 \n', '1 2 3 \n', '5 5 \n'], say: 'Runs of three are not cleaned up. After an erase, the new item here must be compared too, so do not step.' },
         { id: 'anywhere', out: ['4 7 \n', '1 2 3 \n', '5 \n'], say: 'A number may come back later. Only compare it with the one just before it, not with all of them.' },
       ],
       hints: ['Keep two places: the item you are at, and the one before it. `std::prev(it)` gives the one before.', 'Start at the second item. An empty list has none, so check that first.', 'If the two are equal, `it = xs.erase(it)`. Otherwise `++it`.'],
