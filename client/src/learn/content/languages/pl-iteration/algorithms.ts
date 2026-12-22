@@ -1,260 +1,304 @@
 import { trace } from '../../../engine/tracer'
-import type { Algorithm } from '../../../engine/types'
-import { rint, rarr } from '../../../algorithms/util'
+import type { Algorithm, Inputs } from '../../../engine/types'
+import { rint } from '../../../algorithms/util'
 
 /*
- * Iterating and transforming — what a for-each loop does underneath (an
- * iterator and next()), a generator that pauses at each yield, and a lazy
- * pipeline that sends one item at a time through every stage.
+ * Iterating and transforming: next() until nothing is left, two lists closed
+ * like a zip, values that fall through filter, map and reduce, the same line
+ * run lazily and eagerly, and a function that pauses. The code is in
+ * in/<language>.ts.
  */
 
+const pick = <T,>(xs: T[]): T => xs[rint(0, xs.length - 1)]
 const num = (v: unknown, d: number, lo: number, hi: number) =>
   Math.max(lo, Math.min(hi, Math.trunc(typeof v === 'number' && Number.isFinite(v) ? v : typeof v === 'string' && v.trim() !== '' && Number.isFinite(Number(v)) ? Number(v) : d)))
-const list = (v: unknown, d: number[], max: number) => {
-  const raw = Array.isArray(v) ? v.filter((x) => Number.isFinite(x)).slice(0, max).map((x) => Math.trunc(x)) : []
-  return raw.length ? raw : d
+const nums = (inp: Inputs, name: string, d: number[], max: number, lo: number, hi: number) => {
+  const v = inp[name]
+  const xs = Array.isArray(v) ? (v as number[]).filter((x) => Number.isFinite(x)).slice(0, max).map((x) => num(x, 0, lo, hi)) : []
+  return xs.length ? xs : d
+}
+const many = (n: number, one: string, more = `${one}s`) => `${n} ${n === 1 ? one : more}`
+
+/* ───────────── for-each is next() until nothing is left ───────────── */
+
+const NO_MORE: Record<string, string> = {
+  c: 'it has reached the end',
+  cpp: 'it has reached end()',
+  java: 'hasNext() says false',
+  python: 'next raises StopIteration',
+  js: 'next() gives done: true',
+  go: 'ok is false',
+  rust: 'next() gives None',
 }
 
-/* ───────────── for-each is next() until done ───────────── */
-
-export const itNext: Algorithm = {
+export const next: Algorithm = {
   id: 'pl-it-next',
-  title: 'What for-each does',
-  blurb: 'A for-each loop asks an iterator for the next item, again and again, until the iterator says there are no more.',
-  legend: { active: 'the item next() hands back', done: 'already handed out' },
-  inputs: [{ name: 'xs', label: 'The list', type: 'array', default: '10 20 30', maxLen: 7 }],
-  random: () => ({ xs: rarr(rint(2, 5), 1, 50).join(' ') }),
-  code: {
-    pseudo: `
-it ← an iterator over xs                  // @start
-x ← next(it): one item, then move on      // @next
-no items left: next says "done"           // @done`,
-    python: `
-it = iter(xs)                             # @start
-x = next(it)        # for x in xs does this # @next
-# next raises StopIteration at the end      @done`,
-    java: `
-Iterator<Integer> it = xs.iterator();     // @start
-int x = it.next();  // while it.hasNext()  // @next
-// hasNext() is false at the end          @done`,
-    js: `
-const it = xs[Symbol.iterator]();         // @start
-let r = it.next();  // { value, done }    // @next
-// r.done is true at the end              @done`,
-    cpp: `
-auto it = xs.begin();                     // @start
-int x = *it; ++it;  // read, then move on // @next
-// it == xs.end() at the end              @done`,
-  },
-  run: (inp) => {
-    const xs = list(inp.xs, [10, 20, 30], 7)
+  title: 'One item at a time',
+  blurb: 'An iterator remembers where it is. That is all it does.',
+  legend: { active: 'handed out now', done: 'handed out before' },
+  inputs: [{ name: 'xs', label: 'list (up to 6)', type: 'array', default: '10 20 30', maxLen: 6 }],
+  random: () => ({ xs: pick(['10 20 30', '7', '4 8 15 16 23', '5 5']) }),
+  code: {},
+  run: (inp, lang = 'python') => {
+    const xs = nums(inp, 'xs', [10, 20, 30], 6, -999, 9999)
     const n = xs.length
     return trace((t) => {
-      const A = t.array('xs', xs, { label: 'xs' })
+      const A = t.array('xs', xs, { label: 'xs', index: false })
       A.ptr('it', 0)
-      t.step('start', `Make an iterator over the ${n} item${n === 1 ? '' : 's'}. It is a small object that remembers one thing: where it is. It starts before the first item.`, { position: 0 })
-      const got: number[] = []
+      t.step('start', 'The iterator stands at the first item. Nothing is handed out yet.', { asked: 0 })
+      xs.forEach((x, i) => {
+        if (i) A.role(i - 1, 'done')
+        A.role(i, 'active')
+        A.ptr('it', i + 1 < n ? i + 1 : null)
+        t.print(String(x))
+        t.step('next', `“Next?” Here is ${x}. ${i + 1 < n ? 'The iterator moves on.' : 'That was the last one.'}`, { x, asked: i + 1 })
+      })
+      A.role(n - 1, 'done')
+      t.step('done', `“Next?” Nothing is left: ${NO_MORE[lang]}. The loop ends. ${many(n, 'item')}, ${n + 1} questions.`, { asked: n + 1 })
+    })
+  },
+}
+
+/* ───────────── Two lists, closed like a zip ───────────── */
+
+export const zip: Algorithm = {
+  id: 'pl-it-zip',
+  title: 'Two lists side by side',
+  blurb: 'One position, two lists. The shorter one decides when it is over.',
+  legend: { compare: 'the same position', new: 'the new pair', dim: 'nobody to pair with' },
+  inputs: [
+    { name: 'a', label: 'names (up to 5)', type: 'string', default: 'asha ravi meena' },
+    { name: 'b', label: 'marks (up to 5)', type: 'array', default: '91 78 85 60', maxLen: 5 },
+  ],
+  random: () => pick([{ a: 'asha ravi meena', b: '91 78 85 60' }, { a: 'tom ann bob eve', b: '5 9' }, { a: 'x y z', b: '1 2 3' }, { a: 'solo', b: '7 8 9' }]),
+  code: {},
+  run: (inp) => {
+    const typed = (typeof inp.a === 'string' ? inp.a : '').split(/[\s,]+/).filter(Boolean).slice(0, 5).map((w) => w.slice(0, 6))
+    const a = typed.length ? typed : ['asha', 'ravi', 'meena']
+    const b = nums(inp, 'b', [91, 78, 85, 60], 5, -99, 999)
+    const n = Math.min(a.length, b.length)
+    return trace((t) => {
+      const A = t.array('a', a, { label: 'names' })
+      const B = t.array('b', b, { label: 'marks' })
+      const P = t.array('pairs', [], { label: 'pairs', index: false })
+      t.step('start', 'Two lists that belong together. Walk them with one position.')
       for (let i = 0; i < n; i++) {
         A.clear()
-        for (let k = 0; k < i; k++) A.role(k, 'done')
-        A.role(i, 'active')
-        got.push(xs[i])
-        A.ptr('it', i + 1 < n ? i + 1 : null)
-        t.print(String(xs[i]))
-        t.step('next', `next() hands back ${xs[i]} and moves the iterator one place on${i + 1 < n ? `, to ${xs[i + 1]}` : ', past the end'}. The loop body runs with x = ${xs[i]}.`, { x: xs[i], position: i + 1, handed: got.length })
+        B.clear()
+        P.clear()
+        A.role(i, 'compare')
+        B.role(i, 'compare')
+        P.push(`${a[i]} ${b[i]}`)
+        P.role(i, 'new')
+        t.step('pair', `Position ${i}: ${a[i]} and ${b[i]} become one pair.`, { i })
       }
       A.clear()
-      for (let k = 0; k < n; k++) A.role(k, 'done')
-      t.step('done', `The next call finds no item left and says so: Python raises StopIteration, Java's hasNext() is false, JavaScript returns { done: true }, Rust returns None, C++'s iterator equals end(). The for-each loop stops there. ${n} item${n === 1 ? '' : 's'}, ${n + 1} asks: the last one only to learn it is over.`, { handed: n, asks: n + 1 })
+      B.clear()
+      P.clear()
+      const long = a.length > b.length ? A : B
+      const left = Math.abs(a.length - b.length)
+      for (let k = n; k < n + left; k++) long.role(k, 'dim')
+      t.print(String(n))
+      t.step('stop', left ? `One list is over, so the walk is over. ${many(left, 'item')} left out, and nobody complains.` : 'Both lists end together. Everybody has a partner.', { pairs: n })
     })
   },
 }
 
-/* ───────────── A generator pauses at yield ───────────── */
+/* ───────────── The line: filter, map, reduce ───────────── */
 
-export const itGen: Algorithm = {
-  id: 'pl-it-gen',
-  title: 'A generator pauses at yield',
-  blurb: 'A generator is a function that hands out one value at yield and then waits, with its local variables kept, until it is asked for the next one.',
-  legend: { new: 'the value just yielded', done: 'taken earlier' },
-  inputs: [{ name: 'k', label: 'How many Fibonacci numbers to take', type: 'number', default: '6', min: 1, max: 9 }],
-  random: () => ({ k: String(rint(3, 9)) }),
-  code: {
-    pseudo: `
-a, b ← 0, 1                               // @start
-loop forever: yield a                     // @yield
-    a, b ← b, a + b   (runs when asked)   // @resume
-the caller stops asking                   // @stop`,
-    python: `
-def fib():
-    a, b = 0, 1                           # @start
-    while True:
-        yield a      # pause, hand out a  # @yield
-        a, b = b, a + b                   # @resume
-# islice(fib(), k) asks only k times       @stop`,
-    js: `
-function* fib() {
-  let [a, b] = [0, 1];                    // @start
-  while (true) {
-    yield a;         // pause, hand out a // @yield
-    [a, b] = [b, a + b];                  // @resume
-  }
-} // fib().take(k) asks only k times      @stop`,
-  },
-  run: (inp) => {
-    const k = num(inp.k, 6, 1, 9)
+const ROWS = ['xs', 'odd only', 'squared']
+
+export const ride: Algorithm = {
+  id: 'pl-it-ride',
+  title: 'Filter, map, reduce',
+  blurb: 'Each number falls through the same three stations.',
+  legend: { active: 'on the move', removed: 'stopped by the filter', dim: 'not here, or not yet' },
+  inputs: [{ name: 'xs', label: 'numbers (up to 6)', type: 'array', default: '3 4 1 2 5', maxLen: 6, min: 0, max: 20 }],
+  random: () => ({ xs: pick(['3 4 1 2 5', '2 4 6', '1 3 5', '7 0 9 8']) }),
+  code: {},
+  run: (inp, lang) => {
+    const xs = nums(inp, 'xs', [3, 4, 1, 2, 5], 6, 0, 20)
+    const n = xs.length
+    const odd = xs.map((x) => x % 2 === 1)
     return trace((t) => {
-      const out = t.array('taken', [], { label: 'values the caller has taken', capacity: k })
-      let a = 0
-      let b = 1
-      t.step('start', `Calling fib() runs nothing yet: it makes a paused generator. The first ask runs it from the top: a = 0, b = 1, up to the first yield.`, { a, b, asks: 0 })
-      for (let i = 0; i < k; i++) {
-        if (i > 0) {
-          const na = b
-          b = a + b
-          a = na
-          out.clear()
-          for (let j = 0; j < i; j++) out.role(j, 'done')
-          t.step('resume', `Ask number ${i + 1}: the generator carries on right after its yield, with its own a and b still there. a, b = b, a + b makes a = ${a}, b = ${b}. Then it loops back to yield.`, { a, b, asks: i + 1 })
-        }
-        out.push(a)
-        out.clear()
-        for (let j = 0; j < i; j++) out.role(j, 'done')
-        out.role(i, 'new')
-        t.print(String(a))
-        t.step('yield', `yield ${a}: the value goes to the caller and the generator pauses on this line. Nothing more is worked out until the caller asks again.`, { a, b, yielded: a, asks: i + 1 })
+      const G = t.grid('line', [xs, xs.map(() => ''), xs.map(() => '')], { label: 'the line', rowLabels: ROWS })
+      const S = t.array('total', [0], { label: 'total', index: false })
+      const rest = () => {
+        for (let c = 0; c < n; c++) for (let r = 0; r < 3; r++) G.role(r, c, G.rows[r][c] === '' || (r === 0 && gone[c]) ? 'dim' : null)
+        S.clear()
       }
-      out.clear()
-      t.step('stop', `The caller asked ${k} time${k === 1 ? '' : 's'} and stops. The loop inside is "while True", so the generator could go on for ever, but it only ever did ${k} round${k === 1 ? '' : 's'} of work: values are made on demand. This is laziness.`, { a, b, asks: k })
+      const gone = xs.map(() => false)
+      let total = 0
+      const filter = (c: number) => {
+        rest()
+        if (odd[c]) {
+          G.set(1, c, xs[c])
+          G.role(1, c, 'active')
+          t.step('filter', `${xs[c]} is odd. It may go on.`, { x: xs[c], total })
+        } else {
+          G.role(0, c, 'removed')
+          gone[c] = true
+          t.step('filter', `${xs[c]} is even. For ${xs[c]}, the ride ends here.`, { x: xs[c], total })
+        }
+      }
+      const map = (c: number) => {
+        rest()
+        G.set(2, c, xs[c] ** 2)
+        G.role(2, c, 'active')
+        t.step('map', `${xs[c]} × ${xs[c]}: ${xs[c]} becomes ${xs[c] ** 2}.`, { x: xs[c], total })
+      }
+      const reduce = (c: number) => {
+        rest()
+        const was = total
+        total += xs[c] ** 2
+        S.set(0, total)
+        S.role(0, 'active')
+        t.step('reduce', `${was} + ${xs[c] ** 2} = ${total}. Many values become one.`, { x: xs[c], total })
+      }
+      rest()
+      t.step('start', lang === 'js' ? 'Three stations. In JavaScript, each one finishes the whole list first.' : 'Three stations. The numbers go through one by one.', { total })
+      const all = xs.map((_, c) => c)
+      if (lang === 'js') {
+        all.forEach(filter)
+        all.filter((c) => odd[c]).forEach(map)
+        all.filter((c) => odd[c]).forEach(reduce)
+      } else {
+        for (const c of all) {
+          filter(c)
+          if (odd[c]) {
+            map(c)
+            reduce(c)
+          }
+        }
+      }
+      rest()
+      t.print(String(total))
+      const k = odd.filter(Boolean).length
+      t.step('after', k ? `${n} went in, ${k} came through, 1 total came out.` : 'Nothing came through, so the total is still its start: 0.', { total })
     })
   },
 }
 
-/* ───────────── Lazy versus eager pipelines ───────────── */
+/* ───────────── The same line, lazy and eager ───────────── */
 
-/** The work the lazy pipeline does over 1 to 20 before it finds an odd square over limit. */
-const lazyWork = (limit: number) => {
-  let w = 0
-  for (let n = 1; n <= 20; n++) {
-    w++
-    if (n % 2 === 0) continue
-    w += 2
-    if (n * n > limit) return w
-  }
-  return w
-}
-
-
-export const itLazy: Algorithm = {
+export const lazy: Algorithm = {
   id: 'pl-it-lazy',
-  title: 'Lazy and eager pipelines',
-  blurb: 'Find the first odd square over a limit. An eager pipeline finishes each stage for every item; a lazy one sends one item through every stage, and stops at the first answer.',
-  legend: { active: 'the item being worked on', dim: 'dropped by the filter', found: 'the answer', done: 'finished' },
+  title: 'Everything, or just enough',
+  blurb: 'Find the first odd square above a limit, in two ways.',
+  legend: { active: 'worked on now', window: 'done in one go', removed: 'stopped by the filter', dim: 'not here, or not yet' },
   inputs: [
     { name: 'mode', label: 'lazy or eager', type: 'string', default: 'lazy' },
-    { name: 'limit', label: 'first odd square over', type: 'number', default: '50', min: 1, max: 99 },
+    { name: 'limit', label: 'square above', type: 'number', default: '5', min: 0, max: 64 },
   ],
-  random: () => ({ mode: rint(0, 1) ? 'lazy' : 'eager', limit: String(rint(5, 99)) }),
-  code: {
-    pseudo: `
-numbers 1 to 20                            // @start
-keep the odd ones                          // @filter
-square them                                // @map
-take the first square over the limit       // @find,done`,
-    java: `
-IntStream.rangeClosed(1, 20)   // lazy      // @start
-    .filter(n -> n % 2 == 1)               // @filter
-    .map(n -> n * n)                       // @map
-    .filter(s -> s > limit).findFirst();   // @find,done`,
-    js: `
-Array.from({ length: 20 }, (_, i) => i + 1)  // eager  @start
-  .filter((n) => n % 2 === 1)              // @filter
-  .map((n) => n * n)                       // @map
-  .find((s) => s > limit);                 // @find,done`,
-    python: `
-nums = range(1, 21)                        # @start
-odd = (n for n in nums if n % 2 == 1)  # lazy  @filter
-sq = (n * n for n in odd)                  # @map
-next(s for s in sq if s > limit)           # @find,done`,
-  },
+  random: () => ({ mode: pick(['lazy', 'eager']), limit: String(pick([0, 5, 20, 40, 60])) }),
+  code: {},
   run: (inp) => {
-    const lazy = String(inp.mode ?? 'lazy').trim().toLowerCase() !== 'eager'
-    const limit = num(inp.limit, 50, 1, 99)
-    const nums = Array.from({ length: 20 }, (_, i) => i + 1)
+    const eager = String(inp.mode ?? '').trim().toLowerCase().startsWith('e')
+    const limit = num(inp.limit, 5, 0, 64)
+    const xs = Array.from({ length: 8 }, (_, i) => i + 1)
     return trace((t) => {
-      const N = t.array('nums', nums, { label: 'numbers' })
-      const O = t.array('odd', [], { label: 'odd ones' })
-      const S = t.array('sq', [], { label: 'squares' })
+      const G = t.grid('line', [xs, xs.map(() => ''), xs.map(() => '')], { label: eager ? 'eager: station by station' : 'lazy: number by number', rowLabels: ['numbers', 'odd only', 'squared'] })
       let work = 0
-      t.step('start', `${lazy ? 'Lazy' : 'Eager'} pipeline over 1 to 20: keep the odd numbers, square them, and find the first square over ${limit}. Count every time a stage handles an item.`, { mode: lazy ? 'lazy' : 'eager', work })
-      if (lazy) {
-        for (let i = 0; i < nums.length; i++) {
-          const n = nums[i]
-          N.clear()
-          for (let j = 0; j < i; j++) N.role(j, nums[j] % 2 ? 'done' : 'dim')
-          N.role(i, 'active')
+      let seen = 0
+      const rest = () => {
+        for (let c = 0; c < 8; c++) for (let r = 0; r < 3; r++) G.role(r, c, r === 0 ? (c < seen ? null : 'dim') : G.rows[r][c] === '' ? 'dim' : null)
+      }
+      rest()
+      t.step('start', `Wanted: the first odd square above ${limit}. Count the work.`, { work })
+      if (eager) {
+        seen = 8
+        work += 8
+        for (const x of xs) if (x % 2) G.set(1, x - 1, x)
+        rest()
+        for (const x of xs) if (x % 2) G.role(1, x - 1, 'window')
+        t.step('filter', 'The filter runs over all 8 numbers and builds a new list.', { work })
+        work += 4
+        for (const x of xs) if (x % 2) G.set(2, x - 1, x * x)
+        rest()
+        for (const x of xs) if (x % 2) G.role(2, x - 1, 'window')
+        t.step('map', 'Then the map squares all 4 of them: one more list.', { work })
+      }
+      for (const x of xs) {
+        if (!eager) {
+          seen = x
           work++
-          if (n % 2 === 0) {
-            N.role(i, 'dim')
-            t.step('filter', `${n} goes into the filter: even, so it is dropped. It never reaches the map.`, { n, work })
+          rest()
+          if (x % 2 === 0) {
+            G.role(0, x - 1, 'removed')
+            t.step('filter', `${x} is even. Take the next number.`, { work })
             continue
           }
-          O.push(n)
-          O.clear()
-          O.role(O.length - 1, 'active')
+          G.set(1, x - 1, x)
+          G.set(2, x - 1, x * x)
           work++
-          const s = n * n
-          S.push(s)
-          S.clear()
-          S.role(S.length - 1, 'active')
-          t.step('map', `${n} is odd, so it passes the filter and goes straight on to the map: ${n} × ${n} = ${s}.`, { n, square: s, work })
-          work++
-          if (s > limit) {
-            S.role(S.length - 1, 'found')
-            t.print(String(s))
-            t.step('find', `${s} > ${limit}: found. The pipeline stops here: ${nums.length - i - 1} number${nums.length - i - 1 === 1 ? ' was' : 's were'} never even looked at. ${work} pieces of work in all.`, { answer: s, work })
-            return
-          }
-          t.step('find', `${s} is not over ${limit}. Only now does the next number start down the pipeline.`, { square: s, work })
-        }
-        t.print('none')
-        t.step('done', `No odd square up to 19² is over ${limit}. ${work} pieces of work.`, { work })
-        return
-      }
-      for (let i = 0; i < nums.length; i++) {
+        } else if (x % 2 === 0) continue
+        rest()
+        G.role(2, x - 1, 'active')
         work++
-        N.clear()
-        for (let j = 0; j <= i; j++) N.role(j, nums[j] % 2 ? 'done' : 'dim')
-        if (nums[i] % 2) O.push(nums[i])
-      }
-      N.clear()
-      for (let j = 0; j < nums.length; j++) N.role(j, nums[j] % 2 ? 'done' : 'dim')
-      t.step('filter', `filter runs over all ${nums.length} numbers first and builds a whole new array of the ${O.length} odd ones. ${nums.length} pieces of work, before map has started.`, { work, odd: O.length })
-      for (let i = 0; i < O.length; i++) {
-        work++
-        S.push(O.get(i) as number * (O.get(i) as number))
-      }
-      O.clear()
-      for (let j = 0; j < O.length; j++) O.role(j, 'done')
-      t.step('map', `map squares every one of them into another new array: ${O.length} more pieces of work, ${work} so far.`, { work, squares: S.length })
-      for (let i = 0; i < S.length; i++) {
-        work++
-        const s = S.get(i) as number
-        S.clear()
-        for (let j = 0; j < i; j++) S.role(j, 'done')
-        if (s > limit) {
-          S.role(i, 'found')
-          t.print(String(s))
-          t.step('find', `find checks the squares from the start: ${s} > ${limit}, found. ${work} pieces of work in all, and two arrays were built that are now thrown away. The lazy version does ${lazyWork(limit)}: it stops at the answer.`, { answer: s, work })
+        if (x * x > limit) {
+          t.print(String(x * x))
+          const never = 8 - x
+          t.step('find', eager ? `${x * x} is above ${limit}. Found, after ${work} pieces of work. Most of them were for nothing.` : `${x * x} is above ${limit}. Stop, after ${work} pieces of work.${never ? ` ${never === 1 ? 'One number was' : `${never} numbers were`} never touched.` : ''}`, { work })
           return
         }
-        S.role(i, 'active')
-        t.step('find', `find checks ${s}: not over ${limit}.`, { square: s, work })
+        t.step('find', `${x * x} is not above ${limit}. ${eager ? 'Look at the next square.' : 'Only now, take the next number.'}`, { work })
       }
+      rest()
       t.print('none')
-      t.step('done', `No square is over ${limit}. ${work} pieces of work.`, { work })
+      t.step('none', `None of these squares is odd and above ${limit}.`, { work })
     })
   },
 }
 
-export const algorithms: Algorithm[] = [itNext, itGen, itLazy]
+/* ───────────── A function that pauses ───────────── */
+
+export const gen: Algorithm = {
+  id: 'pl-it-gen',
+  title: 'Asked, answered, paused',
+  blurb: 'It could go on for ever. It only works when it is asked.',
+  legend: { new: 'handed out now', window: 'changed now' },
+  inputs: [{ name: 'k', label: 'how many to take', type: 'number', default: '5', min: 0, max: 8 }],
+  random: () => ({ k: String(rint(0, 8)) }),
+  code: {},
+  run: (inp, lang) => {
+    const k = num(inp.k, 5, 0, 8)
+    const pauses = lang === 'python' || lang === 'js' || lang === 'go'
+    return trace((t) => {
+      let a = 0
+      let b = 1
+      const S = t.array('state', [a, b], { label: pauses ? 'inside the paused function: a, b' : 'what it remembers: a, b', index: false })
+      const O = t.array('taken', [], { label: 'taken by the program', index: false })
+      t.step('start', 'It is ready, and nothing has happened yet. It waits.', { asked: 0 })
+      for (let i = 0; i < k; i++) {
+        if (pauses && i) {
+          const s = a + b
+          a = b
+          b = s
+          S.set(0, a)
+          S.set(1, b)
+          O.clear()
+          S.range([{ from: 0, to: 1, role: 'window' }])
+          t.step('resume', `Asked again. It wakes up where it stopped: a is ${a}, b is ${b}.`, { asked: i + 1 })
+          S.range([])
+        }
+        O.clear()
+        O.push(a)
+        O.role(i, 'new')
+        t.print(String(a))
+        const given = a
+        if (!pauses) {
+          const s = a + b
+          a = b
+          b = s
+          S.set(0, a)
+          S.set(1, b)
+        }
+        t.step('yield', pauses ? `It hands out ${given} and stops right there. a and b stay as they are.` : `Asked: it hands out ${given}. It keeps ${a} and ${b} for the next time.`, { asked: i + 1 })
+      }
+      O.clear()
+      t.step('stop', k ? `Nobody asks any more, so nothing more is worked out. ${many(k, 'question')}, ${many(k, 'number')}.` : 'Nobody asked, so not one number was worked out.', { asked: k })
+    })
+  },
+}
+
+export const algorithms: Algorithm[] = [next, zip, ride, lazy, gen]
