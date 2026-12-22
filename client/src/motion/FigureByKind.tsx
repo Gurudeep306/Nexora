@@ -12,6 +12,7 @@ const KINDS: Record<string, ComponentType<{ spec: never }>> = {
   turing: lazy(() => import('./turing/TuringFigure.tsx').then((m) => ({ default: m.TuringFigure }))),
   decide: lazy(() => import('./decide/DecideFigure.tsx').then((m) => ({ default: m.DecideFigure }))),
   matching: lazy(() => import('./matching/MatchingFigure.tsx').then((m) => ({ default: m.MatchingFigure }))),
+  grammar: lazy(() => import('./grammars/GrammarFigure.tsx').then((m) => ({ default: m.GrammarFigure }))),
 }
 
 export function FigureByKind({ spec }: { spec: FigureSpec }) {

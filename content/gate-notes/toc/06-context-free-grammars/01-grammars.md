@@ -1,0 +1,341 @@
+---
+id: grammars
+subject: toc
+chapter: context-free-grammars
+title: What does this grammar generate?
+order: 1
+prerequisites: []
+pyq_topics: [toc/cfg]
+est_minutes: 70
+difficulty: core
+status: published
+needs_review: false
+sources:
+  - "Nexora's own text, examples and figures. Every language, count and step is worked out by _checks/toc/ch06_lessons.py and ch06_practice.py."
+  - "PYQs: src/gate/questions.json (toc/cfg); every key derived again in _checks/toc/ch06_pyq.py."
+  - "Facts checked against Sipser, Introduction to the Theory of Computation, chapter 2; Hopcroft, Motwani and Ullman, chapter 5."
+updated: "2026-12-22"
+---
+
+No DFA can check that a string has as many a's as b's. One line can: `S → aSb |⁠ ε`. By the end of
+this lesson you can read a grammar the way you read a sentence, and say exactly which strings it
+makes.
+
+## Replace a variable, again and again
+
+Start with `S`. Replace one variable by one of its right sides. Stop when no variable is left. What
+remains is a string of the language.
+
+:::machine{#fig-first spec="toc-06-first-grammar" depth="quick"}
+:::
+
+The two ends grow in the same step, so they always match. **A variable in the middle is what lets a
+grammar compare two parts of a string.**
+
+:::definition{#cfg-def term="CFG (context-free grammar)" depth="quick"}
+Four things: $(V, T, P, S)$. The variables $V$, the terminals $T$, the rules $P$ and the start
+variable $S$.
+
+**Context-free** means that every left side is one single variable. So it can be replaced wherever
+it stands.
+:::
+
+:::trap{#trap-eps title="Try the shortest strings first" depth="quick"}
+Ask which strings of length 0, 1 and 2 are possible. One rule `S → ε` more or less changes the
+answer, and usually removes two options.
+:::
+
+## Which language does it generate?
+
+**Spot it:** a few rules, and four sets such as $\{a^n b^n \mid n \ge 1\}$ to choose from.
+
+Do not expand at random. Read one variable at a time, the innermost first, and name its **shape**.
+
+:::table{#shapes title="Four shapes, with n ≥ 1" depth="quick"}
+| Rules | Shape and strings |
+|:--|:--|
+| `X → aX \|⁠ a` | **free:** $a^n$ |
+| `X → aXb \|⁠ ab` | **nested:** $a^n b^n$ |
+| `S → XY` | **side by side:** X, then Y |
+| `S → X \|⁠ Y` | **choice:** X or Y |
+:::
+
+:::machine{#fig-shapes spec="toc-06-shapes" depth="quick"}
+:::
+
+::::example{#ex-language level="medium" title="A new copy every time" depth="quick"}
+What does `S → aSB |⁠ aB`, `B → bB |⁠ b` generate?
+
+:::step{why="Innermost first. B is free."}
+B makes one or more b's.
+:::
+
+:::step{why="Each use of an S rule writes one a and leaves one B behind."}
+After $n$ uses: $a^n$ and then $n$ copies of B. Each copy chooses its own length.
+:::
+
+:::answer
+$\{a^n b^m \mid m \ge n \ge 1\}$. The B's need **not** be equal to each other.
+:::
+::::
+
+:::pyq{id="cse-2025-1-cs-9" view="row" title="Two choices at the start" tests="shapes,ex-language" depth="quick"}
+:::
+:::pyq{id="cse-2017-1-cs-10" view="row" title="abScT, and T is free" tests="ex-language" depth="quick"}
+:::
+:::pyq{id="cse-2016-1-cs-16" view="row" title="aS, bS or nothing" tests="trap-eps,shapes" depth="quick"}
+:::
+:::pyq{id="cse-2016-1-cs-42" view="row" title="Two grammars, “and” against “or”" tests="trap-eps,shapes" depth="quick"}
+:::
+:::pyq{id="cse-2009-cs-12" view="row" title="The same symbol on both ends" tests="trap-eps,shapes" depth="quick"}
+:::
+:::pyq{id="it-2008-it-34" view="row" title="AA or B" tests="shapes" depth="quick"}
+:::
+:::pyq{id="cse-1995-a-45" view="row" title="Which definitions give xⁿyⁿ?" tests="shapes,trap-eps" depth="quick"}
+:::
+
+:::note{#note-08-34 title="About IT 2008" depth="quick"}
+The grammar also makes the string `1`, and no option includes it. Option B matches everything else,
+so mark B.
+:::
+:::practice{id="nx-toc-06-01-q01" view="row" title="A free middle inside a nest" depth="quick"}
+:::
+:::practice{id="nx-toc-06-01-q02" view="row" title="A marker in the centre" depth="quick"}
+:::
+
+## Find the condition on the exponents
+
+**Spot it:** “the grammar generates $a^i b^j c^k$. What is the relation between $i$, $j$ and $k$?”
+
+Do not list strings. Give each rule a counter and ask **what one use adds** to each exponent.
+
+:::machine{#fig-exponents spec="toc-06-exponents" depth="quick"}
+:::
+
+**Rule:** write each exponent as a sum of uses, then remove the counters.
+
+::::example{#ex-exponents level="gate" title="Two nested rules, one letter pair" depth="quick"}
+`S → aSb |⁠ aSbb |⁠ ε` makes $a^i b^j$. What is the condition?
+
+:::step{why="Let x and y be the uses of the first and the second rule."}
+$i = x + y$ and $j = x + 2y$.
+:::
+
+:::step{why="Remove the counters. Both must be 0 or more."}
+$y = j - i \ge 0$ and $x = 2i - j \ge 0$.
+:::
+
+:::answer
+$i \le j \le 2i$.
+:::
+::::
+
+:::pyq{id="cse-2017-2-cs-16" view="row" title="One free part, one nested part" tests="fig-exponents,trap-eps" depth="quick"}
+:::
+:::pyq{id="it-2006-cs-34" view="row" title="Extra b’s after every pair" tests="ex-exponents" depth="quick"}
+:::
+:::pyq{id="cse-2000-b-7-b" view="row" title="The condition on i and j" tests="ex-exponents" depth="quick"}
+:::
+:::pyq{id="cse-1998-b-66-a" view="row" title="A core with a surplus" tests="ex-exponents" depth="quick"}
+:::
+:::pyq{id="cse-1997-a-55-a" view="row" title="Four letters, four counters" tests="fig-exponents,ex-exponents" depth="quick"}
+:::
+
+:::note{#note-06-34 title="About GATE 2000 and IT 2006" depth="quick"}
+Both print the same grammar, and the key is $j \ge i$. Strictly, `b` alone is not generated, because
+extra b's come only after some a. The exact condition is $j \ge i \ge 1$, or both 0.
+:::
+:::practice{id="nx-toc-06-01-q03" view="row" title="One c for a, two for b" depth="quick"}
+:::
+:::practice{id="nx-toc-06-01-q04" view="row" title="How many strings with five b’s?" depth="quick"}
+:::
+
+## Grows in the middle, yet regular
+
+**Spot it:** a rule like `S → 0S0`, and options that say “regular” and “not regular”.
+
+A nested rule does not decide the matter. Ask: **do the two ends have to be compared?**
+
+:::machine{#fig-ends spec="toc-06-both-ends" depth="quick"}
+:::
+
+**Rule:** a CFG over **one letter** always gives a regular language. With two
+letters, look for rules that let one end grow alone.
+
+::::example{#ex-regular level="gate" title="It looks like palindromes" depth="quick"}
+`S → aSa |⁠ aSb |⁠ bSa |⁠ bSb |⁠ a |⁠ b`. Is the language regular?
+
+:::step{why="All four pairs of ends are allowed, so the left end says nothing about the right end."}
+Each step adds any two symbols. The last step puts any one symbol in the middle.
+:::
+
+:::answer
+Every string of **odd length**. Regular: a DFA with 2 states.
+:::
+::::
+
+:::pyq{id="cse-2023-cs-29" view="row" title="A nest around a free middle" tests="ex-regular,trap-eps" depth="quick"}
+:::
+:::pyq{id="cse-2000-a-1-5" view="row" title="S → 0S0 | 00" tests="fig-ends,trap-eps" depth="quick"}
+:::
+:::practice{id="nx-toc-06-01-q05" view="row" title="Which of these are regular?" depth="quick"}
+:::
+:::practice{id="nx-toc-06-01-q06" view="row" title="How many DFA states?" depth="quick"}
+:::
+
+## Which of these strings is generated?
+
+**Spot it:** a grammar and four strings.
+
+Count first: a relation between the letters often removes two strings. Then search from the top,
+always replacing the first variable, and drop a line as soon as it disagrees with the string.
+
+:::machine{#fig-search spec="toc-06-search" depth="quick"}
+:::
+
+::::example{#ex-peel level="medium" title="Peel both ends" depth="quick"}
+`S → aSa |⁠ bSb |⁠ aa`. Which of `abba`, `baab`, `aabb` is generated?
+
+:::step{why="Every rule fixes both ends, so go from the string back to S."}
+`baab`: peel b and b. `aa` is left, and `S → aa` makes it.
+:::
+
+:::step{why="The others must fail somewhere."}
+`abba`: peel a and a. `bb` is left, and no rule makes it. `aabb`: its ends differ.
+:::
+
+:::answer
+Only `baab`.
+:::
+::::
+
+:::pyq{id="cse-2017-1-cs-34" view="row" title="The one it cannot make" tests="fig-search" depth="quick"}
+:::
+:::pyq{id="it-2008-it-78" view="row" title="Four strings of length 7" tests="fig-search,ex-peel" depth="quick"}
+:::
+:::pyq{id="it-2007-cs-48" view="row" title="Six strings of x and y" tests="fig-search" depth="quick"}
+:::
+:::pyq{id="cse-2007-cs-78" view="row" title="Count, then derive" tests="fig-search" depth="quick"}
+:::
+:::pyq{id="it-2006-cs-4" view="row" title="Not a palindrome" tests="ex-peel" depth="quick"}
+:::
+
+:::note{#note-07-48 title="About IT 2007" depth="quick"}
+As printed, with `B → yBB`, only (iii) and (iv) are generated and no option fits. The key C belongs
+to the usual grammar for equal counts, with `B → xBB`. Use that rule.
+:::
+:::practice{id="nx-toc-06-01-q07" view="row" title="Pick the generated string" depth="quick"}
+:::
+:::practice{id="nx-toc-06-01-q08" view="row" title="Two S’s in every bracket" depth="quick"}
+:::
+
+## Which count relation always holds?
+
+**Spot it:** statements about $n_a(w)$ and $n_b(w)$, “for every string” or “there is a string”.
+
+:::machine{#fig-plane spec="toc-06-balance" depth="quick"}
+:::
+
+**Rule:** count uses of rules, not strings. One string can prove “there is”. Only the rules can prove
+“for every”.
+
+::::example{#ex-counts level="gate" title="Every S ends as one a" depth="quick"}
+`S → SbS |⁠ a`. How are $n_a$ and $n_b$ related?
+
+:::step{why="Follow the number of S's. Each S ends by writing exactly one a."}
+One use of `S → SbS` adds one b and one more S.
+:::
+
+:::step{why="Start from one S."}
+After $x$ uses: $x$ b's and $x + 1$ S's, so $x + 1$ a's.
+:::
+
+:::answer
+$n_a = n_b + 1$ in every string.
+:::
+::::
+
+:::pyq{id="cse-2026-1-cs-42" view="row" title="Twice as many, or never fewer?" tests="ex-counts,fig-plane" depth="quick"}
+:::
+:::pyq{id="cse-2024-2-cs-42" view="row" title="Three letters, three rules" tests="ex-counts" depth="quick"}
+:::
+:::practice{id="nx-toc-06-01-q09" view="row" title="Which are always true?" depth="quick"}
+:::
+:::practice{id="nx-toc-06-01-q10" view="row" title="The most b’s with five a’s" depth="quick"}
+:::
+
+## Write a grammar for a condition
+
+**Spot it:** “which grammar generates $\{a^i b^j \mid i \ne j\}$?”
+
+Build the matched core with one nested variable. Then add the surplus on **one** side, and at least
+one symbol of it. “Or” becomes a choice at the start.
+
+:::machine{#fig-core spec="toc-06-core-and-surplus" depth="quick"}
+:::
+
+::::example{#ex-write level="medium" title="At least twice as many b’s" depth="quick"}
+Write a grammar for $\{a^i b^j \mid j \ge 2i\}$.
+
+:::step{why="The core carries the smallest allowed ratio."}
+`S → aSbb`
+:::
+
+:::step{why="“At least” allows a surplus of 0."}
+End the core with free b's: `S → B`, `B → bB |⁠ ε`.
+:::
+
+:::answer
+`S → aSbb |⁠ B`, `B → bB |⁠ ε`. Test it: ε, `b` and `abb` are in, `ab` is not.
+:::
+::::
+
+:::machine{#try-more-b spec="toc-06-try-more-b" depth="quick"}
+:::
+:::pyq{id="cse-2006-cs-84" view="row" title="Which grammar gives i ≠ j?" tests="fig-core,trap-eps" depth="quick"}
+:::
+:::pyq{id="cse-1998-b-66-b" view="row" title="Two blocks, joined by “or”" tests="fig-core,ex-write" depth="quick"}
+:::
+:::practice{id="nx-toc-06-01-q11" view="row" title="At least twice as many a’s" depth="quick"}
+:::
+
+## How many steps does the derivation take?
+
+**Spot it:** “the length of the derivation of $a^l b^m$”.
+
+One step is one use of a rule. The order of the steps does not matter.
+
+:::machine{#fig-steps spec="toc-06-count-steps" depth="quick"}
+:::
+
+**Rule:** add the uses of every rule. An ε-rule and a rule such as `S → A` write nothing, but each
+use is still a step.
+
+::::example{#ex-steps level="medium" title="A formula for the figure" depth="quick"}
+With the same grammar, how many steps make $a^l b^m$ with $l > m$?
+
+:::step{why="Charge each step to the symbols it writes."}
+$m$ steps write a pair. $l - m$ steps write one a. One step ends with ε.
+:::
+
+:::answer
+$m + (l - m) + 1 = l + 1$ steps. For `aaaabb`: 5.
+:::
+::::
+
+:::pyq{id="cse-2006-cs-85" view="row" title="Steps for a string with l ≠ m" tests="ex-steps,fig-steps" depth="quick"}
+:::
+:::practice{id="nx-toc-06-01-q12" view="row" title="Pairs outside, c’s inside" depth="quick"}
+:::
+
+:::summary{#summary title="On one screen" depth="quick"}
+- Shortest strings first: length 0, 1 and 2 remove most options.
+- Shapes: `X → aX` is free, `X → aXb` is nested, `XY` is side by side, `|` is a choice.
+- Exponents: one counter per rule, then remove the counters.
+- Over one letter, every context-free language is regular.
+- Membership: count, then search from the top and drop a line at the first wrong symbol.
+- “For every string” is proved by the rules. “There is a string” needs one string.
+- Steps: add the uses of all rules, with ε-rules and unit rules.
+:::
+
+Next: [parse trees and ambiguity](lesson:ambiguity).
