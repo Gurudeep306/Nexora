@@ -1,0 +1,1387 @@
+[
+ {
+  "id": "nx-toc-03-01-q01",
+  "type": "MCQ",
+  "marks": 1,
+  "text": "The NFA below starts in p.\n\n|  | a | b |\n|:-:|:-:|:-:|\n| → p | p, q | p |\n| q | r | r |\n| r | – | q |\n\nWhich states are live after reading `abab`?",
+  "options": [
+   {
+    "l": "A",
+    "t": "$\\{r\\}$"
+   },
+   {
+    "l": "B",
+    "t": "$\\{p, q\\}$"
+   },
+   {
+    "l": "C",
+    "t": "$\\{p, r\\}$"
+   },
+   {
+    "l": "D",
+    "t": "$\\{p, q, r\\}$"
+   }
+  ],
+  "answer": "C",
+  "solution": [
+   "Start with $\\{p\\}$. On a: $\\{p, q\\}$. On b: p stays in p and q goes to r, so $\\{p, r\\}$.",
+   "On a: p goes to p and q, and r has no a-arrow, so $\\{p, q\\}$. On b again: $\\{p, r\\}$.",
+   "The live set after `abab` is $\\{p, r\\}$."
+  ],
+  "concept": "Move the whole set at once, one symbol at a time.",
+  "common_wrong": [
+   {
+    "answer": "A",
+    "why": "This follows one run only. p loops on both symbols, so p is always live."
+   },
+   {
+    "answer": "B",
+    "why": "$\\{p, q\\}$ is the set after `aba`, one symbol too early."
+   },
+   {
+    "answer": "D",
+    "why": "q is not live: it moved to r on the last b, and nothing entered it."
+   }
+  ],
+  "blocks": [
+   "ex-sets",
+   "fig-sets"
+  ],
+  "source": "nexora"
+ },
+ {
+  "id": "nx-toc-03-01-q02",
+  "type": "NAT",
+  "marks": 1,
+  "text": "What is the minimum number of states in an NFA that accepts all strings over $\\{0, 1\\}$ whose fourth symbol from the end is 1?",
+  "answer": 5,
+  "solution": [
+   "Wait in a start state that loops on 0 and 1. On some 1, guess that it is the fourth from the end.",
+   "Then exactly three more symbols must follow. That is a chain of 4 states after the start state, so 5 in all.",
+   "Fewer cannot work. The shortest accepted strings, such as `1000`, pass 5 stops. A repeated stop could be cut out, and a string of length 3 or less would be accepted."
+  ],
+  "concept": "k-th symbol from the end: an NFA needs k + 1 states.",
+  "common_wrong": [
+   {
+    "answer": 4,
+    "why": "This counts the chain and forgets the waiting state."
+   },
+   {
+    "answer": 16,
+    "why": "That is the size of the minimal DFA, $2^4$. The question asks for an NFA."
+   }
+  ],
+  "blocks": [
+   "fig-guess"
+  ],
+  "source": "nexora"
+ },
+ {
+  "id": "nx-toc-03-01-q03",
+  "type": "MCQ",
+  "marks": 1,
+  "text": "The NFA below starts in s and accepts in u.\n\n|  | a | b |\n|:-:|:-:|:-:|\n| → s | t | – |\n| t | t | t, u |\n| **u** (accepts) | – | – |\n\nWhich language does it accept?",
+  "options": [
+   {
+    "l": "A",
+    "t": "Strings that start with a and end with b"
+   },
+   {
+    "l": "B",
+    "t": "Strings that contain `ab`"
+   },
+   {
+    "l": "C",
+    "t": "Strings that end with b"
+   },
+   {
+    "l": "D",
+    "t": "Strings that start with `ab`"
+   }
+  ],
+  "answer": "A",
+  "solution": [
+   "From s only a has an arrow, so the string must start with a.",
+   "In t the machine waits. On some b it guesses that this b is the last symbol, because u has no arrows.",
+   "So the language is all strings that start with a and end with b."
+  ],
+  "concept": "Say what each guess claims about the rest of the string.",
+  "common_wrong": [
+   {
+    "answer": "B",
+    "why": "`aba` contains `ab`, but u has no arrow for the last a."
+   },
+   {
+    "answer": "C",
+    "why": "`b` ends with b, but s has no b-arrow."
+   },
+   {
+    "answer": "D",
+    "why": "`aab` is accepted, and it does not start with `ab`."
+   }
+  ],
+  "blocks": [
+   "ex-last"
+  ],
+  "source": "nexora"
+ },
+ {
+  "id": "nx-toc-03-01-q04",
+  "type": "NAT",
+  "marks": 1,
+  "text": "NFA M accepts the strings over $\\{a, b\\}$ that start with a and end with b. NFA N is\n\n|  | a | b |\n|:-:|:-:|:-:|\n| → 0 | 0, 1 | 0 |\n| 1 | – | 2 |\n| **2** (accepts) | 2 | 2 |\n\nWhat is the length of the shortest string that exactly one of them accepts?",
+  "answer": 3,
+  "solution": [
+   "N waits, guesses `ab`, and then loops for ever. It accepts the strings that contain `ab`.",
+   "Length 2: only `ab` is accepted by M, and only `ab` by N. No shorter string is accepted by either.",
+   "Length 3: `aba` contains `ab` but does not end with b. Only N accepts it, so the answer is 3."
+  ],
+  "concept": "One witness settles a comparison. Search the shortest strings first.",
+  "common_wrong": [
+   {
+    "answer": 2,
+    "why": "The only string of length 2 that either accepts is `ab`, and both accept it."
+   },
+   {
+    "answer": 0,
+    "why": "A string that starts with a and ends with b contains `ab`, but not the other way round."
+   }
+  ],
+  "blocks": [
+   "fig-same"
+  ],
+  "source": "nexora"
+ },
+ {
+  "id": "nx-toc-03-01-q05",
+  "type": "MSQ",
+  "marks": 2,
+  "text": "M is an automaton over $\\Sigma$ with no ε-arrows. M′ is M with its accepting and non-accepting states interchanged. Which statements are true for every such M?",
+  "options": [
+   {
+    "l": "A",
+    "t": "If M is a complete DFA, then $L(M') = \\Sigma^* - L(M)$"
+   },
+   {
+    "l": "B",
+    "t": "If M is an NFA, then $L(M) \\cup L(M') = \\Sigma^*$"
+   },
+   {
+    "l": "C",
+    "t": "If M is an NFA, then $L(M) \\cap L(M') = \\varnothing$"
+   },
+   {
+    "l": "D",
+    "t": "If every state of M is accepting and has at least one arrow for every symbol, then $L(M) = \\Sigma^*$"
+   }
+  ],
+  "answer": [
+   "A",
+   "D"
+  ],
+  "solution": [
+   "A: in a complete DFA each string ends in exactly one state, and the swap changes that state's answer. True.",
+   "B: the NFA p →(a) q →(b) r rejects `b` before and after the swap, because no run survives. False.",
+   "C: if one string has a run that ends in an accepting state and another that does not, both machines accept it. False.",
+   "D: if every state has an arrow for every symbol, some run always survives, and it ends in an accepting state. True."
+  ],
+  "concept": "The swap is safe only when every string has exactly one run that reaches its end.",
+  "common_wrong": [
+   {
+    "answer": [
+     "A",
+     "B"
+    ],
+    "why": "B fails when a string has no surviving run: neither machine accepts it."
+   },
+   {
+    "answer": [
+     "A",
+     "C",
+     "D"
+    ],
+    "why": "C fails when a string has a good run and a bad run: both machines accept it."
+   }
+  ],
+  "blocks": [
+   "ex-swap",
+   "trap-swap"
+  ],
+  "source": "nexora"
+ },
+ {
+  "id": "nx-toc-03-01-q06",
+  "type": "NAT",
+  "marks": 2,
+  "text": "Both states of this NFA accept, and p is the start.\n\n|  | 0 | 1 |\n|:-:|:-:|:-:|\n| → **p** (accepts) | q | p |\n| **q** (accepts) | – | p |\n\nHow many strings of length 3 does it reject?",
+  "answer": 3,
+  "solution": [
+   "q has no 0-arrow. So a run dies exactly when a 0 follows a 0.",
+   "The machine rejects the strings that contain `00`.",
+   "Of length 3 these are `000`, `001` and `100`: 3 strings."
+  ],
+  "concept": "A missing arrow can reject a string even when every state accepts.",
+  "common_wrong": [
+   {
+    "answer": 0,
+    "why": "“Every state accepts” does not mean “every string is accepted”. The run can die."
+   },
+   {
+    "answer": 5,
+    "why": "That is the number of accepted strings."
+   }
+  ],
+  "blocks": [
+   "ex-swap"
+  ],
+  "source": "nexora"
+ },
+ {
+  "id": "nx-toc-03-01-q07",
+  "type": "NAT",
+  "marks": 1,
+  "text": "Let $w$ = `0101101`, and let L be the set of all substrings of $w$, with $\\varepsilon$ included. What is the minimum number of states in an NFA for L?",
+  "answer": 8,
+  "solution": [
+   "$w$ itself is in L and has length 7. Reading it visits 8 stops.",
+   "Two equal stops would make a loop, and then a string longer than $w$ would be accepted. So at least 8 states are needed.",
+   "The path that spells $w$, with every state accepting and extra arrows from the start, uses exactly 8."
+  ],
+  "concept": "All substrings of w need |w| + 1 states.",
+  "common_wrong": [
+   {
+    "answer": 7,
+    "why": "7 symbols need 8 stops: one before the first symbol, and one after each symbol."
+   }
+  ],
+  "blocks": [
+   "fig-sub"
+  ],
+  "source": "nexora"
+ },
+ {
+  "id": "nx-toc-03-02-q01",
+  "type": "NAT",
+  "marks": 1,
+  "text": "An ε-NFA has these ε-arrows: p to q, q to r, q to s, and t to q. How many states are in the ε-closure of t?",
+  "answer": 4,
+  "solution": [
+   "The closure always contains the state itself: t.",
+   "From t reach q, and from q reach r and s.",
+   "The closure is $\\{t, q, r, s\\}$: 4 states."
+  ],
+  "concept": "The ε-closure holds the state itself and everything any number of ε-arrows can reach.",
+  "common_wrong": [
+   {
+    "answer": 3,
+    "why": "t itself belongs to its own closure."
+   },
+   {
+    "answer": 2,
+    "why": "This stops after one ε-arrow. Keep following: q leads on to r and s."
+   }
+  ],
+  "blocks": [
+   "closure-def"
+  ],
+  "source": "nexora"
+ },
+ {
+  "id": "nx-toc-03-02-q02",
+  "type": "MCQ",
+  "marks": 2,
+  "text": "The transition table of an ε-NFA is\n\n|  | ε | a | b |\n|:-:|:-:|:-:|:-:|\n| → $q_0$ | $q_1$ | $q_0$ | – |\n| $q_1$ | – | – | $q_2$ |\n| $q_2$ | $q_0$ | $q_2$ | – |\n\nWhat is $\\hat\\delta(q_0, ab)$?",
+  "options": [
+   {
+    "l": "A",
+    "t": "$\\{q_2\\}$"
+   },
+   {
+    "l": "B",
+    "t": "$\\{q_0, q_2\\}$"
+   },
+   {
+    "l": "C",
+    "t": "$\\{q_1, q_2\\}$"
+   },
+   {
+    "l": "D",
+    "t": "$\\{q_0, q_1, q_2\\}$"
+   }
+  ],
+  "answer": "D",
+  "solution": [
+   "Close the start: $\\{q_0, q_1\\}$.",
+   "Read a: only $q_0$ has an arrow, to $q_0$. Close: $\\{q_0, q_1\\}$.",
+   "Read b: $q_1$ goes to $q_2$. Close: $q_2$ leads to $q_0$, and $q_0$ leads to $q_1$.",
+   "The answer is $\\{q_0, q_1, q_2\\}$."
+  ],
+  "concept": "Close, move, close. The closure after the last symbol counts too.",
+  "common_wrong": [
+   {
+    "answer": "A",
+    "why": "The closure after the last symbol is missing."
+   },
+   {
+    "answer": "B",
+    "why": "The closure stops one arrow too early: $q_0$ leads on to $q_1$."
+   },
+   {
+    "answer": "C",
+    "why": "$q_0$ is on the way from $q_2$ to $q_1$, so it is live as well."
+   }
+  ],
+  "blocks": [
+   "ex-hat",
+   "trap-close"
+  ],
+  "source": "nexora"
+ },
+ {
+  "id": "nx-toc-03-02-q03",
+  "type": "NAT",
+  "marks": 2,
+  "text": "Over $\\{a\\}$, the start state s has two ε-arrows, to x and to u. States x and y form a ring of two a-arrows, and u, v and w form a ring of three. Only x and u accept. How many strings of length at most 12 are rejected?",
+  "answer": 4,
+  "solution": [
+   "The first arrow leads to a ring that accepts the lengths divisible by 2. The second accepts the lengths divisible by 3.",
+   "So a length is rejected when neither 2 nor 3 divides it.",
+   "From 0 to 12 these are 1, 5, 7 and 11: 4 strings."
+  ],
+  "concept": "Two ε-arrows from the start mean “or”.",
+  "common_wrong": [
+   {
+    "answer": 10,
+    "why": "This rejects unless both 2 and 3 divide the length. One accepting run is enough, so it is “or”."
+   },
+   {
+    "answer": 3,
+    "why": "Length 1 is rejected too: neither ring is back at its start."
+   }
+  ],
+  "blocks": [
+   "fig-list"
+  ],
+  "source": "nexora"
+ },
+ {
+  "id": "nx-toc-03-02-q04",
+  "type": "MCQ",
+  "marks": 1,
+  "text": "An ε-NFA over $\\{a, b\\}$ has two states. p has a loop on b and an ε-arrow to q. q has a loop on a. The start is p, and only q accepts. What is the complement of its language?",
+  "options": [
+   {
+    "l": "A",
+    "t": "Strings that contain `ba`"
+   },
+   {
+    "l": "B",
+    "t": "Strings that contain `ab`"
+   },
+   {
+    "l": "C",
+    "t": "Strings that end with b"
+   },
+   {
+    "l": "D",
+    "t": "Strings that contain at least one b"
+   }
+  ],
+  "answer": "B",
+  "solution": [
+   "The machine reads some b's, slides to q for free, and then reads some a's. The language is $b^*a^*$.",
+   "A string is outside when a b comes somewhere after an a.",
+   "Then some a is followed directly by a b. So the complement is the set of strings that contain `ab`."
+  ],
+  "concept": "Find the language from the free move, then say in words what breaks it.",
+  "common_wrong": [
+   {
+    "answer": "A",
+    "why": "`ba` is accepted by the machine: b in p, then a in q."
+   },
+   {
+    "answer": "C",
+    "why": "`aba` is not of the form $b^*a^*$, so it is in the complement, yet it ends with a."
+   },
+   {
+    "answer": "D",
+    "why": "`b` is accepted: read b in p, then slide to q."
+   }
+  ],
+  "blocks": [
+   "ex-ring",
+   "fig-list"
+  ],
+  "source": "nexora"
+ },
+ {
+  "id": "nx-toc-03-02-q05",
+  "type": "MCQ",
+  "marks": 2,
+  "text": "M accepts $b^*a$: its start p loops on b, and an a-arrow leads to the accepting state q. A student wants $L(M)^*$. They add an ε-arrow from q to p and make p accepting, with no new state. Which string is accepted although it is not in $L(M)^*$?",
+  "options": [
+   {
+    "l": "A",
+    "t": "`ba`"
+   },
+   {
+    "l": "B",
+    "t": "`aa`"
+   },
+   {
+    "l": "C",
+    "t": "`ab`"
+   },
+   {
+    "l": "D",
+    "t": "`bba`"
+   }
+  ],
+  "answer": "C",
+  "solution": [
+   "Every non-empty string in $(b^*a)^*$ ends with a.",
+   "`ba`, `aa` and `bba` all end with a, and each splits into parts of the form $b^*a$. They are in the language.",
+   "`ab` ends with b. The student's machine reads a, slides back to p, reads b on the loop and stops in p, which now accepts. So `ab` is wrongly accepted."
+  ],
+  "concept": "For the star, add a new accepting start. The old start may have a loop.",
+  "common_wrong": [
+   {
+    "answer": "A",
+    "why": "`ba` is in $L(M)$ itself."
+   },
+   {
+    "answer": "B",
+    "why": "`aa` is `a` followed by `a`."
+   },
+   {
+    "answer": "D",
+    "why": "`bba` is in $L(M)$ itself."
+   }
+  ],
+  "blocks": [
+   "fig-join"
+  ],
+  "source": "nexora"
+ },
+ {
+  "id": "nx-toc-03-02-q06",
+  "type": "NAT",
+  "marks": 1,
+  "text": "$M_1$ has 4 states, 3 of them accepting. $M_2$ has 5 states, 2 of them accepting. You build an NFA for $L(M_1)L(M_2)$ by adding only ε-arrows, with no new state. How many ε-arrows does the standard construction add?",
+  "answer": 3,
+  "solution": [
+   "The second part may begin whenever the first part is finished.",
+   "So every accepting state of $M_1$ gets one ε-arrow to the start of $M_2$. That is 3 arrows.",
+   "The accepting states of $M_1$ lose their double rings. Those of $M_2$ need no new arrow."
+  ],
+  "concept": "Concatenation: one ε-arrow for each accepting state of the first machine.",
+  "common_wrong": [
+   {
+    "answer": 1,
+    "why": "One arrow serves one accepting state only. All three may finish the first part."
+   },
+   {
+    "answer": 6,
+    "why": "The arrows go to the start of $M_2$, not to its accepting states."
+   }
+  ],
+  "blocks": [
+   "ex-join",
+   "fig-join"
+  ],
+  "source": "nexora"
+ },
+ {
+  "id": "nx-toc-03-03-q01",
+  "type": "NAT",
+  "marks": 2,
+  "text": "The NFA below starts in p and accepts in r.\n\n|  | a | b |\n|:-:|:-:|:-:|\n| → p | q | p |\n| q | p, r | – |\n| **r** (accepts) | – | r |\n\nThe subset construction adds only the sets that appear. How many states does the DFA have, with the empty set counted?",
+  "answer": 4,
+  "solution": [
+   "Row $\\{p\\}$: on a $\\{q\\}$, on b $\\{p\\}$.",
+   "Row $\\{q\\}$: on a $\\{p, r\\}$, on b $\\varnothing$.",
+   "Row $\\{p, r\\}$: on a $\\{q\\}$, on b $\\{p, r\\}$. Row $\\varnothing$ stays in $\\varnothing$.",
+   "The sets are $\\{p\\}$, $\\{q\\}$, $\\{p, r\\}$ and $\\varnothing$: 4 states."
+  ],
+  "concept": "One row per set that appears. The empty set is a row too.",
+  "common_wrong": [
+   {
+    "answer": 3,
+    "why": "The empty set is missing. A complete DFA needs it as the dead state."
+   },
+   {
+    "answer": 8,
+    "why": "$2^3$ is the limit, not the number of sets that appear."
+   }
+  ],
+  "blocks": [
+   "ex-table",
+   "fig-subset"
+  ],
+  "source": "nexora"
+ },
+ {
+  "id": "nx-toc-03-03-q02",
+  "type": "MCQ",
+  "marks": 1,
+  "text": "An ε-NFA has the start state p, ε-arrows from p to q and from q to r, and the only accepting state r. What is the start state of the DFA given by the subset construction, and does it accept?",
+  "options": [
+   {
+    "l": "A",
+    "t": "$\\{p\\}$, and it does not accept"
+   },
+   {
+    "l": "B",
+    "t": "$\\{p, q\\}$, and it does not accept"
+   },
+   {
+    "l": "C",
+    "t": "$\\{p, q, r\\}$, and it does not accept"
+   },
+   {
+    "l": "D",
+    "t": "$\\{p, q, r\\}$, and it accepts"
+   }
+  ],
+  "answer": "D",
+  "solution": [
+   "The DFA starts in the ε-closure of p, because ε-moves are free before the first symbol.",
+   "The closure is $\\{p, q, r\\}$.",
+   "It holds r, so it accepts. That is right: the NFA accepts $\\varepsilon$."
+  ],
+  "concept": "The first row is the closure of the start state, not the start state alone.",
+  "common_wrong": [
+   {
+    "answer": "A",
+    "why": "The free moves before the first symbol are missing."
+   },
+   {
+    "answer": "B",
+    "why": "Follow ε again: q leads on to r."
+   },
+   {
+    "answer": "C",
+    "why": "One accepting state in the set is enough, and r is in it."
+   }
+  ],
+  "blocks": [
+   "fig-subset"
+  ],
+  "source": "nexora"
+ },
+ {
+  "id": "nx-toc-03-03-q03",
+  "type": "NAT",
+  "marks": 1,
+  "text": "How many states does the minimal DFA have for all strings over $\\{0, 1\\}$ whose fourth symbol from the end is 0?",
+  "answer": 16,
+  "solution": [
+   "The end can come at any moment, so the DFA must always know the last 4 symbols.",
+   "Before 4 symbols are read, treat the missing ones as 1, the symbol that is not wanted. So no extra states are needed.",
+   "There are $2^4 = 16$ windows, and any two differ at some place that later becomes the fourth from the end. So all 16 are needed."
+  ],
+  "concept": "k-th symbol from the end: the minimal DFA has 2ᵏ states.",
+  "common_wrong": [
+   {
+    "answer": 5,
+    "why": "That is the NFA. The DFA cannot guess."
+   },
+   {
+    "answer": 31,
+    "why": "This gives short strings their own states. Filling the missing places with 1 makes them unnecessary."
+   },
+   {
+    "answer": 8,
+    "why": "$2^3$ is for the third symbol from the end."
+   }
+  ],
+  "blocks": [
+   "fig-window",
+   "ex-window"
+  ],
+  "source": "nexora"
+ },
+ {
+  "id": "nx-toc-03-03-q04",
+  "type": "NAT",
+  "marks": 2,
+  "text": "L is the set of strings over $\\{0, 1\\}$ of length at least 2 whose last two symbols are equal. How many states does the minimal DFA for L have?",
+  "answer": 5,
+  "solution": [
+   "Remember the last symbol, and whether it equals the one before it.",
+   "After one or more symbols there are 4 cases: last symbol 0 or 1, and equal or not equal to the one before. A single symbol counts as “not equal”.",
+   "$\\varepsilon$ needs its own state: after it, no single symbol is accepted. From each of the other four, one symbol is.",
+   "1 + 4 = 5 states."
+  ],
+  "concept": "Windows give the states, and then the short strings must be checked one by one.",
+  "common_wrong": [
+   {
+    "answer": 4,
+    "why": "Four windows of length 2, but $\\varepsilon$ behaves like none of them."
+   },
+   {
+    "answer": 7,
+    "why": "This keeps `0` and `1` apart from `10` and `01`. They have the same future."
+   }
+  ],
+  "blocks": [
+   "fig-window",
+   "ex-window"
+  ],
+  "source": "nexora"
+ },
+ {
+  "id": "nx-toc-03-03-q05",
+  "type": "MSQ",
+  "marks": 2,
+  "text": "An NFA over some finite alphabet has 4 states. Which of these can be the number of states of the minimal DFA for its language?",
+  "options": [
+   {
+    "l": "A",
+    "t": "1"
+   },
+   {
+    "l": "B",
+    "t": "9"
+   },
+   {
+    "l": "C",
+    "t": "16"
+   },
+   {
+    "l": "D",
+    "t": "17"
+   }
+  ],
+  "answer": [
+   "A",
+   "B",
+   "C"
+  ],
+  "solution": [
+   "The subset construction gives at most $2^4 = 16$ states, with the empty set counted. So 17 is impossible.",
+   "1 is possible: four accepting states on a ring of all symbols accept every string.",
+   "16 is reached by some 4-state NFAs, and 9 by others. Nothing between 1 and 16 is ruled out."
+  ],
+  "concept": "Only the upper limit 2ⁿ is certain.",
+  "common_wrong": [
+   {
+    "answer": [
+     "C"
+    ],
+    "why": "The minimal DFA may be smaller than $2^n$, and even smaller than the NFA."
+   },
+   {
+    "answer": [
+     "B",
+     "C"
+    ],
+    "why": "1 is possible too: the given NFA need not be the smallest one."
+   },
+   {
+    "answer": [
+     "A",
+     "B",
+     "C",
+     "D"
+    ],
+    "why": "$2^4$ already counts the empty set, so the dead state does not make 17."
+   }
+  ],
+  "blocks": [
+   "ex-sizes",
+   "trap-sizes"
+  ],
+  "source": "nexora"
+ },
+ {
+  "id": "nx-toc-03-03-q06",
+  "type": "MCQ",
+  "marks": 1,
+  "text": "The **smallest** NFA for a regular language L has 5 states. The minimal DFA for L has $m$ states. Which statement is the strongest one that is always true?",
+  "options": [
+   {
+    "l": "A",
+    "t": "$1 \\le m \\le 32$"
+   },
+   {
+    "l": "B",
+    "t": "$5 \\le m \\le 32$"
+   },
+   {
+    "l": "C",
+    "t": "$m = 32$"
+   },
+   {
+    "l": "D",
+    "t": "$5 \\le m \\le 10$"
+   }
+  ],
+  "answer": "B",
+  "solution": [
+   "The subset construction gives $m \\le 2^5 = 32$.",
+   "A DFA is also an NFA. If $m$ were less than 5, there would be an NFA with fewer than 5 states, and there is none.",
+   "So $5 \\le m \\le 32$. The lower limit holds here only because the NFA is the smallest one."
+  ],
+  "concept": "n ≤ m is safe only when no smaller NFA exists.",
+  "common_wrong": [
+   {
+    "answer": "A",
+    "why": "True, but not the strongest. A DFA with fewer than 5 states would be a smaller NFA."
+   },
+   {
+    "answer": "C",
+    "why": "m can be far below 32. For strings of length at most 4 it is 6."
+   },
+   {
+    "answer": "D",
+    "why": "The third symbol from the end shows that m can pass $2n$, and the same happens for n = 5."
+   }
+  ],
+  "blocks": [
+   "trap-sizes"
+  ],
+  "source": "nexora"
+ },
+ {
+  "id": "nx-toc-03-04-q01",
+  "type": "NAT",
+  "marks": 1,
+  "text": "M accepts the strings over $\\{a, b\\}$ with an even number of a's, and has 2 states. N accepts the strings with at least one a, and has 2 states. In the product of M and N, how many pairs can be reached from the start?",
+  "answer": 3,
+  "solution": [
+   "Start: (even, none yet).",
+   "On a: (odd, seen). On a again: (even, seen). The letter b never changes a pair.",
+   "(odd, none yet) can never happen: an odd number of a's is at least one. So 3 pairs are reached."
+  ],
+  "concept": "m · n is a limit. Count only the pairs some string reaches.",
+  "common_wrong": [
+   {
+    "answer": 4,
+    "why": "$2 \\times 2$ counts the pair (odd, none yet), which no string reaches."
+   }
+  ],
+  "blocks": [
+   "trap-pairs",
+   "fig-product"
+  ],
+  "source": "nexora"
+ },
+ {
+  "id": "nx-toc-03-04-q02",
+  "type": "MCQ",
+  "marks": 1,
+  "text": "M has the states A and B, and only B accepts. N has the states X and Y, and only Y accepts. In the product, all four pairs are reached. Which pairs accept in the machine for $L(N) - L(M)$?",
+  "options": [
+   {
+    "l": "A",
+    "t": "(B, X)"
+   },
+   {
+    "l": "B",
+    "t": "(B, Y)"
+   },
+   {
+    "l": "C",
+    "t": "(A, Y)"
+   },
+   {
+    "l": "D",
+    "t": "(A, Y) and (B, X)"
+   }
+  ],
+  "answer": "C",
+  "solution": [
+   "$L(N) - L(M)$ holds the strings that N accepts and M rejects.",
+   "N accepts in Y. M rejects in A.",
+   "So only (A, Y) gets a double ring."
+  ],
+  "concept": "Write the condition for the two parts, then ring exactly those pairs.",
+  "common_wrong": [
+   {
+    "answer": "A",
+    "why": "(B, X) is $L(M) - L(N)$, the other direction."
+   },
+   {
+    "answer": "B",
+    "why": "(B, Y) is the intersection."
+   },
+   {
+    "answer": "D",
+    "why": "These are the pairs where exactly one accepts. That is the symmetric difference."
+   }
+  ],
+  "blocks": [
+   "fig-product"
+  ],
+  "source": "nexora"
+ },
+ {
+  "id": "nx-toc-03-04-q03",
+  "type": "NAT",
+  "marks": 1,
+  "text": "How many states does the minimal DFA have for all strings over $\\{a, b\\}$ **except** `ab`?",
+  "answer": 4,
+  "solution": [
+   "A machine for the single string `ab` is a path of 3 states.",
+   "To complete it, add a dead state for the missing arrows: 4 states.",
+   "Swap the rings. The size stays 4, and no two of these states are equivalent."
+  ],
+  "concept": "The complement has the size of the complete minimal DFA.",
+  "common_wrong": [
+   {
+    "answer": 3,
+    "why": "The dead state is missing. After the swap it accepts, so it cannot be left out."
+   },
+   {
+    "answer": 2,
+    "why": "“Seen `ab`, or not” is too little: `aba` must be accepted again."
+   }
+  ],
+  "blocks": [
+   "trap-complete",
+   "ex-comp"
+  ],
+  "source": "nexora"
+ },
+ {
+  "id": "nx-toc-03-04-q04",
+  "type": "MSQ",
+  "marks": 2,
+  "text": "A partial DFA over $\\{a, b\\}$ has the arrows p →(a) q and q →(b) r, start p, and only r accepting. The rings are swapped **without** adding a dead state. Which strings are rejected both before and after the swap?",
+  "options": [
+   {
+    "l": "A",
+    "t": "`b`"
+   },
+   {
+    "l": "B",
+    "t": "`aa`"
+   },
+   {
+    "l": "C",
+    "t": "`ab`"
+   },
+   {
+    "l": "D",
+    "t": "`a`"
+   }
+  ],
+  "answer": [
+   "A",
+   "B"
+  ],
+  "solution": [
+   "`b`: p has no b-arrow, so the run dies. Both machines reject.",
+   "`aa`: after a the machine is in q, and q has no a-arrow. Both reject.",
+   "`ab` ends in r: accepted before, rejected after. `a` ends in q: rejected before, accepted after."
+  ],
+  "concept": "A string that meets a gap keeps its answer, so the swap is not the complement.",
+  "common_wrong": [
+   {
+    "answer": [
+     "A"
+    ],
+    "why": "`aa` meets a gap too, in q."
+   },
+   {
+    "answer": [
+     "A",
+     "B",
+     "D"
+    ],
+    "why": "`a` ends in q, and q accepts after the swap."
+   }
+  ],
+  "blocks": [
+   "trap-complete",
+   "fig-complement"
+  ],
+  "source": "nexora"
+ },
+ {
+  "id": "nx-toc-03-04-q05",
+  "type": "MCQ",
+  "marks": 1,
+  "text": "$L_1$ and $L_2$ are given by DFAs. Which test decides whether $L_1 \\subseteq L_2$?",
+  "options": [
+   {
+    "l": "A",
+    "t": "$L_1 \\cap L_2 = \\varnothing$"
+   },
+   {
+    "l": "B",
+    "t": "$L_1 \\cap \\overline{L_2} = \\varnothing$"
+   },
+   {
+    "l": "C",
+    "t": "$\\overline{L_1} \\cap L_2 = \\varnothing$"
+   },
+   {
+    "l": "D",
+    "t": "$L_1 \\cup L_2 = \\varnothing$"
+   }
+  ],
+  "answer": "B",
+  "solution": [
+   "$L_1 \\subseteq L_2$ fails exactly when some string is in $L_1$ and not in $L_2$.",
+   "Such strings form $L_1 \\cap \\overline{L_2}$.",
+   "Build the product with the complement of the second DFA. If no accepting pair can be reached, the language is empty and $L_1 \\subseteq L_2$."
+  ],
+  "concept": "Contained means: nothing in the first lies outside the second.",
+  "common_wrong": [
+   {
+    "answer": "A",
+    "why": "This says that the two languages share no string."
+   },
+   {
+    "answer": "C",
+    "why": "This tests $L_2 \\subseteq L_1$, the other direction."
+   },
+   {
+    "answer": "D",
+    "why": "This holds only when both languages are empty."
+   }
+  ],
+  "blocks": [
+   "fig-inside",
+   "ex-inside"
+  ],
+  "source": "nexora"
+ },
+ {
+  "id": "nx-toc-03-04-q06",
+  "type": "NAT",
+  "marks": 2,
+  "text": "$L_1$ is the set of strings over $\\{a, b\\}$ that contain `aa`. $L_2$ is the set of strings that have an even number of a's or end with b. What is the length of the shortest string that shows $L_1 \\not\\subseteq L_2$?",
+  "answer": 3,
+  "solution": [
+   "The string must contain `aa`, have an odd number of a's, and not end with b.",
+   "`aa` has an even number of a's, so length 2 fails.",
+   "`aaa` contains `aa`, has three a's and ends with a. So the length is 3."
+  ],
+  "concept": "A counterexample lies in the first language and breaks every part of the second.",
+  "common_wrong": [
+   {
+    "answer": 2,
+    "why": "`aa` has an even number of a's, so it is in $L_2$."
+   },
+   {
+    "answer": 4,
+    "why": "`aaba` works, but `aaa` is shorter."
+   }
+  ],
+  "blocks": [
+   "fig-inside",
+   "ex-inside"
+  ],
+  "source": "nexora"
+ },
+ {
+  "id": "nx-toc-03-05-q01",
+  "type": "NAT",
+  "marks": 2,
+  "text": "The start is A, and B, D and F accept.\n\n|  | a | b |\n|:-:|:-:|:-:|\n| → A | B | C |\n| **B** | E | D |\n| C | D | A |\n| **D** | E | B |\n| E | C | E |\n| **F** | A | F |\n\nHow many states does the minimal DFA have?",
+  "answer": 3,
+  "solution": [
+   "No arrow from the other states leads to F, so remove it.",
+   "First split: $\\{B, D\\}$ and $\\{A, C, E\\}$.",
+   "On a, A and C go to accepting states and E goes to C. So E leaves: $\\{A, C\\}$, $\\{E\\}$, $\\{B, D\\}$.",
+   "Now every symbol sends each group to one group. 3 states."
+  ],
+  "concept": "Remove unreachable states, split, and repeat until nothing changes.",
+  "common_wrong": [
+   {
+    "answer": 4,
+    "why": "F was kept. No string reaches it."
+   },
+   {
+    "answer": 2,
+    "why": "This stops after the first split. E behaves differently on a."
+   }
+  ],
+  "blocks": [
+   "trap-first",
+   "fig-min"
+  ],
+  "source": "nexora"
+ },
+ {
+  "id": "nx-toc-03-05-q02",
+  "type": "MCQ",
+  "marks": 1,
+  "text": "In the DFA below only S accepts.\n\n|  | 0 | 1 |\n|:-:|:-:|:-:|\n| → P | Q | R |\n| Q | T | S |\n| R | T | S |\n| **S** | S | S |\n| T | T | T |\n\nWhich two states can be merged?",
+  "options": [
+   {
+    "l": "A",
+    "t": "Q and R"
+   },
+   {
+    "l": "B",
+    "t": "P and T"
+   },
+   {
+    "l": "C",
+    "t": "S and T"
+   },
+   {
+    "l": "D",
+    "t": "P and Q"
+   }
+  ],
+  "answer": "A",
+  "solution": [
+   "Q and R have the same row: 0 leads to T and 1 leads to S. Both reject, so they are equivalent.",
+   "S accepts, so it cannot merge with any other state.",
+   "T never reaches S. P reaches it with two symbols, and Q with one. So P, Q and T are all different."
+  ],
+  "concept": "Two states with the same answer and the same row always merge.",
+  "common_wrong": [
+   {
+    "answer": "B",
+    "why": "`01` is accepted from P, and nothing is accepted from T."
+   },
+   {
+    "answer": "C",
+    "why": "S accepts and T does not. $\\varepsilon$ separates them."
+   },
+   {
+    "answer": "D",
+    "why": "`1` is accepted from Q, but P goes to R, which rejects."
+   }
+  ],
+  "blocks": [
+   "ex-min"
+  ],
+  "source": "nexora"
+ },
+ {
+  "id": "nx-toc-03-05-q03",
+  "type": "NAT",
+  "marks": 2,
+  "text": "In the DFA below only E accepts.\n\n|  | a | b |\n|:-:|:-:|:-:|\n| → A | B | A |\n| B | B | C |\n| C | D | A |\n| D | B | E |\n| **E** | D | A |\n\nWhat is the length of the shortest string that separates A and B?",
+  "answer": 3,
+  "solution": [
+   "On a both go to B, and then they can never be separated. So the string starts with b: A stays in A, and B goes to C.",
+   "From (A, C), b sends both to A. So read a: now (B, D). Neither accepts.",
+   "Read b: (C, E). Only E accepts. The string is `bab`, of length 3."
+  ],
+  "concept": "Follow the pair of states. When both tokens meet, that path is useless.",
+  "common_wrong": [
+   {
+    "answer": 4,
+    "why": "`abab` reaches E from A, but it reaches E from B as well."
+   },
+   {
+    "answer": 2,
+    "why": "After any two symbols neither token is on E."
+   }
+  ],
+  "blocks": [
+   "fig-tokens",
+   "ex-pair"
+  ],
+  "source": "nexora"
+ },
+ {
+  "id": "nx-toc-03-05-q04",
+  "type": "MSQ",
+  "marks": 1,
+  "text": "A DFA over $\\{a\\}$ is a ring of 8 states, 0 to 7, in this order. States 1 and 5 accept. Which pairs are equivalent?",
+  "options": [
+   {
+    "l": "A",
+    "t": "0 and 4"
+   },
+   {
+    "l": "B",
+    "t": "2 and 6"
+   },
+   {
+    "l": "C",
+    "t": "1 and 3"
+   },
+   {
+    "l": "D",
+    "t": "3 and 5"
+   }
+  ],
+  "answer": [
+   "A",
+   "B"
+  ],
+  "solution": [
+   "The pattern of accepting states repeats after 4 places: 1, 5, then 1 again.",
+   "So two states are equivalent exactly when they are 4 places apart.",
+   "0 and 4 are, and so are 2 and 6. 1 accepts and 3 does not. 5 accepts and 3 does not."
+  ],
+  "concept": "On a ring, equivalent states are a whole period apart.",
+  "common_wrong": [
+   {
+    "answer": [
+     "A",
+     "B",
+     "C"
+    ],
+    "why": "1 accepts and 3 does not, so $\\varepsilon$ separates them."
+   },
+   {
+    "answer": [
+     "A"
+    ],
+    "why": "2 and 6 are also 4 places apart."
+   }
+  ],
+  "blocks": [
+   "ex-pair"
+  ],
+  "source": "nexora"
+ },
+ {
+  "id": "nx-toc-03-05-q05",
+  "type": "NAT",
+  "marks": 2,
+  "text": "L is a regular language with a minimal DFA of 6 states, and $\\varepsilon \\notin L$. What is the largest number of states the minimal DFA for $L \\cup \\{\\varepsilon\\}$ can have?",
+  "answer": 7,
+  "solution": [
+   "Only the answer for $\\varepsilon$ changes. If no arrow returns to the start state, give it a ring: still 6 states.",
+   "If an arrow does return, the old start must keep rejecting. Add a new accepting start with the same outgoing arrows: 7 states.",
+   "So 7 is always enough. It is needed for L = “length leaves remainder 1 on division by 6”, for example."
+  ],
+  "concept": "Changing the answer for ε costs at most one new start state.",
+  "common_wrong": [
+   {
+    "answer": 6,
+    "why": "This works only when nothing returns to the start state."
+   },
+   {
+    "answer": 12,
+    "why": "A product with a 2-state machine gives this limit, but most of those pairs are never reached."
+   }
+  ],
+  "blocks": [
+   "ex-size"
+  ],
+  "source": "nexora"
+ },
+ {
+  "id": "nx-toc-03-05-q06",
+  "type": "NAT",
+  "marks": 2,
+  "text": "How many different languages over $\\{a\\}$ have a minimal DFA with exactly 3 states?",
+  "answer": 12,
+  "solution": [
+   "The states form a path 0, 1, 2, and the arrow from 2 goes back to 0, 1 or 2. Choose the rings so that no two states merge.",
+   "Back to 0: any choice except all or none. $2^3 - 2 = 6$.",
+   "Back to 1: states 1 and 2 must differ. States 0 and 2 both go to 1, so they must differ too. 2 choices.",
+   "Back to 2: states 1 and 2 must differ, and 0 is free. $2 \\times 2 = 4$. Total 6 + 2 + 4 = 12."
+  ],
+  "concept": "Over one letter a DFA is a path with one arrow back.",
+  "common_wrong": [
+   {
+    "answer": 6,
+    "why": "This counts only the pure ring. The last arrow may go back to 1 or 2 as well."
+   },
+   {
+    "answer": 24,
+    "why": "$3 \\times 2^3$ counts machines in which two states can be merged."
+   }
+  ],
+  "blocks": [
+   "ex-size",
+   "fig-change"
+  ],
+  "source": "nexora"
+ },
+ {
+  "id": "nx-toc-03-05-q07",
+  "type": "NAT",
+  "marks": 2,
+  "text": "Each cell is next state / output.\n\n|  | 0 | 1 |\n|:-:|:-:|:-:|\n| A | B/0 | C/0 |\n| B | D/1 | C/0 |\n| C | A/0 | E/1 |\n| D | B/0 | E/0 |\n| E | D/0 | C/1 |\n\nHow many states does the minimal machine have?",
+  "answer": 3,
+  "solution": [
+   "Output rows: A 00, B 10, C 01, D 00, E 01. First split: $\\{A, D\\}$, $\\{B\\}$, $\\{C, E\\}$.",
+   "A and D: on 0 both go to B, and on 1 to C and E, which are in one group.",
+   "C and E: on 0 they go to A and D, one group. On 1 they go to E and C, one group.",
+   "Nothing splits further. 3 states."
+  ],
+  "concept": "Split by output rows first, then refine by next states.",
+  "common_wrong": [
+   {
+    "answer": 5,
+    "why": "The rows look different, but the targets lie in the same groups."
+   },
+   {
+    "answer": 2,
+    "why": "There are three different output rows: 00, 10 and 01."
+   }
+  ],
+  "blocks": [
+   "ex-writer",
+   "fig-writer"
+  ],
+  "source": "nexora"
+ },
+ {
+  "id": "nx-toc-03-06-q01",
+  "type": "NAT",
+  "marks": 1,
+  "text": "A finite machine adds **three** binary numbers of any length at once. It reads one bit of each number at every step, from the right, and its state is the carry. How many states does it need?",
+  "answer": 3,
+  "solution": [
+   "With carry $c$ the column sum is at most $3 + c$. It writes the last bit and carries half of the rest.",
+   "From carry 0 the sum is at most 3, so the new carry is at most 1. From carry 1 it is at most 4, so the new carry can be 2.",
+   "From carry 2 it is at most 5, so the new carry is at most 2. The carries are 0, 1 and 2: 3 states."
+  ],
+  "concept": "Find every value the memory can take. If the list closes, a finite machine works.",
+  "common_wrong": [
+   {
+    "answer": 2,
+    "why": "A carry of 2 does happen: 1 + 1 + 1 with carry 1 is 4."
+   },
+   {
+    "answer": 4,
+    "why": "A carry of 3 would need a column sum of 6. The largest is 5."
+   }
+  ],
+  "blocks": [
+   "fig-adder"
+  ],
+  "source": "nexora"
+ },
+ {
+  "id": "nx-toc-03-06-q02",
+  "type": "MSQ",
+  "marks": 1,
+  "text": "The numbers may have any length. Which jobs can a finite state machine do?",
+  "options": [
+   {
+    "l": "A",
+    "t": "Subtract one binary number from a larger one, reading the bits from the right"
+   },
+   {
+    "l": "B",
+    "t": "Multiply two binary numbers, reading the bits from the right"
+   },
+   {
+    "l": "C",
+    "t": "Find the remainder of a binary number on division by 5, reading from the left"
+   },
+   {
+    "l": "D",
+    "t": "Decide whether a string has as many 0s as 1s"
+   }
+  ],
+  "answer": [
+   "A",
+   "C"
+  ],
+  "solution": [
+   "A: only the borrow, 0 or 1, must be remembered. Yes.",
+   "B: what is carried along keeps growing with the length of the numbers. No.",
+   "C: the remainder is one of 5 values, and each new bit updates it. Yes.",
+   "D: the difference between the counts can be any number, so no fixed number of states is enough. No."
+  ],
+  "concept": "Finite memory: the thing to remember must come from a fixed list.",
+  "common_wrong": [
+   {
+    "answer": [
+     "A"
+    ],
+    "why": "C needs only 5 states, one for each remainder."
+   },
+   {
+    "answer": [
+     "A",
+     "B",
+     "C"
+    ],
+    "why": "Multiplying needs memory that grows with the numbers."
+   }
+  ],
+  "blocks": [
+   "fig-adder"
+  ],
+  "source": "nexora"
+ },
+ {
+  "id": "nx-toc-03-06-q03",
+  "type": "NAT",
+  "marks": 2,
+  "text": "A machine is in one of the states A, B or C, and you do not know which.\n\n|  | 0 | 1 |\n|:-:|:-:|:-:|\n| A | B | A |\n| B | C | B |\n| C | A | A |\n\nWhat is the length of the shortest input after which the state is known for certain?",
+  "answer": 4,
+  "solution": [
+   "0 only turns the ring, so it never merges two tokens. 1 merges A and C into A.",
+   "Read 1: $\\{A, B, C\\}$ becomes $\\{A, B\\}$. Reading 1 again changes nothing.",
+   "Turn $\\{A, B\\}$ into $\\{C, A\\}$, the pair that 1 merges: read 0 to get $\\{B, C\\}$, and 0 again to get $\\{C, A\\}$.",
+   "Read 1: $\\{A\\}$. The input is `1001`, of length 4."
+  ],
+  "concept": "Move the whole set of tokens, and steer it to a pair that some input merges.",
+  "common_wrong": [
+   {
+    "answer": 2,
+    "why": "`11` stops at $\\{A, B\\}$. The second 1 merges nothing."
+   },
+   {
+    "answer": 3,
+    "why": "After `100` the tokens are still on C and A."
+   }
+  ],
+  "blocks": [
+   "fig-merge",
+   "ex-merge"
+  ],
+  "source": "nexora"
+ },
+ {
+  "id": "nx-toc-03-06-q04",
+  "type": "NAT",
+  "marks": 1,
+  "text": "A Moore machine reads an input of 7 symbols. How many output symbols does it write, with the start state's output counted?",
+  "answer": 8,
+  "solution": [
+   "The start state writes one symbol before anything is read.",
+   "Each of the 7 moves enters a state, and that state writes one symbol.",
+   "1 + 7 = 8."
+  ],
+  "concept": "Moore writes n + 1 symbols, Mealy writes n.",
+  "common_wrong": [
+   {
+    "answer": 7,
+    "why": "That is a Mealy machine. The Moore start state also writes."
+   }
+  ],
+  "blocks": [
+   "trap-extra"
+  ],
+  "source": "nexora"
+ },
+ {
+  "id": "nx-toc-03-06-q05",
+  "type": "NAT",
+  "marks": 2,
+  "text": "Each cell is next state / output, and P is the start.\n\n|  | 0 | 1 |\n|:-:|:-:|:-:|\n| → P | P/0 | Q/1 |\n| Q | R/0 | Q/0 |\n| R | P/1 | Q/1 |\n\nHow many states does the equivalent Moore machine have, with one state for each pair (state, output on an arrow into it)?",
+  "answer": 5,
+  "solution": [
+   "Into P: 0 (from P) and 1 (from R). Two copies.",
+   "Into Q: 1 (from P and R) and 0 (from Q). Two copies.",
+   "Into R: only 0. One copy. Total 2 + 2 + 1 = 5."
+  ],
+  "concept": "Look at the arrows coming in. Each different output needs its own copy.",
+  "common_wrong": [
+   {
+    "answer": 3,
+    "why": "P and Q are each entered with two different outputs, so they must split."
+   },
+   {
+    "answer": 6,
+    "why": "$3 \\times 2$ is the limit. R is never entered with output 1."
+   }
+  ],
+  "blocks": [
+   "ex-convert",
+   "fig-convert"
+  ],
+  "source": "nexora"
+ }
+]

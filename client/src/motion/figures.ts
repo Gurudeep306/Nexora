@@ -13,6 +13,7 @@ import { pushdownProblems, type PushdownSpec } from './pushdown/spec.ts'
 import { turingSpecProblems, type TuringSpec } from './turing/spec.ts'
 import { decideProblems, type DecideSpec } from './decide/spec.ts'
 import { matchProblems, type MatchSpec } from './matching/spec.ts'
+import { CONSTRUCT_KINDS, constructProblems, type ConstructSpec } from './nfa/spec.ts'
 
 /** kind → the check that refuses a bad file ([] when it is good). */
 const CHECKS: Record<string, (v: unknown) => string[]> = {
@@ -20,9 +21,11 @@ const CHECKS: Record<string, (v: unknown) => string[]> = {
   turing: turingSpecProblems,
   decide: decideProblems,
   matching: matchProblems,
+  // NFAs, products and minimising: many kinds, one folder (docs/ui/constructions.md).
+  ...Object.fromEntries(CONSTRUCT_KINDS.map((k) => [k, constructProblems])),
 }
 
-export type FigureSpec = (MachineSpec & { kind?: undefined }) | PushdownSpec | TuringSpec | DecideSpec | MatchSpec
+export type FigureSpec = (MachineSpec & { kind?: undefined }) | PushdownSpec | TuringSpec | DecideSpec | MatchSpec | ConstructSpec
 
 export function figureProblems(v: unknown): string[] {
   const kind = v && typeof v === 'object' ? (v as { kind?: unknown }).kind : undefined

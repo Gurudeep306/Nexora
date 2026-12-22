@@ -5,7 +5,7 @@
   be varied: change the pattern or the number and everything is rebuilt.
   The controls, scrubber, keys and speed are the library's Figure shell.
 */
-import { useId, useMemo, useState } from 'react'
+import { lazy, Suspense, useId, useMemo, useState } from 'react'
 import { Figure } from '../Figure.tsx'
 import { Challenge } from './Challenge.tsx'
 import { Compare } from './Compare.tsx'
@@ -15,7 +15,11 @@ import { describe, LIMITS, type Family, type When } from './families.ts'
 import { accepts, type Machine } from './machine.ts'
 import { MachineStage } from './MachineStage.tsx'
 import { familyProblems, machineOf, type MachineSpec, type MachineTab } from './spec.ts'
+import type { ConstructSpec } from '../nfa/spec.ts'
 import './automata.css'
+
+// Constructions (docs/ui/constructions.md): files with a `kind`, drawn by motion/nfa.
+const Construct = lazy(() => import('../nfa/Construct.tsx').then((m) => ({ default: m.Construct })))
 
 const TAB: Record<MachineTab, string> = { build: 'Build it', run: 'Run a string', count: 'Count strings' }
 
@@ -27,7 +31,13 @@ function samples(m: Machine): string[] {
   return [...new Set([pick(true, 1), pick(false, 2), pick(true, 5), pick(false, 5)].filter((w): w is string => w !== undefined))]
 }
 
-export function MachineFigure({ spec }: { spec: MachineSpec }) {
+export function MachineFigure({ spec }: { spec: MachineSpec | ConstructSpec }) {
+  if ('kind' in spec)
+    return (
+      <Suspense fallback={<div className="nb-machine-wait" aria-busy="true" />}>
+        <Construct spec={spec} />
+      </Suspense>
+    )
   if (spec.compare) return <Compare spec={spec} sides={spec.compare} />
   if (spec.challenge) return <Challenge spec={spec} />
   return <Shown spec={spec} />

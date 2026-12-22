@@ -15,6 +15,7 @@ const KINDS: Record<string, ComponentType<{ spec: never }>> = {
 }
 
 export function FigureByKind({ spec }: { spec: FigureSpec }) {
-  const Kind = (spec.kind ? KINDS[spec.kind] : Automaton) as ComponentType<{ spec: FigureSpec }> | undefined
-  return Kind ? <Kind spec={spec} /> : null
+  // MachineFigure draws automata and the constructions on them (motion/nfa); the build has refused any other kind.
+  const Kind = ((spec.kind && KINDS[spec.kind]) || Automaton) as ComponentType<{ spec: FigureSpec }>
+  return <Kind spec={spec} />
 }
