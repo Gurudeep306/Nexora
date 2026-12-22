@@ -13,9 +13,14 @@ import { VizScene } from '@/viz/VizScene'
 import { buildFrames, pickLayout } from '@/viz/frames'
 import { MachineFigure } from '@/motion/automata/MachineFigure'
 import type { MachineSpec } from '@/motion/automata/spec'
+import { PatternFigure } from '@/motion/regular/PatternFigure'
+import type { PatternSpec } from '@/motion/regular/spec'
 
 // Automata figures (content/gate-notes/<subject>/machines/<name>.json).
 const MACHINES = import.meta.glob('../../../../content/gate-notes/*/machines/*.json', { import: 'default' })
+
+// Regular-or-not figures (content/gate-notes/<subject>/patterns/<name>.json).
+const PATTERNS = import.meta.glob('../../../../content/gate-notes/*/patterns/*.json', { import: 'default' })
 
 // Notes scenes (content/gate-notes/<subject>/viz/<name>.json), loaded only here.
 const SCENES = import.meta.glob('../../../../content/gate-notes/*/viz/*.json', { import: 'default' })
@@ -36,6 +41,7 @@ const SCENES = import.meta.glob('../../../../content/gate-notes/*/viz/*.json', {
  *                                 in the layout a lesson picks at that width
  *   /viz-lab?machine=toc          every automaton figure of a subject
  *   /viz-lab?machine=toc/contains one automaton figure
+ *   /viz-lab?pattern=toc          every regular-or-not figure (…=toc/<name> for one)
  */
 export default function VizLab() {
   const q = new URLSearchParams(window.location.search)
@@ -43,6 +49,8 @@ export default function VizLab() {
   if (scene && q.get('frames')) return <SceneFrames scene={scene} width={Number(q.get('w')) || 598} />
   const machine = q.get('machine')
   if (machine) return <MachineLab path={machine} />
+  const pattern = q.get('pattern')
+  if (pattern) return <PatternLab path={pattern} />
   if (scene) return <SceneLab scene={scene} />
   return <AlgoLab q={q} />
 }
@@ -61,6 +69,26 @@ function MachineLab({ path }: { path: string }) {
         <section key={name} data-machine={name} className="min-w-0">
           <h2 className="mb-3">{spec.title}</h2>
           <MachineFigure spec={spec} />
+        </section>
+      ))}
+    </main>
+  )
+}
+
+function PatternLab({ path }: { path: string }) {
+  const [specs, setSpecs] = useState<[string, PatternSpec][]>([])
+  useEffect(() => {
+    const [subject, name] = path.split('/')
+    const keys = Object.keys(PATTERNS).filter((k) => k.includes(`/gate-notes/${subject}/patterns/`) && (!name || name.split(',').some((n) => k.endsWith(`/${n}.json`))))
+    Promise.all(keys.sort().map(async (k) => [k.split('/').pop()!.replace('.json', ''), (await PATTERNS[k]()) as PatternSpec] as [string, PatternSpec])).then(setSpecs)
+  }, [path])
+  return (
+    <main className="mx-auto grid max-w-3xl gap-12 p-4">
+      <h1 className="font-display text-2xl">Regular or not · {path}</h1>
+      {specs.map(([name, spec]) => (
+        <section key={name} data-pattern={name} className="min-w-0">
+          <h2 className="mb-3">{spec.title}</h2>
+          <PatternFigure spec={spec} />
         </section>
       ))}
     </main>

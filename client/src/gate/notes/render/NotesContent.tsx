@@ -18,6 +18,7 @@ import { cn } from '@/lib/utils'
 import { VizBlock } from '@/viz/VizBlock'
 import type { VizSpec } from '@/viz/schema'
 import type { MachineSpec } from '@/motion/automata/spec'
+import type { PatternSpec } from '@/motion/regular/spec'
 import { mathLabelled } from '@/learn/mathLabelled'
 import type { BlockName, DirectiveNode, Inline, Node, NotesSubject, PracticeQuestion, PyqLink } from '../types'
 import { PracticeEmbed } from './PracticeEmbed'
@@ -28,6 +29,7 @@ import { domId } from './ids'
 
 const PyqEmbed = lazy(() => import('./PyqEmbed'))
 const MachineFigure = lazy(() => import('@/motion/automata/MachineFigure').then((m) => ({ default: m.MachineFigure })))
+const PatternFigure = lazy(() => import('@/motion/regular/PatternFigure').then((m) => ({ default: m.PatternFigure })))
 
 export interface NotesContext {
   subject: NotesSubject
@@ -36,6 +38,8 @@ export interface NotesContext {
   viz: Record<string, VizSpec>
   /** Automata figures by name (:::machine). */
   machines?: Record<string, MachineSpec>
+  /** Regular-or-not figures by name (:::pattern). */
+  patterns?: Record<string, PatternSpec>
   pyqTopics: string[]
   /** Year, marks and type of each past question, for the folded rows. */
   pyqLinks?: PyqLink[]
@@ -420,6 +424,7 @@ const BLOCK_RENDERERS: Record<BlockName, (p: BlockProps) => ReactNode> = {
   practice: ({ node }) => <PracticeSlot node={node} />,
   viz: ({ node }) => <VizSlot node={node} />,
   machine: ({ node }) => <MachineSlot node={node} />,
+  pattern: ({ node }) => <PatternSlot node={node} />,
   lab: ({ node }) => <LabSlot node={node} />,
   table: ({ node, children }) => (
     <Frame node={node} as="figure" icon="grid" kicker="Table" title={label(node, 'title')}>
@@ -664,6 +669,24 @@ function MachineSlot({ node }: { node: DirectiveNode }) {
       </p>
       <Suspense fallback={<div className="nb-machine-wait" aria-busy="true" />}>
         <MachineFigure spec={spec} />
+      </Suspense>
+    </div>
+  )
+}
+
+function PatternSlot({ node }: { node: DirectiveNode }) {
+  const ctx = useNotes()
+  const did = useDomId()
+  const spec = ctx?.patterns?.[node.attrs.spec!]
+  if (!spec) return null
+  return (
+    <div id={did(node.id)} data-block="pattern" data-block-id={node.id} data-depth={node.depth} className="nb nb-viz nr-figure nb-machine">
+      <p className="nr-figure-label">
+        <span className="nr-fig-no" />
+        {spec.title}
+      </p>
+      <Suspense fallback={<div className="nb-machine-wait" aria-busy="true" />}>
+        <PatternFigure spec={spec} />
       </Suspense>
     </div>
   )

@@ -187,6 +187,7 @@ function view(doc) {
       practice: Object.fromEntries(l.practice.map((q) => [q, doc.practice[q]]).filter(([, q]) => q)),
       viz: Object.fromEntries(l.viz.map((v) => [v, doc.viz[v]]).filter(([, v]) => v)),
       ...(l.machines ? { machines: Object.fromEntries(l.machines.map((v) => [v, doc.machines?.[v]]).filter(([, v]) => v)) } : {}),
+      ...(l.patterns ? { patterns: Object.fromEntries(l.patterns.map((v) => [v, doc.patterns?.[v]]).filter(([, v]) => v)) } : {}),
       prev: brief(order[i - 1]),
       next: brief(order[i + 1]),
     });
