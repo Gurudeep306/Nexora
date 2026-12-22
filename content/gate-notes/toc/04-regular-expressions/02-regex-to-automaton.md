@@ -42,7 +42,7 @@ $r^*$ becomes $r^+$ and $\varepsilon$ is lost.
 ::::example{#ex-thompson level="medium" title="Count the states" depth="quick"}
 How many states does this construction use for $(ab)^*b$?
 
-:::step{why="Start inside: two symbols joined end to end."}
+:::step{why="Each symbol has 2 states, and joining them shares one."}
 $ab$: $2 + 2 - 1 = 3$ states.
 :::
 
@@ -93,7 +93,7 @@ Which four $\varepsilon$-arrows does the construction add for $a^*$?
 Arrows in and out: start to a, and a to end.
 :::
 
-:::step{why="Now the two that make it a star."}
+:::step{why="The way back allows more rounds, and the way past allows none."}
 One back from the end of a to its beginning, one past it from start to end.
 :::
 
@@ -127,7 +127,7 @@ $2 + 6 - 1 = 7$.
 ::::example{#ex-thompson-nested view="row" level="gate" title="A star inside a star" adds="the construction never shortens for you" depth="quick"}
 How many states does the construction use for $(a^*+b)^*$, and is the inner star needed?
 
-:::step{why="Go from the inside out."}
+:::step{why="A symbol costs 2 states, and every union and every star adds 2 more."}
 $a^*$: 4. Union with b: $4 + 2 + 2 = 8$. Outer star: 10.
 :::
 
@@ -165,11 +165,11 @@ You must recognise a machine for $b^*ab^*$ among four. Which strings do you try 
 `a` must be accepted.
 :::
 
-:::step{why="Use each star alone, once in front and once behind."}
+:::step{why="Each star may write a symbol while the other stays empty."}
 `ba` and `ab` must be accepted.
 :::
 
-:::step{why="Now break the condition in the smallest way."}
+:::step{why="The expression writes exactly one a, so no a and two a's are both wrong."}
 $\varepsilon$ and `aa` must be rejected.
 :::
 
@@ -196,7 +196,7 @@ Which of the four machines accepts $(ab)^*$? Choose your test strings before you
 $\varepsilon$ must be accepted. This drops every machine whose start does not accept.
 :::
 
-:::step{why="Now a half round and a full round."}
+:::step{why="`a` is only half a round, and `ab` is a full one."}
 `a` must be rejected and `ab` accepted.
 :::
 
@@ -234,7 +234,7 @@ Which of the four machines accepts $(a+b)^*a$? Choose your test strings before y
 `a` satisfies all three, so it drops nothing.
 :::
 
-:::step{why="Put the a at one place only."}
+:::step{why="With the a at one end only, the look-alike conditions give different answers."}
 `ba` ends with a but does not start with it. `ab` starts with it but does not end with it.
 :::
 
@@ -273,7 +273,7 @@ How many states does the smallest complete DFA for $b^*a(a+b)$ have?
 Start: $b^*a(a+b)$. After b the same is still to come. After a only $a+b$ is.
 :::
 
-:::step{why="Follow the new answer until nothing new appears."}
+:::step{why="$a+b$ writes exactly one symbol, and nothing may follow it."}
 From $a+b$ any symbol leaves $\varepsilon$. From $\varepsilon$ any symbol leaves nothing.
 :::
 
@@ -293,7 +293,7 @@ If the shortest string has length n, the smallest DFA has at least $n+1$ states.
 ::::example{#ex-direct-word view="row" level="easy" title="A single word" adds="a single word needs two states more than its length" depth="quick"}
 How many states does the smallest complete DFA for the one string `ab` have?
 
-:::step{why="Ask what may still come after each prefix."}
+:::step{why="Prefixes with different endings still to come need different states."}
 After $\varepsilon$: `ab`. After a: b. After `ab`: only $\varepsilon$.
 :::
 

@@ -50,7 +50,7 @@ your sentence on the shortest strings.
 ::::example{#ex-read level="easy" title="Fixed symbols between free parts" depth="quick"}
 Describe $(0+1)^*1(0+1)^*0$ in words.
 
-:::step{why="Free parts say nothing, so look only at what is fixed."}
+:::step{why="Free parts say nothing, so only the fixed symbols matter."}
 A fixed 1 somewhere, and a fixed 0 at the very end.
 :::
 
@@ -78,7 +78,7 @@ Describe $a^*b^*$ in words.
 First all a's, then all b's.
 :::
 
-:::step{why="Say it as a condition on neighbours, because options are written like that."}
+:::step{why="Behind the first b only more b's can follow."}
 No b stands directly before an a, so `ba` never appears.
 :::
 
@@ -93,7 +93,7 @@ All strings without `ba` inside. $\varepsilon$, `aa` and `b` belong to it, becau
 ::::example{#ex-read-pairs view="row" level="medium" title="Two at a time" adds="a star can count: one round writes two of a symbol" depth="quick"}
 Describe $b^*(ab^*ab^*)^*$ in words.
 
-:::step{why="Count what one round of the outer star must bring."}
+:::step{why="One round of the outer star writes two fixed a's, and each inner star adds only b's."}
 Each round brings exactly two a's, and any number of b's.
 :::
 
@@ -116,7 +116,7 @@ Describe $((a+b)(a+b))^*a$ in words.
 The star part makes every string of even length.
 :::
 
-:::step{why="Now add the fixed symbol."}
+:::step{why="The star part has even length, and the fixed a behind it adds one symbol."}
 Even length plus one a at the end.
 :::
 
@@ -131,11 +131,11 @@ All strings of odd length that end with a.
 ::::example{#ex-read-follow view="row" level="gate" title="What must follow a 1?" adds="a block ties one symbol to the next" depth="quick"}
 Describe $(0+10)^*$ in words.
 
-:::step{why="Look at the blocks. A 1 exists only inside `10`."}
+:::step{why="A 1 exists only inside the block `10`."}
 Every 1 brings a 0 directly behind it.
 :::
 
-:::step{why="Check the reverse too: can every such string be cut?"}
+:::step{why="The reverse needs a proof too: every such string must split into the two blocks."}
 Cut `10` at each 1. Everything left is a single 0.
 :::
 
@@ -154,7 +154,7 @@ Why does $a(a+b)^*a + a$ need its last part?
 It makes every string of length 2 or more that starts and ends with a.
 :::
 
-:::step{why="Ask whether a shorter string fits the same sentence."}
+:::step{why="The first part always writes two separate a's, so it misses the string of length 1."}
 `a` starts with a and ends with a, but one symbol cannot fill two places.
 :::
 
@@ -193,11 +193,11 @@ Options often miss strings that start with 0, end with 0, or have no 1 at all. T
 ::::example{#ex-write level="medium" title="Every a is followed by bb" depth="quick"}
 Write an expression over $\{a,b\}$ in which every a is directly followed by two b's.
 
-:::step{why="Cut before each a and see which blocks can exist."}
+:::step{why="Every a must bring its own two b's, and other b's are free."}
 A block is a lone b, or an a that brings its two b's: `abb`.
 :::
 
-:::step{why="Blocks may come in any order, so choose again in each round."}
+:::step{why="Blocks may come in any order, so each round chooses again."}
 Union inside, star outside.
 :::
 
@@ -257,7 +257,7 @@ $a(a+b)^*b$. The shortest string is `ab`.
 ::::example{#ex-write-second-last view="row" level="easy" title="A place counted from the end" adds="a place counted from the end needs free symbols behind it" depth="quick"}
 Write an expression for “the second symbol from the end is 0”.
 
-:::step{why="Count from the end: one symbol stands behind the fixed one."}
+:::step{why="The second symbol from the end has exactly one symbol behind it."}
 0, then one free symbol: $0(0+1)$.
 :::
 
@@ -276,7 +276,7 @@ $(0+1)^*0(0+1)$. For the n-th symbol from the end, $n-1$ free symbols stand behi
 ::::example{#ex-write-at-most view="row" level="medium" title="At most two 1s" adds="“at most” means a symbol that may be missing" depth="quick"}
 Write an expression for “at most two 1s”.
 
-:::step{why="Start with exactly two and ask which part may be missing."}
+:::step{why="“At most two” is “exactly two” with some of the 1s left out."}
 $0^*\,1\,0^*\,1\,0^*$, and each 1 may be missing.
 :::
 
@@ -450,7 +450,7 @@ $(a+b)^*$: every string over $\{a,b\}$.
 ::::example{#ex-short-extra view="row" level="medium" title="A block that can be built" adds="a block that other blocks can build adds nothing" depth="quick"}
 Shorten $(a+ab+b+bba)^*$.
 
-:::step{why="Ask of each block: can the other blocks build it?"}
+:::step{why="The blocks a and b alone can already build both."}
 `ab` is an a-round and then a b-round. `bba` is three rounds.
 :::
 
@@ -469,7 +469,7 @@ $(a+b)^*$
 ::::example{#ex-short-long view="row" level="gate" title="Five rules in one line" adds="several rules in one expression, and in which order" depth="quick"}
 Shorten $(a^*b^*)^*(\varepsilon+\varnothing b) + aa$.
 
-:::step{why="Work inside the brackets first."}
+:::step{why="A concatenation with $\varnothing$ makes no string, and $\varepsilon$ changes nothing."}
 $\varnothing b = \varnothing$, so the second bracket is $\varepsilon$ and vanishes.
 :::
 
@@ -558,7 +558,7 @@ Different. `ab` is only on the right. The left side is a proper subset.
 ::::example{#ex-same-shift view="row" level="medium" title="Move the brackets" adds="two different cuts of the same string prove equality" depth="quick"}
 Is $(ab)^*a$ the same as $a(ba)^*$?
 
-:::step{why="Write out two rounds on each side."}
+:::step{why="Two rounds on each side write the same symbols, only cut at other places."}
 `ab ab a` and `a ba ba`: both are `ababa`.
 :::
 
@@ -581,7 +581,7 @@ How are $a^*b^*$ and $b^*a^*$ related?
 `ab` is only on the left.
 :::
 
-:::step{why="You need a second witness for the other direction."}
+:::step{why="The other direction needs its own witness."}
 `ba` is only on the right.
 :::
 
@@ -619,7 +619,7 @@ Is $(a^*b)^*$ the same as $\varepsilon + (a+b)^*b$?
 A string that is not empty ends with b.
 :::
 
-:::step{why="Now the reverse: cut any string that ends with b behind every b."}
+:::step{why="A string that ends with b can be cut behind every b, and nothing is left over."}
 Each piece is some a's and one b: one round.
 :::
 
@@ -672,7 +672,7 @@ Find the shortest string over $\{a,b\}$ that $a^*(ba)^*b^*$ cannot make.
 Length 0 and 1 are fine. Length 2: `aa`, `ab`, `ba`, `bb` are all fine.
 :::
 
-:::step{why="After (ba)* only b's may follow, so try to force one more a."}
+:::step{why="After (ba)* only b's may follow, so one more a cannot be written."}
 `baa` needs an a after `ba` that is not part of another `ba`.
 :::
 
@@ -734,7 +734,7 @@ Find the shortest string that $a^*b^* + b^*a^*$ cannot make.
 The first part misses strings with `ba`. The second misses strings with `ab`.
 :::
 
-:::step{why="Find the shortest string that has both."}
+:::step{why="The shortest string with both lets them overlap in one symbol."}
 `ba` and `ab` can share a symbol: `aba` and `bab`.
 :::
 
@@ -749,7 +749,7 @@ Length 3: `aba` or `bab`.
 ::::example{#ex-miss-word view="row" level="gate" title="The gap is the condition" adds="the first gap tells you the condition" depth="quick"}
 Find the shortest string that $(b+ab+aab)^*(\varepsilon+a+aa)$ cannot make.
 
-:::step{why="Look at how many a's can stand together."}
+:::step{why="Each round ends with b, so a's from two rounds never touch."}
 Inside: at most 2 before a b. At the end: at most 2.
 :::
 
@@ -845,11 +845,11 @@ $1 + 2 + 3 + 4 = 10$.
 ::::example{#ex-count-outside view="row" level="medium" title="Count the other side" adds="count the simple side and take it away from all" depth="quick"}
 How many strings over $\{a,b\}$ of length at most 4 are **not** in $a^*b^*$?
 
-:::step{why="Count the strings inside, because their shape is simple."}
+:::step{why="A string inside is a's and then b's, so the place of the change fixes it."}
 For length n choose where the b's begin: $n+1$ ways. $1+2+3+4+5 = 15$.
 :::
 
-:::step{why="Take them away from all strings."}
+:::step{why="The strings outside are all strings without the ones inside."}
 There are $2^5 - 1 = 31$ strings of length at most 4.
 :::
 
@@ -883,11 +883,11 @@ $10 + 10 - 7 = 13$.
 ::::example{#ex-count-neither view="row" level="gate" title="In neither of two" adds="“neither, nor” turned into one condition" depth="quick"}
 How many strings of length at most 3 are neither in $(a+b)^*a$ nor in $a(a+b)^*$?
 
-:::step{why="Turn “neither” into one condition."}
+:::step{why="Over two symbols, a string that is not empty and does not end with a ends with b."}
 Not ending with a and not starting with a: it starts and ends with b, or it is empty.
 :::
 
-:::step{why="Count that condition for each length."}
+:::step{why="These are all strings up to length 3 that fit the condition."}
 $\varepsilon$, `b`, `bb`, and `bab`, `bbb`.
 :::
 
@@ -927,7 +927,7 @@ How many strings of length 7 does $(00+111)^*$ make?
 $f(n) = f(n-2) + f(n-3)$, and $f(0) = 1$, $f(1) = 0$, $f(2) = 1$.
 :::
 
-:::step{why="Fill the row from the left. Nothing has to be listed."}
+:::step{why="Each value uses only earlier ones, so no string has to be listed."}
 $f(3) = 1$, $f(4) = 1$, $f(5) = 2$, $f(6) = 2$
 :::
 
@@ -966,7 +966,7 @@ How many strings of length 6 does $(0+100)^*$ make?
 $f(n) = f(n-1) + f(n-3)$, with $f(0) = f(1) = f(2) = 1$.
 :::
 
-:::step{why="Fill the row."}
+:::step{why="Each value adds the counts one place and three places back."}
 $f(3) = 2$, $f(4) = 3$, $f(5) = 4$
 :::
 
@@ -985,7 +985,7 @@ How many strings of length 7 does $(1+0001)^*$ make?
 $f(0)$ to $f(3)$ are all 1.
 :::
 
-:::step{why="From there on add $f(n-4)$."}
+:::step{why="From length 4 on the long block fits, so $f(n-4)$ is added."}
 $f(4) = 2$, $f(5) = 3$, $f(6) = 4$
 :::
 
@@ -1000,7 +1000,7 @@ $f(7) = f(6) + f(3) = 5$.
 ::::example{#ex-blocks-twice view="row" level="gate" title="When the sum is wrong" adds="the sum is wrong when a string has two cuts" depth="quick"}
 How many strings of length 4 does $(0+00)^*$ make?
 
-:::step{why="The rule would add: $f(2) = f(1) + f(0) = 2$. List length 2 to check."}
+:::step{why="The rule would give $f(2) = f(1) + f(0) = 2$, and a list of length 2 shows if that is true."}
 There is only one string, `00`.
 :::
 

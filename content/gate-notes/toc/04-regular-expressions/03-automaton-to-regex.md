@@ -47,7 +47,7 @@ Nothing leaves C. Write the expression.
 A to A: $10^*1$. A to C: $10^*0$.
 :::
 
-:::step{why="A now has a loop. Go round it as often as you like, then leave."}
+:::step{why="A now has a loop, which may be used any number of times before leaving."}
 Loop with a star, then the way out.
 :::
 
@@ -71,7 +71,7 @@ A loops on b and goes to B on a. B accepts and loops on a and b. Write the expre
 Loop at A, the arrow, loop at B.
 :::
 
-:::step{why="Write each loop with a star."}
+:::step{why="A loop may be used any number of times, so it is a star."}
 $b^*$, then a, then $(a+b)^*$.
 :::
 
@@ -90,7 +90,7 @@ A loops on b and goes to B on a. B loops on a and goes back to A on b. B accepts
 $b + aa^*b$
 :::
 
-:::step{why="After any number of round trips, go to B and stay there."}
+:::step{why="After the round trips, one a leads to B, and the loop there adds more a's."}
 $aa^*$
 :::
 
@@ -124,7 +124,7 @@ $((a+b)(a+b))^*$: all strings of even length.
 ::::example{#ex-remove-ring view="row" level="gate" title="A ring of three" adds="a round trip through two other states" depth="quick"}
 Three states in a ring: a goes to the next one, b stays. The start accepts. Write the expression.
 
-:::step{why="Keep the start for last. The round trip goes through both other states."}
+:::step{why="The round trip goes through both other states, and each has a loop on b."}
 a, then b's, then a, then b's, then a.
 :::
 
@@ -192,7 +192,7 @@ An expression has no “not”. A DFA has: **swap accepting and other states**, 
 ::::example{#ex-avoid level="gate" title="Never abb" depth="quick"}
 Write an expression for all strings over $\{a,b\}$ without `abb`.
 
-:::step{why="Build the DFA that finds abb, and swap. The state that found it becomes dead."}
+:::step{why="In the DFA that finds `abb`, the swap makes the state that found it dead."}
 States: no a yet, latest is a, latest is `ab`. All three accept.
 :::
 
@@ -216,7 +216,7 @@ If k a's in a row are forbidden, let each b close a run of at most $k-1$ a's. Pu
 ::::example{#ex-avoid-double view="row" level="easy" title="No bb" adds="a forbidden pair becomes a block and a loose end" depth="quick"}
 Write an expression for all strings over $\{a,b\}$ without `bb`.
 
-:::step{why="Swap the DFA that finds `bb`. The state that found it is dead."}
+:::step{why="In the DFA that finds `bb`, the swap makes the state that found it dead."}
 Two states are left: latest is not b, latest is b.
 :::
 
@@ -235,7 +235,7 @@ $(a+ba)^*(\varepsilon+b)$
 ::::example{#ex-avoid-start view="row" level="medium" title="Does not start with ab" adds="escape early, then everything is free" depth="quick"}
 Write an expression for all strings over $\{a,b\}$ that do not start with `ab`.
 
-:::step{why="List the ways to escape in the first two symbols."}
+:::step{why="The first two symbols alone decide whether a string starts with `ab`."}
 Stop early: $\varepsilon$ or a. Or begin with b, or with `aa`.
 :::
 
@@ -258,7 +258,7 @@ Write an expression for all strings over $\{a,b\}$ that do not end in `ab`.
 The string so far ends in a, or it ends in neither a nor `ab`.
 :::
 
-:::step{why="Say it by the last symbols."}
+:::step{why="The last two symbols decide, and a string shorter than two is always allowed."}
 Ends in a, ends in `bb`, or is too short: $\varepsilon$ or b.
 :::
 
@@ -315,11 +315,11 @@ For $X = XP + Q$ the answer is $X = QP^*$. The star stands where the $X$ stood.
 ::::example{#ex-equations level="medium" title="Two equations" depth="quick"}
 Solve $X = aX + bY$ and $Y = aY + \varepsilon$.
 
-:::step{why="Start with an equation that uses only itself."}
+:::step{why="Y uses only itself, so the rule fits at once."}
 $Y = a^*\varepsilon = a^*$
 :::
 
-:::step{why="Substitute, and the first equation has the same shape."}
+:::step{why="With Y put in, the first equation has the shape of the rule."}
 $X = aX + ba^*$, so $P = a$ and $Q = ba^*$.
 :::
 
@@ -346,7 +346,7 @@ $P^{n+1}X$ are longer than $n$. So $w \in P^*Q$. In the same way $P^iQ \subseteq
 ::::example{#ex-eq-one view="row" level="easy" title="One line" adds="the shortest use of the rule, with its check" depth="quick"}
 Solve $X = aX + b$.
 
-:::step{why="Read it as a machine: loop on a, or leave with b."}
+:::step{why="The machine loops on a and leaves with b."}
 $P = a$ and $Q = b$.
 :::
 
@@ -365,11 +365,11 @@ $X = a^*b$. Check: $a \cdot a^*b + b = a^*b$.
 ::::example{#ex-eq-longer view="row" level="medium" title="A trip through Y" adds="the loop P can be a whole trip" depth="quick"}
 Solve $X = aY + b$ and $Y = bX$.
 
-:::step{why="Put Y into the first line."}
+:::step{why="Y is $bX$, so $aY$ becomes $abX$."}
 $X = abX + b$
 :::
 
-:::step{why="Now the loop is a whole trip, not one symbol."}
+:::step{why="The loop is now a whole trip `ab`, not one symbol."}
 $P = ab$ and $Q = b$.
 :::
 
@@ -384,15 +384,15 @@ $X = (ab)^*b$. It makes `b`, `abb` and `ababb`.
 ::::example{#ex-eq-two-loops view="row" level="gate" title="Both lines call each other" adds="two lines that call each other" depth="quick"}
 Solve $X = aX + bY$ and $Y = aX + bY + \varepsilon$.
 
-:::step{why="Solve Y first. Its own loop is b, and the rest is $aX + \varepsilon$."}
+:::step{why="In the second line the loop of Y is b, and the rest is $aX + \varepsilon$."}
 $Y = b^*(aX+\varepsilon)$
 :::
 
-:::step{why="Substitute and sort by X."}
+:::step{why="With Y put in, the terms with X join into one loop."}
 $X = (a + bb^*a)X + bb^*$
 :::
 
-:::step{why="Now the rule fits once more."}
+:::step{why="X stands on both sides again, so the rule fits once more."}
 $X = (a+bb^*a)^*bb^*$
 :::
 
@@ -422,7 +422,7 @@ states and keep the start state for last, so the answer is one big star.
 ::::example{#ex-divisible level="gate" title="Test the options with numbers" depth="quick"}
 Can $(0 + 1(01^*0)^*1)^*$ make 9 and 21, which are divisible by 3?
 
-:::step{why="Each trip leaves remainder 0 and comes back. Cut the string where the remainder is 0."}
+:::step{why="Each trip leaves remainder 0 and comes back, so the cuts are where the remainder is 0."}
 9 is `1001`: 1, then `00`, then 1. One trip.
 :::
 
@@ -458,7 +458,7 @@ Write an expression for the binary numbers divisible by 2, with $\varepsilon$ as
 The new remainder is the last bit.
 :::
 
-:::step{why="Accept at remainder 0: nothing read, or the last bit is 0."}
+:::step{why="Remainder 0 means that nothing was read, or that the last bit is 0."}
 $\varepsilon$ or $(0+1)^*0$
 :::
 
@@ -496,7 +496,7 @@ Write an expression for the binary numbers with remainder 2 when divided by 3.
 Come back to remainder 0 as often as you like: $(0+1(01^*0)^*1)^*$.
 :::
 
-:::step{why="Then leave for good: 1 to remainder 1, round trips there, and 0 to remainder 2."}
+:::step{why="1 leads to remainder 1, round trips stay there, and 0 leads to remainder 2."}
 $1(01^*0)^*\,0$, and then the loop $1^*$ at remainder 2.
 :::
 
