@@ -1,0 +1,8 @@
+{
+ "kind": "pushdown",
+ "title": "One good value of m, one string",
+ "hint": "The shape is fixed: first a’s, then b’s. So for one length, the only choice is m.",
+ "show": "count",
+ "rule": "at-most",
+ "length": 6
+}

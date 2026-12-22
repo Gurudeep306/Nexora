@@ -1,0 +1,16 @@
+{
+  "kind": "grammar",
+  "view": "cyk",
+  "title": "Fill the table from the bottom",
+  "hint": "A dash means that no variable can make that piece.",
+  "rules": [
+    "S → AB | SS",
+    "B → SB | b",
+    "A → a"
+  ],
+  "tries": [
+    "aabb",
+    "abab",
+    "abba"
+  ]
+}

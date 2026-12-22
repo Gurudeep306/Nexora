@@ -1,0 +1,22 @@
+{
+ "kind": "matching",
+ "figure": "pairs",
+ "title": "Do the arcs cross?",
+ "hint": "Press the conditions to change the language. Every arc joins two symbols that must be matched.",
+ "syms": [
+  "a",
+  "b",
+  "c",
+  "d"
+ ],
+ "pairs": [
+  [
+   0,
+   3
+  ],
+  [
+   1,
+   2
+  ]
+ ]
+}

@@ -12,7 +12,8 @@
   "rankTitle": "Automata Tamer",
   "gate": {
     "pyqSubject": "toc",
-    "notesSubject": "toc"
+    "notesSubject": "toc",
+    "syllabus": "gate-cs"
   },
   "zones": [
     {
@@ -70,7 +71,10 @@
       "lessons": [
         "strings-languages"
       ],
-      "xpReward": 50
+      "xpReward": 50,
+      "syllabus": [
+        "gate-cs:toc.regular-expressions-and-finite-automata"
+      ]
     },
     {
       "id": "finite-automata",
@@ -101,9 +105,13 @@
       ],
       "lessons": [
         "dfa",
-        "dfa-design"
+        "dfa-design",
+        "machines-with-output"
       ],
-      "xpReward": 50
+      "xpReward": 50,
+      "syllabus": [
+        "gate-cs:toc.regular-expressions-and-finite-automata"
+      ]
     },
     {
       "id": "nfa",
@@ -132,7 +140,15 @@
         "subset",
         "epsilon"
       ],
-      "xpReward": 50
+      "xpReward": 50,
+      "lessons": [
+        "nfa",
+        "epsilon-nfa",
+        "subset-construction"
+      ],
+      "syllabus": [
+        "gate-cs:toc.regular-expressions-and-finite-automata"
+      ]
     },
     {
       "id": "dfa-minimization",
@@ -160,7 +176,14 @@
         "myhill",
         "equivalence"
       ],
-      "xpReward": 50
+      "xpReward": 50,
+      "lessons": [
+        "minimise-dfa",
+        "myhill-nerode"
+      ],
+      "syllabus": [
+        "gate-cs:toc.regular-expressions-and-finite-automata"
+      ]
     },
     {
       "id": "product-automata",
@@ -187,7 +210,13 @@
         "product",
         "counting"
       ],
-      "xpReward": 50
+      "xpReward": 50,
+      "lessons": [
+        "product-and-complement"
+      ],
+      "syllabus": [
+        "gate-cs:toc.regular-expressions-and-finite-automata"
+      ]
     },
     {
       "id": "regular-expressions",
@@ -215,7 +244,15 @@
         "regular expression",
         "state-elimination"
       ],
-      "xpReward": 80
+      "xpReward": 80,
+      "lessons": [
+        "regex",
+        "regex-to-automaton",
+        "automaton-to-regex"
+      ],
+      "syllabus": [
+        "gate-cs:toc.regular-expressions-and-finite-automata"
+      ]
     },
     {
       "id": "regular-languages",
@@ -239,7 +276,13 @@
       "pyqTopics": [
         "toc/regular"
       ],
-      "xpReward": 80
+      "xpReward": 80,
+      "lessons": [
+        "is-it-regular"
+      ],
+      "syllabus": [
+        "gate-cs:toc.regular-and-context-free-languages-pumpi"
+      ]
     },
     {
       "id": "regular-closure",
@@ -267,7 +310,13 @@
         "closure",
         "complement"
       ],
-      "xpReward": 80
+      "xpReward": 80,
+      "lessons": [
+        "closure-regular"
+      ],
+      "syllabus": [
+        "gate-cs:toc.regular-and-context-free-languages-pumpi"
+      ]
     },
     {
       "id": "pumping-lemma-regular",
@@ -295,7 +344,13 @@
         "pumping",
         "prime"
       ],
-      "xpReward": 80
+      "xpReward": 80,
+      "lessons": [
+        "pumping-lemma"
+      ],
+      "syllabus": [
+        "gate-cs:toc.regular-and-context-free-languages-pumpi"
+      ]
     },
     {
       "id": "string-operations",
@@ -326,7 +381,13 @@
         "quotient",
         "homomorph"
       ],
-      "xpReward": 80
+      "xpReward": 80,
+      "lessons": [
+        "closure-regular"
+      ],
+      "syllabus": [
+        "gate-cs:toc.regular-and-context-free-languages-pumpi"
+      ]
     },
     {
       "id": "cfg",
@@ -355,7 +416,13 @@
         "CFG",
         "language-of"
       ],
-      "xpReward": 110
+      "xpReward": 110,
+      "lessons": [
+        "grammars"
+      ],
+      "syllabus": [
+        "gate-cs:toc.context-free-grammars-and-push-down-auto"
+      ]
     },
     {
       "id": "regular-grammars",
@@ -385,7 +452,14 @@
         "dfa-to-grammar",
         "linear"
       ],
-      "xpReward": 110
+      "xpReward": 110,
+      "lessons": [
+        "regular-grammars"
+      ],
+      "syllabus": [
+        "gate-cs:toc.context-free-grammars-and-push-down-auto",
+        "gate-cs:toc.regular-and-context-free-languages-pumpi"
+      ]
     },
     {
       "id": "ambiguity",
@@ -411,7 +485,13 @@
       "pyqTags": [
         "ambig"
       ],
-      "xpReward": 110
+      "xpReward": 110,
+      "lessons": [
+        "ambiguity"
+      ],
+      "syllabus": [
+        "gate-cs:toc.context-free-grammars-and-push-down-auto"
+      ]
     },
     {
       "id": "normal-forms",
@@ -439,7 +519,14 @@
         "gnf",
         "derivation"
       ],
-      "xpReward": 110
+      "xpReward": 110,
+      "lessons": [
+        "normal-forms",
+        "cyk"
+      ],
+      "syllabus": [
+        "gate-cs:toc.context-free-grammars-and-push-down-auto"
+      ]
     },
     {
       "id": "pushdown-automata",
@@ -467,7 +554,14 @@
         "pda",
         "PDA"
       ],
-      "xpReward": 140
+      "xpReward": 140,
+      "lessons": [
+        "pda",
+        "cfg-and-pda"
+      ],
+      "syllabus": [
+        "gate-cs:toc.context-free-grammars-and-push-down-auto"
+      ]
     },
     {
       "id": "dpda-dcfl",
@@ -495,7 +589,14 @@
         "DPDA",
         "dcfl"
       ],
-      "xpReward": 140
+      "xpReward": 140,
+      "lessons": [
+        "dpda"
+      ],
+      "syllabus": [
+        "gate-cs:toc.context-free-grammars-and-push-down-auto",
+        "gate-cs:toc.regular-and-context-free-languages-pumpi"
+      ]
     },
     {
       "id": "cfl-closure",
@@ -522,7 +623,13 @@
         "closure",
         "intersection"
       ],
-      "xpReward": 140
+      "xpReward": 140,
+      "lessons": [
+        "closure-cfl"
+      ],
+      "syllabus": [
+        "gate-cs:toc.regular-and-context-free-languages-pumpi"
+      ]
     },
     {
       "id": "pumping-lemma-cfl",
@@ -551,7 +658,14 @@
         "context",
         "CFL"
       ],
-      "xpReward": 140
+      "xpReward": 140,
+      "lessons": [
+        "is-it-context-free",
+        "cfl-pumping"
+      ],
+      "syllabus": [
+        "gate-cs:toc.regular-and-context-free-languages-pumpi"
+      ]
     },
     {
       "id": "turing-machines",
@@ -581,7 +695,14 @@
         "enumerat",
         "machine"
       ],
-      "xpReward": 170
+      "xpReward": 170,
+      "lessons": [
+        "turing-machine",
+        "tm-variants"
+      ],
+      "syllabus": [
+        "gate-cs:toc.turing-machines-and-undecidability"
+      ]
     },
     {
       "id": "recursive-re",
@@ -611,7 +732,13 @@
         "complement",
         "closure"
       ],
-      "xpReward": 170
+      "xpReward": 170,
+      "lessons": [
+        "decidable-recognisable"
+      ],
+      "syllabus": [
+        "gate-cs:toc.turing-machines-and-undecidability"
+      ]
     },
     {
       "id": "chomsky-hierarchy",
@@ -640,7 +767,14 @@
         "language classes",
         "hierarchy"
       ],
-      "xpReward": 170
+      "xpReward": 170,
+      "lessons": [
+        "chomsky-hierarchy"
+      ],
+      "syllabus": [
+        "gate-cs:toc.regular-and-context-free-languages-pumpi",
+        "gate-cs:toc.turing-machines-and-undecidability"
+      ]
     },
     {
       "id": "decidability",
@@ -667,7 +801,13 @@
       "pyqTags": [
         "decidab"
       ],
-      "xpReward": 200
+      "xpReward": 200,
+      "lessons": [
+        "decision-table"
+      ],
+      "syllabus": [
+        "gate-cs:toc.turing-machines-and-undecidability"
+      ]
     },
     {
       "id": "halting-reductions",
@@ -696,7 +836,16 @@
         "rice",
         "undecidab"
       ],
-      "xpReward": 200
+      "xpReward": 200,
+      "lessons": [
+        "halting",
+        "reductions",
+        "rice",
+        "post-correspondence"
+      ],
+      "syllabus": [
+        "gate-cs:toc.turing-machines-and-undecidability"
+      ]
     },
     {
       "id": "countability",
@@ -724,7 +873,36 @@
         "countab",
         "diagonal"
       ],
-      "xpReward": 200
+      "xpReward": 200,
+      "lessons": [
+        "countability"
+      ],
+      "syllabus": [
+        "gate-cs:toc.turing-machines-and-undecidability"
+      ]
+    },
+    {
+      "id": "toc-revision",
+      "zone": 6,
+      "name": "Revision and mixed tests",
+      "icon": "list",
+      "desc": "The closure and decidability tables, the path from a language to its class, and three timed tests.",
+      "summary": "You will be able to recall both tables from memory, name the class of a language, and finish a mixed GATE set in time.",
+      "topics": [
+        "The closure table",
+        "The decidability table",
+        "Naming the class of a language",
+        "Mixed tests with a clock"
+      ],
+      "kind": "concept",
+      "requires": [
+        "chomsky-hierarchy",
+        "halting-reductions"
+      ],
+      "lessons": [
+        "toc-revision"
+      ],
+      "xpReward": 50
     }
   ]
 }

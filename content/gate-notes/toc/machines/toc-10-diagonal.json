@@ -1,0 +1,6 @@
+{
+  "kind": "decide",
+  "title": "The list of languages that misses one",
+  "hint": "Step back to the start to see the list of strings first.",
+  "scene": "diagonal"
+}

@@ -17,8 +17,11 @@ import { ChevronDown } from '@/components/icon/lucide'
 import { cn } from '@/lib/utils'
 import { VizBlock } from '@/viz/VizBlock'
 import type { VizSpec } from '@/viz/schema'
-import type { MachineSpec } from '@/motion/automata/spec'
+import { FigureByKind } from '@/motion/FigureByKind'
+import type { FigureSpec } from '@/motion/figures'
 import type { StringsSpec } from '@/motion/strings/spec'
+import type { PatternSpec } from '@/motion/regular/spec'
+import type { RegexSpec } from '@/motion/regex/spec'
 import { mathLabelled } from '@/learn/mathLabelled'
 import type { BlockName, DirectiveNode, Inline, Node, NotesSubject, PracticeQuestion, PyqLink } from '../types'
 import { PracticeEmbed } from './PracticeEmbed'
@@ -29,9 +32,10 @@ import './question-row.css'
 import { domId } from './ids'
 
 const PyqEmbed = lazy(() => import('./PyqEmbed'))
-const MachineFigure = lazy(() => import('@/motion/automata/MachineFigure').then((m) => ({ default: m.MachineFigure })))
 const TimedTest = lazy(() => import('./TimedTest').then((m) => ({ default: m.TimedTest })))
 const StringsFigure = lazy(() => import('@/motion/strings/StringsFigure').then((m) => ({ default: m.StringsFigure })))
+const PatternFigure = lazy(() => import('@/motion/regular/PatternFigure').then((m) => ({ default: m.PatternFigure })))
+const RegexFigure = lazy(() => import('@/motion/regex/RegexFigure').then((m) => ({ default: m.RegexFigure })))
 
 export interface NotesContext {
   subject: NotesSubject
@@ -39,9 +43,13 @@ export interface NotesContext {
   practice: Record<string, PracticeQuestion>
   viz: Record<string, VizSpec>
   /** Automata figures by name (:::machine). */
-  machines?: Record<string, MachineSpec>
+  machines?: Record<string, FigureSpec>
   /** Strings and languages by name (:::strings). */
   strings?: Record<string, StringsSpec>
+  /** Regular-or-not figures by name (:::pattern). */
+  patterns?: Record<string, PatternSpec>
+  /** Regular expression figures by name (:::regex). */
+  regex?: Record<string, RegexSpec>
   pyqTopics: string[]
   /** Year, marks and type of each past question, for the folded rows. */
   pyqLinks?: PyqLink[]
@@ -428,6 +436,8 @@ const BLOCK_RENDERERS: Record<BlockName, (p: BlockProps) => ReactNode> = {
   machine: ({ node }) => <MachineSlot node={node} />,
   strings: ({ node }) => <StringsSlot node={node} />,
   mock: ({ node, children }) => <MockSlot node={node}>{children}</MockSlot>,
+  pattern: ({ node }) => <PatternSlot node={node} />,
+  regex: ({ node }) => <RegexSlot node={node} />,
   lab: ({ node }) => <LabSlot node={node} />,
   table: ({ node, children }) => (
     <Frame node={node} as="figure" icon="grid" kicker="Table" title={label(node, 'title')}>
@@ -671,7 +681,7 @@ function MachineSlot({ node }: { node: DirectiveNode }) {
         {spec.title}
       </p>
       <Suspense fallback={<div className="nb-machine-wait" aria-busy="true" />}>
-        <MachineFigure spec={spec} />
+        <FigureByKind spec={spec} />
       </Suspense>
     </div>
   )
@@ -711,6 +721,42 @@ const TEST_WORD = { right: 'Right', wrong: 'Wrong', skipped: 'Not answered' }
 function testTag(test: TestState, id: string) {
   if (test.phase === 'open') return 'Practice'
   return test.phase === 'done' ? TEST_WORD[test.outcomes[id]] : test.outcomes[id] === 'skipped' ? 'Open' : 'Answered'
+}
+
+function PatternSlot({ node }: { node: DirectiveNode }) {
+  const ctx = useNotes()
+  const did = useDomId()
+  const spec = ctx?.patterns?.[node.attrs.spec!]
+  if (!spec) return null
+  return (
+    <div id={did(node.id)} data-block="pattern" data-block-id={node.id} data-depth={node.depth} className="nb nb-viz nr-figure nb-machine">
+      <p className="nr-figure-label">
+        <span className="nr-fig-no" />
+        {spec.title}
+      </p>
+      <Suspense fallback={<div className="nb-machine-wait" aria-busy="true" />}>
+        <PatternFigure spec={spec} />
+      </Suspense>
+    </div>
+  )
+}
+
+function RegexSlot({ node }: { node: DirectiveNode }) {
+  const ctx = useNotes()
+  const did = useDomId()
+  const spec = ctx?.regex?.[node.attrs.spec!]
+  if (!spec) return null
+  return (
+    <div id={did(node.id)} data-block="regex" data-block-id={node.id} data-depth={node.depth} className="nb nb-viz nr-figure nb-machine">
+      <p className="nr-figure-label">
+        <span className="nr-fig-no" />
+        {spec.title}
+      </p>
+      <Suspense fallback={<div className="nb-machine-wait" aria-busy="true" />}>
+        <RegexFigure spec={spec} />
+      </Suspense>
+    </div>
+  )
 }
 
 function PracticeSlot({ node }: { node: DirectiveNode }) {

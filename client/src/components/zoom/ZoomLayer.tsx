@@ -76,8 +76,9 @@ function findSpots(root: HTMLElement): Spot[] {
  * scroll in their focusable wrapper.
  */
 function markWideInline(root: HTMLElement) {
-  for (const el of root.querySelectorAll<HTMLElement>('span.nm:not(.nm-display):not(.rf-wide-math), .md-display-inline:not(.rf-wide-math)')) {
-    if (el.closest(ZOOM_SELECTOR) || el.closest('.zm-stage')) continue
+  for (const el of root.querySelectorAll<HTMLElement>('.nm:not(.nm-display):not(.rf-wide-math), .md-display-inline:not(.rf-wide-math)')) {
+    // Nexora Motion figures carry the class nm too; they are not equations.
+    if (el.closest(ZOOM_SELECTOR) || el.closest('.zm-stage') || el.closest('.am, .fig')) continue
     const line = el.parentElement
     if (!line) continue
     if (el.getBoundingClientRect().width > line.clientWidth + 1) {

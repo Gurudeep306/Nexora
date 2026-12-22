@@ -1081,6 +1081,96 @@
       "after": "Tree keys are illegible in the scan and statement (ii) omits the node (the standard version names (K20, K25)). With K50 replaced by its in-order successor K60, the leaves (K70,K80) merge and K30 rotates to the root: height unchanged, (K20,K25) present, root changed ⇒ A. Using the predecessor K40 instead would make (ii) false and match no option.",
       "reason": "Independent solution on the reconstructed tree.",
       "source": "GATE2007IT.pdf scan + independent solution"
+    },
+    {
+      "id": "it-2007-cs-73",
+      "field": "options",
+      "before": [
+        {
+          "l": "A",
+          "t": "(a(ba)* + b(ab)*)(a + b)*"
+        },
+        {
+          "l": "B",
+          "t": "(a(ba)* + b(ab)*)*(a + b)*"
+        },
+        {
+          "l": "C",
+          "t": "(a(ba)*(a + bb) + b(ab)*(b + aa))(a + b)*"
+        },
+        {
+          "l": "D",
+          "t": "(a(ba)*(a + bb) + b(ab)*(b + aa))(a + b)*"
+        }
+      ],
+      "after": [
+        {
+          "l": "A",
+          "t": "$(a(ba)^* + b(ab)^*)(a + b)^*$"
+        },
+        {
+          "l": "B",
+          "t": "$(a(ba)^* + b(ab)^*)^*(a + b)^*$"
+        },
+        {
+          "l": "C",
+          "t": "$(a(ba)^*(a + bb) + b(ab)^*(b + aa))(a + b)^*$"
+        },
+        {
+          "l": "D",
+          "t": "$(a(ba)^*(a + bb) + b(ab)^*(b + aa))(a + b)^*$"
+        }
+      ],
+      "reason": "Plain asterisks were read as italics, so the stars vanished on screen; written as maths. The expression is unchanged.",
+      "source": "display only"
+    },
+    {
+      "id": "it-2007-cs-71",
+      "field": "text",
+      "before": "Consider the regular expression R = (a + b)*(aa + bb)(a + b)*.\n\nWhich of the following non-deterministic finite automata recognizes the language defined by the regular expression R? Edges labeled λ denote transitions on the empty string.",
+      "after": "Consider the regular expression R = $(a + b)^*(aa + bb)(a + b)^*$.\n\nWhich of the following non-deterministic finite automata recognizes the language defined by the regular expression R? Edges labeled λ denote transitions on the empty string.",
+      "reason": "Plain asterisks were read as italics, so the stars vanished on screen; written as maths. The expression is unchanged.",
+      "source": "display only"
+    },
+    {
+      "id": "it-2007-cs-72",
+      "field": "text",
+      "before": "Consider the regular expression R = (a + b)*(aa + bb)(a + b)*.\n\nWhich deterministic finite automaton accepts the language represented by the regular expression R?",
+      "after": "Consider the regular expression R = $(a + b)^*(aa + bb)(a + b)^*$.\n\nWhich deterministic finite automaton accepts the language represented by the regular expression R?",
+      "reason": "Plain asterisks were read as italics, so the stars vanished on screen; written as maths. The expression is unchanged.",
+      "source": "display only"
+    },
+    {
+      "id": "it-2007-cs-73",
+      "field": "text",
+      "before": "Consider the regular expression R = (a + b)*(aa + bb)(a + b)*.\n\nWhich one of the regular expressions given below defines the same language as defined by the regular expression R?",
+      "after": "Consider the regular expression R = $(a + b)^*(aa + bb)(a + b)^*$.\n\nWhich one of the regular expressions given below defines the same language as defined by the regular expression R?",
+      "reason": "Plain asterisks were read as italics, so the stars vanished on screen; written as maths. The expression is unchanged.",
+      "source": "display only"
+    },
+    {
+      "id": "it-2007-cs-46",
+      "field": "text",
+      "before": "The two grammars given below generate a language over the alphabet {x, y, z}.\n\nG1: S → x | z | xS | zS | yB\n    B → y | z | yB | zB\n\nG2: S → y | z | yS | zS | xB\n    B → y | yS\n\nWhich one of the following choices describes the properties satisfied by the strings in these languages?",
+      "after": "The two grammars given below generate a language over the alphabet {x, y, z}.\n\nG1:\n\nS → x | z | xS | zS | yB\n\nB → y | z | yB | zB\n\nG2:\n\nS → y | z | yS | zS | xB\n\nB → y | yS\n\nWhich one of the following choices describes the properties satisfied by the strings in these languages?",
+      "reason": "The rules ran together on one line on screen; each rule is written on its own line. The grammar is unchanged.",
+      "source": "display only"
+    },
+    {
+      "id": "it-2007-cs-49",
+      "field": "text",
+      "before": "Consider the following grammars. Names representing terminals have been specified in capital letters.\n\nG1: stmnt → WHILE (expr) stmnt\n    stmnt → OTHER\n    expr → ID\n\nG2: stmnt → WHILE (expr) stmnt\n    stmnt → OTHER\n    expr → expr + expr\n    expr → expr * expr\n    expr → ID\n\nWhich one of the following statements is true?",
+      "after": "Consider the following grammars. Names representing terminals have been specified in capital letters.\n\nG1:\n\nstmnt → WHILE (expr) stmnt\n\nstmnt → OTHER\n\nexpr → ID\n\nG2:\n\nstmnt → WHILE (expr) stmnt\n\nstmnt → OTHER\n\nexpr → expr + expr\n\nexpr → expr \\* expr\n\nexpr → ID\n\nWhich one of the following statements is true?",
+      "reason": "The rules ran together on one line on screen; each rule is written on its own line. The grammar is unchanged.",
+      "source": "display only"
+    },
+    {
+      "id": "it-2007-cs-48",
+      "field": "text",
+      "before": "Consider the grammar given below.\n\nS → xB | yA\nA → x | xS | yAA\nB → y | yS | yBB\n\nConsider the following strings.\n(i) xxyyx\n(ii) xxyyxy\n(iii) xyxy\n(iv) yxxy\n(v) yxx\n(vi) xyx\n\nWhich of the above strings are generated by the grammar?",
+      "after": "Consider the grammar given below.\n\nS → xB | yA\n\nA → x | xS | yAA\n\nB → y | yS | yBB\n\nConsider the following strings.\n\n(i) xxyyx\n\n(ii) xxyyxy\n\n(iii) xyxy\n\n(iv) yxxy\n\n(v) yxx\n\n(vi) xyx\n\nWhich of the above strings are generated by the grammar?",
+      "reason": "Each rule on its own line: single line breaks were joined into one line on the page",
+      "source": "Layout only, wording unchanged"
     }
   ]
 }

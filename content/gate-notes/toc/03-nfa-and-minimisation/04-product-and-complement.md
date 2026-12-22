@@ -1,0 +1,176 @@
+---
+id: product-and-complement
+subject: toc
+chapter: nfa-and-minimisation
+title: Product, complement and containment
+order: 4
+prerequisites: [dfa-design]
+pyq_topics: [toc/regular]
+est_minutes: 30
+difficulty: core
+status: published
+needs_review: false
+sources:
+  - "Nexora's own text, examples and figures. Every machine and count is worked out by _checks/toc/ch03_lessons.py and ch03_practice.py."
+  - "PYQs: src/gate/questions.json (toc/regular); every key derived again in _checks/toc/ch03_pyqs.py."
+  - "Facts checked against Sipser, Introduction to the Theory of Computation, sections 1.1 and 4.1."
+updated: "2026-12-22"
+---
+
+Two DFAs can run side by side on the same string. That one trick gives you *and*, *or* and *but not*.
+Together with the complement, it also decides whether one language lies inside another.
+
+## Two fingers, one pair
+
+:::machine{#fig-together spec="toc-03-together" depth="quick"}
+:::
+
+Each finger obeys its own machine. **A state of the new machine is a pair**: where the first finger is,
+and where the second is.
+
+## Build the product machine
+
+**Spot it:** two DFAs, and “the automaton for $L(M) \cap L(N)$”, or “the product automaton”.
+
+Start from the pair of start states. For each symbol move both parts. Add a pair only when it
+**appears**.
+
+:::machine{#fig-product spec="toc-03-product" depth="quick"}
+:::
+
+**Rule:** at most $m \cdot n$ pairs. The arrows are the same for all three languages. Only the rings change.
+
+| Language | A pair accepts when |
+|---|---|
+| $L(M) \cap L(N)$ | both parts accept |
+| $L(M) \cup L(N)$ | at least one part accepts |
+| $L(M) - L(N)$ | the first accepts and the second does not |
+
+:::trap{#trap-pairs title="Reached pairs only, then minimise" depth="quick"}
+$m \cdot n$ is a limit, not the answer. Drop the pairs no string reaches. If the question says
+**minimal**, merge the equivalent ones too.
+:::
+
+::::example{#ex-union level="medium" title="From four pairs to two states" depth="quick"}
+M accepts strings that end in a. N accepts strings that end in b. Each has 2 states. How many states has
+the minimal DFA for the union?
+
+:::step{why="After any symbol, exactly one of the two accepts."}
+Reached pairs: the start (no, no), then (yes, no) after an a, and (no, yes) after a b.
+:::
+
+:::step{why="Both later pairs accept, and both always lead to an accepting pair."}
+They are equivalent, so they merge.
+:::
+
+:::answer
+2 states. The union is every string except $\varepsilon$.
+:::
+::::
+
+:::pyq{id="cse-2015-1-cs-52" view="row" title="Minimal DFA for an intersection" tests="trap-pairs,ex-union" depth="quick"}
+:::
+:::pyq{id="cse-2008-cs-49" view="row" title="Pick the product Z × Y" tests="fig-product" depth="quick"}
+:::
+:::note{#note-08-49 title="About GATE 2008" depth="quick"}
+As printed here, no option is exactly the product. In the published answer, A, the two targets in row S are
+swapped: they should read a → P, b → Q. Learn the method from the question, not the table.
+:::
+:::pyq{id="it-2007-cs-50" view="row" title="The machine for L(P) ∩ L(Q)" tests="fig-product" depth="quick"}
+:::
+:::practice{id="nx-toc-03-04-q01" view="row" title="How many pairs are reached?" depth="quick"}
+:::
+:::practice{id="nx-toc-03-04-q02" view="row" title="Which pairs get a ring?" depth="quick"}
+:::
+
+## Complement by swapping the rings
+
+**Spot it:** “final and non-final states are interchanged”, for a **DFA**.
+
+In a complete DFA every string ends in exactly one state. Swap the rings, and every string changes its
+answer.
+
+:::machine{#fig-complement spec="toc-03-complement" depth="quick"}
+:::
+
+**Rule:** the minimal DFA of the complement has the same number of states.
+
+:::trap{#trap-complete title="Complete it first" depth="quick"}
+A missing arrow is a hidden dead state. **Draw it before you swap**, because after the swap that state
+accepts.
+:::
+
+::::example{#ex-comp level="easy" title="Does not start with 01" depth="quick"}
+The minimal DFA for “starts with `01`” has 4 states, one of them dead. What does it become after the swap?
+
+:::step{why="Same circles, same arrows."}
+Still 4 states. The trap that accepted now rejects, and the dead state now accepts.
+:::
+
+:::step{why="Always test the empty string."}
+The start state now accepts, so $\varepsilon$ is accepted. It does not start with `01`, so that is right.
+:::
+
+:::answer
+The 4-state minimal DFA for “does not start with `01`”.
+:::
+::::
+
+:::pyq{id="it-2008-it-32" view="row" title="Interchange final and non-final" tests="fig-complement" depth="quick"}
+:::
+:::practice{id="nx-toc-03-04-q03" view="row" title="Everything except one string" depth="quick"}
+:::
+:::practice{id="nx-toc-03-04-q04" view="row" title="Swapped too early" depth="quick"}
+:::
+
+## Is one language inside the other?
+
+**Spot it:** “decide whether $L(M_1) \subseteq L(M_2)$”, or “are the two machines equivalent?”
+
+Hunt for the opposite: one string that $M_1$ accepts and $M_2$ rejects. That is a **bad pair** in the
+product, and there are finitely many pairs to look at.
+
+:::machine{#fig-inside spec="toc-03-inside" depth="quick"}
+:::
+
+**Rule:** $L_1 \subseteq L_2$ exactly when $L_1 \cap \overline{L_2} = \varnothing$. Equal means both
+directions hold.
+
+::::example{#ex-inside level="medium" title="Multiples of 4 and even lengths" depth="quick"}
+$L_1$: length divisible by 4. $L_2$: even length. Is $L_1 \subset L_2$, strictly?
+
+:::step{why="The first part counts 0 to 3, the second even or odd."}
+Reached pairs: (0, even), (1, odd), (2, even), (3, odd). $L_1$ accepts only in (0, even), and there
+$L_2$ accepts too. So $L_1 \subseteq L_2$.
+:::
+
+:::step{why="Strict needs a string of the second language outside the first."}
+In (2, even) only $L_2$ accepts. The shortest string that gets there has length 2.
+:::
+
+:::answer
+Yes, strictly. The witness is `aa`.
+:::
+::::
+
+:::pyq{id="cse-1999-b-54-b" view="row" title="An algorithm for strict subset" tests="ex-inside" depth="quick"}
+:::
+:::practice{id="nx-toc-03-04-q05" view="row" title="Which test decides it?" depth="quick"}
+:::
+:::practice{id="nx-toc-03-04-q06" view="row" title="The shortest counterexample" depth="quick"}
+:::
+
+## Now build one
+
+:::machine{#try-product spec="toc-03-try-product" depth="quick"}
+:::
+
+:::summary{#summary title="On one screen" depth="quick"}
+- Product: a state is a **pair**. Move both parts, add only pairs that appear.
+- And, or, minus: same arrows, different rings.
+- $m \cdot n$ is the limit. The minimal DFA can be much smaller, even 1 state.
+- Complement: complete the DFA, then swap. The size stays the same.
+- $L_1 \subseteq L_2$: no reachable pair where $M_1$ accepts and $M_2$ does not.
+:::
+
+Next: [shrink a DFA to its smallest size](lesson:minimise-dfa).

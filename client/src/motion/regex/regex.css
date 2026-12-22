@@ -1,0 +1,120 @@
+/*
+  Nexora Motion, regular expressions (docs/ui/regex-figures.md). Same grammar
+  as automata.css, which is loaded with it: ink and one accent, filled shapes,
+  green and red only for a verdict, everything readable at 320 px.
+*/
+.rx-stage { container-type: inline-size; display: grid; justify-items: center; gap: 22px; width: 100%; min-width: 0; padding: 8px 0; }
+.rx-stage > .am-stage { width: 100%; }
+:root[data-ui='ink'] .am .rx-stage p, :root[data-ui='ink'] .am .rx-pair p { margin: 0; }
+
+:root[data-ui='ink'] .am .rx-expr { max-width: 100%; font: 500 clamp(17px, calc(100cqi / var(--n) * 1.45), 30px)/1.5 var(--fig-mono); color: var(--fig-ink); white-space: nowrap; }
+.rx-op { color: var(--fig-quiet); }
+.rx-sup { font-size: 0.62em; vertical-align: 0.62em; color: var(--fig-quiet); }
+.rx-leaf { display: inline-block; padding-inline: 0.1em; margin-inline: 0.02em; border-radius: 6px; transition: background-color 180ms, color 180ms; }
+.rx-leaf[data-lit] { background: var(--fig-accent); color: var(--fig-on-ink); font-weight: 700; }
+
+/* a string over the parts that made it */
+.rx-pieces { display: flex; flex-wrap: wrap; justify-content: center; align-items: flex-end; gap: 14px 12px; }
+.rx-piece { display: grid; justify-items: center; gap: 8px; animation: rx-in 260ms both; }
+.rx-cells { display: flex; gap: 6px; }
+.rx-round { display: inline-flex; gap: 2px; }
+.rx-cell { display: inline-grid; place-items: center; min-width: 26px; height: 32px; border-radius: 4px; background: var(--surface-3); font: 600 14px var(--fig-mono); color: var(--fig-ink); }
+.rx-cell[data-tone='none'] { background: transparent; color: var(--text-3); }
+.rx-cell[data-tone='owed'] { background: var(--fig-accent); color: var(--fig-on-ink); }
+.rx-part { padding-top: 7px; border-top: 2px solid var(--fig-accent); min-width: 100%; text-align: center; font: 500 14px var(--fig-mono); color: var(--fig-ink); }
+.rx-piece[data-open] .rx-part { border-color: var(--fig-faint); color: var(--text-3); }
+:root[data-ui='ink'] .am .rx-built { min-height: 34px; max-width: 100%; overflow-wrap: anywhere; text-align: center; font: 600 clamp(17px, 5cqi, 24px)/34px var(--fig-mono); color: var(--fig-ink); }
+
+/* strings by length */
+.rx-list { justify-items: stretch; gap: 14px; }
+:root[data-ui='ink'] .am .rx-heads { display: flex; flex-wrap: wrap; justify-content: center; gap: 8px 20px; margin: 0; padding: 0; list-style: none; }
+:root[data-ui='ink'] .am .rx-heads li { display: flex; align-items: center; gap: 8px; margin: 0; font-size: 13px; color: var(--text-2); opacity: 0.6; transition: opacity 180ms; }
+:root[data-ui='ink'] .am .rx-heads li::before { content: ''; width: 12px; height: 12px; border-radius: 4px; background: var(--fig-line); }
+:root[data-ui='ink'] .am .rx-heads li::marker { content: none; }
+:root[data-ui='ink'] .am .rx-heads li[data-on] { opacity: 1; }
+:root[data-ui='ink'] .am .rx-heads li[data-tone='left']::before, :root[data-ui='ink'] .am .rx-heads li[data-tone='now'][data-on]::before { background: var(--fig-accent); }
+:root[data-ui='ink'] .am .rx-heads li[data-tone='right']::before { background: transparent; box-shadow: inset 0 0 0 2px var(--fig-accent); }
+:root[data-ui='ink'] .am .rx-heads code { padding: 0; background: none; font: 600 15px var(--fig-mono); color: var(--fig-ink); }
+:root[data-ui='ink'] .am .rx-rows { display: table; width: 100%; margin: 0; border-collapse: collapse; background: none; box-shadow: none; font-size: 14px; }
+:root[data-ui='ink'] .am .rx-rows tr { background: none; border: 0; }
+:root[data-ui='ink'] .am .rx-rows tr + tr { border-top: 1px solid var(--hairline, var(--edge)); }
+:root[data-ui='ink'] .am .rx-rows :is(th, td) { padding: 9px 0; border: 0; background: none; vertical-align: middle; }
+:root[data-ui='ink'] .am .rx-rows th { width: 76px; text-align: start; font: 500 13px var(--fig-sans); color: var(--text-3); }
+:root[data-ui='ink'] .am .rx-rows .rx-count { width: 1%; padding-inline-start: 12px; white-space: nowrap; text-align: end; font: 600 14px var(--fig-mono); color: var(--fig-ink); }
+.rx-chips { display: flex; flex-wrap: wrap; gap: 5px; }
+.rx-chip { position: relative; padding: 5px 8px; border-radius: 6px; background: var(--fig-wash); font: 500 13px/18px var(--fig-mono); color: var(--fig-ink); transition: background-color 200ms, color 200ms; }
+.rx-chip[data-mark='idle'], .rx-chip[data-mark='out'] { background: transparent; color: var(--text-3); }
+.rx-chip[data-mark='in'] { background: var(--fig-line); color: var(--fig-on-ink); }
+.rx-chip[data-mark='now'], .rx-chip[data-mark='left'], .rx-chip[data-mark='miss'], .rx-chip[data-mark='hit'] { background: var(--fig-accent); color: var(--fig-on-ink); font-weight: 700; }
+.rx-chip[data-mark='right'] { box-shadow: inset 0 0 0 2px var(--fig-accent); background: transparent; font-weight: 700; }
+.rx-chip[data-mark='again'] { background: var(--fig-line); color: var(--fig-on-ink); text-decoration: line-through; text-decoration-thickness: 2px; text-decoration-color: var(--fig-accent); }
+
+/* removing states */
+.rx-arc, .rx-state { transition: opacity 260ms; }
+.rx-arc[data-off] { opacity: 0; }
+.rx-state[data-off] { opacity: 0; }
+.rx-state[data-end] .am-face { fill: var(--surface-3); }
+:root[data-ui='ink'] .am .rx-sums { display: grid; gap: 6px; min-height: 26px; margin: 0; padding: 0; list-style: none; max-width: 100%; }
+:root[data-ui='ink'] .am .rx-sums li { display: grid; grid-template-columns: auto minmax(0, 1fr); gap: 14px; margin: 0; font-size: 14px; color: var(--text-2); }
+:root[data-ui='ink'] .am .rx-sums li::marker { content: none; }
+:root[data-ui='ink'] .am .rx-sums code { padding: 0; background: none; overflow-wrap: anywhere; font: 600 15px var(--fig-mono); color: var(--fig-ink); }
+:root[data-ui='ink'] .am .rx-sums li[data-hot] code { color: var(--fig-accent); }
+
+/* equations */
+.rx-lines { display: grid; gap: 6px; width: min(100%, 34rem); }
+:root[data-ui='ink'] .am .rx-lines p { display: grid; grid-template-columns: 2.4em 1em minmax(0, 1fr); gap: 8px; padding: 9px 12px; border-radius: 8px; font: 500 16px/1.6 var(--fig-mono); color: var(--fig-line); overflow-wrap: anywhere; transition: background-color 200ms; }
+:root[data-ui='ink'] .am .rx-lines b { font-weight: 700; color: var(--fig-ink); }
+:root[data-ui='ink'] .am .rx-lines i { font-style: normal; font-weight: 700; color: var(--fig-ink); }
+:root[data-ui='ink'] .am .rx-lines p[data-now] { background: var(--surface-3); color: var(--fig-ink); }
+:root[data-ui='ink'] .am .rx-lines p[data-now] i[data-self] { color: var(--fig-accent); }
+:root[data-ui='ink'] .am .rx-lines p[data-used] b { color: var(--fig-accent); }
+.rx-unroll { gap: 10px; justify-items: start; width: fit-content; max-width: 100%; margin-inline: auto; container-type: normal; }
+:root[data-ui='ink'] .am .rx-unroll p { font: 500 17px/1.6 var(--fig-mono); color: var(--text-3); overflow-wrap: anywhere; animation: rx-in 260ms both; }
+:root[data-ui='ink'] .am .rx-unroll p[data-now], :root[data-ui='ink'] .am .rx-unroll p[data-result] { color: var(--fig-ink); }
+:root[data-ui='ink'] .am .rx-unroll p[data-result] { font-weight: 700; color: var(--fig-accent); }
+
+/* grammars */
+:root[data-ui='ink'] .am .rx-form { display: flex; flex-wrap: wrap; justify-content: center; gap: 3px; min-height: 34px; }
+.rx-form .rx-cell { animation: rx-in 220ms both; }
+.rx-var { display: inline-grid; place-items: center; min-width: 32px; height: 32px; margin-inline: 3px; border-radius: 16px; background: var(--fig-ink); font: 700 14px var(--fig-mono); color: var(--fig-on-ink); }
+:root[data-ui='ink'] .am .rx-rule { min-height: 24px; font: 600 16px/24px var(--fig-mono); color: var(--fig-ink); }
+:root[data-ui='ink'] .am .rx-note { font-size: 14px; color: var(--text-2); }
+:root[data-ui='ink'] .am .rx-note[data-verdict] { font-weight: 600; }
+:root[data-ui='ink'] .am .rx-note[data-verdict='accept'] { color: var(--ok); }
+:root[data-ui='ink'] .am .rx-note[data-verdict='reject'] { color: var(--err); }
+.rx-pair { display: grid; grid-template-columns: repeat(2, minmax(0, 1fr)); gap: 24px; width: 100%; padding: 12px 0; }
+.rx-side { display: grid; justify-items: center; align-content: start; gap: 16px; text-align: center; }
+
+/* four machines, one expression */
+:root[data-ui='ink'] .am .rx-word { font-size: 15px; color: var(--text-2); }
+:root[data-ui='ink'] .am .rx-word b { font: 600 15px var(--fig-mono); color: var(--fig-ink); }
+.rx-four { display: grid; grid-template-columns: repeat(2, minmax(0, 1fr)); gap: 24px; width: 100%; }
+.rx-four > div { min-width: 0; transition: opacity 260ms; }
+.rx-four > div[data-out] { opacity: 0.45; }
+:root[data-ui='ink'] .am .rx-four .am-side-name { margin: 0 0 8px; font: 600 14px/20px var(--fig-sans); }
+.rx-four .am-side-name span { font-weight: 500; color: var(--text-2); }
+
+/* the reader's own expression */
+.rx-fig .am-vary { row-gap: 10px; }
+.rx-fig .am-seg { flex-wrap: wrap; max-width: 100%; }
+.rx-fig .am-seg button { white-space: nowrap; }
+.rx-own { display: flex; flex-wrap: wrap; align-items: center; gap: 8px; margin-bottom: 18px; }
+.rx-own label { display: inline-flex; align-items: center; gap: 8px; min-width: 0; font-size: 14px; color: var(--text-2); }
+.rx-own .am-input { width: 11em; max-width: 100%; }
+.rx-ask .am-actions { align-items: end; }
+.rx-ask .am-input { width: 100%; max-width: 26em; height: 44px; font-size: 17px; }
+.rx-ask textarea.am-input { height: auto; padding: 10px 12px; line-height: 1.6; resize: vertical; }
+:root[data-ui='ink'] .am .rx-found { margin: 0; padding: 0; list-style: none; display: grid; gap: 4px; }
+:root[data-ui='ink'] .am .rx-found li { margin: 0; font-size: 14px; color: var(--text-2); }
+:root[data-ui='ink'] .am .rx-found li::marker { content: none; }
+:root[data-ui='ink'] .am .rx-found code { font: 600 14px var(--fig-mono); color: var(--fig-ink); background: none; padding: 0; overflow-wrap: anywhere; }
+
+@keyframes rx-in { from { opacity: 0; transform: translateY(4px); } }
+@container (max-width: 560px) {
+  .rx-four, .rx-pair { grid-template-columns: minmax(0, 1fr); }
+  :root[data-ui='ink'] .am .rx-rows th { width: 64px; }
+}
+@media (pointer: coarse) { .rx-own .am-input { height: 44px; } }
+@media (prefers-reduced-motion: reduce) {
+  .rx-stage *, .rx-pair * { animation: none !important; transition: none !important; }
+}
