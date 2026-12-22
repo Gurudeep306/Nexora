@@ -9,6 +9,9 @@ import { Beat, FromPack } from './packs'
 /** Source files get the language's colours; go.mod, package.json and the like are plain text. */
 const SOURCE = /\.(c|h|cpp|hpp|java|py|js|mjs|cjs|ts|go|rs|cs|kt|swift)$/
 
+/** A compiler marks the place with ^ under the line. Wrapped, the mark would point at nothing, so those lines scroll. */
+const POINTS = /^[\s|~+]*\^/m
+
 /** A program of several files: a tab for each, then the commands that build and run it and what they said (recorded). */
 export function ProjectBlock({ id, title, say }: { id: string; title: string; say?: string }) {
   return (
@@ -38,7 +41,7 @@ export function ProjectBlock({ id, title, say }: { id: string; title: string; sa
                     <code>{r.cmd}</code> {r.fails ? 'stops with an error' : r.out ? 'says' : 'says nothing: all is well'}
                   </p>
                   {r.out && (
-                    <pre className="plb-out" tabIndex={0} aria-label={`What ${r.cmd} says`}>
+                    <pre className="plb-out" data-points={POINTS.test(r.out) || undefined} tabIndex={0} aria-label={`What ${r.cmd} says`}>
                       {r.out.trimEnd()}
                     </pre>
                   )}
