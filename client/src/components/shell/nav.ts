@@ -376,6 +376,7 @@ const LEVELS: Level[] = [
   [/^\/workshop\/?$/, () => [{ label: 'Workshop' }]],
   [/^\/submissions\/?$/, () => [{ label: 'Submissions' }]],
   // GATE
+  [/^\/gate\/tests\/build\/?$/, () => [{ label: 'Tests', to: '/gate/tests' }, { label: 'Build a mock' }]],
   [/^\/gate\/tests\/([^/]+)/, (m) => [{ label: 'Tests', to: '/gate/tests' }, { label: humanize(m[1]) }]],
   [/^\/gate\/cbt\/([^/]+)/, (m) => [{ label: 'Exam console', to: '/gate/cbt' }, { label: humanize(m[1]) }]],
   [/^\/gate\/(?:notes|subjects)\/([^/]+)(?:\/([^/]+))?/, (m) => [{ label: humanize(m[1]) }, ...(m[2] ? [{ label: humanize(m[2]) }] : [])]],

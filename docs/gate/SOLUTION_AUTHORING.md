@@ -18,6 +18,8 @@ Correctness comes first; presentation second.
 5. `node scripts/gate/validate-solutions.mjs <paperId>` until it reports 0 errors. Fix warnings too unless you have a reason.
 6. `npm test` (root) must stay green.
 
+Official keys: `src/gate/official-keys/` holds the published key of every paper from 2011 on, except 2015. `node scripts/gate/official-keys.mjs check` compares them with the bank, and `… sync` marks confirmed answers. GATE published no keys before 2011, so older answers rest on the working alone. When the official key and the facts disagree, keep the official key, teach the facts, and say so in `keyNote`.
+
 Source PDFs (when available locally) live in `GATE_PYQ/` at the main checkout root.
 
 ## 2. File format

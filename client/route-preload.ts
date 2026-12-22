@@ -41,6 +41,7 @@ export const PAGE_MODULES: { path: string; modules: string[]; frame?: Frame; gue
   { path: '^/gate/practice$', modules: ['pages/GatePage.tsx'] },
   { path: '^/gate/pyqs$', modules: ['pages/gate/GatePyqsPage.tsx'] },
   { path: '^/gate/tests$', modules: ['pages/gate/GateTestsPage.tsx'] },
+  { path: '^/gate/tests/build$', modules: ['pages/gate/GateBuildPage.tsx'] },
   { path: '^/gate/review$', modules: ['pages/gate/GateReviewPage.tsx'] },
   { path: '^/gate/report$', modules: ['pages/gate/GateReportPage.tsx'] },
   { path: '^/gate/lessons$', modules: ['pages/gate/GateLessonsPage.tsx'] },

@@ -176,6 +176,22 @@
       "after": null,
       "reason": "Review resolved (see needsReview fix).",
       "source": "solved"
+    },
+    {
+      "id": "cse-2015-3-cs-21",
+      "field": "answer",
+      "before": 612.06,
+      "after": "612 to 613",
+      "reason": "The official key accepts this whole range",
+      "source": "https://media.geeksforgeeks.org/wp-content/cdn-uploads/20211005205831/2015CS_S07_compressed.pdf"
+    },
+    {
+      "id": "cse-2015-3-cs-50",
+      "field": "answer",
+      "before": 309.33,
+      "after": "308 to 310",
+      "reason": "The official key accepts this whole range",
+      "source": "https://media.geeksforgeeks.org/wp-content/cdn-uploads/20211005205831/2015CS_S07_compressed.pdf"
     }
   ]
 }

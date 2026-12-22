@@ -86,6 +86,7 @@ const GateLeaderboardPage = pageLazy(pageLoaders.GateLeaderboardPage)
 const GateReviewPage = pageLazy(pageLoaders.GateReviewPage)
 const GateDailyPage = pageLazy(pageLoaders.GateDailyPage)
 const GateTestsPage = pageLazy(pageLoaders.GateTestsPage)
+const GateBuildPage = pageLazy(pageLoaders.GateBuildPage)
 const GateTestPage = pageLazy(pageLoaders.GateTestPage)
 const NotesLessonPage = pageLazy(pageLoaders.NotesLessonPage)
 const EngineeringPage = pageLazy(pageLoaders.EngineeringPage)
@@ -406,6 +407,7 @@ const router = createBrowserRouter(
         <Route path="/gate/review" element={<GateReviewPage />} />
         <Route path="/gate/daily" element={<GateDailyPage />} />
         <Route path="/gate/tests" element={<GateTestsPage />} />
+        <Route path="/gate/tests/build" element={<GateBuildPage />} />
         <Route path="/gate/tests/:testId" element={<GateTestPage />} />
         <Route path="/gate/analytics" element={<GateAnalyticsPage />} />
         <Route path="/gate/syllabus" element={<GateSyllabusPage />} />
