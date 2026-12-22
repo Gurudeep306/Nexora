@@ -92,8 +92,8 @@ export const setAdd: Algorithm = {
         S.clear()
         const at = seen.indexOf(x)
         if (i === askAt) {
-          const say = [`Nothing, ${x} is in there`, `It holds ${x} one more time`, 'It grows by one']
-          t.ask({ q: `${x} goes in next. What happens to the set?`, answer: at >= 0 ? say[0] : say[2], wrong: at >= 0 ? [say[1], say[2]] : [say[0], 'Nothing, a set stays as it is'] })
+          const size = seen.length + (at >= 0 ? 0 : 1)
+          t.ask({ q: `${x} goes in next. How large is the set then?`, answer: String(size), wrong: [String(size + 1), String(size - 1)] })
         }
         X.role(i, 'active')
         if (at >= 0) {
@@ -170,7 +170,7 @@ export const ordered: Algorithm = {
     return trace((t) => {
       const first = () => {
         const low = [...ws].sort((a, b) => (a < b ? -1 : 1))[0]
-        t.ask({ q: 'Which key will come out first?', answer: low, wrong: [...ws.filter((w) => w !== low).slice(0, 2), ...(ws.length === 1 ? ['None of them'] : [])] })
+        t.ask({ q: 'Which key will come out first?', answer: low, wrong: [...ws.filter((w) => w !== low).slice(0, 2), ...(ws.length === 1 ? ['None'] : [])] })
       }
       if (!tree) {
         const A = t.array('keys', ws, { label: 'the keys, as they came', index: false })

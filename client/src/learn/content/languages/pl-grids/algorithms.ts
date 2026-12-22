@@ -102,7 +102,7 @@ export const line: Algorithm = {
         t.step('row', k ? 'Row 1 is another list, somewhere else in memory. It could even have another length.' : 'Row 0 is a list of its own.')
         return R
       })
-      t.ask({ q: `How do we reach g[${r}][${c}]?`, answer: 'First its row, then the item', wrong: ['One sum leads straight there', 'Walk past all the items before'] })
+      t.ask({ q: `How many steps lead to g[${r}][${c}]?`, answer: 'Two', wrong: ['One', `${r * 3 + c + 3}`] })
       L.role(r, 'active')
       t.step('where', `Where is g[${r}][${c}]? Follow the arrow in g[${r}] to its row.`, { r, c })
       L.clear()
@@ -152,7 +152,7 @@ export const walk: Algorithm = {
       const cells = g.flatMap((row, r) => row.map((_, c) => [r, c] as [number, number]))
       go('byRow', cells, 'Rows on the outside: finish a row, then take the next.')
       const rowSum = sum
-      t.ask({ q: 'By rows it changed rows once. How often going column by column?', answer: `${2 * C - 1} times`, wrong: ['Once, as before', `${C} times`] })
+      t.ask({ q: 'How often will it change rows, column by column?', answer: `${2 * C - 1} times`, wrong: ['Once', `${C} times`] })
       go('byCol', [...cells].sort((a, b) => a[1] - b[1] || a[0] - b[0]), 'Now columns on the outside: go down, then one to the right.')
       G.clear()
       t.step('after', `Both sums are ${rowSum}. But by columns the walk changed rows ${counts[1]} times, not ${counts[0] === 1 ? 'once' : counts[0]}. In a big grid, each change can mean a slow trip to memory.`, { sum, 'row changes': hops })

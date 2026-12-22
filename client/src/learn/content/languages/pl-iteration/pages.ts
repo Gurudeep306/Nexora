@@ -8,7 +8,7 @@ import type { Page } from '@/learn/types'
 const protocol: Page = {
   id: 'protocol',
   title: 'What a for-each loop does',
-  summary: 'It asks “next?” until nothing is left. You can ask yourself, too.',
+  summary: 'It asks “next?” until nothing is left.',
   blocks: [
     { t: 'viz', algo: 'pl-it-next', caption: 'Three items. Count the questions.' },
     { t: 'syntax', id: 'next', title: 'The loop, by hand' },
@@ -16,7 +16,7 @@ const protocol: Page = {
       t: 'lab',
       id: 'by-hand',
       title: 'Count the questions',
-      ask: { q: 'The list holds 10, 20, 30. How often does the loop have to ask?', options: ['2 times', '3 times', '4 times'], answer: 2, why: 'Three questions bring the three items. The fourth finds out that it is over.' },
+      ask: { q: 'The list holds 10, 20, 30. How often does the loop have to ask?', options: ['2 times', '3 times', '4 times'], answer: 2, miss: ['Three items need at least three questions.', 'After 30, the loop doesn’t know yet that it is over.', ''], why: 'Three questions bring the three items. The fourth finds out that it is over.' },
     },
     { t: 'breakit', id: 'while-walking', title: 'Two evens to drop', say: 'The list is 1, 2, 4, 5. It should drop 2 and 4, and print 1 and 5.' },
     { t: 'arrange', id: 'skip-first', title: 'Skip the first one', goal: 'The list is 99, 5, 8. Take the first item off by hand, and print the rest: 5, 8.' },
@@ -67,7 +67,7 @@ An iterator only goes forward. When it is used up, get a new one from the list.`
 const combine: Page = {
   id: 'combine',
   title: 'Side by side',
-  summary: 'Two lists, one walk. And how to sort without tearing pairs apart.',
+  summary: 'Two lists, one walk, and sorting whole pairs.',
   blocks: [
     { t: 'viz', algo: 'pl-it-zip', caption: 'Three names, four marks. What happens to the 60?' },
     { t: 'syntax', id: 'pairs', title: 'The position, and the partner' },
@@ -75,7 +75,7 @@ const combine: Page = {
       t: 'lab',
       id: 'ranked',
       title: 'Best mark first',
-      ask: { q: 'ravi has 78, asha 91 and meena 85. Which is the second line?', options: ['2. asha 91', '2. meena 85', '2. ravi 78', '2. meena 91'], answer: 1, why: 'Whole pairs are sorted, so meena keeps her 85. The number in front is counted while printing.' },
+      ask: { q: 'ravi has 78, asha 91 and meena 85. Which is the second line?', options: ['2. asha 91', '2. meena 85', '2. ravi 78', '2. meena 91'], answer: 1, miss: ['91 is the best mark, so asha is on line 1.', '', '78 is the lowest, so ravi is last.', 'A pair moves as a whole. meena keeps her own 85.'], why: 'Whole pairs are sorted, so meena keeps her 85. The number in front is counted while printing.' },
     },
     { t: 'breakit', id: 'lost-pair', title: 'Who is best?', say: 'ravi has 78 and asha has 91. It should print asha 91.' },
     { t: 'arrange', id: 'bill', title: 'What does it cost?', goal: 'The prices are 2 and 5, the amounts 3 and 4. Print the whole bill: 26.' },
@@ -122,7 +122,7 @@ const comprehensions: Page = {
       t: 'lab',
       id: 'odd-squares',
       title: 'The odd ones, squared',
-      ask: { q: 'The numbers are 1 to 5. Keep the odd ones, square them, add them up. What comes out?', options: ['9', '35', '55', '81'], answer: 1, why: '1, 3 and 5 pass. Their squares are 1, 9 and 25, together 35.' },
+      ask: { q: 'The numbers are 1 to 5. Keep the odd ones, square them, add them up. What comes out?', options: ['9', '35', '55', '81'], answer: 1, miss: ['That is 1 + 3 + 5, without the squares.', '', 'That adds the squares of 2 and 4 too.', '9 × 9 adds first and squares last.'], why: '1, 3 and 5 pass. Their squares are 1, 9 and 25, together 35.' },
     },
     { t: 'breakit', id: 'wrong-order', title: 'Odd ones, doubled', say: 'From 1 to 5, keep the odd numbers, double them and add them up. It should print 18.' },
     { t: 'arrange', id: 'letters', title: 'Only the long words', goal: 'The words are go, rust, c and java. Count the letters of those longer than 2. Print 8.' },
@@ -174,7 +174,7 @@ A good test: read the line aloud. “The odd ones, squared, added up.” If you 
 const pipelines: Page = {
   id: 'pipelines',
   title: 'Just enough work',
-  summary: 'Stop at the answer, and even an endless list is no problem.',
+  summary: 'Stop at the answer, even in an endless list.',
   blocks: [
     { t: 'viz', algo: 'pl-it-lazy', caption: 'Now type eager and run it again. Compare the work.' },
     { t: 'syntax', id: 'lazy', title: 'An endless line' },
@@ -182,7 +182,7 @@ const pipelines: Page = {
       t: 'lab',
       id: 'first-over',
       title: 'The first odd square above 50',
-      ask: { q: 'The numbers 1, 2, 3, … never end. How many of them does the program look at?', options: ['All of them: it never ends', '50', '9', '5'], answer: 2, why: '9 × 9 = 81 is the first odd square above 50. Nobody asks for the 10.' },
+      ask: { q: 'The numbers 1, 2, 3, … never end. How many of them does the program look at?', options: ['All of them: it never ends', '50', '9', '5'], answer: 2, miss: ['The source never ends, but the asking does.', '50 is the limit for the square, not a count.', '', '5 × 5 is 25, still below 50.'], why: '9 × 9 = 81 is the first odd square above 50. Nobody asks for the 10.' },
     },
     { t: 'breakit', id: 'never-runs', title: 'One, two, three, done', say: 'It should print 1, 2, 3 and then done.' },
     { t: 'arrange', id: 'sevens', title: 'The first three', goal: 'Start with all numbers from 1. Print the first three that 7 divides: 7, 14, 21.' },
@@ -233,7 +233,7 @@ If you need the results twice, build a list once. A lazy line does its work agai
 const generators: Page = {
   id: 'generators',
   title: 'A function that pauses',
-  summary: 'It hands out one value, waits, and remembers where it was.',
+  summary: 'It hands out one value and waits.',
   blocks: [
     { t: 'viz', algo: 'pl-it-gen', caption: 'Each number is the sum of the two before. When is it worked out?' },
     { t: 'syntax', id: 'gen', title: 'One value at a time' },
@@ -241,7 +241,7 @@ const generators: Page = {
       t: 'lab',
       id: 'fib',
       title: 'A loop without an end',
-      ask: { q: 'The sequence inside never ends. What does the program do?', options: ['It runs for ever', 'It takes what it needs and ends', 'It stops with an error'], answer: 1, why: 'A value is worked out only when someone asks. After the last question, nothing runs any more.' },
+      ask: { q: 'The sequence inside never ends. What does the program do?', options: ['It runs for ever', 'It takes what it needs and ends', 'It stops with an error'], answer: 1, miss: ['It would, if someone asked for ever. The program stops asking.', '', 'Stopping early is normal. Nothing has gone wrong.'], why: 'A value is worked out only when someone asks. After the last question, nothing runs any more.' },
     },
     { t: 'breakit', id: 'ask-twice', title: 'Ask twice', say: 'It takes two numbers from the sequence 0, 1, 1, 2, … and should print 0, then 1.' },
     { t: 'arrange', id: 'down', title: 'Counting down', goal: 'Write a sequence that counts down to 1. Started at 3, it prints 3, 2, 1.' },

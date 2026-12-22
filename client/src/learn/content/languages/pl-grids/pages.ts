@@ -8,7 +8,7 @@ import type { Page } from '@/learn/types'
 const cells: Page = {
   id: 'cells',
   title: 'Rows and columns',
-  summary: 'A board, a table, a picture: two positions find one item.',
+  summary: 'Two positions find one item.',
   blocks: [
     { t: 'viz', algo: 'pl-grid-cell', caption: 'The row first, then the column.' },
     { t: 'syntax', id: 'cells', title: 'A row of rows' },
@@ -19,7 +19,7 @@ const cells: Page = {
       ask: {
         q: 'Each place holds (r + 1) × (c + 1). What is in g[2][1]?',
         options: ['2', '3', '6', '12'],
-        answer: 2,
+        answer: 2, miss: ['That is g[0][1]: r is 2, so the first factor is 3.', 'That is g[2][0]. The column is 1.', '', 'That is g[2][3], at the end of the row.'],
         why: 'r is 2 and c is 1, so 3 × 2. It is the third row, second column.',
       },
     },
@@ -61,7 +61,7 @@ const cells: Page = {
           t: 'lab',
           id: 'jagged',
           title: 'A staircase',
-          ask: { q: 'Row r has r + 1 places. There are 4 rows. How many places in all?', options: ['4', '10', '16'], answer: 1, why: '1 + 2 + 3 + 4. Half a grid, and no wasted places.' },
+          ask: { q: 'Row r has r + 1 places. There are 4 rows. How many places in all?', options: ['4', '10', '16'], answer: 1, miss: ['That counts the rows, not the places in them.', '', 'That is a full 4 by 4 grid. These rows are shorter.'], why: '1 + 2 + 3 + 4. Half a grid, and no wasted places.' },
         },
       ],
     },
@@ -71,7 +71,7 @@ const cells: Page = {
 const memory: Page = {
   id: 'memory',
   title: 'A grid in one line',
-  summary: 'Memory is a single line. How does a grid fit in it?',
+  summary: 'Memory is one line. How does a grid fit in?',
   blocks: [
     { t: 'viz', algo: 'pl-grid-line', caption: 'Rows and columns are your idea. Memory only knows positions.' },
     { t: 'syntax', id: 'flat', title: 'One sum: row and column to position' },
@@ -82,7 +82,7 @@ const memory: Page = {
       ask: {
         q: 'Twelve numbers in one list stand for 3 rows of 4. Which position is row 2, column 1?',
         options: ['3', '7', '9', '21'],
-        answer: 2,
+        answer: 2, miss: ['2 + 1 forgets that a row is 4 long.', '2 × 3 + 1 uses the number of rows. What counts is how long a row is.', '', 'Rows of 10 would give that. These have 4.'],
         why: 'Skip two full rows of 4, then one more: 2 × 4 + 1 = 9.',
       },
     },
@@ -134,7 +134,7 @@ Storing row after row is called **row-major** order. C, C++, Go, Rust and NumPy 
 const walks: Page = {
   id: 'walks',
   title: 'Which way to walk?',
-  summary: 'Row by row or column by column: the same answer, not the same speed.',
+  summary: 'By rows or by columns: not the same speed.',
   blocks: [
     { t: 'viz', algo: 'pl-grid-walk', caption: 'Watch “row changes” in the second walk.' },
     { t: 'syntax', id: 'walk', title: 'Two loops, one inside the other' },
@@ -145,7 +145,7 @@ const walks: Page = {
       ask: {
         q: 'The rows are 1 2 3, 4 5 6 and 7 8 9. The loop adds g[i][i]. What is the sum?',
         options: ['6', '15', '45', '12'],
-        answer: 1,
+        answer: 1, miss: ['That is the first row, 1 + 2 + 3.', '', 'That is all nine numbers.', 'That is the first column, 1 + 4 + 7. Here the column moves too.'],
         why: 'Row and column are the same number: 1 + 5 + 9. One loop is enough.',
       },
     },

@@ -210,7 +210,7 @@ export const build: Algorithm = {
           G.role(r, c, c === r ? 'active' : 'done')
         }
         again += r
-        if (r === n - 1) t.ask({ q: `One more letter. How many old ones are ${name}?`, answer: r === 1 ? '1' : `All ${r}`, wrong: ['None', r > 2 ? 'Only the last one' : `${r + 1}`] })
+        if (r === n - 1) t.ask({ q: `One more letter. How many old ones are ${name}?`, answer: r === 1 ? '1' : `All ${r}`, wrong: ['None', r > 2 ? 'Only 1' : `${r + 1}`] })
         t.step(
           'add',
           r === 0

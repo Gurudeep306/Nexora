@@ -88,7 +88,7 @@ export const bounds: Algorithm = {
         M.ptr(`a[${i}]`, i + 1)
         t.step('where', `The sum works for any number: 1000 + ${i} × ${size} = ${1000 + i * size}.`, { i })
         if (inside) return read(i, `That is inside a: the value is ${a[i]}.`)
-        t.ask({ q: `There is no item ${i}. What will the program do?`, answer: 'Nobody can say', wrong: ['Always stop with an error', 'Always give 0'] })
+        t.ask({ q: `There is no item ${i}. What comes out?`, answer: 'Anything', wrong: ['An error', 'Always 0'] })
         M.role(i + 1, 'removed')
         t.print('?')
         t.step('read', 'Nobody checks. You get whatever lies there: a strange number, or a crash. The language promises nothing.', { i })
@@ -100,7 +100,7 @@ export const bounds: Algorithm = {
       }
       t.step('ask', inside ? `Is there a position ${i}? Yes.` : `Is there a position ${i}? No: they go from 0 to 4.`, { i })
       if (inside) return read(i, `Read it: ${a[i]}.`)
-      t.ask({ q: `There is no item ${i}. What will the program do?`, answer: lang === 'js' ? 'Go on without a value' : 'Stop with an error', wrong: [lang === 'js' ? 'Stop with an error' : 'Go on with whatever is there', 'Go on with 0'] })
+      t.ask({ q: `There is no item ${i}. What happens?`, answer: lang === 'js' ? 'It goes on' : 'It stops', wrong: [lang === 'js' ? 'It stops' : 'It goes on', 'It gives 0'] })
       M.ptr(`a[${i}]`, i + 1).role(i + 1, 'removed')
       if (lang === 'js') {
         t.print('undefined')
@@ -143,7 +143,7 @@ export const insert: Algorithm = {
       }
       A.role(n, 'dim').ptr('here', at)
       t.step('start', `Put 15 at position ${at}. There is one free place, at the end.`, { moved: 0 })
-      t.ask(at < n ? { q: `Room is needed at position ${at}. Which item moves first?`, answer: String(a[n - 1]), wrong: [String(a[at]), 'All at the same time'] } : { q: `Room is needed at position ${at}. Which item moves first?`, answer: 'None', wrong: ['The last one', 'All of them'] })
+      t.ask(at < n ? { q: `Room is needed at position ${at}. Which item moves first?`, answer: String(a[n - 1]), wrong: [String(a[at]), 'All at once'] } : { q: `Room is needed at position ${at}. Which item moves first?`, answer: 'None', wrong: ['The last', 'All'] })
       let moved = 0
       for (let j = n - 1; j >= at; j--) {
         A.move(j + 1, j)
@@ -206,7 +206,7 @@ export const grow: Algorithm = {
           A = block()
           for (let k = 0; k < cap; k++) A.role(k, 'dim')
           t.step('bigger', `So get a new block somewhere else, with room for ${cap}.${lang === 'js' ? ' (The engine picks the size. Here it doubles.)' : ''}`, vars())
-          if (!copied) t.ask({ q: `The new block is empty. How many items must be copied over?`, answer: `All ${len}`, wrong: ['Only the new one', 'None: they stay behind'] })
+          if (!copied) t.ask({ q: `The new block is empty. How many items are copied?`, answer: `All ${len}`, wrong: ['Only 1', 'None'] })
           for (let k = 0; k < len; k++) {
             A.set(k, old.get(k) ?? '')
             old.role(k, 'dim')

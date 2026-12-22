@@ -8,7 +8,7 @@ import type { Page } from '@/learn/types'
 const maps: Page = {
   id: 'maps',
   title: 'Finding by name',
-  summary: 'A map finds a value by its key, in one step, however big it is.',
+  summary: 'A map finds a value by its key, in one step.',
   blocks: [
     { t: 'viz', algo: 'pl-map-put', caption: 'Two names have four letters. Watch them meet.' },
     { t: 'syntax', id: 'maps', title: 'A key and its value' },
@@ -19,7 +19,7 @@ const maps: Page = {
       ask: {
         q: 'It stores asha 91, ravi 78 and then ravi 80. How many keys are there?',
         options: ['1', '2', '3'],
-        answer: 1,
+        answer: 1, miss: ['asha and ravi are two different keys.', '', 'That counts the three stores. ravi is the same key both times.'],
         why: 'A key is kept only once. The second ravi replaces 78 with 80.',
       },
     },
@@ -74,7 +74,7 @@ A bad hash, or an attacker who picks keys that all collide, can still make one b
               t: 'lab',
               id: 'own-table',
               title: 'Your own hash table',
-              ask: { q: 'Buckets are chosen by the number of letters. Which two names share one?', options: ['tom and ravi', 'ravi and asha', 'asha and meena'], answer: 1, why: 'Both have four letters. The second one is linked in front of the first.' },
+              ask: { q: 'Buckets are chosen by the number of letters. Which two names share one?', options: ['tom and ravi', 'ravi and asha', 'asha and meena'], answer: 1, miss: ['tom has three letters, ravi four.', '', 'asha has four letters, meena five.'], why: 'Both have four letters. The second one is linked in front of the first.' },
             },
           ],
         },
@@ -94,7 +94,7 @@ const sets: Page = {
       t: 'lab',
       id: 'different',
       title: 'How many are different?',
-      ask: { q: 'The numbers are 3, 1, 3, 2, 1. How many go into the set and stay?', options: ['5', '4', '3', '2'], answer: 2, why: '1, 2 and 3. The second 3 and the second 1 change nothing.' },
+      ask: { q: 'The numbers are 3, 1, 3, 2, 1. How many go into the set and stay?', options: ['5', '4', '3', '2'], answer: 2, miss: ['That counts every number, repeats too.', 'Two of the five are repeats, not one.', '', 'That is how many repeats there are.'], why: '1, 2 and 3. The second 3 and the second 1 change nothing.' },
     },
     { t: 'breakit', id: 'first-set', title: '3 and 3 again', say: 'It puts 3 in twice. The size should be 1.' },
     { t: 'arrange', id: 'first-repeat', title: 'Seen it before', goal: 'In 3, 1, 2, 1, 3, find the first number that has come before: 1.' },
@@ -136,7 +136,7 @@ const sets: Page = {
           t: 'lab',
           id: 'groups',
           title: 'Who does both?',
-          ask: { q: 'One group is 1, 2, 3 and the other 2, 3, 4. How many are in both, and how many in at least one?', options: ['2 and 4', '2 and 6', '3 and 4'], answer: 0, why: '2 and 3 are in both. 1, 2, 3, 4 are in at least one.' },
+          ask: { q: 'One group is 1, 2, 3 and the other 2, 3, 4. How many are in both, and how many in at least one?', options: ['2 and 4', '2 and 6', '3 and 4'], answer: 0, miss: ['', '6 counts 2 and 3 twice. A set keeps each once.', '3 is the size of one group. The 1 is not in the other.'], why: '2 and 3 are in both. 1, 2, 3, 4 are in at least one.' },
         },
       ],
     },
@@ -146,7 +146,7 @@ const sets: Page = {
 const counting: Page = {
   id: 'counting',
   title: 'Counting things',
-  summary: 'One walk and one map tell you how often everything comes.',
+  summary: 'One walk tells you how often each one comes.',
   blocks: [
     { t: 'viz', algo: 'pl-map-count', caption: 'Three a’s, but only one place for a.' },
     { t: 'syntax', id: 'count', title: 'One more, or the first one' },
@@ -154,7 +154,7 @@ const counting: Page = {
       t: 'lab',
       id: 'letters',
       title: 'Letters of a word',
-      ask: { q: 'The word is mississippi. How often does s come?', options: ['2', '3', '4', '5'], answer: 2, why: 'Two in “miss” and two in “issi”. The map counts 4 for s, 4 for i, 2 for p and 1 for m.' },
+      ask: { q: 'The word is mississippi. How often does s come?', options: ['2', '3', '4', '5'], answer: 2, miss: ['Two come in “miss”, but “issi” brings more.', 'There are two pairs of s.', '', 'Count again: mi-ss-i-ss-ippi.'], why: 'Two in “miss” and two in “issi”. The map counts 4 for s, 4 for i, 2 for p and 1 for m.' },
     },
     { t: 'breakit', id: 'first-time', title: 'Counting banana', say: 'It should count three a’s.' },
     { t: 'arrange', id: 'most', title: 'Which one leads?', goal: 'The counts of a, b and n in banana are ready. Find the letter with the biggest count: a.' },
@@ -195,7 +195,7 @@ const counting: Page = {
           t: 'lab',
           id: 'group',
           title: 'Words by first letter',
-          ask: { q: 'The words are ant, bee, ape, bat, cow. What is in the list for a?', options: ['ant', 'ant ape', 'ant bat cow'], answer: 1, why: 'Each word is added to the list of its first letter, in the order they come.' },
+          ask: { q: 'The words are ant, bee, ape, bat, cow. What is in the list for a?', options: ['ant', 'ant ape', 'ant bat cow'], answer: 1, miss: ['ape starts with an a as well, and it is added, not swapped in.', '', 'bat and cow go to lists of their own.'], why: 'Each word is added to the list of its first letter, in the order they come.' },
         },
       ],
     },
@@ -205,7 +205,7 @@ const counting: Page = {
 const orderedPage: Page = {
   id: 'ordered',
   title: 'Keys in order',
-  summary: 'A hash map forgets about order. What if you need it?',
+  summary: 'A hash map has no order. What if you need it?',
   blocks: [
     { t: 'viz', algo: 'pl-map-tree', caption: 'In at random, out in order. Now look at another language.' },
     { t: 'syntax', id: 'ordered', title: 'Out in order' },
@@ -213,7 +213,7 @@ const orderedPage: Page = {
       t: 'lab',
       id: 'names',
       title: 'In order of name',
-      ask: { q: 'It stores ravi 2, asha 5 and meena 1, then prints them in order of name. Which is first?', options: ['ravi, the first one stored', 'asha, the first in the alphabet', 'meena, the lowest value'], answer: 1, why: 'The order goes by key: asha, meena, ravi. The values play no part.' },
+      ask: { q: 'It stores ravi 2, asha 5 and meena 1, then prints them in order of name. Which is first?', options: ['ravi, the first one stored', 'asha, the first in the alphabet', 'meena, the lowest value'], answer: 1, miss: ['The program sorts by name, so the order of storing is lost.', '', 'The order goes by the key. The value plays no part.'], why: 'The order goes by key: asha, meena, ravi. The values play no part.' },
     },
     { t: 'breakit', id: 'ten-nine', title: 'Floors in order', say: 'It should print 9, then 10.' },
     { t: 'arrange', id: 'in-order', title: 'From a to z', goal: 'Store pear 3, apple 7 and fig 5. Print the names in order: apple, fig, pear.' },
@@ -266,7 +266,7 @@ const orderedPage: Page = {
 const keys: Page = {
   id: 'keys',
   title: 'What makes a good key?',
-  summary: 'A key has to stay the same, and equal keys have to meet.',
+  summary: 'A key stays the same, and equal keys meet.',
   blocks: [
     { t: 'viz', algo: 'pl-map-get', caption: 'Then look up john. He isn’t there.' },
     { t: 'syntax', id: 'keys', title: 'Two numbers, one key' },
@@ -274,7 +274,7 @@ const keys: Page = {
       t: 'lab',
       id: 'board',
       title: 'A board with few pieces',
-      ask: { q: 'There is an X at row 0, column 1. The program asks for row 1, column 0. What does it say?', options: ['X', 'empty', 'an error'], answer: 1, why: '(0, 1) and (1, 0) are two different keys. In a pair, the order counts.' },
+      ask: { q: 'There is an X at row 0, column 1. The program asks for row 1, column 0. What does it say?', options: ['X', 'empty', 'an error'], answer: 1, miss: ['The X is at (0, 1). Row 1, column 0 is another place.', '', 'The program asks first whether the key is there.'], why: '(0, 1) and (1, 0) are two different keys. In a pair, the order counts.' },
     },
     { t: 'breakit', id: 'same-place', title: 'The same place, twice', say: 'One place goes in two times. There should be 1 in the set.' },
     { t: 'arrange', id: 'places', title: 'Different places', goal: 'The places are (1, 2), (2, 1) and (1, 2) again. Count the different ones: 2.' },

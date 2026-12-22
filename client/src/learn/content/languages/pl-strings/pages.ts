@@ -8,7 +8,7 @@ import type { Page } from '@/learn/types'
 const search: Page = {
   id: 'search',
   title: 'Where is it?',
-  summary: 'Finding a piece of text, and what you get when it is not there.',
+  summary: 'Find a piece of text, or learn it isn’t there.',
   blocks: [
     { t: 'viz', algo: 'pl-str-find', caption: 'Then look for something that isn’t there.' },
     { t: 'syntax', id: 'search', title: 'Asking where, asking whether' },
@@ -19,7 +19,7 @@ const search: Page = {
       ask: {
         q: 'In “the cat sat”, at which position does the first “at” start?',
         options: ['4', '5', '6', '9'],
-        answer: 1,
+        answer: 1, miss: ['That is the c. “at” starts right after it.', '', 'Count from 0, not from 1.', 'That is the second “at”, in sat.'],
         why: 'Count from 0, and count the space: t 0, h 1, e 2, space 3, c 4, a 5.',
       },
     },
@@ -108,7 +108,7 @@ const search: Page = {
 const slice: Page = {
   id: 'slice',
   title: 'Cutting out a piece',
-  summary: 'Two cuts, one in front of the start and one in front of the end.',
+  summary: 'Two cuts: before the start, before the end.',
   blocks: [
     { t: 'viz', algo: 'pl-str-slice', caption: 'Try 0 and 6. Then put the start after the end.' },
     { t: 'syntax', id: 'slice', title: 'From here to there' },
@@ -119,7 +119,7 @@ const slice: Page = {
       ask: {
         q: 'The date is 2026-12-11. What is at positions 5 and 6?',
         options: ['-1', '12', '2-', '11'],
-        answer: 1,
+        answer: 1, miss: ['The dash is at 4, just before.', '', 'That starts one place too far right, at 6.', 'That is the day, at 8 and 9.'],
         why: 'Positions 0 to 3 are the year and 4 is the dash. So 5 and 6 are the month.',
       },
     },
@@ -239,7 +239,7 @@ const slice: Page = {
 const split: Page = {
   id: 'split',
   title: 'Splitting and joining',
-  summary: 'One line becomes many fields, and many become one again.',
+  summary: 'One line becomes many fields, and back.',
   blocks: [
     { t: 'viz', algo: 'pl-str-split', caption: 'Two commas side by side: is there anything between them?' },
     { t: 'syntax', id: 'split', title: 'Apart and together' },
@@ -250,7 +250,7 @@ const split: Page = {
       ask: {
         q: 'How many fields are in ravi,19,,Pune?',
         options: ['3', '4', '5'],
-        answer: 1,
+        answer: 1, miss: ['The empty one counts too.', '', 'Three commas cut the text into four pieces, not five.'],
         why: 'Three commas, four fields. The third is empty, and Pune keeps its place as the fourth.',
       },
     },
@@ -326,7 +326,7 @@ const split: Page = {
 const build: Page = {
   id: 'build',
   title: 'Building a long text',
-  summary: 'Adding letters in a loop can copy the same text again and again.',
+  summary: 'Adding letters can copy the text every time.',
   blocks: [
     { t: 'viz', algo: 'pl-str-build', caption: 'Look at the triangle. Those are the letters handled again.' },
     { t: 'syntax', id: 'build', title: 'Room to grow' },
@@ -337,7 +337,7 @@ const build: Page = {
       ask: {
         q: 'A text grows from 0 to 1000 letters, and every step goes over the old letters again. How many is that in all?',
         options: ['1000', 'about 10,000', 'about 500,000', 'about a million'],
-        answer: 2,
+        answer: 2, miss: ['That counts only the new letters.', 'Each step copies up to 999 letters, not about 10.', '', 'That would be 1000 letters in every step. The early steps copy few.'],
         why: '0 + 1 + 2 + … + 999 is 499,500. Double the length, and it is four times as much.',
       },
     },
@@ -436,7 +436,7 @@ const build: Page = {
 const parse: Page = {
   id: 'parse',
   title: 'From text to number',
-  summary: 'Clean it, check it, and only then count with it.',
+  summary: 'Clean it, check it, then count with it.',
   blocks: [
     { t: 'viz', algo: 'pl-str-parse', caption: 'Then type 12x.' },
     { t: 'syntax', id: 'parse', title: 'Clean, then turn into a number' },
@@ -447,7 +447,7 @@ const parse: Page = {
       ask: {
         q: 'The text is “  Asha Rao ”. Spaces off the ends, small letters, then every space becomes a dash. What is printed?',
         options: ['--asha-rao-', 'Asha-Rao', 'asha-rao', 'asharao'],
-        answer: 2,
+        answer: 2, miss: ['The spaces at the ends come off first, so they never become dashes.', 'Small letters are one of the steps.', '', 'The space in the middle becomes a dash. It does not vanish.'],
         why: 'Trimming goes first, so only the space in the middle is left to become a dash.',
       },
     },

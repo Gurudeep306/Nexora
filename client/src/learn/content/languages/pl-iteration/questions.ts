@@ -48,6 +48,7 @@ export const questions: Question[] = [
     prompt: 'In C++, what does `xs.end()` point at?',
     options: ['The last item', 'One place past the last item', 'The first item', 'Nothing: it is always null'],
     answer: 1,
+    miss: ['Then the loop would stop before the last item was seen.', '', 'That is xs.begin().', 'It is a real position, only with no item in it.'],
     explain: 'end() is one past the last item, so a loop runs while it != end(). Reading *xs.end() is undefined behaviour. An empty container has begin() == end().',
   },
   /* ── Side by side ── */
@@ -83,6 +84,7 @@ export const questions: Question[] = [
     prompt: 'What does `[10, 9, 1].sort()` give in JavaScript?',
     options: ['[1, 10, 9]', '[1, 9, 10]', '[10, 9, 1]', '[9, 10, 1]'],
     answer: 0,
+    miss: ['', 'That is the order of the numbers. But sort compares them as texts here.', 'sort does change the order: "9" comes after "10" as a text.', 'That is largest first by the first letter, but sort puts the smallest first.'],
     explain: 'With no compare function, sort compares the numbers as strings: "1" < "10" < "9". Write sort((a, b) => a - b) to get [1, 9, 10].',
   },
   {
@@ -118,6 +120,7 @@ export const questions: Question[] = [
     prompt: 'The filter lets nothing pass. The reduce adds up, starting at 0. What comes out?',
     options: ['An error', 'An empty list', '0', 'The first number'],
     answer: 2,
+    miss: ['There is a start value, so there is always an answer.', 'reduce gives one value, not a list.', '', 'The first number was stopped by the filter.'],
     explain: 'With nothing to add, the start value is the answer. A reduce **without** a start value has a problem here: Python and JavaScript stop with an error, Java gives an empty Optional.',
   },
   {
@@ -141,6 +144,7 @@ export const questions: Question[] = [
     prompt: 'In Rust, `let s: HashSet<i32> = vec![1, 2, 2, 3].into_iter().collect();`. What decides that collect builds a set?',
     options: ['The name s', 'The vec! macro', 'into_iter()', 'The type written for s'],
     answer: 3,
+    miss: ['A name means nothing to the compiler.', 'It builds the Vec at the start, not the thing at the end.', 'It only hands out the items one by one.', ''],
     explain: 'collect can build many kinds of collection; the type you ask for (here HashSet<i32>) picks which. The set ends up with 3 items, because the second 2 is a repeat.',
   },
   /* ── Just enough work ── */
@@ -177,6 +181,7 @@ export const questions: Question[] = [
     prompt: 'In Java, `List.of(1, 2, 3).stream().map(x -> { System.out.println(x); return x; });` runs on its own line. What is printed?',
     options: ['1 2 3, one per line', '1 only', 'Nothing', 'It does not compile'],
     answer: 2,
+    miss: ['map only writes down what to do. Nobody has asked for a value yet.', 'Not even one item is asked for.', '', 'It compiles: the result is simply not used.'],
     explain: 'A stream with no terminal step (toList, forEach, count, findFirst…) never runs, so map is never called. Add .toList() and it prints 1, 2 and 3.',
   },
   {
@@ -189,6 +194,7 @@ export const questions: Question[] = [
     prompt: 'A lazy line can start from 1, 2, 3, … for ever. An eager one can’t. What does the lazy one do differently?',
     options: ['It runs on several cores', 'It takes one item at a time and stops at the answer', 'It skips every other item', 'It knows the length in advance'],
     answer: 1,
+    miss: ['It is one worker. It just does less.', '', 'It leaves nothing out on its way to the answer.', 'There is no length to know: the source never ends.'],
     explain: 'An eager step has to finish the whole list before the next one starts, and an endless list never finishes.',
   },
   /* ── A function that pauses ── */
@@ -202,6 +208,7 @@ export const questions: Question[] = [
     prompt: 'In Python, `def g(): print("hi"); yield 1`. What does the line `x = g()` print?',
     options: ['hi', 'hi and 1', 'Nothing: it only makes a paused generator', '1'],
     answer: 2,
+    miss: ['The body has not started. The call only prepares it.', 'Neither the print nor the yield has run yet.', '', 'A 1 is handed out only when someone asks, and it is not printed by itself.'],
     explain: 'Calling a generator function runs none of its body. "hi" is printed only when something first asks for a value, for example next(x).',
   },
   {
