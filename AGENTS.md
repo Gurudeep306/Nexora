@@ -749,6 +749,10 @@ from a range, since test files run in parallel and a clash fails the run.
   (`README.md`, `animations.md`, one file per subject). Digital Logic is the
   bar. The reference notes PDFs are third-party: they live in a private repo,
   never in this one.
+- **GATE Theory of Computation** (`content/gate-notes/toc/`): short lessons, one animated figure per
+  kind of question. Every chapter meets `docs/gate/toc/BENCHMARK.md`, partly measured by
+  `node scripts/gate-notes/toc-benchmark.mjs` (also a test). Automata are drawn with `:::machine`
+  (`docs/ui/automata.md`); answers and state counts are worked out by `_checks/toc/`, never typed.
 - **Theory of Computation** (being built, 2026-12) is short and to the point, not a notes-style
   course: every topic is taught by its categories of problems, each animated. Job book, the split
   into parallel parts and the shared-file rules: `docs/gate/notes-pipeline/toc.md`; every category and

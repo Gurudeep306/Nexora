@@ -186,6 +186,7 @@ function view(doc) {
       chapter: { id: ch.id, n: ch.n, title: ch.title },
       practice: Object.fromEntries(l.practice.map((q) => [q, doc.practice[q]]).filter(([, q]) => q)),
       viz: Object.fromEntries(l.viz.map((v) => [v, doc.viz[v]]).filter(([, v]) => v)),
+      ...(l.machines ? { machines: Object.fromEntries(l.machines.map((v) => [v, doc.machines?.[v]]).filter(([, v]) => v)) } : {}),
       prev: brief(order[i - 1]),
       next: brief(order[i + 1]),
     });

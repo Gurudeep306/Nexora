@@ -11,6 +11,11 @@ import type { VizSpec } from '@/viz/schema'
 import '@/viz/viz.css'
 import { VizScene } from '@/viz/VizScene'
 import { buildFrames, pickLayout } from '@/viz/frames'
+import { MachineFigure } from '@/motion/automata/MachineFigure'
+import type { MachineSpec } from '@/motion/automata/spec'
+
+// Automata figures (content/gate-notes/<subject>/machines/<name>.json).
+const MACHINES = import.meta.glob('../../../../content/gate-notes/*/machines/*.json', { import: 'default' })
 
 // Notes scenes (content/gate-notes/<subject>/viz/<name>.json), loaded only here.
 const SCENES = import.meta.glob('../../../../content/gate-notes/*/viz/*.json', { import: 'default' })
@@ -29,13 +34,37 @@ const SCENES = import.meta.glob('../../../../content/gate-notes/*/viz/*.json', {
  *                                 lesson's real width (scripts/gate-notes/viz-audit.mjs reads it)
  *   …&frames=1&w=328              the same at another figure width (328: a 360 px phone),
  *                                 in the layout a lesson picks at that width
+ *   /viz-lab?machine=toc          every automaton figure of a subject
+ *   /viz-lab?machine=toc/contains one automaton figure
  */
 export default function VizLab() {
   const q = new URLSearchParams(window.location.search)
   const scene = q.get('scene')
   if (scene && q.get('frames')) return <SceneFrames scene={scene} width={Number(q.get('w')) || 598} />
+  const machine = q.get('machine')
+  if (machine) return <MachineLab path={machine} />
   if (scene) return <SceneLab scene={scene} />
   return <AlgoLab q={q} />
+}
+
+function MachineLab({ path }: { path: string }) {
+  const [specs, setSpecs] = useState<[string, MachineSpec][]>([])
+  useEffect(() => {
+    const [subject, name] = path.split('/')
+    const keys = Object.keys(MACHINES).filter((k) => k.includes(`/gate-notes/${subject}/machines/`) && (!name || name.split(',').some((n) => k.endsWith(`/${n}.json`))))
+    Promise.all(keys.sort().map(async (k) => [k.split('/').pop()!.replace('.json', ''), (await MACHINES[k]()) as MachineSpec] as [string, MachineSpec])).then(setSpecs)
+  }, [path])
+  return (
+    <main className="mx-auto grid max-w-3xl gap-12 p-4">
+      <h1 className="font-display text-2xl">Automata · {path}</h1>
+      {specs.map(([name, spec]) => (
+        <section key={name} data-machine={name} className="min-w-0">
+          <h2 className="mb-3">{spec.title}</h2>
+          <MachineFigure spec={spec} />
+        </section>
+      ))}
+    </main>
+  )
 }
 
 function SceneLab({ scene }: { scene: string }) {

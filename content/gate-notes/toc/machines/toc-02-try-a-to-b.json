@@ -1,0 +1,71 @@
+{
+ "title": "Build it yourself: two conditions",
+ "tabs": [],
+ "machine": {
+  "alphabet": [
+   "a",
+   "b"
+  ],
+  "start": "s",
+  "accept": [
+   "B"
+  ],
+  "states": [
+   {
+    "id": "s",
+    "label": "ε",
+    "at": [
+     0,
+     0
+    ]
+   },
+   {
+    "id": "A",
+    "label": "a…a",
+    "at": [
+     1.2,
+     0
+    ]
+   },
+   {
+    "id": "B",
+    "label": "a…b",
+    "at": [
+     2.4,
+     0
+    ]
+   },
+   {
+    "id": "x",
+    "label": "✕",
+    "at": [
+     0,
+     1.15
+    ],
+    "dead": true
+   }
+  ],
+  "delta": {
+   "s": {
+    "a": "A",
+    "b": "x"
+   },
+   "A": {
+    "a": "A",
+    "b": "B"
+   },
+   "B": {
+    "a": "A",
+    "b": "B"
+   },
+   "x": {
+    "a": "x",
+    "b": "x"
+   }
+  }
+ },
+ "challenge": {
+  "ask": "Build a DFA over {a, b} for strings that start with a and end with b.",
+  "hint": "A wrong first symbol is fatal. After a right one, only the latest symbol matters."
+ }
+}
