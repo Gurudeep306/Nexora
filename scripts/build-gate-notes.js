@@ -250,7 +250,6 @@ class Compiler {
     this.report = report;
     this.katex = katex;
     this.allowBlocks = allowBlocks;
-    this.parse = parse;
     this.headings = [];
     this.blocks = [];
     this.ids = new Map(); // id → line
@@ -570,7 +569,8 @@ class Compiler {
     const node = { t: "block", name, id, depth, attrs, ...(label ? { label } : {}), c, line };
     // A step's reason is written in an attribute; its maths, code and bold are compiled like any other line.
     if (name === "step" && attrs.why && this.parse && /[$`*_\\]/.test(attrs.why)) {
-      const [p, ...more] = this.parse(attrs.why).children;
+      // A reason such as "* is the strongest" starts with an operator, not with a list.
+      const [p, ...more] = this.parse(attrs.why.replace(/^[-+*#>](?=\s)/, "\\$&")).children;
       if (p?.type === "paragraph" && !more.length) node.why = this.inlineOf(p.children);
     }
     const blockTitle = label ? this.plain(label) : attrs.term || attrs.name || attrs.title || attrs.of || "";
