@@ -5,7 +5,7 @@ const pack: LangPack = {
   lang: 'rust',
   animations: {
     'pl-dbg-crash': {
-      words: { none: 'None', msg: 'called Option::unwrap() on a None value' },
+      words: { none: 'None', msg: 'panicked: None value' },
       code: prog`
 fn report(name: &str) {
     let s = find(name);          // @find,back

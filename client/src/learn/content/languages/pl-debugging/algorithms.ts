@@ -68,7 +68,7 @@ export const shrink: Algorithm = {
     const xs = nums(inp.xs, [4, 9, 2, 7, 5, 8, 3, 11])
     const bad = (a: number, b: number) => largest(xs.slice(a, b)) !== Math.max(...xs.slice(a, b))
     return trace((t) => {
-      const A = t.array('xs', xs, { label: 'the list', index: false })
+      const A = t.array('xs', xs, { label: 'the list', index: false, dense: true })
       const paint = (a: number, b: number, now: boolean) => {
         A.clear()
         xs.forEach((_, i) => {
@@ -151,7 +151,7 @@ export const halves: Algorithm = {
   run: (inp) => {
     const bad = num(inp.bad, 6, 1, 8)
     return trace((t) => {
-      const A = t.array('steps', [1, 2, 3, 4, 5, 6, 7, 8], { label: 'steps of the program', index: false })
+      const A = t.array('steps', [1, 2, 3, 4, 5, 6, 7, 8], { label: 'steps of the program', index: false, dense: true })
       let lo = 0
       let hi = 8
       let looks = 0
@@ -204,7 +204,7 @@ export const table: Algorithm = {
         const wrong = years.filter((y) => f(y) !== right(y))
         years.forEach((y, i) => G.set(i, 1, yes(f(y))))
         if (wrong.length) G.role(years.indexOf(wrong[0]), 1, 'removed')
-        t.step(id, wrong.length ? `Version ${id}, ${rule}: ${wrong.join(' and ')} ${wrong.length > 1 ? 'are' : 'is'} wrong.${id === 'second' ? ' The change broke a test that passed before.' : ''}` : `Version ${id}, ${rule}: all right.`)
+        t.step(id, wrong.length ? `${id[0].toUpperCase()}${id.slice(1)} version, ${rule}: ${wrong.join(' and ')} ${wrong.length > 1 ? 'are' : 'is'} wrong.${id === 'second' ? ' The change broke a test that passed before.' : ''}` : `${id[0].toUpperCase()}${id.slice(1)} version, ${rule}: all right.`)
       })
       t.step('done', 'Without the old tests, nobody would have noticed 2000.')
     })

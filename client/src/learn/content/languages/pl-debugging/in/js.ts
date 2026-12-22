@@ -5,7 +5,7 @@ const pack: LangPack = {
   lang: 'js',
   animations: {
     'pl-dbg-crash': {
-      words: { none: 'undefined', msg: "TypeError: Cannot read properties of undefined (reading 'mark')" },
+      words: { none: 'undefined', msg: 'TypeError' },
       code: prog`
 function report(name) {
   const s = find(students, name); // @find,back

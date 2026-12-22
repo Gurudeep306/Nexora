@@ -5,7 +5,7 @@ const pack: LangPack = {
   lang: 'java',
   animations: {
     'pl-dbg-crash': {
-      words: { none: 'null', msg: 'java.lang.NullPointerException' },
+      words: { none: 'null', msg: 'NullPointerException' },
       code: prog`
 static void report(String name) {
     Student s = find(name);      // @find,back

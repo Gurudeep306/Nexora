@@ -5,7 +5,7 @@ const pack: LangPack = {
   lang: 'python',
   animations: {
     'pl-dbg-crash': {
-      words: { none: 'None', msg: "AttributeError: 'NoneType' object has no attribute 'mark'" },
+      words: { none: 'None', msg: 'AttributeError' },
       code: prog`
 def report(name):
     s = find(students, name)     # @find,back

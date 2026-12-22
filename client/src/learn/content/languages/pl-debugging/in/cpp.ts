@@ -5,7 +5,7 @@ const pack: LangPack = {
   lang: 'cpp',
   animations: {
     'pl-dbg-crash': {
-      words: { none: 'nullptr', msg: 'Segmentation fault (core dumped)' },
+      words: { none: 'nullptr', msg: 'Segmentation fault' },
       code: prog`
 void report(const std::string& name) {
     const Student* s = find(name); // @find,back

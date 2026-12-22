@@ -5,7 +5,7 @@ const pack: LangPack = {
   lang: 'c',
   animations: {
     'pl-dbg-crash': {
-      words: { none: 'NULL', msg: 'Segmentation fault (core dumped)' },
+      words: { none: 'NULL', msg: 'Segmentation fault' },
       code: prog`
 void report(const char *name) {
     struct student *s = find(name); // @find,back

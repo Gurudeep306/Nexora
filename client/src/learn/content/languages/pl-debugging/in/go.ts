@@ -5,7 +5,7 @@ const pack: LangPack = {
   lang: 'go',
   animations: {
     'pl-dbg-crash': {
-      words: { none: 'nil', msg: 'panic: runtime error: invalid memory address or nil pointer dereference' },
+      words: { none: 'nil', msg: 'panic: nil pointer' },
       code: prog`
 func report(name string) {
 	s := find(name)              // @find,back
