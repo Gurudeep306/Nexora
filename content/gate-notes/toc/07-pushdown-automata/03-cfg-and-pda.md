@@ -98,6 +98,82 @@ derives $w$. In the other direction, every leftmost derivation of $w$ tells the 
 use at each expansion.
 :::
 
+::::example{#ex-regular view="row" level="easy" title="A regular grammar works too" adds="the method also covers regular grammars" depth="quick"}
+Build the machine for S → aS | b and run `aab`.
+
+:::step{why="One expand move for each rule, one match move for each letter."}
+Write the moves: `ε, S/aS`, `ε, S/b`, `a, a/ε`, `b, b/ε`.
+:::
+
+:::step{why="Expand S, then match the letter on top."}
+The stack, top first: S, aS, S, aS, S, b, empty.
+:::
+
+:::answer
+Accepted after 6 moves. The stack never holds more than two symbols, as you expect for a regular language.
+:::
+
+:::machine{#fig-x-regular spec="toc-07-ex-regular" depth="quick"}
+:::
+::::
+
+::::example{#ex-two-trees view="row" level="medium" title="Two trees, two runs" adds="the number of parse trees is the number of accepting runs" depth="quick"}
+S → SS | () generates `()()()`. How many accepting runs has the machine?
+
+:::step{why="Each accepting run is one leftmost derivation."}
+Count leftmost derivations instead of runs.
+:::
+
+:::step{why="Each parse tree has exactly one leftmost derivation."}
+Count parse trees: the first S makes one pair or two pairs, so 2 trees.
+:::
+
+:::answer
+**2** runs. An ambiguous grammar gives a machine with several ways to accept the same string.
+:::
+
+:::machine{#fig-x-two-trees spec="toc-07-ex-two-trees" depth="quick"}
+:::
+::::
+
+::::example{#ex-left-recursion view="row" level="medium" title="A rule that starts with itself" adds="a branch that never ends does no harm" depth="quick"}
+E → E+a | a. On input `a+a`, can the machine expand forever?
+
+:::step{why="E → E+a puts E on top again and reads nothing."}
+One branch expands E again and again, and its stack grows without end.
+:::
+
+:::step{why="It uses E → a in time."}
+Another branch has E, E+a, a+a, and then three matches.
+:::
+
+:::answer
+Yes, and it still **accepts**. Endless branches do no harm to a PDA. A real parser cannot guess, so there left recursion is removed.
+:::
+
+:::machine{#fig-x-left-recursion spec="toc-07-ex-left-recursion" depth="quick"}
+:::
+::::
+
+::::example{#ex-greibach view="row" level="gate" title="One move for each letter" adds="expand and match in one move" depth="quick"}
+In S → aSB | aB, B → b every right side starts with a letter. Can expand and match be done in one move?
+
+:::step{why="That letter would be on top, and it must be read next anyway."}
+Read the first letter at once and push only the rest.
+:::
+
+:::step{why="One move for each rule."}
+The three moves: `a, S/SB`, `a, S/B` and `b, B/ε`.
+:::
+
+:::answer
+Yes. A grammar in **Greibach form** gives one move for each rule, and a string of length $\ell$ takes exactly $\ell$ moves. No ε-moves are left.
+:::
+
+:::machine{#fig-x-greibach spec="toc-07-ex-greibach" depth="quick"}
+:::
+::::
+
 :::practice{id="nx-toc-07-03-q01" view="row" title="Count the moves" depth="quick"}
 :::
 :::practice{id="nx-toc-07-03-q02" view="row" title="What is on the stack now?" depth="quick"}
@@ -143,6 +219,63 @@ $[p\,X\,q]$ can produce a string only if some move enters $q$ and pushes nothing
 - **Fails when:** you are asked how many rules the construction **writes**. Then the useless ones count too.
 - **Example:** in the figure only q is entered by a pop. So of 5 rules for p and X, 2 matter, but the answer to “how many rules?” is 5.
 :::
+
+::::example{#ex-one-state view="row" level="easy" title="With one state it is easy" adds="with one state, machine and grammar are the same thing" depth="quick"}
+A machine has one state q, starts with X on the stack, and has the moves `a, X/XX` and `b, X/ε`. Write its grammar.
+
+:::step{why="There is only one state, so only one name for X."}
+Write X for $[q\,X\,q]$.
+:::
+
+:::step{why="One rule for each move."}
+X → aXX and X → b
+:::
+
+:::answer
+X → aXX | b. With one state, a machine **is** a grammar written in another way.
+:::
+
+:::machine{#fig-x-one-state spec="toc-07-ex-one-state" depth="quick"}
+:::
+::::
+
+::::example{#ex-bottom-rules view="row" level="medium" title="The symbol at the bottom" adds="the rules for the bottom symbol" depth="quick"}
+In the machine of the figure, the moves on Z are `a, Z/XZ` from p to p and `ε, Z/ε` from q to q. Write the useful rules for Z.
+
+:::step{why="The second move removes Z at once."}
+$[q\,Z\,q] \to \varepsilon$
+:::
+
+:::step{why="After the first a, X must go, and then Z."}
+$[p\,Z\,q] \to a\,[p\,X\,q]\,[q\,Z\,q]$
+:::
+
+:::answer
+Two rules. With the two rules for X they give $a^nb^n$, and $[p\,Z\,q]$ is the start.
+:::
+
+:::machine{#fig-x-bottom-rules spec="toc-07-ex-bottom-rules" depth="quick"}
+:::
+::::
+
+::::example{#ex-three-symbols view="row" level="gate" title="A push of three" adds="how fast the number of rules grows with the push" depth="quick"}
+A machine has 2 states and the move `a, Z/XXZ`. How many rules does this one move give? And with 3 states?
+
+:::step{why="X, X and Z must be removed, one after another."}
+Choose the state after each symbol: three free choices.
+:::
+
+:::step{why="Each choice has as many values as there are states."}
+$2^3$ and $3^3$
+:::
+
+:::answer
+**8** and **27**. The exponent is the number of symbols **pushed**, not the number of new ones.
+:::
+
+:::machine{#fig-x-three-symbols spec="toc-07-ex-three-symbols" depth="quick"}
+:::
+::::
 
 :::practice{id="nx-toc-07-03-q04" view="row" title="How many names can there be?" depth="quick"}
 :::

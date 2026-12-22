@@ -488,4 +488,6 @@ def evidence():
     assert Y16_43.deterministic() and key("cse-2020-cs-10") == "C"
 
 
+import ch07_examples  # noqa: E402,F401  proves the folded examples
+
 finish("07-pushdown-automata")

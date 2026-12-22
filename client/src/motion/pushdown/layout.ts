@@ -88,8 +88,8 @@ export function layoutPda(m: Pda, width: number, force?: 'row' | 'column'): PdaL
 
   const column = (): PdaLayout => {
     const y = [0]
+    const half = (k: number) => Math.max(R, ((loopOf(k)?.lines ?? 0) * LINE) / 2 + 2)
     for (let i = 0; i + 1 < n; i++) {
-      const half = (k: number) => Math.max(R, ((loopOf(k)?.lines ?? 0) * LINE) / 2 + 2)
       y.push(y[i] + half(i) + half(i + 1) + Math.max(26, (gapOf(i)?.lines ?? 0) * LINE + 12))
     }
     const arcs: PlacedArc[] = []
@@ -99,7 +99,8 @@ export function layoutPda(m: Pda, width: number, force?: 'row' | 'column'): PdaL
     }
     for (const g of ahead) {
       const [a, b] = [y[g.from] + R, y[g.to] - R - 1.5]
-      arcs.push({ id: g.id, from: m.states[g.from].id, to: m.states[g.to].id, moves: g.moves, ctrl: [[0, a], [0, (a + b) / 2], [0, b]], label: { x: 9, y: (a + b) / 2 - ((g.lines - 1) * LINE) / 2, w: g.w, anchor: 'start' } })
+      const clear = (y[g.from] + half(g.from) + y[g.to] - half(g.to)) / 2 // between the two loop labels
+      arcs.push({ id: g.id, from: m.states[g.from].id, to: m.states[g.to].id, moves: g.moves, ctrl: [[0, a], [0, (a + b) / 2], [0, b]], label: { x: 9, y: clear - ((g.lines - 1) * LINE) / 2, w: g.w, anchor: 'start' } })
     }
     let depth = R + 2
     for (const g of bows) {

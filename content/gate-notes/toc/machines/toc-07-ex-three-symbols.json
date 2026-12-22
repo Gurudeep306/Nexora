@@ -1,0 +1,64 @@
+{
+ "kind": "pushdown",
+ "title": "A push of three",
+ "show": "bricks",
+ "machine": {
+  "alphabet": [
+   "a",
+   "b"
+  ],
+  "states": [
+   {
+    "id": "p"
+   },
+   {
+    "id": "q"
+   }
+  ],
+  "start": "p",
+  "bottom": "Z",
+  "accept": [],
+  "by": "empty",
+  "moves": [
+   [
+    "p",
+    "a",
+    "Z",
+    "p",
+    "XXZ"
+   ],
+   [
+    "p",
+    "a",
+    "X",
+    "p",
+    "XXX"
+   ],
+   [
+    "p",
+    "b",
+    "X",
+    "q",
+    ""
+   ],
+   [
+    "q",
+    "b",
+    "X",
+    "q",
+    ""
+   ],
+   [
+    "q",
+    "",
+    "Z",
+    "q",
+    ""
+   ]
+  ]
+ },
+ "tries": [
+  "abb",
+  "aabbbb"
+ ]
+}

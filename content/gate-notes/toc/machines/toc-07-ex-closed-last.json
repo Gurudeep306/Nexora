@@ -1,0 +1,74 @@
+{
+ "kind": "pushdown",
+ "title": "Closed at the last letter",
+ "show": "machine",
+ "tabs": [
+  "run"
+ ],
+ "view": "stack",
+ "picks": [
+  {
+   "says": "balanced, first bracket closed at the end",
+   "tries": [
+    "(())",
+    "(()())",
+    "()()"
+   ],
+   "machine": {
+    "alphabet": [
+     "(",
+     ")"
+    ],
+    "states": [
+     {
+      "id": "p"
+     },
+     {
+      "id": "q"
+     }
+    ],
+    "start": "p",
+    "bottom": "Z",
+    "accept": [],
+    "by": "empty",
+    "moves": [
+     [
+      "p",
+      "(",
+      "Z",
+      "q",
+      "1"
+     ],
+     [
+      "q",
+      "(",
+      "1",
+      "q",
+      "X1"
+     ],
+     [
+      "q",
+      "(",
+      "X",
+      "q",
+      "XX"
+     ],
+     [
+      "q",
+      ")",
+      "X",
+      "q",
+      ""
+     ],
+     [
+      "q",
+      ")",
+      "1",
+      "q",
+      ""
+     ]
+    ]
+   }
+  }
+ ]
+}
