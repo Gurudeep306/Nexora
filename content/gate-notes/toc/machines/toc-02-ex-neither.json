@@ -1,0 +1,41 @@
+{
+ "title": "Even a’s against even length",
+ "hint": "You need two witnesses, one for each direction.",
+ "tabs": [
+  "run"
+ ],
+ "tries": [
+  "b",
+  "ab",
+  "abab"
+ ],
+ "compare": {
+  "left": {
+   "name": "Even number of a’s",
+   "family": {
+    "kind": "count",
+    "of": "a",
+    "op": "mod",
+    "n": 2,
+    "r": 0,
+    "alphabet": [
+     "a",
+     "b"
+    ]
+   }
+  },
+  "right": {
+   "name": "Even length",
+   "family": {
+    "kind": "count",
+    "op": "mod",
+    "n": 2,
+    "r": 0,
+    "alphabet": [
+     "a",
+     "b"
+    ]
+   }
+  }
+ }
+}
