@@ -250,6 +250,7 @@ class Compiler {
     this.report = report;
     this.katex = katex;
     this.allowBlocks = allowBlocks;
+    this.parse = parse;
     this.headings = [];
     this.blocks = [];
     this.ids = new Map(); // id → line
