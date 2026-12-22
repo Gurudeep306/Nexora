@@ -1,0 +1,264 @@
+import type { LangPack } from '../../pack'
+import { prog } from '../../prog'
+
+/* Your first program in Python. Outputs and messages are recorded from real runs. */
+const pack: LangPack = {
+  lang: 'python',
+  animations: {
+    'pl-run-pipeline': prog`
+edit main.py   # @write
+python3 main.py   # @compile,emit,load,run,output
+`,
+    'pl-line-by-line': prog`
+print("NexoraGuru Express")   # @s1
+print("From: Pune")   # @s2
+print("To: Mumbai")   # @s3
+`,
+    'pl-print-cursor': prog`
+print("Go", end="")   # @a
+print("al")   # @b,nl
+print("2-1")   # @c,end
+`,
+    'pl-skip-comments': prog`
+print("Pune")   # @s1
+# print("Lonavala") @s2
+print("Mumbai")  # last stop @s3,note
+`,
+    'pl-three-gates': prog`
+print("Hello)   # program 1 @quote
+print(6 / n)   # program 2: n is 0 @crash
+print(6 + 7)   # program 3 @sum
+`,
+  },
+  syntax: {
+    command: [
+      ['python3', 'the interpreter: it translates and runs'],
+      ' ',
+      ['main.py', 'the file you wrote'],
+    ],
+    program: [
+      ['print', 'prints text, then moves to a new line'],
+      ['(', 'what to print starts here'],
+      ['"Hello, world!"', 'the text to print; the quotes mark its ends'],
+      [')', 'and ends here'],
+    ],
+    value: [
+      ['print', 'prints, then moves to a new line'],
+      '(',
+      ['"Total:"', 'printed exactly as written'],
+      [',', 'next value; prints one space between'],
+      ' ',
+      ['92 + 85', 'no quotes: worked out, prints 177'],
+      ')',
+    ],
+    comment: [
+      ['print("Pune")', 'the statement: the computer runs this'],
+      '  ',
+      ['#', 'a comment starts: the computer skips the rest'],
+      ' ',
+      ['first stop', 'a note for people'],
+    ],
+    message: [
+      '  File ',
+      ['"main.py"', 'the file'],
+      ', ',
+      ['line 2', 'the line it stopped on'],
+      ', in <module>\n',
+      ['NameError', 'the kind of mistake'],
+      ': ',
+      ['name \'totl\' is not defined', 'what is wrong: no such name'],
+    ],
+  },
+  bridge: {
+    command: {
+      code: 'python3 main.py',
+      rows: {
+        translate: { none: true, instead: 'Nothing to do first: python3 translates each time it runs.' },
+        run: { code: 'python3 main.py', look: 'python3 main.py' },
+      },
+    },
+    program: {
+      code: 'print("Hello, world!")',
+      rows: {
+        start: { none: true, instead: 'Not needed: the file\'s first line is the start.' },
+        tools: { none: true, instead: 'Nothing to bring in: print is always there.' },
+        print: { code: 'print("Hello, world!")', look: 'print' },
+      },
+    },
+    printing: {
+      code: 'print("Hi", end="")\nprint("Total:", 92 + 85)',
+      rows: {
+        stay: { code: 'print("Hi", end="")', look: 'end=""' },
+        next: { code: 'print("Hi")', look: 'automatic', note: 'print always adds one unless you say end="".' },
+        value: { code: 'print("Total:", 177)', look: 'comma', note: 'The comma prints a space for you.' },
+      },
+    },
+    layout: {
+      code: 'print("Pune")  # first stop',
+      rows: {
+        comment: { code: '# first stop', look: '#', note: '// means something else here: division that drops the remainder.' },
+        end: { code: 'end of the line', look: 'line end' },
+        block: { code: '    four spaces', look: 'indent', note: 'The spaces are the block. One too many is an error.' },
+      },
+    },
+    message: {
+      code: '  File "main.py", line 2, in <module>\nNameError: name \'totl\' is not defined',
+      rows: {
+        where: { code: 'File "main.py", line 2', look: 'File, line' },
+        what: { code: 'NameError', look: 'NameError' },
+        when: { code: 'while it runs', look: 'run', note: 'The lines above it have already run.' },
+      },
+    },
+  },
+  labs: {
+    hello: {
+      code: prog`
+print("Hello, world!")
+`,
+      out: 'Hello, world!\n',
+    },
+    swapped: {
+      code: prog`
+print("To: Mumbai")
+print("From: Pune")
+print("NexoraGuru Express")
+`,
+      out: 'To: Mumbai\nFrom: Pune\nNexoraGuru Express\n',
+    },
+    loading: {
+      code: prog`
+print("Loading", end="")
+print("...", end="")
+print("done")
+`,
+      out: 'Loading...done\n',
+    },
+    'switched-off': {
+      code: prog`
+print("Pune")
+# print("Lonavala")
+print("Mumbai")  # last stop
+`,
+      out: 'Pune\nMumbai\n',
+    },
+    average: {
+      code: prog`
+print("Average:", 70 + 90 // 2)
+`,
+      out: 'Average: 115\n',
+      ask: { q: 'It should print the average of 70 and 90. What does it print? (// divides and gives a whole number.)' },
+    },
+  },
+  breaks: {
+    typo: {
+      code: prog`
+print("start")
+pirnt("end")
+`,
+      kind: 'runtime',
+      shows: 'start\nTraceback (most recent call last):\n  File "main.py", line 2, in <module>\n    pirnt("end")\n    ^^^^^\nNameError: name \'pirnt\' is not defined. Did you mean: \'print\'?',
+      match: 'NameError',
+      why: 'Names are looked up only when their line runs, so "start" is printed first. Spell it print.',
+      fix: prog`
+print("start")
+print("end")
+`,
+      out: 'start\nend\n',
+    },
+    'open-quote': {
+      code: prog`
+print("From: Pune)
+`,
+      kind: 'compile',
+      shows: '  File "main.py", line 1\n    print("From: Pune)\n          ^\nSyntaxError: unterminated string literal (detected at line 1)',
+      match: 'unterminated string literal',
+      why: 'The text never ends, so the rest of the line is swallowed. Nothing runs. Close the text with a second quote.',
+      fix: prog`
+print("From: Pune")
+`,
+      out: 'From: Pune\n',
+    },
+    'inner-quotes': {
+      code: prog`
+print("She said "go"")
+`,
+      kind: 'compile',
+      shows: '  File "main.py", line 1\n    print("She said "go"")\n          ^^^^^^^^^^^^^\nSyntaxError: invalid syntax. Perhaps you forgot a comma?',
+      match: 'SyntaxError',
+      why: 'The second quote ends the text early. What follows makes no sense as code. Write \\" for a quote inside text.',
+      fix: prog`
+print("She said \"go\"")
+`,
+      out: 'She said "go"\n',
+    },
+    layout: {
+      code: prog`
+print("Pune")
+  print("Mumbai")
+`,
+      kind: 'compile',
+      shows: '  File "main.py", line 2\n    print("Mumbai")\nIndentationError: unexpected indent',
+      match: 'unexpected indent',
+      why: 'Spaces at the start of a line mean "inside a block". There is no block here. Start both lines at the left edge.',
+      fix: prog`
+print("Pune")
+print("Mumbai")
+`,
+      out: 'Pune\nMumbai\n',
+    },
+    'wrong-name': {
+      code: prog`
+total = 70 + 90
+print(totl)
+`,
+      kind: 'runtime',
+      shows: 'Traceback (most recent call last):\n  File "main.py", line 2, in <module>\n    print(totl)\n          ^^^^\nNameError: name \'totl\' is not defined. Did you mean: \'total\'?',
+      match: 'NameError',
+      why: 'No name totl exists. The message gives the line it stopped on and the unknown name. The name is total.',
+      fix: prog`
+total = 70 + 90
+print(total)
+`,
+      out: '160\n',
+    },
+  },
+  arrange: {
+    ticket: {
+      lines: [
+        'print("NexoraGuru Express")',
+        '{{print|Print|echo}}("From: Pune")',
+        'print("To: Mumbai")',
+      ],
+      out: 'NexoraGuru Express\nFrom: Pune\nTo: Mumbai\n',
+    },
+  },
+  makes: {
+    'two-lines': { starter: prog`
+print("I can code")
+# your code here
+` },
+    board: { starter: prog`
+# your code here
+` },
+    'marks-table': { starter: prog`
+print("Name Marks")
+# your code here
+` },
+    quiet: { starter: prog`
+print("Marks saved")
+print("debug: step 2")
+print("Goodbye")
+` },
+    'fix-average': { starter: prog`
+print("Average:", 70 + 90 // 2)
+` },
+  },
+  questions: {
+    'pf-runs-when': { answer: 2, explain: 'Names are looked up only when their line runs. This line never runs, so nobody notices.' },
+    'pf-anat-main': { answer: 1, explain: 'There is no main here: the file runs from its first line to its last.' },
+    'pf-print-end': { code: 'print("A", end="")\nprint("B")\nprint("C")' },
+    'pf-layout-inside': { code: 'print("5 # 2")', options: ['5 # 2', '5', '2', 'Nothing: it is an error'], explain: 'Inside quotes, # is just text. It starts a comment only outside them.' },
+    'pf-err-line': { code: '  File "main.py", line 17\nSyntaxError: invalid syntax' },
+  },
+}
+export default pack
