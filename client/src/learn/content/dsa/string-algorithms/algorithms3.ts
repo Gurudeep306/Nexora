@@ -616,7 +616,7 @@ void insert(const char* w) {
             u = idOf.length - 1
             T.clear().role(id, 'new')
             T.ptr('u', id)
-            t.step('new', `No edge "${c}" yet: create node ${u} for "${w.slice(0, w.indexOf(c) >= 0 ? T.nodes.size - 1 : 0) && ''}${pathTo(T, id, root)}".`, { word: w, letter: c })
+            t.step('new', `No edge "${c}" yet: create node ${u} for "${pathTo(T, id, root)}".`, { word: w, letter: c })
           }
         }
         const id = idOf[u]
