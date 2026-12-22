@@ -108,6 +108,35 @@ got["q31"] = [l for l, c in zip("ABCD", ("REG", "DCFL", "CFL", "CSL")) if closed
 got["q32"] = facts("q32")
 got["q33"] = sum(len(w) == 8 for w in language({"S": ["aSbS", "bSaS", ""]}, "S", 8))
 
+# ── test 4: each question looks like a trick's, and the trick gives a wrong answer ──
+abba = "abba"
+got["q34"] = len({abba[i:j] for i in range(5) for j in range(i, 5)})
+want = matches("(a*b)*", "ab", N)
+got["q35"] = one({l: r == want for l, r in {"A": set(ab), "B": {w for w in ab if not w or w.endswith("b")}, "C": {w for w in ab if block(w)}, "D": matches("(ab*)*", "ab", N)}.items()})
+got["q36"] = size("01", lambda w: int(w or "0", 2) % 6 == 0)
+crossing = {"A": [(0, 3), (1, 2)], "B": [(0, 2), (1, 3)], "C": [(0, 1), (2, 3)], "D": [(0, 1), (1, 2)]}
+shares = lambda pairs: len({x for p in pairs for x in p}) < 2 * len(pairs)
+got["q37"] = [l for l, p in crossing.items() if not cross(p) and not shares(p)]
+got["q38"] = only({"A": True, "B": decidable("membership", "RE"), "C": decidable("membership", "CSL"), "D": decidable("emptiness", "CSL")})
+got["q39"] = sum("11" not in w for w in words("01", 7) if len(w) == 7)
+swapped = Fsm("ab", "p", {"p"}, {"p": {"a": {"p", "q"}, "b": {"p"}}})
+got["q40"] = one({l: all(swapped.accepts(w) == r(w) for w in ab) for l, r in {"A": lambda w: not w.endswith("a"), "B": lambda w: True, "C": lambda w: False, "D": lambda w: w.endswith("b")}.items()})
+one_side, other_side = {w for w in ab if block(w) and w.count("a") == w.count("b")}, {w for w in ab if not (block(w) and w.count("a") == w.count("b"))}
+assert one_side | other_side == set(ab) and not one_side & other_side  # breaks A and B
+for x in range(16):  # C and D hold as identities of sets, for every way a string can lie in them
+    A, B = {i for i in range(2) if x >> i & 1}, {i for i in range(2) if x >> (i + 2) & 1}
+    assert B == ((A | B) - A) | (A & B) and A ^ B == (A | B) - (A & B)
+got["q41"] = ["C", "D"]
+got["q42"] = trees({"S": ["aSb", "aSbb", "ab", "abb"]}, "S", 7)["aaabbbb"]  # the last step and its ε as one
+odd, power, equal_at = {n for n in range(1, 60, 2)}, {0}, None
+for k in range(20):
+    nxt = {x + y for x in power for y in odd if x + y < 60}
+    if nxt == power:
+        equal_at = k
+        break
+    power = nxt
+got["q43"] = {1: "A", 2: "B", 3: "C", None: "D"}[equal_at]
+
 if __name__ == "__main__" and "--show" in sys.argv:
     print(got)
     sys.exit()

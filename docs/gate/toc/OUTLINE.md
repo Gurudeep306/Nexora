@@ -678,7 +678,7 @@ cse-2016-1-cs-2, cse-2015-1-cs-49, cse-2025-1-cs-20, cse-1999-a-3.
 ### toc-11-01-toc-revision · The whole subject on one page
 
 - Scope: GATE
-- Goal: Revise in an hour: the decision steps, the closure table, the decidability table, and three mixed tests.
+- Goal: Revise in an hour: the decision steps, the closure table, the decidability table, and four mixed tests.
 - Needs first: all
 - `pyq_topics`: none
 - PYQs: 0
@@ -687,4 +687,4 @@ cse-2016-1-cs-2, cse-2015-1-cs-49, cse-2025-1-cs-20, cse-1999-a-3.
 |---|---|---|
 | The full closure table | Hide any cell and fill it from its reason | — |
 | Which class? One decision path for every language | A language walks through the questions: finite? bounded memory? one stack? halts? | — |
-| Three mixed tests of our own (10 questions each, GATE timing) | none | — |
+| Four mixed tests of our own (10 questions each, GATE timing) | none | — |

@@ -889,7 +889,7 @@
       "zone": 6,
       "name": "Revision and mixed tests",
       "icon": "list",
-      "desc": "The closure and decidability tables, the path from a language to its class, and three timed tests.",
+      "desc": "The closure and decidability tables, the path from a language to its class, and four timed tests.",
       "summary": "You will be able to recall both tables from memory, name the class of a language, and finish a mixed GATE set in time.",
       "topics": [
         "The closure table",

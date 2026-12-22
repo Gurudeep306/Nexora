@@ -38,10 +38,10 @@ with open(os.path.join(folder, "practice.json"), encoding="utf-8") as f:
     marks = {q["id"]: (q["marks"], q["type"]) for q in json.load(f)}
 with open(os.path.join(folder, "01-toc-revision.md"), encoding="utf-8") as f:
     tests = re.findall(r'^::::mock\{.*?minutes="(\d+)".*?\}\n(.*?)^::::$', f.read(), re.S | re.M)
-assert len(tests) == 3
+assert len(tests) == 4
 for minutes, body in tests:
     got = [marks[i] for i in re.findall(r'practice\{id="([^"]+)"', body)]
     assert [m for m, _ in got] == [1] * 5 + [2] * 5
     assert int(minutes) * 100 == 180 * sum(m for m, _ in got)
     assert {t for _, t in got} == {"MCQ", "MSQ", "NAT"}
-print("chapter 11: the lesson agrees with both tables; three tests of 15 marks in 27 minutes")
+print("chapter 11: the lesson agrees with both tables; four tests of 15 marks in 27 minutes")
