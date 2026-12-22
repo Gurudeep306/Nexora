@@ -25,7 +25,7 @@ you see that, four kinds of GATE question become questions about a small machine
 **Spot it:** transitions $\delta(A,a)=B$ on one side and rules $A \to aB$ on the other.
 
 In a **right-linear** grammar the variable stands at the right end: $A \to aB$. Read it as an arrow on
-a from A to B. $A \to \varepsilon$ makes A accepting. $A \to a$ goes to one extra accepting state.
+a from A to B. $A \to \varepsilon$ makes A accepting. $A \to a$ goes to one extra accepting state, and $A \to B$ is an $\varepsilon$-arrow.
 
 :::regex{#fig-machine spec="toc-04-grammar-machine" depth="quick"}
 :::
@@ -55,6 +55,22 @@ $P \to 0P \mid 1Q$, $\;Q \to 0Q \mid 1P \mid \varepsilon$: an odd number of 1s.
 :::
 ::::
 
+::::example{#ex-turn level="medium" title="From left-linear to right-linear" depth="quick"}
+Write a right-linear grammar for $S \to Ab$, $\;A \to Aa \mid a$.
+
+:::step{why="In a left-linear grammar an arrow runs from the variable on the right to the one on the left."}
+start to A on a, A to A on a, A to S on b, and S accepts.
+:::
+
+:::step{why="Now read the same arrows forwards: from, symbol, to."}
+$T \to aA$, $\;A \to aA \mid bS$, $\;S \to \varepsilon$
+:::
+
+:::answer
+$T \to aA$, $\;A \to aA \mid b$ with start variable T. Both make $aa^*b$.
+:::
+::::
+
 :::pyq{id="it-2004-it-41" view="row" title="Rules for a two-state machine" tests="ex-convert" depth="quick"}
 :::
 
@@ -62,6 +78,8 @@ $P \to 0P \mid 1Q$, $\;Q \to 0Q \mid 1P \mid \varepsilon$: an odd number of 1s.
 $\delta(B,a)$ is printed twice. Read the first one as $\delta(B,b)=B$. Then option B fits exactly.
 :::
 :::practice{id="nx-toc-04-04-q01" view="row" title="Which grammar is this machine?" depth="quick"}
+:::
+:::practice{id="nx-toc-04-04-q06" view="row" title="The same language, built forwards" depth="quick"}
 :::
 
 ## Which language does it make?

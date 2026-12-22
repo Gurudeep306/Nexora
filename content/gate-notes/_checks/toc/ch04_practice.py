@@ -64,6 +64,12 @@ f = [sum(accepts(to_nfa("(0+10)*"), w) for w in words(B, n, n)) for n in range(7
 assert f == [1, 1, 2, 3, 5, 8, 13] and sum("11" not in w for w in words(B, 6, 6)) == 21
 got["01-q07"] = f[6]
 
+got["01-q08"] = one([l for l, e in options("01-q08").items() if equal(e.replace("\\varnothing", "∅"), "a*", AB)])
+assert equal("∅*(ε+a)*+∅b", "a*", AB)
+got["01-q09"] = sum("11" not in w for w in words(B, 7, 7))
+assert sum("11" not in w for w in words(B, 8, 8)) == 55 and rule("(0+10)*(ε+1)", lambda w: "11" not in w, B)
+assert [sum(accepts(to_nfa("(0+10)*"), w) for w in words(B, n, n)) for n in (6, 7)] == [13, 21]
+
 
 def lost(e, w, alphabet=AB):
     assert not accepts(to_nfa(e), w), (e, w)
@@ -87,6 +93,9 @@ m = table("P", "R", {"P": "P,Q P", "Q": "- R", "R": "- -"})
 got["02-q03"] = one([l for l, e in options("02-q03").items() if equal(m, e, AB)])
 got["02-q04"] = states("a(a+b)*b", AB)
 got["02-q05"] = [o["l"] for o in P["02-q05"]["options"] if accepts(to_nfa("(ab+a)*b"), o["t"].strip("`"))]
+got["02-q06"] = states("ab(a+b)*+ba(a+b)*", AB)
+follow = lambda x: tuple(accepts(to_nfa("(a+b)*ab(a+b)*"), x + w) for w in words(AB, 4))
+got["02-q07"] = [o["l"] for o in P["02-q07"]["options"] if follow(o["t"].strip("`")) == follow("bba")]
 
 # ── Lesson 3 ────────────────────────────────────────────────────────────────
 m = table("P", "R", {"P": "Q P", "Q": "Q R", "R": "Q P"})
@@ -100,6 +109,8 @@ got["03-q03"] = one([l for l, e in options("03-q03").items() if equal(m, e, B)])
 got["03-q04"] = one(right("03-q04", lambda w: val(w) % 3 == 1, B))
 lost("0*1(01*0)*", "111")
 got["03-q05"] = right("03-q05", lambda w: val(w) % 4 == 0, B)
+got["03-q06"] = one(right("03-q06", lambda w: "aa" not in w and "bb" not in w, AB))
+lost(options("03-q06")["A"], "ba"), made(options("03-q06")["B"], "abba"), lost(options("03-q06")["D"], "a")
 
 # ── Lesson 4 ────────────────────────────────────────────────────────────────
 
@@ -129,6 +140,11 @@ assert grammar_words(langs["B"], "S", 8) == {"a" * n + "b" * n for n in range(1,
 got["04-q04"] = sorted(regular)
 assert grammar_words({"S": ["0A", ""], "A": ["S1"]}, "S", 8) == {"0" * n + "1" * n for n in range(5)}
 got["04-q05"] = "D"
+left = left_linear_nfa({"S": ["S0", "A1"], "A": ["A1", ""]}, "S")
+assert equal(left, "1*10*", B)
+langs = {o["l"]: right_linear_nfa(grammar(o["t"]), "S") for o in P["04-q06"]["options"]}
+got["04-q06"] = one([l for l, m in langs.items() if equal(m, left, B)])
+assert equal(langs["B"], "0*11*", B) and accepts(left, "11") and not accepts(langs["D"], "11") and not accepts(left, "01")
 
 assert set(got) == set(P), set(got) ^ set(P)
 for k, v in got.items():

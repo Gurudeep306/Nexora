@@ -8,7 +8,9 @@ import type { MachineFrame } from '../automata/frames.ts'
 import type { Lesson } from '../model.ts'
 import { cutOf, type Condition } from './conditions.ts'
 import { END, eliminate, solve, START, useful, type Arrows, type Line } from './eliminate.ts'
+import { shorten } from './simplify.ts'
 import { derivation, grammarMachine, ruleText, type Grammar, type Rule } from './grammar.ts'
+import { direct, type Future } from './direct.ts'
 import { derive, dfaOf, matches, nullable, parse, print, tokens, trail, usedLeaves, words, type Made, type Re, type Token } from './regex.ts'
 
 export interface Piece {
@@ -30,11 +32,12 @@ export interface Row {
 export type View =
   | { k: 'expr'; tokens: Token[]; lit: number[]; cells?: { w: string; read: number }; pieces?: Piece[]; verdict?: 'accept' | 'reject' }
   | { k: 'cut'; built: string; cells: string; pieces?: Piece[] }
-  | { k: 'list'; heads: { text: string; tone: Mark; on: boolean }[]; rows: Row[] }
+  | { k: 'list'; heads: { text: string; tone: Mark; on: boolean }[]; rows: Row[]; plain?: boolean }
   | { k: 'arrows'; arrows: Arrows; states: string[]; now?: string; made: string[]; sums: string[]; result?: string }
   | { k: 'lines'; lines: Line[]; now?: string[]; used?: string; result?: string }
   | { k: 'unroll'; rows: { text: string; keep: boolean }[]; result?: string }
   | { k: 'form'; done: string; variable: string; owed: string; used: Rule[]; rule?: string; machine: MachineFrame }
+  | { k: 'direct'; alphabet: string[]; rows: { id: string; still: string; to: Record<string, string>; accepts?: boolean }[]; now?: string; machine: MachineFrame }
   | { k: 'owed'; sides: { rule: string; done: string; variable: string; owed: string; note: string; verdict?: 'accept' | 'reject' }[] }
   | { k: 'options'; word?: string; sides: { name: string; frame: MachineFrame; says?: boolean; out?: string }[]; want?: boolean }
 
@@ -225,6 +228,91 @@ export function countFrames(parts: Re[], alphabet: string[], length: number, goa
   const per = table.map((ws) => ws.filter(good).length)
   out.push({ title: goal === 'in' ? 'Add up the rows' : 'Now count what is left', text: `${per.join(' + ')} = ${per.reduce((a, b) => a + b, 0)}.`, result: `${per.reduce((a, b) => a + b, 0)} strings ${goal === 'in' ? 'match' : `match none of ${parts.length === 1 ? 'it' : 'them'}`}.`, view: view(-1, (w) => (good(w) ? 'hit' : 'out'), (ws) => ws.filter(good).length) })
   return out
+}
+
+/** How many ways the two blocks can be laid end to end to a length, and the strings that come out. */
+export function blockTable(blocks: [string, string], length: number): { ways: number[]; strings: string[][] } {
+  const ways = [1]
+  const strings = [['']]
+  for (let n = 1; n <= length; n++) {
+    const from = blocks.map((b) => (n >= b.length ? n - b.length : -1))
+    ways.push(from.reduce((s, k) => s + (k < 0 ? 0 : ways[k]), 0))
+    strings.push([...new Set(blocks.flatMap((b, i) => (from[i] < 0 ? [] : strings[from[i]].map((w) => w + b))))].sort())
+  }
+  return { ways, strings }
+}
+const CHIPS = 13
+/** Count (b₁+b₂)* by its last block: f(n) = f(n − |b₁|) + f(n − |b₂|), and the case where that counts a string twice. */
+export function blockFrames(blocks: [string, string], length: number): RegexFrame[] {
+  const { ways, strings } = blockTable(blocks, length)
+  const [a, b] = blocks
+  const by = (w: string, block: string) => w.endsWith(block) && strings[w.length - block.length]?.includes(w.slice(0, w.length - block.length))
+  const heads = [{ text: `…${a}`, tone: 'left' as Mark, on: true }, { text: `…${b}`, tone: 'right' as Mark, on: true }]
+  const back = (n: number, x: string) => (n < x.length ? '0' : `f(${n - x.length})`)
+  const size = (n: number, x: string) => (n < x.length ? 0 : strings[n - x.length].length)
+  const rows: Row[] = [{ n: 0, items: [{ w: '', mark: 'in' }], count: '1' }]
+  const out: RegexFrame[] = [{ title: 'Look at the last block', text: `Every string but ε ends with the block ${a} or with the block ${b}. Take that block away and a shorter string of the same kind is left.`, view: { k: 'list', heads, rows: [...rows], plain: true } }]
+  for (let n = 1; n <= length; n++) {
+    const ws = strings[n]
+    const twice = ws.filter((w) => by(w, a) && by(w, b))
+    const items = ws.slice(0, CHIPS).map((w) => ({ w, mark: (twice.includes(w) ? 'again' : by(w, a) ? 'left' : 'right') as Mark }))
+    rows.push({ n, items: ws.length > CHIPS ? [...items, { w: '…', mark: 'idle' }] : items, count: String(ws.length) })
+    const sum = `${back(n, a)} + ${back(n, b)} = ${size(n, a)} + ${size(n, b)} = ${size(n, a) + size(n, b)}`
+    if (twice.length) {
+      out.push({ title: `Length ${n}: careful`, text: `The rule says ${sum}, but only ${ws.length} ${ws.length === 1 ? 'string exists' : 'strings exist'}. ${twice[0]} can end with either block, so the rule counts it twice.`, result: 'The rule needs blocks that cut every string in only one way.', view: { k: 'list', heads, rows: [...rows], plain: true } })
+      return out
+    }
+    out.push({ title: `Length ${n}`, text: ws.length ? `f(${n}) = ${sum}.` : `No string has length ${n}: both blocks would leave a length that cannot be made.`, view: { k: 'list', heads, rows: [...rows], plain: true } })
+  }
+  const f = out[out.length - 1]
+  const term = (x: string) => `f(n − ${x.length})`
+  out[out.length - 1] = { ...f, result: `f(n) = ${a.length === b.length ? `2 · ${term(a)}` : `${term(a)} + ${term(b)}`}, so length ${length} has ${ways[length]} ${ways[length] === 1 ? 'string' : 'strings'}.` }
+  return out
+}
+
+/* ── Shorter, one identity at a time ──────────────────────────────────── */
+export function shortenFrames(r: Re): RegexFrame[] {
+  const steps = shorten(r)
+  const rows = [{ text: print(r), keep: true }]
+  const out: RegexFrame[] = [{ title: steps.length ? 'Start inside and work outwards' : 'Already short', text: steps.length ? 'Look for ∅, ε and a star inside a star. Each of them has a fixed rule.' : 'None of the identities makes this expression shorter.', result: steps.length ? undefined : print(r), view: { k: 'unroll', rows: [...rows] } }]
+  steps.forEach((s, i) => {
+    rows.push({ text: print(s.re), keep: true })
+    out.push({ title: s.rule, text: s.why, result: i === steps.length - 1 ? `${print(r)} = ${print(s.re)}` : undefined, view: { k: 'unroll', rows: [...rows] } })
+  })
+  return out
+}
+
+/* ── Straight to the smallest DFA ─────────────────────────────────────── */
+export function directFrames(r: Re, alphabet: string[]): { machine: Machine; frames: RegexFrame[] } {
+  const { futures, moves, machine } = direct(r, alphabet)
+  const known = [futures[0].id]
+  const arcs: string[] = []
+  const to: Record<string, Record<string, string>> = {}
+  const can = (f: Future) => (f.dead ? 'nothing can save the string' : print(f.still))
+  const view = (now?: string, end = false): View => ({
+    k: 'direct',
+    alphabet,
+    now,
+    rows: futures.filter((f) => known.includes(f.id)).map((f) => ({ id: f.id, still: print(f.still), to: { ...to[f.id] }, accepts: end ? f.accepts : undefined })),
+    machine: { title: '', states: [...known], arcs: [...arcs], accept: end ? machine.accept : [], named: end ? machine.accept : now ? [now] : [] },
+  })
+  const frames: RegexFrame[] = [{ title: 'A state is what may still come', text: `Nothing is read yet, so A is the whole expression: ${print(r)}.`, view: view('A') }]
+  for (const f of futures) {
+    to[f.id] = {}
+    const says = alphabet.map((c) => {
+      const m = moves[f.id][c]
+      const target = futures.find((x) => x.id === m.to)!
+      if (!known.includes(m.to)) known.push(m.to)
+      arcs.push(`${f.id}|${c}|${m.to}`)
+      to[f.id][c] = m.to
+      return `After ${c}: ${target.dead ? 'nothing can follow' : m.still}, ${m.fresh ? `new state ${m.to}` : `that is ${m.to}${m.still !== print(target.still) && !target.dead ? ' again, because it makes the same strings' : ' again'}`}.`
+    })
+    frames.push({ title: `Read one symbol in ${f.id}`, text: f.dead ? `In ${f.id} ${can(f)}, so every symbol stays there.` : clip(says.join(' ')), view: view(f.id) })
+  }
+  const ok = futures.filter((f) => f.accepts).map((f) => f.id)
+  const n = futures.length
+  frames.push({ title: 'Accept where ε is among them', text: `${ok.length ? `${ok.join(' and ')} may stop now, because ε is one of the strings that may still come.` : 'No state may stop.'} ${n > 1 ? 'No two states have the same future, so none can be merged.' : ''}`.trim(), result: `${n} ${n === 1 ? 'state' : 'states'}, and no DFA is smaller.`, view: view(undefined, true) })
+  return { machine, frames }
 }
 
 /** The shortest string an expression cannot make. */

@@ -34,6 +34,29 @@ one, two = ({w for w in words(AB, 4) if ok(e, w)} for e in ("a*b", "ab*"))
 assert len(one) == len(two) == 4 and one & two == {"ab"} and len(one | two) == 7
 assert all(sum(1 for _ in words(B, n)) == 2 ** (n + 1) - 1 for n in range(8))
 assert rule(SPEC["try-different-ends"]["target"], lambda w: w and w[0] != w[-1], AB)
+# the table of patterns, read from the lesson itself
+LESSON = (pathlib.Path(__file__).parents[2] / "toc" / "04-regular-expressions" / "01-regex.md").read_text()
+row = lambda says: LESSON.split(f"| {says} | $")[1].split("$")[0].replace("^*", "*").replace("\\varepsilon", "ε")
+for says, test in {
+    "start with 01": lambda w: w.startswith("01"),
+    "end with 01": lambda w: w.endswith("01"),
+    "contain 01": lambda w: "01" in w,
+    "do not contain 01": lambda w: "01" not in w,
+    "have no two 1s together": lambda w: "11" not in w,
+    "have exactly two 1s": lambda w: w.count("1") == 2,
+    "have an even number of 1s": lambda w: w.count("1") % 2 == 0,
+    "have length divisible by 3": lambda w: len(w) % 3 == 0,
+    "have 1 as third symbol from the end": lambda w: w[-3:-2] == "1",
+    "start and end with the same symbol": lambda w: w and w[0] == w[-1],
+}.items():
+    assert rule(row(says), test, B), says
+assert equal("(ε+a)*(a+∅b)", "a*a", AB) and equal("∅*", "ε", AB) and equal("ε*", "ε", AB)
+by_len = lambda e, n, alphabet=B: sum(ok(e, w) for w in words(alphabet, n, n))
+assert [by_len("(00+111)*", n) for n in range(8)] == [1, 0, 1, 1, 1, 2, 2, 3]
+for u, v in [("0", "10"), ("00", "111"), ("01", "0010"), ("0", "1"), ("01", "010")]:
+    f = [by_len(f"({u}+{v})*", n) for n in range(10)]
+    assert all(f[n] == (f[n - len(u)] if n >= len(u) else 0) + (f[n - len(v)] if n >= len(v) else 0) for n in range(1, 10)), (u, v)
+assert by_len("(0+00)*", 2) == 1  # two ways to cut 00: the rule would say 2
 
 # ── Lesson 2 ────────────────────────────────────────────────────────────────
 
@@ -45,6 +68,7 @@ def cost(t):
 
 assert cost(parse("(ab)*b")) == 6 and cost(parse("(a+b)*a")) == 9
 assert rule("b*ab*", lambda w: w.count("a") == 1, AB)
+assert len(min_dfa("b*a(a+b)", AB)[0]) == 4
 assert rule("(0+10)*", lambda w: "11" not in w and not w.endswith("1"), B) and len(min_dfa("(0+10)*", B)[0]) == 3
 dfa = json.loads((pathlib.Path(__file__).parents[2] / "toc" / "machines" / "toc-04-try-dfa.json").read_text())["machine"]
 
@@ -69,12 +93,18 @@ assert equal(xy, "a*ba*", AB)
 D3 = "(0+1(01*0)*1)*"
 assert rule(D3, lambda w: val(w) % 3 == 0, B) and all(ok(D3, f"{n:b}") for n in (9, 21)) and (val("1001"), val("10101")) == (9, 21)
 assert equal(machine(SPEC["try-from-machine"]["machine"]), SPEC["try-from-machine"]["target"], AB)
+for name, bad in [("No abb", "abb"), ("No ab", "ab")]:
+    m = next(machine(c["machine"]) for c in SPEC["avoid"]["cases"] if c["name"] == name)
+    assert all(accepts(m, w) == (bad not in w) for w in words(AB, 9)), name
+assert rule("b*(a+ab)*", lambda w: "abb" not in w, AB)
 
 # ── Lesson 4 ────────────────────────────────────────────────────────────────
 assert grammar_words({"S": ["aA", ""], "A": ["Sb"]}, "S", 8) == {"a" * n + "b" * n for n in range(5)}
 odd = right_linear_nfa({"P": ["0P", "1Q"], "Q": ["0Q", "1P", ""]}, "P")
 assert rule(odd, lambda w: w.count("1") % 2, B)
 assert equal(right_linear_nfa({"S": ["0S", "1A"], "A": ["0A", "1B"], "B": ["0B", ""]}, "S"), "0*10*10*", B)
+turned = right_linear_nfa({"T": ["aA"], "A": ["aA", "b"]}, "T")
+assert equal(turned, "aa*b", AB) and equal(left_linear_nfa({"S": ["Ab"], "A": ["Aa", "a"]}, "S"), turned, AB)
 
 
 def rules(text):

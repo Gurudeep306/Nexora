@@ -17,9 +17,8 @@ sources:
 updated: "2026-12-22"
 ---
 
-A regular expression is a recipe for strings. GATE asks five things about it: what it makes, how to
-write one, whether two are equal, what it misses, and how many short strings it makes. Each has a
-fixed method, and none needs a machine.
+A regular expression is a recipe for strings. GATE asks what it makes, how to write one, whether two are
+equal, what it misses, and how many strings it makes. Each has a fixed method, and none needs a machine.
 
 ## Three operations
 
@@ -104,6 +103,21 @@ $(b+abb)^*$. It makes $\varepsilon$, `b` and `abb`, and it cannot make `ab`.
 :::
 ::::
 
+:::table{#patterns title="Patterns to know on sight" depth="quick"}
+| Strings over $\{0,1\}$ that… | Expression |
+|:--|:--|
+| start with 01 | $01(0+1)^*$ |
+| end with 01 | $(0+1)^*01$ |
+| contain 01 | $(0+1)^*01(0+1)^*$ |
+| do not contain 01 | $1^*0^*$ |
+| have no two 1s together | $(0+10)^*(\varepsilon+1)$ |
+| have exactly two 1s | $0^*10^*10^*$ |
+| have an even number of 1s | $(0+10^*1)^*$ |
+| have length divisible by 3 | $((0+1)(0+1)(0+1))^*$ |
+| have 1 as third symbol from the end | $(0+1)^*1(0+1)(0+1)$ |
+| start and end with the same symbol | $0+1+0(0+1)^*0+1(0+1)^*1$ |
+:::
+
 :::pyq{id="cse-2020-cs-7" view="row" title="Odd number of 1s" tests="fig-write,trap-lost" depth="quick"}
 :::
 
@@ -126,6 +140,37 @@ As printed, no option is perfect. D makes only strings with an odd number of 1s,
 :::practice{id="nx-toc-04-01-q02" view="row" title="Every 1 needs a 0 behind it" depth="quick"}
 :::
 :::practice{id="nx-toc-04-01-q03" view="row" title="Even length, two ways" depth="quick"}
+:::
+
+## Shorten it first
+
+**Spot it:** an expression with $\varnothing$, with $\varepsilon$ inside a star, or with a star inside a star.
+
+Work from the inside outwards. $\varnothing$ kills a concatenation and vanishes from a union.
+$\varepsilon$ vanishes from a concatenation.
+
+:::regex{#fig-shorten spec="toc-04-simplify" depth="quick"}
+:::
+
+**Rule:** $\varnothing^* = \varepsilon^* = \varepsilon$. A star always allows zero rounds, even when no round is possible.
+
+::::example{#ex-shorten level="medium" title="Two lines instead of five" depth="quick"}
+Shorten $(\varepsilon+a)^*(a+\varnothing b)$.
+
+:::step{why="Zero rounds already make ε, so ε inside a star adds nothing."}
+$(\varepsilon+a)^* = a^*$
+:::
+
+:::step{why="∅ in a concatenation leaves no string, and ∅ in a union adds none."}
+$a+\varnothing b = a+\varnothing = a$
+:::
+
+:::answer
+$a^*a$, which is one or more a's.
+:::
+::::
+
+:::practice{id="nx-toc-04-01-q08" view="row" title="What is left of it?" depth="quick"}
 :::
 
 ## Equal, contained or different?
@@ -255,7 +300,38 @@ $4 + 4 - 1 = 7$.
 :::
 :::practice{id="nx-toc-04-01-q06" view="row" title="What a three-part star misses" depth="quick"}
 :::
+
+## Count strings of one length
+
+**Spot it:** “how many strings of length 10”, too long to list, and a star over blocks.
+
+Look at the **last block**. Take it away and a shorter string of the same kind is left. So each count is a
+sum of earlier counts.
+
+:::regex{#fig-blocks spec="toc-04-blocks" depth="quick"}
+:::
+
+**Rule:** for $(u+v)^*$, $f(n) = f(n-|u|) + f(n-|v|)$ with $f(0) = 1$, if no string can be cut into blocks in two ways.
+
+::::example{#ex-blocks level="gate" title="Blocks of two and three" depth="quick"}
+How many strings of length 7 does $(00+111)^*$ make?
+
+:::step{why="The last block is 00 or 111, so look back 2 and 3."}
+$f(n) = f(n-2) + f(n-3)$, and $f(0) = 1$, $f(1) = 0$, $f(2) = 1$.
+:::
+
+:::step{why="Fill the row from the left. Nothing has to be listed."}
+$f(3) = 1$, $f(4) = 1$, $f(5) = 2$, $f(6) = 2$
+:::
+
+:::answer
+$f(7) = f(5) + f(4) = 3$.
+:::
+::::
+
 :::practice{id="nx-toc-04-01-q07" view="row" title="Blocks of length 1 and 2" depth="quick"}
+:::
+:::practice{id="nx-toc-04-01-q09" view="row" title="No two 1s together" depth="quick"}
 :::
 
 ## Now write one
@@ -269,10 +345,10 @@ Any correct answer passes. A wrong one gets the shortest string it gets wrong.
 - Star first, then concatenation, then union. Every round of a star chooses again.
 - Read: ignore the free parts. The fixed symbols are the condition.
 - Write: cut a string at the special symbol, one piece for each kind of block, star the repeating one.
+- Shorten: $\varnothing r = \varnothing$, $\varepsilon r = r$, $\varnothing^* = \varepsilon$. A star swallows inner stars.
 - Compare: $\varepsilon$ and short strings first. One witness proves “different”.
-- $r^*s^*$ fixes an order. $(r+s)^*$ does not.
 - Missing string: go length by length and stop at the first gap.
-- Count: by length, and take the overlap away once.
+- Count up to a length: one row each, overlap away once. Count one length: look back from the last block.
 :::
 
 Next: [turn an expression into a machine](lesson:regex-to-automaton).

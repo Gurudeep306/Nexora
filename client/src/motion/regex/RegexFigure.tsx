@@ -12,11 +12,11 @@ import { MachineStage } from '../automata/MachineStage.tsx'
 import { RunRow } from '../automata/RunRow.tsx'
 import { CONDITION_MAX, cutOf, type Condition } from './conditions.ts'
 import { eliminate, useful } from './eliminate.ts'
-import { asLesson, compareFrames, countFrames, cutFrames, deriveFrames, eliminateFrames, makeFrames, matchFrames, missFrames, optionFrames, owedFrames, samplesOf, solveFrames, unrollFrames, type RegexFrame } from './frames.ts'
+import { asLesson, blockFrames, compareFrames, countFrames, cutFrames, deriveFrames, directFrames, eliminateFrames, makeFrames, matchFrames, missFrames, optionFrames, owedFrames, samplesOf, shortenFrames, solveFrames, unrollFrames, type RegexFrame } from './frames.ts'
 import { grammarMachine, readGrammar } from './grammar.ts'
 import { determinise, dfaOf, matches, parse, print, type Re } from './regex.ts'
 import { RegexStage } from './RegexStage.tsx'
-import { alphabetFor, lettersOf, LIMITS, readExpression, type RegexSpec } from './spec.ts'
+import { alphabetFor, lettersOf, LIMITS, readBlocks, readExpression, type RegexSpec } from './spec.ts'
 import { placeGrammar, ringFrames, runSet } from './stories.ts'
 import { thompson } from './thompson.ts'
 import '../automata/automata.css'
@@ -31,6 +31,9 @@ export function RegexFigure({ spec }: { spec: RegexSpec }) {
     case 'compare': return <Compare spec={spec} />
     case 'miss': return <Miss spec={spec} />
     case 'count': return <Count spec={spec} />
+    case 'blocks': return <Blocks spec={spec} />
+    case 'simplify': return <Shorten spec={spec} />
+    case 'direct': return <Direct spec={spec} />
     case 'thompson': return <Thompson spec={spec} />
     case 'options': return <Options spec={spec} />
     case 'remove': return <Remove spec={spec} />
@@ -114,7 +117,7 @@ function Stepper({ label, value, min, max, onChange }: { label: string; value: n
 
 const said = (e: unknown) => (e instanceof Error ? e.message : String(e))
 /** One or two expressions of the reader's own. The figure changes only when they all read well. */
-function OwnExpressions({ fields, most, action, onSet }: { fields: { label: string; value: string }[]; most?: number; action: string; onSet: (texts: string[]) => void }) {
+function OwnExpressions({ fields, most, action, onSet, check }: { fields: { label: string; value: string }[]; most?: number; action: string; onSet: (texts: string[]) => void; /** Reads the texts another way, or refuses them with a sentence. */ check?: (texts: string[]) => string[] }) {
   const [draft, setDraft] = useState(fields.map((f) => f.value))
   const [seen, setSeen] = useState(fields.map((f) => f.value).join('\n'))
   const [error, setError] = useState('')
@@ -131,10 +134,9 @@ function OwnExpressions({ fields, most, action, onSet }: { fields: { label: stri
       onSubmit={(e) => {
         e.preventDefault()
         try {
-          const read = draft.map((d) => readExpression(d, most))
-          alphabetLimit(read)
+          const read = check ? check(draft) : ownExpressions(draft, most)
           setError('')
-          onSet(read.map(print))
+          onSet(read)
         } catch (x) {
           setError(said(x))
         }
@@ -156,6 +158,11 @@ function OwnExpressions({ fields, most, action, onSet }: { fields: { label: stri
       )}
     </form>
   )
+}
+function ownExpressions(texts: string[], most?: number): string[] {
+  const read = texts.map((t) => readExpression(t, most))
+  alphabetLimit(read)
+  return read.map(print)
 }
 function alphabetLimit(rs: Re[]) {
   if (alphabetFor(...rs).length > LIMITS.letters) throw new Error(`Use at most ${LIMITS.letters} different symbols.`)
@@ -283,6 +290,51 @@ function Count({ spec }: { spec: Of<'count'> }) {
   )
 }
 
+function Blocks({ spec }: { spec: Of<'blocks'> }) {
+  const [blocks, setBlocks] = useState(spec.blocks)
+  const [length, setLength] = useState(spec.length)
+  const frames = useMemo(() => blockFrames(blocks, length), [blocks, length])
+  return (
+    <div className="am nm rx-fig">
+      <div className="am-vary">
+        <Stepper label="Length" value={length} min={2} max={LIMITS.blocks} onChange={setLength} />
+      </div>
+      <OwnExpressions fields={blocks.map((value, i) => ({ label: ['Block', 'or block'][i], value }))} action="Count" check={readBlocks} onSet={([a, b]) => setBlocks([a, b])} />
+      <p className="am-language" aria-live="polite">
+        Strings made by{' '}
+        <b>
+          ({blocks[0]}+{blocks[1]})*
+        </b>
+      </p>
+      <Story title={spec.title} hint={spec.hint} frames={frames} />
+    </div>
+  )
+}
+
+/** The author's expressions as buttons, and the reader's own. */
+function Pick({ all, value, onPick }: { all: string[]; value: string; onPick: (v: string) => void }) {
+  return (
+    <div className="am-run">
+      {all.map((e) => (
+        <button key={e} type="button" className="am-try" aria-pressed={e === value} onClick={() => onPick(e)}>
+          {e}
+        </button>
+      ))}
+    </div>
+  )
+}
+function Shorten({ spec }: { spec: Of<'simplify'> }) {
+  const [text, setText] = useState(spec.expr)
+  const frames = useMemo(() => shortenFrames(parse(text)), [text])
+  return (
+    <div className="am nm rx-fig">
+      <Pick all={[spec.expr, ...spec.more]} value={text} onPick={setText} />
+      <OwnExpressions fields={[{ label: 'Expression', value: text }]} action="Shorten" onSet={([t]) => setText(t)} />
+      <Story title={spec.title} hint={spec.hint} frames={frames} />
+    </div>
+  )
+}
+
 /* ── Expression and machine ───────────────────────────────────────────── */
 function Thompson({ spec }: { spec: Of<'thompson'> }) {
   const [tab, setTab] = useState<'build' | 'run'>('build')
@@ -320,6 +372,24 @@ function Thompson({ spec }: { spec: Of<'thompson'> }) {
         )}
         <MachineStory title={spec.title} hint={spec.hint} machine={machine} frames={frames} start={tab === 'build' ? frames.length - 1 : 0} autoplay={asked && tab === 'run'} dwell={tab === 'run' ? 900 : undefined} />
       </Tabs>
+    </div>
+  )
+}
+
+function Direct({ spec }: { spec: Of<'direct'> }) {
+  const [text, setText] = useState(spec.expr)
+  const { machine, frames } = useMemo(() => directFrames(parse(text), alphabetFor(parse(text))), [text])
+  // An expression whose machine would not fit is refused before anything changes.
+  const check = (texts: string[]) => {
+    const read = ownExpressions(texts)
+    directFrames(parse(read[0]), alphabetFor(parse(read[0])))
+    return read
+  }
+  return (
+    <div className="am nm rx-fig">
+      <Pick all={[spec.expr, ...spec.more]} value={text} onPick={setText} />
+      <OwnExpressions fields={[{ label: 'Expression', value: text }]} action="Build" check={check} onSet={([t]) => setText(t)} />
+      <Story title={spec.title} hint={spec.hint} frames={frames} machine={machine} />
     </div>
   )
 }

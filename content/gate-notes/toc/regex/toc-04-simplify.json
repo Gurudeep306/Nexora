@@ -1,0 +1,11 @@
+{
+  "title": "Shorten it first",
+  "kind": "simplify",
+  "expr": "(a+∅b)*(ε+a*)",
+  "more": [
+    "∅*+aa*",
+    "(a*b*)*a",
+    "(a+aa+b*)*"
+  ],
+  "hint": "Each line makes exactly the same strings as the line above it."
+}
