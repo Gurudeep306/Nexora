@@ -363,7 +363,7 @@ export function owedFrames(sides: Owing[], uses: number): RegexFrame[] {
   const out: RegexFrame[] = [{ title: 'Two rules that call themselves', text: 'Use each rule again and again, and watch what stands behind the variable.', view: at(0) }]
   for (let n = 1; n <= uses; n++) {
     const debt = sides.filter((s) => s.right).map((s) => `${s.rule} has to remember ${n * s.right.length}`)
-    out.push({ title: n === 1 ? 'Use each rule once' : `Use it ${n === 2 ? 'twice' : `${n} times`}`, text: debt.length ? `Symbols behind the variable must still come. ${debt.join(', ')}. ${sides.some((s) => !s.right) ? 'The other one has nothing to remember.' : ''}`.trim() : 'Nothing ever stands behind the variable.', view: at(n) })
+    out.push({ title: n === 1 ? 'Use each rule once' : `Use it ${times(n)}`, text: debt.length ? `Symbols behind the variable must still come. ${debt.join(', ')}. ${sides.some((s) => !s.right) ? 'The other one has nothing to remember.' : ''}`.trim() : 'Nothing ever stands behind the variable.', view: at(n) })
   }
   out.push({ title: 'What does a finite machine need?', text: 'A debt that can grow past every limit cannot be kept in finitely many states. No debt, no problem.', result: sides.map((s) => `${s.rule}: ${s.regular ? 'regular' : 'not regular'}`).join('. ') + '.', view: at(uses, true) })
   return out

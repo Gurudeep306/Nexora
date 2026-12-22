@@ -2483,9 +2483,9 @@
     1452,
     689
    ],
-   "lessons": 21,
-   "pyqs": 33,
-   "written": 1,
+   "lessons": 20,
+   "pyqs": 73,
+   "written": 2,
    "size": {
     "w": 1622,
     "h": 130
@@ -2493,10 +2493,10 @@
    "links": [
     [
      "02-finite-automata",
-     "z2"
+     "04-regular-expressions"
     ],
     [
-     "z2",
+     "04-regular-expressions",
      "z3"
     ],
     [
@@ -2546,34 +2546,50 @@
      ]
     },
     {
-     "id": "z2",
-     "title": "Regular languages",
-     "written": false,
+     "id": "04-regular-expressions",
+     "title": "Regular expressions",
+     "written": true,
      "lessons": [
       {
-       "id": "regular-expressions",
-       "title": "Regular expressions",
-       "href": "/courses/toc/skill/regular-expressions"
+       "id": "regex",
+       "title": "Read, write and compare expressions",
+       "href": "/courses/toc/regex",
+       "minutes": 45,
+       "pyq": [
+        "toc/regular"
+       ],
+       "pyqs": 22
       },
       {
-       "id": "regular-languages",
-       "title": "Regular languages",
-       "href": "/courses/toc/skill/regular-languages"
+       "id": "regex-to-automaton",
+       "title": "From an expression to a machine",
+       "href": "/courses/toc/regex-to-automaton",
+       "minutes": 20,
+       "pyq": [
+        "toc/regular"
+       ],
+       "pyqs": 2
       },
       {
-       "id": "regular-closure",
-       "title": "Closure properties",
-       "href": "/courses/toc/skill/regular-closure"
+       "id": "automaton-to-regex",
+       "title": "From a machine to an expression",
+       "href": "/courses/toc/automaton-to-regex",
+       "minutes": 35,
+       "pyq": [
+        "toc/regular"
+       ],
+       "pyqs": 10
       },
       {
-       "id": "pumping-lemma-regular",
-       "title": "Pumping lemma",
-       "href": "/courses/toc/skill/pumping-lemma-regular"
-      },
-      {
-       "id": "string-operations",
-       "title": "Language operations",
-       "href": "/courses/toc/skill/string-operations"
+       "id": "regular-grammars",
+       "title": "Regular grammars",
+       "href": "/courses/toc/regular-grammars",
+       "minutes": 30,
+       "pyq": [
+        "toc/cfg",
+        "toc/regular"
+       ],
+       "pyqs": 6
       }
      ],
      "zone": 2,
