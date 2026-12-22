@@ -216,11 +216,21 @@ export function LessonBlock({ b, bank }: { b: Block; bank: Map<string, Question>
         </section>
       )
     case 'lab':
+      if ('id' in b) return null
       return <LabBlock code={b.code} out={b.out} title={b.title} note={b.note} stdin={b.stdin} />
     case 'compare':
       return <CompareTable title={b.title} rows={b.rows} />
     case 'only':
       return <OnlyFor langs={b.langs} blocks={b.blocks} bank={bank} />
+    // The languages course's new blocks are drawn in learn/ui/pl (next commit).
+    case 'syntax':
+    case 'bridge':
+    case 'breakit':
+    case 'arrange':
+    case 'make':
+    case 'door':
+    case 'deeper':
+      return null
     case 'readmore':
       return (
         <section className="nr-readmore" aria-label="Read more">

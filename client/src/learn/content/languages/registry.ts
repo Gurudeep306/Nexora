@@ -1,65 +1,32 @@
 import type { SyllabusEntry, Topic, TopicMeta } from '../../types'
 import type { PlLang } from './langs'
+import type { LangPack, PackSolutions } from './pack'
 import { PL_CURRICULUM, type PlTopicInfo, type PlUnit } from './curriculum'
-import plConditionsMeta from './pl-conditions/meta'
-import plIfMeta from './pl-if/meta'
-import plLoopsMeta from './pl-loops/meta'
-import plFunctionsMeta from './pl-functions/meta'
-import plScopeMeta from './pl-scope/meta'
-import plPassingMeta from './pl-passing/meta'
-import plRecursionMeta from './pl-recursion/meta'
-import plClosuresMeta from './pl-closures/meta'
-import plArraysMeta from './pl-arrays/meta'
-import plStringsMeta from './pl-strings/meta'
-import plMapsSetsMeta from './pl-maps-sets/meta'
-import plIterationMeta from './pl-iteration/meta'
-import plMemoryMeta from './pl-memory/meta'
-import plPointersMeta from './pl-pointers/meta'
-import plDynamicMemoryMeta from './pl-dynamic-memory/meta'
-import plFirstProgramMeta from './pl-first-program/meta'
-import plNumbersMeta from './pl-numbers/meta'
-import plInputOutputMeta from './pl-input-output/meta'
-import plTextMeta from './pl-text/meta'
-import plVariablesMeta from './pl-variables/meta'
 
 /**
- * The Programming Languages course (docs/languages/README.md): every topic of
- * curriculum.ts in teaching order. Written topics lazy-load their pages; the
- * rest are listed and marked "being written", so the whole course is visible.
+ * The Programming Languages course (docs/languages/PLAN.md): every topic of
+ * the path and the tracks in teaching order. A topic is a folder: its meta.ts
+ * says it is written, its index.ts holds what every language shares, and (in
+ * the seven-beat format) in/<language>.ts holds everything in one language.
+ * Folders are found here, so a new topic edits no shared list. Unwritten
+ * topics are listed and marked "being written".
  */
-const WRITTEN: Record<string, { meta: TopicMeta; load: () => Promise<{ default: Topic }> }> = {
-  'pl-conditions': { meta: plConditionsMeta, load: () => import('./pl-conditions') },
-  'pl-if': { meta: plIfMeta, load: () => import('./pl-if') },
-  'pl-loops': { meta: plLoopsMeta, load: () => import('./pl-loops') },
-  'pl-functions': { meta: plFunctionsMeta, load: () => import('./pl-functions') },
-  'pl-scope': { meta: plScopeMeta, load: () => import('./pl-scope') },
-  'pl-passing': { meta: plPassingMeta, load: () => import('./pl-passing') },
-  'pl-recursion': { meta: plRecursionMeta, load: () => import('./pl-recursion') },
-  'pl-closures': { meta: plClosuresMeta, load: () => import('./pl-closures') },
-  'pl-arrays': { meta: plArraysMeta, load: () => import('./pl-arrays') },
-  'pl-strings': { meta: plStringsMeta, load: () => import('./pl-strings') },
-  'pl-maps-sets': { meta: plMapsSetsMeta, load: () => import('./pl-maps-sets') },
-  'pl-iteration': { meta: plIterationMeta, load: () => import('./pl-iteration') },
-  'pl-memory': { meta: plMemoryMeta, load: () => import('./pl-memory') },
-  'pl-pointers': { meta: plPointersMeta, load: () => import('./pl-pointers') },
-  'pl-dynamic-memory': { meta: plDynamicMemoryMeta, load: () => import('./pl-dynamic-memory') },
-  'pl-first-program': { meta: plFirstProgramMeta, load: () => import('./pl-first-program') },
-  'pl-numbers': { meta: plNumbersMeta, load: () => import('./pl-numbers') },
-  'pl-input-output': { meta: plInputOutputMeta, load: () => import('./pl-input-output') },
-  'pl-text': { meta: plTextMeta, load: () => import('./pl-text') },
-  'pl-variables': { meta: plVariablesMeta, load: () => import('./pl-variables') },
-}
+const METAS = import.meta.glob<{ default: TopicMeta }>('./pl-*/meta.ts', { eager: true })
+const TOPICS = import.meta.glob<{ default: Topic }>('./pl-*/index.ts')
+const PACKS = import.meta.glob<{ default: LangPack }>('./pl-*/in/*.ts')
+const SOLUTIONS = import.meta.glob<{ default: PackSolutions }>('./pl-*/solutions/*.ts')
 
 const INFO = new Map<string, { info: PlTopicInfo; unit: PlUnit; unitNo: number; topicNo: number }>()
 PL_CURRICULUM.forEach((u, i) => u.topics.forEach((t, k) => INFO.set(t.id, { info: t, unit: u, unitNo: i + 1, topicNo: k + 1 })))
 
 export const PL_TOPICS: SyllabusEntry[] = PL_CURRICULUM.flatMap((u) =>
   u.topics.map((t) => {
-    const w = WRITTEN[t.id]
+    const meta = METAS[`./${t.id}/meta.ts`]?.default
+    const load = TOPICS[`./${t.id}/index.ts`]
     const entry: SyllabusEntry = { id: t.id, unit: u.id, title: t.title, blurb: t.blurb }
-    if (w?.meta.ready) {
-      entry.pages = w.meta.pages
-      entry.load = () => w.load().then((m) => m.default)
+    if (meta?.ready && load) {
+      entry.pages = meta.pages
+      entry.load = () => load().then((m) => m.default)
     }
     return entry
   }),
@@ -71,3 +38,19 @@ export const isPlTopic = (id: string) => INFO.has(id)
 export const plPlace = (id: string) => INFO.get(id)
 /** The languages a topic covers (all of them unless it lists some). */
 export const plTopicLangs = (id: string): PlLang[] | null => INFO.get(id)?.info.langs ?? null
+
+/** The languages a topic has a pack for ([] for a topic in the old format). */
+export const packLangs = (id: string): PlLang[] =>
+  Object.keys(PACKS)
+    .filter((k) => k.startsWith(`./${id}/in/`))
+    .map((k) => k.slice(k.lastIndexOf('/') + 1, -3) as PlLang)
+/** Everything a topic says in one language, downloaded on its own. */
+export const loadPack = (id: string, lang: PlLang): Promise<LangPack> => {
+  const load = PACKS[`./${id}/in/${lang}.ts`]
+  return load ? load().then((m) => m.default) : Promise.reject(new Error(`${id} has no ${lang} version`))
+}
+/** The tasks' solutions: their own download, fetched only when a reader asks to see one. */
+export const loadSolutions = (id: string, lang: PlLang): Promise<PackSolutions> => {
+  const load = SOLUTIONS[`./${id}/solutions/${lang}.ts`]
+  return load ? load().then((m) => m.default) : Promise.reject(new Error(`${id} has no ${lang} solutions`))
+}

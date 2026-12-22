@@ -44,6 +44,7 @@ export interface Wire {
   dashed?: boolean
   traffic?: 1 | 2 | 3
   ends?: { head?: 'triangle'; tail?: 'diamond' }
+  bow?: number
 }
 
 /** Every connector a frame draws: reference fields and links. */
@@ -65,7 +66,7 @@ export function wiresOf(f: Frame): Wire[] {
       }
   }
   for (const l of Object.values(f.links))
-    if (f.blocks[l.from] && f.blocks[l.to]) out.push({ id: l.id, kind: 'link', from: l.from, to: l.to, directed: l.directed, tone: l.tone, label: l.label, toPin: l.toPin, flow: l.flow, dashed: l.dashed, traffic: l.traffic, ...(l.ends ? { ends: l.ends } : {}) })
+    if (f.blocks[l.from] && f.blocks[l.to]) out.push({ id: l.id, kind: 'link', from: l.from, to: l.to, directed: l.directed, tone: l.tone, label: l.label, toPin: l.toPin, flow: l.flow, dashed: l.dashed, traffic: l.traffic, ...(l.ends ? { ends: l.ends } : {}), ...(l.bow ? { bow: l.bow } : {}) })
   return out
 }
 
@@ -247,7 +248,7 @@ export function routeWires(f: Frame, wires: Wire[], rects: Record<string, Rect>,
       // Through a state is far worse than through the room kept for a loop.
       // A name kept clear (a band's name) costs less than a block, more than loop room.
       const cost = (pts: Pt[]) => blocksInWay.filter((r) => hits(pts, r)).length * 10 + keepOff.filter((r) => hits(pts, r)).length * 3 + loopSpace.filter((r) => hits(pts, r)).length
-      const base = two ? 14 : 0
+      const base = w.bow ?? (two ? 14 : 0)
       let path = routeStraight(ra, rb, ba.shape === 'circle', bb.shape === 'circle', base, w.directed)
       // Touching neighbours (a DP table): arc out so the arrow has room for its head.
       if (path.len < 26) path = routeStraight(ra, rb, ba.shape === 'circle', bb.shape === 'circle', 20, w.directed)

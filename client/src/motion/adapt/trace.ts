@@ -274,6 +274,37 @@ function map(c: Ctx, s: Extract<TStructure, { kind: 'map' }>): MStructure {
   return { id: s.id, kind: 'table', title: `${s.label ?? 'Map'}${more}`, columns, rows }
 }
 
+/** How far the ring's arrows curve, by how many parts it has. */
+const RING_BOW: Record<number, number[]> = { 2: [-52, -52], 3: [-20, 0, -20], 4: [-16, -16, -16, -16] }
+
+function loop(c: Ctx, s: Extract<TStructure, { kind: 'loop' }>): MStructure {
+  const id = (k: string) => bid(s.id, k)
+  const lit = (k: string): Tone => (s.at === k ? tone(s.role ?? 'active') : 'base')
+  const put = (k: string, text: string, group: string) => {
+    c.blocks[id(k)] = { id: id(k), of: s.id, shape: 'cell', group, fields: [{ key: 'v', value: text }], tone: lit(k) }
+    return id(k)
+  }
+  const order = s.parts.map((p) => put(p.id, p.text, 'station'))
+  const gates: [string, string] = [put('in', s.before, 'gate'), put('out', s.after, 'gate')]
+  const wire = (from: string, to: string, o: Partial<Link> = {}) => {
+    const key = `${s.id}~${from}>${to}`
+    c.links[key] = { id: key, from: id(from), to: id(to), directed: true, tone: s.via === `${from}>${to}` ? 'active' : 'base', ...o }
+  }
+  const n = s.parts.length
+  wire('in', s.parts[0].id)
+  s.parts.forEach((p, i) => wire(p.id, s.parts[(i + 1) % n].id, { bow: RING_BOW[Math.min(4, Math.max(2, n))][i], label: i === 0 ? s.yes : undefined }))
+  for (const j of s.jumps) wire(j.from, j.to, { label: j.label, dashed: j.dashed })
+  let centre: string | undefined
+  if (s.counter) {
+    centre = id('counter')
+    const { name, v, was } = s.counter
+    const moved = was !== undefined && was !== v
+    c.blocks[centre] = { id: centre, of: s.id, shape: 'cell', group: 'counter', caption: name, fields: [{ key: 'v', value: fmt(v) }], tone: moved ? 'focus' : 'base', under: moved ? `was ${fmt(was)}` : undefined }
+  }
+  if (s.at) c.pointers.push({ name: `${s.id}.at`, label: s.pass ? `pass ${s.pass}` : 'here', to: id(s.at), tone: 'base' })
+  return { id: s.id, kind: 'loop', textMode: 'wrap', title: s.label, order, centre, gates, jobs: Object.fromEntries(s.parts.filter((p) => p.job).map((p) => [id(p.id), p.job!])) }
+}
+
 /**
  * The running function's variables as a Motion scope: a box per name, in
  * the order they were made. A box made or changed on this step is lit (with
@@ -338,6 +369,9 @@ export function traceFrame(f: TFrame, maxOf: Map<string, number>, spaced = new S
         break
       case 'map':
         structures.push(map(c, s))
+        break
+      case 'loop':
+        structures.push(loop(c, s))
         break
     }
   }
