@@ -239,7 +239,7 @@ export function rowLift(dx: number, w: number, h: number) {
 /** Sizes per structure, the widest any frame of the lesson needs. */
 export interface Metrics {
   /** Call stacks: the name column, every row of box widths each level has over the run, and each object's room. */
-  stacks?: Record<string, { name: number; levels: number[][][]; objects: { id: string; w: number; h: number; far?: boolean }[] }>
+  stacks?: Record<string, { name: number; levels: number[][][]; objects: { id: string; w: number; h: number; far?: boolean; aims?: boolean }[] }>
   /** record: width of the data compartment; cell/circle: the block's width. */
   data: Record<string, number>
   /** Most slots a stack or queue ever holds in the lesson (its tray keeps that size). */
@@ -476,7 +476,11 @@ export function measureFrames(frames: Frame[], opts: { wrap?: boolean } = {}): M
         let had = g.objects.find((x) => x.id === o.id)
         if (!had) g.objects.push((had = { id: o.id, w: 0, h: 0, far: o.far }))
         const cell = w(o.cells[0])
-        had.w = Math.max(had.w, o.cells.length * (cell + CALL.join) - CALL.join, textWidth(o.label, 12, false))
+        // An object that points on has its name beside it: the arrows leave from below.
+        had.aims ||= o.cells.some((x) => f.blocks[x]?.fields[0]?.ref)
+        const row = o.cells.length * (cell + CALL.join) - CALL.join
+        const name = textWidth(o.label, 12, false)
+        had.w = Math.max(had.w, had.aims ? row + 10 + name : Math.max(row, name))
         had.h = Math.max(had.h, 24 + (o.cells.some((x) => f.blocks[x]?.caption) ? CALL.cap : 0) + CALL.box)
       }
     }
@@ -1514,7 +1518,8 @@ const frames: Builder = (s, f, m, width) => {
     if (o) {
       // The label goes under the cells: an arrow to an object comes in from above or from the left.
       const top = oy + slot.h - box - 24
-      marks.push({ id: `${s.id}-obj-${o.id}`, text: o.label, x: ox, y: oy + slot.h - 6, anchor: 'start', sans: true })
+      const last = o.cells.length * (size(f, m, s, o.cells[0]).w + join) - join
+      marks.push({ id: `${s.id}-obj-${o.id}`, text: o.label, x: slot.aims ? ox + last + 10 : ox, y: slot.aims ? top + box / 2 + 4 : oy + slot.h - 6, anchor: 'start', sans: true, clear: true })
       o.cells.forEach((id, i) => {
         const z = size(f, m, s, id)
         out.push({ id, x: ox + i * (z.w + join), y: top, w: z.w, h: box, tagSide: 'bottom', enter: [0, 10] })

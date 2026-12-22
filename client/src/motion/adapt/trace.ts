@@ -342,7 +342,7 @@ function frames(c: Ctx, s: Extract<TStructure, { kind: 'frames' }>): MStructure 
     if (!o.cells.length) c.blocks[id(`${o.id}-empty`)] = { id: id(`${o.id}-empty`), of: s.id, shape: 'cell', group, fields: [{ key: 'v', value: 'empty' }], tone: 'muted' }
     for (const x of o.cells) {
       const to = x.ref ? first.get(x.ref) : undefined
-      c.blocks[id(x.id)] = { id: id(x.id), of: s.id, shape: 'cell', group, caption: x.name, fields: [to ? { key: 'ref', value: to, ref: true } : { key: 'v', value: fmt(x.v) }], tone: tone(x.role) }
+      c.blocks[id(x.id)] = { id: id(x.id), of: s.id, shape: 'cell', group, caption: x.name, halo: true, fields: [to ? { key: 'ref', value: to, ref: true } : { key: 'v', value: fmt(x.v) }], tone: tone(x.role) }
     }
     return { id: o.id, label: o.label, far: o.far, cells: o.cells.length ? o.cells.map((x) => id(x.id)) : [id(`${o.id}-empty`)] }
   })
