@@ -7,13 +7,14 @@
   docs/ui/grammars.md.
 */
 import { cnfProblem, isVar, parseGrammar, parses, ruleText, symbols, terminals, type Grammar } from './grammar.ts'
+import { heightFrames, loopFrames, nestFrames, nestRules, OPERATORS, orderFrames } from './more.ts'
 import { sceneProblems, type GrammarFrame } from './scene.ts'
 import {
   blockFrames, chargeFrames, cnfTreeFrames, cykFrames, deriveFrames, overlapFrames, pairFrames, planeFrames, searchFrames, simplifyFrames, splitFrames,
   tallyFrames, twoTreeFrames, type Keeps, type Stage, type TallySpec,
 } from './views.ts'
 
-export const GRAMMAR_VIEWS = ['derive', 'tally', 'pairs', 'search', 'plane', 'charge', 'splits', 'two-trees', 'blocks', 'overlap', 'simplify', 'cnf-tree', 'cyk', 'write', 'fill'] as const
+export const GRAMMAR_VIEWS = ['derive', 'tally', 'pairs', 'search', 'plane', 'charge', 'splits', 'two-trees', 'blocks', 'overlap', 'simplify', 'cnf-tree', 'cyk', 'nests', 'order', 'loops', 'height', 'write', 'fill'] as const
 export type GrammarView = (typeof GRAMMAR_VIEWS)[number]
 
 export interface GrammarSpec {
@@ -43,9 +44,10 @@ export interface GrammarSpec {
   /** pairs, splits, cnf-tree: the size at the start. */
   n?: number
   /** overlap: the three counts at the start. */
-  counts?: [number, number, number]
-  /** simplify: grammars to choose from, and what is done to them. */
-  grammars?: { name: string; rules: string[] }[]
+  counts?: number[]
+  /** simplify, loops, nests, order: grammars to choose from. nests: the letters whose counts are equal. */
+  grammars?: { name: string; rules: string[]; relation?: { left: string[]; right: string[] } }[]
+  /** simplify: what is done to them. */
   stages?: Stage[]
   /** write, fill: the question; `rules` is the hidden answer. */
   ask?: string
@@ -64,12 +66,12 @@ export interface GrammarInput {
   counts: number[]
   rules?: string[]
 }
-export const LIMITS = { word: 8, pairs: [1, 5], splits: [1, 5], leaves: [2, 8], each: 4, uses: 3, variables: 6, rules: 14, rhs: 5, cyk: 6, check: 8 } as const
+export const LIMITS = { word: 8, pairs: [1, 5], splits: [1, 5], leaves: [2, 8], height: [1, 4], each: 4, uses: 3, variables: 6, rules: 14, rhs: 5, cyk: 6, check: 8 } as const
 
 export const grammarOf = (s: GrammarSpec): Grammar => parseGrammar(s.rules ?? [], s.tokens)
 export const maxWord = (s: GrammarSpec) => s.max ?? (s.view === 'cyk' ? LIMITS.cyk : LIMITS.word)
 /** Letters the reader may type under a figure. */
-export const lettersOf = (s: GrammarSpec) => (s.view === 'blocks' ? ['a', 'b'] : terminals(grammarOf(s)))
+export const lettersOf = (s: GrammarSpec) => (s.view === 'order' ? [...'0123456789', ...OPERATORS.filter((o) => terminals(parseGrammar(s.grammars![0].rules)).includes(o))] : s.view === 'blocks' ? ['a', 'b'] : terminals(grammarOf(s)))
 
 export function inputOf(s: GrammarSpec): GrammarInput {
   return { word: s.tries?.[0] ?? '', n: s.n ?? 3, flag: s.view === 'pairs', counts: s.tally ? s.tally.uses.map((u) => u.n) : [...(s.counts ?? [])], rules: s.grammars?.[0]?.rules }
@@ -95,6 +97,10 @@ export function framesOf(s: GrammarSpec, i: GrammarInput): GrammarFrame[] {
     case 'overlap': return overlapFrames(i.counts[0], i.counts[1], i.counts[2])
     case 'simplify': return simplifyFrames(small(parseGrammar(i.rules!)), s.stages!)
     case 'cnf-tree': return cnfTreeFrames(i.n, i.flag)
+    case 'nests': return nestFrames(parseGrammar(i.rules!), i.counts, s.grammars!.find((g) => g.rules.join() === i.rules!.join())!.relation!)
+    case 'order': return orderFrames(parseGrammar(i.rules!), word)
+    case 'loops': return loopFrames(small(parseGrammar(i.rules!)))
+    case 'height': return heightFrames(i.n, i.flag)
     case 'cyk': return cykFrames(grammarOf(s), word)
     default: return []
   }
@@ -129,7 +135,7 @@ export function grammarSpecProblems(v: unknown): string[] {
   if (!GRAMMAR_VIEWS.includes(s.view)) return [...out, `view must be one of ${GRAMMAR_VIEWS.join(' | ')}`]
   if (!isStr(s.title, 80)) out.push('title is required (at most 80 characters)')
   if (s.hint !== undefined && !isStr(s.hint, 160)) out.push('hint must be at most 160 characters')
-  const needsRules = !['pairs', 'splits', 'blocks', 'overlap', 'simplify', 'cnf-tree'].includes(s.view)
+  const needsRules = !['pairs', 'splits', 'blocks', 'overlap', 'simplify', 'cnf-tree', 'nests', 'order', 'loops', 'height'].includes(s.view)
   if (needsRules !== !!s.rules) return [...out, needsRules ? 'rules are required' : `the view ${s.view} brings its own grammar`]
   try {
     if (s.rules) {
@@ -144,14 +150,16 @@ export function grammarSpecProblems(v: unknown): string[] {
       if (s.view === 'fill' && !isStr(s.word, 5)) out.push('word is required (at most 5 symbols)')
       return out
     }
-    const words = ['derive', 'search', 'plane', 'charge', 'two-trees', 'blocks', 'cyk'].includes(s.view)
+    const words = ['derive', 'search', 'plane', 'charge', 'two-trees', 'blocks', 'cyk', 'order'].includes(s.view)
     if (words && !s.tries?.length) return [...out, 'tries are required']
     if (s.view === 'tally' && !s.tally) return [...out, 'tally is required']
     if (s.view === 'plane' && !s.plane) return [...out, 'plane is required']
     if (s.view === 'overlap' && s.counts?.length !== 3) return [...out, 'counts must be three numbers']
     if (s.view === 'simplify' && (!s.grammars?.length || !s.stages?.length)) return [...out, 'grammars and stages are required']
+    if (['nests', 'order', 'loops'].includes(s.view) && !s.grammars?.length) return [...out, 'grammars are required']
+    if (s.view === 'nests' && (s.counts?.length !== 2 || s.grammars!.some((g) => !g.relation || nestRules(parseGrammar(g.rules)).length !== 2))) return [...out, 'nests needs two counts, and grammars with a relation and two nested rules']
     const start = inputOf(s)
-    const inputs = words ? s.tries!.map((word) => ({ ...start, word })) : s.grammars ? s.grammars.map((g) => ({ ...start, rules: g.rules })) : [start]
+    const inputs = s.view === 'order' ? s.tries!.flatMap((word) => s.grammars!.map((g) => ({ ...start, word, rules: g.rules }))) : words ? s.tries!.map((word) => ({ ...start, word })) : s.grammars ? s.grammars.map((g) => ({ ...start, rules: g.rules })) : [start]
     for (const i of inputs) {
       if (words && symbols(i.word, s.tokens).some((c) => isVar(c) || !lettersOf(s).includes(c))) out.push(`the string “${i.word}” uses other letters than the grammar`)
       else out.push(...frameProblems(framesOf(s, i)).map((p) => (words ? `${i.word || 'ε'}: ${p}` : p)))

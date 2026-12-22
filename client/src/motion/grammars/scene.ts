@@ -33,8 +33,10 @@ export interface Line {
   /** Ends: a piece, or a fixed point. */
   a: string | [number, number]
   b: string | [number, number]
-  /** line: straight, trimmed at the pieces · arc: over the pieces, `lift` high · bracket: a flat bracket from a to b, open to the bottom (lift > 0) or the top. */
-  kind?: 'line' | 'arc' | 'bracket'
+  /** line: straight, trimmed at the pieces · arc: over the pieces, `lift` high · bracket: a flat bracket from a to b, open to the bottom (lift > 0) or the top · loop: from a piece back to itself, `lift` is the side in degrees. */
+  kind?: 'line' | 'arc' | 'bracket' | 'loop'
+  /** line: an arrow head at b; `lift` moves the line aside, for a pair of arrows. */
+  head?: boolean
   lift?: number
   tone?: Tone
   /** Drawn dashed. */

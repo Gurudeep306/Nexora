@@ -82,3 +82,6 @@
   .gm-stage * { transition: none !important; }
 }
 .gm .gm-mono { font-family: var(--fig-mono); }
+
+.gm-head { fill: var(--fig-line); }
+.gm-head[data-tone='hot'] { fill: var(--fig-accent); }
