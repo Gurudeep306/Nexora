@@ -27,7 +27,7 @@
 .nf-table tr[data-tone='now'] :is(th, td) { background: var(--surface-3); color: var(--text); }
 .nf-table tr[data-tone='good'] td:last-child { color: var(--ok); font-weight: 600; }
 .nf-table tr[data-tone='bad'] td:last-child { color: var(--err); font-weight: 600; }
-.nf-table[data-sum] td { text-align: center; padding-inline: 8px; letter-spacing: 0.04em; }
+.nf-table[data-sum] td { text-align: center; padding-inline: 8px; }
 .nf-table td[data-now] { background: var(--fig-accent); color: var(--fig-on-ink); border-radius: 4px; font-weight: 700; }
 
 .nf-tree { min-width: 0; overflow-x: auto; }
