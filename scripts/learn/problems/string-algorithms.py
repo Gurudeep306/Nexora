@@ -542,6 +542,64 @@ add('sal-c-distinct-k', 'Different pieces of length k', T, 'rolling-hash', 1400,
     viz='sal-rabin-karp')
 
 
+def sol_lcp_queries(inp):
+    it = inp.split()
+    s, q = it[0], int(it[1])
+    n = len(s)
+    H = Hasher(s)
+    out = []
+    for k in range(q):
+        i, j = int(it[2 + 2 * k]), int(it[3 + 2 * k])
+        lo, hi = 0, n - max(i, j)
+        while lo < hi:
+            mid = (lo + hi + 1) // 2
+            if H.get(i, i + mid) == H.get(j, j + mid):
+                lo = mid
+            else:
+                hi = mid - 1
+        out.append(str(lo))
+    return '\n'.join(out)
+
+
+def brute_lcp(s, i, j):
+    k = 0
+    while i + k < len(s) and j + k < len(s) and s[i + k] == s[j + k]:
+        k += 1
+    return k
+
+
+for _ in range(200):
+    x = rs(random.randint(1, 14))
+    qs = [(random.randrange(len(x)), random.randrange(len(x))) for _ in range(5)]
+    case = f'{x}\n5\n' + '\n'.join(f'{a} {b}' for a, b in qs)
+    assert sol_lcp_queries(case).split('\n') == [str(brute_lcp(x, a, b)) for a, b in qs]
+
+
+def lcpq_case(n, q):
+    s = periodic(n, random.randint(1, 8), 'ab', noise=random.randint(0, 3))
+    lines = []
+    for _ in range(q):
+        i = random.randrange(n)
+        p = random.randint(1, 8)
+        j = i + p if random.random() < 0.6 and i + p < n else random.randrange(n)
+        lines.append(f'{i} {j}')
+    return f'{s}\n{q}\n' + '\n'.join(lines) + '\n'
+
+
+add('sal-c-lcp-queries', 'How far do two suffixes agree?', T, 'rolling-hash', 1600, ['strings', 'hashing', 'binary search'],
+    '<p>For each query (i, j), print the length of the longest common prefix of the suffixes s[i..] and s[j..]: how many letters match, starting at i and at j, before the first difference or the end of the string.</p>'
+    '<p>In <code>abcabd</code>, the suffixes at 0 and 3 are <code>abcabd</code> and <code>abd</code>: they agree on 2 letters.</p>',
+    '<p>Line 1: s, 1 ≤ |s| ≤ 10<sup>5</sup> lowercase letters. Line 2: q (1 ≤ q ≤ 10<sup>5</sup>). Then q lines, each with i and j (0 ≤ i, j &lt; |s|, 0-based).</p>',
+    '<p>q lines: the answer to each query.</p>',
+    sol_lcp_queries,
+    samples=['abcabd\n3\n0 3\n1 4\n2 2\n', 'aaaa\n2\n0 1\n3 0\n'],
+    edge=['a\n1\n0 0\n', 'ab\n2\n0 1\n1 1\n', 'abababab\n3\n0 2\n1 3\n0 6\n'],
+    rand=lambda: lcpq_case(random.randint(5, 1000), random.randint(1, 150)),
+    n_rand=7,
+    large=lambda: lcpq_case(100000, 20000),
+    viz='sal-hash')
+
+
 def sol_longest_repeat(inp):
     s = inp.split()[0]
     sa = suffix_array(s)
@@ -647,6 +705,32 @@ add('sal-c-count-palindromes', 'Count palindromic pieces', T, 'manacher', 1500, 
     edge=['a\n', 'ab\n', 'abba\n', 'abacaba\n'],
     rand=lambda: pal_text(random.randint(5, 1000)) + '\n',
     n_rand=8,
+    large=lambda: 'a' * 200000 + '\n',
+    viz='sal-manacher')
+
+
+def sol_pal_prefixes(inp):
+    s = inp.split()[0]
+    d = manacher_odd_even(s)
+    # The prefix s[0..L-1] is centred at index L of the '#'-joined string.
+    return str(sum(1 for L in range(1, len(s) + 1) if d[L] >= L))
+
+
+for _ in range(300):
+    x = rs(random.randint(1, 14), random.choice(['ab', 'abc']))
+    assert sol_pal_prefixes(x) == str(sum(1 for L in range(1, len(x) + 1) if x[:L] == x[:L][::-1]))
+
+
+add('sal-c-pal-prefixes', 'Palindromic prefixes', T, 'manacher', 1400, ['strings', 'palindromes', 'manacher'],
+    '<p>How many prefixes of s are palindromes? A prefix is s[0..L−1] for some L from 1 to |s|.</p>'
+    '<p>For <code>abacaba</code> the palindromic prefixes are <code>a</code>, <code>aba</code> and <code>abacaba</code>: the answer is 3.</p>',
+    '<p>One line: s, 1 ≤ |s| ≤ 2·10<sup>5</sup> lowercase letters.</p>',
+    '<p>One integer.</p>',
+    sol_pal_prefixes,
+    samples=['abacaba\n', 'abc\n'],
+    edge=['a\n', 'aaaaa\n', 'ab\n', 'aabaa\n'],
+    rand=lambda: pal_text(random.randint(5, 2000)) + '\n',
+    n_rand=7,
     large=lambda: 'a' * 200000 + '\n',
     viz='sal-manacher')
 
@@ -882,6 +966,64 @@ add('sal-c-kth-substring', 'The k-th different substring', T, 'suffix-array', 21
     viz='sal-kasai')
 
 
+def sol_repeat_k(inp):
+    it = inp.split()
+    n, k, s = int(it[0]), int(it[1]), it[2]
+    if k == 1:
+        return str(n)
+    sa = suffix_array(s)
+    lcp = lcp_array(s, sa)
+    # k suffixes in a row (rows r-k+1..r) share min(lcp[r-k+2..r]) letters.
+    w = k - 1
+    best = 0
+    dq = deque()
+    for r in range(1, n):
+        while dq and lcp[dq[-1]] >= lcp[r]:
+            dq.pop()
+        dq.append(r)
+        if dq[0] <= r - w:
+            dq.popleft()
+        if r >= w:
+            best = max(best, lcp[dq[0]])
+    return str(best)
+
+
+def brute_repeat_k(s, k):
+    n = len(s)
+    for L in range(n, 0, -1):
+        cnt = {}
+        for i in range(n - L + 1):
+            cnt[s[i:i + L]] = cnt.get(s[i:i + L], 0) + 1
+        if max(cnt.values()) >= k:
+            return L
+    return 0
+
+
+for _ in range(300):
+    x = rs(random.randint(1, 12), random.choice(['ab', 'abc']))
+    kk = random.randint(1, len(x))
+    assert sol_repeat_k(f'{len(x)} {kk}\n{x}') == str(brute_repeat_k(x, kk)), (x, kk)
+
+
+def rk_case(n):
+    s = periodic(n, random.randint(1, 12), random.choice(['ab', 'abc']), noise=random.randint(0, 8))
+    return f'{n} {random.randint(1, min(n, 12))}\n{s}\n'
+
+
+add('sal-c-repeat-k', 'Repeated at least k times', T, 'suffix-array', 2000, ['strings', 'suffix array', 'lcp', 'sliding window'],
+    '<p>Find the length of the longest string that occurs at least k times in s as a piece (occurrences may overlap). Print 0 if no single letter occurs k times.</p>'
+    '<p>In <code>banana</code> with k = 2 the answer is 3 (<code>ana</code> at 1 and 3); with k = 3 it is 1 (<code>a</code>).</p>',
+    '<p>Line 1: n and k (1 ≤ k ≤ n ≤ 10<sup>5</sup>). Line 2: s, n lowercase letters.</p>',
+    '<p>One integer.</p>',
+    sol_repeat_k,
+    samples=['6 2\nbanana\n', '6 3\nbanana\n', '3 2\nabc\n'],
+    edge=['1 1\na\n', '5 5\naaaaa\n', '5 3\naaaaa\n', '4 4\nabab\n'],
+    rand=lambda: rk_case(random.randint(5, 1500)),
+    n_rand=7,
+    large=lambda: f'100000 7\n{periodic(100000, 300, "ab", noise=30)}\n',
+    viz='sal-kasai')
+
+
 # ───────────────────────── Aho–Corasick ─────────────────────────
 
 def aho(patterns):
@@ -975,6 +1117,46 @@ def multi_case(n, k, maxlen, abc='ab'):
     return f'{tx}\n{k}\n' + '\n'.join(ps) + '\n'
 
 
+def sol_censor(inp):
+    text, pats = read_multi(inp)
+    nxt, fail, term, order = aho(pats)
+    longest = [0] * len(nxt)
+    for t, w in zip(term, pats):
+        longest[t] = max(longest[t], len(w))
+    for u in order:  # BFS order: fail[u] is done first
+        longest[u] = max(longest[u], longest[fail[u]])
+    n = len(text)
+    cover = [0] * (n + 1)
+    for i, u in enumerate(walk(text, nxt, fail)):
+        L = longest[u]
+        if L:
+            cover[i - L + 1] += 1
+            cover[i + 1] -= 1
+    out, run = [], 0
+    for i, c in enumerate(text):
+        run += cover[i]
+        out.append('*' if run else c)
+    return ''.join(out)
+
+
+for _ in range(300):
+    tx = rs(random.randint(1, 20))
+    ps = [rs(random.randint(1, 4)) for _ in range(random.randint(1, 6))]
+    case = f'{tx}\n{len(ps)}\n' + '\n'.join(ps)
+    hit = [False] * len(tx)
+    for p in ps:
+        for i in range(len(tx) - len(p) + 1):
+            if tx.startswith(p, i):
+                for k in range(i, i + len(p)):
+                    hit[k] = True
+    assert sol_censor(case) == ''.join('*' if h else c for h, c in zip(hit, tx))
+
+
+def censor_case(n, k, maxlen):
+    abc = random.choice(['ab', 'abc', 'abcd'])
+    return multi_case(n, k, maxlen, abc)
+
+
 MULTI_IN = ('<p>Line 1: the text (1 ≤ |text| ≤ 10<sup>5</sup>, lowercase letters). Line 2: k (1 ≤ k ≤ 10<sup>4</sup>). '
             'Then k lines, one pattern each (lowercase letters, total length of all patterns ≤ 10<sup>5</sup>). Patterns may repeat.</p>')
 
@@ -1021,3 +1203,17 @@ add('sal-c-pattern-first', 'Where does each pattern first appear?', T, 'aho-cora
     n_rand=7,
     large=lambda: big_multi('first'),
     viz='sal-aho-match')
+
+
+add('sal-c-censor', 'Hide the banned words', T, 'aho-corasick', 1900, ['strings', 'aho-corasick', 'difference array'],
+    '<p>A chat filter has k banned words. Replace every letter of the text that lies inside <b>any</b> occurrence of a banned word with <code>*</code>, and print the result. Occurrences may overlap.</p>'
+    '<p>With the words <code>he</code> and <code>she</code>, <code>ushers</code> becomes <code>u***rs</code>.</p>',
+    MULTI_IN,
+    '<p>One line: the text with the hidden letters replaced.</p>',
+    sol_censor,
+    samples=['ushers\n2\nhe\nshe\n', 'abcab\n2\nb\nca\n'],
+    edge=['a\n1\na\n', 'a\n1\nb\n', 'aaaa\n2\naa\naaa\n', 'abab\n1\nbab\n'],
+    rand=lambda: censor_case(random.randint(20, 1500), random.randint(1, 60), 6),
+    n_rand=7,
+    large=lambda: multi_case(100000, 3000, 10, 'abc'),
+    viz='sal-aho-links')
