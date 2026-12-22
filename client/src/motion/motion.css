@@ -244,6 +244,7 @@
 .nm-on-light .nm-value { fill: #111; }
 .nm-null { fill: var(--nm-faint); font: 500 11.5px var(--nm-mono); letter-spacing: 0.02em; }
 .nm-caption { fill: var(--nm-faint); font: 500 11.5px var(--nm-mono); }
+.nm-halo { paint-order: stroke; stroke: var(--nm-stage); stroke-width: 6px; stroke-linejoin: round; }
 .nm-origin { fill: var(--nm-wire); }
 .nm-glow { fill: none; stroke: var(--nm-accent); stroke-width: 2; }
 .nm-select { fill: none; stroke: var(--nm-accent); stroke-width: 2.5; pointer-events: none; }
