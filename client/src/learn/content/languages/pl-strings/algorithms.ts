@@ -1,7 +1,6 @@
 import { trace } from '../../../engine/tracer'
 import type { Algorithm } from '../../../engine/types'
 import { rint } from '../../../algorithms/util'
-import type { PlLang } from '../langs'
 
 /*
  * Working with strings: find slides a pattern along the text, a slice keeps
