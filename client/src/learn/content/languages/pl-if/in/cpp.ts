@@ -7,34 +7,34 @@ const pack: LangPack = {
   animations: {
     'pl-if-gate': prog`
 if (marks >= 40) {   // @start,ask
-    std::cout << "pass\n";   // @yes
+  std::cout << "pass\n";   // @yes
 } else {
-    std::cout << "fail\n";   // @no
+  std::cout << "fail\n";   // @no
 }
 std::cout << "done\n";   // @after
 `,
     'pl-if-ladder': prog`
 if (marks >= 90) {   // @start,t0
-    std::cout << "A\n";   // @y0
+  std::cout << "A\n";   // @y0
 } else if (marks >= 75) {   // @t1
-    std::cout << "B\n";   // @y1
+  std::cout << "B\n";   // @y1
 } else if (marks >= 60) {   // @t2
-    std::cout << "C\n";   // @y2
+  std::cout << "C\n";   // @y2
 } else if (marks >= 40) {   // @t3
-    std::cout << "D\n";   // @y3
+  std::cout << "D\n";   // @y3
 } else {
-    std::cout << "F\n";   // @y4
+  std::cout << "F\n";   // @y4
 }
 `,
     'pl-if-nested': prog`
 if (ticket == 1) {   // @start,q1
-    if (age >= 18) {   // @q2
-        std::cout << "come in\n";   // @in
-    } else {
-        std::cout << "too young\n";   // @young
-    }
+  if (age >= 18) {   // @q2
+    std::cout << "come in\n";   // @in
+  } else {
+    std::cout << "too young\n";   // @young
+  }
 } else {
-    std::cout << "buy a ticket\n";   // @buy
+  std::cout << "buy a ticket\n";   // @buy
 }
 `,
     'pl-if-jump': prog`

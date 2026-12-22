@@ -7,49 +7,50 @@ const pack: LangPack = {
   animations: {
     'pl-pat-rect': prog`
 for _ in 1..=rows { // @start,row
-    for _ in 1..=cols { // @again
-        print!("*"); // @cell
-    }
-    println!(); // @line,done
+  for _ in 1..=cols { // @again
+    print!("*"); // @cell
+  }
+  println!(); // @line,done
 }
 `,
     'pl-pat-triangle': prog`
 for r in 1..=n { // @start,row
-    for _ in 1..=r { // @again
-        print!("*"); // @cell
-    }
-    println!(); // @line,done
+  for _ in 1..=r { // @again
+    print!("*"); // @cell
+  }
+  println!(); // @line,done
 }
 `,
     'pl-pat-pyramid': prog`
 for r in 1..=n { // @start,row
-    for _ in 1..=n - r {
-        print!(" "); // @space
-    }
-    for _ in 1..=2 * r - 1 {
-        print!("*"); // @star
-    }
-    println!(); // @line,done
+  for _ in 1..=n - r {
+    print!(" "); // @space
+  }
+  for _ in 1..=2 * r - 1 {
+    print!("*"); // @star
+  }
+  println!(); // @line,done
 }
 `,
     'pl-pat-numbers': prog`
 for r in 1..=n { // @start,row
-    for c in 1..=n {
-        print!("{:4}", r * c); // @cell
-    }
-    println!(); // @line,done
+  for c in 1..=n {
+    print!("{:4}", r * c); // @cell
+  }
+  println!(); // @line,done
 }
 `,
     'pl-pat-frame': prog`
 for r in 1..=n { // @start
-    for c in 1..=n {
-        if r == 1 || r == n || c == 1 || c == n { // @ask
-            print!("*"); // @star
-        } else {
-            print!(" "); // @space
-        }
+  for c in 1..=n {
+    if r == 1 || r == n   // @ask
+      || c == 1 || c == n {
+      print!("*"); // @star
+    } else {
+      print!(" "); // @space
     }
-    println!(); // @line,done
+  }
+  println!(); // @line,done
 }
 `,
   },

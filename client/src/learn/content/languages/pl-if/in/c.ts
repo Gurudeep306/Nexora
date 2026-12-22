@@ -7,34 +7,34 @@ const pack: LangPack = {
   animations: {
     'pl-if-gate': prog`
 if (marks >= 40) {   // @start,ask
-    printf("pass\n");   // @yes
+  printf("pass\n");   // @yes
 } else {
-    printf("fail\n");   // @no
+  printf("fail\n");   // @no
 }
 printf("done\n");   // @after
 `,
     'pl-if-ladder': prog`
 if (marks >= 90) {   // @start,t0
-    printf("A\n");   // @y0
+  printf("A\n");   // @y0
 } else if (marks >= 75) {   // @t1
-    printf("B\n");   // @y1
+  printf("B\n");   // @y1
 } else if (marks >= 60) {   // @t2
-    printf("C\n");   // @y2
+  printf("C\n");   // @y2
 } else if (marks >= 40) {   // @t3
-    printf("D\n");   // @y3
+  printf("D\n");   // @y3
 } else {
-    printf("F\n");   // @y4
+  printf("F\n");   // @y4
 }
 `,
     'pl-if-nested': prog`
 if (ticket == 1) {   // @start,q1
-    if (age >= 18) {   // @q2
-        printf("come in\n");   // @in
-    } else {
-        printf("too young\n");   // @young
-    }
+  if (age >= 18) {   // @q2
+    printf("come in\n");   // @in
+  } else {
+    printf("too young\n");   // @young
+  }
 } else {
-    printf("buy a ticket\n");   // @buy
+  printf("buy a ticket\n");   // @buy
 }
 `,
     'pl-if-jump': prog`

@@ -1,5 +1,5 @@
 import type { PackSolutions } from '../../pack'
-import { BT, prog } from '../../prog'
+import { prog } from '../../prog'
 
 /** Nested loops and patterns: the tasks solved in JavaScript. */
 const solutions: PackSolutions = {
@@ -37,7 +37,7 @@ for (let r = 1; r <= n; r++) {
 const n = Number(require("fs").readFileSync(0, "utf8"));
 for (let r = 1; r <= n; r++) {
   for (let c = 1; c <= n; c++) {
-    process.stdout.write(${BT}${'$'}{String(r * c).padStart(4)}${BT});
+    process.stdout.write(String(r * c).padStart(4));
   }
   console.log();
 }

@@ -35,7 +35,7 @@ for (let r = 1; r <= n; r++) {   // @start,row
     'pl-pat-numbers': prog`
 for (let r = 1; r <= n; r++) {   // @start,row
   for (let c = 1; c <= n; c++) {
-    process.stdout.write(${BT}${'$'}{String(r * c).padStart(4)}${BT});   // @cell
+    process.stdout.write(String(r * c).padStart(4));   // @cell
   }
   console.log();   // @line,done
 }
@@ -43,7 +43,8 @@ for (let r = 1; r <= n; r++) {   // @start,row
     'pl-pat-frame': prog`
 for (let r = 1; r <= n; r++) {   // @start
   for (let c = 1; c <= n; c++) {
-    if (r === 1 || r === n || c === 1 || c === n) {   // @ask
+    if (r === 1 || r === n   // @ask
+        || c === 1 || c === n) {
       process.stdout.write("*");   // @star
     } else {
       process.stdout.write(" ");   // @space
@@ -96,7 +97,7 @@ for (let r = 1; r <= n; r++) {
       code: prog`
 for (let r = 1; r <= n; r++) {
   for (let c = 1; c <= n; c++) {
-    process.stdout.write(${BT}${'$'}{String(r * c).padStart(4)}${BT});
+    process.stdout.write(String(r * c).padStart(4));
   }
   console.log();
 }`,
@@ -158,7 +159,7 @@ for (let r = 1; r <= n; r++) {
       code: prog`
 for (let r = 1; r <= 3; r++) {
   for (let c = 1; c <= r; c++) {
-    process.stdout.write(${BT}${'$'}{c}${BT});
+    process.stdout.write(String(c));
   }
   console.log();
 }
@@ -272,7 +273,7 @@ for (let r = 3; r <= 4; r++) {
       fix: prog`
 for (let r = 3; r <= 4; r++) {
   for (let c = 1; c <= 4; c++) {
-    process.stdout.write(${BT}${'$'}{String(r * c).padStart(4)}${BT});
+    process.stdout.write(String(r * c).padStart(4));
   }
   console.log();
 }
@@ -369,7 +370,7 @@ for (let r = 1; r <= n; r++) {
 const n = Number(require("fs").readFileSync(0, "utf8"));
 for (let r = 1; r <= n; r++) {
   for (let c = 1; c <= n; c++) {
-    process.stdout.write(${BT}${'$'}{String(c).padStart(4)}${BT});
+    process.stdout.write(String(c).padStart(4));
   }
   console.log();
 }

@@ -7,42 +7,42 @@ const pack: LangPack = {
   animations: {
     'pl-if-gate': prog`
 if (marks >= 40) {   // @start,ask
-    System.out.println("pass");   // @yes
+  System.out.println("pass");   // @yes
 } else {
-    System.out.println("fail");   // @no
+  System.out.println("fail");   // @no
 }
 System.out.println("done");   // @after
 `,
     'pl-if-ladder': prog`
 if (marks >= 90) {   // @start,t0
-    System.out.println("A");   // @y0
+  System.out.println("A");   // @y0
 } else if (marks >= 75) {   // @t1
-    System.out.println("B");   // @y1
+  System.out.println("B");   // @y1
 } else if (marks >= 60) {   // @t2
-    System.out.println("C");   // @y2
+  System.out.println("C");   // @y2
 } else if (marks >= 40) {   // @t3
-    System.out.println("D");   // @y3
+  System.out.println("D");   // @y3
 } else {
-    System.out.println("F");   // @y4
+  System.out.println("F");   // @y4
 }
 `,
     'pl-if-nested': prog`
 if (ticket == 1) {   // @start,q1
-    if (age >= 18) {   // @q2
-        System.out.println("come in");   // @in
-    } else {
-        System.out.println("too young");   // @young
-    }
+  if (age >= 18) {   // @q2
+    System.out.println("come in");   // @in
+  } else {
+    System.out.println("too young");   // @young
+  }
 } else {
-    System.out.println("buy a ticket");   // @buy
+  System.out.println("buy a ticket");   // @buy
 }
 `,
     'pl-if-jump': prog`
 switch (place) {                                      // @start,jump
-    case 1 -> System.out.println("gold");             // @l0
-    case 2 -> System.out.println("silver");           // @l1
-    case 3 -> System.out.println("bronze");           // @l2
-    default -> System.out.println("thank you");       // @l3
+  case 1 -> System.out.println("gold");             // @l0
+  case 2 -> System.out.println("silver");           // @l1
+  case 3 -> System.out.println("bronze");           // @l2
+  default -> System.out.println("thank you");       // @l3
 }                                                     // @end
 `,
     'pl-if-choose': prog`

@@ -7,42 +7,42 @@ const pack: LangPack = {
   animations: {
     'pl-if-gate': prog`
 if marks >= 40 { // @start,ask
-    println!("pass"); // @yes
+  println!("pass"); // @yes
 } else {
-    println!("fail"); // @no
+  println!("fail"); // @no
 }
 println!("done"); // @after
 `,
     'pl-if-ladder': prog`
 if marks >= 90 { // @start,t0
-    println!("A"); // @y0
+  println!("A"); // @y0
 } else if marks >= 75 { // @t1
-    println!("B"); // @y1
+  println!("B"); // @y1
 } else if marks >= 60 { // @t2
-    println!("C"); // @y2
+  println!("C"); // @y2
 } else if marks >= 40 { // @t3
-    println!("D"); // @y3
+  println!("D"); // @y3
 } else {
-    println!("F"); // @y4
+  println!("F"); // @y4
 }
 `,
     'pl-if-nested': prog`
 if ticket == 1 { // @start,q1
-    if age >= 18 { // @q2
-        println!("come in"); // @in
-    } else {
-        println!("too young"); // @young
-    }
+  if age >= 18 { // @q2
+    println!("come in"); // @in
+  } else {
+    println!("too young"); // @young
+  }
 } else {
-    println!("buy a ticket"); // @buy
+  println!("buy a ticket"); // @buy
 }
 `,
     'pl-if-jump': prog`
 match place {                     // @start,jump
-    1 => println!("gold"),        // @l0
-    2 => println!("silver"),      // @l1
-    3 => println!("bronze"),      // @l2
-    _ => println!("thank you"),   // @l3
+  1 => println!("gold"),        // @l0
+  2 => println!("silver"),      // @l1
+  3 => println!("bronze"),      // @l2
+  _ => println!("thank you"),   // @l3
 }                                 // @end
 `,
     'pl-if-choose': prog`

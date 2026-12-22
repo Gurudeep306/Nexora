@@ -7,49 +7,50 @@ const pack: LangPack = {
   animations: {
     'pl-pat-rect': prog`
 for (int r = 1; r <= rows; r++) {   // @start,row
-    for (int c = 1; c <= cols; c++) {   // @again
-        std::cout << "*";   // @cell
-    }
-    std::cout << "\n";   // @line,done
+  for (int c = 1; c <= cols; c++) {   // @again
+    std::cout << "*";   // @cell
+  }
+  std::cout << "\n";   // @line,done
 }
 `,
     'pl-pat-triangle': prog`
 for (int r = 1; r <= n; r++) {   // @start,row
-    for (int c = 1; c <= r; c++) {   // @again
-        std::cout << "*";   // @cell
-    }
-    std::cout << "\n";   // @line,done
+  for (int c = 1; c <= r; c++) {   // @again
+    std::cout << "*";   // @cell
+  }
+  std::cout << "\n";   // @line,done
 }
 `,
     'pl-pat-pyramid': prog`
 for (int r = 1; r <= n; r++) {   // @start,row
-    for (int c = 1; c <= n - r; c++) {
-        std::cout << " ";   // @space
-    }
-    for (int c = 1; c <= 2 * r - 1; c++) {
-        std::cout << "*";   // @star
-    }
-    std::cout << "\n";   // @line,done
+  for (int c = 1; c <= n - r; c++) {
+    std::cout << " ";   // @space
+  }
+  for (int c = 1; c <= 2 * r - 1; c++) {
+    std::cout << "*";   // @star
+  }
+  std::cout << "\n";   // @line,done
 }
 `,
     'pl-pat-numbers': prog`
 for (int r = 1; r <= n; r++) {   // @start,row
-    for (int c = 1; c <= n; c++) {
-        std::cout << std::setw(4) << r * c;   // @cell
-    }
-    std::cout << "\n";   // @line,done
+  for (int c = 1; c <= n; c++) {
+    std::cout << std::setw(4) << r * c;   // @cell
+  }
+  std::cout << "\n";   // @line,done
 }
 `,
     'pl-pat-frame': prog`
 for (int r = 1; r <= n; r++) {   // @start
-    for (int c = 1; c <= n; c++) {
-        if (r == 1 || r == n || c == 1 || c == n) {   // @ask
-            std::cout << "*";   // @star
-        } else {
-            std::cout << " ";   // @space
-        }
+  for (int c = 1; c <= n; c++) {
+    if (r == 1 || r == n   // @ask
+      || c == 1 || c == n) {
+      std::cout << "*";   // @star
+    } else {
+      std::cout << " ";   // @space
     }
-    std::cout << "\n";   // @line,done
+  }
+  std::cout << "\n";   // @line,done
 }
 `,
   },

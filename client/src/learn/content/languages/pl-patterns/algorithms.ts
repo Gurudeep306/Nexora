@@ -224,7 +224,7 @@ export const frame: Algorithm = {
             if (!edge.length) inside = true
           }
           p.put(r, c, c, edge.length ? '*' : ' ', edge.length ? '*' : DOT)
-          t.step(edge.length ? 'star' : 'space', edge.length ? `On ${edge[0]}${edge.length > 1 ? ' and more: one is enough' : ''}, so a star.` : `Row ${r}, column ${c} is inside, so a space.`, { n, r, c })
+          t.step(edge.length ? 'star' : 'space', edge.length ? `In ${edge[0]}${edge.length > 1 ? ', and one yes is enough' : ''}: a star.` : `Row ${r}, column ${c} is inside, so a space.`, { n, r, c })
         }
         p.end()
         t.step('line', 'End the line.', { n, r })

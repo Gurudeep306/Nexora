@@ -7,49 +7,50 @@ const pack: LangPack = {
   animations: {
     'pl-pat-rect': prog`
 for (int r = 1; r <= rows; r++) {   // @start,row
-    for (int c = 1; c <= cols; c++) {   // @again
-        System.out.print("*");   // @cell
-    }
-    System.out.println();   // @line,done
+  for (int c = 1; c <= cols; c++) {   // @again
+    System.out.print("*");   // @cell
+  }
+  System.out.println();   // @line,done
 }
 `,
     'pl-pat-triangle': prog`
 for (int r = 1; r <= n; r++) {   // @start,row
-    for (int c = 1; c <= r; c++) {   // @again
-        System.out.print("*");   // @cell
-    }
-    System.out.println();   // @line,done
+  for (int c = 1; c <= r; c++) {   // @again
+    System.out.print("*");   // @cell
+  }
+  System.out.println();   // @line,done
 }
 `,
     'pl-pat-pyramid': prog`
 for (int r = 1; r <= n; r++) {   // @start,row
-    for (int c = 1; c <= n - r; c++) {
-        System.out.print(" ");   // @space
-    }
-    for (int c = 1; c <= 2 * r - 1; c++) {
-        System.out.print("*");   // @star
-    }
-    System.out.println();   // @line,done
+  for (int c = 1; c <= n - r; c++) {
+    System.out.print(" ");   // @space
+  }
+  for (int c = 1; c <= 2 * r - 1; c++) {
+    System.out.print("*");   // @star
+  }
+  System.out.println();   // @line,done
 }
 `,
     'pl-pat-numbers': prog`
 for (int r = 1; r <= n; r++) {   // @start,row
-    for (int c = 1; c <= n; c++) {
-        System.out.printf("%4d", r * c);   // @cell
-    }
-    System.out.println();   // @line,done
+  for (int c = 1; c <= n; c++) {
+    System.out.printf("%4d", r * c);   // @cell
+  }
+  System.out.println();   // @line,done
 }
 `,
     'pl-pat-frame': prog`
 for (int r = 1; r <= n; r++) {   // @start
-    for (int c = 1; c <= n; c++) {
-        if (r == 1 || r == n || c == 1 || c == n) {   // @ask
-            System.out.print("*");   // @star
-        } else {
-            System.out.print(" ");   // @space
-        }
+  for (int c = 1; c <= n; c++) {
+    if (r == 1 || r == n   // @ask
+      || c == 1 || c == n) {
+      System.out.print("*");   // @star
+    } else {
+      System.out.print(" ");   // @space
     }
-    System.out.println();   // @line,done
+  }
+  System.out.println();   // @line,done
 }
 `,
   },

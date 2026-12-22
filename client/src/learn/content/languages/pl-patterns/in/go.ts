@@ -43,7 +43,8 @@ for r := 1; r <= n; r++ { // @start,row
     'pl-pat-frame': prog`
 for r := 1; r <= n; r++ { // @start
     for c := 1; c <= n; c++ {
-        if r == 1 || r == n || c == 1 || c == n { // @ask
+        if r == 1 || r == n ||   // @ask
+        		c == 1 || c == n {
             fmt.Print("*") // @star
         } else {
             fmt.Print(" ") // @space
