@@ -92,10 +92,30 @@ FIGURE_ROWS = [
     ("regular", "Is L regular?", "For a DFA the answer is always yes. For a CFG it is undecidable. For a Turing machine it is a property of the language, so Rice makes it undecidable."),
 ]
 
+# The second figure: the machines between a PDA and a Turing machine.
+MORE_COLUMNS = [("DCFL", "DPDA"), ("CSL", "LBA"), ("REC", "Decider")]
+MORE_ROWS = [
+    ("membership", "Is w in L?", "Run it. The first and the last always stop. An LBA has finitely many configurations on w, so if one repeats, it loops."),
+    ("emptiness", "Is L empty?", "Deterministic PDA: as for a CFG. An LBA or a decider can check a written run of any Turing machine, so “is anything accepted?” is that machine’s halting."),
+    ("finiteness", "Is L finite?", "Deterministic PDA: as for a CFG. The other two are undecidable: L can be all inputs that are too short for M to have halted."),
+    ("universality", "Is L = Σ*?", "Deterministic PDAs are closed under complement. So swap, then test emptiness. The other two are closed as well, but their emptiness is undecidable."),
+    ("equality", "Is L₁ = L₂?", "For deterministic PDAs it is decidable, a famous result of 1997. For the other two, let the second machine accept nothing. Then it is emptiness."),
+    ("disjoint", "Is L₁ ∩ L₂ = ∅?", "This one fails for deterministic PDAs too. Each of the two checks one half of a written run, and a common string is a whole run."),
+    ("regular", "Is L regular?", "Decidable for a deterministic PDA. For the other two it is undecidable, as it already was for a CFG."),
+]
+
 
 def decidable(q, given):
     return CELLS[q][given][0] == D
 
 
+def _rows(rows, columns):
+    return [{"q": label, "cells": [decidable(q, g) for g, _ in columns], "say": say} for q, label, say in rows]
+
+
 def figure_rows():
-    return [{"q": label, "cells": [decidable(q, g) for g, _ in FIGURE_COLUMNS], "say": say} for q, label, say in FIGURE_ROWS]
+    return _rows(FIGURE_ROWS, FIGURE_COLUMNS)
+
+
+def more_rows():
+    return _rows(MORE_ROWS, MORE_COLUMNS)

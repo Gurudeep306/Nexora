@@ -5,7 +5,7 @@
 */
 import { Pen, type BoardFrame, type Item, type Tone } from './board.ts'
 import {
-  agrees, BLANK, clash, conclude, decodeWord, diagonal, exponents, lasts, PRIMES, rowsOf, runTM, shortlex,
+  agrees, BLANK, clash, conclude, decodeWord, diagonal, exponents, lasts, pairNumber, PRIMES, rowsOf, runTM, shortlex,
   type Fact, type Tile, type TuringMachine,
 } from './rules.ts'
 
@@ -620,4 +620,86 @@ export function twinFrames(tiles: Tile[], seq: number[]): BoardFrame[] {
       : { title: 'The numbers agree, the letters do not', text: `The rows ${rows[0]} and ${rows[1]} differ, so this order of tiles is no match and gives no common string.`, result: agrees(rows) ? 'One row is only the beginning of the other.' : 'Try another order.', draw: draw(n, true) },
   )
   return out
+}
+
+/* ------------------------------------------------- 14. pairs in one list */
+
+/** The largest a + b a student can ask for. */
+export const PAIR_MAX = 4
+
+export function pairFrames(a: number, b: number): BoardFrame[] {
+  const n = PAIR_MAX + 1
+  const goal = pairNumber(a, b)
+  const last = a + b
+  /** upto: every pair whose sum is at most this has its number. */
+  const draw = (upto: number, o: { row?: boolean; end?: boolean } = {}) => (w: number) =>
+    board(w, (p) => {
+      const lab = p.slim ? 40 : 64
+      const c = columns(lab, w - lab, n, 72, 5)
+      p.text('b', 0, 10, 'a \\ b', { size: 13 })
+      for (let j = 0; j < n; j++) p.text(`h${j}`, c.x(j) + c.w / 2, 10, String(j), { anchor: 'middle', mono: true, bold: true, tone: 'strong', size: 14 })
+      for (let i = 0; i < n; i++) {
+        const y = 26 + i * 41
+        p.text(`v${i}`, 6, y + 18, String(i), { mono: true, bold: true, tone: 'strong', size: 14 })
+        for (let j = 0; j < n; j++) {
+          const k = pairNumber(i, j)
+          const listed = i + j <= upto && k <= goal
+          const here = i === a && j === b
+          const tone: Tone = o.row ? (i === 0 ? 'strong' : here ? 'hot' : 'quiet') : listed ? (here ? 'hot' : i + j === upto && !o.end ? 'now' : 'rest') : here ? 'strong' : 'ghost'
+          p.box(`c${i}-${j}`, c.x(j), y, c.w, 36, o.row ? (i === 0 ? String(j) : '') : listed ? String(k) : '', tone, { mono: true, size: 15 })
+        }
+      }
+    })
+  const pair = `(${a}, ${b})`
+  const out: BoardFrame[] = [
+    { title: `When does ${pair} get its number?`, text: 'Each square is a pair (a, b) of natural numbers. Rows and columns go on for ever. We want one list that reaches every square.', draw: draw(-1) },
+    { title: 'Row by row fails', text: a === 0 ? 'The first row never ends. The pairs in it get numbers, but no pair of the second row ever does.' : `The first row never ends, so the list never comes to row ${a}. ${pair} would wait for ever.`, draw: draw(-1, { row: true }) },
+  ]
+  for (let d = 0; d <= last; d++) {
+    const size = d === last ? a + 1 : d + 1
+    out.push({
+      title: `All pairs with a + b = ${d}`,
+      text: d === last ? `${pair} is on this slanted line, in place ${a + 1}.` : `There ${size === 1 ? 'is only 1' : `are only ${size}`}. So this slanted line comes to an end, and the next one can begin.`,
+      draw: draw(d),
+    })
+  }
+  out.push({ title: `${pair} has number ${goal}`, text: 'Every pair lies on some slanted line, and each line is finite. So every pair is reached. A fraction is a pair of numbers, so the fractions can be listed too.', result: 'The set of all pairs is countable.', draw: draw(last, { end: true }) })
+  return out
+}
+
+/* ------------------------------------------- 15. halting on the blank tape */
+
+export const BLANK_WORDS = ['1', '10', '011']
+
+export function blankFrames(word: string): BoardFrame[] {
+  const n = word.length
+  const parts = [...[...word].map((c) => `put\n${c}`), 'go\nback', 'run\nM']
+  const cells = 5
+  /** s: how many parts have run; `on` is the part that is running. */
+  const draw = (s: number, o: { built?: boolean; plain?: boolean } = {}) => (w: number) =>
+    board(w, (p) => {
+      const W = Math.min(w, 460)
+      const x0 = (w - W) / 2
+      p.box('N', x0, 0, W, 92, o.plain ? 'the question we know' : 'N', 'rest', { look: 'frame', size: 14 })
+      const c = columns(x0 + 8, W - 16, parts.length, 84, 8)
+      parts.forEach((t, i) => {
+        const now = i === s - 1
+        if (o.plain && i < n + 1) return
+        p.box(`p${i}`, c.x(i), 34, c.w, 46, t, o.built ? 'strong' : now ? 'now' : i < s ? 'rest' : 'quiet', { size: 13 })
+        if (i && !o.plain) p.wire(`w${i}`, [[c.x(i) - 8, 57], [c.x(i), 57]], now ? 'hot' : 'rest')
+      })
+      const written = o.plain ? n : Math.min(s, n)
+      const head = o.plain || s > n ? 0 : written
+      const t = columns(0, w, cells, 56, 4)
+      p.text('tn', t.x(0), 114, o.plain ? 'Tape of M at the start' : 'Tape of N')
+      for (let i = 0; i < cells; i++) p.box(`t${i}`, t.x(i), 128, t.w, 40, i < written ? word[i] : BLANK, i === head ? 'strong' : i < written ? 'rest' : 'quiet', { mono: true, size: 17 })
+      p.text('head', t.x(head) + t.w / 2, 182, '▲ head', { size: 12, anchor: 'middle', tone: 'hot' })
+    })
+  return [
+    { title: `Does M halt on ${word}?`, text: 'This is the halting problem: nobody can decide it for every M and w. Now change it into a question with no input at all.', draw: draw(0, { plain: true }) },
+    { title: 'Build N: write w first, then be M', text: `w is fixed, so N needs one new state for each symbol: ${n} here. The rest of N is a copy of M.`, draw: draw(0, { built: true }) },
+    ...[...word].map((ch, i): BoardFrame => ({ title: `Write ${ch}`, text: i ? 'The next state writes the next symbol and moves right.' : 'N starts on a blank tape. Its first state writes the first symbol of w and moves right.', draw: draw(i + 1) })),
+    { title: 'Go back to the first symbol', text: 'The tape and the head are now as M would find them on input w.', draw: draw(n + 1) },
+    { title: 'Run M', text: 'From here on N does what M does on w. So N, started on the blank tape, halts exactly when M halts on w.', result: 'Halting on the blank tape is undecidable, and still RE.', draw: draw(n + 2) },
+  ]
 }

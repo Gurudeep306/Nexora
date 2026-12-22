@@ -8,7 +8,7 @@ import os
 import sys
 
 sys.path.insert(0, os.path.dirname(__file__))
-from _decidability import FIGURE_COLUMNS, WITH_REGEX, figure_rows, decidable
+from _decidability import FIGURE_COLUMNS, MORE_COLUMNS, WITH_REGEX, decidable, figure_rows, more_rows
 
 HERE = os.path.dirname(os.path.abspath(__file__))
 OUT = os.path.join(HERE, "..", "..", "toc", "machines")
@@ -18,6 +18,7 @@ yes = lambda v: [YES if v else NO]
 FIGURES = {
     # 1. Countable and uncountable
     "diagonal": {"title": "The list of languages that misses one", "hint": "Step back to the start to see the list of strings first.", "scene": "diagonal"},
+    "pairs": {"title": "All pairs of numbers in one list", "hint": "Choose a pair and see when it gets its number.", "scene": "pairs", "a": 2, "b": 1},
     "list-code": {"title": "From one number back to a list of strings", "hint": "x has code 2, y has code 3, z has code 4. Try the powers 36, 0, 8, or 5, 8, 0.", "scene": "code", "exps": [4, 108, 8]},
     "try-diagonal": {"title": "Try to put D in the list", "ask": "Set the four languages as you like. A tick means the string is in the language. Can you make one row equal to D?", "hint": "Watch the outlined cells: D is built from them.", "make": "diagonal"},
     # 2. The halting problem
@@ -29,6 +30,7 @@ FIGURES = {
     "reduce": {"title": "What a known fact gives you through A ≤ B", "hint": "Pick the fact you know. Four of the six tell you something.", "scene": "reduce", "fact": "A undecidable"},
     "assemble": {"title": "Building a machine whose language is the answer", "hint": "Change what M does on w and watch L(N) change.", "scene": "assemble", "m": "halts"},
     "enter-state": {"title": "Halting, dressed as “does M enter state q?”", "hint": "Compare a machine that stops with one that loops.", "scene": "enter", "run": "stops"},
+    "blank": {"title": "Moving the input into the machine", "hint": "Choose another w: N gets one more state for each symbol.", "scene": "blank", "w": "10"},
     "try-order": {"title": "Build N yourself", "ask": "Put parts in order so that N accepts every x when M halts on w, and accepts nothing when M loops on w.", "make": "order"},
     # 4. Rice's theorem and the step limit
     "rice-sort": {"title": "Do machines with the same language stay together?", "hint": "Pick a property and watch the twins.", "scene": "sort", "property": "length"},
@@ -47,6 +49,7 @@ FIGURES = {
     },
     # 5. The table
     "table": {"title": "Decidable or not, for the three classes GATE asks about", "hint": "Step through it to see the reason for each row.", "scene": "table", "cols": [c for _, c in FIGURE_COLUMNS], "rows": figure_rows()},
+    "more": {"title": "Three machines between a PDA and a Turing machine", "hint": "An LBA may only use the cells of its input. A decider is a Turing machine that always halts.", "scene": "table", "cols": [c for _, c in MORE_COLUMNS], "rows": more_rows()},
     "try-table": {
         "title": "Fill it in from memory", "ask": "G is a context-free grammar, R a regular expression, M any Turing machine. Is there an algorithm that always answers?", "make": "fill",
         "cols": ["Decidable?"], "options": ["yes", "no"],

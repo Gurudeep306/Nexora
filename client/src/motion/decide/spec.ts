@@ -6,7 +6,7 @@
 import type { BoardFrame } from './board.ts'
 import { FACTS, findMatch, rowsOf, type Fact, type Tile } from './rules.ts'
 import {
-  assembleFrames, codeFrames, diagonalFrames, dominoFrames, ENTER, enterFrames, featureFrames, FEATURES, haltFrames, LIMIT_MAX, LIMITED, limitFrames,
+  assembleFrames, BLANK_WORDS, blankFrames, codeFrames, diagonalFrames, dominoFrames, ENTER, enterFrames, featureFrames, FEATURES, haltFrames, LIMIT_MAX, LIMITED, limitFrames, PAIR_MAX, pairFrames,
   PROPERTIES, reduceFrames, sortFrames, tableFrames, turnFrames, twinFrames, type Answer, type EnterCase, type LimitCase, type TableRow,
 } from './scenes.ts'
 
@@ -27,6 +27,8 @@ export type Scene =
   | { scene: 'reduce'; fact: Fact }
   | { scene: 'assemble'; m: Answer }
   | { scene: 'enter'; run: EnterCase }
+  | { scene: 'pairs'; a: number; b: number }
+  | { scene: 'blank'; w: string }
   | { scene: 'sort'; property: string }
   | { scene: 'limit'; m: LimitCase; k: number }
   | { scene: 'table'; cols: string[]; rows: TableRow[] }
@@ -50,7 +52,7 @@ export type Make =
 export type DecideSpec = { kind: 'decide'; title: string; hint?: string } & (({ ask?: undefined } & Scene) | ({ ask: string } & Make))
 
 /** Scenes that build a picture rest on the finished one; the others rest at the start. */
-export const BUILDS: Scene['scene'][] = ['diagonal', 'halt', 'features', 'reduce', 'assemble', 'sort', 'table']
+export const BUILDS: Scene['scene'][] = ['diagonal', 'halt', 'features', 'reduce', 'assemble', 'sort', 'table', 'pairs']
 
 /** The steps of a scene. `pick`: which of the author's cases is shown. */
 export function framesOf(s: Scene, pick = 0): BoardFrame[] {
@@ -71,6 +73,10 @@ export function framesOf(s: Scene, pick = 0): BoardFrame[] {
       return assembleFrames(s.m)
     case 'enter':
       return enterFrames(s.run)
+    case 'pairs':
+      return pairFrames(s.a, s.b)
+    case 'blank':
+      return blankFrames(s.w)
     case 'sort':
       return sortFrames(s.property)
     case 'limit':
@@ -91,7 +97,7 @@ const isStr = (v: unknown, max: number) => typeof v === 'string' && v.trim().len
 const isTiles = (v: unknown): v is Tile[] => Array.isArray(v) && v.length >= 2 && v.length <= 4 && v.every((t) => Array.isArray(t) && t.length === 2 && t.every((s) => typeof s === 'string' && /^[a-z]{1,4}$/.test(s)))
 const isSeq = (v: unknown, n: number) => Array.isArray(v) && v.length >= 1 && v.length <= 6 && v.every((i) => Number.isInteger(i) && i >= 0 && i < n)
 const FIELDS: Record<string, string[]> = {
-  diagonal: [], code: ['exps'], halt: ['says'], turns: ['truth', 'need'], features: ['on'], reduce: ['fact'], assemble: ['m'], enter: ['run'], sort: ['property'], limit: ['m', 'k'], table: ['cols', 'rows'], dominoes: ['sets'], twin: ['tiles', 'orders'],
+  diagonal: [], code: ['exps'], halt: ['says'], turns: ['truth', 'need'], features: ['on'], reduce: ['fact'], assemble: ['m'], enter: ['run'], pairs: ['a', 'b'], blank: ['w'], sort: ['property'], limit: ['m', 'k'], table: ['cols', 'rows'], dominoes: ['sets'], twin: ['tiles', 'orders'],
 }
 const MAKES: Record<string, string[]> = { diagonal: [], judge: [], order: [], fill: ['cols', 'options', 'rows'], lay: ['tiles'] }
 
@@ -116,6 +122,10 @@ function sceneProblems(s: Scene): string[] {
       return answer(s.m, 'm')
     case 'enter':
       return oneOf(s.run, Object.keys(ENTER), 'run')
+    case 'pairs':
+      return [...int(s.a, 0, PAIR_MAX, 'a'), ...int(s.b, 0, PAIR_MAX, 'b'), ...(s.a + s.b > PAIR_MAX ? [`a + b must be at most ${PAIR_MAX}`] : [])]
+    case 'blank':
+      return oneOf(s.w, BLANK_WORDS, 'w')
     case 'sort':
       return oneOf(s.property, PROPERTIES.map((p) => p.id), 'property')
     case 'limit':

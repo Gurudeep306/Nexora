@@ -9,7 +9,7 @@ import { asLesson } from './board.ts'
 import { BoardStage } from './BoardStage.tsx'
 import { Maker } from './Make.tsx'
 import { FACTS } from './rules.ts'
-import { FEATURES, LIMIT_MAX, LIMITED, PROPERTIES } from './scenes.ts'
+import { BLANK_WORDS, FEATURES, LIMIT_MAX, LIMITED, PAIR_MAX, PROPERTIES } from './scenes.ts'
 import { BUILDS, framesOf, type DecideSpec, type Scene } from './spec.ts'
 import '../automata/automata.css'
 import './decide.css'
@@ -129,6 +129,15 @@ function Controls({ scene: s, pick, onChange, onPick }: { scene: Scene; pick: nu
       return <Row><Seg label="On w, M" value={s.m} options={HALTS} onChange={(m) => onChange({ m })} /></Row>
     case 'enter':
       return <Row><Seg label="This M" value={s.run} options={[['stops', 'stops'], ['loops', 'loops']]} onChange={(run) => onChange({ run })} /></Row>
+    case 'pairs':
+      return (
+        <Row>
+          <Steps label="a" value={s.a} min={0} max={PAIR_MAX - s.b} onChange={(a) => onChange({ a })} />
+          <Steps label="b" value={s.b} min={0} max={PAIR_MAX - s.a} onChange={(b) => onChange({ b })} />
+        </Row>
+      )
+    case 'blank':
+      return <Row><Seg label="w" value={s.w} options={BLANK_WORDS.map((w) => [w, w])} onChange={(w) => onChange({ w })} /></Row>
     case 'sort':
       return <Picks label="Property" options={PROPERTIES.map((p) => [p.id, p.label])} on={[s.property]} onChange={(property) => onChange({ property })} />
     case 'limit':

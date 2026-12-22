@@ -22,6 +22,8 @@ The notes build refuses a bad file (`decideProblems` in `spec.ts`). Gallery in d
 | `reduce` | `fact`: one of `FACTS` | What a known fact gives through A ≤ B |
 | `assemble` | `m` | The machine N built round M and w |
 | `enter` | `run`: stops, loops | Halting rewired as entering a state |
+| `pairs` | `a`, `b` (sum at most 4) | Pairs of numbers put in one list, by their sum |
+| `blank` | `w`: 1, 10, 011 | The input moved inside the machine: halting on the blank tape |
 | `sort` | `property`: an id from `PROPERTIES` | Machines sorted by a property; twins stay together or not |
 | `limit` | `m`, `k` (1 to 3) | All inputs that k steps can tell apart |
 | `table` | `cols`, `rows` (`q`, `cells`, `say`) | Decidable or not, one row at a time |
