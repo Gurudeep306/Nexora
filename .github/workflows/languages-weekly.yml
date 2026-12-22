@@ -1,0 +1,41 @@
+# The whole languages course, once a week: every program of every topic is
+# built and run in all its languages, because compilers and runtimes change
+# under us even when our lessons don't. A pull request runs only the topics it
+# touches (ci.yml, "Languages course labs").
+name: Languages course, weekly
+
+on:
+  schedule:
+    - cron: "41 21 * * 6" # Saturday 21:41 UTC (Sunday 03:11 in India)
+  workflow_dispatch:
+
+permissions:
+  contents: read
+
+concurrency:
+  group: languages-weekly
+  cancel-in-progress: false
+
+jobs:
+  course:
+    name: Every program in the course
+    runs-on: ubuntu-24.04
+    timeout-minutes: 180
+    steps:
+      - uses: actions/checkout@v7
+      - uses: actions/setup-node@v7
+        with:
+          node-version-file: .node-version
+          cache: npm
+          cache-dependency-path: client/package-lock.json
+      - uses: actions/setup-python@v7
+        with:
+          python-version: "3.13"
+      - run: npm ci --prefix client --no-audit --no-fund
+      # The same toolchains as in ci.yml.
+      - name: Toolchains (from the runner image)
+        run: |
+          echo "$JAVA_HOME_21_X64/bin" >> "$GITHUB_PATH"
+          go_root=$(env | grep -E '^GOROOT_1_[0-9]+_X64=' | sort -t_ -k3 -n | tail -1 | cut -d= -f2)
+          if [ -n "$go_root" ]; then echo "$go_root/bin" >> "$GITHUB_PATH"; fi
+      - run: node scripts/languages/verify.mjs

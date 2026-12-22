@@ -5,6 +5,7 @@
   kit's Skeleton (shadcn/ui, MIT; Ink rules in styles/ink-kit.css). Each page
   template adds its own from these parts (phase 3.5).
 */
+import { PageWait } from './Loading'
 import { Skeleton } from '@/components/sc/skeleton'
 import { cn } from '@/lib/utils'
 
@@ -45,6 +46,7 @@ export function RowsSkeleton({ rows = 6, meta = true, className }: { rows?: numb
 export function PageSkeleton({ rows = 6, className }: { rows?: number; className?: string }) {
   return (
     <div data-slot="page-skeleton" role="status" aria-label="Loading" className={cn('flex flex-col gap-4', className)}>
+      <PageWait />
       <Skeleton data-shape="line" className="h-8 w-56" aria-hidden="true" />
       <Skeleton data-shape="line" className="h-4 w-80 max-w-full" aria-hidden="true" />
       <RowsSkeleton rows={rows} />

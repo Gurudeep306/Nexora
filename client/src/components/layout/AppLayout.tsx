@@ -5,6 +5,7 @@
 */
 import { Suspense } from 'react'
 import { useLocation } from 'react-router-dom'
+import { BootScreen } from '@/components/page/BootScreen'
 import { pageLazy } from '@/lib/pageLazy'
 import { AppErrorBoundary } from '@/components/shell/feedback/PageError'
 
@@ -22,7 +23,7 @@ export function AppLayout() {
   const { pathname } = useLocation()
   return (
     <AppErrorBoundary>
-      <Suspense fallback={null}>{isAdmin(pathname) ? <AdminFrame /> : <InkShell />}</Suspense>
+      <Suspense fallback={<BootScreen />}>{isAdmin(pathname) ? <AdminFrame /> : <InkShell />}</Suspense>
     </AppErrorBoundary>
   )
 }

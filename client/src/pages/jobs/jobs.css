@@ -633,7 +633,7 @@
 :root[data-ui='ink'] .jb-keep[data-on] svg { color: inherit; }
 :root[data-ui='ink'] :is(.jb-keep, .jr-btn, .jr-chip, .jd-chip, .jr-pick, .jr-list a, .jb-clear, .jb-token, .jr-clear, .ja-x, .jo-back):focus-visible { outline: var(--focus-w) solid var(--link); outline-offset: 2px; }
 :root[data-ui='ink'] .jb-bar { display: flex; flex-wrap: wrap; align-items: center; gap: var(--s2); }
-:root[data-ui='ink'] .jb-bar .jp-bar { flex: 1 1 0; min-inline-size: 0; gap: 6px; }
+:root[data-ui='ink'] .jb-bar .jp-bar { flex: 1 1 min(100%, 820px); min-inline-size: 0; gap: 6px; }
 :root[data-ui='ink'] .jp-pill { min-block-size: 34px; gap: 4px; padding-inline: 12px 8px; }
 :root[data-ui='ink'] .jp-pill.is-wait { opacity: 0.6; }
 
@@ -798,9 +798,9 @@
 :root[data-ui='ink'] .jbx .jb-bar .jb-select { min-block-size: 36px; }
 :root[data-ui='ink'] .jbx .ph { margin-block-end: 0; }
 @media (max-width: 767.98px) {
-  :root[data-ui='ink'] .jbx .jb-bar { flex-wrap: nowrap; }
-  :root[data-ui='ink'] .jbx .jb-bar > [role='radiogroup'] { flex: 1 1 auto; }
-  :root[data-ui='ink'] .jbx .jb-bar .jb-select { flex: none; min-block-size: 40px; font-size: var(--t-sm); }
+  /* Who it is for takes its own line; the place and the filters share the next. */
+  :root[data-ui='ink'] .jbx .jb-bar > [role='radiogroup'] { flex: 1 0 100%; }
+  :root[data-ui='ink'] .jbx .jb-bar .jb-select { flex: 1 1 0; min-block-size: 40px; font-size: var(--t-sm); }
   :root[data-ui='ink'] .jp-pill.is-icon { flex: none; justify-content: center; min-inline-size: 44px; min-block-size: 40px; padding-inline: 12px; border-radius: var(--r-sm); background-color: var(--surface-1); box-shadow: var(--shadow-1); }
   :root[data-ui='ink'] .jp-pill.is-icon[data-on] { background-color: var(--area-tint); color: var(--area-text); }
   /* The title takes the full line; save and hide sit under the date, never over the words. */
