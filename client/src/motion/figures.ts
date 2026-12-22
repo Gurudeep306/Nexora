@@ -1,0 +1,23 @@
+/*
+  Nexora Motion: the figures a lesson can embed with :::machine{spec="name"}.
+  A file in content/gate-notes/<subject>/machines/ is an automaton unless it
+  says "kind": "…"; each kind is a folder of its own beside automata/.
+
+  To add a kind: one line in CHECKS and one in FigureSpec here, and one line in
+  FigureByKind.tsx. Nothing else on the way from the file to the page (the notes
+  build, the API, the reader, /viz-lab) has to change. Keep this file free of
+  React: the build loads it in Node.
+*/
+import { machineSpecProblems, type MachineSpec } from './automata/spec.ts'
+
+/** kind → the check that refuses a bad file ([] when it is good). */
+const CHECKS: Record<string, (v: unknown) => string[]> = {}
+
+export type FigureSpec = MachineSpec & { kind?: undefined }
+
+export function figureProblems(v: unknown): string[] {
+  const kind = v && typeof v === 'object' ? (v as { kind?: unknown }).kind : undefined
+  if (kind === undefined) return machineSpecProblems(v)
+  const check = typeof kind === 'string' && Object.hasOwn(CHECKS, kind) ? CHECKS[kind] : undefined
+  return check ? check(v) : [`kind must be one of ${Object.keys(CHECKS).join(' | ') || '(none yet)'}, or left out for an automaton`]
+}
