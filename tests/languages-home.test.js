@@ -119,3 +119,11 @@ test('a page is listed by the name it gave itself; a lesson by its stop', async 
   assert.equal(listName('/courses/dsa/arrays/two', [{ label: 'Arrays' }, { label: 'Two pointers' }]), 'Two pointers')
   assert.equal(listName('/x', []), undefined)
 })
+
+test('Continue goes to the first page not read yet', async () => {
+  const { firstUnread } = await import(pathToFileURL(path.join(ROOT, 'client/src/pages/learn-ink/topicProgress.ts')).href)
+  const pages = ['a', 'b', 'c'].map((id) => ({ id }))
+  assert.equal(firstUnread(['page:t/a', 'page:t/c', 'page:other/b'], 't', pages), 'b')
+  assert.equal(firstUnread(['page:t/old'], 't', pages), 'a')
+  assert.equal(firstUnread(pages.map((p) => `page:t/${p.id}`), 't', pages), 'a')
+})
