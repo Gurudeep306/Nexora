@@ -24,6 +24,7 @@
  *
  *   node scripts/languages/verify.mjs                 # every written topic
  *   node scripts/languages/verify.mjs pl-variables    # one topic
+ *   node scripts/languages/verify.mjs checkpoint/values   # one stage's checkpoint (checkpoint-format.mjs)
  *   node scripts/languages/verify.mjs --since=<ref>   # topics changed since a commit (all, when the format changed)
  *   node scripts/languages/verify.mjs --shape         # shape only, no compilers
  *   node scripts/languages/verify.mjs --lang=go       # run one language only
@@ -226,7 +227,7 @@ const vitePath = path.join(client, 'node_modules', 'vite', 'dist', 'node', 'inde
 const { createServer } = await import(pathToFileURL(vitePath).href)
 const server = await createServer({ root: client, configFile: path.join(client, 'vite.config.ts'), server: { middlewareMode: true, hmr: false }, appType: 'custom', logLevel: 'error', cacheDir: path.join(tmp, 'vite'), optimizeDeps: { noDiscovery: true, include: [] } })
 
-const totals = { topics: 0, pages: 0, labs: 0, runs: 0, questions: 0 }
+const totals = { checkpoints: 0, topics: 0, pages: 0, labs: 0, runs: 0, questions: 0 }
 const checks = []
 try {
   const { PL_CURRICULUM } = await server.ssrLoadModule('/src/learn/content/languages/curriculum.ts')
@@ -234,6 +235,12 @@ try {
   const engine = await server.ssrLoadModule('/src/learn/engine/registry.ts')
   const format = await server.ssrLoadModule('/src/learn/content/languages/pack.ts')
   const { checkStop } = await import('./lesson-format.mjs')
+  const { checkCheckpoint } = await import('./checkpoint-format.mjs')
+  const point = {
+    ...(await server.ssrLoadModule('/src/learn/content/languages/checkpoints/load.ts')),
+    shape: await server.ssrLoadModule('/src/learn/content/languages/checkpoints/shape.ts'),
+  }
+  const stages = point.checkpointStages()
 
   // The curriculum itself: unique ids, the pl- prefix, known languages.
   const ids = new Set()
@@ -247,7 +254,7 @@ try {
       if (u.lang && !t.langs?.includes(u.lang)) err(t.id, `a chapter of the ${u.lang} track that does not list ${u.lang} in its langs`)
     }
   }
-  for (const o of only) if (!ids.has(o)) err(o, 'not in the curriculum')
+  for (const o of only) if (!ids.has(o) && !stages.includes(o.replace(/^checkpoint\//, ''))) err(o, 'not in the curriculum')
 
   if (since) {
     const diff = spawnSync('git', ['diff', '--name-only', `${since}...HEAD`], { cwd: repo, encoding: 'utf8' })
@@ -257,8 +264,9 @@ try {
     const shared = files.some((f) => f.startsWith('scripts/languages/') || (f.startsWith(course) && /^(pack|prog|registry|langs)\.ts$/.test(f.slice(course.length))))
     if (!shared) {
       for (const f of files) {
-        const id = f.startsWith(course) ? f.slice(course.length).split('/')[0] : ''
-        if (ids.has(id) && !only.includes(id)) only.push(id)
+        const [id, stage] = f.startsWith(course) ? f.slice(course.length).split('/') : []
+        const name = ids.has(id) ? id : id === 'checkpoints' && stages.includes(stage) ? `checkpoint/${stage}` : undefined
+        if (name && !only.includes(name)) only.push(name)
       }
       if (!only.length) {
         console.log('No topic changed: checking every topic without running its programs.')
@@ -398,12 +406,36 @@ try {
       console.log(`· ${T}: ${topic.pages.length} pages, ${topic.questions.length} questions, ${(topic.algorithms ?? []).length} animations`)
     }
   }
+  for (const stage of stages) {
+    const C = `checkpoint/${stage}`
+    if (only.length && !only.includes(C) && !only.includes(stage)) continue
+    const unit = PL_CURRICULUM.find((u) => u.id === stage)
+    if (!unit) {
+      err(C, 'no stage of the path has this name')
+      continue
+    }
+    const c = await point.loadCheckpoint(stage)
+    if (c.stage !== stage) err(C, `says stage: '${c.stage}'`)
+    const packs = {}
+    const solutions = {}
+    const slips = {}
+    for (const l of point.checkpointLangs(stage)) {
+      packs[l] = await point.loadCheckPack(stage, l)
+      solutions[l] = await point.loadCheckSolutions(stage, l).catch(() => ({}))
+      const file = `/src/learn/content/languages/checkpoints/${stage}/slips/${l}.ts`
+      if (fs.existsSync(path.join(client, file))) slips[l] = (await server.ssrLoadModule(file)).default
+    }
+    const runs = (l) => !shapeOnly && !missing.has(l) && (!onlyLang || l === onlyLang)
+    checkCheckpoint({ C, stops: unit.topics.map((t) => t.id), c, packs, solutions, slips, langs: ALL, shape: point.shape, err, runs, checks, runProgram, faultOf, FOREVER })
+    totals.checkpoints++
+    console.log(`· ${C}: ${c.steps.length} steps, ${c.questions.length} questions in two forms, ${c.tasks.length} programs`)
+  }
   await Promise.all(checks)
 } finally {
   await server.close()
   fs.rmSync(tmp, { recursive: true, force: true })
 }
 
-console.log(`\n${totals.topics} topics, ${totals.pages} pages, ${totals.labs} labs${shapeOnly ? '' : `, ${totals.runs} runs`}, ${totals.questions} questions`)
+console.log(`\n${totals.topics} topics, ${totals.checkpoints} checkpoints, ${totals.pages} pages, ${totals.labs} labs${shapeOnly ? '' : `, ${totals.runs} runs`}, ${totals.questions} questions`)
 console.log(errors ? `✗ ${errors} problem${errors === 1 ? '' : 's'}${warnings ? `, ${warnings} warning${warnings === 1 ? '' : 's'}` : ''}` : `✓ all good${warnings ? ` (${warnings} warning${warnings === 1 ? '' : 's'})` : ''}`)
 process.exit(errors ? 1 : 0)
