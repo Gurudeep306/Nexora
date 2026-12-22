@@ -344,6 +344,18 @@ const marks = Number(require("fs").readFileSync(0, "utf8"));`,
 `,
       out: 'D\n',
     },
+    price: {
+      before: prog`
+const age = Number(require("fs").readFileSync(0, "utf8"));`,
+      lines: [
+        'let price = 20;',
+        'if (age {{<|<=}} 5) {',
+        '  price = 0;',
+        '}',
+        'console.log(price);',
+      ],
+      out: '20\n',
+    },
   },
   makes: {
     result: {

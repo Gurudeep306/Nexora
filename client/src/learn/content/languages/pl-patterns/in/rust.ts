@@ -365,6 +365,29 @@ fn main() {
 `,
       out: '*\n**\n***\n',
     },
+    floyd: {
+      before: prog`
+use std::io;
+
+fn main() {
+    let mut line = String::new();
+    io::stdin().read_line(&mut line).unwrap();
+    let n: i32 = line.trim().parse().unwrap();`,
+      lines: [
+        '    let mut k = 1;',
+        '    for r in 1..=n {',
+        '        for _ in 1..={{r|n}} {',
+        '            print!("{k:4}");',
+        '            k = k + 1;',
+        '        }',
+        '        println!();',
+      ],
+      after: prog`
+    }
+}
+`,
+      out: '   1\n   2   3\n   4   5   6\n',
+    },
   },
   makes: {
     rect: {

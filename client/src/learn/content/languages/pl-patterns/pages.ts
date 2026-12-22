@@ -20,7 +20,7 @@ const rowsColumns: Page = {
       title: 'Which number is which?',
       ask: { q: 'What does it print?', options: ['`**`, then `**`, then `**`, then `**`', '`****`, then `****`', '`********`'], answer: 1, why: 'The outer loop makes 2 rows. For each one the inner loop prints 4 stars, and then the line ends.' },
     },
-    { t: 'breakit', id: 'newline', title: 'All in one column', say: 'It should print 2 rows of 3 stars.' },
+    { t: 'breakit', id: 'newline', title: 'Two rows of three', say: 'It should print a small rectangle.' },
     {
       t: 'make',
       id: 'rect',
@@ -68,7 +68,7 @@ const triangles: Page = {
       title: 'What if c starts at r?',
       ask: { q: 'What does it print?', options: ['`***`, then `**`, then `*`', '`*`, then `**`, then `***`', '`***`, then `***`, then `***`'], answer: 0, why: 'The inner loop starts at r and ends at 3. Every row starts one later, so it has one star less.' },
     },
-    { t: 'breakit', id: 'zero', title: 'An empty first line', say: 'It should print rows of 1, 2 and 3 stars.' },
+    { t: 'breakit', id: 'zero', title: 'One, two, three', say: 'It should print rows of 1, 2 and 3 stars.' },
     { t: 'arrange', id: 'triangle', title: 'Build the triangle', goal: 'Print a triangle with 1 star in the first row and n in the last.', stdin: '3\n' },
     {
       t: 'make',
@@ -120,7 +120,7 @@ const spaces: Page = {
       title: 'Which way does it lean?',
       ask: { q: 'What shape does it print?', options: ['A triangle leaning on the left edge', 'A pyramid with its top in the middle', 'A triangle leaning on the right edge', 'A square'], answer: 2, why: 'Each row has n - r spaces and then r stars. Together they are always 3 wide, so every row ends in the same place.' },
     },
-    { t: 'breakit', id: 'slope', title: 'It slides away', say: 'The right edge should be straight.' },
+    { t: 'breakit', id: 'slope', title: 'Against the right wall', say: 'The right edge should be straight.' },
     {
       t: 'make',
       id: 'pyramid',
@@ -167,7 +167,7 @@ const numbers: Page = {
       title: 'Row or column?',
       ask: { q: 'What does it print?', options: ['`1`, then `22`, then `333`', '`1`, then `12`, then `123`', '`1`, then `23`, then `456`'], answer: 1, why: 'It prints c, the column, and c starts again at 1 on every row. Printing r would give 1, 22, 333.' },
     },
-    { t: 'breakit', id: 'columns', title: 'Crooked columns', say: 'Two rows of a times table that should line up.' },
+    { t: 'breakit', id: 'columns', title: 'Three times, four times', say: 'Two rows of a times table that should line up.' },
     {
       t: 'make',
       id: 'table',
@@ -181,6 +181,7 @@ const numbers: Page = {
       ],
       hints: ['The starter prints the same row every time. What is missing?', 'Each number depends on the row and on the column.', 'Print r * c instead of c, and keep the 4 places.'],
     },
+    { t: 'arrange', id: 'floyd', title: 'Counting on', goal: 'Print 1, then 2 3, then 4 5 6: a new row goes on counting where the last one stopped.', stdin: '3\n' },
     { t: 'check', ids: ['pt-num-cell', 'pt-num-width', 'pt-num-which'] },
     {
       t: 'deeper',
@@ -214,7 +215,7 @@ const frames: Page = {
       title: 'Count before you run',
       ask: { q: 'How many stars does it print?', options: ['16', '8', '12', '4'], answer: 2, why: 'Two full rows of 4 and two rows with 2 stars each: 8 + 4 = 12.' },
     },
-    { t: 'breakit', id: 'corners', title: 'Only the corners are left', say: 'It should print a whole frame, 4 by 4.' },
+    { t: 'breakit', id: 'corners', title: 'A whole frame', say: 'It should be 4 by 4, with a hole in the middle.' },
     {
       t: 'make',
       id: 'frame',

@@ -329,6 +329,23 @@ const n = Number(require("fs").readFileSync(0, "utf8"));`,
 `,
       out: '*\n**\n***\n',
     },
+    floyd: {
+      before: prog`
+const n = Number(require("fs").readFileSync(0, "utf8"));`,
+      lines: [
+        'let k = 1;',
+        'for (let r = 1; r <= n; r++) {',
+        '  for (let c = 1; c <= {{r|n}}; c++) {',
+        '    process.stdout.write(String(k).padStart(4));',
+        '    k = k + 1;',
+        '  }',
+        '  console.log();',
+      ],
+      after: prog`
+}
+`,
+      out: '   1\n   2   3\n   4   5   6\n',
+    },
   },
   makes: {
     rect: {

@@ -270,6 +270,19 @@ n = int(input())`,
       ],
       out: '*\n**\n***\n',
     },
+    floyd: {
+      before: prog`
+n = int(input())`,
+      lines: [
+        'k = 1',
+        'for r in range(1, n + 1):',
+        '    for c in range(1, {{r|n}} + 1):',
+        '        print(f"{k:4}", end="")',
+        '        k = k + 1',
+        '    print()',
+      ],
+      out: '   1\n   2   3\n   4   5   6\n',
+    },
   },
   makes: {
     rect: {

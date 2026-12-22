@@ -395,6 +395,29 @@ int main() {
 `,
       out: '*\n**\n***\n',
     },
+    floyd: {
+      before: prog`
+#include <iomanip>
+#include <iostream>
+
+int main() {
+    int n;
+    std::cin >> n;`,
+      lines: [
+        '    int k = 1;',
+        '    for (int r = 1; r <= n; r++) {',
+        '        for (int c = 1; c <= {{r|n}}; c++) {',
+        '            std::cout << std::setw(4) << k;',
+        '            k = k + 1;',
+        '        }',
+        '        std::cout << "\\n";',
+      ],
+      after: prog`
+    }
+}
+`,
+      out: '   1\n   2   3\n   4   5   6\n',
+    },
   },
   makes: {
     rect: {

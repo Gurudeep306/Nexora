@@ -38,5 +38,27 @@ public class Main {
     }
 }
 `,
+  digits: prog`
+import java.util.Scanner;
+
+public class Main {
+    public static void main(String[] args) {
+        int n = new Scanner(System.in).nextInt();
+        boolean two = n >= 10 && n <= 99;
+        System.out.println(two ? "yes" : "no");
+    }
+}
+`,
+  left: prog`
+import java.util.Scanner;
+
+public class Main {
+    public static void main(String[] args) {
+        int left = new Scanner(System.in).nextInt();
+        boolean some = left > 0;
+        System.out.println(some ? "yes" : "no");
+    }
+}
+`,
 }
 export default solutions

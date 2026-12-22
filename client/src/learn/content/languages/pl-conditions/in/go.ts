@@ -330,6 +330,29 @@ func main() {
       out: 'yes\n',
       free: [[0, 1]],
     },
+    bonus: {
+      before: prog`
+package main
+
+import "fmt"
+
+func main() {
+	var marks int
+	fmt.Scan(&marks)`,
+      lines: [
+        '\tmarks = marks + 5',
+        '\tpassed := marks {{>=|>}} 40',
+        '\tif passed {',
+      ],
+      after: prog`
+		fmt.Println("yes")
+	} else {
+		fmt.Println("no")
+	}
+}
+`,
+      out: 'yes\n',
+    },
   },
   makes: {
     pass: {
@@ -379,6 +402,42 @@ func main() {
 	fmt.Scan(&total, &count)
 	good := total/count >= 40 // unsafe when count is 0
 	if good {
+		fmt.Println("yes")
+	} else {
+		fmt.Println("no")
+	}
+}
+`,
+    },
+    digits: {
+      starter: prog`
+package main
+
+import "fmt"
+
+func main() {
+	var n int
+	fmt.Scan(&n)
+	two := n >= 10
+	if two {
+		fmt.Println("yes")
+	} else {
+		fmt.Println("no")
+	}
+}
+`,
+    },
+    left: {
+      starter: prog`
+package main
+
+import "fmt"
+
+func main() {
+	var left int
+	fmt.Scan(&left)
+	some := left != 0
+	if some {
 		fmt.Println("yes")
 	} else {
 		fmt.Println("no")

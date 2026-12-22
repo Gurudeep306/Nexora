@@ -334,6 +334,25 @@ int main(void) {
       out: 'yes\n',
       free: [[0, 1]],
     },
+    bonus: {
+      before: prog`
+#include <stdbool.h>
+#include <stdio.h>
+
+int main(void) {
+    int marks;
+    if (scanf("%d", &marks) != 1) return 1;`,
+      lines: [
+        '    marks = marks + 5;',
+        '    bool passed = marks {{>=|>}} 40;',
+        '    puts(passed ? "yes" : "no");',
+      ],
+      after: prog`
+    return 0;
+}
+`,
+      out: 'yes\n',
+    },
   },
   makes: {
     pass: {
@@ -374,6 +393,34 @@ int main(void) {
     if (scanf("%d %d", &total, &count) != 2) return 1;
     bool good = total / count >= 40;   // unsafe when count is 0
     puts(good ? "yes" : "no");
+    return 0;
+}
+`,
+    },
+    digits: {
+      starter: prog`
+#include <stdbool.h>
+#include <stdio.h>
+
+int main(void) {
+    int n;
+    if (scanf("%d", &n) != 1) return 1;
+    bool two = n >= 10;
+    puts(two ? "yes" : "no");
+    return 0;
+}
+`,
+    },
+    left: {
+      starter: prog`
+#include <stdbool.h>
+#include <stdio.h>
+
+int main(void) {
+    int left;
+    if (scanf("%d", &left) != 1) return 1;
+    bool some = left != 0;
+    puts(some ? "yes" : "no");
     return 0;
 }
 `,

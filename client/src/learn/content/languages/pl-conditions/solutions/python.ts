@@ -18,5 +18,15 @@ total, count = map(int, input().split())
 good = count != 0 and total / count >= 40
 print("yes" if good else "no")
 `,
+  digits: prog`
+n = int(input())
+two = n >= 10 and n <= 99
+print("yes" if two else "no")
+`,
+  left: prog`
+left = int(input())
+some = left > 0
+print("yes" if some else "no")
+`,
 }
 export default solutions

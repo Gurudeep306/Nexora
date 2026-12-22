@@ -232,6 +232,16 @@ const [youngest, oldest] = require("fs").readFileSync(0, "utf8").split(" ").map(
       out: 'yes\n',
       free: [[0, 1]],
     },
+    bonus: {
+      before: prog`
+let marks = Number(require("fs").readFileSync(0, "utf8"));`,
+      lines: [
+        'marks = marks + 5;',
+        'const passed = marks {{>=|>}} 40;',
+        'console.log(passed ? "yes" : "no");',
+      ],
+      out: 'yes\n',
+    },
   },
   makes: {
     pass: {
@@ -253,6 +263,20 @@ console.log(leap ? "yes" : "no");
 const [total, count] = require("fs").readFileSync(0, "utf8").split(" ").map(Number);
 const good = total / count >= 40;   // wrong when count is 0
 console.log(good ? "yes" : "no");
+`,
+    },
+    digits: {
+      starter: prog`
+const n = Number(require("fs").readFileSync(0, "utf8"));
+const two = n >= 10;
+console.log(two ? "yes" : "no");
+`,
+    },
+    left: {
+      starter: prog`
+const left = Number(require("fs").readFileSync(0, "utf8"));
+const some = left !== 0;
+console.log(some ? "yes" : "no");
 `,
     },
   },

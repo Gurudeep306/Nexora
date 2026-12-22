@@ -390,6 +390,26 @@ fn main() {
 `,
       out: 'D\n',
     },
+    price: {
+      before: prog`
+use std::io;
+
+fn main() {
+    let mut line = String::new();
+    io::stdin().read_line(&mut line).unwrap();
+    let age: i32 = line.trim().parse().unwrap();`,
+      lines: [
+        '    let mut price = 20;',
+        '    if age {{<|<=}} 5 {',
+        '        price = 0;',
+        '    }',
+        '    println!("{price}");',
+      ],
+      after: prog`
+}
+`,
+      out: '20\n',
+    },
   },
   makes: {
     result: {

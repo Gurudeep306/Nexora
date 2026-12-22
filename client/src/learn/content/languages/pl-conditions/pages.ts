@@ -20,7 +20,7 @@ const booleans: Page = {
       title: 'Two questions about 72',
       ask: { q: 'What does it print?', options: ['`false`, then `true`', '`true`, then `false`', '`1`, then `0`', '`72`, then `72`'], answer: 1, why: '72 is at least 40 but not above 90.' },
     },
-    { t: 'breakit', id: 'spelling', title: 'Spelled as in another language' },
+    { t: 'breakit', id: 'spelling', title: 'Did they pass?', say: 'It should print that the answer is yes.' },
     {
       t: 'make',
       id: 'pass',
@@ -35,6 +35,7 @@ const booleans: Page = {
       ],
       hints: ['Only the line that sets passed has to change.', 'passed can hold the answer to a question about marks.', 'The question is: marks >= 40.'],
     },
+    { t: 'arrange', id: 'bonus', title: 'Five bonus marks', goal: 'Add 5 to the marks. Then print `yes` for 40 or more, otherwise `no`.', stdin: '35\n' },
     { t: 'check', ids: ['pc-bool-store', 'pc-bool-count', 'pc-bool-later'] },
     {
       t: 'deeper',
@@ -68,8 +69,22 @@ const comparison: Page = {
       title: 'Standing on the edge',
       ask: { q: 'x is 10. What do the three lines print?', options: ['`true`, then `true`, then `false`', '`false`, then `true`, then `true`', '`false`, then `true`, then `false`', '`false`, then `false`, then `true`'], answer: 2, why: '10 is not below 10, but it is "below or equal". And it is not different from 10.' },
     },
-    { t: 'breakit', id: 'assign', title: 'One = instead of two', say: 'Is x equal to 5? This program means to ask.' },
+    { t: 'breakit', id: 'assign', title: 'Is x equal to 5?', say: 'x is 3, so the answer should be no.' },
     { t: 'arrange', id: 'range', title: 'All teenagers?', goal: 'The input is the youngest and the oldest age in a group. Print `yes` when everyone is 13 to 19, both included.', stdin: '13 19\n' },
+    {
+      t: 'make',
+      id: 'digits',
+      title: 'Two digits',
+      task: 'The input is a number, 0 or more. Print `yes` when it has exactly two digits, otherwise `no`.',
+      tests: [
+        { input: '42\n', output: 'yes\n' },
+        { input: '10\n', output: 'yes\n' },
+        { input: '99\n', output: 'yes\n' },
+        { input: '9\n', output: 'no\n' },
+        { input: '100\n', output: 'no\n' },
+      ],
+      hints: ['The starter only looks at the lower end. Try 100 in your head.', 'The smallest number with two digits is 10. What is the biggest?', 'Two questions joined: at least 10, and at most 99.'],
+    },
     { t: 'check', ids: ['pc-cmp-edge', 'pc-cmp-opposite', 'pc-cmp-outside'] },
     {
       t: 'deeper',
@@ -154,7 +169,7 @@ const shortCircuit: Page = {
       title: 'Is it safe?',
       ask: { q: 'What happens when it runs?', options: ['`true`, then `still running`', '`false`, then `still running`', 'it crashes: division by zero'], answer: 1, why: 'x != 0 is false, so && already knows the answer. The division never runs.' },
     },
-    { t: 'breakit', id: 'order', title: 'The guard on the wrong side', stdin: '0\n' },
+    { t: 'breakit', id: 'order', title: 'Is 10 / x at least 2?', stdin: '0\n' },
     {
       t: 'make',
       id: 'average',
@@ -200,7 +215,20 @@ const truthiness: Page = {
       title: 'True or false?',
       ask: { q: 'What does it print?', options: ['`false`, then `false`', '`true`, then `true`', '`true`, then `false`', 'it does not compile'], answer: 2, why: 'Each line asks a real question: -1 is not 0, and the name is empty.' },
     },
-    { t: 'breakit', id: 'truthy', title: 'A value where a question belongs' },
+    { t: 'breakit', id: 'truthy', title: 'Yes or no?' },
+    {
+      t: 'make',
+      id: 'left',
+      title: 'Tickets left',
+      task: 'The input is how many tickets are left. When too many were sold it is below 0. Print `yes` when at least one is left, otherwise `no`.',
+      tests: [
+        { input: '3\n', output: 'yes\n' },
+        { input: '1\n', output: 'yes\n' },
+        { input: '0\n', output: 'no\n' },
+        { input: '-2\n', output: 'no\n' },
+      ],
+      hints: ['The starter asks "is it anything but 0?". For which input is that wrong?', '-2 is not 0, but nobody can buy a ticket.', 'Say it as it is meant: is it above 0?'],
+    },
     { t: 'check', ids: ['pc-truth-say', 'pc-truth-space', 'pc-truth-word'] },
     {
       t: 'deeper',

@@ -238,6 +238,16 @@ youngest, oldest = map(int, input().split())`,
       out: 'yes\n',
       free: [[0, 1]],
     },
+    bonus: {
+      before: prog`
+marks = int(input())`,
+      lines: [
+        'marks = marks + 5',
+        'passed = marks {{>=|>}} 40',
+        'print("yes" if passed else "no")',
+      ],
+      out: 'yes\n',
+    },
   },
   makes: {
     pass: {
@@ -259,6 +269,20 @@ print("yes" if leap else "no")
 total, count = map(int, input().split())
 good = total / count >= 40   # unsafe when count is 0
 print("yes" if good else "no")
+`,
+    },
+    digits: {
+      starter: prog`
+n = int(input())
+two = n >= 10
+print("yes" if two else "no")
+`,
+    },
+    left: {
+      starter: prog`
+left = int(input())
+some = left != 0
+print("yes" if some else "no")
 `,
     },
   },

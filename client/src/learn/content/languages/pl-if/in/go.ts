@@ -440,6 +440,27 @@ func main() {
 `,
       out: 'D\n',
     },
+    price: {
+      before: prog`
+package main
+
+import "fmt"
+
+func main() {
+	var age int
+	fmt.Scan(&age)`,
+      lines: [
+        '\tprice := 20',
+        '\tif age {{<|<=}} 5 {',
+        '\t\tprice = 0',
+        '\t}',
+        '\tfmt.Println(price)',
+      ],
+      after: prog`
+}
+`,
+      out: '20\n',
+    },
   },
   makes: {
     result: {

@@ -312,6 +312,23 @@ int main() {
       out: 'yes\n',
       free: [[0, 1]],
     },
+    bonus: {
+      before: prog`
+#include <iostream>
+
+int main() {
+    int marks;
+    std::cin >> marks;`,
+      lines: [
+        '    marks = marks + 5;',
+        '    bool passed = marks {{>=|>}} 40;',
+        '    std::cout << (passed ? "yes" : "no") << "\\n";',
+      ],
+      after: prog`
+}
+`,
+      out: 'yes\n',
+    },
   },
   makes: {
     pass: {
@@ -347,6 +364,30 @@ int main() {
     std::cin >> total >> count;
     bool good = total / count >= 40;   // unsafe when count is 0
     std::cout << (good ? "yes" : "no") << "\n";
+}
+`,
+    },
+    digits: {
+      starter: prog`
+#include <iostream>
+
+int main() {
+    int n;
+    std::cin >> n;
+    bool two = n >= 10;
+    std::cout << (two ? "yes" : "no") << "\n";
+}
+`,
+    },
+    left: {
+      starter: prog`
+#include <iostream>
+
+int main() {
+    int left;
+    std::cin >> left;
+    bool some = left != 0;
+    std::cout << (some ? "yes" : "no") << "\n";
 }
 `,
     },

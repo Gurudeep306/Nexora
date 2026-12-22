@@ -18,5 +18,15 @@ const [total, count] = require("fs").readFileSync(0, "utf8").split(" ").map(Numb
 const good = count !== 0 && total / count >= 40;
 console.log(good ? "yes" : "no");
 `,
+  digits: prog`
+const n = Number(require("fs").readFileSync(0, "utf8"));
+const two = n >= 10 && n <= 99;
+console.log(two ? "yes" : "no");
+`,
+  left: prog`
+const left = Number(require("fs").readFileSync(0, "utf8"));
+const some = left > 0;
+console.log(some ? "yes" : "no");
+`,
 }
 export default solutions

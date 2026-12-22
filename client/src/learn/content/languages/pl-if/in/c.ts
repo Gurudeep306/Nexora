@@ -425,6 +425,26 @@ int main(void) {
 `,
       out: 'D\n',
     },
+    price: {
+      before: prog`
+#include <stdio.h>
+
+int main(void) {
+    int age;
+    if (scanf("%d", &age) != 1) return 1;`,
+      lines: [
+        '    int price = 20;',
+        '    if (age {{<|<=}} 5) {',
+        '        price = 0;',
+        '    }',
+        '    printf("%d\\n", price);',
+      ],
+      after: prog`
+    return 0;
+}
+`,
+      out: '20\n',
+    },
   },
   makes: {
     result: {

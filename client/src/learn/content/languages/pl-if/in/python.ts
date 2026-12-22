@@ -299,6 +299,17 @@ marks = int(input())`,
       ],
       out: 'D\n',
     },
+    price: {
+      before: prog`
+age = int(input())`,
+      lines: [
+        'price = 20',
+        'if age {{<|<=}} 5:',
+        '    price = 0',
+        'print(price)',
+      ],
+      out: '20\n',
+    },
   },
   makes: {
     result: {

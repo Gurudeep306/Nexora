@@ -426,6 +426,30 @@ func main() {
 `,
       out: '*\n**\n***\n',
     },
+    floyd: {
+      before: prog`
+package main
+
+import "fmt"
+
+func main() {
+	var n int
+	fmt.Scan(&n)`,
+      lines: [
+        '\tk := 1',
+        '\tfor r := 1; r <= n; r++ {',
+        '\t\tfor c := 1; c <= {{r|n}}; c++ {',
+        '\t\t\tfmt.Printf("%4d", k)',
+        '\t\t\tk = k + 1',
+        '\t\t}',
+        '\t\tfmt.Println()',
+      ],
+      after: prog`
+	}
+}
+`,
+      out: '   1\n   2   3\n   4   5   6\n',
+    },
   },
   makes: {
     rect: {

@@ -312,6 +312,24 @@ fn main() {
       out: 'yes\n',
       free: [[0, 1]],
     },
+    bonus: {
+      before: prog`
+use std::io;
+
+fn main() {
+    let mut line = String::new();
+    io::stdin().read_line(&mut line).unwrap();
+    let mut marks: i32 = line.trim().parse().unwrap();`,
+      lines: [
+        '    marks = marks + 5;',
+        '    let passed = marks {{>=|>}} 40;',
+        '    println!("{}", if passed { "yes" } else { "no" });',
+      ],
+      after: prog`
+}
+`,
+      out: 'yes\n',
+    },
   },
   makes: {
     pass: {
@@ -352,6 +370,32 @@ fn main() {
     let count = numbers.next().unwrap();
     let good = total / count >= 40; // unsafe when count is 0
     println!("{}", if good { "yes" } else { "no" });
+}
+`,
+    },
+    digits: {
+      starter: prog`
+use std::io;
+
+fn main() {
+    let mut line = String::new();
+    io::stdin().read_line(&mut line).unwrap();
+    let n: i32 = line.trim().parse().unwrap();
+    let two = n >= 10;
+    println!("{}", if two { "yes" } else { "no" });
+}
+`,
+    },
+    left: {
+      starter: prog`
+use std::io;
+
+fn main() {
+    let mut line = String::new();
+    io::stdin().read_line(&mut line).unwrap();
+    let left: i32 = line.trim().parse().unwrap();
+    let some = left != 0;
+    println!("{}", if some { "yes" } else { "no" });
 }
 `,
     },

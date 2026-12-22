@@ -33,5 +33,25 @@ int main() {
     std::cout << (good ? "yes" : "no") << "\n";
 }
 `,
+  digits: prog`
+#include <iostream>
+
+int main() {
+    int n;
+    std::cin >> n;
+    bool two = n >= 10 && n <= 99;
+    std::cout << (two ? "yes" : "no") << "\n";
+}
+`,
+  left: prog`
+#include <iostream>
+
+int main() {
+    int left;
+    std::cin >> left;
+    bool some = left > 0;
+    std::cout << (some ? "yes" : "no") << "\n";
+}
+`,
 }
 export default solutions

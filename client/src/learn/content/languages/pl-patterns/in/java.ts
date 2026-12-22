@@ -395,6 +395,29 @@ public class Main {
 `,
       out: '*\n**\n***\n',
     },
+    floyd: {
+      before: prog`
+import java.util.Scanner;
+
+public class Main {
+    public static void main(String[] args) {
+        int n = new Scanner(System.in).nextInt();`,
+      lines: [
+        '        int k = 1;',
+        '        for (int r = 1; r <= n; r++) {',
+        '            for (int c = 1; c <= {{r|n}}; c++) {',
+        '                System.out.printf("%4d", k);',
+        '                k = k + 1;',
+        '            }',
+        '            System.out.println();',
+      ],
+      after: prog`
+        }
+    }
+}
+`,
+      out: '   1\n   2   3\n   4   5   6\n',
+    },
   },
   makes: {
     rect: {

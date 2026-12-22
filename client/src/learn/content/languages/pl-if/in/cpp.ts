@@ -413,6 +413,25 @@ int main() {
 `,
       out: 'D\n',
     },
+    price: {
+      before: prog`
+#include <iostream>
+
+int main() {
+    int age;
+    std::cin >> age;`,
+      lines: [
+        '    int price = 20;',
+        '    if (age {{<|<=}} 5) {',
+        '        price = 0;',
+        '    }',
+        '    std::cout << price << "\\n";',
+      ],
+      after: prog`
+}
+`,
+      out: '20\n',
+    },
   },
   makes: {
     result: {

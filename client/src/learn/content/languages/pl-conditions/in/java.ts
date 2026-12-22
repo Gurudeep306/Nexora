@@ -322,6 +322,24 @@ public class Main {
       out: 'yes\n',
       free: [[0, 1]],
     },
+    bonus: {
+      before: prog`
+import java.util.Scanner;
+
+public class Main {
+    public static void main(String[] args) {
+        int marks = new Scanner(System.in).nextInt();`,
+      lines: [
+        '        marks = marks + 5;',
+        '        boolean passed = marks {{>=|>}} 40;',
+        '        System.out.println(passed ? "yes" : "no");',
+      ],
+      after: prog`
+    }
+}
+`,
+      out: 'yes\n',
+    },
   },
   makes: {
     pass: {
@@ -361,6 +379,32 @@ public class Main {
         int count = in.nextInt();
         boolean good = total / count >= 40;   // unsafe when count is 0
         System.out.println(good ? "yes" : "no");
+    }
+}
+`,
+    },
+    digits: {
+      starter: prog`
+import java.util.Scanner;
+
+public class Main {
+    public static void main(String[] args) {
+        int n = new Scanner(System.in).nextInt();
+        boolean two = n >= 10;
+        System.out.println(two ? "yes" : "no");
+    }
+}
+`,
+    },
+    left: {
+      starter: prog`
+import java.util.Scanner;
+
+public class Main {
+    public static void main(String[] args) {
+        int left = new Scanner(System.in).nextInt();
+        boolean some = left != 0;
+        System.out.println(some ? "yes" : "no");
     }
 }
 `,

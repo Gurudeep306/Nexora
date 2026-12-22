@@ -417,6 +417,29 @@ int main(void) {
 `,
       out: '*\n**\n***\n',
     },
+    floyd: {
+      before: prog`
+#include <stdio.h>
+
+int main(void) {
+    int n;
+    if (scanf("%d", &n) != 1) return 1;`,
+      lines: [
+        '    int k = 1;',
+        '    for (int r = 1; r <= n; r++) {',
+        '        for (int c = 1; c <= {{r|n}}; c++) {',
+        '            printf("%4d", k);',
+        '            k = k + 1;',
+        '        }',
+        '        printf("\\n");',
+      ],
+      after: prog`
+    }
+    return 0;
+}
+`,
+      out: '   1\n   2   3\n   4   5   6\n',
+    },
   },
   makes: {
     rect: {

@@ -38,5 +38,27 @@ fn main() {
     println!("{}", if good { "yes" } else { "no" });
 }
 `,
+  digits: prog`
+use std::io;
+
+fn main() {
+    let mut line = String::new();
+    io::stdin().read_line(&mut line).unwrap();
+    let n: i32 = line.trim().parse().unwrap();
+    let two = n >= 10 && n <= 99;
+    println!("{}", if two { "yes" } else { "no" });
+}
+`,
+  left: prog`
+use std::io;
+
+fn main() {
+    let mut line = String::new();
+    io::stdin().read_line(&mut line).unwrap();
+    let left: i32 = line.trim().parse().unwrap();
+    let some = left > 0;
+    println!("{}", if some { "yes" } else { "no" });
+}
+`,
 }
 export default solutions

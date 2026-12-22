@@ -393,6 +393,26 @@ public class Main {
 `,
       out: 'D\n',
     },
+    price: {
+      before: prog`
+import java.util.Scanner;
+
+public class Main {
+    public static void main(String[] args) {
+        int age = new Scanner(System.in).nextInt();`,
+      lines: [
+        '        int price = 20;',
+        '        if (age {{<|<=}} 5) {',
+        '            price = 0;',
+        '        }',
+        '        System.out.println(price);',
+      ],
+      after: prog`
+    }
+}
+`,
+      out: '20\n',
+    },
   },
   makes: {
     result: {

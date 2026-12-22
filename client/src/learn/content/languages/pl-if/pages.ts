@@ -20,7 +20,7 @@ const ifElse: Page = {
       title: 'Which lines run?',
       ask: { q: 'marks is 35. What does it print?', options: ['`fail`, then `needs 5 more`', '`pass`, then `done`', '`fail`, then `needs 5 more`, then `done`', '`pass`, then `fail`, then `done`'], answer: 2, why: '35 is not at least 40, so only the else block runs, both lines of it. "done" stands after the if and always runs.' },
     },
-    { t: 'breakit', id: 'block', title: 'Which lines belong to the if?', say: 'marks is 72. Nobody has to try again.' },
+    { t: 'breakit', id: 'block', title: 'No second try', say: 'marks is 72. Nobody has to try again.' },
     {
       t: 'make',
       id: 'result',
@@ -34,6 +34,7 @@ const ifElse: Page = {
       ],
       hints: ['The starter says nothing on a no. What runs on a no?', 'Add an else with one print in it.', 'What is missing is 40 - marks.'],
     },
+    { t: 'arrange', id: 'price', title: 'Small children travel free', goal: 'The price is 20, and 0 for anyone under 5. Print it.', stdin: '5\n' },
     { t: 'check', ids: ['pi-if-run', 'pi-if-both', 'pi-if-twice'] },
     {
       t: 'deeper',
@@ -67,7 +68,7 @@ const chains: Page = {
       title: 'The easiest question first',
       ask: { q: 'marks is 82. What does it print?', options: ['`B`', '`D`', '`D`, then `C`, then `B`', '`F`'], answer: 1, why: 'The first yes wins, and 82 is at least 40. The questions below are never asked: start with the hardest one.' },
     },
-    { t: 'breakit', id: 'separate', title: 'Three ifs instead of one chain', say: 'One mark should give one grade.' },
+    { t: 'breakit', id: 'separate', title: 'One mark, one grade', say: 'marks is 82, so it should print B and nothing else.' },
     { t: 'arrange', id: 'grades', title: 'Grades in order', goal: 'Print `B` from 75 up, `D` from 40 up, and `F` below that.', stdin: '40\n' },
     {
       t: 'make',
@@ -116,7 +117,7 @@ const switchMatch: Page = {
       title: 'Two days, one block',
       ask: { q: 'day is 6. What does it print?', options: ['`weekend`', '`weekday`', '`weekend`, then `weekday`', 'nothing at all'], answer: 0, why: '6 and 7 share one block, and only that block runs.' },
     },
-    { t: 'breakit', id: 'stop', title: 'The slip everyone makes once' },
+    { t: 'breakit', id: 'stop', title: 'One place, one line' },
     {
       t: 'make',
       id: 'days',
@@ -164,7 +165,7 @@ const ternary: Page = {
       title: 'None of them',
       ask: { q: 'count is 0. What does it print?', options: ['`0 item`', '`1 item`', '`0 items`', '`items`'], answer: 2, why: 'The question is "is it exactly 1?". 0 is not, so the second value is chosen.' },
     },
-    { t: 'breakit', id: 'half', title: 'What if the answer is no?' },
+    { t: 'breakit', id: 'half', title: 'A single item' },
     {
       t: 'make',
       id: 'bigger',
@@ -213,7 +214,7 @@ const clearBranches: Page = {
       title: 'At the door',
       ask: { q: 'There is a ticket, and age is 12. What does it print?', options: ['`come in`', '`too young`', '`buy a ticket`', '`too young`, then `buy a ticket`'], answer: 1, why: 'There is a ticket, so the outer else is out. Inside, 12 is not at least 18.' },
     },
-    { t: 'breakit', id: 'dangling', title: 'The else that went to the wrong if', say: 'Someone with a ticket is told to buy one.' },
+    { t: 'breakit', id: 'dangling', title: 'Turned away', say: 'Someone with a ticket is told to buy one.' },
     {
       t: 'make',
       id: 'door',

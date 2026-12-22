@@ -51,5 +51,37 @@ func main() {
 	}
 }
 `,
+  digits: prog`
+package main
+
+import "fmt"
+
+func main() {
+	var n int
+	fmt.Scan(&n)
+	two := n >= 10 && n <= 99
+	if two {
+		fmt.Println("yes")
+	} else {
+		fmt.Println("no")
+	}
+}
+`,
+  left: prog`
+package main
+
+import "fmt"
+
+func main() {
+	var left int
+	fmt.Scan(&left)
+	some := left > 0
+	if some {
+		fmt.Println("yes")
+	} else {
+		fmt.Println("no")
+	}
+}
+`,
 }
 export default solutions
