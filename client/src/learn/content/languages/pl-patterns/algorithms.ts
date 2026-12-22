@@ -17,11 +17,12 @@ const DOT = '·'
 function press(t: Tracer, rows: number, cols: number) {
   const hands = t.grid('hands', [['', '']], { label: 'The two counters', colLabels: ['row r', 'column c'] })
   const paper = t.grid('paper', Array.from({ length: rows }, () => Array<string>(cols).fill('')), { label: 'The screen' })
+  // What isn't printed yet is a ghost, so the shape is what stands out.
+  for (let r = 0; r < rows; r++) for (let c = 0; c < cols; c++) paper.role(r, c, 'dim')
   let line = ''
   return {
     /** The outer counter moves; the inner one has not started. */
     row(r: number) {
-      paper.keep('done')
       hands.clear().set(0, 0, r)
       hands.set(0, 1, '')
       hands.role(0, 0, 'active')
@@ -35,15 +36,15 @@ function press(t: Tracer, rows: number, cols: number) {
     /** One print. `at` is where it lands on the paper; `c` is what the inner counter shows. */
     put(r: number, at: number, c: number, text: string, shown = text) {
       hands.clear().set(0, 1, c)
-      for (let k = 0; k < cols; k++) if (paper.roles[`${r - 1},${k}`] === 'active') paper.role(r - 1, k, 'done')
+      paper.keep('dim')
       paper.set(r - 1, at - 1, shown)
       paper.role(r - 1, at - 1, 'active')
       line += text
     },
     /** The line ends, and the whole row is on the screen. */
-    end(r: number) {
+    end() {
       hands.clear()
-      for (let k = 0; k < cols; k++) if (paper.rows[r - 1][k] !== '') paper.role(r - 1, k, 'done')
+      paper.keep('dim')
       t.print(line)
     },
     finish() {
@@ -58,7 +59,7 @@ export const rect: Algorithm = {
   id: 'pl-pat-rect',
   title: 'Two counters, one rectangle',
   blurb: 'The inner counter goes all the way round for every single step of the outer one, like the hands of a clock.',
-  legend: { active: 'now', done: 'printed' },
+  legend: { active: 'now', dim: 'not printed' },
   inputs: [
     { name: 'rows', label: 'rows', type: 'number', default: '3', min: 1, max: 4 },
     { name: 'cols', label: 'cols', type: 'number', default: '4', min: 1, max: 6 },
@@ -80,7 +81,7 @@ export const rect: Algorithm = {
           p.put(r, c, c, '*')
           t.step('cell', c === cols ? `Column ${c}: the last star of this row.` : `Row ${r}, column ${c}: one star.`, { r, c })
         }
-        p.end(r)
+        p.end()
         t.step('line', 'The inner loop is over. Now, and only now, the line ends.', { r })
       }
       p.finish()
@@ -95,7 +96,7 @@ export const triangle: Algorithm = {
   id: 'pl-pat-triangle',
   title: 'The row decides how far the column goes',
   blurb: 'The inner loop stops at the row number, so every row is one star longer.',
-  legend: { active: 'now', done: 'printed' },
+  legend: { active: 'now', dim: 'not printed' },
   inputs: [{ name: 'n', label: 'n', type: 'number', default: '4', min: 1, max: 5 }],
   random: () => ({ n: String(rint(1, 5)) }),
   code: {},
@@ -115,7 +116,7 @@ export const triangle: Algorithm = {
           total++
           t.step('cell', c === r ? `c has reached r. This row is full.` : `Star ${c} of ${r}.`, { n, r, c })
         }
-        p.end(r)
+        p.end()
         t.step('line', 'End the line.', { n, r })
       }
       p.finish()
@@ -130,7 +131,7 @@ export const pyramid: Algorithm = {
   id: 'pl-pat-pyramid',
   title: 'Spaces push, stars fill',
   blurb: 'Two inner loops, one after the other: first the spaces, then the stars. A dot is a printed space.',
-  legend: { active: 'now', done: 'printed' },
+  legend: { active: 'now', dim: 'not printed' },
   inputs: [{ name: 'n', label: 'n', type: 'number', default: '3', min: 1, max: 4 }],
   random: () => ({ n: String(rint(1, 4)) }),
   code: {},
@@ -152,7 +153,7 @@ export const pyramid: Algorithm = {
           p.put(r, gap + c, c, '*')
           t.step('star', c === 1 ? 'The second inner loop has its own count, from 1.' : `Star ${c} of ${stars}.`, { n, r, c })
         }
-        p.end(r)
+        p.end()
         t.step('line', 'End the line. Nothing has to be printed after the last star.', { n, r })
       }
       p.finish()
@@ -167,7 +168,7 @@ export const numbers: Algorithm = {
   id: 'pl-pat-numbers',
   title: 'The counters are the data',
   blurb: 'Print r times c, and the two counters write a multiplication table. Each number gets 4 places; a dot is a printed space.',
-  legend: { active: 'now', done: 'printed' },
+  legend: { active: 'now', dim: 'not printed' },
   inputs: [{ name: 'n', label: 'n', type: 'number', default: '4', min: 1, max: 5 }],
   random: () => ({ n: String(rint(2, 5)) }),
   code: {},
@@ -185,7 +186,7 @@ export const numbers: Algorithm = {
           const gap = 4 - String(r * c).length
           t.step('cell', `${r} times ${c} is ${r * c}: ${s(gap, 'space')} and ${s(4 - gap, 'digit')}.`, { n, r, c })
         }
-        p.end(r)
+        p.end()
         t.step('line', 'End the line.', { n, r })
       }
       p.finish()
@@ -200,7 +201,7 @@ export const frame: Algorithm = {
   id: 'pl-pat-frame',
   title: 'Every cell gets asked',
   blurb: 'The loops visit the whole square. An if decides for each cell: a star on the edge, a space inside.',
-  legend: { active: 'now', done: 'printed' },
+  legend: { active: 'now', dim: 'not printed' },
   inputs: [{ name: 'n', label: 'n', type: 'number', default: '4', min: 1, max: 5 }],
   random: () => ({ n: String(rint(1, 5)) }),
   code: {},
@@ -225,7 +226,7 @@ export const frame: Algorithm = {
           p.put(r, c, c, edge.length ? '*' : ' ', edge.length ? '*' : DOT)
           t.step(edge.length ? 'star' : 'space', edge.length ? `On ${edge[0]}${edge.length > 1 ? ' and more: one is enough' : ''}, so a star.` : `Row ${r}, column ${c} is inside, so a space.`, { n, r, c })
         }
-        p.end(r)
+        p.end()
         t.step('line', 'End the line.', { n, r })
       }
       p.finish()
