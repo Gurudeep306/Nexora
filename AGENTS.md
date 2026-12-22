@@ -792,7 +792,7 @@ the model farm.
   `docs/languages/README.md`). Every lab is compiled, run and compared byte
   for byte by `node scripts/languages/verify.mjs <topic>` (CI job "Languages
   course labs"; a lab that compiles with warnings fails). Written so far:
-  `pl-first-program`, `pl-variables`, `pl-numbers`, `pl-text`, `pl-input-output`, `pl-conditions`, `pl-if`, `pl-loops`, `pl-functions`, `pl-scope`, `pl-passing`, `pl-recursion`, `pl-closures`, `pl-arrays`, `pl-strings`, `pl-maps-sets`, `pl-iteration`, `pl-memory`, `pl-pointers`, `pl-dynamic-memory` (a lab's `stdin` is fed to every language); labs share `prog` from `languages/prog.ts` (write a backtick inside one as `${BT}`); `t.array(…, { dense: true })` gives narrow cells for bits and digits. One topic per pull request.
+  `pl-first-program`, `pl-variables`, `pl-numbers`, `pl-bits`, `pl-text`, `pl-input-output`, `pl-conditions`, `pl-if`, `pl-loops`, `pl-functions`, `pl-scope`, `pl-passing`, `pl-recursion`, `pl-closures`, `pl-arrays`, `pl-strings`, `pl-maps-sets`, `pl-iteration`, `pl-memory`, `pl-pointers`, `pl-dynamic-memory` (a lab's `stdin` is fed to every language); labs share `prog` from `languages/prog.ts` (write a backtick inside one as `${BT}`); `t.array(…, { dense: true })` gives narrow cells for bits and digits. One topic per pull request.
 - **Jobs (phase 1 being built, pull request 660):** `/jobs` (one centred
   column, filter pills with counts, rows with highlights), each opening on
   its own page (the description in reading order, Apply in a side panel),
