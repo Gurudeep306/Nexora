@@ -202,6 +202,10 @@ try {
           for (const q of b.ask) {
             if (!bank.has(q.q)) err(T, `page ${p.id}: viz ${b.algo} asks unknown question "${q.q}"`)
             if (a && frames.filter((f) => f.step === q.at).length < (q.nth ?? 1)) err(T, `page ${p.id}: viz ${b.algo} never reaches step "${q.at}"${q.nth ? ` ${q.nth} times` : ''} on its input, so its question would never show`)
+            // A pause on the very first picture shows its question before the learner has pressed play.
+            let seen = 0
+            const at = frames.findIndex((f) => f.step === q.at && ++seen === (q.nth ?? 1))
+            if (at === 0) err(T, `page ${p.id}: viz ${b.algo} pauses on its first picture ("${q.at}"), before anything has run; pause on a later step`)
           }
         }
         if (b.t === 'viz' && b.initial) {
