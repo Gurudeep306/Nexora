@@ -10,12 +10,20 @@
       ],
       "steps": [
         {
-          "title": "Group axioms",
-          "body": "A set $G$ with operation $*$ is a group if it is **closed**, $*$ is **associative**, there is an **identity** $e$, and every element has an **inverse**."
+          "title": "What a group needs",
+          "body": "Closure, associativity, an identity and an inverse for every element."
         },
         {
-          "title": "Commutativity is optional",
-          "body": "$a*b=b*a$ for all $a,b$ is only required for an **abelian** group. Counter-example: the group of invertible $2\\times 2$ real matrices under multiplication is not commutative."
+          "title": "What it does not need",
+          "body": "$a * b = b * a$. Groups in which this holds are called abelian."
+        },
+        {
+          "title": "Example",
+          "body": "Invertible $2 \\times 2$ matrices form a group, but $AB$ and $BA$ are often different."
+        },
+        {
+          "title": "Answer",
+          "body": "Commutativity: option (A)."
         }
       ],
       "answer": {
@@ -61,12 +69,16 @@
       ],
       "steps": [
         {
-          "title": "No odd cycle ⇒ bipartite",
-          "body": "A graph is bipartite iff it has no odd-length cycle. Colour the two parts with two colours — no edge joins two vertices of the same part, so $\\chi \\le 2$."
+          "title": "No odd cycle",
+          "body": "Such a graph is bipartite: the vertices split into two groups with edges only between them. Two colours are enough."
         },
         {
-          "title": "At least 2 colours",
-          "body": "The graph is connected with $n \\ge 2$ vertices, so it has an edge; its two endpoints need different colours, so $\\chi \\ge 2$. Hence $\\chi = 2$."
+          "title": "Is one colour enough?",
+          "body": "No. The graph is connected and has at least $2$ vertices, so there is an edge. Its two ends need different colours."
+        },
+        {
+          "title": "Answer",
+          "body": "$2$, option (A)."
         }
       ],
       "answer": {
@@ -108,12 +120,16 @@
       ],
       "steps": [
         {
-          "title": "Possible degrees",
-          "body": "In a simple graph a vertex has at most $n-1$ neighbours. Connected with $n>2$ ⇒ no isolated vertex, so every degree is in $\\{1,2,\\dots,n-1\\}$: only $n-1$ values."
+          "title": "Which degrees are possible?",
+          "body": "At most $n - 1$ in a simple graph, and at least $1$ because the graph is connected. So only $n - 1$ different values."
         },
         {
           "title": "Pigeonhole",
-          "body": "$n$ vertices (pigeons) into $n-1$ degree values (holes) ⇒ at least two vertices share a degree. So (B) always holds."
+          "body": "$n$ vertices share $n - 1$ values. At least two must have the same degree: (B) is true."
+        },
+        {
+          "title": "The others",
+          "body": "(A) contradicts this. The path with $4$ vertices has degrees $1, 2, 2, 1$: no three are equal, so (C) fails, and not all are equal, so (D) fails."
         }
       ],
       "answer": {
@@ -158,12 +174,16 @@
       ],
       "steps": [
         {
-          "title": "Symmetry fails",
-          "body": "$(x,y) \\in R$ but $(y,x) \\notin R$, so $R$ is **not symmetric**."
+          "title": "Symmetric?",
+          "body": "If $(x, y)$ is in $R$, then $(y, x)$ must be too. $(x, y)$ is there but $(y, x)$ is not, so $R$ is **not symmetric**."
         },
         {
-          "title": "Antisymmetry fails",
-          "body": "$(x,z) \\in R$ and $(z,x) \\in R$ with $x \\ne z$, so $R$ is **not antisymmetric**. Hence neither."
+          "title": "Antisymmetric?",
+          "body": "No two different elements may be related both ways. $(x, z)$ and $(z, x)$ are both in $R$, so $R$ is **not antisymmetric**."
+        },
+        {
+          "title": "Answer",
+          "body": "Neither: option (D). The two properties are not opposites, so a relation can fail both."
         }
       ],
       "answer": {
@@ -381,12 +401,20 @@
       ],
       "steps": [
         {
-          "title": "Total bits",
-          "body": "$256\\text{ KB} = 256 \\times 1024 \\times 8 = 2^{8}\\cdot 2^{10}\\cdot 2^{3} = 2^{21}$ bits."
+          "title": "Capacity needed in bits",
+          "body": "$256$ K bytes $= 256$K $\\times\\ 8$ bits."
         },
         {
-          "title": "Bits per chip",
-          "body": "$32K \\times 1 = 2^{5}\\cdot 2^{10} \\cdot 1 = 2^{15}$ bits. Chips $= 2^{21}/2^{15} = 2^{6} = 64$."
+          "title": "Capacity of one chip",
+          "body": "$32$K $\\times\\ 1$ bit."
+        },
+        {
+          "title": "Divide",
+          "body": "$\\dfrac{256 \\times 8}{32 \\times 1} = \\dfrac{2048}{32} = 64$ chips, option (C)."
+        },
+        {
+          "title": "Picture",
+          "body": "$8$ chips side by side give one byte, and $8$ such rows give $256$K addresses. Option (A) forgets the $8$ bits of a byte."
         }
       ],
       "answer": {
@@ -431,12 +459,20 @@
       ],
       "steps": [
         {
-          "title": "When the CPU checks",
-          "body": "At the end of each instruction cycle (fetch–decode–execute) the CPU checks the interrupt request line/register. If an enabled interrupt is pending it saves the PC and state and jumps to the ISR."
+          "title": "Why not at once?",
+          "body": "An instruction that is stopped in the middle would leave half a result."
         },
         {
-          "title": "Why there",
-          "body": "Stopping mid-instruction would leave partial results; at an instruction boundary the saved PC points exactly to the next instruction, so resumption is clean."
+          "title": "When it looks",
+          "body": "After each finished instruction the CPU checks whether an interrupt is waiting. If so, it saves the PC and jumps to the service routine."
+        },
+        {
+          "title": "Answer",
+          "body": "After the execution of the current instruction: option (C)."
+        },
+        {
+          "title": "The others",
+          "body": "(B) would stop between fetch and execution, and (D) speaks of fixed times."
         }
       ],
       "answer": {
@@ -479,12 +515,20 @@
       ],
       "steps": [
         {
-          "title": "Stack property",
-          "body": "Optimal and LRU are **stack algorithms**: the set of pages in memory with $k$ frames is always a subset of that with $k+1$ frames, so faults never increase with more frames."
+          "title": "What the anomaly is",
+          "body": "More frames, but more page faults."
+        },
+        {
+          "title": "Optimal and LRU",
+          "body": "With more frames they always keep everything they kept with fewer. So this cannot happen."
         },
         {
           "title": "FIFO",
-          "body": "FIFO is not a stack algorithm. Reference string $1,2,3,4,1,2,5,1,2,3,4,5$ gives **9** faults with 3 frames and **10** with 4 frames."
+          "body": "For $1, 2, 3, 4, 1, 2, 5, 1, 2, 3, 4, 5$ it has $9$ faults with $3$ frames and $10$ with $4$."
+        },
+        {
+          "title": "Answer",
+          "body": "FIFO: option (A)."
         }
       ],
       "answer": {
@@ -526,12 +570,20 @@
       ],
       "steps": [
         {
-          "title": "Indexing",
-          "body": "The virtual page number (VPN) is the **index** into the page table, so it need not be stored in the entry."
+          "title": "What the table does",
+          "body": "It turns a virtual page number into a frame number."
         },
         {
-          "title": "Essential content",
-          "body": "Translation needs the **page frame number** (PFN): physical address = PFN ∥ offset. Valid, protection, dirty bits are useful but auxiliary."
+          "title": "Where the page number is",
+          "body": "It is the **position** in the table. Entry $5$ belongs to page $5$, so the number need not be stored."
+        },
+        {
+          "title": "What must be stored",
+          "body": "The page frame number: option (B)."
+        },
+        {
+          "title": "The rest",
+          "body": "Access rights and other bits are useful, but translation works without them."
         }
       ],
       "answer": {
@@ -573,12 +625,20 @@
       ],
       "steps": [
         {
-          "title": "One swap per pass",
-          "body": "Pass $i$ finds the minimum of $A[i..n-1]$ and swaps it into position $i$ — at most **one** swap."
+          "title": "What one pass does",
+          "body": "It finds the smallest remaining element and swaps it into its place: at most one swap."
         },
         {
-          "title": "Count",
-          "body": "There are $n-1$ passes, so worst-case swaps $= n-1 = \\Theta(n)$ (comparisons are $\\Theta(n^2)$, but swaps are linear)."
+          "title": "Number of passes",
+          "body": "$n - 1$, since the last element is then in place by itself."
+        },
+        {
+          "title": "Can all swaps be needed?",
+          "body": "Yes. For example $2, 3, 4, 1$ needs a swap in every one of its $3$ passes."
+        },
+        {
+          "title": "Answer",
+          "body": "$\\Theta(n)$, option (A). It is the number of **comparisons** that is $\\Theta(n^2)$."
         }
       ],
       "answer": {
@@ -623,12 +683,20 @@
       ],
       "steps": [
         {
-          "title": "What is generated",
-          "body": "Each $aSa$ / $bSb$ step adds the **same** symbol on both ends (length $+2$); derivation ends with $S \\to a$ or $S \\to b$ (length 1). So every string is a palindrome of length $2k+1$."
+          "title": "What each step does",
+          "body": "$aSa$ and $bSb$ add the **same** letter at both ends. So the word is always a palindrome."
         },
         {
-          "title": "Everything odd is generated",
-          "body": "Any odd palindrome $w = c\\,w'\\,c$ with $w'$ an odd palindrome (or $w$ a single symbol) — induction gives a derivation. Even palindromes such as $aa$ or $\\varepsilon$ are not generated (no $S \\to \\varepsilon$)."
+          "title": "How it ends",
+          "body": "Only with one letter in the middle, $a$ or $b$. So the length is odd."
+        },
+        {
+          "title": "Do we get all of them?",
+          "body": "Yes: take away equal letters from both ends until one is left, and read it backwards."
+        },
+        {
+          "title": "Answer",
+          "body": "Option (B). For even lengths the rule $S \\to \\varepsilon$ is missing."
         }
       ],
       "answer": {
@@ -670,12 +738,20 @@
       ],
       "steps": [
         {
-          "title": "Detection test",
-          "body": "After $|V|-1$ relaxation rounds, if some edge $(u,v)$ can still be relaxed ($d[u] + w < d[v]$), a negative cycle is reachable from the source."
+          "title": "How the test works",
+          "body": "After $|V| - 1$ rounds all shortest paths are found. If some distance can still get smaller, there is a negative cycle."
         },
         {
-          "title": "Unreachable cycles",
-          "body": "Vertices not reachable from $s$ keep $d = \\infty$, and $\\infty + w$ never improves anything, so a negative cycle in an unreachable component is **not** found. Hence P is false, Q is true."
+          "title": "Statement Q",
+          "body": "The test finds every negative cycle that can be reached from the source. True."
+        },
+        {
+          "title": "Statement P",
+          "body": "A cycle that cannot be reached keeps the distance $\\infty$ and is never noticed. So \"always\" is false."
+        },
+        {
+          "title": "Answer",
+          "body": "Q only: option (B)."
         }
       ],
       "answer": {
@@ -719,12 +795,24 @@
       ],
       "steps": [
         {
-          "title": "Definition",
-          "body": "A problem is NP-complete iff it is (i) in NP and (ii) NP-hard. $\\pi_A \\in NP$ is given, so NP-hard ⇒ NP-complete: (C) is true."
+          "title": "(C)",
+          "body": "NP-complete means: in NP **and** NP-hard. $\\pi_A$ is in NP. If it is NP-hard too, it is NP-complete. True."
         },
         {
-          "title": "Others",
-          "body": "P ⊆ NP, so $\\pi_A$ may well be polynomial (A false, and solving it in poly time proves nothing about P = NP unless it is NP-complete — B false). Every NP problem is decidable (D false)."
+          "title": "(A)",
+          "body": "Easy problems are also in NP, since P is a part of NP. False."
+        },
+        {
+          "title": "(B)",
+          "body": "Solving one easy problem of NP quickly proves nothing. It would have to be an NP-complete one. False."
+        },
+        {
+          "title": "(D)",
+          "body": "Every problem in NP can be decided by trying all certificates. False."
+        },
+        {
+          "title": "Answer",
+          "body": "Option (C)."
         }
       ],
       "answer": {
@@ -765,12 +853,16 @@
       ],
       "steps": [
         {
-          "title": "Read the expression",
-          "body": "$(0+1)^*\\,0\\,(0+1)^*\\,0\\,(0+1)^*$ = any string, a 0, any string, a 0, any string."
+          "title": "Read it from left to right",
+          "body": "Any string, then a `0`, then any string, then a `0`, then any string."
         },
         {
-          "title": "Characterise",
-          "body": "A string matches iff it has two 0s (not necessarily adjacent) — i.e. **at least two 0s**. E.g. $010$ matches but does not contain $00$."
+          "title": "Say it in words",
+          "body": "The string has two 0s somewhere, with anything around them: **at least two** 0s. Option (C)."
+        },
+        {
+          "title": "Rule out the others",
+          "body": "$010$ matches but does not contain $00$, so (A) is wrong. $000$ matches, so (B) is wrong. $11$ does not match, so (D) is wrong."
         }
       ],
       "answer": {
@@ -814,12 +906,24 @@
       ],
       "steps": [
         {
-          "title": "True statements",
-          "body": "(A) Myhill–Nerode: minimal DFA is unique up to renaming. (B) An NFA is a PDA that ignores its stack. (C) CFL complement may not be a CFL, but CFL membership is decidable (CYK), so the complement is decidable — recursive."
+          "title": "(A)",
+          "body": "The smallest DFA of a regular language is unique, up to the names of its states. True."
         },
         {
-          "title": "False statement",
-          "body": "(D) $\\{ww^R\\}$ is accepted by an NPDA but by no DPDA, so NPDAs cannot always be determinised."
+          "title": "(B)",
+          "body": "An NFA is a PDA that does not use its stack. True."
+        },
+        {
+          "title": "(C)",
+          "body": "We can decide whether a string is in a context-free language, and then also whether it is not. So the complement is recursive. True."
+        },
+        {
+          "title": "(D)",
+          "body": "The language $ww^R$ needs a guess for the middle. No deterministic PDA can do that. False."
+        },
+        {
+          "title": "Answer",
+          "body": "Option (D)."
         }
       ],
       "answer": {
@@ -860,12 +964,24 @@
       ],
       "steps": [
         {
-          "title": "Matching",
-          "body": "| Item | Phase |\n|---|---|\n| P. Regular expression | 3. Lexical analysis (token patterns) |\n| Q. Pushdown automata | 1. Syntax analysis (parsers) |\n| R. Dataflow analysis | 4. Code optimisation |\n| S. Register allocation | 2. Code generation |"
+          "title": "Regular expression",
+          "body": "It describes tokens such as names and numbers: lexical analysis, P–3."
         },
         {
-          "title": "Pick the option",
-          "body": "P–3, Q–1, R–4, S–2 is option (B)."
+          "title": "Pushdown automaton",
+          "body": "It handles nested structure: syntax analysis, Q–1."
+        },
+        {
+          "title": "Dataflow analysis",
+          "body": "It finds out which values are still needed: code optimization, R–4."
+        },
+        {
+          "title": "Register allocation",
+          "body": "It decides which value goes in which register: code generation, S–2."
+        },
+        {
+          "title": "Answer",
+          "body": "Option (B)."
         }
       ],
       "answer": {
@@ -1045,12 +1161,20 @@
       ],
       "steps": [
         {
-          "title": "Ranking",
-          "body": "Content (one module touches another's internals) > Common (shared global data) > Control (passes control flags) > Stamp (passes whole data structures) > Data (passes only needed elementary data)."
+          "title": "Content and common",
+          "body": "Content coupling: one module changes the inside of another, the strongest. Common coupling: modules share global data."
         },
         {
-          "title": "Option",
-          "body": "I – II – III – IV – V is option (A)."
+          "title": "Control and stamp",
+          "body": "Control coupling: one module sends a flag that tells the other what to do. Stamp coupling: a whole record is passed, although only a part is needed."
+        },
+        {
+          "title": "Data",
+          "body": "Data coupling: only the needed values are passed, the weakest and best."
+        },
+        {
+          "title": "Answer",
+          "body": "I, II, III, IV, V: option (A)."
         }
       ],
       "answer": {
@@ -1317,6 +1441,10 @@
         {
           "title": "Combine",
           "body": "$\\equiv \\forall x\\, ((G(x) \\vee S(x)) \\to P(x))$: option D."
+        },
+        {
+          "title": "Why not \"and\"",
+          "body": "$G(x) \\wedge S(x)$ in option B means one ornament that is both gold **and** silver. An ornament made only of gold would then be left out, but the sentence covers it too. That is why the formula needs $\\vee$."
         }
       ],
       "answer": {
@@ -1479,6 +1607,10 @@
         {
           "title": "Compare",
           "body": "I and IV are the same formula; no other pair matches."
+        },
+        {
+          "title": "Say them in words",
+          "body": "I and IV: \"something is not P\". II: \"nothing is P\". III: \"everything is P\". Only I and IV say the same thing: option (B)."
         }
       ],
       "answer": {
@@ -2599,12 +2731,24 @@
       ],
       "steps": [
         {
-          "title": "Mutual exclusion and progress",
-          "body": "test-and-set atomically returns the old X and sets X = 1. Exactly one process sees 0 and enters, so IV is false. Whenever the CS is free, some spinning process will succeed, so there is no deadlock: I is true."
+          "title": "I. Deadlock-free",
+          "body": "If nobody is inside, X is $0$. The next one who tries gets in. True."
         },
         {
-          "title": "Fairness",
-          "body": "When leave_CS sets X = 0, any spinner (or the same process again) may win the race. A process can lose forever, so the solution is not starvation-free (II false) and not FIFO (III false)."
+          "title": "II. Starvation-free",
+          "body": "There is no order. One process can always come too late. False."
+        },
+        {
+          "title": "III. FIFO",
+          "body": "Who tries at the right moment gets in, not who came first. False."
+        },
+        {
+          "title": "IV. More than one inside",
+          "body": "Test-and-set runs in one step, so only one process can see the $0$. False."
+        },
+        {
+          "title": "Answer",
+          "body": "I only: option (A)."
         }
       ],
       "answer": {
@@ -2649,12 +2793,20 @@
       ],
       "steps": [
         {
-          "title": "Why it exists",
-          "body": "A single-level table needs one entry for every virtual page, e.g. $2^{20}$ entries for a 32-bit space with 4 KB pages, even if most pages are unused. Splitting it lets unused inner tables be omitted."
+          "title": "One level",
+          "body": "The table needs an entry for **every** page of the address space, also for the unused ones. With $32$ bits and $4$ KB pages: $2^{20}$ entries for each process."
         },
         {
-          "title": "Check the others",
-          "body": "More levels mean more memory accesses per translation (slower, not faster), the TLB works with any page table format, and the page-fault count depends on frames and replacement policy, not on table structure."
+          "title": "Several levels",
+          "body": "If a large area is unused, its lower table is not made at all. This saves much memory."
+        },
+        {
+          "title": "The others",
+          "body": "Reading more tables makes it slower, not faster (A). The TLB does not ask for it (C). The number of page faults does not change (D)."
+        },
+        {
+          "title": "Answer",
+          "body": "Option (B)."
         }
       ],
       "answer": {
@@ -2700,11 +2852,19 @@
       "steps": [
         {
           "title": "Unroll",
-          "body": "$T(n) = cn + c\\frac{n}{3} + c\\frac{n}{9} + \\dots + \\Theta(1) \\le cn \\cdot \\frac{1}{1 - 1/3} = \\frac{3}{2}cn$."
+          "body": "$T(n) = cn + \\dfrac{cn}{3} + \\dfrac{cn}{9} + \\dots$"
         },
         {
-          "title": "Bound",
-          "body": "Also $T(n) \\ge cn$, so $T(n) = \\Theta(n)$. (Master theorem: $a = 1$, $b = 3$, $n^{\\log_3 1} = 1$, $f(n) = cn$ dominates: case 3.)"
+          "title": "Add the series",
+          "body": "Each term is a third of the one before. The sum is at most $cn \\times \\dfrac{1}{1 - \\frac13} = \\dfrac32 cn$, so $T(n) = O(n)$."
+        },
+        {
+          "title": "Lower bound",
+          "body": "The first term alone is $cn$, so $T(n) = \\Omega(n)$."
+        },
+        {
+          "title": "Answer",
+          "body": "$\\Theta(n)$, option (A). Master theorem: $a = 1$, $b = 3$, $n^{\\log_3 1} = 1$, so the work at the top wins (case 3)."
         }
       ],
       "answer": {
@@ -2918,12 +3078,20 @@
       ],
       "steps": [
         {
-          "title": "Minimum nodes",
-          "body": "$N(0) = 1$, $N(1) = 2$, $N(2) = 2 + 1 + 1 = 4$, $N(3) = 4 + 2 + 1 = 7$, $N(4) = 7 + 4 + 1 = 12$."
+          "title": "Idea",
+          "body": "For the greatest height, find the fewest nodes that an AVL tree of each height needs."
+        },
+        {
+          "title": "Recurrence",
+          "body": "The root has one subtree of height $h - 1$, and the other may be one lower: $N(h) = N(h-1) + N(h-2) + 1$."
+        },
+        {
+          "title": "Compute",
+          "body": "$N(0) = 1$, $N(1) = 2$, $N(2) = 4$, $N(3) = 7$, $N(4) = 12$."
         },
         {
           "title": "Conclude",
-          "body": "$N(3) = 7 \\le 7 < 12 = N(4)$, so 7 nodes allow height 3 but not 4. The tree shown has height 3 and is AVL-balanced.",
+          "body": "$7$ nodes are just enough for height $3$ and too few for height $4$. The answer is $3$, option (B). The tree shown is one such tree.",
           "scene": {
             "caption": "A 7-node AVL tree of height 3 (path 5-3-2-1)"
           }
@@ -3206,12 +3374,20 @@
       ],
       "steps": [
         {
+          "title": "Sizes",
+          "body": "The pivot leaves $\\frac n4$ elements on one side and $\\frac{3n}{4}$ on the other. This is so for every input."
+        },
+        {
           "title": "Recurrence",
-          "body": "Pivot selection $O(n)$ + partition $O(n)$, then recursion on sizes $\\frac{n}{4}$ and $\\frac{3n}{4}$: $T(n) = T(\\frac n4) + T(\\frac{3n}{4}) + cn$."
+          "body": "$T(n) = T(n/4) + T(3n/4) + cn$. The $cn$ is for finding the pivot and for partitioning."
         },
         {
           "title": "Solve",
-          "body": "Each level of the recursion tree does at most $cn$ work; depth is between $\\log_4 n$ and $\\log_{4/3} n$, both $\\Theta(\\log n)$. So $T(n) = \\Theta(n \\log n)$, even in the worst case."
+          "body": "Each level costs at most $cn$. The largest part shrinks by the factor $\\frac34$, so there are $\\Theta(\\log n)$ levels."
+        },
+        {
+          "title": "Answer",
+          "body": "$\\Theta(n \\log n)$, option (B). A fixed fraction is always good enough."
         }
       ],
       "answer": {
@@ -3257,12 +3433,24 @@
       ],
       "steps": [
         {
-          "title": "Intersect",
-          "body": "A string of $L_1$ is $a^m b^m c\\, a^n b^n$. To be in $a^*b^*c^*$, nothing but $c$'s may follow the $c$, so $n = 0$. Hence $L = \\{a^m b^m c \\mid m \\ge 0\\}$."
+          "title": "Which words are in both?",
+          "body": "$L_2$ allows only the order $a$, then $b$, then $c$. In $a^m b^m c\\, a^n b^n$ nothing but $c$ may follow the $c$. So $n = 0$."
         },
         {
-          "title": "Classify",
-          "body": "$L$ is generated by $S \\to Tc$, $T \\to aTb \\mid \\varepsilon$, so it is context-free. It is not regular: pumping $a^p b^p c$ inside the first $p$ symbols changes only the number of $a$'s."
+          "title": "The language",
+          "body": "$L = \\{a^m b^m c \\mid m \\ge 0\\}$."
+        },
+        {
+          "title": "Context-free",
+          "body": "$S \\to Tc$, $T \\to aTb \\mid \\varepsilon$."
+        },
+        {
+          "title": "Not regular",
+          "body": "An automaton would have to compare the number of $a$s with the number of $b$s."
+        },
+        {
+          "title": "Answer",
+          "body": "Option (C)."
         }
       ],
       "answer": {
@@ -4023,12 +4211,24 @@
       ],
       "steps": [
         {
-          "title": "Key relation",
-          "body": "Choose $e$ coprime to $\\phi(n)=(p-1)(q-1)$ and $d$ with $ed \\equiv 1 \\pmod{\\phi(n)}$, i.e. $ed = 1 + k\\phi(n)$. So III is correct and II ($\\bmod\\, n$) is not."
+          "title": "The keys",
+          "body": "$e$ and $d$ must fit together with $ed \\equiv 1 \\pmod{\\phi(n)}$. So III is right and II is wrong."
         },
         {
-          "title": "Encryption/decryption",
-          "body": "$M' = M^e \\bmod n$ and $(M')^d = M^{ed} = M \\cdot (M^{\\phi(n)})^k \\equiv M \\pmod n$. So I is correct; IV (working $\\bmod\\,\\phi(n)$) does not recover $M$ since $M$ may exceed $\\phi(n)$ and Euler's theorem is mod $n$."
+          "title": "Encryption and decryption",
+          "body": "$M' = M^e \\bmod n$ and $M = (M')^d \\bmod n$. So I is right."
+        },
+        {
+          "title": "Equation IV",
+          "body": "It calculates modulo $\\phi(n)$ and does not give $M$ back."
+        },
+        {
+          "title": "Answer",
+          "body": "I and III: option (B)."
+        },
+        {
+          "title": "How to remember it",
+          "body": "The **message** lives modulo $n$, the **exponents** modulo $\\phi(n)$."
         }
       ],
       "answer": {
@@ -4129,12 +4329,20 @@
       ],
       "steps": [
         {
-          "title": "Undetected errors",
-          "body": "Received $= T(x)+E(x)$ with $G \\mid T$. The error escapes iff $G(x) \\mid E(x)$."
+          "title": "When is an error missed?",
+          "body": "The receiver divides by $G(x)$. An error $E(x)$ is missed only if $G(x)$ divides $E(x)$."
         },
         {
-          "title": "Evaluate at x = 1",
-          "body": "If $G(x) = (1+x)H(x)$ then $G(1) = 0$ (mod 2). An odd number of flipped bits means $E(1) = 1$. If $G \\mid E$ then $E(1) = G(1)Q(1) = 0$ — contradiction. So every odd-weight error is detected."
+          "title": "Put x = 1",
+          "body": "If $1 + x$ is a factor of $G$, then $G(1) = 0$ modulo $2$. If $G$ divided $E$, then $E(1)$ would be $0$ too."
+        },
+        {
+          "title": "Odd number of errors",
+          "body": "$E(x)$ has an odd number of terms, so $E(1) = 1$. So $G$ cannot divide it, and the error is found."
+        },
+        {
+          "title": "Answer",
+          "body": "$1 + x$ must be a factor of $G(x)$: option (C). Option (B) is the condition for finding all double errors."
         }
       ],
       "answer": {
@@ -4289,12 +4497,20 @@
       ],
       "steps": [
         {
-          "title": "Sectors per cylinder",
-          "body": "One cylinder holds $20 \\times 63 = 1260$ sectors (10 platters × 2 surfaces = 20 surfaces), one track holds 63."
+          "title": "Order of numbering",
+          "body": "Sectors are numbered along a track first, then over the surfaces of the cylinder, then to the next cylinder."
         },
         {
-          "title": "Convert ⟨400, 16, 29⟩",
-          "body": "$400 \\times 1260 = 504000$\n\n$16 \\times 63 = 1008$\n\n$504000 + 1008 + 29 = 505037$."
+          "title": "Sizes",
+          "body": "A track has $63$ sectors. A cylinder has $10 \\times 2 = 20$ surfaces, so $20 \\times 63 = 1260$ sectors."
+        },
+        {
+          "title": "Sectors before ⟨400, 16, 29⟩",
+          "body": "$400$ full cylinders: $400 \\times 1260 = 504000$. Then $16$ full tracks: $16 \\times 63 = 1008$. Then $29$ sectors."
+        },
+        {
+          "title": "Add",
+          "body": "$504000 + 1008 + 29 = 505037$, option (C). Numbering starts at $0$, so nothing more is added."
         }
       ],
       "answer": {
@@ -4339,12 +4555,24 @@
       ],
       "steps": [
         {
-          "title": "Cylinder",
-          "body": "One cylinder holds $20 \\times 63 = 1260$ sectors (10 platters × 2 surfaces = 20 surfaces), one track holds 63. $1039 < 1260$, so $c = 0$ and the remainder is 1039."
+          "title": "Sizes",
+          "body": "One track has $63$ sectors. One cylinder has $20$ surfaces: $20 \\times 63 = 1260$ sectors."
         },
         {
-          "title": "Surface and sector",
-          "body": "$1039 \\div 63$: $16 \\times 63 = 1008$, remainder $1039 - 1008 = 31$. So $h = 16$, $s = 31$ → ⟨0, 16, 31⟩."
+          "title": "Cylinder",
+          "body": "$1039 < 1260$, so $c = 0$."
+        },
+        {
+          "title": "Surface",
+          "body": "$1039 / 63$ is $16$ and a bit: $16 \\times 63 = 1008$, so $h = 16$."
+        },
+        {
+          "title": "Sector",
+          "body": "$1039 - 1008 = 31$, so $s = 31$."
+        },
+        {
+          "title": "Answer",
+          "body": "$\\langle 0, 16, 31 \\rangle$, option (C). No $-1$ is needed, because counting starts at $0$."
         }
       ],
       "answer": {
@@ -4389,12 +4617,20 @@
       ],
       "steps": [
         {
-          "title": "Matching last characters",
-          "body": "If $X[i-1] = Y[j-1]$ the character is in some LCS, so $\\text{expr1} = l(i-1, j-1) + 1$. Neither (A) $l(i-1,j)+1$ nor (B) $l(i,j-1)$ is this."
+          "title": "Last characters are equal",
+          "body": "The common character can end the common sub-sequence. Remove it from both: $\\text{expr1} = l(i-1, j-1) + 1$. Neither (A) nor (B) says this."
         },
         {
-          "title": "Different last characters",
-          "body": "If $X[i-1] \\ne Y[j-1]$ at least one of them is unused: $\\text{expr2} = \\max(l(i-1,j),\\, l(i,j-1))$ — option (C)."
+          "title": "Last characters differ",
+          "body": "They cannot both be used. Leave out the last of $X$ or the last of $Y$ and take the better: $\\text{expr2} = \\max(l(i-1, j),\\ l(i, j-1))$."
+        },
+        {
+          "title": "Answer",
+          "body": "Option (C)."
+        },
+        {
+          "title": "Why not (D)",
+          "body": "It contains $l(i, j)$ itself, so it would define the value by itself."
         }
       ],
       "answer": {
@@ -4554,12 +4790,24 @@
       ],
       "steps": [
         {
-          "title": "Suppliers",
-          "body": "Keys: $\\text{sid}$ and $(\\text{sname},\\text{city})$. FDs: $\\text{sid} \\to$ all, $(\\text{sname},\\text{city}) \\to$ all; nothing else is given. Each determinant is a superkey ⇒ BCNF."
+          "title": "Test for BCNF",
+          "body": "The left side of every dependency must contain a key."
         },
         {
-          "title": "Parts and Catalog",
-          "body": "Parts: only $\\text{pid} \\to \\text{pname}, \\text{color}$. Catalog: only $(\\text{sid},\\text{pid}) \\to \\text{cost}$. Both determinants are keys ⇒ BCNF. The whole schema is in BCNF."
+          "title": "Suppliers",
+          "body": "The keys are sid and (sname, city). Only these two determine something. Fine."
+        },
+        {
+          "title": "Parts",
+          "body": "pid $\\to$ pname, color. pid is the key. Fine."
+        },
+        {
+          "title": "Catalog",
+          "body": "(sid, pid) $\\to$ cost. The left side is the key. Fine."
+        },
+        {
+          "title": "Answer",
+          "body": "The schema is in BCNF: option (A)."
         }
       ],
       "answer": {
@@ -4714,12 +4962,16 @@
       ],
       "steps": [
         {
-          "title": "Parent–child pairs",
-          "body": "For 7 elements: $a_1 \\ge a_2, a_3$; $a_2 \\ge a_4, a_5$; $a_3 \\ge a_6, a_7$."
+          "title": "Rule of a max-heap",
+          "body": "Each parent is at least as large as its children. In an array that starts at position $1$, the children of position $i$ are at $2i$ and $2i + 1$."
         },
         {
-          "title": "Check each option",
-          "body": "(A) $a_2 = 12 < a_4 = 13$ ✗.\n\n(B) $a_2 = 14 < a_4 = 16$ ✗.\n\n(C) $25 \\ge 14,16$; $14 \\ge 13,10$; $16 \\ge 8,12$ ✓.\n\n(D) $a_3 = 12 < a_7 = 16$ ✗.",
+          "title": "Pairs to test",
+          "body": "Position $1$ against $2, 3$; position $2$ against $4, 5$; position $3$ against $6, 7$."
+        },
+        {
+          "title": "Test the options",
+          "body": "(A) $12 < 13$: fails. (B) $14 < 16$: fails. (D) $12 < 16$: fails. (C) $25 \\ge 14, 16$; $14 \\ge 13, 10$; $16 \\ge 8, 12$: all hold.",
           "scene": {
             "kind": "tree",
             "root": {
@@ -4751,6 +5003,10 @@
             },
             "caption": "Option C as a tree: every parent ≥ its children"
           }
+        },
+        {
+          "title": "Answer",
+          "body": "Option (C)."
         }
       ],
       "answer": {
