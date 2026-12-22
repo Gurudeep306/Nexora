@@ -1,0 +1,293 @@
+"""Company rounds: judged problems in the shape of real hiring rounds.
+
+Grouped by the lesson they practise: the short families of service-company
+tests (patterns, digits, arrays, strings), product-company assessment problems,
+onsite follow-ups, review sets and full mock sets. Statements are written in
+our own words; no problem is said to come from a named company.
+"""
+import random
+from collections import Counter, deque
+import heapq
+from math import gcd, isqrt
+from lib import *  # noqa: F401,F403
+
+T = 'companies'
+BIG = 30000
+MOD = 10**9 + 7
+
+
+def one(x):
+    return f"{x}\n"
+
+
+def two(a, b):
+    return f"{a} {b}\n"
+
+
+# ─────────────────────────── Service-company tests ───────────────────────────
+
+
+def sol_pyramid(s):
+    n = int(s.split()[0])
+    return '\n'.join(' ' * (n - i) + '*' * (2 * i - 1) for i in range(1, n + 1))
+
+
+add('co-c-pyramid', 'Star pyramid', T, 'service-tests', 800, ['patterns', 'loops'],
+    '<p>Print a centred pyramid of stars with n rows. Row i (counting from 1) has n − i spaces, then 2i − 1 stars, and nothing after the last star.</p>',
+    '<p>One integer n (1 ≤ n ≤ 100).</p>', '<p>n lines: the pyramid.</p>', sol_pyramid,
+    samples=[one(3), one(1)], edge=[one(2), one(100)], rand=lambda: one(random.randint(1, 60)), n_rand=5,
+    viz='co-pattern-grid', viz_input={'n': '5'})
+
+
+def sol_number_triangle(s):
+    n = int(s.split()[0])
+    return '\n'.join(' '.join(str(k) for k in range(1, i + 1)) for i in range(1, n + 1))
+
+
+add('co-c-number-triangle', 'Counting triangle', T, 'service-tests', 800, ['patterns', 'loops'],
+    '<p>Print n rows. Row i holds the numbers 1, 2, …, i separated by single spaces.</p>',
+    '<p>One integer n (1 ≤ n ≤ 100).</p>', '<p>n lines.</p>', sol_number_triangle,
+    samples=[one(4)], edge=[one(1), one(100)], rand=lambda: one(random.randint(1, 60)), n_rand=5)
+
+
+def sol_hollow(s):
+    n = int(s.split()[0])
+    rows = []
+    for i in range(n):
+        if i in (0, n - 1):
+            rows.append('*' * n)
+        else:
+            rows.append('*' + ' ' * (n - 2) + '*')
+    return '\n'.join(rows)
+
+
+add('co-c-hollow-square', 'Hollow square', T, 'service-tests', 800, ['patterns', 'loops'],
+    '<p>Print an n × n square whose border is made of stars and whose inside is spaces.</p>',
+    '<p>One integer n (1 ≤ n ≤ 100).</p>', '<p>n lines of n characters.</p>', sol_hollow,
+    samples=[one(4), one(1)], edge=[one(2), one(3), one(100)], rand=lambda: one(random.randint(1, 60)), n_rand=5)
+
+
+def sol_floyd(s):
+    n = int(s.split()[0])
+    out, k = [], 1
+    for i in range(1, n + 1):
+        out.append(' '.join(str(k + j) for j in range(i)))
+        k += i
+    return '\n'.join(out)
+
+
+add('co-c-floyd', 'Floyd\'s triangle', T, 'service-tests', 900, ['patterns', 'loops'],
+    '<p>Print n rows of consecutive numbers starting from 1: row i holds the next i numbers, separated by single spaces.</p>',
+    '<p>One integer n (1 ≤ n ≤ 100).</p>', '<p>n lines.</p>', sol_floyd,
+    samples=[one(4)], edge=[one(1), one(100)], rand=lambda: one(random.randint(1, 60)), n_rand=5)
+
+
+def sol_digit_sum(s):
+    return str(sum(int(d) for d in s.split()[0]))
+
+
+add('co-c-digit-sum', 'Sum of digits', T, 'service-tests', 800, ['math', 'digits'],
+    '<p>Print the sum of the decimal digits of n.</p>',
+    '<p>One integer n (0 ≤ n ≤ 10<sup>18</sup>).</p>', '<p>The digit sum.</p>', sol_digit_sum,
+    samples=[one(40719), one(0)], edge=[one(7), one(10**18), one(999999999999999999)],
+    rand=lambda: one(random.randint(0, 10**random.randint(1, 18))), n_rand=8, viz='co-digits')
+
+
+def sol_reverse_number(s):
+    return str(int(s.split()[0][::-1]))
+
+
+add('co-c-reverse-number', 'Reverse a number', T, 'service-tests', 800, ['math', 'digits'],
+    '<p>Print the digits of n in reverse order, as a number (so leading zeros of the result are dropped: 4730 becomes 374).</p>',
+    '<p>One integer n (0 ≤ n &lt; 10<sup>18</sup>).</p>', '<p>The reversed number.</p>', sol_reverse_number,
+    samples=[one(12345), one(4730)], edge=[one(0), one(5), one(1000), one(999999999999999999), one(100000000000000001)],
+    rand=lambda: one(random.randint(0, 10**random.randint(1, 17))), n_rand=8, viz='co-digits', viz_input={'n': '4730'})
+
+
+def sol_pal_number(s):
+    t = s.split()[0]
+    return 'YES' if t == t[::-1] else 'NO'
+
+
+def gen_pal():
+    if random.random() < 0.5:
+        h = str(random.randint(1, 10**random.randint(1, 8)))
+        return one(int(h + h[::-1][random.randint(0, 1):]))
+    return one(random.randint(0, 10**random.randint(1, 17)))
+
+
+add('co-c-palindrome-number', 'Palindrome number', T, 'service-tests', 800, ['math', 'digits'],
+    '<p>A number is a palindrome if it reads the same from both ends. Print <code>YES</code> if n is one, else <code>NO</code>.</p>',
+    '<p>One integer n (0 ≤ n &lt; 10<sup>18</sup>).</p>', '<p><code>YES</code> or <code>NO</code>.</p>', sol_pal_number,
+    samples=[one(12321), one(4730)], edge=[one(0), one(7), one(10), one(11), one(1000000000000000001 // 10)],
+    rand=gen_pal, n_rand=8, viz='co-digits')
+
+
+def is_arm(n):
+    t = str(n)
+    return n == sum(int(d) ** len(t) for d in t)
+
+
+def sol_armstrong(s):
+    return 'YES' if is_arm(int(s.split()[0])) else 'NO'
+
+
+ARMS = [n for n in range(1, 10**6) if is_arm(n)] + [9926315, 24678050, 24678051, 88593477, 146511208, 472335975, 534494836, 912985153]
+
+
+add('co-c-armstrong', 'Armstrong number', T, 'service-tests', 900, ['math', 'digits'],
+    '<p>A number with k digits is an Armstrong number if the sum of its digits, each raised to the power k, equals the number itself (153 = 1³ + 5³ + 3³). Print <code>YES</code> or <code>NO</code>.</p>',
+    '<p>One integer n (1 ≤ n ≤ 10<sup>9</sup>).</p>', '<p><code>YES</code> or <code>NO</code>.</p>', sol_armstrong,
+    samples=[one(153), one(154)], edge=[one(1), one(9), one(10), one(9474), one(912985153), one(10**9)],
+    rand=lambda: one(random.choice(ARMS) if random.random() < 0.5 else random.randint(1, 10**9)), n_rand=8)
+
+
+def sol_arm_range(s):
+    a, b = ints(s)[:2]
+    r = [x for x in ARMS if a <= x <= b]
+    return fmt(r) if r else '-1'
+
+
+add('co-c-armstrong-range', 'Armstrong numbers in a range', T, 'service-tests', 1000, ['math', 'digits', 'brute force'],
+    '<p>Print every Armstrong number x with a ≤ x ≤ b, in increasing order, separated by spaces; print <code>-1</code> if there is none.</p>',
+    '<p>Two integers a and b (1 ≤ a ≤ b ≤ 10<sup>6</sup>).</p>', '<p>The numbers, or −1.</p>', sol_arm_range,
+    samples=[two(100, 1000), two(10, 100)], edge=[two(1, 1), two(1, 10**6), two(9475, 54747), two(10**6, 10**6)],
+    rand=lambda: (lambda a: two(a, random.randint(a, min(10**6, a + random.choice([100, 10**4, 10**6])))))(random.randint(1, 10**6)), n_rand=8)
+
+
+def is_prime(n):
+    if n < 2:
+        return False
+    if n % 2 == 0:
+        return n == 2
+    i = 3
+    while i * i <= n:
+        if n % i == 0:
+            return False
+        i += 2
+    return True
+
+
+def sol_prime(s):
+    return 'YES' if is_prime(int(s.split()[0])) else 'NO'
+
+
+BIGPRIMES = [999999999989, 1000000000039 - 40, 999999000001, 1000000007, 998244353]
+
+
+add('co-c-prime-check', 'Is it prime?', T, 'service-tests', 900, ['math', 'primes'],
+    '<p>Print <code>YES</code> if n is prime, else <code>NO</code>. Checking divisors up to √n is enough.</p>',
+    '<p>One integer n (1 ≤ n ≤ 10<sup>12</sup>).</p>', '<p><code>YES</code> or <code>NO</code>.</p>', sol_prime,
+    samples=[one(97), one(91)], edge=[one(1), one(2), one(4), one(999999999989), one(999966000289), one(10**12)],
+    rand=lambda: one(random.choice([random.randint(1, 10**6), random.choice(BIGPRIMES), random.randint(1, 10**12)])), n_rand=8)
+
+
+_SIEVE = bytearray([1]) * (10**6 + 1)
+_SIEVE[0] = _SIEVE[1] = 0
+for _i in range(2, 1001):
+    if _SIEVE[_i]:
+        _SIEVE[_i * _i::_i] = bytearray(len(range(_i * _i, 10**6 + 1, _i)))
+_PI = [0] * (10**6 + 1)
+_c = 0
+for _i in range(10**6 + 1):
+    _c += _SIEVE[_i]
+    _PI[_i] = _c
+
+
+def sol_primes_range(s):
+    v = ints(s)
+    q = v[0]
+    return '\n'.join(str(_PI[v[2 + 2 * i]] - _PI[v[1 + 2 * i] - 1]) for i in range(q))
+
+
+def gen_prange(q, hi):
+    out = []
+    for _ in range(q):
+        a = random.randint(1, hi)
+        out.append(f"{a} {random.randint(a, hi)}")
+    return f"{q}\n" + '\n'.join(out) + '\n'
+
+
+add('co-c-primes-range', 'Primes between a and b', T, 'service-tests', 1100, ['math', 'sieve', 'prefix sums'],
+    '<p>Answer q questions: how many primes x satisfy a ≤ x ≤ b? With up to 10<sup>5</sup> questions, testing each number again is too slow; sieve once.</p>',
+    '<p>The first line holds q (1 ≤ q ≤ 10<sup>5</sup>). Then q lines with a and b (1 ≤ a ≤ b ≤ 10<sup>6</sup>).</p>',
+    '<p>One count per line.</p>', sol_primes_range,
+    samples=['3\n1 10\n10 20\n24 28\n'], edge=['1\n1 1\n', '1\n2 2\n', '1\n1 1000000\n'],
+    rand=lambda: gen_prange(random.randint(1, 50), random.choice([100, 10**6])), n_rand=8,
+    large=lambda: gen_prange(20000, 10**6))
+
+
+def sol_gcd_lcm(s):
+    a, b = ints(s)[:2]
+    g = gcd(a, b)
+    return f"{g} {a // g * b}"
+
+
+add('co-c-gcd-lcm', 'GCD and LCM', T, 'service-tests', 900, ['math', 'gcd'],
+    '<p>Print the greatest common divisor and the least common multiple of a and b.</p>',
+    '<p>Two integers a and b (1 ≤ a, b ≤ 10<sup>9</sup>).</p>', '<p>The GCD and the LCM, separated by a space.</p>', sol_gcd_lcm,
+    samples=[two(12, 18), two(7, 13)], edge=[two(1, 1), two(10**9, 10**9), two(10**9, 999999999), two(1, 10**9)],
+    rand=lambda: two(random.randint(1, 10**random.randint(1, 9)), random.randint(1, 10**random.randint(1, 9))), n_rand=8)
+
+
+def sol_fact_zeros(s):
+    n = int(s.split()[0])
+    z = 0
+    while n:
+        n //= 5
+        z += n
+    return str(z)
+
+
+add('co-c-factorial-zeros', 'Zeros at the end of n!', T, 'service-tests', 1100, ['math'],
+    '<p>Print how many zeros n! ends with. n is far too large to compute n! itself.</p>',
+    '<p>One integer n (0 ≤ n ≤ 10<sup>18</sup>).</p>', '<p>The number of trailing zeros.</p>', sol_fact_zeros,
+    samples=[one(10), one(25)], edge=[one(0), one(4), one(5), one(10**18)],
+    rand=lambda: one(random.randint(0, 10**random.randint(1, 18))), n_rand=8)
+
+
+def sol_fib(s):
+    n = int(s.split()[0])
+    a, b = 0, 1
+    for _ in range(n):
+        a, b = b, (a + b) % MOD
+    return str(a)
+
+
+add('co-c-fibonacci-mod', 'Fibonacci, modulo', T, 'service-tests', 900, ['math', 'dp'],
+    '<p>F(0) = 0, F(1) = 1 and F(n) = F(n − 1) + F(n − 2). Print F(n) modulo 10<sup>9</sup> + 7.</p>',
+    '<p>One integer n (0 ≤ n ≤ 10<sup>6</sup>).</p>', '<p>F(n) mod 1000000007.</p>', sol_fib,
+    samples=[one(10), one(0)], edge=[one(1), one(2), one(90), one(10**6)],
+    rand=lambda: one(random.randint(0, 10**random.randint(1, 6))), n_rand=6)
+
+
+def sol_perfect(s):
+    n = int(s.split()[0])
+    if n < 2:
+        return 'NO'
+    t, i = 1, 2
+    while i * i <= n:
+        if n % i == 0:
+            t += i
+            if i != n // i:
+                t += n // i
+        i += 1
+    return 'YES' if t == n else 'NO'
+
+
+add('co-c-perfect-number', 'Perfect number', T, 'service-tests', 1000, ['math', 'divisors'],
+    '<p>A number is perfect if it equals the sum of its divisors other than itself (28 = 1 + 2 + 4 + 7 + 14). Print <code>YES</code> or <code>NO</code>.</p>',
+    '<p>One integer n (1 ≤ n ≤ 10<sup>12</sup>).</p>', '<p><code>YES</code> or <code>NO</code>.</p>', sol_perfect,
+    samples=[one(28), one(12)], edge=[one(1), one(6), one(8128), one(33550336), one(8589869056), one(10**12)],
+    rand=lambda: one(random.choice([6, 28, 496, 8128, random.randint(1, 10**6), random.randint(1, 10**12)])), n_rand=8)
+
+
+def sol_binary(s):
+    return bin(int(s.split()[0]))[2:]
+
+
+add('co-c-to-binary', 'Decimal to binary', T, 'service-tests', 800, ['math', 'number bases'],
+    '<p>Print n in binary, without leading zeros (0 is printed as <code>0</code>).</p>',
+    '<p>One integer n (0 ≤ n ≤ 10<sup>18</sup>).</p>', '<p>The binary digits.</p>', sol_binary,
+    samples=[one(13), one(0)], edge=[one(1), one(2), one(1023), one(1024), one(10**18)],
+    rand=lambda: one(random.randint(0, 10**random.randint(1, 18))), n_rand=8)
