@@ -108,12 +108,14 @@
 .rx-four .am-side-name span { font-weight: 500; color: var(--text-2); }
 
 /* the reader's own expression */
+/* An auto column would grow to its widest child and pass the edge on a small phone. */
+.am.rx-fig { grid-template-columns: minmax(0, 1fr); }
 .rx-fig .am-vary { row-gap: 10px; }
 .rx-fig .am-seg { flex-wrap: wrap; max-width: 100%; }
 .rx-fig .am-seg button { white-space: nowrap; }
 .rx-own { display: flex; flex-wrap: wrap; align-items: center; gap: 8px; margin-bottom: 18px; }
 .rx-own label { display: inline-flex; align-items: center; gap: 8px; min-width: 0; font-size: 14px; color: var(--text-2); }
-.rx-own .am-input { width: 11em; max-width: 100%; }
+.rx-own .am-input { flex: 0 1 11em; width: 11em; max-width: 100%; }
 .rx-ask .am-actions { align-items: end; }
 .rx-ask .am-input { width: 100%; max-width: 26em; height: 44px; font-size: 17px; }
 .rx-ask textarea.am-input { height: auto; padding: 10px 12px; line-height: 1.6; resize: vertical; }
