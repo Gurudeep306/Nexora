@@ -66,7 +66,7 @@ function Shown({ spec }: { spec: PatternSpec & Scene }) {
       )}
       <Figure
         lesson={lesson}
-        caption={spec.hint ?? ''}
+        caption={scene.scene === 'edit' && scene.op === 'repeat' ? '' : (spec.hint ?? '')}
         width="wide"
         start={RESTS_AT_END.includes(scene.scene) ? frames.length - 1 : 0}
         autoplay={asked && needsWord(scene)}
