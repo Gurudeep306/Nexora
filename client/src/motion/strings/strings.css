@@ -40,7 +40,7 @@
 .st-side[data-now] { color: var(--fig-accent); }
 .st-made { visibility: hidden; }
 .st-made[data-on] { visibility: visible; }
-.st-gap { justify-self: stretch; min-width: 90px; height: 28px; border-radius: 6px; background: repeating-linear-gradient(135deg, var(--fig-faint) 0 1px, transparent 1px 7px); }
+.st-gap { justify-self: stretch; min-width: 90px; border-top: 1px solid var(--fig-quiet); }
 .st-result { display: flex; flex-wrap: wrap; align-items: center; justify-content: center; gap: 6px 12px; min-height: 28px; visibility: hidden; }
 .st-result[data-on] { visibility: visible; }
 
