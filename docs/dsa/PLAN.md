@@ -226,7 +226,7 @@ lessons keep their old page id where the lesson still exists.
 | 14 | Merge, quick and counting sort | planned |
 | 15 | Binary search | planned |
 | 16 | Intervals and sweep line | planned |
-| 17 | Linked lists | planned (old version live) |
+| 17 | Linked lists | done: 14 lessons (13 + chapter test), 36 animations, 130 quiz questions, 48 judged problems |
 | 18 | Stacks | planned |
 | 19 | Queues and deques | planned |
 | 20 | Design problems | planned |
