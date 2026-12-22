@@ -37,7 +37,7 @@ $\hat\delta(q, w)$ is the set of live states after the whole string $w$, startin
 
 ε-moves add comfort, not power. Every ε-NFA has an NFA without ε and a DFA for the same language.
 
-## ε-closure and δ̂ on a string
+## The live set, with ε-arrows
 
 **Spot it:** a transition table with an ε column, and “$\hat\delta(q, w)$ is…”.
 
@@ -78,7 +78,7 @@ $\hat\delta(p, ab) = \{q, s\}$
 :::
 ::::
 
-:::pyq{id="cse-2017-2-cs-39" view="row" title="δ̂(q₂, aba) from a table" tests="ex-hat,trap-close" depth="quick"}
+:::pyq{id="cse-2017-2-cs-39" view="row" title="After aba, starting from q₂" tests="ex-hat,trap-close" depth="quick"}
 :::
 :::practice{id="nx-toc-03-02-q01" view="row" title="The size of one closure" depth="quick"}
 :::
@@ -127,13 +127,12 @@ Never change the old arrows. Add ε-arrows, and move the double rings.
 :::machine{#fig-join spec="toc-03-join" depth="quick"}
 :::
 
-**Rule:**
+**Rule:** what each join adds.
 
-| Join | New states | New ε-arrows | Double rings |
-|---|:-:|---|---|
-| Union | 1 | new start to both old starts | all stay |
-| Concatenation | 0 | each ring of the first to the start of the second | only the second machine's |
-| Star | 1 | new start to the old start, each ring back to it | all stay, and the new start |
+- **Union:** a new start with ε to both old starts. All rings stay.
+- **Concatenation:** no new state. ε from each ring of the first machine to the start of the second. Only
+  the second machine keeps its rings.
+- **Star:** a new accepting start with ε to the old start, and ε from each ring back to the old start.
 
 ::::example{#ex-join level="medium" title="When the first part may be empty" depth="quick"}
 M has one accepting state p with a loop on a. N has one accepting state q with a loop on b. Build a

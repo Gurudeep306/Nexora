@@ -48,4 +48,4 @@ Every file has `kind`, `title`, `hint` and the fields below. Machines are writte
 
 **A new construction** needs a story, a case in `tell`, its fields in `FIELDS`, and a rule tested by brute force in
 `tests/nfa-constructions.test.js`. That test also checks every setting a student can reach: panes in step with the
-text, and a clean picture at 292 px and 640 px.
+text, and a clean picture at 254 px (the reader on a 360 px phone), 292 px and 640 px.

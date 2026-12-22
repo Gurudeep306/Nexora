@@ -210,7 +210,7 @@ A chain of 4 accepting states, with a and b on every arrow, does it.
 :::
 
 :::answer
-4. A complete DFA needs 5, because it must also draw the dead state.
+4 states. A complete DFA needs 5, because it must also draw the dead state.
 :::
 ::::
 

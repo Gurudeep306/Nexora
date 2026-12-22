@@ -150,7 +150,7 @@ test('every setting of every figure tells a story with matching panes, in 3 to 9
   }
 });
 
-test('every picture a student can reach is clean at 292 px and at 640 px', async () => {
+test('every picture a student can reach is clean at 254 px (the reader on a 360 px phone), 292 px and 640 px', async () => {
   const { everyKnob, tell, firstKnobs } = await load('nfa/spec.ts');
   const { layoutMachine, layoutProblems } = await load('automata/layout.ts');
   const { strings } = await load('nfa/rules.ts');
@@ -159,7 +159,7 @@ test('every picture a student can reach is clean at 292 px and at 640 px', async
     for (const p of story.panes) {
       if (p.kind !== 'machine') continue;
       // On a wide screen a pane is half the figure unless it is marked wide.
-      for (const w of [292, p.wide || story.panes.length === 1 ? 640 : 304]) for (const x of layoutProblems(layoutMachine(p.machine, w), w)) bad.add(`${name} (${p.name ?? 'machine'}) at ${w}: ${x}`);
+      for (const w of [254, 292, p.wide || story.panes.length === 1 ? 640 : 304]) for (const x of layoutProblems(layoutMachine(p.machine, w), w)) bad.add(`${name} (${p.name ?? 'machine'}) at ${w}: ${x}`);
     }
   };
   for (const [name, s] of specs) {

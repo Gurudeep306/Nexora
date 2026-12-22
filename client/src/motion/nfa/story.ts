@@ -504,7 +504,7 @@ export function insideStory(a: { name: string; machine: Machine }, b: { name: st
   steps.push(found === null ? { title: 'Every pair is checked', text: `There are only ${pairs.length} pairs to reach, and none is bad.`, result: `Yes: everything the first accepts, the second accepts too.` } : { title: 'One bad pair is enough', text: `The string ${show(found)} is the counterexample.`, result: `No: the first language is not inside the second.` })
   frames.forEach((f) => f.push({ title: '' }))
   rows.push([...done])
-  return { steps, rest: 'first', panes: [{ kind: 'machine', name: a.name, machine: a.machine, frames: frames[0] }, { kind: 'machine', name: b.name, machine: b.machine, frames: frames[1] }, { kind: 'table', name: 'Pairs', head: ['String', 'Pair', 'In the first', 'In the second'], frames: rows, wide: true, mono: true }] }
+  return { steps, rest: 'first', panes: [{ kind: 'machine', name: a.name, machine: a.machine, frames: frames[0] }, { kind: 'machine', name: b.name, machine: b.machine, frames: frames[1] }, { kind: 'table', name: 'Pairs', head: ['String', 'Pair', 'First', 'Second'], frames: rows, wide: true, mono: true }] }
 }
 
 /* ── The smallest DFA ────────────────────────────────────────────────── */

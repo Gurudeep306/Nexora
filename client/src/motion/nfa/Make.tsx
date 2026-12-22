@@ -109,12 +109,12 @@ export function MakeNfa({ spec }: { spec: Extract<ConstructSpec, { kind: 'make-n
           <thead>
             <tr>
               <th scope="col">From</th>
+              <th scope="col">Accept</th>
               {symbols.map((c) => (
                 <th key={c} scope="col">
                   on {c}
                 </th>
               ))}
-              <th scope="col">Accept</th>
             </tr>
           </thead>
           <tbody>
@@ -124,6 +124,11 @@ export function MakeNfa({ spec }: { spec: Extract<ConstructSpec, { kind: 'make-n
                   {i ? '' : '→ '}
                   {q}
                 </th>
+                <td>
+                  <button type="button" className="am-cellbtn" data-on={accept.includes(q) || undefined} data-empty={!accept.includes(q) || undefined} aria-pressed={accept.includes(q)} aria-label={`${q} accepts`} onClick={() => (clear(), setAccept(flip(accept, q)))}>
+                    {accept.includes(q) ? '✓' : '·'}
+                  </button>
+                </td>
                 {symbols.map((c) => (
                   <td key={c}>
                     <span className="nf-targets" role="group" aria-label={`From ${q} on ${c}`}>
@@ -138,11 +143,6 @@ export function MakeNfa({ spec }: { spec: Extract<ConstructSpec, { kind: 'make-n
                     </span>
                   </td>
                 ))}
-                <td>
-                  <button type="button" className="am-cellbtn" data-on={accept.includes(q) || undefined} data-empty={!accept.includes(q) || undefined} aria-pressed={accept.includes(q)} aria-label={`${q} accepts`} onClick={() => (clear(), setAccept(flip(accept, q)))}>
-                    {accept.includes(q) ? '✓' : '·'}
-                  </button>
-                </td>
               </tr>
             ))}
           </tbody>

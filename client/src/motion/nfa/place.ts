@@ -22,7 +22,7 @@ const roughness = (l: MachineLayout) => l.edges.reduce((n, e) => n + (e.loop ? 0
 const memo = new Map<string, Machine>()
 
 /** The same machine with every state given a place. */
-export function place(m: Machine, widths = [292, 560]): Machine {
+export function place(m: Machine, widths = [254, 292, 560]): Machine {
   const key = JSON.stringify([m, widths])
   const known = memo.get(key)
   if (known) return known

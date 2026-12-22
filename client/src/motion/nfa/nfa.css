@@ -51,6 +51,7 @@
 @container (max-width: 560px) {
   .nf-panes { grid-template-columns: minmax(0, 1fr); gap: 20px; }
   .nf-table :is(th, td) { padding-right: 12px; }
+  .nf .nf-seg button { padding-inline: 10px; }
 }
 @media (pointer: coarse) {
   .nf-targets button { min-width: 36px; height: 44px; }

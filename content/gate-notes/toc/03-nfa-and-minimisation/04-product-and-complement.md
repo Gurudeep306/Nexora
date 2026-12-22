@@ -38,7 +38,7 @@ Start from the pair of start states. For each symbol move both parts. Add a pair
 :::machine{#fig-product spec="toc-03-product" depth="quick"}
 :::
 
-**Rule:** at most $m \cdot n$ pairs. The arrows are the same for all three. Only the rings change:
+**Rule:** at most $m \cdot n$ pairs. The arrows are the same for all three languages. Only the rings change.
 
 | Language | A pair accepts when |
 |---|---|
