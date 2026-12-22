@@ -1,4 +1,5 @@
 import { useEffect, useState } from 'react'
+import { POINTS } from './points'
 import { useReducedMotion } from 'motion/react'
 import { Check, X } from '@/components/icon/lucide'
 import { Icon } from '@/components/icon/Icon'
@@ -91,7 +92,7 @@ function BreakIt({ b, lang, title, say, stdin }: { b: PackBreak; lang: PlLang; t
                   <Icon icon={at === 'fixed' ? Check : X} size={16} /> {at === 'fixed' ? 'Fixed' : WHAT[b.kind]}
                 </p>
               )}
-              <pre className="plb-out" tabIndex={0} aria-label={at === 'fixed' ? 'Output' : 'What it says'}>
+              <pre className="plb-out" data-points={POINTS.test(shown.join('\n')) || undefined} tabIndex={0} aria-label={at === 'fixed' ? 'Output' : 'What it says'}>
                 {shown.join('\n') || (over ? '(nothing printed)' : ' ')}
               </pre>
               {over && at === 'broken' && (
