@@ -34,11 +34,11 @@ is not regular, the language was not regular either.
 ::::example{#ex-sieve level="gate" title="Find the sieve" depth="quick"}
 Show that $L = \{w \in \{a,b\}^* : n_a(w) = 3\,n_b(w)\}$ is not regular.
 
-:::step{why="In L the letters come in any order. Force one order."}
+:::step{why="In L the letters come in any order, and the sieve forces one."}
 Intersect with $a^*b^*$.
 :::
 
-:::step{why="Now write what is left with exponents."}
+:::step{why="Only the exponents are left, and they still depend on each other."}
 $L \cap a^*b^* = \{a^{3n}b^n : n \ge 0\}$. It compares two free counts: not regular.
 :::
 
@@ -58,7 +58,7 @@ Intersect with $a^*b^*$. For strings of the form $ww$ use $a^*ba^*b$. Then read 
 ::::example{#ex-sieve-more view="row" level="easy" title="More a’s than b’s, any order" adds="an inequality in any order" depth="quick"}
 $L$ = strings with more a’s than b’s. Which sieve, and what is left?
 
-:::step{why="Force the order."}
+:::step{why="The sieve lets only sorted strings through, and the condition on the counts stays."}
 $L \cap a^*b^* = \{a^nb^m : n > m\}$.
 :::
 
@@ -73,11 +73,11 @@ Two free counts are compared: **not regular**, so $L$ is not either.
 ::::example{#ex-sieve-pal view="row" level="medium" title="Palindromes" adds="let exactly one marker through" depth="quick"}
 Show with a sieve that the palindromes over $\{a,b\}$ are not regular.
 
-:::step{why="Allow exactly one b."}
-$L \cap a^*ba^*$: the b must stand in the middle.
+:::step{why="With exactly one b, the b must stand in the middle."}
+Intersect with $a^*ba^*$.
 :::
 
-:::step{why="Read off the exponents."}
+:::step{why="Both sides of the b then have the same length."}
 $\{a^nba^n\}$.
 :::
 
@@ -92,12 +92,12 @@ $\{a^nba^n\}$.
 ::::example{#ex-sieve-brackets view="row" level="gate" title="Balanced brackets" adds="recognise the shape under other letters" depth="quick"}
 Write a for an opening and b for a closing bracket. Which sieve shows that the balanced strings are not regular?
 
-:::step{why="Let all opening brackets come first."}
+:::step{why="This sieve lets a string through only if all opening brackets come first."}
 Intersect with $a^*b^*$.
 :::
 
-:::step{why="What is balanced there?"}
-As many closing as opening brackets: $a^nb^n$.
+:::step{why="Then balanced means as many closing as opening brackets."}
+What is left is $a^nb^n$.
 :::
 
 :::answer
@@ -108,11 +108,11 @@ $a^*b^*$, and the brackets are **not regular**.
 ::::example{#ex-sieve-complement view="row" level="gate" title="Complement first, then the sieve" adds="sometimes the complement is faster than a sieve" depth="quick"}
 $L = \{a,b\}^* - \{a^nb^n\}$. Someone tries $L \cap a^*b^*$. Is there a faster way?
 
-:::step{why="What does the sieve give?"}
-$\{a^nb^m : n \ne m\}$. That is not regular, but it needs one more step to see it.
+:::step{why="The sieve works, but it needs one more step to see that the result is hard."}
+It leaves $\{a^nb^m : n \ne m\}$.
 :::
 
-:::step{why="L is written as a complement."}
+:::step{why="L is written as a complement, so take the complement back."}
 Its complement is $a^nb^n$: not regular, done.
 :::
 
@@ -145,7 +145,7 @@ not regular for sure.
 ::::example{#ex-mix level="gate" title="ε opens the door" depth="quick"}
 $A = \{a^nb^n : n \ge 0\}$ is not regular. Is $A \cdot \{a,b\}^*$ regular?
 
-:::step{why="Look for the shortest string of A."}
+:::step{why="For n = 0 the string of A is empty."}
 $\varepsilon \in A$.
 :::
 
@@ -188,7 +188,7 @@ The union is **regular**, the intersection is **not**.
 ::::example{#ex-mix-minus view="row" level="medium" title="Difference" adds="the difference of two hard languages" depth="quick"}
 $A$ and $B$ are not regular. Can $A - B$ be regular?
 
-:::step{why="Take the simplest case, B = A."}
+:::step{why="B may be A itself, and then nothing is left."}
 $A - A = \varnothing$.
 :::
 
@@ -200,11 +200,11 @@ $A - A = \varnothing$.
 ::::example{#ex-mix-with-regular view="row" level="gate" title="One of them is regular" adds="one regular partner, and the operation that never hides" depth="quick"}
 $R$ is regular, $N$ is not. Which **can** be regular: $R \cup N$, $R \cap N$, $RN$? Can $R \oplus N$?
 
-:::step{why="Hide N."}
+:::step{why="A regular partner can swallow N completely."}
 $\Sigma^* \cup N = \Sigma^*$, $\varnothing \cap N = \varnothing$, $\varnothing N = \varnothing$.
 :::
 
-:::step{why="This one can be undone."}
+:::step{why="Doing it twice cancels, so N would come back as a regular language."}
 If $R \oplus N$ were regular, so would $R \oplus (R \oplus N) = N$ be.
 :::
 
@@ -219,12 +219,12 @@ The first three **can**. $R \oplus N$ **never** is.
 ::::example{#ex-mix-star view="row" level="gate" title="The star of a hard language" adds="the star does not help with two letters" depth="quick"}
 $A = \{a^nb^n : n \ge 0\}$. Is $A^*$ regular?
 
-:::step{why="A star often helps with one letter. Here there are two."}
-Try a sieve that allows only one block.
+:::step{why="The star of a language with one letter is always regular. This one has two."}
+Use a sieve that allows only one block: $a^*b^*$.
 :::
 
-:::step{why="Cut with a*b*."}
-$A^* \cap a^*b^* = \{a^nb^n\}$: a second block would put an a after a b.
+:::step{why="A second block would put an a after a b."}
+$A^* \cap a^*b^* = \{a^nb^n\}$.
 :::
 
 :::answer
@@ -253,11 +253,11 @@ $g$, neither dividing the other, the smallest DFA has $\frac{(x-g)(y-g)}{g} + 1$
 ::::example{#ex-tiles level="gate" title="Blocks of 6 and 8" depth="quick"}
 How many states has the smallest DFA of $(a^6 + a^8)^*$?
 
-:::step{why="Find the greatest common divisor first."}
+:::step{why="6 and 8 share the divisor 2, and the lengths then move in steps of 2."}
 $g = 2$, and neither 6 nor 8 divides the other.
 :::
 
-:::step{why="Put the numbers in the rule."}
+:::step{why="This is the rule (x − g)(y − g)/g + 1."}
 $\frac{4 \cdot 6}{2} + 1 = 13$.
 :::
 
@@ -277,11 +277,11 @@ For blocks of $x$ and $y$ it is $xy - x - y$. Every larger length can be made.
 ::::example{#ex-tiles-23 view="row" level="easy" title="Blocks of 2 and 3" adds="only one length is missing" depth="quick"}
 How many states has the smallest DFA of $(aa + aaa)^*$?
 
-:::step{why="Which lengths are missing?"}
-Only 1.
+:::step{why="2 + 2, 2 + 3, 3 + 3 and so on reach every length from 2."}
+Only the length 1 is missing.
 :::
 
-:::step{why="Use the rule."}
+:::step{why="The rule for two lengths without a common divisor is (x − 1)(y − 1) + 1."}
 $1 \cdot 2 + 1 = 3$.
 :::
 
@@ -311,7 +311,7 @@ The language is $(aaa)^*$.
 ::::example{#ex-tiles-58 view="row" level="gate" title="Blocks of 5 and 8" adds="the longest missing string and the states together" depth="quick"}
 $L = (a^5 + a^8)^*$. The longest string not in $L$, and the number of states?
 
-:::step{why="No common divisor."}
+:::step{why="5 and 8 have no common divisor, so the longest gap is xy − x − y."}
 $5 \cdot 8 - 5 - 8 = 27$.
 :::
 
@@ -334,7 +334,7 @@ $L = \{a^3, a^5, a^7, a^9, \ldots\}$. How many states has the smallest DFA of $L
 Every odd number from 9 on is a smaller odd block plus 3 + 3. So 3, 5 and 7 are enough.
 :::
 
-:::step{why="Fill the line."}
+:::step{why="Two 3s make a 6, and 3 + 5 makes an 8. From there on nothing is missing."}
 0, 3, 5, 6, 7, 8, … Only 1, 2 and 4 are missing.
 :::
 
@@ -368,7 +368,7 @@ A homomorphism replaces each letter by a fixed string. $h^{-1}(L)$: strings that
 ::::example{#ex-letters level="gate" title="Erase a letter" depth="quick"}
 Let $h(a) = a$ and $h(b) = \varepsilon$. Is $h(L)$ regular for $L = \{a^nb^n : n \ge 0\}$?
 
-:::step{why="Try a few strings."}
+:::step{why="h removes every b."}
 $ab \to a$, $aabb \to aa$. The b’s vanish.
 :::
 
@@ -392,7 +392,7 @@ Write the language with exponents and replace the letters there: $a^nb^n$ become
 ::::example{#ex-h-simple view="row" level="easy" title="Replace the letters in an expression" adds="replace letters inside an expression" depth="quick"}
 $h(a) = 00$, $h(b) = 1$. What is $h((ab)^*)$?
 
-:::step{why="Replace inside the expression and keep all operators."}
+:::step{why="The replacement goes inside the expression, and all operators stay."}
 $(00 \cdot 1)^*$.
 :::
 
@@ -407,12 +407,12 @@ $(001)^*$: **regular**.
 ::::example{#ex-h-inverse view="row" level="medium" title="Backwards" adds="a letter whose image never fits" depth="quick"}
 $L = (01)^*$, $h(a) = 01$, $h(b) = 10$. What is $h^{-1}(L)$?
 
-:::step{why="Which strings over a and b land in L?"}
-Only a’s: 01 01 01.
+:::step{why="An a writes 01, and the strings of L are rows of 01."}
+Every string of a’s lands in L.
 :::
 
-:::step{why="Can a b help?"}
-A b writes 10. After any number of 01 a 1 cannot come next.
+:::step{why="A b writes 10, and after any number of 01 a 1 cannot come next."}
+A b never helps.
 :::
 
 :::answer
@@ -426,11 +426,11 @@ $a^*$. **Regular**, as always.
 ::::example{#ex-quotient view="row" level="gate" title="Cut off one string" adds="cut off one string, or any number" depth="quick"}
 $L = a^*bb$. What is $L/\{b\}$, and what is $L/b^*$?
 
-:::step{why="Take away exactly one b at the end."}
+:::step{why="Exactly one b is taken away at the end."}
 $L/\{b\} = a^*b$.
 :::
 
-:::step{why="Now any number of b’s, also none."}
+:::step{why="Now any number of b’s may be taken away, also none."}
 What is left may be $a^*bb$, $a^*b$ or $a^*$.
 :::
 
@@ -445,16 +445,16 @@ $a^*b$, and $a^*(\varepsilon + b + bb)$.
 ::::example{#ex-h-proof view="row" level="gate" title="Use h to prove something" adds="use the inverse replacement as a proof" depth="quick"}
 Prove that $\{0^n1^m0^n : n \ge 0, m \ge 1\}$ is not regular, without pumping.
 
-:::step{why="Make the first and the last block look different."}
+:::step{why="Now the first and the last block have different letters."}
 Let $h(a) = 0$, $h(b) = 1$, $h(c) = 0$.
 :::
 
-:::step{why="Go backwards and fix the order with a sieve."}
+:::step{why="Going backwards gives a and c for each 0, and the sieve fixes their order."}
 $h^{-1}(L) \cap a^*bc^* = \{a^nbc^n\}$.
 :::
 
-:::step{why="This compares two free counts."}
-It is not regular, and both steps keep regular languages regular.
+:::step{why="Two free counts are compared, and both steps keep regular languages regular."}
+The result is not regular, so $L$ is not either.
 :::
 
 :::answer
