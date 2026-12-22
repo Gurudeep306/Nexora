@@ -1,0 +1,9 @@
+{
+ "kind": "matching",
+ "figure": "overlap",
+ "title": "Overlap two conditions",
+ "hint": "Each square is one string aⁱbʲ. Choose two conditions and an operation.",
+ "left": "i≤j",
+ "right": "i≥j",
+ "op": "∩"
+}

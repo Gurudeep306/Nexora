@@ -109,7 +109,9 @@ export function Figure({ lesson, number: given, caption, start = 0, width = 'col
     const s = Number(q.get('step'))
     return Number.isFinite(s) && s >= 1 ? Math.min(n - 1, s - 1) : 0
   }, [number, n])
-  const [step, setStep] = useState(() => Math.min(linked ?? start, n - 1))
+  const [at, setStep] = useState(() => Math.min(linked ?? start, n - 1))
+  // A rebuilt lesson can be shorter than the step on screen: this render still needs a frame.
+  const step = Math.min(at, n - 1)
   const [playing, setPlaying] = useState(false)
   const [played, setPlayed] = useState(false)
   const [settled, setSettled] = useState(true)

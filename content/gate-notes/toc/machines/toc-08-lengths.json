@@ -1,0 +1,8 @@
+{
+ "kind": "matching",
+ "figure": "lengths",
+ "title": "Lengths on a number line",
+ "hint": "The arcs show the gaps between accepted lengths. Change the set, or the step to test.",
+ "set": "primes",
+ "step": 6
+}
