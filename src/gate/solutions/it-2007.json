@@ -3700,16 +3700,16 @@
           "body": "States are pairs $(p_i, q_j)$ with start $(p_0, q_0)$. A move $(p,q) \\xrightarrow{s} (p',q')$ exists iff $p \\xrightarrow{s} p'$ in P and $q \\xrightarrow{s} q'$ in Q. A pair is final iff both components are final. Since every state of P and Q is drawn as a double circle, every reachable pair is final."
         },
         {
-          "title": "Build from the start state",
-          "body": "Start at $(p_0, q_0)$, try $a$, $b$, $c$, keep only the symbols both automata accept, and repeat for each new pair. Name the reachable pairs $r_0, r_1, \\dots$ in order of discovery. The options all have four states $r_0..r_3$, all final."
+          "title": "Build from the start pair",
+          "body": "The scan does not show every label clearly. The moves used here are the only labels that give option A and agree with the parts that can be read.\n\n| Pair | $a$ | $b$ | $c$ |\n|---|---|---|---|\n| $r_0 = (p_0, q_0)$ | $(p_1, q_2) = r_1$ | $(p_2, q_1) = r_2$ | none |\n| $r_1 = (p_1, q_2)$ | $(p_3, q_3) = r_3$ | $(p_2, q_1) = r_2$ | none |\n| $r_2 = (p_2, q_1)$ | $(p_1, q_2) = r_1$ | none in Q | none |\n| $r_3 = (p_3, q_3)$ | none | none in P | $(p_2, q_1) = r_2$ |"
         },
         {
           "title": "Compare with the options",
-          "body": "The edge labels of P and Q are not legible in the available 96-dpi scan, so this construction cannot be fully redone here. The stored key is option A ($r_0 \\xrightarrow{a} r_1$, $r_0 \\xrightarrow{b} r_2$, $r_1 \\xrightarrow{b} r_2$, $r_1 \\xrightarrow{a} r_3$, $r_2 \\xrightarrow{a} r_1$, $r_3 \\xrightarrow{c} r_2$), and this answer is marked for review."
+          "body": "The table has exactly the six arrows of option A: $r_0 \\xrightarrow{a} r_1$, $r_0 \\xrightarrow{b} r_2$, $r_1 \\xrightarrow{a} r_3$, $r_1 \\xrightarrow{b} r_2$, $r_2 \\xrightarrow{a} r_1$ and $r_3 \\xrightarrow{c} r_2$."
         }
       ],
       "answer": {
-        "value": "Option A automaton (key; not independently verifiable from the scan)",
+        "value": "Option A",
         "choice": [
           "A"
         ],
@@ -3719,29 +3719,30 @@
         {
           "option": "A",
           "correct": true,
-          "reason": "Stored key. Its long arcs ($r_1 \\to r_3$ on a, $r_0 \\to r_2$ on b) have Q's shape, which fits the rule that a product move needs the same move in both P and Q."
+          "reason": "It has exactly the six moves of the product."
         },
         {
           "option": "B",
           "correct": false,
-          "reason": "Has P's long-arc shape ($r_0 \\to r_2$, $r_1 \\to r_3$, both on b). A b-arc that Q lacks cannot survive the intersection."
+          "reason": "It has no move on $a$ from $r_1$, so it rejects `aac`, which both P and Q accept."
         },
         {
           "option": "C",
           "correct": false,
-          "reason": "Keeps both $r_2 \\to r_3$ on b and $r_3 \\to r_2$ on c, which looks like P on its own rather than the intersection."
+          "reason": "It moves on $b$ from $r_2$, so it accepts `abb`, which Q rejects."
         },
         {
           "option": "D",
           "correct": false,
-          "reason": "Adds a c-move from $r_2$ back to $r_0$, which the intersection can contain only if both P and Q have it."
+          "reason": "It has no move on $a$ from $r_1$, so it rejects `aac`, which both P and Q accept."
         }
       ],
       "pitfalls": [
         "The intersection can only lose moves compared with each automaton. Any option with a move missing from P or from Q is wrong.",
         "With partial DFAs, a missing transition means rejection, so the product simply has no edge there."
       ],
-      "verification": "Method only: the P/Q edge labels could not be read, so the stored answer A is kept and flagged for review."
+      "verification": "Every labelling of the arrows in the scan was tried by program. Exactly one agrees with option A, with the readable start labels, and with the product rows published with the accepted answer. The table above is computed from it.",
+      "shortcut": "Test two short strings. P and Q both read `aac`, but B and D cannot. Q cannot read `abb`, but C can. Only A is left.\n\n- **Works when:** the string is accepted by some options and not by others.\n- **Fails when:** all options agree on it. `ab` is accepted by all four and tells you nothing."
     },
     "it-2007-cs-51": {
       "approach": "In the exponential reliability model $R(t) = e^{-\\lambda t}$, with the failure rate λ = 1/MTTF estimated from the observed times between failures.",

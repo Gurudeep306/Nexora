@@ -3471,7 +3471,8 @@
           }
         ],
         "caption": "NFA for 'third symbol from the right is 1'"
-      }
+      },
+      "shortcut": "“Third from the right” means the DFA must remember the last three bits: $2^3 = 8$ states. The NFA guesses the bit and counts two more: 4 states.\n\n- **Works when:** the place is counted from the **right**.\n- **Fails when:** it is counted from the left. “The third symbol is 1” needs only 5 states, because the DFA just counts to three."
     }
   }
 }

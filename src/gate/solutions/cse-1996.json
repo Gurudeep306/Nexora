@@ -3342,7 +3342,7 @@
           "reason": "1 would need every output row to be equal; $D$'s row (11) differs from the others (01)."
         }
       ],
-      "shortcut": "Only $D$ has a different output row, so the question is which states lead to $D$: on input 0, $A$ goes to $D$ while $B$ and $C$ go to $A$. That splits $A$ off, and $B$, $C$ have nothing left to separate them: 3.",
+      "shortcut": "Only D has a different output row, so ask who goes to D. On 0, A does, while B and C go to A. That separates A. Nothing separates B and C: 3 states, B.\n\n- **Works when:** you ask again after every split.\n- **Fails when:** you count only the output rows. There are 2 of them, and 2 is one of the wrong options.",
       "pitfalls": [
         "Looking for identical rows and answering 4: $B$ goes to $A, C$ and $C$ to $A, B$, different rows but equivalent states.",
         "Stopping at $P_0$ (answer 2): the first grouping by outputs is not yet the equivalence.",
@@ -3911,7 +3911,8 @@
         "Keeping A final in (a) happens to be harmless here (ε ∈ L₂, so L₁ ⊆ L₁L₂), but the general construction makes the finals of $M_1$ non-final.",
         "Do not add ε from E — it is not a final state."
       ],
-      "verification": "Trace \"01ab\": A–0→B–1→A, ε→C, a→C, b→D (final) ✓. \"0\" stays in B and is rejected ✓."
+      "verification": "Trace \"01ab\": A–0→B–1→A, ε→C, a→C, b→D (final) ✓. \"0\" stays in B and is rejected ✓.",
+      "shortcut": "Ask where $\\varepsilon$ stands. For (a), one ε-arrow A to C is enough, and only C and D stay accepting. $\\varepsilon$ is accepted already, so for (b) no new state is needed: add ε-arrows from C and D back to A.\n\n- **Works when:** $\\varepsilon$ is already in the language to be repeated.\n- **Fails when:** it is not. Take $b^*a$: arrows back to the start still reject $\\varepsilon$, and the star must accept it. Then a new start is needed."
     },
     "cse-1996-b-61": {
       "approach": "An even palindrome $ww^R$ is accepted by pushing the first half and popping on matches. On reading a symbol equal to the top, the PDA must nondeterministically either keep pushing (still in the first half) or guess the middle and start matching in $q_2$.",

@@ -2965,7 +2965,8 @@
       "pitfalls": [
         "Forgetting to take the ε-closure of the start state $q_2$ (which reaches $q_0$)."
       ],
-      "verification": "Witness paths: $q_2 \\xrightarrow{\\epsilon} q_0 \\xrightarrow{a} q_1 \\xrightarrow{\\epsilon} q_2 \\xrightarrow{\\epsilon} q_0 \\xrightarrow{b} q_0 \\xrightarrow{a} q_1$, then $\\epsilon$-moves reach $q_2$ and $q_0$; no path ends in $q_3$ after the last $a$."
+      "verification": "Witness paths: $q_2 \\xrightarrow{\\epsilon} q_0 \\xrightarrow{a} q_1 \\xrightarrow{\\epsilon} q_2 \\xrightarrow{\\epsilon} q_0 \\xrightarrow{b} q_0 \\xrightarrow{a} q_1$, then $\\epsilon$-moves reach $q_2$ and $q_0$; no path ends in $q_3$ after the last $a$.",
+      "shortcut": "$q_0$ and $q_2$ lead to each other for free, so treat them as one state R. After $a$: $q_1$, R. After $ab$: $q_3$, R. After $aba$: $q_1$, R. That is $\\{q_0, q_1, q_2\\}$: C.\n\n- **Works when:** the ε-arrows go **both** ways.\n- **Fails when:** only one arrow is there. Without $q_2 \\to q_0$, nothing can be read on $a$ from $q_2$, and the answer would be $\\varnothing$."
     },
     "cse-2017-2-cs-40": {
       "approach": "Classify each language: unary non-regular languages are not CFLs; $L_2$ needs only one counter; $L_3$ needs two comparisons; $L_4$ is the classic DCFL.",

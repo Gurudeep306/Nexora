@@ -305,7 +305,8 @@
           "reason": "$N!$ exceeds $2^N$ for $N\\ge 4$, but no DFA needs more than $2^N$ states."
         }
       ],
-      "verification": "Matches the standard result that NFA-to-DFA blow-up is $2^N$ and tight."
+      "verification": "Matches the standard result that NFA-to-DFA blow-up is $2^N$ and tight.",
+      "shortcut": "A DFA state is a set of NFA states, so $2^N$ is the limit, and it is reached. Test the others: $N = 3$ gives $N^2 = 9 > 8$, and $N = 4$ gives $N! = 24 > 16$. $2N$ is only smaller. The answer is B.\n\n- **Works when:** you test $N = 3$ **and** $N = 4$.\n- **Fails when:** you stop at $N = 2$. There $N^2$, $2^N$ and $2N$ are all 4."
     },
     "cse-2001-a-7": {
       "approach": "A multi-word block brings neighbouring words into the cache on one miss — that is spatial locality.",
@@ -3639,7 +3640,7 @@
         "value": "4-state Mealy machine: A (copy, last≠0), B (copy, last=0), C (complement, last≠1), D (complement, last=1); A: 0/0→B, 1/1→A; B: 0/0→C, 1/1→A; C: 0/1→C, 1/0→D; D: 0/1→C, 1/0→A",
         "matchesKey": true
       },
-      "shortcut": "State = (mode, 'one more of the same bit ends the mode'). Output = input XOR mode. Only the 'ending' bit moves you between modes.",
+      "shortcut": "Remember two yes-or-no facts: copying or complementing, and whether the last bit was the first half of the pair that ends this mode. $2 \\times 2 = 4$ states. Only the second bit of a pair changes the mode.\n\n- **Works when:** a mode ends after **two** equal bits.\n- **Fails when:** it ends after three. Then each mode has to count 0, 1 or 2 bits, and 6 states are needed.",
       "pitfalls": [
         "Switching mode before processing the completing bit (complementing the second 0 of 00): the example shows it is still copied.",
         "Using only two states (copy, complement): the machine must also remember the previous bit to recognise 00 and 11.",

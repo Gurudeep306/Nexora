@@ -30,6 +30,11 @@ Every file has `kind`, `title`, `hint` and the fields below. Machines are writte
 | `product`, `together` | Building the product; running the pair | two `machines` (complete DFAs), `op` |
 | `complement` | Complete, then swap, or swapped too early | one machine, `says`, `deadAt`, `tries` |
 | `inside` | The search for a bad pair | two `machines` (complete DFAs) |
+| `remove-eps` | Slide, read, slide: the machine without ε-arrows, row by row | `machines` |
+| `reverse` | Arrows turned round, then the reverse as a DFA | `machines`, `tries` |
+| `equal` | The pairs of two DFAs until one pair disagrees | `machines` (complete DFAs; the first against each other one) |
+| `pair-table` | The table-filling method, marked by rounds | `machines` (complete DFAs) |
+| `writes` | One string through a Mealy machine, with the job of each state | `writers` (`name`, `writer`, `says`, `number`), `tries` |
 | `minimise`, `minimise-writer` | Splitting groups until nothing splits | `machines` or `writer` |
 | `pair` | Two tokens on one string | one machine, `pair` |
 | `change` | The least size before and after a change to the language | `machines`, `how`, `w` |

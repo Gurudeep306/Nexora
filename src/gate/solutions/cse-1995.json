@@ -2582,7 +2582,8 @@
       "pitfalls": [
         "Reading the columns in the wrong order — the x = 1 column comes first in the table."
       ],
-      "verification": "Traced 10 from each start state separately: A→D→C, B→B→C, C→B→C, D→B→C."
+      "verification": "Traced 10 from each start state separately: A→D→C, B→B→C, C→B→C, D→B→C.",
+      "shortcut": "Look at the arrows into C: all of them read 0. So the input ends in 0, which kills A and C. After `1` the machine is in B or D, and both go to C on 0. So `10` is enough: B.\n\n- **Works when:** the start is unknown, and you check **all** states after each symbol.\n- **Fails when:** the start is known. From B, `0` alone is enough."
     },
     "cse-1995-a-49": {
       "approach": "Union with $\\Sigma^*$ gives $\\Sigma^*$ itself; $0^n1^n$ is the textbook non-regular language.",

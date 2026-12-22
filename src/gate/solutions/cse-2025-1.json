@@ -3332,7 +3332,7 @@
           "reason": "False statement: the subset-construction DFA has $\\le 2^n$ states, so not every DFA has $> 2^n$ states."
         }
       ],
-      "shortcut": "Subset construction ⇒ some DFA has $\\le 2^n$ states, so (C) is true and its negation-like claim (D) is false; \"may have fewer\" claims are always possible because the given NFA need not be minimal.",
+      "shortcut": "Read the small words. “May” needs one example, and a wasteful NFA for $\\Sigma^*$ gives it for A and B. C is the subset construction, and it breaks “every” in D. So D is false.\n\n- **Works when:** the claim says *may* or *there exists*.\n- **Fails when:** it says *must*. “$L$ must have an NFA with fewer than $n$ states” is false, because the given NFA may be the smallest.",
       "pitfalls": [
         "Reading the question as \"which are TRUE\" — it asks for the FALSE ones.",
         "Thinking (B) is false because \"DFAs are bigger than NFAs\": the blow-up is only an upper bound; a DFA can be smaller than a non-minimal NFA.",
@@ -6886,7 +6886,7 @@
         "number": 5,
         "matchesKey": true
       },
-      "shortcut": "Merge the identical rows first ($B = E$, $D = H$); then $A \\to (F, B)$ and $C \\to (F, E = B)$ are identical too. Five rows remain, and their output rows plus one round of refinement show no further merge: 5. (Identical-row merging happens to finish this table; it is not a complete method in general.)",
+      "shortcut": "Merge equal rows: B = E and D = H. After renaming, A and C are equal too. Five rows are left. Their outputs are 00, 00, 10, 11, 01, and only A and B could still merge. On 0 they go to F and D, which differ: 5.\n\n- **Works when:** you also check the rows that are left.\n- **Fails when:** you stop when no rows are equal. In a table where two states lead to each other, they can still be equivalent.",
       "pitfalls": [
         "Counting the blocks of $P_0$ (4): two of those states are not equivalent ($A$ and $B$ differ on the input string 0 1: outputs 0, 1 from $A$ and 0, 0 from $B$).",
         "Merging $B = E$ and $D = H$ and stopping (6): after those merges $A$ and $C$ have identical rows as well.",

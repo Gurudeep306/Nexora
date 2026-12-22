@@ -2777,7 +2777,8 @@
       "pitfalls": [
         "Forgetting the non-cyclic cases $\\{\\epsilon\\}$ and $a^+$."
       ],
-      "verification": "$a^*$ is accepted by a single accepting state with a self-loop, ruling out (C)."
+      "verification": "$a^*$ is accepted by a single accepting state with a self-loop, ruling out (C).",
+      "shortcut": "“Odd” and “even” both need 2 states, so neither A nor B is a *must*. $a^*$ needs only 1 state, so C is out. D is left.\n\n- **Works when:** you choose among the given options.\n- **Fails when:** you are asked for **all** such languages. $\\{\\varepsilon\\}$ and $a^+$ have 2-state minimal DFAs too, so the full list has four."
     },
     "cse-2000-a-2-9": {
       "approach": "Both are textbook decidable problems: run the DFA on the string; for a CFG, convert to CNF and check for a cycle in the useful-variable graph.",

@@ -81,6 +81,24 @@ test('product, complement, difference and separation agree with brute force, for
   });
 });
 
+test('removing ε keeps states and language, turning round gives the reverse, and the marks are the shortest differences', async () => {
+  const { withoutEps, reversed, marks, separate, strings } = await load('nfa/rules.ts');
+  const words = [...strings(['a', 'b'], 6)];
+  for (const m of machines(200, { nfa: true })) {
+    const free = withoutEps(m);
+    assert.equal(free.states.length, m.states.length);
+    assert.ok(Object.values(free.delta).every((r) => !('ε' in r)));
+    const back = reversed(m);
+    for (const w of words) {
+      assert.equal(walks(free, w), walks(m, w), `${JSON.stringify(m)} on "${w}"`);
+      assert.equal(walks(back, w), walks(m, [...w].reverse().join('')), `${JSON.stringify(m)} backwards on "${w}"`);
+    }
+  }
+  for (const m of machines(200, { nfa: false })) {
+    for (const { p, q, round } of marks(m)) assert.equal(round, separate(m, p, q).word?.length ?? null);
+  }
+});
+
 test('joining, guessing and substring machines accept exactly what their names say', async () => {
   const { strings } = await load('nfa/rules.ts');
   const { joined, guessMachine, substringMachine, changed } = await load('nfa/story.ts');

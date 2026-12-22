@@ -2378,7 +2378,8 @@
           }
         ],
         "caption": "DFA A: it accepts as soon as a 0 is read."
-      }
+      },
+      "shortcut": "$q_0$ and $q_1$ have the same row, $q_2$ on 0 and $q_1$ on 1, and neither accepts. They are twins, so 3 is false. `11` is rejected, so 4 is false. That is D.\n\n- **Works when:** you find twins. This proves that the DFA is **not** minimal.\n- **Fails when:** you find none and call it minimal. A ring of 4 with every second state accepting has no twins, yet 2 states are enough."
     },
     "cse-2013-cs-34": {
       "approach": "With S = 2, two processes can be in the read–modify–write region together, so one update can overwrite another. Make both −2 updates get lost and both +1 updates survive.",
