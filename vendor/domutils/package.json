@@ -1,0 +1,14 @@
+{
+  "name": "domutils",
+  "version": "4.1.2",
+  "description": "domutils 4 (security fixes) with the re-exports that cheerio's packages still read",
+  "private": true,
+  "license": "BSD-2-Clause",
+  "type": "module",
+  "main": "./index.js",
+  "exports": "./index.js",
+  "dependencies": {
+    "domhandler": "^5.0.3",
+    "domutils-patched": "npm:domutils@^4.1.2"
+  }
+}
