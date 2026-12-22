@@ -6,9 +6,9 @@ const pack: LangPack = {
   lang: 'cpp',
   animations: {
     'pl-cpp-stl-find': prog`
-std::vector v = {7, 3, 9, 4};   // @start
+std::vector<int> v = {…};       // @start
 auto it = std::find(            // @look
-    v.begin(), v.end(), 9);     // @look
+    v.begin(), v.end(), x);     // @look
 if (it != v.end())
     std::cout << "found at "    // @hit
               << it - v.begin();
@@ -25,8 +25,8 @@ for (auto it = c.begin();
 std::cout << sum;         // @after
 `,
     'pl-cpp-stl-count': prog`
-auto passed = [](int m) {   // @start
-    return m >= 40;         // @ask
+auto passed = [=](int m) {  // @start
+    return m >= pass;       // @ask
 };
 int n = std::count_if(
     marks.begin(),
@@ -36,7 +36,7 @@ std::cout << n;             // @after
     'pl-cpp-stl-stale': prog`
 std::vector v = {10, 20, 30};   // @start
 auto it = v.begin();            // @it
-v.push_back(40);                // @push
+v.push_back(x);                 // @push
 it = v.begin();                 // @again
 std::cout << *it;               // @use
 `,

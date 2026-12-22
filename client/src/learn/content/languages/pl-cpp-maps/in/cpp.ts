@@ -8,7 +8,7 @@ const pack: LangPack = {
     'pl-cpp-map-find': prog`
 std::map<int, std::string> m;  // @start
 // … fill it …
-auto it = m.find(57);          // @find
+auto it = m.find(x);           // @find
 if (it != m.end())
     std::cout << "found";      // @hit
 else

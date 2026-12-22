@@ -26,9 +26,9 @@ d.push_front(1);                // @front
 std::cout << d[i];              // @read
 `,
     'pl-cpp-seq-list': prog`
-std::list l = {10, 20, 40};     // @start
+std::list<int> l = {…};         // @start
 auto it = std::prev(l.end());   // @walk
-l.insert(it, 30);               // @insert
+l.insert(it, x);                // @insert
 // l has one more box   @after
 `,
     'pl-cpp-seq-cost': prog`
