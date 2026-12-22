@@ -22,8 +22,8 @@
       }
     ],
     "blocks": [
-      "fig-range",
-      "ex-run"
+      "ex-run",
+      "trick-last-arrow"
     ],
     "source": "nexora"
   },
@@ -125,28 +125,54 @@
   },
   {
     "id": "nx-toc-07-01-q04",
-    "type": "NAT",
+    "type": "MSQ",
     "marks": 2,
-    "text": "A PDA for $\\{0^n1^m \\mid 2n \\le m \\le 5n, \\; n \\ge 1\\}$ works like this. On each 0 it guesses a number from a fixed set $K$ and pushes that many X’s. On each 1 it pops one X. It accepts when the string has ended and all X’s are gone.\n\nWhat is the smallest possible size of $K$?",
-    "answer": 4,
-    "solution": [
-      "Look at $n = 1$. Then there is only one 0, so the number of X’s is one number from $K$.",
-      "For $n = 1$ the language needs $m = 2, 3, 4$ and $5$. So all four numbers must be in $K$.",
-      "These four are enough: with $n$ zeros the total can be any number from $2n$ to $5n$. The smallest size is 4."
-    ],
-    "concept": "Test a design on the shortest strings. With one 0 there is only one guess.",
-    "common_wrong": [
+    "text": "In a move `a, X/Y`, the machine reads a with X on top and replaces X by Y. The left symbol of Y is the new top. Z is at the bottom at the start.\n\nThe current configuration of a PDA is $(q, bba, XXZ)$: state q, unread input `bba`, and stack XXZ with the top first. These are all its moves from q:\n\n| from | move | to |\n|:-:|:-:|:-:|\n| q | `b, X/ε` | q |\n| q | `ε, X/X` | r |\n| q | `b, Z/Z` | r |\n| q | `ε, ε/Y` | q |\n\nWhich configurations can follow after **one** move?",
+    "options": [
       {
-        "answer": 2,
-        "why": "With $K = \\{2, 5\\}$ and one 0, the string `0111` cannot be accepted, because no guess pushes exactly 3."
+        "l": "A",
+        "t": "$(q, ba, XZ)$"
       },
       {
-        "answer": 6,
-        "why": "0 and 1 must not be in $K$. They would accept `01`, which has $m < 2n$."
+        "l": "B",
+        "t": "$(r, bba, XXZ)$"
+      },
+      {
+        "l": "C",
+        "t": "$(r, ba, XXZ)$"
+      },
+      {
+        "l": "D",
+        "t": "$(q, bba, YXXZ)$"
+      }
+    ],
+    "answer": [
+      "A",
+      "B",
+      "D"
+    ],
+    "solution": [
+      "`b, X/ε` reads one b and pops one X. That gives A.",
+      "`ε, X/X` reads nothing and leaves the stack as it is. That gives B.",
+      "`b, Z/Z` needs Z on top, but X is on top. So C is impossible.",
+      "`ε, ε/Y` does not look at the top. It pushes Y and reads nothing. That gives D."
+    ],
+    "concept": "For each move, check three things: the state, the next letter and the top.",
+    "common_wrong": [
+      {
+        "answer": "C",
+        "why": "It changes state and reads b at once. The only move that does both needs Z on top."
+      },
+      {
+        "answer": [
+          "A"
+        ],
+        "why": "ε-moves are open too. They do not wait until the letters cannot be read."
       }
     ],
     "blocks": [
-      "fig-range"
+      "pda-def",
+      "trap-epsilon"
     ],
     "source": "nexora"
   },
@@ -287,6 +313,198 @@
   {
     "id": "nx-toc-07-02-q01",
     "type": "NAT",
+    "marks": 2,
+    "text": "A PDA for $\\{0^n1^m \\mid 2n \\le m \\le 5n, \\; n \\ge 1\\}$ works like this. On each 0 it guesses a number from a fixed set $K$ and pushes that many X’s. On each 1 it pops one X. It accepts when the string has ended and all X’s are gone.\n\nWhat is the smallest possible size of $K$?",
+    "answer": 4,
+    "solution": [
+      "Look at $n = 1$. Then there is only one 0, so the number of X’s is one number from $K$.",
+      "For $n = 1$ the language needs $m = 2, 3, 4$ and $5$. So all four numbers must be in $K$.",
+      "These four are enough: with $n$ zeros the total can be any number from $2n$ to $5n$. The smallest size is 4."
+    ],
+    "concept": "Test a design on the shortest strings. With one 0 there is only one guess.",
+    "common_wrong": [
+      {
+        "answer": 2,
+        "why": "With $K = \\{2, 5\\}$ and one 0, the string `0111` cannot be accepted, because no guess pushes exactly 3."
+      },
+      {
+        "answer": 6,
+        "why": "0 and 1 must not be in $K$. They would accept `01`, which has $m < 2n$."
+      }
+    ],
+    "blocks": [
+      "fig-range",
+      "trick-one-zero"
+    ],
+    "source": "nexora"
+  },
+  {
+    "id": "nx-toc-07-02-q02",
+    "type": "NAT",
+    "marks": 2,
+    "text": "In a move `a, X/Y`, the machine reads a with X on top and replaces X by Y. The left symbol of Y is the new top. Z is at the bottom at the start.\n\nA PDA over {a, b} starts in state p and accepts in state f.\n\n| from | move | to |\n|:-:|:-:|:-:|\n| p | `a, ε/a` | p |\n| p | `b, ε/b` | p |\n| p | `a, ε/ε` | m |\n| m | `a, a/ε` | m |\n| m | `b, b/ε` | m |\n| m | `ε, Z/Z` | f |\n\nHow many strings of length 7 does it accept?",
+    "answer": 8,
+    "solution": [
+      "The arrow from p to m reads one a and stores nothing. So the machine accepts odd palindromes whose middle letter is a.",
+      "In a palindrome of length 7, the first 3 letters are free, the middle is a, and the last 3 letters are then fixed.",
+      "That gives $2^3 = 8$ strings."
+    ],
+    "concept": "Read the arrow between storing and matching. It says what the middle may be.",
+    "common_wrong": [
+      {
+        "answer": 16,
+        "why": "That counts all palindromes of length 7. Here the middle letter must be a."
+      },
+      {
+        "answer": 128,
+        "why": "That is every string of length 7. The last three letters must match the stack."
+      }
+    ],
+    "blocks": [
+      "fig-mirror",
+      "trick-middle-arrow"
+    ],
+    "source": "nexora"
+  },
+  {
+    "id": "nx-toc-07-02-q03",
+    "type": "MSQ",
+    "marks": 2,
+    "text": "In a move `a, X/Y`, the machine reads a with X on top and replaces X by Y. The left symbol of Y is the new top. Z is at the bottom at the start.\n\nA PDA has the states p (start), q and f (accepting), and the moves `a, ε/X` from p to p, `ε, ε/ε` from p to q, and `b, X/ε` from q to q. Which extra moves make it accept exactly $\\{a^nb^m \\mid n \\le m\\}$?",
+    "options": [
+      {
+        "l": "A",
+        "t": "`ε, Z/Z` from q to f, and `b, Z/Z` from f to f"
+      },
+      {
+        "l": "B",
+        "t": "`b, Z/Z` from q to f, and `b, Z/Z` from f to f"
+      },
+      {
+        "l": "C",
+        "t": "`ε, X/X` from q to f"
+      },
+      {
+        "l": "D",
+        "t": "`ε, Z/Z` and `b, Z/Z` from q to f, and `b, Z/Z` from f to f"
+      }
+    ],
+    "answer": [
+      "A",
+      "D"
+    ],
+    "solution": [
+      "Before the extra moves, q has cancelled as many a’s and b’s as possible.",
+      "$n \\le m$ means that no a is left over. So the machine may go to f only with Z on top.",
+      "A: equal strings reach f, and the loop reads the extra b’s. Right.",
+      "B: the first extra b is needed to reach f, so `ab` is rejected. That is $n < m$.",
+      "C: X on top means that an a is left over. That is $n > m$.",
+      "D: equal strings use the first move, longer b-blocks use the second. The same language as A."
+    ],
+    "concept": "The matching part never changes. Look at what is on top at the end.",
+    "common_wrong": [
+      {
+        "answer": [
+          "A"
+        ],
+        "why": "D also works. It has one more way to reach f, but it accepts no wrong string."
+      },
+      {
+        "answer": "B",
+        "why": "It needs one b more than a’s, so equal numbers are rejected."
+      }
+    ],
+    "blocks": [
+      "fig-endings",
+      "ex-atleast"
+    ],
+    "source": "nexora"
+  },
+  {
+    "id": "nx-toc-07-02-q04",
+    "type": "NAT",
+    "marks": 2,
+    "text": "In a move `a, X/Y`, the machine reads a with X on top and replaces X by Y. The left symbol of Y is the new top. Z is at the bottom at the start.\n\nA PDA has one state for working, p (start), and an accepting state f. Its moves from p to p are `a, Z/AZ`, `a, A/AA`, `a, B/ε`, `b, Z/BZ`, `b, B/BB` and `b, A/ε`. It goes from p to f with `ε, Z/Z`. How many strings of length 8 does it accept?",
+    "answer": 70,
+    "solution": [
+      "A on the stack means that a is ahead, B means that b is ahead. The other letter cancels one.",
+      "So the machine accepts exactly the strings with as many a’s as b’s, in any order.",
+      "For length 8, choose the places of the four a’s: $\\binom{8}{4} = 70$."
+    ],
+    "concept": "When the stack holds only the lead, the order of the letters does not matter.",
+    "common_wrong": [
+      {
+        "answer": 1,
+        "why": "That counts only `aaaabbbb`. Nothing forces the a’s to come first."
+      },
+      {
+        "answer": 14,
+        "why": "That counts balanced brackets. Here b may be ahead too, because B can be pushed on Z."
+      }
+    ],
+    "blocks": [
+      "fig-leader"
+    ],
+    "source": "nexora"
+  },
+  {
+    "id": "nx-toc-07-02-q05",
+    "type": "NAT",
+    "marks": 2,
+    "text": "A PDA accepts $\\{a^ib^jc^k \\mid j = i + k, \\; i, j, k \\ge 0\\}$. How many strings of length 12 does it accept?",
+    "answer": 7,
+    "solution": [
+      "The length is $i + j + k = 12$, and $j = i + k$. So $2j = 12$ and $j = 6$.",
+      "That leaves $i + k = 6$ with $i, k \\ge 0$.",
+      "$i$ can be 0, 1, …, 6. That gives 7 strings."
+    ],
+    "concept": "The block that is the sum is always half of the string.",
+    "common_wrong": [
+      {
+        "answer": 5,
+        "why": "That needs $i, k \\ge 1$. Here a block may be empty."
+      },
+      {
+        "answer": 91,
+        "why": "That is every $a^ib^jc^k$ of length 12. The equation fixes $j$."
+      }
+    ],
+    "blocks": [
+      "fig-blocks"
+    ],
+    "source": "nexora"
+  },
+  {
+    "id": "nx-toc-07-02-q06",
+    "type": "NAT",
+    "marks": 2,
+    "text": "How many strings of length 9 are in $\\{a^ib^jc^k \\mid i = j \\text{ or } j = k, \\; i, j, k \\ge 1\\}$?",
+    "answer": 7,
+    "solution": [
+      "$i = j$: then $2i + k = 9$ with $k \\ge 1$, so $i = 1, 2, 3, 4$. That is 4 strings.",
+      "$j = k$: in the same way, 4 strings.",
+      "`aaabbbccc` obeys both rules and was counted twice. So the answer is $4 + 4 - 1 = 7$."
+    ],
+    "concept": "“Or” is a union: add the two counts and take away the overlap.",
+    "common_wrong": [
+      {
+        "answer": 8,
+        "why": "The string with $i = j = k = 3$ was counted twice."
+      },
+      {
+        "answer": 1,
+        "why": "That is “and”. Only $i = j = k = 3$ obeys both rules."
+      }
+    ],
+    "blocks": [
+      "fig-either",
+      "trick-or-and"
+    ],
+    "source": "nexora"
+  },
+  {
+    "id": "nx-toc-07-03-q01",
+    "type": "NAT",
     "marks": 1,
     "text": "The standard one-state PDA is built for this grammar. It expands a variable on top and matches a letter on top.\n\n- $S \\to aSB \\mid AB$\n- $A \\to aA \\mid a$\n- $B \\to b \\mid \\varepsilon$\n\nHow many moves does it have in total?",
     "answer": 8,
@@ -313,7 +531,7 @@
     "source": "nexora"
   },
   {
-    "id": "nx-toc-07-02-q02",
+    "id": "nx-toc-07-03-q02",
     "type": "MCQ",
     "marks": 1,
     "text": "The one-state PDA for $S \\to aSbc \\mid d$ accepts `aadbcbc` by empty stack. What is on its stack, top first, just after the second a has been read?",
@@ -359,7 +577,7 @@
     "source": "nexora"
   },
   {
-    "id": "nx-toc-07-02-q03",
+    "id": "nx-toc-07-03-q03",
     "type": "NAT",
     "marks": 2,
     "text": "The one-state PDA for $S \\to aSbb \\mid c$ starts with S on the stack and accepts $a^3cb^6$ by empty stack. How many moves does this run make, counting the moves that read nothing?",
@@ -387,7 +605,7 @@
     "source": "nexora"
   },
   {
-    "id": "nx-toc-07-02-q04",
+    "id": "nx-toc-07-03-q04",
     "type": "NAT",
     "marks": 1,
     "text": "A PDA that accepts by empty stack has 3 states and 2 stack symbols. How many different variables of the form $[p\\,X\\,q]$ can its grammar have?",
@@ -414,7 +632,7 @@
     "source": "nexora"
   },
   {
-    "id": "nx-toc-07-02-q05",
+    "id": "nx-toc-07-03-q05",
     "type": "NAT",
     "marks": 2,
     "text": "A PDA has 3 states and accepts by empty stack. One of its moves reads a in state p with X on top, goes to state q and replaces X by YZ. How many rules does this one move give in the grammar with variables $[p\\,X\\,q]$?",
@@ -441,7 +659,7 @@
     "source": "nexora"
   },
   {
-    "id": "nx-toc-07-02-q06",
+    "id": "nx-toc-07-03-q06",
     "type": "MSQ",
     "marks": 2,
     "text": "In a move `a, X/Y`, the machine reads a with X on top and replaces X by Y. The left symbol of Y is the new top. Z is at the bottom at the start.\n\nA PDA accepts by empty stack. Its moves are:\n\n| from | move | to |\n|:-:|:-:|:-:|\n| p | `a, Z/XZ` | p |\n| p | `a, X/XX` | p |\n| p | `b, X/ε` | q |\n| q | `b, X/ε` | q |\n| q | `ε, Z/ε` | q |\n\nWhich strings does the variable $[p\\,X\\,q]$ generate?",
@@ -487,7 +705,7 @@
     "source": "nexora"
   },
   {
-    "id": "nx-toc-07-03-q01",
+    "id": "nx-toc-07-04-q01",
     "type": "MSQ",
     "marks": 1,
     "text": "Which statements are true?",
@@ -535,7 +753,7 @@
     "source": "nexora"
   },
   {
-    "id": "nx-toc-07-03-q02",
+    "id": "nx-toc-07-04-q02",
     "type": "MCQ",
     "marks": 1,
     "text": "Which two kinds of machine accept exactly the same class of languages?",
@@ -580,7 +798,7 @@
     "source": "nexora"
   },
   {
-    "id": "nx-toc-07-03-q03",
+    "id": "nx-toc-07-04-q03",
     "type": "MSQ",
     "marks": 2,
     "text": "Which of these languages are deterministic context-free?",
@@ -627,7 +845,7 @@
     "source": "nexora"
   },
   {
-    "id": "nx-toc-07-03-q04",
+    "id": "nx-toc-07-04-q04",
     "type": "MSQ",
     "marks": 2,
     "text": "All these moves leave the same state. In `a, X/Y` the machine reads a with X on top and replaces X by Y. Which pairs can both be in a **deterministic** PDA?",
@@ -672,7 +890,7 @@
     "source": "nexora"
   },
   {
-    "id": "nx-toc-07-03-q05",
+    "id": "nx-toc-07-04-q05",
     "type": "MCQ",
     "marks": 2,
     "text": "Let $P = \\{a^ib^jc^k \\mid i = j\\}$ and $R = \\{a^ib^jc^k \\mid j = k\\}$. Consider\n\n$L_1 = \\{d\\,x \\mid x \\in P\\} \\cup \\{e\\,x \\mid x \\in R\\}$\n\n$L_2 = \\{x\\,d \\mid x \\in P\\} \\cup \\{x\\,e \\mid x \\in R\\}$\n\nWhich of them are deterministic context-free?",
@@ -714,6 +932,157 @@
     "blocks": [
       "fig-signal",
       "ex-signal"
+    ],
+    "source": "nexora"
+  },
+  {
+    "id": "nx-toc-07-04-q06",
+    "type": "MSQ",
+    "marks": 2,
+    "text": "Which statements are true?",
+    "options": [
+      {
+        "l": "A",
+        "t": "Every deterministic context-free language has an unambiguous grammar."
+      },
+      {
+        "l": "B",
+        "t": "Every language with an unambiguous grammar is accepted by a DPDA."
+      },
+      {
+        "l": "C",
+        "t": "Every language with an LL(1) grammar is accepted by a DPDA."
+      },
+      {
+        "l": "D",
+        "t": "The complement of a deterministic context-free language is deterministic context-free."
+      }
+    ],
+    "answer": [
+      "A",
+      "C",
+      "D"
+    ],
+    "solution": [
+      "A: a DPDA has one run on each string, and a grammar can copy that run. So it has one tree for each string.",
+      "B: $ww^R$ has the unambiguous grammar S → aSa | bSb | ε, but no DPDA accepts it. False.",
+      "C: an LL(1) parser is a machine with a stack that never guesses.",
+      "D: DCFLs are closed under complement."
+    ],
+    "concept": "LL, then deterministic, then unambiguous, then context-free: each class lies inside the next.",
+    "common_wrong": [
+      {
+        "answer": "B",
+        "why": "One tree for each string does not tell the machine, while it reads, which rule to use."
+      },
+      {
+        "answer": [
+          "A",
+          "C"
+        ],
+        "why": "D is true as well. Complement is the one closure that DCFLs have and CFLs do not."
+      }
+    ],
+    "blocks": [
+      "fig-rings",
+      "proof-unambiguous"
+    ],
+    "source": "nexora"
+  },
+  {
+    "id": "nx-toc-07-04-q07",
+    "type": "MCQ",
+    "marks": 2,
+    "text": "$L = \\{0^n1^n \\mid n \\ge 1\\} \\cup \\{0^n1^{3n} \\mid n \\ge 1\\}$ is",
+    "options": [
+      {
+        "l": "A",
+        "t": "a deterministic context-free language"
+      },
+      {
+        "l": "B",
+        "t": "not deterministic, but it has an unambiguous grammar"
+      },
+      {
+        "l": "C",
+        "t": "context-free, and every grammar for it is ambiguous"
+      },
+      {
+        "l": "D",
+        "t": "not context-free"
+      }
+    ],
+    "answer": "B",
+    "solution": [
+      "It is context-free: a union of two CFLs. So D is false.",
+      "After $0^n1^n$ the machine should accept, and yet be ready for $2n$ more 1s. No letter tells it which part the string belongs to, so no DPDA accepts it. A is false.",
+      "Take one unambiguous grammar for each part: S → A | B, A → 0A1 | 01, B → 0B111 | 0111. No string is in both parts, so every string has one tree. That gives B."
+    ],
+    "concept": "Two parts with no string in common: their unambiguous grammars can simply be joined.",
+    "common_wrong": [
+      {
+        "answer": "A",
+        "why": "Both parts are deterministic, but a union of DCFLs need not be one."
+      },
+      {
+        "answer": "C",
+        "why": "Not deterministic does not mean ambiguous. The unambiguous languages are a larger class."
+      }
+    ],
+    "blocks": [
+      "fig-rings",
+      "proof-two"
+    ],
+    "source": "nexora"
+  },
+  {
+    "id": "nx-toc-07-04-q08",
+    "type": "MSQ",
+    "marks": 2,
+    "text": "Which languages can a **deterministic** PDA accept by **empty stack**?",
+    "options": [
+      {
+        "l": "A",
+        "t": "$\\{a^nb^n \\mid n \\ge 1\\}$"
+      },
+      {
+        "l": "B",
+        "t": "$\\{a^n \\mid n \\ge 1\\}$"
+      },
+      {
+        "l": "C",
+        "t": "$\\{wcw^R \\mid w \\in \\{a, b\\}^*\\}$"
+      },
+      {
+        "l": "D",
+        "t": "$\\{a^nb^m \\mid n \\ge m \\ge 1\\}$"
+      }
+    ],
+    "answer": [
+      "A",
+      "C"
+    ],
+    "solution": [
+      "A string that begins another string of the language spoils it: the stack is empty too early.",
+      "A: two different strings $a^nb^n$ never begin one another. A DPDA pops its last symbol with the last b.",
+      "B: `a` begins `aa`.",
+      "C: the only c marks the middle, so every string has exactly one place where it can end.",
+      "D: `aab` begins `aabb`, and both are in the language."
+    ],
+    "concept": "By empty stack, a DPDA needs a language in which no string begins another.",
+    "common_wrong": [
+      {
+        "answer": "B",
+        "why": "It is regular, but `a` empties the stack and `aa` can then not be read."
+      },
+      {
+        "answer": "D",
+        "why": "`aab` and `aabb` are both in it, and one begins the other."
+      }
+    ],
+    "blocks": [
+      "fig-empty",
+      "trick-prefix"
     ],
     "source": "nexora"
   }

@@ -2228,6 +2228,7 @@
           "reason": "Correct."
         }
       ],
+      "shortcut": "Take the laziest machine: no moves at all. It accepts only $\\varepsilon$ by final state and nothing by empty stack. So neither is necessarily $\\Sigma^*$. Mark D.\n\n- **Works when:** the claim says “necessarily” or “every”.\n- **Fails when:** the claim says “can be”. With the move `a, Z/Z` for every letter, $L(P)$ **is** $\\Sigma^*$.",
       "pitfalls": [
         "Assuming that because q is accepting, every input is accepted — the PDA must actually consume the whole input."
       ],

@@ -328,6 +328,7 @@
           "reason": "Wrong because A holds."
         }
       ],
+      "shortcut": "“The set of **all** languages” means: compare the two kinds, not one machine. Each kind can be rebuilt as the other, so the sets are equal. Mark A.\n\n- **Works when:** the PDAs may guess.\n- **Fails when:** they are deterministic. By empty stack a DPDA cannot accept $a^*$, so there $L_E$ is smaller than $L_D$.",
       "pitfalls": [
         "For deterministic PDAs empty-stack acceptance is weaker (prefix-free languages), but the question refers to PDAs in general."
       ],

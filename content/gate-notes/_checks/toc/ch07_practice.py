@@ -4,7 +4,7 @@ import sys
 from itertools import combinations, product
 
 sys.path.insert(0, os.path.dirname(__file__))
-from _lib07 import PDA, cfg_to_pda, counts, same, to_empty, triples, words
+from _lib07 import PDA, cfg_to_pda, counts, same, to_empty, tree_counts, triples, words
 from toclib import practice
 
 P = {k[-6:]: v for k, v in practice("07-pushdown-automata").items()}
@@ -43,7 +43,7 @@ def pushes_work(K):
     return True
 
 
-got["01-q04"] = min(k for k in range(1, 9) if any(pushes_work(K) for K in combinations(range(8), k)))
+got["02-q01"] = min(k for k in range(1, 9) if any(pushes_work(K) for K in combinations(range(8), k)))
 
 # L(P) and N(P): a counterexample for A and C, the construction for B, and every small machine for D.
 no_final = PDA([("p", "a", "Z", "p", "")], "p", "Z", ())
@@ -70,16 +70,37 @@ def longest(places):
 
 got["01-q08"] = longest(10)
 
-# Lesson 2 ---------------------------------------------------------------------------------------------------------
-got["02-q01"] = len(cfg_to_pda({"S": ["aSB", "AB"], "A": ["aA", "a"], "B": ["b", ""]}, "S").moves)
+# One move from (q, bba, XXZ).
+step = PDA([("q", "b", "X", "q", ""), ("q", "", "X", "r", "X"), ("q", "b", "Z", "r", "Z"), ("q", "", "", "q", "Y")], "q")
+after = {(q, "bba"[i:], st) for _, (q, i, st) in step.next(("q", 0, "XXZ"), "bba")}
+offered = {"A": ("q", "ba", "XZ"), "B": ("r", "bba", "XXZ"), "C": ("r", "ba", "XXZ"), "D": ("q", "bba", "YXXZ")}
+got["01-q04"] = [k for k, c in offered.items() if c in after]
+assert after <= set(offered.values())
+
+# Lesson 2: design -------------------------------------------------------------------------------------------------
+mid = PDA([("p", "a", "", "p", "a"), ("p", "b", "", "p", "b"), ("p", "a", "", "m", ""), ("m", "a", "a", "m", ""), ("m", "b", "b", "m", ""), ("m", "", "Z", "f", "Z")], "p", "Z", ("f",))
+got["02-q02"] = sum(mid.accepts(w) for w in words("ab", 7) if len(w) == 7)
+core = [("p", "a", "", "p", "X"), ("p", "", "", "q", ""), ("q", "b", "X", "q", "")]
+level, more_b, more_a, loop = ("q", "", "Z", "f", "Z"), ("q", "b", "Z", "f", "Z"), ("q", "", "X", "f", "X"), ("f", "b", "Z", "f", "Z")
+ends = {"A": [level, loop], "B": [more_b, loop], "C": [more_a], "D": [level, more_b, loop]}
+at_most = {w for w in words("ab", 9) if shape(w, "ab", lambda n, k: n <= k)}
+got["02-q03"] = [k for k, mv in ends.items() if PDA(core + mv, "p", "Z", ("f",)).language(9, "ab") == at_most]
+lead = PDA([("p", "a", "Z", "p", "AZ"), ("p", "a", "A", "p", "AA"), ("p", "a", "B", "p", ""), ("p", "b", "Z", "p", "BZ"), ("p", "b", "B", "p", "BB"), ("p", "b", "A", "p", ""),
+            ("p", "", "Z", "f", "Z")], "p", "Z", ("f",))
+got["02-q04"] = sum(lead.accepts(w) for w in words("ab", 8) if len(w) == 8)
+got["02-q05"] = sum(j == i + 12 - i - j for i in range(13) for j in range(13 - i))
+got["02-q06"] = sum(i == j or j == 9 - i - j for i in range(1, 8) for j in range(1, 9 - i))
+
+# Lesson 3 ---------------------------------------------------------------------------------------------------------
+got["03-q01"] = len(cfg_to_pda({"S": ["aSB", "AB"], "A": ["aA", "a"], "B": ["b", ""]}, "S").moves)
 path, _ = cfg_to_pda({"S": ["aSbc", "d"]}, "S").search("aadbcbc")
 stack = next(st for _, (_, i, st) in path if i == 2)
-got["02-q02"] = next(o["l"] for o in P["02-q02"]["options"] if o["t"] == f"`{stack}`")
+got["03-q02"] = next(o["l"] for o in P["03-q02"]["options"] if o["t"] == f"`{stack}`")
 path, _ = cfg_to_pda({"S": ["aSbb", "c"]}, "S").search("aaacbbbbbb")
-got["02-q03"] = len(path)
-got["02-q04"] = len(set(product("pqr", "XZ", "pqr")))
+got["03-q03"] = len(path)
+got["03-q04"] = len(set(product("pqr", "XZ", "pqr")))
 three = PDA([("p", "a", "X", "q", "YZ"), ("r", "", "Z", "r", "")], "p", "X", (), "empty")
-got["02-q05"] = sum(len(rs) for v, rs in triples(three).items() if v[:2] == ("p", "X"))
+got["03-q05"] = sum(len(rs) for v, rs in triples(three).items() if v[:2] == ("p", "X"))
 MOVES = [("p", "a", "Z", "p", "XZ"), ("p", "a", "X", "p", "XX"), ("p", "b", "X", "q", ""), ("q", "b", "X", "q", ""), ("q", "", "Z", "q", "")]
 
 
@@ -89,15 +110,15 @@ def removes(w):
     return ("q", len(w), "") in seen
 
 
-got["02-q06"] = [o["l"] for o in P["02-q06"]["options"] if removes(o["t"].strip("`"))]
+got["03-q06"] = [o["l"] for o in P["03-q06"]["options"] if removes(o["t"].strip("`"))]
 same(PDA(MOVES, "p", "X", (), "empty"), lambda w: shape(w, "ab", lambda n, k: k == n + 1), "ab", 9)
 
-# Lesson 3 ---------------------------------------------------------------------------------------------------------
+# Lesson 4 ---------------------------------------------------------------------------------------------------------
 # Standard theorems, as the lesson states them; everything a machine can show is shown below.
-got["03-q01"] = [k for k, v in {"A": True, "B": False, "C": True, "D": True}.items() if v]
+got["04-q01"] = [k for k, v in {"A": True, "B": False, "C": True, "D": True}.items() if v]
 CLASS = {"DFA": 0, "NFA": 0, "PDA, 5 symbols": 0, "DPDA": 1, "PDA": 2, "DTM": 3}
 offered = {"A": ("DPDA", "PDA"), "B": ("PDA, 5 symbols", "DFA"), "C": ("DPDA", "NFA"), "D": ("PDA", "DTM")}
-got["03-q02"] = "".join(k for k, (x, y) in offered.items() if CLASS[x] == CLASS[y])
+got["04-q02"] = "".join(k for k, (x, y) in offered.items() if CLASS[x] == CLASS[y])
 
 # A, B and D: a deterministic machine that is right on every short string. C needs a guess (proof in the lesson).
 ne = PDA([("0", "a", "Z", "a", "Z"), ("0", "b", "Z", "more", "Z"), ("a", "a", "", "a", "X"),
@@ -109,11 +130,11 @@ same(dbl, lambda w: shape(w, "ab", lambda n, k: k == 2 * n and n >= 1), "ab", 10
 eq = PDA([("e", "a", "Z", "o", "AZ"), ("e", "b", "Z", "o", "BZ"), ("o", "a", "A", "o", "AA"), ("o", "b", "B", "o", "BB"), ("o", "a", "B", "o", ""), ("o", "b", "A", "o", ""),
           ("o", "", "Z", "e", "Z")], "e", "Z", ("e",))
 same(eq, lambda w: w.count("a") == w.count("b"), "ab", 10)
-got["03-q03"] = [k for k, machine in {"A": ne, "B": dbl, "C": None, "D": eq}.items() if machine and machine.deterministic()]
+got["04-q03"] = [k for k, machine in {"A": ne, "B": dbl, "C": None, "D": eq}.items() if machine and machine.deterministic()]
 
 pairs = {"A": [("q", "a", "X", "q", ""), ("q", "", "X", "q", "X")], "B": [("q", "a", "X", "q", "XX"), ("q", "", "Z", "q", "Z")],
          "C": [("q", "a", "X", "q", ""), ("q", "a", "X", "q", "XX")], "D": [("q", "a", "X", "q", "XX"), ("q", "b", "X", "q", "")]}
-got["03-q04"] = [k for k, mv in pairs.items() if PDA(mv, "q").deterministic()]
+got["04-q04"] = [k for k, mv in pairs.items() if PDA(mv, "q").deterministic()]
 
 # The signal in front: one deterministic machine. At the end: impossible (the solution gives the argument).
 front = PDA([("0", "d", "Z", "d", "Z"), ("d", "a", "Z", "p", "XZ"), ("d", "c", "Z", "free", "Z"), ("p", "a", "X", "p", "XX"), ("p", "b", "X", "m", ""),
@@ -125,7 +146,31 @@ for w in words("abc", 7):
     assert front.accepts("d" + w) == abc(w, lambda i, j, k: i == j), w
     assert front.accepts("e" + w) == abc(w, lambda i, j, k: j == k), w
 assert front.deterministic()
-got["03-q05"] = "A"
+got["04-q05"] = "A"
+
+# Theorems for A, C and D as the lesson states them; B is refuted by w w^R (one tree per string, counted here).
+trees = lambda g, n: tree_counts(g, n)
+assert set(trees({"S": ["aSa", "bSb", ""]}, 8).values()) == {1}
+got["04-q06"] = [k for k, v in {"A": True, "B": False, "C": True, "D": True}.items() if v]
+# 0^n 1^n or 0^n 1^3n: one tree per string, and the right strings. Not deterministic: the proof in the lesson with 3n for 2n.
+count = trees({"S": ["A", "B"], "A": ["0A1", "01"], "B": ["0B111", "0111"]}, 12)
+assert set(count) == {w for w in words("01", 12) if shape(w, "01", lambda n, k: n >= 1 and k in (n, 3 * n))} and set(count.values()) == {1}
+got["04-q07"] = "B"
+
+
+def prefix_free(L):
+    return not any(w[:i] in L for w in L for i in range(len(w)))
+
+
+langs = {"A": ("ab", lambda w: shape(w, "ab", lambda n, k: n == k >= 1)), "B": ("a", lambda w: w != ""),
+         "C": ("abc", lambda w: w.count("c") == 1 and w == w[::-1]), "D": ("ab", lambda w: shape(w, "ab", lambda n, k: n >= k >= 1))}
+got["04-q08"] = [k for k, (sig, ok) in langs.items() if prefix_free({w for w in words(sig, 8) if ok(w)})]
+by_empty = {"A": PDA([("p", "a", "Z", "p", "X"), ("p", "a", "X", "p", "XX"), ("p", "b", "X", "q", ""), ("q", "b", "X", "q", "")], "p", "Z", (), "empty"),
+            "C": PDA([("p", c, "Z", "p", c + "$") for c in "ab"] + [("p", c, x, "p", c + x) for c in "ab" for x in "ab"] + [("p", "c", "Z", "q", "")]
+                     + [("p", "c", x, "q", x) for x in "ab"] + [("q", c, c, "q", "") for c in "ab"] + [("q", "", "$", "q", "")], "p", "Z", (), "empty")}
+for k, machine in by_empty.items():
+    assert machine.deterministic()
+    same(machine, langs[k][1], langs[k][0], 8)
 
 assert set(got) == set(P), set(got) ^ set(P)
 for k, v in got.items():

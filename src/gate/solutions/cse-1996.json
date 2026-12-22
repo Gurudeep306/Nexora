@@ -4195,6 +4195,7 @@
         "value": "(3) $\\delta(q_1,a,a)=\\{(q_1,aa),(q_2,\\varepsilon)\\}$; (4) $\\delta(q_1,b,b)=\\{(q_1,bb),(q_2,\\varepsilon)\\}$.",
         "matchesKey": true
       },
+      "shortcut": "Two equal letters meet in only two ways: still storing, or just past the middle. So each pair of blanks is “push it” and “pop it, go to $q_2$”: $(q_1, aa), (q_2, \\varepsilon)$, and the same with b.\n\n- **Works when:** the palindromes are **even**, so the middle lies between two equal letters.\n- **Fails when:** odd palindromes are wanted. Then the middle letter is read without a pop: $(q_2, a)$ keeps the stack.",
       "pitfalls": [
         "Top of stack is at the right: pushing a on a gives \"aa\", popping gives ε.",
         "The specification as printed lacks push moves for $\\delta(q_1,a,b)$ and $\\delta(q_1,b,a)$ (e.g. $(q_1,ba)$, $(q_1,ab)$); without them \"abba\" is rejected."

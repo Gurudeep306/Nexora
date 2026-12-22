@@ -24,12 +24,12 @@ problem category. `content/gate-notes/_checks/toc/outline_pyq_assignment.py` fai
 | 4 | Regular expressions | `04-regular-expressions` | Part B | 4 | 14 | 40 | 10 |
 | 5 | Regular or not? | `05-regular-or-not` | Part C | 5 | 20 | 35 | 9 |
 | 6 | Context-free grammars | `06-context-free-grammars` | Part D | 4 | 19 | 36 | 10 |
-| 7 | Pushdown automata | `07-pushdown-automata` | Part E | 3 | 10 | 29 | 5 |
+| 7 | Pushdown automata | `07-pushdown-automata` | Part E | 4 | 17 | 29 | 5 |
 | 8 | Context-free or not? | `08-context-free-or-not` | Part F | 3 | 11 | 33 | 14 |
 | 9 | Turing machines and language classes | `09-turing-machines` | Part G | 4 | 15 | 27 | 7 |
 | 10 | Undecidability | `10-undecidability` | Part H | 6 | 13 | 34 | 11 |
 | 11 | Revision | `11-revision` | Part I | 2 | 5 | 0 | 0 |
-| | **Total** | | | **41** | **160** | **306** | **85** |
+| | **Total** | | | **42** | **167** | **306** | **85** |
 
 ## Chapter 1: Strings and languages
 
@@ -453,26 +453,44 @@ The lessons of this chapter also embed 19 past questions on grammars that the ba
 
 ## Chapter 7: Pushdown automata
 
-### toc-07-01-pda · Read, run and design a PDA
+### toc-07-01-pda · Read and run a PDA
 
 - Scope: GATE
-- Goal: Follow the stack, name the language, and design a machine for a matching condition.
+- Goal: Follow the stack, name the language, and count its strings.
 - Needs first: grammars
 - `pyq_topics`: toc/cfg, toc/regular
 - Lab: pda-lab, tab run
 - Traps: An ε-move can fire at any time; accepting by final state still needs the whole input read.
-- PYQs: 15
+- PYQs: 11
 
 | Category | The animation | PYQs |
 |---|---|---|
 | Run a string, or complete it | The input tape, state and stack move together; for a palindrome machine the middle is guessed on a branch | `it-2004-it-40` `cse-2015-1-cs-51` |
 | Which language does it accept? | The stack height is plotted while the string is read: up on a, down on b; the shape names the language | `cse-1998-b-65-a` `cse-1998-b-65-b` `it-2006-cs-33` **`cse-2016-1-cs-43`** **`cse-2023-cs-30`** |
-| Complete the missing moves, or design one | n ≤ m ≤ 2n: each 0 pushes one or two markers, and the two branches show the range of m | `cse-1996-b-61` `cse-2000-b-8-a` `cse-2000-b-8-b` `cse-2001-b-54` |
 | Final state against empty stack | One machine gets a new bottom marker and turns into the other kind and back | `cse-1999-a-6` `it-2005-cs-38` |
 | Count accepted strings of a length | The push count n slides from 1 to its limit; each value gives one string | **`cse-2021-1-cs-51`** |
 | A stack with a limit | The ten-cell stack is unfolded into finitely many states: it is a finite automaton | `cse-2002-a-7` |
 
-### toc-07-02-cfg-and-pda · Grammars and PDAs are the same power
+### toc-07-02-pda-design · Design a PDA, pattern by pattern
+
+- Scope: GATE
+- Goal: Say what one stack symbol means, and write the machine for any of six patterns.
+- Needs first: pda
+- `pyq_topics`: toc/cfg
+- Lab: pda-lab, tab run
+- Traps: “Or” is a guess, “and” is not; one ≠ is two endings.
+- PYQs: 4
+
+| Category | The animation | PYQs |
+|---|---|---|
+| What one letter is worth | n ≤ m ≤ 2n: each 0 pushes one or two markers, and the branches show the range of m | `cse-2000-b-8-b` `cse-2001-b-54` |
+| Mirrors | Four mirrors (marked, even, odd, any) from one machine: only the arrow to the pop state changes | `cse-1996-b-61` `cse-2000-b-8-a` |
+| Equal, more, fewer or different | One matching machine with four endings, chosen by what is left on top | — |
+| Letters in any order | The stack keeps only the lead of the letter that is ahead | — |
+| Three blocks, one equation | j = i + k, k = i + j, i = j + k: the block that is the sum settles with both others | — |
+| Two rules joined by “or” | The first move bets on one rule; each branch checks only that one | — |
+
+### toc-07-03-cfg-and-pda · Grammars and PDAs are the same power
 
 - Scope: GATE
 - Goal: Turn any CFG into a PDA and understand the way back.
@@ -487,7 +505,7 @@ The lessons of this chapter also embed 19 past questions on grammars that the ba
 | CFG to PDA | The leftmost derivation plays on the left while the stack rewrites its top variable on the right | — |
 | PDA to CFG (the idea) | A run from p to q that empties one symbol becomes one variable [p, X, q] | — |
 
-### toc-07-03-dpda · Deterministic PDAs
+### toc-07-04-dpda · Deterministic PDAs
 
 - Scope: GATE
 - Goal: Say which languages are deterministic context-free, and where nondeterminism really adds power.
@@ -499,7 +517,9 @@ The lessons of this chapter also embed 19 past questions on grammars that the ba
 | Category | The animation | PYQs |
 |---|---|---|
 | Does nondeterminism add power? | Four pairs of machines side by side (finite, PDA, Turing, multi-tape); only the PDA pair has a gap, held open by wwᴿ | `cse-1992-a-2-xx` `cse-1994-a-16` `cse-1998-a-11` `it-2004-it-9` `cse-2005-cs-54` `cse-2009-cs-16` `cse-2011-cs-8` **`cse-2025-2-cs-14`** |
-| Which of these is deterministic? | wcwᴿ has a signal at the middle; wwᴿ has none, and the machine must guess at every letter | `cse-1997-a-46` `cse-2005-cs-57` `it-2006-cs-31` `cse-2007-cs-30` `cse-2014-3-cs-36` **`cse-2020-cs-10`** |
+| Which of these is deterministic? | wcwᴿ has a signal at the middle; wwᴿ has none, and the machine must guess at every letter | `cse-1997-a-46` `cse-2005-cs-57` `it-2006-cs-31` `cse-2007-cs-30` `cse-2014-3-cs-36` |
+| Between regular and context-free | Five classes, one inside the other (regular, LL, DCFL = LR, unambiguous, context-free), each with a language that stands in no smaller one; the reader places more languages | **`cse-2020-cs-10`** |
+| Empty stack without guessing | A DPDA that empties its stack after one a cannot read a second; an end mark repairs it | — |
 
 ## Chapter 8: Context-free or not?
 

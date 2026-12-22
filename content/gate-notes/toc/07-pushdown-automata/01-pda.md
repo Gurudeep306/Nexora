@@ -2,11 +2,11 @@
 id: pda
 subject: toc
 chapter: pushdown-automata
-title: Read, run and design a PDA
+title: Read and run a PDA
 order: 1
 prerequisites: [nfa, grammars]
 pyq_topics: [toc/cfg, toc/regular]
-est_minutes: 45
+est_minutes: 35
 difficulty: core
 status: published
 needs_review: false
@@ -19,7 +19,7 @@ updated: "2026-12-22"
 
 No finite automaton can check that a string has as many a's as b's, because it cannot count without
 limit. Give it one stack and it can. By the end of this lesson you can run any stack machine, say what
-it accepts, and design one.
+it accepts, and count its strings.
 
 ## States, and a stack
 
@@ -39,7 +39,7 @@ $\varepsilon$) and the top of the stack. It then changes the state and replaces 
 Unless a question says *deterministic*, a PDA may **guess**: several moves can be open at once.
 :::
 
-:::trick{#labels title="Three ways GATE writes one move" depth="quick"}
+:::note{#labels title="Three ways GATE writes one move" depth="quick"}
 - `a, X/YX`, or $\delta(p, a, X) \ni (q, YX)$: read a, replace X by YX, with **Y on top**.
 - `((p, a, ε), (q, Y))`: an ε in the pop place means “do not look at the top”.
 - Some papers keep the top at the **right** end. Read that sentence first.
@@ -74,14 +74,100 @@ Accepted. `bab` would fail on every guess, because its length is odd.
 :::
 ::::
 
+:::trick{#trick-length title="Count before you run" depth="quick"}
+Compare the letters that push with the letters that pop. If they cannot be equal in number, reject at once.
+
+- **Works when:** every letter pushes or pops exactly one symbol, and only the bottom may be left.
+- **Fails when:** some move reads a letter and leaves the stack alone.
+- **Example:** with stores and matches only, `babbaab` has 7 letters, so it is rejected. Add a move that skips the middle letter, and odd strings can pass.
+:::
+
 :::trap{#trap-epsilon title="An ε-move needs no invitation" depth="quick"}
 It can fire **at any time** its state and top fit, also before the first letter and after the last one.
 But a string is accepted only when every letter has been read.
 :::
 
+::::example{#ex-leftover view="row" level="easy" title="The string ends too early" adds="reading the whole string is not yet accepting it" depth="quick"}
+A machine stores X for each a and pops X for each b. It accepts when Z shows. What happens on `aab`?
+
+:::step{why="Two a’s push two X’s, and one b pops one."}
+The stack runs Z, XZ, XXZ, XZ.
+:::
+
+:::step{why="The string has ended, but the last move needs Z on top."}
+X is on top, so the run stops here.
+:::
+
+:::answer
+Rejected. Reading the whole string is not enough.
+:::
+
+:::machine{#fig-x-leftover spec="toc-07-ex-leftover" depth="quick"}
+:::
+::::
+
+::::example{#ex-no-letter view="row" level="medium" title="Two moves without a letter" adds="a run may have moves and no letters" depth="quick"}
+A machine has the moves `a, ε/X` on p, `ε, ε/ε` from p to q, `b, X/ε` on q and `ε, Z/Z` from q to f. Does it accept the empty string?
+
+:::step{why="An ε-move needs no letter, so it can fire at once."}
+From p go to q. The stack is still Z.
+:::
+
+:::step{why="Z is on top."}
+From q go to f.
+:::
+
+:::answer
+Yes. Two moves, no letter read, and f accepts.
+:::
+
+:::machine{#fig-x-no-letter spec="toc-07-ex-no-letter" depth="quick"}
+:::
+::::
+
+::::example{#ex-all-a view="row" level="medium" title="Many branches, one winner" adds="many guesses, and still only one good run" depth="quick"}
+The machine for palindromes of any length reads `aaa`. How many branches accept?
+
+:::step{why="Every stored letter is matched by one letter."}
+The part before the middle and the part after it must have the same length.
+:::
+
+:::step{why="The length is 3, so one letter must be the middle."}
+Only the branch that skips the second a does this.
+:::
+
+:::answer
+Exactly **one**. All other branches run out of letters or of stack.
+:::
+
+:::machine{#fig-x-all-a spec="toc-07-ex-all-a" depth="quick"}
+:::
+::::
+
+::::example{#ex-push-first view="row" level="gate" title="Pushing before reading" adds="a machine may move for ever without reading, and still accept" depth="quick"}
+From p, the machine may push X again and again **without reading**. Then it goes to q, where each a pops one X. It accepts when Z shows. Which strings does it accept?
+
+:::step{why="Nothing limits the number of free pushes."}
+For $a^n$, guess: push exactly n X’s first.
+:::
+
+:::step{why="There are as many X’s as a’s."}
+Pop one X for each a. After the last a, Z shows.
+:::
+
+:::answer
+All of $a^*$. The machine can run forever without reading, and still accepts, because **one** good run is enough.
+:::
+
+:::machine{#fig-x-push-first spec="toc-07-ex-push-first" depth="quick"}
+:::
+::::
+
 :::pyq{id="cse-2015-1-cs-51" view="row" title="What must follow 101100?" tests="ex-run,trap-epsilon" depth="quick"}
 :::
 :::pyq{id="it-2004-it-40" view="row" title="Which string is not in the language?" tests="ex-run,labels" depth="quick"}
+:::
+:::practice{id="nx-toc-07-01-q04" view="row" title="What can happen next?" depth="quick"}
 :::
 :::practice{id="nx-toc-07-01-q01" view="row" title="How many runs accept it?" depth="quick"}
 :::
@@ -116,6 +202,90 @@ $\{a^n b^m c^n \mid n, m \ge 1\}$
 :::
 ::::
 
+:::trick{#trick-last-arrow title="Read the last arrow first" depth="quick"}
+What is on top when the machine enters its accepting state? Z: **equal**. X: **more pushes than pops**.
+
+- **Works when:** each push and each pop is one X, and that arrow is the only way to accept.
+- **Fails when:** the machine then empties the stack, or a state on the way accepts too.
+- **Example:** make the push state of $a^nb^n$ accepting as well, and `aaa` is accepted with X on top.
+:::
+
+::::example{#ex-two-pushers view="row" level="easy" title="Two letters push the same symbol" adds="one symbol for two letters stores a length, not the letters" depth="quick"}
+Both a and b push X. Each c pops X. The order is first a’s and b’s mixed, then c’s. What is the language?
+
+:::step{why="a and b push the same symbol, so it knows how many there were, not which ones."}
+Before the c’s, the stack holds one X for each letter.
+:::
+
+:::step{why="Z must show at the end."}
+The number of c’s equals the number of letters before them.
+:::
+
+:::answer
+$\{wc^n \mid w \in \{a, b\}^*, \; |w| = n\}$
+:::
+
+:::machine{#fig-x-two-pushers spec="toc-07-ex-two-pushers" depth="quick"}
+:::
+::::
+
+::::example{#ex-double-pop view="row" level="medium" title="One b takes two" adds="an ε-move belongs to the slope of the letter before it" depth="quick"}
+Each a pushes X. Each b pops X and goes to h. From h, a move without a letter pops one more X. What is the language?
+
+:::step{why="After each b, the machine must pop once more before it can go on."}
+a is $+1$. A b together with the ε-move is $-2$.
+:::
+
+:::step{why="The height must be back at zero at the end."}
+$n - 2m = 0$
+:::
+
+:::answer
+$\{a^{2m}b^m \mid m \ge 1\}$. An ε-move is part of the letter before it.
+:::
+
+:::machine{#fig-x-double-pop spec="toc-07-ex-double-pop" depth="quick"}
+:::
+::::
+
+::::example{#ex-unchecked view="row" level="gate" title="A stack nobody looks at" adds="a stack that is never tested adds nothing" depth="quick"}
+Each a pushes X on p. A move without a letter goes from p to q, and q reads b’s and leaves the stack alone. q accepts. Is the language regular?
+
+:::step{why="Every move has ε in the place of the top."}
+Look for a move that needs a special top. There is none.
+:::
+
+:::step{why="A stack that no move asks for never stops a run."}
+Only the order counts: a’s, then b’s.
+:::
+
+:::answer
+Yes: $a^*b^*$. A stack that is never **tested** adds nothing.
+:::
+
+:::machine{#fig-x-unchecked spec="toc-07-ex-unchecked" depth="quick"}
+:::
+::::
+
+::::example{#ex-wrong-symbol view="row" level="gate" title="The symbols do not meet" adds="check that everything popped is also pushed" depth="quick"}
+Each a pushes X. Each b pops **Y**. The machine starts matching at the first b and accepts when Z shows at the end. What is the language?
+
+:::step{why="A b needs Y on top, and no move ever pushes Y."}
+No b can be read.
+:::
+
+:::step{why="Without b’s nothing is popped, so one a would keep Z covered."}
+No a may be read either.
+:::
+
+:::answer
+$\{\varepsilon\}$. Before you read a machine, check that everything it pops is also pushed.
+:::
+
+:::machine{#fig-x-wrong-symbol spec="toc-07-ex-wrong-symbol" depth="quick"}
+:::
+::::
+
 :::pyq{id="cse-2023-cs-30" view="row" title="Three states, accepted by empty stack" tests="ex-language,trap-epsilon" depth="quick"}
 :::
 :::pyq{id="cse-2016-1-cs-43" view="row" title="Two accepting states" tests="ex-language" depth="quick"}
@@ -138,54 +308,6 @@ fifth move was surely meant to have X on top.
 :::practice{id="nx-toc-07-01-q02" view="row" title="Two letters push, one pops" depth="quick"}
 :::
 :::practice{id="nx-toc-07-01-q03" view="row" title="One state, three moves" depth="quick"}
-:::
-
-## Complete it, or design one
-
-**Spot it:** “complete the specification”, or “give a PDA for the language…”
-
-First decide **what one X stands for**: one letter of the other kind that is still owed. Then decide how
-many X's each letter is worth.
-
-:::machine{#fig-range spec="toc-07-range" depth="quick"}
-:::
-
-**Rule:** for $0^n1^m$ with $pn \le m \le qn$, let each 0 push any number of X's from $p$ to $q$.
-
-::::example{#ex-design level="gate" title="The middle letter pays for both sides" depth="quick"}
-Design a PDA for $\{a^i b^j c^k \mid j = i + k\}$ with $i, k \ge 1$.
-
-:::step{why="The first b's pay for the a's."}
-Push X on a, pop X on b, until Z shows.
-:::
-
-:::step{why="Now the extra b's are the ones that are owed to the c's."}
-With Z on top, push Y on b. Then pop Y on c.
-:::
-
-:::answer
-Accept when the string has ended and Z is on top. The stack is used **twice**, and no guess is needed.
-:::
-::::
-
-:::pyq{id="cse-2001-b-54" view="row" title="Two b's for each a, no guessing" tests="ex-design" depth="quick"}
-:::
-:::pyq{id="cse-2000-b-8-a" view="row" title="Add two edges" tests="fig-middle,labels" depth="quick"}
-:::
-:::pyq{id="cse-2000-b-8-b" view="row" title="Between one and two 1s for each 0" tests="fig-range" depth="quick"}
-:::
-:::pyq{id="cse-1996-b-61" view="row" title="Fill the four blanks" tests="fig-middle,labels" depth="quick"}
-:::
-
-:::note{#note-96 title="About GATE 2000 and 1996" depth="quick"}
-2000: that stack starts empty, so read strictly the machine also accepts ε. The two edges are still the
-answer.
-
-1996: the printed list has no move for a on top of b, or b on top of a. So `abba` gets stuck. The blanks
-are still what the question wants.
-:::
-
-:::practice{id="nx-toc-07-01-q04" view="row" title="How many ways to push?" depth="quick"}
 :::
 
 ## Final state against empty stack
@@ -214,6 +336,63 @@ No move pops Z.
 
 :::answer
 $L(P)$ holds the strings where no prefix has more b's than a's. $N(P) = \varnothing$.
+:::
+::::
+
+:::trick{#trick-pops-z title="Look for the move that pops Z" depth="quick"}
+No move removes Z? Then $N(P) = \varnothing$, whatever else the machine does.
+
+- **Works when:** Z is on the stack at the start, and you are asked about the empty stack.
+- **Fails when:** such a move exists. That alone does not make $N(P)$ non-empty: the machine must also get there.
+- **Example:** add `c, Z/ε` to a state that nothing leads to. $N(P)$ is still empty.
+:::
+
+::::example{#ex-same view="row" level="easy" title="Both ways, one language" adds="one machine for which the two ways agree" depth="quick"}
+p reads a’s with Z on top and keeps Z. A move `ε, Z/ε` leads from p to q, and q accepts. Find $L(P)$ and $N(P)$.
+
+:::step{why="State q is reached only by the move that removes Z."}
+“In q” and “stack empty” happen together.
+:::
+
+:::answer
+$L(P) = N(P) = a^*$. The two can agree for one machine, but only by design.
+:::
+
+:::machine{#fig-x-same spec="toc-07-ex-same" depth="quick"}
+:::
+::::
+
+::::example{#ex-both-ends view="row" level="medium" title="One machine, a range and an equation" adds="final state gives a range where empty stack gives an equation" depth="quick"}
+p pushes X for each a, then goes to q without reading. q pops X for each b and has the move `ε, Z/ε`. q accepts. Find $L(P)$ and $N(P)$.
+
+:::step{why="Being in q after the last letter is enough, so leftover X’s do not matter."}
+By final state: $m \le n$.
+:::
+
+:::step{why="Z must go too, and Z is under all the X’s."}
+By empty stack: $m = n$.
+:::
+
+:::answer
+$L(P) = \{a^nb^m \mid m \le n\}$ and $N(P) = \{a^nb^n \mid n \ge 0\}$.
+:::
+
+:::machine{#fig-x-both-ends spec="toc-07-ex-both-ends" depth="quick"}
+:::
+::::
+
+::::example{#ex-why-dollar view="row" level="gate" title="Why a new bottom is needed" adds="what the new bottom marker protects from" depth="quick"}
+An old machine rejects `a`: it pops Z and stops in p, which does not accept. Someone turns it into an empty-stack machine and forgets the new bottom. What goes wrong?
+
+:::step{why="The old machine pops Z on `a`, so its stack is empty."}
+By empty stack, `a` is now accepted.
+:::
+
+:::answer
+A wrong string gets in. With $ under Z the stack still holds $, so nothing is accepted **by accident**.
+:::
+
+:::machine{#fig-x-why-dollar spec="toc-07-ex-why-dollar" depth="quick"}
 :::
 ::::
 
@@ -248,6 +427,90 @@ $m = 0, 1, 2, 3, 4$. That is **5** strings.
 :::
 ::::
 
+:::trick{#trick-half title="Half the length" depth="quick"}
+For $a^nb^m$ of length $\ell$: $m \le n$ gives $\lfloor \ell/2 \rfloor + 1$ strings, and $m < n$ gives $\lceil \ell/2 \rceil$.
+
+- **Works when:** all the a’s come before the b’s, and both numbers may be 0.
+- **Fails when:** the letters may come in any order, or both letters are required.
+- **Example:** length 9 gives 5 and 5. Length 10 gives 6 and 5. With at least one b, take one away.
+:::
+
+::::example{#ex-both-letters view="row" level="easy" title="Both letters are required" adds="a block that may not be empty changes the first value of m" depth="quick"}
+How many strings $a^nb^m$ of length 8 have $1 \le m < n$?
+
+:::step{why="The length ties n to m, so one unknown is left."}
+Put $n = 8 - m$. Then $m < 8 - m$, so $m < 4$.
+:::
+
+:::step{why="At least one b is required."}
+$m = 1, 2, 3$
+:::
+
+:::answer
+**3** strings.
+:::
+
+:::machine{#fig-x-both-letters spec="toc-07-ex-both-letters" depth="quick"}
+:::
+::::
+
+::::example{#ex-between view="row" level="medium" title="A lower and an upper limit" adds="two limits on m, solved one at a time" depth="quick"}
+How many strings $a^nb^m$ of length 12 have $n \le m \le 2n$?
+
+:::step{why="The length leaves only one unknown."}
+Put $n = 12 - m$ in the left part: $12 - m \le m$, so $m \ge 6$.
+:::
+
+:::step{why="Both limits must hold."}
+The right part: $m \le 24 - 2m$, so $m \le 8$.
+:::
+
+:::answer
+$m = 6, 7, 8$: **3** strings.
+:::
+
+:::machine{#fig-x-between spec="toc-07-ex-between" depth="quick"}
+:::
+::::
+
+::::example{#ex-mirrors view="row" level="medium" title="Free letters only" adds="count the letters you may still choose" depth="quick"}
+How many even palindromes over {a, b} have length 10?
+
+:::step{why="The second half copies the first."}
+Only 5 letters are free.
+:::
+
+:::step{why="Each has 2 choices."}
+$2 \cdot 2 \cdot 2 \cdot 2 \cdot 2$
+:::
+
+:::answer
+$2^5 = 32$. Count the letters that can still be **chosen**.
+:::
+
+:::machine{#fig-x-mirrors spec="toc-07-ex-mirrors" depth="quick"}
+:::
+::::
+
+::::example{#ex-free-tail view="row" level="gate" title="A block that is free" adds="a free block takes whatever length is left" depth="quick"}
+How many strings of length 10 are in $\{a^nb^nc^k \mid n, k \ge 0\}$?
+
+:::step{why="n fixes the whole string."}
+$2n + k = 10$, so $k = 10 - 2n$.
+:::
+
+:::step{why="k may not be negative."}
+$n = 0, 1, 2, 3, 4, 5$
+:::
+
+:::answer
+**6** strings. The free block fills up the length.
+:::
+
+:::machine{#fig-x-free-tail spec="toc-07-ex-free-tail" depth="quick"}
+:::
+::::
+
 :::pyq{id="cse-2021-1-cs-51" view="row" title="Strings of length 100" tests="ex-count,trap-epsilon" depth="quick"}
 :::
 :::practice{id="nx-toc-07-01-q06" view="row" title="Length 30, two conditions" depth="quick"}
@@ -279,6 +542,90 @@ Only `ab`, `aabb` and `aaabbb`. A finite language, so it is regular.
 :::
 ::::
 
+:::trick{#trick-fixed-limit title="Is the limit a number?" depth="quick"}
+A limit such as 10, 100 or $k$ makes the machine finite. Mark **regular**.
+
+- **Works when:** the limit is the same for every input.
+- **Fails when:** the limit grows with the input, such as “at most half its length”.
+- **Example:** $a^nb^n$ needs only $n + 1$ places, which is half the length plus one. With that much room it is accepted, and it is not regular.
+:::
+
+::::example{#ex-small-mirror view="row" level="easy" title="A mirror in three places" adds="a limit on the stack counted as a number of strings" depth="quick"}
+The machine for $ww^R$ over {a, b} gets a stack with 3 places, and Z takes one. How many strings can it still accept?
+
+:::step{why="Every letter of $w$ needs a place, and two are free."}
+So $|w| \le 2$.
+:::
+
+:::step{why="$w$ has length 0, 1 or 2, with two choices for each letter."}
+$1 + 2 + 4 = 7$
+:::
+
+:::answer
+**7** strings: a finite language, so it is regular. In the figure the limit is built into the stack symbols.
+:::
+
+:::machine{#fig-x-small-mirror spec="toc-07-ex-small-mirror" depth="quick"}
+:::
+::::
+
+::::example{#ex-one-place view="row" level="medium" title="A stack that never grows" adds="changing the top without growing is a finite memory" depth="quick"}
+`a, Z/Y` and `a, Y/Z` are the only moves of p. It accepts when Z is on top at the end. What is the language?
+
+:::step{why="Each move replaces one symbol by one symbol."}
+The stack always holds one symbol, Z or Y.
+:::
+
+:::step{why="One symbol with two values is a state with two values."}
+Z means even, Y means odd.
+:::
+
+:::answer
+An even number of a’s. Replacing the top is **memory of fixed size**.
+:::
+
+:::machine{#fig-x-one-place spec="toc-07-ex-one-place" depth="quick"}
+:::
+::::
+
+::::example{#ex-no-need view="row" level="gate" title="Unlimited, and never used" adds="a machine can limit its own stack" depth="quick"}
+Moves of p: `a, Z/XZ` and `b, X/ε`. p accepts when Z shows. No limit is given. Is the language regular?
+
+:::step{why="After one a, X is on top, and no move reads a with X on top."}
+A second a in a row gets stuck.
+:::
+
+:::step{why="The stack never holds more than X and Z."}
+The machine has a limit by itself.
+:::
+
+:::answer
+Yes: $(ab)^*$. Look at what the moves **allow**, not at the word “stack”.
+:::
+
+:::machine{#fig-x-no-need spec="toc-07-ex-no-need" depth="quick"}
+:::
+::::
+
+::::example{#ex-depth view="row" level="gate" title="Brackets with a limited depth" adds="a limit on the depth of nesting makes brackets regular" depth="quick"}
+Brackets are balanced and never nested deeper than 3. Is that language regular?
+
+:::step{why="There is one kind of bracket, so the stack holds nothing else."}
+Keep only the depth: 0, 1, 2 or 3.
+:::
+
+:::step{why="A fixed number of values fits in states."}
+Four states are enough, and a dead state for mistakes.
+:::
+
+:::answer
+Yes. Balanced brackets of **any** depth are not regular. A fixed depth makes them regular.
+:::
+
+:::machine{#fig-x-depth spec="toc-07-ex-depth" depth="quick"}
+:::
+::::
+
 :::pyq{id="cse-2002-a-7" view="row" title="A stack of 10 items" tests="fig-limit,ex-limit" depth="quick"}
 :::
 :::practice{id="nx-toc-07-01-q08" view="row" title="The longest accepted string" depth="quick"}
@@ -296,10 +643,9 @@ wrong, you get the shortest and can watch it.
 - The states remember a fixed amount. The stack counts, and only its **top** can be seen.
 - One accepting branch is enough. Run only the guess that can work.
 - Language: draw the stack height. Up, flat or down for each letter, then the end condition.
-- Design: one X is one letter still owed. A range means a choice of how many to push.
 - Final state and empty stack have equal power. For one machine they can differ.
 - Counting: find the language, then count the good values of $m$.
 - A limited stack is only more states, so the language is regular.
 :::
 
-Next: [turn a grammar into a machine, and back](lesson:cfg-and-pda).
+Next: [design a machine for any pattern](lesson:pda-design).

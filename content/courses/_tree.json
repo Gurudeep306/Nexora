@@ -2484,7 +2484,7 @@
     689
    ],
    "lessons": 21,
-   "pyqs": 88,
+   "pyqs": 62,
    "written": 2,
    "size": {
     "w": 1622,
@@ -2496,16 +2496,16 @@
      "z2"
     ],
     [
-     "06-context-free-grammars",
-     "z4"
+     "07-pushdown-automata",
+     "z5"
     ],
     [
      "z2",
-     "06-context-free-grammars"
+     "z3"
     ],
     [
-     "z4",
-     "z5"
+     "z3",
+     "07-pushdown-automata"
     ],
     [
      "z5",
@@ -2583,48 +2583,29 @@
      ]
     },
     {
-     "id": "06-context-free-grammars",
+     "id": "z3",
      "title": "Context-free grammars",
-     "written": true,
+     "written": false,
      "lessons": [
       {
-       "id": "grammars",
-       "title": "What does this grammar generate?",
-       "href": "/courses/toc/grammars",
-       "minutes": 70,
-       "pyq": [
-        "toc/cfg"
-       ],
-       "pyqs": 25
+       "id": "cfg",
+       "title": "Context-free grammars",
+       "href": "/courses/toc/skill/cfg"
+      },
+      {
+       "id": "regular-grammars",
+       "title": "Regular grammars",
+       "href": "/courses/toc/skill/regular-grammars"
       },
       {
        "id": "ambiguity",
-       "title": "Parse trees and ambiguity",
-       "href": "/courses/toc/ambiguity",
-       "minutes": 45,
-       "pyq": [
-        "toc/cfg"
-       ],
-       "pyqs": 25
+       "title": "Ambiguity",
+       "href": "/courses/toc/skill/ambiguity"
       },
       {
        "id": "normal-forms",
-       "title": "Simplify a grammar, CNF and GNF",
-       "href": "/courses/toc/normal-forms",
-       "minutes": 40,
-       "pyq": [
-        "toc/cfg"
-       ],
-       "pyqs": 5
-      },
-      {
-       "id": "cyk",
-       "title": "CYK: does the grammar generate this string?",
-       "href": "/courses/toc/cyk",
-       "minutes": 25,
-       "pyq": [
-        "toc/cfg"
-       ]
+       "title": "Normal forms",
+       "href": "/courses/toc/skill/normal-forms"
       }
      ],
      "zone": 3,
@@ -2634,29 +2615,47 @@
      ]
     },
     {
-     "id": "z4",
+     "id": "07-pushdown-automata",
      "title": "Pushdown automata",
-     "written": false,
+     "written": true,
      "lessons": [
       {
-       "id": "pushdown-automata",
-       "title": "Pushdown automata",
-       "href": "/courses/toc/skill/pushdown-automata"
+       "id": "pda",
+       "title": "Read and run a PDA",
+       "href": "/courses/toc/pda",
+       "minutes": 35,
+       "pyq": [
+        "toc/cfg",
+        "toc/regular"
+       ],
+       "pyqs": 11
       },
       {
-       "id": "dpda-dcfl",
-       "title": "DPDAs & DCFLs",
-       "href": "/courses/toc/skill/dpda-dcfl"
+       "id": "pda-design",
+       "title": "Design a PDA, pattern by pattern",
+       "href": "/courses/toc/pda-design",
+       "minutes": 40,
+       "pyq": [
+        "toc/cfg"
+       ],
+       "pyqs": 4
       },
       {
-       "id": "cfl-closure",
-       "title": "CFL closure",
-       "href": "/courses/toc/skill/cfl-closure"
+       "id": "cfg-and-pda",
+       "title": "From grammar to machine, and back",
+       "href": "/courses/toc/cfg-and-pda",
+       "minutes": 25
       },
       {
-       "id": "pumping-lemma-cfl",
-       "title": "Pumping for CFLs",
-       "href": "/courses/toc/skill/pumping-lemma-cfl"
+       "id": "dpda",
+       "title": "Deterministic PDA and guessing",
+       "href": "/courses/toc/dpda",
+       "minutes": 40,
+       "pyq": [
+        "toc/cfg",
+        "toc/tm"
+       ],
+       "pyqs": 14
       }
      ],
      "zone": 4,

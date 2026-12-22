@@ -1370,6 +1370,7 @@
           "reason": "Leaves out I."
         }
       ],
+      "shortcut": "I and II contradict each other, so B or one with I. Accepting while still pushing covers $a^n$: I is true. For III: at the first a, nobody knows whether b’s will come, so no $k$ helps. Mark C.\n\n- **Works when:** both choices look the same for as long as you like.\n- **Fails when:** one rule fits every string. $a^nb^n$ alone has S → aSb | ε, where the next letter decides: it is LL(1).",
       "pitfalls": [
         "A union of two DCFLs is not always a DCFL, but this one is because the first b settles which part you are in."
       ],

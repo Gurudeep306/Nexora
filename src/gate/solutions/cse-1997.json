@@ -2641,6 +2641,7 @@
           "reason": "Palindromes over $\\{a,b,c\\}$ — here $c$ is an ordinary symbol, not a marker, so the middle must still be guessed."
         }
       ],
+      "shortcut": "Look for a middle mark that $w$ cannot contain. In A, $w$ uses only a and b, so the c is a signal. B and D are mirrors with no signal, C links three blocks.\n\n- **Works when:** the mark is not a letter of $w$.\n- **Fails when:** $w$ may contain c too. In `ccc` the first c is not the middle, and a machine that switches at the first c rejects it.",
       "pitfalls": [
         "In D the symbol $c$ can appear anywhere, so it does not act as a centre marker."
       ],

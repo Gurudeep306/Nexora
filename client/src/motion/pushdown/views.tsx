@@ -7,10 +7,10 @@ import { useMemo } from 'react'
 import { Figure } from '../Figure.tsx'
 import { MachineStage, Tape, useBox } from '../automata/MachineStage.tsx'
 import type { CountRule } from './families.ts'
-import { asLesson, brickStory, countFrames, grammarFrames, limitFigure, signalFrames, type BrickStory, type GrammarFrame } from './frames.ts'
+import { asLesson, brickStory, countFrames, grammarFrames, limitFigure, signalFrames, type BrickStory, type GrammarFrame, type RingFrame } from './frames.ts'
 import type { Rule } from './pda.ts'
 import { Lanes, StackTray, useStep } from './stage.tsx'
-import type { PowerRow, PushdownSpec } from './spec.ts'
+import type { PowerRow, PushdownSpec, Ring } from './spec.ts'
 
 interface Play {
   step: number
@@ -238,6 +238,34 @@ export function PowerView({ rows, step, onSettled, label }: { rows: PowerRow[]; 
           </div>
         ))}
       </div>
+    </div>
+  )
+}
+
+export function RingsView({ rings, pick, frames, step, onSettled, label }: { rings: Ring[]; pick?: string; frames: RingFrame[]; step: number; onSettled: () => void; label: string }) {
+  useStep(step, frames, 300, false, onSettled)
+  const f = frames[Math.min(step, frames.length - 1)]
+  const home = step >= frames.length - 1
+  const ring = (i: number): React.ReactNode => {
+    if (i < 0) return null
+    const r = rings[i]
+    const here = pick !== undefined && f.at === i
+    return (
+      <div className="pd-ring" data-shown={i <= f.upto || undefined} data-now={i === f.now || undefined}>
+        <div className="pd-ring-band">
+          <span className="pd-ring-name">
+            {r.name}
+            {r.also && <i>{r.also}</i>}
+          </span>
+          {pick === undefined ? <span className="pd-lang">{r.witness}</span> : here && <span className="pd-lang" data-pick data-home={home || undefined}>{pick}</span>}
+        </div>
+        {ring(i - 1)}
+      </div>
+    )
+  }
+  return (
+    <div className="am-stage pd-stage" role="img" aria-label={label}>
+      <div className="pd-rings">{ring(rings.length - 1)}</div>
     </div>
   )
 }

@@ -1531,6 +1531,7 @@
           "reason": "The statement holds for (a) and (c)."
         }
       ],
+      "shortcut": "Ask what holds all the guesses at once. A state can (finite automaton), a tape can (Turing machine), one stack cannot. Mark A and C.\n\n- **Works when:** the question is only about which languages are accepted.\n- **Fails when:** it asks about size. For “the third letter from the end is a”, 4 NFA states become 8 DFA states, although the language is the same.",
       "verification": "Matches the standard hierarchy: DFA = NFA, DPDA ⊊ NPDA, DTM = NTM."
     },
     "cse-1992-a-3-i": {

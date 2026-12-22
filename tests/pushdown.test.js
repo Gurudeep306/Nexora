@@ -38,7 +38,7 @@ async function ranges() {
 
 test('there are figures to check, and every one is valid', async () => {
   const { pushdownProblems } = await load('spec.ts');
-  assert.ok(figures.length >= 16);
+  assert.ok(figures.length >= 87);
   for (const [name, s] of figures) assert.deepEqual(pushdownProblems(s), [], name);
 });
 
@@ -127,6 +127,7 @@ test('steps are short and complete', async () => {
     }
     if (s.show === 'grammar') for (const p of s.picks) for (const w of p.tries) lists.push([name, F.grammarFrames(parseGrammar(p.rules), w)]);
     if (s.show === 'bricks') for (const w of s.tries) lists.push([name, F.brickStory(s.machine, w).frames]);
+    if (s.show === 'rings') for (const p of [undefined, ...s.picks]) lists.push([name, F.ringFrames(s.rings, p)]);
     if (s.show === 'power') for (const r of s.rows) assert.ok(r.why.length <= 260, name);
   }
   for (const rule of Object.keys(COUNT_RULES)) lists.push([rule, F.countFrames(rule, 8)]);
@@ -161,7 +162,7 @@ test('a build-it-yourself machine: the answer passes, every other single choice 
   const { filled } = await load('spec.ts');
   const { disagree, clash } = await load('pda.ts');
   const fills = figures.filter(([, s]) => s.show === 'fill');
-  assert.equal(fills.length, 3);
+  assert.equal(fills.length, 4);
   for (const [name, s] of fills) {
     const right = s.slots.map((g) => g.right);
     const target = filled(s.machine, s.slots, right);

@@ -7,6 +7,7 @@ import type { MachineFrame } from '../automata/frames.ts'
 import type { Machine } from '../automata/machine.ts'
 import { accepts, branches, bricks, clash, derive, first, isVar, machineOfGrammar, search, unfold, type Brick, type Conf, type Lane, type Move, type Pda, type Rule } from './pda.ts'
 import { COUNT_RULES, counter, type CountRule, type PdaStep } from './families.ts'
+import type { Placed, Ring } from './spec.ts'
 
 export type Verdict = 'accept' | 'reject'
 
@@ -296,3 +297,24 @@ export const asLesson = (title: string, frames: Words[]): Lesson => ({
   title,
   frames: frames.map((f) => ({ structures: [], blocks: {}, links: {}, pointers: [], vars: {}, note: { title: f.title, text: f.text, result: f.result } })),
 })
+
+/** Where one language stands (`at`), the class being looked at (`now`), and how many classes are drawn (`upto`). */
+export interface RingFrame extends Words {
+  now: number
+  upto: number
+  at?: number
+}
+
+/** Without a pick, the classes one by one from the inside out. With a pick, one test per class until it fits. */
+export function ringFrames(rings: Ring[], pick?: Placed): RingFrame[] {
+  if (!pick) return rings.map((r, i) => ({ title: i ? `${r.name}: more than the class inside` : `${r.name}: the smallest class`, text: r.why, now: i, upto: i }))
+  const home = pick.why.length - 1
+  return pick.why.map((text, i) => ({
+    title: `${rings[i].name}? ${i === home ? 'Yes' : 'No'}`,
+    text,
+    result: i === home ? 'Here it stands. Every larger class holds it too.' : undefined,
+    now: i,
+    upto: rings.length - 1,
+    at: i,
+  }))
+}

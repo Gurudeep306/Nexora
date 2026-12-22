@@ -3157,6 +3157,7 @@
           "reason": "Wrong — $ww^r$ is not a DCFL."
         }
       ],
+      "shortcut": "Strike $L_3$ first: a mirror without a mark needs a guess. That kills D. $L_1$ changes letter in the middle and $L_2$ has a c, so both have a signal. Mark C.\n\n- **Works when:** $w$ is over at least two letters.\n- **Fails when:** $w$ has one letter only. Then $ww^R$ is just “even length”, which is regular and so deterministic.",
       "pitfalls": [
         "Confusing $wcw^r$ (marked palindrome, DCFL) with $ww^r$ (unmarked, non-deterministic CFL)."
       ],

@@ -1666,6 +1666,7 @@
           "reason": "Regular, so deterministic."
         }
       ],
+      "shortcut": "Count the links between blocks. D has none (regular), C has one (a DPDA is enough), A ties three blocks together (no PDA). B has an “or” with nothing to say which rule holds.\n\n- **Works when:** no letter tells the machine which side of the “or” is true.\n- **Fails when:** a letter tells it. $a^nb^n$ or $a^nc^n$ also has an “or”, but the first letter after the a’s decides, so it is a DCFL.",
       "pitfalls": [
         "A DPDA cannot \"check both\" conditions, since the stack holds $b$s for only one comparison."
       ],
@@ -1771,6 +1772,7 @@
           "reason": "$aabbbc$ is accepted with $m=3 \\ne n=1$."
         }
       ],
+      "shortcut": "Give each letter its change of the stack: a is $+2$, b is $-1$, c is $-1$. The sum must be 0, so $2l = m + n$. Mark C.\n\n- **Works when:** the machine accepts only when every X is gone.\n- **Fails when:** you trust the sum alone. `abb` adds up to 0 and is rejected, because the states also demand a c.",
       "pitfalls": [
         "Missing that each $a$ pushes two $X$s (XX on top of $Z_0$, XXX replacing one X).",
         "Strictly, non-empty strings need $m,n \\ge 1$; C is the only option consistent with the counting."

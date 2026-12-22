@@ -35,6 +35,7 @@ Stack strings are written **top first**: `"XZ"` leaves X on top. `by` is `final`
 | `grammar` | Expand and match, with the derivation beside the stack | `picks` (`name`, `rules`: `S -> aSb \| ab`, `tries`) |
 | `bricks` | A run as a wall of `[p X q]` bricks and the rules they give | `machine` (empty stack, one symbol popped by every move), `tries` |
 | `power` | Classes with and without guessing | `rows` (`name`, `same`, `gap`, `why`) |
+| `rings` | Classes inside classes; the student picks a language and sees it tested from the inside out | `rings` (inside out: `name`, `also`, `witness`, `why`), `picks` (`name`, `why`: one reason per class tested, the last one is where it stands) |
 | `fill` | The student finishes the machine | `ask`, `help`, `machine`, `slots` (`at`, `options`, `right`), `upto`, `deterministic` |
 
 Two stack machines cannot be compared exactly by any program. So `fill` tries **every string up to `upto`**, says

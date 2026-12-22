@@ -369,6 +369,7 @@
           "reason": "Every regular language is recursive, but that is far too loose."
         }
       ],
+      "shortcut": "10 is a fixed number, so the stack has finitely many contents and can live in the states. That is a finite automaton: **regular**. The other options are true too, but “best described” wants the smallest class.\n\n- **Works when:** the limit is the same for every input.\n- **Fails when:** the limit grows with the input. With room for half the input plus one, the machine still accepts $a^nb^n$.",
       "verification": "$a^nb^n$ needs an unbounded stack and is not accepted with a 10-item limit, consistent with regularity."
     },
     "cse-2002-a-8": {

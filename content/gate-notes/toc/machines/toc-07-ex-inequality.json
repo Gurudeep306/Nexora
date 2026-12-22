@@ -1,0 +1,90 @@
+{
+ "kind": "pushdown",
+ "title": "More than both together",
+ "show": "machine",
+ "tabs": [
+  "run"
+ ],
+ "view": "stack",
+ "picks": [
+  {
+   "says": "aⁱbʲcᵏ with i > j + k",
+   "tries": [
+    "aaabc",
+    "aab",
+    "aabc"
+   ],
+   "machine": {
+    "alphabet": [
+     "a",
+     "b",
+     "c"
+    ],
+    "states": [
+     {
+      "id": "p"
+     },
+     {
+      "id": "q"
+     },
+     {
+      "id": "r"
+     },
+     {
+      "id": "f"
+     }
+    ],
+    "start": "p",
+    "bottom": "Z",
+    "accept": [
+     "f"
+    ],
+    "by": "final",
+    "moves": [
+     [
+      "p",
+      "a",
+      "",
+      "p",
+      "X"
+     ],
+     [
+      "p",
+      "",
+      "",
+      "q",
+      ""
+     ],
+     [
+      "q",
+      "b",
+      "X",
+      "q",
+      ""
+     ],
+     [
+      "q",
+      "",
+      "",
+      "r",
+      ""
+     ],
+     [
+      "r",
+      "c",
+      "X",
+      "r",
+      ""
+     ],
+     [
+      "r",
+      "",
+      "X",
+      "f",
+      "X"
+     ]
+    ]
+   }
+  }
+ ]
+}

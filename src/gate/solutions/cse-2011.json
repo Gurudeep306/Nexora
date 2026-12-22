@@ -978,6 +978,7 @@
           "reason": "Same power: multiple tapes only speed computation up (at most quadratically)."
         }
       ],
+      "shortcut": "Three pairs are finite or Turing, where neither guessing nor more tapes adds a language. Only the pushdown pair is left: B.\n\n- **Works when:** the two machines of a pair have the same kind of memory.\n- **Fails when:** a pair mixes kinds of memory. DFA and DPDA are both deterministic and still differ: only the DPDA accepts $a^nb^n$.",
       "pitfalls": [
         "Mixing up efficiency with expressive power — multi-tape and nondeterministic TMs are faster, not more powerful."
       ],
