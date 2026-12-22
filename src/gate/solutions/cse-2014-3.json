@@ -14,7 +14,7 @@
           "body": "\"While trying to collect\", \"from under the table\" and \"fell down\" are all correct."
         },
         {
-          "title": "IV",
+          "title": "Part IV",
           "body": "He fell, and then he lost consciousness: two finished actions one after the other. So both need the simple past."
         },
         {
@@ -1941,19 +1941,19 @@
       ],
       "steps": [
         {
-          "title": "1",
+          "title": "Statement 1",
           "body": "With one fixed place for each function a second call would overwrite the first one. So recursion is impossible. True."
         },
         {
-          "title": "2",
+          "title": "Statement 2",
           "body": "The records on the stack vanish when the function returns. No garbage collection is needed. False."
         },
         {
-          "title": "3",
+          "title": "Statement 3",
           "body": "Each call needs its own record, made while the program runs. True."
         },
         {
-          "title": "4",
+          "title": "Statement 4",
           "body": "The stack is enough. A heap is not needed. False."
         },
         {
@@ -2450,7 +2450,7 @@
         },
         {
           "title": "Test each entry",
-          "body": "- /12, $16 = 0001\\,0000$: the first $4$ bits agree, yes\\n- /14, $28 = 000111\\,00$: the first $6$ bits do not agree\\n- /16, $19$: all $8$ bits must agree, no\\n- /15, $22 = 0001011\\,0$: the first $7$ bits agree, yes"
+          "body": "- /12, $16 = 0001\\,0000$: the first $4$ bits agree, yes\n- /14, $28 = 000111\\,00$: the first $6$ bits do not agree\n- /16, $19$: all $8$ bits must agree, no\n- /15, $22 = 0001011\\,0$: the first $7$ bits agree, yes"
         },
         {
           "title": "Longest prefix",
@@ -3877,11 +3877,11 @@
       ],
       "steps": [
         {
-          "title": "I",
+          "title": "Statement I",
           "body": "The trapezoidal rule uses straight lines between points of the curve. $x^2$ is open upwards, so these lines lie **above** the curve. The result is never too small. True."
         },
         {
-          "title": "II",
+          "title": "Statement II",
           "body": "Simpson's rule uses parabolas, and $x^2$ is a parabola itself. So the result is exact. True."
         },
         {

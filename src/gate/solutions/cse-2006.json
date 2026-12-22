@@ -3871,11 +3871,11 @@
           "body": "Let `a[i+2]` be $5$ and $j = i + 2$. In both functions `a[j]` becomes $6$. work1 reads it again: $6 - 3 = 3$. work2 uses the old value: $5 - 3 = 2$."
         },
         {
-          "title": "S1",
+          "title": "Statement S1",
           "body": "The results are different, so the change is not valid. False."
         },
         {
-          "title": "S2",
+          "title": "Statement S2",
           "body": "It claims that it **always** gets faster. More variables may need more registers and then even cost time. False."
         },
         {
@@ -4779,7 +4779,7 @@
         },
         {
           "title": "Count",
-          "body": "- Query1 goes through `enrolled`: $k$ times\\n- Query2 goes through `paid`: once\\n- Query3, a join: $k$ times\\n- Query4 goes through `paid`: once"
+          "body": "- Query1 goes through `enrolled`: $k$ times\n- Query2 goes through `paid`: once\n- Query3, a join: $k$ times\n- Query4 goes through `paid`: once"
         },
         {
           "title": "Compare",
@@ -4996,7 +4996,7 @@
         },
         {
           "title": "Try different k",
-          "body": "- $k = 2$: $1 \\cdot 2^{n-2} = 2 \\cdot 2^{n-3}$\\n- $k = 3$: $3 \\cdot 2^{n-3}$\\n- $k = 4$: $6 \\cdot 2^{n-4} = 3 \\cdot 2^{n-3}$\\n- $k = 5$: $10 \\cdot 2^{n-5} = 2.5 \\cdot 2^{n-3}$"
+          "body": "- $k = 2$: $1 \\cdot 2^{n-2} = 2 \\cdot 2^{n-3}$\n- $k = 3$: $3 \\cdot 2^{n-3}$\n- $k = 4$: $6 \\cdot 2^{n-4} = 3 \\cdot 2^{n-3}$\n- $k = 5$: $10 \\cdot 2^{n-5} = 2.5 \\cdot 2^{n-3}$"
         },
         {
           "title": "And then?",
@@ -6203,7 +6203,7 @@
       "steps": [
         {
           "title": "Case l > m",
-          "body": "- $S \\to AC$: $1$ step\\n- $C$ makes $a^m b^m$ and then vanishes: $m + 1$ steps\\n- $A$ makes the other $l - m$ letters $a$: $l - m$ steps"
+          "body": "- $S \\to AC$: $1$ step\n- $C$ makes $a^m b^m$ and then vanishes: $m + 1$ steps\n- $A$ makes the other $l - m$ letters $a$: $l - m$ steps"
         },
         {
           "title": "Add",

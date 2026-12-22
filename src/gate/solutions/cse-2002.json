@@ -4454,7 +4454,7 @@
       "steps": [
         {
           "title": "The transitions",
-          "body": "- created $\\to$ ready: admitted\\n- ready $\\to$ running: chosen by the scheduler\\n- running $\\to$ blocked: waits for I/O or an event\\n- blocked $\\to$ ready: the I/O is finished\\n- running $\\to$ terminated: the process ends"
+          "body": "- created $\\to$ ready: admitted\n- ready $\\to$ running: chosen by the scheduler\n- running $\\to$ blocked: waits for I/O or an event\n- blocked $\\to$ ready: the I/O is finished\n- running $\\to$ terminated: the process ends"
         },
         {
           "title": "What non-preemptive changes",
@@ -4549,7 +4549,7 @@
         },
         {
           "title": "Solution",
-          "body": "```c\\nint mutex = 0;\\nvoid enter-cs() { while (TEST-AND-SET(&mutex)); }\\nvoid leave-cs() { mutex = 0; }\\n```"
+          "body": "```c\nint mutex = 0;\nvoid enter-cs() { while (TEST-AND-SET(&mutex)); }\nvoid leave-cs() { mutex = 0; }\n```"
         },
         {
           "title": "Why only one gets in",
@@ -4609,7 +4609,7 @@
         },
         {
           "title": "Example, mutex = 0 at the start",
-          "body": "- P1 runs A1 and reads $0$\\n- P2 runs A1 and also reads $0$\\n- P1 runs A2 and A3: mutex $= 1$, returns $0$\\n- P2 runs A2 and A3: mutex $= 1$, returns $0$"
+          "body": "- P1 runs A1 and reads $0$\n- P2 runs A1 and also reads $0$\n- P1 runs A2 and A3: mutex $= 1$, returns $0$\n- P2 runs A2 and A3: mutex $= 1$, returns $0$"
         },
         {
           "title": "Result",

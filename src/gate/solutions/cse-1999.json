@@ -4870,11 +4870,11 @@
         },
         {
           "title": "Entry",
-          "body": "```\\nENTRY: TSET R, flag    ; R := flag, flag := 1, in one step\\n       CMP  R, 0\\n       JNZ  ENTRY      ; somebody is inside, try again\\n```"
+          "body": "```\nENTRY: TSET R, flag    ; R := flag, flag := 1, in one step\n       CMP  R, 0\n       JNZ  ENTRY      ; somebody is inside, try again\n```"
         },
         {
           "title": "Exit",
-          "body": "```\\nEXIT:  MOV  flag, 0    ; free again\\n```"
+          "body": "```\nEXIT:  MOV  flag, 0    ; free again\n```"
         },
         {
           "title": "Why only one gets in",
@@ -4905,7 +4905,7 @@
         },
         {
           "title": "Such an order",
-          "body": "- The consumer sees count $= 0$ and wants to sleep, but is stopped just before\\n- The producer puts an item in, sets count $= 1$ and calls wakeup. Nobody is asleep yet, so the call is lost\\n- The producer makes the next item, sees count $= 1$ and sleeps\\n- The consumer goes on and sleeps too"
+          "body": "- The consumer sees count $= 0$ and wants to sleep, but is stopped just before\n- The producer puts an item in, sets count $= 1$ and calls wakeup. Nobody is asleep yet, so the call is lost\n- The producer makes the next item, sees count $= 1$ and sleeps\n- The consumer goes on and sleeps too"
         },
         {
           "title": "Result",
@@ -4973,7 +4973,7 @@
         },
         {
           "title": "Query",
-          "body": "```sql\\nSELECT E.Employee-name\\nFROM   EMP E, DEPT D\\nWHERE  E.Dept-no = D.Dept-no\\nAND    D.Location = 'Calcutta'\\nAND    E.Salary > 50000;\\n```"
+          "body": "```sql\nSELECT E.Employee-name\nFROM   EMP E, DEPT D\nWHERE  E.Dept-no = D.Dept-no\nAND    D.Location = 'Calcutta'\nAND    E.Salary > 50000;\n```"
         },
         {
           "title": "Remark",
@@ -5008,7 +5008,7 @@
         },
         {
           "title": "Write the query",
-          "body": "```sql\\nSELECT \"Dept-no\", COUNT(*)\\nFROM   EMP\\nWHERE  Salary > 100000\\nGROUP BY \"Dept-no\";\\n```"
+          "body": "```sql\nSELECT \"Dept-no\", COUNT(*)\nFROM   EMP\nWHERE  Salary > 100000\nGROUP BY \"Dept-no\";\n```"
         },
         {
           "title": "Remark",

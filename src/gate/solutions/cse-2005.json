@@ -3728,15 +3728,15 @@
       ],
       "steps": [
         {
-          "title": "L2",
+          "title": "Language L2",
           "body": "The `#` shows the middle. Push until `#`, then compare and pop. No guessing: a deterministic context-free language."
         },
         {
-          "title": "L1",
+          "title": "Language L1",
           "body": "$ww^R$ has no mark. The machine must guess where the middle is. Context-free, but not deterministic."
         },
         {
-          "title": "L3",
+          "title": "Language L3",
           "body": "$ww$ needs the first letter first, but a stack gives the last one first. It is not context-free."
         },
         {

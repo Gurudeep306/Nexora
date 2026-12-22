@@ -798,7 +798,7 @@
           "body": "$S \\to L = R \\mid R$, $L \\to {*}R \\mid id$, $R \\to L$ is unambiguous, but its SLR(1) table has a conflict. So $S_1$ is true."
         },
         {
-          "title": "S2",
+          "title": "Statement S2",
           "body": "Every context-free grammar can be brought into Chomsky normal form. The CYK algorithm then needs $O(n^3)$. True."
         },
         {
@@ -2459,7 +2459,7 @@
           "body": "Two operations conflict when they come from different transactions, use the same item, and at least one writes. Draw an arrow from the earlier to the later transaction. No circle means conflict serializable."
         },
         {
-          "title": "S1",
+          "title": "Schedule S1",
           "body": "$r_1(y)$ before $w_2(y)$: $T_1 \\to T_2$. And $r_2(x)$ before $w_1(x)$: $T_2 \\to T_1$. This is a circle, so $S_1$ is not conflict serializable.",
           "scene": {
             "edgeTones": {
@@ -2470,7 +2470,7 @@
           }
         },
         {
-          "title": "S2",
+          "title": "Schedule S2",
           "body": "$w_2(y)$ before $r_1(y)$: $T_2 \\to T_1$. And $r_2(x)$ before $w_1(x)$: $T_2 \\to T_1$ again. No circle. The order is $T_2$, then $T_1$.",
           "scene": {
             "kind": "graph",
@@ -2575,11 +2575,11 @@
           "body": "A join of two parts is lossless if their common attributes determine one of the parts completely."
         },
         {
-          "title": "D1",
-          "body": "- $(Q, Y)$ and $(Y, Z, W)$: common $Y$, and $Y \\to ZW$. Fine\\n- with $(P, Q, S, T)$: common $Q$, and $Q \\to Y \\to ZW$. Fine\\n- with $(P, T, X)$: common $P, T$, and $P \\to X$. Fine"
+          "title": "Decomposition D1",
+          "body": "- $(Q, Y)$ and $(Y, Z, W)$: common $Y$, and $Y \\to ZW$. Fine\n- with $(P, Q, S, T)$: common $Q$, and $Q \\to Y \\to ZW$. Fine\n- with $(P, T, X)$: common $P, T$, and $P \\to X$. Fine"
         },
         {
-          "title": "D2",
+          "title": "Decomposition D2",
           "body": "$(T, X)$ has no attribute in common with any other part. Joining only gives all combinations, also wrong ones. Lossy."
         },
         {
@@ -3015,7 +3015,7 @@
           "body": "The head moves by one place in each step. So the first $2021$ steps depend only on about the first $2021$ letters. What comes later plays no role."
         },
         {
-          "title": "So",
+          "title": "What follows",
           "body": "Only finitely many words must be tested: all up to this length. On each we let $M$ run for $2022$ steps and look whether it is still running."
         },
         {

@@ -248,7 +248,7 @@
         },
         {
           "title": "Letters with A and D",
-          "body": "Turned plates are read the right way up:\\n- (A): A, D, D, D, J\\n- (B): A, D, R, A, R\\n- (C): A, D, Z, E, D\\n- (D): A, D, I, L, Y"
+          "body": "Turned plates are read the right way up:\n- (A): A, D, D, D, J\n- (B): A, D, R, A, R\n- (C): A, D, Z, E, D\n- (D): A, D, I, L, Y"
         },
         {
           "title": "Look for pairs",
@@ -2781,7 +2781,7 @@
       "steps": [
         {
           "title": "The languages",
-          "body": "- $L_1 = ww$: not context-free\\n- $L_2$: compare $a$ with $b$, then read $c$. Deterministic context-free\\n- $L_3$: pass over $a$, compare $b$ with $c$. Deterministic context-free\\n- $L_2 \\cap L_3 = a^n b^n c^n$: not context-free\\n- the complement of $L_1$: context-free, a machine can guess where the two halves differ"
+          "body": "- $L_1 = ww$: not context-free\n- $L_2$: compare $a$ with $b$, then read $c$. Deterministic context-free\n- $L_3$: pass over $a$, compare $b$ with $c$. Deterministic context-free\n- $L_2 \\cap L_3 = a^n b^n c^n$: not context-free\n- the complement of $L_1$: context-free, a machine can guess where the two halves differ"
         },
         {
           "title": "(A)",
@@ -3430,7 +3430,7 @@
       "steps": [
         {
           "title": "What does each line cover?",
-          "body": "Look at the third number:\\n- 12.20.164.0/22: $164$ to $167$\\n- 12.20.166.0/23: $166$ to $167$, already inside\\n- 12.20.168.0/23: $168$ to $169$\\n- 12.20.170.0/23: $170$ to $171$\\nTogether $164$ to $171$."
+          "body": "Look at the third number:\n- 12.20.164.0/22: $164$ to $167$\n- 12.20.166.0/23: $166$ to $167$, already inside\n- 12.20.168.0/23: $168$ to $169$\n- 12.20.170.0/23: $170$ to $171$\nTogether $164$ to $171$."
         },
         {
           "title": "Which blocks fit exactly?",
@@ -3570,7 +3570,7 @@
         },
         {
           "title": "Count",
-          "body": "- vertex $4$: from $5$, $1$ way\\n- vertex $3$: from $4, 5$, $2$ ways\\n- vertex $2$: from $3, 4, 5$, $3$ ways\\n- vertex $1$: from $2, 3, 4, 5$, $4$ ways"
+          "body": "- vertex $4$: from $5$, $1$ way\n- vertex $3$: from $4, 5$, $2$ ways\n- vertex $2$: from $3, 4, 5$, $3$ ways\n- vertex $1$: from $2, 3, 4, 5$, $4$ ways"
         },
         {
           "title": "Answer",

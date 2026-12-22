@@ -167,7 +167,7 @@
       "steps": [
         {
           "title": "Look at the steps between the letters",
-          "body": "- CADBE: $-2, +3, -2, +3$\\n- JHKIL: $-2, +3, -2, +3$\\n- XVYWZ: $-2, +3, -2, +3$\\n- ONPMQ: $-1, +2, -3, +4$"
+          "body": "- CADBE: $-2, +3, -2, +3$\n- JHKIL: $-2, +3, -2, +3$\n- XVYWZ: $-2, +3, -2, +3$\n- ONPMQ: $-1, +2, -3, +4$"
         },
         {
           "title": "Answer",
@@ -1155,11 +1155,11 @@
       "steps": [
         {
           "title": "Cost of each operation",
-          "body": "- delete with a pointer: $O(1)$\\n- insert: look for the place, $O(N)$\\n- find: go through the list, $O(N)$\\n- decrease-key: the smaller key may have to move far to the left, $O(N)$"
+          "body": "- delete with a pointer: $O(1)$\n- insert: look for the place, $O(N)$\n- find: go through the list, $O(N)$\n- decrease-key: the smaller key may have to move far to the left, $O(N)$"
         },
         {
           "title": "Multiply by the number",
-          "body": "- delete: $N \\cdot 1 = N$\\n- insert and find: $\\log N \\cdot N$ each\\n- decrease-key: $N \\cdot N = N^2$"
+          "body": "- delete: $N \\cdot 1 = N$\n- insert and find: $\\log N \\cdot N$ each\n- decrease-key: $N \\cdot N = N^2$"
         },
         {
           "title": "Answer",
@@ -1245,11 +1245,11 @@
       ],
       "steps": [
         {
-          "title": "L1",
+          "title": "Language L1",
           "body": "Each step puts one $a$ in front and one $b$ behind: $a^n b^n$. An automaton would have to count. Not regular, so $P$ is false."
         },
         {
-          "title": "L2",
+          "title": "Language L2",
           "body": "Each step puts an $ab$ in front: $(ab)^*$. This is a regular expression, so $Q$ is true."
         },
         {
@@ -2911,11 +2911,11 @@
       ],
       "steps": [
         {
-          "title": "L1",
+          "title": "Language L1",
           "body": "Push one sign for each $a$ and each $b$. For each $c$ take one away. At the end the stack must be empty. Context-free."
         },
         {
-          "title": "L2",
+          "title": "Language L2",
           "body": "Here $a$ must also be compared with $b$, and then with $c$ once more. After the first comparison the stack is empty, and the number is lost. Not context-free."
         },
         {
@@ -2977,7 +2977,7 @@
           "body": "Let $M$ run on each of these words for $2016$ steps. $L_1$: does it last that long on **some** word? $L_2$: on **all**? This always comes to an end. Recursive."
         },
         {
-          "title": "L3",
+          "title": "Language L3",
           "body": "\"Does $M$ accept the empty word?\" is a question about the language of $M$. By Rice's theorem it is undecidable. Not recursive."
         },
         {
@@ -3093,11 +3093,11 @@
       ],
       "steps": [
         {
-          "title": "G1",
+          "title": "Grammar G1",
           "body": "$L$ writes `id [`. Then $E$ writes `num ]` and either ends or begins the next `[`. So: id and one or more `[num]`. For example `int id [ num ] [ num ] ;`."
         },
         {
-          "title": "G2",
+          "title": "Grammar G2",
           "body": "$L$ writes `id`. $E$ writes `[num]` and can put more of them behind. Again one or more."
         },
         {
@@ -3512,11 +3512,11 @@
       ],
       "steps": [
         {
-          "title": "I",
+          "title": "Statement I",
           "body": "In the $2.4$ GHz band the channels $1$, $6$ and $11$ do not overlap. True."
         },
         {
-          "title": "II",
+          "title": "Statement II",
           "body": "A wireless station cannot hear a collision while it is sending. RTS and CTS reserve the channel to **avoid** collisions, not to detect them. False."
         },
         {

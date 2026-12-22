@@ -2124,11 +2124,11 @@
       ],
       "steps": [
         {
-          "title": "I",
+          "title": "Statement I",
           "body": "If new short jobs keep coming, a long one never gets its turn. True."
         },
         {
-          "title": "II",
+          "title": "Statement II",
           "body": "The method in I is preemptive, so this kind of scheduling **may** cause starvation. True."
         },
         {
@@ -3149,7 +3149,7 @@
         },
         {
           "title": "Go through",
-          "body": "- after `a = 1`: a\\n- after `b = 10`: a, b\\n- after `c = 20`: a, b, c\\n- after `d = a + b`: c, d\\n- after `e = c + d`: c, e\\n- after `f = c + e`: c, e, f\\n- after `b = c + e`: b, f\\n- after `e = b + f`: e, f\\n- after `d = 5 + e`: d, f",
+          "body": "- after `a = 1`: a\n- after `b = 10`: a, b\n- after `c = 20`: a, b, c\n- after `d = a + b`: c, d\n- after `e = c + d`: c, e\n- after `f = c + e`: c, e, f\n- after `b = c + e`: b, f\n- after `e = b + f`: e, f\n- after `d = 5 + e`: d, f",
           "scene": {
             "reveal": 27,
             "hl": [
@@ -3384,11 +3384,11 @@
           "body": "$S \\to 0S1 \\mid \\varepsilon$, and for $i = 2j + 1$: $S \\to 00S1 \\mid 0$. Context-free."
         },
         {
-          "title": "L1",
+          "title": "Language L1",
           "body": "$i \\ne j$ means more zeros **or** more ones. Each part is easy with a stack, and a union is allowed. Context-free."
         },
         {
-          "title": "L4",
+          "title": "Language L4",
           "body": "$i \\ne 2j$ means $i > 2j$ or $i < 2j$. Push one sign for each $0$ and take away two for each $1$. At the end it does not come out even. Context-free."
         },
         {
@@ -3826,7 +3826,7 @@
         },
         {
           "title": "How many bits does the mask compare?",
-          "body": "- $.0$: none\\n- $.128$: one\\n- $.192$: two\\n- $.224$: three"
+          "body": "- $.0$: none\n- $.128$: one\n- $.192$: two\n- $.224$: three"
         },
         {
           "title": "Answer",
@@ -4477,7 +4477,7 @@
         },
         {
           "title": "Test each link",
-          "body": "- R1–R2 ($6$): over R3 $3 + 2 = 5$, **not used**\\n- R1–R3 ($3$): other way $8$\\n- R2–R3 ($2$): other way $9$\\n- R2–R4 ($7$): other way $12$\\n- R3–R5 ($9$): other way $10$\\n- R4–R5 ($1$): other way $12$\\n- R4–R6 ($8$): over R5 $1 + 4 = 5$, **not used**\\n- R5–R6 ($4$): other way $9$",
+          "body": "- R1–R2 ($6$): over R3 $3 + 2 = 5$, **not used**\n- R1–R3 ($3$): other way $8$\n- R2–R3 ($2$): other way $9$\n- R2–R4 ($7$): other way $12$\n- R3–R5 ($9$): other way $10$\n- R4–R5 ($1$): other way $12$\n- R4–R6 ($8$): over R5 $1 + 4 = 5$, **not used**\n- R5–R6 ($4$): other way $9$",
           "scene": {
             "edgeTones": {
               "R1>R2": "error",
@@ -4616,7 +4616,7 @@
       "steps": [
         {
           "title": "When is a link unused?",
-          "body": "When there is a shorter way between its two ends. Test each one:\\n- R1–R2 ($2$): other way $5$\\n- R1–R3 ($3$): other way $4$\\n- R2–R3 ($2$): other way $5$\\n- R2–R4 ($7$): other way $12$\\n- R3–R5 ($9$): other way $10$\\n- R4–R5 ($1$): other way $6$\\n- R4–R6 ($2$): other way $5$\\n- R5–R6 ($4$): through R4 only $1 + 2 = 3$",
+          "body": "When there is a shorter way between its two ends. Test each one:\n- R1–R2 ($2$): other way $5$\n- R1–R3 ($3$): other way $4$\n- R2–R3 ($2$): other way $5$\n- R2–R4 ($7$): other way $12$\n- R3–R5 ($9$): other way $10$\n- R4–R5 ($1$): other way $6$\n- R4–R6 ($2$): other way $5$\n- R5–R6 ($4$): through R4 only $1 + 2 = 3$",
           "scene": {
             "edgeTones": {
               "R5>R6": "error",

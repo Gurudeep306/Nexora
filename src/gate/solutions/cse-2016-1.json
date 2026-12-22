@@ -1134,11 +1134,11 @@
       ],
       "steps": [
         {
-          "title": "P",
+          "title": "Statement P",
           "body": "Every spanning tree has $n - 1$ edges. So all of them become heavier by the **same** amount, and the lightest stays the lightest. True."
         },
         {
-          "title": "Q",
+          "title": "Statement Q",
           "body": "Paths can have different numbers of edges. Example: $A$–$B$ directly $5$, over $C$ it is $2 + 2 = 4$. Add $2$ to each edge: directly $7$, over $C$ it is $8$. Now the other path is shorter. False."
         },
         {
@@ -1559,7 +1559,7 @@
       "steps": [
         {
           "title": "What the letters mean",
-          "body": "- **A**tomicity: all or nothing\\n- **C**onsistency: from one correct state to another\\n- **I**solation: transactions do not disturb each other\\n- **D**urability: what is finished stays, also after a crash"
+          "body": "- **A**tomicity: all or nothing\n- **C**onsistency: from one correct state to another\n- **I**solation: transactions do not disturb each other\n- **D**urability: what is finished stays, also after a crash"
         },
         {
           "title": "The odd one",
@@ -2769,7 +2769,7 @@
       ],
       "steps": [
         {
-          "title": "G1",
+          "title": "Grammar G1",
           "body": "$B$ makes at least one $b$. $S$ puts as many $a$ in front as we like, also none. So $a^m b^n$ with $m \\ge 0$ **and** $n > 0$."
         },
         {
@@ -2948,11 +2948,11 @@
           "body": "If $A$ reduces to $B$, then $B$ is at least as hard as $A$."
         },
         {
-          "title": "W",
+          "title": "Language W",
           "body": "$Y$ is r.e. but not recursive, so $\\overline{Y}$ is **not r.e.** $W$ is at least as hard, so it is not r.e. either."
         },
         {
-          "title": "Z",
+          "title": "Language Z",
           "body": "$X$ is recursive, and so is $\\overline{X}$. $Z$ is at most as hard, so it is recursive."
         },
         {

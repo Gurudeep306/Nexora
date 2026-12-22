@@ -3096,7 +3096,7 @@
         },
         {
           "title": "Write the query",
-          "body": "```sql\\nSELECT year, MIN(age)\\nFROM STUDENTS\\nGROUP BY year;\\n```"
+          "body": "```sql\nSELECT year, MIN(age)\nFROM STUDENTS\nGROUP BY year;\n```"
         }
       ],
       "answer": {

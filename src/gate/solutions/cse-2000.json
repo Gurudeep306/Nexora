@@ -181,15 +181,15 @@
       ],
       "steps": [
         {
-          "title": "X",
+          "title": "Case X",
           "body": "`m` pointed to a block. After `m = NULL` nobody knows its address any more: lost memory, X–3."
         },
         {
-          "title": "Y",
+          "title": "Case Y",
           "body": "`n` still points to a block that has been freed: a dangling pointer, Y–1."
         },
         {
-          "title": "Z",
+          "title": "Case Z",
           "body": "`p` never got a value, so it points to an unknown place: an uninitialized pointer, Z–2."
         },
         {
@@ -3000,11 +3000,11 @@
       ],
       "steps": [
         {
-          "title": "P1",
+          "title": "Problem P1",
           "body": "Follow the string through the automaton. After the last symbol we know the answer. Decidable."
         },
         {
-          "title": "P2",
+          "title": "Problem P2",
           "body": "Clean up the grammar and draw an arrow from each variable to the variables that it uses. There are infinitely many strings exactly when a useful variable can come back to itself, that is, when there is a cycle. This can be tested. Decidable."
         },
         {
@@ -4730,7 +4730,7 @@
         },
         {
           "title": "Program",
-          "body": "```c\\nfib(n) {\\n    if (n > M) error();\\n    if (n == 0) return 1;\\n    if (n == 1) return 1;\\n    if (f[n] != 0)              /* (1) */\\n        return f[n];            /* (2) */\\n    t = fib(n-1) + fib(n-2);\\n    f[n] = t;                   /* (3) */\\n    return t;\\n}\\n```"
+          "body": "```c\nfib(n) {\n    if (n > M) error();\n    if (n == 0) return 1;\n    if (n == 1) return 1;\n    if (f[n] != 0)              /* (1) */\n        return f[n];            /* (2) */\n    t = fib(n-1) + fib(n-2);\n    f[n] = t;                   /* (3) */\n    return t;\n}\n```"
         },
         {
           "title": "Answer",
@@ -4797,7 +4797,7 @@
         },
         {
           "title": "Count",
-          "body": "- $2$ before $1$: $3 \\cdot 5 = 15$\\n- $2$ before $0$: $3 \\cdot 4 = 12$\\n- $1$ before $0$: $5 \\cdot 4 = 20$"
+          "body": "- $2$ before $1$: $3 \\cdot 5 = 15$\n- $2$ before $0$: $3 \\cdot 4 = 12$\n- $1$ before $0$: $5 \\cdot 4 = 20$"
         },
         {
           "title": "Answer",
@@ -5595,7 +5595,7 @@
         },
         {
           "title": "View",
-          "body": "```sql\\nCREATE VIEW TP (acctno, date, amount) AS\\nSELECT T1.acctno, T1.date, T2.amount\\nFROM   transaction T1, transaction T2\\nWHERE  T1.acctno = T2.acctno\\nAND    T2.date <= T1.date;\\n```"
+          "body": "```sql\nCREATE VIEW TP (acctno, date, amount) AS\nSELECT T1.acctno, T1.date, T2.amount\nFROM   transaction T1, transaction T2\nWHERE  T1.acctno = T2.acctno\nAND    T2.date <= T1.date;\n```"
         },
         {
           "title": "What it is good for",
@@ -5625,11 +5625,11 @@
         },
         {
           "title": "A view for the balances",
-          "body": "```sql\\nCREATE VIEW V (acctno, date, balance) AS\\nSELECT acctno, date, SUM(amount)\\nFROM   TP\\nGROUP BY acctno, date;\\n```"
+          "body": "```sql\nCREATE VIEW V (acctno, date, balance) AS\nSELECT acctno, date, SUM(amount)\nFROM   TP\nGROUP BY acctno, date;\n```"
         },
         {
           "title": "The smallest for each account",
-          "body": "```sql\\nSELECT acctno, MIN(balance)\\nFROM   V\\nGROUP BY acctno;\\n```"
+          "body": "```sql\nSELECT acctno, MIN(balance)\nFROM   V\nGROUP BY acctno;\n```"
         },
         {
           "title": "Why the 0 at the start does not count",

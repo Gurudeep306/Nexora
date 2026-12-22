@@ -271,11 +271,11 @@
           "body": "The difference between neighbours is always the same number $d$."
         },
         {
-          "title": "I",
+          "title": "Sequence I",
           "body": "Everything is doubled, so the difference is $2d$. Still constant."
         },
         {
-          "title": "II",
+          "title": "Sequence II",
           "body": "Taking away $3$ from each does not change the difference. Still $d$."
         },
         {
@@ -331,7 +331,7 @@
           "body": "O $= (0, 0)$ and P $= (0, -2)$. N is $1$ km to the southeast: $\\frac{1}{\\sqrt2} \\approx 0.71$ to the right and down, so N $= (0.71, -0.71)$."
         },
         {
-          "title": "M",
+          "title": "Point M",
           "body": "$4$ km north of N: $(0.71, 3.29)$."
         },
         {
@@ -2066,7 +2066,7 @@
       ],
       "steps": [
         {
-          "title": "I",
+          "title": "Statement I",
           "body": "Take the machine that decides the language and exchange yes and no. It still always stops. True."
         },
         {
@@ -2074,7 +2074,7 @@
           "body": "For a problem in NP every possible certificate can be tried one after the other. That may take very long, but it ends. So the problem is decidable. True."
         },
         {
-          "title": "II",
+          "title": "Statement II",
           "body": "It says the opposite of III. False."
         },
         {
@@ -2300,11 +2300,11 @@
       ],
       "steps": [
         {
-          "title": "I",
+          "title": "Statement I",
           "body": "At $x = 0$ the function has no value, and it grows without limit near it. Not continuous: false."
         },
         {
-          "title": "II",
+          "title": "Statement II",
           "body": "For the same reason it is not bounded: true."
         },
         {
@@ -3958,11 +3958,11 @@
           "body": "Committed after the checkpoint: redo. Not committed at the crash: undo. Committed before the checkpoint: nothing to do, because it is already on the disk."
         },
         {
-          "title": "T4",
+          "title": "Transaction T4",
           "body": "Committed before the checkpoint: nothing."
         },
         {
-          "title": "T2",
+          "title": "Transaction T2",
           "body": "Committed after it: redo."
         },
         {

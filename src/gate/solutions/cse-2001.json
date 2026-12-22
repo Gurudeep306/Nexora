@@ -11,11 +11,11 @@
       ],
       "steps": [
         {
-          "title": "S1",
+          "title": "Statement S1",
           "body": "$\\begin{bmatrix}1&0\\\\0&0\\end{bmatrix} + \\begin{bmatrix}0&0\\\\0&1\\end{bmatrix} = \\begin{bmatrix}1&0\\\\0&1\\end{bmatrix}$. Both matrices are singular, but the sum is not. S1 is true."
         },
         {
-          "title": "S2",
+          "title": "Statement S2",
           "body": "$I + (-I) = 0$. Both are non-singular, but the zero matrix is singular. S2 is true."
         },
         {
@@ -178,11 +178,11 @@
       ],
       "steps": [
         {
-          "title": "S1",
+          "title": "Statement S1",
           "body": "An even number of zeros, at least two: $00(00)^*$. This is a regular expression, so S1 is true."
         },
         {
-          "title": "S2",
+          "title": "Statement S2",
           "body": "The number of zeros at the end must be the sum of the two numbers before. These can be as large as we like, and a finite automaton cannot remember them. So the language is not regular, and S2 is false."
         },
         {
@@ -1482,11 +1482,11 @@
           "body": "One example is enough to make each statement true."
         },
         {
-          "title": "S1",
+          "title": "Statement S1",
           "body": "Let $A$ be the even integers and $B = C$ the odd integers. All are infinite, but $A \\cap (B \\cup C)$ is empty, and the empty set is finite. S1 is true."
         },
         {
-          "title": "S2",
+          "title": "Statement S2",
           "body": "$\\sqrt2$ and $-\\sqrt2$ are irrational, and their sum is $0$, which is rational. S2 is true."
         },
         {
@@ -1536,7 +1536,7 @@
       ],
       "steps": [
         {
-          "title": "S1",
+          "title": "Statement S1",
           "body": "$y$ is in $f(E \\cup F)$ when $y = f(a)$ for some $a$ in $E$ or in $F$. This is the same as $y \\in f(E)$ or $y \\in f(F)$. True."
         },
         {
@@ -4254,7 +4254,7 @@
       "steps": [
         {
           "title": "Which values are passed on?",
-          "body": "- I2 needs r2 from I1, one instruction later\\n- I3 needs r2 from I1, two instructions later\\n- I4 needs r4 from I2, two instructions later",
+          "body": "- I2 needs r2 from I1, one instruction later\n- I3 needs r2 from I1, two instructions later\n- I4 needs r4 from I2, two instructions later",
           "scene": {
             "forwards": [
               {
@@ -5507,7 +5507,7 @@
         },
         {
           "title": "Such an order",
-          "body": "- S1, S2: P1 has R1\\n- Q1, Q2: P2 has R2\\n- S3: P1 waits for R2\\n- Q3: P2 waits for R1"
+          "body": "- S1, S2: P1 has R1\n- Q1, Q2: P2 has R2\n- S3: P1 waits for R2\n- Q3: P2 waits for R1"
         },
         {
           "title": "Why it never ends",
@@ -5737,7 +5737,7 @@
         },
         {
           "title": "Write the query",
-          "body": "```sql\\nSELECT regno\\nFROM examinee\\nWHERE score > (SELECT AVG(score) FROM examinee);\\n```"
+          "body": "```sql\nSELECT regno\nFROM examinee\nWHERE score > (SELECT AVG(score) FROM examinee);\n```"
         }
       ],
       "answer": {
@@ -5766,7 +5766,7 @@
         },
         {
           "title": "Query",
-          "body": "```sql\\nSELECT DISTINCT a.centr_code\\nFROM appears a, examinee e\\nWHERE a.regno = e.regno AND e.score > 80;\\n```"
+          "body": "```sql\nSELECT DISTINCT a.centr_code\nFROM appears a, examinee e\nWHERE a.regno = e.regno AND e.score > 80;\n```"
         },
         {
           "title": "Why DISTINCT",

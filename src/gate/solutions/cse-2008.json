@@ -3537,11 +3537,11 @@
       ],
       "steps": [
         {
-          "title": "I",
+          "title": "Language I",
           "body": "Any number of $a$'s and then an even number of $b$'s: $a^*(bb)^*$. Regular."
         },
         {
-          "title": "II",
+          "title": "Language II",
           "body": "The number of $a$'s must be twice the number of $b$'s. That needs counting: not regular."
         },
         {
@@ -3549,7 +3549,7 @@
           "body": "If it were regular, then \"equal numbers\" would be regular too (by complement). But $a^n b^n$ is not regular. So III is not regular."
         },
         {
-          "title": "IV",
+          "title": "Language IV",
           "body": "Any string, then a $c$, then any string: $(a + b)^* c (a + b)^*$. Regular."
         },
         {
@@ -3600,11 +3600,11 @@
       ],
       "steps": [
         {
-          "title": "I",
+          "title": "Statement I",
           "body": "Recursion needs a new set of variables for each call. Fixed places are not enough. False."
         },
         {
-          "title": "II",
+          "title": "Statement II",
           "body": "Access links lead to variables of the **surrounding** functions. Without nesting there are none. True."
         },
         {
@@ -3612,11 +3612,11 @@
           "body": "Dynamic storage is exactly what recursion uses. False."
         },
         {
-          "title": "IV",
+          "title": "Statement IV",
           "body": "Pascal has nesting and recursion and works with a stack. False."
         },
         {
-          "title": "V",
+          "title": "Statement V",
           "body": "A returned function may still need variables of a call that has ended. On the stack they would be gone. So the heap is needed. True."
         },
         {
@@ -4011,11 +4011,11 @@
           "body": "Read a character, let the recursion do the rest, and only **then** print the character."
         },
         {
-          "title": "?1",
+          "title": "Blank ?1",
           "body": "It must read a character, store it in `c` and test for the end of the line: `((c = getchar()) != '\\n')`. In (A) the character is not stored, and in (C) nothing is read."
         },
         {
-          "title": "?2",
+          "title": "Blank ?2",
           "body": "Print: `putchar(c)`. `getchar(c)` in (A) and (B) would be wrong."
         },
         {

@@ -702,7 +702,7 @@
       ],
       "steps": [
         {
-          "title": "I",
+          "title": "Statement I",
           "body": "$S \\to S_1 \\mid S_2$. Context-free."
         },
         {
@@ -710,11 +710,11 @@
           "body": "$L_1 - R = L_1 \\cap \\overline{R}$, and $\\overline{R}$ is regular. Context-free with regular stays context-free."
         },
         {
-          "title": "IV",
+          "title": "Statement IV",
           "body": "$\\{a^n b^n c^m\\} \\cap \\{a^m b^n c^n\\} = \\{a^n b^n c^n\\}$, which is not context-free. False."
         },
         {
-          "title": "II",
+          "title": "Statement II",
           "body": "If the complement were always context-free, then with the union so would be the intersection. But this fails in IV. False."
         },
         {
@@ -768,7 +768,7 @@
         },
         {
           "title": "Read off the inputs",
-          "body": "- Character stream: lexical analyzer (iv)\\n- Token stream: syntax analyzer (ii)\\n- Syntax tree: semantic analyzer (iii)\\n- Intermediate representation: code generator (i)"
+          "body": "- Character stream: lexical analyzer (iv)\n- Token stream: syntax analyzer (ii)\n- Syntax tree: semantic analyzer (iii)\n- Intermediate representation: code generator (i)"
         },
         {
           "title": "Answer",
@@ -817,7 +817,7 @@
           "body": "SLR is the weakest, then LALR, then canonical LR."
         },
         {
-          "title": "I",
+          "title": "Statement I",
           "body": "Canonical LR is more powerful than SLR. True."
         },
         {
@@ -1608,11 +1608,11 @@
           "body": "It sends nothing. The system only remembers one partner address."
         },
         {
-          "title": "I",
+          "title": "Statement I",
           "body": "The socket now works only with this partner. Packets from others are thrown away. False."
         },
         {
-          "title": "II",
+          "title": "Statement II",
           "body": "The address may be changed later with another `connect`. (For TCP this is not allowed.) True."
         },
         {
@@ -2614,7 +2614,7 @@
       "steps": [
         {
           "title": "Compare the pairs",
-          "body": "Count the places where two codewords differ:\\n- 00000 and 01011: 3\\n- 00000 and 10101: 3\\n- 00000 and 11110: 4\\n- 01011 and 10101: 4\\n- 01011 and 11110: 3\\n- 10101 and 11110: 3"
+          "body": "Count the places where two codewords differ:\n- 00000 and 01011: 3\n- 00000 and 10101: 3\n- 00000 and 11110: 4\n- 01011 and 10101: 4\n- 01011 and 11110: 3\n- 10101 and 11110: 3"
         },
         {
           "title": "Minimum distance",
@@ -3215,11 +3215,11 @@
       ],
       "steps": [
         {
-          "title": "I",
+          "title": "Statement I",
           "body": "Turn the regular expression into a finite automaton and run it on $w$. Decidable."
         },
         {
-          "title": "II",
+          "title": "Statement II",
           "body": "Mark all variables that can produce a string of terminals. The language is empty if $S$ is not marked. Decidable."
         },
         {
@@ -3227,7 +3227,7 @@
           "body": "Does the grammar generate **all** strings? This is a known undecidable problem."
         },
         {
-          "title": "IV",
+          "title": "Statement IV",
           "body": "Does a Turing machine accept $w$? Undecidable as well."
         },
         {

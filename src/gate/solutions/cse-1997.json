@@ -3822,7 +3822,7 @@
           "body": "A tree of height $h$ has at least $2^h$ nodes, as part (a) shows. If one subtree of the root ended a level earlier than the other, their sizes could differ by at most $1$, and this is only possible if the shorter one is completely full."
         },
         {
-          "title": "So",
+          "title": "What follows",
           "body": "All levels from $0$ to $h - 1$ are full. Only the last one may have gaps."
         },
         {

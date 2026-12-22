@@ -1439,11 +1439,11 @@
       ],
       "steps": [
         {
-          "title": "I",
+          "title": "Statement I",
           "body": "The scheduler may take the CPU away. The process goes back to ready. True."
         },
         {
-          "title": "II",
+          "title": "Statement II",
           "body": "The scheduler gives the CPU to a ready process. True."
         },
         {
@@ -1451,7 +1451,7 @@
           "body": "When the waiting is over, a process must first join the ready ones. It cannot run directly. False."
         },
         {
-          "title": "IV",
+          "title": "Statement IV",
           "body": "That is what happens when the event comes. True."
         },
         {
@@ -3110,7 +3110,7 @@
       "steps": [
         {
           "title": "Which orders must be kept?",
-          "body": "- on B: $T_2$ reads and writes **before** $T_1$ writes\\n- on C: $T_1$ reads **before** $T_2$ writes\\n- on D: $T_2$ reads **before** $T_1$ writes\\nA is used only by $T_1$.",
+          "body": "- on B: $T_2$ reads and writes **before** $T_1$ writes\n- on C: $T_1$ reads **before** $T_2$ writes\n- on D: $T_2$ reads **before** $T_1$ writes\nA is used only by $T_1$.",
           "scene": {
             "reveal": 4,
             "hl": [
@@ -3124,7 +3124,7 @@
         },
         {
           "title": "Test the options",
-          "body": "- (A): all three orders are kept\\n- (B): $T_1$ writes B before $T_2$ reads it, wrong\\n- (C): $T_1$ writes D before $T_2$ reads it, wrong\\n- (D): $T_2$ writes C before $T_1$ reads it, wrong",
+          "body": "- (A): all three orders are kept\n- (B): $T_1$ writes B before $T_2$ reads it, wrong\n- (C): $T_1$ writes D before $T_2$ reads it, wrong\n- (D): $T_2$ writes C before $T_1$ reads it, wrong",
           "scene": {
             "reveal": 20,
             "hl": [

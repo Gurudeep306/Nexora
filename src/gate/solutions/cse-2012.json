@@ -801,7 +801,7 @@
           "body": "It is NP-complete, so every problem in NP can be reduced to it. It is in P, so all of them would be easy. Then P = NP, which is excluded."
         },
         {
-          "title": "So",
+          "title": "What follows",
           "body": "No problem is in both: option (B)."
         },
         {

@@ -775,11 +775,11 @@
       ],
       "steps": [
         {
-          "title": "I",
+          "title": "Statement I",
           "body": "A RISC processor computes only with registers. Memory is reached only by load and store. Yes."
         },
         {
-          "title": "II",
+          "title": "Statement II",
           "body": "All instructions have the same length, which makes fetching and decoding simple. Yes."
         },
         {

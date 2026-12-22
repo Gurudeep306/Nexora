@@ -1515,19 +1515,19 @@
       ],
       "steps": [
         {
-          "title": "1",
+          "title": "Statement 1",
           "body": "A deterministic machine can try all choices of the other one step by step. True."
         },
         {
-          "title": "2",
+          "title": "Statement 2",
           "body": "Recognizable languages are closed under union, but **not** under complement. The complement of the halting problem is an example. False."
         },
         {
-          "title": "3",
+          "title": "Statement 3",
           "body": "For decidable languages we always get an answer, so we can exchange yes and no, or ask two machines. True."
         },
         {
-          "title": "4",
+          "title": "Statement 4",
           "body": "Run both machines side by side (union) or one after the other (intersection). True."
         },
         {
@@ -1975,11 +1975,11 @@
       ],
       "steps": [
         {
-          "title": "Q",
+          "title": "Statement Q",
           "body": "Every edge has two ends, so it adds $2$ to the sum of the degrees. The sum is $2|E|$, which is even. True."
         },
         {
-          "title": "P",
+          "title": "Statement P",
           "body": "Take the even degrees away from the sum. What is left is the sum of the odd degrees, and it is still even. A sum of odd numbers is even only if there is an even number of them. True."
         },
         {
@@ -2374,7 +2374,7 @@
       ],
       "steps": [
         {
-          "title": "L1",
+          "title": "Language L1",
           "body": "$0^* 1^* 0^*$ is a regular expression. So $L_1$ is regular, and its complement is too. (D) says \"not regular\" and is **false**."
         },
         {

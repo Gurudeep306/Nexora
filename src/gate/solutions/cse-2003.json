@@ -492,11 +492,11 @@
       ],
       "steps": [
         {
-          "title": "I",
+          "title": "Situation I",
           "body": "The second instruction needs a result that may not be ready yet: a **data** hazard."
         },
         {
-          "title": "II",
+          "title": "Situation II",
           "body": "We do not know which instruction comes next until the jump is decided: a **control** hazard."
         },
         {
@@ -3472,7 +3472,7 @@
           "body": "\"M halts on w\" is recursively enumerable: just let M run. \"M does **not** halt on w\" is not."
         },
         {
-          "title": "L",
+          "title": "The language L",
           "body": "Ask $L$ about $\\langle M, w, 1 \\rangle$. It says yes exactly when $M$ does not halt. So if $L$ were r.e., \"does not halt\" would be too. Not r.e."
         },
         {
@@ -3583,7 +3583,7 @@
         },
         {
           "title": "What can follow S'?",
-          "body": "$S'$ stands at the end of $S$, so the same as follows $S$: the end sign `$`, and also `e`, because an $S'$ comes after an $S$."
+          "body": "$S'$ stands at the end of $S$, so the same as follows $S$: the end sign $\\$$, and also `e`, because an $S'$ comes after an $S$."
         },
         {
           "title": "Fill in",

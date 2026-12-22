@@ -523,7 +523,7 @@
         },
         {
           "title": "Check",
-          "body": "- (i) $QR$: two variables together, not allowed\\n- (ii) $QsR$: $s$ stands between them, fine\\n- (iii) $\\varepsilon$: empty, not allowed\\n- (iv) $QtRr$: fine"
+          "body": "- (i) $QR$: two variables together, not allowed\n- (ii) $QsR$: $s$ stands between them, fine\n- (iii) $\\varepsilon$: empty, not allowed\n- (iv) $QtRr$: fine"
         },
         {
           "title": "Answer",
@@ -677,19 +677,19 @@
       ],
       "steps": [
         {
-          "title": "1",
+          "title": "Statement 1",
           "body": "Changing between kernel threads needs a visit to the kernel. This is slower, not faster. False."
         },
         {
-          "title": "2",
+          "title": "Statement 2",
           "body": "The kernel sees only one process. If one user thread waits in the kernel, the whole process waits. True."
         },
         {
-          "title": "3",
+          "title": "Statement 3",
           "body": "The kernel knows each of its threads and schedules them one by one. True."
         },
         {
-          "title": "4",
+          "title": "Statement 4",
           "body": "\"Transparent\" means here: the kernel does not notice them. True."
         },
         {
@@ -5011,7 +5011,7 @@
         },
         {
           "title": "Row of c",
-          "body": "$c = a^3$. Add the exponents and take the rest modulo $4$:\\n- $c \\cdot e = a^3 = c$\\n- $c \\cdot a = a^4 = e$\\n- $c \\cdot b = a^5 = a$\\n- $c \\cdot c = a^6 = b$"
+          "body": "$c = a^3$. Add the exponents and take the rest modulo $4$:\n- $c \\cdot e = a^3 = c$\n- $c \\cdot a = a^4 = e$\n- $c \\cdot b = a^5 = a$\n- $c \\cdot c = a^6 = b$"
         },
         {
           "title": "Answer",

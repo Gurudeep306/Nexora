@@ -4209,7 +4209,7 @@
           "body": "$M' = M^e \\bmod n$ and $M = (M')^d \\bmod n$. So I is right."
         },
         {
-          "title": "IV",
+          "title": "Equation IV",
           "body": "It calculates modulo $\\phi(n)$ and does not give $M$ back."
         },
         {

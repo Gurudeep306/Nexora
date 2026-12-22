@@ -1500,11 +1500,11 @@
       ],
       "steps": [
         {
-          "title": "K4",
+          "title": "The graph K4",
           "body": "Four vertices, all joined. Draw a square with one diagonal inside and the other one outside. No lines cross, so it is planar."
         },
         {
-          "title": "Q3",
+          "title": "The graph Q3",
           "body": "This is the graph of a cube. Draw a small square inside a large one and join the corners. No lines cross, so it is planar."
         },
         {
@@ -2090,15 +2090,15 @@
       ],
       "steps": [
         {
-          "title": "L1",
+          "title": "Language L1",
           "body": "$0^* 1^*$: regular. So (B) is true."
         },
         {
-          "title": "L2",
+          "title": "Language L2",
           "body": "Equal numbers of $0$ and $1$: context-free with a stack. So (A) is true."
         },
         {
-          "title": "L3",
+          "title": "Language L3",
           "body": "Three equal numbers. A stack can compare only two, and then it is empty. Not context-free."
         },
         {
@@ -3749,7 +3749,7 @@
         },
         {
           "title": "Sort the tests",
-          "body": "- T1 and T2: $a = 0$, case (i)\\n- T3: $4 - 4 = 0$, case (iii)\\n- T4: $144 - 144 = 0$, case (iii)\\n- T5: $4 + 12 = 16$, positive, case (ii)\\n- T6: $1 - 16 = -15$, negative, case (iv)"
+          "body": "- T1 and T2: $a = 0$, case (i)\n- T3: $4 - 4 = 0$, case (iii)\n- T4: $144 - 144 = 0$, case (iii)\n- T5: $4 + 12 = 16$, positive, case (ii)\n- T6: $1 - 16 = -15$, negative, case (iv)"
         },
         {
           "title": "Choose",
@@ -4028,7 +4028,7 @@
         },
         {
           "title": "Take the better way",
-          "body": "- to N1: $2 + 1 = 3$ or $2 + 8 = 10$, so $3$\\n- to N2: $2 + 0 = 2$\\n- to N4: $2 + 0 = 2$\\n- to N5: $2 + 3 = 5$ or $2 + 4 = 6$, so $5$",
+          "body": "- to N1: $2 + 1 = 3$ or $2 + 8 = 10$, so $3$\n- to N2: $2 + 0 = 2$\n- to N4: $2 + 0 = 2$\n- to N5: $2 + 3 = 5$ or $2 + 4 = 6$, so $5$",
           "scene": {
             "reveal": 15,
             "hl": [

@@ -559,7 +559,7 @@
       ],
       "steps": [
         {
-          "title": "S1",
+          "title": "Statement S1",
           "body": "A triangle with three edges of weight $1$. Each minimum spanning tree leaves one of them out, and it can be any. So no edge is in **every** one. False.",
           "scene": {
             "kind": "graph",
@@ -606,7 +606,7 @@
           }
         },
         {
-          "title": "S2",
+          "title": "Statement S2",
           "body": "Suppose there were two different trees. Take the lightest edge that is in only one of them and put it into the other. A circle appears, with a heavier edge that can be taken out. That tree was not minimal. True."
         },
         {
@@ -2426,11 +2426,11 @@
       ],
       "steps": [
         {
-          "title": "S1",
+          "title": "Statement S1",
           "body": "With write through every write goes to L2 at once. So no line in L1 is newer than its copy in L2, and nothing has to be written back. True."
         },
         {
-          "title": "S2",
+          "title": "Statement S2",
           "body": "\"Must\" is wrong: the two decisions are independent. The usual pairs are also the other way round: write back with write allocate, write through without. False."
         },
         {
@@ -3049,11 +3049,11 @@
       ],
       "steps": [
         {
-          "title": "S1",
+          "title": "Statement S1",
           "body": "An infinite language has **uncountably** many subsets. But there are only countably many Turing machines, so only countably many decidable languages. Some subset must be undecidable. True."
         },
         {
-          "title": "S2",
+          "title": "Statement S2",
           "body": "Write the words with a plus between them: $w_1 + w_2 + \\dots + w_k$. This is a regular expression. True."
         },
         {
@@ -3431,11 +3431,11 @@
           "body": "Each **process** has its own memory, so its own `x`. The two threads of a process share this `x`. But `y` is a local variable, so each **thread** has its own."
         },
         {
-          "title": "x",
+          "title": "The value of x",
           "body": "In each process it is raised by two threads. The lock takes care that no step gets lost: $2$. (A) is true, (B) is false."
         },
         {
-          "title": "y",
+          "title": "The value of y",
           "body": "Each thread begins with $0$ and adds $1$ once: $1$. (D) is true, (C) is false."
         },
         {

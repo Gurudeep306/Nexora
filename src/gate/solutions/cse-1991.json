@@ -488,7 +488,7 @@
         },
         {
           "title": "Seven are enough",
-          "body": "- Compare $a, b$ and $c, d$, then the two larger ones: $3$ comparisons. Say $a < b < d$ and $c < d$\\n- Put $e$ into $a < b < d$ by halving: $2$ more\\n- $c$ is smaller than $d$. Put it among the at most three elements below $d$: $2$ more"
+          "body": "- Compare $a, b$ and $c, d$, then the two larger ones: $3$ comparisons. Say $a < b < d$ and $c < d$\n- Put $e$ into $a < b < d$ by halving: $2$ more\n- $c$ is smaller than $d$. Put it among the at most three elements below $d$: $2$ more"
         },
         {
           "title": "Answer",
@@ -2145,7 +2145,7 @@
         },
         {
           "title": "Force the first run",
-          "body": "Write S once before the loop: ```pascal\\nbegin\\n  S;\\n  while not B do S\\nend\\n```"
+          "body": "Write S once before the loop:\n```pascal\nbegin\n  S;\n  while not B do S\nend\n```"
         }
       ],
       "answer": {
@@ -3049,11 +3049,11 @@
         },
         {
           "title": "(i) Both in Delhi",
-          "body": "```sql\\nSELECT DISTINCT X.PCODE\\nFROM   SPPR X, SUPPLIER S, PROJECTS P\\nWHERE  X.SCODE = S.SCODE\\nAND    X.PRCODE = P.PRCODE\\nAND    S.CITY = 'DELHI'\\nAND    P.CITY = 'DELHI';\\n```"
+          "body": "```sql\nSELECT DISTINCT X.PCODE\nFROM   SPPR X, SUPPLIER S, PROJECTS P\nWHERE  X.SCODE = S.SCODE\nAND    X.PRCODE = P.PRCODE\nAND    S.CITY = 'DELHI'\nAND    P.CITY = 'DELHI';\n```"
         },
         {
           "title": "(ii) Two different cities",
-          "body": "```sql\\nSELECT DISTINCT S.CITY, X.PCODE, P.CITY\\nFROM   SPPR X, SUPPLIER S, PROJECTS P\\nWHERE  X.SCODE = S.SCODE\\nAND    X.PRCODE = P.PRCODE\\nAND    S.CITY <> P.CITY;\\n```"
+          "body": "```sql\nSELECT DISTINCT S.CITY, X.PCODE, P.CITY\nFROM   SPPR X, SUPPLIER S, PROJECTS P\nWHERE  X.SCODE = S.SCODE\nAND    X.PRCODE = P.PRCODE\nAND    S.CITY <> P.CITY;\n```"
         },
         {
           "title": "Remark",
@@ -3081,7 +3081,7 @@
       "steps": [
         {
           "title": "(i) Both projects",
-          "body": "Find the suppliers of PR1 and those of PR2, and take what is in both:\\n$$\\pi_{SCODE}(\\sigma_{PRCODE='PR1'}(SPPR)) \\cap \\pi_{SCODE}(\\sigma_{PRCODE='PR2'}(SPPR))$$"
+          "body": "Find the suppliers of PR1 and those of PR2, and take what is in both:\n$$\\pi_{SCODE}(\\sigma_{PRCODE='PR1'}(SPPR)) \\cap \\pi_{SCODE}(\\sigma_{PRCODE='PR2'}(SPPR))$$"
         },
         {
           "title": "Common mistake in (i)",
@@ -3093,7 +3093,7 @@
         },
         {
           "title": "(ii) Expression",
-          "body": "$$\\pi_{PRCODE}\\big(\\sigma_{SCITY \\ne PCITY}(S \\bowtie SPPR \\bowtie P)\\big)$$\\nwith $S = \\rho_{(SCODE, SNAME, SCITY)}(SUPPLIER)$ and $P = \\rho_{(PRCODE, PRNAME, PCITY)}(PROJECTS)$."
+          "body": "$$\\pi_{PRCODE}\\big(\\sigma_{SCITY \\ne PCITY}(S \\bowtie SPPR \\bowtie P)\\big)$$\nwith $S = \\rho_{(SCODE, SNAME, SCITY)}(SUPPLIER)$ and $P = \\rho_{(PRCODE, PRNAME, PCITY)}(PROJECTS)$."
         }
       ],
       "answer": {

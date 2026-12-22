@@ -1922,15 +1922,15 @@
       ],
       "steps": [
         {
-          "title": "S1",
+          "title": "Statement S1",
           "body": "With link state every router calculates all shortest paths in the whole network itself. This is more work. True."
         },
         {
-          "title": "S3",
+          "title": "Statement S3",
           "body": "A change is told to all at once. With distance vector it goes only from neighbour to neighbour. So link state is ready sooner. True."
         },
         {
-          "title": "S2",
+          "title": "Statement S2",
           "body": "It is the other way round. With link state all have the same map, so there are no lasting loops. Split horizon stops loops only between two routers. False."
         },
         {
@@ -2301,11 +2301,11 @@
       ],
       "steps": [
         {
-          "title": "S1",
+          "title": "Statement S1",
           "body": "With two attributes only $A \\to B$ or $B \\to A$ is possible. In both cases the left side is a key. So the table is in BCNF, and then in all lower forms too. True."
         },
         {
-          "title": "S2",
+          "title": "Statement S2",
           "body": "A cover must give back everything. Does it still give $AB \\to E$? From $AB$ we reach only $A, B, C$. $E$ is missing. False."
         },
         {

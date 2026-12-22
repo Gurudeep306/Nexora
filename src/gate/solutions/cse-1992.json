@@ -2480,7 +2480,7 @@
         },
         {
           "title": "Code",
-          "body": "```\\nt1 = a + b\\nt2 = c + d\\nt3 = t1 > t2\\nt4 = a > c\\nt5 = b < d\\nt6 = t4 and t5\\nt7 = t3 or t6\\n```"
+          "body": "```\nt1 = a + b\nt2 = c + d\nt3 = t1 > t2\nt4 = a > c\nt5 = b < d\nt6 = t4 and t5\nt7 = t3 or t6\n```"
         },
         {
           "title": "As quadruples",
@@ -3080,7 +3080,7 @@
         },
         {
           "title": "Classes for n = 5",
-          "body": "Two numbers are related exactly when they leave the same rest modulo $5$. There are **five classes**:\\n- $[0] = \\{\\dots, -5, 0, 5, 10, \\dots\\}$\\n- $[1] = \\{\\dots, -4, 1, 6, 11, \\dots\\}$\\n- $[2] = \\{\\dots, -3, 2, 7, 12, \\dots\\}$\\n- $[3] = \\{\\dots, -2, 3, 8, 13, \\dots\\}$\\n- $[4] = \\{\\dots, -1, 4, 9, 14, \\dots\\}$"
+          "body": "Two numbers are related exactly when they leave the same rest modulo $5$. There are **five classes**:\n- $[0] = \\{\\dots, -5, 0, 5, 10, \\dots\\}$\n- $[1] = \\{\\dots, -4, 1, 6, 11, \\dots\\}$\n- $[2] = \\{\\dots, -3, 2, 7, 12, \\dots\\}$\n- $[3] = \\{\\dots, -2, 3, 8, 13, \\dots\\}$\n- $[4] = \\{\\dots, -1, 4, 9, 14, \\dots\\}$"
         }
       ],
       "answer": {

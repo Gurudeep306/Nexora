@@ -1050,7 +1050,7 @@
           "body": "$a = g^{-1} b g$ and $b = h^{-1} c h$ give $a = (hg)^{-1} c (hg)$. So $R_1$ is an equivalence relation."
         },
         {
-          "title": "R2",
+          "title": "Relation R2",
           "body": "Reflexive would mean $a = a^{-1}$ for every $a$. In the integers modulo $3$ the inverse of $1$ is $2$. So it fails."
         },
         {

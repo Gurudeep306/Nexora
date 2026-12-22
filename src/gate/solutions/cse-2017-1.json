@@ -1424,7 +1424,7 @@
         },
         {
           "title": "Answer",
-          "body": "FOLLOW$(Q) = \\{w, y\\}$, option (C). `$` is not included, because $S$ is never empty."
+          "body": "FOLLOW$(Q) = \\{w, y\\}$, option (C). The end sign $\\$$ is not included, because $S$ is never empty."
         }
       ],
       "answer": {
@@ -2547,7 +2547,7 @@
         },
         {
           "title": "Test the options",
-          "body": "- $abab$: $2$ and $2$\\n- $aaab$: $3$ and $1$\\n- $abbaa$: $3$ and $2$\\n- $babba$: $2$ and $3$, not possible"
+          "body": "- $abab$: $2$ and $2$\n- $aaab$: $3$ and $1$\n- $abbaa$: $3$ and $2$\n- $babba$: $2$ and $3$, not possible"
         },
         {
           "title": "The others can be made",
@@ -2960,11 +2960,11 @@
       ],
       "steps": [
         {
-          "title": "S2",
+          "title": "Statement S2",
           "body": "With LRU a larger memory always contains all the pages of the smaller one. So more frames never give more faults. S2 is false."
         },
         {
-          "title": "S1",
+          "title": "Statement S1",
           "body": "A random choice can by chance be the same as the choice of FIFO. And FIFO shows the anomaly. So it can happen: S1 is true."
         },
         {

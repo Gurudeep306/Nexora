@@ -11,11 +11,11 @@
       ],
       "steps": [
         {
-          "title": "P",
+          "title": "Statement P",
           "body": "Left of $0$ the function is $-x$, right of it $x$. At $0$ both meet at the value $0$. So it is continuous: true."
         },
         {
-          "title": "Q",
+          "title": "Statement Q",
           "body": "Left of $0$ the slope is $-1$, right of it $+1$. At $0$ there is a corner and no slope. False."
         },
         {
@@ -3537,11 +3537,11 @@
       ],
       "steps": [
         {
-          "title": "P",
+          "title": "Statement P",
           "body": "Take $S \\to aS \\mid a$. Both begin with $a$, so with one letter of lookahead we cannot choose. It is regular, but not LL(1). False."
         },
         {
-          "title": "Q",
+          "title": "Statement Q",
           "body": "A regular set has a DFA. Make a grammar from it: $A \\to aB$ for each arrow and $A \\to \\varepsilon$ for each final state. The next letter always decides. So it is LL(1) and also LR(1). True."
         },
         {
@@ -3847,11 +3847,11 @@
       ],
       "steps": [
         {
-          "title": "P",
+          "title": "Statement P",
           "body": "With FIFO and the pages $1,2,3,4,1,2,5,1,2,3,4,5$ there are $9$ faults with $3$ frames, but $10$ with $4$. This is Belady's anomaly. True."
         },
         {
-          "title": "Q",
+          "title": "Statement Q",
           "body": "A program that jumps about in memory has no locality. Such programs exist. True."
         },
         {
@@ -4222,11 +4222,11 @@
           "body": "The salary must be higher than **all** salaries in department 5."
         },
         {
-          "title": "Q1",
+          "title": "Query Q1",
           "body": "\"There is no employee of department 5 who earns as much or more.\" This is exactly what we want."
         },
         {
-          "title": "Q2",
+          "title": "Query Q2",
           "body": "`> ANY` means higher than **at least one** of them. Suppose department 5 has the salaries $10$ and $20$. Then somebody with $15$ is found, but should not be. It would need `> ALL`."
         },
         {
@@ -4400,7 +4400,7 @@
           "body": "For two operations on the same item, by different transactions, at least one a write: draw an arrow from the earlier to the later. A circle means \"not conflict serializable\"."
         },
         {
-          "title": "S1",
+          "title": "Schedule S1",
           "body": "$r_1(Y)$ before $w_2(Y)$: $T_1 \\to T_2$. And $r_2(X)$ before $w_1(X)$: $T_2 \\to T_1$. A circle, so no.",
           "scene": {
             "edgeTones": {
@@ -4411,7 +4411,7 @@
           }
         },
         {
-          "title": "S2",
+          "title": "Schedule S2",
           "body": "$r_2(X)$ before $w_1(X)$: $T_2 \\to T_1$. And $w_2(Y)$ before $r_1(Y)$: $T_2 \\to T_1$. No circle, so yes: first $T_2$, then $T_1$.",
           "scene": {
             "kind": "graph",
@@ -4973,7 +4973,7 @@
         },
         {
           "title": "Addresses",
-          "body": "- MOV R1,(3000): $2$ words, $1000$ to $1007$\\n- MOV R2,(R3): $1008$\\n- ADD R2,R1: $1012$\\n- MOV (R3),R2: $1016$\\n- INC R3: $1020$\\n- DEC R1: $1024$"
+          "body": "- MOV R1,(3000): $2$ words, $1000$ to $1007$\n- MOV R2,(R3): $1008$\n- ADD R2,R1: $1012$\n- MOV (R3),R2: $1016$\n- INC R3: $1020$\n- DEC R1: $1024$"
         },
         {
           "title": "What is saved",

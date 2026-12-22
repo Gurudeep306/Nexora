@@ -689,7 +689,7 @@
           "body": "The same: `programs` would be a name."
         },
         {
-          "title": "<>",
+          "title": "The token <>",
           "body": "No longer token starts with these two characters. So we know at once that it is the \"not equal\" sign."
         },
         {
@@ -2991,7 +2991,7 @@
         },
         {
           "title": "Correction",
-          "body": "Only go above the diagonal: $J$ begins at $I + 1$.\\n```pascal\\nfor I := 1 to N-1 do\\n  for J := I+1 to N do\\n  begin\\n    TMP := A[I,J];\\n    A[I,J] := A[J,I];\\n    A[J,I] := TMP\\n  end\\n```"
+          "body": "Only go above the diagonal: $J$ begins at $I + 1$.\n```pascal\nfor I := 1 to N-1 do\n  for J := I+1 to N do\n  begin\n    TMP := A[I,J];\n    A[I,J] := A[J,I];\n    A[J,I] := TMP\n  end\n```"
         },
         {
           "title": "Check with N = 3",
