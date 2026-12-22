@@ -115,7 +115,10 @@ export function codeFrames(exps: number[]): BoardFrame[] {
         p.box(`w${i}`, c.x(i), 120, c.w, 40, open ? (d.ok ? d.word : '✗') : '', !open ? 'ghost' : d.ok ? (verdict === 'ok' ? 'ok' : now ? 'hot' : 'rest') : 'bad', { mono: true, size: 17 })
       })
     })
-  const out: BoardFrame[] = [{ title: `Read the number ${name}`, text: 'The power on the first prime is the code of the first string, the power on the second prime is the code of the second string, and so on.', draw: draw(-1) }]
+  const out: BoardFrame[] = [
+    { title: `Read the number ${name}`, text: 'The power on the first prime is the code of the first string, the power on the second prime is the code of the second string, and so on.', draw: draw(-1) },
+    { title: 'What a code must look like', text: 'The primes are used in order with no gap, and each power is itself the code of a string. Inside a string the power is a letter: 2 is x, 3 is y, 4 is z.', draw: draw(-1) },
+  ]
   if (!used.length) return [...out, { title: 'The number is 1', text: 'No prime is used, so there is no first string.', result: 'Not a code of a non-empty list.', draw: draw(0) }]
   if (gap >= 0) return [...out, { title: `The prime ${PRIMES[gap]} is skipped`, text: `Primes are used in order, with no gaps. ${name} has no ${PRIMES[gap]}, so there is no string number ${gap + 1}.`, result: 'Not a code.', draw: draw(0, 'bad') }]
   for (let i = 0; i < used.length; i++) {
@@ -425,12 +428,12 @@ export function sortFrames(id: string): BoardFrame[] {
   const prop = PROPERTIES.find((p) => p.id === id)!
   const draw = (pairs: number) => (w: number) =>
     board(w, (p) => {
-      const side = columns(0, w, 2, 300, 12)
-      const inner = columns(0, side.w - 20, 3, 80, 6)
+      const side = columns(0, w, 2, 300, 8)
       const single = side.w < 200
-      const c = single ? columns(0, side.w - 20, 2, 80, 6) : inner
-      const shelf = columns(0, w, w < 360 ? 3 : 6, c.w, 6)
-      const per = w < 360 ? 3 : 6
+      const pad = single ? 6 : 10
+      const c = columns(0, side.w - 2 * pad, single ? 2 : 3, 80, 6)
+      const shelf = columns(0, w, w < 440 ? 3 : 6, c.w, 6)
+      const per = w < 440 ? 3 : 6
       const ch = 62
       const top = Math.ceil(6 / per) * (ch + 6) + 10
       const rows = single ? 3 : 2
@@ -441,11 +444,11 @@ export function sortFrames(id: string): BoardFrame[] {
       const fill = [0, 0]
       MACHINES.forEach((m, i) => {
         const placed = Math.floor(i / 2) < pairs
-        const words = `${m.name}\n${m.lang}\n${m.states} ${m.states === 1 ? 'state' : 'states'}`
+        const words = `${m.name}\n${m.lang}\n${m.states}${single ? '\n' : ' '}${m.states === 1 ? 'state' : 'states'}`
         if (!placed) return p.box(`m${i}`, shelf.x(i % per), Math.floor(i / per) * (ch + 6), c.w, ch, words, 'rest', { size: 12 })
         const b = prop.test(m) ? 0 : 1
         const n = fill[b]++
-        p.box(`m${i}`, side.x(b) + 10 + c.x(n % cols), top + 34 + Math.floor(n / cols) * (ch + 6), c.w, ch, words, Math.floor(i / 2) === pairs - 1 ? 'strong' : 'rest', { size: 12 })
+        p.box(`m${i}`, side.x(b) + pad + c.x(n % cols), top + 34 + Math.floor(n / cols) * (ch + 6), c.w, ch, words, Math.floor(i / 2) === pairs - 1 ? 'strong' : 'rest', { size: 12 })
       })
     })
   const pair = (i: number): BoardFrame => {
@@ -459,7 +462,7 @@ export function sortFrames(id: string): BoardFrame[] {
   }
   const out: BoardFrame[] = [{ title: `Sort by: ${prop.label}`, text: 'Six machines, but only three languages. Machines with the same language are twins. Watch whether twins stay together.', draw: draw(0) }, pair(0), pair(1), pair(2)]
   if (prop.about === 'machine') out.push({ title: 'Twins were split', text: prop.why, result: 'Not a property of the language: Rice does not apply. Decidable.', draw: draw(3) })
-  else if (prop.about === 'everything') out.push({ title: 'Nobody is in “No”', text: prop.why, result: 'Trivial property: decidable.', draw: draw(3) })
+  else if (prop.about === 'everything') out.push({ title: 'Nobody is in “No”', text: prop.why, result: 'The same answer for every M: decidable.', draw: draw(3) })
   else
     out.push(
       { title: 'Twins stay together, and both sides are used', text: 'So this is a property of the language, and it is not the same for all. That is all Rice’s theorem asks for.', result: 'Undecidable.', draw: draw(3) },
@@ -527,9 +530,9 @@ export function tableFrames(cols: string[], rows: TableRow[]): BoardFrame[] {
     board(w, (p) => {
       const lab = p.slim ? 104 : 210
       const c = columns(lab, w - lab, cols.length, 140, 5)
-      cols.forEach((t, j) => p.box(`h${j}`, c.x(j), 0, c.w, 40, t, 'quiet', { size: 12 }))
+      cols.forEach((t, j) => p.box(`h${j}`, c.x(j), 0, c.w, 48, t, 'quiet', { size: 12 }))
       rows.forEach((r, i) => {
-        const y = 48 + i * 41
+        const y = 56 + i * 41
         const now = i === k - 1
         p.box(`r${i}`, 0, y, lab - 5, 36, r.q, now ? 'strong' : i < k ? 'rest' : 'quiet', { look: 'left', size: p.slim ? 12 : 14 })
         r.cells.forEach((v, j) => p.box(`c${i}-${j}`, c.x(j), y, c.w, 36, i < k ? (v ? '✓ yes' : '✗ no') : '', i < k ? (v ? 'ok' : 'bad') : 'ghost', { size: 13 }))
@@ -547,7 +550,7 @@ function shelf(p: Pen, tiles: Tile[], y: number, now = -1) {
   const c = columns(0, p.w, tiles.length, 72, 10)
   tiles.forEach(([t, b], i) => {
     const tone: Tone = i === now ? 'now' : 'rest'
-    p.text(`n${i}`, c.x(i) + c.w / 2, y + 6, String(i + 1), { mono: true, size: 13, anchor: 'middle', tone: i === now ? 'strong' : 'quiet' })
+    p.text(`n${i}`, c.x(i) + c.w / 2, y + 9, String(i + 1), { mono: true, size: 13, anchor: 'middle', tone: i === now ? 'strong' : 'quiet' })
     p.box(`a${i}`, c.x(i), y + 20, c.w, 30, t, tone, { mono: true, size: 15 })
     p.box(`b${i}`, c.x(i), y + 52, c.w, 30, b, tone, { mono: true, size: 15 })
   })

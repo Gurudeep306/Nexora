@@ -1,0 +1,76 @@
+{
+  "kind": "decide",
+  "title": "Decidable or not, for the three classes GATE asks about",
+  "hint": "Step through it to see the reason for each row.",
+  "scene": "table",
+  "cols": [
+    "DFA, NFA, regex",
+    "CFG, PDA",
+    "Any TM"
+  ],
+  "rows": [
+    {
+      "q": "Is w in L?",
+      "cells": [
+        true,
+        true,
+        false
+      ],
+      "say": "Run the DFA. For a grammar, use CYK. A Turing machine may loop on w, so waiting for its answer may never end."
+    },
+    {
+      "q": "Is L empty?",
+      "cells": [
+        true,
+        true,
+        false
+      ],
+      "say": "DFA: can an accepting state be reached? CFG: can S produce any string of terminals? For Turing machines, Rice says no."
+    },
+    {
+      "q": "Is L finite?",
+      "cells": [
+        true,
+        true,
+        false
+      ],
+      "say": "DFA: look for a loop on a road to an accepting state. CFG: look for a cycle of useful variables that adds letters. For Turing machines, Rice."
+    },
+    {
+      "q": "Is L = Σ*?",
+      "cells": [
+        true,
+        false,
+        false
+      ],
+      "say": "DFA: swap the accepting states and test emptiness. CFLs are not closed under complement, so that road is closed, and there is no other."
+    },
+    {
+      "q": "Is L₁ = L₂?",
+      "cells": [
+        true,
+        false,
+        false
+      ],
+      "say": "DFA: build the difference and test emptiness. For CFGs, let the second grammar produce every string. Then this is the row above, so it is just as hard."
+    },
+    {
+      "q": "Is L₁ ∩ L₂ = ∅?",
+      "cells": [
+        true,
+        false,
+        false
+      ],
+      "say": "DFA: build the product and test emptiness. The intersection of two CFLs need not be a CFL, and Post’s dominoes make this question undecidable."
+    },
+    {
+      "q": "Is L regular?",
+      "cells": [
+        true,
+        false,
+        false
+      ],
+      "say": "For a DFA the answer is always yes. For a CFG it is undecidable. For a Turing machine it is a property of the language, so Rice says no."
+    }
+  ]
+}

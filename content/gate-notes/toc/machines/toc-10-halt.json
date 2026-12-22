@@ -1,0 +1,7 @@
+{
+  "kind": "decide",
+  "title": "A judge that cannot be right",
+  "hint": "Change what H says about D. Both answers fail.",
+  "scene": "halt",
+  "says": "halts"
+}

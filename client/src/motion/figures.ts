@@ -9,11 +9,14 @@
   React: the build loads it in Node.
 */
 import { machineSpecProblems, type MachineSpec } from './automata/spec.ts'
+import { decideProblems, type DecideSpec } from './decide/spec.ts'
 
 /** kind → the check that refuses a bad file ([] when it is good). */
-const CHECKS: Record<string, (v: unknown) => string[]> = {}
+const CHECKS: Record<string, (v: unknown) => string[]> = {
+  decide: decideProblems,
+}
 
-export type FigureSpec = MachineSpec & { kind?: undefined }
+export type FigureSpec = (MachineSpec & { kind?: undefined }) | DecideSpec
 
 export function figureProblems(v: unknown): string[] {
   const kind = v && typeof v === 'object' ? (v as { kind?: unknown }).kind : undefined

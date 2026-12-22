@@ -55,7 +55,7 @@ export interface BoardFrame {
 /** The widest a board is drawn; wider columns centre it. */
 export const BOARD_MAX = 640
 export const LINE = 1.25
-const PAD = 7
+const PAD = 5
 
 export class Pen {
   items: Item[] = []
@@ -69,7 +69,7 @@ export class Pen {
   }
   box(id: string, x: number, y: number, w: number, h: number, label: string, tone: Tone = 'rest', o: { size?: number; mono?: boolean; look?: BoxItem['look'] } = {}) {
     const { size = 13, mono = false, look = 'cell' } = o
-    const lines = label ? label.split('\n').flatMap((l) => wrapLines(l, size, w - 2 * PAD, mono, 600).map((s) => s.trim())) : []
+    const lines = label ? label.split('\n').flatMap((l) => (l.length < 2 ? [l] : wrapLines(l, size, Math.max(w - 2 * PAD, 24), mono, 600).map((s) => s.trim()))) : []
     this.items.push({ k: 'box', id, x, y, w, h, lines, size, mono, tone, look })
     return this
   }

@@ -40,8 +40,8 @@ export type Decoded = { ok: true; word: string; exps: number[] } | { ok: false; 
 
 /** The string whose code is n: the exponent of the i-th prime names the i-th letter. */
 export function decodeWord(n: number, code: Record<string, number>): Decoded {
-  const exps = exponents(n)
   if (n <= 1) return { ok: false, exps: [], why: 'one' }
+  const exps = exponents(n)
   if (!exps) return { ok: false, exps, why: 'gap' }
   let word = ''
   for (let i = 0; i < exps.length; i++) {
@@ -116,7 +116,7 @@ export function behave(parts: Part[], haltsOnW: boolean, haltsOnX: boolean): 'ac
 }
 
 /** The first case in which N does not do its job (accept every x exactly when M halts on w), or null.
-    After "Erase x" the input is gone, so a later "Run M on x" would run M on the empty tape: refused by the caller. */
+    After "Erase x" the tape is empty, so "Run M on x" then means x = ε; the case x still covers it. */
 export function wrongCase(parts: Part[]): { w: boolean; x: boolean; does: 'accepts' | 'rejects' | 'loops' } | null {
   for (const w of [true, false])
     for (const x of [true, false]) {
