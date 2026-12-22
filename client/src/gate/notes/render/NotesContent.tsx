@@ -17,7 +17,8 @@ import { ChevronDown } from '@/components/icon/lucide'
 import { cn } from '@/lib/utils'
 import { VizBlock } from '@/viz/VizBlock'
 import type { VizSpec } from '@/viz/schema'
-import type { MachineSpec } from '@/motion/automata/spec'
+import { FigureByKind } from '@/motion/FigureByKind'
+import type { FigureSpec } from '@/motion/figures'
 import type { StringsSpec } from '@/motion/strings/spec'
 import type { PatternSpec } from '@/motion/regular/spec'
 import { mathLabelled } from '@/learn/mathLabelled'
@@ -29,7 +30,6 @@ import './question-row.css'
 import { domId } from './ids'
 
 const PyqEmbed = lazy(() => import('./PyqEmbed'))
-const MachineFigure = lazy(() => import('@/motion/automata/MachineFigure').then((m) => ({ default: m.MachineFigure })))
 const StringsFigure = lazy(() => import('@/motion/strings/StringsFigure').then((m) => ({ default: m.StringsFigure })))
 const PatternFigure = lazy(() => import('@/motion/regular/PatternFigure').then((m) => ({ default: m.PatternFigure })))
 
@@ -39,7 +39,7 @@ export interface NotesContext {
   practice: Record<string, PracticeQuestion>
   viz: Record<string, VizSpec>
   /** Automata figures by name (:::machine). */
-  machines?: Record<string, MachineSpec>
+  machines?: Record<string, FigureSpec>
   /** Strings and languages by name (:::strings). */
   strings?: Record<string, StringsSpec>
   /** Regular-or-not figures by name (:::pattern). */
@@ -673,7 +673,7 @@ function MachineSlot({ node }: { node: DirectiveNode }) {
         {spec.title}
       </p>
       <Suspense fallback={<div className="nb-machine-wait" aria-busy="true" />}>
-        <MachineFigure spec={spec} />
+        <FigureByKind spec={spec} />
       </Suspense>
     </div>
   )

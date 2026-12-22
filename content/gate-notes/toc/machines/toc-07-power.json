@@ -1,0 +1,29 @@
+{
+ "kind": "pushdown",
+ "title": "Where guessing adds power",
+ "hint": "The pushdown row is the only one with a gap.",
+ "show": "power",
+ "rows": [
+  {
+   "name": "Finite automaton",
+   "same": true,
+   "why": "The subset construction follows all guesses at once in a single state. NFA and DFA accept the same languages."
+  },
+  {
+   "name": "Pushdown automaton",
+   "same": false,
+   "gap": "wwᴿ",
+   "why": "All guesses at once would need many stacks, and there is only one. The language wwᴿ needs the guess, so the deterministic class is strictly smaller."
+  },
+  {
+   "name": "Turing machine",
+   "same": true,
+   "why": "A deterministic machine can write every branch on its tape and try them one after another. Slower, but the same languages."
+  },
+  {
+   "name": "Many tapes",
+   "same": true,
+   "why": "A one-tape machine can keep all the tapes side by side on its own. So more tapes add speed, not power, with or without guessing."
+  }
+ ]
+}

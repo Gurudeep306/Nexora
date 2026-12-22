@@ -2484,7 +2484,7 @@
     689
    ],
    "lessons": 20,
-   "pyqs": 68,
+   "pyqs": 62,
    "written": 2,
    "size": {
     "w": 1622,
@@ -2493,19 +2493,19 @@
    "links": [
     [
      "02-finite-automata",
-     "05-regular-or-not"
+     "z2"
     ],
     [
-     "05-regular-or-not",
+     "07-pushdown-automata",
+     "z5"
+    ],
+    [
+     "z2",
      "z3"
     ],
     [
      "z3",
-     "z4"
-    ],
-    [
-     "z4",
-     "z5"
+     "07-pushdown-automata"
     ],
     [
      "z5",
@@ -2546,51 +2546,34 @@
      ]
     },
     {
-     "id": "05-regular-or-not",
-     "title": "Regular or not?",
-     "written": true,
+     "id": "z2",
+     "title": "Regular languages",
+     "written": false,
      "lessons": [
       {
-       "id": "closure-regular",
-       "title": "Closure of regular languages",
-       "href": "/courses/toc/closure-regular",
-       "minutes": 50,
-       "pyq": [
-        "toc/pumping",
-        "toc/regular"
-       ],
-       "pyqs": 15
+       "id": "regular-expressions",
+       "title": "Regular expressions",
+       "href": "/courses/toc/skill/regular-expressions"
       },
       {
-       "id": "is-it-regular",
-       "title": "Is it regular? The patterns",
-       "href": "/courses/toc/is-it-regular",
-       "minutes": 60,
-       "pyq": [
-        "toc/pumping",
-        "toc/regular"
-       ],
-       "pyqs": 17
+       "id": "regular-languages",
+       "title": "Regular languages",
+       "href": "/courses/toc/skill/regular-languages"
       },
       {
-       "id": "pumping-lemma",
-       "title": "The pumping lemma as a game",
-       "href": "/courses/toc/pumping-lemma",
-       "minutes": 40,
-       "pyq": [
-        "toc/pumping"
-       ],
-       "pyqs": 2
+       "id": "regular-closure",
+       "title": "Closure properties",
+       "href": "/courses/toc/skill/regular-closure"
       },
       {
-       "id": "myhill-nerode",
-       "title": "Myhill–Nerode: states are classes of strings",
-       "href": "/courses/toc/myhill-nerode",
-       "minutes": 35,
-       "pyq": [
-        "toc/regular"
-       ],
-       "pyqs": 1
+       "id": "pumping-lemma-regular",
+       "title": "Pumping lemma",
+       "href": "/courses/toc/skill/pumping-lemma-regular"
+      },
+      {
+       "id": "string-operations",
+       "title": "Language operations",
+       "href": "/courses/toc/skill/string-operations"
       }
      ],
      "zone": 2,
@@ -2632,29 +2615,37 @@
      ]
     },
     {
-     "id": "z4",
+     "id": "07-pushdown-automata",
      "title": "Pushdown automata",
-     "written": false,
+     "written": true,
      "lessons": [
       {
-       "id": "pushdown-automata",
-       "title": "Pushdown automata",
-       "href": "/courses/toc/skill/pushdown-automata"
+       "id": "pda",
+       "title": "Read, run and design a PDA",
+       "href": "/courses/toc/pda",
+       "minutes": 45,
+       "pyq": [
+        "toc/cfg",
+        "toc/regular"
+       ],
+       "pyqs": 15
       },
       {
-       "id": "dpda-dcfl",
-       "title": "DPDAs & DCFLs",
-       "href": "/courses/toc/skill/dpda-dcfl"
+       "id": "cfg-and-pda",
+       "title": "From grammar to machine, and back",
+       "href": "/courses/toc/cfg-and-pda",
+       "minutes": 25
       },
       {
-       "id": "cfl-closure",
-       "title": "CFL closure",
-       "href": "/courses/toc/skill/cfl-closure"
-      },
-      {
-       "id": "pumping-lemma-cfl",
-       "title": "Pumping for CFLs",
-       "href": "/courses/toc/skill/pumping-lemma-cfl"
+       "id": "dpda",
+       "title": "Deterministic PDA and guessing",
+       "href": "/courses/toc/dpda",
+       "minutes": 30,
+       "pyq": [
+        "toc/cfg",
+        "toc/tm"
+       ],
+       "pyqs": 14
       }
      ],
      "zone": 4,

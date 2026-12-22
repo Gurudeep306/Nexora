@@ -1,0 +1,35 @@
+{
+ "kind": "pushdown",
+ "title": "A grammar runs on a stack",
+ "hint": "The read part plus the stack is always the current line of the derivation.",
+ "show": "grammar",
+ "picks": [
+  {
+   "name": "Pairs",
+   "rules": "S -> aSb | ab",
+   "tries": [
+    "aabb",
+    "aaabbb",
+    "aab"
+   ]
+  },
+  {
+   "name": "Brackets",
+   "rules": "S -> (S)S | ε",
+   "tries": [
+    "()()",
+    "(())",
+    "(()"
+   ]
+  },
+  {
+   "name": "Sums",
+   "rules": "E -> T+E | T; T -> a | (E)",
+   "tries": [
+    "a+a",
+    "(a+a)",
+    "a+"
+   ]
+  }
+ ]
+}

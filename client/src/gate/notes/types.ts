@@ -4,7 +4,7 @@
   AST: nothing is HTML except KaTeX output, which the reader renders itself.
 */
 import type { VizSpec } from '@/viz/schema'
-import type { MachineSpec } from '@/motion/automata/spec'
+import type { FigureSpec } from '@/motion/figures'
 import type { StringsSpec } from '@/motion/strings/spec'
 import type { PatternSpec } from '@/motion/regular/spec'
 
@@ -182,7 +182,7 @@ export interface LessonPayload {
   chapter: { id: string; n: number; title: string }
   practice: Record<string, PracticeQuestion>
   viz: Record<string, VizSpec>
-  machines?: Record<string, MachineSpec>
+  machines?: Record<string, FigureSpec>
   strings?: Record<string, StringsSpec>
   patterns?: Record<string, PatternSpec>
   prev: { id: string; title: string; chapter: string } | null

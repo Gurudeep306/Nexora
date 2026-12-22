@@ -11,8 +11,8 @@ import type { VizSpec } from '@/viz/schema'
 import '@/viz/viz.css'
 import { VizScene } from '@/viz/VizScene'
 import { buildFrames, pickLayout } from '@/viz/frames'
-import { MachineFigure } from '@/motion/automata/MachineFigure'
-import type { MachineSpec } from '@/motion/automata/spec'
+import { FigureByKind } from '@/motion/FigureByKind'
+import type { FigureSpec } from '@/motion/figures'
 import { StringsFigure } from '@/motion/strings/StringsFigure'
 import type { StringsSpec } from '@/motion/strings/spec'
 import { PatternFigure } from '@/motion/regular/PatternFigure'
@@ -64,11 +64,11 @@ export default function VizLab() {
 }
 
 function MachineLab({ path }: { path: string }) {
-  const [specs, setSpecs] = useState<[string, MachineSpec][]>([])
+  const [specs, setSpecs] = useState<[string, FigureSpec][]>([])
   useEffect(() => {
     const [subject, name] = path.split('/')
     const keys = Object.keys(MACHINES).filter((k) => k.includes(`/gate-notes/${subject}/machines/`) && (!name || name.split(',').some((n) => k.endsWith(`/${n}.json`))))
-    Promise.all(keys.sort().map(async (k) => [k.split('/').pop()!.replace('.json', ''), (await MACHINES[k]()) as MachineSpec] as [string, MachineSpec])).then(setSpecs)
+    Promise.all(keys.sort().map(async (k) => [k.split('/').pop()!.replace('.json', ''), (await MACHINES[k]()) as FigureSpec] as [string, FigureSpec])).then(setSpecs)
   }, [path])
   return (
     <main className="mx-auto grid max-w-3xl gap-12 p-4">
@@ -76,7 +76,9 @@ function MachineLab({ path }: { path: string }) {
       {specs.map(([name, spec]) => (
         <section key={name} data-machine={name} className="min-w-0">
           <h2 className="mb-3">{spec.title}</h2>
-          <MachineFigure spec={spec} />
+          <Suspense fallback={null}>
+            <FigureByKind spec={spec} />
+          </Suspense>
         </section>
       ))}
     </main>

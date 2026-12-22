@@ -690,11 +690,11 @@ function compilePractice(file, raw, list, ctx) {
 /* ── The build ───────────────────────────────────────────────────────── */
 
 async function loadTools() {
-  let parse, parseYaml, validateVizSpec, machineSpecProblems, stringsSpecProblems, patternSpecProblems, katex, iconNames;
+  let parse, parseYaml, validateVizSpec, figureProblems, stringsSpecProblems, patternSpecProblems, katex, iconNames;
   try {
     ({ parseMarkdown: parse, parseYaml } = await import(pathToFileURL(path.join(CLIENT, "scripts", "notes-parse.mjs")).href));
     ({ validateVizSpec } = await import(pathToFileURL(path.join(CLIENT, "src", "viz", "schema.ts")).href));
-    ({ machineSpecProblems } = await import(pathToFileURL(path.join(CLIENT, "src", "motion", "automata", "spec.ts")).href));
+    ({ figureProblems } = await import(pathToFileURL(path.join(CLIENT, "src", "motion", "figures.ts")).href));
     ({ stringsSpecProblems } = await import(pathToFileURL(path.join(CLIENT, "src", "motion", "strings", "spec.ts")).href));
     ({ patternSpecProblems } = await import(pathToFileURL(path.join(CLIENT, "src", "motion", "regular", "spec.ts")).href));
     iconNames = new Set((await import(pathToFileURL(path.join(CLIENT, "src", "components", "icon", "names.ts")).href)).ICON_NAMES);
@@ -706,7 +706,7 @@ async function loadTools() {
   } catch {
     katex = null;
   }
-  return { parse, parseYaml, validateVizSpec, machineSpecProblems, stringsSpecProblems, patternSpecProblems, katex, iconNames };
+  return { parse, parseYaml, validateVizSpec, figureProblems, stringsSpecProblems, patternSpecProblems, katex, iconNames };
 }
 
 function loadBank(file) {
@@ -1116,7 +1116,7 @@ function loadSubject(dir, id, ctx) {
     }
     const j = readJson(file, report);
     if (!j) continue;
-    const problems = ctx.machineSpecProblems(j.value);
+    const problems = ctx.figureProblems(j.value);
     for (const p of problems) report.error(file, 1, `machine: ${p}`);
     if (!problems.length) subject.machines.set(mm[1], j.value);
   }
