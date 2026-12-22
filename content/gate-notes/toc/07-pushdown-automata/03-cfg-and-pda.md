@@ -64,7 +64,7 @@ Write the machine for $S \to aSa \mid bSb \mid c$, and run `aca`.
 `a, a/ε`, `b, b/ε` and `c, c/ε`
 :::
 
-:::step{why="Write the stack with the top first."}
+:::step{why="The machine always works on the top, so the stack is written with its top first."}
 S, aSa, Sa, ca, a, empty
 :::
 

@@ -189,7 +189,7 @@ must be true at the end.
 Each a pushes X. Each b changes nothing. Each c pops X. The states force the order a, b, c, with at
 least one of each, and the machine accepts when only Z is left.
 
-:::step{why="Turn each letter into a slope."}
+:::step{why="A push raises the stack, a pop lowers it, and no change keeps it flat."}
 Up on a, flat on b, down on c.
 :::
 

@@ -363,7 +363,7 @@ Three signs settle most grammars: a rule with the same variable at both ends (`S
 `aa` comes from `aS` and from `Sa`. Two trees.
 :::
 
-:::step{why="Now forget the grammar and look at the strings."}
+:::step{why="The language is about the strings, not about the grammar that makes them."}
 One or more a's: $a^+$.
 :::
 
@@ -631,7 +631,7 @@ Is $\{a^n b^n \mid n \ge 1\} \cup \{a^{2n} b^n \mid n \ge 1\}$ inherently ambigu
 $n$ or $2n$ a's before $n$ b's: never both.
 :::
 
-:::step{why="Write one grammar for each part and choose at the start."}
+:::step{why="The two parts share no string, so one choice at the start fits each string."}
 `S → X |⁠ Y`, `X → aXb |⁠ ab`, `Y → aaYb |⁠ aab`. One tree per string.
 :::
 

@@ -116,7 +116,7 @@ On a ∅, on b $\{q\}$. ∅ goes to ∅.
 ::::example{#ex-all-four view="row" level="gate" title="Two states, all four sets" adds="the limit 2ⁿ is really reached" depth="quick"}
 p →(a) q, q →(b) p, q →(b) q. Start p, only q accepts. How many states has the minimal DFA?
 
-:::step{why="Build the rows as they appear."}
+:::step{why="Only sets that some row leads to need a row of their own."}
 $\{p\}$: a $\{q\}$, b ∅. $\{q\}$: a ∅, b $\{p, q\}$. $\{p, q\}$: a $\{q\}$, b $\{p, q\}$.
 :::
 
