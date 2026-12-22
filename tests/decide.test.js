@@ -23,6 +23,7 @@ async function cases() {
   for (const e of [[4, 108, 8], [36, 0, 8], [5, 8, 0], [0, 0, 0], [0, 0, 4], [1, 0, 0], [4, 0, 0], [8, 9, 999], [997, 4, 4], [900, 0, 0], [180, 4, 4], [999, 999, 999], [512, 4, 1], [100, 100, 100], [54, 540, 108]]) out.push([`code ${e}`, S.codeFrames(e)]);
   for (let n = 0; n <= 999; n += 7) out.push([`code ${n}`, S.codeFrames([4, n, n])]);
   for (const a of ['halts', 'loops']) {
+    for (const mode of ['copy', 'print']) out.push([`halt ${a} ${mode}`, S.haltFrames(a, mode)]);
     out.push([`halt ${a}`, S.haltFrames(a)], [`assemble ${a}`, S.assembleFrames(a)]);
     for (let n = 1; n <= 6; n++) out.push([`turns ${a} ${n}`, S.turnFrames(a, n)]);
   }
