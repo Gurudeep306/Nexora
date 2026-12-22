@@ -793,6 +793,8 @@ export class Tracer {
   private hasOut = false
   /** Hard stop so a bad input can never hang the page. */
   limit = 2500
+  /** Draw the variables as boxes on the stage (a dry run), not only beside the code. */
+  varsOnStage = false
 
   array(id: string, values: Scalar[], opts?: ConstructorParameters<typeof TArray>[2]) {
     const a = new TArray(id, values, opts)
@@ -867,7 +869,7 @@ export class Tracer {
     this.vars = next
     const structures: Structure[] = this.live.map((s) => s.snap())
     if (Object.keys(next).length) {
-      const v: VarsState = { kind: 'vars', id: '__vars', vars: { ...next }, changed, prev: was }
+      const v: VarsState = { kind: 'vars', id: '__vars', vars: { ...next }, changed, prev: was, ...(this.varsOnStage ? { onStage: true } : {}) }
       structures.push(v)
     }
     if (this.hasOut) {
