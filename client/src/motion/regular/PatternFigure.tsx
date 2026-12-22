@@ -9,10 +9,10 @@ import { Figure } from '../Figure.tsx'
 import type { Lesson } from '../model.ts'
 import { RunRow } from '../automata/RunRow.tsx'
 import type { Machine } from '../automata/machine.ts'
-import { FORMS, METERS, SOURCES, type PatternFrame } from './frames.ts'
+import { ENDLESS, FORMS, METERS, SIEVES, SOURCES, type PatternFrame } from './frames.ts'
 import { PatternStage } from './PatternStage.tsx'
 import { languageOf } from './rules.ts'
-import { BINS, framesOf, GAME, GRID, mostP, needsWord, symbolsOf, type PatternSpec, type Scene } from './spec.ts'
+import { BINS, framesOf, GAME, GRID, TILES, mostP, needsWord, symbolsOf, type PatternSpec, type Scene } from './spec.ts'
 import { Choice, Stepper } from './Controls.tsx'
 import { CutTask } from './CutTask.tsx'
 import { SeparateTask } from './SeparateTask.tsx'
@@ -32,7 +32,7 @@ export function PatternFigure({ spec }: { spec: PatternSpec }) {
 }
 
 /** Scenes whose finished picture says more than their start open on the last step. */
-const RESTS_AT_END: Scene['scene'][] = ['pile', 'edit', 'limit', 'meter', 'band', 'pair', 'numbers', 'swallow', 'game', 'survive', 'bins', 'grid', 'lengths']
+const RESTS_AT_END: Scene['scene'][] = ['pile', 'edit', 'limit', 'meter', 'band', 'pair', 'numbers', 'swallow', 'game', 'survive', 'bins', 'grid', 'lengths', 'sieve', 'mix', 'tiles', 'endless']
 
 function Shown({ spec }: { spec: PatternSpec & Scene }) {
   const [scene, setScene] = useState<Scene>(spec)
@@ -129,6 +129,16 @@ function Vary({ scene: s, onChange }: { scene: Scene; onChange: (s: Scene) => vo
         return <Choice label="The language" value={s.language} options={named(BINS, (k) => languageOf(k).name)} onChange={(language) => onChange({ ...s, language })} />
       case 'grid':
         return <Choice label="The language" value={s.language} options={named(GRID, (k) => languageOf(k).name)} onChange={(language) => onChange({ ...s, language })} />
+      case 'sieve':
+        return <Choice label="The language" value={s.hard} options={named(Object.keys(SIEVES) as (keyof typeof SIEVES)[], (k) => SIEVES[k].name)} onChange={(hard) => onChange({ ...s, hard })} />
+      case 'mix':
+        return <Choice label="The operation" value={s.op} options={[['union', 'Union'], ['intersection', 'Intersection'], ['product', 'Concatenation'], ['star', 'Star']]} onChange={(op) => onChange({ ...s, op })} />
+      case 'tiles':
+        return <Choice label="The lengths" value={s.lengths} options={named(TILES, (k) => k.replaceAll(',', ', '))} onChange={(lengths) => onChange({ ...s, lengths })} />
+      case 'letters':
+        return <Choice label="The operation" value={s.op} options={[['image', 'Replace letters'], ['preimage', 'Replace backwards'], ['quotient', 'Cut off an ending']]} onChange={(op) => onChange({ ...s, op })} />
+      case 'endless':
+        return <Choice label="The machine" value={s.loop} options={named(Object.keys(ENDLESS) as (keyof typeof ENDLESS)[], (k) => ENDLESS[k].name)} onChange={(loop) => onChange({ ...s, loop })} />
       default:
         return null
     }

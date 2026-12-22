@@ -117,3 +117,24 @@ export function fits(form: Form, s: string, k: number): boolean {
 }
 /** Every |w| that fits, longest first. */
 export const widths = (form: Form, s: string) => Array.from({ length: Math.floor((s.length - 1) / 2) }, (_, i) => i + 1).filter((k) => fits(form, s, k)).reverse()
+
+/* ------------------------------------------------- sets of lengths (aⁿ) */
+
+const gcd = (a: number, b: number): number => (b ? gcd(b, a % b) : a)
+/** Lengths 0..upto of the strings in {aⁿ : n in list}*. */
+export function starLengths(list: number[], upto: number): number[] {
+  const on = [true]
+  for (let n = 1; n <= upto; n++) on[n] = list.some((k) => k > 0 && k <= n && on[n - k])
+  return on.flatMap((v, n) => (v ? [n] : []))
+}
+/** From some length on, exactly the multiples of `step` are in: the tail before that, and the states of the smallest DFA. */
+export function starLoop(list: number[]): { step: number; tail: number; states: number; lastGap: number | null } {
+  const step = list.reduce(gcd)
+  const far = 2 * Math.max(...list) ** 2
+  const has = new Set(starLengths(list, far + step))
+  let tail = far
+  while (tail > 0 && has.has(tail - 1) === has.has(tail - 1 + step)) tail--
+  let lastGap: number | null = null
+  for (let n = 0; n <= far; n += step) if (!has.has(n)) lastGap = n
+  return { step, tail, states: tail + step, lastGap }
+}

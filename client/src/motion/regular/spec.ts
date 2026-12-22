@@ -4,7 +4,7 @@
   the check that refuses a bad file, and the way from a file to its steps.
   Guide: docs/ui/regular-figures.md.
 */
-import { bandFrames, binFrames, DOTS, editFrames, FORMS, gameFrames, gridFrames, lengthFrames, limitFrames, METERS, meterFrames, numberFrames, pairFrames, pileFrames, plateFrames, regionFrames, SOURCES, surviveFrames, swallowFrames, type Edit, type Loop, type Meter, type Numbers, type Pair, type PatternFrame, type Pieces, type Plate, type Source } from './frames.ts'
+import { ENDLESS, SIEVES, endlessFrames, letterFrames, mixFrames, sieveFrames, tileFrames, type Endless, type Lengths, type Letters, type Mix, type Sieve, bandFrames, binFrames, DOTS, editFrames, FORMS, gameFrames, gridFrames, lengthFrames, limitFrames, METERS, meterFrames, numberFrames, pairFrames, pileFrames, plateFrames, regionFrames, SOURCES, surviveFrames, swallowFrames, type Edit, type Loop, type Meter, type Numbers, type Pair, type PatternFrame, type Pieces, type Plate, type Source } from './frames.ts'
 import { LANGUAGES, languageOf, separator, type Form, type LanguageId } from './rules.ts'
 
 export type Scene =
@@ -23,6 +23,11 @@ export type Scene =
   | { scene: 'survive' }
   | { scene: 'bins'; language: LanguageId }
   | { scene: 'grid'; language: LanguageId }
+  | { scene: 'sieve'; hard: Sieve }
+  | { scene: 'mix'; op: Mix }
+  | { scene: 'tiles'; lengths: Lengths }
+  | { scene: 'letters'; op: Letters }
+  | { scene: 'endless'; loop: Endless }
 export interface SortItem {
   /** The language, in words or symbols (plain text). */
   text: string
@@ -67,6 +72,11 @@ export function framesOf(s: Scene, word: string): PatternFrame[] {
     case 'survive': return surviveFrames(word)
     case 'bins': return binFrames(s.language, word)
     case 'grid': return gridFrames(s.language)
+    case 'sieve': return sieveFrames(s.hard)
+    case 'mix': return mixFrames(s.op)
+    case 'tiles': return tileFrames(s.lengths)
+    case 'letters': return letterFrames(s.op)
+    case 'endless': return endlessFrames(s.loop)
   }
 }
 
@@ -74,6 +84,9 @@ export function framesOf(s: Scene, word: string): PatternFrame[] {
 export const GAME: LanguageId[] = ['anbn', 'palindromes', 'squares', 'even-length']
 export const BINS: LanguageId[] = ['even-a', 'ends-ab', 'length-3']
 export const GRID: LanguageId[] = ['anbn', 'a-at-least-b', 'same-mod-3']
+export const MIXES: Mix[] = ['union', 'intersection', 'product', 'star']
+export const TILES: Lengths[] = ['3,5', '4,7', '4,6', '6,9', '6,10,15']
+export const LETTERS: Letters[] = ['image', 'preimage', 'quotient']
 /** Largest p the reader can set: a string longer than this does not fit a phone. */
 export const mostP = (id: LanguageId) => (id === 'squares' ? 3 : 4)
 
@@ -93,6 +106,11 @@ const FIELDS: Record<Scene['scene'], Record<string, (v: unknown) => boolean>> = 
   survive: {},
   bins: { language: (v) => BINS.includes(v as LanguageId) },
   grid: { language: (v) => GRID.includes(v as LanguageId) },
+  sieve: { hard: (v) => (v as string) in SIEVES },
+  mix: { op: (v) => MIXES.includes(v as Mix) },
+  tiles: { lengths: (v) => TILES.includes(v as Lengths) },
+  letters: { op: (v) => LETTERS.includes(v as Letters) },
+  endless: { loop: (v) => (v as string) in ENDLESS },
 }
 const isStr = (v: unknown, max: number) => typeof v === 'string' && v.trim().length > 0 && v.length <= max
 

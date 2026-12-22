@@ -158,6 +158,39 @@ Only **(ii)** is true.
 :::practice{id="nx-toc-05-03-q05" view="row" title="Which claims about the lemma hold?" depth="quick"}
 :::
 
+## Empty, finite or infinite?
+
+**Spot it:** “a DFA with $n$ states accepts a string of length…”, “is $L$ infinite?”
+
+The same loop answers this too. A language is infinite when an accepted string can use a loop.
+
+:::pattern{#fig-endless spec="toc-05-endless" depth="quick"}
+:::
+
+**Rule:** for a DFA with $n$ states, $L$ is not empty exactly when some accepted string is **shorter than**
+$n$. $L$ is infinite exactly when some accepted string has length $n$ to $2n - 1$.
+
+::::example{#ex-endless level="gate" title="Read the lengths" depth="quick"}
+A DFA with 4 states accepts exactly one string of length 3 and no string of length 4, 5, 6 or 7. Is $L$ finite? How long is its longest string?
+
+:::step{why="Here n is 4. Test the lengths 4 to 7."}
+None is accepted, so $L$ is finite.
+:::
+
+:::step{why="In a finite language no accepted string has n or more symbols."}
+The longest possible length is 3, and one such string is accepted.
+:::
+
+:::answer
+**Finite**, and the longest string has length 3.
+:::
+::::
+
+:::practice{id="nx-toc-05-03-q06" view="row" title="A long string in an infinite language" depth="quick"}
+:::
+:::practice{id="nx-toc-05-03-q07" view="row" title="Four claims about lengths" depth="quick"}
+:::
+
 ## Your turn
 
 Now sit on the other side. For which language can you save the string?
@@ -177,6 +210,12 @@ Let the lengths be $f, f+s, f+2s, \ldots$ with $s \ge 1$. The string of length $
 Now let $p \ge \max(f+1, s)$. Every tested string has length at least $f + s$, and $|y| = s$ is legal and works.
 :::
 
+:::proof{#why-lengths of="the length tests" depth="deep"}
+**Not empty.** The shortest accepted string visits no state twice. Otherwise cut out the loop and get a shorter one. So it has fewer than $n$ symbols.
+
+**Infinite.** A string of length at least $n$ contains a loop, and repeating the loop gives endlessly many. The other way round, take the shortest accepted string of length at least $n$. If it had $2n$ or more symbols, remove one loop from its first $n$ symbols. At most $n$ symbols go, so at least $n$ stay: a shorter one, which cannot be.
+:::
+
 :::summary{#summary title="On one screen" depth="quick"}
 - Opponent: $p$ and the cut. You: $s$ and $i$.
 - Pick $s$ whose first $p$ symbols are one letter.
@@ -184,4 +223,5 @@ Now let $p \ge \max(f+1, s)$. Every tested string has length at least $f + s$, a
 - You must beat every cut, not one.
 - Smallest $p$ for one loop: $\max(f + 1, s)$. Every larger $p$ works.
 - Failing proves “not regular”. Passing proves nothing.
+- $n$ states: infinite exactly when a length from $n$ to $2n-1$ is accepted.
 :::

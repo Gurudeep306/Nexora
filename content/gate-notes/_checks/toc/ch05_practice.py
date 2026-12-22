@@ -1,5 +1,7 @@
 """Chapter 5: every practice answer worked out from the words of the question."""
+import itertools
 import os
+import re
 import sys
 
 sys.path.insert(0, os.path.dirname(__file__))
@@ -181,6 +183,79 @@ lists = {"A": (lambda i: "1" * i, lambda i, j: "1" * i), "B": (lambda i: "0" * i
 got["04-q04"] = "".join(l for l, (p, e) in lists.items() if not refused(lambda: not_regular(L, p, e)))
 by5 = lambda w: val(w) % 5 == 0
 got["04-q05"] = next(len(z) for z in words(B, 6) if by5("1" + z) != by5("11" + z))
+
+# 03 ─ the length tests
+def window(n):
+    """Over every one-letter DFA with n states: the largest "shortest accepted length >= n"."""
+    worst = 0
+    for back in range(n):  # a tail and a loop back to state `back`
+        for bits in range(1, 2 ** n):
+            at = lambda k: k if k < n else back + (k - back) % (n - back)
+            lens = [k for k in range(3 * n) if bits >> at(k) & 1]
+            assert min(lens) < n
+            long = [k for k in lens if k >= n]
+            assert not long or min(long) <= 2 * n - 1
+            worst = max([worst, *long[:1]])
+    return worst
+
+
+got["03-q06"] = window(6)
+assert all(window(n) == 2 * n - 1 for n in range(1, 9))
+ring = [k for k in range(40) if k % 6 == 5]  # refutes C: endless, nothing of length 6
+assert 6 not in ring and len(ring) > 3
+got["03-q07"] = ["A", "B", "D"]  # A, B and D are proved over all small DFAs in ch05_lessons.py
+
+# 05 ─ shortcuts
+twice = lambda w: w.count("a") == 2 * w.count("b")
+left = {"A": lambda w: True, "B": lambda w: blocks(w, AB) is not None, "C": lambda w: re.fullmatch("(aab)*", w) is not None, "D": lambda w: set(w) <= {"a"}}
+regular(lambda w: twice(w) and left["C"](w), "(aab)*", AB, 11)
+regular(lambda w: twice(w) and left["D"](w), "", AB, 11)
+not_regular(lambda w: twice(w) and left["B"](w), lambda i: "aa" * i, lambda i, j: "b" * i)
+assert all(left["A"](w) for w in words(AB, 5))  # A keeps the mixed order: no simpler than before
+got["05-q01"] = "B"
+got["05-q02"] = ["A", "C"]  # B falls to R = ∅ and D to R = Σ*, both for L = aⁿbⁿ
+anbn = on_blocks(AB, lambda n, m: n == m)
+not_regular(anbn, lambda i: "a" * i, lambda i, j: "b" * i)
+got["05-q03"] = ["A", "B", "C"]  # the three pairs are checked in ch05_lessons.py; D is closure under complement
+glue = lambda tail: (lambda w: any(anbn(w[:i]) and re.fullmatch(tail, w[i:]) for i in range(len(w) + 1)))
+regular(glue("[ab]*"), "[ab]*", AB, 10)
+not_regular(glue("b*"), lambda i: "a" * (i + 1), lambda i, j: "b" * (i + 1))
+not_regular(lambda w: glue("a*")(w) and re.fullmatch("a*b+", w), lambda i: "a" * (i + 1), lambda i, j: "b" * (i + 1))
+not_regular(glue(""), lambda i: "a" * i, lambda i, j: "b" * i)
+got["05-q04"] = "B"
+
+
+def lengths(parts, top):
+    on = [True]
+    for n in range(1, top + 1):
+        on.append(any(k <= n and on[n - k] for k in parts))
+    return on
+
+
+on = lengths([4, 7], 400)
+got["05-q05"] = len({tuple(on[n:n + 100]) for n in range(200)})
+on = lengths([6, 10], 400)
+got["05-q06"] = max(n for n in range(0, 400, 2) if not on[n])
+assert all(on[n] for n in range(16, 400, 2))
+for parts in itertools.chain.from_iterable(itertools.combinations(range(1, 11), r) for r in (1, 2, 3, 4)):
+    on, k = lengths(parts, 300), min(parts)
+    assert all(not on[n] or on[n + k] for n in range(300 - k)) and all(on[n] == on[n + k] for n in range(150, 250))
+got["05-q07"] = "A"
+swap = lambda h, w: "".join(h[c] for c in w)
+got["05-q08"] = size(AB, lambda w: swap({"a": "11", "b": "0"}, w).count("1") % 4 == 0)
+images = {"A": ("0", "1"), "B": ("0", ""), "C": ("0", "0"), "D": ("01", "0")}
+shapes = {"B": "0*", "C": "(00)*"}
+got["05-q09"] = []
+for l, (x, y) in images.items():
+    L = lambda w: any(w == x * n + y * n for n in range(len(w) + 1))
+    if l in shapes:
+        regular(L, shapes[l], B, 11)
+        got["05-q09"].append(l)
+    else:
+        not_regular(L, lambda i: x * (i + 1) + y, lambda i, j: y * i)
+cut = lambda w: any(re.fullmatch("a*ba*", w + "a" * k + "b") for k in range(4))
+regular(cut, "a*", AB, 9)
+got["05-q10"] = "A"
 
 assert set(got) == set(P), set(got) ^ set(P)
 for k, v in got.items():

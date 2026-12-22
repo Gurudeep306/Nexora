@@ -1,12 +1,16 @@
-"""Chapter 5: the rules, tables, worked examples and written-out figures of the four lessons."""
+"""Chapter 5: the rules, tables, worked examples and written-out figures of the five lessons."""
+import functools
+import itertools
 import json
+import math
 import os
+import re
 import sys
 
 sys.path.insert(0, os.path.dirname(__file__))
 from _lib05 import (blocks, count_of, cuts, is_prime, is_square, not_regular, on_blocks, pumpable,
                     regular, rev, smallest_length, survives, works_as_length)
-from toclib import ROOT, agree, figure, product_of, smallest, words
+from toclib import ROOT, Fsm, agree, dfa, figure, product_of, smallest, words
 
 B, AB = "01", "ab"
 size = lambda alphabet, rule, **k: len(smallest(alphabet, rule, **k).delta)
@@ -18,6 +22,32 @@ splits = lambda w: ((w[:i], w[i:j], w[j:]) for i in range(len(w) + 1) for j in r
 LS = [smallest(AB, r) for r in (
     lambda w: w.endswith("b") and w.count("b") == 1, lambda w: w.count("a") % 3 == 1,
     lambda w: "aba" in w, lambda w: w[:1] == "a" and w[-1:] == "b", lambda w: w in ("ab", "bba"))]
+
+
+def walk(m, q, w):
+    """The states of m after reading w from q."""
+    at = {q}
+    for c in w:
+        at = {t for p in at for t in m.delta[p].get(c, ())}
+    return at
+
+
+def image_has(m, h, w):
+    """Is w in h(L(m))? Search over (state, symbols of w already written)."""
+    seen, todo = {(m.start, 0)}, [(m.start, 0)]
+    while todo:
+        q, i = todo.pop()
+        if i == len(w) and q in m.accept:
+            return True
+        for c in AB:
+            if w.startswith(h[c], i):
+                for t in m.delta[q][c]:
+                    n = (t, i + len(h[c]))
+                    if n not in seen:
+                        seen.add(n)
+                        todo.append(n)
+    return False
+
 
 # ── Figures written out by hand ─────────────────────────────────────────────
 agree(figure("toc-05-loop"), lambda w: w.endswith("ab"))
@@ -168,4 +198,109 @@ pal = lambda w: w == rev(w)
 not_regular(pal, lambda i: "a" * i + "b", lambda i, j: "a" * i)
 not_regular(anbn, lambda i: "a" * i, lambda i, j: "b" * i)
 assert size(AB, on_blocks(AB, lambda n, m: (n - m) % 3 == 0), look=5) == 7
+
+# ── Lesson 3: the length tests ──────────────────────────────────────────────
+def useful_loop(m):
+    """Straight from the picture: a loop on a state that is reached and can still finish."""
+    step = lambda q: {next(iter(t)) for t in m.delta[q].values()}
+    def far(qs):
+        seen, todo = set(), list(qs)
+        while todo:
+            for t in step(todo.pop()):
+                if t not in seen:
+                    seen.add(t)
+                    todo.append(t)
+        return seen
+    reached = far([m.start]) | {m.start}
+    return any(q in far([q]) and (far([q]) & set(m.accept)) for q in reached)
+
+
+def all_dfas(n):
+    """Every DFA over {a, b} with states 0..n-1 and start 0."""
+    for t in itertools.product(range(n), repeat=2 * n):
+        for bits in range(2 ** n):
+            yield dfa(AB, "0", {str(q) for q in range(n) if bits >> q & 1}, {str(q): f"{t[2 * q]} {t[2 * q + 1]}" for q in range(n)})
+
+
+for n in (1, 2, 3):
+    for m in all_dfas(n):
+        lens = {len(w) for w in words(AB, 2 * n - 1) if m.accepts(w)}
+        endless = useful_loop(m)
+        assert endless == any(n <= k for k in lens)
+        assert not endless or any(k < n for k in lens)
+        # not empty exactly when something shorter than n is accepted: every accepting state reached says so
+        reached, todo = {"0"}, ["0"]
+        while todo:
+            for t in m.delta[todo.pop()].values():
+                for q in set(t) - reached:
+                    reached.add(q)
+                    todo.append(q)
+        assert bool(reached & set(m.accept)) == any(k < n for k in lens)
+
+# ── Lesson 5 ────────────────────────────────────────────────────────────────
+number = lambda c: (lambda w: w.count(c))
+na, nb = number("a"), number("b")
+ordered = lambda w: blocks(w, AB) is not None
+# fig-sieve and ex-sieve: what falls through is what the page says, and it is not regular
+sieves = [(lambda w: na(w) == nb(w), ordered, lambda n: "a" * n + "b" * n),
+          (lambda w: not (ordered(w) and na(w) != nb(w)), ordered, lambda n: "a" * n + "b" * n),
+          (lambda w: double(w), lambda w: nb(w) == 2 and w.endswith("b"), lambda n: "a" * n + "b" + "a" * n + "b"),
+          (lambda w: na(w) == 3 * nb(w), ordered, lambda n: "a" * 3 * n + "b" * n)]
+for hard, sieve, form in sieves:
+    size(AB, sieve)
+    both = lambda w: hard(w) and sieve(w)
+    assert {w for w in words(AB, 10) if both(w)} == {form(n) for n in range(11) if len(form(n)) <= 10}
+not_regular(anbn, lambda i: "a" * i, lambda i, j: "b" * i)
+not_regular(lambda w: double(w) and nb(w) == 2 and w.endswith("b"), lambda i: "a" * i + "b", lambda i, j: "a" * i + "b")
+not_regular(on_blocks(AB, lambda n, m: n == 3 * m), lambda i: "a" * 3 * i, lambda i, j: "b" * i)
+
+# fig-mix and ex-mix
+assert [w for w in words(AB, 10) if anbn(w) and anbn(rev(w))] == [""]
+hard = [n for n in range(400) if not is_square(n)]
+assert {x + y for x in hard for y in hard if x + y < 400} == set(range(4, 400))
+assert all(not is_square(n - 2) or not is_square(n - 3) for n in range(4, 5000))
+sums = lambda parts, top: {n for n, on in enumerate(functools.reduce(
+    lambda on, n: on + [any(k <= n and on[n - k] for k in parts)], range(1, top + 1), [True])) if on}
+assert sums([n for n in range(2, 60) if is_prime(n)], 59) == {0, *range(2, 60)}
+assert all(any(anbn(w[:i]) for i in range(len(w) + 1)) for w in words(AB, 8))
+
+
+def star_states(parts):
+    """Smallest DFA of (a^x + a^y + …)* from the definition: distinct futures, looked at far enough."""
+    top = 2 * max(parts) ** 2
+    on = sums(parts, 2 * top)
+    return len({tuple(n + k in on for k in range(top)) for n in range(top)})
+
+
+# the rule, its gap and the numbers of the figure and of ex-tiles
+for x in range(2, 13):
+    for y in range(x + 1, 13):
+        g = math.gcd(x, y)
+        if y % x:
+            assert star_states([x, y]) == (x - g) * (y - g) // g + 1, (x, y)
+            assert max(set(range(0, 2 * x * y, g)) - sums([x, y], 2 * x * y)) == x * y // g - x - y
+        else:
+            assert star_states([x, y]) == x
+assert [star_states(p) for p in ([3, 5], [4, 7], [4, 6], [6, 9], [6, 10, 15], [6, 8])] == [9, 19, 5, 7, 31, 13]
+assert max(set(range(0, 200, 2)) - sums([6, 8], 200)) == 10
+
+# replaced letters and quotients, on machines: the closure facts, then the figure
+for L in LS:
+    for h in ({"a": "ba", "b": "b"}, {"a": "", "b": "ab"}, {"a": "bb", "b": "a"}):
+        put = lambda w: "".join(h[c] for c in w)
+        moved = Fsm(AB, L.start, L.accept, {q: {c: walk(L, q, h[c]) for c in AB} for q in L.delta})
+        agree(moved, lambda w: L.accepts(put(w)), 7)
+        # a word of h(L) of length k has a source of length at most k(|Q| + 1) + |Q|: search by state instead
+        size(AB, lambda w: image_has(L, h, w), look=5, verify=7)
+    for R in LS:
+        ends = {q for q in L.delta if any(R.accepts(z) and walk(L, q, z) & set(L.accept) for z in words(AB, 8))}
+        cut = Fsm(AB, L.start, ends, L.delta)
+        agree(cut, lambda w: any(R.accepts(z) and L.accepts(w + z) for z in words(AB, 8)), 4)
+fig = {"a": "01", "b": "1"}
+swap = lambda h, w: "".join(h[c] for c in w)
+assert {swap(fig, "a" * n + "b") for n in range(5)} == {w for w in words(B, 9) if re.fullmatch("(01)*1", w)}
+regular(lambda w: any(re.fullmatch("a*ba", w + "a" * k) for k in range(3)), "a*b|a*ba", AB, 9)
+assert {swap({"a": "a", "b": ""}, "a" * n + "b" * n) for n in range(9)} == {"a" * n for n in range(9)}
+agree(figure("toc-05-try-preimage"), lambda w: swap({"a": "11", "b": "1"}, w).count("1") % 3 == 0)
+assert figure("toc-05-try-preimage").size() == 3
 print("chapter 5 lessons agree")
