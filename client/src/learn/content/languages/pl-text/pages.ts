@@ -1,0 +1,240 @@
+import type { Page } from '@/learn/types'
+
+/*
+ * Characters and strings, in the seven-beat format (../AUTHORING.md): the
+ * shared words. Everything written in a language is in in/<language>.ts.
+ */
+
+const chars: Page = {
+  id: 'chars',
+  title: 'Letters are numbers',
+  summary: 'How a letter is stored, and how to get the next one.',
+  minutes: 8,
+  blocks: [
+    { t: 'viz', algo: 'pl-text-codes', caption: 'Type your own word and watch its numbers.' },
+    { t: 'syntax', id: 'code', title: 'The number behind a letter' },
+    {
+      t: 'bridge',
+      id: 'characters',
+      title: 'Characters in another language',
+      rows: [
+        { id: 'type', name: 'The type' },
+        { id: 'quote', name: 'One letter' },
+        { id: 'code', name: 'Letter to number' },
+        { id: 'next', name: 'The next letter' },
+      ],
+    },
+    {
+      t: 'lab',
+      id: 'two-on',
+      title: 'Two letters on',
+      ask: { q: 'What is printed?', options: ['A2', '67', 'C', 'B'], answer: 2, why: 'A is 65. Two more is 67, and 67 is the code of C.' },
+    },
+    { t: 'breakit', id: 'next-letter', title: 'The letter after A', say: 'It should print B.' },
+    {
+      t: 'make',
+      id: 'twice',
+      title: 'Twice seven',
+      task: '`d` holds the *character* 7. Print twice its value, as a number: `14`.',
+      tests: [{ input: '', output: '14\n' }],
+      hints: ['Run it first. Which number does the computer see behind the character 7?', 'You need the value 7, not the code 55 and not the text.', 'The digits stand in order from 0. In C, C++, Java and Go, take away the code of 0. The others have a ready-made way to turn text into a number.'],
+    },
+    { t: 'check', ids: ['pt-char-code', 'pt-char-digit', 'pt-char-order'] },
+    {
+      t: 'deeper',
+      title: 'The first 128 codes',
+      blocks: [
+        { t: 'md', md: 'The codes from 0 to 127 are called **ASCII**, and they date from 1963. They hold the English letters, the digits and common signs. Small and capital letters are exactly 32 apart: one bit. Still, use the library to change case, because it knows letters outside English too.' },
+        { t: 'only', langs: ['c', 'cpp'], blocks: [{ t: 'md', md: 'Whether a `char` can be negative is left to the compiler. Before you hand one to `isalpha` or `toupper`, turn it into an `unsigned char`.' }] },
+        { t: 'only', langs: ['java'], blocks: [{ t: 'md', md: 'To turn a digit into its value, `Character.getNumericValue(d)` works too.' }] },
+        { t: 'only', langs: ['go'], blocks: [{ t: 'md', md: '`word[0]` gives a **byte**, and `\'A\'` is a **rune**. For English letters the two agree. The next page shows where they don\'t.' }] },
+        { t: 'only', langs: ['rust'], blocks: [{ t: 'md', md: '`b\'A\'` is a byte (`u8`), and `\'A\'` is a `char`. Not every number is a valid `char`, so Rust makes you say what should happen: `char::from_u32(n)` may give `None`.' }] },
+      ],
+    },
+  ],
+}
+
+const unicode: Page = {
+  id: 'unicode',
+  title: 'Every language in the world',
+  summary: 'What नमस्ते and an emoji look like in memory, and why their length surprises you.',
+  minutes: 9,
+  blocks: [
+    { t: 'viz', algo: 'pl-text-utf8', caption: 'UTF-8 uses one byte for English letters and up to four for the rest.' },
+    { t: 'syntax', id: 'length', title: 'Ask for the length' },
+    {
+      t: 'bridge',
+      id: 'lengths',
+      title: 'What "length" counts in another language',
+      rows: [
+        { id: 'length', name: 'The usual length' },
+        { id: 'chars', name: 'Count characters' },
+        { id: 'bytes', name: 'Count bytes' },
+      ],
+    },
+    { t: 'lab', id: 'namaste', title: 'How long is नमस्ते?', ask: { q: 'What is printed?', options: ['6', '4', '18', '1'], answer: 0, why: 'It has 6 characters.' } },
+    { t: 'breakit', id: 'face', title: 'One smile', say: 'One emoji, so the length should be 1.' },
+    {
+      t: 'make',
+      id: 'room',
+      title: 'Room for more',
+      task: 'A message has room for 20 **bytes**. Work out how many are left after `नमस्ते`, and print the text and the number: `नमस्ते 2`.',
+      tests: [{ input: '', output: 'नमस्ते 2\n' }],
+      hints: ['How many bytes does the text take? Not characters: bytes.', 'Look at the row "Count bytes" for your language.', 'Take that number away from 20.'],
+    },
+    { t: 'check', ids: ['pt-uni-bytes', 'pt-uni-ascii', 'pt-uni-why'] },
+    {
+      t: 'deeper',
+      title: 'How UTF-8 knows where a letter starts',
+      blocks: [
+        { t: 'md', md: 'The first bits of each byte say what it is. `0…` is a character of one byte. `110…`, `1110…` and `11110…` start a character of two, three or four bytes. `10…` carries on the one before. So a program can start anywhere in the middle and still find the next letter.\n\nWhat people see as one letter can be several characters: स्ते is four. Counting those needs a Unicode library.' },
+        { t: 'only', langs: ['java', 'js'], blocks: [{ t: 'md', md: 'Your language was designed when 2 bytes seemed enough for every character. The later ones, such as emoji, use two places: a *surrogate pair*. Cutting a text between the two gives a broken character.' }] },
+        { t: 'only', langs: ['go', 'rust', 'c', 'cpp'], blocks: [{ t: 'md', md: 'Cutting a text at any byte can split a letter. Cut only where a character starts.' }] },
+        { t: 'only', langs: ['python'], blocks: [{ t: 'md', md: '`str` holds characters and `bytes` holds bytes. `encode()` goes from the first to the second, and `decode()` goes back.' }] },
+      ],
+    },
+  ],
+}
+
+const literals: Page = {
+  id: 'literals',
+  title: 'Quotes and backslashes',
+  summary: 'How to put a quote, a tab or a file path inside a text.',
+  minutes: 7,
+  blocks: [
+    { t: 'viz', algo: 'pl-text-escape', caption: 'A backslash and the character after it are kept as one.' },
+    { t: 'syntax', id: 'escape', title: 'A path in a text' },
+    {
+      t: 'bridge',
+      id: 'literals',
+      title: 'Writing text in another language',
+      rows: [
+        { id: 'quote', name: 'A quote inside' },
+        { id: 'back', name: 'A backslash' },
+        { id: 'raw', name: 'Raw: nothing special' },
+        { id: 'many', name: 'Several lines' },
+      ],
+    },
+    { t: 'lab', id: 'count-escape', title: 'How long?', ask: { q: 'What is printed?', options: ['4', '3', '2', '5'], answer: 1, why: 'a, one tab, b. The backslash and the t are kept as a single character.' } },
+    { t: 'breakit', id: 'path', title: 'A folder called notes', say: 'It should print D:\\notes, on one line.' },
+    {
+      t: 'make',
+      id: 'quoted',
+      title: 'A path in quotes',
+      task: 'Print the path with its backslash, and with the double quotes around it.',
+      tests: [{ input: '', output: '"C:\\temp"\n' }],
+      hints: ['Two things need a backslash in front: the quote and the backslash itself.', 'Each quote you want to see is typed as \\".', 'The backslash you want to see is typed twice.'],
+    },
+    { t: 'check', ids: ['pt-lit-count', 'pt-lit-end', 'pt-lit-match'] },
+    {
+      t: 'deeper',
+      title: 'Any character, by its number',
+      blocks: [
+        { t: 'only', langs: ['java', 'js', 'python', 'go', 'c', 'cpp'], blocks: [{ t: 'md', md: '`"\\u20B9"` is ₹: a backslash, a u and the four hex digits of its code. It helps when your keyboard doesn\'t have the character.' }] },
+        { t: 'only', langs: ['rust'], blocks: [{ t: 'md', md: '`"\\u{20B9}"` is ₹: the hex code goes in curly brackets. A raw text that contains quotes is written `r#"say "hi""#`.' }] },
+        { t: 'only', langs: ['python'], blocks: [{ t: 'md', md: 'An unknown pair such as `"\\d"` keeps its backslash, but newer versions warn about it. Write `"\\\\d"` or `r"\\d"`.' }] },
+        { t: 'only', langs: ['java'], blocks: [{ t: 'md', md: 'A text block starts with `"""` and a new line. The spaces that all its lines share are removed.' }] },
+      ],
+    },
+  ],
+}
+
+const joining: Page = {
+  id: 'joining',
+  title: 'Put pieces together',
+  summary: 'Join texts, and drop numbers into them.',
+  minutes: 9,
+  blocks: [
+    { t: 'viz', algo: 'pl-text-join', caption: 'A number has to become text before it can be joined to one.' },
+    { t: 'syntax', id: 'template', title: 'A text with gaps' },
+    {
+      t: 'bridge',
+      id: 'joining',
+      title: 'Joining in another language',
+      rows: [
+        { id: 'join', name: 'Text and text' },
+        { id: 'number', name: 'Number to text' },
+        { id: 'template', name: 'With gaps' },
+      ],
+    },
+    { t: 'lab', id: 'one-two', title: 'One and two', ask: { q: 'Look at the quotes. What is printed?', options: ['3', 'An error', '1 2', '12'], answer: 3, why: 'The quotes make them texts, so they are put side by side. Nothing is added up.' } },
+    { t: 'breakit', id: 'total', title: 'Total: 7', say: 'It should print "Total: 7".' },
+    { t: 'arrange', id: 'build', title: 'Piece by piece', goal: 'Start with "Asha" and build "Asha: 92".' },
+    {
+      t: 'make',
+      id: 'report',
+      title: 'A line of a report',
+      task: 'Use the three variables to print `Asha scored 37 of 40`.',
+      tests: [{ input: '', output: 'Asha scored 37 of 40\n' }],
+      hints: ['Write the sentence, with a gap for each variable.', 'Mind the spaces around the words.', 'The syntax card shows a text with two gaps. You need three.'],
+    },
+    { t: 'check', ids: ['pt-join-plus', 'pt-join-space', 'pt-join-gap'] },
+    {
+      t: 'deeper',
+      title: 'Widths and decimals in a gap',
+      blocks: [
+        { t: 'only', langs: ['c', 'java', 'go'], blocks: [{ t: 'md', md: 'A gap can say how wide it is: `%5d` puts a number at the right end of 5 places, `%-8s` a text at the left end of 8, and `%.1f` shows one decimal. To print a % sign, type `%%`.' }] },
+        { t: 'only', langs: ['python', 'rust', 'cpp'], blocks: [{ t: 'md', md: 'After a colon, a gap can say how wide it is: `{:>5}` puts a value at the right end of 5 places, `{:<8}` at the left end of 8, and `{:.1f}` shows one decimal (in Rust `{:.1}`).' }] },
+        { t: 'only', langs: ['js'], blocks: [{ t: 'md', md: '`String(n).padStart(5)` puts a value at the right end of 5 places, and `padEnd(8)` at the left end of 8.' }] },
+        { t: 'only', langs: ['c'], blocks: [{ t: 'md', md: '`strcat` and `sprintf` write past the end if the array is too small, a classic security hole. `snprintf` never writes more than the size you give it.' }] },
+      ],
+    },
+  ],
+}
+
+const changing: Page = {
+  id: 'changing',
+  title: 'Change and compare',
+  summary: 'Can a text change? And when are two texts the same?',
+  minutes: 9,
+  blocks: [
+    { t: 'viz', algo: 'pl-text-change', caption: 'In Java, Python, JavaScript and Go a text never changes. In C, C++ and Rust your own can.' },
+    { t: 'syntax', id: 'equal', title: 'Are they the same?' },
+    {
+      t: 'bridge',
+      id: 'changing',
+      title: 'Change and compare in another language',
+      rows: [
+        { id: 'same', name: 'The same text?' },
+        { id: 'order', name: 'Which comes first?' },
+        { id: 'change', name: 'c becomes b' },
+        { id: 'upper', name: 'In capitals' },
+      ],
+    },
+    {
+      t: 'lab',
+      id: 'zebra',
+      title: 'Does Zebra come before apple?',
+      ask: { q: 'What is printed?', options: ['false', 'true'], answer: 1, why: 'Letters are compared by their codes, and every capital letter comes before every small one.' },
+    },
+    { t: 'breakit', id: 'classic', title: 'The classic mistake', say: 'Every language has one with texts. This is yours.' },
+    {
+      t: 'make',
+      id: 'cut',
+      title: 'From cat to cut',
+      task: 'Change the middle letter of the text and print the result: `cut`.',
+      tests: [{ input: '', output: 'cut\n' }],
+      hints: ['Counting starts at 0, so the middle letter is at place 1.', 'In C and C++ you can store a new letter at that place.', 'The other languages have a ready-made replace: the old letter, then the new one.'],
+    },
+    { t: 'check', ids: ['pt-chg-still', 'pt-chg-order', 'pt-chg-same'] },
+    {
+      t: 'deeper',
+      title: 'Why texts stay the same, and our sources',
+      blocks: [
+        { t: 'only', langs: ['java', 'python', 'js', 'go'], blocks: [{ t: 'md', md: 'A text that never changes can be shared by the whole program without a surprise. The price: joining one letter at a time, thousands of times, copies the text again and again. "Working with strings" shows the tool for that.' }] },
+        { t: 'only', langs: ['java'], blocks: [{ t: 'md', md: 'Two equal texts written directly in the program are often the same object, so `==` seems to work, until a text comes from somewhere else.' }] },
+        { t: 'only', langs: ['c'], blocks: [{ t: 'md', md: '`char s[] = "cat"` is your own copy, and you may change it. `const char *s = "cat"` points at the original, and changing that is undefined behaviour.' }] },
+        { t: 'only', langs: ['js'], blocks: [{ t: 'md', md: 'In strict mode (modules and classes), `s[0] = "b"` throws a TypeError instead of being ignored.' }] },
+        {
+          t: 'md',
+          md: `**Sources** for this topic, explained in our own words:
+
+- Kernighan & Ritchie, *The C Programming Language* (2e), ch. 1.9, 5.5 and B3. Stroustrup, *A Tour of C++* (3e), ch. 10. Bloch, *Effective Java* (3e), item 63. Ramalho, *Fluent Python* (2e), ch. 4. Flanagan, *JavaScript: The Definitive Guide* (7e), ch. 3.3. Donovan & Kernighan, *The Go Programming Language*, ch. 3.5. Klabnik & Nichols, *The Rust Programming Language*, ch. 8.2.
+- Official: the Unicode Standard (ch. 2 and 3) and RFC 3629 (UTF-8), the C17 standard (6.4.5, 7.24), the Java API (String), the Python Library Reference (str), ECMAScript (the String type), the Go specification (string types) and the Rust standard library (String).`,
+        },
+      ],
+    },
+  ],
+}
+
+export const pages: Page[] = [chars, unicode, literals, joining, changing]
