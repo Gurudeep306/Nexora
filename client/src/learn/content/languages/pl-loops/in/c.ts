@@ -354,6 +354,7 @@ int main(void) {
     printf("go!\n");
 }
 `,
+      line: [5, 6],
       kind: 'forever',
       shows: '3\n3\n3\n3\n3\n3\n3\n3\n',
       why: 'n is 3 for ever, so the test is always true. Something in the body has to change n.',
@@ -383,6 +384,7 @@ int main(void) {
     printf("%d\n", total);
 }
 `,
+      line: 5,
       kind: 'wrong',
       shows: '10\n',
       why: 'i < 5 is false when i is 5, so the 5 was never added.',
@@ -415,6 +417,7 @@ int main(void) {
     for (int i = 0; i < n; i++) printf("%d ", xs[i]);
 }
 `,
+      line: [9, 6, 8],
       kind: 'wrong',
       shows: '1 2 3 ',
       why: 'When the first 2 goes, the second one moves into its place. Then i++ steps past it.',
@@ -445,6 +448,7 @@ int main(void) {
     }
 }
 `,
+      line: [6, 8],
       kind: 'forever',
       shows: '0\n1\n',
       why: 'At 2, `continue` jumps over `i++` too. i stays 2, and the loop goes round in silence.',
@@ -473,6 +477,7 @@ int main(void) {
     printf("%d\n", best);
 }
 `,
+      line: 5,
       kind: 'wrong',
       shows: '0\n',
       why: '0 is not in the array. "best is the largest so far" was false from the start, and nothing ever beat it.',
