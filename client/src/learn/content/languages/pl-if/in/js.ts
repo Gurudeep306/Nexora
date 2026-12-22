@@ -199,9 +199,7 @@ if (marks < 40)
   console.log("try again");
 console.log("done");
 `,
-      shows: prog`
-try again
-done`,
+      shows: 'try again\ndone\n',
       why: 'Only the first line after the if belongs to it. The next one always runs, whatever the spaces suggest.',
       fix: prog`
 const marks = 72;
@@ -227,10 +225,7 @@ if (marks >= 40) {
   console.log("D");
 }
 `,
-      shows: prog`
-B
-C
-D`,
+      shows: 'B\nC\nD\n',
       why: 'Three separate ifs are three separate questions, and 82 says yes to all of them. else if asks only after a no.',
       fix: prog`
 const marks = 82;
@@ -261,9 +256,7 @@ switch (place) {
     console.log("thank you");
 }
 `,
-      shows: prog`
-silver
-bronze`,
+      shows: 'silver\nbronze\n',
       why: 'A case runs on into the next one until a break stops it.',
       fix: prog`
 const place = 2;
@@ -317,9 +310,7 @@ else
   console.log("buy a ticket");
 console.log("done");
 `,
-      shows: prog`
-buy a ticket
-done`,
+      shows: 'buy a ticket\ndone\n',
       why: 'An else belongs to the nearest if, however it is indented. Braces put it where you mean it.',
       fix: prog`
 const ticket = 1;
@@ -341,9 +332,9 @@ console.log("done");
       before: prog`
 const marks = Number(require("fs").readFileSync(0, "utf8"));`,
       lines: [
-        'if (marks {{>=|>}} 75) {',
+        'if (marks >= 75) {',
         '  console.log("B");',
-        '} else if (marks >= 40) {',
+        '} else if (marks {{>=|>}} 40) {',
         '  console.log("D");',
         '} else {',
         '  console.log("F");',
@@ -351,7 +342,7 @@ const marks = Number(require("fs").readFileSync(0, "utf8"));`,
       after: prog`
 }
 `,
-      out: 'B\n',
+      out: 'D\n',
     },
   },
   makes: {

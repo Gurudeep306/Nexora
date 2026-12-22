@@ -248,10 +248,7 @@ fn main() {
     }
 }
 `,
-      shows: prog`
-B
-C
-D`,
+      shows: 'B\nC\nD\n',
       why: 'Three separate ifs are three separate questions, and 82 says yes to all of them. else if asks only after a no.',
       fix: prog`
 fn main() {
@@ -351,9 +348,7 @@ fn main() {
     println!("done");
 }
 `,
-      shows: prog`
-buy a ticket
-done`,
+      shows: 'buy a ticket\ndone\n',
       why: 'The braces decide which if an else belongs to. This one belongs to the inner if.',
       fix: prog`
 fn main() {
@@ -382,9 +377,9 @@ fn main() {
     io::stdin().read_line(&mut line).unwrap();
     let marks: i32 = line.trim().parse().unwrap();`,
       lines: [
-        '    if marks {{>=|>}} 75 {',
+        '    if marks >= 75 {',
         '        println!("B");',
-        '    } else if marks >= 40 {',
+        '    } else if marks {{>=|>}} 40 {',
         '        println!("D");',
         '    } else {',
         '        println!("F");',
@@ -393,7 +388,7 @@ fn main() {
     }
 }
 `,
-      out: 'B\n',
+      out: 'D\n',
     },
   },
   makes: {

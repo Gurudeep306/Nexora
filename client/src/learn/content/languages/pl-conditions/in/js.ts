@@ -156,9 +156,7 @@ const same = (x = 5);
 console.log(same);
 console.log("x is", x);
 `,
-      shows: prog`
-5
-x is 5`,
+      shows: '5\nx is 5\n',
       why: 'One = stores 5 in x and hands the 5 on. Three === ask.',
       fix: prog`
 let x = 3;
@@ -175,7 +173,7 @@ const day = 2;
 const weekend = day === 6 || 7;
 console.log(weekend);
 `,
-      shows: '7',
+      shows: '7\n',
       why: 'day === 6 is false, so || hands over its right side: just 7, which counts as true. Ask the full question twice.',
       fix: prog`
 const day = 2;
@@ -211,7 +209,7 @@ const cart = [];
 const hasItems = Boolean(cart);
 console.log(hasItems);
 `,
-      shows: 'true',
+      shows: 'true\n',
       why: 'Every array counts as true, even an empty one. Ask for its length.',
       fix: prog`
 const cart = [];
@@ -223,13 +221,16 @@ console.log(hasItems);
   },
   arrange: {
     range: {
+      before: prog`
+const [youngest, oldest] = require("fs").readFileSync(0, "utf8").split(" ").map(Number);`,
       lines: [
-        'const text = require("fs").readFileSync(0, "utf8");',
-        'const age = Number(text);',
-        'const teen = age {{>=|>}} 13 && age {{<=|<}} 19;',
-        'console.log(teen ? "yes" : "no");',
+        'const above = youngest {{>=|>}} 13;',
+        'const below = oldest {{<=|<}} 19;',
+        'const teens = above && below;',
+        'console.log(teens ? "yes" : "no");',
       ],
       out: 'yes\n',
+      free: [[0, 1]],
     },
   },
   makes: {

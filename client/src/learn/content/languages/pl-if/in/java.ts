@@ -214,9 +214,7 @@ public class Main {
     }
 }
 `,
-      shows: prog`
-try again
-done`,
+      shows: 'try again\ndone\n',
       why: 'Only the first line after the if belongs to it. The next one always runs, whatever the spaces suggest.',
       fix: prog`
 public class Main {
@@ -250,10 +248,7 @@ public class Main {
     }
 }
 `,
-      shows: prog`
-B
-C
-D`,
+      shows: 'B\nC\nD\n',
       why: 'Three separate ifs are three separate questions, and 82 says yes to all of them. else if asks only after a no.',
       fix: prog`
 public class Main {
@@ -292,9 +287,7 @@ public class Main {
     }
 }
 `,
-      shows: prog`
-silver
-bronze`,
+      shows: 'silver\nbronze\n',
       why: 'With a colon, a case runs on into the next one until a break. The arrow form never does.',
       fix: prog`
 public class Main {
@@ -356,9 +349,7 @@ public class Main {
     }
 }
 `,
-      shows: prog`
-buy a ticket
-done`,
+      shows: 'buy a ticket\ndone\n',
       why: 'An else belongs to the nearest if, however it is indented. Braces put it where you mean it.',
       fix: prog`
 public class Main {
@@ -388,9 +379,9 @@ public class Main {
     public static void main(String[] args) {
         int marks = new Scanner(System.in).nextInt();`,
       lines: [
-        '        if (marks {{>=|>}} 75) {',
+        '        if (marks >= 75) {',
         '            System.out.println("B");',
-        '        } else if (marks >= 40) {',
+        '        } else if (marks {{>=|>}} 40) {',
         '            System.out.println("D");',
         '        } else {',
         '            System.out.println("F");',
@@ -400,7 +391,7 @@ public class Main {
     }
 }
 `,
-      out: 'B\n',
+      out: 'D\n',
     },
   },
   makes: {

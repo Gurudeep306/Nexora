@@ -212,9 +212,7 @@ int main(void) {
     return 0;
 }
 `,
-      shows: prog`
-1
-x is 5`,
+      shows: '1\nx is 5\n',
       why: 'One = stores 5 in x, and 5 counts as true. Two == ask.',
       fix: prog`
 #include <stdbool.h>
@@ -243,7 +241,7 @@ int main(void) {
     return 0;
 }
 `,
-      shows: '1',
+      shows: '1\n',
       why: 'The right side is just 7, and 7 is not zero, so it is always true. Ask the full question twice.',
       fix: prog`
 #include <stdbool.h>
@@ -271,6 +269,7 @@ int main(void) {
 }
 `,
       shows: 'Floating point exception (core dumped)',
+      match: 'Floating point exception',
       why: 'The left side runs first. A guard on the right is too late.',
       fix: prog`
 #include <stdio.h>
@@ -297,7 +296,7 @@ int main(void) {
     return 0;
 }
 `,
-      shows: '1',
+      shows: '1\n',
       why: 'name is an address, and a real address is never zero. Look at the first character instead.',
       fix: prog`
 #include <stdbool.h>
@@ -319,18 +318,21 @@ int main(void) {
 #include <stdbool.h>
 #include <stdio.h>
 
-int main(void) {`,
+int main(void) {
+    int youngest, oldest;
+    if (scanf("%d %d", &youngest, &oldest) != 2) return 1;`,
       lines: [
-        '    int age;',
-        '    if (scanf("%d", &age) != 1) return 1;',
-        '    bool teen = age {{>=|>}} 13 && age {{<=|<}} 19;',
-        '    puts(teen ? "yes" : "no");',
+        '    bool above = youngest {{>=|>}} 13;',
+        '    bool below = oldest {{<=|<}} 19;',
+        '    bool teens = above && below;',
+        '    puts(teens ? "yes" : "no");',
       ],
       after: prog`
     return 0;
 }
 `,
       out: 'yes\n',
+      free: [[0, 1]],
     },
   },
   makes: {

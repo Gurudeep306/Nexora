@@ -295,17 +295,22 @@ fn main() {
 use std::io;
 
 fn main() {
-    let mut line = String::new();`,
+    let mut line = String::new();
+    io::stdin().read_line(&mut line).unwrap();
+    let mut numbers = line.split_whitespace().map(|n| n.parse::<i32>().unwrap());
+    let youngest = numbers.next().unwrap();
+    let oldest = numbers.next().unwrap();`,
       lines: [
-        '    io::stdin().read_line(&mut line).unwrap();',
-        '    let age: i32 = line.trim().parse().unwrap();',
-        '    let teen = age {{>=|>}} 13 && age {{<=|<}} 19;',
-        '    println!("{}", if teen { "yes" } else { "no" });',
+        '    let above = youngest {{>=|>}} 13;',
+        '    let below = oldest {{<=|<}} 19;',
+        '    let teens = above && below;',
+        '    println!("{}", if teens { "yes" } else { "no" });',
       ],
       after: prog`
 }
 `,
       out: 'yes\n',
+      free: [[0, 1]],
     },
   },
   makes: {

@@ -180,9 +180,7 @@ if marks < 40:
 print("try again")
 print("done")
 `,
-      shows: prog`
-try again
-done`,
+      shows: 'try again\ndone\n',
       why: 'The indentation is the block. This line stands outside the if, so it always runs.',
       fix: prog`
 marks = 72
@@ -204,10 +202,7 @@ if marks >= 60:
 if marks >= 40:
     print("D")
 `,
-      shows: prog`
-B
-C
-D`,
+      shows: 'B\nC\nD\n',
       why: 'Three separate ifs are three separate questions, and 82 says yes to all of them. elif asks only after a no.',
       fix: prog`
 marks = 82
@@ -230,7 +225,7 @@ match day:
     case _:
         print("weekday")
 `,
-      shows: 'weekday',
+      shows: 'weekday\n',
       why: 'A comma means a pair of values, and day is only one. | means or.',
       fix: prog`
 day = 6
@@ -275,9 +270,7 @@ if ticket == 1:
         print("buy a ticket")
 print("done")
 `,
-      shows: prog`
-buy a ticket
-done`,
+      shows: 'buy a ticket\ndone\n',
       why: 'The indentation decides which if an else belongs to. This one belongs to the inner if.',
       fix: prog`
 ticket = 1
@@ -297,14 +290,14 @@ print("done")
       before: prog`
 marks = int(input())`,
       lines: [
-        'if marks {{>=|>}} 75:',
+        'if marks >= 75:',
         '    print("B")',
-        'elif marks >= 40:',
+        'elif marks {{>=|>}} 40:',
         '    print("D")',
         'else:',
         '    print("F")',
       ],
-      out: 'B\n',
+      out: 'D\n',
     },
   },
   makes: {

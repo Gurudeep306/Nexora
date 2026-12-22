@@ -181,7 +181,7 @@ day = 2
 weekend = day == 6 or 7
 print(weekend)
 `,
-      shows: '7',
+      shows: '7\n',
       why: 'day == 6 is false, so or hands over its right side: just 7, which counts as true. Ask the full question twice.',
       fix: prog`
 day = 2
@@ -216,7 +216,7 @@ print(x != 0 and 10 / x >= 2)
 answer = "False"
 print(bool(answer))
 `,
-      shows: 'True',
+      shows: 'True\n',
       why: 'bool only asks "is the text empty?". It does not read the word. Compare with the text you expect.',
       fix: prog`
 answer = "False"
@@ -227,12 +227,16 @@ print(answer == "True")
   },
   arrange: {
     range: {
+      before: prog`
+youngest, oldest = map(int, input().split())`,
       lines: [
-        'age = int(input())',
-        'teen = age {{>=|>}} 13 and age {{<=|<}} 19',
-        'print("yes" if teen else "no")',
+        'above = youngest {{>=|>}} 13',
+        'below = oldest {{<=|<}} 19',
+        'teens = above and below',
+        'print("yes" if teens else "no")',
       ],
       out: 'yes\n',
+      free: [[0, 1]],
     },
   },
   makes: {

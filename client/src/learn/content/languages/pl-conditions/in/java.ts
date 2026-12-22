@@ -305,18 +305,22 @@ public class Main {
 import java.util.Scanner;
 
 public class Main {
-    public static void main(String[] args) {`,
+    public static void main(String[] args) {
+        Scanner in = new Scanner(System.in);
+        int youngest = in.nextInt();
+        int oldest = in.nextInt();`,
       lines: [
-        '        Scanner in = new Scanner(System.in);',
-        '        int age = in.nextInt();',
-        '        boolean teen = age {{>=|>}} 13 && age {{<=|<}} 19;',
-        '        System.out.println(teen ? "yes" : "no");',
+        '        boolean above = youngest {{>=|>}} 13;',
+        '        boolean below = oldest {{<=|<}} 19;',
+        '        boolean teens = above && below;',
+        '        System.out.println(teens ? "yes" : "no");',
       ],
       after: prog`
     }
 }
 `,
       out: 'yes\n',
+      free: [[0, 1]],
     },
   },
   makes: {

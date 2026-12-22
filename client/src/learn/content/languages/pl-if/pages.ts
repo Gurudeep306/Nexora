@@ -68,7 +68,7 @@ const chains: Page = {
       ask: { q: 'marks is 82. What does it print?', options: ['`B`', '`D`', '`D`, then `C`, then `B`', '`F`'], answer: 1, why: 'The first yes wins, and 82 is at least 40. The questions below are never asked: start with the hardest one.' },
     },
     { t: 'breakit', id: 'separate', title: 'Three ifs instead of one chain', say: 'One mark should give one grade.' },
-    { t: 'arrange', id: 'grades', title: 'Grades in order', goal: 'Print `B` from 75 up, `D` from 40 up, and `F` below that.', stdin: '75\n' },
+    { t: 'arrange', id: 'grades', title: 'Grades in order', goal: 'Print `B` from 75 up, `D` from 40 up, and `F` below that.', stdin: '40\n' },
     {
       t: 'make',
       id: 'fare',

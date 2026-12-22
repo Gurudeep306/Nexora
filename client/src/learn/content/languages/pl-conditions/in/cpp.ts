@@ -195,9 +195,7 @@ int main() {
     std::cout << "x is " << x << "\n";
 }
 `,
-      shows: prog`
-true
-x is 5`,
+      shows: 'true\nx is 5\n',
       why: 'One = stores 5 in x, and 5 counts as true. Two == ask.',
       fix: prog`
 #include <iostream>
@@ -222,7 +220,7 @@ int main() {
     std::cout << std::boolalpha << weekend << "\n";
 }
 `,
-      shows: 'true',
+      shows: 'true\n',
       why: 'The right side is just 7, and 7 is not zero, so it is always true. Ask the full question twice.',
       fix: prog`
 #include <iostream>
@@ -247,6 +245,7 @@ int main() {
 }
 `,
       shows: 'Floating point exception (core dumped)',
+      match: 'Floating point exception',
       why: 'The left side runs first. A guard on the right is too late.',
       fix: prog`
 #include <iostream>
@@ -298,17 +297,20 @@ int main() {
       before: prog`
 #include <iostream>
 
-int main() {`,
+int main() {
+    int youngest, oldest;
+    std::cin >> youngest >> oldest;`,
       lines: [
-        '    int age;',
-        '    std::cin >> age;',
-        '    bool teen = age {{>=|>}} 13 && age {{<=|<}} 19;',
-        '    std::cout << (teen ? "yes" : "no") << "\\n";',
+        '    bool above = youngest {{>=|>}} 13;',
+        '    bool below = oldest {{<=|<}} 19;',
+        '    bool teens = above && below;',
+        '    std::cout << (teens ? "yes" : "no") << "\\n";',
       ],
       after: prog`
 }
 `,
       out: 'yes\n',
+      free: [[0, 1]],
     },
   },
   makes: {

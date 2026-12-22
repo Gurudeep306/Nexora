@@ -205,13 +205,7 @@ fn main() {
     }
 }
 `,
-      shows: prog`
-*
-*
-*
-*
-*
-*`,
+      shows: '*\n*\n*\n*\n*\n*\n',
       why: 'The line ends after every star, because that line stands inside the inner loop. It belongs after it.',
       fix: prog`
 fn main() {
@@ -237,10 +231,7 @@ fn main() {
     }
 }
 `,
-      shows: prog`
-
-*
-**`,
+      shows: '\n*\n**\n',
       why: 'Counting from 0 makes the first row 0 stars long. Start the rows at 1, or print r + 1 stars.',
       fix: prog`
 fn main() {
@@ -270,10 +261,7 @@ fn main() {
     }
 }
 `,
-      shows: prog`
- *
-  **
-   ***`,
+      shows: ' *\n  **\n   ***\n',
       why: 'The spaces grow with the row, so every row is pushed further right. They have to shrink: n - r.',
       fix: prog`
 fn main() {
@@ -303,9 +291,7 @@ fn main() {
     }
 }
 `,
-      shows: prog`
-3 6 9 12 
-4 8 12 16`,
+      shows: '3 6 9 12 \n4 8 12 16 \n',
       why: 'Numbers with two digits push the rest along. Give every number the same width.',
       fix: prog`
 fn main() {
@@ -336,11 +322,7 @@ fn main() {
     }
 }
 `,
-      shows: prog`
-*  *
-    
-    
-*  *`,
+      shows: '*  *\n    \n    \n*  *\n',
       why: '"And" wants a cell on two edges at once, which only the corners are. One edge is enough: "or".',
       fix: prog`
 fn main() {

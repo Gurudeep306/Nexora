@@ -311,14 +311,16 @@ package main
 
 import "fmt"
 
-func main() {`,
+func main() {
+	var youngest, oldest int
+	fmt.Scan(&youngest, &oldest)`,
       lines: [
-        '\tvar age int',
-        '\tfmt.Scan(&age)',
-        '\tteen := age {{>=|>}} 13 && age {{<=|<}} 19',
+        '\tabove := youngest {{>=|>}} 13',
+        '\tbelow := oldest {{<=|<}} 19',
+        '\tteens := above && below',
       ],
       after: prog`
-	if teen {
+	if teens {
 		fmt.Println("yes")
 	} else {
 		fmt.Println("no")
@@ -326,6 +328,7 @@ func main() {`,
 }
 `,
       out: 'yes\n',
+      free: [[0, 1]],
     },
   },
   makes: {

@@ -69,7 +69,7 @@ const comparison: Page = {
       ask: { q: 'x is 10. What do the three lines print?', options: ['`true`, then `true`, then `false`', '`false`, then `true`, then `true`', '`false`, then `true`, then `false`', '`false`, then `false`, then `true`'], answer: 2, why: '10 is not below 10, but it is "below or equal". And it is not different from 10.' },
     },
     { t: 'breakit', id: 'assign', title: 'One = instead of two', say: 'Is x equal to 5? This program means to ask.' },
-    { t: 'arrange', id: 'range', title: 'Is it a teenager?', goal: 'Read an age. Print `yes` from 13 to 19, both included.', stdin: '15\n' },
+    { t: 'arrange', id: 'range', title: 'All teenagers?', goal: 'The input is the youngest and the oldest age in a group. Print `yes` when everyone is 13 to 19, both included.', stdin: '13 19\n' },
     { t: 'check', ids: ['pc-cmp-edge', 'pc-cmp-opposite', 'pc-cmp-outside'] },
     {
       t: 'deeper',

@@ -280,10 +280,7 @@ func main() {
 	}
 }
 `,
-      shows: prog`
-B
-C
-D`,
+      shows: 'B\nC\nD\n',
       why: 'Three separate ifs are three separate questions, and 82 says yes to all of them. else if asks only after a no.',
       fix: prog`
 package main
@@ -322,7 +319,7 @@ func main() {
 	fmt.Println("done")
 }
 `,
-      shows: 'done',
+      shows: 'done\n',
       why: 'Each case ends by itself, so case 6 is empty and prints nothing. Put both values in one case.',
       fix: prog`
 package main
@@ -396,9 +393,7 @@ func main() {
 	fmt.Println("done")
 }
 `,
-      shows: prog`
-buy a ticket
-done`,
+      shows: 'buy a ticket\ndone\n',
       why: 'The braces decide which if an else belongs to. This one belongs to the inner if.',
       fix: prog`
 package main
@@ -432,9 +427,9 @@ func main() {
 	var marks int
 	fmt.Scan(&marks)`,
       lines: [
-        '\tif marks {{>=|>}} 75 {',
+        '\tif marks >= 75 {',
         '\t\tfmt.Println("B")',
-        '\t} else if marks >= 40 {',
+        '\t} else if marks {{>=|>}} 40 {',
         '\t\tfmt.Println("D")',
         '\t} else {',
         '\t\tfmt.Println("F")',
@@ -443,7 +438,7 @@ func main() {
 	}
 }
 `,
-      out: 'B\n',
+      out: 'D\n',
     },
   },
   makes: {
