@@ -7,15 +7,15 @@ Part 27 of [PARTS.md](../PARTS.md). Whoever writes here wrote none of the lesson
 | [01.md](01.md) | the shared format, then `pl-loops` | launch branch, `b609671`; again at `d215b94e` and `c5d0c10c` |
 | [02.md](02.md) | the course home and Your next language | PR 697, `8887538`; again at `872e7e4`: its findings are fixed |
 | [03.md](03.md) | the six stops of Start and Values | PR 715, `b6780cf` |
-| [04.md](04.md) | conditions, if and patterns | PR 699, `05eee7a` |
+| [04.md](04.md) | conditions, if and patterns | PR 699, `05eee7a`; again at `0b1cecbc` |
 
 ## Where it stands (2026-12-22)
 
 **No stop has twelve yeses yet, so none can launch.** The gaps are few and the same ones come back: the first
 screen, replies to wrong answers, and tasks that printing the answer passes. Most of them are the second lesson
-format, which has landed since. Loops is in that format now and is closest:
-ten of twelve. **Two faults in the code editor block every stop** (E1 and E2 in [01.md](01.md)): it loses `f`, `[` and `]`, and in
-Python Enter after a colon inserts a word. Numbers in the tables are the lines of the quality bar, PLAN §9.
+format, which has landed since. Loops and part 4 are in that format now:
+nine to eleven of twelve. **Three shared faults stand in the way** ([01.md](01.md)): the code editor loses `f`, `[` and `]` (E1), Enter after
+a colon inserts a word (E2), and some pictures shrink until their words can't be read (E10). E1 and E2 have a tested fix. Numbers in the tables are the lines of the quality bar, PLAN §9.
 
 | Stop | Yes | Not yet | Not judged |
 |---|---|---|---|
@@ -26,13 +26,13 @@ Python Enter after a colon inserts a word. Numbers in the tables are the lines o
 | `pl-bits` | 1, 4, 6, 8, 9 | 2, 3, 5, 7, 10 | 11, 12 |
 | `pl-text` | 1, 4, 6, 8, 9 | 2, 3, 5, 7, 10 | 11, 12 |
 | `pl-input-output` | 1, 4, 6, 8, 9 | 3, 5, 7, 10 | 2, 11, 12 |
-| `pl-conditions` | 1, 3, 6, 8 | 2, 4, 5, 9, 10 | 7, 11, 12 |
-| `pl-if` | 1, 3, 8 | 2, 4, 5, 6, 7, 9, 10 | 11, 12 |
-| `pl-patterns` | 1, 3, 4, 6, 8 | 2, 5, 9, 10 | 7, 11, 12 |
+| `pl-conditions` (second look) | 1 to 10, 12 | 11 | |
+| `pl-if` (second look) | 1 to 9, 12 | 10, 11 | |
+| `pl-patterns` (second look) | 1, 3 to 9, 12 | 2, 10, 11 | |
 
 ## What was done, and what was not
 
-This is the first look. What the second look at Loops did is in [01.md](01.md).
+This is the first look. What the second looks did is in [01.md](01.md) and [04.md](04.md).
 
 Done:
 
