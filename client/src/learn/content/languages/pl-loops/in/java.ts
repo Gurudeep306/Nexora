@@ -7,7 +7,7 @@ const pack: LangPack = {
   animations: {
     'pl-loop-ring': {
       code: prog`
-int n = 3;                   // @start
+int n = {=n};                   // @start
 while (n > 0) {              // @test,stop
     System.out.println(n);   // @body
     n--;                     // @step
@@ -58,14 +58,14 @@ System.out.println(total);   // @after
       words: { before: 'int total = 0;', next: 'int v : values', look: 'if (v …)', add: 'total += v;', after: 'println(total)' },
     },
     'pl-loop-grid': prog`
-for (int r = 0; r < 3; r++) {                  // @start,row
-    for (int c = 0; c < 3; c++) {              // @look
-        if (grid[r][c] == x) {
-            System.out.println(r + " " + c);   // @hit
-            break;
-        }
+for (int r = 0; r < 3; r++) {     // @start,row
+  for (int c = 0; c < 3; c++) {   // @look
+    if (grid[r][c] == x) {
+      System.out.println(r);      // @hit
+      break;
     }
-}                                              // @after
+  }
+}                                 // @after
 `,
     'pl-loop-max': prog`
 int best = a[0];            // @start
@@ -103,6 +103,15 @@ System.out.println(best);   // @done
       ['System.out.println(i);', 'the body: runs five times, for 0 to 4'],
       '\n}',
     ],
+    list: [
+      ['int[] marks = {72, 35, 90};', 'three numbers in a row, under one name'],
+      '\n',
+      ['marks[0]', 'the first one, 72: places count from 0'],
+      '\n',
+      ['marks[1]', 'the second one, 35'],
+      '\n',
+      ['marks.length', 'how many there are: 3'],
+    ],
     each: [
       ['for', 'once for every item'],
       ' (',
@@ -116,12 +125,13 @@ System.out.println(best);   // @done
       '\n}',
     ],
     jumps: [
-      'if (v == 0) ',
+      'for (int v : values) {\n    if (v == 0) ',
       ['continue;', 'skip the rest of this pass; take the next item'],
-      '\nif (v < 0) ',
+      '\n    if (v < 0) ',
       ['break;', 'leave the loop now'],
-      '\n',
+      '\n    ',
       ['total += v;', 'reached only when neither happened'],
+      '\n}',
     ],
     largest: [
       ['int best = a[0];', 'true at the start: one item, and it is the largest'],
@@ -246,24 +256,6 @@ public class Main {
 }
 `,
       out: 'passed 3 of 4\n',
-    },
-    keep: {
-      code: prog`
-import java.util.ArrayList;
-import java.util.List;
-
-public class Main {
-    public static void main(String[] args) {
-        int[] xs = {1, 2, 2, 3};
-        List<String> kept = new ArrayList<>();
-        for (int x : xs) {
-            if (x != 2) kept.add("" + x);
-        }
-        System.out.println(String.join(" ", kept));
-    }
-}
-`,
-      out: '1 3\n',
     },
     'skip-stop': {
       code: prog`
@@ -398,39 +390,33 @@ public class Main {
 `,
       out: '15\n',
     },
-    remove: {
+    position: {
       code: prog`
-import java.util.ArrayList;
-import java.util.List;
-
 public class Main {
     public static void main(String[] args) {
-        List<Integer> xs = new ArrayList<>(List.of(1, 2, 2, 3));
-        for (Integer x : xs) {
-            if (x == 2) xs.remove(x);
+        int[] marks = {72, 35, 90};
+        for (int m : marks) {
+            System.out.println(marks[m]);
         }
-        System.out.println(xs);
     }
 }
 `,
-      line: [8, 7],
+      line: 5,
       kind: 'runtime',
-      shows: 'Exception in thread "main" java.util.ConcurrentModificationException\n\tat java.base/java.util.ArrayList$Itr.checkForComodification(ArrayList.java:1095)\n\tat java.base/java.util.ArrayList$Itr.next(ArrayList.java:1049)\n\tat Main.main(Main.java:7)\n',
-      match: 'ConcurrentModificationException',
-      why: 'Java notices that the list changed under the loop, and stops rather than skip an item in silence.',
+      shows: 'Exception in thread "main" java.lang.ArrayIndexOutOfBoundsException: Index 72 out of bounds for length 3\n\tat Main.main(Main.java:5)\n',
+      match: 'Index 72 out of bounds for length 3',
+      why: 'm is already the item, 72. `marks[72]` asks for a place that does not exist.',
       fix: prog`
-import java.util.ArrayList;
-import java.util.List;
-
 public class Main {
     public static void main(String[] args) {
-        List<Integer> xs = new ArrayList<>(List.of(1, 2, 2, 3));
-        xs.removeIf(x -> x == 2);
-        System.out.println(xs);
+        int[] marks = {72, 35, 90};
+        for (int m : marks) {
+            System.out.println(m);
+        }
     }
 }
 `,
-      out: '[1, 3]\n',
+      out: '72\n35\n90\n',
     },
     'skipped-update': {
       code: prog`
@@ -526,17 +512,17 @@ public class Main {
     },
   },
   makes: {
-    doubling: { starter: 'import java.util.Scanner;\n\npublic class Main {\n    public static void main(String[] args) {\n        int goal = new Scanner(System.in).nextInt();\n\n        // your code here\n    }\n}\n' },
-    table: { starter: 'import java.util.Scanner;\n\npublic class Main {\n    public static void main(String[] args) {\n        int n = new Scanner(System.in).nextInt();\n\n        // your code here\n    }\n}\n' },
-    above: { starter: 'import java.util.ArrayList;\nimport java.util.List;\nimport java.util.Scanner;\n\npublic class Main {\n    public static void main(String[] args) {\n        Scanner in = new Scanner(System.in);\n        List<Integer> temps = new ArrayList<>();\n        while (in.hasNextInt()) temps.add(in.nextInt());\n\n        // your code here\n    }\n}\n' },
-    'first-negative': { starter: 'import java.util.ArrayList;\nimport java.util.List;\nimport java.util.Scanner;\n\npublic class Main {\n    public static void main(String[] args) {\n        Scanner in = new Scanner(System.in);\n        List<Integer> xs = new ArrayList<>();\n        while (in.hasNextInt()) xs.add(in.nextInt());\n\n        // your code here\n    }\n}\n' },
-    streak: { starter: 'import java.util.ArrayList;\nimport java.util.List;\nimport java.util.Scanner;\n\npublic class Main {\n    public static void main(String[] args) {\n        Scanner in = new Scanner(System.in);\n        List<Integer> days = new ArrayList<>();\n        while (in.hasNextInt()) days.add(in.nextInt());\n\n        // your code here\n    }\n}\n' },
+    doubling: { starter: 'import java.util.Scanner;\n\npublic class Main {\n    public static void main(String[] args) {\n        int goal = new Scanner(System.in).nextInt();\n\n        // your code here\n    }\n}\n', idiom: '`money *= 2` and `days++`: the short forms are what everyone writes.' },
+    table: { starter: 'import java.util.Scanner;\n\npublic class Main {\n    public static void main(String[] args) {\n        int n = new Scanner(System.in).nextInt();\n\n        // your code here\n    }\n}\n', idiom: '`i <= 5` when the end counts, `i < n` when you count from 0.' },
+    above: { starter: 'import java.util.ArrayList;\nimport java.util.List;\nimport java.util.Scanner;\n\npublic class Main {\n    public static void main(String[] args) {\n        Scanner in = new Scanner(System.in);\n        List<Integer> temps = new ArrayList<>();\n        while (in.hasNextInt()) temps.add(in.nextInt());\n\n        // your code here\n    }\n}\n', idiom: '`for (int t : temps)`: no positions when you only need the items.' },
+    'first-negative': { starter: 'import java.util.ArrayList;\nimport java.util.List;\nimport java.util.Scanner;\n\npublic class Main {\n    public static void main(String[] args) {\n        Scanner in = new Scanner(System.in);\n        List<Integer> xs = new ArrayList<>();\n        while (in.hasNextInt()) xs.add(in.nextInt());\n\n        // your code here\n    }\n}\n', idiom: '`int at = -1` is the usual “not found”; Java’s own `indexOf` answers −1 too.' },
+    streak: { starter: 'import java.util.ArrayList;\nimport java.util.List;\nimport java.util.Scanner;\n\npublic class Main {\n    public static void main(String[] args) {\n        Scanner in = new Scanner(System.in);\n        List<Integer> days = new ArrayList<>();\n        while (in.hasNextInt()) days.add(in.nextInt());\n\n        // your code here\n    }\n}\n', idiom: '`best = Math.max(best, now);` says it in one line.' },
   },
   questions: {
     'lp-while-count': { code: 'int n = 50;\nwhile (n > 1) {\n    n = n / 2;\n}' },
     'lp-while-forever': { code: 'int i = 1;\nwhile (i != 10) {\n    i += 2;\n}' },
     'lp-for-range': { code: 'for (int i = 2; i < 10; i += 3) {\n    System.out.println(i);\n}' },
-    'lp-each-index': { options: ['for (int i = 0; i < marks.length; i++)', 'for (int m : marks)'], explain: 'Count the positions; the item is marks[i]. The second form gives the items and never says where they are.' },
+    'lp-each-index': { options: ['for (int i = 0; i < marks.length; i++)', 'for (int m : marks)', 'for (int i : marks)'], miss: ['', 'This gives the items and never says where they are.', 'Naming it i does not help: it still gets the item.'], explain: 'Count the positions; the item is marks[i]. The second form gives the items and never says where they are.' },
     'lp-each-js': { code: 'for (int x : new int[]{10, 20}) {\n    System.out.println(x);\n}' },
     'lp-brk-trace': { code: 'int s = 0;\nfor (int v : new int[]{3, -1, 4, 0, 6, 2}) {\n    if (v < 0) continue;\n    if (v == 0) break;\n    s += v;\n}\nSystem.out.println(s);' },
     'lp-brk-inner': { code: 'for (int r = 0; r < 3; r++) {\n    for (int c = 0; c < 3; c++) {\n        if (c == 1) break;\n        System.out.println(r + " " + c);\n    }\n}' },

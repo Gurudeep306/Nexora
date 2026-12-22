@@ -75,7 +75,7 @@ export function SideView({ s }: { s: Structure }) {
  * first one is followed by a sliding bar and kept in view (the panel
  * scrolls, never the page).
  */
-export function CodeLines({ lines, hot, lang, layoutKey, label = 'Code' }: { lines: string[]; hot: Set<number>; lang: Lang | PlLang; layoutKey: string; label?: string }) {
+export function CodeLines({ lines, hot, off, lang, layoutKey, label = 'Code' }: { lines: string[]; hot: Set<number>; /** Lines this step skips. */ off?: Set<number>; lang: Lang | PlLang; layoutKey: string; label?: string }) {
   const box = useRef<HTMLDivElement>(null)
   const first = Math.min(...[...hot])
   useEffect(() => {
@@ -88,7 +88,8 @@ export function CodeLines({ lines, hot, lang, layoutKey, label = 'Code' }: { lin
   return (
     <div ref={box} tabIndex={0} role="group" aria-label={label} className="viz-code relative max-h-[360px] overflow-auto rounded-xl py-2 font-mono text-[12.5px] leading-[1.75]">
       {lines.map((line, i) => (
-        <div key={i} data-line={i} className={cn('viz-code-line relative flex pr-3', hot.has(i) && 'viz-code-hot', hot.size > 0 && !hot.has(i) && 'viz-code-cold')}>
+        <div key={i} data-line={i} className={cn('viz-code-line relative flex pr-3', hot.has(i) && 'viz-code-hot', hot.size > 0 && !hot.has(i) && 'viz-code-cold', off?.has(i) && 'viz-code-off')}>
+          {off?.has(i) && <span className="sr-only">Skipped: </span>}
           {hot.has(i) &&
             (i === first ? (
               <motion.span layoutId={`hl-${layoutKey}`} className="viz-code-bar absolute inset-y-0 left-0 w-full" transition={{ type: 'spring', stiffness: 500, damping: 40 }} />

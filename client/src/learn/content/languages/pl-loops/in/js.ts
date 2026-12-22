@@ -7,7 +7,7 @@ const pack: LangPack = {
   animations: {
     'pl-loop-ring': {
       code: prog`
-let n = 3;            // @start
+let n = {=n};            // @start
 while (n > 0) {       // @test,stop
   console.log(n);     // @body
   n--;                // @step
@@ -61,7 +61,7 @@ console.log(total);         // @after
 for (let r = 0; r < 3; r++) {     // @start,row
   for (let c = 0; c < 3; c++) {   // @look
     if (grid[r][c] === x) {
-      console.log(r, c);          // @hit
+      console.log(r);             // @hit
       break;
     }
   }
@@ -103,6 +103,15 @@ console.log(best);     // @done
       ['console.log(i);', 'the body: runs five times, for 0 to 4'],
       '\n}',
     ],
+    list: [
+      ['const marks = [72, 35, 90];', 'three numbers in a row, under one name'],
+      '\n',
+      ['marks[0]', 'the first one, 72: places count from 0'],
+      '\n',
+      ['marks[1]', 'the second one, 35'],
+      '\n',
+      ['marks.length', 'how many there are: 3'],
+    ],
     each: [
       ['for', 'once for every item'],
       ' (',
@@ -116,12 +125,13 @@ console.log(best);     // @done
       '\n}',
     ],
     jumps: [
-      'if (v === 0) ',
+      'for (const v of values) {\n  if (v === 0) ',
       ['continue;', 'skip the rest of this pass; take the next item'],
-      '\nif (v < 0) ',
+      '\n  if (v < 0) ',
       ['break;', 'leave the loop now'],
-      '\n',
+      '\n  ',
       ['total += v;', 'reached only when neither happened'],
+      '\n}',
     ],
     largest: [
       ['let best = a[0];', 'true at the start: one item, and it is the largest'],
@@ -227,17 +237,6 @@ console.log("passed", passed, "of", marks.length);
 `,
       out: 'passed 3 of 4\n',
     },
-    keep: {
-      code: prog`
-const xs = [1, 2, 2, 3];
-const kept = [];
-for (const x of xs) {
-  if (x !== 2) kept.push(x);
-}
-console.log(kept.join(" "));
-`,
-      out: '1 3\n',
-    },
     'skip-stop': {
       code: prog`
 const values = [4, 0, 7, -2, 5];
@@ -337,24 +336,24 @@ console.log(total);
 `,
       out: '15\n',
     },
-    remove: {
+    position: {
       code: prog`
-const xs = [1, 2, 2, 3];
-for (const x of xs) {
-  if (x === 2) xs.splice(xs.indexOf(x), 1);
+const marks = [72, 35, 90];
+for (const m of marks) {
+  console.log(marks[m]);
 }
-console.log(xs.join(" "));
 `,
-      line: [3, 2],
+      line: 3,
       kind: 'wrong',
-      shows: '1 2 3\n',
-      why: 'When the first 2 goes, the second one moves into its place. The loop has already passed that place.',
+      shows: 'undefined\nundefined\nundefined\n',
+      why: 'm is already the item, 72. `marks[72]` asks for a place that does not exist, and JavaScript answers `undefined`.',
       fix: prog`
-let xs = [1, 2, 2, 3];
-xs = xs.filter((x) => x !== 2);
-console.log(xs.join(" "));
+const marks = [72, 35, 90];
+for (const m of marks) {
+  console.log(m);
+}
 `,
-      out: '1 3\n',
+      out: '72\n35\n90\n',
     },
     'skipped-update': {
       code: prog`
@@ -428,17 +427,17 @@ console.log(best);
     },
   },
   makes: {
-    doubling: { starter: 'const goal = Number(require("fs").readFileSync(0, "utf8"));\n\n// your code here\n' },
-    table: { starter: 'const n = Number(require("fs").readFileSync(0, "utf8"));\n\n// your code here\n' },
-    above: { starter: 'const temps = require("fs").readFileSync(0, "utf8").trim().split(/\\s+/).map(Number);\n\n// your code here\n' },
-    'first-negative': { starter: 'const xs = require("fs").readFileSync(0, "utf8").trim().split(/\\s+/).map(Number);\n\n// your code here\n' },
-    streak: { starter: 'const days = require("fs").readFileSync(0, "utf8").trim().split(/\\s+/).map(Number);\n\n// your code here\n' },
+    doubling: { starter: 'const goal = Number(require("fs").readFileSync(0, "utf8"));\n\n// your code here\n', idiom: '`let` for what changes, `const` for `goal`, which never does.' },
+    table: { starter: 'const n = Number(require("fs").readFileSync(0, "utf8"));\n\n// your code here\n', idiom: '`let i` in the loop’s head: `i` is gone when the loop ends.' },
+    above: { starter: 'const temps = require("fs").readFileSync(0, "utf8").trim().split(/\\s+/).map(Number);\n\n// your code here\n', idiom: '`for (const t of temps)`: `const`, because every pass makes a new `t`.' },
+    'first-negative': { starter: 'const xs = require("fs").readFileSync(0, "utf8").trim().split(/\\s+/).map(Number);\n\n// your code here\n', idiom: '`xs.findIndex(x => x < 0)` does this search, and answers −1 when nothing fits.' },
+    streak: { starter: 'const days = require("fs").readFileSync(0, "utf8").trim().split(/\\s+/).map(Number);\n\n// your code here\n', idiom: '`best = Math.max(best, now);` says it in one line.' },
   },
   questions: {
     'lp-while-count': { code: 'let n = 50;\nwhile (n > 1) {\n  n = Math.trunc(n / 2);\n}' },
     'lp-while-forever': { code: 'let i = 1;\nwhile (i !== 10) {\n  i += 2;\n}' },
     'lp-for-range': { code: 'for (let i = 2; i < 10; i += 3) {\n  console.log(i);\n}' },
-    'lp-each-index': { options: ['for (const [i, m] of marks.entries())', 'for (const m of marks)'], explain: 'entries() gives a pair, the position and the item, on every pass.' },
+    'lp-each-index': { options: ['for (const [i, m] of marks.entries())', 'for (const m of marks)', 'for (const i of marks)'], miss: ['', 'This gives the items and never says where they are.', 'Naming it i does not help: `of` still gives the item.'], explain: 'entries() gives a pair, the position and the item, on every pass.' },
     'lp-each-js': { code: 'for (const x in [10, 20]) {\n  console.log(x);\n}', accept: ['0'], explain: '`in` gives the positions, 0 and 1, and as text. `of` would give 10 and 20.' },
     'lp-brk-trace': { code: 'let s = 0;\nfor (const v of [3, -1, 4, 0, 6, 2]) {\n  if (v < 0) continue;\n  if (v === 0) break;\n  s += v;\n}\nconsole.log(s);' },
     'lp-brk-inner': { code: 'for (let r = 0; r < 3; r++) {\n  for (let c = 0; c < 3; c++) {\n    if (c === 1) break;\n    console.log(r, c);\n  }\n}' },

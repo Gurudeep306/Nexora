@@ -52,13 +52,11 @@ fn main() {
     io::stdin().read_to_string(&mut text).unwrap();
     let xs: Vec<i32> = text.split_whitespace().map(|w| w.parse().unwrap()).collect();
     let mut at = -1;
-    let mut i = 0;
-    for x in xs {
-        if x < 0 {
-            at = i;
+    for (i, x) in xs.iter().enumerate() {
+        if *x < 0 {
+            at = i as i32;
             break;
         }
-        i += 1;
     }
     if at >= 0 {
         println!("{at}");

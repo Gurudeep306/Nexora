@@ -59,7 +59,7 @@ async function loadAlgorithms() {
 async function loadLanguageRuns() {
   hook();
   const root = path.join(LEARN, 'content', 'languages');
-  const { animationOf } = await import(pathToFileURL(path.join(root, 'pack.ts')).href);
+  const { animationOf, fillInputs } = await import(pathToFileURL(path.join(root, 'pack.ts')).href);
   const out = [];
   for (const topic of fs.readdirSync(root).filter((d) => d.startsWith('pl-'))) {
     const dir = path.join(root, topic);
@@ -71,7 +71,7 @@ async function loadLanguageRuns() {
       for (const f of packs) {
         const pack = (await import(pathToFileURL(path.join(dir, 'in', f)).href)).default;
         const own = pack.animations[a.id];
-        if (own) out.push({ id: `${a.id} (${pack.lang})`, run: () => a.run(defaults(a), pack.lang, animationOf(own).words) });
+        if (own) out.push({ id: `${a.id} (${pack.lang})`, run: () => a.run(defaults(a), pack.lang, Object.fromEntries(Object.entries(animationOf(own).words).map(([k, w]) => [k, fillInputs(w, defaults(a))]))) });
       }
     }
   }
