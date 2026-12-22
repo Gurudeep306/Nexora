@@ -7,6 +7,7 @@
   updated). Companies is an A–Z jump row over a dense index. "New set" is the
   one primary, only on Yours. No cards, no "Series" eyebrow.
 */
+import { PageLoading } from '@/components/page/Loading'
 import { useMemo, useState } from 'react'
 import { Link, useNavigate, useSearchParams } from 'react-router-dom'
 import { PageHeader } from '@/components/page/PageHeader'
@@ -201,7 +202,7 @@ function Companies({ sets, reported, loading }: { sets: SetCard[]; reported: { c
     [sets, reported],
   )
   const letters = byLetter(all)
-  if (loading) return <p className="ipb-quiet" aria-busy="true">Loading companies…</p>
+  if (loading) return <PageLoading label="Loading companies" />
   return (
     <div>
       <nav aria-label="Jump to a letter">

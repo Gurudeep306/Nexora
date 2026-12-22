@@ -234,6 +234,12 @@ from a range, since test files run in parallel and a clash fails the run.
   `client/src/styles/nexora-ui.css`) because the older code already uses
   `accent` and `secondary` with other meanings. What to fix next per page:
   `docs/ui/audit-2026-12.md`.
+- **A wait never looks stuck (owner, 2026-12-22; `docs/ui/loading.md`).** One loading
+  picture for the whole site: `<PageLoading label="…" />` where a page's content will
+  be, `<PageWait label="…" />` inside a page-size skeleton; opening a page and the top
+  line are handled for you (`components/page/LoadingHost.tsx`). Never a blank area, a
+  bare "Loading…" line or `Suspense fallback={null}` around a page's own part, and
+  never a minimum time on screen (`tests/page-wait.test.js`).
 - **Every dropdown uses the dropdown pack** (`components/sc/dropdown.tsx`,
   rules in `dropdown-rules.ts`, styles `styles/ink-dropdown.css`, gallery
   `/kit?section=dropdowns`; owner's ask, 2026-12-20): `Dropdown` to choose a
@@ -814,6 +820,9 @@ the model farm.
   server has read them; one feed per job system per company.
   Freshers come first (owner, 2026-12-21): the feed's Early career switch
   (`early=1`, `isEarly` in `src/jobs/feed.js`) and "Early career first" order.
+  Freshers (`early=fresher`, `isFresher`; owner, 2026-12-22) holds only what
+  someone with no experience can apply to, and "0–1 years" ends by 1: never
+  let 1+, 0–2 or 1–3 years into either band again (`inBand`).
   The feed index is rebuilt in slices, at most every 90 s; never rebuild it
   in one synchronous pass or after every fetch (it blocked the live server
   for seconds). Jobs pages are open to visitors without an

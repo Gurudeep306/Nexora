@@ -19,6 +19,24 @@ export type PageComponent<T extends AnyComponent> = ComponentType<ComponentProps
 
 const loading = new Set<Promise<unknown>>()
 
+// Parts that pages started as their own files ran ({ withParent: true }) and that are still on their way.
+const parts = new Set<Promise<unknown>>()
+/** Longest a page waits for its part before it opens with its own loading picture. */
+const PART_MS = 1500
+async function partsHere(): Promise<void> {
+  let late = false
+  let timer = 0
+  const limit = new Promise<void>((r) => {
+    timer = window.setTimeout(() => {
+      late = true
+      r()
+    }, PART_MS)
+  })
+  // A part may start a part of its own, so look again after each round.
+  while (parts.size && !late) await Promise.race([Promise.allSettled([...parts]), limit])
+  window.clearTimeout(timer)
+}
+
 /**
  * `withParent`: this is the part its page always draws, so it starts loading
  * as soon as the page's own file runs, not when the page first draws.
@@ -29,7 +47,10 @@ export function pageLazy<T extends AnyComponent>(loader: () => Promise<{ default
   const load = () => {
     if (pending) return pending
     const p = loader().then(
-      (m) => {
+      async (m) => {
+        // A page is ready when the part it always draws is: opening it in two steps would
+        // show React's fallback in between, held for about 0.3 s after everything arrived.
+        if (!withParent && parts.size) await partsHere()
         ready = m.default
         return m
       },
@@ -50,7 +71,12 @@ export function pageLazy<T extends AnyComponent>(loader: () => Promise<{ default
     const [Now] = useState(() => ready ?? Later)
     return createElement(Now, props)
   }
-  if (withParent) load().catch(() => {})
+  if (withParent) {
+    const part = load()
+    parts.add(part)
+    const done = () => void parts.delete(part)
+    part.then(done, done)
+  }
   return Object.assign(Page, { load }) as PageComponent<T>
 }
 
