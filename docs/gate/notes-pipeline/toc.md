@@ -99,8 +99,10 @@ Full proofs go in `depth="deep"` blocks, so they are there without being in the 
 
 - A key you can show is wrong goes in `content/gate-notes/_errata/toc-NN.md` (NN = your chapter) with the
   proof. Do not edit `questions.json` or `src/gate/fixes/`.
-- Compiler Design holds questions on ambiguity and parse trees too. They stay there; link them, don't
-  embed them.
+- Other subjects in the bank hold questions a TOC student must be able to answer: ambiguity and parse trees
+  under Compiler Design, state machines under Digital Logic, countable sets under Discrete Maths. They keep
+  their subject in the bank, and are **not** counted in the 306. Embed one as an extra `:::pyq` row when your
+  chapter teaches the idea it tests; leave out those that need parsing (LL, LR) or circuits.
 
 ## The parts
 
