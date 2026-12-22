@@ -1512,8 +1512,9 @@ const frames: Builder = (s, f, m, width) => {
     const oy = at[col]
     const o = s.objects?.find((q) => q.id === slot.id)
     if (o) {
-      const top = oy + slot.h - box
-      marks.push({ id: `${s.id}-obj-${o.id}`, text: o.label, x: ox, y: oy + 12, anchor: 'start', sans: true })
+      // The label goes under the cells: an arrow to an object comes in from above or from the left.
+      const top = oy + slot.h - box - 24
+      marks.push({ id: `${s.id}-obj-${o.id}`, text: o.label, x: ox, y: oy + slot.h - 6, anchor: 'start', sans: true })
       o.cells.forEach((id, i) => {
         const z = size(f, m, s, id)
         out.push({ id, x: ox + i * (z.w + join), y: top, w: z.w, h: box, tagSide: 'bottom', enter: [0, 10] })
