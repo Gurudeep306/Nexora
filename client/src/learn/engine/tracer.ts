@@ -21,6 +21,7 @@ import type {
   Role,
   Scalar,
   StackState,
+  StepAsk,
   Structure,
   TreeNode,
   TreeState,
@@ -914,8 +915,24 @@ export class TCalls {
   }
 }
 
+/**
+ * An ask's options in the order the reader sees them: numbers from small to
+ * large, words in an order that depends on the question, so the right one has
+ * no usual place. A wrong option that this input makes right is left out.
+ */
+export function askOptions({ q, answer, wrong, why }: { q: string; answer: string; wrong: string[]; why?: string }): StepAsk {
+  const all = [...new Set([answer, ...wrong])]
+  if (all.every((o) => o.trim() !== '' && Number.isFinite(Number(o)))) all.sort((a, b) => Number(a) - Number(b))
+  else {
+    const turn = [...q].reduce((n, ch) => (n * 31 + ch.charCodeAt(0)) >>> 0, 7) % all.length
+    all.push(...all.splice(0, turn))
+  }
+  return { q, options: all, answer: all.indexOf(answer), why }
+}
+
 export class Tracer {
   frames: Frame[] = []
+  private asking?: StepAsk
   private live: { snap(): Structure }[] = []
   private vars: Record<string, Scalar> = {}
   private out: string[] = []
@@ -997,6 +1014,14 @@ export class Tracer {
     this.out.push(line)
     this.hasOut = true
   }
+  /**
+   * Stops the animation before the next step and asks what will happen.
+   * Work `answer` and `wrong` out from the input: when the reader changes it,
+   * the question is asked again and its answer is still right. One per run.
+   */
+  ask(a: { q: string; answer: string; wrong: string[]; why?: string }) {
+    this.asking = askOptions(a)
+  }
   step(step: string, note: string, vars?: Record<string, Scalar>) {
     if (this.frames.length >= this.limit) throw new TraceLimit()
     const prev = this.vars
@@ -1014,7 +1039,8 @@ export class Tracer {
       const o: OutputState = { kind: 'output', id: '__out', label: 'Output', lines: [...this.out] }
       structures.push(o)
     }
-    this.frames.push({ step, note, structures })
+    this.frames.push(this.asking ? { step, note, structures, ask: this.asking } : { step, note, structures })
+    this.asking = undefined
   }
 }
 

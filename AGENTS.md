@@ -788,13 +788,18 @@ the model farm.
   `client/src/learn/content/languages/AUTHORING.md`, with `pl-loops` as the
   example**: shared pages name things by id, `in/<language>.ts` holds
   everything in one language, and the blocks are watch, syntax,
-  predict, break it, arrange, make, bridge. At most 150 words a page. Folders are
+  predict, break it, arrange, make, bridge. At most 150 words a page. The second format (`format: 2` in `meta.ts`; animations ask once, tap the wrong line, known mistakes get a reply) is what every topic is brought to. Folders are
   found by name; the order is in `path/` and `tracks/`. Topics without an
   `in/` folder are in the old format and keep working (old spec
   `docs/languages/README.md`). Every lab is compiled, run and compared byte
   for byte by `node scripts/languages/verify.mjs <topic>` (CI job "Languages
   course labs"; a lab that compiles with warnings fails). Written so far:
-  `pl-first-program`, `pl-variables`, `pl-numbers`, `pl-text`, `pl-input-output`, `pl-conditions`, `pl-if`, `pl-loops`, `pl-functions`, `pl-scope`, `pl-passing`, `pl-recursion`, `pl-closures`, `pl-arrays`, `pl-strings`, `pl-maps-sets`, `pl-iteration`, `pl-memory`, `pl-pointers`, `pl-dynamic-memory` (a lab's `stdin` is fed to every language); labs share `prog` from `languages/prog.ts` (write a backtick inside one as `${BT}`); `t.array(…, { dense: true })` gives narrow cells for bits and digits. One topic per pull request.
+  `pl-first-program`, `pl-variables`, `pl-numbers`, `pl-bits`, `pl-text`, `pl-input-output`, `pl-conditions`, `pl-if`, `pl-loops`, `pl-functions`, `pl-scope`, `pl-passing`, `pl-recursion`, `pl-closures`, `pl-arrays`, `pl-strings`, `pl-maps-sets`, `pl-iteration`, `pl-memory`, `pl-pointers`, `pl-dynamic-memory` (a lab's `stdin` is fed to every language); labs share `prog` from `languages/prog.ts` (write a backtick inside one as `${BT}`); `t.array(…, { dense: true })` gives narrow cells for bits and digits. One topic per pull request.
+  Its home (`pages/learn-ink/InkLanguages.tsx`, a page per language beside it)
+  reads the path from the registry. "Your next language" compares 44 small jobs
+  (`pages/learn-ink/languages/compare-data.ts`): never type a result there
+  unless it ran; `node --experimental-strip-types scripts/languages/compare/verify.mjs`
+  runs them all and writes the fixture its test reads.
 - **Jobs (phase 1 being built, pull request 660):** `/jobs` (one centred
   column, filter pills with counts, rows with highlights), each opening on
   its own page (the description in reading order, Apply in a side panel),

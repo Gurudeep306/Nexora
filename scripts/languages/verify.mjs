@@ -12,11 +12,15 @@
  *   • in the lesson format (a topic with an in/ folder): the word limits, a
  *     viz first on each page, a make and an arrange in each stop, and every
  *     block written (or marked as missing) in every language;
+ *   • in the second format (meta.ts: format: 2), also: an ask in the first
+ *     animation of each page (worked out for random inputs too), a lab and a
+ *     make on each page, two arranges in the stop, the wrong line of every
+ *     mistake, two slips for every make, and the bridge after the make;
  *   • every program, really built and run (gcc C17, g++ C++20, Java 21,
  *     Python 3, Node, Go, Rust): labs print what the page says; mistakes fail
  *     the way the page says and their fixes work; an arrange works in the
  *     right order and in no neighbouring one; a make's solution passes its
- *     tests and its starter doesn't.
+ *     tests and its starter doesn't; each slip prints what the page says.
  *
  *   node scripts/languages/verify.mjs                 # every written topic
  *   node scripts/languages/verify.mjs pl-variables    # one topic
@@ -353,8 +357,15 @@ try {
       if (fresh) {
         const solutions = {}
         for (const l of Object.keys(packs)) solutions[l] = await reg.loadSolutions(T, l).catch(() => ({}))
+        const second = (await server.ssrLoadModule(`/src/learn/content/languages/${T}/meta.ts`)).default.format === 2
+        // The known wrong programs are never downloaded by a reader, so the registry does not know them.
+        const slips = {}
+        for (const l of Object.keys(packs)) {
+          const file = `/src/learn/content/languages/${T}/slips/${l}.ts`
+          if (fs.existsSync(path.join(client, file))) slips[l] = (await server.ssrLoadModule(file)).default
+        }
         const runs = (l) => !shapeOnly && !missing.has(l) && (!onlyLang || l === onlyLang)
-        totals.labs += checkStop({ T, topic, covered, packs, solutions, format, err, warn, runs, checks, record, runProgram, faultOf, defaultsOf, FOREVER })
+        totals.labs += checkStop({ T, topic, second, covered, packs, solutions, slips, format, err, warn, runs, checks, record, runProgram, faultOf, defaultsOf, FOREVER })
       }
       console.log(`· ${T}: ${topic.pages.length} pages, ${topic.questions.length} questions, ${(topic.algorithms ?? []).length} animations`)
     }

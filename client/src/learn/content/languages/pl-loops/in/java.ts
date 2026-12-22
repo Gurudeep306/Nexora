@@ -351,6 +351,7 @@ public class Main {
     }
 }
 `,
+      line: [4, 5],
       kind: 'forever',
       shows: '3\n3\n3\n3\n3\n3\n3\n3\n',
       why: 'n is 3 for ever, so the test is always true. Something in the body has to change n.',
@@ -380,6 +381,7 @@ public class Main {
     }
 }
 `,
+      line: 4,
       kind: 'wrong',
       shows: '10\n',
       why: 'i < 5 is false when i is 5, so the 5 was never added.',
@@ -411,6 +413,7 @@ public class Main {
     }
 }
 `,
+      line: [8, 7],
       kind: 'runtime',
       shows: 'Exception in thread "main" java.util.ConcurrentModificationException\n\tat java.base/java.util.ArrayList$Itr.checkForComodification(ArrayList.java:1095)\n\tat java.base/java.util.ArrayList$Itr.next(ArrayList.java:1049)\n\tat Main.main(Main.java:7)\n',
       match: 'ConcurrentModificationException',
@@ -442,6 +445,7 @@ public class Main {
     }
 }
 `,
+      line: [5, 7],
       kind: 'forever',
       shows: '0\n1\n',
       why: 'At 2, `continue` jumps over `i++` too. i stays 2, and the loop goes round in silence.',
@@ -470,6 +474,7 @@ public class Main {
     }
 }
 `,
+      line: 4,
       kind: 'wrong',
       shows: '0\n',
       why: '0 is not in the list. "best is the largest so far" was false from the start, and nothing ever beat it.',
