@@ -2683,7 +2683,7 @@
       },
       {
        "id": "rice",
-       "title": "Rice's theorem and the step-limit trap",
+       "title": "Rice’s theorem and the step-limit trap",
        "href": "/courses/toc/rice",
        "minutes": 35,
        "pyq": [
@@ -2704,7 +2704,7 @@
       },
       {
        "id": "post-correspondence",
-       "title": "Post's correspondence problem",
+       "title": "Post’s correspondence problem",
        "href": "/courses/toc/post-correspondence",
        "minutes": 25
       }

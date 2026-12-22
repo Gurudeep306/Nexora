@@ -2,7 +2,7 @@
 id: post-correspondence
 subject: toc
 chapter: undecidability
-title: "Post's correspondence problem"
+title: "Post’s correspondence problem"
 order: 6
 prerequisites: [reductions]
 pyq_topics: []

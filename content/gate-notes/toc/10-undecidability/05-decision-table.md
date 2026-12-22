@@ -58,7 +58,7 @@ Which are decidable? (1) A CFG is ambiguous. (2) $L(G)$ is infinite. (3) Two NFA
 :::
 :::pyq{id="cse-2021-1-cs-12" view="row" title="Two DFAs, two PDAs" tests="fig-table" depth="quick"}
 :::
-:::pyq{id="cse-2018-cs-36" view="row" title="Four problems, the last one hides an answer" tests="fig-table,always-yes" depth="quick"}
+:::pyq{id="cse-2018-cs-36" view="row" title="Four problems, I to IV, with an NFA" tests="fig-table,always-yes" depth="quick"}
 :::
 :::pyq{id="cse-2017-2-cs-41" view="row" title="R, G and M" tests="ex-table" depth="quick"}
 :::

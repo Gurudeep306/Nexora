@@ -55,7 +55,8 @@
 .dc-order li[data-empty] { font-weight: 400; color: var(--text-3); }
 .dc-order b { font: 600 13px var(--fig-mono); color: var(--text-3); }
 .dc-tile { display: inline-grid; min-width: 56px; padding: 6px 10px; border: 0; border-radius: 8px; background: var(--surface-3); font: 600 15px/24px var(--fig-mono); color: var(--text); text-align: center; cursor: pointer; }
-.dc-tile span + span { border-top: 1px solid var(--fig-faint); }
+.dc-tile b { font-weight: 600; }
+.dc-tile b ~ b { border-top: 1px solid var(--fig-faint); }
 .dc-rows { display: grid; gap: 4px; min-height: 68px; overflow-x: auto; }
 .dc-row { display: flex; align-items: center; gap: 2px; }
 .dc-row > span:first-child { flex: 0 0 60px; font-size: 13px; color: var(--text-3); }

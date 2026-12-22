@@ -84,12 +84,12 @@ WITH_REGEX = {
 FIGURE_COLUMNS = [("REG", "DFA, NFA, regex"), ("CFL", "CFG, PDA"), ("RE", "Any TM")]
 FIGURE_ROWS = [
     ("membership", "Is w in L?", "Run the DFA. For a grammar, use CYK. A Turing machine may loop on w, so waiting for its answer may never end."),
-    ("emptiness", "Is L empty?", "DFA: can an accepting state be reached? CFG: can S produce any string of terminals? For Turing machines, Rice says no."),
-    ("finiteness", "Is L finite?", "DFA: look for a loop on a road to an accepting state. CFG: look for a cycle of useful variables that adds letters. For Turing machines, Rice."),
+    ("emptiness", "Is L empty?", "DFA: can an accepting state be reached? CFG: can S produce any string of terminals? For Turing machines, Rice makes it undecidable."),
+    ("finiteness", "Is L finite?", "DFA: look for a loop on a road to an accepting state. CFG: look for a cycle of useful variables that adds letters. For Turing machines, Rice again."),
     ("universality", "Is L = Σ*?", "DFA: swap the accepting states and test emptiness. CFLs are not closed under complement, so that road is closed, and there is no other."),
     ("equality", "Is L₁ = L₂?", "DFA: build the difference and test emptiness. For CFGs, let the second grammar produce every string. Then this is the row above, so it is just as hard."),
     ("disjoint", "Is L₁ ∩ L₂ = ∅?", "DFA: build the product and test emptiness. The intersection of two CFLs need not be a CFL, and Post’s dominoes make this question undecidable."),
-    ("regular", "Is L regular?", "For a DFA the answer is always yes. For a CFG it is undecidable. For a Turing machine it is a property of the language, so Rice says no."),
+    ("regular", "Is L regular?", "For a DFA the answer is always yes. For a CFG it is undecidable. For a Turing machine it is a property of the language, so Rice makes it undecidable."),
 ]
 
 

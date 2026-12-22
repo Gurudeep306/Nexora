@@ -2,7 +2,7 @@
 id: rice
 subject: toc
 chapter: undecidability
-title: "Rice's theorem and the step-limit trap"
+title: "Rice’s theorem and the step-limit trap"
 order: 4
 prerequisites: [reductions]
 pyq_topics: [toc/tm, toc/turing]

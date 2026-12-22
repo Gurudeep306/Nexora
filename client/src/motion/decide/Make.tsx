@@ -220,7 +220,7 @@ function Fill({ cols, options, rows }: { cols: string[]; options: string[]; rows
         <caption className="sr-only">Press a cell to change its answer.</caption>
         <thead>
           <tr>
-            <th scope="col" />
+            <th scope="col">Question</th>
             {cols.map((c) => (
               <th key={c} scope="col">{c}</th>
             ))}
@@ -301,9 +301,11 @@ function Lay({ tiles }: { tiles: Tile[] }) {
     <>
       <div className="dc-picks" role="group" aria-label="Tiles">
         {tiles.map(([t, b], i) => (
-          <button key={i} type="button" className="dc-tile" aria-label={`Lay tile ${i + 1}: top ${t}, bottom ${b}`} disabled={won || bad >= 0 || seq.length >= LONGEST} onClick={() => setSeq([...seq, i])}>
-            <span>{t}</span>
-            <span>{b}</span>
+          <button key={i} type="button" className="dc-tile" disabled={won || bad >= 0 || seq.length >= LONGEST} onClick={() => setSeq([...seq, i])}>
+            <span className="sr-only">Lay tile {i + 1}, top </span>
+            <b>{t}</b>
+            <span className="sr-only">, bottom </span>
+            <b>{b}</b>
           </button>
         ))}
       </div>

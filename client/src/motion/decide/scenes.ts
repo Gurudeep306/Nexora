@@ -278,7 +278,7 @@ export function reduceFrames(fact: Fact): BoardFrame[] {
   const other = know === 'A' ? 'B' : 'A'
   const draw = (s: number) => (w: number) =>
     board(w, (p) => {
-      const bw = Math.min(200, (w - 56) / 2)
+      const bw = Math.min(200, (w - (w < 300 ? 40 : 56)) / 2)
       const xa = (w - Math.min(w, 560)) / 2
       const xb = w - xa - bw
       const at = { A: xa, B: xb }
@@ -535,7 +535,7 @@ export function tableFrames(cols: string[], rows: TableRow[]): BoardFrame[] {
         const y = 56 + i * 41
         const now = i === k - 1
         p.box(`r${i}`, 0, y, lab - 5, 36, r.q, now ? 'strong' : i < k ? 'rest' : 'quiet', { look: 'left', size: p.slim ? 12 : 14 })
-        r.cells.forEach((v, j) => p.box(`c${i}-${j}`, c.x(j), y, c.w, 36, i < k ? (v ? '✓ yes' : '✗ no') : '', i < k ? (v ? 'ok' : 'bad') : 'ghost', { size: 13 }))
+        r.cells.forEach((v, j) => p.box(`c${i}-${j}`, c.x(j), y, c.w, 36, i < k ? (c.w < 60 ? '' : v ? '✓ ' : '✗ ') + (v ? 'yes' : 'no') : '', i < k ? (v ? 'ok' : 'bad') : 'ghost', { size: 13 }))
       })
     })
   return [
