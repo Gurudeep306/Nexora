@@ -555,6 +555,13 @@ from a range, since test files run in parallel and a clash fails the run.
   Lessons (`/gate/lessons`), Leaderboard. Pages inside a section light its tab instead of
   having one (`also` in `gate/shell/nav.ts`): practice → Past questions, the
   full mock → Tests, analytics → Report, the daily question → Home.
+- **Mocks by subject and topic** (owner, 2026-12-22; GATE → Tests → Build a mock,
+  `gate/ink/TestBuilderSheet.tsx`, rules in `builderRules.ts`, picking in `src/routes/gate-me.js`):
+  every question has a subject and a topic of it, ids from `subjects.CSE` in
+  `src/gate/questions.json`. Our own mock questions are one file per mock in `src/gate/mocks/`
+  (its README has the shape), never in `questions.json`: `bank.questions` and `bank.papers` are past
+  papers only, mocks are `bank.mockQuestions` / `bank.mockPapers` (`mock: true`), and `byId` finds both.
+  A label for a question uses `paperLabel`, which never calls a mock question a past one.
 - **Question bank and related questions** (`src/gate/notes-bank.js`,
   `gate/notes/QuestionBank.tsx`, `RelatedQuestions.tsx`): a notes subject's
   page has a Questions tab (`?view=questions`, `&q=` searches, ids too) with

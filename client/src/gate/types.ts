@@ -30,6 +30,8 @@ export interface GateFigure {
 export interface GateQuestion {
   id: string
   paper: string
+  /** Written by us for a mock, not from a past paper. */
+  mock?: boolean
   exam: 'CSE' | 'IT' | 'DA'
   year: number
   set: number | null
@@ -82,6 +84,8 @@ export interface GateMeta {
     bySubject: Record<string, number>
     byYear: Record<string, number>
     byType: Record<string, number>
+    /** Questions a test can use, by "subject" and "subject/topic". */
+    forTests?: Record<'CSE' | 'DA', Record<string, number>>
   }
 }
 
@@ -111,8 +115,9 @@ export interface GateDetail {
   group: GateQuestion[]
 }
 
-/** Paper label used everywhere: "GATE CSE 2014 Set 1". */
-export function paperLabel(p: { exam: string; year: number; set: number | null }) {
+/** Paper label used everywhere: "GATE CSE 2014 Set 1"; a question we wrote never reads as a past one. */
+export function paperLabel(p: { exam: string; year: number; set: number | null; mock?: boolean }) {
+  if (p.mock) return 'Nexora mock'
   return `GATE ${p.exam} ${p.year}${p.set ? ` Set ${p.set}` : ''}`
 }
 
