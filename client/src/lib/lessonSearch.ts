@@ -9,6 +9,7 @@ import type { SearchResult } from '@/gate/notes/types'
 import type { IconName } from '@/components/icon/names'
 import { engineeringHref } from '@/pages/engineering/href'
 import { HUB_OPEN } from '@/pages/engineering/release'
+import { HOME as LANGUAGES_HOME, languageHref, subjectLanguageHref } from '@/pages/learn-ink/languages/slugs'
 
 /*
  * One "find a lesson" index for the whole site: every written lesson (GATE
@@ -105,6 +106,40 @@ function useEngIndex(enabled: boolean): EngIndex | null {
   }, [enabled, ix])
   return ix
 }
+/* The programming languages course: its written stops and chapters, and each language's page. */
+interface PlIndex {
+  topics: { id: string; title: string; unit: string }[]
+  langs: { id: string; label: string; blurb: string }[]
+}
+let plIndex: PlIndex | null = null
+let plLoad: Promise<PlIndex> | null = null
+function loadPlIndex(): Promise<PlIndex> {
+  plLoad ??= Promise.all([import('@/learn/content/languages/registry'), import('@/learn/content/languages/langs')]).then(
+    ([r, l]) =>
+      (plIndex = {
+        topics: r.PL_TOPICS.filter((t) => t.load).map((t) => ({ id: t.id, title: t.title, unit: r.plPlace(t.id)?.unit.title ?? '' })),
+        langs: l.PL_LANGS.map((x) => ({ id: x.id, label: x.label, blurb: x.blurb })),
+      }),
+  )
+  return plLoad
+}
+function usePlIndex(enabled: boolean): PlIndex | null {
+  const [ix, setIx] = useState<PlIndex | null>(plIndex)
+  useEffect(() => {
+    if (!enabled || ix) return
+    let live = true
+    loadPlIndex()
+      .then((v) => live && setIx(v))
+      .catch(() => {
+        plLoad = null // try again next time
+      })
+    return () => {
+      live = false
+    }
+  }, [enabled, ix])
+  return ix
+}
+
 /** The course itself, found by its name or what it teaches. */
 const ENGINEERING = { label: 'How Software Works', hint: 'From one request to designing whole systems', words: ['how software works', 'system design', 'systems design', 'nexora engineering', 'software engineering', 'engineering'] }
 
@@ -167,6 +202,7 @@ export function useLessonSearch(query: string, { enabled = true, limit = 6 }: { 
   const loading = enabled && q.length >= 2 && notes.q !== q
   const ai = useAiIndex(enabled && q.length > 0)
   const eng = useEngIndex(enabled && q.length > 0)
+  const pl = usePlIndex(enabled && q.length > 0)
 
   const hits = useMemo<LessonHit[]>(() => {
     if (!enabled || !q) return []
@@ -198,6 +234,10 @@ export function useLessonSearch(query: string, { enabled = true, limit = 6 }: { 
       const r = matchRank(l.title, q)
       if (r >= 0) lessons.push({ r, h: { id: `eng:${l.id}`, kind: 'lesson', label: l.title, hint: `How Software Works · ${l.module}`, to: l.to } })
     }
+    for (const t of pl?.topics ?? []) {
+      const r = matchRank(t.title, q)
+      if (r >= 0) lessons.push({ r, h: { id: `pl:${t.id}`, kind: 'lesson', label: t.title, hint: `Programming languages · ${t.unit}`, to: `${LANGUAGES_HOME}/${t.id}` } })
+    }
     if (notes.q === q) {
       for (const n of notes.results) {
         const home = homeOfNotes.get(n.subject)
@@ -219,6 +259,7 @@ export function useLessonSearch(query: string, { enabled = true, limit = 6 }: { 
     const subjects: { h: LessonHit; r: number }[] = []
     const skills: { h: LessonHit; r: number }[] = []
     for (const c of clusters) {
+      if (subjectLanguageHref(c.id)) continue // taught in the programming languages course, below
       const r = Math.min(...[matchRank(nameOf(c), q), matchRank(c.short, q)].map((x) => (x < 0 ? 99 : x)))
       if (r < 99) subjects.push({ r, h: { id: `subject:${c.id}`, kind: 'subject', label: nameOf(c), hint: c.short, to: subjectHref(c) } })
       // One ladder (owner, 2026-12-18): subjects are searched by their written lessons only; a subject with
@@ -226,6 +267,12 @@ export function useLessonSearch(query: string, { enabled = true, limit = 6 }: { 
     }
     const er = Math.min(...ENGINEERING.words.map((w) => matchRank(w, q)).map((x) => (x < 0 ? 99 : x)))
     if (HUB_OPEN && er < 99) subjects.push({ r: er, h: { id: 'subject:engineering', kind: 'subject', label: ENGINEERING.label, hint: ENGINEERING.hint, to: engineeringHref() } })
+    for (const l of pl?.langs ?? []) {
+      const r = matchRank(l.label, q)
+      if (r >= 0) subjects.push({ r, h: { id: `pl-lang:${l.id}`, kind: 'subject', label: l.label, hint: 'Programming languages course', to: languageHref(l.id) } })
+    }
+    const pr = matchRank('Programming languages', q)
+    if (pr >= 0) subjects.push({ r: pr, h: { id: 'subject:languages', kind: 'subject', label: 'Programming languages', hint: 'One course for every language', to: LANGUAGES_HOME } })
     const top = (xs: { h: LessonHit; r: number }[], n: number) => {
       const seen = new Set<string>()
       return xs
@@ -243,7 +290,7 @@ export function useLessonSearch(query: string, { enabled = true, limit = 6 }: { 
       limit,
     )
     return [...lessonHits, ...top(subjects, Math.ceil(limit / 2)), ...skillHits]
-  }, [q, enabled, structure, notes, limit, ai, eng])
+  }, [q, enabled, structure, notes, limit, ai, eng, pl])
 
   return { hits, loading, ready: !!structure }
 }
