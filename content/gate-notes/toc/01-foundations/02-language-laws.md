@@ -264,13 +264,13 @@ Count lengths 1 to 4 by hand and put them into every option. Wrong recurrences d
 **Rule:** strings with **at least one** equal pair $=$ all strings $-$ strings with none.
 
 ::::example{#ex-gaps level="gate" title="Four 0s, two 1s, and the 1s apart" depth="quick"}
-How many binary strings have four 0s and two 1s, with no two 1s together?
+How many binary strings have four 0s and two 1s, with no `11`?
 
 :::step{why="The 0s have no rule, so they go first."}
 `_0_0_0_0_` has 5 gaps, the two ends included.
 :::
 
-:::step{why="Two 1s in one gap would touch, so each gap takes at most one."}
+:::step{why="A gap takes at most one 1, or two would touch."}
 Choose 2 of the 5 gaps: $\binom{5}{2}$.
 :::
 

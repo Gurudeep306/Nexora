@@ -2484,8 +2484,8 @@
     1452,
     689
    ],
-   "lessons": 42,
-   "pyqs": 306,
+   "lessons": 43,
+   "pyqs": 312,
    "written": 11,
    "size": {
     "w": 3266,
@@ -2579,11 +2579,21 @@
        "id": "strings-languages",
        "title": "Strings, languages and the operations on them",
        "href": "/courses/toc/strings-languages",
-       "minutes": 35,
+       "minutes": 30,
        "pyq": [
         "toc/regular"
        ],
        "pyqs": 5
+      },
+      {
+       "id": "language-laws",
+       "title": "Powers, laws and counting",
+       "href": "/courses/toc/language-laws",
+       "minutes": 35,
+       "pyq": [
+        "toc/regular"
+       ],
+       "pyqs": 6
       }
      ],
      "zone": 2,

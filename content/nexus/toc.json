@@ -53,7 +53,9 @@
         "Strings, prefixes, suffixes and substrings",
         "Languages in set notation",
         "Concatenation, powers and star",
-        "The empty set and the empty string"
+        "The empty set and the empty string",
+        "Reversal and laws for every language",
+        "Counting subsequences, languages and strings that avoid a pattern"
       ],
       "kind": "concept",
       "requires": [],
@@ -69,7 +71,8 @@
         "language-power"
       ],
       "lessons": [
-        "strings-languages"
+        "strings-languages",
+        "language-laws"
       ],
       "xpReward": 50,
       "syllabus": [

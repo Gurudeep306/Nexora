@@ -1236,6 +1236,7 @@
           "reason": "Correct: $\\sum_{\\ell=1}^{n}(n-\\ell+1)=n(n+1)/2$ substrings of all non-zero lengths."
         }
       ],
+      "shortcut": "Put $n = 3$. `abc` has 3 + 2 + 1 = 6 non-empty substrings. The options give 3, 9, 8 and 6, so the answer is D.\n\n- **Works when:** all symbols may be taken as different.\n- **Fails when:** letters repeat. `aaa` has only 3 different non-empty substrings, which is option A.",
       "pitfalls": [
         "Confusing substrings (contiguous) with subsequences ($2^n$).",
         "The wording \"of different lengths\" means \"of all the various lengths\", not one per length."

@@ -148,6 +148,59 @@ test('make it yourself: a wrong set is answered with the shortest string it gets
   }
 });
 
+test('laws: a true one never breaks, a false one does, and both sides are worked out exactly', async () => {
+  const { LAWS, lawDifference, lawRows, value } = await load('laws.ts');
+  const { lawFrames } = await load('frames.ts');
+  const small = ['', 'a', 'b', 'aa', 'ab'];
+  const sets = [[], ...small.map((x) => [x]), ...small.flatMap((x, i) => small.slice(i + 1).map((y) => [x, y]))];
+  // Brute force, straight from the definitions.
+  const real = (e, s) => {
+    if (typeof e === 'string') return new Set(s[e]);
+    const a = real(e[1], s);
+    if (e[0] === 'rev') return new Set([...a].map((w) => [...w].reverse().join('')));
+    if (e[0] === 'star') return star([...a].filter(Boolean), 5);
+    const b = real(e[2], s);
+    if (e[0] === 'cup') return new Set([...a, ...b]);
+    if (e[0] === 'cap') return new Set([...a].filter((w) => b.has(w)));
+    return new Set([...a].flatMap((u) => [...b].map((v) => u + v)).filter((w) => w.length <= 5));
+  };
+  for (const [id, law] of Object.entries(LAWS)) {
+    let broken = 0;
+    for (const L of sets) for (const M of sets) for (const N of JSON.stringify(law).includes('"N"') ? [[], [''], ['a'], ['', 'b']] : [['b']]) {
+      const s = { L, M, N };
+      const d = lawDifference(id, s);
+      if (d) broken += 1;
+      if (M.length < 2) for (const side of [law.left, law.right]) assert.deepEqual([...value(side, s, 5)].sort(), [...real(side, s)].sort(), `${id} ${JSON.stringify(s)}`);
+      if (d) assert.equal(real(law.left, s).has(d.word) || d.word.length > 5, d.left || d.word.length > 5);
+    }
+    assert.equal(broken === 0, law.why !== null, `${id}: broken ${broken} times`);
+    const s = { L: ['a'], M: ['b'], N: [''], ...law.try };
+    assert.equal(lawDifference(id, s) === null, law.why !== null, `${id}: the sets it opens with show the point`);
+    assert.ok(lawRows(id, s).length <= 8);
+    const frames = lawFrames(id, s);
+    sayable(frames);
+    assert.ok(frames.length <= 9, id);
+  }
+});
+
+test('subsequences and good strings: counted by brute force', async () => {
+  const { chooseFrames, growFrames } = await load('frames.ts');
+  const { GROWS, growRows } = await load('rules.ts');
+  for (const w of [...words(['a', 'b'], 5).slice(1), 'abcd', 'abac', 'abcde']) {
+    const all = new Set();
+    for (let m = 0; m < 2 ** w.length; m++) all.add([...w].filter((_, i) => (m >> i) & 1).join(''));
+    const frames = chooseFrames(w);
+    sayable(frames);
+    assert.ok(frames.length <= 9);
+    assert.match(`${frames.at(-1).title} ${frames.at(-1).text} ${frames.at(-1).result ?? ''}`, new RegExp(`\\b${all.size}\\b`), w);
+  }
+  for (const [id, g] of Object.entries(GROWS)) {
+    const every = words([...g.letters], g.upTo);
+    growRows(id).forEach((r, n) => assert.deepEqual(r.filter((w) => w.ok).map((w) => w.s).sort(), every.filter((w) => w.length === n && !g.bad.some((b) => w.includes(b))).sort(), `${id} ${n}`));
+    sayable(growFrames(id));
+  }
+});
+
 test('what a student types is read as a set, and a bad figure is refused', async () => {
   const { readSet } = await load('rules.ts');
   const { stringsSpecProblems } = await load('spec.ts');

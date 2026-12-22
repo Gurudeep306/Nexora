@@ -2131,7 +2131,7 @@
           "reason": "Includes string 3 and omits string 2, which is valid."
         }
       ],
-      "shortcut": "First check whether any piece begins another. Here none does, so one pass from the left decides each string and there is never anything to try again.",
+      "shortcut": "Each option leaves out one string, so find the one that is not in $L^*$. No piece begins another, so the cut is forced. String 3 is `baa · aa · ab · aa · aa`, and then `b` is left. It is out: option C.\n\n- **Works when:** no piece begins another, and exactly one string is left out by each option.\n- **Fails when:** a piece begins another. With $\\{a, ab, ba\\}$ the cut `a · a` of `aab` gets stuck, but `a · ab` works.",
       "pitfalls": [
         "Backing up and trying other cuts here only costs time. It is needed when one piece begins another, for example with $\\{a, ab, ba\\}$."
       ],

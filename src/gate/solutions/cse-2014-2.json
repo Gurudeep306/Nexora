@@ -1374,6 +1374,7 @@
           "reason": "(I) is true: regular languages are closed under concatenation."
         }
       ],
+      "shortcut": "Take $\\varepsilon$ from $L_1$ and `b` from $L_2$. So `b` is in $L_1L_2$, and it is not of the form $a^nb^n$. (II) is false. Nothing ties the two counts, so $L_1L_2 = a^*b^*$, and (I) is true: option A.\n\n- **Works when:** each set has its own free count.\n- **Fails when:** one set ties two counts itself. $\\{a^nb^n\\}\\{b^n\\}$ still compares them, and it is not regular.",
       "pitfalls": [
         "Using the same variable $n$ in both sets does not tie the exponents together after concatenation."
       ],
