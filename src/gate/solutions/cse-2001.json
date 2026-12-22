@@ -1529,6 +1529,7 @@
           "reason": "$6 \\times 8 = 48$, all distinguishable."
         }
       ],
+      "shortcut": "a's and b's are counted separately, so multiply: $6 \\cdot 8 = 48$. Do not take the lcm because 6 and 8 share a factor.\n\n- **Works when:** the counts belong to **different** symbols. A shared factor then changes nothing.\n- **Fails when:** one symbol carries both. “Number of a's divisible by 6 and by 8” is divisible by 24: 24 states, not 48.",
       "pitfalls": [
         "Adding the moduli instead of multiplying."
       ],
@@ -2936,6 +2937,7 @@
         "value": "5-state DFA, start $q_0$, accept $q_4$: $q_0$: a→$q_0$, b→$q_1$; $q_1$: a→$q_2$, b→$q_1$; $q_2$: a→$q_3$, b→$q_1$; $q_3$: a→$q_0$, b→$q_4$; $q_4$: a,b→$q_4$.",
         "matchesKey": true
       },
+      "shortcut": "Name the states ε, `b`, `ba`, `baa`, `baab`. An arrow on b may only land on a name that ends in b, so `ba` goes back to `b`, not to ε. From `baa` on a: `baaa` ends in neither `ba` nor `baa`, so it goes to ε.\n\n- **Works when:** a state's name is the longest useful end of the string. Take the longest name that fits.\n- **Fails when:** the match is complete. In “contains”, `baab` loops on every symbol, whatever its name ends in.",
       "pitfalls": [
         "From $q_2$ (\"ba\") on b the string ends in \"b\", so go to $q_1$, not $q_0$.",
         "From $q_3$ (\"baa\") on a no suffix of \"baaa\" is a prefix of baab, so go to $q_0$."
@@ -3040,6 +3042,7 @@
         "value": "4 states (a-parity, b-parity) $=EE,EO,OE,OO$; a toggles the first, b the second; start $EE$, accept $OO$.",
         "matchesKey": true
       },
+      "shortcut": "Draw a square. a moves left and right, b moves up and down, always both ways. Start in one corner; the accepting state is the corner **opposite**, one a and one b away.\n\n- **Works when:** both conditions are about odd or even. Two remainders make a square.\n- **Fails when:** it says “or”. The square stays, but three corners accept: all except the start.",
       "pitfalls": [
         "A 3-state answer is impossible: all four parity combinations are pairwise distinguishable."
       ],

@@ -69,6 +69,25 @@ def prod(w):
 got["02-q16"] = size("124", lambda w: prod(w) == 1, look=3, verify=7)
 got["02-q17"] = size("246", lambda w: sum(map(int, w)) % 8 == 0, look=4, verify=7)
 
+
+def machines(n, alphabet, rings):
+    """How many DFAs with n named states and a fixed start, one at a time."""
+    from itertools import product
+    cells = n * len(alphabet)
+    return sum(1 for _ in product(range(n), repeat=cells)) * sum(1 for r in product((0, 1), repeat=n) if rings(r))
+
+
+got["01-q08"] = machines(3, AB, lambda r: sum(r) == 1)
+m = dfa(B, "P", {"R"}, {"P": "Q P", "Q": "Q R", "R": "Q P"})
+says = {"A": lambda w: "01" in w, "B": lambda w: w.endswith("01"), "C": lambda w: w.endswith("1"), "D": lambda w: w.count("1") % 2 == 1}
+got["01-q09"] = "".join(l for l, rule in says.items() if equal(m, smallest(B, rule)))
+got["02-q18"] = size(AB, lambda w: w.count("a") == 2 and w.count("b") >= 2)
+got["02-q19"] = size(AB, lambda w: w.count("a") <= 1 and w.count("b") <= 2)
+got["02-q20"] = size(B, lambda w: w.count("01") == w.count("10"))
+got["02-q21"] = size(B, lambda w: w.endswith("01") or w.endswith("10"))
+got["02-q22"] = size("012", lambda w: int(w or "0", 3) % 4 == 0, look=4, verify=7)
+got["02-q23"] = size(B, lambda w: "0" not in w[::2])
+
 assert set(got) == set(P), set(got) ^ set(P)
 for k, v in got.items():
     assert P[k]["answer"] == v, (k, v, P[k]["answer"])

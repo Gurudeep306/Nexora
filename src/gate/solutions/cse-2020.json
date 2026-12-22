@@ -3886,6 +3886,7 @@
           }
         }
       ],
+      "shortcut": "Write the verdict for 0, 1, 2, … a's: `0 0 1 0 1 0`, then it starts again. The row repeats after 6 and no sooner, so 6 states. The b's only loop.\n\n- **Works when:** all conditions are remainders of **one** count.\n- **Fails when:** you take the lcm without looking at the row. “Divisible by 2 or by 4” gives `1 0 1 0`, which repeats after 2: 2 states, not 4.",
       "animation": {
         "kind": "automaton",
         "layout": "circle",

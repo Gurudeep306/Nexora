@@ -2127,6 +2127,7 @@
           "reason": "Five states is not minimal."
         }
       ],
+      "shortcut": "Only the remainder of the length matters: 0, 1 or 2. Three states in a ring. No dead state, because more symbols can always repair the length.\n\n- **Works when:** length 0 is allowed, as here: 0 is divisible by 3.\n- **Fails when:** the length must also be positive. Then the start cannot be the accepting 0 any more: 4 states.",
       "verification": "Myhill–Nerode: the classes are the three residues of |x| mod 3."
     },
     "cse-2002-a-39": {

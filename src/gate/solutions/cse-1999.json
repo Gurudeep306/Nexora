@@ -202,6 +202,7 @@
           "reason": "Wrong because C is correct."
         }
       ],
+      "shortcut": "Put $n = 1$. For $(0+1)$ you need a start, an accepting state and a dead state: 3. The options give 1, 2 and 3, so it is $n + 2$.\n\n- **Works when:** the options are formulas that give different values at the small case.\n- **Fails when:** two options agree there. $2n + 1$ is also 3 at $n = 1$; then try $n = 2$, where the true value is 4.",
       "pitfalls": [
         "Dropping the trap state — GATE counts complete DFAs."
       ],

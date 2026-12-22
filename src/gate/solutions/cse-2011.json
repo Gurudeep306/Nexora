@@ -3107,6 +3107,7 @@
           "reason": "Depends on $k$, which ranges over all positive integers."
         }
       ],
+      "shortcut": "$k$ runs over all positive numbers, so it cannot be in the answer: A and D are out. Put $n = 1$: “at least one a” needs 2 states. $n + 1$ gives 2 and $2^{n+1}$ gives 4, so B.\n\n- **Works when:** $k > 0$, so $\\varepsilon$ is not in $L$ and the start needs its own state.\n- **Fails when:** $k = 0$ is allowed. Then $\\varepsilon$ is in $L$, the start joins the ring and the answer is $n$.",
       "pitfalls": [
         "Answering $n$ by forgetting that ε is excluded ($k>0$)."
       ],

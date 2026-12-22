@@ -9806,7 +9806,7 @@
         "number": 4,
         "matchesKey": true
       },
-      "shortcut": "\"No $k$ consecutive 1s\" needs $k$ accepting states (trailing-ones count $0\\dots k-1$) plus one dead state: $k+1=4$ for $k=3$.",
+      "shortcut": "“No three in a row” is “at most 2 in a row”. That is $2 + 2 = 4$: runs of 0, 1 and 2, and the dead state.\n\n- **Works when:** the limit is on **one** symbol. At most $k$ in a row takes $k + 2$ states.\n- **Fails when:** both symbols are limited. “Neither 000 nor 111” needs a run length for each symbol: 6 states, not 4.",
       "pitfalls": [
         "Answering 3 by dropping the dead state — a DFA's transition function must be total, so the trap state counts.",
         "Building a \"contains 111\" DFA and forgetting to complement the accepting states."
