@@ -23,7 +23,7 @@
         },
         {
           "l": "C",
-          "t": "Virtual memory can be used to accommodate a program which is longer than the of a computer"
+          "t": "Virtual memory can be used to accommodate a program which is longer than the [word missing in source] of a computer"
         },
         {
           "l": "D",
@@ -41,15 +41,15 @@
         },
         {
           "l": "C",
-          "t": "Virtual memory can be used to accommodate a program which is longer than the [word missing in source] of a computer"
+          "t": "Virtual memory can be used to accommodate a program which is longer than the address space of a computer"
         },
         {
           "l": "D",
           "t": "It is not possible to write interrupt service routines in a high level language."
         }
       ],
-      "reason": "Option C is missing a word in the source paper; mark the gap explicitly instead of the garbled 'the of a computer'",
-      "source": "GATE1994.pdf p3"
+      "reason": "The words \"address space\" are lost in the retyped paper; restored from the published version",
+      "source": "https://gateoverflow.in/2464/gate1994-1-21"
     },
     {
       "id": "cse-1994-a-21",
@@ -62,10 +62,10 @@
     {
       "id": "cse-1994-a-21",
       "field": "reviewNote",
-      "before": "Option (b) prints 'compare' (for 'computer'), corrected. Option (c) as printed is missing a word ('longer than the [physical memory] of a computer'); kept as printed.",
-      "after": "Stored key C (solved, not official). Option C is missing a word in the source ('longer than the ... of a computer'). Overlays let a program exceed the address space (B true as printed); virtual memory exceeds physical memory but not the virtual address space, so C is true only if the missing word is 'physical memory'. Solution answers B; verify against an authoritative key.",
-      "reason": "Key disagreement",
-      "source": "independent solution"
+      "before": "Stored key C (solved, not official). Option C is missing a word in the source ('longer than the ... of a computer'). Overlays let a program exceed the address space (B true as printed); virtual memory exceeds physical memory but not the virtual address space, so C is true only if the missing word is 'physical memory'. Solution answers B; verify against an authoritative key.",
+      "after": "No official 1994 key exists and published answers differ: GATE Overflow accepts A (reading \"address space\" strictly, so that B is false too). A is false for macro assemblers that allow nested definitions; B is kept because overlaid segments share the same addresses.",
+      "reason": "Explains the disputed key",
+      "source": "https://gateoverflow.in/2464/gate1994-1-21"
     },
     {
       "id": "cse-1994-a-2-5",
@@ -392,6 +392,14 @@
       "after": null,
       "reason": "Review resolved (see needsReview fix).",
       "source": "GATE 1994 question paper (PDF scan)"
+    },
+    {
+      "id": "cse-1994-a-21",
+      "field": "answer",
+      "before": "C",
+      "after": "B",
+      "reason": "With option C restored, C is false; B is the statement that is true",
+      "source": "https://gateoverflow.in/2464/gate1994-1-21"
     }
   ]
 }

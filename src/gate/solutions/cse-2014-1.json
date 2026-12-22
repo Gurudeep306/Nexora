@@ -11,11 +11,15 @@
       "steps": [
         {
           "title": "Meaning of the phrase",
-          "body": "Life forms *coping with* varied environmental conditions means they **adjust** to them and survive."
+          "body": "To cope with a condition is to manage it and live with it."
         },
         {
-          "title": "Match with options",
-          "body": "- **adapt to** = adjust to new conditions ✔\n- *adopt* = take up / accept as one's own\n- *adept* = skilled\n- *accept with* = not idiomatic"
+          "title": "Test the options",
+          "body": "\"adapt to\" means to change so that you fit the conditions. \"adopt\" means to take something as your own. \"adept in\" means skilled. \"accept with\" is not a correct phrase."
+        },
+        {
+          "title": "Answer",
+          "body": "adapt to: option (B)."
         }
       ],
       "answer": {
@@ -60,12 +64,16 @@
       ],
       "steps": [
         {
-          "title": "Read the clue",
-          "body": "He **could not understand** the first prize *because* he thought her performance was ___. The blank must describe an unimpressive performance."
+          "title": "Read the reason",
+          "body": "He did not understand why she won. So he did not think much of her performance."
         },
         {
-          "title": "Choose the word",
-          "body": "*Mediocre* = of only average, unremarkable quality — it explains his doubt. *Superb* and *exhilarating* are praise; *medium* describes size or degree, not the quality of a performance."
+          "title": "The words",
+          "body": "*Superb* and *exhilarating* are praise. *Medium* is used for size. *Mediocre* means not very good."
+        },
+        {
+          "title": "Answer",
+          "body": "mediocre: option (C)."
         }
       ],
       "answer": {
@@ -109,12 +117,16 @@
       ],
       "steps": [
         {
-          "title": "Meaning of the idiom",
-          "body": "\"Passing the buck\" = shifting responsibility to someone else. \"The buck stops here\" = responsibility is not passed further — **I take final responsibility**."
+          "title": "Where the phrase comes from",
+          "body": "\"To pass the buck\" means to pass the responsibility to somebody else."
         },
         {
-          "title": "Pick the option",
-          "body": "Option C, \"He will assume final responsibility\", matches exactly."
+          "title": "The buck stops here",
+          "body": "So the responsibility is not passed on any further: it stays with the speaker."
+        },
+        {
+          "title": "Answer",
+          "body": "He will assume final responsibility: option (C). *Buck* does not mean money here."
         }
       ],
       "answer": {
@@ -158,12 +170,16 @@
       ],
       "steps": [
         {
-          "title": "Expand",
-          "body": "$$\\left(z+\\frac1z\\right)^2 = z^2 + 2\\cdot z\\cdot\\frac1z + \\frac1{z^2} = z^2 + \\frac1{z^2} + 2$$"
+          "title": "Expand the square",
+          "body": "$$\\left(z + \\frac1z\\right)^2 = z^2 + 2 \\cdot z \\cdot \\frac1z + \\frac{1}{z^2}$$"
         },
         {
-          "title": "Substitute",
-          "body": "$$z^2 + \\frac1{z^2} = 98 - 2 = 96$$"
+          "title": "Simplify the middle term",
+          "body": "$z \\cdot \\frac1z = 1$, so the middle term is just $2$: the square equals $z^2 + \\frac{1}{z^2} + 2$."
+        },
+        {
+          "title": "Solve",
+          "body": "$z^2 + \\frac{1}{z^2} = 98 - 2 = 96$. There is no need to find $z$ itself."
         }
       ],
       "answer": {
@@ -238,12 +254,16 @@
       ],
       "steps": [
         {
-          "title": "Key facts",
-          "body": "1. The gap is **lower** than the terrain to its north and south.\n2. The reasons for its formation are **not clear**.\n3. It **results in** more SW-monsoon rain in neighbouring Tamil Nadu and higher summer temperatures in neighbouring Kerala."
+          "title": "What we are told",
+          "body": "The gap is lower than the land around it. It **results in** more rain in nearby Tamil Nadu and higher summer temperatures in nearby Kerala."
         },
         {
-          "title": "Inference",
-          "body": "Fact 3 says the low terrain influences the weather of the neighbouring regions → option C."
+          "title": "What follows",
+          "body": "The low land has a clear effect on the weather around it: option (C)."
+        },
+        {
+          "title": "The others",
+          "body": "(A) turns cause and result round, and the passage says that the cause is not clear. (B) and (D) claim things the passage does not say."
         }
       ],
       "answer": {
@@ -288,12 +308,20 @@
       ],
       "steps": [
         {
-          "title": "Argument structure",
-          "body": "Claim: the genetic roots of depression and schizophrenia will soon be confirmed → doctors will be able to eradicate them through early identification and **gene therapy**."
+          "title": "What is claimed",
+          "body": "The genetic roots will soon be confirmed, and then doctors can remove these illnesses with gene therapy."
         },
         {
-          "title": "Necessary premise",
-          "body": "If these illnesses had no genetic basis, gene therapy could not eradicate them. So the statement relies on: **certain psychiatric illnesses have a genetic basis** (B)."
+          "title": "What must be true for this",
+          "body": "The illnesses must have a genetic basis. Otherwise gene therapy could not help."
+        },
+        {
+          "title": "Answer",
+          "body": "Option (B)."
+        },
+        {
+          "title": "The others",
+          "body": "(A) says that the methods exist **now**. (C) speaks of **all** diseases. (D) speaks of the **only** field. The statement needs none of these."
         }
       ],
       "answer": {
@@ -338,12 +366,16 @@
       ],
       "steps": [
         {
-          "title": "Total fare",
-          "body": "Round trip per person $= 2 \\times 100 = 200$ Rs. For 5 people: $5 \\times 200 = 1000$ Rs."
+          "title": "Fare before discount",
+          "body": "A round trip costs $2 \\times 100 = 200$ rupees for one person, so $5 \\times 200 = 1000$ rupees for the group."
         },
         {
-          "title": "Apply the discounts",
-          "body": "Discount $= (10\\% + 5\\%) \\times 1000 = 0.15 \\times 1000 = 150$ Rs.\n\nAmount charged $= 1000 - 150 = 850$ Rs."
+          "title": "Which discounts apply",
+          "body": "Round trip: $10\\%$. Group of $4$ or more: $5\\%$. Both are given on the **total fare**, so add them: $15\\%$ of $1000 = 150$ rupees."
+        },
+        {
+          "title": "Amount to pay",
+          "body": "$1000 - 150 = 850$ rupees."
         }
       ],
       "answer": {
@@ -365,12 +397,20 @@
       ],
       "steps": [
         {
-          "title": "Scooter owners",
-          "body": "Scooter only: $30 + 20 = 50$; Both: $60 + 46 = 106$. Total $= 50 + 106 = 156$."
+          "title": "Count the scooter owners",
+          "body": "Only a scooter: $30 + 20 = 50$. Both car and scooter: $60 + 46 = 106$. Together $156$."
         },
         {
-          "title": "Non-owners of scooters",
-          "body": "$300 - 156 = 144$ (car only $40 + 34 = 74$, plus no vehicle $20 + 50 = 70$: $74 + 70 = 144$ ✔).\n\n$$\\frac{144}{300} \\times 100 = 48\\%$$"
+          "title": "Everyone else",
+          "body": "$300 - 156 = 144$ do not own a scooter."
+        },
+        {
+          "title": "Check",
+          "body": "Only a car: $40 + 34 = 74$. No vehicle: $20 + 50 = 70$. Together $144$."
+        },
+        {
+          "title": "Percentage",
+          "body": "$\\dfrac{144}{300} \\times 100 = 48\\%$."
         }
       ],
       "answer": {
@@ -392,12 +432,20 @@
       ],
       "steps": [
         {
-          "title": "What makes a plane",
-          "body": "Joining the interior point $O$ to corners $A, B, C, D$ gives 4 lines. Any two of them, e.g. $OA$ and $OB$, meet at $O$ and span the plane $OAB$, which cuts through the solid."
+          "title": "What the lines do",
+          "body": "The point $O$ inside is joined to the $4$ corners: $4$ lines from $O$."
         },
         {
-          "title": "Count",
-          "body": "One plane per pair of corners (equivalently, per edge of the tetrahedron):\n$$\\binom42 = \\frac{4 \\times 3}{2} = 6$$"
+          "title": "What makes a plane",
+          "body": "Any two of these lines lie in one plane, for example $OA$ and $OB$ in the plane $OAB$."
+        },
+        {
+          "title": "Count the pairs",
+          "body": "$\\binom42 = 6$."
+        },
+        {
+          "title": "Check",
+          "body": "There is one new plane for each edge of the tetrahedron, and it has $6$ edges."
         }
       ],
       "answer": {
@@ -419,12 +467,20 @@
       "given": "'Not all that glitters is gold.'",
       "steps": [
         {
-          "title": "Negate the universal",
-          "body": "$\\neg\\forall x\\, (\\text{glitters} \\to \\text{gold}) \\equiv \\exists x\\, (\\text{glitters}(x) \\wedge \\neg\\text{gold}(x))$."
+          "title": "Write \"all that glitters is gold\"",
+          "body": "$\\forall x\\,(glitters(x) \\Rightarrow gold(x))$."
+        },
+        {
+          "title": "Negate it",
+          "body": "\"Not all\" means at least one breaks the rule: $\\exists x\\,\\neg(glitters(x) \\Rightarrow gold(x))$."
+        },
+        {
+          "title": "Simplify",
+          "body": "An implication fails only when the first part is true and the second is false: $\\exists x\\,(glitters(x) \\wedge \\neg gold(x))$."
         },
         {
           "title": "Match",
-          "body": "Option D."
+          "body": "In words: something glitters and is not gold. This is option (D). Option (A) says that **nothing** that glitters is gold, which is much stronger."
         }
       ],
       "answer": {
@@ -470,12 +526,20 @@
       ],
       "steps": [
         {
-          "title": "Set up",
-          "body": "Shorter length $L = \\min(X, 1-X)$ with $X \\sim U(0,1)$. By symmetry about $1/2$:\n$$E[L] = \\int_0^{1/2} x\\,dx + \\int_{1/2}^{1} (1-x)\\,dx = 2\\int_0^{1/2} x\\,dx$$"
+          "title": "Length of the shorter part",
+          "body": "If the stick breaks at $x$, the shorter part is $x$ when $x \\le \\frac12$ and $1 - x$ otherwise."
         },
         {
-          "title": "Compute",
-          "body": "$$E[L] = 2\\left[\\frac{x^2}{2}\\right]_0^{1/2} = 2 \\cdot \\frac{1}{8} = 0.25$$"
+          "title": "Its range",
+          "body": "It is uniform between $0$ and $\\frac12$, because both halves of the stick behave in the same way."
+        },
+        {
+          "title": "Mean",
+          "body": "The middle of this range: $\\frac14 = 0.25$."
+        },
+        {
+          "title": "Check by integrating",
+          "body": "$2\\int_0^{1/2} x\\,dx = 2 \\times \\frac18 = 0.25$."
         }
       ],
       "answer": {
@@ -582,12 +646,16 @@
       ],
       "steps": [
         {
-          "title": "Standard proof",
-          "body": "Let $Ax = \\lambda x$, $Ay = \\mu y$, $\\lambda \\ne \\mu$, $A = A^T$. Then\n$$\\lambda\\, x^T y = (Ax)^T y = x^T A^T y = x^T A y = \\mu\\, x^T y$$"
+          "title": "Set up",
+          "body": "Let $Ax = \\lambda x$ and $Ay = \\mu y$ with $\\lambda \\ne \\mu$, and $A = A^T$."
+        },
+        {
+          "title": "Compute the same number in two ways",
+          "body": "$\\lambda\\, x^T y = (Ax)^T y = x^T A y = \\mu\\, x^T y$. The middle step uses the symmetry of $A$."
         },
         {
           "title": "Conclude",
-          "body": "$(\\lambda - \\mu)\\, x^T y = 0$ and $\\lambda \\ne \\mu$ ⇒ $x \\cdot y = 0$."
+          "body": "$(\\lambda - \\mu)\\, x^T y = 0$. Since $\\lambda \\ne \\mu$, the dot product $x^T y$ must be **0**."
         }
       ],
       "answer": {
@@ -812,12 +880,20 @@
       ],
       "steps": [
         {
-          "title": "Field widths",
-          "body": "- Opcode: 45 instructions ⇒ $\\lceil \\log_2 45 \\rceil = 6$ bits ($2^5 = 32 < 45 \\le 64$).\n- Registers: 64 ⇒ 6 bits each, two operands ⇒ 12 bits."
+          "title": "Opcode",
+          "body": "$45$ instructions need $6$ bits ($2^5 = 32 < 45 \\le 64$)."
         },
         {
-          "title": "Immediate",
-          "body": "$32 - 6 - 12 = 14$ bits. Maximum unsigned value $= 2^{14} - 1 = 16384 - 1 = 16383$."
+          "title": "Registers",
+          "body": "$64$ registers need $6$ bits each. Two operands: $12$ bits."
+        },
+        {
+          "title": "Immediate field",
+          "body": "$32 - 6 - 12 = 14$ bits."
+        },
+        {
+          "title": "Largest value",
+          "body": "An unsigned number with $14$ bits goes up to $2^{14} - 1 = 16383$."
         }
       ],
       "answer": {
@@ -839,12 +915,20 @@
       ],
       "steps": [
         {
-          "title": "Trace",
-          "body": "`int *pi = &i;` — `pi` holds the address of `i`.\n\n`scanf(\"%d\", pi)` — same as `scanf(\"%d\", &i)`, so the entered integer is stored in `i`."
+          "title": "What pi holds",
+          "body": "`int *pi = &i;` stores the address of `i` in `pi`."
         },
         {
-          "title": "Output",
-          "body": "`printf(\"%d\\n\", i+5)` prints the entered value plus 5. Example: input 7 → output 12."
+          "title": "What scanf does",
+          "body": "`scanf` needs an address, and `pi` is one. It is the same as `scanf(\"%d\", &i)`, so the number typed goes into `i`."
+        },
+        {
+          "title": "What is printed",
+          "body": "`i + 5`, five more than the number entered: option (D)."
+        },
+        {
+          "title": "Remark",
+          "body": "`i` has no value at the start, but it gets one before it is used, so nothing goes wrong."
         }
       ],
       "answer": {
@@ -889,12 +973,16 @@
       ],
       "steps": [
         {
-          "title": "Cost per vertex",
-          "body": "When DFS visits $u$ it scans row $u$ of the matrix — $n$ entries — regardless of how many edges $u$ has."
+          "title": "Work at one vertex",
+          "body": "To find the neighbours of a vertex, DFS must read its whole row in the matrix: $n$ entries, even if it has few edges."
         },
         {
-          "title": "Total",
-          "body": "Every vertex is visited exactly once: $n \\times n = \\Theta(n^2)$ (plus $\\Theta(n)$ for initialisation)."
+          "title": "All vertices",
+          "body": "Each vertex is visited once: $n \\times n = \\Theta(n^2)$, option (C)."
+        },
+        {
+          "title": "Compare",
+          "body": "With adjacency lists only real edges are read, which gives $\\Theta(n + m)$, option (B)."
         }
       ],
       "answer": {
@@ -939,12 +1027,20 @@
       ],
       "steps": [
         {
-          "title": "Algorithm",
-          "body": "```c\nint size(node *t, int *cnt) {\n  if (!t) return 0;\n  int s = 1 + size(t->left, cnt) + size(t->right, cnt);\n  if (s == 4) (*cnt)++;\n  return s;\n}\n```\nEach node is visited once with $O(1)$ work."
+          "title": "Idea",
+          "body": "Every node is the root of exactly one subtree. So we must find the size of the subtree at each node."
         },
         {
-          "title": "Read off a, b",
-          "body": "Time $= O(n) = O(n^1 \\log^0 n)$ ⇒ $a = 1$, $b = 0$, so $a + 10b = 1 + 0 = 1$."
+          "title": "How",
+          "body": "Go through the tree from the bottom up: size $= 1 +$ size of the left part $+$ size of the right part. If it is $4$, count one."
+        },
+        {
+          "title": "Cost",
+          "body": "Each node is visited once with a fixed amount of work: $O(n)$."
+        },
+        {
+          "title": "Answer",
+          "body": "$O(n) = O(n^1 \\log^0 n)$: $a = 1$, $b = 0$, and $a + 10b = 1$."
         }
       ],
       "answer": {
@@ -1148,12 +1244,24 @@
       ],
       "steps": [
         {
-          "title": "Option (C) is regular",
-          "body": "\"Number of $b$'s is $3k+1$\" means #$b \\equiv 1 \\pmod 3$. A 3-state DFA tracks #$b \\bmod 3$ (self-loops on $a$) and accepts in state 1, e.g. $a^*b\\,a^*\\big(b\\,a^*b\\,a^*b\\,a^*\\big)^*$."
+          "title": "(C)",
+          "body": "We only need to know the number of $b$s modulo $3$. Three states are enough. Regular."
         },
         {
-          "title": "The others are not",
-          "body": "- $a^nb^n$: must remember $n$ — pumping inside the $a$ block breaks the balance.\n- $\\{a^p : p\\text{ prime}\\}$: unary regular languages have ultimately periodic lengths, primes are not.\n- $ww$: pumping $0^n1\\,0^n1$ in the first block destroys the copy."
+          "title": "(A)",
+          "body": "The number of $a$s must be remembered to compare it. Not regular."
+        },
+        {
+          "title": "(B)",
+          "body": "The gaps between prime numbers follow no fixed pattern. Not regular."
+        },
+        {
+          "title": "(D)",
+          "body": "The whole first half must be remembered. Not regular."
+        },
+        {
+          "title": "Answer",
+          "body": "Option (C)."
         }
       ],
       "answer": {
@@ -1403,12 +1511,24 @@
       ],
       "steps": [
         {
-          "title": "A, B, C are true",
-          "body": "- A basic block has one entry (its first instruction) and one exit (its last).\n- Available-expression analysis tells whether $e$ is already computed on every path — exactly what common subexpression elimination needs.\n- Live-variable analysis finds assignments whose value is never used — dead code."
+          "title": "(A)",
+          "body": "A basic block is entered only at the top and left only at the bottom. True."
         },
         {
-          "title": "D is false",
-          "body": "$x = 4*5 \\Rightarrow x = 20$ evaluates an expression whose operands are constants: **constant folding**, not CSE (CSE reuses an earlier computation of the same expression)."
+          "title": "(B)",
+          "body": "Available expressions tell which results are already there and can be used again. True."
+        },
+        {
+          "title": "(C)",
+          "body": "Live variables tell which values are still needed. If a value is not, its assignment is dead code. True."
+        },
+        {
+          "title": "(D)",
+          "body": "$4 * 5$ is replaced by $20$: this is **constant folding**. No expression appears twice here. False."
+        },
+        {
+          "title": "Answer",
+          "body": "Option (D)."
         }
       ],
       "answer": {
@@ -1452,12 +1572,24 @@
       ],
       "steps": [
         {
-          "title": "Match each model",
-          "body": "| Model | Trait |\n|---|---|\n| 1 Waterfall | d) inflexible partitioning into stages |\n| 2 Evolutionary | a) specifications developed incrementally |\n| 3 CBSE | b) requirements compromises are inevitable (components must be reused as they are) |\n| 4 Spiral | c) explicit recognition of risk (each loop has a risk-analysis sector) |"
+          "title": "1. Waterfall",
+          "body": "The stages come one after the other, without going back: d."
         },
         {
-          "title": "Pick the option",
-          "body": "1-d, 2-a, 3-b, 4-c is option (B)."
+          "title": "2. Evolutionary",
+          "body": "The specification grows step by step: a."
+        },
+        {
+          "title": "3. Component-based",
+          "body": "Finished parts are used as they are. So one must give way in the requirements: b."
+        },
+        {
+          "title": "4. Spiral",
+          "body": "In each round the risks are examined: c."
+        },
+        {
+          "title": "Answer",
+          "body": "1–d, 2–a, 3–b, 4–c: option (B)."
         }
       ],
       "answer": {
@@ -1626,12 +1758,24 @@
       ],
       "steps": [
         {
-          "title": "Check A–C",
-          "body": "- A: user threads are managed by a user-space library; the kernel schedules only the process. True.\n- B: in the many-to-one model a blocking system call blocks the whole process. True.\n- C: switching user threads needs no mode switch into the kernel, so it is faster. True."
+          "title": "(A)",
+          "body": "The kernel does not know the user level threads. A library takes care of them. True."
         },
         {
-          "title": "D is false",
-          "body": "Kernel-level threads of the same process share code, data and open files; only stack and registers are private. So \"cannot share the code segment\" is **false**."
+          "title": "(B)",
+          "body": "If one of them waits in the kernel, the kernel stops the whole process. True."
+        },
+        {
+          "title": "(C)",
+          "body": "Changing between them needs no visit to the kernel. So it is faster. True."
+        },
+        {
+          "title": "(D)",
+          "body": "Threads of one process always share code and data. Only the stack and the registers are their own. **False.**"
+        },
+        {
+          "title": "Answer",
+          "body": "Option (D)."
         }
       ],
       "answer": {
@@ -1673,12 +1817,16 @@
       ],
       "steps": [
         {
-          "title": "Attributes never derived",
-          "body": "Right-hand sides: $G, I, J, K, L, M, N$. So $E, F, H$ are never derived and must be in every key."
+          "title": "What must be in every key",
+          "body": "Look at the right sides: $G, I, J, K, L, M, N$ can be derived. $E$, $F$ and $H$ appear on no right side, so every key contains them."
         },
         {
-          "title": "Closure of $\\{E,F,H\\}$",
-          "body": "$EF \\to G$; $F \\to IJ$; $EH \\to KL$; $K \\to M$; $L \\to N$:\n\n$$\\{E,F,H\\}^+ = \\{E,F,H,G,I,J,K,L,M,N\\} = R.$$\n\nIt is minimal (it contains only the mandatory attributes), so it is **the** key — option (B)."
+          "title": "Are they enough?",
+          "body": "$EF$ gives $G$. $F$ gives $I, J$. $EH$ gives $K, L$. $K$ gives $M$ and $L$ gives $N$. That is everything."
+        },
+        {
+          "title": "Answer",
+          "body": "$\\{E, F, H\\}$, option (B). (C) also gives everything, but it is not minimal."
         }
       ],
       "answer": {
@@ -1774,12 +1922,20 @@
       ],
       "steps": [
         {
-          "title": "S1 and S3",
-          "body": "- S1: each LS router runs Dijkstra on the whole 500-node, 4000-link graph — more computation than DV's per-neighbour Bellman–Ford update. **True**.\n- S3: LS floods the change at once and every router recomputes, while DV propagates hop by hop and may count to infinity. LS converges faster. **True**."
+          "title": "Statement S1",
+          "body": "With link state every router calculates all shortest paths in the whole network itself. This is more work. True."
         },
         {
-          "title": "S2 is false",
-          "body": "Split horizon stops only two-node loops; loops through three or more routers can still persist (count-to-infinity). LS routers all compute from the same map, so they do not form persistent loops. S2 has it backwards — **false**."
+          "title": "Statement S3",
+          "body": "A change is told to all at once. With distance vector it goes only from neighbour to neighbour. So link state is ready sooner. True."
+        },
+        {
+          "title": "Statement S2",
+          "body": "It is the other way round. With link state all have the same map, so there are no lasting loops. Split horizon stops loops only between two routers. False."
+        },
+        {
+          "title": "Answer",
+          "body": "Option (D)."
         }
       ],
       "answer": {
@@ -1821,12 +1977,20 @@
       ],
       "steps": [
         {
-          "title": "Classify",
-          "body": "- RSA: public-key cipher / signatures.\n- SHA-1: hash, 160-bit digest.\n- DES: symmetric block cipher.\n- MD5: hash, 128-bit digest."
+          "title": "What a message digest is",
+          "body": "It is a short fixed-size value made from a message by a **hash function**. It cannot be turned back into the message."
+        },
+        {
+          "title": "Which are hash functions",
+          "body": "SHA-1 gives a $160$-bit digest and MD5 gives a $128$-bit digest."
+        },
+        {
+          "title": "Which are not",
+          "body": "RSA (public key) and DES (symmetric key) are encryption methods: the message can be recovered with a key."
         },
         {
           "title": "Answer",
-          "body": "Only SHA-1 (Q) and MD5 (S) generate digests — option (C)."
+          "body": "Q and S only: option (C)."
         }
       ],
       "answer": {
@@ -1869,12 +2033,20 @@
       ],
       "steps": [
         {
-          "title": "Order the actions",
-          "body": "4 (DNS resolves the name to an IP address) → 2 (TCP handshake with that IP) → 1 (HTTP GET over the connection) → 3 (server returns the page)."
+          "title": "First, find the server",
+          "body": "The user types a name, but a connection needs an IP address. DNS gives it: action 4."
+        },
+        {
+          "title": "Then connect",
+          "body": "HTTP runs over TCP, so the TCP connection is set up next: action 2."
+        },
+        {
+          "title": "Then ask and receive",
+          "body": "The browser sends the HTTP request (1) and the server sends the page (3)."
         },
         {
           "title": "Answer",
-          "body": "4, 2, 1, 3 — option (A)."
+          "body": "$4, 2, 1, 3$: option (A)."
         }
       ],
       "answer": {
@@ -2129,12 +2301,20 @@
       ],
       "steps": [
         {
-          "title": "S1 is true",
-          "body": "For $R(A,B)$ the only possible non-trivial FDs are $A\\to B$ or $B\\to A$; in either case the left side is a key. So the table is in BCNF (hence 3NF, 2NF, 1NF)."
+          "title": "Statement S1",
+          "body": "With two attributes only $A \\to B$ or $B \\to A$ is possible. In both cases the left side is a key. So the table is in BCNF, and then in all lower forms too. True."
         },
         {
-          "title": "S2 is false",
-          "body": "Under the proposed cover $\\{AB\\to C, D\\to E, E\\to C\\}$:\n$$AB^+ = \\{A,B,C\\} \\not\\ni E,$$ so $AB \\to E$ is lost — not equivalent. The real minimal cover drops the redundant $AB\\to C$ (it follows from $AB\\to E$, $E\\to C$): $\\{AB\\to E, D\\to E, E\\to C\\}$."
+          "title": "Statement S2",
+          "body": "A cover must give back everything. Does it still give $AB \\to E$? From $AB$ we reach only $A, B, C$. $E$ is missing. False."
+        },
+        {
+          "title": "Answer",
+          "body": "Option (A)."
+        },
+        {
+          "title": "The right cover",
+          "body": "$AB \\to E$, $D \\to E$, $E \\to C$. Here $AB \\to C$ follows by itself."
         }
       ],
       "answer": {
@@ -2508,12 +2688,20 @@
       ],
       "steps": [
         {
-          "title": "Read the items",
-          "body": "$S \\to L\\,.\\!>R$ has the dot before $>$: shift only on $>$.\n$Q \\to R\\,.$ is complete: reduce by $Q\\to R$ (on its lookahead / FOLLOW symbols)."
+          "title": "First item",
+          "body": "The dot stands before $>$. So a shift is possible only on the symbol $>$."
         },
         {
-          "title": "On input $<$",
-          "body": "No item has the dot before $<$, so there is no shift on $<$ — no shift-reduce conflict. There is only one complete item, so a reduce-reduce conflict is impossible. Answer (D)."
+          "title": "Second item",
+          "body": "The dot is at the end: reduce."
+        },
+        {
+          "title": "On the symbol <",
+          "body": "No shift is possible, so there is no shift-reduce conflict. There is only one item to reduce, so there is no reduce-reduce conflict."
+        },
+        {
+          "title": "Answer",
+          "body": "Neither: option (D). Read the symbols carefully: the item has $>$, but the question asks about $<$."
         }
       ],
       "answer": {
@@ -2559,12 +2747,20 @@
       ],
       "steps": [
         {
-          "title": "The key theorem",
-          "body": "If $L$ and $\\overline{L}$ are both r.e., dovetail their two Turing machines: one of them must accept any input, so $L$ is decidable (recursive)."
+          "title": "The rule",
+          "body": "If $L$ and its complement are both r.e., run both machines side by side. One of them says yes at some time. So we always get an answer, and $L$ is recursive."
         },
         {
-          "title": "Apply it",
-          "body": "(C) claims both are r.e. but **not** recursive — this contradicts the theorem, so it is not viable. The other three cases all occur (D: any decidable language; B: the halting problem $H$ and $\\overline{H}$; A: e.g. $\\{\\langle M\\rangle : L(M)\\text{ is finite}\\}$ and its complement)."
+          "title": "Use it",
+          "body": "(C) says \"both r.e. but not recursive\". This contradicts the rule."
+        },
+        {
+          "title": "The others can happen",
+          "body": "(D): every regular language. (B): the halting problem and its complement. (A): for example \"the language of $M$ is finite\" and its complement."
+        },
+        {
+          "title": "Answer",
+          "body": "Option (C)."
         }
       ],
       "answer": {
@@ -2755,7 +2951,7 @@
       "verification": "Weight check: $10\\cdot31 + (1+4+8) = 310 + 13 = 323$ gm."
     },
     "cse-2014-1-cs-38": {
-      "approach": "Max-clique is NP-hard (its decision version is NP-complete), so a polynomial algorithm for it gives P = NP. Then every non-trivial language in NP is NP-complete, but ∅ and Σ* cannot be, so NPC is a proper subset of P = NP.",
+      "approach": "Max-clique is NP-hard and its yes/no version is NP-complete. A polynomial-time algorithm for it puts an NP-complete problem inside P, which makes P = NP, and then every non-trivial problem in P is also NP-complete.",
       "concepts": [
         "P vs NP",
         "NP-completeness",
@@ -2763,18 +2959,26 @@
       ],
       "steps": [
         {
-          "title": "Consequence of a poly-time clique algorithm",
-          "body": "CLIQUE (decision form) is NP-complete. Computing the largest clique in polynomial time decides CLIQUE in polynomial time, so an NP-complete problem is in P $\\Rightarrow$ $P = NP$."
+          "title": "An NP-complete problem falls into P",
+          "body": "CLIQUE asks: does the graph have a clique of size at least $k$? It is NP-complete. If the largest clique can be found in polynomial time, compare its size with $k$ and CLIQUE is decided in polynomial time. So CLIQUE $\\in P$."
         },
         {
-          "title": "Where NPC sits",
-          "body": "If $P = NP$, any language $L \\in NP$ with $L \\ne \\emptyset, \\Sigma^*$ is NP-complete (reduce by solving the instance in poly time and outputting a fixed yes/no instance of $L$). But $\\emptyset$ and $\\Sigma^*$ have no yes/no instance to map to, so they are **not** NP-complete. Hence $NPC \\subsetneq P = NP$ — diagram (C)."
+          "title": "So P = NP",
+          "body": "Every problem $L \\in NP$ reduces to CLIQUE in polynomial time. Reduce, then run the fast algorithm: $L$ is solved in polynomial time. Hence $NP \\subseteq P$, and since $P \\subseteq NP$ always, $P = NP$. This rules out diagrams (A) and (B), where P and NP differ."
+        },
+        {
+          "title": "Now NPC fills the whole class too",
+          "body": "Take any $L \\in P$ that has at least one yes-instance $y$ and one no-instance $n$. Any problem $M \\in NP = P$ reduces to $L$: solve $M$ directly in polynomial time, then output $y$ or $n$. So $L$ is NP-complete, and $P = NP = NPC$: diagram (D)."
+        },
+        {
+          "title": "The fine print",
+          "body": "Two languages have no such pair of instances: $\\emptyset$ (no yes-instance) and $\\Sigma^*$ (no no-instance). Strictly, they stay outside NPC, which is what diagram (C) would need. The official key ignores these two trivial languages and gives **(D)**."
         }
       ],
       "answer": {
-        "value": "P = NP with NPC a proper subset",
+        "value": "P = NP = NPC — option **(D)**",
         "choice": [
-          "C"
+          "D"
         ],
         "matchesKey": true
       },
@@ -2782,28 +2986,29 @@
         {
           "option": "A",
           "correct": false,
-          "reason": "Shows P and NPC as different parts of a larger NP; after the discovery P = NP, so P cannot be strictly inside NP."
+          "reason": "After the discovery P = NP, so P cannot be a smaller part of NP."
         },
         {
           "option": "B",
           "correct": false,
-          "reason": "Overlapping but unequal P and NP contradicts P = NP."
+          "reason": "P and NP cannot partly overlap: P is always inside NP, and here they are equal."
         },
         {
           "option": "C",
-          "correct": true,
-          "reason": "P = NP, and NPC is all of it except trivial languages like the empty set and Σ*."
+          "correct": false,
+          "reason": "True only if you count the two trivial languages $\\emptyset$ and $\\Sigma^*$, which can never be NP-complete. The official key ignores them."
         },
         {
           "option": "D",
-          "correct": false,
-          "reason": "NPC cannot equal P: the empty language and Σ* are in P but are not NP-complete."
+          "correct": true,
+          "reason": "Correct (official key): once P = NP, every non-trivial problem in P is NP-complete, so the three classes coincide."
         }
       ],
       "pitfalls": [
-        "Choosing D by assuming every language in P becomes NP-complete — trivial languages are the exception."
+        "Stopping at P = NP and forgetting to ask what happens to NPC.",
+        "Choosing C because of $\\emptyset$ and $\\Sigma^*$: that is a correct technical remark, but not what the official key takes."
       ],
-      "verification": "Checked each diagram against the two facts P = NP and NPC ≠ P (trivial languages ∅, Σ* are in P but not NP-complete); only C satisfies both."
+      "verification": "Checked each diagram against the two results P = NP and \"every non-trivial problem in P is NP-complete\"; D shows both. It is also the option in the official GATE 2014 key."
     },
     "cse-2014-1-cs-39": {
       "approach": "Process the numbers in pairs: one comparison inside the pair, then the smaller against the running min and the larger against the running max — 3 comparisons per 2 numbers. The known optimum is ⌈3n/2⌉ − 2.",
@@ -2813,12 +3018,20 @@
       ],
       "steps": [
         {
-          "title": "Pairwise method",
-          "body": "For even $n$: compare the first pair (1 comparison) to initialise min and max. Each of the remaining $\\frac{n-2}{2}$ pairs costs 3 comparisons. Total $= 1 + 3\\cdot\\frac{n-2}{2} = \\frac{3n}{2} - 2$."
+          "title": "Work in pairs",
+          "body": "Compare the two numbers of a pair with each other. Only the smaller can be the new minimum, and only the larger the new maximum. That is $3$ comparisons for two numbers."
         },
         {
-          "title": "Plug in n = 100",
-          "body": "$1 + 3 \\cdot \\frac{98}{2} = 1 + 147 = 148$, which matches $\\lceil 3n/2 \\rceil - 2 = 150 - 2 = 148$ and is also a proven lower bound."
+          "title": "First pair",
+          "body": "One comparison gives the first minimum and maximum."
+        },
+        {
+          "title": "Count",
+          "body": "$49$ pairs are left: $1 + 49 \\times 3 = 148$."
+        },
+        {
+          "title": "Rule",
+          "body": "$\\frac{3n}{2} - 2$ for even $n$: $150 - 2 = 148$. Looking for both separately would take $99 + 98 = 197$."
         }
       ],
       "answer": {
@@ -2841,15 +3054,15 @@
       "steps": [
         {
           "title": "Hash every key",
-          "body": "$5\\to5,\\ 28\\to1,\\ 19\\to1,\\ 15\\to6,\\ 20\\to2,\\ 33\\to6,\\ 12\\to3,\\ 17\\to8,\\ 10\\to1$.",
+          "body": "The remainders by $9$: $5 \\to 5$, $28 \\to 1$, $19 \\to 1$, $15 \\to 6$, $20 \\to 2$, $33 \\to 6$, $12 \\to 3$, $17 \\to 8$, $10 \\to 1$.",
           "scene": {
             "reveal": 9,
             "caption": "Each key placed at slot k mod 9."
           }
         },
         {
-          "title": "Chain lengths",
-          "body": "Slot 1 holds $28, 19, 10$ (length 3); slot 6 holds $15, 33$ (2); slots 2, 3, 5, 8 hold one key each; slots 0, 4, 7 are empty.\n\nMaximum $=3$, minimum $=0$, average $= 9/9 = 1$.",
+          "title": "Look at the chains",
+          "body": "Slot $1$ has $28, 19, 10$. Slot $6$ has $15, 33$. Slots $2, 3, 5, 8$ have one key each. Slots $0, 4, 7$ are empty.",
           "scene": {
             "hl": [
               {
@@ -2871,6 +3084,18 @@
             ],
             "caption": "Longest chain 3 (slot 1); empty slots 0, 4, 7."
           }
+        },
+        {
+          "title": "Maximum and minimum",
+          "body": "$3$ and $0$."
+        },
+        {
+          "title": "Average",
+          "body": "$9$ keys in $9$ slots: $1$. Empty slots count too."
+        },
+        {
+          "title": "Answer",
+          "body": "$3, 0, 1$: option (A)."
         }
       ],
       "answer": {
@@ -3073,12 +3298,16 @@
       ],
       "steps": [
         {
-          "title": "Pipelined CPI",
-          "body": "$\\text{CPI} = 1 + 0.25 \\times 2 = 1.5$ cycles."
+          "title": "Time without a pipeline",
+          "body": "The six stages are equal, so one instruction takes $6$ cycles."
+        },
+        {
+          "title": "Average time with the pipeline",
+          "body": "Ideally one instruction finishes per cycle. $25\\%$ of them add $2$ stall cycles: $1 + 0.25 \\times 2 = 1.5$ cycles."
         },
         {
           "title": "Speedup",
-          "body": "Non-pipelined time per instruction $= 6$ cycles (one cycle per stage). Speedup $= \\frac{6}{1.5} = 4$."
+          "body": "$\\dfrac{6}{1.5} = 4$."
         }
       ],
       "answer": {
@@ -3100,12 +3329,20 @@
       ],
       "steps": [
         {
-          "title": "Repeat accesses always hit",
-          "body": "When block $b$ is re-accessed, at most $k \\le A$ distinct blocks were used since its last access, so the intended reading is that the cache can hold $b$ together with all blocks used since — LRU then never evicts $b$ before its reuse. (Strictly, $A \\ge k+1$ ways guarantee this; the question's $A \\ge k$ intends the same \"the working set fits\" condition.)"
+          "title": "When a block is used again",
+          "body": "Since its last use at most $k$ other blocks were used. The cache has room for them ($A \\ge k$), so with LRU the block is still there. A hit."
         },
         {
-          "title": "Count misses",
-          "body": "Only compulsory (first) accesses miss: $n$ misses out of $N$ accesses. Miss ratio $= n/N$."
+          "title": "When do we miss?",
+          "body": "Only when a block is used for the first time. There are $n$ different blocks."
+        },
+        {
+          "title": "Miss ratio",
+          "body": "$\\frac nN$, option (A)."
+        },
+        {
+          "title": "Remark",
+          "body": "Strictly, the block itself needs a place too, so $A \\ge k + 1$ would be the exact condition. The question means that everything fits."
         }
       ],
       "answer": {
@@ -3286,12 +3523,20 @@
       ],
       "steps": [
         {
-          "title": "Derivatives",
-          "body": "$f'(x) = \\sin x + x\\cos x$, $f''(x) = \\cos x + \\cos x - x\\sin x = 2\\cos x - x\\sin x$."
+          "title": "First derivative",
+          "body": "By the product rule, $f'(x) = \\sin x + x\\cos x$."
+        },
+        {
+          "title": "Second derivative",
+          "body": "$f''(x) = \\cos x + \\cos x - x\\sin x = 2\\cos x - x\\sin x$."
         },
         {
           "title": "Substitute",
-          "body": "$f'' + f = 2\\cos x - x\\sin x + x\\sin x = 2\\cos x$. Then $2\\cos x + t\\cos x = 0$ for all $x$ gives $t = -2$."
+          "body": "$f'' + f = 2\\cos x - x\\sin x + x\\sin x = 2\\cos x$. The equation becomes $2\\cos x + t\\cos x = 0$."
+        },
+        {
+          "title": "Solve",
+          "body": "It must hold for every $x$, so $2 + t = 0$ and $t = -2$."
         }
       ],
       "answer": {
@@ -3366,12 +3611,20 @@
       ],
       "steps": [
         {
-          "title": "Deficit patterns",
-          "body": "Deficit 2 over four dice: either one die is short by 2 → $(6,6,6,4)$, or two dice short by 1 → $(6,6,5,5)$."
+          "title": "Start from the largest sum",
+          "body": "$4 \\times 6 = 24$. The sum $22$ is $2$ less."
         },
         {
-          "title": "Count arrangements",
-          "body": "$(6,6,6,4)$: $\\binom{4}{1} = 4$ orders. $(6,6,5,5)$: $\\binom{4}{2} = 6$ orders. Total $X = 4 + 6 = 10$, with $6^4 = 1296$ outcomes."
+          "title": "Two ways to lose 2",
+          "body": "One die loses $2$: $6, 6, 6, 4$. Or two dice lose $1$ each: $6, 6, 5, 5$."
+        },
+        {
+          "title": "Count the orders",
+          "body": "First case: the $4$ can be on any of $4$ dice. Second case: choose the two dice with $5$ in $\\binom42 = 6$ ways."
+        },
+        {
+          "title": "Add",
+          "body": "$X = 4 + 6 = 10$."
         }
       ],
       "answer": {
@@ -3389,12 +3642,16 @@
       ],
       "steps": [
         {
-          "title": "Recurrence",
-          "body": "$P(n) = P(n-1) + P(n-2)$ with $P(1) = 1$, $P(2) = 2$ (and $P(3) = 3$ as given)."
+          "title": "Look at the last number",
+          "body": "A sequence with sum $n$ ends in $1$ or $2$. Remove it and the rest has sum $n - 1$ or $n - 2$."
         },
         {
-          "title": "Iterate to n = 10",
-          "body": "$P(4)=5,\\ P(5)=8,\\ P(6)=13,\\ P(7)=21,\\ P(8)=34,\\ P(9)=55,\\ P(10)=34+55=89$."
+          "title": "Recurrence",
+          "body": "$P(n) = P(n-1) + P(n-2)$, with $P(1) = 1$ and $P(2) = 2$. This gives $P(3) = 3$, as in the question."
+        },
+        {
+          "title": "Go up to 10",
+          "body": "$P(4) = 5$, $P(5) = 8$, $P(6) = 13$, $P(7) = 21$, $P(8) = 34$, $P(9) = 55$, $P(10) = 34 + 55 = 89$."
         }
       ],
       "answer": {
@@ -3414,12 +3671,16 @@
       ],
       "steps": [
         {
-          "title": "Size of S",
-          "body": "$|\\{0,1\\}^4| = 16$, so $|S| = 2^{16}$."
+          "title": "Number of functions in S",
+          "body": "The domain $\\{0,1\\}^4$ has $2^4 = 16$ inputs. Each input can be given $0$ or $1$, so $|S| = 2^{16}$."
         },
         {
-          "title": "N and the logs",
-          "body": "$N = 2^{|S|} = 2^{2^{16}}$. $\\log_2 N = 2^{16}$, $\\log_2 \\log_2 N = 16$."
+          "title": "Number of functions from S",
+          "body": "Now $S$ is the domain. Each of its $2^{16}$ members can be given $0$ or $1$: $N = 2^{|S|} = 2^{2^{16}}$."
+        },
+        {
+          "title": "Take the logs",
+          "body": "$\\log_2 N = 2^{16}$, and then $\\log_2 \\log_2 N = \\log_2 2^{16} = 16$."
         }
       ],
       "answer": {
@@ -3467,12 +3728,24 @@
       ],
       "steps": [
         {
-          "title": "Test (3,3,3,1,0,0)",
-          "body": "Two vertices have degree 0, so the three degree-3 vertices can only use the other three non-isolated vertices. Each must be adjacent to the other two degree-3 vertices **and** the degree-1 vertex, giving that vertex degree 3, not 1. Havel–Hakimi: remove 3 → $(2,2,0,0,0)$ → remove 2 → $(1,-1,0,0)$, negative. **Not graphic.**"
+          "title": "Look at (C)",
+          "body": "Two vertices have degree $0$. Four are left: three with degree $3$ and one with degree $1$."
         },
         {
-          "title": "Others are graphic",
-          "body": "(A) three disjoint edges. (B) a 6-cycle. (D) Havel–Hakimi: $(3,2,1,1,1,0) \\to (1,0,0,1,0) = (1,1,0,0,0) \\to (0,0,0,0)$ ✓ — e.g. star centre $a$ joined to $b, c, d$, plus edge $b$–$e$."
+          "title": "Try it",
+          "body": "Each of the three needs $3$ neighbours, so it must be joined to **all** the others, also to the fourth. Then the fourth has degree $3$, not $1$. Impossible."
+        },
+        {
+          "title": "(A) and (B)",
+          "body": "Three separate edges, and a circle of six."
+        },
+        {
+          "title": "(D)",
+          "body": "$a$ is joined to $b, c, d$, and $b$ also to $e$: degrees $3, 2, 1, 1, 1, 0$."
+        },
+        {
+          "title": "Answer",
+          "body": "Option (C). The sum is even ($10$), but that alone is not enough."
         }
       ],
       "answer": {
@@ -3662,11 +3935,19 @@
       "steps": [
         {
           "title": "Inner query",
-          "body": "Joins employees with departments on dept-id, keeps location-id = 1700, groups by dept-id and returns $(\\text{dept-id}, \\max(\\text{hire-date}))$ for each such department."
+          "body": "For each department at the location $1700$ it gives a pair: the department and its latest hire date."
         },
         {
           "title": "Outer query",
-          "body": "The row-value comparison `(dept-id, hire-date) IN (...)` matches an employee only if both values equal one returned pair, i.e. the employee was hired on the latest date in a 1700-location department. It executes and gives the correct result."
+          "body": "It keeps the employees whose department **and** hire date together appear among these pairs. These are exactly the latest hires."
+        },
+        {
+          "title": "Is it allowed?",
+          "body": "Yes, comparing pairs with IN is permitted, and so is GROUP BY in a subquery."
+        },
+        {
+          "title": "Answer",
+          "body": "Option (B)."
         }
       ],
       "answer": {
@@ -3711,12 +3992,16 @@
       ],
       "steps": [
         {
-          "title": "Ratios",
-          "body": "$T_2 = 0.75\\,T_1$, $\\text{CPI}_2 = 1.2\\,\\text{CPI}_1$, same IC."
+          "title": "Formula",
+          "body": "Time = instructions $\\times$ CPI $/$ frequency. The number of instructions is the same for both."
         },
         {
-          "title": "Solve for f2",
-          "body": "$\\frac{T_2}{T_1} = \\frac{\\text{CPI}_2}{\\text{CPI}_1}\\cdot\\frac{f_1}{f_2} \\Rightarrow 0.75 = 1.2 \\cdot \\frac{1}{f_2} \\Rightarrow f_2 = \\frac{1.2}{0.75} = 1.6$ GHz."
+          "title": "Write the ratio",
+          "body": "$T_2 = 0.75\\,T_1$ and $\\text{CPI}_2 = 1.2\\,\\text{CPI}_1$, so $0.75 = 1.2 \\times \\dfrac{f_1}{f_2}$."
+        },
+        {
+          "title": "Solve",
+          "body": "$f_2 = \\dfrac{1.2}{0.75} \\times 1 \\text{ GHz} = 1.6$ GHz."
         }
       ],
       "answer": {

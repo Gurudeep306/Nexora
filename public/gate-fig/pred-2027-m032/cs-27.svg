@@ -1,0 +1,36 @@
+<svg xmlns="http://www.w3.org/2000/svg" viewBox="0 0 460 300" role="img" aria-label="Weighted directed graph with edges D→E (5), A→C (7), E→A (3), B→D (3), B→A (5), S→E (1), E→C (12), S→B (8), E→B (1), S→A (9)" fill="none" stroke="currentColor" stroke-width="1.6" font-family="Arial, Helvetica, sans-serif" font-size="16">
+<title>Weighted directed graph with edges D→E (5), A→C (7), E→A (3), B→D (3), B→A (5), S→E (1), E→C (12), S→B (8), E→B (1), S→A (9)</title>
+<defs><marker id="ah" viewBox="0 0 10 10" refX="9" refY="5" markerWidth="7" markerHeight="7" orient="auto"><path d="M0,0.8 L10,5 L0,9.2 z" fill="currentColor" stroke="none"/></marker></defs>
+<line x1="92" y1="187" x2="92" y2="113" marker-end="url(#ah)"/>
+<text x="104" y="155" text-anchor="middle" fill="currentColor" stroke="none" font-size="15">5</text>
+<line x1="356.5" y1="108.8" x2="241.5" y2="246.2" marker-end="url(#ah)"/>
+<text x="269.6" y="236.4" text-anchor="middle" fill="currentColor" stroke="none" font-size="15">7</text>
+<line x1="110" y1="95" x2="350" y2="95" marker-end="url(#ah)"/>
+<text x="230" y="112" text-anchor="middle" fill="currentColor" stroke="none" font-size="15">3</text>
+<line x1="350" y1="205" x2="110" y2="205" marker-end="url(#ah)"/>
+<text x="230" y="198" text-anchor="middle" fill="currentColor" stroke="none" font-size="15">3</text>
+<line x1="368" y1="187" x2="368" y2="113" marker-end="url(#ah)"/>
+<text x="381" y="141.8" text-anchor="middle" fill="currentColor" stroke="none" font-size="15">5</text>
+<line x1="213.3" y1="46.7" x2="108.7" y2="88.3" marker-end="url(#ah)"/>
+<text x="139.6" y="67" text-anchor="middle" fill="currentColor" stroke="none" font-size="15">1</text>
+<line x1="103.5" y1="108.8" x2="218.5" y2="246.2" marker-end="url(#ah)"/>
+<text x="170.2" y="174.8" text-anchor="middle" fill="currentColor" stroke="none" font-size="15">12</text>
+<line x1="241.5" y1="53.8" x2="356.5" y2="191.2" marker-end="url(#ah)"/>
+<text x="289.8" y="135.2" text-anchor="middle" fill="currentColor" stroke="none" font-size="15">8</text>
+<line x1="108.7" y1="101.7" x2="351.3" y2="198.3" marker-end="url(#ah)"/>
+<text x="258.3" y="180.3" text-anchor="middle" fill="currentColor" stroke="none" font-size="15">1</text>
+<line x1="246.7" y1="46.7" x2="351.3" y2="88.3" marker-end="url(#ah)"/>
+<text x="303.4" y="61.4" text-anchor="middle" fill="currentColor" stroke="none" font-size="15">9</text>
+<circle cx="230" cy="40" r="18"/>
+<text x="230" y="45" fill="currentColor" stroke="none" text-anchor="middle" >S</text>
+<circle cx="368" cy="95" r="18"/>
+<text x="368" y="100" fill="currentColor" stroke="none" text-anchor="middle" >A</text>
+<circle cx="368" cy="205" r="18"/>
+<text x="368" y="210" fill="currentColor" stroke="none" text-anchor="middle" >B</text>
+<circle cx="230" cy="260" r="18"/>
+<text x="230" y="265" fill="currentColor" stroke="none" text-anchor="middle" >C</text>
+<circle cx="92" cy="205" r="18"/>
+<text x="92" y="210" fill="currentColor" stroke="none" text-anchor="middle" >D</text>
+<circle cx="92" cy="95" r="18"/>
+<text x="92" y="100" fill="currentColor" stroke="none" text-anchor="middle" >E</text>
+</svg>

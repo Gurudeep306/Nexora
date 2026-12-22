@@ -258,18 +258,18 @@
     {
       "id": "cse-2004-cs-57",
       "field": "needsReview",
-      "before": false,
-      "after": true,
-      "reason": "Computed rate disagrees with the stored (unofficial) key.",
-      "source": "GATE 2004 CS question paper (scanned PDF) Q.57"
+      "before": true,
+      "after": false,
+      "reason": "Key corrected; the derivation and a second published solution agree",
+      "source": "https://www.geeksforgeeks.org/gate-gate-cs-2004-question-57/amp/"
     },
     {
       "id": "cse-2004-cs-57",
       "field": "reviewNote",
-      "before": null,
-      "after": "Each 180-byte application message crosses the 512 Kbps B–C link as 3 IP fragments totalling 260 bytes (Q.56), so application throughput = 512 × 180/260 ≈ 354.5 Kbps (option B). Stored key C (409.6 = 512 × 160/200) ignores fragmentation overhead. No official key available; verify before changing the answer.",
-      "reason": "Disagreement with stored key.",
-      "source": "GATE 2004 CS question paper (scanned PDF) Q.57"
+      "before": "Each 180-byte application message crosses the 512 Kbps B–C link as 3 IP fragments totalling 260 bytes (Q.56), so application throughput = 512 × 180/260 ≈ 354.5 Kbps (option B). Stored key C (409.6 = 512 × 160/200) ignores fragmentation overhead. No official key available; verify before changing the answer.",
+      "after": null,
+      "reason": "Key corrected; the derivation and a second published solution agree",
+      "source": "https://www.geeksforgeeks.org/gate-gate-cs-2004-question-57/amp/"
     },
     {
       "id": "cse-2004-cs-60",
@@ -446,6 +446,14 @@
       "after": "c",
       "reason": "Same subject/topic as the other 2004 programming-concepts question (cs-1).",
       "source": "GATE 2004 question paper (scan)"
+    },
+    {
+      "id": "cse-2004-cs-57",
+      "field": "answer",
+      "before": "C",
+      "after": "B",
+      "reason": "180 data bytes cost 260 bytes on the 512 Kbps link: 512 x 180/260 = 354.5 Kbps",
+      "source": "https://www.geeksforgeeks.org/gate-gate-cs-2004-question-57/amp/"
     }
   ]
 }
