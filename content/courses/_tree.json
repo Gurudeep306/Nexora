@@ -657,7 +657,8 @@
       {
        "id": "prefix-sums",
        "title": "Prefix sums",
-       "href": "/courses/dsa/prefix-sums"
+       "href": "/courses/dsa/prefix-sums",
+       "pages": 9
       },
       {
        "id": "two-pointers",

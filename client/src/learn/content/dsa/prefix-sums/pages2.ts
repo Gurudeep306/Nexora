@@ -196,7 +196,7 @@ export const beyondSums: Page = {
   blocks: [
     {
       t: 'md',
-      md: `Prefix sums work because subtraction **undoes** addition. Any operation with an undo works the same way. XOR undoes itself; a count is just a sum of 0s and 1s. And when there is no undo, as with products that may hit zero, a **second pass from the right** saves the day.`,
+      md: `Prefix sums work because subtraction **undoes** addition. Any operation with an undo works the same way. XOR undoes itself; a count is just a sum of 0s and 1s. With no undo, as for products that may hit zero, a **second pass from the right** saves the day.`,
     },
     {
       t: 'viz',
