@@ -207,6 +207,8 @@ export default function SavedPageInk() {
         }
       />
       <div className="svi-tools">
+        {/* A lone "All 0" tab says nothing: the kinds show once there is more than one. */}
+        {tabs.length > 1 && (
         <nav className="ph-tabs svi-tabs" aria-label="Kinds">
           {tabs.map((t) => {
             const n = data?.counts[t.id] ?? 0
@@ -224,6 +226,7 @@ export default function SavedPageInk() {
             )
           })}
         </nav>
+        )}
         {/* Nothing to search or sort until something is saved (a query in the address keeps them). */}
         {(total > 0 || draft) && (
           <div className="svi-filters">
