@@ -1,0 +1,37 @@
+{
+ "title": "One state, every string",
+ "hint": "With the double ring it accepts everything. Without it, nothing.",
+ "tabs": [
+  "run"
+ ],
+ "tries": [
+  "0110",
+  ""
+ ],
+ "machine": {
+  "alphabet": [
+   "0",
+   "1"
+  ],
+  "start": "A",
+  "accept": [
+   "A"
+  ],
+  "states": [
+   {
+    "id": "A",
+    "at": [
+     0,
+     0
+    ],
+    "means": "any string at all"
+   }
+  ],
+  "delta": {
+   "A": {
+    "0": "A",
+    "1": "A"
+   }
+  }
+ }
+}
