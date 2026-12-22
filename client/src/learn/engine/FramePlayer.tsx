@@ -5,6 +5,7 @@ import { AnimatePresence, motion, useReducedMotion } from 'motion/react'
 import { ChevronLeft, ChevronRight, History, Maximize2, Minimize2, Pause, Play, RotateCcw, SkipBack, SkipForward } from 'lucide-react'
 import { cn } from '@/lib/utils'
 import './player-ink.css'
+import type { PlLang } from '../content/languages/langs'
 import { tokenize } from './code'
 import type { Frame, Lang, Role, Structure } from './types'
 import { CallsView, OutputView, VarsView } from './views/Side'
@@ -73,7 +74,7 @@ export function SideView({ s }: { s: Structure }) {
  * first one is followed by a sliding bar and kept in view (the panel
  * scrolls, never the page).
  */
-export function CodeLines({ lines, hot, lang, layoutKey, label = 'Code' }: { lines: string[]; hot: Set<number>; lang: Lang; layoutKey: string; label?: string }) {
+export function CodeLines({ lines, hot, lang, layoutKey, label = 'Code' }: { lines: string[]; hot: Set<number>; lang: Lang | PlLang; layoutKey: string; label?: string }) {
   const box = useRef<HTMLDivElement>(null)
   const first = Math.min(...[...hot])
   useEffect(() => {
@@ -175,6 +176,8 @@ export interface FramePlayerProps {
   footnote?: ReactNode
   /** Full-width panel under the controls (Mirror Run). */
   after?: ReactNode
+  /** No head: the figure's own caption names it (the languages course, where the animation is the first thing on the page). */
+  compact?: boolean
   className?: string
   /** Scene Voice "what if…": re-run on a changed input (VizPlayer supplies it). */
   onWhatIf?: (input: WhatIf) => { say: string } | { error: string }
@@ -198,7 +201,7 @@ function guessScore(guess: string, frame: Frame): number {
   return hit / said.length
 }
 
-export function FramePlayer({ id, title, blurb, frames, error, header, code, codeTabs, legend, resetKey, syncTo, autoplay = true, marks, footnote, after, className, onWhatIf }: FramePlayerProps) {
+export function FramePlayer({ id, title, blurb, frames, error, header, code, codeTabs, legend, resetKey, syncTo, autoplay = true, marks, footnote, after, compact, className, onWhatIf }: FramePlayerProps) {
   const [idx, setIdx] = useState(0)
   const [playing, setPlaying] = useState(false)
   // One speed shared with every lesson animation (viz/speed.ts).
@@ -411,7 +414,7 @@ export function FramePlayer({ id, title, blurb, frames, error, header, code, cod
       data-voice-hit={voiceHit % 2 ? 'a' : voiceHit ? 'b' : undefined}
       aria-label={`Animation: ${title}`}
     >
-      <div className="viz-head border-b border-border px-4 pt-3 pb-3">
+      {!compact && <div className="viz-head border-b border-border px-4 pt-3 pb-3">
         <div className="flex items-start gap-3">
           {/* No icon tile and no eyebrow: the title reads as the figure's caption. */}
           <div className="min-w-0 flex-1">
@@ -423,7 +426,7 @@ export function FramePlayer({ id, title, blurb, frames, error, header, code, cod
           </button>
         </div>
         {header}
-      </div>
+      </div>}
 
       <div className={cn('grid gap-0', focus ? 'xl:grid-cols-[minmax(0,1.55fr)_minmax(360px,1fr)]' : 'lg:grid-cols-[minmax(0,1.35fr)_minmax(0,1fr)]')}>
         <div className="flex min-w-0 flex-col border-border lg:border-r">
@@ -472,7 +475,7 @@ export function FramePlayer({ id, title, blurb, frames, error, header, code, cod
         </div>
 
         <div className="viz-side flex min-w-0 flex-col gap-3 p-3">
-          <div className="flex items-center gap-2">
+          <div className={cn('flex items-center gap-2', compact && 'hidden')}>
             <div className="min-w-0 flex-1">{codeTabs}</div>
             <button type="button" onClick={() => setLog((v) => !v)} className={cn('viz-icon-btn', log && 'viz-icon-btn-on')} aria-pressed={log} aria-label="Step log" title="Step log">
               <History />
@@ -504,6 +507,7 @@ export function FramePlayer({ id, title, blurb, frames, error, header, code, cod
             </button>
             <Ctl label="Next step (→)" onClick={() => go(at + 1)} icon={<ChevronRight />} disabled={at >= last} />
             <Ctl label="Last step (End)" onClick={() => go(last)} icon={<SkipForward />} />
+            {compact && <Ctl label={focus ? 'Exit full screen (Esc)' : 'Full screen (F)'} onClick={() => setFocus((f) => !f)} icon={focus ? <Minimize2 /> : <Maximize2 />} />}
           </div>
           <div className="relative min-w-[120px] flex-1">
             {marks && last > 0 && (
