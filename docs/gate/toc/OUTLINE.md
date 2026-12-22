@@ -470,7 +470,7 @@ problem category. `content/gate-notes/_checks/toc/outline_pyq_assignment.py` fai
 - Goal: Prove that a language is not context-free.
 - Needs first: is-it-context-free, normal-forms
 - `pyq_topics`: toc/pumping
-- Lab: pumping-game, tab cfl
+- Lab: none. The figure itself has “Cut it yourself” (`docs/ui/matching.md`)
 - Traps: vxy is short but can sit anywhere, so every position is a case.
 - PYQs: 1
 

@@ -123,7 +123,7 @@ function LinkPicker({ syms, pairs, onChange, label }: { syms: string[]; pairs: P
       {all.map((p) => {
         const on = pairs.some((q) => pairKey(q) === pairKey(p))
         return (
-          <button key={pairKey(p)} type="button" className="mt-chip" aria-pressed={on} aria-label={`as many ${syms[p[0]]}’s as ${syms[p[1]]}’s`} onClick={() => onChange(on ? pairs.filter((q) => pairKey(q) !== pairKey(p)) : [...pairs, p])}>
+          <button key={pairKey(p)} type="button" className="mt-chip" aria-pressed={on} onClick={() => onChange(on ? pairs.filter((q) => pairKey(q) !== pairKey(p)) : [...pairs, p])}>
             {syms[p[0]]} = {syms[p[1]]}
           </button>
         )

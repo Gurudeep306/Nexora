@@ -215,7 +215,14 @@ export function layoutRun(pics: Picture[], width: number): Placed {
         put(i, { k: 'path', id: `try-${a.from}-${a.to}`, cls: 'mt-arc', tone: a.tone, ...bow(cx(a.from), cx(a.to), at + 27, bend(a), 1), draw: true })
         if (a.label) put(i, { k: 'text', id: `try-${a.from}-t`, cls: 'mt-gap', tone: a.tone, x: Math.max(14, (cx(a.from) + cx(a.to)) / 2), y: at + 27 + bend(a) + 10, t: a.label, size: 12 })
       }
-      for (const v of l.dots) put(i, { k: 'dot', id: `d${v}`, cls: 'mt-dot', x: cx(v), y: at, r: 4 }, { k: 'text', id: `d${v}-t`, cls: 'mt-num', x: cx(v), y: at + 16, t: String(v), size: 12 })
+      let clear = -Infinity // on a phone a number is left out where it would touch the one before it
+      for (const v of l.dots) {
+        put(i, { k: 'dot', id: `d${v}`, cls: 'mt-dot', x: cx(v), y: at, r: 4 })
+        const half = String(v).length * 3.7
+        if (cx(v) - half < clear) continue
+        put(i, { k: 'text', id: `d${v}-t`, cls: 'mt-num', x: cx(v), y: at + 16, t: String(v), size: 12 })
+        clear = cx(v) + half + 5
+      }
       for (const v of l.hot ?? []) {
         put(i, { k: 'dot', id: `h${v}`, cls: 'mt-hole', x: cx(v), y: at, r: 4 })
       }

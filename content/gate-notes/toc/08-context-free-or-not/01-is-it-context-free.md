@@ -69,7 +69,7 @@ At the end, accept when the score is not negative.
 
 :::machine{#try-jobs spec="toc-08-try-stack-jobs" depth="quick"}
 :::
-:::pyq{id="cse-2013-cs-32" view="row" title="0ᵖ1ᑫ0ʳ with p ≠ r" tests="fig-balance" depth="quick"}
+:::pyq{id="cse-2013-cs-32" view="row" title="Unequal outer blocks of 0s" tests="fig-balance" depth="quick"}
 :::
 :::pyq{id="cse-2010-cs-40" view="row" title="Four conditions on 0ⁱ1ʲ" tests="fig-balance,ex-balance" depth="quick"}
 :::
@@ -123,7 +123,7 @@ $n = q$ is not: they cross. Look at the **places**, not at the number of conditi
 :::
 :::pyq{id="cse-2019-cs-31" view="row" title="Pick the one that is not context-free" tests="fig-arcs" depth="quick"}
 :::
-:::pyq{id="cse-2018-cs-35" view="row" title="Four conditions on aᵐbⁿcᵖdᑫ" tests="trap-pairs,fig-balance" depth="quick"}
+:::pyq{id="cse-2018-cs-35" view="row" title="Four conditions on four blocks" tests="trap-pairs,fig-balance" depth="quick"}
 :::
 :::pyq{id="cse-2015-3-cs-32" view="row" title="aᵐbⁿaⁿbᵐ against aᵐbⁿaᵐbⁿ" tests="fig-arcs" depth="quick"}
 :::

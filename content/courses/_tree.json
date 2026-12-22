@@ -2483,9 +2483,9 @@
     1452,
     689
    ],
-   "lessons": 21,
-   "pyqs": 33,
-   "written": 1,
+   "lessons": 20,
+   "pyqs": 66,
+   "written": 2,
    "size": {
     "w": 1622,
     "h": 130
@@ -2496,12 +2496,12 @@
      "z2"
     ],
     [
-     "z2",
-     "z3"
+     "08-context-free-or-not",
+     "z4"
     ],
     [
-     "z3",
-     "z4"
+     "z2",
+     "08-context-free-or-not"
     ],
     [
      "z4",
@@ -2583,29 +2583,42 @@
      ]
     },
     {
-     "id": "z3",
-     "title": "Context-free grammars",
-     "written": false,
+     "id": "08-context-free-or-not",
+     "title": "Context-free or not?",
+     "written": true,
      "lessons": [
       {
-       "id": "cfg",
-       "title": "Context-free grammars",
-       "href": "/courses/toc/skill/cfg"
+       "id": "is-it-context-free",
+       "title": "Is it context-free? The patterns",
+       "href": "/courses/toc/is-it-context-free",
+       "minutes": 60,
+       "pyq": [
+        "toc/cfg",
+        "toc/pumping"
+       ],
+       "pyqs": 17
       },
       {
-       "id": "regular-grammars",
-       "title": "Regular grammars",
-       "href": "/courses/toc/skill/regular-grammars"
+       "id": "cfl-pumping",
+       "title": "Pumping lemma for context-free languages",
+       "href": "/courses/toc/cfl-pumping",
+       "minutes": 35,
+       "pyq": [
+        "toc/pumping"
+       ],
+       "pyqs": 1
       },
       {
-       "id": "ambiguity",
-       "title": "Ambiguity",
-       "href": "/courses/toc/skill/ambiguity"
-      },
-      {
-       "id": "normal-forms",
-       "title": "Normal forms",
-       "href": "/courses/toc/skill/normal-forms"
+       "id": "closure-cfl",
+       "title": "Closure of context-free and deterministic languages",
+       "href": "/courses/toc/closure-cfl",
+       "minutes": 50,
+       "pyq": [
+        "toc/cfg",
+        "toc/pumping",
+        "toc/regular"
+       ],
+       "pyqs": 15
       }
      ],
      "zone": 3,

@@ -107,3 +107,4 @@ text.mt-node-name[data-tone='on'] { fill: var(--fig-on-ink); }
 .am-result .mt-ok b { color: var(--ok); }
 .am-result .mt-no b { color: var(--err); }
 .am-result .am-btn { margin-inline-start: 10px; }
+[data-figure='step'] .am-tape > :last-child { min-height: 24px; }

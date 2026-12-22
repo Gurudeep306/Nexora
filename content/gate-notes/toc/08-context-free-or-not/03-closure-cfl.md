@@ -26,18 +26,18 @@ every year, for one or two marks. One table and one habit answer all of it.
 DCFL, and every DCFL is a CFL.
 
 :::table{#closure-table title="Is the result always in the same class?" depth="quick"}
-| Operation | Regular | DCFL | CFL |
-|:--|:-:|:-:|:-:|
-| union | yes | no | **yes** |
-| concatenation, star | yes | no | **yes** |
-| reversal | yes | no | **yes** |
-| intersection | yes | no | **no** |
-| complement | yes | **yes** | **no** |
-| $\cap$ with a regular language | yes | **yes** | **yes** |
-| $-$ a regular language | yes | **yes** | **yes** |
+| Operation | DCFL | CFL |
+|:--|:-:|:-:|
+| union | no | **yes** |
+| concatenation, star | no | **yes** |
+| reversal | no | **yes** |
+| intersection | no | **no** |
+| complement | **yes** | **no** |
+| $\cap$ with a regular language | **yes** | **yes** |
+| $-$ a regular language | **yes** | **yes** |
 :::
 
-The two classes are almost opposites. A CFL may **guess**, so union is easy. A DCFL never guesses, so its yes and
+Regular languages are closed under all of these. The two classes above are almost opposites. A CFL may **guess**, so union is easy. A DCFL never guesses, so its yes and
 no can be swapped.
 
 ## Which operations are safe?

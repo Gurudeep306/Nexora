@@ -25,7 +25,7 @@ as a game with four moves, where you play two of them.
 In a long enough string of a context-free language, two pieces $v$ and $y$ can be repeated **together**,
 and the string stays in the language.
 
-:::theorem{#lemma title="Pumping lemma for context-free languages" depth="quick"}
+:::theorem{#lemma name="Pumping lemma for context-free languages" depth="quick"}
 For every context-free $L$ there is a length $p$ such that every $s \in L$ with $\lvert s\rvert \ge p$ can be cut as
 $s = uvxyz$ with:
 
