@@ -9,6 +9,7 @@ import { GATE_ROUTES, type GateTest, type Outcome } from '../api'
 import { QuestionView } from '../QuestionView'
 import { fmtDuration } from '../useQuestionTimer'
 import { TYPE_SHORT, type GateQuestion } from '../types'
+import { topicRows } from '../ink/builderRules'
 import { createTest, savedResponses } from './testsData'
 
 /*
@@ -27,7 +28,7 @@ const OUTCOME_STYLE: Record<string, string> = {
 const OUTCOME_LABEL: Record<string, string> = { correct: 'Correct', wrong: 'Wrong', partial: 'Partial', skipped: 'Skipped', revealed: 'Seen' }
 const BAR: Record<string, string> = { correct: 'bg-state-success', wrong: 'bg-state-error', partial: 'bg-state-warning', skipped: 'bg-text-muted/40', revealed: 'bg-text-muted/40' }
 
-export function TestResultView({ test, questions, subjectName }: { test: GateTest; questions: GateQuestion[]; subjectName: (s: string) => string }) {
+export function TestResultView({ test, questions, subjectName, topicName }: { test: GateTest; questions: GateQuestion[]; subjectName: (s: string) => string; topicName: (subject: string, topic: string) => string }) {
   const navigate = useNavigate()
   const r = test.result!
   const responses = useMemo(() => savedResponses(test.id), [test.id])
@@ -55,6 +56,9 @@ export function TestResultView({ test, questions, subjectName }: { test: GateTes
       setBusy(false)
     }
   }
+
+  // A mock of one or two subjects is read topic by topic.
+  const topics = new Set(questions.map((q) => q.subject)).size <= 2 ? topicRows(items, byId) : []
 
   const shown = items.filter((it) => filter === 'all' || it.outcome === filter)
 
@@ -182,6 +186,30 @@ export function TestResultView({ test, questions, subjectName }: { test: GateTes
           </Card>
         )}
 
+        {/* ── Topics ── */}
+        {topics.length > 1 && (
+          <Card className="space-y-3 p-4 sm:p-5">
+            <h2 className="text-[14px] font-semibold text-text-primary">By topic</h2>
+            <ul className="space-y-3">
+              {topics.map((t) => {
+                const acc = t.attempted ? (t.correct / t.attempted) * 100 : 0
+                return (
+                  <li key={t.key} className="grid grid-cols-[minmax(0,1fr)_auto] items-center gap-x-3 gap-y-1 text-[13px]">
+                    <span className="truncate font-medium text-text-primary">{topicName(t.subject, t.topic)}</span>
+                    <span className="text-[12px] text-text-muted tabular-nums">
+                      {t.attempted ? `${t.correct} of ${t.attempted} right` : 'Not answered'} · <span className="text-state-success">+{Math.round(t.gained * 100) / 100}</span>
+                      {t.lost > 0 && <span className="text-state-error"> −{Math.round(t.lost * 100) / 100}</span>}
+                    </span>
+                    <span className="col-span-2 h-2 overflow-hidden rounded-[var(--r-xs)] bg-bg-surface-3">
+                      <span className={cn('block h-full', acc >= 70 ? 'bg-state-success' : acc >= 40 ? 'bg-state-warning' : 'bg-state-error')} style={{ width: `${t.attempted ? Math.max(2, acc) : 0}%` }} />
+                    </span>
+                  </li>
+                )
+              })}
+            </ul>
+          </Card>
+        )}
+
         {/* ── Per question ── */}
         <section className="space-y-3" aria-labelledby="pq-h">
           <div className="flex flex-wrap items-center justify-between gap-2">
@@ -220,7 +248,7 @@ export function TestResultView({ test, questions, subjectName }: { test: GateTes
                     <span className="w-7 font-mono text-[12.5px] font-semibold text-text-secondary">Q{n}</span>
                     <span className={cn('inline-flex h-6 items-center rounded-md px-2 text-[11.5px] font-semibold', OUTCOME_STYLE[it.outcome])}>{OUTCOME_LABEL[it.outcome]}</span>
                     <span className="min-w-0 flex-1 truncate text-[12.5px] text-text-muted">
-                      {subjectName(q.subject)} · {TYPE_SHORT[q.type]} · {q.exam} {q.year}
+                      {subjectName(q.subject)} · {TYPE_SHORT[q.type]} · {q.mock ? 'Nexora mock' : `${q.exam} ${q.year}`}
                     </span>
                     <span className={cn('font-mono text-[12.5px] tabular-nums', it.marks > 0 ? 'text-state-success' : it.marks < 0 ? 'text-state-error' : 'text-text-muted')}>
                       {it.marks > 0 ? '+' : ''}
