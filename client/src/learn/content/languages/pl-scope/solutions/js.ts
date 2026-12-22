@@ -38,5 +38,33 @@ function highest(n) {
 
 for (const n of numbers) console.log(highest(n));
 `,
+  marks: prog`
+const fs = require("fs");
+const [pupils, ...marks] = fs.readFileSync(0, "utf8").trim().split(/\s+/).map(Number);
+
+for (let p = 0; p < pupils; p++) {
+  let sum = 0;
+  for (let k = 0; k < 3; k++) {
+    const mark = marks[p * 3 + k];
+    sum += mark;
+  }
+  console.log(sum);
+}
+`,
+  limit: prog`
+const limit = 50;
+
+function above(speed, allowed) {
+  return Math.max(speed - allowed, 0);
+}
+
+const [speed, school] = require("fs").readFileSync(0, "utf8").trim().split(/\s+/).map(Number);
+if (school === 1) {
+  const limit = 30;
+  console.log(above(speed, limit));
+} else {
+  console.log(above(speed, limit));
+}
+`,
 }
 export default solutions

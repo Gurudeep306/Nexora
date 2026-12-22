@@ -21,9 +21,9 @@ sell(a)                          // @sale1
 sell(b)                          // @sale2
 fmt.Println(till)                // @done`,
     'pl-scope-shadow': prog`
-x := outer                       // @outer
+x := {=outer}                    // @outer
 {
-	x := inner                   // @inner
+	x := {=inner}                // @inner
 	fmt.Println(x)               // @use
 }                                // @leave
 fmt.Println(x)                   // @after`,
@@ -31,18 +31,21 @@ fmt.Println(x)                   // @after`,
 var kept = 0                     // @start
 func tick() {
 	fresh := 0                   // @call
-	fresh++; kept++              // @inc
+	fresh++
+	kept++                       // @inc
 	fmt.Println(fresh, kept)
 }                                // @ret
 // in main
-for range calls { tick() }       // @done`,
+for range {=calls} {
+	tick()                       // @done
+}`,
     'pl-scope-lookup': prog`
 var x, total = 1, 7              // @search
 func main() {
 	x, w := 2, 5                 // @search
 	{
 		y := 3                   // @search
-		fmt.Println(name)        // @start,found,error
+		fmt.Println({=name})     // @start,found,error
 	}
 }`,
   },
@@ -286,6 +289,7 @@ func main() {
 }
 `,
       kind: 'compile',
+      line: [7, 10],
       shows: 'undefined: square',
       match: 'undefined: square',
       why: 'square ended at the closing brace. The last line asks for a name that no longer exists.',
@@ -327,8 +331,9 @@ func main() {
 }
 `,
       kind: 'wrong',
+      line: [5, 8, 15],
       shows: '***\n',
-      why: 'Three rows were wanted. Both loops count with the same shared i, so row leaves it at 3 and main stops.',
+      why: 'Both loops count with the same shared i, so row leaves it at 3 and main stops.',
       fix: prog`
 package main
 
@@ -365,6 +370,7 @@ func main() {
 }
 `,
       kind: 'wrong',
+      line: 8,
       shows: 'new best 9\nbest 0\n',
       why: 'The := makes a second best. It gets the 9 and is gone at the brace.',
       fix: prog`
@@ -401,6 +407,7 @@ func main() {
 }
 `,
       kind: 'wrong',
+      line: 6,
       shows: '1\n1\n',
       why: 'last is a local, so every call starts it at 0 again.',
       fix: prog`
@@ -435,6 +442,7 @@ func main() {
 }
 `,
       kind: 'compile',
+      line: [6, 7, 8],
       shows: 'undefined: price',
       match: 'undefined: price',
       why: 'A name begins at the line that makes it. One line higher it is unknown.',
@@ -475,6 +483,28 @@ func main() {`,
 `,
       out: '18\n',
     },
+    tickets: {
+      before: prog`
+package main
+
+import "fmt"
+`,
+      lines: [
+        'var last = {{0|1}}',
+        'func nextTicket() int {',
+        '\t{{last++|last = 1}}',
+        '\treturn last',
+        '}',
+      ],
+      after: prog`
+func main() {
+	for range 3 {
+		fmt.Println(nextTicket())
+	}
+}
+`,
+      out: '1\n2\n3\n',
+    },
   },
   makes: {
     add: {
@@ -501,6 +531,7 @@ func main() {
 	fmt.Println(total)
 }
 `,
+      idiom: 'Most Go code keeps the total in `main` and passes it on.',
     },
     best: {
       starter: prog`
@@ -523,6 +554,7 @@ func main() {
 	fmt.Println(best)
 }
 `,
+      idiom: '`best = max(best, n)` works since Go 1.21. Watch every `:=` inside a block.',
     },
     highest: {
       starter: prog`
@@ -545,6 +577,54 @@ func main() {
 	}
 }
 `,
+      idiom: 'Real Go code would put `top` in a struct, with a method.',
+    },
+    marks: {
+      starter: prog`
+package main
+
+import "fmt"
+
+func main() {
+	var pupils int
+	fmt.Scan(&pupils)
+	sum := 0
+	for p := 0; p < pupils; p++ {
+		for k := 0; k < 3; k++ {
+			var mark int
+			fmt.Scan(&mark)
+			sum += mark
+		}
+		fmt.Println(sum)
+	}
+}
+`,
+      idiom: 'The smallest scope wins in Go too. A short name such as `s` is fine there.',
+    },
+    limit: {
+      starter: prog`
+package main
+
+import "fmt"
+
+var limit = 50
+
+func above(speed, allowed int) int {
+	return max(speed-allowed, 0)
+}
+
+func main() {
+	var speed, school int
+	fmt.Scan(&speed, &school)
+	if school == 1 {
+		// in this room the limit is 30
+		fmt.Println(above(speed, limit))
+	} else {
+		fmt.Println(above(speed, limit))
+	}
+}
+`,
+      idiom: 'It works, but `schoolLimit` would be clearer than a second `limit`.',
     },
   },
   questions: {

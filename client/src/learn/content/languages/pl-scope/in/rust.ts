@@ -12,31 +12,36 @@ for i in 1..=n {                 // @loop
 }                                // @close
 println!("{total}");             // @done`,
     'pl-scope-global': prog`
-static TILL: AtomicI32 = AtomicI32::new(0); // @start
+static TILL: AtomicI32 =         // @start
+    AtomicI32::new(0);
 fn sell(price: i32) {            // @call
-    TILL.fetch_add(price, Relaxed); // @add
+    TILL.fetch_add(              // @add
+        price, Relaxed);
 }
 // in main
 sell(a);                         // @sale1
 sell(b);                         // @sale2
-println!("{}", TILL.load(Relaxed)); // @done`,
+let till = TILL.load(Relaxed);
+println!("{till}");              // @done`,
     'pl-scope-shadow': prog`
-let x = outer;                   // @outer
+let x = {=outer};                // @outer
 {
-    let x = inner;               // @inner
+    let x = {=inner};            // @inner
     println!("{x}");             // @use
 }                                // @leave
 println!("{x}");                 // @after`,
     'pl-scope-life': prog`
-static KEPT: AtomicI32 = AtomicI32::new(0); // @start
+static KEPT: AtomicI32 =         // @start
+    AtomicI32::new(0);
 fn tick() {
     let mut fresh = 0;           // @call
     fresh += 1;
     KEPT.fetch_add(1, Relaxed);  // @inc
-    println!("{fresh} {}", KEPT.load(Relaxed));
+    let kept = KEPT.load(Relaxed);
+    println!("{fresh} {kept}");
 }                                // @ret
 // in main
-for _ in 0..calls { tick(); }    // @done`,
+for _ in 0..{=calls} { tick(); } // @done`,
     'pl-scope-lookup': prog`
 const TOTAL: i32 = 7;            // @search
 fn main() {
@@ -272,6 +277,7 @@ fn main() {
 }
 `,
       kind: 'compile',
+      line: [3, 6],
       shows: `error[E0425]: cannot find value ${'`'}square${'`'} in this scope`,
       match: 'cannot find value',
       why: 'square ended at the closing brace. The last line asks for a name that no longer exists.',
@@ -287,7 +293,7 @@ fn main() {
 `,
       out: '1\n4\n9\nlast: 9\n',
     },
-    globals: {
+    till: {
       code: prog`
 static TILL: i32 = 0;
 
@@ -301,6 +307,7 @@ fn main() {
 }
 `,
       kind: 'compile',
+      line: [1, 4, 9],
       shows: `error[E0594]: cannot assign to immutable static item ${'`'}TILL${'`'}`,
       match: 'cannot assign to immutable static',
       why: 'A plain static never changes. A shared number that changes needs an atomic type.',
@@ -333,6 +340,7 @@ fn main() {
 }
 `,
       kind: 'wrong',
+      line: 5,
       shows: 'new best 9\nbest 0\n',
       why: 'The word let makes a second best. It gets the 9 and is gone at the brace.',
       fix: prog`
@@ -362,6 +370,7 @@ fn main() {
 }
 `,
       kind: 'wrong',
+      line: 2,
       shows: '1\n1\n',
       why: 'last is a local, so every call starts it at 0 again.',
       fix: prog`
@@ -387,6 +396,7 @@ fn main() {
 }
 `,
       kind: 'compile',
+      line: [2, 3],
       shows: `error[E0425]: cannot find value ${'`'}price${'`'} in this scope`,
       match: 'cannot find value',
       why: 'A name begins at the line that makes it. One line higher it is unknown.',
@@ -419,6 +429,27 @@ fn main() {`,
 `,
       out: '18\n',
     },
+    tickets: {
+      before: prog`
+use std::sync::atomic::{AtomicI32, Ordering::Relaxed};
+`,
+      lines: [
+        'static LAST: AtomicI32 = AtomicI32::new({{0|1}});',
+        'fn next_ticket() -> i32 {',
+        '    LAST.{{fetch_add|store}}(1, Relaxed);',
+        '    LAST.load(Relaxed)',
+        '}',
+      ],
+      free: [[0, 1]],
+      after: prog`
+fn main() {
+    for _ in 0..3 {
+        println!("{}", next_ticket());
+    }
+}
+`,
+      out: '1\n2\n3\n',
+    },
   },
   makes: {
     add: {
@@ -441,6 +472,7 @@ fn main() {
     println!("{}", TOTAL.load(Relaxed));
 }
 `,
+      idiom: 'Rust programs would write `let total: i32 = numbers.sum();` and share nothing.',
     },
     best: {
       starter: prog`
@@ -458,6 +490,7 @@ fn main() {
     println!("{best}");
 }
 `,
+      idiom: '`numbers.max()` does it, and hands back an `Option` for an empty list.',
     },
     highest: {
       starter: prog`
@@ -474,6 +507,50 @@ fn main() {
     }
 }
 `,
+      idiom: '`fetch_max` keeps the larger one in a single step.',
+    },
+    marks: {
+      starter: prog`
+use std::io::BufRead;
+
+fn main() {
+    let mut lines = std::io::stdin().lock().lines();
+    let pupils: usize = lines.next().unwrap().unwrap().trim().parse().unwrap();
+    let mut sum = 0;
+    for _ in 0..pupils {
+        let line = lines.next().unwrap().unwrap();
+        for word in line.split_whitespace() {
+            let mark: i32 = word.parse().unwrap();
+            sum += mark;
+        }
+        println!("{sum}");
+    }
+}
+`,
+      idiom: '`let sum: i32 = line.split_whitespace().map(...).sum();` needs no `mut` at all.',
+    },
+    limit: {
+      starter: prog`
+fn above(speed: i32, allowed: i32) -> i32 {
+    (speed - allowed).max(0)
+}
+
+fn main() {
+    let mut line = String::new();
+    std::io::stdin().read_line(&mut line).unwrap();
+    let n: Vec<i32> = line.split_whitespace().map(|word| word.parse().unwrap()).collect();
+    let (speed, school) = (n[0], n[1]);
+
+    let limit = 50;
+    if school == 1 {
+        // in this room the limit is 30
+        println!("{}", above(speed, limit));
+    } else {
+        println!("{}", above(speed, limit));
+    }
+}
+`,
+      idiom: 'Shadowing with `let` is everyday Rust.',
     },
   },
   questions: {

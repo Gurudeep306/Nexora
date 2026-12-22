@@ -6,15 +6,16 @@ const pack: LangPack = {
   animations: {
     'pl-pass-copy': prog`
 fn grow(mut n: i32) -> i32 {
-    n += add;                    // @change
+    n += {=add};                 // @change
     n                            // @give
 }
 // in main
-let mut x = start;               // @start
+let mut x = {=x};                // @start
 grow(x);                         // @call1,ret1
 x = grow(x);                     // @call2,ret2`,
     'pl-pass-swap': prog`
-fn swap(p: &mut i32, q: &mut i32) { // @call
+fn swap(p: &mut i32,             // @call
+        q: &mut i32) {
     let old = *p;                // @keep
     *p = *q;                     // @first
     *q = old;                    // @second
@@ -241,7 +242,7 @@ fn main() {
     },
   },
   breaks: {
-    values: {
+    fixed: {
       code: prog`
 fn grow(n: i32) -> i32 {
     n += 10;
@@ -253,6 +254,7 @@ fn main() {
 }
 `,
       kind: 'compile',
+      line: 1,
       shows: `error[E0384]: cannot assign to immutable argument ${BT}n${BT}`,
       match: 'cannot assign to immutable argument',
       why: 'A parameter is fixed unless it says mut. The mut concerns only the copy in grow.',
@@ -282,6 +284,7 @@ fn main() {
 }
 `,
       kind: 'wrong',
+      line: [1, 8],
       shows: 'inside: 2 1\noutside: 1 2\n',
       why: 'swap got two copies and swapped those.',
       fix: prog`
@@ -297,7 +300,7 @@ fn main() {
 `,
       out: 'outside: 2 1\n',
     },
-    sharing: {
+    count: {
       code: prog`
 fn count(xs: Vec<i32>) -> usize {
     xs.len()
@@ -310,6 +313,7 @@ fn main() {
 }
 `,
       kind: 'compile',
+      line: [1, 7],
       shows: `error[E0382]: borrow of moved value: ${BT}nums${BT}`,
       match: 'borrow of moved value',
       why: 'count(nums) gave the list away. After that, nums is empty-handed.',
@@ -338,6 +342,7 @@ fn main() {
 }
 `,
       kind: 'compile',
+      line: 2,
       shows: `error[E0594]: cannot assign to ${BT}xs[_]${BT}, which is behind a ${BT}&${BT} reference`,
       match: 'cannot assign to',
       why: '& lends for reading. Writing needs a &mut, and the caller has to agree to that.',
@@ -352,7 +357,7 @@ fn main() {
 `,
       out: '3\n',
     },
-    strings: {
+    loud: {
       code: prog`
 fn main() {
     let word = String::from("hi");
@@ -362,6 +367,7 @@ fn main() {
 }
 `,
       kind: 'compile',
+      line: 3,
       shows: `error[E0382]: borrow of moved value: ${BT}word${BT}`,
       match: 'borrow of moved value',
       why: '+ takes the text on its left and makes it longer. word has been given away.',
@@ -426,6 +432,7 @@ fn main() {
     println!("{x}");
 }
 `,
+      idiom: 'Put `#[must_use]` above `grow` and the compiler warns when the result is dropped.',
     },
     swap: {
       starter: prog`
@@ -443,6 +450,7 @@ fn main() {
     println!("{a} {b}");
 }
 `,
+      idiom: 'The library has it: `std::mem::swap(p, q)`.',
     },
     raise: {
       starter: prog`
@@ -461,6 +469,7 @@ fn main() {
     println!("{}", words.join(" "));
 }
 `,
+      idiom: '`xs.iter_mut().for_each(|x| *x += k)` says the same. Take `&mut [i32]`, and arrays fit too.',
     },
     middle: {
       starter: prog`
@@ -478,6 +487,7 @@ fn main() {
     println!("{}", words.join(" "));
 }
 `,
+      idiom: '`&[i32]` promises not to change it. `sort_unstable` is a little faster for numbers.',
     },
     cheer: {
       starter: prog`
@@ -496,6 +506,7 @@ fn main() {
     println!("{word}");
 }
 `,
+      idiom: '`format!("{word}{}", "!".repeat(n))` adds them all at once.',
     },
   },
   questions: {

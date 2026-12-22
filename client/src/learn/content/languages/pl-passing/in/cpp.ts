@@ -6,10 +6,10 @@ const pack: LangPack = {
   animations: {
     'pl-pass-copy': prog`
 int grow(int n) {
-    n += add;                    // @change
+    n += {=add};                 // @change
     return n;                    // @give
 }
-int x = start;                   // @start
+int x = {=x};                    // @start
 grow(x);                         // @call1,ret1
 x = grow(x);                     // @call2,ret2`,
     'pl-pass-swap': prog`
@@ -30,7 +30,8 @@ void kept(std::vector<int>& xs) { // @call2
 lost(nums);                      // @start,ret
 kept(nums);                      // @done`,
     'pl-pass-lend': prog`
-int total(const std::vector<int>& xs) { // @call
+int total(                       // @call
+    const std::vector<int>& xs) {
     int sum = 0;
     for (int x : xs) sum += x;   // @add
     // xs[0] = 0;  refused       // @write
@@ -270,6 +271,7 @@ int main() {
 }
 `,
       kind: 'wrong',
+      line: [4, 10],
       shows: 'sale: 40\nto pay: 80\n',
       why: 'half_off changed its own price. The two only share a name.',
       fix: prog`
@@ -305,6 +307,7 @@ int main() {
 }
 `,
       kind: 'wrong',
+      line: [3, 12],
       shows: 'inside: 2 1\noutside: 1 2\n',
       why: 'Without & the function got two copies and swapped those.',
       fix: prog`
@@ -324,7 +327,7 @@ int main() {
 `,
       out: 'outside: 2 1\n',
     },
-    sharing: {
+    guest: {
       code: prog`
 #include <iostream>
 #include <vector>
@@ -340,6 +343,7 @@ int main() {
 }
 `,
       kind: 'wrong',
+      line: 4,
       shows: '3\n',
       why: 'The fourth guest went into a copy, which is gone. The missing & is easy to overlook.',
       fix: prog`
@@ -374,6 +378,7 @@ int main() {
 }
 `,
       kind: 'compile',
+      line: 5,
       shows: 'error: assignment of read-only location',
       match: 'assignment of read-only location',
       why: 'const promises the caller that nothing is written. The compiler holds you to it.',
@@ -392,7 +397,7 @@ int main() {
 `,
       out: '3\n',
     },
-    strings: {
+    sign: {
       code: prog`
 #include <iostream>
 #include <string>
@@ -408,6 +413,7 @@ int main() {
 }
 `,
       kind: 'wrong',
+      line: 4,
       shows: 'Bye\n',
       why: 'sign wrote its name on a copy of the letter.',
       fix: prog`
@@ -487,6 +493,7 @@ int main() {
     std::cout << x << "\n";
 }
 `,
+      idiom: 'Write `[[nodiscard]] int grow(int n)` and the compiler warns when nobody takes the result.',
     },
     swap: {
       starter: prog`
@@ -504,6 +511,7 @@ int main() {
     std::cout << a << " " << b << "\n";
 }
 `,
+      idiom: 'The library has it: `std::swap(p, q)`.',
     },
     raise: {
       starter: prog`
@@ -524,6 +532,7 @@ int main() {
     std::cout << "\n";
 }
 `,
+      idiom: '`for (int& x : xs)`: the `&` here matters just as much as the one in the parameter.',
     },
     middle: {
       starter: prog`
@@ -545,6 +554,7 @@ int main() {
     std::cout << "\n";
 }
 `,
+      idiom: 'A plain parameter is already a copy. `std::nth_element` finds the middle without sorting everything.',
     },
     cheer: {
       starter: prog`
@@ -563,6 +573,7 @@ int main() {
     std::cout << word << "\n";
 }
 `,
+      idiom: '`word += std::string(n, \'!\')` adds them all at once.',
     },
   },
   questions: {

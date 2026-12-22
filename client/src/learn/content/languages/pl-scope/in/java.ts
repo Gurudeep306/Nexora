@@ -34,17 +34,19 @@ static int kept = 0;             // @start
 static void tick() {
     int fresh = 0;               // @call
     fresh++; kept++;             // @inc
-    System.out.println(fresh + " " + kept);
+    System.out.println(
+        fresh + " " + kept);
 }                                // @ret
 // in main
-for (int c = 0; c < calls; c++) tick(); // @done`,
+for (int c = 0; c < {=calls}; c++)
+    tick();                      // @done`,
     'pl-scope-lookup': prog`
 static int x = 1, total = 7;     // @search
 static void run() {
     int x = 2, w = 5;            // @search
     {
         int y = 3;               // @search
-        System.out.println(name); // @start,found,error
+        System.out.print({=name}); // @start,found,error
     }
 }`,
   },
@@ -282,6 +284,7 @@ public class Main {
 }
 `,
       kind: 'compile',
+      line: [4, 7],
       shows: 'error: cannot find symbol\n  symbol:   variable square',
       match: 'cannot find symbol',
       why: 'square ended at the closing brace. The last line asks for a name that no longer exists.',
@@ -315,8 +318,9 @@ public class Main {
 }
 `,
       kind: 'wrong',
+      line: [2, 5, 10],
       shows: '***\n',
-      why: 'Three rows were wanted. Both loops count with the same shared i, so row leaves it at 3 and main stops.',
+      why: 'Both loops count with the same shared i, so row leaves it at 3 and main stops.',
       fix: prog`
 public class Main {
     static void row() {
@@ -350,6 +354,7 @@ public class Main {
 }
 `,
       kind: 'wrong',
+      line: 6,
       shows: 'new best 9\nbest 0\n',
       why: 'The word int makes a second best. It gets the 9 and is gone at the brace.',
       fix: prog`
@@ -387,6 +392,7 @@ public class Main {
 }
 `,
       kind: 'wrong',
+      line: 3,
       shows: '1\n1\n',
       why: 'last is a local, so every call starts it at 0 again.',
       fix: prog`
@@ -416,6 +422,7 @@ public class Main {
 }
 `,
       kind: 'compile',
+      line: [3, 4],
       shows: 'error: cannot find symbol\n  symbol:   variable price',
       match: 'cannot find symbol',
       why: 'A name begins at the line that makes it. One line higher it is unknown.',
@@ -452,6 +459,25 @@ public class Main {
 `,
       out: '18\n',
     },
+    tickets: {
+      before: prog`
+public class Main {
+`,
+      lines: [
+        '    static int last = {{0|1}};',
+        '    static int nextTicket() {',
+        '        {{last++|last = 1}};',
+        '        return last;',
+        '    }',
+      ],
+      after: prog`
+    public static void main(String[] args) {
+        for (int i = 0; i < 3; i++) System.out.println(nextTicket());
+    }
+}
+`,
+      out: '1\n2\n3\n',
+    },
   },
   makes: {
     add: {
@@ -473,6 +499,7 @@ public class Main {
     }
 }
 `,
+      idiom: 'Outside exercises, the total would belong to an object, not to the class.',
     },
     best: {
       starter: prog`
@@ -493,6 +520,7 @@ public class Main {
     }
 }
 `,
+      idiom: '`best = Math.max(best, n);` says it in one line.',
     },
     highest: {
       starter: prog`
@@ -510,6 +538,54 @@ public class Main {
     }
 }
 `,
+      idiom: 'A `private static` field keeps the rest of the program out.',
+    },
+    marks: {
+      starter: prog`
+import java.util.Scanner;
+
+public class Main {
+    public static void main(String[] args) {
+        Scanner in = new Scanner(System.in);
+        int pupils = in.nextInt();
+        int sum = 0;
+        for (int p = 0; p < pupils; p++) {
+            for (int k = 0; k < 3; k++) {
+                int mark = in.nextInt();
+                sum += mark;
+            }
+            System.out.println(sum);
+        }
+    }
+}
+`,
+      idiom: 'Effective Java, item 57, says the same: declare a local where it is first used.',
+    },
+    limit: {
+      starter: prog`
+import java.util.Scanner;
+
+public class Main {
+    static int limit = 50;
+
+    static int above(int speed, int allowed) {
+        return speed > allowed ? speed - allowed : 0;
+    }
+
+    public static void main(String[] args) {
+        Scanner in = new Scanner(System.in);
+        int speed = in.nextInt();
+        int school = in.nextInt();
+        if (school == 1) {
+            // in this room the limit is 30
+            System.out.println(above(speed, limit));
+        } else {
+            System.out.println(above(speed, limit));
+        }
+    }
+}
+`,
+      idiom: 'A local may hide a field. `Main.limit` still reaches the outer one.',
     },
   },
   questions: {

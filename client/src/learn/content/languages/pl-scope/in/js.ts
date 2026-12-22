@@ -20,9 +20,9 @@ sell(a);                         // @sale1
 sell(b);                         // @sale2
 console.log(till);               // @done`,
     'pl-scope-shadow': prog`
-const x = outer;                 // @outer
+const x = {=outer};              // @outer
 {
-  const x = inner;               // @inner
+  const x = {=inner};            // @inner
   console.log(x);                // @use
 }                                // @leave
 console.log(x);                  // @after`,
@@ -33,14 +33,15 @@ function tick() {
   fresh++; kept++;               // @inc
   console.log(fresh, kept);
 }                                // @ret
-for (let c = 0; c < calls; c++) tick(); // @done`,
+for (let c = 0; c < {=calls}; c++)
+  tick();                        // @done`,
     'pl-scope-lookup': prog`
 const x = 1, total = 7;          // @search
 function run() {
   const x = 2, w = 5;            // @search
   {
     const y = 3;                 // @search
-    console.log(name);           // @start,found,error
+    console.log({=name});        // @start,found,error
   }
 }`,
   },
@@ -248,6 +249,7 @@ for (let i = 1; i <= 3; i++) {
 console.log("last:", square);
 `,
       kind: 'runtime',
+      line: [2, 5],
       shows: '1\n4\n9\nReferenceError: square is not defined',
       match: 'square is not defined',
       why: 'square ended at the closing brace. JavaScript only notices when the last line runs.',
@@ -274,8 +276,9 @@ function row() {
 for (i = 0; i < 3; i++) row();
 `,
       kind: 'wrong',
+      line: [1, 5, 9],
       shows: '***\n',
-      why: 'Three rows were wanted. Both loops count with the same shared i, so row leaves it at 3 and the outer loop stops.',
+      why: 'Both loops count with the same shared i, so row leaves it at 3 and the outer loop stops.',
       fix: prog`
 function row() {
   let line = "";
@@ -298,6 +301,7 @@ if (score > best) {
 console.log("best", best);
 `,
       kind: 'wrong',
+      line: 4,
       shows: 'new best 9\nbest 0\n',
       why: 'The word let makes a second best. It gets the 9 and is gone at the brace.',
       fix: prog`
@@ -323,6 +327,7 @@ console.log(nextTicket());
 console.log(nextTicket());
 `,
       kind: 'wrong',
+      line: 2,
       shows: '1\n1\n',
       why: 'last is a local, so every call starts it at 0 again.',
       fix: prog`
@@ -347,6 +352,7 @@ const price = 40;
 }
 `,
       kind: 'runtime',
+      line: 4,
       shows: "ReferenceError: Cannot access 'price' before initialization",
       match: 'before initialization',
       why: 'The block has a price of its own, one line further down. It hides the outer one from the first line on.',
@@ -374,6 +380,19 @@ const price = 40;
       ],
       out: '18\n',
     },
+    tickets: {
+      lines: [
+        'let last = {{0|1}};',
+        'function nextTicket() {',
+        '  {{last++|last = 1}};',
+        '  return last;',
+        '}',
+      ],
+      after: prog`
+for (let i = 0; i < 3; i++) console.log(nextTicket());
+`,
+      out: '1\n2\n3\n',
+    },
   },
   makes: {
     add: {
@@ -391,6 +410,7 @@ function add(n) {
 for (const n of numbers) add(n);
 console.log(total);
 `,
+      idiom: '`numbers.reduce((sum, n) => sum + n, 0)` needs no shared name.',
     },
     best: {
       starter: prog`
@@ -404,6 +424,7 @@ for (const n of numbers) {
 }
 console.log(best);
 `,
+      idiom: '`Math.max(...numbers)` does the whole job.',
     },
     highest: {
       starter: prog`
@@ -417,6 +438,41 @@ function highest(n) {
 
 for (const n of numbers) console.log(highest(n));
 `,
+      idiom: 'The next stop but two, Closures, hides `top` from the rest of the file.',
+    },
+    marks: {
+      starter: prog`
+const fs = require("fs");
+const [pupils, ...marks] = fs.readFileSync(0, "utf8").trim().split(/\s+/).map(Number);
+
+let sum = 0;
+for (let p = 0; p < pupils; p++) {
+  for (let k = 0; k < 3; k++) {
+    const mark = marks[p * 3 + k];
+    sum += mark;
+  }
+  console.log(sum);
+}
+`,
+      idiom: '`const` and `let` inside the block, never `var`.',
+    },
+    limit: {
+      starter: prog`
+const limit = 50;
+
+function above(speed, allowed) {
+  return Math.max(speed - allowed, 0);
+}
+
+const [speed, school] = require("fs").readFileSync(0, "utf8").trim().split(/\s+/).map(Number);
+if (school === 1) {
+  // in this room the limit is 30
+  console.log(above(speed, limit));
+} else {
+  console.log(above(speed, limit));
+}
+`,
+      idiom: 'ESLint has the rule `no-shadow` for this. A second name is clearer.',
     },
   },
   questions: {

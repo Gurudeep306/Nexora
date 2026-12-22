@@ -18,7 +18,8 @@ export const valuesPage: Page = {
       title: 'Called twice, stored once',
       ask: { q: 'x starts at 5 and grow adds 10. What are the two printed numbers?', options: ['5, then 15', '15, then 25', '5, then 5', '15, then 15'], answer: 0, miss: ['', 'The first call changed only a copy, so x was still 5.', 'The second result was stored in x.', 'The first result was thrown away.'], why: 'The first result is dropped. The second one is stored in x.' },
     },
-    { t: 'breakit', id: 'values', title: 'Half price' },
+    { t: 'only', langs: ['c', 'cpp', 'java', 'python', 'js', 'go'], blocks: [{ t: 'breakit', id: 'values', title: 'Half price', say: 'The price is 80, and today everything costs half. The last line should say 40.' }] },
+    { t: 'only', langs: ['rust'], blocks: [{ t: 'breakit', id: 'fixed', title: 'Ten more', say: 'grow adds 10 to 5. It should print 15.' }] },
     {
       t: 'make',
       id: 'thrice',
@@ -30,6 +31,10 @@ export const valuesPage: Page = {
         { input: '-30\n', output: '0\n' },
       ],
       hints: ['grow works on a copy of x.', 'grow hands the new value back, and nobody stores it.', 'Write x = grow(x), three times.'],
+      slips: [
+        { id: 'dropped', out: ['5\n', '0\n', '-30\n'], say: 'x never changed. Each call handed a new number back. Who kept it?' },
+        { id: 'once', out: ['15\n', '10\n', '-20\n'], say: 'Only one of the three results was stored.' },
+      ],
     },
     {
       t: 'bridge',
@@ -62,7 +67,7 @@ export const referencesPage: Page = {
   title: 'Changing the caller\'s variable',
   summary: 'Hand over the way to a box instead of what is in it.',
   blocks: [
-    { t: 'viz', algo: 'pl-pass-swap', caption: 'A copy cannot swap two numbers for you. Here is what your language does instead.' },
+    { t: 'viz', algo: 'pl-pass-swap', caption: 'A copy cannot swap for you. Your language does this.' },
     { t: 'syntax', id: 'references', title: 'The parts of a swap' },
     {
       t: 'lab',
@@ -70,7 +75,7 @@ export const referencesPage: Page = {
       title: 'A total that grows',
       ask: { q: 'total starts at 5. Then 3 and 4 are added. What is printed?', options: ['5', '8', '9', '12'], answer: 3, miss: ['Then the function would have changed nothing.', 'Only the 3 has been added here.', 'That is 5 + 4. The 3 was added before.', ''], why: 'Both calls work on the same total: 5 + 3 + 4 = 12.' },
     },
-    { t: 'breakit', id: 'references', title: 'Two numbers, one swap' },
+    { t: 'breakit', id: 'references', title: 'Two numbers, one swap', say: 'The last line should say outside: 2 1.' },
     { t: 'arrange', id: 'swap', title: 'Build the swap', goal: 'Put the lines in order so the program prints 2 1.' },
     {
       t: 'make',
@@ -83,6 +88,10 @@ export const referencesPage: Page = {
         { input: '4 4\n', output: '4 4\n' },
       ],
       hints: ['After the first line both hold the same number.', 'Something has to remember the first number before it is overwritten.', 'Keep the first in a third variable, or move both at once.'],
+      slips: [
+        { id: 'second-twice', out: ['2 2\n', '-3 -3\n', '4 4\n'], say: 'The second number is there twice. The first was overwritten before anyone kept it.' },
+        { id: 'first-twice', out: ['1 1\n', '7 7\n', '4 4\n'], say: 'The first number is there twice. Now the second one was overwritten too early.' },
+      ],
     },
     {
       t: 'bridge',
@@ -126,7 +135,10 @@ export const sharingPage: Page = {
       title: 'A 9, then a new list',
       ask: { q: 'change writes 9 into the first place, then sets xs to a new list. What does the caller print?', options: ['9 2 3', '1 2 3', '0'], answer: 0, miss: ['In your language the last assignment reaches the caller too.', 'The 9 was written into the shared list, so the caller sees it.', 'Only the name inside the function moved to the new list.'], why: 'The 9 went into the shared list. After that only the name xs moved on.' },
     },
-    { t: 'breakit', id: 'sharing', title: 'A small helper' },
+    { t: 'only', langs: ['c', 'python'], blocks: [{ t: 'breakit', id: 'double', title: 'What if prices doubled?', say: 'Twice the sum is 60. The first price should still be 10.' }] },
+    { t: 'only', langs: ['cpp', 'go'], blocks: [{ t: 'breakit', id: 'guest', title: 'One more guest', say: 'Three guests are on the list and one more comes. The last line should show 4.' }] },
+    { t: 'only', langs: ['java', 'js'], blocks: [{ t: 'breakit', id: 'queue', title: 'First in line', say: 'The smallest number is 10. The first in line should still be 30.' }] },
+    { t: 'only', langs: ['rust'], blocks: [{ t: 'breakit', id: 'count', title: 'Count, then look', say: 'It should print how many there are, then the first: 3 and 1.' }] },
     {
       t: 'make',
       id: 'raise',
@@ -138,6 +150,11 @@ export const sharingPage: Page = {
         { input: '7\n0 1 2 3\n', output: '7 8 9 10\n' },
       ],
       hints: ['Print the list after the call: which items changed?', 'The items must change in the list itself, not in a copy of them.', 'The function must reach the caller\'s own list and write number + k back into every place.'],
+      slips: [
+        { id: 'first', langs: ['c', 'rust'], out: ['11 2 3\n', '4 5\n', '7 1 2 3\n'], say: 'Only the first number was raised.' },
+        { id: 'copies', langs: ['cpp', 'java', 'python', 'js', 'go'], out: ['1 2 3\n', '5 5\n', '0 1 2 3\n'], say: "The caller's list is as before. Something was raised, but only a copy of it." },
+        { id: 'sets', out: ['10 10 10\n', '-1 -1\n', '7 7 7 7\n'], say: 'Every place now holds k itself. The old number should be in the sum.' },
+      ],
     },
     {
       t: 'bridge',
@@ -178,7 +195,8 @@ export const readonlyPage: Page = {
       title: 'Sort without a trace',
       ask: { q: 'smallest sorts a copy of its own. What does the last line print?', options: ['3 1 2', '1 2 3', '1'], answer: 0, miss: ['', 'That is the copy. The caller never sees it.', 'That is what the function hands back, not the list.'], why: 'Only the copy was sorted. The caller\'s list keeps its order.' },
     },
-    { t: 'breakit', id: 'readonly', title: 'The first number' },
+    { t: 'only', langs: ['c', 'cpp', 'java', 'python', 'js', 'rust'], blocks: [{ t: 'breakit', id: 'readonly', title: 'The first number', say: 'It should print the first number of the list: 3.' }] },
+    { t: 'only', langs: ['go'], blocks: [{ t: 'breakit', id: 'fresh', title: 'Back to zero', say: 'The first number should be 0 afterwards, outside as well.' }] },
     {
       t: 'make',
       id: 'middle',
@@ -190,6 +208,10 @@ export const readonlyPage: Page = {
         { input: '9 -4 7 0 7\n', output: '7\n9 -4 7 0 7\n' },
       ],
       hints: ['middle sorts. Whose list does it sort?', 'The caller\'s list must stay as it is, so the function needs one of its own.', 'Copy the list first, sort the copy, and take the middle of that.'],
+      slips: [
+        { id: 'sorted', out: ['20\n10 20 30\n', '5\n5\n', '7\n-4 0 7 7 9\n'], say: "The middle is right, but the caller's list was sorted along the way." },
+        { id: 'unsorted', out: ['10\n30 10 20\n', '5\n5\n', '7\n9 -4 7 0 7\n'], say: 'The order is safe, but that is the number in the middle place, not the middle one by size.' },
+      ],
     },
     {
       t: 'bridge',
@@ -232,7 +254,10 @@ export const stringsPage: Page = {
       title: 'Inside and outside',
       ask: { q: 'shout prints its text, then the caller prints its own. What comes out?', options: ['hi! then hi', 'hi! then hi!', 'hi then hi!'], answer: 0, miss: ['There is only one text here, and it was changed.', 'The function changed a text of its own, not the caller\'s.', 'shout prints first, with the ! already there.'], why: 'shout made a new text for itself. The caller still has the old one.' },
     },
-    { t: 'breakit', id: 'strings', title: 'One word, changed' },
+    { t: 'only', langs: ['c'], blocks: [{ t: 'breakit', id: 'bye', title: 'From hi to bye', say: 'It should print bye twice.' }] },
+    { t: 'only', langs: ['cpp'], blocks: [{ t: 'breakit', id: 'sign', title: 'Sign the letter', say: 'It should print Bye, Asha.' }] },
+    { t: 'only', langs: ['java', 'python', 'js', 'go'], blocks: [{ t: 'breakit', id: 'upper', title: 'In capitals', say: 'It should print HI.' }] },
+    { t: 'only', langs: ['rust'], blocks: [{ t: 'breakit', id: 'loud', title: 'Loud, then plain', say: 'It should print hi! and then hi.' }] },
     { t: 'arrange', id: 'twice', title: 'Shout twice', goal: 'Put the lines in order so the program prints hi!!' },
     {
       t: 'make',
@@ -245,6 +270,11 @@ export const stringsPage: Page = {
         { input: 'hush 0\n', output: 'hush\n' },
       ],
       hints: ['What does word look like after one call?', 'The caller\'s word has to be longer after each call.', 'Take the new text back into word. In C, let shout write into the letters it was given.'],
+      slips: [
+        { id: 'prints', langs: ['c'], out: ['go!\ngo!\ngo!\ngo\n', 'hello!\nhello\n', 'hush\n'], say: 'shout prints a loud word, but the letters of word stay as they were.' },
+        { id: 'same', langs: ['cpp', 'java', 'python', 'js', 'go', 'rust'], out: ['go\n', 'hello\n', 'hush\n'], say: 'word never changed. Each call handed a new text back. Who kept it?' },
+        { id: 'one', out: ['go!\n', 'hello!\n', 'hush!\n'], say: 'One mark, whatever the number says.' },
+      ],
     },
     {
       t: 'bridge',
