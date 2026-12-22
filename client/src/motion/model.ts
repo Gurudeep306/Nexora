@@ -260,8 +260,8 @@ export interface Structure {
   calls?: { id: string; name: string; vars: string[]; gives?: string; note?: string }[]
   /** frames: draw the calls as rooms, each inside the one before it (scopes), with `note` under a room's name. */
   rooms?: boolean
-  /** frames: what lives outside the calls, each a row of cells. */
-  objects?: { id: string; label: string; cells: string[] }[]
+  /** frames: what lives outside the calls, each a row of cells; `far` ones stand in a second column. */
+  objects?: { id: string; label: string; cells: string[]; far?: boolean }[]
   /** list: records without a slot, shown floating under the row, beside the record they join. */
   float?: Record<string, string | null>
 }
