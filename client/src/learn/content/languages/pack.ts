@@ -50,6 +50,8 @@ export interface Ask {
   /** Index of the right option. */
   answer: number
   why: string
+  /** Why each wrong option is wrong, in one short line; one entry per option, '' for the right one. */
+  miss?: string[]
 }
 
 /**
@@ -106,6 +108,9 @@ export interface NotHere {
 }
 export const isNotHere = (x: unknown): x is NotHere => !!x && typeof x === 'object' && 'none' in x
 
+/** An animation's code and words with the reader's own input in them: `{=n}` is the value of the input n. */
+export const fillInputs = (text: string, inputs: Record<string, unknown>) => text.replace(/\{=(\w+)\}/g, (all, k: string) => (k in inputs ? (Array.isArray(inputs[k]) ? (inputs[k] as unknown[]).join(', ') : String(inputs[k])) : all))
+
 /** `words` reach the animation as run(inputs, lang, words): the code it draws inside its boxes ("n > 0"). */
 export type PackAnimation = string | { code: string; words: Record<string, string> }
 export const animationOf = (a: PackAnimation) => (typeof a === 'string' ? { code: a, words: {} as Record<string, string> } : a)
@@ -129,6 +134,7 @@ export interface QuestionIn {
   prompt?: string
   options?: string[]
   answer?: number | string
+  miss?: string[]
   accept?: string[]
   explain?: string
   hint?: string
