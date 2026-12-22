@@ -550,3 +550,390 @@ add('int-c-group-anagrams', 'Group the jumbled words', T, 'pattern-recognition',
     edge=['3\nab\nba\nab\n', '3\na\nb\nc\n', '2\nabc\nabcc\n'],
     rand=lambda: gen_words(random.randint(1, 600), 6, 'abcde'), n_rand=8,
     large=lambda: gen_words(10000, 12, 'abcdefghijklmnopqrstuvwxyz'))
+
+
+# ─────────────────────────── Talking while you code ───────────────────────────
+
+
+def sol_longest_unique(s):
+    t = s.strip()
+    last, left, best = {}, 0, 0
+    for r, c in enumerate(t):
+        if last.get(c, -1) >= left:
+            left = last[c] + 1
+        last[c] = r
+        best = max(best, r - left + 1)
+    return str(best)
+
+
+add('int-c-longest-unique', 'Longest stretch with no repeat', T, 'talking', 1200, ['sliding window', 'hash map', 'strings'],
+    '<p>A string of letters and digits is given. Print the length of its longest substring (a contiguous stretch) in which no character appears twice.</p>',
+    '<p>One line: a string of 1 to 2·10<sup>5</sup> characters, each a lowercase letter, an uppercase letter or a digit.</p>',
+    '<p>Print the length.</p>', sol_longest_unique,
+    samples=['abcbdeafbc\n', 'bbbb\n'],
+    edge=['a\n', 'abcdefghijklmnopqrstuvwxyzABCDEFGHIJKLMNOPQRSTUVWXYZ0123456789\n', 'abba\n', 'aA\n', 'dvdf\n'],
+    rand=lambda: rword(random.randint(1, 3000), random.choice(['abc', 'abcdefgh', 'abcdefghijklmnopqrstuvwxyzABCDEFGHIJKLMNOPQRSTUVWXYZ0123456789'])) + '\n',
+    n_rand=8, large=lambda: rword(BIG * 3, 'abcdefghijklmnopqrstuvwxyzABCDEFGHIJKLMNOPQRSTUVWXYZ0123456789') + '\n',
+    viz='int-narrated-window', viz_input={'s': 'abcbdeafbc'})
+
+
+def sol_rotate(s):
+    v = ints(s)
+    n = v[0]
+    m = [v[1 + r * n:1 + (r + 1) * n] for r in range(n)]
+    rot = [[m[n - 1 - c][r] for c in range(n)] for r in range(n)]
+    return '\n'.join(fmt(row) for row in rot)
+
+
+def mat_input(rows):
+    return f"{len(rows)}\n" + ''.join(fmt(r) + '\n' for r in rows)
+
+
+add('int-c-rotate-matrix', 'Turn the photo', T, 'talking', 1000, ['matrix', 'in place'],
+    '<p>A square photo is stored as an n × n grid of numbers. Rotate it 90° clockwise and print it. (In an interview you would be asked to do it in place.)</p>',
+    '<p>The first line holds n (1 ≤ n ≤ 300). Then n lines of n integers (|a| ≤ 10<sup>9</sup>).</p>',
+    '<p>The rotated grid, n lines of n integers.</p>', sol_rotate,
+    samples=[mat_input([[1, 2, 3], [4, 5, 6], [7, 8, 9]]), mat_input([[1, 2], [3, 4]])],
+    edge=[mat_input([[42]]), mat_input([[-1, -2], [-3, -4]])],
+    rand=lambda: (lambda n: mat_input([[random.randint(-99, 99) for _ in range(n)] for _ in range(n)]))(random.randint(1, 40)),
+    n_rand=8, large=lambda: mat_input([[random.randint(0, 999) for _ in range(150)] for _ in range(150)]))
+
+
+def sol_spiral(s):
+    v = ints(s)
+    R, C = v[0], v[1]
+    m = [v[2 + r * C:2 + (r + 1) * C] for r in range(R)]
+    out = []
+    top, bot, lf, rt = 0, R - 1, 0, C - 1
+    while top <= bot and lf <= rt:
+        for c in range(lf, rt + 1):
+            out.append(m[top][c])
+        for r in range(top + 1, bot + 1):
+            out.append(m[r][rt])
+        if top < bot:
+            for c in range(rt - 1, lf - 1, -1):
+                out.append(m[bot][c])
+        if lf < rt:
+            for r in range(bot - 1, top, -1):
+                out.append(m[r][lf])
+        top, bot, lf, rt = top + 1, bot - 1, lf + 1, rt - 1
+    return fmt(out)
+
+
+def rect_input(rows):
+    return f"{len(rows)} {len(rows[0])}\n" + ''.join(fmt(r) + '\n' for r in rows)
+
+
+add('int-c-spiral', 'Read it in a spiral', T, 'talking', 1100, ['matrix', 'simulation'],
+    '<p>Print the numbers of an R × C grid in spiral order: along the top row left to right, down the right column, along the bottom row right to left, up the left column, then the same for the inner grid, and so on.</p>',
+    '<p>The first line holds R and C (1 ≤ R, C ≤ 300). Then R lines of C integers (|a| ≤ 10<sup>9</sup>).</p>',
+    '<p>All R·C numbers in spiral order, on one line.</p>', sol_spiral,
+    samples=[rect_input([[1, 2, 3, 4], [5, 6, 7, 8], [9, 10, 11, 12]]), rect_input([[1, 2], [3, 4], [5, 6]])],
+    edge=[rect_input([[7]]), rect_input([[1, 2, 3, 4, 5]]), rect_input([[1], [2], [3]]), rect_input([[1, 2, 3], [4, 5, 6], [7, 8, 9]])],
+    rand=lambda: rect_input([[random.randint(-99, 99) for _ in range(random.randint(1, 30))]] * 0 or
+                            (lambda R, C: [[random.randint(-99, 99) for _ in range(C)] for _ in range(R)])(random.randint(1, 30), random.randint(1, 30))),
+    n_rand=8, large=lambda: rect_input([[random.randint(0, 999) for _ in range(250)] for _ in range(150)]))
+
+
+def sol_reverse_words(s):
+    return ' '.join(s.split()[::-1])
+
+
+def gen_sentence(nw):
+    words = [rword(random.randint(1, 8)) for _ in range(nw)]
+    out = ' ' * random.randint(0, 3)
+    for i, w in enumerate(words):
+        out += w + (' ' * random.randint(1, 3) if i + 1 < nw else ' ' * random.randint(0, 3))
+    return out + '\n'
+
+
+add('int-c-reverse-words', 'Reverse the word order', T, 'talking', 900, ['strings', 'two pointers'],
+    '<p>A line holds words separated by one or more spaces, possibly with spaces at the start or end. Print the words in reverse order, separated by single spaces, with no spaces at the ends.</p>',
+    '<p>One line of at most 2·10<sup>5</sup> characters: lowercase letters and spaces, with at least one word.</p>',
+    '<p>The words in reverse order.</p>', sol_reverse_words,
+    samples=['the sky is blue\n', '  hello   world  \n'],
+    edge=['a\n', '   single   \n', 'a b\n', 'x  y  z\n'],
+    rand=lambda: gen_sentence(random.randint(1, 300)), n_rand=8, large=lambda: gen_sentence(BIG // 2))
+
+
+def sol_compress(s):
+    t = s.strip()
+    out, i = [], 0
+    while i < len(t):
+        j = i
+        while j < len(t) and t[j] == t[i]:
+            j += 1
+        out.append(t[i] + (str(j - i) if j - i > 1 else ''))
+        i = j
+    return ''.join(out)
+
+
+def gen_runs(k, alpha='abc'):
+    return ''.join(random.choice(alpha) * random.choice([1, 1, 2, 3, random.randint(1, 120)]) for _ in range(k)) + '\n'
+
+
+add('int-c-compress', 'Shorthand for repeats', T, 'talking', 900, ['strings', 'two pointers'],
+    '<p>Write a string in shorthand: each maximal run of the same letter becomes the letter followed by the run\'s length, except that a run of length 1 is written as just the letter. So <code>aaabcc</code> becomes <code>a3bc2</code>.</p>',
+    '<p>One line: 1 to 2·10<sup>5</sup> lowercase letters.</p>', '<p>The shorthand.</p>', sol_compress,
+    samples=['aaabcc\n', 'abc\n'],
+    edge=['a\n', 'aaaaaaaaaaaa\n', 'abab\n', 'z' * 20000 + '\n'],
+    rand=lambda: gen_runs(random.randint(1, 400)), n_rand=8, large=lambda: gen_runs(4000, 'abcdefghij'))
+
+
+def sol_clean_pal(s):
+    t = [c.lower() for c in s.rstrip('\n') if c.isalnum()]
+    return 'YES' if t == t[::-1] else 'NO'
+
+
+def gen_pal_line(n, pal):
+    alpha = 'abcAB12'
+    core = [random.choice(alpha) for _ in range(n)]
+    if pal:
+        core = core + core[::-1]
+        core = [c.swapcase() if random.random() < 0.3 else c for c in core]
+    out = []
+    for c in core:
+        out.append(c)
+        if random.random() < 0.3:
+            out.append(random.choice(' ,.!?:;-'))
+    return ''.join(out) + '\n'
+
+
+add('int-c-clean-palindrome', 'A palindrome, punctuation aside', T, 'talking', 900, ['two pointers', 'strings'],
+    '<p>A line of text is given. Ignore everything that is not a letter or a digit, and treat capital and small letters as the same. Print <code>YES</code> if what is left reads the same forwards and backwards, otherwise <code>NO</code>. (If nothing is left, the answer is <code>YES</code>.)</p>',
+    '<p>One line of 1 to 2·10<sup>5</sup> printable ASCII characters (letters, digits, spaces and punctuation).</p>',
+    '<p><code>YES</code> or <code>NO</code>.</p>', sol_clean_pal,
+    samples=['Never odd or even.\n', 'race a car\n'],
+    edge=['a\n', '.,!\n', 'Aa\n', '0P\n', 'ab, BA\n'],
+    rand=lambda: gen_pal_line(random.randint(1, 500), random.random() < 0.6), n_rand=8,
+    large=lambda: gen_pal_line(BIG, True))
+
+
+# ─────────────────────────── Testing and edge cases ───────────────────────────
+
+
+def isqrt(x):
+    r = int(x ** 0.5)
+    while r * r > x:
+        r -= 1
+    while (r + 1) * (r + 1) <= x:
+        r += 1
+    return r
+
+
+def sol_isqrt(s):
+    v = ints(s)
+    return '\n'.join(str(isqrt(x)) for x in v[1:1 + v[0]])
+
+
+def gen_sqrt_q(q):
+    xs = []
+    for _ in range(q):
+        k = random.randint(0, 10**9)
+        xs.append(random.choice([k * k, k * k - 1, k * k + 1, random.randint(0, 10**18), random.randint(0, 100)]))
+    return gen_queries([max(0, min(10**18, x)) for x in xs])
+
+
+add('int-c-isqrt', 'Whole square root', T, 'testing', 1100, ['binary search', 'overflow'],
+    '<p>For each query x, print ⌊√x⌋: the largest whole number r with r·r ≤ x. Values go up to 10<sup>18</sup>, so watch out for overflow and for floating-point square roots that are off by one.</p>',
+    '<p>The first line holds q (1 ≤ q ≤ 10<sup>4</sup>). Then q lines, each with x (0 ≤ x ≤ 10<sup>18</sup>).</p>',
+    '<p>One line per query.</p>', sol_isqrt,
+    samples=[gen_queries([0, 1, 8, 9, 10, 1000000000000000000])],
+    edge=[gen_queries([999999999999999999, 999999998000000001, 999999998000000000, 2, 3, 4, 15, 16, 17]),
+          gen_queries([(10**9 - 1) ** 2 + k for k in range(-2, 3)]),
+          gen_queries([4503599761588224, 4503599761588223, 4503599761588225])],
+    rand=lambda: gen_sqrt_q(random.randint(1, 300)), n_rand=7, large=lambda: gen_sqrt_q(10000))
+
+
+def atoi(line):
+    i, n = 0, len(line)
+    while i < n and line[i] == ' ':
+        i += 1
+    sign = 1
+    if i < n and line[i] in '+-':
+        sign = -1 if line[i] == '-' else 1
+        i += 1
+    v = 0
+    while i < n and line[i].isdigit():
+        v = v * 10 + int(line[i])
+        if v > 2**31:
+            v = 2**31
+        i += 1
+    return max(-2**31, min(2**31 - 1, sign * v))
+
+
+def sol_atoi(s):
+    lines = s.split('\n')
+    q = int(lines[0])
+    return '\n'.join(str(atoi(lines[1 + i])) for i in range(q))
+
+
+def gen_atoi_line():
+    parts = [' ' * random.choice([0, 0, 1, 3])]
+    parts.append(random.choice(['', '', '-', '+', '+-', '-+']))
+    parts.append('0' * random.choice([0, 0, 3]))
+    parts.append(str(random.choice([random.randint(0, 99), random.randint(0, 2**31 + 5), random.randint(0, 10**30)])) if random.random() < 0.9 else '')
+    parts.append(random.choice(['', '', ' words', 'abc', '.5', ' 12', '-3']))
+    line = ''.join(parts)
+    return line if line.strip() or random.random() < 0.2 else 'x' + line
+
+
+add('int-c-atoi', 'Read a number from text', T, 'testing', 1300, ['strings', 'parsing', 'overflow'],
+    '<p>Turn each line of text into a 32-bit signed integer, the way many standard libraries do:</p>'
+    '<ul><li>skip leading spaces;</li><li>read an optional single <code>+</code> or <code>-</code>;</li><li>read digits until the first non-digit (or the end of the line);</li>'
+    '<li>no digits read gives 0;</li><li>clamp the value to [−2147483648, 2147483647].</li></ul>',
+    '<p>The first line holds q (1 ≤ q ≤ 1000). Then q lines, each with up to 60 printable ASCII characters (the line may be empty or start with spaces).</p>',
+    '<p>One integer per line.</p>', sol_atoi,
+    samples=['5\n42\n   -42 apples\n4193 with words\nwords and 987\n-91283472332\n'],
+    edge=['6\n+1\n+-12\n   \n2147483647\n2147483648\n-2147483648\n', '5\n-2147483649\n00000000000123\n-0\n  +0 12\n99999999999999999999999999\n', '3\n.1\n-\n+\n'],
+    rand=lambda: (lambda q: f"{q}\n" + ''.join(gen_atoi_line() + '\n' for _ in range(q)))(random.randint(1, 1000)),
+    n_rand=8)
+
+
+def sol_search_rotated(s):
+    v = ints(s)
+    n = v[0]
+    a = v[1:1 + n]
+    q = v[1 + n]
+    pos = {x: i for i, x in enumerate(a)}
+    return '\n'.join(str(pos.get(x, -1)) for x in v[2 + n:2 + n + q])
+
+
+def gen_rotated(n, q):
+    a = sorted(random.sample(range(-10**9, 10**9), n))
+    k = random.randint(0, n - 1)
+    a = a[k:] + a[:k]
+    qs = [random.choice(a) if random.random() < 0.6 else random.randint(-10**9, 10**9) for _ in range(q)]
+    return f"{n}\n{fmt(a)}\n{q}\n" + '\n'.join(map(str, qs)) + '\n'
+
+
+add('int-c-search-rotated', 'Search a turned list', T, 'testing', 1300, ['binary search'],
+    '<p>A list of n <b>distinct</b> numbers was sorted in increasing order and then rotated: some prefix was moved to the end (for example <code>4 5 6 7 0 1 2</code>). For each query x, print its index (0-based) or <code>-1</code>, in O(log n) per query.</p>',
+    '<p>The first line holds n (1 ≤ n ≤ 10<sup>5</sup>), the second the n numbers (|a<sub>i</sub>| ≤ 10<sup>9</sup>). Then q (1 ≤ q ≤ 10<sup>5</sup>) and q lines with one query each.</p>',
+    '<p>One line per query.</p>', sol_search_rotated,
+    samples=['7\n4 5 6 7 0 1 2\n3\n0\n3\n4\n'],
+    edge=['1\n5\n2\n5\n4\n', '2\n2 1\n3\n1\n2\n3\n', '5\n1 2 3 4 5\n2\n1\n5\n', '5\n5 1 2 3 4\n3\n5\n4\n0\n'],
+    rand=lambda: gen_rotated(random.randint(1, 500), random.randint(1, 200)), n_rand=8,
+    large=lambda: gen_rotated(8000, 8000))
+
+
+def sol_first_last(s):
+    import bisect
+    v = ints(s)
+    n = v[0]
+    a = v[1:1 + n]
+    q = v[1 + n]
+    out = []
+    for x in v[2 + n:2 + n + q]:
+        lo, hi = bisect.bisect_left(a, x), bisect.bisect_right(a, x)
+        out.append(f"{lo} {hi - 1}" if lo < hi else '-1 -1')
+    return '\n'.join(out)
+
+
+def gen_sorted_q(n, q, span):
+    a = sorted(random.randint(0, span) for _ in range(n))
+    qs = [random.choice(a) if random.random() < 0.6 else random.randint(-1, span + 1) for _ in range(q)]
+    return f"{n}\n{fmt(a)}\n{q}\n" + '\n'.join(map(str, qs)) + '\n'
+
+
+add('int-c-first-last', 'First and last place of a mark', T, 'testing', 1100, ['binary search', 'lower bound'],
+    '<p>Marks of n students are listed in non-decreasing order. For each query x, print the first and the last index (0-based) where x appears, or <code>-1 -1</code> if it does not appear.</p>',
+    '<p>The first line holds n (1 ≤ n ≤ 10<sup>5</sup>), the second the n marks (0 ≤ a<sub>i</sub> ≤ 10<sup>9</sup>, non-decreasing). Then q (1 ≤ q ≤ 10<sup>5</sup>) and q lines with one query each.</p>',
+    '<p>One line per query: two indexes.</p>', sol_first_last,
+    samples=['6\n5 7 7 8 8 10\n3\n8\n6\n5\n'],
+    edge=['1\n3\n3\n3\n2\n4\n', '5\n2 2 2 2 2\n2\n2\n1\n', '4\n1 2 3 4\n2\n4\n0\n'],
+    rand=lambda: gen_sorted_q(random.randint(1, 600), random.randint(1, 200), random.choice([10, 10**9])), n_rand=8,
+    large=lambda: gen_sorted_q(10000, 10000, 3000))
+
+
+def sol_max_product(s):
+    v = ints(s)
+    a = v[1:1 + v[0]]
+    best = a[0]
+    for i in range(len(a)):
+        p = 1
+        for j in range(i, len(a)):
+            p *= a[j]
+            best = max(best, p)
+    return str(best)
+
+
+add('int-c-max-product', 'Largest product of a stretch', T, 'testing', 1400, ['dp', 'edge cases'],
+    '<p>Find the largest product of a non-empty run of consecutive values. Zeros and negative values are allowed, which is where most attempts go wrong: two negatives make a positive, and a zero resets everything.</p>',
+    '<p>The first line holds n (1 ≤ n ≤ 18). The second line holds n integers, |a<sub>i</sub>| ≤ 10 (so every product fits in a 64-bit integer).</p>',
+    '<p>Print the largest product.</p>', sol_max_product,
+    samples=[arr_input([2, 3, -2, 4]), arr_input([-2, 0, -1])],
+    edge=[arr_input([-5]), arr_input([0]), arr_input([-2, -3]), arr_input([-2, 3, -4]), arr_input([-10] * 18), arr_input([10] * 18), arr_input([-1, 0, -1, 0])],
+    rand=lambda: arr_input([random.randint(-10, 10) for _ in range(random.randint(1, 18))]), n_rand=8)
+
+
+def sol_merge_sorted(s):
+    v = ints(s)
+    n, m = v[0], v[1]
+    return fmt(sorted(v[2:2 + n] + v[2 + n:2 + n + m]))
+
+
+def gen_two_sorted(n, m, span):
+    a = sorted(random.randint(-span, span) for _ in range(n))
+    b = sorted(random.randint(-span, span) for _ in range(m))
+    return f"{n} {m}\n{fmt(a)}\n{fmt(b)}\n"
+
+
+add('int-c-merge-sorted', 'Merge two sorted lists', T, 'testing', 800, ['two pointers', 'merge'],
+    '<p>Two lists, each in non-decreasing order, are given. Print all their values together in non-decreasing order, in O(n + m) time. Either list may be empty.</p>',
+    '<p>The first line holds n and m (0 ≤ n, m ≤ 10<sup>5</sup>, n + m ≥ 1). The second line holds the n values of the first list (an empty line if n = 0); the third the m values of the second.</p>',
+    '<p>The n + m values, space-separated.</p>', sol_merge_sorted,
+    samples=['3 4\n1 4 9\n2 3 9 10\n', '0 2\n\n5 6\n'],
+    edge=['1 0\n7\n\n', '0 1\n\n-3\n', '3 3\n1 1 1\n1 1 1\n', '2 2\n-1000000000 1000000000\n-1000000000 1000000000\n', '2 3\n8 9\n1 2 3\n'],
+    rand=lambda: gen_two_sorted(random.randint(0, 600), random.randint(1, 600), random.choice([5, 10**9])), n_rand=8,
+    large=lambda: gen_two_sorted(10000, 10000, 10**5))
+
+
+def sol_plus_one(s):
+    d = list(s.strip())
+    i = len(d) - 1
+    while i >= 0 and d[i] == '9':
+        d[i] = '0'
+        i -= 1
+    if i < 0:
+        return '1' + ''.join(d)
+    d[i] = str(int(d[i]) + 1)
+    return ''.join(d)
+
+
+add('int-c-plus-one', 'Add one to a huge number', T, 'testing', 800, ['arrays', 'carry'],
+    '<p>A non-negative number is written with up to 10<sup>5</sup> digits, far too many for any built-in integer type. Print the number plus one.</p>',
+    '<p>One line: the digits, with no leading zeros (the number 0 is written as <code>0</code>).</p>',
+    '<p>The digits of the number plus one.</p>', sol_plus_one,
+    samples=['1299\n', '999\n'],
+    edge=['0\n', '9\n', '1\n', '9' * 1000 + '\n', '1' + '9' * 500 + '\n', '10\n'],
+    rand=lambda: str(random.randint(1, 9)) + ''.join(random.choice('0123456789' if random.random() < 0.5 else '9') for _ in range(random.randint(0, 2000))) + '\n',
+    n_rand=8, large=lambda: str(random.randint(1, 9)) + '9' * (BIG * 3) + '\n')
+
+
+def sol_two_rect(s):
+    v = ints(s)
+    ax1, ay1, ax2, ay2, bx1, by1, bx2, by2 = v[:8]
+    a = (ax2 - ax1) * (ay2 - ay1)
+    b = (bx2 - bx1) * (by2 - by1)
+    w = max(0, min(ax2, bx2) - max(ax1, bx1))
+    h = max(0, min(ay2, by2) - max(ay1, by1))
+    return str(a + b - w * h)
+
+
+def gen_rect(span):
+    x1, x2 = sorted(random.sample(range(-span, span + 1), 2))
+    y1, y2 = sorted(random.sample(range(-span, span + 1), 2))
+    return f"{x1} {y1} {x2} {y2}"
+
+
+add('int-c-two-rect', 'Area under two tarpaulins', T, 'testing', 1100, ['geometry', 'overflow', 'edge cases'],
+    '<p>Two rectangular sheets lie flat on a field, their sides parallel to the axes. Each is given by its lower-left corner (x1, y1) and upper-right corner (x2, y2). Print the total area of ground they cover; where they overlap, count it once.</p>'
+    '<p>Sheets may be far apart, touch along an edge, or one may lie inside the other. Coordinates are large, so the area needs 64 bits.</p>',
+    '<p>Two lines, each with x1 y1 x2 y2 (−10<sup>9</sup> ≤ x1 &lt; x2 ≤ 10<sup>9</sup>, −10<sup>9</sup> ≤ y1 &lt; y2 ≤ 10<sup>9</sup>).</p>',
+    '<p>Print the covered area.</p>', sol_two_rect,
+    samples=['-3 0 3 4\n0 -1 9 2\n', '0 0 2 2\n2 0 4 2\n'],
+    edge=['-1000000000 -1000000000 1000000000 1000000000\n-1000000000 -1000000000 1000000000 1000000000\n',
+          '-1000000000 -1000000000 1000000000 1000000000\n0 0 1 1\n', '0 0 1 1\n5 5 6 6\n', '0 0 4 4\n1 4 3 6\n',
+          '-1000000000 -1000000000 0 0\n0 0 1000000000 1000000000\n'],
+    rand=lambda: gen_rect(random.choice([5, 10**9])) + '\n' + gen_rect(random.choice([5, 10**9])) + '\n', n_rand=8)
