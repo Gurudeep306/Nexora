@@ -61,5 +61,44 @@ public class Main {
     }
 }
 `,
+  middle: prog`
+import java.util.Arrays;
+import java.util.Scanner;
+
+public class Main {
+    static int middle(int[] xs) {
+        int[] own = xs.clone();
+        Arrays.sort(own);
+        return own[own.length / 2];
+    }
+
+    public static void main(String[] args) {
+        String[] words = new Scanner(System.in).nextLine().split(" ");
+        int[] xs = new int[words.length];
+        for (int i = 0; i < xs.length; i++) xs[i] = Integer.parseInt(words[i]);
+        System.out.println(middle(xs));
+        String line = "";
+        for (int x : xs) line += x + " ";
+        System.out.println(line.trim());
+    }
+}
+`,
+  cheer: prog`
+import java.util.Scanner;
+
+public class Main {
+    static String shout(String s) {
+        return s + "!";
+    }
+
+    public static void main(String[] args) {
+        Scanner in = new Scanner(System.in);
+        String word = in.next();
+        int n = in.nextInt();
+        for (int i = 0; i < n; i++) word = shout(word);
+        System.out.println(word);
+    }
+}
+`,
 }
 export default solutions

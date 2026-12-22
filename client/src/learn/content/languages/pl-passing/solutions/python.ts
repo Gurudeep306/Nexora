@@ -33,5 +33,25 @@ xs = [int(word) for word in input().split()]
 raise_all(xs, k)
 print(*xs)
 `,
+  middle: prog`
+def middle(xs):
+    own = sorted(xs)
+    return own[len(own) // 2]
+
+
+xs = [int(word) for word in input().split()]
+print(middle(xs))
+print(*xs)
+`,
+  cheer: prog`
+def shout(s):
+    return s + "!"
+
+
+word, n = input().split()
+for i in range(int(n)):
+    word = shout(word)
+print(word)
+`,
 }
 export default solutions

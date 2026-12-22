@@ -50,5 +50,37 @@ fn main() {
     println!("{}", words.join(" "));
 }
 `,
+  middle: prog`
+fn middle(xs: &[i32]) -> i32 {
+    let mut own = xs.to_vec();
+    own.sort();
+    own[own.len() / 2]
+}
+
+fn main() {
+    let mut line = String::new();
+    std::io::stdin().read_line(&mut line).unwrap();
+    let xs: Vec<i32> = line.split_whitespace().map(|word| word.parse().unwrap()).collect();
+    println!("{}", middle(&xs));
+    let words: Vec<String> = xs.iter().map(|x| x.to_string()).collect();
+    println!("{}", words.join(" "));
+}
+`,
+  cheer: prog`
+fn shout(s: &str) -> String {
+    format!("{s}!")
+}
+
+fn main() {
+    let mut line = String::new();
+    std::io::stdin().read_line(&mut line).unwrap();
+    let (word, n) = line.trim().split_once(' ').unwrap();
+    let mut word = String::from(word);
+    for _ in 0..n.parse().unwrap() {
+        word = shout(&word);
+    }
+    println!("{word}");
+}
+`,
 }
 export default solutions

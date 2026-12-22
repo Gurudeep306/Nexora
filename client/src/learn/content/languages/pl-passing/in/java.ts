@@ -439,6 +439,27 @@ public class Main {`,
 `,
       out: 'hi!!\n',
     },
+    swap: {
+      before: prog`
+public class Main {
+`,
+      lines: [
+        '    static void swap(int[] xs) {',
+        '        int old = xs[0];',
+        '        xs[0] = {{xs[1]|xs[0]|old}};',
+        '        xs[1] = old;',
+        '    }',
+      ],
+      after: prog`
+    public static void main(String[] args) {
+        int[] pair = {1, 2};
+        swap(pair);
+        System.out.println(pair[0] + " " + pair[1]);
+    }
+}
+`,
+      out: '2 1\n',
+    },
   },
   makes: {
     thrice: {
@@ -501,6 +522,48 @@ public class Main {
         List<String> out = new ArrayList<>();
         for (int x : xs) out.add("" + x);
         System.out.println(String.join(" ", out));
+    }
+}
+`,
+    },
+    middle: {
+      starter: prog`
+import java.util.Arrays;
+import java.util.Scanner;
+
+public class Main {
+    static int middle(int[] xs) {
+        Arrays.sort(xs);
+        return xs[xs.length / 2];
+    }
+
+    public static void main(String[] args) {
+        String[] words = new Scanner(System.in).nextLine().split(" ");
+        int[] xs = new int[words.length];
+        for (int i = 0; i < xs.length; i++) xs[i] = Integer.parseInt(words[i]);
+        System.out.println(middle(xs));
+        String line = "";
+        for (int x : xs) line += x + " ";
+        System.out.println(line.trim());
+    }
+}
+`,
+    },
+    cheer: {
+      starter: prog`
+import java.util.Scanner;
+
+public class Main {
+    static String shout(String s) {
+        return s + "!";
+    }
+
+    public static void main(String[] args) {
+        Scanner in = new Scanner(System.in);
+        String word = in.next();
+        int n = in.nextInt();
+        for (int i = 0; i < n; i++) shout(word);
+        System.out.println(word);
     }
 }
 `,

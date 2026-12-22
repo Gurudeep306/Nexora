@@ -391,6 +391,23 @@ fn main() {
       ],
       out: 'hi!!\n',
     },
+    swap: {
+      lines: [
+        'fn swap(p: &mut i32, q: &mut i32) {',
+        '    let old = *p;',
+        '    *p = {{*q|q|&q}};',
+        '    *q = old;',
+        '}',
+      ],
+      after: prog`
+fn main() {
+    let (mut a, mut b) = (1, 2);
+    swap(&mut a, &mut b);
+    println!("{a} {b}");
+}
+`,
+      out: '2 1\n',
+    },
   },
   makes: {
     thrice: {
@@ -442,6 +459,41 @@ fn main() {
     raise_all(&mut xs, k);
     let words: Vec<String> = xs.iter().map(|x| x.to_string()).collect();
     println!("{}", words.join(" "));
+}
+`,
+    },
+    middle: {
+      starter: prog`
+fn middle(xs: &mut Vec<i32>) -> i32 {
+    xs.sort();
+    xs[xs.len() / 2]
+}
+
+fn main() {
+    let mut line = String::new();
+    std::io::stdin().read_line(&mut line).unwrap();
+    let mut xs: Vec<i32> = line.split_whitespace().map(|word| word.parse().unwrap()).collect();
+    println!("{}", middle(&mut xs));
+    let words: Vec<String> = xs.iter().map(|x| x.to_string()).collect();
+    println!("{}", words.join(" "));
+}
+`,
+    },
+    cheer: {
+      starter: prog`
+fn shout(s: &str) -> String {
+    format!("{s}!")
+}
+
+fn main() {
+    let mut line = String::new();
+    std::io::stdin().read_line(&mut line).unwrap();
+    let (word, n) = line.trim().split_once(' ').unwrap();
+    let word = String::from(word);
+    for _ in 0..n.parse().unwrap() {
+        shout(&word);
+    }
+    println!("{word}");
 }
 `,
     },

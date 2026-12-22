@@ -355,6 +355,17 @@ let word = "hi";
       ],
       out: 'hi!!\n',
     },
+    swap: {
+      lines: [
+        'function swapped(p, q) {',
+        '  return {{[q, p]|[p, q]|q, p}};',
+        '}',
+        'let a = 1, b = 2;',
+        '[a, b] = swapped(a, b);',
+        'console.log(a, b);',
+      ],
+      out: '2 1\n',
+    },
   },
   makes: {
     thrice: {
@@ -393,6 +404,29 @@ const [first, second] = require("fs").readFileSync(0, "utf8").split("\n");
 const xs = second.trim().split(" ").map(Number);
 raiseAll(xs, Number(first));
 console.log(...xs);
+`,
+    },
+    middle: {
+      starter: prog`
+function middle(xs) {
+  xs.sort((a, b) => a - b);
+  return xs[(xs.length - 1) / 2];
+}
+
+const xs = require("fs").readFileSync(0, "utf8").trim().split(" ").map(Number);
+console.log(middle(xs));
+console.log(...xs);
+`,
+    },
+    cheer: {
+      starter: prog`
+function shout(s) {
+  return s + "!";
+}
+
+let [word, n] = require("fs").readFileSync(0, "utf8").trim().split(" ");
+for (let i = 0; i < Number(n); i++) shout(word);
+console.log(word);
 `,
     },
   },

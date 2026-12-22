@@ -478,6 +478,27 @@ int main(void) {
 `,
       out: 'hi!!\n',
     },
+    swap: {
+      before: prog`
+#include <stdio.h>
+`,
+      lines: [
+        'void swap(int *p, int *q) {',
+        '    int old = *p;',
+        '    *p = {{*q|q|&q}};',
+        '    *q = old;',
+        '}',
+      ],
+      after: prog`
+int main(void) {
+    int a = 1, b = 2;
+    swap(&a, &b);
+    printf("%d %d\n", a, b);
+    return 0;
+}
+`,
+      out: '2 1\n',
+    },
   },
   makes: {
     thrice: {
@@ -533,6 +554,51 @@ int main(void) {
     raise_all(xs, n, k);
     for (int i = 0; i < n; i++) printf(i ? " %d" : "%d", xs[i]);
     printf("\n");
+    return 0;
+}
+`,
+    },
+    middle: {
+      starter: prog`
+#include <stdio.h>
+#include <stdlib.h>
+#include <string.h>
+
+int by_size(const void *a, const void *b) {
+    return *(const int *)a - *(const int *)b;
+}
+
+int middle(int *xs, int n) {
+    qsort(xs, n, sizeof xs[0], by_size);
+    return xs[n / 2];
+}
+
+int main(void) {
+    int xs[99], n = 0;
+    while (n < 99 && scanf("%d", &xs[n]) == 1) n++;
+    printf("%d\n", middle(xs, n));
+    for (int i = 0; i < n; i++) printf(i ? " %d" : "%d", xs[i]);
+    printf("\n");
+    return 0;
+}
+`,
+    },
+    cheer: {
+      starter: prog`
+#include <stdio.h>
+#include <string.h>
+
+void shout(char *s) {
+    // add one "!" to the caller's text
+    printf("%s!\n", s);
+}
+
+int main(void) {
+    char word[40];
+    int n;
+    if (scanf("%19s %d", word, &n) != 2) return 1;
+    for (int i = 0; i < n; i++) shout(word);
+    puts(word);
     return 0;
 }
 `,
