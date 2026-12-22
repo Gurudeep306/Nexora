@@ -1609,6 +1609,7 @@
           "reason": "Too few states."
         }
       ],
+      "shortcut": "Two different symbols, two remainders: multiply. $3 \\cdot 5 = 15$. The options 9, 10 and 11 are too small to hold every pair.\n\n- **Works when:** the two conditions are about **different** symbols and each must hold by itself.\n- **Fails when:** the question joins the counts. “Number of 0s plus number of 1s divisible by 3” is one remainder: 3 states, not 9.",
       "verification": "The distinguishing suffix argument shows all 15 residue pairs are inequivalent."
     },
     "cse-2007-cs-30": {

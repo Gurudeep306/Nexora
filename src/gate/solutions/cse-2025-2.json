@@ -6403,7 +6403,7 @@
         "number": 6,
         "matchesKey": true
       },
-      "shortcut": "Mod-$p$ product automaton over symbols coprime to $p$: states = the $p - 1$ non-zero residues, all distinguishable ⇒ $7 - 1 = 6$.",
+      "shortcut": "7 is prime and no symbol is a multiple of 7, so the product is never 0. The symbol 3 alone reaches every other value: 1, 3, 2, 6, 4, 5. So 6 states.\n\n- **Works when:** the modulus is prime and some symbol reaches every value. Check that symbol.\n- **Fails when:** the symbols reach fewer values. With only 1, 2 and 4 the product stays in {1, 2, 4}: 3 states, not 6.",
       "pitfalls": [
         "Adding a state for residue 0 or a dead state (answer 7): 0 is unreachable and the DFA is already complete.",
         "Thinking only residues 1–4 are reachable because the alphabet is $\\{1,2,3,4\\}$."
