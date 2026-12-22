@@ -49,6 +49,9 @@ export const AUDIT_LABELS: Record<string, string> = {
   'report.resolve': 'Resolved a report',
   'report.dismiss': 'Dismissed a report',
   'report.remove': 'Removed reported content',
+  'error.resolve': 'Marked an error as fixed',
+  'error.ignore': 'Ignored an error',
+  'error.reopen': 'Opened an error again',
   'content.remove': 'Removed content',
   'content.restore': 'Restored content',
 }

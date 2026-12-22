@@ -78,12 +78,12 @@ export function AnnouncementsInk({ me }: { me: AdminMe }) {
       ) : !data ? (
         <p className="ani2-quiet">Loading announcements…</p>
       ) : list.length === 0 ? (
-        <div className="ani2-empty">
+        <div className="ani2-empty aci-card">
           <Icon icon={Bell} size={20} />
           <p>Nothing posted yet.</p>
         </div>
       ) : (
-        <ul className="ani2-list">
+        <ul className="ani2-list aci-card aci-listcard">
           {list.map((a) => {
             const st = stateOf(a, now)
             const canTouch = !a.pinned || me.isOwner

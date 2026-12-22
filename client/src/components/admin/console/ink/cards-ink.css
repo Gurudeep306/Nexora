@@ -1,0 +1,48 @@
+/*
+  Every admin section in one frame (docs/redesign/polish/research/admin-premium.md):
+  a part of a page is a solid card with the same inside space, a table sits in a
+  card and runs to its edges, and every search field is the same control.
+  Loaded with the console, so a section's own file only says what is its own.
+*/
+:root[data-ui='ink'] .aci-card { min-inline-size: 0; border-radius: var(--r-md); background-color: var(--surface-1); box-shadow: var(--shadow-1); }
+
+/* Parts: Settings, AI models, Voice, Live, Server health, Sources, Runners. */
+:root[data-ui='ink'] .aci-body :is(.set-part, .aik-part, .vok-part, .lvk-part, .hli-sec, .spi-sec, .rni-sec) {
+  min-inline-size: 0; padding: var(--card-pad); border-radius: var(--r-md); background-color: var(--surface-1); box-shadow: var(--shadow-1);
+}
+:root[data-ui='ink'] .aci-body :is(.set-ink, .aik-ink, .vok-ink, .lvk-ink, .spi, .rni) { gap: var(--s5); }
+/* A part's last row needs no line under it: the card's edge ends it. */
+:root[data-ui='ink'] .aci-body :is(.hli-kv > div, .hli-list > li, .hli-table tbody tr, .rni-table tbody tr, .rni-list > li):last-child,
+:root[data-ui='ink'] .aci-body :is(.hli-table, .rni-table) tbody tr:last-child > :is(th, td) { border-block-end: 0; }
+
+:root[data-ui='ink'] .aci-body .aci-strip { padding: var(--s4) var(--card-pad); }
+/* One heading size for a card, whatever section it is in. */
+:root[data-ui='ink'] .aci-body :is(.set-part-head h2, .aik-part-head h2, .vok-part-head h2, .lvk-part-head h2, .jbk-part-head h2, .hli-h, .rni-h, .spi-h) { font: var(--w-label) var(--t-h4) / var(--lh-h4) var(--font-ui); }
+:root[data-ui='ink'] .aci-body :is(.set-part-head, .aik-part-head, .vok-part-head, .lvk-part-head) { align-items: start; padding-block-end: var(--s3); }
+/* Nothing here yet: a card with the glyph, one line and the way on, centred. */
+:root[data-ui='ink'] .aci-body :is(.aup-empty, .ani2-empty) { justify-items: center; max-inline-size: none; padding: var(--s8) var(--card-pad); text-align: center; }
+/* A status word sits on the same line as the words beside it. */
+:root[data-ui='ink'] .aci-body :is(.usr-status, .spi-status, .rni-status, .vok-status, .lvk-status, .hli-status, .jbk-status) { vertical-align: top; }
+/* Jobs: its lists and tables in the same cards. */
+:root[data-ui='ink'] .aci-body .jbk-sources { padding-inline: var(--card-pad); border-radius: var(--r-md); background-color: var(--surface-1); box-shadow: var(--shadow-1); }
+
+/* A table in a card: rows to the edge, the first and last cells keep the card's space. */
+:root[data-ui='ink'] .aci-tablecard { overflow: clip; }
+:root[data-ui='ink'] .aci-tablecard > table > thead > tr > th { background-color: var(--surface-1); }
+:root[data-ui='ink'] .aci-tablecard > table > :is(thead, tbody) > tr > :is(th, td):first-child { padding-inline-start: var(--card-pad); }
+:root[data-ui='ink'] .aci-tablecard > table > :is(thead, tbody) > tr > :is(th, td):last-child { padding-inline-end: var(--card-pad); }
+:root[data-ui='ink'] .aci-tablecard > table:last-child > tbody > tr:last-child > :is(th, td) { border-block-end: 0; }
+:root[data-ui='ink'] .aci-listcard { padding-inline: var(--card-pad); }
+:root[data-ui='ink'] .aci-listcard > li:last-child { border-block-end: 0; }
+
+/* One search field. */
+:root[data-ui='ink'] .aci-body .ui-search { border-radius: var(--r-sm); background-color: var(--surface-1); box-shadow: var(--shadow-1); }
+:root[data-ui='ink'] .aci-body .ui-search::before, :root[data-ui='ink'] .aci-body .ui-search::after { display: none; }
+:root[data-ui='ink'] .aci-body .ui-search:focus-within { box-shadow: 0 0 0 2px var(--link); }
+:root[data-ui='ink'] .aci-body .ui-search .ui-search-icon { inset-inline-start: var(--s3); }
+:root[data-ui='ink'] .aci-body .ui-search input[type='search'] {
+  block-size: 36px; padding-inline: 38px var(--s7); border: 0; background: none; box-shadow: none; outline: none;
+  color: var(--text); font: var(--w-ui) var(--t-sm) / 1 var(--font-ui);
+}
+:root[data-ui='ink'] .aci-search { flex: 1 1 260px; min-inline-size: 0; max-inline-size: 420px; }
+@media (max-width: 639.98px) { :root[data-ui='ink'] .aci-search { flex-basis: 100%; max-inline-size: none; } }
