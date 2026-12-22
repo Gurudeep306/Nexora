@@ -1545,6 +1545,7 @@
           "reason": "Possible by systematic (breadth-first) simulation."
         }
       ],
+      "shortcut": "Skip everything except the pushdown option. Guessing helps a machine with one stack, and no other machine here. Mark C.\n\n- **Works when:** the conversion must work for **every** machine of that kind.\n- **Fails when:** one particular PDA is given. A PDA that guesses the end of the a’s in $a^nb^n$ does have a deterministic equal.",
       "verification": "Even palindromes need a 'guess the middle' step; the language is a known non-DCFL."
     },
     "cse-1994-a-17": {

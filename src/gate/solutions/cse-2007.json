@@ -1656,6 +1656,7 @@
           "reason": "It is a DCFL — the 2 marks the midpoint."
         }
       ],
+      "shortcut": "Cover the 2 with your finger. One pair of blocks must be equal, and the 2 says when to start popping. One pair and a signal: a DCFL, so B.\n\n- **Works when:** only **two** blocks must agree.\n- **Fails when:** a third block must agree as well. $0^i21^i20^i$ has two signals and is still not context-free, because the stack is empty after the 1s.",
       "verification": "DPDA traced on $00211$ accepts; $002111$ is rejected (pop on empty stack)."
     },
     "cse-2007-cs-31": {

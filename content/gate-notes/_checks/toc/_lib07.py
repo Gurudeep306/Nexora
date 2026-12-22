@@ -156,6 +156,33 @@ def generates(g, start, w):
     return False
 
 
+def tree_counts(g, n, start="S"):
+    """{string: number of parse trees} up to length n: every leftmost derivation is one tree. No variable may derive itself."""
+    best, out, todo = min_lengths(g), {}, [start]
+    while todo:
+        form = todo.pop()
+        v = next((c for c in form if c in g), None)
+        if v is None:
+            out[form] = out.get(form, 0) + 1
+            continue
+        for r in g[v]:
+            f = form.replace(v, r, 1)
+            if sum(best.get(c, 1) for c in f) <= n:
+                todo.append(f)
+    return out
+
+
+def pumps(ok, w, p, most=3):
+    """A split of w into u v x y z, with v y not empty and |vxy| <= p, that stays in the language when pumped; or None."""
+    for i in range(len(w)):
+        for l in range(i + 1, min(len(w), i + p) + 1):
+            for j in range(i, l + 1):
+                for k in range(j, l + 1):
+                    if (j > i or l > k) and all(ok(w[:i] + w[i:j] * t + w[j:k] + w[k:l] * t + w[l:]) for t in (0, *range(2, most + 1))):
+                        return w[:i], w[i:j], w[j:k], w[k:l], w[l:]
+    return None
+
+
 def cfg_to_pda(g, start):
     """The one-working-state machine: expand a variable on top, match a terminal on top. Empty stack."""
     terms = sorted({s for rs in g.values() for r in rs for s in r if s not in g})

@@ -2483,7 +2483,7 @@
     1452,
     689
    ],
-   "lessons": 20,
+   "lessons": 21,
    "pyqs": 62,
    "written": 2,
    "size": {
@@ -2621,14 +2621,24 @@
      "lessons": [
       {
        "id": "pda",
-       "title": "Read, run and design a PDA",
+       "title": "Read and run a PDA",
        "href": "/courses/toc/pda",
-       "minutes": 45,
+       "minutes": 35,
        "pyq": [
         "toc/cfg",
         "toc/regular"
        ],
-       "pyqs": 15
+       "pyqs": 11
+      },
+      {
+       "id": "pda-design",
+       "title": "Design a PDA, pattern by pattern",
+       "href": "/courses/toc/pda-design",
+       "minutes": 40,
+       "pyq": [
+        "toc/cfg"
+       ],
+       "pyqs": 4
       },
       {
        "id": "cfg-and-pda",
@@ -2640,7 +2650,7 @@
        "id": "dpda",
        "title": "Deterministic PDA and guessing",
        "href": "/courses/toc/dpda",
-       "minutes": 30,
+       "minutes": 40,
        "pyq": [
         "toc/cfg",
         "toc/tm"

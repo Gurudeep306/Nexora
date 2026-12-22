@@ -851,6 +851,7 @@
           "reason": "False (the answer) — $\\{ww^R\\}$ needs nondeterminism."
         }
       ],
+      "shortcut": "Do not test the four statements in order. Look for “nondeterministic PDA to deterministic PDA”: it is always the false one. Mark D.\n\n- **Works when:** the arrow goes from nondeterministic to deterministic.\n- **Fails when:** the arrow is turned round. Every deterministic PDA is already a PDA, so that statement is true.",
       "verification": "Known hierarchy: DCFL ⊊ CFL."
     },
     "cse-2009-cs-17": {

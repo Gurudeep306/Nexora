@@ -48,6 +48,7 @@ export type PushdownSpec = Common &
     | { show: 'grammar'; picks: { name: string; rules: string; tries: string[] }[] }
     | { show: 'bricks'; machine: Pda; tries: string[] }
     | { show: 'power'; rows: PowerRow[] }
+    | { show: 'rings'; rings: Ring[]; picks: Placed[] }
     | { show: 'fill'; ask: string; help?: string; machine: Pda; slots: Slot[]; upto: number; deterministic?: boolean }
   )
 
@@ -57,6 +58,21 @@ export interface PowerRow {
   /** A language only the nondeterministic machine has. */
   gap?: string
   why: string
+}
+
+/** One class, from the inside out. */
+export interface Ring {
+  name: string
+  /** A second name for the same class. */
+  also?: string
+  /** A language that stands in this class and in no smaller one. */
+  witness: string
+  why: string
+}
+/** A language to place: one reason per class tested, from the inside out. The last one is the class it stands in. */
+export interface Placed {
+  name: string
+  why: string[]
 }
 
 export const LONGEST = 12
@@ -91,6 +107,7 @@ export function pushdownProblems(v: unknown): string[] {
     grammar: ['picks'],
     bricks: ['machine', 'tries'],
     power: ['rows'],
+    rings: ['rings', 'picks'],
     fill: ['ask', 'help', 'machine', 'slots', 'upto', 'deterministic'],
   }
   if (!keys[s.show]) return [...out, `show must be one of ${Object.keys(keys).join(' | ')}`]
@@ -153,6 +170,10 @@ export function pushdownProblems(v: unknown): string[] {
     if (!search(s.machine, s.tries[0]).ok) out.push('the first string must be accepted')
   }
   if (s.show === 'power' && !(s.rows?.length && s.rows.every((r) => isStr(r.name, 40) && isStr(r.why, 260) && (r.same || isStr(r.gap, 20))))) out.push('each row needs a name, a why, and a gap when the two differ')
+  if (s.show === 'rings') {
+    if (!(s.rings?.length >= 2 && s.rings.length <= 6 && s.rings.every((r) => isStr(r.name, 34) && (r.also === undefined || isStr(r.also, 34)) && isStr(r.witness, 24) && isStr(r.why, 260)))) return [...out, 'two to six rings, each with a name, a witness (at most 24 characters) and a why']
+    if (!s.picks?.length || s.picks.some((p) => !isStr(p.name, 24) || !(p.why?.length >= 1 && p.why.length <= s.rings.length) || p.why.some((x) => !isStr(x, 260)))) out.push('each pick needs a name (at most 24 characters) and one reason for every class tested')
+  }
   if (s.show === 'fill') {
     if (!isStr(s.ask, 200)) out.push('ask is required (at most 200 characters)')
     const p = pdaProblems(s.machine)
