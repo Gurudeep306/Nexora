@@ -250,7 +250,7 @@ export const text: Algorithm = {
         t.step('start', 'In C a text is a row of letters, ended by \\0, with room to spare.')
         S.push('shout', {}).ref('s', 'one')
         t.step('call', 's leads to the caller\'s own letters.')
-        S.put('one', w.length, '!', 'active').put('one', w.length + 1, '\\0', 'default')
+        S.put('one', w.length + 1, '\\0').clear().put('one', w.length, '!', 'active')
         t.step('add', 'strcat writes over the \\0 and puts a new one behind.')
         S.clear().pop()
         t.print(`${w}!`)
