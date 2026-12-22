@@ -505,7 +505,7 @@
       "steps": [
         {
           "title": "Not regular",
-          "body": "The gaps between primes get larger and larger, without a repeating pattern. With only one symbol a finite automaton can accept only patterns that repeat."
+          "body": "Between primes there are gaps as long as we like, so the lengths never settle into a repeating pattern. With only one symbol a finite automaton can accept only patterns that repeat."
         },
         {
           "title": "Not context-free",

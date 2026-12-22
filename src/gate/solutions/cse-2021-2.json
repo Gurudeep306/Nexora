@@ -3398,7 +3398,7 @@
         {
           "option": "A",
           "correct": false,
-          "reason": "w x w^R x^R requires crossing matches (w with w^R and x with x^R interleaved); its intersection with 0⁺1⁺0⁺1⁺ is {0^i1^j0^i1^j}, not context-free."
+          "reason": "$wxw^Rx^R$ requires crossing matches ($w$ with $w^R$ and $x$ with $x^R$ interleaved); its intersection with $0^+1^+0^+1^+$ is $\\{0^i1^j0^i1^j\\}$, not context-free."
         },
         {
           "option": "B",
@@ -3413,14 +3413,14 @@
         {
           "option": "D",
           "correct": true,
-          "reason": "Equals the even palindromes (wx)(wx)^R — context-free."
+          "reason": "Equals the even palindromes $(wx)(wx)^R$ — context-free."
         }
       ],
       "shortcut": "Try $w = \\varepsilon$ first. C then gives every $x$, so C is all strings. D is $(wx)(wx)^R$, one even palindrome. B is two palindromes side by side. Only A must cross: B, C, D.\n\n- **Works when:** $w$ may be empty.\n- **Fails when:** $w$ must be non-empty. Then C asks for equal first and last symbols, and `01` is no longer in it.",
       "pitfalls": [
-        "Calling C non-CFL because it \"looks like\" ww^R with junk in the middle — the free x absorbs everything."
+        "Calling C non-CFL because it \"looks like\" $ww^R$ with junk in the middle — the free $x$ absorbs everything."
       ],
-      "verification": "For A, the string 0^n1^n0^n1^n is in A (w = 0^n, x = 1^n: w^R = 0^n, x^R = 1^n); any pump of length ≤ n changes at most two adjacent blocks, breaking membership."
+      "verification": "For A, the string $0^n1^n0^n1^n$ is in A ($w = 0^n$, $x = 1^n$, so $w^R = 0^n$ and $x^R = 1^n$); any pump of length at most $n$ changes at most two adjacent blocks, breaking membership."
     },
     "cse-2021-2-cs-42": {
       "approach": "Separate what is shared from what is private: `x` is shared by the two threads of one process but not across processes; `y` is a local variable, private to each thread call.",
