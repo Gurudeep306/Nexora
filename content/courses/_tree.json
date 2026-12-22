@@ -740,7 +740,8 @@
       {
        "id": "bst",
        "title": "Binary search trees",
-       "href": "/courses/dsa/bst"
+       "href": "/courses/dsa/bst",
+       "pages": 12
       },
       {
        "id": "heaps",

@@ -231,7 +231,7 @@ lessons keep their old page id where the lesson still exists.
 | 19 | Queues and deques | planned |
 | 20 | Design problems | planned |
 | 21 | Binary trees | done: 14 lessons, 21 animations, 96 checks, 48 judged problems (5 languages each) |
-| 22 | Binary search trees | planned |
+| 22 | Binary search trees | done: 12 lessons, 19 animations, 75 checks, 32 judged problems (5 languages each) |
 | 23 | Heaps | planned |
 | 24 | Tries | planned |
 | 25 | Range queries | planned |
