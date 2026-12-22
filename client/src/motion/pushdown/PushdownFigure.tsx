@@ -293,7 +293,8 @@ function Power({ spec }: { spec: Of<'power'> }) {
 }
 
 function Rings({ spec }: { spec: Of<'rings'> }) {
-  const [at, setAt] = useState(-1)
+  const [at, setAt] = useState(spec.picks.length === 1 ? 0 : -1) // a figure about one language opens on it
+  const [asked, setAsked] = useState(false)
   const pick = at < 0 ? undefined : spec.picks[at]
   const frames = useMemo(() => ringFrames(spec.rings, pick), [spec, pick])
   const lesson = useMemo(() => asLesson(spec.title, frames), [spec, frames])
@@ -301,12 +302,12 @@ function Rings({ spec }: { spec: Of<'rings'> }) {
     <div className="am nm pd">
       <div className="am-run" role="group" aria-label="Language to place">
         {[{ name: 'The classes' }, ...spec.picks].map((p, i) => (
-          <button key={p.name} type="button" className="am-try" aria-pressed={i - 1 === at} onClick={() => setAt(i - 1)}>
+          <button key={p.name} type="button" className="am-try" aria-pressed={i - 1 === at} onClick={() => { setAt(i - 1); setAsked(true) }}>
             {p.name}
           </button>
         ))}
       </div>
-      <Shell key={at} title={spec.title} hint={spec.hint} lesson={lesson} last={!pick} asked={!!pick} draw={(s) => <RingsView rings={spec.rings} pick={pick?.name} frames={frames} step={s.step} onSettled={s.onSettled} label={s.label} />} />
+      <Shell key={at} title={spec.title} hint={spec.hint} lesson={lesson} last={!pick} asked={asked && !!pick} draw={(s) => <RingsView rings={spec.rings} pick={pick?.name} frames={frames} step={s.step} onSettled={s.onSettled} label={s.label} />} />
     </div>
   )
 }
@@ -338,17 +339,19 @@ function Grammar({ spec }: { spec: Of<'grammar'> }) {
   return (
     <div className="am nm pd">
       <div className="am-bar">
-        <Choice
-          label="Grammar"
-          value={own === null ? at : -1}
-          options={spec.picks.map((p, i) => [i, p.name] as [number, string])}
-          onChange={(i) => {
-            setAt(i)
-            setOwn(null)
-            setInput(null)
-            setError('')
-          }}
-        />
+        {(spec.picks.length > 1 || own !== null) && (
+          <Choice
+            label="Grammar"
+            value={own === null ? at : -1}
+            options={spec.picks.map((p, i) => [i, p.name] as [number, string])}
+            onChange={(i) => {
+              setAt(i)
+              setOwn(null)
+              setInput(null)
+              setError('')
+            }}
+          />
+        )}
         <form
           className="am-vary"
           onSubmit={(e) => {

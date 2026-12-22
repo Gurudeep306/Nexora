@@ -230,7 +230,7 @@ Yes. Two blocks of different letters always carry their own signal.
 ::::example{#ex-more-b view="row" level="medium" title="More is allowed" adds="a deterministic machine with a free end" depth="quick"}
 Is $\{a^nb^m \mid m \ge n \ge 1\}$ a DCFL?
 
-:::step{why="Then $m \ge n$ already holds."}
+:::step{why="Then there are at least as many b’s as a’s."}
 Match b’s until Z shows.
 :::
 
@@ -268,7 +268,7 @@ Yes. The signal may come late, as long as it comes **before** the first differen
 ::::example{#ex-no-mark view="row" level="gate" title="The mark comes too late" adds="a signal that comes after it is needed" depth="quick"}
 Is $\{a^nb^nc\} \cup \{a^nb^{2n}d\}$, $n \ge 1$, a DCFL?
 
-:::step{why="The mark is the **last** letter."}
+:::step{why="The mark is the last letter, after all the b’s."}
 While the b’s are read, the machine does not know whether to match one or two b’s with each a.
 :::
 
@@ -480,7 +480,7 @@ Yes. The c works as an end mark.
 ::::example{#ex-finite view="row" level="medium" title="Even two strings can be too many" adds="even a finite language can fail" depth="quick"}
 Which can a DPDA accept by empty stack: {a, ab} or {aa, ab}?
 
-:::step{why="`a` begins `ab`: after a the stack must be empty, and then b cannot be read."}
+:::step{why="“a” begins “ab”. After a, the stack must be empty, and then b cannot be read."}
 {a, ab} is impossible.
 :::
 
@@ -499,7 +499,7 @@ Only {aa, ab}. So a DPDA with empty stack fails even on some **finite** language
 ::::example{#ex-closed-last view="row" level="gate" title="Closed at the last letter" adds="two bracket languages, one possible and one not" depth="quick"}
 Accept by empty stack, without guessing: (a) all balanced strings except ε, (b) those where the first bracket closes at the very end.
 
-:::step{why="`()` begins `()()`, and both are balanced."}
+:::step{why="“()” begins “()()”, and both are balanced."}
 (a) is impossible.
 :::
 
