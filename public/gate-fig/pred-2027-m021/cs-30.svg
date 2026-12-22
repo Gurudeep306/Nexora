@@ -1,0 +1,18 @@
+<svg xmlns="http://www.w3.org/2000/svg" viewBox="0 0 530 100" role="img" aria-label="Host S joined to host D through routers R1 and R2, with the MTU of each link" fill="none" stroke="currentColor" stroke-width="1.6" font-family="Arial, Helvetica, sans-serif" font-size="16">
+<title>Host S joined to host D through routers R1 and R2, with the MTU of each link</title>
+<defs><marker id="ah" viewBox="0 0 10 10" refX="9" refY="5" markerWidth="7" markerHeight="7" orient="auto"><path d="M0,0.8 L10,5 L0,9.2 z" fill="currentColor" stroke="none"/></marker></defs>
+<rect x="18" y="38" width="44" height="34"/>
+<text x="40" y="61" fill="currentColor" stroke="none" text-anchor="middle" >S</text>
+<circle cx="190" cy="55" r="20"/>
+<text x="190" y="61" fill="currentColor" stroke="none" text-anchor="middle" >R1</text>
+<line x1="62" y1="55" x2="170" y2="55"/>
+<text x="115" y="42" fill="currentColor" stroke="none" text-anchor="middle" font-size="13">MTU 9000</text>
+<circle cx="340" cy="55" r="20"/>
+<text x="340" y="61" fill="currentColor" stroke="none" text-anchor="middle" >R2</text>
+<line x1="210" y1="55" x2="320" y2="55"/>
+<text x="265" y="42" fill="currentColor" stroke="none" text-anchor="middle" font-size="13">MTU 1400</text>
+<rect x="468" y="38" width="44" height="34"/>
+<text x="490" y="61" fill="currentColor" stroke="none" text-anchor="middle" >D</text>
+<line x1="360" y1="55" x2="468" y2="55"/>
+<text x="415" y="42" fill="currentColor" stroke="none" text-anchor="middle" font-size="13">MTU 1000</text>
+</svg>

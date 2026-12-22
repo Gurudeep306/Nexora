@@ -1,0 +1,24 @@
+<svg xmlns="http://www.w3.org/2000/svg" viewBox="0 0 372 254" role="img" aria-label="Transition diagram of a DFA with start state A, accepting state A and transitions A to B on 0; A to C on 1; B to C on 0; B to B on 1; C to A on 0; C to B on 1" fill="none" stroke="currentColor" stroke-width="1.6" font-family="Arial, Helvetica, sans-serif" font-size="16">
+<title>Transition diagram of a DFA with start state A, accepting state A and transitions A to B on 0; A to C on 1; B to C on 0; B to B on 1; C to A on 0; C to B on 1</title>
+<defs><marker id="ah" viewBox="0 0 10 10" refX="9" refY="5" markerWidth="7" markerHeight="7" orient="auto"><path d="M0,0.8 L10,5 L0,9.2 z" fill="currentColor" stroke="none"/></marker></defs>
+<line x1="85" y1="69" x2="307" y2="69" marker-end="url(#ah)"/>
+<text x="227.2" y="87" text-anchor="middle" fill="currentColor" stroke="none" font-size="15">0</text>
+<path d="M75.5,85.5 Q109,159.4 180.3,198.3" marker-end="url(#ah)"/>
+<text x="102.4" y="170.5" text-anchor="middle" fill="currentColor" stroke="none" font-size="15">1</text>
+<path d="M310.3,79.7 Q239,118.6 205.5,192.5" marker-end="url(#ah)"/>
+<text x="232.4" y="117.5" text-anchor="middle" fill="currentColor" stroke="none" font-size="15">0</text>
+<path d="M317,52 C300,16 352,16 335,51" marker-end="url(#ah)"/>
+<text x="326" y="20" fill="currentColor" stroke="none" text-anchor="middle" >1</text>
+<path d="M186.5,192.5 Q153,118.6 81.7,79.7" marker-end="url(#ah)"/>
+<text x="159.6" y="117.5" text-anchor="middle" fill="currentColor" stroke="none" font-size="15">0</text>
+<path d="M211.7,198.3 Q283,159.4 316.5,85.5" marker-end="url(#ah)"/>
+<text x="289.6" y="170.5" text-anchor="middle" fill="currentColor" stroke="none" font-size="15">1</text>
+<circle cx="66" cy="69" r="19"/>
+<circle cx="66" cy="69" r="15"/>
+<line x1="17" y1="69" x2="46" y2="69" marker-end="url(#ah)"/>
+<text x="66" y="74" fill="currentColor" stroke="none" text-anchor="middle" >A</text>
+<circle cx="326" cy="69" r="19"/>
+<text x="326" y="74" fill="currentColor" stroke="none" text-anchor="middle" >B</text>
+<circle cx="196" cy="209" r="19"/>
+<text x="196" y="214" fill="currentColor" stroke="none" text-anchor="middle" >C</text>
+</svg>

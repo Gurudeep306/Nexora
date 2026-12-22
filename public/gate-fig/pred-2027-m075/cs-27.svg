@@ -1,0 +1,56 @@
+<svg xmlns="http://www.w3.org/2000/svg" viewBox="0 0 510 266" role="img" aria-label="Congestion window of a TCP sender, in MSS, plotted against the number of the RTT" fill="none" stroke="currentColor" stroke-width="1.6" font-family="Arial, Helvetica, sans-serif" font-size="16">
+<title>Congestion window of a TCP sender, in MSS, plotted against the number of the RTT</title>
+<defs><marker id="ah" viewBox="0 0 10 10" refX="9" refY="5" markerWidth="7" markerHeight="7" orient="auto"><path d="M0,0.8 L10,5 L0,9.2 z" fill="currentColor" stroke="none"/></marker></defs>
+<path d="M46,20 V222 H500"/>
+<line x1="46" y1="184.0" x2="496" y2="184.0" stroke-width="0.4" stroke-dasharray="2 4"/>
+<text x="30" y="189.0" fill="currentColor" stroke="none" text-anchor="middle" font-size="13">4</text>
+<line x1="46" y1="146.0" x2="496" y2="146.0" stroke-width="0.4" stroke-dasharray="2 4"/>
+<text x="30" y="151.0" fill="currentColor" stroke="none" text-anchor="middle" font-size="13">8</text>
+<line x1="46" y1="108.0" x2="496" y2="108.0" stroke-width="0.4" stroke-dasharray="2 4"/>
+<text x="30" y="113.0" fill="currentColor" stroke="none" text-anchor="middle" font-size="13">12</text>
+<line x1="46" y1="70.0" x2="496" y2="70.0" stroke-width="0.4" stroke-dasharray="2 4"/>
+<text x="30" y="75.0" fill="currentColor" stroke="none" text-anchor="middle" font-size="13">16</text>
+<line x1="46" y1="32.0" x2="496" y2="32.0" stroke-width="0.4" stroke-dasharray="2 4"/>
+<text x="30" y="37.0" fill="currentColor" stroke="none" text-anchor="middle" font-size="13">20</text>
+<text x="69.2" y="239" fill="currentColor" stroke="none" text-anchor="middle" font-size="12">1</text>
+<circle cx="69.2" cy="212.5" r="3" fill="currentColor"/>
+<text x="92.3" y="239" fill="currentColor" stroke="none" text-anchor="middle" font-size="12">2</text>
+<circle cx="92.3" cy="203.0" r="3" fill="currentColor"/>
+<text x="115.5" y="239" fill="currentColor" stroke="none" text-anchor="middle" font-size="12">3</text>
+<circle cx="115.5" cy="184.0" r="3" fill="currentColor"/>
+<text x="138.6" y="239" fill="currentColor" stroke="none" text-anchor="middle" font-size="12">4</text>
+<circle cx="138.6" cy="146.0" r="3" fill="currentColor"/>
+<text x="161.8" y="239" fill="currentColor" stroke="none" text-anchor="middle" font-size="12">5</text>
+<circle cx="161.8" cy="70.0" r="3" fill="currentColor"/>
+<text x="184.9" y="239" fill="currentColor" stroke="none" text-anchor="middle" font-size="12">6</text>
+<circle cx="184.9" cy="60.5" r="3" fill="currentColor"/>
+<text x="208.1" y="239" fill="currentColor" stroke="none" text-anchor="middle" font-size="12">7</text>
+<circle cx="208.1" cy="51.0" r="3" fill="currentColor"/>
+<text x="231.3" y="239" fill="currentColor" stroke="none" text-anchor="middle" font-size="12">8</text>
+<circle cx="231.3" cy="41.5" r="3" fill="currentColor"/>
+<text x="254.4" y="239" fill="currentColor" stroke="none" text-anchor="middle" font-size="12">9</text>
+<circle cx="254.4" cy="32.0" r="3" fill="currentColor"/>
+<text x="277.6" y="239" fill="currentColor" stroke="none" text-anchor="middle" font-size="12">10</text>
+<circle cx="277.6" cy="127.0" r="3" fill="currentColor"/>
+<text x="300.7" y="239" fill="currentColor" stroke="none" text-anchor="middle" font-size="12">11</text>
+<circle cx="300.7" cy="117.5" r="3" fill="currentColor"/>
+<text x="323.9" y="239" fill="currentColor" stroke="none" text-anchor="middle" font-size="12">12</text>
+<circle cx="323.9" cy="108.0" r="3" fill="currentColor"/>
+<text x="347.1" y="239" fill="currentColor" stroke="none" text-anchor="middle" font-size="12">13</text>
+<circle cx="347.1" cy="98.5" r="3" fill="currentColor"/>
+<text x="370.2" y="239" fill="currentColor" stroke="none" text-anchor="middle" font-size="12">14</text>
+<circle cx="370.2" cy="89.0" r="3" fill="currentColor"/>
+<text x="393.4" y="239" fill="currentColor" stroke="none" text-anchor="middle" font-size="12">15</text>
+<circle cx="393.4" cy="212.5" r="3" fill="currentColor"/>
+<text x="416.5" y="239" fill="currentColor" stroke="none" text-anchor="middle" font-size="12">16</text>
+<circle cx="416.5" cy="203.0" r="3" fill="currentColor"/>
+<text x="439.7" y="239" fill="currentColor" stroke="none" text-anchor="middle" font-size="12">17</text>
+<circle cx="439.7" cy="184.0" r="3" fill="currentColor"/>
+<text x="462.8" y="239" fill="currentColor" stroke="none" text-anchor="middle" font-size="12">18</text>
+<circle cx="462.8" cy="155.5" r="3" fill="currentColor"/>
+<text x="486.0" y="239" fill="currentColor" stroke="none" text-anchor="middle" font-size="12">19</text>
+<circle cx="486.0" cy="146.0" r="3" fill="currentColor"/>
+<polyline points="69.2,212.5 92.3,203.0 115.5,184.0 138.6,146.0 161.8,70.0 184.9,60.5 208.1,51.0 231.3,41.5 254.4,32.0 277.6,127.0 300.7,117.5 323.9,108.0 347.1,98.5 370.2,89.0 393.4,212.5 416.5,203.0 439.7,184.0 462.8,155.5 486.0,146.0" stroke-width="1.2"/>
+<text x="272" y="258" fill="currentColor" stroke="none" text-anchor="middle" font-size="14">RTT number</text>
+<text x="96" y="14" fill="currentColor" stroke="none" text-anchor="middle" font-size="14">cwnd (in MSS)</text>
+</svg>

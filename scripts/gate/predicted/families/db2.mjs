@@ -125,9 +125,9 @@ F({
   },
 })
 pool({
-  id: 'db-pool-er', s, tp: 'er', m: 1, w: 1.5, tpl: 'db.er', tags: ['er-model', 'weak-entity', 'cardinality', 'three-schema'], basis: ['cse-2024-2-cs-10', 'cse-2017-2-cs-17', 'cse-2026-2-cs-5', 'cse-2012-cs-14'],
+  id: 'db-pool-er', s, tp: 'er', m: 1, w: 1.5, tpl: 'db.er', tags: ['er-model', 'weak-entity', 'cardinality', 'participation'], basis: ['cse-2024-2-cs-10', 'cse-2017-2-cs-17', 'cse-2026-2-cs-5', 'cse-2012-cs-14'],
   stem: 'Which of the following statements about the ER model and database design is/are TRUE?',
-  idea: 'Take each term by its definition: key and discriminator, cardinality ratio, participation, kinds of attributes, and the three schema levels.',
+  idea: 'Take each term by its definition: key and discriminator, cardinality ratio, participation, and kinds of attributes.',
   items: [
     ['A weak entity set takes part totally in its identifying relationship set.', true, 'A weak entity cannot be identified without its owner, so each one must be linked to an owner.'],
     ['The discriminator (partial key) of a weak entity set alone identifies each of its entities.', false, 'It is unique only among the weak entities of one owner. The owner key is needed as well.'],
@@ -141,9 +141,9 @@ pool({
     ['Total participation of an entity set E in a relationship set means that each entity of E takes part in at most one relationship.', false, 'It means at least one. "At most one" is a cardinality limit.'],
     ['A multivalued attribute cannot be stored in one atomic column of the table of its entity set.', true, 'First normal form allows only one atomic value in a column, so a separate table is used.'],
     ['An entity set may take part in a relationship set with itself.', true, 'For example, an employee manages employees. The two parts are told apart by role names.'],
-    ['Logical data independence means that the internal schema can change without a change in the conceptual schema.', false, 'That is physical data independence. Logical data independence protects external views from changes in the conceptual schema.'],
-    ['Views seen by different users belong to the external level of the three-schema architecture.', true, 'The external level describes the part of the database that each group of users sees.'],
-    ['The choice of a file organisation and of indexes belongs to the conceptual level of the three-schema architecture.', false, 'It belongs to the internal level, which describes physical storage.'],
+    ['A weak entity set cannot take part in any relationship set other than its identifying relationship set.', false, 'It may take part in other relationship sets as well, just like any entity set.'],
+    ['A binary one-to-many relationship set can be stored as a foreign key in the table of the entity set on the "many" side.', true, 'Each entity on the "many" side is linked to at most one partner, so one column is enough.'],
+    ['In a one-to-one relationship set, every entity of both entity sets must take part in the relationship set.', false, 'One-to-one only says "at most one partner". Taking part at all is a matter of participation.'],
     ['The degree of a relationship set is the number of entity sets that take part in it.', true, 'A binary relationship set has degree 2, and a ternary one has degree 3.'],
   ],
 })
@@ -1010,6 +1010,8 @@ F({
       const opt = (u, d) => `Undo: ${N([...u].sort())}. Redo: ${N([...d].sort())}.`
       const used = items.filter((x) => L.some((e) => e.x === x))
       const mcq = r.bool(0.45)
+      // Each redone transaction must have a write after the checkpoint, or "changes missing on disk" would not fit it.
+      if (mcq && redo.some((t) => !L.slice(ck).some((e) => e.k === 'w' && e.t === t))) continue
       const ans = sum(used.map((x) => st[x]))
       return {
         t: `A database system uses undo/redo recovery with immediate updates and strict two-phase locking. A log record \`<T, X, old, new>\` means that transaction T changed item X from the value old to the value new. At a checkpoint all changed blocks are written to disk, and the active transactions are listed. The system crashes just after the last record of this log.\n\n${code(L.map((e, j) => `${String(j + 1).padStart(2)}  ${line(e)}`).join('\n'), 'text')}\n\n${mcq ? 'Recovery redoes only the committed transactions that may have changes missing on disk. Which transactions are undone and which are redone?' : `After recovery, the sum of the values of ${and(used)} is ______.`}`,
@@ -1021,7 +1023,7 @@ F({
           [opt([...undo, ...redo.slice(0, 1)], redo.slice(1)), `$T_${redo[0]}$ has a commit record in the log, so its changes must stay.`],
           [opt([], redo), 'The changes of uncommitted transactions may already be on disk, so they must be undone.'],
         ]) } } : { nat: ans }),
-        ap: 'Look for commit records. No commit record: undo with the old values. Commit after the checkpoint: redo with the new values. Commit before the checkpoint: nothing to do.',
+        ap: 'Look for commit records. No commit record: undo with the old values. Commit after the checkpoint: redo with the new values, since its later writes may not be on disk. Commit before the checkpoint: nothing to do.',
         con: ['Log-based recovery', 'Checkpoint', 'Undo and redo'],
         st: [['Sort the transactions', `- Committed before the checkpoint, nothing to do: ${N(none)}.\n- Committed after the checkpoint, redo: ${N(redo)}.\n- No commit record, undo: ${N(undo)}.`],
           ['Apply redo and undo', used.map((x) => { const c = L.filter((e) => e.x === x && done.has(e.t)).at(-1); return `- ${x}: ${c ? `the last committed write is by $T_${c.t}$, so the value is ${st[x]}.` : `only uncommitted transactions wrote it, so it gets its old value ${st[x]}.`}` }).join('\n')],

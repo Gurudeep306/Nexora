@@ -568,7 +568,7 @@ F({
   gen(r) {
     const d = r.int(8, 12); const bk = r.pick([1, 2, 4]); const a = r.pick([4, 8]); const p = (bk * 1024) / a
     const ask = r.pick(['need', 'max', 'need'])
-    if (ask === 'max') { const lv = r.pick([1, 2]); const blk = d + p + (lv > 1 ? p * p : 0); const kb = blk * bk; return { t: `An i-node has ${d} direct block addresses, one single indirect${lv > 1 ? ' and one double indirect' : ''} block address. A disk block has ${bk} KB and a block address takes ${a} bytes. The maximum size of a file, in KB, is ______.`, nat: kb, ap: 'Count the data blocks reached by each kind of address and multiply by the block size.', con: ['i-node', 'Indirect blocks'], st: [['Addresses in one block', `$${bk * 1024}/${a} = ${p}$`], ['Data blocks', `$${d} + ${p}${lv > 1 ? ` + ${p}^2` : ''} = ${blk}$`], ['Size', `$${blk} \\times ${bk} = ${kb}$ KB`]] } }
+    if (ask === 'max') { const lv = r.pick([1, 2]); const blk = d + p + (lv > 1 ? p * p : 0); const kb = blk * bk; return { t: `An i-node has ${d} direct block addresses${lv > 1 ? ', one single indirect and one double indirect' : ' and one single indirect'} block address. A disk block has ${bk} KB and a block address takes ${a} bytes. The maximum size of a file, in KB, is ______.`, nat: kb, ap: 'Count the data blocks reached by each kind of address and multiply by the block size.', con: ['i-node', 'Indirect blocks'], st: [['Addresses in one block', `$${bk * 1024}/${a} = ${p}$`], ['Data blocks', `$${d} + ${p}${lv > 1 ? ` + ${p}^2` : ''} = ${blk}$`], ['Size', `$${blk} \\times ${bk} = ${kb}$ KB`]] } }
     const n = r.pick([d + r.int(5, p - 5), d + p + r.int(p, 5 * p)])
     const dbl = n > d + p; const rem = n - d - p; const L2 = dbl ? Math.ceil(rem / p) : 0
     const meta = 1 + (dbl ? 1 + L2 : 0)

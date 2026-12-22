@@ -565,7 +565,7 @@ const same3 = (a, b) => JSON.stringify(a) === JSON.stringify(b)
 const NEG = { A: 'B' }
 const STORY = [
   ['the build passes', 'the code is merged', 'The build passes', 'The code is merged'],
-  ['a student is registered', 'the student can write the exam', 'A student is registered', 'The student can write the exam'],
+  ['the student is registered', 'the student can write the exam', 'The student is registered', 'The student can write the exam'],
   ['the cache is full', 'a block is evicted', 'The cache is full', 'A block is evicted'],
   ['it rains', 'the match is cancelled', 'It rains', 'The match is cancelled'],
   ['the disk is encrypted', 'the laptop leaves the office', 'The disk is encrypted', 'The laptop leaves the office'],
@@ -585,12 +585,12 @@ F({
       [`It is necessary that ${a} for it to be true that ${b}`, 'q>p', 'If $Y$ is necessary for $X$, then $X$ cannot be true without $Y$: $X \\to Y$.'],
       [`That ${a} is sufficient for ${b.replace(/^(the|a) (\S+) (is|are|can|passes|leaves|starts|enters|rings|fails)/, (m) => `it to be true that ${m}`)}`, 'p>q', 'If $X$ is sufficient for $Y$, then $X$ being true makes $Y$ true: $X \\to Y$.'],
       [`${B} if ${a}`, 'p>q', '“$Y$ if $X$” puts the condition last. It means $X \\to Y$.'],
-      [`It is not the case that ${a} and ${b}`, '!(p&q)', 'The statement forbids that both are true. It is $\\neg(p \\wedge q)$, which equals $p \\to \\neg q$.'],
-      [`It is never true that ${a} while ${b.replace('the student can', 'the student cannot').replace(/^(.*)$/, '$1')}`, '!(p&q)', 'The statement forbids that both are true. It is $\\neg(p \\wedge q)$, which equals $p \\to \\neg q$.'],
+      [`It is not the case that both ${a} and ${b}`, '!(p&q)', 'The statement forbids that both are true. It is $\\neg(p \\wedge q)$, which equals $p \\to \\neg q$.'],
+      [`It is never true that ${a} while ${b}`, '!(p&q)', 'The statement forbids that both are true. It is $\\neg(p \\wedge q)$, which equals $p \\to \\neg q$.'],
       [`${B} if and only if ${a}`, 'p~q', '“If and only if” asks for both directions, so the two have the same truth value.'],
       [`${A}, but it is not true that ${b}`, 'p&!q', '“But” joins two facts, just like “and”.'],
       [`Exactly one of these holds: ${a}; ${b}`, 'p^q', 'Exactly one is true, so the truth values are different.'],
-    ].filter((x) => !x[0].includes('never true that a student') || true))
+    ])
     const f = parse(V[1])
     const forms = ['p>q', 'q>p', '!q>!p', '!p>!q', '!p|q', 'p|!q', 'p&q', 'p|q', 'p>!q', '!p>q', '!p|!q', 'p&!q', '!p&q', '(p&q)|(!p&!q)', '(p|q)&(!p|!q)', 'p~!q', '(p>q)&(q>p)', '!p&!q'].map((x) => [x, parse(x)])
     const right = forms.filter(([, g]) => same(f, g))

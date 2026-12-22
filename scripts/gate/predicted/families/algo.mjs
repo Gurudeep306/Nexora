@@ -254,7 +254,7 @@ pool({
   items: [
     ['In a DFS of an undirected graph, every non-tree edge joins a vertex to one of its ancestors.', true, 'There are no cross edges: the later vertex would have been visited from the earlier one.'],
     ['In a BFS of an undirected graph, a non-tree edge can join two vertices whose levels differ by 2.', false, 'The deeper vertex would have been discovered from the other end one level earlier.'],
-    ['If the BFS tree and the DFS tree of a connected undirected graph from the same start vertex are the same, the graph is a tree.', true, 'A non-tree edge would have to join an ancestor and a descendant (DFS) that are at most one level apart (BFS), and so would already be a tree edge.'],
+    ['If the BFS tree and the DFS tree of a connected simple undirected graph from the same start vertex are the same, the graph is a tree.', true, 'A non-tree edge would have to join an ancestor and a descendant (DFS) that are at most one level apart (BFS), and so would already be a tree edge.'],
     ['A directed graph has a cycle if and only if every DFS of it finds a back edge.', true, 'The first vertex of a cycle to be visited becomes an ancestor of the one just before it on the cycle.'],
     ['In a DFS of a directed acyclic graph, cross edges cannot occur.', false, 'Only back edges are impossible; cross and forward edges can both occur.'],
     ['BFS from $s$ finds a path with the fewest edges from $s$ to every reachable vertex.', true, 'Vertices are discovered level by level.'],

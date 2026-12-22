@@ -1,0 +1,28 @@
+<svg xmlns="http://www.w3.org/2000/svg" viewBox="0 0 460 300" role="img" aria-label="Undirected graph with vertices A, B, C, D, E, F, G, H and edges AB, AH, CH, DG, EH, FG, FH, GH" fill="none" stroke="currentColor" stroke-width="1.6" font-family="Arial, Helvetica, sans-serif" font-size="16">
+<title>Undirected graph with vertices A, B, C, D, E, F, G, H and edges AB, AH, CH, DG, EH, FG, FH, GH</title>
+<defs><marker id="ah" viewBox="0 0 10 10" refX="9" refY="5" markerWidth="7" markerHeight="7" orient="auto"><path d="M0,0.8 L10,5 L0,9.2 z" fill="currentColor" stroke="none"/></marker></defs>
+<line x1="247.3" y1="44.9" x2="325.7" y2="67.1"/>
+<line x1="212.7" y1="44.9" x2="134.3" y2="67.1"/>
+<line x1="372.7" y1="145.1" x2="134.3" y2="76.9"/>
+<line x1="325.7" y1="223" x2="88.3" y2="155"/>
+<line x1="220.7" y1="244.6" x2="126.3" y2="87.4"/>
+<line x1="107.9" y1="212.5" x2="80.1" y2="165.5"/>
+<line x1="117" y1="210" x2="117" y2="90"/>
+<line x1="80.1" y1="134.5" x2="107.9" y2="87.5"/>
+<circle cx="230" cy="40" r="18"/>
+<text x="230" y="45" fill="currentColor" stroke="none" text-anchor="middle" >A</text>
+<circle cx="343" cy="72" r="18"/>
+<text x="343" y="77" fill="currentColor" stroke="none" text-anchor="middle" >B</text>
+<circle cx="390" cy="150" r="18"/>
+<text x="390" y="155" fill="currentColor" stroke="none" text-anchor="middle" >C</text>
+<circle cx="343" cy="228" r="18"/>
+<text x="343" y="233" fill="currentColor" stroke="none" text-anchor="middle" >D</text>
+<circle cx="230" cy="260" r="18"/>
+<text x="230" y="265" fill="currentColor" stroke="none" text-anchor="middle" >E</text>
+<circle cx="117" cy="228" r="18"/>
+<text x="117" y="233" fill="currentColor" stroke="none" text-anchor="middle" >F</text>
+<circle cx="71" cy="150" r="18"/>
+<text x="71" y="155" fill="currentColor" stroke="none" text-anchor="middle" >G</text>
+<circle cx="117" cy="72" r="18"/>
+<text x="117" y="77" fill="currentColor" stroke="none" text-anchor="middle" >H</text>
+</svg>

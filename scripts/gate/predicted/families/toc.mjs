@@ -612,7 +612,7 @@ F({
       ],
       pit: [min ? 'The subset construction does not always give a minimal DFA, so test for equivalent sets.' : `$2^{${N.n}} = ${2 ** N.n}$ is only the largest possible number. Count only the reachable sets.`],
       chk: () => {
-        const W = words(sig, 7)
+        const W = words(sig, 9)
         if (min) return new Set(W.slice(0, 2 ** 6 - 1).map((x) => words(sig, 5).map((z) => (nfaAcc(N, x + z) ? 1 : 0)).join(''))).size
         const go = (w) => { let S = new Set(range(0, N.n - 1).filter((q) => nfaAcc({ ...N, f: [q] }, w))); return [...S].join() }
         return new Set(W.map(go)).size

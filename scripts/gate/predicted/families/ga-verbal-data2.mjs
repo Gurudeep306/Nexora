@@ -27,10 +27,10 @@ Sea water contains far too much salt for people to drink.
 One way to remove this salt is to push the water through a very fine membrane.
 > "The membrane" in {b} is the one introduced in {a}.
 The membrane lets water pass but holds back most of the salt.
-> "Doing so" in {b} means pushing water through the membrane and holding the salt back, as explained in {a}.
-Doing so, however, needs high pressure and therefore a great deal of energy.
+> "This process, however" in {b} sets a drawback against the process that {a} finishes describing.
+This process, however, needs high pressure and therefore a great deal of energy.
 > "For this reason" in {b} refers to the large need for energy in {a}.
-For this reason, such plants are often built beside power stations.
+For this reason, plants that treat sea water in this way are often built beside power stations.
 
 Rohan found an old wooden box while he was cleaning his grandfather's attic.
 > "It was locked" in {b} needs the box, which is found in {a}.

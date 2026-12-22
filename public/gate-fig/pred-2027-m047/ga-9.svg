@@ -1,0 +1,5 @@
+<svg xmlns="http://www.w3.org/2000/svg" viewBox="0 0 420 190" role="img" aria-label="A rectangular sheet with its longer and shorter sides marked" fill="none" stroke="currentColor" stroke-width="1.6" font-family="Arial, Helvetica, sans-serif" font-size="16">
+<title>A rectangular sheet with its longer and shorter sides marked</title>
+<defs><marker id="ah" viewBox="0 0 10 10" refX="9" refY="5" markerWidth="7" markerHeight="7" orient="auto"><path d="M0,0.8 L10,5 L0,9.2 z" fill="currentColor" stroke="none"/></marker></defs>
+<rect x="70" y="40" width="270" height="100"/><text x="205" y="162" fill="currentColor" stroke="none" text-anchor="middle" >36 cm</text><text x="370" y="95" fill="currentColor" stroke="none" text-anchor="middle" >5 cm</text><text x="205" y="95" fill="currentColor" stroke="none" text-anchor="middle" >Sheet</text>
+</svg>

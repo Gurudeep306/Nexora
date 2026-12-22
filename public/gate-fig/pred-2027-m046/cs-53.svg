@@ -1,0 +1,13 @@
+<svg xmlns="http://www.w3.org/2000/svg" viewBox="0 0 520 215" role="img" aria-label="Private hosts joined to a NAT router, which is joined to a server through the Internet" fill="none" stroke="currentColor" stroke-width="1.6" font-family="Arial, Helvetica, sans-serif" font-size="16">
+<title>Private hosts joined to a NAT router, which is joined to a server through the Internet</title>
+<defs><marker id="ah" viewBox="0 0 10 10" refX="9" refY="5" markerWidth="7" markerHeight="7" orient="auto"><path d="M0,0.8 L10,5 L0,9.2 z" fill="currentColor" stroke="none"/></marker></defs>
+<rect x="12" y="18" width="118" height="40"/><text x="71" y="43" fill="currentColor" stroke="none" text-anchor="middle" font-size="14">192.168.5.20</text><line x1="130" y1="38" x2="212" y2="106"/>
+<rect x="12" y="86" width="118" height="40"/><text x="71" y="111" fill="currentColor" stroke="none" text-anchor="middle" font-size="14">192.168.5.58</text><line x1="130" y1="106" x2="212" y2="106"/>
+<rect x="12" y="154" width="118" height="40"/><text x="71" y="179" fill="currentColor" stroke="none" text-anchor="middle" font-size="14">192.168.5.30</text><line x1="130" y1="174" x2="212" y2="106"/>
+<circle cx="236" cy="106" r="25"/>
+<text x="236" y="111" fill="currentColor" stroke="none" text-anchor="middle" font-size="14">NAT</text>
+<line x1="261" y1="106" x2="392" y2="106"/>
+<text x="326" y="94" fill="currentColor" stroke="none" text-anchor="middle" font-size="13">203.191.13.137</text>
+<rect x="392" y="84" width="116" height="44"/>
+<text x="450" y="111" fill="currentColor" stroke="none" text-anchor="middle" font-size="14">93.164.6.79</text>
+</svg>

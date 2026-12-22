@@ -864,7 +864,7 @@ pool({
   ],
 })
 
-/* ── Vectors and subspaces ── */
+/* ── Vectors and linear independence ── */
 F({
   id: 'la-vec-calc', s: 'la', tp: 'matrices', m: 1, w: 0.7, tpl: 'la.vec', tags: ['vectors', 'linear-independence', 'orthogonality'], basis: ['cse-2021-2-cs-37', 'cse-2017-1-cs-30', 'cse-2014-3-cs-5'],
   gen(r) {
@@ -919,30 +919,30 @@ F({
     const k = base.length
     if (rank(base) < k) return this.gen(r)
     return {
-      t: `The dimension of the subspace of $\\mathbb{R}^4$ spanned by the vectors $${vs.map((x) => `(${x.join(', ')})`).join('$, $')}$ is ______.`, nat: k, ap: 'The dimension of a span is the number of independent vectors in it, which is the rank of the matrix with these rows.', con: ['Span', 'Rank'],
-      st: [['Look for dependences', `Call the vectors $v_1, \\dots, v_4$. ${k === 3 ? `$v_4 = ${lin(comb, ['v_1', 'v_2'])}$.` : `$v_3 = ${lin(comb, ['v_1', 'v_2'])}$ and $v_4 = ${lin([1, -2 * comb[1]], ['v_1', 'v_2'])}$.`}`], ['Independent vectors', k === 3 ? 'Row reduction of $v_1, v_2, v_3$ gives three non-zero rows, so they are linearly independent.' : '$v_1$ and $v_2$ are not multiples of each other, so they are linearly independent.'], ['Answer', `The span has a basis of ${k} vectors, so its dimension is **${k}**.`]], chk: () => rank(tp(vs)),
+      t: `The maximum number of linearly independent vectors that can be chosen from the vectors $${vs.map((x) => `(${x.join(', ')})`).join('$, $')}$ is ______.`, nat: k, ap: 'The largest number of linearly independent vectors among them is the rank of the matrix with these rows.', con: ['Linear independence', 'Rank'],
+      st: [['Look for dependences', `Call the vectors $v_1, \\dots, v_4$. ${k === 3 ? `$v_4 = ${lin(comb, ['v_1', 'v_2'])}$.` : `$v_3 = ${lin(comb, ['v_1', 'v_2'])}$ and $v_4 = ${lin([1, -2 * comb[1]], ['v_1', 'v_2'])}$.`}`], ['Independent vectors', k === 3 ? 'Row reduction of $v_1, v_2, v_3$ gives three non-zero rows, so they are linearly independent.' : '$v_1$ and $v_2$ are not multiples of each other, so they are linearly independent.'], ['Answer', `The matrix with these rows has rank ${k}, so at most **${k}** of the vectors can be linearly independent.`]], chk: () => rank(tp(vs)),
     }
   },
 })
 pool({
-  id: 'la-pool-subspace', s: 'la', tp: 'matrices', m: 2, w: 0.6, tpl: 'la.vec', tags: ['subspace', 'linear-independence', 'vectors'], basis: ['cse-2017-1-cs-30', 'cse-2014-3-cs-5', 'cse-2021-2-cs-37'],
-  idea: 'A subspace must contain the zero vector and be closed under addition and under multiplication by any real number.',
+  id: 'la-pool-subspace', s: 'la', tp: 'matrices', m: 2, w: 0.6, tpl: 'la.vec', tags: ['linear-independence', 'vectors', 'homogeneous-system'], basis: ['cse-2017-1-cs-30', 'cse-2014-3-cs-5', 'cse-2021-2-cs-37'],
+  idea: 'Vectors are linearly dependent exactly when the homogeneous system with these vectors as columns has a non-zero solution.',
   items: [
-    ['The set of vectors $(x, y, z)$ in $\\mathbb{R}^3$ with $x + 2y - z = 0$ is a subspace of $\\mathbb{R}^3$.', true, 'It is the null space of a $1 \\times 3$ matrix.'],
-    ['The set of vectors $(x, y, z)$ in $\\mathbb{R}^3$ with $x + y + z = 1$ is a subspace of $\\mathbb{R}^3$.', false, 'It does not contain the zero vector.'],
-    ['The set of vectors $(x, y)$ in $\\mathbb{R}^2$ with $xy = 0$ is a subspace of $\\mathbb{R}^2$.', false, '$(1, 0) + (0, 1) = (1, 1)$ is outside the set.'],
-    ['The set of vectors $(x, y)$ in $\\mathbb{R}^2$ with $x \\ge 0$ is a subspace of $\\mathbb{R}^2$.', false, 'Multiplying $(1, 0)$ by $-1$ leaves the set.'],
-    ['The solutions of $Ax = 0$ form a subspace for every real matrix $A$.', true, 'Sums and multiples of solutions are again solutions.'],
-    ['The solutions of $Ax = b$ with $b \\ne 0$ form a subspace.', false, 'The zero vector is not a solution.'],
-    ['A set of 4 vectors in $\\mathbb{R}^3$ is always linearly dependent.', true, 'The dimension of $\\mathbb{R}^3$ is 3, so at most 3 vectors can be independent.'],
+    ['A set of 4 vectors in $\\mathbb{R}^3$ is always linearly dependent.', true, 'With the vectors as columns, the homogeneous system has 3 equations and 4 unknowns, so it has a non-zero solution.'],
     ['A set of 3 vectors in $\\mathbb{R}^4$ is always linearly independent.', false, 'The three vectors may be multiples of one vector.'],
-    ['Any set of non-zero, pairwise orthogonal vectors in $\\mathbb{R}^n$ is linearly independent.', true, 'Taking the dot product of a dependence with each vector shows that all coefficients are 0.'],
-    ['Any set of linearly independent vectors in $\\mathbb{R}^n$ is pairwise orthogonal.', false, '$(1, 0)$ and $(1, 1)$ are independent but not orthogonal.'],
-    ['The union of two subspaces of $\\mathbb{R}^n$ is always a subspace.', false, 'The union of the two axes of the plane is not closed under addition.'],
-    ['The intersection of two subspaces of $\\mathbb{R}^n$ is always a subspace.', true, 'Each closure property holds in both subspaces, so it holds in the intersection.'],
     ['A set of vectors that contains the zero vector is linearly dependent.', true, 'The coefficient of the zero vector can be 1 and all the others 0.'],
-    ['Every set of $n$ linearly independent vectors in $\\mathbb{R}^n$ is a basis of $\\mathbb{R}^n$.', true, 'They span a subspace of dimension $n$, which is the whole space.'],
-    ['Every set of vectors that spans $\\mathbb{R}^n$ has exactly $n$ vectors.', false, 'It has at least $n$ vectors, and it may have more.'],
-    ['If $u$ is orthogonal to $v$ and to $w$, then $u$ is orthogonal to $v + w$.', true, '$u^T(v + w) = u^Tv + u^Tw = 0$.'],
+    ['If $u$ and $v$ are linearly independent, then $u + v$ and $u - v$ are linearly independent.', true, '$\\alpha(u + v) + \\beta(u - v) = 0$ gives $\\alpha + \\beta = 0$ and $\\alpha - \\beta = 0$, so $\\alpha = \\beta = 0$.'],
+    ['If $u, v, w$ are linearly independent, then $u - v,\\ v - w,\\ w - u$ are linearly independent.', false, 'The sum of the three differences is 0.'],
+    ['If every two of the vectors $u, v, w$ are linearly independent, then $u, v, w$ are linearly independent.', false, '$(1, 0)$, $(0, 1)$ and $(1, 1)$ are pairwise independent, but the third is the sum of the first two.'],
+    ['If $u, v, w$ are linearly dependent, then each of them is a linear combination of the other two.', false, 'For $u = (1, 0)$, $v = (2, 0)$ and $w = (0, 1)$, the vector $w$ is not a combination of $u$ and $v$.'],
+    ['Every subset with at least one vector of a linearly independent set of vectors is linearly independent.', true, 'A dependence of the subset is also a dependence of the whole set, with coefficient 0 for the other vectors.'],
+    ['The columns of an $n \\times n$ real matrix $A$ are linearly independent if and only if $\\det(A) \\ne 0$.', true, 'Both conditions say that $Ax = 0$ has only the zero solution.'],
+    ['If the rows of a square matrix are linearly independent, then its columns are also linearly independent.', true, 'A matrix and its transpose have the same determinant.'],
+    ['For every matrix with more columns than rows, the rows are linearly independent.', false, 'Two rows can be equal, whatever the number of columns.'],
+    ['If $x_1$ and $x_2$ are solutions of $Ax = 0$, then $3x_1 - 2x_2$ is also a solution.', true, '$A(3x_1 - 2x_2) = 3Ax_1 - 2Ax_2 = 0$.'],
+    ['If $x_1$ and $x_2$ are solutions of $Ax = b$ with $b \\ne 0$, then $x_1 + x_2$ is also a solution.', false, '$A(x_1 + x_2) = 2b$, which is not $b$ because $b \\ne 0$.'],
+    ['If $x_1$ and $x_2$ are solutions of $Ax = b$, then $x_1 - x_2$ is a solution of $Ax = 0$.', true, '$A(x_1 - x_2) = b - b = 0$.'],
+    ['Any set of non-zero real vectors with $u^Tv = 0$ for every two different vectors $u$ and $v$ in it is linearly independent.', true, 'Taking the dot product of a dependence with each vector shows that all coefficients are 0.'],
+    ['If $u$ and $v$ are linearly independent vectors in $\\mathbb{R}^n$, then $u^Tv = 0$.', false, '$(1, 0)$ and $(1, 1)$ are independent, but their dot product is 1.'],
   ],
 })

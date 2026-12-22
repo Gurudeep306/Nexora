@@ -1,0 +1,23 @@
+<svg xmlns="http://www.w3.org/2000/svg" viewBox="0 0 480 356" role="img" aria-label="Control flow graph with 4 basic blocks" fill="none" stroke="currentColor" stroke-width="1.6" font-family="Arial, Helvetica, sans-serif" font-size="16">
+<title>Control flow graph with 4 basic blocks</title>
+<defs><marker id="ah" viewBox="0 0 10 10" refX="9" refY="5" markerWidth="7" markerHeight="7" orient="auto"><path d="M0,0.8 L10,5 L0,9.2 z" fill="currentColor" stroke="none"/></marker></defs>
+<line x1="235" y1="68" x2="235" y2="111" marker-end="url(#ah)"/>
+<line x1="235" y1="166" x2="235" y2="209" marker-end="url(#ah)"/>
+<line x1="235" y1="264" x2="235" y2="307" marker-end="url(#ah)"/>
+<path d="M305,237 H455 V139 H306" marker-end="url(#ah)"/>
+<rect x="165" y="14" width="140" height="54"/>
+<text x="149" y="31" fill="currentColor" stroke="none" text-anchor="middle" font-size="14">B1</text>
+<text x="235" y="36" fill="currentColor" stroke="none" text-anchor="middle" font-size="15">q = p + s</text>
+<text x="235" y="56" fill="currentColor" stroke="none" text-anchor="middle" font-size="15">q = 3</text>
+<rect x="165" y="112" width="140" height="54"/>
+<text x="149" y="129" fill="currentColor" stroke="none" text-anchor="middle" font-size="14">B2</text>
+<text x="235" y="134" fill="currentColor" stroke="none" text-anchor="middle" font-size="15">e = q + r</text>
+<text x="235" y="154" fill="currentColor" stroke="none" text-anchor="middle" font-size="15">f = p + s</text>
+<rect x="165" y="210" width="140" height="54"/>
+<text x="149" y="227" fill="currentColor" stroke="none" text-anchor="middle" font-size="14">B3</text>
+<text x="235" y="232" fill="currentColor" stroke="none" text-anchor="middle" font-size="15">f = r + s</text>
+<text x="235" y="252" fill="currentColor" stroke="none" text-anchor="middle" font-size="15">r = r + s</text>
+<rect x="165" y="308" width="140" height="34"/>
+<text x="149" y="325" fill="currentColor" stroke="none" text-anchor="middle" font-size="14">B4</text>
+<text x="235" y="330" fill="currentColor" stroke="none" text-anchor="middle" font-size="15">e = p + r</text>
+</svg>

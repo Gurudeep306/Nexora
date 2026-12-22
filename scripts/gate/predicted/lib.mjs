@@ -47,7 +47,7 @@ export const hash = (s) => {
 
 export const F = (f) => {
   if (FAMILIES.some((x) => x.id === f.id)) throw new Error(`family ${f.id} twice`)
-  FAMILIES.push({ w: 1, tags: [], basis: [], ...f })
+  FAMILIES.push({ tags: [], basis: [], ...f, w: f.w ?? 1 })
 }
 
 /* ── Text helpers ── */
@@ -191,9 +191,10 @@ const numOf = (s) => {
   return /^-?[\d.]+(\s*[a-zA-Zμ%]+)?$/.test(x) ? parseFloat(x) : NaN
 }
 
-export function build(f, seed, item) {
+export function build(f, seed, item, as) {
   const r = rng(seed)
   r.item = item
+  r.as = as
   // A draw whose wrong options coincide is drawn again; a failed check is not.
   for (let i = 0; ; i++) {
     try {
@@ -203,11 +204,32 @@ export function build(f, seed, item) {
     }
   }
 }
+/** Turns a whole-number question into a single-choice one, as GATE also asks
+ *  them. The wrong options are other results of the same working, so each has a
+ *  true reason. Throws when the working does not offer three of them. */
+function numeric(g) {
+  if (g.chk && Math.abs(g.chk() - g.nat) > 1e-6) throw new Error(`check ${g.chk()} ≠ ${g.nat}`)
+  const seen = new Set([g.nat])
+  const w = []
+  for (const [title, body] of g.st) {
+    for (const m of body.matchAll(/(?<==\s*)(-?\d+)(?![\d.^/]|\s*[\^+*/]|\s*-\s*\d|\s*\\)/g)) {
+      const v = Number(m[1])
+      if (seen.has(v) || v < Math.min(0, g.nat) || Math.abs(v) > 12 * Math.abs(g.nat) + 12 || Math.abs(v) * 12 + 12 < Math.abs(g.nat)) continue
+      seen.add(v)
+      w.push([String(v), `This number appears in the step "${title.replace(/[$\\]/g, '')}" of the working, but it is not the quantity that is asked for.`])
+    }
+  }
+  if (w.length < 3) throw new Error('no single-choice form')
+  g.mcq = { c: [String(g.nat), 'It is the result of the last step of the working.'], w: w.slice(-3) }
+  delete g.nat
+  delete g.chk
+}
 function make(f, r) {
   const g = f.gen(r)
   if (!g || g.mcq === null) throw new Error('redraw')
   const q = { family: f.id, subject: f.s, topic: f.tp, marks: f.m, tags: f.tags, figures: [], options: [] }
   const answer = { matchesKey: true }
+  if (r.as === 'MCQ' && typeof g.nat === 'number') numeric(g)
   let optionAnalysis
   if (g.nat !== undefined) {
     q.type = 'NAT'
@@ -291,6 +313,24 @@ export function pool({ id, s, tp, m = 1, stem = 'Which of the following statemen
   F({
     id, s, tp, m, tags, basis, w, tpl, pool: items.length,
     gen(r) {
+      if (r.as === 'MCQ') {
+        // One statement stands out: the only true one, or the only false one.
+        const odd = good.length < 3 ? false : bad.length < 3 ? true : r.bool()
+        const [one, rest] = odd ? [r.pick(bad), r.sample(good, 3)] : [r.pick(good), r.sample(bad, 3)]
+        const one1 = stem.replace(/Which of the following ([^?]*?) is\/are (TRUE|true)/, `Which one of the following $1 is ${odd ? 'FALSE' : 'TRUE'}`)
+        if (one1 === stem) throw new Error('no single-choice form')
+        const why = (x) => `${x[1] ? 'True.' : 'False.'} ${x[2]}`
+        return {
+          t: one1,
+          mcq: { c: [one[0], why(one)], w: rest.map((x) => [x[0], why(x)]) },
+          ap: idea,
+          st: [
+            ['What the question tests', idea],
+            ['Test each statement on its own', r.shuffle([one, ...rest]).map((x) => `- *${x[0].replace(/\n[\s\S]*/, '').replace(/[.:]$/, '')}*: **${x[1] ? 'true' : 'false'}**. ${x[2]}`).join('\n')],
+            ['Choose', `Three of the statements are ${odd ? 'true and one is false' : 'false and one is true'}. The ${odd ? 'false' : 'true'} one is the answer.`],
+          ],
+        }
+      }
       const nT = Math.min(r.pick([1, 2, 2, 2, 3]), (neg ? bad : good).length)
       const picked = [...r.sample(neg ? bad : good, nT), ...r.sample(neg ? good : bad, 4 - nT)]
       const all = r.shuffle(picked)

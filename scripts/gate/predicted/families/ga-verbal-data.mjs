@@ -1942,9 +1942,9 @@ Ice floats because water expands when it freezes, which makes ice lighter than t
 - Lakes freeze from the bottom upwards. = They freeze from the top.
 - Water becomes heavier when it freezes. = It expands, so the same volume becomes lighter.
 
-A clothing firm moved the last stage of its production from a distant country back to its main market. Labour there cost three times as much. But the firm could now see which colours were selling and dye the clothes within a week. It no longer had to sell large stocks of unpopular colours at a loss.
+A clothing firm moved the last stage of its production from a distant country back to its main market. Labour there cost three times as much. But the firm could now see which colours were selling and dye the clothes within a week. It no longer had to sell large stocks of unpopular colours at a loss, and its total costs went down.
 ? Higher labour cost was accepted in return for fast response and less unsold stock.
-+ The lowest labour cost does not always give the lowest total cost. = The firm accepted higher wages and avoided losses on unsold stock.
++ The lowest labour cost does not always give the lowest total cost. = The firm paid three times as much for labour, yet its total costs went down.
 - Labour in the main market cost less than abroad. = It cost three times as much.
 - The firm moved all its production to the main market. = Only "the last stage" was moved.
 - Customers paid a higher price for quick delivery. = Prices paid by customers are not mentioned.
@@ -2051,10 +2051,10 @@ The cheetah can run at about 100 kilometres per hour, but only for a short dista
 - A cheetah cannot keep its top speed for a long distance. = This follows: it runs at that speed "only for a short distance".
 
 @not
-In 1928 Alexander Fleming noticed that a mould had killed the bacteria around it on a dish that he had left on his bench. He published the finding, but he could not produce the active substance in a pure and stable form. More than ten years later, a team at Oxford succeeded, and large-scale production began during the Second World War.
+In 1928 Alexander Fleming noticed that a mould had killed the bacteria around it on a dish that he had forgotten on his bench. He published the finding, but he could not produce the active substance in a pure and stable form. More than ten years later, a team at Oxford succeeded, and large-scale production began during the Second World War.
 ? Each option must be checked against the text. Three have support and one does not.
 + Fleming was a member of the team at Oxford. = The passage presents the team separately and does not say that Fleming belonged to it.
-- The first observation was made partly by chance. = This follows: he noticed the mould on a dish that had been left on his bench.
+- The first observation was made partly by chance. = This follows: the mould grew on a dish that he had forgotten, not in a planned test.
 - There was a gap of several years between the discovery and its large-scale use. = This follows: the pure substance came more than ten years later.
 - Fleming made his finding known to others. = This follows: "He published the finding."
 

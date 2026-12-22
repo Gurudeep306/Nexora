@@ -303,7 +303,7 @@ const CONDS = [
   ['the river floods', 'the river does not flood', 'the ferry stops', 'the ferry does not stop'], ['the bell rings', 'the bell does not ring', 'the gate is open', 'the gate is not open'], ['the lamp is red', 'the lamp is not red', 'the machine is idle', 'the machine is not idle'],
   ['Tara is at home', 'Tara is not at home', 'the porch light is on', 'the porch light is not on'], ['the baker is awake', 'the baker is not awake', 'the oven is hot', 'the oven is not hot'], ['the tide is high', 'the tide is not high', 'the beach is closed', 'the beach is not closed'],
   ['the coach is angry', 'the coach is not angry', 'the players run extra laps', 'the players do not run extra laps'], ['it is snowing', 'it is not snowing', 'the pass is shut', 'the pass is not shut'], ['the wind is strong', 'the wind is not strong', 'the kites are flying', 'the kites are not flying'],
-  ['the judge enters', 'the judge does not enter', 'everyone stands up', 'not everyone stands up'], ['the mangoes are ripe', 'the mangoes are not ripe', 'the parrots come', 'the parrots do not come'], ['the store is on sale', 'the store is not on sale', 'the car park is full', 'the car park is not full'],
+  ['the judge enters', 'the judge does not enter', 'everyone stands up', 'not everyone stands up'], ['the mangoes are ripe', 'the mangoes are not ripe', 'the parrots come', 'the parrots do not come'], ['the store holds a sale', 'the store does not hold a sale', 'the car park is full', 'the car park is not full'],
   ['the tank is empty', 'the tank is not empty', 'the alarm sounds', 'the alarm does not sound'], ['the dog barks', 'the dog does not bark', 'the baby wakes up', 'the baby does not wake up'], ['the match is on', 'the match is not on', 'the streets are quiet', 'the streets are not quiet'],
   ['the captain is on board', 'the captain is not on board', 'the flag is raised', 'the flag is not raised'], ['the exam is near', 'the exam is not near', 'the library is crowded', 'the library is not crowded'], ['the moon is full', 'the moon is not full', 'the wolves howl', 'the wolves do not howl'],
 ]
@@ -316,7 +316,7 @@ function conditional(r) {
     [`If ${nq}, then ${np}.`, (a, b) => b || !a, `This is the contrapositive. If "${p}" always brings "${q}", then without the second there cannot be the first.`],
     [`If ${q}, then ${p}.`, (a, b) => !b || a, `This is the converse. The statement does not say that nothing else can bring about "${q}".`],
     [`If ${np}, then ${nq}.`, (a, b) => a || !b, `This is the inverse. The statement says nothing about the case in which ${np}.`],
-    [`It is never the case that ${p} and ${q} at the same time.`, (a, b) => !(a && b), 'This contradicts the statement, which says that the two go together whenever the first is true.'],
+    [`It is never the case that ${p} and ${q} at the same time.`, (a, b) => !(a && b), 'The statement does not say this. On the contrary, the two go together whenever the first is true.'],
     [`It is possible that ${p} while ${nq}.`, null, 'The statement rules out exactly this case.'],
   ]
   const [c, conv, inv] = O

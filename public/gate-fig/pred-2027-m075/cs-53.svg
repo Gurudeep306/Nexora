@@ -1,0 +1,35 @@
+<svg xmlns="http://www.w3.org/2000/svg" viewBox="0 0 432 264" role="img" aria-label="Transition diagram of a DFA with start state A, accepting states A, C and transitions A to A on a; A to B on b; B to B on a; B to C on b; C to D on a; C to D on b; D to B on a; D to E on b; E to E on a; E to D on b" fill="none" stroke="currentColor" stroke-width="1.6" font-family="Arial, Helvetica, sans-serif" font-size="16">
+<title>Transition diagram of a DFA with start state A, accepting states A, C and transitions A to A on a; A to B on b; B to B on a; B to C on b; C to D on a; C to D on b; D to B on a; D to E on b; E to E on a; E to D on b</title>
+<defs><marker id="ah" viewBox="0 0 10 10" refX="9" refY="5" markerWidth="7" markerHeight="7" orient="auto"><path d="M0,0.8 L10,5 L0,9.2 z" fill="currentColor" stroke="none"/></marker></defs>
+<path d="M57,52 C40,16 92,16 75,51" marker-end="url(#ah)"/>
+<text x="66" y="20" fill="currentColor" stroke="none" text-anchor="middle" >a</text>
+<line x1="85" y1="69" x2="207" y2="69" marker-end="url(#ah)"/>
+<text x="165.2" y="87" text-anchor="middle" fill="currentColor" stroke="none" font-size="15">b</text>
+<path d="M217,52 C200,16 252,16 235,51" marker-end="url(#ah)"/>
+<text x="226" y="20" fill="currentColor" stroke="none" text-anchor="middle" >a</text>
+<line x1="245" y1="69" x2="367" y2="69" marker-end="url(#ah)"/>
+<text x="325.2" y="87" text-anchor="middle" fill="currentColor" stroke="none" font-size="15">b</text>
+<line x1="369.9" y1="79.1" x2="162.1" y2="208.9" marker-end="url(#ah)"/>
+<text x="230.3" y="156" text-anchor="middle" fill="currentColor" stroke="none" font-size="15">a, b</text>
+<line x1="154.9" y1="202.2" x2="217.1" y2="85.8" marker-end="url(#ah)"/>
+<text x="207.1" y="137.1" text-anchor="middle" fill="currentColor" stroke="none" font-size="15">a</text>
+<path d="M164.3,224 Q226,249 287.7,224" marker-end="url(#ah)"/>
+<text x="226" y="263" text-anchor="middle" fill="currentColor" stroke="none" font-size="15">b</text>
+<path d="M297,202 C280,166 332,166 315,201" marker-end="url(#ah)"/>
+<text x="306" y="170" fill="currentColor" stroke="none" text-anchor="middle" >a</text>
+<path d="M287.7,214 Q226,189 164.3,214" marker-end="url(#ah)"/>
+<text x="226" y="185" text-anchor="middle" fill="currentColor" stroke="none" font-size="15">b</text>
+<circle cx="66" cy="69" r="19"/>
+<circle cx="66" cy="69" r="15"/>
+<line x1="17" y1="69" x2="46" y2="69" marker-end="url(#ah)"/>
+<text x="66" y="74" fill="currentColor" stroke="none" text-anchor="middle" >A</text>
+<circle cx="226" cy="69" r="19"/>
+<text x="226" y="74" fill="currentColor" stroke="none" text-anchor="middle" >B</text>
+<circle cx="386" cy="69" r="19"/>
+<circle cx="386" cy="69" r="15"/>
+<text x="386" y="74" fill="currentColor" stroke="none" text-anchor="middle" >C</text>
+<circle cx="146" cy="219" r="19"/>
+<text x="146" y="224" fill="currentColor" stroke="none" text-anchor="middle" >D</text>
+<circle cx="306" cy="219" r="19"/>
+<text x="306" y="224" fill="currentColor" stroke="none" text-anchor="middle" >E</text>
+</svg>

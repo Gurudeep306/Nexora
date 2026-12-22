@@ -124,7 +124,7 @@ F({
     const lastParts = cut([f1.at(-1)], B).length
     const [q, v, fin] = {
       n: ['The number of fragments delivered to the destination host is', f.length, `The destination receives **${f.length}** fragments.`],
-      off: ['The value in the Fragment Offset field of the last fragment delivered to the destination host is', f.at(-1).off / 8, `The last fragment starts at data byte ${f.at(-1).off}: the offset field is $${f.at(-1).off}/8 = ${f.at(-1).off / 8}$.`],
+      off: ['The value in the Fragment Offset field of the fragment with MF = 0 that reaches the destination host is', f.at(-1).off / 8, `The last fragment starts at data byte ${f.at(-1).off}: the offset field is $${f.at(-1).off}/8 = ${f.at(-1).off / 8}$.`],
       bytes: ['The total number of bytes, counting IP headers and data only, that arrive at the destination host is', D - 20 + 20 * f.length, `Data plus one header per fragment: $${D - 20} + ${f.length} \\times 20 = ${D - 20 + 20 * f.length}$ bytes.`],
       less: [`The number of fragments delivered to the destination host that carry fewer than ${p2} bytes of data is`, small, `Count the pieces smaller than ${p2} bytes in the table: **${small}**.`],
     }[ask]
