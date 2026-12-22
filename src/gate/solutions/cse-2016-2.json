@@ -2770,7 +2770,8 @@
       "pitfalls": [
         "Applying Rice's theorem to $L_1$/$L_2$ — they are properties of the machine's running time, not of the language $L(M)$."
       ],
-      "verification": "Reduction check: halting on ε reduces to $L_3$ (build M that runs the given machine then accepts), confirming undecidability."
+      "verification": "Reduction check: halting on ε reduces to $L_3$ (build M that runs the given machine then accepts), confirming undecidability.",
+      "shortcut": "With a step limit, “some input” and “all inputs” go **together**. So $L_1$ and $L_2$ are on the same side, and A and B fall. $L_3$ has no limit: undecidable, so D falls. C.\n\n- **Works when:** both conditions have the same step limit.\n- **Fails when:** the limit is gone. “Halts on some input” is RE, and “halts on all inputs” is not: they part."
     },
     "cse-2016-2-cs-45": {
       "approach": "Look for a derivation A ⇒⁺ Aα in each grammar, including indirect cycles through other non-terminals and ε-productions.",

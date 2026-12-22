@@ -581,7 +581,8 @@
       "pitfalls": [
         "Confusing III with DPDA equivalence (decidable, Sénizergues) — the question says general push-down automata."
       ],
-      "verification": "Standard decidability table for regular/CFL problems."
+      "verification": "Standard decidability table for regular/CFL problems.",
+      "shortcut": "IV can be read off the rules: one variable on every left side. Decidable, so A and C fall. Then compare I with II: two regular languages are easy, regularity of a CFL is not. B.\n\n- **Works when:** the question is about the **grammar**, as it is written.\n- **Fails when:** it is about the language. “Is the language of a given grammar context-free?” is undecidable for unrestricted grammars."
     },
     "cse-2008-cs-11": {
       "approach": "A handle is a right-sentential-form substring matching a production's RHS whose reduction is the next step of the reverse rightmost derivation — both the production and its position.",

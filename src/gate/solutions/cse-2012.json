@@ -2077,7 +2077,8 @@
       "pitfalls": [
         "Confusing \"is the class closed\" (a fact) with \"is the problem decidable\"; for 3 and 4 the fixed yes-answer makes them decidable."
       ],
-      "verification": "Complement of a DFA (swap final states) and of a total TM decider (swap accept/reject) are constructive, confirming 3 and 4."
+      "verification": "Complement of a DFA (swap final states) and of a total TM decider (swap accept/reject) are constructive, confirming 3 and 4.",
+      "shortcut": "3 and 4: the class is closed under complement, so the answer is always yes, and a program that prints yes decides it. 1 is halting in disguise, so A and B fall. CFLs are not closed, and 2 is undecidable. D.\n\n- **Works when:** the class is closed: then you need no algorithm at all.\n- **Fails when:** you think that not closed means undecidable. “$L$ is finite. Is $\\overline{L}$ finite?” is always no, so it is decidable."
     },
     "cse-2012-cs-25": {
       "approach": "Cut each string into pieces ab, aa, baa from the left. No piece is the beginning of another, so at most one piece fits at each place and the cut is forced: if it gets stuck, the string is not in $L^*$.",

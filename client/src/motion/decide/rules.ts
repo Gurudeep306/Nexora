@@ -162,3 +162,6 @@ export function findMatch(tiles: Tile[], max: number): number[] | null {
   }
   return null
 }
+
+/** The number of the pair (a, b) when pairs are listed by their sum, and by a within one sum. (0, 0) is number 0. */
+export const pairNumber = (a: number, b: number) => ((a + b) * (a + b + 1)) / 2 + a

@@ -125,8 +125,19 @@ got["cse-2018-cs-36"] = pick(no, {"A": (1, 2), "B": (3,), "C": (2, 4), "D": (1, 
 got["cse-2021-1-cs-12"] = [l for l, v in {"A": dec("emptiness", "REG"), "B": dec("universality", "REG"), "C": dec("emptiness", "CFL"), "D": dec("universality", "CFL")}.items() if not v]
 got["cse-2025-2-cs-15"] = only({"A": dec("equality", "CFL"), "B": dec("disjoint", "CFL"), "C": WITH_REGEX["L(G) = L(R)"][0], "D": dec("emptiness", "CFL")})
 
+# ── Related questions from other subjects ───────────────────────────────────
+# A set is countable when finitely many choices from a countable set (or no real choice) fix a member.
+P = Q = S = True  # fractions; functions with two inputs; a finite list of numbers
+R = False  # one choice of two for every natural number: the diagonal
+countable = {x for x, v in zip("PQRS", (P, Q, R, S)) if v}
+got["cse-2018-cs-27"] = only({"A": countable == set("QS"), "B": countable == set("PS"), "C": countable == set("PR"), "D": countable == set("PQS")})
+got["cse-1994-a-3-9"] = bank(["cse-1994-a-3-9"])["cse-1994-a-3-9"]["answer"]
+assert str(got["cse-1994-a-3-9"]).startswith("True")
+both = [(a, b) for a, b in pairs if (b, a) in pairs]
+got["cse-2003-cs-52"] = only({"A": False, "B": False, "C": not any(not rec(a) and rec(b) for a, b in both), "D": not any(IS_RE[a] and rec(b) for a, b in both)})
+
 rows = bank(got)
-assert len(got) == 34, len(got)
+assert len(got) == 37, len(got)
 for i, key in got.items():
     q = rows[i]
     if key is None:

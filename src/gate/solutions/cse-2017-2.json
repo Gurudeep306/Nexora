@@ -3076,7 +3076,8 @@
       "pitfalls": [
         "Confusing CFG emptiness (decidable) with CFG universality (undecidable)."
       ],
-      "verification": "Standard results: $E_{CFG}$ decidable, $ALL_{CFG}$ and $A_{TM}$ undecidable."
+      "verification": "Standard results: $E_{CFG}$ decidable, $ALL_{CFG}$ and $A_{TM}$ undecidable.",
+      "shortcut": "Two looks are enough. IV is a Turing machine: undecidable, so B falls. II is emptiness of a CFG: decidable, so C falls. I is a regex: decidable, so A falls. D.\n\n- **Works when:** M is any Turing machine.\n- **Fails when:** M is promised to halt on every input. Then $w \\in L(M)$ is decided by running M, and only III would be left."
     },
     "cse-2017-2-cs-42": {
       "approach": "Concept tested: **T flip-flop design of a saturating counter**. $T = Q \\oplus Q^+$: write the change of each bit in each row, then read $T_1$ and $T_0$ as functions of $Q_1Q_0$.",

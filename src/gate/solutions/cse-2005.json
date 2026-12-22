@@ -2653,7 +2653,8 @@
           "reason": "$\\overline{P_2}$ is undecidable too, so reducing to it proves nothing about $P_3$."
         }
       ],
-      "verification": "Direction check: hardness flows from the left side of ≤ to the right side."
+      "verification": "Direction check: hardness flows from the left side of ≤ to the right side.",
+      "shortcut": "Keep only options where the arrow carries something: the hard problem on the **left**, or the easy one on the **right**. A has the easy one on the left. B and D have a hard one on the right. C has $P_2$ on the left: true.\n\n- **Works when:** each option is one arrow and one conclusion.\n- **Fails when:** you look only for the hard one on the left. “$P_3$ is decidable if $P_3$ is reducible to $P_1$” is also true: the easy one is on the right."
     },
     "cse-2005-cs-46": {
       "approach": "These are upper-triangular $3\\times3$ real matrices with nonzero diagonal. Check closure, associativity, identity and inverses.",

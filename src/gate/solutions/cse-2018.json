@@ -1957,7 +1957,8 @@
         "Mixing up \"functions from N to {0,1}\" (uncountable) with \"functions from {0,1} to N\" (countable).",
         "Mixing up finite subsets of N (countable) with all subsets of N (uncountable)."
       ],
-      "verification": "Binary encoding: finite subsets of N correspond one-to-one with natural numbers written in binary."
+      "verification": "Binary encoding: finite subsets of N correspond one-to-one with natural numbers written in binary.",
+      "shortcut": "Look at the **domain**. R: a free choice for every number, endless, so uncountable, and C falls. Q: only two choices, so a pair of numbers: countable, and B falls. P: a fraction is a pair of numbers, so A falls. D.\n\n- **Works when:** the values come from a countable set.\n- **Fails when:** they do not. Functions from $\\{0,1\\}$ to the real numbers also make only two choices, and are uncountable."
     },
     "cse-2018-cs-28": {
       "approach": "Concept tested: **the small-model property of ∃*∀* sentences without function symbols**: keep only the witnesses.",
@@ -2593,7 +2594,8 @@
       "pitfalls": [
         "Reading IV as an equivalence problem between machines; it only asks whether some DPDA exists, which is always true for a regular language."
       ],
-      "verification": "Matches the standard table: membership is undecidable for type-0, equivalence undecidable for type-2 and above, Rice applies to II."
+      "verification": "Matches the standard table: membership is undecidable for type-0, equivalence undecidable for type-2 and above, Rice applies to II.",
+      "shortcut": "Begin with IV: every NFA has a DFA, and that is a DPDA without a stack. The answer is always yes, so IV is decidable: C falls. II is Rice: B falls. A and D differ in III, equality of grammars: undecidable. D.\n\n- **Works when:** the answer is the same for every input, as in IV.\n- **Fails when:** the question is turned round. “Given a PDA, is there an NFA with the same language?” is sometimes yes, sometimes no: undecidable."
     },
     "cse-2018-cs-37": {
       "approach": "Run maximal munch: at each position try all three patterns, take the longest prefix any of them matches, emit that token, and restart after it.",

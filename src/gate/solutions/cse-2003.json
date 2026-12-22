@@ -2189,7 +2189,8 @@
           "reason": "Exponent of 3 is 0 (primes not consecutive) and $10=2\\cdot5$ is not an f-value."
         }
       ],
-      "verification": "$f(a)=2^{g(a)}=2^3=8$ ✓."
+      "verification": "$f(a)=2^{g(a)}=2^3=8$ ✓.",
+      "shortcut": "Every letter has a code of at least 1, and the first letter sits on the prime 2. So the code of a string is always **even**: A and C fall. In D the prime 3 is skipped outside. B is left, and $8 = 2^3$ is the string `a`.\n\n- **Works when:** you use it only to cross options out.\n- **Fails when:** you accept a number because it is even. $10 = 2 \\cdot 5$ is even and skips 3, so $2^{10}\\,3^{10}\\,5^{10}$ is no code."
     },
     "cse-2003-cs-40": {
       "approach": "Handshake lemma: if every vertex had degree ≥ 6, then 2|E| ≥ 6|V|, contradicting |E| ≤ 3|V| − 6.",
@@ -3122,7 +3123,8 @@
           "reason": "Possible: $L_1$ is then recursive, and every recursive language is recursively enumerable."
         }
       ],
-      "verification": "Concrete instance for A/B/D: take $L_1=L_2=\\emptyset$ and $f$ the identity — all of A, B, D hold; no choice makes C hold."
+      "verification": "Concrete instance for A/B/D: take $L_1=L_2=\\emptyset$ and $f$ the identity — all of A, B, D hold; no choice makes C hold.",
+      "shortcut": "The reduction goes **both ways**, so the two languages are equally hard. Look for the option that makes one decidable and the other undecidable: C. The words in A, B and D can hold for one easy language at the same time.\n\n- **Works when:** both $f$ and $f^{-1}$ can be computed.\n- **Fails when:** there is only one arrow, $L_2 \\le L_1$. Then $L_1$ undecidable and $L_2$ decidable is possible."
     },
     "cse-2003-cs-53": {
       "approach": "Show that $q_0$ can never be over a blank once the input is non-empty, because it is only re-entered by moving left from $q_1$. Since M halts only in $q_0$ on B, it halts only on $\\varepsilon$.",

@@ -442,7 +442,8 @@
           "D"
         ],
         "matchesKey": true
-      }
+      },
+      "shortcut": "Look for the statement that calls something **easy** hard. D has regular grammars, which are finite automata in another form. Their equality is decidable, so D is false.\n\n- **Works when:** both sides are regular.\n- **Fails when:** only one side is. “Is a CFG equal to a regular grammar?” is undecidable, because the regular one may generate all strings."
     },
     "cse-1996-a-10": {
       "approach": "Languages needing unbounded counting are not regular; $a^mb^n$ with independent exponents needs no counting.",

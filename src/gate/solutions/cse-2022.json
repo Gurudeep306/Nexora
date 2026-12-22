@@ -2529,7 +2529,8 @@
       "pitfalls": [
         "Applying Rice's theorem to D — it is a property of the machine's running time, not of its language."
       ],
-      "verification": "Rice applies only to properties of L(M); A–C are such properties, D is about step counts, which bounded simulation decides."
+      "verification": "Rice applies only to properties of L(M); A–C are such properties, D is about step counts, which bounded simulation decides.",
+      "shortcut": "Look for a number of **steps**. D has one (1073), so it is decidable. A, B and C speak only about $L(M)$, and the answer differs from machine to machine: undecidable. So A, B, C.\n\n- **Works when:** the number limits the steps, or the cells.\n- **Fails when:** the number counts strings. “$L(M)$ has more than 1073 strings” has a number too, and is undecidable."
     },
     "cse-2022-cs-37": {
       "approach": "Simplify each language to a regular expression: the inner free strings $w$ (in $L_1$) and $x$ (in $L_2$) swallow everything except the outermost matching symbols.",
