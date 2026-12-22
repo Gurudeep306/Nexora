@@ -65,12 +65,16 @@
       ],
       "steps": [
         {
-          "title": "Size of E",
-          "body": "$|W|=|X\\times Y|=xy$, so $|E|=|\\mathcal P(W)|=2^{xy}$."
+          "title": "Size of W",
+          "body": "$W = X \\times Y$ has $xy$ pairs."
         },
         {
-          "title": "Count functions Z → E",
-          "body": "Each of the $z$ elements of $Z$ independently picks one of $2^{xy}$ images:\n$$|E|^{|Z|}=\\left(2^{xy}\\right)^{z}=2^{xyz}.$$"
+          "title": "Size of E",
+          "body": "$E$ holds all subsets of $W$: $2^{xy}$ elements."
+        },
+        {
+          "title": "Functions from Z to E",
+          "body": "Each of the $z$ elements of $Z$ can go to any of the $2^{xy}$ elements: $$\\left(2^{xy}\\right)^z = 2^{xyz}$$ This is option (D). The number of functions is always $|\\text{target}|^{|\\text{source}|}$."
         }
       ],
       "answer": {
@@ -115,12 +119,20 @@
       ],
       "steps": [
         {
-          "title": "Closure",
-          "body": "$2\\times5=10\\equiv0\\pmod{10}$ and $0\\notin$ the set, so it is not closed — (A) is true."
+          "title": "(A)",
+          "body": "$2 \\times 5 = 10$, which is $0$ modulo $10$, and $0$ is not in the set. Not closed: true."
         },
         {
-          "title": "Inverses",
-          "body": "$\\gcd(2,10)=2$ and $\\gcd(8,10)=2$, so $2$ and $8$ have no inverse mod 10 — (B), (D) true.\n\n$3\\times7=21\\equiv1\\pmod{10}$ and $7$ is in the set, so $3$ **does** have an inverse — (C) is false."
+          "title": "(B) and (D)",
+          "body": "Multiples of $2$ and $8$ are even, so they never give $1$ modulo $10$. No inverse: true."
+        },
+        {
+          "title": "(C)",
+          "body": "$3 \\times 7 = 21$, which is $1$ modulo $10$. So $3$ **has** an inverse, and the statement is false."
+        },
+        {
+          "title": "Answer",
+          "body": "Option (C)."
         }
       ],
       "answer": {
@@ -166,12 +178,20 @@
       ],
       "steps": [
         {
-          "title": "Reflexivity fails",
-          "body": "$(x,y)\\,R\\,(x,y)$ needs $x<x$, which is false. So $R$ is irreflexive, hence not reflexive."
+          "title": "What both kinds need",
+          "body": "A partial order and an equivalence relation must both be **reflexive**: every element is related to itself."
         },
         {
-          "title": "Conclude",
-          "body": "Without reflexivity $R$ can be neither a partial order (nor total order) nor an equivalence relation. (It is in fact a strict order: irreflexive and transitive.)"
+          "title": "Test it",
+          "body": "$(x, y)\\,R\\,(x, y)$ would need $x < x$ and $y > y$. Both are false."
+        },
+        {
+          "title": "Answer",
+          "body": "$R$ is not reflexive, so it is neither: option (A)."
+        },
+        {
+          "title": "Remark",
+          "body": "$R$ is transitive and never relates an element to itself. That makes it a *strict* order, like $<$, which is not the same as a partial order."
         }
       ],
       "answer": {
@@ -217,11 +237,15 @@
       "steps": [
         {
           "title": "How TTL works",
-          "body": "Each router decrements TTL by 1 and discards the datagram (sending ICMP Time Exceeded) when it reaches 0."
+          "body": "Each router lowers TTL by one. When it reaches $0$, the packet is thrown away."
         },
         {
-          "title": "Purpose",
-          "body": "This bounds the number of hops, preventing packets from looping indefinitely when routing tables are inconsistent."
+          "title": "What it protects against",
+          "body": "If routing tables are wrong for a while, a packet can go round in a circle. Without TTL it would do so for ever."
+        },
+        {
+          "title": "Answer",
+          "body": "It prevents endless looping: option (C). In spite of its name it counts hops, not time, so (A), (B) and (D) are wrong."
         }
       ],
       "answer": {
@@ -490,12 +514,20 @@
       ],
       "steps": [
         {
-          "title": "Instruction size",
-          "body": "$24$ bits $=3$ bytes, so legal PCs are $300+3k$, i.e. $(PC-300)\\bmod 3=0$."
+          "title": "Size of an instruction",
+          "body": "$24$ bits $= 3$ bytes."
         },
         {
-          "title": "Test options",
-          "body": "$400-300=100$, $100\\bmod3=1$ ✗; $500-300=200$, $200\\bmod3=2$ ✗; $600-300=300$, $300\\bmod3=0$ ✓; $700-300=400$, $400\\bmod3=1$ ✗."
+          "title": "Legal addresses",
+          "body": "The program counter starts at $300$ and moves in steps of $3$, so it is always $300 + 3k$. Since $300$ is a multiple of $3$, every legal value is a multiple of $3$."
+        },
+        {
+          "title": "Test the options",
+          "body": "$400$, $500$ and $700$ are not multiples of $3$. $600$ is."
+        },
+        {
+          "title": "Answer",
+          "body": "$600$, option (C)."
         }
       ],
       "answer": {
@@ -537,12 +569,20 @@
       ],
       "steps": [
         {
-          "title": "Minimum is a leaf",
-          "body": "Any internal node is larger than its children, so the minimum has no children."
+          "title": "Where the smallest can be",
+          "body": "In a max heap every parent is at least as large as its children. So the smallest element is in a leaf."
         },
         {
-          "title": "Scan the leaves",
-          "body": "Leaves occupy indices $\\lfloor n/2\\rfloor+1\\dots n$: about $n/2$ elements, unordered among themselves. Scanning them costs $\\Theta(n/2)=\\Theta(n)$, and no algorithm can skip a leaf."
+          "title": "How many leaves",
+          "body": "About $\\frac n2$, and they have no order among themselves."
+        },
+        {
+          "title": "Cost",
+          "body": "We must look at all of them: $\\Theta(n)$, option (A)."
+        },
+        {
+          "title": "Compare",
+          "body": "The **largest** element is at the root and needs only $\\Theta(1)$."
         }
       ],
       "answer": {
@@ -584,11 +624,19 @@
       "steps": [
         {
           "title": "Lightest edges",
-          "body": "Weight $2|i-j|\\ge2$, with equality iff $|i-j|=1$."
+          "body": "The weight $2|i - j|$ is at least $2$. It is exactly $2$ for neighbours, such as $v_1$ and $v_2$."
         },
         {
-          "title": "Build the MST",
-          "body": "The path $v_1-v_2-\\dots-v_n$ has $n-1$ edges, each weight 2, and spans all vertices. Any spanning tree has $n-1$ edges of weight $\\ge2$, so this is optimal.\n$$W=2(n-1)=2n-2.$$"
+          "title": "Use only these",
+          "body": "The path $v_1, v_2, \\dots, v_n$ joins all vertices with $n - 1$ edges of weight $2$."
+        },
+        {
+          "title": "Why nothing is better",
+          "body": "Every spanning tree has $n - 1$ edges, and none weighs less than $2$."
+        },
+        {
+          "title": "Answer",
+          "body": "$2(n - 1) = 2n - 2$, option (B)."
         }
       ],
       "answer": {
@@ -630,12 +678,20 @@
       ],
       "steps": [
         {
-          "title": "Equal weights",
-          "body": "Every edge adds 1, so tentative distances of discovered vertices are $d$ or $d+1$ and are discovered in nondecreasing order."
+          "title": "What Dijkstra needs",
+          "body": "At each step it takes the unvisited vertex with the smallest distance. A heap costs $O(\\log V)$ for this."
+        },
+        {
+          "title": "What changes without weights",
+          "body": "Every edge has the same length, so vertices are found in order of distance. The one found first is always the nearest."
         },
         {
           "title": "Data structure",
-          "body": "A FIFO queue extracts the minimum in $O(1)$; the run is BFS, $O(V+E)$ — linear."
+          "body": "\"First found, first taken\" is a **queue**, with $O(1)$ per operation. The algorithm becomes BFS, with time $O(V + E)$."
+        },
+        {
+          "title": "Answer",
+          "body": "Option (A)."
         }
       ],
       "answer": {
@@ -677,12 +733,20 @@
       ],
       "steps": [
         {
-          "title": "Worst case",
-          "body": "Right-skewed chain: indices $1,3,7,15,\\dots$; node $k$ sits at $2^k-1$ (since $i\\to2i+1$)."
+          "title": "Which tree needs the most room?",
+          "body": "The one whose last node has the largest index. Going right gives $2i + 1$, larger than $2i$."
         },
         {
-          "title": "Size",
-          "body": "The $n$-th node needs index $2^n-1$, and no tree on $n$ nodes uses a larger index (depth $\\le n-1$, max index $2^n-1$). So the minimum size is $2^n-1$."
+          "title": "Follow a chain to the right",
+          "body": "$1, 3, 7, 15, \\dots$: the $k$-th node is at $2^k - 1$."
+        },
+        {
+          "title": "Answer",
+          "body": "With $n$ nodes the last one is at $2^n - 1$, so $X$ needs that size: option (D)."
+        },
+        {
+          "title": "Check",
+          "body": "$n = 2$: root at $1$ and right child at $3$. The size needed is $3 = 2^2 - 1$."
         }
       ],
       "answer": {
@@ -724,12 +788,20 @@
       ],
       "steps": [
         {
-          "title": "Swap counts",
-          "body": "Selection sort: one swap per position, $\\le n-1$ total.\nInsertion sort: one shift per inversion, up to $\\Theta(n^2)$.\nQuick sort: $\\Theta(n\\log n)$ swaps on average.\nHeap sort: $\\Theta(n\\log n)$ swaps (sift-downs)."
+          "title": "Selection sort",
+          "body": "It finds the smallest element that is left and puts it in place with **one** swap. That is at most $n - 1$ swaps."
         },
         {
-          "title": "Conclude",
-          "body": "Selection sort needs the fewest swaps."
+          "title": "Insertion sort",
+          "body": "Elements move by one place at a time, up to $\\Theta(n^2)$ moves."
+        },
+        {
+          "title": "Quick sort and heap sort",
+          "body": "Both use about $n \\log n$ swaps."
+        },
+        {
+          "title": "Answer",
+          "body": "Selection sort: option (C). It still makes many comparisons; only the swaps are few."
         }
       ],
       "answer": {
@@ -771,12 +843,24 @@
       ],
       "steps": [
         {
-          "title": "Trace",
-          "body": "Start $i=n,\\ j=0$. Each iteration (body empty) runs the update: $i\\leftarrow\\lfloor i/2\\rfloor$, then $j\\leftarrow j+i$. Loop stops when $i=0$.\n\nExample $n=16$: $i=8,j=8$; $i=4,j=12$; $i=2,j=14$; $i=1,j=15$; $i=0,j=15$."
+          "title": "Order in the loop",
+          "body": "First $i$ is halved, then the new $i$ is added to $j$."
         },
         {
-          "title": "Sum",
-          "body": "$$val(j)=\\sum_{k\\ge1}\\left\\lfloor\\frac{n}{2^k}\\right\\rfloor\\le n\\left(\\tfrac12+\\tfrac14+\\dots\\right)<n,$$ and $val(j)\\ge\\lfloor n/2\\rfloor$. Hence $val(j)=\\Theta(n)$."
+          "title": "Example n = 16",
+          "body": "$j = 8 + 4 + 2 + 1 = 15$."
+        },
+        {
+          "title": "In general",
+          "body": "$j \\approx \\frac n2 + \\frac n4 + \\frac n8 + \\dots$, which is less than $n$. The first term alone is already about $\\frac n2$."
+        },
+        {
+          "title": "Answer",
+          "body": "$\\Theta(n)$, option (C)."
+        },
+        {
+          "title": "Common mistake",
+          "body": "The number of **rounds** is $\\log n$, but the question asks for the **value** of $j$."
         }
       ],
       "answer": {
@@ -822,12 +906,24 @@
       ],
       "steps": [
         {
-          "title": "S ≤ R",
-          "body": "Every NP problem reduces to $S$ (NP-complete), and $S\\le_pR$; by transitivity every NP problem reduces to $R$, so $R$ is **NP-hard**. Since $R$ is not known to be in NP, it is not known to be NP-complete."
+          "title": "Read \"reducible\" as \"not harder than\"",
+          "body": "$Q$ is not harder than $S$, and $S$ is not harder than $R$."
         },
         {
-          "title": "Q ≤ S",
-          "body": "This shows $Q$ is no harder than $S$ (indeed $Q\\in$ NP), but says nothing about $Q$ being hard."
+          "title": "About R",
+          "body": "$S$ is among the hardest problems of NP. $R$ is at least as hard, so $R$ is **NP-hard**."
+        },
+        {
+          "title": "Is R NP-complete?",
+          "body": "For that $R$ must also be in NP, and we do not know this. So (A) is wrong."
+        },
+        {
+          "title": "About Q",
+          "body": "It may be very easy. Nothing says that it is hard, so (C) and (D) are wrong."
+        },
+        {
+          "title": "Answer",
+          "body": "Option (B)."
         }
       ],
       "answer": {
@@ -872,12 +968,20 @@
       ],
       "steps": [
         {
-          "title": "Right-to-left pass",
-          "body": "`max = -inf; for i = n-1 down to 0: if X[i] > max: output X[i]; max = X[i]`"
+          "title": "What must be known",
+          "body": "An element is a leader if it is greater than the largest element on its right."
+        },
+        {
+          "title": "Go from right to left",
+          "body": "Keep the largest value seen so far. For each element compare once: if it is greater, it is a leader and becomes the new largest value."
+        },
+        {
+          "title": "Cost",
+          "body": "One comparison for each element: linear time. Option (B)."
         },
         {
           "title": "Example",
-          "body": "$X=[16,17,4,3,5,2]$: from the right, $2$ (max $-\\infty$) leader, $5>2$ leader, $3<5$, $4<5$, $17>5$ leader, $16<17$. Leaders: $17,5,2$."
+          "body": "For $16, 17, 4, 3, 5, 2$ the leaders found from the right are $2, 5, 17$. A pass from the left cannot decide this, because it does not know what comes later."
         }
       ],
       "answer": {
@@ -919,12 +1023,16 @@
       ],
       "steps": [
         {
-          "title": "Distribution of the minimum",
-          "body": "$P(\\min S=x_i)=\\left(\\tfrac12\\right)^{i-1}\\cdot\\tfrac12=\\tfrac1{2^i}$, for $i=1,\\dots,n$. (With probability $2^{-n}$ the sample is empty; that case contributes nothing.)"
+          "title": "When is $x_i$ the smallest",
+          "body": "$x_i$ must be chosen, and all of $x_1, \\dots, x_{i-1}$ must be left out. The probability is $\\left(\\frac12\\right)^{i-1} \\times \\frac12 = \\frac{1}{2^i}$."
         },
         {
-          "title": "Expectation",
-          "body": "$$E=\\sum_{i=1}^{n}2^i\\cdot\\frac1{2^i}=\\sum_{i=1}^{n}1=n.$$"
+          "title": "What it adds to the mean",
+          "body": "Value times probability: $2^i \\times \\frac{1}{2^i} = 1$, the same for every $i$."
+        },
+        {
+          "title": "Add",
+          "body": "$n$ terms of $1$ give $n$: option (D). (The empty sample adds nothing.)"
         }
       ],
       "answer": {
@@ -1020,12 +1128,20 @@
       ],
       "steps": [
         {
-          "title": "Classify",
-          "body": "T1 has a commit record (4) → redo list. T2 has start (5) but no commit (7 was never written) → undo list."
+          "title": "Which transactions are finished?",
+          "body": "T1 has a commit record. T2 has a start but no commit, because the crash came before record $7$."
         },
         {
-          "title": "Recovery actions",
-          "body": "Undo record 6: $B\\leftarrow$ old value $10000$. Then redo records 2 and 3: $B\\leftarrow10000$, $M\\leftarrow2000$. Final state reflects T1 only."
+          "title": "Rule",
+          "body": "Undo what is not committed. Redo what is committed."
+        },
+        {
+          "title": "Apply",
+          "body": "Undo record $6$: $B$ goes back to $10000$. Redo records $2$ and $3$: $B = 10000$, $M = 2000$."
+        },
+        {
+          "title": "Answer",
+          "body": "Option (B). A commit does not promise that the data is already on the disk, so (C) is wrong."
         }
       ],
       "answer": {
@@ -1069,12 +1185,20 @@
       ],
       "steps": [
         {
-          "title": "Count outcomes",
-          "body": "All $2^{2n}$ toss outcomes are equally likely; $\\binom{2n}{n}$ of them have exactly $n$ heads."
+          "title": "Count all outcomes",
+          "body": "$2n$ independent tosses give $2^{2n} = 4^n$ equally likely results."
+        },
+        {
+          "title": "Count the good outcomes",
+          "body": "Exactly $n$ of the $2n$ tosses must be heads. Choose which ones: $\\binom{2n}{n}$ ways."
         },
         {
           "title": "Probability",
-          "body": "$$P=\\frac{\\binom{2n}{n}}{2^{2n}}=\\frac{\\binom{2n}{n}}{4^n}.$$"
+          "body": "$$\\frac{\\binom{2n}{n}}{4^n}$$ This is option (A)."
+        },
+        {
+          "title": "Check",
+          "body": "For $n = 1$: two tosses with exactly one head have probability $\\frac12$, and the formula gives $\\frac24$."
         }
       ],
       "answer": {
@@ -1575,12 +1699,24 @@
       ],
       "steps": [
         {
-          "title": "(A), (B), (D) are regular",
-          "body": "- (A): $n_0(s)$ must be one of the finitely many 3-digit primes $101, \\dots, 997$; a DFA counts 0s up to 998 and ignores 1s.\n- (B): along every prefix the difference stays in $\\{-2,\\dots,2\\}$, so 5 states plus a dead state suffice.\n- (D): track $(n_0 \\bmod 7, n_1 \\bmod 5)$: $7 \\times 5 = 35$ states."
+          "title": "(A)",
+          "body": "There are only finitely many prime numbers with three digits. A DFA can count the zeros up to $998$. Regular."
         },
         {
-          "title": "(C) is not regular",
-          "body": "Prefixes $0^k$ for $k = 0, 1, 2, \\dots$ are pairwise distinguishable: for $i < j$, append $1^{i+4}$. Then $0^i1^{i+4}$ has difference $4$ (accepted) while $0^j1^{i+4}$ has difference $|j - i - 4|$, which is $> 4$ once $j > i + 8$; choosing $0^{9k}$ gives infinitely many classes. Infinitely many Myhill–Nerode classes $\\Rightarrow$ not regular."
+          "title": "(B)",
+          "body": "At every moment the difference is between $-2$ and $2$. Five states and one for errors are enough. Regular."
+        },
+        {
+          "title": "(D)",
+          "body": "Remember both numbers modulo $7$ and modulo $5$: $35$ states. Regular."
+        },
+        {
+          "title": "(C)",
+          "body": "Here only the difference at the **end** is limited. In between it can be as large as we like, and it must be remembered exactly. Not regular."
+        },
+        {
+          "title": "Answer",
+          "body": "Option (C). Compare (B) and (C): \"for every prefix\" makes all the difference."
         }
       ],
       "answer": {
@@ -1678,12 +1814,20 @@
       ],
       "steps": [
         {
-          "title": "DHAM₃ is NP-hard",
-          "body": "Reduce general Hamiltonian cycle (NP-complete): replace each vertex $v$ by a path $v_{in} - v_{mid} - v_{out}$ and each edge $\\{u,v\\}$ by edges $u_{out}v_{in}$ and $v_{out}u_{in}$. The new graph has $3|V|$ vertices, and it has a Hamiltonian cycle iff the original does (every cycle must traverse each 3-vertex path end to end). So $DHAM_3$ is NP-hard."
+          "title": "DHAM3: is it still hard?",
+          "body": "Take any graph and replace each vertex by a path of three vertices. Now the number of vertices is divisible by $3$, and there is a Hamiltonian cycle exactly when there was one before. So the general problem can be reduced to it: NP-hard."
         },
         {
-          "title": "SHAM₃ is NP-hard",
-          "body": "Any algorithm that finds a Hamiltonian cycle also decides whether one exists, so $DHAM_3 \\le_p SHAM_3$; hence $SHAM_3$ is NP-hard too."
+          "title": "SHAM3",
+          "body": "Who can **find** a cycle also knows whether there is one. So it is at least as hard: NP-hard."
+        },
+        {
+          "title": "Answer",
+          "body": "Both: option (A)."
+        },
+        {
+          "title": "Remark",
+          "body": "\"Divisible by 3\" looks like an easier case, but it does not help at all."
         }
       ],
       "answer": {
@@ -1788,12 +1932,20 @@
       ],
       "steps": [
         {
-          "title": "Check (A), (C), (D)",
-          "body": "- (A) DCFL $\\cap$ regular is a DCFL (product of DPDA with DFA) — true.\n- (C) $L_1 \\cup L_2$: both are CFLs and CFLs are closed under union — true.\n- (D) $L_1 \\cap L_2$ is recursive; recursive $\\cap$ RE is RE — true."
+          "title": "(A) and (C)",
+          "body": "A deterministic pushdown automaton and a finite automaton can run side by side, so (A) is true. The union of two context-free languages is context-free, so (C) is true."
         },
         {
-          "title": "Refute (B)",
-          "body": "Take $L_1 = \\Sigma^*$ (regular). Then $L_3 \\cap L_1 = L_3$, which is RE but **not** recursive. So (B) is false."
+          "title": "(D)",
+          "body": "$L_1 \\cap L_2$ can be decided. Then run the machine for $L_3$: the result is recursively enumerable. True."
+        },
+        {
+          "title": "(B)",
+          "body": "Let $L_1$ be all strings. Then $L_3 \\cap L_1 = L_3$, which is not recursive. False."
+        },
+        {
+          "title": "Answer",
+          "body": "Option (B)."
         }
       ],
       "answer": {
@@ -2915,12 +3067,20 @@
       ],
       "steps": [
         {
-          "title": "Required mask",
-          "body": "`temp = reg & mask` is non-zero iff some bit set in `mask` is also set in `reg`. To depend on bit `pos` only, `mask` must be $2^{pos}$, i.e. `0x1 << pos`."
+          "title": "What we want",
+          "body": "`reg & mask` must be non-zero exactly when bit `pos` of `reg` is $1$."
         },
         {
-          "title": "Check example",
-          "body": "`pos = 3`: `mask = 0b1000`. For `reg = 0b1010`, `temp = 0b1000 ≠ 0` → branch (bit 3 is 1). For `reg = 0b0111`, `temp = 0` → no branch."
+          "title": "So the mask",
+          "body": "It must have a $1$ at place `pos` and $0$ everywhere else. Take the number $1$ and move it to the left by `pos` places: `0x1 << pos`."
+        },
+        {
+          "title": "Check",
+          "body": "`pos = 3`: the mask is `1000`. With `reg = 1010` the result is `1000`, so we branch. With `reg = 0111` it is $0$, so we do not."
+        },
+        {
+          "title": "Answer",
+          "body": "Option (A)."
         }
       ],
       "answer": {
@@ -2962,12 +3122,20 @@
       ],
       "steps": [
         {
-          "title": "Bandwidth–delay product",
-          "body": "$128\\,\\text{kbps} \\times 80\\,\\text{ms} = 128000 \\times 0.08 = 10240$ bits $= 10240 / 8 = 1280$ bytes."
+          "title": "What \"optimal window\" means",
+          "body": "The sender should have enough packets to keep sending until the first acknowledgement returns. So the window must cover the data sent in one round trip."
         },
         {
-          "title": "Window in packets",
-          "body": "$1280 / 32 = 40$ packets."
+          "title": "Data in one round trip",
+          "body": "$128$ kbps $\\times\\ 80$ ms $= 128000 \\times 0.08 = 10240$ bits $= 1280$ bytes."
+        },
+        {
+          "title": "Convert to packets",
+          "body": "Each packet is $32$ bytes: $1280 / 32 = 40$ packets, option (B)."
+        },
+        {
+          "title": "Common slip",
+          "body": "The $80$ ms is already the round trip delay, so do not double it. Doubling gives $80$."
         }
       ],
       "answer": {
@@ -3421,12 +3589,16 @@
       ],
       "steps": [
         {
-          "title": "Translate each term",
-          "body": "$x_i \\wedge \\lnot y_i = 1 \\iff i \\in X - Y$, and $\\lnot x_i \\wedge y_i = 1 \\iff i \\in Y - X$."
+          "title": "First part",
+          "body": "`x[i] ^ ~y[i]` (\"and\", \"not\") is true when $i$ is in $X$ but not in $Y$: this is $X - Y$."
+        },
+        {
+          "title": "Second part",
+          "body": "`~x[i] ^ y[i]` is true when $i$ is in $Y$ but not in $X$: this is $Y - X$."
         },
         {
           "title": "Combine",
-          "body": "OR of the two: $i \\in Z \\iff i \\in (X - Y) \\cup (Y - X)$, the symmetric difference."
+          "body": "`V` means \"or\", which is a union: $Z = (X - Y) \\cup (Y - X)$, option (D). These are the elements in exactly one of the two sets."
         }
       ],
       "answer": {
@@ -3468,12 +3640,20 @@
       ],
       "steps": [
         {
-          "title": "Change variable",
-          "body": "Let $n = 2^m$, $S(m) = T(2^m)$. Then $\\sqrt{n} = 2^{m/2}$ and $S(m) = 2S(m/2) + 1$."
+          "title": "Remove the square root",
+          "body": "Put $n = 2^m$. Then $\\sqrt n = 2^{m/2}$. With $S(m) = T(2^m)$ the recurrence becomes $S(m) = 2S(m/2) + 1$."
         },
         {
-          "title": "Solve",
-          "body": "$a = 2, b = 2$: $m^{\\log_2 2} = m$ dominates $f(m) = 1$, so $S(m) = \\Theta(m)$. Hence $T(n) = \\Theta(\\log n)$."
+          "title": "Solve it",
+          "body": "The levels cost $1, 2, 4, \\dots$ and there are about $\\log_2 m$ of them, so the last level, about $m$, decides: $S(m) = \\Theta(m)$."
+        },
+        {
+          "title": "Go back to n",
+          "body": "$m = \\log_2 n$, so $T(n) = \\Theta(\\log n)$: option (B)."
+        },
+        {
+          "title": "Compare",
+          "body": "With one recursive call instead of two the answer would be $\\Theta(\\log\\log n)$, option (A)."
         }
       ],
       "answer": {
@@ -3516,12 +3696,20 @@
       ],
       "steps": [
         {
-          "title": "Recurrence",
-          "body": "$T(n) = 2T(n/2) + O(n)$ (median finding $O(n)$ + partitioning $O(n)$)."
+          "title": "Cost of one call",
+          "body": "Finding the median takes $O(n)$ and partitioning around it takes $O(n)$."
+        },
+        {
+          "title": "What the median gives",
+          "body": "It splits the array into two halves every time: $$T(n) = 2T(n/2) + \\Theta(n)$$"
         },
         {
           "title": "Solve",
-          "body": "Master theorem case 2: $T(n) = \\Theta(n \\log n)$, in the worst case too."
+          "body": "There are about $\\log_2 n$ levels and each costs $\\Theta(n)$ in total, so $T(n) = \\Theta(n \\log n)$, option (B)."
+        },
+        {
+          "title": "Remark",
+          "body": "This holds even in the worst case, because the split can never be uneven."
         }
       ],
       "answer": {
@@ -3617,12 +3805,24 @@
       ],
       "steps": [
         {
-          "title": "Reduce to equal prefix values",
-          "body": "Let $D_0 = 0$, $D_t = D_{t-1} + a_t - b_t$. Then $\\sum_{s=i}^{j} a_s = \\sum_{s=i}^{j} b_s \\iff D_j = D_{i-1}$."
+          "title": "Turn it into one sequence",
+          "body": "Let $D_t$ be the sum of $a_1 - b_1, \\dots, a_t - b_t$, with $D_0 = 0$. The two sums from $i$ to $j$ are equal exactly when $D_j = D_{i-1}$."
         },
         {
-          "title": "Longest span",
-          "body": "For each value $v \\in [-n, n]$ store the first $t$ with $D_t = v$ in an array of size $2n+1$. Scanning $t = 0..n$, the best span ending at $t$ is $t - \\text{first}[D_t]$; keep the maximum. One pass: $\\Theta(n)$ time, $\\Theta(n)$ space."
+          "title": "New question",
+          "body": "Which two equal values of $D$ are farthest apart?"
+        },
+        {
+          "title": "One pass",
+          "body": "$D$ is always between $-n$ and $n$. Keep an array with the **first** place of each value. When a value comes again, compare the distance with the best so far."
+        },
+        {
+          "title": "Cost",
+          "body": "One pass over $n$ elements and an array of $2n + 1$ places: $\\Theta(n)$ time and space."
+        },
+        {
+          "title": "Answer",
+          "body": "Option (C)."
         }
       ],
       "answer": {
@@ -3665,12 +3865,24 @@
       ],
       "steps": [
         {
-          "title": "Statement S1: aliasing counterexample",
-          "body": "Take $j = i + 2$ and $a[i+2] = 5$.\n\n- work1: $x = 5$, $a[j] = 6$ (this **is** $a[i+2]$), returns $a[i+2] - 3 = 3$.\n- work2: $t_2 = 5$, $a[j] = 6$, returns $t_2 - 3 = 2$.\n\nDifferent results, so the transformation is not valid: **S1 is false**."
+          "title": "What can go wrong",
+          "body": "`a[j]` and `a[i+2]` may be the **same** place, namely when $j = i + 2$."
+        },
+        {
+          "title": "Example",
+          "body": "Let `a[i+2]` be $5$ and $j = i + 2$. In both functions `a[j]` becomes $6$. work1 reads it again: $6 - 3 = 3$. work2 uses the old value: $5 - 3 = 2$."
+        },
+        {
+          "title": "Statement S1",
+          "body": "The results are different, so the change is not valid. False."
         },
         {
           "title": "Statement S2",
-          "body": "S2 claims the transformations *always* reduce CPU time. Introducing temporaries $t_1, t_2$ that stay live across the store adds register pressure, which can force spills (extra loads/stores), so the gain is not guaranteed. Moreover a transformation that changes results cannot be called an improvement. **S2 is false**."
+          "body": "It claims that it **always** gets faster. More variables may need more registers and then even cost time. False."
+        },
+        {
+          "title": "Answer",
+          "body": "Option (A)."
         }
       ],
       "answer": {
@@ -3873,12 +4085,20 @@
       ],
       "steps": [
         {
-          "title": "Parse",
-          "body": "S → E R. The first E derives just F → 2 (next token is `*`). R → * E {print *} R, and this E → F + E derives 3 + 4, then the last R → ε."
+          "title": "How the grammar groups the input",
+          "body": "$R \\to * E$: everything after the `*` is one $E$, and $E$ contains `3 + 4`. So the input is read as $2 * (3 + 4)$."
         },
         {
-          "title": "Run the actions in order",
-          "body": "1. F → id(2): print **2**\n2. Inside R, E → F + E: F → id(3) prints **3**, inner E → F → id(4) prints **4**, then the action after `F + E` prints **+**\n3. Back in R, after E: print **\\***\n\nOutput: `2 3 4 + *`."
+          "title": "When things are printed",
+          "body": "A number is printed when it is read. An operator is printed **after** its right side is finished."
+        },
+        {
+          "title": "Run it",
+          "body": "`2`, then inside $E$: `3`, `4`, `+`, and at last `*`."
+        },
+        {
+          "title": "Answer",
+          "body": "`2 3 4 + *`, option (D). Here `+` binds more tightly than `*`, unlike in normal arithmetic."
         }
       ],
       "answer": {
@@ -3922,12 +4142,24 @@
       ],
       "steps": [
         {
-          "title": "Present opportunities",
-          "body": "- `i % 2` and `5*i` do not change in the inner j-loop → **loop-invariant** (A true).\n- `4*j` is computed twice → **common subexpression** (B true).\n- `4*j` and `5*i` can be turned into running additions (+4 / +5 per iteration) → **strength reduction** (C true)."
+          "title": "(A)",
+          "body": "`i % 2` and `5*i` do not change in the inner loop. They can be moved out. True."
         },
         {
-          "title": "Dead code?",
-          "body": "Every statement updates `x` or `y`, and nothing is unreachable or unused within this segment, so there is no dead code to eliminate. **D is false.**"
+          "title": "(B)",
+          "body": "`4*j` is calculated twice. True."
+        },
+        {
+          "title": "(C)",
+          "body": "`4*j` can be replaced by adding $4$ each time. True."
+        },
+        {
+          "title": "(D)",
+          "body": "Dead code would be something whose result is never used. Here every line changes `x` or `y`. False."
+        },
+        {
+          "title": "Answer",
+          "body": "Option (D)."
         }
       ],
       "answer": {
@@ -4022,12 +4254,16 @@
       ],
       "steps": [
         {
-          "title": "VPN size",
-          "body": "Page $= 4\\text{ KB} = 2^{12}$ B → offset 12 bits; VPN $= 32 - 12 = 20$ bits."
+          "title": "Virtual page number",
+          "body": "A page has $4$ KB $= 2^{12}$ bytes, so $12$ bits are the offset and $32 - 12 = 20$ bits are the page number."
         },
         {
-          "title": "Index and tag",
-          "body": "Sets $= 128 / 4 = 32 = 2^5$ → 5 index bits. Tag $= 20 - 5 = 15$ bits."
+          "title": "Set index",
+          "body": "The TLB has $128 / 4 = 32 = 2^5$ sets, so $5$ of these bits choose the set."
+        },
+        {
+          "title": "Tag",
+          "body": "The remaining bits are stored to recognise the page: $20 - 5 = 15$ bits, option (C)."
         }
       ],
       "answer": {
@@ -4070,12 +4306,20 @@
       ],
       "steps": [
         {
-          "title": "What is lost",
-          "body": "Without address translation every process uses physical addresses directly: no separate address spaces, no page-level protection, no easy relocation or sharing. Multiple users/processes can no longer be isolated and placed efficiently → (A)."
+          "title": "What virtual memory is good for",
+          "body": "Not only for programs that are too large. It also gives each process its **own** address space and protects them from each other."
         },
         {
-          "title": "The other options",
-          "body": "Cache organisation and CPU scheduling do not depend on having virtual memory. Some hardware support (e.g. protection/relocation registers) would still be needed to isolate processes, so (C) is not a valid conclusion."
+          "title": "What is lost",
+          "body": "Without it, all programs share the same addresses. Several users are hard to separate and hard to place in memory. So (A)."
+        },
+        {
+          "title": "The others",
+          "body": "The cache (B) and CPU scheduling (D) do not become better. Some hardware for protection is still needed (C)."
+        },
+        {
+          "title": "Answer",
+          "body": "Option (A)."
         }
       ],
       "answer": {
@@ -4532,12 +4776,20 @@
       ],
       "steps": [
         {
-          "title": "Count rows per query",
-          "body": "Let a paying student $s$ be enrolled in $k_s\\ge1$ courses.\n\n| Query | rows for $s$ |\n|---|---|\n| Query1 (`enrolled` filtered by `IN paid`) | $k_s$ |\n| Query2 (`paid` filtered by `IN enrolled`) | 1 |\n| Query3 (join on student) | $k_s\\cdot1=k_s$ |\n| Query4 (`paid` filtered by `EXISTS enrolled`) | 1 |"
+          "title": "One student, k courses",
+          "body": "Suppose a student has paid and is enrolled in $k$ courses. How often does the student appear?"
+        },
+        {
+          "title": "Count",
+          "body": "- Query1 goes through `enrolled`: $k$ times\n- Query2 goes through `paid`: once\n- Query3, a join: $k$ times\n- Query4 goes through `paid`: once"
         },
         {
           "title": "Compare",
-          "body": "Query2 and Query4 always give the same set (one row per paying, enrolled student). With a student enrolled in 2 courses, Query1 gives that student twice and Query2 once — so Query1 and Query2 can differ. This is statement **B**."
+          "body": "Query2 and Query4 are always the same. With $k = 2$ Query1 gives two rows and Query2 only one, so these can differ."
+        },
+        {
+          "title": "Answer",
+          "body": "Option (B)."
         }
       ],
       "answer": {
@@ -4686,12 +4938,20 @@
       ],
       "steps": [
         {
-          "title": "Sets with at least 2 elements have a neighbour",
-          "body": "If $|S|\\ge3$, pick a 2-subset $P\\subset S$: $P\\ne S$ and $S\\cap P=P$ has 2 elements. If $|S|=2$, take $T=S\\cup\\{x\\}$ with $x\\notin S$ (possible as $n\\ge6$): $S\\cap T=S$. So degree $>0$."
+          "title": "Small sets",
+          "body": "The empty set and the sets with one element can share at most one element with any set. They have no neighbour: $1 + n$ vertices."
         },
         {
-          "title": "Count isolated vertices",
-          "body": "Sets with 0 or 1 element intersect every set in at most 1 element, so they are isolated: $\\binom n0+\\binom n1=1+n$."
+          "title": "Sets with two elements",
+          "body": "Add one more element to get another set. The two share exactly two elements. So there is a neighbour."
+        },
+        {
+          "title": "Larger sets",
+          "body": "Take any two elements of the set as a new set. They share exactly these two. So there is a neighbour."
+        },
+        {
+          "title": "Answer",
+          "body": "$n + 1$, option (C)."
         }
       ],
       "answer": {
@@ -4733,12 +4993,20 @@
       ],
       "steps": [
         {
-          "title": "Degree formula",
-          "body": "Choose the 2 common elements: $\\binom k2$ ways; the other $n-k$ elements may be in $T$ or not: $2^{n-k}$. So $f(k)=\\binom k2 2^{n-k}$."
+          "title": "Degree of a set with k elements",
+          "body": "Choose the two common elements: $\\binom k2$ ways. The $n - k$ elements outside may be there or not: $2^{n-k}$ ways. Together $\\binom k2 2^{n-k}$."
         },
         {
-          "title": "Compare $k$",
-          "body": "$f(2)=2^{n-2}$ (less 1), $f(3)=3\\cdot2^{n-3}$, $f(4)=6\\cdot2^{n-4}=3\\cdot2^{n-3}$, $f(5)=10\\cdot2^{n-5}=2.5\\cdot2^{n-3}$.\n\nRatio $\\dfrac{f(k+1)}{f(k)}=\\dfrac{k+1}{2(k-1)}$, which is $\\ge1$ only for $k\\le3$, so the maximum is $f(3)=f(4)=3\\cdot2^{n-3}$."
+          "title": "Try different k",
+          "body": "- $k = 2$: $1 \\cdot 2^{n-2} = 2 \\cdot 2^{n-3}$\n- $k = 3$: $3 \\cdot 2^{n-3}$\n- $k = 4$: $6 \\cdot 2^{n-4} = 3 \\cdot 2^{n-3}$\n- $k = 5$: $10 \\cdot 2^{n-5} = 2.5 \\cdot 2^{n-3}$"
+        },
+        {
+          "title": "And then?",
+          "body": "From here on it gets smaller and smaller, because the power of two is halved each time and $\\binom k2$ grows more slowly."
+        },
+        {
+          "title": "Answer",
+          "body": "$3 \\times 2^{n-3}$, option (C)."
         }
       ],
       "answer": {
@@ -4833,12 +5101,16 @@
       "given": "| | value |\n|---|---|\n| cache | 32 KB, block 32 B |\n| address | 32 bits |\n| 2-to-1 MUX | 0.6 ns |\n| $k$-bit comparator | $k/10$ ns |",
       "steps": [
         {
-          "title": "Address split",
-          "body": "Blocks $=32\\text{K}/32=1024$; sets $=1024/2=512=2^9$. Offset $=\\log_2 32=5$ bits, index $=9$ bits, tag $=32-9-5=18$ bits."
+          "title": "What a hit needs",
+          "body": "The tag must be compared, and then the multiplexer must pick the right one of the two ways."
         },
         {
-          "title": "Latency",
-          "body": "$h_1=\\dfrac{18}{10}+0.6=1.8+0.6=2.4$ ns (comparator, then the 2-to-1 MUX picks the hitting way)."
+          "title": "Tag length",
+          "body": "Offset: $5$ bits. Sets: $32$ KB $/\\ (2 \\times 32$ B$) = 512 = 2^9$, so $9$ bits. Tag: $32 - 9 - 5 = 18$ bits."
+        },
+        {
+          "title": "Time",
+          "body": "Comparator: $\\frac{18}{10} = 1.8$ ns. Multiplexer: $0.6$ ns. Together $h_1 = 2.4$ ns, option (A)."
         }
       ],
       "answer": {
@@ -4882,12 +5154,16 @@
       "given": "| | value |\n|---|---|\n| cache | 32 KB, block 32 B |\n| address | 32 bits |\n| 2-to-1 MUX | 0.6 ns |\n| $k$-bit comparator | $k/10$ ns |",
       "steps": [
         {
-          "title": "Address split",
-          "body": "Lines $=32\\text{K}/32=1024=2^{10}$: index 10 bits, offset 5 bits, tag $=32-10-5=17$ bits."
+          "title": "Lines in the cache",
+          "body": "$\\frac{32 \\text{ KB}}{32 \\text{ B}} = \\frac{2^{15}}{2^5} = 2^{10} = 1024$ lines."
         },
         {
-          "title": "Latency",
-          "body": "$h_2=\\dfrac{17}{10}=1.7$ ns."
+          "title": "Split the 32-bit address",
+          "body": "Offset $5$ bits, index $10$ bits, so the tag is $32 - 10 - 5 = 17$ bits."
+        },
+        {
+          "title": "Hit latency",
+          "body": "Only one block can match, so there is one $17$-bit comparison and no multiplexer: $h_2 = \\frac{17}{10} = 1.7$ ns, option (D)."
         }
       ],
       "answer": {
@@ -4930,12 +5206,12 @@
       ],
       "steps": [
         {
-          "title": "Parent–child positions",
-          "body": "$a[0]$ has children $a[1..3]$; $a[1]$ has children $a[4..6]$. With 6 elements only $a[0]$ and $a[1]$ have children."
+          "title": "Who are the children?",
+          "body": "$a[1], a[2], a[3]$ are the children of $a[0]$. $a[4], a[5], a[6]$ are the children of $a[1]$."
         },
         {
-          "title": "Check options",
-          "body": "A: $a[0]=1<3$ — fails.\n\nB: $a[1]=6$ has child $a[4]=8>6$ — fails.\n\nC: $a[1]=3$ has child $a[4]=5>3$ — fails.\n\nD: $9\\ge5,6,8$ and $a[1]=5\\ge a[4]=3,\\ a[5]=1$ — **valid**.",
+          "title": "Test the options",
+          "body": "(A): the root $1$ is not the largest. (B): $a[1] = 6$ has the child $8$. (C): $a[1] = 3$ has the child $5$. All fail.",
           "scene": {
             "kind": "tree",
             "root": {
@@ -4961,6 +5237,14 @@
               ]
             }
           }
+        },
+        {
+          "title": "(D)",
+          "body": "$9$ is larger than $5, 6, 8$, and $a[1] = 5$ is larger than $3$ and $1$. It is a heap."
+        },
+        {
+          "title": "Answer",
+          "body": "Option (D)."
         }
       ],
       "answer": {
@@ -5302,12 +5586,20 @@
       ],
       "steps": [
         {
-          "title": "Fast process re-enters",
-          "body": "$P_1,P_2,P_3$ arrive: process_arrived $=3$, all exit line 4. $P_1$ leaves (process_left $=1$) and immediately calls the next barrier: line 2 makes process_arrived $=4$."
+          "title": "What is critical",
+          "body": "One process leaves the barrier and comes to the next one at once, while the others have not left yet."
         },
         {
-          "title": "Everyone gets stuck",
-          "body": "If $P_3$ has not yet passed line 4, it now sees $4\\ne3$ and spins forever. Otherwise $P_3$ reaches line 8 and resets process_arrived $=0$, erasing $P_1$'s arrival; in the second barrier the count reaches only 2, so all wait forever. Either way: **deadlock** with two invocations in immediate succession (B)."
+          "title": "Follow it",
+          "body": "All three have arrived: the counter is $3$. $P_1$ leaves and enters the next barrier: the counter becomes $4$. $P_3$, still waiting for \"$= 3$\", sees $4$ and waits for ever."
+        },
+        {
+          "title": "Or like this",
+          "body": "$P_3$ gets out and sets the counter to $0$. Then the new arrival of $P_1$ is lost, and the next barrier never reaches $3$."
+        },
+        {
+          "title": "Answer",
+          "body": "A deadlock with two barriers right after each other: option (B)."
         }
       ],
       "answer": {
@@ -5349,12 +5641,28 @@
       ],
       "steps": [
         {
-          "title": "Fix B",
-          "body": "Waiting at the start until process_arrived $=0$ means no process can increment process_arrived for the new barrier until the last leaver has executed lines 8–9. The two barrier instances can no longer overlap."
+          "title": "What must be prevented",
+          "body": "Nobody may enter the next barrier while others are still leaving the last one."
         },
         {
-          "title": "Why the others fail",
-          "body": "A: decrementing on exit makes process_arrived $=2$ while others may still be spinning on `!= 3` — they hang. C: disabling context switches while spinning at line 4 hangs a uniprocessor. D: a private process_left never reaches 3 across processes, so nothing is reset."
+          "title": "(B)",
+          "body": "At the entrance one waits until `process_arrived` is $0$ again. This happens only when the last one has left. Right."
+        },
+        {
+          "title": "(A)",
+          "body": "If each one lowers the counter on leaving, it falls to $2$ while others are still waiting for $3$. They hang."
+        },
+        {
+          "title": "(C)",
+          "body": "On one processor the waiting process would never let the others run."
+        },
+        {
+          "title": "(D)",
+          "body": "If each has its own `process_left`, it never reaches $3$, and nothing is set back."
+        },
+        {
+          "title": "Answer",
+          "body": "Option (B)."
         }
       ],
       "answer": {
@@ -5397,12 +5705,20 @@
       ],
       "steps": [
         {
-          "title": "Elements per block",
-          "body": "$128/8=16$ elements per block."
+          "title": "Elements in one block",
+          "body": "A block has $128$ bytes and an element has $8$: $128 / 8 = 16$ elements."
         },
         {
-          "title": "Count misses",
-          "body": "Total elements $=512\\times512=262144$. Sequential access misses once per block: $M_1=262144/16=16384$."
+          "title": "How P1 reads the array",
+          "body": "C stores a matrix row by row, and P1 also reads it row by row (`j` changes fastest). So it reads memory in order."
+        },
+        {
+          "title": "Misses per block",
+          "body": "The first element of a block misses and brings in all $16$; the next $15$ hit. So there is one miss per block."
+        },
+        {
+          "title": "Count the blocks",
+          "body": "$\\dfrac{512 \\times 512}{16} = \\dfrac{262144}{16} = 16384$ misses, option (C)."
         }
       ],
       "answer": {
@@ -5766,12 +6082,24 @@
       ],
       "steps": [
         {
-          "title": "Hosts toward the root",
-          "body": "H1, H2 (LAN on B1 port 1) and H3, H4 (LAN on B1 port 2) are reached through B1, i.e. via B3's root port **3**. Port 4 is blocked, so H1, H2 are not on port 4."
+          "title": "What the table says",
+          "body": "For every host: through which port of B3 it is reached in the spanning tree."
         },
         {
-          "title": "Hosts below",
-          "body": "Port 1 → LAN(H5,H6) and, through B4, LAN(H9,H10).\n\nPort 2 → LAN(H7,H8) and, through B2, LAN(H11,H12).\n\nTable: {H1–H4} → 3, {H5, H6, H9, H10} → 1, {H7, H8, H11, H12} → 2 — option **A**."
+          "title": "Towards the root",
+          "body": "H1, H2, H3 and H4 lie on the other side of the root bridge B1. They are reached through port $3$. Port $4$ is blocked."
+        },
+        {
+          "title": "Port 1",
+          "body": "The LAN with H5, H6, and behind it, through B4, the one with H9, H10."
+        },
+        {
+          "title": "Port 2",
+          "body": "The LAN with H7, H8, and behind it, through B2, the one with H11, H12."
+        },
+        {
+          "title": "Answer",
+          "body": "Option (A)."
         }
       ],
       "answer": {
@@ -5813,12 +6141,28 @@
       ],
       "steps": [
         {
-          "title": "Grammar D",
-          "body": "$C\\Rightarrow^* a^kb^k$, $A\\Rightarrow^* a^p$ ($p\\ge1$), $B\\Rightarrow^* b^q$ ($q\\ge1$). $AC=a^{p+k}b^k$ (more $a$'s), $CB=a^kb^{k+q}$ (more $b$'s). Together exactly $\\{a^ib^j: i\\ne j\\}$."
+          "title": "What must not happen",
+          "body": "The grammar must never make a word with as many $a$ as $b$. And it must make all the others."
         },
         {
-          "title": "Counter-examples for the rest",
-          "body": "A: $A\\Rightarrow a$, $C\\Rightarrow b$ gives $AC=ab$ ($i=j$).\n\nB: $S\\Rightarrow aS\\Rightarrow ab$ ($i=j$).\n\nC: $A,C\\Rightarrow\\varepsilon$ gives $\\varepsilon$ ($i=j=0$)."
+          "title": "(A)",
+          "body": "$A \\to a$ and $C \\to b$ give $ab$. Out."
+        },
+        {
+          "title": "(B)",
+          "body": "$S \\to aS \\to ab$. Out."
+        },
+        {
+          "title": "(C)",
+          "body": "$A$ and $C$ both vanish: the empty word, with $0 = 0$. Out."
+        },
+        {
+          "title": "(D)",
+          "body": "$C$ makes equally many. $A$ adds at least one $a$, or $B$ adds at least one $b$. So exactly the words with $i \\ne j$."
+        },
+        {
+          "title": "Answer",
+          "body": "Option (D)."
         }
       ],
       "answer": {
@@ -5860,12 +6204,24 @@
       ],
       "steps": [
         {
-          "title": "Case $l>m$",
-          "body": "$S\\to AC$: 1 step. $C\\to aCb$ $m$ times then $C\\to\\varepsilon$: $m+1$ steps. $A$ must give $a^{l-m}$: $(l-m-1)$ times $A\\to aA$ then $A\\to a$: $l-m$ steps.\n\nTotal $=1+(m+1)+(l-m)=l+2$."
+          "title": "Case l > m",
+          "body": "- $S \\to AC$: $1$ step\n- $C$ makes $a^m b^m$ and then vanishes: $m + 1$ steps\n- $A$ makes the other $l - m$ letters $a$: $l - m$ steps"
         },
         {
-          "title": "Case $l<m$ and result",
-          "body": "Symmetric with $S\\to CB$: total $m+2$. Hence the length is $\\max(l,m)+2$.\n\nCheck $a^2b$: $S\\Rightarrow AC\\Rightarrow AaCb\\Rightarrow Aab\\Rightarrow aab$ — 4 steps $=2+2$."
+          "title": "Add",
+          "body": "$1 + (m + 1) + (l - m) = l + 2$."
+        },
+        {
+          "title": "Case l < m",
+          "body": "The same with $B$ in place of $A$: $m + 2$."
+        },
+        {
+          "title": "Answer",
+          "body": "$\\max(l, m) + 2$, option (A)."
+        },
+        {
+          "title": "Check",
+          "body": "$aab$: $S \\Rightarrow AC \\Rightarrow AaCb \\Rightarrow Aab \\Rightarrow aab$ has $4$ steps, and $2 + 2 = 4$."
         }
       ],
       "answer": {

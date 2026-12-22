@@ -136,9 +136,9 @@ assert qs["cse-1995-a-7"]["answer"] == "A"   # segment table too large for one p
 assert qs["cse-2002-a-45"]["answer"] == "B"  # run-time search path
 assert qs["cse-2003-cs-76"]["answer"] == "C" # NOT an advantage: faster startup
 assert qs["it-2006-cs-56"]["answer"] == "B" and S_e < P_e < T_e
-# cse-1994-a-21: stored key is C, but the verified solution argues B (matchesKey
-# false, needsReview) — recorded in _errata/os.md; not edited here.
-assert qs["cse-1994-a-21"]["answer"] == "C" and qs["cse-1994-a-21"].get("needsReview") is True
+# cse-1994-a-21: the key was C and is now B, as derived here; still marked for
+# review because published answers differ — recorded in _errata/os.md.
+assert qs["cse-1994-a-21"]["answer"] == "B" and qs["cse-1994-a-21"].get("needsReview") is True
 
 # ── Practice answers ─────────────────────────────────────────────────────────
 P = {q["id"][-3:]: q for q in json.loads((CONTENT / "05-memory-management" / "practice.json").read_text())

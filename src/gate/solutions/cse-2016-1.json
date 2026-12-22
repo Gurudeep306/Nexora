@@ -10,12 +10,16 @@
       ],
       "steps": [
         {
-          "title": "Negation is built into \"until\"",
-          "body": "\"I will not leave **until** X happens\" already contains the negative idea. Adding \"does not / doesn't\" after *until* creates a double negative, so A and B are wrong."
+          "title": "until is already negative",
+          "body": "\"I will not leave until X happens.\" After \"until\" we do not say \"not\" again. So (A) and (B) are wrong."
         },
         {
-          "title": "Agreement",
-          "body": "The subject *the minister* is third-person singular, so the present-tense verb is **meets**, not *meet*. C fails; D is correct."
+          "title": "Form of the verb",
+          "body": "\"The minister\" is one person: he or she **meets**, not *meet*. So (C) is wrong."
+        },
+        {
+          "title": "Answer",
+          "body": "Option (D)."
         }
       ],
       "answer": {
@@ -59,12 +63,16 @@
       ],
       "steps": [
         {
-          "title": "Meanings",
-          "body": "- **paraphrase**: a rewording of a text or speech\n- **paradox**: a self-contradictory but possibly true statement\n- **paradigm**: a model or pattern\n- **paraffin**: a waxy hydrocarbon / kerosene"
+          "title": "What the sentence asks for",
+          "body": "We need the word for saying or writing the same thing again in different words."
         },
         {
-          "title": "Pick",
-          "body": "A rewording of something written or spoken is a **paraphrase**."
+          "title": "Meaning of the words",
+          "body": "A *paraphrase* says the same thing in other words. A *paradox* seems to contradict itself. A *paradigm* is a model. *Paraffin* is a wax or a fuel."
+        },
+        {
+          "title": "Answer",
+          "body": "A rewording is a paraphrase: option (A)."
         }
       ],
       "answer": {
@@ -105,12 +113,16 @@
       ],
       "steps": [
         {
-          "title": "Literal reading fails",
-          "body": "There is no lever long enough and no place to set a fulcrum outside the world, so the claim cannot be meant literally."
+          "title": "Could he mean it exactly?",
+          "body": "No. There is no such lever and no place to rest it, so the sentence is not **literal**."
         },
         {
-          "title": "Classify",
-          "body": "It is a hyperbole illustrating the power of a lever, i.e. a **figurative** statement."
+          "title": "What he does mean",
+          "body": "It is a picture that shows how powerful a lever is. A statement that uses such an image is **figurative**."
+        },
+        {
+          "title": "Rule out the rest",
+          "body": "*Collateral* means \"on the side\" and a *figurine* is a small statue. Option (A)."
         }
       ],
       "answer": {
@@ -311,11 +323,15 @@
       "steps": [
         {
           "title": "What the passage claims",
-          "body": "Multiple languages (at least 17) on currency is presented as a very strong indicator of India's diversity."
+          "body": "At least seventeen languages on the notes are a very strong sign of India's diversity."
         },
         {
-          "title": "Test options",
-          "body": "\"At least seventeen\" does not mean exactly seventeen (A). The passage never says language is the *only* indicator (B) or talks about space on notes (C). D restates the claim."
+          "title": "Test the options",
+          "body": "(A) says *exactly* seventeen, but the passage says *at least*. (B) says it is the *only* sign. (C) speaks of the space on the notes, which is not the topic."
+        },
+        {
+          "title": "Answer",
+          "body": "(D) says the same as the passage in other words."
         }
       ],
       "answer": {
@@ -350,58 +366,63 @@
       "verification": "D is the only option that adds no information beyond the passage."
     },
     "cse-2016-1-ga-8": {
-      "approach": "Chain the \"always beats\" relations to rank the players; then check whether each conclusion is supported or overreaches.",
+      "approach": "Write down only what each statement guarantees. \"Can be logically inferred\" is strict: a conclusion that needs an extra assumption (for example, that beating is transitive) does not count.",
       "concepts": [
         "Logical deduction",
         "Ordering"
       ],
       "steps": [
         {
-          "title": "Chain",
-          "body": "I: P > Q (always); IV: Q > R (always); II: R > S (always). So the strength order is $P > Q > R > S$, with III adding that P beats S most of the time."
+          "title": "List the facts",
+          "body": "| Pair | What we know |\n|---|---|\n| P and Q | P always wins |\n| Q and R | Q always wins (R always loses to Q) |\n| R and S | R always wins |\n| P and S | S loses to P **only sometimes** |\n| P and R, Q and S | nothing is stated |"
         },
         {
-          "title": "Statement (i)",
-          "body": "P always beats Q, and is above R and S in the chain (beats S at least usually), so P is **likely** to beat all three — inferable."
+          "title": "Test (i): P is likely to beat all three",
+          "body": "Against Q, P always wins. Against R nothing is given; winning is not automatically transitive in a game. Against S, statement III says S loses to P only sometimes, so P does **not** usually beat S. So \"P is likely to beat all three\" does not follow."
         },
         {
-          "title": "Statement (ii)",
-          "body": "S loses only *sometimes* to P (so S sometimes beats P, the strongest player), and S's record against Q is never given. Calling S the **absolute** worst cannot be inferred."
+          "title": "Test (ii): S is the absolute worst player",
+          "body": "S always loses to R, but S loses to P, the player who always beats Q, only sometimes. The result of S against Q is not given. So S cannot be called the absolute worst."
+        },
+        {
+          "title": "Conclusion",
+          "body": "Neither statement can be inferred: option **(D)**."
         }
       ],
       "answer": {
-        "value": "(i) only",
+        "value": "Neither (i) nor (ii) — option **(D)**",
         "choice": [
-          "A"
+          "D"
         ],
         "matchesKey": true
       },
       "optionAnalysis": [
         {
           "option": "A",
-          "correct": true,
-          "reason": "(i) follows from the chain P > Q > R > S; (ii) does not."
+          "correct": false,
+          "reason": "(i) fails at S: \"S loses to P only sometimes\" means P does not usually beat S."
         },
         {
           "option": "B",
           "correct": false,
-          "reason": "(ii) cannot be inferred: S sometimes beats P and S vs Q is not stated."
+          "reason": "(ii) fails: S often does well against P, and S against Q is not given."
         },
         {
           "option": "C",
           "correct": false,
-          "reason": "Includes (ii), which is not supported."
+          "reason": "Neither statement is supported, so both together are not either."
         },
         {
           "option": "D",
-          "correct": false,
-          "reason": "(i) is supported by the hedged word \"likely\"."
+          "correct": true,
+          "reason": "Correct (official key): each conclusion needs something the statements do not say."
         }
       ],
       "pitfalls": [
-        "Treating \"likely\" in (i) and \"absolute\" in (ii) as equally strong claims."
+        "Reading \"S loses to P only sometimes\" as \"P usually beats S\". It says the opposite.",
+        "Chaining P > Q > R > S as if beating were always transitive; statement III shows it is not."
       ],
-      "verification": "Re-checked each statement against the four premises: (i) is backed by the chain and the hedge \"likely\"; (ii) needs S vs Q, which is never given."
+      "verification": "A case that fits all four statements and breaks both conclusions: P beats Q always, Q beats R always, R beats S always, and S beats P in 7 games out of 10. P is then not likely to beat S, and S beats a strong player often."
     },
     "cse-2016-1-ga-9": {
       "approach": "Factor theorem: $(x-a)$ is a factor iff $f(a)=0$. Test each root quickly.",
@@ -410,12 +431,16 @@
       ],
       "steps": [
         {
-          "title": "Test x − 1",
-          "body": "$f(1) = 2(1)^7 + 3(1) - 5 = 2 + 3 - 5 = 0$, so $(x-1)$ is a factor."
+          "title": "Factor theorem",
+          "body": "$(x - a)$ is a factor of $f(x)$ exactly when $f(a) = 0$."
         },
         {
-          "title": "Reject the others",
-          "body": "$f(-1) = -2 - 3 - 5 = -10 \\ne 0$. $f(5/2) = 2(2.5)^7 + 7.5 - 5 > 0$. For $x^3+8$, its real root $x=-2$ gives $f(-2) = 2(-128) - 6 - 5 = -267 \\ne 0$."
+          "title": "Test x − 1",
+          "body": "$f(1) = 2 + 3 - 5 = 0$. So $(x - 1)$ is a factor: option (B)."
+        },
+        {
+          "title": "Test the others",
+          "body": "$f(-1) = -2 - 3 - 5 = -10$. $f(2.5)$ is clearly positive. For $x^3 + 8$ use its root $-2$: $f(-2) = -256 - 6 - 5 = -267$. None is $0$."
         }
       ],
       "answer": {
@@ -594,12 +619,16 @@
       ],
       "steps": [
         {
-          "title": "Substitute",
-          "body": "Let $t = x-4$. Then $x\\to4 \\iff t\\to0$ and the limit becomes $\\displaystyle\\lim_{t\\to0}\\frac{\\sin t}{t}$."
+          "title": "Try substitution",
+          "body": "At $x = 4$ the expression is $\\frac00$, so it needs more work."
         },
         {
-          "title": "Evaluate",
-          "body": "This standard limit equals $1$ (or by L'Hôpital: $\\cos t/1 \\to 1$)."
+          "title": "Change the variable",
+          "body": "Let $t = x - 4$. When $x \\to 4$, $t \\to 0$, and the limit becomes $\\displaystyle\\lim_{t \\to 0} \\frac{\\sin t}{t}$."
+        },
+        {
+          "title": "Use the standard limit",
+          "body": "It equals $1$. L'Hôpital's rule agrees: $\\frac{\\cos t}{1} \\to 1$."
         }
       ],
       "answer": {
@@ -620,12 +649,16 @@
       ],
       "steps": [
         {
-          "title": "Integrate",
-          "body": "$\\displaystyle\\int_a^1 \\frac{1}{x^2}\\,dx = \\left[-\\frac1x\\right]_a^1 = -1 + \\frac1a = \\frac1a - 1$."
+          "title": "Property to use",
+          "body": "The total area under a probability density function is $1$."
         },
         {
-          "title": "Normalise",
-          "body": "$\\dfrac1a - 1 = 1 \\Rightarrow \\dfrac1a = 2 \\Rightarrow a = 0.5$."
+          "title": "Integrate",
+          "body": "$$\\int_a^1 \\frac{1}{x^2}\\,dx = \\left[-\\frac1x\\right]_a^1 = \\frac1a - 1$$"
+        },
+        {
+          "title": "Solve",
+          "body": "$\\frac1a - 1 = 1$, so $\\frac1a = 2$ and $a = 0.5$. It is less than $1$, so the interval makes sense."
         }
       ],
       "answer": {
@@ -643,12 +676,16 @@
       ],
       "steps": [
         {
-          "title": "Third eigenvalue",
-          "body": "The characteristic polynomial has real coefficients, so $2+i$ forces $2-i$. Eigenvalues: $2+i,\\ 2-i,\\ 3$."
+          "title": "Find the third eigenvalue",
+          "body": "$P$ is a real matrix, so complex eigenvalues come in conjugate pairs. With $2 + i$ there must also be $2 - i$. The eigenvalues are $2 + i$, $2 - i$ and $3$."
         },
         {
-          "title": "Determinant",
-          "body": "$\\det P = (2+i)(2-i)\\cdot 3 = (4 - i^2)\\cdot3 = (4+1)\\cdot3 = 15$."
+          "title": "Use the determinant fact",
+          "body": "The determinant is the product of all the eigenvalues."
+        },
+        {
+          "title": "Multiply",
+          "body": "$(2 + i)(2 - i) = 4 - i^2 = 5$, and $5 \\times 3 = 15$."
         }
       ],
       "answer": {
@@ -790,12 +827,16 @@
       ],
       "steps": [
         {
-          "title": "Words",
-          "body": "$4\\text{ GB} = 2^{32}$ bytes; words $= 2^{32}/2^1 = 2^{31}$."
+          "title": "Memory in bytes",
+          "body": "$4$ GB $= 2^{32}$ bytes."
         },
         {
-          "title": "Bits",
-          "body": "Distinct addresses needed $= 2^{31}$, so the address bus needs at least $\\log_2 2^{31} = 31$ bits."
+          "title": "Memory in words",
+          "body": "An address names a word of $2$ bytes, not a byte: $2^{32} / 2 = 2^{31}$ words."
+        },
+        {
+          "title": "Address bits",
+          "body": "$2^{31}$ different addresses need $31$ bits. Using $32$ would be right only for byte addressing."
         }
       ],
       "answer": {
@@ -815,12 +856,20 @@
       ],
       "steps": [
         {
-          "title": "Circular buffer",
-          "body": "ENQUEUE: `A[rear] = x; rear = (rear+1) % N`. DEQUEUE: `x = A[front]; front = (front+1) % N`."
+          "title": "The problem with a plain array",
+          "body": "If items were shifted after each removal, DEQUEUE would cost $O(n)$."
         },
         {
-          "title": "Cost",
-          "body": "Each is a constant number of operations, so both run in $O(1)$ worst case."
+          "title": "Use the array as a circle",
+          "body": "Keep two indexes, `front` and `rear`, and let them wrap round to $0$ at the end of the array."
+        },
+        {
+          "title": "Cost of each operation",
+          "body": "ENQUEUE stores at `rear` and moves `rear` by one. DEQUEUE reads at `front` and moves `front` by one. Both do a fixed number of steps."
+        },
+        {
+          "title": "Answer",
+          "body": "Both take $O(1)$ time: option (A)."
         }
       ],
       "answer": {
@@ -1090,11 +1139,15 @@
       "steps": [
         {
           "title": "Statement P",
-          "body": "Kruskal's algorithm depends only on the **sorted order** of edge weights. $w_1<w_2 \\iff w_1+c<w_2+c$, so the order — and hence the (unique, since weights are distinct) MST — is unchanged. Also every spanning tree has exactly $|V|-1$ edges, so every tree's weight rises by the same $(|V|-1)c$. **P is true.**"
+          "body": "Every spanning tree has $n - 1$ edges. So all of them become heavier by the **same** amount, and the lightest stays the lightest. True."
         },
         {
-          "title": "Statement Q — counter-example",
-          "body": "Let $A\\to B$ directly have weight $5$, and $A\\to C\\to B$ have weights $2+2=4$. Shortest path: $A\\,C\\,B$ (4). Add $c=2$: direct edge becomes $7$, two-edge path becomes $4+4=8$. Now the direct edge is shorter. **Q is false.**"
+          "title": "Statement Q",
+          "body": "Paths can have different numbers of edges. Example: $A$–$B$ directly $5$, over $C$ it is $2 + 2 = 4$. Add $2$ to each edge: directly $7$, over $C$ it is $8$. Now the other path is shorter. False."
+        },
+        {
+          "title": "Answer",
+          "body": "P only: option (A)."
         }
       ],
       "answer": {
@@ -1141,7 +1194,7 @@
       "steps": [
         {
           "title": "What mystery does",
-          "body": "Inside `mystery`, `ptra` and `ptrb` are **local copies** of the addresses passed in. Swapping them (via `temp`) exchanges the local copies only; there is no `*ptra = …` or `*ptrb = …`, so the pointed-to integers are never modified. The swap vanishes when the function returns.",
+          "body": "It gets copies of two addresses and exchanges these **copies**. The numbers in main are never touched. For that it would need `*ptra = ...`.",
           "scene": {
             "line": 9,
             "vars": {
@@ -1154,8 +1207,8 @@
           }
         },
         {
-          "title": "Trace main",
-          "body": "- Start: $a=2016,\\ b=0,\\ c=4,\\ d=42$.\n- `mystery(&a,&b)`: no change.\n- `if (a < c)` is $2016<4$ → false, so `mystery(&c,&a)` is skipped.\n- `mystery(&a,&d)`: no change.\n- `printf` prints $a = 2016$.",
+          "title": "Go through main",
+          "body": "`mystery(&a, &b)`: nothing changes. `a < c`: $2016 < 4$ is false. `mystery(&a, &d)`: nothing changes.",
           "scene": {
             "line": 13,
             "hl": [
@@ -1164,6 +1217,14 @@
             "output": "2016",
             "caption": "a < c is false; a is still 2016"
           }
+        },
+        {
+          "title": "Answer",
+          "body": "$2016$."
+        },
+        {
+          "title": "Compare",
+          "body": "With `int t = *ptra; *ptra = *ptrb; *ptrb = t;` the values would really be exchanged."
         }
       ],
       "answer": {
@@ -1198,12 +1259,20 @@
       ],
       "steps": [
         {
-          "title": "Derive any string",
-          "body": "For any $w=c_1c_2\\cdots c_k$ with $c_i\\in\\{a,b\\}$: apply $S\\to c_1S$, then $S\\to c_2S$, …, then $S\\to c_kS$, and finally $S\\to\\varepsilon$. So every string over $\\{a,b\\}$ (including $\\varepsilon$) is derived."
+          "title": "What each production does",
+          "body": "One writes an $a$, one writes a $b$, and one ends the word. After each letter we are free again."
         },
         {
-          "title": "Nothing else",
-          "body": "Every production emits only $a$ or $b$, so no other strings can appear. Hence $L(G)=\\{a,b\\}^*$ (it is the right-linear grammar of the regex $(a+b)^*$)."
+          "title": "So every word is possible",
+          "body": "For $aba$: $S \\Rightarrow aS \\Rightarrow abS \\Rightarrow abaS \\Rightarrow aba$."
+        },
+        {
+          "title": "Answer",
+          "body": "$\\{a, b\\}^*$, option (D)."
+        },
+        {
+          "title": "The others",
+          "body": "They all miss some words. $ba$, for example, is not in (A)."
         }
       ],
       "answer": {
@@ -1352,12 +1421,20 @@
       ],
       "steps": [
         {
-          "title": "Rename each definition",
-          "body": "```\nx1 = u - t;\ny1 = x1 * v;\nx2 = y1 + w;\ny2 = t - z;\ny3 = x2 * y2;\n```\nEach of the 5 assignments defines a new variable."
+          "title": "Rule",
+          "body": "In static single assignment form every variable gets a value only once. Each new assignment gets a new name."
+        },
+        {
+          "title": "Rename",
+          "body": "`x1 = u - t`, `y1 = x1 * v`, `x2 = y1 + w`, `y2 = t - z`, `y3 = x2 * y2`."
         },
         {
           "title": "Count",
-          "body": "Input (never assigned) variables: $u, t, v, w, z$ → 5. Defined variables: $x_1, y_1, x_2, y_2, y_3$ → 5. Total $=5+5=10$. None can be reused, because SSA forbids assigning a name twice."
+          "body": "New names: $x_1, y_1, x_2, y_2, y_3$ are $5$. Names that are only read: $u, t, v, w, z$ are $5$."
+        },
+        {
+          "title": "Answer",
+          "body": "$10$."
         }
       ],
       "answer": {
@@ -1380,12 +1457,20 @@
       ],
       "steps": [
         {
-          "title": "SRTF = SJF here",
-          "body": "All processes arrive at time 0, so no new arrival can preempt; SRTF just runs jobs in increasing burst order — i.e. non-preemptive SJF."
+          "title": "All come at the same time",
+          "body": "So no job is ever interrupted by a shorter new one. Shortest remaining time first simply takes the shortest job first."
         },
         {
-          "title": "Why SJF is optimal",
-          "body": "If jobs run in order $b_1,b_2,\\ldots,b_n$, total waiting time $=\\sum_{k}(n-k)\\,b_k$. The largest multiplier $(n-1)$ should go to the smallest burst; any out-of-order adjacent pair can be swapped to reduce the sum (exchange argument). So shortest-first minimises average waiting time."
+          "title": "Why this is best",
+          "body": "A job lets all those behind it wait. The first job counts for everybody, so it should be the shortest."
+        },
+        {
+          "title": "Small example",
+          "body": "Jobs of $1$ and $10$: short first gives the waiting times $0$ and $1$, long first gives $0$ and $10$."
+        },
+        {
+          "title": "Answer",
+          "body": "Option (A). (D) does the opposite."
         }
       ],
       "answer": {
@@ -1427,12 +1512,16 @@
       ],
       "steps": [
         {
-          "title": "Check each set for V and Y",
-          "body": "| Option | Contains V? | Contains Y? | Superkey? |\n|---|---|---|---|\n| VXYZ | yes | yes | yes |\n| VWXZ | yes | **no** | not guaranteed |\n| VWXY | yes | yes | yes |\n| VWXYZ | yes | yes | yes |"
+          "title": "What a superkey is",
+          "body": "Any set of attributes that contains a key. The key is $VY$, so the set must contain $V$ **and** $Y$."
         },
         {
-          "title": "Conclude",
-          "body": "VWXZ lacks Y. With only the primary key VY known, VWXZ is not known to determine Y, so it is the one that is NOT a superkey."
+          "title": "Test",
+          "body": "VXYZ, VWXY and VWXYZ contain both. VWXZ has no $Y$."
+        },
+        {
+          "title": "Answer",
+          "body": "VWXZ: option (B)."
         }
       ],
       "answer": {
@@ -1474,12 +1563,16 @@
       ],
       "steps": [
         {
-          "title": "Expand ACID",
-          "body": "**A**tomicity (all or nothing), **C**onsistency (valid state to valid state), **I**solation (concurrent transactions do not interfere), **D**urability (committed changes survive failures)."
+          "title": "What the letters mean",
+          "body": "- **A**tomicity: all or nothing\n- **C**onsistency: from one correct state to another\n- **I**solation: transactions do not disturb each other\n- **D**urability: what is finished stays, also after a crash"
         },
         {
-          "title": "Spot the odd one",
-          "body": "Deadlock-freedom is a property of a concurrency-control protocol (e.g. timestamp ordering), not an ACID property — 2PL, for instance, guarantees isolation but can deadlock."
+          "title": "The odd one",
+          "body": "The D stands for durability, not for deadlock-freedom. Two-phase locking, for example, gives isolation but can end in a deadlock."
+        },
+        {
+          "title": "Answer",
+          "body": "Option (D)."
         }
       ],
       "answer": {
@@ -1578,12 +1671,24 @@
       ],
       "steps": [
         {
-          "title": "What each protocol maps",
-          "body": "| Protocol | Maps |\n|---|---|\n| DNS | host name → IP address |\n| ARP | IP address → MAC address |\n| RARP | MAC address → IP address |\n| DHCP | allocates an IP address (plus mask, gateway, DNS) from a pool |"
+          "title": "DNS",
+          "body": "From a name to an IP address."
         },
         {
-          "title": "Conclude",
-          "body": "DHCP does not resolve an existing address of one form to another; it assigns configuration. So DHCP is the odd one out."
+          "title": "ARP",
+          "body": "From an IP address to a MAC address."
+        },
+        {
+          "title": "RARP",
+          "body": "From a MAC address to an IP address."
+        },
+        {
+          "title": "DHCP",
+          "body": "It **gives** a host an IP address and other settings from a pool. It does not turn one form of address into another."
+        },
+        {
+          "title": "Answer",
+          "body": "DHCP: option (C)."
         }
       ],
       "answer": {
@@ -1625,12 +1730,28 @@
       ],
       "steps": [
         {
-          "title": "Check each",
-          "body": "- **HTTP**: each request is independent; the server keeps no session state (cookies are an add-on) → stateless.\n- **FTP**: server remembers the logged-in user and current directory across commands → stateful.\n- **TCP**: transport layer, not application layer → excluded.\n- **POP3**: session moves through AUTHORIZATION → TRANSACTION → UPDATE states and tracks messages marked for deletion → stateful."
+          "title": "What stateful means",
+          "body": "The server remembers something from one command to the next."
         },
         {
-          "title": "Conclude",
-          "body": "Stateful application-layer protocols: (ii) FTP and (iv) POP3."
+          "title": "HTTP",
+          "body": "Each request stands alone. Stateless."
+        },
+        {
+          "title": "FTP",
+          "body": "It remembers who is logged in and in which directory. Stateful."
+        },
+        {
+          "title": "TCP",
+          "body": "It has a state, but it belongs to the **transport** layer. Out."
+        },
+        {
+          "title": "POP3",
+          "body": "It remembers the login and which mails are to be deleted. Stateful."
+        },
+        {
+          "title": "Answer",
+          "body": "(ii) and (iv): option (C)."
         }
       ],
       "answer": {
@@ -1672,12 +1793,16 @@
       ],
       "steps": [
         {
-          "title": "Factor",
-          "body": "$(x^3+x^4+\\cdots)^3=\\left(\\frac{x^3}{1-x}\\right)^3=x^9(1-x)^{-3}$. So we need the coefficient of $x^{12-9}=x^3$ in $(1-x)^{-3}$."
+          "title": "Take out the common factor",
+          "body": "Each bracket is $x^3(1 + x + x^2 + \\dots)$. The cube is $x^9(1 + x + x^2 + \\dots)^3$."
         },
         {
-          "title": "Coefficient",
-          "body": "$(1-x)^{-3}=\\sum_{k\\ge0}\\binom{k+2}{2}x^k$. For $k=3$: $\\binom{5}{2}=\\frac{5\\cdot4}{2}=10$."
+          "title": "What is left to find",
+          "body": "The coefficient of $x^{12 - 9} = x^3$ in $(1 + x + x^2 + \\dots)^3$."
+        },
+        {
+          "title": "Count",
+          "body": "It is the number of ways to write $3 = a + b + c$ with $a, b, c \\ge 0$: $\\binom{3 + 2}{2} = \\binom52 = 10$."
         }
       ],
       "answer": {
@@ -1753,11 +1878,19 @@
       "steps": [
         {
           "title": "One round",
-          "body": "$P(TH)=\\tfrac14$ (output Y), $P(HH\\text{ or }HT)=\\tfrac12$ (output N), $P(TT)=\\tfrac14$ (repeat)."
+          "body": "Each of the four results has probability $\\frac14$. TH gives Y. HH and HT give N. TT starts again."
         },
         {
-          "title": "Sum over rounds",
-          "body": "$P(Y)=\\tfrac14+\\tfrac14\\cdot\\tfrac14+\\left(\\tfrac14\\right)^2\\tfrac14+\\cdots=\\frac{1/4}{1-1/4}=\\frac{1}{3}\\approx 0.33$."
+          "title": "Write an equation",
+          "body": "Let $p$ be the probability of Y. Then $p = \\frac14 + \\frac14 p$: either Y at once, or TT and then the same situation again."
+        },
+        {
+          "title": "Solve",
+          "body": "$\\frac34 p = \\frac14$, so $p = \\frac13 \\approx 0.33$."
+        },
+        {
+          "title": "Quick check",
+          "body": "Only TH, HH and HT end the game. They are equally likely, and one of the three is Y."
         }
       ],
       "answer": {
@@ -1919,12 +2052,16 @@
       ],
       "steps": [
         {
-          "title": "Bytes per bus grant",
-          "body": "Count register $=16$ bits → at most $2^{16}=65536$ bytes (memory is byte addressable) per transfer before the count must be reloaded."
+          "title": "How much in one go",
+          "body": "A $16$-bit counter can count $2^{16} = 65536$ bytes, which is $64$ KB. Then it must be loaded again."
         },
         {
-          "title": "Number of grants",
-          "body": "File $=29154\\text{ KB}=29154\\times1024$ bytes. $\\dfrac{29154\\times1024}{65536}=\\dfrac{29154}{64}=455.53$. Round up: $\\lceil455.53\\rceil=456$."
+          "title": "Divide",
+          "body": "$\\dfrac{29154}{64} = 455.53$."
+        },
+        {
+          "title": "Round up",
+          "body": "The last part also needs a turn: $456$."
         }
       ],
       "answer": {
@@ -2637,12 +2774,24 @@
       ],
       "steps": [
         {
-          "title": "Language of G1",
-          "body": "$B \\to b \\mid bB$ gives $b^n$ with $n \\ge 1$. $S \\to aS \\mid B$ puts any number of $a$'s in front. So $L(G_1) = \\{a^m b^n \\mid m \\ge 0 \\text{ and } n > 0\\}$."
+          "title": "Grammar G1",
+          "body": "$B$ makes at least one $b$. $S$ puts as many $a$ in front as we like, also none. So $a^m b^n$ with $m \\ge 0$ **and** $n > 0$."
         },
         {
-          "title": "Language of G2",
-          "body": "$B \\to bB \\mid \\varepsilon$ gives $b^n$, $n \\ge 0$. $A \\to aA \\mid B \\mid \\varepsilon$ gives $a^k b^n$, $k, n \\ge 0$.\n\n- $S \\to aA$: $a^m b^n$ with $m \\ge 1$, $n \\ge 0$.\n- $S \\to bB$: $b^n$ with $n \\ge 1$ (and $m = 0$).\n\nUnion: every $a^m b^n$ except $\\varepsilon$, i.e. $\\{a^m b^n \\mid m > 0 \\text{ or } n > 0\\}$ → **(D)**."
+          "title": "G2, first way",
+          "body": "$S \\to aA$: at least one $a$, then any number of $a$ and $b$."
+        },
+        {
+          "title": "G2, second way",
+          "body": "$S \\to bB$: no $a$, but at least one $b$."
+        },
+        {
+          "title": "Together",
+          "body": "Everything except the empty word: $m > 0$ **or** $n > 0$."
+        },
+        {
+          "title": "Answer",
+          "body": "Option (D)."
         }
       ],
       "answer": {
@@ -2688,8 +2837,8 @@
       ],
       "steps": [
         {
-          "title": "What is accepted",
-          "body": "- In $q_0$ each $a$ pushes an $X$. $q_0$ is accepting, so every $a^n$ ($n \\ge 0$, including $\\varepsilon$) is accepted.\n- The first $b$ (needs top $X$) moves to $q_1$; each further $b$ pops one $X$.\n- When the stack top is $Z$ again (as many $b$'s as $a$'s), $\\varepsilon, Z/Z$ moves to accepting $q_2$.\n\nSo $L = \\{a^n \\mid n \\ge 0\\} \\cup \\{a^n b^n \\mid n \\ge 0\\}$.",
+          "title": "Only a",
+          "body": "Each $a$ pushes an $X$. The state $q_0$ accepts, so every $a^n$ is accepted, also the empty word.",
           "scene": {
             "current": [
               "q0"
@@ -2697,8 +2846,12 @@
           }
         },
         {
-          "title": "It is deterministic",
-          "body": "In every (state, input, top) at most one move applies: $q_0$ reads $a$ or $b$ (on top $X$); in $q_1$, $b$ needs top $X$ while the $\\varepsilon$-move needs top $Z$, so they never compete. Hence a DPDA accepts $L$ and $L$ is a **deterministic CFL** → **(D)**.",
+          "title": "Then b",
+          "body": "Each $b$ takes away one $X$. When $Z$ is on top again, there were equally many $b$ and $a$, and the machine goes to the accepting state $q_2$. This gives $a^n b^n$."
+        },
+        {
+          "title": "Deterministic?",
+          "body": "In $q_1$ a $b$ needs $X$ on top, and the move without input needs $Z$. They never fit at the same time. So there is always one move at most.",
           "scene": {
             "current": [
               "q1"
@@ -2707,6 +2860,10 @@
               "q1>q2": "success"
             }
           }
+        },
+        {
+          "title": "Answer",
+          "body": "$L = \\{a^n\\} \\cup \\{a^n b^n\\}$, and it is deterministic context-free: option (D)."
         }
       ],
       "answer": {
@@ -2792,12 +2949,20 @@
       ],
       "steps": [
         {
-          "title": "Classifying W",
-          "body": "$Y$ is RE but not recursive, so $\\overline{Y}$ is **not RE** (if both $Y$ and $\\overline{Y}$ were RE, $Y$ would be recursive). Since $\\overline{Y} \\le_m W$, $W$ RE would make $\\overline{Y}$ RE. Hence $W$ is not RE."
+          "title": "Reading a reduction",
+          "body": "If $A$ reduces to $B$, then $B$ is at least as hard as $A$."
         },
         {
-          "title": "Classifying Z",
-          "body": "$X$ is recursive, so $\\overline{X}$ is recursive. Since $Z \\le_m \\overline{X}$, deciding $Z$ reduces to deciding $\\overline{X}$, so $Z$ is recursive. → **(C)**."
+          "title": "Language W",
+          "body": "$Y$ is r.e. but not recursive, so $\\overline{Y}$ is **not r.e.** $W$ is at least as hard, so it is not r.e. either."
+        },
+        {
+          "title": "Language Z",
+          "body": "$X$ is recursive, and so is $\\overline{X}$. $Z$ is at most as hard, so it is recursive."
+        },
+        {
+          "title": "Answer",
+          "body": "Option (C)."
         }
       ],
       "answer": {
@@ -2985,12 +3150,20 @@
       ],
       "steps": [
         {
-          "title": "Number of entries",
-          "body": "Page size $= 16\\text{ KB} = 2^{14}$ B. Entries $= 2^{40} / 2^{14} = 2^{26}$."
+          "title": "Number of pages",
+          "body": "A page has $16$ KB $= 2^{14}$ bytes, so there are $2^{40} / 2^{14} = 2^{26}$ pages."
         },
         {
-          "title": "Table size",
-          "body": "Each entry $= 48$ bits $= 6$ B. Size $= 2^{26} \\times 6\\text{ B} = 6 \\times 64\\text{ MB} = 384$ MB. Answer: **384**."
+          "title": "Entries",
+          "body": "A one-level table has one entry for every page: $2^{26}$ entries."
+        },
+        {
+          "title": "Size of an entry",
+          "body": "$48$ bits $= 6$ bytes."
+        },
+        {
+          "title": "Total",
+          "body": "$2^{26} \\times 6 = 64 \\text{ M} \\times 6 = 384$ MB."
         }
       ],
       "answer": {
@@ -3224,12 +3397,16 @@
       ],
       "steps": [
         {
-          "title": "Serializable",
-          "body": "T acquires all its locks (growing phase) before releasing any (shrinking phase), so the protocol is (in fact conservative/strict) 2PL. Every 2PL schedule is conflict serializable."
+          "title": "Serializable?",
+          "body": "All locks are taken before the first one is given back. This is two-phase locking, so yes."
         },
         {
-          "title": "Deadlock-free",
-          "body": "All transactions request exclusive locks in increasing order of address. A cycle in the wait-for graph would need some transaction to wait for a lower-addressed object while holding a higher one, which never happens. So no circular wait, no deadlock → **(A)**."
+          "title": "Free from deadlock?",
+          "body": "All take the locks in the same order, by address. In a circle of waiting someone would hold a larger address and wait for a smaller one. This never happens. So yes."
+        },
+        {
+          "title": "Answer",
+          "body": "Both: option (A). Normal two-phase locking gives only the first. The fixed **order** brings the second."
         }
       ],
       "answer": {
@@ -3275,12 +3452,20 @@
       ],
       "steps": [
         {
-          "title": "Signing",
-          "body": "B is the sender, so B signs $H(m)$ with its private key: signature $= K_B^-(H(m))$. B sends $\\{m, K_B^-(H(m))\\}$."
+          "title": "Who signs, and with which key?",
+          "body": "A signature must be something only the sender can make. The sender is B, so B uses its **private** key $K_B^-$."
         },
         {
-          "title": "Verification",
-          "body": "A decrypts the signature with $K_B^+$ and compares it with $H(m)$ computed from the received $m$. Only B could have produced it → **(B)**."
+          "title": "What is signed",
+          "body": "Not the whole message but its short digest $H(m)$."
+        },
+        {
+          "title": "What is sent",
+          "body": "$\\{m, K_B^-(H(m))\\}$, option (B)."
+        },
+        {
+          "title": "How A checks",
+          "body": "A applies B's public key to the signature and compares the result with the $H(m)$ that A computes from $m$."
         }
       ],
       "answer": {
@@ -3325,12 +3510,20 @@
       ],
       "steps": [
         {
-          "title": "Payload per fragment",
-          "body": "Original data $= 1000 - 20 = 980$ B. Each fragment can carry $100 - 20 = 80$ B of data, and $80$ is a multiple of 8, so 80 B per fragment."
+          "title": "Data to send",
+          "body": "$1000 - 20 = 980$ bytes, without the old header."
         },
         {
-          "title": "Number of fragments",
-          "body": "$\\lceil 980 / 80 \\rceil = \\lceil 12.25 \\rceil = 13$: twelve fragments of 80 B ($960$ B) plus one of $20$ B. Answer: **13**."
+          "title": "Room in one fragment",
+          "body": "Each fragment needs its own header: $100 - 20 = 80$ bytes of data. $80$ is a multiple of $8$, as the offset field requires."
+        },
+        {
+          "title": "Divide",
+          "body": "$\\dfrac{980}{80} = 12.25$, so $13$ fragments."
+        },
+        {
+          "title": "Check",
+          "body": "$12 \\times 80 = 960$ bytes, and the last fragment carries the other $20$."
         }
       ],
       "answer": {
@@ -3352,12 +3545,24 @@
       ],
       "steps": [
         {
-          "title": "Burst duration",
-          "body": "Burst time $S = \\dfrac{C}{M - \\rho} = \\dfrac{1\\text{ MB}}{20 - 10\\text{ MB/s}} = 0.1$ s. Data sent in it $= 20 \\times 0.1 = 2$ MB."
+          "title": "Two phases",
+          "body": "While there are saved tokens the machine sends at $20$ MB/s. After that it can send only as fast as tokens arrive, $10$ MB/s."
         },
         {
-          "title": "Rest at token rate",
-          "body": "Remaining $12 - 2 = 10$ MB at $10$ MB/s $= 1$ s.\n\nTotal $= 0.1 + 1 = $ **1.1 s**."
+          "title": "How long the fast phase lasts",
+          "body": "The bucket loses $20 - 10 = 10$ MB of tokens per second. It holds $1$ MB, so it is empty after $0.1$ s."
+        },
+        {
+          "title": "Data sent in it",
+          "body": "$20 \\times 0.1 = 2$ MB."
+        },
+        {
+          "title": "Slow phase",
+          "body": "The other $10$ MB take $10 / 10 = 1$ s."
+        },
+        {
+          "title": "Total",
+          "body": "$0.1 + 1 = 1.1$ s."
         }
       ],
       "answer": {
@@ -3378,12 +3583,20 @@
       ],
       "steps": [
         {
-          "title": "Times",
-          "body": "- Frame: $1000 \\times 8 / 80000 = 0.1$ s\n- ACK: $100 \\times 8 / 8000 = 0.1$ s\n- Propagation: $0.1$ s each way"
+          "title": "What one cycle contains",
+          "body": "In stop-and-wait the sender sends one frame and then waits for its acknowledgement before sending the next."
+        },
+        {
+          "title": "Sending times",
+          "body": "Frame: $1000 \\times 8 / 80000 = 0.1$ s. Acknowledgement: $100 \\times 8 / 8000 = 0.1$ s, because the receiver is slower."
+        },
+        {
+          "title": "Whole cycle",
+          "body": "Frame $0.1$ + propagation $0.1$ + acknowledgement $0.1$ + propagation $0.1 = 0.4$ s."
         },
         {
           "title": "Throughput",
-          "body": "Cycle $= 0.1 + 0.1 + 0.1 + 0.1 = 0.4$ s. Throughput $= 1000 / 0.4 = $ **2500 bytes/s**."
+          "body": "$1000$ bytes are delivered every $0.4$ s: $1000 / 0.4 = 2500$ bytes per second."
         }
       ],
       "answer": {

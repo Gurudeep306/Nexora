@@ -10,12 +10,20 @@
       ],
       "steps": [
         {
+          "title": "Two words with the same sound",
+          "body": "*Fare* is the money for a journey. *Fair* means just or reasonable."
+        },
+        {
           "title": "First blank",
-          "body": "Something that 'is too high' must be an amount — the **fare** (price paid for travel). 'Fair' as a noun means an exhibition, which cannot be 'too high'."
+          "body": "What can be too high? The price: fare."
         },
         {
           "title": "Second blank",
-          "body": "'Considered ___' needs an adjective describing the fare: **fair** (reasonable). 'Fare' is not an adjective.\n\nSentence: *The **fare** is too high for it to be considered **fair**.*"
+          "body": "It must describe the price: fair."
+        },
+        {
+          "title": "Answer",
+          "body": "fare / fair, option (D)."
         }
       ],
       "answer": {
@@ -61,12 +69,20 @@
       "given": "| Interval | Width | Height |\n|---|---|---|\n| $[0,\\frac13)$ | $\\frac13$ | 2 |\n| $[\\frac13,\\frac34)$ | $\\frac34-\\frac13=\\frac{5}{12}$ | 3 |\n| $[\\frac34,1]$ | $\\frac14$ | 1 |",
       "steps": [
         {
-          "title": "Rectangle areas",
-          "body": "$$2\\cdot\\tfrac13=\\tfrac23,\\qquad 3\\cdot\\tfrac{5}{12}=\\tfrac{15}{12}=\\tfrac54,\\qquad 1\\cdot\\tfrac14=\\tfrac14$$"
+          "title": "See the shape",
+          "body": "The function is constant on three parts, so the area is made of three rectangles: height times width."
+        },
+        {
+          "title": "Areas",
+          "body": "$2 \\times \\frac13 = \\frac23$. Then $3 \\times \\left(\\frac34 - \\frac13\\right) = 3 \\times \\frac{5}{12} = \\frac54$. Then $1 \\times \\frac14 = \\frac14$."
         },
         {
           "title": "Add",
-          "body": "$$\\tfrac23+\\tfrac54+\\tfrac14=\\tfrac23+\\tfrac{6}{4}=\\tfrac23+\\tfrac32=\\tfrac{4}{6}+\\tfrac{9}{6}=\\tfrac{13}{6}$$"
+          "body": "$\\frac23 + \\frac54 + \\frac14 = \\frac23 + \\frac32 = \\frac{13}{6}$, option (C)."
+        },
+        {
+          "title": "Check",
+          "body": "The value lies between $1$ and $3$, as an average height on an interval of length $1$ must."
         }
       ],
       "answer": {
@@ -165,12 +181,24 @@
       ],
       "steps": [
         {
-          "title": "Statements 1 and 3",
-          "body": "'All students are inquisitive' and 'No student is inquisitive' are **contraries**: with at least one student, that student would have to be both inquisitive and not inquisitive. They cannot both be true."
+          "title": "1 and 3",
+          "body": "\"All\" and \"none\": a student would have to be inquisitive and not inquisitive at once. Not possible together."
         },
         {
-          "title": "Check the other pairs",
-          "body": "- 1 & 2: if all are inquisitive (and a student exists), some are — both true.\n- 2 & 4: some are, some are not — both can hold in a mixed class.\n- 3 & 4: if none is, then some are not — both true."
+          "title": "1 and 2",
+          "body": "If all are, then some are too. Possible."
+        },
+        {
+          "title": "2 and 4",
+          "body": "Some are and some are not. Possible."
+        },
+        {
+          "title": "3 and 4",
+          "body": "If none is, then some are not. Possible."
+        },
+        {
+          "title": "Answer",
+          "body": "Option (A). If there were no students at all, even 1 and 3 could both be true. This is why the question says that there is one."
         }
       ],
       "answer": {
@@ -215,12 +243,20 @@
       ],
       "steps": [
         {
-          "title": "Read the rotated plates",
-          "body": "Each tilted plate in the options is an ordinary letter printed rotated by 180°; rotating it in its plane turns it upright. So the letter sets are:\n\n| Option | Letters with A, D |\n|---|---|\n| A | A, D, D, D, J |\n| B | A, D, R, A, R |\n| C | A, D, Z, E, D |\n| D | A, D, I, L, Y |"
+          "title": "What five letters need",
+          "body": "In a palindrome every letter has a partner. Only the one in the middle may be alone."
         },
         {
-          "title": "Palindrome test",
-          "body": "Allowed: at most one letter with an odd count.\n\n- A: D×3, A×1, J×1 → three odd counts ✗\n- B: R×2, A×2, D×1 → one odd count ✓ → **R A D A R**\n- C: D×2, A, Z, E → three odd ✗\n- D: all five distinct → five odd ✗"
+          "title": "Letters with A and D",
+          "body": "Turned plates are read the right way up:\n- (A): A, D, D, D, J\n- (B): A, D, R, A, R\n- (C): A, D, Z, E, D\n- (D): A, D, I, L, Y"
+        },
+        {
+          "title": "Look for pairs",
+          "body": "Only (B) has two pairs and one single letter: R, R, A, A and D."
+        },
+        {
+          "title": "Answer",
+          "body": "Option (B): **RADAR**."
         }
       ],
       "answer": {
@@ -265,12 +301,16 @@
       ],
       "steps": [
         {
-          "title": "What the passage states",
-          "body": "- Good work culture: metrics **help improve outcomes**.\n- Poor work culture: metrics are **counterproductive**."
+          "title": "What the passage says",
+          "body": "With good work culture, metrics help improve outcomes. With poor work culture, the same metrics do harm."
         },
         {
-          "title": "Match options",
-          "body": "'Metrics are useful in organizations with good work culture' restates the first fact. The others contradict the passage."
+          "title": "Test the options",
+          "body": "(A) contradicts the second sentence. (C) and (D) contradict the first one."
+        },
+        {
+          "title": "Answer",
+          "body": "Metrics are useful in organizations with good work culture: option (B)."
         }
       ],
       "answer": {
@@ -312,12 +352,20 @@
       ],
       "steps": [
         {
-          "title": "Translate the data",
-          "body": "Appeared: boys $65\\%$, girls $100-65=35\\%$.\n\nQualified: girls $60\\%$, boys $100-60=40\\%$."
+          "title": "Who appeared",
+          "body": "Boys $65\\%$, so girls $35\\%$."
         },
         {
-          "title": "Compare",
-          "body": "Among the qualified, boys $40\\% <$ girls $60\\%$, so fewer boys than girls qualified."
+          "title": "Who qualified",
+          "body": "Girls are $60\\%$ of the qualified candidates, so boys are $40\\%$."
+        },
+        {
+          "title": "Test the options",
+          "body": "(A) is false: $40\\%$ and $60\\%$ are not equal. (B) and (C) are false: more boys than girls appeared."
+        },
+        {
+          "title": "Answer",
+          "body": "Fewer boys than girls qualified: option (D)."
         }
       ],
       "answer": {
@@ -524,12 +572,24 @@
       ],
       "steps": [
         {
-          "title": "Polynomial case",
-          "body": "Let $f(n)=a_dn^d+\\dots$ with $a_d>0$. Then $f(n^2)=a_dn^{2d}+\\dots$ and $f(n)^2=a_d^2n^{2d}+\\dots$, so $\\frac{f(n^2)}{f(n)^2}\\to\\frac{1}{a_d}$, a positive constant ⇒ $f(n^2)=\\Theta(f(n)^2)$."
+          "title": "(A)",
+          "body": "For $f(n) = n^d$ both sides are $n^{2d}$. Other polynomials differ only by a constant factor. True."
         },
         {
-          "title": "Counter-examples for the rest",
-          "body": "- $f(n)=n$: $f(n^2)=n^2$, $f(n)^2=n^2$ — not $o$ ⇒ (B) false.\n- $f(n)=2^n$: $f(n^2)=2^{n^2}$ vs $f(n)^2=2^{2n}$; $2^{n^2}\\ne O(2^{2n})$ ⇒ (C) false.\n- $f(n)=\\log n$: $f(n^2)=2\\log n$ vs $f(n)^2=\\log^2 n$; $2\\log n\\ne\\Omega(\\log^2n)$ ⇒ (D) false."
+          "title": "(B)",
+          "body": "For $f(n) = n$ both sides are $n^2$. Not smaller. False."
+        },
+        {
+          "title": "(C)",
+          "body": "For $f(n) = 2^n$ we compare $2^{n^2}$ with $2^{2n}$. The left side is much larger. False."
+        },
+        {
+          "title": "(D)",
+          "body": "For $f(n) = \\log n$ we compare $2\\log n$ with $(\\log n)^2$. The left side is smaller. False."
+        },
+        {
+          "title": "Answer",
+          "body": "Option (A)."
         }
       ],
       "answer": {
@@ -571,12 +631,20 @@
       ],
       "steps": [
         {
-          "title": "Loops at the start state",
-          "body": "Call the start state $s$, the upper accepting state $p$, the lower $q$.\n\n- $s\\xrightarrow{a}p$, loop $b$ at $p$, $p\\xrightarrow{b}s$: returns to $s$ on $ab^*b$.\n- $s\\xrightarrow{b}q$, loop $a$ at $q$, $q\\xrightarrow{a}s$: returns to $s$ on $ba^*a$.\n\nAll returns to $s$: $(ab^*b+ba^*a)^*$."
+          "title": "From the start back to the start",
+          "body": "With $a$ to the upper state, there any number of $b$, then with $b$ back: $ab^*b$. Below in the same way: $ba^*a$. This can be repeated: $(ab^*b + ba^*a)^*$."
         },
         {
-          "title": "Ending in an accepting state",
-          "body": "From $s$, finish in $p$ with $ab^*$ or in $q$ with $ba^*$. $s$ is not accepting, so $\\varepsilon$ is not in the language.\n\n$$L=(ab^*b+ba^*a)^*(ab^*+ba^*)$$\n\nThis is option (D) (the order inside the $+$ does not matter)."
+          "title": "The end",
+          "body": "We must stop in one of the two accepting states: $ab^*$ above or $ba^*$ below."
+        },
+        {
+          "title": "Together",
+          "body": "$(ba^*a + ab^*b)^*(ab^* + ba^*)$: option (D)."
+        },
+        {
+          "title": "The others",
+          "body": "(C) also contains the empty word, but the start state does not accept. (B) cannot mix the two kinds of circles."
         }
       ],
       "answer": {
@@ -622,12 +690,24 @@
       ],
       "steps": [
         {
-          "title": "LALR merging",
-          "body": "LALR(1) merges LR(1) states with the same core and unions their lookaheads. This never creates a shift-reduce conflict that LR(1) lacked, but it **can** create reduce-reduce conflicts ⇒ (A) false."
+          "title": "(A)",
+          "body": "LALR puts states of LR(1) together. This can make new reduce-reduce conflicts. False."
         },
         {
-          "title": "Other statements",
-          "body": "- Symbol table is used by parsing, semantic analysis, code generation… ⇒ (B) false.\n- Data-flow analysis serves optimization, not run-time memory management ⇒ (C) false.\n- Every deterministic CFL has an LR(1) grammar (Knuth), so LR(1) parsing suffices ⇒ (D) **true**."
+          "title": "(B)",
+          "body": "The symbol table is also used by the parser, the semantic analysis and the code generation. False."
+        },
+        {
+          "title": "(C)",
+          "body": "Data flow analysis serves optimization. The memory at run time does not need it. False."
+        },
+        {
+          "title": "(D)",
+          "body": "Every deterministic context-free language has an LR(1) grammar. True."
+        },
+        {
+          "title": "Answer",
+          "body": "Option (D)."
         }
       ],
       "answer": {
@@ -721,12 +801,20 @@
       ],
       "steps": [
         {
-          "title": "Algorithm",
-          "body": "```c\nprev = NULL; cur = head;\nwhile (cur) { next = cur->next; cur->next = prev; prev = cur; cur = next; }\nhead = prev;\n```\nThree pointers ⇒ $O(1)$ space; one pass ⇒ $O(n)$ time."
+          "title": "Method",
+          "body": "Walk through the list once and turn each pointer round. Three helper pointers are enough: the node before, the current node and the next one. So the space is $O(1)$."
         },
         {
-          "title": "Lower bound",
-          "body": "All $n$ next-pointers must be rewritten, so any algorithm needs $\\Omega(n)$ time. Hence the best is $\\Theta(n)$."
+          "title": "Time",
+          "body": "One pass: $O(n)$."
+        },
+        {
+          "title": "Can it be faster?",
+          "body": "No. All $n$ pointers must change, so at least $n$ steps are needed."
+        },
+        {
+          "title": "Answer",
+          "body": "$\\Theta(n)$, option (A)."
         }
       ],
       "answer": {
@@ -769,12 +857,16 @@
       ],
       "steps": [
         {
-          "title": "Per-key probability",
-          "body": "Odd key: $h_1$ uniform ⇒ $P(\\text{slot } j)=\\frac1m$. Even key: $h_2$ uniform ⇒ also $\\frac1m$."
+          "title": "One odd key",
+          "body": "It uses $h_1$, which is uniform over $m$ slots, so it lands in a given slot with probability $\\frac1m$."
         },
         {
-          "title": "Sum over keys",
-          "body": "$$E[\\text{keys in slot } j]=\\sum_{k=1}^{n}\\frac1m=\\frac nm$$"
+          "title": "One even key",
+          "body": "It uses $h_2$, which is also uniform: again $\\frac1m$."
+        },
+        {
+          "title": "Add over all keys",
+          "body": "Expected values add, whatever the mix of odd and even keys: $$n \\times \\frac1m = \\frac nm$$ This is option (B)."
         }
       ],
       "answer": {
@@ -816,12 +908,20 @@
       ],
       "steps": [
         {
-          "title": "Compare modes",
-          "body": "- Programmed / polling I/O: CPU busy-waits and moves every word itself.\n- Interrupt-driven: CPU still moves each word, with interrupt overhead per word/unit.\n- DMA: controller transfers the block directly to memory; CPU is interrupted once at the end."
+          "title": "Programmed I/O and polling",
+          "body": "The processor waits and moves every word itself. Slow."
         },
         {
-          "title": "Conclusion",
-          "body": "For bulk disk → memory transfers, **DMA** has the highest throughput."
+          "title": "Interrupt driven",
+          "body": "No waiting, but there is an interrupt for each small piece of data. For large amounts this costs much time."
+        },
+        {
+          "title": "DMA",
+          "body": "A special controller moves the whole block directly to memory. The processor is told only at the end."
+        },
+        {
+          "title": "Answer",
+          "body": "DMA: option (A)."
         }
       ],
       "answer": {
@@ -1061,12 +1161,24 @@
       ],
       "steps": [
         {
+          "title": "What the trace is",
+          "body": "The sum of the diagonal elements."
+        },
+        {
           "title": "Statement 1",
-          "body": "$AB$ is $m\\times m$, $BA$ is $n\\times n$ — both square, so both traces exist.\n$$\\operatorname{tr}(AB)=\\sum_{i=1}^{m}\\sum_{j=1}^{n}a_{ij}b_{ji}=\\sum_{j=1}^{n}\\sum_{i=1}^{m}b_{ji}a_{ij}=\\operatorname{tr}(BA)$$"
+          "body": "The trace of $AB$ is the sum of $a_{ij} b_{ji}$ over all $i$ and $j$. The trace of $BA$ is the sum of $b_{ji} a_{ij}$. These are the same products in another order."
+        },
+        {
+          "title": "Does the size matter?",
+          "body": "$AB$ is $m \\times m$ and $BA$ is $n \\times n$. Both are square, so both have a trace. That is enough."
         },
         {
           "title": "Statement 2",
-          "body": "Special case $m=n$ of the same identity: $\\operatorname{tr}(CD)=\\operatorname{tr}(DC)$. Both statements are correct."
+          "body": "The same rule with $m = n$."
+        },
+        {
+          "title": "Answer",
+          "body": "Both are correct: option (C)."
         }
       ],
       "answer": {
@@ -1195,12 +1307,16 @@
       ],
       "steps": [
         {
-          "title": "List the links",
-          "body": "1. Firewall – top router\n2. Firewall – left router\n3. Top router – web server\n4. Top router – right router\n5. Left router – left Ethernet segment\n6. Right router – right Ethernet segment"
+          "title": "What a subnet is",
+          "body": "Every link or segment between routers (or a router and hosts) is its own subnet."
         },
         {
-          "title": "Count",
-          "body": "Each is a separate IP subnet (a router port terminates it). The Internet-side link of the firewall is outside the enterprise. Total = **6**."
+          "title": "Count inside the enterprise",
+          "body": "Firewall to top router, firewall to left router, top router to web server, top router to right router, left router to its Ethernet segment, right router to its Ethernet segment."
+        },
+        {
+          "title": "Answer",
+          "body": "$6$, option (C). The link from the firewall to the Internet lies outside."
         }
       ],
       "answer": {
@@ -1485,12 +1601,24 @@
       ],
       "steps": [
         {
-          "title": "(A) and (B)",
-          "body": "(A): $xyxy = xxyy$; cancel $x$ on the left and $y$ on the right: $yx = xy$. True.\n\n(B): $x^2 = 1 \\Rightarrow x = x^{-1}$ for every $x$. Then $xy = (xy)^{-1} = y^{-1}x^{-1} = yx$. True."
+          "title": "(A)",
+          "body": "$xyxy = xxyy$. Take away $x$ on the left and $y$ on the right: $yx = xy$. True."
         },
         {
-          "title": "(C) and (D)",
-          "body": "(C): a group of order 2 is $\\{1, a\\}$ with $a^2 = 1$; any two elements commute. True.\n\n(D): a subgroup uses the same operation on a subset, so $xy = yx$ still holds — a subgroup of a commutative group **must** be commutative. False."
+          "title": "(B)",
+          "body": "$x^2 = 1$ means that each element is its own inverse. So $xy = (xy)^{-1} = y^{-1}x^{-1} = yx$. True."
+        },
+        {
+          "title": "(C)",
+          "body": "Only $1$ and $a$: they commute. True."
+        },
+        {
+          "title": "(D)",
+          "body": "A subgroup uses the same operation. If all of $G$ commutes, so does each part of it. False."
+        },
+        {
+          "title": "Answer",
+          "body": "(A), (B) and (C)."
         }
       ],
       "answer": {
@@ -1597,12 +1725,16 @@
       ],
       "steps": [
         {
-          "title": "Best split",
-          "body": "Splitting $n$ vertices into components of sizes $k$ and $n-k$ gives at most $\\binom{k}{2} + \\binom{n-k}{2}$ edges, which is largest when the split is as uneven as possible: $k = 1$."
+          "title": "Shape of a disconnected graph",
+          "body": "The vertices split in at least two groups with no edge between them. Use two groups of sizes $k$ and $10 - k$, with all edges inside each."
         },
         {
-          "title": "Count",
-          "body": "$\\binom{9}{2} + 0 = \\dfrac{9 \\cdot 8}{2} = 36$."
+          "title": "Which split is best",
+          "body": "$1$ and $9$: $0 + 36 = 36$. $2$ and $8$: $1 + 28 = 29$. $5$ and $5$: $10 + 10 = 20$. The most uneven split wins."
+        },
+        {
+          "title": "Answer",
+          "body": "One vertex alone and a complete graph on $9$: $\\binom92 = 36$ edges."
         }
       ],
       "answer": {
@@ -1647,6 +1779,10 @@
       ],
       "steps": [
         {
+          "title": "Turn it into a sum",
+          "body": "The balls are identical and the bins are identical. So only the group sizes matter, not which bin holds them. We need the ways to write $6$ as a sum of **at most** $3$ positive numbers (bins may be empty), ignoring order."
+        },
+        {
           "title": "List partitions",
           "body": "- 1 part: 6\n- 2 parts: 5+1, 4+2, 3+3\n- 3 parts: 4+1+1, 3+2+1, 2+2+2"
         },
@@ -1673,12 +1809,20 @@
       ],
       "steps": [
         {
-          "title": "Before",
-          "body": "$T_{old} = 10 + (1 - 0.8)\\times 100 = 10 + 20 = 30$ ns."
+          "title": "Average time before",
+          "body": "Every access takes $10$ ns, and the $20\\%$ that miss take $100$ ns more: $10 + 0.2 \\times 100 = 30$ ns."
         },
         {
-          "title": "After",
-          "body": "$T_{new} = 15 + (1 - h)\\times 100 \\le 30$\n\n$(1-h)\\times 100 \\le 15 \\Rightarrow 1 - h \\le 0.15 \\Rightarrow h \\ge 0.85$."
+          "title": "Average time after",
+          "body": "With hit rate $h$: $15 + (1 - h) \\times 100$ ns."
+        },
+        {
+          "title": "Condition",
+          "body": "It must not be more than before: $15 + (1 - h) \\times 100 \\le 30$, so $1 - h \\le 0.15$."
+        },
+        {
+          "title": "Answer",
+          "body": "$h \\ge 0.85$. The minimum hit rate is **0.85**."
         }
       ],
       "answer": {
@@ -1699,12 +1843,16 @@
       ],
       "steps": [
         {
-          "title": "Substitute",
-          "body": "With $t = \\sqrt{x}$: $\\displaystyle\\lim_{t\\to0^+} \\frac{t}{1 - e^{2t}} = -\\lim_{t\\to0^+} \\frac{t}{e^{2t} - 1}$."
+          "title": "Change the variable",
+          "body": "Let $t = \\sqrt x$. When $x \\to 0^+$, $t \\to 0^+$ and the expression is $\\dfrac{t}{1 - e^{2t}}$, which has the form $\\frac00$."
         },
         {
-          "title": "Standard limit",
-          "body": "$\\dfrac{e^{2t}-1}{2t} \\to 1$, so $\\dfrac{t}{e^{2t}-1} \\to \\dfrac{1}{2}$. The limit is $-\\dfrac{1}{2} = -0.5$."
+          "title": "Use L'Hôpital's rule",
+          "body": "Differentiate top and bottom: $\\dfrac{1}{-2e^{2t}}$."
+        },
+        {
+          "title": "Take the limit",
+          "body": "At $t = 0$ this is $\\dfrac{1}{-2} = -0.5$."
         }
       ],
       "answer": {
@@ -1722,12 +1870,16 @@
       ],
       "steps": [
         {
-          "title": "Walk the hierarchy",
-          "body": "1. Root server → referral to the `.in` TLD server.\n2. `.in` server → referral to the `org.in` server.\n3. `org.in` server → referral to the `gate.org.in` authoritative server.\n4. `gate.org.in` server → address record for `www.gate.org.in`."
+          "title": "How iterative resolution works",
+          "body": "The resolver asks one server after the other. Each tells it whom to ask next."
         },
         {
-          "title": "Count",
-          "body": "Each step is one query-response pair: **4**."
+          "title": "The steps",
+          "body": "$1$: root server, which names the server for `in`. $2$: `in`, which names `org.in`. $3$: `org.in`, which names `gate.org.in`. $4$: `gate.org.in`, which gives the address of `www`."
+        },
+        {
+          "title": "Answer",
+          "body": "$4$ query-response pairs. Nothing is cached, so no step can be left out."
         }
       ],
       "answer": {
@@ -1799,12 +1951,20 @@
       ],
       "steps": [
         {
-          "title": "Meaning of the trace",
-          "body": "$(A^k)_{ij}$ = number of walks of length $k$ from $i$ to $j$. In a simple graph a closed walk of length 3 must be a triangle $i \\to j \\to k \\to i$."
+          "title": "What the matrix power counts",
+          "body": "The entry $(i, i)$ of $A^3$ is the number of walks with $3$ steps from $i$ back to $i$."
         },
         {
-          "title": "Overcounting",
-          "body": "Triangle $\\{i,j,k\\}$ yields walks starting at any of its 3 vertices, in either of 2 directions: $3 \\times 2 = 6$ walks. So $\\#\\text{triangles} = \\operatorname{tr}(A^3)/6$."
+          "title": "Such a walk is a triangle",
+          "body": "In a simple graph there is no other way to come back after three steps."
+        },
+        {
+          "title": "How often is each triangle counted?",
+          "body": "It can start at any of its $3$ vertices and go in $2$ directions: $6$ times."
+        },
+        {
+          "title": "Answer",
+          "body": "Trace of $A^3$ divided by $6$: option (D)."
         }
       ],
       "answer": {
@@ -1847,12 +2007,24 @@
       ],
       "steps": [
         {
-          "title": "Check A, B, D",
-          "body": "(A) True: a TLB is associative memory, compared in parallel with the page number.\n\n(B) True: a TLB hit means the page has a valid frame, i.e. it is resident in main memory; a cache miss is then served from that memory.\n\n(D) True: the colliding addresses sit at different positions in the hash chain, so their lookup times differ."
+          "title": "(A)",
+          "body": "The TLB compares all entries at the same time. True."
         },
         {
-          "title": "Check C",
-          "body": "An inverted page table has one entry per frame and is searched for (pid, page). The search stops at different positions for different addresses (or follows hash chains of different lengths), so access time is **not** always the same. (C) is FALSE."
+          "title": "(B)",
+          "body": "An entry in the TLB exists only for a page in main memory. So the word is there, even if the cache does not have it. True."
+        },
+        {
+          "title": "(D)",
+          "body": "Two addresses with the same hash value stand one behind the other in a chain. The second one is found later. True."
+        },
+        {
+          "title": "(C)",
+          "body": "In an inverted page table we must search, and sometimes it takes longer, sometimes shorter. So the time is **not** always the same. False."
+        },
+        {
+          "title": "Answer",
+          "body": "Option (C)."
         }
       ],
       "answer": {
@@ -2326,12 +2498,20 @@
       ],
       "steps": [
         {
-          "title": "How the initialiser fills a",
-          "body": "Each inner brace list of 9 values fills one $a[i]$ ($3\\times3$) row-major: $a[i][j][k] = 9i + 3j + k + 1$."
+          "title": "How the array is filled",
+          "body": "Each inner list has $9$ numbers and fills one block $a[i]$, row by row. So $a[i][0]$ has the first three numbers of the list."
         },
         {
-          "title": "Trace the loops",
-          "body": "$j = 0$ throughout, so line $i$ prints $a[i][0][0], a[i][0][1], a[i][0][2] = 9i+1, 9i+2, 9i+3$:\n\n- $i=0$: 1 2 3\n- $i=1$: 10 11 12\n- $i=2$: 19 20 21"
+          "title": "What the loops print",
+          "body": "$j$ stays $0$. For each $i$ the program prints $a[i][0][0]$, $a[i][0][1]$, $a[i][0][2]$."
+        },
+        {
+          "title": "Trace",
+          "body": "$i = 0$: 1 2 3. $i = 1$: 10 11 12. $i = 2$: 19 20 21."
+        },
+        {
+          "title": "Answer",
+          "body": "Option (A)."
         }
       ],
       "answer": {
@@ -2485,12 +2665,20 @@
       ],
       "steps": [
         {
-          "title": "A, B, C by Rice's theorem",
-          "body": "- (B) \"$L(M)$ is regular\" and (C) \"$L(M) = \\Sigma^*$\" are non-trivial properties of the language (some TMs have them, some do not), so by Rice's theorem they are **undecidable**.\n- (A) Equivalence $L(M_1) = L(M_2)$: fixing $M_2$ to accept $\\Sigma^*$ turns it into (C), so it is **undecidable** too (it is not even semi-decidable)."
+          "title": "(B) and (C)",
+          "body": "\"Is the language regular?\" and \"does it contain all words?\" are questions about the **language** of $M$. By Rice's theorem both are undecidable."
         },
         {
-          "title": "D is decidable",
-          "body": "In its first $1073$ steps the head can visit at most cells $0 \\dots 1073$, so whether $M$ runs more than $1073$ steps on $w$ depends only on the first $1074$ symbols of $w$.\n\nSo simulate $M$ for $1074$ steps on every string of length $\\le 1074$ (finitely many). $M$ takes more than $1073$ steps on every string iff it does on all of these. **Decidable.**\n\nUndecidable: **A, B, C**."
+          "title": "(A)",
+          "body": "Take for $M_2$ a machine that accepts everything. Then the question becomes (C). So it is undecidable too."
+        },
+        {
+          "title": "(D)",
+          "body": "A question about the number of **steps**. In $1073$ steps only the first letters can be seen, so finitely many words are enough to test. Decidable."
+        },
+        {
+          "title": "Answer",
+          "body": "(A), (B) and (C)."
         }
       ],
       "answer": {
@@ -2597,12 +2785,28 @@
       ],
       "steps": [
         {
-          "title": "Classify",
-          "body": "- $L_1 = \\{ww\\}$: not context-free (pumping lemma).\n- $L_2 = \\{a^nb^nc^m\\}$: DPDA pushes $a$'s, pops on $b$'s, then reads any $c$'s → **DCFL**.\n- $L_3 = \\{a^mb^nc^n\\}$: skip $a$'s, push $b$'s, pop on $c$'s → **DCFL**.\n- $L_2 \\cap L_3 = \\{a^nb^nc^n\\}$: not context-free.\n- $\\overline{L_1}$ (odd-length strings, or two halves differing somewhere) **is** context-free."
+          "title": "The languages",
+          "body": "- $L_1 = ww$: not context-free\n- $L_2$: compare $a$ with $b$, then read $c$. Deterministic context-free\n- $L_3$: pass over $a$, compare $b$ with $c$. Deterministic context-free\n- $L_2 \\cap L_3 = a^n b^n c^n$: not context-free\n- the complement of $L_1$: context-free, a machine can guess where the two halves differ"
         },
         {
-          "title": "Evaluate statements",
-          "body": "(A) true. (B) false — $L_2$ is context-free. (C) false — $L_2 \\cap L_3$ is not context-free. (D) false — $\\overline{L_1}$ is context-free.\n\nFALSE statements: **B, C, D**."
+          "title": "(A)",
+          "body": "True."
+        },
+        {
+          "title": "(B)",
+          "body": "$L_2$ is context-free. False."
+        },
+        {
+          "title": "(C)",
+          "body": "The intersection is not. False."
+        },
+        {
+          "title": "(D)",
+          "body": "The complement is context-free. False."
+        },
+        {
+          "title": "Answer",
+          "body": "The false ones are (B), (C) and (D)."
         }
       ],
       "answer": {
@@ -2827,12 +3031,24 @@
       ],
       "steps": [
         {
-          "title": "A is true",
-          "body": "$(A^2)_{ii} = \\sum_k A_{ik}A_{ki} = \\sum_k A_{ik}^2 = \\sum_k A_{ik} = \\deg(i)$ (entries are 0/1 and $A$ is symmetric)."
+          "title": "(A)",
+          "body": "$(A^2)_{ii}$ counts the ways from $i$ to a neighbour and back. There are as many as neighbours. True."
         },
         {
-          "title": "B, C, D are false",
-          "body": "- (B) Path $1-2-3$ ($n = 3$): $A^{2}$ counts walks of length exactly 2; there is none from 1 to 2, so $(A^2 + I_3)_{12} = 0$ although the graph is connected.\n- (C) Triangle plus an isolated vertex ($n = 4$): sum of entries $= 2 \\times 3 = 6 \\le 2(4-1) = 6$, yet it has a cycle.\n- (D) Two disjoint edges $1-2$, $3-4$: every row and column has a 1, but the graph is disconnected.\n\nOnly **A** holds."
+          "title": "(B)",
+          "body": "Path $1 - 2 - 3$, $n = 3$: $A^2$ counts only ways of length $2$. From $1$ to $2$ there is none, and $I$ does not help there. The entry is $0$. False."
+        },
+        {
+          "title": "(C)",
+          "body": "A triangle and a single vertex: the sum is $6 = 2(4 - 1)$, but there is a circle. False."
+        },
+        {
+          "title": "(D)",
+          "body": "Two separate edges: each row has a $1$, but the graph is not connected. False."
+        },
+        {
+          "title": "Answer",
+          "body": "Only (A)."
         }
       ],
       "answer": {
@@ -3218,12 +3434,20 @@
       ],
       "steps": [
         {
-          "title": "Ranges covered",
-          "body": "Masks: $255.255.252.0 = /22$ (4 values of the 3rd octet), $255.255.254.0 = /23$ (2 values).\n\n| Subnet | 3rd-octet range |\n|---|---|\n| 12.20.164.0/22 | 164–167 |\n| 12.20.166.0/23 | 166–167 (inside the first) |\n| 12.20.168.0/23 | 168–169 |\n| 12.20.170.0/23 | 170–171 |\n\nTogether: 164–171."
+          "title": "What does each line cover?",
+          "body": "Look at the third number:\n- 12.20.164.0/22: $164$ to $167$\n- 12.20.166.0/23: $166$ to $167$, already inside\n- 12.20.168.0/23: $168$ to $169$\n- 12.20.170.0/23: $170$ to $171$\nTogether $164$ to $171$."
         },
         {
-          "title": "Aligned blocks",
-          "body": "$164 = 1010\\,0100_2$ and $168 = 1010\\,1000_2$ are both multiples of 4, so 12.20.164.0/22 (164–167) and 12.20.168.0/22 (168–171) are valid blocks and together cover exactly 164–171.\n\nA single /21 needs a multiple of 8: $164 = 8 \\cdot 20 + 4$, so \"12.20.164.0/21\" is really 160–167 and misses 168–171. A /20 (160–175) would also claim 172–175, which belong to the default route R3.\n\nAnswer: **B and D**."
+          "title": "Which blocks fit exactly?",
+          "body": "A /22 has $4$ numbers and begins at a multiple of $4$: $164$ to $167$ (B) and $168$ to $171$ (D). Together exactly right."
+        },
+        {
+          "title": "Why not one single block?",
+          "body": "A /21 begins at a multiple of $8$. $164$ is none, so (C) is really $160$ to $167$. (A) is $160$ to $175$, which is too much."
+        },
+        {
+          "title": "Answer",
+          "body": "(B) and (D)."
         }
       ],
       "answer": {
@@ -3270,12 +3494,20 @@
       ],
       "steps": [
         {
-          "title": "D01 courses",
-          "body": "Course rows with dNo = D01: $\\{C11, C12\\}$."
+          "title": "What the query asks",
+          "body": "\"The courses of D01 that this student has **not** registered for.\" If there are none, the student is returned."
         },
         {
-          "title": "Check each student",
-          "body": "| sNo | Registered | $\\{C11, C12\\}$ EXCEPT registered | Returned? |\n|---|---|---|---|\n| S01 | C11, C12 | ∅ | yes |\n| S02 | C11 | {C12} | no |\n| S03 | C21, C22, C23 | {C11, C12} | no |\n| S04 | C11, C12 | ∅ | yes |\n| S05 | C11, C21 | {C12} | no |\n\nRows returned: **2** (S01, S04)."
+          "title": "Courses of D01",
+          "body": "C11 and C12."
+        },
+        {
+          "title": "Check the students",
+          "body": "S01: both. S02: C12 is missing. S03: both are missing. S04: both. S05: C12 is missing."
+        },
+        {
+          "title": "Answer",
+          "body": "$2$ rows, S01 and S04. This is the usual way to write \"for all\" in SQL."
         }
       ],
       "answer": {
@@ -3296,12 +3528,24 @@
       ],
       "steps": [
         {
-          "title": "Converged state",
-          "body": "Before the failure: Q reaches R at cost 1 (direct); P reaches R at cost 2 via Q."
+          "title": "Before the failure",
+          "body": "Q reaches R directly with cost $1$. P reaches R through Q with cost $2$."
         },
         {
-          "title": "Race after the failure",
-          "body": "Q sets its distance to R to $\\infty$.\n\n- **Q updates first**: P learns R is unreachable; no loop.\n- **P updates first**: P says \"R at cost 2\"; Q adopts cost 3 via P, while P routes via Q — a routing loop, and the costs count up to infinity.\n\nEach router is equally likely to send first, so $P(\\text{loop}) = \\dfrac{1}{2} = $ **0.5**."
+          "title": "After the failure",
+          "body": "Q notices it. Now it matters who sends its table first."
+        },
+        {
+          "title": "Q first",
+          "body": "P learns that R cannot be reached any more. No loop."
+        },
+        {
+          "title": "P first",
+          "body": "P says \"I reach R with cost 2\". Q believes it and sends everything to P, and P sends it back to Q: a loop."
+        },
+        {
+          "title": "Answer",
+          "body": "Both cases are equally likely, so the probability is $0.5$."
         }
       ],
       "answer": {
@@ -3322,12 +3566,20 @@
       ],
       "steps": [
         {
-          "title": "Edges available",
-          "body": "$A[i][j] = 1$ for $j \\le i$: an edge $i \\to j$ exists whenever $i > j$ (self-loops $i \\to i$ are useless in a tree).\n\nIn a tree rooted at 5 every other vertex $v$ has exactly one incoming edge, from some $u > v$. Since parents are always larger, any choice of parents gives a tree with a path from 5 to every vertex."
+          "title": "Which edges are there?",
+          "body": "From every larger number to every smaller one. The loops cannot be used in a tree."
         },
         {
-          "title": "Count the choices",
-          "body": "| Vertex | Possible parents | Choices |\n|---|---|---|\n| 4 | 5 | 1 |\n| 3 | 4, 5 | 2 |\n| 2 | 3, 4, 5 | 3 |\n| 1 | 2, 3, 4, 5 | 4 |\n\nTotal $= 1 \\times 2 \\times 3 \\times 4 = $ **24**."
+          "title": "What a tree with root 5 needs",
+          "body": "Each other vertex gets exactly one edge coming in, always from a larger number. If we go backwards, the numbers grow, and so we always end at $5$. Every choice is a tree."
+        },
+        {
+          "title": "Count",
+          "body": "- vertex $4$: from $5$, $1$ way\n- vertex $3$: from $4, 5$, $2$ ways\n- vertex $2$: from $3, 4, 5$, $3$ ways\n- vertex $1$: from $2, 3, 4, 5$, $4$ ways"
+        },
+        {
+          "title": "Answer",
+          "body": "$1 \\cdot 2 \\cdot 3 \\cdot 4 = 24$."
         }
       ],
       "answer": {
@@ -3348,12 +3600,20 @@
       ],
       "steps": [
         {
-          "title": "Transmission delay",
-          "body": "$T_t = \\dfrac{1000 \\times 8}{100 \\times 10^6} = \\dfrac{8000}{10^8} = 8 \\times 10^{-5}\\text{ s} = 0.08\\text{ ms}$"
+          "title": "What must be added",
+          "body": "The receiver has the whole packet when the last bit arrives. That takes the time to send all bits plus the time for the last bit to travel."
         },
         {
-          "title": "Propagation delay and total",
-          "body": "$T_p = \\dfrac{2100 \\times 10^3}{3 \\times 10^8} = 7 \\times 10^{-3}\\text{ s} = 7\\text{ ms}$\n\nTotal $= 0.08 + 7 = $ **7.08 ms**."
+          "title": "Transmission",
+          "body": "$\\dfrac{1000 \\times 8}{100 \\times 10^6} = 8 \\times 10^{-5}$ s $= 0.08$ ms."
+        },
+        {
+          "title": "Propagation",
+          "body": "$\\dfrac{2100 \\times 10^3}{3 \\times 10^8} = 7 \\times 10^{-3}$ s $= 7$ ms."
+        },
+        {
+          "title": "Total",
+          "body": "$7 + 0.08 = 7.08$ ms."
         }
       ],
       "answer": {
@@ -3375,12 +3635,20 @@
       ],
       "steps": [
         {
-          "title": "Bytes sent in one MSL",
-          "body": "$\\dfrac{10^9 \\times 60}{8} = 7.5 \\times 10^9$ bytes."
+          "title": "What TCP numbers",
+          "body": "Every **byte** has its own sequence number. A number must not be used again while an old segment may still be alive, which is $60$ s."
+        },
+        {
+          "title": "Bytes sent in 60 s",
+          "body": "$10^9 \\times 60 / 8 = 7.5 \\times 10^9$ bytes."
         },
         {
           "title": "Bits needed",
-          "body": "$2^{32} \\approx 4.29 \\times 10^9 < 7.5 \\times 10^9 \\le 2^{33} \\approx 8.59 \\times 10^9$\n\nSo $\\lceil \\log_2(7.5 \\times 10^9) \\rceil = $ **33** bits."
+          "body": "$2^{32} \\approx 4.29 \\times 10^9$ is too small. $2^{33} \\approx 8.59 \\times 10^9$ is enough."
+        },
+        {
+          "title": "Answer",
+          "body": "**33** bits."
         }
       ],
       "answer": {
@@ -3402,12 +3670,16 @@
       ],
       "steps": [
         {
-          "title": "CPIs",
-          "body": "$\\text{CPI}_{X1} = 1 + 0.3 \\times 2 = 1.6$\n\n$\\text{CPI}_{X2} = 1 + 0.3 \\times (1 - 0.8) \\times 2 = 1 + 0.12 = 1.12$"
+          "title": "CPI of X₁",
+          "body": "Every branch ($30\\%$) adds $2$ stall cycles: $1 + 0.3 \\times 2 = 1.6$."
+        },
+        {
+          "title": "CPI of X₂",
+          "body": "The predictor removes the stall for the $80\\%$ of branches it predicts correctly, so only $20\\%$ of branches still stall: $1 + 0.3 \\times 0.2 \\times 2 = 1.12$."
         },
         {
           "title": "Speedup",
-          "body": "$\\dfrac{1.6}{1.12} = 1.4286 \\approx$ **1.43**"
+          "body": "The clock and the number of instructions are the same, so compare CPIs: $\\dfrac{1.6}{1.12} = 1.43$."
         }
       ],
       "answer": {
@@ -3595,12 +3867,20 @@
       ],
       "steps": [
         {
-          "title": "Grouping from the grammar",
-          "body": "$S \\to S\\,\\#\\,T$ (left-recursive) and $T \\to T\\,\\%\\,R$: % binds tighter, both group left.\n\n$20 \\# 10 \\% 5 \\# 8 \\% 2 \\% 2 = \\big(20 \\# (10 \\% 5)\\big) \\# \\big((8 \\% 2) \\% 2\\big)$"
+          "title": "Which operator is stronger?",
+          "body": "% is made lower in the grammar (in $T$), so it is done first. # is made in $S$."
         },
         {
-          "title": "Evaluate",
-          "body": "$10 \\% 5 = 10 \\div 5 = 2$\n\n$(8 \\% 2) \\% 2 = (8 \\div 2) \\div 2 = 4 \\div 2 = 2$\n\n$S.val = (20 \\times 2) \\times 2 = $ **80**"
+          "title": "Which way do they group?",
+          "body": "Both rules repeat on the left, so both group from the left."
+        },
+        {
+          "title": "Compute",
+          "body": "$10 \\div 5 = 2$. And $(8 \\div 2) \\div 2 = 2$. Then $20 \\times 2 = 40$ and $40 \\times 2 = 80$."
+        },
+        {
+          "title": "Answer",
+          "body": "$80$."
         }
       ],
       "answer": {
