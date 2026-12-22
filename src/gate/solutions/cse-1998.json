@@ -2261,7 +2261,7 @@
           }
         }
       ],
-      "shortcut": "The good endings are `00` and `11`. Write down every different start of them: ε, `0`, `1`, `00`, `11`. That is 5 states.\n\n- **Works when:** the endings need different things to finish, as here.\n- **Fails when:** endings differ only at the front. For `01` and `11` the list has 5 names, but only the last symbol and “at least 2 symbols” matter: 3 states.",
+      "shortcut": "The good endings are `00` and `11`. Write down every different start of them: ε, `0`, `1`, `00`, `11`. That is 5 states.\n\n- **Works when:** the two endings finish with different symbols, as here.\n- **Fails when:** they finish with the same symbol. For `01` and `11` the list has 5 names, but only the last symbol and “at least 2 symbols” matter: 3 states.",
       "animation": {
         "kind": "automaton",
         "layout": "circle",
