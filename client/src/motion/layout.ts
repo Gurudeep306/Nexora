@@ -1476,7 +1476,9 @@ const frames: Builder = (s, f, m, width) => {
     })
   }
   const rowH = cap + box
-  const tallOf = g.levels.map((rows, k) => (Math.max(0, ...rows.flatMap((r) => flow(r, k).map((p) => p[1]))) + 1) * (rowH + 6) - 6 + 2 * pad - 4)
+  // A call that never has a variable (main, waiting) needs only its name's height.
+  const bare = (k: number) => !s.rooms && (g.levels[k] ?? []).every((r) => !r.length)
+  const tallOf = g.levels.map((rows, k) => bare(k) ? 48 : (Math.max(0, ...rows.flatMap((r) => flow(r, k).map((p) => p[1]))) + 1) * (rowH + 6) - 6 + 2 * pad - 4)
   const H = tallOf.reduce((a, h) => a + h + between, s.rooms ? 0 : -between)
   const out: Placed[] = []
   const trays: Tray[] = []
@@ -1491,7 +1493,7 @@ const frames: Builder = (s, f, m, width) => {
     flow(sizes.map((z) => z.w), k).forEach(([x, line], i) => out.push({ id: ids[i], x: x + dx, y: y + pad - 4 + cap + line * (rowH + 6), w: sizes[i].w, h: box, tagSide: 'bottom', enter: [0, -10] }))
     trays.push({ id: `${s.id}-call${k}`, x: dx, y, w: w - 2 * dx, h: s.rooms ? H - y - k * between : tallOf[k], named: true })
     const under = s.rooms ? c.note : k < all.length - 1 ? CALL.waits : undefined
-    const mid = y + pad - 4 + cap + box / 2 + 5
+    const mid = bare(k) ? y + 29 : y + pad - 4 + cap + box / 2 + 5
     marks.push({ id: `${s.id}-name${k}`, text: c.name, x: pad + dx, y: under ? mid - 8 : mid, anchor: 'start', clear: true })
     if (under) marks.push({ id: `${s.id}-wait${k}`, text: under, x: pad + dx, y: mid + 9, anchor: 'start', sans: true, tone: 'muted' })
     y -= between
@@ -1715,6 +1717,9 @@ export function layoutFrame(f: Frame, m: Metrics, width: number, slots?: Slots):
     if (p.tagSide === 'bottom') rects.push({ x: p.x, y: p.y + p.h, w: p.w, h: TAG_BAND + 18 })
     if (p.tagSide === 'right') rects.push({ x: p.x + p.w, y: p.y, w: 70, h: p.h })
   }
+  // The words under a tree's lowest nodes belong to the picture too.
+  for (const t of f.structures)
+    if (t.kind === 'tree') for (const p of Object.values(blocks)) if (f.blocks[p.id]?.of === t.id && f.blocks[p.id].under) rects.push({ x: p.x, y: p.y + p.h, w: p.w, h: 22 })
   for (const t of titles) rects.push({ x: t.x, y: t.y - 12, w: textWidth(t.text, 12, false, 600), h: 16 })
   // Room for values passing each other along a row (one over, one under).
   for (const p of Object.values(blocks)) {

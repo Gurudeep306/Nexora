@@ -226,12 +226,13 @@ export const depth: Algorithm = {
     const n = num(inp.n, 6, 1, 6)
     return trace((t) => {
       const S = t.calls('calls', `Call stack: room for ${ROOM}`)
+      const name = ['java', 'js', 'go'].includes(lang) ? 'upTo' : 'up_to'
       let level = 0
       for (let k = n; k >= 0 && level < ROOM; k--, level++) {
-        S.push('up_to', { n: k })
+        S.push(name, { n: k })
         if (level === ROOM - 1 && k > 0) {
           S.role('n', 'removed')
-          t.step('full', `No room for up_to(${k - 1}). The stack overflows, and ${FULL[lang] ?? 'the program stops'}.`)
+          t.step('full', `No room for ${name}(${k - 1}). The stack overflows, and ${FULL[lang] ?? 'the program stops'}.`)
         } else if (k > 0) t.step('call', level ? 'One more frame. Nobody has finished yet.' : `Add the numbers up to ${n}, one call per number.`)
         else {
           S.gives(0)
