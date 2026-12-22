@@ -12,6 +12,7 @@ import { Icon } from '@/components/icon/Icon'
 import { useAuth } from '@/context/AuthContext'
 import { useSite } from '@/context/SiteContext'
 import { areaOf, crumbs } from './nav'
+import { nameOf } from './pageNames'
 import { cleanSearch, clearRecent, recentAddress, setDevice, useRecent, useShell } from './shellStore'
 import { SidebarItem } from './SidebarItem'
 
@@ -26,11 +27,12 @@ export function split(to: string): [string, string] {
 /** An address the breadcrumb model does not know (a mistyped or retired page) is never offered again. */
 export const NOT_FOUND = 'Page not found'
 
-/** The page's own name from the breadcrumb model, for a recent address. */
+/** The page's own name for a recent address: what it called itself, else the breadcrumb model's. */
 export function titleOf(to: string): string {
   const [p, q] = split(to)
   const trail = crumbs(p, q)
-  return trail[trail.length - 1]?.label ?? to
+  const last = trail[trail.length - 1]?.label ?? to
+  return last === NOT_FOUND || q ? last : (nameOf(p) ?? last)
 }
 
 function monogram(title: string): string {

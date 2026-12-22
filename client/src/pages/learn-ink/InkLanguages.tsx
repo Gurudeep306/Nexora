@@ -21,6 +21,7 @@ import { PL_LANGS, PL_NEXT, isPlLang, plInfo, setPlLang, usePlLang, type PlLang 
 import { matchesAll } from './topicProgress'
 import { ATLAS_IDS } from './languages/atlas'
 import { written } from './languages/course'
+import { KeepSlot } from './languages/KeepSlot'
 import { NextLanguage } from './languages/NextLanguage'
 import { NextStopCard } from './languages/NextStopCard'
 import { PathLine, StopList } from './languages/PathLine'
@@ -52,8 +53,6 @@ export default function InkLanguages() {
   const everything = [...path, ...tracks].flatMap((s) => s.stops)
   const hits = q.trim() ? everything.filter((s) => matchesAll(`${s.title} ${s.blurb}`, q)) : null
   const atlas = ATLAS_IDS.filter((id) => ATLAS_LANGS[id])
-  const stops = path.reduce((n, s) => n + s.stops.length, 0)
-  const ready = path.reduce((n, s) => n + written(s.stops).length, 0)
 
   return (
     <IndexTemplate variant="narrow" header={<PageHeader title="Programming languages" fact="One course. The ideas are shared; you see them in your language." />}>
@@ -74,11 +73,12 @@ export default function InkLanguages() {
         </div>
 
         <NextStopCard lang={lang} next={next} done={done} total={total} started={started} />
+        <KeepSlot lang={lang} />
 
         <Section
           id="path"
           title="The path"
-          line={`${stops} stops, the same for every language${ready < stops ? `. ${ready} are ready.` : '.'}`}
+          line={`${total} stops, the same for every language.`}
           action={
             <div className="lh-search">
               <SearchInput value={q} onChange={(e) => setQ(e.target.value)} onClear={() => setQ('')} placeholder="Find a stop" aria-label="Find a stop" />
@@ -122,6 +122,13 @@ export default function InkLanguages() {
             </div>
           </Section>
         )}
+
+        <Section id="sheet" title={`${info.label} on one page`} line="Every piece of syntax so far, on one sheet of paper.">
+          <Link to={`${languageHref(lang)}?view=sheet`} className="pm-card lh-all-tile">
+            Open the sheet
+            <Icon icon={ChevronRight} size={16} className="lh-track-go" />
+          </Link>
+        </Section>
 
         <Section id="switch" title="Know a language already?" line="See only what changes in the next one.">
           <NextLanguage key={lang} lang={lang} />

@@ -8,6 +8,7 @@ import { PL_PATH, PL_TRACKS, type PlTopicInfo, type PlUnit } from '@/learn/conte
 import { findPlTopic } from '@/learn/content/languages/registry'
 import type { PlLang } from '@/learn/content/languages/langs'
 import { pagesRead, topicState, type TopicStateName } from '../topicProgress'
+import { checkpointHref, checkpointItem, checkpointOf } from './parts'
 import { HOME } from './slugs'
 
 export interface Stop {
@@ -27,6 +28,8 @@ export interface Stage {
   title: string
   summary: string
   stops: Stop[]
+  /** Build something with the stage, and prove it (part 23); undefined while there is none. */
+  check?: { title: string; to: string; done: boolean }
 }
 export interface Track {
   id: 'library' | 'types' | 'only'
@@ -47,7 +50,16 @@ function stopOf(t: PlTopicInfo, n: number, done: readonly string[]): Stop {
 
 export function pathFor(lang: PlLang, done: readonly string[]): Stage[] {
   let n = 0
-  return PL_PATH.map((u) => ({ id: u.id, title: u.title, summary: u.summary, stops: u.topics.filter((t) => covers(t, lang)).map((t) => stopOf(t, ++n, done)) }))
+  return PL_PATH.map((u) => {
+    const check = checkpointOf(u.id, lang)
+    return {
+      id: u.id,
+      title: u.title,
+      summary: u.summary,
+      check: check && { title: check.title, to: checkpointHref(u.id), done: done.includes(checkpointItem(u.id)) },
+      stops: u.topics.filter((t) => covers(t, lang)).map((t) => stopOf(t, ++n, done)),
+    }
+  })
 }
 
 /** A language's own chapters in three groups. A chapter kept in another track that also covers it (pointers, for C++) joins "Only in". */

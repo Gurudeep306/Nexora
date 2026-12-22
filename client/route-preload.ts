@@ -32,6 +32,7 @@ export const PAGE_MODULES: { path: string; modules: string[]; frame?: Frame; gue
   { path: '^/courses/[^/]+/[^/]+$', modules: ['pages/gate/notes/NotesLessonPage.tsx', 'pages/gate/notes/InkNotesReader.tsx'] },
   { path: '^/learn/languages$', modules: ['pages/LanguagesCoursePage.tsx'] },
   { path: '^/learn/languages/(?!pl-)[^/]+$', modules: ['pages/LanguagePage.tsx'] },
+  { path: '^/learn/languages/checkpoint/', modules: ['pages/LanguageCheckpointPage.tsx'] },
   { path: '^/learn/languages/pl-[^/]+(/(?!practice$)[^/]+)?$', modules: ['learn/ui/TopicPage.tsx', 'learn/ui/InkTopicReader.tsx'] },
   { path: '^/problems$', modules: ['pages/ProblemsPage.tsx', 'pages/problems/ProblemsInk.tsx'] },
   { path: '^/problems/sets$', modules: ['pages/ProblemSetsPage.tsx', 'pages/problems/ProblemSetsInk.tsx'] },

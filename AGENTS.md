@@ -818,6 +818,8 @@ the model farm.
   (`pages/learn-ink/languages/compare-data.ts`): never type a result there
   unless it ran; `node --experimental-strip-types scripts/languages/compare/verify.mjs`
   runs them all and writes the fixture its test reads.
+  A language's cheat sheet (`?view=sheet`) is made from the lessons' syntax cards; never write one by hand.
+  Checkpoints and the Keep it card show on the home when their files exist (`languages/parts.ts`).
 - **Jobs (phase 1 being built, pull request 660):** `/jobs` (one centred
   column, filter pills with counts, rows with highlights), each opening on
   its own page (the description in reading order, Apply in a side panel),
