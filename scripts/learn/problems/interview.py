@@ -1539,3 +1539,280 @@ add('int-c-network-delay', 'Message across the network', T, 'mixed-sets', 1600, 
     edge=['1 0 1\n', '3 3 1\n1 2 5\n1 3 1\n3 2 1\n', '3 2 1\n1 2 1000000000\n2 3 1000000000\n'],
     rand=lambda: (lambda n: gen_delay(n, random.randint(n, 3 * n), random.choice([10, 10**9])))(random.randint(1, 300)), n_rand=8,
     large=lambda: gen_delay(BIG // 3, BIG // 2, 10**6))
+
+
+# ─────────────────────────── Timed mocks ───────────────────────────
+
+
+def sol_daily_temps(s):
+    v = ints(s)
+    a = v[1:1 + v[0]]
+    out = [0] * len(a)
+    st = []
+    for i, x in enumerate(a):
+        while st and a[st[-1]] < x:
+            j = st.pop()
+            out[j] = i - j
+        st.append(i)
+    return fmt(out)
+
+
+add('int-c-daily-temps', 'Days until a warmer day', T, 'timed-mocks', 1300, ['monotonic stack'],
+    '<p>Given n daily temperatures, print for each day how many days you wait for a <b>strictly warmer</b> day, or 0 if no warmer day comes.</p>',
+    N_SPEC + '<p>1 ≤ a<sub>i</sub> ≤ 100.</p>', '<p>n numbers, space-separated.</p>', sol_daily_temps,
+    samples=[arr_input([30, 32, 35, 31, 29, 33, 37, 34]), arr_input([30, 30, 30])],
+    edge=[arr_input([50]), arr_input([10, 20]), arr_input([20, 10]), arr_input([5, 4, 3, 2, 1, 100])],
+    rand=lambda: arr_input([random.randint(1, random.choice([3, 100])) for _ in range(random.randint(1, SIZE))]), n_rand=8,
+    large=lambda: arr_input([100 - (i * 100 // BIG) for i in range(BIG - 1)] + [100]),
+    viz='int-mock-temps', viz_input={'temps': '30 32 35 31 29 33 37 34'})
+
+
+def sol_lru(s):
+    lines = lines_of(s)
+    cap, q = map(int, lines[0].split())
+    from collections import OrderedDict
+    od = OrderedDict()
+    out = []
+    for k in range(q):
+        p = lines[1 + k].split()
+        key = int(p[1])
+        if p[0] == 'get':
+            if key in od:
+                od.move_to_end(key)
+                out.append(str(od[key]))
+            else:
+                out.append('-1')
+        else:
+            if key in od:
+                od.move_to_end(key)
+            od[key] = int(p[2])
+            if len(od) > cap:
+                od.popitem(last=False)
+    return '\n'.join(out)
+
+
+def gen_lru(cap, q, keys):
+    ops = []
+    for _ in range(q - 1):
+        k = random.randint(1, keys)
+        ops.append(f"get {k}" if random.random() < 0.5 else f"put {k} {random.randint(0, 10**9)}")
+    ops.append(f"get {random.randint(1, keys)}")
+    return f"{cap} {q}\n" + '\n'.join(ops) + '\n'
+
+
+add('int-c-lru', 'The app\'s recent-items cache', T, 'timed-mocks', 1600, ['design', 'hash map', 'linked list'],
+    '<p>Build a cache that holds at most <code>cap</code> keys and forgets the <b>least recently used</b> one when it overflows. Two operations: <code>get k</code> prints k\'s value, or −1 if k is not cached, and counts as a use of k; <code>put k v</code> sets k\'s value (adding k, or updating it) and counts as a use. When a put makes the cache hold cap + 1 keys, the key used longest ago is removed. Each operation should take O(1).</p>',
+    '<p>The first line holds cap and q (1 ≤ cap ≤ 10<sup>5</sup>, 1 ≤ q ≤ 10<sup>5</sup>). Then q lines, each <code>get k</code> or <code>put k v</code> (1 ≤ k ≤ 10<sup>9</sup>, 0 ≤ v ≤ 10<sup>9</sup>). At least one line is a get.</p>',
+    '<p>One line per get: the value, or −1.</p>', sol_lru,
+    samples=['2 9\nput 1 1\nput 2 2\nget 1\nput 3 3\nget 2\nput 4 4\nget 1\nget 3\nget 4\n'],
+    edge=['1 4\nput 5 50\nput 6 60\nget 5\nget 6\n', '2 5\nput 1 1\nput 1 10\nput 2 2\nput 3 3\nget 1\n', '3 1\nget 7\n', '2 5\nput 1 1\nput 2 2\nget 1\nput 3 3\nget 1\n'],
+    rand=lambda: gen_lru(random.randint(1, 6), random.randint(1, 300), random.choice([4, 10, 40])), n_rand=8,
+    large=lambda: gen_lru(500, BIG, 2000))
+
+
+def sol_histogram(s):
+    v = ints(s)
+    h = v[1:1 + v[0]] + [0]
+    st, best = [], 0
+    for i, x in enumerate(h):
+        start = i
+        while st and st[-1][1] >= x:
+            j, y = st.pop()
+            best = max(best, y * (i - j))
+            start = j
+        st.append((start, x))
+    return str(best)
+
+
+add('int-c-largest-rectangle', 'Biggest banner on the skyline', T, 'timed-mocks', 1800, ['monotonic stack'],
+    '<p>Bars of width 1 stand side by side with heights h<sub>i</sub>. Print the area of the largest rectangle that fits inside the bars (its sides line up with the bars, and it may span several of them).</p>',
+    N_SPEC + '<p>0 ≤ h<sub>i</sub> ≤ 10<sup>9</sup>.</p>', '<p>Print the largest area (64-bit).</p>', sol_histogram,
+    samples=[arr_input([2, 1, 5, 6, 2, 3]), arr_input([2, 4])],
+    edge=[arr_input([0]), arr_input([7]), arr_input([3, 3, 3]), arr_input([1, 2, 3, 4, 5]), arr_input([10**9] * 4)],
+    rand=lambda: arr_input([random.randint(0, random.choice([5, 10**9])) for _ in range(random.randint(1, SIZE))]), n_rand=8,
+    large=lambda: arr_input([random.randint(0, 10**5) for _ in range(BIG)]))
+
+
+def sol_sliding_max(s):
+    v = ints(s)
+    n, k = v[0], v[1]
+    a = v[2:2 + n]
+    dq, out = deque(), []
+    for i, x in enumerate(a):
+        while dq and a[dq[-1]] <= x:
+            dq.pop()
+        dq.append(i)
+        if dq[0] <= i - k:
+            dq.popleft()
+        if i >= k - 1:
+            out.append(a[dq[0]])
+    return fmt(out)
+
+
+add('int-c-sliding-max', 'Best score in every window', T, 'timed-mocks', 1600, ['monotonic deque', 'sliding window'],
+    '<p>For each block of k consecutive values, print its maximum. Recomputing each block is O(n·k), too slow for n = k/2 = 10<sup>5</sup>.</p>',
+    '<p>The first line holds n and k (1 ≤ k ≤ n ≤ 2·10<sup>5</sup>). The second line holds n integers, |a<sub>i</sub>| ≤ 10<sup>9</sup>.</p>',
+    '<p>n − k + 1 numbers, space-separated.</p>', sol_sliding_max,
+    samples=['8 3\n1 3 -1 -3 5 3 6 7\n', '3 3\n2 9 4\n'],
+    edge=['1 1\n-4\n', '4 1\n4 3 2 1\n', '5 2\n5 5 5 5 5\n', '6 3\n6 5 4 3 2 1\n'],
+    rand=lambda: gen_window(random.randint(1, SIZE), random.choice([5, 10**9])), n_rand=8,
+    large=lambda: f"{BIG} {BIG // 2}\n{fmt(list(range(BIG, 0, -1)))}\n")
+
+
+def sol_word_break(s):
+    lines = lines_of(s)
+    text = lines[0].strip()
+    m = int(lines[1])
+    words = set(lines[2].split()[:m]) if m else set()
+    L = max((len(w) for w in words), default=0)
+    ok = [True] + [False] * len(text)
+    for i in range(1, len(text) + 1):
+        for ln in range(1, min(L, i) + 1):
+            if ok[i - ln] and text[i - ln:i] in words:
+                ok[i] = True
+                break
+    return 'YES' if ok[-1] else 'NO'
+
+
+def gen_word_break(n, alpha, good):
+    words = list({rword(random.randint(1, 4), alpha) for _ in range(random.randint(1, 8))})
+    if good:
+        text = ''
+        while len(text) < n:
+            text += random.choice(words)
+    else:
+        text = rword(n, alpha)
+    return f"{text}\n{len(words)}\n{' '.join(words)}\n"
+
+
+add('int-c-word-break', 'Split the hashtag into words', T, 'timed-mocks', 1500, ['dp', 'strings'],
+    '<p>A hashtag lost its spaces. Can the text be cut into pieces so that every piece is a word from the dictionary? Words may be used any number of times. Print <code>YES</code> or <code>NO</code>.</p>',
+    '<p>The first line is the text (1 to 5000 lowercase letters). The second line holds m (1 ≤ m ≤ 1000), the third the m dictionary words, each 1 to 20 lowercase letters.</p>',
+    '<p><code>YES</code> or <code>NO</code>.</p>', sol_word_break,
+    samples=['indiawins\n3\nwin india wins\n', 'catsandog\n5\ncats dog sand and cat\n'],
+    edge=['a\n1\na\n', 'a\n1\nb\n', 'aaaaaaab\n2\na aa\n', 'abab\n1\nab\n'],
+    rand=lambda: gen_word_break(random.randint(1, 60), random.choice(['ab', 'abc']), random.random() < 0.5), n_rand=9,
+    large=lambda: f"{'a' * 4999}b\n20\n{' '.join('a' * i for i in range(1, 21))}\n")
+
+
+def sol_median(s):
+    v = ints(s)
+    lo, hi, out = [], [], []
+    for x in v[1:1 + v[0]]:
+        if not lo or x <= -lo[0]:
+            heapq.heappush(lo, -x)
+        else:
+            heapq.heappush(hi, x)
+        if len(lo) > len(hi) + 1:
+            heapq.heappush(hi, -heapq.heappop(lo))
+        elif len(hi) > len(lo):
+            heapq.heappush(lo, -heapq.heappop(hi))
+        out.append(-lo[0])
+    return fmt(out)
+
+
+add('int-c-median-stream', 'Running median of marks', T, 'timed-mocks', 1700, ['heap', 'two heaps', 'design'],
+    '<p>Marks arrive one at a time. After each one, print the median of all marks so far; with an even count, print the <b>lower</b> of the two middle marks.</p>',
+    N_SPEC + '<p>|a<sub>i</sub>| ≤ 10<sup>9</sup>.</p>', '<p>n numbers, space-separated.</p>', sol_median,
+    samples=[arr_input([5, 15, 1, 3, 8]), arr_input([2, 2, 2])],
+    edge=[arr_input([7]), arr_input([2, 1]), arr_input([1, 2]), arr_input([5, 4, 3, 2, 1])],
+    rand=lambda: arr_input([random.randint(-random.choice([5, 10**9]), 10**9) for _ in range(random.randint(1, SIZE))]), n_rand=8,
+    large=lambda: arr_input([random.randint(1, 10**5) for _ in range(BIG)]))
+
+
+def sol_decode(s):
+    text = s.split()[0]
+    stack, cur, num = [], '', 0
+    for ch in text:
+        if ch.isdigit():
+            num = num * 10 + int(ch)
+        elif ch == '[':
+            stack.append((cur, num))
+            cur, num = '', 0
+        elif ch == ']':
+            prev, k = stack.pop()
+            cur = prev + cur * k
+        else:
+            cur += ch
+    return cur
+
+
+def gen_encoded(budget, depth=0):
+    """A random encoded string whose decoded length stays at most budget."""
+    out, used = '', 0
+    while used < budget and random.random() < 0.8:
+        if depth < 4 and budget - used >= 4 and random.random() < 0.4:
+            k = random.randint(2, 12)
+            inner_budget = (budget - used) // k
+            inner = gen_encoded(inner_budget, depth + 1)
+            if not inner:
+                continue
+            out += f"{k}[{inner}]"
+            used += k * len(sol_decode(inner))
+        else:
+            out += rword(1, 'abcxyz')
+            used += 1
+    return out
+
+
+def enc_input(budget):
+    e = ''
+    while not e:
+        e = gen_encoded(budget)
+    return e + '\n'
+
+
+add('int-c-decode-string', 'Unpack the compressed message', T, 'timed-mocks', 1500, ['stack', 'strings', 'recursion'],
+    '<p>A message is compressed with the rule <code>k[text]</code>, meaning text written k times; rules can nest. For example <code>3[a2[c]]</code> unpacks to <code>accaccacc</code>. Print the unpacked message.</p>',
+    '<p>One line: the compressed message, at most 10<sup>4</sup> characters, made of lowercase letters, digits and brackets. Every k is between 1 and 300 and is followed by a bracket; brackets are balanced. The unpacked message has 1 to 10<sup>5</sup> letters.</p>',
+    '<p>The unpacked message.</p>', sol_decode,
+    samples=['3[a2[c]]\n', '2[ab]3[x]y\n'],
+    edge=['a\n', '1[z]\n', '10[a]\n', 'ab2[q]c\n', '2[2[2[b]]]\n'],
+    rand=lambda: enc_input(random.choice([20, 200, 2000])), n_rand=8,
+    large=lambda: '300[' + '3[ab]' * 30 + 'x' + ']\n')
+
+
+def sol_min_window(s):
+    a, b = s.split()[:2]
+    need = Counter(b)
+    missing = len(b)
+    left, best = 0, None
+    for r, ch in enumerate(a):
+        if need[ch] > 0:
+            missing -= 1
+        need[ch] -= 1
+        if missing == 0:
+            while need[a[left]] < 0:
+                need[a[left]] += 1
+                left += 1
+            if best is None or r - left + 1 < best[1] - best[0]:
+                best = (left, r + 1)
+            need[a[left]] += 1
+            missing += 1
+            left += 1
+    return a[best[0]:best[1]] if best else '-'
+
+
+def brute_min_window(s):
+    a, b = s.split()[:2]
+    need = Counter(b)
+    for ln in range(len(b), len(a) + 1):
+        for i in range(len(a) - ln + 1):
+            c = Counter(a[i:i + ln])
+            if all(c[k] >= v for k, v in need.items()):
+                return a[i:i + ln]
+    return '-'
+
+
+for _ in range(300):
+    _s = two_lines(rword(random.randint(1, 12), 'abc'), rword(random.randint(1, 4), 'abc'))
+    assert sol_min_window(_s) == brute_min_window(_s), _s
+
+
+add('int-c-min-window-substring', 'Shortest stretch with every letter', T, 'timed-mocks', 1900, ['sliding window', 'hash map', 'strings'],
+    '<p>Find the shortest contiguous piece of text A that contains every letter of B, counting repeats (if B has two <code>a</code>s, the piece needs two). If several shortest pieces exist, print the one that starts first; if none exists, print <code>-</code>.</p>',
+    '<p>Two lines: A and B, each 1 to 10<sup>5</sup> lowercase letters.</p>', '<p>The piece, or <code>-</code>.</p>', sol_min_window,
+    samples=[two_lines('adobecodebanc', 'abc'), two_lines('a', 'aa')],
+    edge=[two_lines('a', 'a'), two_lines('ab', 'b'), two_lines('abc', 'cba'), two_lines('aaflslflsldkalskaaa', 'aaa'), two_lines('xyz', 'q')],
+    rand=lambda: two_lines(rword(random.randint(1, 400), random.choice(['abc', 'abcdefgh'])), rword(random.randint(1, 6), 'abcd')), n_rand=8,
+    large=lambda: two_lines(rword(BIG, 'abcdefghij'), rword(30, 'abcdefghij')))
