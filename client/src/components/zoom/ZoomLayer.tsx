@@ -71,12 +71,12 @@ function findSpots(root: HTMLElement): Spot[] {
 
 /**
  * Equations written inside a sentence never push the page sideways: one wider
- * than its line becomes its own sideways-scrolling box, reachable by keyboard
+ * than its line (an animation's frame, .fig, is not one) becomes its own sideways-scrolling box, reachable by keyboard
  * (axe scrollable-region-focusable). Display equations inside another block
  * scroll in their focusable wrapper.
  */
 function markWideInline(root: HTMLElement) {
-  for (const el of root.querySelectorAll<HTMLElement>('.nm:not(.nm-display):not(.rf-wide-math), .md-display-inline:not(.rf-wide-math)')) {
+  for (const el of root.querySelectorAll<HTMLElement>('.nm:not(.nm-display):not(.fig):not(.rf-wide-math), .md-display-inline:not(.rf-wide-math)')) {
     if (el.closest(ZOOM_SELECTOR) || el.closest('.zm-stage')) continue
     const line = el.parentElement
     if (!line) continue

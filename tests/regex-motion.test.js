@@ -207,7 +207,8 @@ test("every picture is clean on a phone and on a wide screen", async () => {
   const { thompson } = await load("regex/thompson.ts");
   const { lettersOf } = await load("regex/spec.ts");
   const bad = [];
-  const look = (name, m, widths = WIDTHS) => widths.forEach((w) => bad.push(...layoutProblems(layoutMachine(m, w), w).map((p) => `${name} at ${w}: ${p}`)));
+  // A folded example is narrower still: 236 px inside its row on a small phone.
+  const look = (name, m, widths = name.includes("toc-04-ex-") ? [236, ...WIDTHS] : WIDTHS) => widths.forEach((w) => bad.push(...layoutProblems(layoutMachine(m, w), w).map((p) => `${name} at ${w}: ${p}`)));
   for (const [file, s] of specs) {
     for (const c of s.cases ?? []) {
       if (s.kind !== "remove") look(`${file} ${c.name}`, c.machine);
@@ -216,7 +217,7 @@ test("every picture is clean on a phone and on a wide screen", async () => {
         look(`${file} ${c.name}, ${q} first`, S.wholeStory(c.machine, frames).machine);
       }
     }
-    for (const o of s.options ?? []) look(`${file} ${o.name}`, o.machine, [292, 300]);
+    for (const o of s.options ?? []) look(`${file} ${o.name}`, o.machine, file.includes("-ex-") ? [236, 300] : [292, 300]);
     if (s.machine) look(file, s.machine);
     for (const g of s.grammars ?? (s.answer === "grammar" ? [{ rules: s.target }] : [])) look(`${file} ${g.rules}`, G.grammarMachine(G.readGrammar(g.rules), lettersOf(g.rules), S.placeGrammar(g.rules)).machine);
   }
