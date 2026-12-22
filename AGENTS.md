@@ -749,6 +749,10 @@ from a range, since test files run in parallel and a clash fails the run.
   (`README.md`, `animations.md`, one file per subject). Digital Logic is the
   bar. The reference notes PDFs are third-party: they live in a private repo,
   never in this one.
+- **Theory of Computation** (being built, 2026-12) is short and to the point, not a notes-style
+  course: every topic is taught by its categories of problems, each animated. Job book, the split
+  into parallel parts and the shared-file rules: `docs/gate/notes-pipeline/toc.md`; every category and
+  its past questions: `docs/gate/toc/OUTLINE.md`.
 - In TypeScript template strings, escape math backslashes (`\\infty`).
 
 ## Hive (moved out)
