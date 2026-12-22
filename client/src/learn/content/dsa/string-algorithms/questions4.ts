@@ -1,0 +1,135 @@
+import type { Question } from '../../../questions/types'
+
+const T = 'string-algorithms'
+const P = 'chapter-test'
+
+/** The chapter test: questions drawn from the whole chapter, mixed kinds. */
+export const questions4: Question[] = [
+  {
+    id: 'sal-q-t-pick-one', topic: T, page: P, kind: 'mcq', difficulty: 'easy',
+    title: 'One pattern, one text',
+    prompt: 'Find every occurrence of one pattern (length 10⁵) in a text (length 10⁶), with a guaranteed worst case. Best choice?',
+    options: ['KMP or the Z-function', 'The naive search', 'A suffix array of the text', 'Aho–Corasick with one pattern'],
+    answer: 0,
+    explain: 'KMP and Z are O(n + m) in the worst case and need only an array. The naive search can take 10¹¹ steps. A suffix array or Aho–Corasick also work but are heavier tools for a one-pattern job.',
+  },
+  {
+    id: 'sal-q-t-pick-many', topic: T, page: P, kind: 'mcq', difficulty: 'medium',
+    title: 'Many patterns',
+    prompt: 'Check which of 10⁴ banned words (total length 10⁵) appear in a 10⁶-letter text. Best choice?',
+    options: ['Aho–Corasick', 'KMP once per word', 'Rabin–Karp with one hash per word length, each pass separately', 'Manacher'],
+    answer: 0,
+    explain: 'Aho–Corasick reads the text once for all words: O(10⁵ + 10⁶ + matches). KMP per word is 10⁴ passes over 10⁶ letters, 10¹⁰ steps. Manacher is about palindromes.',
+  },
+  {
+    id: 'sal-q-t-pick-pal', topic: T, page: P, kind: 'mcq', difficulty: 'easy',
+    title: 'Longest palindrome',
+    prompt: 'Longest palindromic substring of a 10⁶-letter string, worst case guaranteed. Best choice?',
+    options: ['Manacher, O(n)', 'Expand around every centre', 'Check every substring', 'KMP of s against reverse(s)'],
+    answer: 0,
+    explain: 'Manacher is linear on every input. Expanding around centres is O(n²) on "aaa…a"; checking every substring is O(n³). KMP of s against its reverse finds common pieces, which are not always palindromes.',
+  },
+  {
+    id: 'sal-q-t-pi', topic: T, page: P, kind: 'array', difficulty: 'easy',
+    title: 'Prefix function',
+    prompt: 'Write the prefix function of "aabaab", separated by commas.',
+    answer: [0, 1, 0, 1, 2, 3],
+    explain: 'π[1] = 1 ("a"), π[2] = 0 (b breaks it), then "a", "aa", "aab" grow again: 1, 2, 3. The last value 3 says the smallest period is 6 − 3 = 3.',
+  },
+  {
+    id: 'sal-q-t-z', topic: T, page: P, kind: 'array', difficulty: 'easy',
+    title: 'Z-function',
+    prompt: 'Write the Z-array of "abab" with z[0] = n, separated by commas.',
+    answer: [4, 0, 2, 0],
+    explain: 'At 1, b ≠ a (0). At 2, "ab" matches the start (2). At 3, b ≠ a (0). Mixing it up with π (0, 0, 1, 2) is the usual slip: π ends at i, z starts at i.',
+  },
+  {
+    id: 'sal-q-t-period', topic: T, page: P, kind: 'numeric', difficulty: 'medium',
+    title: 'Smallest period',
+    prompt: 'π[n − 1] of "abcabcab" is 5. What is its smallest period?',
+    answer: 3,
+    explain: 'Smallest period = n − π[n − 1] = 8 − 5 = 3 ("abc"). Since 3 does not divide 8, the string is not an exact power; its highest power is 1.',
+  },
+  {
+    id: 'sal-q-t-manacher-len', topic: T, page: P, kind: 'numeric', difficulty: 'easy',
+    title: 'Transformed length',
+    prompt: 'Manacher puts # around and between the letters of a string of length 5. How long is the result?',
+    answer: 11,
+    explain: '5 letters plus 6 #s: 2n + 1 = 11. Every palindrome in the new string has a single middle.',
+  },
+  {
+    id: 'sal-q-t-cost-match', topic: T, page: P, kind: 'match', difficulty: 'medium',
+    title: 'Algorithms and their cost',
+    prompt: 'Match each algorithm with its running time.',
+    left: ['KMP search', 'Expand around centre', 'Suffix array by doubling with sort()', 'Kasai LCP'],
+    right: ['O(n + m)', 'O(n²) worst case', 'O(n log² n)', 'O(n)'],
+    explain: 'KMP and Kasai are linear because a pointer only moves forward overall. Expanding around centres has a quadratic worst case. Doubling does log n rounds, each a comparison sort: O(n log² n), or O(n log n) with counting sort.',
+  },
+  {
+    id: 'sal-q-t-linear', topic: T, page: P, kind: 'multi', difficulty: 'medium',
+    title: 'Linear in the worst case',
+    prompt: 'Select every algorithm that is O(n) (or O(n + m)) in the worst case.',
+    options: ['Prefix function', 'Z-function', 'Manacher', 'Rabin–Karp with letter checks', 'Naive pattern search'],
+    answers: [0, 1, 2],
+    explain: 'π, Z and Manacher each have a pointer that never moves back. Rabin–Karp is linear only in expectation: crafted collisions force letter checks everywhere. The naive search is O(n·m).',
+  },
+  {
+    id: 'sal-q-t-aho-order', topic: T, page: P, kind: 'order', difficulty: 'medium',
+    title: 'Aho–Corasick, start to end',
+    prompt: 'Put the steps in order.',
+    items: ['Build the trie of all patterns', 'Set failure links in BFS order', 'Merge each node’s matches with its failure target’s', 'Scan the text once'],
+    explain: 'The links need the whole trie; BFS makes shallower links ready first; merging lets a state report every pattern that ends there; then one pass over the text.',
+  },
+  {
+    id: 'sal-q-t-bug', topic: T, page: P, kind: 'mcq', difficulty: 'hard',
+    title: 'Spot the bug',
+    prompt: 'A KMP search sets j = 0 after every full match. On which input does it give a wrong answer?',
+    options: ['Pattern "aa", text "aaa": it finds 1 match instead of 2', 'Pattern "ab", text "abab"', 'Pattern "abc", text "xyz"', 'It is always right, just slower'],
+    answer: 0,
+    explain: 'Resetting to 0 throws away the border, so overlapping matches are lost: after "aa" at 0, the next match at 1 is missed. For "ab" in "abab" the matches do not overlap, so the bug hides. The fix is j = π[m − 1].',
+  },
+  {
+    id: 'sal-q-t-rotation', topic: T, page: P, kind: 'fill', difficulty: 'medium',
+    title: 'Rotation check',
+    prompt: 'B is a rotation of A (same length) exactly when B occurs in which string? Fill it in.',
+    lang: 'python',
+    code: `def is_rotation(a, b):
+    return len(a) == len(b) and kmp_find(text=[[0]], pattern=b)`,
+    blanks: [['a + a', 'a+a', 'a * 2', 'a*2', '2 * a', '2*a']],
+    explain: 'Every rotation of A is a window of length |A| in A + A. Searching B in A alone only finds rotation 0; the length check stops a shorter B from passing.',
+  },
+  {
+    id: 'sal-q-t-distinct', topic: T, page: P, kind: 'numeric', difficulty: 'medium',
+    title: 'Different substrings of “abab”',
+    prompt: 'The LCP array of "abab" is 2, 0, 1. How many different substrings does it have?',
+    answer: 7,
+    explain: 'n(n+1)/2 − ΣLCP = 10 − 3 = 7: a, b, ab, ba, aba, bab, abab. Without subtracting the LCPs, "ab", "a" and "b" would be counted twice.',
+  },
+  {
+    id: 'sal-q-t-hash', topic: T, page: P, kind: 'numeric', difficulty: 'medium',
+    title: 'Rolling forward',
+    prompt: 'With a = 1, b = 2, c = 3, base 10 and modulus 997, hash("abc") = 123. What is hash("bca") after rolling one step?',
+    answer: 231,
+    explain: 'Remove a: 123 − 1·100 = 23. Shift and add a: 23·10 + 1 = 231 (below 997). Base 10 makes the hash readable: it is just the digits. Forgetting to remove the old letter gives 1231 mod 997 = 234, the hash of a 4-letter window.',
+  },
+  {
+    id: 'sal-q-t-term', topic: T, page: P, kind: 'text', difficulty: 'easy',
+    title: 'Name it',
+    prompt: 'A string that is both a proper prefix and a suffix of s is called a ____ of s.',
+    accept: ['border', 'a border'],
+    explain: 'A border. π[i] is the length of the longest border of s[0..i], and every border gives a period: n − (border length).',
+  },
+  {
+    id: 'sal-q-t-hash-collision', topic: T, page: P, kind: 'mcq', difficulty: 'hard',
+    title: 'Trusting a hash',
+    prompt: 'Your solution compares 10⁶ pairs of substrings by a single hash mod 10⁹ + 7 and never checks letters. What is the honest assessment?',
+    options: [
+      'Risky: about 10⁻³ chance per test of a wrong answer, and higher against tests made to break hashes; use two moduli or a random base',
+      'Perfectly safe: 10⁹ + 7 is prime',
+      'Always wrong',
+      'Safe only in Python',
+    ],
+    answer: 0,
+    explain: '10⁶ comparisons, each wrong with chance about 10⁻⁹, give about 10⁻³ per test, and a fixed modulus and base can be attacked on purpose. A prime modulus helps the spread but does not remove collisions. Double hashing or a random base fixes both.',
+  },
+]

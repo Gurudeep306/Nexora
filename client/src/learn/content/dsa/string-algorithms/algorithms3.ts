@@ -128,14 +128,14 @@ void suffix_array(const char* s, int n, int* sa, int* rk, int* tmp) {
       const rows = (k: number, newRank?: number[]) =>
         sa.map((i) => [i, S.slice(i), rank[i], k ? (i + k < n ? rank[i + k] : '−') : '', newRank ? newRank[i] : ''] as Scalar[])
       // Rank the first letters densely (a = 0, b = 1 …) so the numbers stay small.
-      const dense = (r: number[], order: number[], same: (a: number, b: number) => boolean) => {
+      const dense = (order: number[], same: (a: number, b: number) => boolean) => {
         const out = Array(n).fill(0)
         for (let q = 1; q < n; q++) out[order[q]] = out[order[q - 1]] + (same(order[q - 1], order[q]) ? 0 : 1)
         return out
       }
-      rank = dense(rank, sa, (a, b) => rank[a] === rank[b])
+      rank = dense(sa, (a, b) => rank[a] === rank[b])
       G.rows = rows(0)
-      G.rowLabels = sa.map((_, q) => `${q}`)
+      G.opts.rowLabels = sa.map((_, q) => `${q}`)
       const ties = () => {
         G.clear()
         sa.forEach((i, q) => {
@@ -154,10 +154,10 @@ void suffix_array(const char* s, int n, int* sa, int* rk, int* tmp) {
         const before = sa.join(',')
         sa = [...sa].sort((a, b) => key(a)[0] - key(b)[0] || key(a)[1] - key(b)[1])
         G.rows = rows(k)
-        G.rowLabels = sa.map((_, q) => `${q}`)
+        G.opts.rowLabels = sa.map((_, q) => `${q}`)
         G.clear()
         t.step('sort', before === sa.join(',') ? 'Sort by the pairs: the order does not change this round, but ties may now break.' : 'Sort the rows by the pairs, comparing two small numbers instead of long strings.', { k })
-        const nr = dense(rank, sa, (a, b) => key(a)[0] === key(b)[0] && key(a)[1] === key(b)[1])
+        const nr = dense(sa, (a, b) => key(a)[0] === key(b)[0] && key(a)[1] === key(b)[1])
         G.rows = rows(k, nr)
         G.clear()
         sa.forEach((i, q) => G.role(q, 4, nr[i] !== rank[i] ? 'write' : 'found'))
@@ -165,7 +165,7 @@ void suffix_array(const char* s, int n, int* sa, int* rk, int* tmp) {
         rank = nr
         if (rank[sa[n - 1]] === n - 1 || 2 * k >= n) {
           G.rows = rows(0)
-          G.colLabels = head
+          G.opts.colLabels = head
           ties()
           t.step('done', `All ${n} ranks differ, so the order is final. SA = [${sa.join(', ')}]. ${Math.ceil(Math.log2(n))} rounds at most, each a sort: O(n log² n), or O(n log n) with a counting sort.`, { k: 2 * k })
           break
