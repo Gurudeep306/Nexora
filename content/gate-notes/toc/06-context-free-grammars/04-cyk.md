@@ -103,7 +103,7 @@ Top cell: A.
 **Spot it:** a grammar in CNF, a string, and “which variables are in this cell?”
 
 Bottom row: every variable with a rule for that symbol. Higher cells: for each cut, take one variable
-from the left piece and one from the right piece, and look for the pair on a right side.
+from each piece and look for the pair on a right side.
 
 ::::example{#ex-cell level="gate" title="One cell with two cuts" depth="quick"}
 `S → AB |⁠ SC`, `A → a`, `B → b`, `C → AB |⁠ c`. Which variables make `abc`?
@@ -128,7 +128,7 @@ Only S. So `abc` is generated.
 :::machine{#try-table spec="toc-06-try-cyk" depth="quick"}
 :::
 
-**Rule:** a string of length $n$ has $\frac{n(n+1)}{2}$ cells, and all of them together have
+**Rule:** a string of length $n$ has $\frac{n(n+1)}{2}$ cells and
 $\frac{n^3 - n}{6}$ cuts. For a fixed grammar the time is $O(n^3)$ and the space is $O(n^2)$.
 
 :::trick{#trick-empty title="An empty cell kills its cut" depth="quick"}

@@ -22,13 +22,13 @@ it breaks. If you cannot, open it: you land on the trick, beside its example.
 
 | Lesson | The fast way |
 |:--|:--|
-| Strings, languages and the operations on them | [Read set notation with small numbers](lesson:strings-languages#read-sets) |
+| Strings languages | [Read set notation with small numbers](lesson:strings-languages#read-sets) |
 |   | [Two blocks of letters: multiply](lesson:strings-languages#two-blocks) |
 |   | [Write 0 and 1](lesson:strings-languages#zero-one) |
 |   | [Break the claim with one short string](lesson:strings-languages#take-shortest) |
 |   | [Is the cut forced?](lesson:strings-languages#forced-cut) |
 |   | [Or cut from the right](lesson:strings-languages#cut-from-right) |
-| Powers, laws and counting | [When L is drawn as a machine](lesson:language-laws#machine-lengths) |
+| Language laws | [When L is drawn as a machine](lesson:language-laws#machine-lengths) |
 |   | [No ε? Then it does not settle](lesson:language-laws#no-eps-no-stop) |
 |   | [Write it from right to left](lesson:language-laws#read-back) |
 |   | [Test with tiny sets](lesson:language-laws#test-small) |
@@ -42,14 +42,14 @@ it breaks. If you cannot, open it: you land on the trick, beside its example.
 
 | Lesson | The fast way |
 |:--|:--|
-| Read and run a DFA | [Delete what does nothing](lesson:dfa#trick-no-op) |
+| DFA | [Delete what does nothing](lesson:dfa#trick-no-op) |
 |   | [Kill options with short strings](lesson:dfa#kill-options) |
 |   | [Look at the arrows out of the double ring](lesson:dfa#trick-exit) |
 |   | [Count the smaller side](lesson:dfa#count-free) |
 |   | [No 11: add the last two counts](lesson:dfa#trick-fibonacci) |
 |   | [Fixed detail, factor gone](lesson:dfa#trick-same-machine) |
 |   | [How long must you test?](lesson:dfa#trick-long-enough) |
-| Design a minimal DFA: every category | [Fixed start: add the parts](lesson:dfa-design#trick-add-parts) |
+| DFA design | [Fixed start: add the parts](lesson:dfa-design#trick-add-parts) |
 |   | [Where can an arrow land?](lesson:dfa-design#trick-land-on) |
 |   | [Several endings: count their starts](lesson:dfa-design#trick-several-endings) |
 |   | [As many 01 as 10](lesson:dfa-design#trick-01-10) |
@@ -66,42 +66,212 @@ it breaks. If you cannot, open it: you land on the trick, beside its example.
 |   | [Can every symbol be undone?](lesson:dfa-design#trick-undo) |
 |   | [The shortest string gives a floor](lesson:dfa-design#trick-floor) |
 
+## NFA and minimisation
+
+| Lesson | The fast way |
+|:--|:--|
+| NFA | [Look at the last symbol only](lesson:nfa#trick-last-symbol) |
+|   | [Shortest string plus one](lesson:nfa#trick-shortest) |
+|   | [Read the path between the loops](lesson:nfa#trick-middle) |
+|   | [Find a symbol the start cannot read](lesson:nfa#trick-no-arrow) |
+|   | [Cut strings into pairs](lesson:nfa#trick-cuts) |
+| Epsilon NFA | [States on an ε-ring are one state](lesson:epsilon-nfa#trick-ring) |
+|   | [One letter: write only the lengths](lesson:epsilon-nfa#trick-lengths) |
+|   | [Slide before, not after](lesson:epsilon-nfa#trick-once) |
+|   | [Test the first part alone](lesson:epsilon-nfa#trick-first-part) |
+| Subset construction | [An accepting trap swallows everything](lesson:subset-construction#trick-trap) |
+|   | [Count the NFA from the easier end](lesson:subset-construction#trick-turn-nfa) |
+|   | [Count factors from the marked symbol](lesson:subset-construction#trick-factors) |
+|   | [Keep two machines ready](lesson:subset-construction#trick-two-machines) |
+| Product and complement | [Say both conditions in words first](lesson:product-and-complement#trick-words) |
+|   | [One string must change its answer](lesson:product-and-complement#trick-flip-one) |
+|   | [Try the shortest strings first](lesson:product-and-complement#trick-short-first) |
+|   | [Compare the minimal sizes](lesson:product-and-complement#trick-sizes) |
+| Minimise DFA | [Merge twin rows first](lesson:minimise-dfa#trick-twins) |
+|   | [Count groups, not empty boxes](lesson:minimise-dfa#trick-groups) |
+|   | [Give every state a number](lesson:minimise-dfa#trick-count) |
+|   | [Try the empty language and one string](lesson:minimise-dfa#trick-tiny) |
+|   | [Two quick limits](lesson:minimise-dfa#trick-bounds) |
+| Machines with output | [Feed it zeros first](lesson:machines-with-output#trick-probe) |
+|   | [Count the possible carries](lesson:machines-with-output#trick-carry) |
+|   | [Work back from the target](lesson:machines-with-output#trick-backwards) |
+|   | [Count the different entries](lesson:machines-with-output#trick-entries) |
+
+## Regular expressions
+
+| Lesson | The fast way |
+|:--|:--|
+| Regex | [Shortest string first](lesson:regex#trick-shortest) |
+|   | [Glue the demand to its symbol](lesson:regex#trick-glue) |
+|   | [Exactly, at least, at most](lesson:regex#trick-how-many) |
+|   | [Drop what the others can build](lesson:regex#trick-swallow) |
+|   | [One big star: test single symbols](lesson:regex#trick-singles) |
+|   | [Write the order backwards](lesson:regex#trick-backwards) |
+|   | [Count the runs](lesson:regex#trick-runs) |
+|   | [Know the count per length](lesson:regex#trick-per-length) |
+|   | [Blocks of one size: use a power](lesson:regex#trick-same-length) |
+| Regex to automaton | [Count without drawing](lesson:regex-to-automaton#trick-state-sum) |
+|   | [Look at the start state first](lesson:regex-to-automaton#trick-start) |
+|   | [The shortest string gives a lower limit](lesson:regex-to-automaton#trick-lower) |
+| Automaton to regex | [One formula for two states](lesson:automaton-to-regex#trick-two-states) |
+|   | [Forbid a run of one symbol](lesson:automaton-to-regex#trick-short-runs) |
+|   | [Put the option into the equation](lesson:automaton-to-regex#trick-put-in) |
+|   | [Powers of 2: only the last bits count](lesson:automaton-to-regex#trick-last-bits) |
+|   | [Divisible by 3 without dividing](lesson:automaton-to-regex#trick-odd-even) |
+| Regular grammars | [Mirror the rules, mirror the strings](lesson:regular-grammars#trick-mirror) |
+|   | [Loops with a star, then the exit](lesson:regular-grammars#trick-loop-exit) |
+|   | [Drop the longer round trip](lesson:regular-grammars#trick-drop-loop) |
+|   | [One terminal means regular](lesson:regular-grammars#trick-one-terminal) |
+
 ## Regular or not?
 
 | Lesson | The fast way |
 |:--|:--|
-| Closure of regular languages | [Complement works both ways](lesson:closure-regular#trick-complement) |
-| Myhill–Nerode: states are classes of strings | [It never gets stuck](lesson:myhill-nerode#trick-mn) |
+| Closure regular | [Take it apart into single strings](lesson:closure-regular#trick-single) |
+|   | [Plug in the extreme sets](lesson:closure-regular#trick-plug) |
+|   | [Judge the complement instead](lesson:closure-regular#trick-complement) |
+|   | [Is a part repeated in the result?](lesson:closure-regular#trick-twice) |
+|   | [Set P to everything](lesson:closure-regular#trick-sigma) |
+| Is it regular | [Look for a number before the shape](lesson:is-it-regular#trick-limit) |
+|   | [Underline the letters in the exponents](lesson:is-it-regular#trick-underline) |
+|   | [Start with a million 0s](lesson:is-it-regular#trick-long-run) |
+|   | [Where does the free part stand?](lesson:is-it-regular#trick-where-x) |
+|   | [Two in a row?](lesson:is-it-regular#trick-in-a-row) |
+|   | [Write down the gaps](lesson:is-it-regular#trick-gaps) |
+| Pumping lemma | [Which way should you pump?](lesson:pumping-lemma#trick-direction) |
+|   | [Take the largest option](lesson:pumping-lemma#trick-largest) |
+|   | [Strike out “satisfies, so”](lesson:pumping-lemma#trick-one-way) |
+|   | [Cross out useless states](lesson:pumping-lemma#trick-cross-out) |
+| Myhill nerode | [Count lists of endings](lesson:myhill-nerode#trick-endings) |
+|   | [Finish the shorter one](lesson:myhill-nerode#trick-mn) |
+| Regular shortcuts | [Try a*b* first](lesson:regular-shortcuts#trick-sieve) |
+|   | [Take A and its complement](lesson:regular-shortcuts#trick-pair) |
+|   | [The longest length you cannot make](lesson:regular-shortcuts#trick-frobenius) |
+|   | [Replace inside the exponents](lesson:regular-shortcuts#trick-image) |
 
 ## Context-free grammars
 
 | Lesson | The fast way |
 |:--|:--|
-| Parse trees and ambiguity | [Brackets leave no choice](lesson:ambiguity#brackets) |
+| Grammars | [Read the end first, then the tail](lesson:grammars#trick-ends) |
+|   | [Use one rule alone: that is an edge](lesson:grammars#trick-edges) |
+|   | [One letter: write only the lengths](lesson:grammars#trick-lengths) |
+|   | [Let the counts reject, not accept](lesson:grammars#trick-reject) |
+|   | [Give S a value and test every rule](lesson:grammars#trick-value) |
+|   | [Far pair outside, near pair inside](lesson:grammars#trick-far) |
+|   | [Read the sign, choose the ending](lesson:grammars#trick-surplus) |
+|   | [One symbol for each step](lesson:grammars#trick-one-each) |
+| Ambiguity | [Brackets leave no choice](lesson:ambiguity#brackets) |
+|   | [Where can two choices meet?](lesson:ambiguity#trick-meet) |
+|   | [Different first symbols: one tree](lesson:ambiguity#trick-first) |
+|   | [The same variable at both ends](lesson:ambiguity#trick-both-ends) |
+|   | [Bracket level by level](lesson:ambiguity#trick-brackets-in) |
+|   | [Test the “or” for strings in both parts](lesson:ambiguity#trick-overlap) |
+| Normal forms | [Equal neighbours: count plus one](lesson:normal-forms#trick-versions) |
+|   | [An even number is wrong](lesson:normal-forms#trick-odd) |
+|   | [Next power of 2, then one more](lesson:normal-forms#trick-powers) |
+|   | [Count the rules without converting](lesson:normal-forms#trick-count-rules) |
+|   | [Look for the loop, not for strings](lesson:normal-forms#trick-loop) |
+| CYK | [An empty cell kills its cut](lesson:cyk#trick-empty) |
 
 ## Pushdown automata
 
 | Lesson | The fast way |
 |:--|:--|
-| Read, run and design a PDA | [Three ways GATE writes one move](lesson:pda#labels) |
+| PDA | [Count before you run](lesson:pda#trick-length) |
+|   | [Read the last arrow first](lesson:pda#trick-last-arrow) |
+|   | [Look for the move that pops Z](lesson:pda#trick-pops-z) |
+|   | [Half the length](lesson:pda#trick-half) |
+|   | [Is the limit a number?](lesson:pda#trick-fixed-limit) |
+| PDA design | [Test the range with one 0](lesson:pda-design#trick-one-zero) |
+|   | [Read only the arrow to the pop state](lesson:pda-design#trick-middle-arrow) |
+|   | [Split “different” into two](lesson:pda-design#trick-split) |
+|   | [Give every letter a weight](lesson:pda-design#trick-weights) |
+|   | [Draw an arc for each pair](lesson:pda-design#trick-arcs) |
+|   | [“Or” is a guess, “and” is not](lesson:pda-design#trick-or-and) |
+| CFG and PDA | [Count a run without running it](lesson:cfg-and-pda#trick-steps) |
+|   | [Look where symbols disappear](lesson:cfg-and-pda#trick-useful) |
+| DPDA | [Only the PDA row has a gap](lesson:dpda#trick-pda-row) |
+|   | [Try two futures](lesson:dpda#trick-two-futures) |
+|   | [LL decides first, LR decides last](lesson:dpda#trick-first-letter) |
+|   | [Find one string inside another](lesson:dpda#trick-prefix) |
+
+## Context-free or not?
+
+| Lesson | The fast way |
+|:--|:--|
+| Is it context free | [All signs the same: no stack at all](lesson:is-it-context-free#trick-same-sign) |
+|   | [Write the pairs as brackets](lesson:is-it-context-free#trick-brackets) |
+|   | [Set one count to 0](lesson:is-it-context-free#trick-zero) |
+|   | [Make w one symbol, let x swallow the rest](lesson:is-it-context-free#trick-swallow) |
+|   | [One letter under a star is always regular](lesson:is-it-context-free#trick-star) |
+|   | [Is the product real?](lesson:is-it-context-free#trick-fake-product) |
+| CFL pumping | [Stand on the edge of the condition](lesson:cfl-pumping#trick-witness) |
+|   | [Find the variable that comes back](lesson:cfl-pumping#trick-loop) |
+|   | [Pin the free letter, then look again](lesson:cfl-pumping#trick-pin) |
+| Closure CFL | [Put Σ* or ∅ in place of one language](lesson:closure-cfl#trick-extreme) |
+|   | [Look at the complement](lesson:closure-cfl#trick-complement-test) |
+|   | [Sort the letters so that the arcs cross](lesson:closure-cfl#trick-sort) |
+|   | [Count what is still free](lesson:closure-cfl#trick-free-counts) |
+|   | [Can every start be repaired?](lesson:closure-cfl#trick-repair) |
+|   | [Erase all letters but one](lesson:closure-cfl#trick-erase) |
+
+## Turing machines and language classes
+
+| Lesson | The fast way |
+|:--|:--|
+| Turing machine | [Look for two boxes that play ping-pong](lesson:turing-machine#trick-ping-pong) |
+|   | [Test the option on a string outside L](lesson:turing-machine#trick-outside) |
+|   | [Rounds times width](lesson:turing-machine#trick-rounds) |
+|   | [Two probes kill three options](lesson:turing-machine#trick-probe) |
+|   | [The halting state counts once](lesson:turing-machine#trick-halt-once) |
+| TM variants | [Same languages, squared time](lesson:tm-variants#trick-square) |
+|   | [Count the memories without a limit](lesson:tm-variants#trick-memories) |
+|   | [D or N matters only for the PDA](lesson:tm-variants#trick-dn) |
+|   | [No pencil, or no way back: regular](lesson:tm-variants#trick-pencil) |
+| Decidable recognisable | [Wait for a yes on each side](lesson:decidable-recognisable#trick-wait) |
+|   | [Look for the hidden bar](lesson:decidable-recognisable#trick-bar) |
+|   | [Larger class, three dangers](lesson:decidable-recognisable#trick-dangers) |
+|   | [Ask when you may stop waiting](lesson:decidable-recognisable#trick-stop) |
+|   | [Defined everywhere? Then RE is enough](lesson:decidable-recognisable#trick-total) |
+|   | [Solve it once for yes, once for no](lesson:decidable-recognisable#trick-cases) |
+|   | [“Every subset”: try Σ*](lesson:decidable-recognisable#trick-subset) |
+| Chomsky hierarchy | [Left sides first, then lengths](lesson:chomsky-hierarchy#trick-two-looks) |
+|   | [Follow the numbers, not the rules](lesson:chomsky-hierarchy#trick-balance) |
+|   | [Draw the arcs](lesson:chomsky-hierarchy#trick-arcs) |
+|   | [One letter: look at the gaps](lesson:chomsky-hierarchy#trick-gaps) |
 
 ## Undecidability
 
 | Lesson | The fast way |
 |:--|:--|
-| Countable and uncountable | [Test the options in this order](lesson:countability#kill-codes) |
-| Reductions: which way does it go? | [Complement both sides](lesson:reductions#complement-both) |
-| Rice’s theorem and the step-limit trap | [Is there a limit in the question?](lesson:rice#trick-limit) |
-| Decidable or not: the full table | [The answer is always yes](lesson:decision-table#always-yes) |
-|   | [A grammar against a regex R](lesson:decision-table#regex-side) |
-|   | [LBAs, deciders and deterministic PDAs](lesson:decision-table#other-classes) |
-| Post’s correspondence problem | [One letter only: easy](lesson:post-correspondence#one-letter) |
+| Countability | [Subtract the sets you know](lesson:countability#trick-subtract) |
+|   | [For functions, look at the domain](lesson:countability#trick-domain) |
+|   | [Three crosses, from the outside in](lesson:countability#kill-codes) |
+| Halting | [Give it its own name, then try both answers](lesson:halting#trick-own-code) |
+|   | [What would you see?](lesson:halting#trick-yes-event) |
+|   | [Cross out the options with a safe construct](lesson:halting#trick-safe-out) |
+| Reductions | [Complement both sides](lesson:reductions#complement-both) |
+|   | [Read it as sizes](lesson:reductions#trick-size) |
+|   | [Write L(N) twice](lesson:reductions#trick-two-cases) |
+|   | [One event in a run](lesson:reductions#trick-event) |
+|   | [The input is no help](lesson:reductions#trick-input-inside) |
+| Rice | [Test the empty language](lesson:rice#trick-empty) |
+|   | [Add a useless state](lesson:rice#trick-spare-state) |
+|   | [Look for a limit on steps or cells](lesson:rice#trick-limit) |
+| Decision table | [Is the answer the same every time?](lesson:decision-table#always-yes) |
+|   | [One language or two?](lesson:decision-table#trick-split) |
+|   | [Can it become emptiness?](lesson:decision-table#regex-side) |
+|   | [Does it always answer? Is it closed?](lesson:decision-table#other-classes) |
+| Post correspondence | [Check the two ends and the lengths](lesson:post-correspondence#trick-ends) |
+|   | [One letter: only lengths](lesson:post-correspondence#one-letter) |
+|   | [Read the numbers backwards](lesson:post-correspondence#trick-read-back) |
 
 ## Revision
 
 | Lesson | The fast way |
 |:--|:--|
-| The whole subject on one page | [Meet a regular language, keep the class](lesson:toc-revision#keep-class) |
+| TOC revision | [Meet a regular language, keep the class](lesson:toc-revision#keep-class) |
 |   | [Put in ∅ and Σ*](lesson:toc-revision#all-or-nothing) |
 |   | [Count the comparisons](lesson:toc-revision#count-comparisons) |
 |   | [One letter: regular or not context-free](lesson:toc-revision#one-letter) |

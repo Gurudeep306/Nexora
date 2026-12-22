@@ -139,6 +139,15 @@ Test 4 has ten such questions. In each one, a trick you know gives a wrong answe
 ''' + "".join(f':::practice{{id="nx-toc-11-02-q{n:02d}" view="row" title="Question {n}" depth="quick"}}\n:::\n' for n in range(1, 11)) + "::::\n"
 
 
+UPPER = {"dfa", "nfa", "pda", "dpda", "cfg", "cfl", "cyk", "tm", "toc"}
+
+
+def short(lesson):
+    """The lesson's id in plain words: "is-it-regular" → "Is it regular"."""
+    said = " ".join(w.upper() if w in UPPER else w for w in lesson.split("-"))
+    return said[0].upper() + said[1:]
+
+
 def page():
     out, count = [HEAD], 0
     for folder in sorted(TOC.glob("[0-9][0-9]-*")):
@@ -148,7 +157,7 @@ def page():
                 continue
             text = f.read_text(encoding="utf-8")
             lesson = re.search(r"^id: (\S+)", text, re.M)[1]
-            title = re.search(r'^title: "?(.*?)"?$', text, re.M)[1]
+            title = short(lesson)
             for head in re.findall(r"^:{3,}trick\{(.*)\}$", text, re.M):
                 name = re.search(r'title="([^"]*)"', head)[1].replace("|", "\\|")
                 rows.append(f"| {title} | [{name}](lesson:{lesson}#{re.search(r'#([a-z0-9-]+)', head)[1]}) |")

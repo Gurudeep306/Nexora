@@ -2479,15 +2479,16 @@
    "short": "TOC",
    "stream": "core-cs",
    "color": "#eab308",
+   "gate": true,
    "at": [
     1452,
     689
    ],
-   "lessons": 40,
-   "pyqs": 309,
-   "written": 10,
+   "lessons": 46,
+   "pyqs": 343,
+   "written": 11,
    "size": {
-    "w": 2992,
+    "w": 3266,
     "h": 130
    },
    "links": [
@@ -2530,6 +2531,10 @@
     [
      "10-undecidability",
      "z6"
+    ],
+    [
+     "z6",
+     "11-revision"
     ]
    ],
    "chapters": [
@@ -2574,11 +2579,21 @@
        "id": "strings-languages",
        "title": "Strings, languages and the operations on them",
        "href": "/courses/toc/strings-languages",
-       "minutes": 35,
+       "minutes": 30,
        "pyq": [
         "toc/regular"
        ],
        "pyqs": 5
+      },
+      {
+       "id": "language-laws",
+       "title": "Powers, laws and counting",
+       "href": "/courses/toc/language-laws",
+       "minutes": 35,
+       "pyq": [
+        "toc/regular"
+       ],
+       "pyqs": 6
       }
      ],
      "zone": 2,
@@ -2610,7 +2625,7 @@
        "pyq": [
         "toc/regular"
        ],
-       "pyqs": 2
+       "pyqs": 3
       },
       {
        "id": "automaton-to-regex",
@@ -2686,6 +2701,15 @@
         "toc/regular"
        ],
        "pyqs": 1
+      },
+      {
+       "id": "regular-shortcuts",
+       "title": "Shortcuts: simplify, combine, rename",
+       "href": "/courses/toc/regular-shortcuts",
+       "minutes": 40,
+       "pyq": [
+        "toc/regular"
+       ]
       }
      ],
      "zone": 2,
@@ -2703,7 +2727,7 @@
        "id": "nfa",
        "title": "NFA: many moves at once",
        "href": "/courses/toc/nfa",
-       "minutes": 35,
+       "minutes": 40,
        "pyq": [
         "toc/regular"
        ],
@@ -2713,7 +2737,7 @@
        "id": "epsilon-nfa",
        "title": "ε-moves and ε-closure",
        "href": "/courses/toc/epsilon-nfa",
-       "minutes": 25,
+       "minutes": 35,
        "pyq": [
         "toc/regular"
        ],
@@ -2723,7 +2747,7 @@
        "id": "subset-construction",
        "title": "NFA to DFA, and what it costs",
        "href": "/courses/toc/subset-construction",
-       "minutes": 30,
+       "minutes": 40,
        "pyq": [
         "toc/regular"
        ],
@@ -2733,7 +2757,7 @@
        "id": "product-and-complement",
        "title": "Product, complement and containment",
        "href": "/courses/toc/product-and-complement",
-       "minutes": 30,
+       "minutes": 40,
        "pyq": [
         "toc/regular"
        ],
@@ -2743,21 +2767,21 @@
        "id": "minimise-dfa",
        "title": "Minimise a DFA",
        "href": "/courses/toc/minimise-dfa",
-       "minutes": 35,
+       "minutes": 45,
        "pyq": [
         "toc/regular"
        ],
-       "pyqs": 8
+       "pyqs": 10
       },
       {
        "id": "machines-with-output",
        "title": "Moore and Mealy machines",
        "href": "/courses/toc/machines-with-output",
-       "minutes": 20,
+       "minutes": 35,
        "pyq": [
         "toc/regular"
        ],
-       "pyqs": 2
+       "pyqs": 7
       }
      ],
      "zone": 3,
@@ -2779,7 +2803,7 @@
        "pyq": [
         "toc/cfg"
        ],
-       "pyqs": 24
+       "pyqs": 25
       },
       {
        "id": "ambiguity",
@@ -2789,7 +2813,7 @@
        "pyq": [
         "toc/cfg"
        ],
-       "pyqs": 8
+       "pyqs": 25
       },
       {
        "id": "normal-forms",
@@ -2799,7 +2823,7 @@
        "pyq": [
         "toc/cfg"
        ],
-       "pyqs": 4
+       "pyqs": 5
       },
       {
        "id": "cyk",
@@ -2826,18 +2850,18 @@
        "id": "is-it-context-free",
        "title": "Is it context-free? The patterns",
        "href": "/courses/toc/is-it-context-free",
-       "minutes": 60,
+       "minutes": 70,
        "pyq": [
         "toc/cfg",
         "toc/pumping"
        ],
-       "pyqs": 17
+       "pyqs": 18
       },
       {
        "id": "cfl-pumping",
        "title": "Pumping lemma for context-free languages",
        "href": "/courses/toc/cfl-pumping",
-       "minutes": 35,
+       "minutes": 45,
        "pyq": [
         "toc/pumping"
        ],
@@ -2847,7 +2871,7 @@
        "id": "closure-cfl",
        "title": "Closure of context-free and deterministic languages",
        "href": "/courses/toc/closure-cfl",
-       "minutes": 50,
+       "minutes": 65,
        "pyq": [
         "toc/cfg",
         "toc/pumping",
@@ -2869,14 +2893,24 @@
      "lessons": [
       {
        "id": "pda",
-       "title": "Read, run and design a PDA",
+       "title": "Read and run a PDA",
        "href": "/courses/toc/pda",
-       "minutes": 45,
+       "minutes": 35,
        "pyq": [
         "toc/cfg",
         "toc/regular"
        ],
-       "pyqs": 15
+       "pyqs": 11
+      },
+      {
+       "id": "pda-design",
+       "title": "Design a PDA, pattern by pattern",
+       "href": "/courses/toc/pda-design",
+       "minutes": 40,
+       "pyq": [
+        "toc/cfg"
+       ],
+       "pyqs": 4
       },
       {
        "id": "cfg-and-pda",
@@ -2888,7 +2922,7 @@
        "id": "dpda",
        "title": "Deterministic PDA and guessing",
        "href": "/courses/toc/dpda",
-       "minutes": 30,
+       "minutes": 40,
        "pyq": [
         "toc/cfg",
         "toc/tm"
@@ -3044,11 +3078,39 @@
        "id": "countability",
        "title": "Countability",
        "href": "/courses/toc/skill/countability"
+      },
+      {
+       "id": "toc-revision",
+       "title": "Revision and mixed tests",
+       "href": "/courses/toc/skill/toc-revision"
       }
      ],
      "zone": 6,
      "at": [
       2866,
+      65
+     ]
+    },
+    {
+     "id": "11-revision",
+     "title": "Revision",
+     "written": true,
+     "lessons": [
+      {
+       "id": "toc-revision",
+       "title": "The whole subject on one page",
+       "href": "/courses/toc/toc-revision",
+       "minutes": 110
+      },
+      {
+       "id": "toc-tricks",
+       "title": "Every trick on one page",
+       "href": "/courses/toc/toc-tricks",
+       "minutes": 20
+      }
+     ],
+     "at": [
+      3140,
       65
      ]
     }

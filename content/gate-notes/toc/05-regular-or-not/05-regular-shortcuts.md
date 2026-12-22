@@ -499,3 +499,5 @@ Nothing was asked of $R$. It may be undecidable: then we cannot always find the 
 - $(a^x + a^y)^*$: $\frac{(x-g)(y-g)}{g} + 1$ states, when neither divides the other.
 - $h(L)$, $h^{-1}(L)$, $L / R$: regular when $L$ is.
 :::
+
+Next: [grammars](lesson:grammars), which can match what no DFA can.

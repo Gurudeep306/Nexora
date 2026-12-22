@@ -281,7 +281,8 @@
       ],
       "xpReward": 80,
       "lessons": [
-        "is-it-regular"
+        "is-it-regular",
+        "regular-shortcuts"
       ],
       "syllabus": [
         "gate-cs:toc.regular-and-context-free-languages-pumpi"
@@ -560,6 +561,7 @@
       "xpReward": 140,
       "lessons": [
         "pda",
+        "pda-design",
         "cfg-and-pda"
       ],
       "syllabus": [

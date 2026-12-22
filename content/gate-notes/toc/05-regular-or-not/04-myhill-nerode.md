@@ -282,4 +282,4 @@ i is a multiple of i, but not of the larger j.
 - It works both ways. The pumping lemma does not.
 :::
 
-Next: [grammars](lesson:grammars), which can match what no DFA can.
+Next: [answer by the shape of the question](lesson:regular-shortcuts).
