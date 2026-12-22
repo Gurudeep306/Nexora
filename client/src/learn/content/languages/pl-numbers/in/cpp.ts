@@ -12,9 +12,9 @@ n = n + 1;   // @two
 std::cout << n << "\n";   // @print
 `,
     'pl-num-share': prog`
-int sweets = 17;   // @start
-int bags = sweets / 5;   // @group,bags
-int left = sweets % 5;   // @left
+int sweets = {=sweets};   // @start
+int bags = sweets / {=bag};   // @group,bags
+int left = sweets % {=bag};   // @left
 std::cout << bags << " "   // @print
   << left << "\n";   // @print
 `,
@@ -137,7 +137,7 @@ int main() {
 }
 `,
       out: '0\n',
-      ask: { options: ['4294967296', '0', '-1', 'An error'], answer: 1, why: 'An unsigned int has room for 32 bits. One more than all of them is 0, like a car\'s counter going round.' },
+      ask: { options: ['4294967296', '0', '-1', 'An error'], answer: 1, miss: ['That needs one bit more than there is room for.', '', 'An unsigned number has no minus.', 'Going round is allowed for unsigned numbers. Nothing warns you.'], why: 'An unsigned int has room for 32 bits. One more than all of them is 0, like a car\'s counter going round.' },
     },
     share: {
       code: prog`

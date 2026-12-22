@@ -6,12 +6,12 @@ const pack: LangPack = {
   lang: 'go',
   animations: {
     'pl-bit-row': prog`
-n := 13   // @start,worth,add
+n := {=n}   // @start,worth,add
 fmt.Println(n)   // @print
 `,
     'pl-bit-combine': prog`
-a := 12   // @start
-b := 10   // @start
+a := {=a}   // @start
+b := {=b}   // @start
 fmt.Println(a & b)   // @and
 fmt.Println(a | b)   // @or
 fmt.Println(a ^ b)   // @xor

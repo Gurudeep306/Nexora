@@ -6,12 +6,12 @@ const pack: LangPack = {
   lang: 'c',
   animations: {
     'pl-bit-row': prog`
-int n = 13;   // @start,worth,add
+int n = {=n};   // @start,worth,add
 printf("%d\n", n);   // @print
 `,
     'pl-bit-combine': prog`
-int a = 12;   // @start
-int b = 10;   // @start
+int a = {=a};   // @start
+int b = {=b};   // @start
 printf("%d\n", a & b);   // @and
 printf("%d\n", a | b);   // @or
 printf("%d\n", a ^ b);   // @xor

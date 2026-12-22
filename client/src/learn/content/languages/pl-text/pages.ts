@@ -17,7 +17,7 @@ const chars: Page = {
       t: 'lab',
       id: 'two-on',
       title: 'Two letters on',
-      ask: { q: 'What is printed?', options: ['A2', '67', 'C', 'B'], answer: 2, why: 'A is 65. Two more is 67, and 67 is the code of C.' },
+      ask: { q: 'What is printed?', options: ['A2', '67', 'C', 'B'], answer: 2, miss: ['The 2 is added to the code, not put beside the letter.', 'That is the code. The program turns it back into a letter.', '', 'B is one step on. This goes two.'], why: 'A is 65. Two more is 67, and 67 is the code of C.' },
     },
     { t: 'breakit', id: 'next-letter', title: 'The letter after A', say: 'It should print B.' },
     { t: 'arrange', id: 'three-on', title: 'From a to d', goal: 'Start at the letter a, go three letters on, and print d.' },
@@ -72,7 +72,7 @@ const unicode: Page = {
     { t: 'viz', algo: 'pl-text-utf8', caption: 'UTF-8 uses one byte for English letters and up to four for the rest.' },
     { t: 'syntax', id: 'length', title: 'Ask for the length' },
     { t: 'syntax', id: 'bytes', title: 'Count the bytes' },
-    { t: 'lab', id: 'namaste', title: 'How long is नमस्ते?', ask: { q: 'What is printed?', options: ['6', '4', '18', '1'], answer: 0, why: 'It has 6 characters.' } },
+    { t: 'lab', id: 'namaste', title: 'How long is नमस्ते?', ask: { q: 'What is printed?', options: ['6', '4', '18', '1'], answer: 0, miss: ['', 'On screen you see fewer shapes. Some are made of two characters.', 'That is how many bytes it takes.', 'It is one word, but the question is its length.'], why: 'It has 6 characters.' } },
     { t: 'breakit', id: 'face', title: 'One smile', say: 'One emoji, so the length should be 1.' },
     {
       t: 'make',
@@ -122,7 +122,7 @@ const literals: Page = {
   blocks: [
     { t: 'viz', algo: 'pl-text-escape', caption: 'A backslash and the character after it are kept as one.' },
     { t: 'syntax', id: 'escape', title: 'A path in a text' },
-    { t: 'lab', id: 'count-escape', title: 'How long?', ask: { q: 'What is printed?', options: ['4', '3', '2', '5'], answer: 1, why: 'a, one tab, b. The backslash and the t are kept as a single character.' } },
+    { t: 'lab', id: 'count-escape', title: 'How long?', ask: { q: 'What is printed?', options: ['4', '3', '2', '5'], answer: 1, miss: ['The backslash and the t together are one character.', '', 'The tab in the middle counts too.', 'The quotes don\'t belong to the text.'], why: 'a, one tab, b. The backslash and the t are kept as a single character.' } },
     { t: 'breakit', id: 'path', title: 'A folder called notes', say: 'It should print D:\\notes, on one line.' },
     {
       t: 'make',
@@ -172,7 +172,7 @@ const joining: Page = {
   blocks: [
     { t: 'viz', algo: 'pl-text-join', caption: 'A number has to become text before it can be joined to one.' },
     { t: 'syntax', id: 'template', title: 'A text with gaps' },
-    { t: 'lab', id: 'one-two', title: 'One and two', ask: { q: 'Look at the quotes. What is printed?', options: ['3', 'An error', '1 2', '12'], answer: 3, why: 'The quotes make them texts, so they are put side by side. Nothing is added up.' } },
+    { t: 'lab', id: 'one-two', title: 'One and two', ask: { q: 'Look at the quotes. What is printed?', options: ['3', 'An error', '1 2', '12'], answer: 3, miss: ['They would have to be numbers first.', 'Two texts can always be put together.', 'Nothing puts a space between them.', ''], why: 'The quotes make them texts, so they are put side by side. Nothing is added up.' } },
     { t: 'breakit', id: 'total', title: 'Total: 7', say: 'It should print "Total: 7".' },
     { t: 'arrange', id: 'build', title: 'Piece by piece', goal: 'Start with "Asha" and build "Asha: 92".' },
     {
@@ -226,7 +226,7 @@ const changing: Page = {
       t: 'lab',
       id: 'zebra',
       title: 'Does Zebra come before apple?',
-      ask: { q: 'What is printed?', options: ['false', 'true'], answer: 1, why: 'Letters are compared by their codes, and every capital letter comes before every small one.' },
+      ask: { q: 'What is printed?', options: ['false', 'true'], answer: 1, miss: ['In a dictionary, yes. Here Z comes before every small letter.', ''], why: 'Letters are compared by their codes, and every capital letter comes before every small one.' },
     },
     { t: 'breakit', id: 'classic', title: 'The classic mistake', say: 'Every language has one with texts. This is yours.' },
     {

@@ -12,8 +12,8 @@ age = 30   // @change
 fmt.Println(age, copy)   // @print
 `,
     'pl-var-swap': prog`
-a := 5   // @start
-b := 9
+a := {=a}   // @start
+b := {=b}
 temp := a   // @save
 a = b   // @move
 b = temp   // @back

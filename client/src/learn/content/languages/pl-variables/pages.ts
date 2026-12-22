@@ -19,7 +19,7 @@ const idea: Page = {
       ask: {
         q: 'What does it print?',
         options: ['9 5', '9 9', '5 5', '5 9'],
-        answer: 0,
+        answer: 0, miss: ['', 'b took a copy of 5. The new 9 went only to a.', 'a did get the 9.', 'a is printed first, and a is 9.'],
         why: '`b = a` copies what a holds at that moment. When a changes later, b does not hear about it.',
       },
     },
@@ -72,7 +72,7 @@ const declare: Page = {
       ask: {
         q: 'What does it print?',
         options: ['11', '3', '14', '10'],
-        answer: 2,
+        answer: 2, miss: ['That is 3 + 4 * 2. The lines run one at a time: first 7, then 14.', 'x changed twice since then.', '', 'That is 3 + 4 + 3. The last line doubles.'],
         why: '3 + 4 is 7, stored in x. Then 7 * 2 is 14. Each line starts from what the line above left behind.',
       },
     },
@@ -126,7 +126,7 @@ const types: Page = {
       ask: {
         q: 'What is printed?',
         options: ['2, then 2', '2, then 1 + 1', '1 + 1, twice', 'An error'],
-        answer: 1,
+        answer: 1, miss: ['The second one is in quotes, so nobody works it out.', '', 'The first one has no quotes, so it is worked out.', 'Both are fine: one prints a number, one a text.'],
         why: 'Without quotes it is a sum, so it is worked out. With quotes it is text, printed as it stands.',
       },
     },
@@ -192,7 +192,7 @@ const constants: Page = {
       ask: {
         q: 'Yesterday the price was 40, and it printed 80 and 200. Today one number was changed. What does it print?',
         options: ['100, then 200', '100, then 250', '80, then 250', '80, then 200'],
-        answer: 1,
+        answer: 1, miss: ['The second sum uses the new price as well: 50 * 5.', '', 'The first sum uses the new price as well: 50 * 2.', 'Those were yesterday\'s: both sums follow the name.'],
         why: 'The number is written once. Both sums use its name, so both follow.',
       },
     },
@@ -247,7 +247,7 @@ const names: Page = {
       ask: {
         q: 'What is printed first?',
         options: ['100', 'Both on one line', 'An error: the name is used twice', '64'],
-        answer: 3,
+        answer: 3, miss: ['That is `SCORE`, printed second.', 'Each print ends its line.', 'S and s differ, so these are two names.', ''],
         why: 'Capitals count, so `score` and `SCORE` are two different names. The first print uses `score`.',
       },
     },

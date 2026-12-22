@@ -12,8 +12,8 @@ age = 30;   // @change
 println!("{} {}", age, copy);   // @print
 `,
     'pl-var-swap': prog`
-let mut a = 5;   // @start
-let mut b = 9;
+let mut a = {=a};   // @start
+let mut b = {=b};
 let temp = a;   // @save
 a = b;   // @move
 b = temp;   // @back

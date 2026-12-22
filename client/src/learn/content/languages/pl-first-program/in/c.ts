@@ -424,7 +424,7 @@ int main(void) {
     'pf-runs-when': { answer: 0, explain: 'Every name is checked before the program starts, whether or not its line would run.' },
     'pf-anat-main': { answer: 0, explain: 'The program starts at main, wherever main is in the file.' },
     'pf-print-end': { code: 'printf("A");\nprintf("B\\n");\nprintf("C\\n");' },
-    'pf-layout-inside': { code: 'printf("5 // 2\\n");', options: ['5 // 2', '5', '2', 'Nothing: it is an error'], explain: 'Inside quotes, // is just text. It starts a comment only outside them.' },
+    'pf-layout-inside': { code: 'printf("5 // 2\\n");', options: ['5 // 2', '5', '2', 'Nothing: it is an error'], answer: 0, miss: ['', 'Nothing is cut off: the mark is inside the quotes.', 'Nothing is worked out: it is a text.', 'Any character may stand between quotes, this mark too.'], explain: 'Inside quotes, // is just text. It starts a comment only outside them.' },
     'pf-err-line': { code: 'main.c:17:9: error: expected ‘;’' },
   },
 }

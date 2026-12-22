@@ -12,9 +12,9 @@ n = n.wrapping_add(1);   // @two
 println!("{}", n);   // @print
 `,
     'pl-num-share': prog`
-let sweets = 17;   // @start
-let bags = sweets / 5;   // @group,bags
-let left = sweets % 5;   // @left
+let sweets = {=sweets};   // @start
+let bags = sweets / {=bag};   // @group,bags
+let left = sweets % {=bag};   // @left
 println!("{} {}", bags, left);   // @print
 `,
     'pl-num-stored': prog`

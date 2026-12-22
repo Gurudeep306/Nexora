@@ -12,9 +12,9 @@ n = n + 1   // @two
 fmt.Println(n)   // @print
 `,
     'pl-num-share': prog`
-sweets := 17   // @start
-bags := sweets / 5   // @group,bags
-left := sweets % 5   // @left
+sweets := {=sweets}   // @start
+bags := sweets / {=bag}   // @group,bags
+left := sweets % {=bag}   // @left
 fmt.Println(bags, left)   // @print
 `,
     'pl-num-stored': prog`
@@ -429,7 +429,7 @@ func main() {
     },
   },
   questions: {
-    'pn-int-size': { answer: 3, explain: 'A Go int has 64 bits on today\'s computers, enough for 9 quintillion. An int32 would be too small.' },
+    'pn-int-size': { answer: 3, miss: ['int already has 64 bits on today\'s computers.', 'An int has plenty of room for it.', 'One int is enough.', ''], explain: 'A Go int has 64 bits on today\'s computers, enough for 9 quintillion. An int32 would be too small.' },
     'pn-div-clock': { code: 'fmt.Println((9 + 5) % 12)' },
     'pn-op-trace': { code: 'fmt.Println(20 - 2 * (3 + 4))' },
   },

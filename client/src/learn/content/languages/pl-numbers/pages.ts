@@ -19,7 +19,7 @@ const integers: Page = {
       ask: {
         q: 'What is printed?',
         options: ['2147483648', '-2147483648', '0', 'An error'],
-        answer: 1,
+        answer: 1, miss: ['That needs one bit more than there is room for.', '', 'The row of bits does not start again at 0: the first bit means minus.', 'Nothing warns you here. The wrong number is simply printed.'],
         why: 'There is no room for a larger number, so the counter rolls over to the smallest one.',
       },
     },
@@ -102,7 +102,7 @@ const division: Page = {
       ask: {
         q: 'What are the two lines?',
         options: ['5.75, then 0', '5, then 3', '6, then 1', '3, then 5'],
-        answer: 1,
+        answer: 1, miss: ['/ gives a whole number here, and % gives the rest.', '', 'A whole division never rounds up.', 'The count of full shares comes first, then the rest.'],
         why: '4 fits into 23 five times, which makes 20. 3 are left.',
       },
     },
@@ -156,7 +156,7 @@ const floats: Page = {
       ask: {
         q: 'What is printed?',
         options: ['true', 'false', '0.3', 'An error'],
-        answer: 1,
+        answer: 1, miss: ['On paper, yes. In binary, 0.1 and 0.2 are both a little off.', '', 'The program prints the answer to a question, not the sum.', 'You may compare two decimals. It is just not wise.'],
         why: 'Both sides are stored a tiny bit off, and not by the same amount.',
       },
     },
@@ -208,7 +208,7 @@ const operators: Page = {
       ask: {
         q: 'What are the two lines?',
         options: ['9, then 40', '3, then 40', '3, then 32', '9, then 32'],
-        answer: 2,
+        answer: 2, miss: ['Left to right: 10 - 4 first. And * goes before +.', '* goes before +, so it is 2 + 30.', '', '4 - 3 is not done first. Start at the left.'],
         why: 'Equal signs go from left to right: 10 - 4 is 6, minus 3 is 3. In the second sum, * goes before +.',
       },
     },
@@ -260,7 +260,7 @@ const conversions: Page = {
       ask: {
         q: 'What is printed?',
         options: ['4 -4', '3 -4', '4 -3', '3 -3'],
-        answer: 3,
+        answer: 3, miss: ['Cutting is not rounding. The .99 is dropped.', 'The minus side is cut as well: -3.99 loses its .99.', 'The .99 is dropped, not rounded up.', ''],
         why: 'The fraction is cut off on both sides of zero, so both move towards 0.',
       },
     },

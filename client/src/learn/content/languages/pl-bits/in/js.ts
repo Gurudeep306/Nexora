@@ -6,12 +6,12 @@ const pack: LangPack = {
   lang: 'js',
   animations: {
     'pl-bit-row': prog`
-const n = 13;   // @start,worth,add
+const n = {=n};   // @start,worth,add
 console.log(n);   // @print
 `,
     'pl-bit-combine': prog`
-const a = 12;   // @start
-const b = 10;   // @start
+const a = {=a};   // @start
+const b = {=b};   // @start
 console.log(a & b);   // @and
 console.log(a | b);   // @or
 console.log(a ^ b);   // @xor

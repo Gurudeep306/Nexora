@@ -6,12 +6,12 @@ const pack: LangPack = {
   lang: 'java',
   animations: {
     'pl-bit-row': prog`
-int n = 13;   // @start,worth,add
+int n = {=n};   // @start,worth,add
 System.out.println(n);   // @print
 `,
     'pl-bit-combine': prog`
-int a = 12;   // @start
-int b = 10;   // @start
+int a = {=a};   // @start
+int b = {=b};   // @start
 System.out.println(a & b);   // @and
 System.out.println(a | b);   // @or
 System.out.println(a ^ b);   // @xor

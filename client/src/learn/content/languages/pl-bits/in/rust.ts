@@ -6,12 +6,12 @@ const pack: LangPack = {
   lang: 'rust',
   animations: {
     'pl-bit-row': prog`
-let n = 13;   // @start,worth,add
+let n = {=n};   // @start,worth,add
 println!("{}", n);   // @print
 `,
     'pl-bit-combine': prog`
-let a = 12;   // @start
-let b = 10;   // @start
+let a = {=a};   // @start
+let b = {=b};   // @start
 println!("{}", a & b);   // @and
 println!("{}", a | b);   // @or
 println!("{}", a ^ b);   // @xor

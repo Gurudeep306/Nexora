@@ -6,7 +6,7 @@ const pack: LangPack = {
   lang: 'c',
   animations: {
     'pl-text-codes': prog`
-const char *word = "Cab 7";   // @start,read,end
+const char *word = "{=word}";   // @start,read,end
 printf("%d\n", word[0]);   // @print
 `,
     'pl-text-utf8': prog`
@@ -146,7 +146,7 @@ int main(void) {
 }
 `,
       out: '18\n',
-      ask: { options: ['6', '4', '18', '1'], answer: 2, why: 'Your language counts bytes here, and each of the 6 characters takes 3 bytes.' },
+      ask: { options: ['6', '4', '18', '1'], answer: 2, miss: ['That is the number of characters. Your language counts bytes here.', 'You see four shapes, but the computer stores more than that.', '', 'It is one word, but the question is its length.'], why: 'Your language counts bytes here, and each of the 6 characters takes 3 bytes.' },
     },
     'count-escape': {
       code: prog`

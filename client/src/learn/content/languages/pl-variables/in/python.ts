@@ -12,8 +12,8 @@ age = 30   # @change
 print(age, copy)   # @print
 `,
     'pl-var-swap': prog`
-a = 5   # @start
-b = 9
+a = {=a}   # @start
+b = {=b}
 temp = a   # @save
 a = b   # @move
 b = temp   # @back
@@ -322,7 +322,7 @@ print(length * width)
     'pv-idea-copy': { code: 'x = 1\ny = x\nx = 5\nprint(y)' },
     'pv-idea-order': { code: 'age = age + 1' },
     'pv-dec-trace': { code: 'n = 10\nn = n - 3\nn = n * n\nprint(n)' },
-    'pv-types-static': { answer: 0, explain: 'The type belongs to the value, not to the name. The name can hold a number now and text later.' },
+    'pv-types-static': { answer: 0, miss: ['', 'In your language the type belongs to the value. The name takes any.'], explain: 'The type belongs to the value, not to the name. The name can hold a number now and text later.' },
   },
 }
 export default pack

@@ -6,7 +6,7 @@ const pack: LangPack = {
   lang: 'java',
   animations: {
     'pl-text-codes': prog`
-String word = "Cab 7";   // @start,read
+String word = "{=word}";   // @start,read
 System.out.println(   // @print
   (int) word.charAt(0));   // @print
 `,
@@ -141,7 +141,7 @@ public class Main {
 }
 `,
       out: '6\n',
-      ask: { options: ['18', '4', '1', '6'], answer: 3, why: 'There are 6 characters: न, म, स, a joining sign, त and a vowel sign. On screen some of them melt together.' },
+      ask: { options: ['18', '4', '1', '6'], answer: 3, miss: ['That is how many bytes it takes. Your language counts characters here.', 'On screen you see fewer shapes. Some are made of two characters.', 'It is one word, but the question is its length.', ''], why: 'There are 6 characters: न, म, स, a joining sign, त and a vowel sign. On screen some of them melt together.' },
     },
     'count-escape': {
       code: prog`

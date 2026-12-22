@@ -25,6 +25,7 @@ export const questions: Question[] = [
     prompt: 'Four bits can be set in 16 different ways. How many ways are there with five?',
     options: ['17', '20', '32', '64'],
     answer: 2,
+    miss: ['A new place does not add one row. It doubles them all.', 'It is times 2, not plus 4.', '', 'That is with six places.'],
     explain: 'Each of the 16 rows can have a 0 or a 1 in the new place. That doubles the number.',
   },
   {
@@ -37,6 +38,7 @@ export const questions: Question[] = [
     prompt: 'Which bit tells you that a number is odd?',
     options: ['The last one, worth 1', 'The first one', 'Any bit that is on', 'You have to count them all'],
     answer: 0,
+    miss: ['', 'That one is worth the most, and its worth is even.', 'The bits worth 2, 4 and 8 are on in even numbers too.', 'One place is enough: all the others are even.'],
     explain: 'All other places are worth 2, 4, 8 and so on, which are even. Only the 1 can make the sum odd.',
   },
   {
@@ -60,6 +62,7 @@ export const questions: Question[] = [
     prompt: 'What is `n ^ n`, for any whole number n?',
     options: ['n', '1', 'Twice n', '0'],
     answer: 3,
+    miss: ['`n & n` and `n | n` give n back. ^ asks where they differ.', 'That would need exactly one different bit.', '^ never adds anything up.', ''],
     explain: '^ gives 1 where the bits differ. A row never differs from itself, so every bit is 0.',
   },
   {
@@ -95,6 +98,7 @@ export const questions: Question[] = [
     prompt: '`n << 3` is the same as',
     options: ['n + 3', 'n times 8', 'n times 3', 'n times 6'],
     answer: 1,
+    miss: ['The 3 counts places. It is not added.', '', 'The 3 counts places, and each place doubles.', 'Three doublings are 2 × 2 × 2, not 2 + 2 + 2.'],
     explain: 'Each place doubles the number. Three places double it three times: times 8.',
   },
   {
@@ -107,6 +111,7 @@ export const questions: Question[] = [
     prompt: 'You slide 13 two places right, then two places left. What do you have?',
     options: ['13', '0', '12', '52'],
     answer: 2,
+    miss: ['The two bits that fell off the end are gone.', 'Only two bits fell off. The other two came back.', '', 'That is 13 times 4: only the way to the left.'],
     explain: '1101 becomes 11, and then 1100. The two bits that fell off don\'t come back: zeros take their place.',
   },
   {
@@ -142,6 +147,7 @@ export const questions: Question[] = [
     prompt: 'Which mask, used with `|`, switches on the bits worth 8 and 1 together?',
     options: ['9', '7', '81', '18'],
     answer: 0,
+    miss: ['', '7 is 0111: the bits worth 4, 2 and 1.', 'Add what the places are worth. Don\'t write them side by side.', '18 is 10010: the bits worth 16 and 2.'],
     explain: 'The mask is 1001: a 1 at the 8 and a 1 at the 1. As a number that is 9.',
   },
   {
@@ -154,6 +160,7 @@ export const questions: Question[] = [
     prompt: 'Blue is kept in the last 8 bits of `color`. How do you take it out?',
     options: ['`color >> 8`', '`color & 0xFF`', '`color | 0xFF`', '`color >> 16`'],
     answer: 1,
+    miss: ['That pushes blue off the end.', '', '`|` switches bits on: everything becomes 1.', 'That leaves red, the part at the other end.'],
     explain: 'It already sits at the right end, so there is nothing to slide. The mask removes the rest.',
   },
   {
@@ -177,6 +184,7 @@ export const questions: Question[] = [
     prompt: 'A program packs hours (0–23) and minutes (0–59) into one number. At least how many places must the hours slide to leave room for the minutes?',
     options: ['2', '5', '8', '6'],
     answer: 3,
+    miss: ['Two bits count only up to 3.', 'Five bits count up to 31. Minutes go up to 59.', 'It works, but two places stay empty. The question asks for the least.', ''],
     explain: 'Six bits count from 0 to 63, enough for 59. Five bits stop at 31.',
   },
 ]

@@ -12,8 +12,8 @@ age = 30;   // @change
 console.log(age, copy);   // @print
 `,
     'pl-var-swap': prog`
-let a = 5;   // @start
-let b = 9;
+let a = {=a};   // @start
+let b = {=b};
 const temp = a;   // @save
 a = b;   // @move
 b = temp;   // @back
@@ -333,7 +333,7 @@ console.log(length * width);
     'pv-idea-copy': { code: 'let x = 1;\nconst y = x;\nx = 5;\nconsole.log(y);' },
     'pv-idea-order': { code: 'age = age + 1;' },
     'pv-dec-trace': { code: 'let n = 10;\nn = n - 3;\nn = n * n;\nconsole.log(n);' },
-    'pv-types-static': { answer: 0, explain: 'The type belongs to the value, not to the name. The name can hold a number now and text later.' },
+    'pv-types-static': { answer: 0, miss: ['', 'In your language the type belongs to the value. The name takes any.'], explain: 'The type belongs to the value, not to the name. The name can hold a number now and text later.' },
   },
 }
 export default pack

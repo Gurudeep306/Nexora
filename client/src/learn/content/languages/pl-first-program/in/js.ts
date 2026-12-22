@@ -286,10 +286,10 @@ console.log("Change:", paid - first + second);
     },
   },
   questions: {
-    'pf-runs-when': { answer: 2, explain: 'Names are looked up only when their line runs. This line never runs, so nobody notices.' },
-    'pf-anat-main': { answer: 1, explain: 'There is no main here: the file runs from its first line to its last.' },
+    'pf-runs-when': { answer: 2, miss: ['Your language looks a name up only when its line runs.', 'It would, if the line ever ran.', '', 'A computer never guesses what you meant.'], explain: 'Names are looked up only when their line runs. This line never runs, so nobody notices.' },
+    'pf-anat-main': { answer: 1, miss: ['There is no main in this language, unless you write one yourself.', '', 'Lines above the first print run before it.', 'The last line is the end, not the start.'], explain: 'There is no main here: the file runs from its first line to its last.' },
     'pf-print-end': { code: 'process.stdout.write("A");\nconsole.log("B");\nconsole.log("C");' },
-    'pf-layout-inside': { code: 'console.log("5 // 2");', options: ['5 // 2', '5', '2', 'Nothing: it is an error'], explain: 'Inside quotes, // is just text. It starts a comment only outside them.' },
+    'pf-layout-inside': { code: 'console.log("5 // 2");', options: ['5 // 2', '5', '2', 'Nothing: it is an error'], answer: 0, miss: ['', 'Nothing is cut off: the mark is inside the quotes.', 'Nothing is worked out: it is a text.', 'Any character may stand between quotes, this mark too.'], explain: 'Inside quotes, // is just text. It starts a comment only outside them.' },
     'pf-err-line': { code: 'main.js:17\nSyntaxError: Unexpected identifier' },
   },
 }

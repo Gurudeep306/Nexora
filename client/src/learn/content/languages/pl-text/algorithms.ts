@@ -18,8 +18,9 @@ export const codes: Algorithm = {
   inputs: [{ name: 'word', label: 'A short text', type: 'string', default: 'Cab 7' }],
   code: {},
   run: (inp, lang = 'python') => {
-    const word = [...str(inp, 'word', 'Cab 7')].filter((c) => c >= ' ' && c <= '~').slice(0, 5)
-    if (!word.length) word.push('C')
+    const word = [...str(inp, 'word', 'Cab 7')]
+    // The code beside the picture shows the same text, so nothing is cut or left out here.
+    if (!/^[A-Za-z0-9 .,!?+-]{1,5}$/.test(word.join(''))) throw new Error('Type 1 to 5 plain characters: English letters, digits, spaces or simple signs.')
     const end = lang === 'c'
     return trace((t) => {
       const g = t.grid('text', [[...word.map((c) => (c === ' ' ? 'space' : c)), ...(end ? [''] : [])], [...word.map(() => ''), ...(end ? [''] : [])]], { rowLabels: ['you see', 'stored'] })

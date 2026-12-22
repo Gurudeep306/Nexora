@@ -6,12 +6,12 @@ const pack: LangPack = {
   lang: 'python',
   animations: {
     'pl-bit-row': prog`
-n = 13   # @start,worth,add
+n = {=n}   # @start,worth,add
 print(n)   # @print
 `,
     'pl-bit-combine': prog`
-a = 12   # @start
-b = 10   # @start
+a = {=a}   # @start
+b = {=b}   # @start
 print(a & b)   # @and
 print(a | b)   # @or
 print(a ^ b)   # @xor

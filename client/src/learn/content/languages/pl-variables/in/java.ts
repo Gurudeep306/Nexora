@@ -13,8 +13,8 @@ System.out.println(   // @print
   age + " " + copy);   // @print
 `,
     'pl-var-swap': prog`
-int a = 5;   // @start
-int b = 9;
+int a = {=a};   // @start
+int b = {=b};
 int temp = a;   // @save
 a = b;   // @move
 b = temp;   // @back

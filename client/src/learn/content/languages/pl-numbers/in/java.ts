@@ -12,9 +12,9 @@ n = n + 1;   // @two
 System.out.println(n);   // @print
 `,
     'pl-num-share': prog`
-int sweets = 17;   // @start
-int bags = sweets / 5;   // @group,bags
-int left = sweets % 5;   // @left
+int sweets = {=sweets};   // @start
+int bags = sweets / {=bag};   // @group,bags
+int left = sweets % {=bag};   // @left
 System.out.println(   // @print
   bags + " " + left);   // @print
 `,

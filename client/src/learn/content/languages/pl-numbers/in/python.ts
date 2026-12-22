@@ -12,9 +12,9 @@ n = n + 1   # @two
 print(n)   # @print
 `,
     'pl-num-share': prog`
-sweets = 17   # @start
-bags = sweets // 5   # @group,bags
-left = sweets % 5   # @left
+sweets = {=sweets}   # @start
+bags = sweets // {=bag}   # @group,bags
+left = sweets % {=bag}   # @left
 print(bags, left)   # @print
 `,
     'pl-num-stored': prog`
@@ -125,7 +125,7 @@ n = n + 1
 print(n)
 `,
       out: '2147483648\n',
-      ask: { options: ['-2147483648', '0', '2147483648', 'An error'], answer: 2, why: 'A Python int takes as many digits as it needs. There is no largest one.' },
+      ask: { options: ['-2147483648', '0', '2147483648', 'An error'], answer: 2, miss: ['That happens in types of 32 bits. A Python int grows.', 'A Python int grows. It never starts again.', '', 'There is no limit to break.'], why: 'A Python int takes as many digits as it needs. There is no largest one.' },
     },
     share: {
       code: prog`
@@ -286,7 +286,7 @@ print(right / total)
     },
   },
   questions: {
-    'pn-int-size': { answer: 3, explain: 'A Python int grows as needed, so no special type is required.' },
+    'pn-int-size': { answer: 3, miss: ['A Python int has no largest value.', 'A Python int has no largest value.', 'One int holds a number of any length.', ''], explain: 'A Python int grows as needed, so no special type is required.' },
     'pn-div-clock': { code: 'print((9 + 5) % 12)' },
     'pn-op-trace': { code: 'print(20 - 2 * (3 + 4))' },
   },

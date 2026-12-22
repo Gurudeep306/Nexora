@@ -25,6 +25,7 @@ export const questions: Question[] = [
     prompt: 'The digits 0 to 9 have the codes 48 to 57. How do you get the value 5 from the character 5?',
     options: ['Divide its code by 10', 'Take 48 away from its code', 'Add 48 to its code', 'Its code is already 5'],
     answer: 1,
+    miss: ['53 divided by 10 is 5 by luck. For the character 9 it gives 5 as well.', '', 'That is the way back: from 5 to the code of its character.', 'Its code is 53. The codes of digits begin at 48.'],
     explain: 'The character 5 has the code 53, and 53 - 48 is 5. It works because the digits stand in order.',
   },
   {
@@ -59,6 +60,7 @@ export const questions: Question[] = [
     prompt: 'A text has only English letters, digits and spaces. How many bytes does each character take in UTF-8?',
     options: ['Always 1', 'Always 2', 'Always 4', '1 to 4, you can\'t know'],
     answer: 0,
+    miss: ['', 'Two bytes begin with letters such as é.', 'Four bytes are for emoji and other high codes.', 'You do know: all of these are in the first 128 codes.'],
     explain: 'The first 128 codes take one byte. That is why old English files are valid UTF-8 as they are.',
   },
   {
@@ -71,6 +73,7 @@ export const questions: Question[] = [
     prompt: 'A form allows names of 10. A Hindi name of 5 characters is refused as too long. What did the programmer do?',
     options: ['Counted the spaces', 'Counted the name twice', 'Used the wrong font', 'Counted bytes instead of characters'],
     answer: 3,
+    miss: ['The name has no spaces, and it still counts as too long.', 'Twice 5 is 10, and that would fit.', 'A font only draws characters. It doesn\'t count them.', ''],
     explain: 'Five Hindi characters take 15 bytes. Somebody compared the bytes with 10.',
   },
   {
@@ -94,6 +97,7 @@ export const questions: Question[] = [
     prompt: 'A text in double quotes contains a double quote with no backslash. What does the computer think?',
     options: ['It is part of the text', 'It should be printed twice', 'The text ends there', 'The quote is skipped'],
     answer: 2,
+    miss: ['It can\'t know that. A quote is the sign for the end.', 'It is not printed at all. It ends the text.', '', 'It is not skipped. It has a job: ending the text.'],
     explain: 'The next double quote always ends the text. What follows looks like nonsense, so you get an error.',
   },
   {
@@ -118,6 +122,7 @@ export const questions: Question[] = [
     prompt: 'You join the text "20" to the text "26". What do you get?',
     options: ['The text "2026"', 'The number 46', 'The text "20 26"', 'An error'],
     answer: 0,
+    miss: ['', 'The quotes make them texts. Nothing is counted.', 'Joining never adds a space.', 'Two texts can always be joined.'],
     explain: 'Joining puts one text right after the other. No space is added, and nothing is counted.',
   },
   {
@@ -130,6 +135,7 @@ export const questions: Question[] = [
     prompt: 'You join "Ravi" and "Kumar" and get "RaviKumar". How do you get a space between them?',
     options: ['Print twice', 'Join a text that holds one space in between', 'Press Enter between them', 'Use a longer variable name'],
     answer: 1,
+    miss: ['Two prints would give two lines.', '', 'Enter in your code does not reach the text.', 'The name of a variable is never printed.'],
     explain: 'A space is a character like any other. Join "Ravi", " " and "Kumar".',
   },
   {
@@ -142,6 +148,7 @@ export const questions: Question[] = [
     prompt: 'What is the main gain of a text with gaps over joining many pieces?',
     options: ['It can hold more text', 'It works only with numbers', 'It never needs quotes', 'You read the finished sentence at a glance'],
     answer: 3,
+    miss: ['Both give the same text, just as long.', 'A gap takes texts as well.', 'The sentence itself still stands in quotes.', ''],
     explain: 'Both give the same text. With gaps you see the sentence, its spaces and its signs in one piece.',
   },
   {
@@ -154,6 +161,7 @@ export const questions: Question[] = [
     prompt: 'In Java, Python, JavaScript or Go, `s` is "cat". A line asks for `s` in capitals and doesn\'t store the answer. What is `s` now?',
     options: ['"CAT"', 'Empty', '"cat"', '"Cat"'],
     answer: 2,
+    miss: ['The capitals went into a new text, not into s.', 'Nothing was taken out of s.', '', 'Every letter gets a capital, but in the new text.'],
     explain: 'The line makes a new text, "CAT", and nobody keeps it. s can\'t change. Store the answer: s = …',
   },
   {
@@ -177,6 +185,7 @@ export const questions: Question[] = [
     prompt: 'A program compares the answer "Yes" with "yes". Are they the same text?',
     options: ['No: Y and y have different codes', 'Yes: capitals don\'t matter', 'Only in Python', 'It depends on the font'],
     answer: 0,
+    miss: ['', 'They do matter: Y and y are two characters.', 'It is the same in all seven languages.', 'A font changes the picture, not the code.'],
     explain: 'They differ in one character. To accept both, turn the answer into small letters first and then compare.',
   },
 ]

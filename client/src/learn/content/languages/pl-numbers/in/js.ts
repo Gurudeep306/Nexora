@@ -12,10 +12,10 @@ n = n + 1;   // @two
 console.log(n);   // @print
 `,
     'pl-num-share': prog`
-const sweets = 17;   // @start
+const sweets = {=sweets};   // @start
 const bags =   // @group,bags
-  Math.trunc(sweets / 5);   // @group,bags
-const left = sweets % 5;   // @left
+  Math.trunc(sweets / {=bag});   // @group,bags
+const left = sweets % {=bag};   // @left
 console.log(bags, left);   // @print
 `,
     'pl-num-stored': prog`
@@ -128,7 +128,7 @@ n = n + 2;
 console.log(n);
 `,
       out: '9007199254740992\n',
-      ask: { q: 'This is the largest whole number JavaScript counts exactly, plus 2. What is printed?', options: ['9007199254740993', '9007199254740992', '0', 'An error'], answer: 1, why: 'The right answer ends in 993, but there is no room for that last digit. JavaScript keeps the nearest number it can store.' },
+      ask: { q: 'This is the largest whole number JavaScript counts exactly, plus 2. What is printed?', options: ['9007199254740993', '9007199254740992', '0', 'An error'], answer: 1, miss: ['That is right on paper, but the last digit has no room.', '', 'A number here never starts again at 0.', 'Nothing warns you. The nearest number is simply kept.'], why: 'The right answer ends in 993, but there is no room for that last digit. JavaScript keeps the nearest number it can store.' },
     },
     share: {
       code: prog`
@@ -303,7 +303,7 @@ console.log(right / total);
     },
   },
   questions: {
-    'pn-int-size': { answer: 3, explain: '8 billion is far below the 9 quadrillion that an ordinary number counts exactly.' },
+    'pn-int-size': { answer: 3, miss: ['An ordinary number counts exactly up to 9 quadrillion.', 'An ordinary number has plenty of room for it.', 'One number is enough.', ''], explain: '8 billion is far below the 9 quadrillion that an ordinary number counts exactly.' },
     'pn-div-clock': { code: 'console.log((9 + 5) % 12);' },
     'pn-op-trace': { code: 'console.log(20 - 2 * (3 + 4));' },
   },
