@@ -1,16 +1,14 @@
-// Worked steps and answers stay hidden until the reader asks for them, in every wrapper that draws lesson blocks.
+// Worked steps and answers stay hidden until they are asked for, on every page that draws lesson blocks.
 const test = require('node:test');
 const assert = require('node:assert/strict');
 const fs = require('node:fs');
 const path = require('node:path');
 
-const read = (f) => fs.readFileSync(path.join(__dirname, '..', 'client', 'src', f), 'utf8');
-
-test('the lesson reader hides steps and answers that are not revealed yet', () => {
-  const css = read('gate/notes/notes.css').replace(/\/\*[^]*?\*\//g, '');
+test('steps and answers that are not revealed yet are hidden, whatever wraps them', () => {
+  const file = path.join(__dirname, '..', 'client', 'src', 'gate', 'notes', 'notes.css');
+  const css = fs.readFileSync(file, 'utf8').replace(/\/\*[^]*?\*\//g, '');
   const rule = /([^{}]*)\[data-concealed\]\s*\{\s*display:\s*none;?\s*\}/.exec(css);
   assert.ok(rule, 'notes.css hides [data-concealed]');
-  assert.match(read('pages/gate/notes/InkNotesReader.tsx'), /className="rf-prose/);
-  assert.match(read('gate/notes/ui.tsx'), /notes-root/);
-  for (const wrapper of ['.notes-root', '.rf-prose']) assert.ok(rule[1].includes(wrapper), `${wrapper} hides them`);
+  // The reader, the Questions tab and the older pages use different wrappers, so the rule may name none.
+  assert.equal(rule[1].trim(), ':root');
 });

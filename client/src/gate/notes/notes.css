@@ -666,8 +666,8 @@ h4.notes-h {
 }
 
 /* Revealed on demand (answers, worked steps, solutions); see print below.
-   .rf-prose is the lesson reader, which has no .notes-root around it. */
-:is(.notes-root, .rf-prose) [data-concealed] {
+   Tied to no wrapper: the reader, a subject's Questions tab and older pages each have their own. */
+:root [data-concealed] {
   display: none;
 }
 
