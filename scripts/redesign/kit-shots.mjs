@@ -20,7 +20,8 @@
   colour), the fault that broke the research captures.
 
   Also, per section: axe (0 violations, both modes at 1280), page errors, and
-  no sideways scroll at 360. Overlay sections are opened through their
+  no sideways scroll at 360; and once per run, a lesson figure is given a shorter
+  run from its last step (also with --section figure). Overlay sections are opened through their
   [data-kit-open] trigger and the whole window is photographed (overlays live
   in portals outside the section).
 
@@ -263,6 +264,36 @@ async function runSetup(browser, server, setup, ids, checks) {
   await ctx.close()
 }
 
+/**
+ * A figure given a shorter run while it stands on its last step: the DFA lesson's
+ * Compare figure reads 1101, goes to the last step, then reads 110. It must draw
+ * the new run, not read a step that is gone (that took the whole page down).
+ */
+async function shrinkingFigure(browser, server, checks) {
+  const name = 'figure: a shorter run from the last step'
+  const ctx = await context(browser, server, SETUPS[0])
+  const page = await ctx.newPage()
+  const errors = []
+  page.on('pageerror', (e) => errors.push(String(e.message ?? e)))
+  try {
+    await page.goto(`${server.base}/courses/toc/dfa`, { waitUntil: 'load' })
+    const fig = page.locator('[data-block-id="fig-compare"]')
+    await fig.scrollIntoViewIfNeeded({ timeout: 30000 })
+    const steps = async () => (await fig.locator('.fig-count').innerText({ timeout: 10000 })).split('/').map(Number)
+    await fig.getByRole('button', { name: '1101', exact: true }).click()
+    await fig.getByRole('button', { name: 'Last step' }).click()
+    const [at, long] = await steps()
+    await fig.getByRole('button', { name: '110', exact: true }).click()
+    await page.waitForTimeout(300)
+    const [now, short] = await steps()
+    const ok = at === long && short < long && now <= short && errors.length === 0
+    checks.push({ kind: 'figure', name, ok, detail: ok ? '' : [`step ${at} of ${long}, then ${now} of ${short}`, ...errors].join('\n') })
+  } catch (e) {
+    checks.push({ kind: 'figure', name, ok: false, detail: [...errors, String(e?.message ?? e)].join('\n') })
+  }
+  await ctx.close()
+}
+
 async function main() {
   const server = flag('serve') ? await serve() : { base: arg('base', 'http://localhost:3100'), user: process.env.CRAWL_USER || 'vowner', password: process.env.CRAWL_PASS || 'secret123', stop() {} }
   const browser = await pw.chromium.launch()
@@ -274,6 +305,7 @@ async function main() {
       await runSetup(browser, server, setup, ids, checks)
       process.stdout.write(`${setup.id} done\n`)
     }
+    if (!ONLY || ONLY.includes('figure')) await shrinkingFigure(browser, server, checks)
   } finally {
     await browser.close()
     server.stop()
