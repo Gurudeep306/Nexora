@@ -44,11 +44,11 @@ machines have it and others do not.
 ::::example{#ex-rice level="gate" title="Three conditions" depth="quick"}
 Place each: $L(M)$ contains `101`; $L(M)$ is finite; $M$ has 5 states.
 
-:::step{why="Ask first: language or machine?"}
+:::step{why="Rice’s theorem speaks only about properties of the language, never about the machine itself."}
 The first two are about $L(M)$, and some machines have them while others do not. Undecidable. The third is about the machine: count.
 :::
 
-:::step{why="Then ask: can a yes be seen?"}
+:::step{why="An undecidable property is RE when every yes shows up in a finite run."}
 `101` accepted: yes, by running $M$ on it. Finite: no run can show that nothing more will come.
 :::
 
@@ -74,12 +74,12 @@ Add states that are never used, or a few wasted steps. If the answer can change,
 ::::example{#ex-nontrivial level="easy" title="Which are nontrivial?" view="row" adds="properties that every machine has" depth="quick"}
 (a) $L(M)$ is RE. (b) $L(M)$ has a string of even length. (c) $L(M)$ is a subset of $\Sigma^*$. To which does Rice apply?
 
-:::step{why="Look for one machine that has it and one that does not."}
+:::step{why="Rice’s theorem needs a property that some machines have and others do not."}
 (b) A machine that accepts everything has it. One that accepts nothing does not.
 :::
 
-:::step{why="Is there a machine without (a) or (c)?"}
-No. Both hold for every Turing machine.
+:::step{why="When every machine has the property, the answer is always yes, so Rice’s theorem does not apply."}
+(a) and (c) hold for every Turing machine.
 :::
 
 :::answer
@@ -90,11 +90,11 @@ Only **(b)**: undecidable. (a) and (c) are decidable, because the answer is alwa
 ::::example{#ex-exactly level="medium" title="Exactly this language" view="row" adds="“exactly” is a contains and a nothing-else" depth="quick"}
 Is $\{\langle M\rangle : L(M) = \{01\}\}$ RE? Is its complement RE?
 
-:::step{why="The set itself: grow the language."}
+:::step{why="A yes that a longer run can take away is never confirmed by a finite run."}
 A machine that accepts `01` may accept one more string later. No finite run rules that out. Not RE.
 :::
 
-:::step{why="The complement: test the empty language."}
+:::step{why="If the empty language has a property and some RE language does not, the property is not RE."}
 $\emptyset$ is different from $\{01\}$, but another RE language, $\{01\}$, is not. Not RE.
 :::
 
@@ -109,11 +109,11 @@ $\emptyset$ is different from $\{01\}$, but another RE language, $\{01\}$, is no
 ::::example{#ex-common-string level="medium" title="Two machines" view="row" adds="a question about two machines" depth="quick"}
 “$L(M_1) \cap L(M_2) \ne \emptyset$”: recursive, RE only, or not RE?
 
-:::step{why="Is it decidable?"}
+:::step{why="Fixing one of the two machines leaves a question about the language of a single machine."}
 Let $M_2$ accept everything. Then it asks whether $L(M_1)$ is non-empty: undecidable by Rice.
 :::
 
-:::step{why="Can a yes be seen?"}
+:::step{why="One common string is enough for a yes, and a finite run can find it."}
 Run both machines on all strings in turns. A common string is found if there is one.
 :::
 
@@ -125,15 +125,15 @@ Run both machines on all strings in turns. A common string is found if there is 
 ::::example{#ex-at-most level="gate" title="At most, at least" view="row" adds="at most and at least are complements" depth="quick"}
 Place “$L(M)$ has at most 3 strings” and “$L(M)$ has at least 4 strings”.
 
-:::step{why="They are complements of each other, and nontrivial."}
+:::step{why="Some machines have each property and others do not, so Rice’s theorem applies."}
 Both are undecidable, by Rice.
 :::
 
-:::step{why="Find the side that can be seen."}
+:::step{why="Four accepted strings can be seen in a finite run, and “at most 3” can never be confirmed."}
 At least 4: run $M$ on all strings in turns until four are accepted. RE.
 :::
 
-:::step{why="The other side cannot be RE as well."}
+:::step{why="A language is recursive as soon as it and its complement are both RE."}
 Otherwise both would be decidable. Or use $\emptyset$: it has at most 3 strings.
 :::
 
@@ -175,7 +175,7 @@ Over $\{0,1\}$, does $M$ make at least 3 steps on every input?
 Try every string of length 0, 1, 2 and 3.
 :::
 
-:::step{why="Count them."}
+:::step{why="In 3 steps M reads at most 3 symbols, so inputs of length 0 to 3 stand for all others."}
 $1 + 2 + 4 + 8 = 15$ runs, each stopped after 3 steps.
 :::
 
@@ -194,12 +194,12 @@ Find a number that stops the clock or fences the tape. If there is one, answer *
 ::::example{#ex-cube-steps level="easy" title="A limit that grows" view="row" adds="a limit may depend on the input" depth="quick"}
 Is “$M$ halts on $w$ within $|w|^3$ steps” decidable?
 
-:::step{why="Is the limit known before the run?"}
-Yes: compute $|w|^3$ first.
+:::step{why="A limit makes the question decidable only if it can be computed before the run."}
+Compute $|w|^3$ first.
 :::
 
-:::step{why="Then run and count."}
-Stop at that number, and look.
+:::step{why="A run with a known limit always ends, so its result can be read off."}
+Run $M$ for that many steps, and look.
 :::
 
 :::answer
@@ -210,12 +210,12 @@ Stop at that number, and look.
 ::::example{#ex-three-cells level="medium" title="A fence on the tape" view="row" adds="a limit on cells instead of steps" depth="quick"}
 $M$ has 4 states and 2 tape symbols. Is “started on the blank tape, $M$ stays inside 3 given cells” decidable?
 
-:::step{why="Count configurations inside the fence."}
-$4 \cdot 3 \cdot 2^3 = 96$.
+:::step{why="Inside a fixed stretch of tape only finitely many configurations are possible."}
+Count the configurations: $4 \cdot 3 \cdot 2^3 = 96$.
 :::
 
-:::step{why="Run at most 96 steps."}
-Either $M$ leaves the cells, or it stops, or a configuration has come twice and it stays inside for ever.
+:::step{why="A run of 96 steps passes through 97 configurations, so one of them has come twice."}
+Run 96 steps. Either $M$ leaves the cells, or it stops, or a configuration has come twice and it stays inside for ever.
 :::
 
 :::answer
@@ -229,15 +229,15 @@ Either $M$ leaves the cells, or it stops, or a configuration has come twice and 
 ::::example{#ex-some-k level="gate" title="Ten steps, or some number of steps" view="row" adds="“some number of steps” is not a limit" depth="quick"}
 (a) $M$ halts on every input within 10 steps. (b) There is a number $k$ such that $M$ halts on every input within $k$ steps. Decidable?
 
-:::step{why="(a) has a fixed limit."}
+:::step{why="In 10 steps the head cannot get past the 11th cell, so finitely many inputs are enough."}
 Run every input of length up to 11 for 10 steps. Longer ones look the same to $M$ for that long.
 :::
 
-:::step{why="(b): can a yes be seen?"}
+:::step{why="The value of k is not given, but each single value can be tested in finite time."}
 Try $k = 1, 2, 3, \dots$ Each is decidable, as in (a). If some $k$ works, we find it. So (b) is RE.
 :::
 
-:::step{why="(b): is there halting inside?"}
+:::step{why="If halting reduces to (b), then (b) is undecidable."}
 Let $N$ leave its input alone and run $M$ on $w$ beside it. $N$ takes the same time on every input: some $k$, or for ever.
 :::
 

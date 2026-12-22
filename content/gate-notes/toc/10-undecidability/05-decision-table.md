@@ -41,7 +41,7 @@ subset, empty intersection, regular and ambiguous are not.
 ::::example{#ex-table level="gate" title="Four problems, one minute" depth="quick"}
 Which are decidable? (1) A CFG is ambiguous. (2) $L(G)$ is infinite. (3) Two NFAs are equal. (4) A Turing machine accepts $w$.
 
-:::step{why="Name the column first, then the row."}
+:::step{why="The same question can have another answer in another column."}
 (1) CFG, ambiguity: no. (2) CFG, finiteness: yes.
 :::
 
@@ -74,11 +74,11 @@ For grammars, ask how many languages must be **compared**. One grammar, one simp
 ::::example{#ex-regular-grammars level="easy" title="Two regular grammars" view="row" adds="the word grammar does not decide the column" depth="quick"}
 “Do two right-linear grammars generate the same language?” Decidable?
 
-:::step{why="Name the column."}
+:::step{why="The form of the rules decides the class: right-linear rules generate only regular languages."}
 A right-linear grammar is an NFA in another form. So it is the DFA column.
 :::
 
-:::step{why="Name the row."}
+:::step{why="Two languages are equal exactly when no string is in one and not in the other."}
 Equality: build the DFA of the difference and test emptiness.
 :::
 
@@ -90,11 +90,11 @@ Equality: build the DFA of the difference and test emptiness.
 ::::example{#ex-longer-than level="medium" title="A string longer than 100" view="row" adds="a test for one kind of string is a cut with a regular language" depth="quick"}
 “Does the CFG $G$ generate a string longer than 100?” Decidable?
 
-:::step{why="Say it as a cut."}
+:::step{why="“Longer than 100” is a regular condition, so both conditions together make a cut."}
 The strings longer than 100 are a regular language $R$. The question is whether $L(G) \cap R$ is non-empty.
 :::
 
-:::step{why="Which class is the cut in?"}
+:::step{why="Once the class of the cut is known, the question is plain emptiness in that class."}
 A CFL cut with a regular language is a CFL. Emptiness of a CFL is decidable.
 :::
 
@@ -109,16 +109,16 @@ A CFL cut with a regular language is a CFL. Emptiness of a CFL is decidable.
 ::::example{#ex-hidden-rows level="gate" title="Three rows in disguise" view="row" adds="rows of the table in other words" depth="quick"}
 $G$ is a CFG. (a) Is $\overline{L(G)}$ empty? (b) Is $L(G) \cup L(G)^R$ empty? (c) Does $G$ miss at least one string? Which are decidable?
 
-:::step{why="Translate (a)."}
-The complement is empty exactly when $L(G) = \Sigma^*$: undecidable.
+:::step{why="The table has no row for the complement, but it has one for “all strings”."}
+(a) The complement is empty exactly when $L(G) = \Sigma^*$: undecidable.
 :::
 
-:::step{why="Translate (b)."}
-A union is empty when both parts are, and $L^R$ is empty when $L$ is. So it asks whether $L(G)$ is empty: decidable.
+:::step{why="Neither the union nor the reversal can add a string to an empty language."}
+(b) A union is empty when both parts are, and $L^R$ is empty when $L$ is. So it asks whether $L(G)$ is empty: decidable.
 :::
 
-:::step{why="Translate (c)."}
-Missing a string is the opposite of generating all of them: undecidable, like (a).
+:::step{why="A decider for a question also decides its opposite, by swapping yes and no."}
+(c) Missing a string is the opposite of generating all of them: undecidable, like (a).
 :::
 
 :::answer
@@ -174,15 +174,15 @@ Only **(b)**. Put the question into the words of the table before you answer.
 ::::example{#ex-mixed level="gate" title="Four mixed questions" depth="quick"}
 Which are decidable? (1) $L(G) \subseteq L(R)$. (2) $L(R) \subseteq L(G)$. (3) An LBA accepts $w$. (4) An LBA accepts nothing.
 
-:::step{why="Turn (1) into emptiness."}
-Is there a string of $L(G)$ outside $L(R)$? That is a CFL cut with a regular language. Decidable.
+:::step{why="One language lies inside another exactly when no string of it is outside the other."}
+(1) asks for a string of $L(G)$ outside $L(R)$. That is a CFL cut with a regular language. Decidable.
 :::
 
-:::step{why="Try the same with (2)."}
-It needs the complement of $L(G)$, which need not be a CFL. With $R = \Sigma^*$ it asks for all strings. Undecidable.
+:::step{why="The method works only if the language on the right has a complement that a PDA can handle."}
+(2) needs the complement of $L(G)$, which need not be a CFL. With $R = \Sigma^*$ it asks for all strings. Undecidable.
 :::
 
-:::step{why="LBA: only membership."}
+:::step{why="For an LBA only membership is decidable."}
 (3) yes, (4) no.
 :::
 
@@ -210,11 +210,11 @@ A machine that always answers gives you **membership**. To get more, it must als
 ::::example{#ex-dpda-dfa level="easy" title="A deterministic PDA and a DFA" view="row" adds="a deterministic PDA can be compared with a DFA" depth="quick"}
 “Do the deterministic PDA $P$ and the DFA $A$ accept the same language?” Decidable?
 
-:::step{why="Which strings would show a difference?"}
-Those in $L(P)$ but not in $L(A)$, and those in $L(A)$ but not in $L(P)$.
+:::step{why="Two languages are equal exactly when both of these sets are empty."}
+Take the strings in $L(P)$ but not in $L(A)$, and those in $L(A)$ but not in $L(P)$.
 :::
 
-:::step{why="Can both be tested?"}
+:::step{why="Emptiness is decidable for a CFL, so both differences have to be context-free."}
 A deterministic CFL has a complement of the same kind. So each part is a CFL cut with a regular language: test emptiness.
 :::
 
@@ -226,12 +226,12 @@ A deterministic CFL has a complement of the same kind. So each part is a CFL cut
 ::::example{#ex-lba-count level="medium" title="How long can an LBA run?" view="row" adds="the number of steps after which an LBA must be looping" depth="quick"}
 An LBA has 3 states, 2 tape symbols and an input of length 4. It may use only these 4 cells. After how many steps are you sure that it loops?
 
-:::step{why="Count its configurations."}
-State, head place, contents: $3 \cdot 4 \cdot 2^4 = 192$.
+:::step{why="An LBA never leaves the cells of its input, so its configurations are finite in number."}
+Count the configurations by state, head place and contents: $3 \cdot 4 \cdot 2^4 = 192$.
 :::
 
-:::step{why="Use the repeat."}
-Still running after 192 steps: a configuration came twice.
+:::step{why="After a repeated configuration a deterministic machine goes through the same steps for ever."}
+If the LBA is still running after 192 steps, a configuration has come twice.
 :::
 
 :::answer
@@ -245,11 +245,11 @@ After **192** steps. This is why membership is decidable for an LBA.
 ::::example{#ex-finite-regex level="gate" title="When the regex is finite" view="row" adds="when the regex is finite the hard question becomes easy" depth="quick"}
 $L(G) = L(R)$ is undecidable. What if you are told that $L(R)$ is **finite**?
 
-:::step{why="Test the size of L(G) first."}
+:::step{why="L(R) is finite here, so an infinite L(G) cannot be equal to it."}
 Finiteness of a CFL is decidable. If $L(G)$ is infinite, the answer is no.
 :::
 
-:::step{why="Both are finite now."}
+:::step{why="Two finite languages can be compared string by string."}
 List the strings of both and compare.
 :::
 

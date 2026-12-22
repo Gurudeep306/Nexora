@@ -47,11 +47,11 @@ description.
 ::::example{#ex-count-sets level="easy" title="Four sets in four lines" depth="quick"}
 Over $\{0,1\}$: all strings, all CFLs, all RE languages, all languages that are not RE. Which are countable?
 
-:::step{why="Give each member a finite name if you can."}
+:::step{why="A finite name for each member puts the whole set in one list, name by name."}
 A string is its own name. A CFL is named by a grammar, and an RE language by a Turing machine. All three are countable.
 :::
 
-:::step{why="Take a countable set away from an uncountable one."}
+:::step{why="If what is left could be listed, that list and the list of RE languages in turns would list all languages."}
 All languages are uncountable, and the RE ones are countable. What is left must be uncountable.
 :::
 
@@ -74,7 +74,7 @@ Is the set of all languages over $\{a\}$ countable?
 A language over $\{a\}$ is a set of lengths: any subset of $0, 1, 2, \dots$
 :::
 
-:::step{why="Does the diagonal need two letters? No, only a list of strings."}
+:::step{why="The diagonal needs a list of strings, not two letters."}
 List the languages, and flip the answer of language $i$ on $a^i$. The new language is not in the list.
 :::
 
@@ -89,11 +89,11 @@ List the languages, and flip the answer of language $i$ on $a^i$. The new langua
 ::::example{#ex-subsets-of-regular level="medium" title="Inside one small language" view="row" adds="a simple language can still have uncountably many subsets" depth="quick"}
 Take $0^*1^*$. Consider all its subsets, its regular subsets, and its finite subsets. Which of these three sets are countable?
 
-:::step{why="How many strings are there to choose from?"}
+:::step{why="The subsets of an infinite list are never countable, however simple the list is."}
 $0^*1^*$ is an infinite list of strings. So its subsets are as many as the subsets of $0, 1, 2, \dots$: uncountable.
 :::
 
-:::step{why="Does each member have a finite description?"}
+:::step{why="Finite descriptions are strings, and all strings fit in one list."}
 A regular subset has a regular expression. A finite subset can be written out.
 :::
 
@@ -108,11 +108,11 @@ The regular subsets and the finite subsets. **All subsets** is uncountable, alth
 ::::example{#ex-length-bound level="gate" title="A bound on the length" view="row" adds="finite sets joined one after another stay countable; a lower bound on length does not help" depth="quick"}
 $U$ is the set of languages over $\{0,1\}$ whose strings all have length at most $n$, for some $n$. $V$ is the set of languages with no string shorter than 5. Countable?
 
-:::step{why="Fix n and count."}
+:::step{why="A set joined from one finite set for each n can be listed, set after set."}
 Up to length $n$ there are finitely many strings, so finitely many languages. $U$ joins one finite set for each $n$. Its members are the finite languages.
 :::
 
-:::step{why="What is still free in V?"}
+:::step{why="One yes or no for each of infinitely many strings is an endless row of free choices."}
 Every string of length 5 or more may be in or out. That is an infinite list of free choices.
 :::
 
@@ -153,11 +153,11 @@ options each: uncountable.
 ::::example{#ex-choices level="medium" title="Three sets of numbers" depth="quick"}
 Which are countable: triples of natural numbers, finite subsets of $\mathbb{N}$, all subsets of $\mathbb{N}$?
 
-:::step{why="Count the choices for one member."}
+:::step{why="Finitely many choices, each from a countable set, fit in one finite string."}
 A triple is 3 choices. A finite subset is a finite number of choices. Both can be written as a finite string of digits and commas.
 :::
 
-:::step{why="What does one subset of N need?"}
+:::step{why="The number of members depends on how many free choices one member needs."}
 A yes or no for each of $0, 1, 2, \dots$: endlessly many choices.
 :::
 
@@ -177,11 +177,11 @@ The first two. **All subsets** is uncountable.
 ::::example{#ex-pair-number level="easy" title="The number of one pair" view="row" adds="how to work out a place in the list" depth="quick"}
 Pairs $(a, b)$ are listed by $a + b$, and by $a$ within one sum. $(0,0)$ has number 0. What is the number of $(3, 2)$?
 
-:::step{why="Count the finished lines first."}
+:::step{why="Pairs are numbered line by line, so every earlier line is complete before the sum 5 begins."}
 The sums 0 to 4 have $1 + 2 + 3 + 4 + 5 = 15$ pairs, with numbers 0 to 14.
 :::
 
-:::step{why="Then the place on its own line."}
+:::step{why="On a line the first number grows by one each time, so it says how many pairs come before."}
 On the line with sum 5 the pairs are $(0,5), (1,4), (2,3), (3,2), \dots$ So three pairs come before it.
 :::
 
@@ -196,12 +196,12 @@ $15 + 3 =$ **18**.
 ::::example{#ex-three-functions level="medium" title="Three sets of functions" view="row" adds="an infinite domain is harmless when there is only one value" depth="quick"}
 How big is the set of functions from $\{1,2,3\}$ to $\{0,1\}$, from $\{1,2,3\}$ to $\mathbb{N}$, and from $\mathbb{N}$ to $\{7\}$?
 
-:::step{why="A finite domain: a finite row of values."}
+:::step{why="With a finite domain a function is a finite row of values."}
 The first has $2^3 = 8$ functions. The second is the set of all triples: infinite and countable.
 :::
 
-:::step{why="An infinite domain, but is there a choice?"}
-Every number must go to 7. There is no choice at all.
+:::step{why="An infinite domain gives many functions only when some input has at least two possible values."}
+Every number must go to 7, so there is no choice at all.
 :::
 
 :::answer
@@ -215,11 +215,11 @@ Every number must go to 7. There is no choice at all.
 ::::example{#ex-sequences level="gate" title="Endless rows of bits" view="row" adds="an infinite object can still have a finite description" depth="quick"}
 Consider infinite sequences of 0s and 1s: (i) with finitely many 1s, (ii) that repeat a block for ever from some place on, (iii) all of them. Which sets are countable?
 
-:::step{why="Look for a finite description of one sequence."}
+:::step{why="Sequences with a finite description can be listed by their descriptions."}
 (i) Write down the places of the 1s: a finite list. (ii) Write the start and the block: two finite strings.
 :::
 
-:::step{why="Is there one for every sequence?"}
+:::step{why="Without a finite description for each sequence, the diagonal argument works."}
 In (iii) every place is a free choice. The diagonal gives a sequence that any list misses.
 :::
 
@@ -255,11 +255,11 @@ of 3, and so on. Factor the number and the string comes back.
 ::::example{#ex-decode level="medium" title="Unpack one number" depth="quick"}
 Letters: x has code 2, y has 3, z has 4. Which list of strings is $2^{36} \cdot 3^{8}$?
 
-:::step{why="Outside: the powers are the codes of the strings."}
+:::step{why="The outer powers, on the primes 2, 3, 5 and so on, are the codes of the strings."}
 2 and 3, no gap. So there are two strings, with codes 36 and 8.
 :::
 
-:::step{why="Inside: factor each power again."}
+:::step{why="Each power is itself the code of one string, so it splits in the same way."}
 $36 = 2^2 \cdot 3^2$ is `xx`. $8 = 2^3$ is `y`.
 :::
 
@@ -278,11 +278,11 @@ Cross out an option when a prime is **skipped outside**, **skipped inside** a po
 ::::example{#ex-encode level="easy" title="The other way round" view="row" adds="going from the strings to the number" depth="quick"}
 With x = 2, y = 3, z = 4, what is the code of the list ⟨`z`, `x`⟩?
 
-:::step{why="Code each string first."}
+:::step{why="The code of a list is built from the codes of its strings."}
 `z` is $2^4 = 16$ and `x` is $2^2 = 4$.
 :::
 
-:::step{why="Then use these codes as the outer powers."}
+:::step{why="The code of a list stores the code of each string as the power of the next prime."}
 First string on the prime 2, second on the prime 3.
 :::
 
@@ -297,11 +297,11 @@ $2^{16} \cdot 3^{4}$.
 ::::example{#ex-broken-code level="medium" title="Where does it break?" view="row" adds="the outside can be fine while the inside is broken" depth="quick"}
 Same letters. Is $2^{8} \cdot 3^{6} \cdot 5^{4}$ the code of a list?
 
-:::step{why="Outside first."}
+:::step{why="The outer primes tell how many strings there are, and a skipped prime already means no."}
 2, 3, 5: no prime is skipped. So there would be three strings.
 :::
 
-:::step{why="Now each power."}
+:::step{why="A power is allowed only when it is the code of a string itself."}
 $8 = 2^3$ is `y`, and $4 = 2^2$ is `x`. But $6 = 2^1 \cdot 3^1$, and no letter has code 1.
 :::
 
@@ -316,15 +316,15 @@ $8 = 2^3$ is `y`, and $4 = 2^2$ is `x`. But $6 = 2^1 \cdot 3^1$, and no letter h
 ::::example{#ex-small-lists level="gate" title="Count the small codes" view="row" adds="counting codes by starting from the smallest" depth="quick"}
 Same letters. How many non-empty lists have a code below 1000?
 
-:::step{why="What are the smallest string codes?"}
-4 for `x`, 8 for `y`, 16 for `z`, 36 for `xx`.
+:::step{why="Small codes give small powers, so only the smallest ones can stay under the bound."}
+The smallest string codes are 4 for `x`, 8 for `y`, 16 for `z` and 36 for `xx`.
 :::
 
-:::step{why="One string gives 2 to that power."}
+:::step{why="A list with one string uses only the prime 2."}
 $2^4 = 16$ and $2^8 = 256$ are below 1000. $2^{16}$ is not.
 :::
 
-:::step{why="Two strings give at least the smallest power on 2 and on 3."}
+:::step{why="The smallest list of two strings has the smallest code, 4, on both primes."}
 $2^4 \cdot 3^4 = 1296$ is already too big.
 :::
 

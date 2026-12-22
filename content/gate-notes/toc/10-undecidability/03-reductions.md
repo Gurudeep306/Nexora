@@ -42,11 +42,11 @@ directions tell you nothing.
 ::::example{#ex-direction level="gate" title="Two arrows" depth="quick"}
 HALT $\le P$, and $Q \le R$ with $R$ recursive. What do you know about $P$ and $Q$?
 
-:::step{why="First arrow: the hard one is on the left."}
+:::step{why="Hardness goes from the left side of an arrow to the right side."}
 HALT is undecidable, so $P$ is undecidable. It may or may not be RE.
 :::
 
-:::step{why="Second arrow: the easy one is on the right."}
+:::step{why="Easiness goes from the right side of an arrow back to the left side."}
 $R$ is recursive, so $Q$ is recursive.
 :::
 
@@ -72,11 +72,11 @@ Read $A \le B$ as “$A$ is at most as hard as $B$”. Small on the right makes 
 ::::example{#ex-chain level="easy" title="Three in a row" view="row" adds="arrows can be joined" depth="quick"}
 $A \le_m B$ and $B \le_m C$, and $C$ is RE. What do you know about $A$ and $B$?
 
-:::step{why="Go back along the last arrow."}
+:::step{why="RE goes from the right side of an arrow back to the left side."}
 $C$ is RE, so $B$ is RE.
 :::
 
-:::step{why="Go back once more."}
+:::step{why="The same rule holds for the first arrow, now that B is known to be RE."}
 $B$ is RE, so $A$ is RE.
 :::
 
@@ -91,11 +91,11 @@ Both are **RE**. Arrows can be joined: $A \le_m C$.
 ::::example{#ex-both-halts level="medium" title="Hard from both sides" view="row" adds="two arrows can place both a problem and its complement" depth="quick"}
 HALT $\le_m P$ and $\overline{\text{HALT}} \le_m P$. Place $P$ and $\overline{P}$.
 
-:::step{why="Second arrow: a language that is not RE is on the left."}
+:::step{why="“Not RE” goes from the left side of an arrow to the right side."}
 So $P$ is not RE.
 :::
 
-:::step{why="Complement the first arrow."}
+:::step{why="An arrow stays true when both sides are complemented."}
 $\overline{\text{HALT}} \le_m \overline{P}$. So $\overline{P}$ is not RE either.
 :::
 
@@ -110,11 +110,11 @@ $\overline{\text{HALT}} \le_m \overline{P}$. So $\overline{P}$ is not RE either.
 ::::example{#ex-regular-does-not level="gate" title="What does not come back" view="row" adds="a fact that does not come back: regular" depth="quick"}
 Let $f(w) = 1$ when $w$ has the form $0^n1^n$, and $f(w) = 0$ otherwise. Which reduction is this, and does “regular” come back along it?
 
-:::step{why="Compare the two memberships."}
+:::step{why="A reduction needs a computable f that keeps every yes a yes and every no a no."}
 $w \in 0^n1^n$ exactly when $f(w) \in \{1\}$. And $f$ can be computed. So $0^n1^n \le_m \{1\}$.
 :::
 
-:::step{why="Look at the right side."}
+:::step{why="If regular came back along the arrow, the left side would have to be regular too."}
 $\{1\}$ is finite, so it is regular. $0^n1^n$ is not regular.
 :::
 
@@ -155,11 +155,11 @@ stops, even when $M$ loops.
 ::::example{#ex-build level="medium" title="Accepts the string 11" depth="quick"}
 Show that “$N$ accepts `11`” is undecidable.
 
-:::step{why="Use the frame: do work that ends only if M halts, then do what the property asks."}
+:::step{why="N reaches the accepting line only if M halts on w, so its language depends on that alone."}
 On input $x$: run $M$ on $w$. If it stops, accept $x$.
 :::
 
-:::step{why="Check both cases."}
+:::step{why="The reduction is right only if the two cases give opposite answers."}
 $M$ halts: $N$ accepts everything, `11` too. $M$ loops: $N$ accepts nothing.
 :::
 
@@ -178,12 +178,12 @@ Write $L(N)$ for “$M$ halts” and for “$M$ loops”. Then put the question 
 ::::example{#ex-one-string level="easy" title="Exactly one string" view="row" adds="one N can prove one question and say nothing about another" depth="quick"}
 $N$ on $x$: if $x$ = `1`, accept. Otherwise run $M$ on $w$, and accept if it halts. Which is proved undecidable: “is $L(N)$ empty?” or “does $L(N)$ have exactly one string?”
 
-:::step{why="Write both languages."}
-$M$ halts: $\Sigma^*$. $M$ loops: $\{1\}$.
+:::step{why="A question can tell the two cases apart only if it differs on these two languages."}
+If $M$ halts, $L(N) = \Sigma^*$. If $M$ loops, $L(N) = \{1\}$.
 :::
 
-:::step{why="Put both questions to both."}
-Empty: no and no. Exactly one string: no and yes.
+:::step{why="A question decides halting only if its answer changes from one case to the other."}
+“Empty?” gets no and no. “Exactly one string?” gets no and yes.
 :::
 
 :::answer
@@ -197,15 +197,15 @@ Empty: no and no. Exactly one string: no and yes.
 ::::example{#ex-from-empty level="medium" title="Start from another problem" view="row" adds="starting from a problem other than halting" depth="quick"}
 “Is $L(M) = \emptyset$?” is undecidable. Use it to show that “is $L(M_1) = L(M_2)$?” is undecidable.
 
-:::step{why="Which way must the arrow go?"}
+:::step{why="Hardness moves from left to right, so the known undecidable problem stands on the left."}
 From the known problem to the new one: emptiness $\le$ equality.
 :::
 
-:::step{why="Turn a question about M into a pair of machines."}
+:::step{why="Equality takes two machines, and a question about emptiness gives only one."}
 Take $M_1 = M$, and let $M_2$ be a machine that rejects everything.
 :::
 
-:::step{why="Compare the answers."}
+:::step{why="The second language is empty, so being equal to it means being empty."}
 $L(M_1) = L(M_2)$ exactly when $L(M) = \emptyset$.
 :::
 
@@ -220,15 +220,15 @@ A decider for equality would decide emptiness. **Undecidable.**
 ::::example{#ex-stopwatch level="gate" title="Halts on every input: not even RE" view="row" adds="the length of the input used as a time limit" depth="quick"}
 Show that “$N$ halts on every input” is not RE.
 
-:::step{why="We need an arrow from a problem that is not RE."}
+:::step{why="“Not RE” moves from left to right, so the arrow must start at a problem that is not RE."}
 Use “$M$ loops on $w$”.
 :::
 
-:::step{why="Use the input as a stopwatch."}
+:::step{why="“M loops” cannot be seen in a finite run, but “M has not halted within |x| steps” can."}
 $N$ on $x$: run $M$ on $w$ for $|x|$ steps. If it has halted by then, loop for ever. Otherwise halt.
 :::
 
-:::step{why="Check both cases."}
+:::step{why="Halting on every input must hold in exactly one of the two cases."}
 $M$ loops: $N$ halts on every $x$. $M$ halts after $t$ steps: $N$ loops on every $x$ with $|x| \ge t$.
 :::
 
@@ -264,11 +264,11 @@ enters $q$” are one event.
 ::::example{#ex-enter level="easy" title="Place it" depth="quick"}
 Is “$M$ on $w$ enters $q$” recursive, RE or neither?
 
-:::step{why="Hard side: halting reduces to it."}
+:::step{why="Halting reduces to this question, and hardness goes along the arrow."}
 So it is undecidable.
 :::
 
-:::step{why="Easy side: can a yes be seen?"}
+:::step{why="A problem is RE when every yes shows up in some finite run."}
 Run $M$ on $w$ and watch for $q$. A yes is seen when it happens.
 :::
 
@@ -287,11 +287,11 @@ Run $M$ on $w$ and watch for $q$. A yes is seen when it happens.
 ::::example{#ex-five-times level="easy" title="Five visits" view="row" adds="a number of visits is not a number of steps" depth="quick"}
 Is “$M$ on $w$ enters $q$ at least 5 times” decidable?
 
-:::step{why="Make halting into this event."}
+:::step{why="Now the event happens exactly when M halts."}
 Send every stop to $q$, and let $q$ go round to itself five times before the machine stops.
 :::
 
-:::step{why="Can a yes be seen?"}
+:::step{why="A visit that has happened stays counted, so the fifth one is seen at a finite time."}
 Run and count the visits.
 :::
 
@@ -303,15 +303,15 @@ Run and count the visits.
 ::::example{#ex-first-change level="medium" title="Does M ever change a symbol?" view="row" adds="an event so basic that it is decidable" depth="quick"}
 For a machine $M$ and an input $w$: does $M$ ever write a symbol different from the one it reads?
 
-:::step{why="Suppose it has not changed anything yet."}
+:::step{why="As long as nothing has been changed, the tape holds what it held at the start."}
 Then the tape is still $w$ with blanks around it. Outside $w$ only the state matters.
 :::
 
-:::step{why="How long can that last without a repeat?"}
+:::step{why="A tape that never changes leaves only the state and the place of the head to differ."}
 Inside $w$ there are finitely many pairs of state and place. Outside, moving on through blanks repeats a state.
 :::
 
-:::step{why="So the first change comes soon or never."}
+:::step{why="After a repeat without a change, M goes round for ever and never changes anything."}
 Run until a change, a stop or a repeat.
 :::
 
@@ -326,11 +326,11 @@ Run until a change, a stop or a repeat.
 ::::example{#ex-moves-left level="gate" title="Does M ever move left?" view="row" adds="how many steps are enough, with a proof" depth="quick"}
 $M$ has $k$ states. Show that “$M$ on $w$ ever moves left” is decidable.
 
-:::step{why="Suppose M has only moved right so far."}
+:::step{why="A head that has never moved left gains one cell at every step."}
 After $|w|$ steps the head is past the input. From there it reads only blanks.
 :::
 
-:::step{why="On blanks, only the state matters."}
+:::step{why="The head reads a blank every time, so the next step depends on the state alone."}
 After $k$ more steps a state has come twice. The machine will go on in the same way.
 :::
 
@@ -369,7 +369,7 @@ $N$ erases its input, writes $w$ and runs $M$. What does this prove about “hal
 If $M$ halts on $w$, all three answers for $N$ are yes. If $M$ loops, all three are no.
 :::
 
-:::step{why="Now look for a yes that can be seen."}
+:::step{why="All three are undecidable, so only a yes that can be seen separates them."}
 On $\varepsilon$: run it. On some input: run all inputs in turns. On every input: no finite run shows it.
 :::
 
@@ -389,11 +389,11 @@ Cross out the input. Halting on $\varepsilon$ or on `0110` is as hard as halting
 ::::example{#ex-count-states level="easy" title="How many states does N need?" view="row" adds="the size of the machine you build" depth="quick"}
 $M$ has 6 states and $w$ = `011`. $N$ writes $w$, goes back to its first symbol and becomes $M$. The last writing step already moves left. How many states are enough?
 
-:::step{why="Writing: one state for each symbol."}
-3 states.
+:::step{why="The states hold the word, one symbol in each."}
+Writing `011` takes 3 states.
 :::
 
-:::step{why="Going back: one state is enough."}
+:::step{why="Moving back needs no memory: one state repeats the same move until the blank."}
 Move left over 0 and 1. At the blank, move right and become $M$.
 :::
 
@@ -408,11 +408,11 @@ $3 + 1 + 6 =$ **10** states. So $N$ is written down in finite time, whatever $M$
 ::::example{#ex-no-writing level="medium" title="A machine that cannot write" view="row" adds="without writing, the state is the whole memory" depth="quick"}
 $M$ has 5 states and never changes a symbol. It starts on the blank tape. Is halting decidable?
 
-:::step{why="What can it see?"}
-Only blanks, wherever it goes. So the next state depends on the state alone.
+:::step{why="A machine that never writes on a blank tape reads a blank at every step."}
+It sees only blanks, wherever it goes. So the next state depends on the state alone.
 :::
 
-:::step{why="When does it repeat?"}
+:::step{why="There are only 5 states, and the next state depends on the state alone."}
 After 5 steps it has been in 6 states, so one came twice.
 :::
 
@@ -427,11 +427,11 @@ After 5 steps it has been in 6 states, so one came twice.
 ::::example{#ex-one-does-one-not level="gate" title="One halts, the other does not" view="row" adds="two machines, and neither side is RE" depth="quick"}
 $X = \{\langle M_1, M_2\rangle : M_1$ halts on the blank tape and $M_2$ does not$\}$. Is $X$ RE? Is its complement RE?
 
-:::step{why="Fix the first machine: one that halts at once."}
+:::step{why="With M₁ known to halt, only the second machine decides the answer."}
 Then $X$ asks whether $M_2$ loops. So “loops on blank” $\le_m X$, and $X$ is not RE.
 :::
 
-:::step{why="Fix the second: one that loops."}
+:::step{why="With M₂ known to loop, only the first machine decides the answer."}
 Then $X$ asks whether $M_1$ halts. So HALT $\le_m X$. Complement both sides: $\overline{X}$ is not RE.
 :::
 

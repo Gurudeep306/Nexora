@@ -45,15 +45,15 @@ running on its own code, and then **does the opposite**. Now give $D$ its own co
 ::::example{#ex-halt level="medium" title="The four lines to write in the exam" depth="quick"}
 Prove that no $H$ decides halting.
 
-:::step{why="State what is supposed."}
+:::step{why="A proof by contradiction starts by supposing the thing that it will break."}
 Suppose $H(M, w)$ always stops and says correctly whether $M$ halts on $w$.
 :::
 
-:::step{why="Build the machine that disagrees."}
+:::step{why="A machine that does the opposite of what the judge says makes every answer about itself wrong."}
 Let $D(M)$ loop if $H(M, M)$ says halts, and halt if it says loops.
 :::
 
-:::step{why="Feed it to itself."}
+:::step{why="The input D makes the judge speak about the very machine that disobeys it."}
 $D$ halts on $D$ exactly when $H$ says that it loops.
 :::
 
@@ -72,12 +72,12 @@ A function is defined with the supposed judge inside. Give it its own name as in
 ::::example{#ex-copycat level="easy" title="A machine that obeys" view="row" adds="why the machine must do the opposite, not the same" depth="quick"}
 $E(M)$ halts if $H(M, M)$ says halts, and loops if it says loops. Does feeding $E$ to itself give a contradiction?
 
-:::step{why="Try the answer “halts”."}
-Then $E$ halts. $H$ was right.
+:::step{why="A contradiction needs this answer to fail, and here it fits."}
+Suppose $H$ says “halts”. Then $E$ halts, and $H$ was right.
 :::
 
-:::step{why="Try the answer “loops”."}
-Then $E$ loops. $H$ was right again.
+:::step{why="The proof needs both answers to fail, and this one fits as well."}
+Suppose $H$ says “loops”. Then $E$ loops, and $H$ was right again.
 :::
 
 :::answer
@@ -91,11 +91,11 @@ Then $E$ loops. $H$ was right again.
 ::::example{#ex-hello level="medium" title="A judge for printing" view="row" adds="the proof works for printing as well as for halting" depth="quick"}
 Suppose $P(M, w)$ always tells correctly whether $M$ on $w$ ever prints `hello`. Show that $P$ cannot exist, with the same plan.
 
-:::step{why="Build the program that disagrees."}
+:::step{why="The opposite of the answer is what makes the judge wrong about D."}
 $D(M)$: if $P(M, M)$ says “prints”, stop without printing. If it says “does not”, print `hello`.
 :::
 
-:::step{why="Feed it to itself."}
+:::step{why="On its own code D does the opposite of what P says about D."}
 $D$ on its own code prints `hello` exactly when $P$ says that it does not.
 :::
 
@@ -110,11 +110,11 @@ $P$ is wrong about $(D, D)$, so it **cannot exist**. The plan works for anything
 ::::example{#ex-refuses-self level="gate" title="Leaving out the bad case" view="row" adds="leaving out the bad case does not save the judge" depth="quick"}
 $H’$ answers correctly for all pairs $(M, w)$ except when $w$ is the code of $M$ itself. There it says nothing. Can $H’$ exist?
 
-:::step{why="Can we still ask about the pair (M, own code)?"}
+:::step{why="The new machine carries the forbidden pair inside, so its own input can be a harmless one."}
 Build $M’$: it erases its input, writes the code of $M$ and runs $M$. Now $M’$ on $\varepsilon$ does what $M$ does on its own code.
 :::
 
-:::step{why="Ask the allowed question."}
+:::step{why="H’ may refuse only a machine paired with its own code, and this is another pair."}
 $\varepsilon$ is not the code of $M’$, so $H’(M’, \varepsilon)$ must answer. That decides the case we left out.
 :::
 
@@ -152,7 +152,7 @@ $X$ = “$M$ loops on $w$”. Is $X$ recursive, RE or neither?
 If $X$ were recursive, halting would be too. So $X$ is undecidable.
 :::
 
-:::step{why="Halting is RE. Test whether X can be RE as well."}
+:::step{why="A language is recursive as soon as it and its complement are both RE."}
 If $X$ were RE, both sides would be RE, and halting would be decidable again.
 :::
 
@@ -171,7 +171,7 @@ Watch the run. If yes is **something that happens**, the problem is RE. If yes m
 ::::example{#ex-never-prints level="easy" title="Never prints a 1" view="row" adds="“never” is the complement of an event" depth="quick"}
 “$M$ on $w$ prints a 1 at some time” is undecidable. Is “$M$ on $w$ never prints a 1” RE?
 
-:::step{why="Place the positive question."}
+:::step{why="“Prints a 1” happens at one moment, so a finite run can show it."}
 Run $M$ and watch: a 1 is seen when it is printed. So it is RE.
 :::
 
@@ -190,11 +190,11 @@ It is not decidable.
 ::::example{#ex-not-re-side level="medium" title="Starting from the bad side" view="row" adds="what the complement can be when a language is not RE" depth="quick"}
 All you know is that $L$ is not RE. What can $\overline{L}$ be: recursive, RE but not recursive, or not RE?
 
-:::step{why="Test recursive."}
+:::step{why="Recursive languages are closed under complement."}
 A recursive complement would make $L$ recursive, and then RE. Impossible.
 :::
 
-:::step{why="Test the other two with examples."}
+:::step{why="One example of each kind shows that neither of the two is forced."}
 $L$ = “loops on $w$”: the complement is RE. $L$ = “halts on every input”: the complement is not RE either.
 :::
 
@@ -206,8 +206,8 @@ $L$ = “loops on $w$”: the complement is RE. $L$ = “halts on every input”
 ::::example{#ex-loop-in-8 level="gate" title="Loops, inside 8 cells" view="row" adds="with a fence on the tape even “loops” can be decided" depth="quick"}
 $M$ has 5 states and 3 tape symbols, and never leaves 8 given cells. Is “$M$ loops on $w$” decidable? After how many steps can you be sure?
 
-:::step{why="Count the configurations."}
-State, head place and contents: $5 \cdot 8 \cdot 3^8 = 262440$.
+:::step{why="A machine that must stay in 8 cells has only finitely many configurations."}
+Count the configurations by state, head place and contents: $5 \cdot 8 \cdot 3^8 = 262440$.
 :::
 
 :::step{why="A repeated configuration means a loop."}
@@ -246,7 +246,7 @@ ask that of each one.
 ::::example{#ex-features level="easy" title="A small language" depth="quick"}
 A language has assignment, if, forward goto and while. What must go?
 
-:::step{why="Ask of each: can it make a line run again and again without a limit?"}
+:::step{why="A program can run for ever only if some line can be repeated without a limit."}
 Assignment and if run once. A forward goto only skips. A while can go round for ever.
 :::
 
@@ -265,11 +265,11 @@ Assignment, `if`, a fixed `for`, forward goto and calls without recursion are ha
 ::::example{#ex-loop-variable level="easy" title="A for loop that never ends" view="row" adds="a for loop is dangerous when the body changes its variable" depth="quick"}
 `for i = 1 to 10 { i = i − 1 }`. The language lets the body change i. Does every program end?
 
-:::step{why="Follow the loop variable."}
+:::step{why="The loop ends only when i passes its bound, so the value of i decides everything."}
 i starts at 1, becomes 0, then the loop adds 1. It is 1 again.
 :::
 
-:::step{why="What went wrong?"}
+:::step{why="A for loop is safe only when its body cannot change the loop variable."}
 The number of rounds is no longer fixed before the loop starts.
 :::
 
@@ -284,11 +284,11 @@ The number of rounds is no longer fixed before the loop starts.
 ::::example{#ex-ten-values level="medium" title="while with small variables" view="row" adds="finite memory beats unlimited loops" depth="quick"}
 A program has 20 lines, `while` loops and three variables that hold a digit from 0 to 9. There is no other memory. Is halting decidable?
 
-:::step{why="Count the configurations."}
-20 lines and $10^3$ values: $20000$.
+:::step{why="The next step depends only on the line and the values, so these pairs are all that can differ."}
+Count the configurations: 20 lines and $10^3$ values give $20000$.
 :::
 
-:::step{why="Run and count."}
+:::step{why="With 20000 configurations, a longer run must have been in one of them twice."}
 A program still running after 20000 steps has repeated a configuration, and will never stop.
 :::
 
@@ -300,15 +300,15 @@ A program still running after 20000 steps has repeated a configuration, and will
 ::::example{#ex-total-language level="gate" title="What a safe language cannot do" view="row" adds="a language that always ends cannot compute everything" depth="quick"}
 In language $S$ every program ends. Can every computable function that always gives an answer be written in $S$?
 
-:::step{why="List the programs of S that read a number: P₀, P₁, P₂ and so on."}
+:::step{why="A diagonal needs one row for each program."}
 Programs are strings, so there is such a list.
 :::
 
-:::step{why="Use the diagonal."}
+:::step{why="A value one larger than the diagonal entry differs from every row."}
 $f(n) = P_n(n) + 1$. Every $P_n$ ends, so $f$ can be computed and always gives an answer.
 :::
 
-:::step{why="Is f in the list?"}
+:::step{why="Two functions that differ at one input are different functions."}
 $f$ differs from $P_n$ at the input $n$. So no program of $S$ computes it.
 :::
 
