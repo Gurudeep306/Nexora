@@ -6,7 +6,7 @@
 import { useMemo, useState } from 'react'
 import { Figure } from '../Figure.tsx'
 import { asLesson, pathFrames, tableFrames, type PathFrame, type TableFrame } from './frames.ts'
-import { CASES, GATES, NONE, TABLES, type CaseId, type TableName } from './rules.ts'
+import { CASES, GATES, NONE, tableOf, type BigTable, type CaseId } from './rules.ts'
 import { Path, TableGrid, useChange, type Mark } from './RevisionStage.tsx'
 import type { RevisionSpec } from './spec.ts'
 import '../automata/automata.css'
@@ -37,12 +37,13 @@ const upper = (s: string) => (/^[a-z]+(?=[\s,.’-]|$)/.test(s) && !/^[a-z]\s*[=
 
 function Table({ spec }: { spec: Of<'table'> }) {
   const [memory, setMemory] = useState(false)
+  const table = useMemo(() => tableOf(spec.table, spec.rows), [spec.table, spec.rows])
   return (
     <div className="am nm rv">
       <div className="am-bar">
         <Mode label="How to use the table" off="Read it" on="From memory" value={memory} onChange={setMemory} />
       </div>
-      {memory ? <Recall table={spec.table} /> : <ReadTable spec={spec} />}
+      {memory ? <Recall t={table} /> : <ReadTable spec={spec} t={table} />}
     </div>
   )
 }
@@ -51,8 +52,7 @@ function Table({ spec }: { spec: Of<'table'> }) {
 const sentence = (s: string) => (/[.?]$/.test(s) ? upper(s) : `${upper(s)}.`)
 
 /** Why one cell says what it says. */
-function Reason({ table, cell }: { table: TableName; cell: string | null }) {
-  const t = TABLES[table]
+function Reason({ t, cell }: { t: BigTable; cell: string | null }) {
   if (!cell) return <p className="rv-reason">Press any cell to see its reason.</p>
   const [col, row] = cell.split('.')
   const [ok, why] = t.cell(col, row)
@@ -66,8 +66,8 @@ function Reason({ table, cell }: { table: TableName; cell: string | null }) {
   )
 }
 
-function ReadTable({ spec }: { spec: Of<'table'> }) {
-  const frames = useMemo(() => tableFrames(spec.table), [spec.table])
+function ReadTable({ spec, t }: { spec: Of<'table'>; t: BigTable }) {
+  const frames = useMemo(() => tableFrames(t), [t])
   const lesson = useMemo(() => asLesson(spec.title, frames), [spec.title, frames])
   const [picked, setPicked] = useState<string | null>(null)
   return (
@@ -77,20 +77,20 @@ function ReadTable({ spec }: { spec: Of<'table'> }) {
       width="wide"
       start={frames.length - 1}
       draw={(s) => (
-        <TableStage table={spec.table} frames={frames} index={s.step} speed={s.speed} still={s.paused} label={s.label} onSettled={s.onSettled} picked={picked} onPick={(c) => setPicked(c === picked ? null : c)} />
+        <TableStage t={t} frames={frames} index={s.step} speed={s.speed} still={s.paused} label={s.label} onSettled={s.onSettled} picked={picked} onPick={(c) => setPicked(c === picked ? null : c)} />
       )}
     />
   )
 }
 
-function TableStage({ table, frames, index, speed, still, label, onSettled, picked, onPick }: { table: TableName; frames: TableFrame[]; index: number; speed: number; still: boolean; label: string; onSettled: () => void; picked: string | null; onPick: (c: string) => void }) {
+function TableStage({ t, frames, index, speed, still, label, onSettled, picked, onPick }: { t: BigTable; frames: TableFrame[]; index: number; speed: number; still: boolean; label: string; onSettled: () => void; picked: string | null; onPick: (c: string) => void }) {
   const moving = useChange(index, frames, speed, still, onSettled)
   const shown = frames[Math.min(index, frames.length - 1)].shown
-  const visible = picked && TABLES[table].columns.findIndex((c) => c.id === picked.split('.')[0]) < shown ? picked : null
+  const visible = picked && t.columns.findIndex((c) => c.id === picked.split('.')[0]) < shown ? picked : null
   return (
     <div className="rv-stage" role="group" aria-label={label}>
-      <TableGrid table={table} shown={shown} moving={moving} picked={visible} onPick={(c) => TABLES[table].columns.findIndex((x) => x.id === c.split('.')[0]) < shown && onPick(c)} />
-      <Reason table={table} cell={visible} />
+      <TableGrid table={t} shown={shown} moving={moving} picked={visible} onPick={(c) => t.columns.findIndex((x) => x.id === c.split('.')[0]) < shown && onPick(c)} />
+      <Reason t={t} cell={visible} />
     </div>
   )
 }
@@ -105,8 +105,7 @@ function shuffled(l: string[]): string[] {
 }
 
 /** One hidden cell at a time: say yes or no, see the reason, go on. */
-function Recall({ table }: { table: TableName }) {
-  const t = TABLES[table]
+function Recall({ t }: { t: BigTable }) {
   const deal = () => shuffled(t.columns.flatMap((c) => t.rows.map((r) => `${c.id}.${r.id}`)))
   const [order, setOrder] = useState(deal)
   const [marks, setMarks] = useState<Record<string, Mark>>({})
@@ -125,7 +124,7 @@ function Recall({ table }: { table: TableName }) {
   }
   return (
     <div className="rv-recall">
-      <TableGrid table={table} shown={0} marks={marks} picked={cell} onPick={setCell} />
+      <TableGrid table={t} shown={0} marks={marks} picked={cell} onPick={setCell} />
       <div className="am-result rv-answer" aria-live="polite" data-ok={cell && marks[cell] ? String(marks[cell] === 'right') : undefined}>
         {cell && !marks[cell] && (
           <span>

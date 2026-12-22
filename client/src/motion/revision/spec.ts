@@ -2,14 +2,14 @@
   Nexora Motion, revision: what an author writes in machines/<name>.json, and the
   check that refuses a bad file (docs/ui/revision-figures.md).
 */
-import { CASES, type CaseId, type TableName } from './rules.ts'
+import { CASES, TABLES, type CaseId, type TableName } from './rules.ts'
 
 interface Base {
   kind: 'revision'
   title: string
   hint?: string
 }
-export type RevisionSpec = (Base & { show: 'table'; table: TableName }) | (Base & { show: 'path'; cases: CaseId[] })
+export type RevisionSpec = (Base & { show: 'table'; table: TableName; rows?: string[] }) | (Base & { show: 'path'; cases: CaseId[] })
 
 export function revisionProblems(v: unknown): string[] {
   const s = v as Record<string, unknown>
@@ -21,8 +21,13 @@ export function revisionProblems(v: unknown): string[] {
   text('hint', 160, false)
   const keys = ['kind', 'title', 'hint', 'show']
   if (s.show === 'table') {
-    keys.push('table')
+    keys.push('table', 'rows')
     if (s.table !== 'closure' && s.table !== 'decidable') out.push('table must be closure | decidable')
+    else if (s.rows !== undefined) {
+      const all = TABLES[s.table].rows.map((r) => r.id)
+      const r = s.rows
+      if (!Array.isArray(r) || !r.length || new Set(r).size !== r.length || !r.every((x) => all.includes(x))) out.push(`rows must list different ones of ${all.join(' | ')}`)
+    }
   } else if (s.show === 'path') {
     keys.push('cases')
     const c = s.cases
