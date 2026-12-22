@@ -21,6 +21,7 @@ import { FigureByKind } from '@/motion/FigureByKind'
 import type { FigureSpec } from '@/motion/figures'
 import type { StringsSpec } from '@/motion/strings/spec'
 import type { PatternSpec } from '@/motion/regular/spec'
+import type { RegexSpec } from '@/motion/regex/spec'
 import { mathLabelled } from '@/learn/mathLabelled'
 import type { BlockName, DirectiveNode, Inline, Node, NotesSubject, PracticeQuestion, PyqLink } from '../types'
 import { PracticeEmbed } from './PracticeEmbed'
@@ -32,6 +33,7 @@ import { domId } from './ids'
 const PyqEmbed = lazy(() => import('./PyqEmbed'))
 const StringsFigure = lazy(() => import('@/motion/strings/StringsFigure').then((m) => ({ default: m.StringsFigure })))
 const PatternFigure = lazy(() => import('@/motion/regular/PatternFigure').then((m) => ({ default: m.PatternFigure })))
+const RegexFigure = lazy(() => import('@/motion/regex/RegexFigure').then((m) => ({ default: m.RegexFigure })))
 
 export interface NotesContext {
   subject: NotesSubject
@@ -44,6 +46,8 @@ export interface NotesContext {
   strings?: Record<string, StringsSpec>
   /** Regular-or-not figures by name (:::pattern). */
   patterns?: Record<string, PatternSpec>
+  /** Regular expression figures by name (:::regex). */
+  regex?: Record<string, RegexSpec>
   pyqTopics: string[]
   /** Year, marks and type of each past question, for the folded rows. */
   pyqLinks?: PyqLink[]
@@ -430,6 +434,7 @@ const BLOCK_RENDERERS: Record<BlockName, (p: BlockProps) => ReactNode> = {
   machine: ({ node }) => <MachineSlot node={node} />,
   strings: ({ node }) => <StringsSlot node={node} />,
   pattern: ({ node }) => <PatternSlot node={node} />,
+  regex: ({ node }) => <RegexSlot node={node} />,
   lab: ({ node }) => <LabSlot node={node} />,
   table: ({ node, children }) => (
     <Frame node={node} as="figure" icon="grid" kicker="Table" title={label(node, 'title')}>
@@ -710,6 +715,24 @@ function PatternSlot({ node }: { node: DirectiveNode }) {
       </p>
       <Suspense fallback={<div className="nb-machine-wait" aria-busy="true" />}>
         <PatternFigure spec={spec} />
+      </Suspense>
+    </div>
+  )
+}
+
+function RegexSlot({ node }: { node: DirectiveNode }) {
+  const ctx = useNotes()
+  const did = useDomId()
+  const spec = ctx?.regex?.[node.attrs.spec!]
+  if (!spec) return null
+  return (
+    <div id={did(node.id)} data-block="regex" data-block-id={node.id} data-depth={node.depth} className="nb nb-viz nr-figure nb-machine">
+      <p className="nr-figure-label">
+        <span className="nr-fig-no" />
+        {spec.title}
+      </p>
+      <Suspense fallback={<div className="nb-machine-wait" aria-busy="true" />}>
+        <RegexFigure spec={spec} />
       </Suspense>
     </div>
   )

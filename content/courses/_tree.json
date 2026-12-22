@@ -2483,8 +2483,8 @@
     1452,
     689
    ],
-   "lessons": 22,
-   "pyqs": 67,
+   "lessons": 20,
+   "pyqs": 73,
    "written": 2,
    "size": {
     "w": 1622,
@@ -2493,10 +2493,10 @@
    "links": [
     [
      "02-finite-automata",
-     "03-nfa-and-minimisation"
+     "04-regular-expressions"
     ],
     [
-     "03-nfa-and-minimisation",
+     "04-regular-expressions",
      "z3"
     ],
     [
@@ -2546,69 +2546,50 @@
      ]
     },
     {
-     "id": "03-nfa-and-minimisation",
-     "title": "NFA and minimisation",
+     "id": "04-regular-expressions",
+     "title": "Regular expressions",
      "written": true,
      "lessons": [
       {
-       "id": "nfa",
-       "title": "NFA: many moves at once",
-       "href": "/courses/toc/nfa",
-       "minutes": 35,
+       "id": "regex",
+       "title": "Read, write and compare expressions",
+       "href": "/courses/toc/regex",
+       "minutes": 45,
        "pyq": [
         "toc/regular"
        ],
-       "pyqs": 8
+       "pyqs": 22
       },
       {
-       "id": "epsilon-nfa",
-       "title": "ε-moves and ε-closure",
-       "href": "/courses/toc/epsilon-nfa",
-       "minutes": 25,
-       "pyq": [
-        "toc/regular"
-       ],
-       "pyqs": 3
-      },
-      {
-       "id": "subset-construction",
-       "title": "NFA to DFA, and what it costs",
-       "href": "/courses/toc/subset-construction",
-       "minutes": 30,
-       "pyq": [
-        "toc/regular"
-       ],
-       "pyqs": 8
-      },
-      {
-       "id": "product-and-complement",
-       "title": "Product, complement and containment",
-       "href": "/courses/toc/product-and-complement",
-       "minutes": 30,
-       "pyq": [
-        "toc/regular"
-       ],
-       "pyqs": 5
-      },
-      {
-       "id": "minimise-dfa",
-       "title": "Minimise a DFA",
-       "href": "/courses/toc/minimise-dfa",
-       "minutes": 35,
-       "pyq": [
-        "toc/regular"
-       ],
-       "pyqs": 8
-      },
-      {
-       "id": "machines-with-output",
-       "title": "Moore and Mealy machines",
-       "href": "/courses/toc/machines-with-output",
+       "id": "regex-to-automaton",
+       "title": "From an expression to a machine",
+       "href": "/courses/toc/regex-to-automaton",
        "minutes": 20,
        "pyq": [
         "toc/regular"
        ],
        "pyqs": 2
+      },
+      {
+       "id": "automaton-to-regex",
+       "title": "From a machine to an expression",
+       "href": "/courses/toc/automaton-to-regex",
+       "minutes": 35,
+       "pyq": [
+        "toc/regular"
+       ],
+       "pyqs": 10
+      },
+      {
+       "id": "regular-grammars",
+       "title": "Regular grammars",
+       "href": "/courses/toc/regular-grammars",
+       "minutes": 30,
+       "pyq": [
+        "toc/cfg",
+        "toc/regular"
+       ],
+       "pyqs": 6
       }
      ],
      "zone": 2,

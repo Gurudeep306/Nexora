@@ -17,6 +17,8 @@ import { StringsFigure } from '@/motion/strings/StringsFigure'
 import type { StringsSpec } from '@/motion/strings/spec'
 import { PatternFigure } from '@/motion/regular/PatternFigure'
 import type { PatternSpec } from '@/motion/regular/spec'
+import { RegexFigure } from '@/motion/regex/RegexFigure'
+import type { RegexSpec } from '@/motion/regex/spec'
 
 // Automata figures (content/gate-notes/<subject>/machines/<name>.json).
 const MACHINES = import.meta.glob('../../../../content/gate-notes/*/machines/*.json', { import: 'default' })
@@ -26,6 +28,8 @@ const STRINGS = import.meta.glob('../../../../content/gate-notes/*/strings/*.jso
 
 // Regular-or-not figures (content/gate-notes/<subject>/patterns/<name>.json).
 const PATTERNS = import.meta.glob('../../../../content/gate-notes/*/patterns/*.json', { import: 'default' })
+// Regular expression figures (content/gate-notes/<subject>/regex/<name>.json).
+const REGEX = import.meta.glob('../../../../content/gate-notes/*/regex/*.json', { import: 'default' })
 
 // Notes scenes (content/gate-notes/<subject>/viz/<name>.json), loaded only here.
 const SCENES = import.meta.glob('../../../../content/gate-notes/*/viz/*.json', { import: 'default' })
@@ -48,6 +52,7 @@ const SCENES = import.meta.glob('../../../../content/gate-notes/*/viz/*.json', {
  *   /viz-lab?machine=toc/contains one automaton figure
  *   /viz-lab?strings=toc          every strings figure of a subject
  *   /viz-lab?pattern=toc          every regular-or-not figure (…=toc/<name> for one)
+ *   /viz-lab?regex=toc            every regular expression figure of a subject (or one, as above)
  */
 export default function VizLab() {
   const q = new URLSearchParams(window.location.search)
@@ -59,6 +64,8 @@ export default function VizLab() {
   if (strings) return <StringsLab path={strings} />
   const pattern = q.get('pattern')
   if (pattern) return <PatternLab path={pattern} />
+  const regex = q.get('regex')
+  if (regex) return <RegexLab path={regex} />
   if (scene) return <SceneLab scene={scene} />
   return <AlgoLab q={q} />
 }
@@ -119,6 +126,26 @@ function PatternLab({ path }: { path: string }) {
         <section key={name} data-pattern={name} className="min-w-0">
           <h2 className="mb-3">{spec.title}</h2>
           <PatternFigure spec={spec} />
+        </section>
+      ))}
+    </main>
+  )
+}
+
+function RegexLab({ path }: { path: string }) {
+  const [specs, setSpecs] = useState<[string, RegexSpec][]>([])
+  useEffect(() => {
+    const [subject, name] = path.split('/')
+    const keys = Object.keys(REGEX).filter((k) => k.includes(`/gate-notes/${subject}/regex/`) && (!name || name.split(',').some((n) => k.endsWith(`/${n}.json`))))
+    Promise.all(keys.sort().map(async (k) => [k.split('/').pop()!.replace('.json', ''), (await REGEX[k]()) as RegexSpec] as [string, RegexSpec])).then(setSpecs)
+  }, [path])
+  return (
+    <main className="mx-auto grid max-w-3xl gap-12 p-4">
+      <h1 className="font-display text-2xl">Regular expressions · {path}</h1>
+      {specs.map(([name, spec]) => (
+        <section key={name} data-machine={name} className="min-w-0">
+          <h2 className="mb-3">{spec.title}</h2>
+          <RegexFigure spec={spec} />
         </section>
       ))}
     </main>

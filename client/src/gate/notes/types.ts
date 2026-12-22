@@ -7,6 +7,7 @@ import type { VizSpec } from '@/viz/schema'
 import type { FigureSpec } from '@/motion/figures'
 import type { StringsSpec } from '@/motion/strings/spec'
 import type { PatternSpec } from '@/motion/regular/spec'
+import type { RegexSpec } from '@/motion/regex/spec'
 
 export type NotesColor =
   | 'accent'
@@ -51,6 +52,7 @@ export type BlockName =
   | 'machine'
   | 'strings'
   | 'pattern'
+  | 'regex'
   | 'lab'
   | 'table'
   | 'summary'
@@ -173,6 +175,8 @@ export interface Lesson {
   strings?: string[]
   /** Regular-or-not figures (:::pattern). */
   patterns?: string[]
+  /** Regular expression figures (:::regex). */
+  regex?: string[]
   body: Node[]
 }
 
@@ -185,6 +189,7 @@ export interface LessonPayload {
   machines?: Record<string, FigureSpec>
   strings?: Record<string, StringsSpec>
   patterns?: Record<string, PatternSpec>
+  regex?: Record<string, RegexSpec>
   prev: { id: string; title: string; chapter: string } | null
   next: { id: string; title: string; chapter: string } | null
   /** The language this payload is in, the languages the lesson can be read in, and those with a lecture (docs/lecture/DESIGN.md). */

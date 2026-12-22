@@ -19192,7 +19192,7 @@
       "textSource": "pdf",
       "sourceUrl": null,
       "needsReview": false,
-      "reviewNote": "Option A is printed as 0*(1'0)*, read as $0^*(1^*0)^*$."
+      "reviewNote": "Option A is printed as 0\\*(1'0)\\*, read as $0^*(1^*0)^*$."
     },
     {
       "id": "cse-1997-a-45",
@@ -115716,23 +115716,23 @@
       "number": "7",
       "marks": 1,
       "type": "MCQ",
-      "text": "Which one of the following regular expressions is NOT equivalent to the regular expression (a + b + c)*?",
+      "text": "Which one of the following regular expressions is NOT equivalent to the regular expression $(a + b + c)^*$?",
       "options": [
         {
           "l": "A",
-          "t": "(a* + b* + c*)*"
+          "t": "$(a^* + b^* + c^*)^*$"
         },
         {
           "l": "B",
-          "t": "(a*b*c*)*"
+          "t": "$(a^*b^*c^*)^*$"
         },
         {
           "l": "C",
-          "t": "((ab)* + c*)*"
+          "t": "$((ab)^* + c^*)^*$"
         },
         {
           "l": "D",
-          "t": "(a*b* + c*)*"
+          "t": "$(a^*b^* + c^*)^*$"
         }
       ],
       "figures": [],
@@ -129904,7 +129904,7 @@
       "number": "46",
       "marks": 2,
       "type": "MCQ",
-      "text": "The two grammars given below generate a language over the alphabet {x, y, z}.\n\nG1: S → x | z | xS | zS | yB\n    B → y | z | yB | zB\n\nG2: S → y | z | yS | zS | xB\n    B → y | yS\n\nWhich one of the following choices describes the properties satisfied by the strings in these languages?",
+      "text": "The two grammars given below generate a language over the alphabet {x, y, z}.\n\nG1:\n\nS → x | z | xS | zS | yB\n\nB → y | z | yB | zB\n\nG2:\n\nS → y | z | yS | zS | xB\n\nB → y | yS\n\nWhich one of the following choices describes the properties satisfied by the strings in these languages?",
       "options": [
         {
           "l": "A",
@@ -130049,7 +130049,7 @@
       "number": "49",
       "marks": 2,
       "type": "MCQ",
-      "text": "Consider the following grammars. Names representing terminals have been specified in capital letters.\n\nG1: stmnt → WHILE (expr) stmnt\n    stmnt → OTHER\n    expr → ID\n\nG2: stmnt → WHILE (expr) stmnt\n    stmnt → OTHER\n    expr → expr + expr\n    expr → expr * expr\n    expr → ID\n\nWhich one of the following statements is true?",
+      "text": "Consider the following grammars. Names representing terminals have been specified in capital letters.\n\nG1:\n\nstmnt → WHILE (expr) stmnt\n\nstmnt → OTHER\n\nexpr → ID\n\nG2:\n\nstmnt → WHILE (expr) stmnt\n\nstmnt → OTHER\n\nexpr → expr + expr\n\nexpr → expr \\* expr\n\nexpr → ID\n\nWhich one of the following statements is true?",
       "options": [
         {
           "l": "A",
@@ -131127,7 +131127,7 @@
       "number": "71",
       "marks": 2,
       "type": "MCQ",
-      "text": "Consider the regular expression R = (a + b)*(aa + bb)(a + b)*.\n\nWhich of the following non-deterministic finite automata recognizes the language defined by the regular expression R? Edges labeled λ denote transitions on the empty string.",
+      "text": "Consider the regular expression R = $(a + b)^*(aa + bb)(a + b)^*$.\n\nWhich of the following non-deterministic finite automata recognizes the language defined by the regular expression R? Edges labeled λ denote transitions on the empty string.",
       "options": [
         {
           "l": "A",
@@ -131195,7 +131195,7 @@
       "number": "72",
       "marks": 2,
       "type": "MCQ",
-      "text": "Consider the regular expression R = (a + b)*(aa + bb)(a + b)*.\n\nWhich deterministic finite automaton accepts the language represented by the regular expression R?",
+      "text": "Consider the regular expression R = $(a + b)^*(aa + bb)(a + b)^*$.\n\nWhich deterministic finite automaton accepts the language represented by the regular expression R?",
       "options": [
         {
           "l": "A",
@@ -131263,23 +131263,23 @@
       "number": "73",
       "marks": 2,
       "type": "MCQ",
-      "text": "Consider the regular expression R = (a + b)*(aa + bb)(a + b)*.\n\nWhich one of the regular expressions given below defines the same language as defined by the regular expression R?",
+      "text": "Consider the regular expression R = $(a + b)^*(aa + bb)(a + b)^*$.\n\nWhich one of the regular expressions given below defines the same language as defined by the regular expression R?",
       "options": [
         {
           "l": "A",
-          "t": "(a(ba)* + b(ab)*)(a + b)*"
+          "t": "$(a(ba)^* + b(ab)^*)(a + b)^*$"
         },
         {
           "l": "B",
-          "t": "(a(ba)* + b(ab)*)*(a + b)*"
+          "t": "$(a(ba)^* + b(ab)^*)^*(a + b)^*$"
         },
         {
           "l": "C",
-          "t": "(a(ba)*(a + bb) + b(ab)*(b + aa))(a + b)*"
+          "t": "$(a(ba)^*(a + bb) + b(ab)^*(b + aa))(a + b)^*$"
         },
         {
           "l": "D",
-          "t": "(a(ba)*(a + bb) + b(ab)*(b + aa))(a + b)*"
+          "t": "$(a(ba)^*(a + bb) + b(ab)^*(b + aa))(a + b)^*$"
         }
       ],
       "figures": [],

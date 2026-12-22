@@ -580,7 +580,7 @@
         }
       ],
       "answer": {
-        "value": "(ba*a + ab*b)*(ab* + ba*)",
+        "value": "$(ba^*a + ab^*b)^*(ab^* + ba^*)$",
         "choice": [
           "D"
         ],
