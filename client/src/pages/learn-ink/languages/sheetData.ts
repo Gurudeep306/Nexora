@@ -70,7 +70,7 @@ export function sheetHeight(stops: readonly SheetStop[], size: number): number {
 /** The largest type, in points, that keeps the sheet on two sides; null when even the smallest doesn't. */
 export function sheetSize(stops: readonly SheetStop[]): number | null {
   // A row is never split, so the columns don't fill to the last line.
-  const room = 2 * COLUMNS * COLUMN.high * 0.95
+  const room = 2 * COLUMNS * COLUMN.high * 0.88
   for (let size = LARGEST; size >= SMALLEST; size -= 0.25) if (sheetHeight(stops, size) <= room) return size
   return null
 }
