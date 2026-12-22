@@ -753,6 +753,8 @@ from a range, since test files run in parallel and a clash fails the run.
   literal dollar (the parser end marker) as `\$`, blanks as `\_\_\_`. A key of
   `MTA` means marks to all (dropped, or no option is correct): everyone gets the
   marks. Correct a question through `src/gate/fixes/<paper>.json`, one entry per field.
+  Official keys from 2011 on (not 2015) are in `src/gate/official-keys/`; after changing an
+  answer run `node scripts/gate/official-keys.mjs check`, then `sync`.
 - **Knowledge base** (`docs/kb/README.md`): every subject is one store with two
   views, the complete course and the GATE course. GATE means the official
   syllabus (`content/syllabus/<exam>.json`); a Nexus concept that teaches an
