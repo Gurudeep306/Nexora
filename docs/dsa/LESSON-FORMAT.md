@@ -105,7 +105,14 @@ As in `AUTHORING.md` §5, plus:
 - Ladder per chapter: Warm-up (800–1000), Core (1100–1500), Interview classics
   (1400–1800), Challenge (1900+).
 
-## 8. Done means
+## 8. Looking at your lessons
+
+`node scripts/learn/lesson-shots.cjs /tmp/shots <topic>/<page> …` (after
+`cd client && npx vite build`) starts its own server, signs in as an owner and
+saves each lesson in light, dark and at 360 px. `--open-deeper` opens the folds;
+`--play 5000` lets each animation run until its question pauses it.
+
+## 9. Done means
 
 Everything in `AUTHORING.md` §6, plus `check-learn.mjs` with no text-budget
 errors, the chapter's row in `PLAN.md` §6 marked done, and screenshots of the

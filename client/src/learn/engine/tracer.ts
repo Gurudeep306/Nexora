@@ -11,6 +11,7 @@ import type {
   HashState,
   ListNode,
   ListState,
+  MapState,
   MeterState,
   OutputState,
   QueueState,
@@ -666,6 +667,69 @@ export class TGraph {
 
 /* ── Hash table (separate chaining) ──────────────────────────────────── */
 
+/**
+ * A key → value table (a hash map as the program sees it: counts, last seen
+ * index, prefix sums seen…). An entry keeps its id while its value changes, so
+ * an update flashes in place; roles are set per key.
+ */
+export class TMap {
+  id: string
+  label?: string
+  entries: { id: string; k: Scalar; v: Scalar }[] = []
+  roles: Record<string, Role> = {}
+  constructor(id: string, opts: { label?: string } = {}) {
+    this.id = id
+    this.label = opts.label
+  }
+  private at(k: Scalar) {
+    return this.entries.findIndex((e) => e.k === k)
+  }
+  has(k: Scalar) {
+    return this.at(k) >= 0
+  }
+  get(k: Scalar): Scalar | undefined {
+    const i = this.at(k)
+    return i >= 0 ? this.entries[i].v : undefined
+  }
+  /** Insert or overwrite; returns this. */
+  set(k: Scalar, v: Scalar) {
+    const i = this.at(k)
+    if (i >= 0) this.entries[i] = { ...this.entries[i], v }
+    else this.entries.push({ id: nextId(), k, v })
+    return this
+  }
+  /** Add `by` to a numeric value (missing keys start at 0). */
+  add(k: Scalar, by = 1) {
+    const cur = this.get(k)
+    return this.set(k, (typeof cur === 'number' ? cur : 0) + by)
+  }
+  delete(k: Scalar) {
+    const i = this.at(k)
+    if (i >= 0) {
+      const id = this.entries[i].id
+      this.entries.splice(i, 1)
+      delete this.roles[id]
+    }
+    return this
+  }
+  get size() {
+    return this.entries.length
+  }
+  /** Colour one key's row. */
+  mark(k: Scalar, role: Role) {
+    const i = this.at(k)
+    if (i >= 0) this.roles[this.entries[i].id] = role
+    return this
+  }
+  clear() {
+    this.roles = {}
+    return this
+  }
+  snap(): MapState {
+    return { kind: 'map', id: this.id, label: this.label, entries: this.entries.map((e) => ({ ...e })), roles: { ...this.roles } }
+  }
+}
+
 export class THash {
   id: string
   label?: string
@@ -769,6 +833,12 @@ export class Tracer {
     const h = new THash(id, m, opts)
     this.live.push(h)
     return h
+  }
+  /** A key → value table (counts, last-seen index, prefix sums seen). */
+  map(id: string, opts?: ConstructorParameters<typeof TMap>[1]) {
+    const m = new TMap(id, opts)
+    this.live.push(m)
+    return m
   }
   meter(id: string, label?: string, marks?: { label: string; value: number }[]) {
     const m = new TMeter(id, label, marks)

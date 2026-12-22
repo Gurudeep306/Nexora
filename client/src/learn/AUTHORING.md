@@ -167,7 +167,8 @@ export const llFloyd: Algorithm = {
 export const algorithms = [llFloyd, …]
 ```
 
-Structures (`t.array`, `t.list`, `t.tree`, `t.graph`, `t.hash`, `t.grid`,
+Structures (`t.array`, `t.list`, `t.tree`, `t.graph`, `t.hash`, `t.map`
+(a key → value table: `set`, `add`, `get`, `has`, `delete`, `mark`), `t.grid`,
 `t.stack`, `t.queue`, `t.meter`, `t.print`) are snapshotted at every
 `t.step(stepId, note, vars?)`. Rules:
 

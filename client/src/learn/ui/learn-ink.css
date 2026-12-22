@@ -131,8 +131,9 @@
   background-color: var(--area-tint); box-shadow: var(--ui-solid);
 }
 :root[data-ui='ink'] .nr-idea .nx-aside-label { color: var(--area-text); }
-:root[data-ui='ink'] .nr-idea :is(p, li) { margin: 0; color: var(--text); }
-:root[data-ui='ink'] .nr-idea ul { margin: var(--s2) 0 0; padding-inline-start: 1.2em; display: grid; gap: var(--s1); }
+:root[data-ui='ink'] :is(.rf-prose, body) .nr-idea .nr-idea-main { margin: 0; color: var(--text); font: var(--w-ui) var(--t-read) / var(--lh-read) var(--font-read); }
+:root[data-ui='ink'] :is(.rf-prose, body) .nr-idea .nr-idea-points { margin: var(--s2) 0 0; padding-inline-start: 1.2em; display: grid; gap: var(--s1); }
+:root[data-ui='ink'] :is(.rf-prose, body) .nr-idea .nr-idea-points li { margin: 0; color: var(--text-2); font: var(--w-ui) var(--t-ui) / var(--lh-sm) var(--font-ui); }
 /* Go deeper: a quiet row that folds open; the proof lives inside. */
 :root[data-ui='ink'] .nr-deeper { margin-block: var(--s5); border-radius: var(--r-md); background-color: var(--surface-2, var(--color-bg-surface)); box-shadow: var(--ui-solid); }
 :root[data-ui='ink'] .nr-deeper > summary {
@@ -147,3 +148,5 @@
 :root[data-ui='ink'] .nr-deeper > summary:focus-visible { outline: 2px solid var(--link); outline-offset: 2px; }
 :root[data-ui='ink'] .nr-deeper-body { padding: 0 var(--card-pad) var(--card-pad); }
 @media (prefers-reduced-motion: reduce) { :root[data-ui='ink'] .nr-deeper-chev { transition: none; } }
+:root[data-ui='ink'] :is(.rf-prose, body) .nr-deeper-body > :last-child,
+:root[data-ui='ink'] :is(.rf-prose, body) .nr-deeper-body > :last-child > :last-child { margin-block-end: 0; }

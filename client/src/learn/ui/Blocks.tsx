@@ -8,7 +8,7 @@ import './learn-ink.css'
 import '../algorithms'
 import { getAlgorithm } from '../engine/registry'
 import { VizPlayer } from '../engine/VizPlayer'
-import { Markdown } from '../md'
+import { Inline, Markdown } from '../md'
 import { codeKey, isDone, useProgress } from '../progress'
 import type { Question } from '../questions/types'
 import type { Block, CalloutKind } from '../types'
@@ -128,12 +128,14 @@ export function LessonBlock({ b, bank }: { b: Block; bank: Map<string, Question>
       return (
         <section className="nr-idea" aria-label="Key idea">
           <span className="nx-aside-label">Key idea</span>
-          <Markdown md={b.md} />
+          <p className="nr-idea-main">
+            <Inline text={b.md} />
+          </p>
           {b.points && b.points.length > 0 && (
-            <ul>
+            <ul className="nr-idea-points">
               {b.points.map((p, i) => (
                 <li key={i}>
-                  <Markdown md={p} />
+                  <Inline text={p} />
                 </li>
               ))}
             </ul>
