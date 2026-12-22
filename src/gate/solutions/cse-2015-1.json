@@ -3660,7 +3660,8 @@
         "Building the 4-state product DFA and not minimising it.",
         "Answering 0 — a (complete) DFA needs at least the start state."
       ],
-      "verification": "In the product automaton the only accepting pair (M-accept, N-accept) is unreachable, so all reachable states are non-accepting and merge into one."
+      "verification": "In the product automaton the only accepting pair (M-accept, N-accept) is unreachable, so all reachable states are non-accepting and merge into one.",
+      "shortcut": "Say each machine in words. M: ends in $a$. N: ends in $b$. No string does both, so the intersection is empty, and its minimal DFA has 1 state.\n\n- **Works when:** the question asks for the **intersection**.\n- **Fails when:** it asks for the union. That is every string except $\\varepsilon$, with 2 states."
     },
     "cse-2015-1-cs-53": {
       "approach": "Stop-and-wait utilisation is $U = \\dfrac{T_t}{T_t + 2T_p}$. Set $U \\ge 0.5$, solve for $T_t$, convert to bits and bytes.",

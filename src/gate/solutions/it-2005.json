@@ -2173,7 +2173,8 @@
         "current": [
           "X"
         ]
-      }
+      },
+      "shortcut": "Write only the live sets: $\\{X\\}$, $\\{Y, Z\\}$, $\\{X, Y, Z\\}$. Y and Z come together in every set, so choosing Y or Z as the accepting state gives the same language: A.\n\n- **Works when:** **every** reachable set holds both states or neither.\n- **Fails when:** one set holds only one of them. Without the arrow from Z to Y on 1, `01` would be in $L_2$ but not in $L_1$."
     },
     "it-2005-cs-38": {
       "approach": "With one state and one stack symbol, the PDA’s behaviour is decided entirely by which transitions exist; nothing forces a transition for every input symbol, so neither acceptance mode must give $\\Sigma^*$.",

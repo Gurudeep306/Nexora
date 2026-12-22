@@ -130117,7 +130117,7 @@
       "figures": [
         {
           "f": "it-2007/cs-50.png",
-          "alt": "Two automata P (p0..p3) and Q (q0..q3) over {a,b,c}, every state a double circle. P: chain p0-p1-p2-p3 with arcs both ways between p1-p2 and p2-p3, an upper arc p0 to p2 and a lower arc p1 to p3. Q: chain q0-q1-q2-q3 with an upper arc q1 to q3 and a lower arc q0 to q2. The edge labels are illegible in the scan.",
+          "alt": "Two automata P (p0 to p3) and Q (q0 to q3) over {a, b, c}, every state final. P: p0 to p1 on a, p0 to p2 on b, p1 to p2 on b, p1 to p3 on a, p2 to p1 on a, p2 to p3 on b, p3 to p2 on c. Q: q0 to q1 on b, q0 to q2 on a, q1 to q2 on a, q2 to q1 on b, q2 to q3 on a, q3 to q2 on b, q3 to q1 on c.",
           "svg": "it-2007/cs-50.svg"
         },
         {
@@ -130156,7 +130156,7 @@
       "textSource": "pdf",
       "sourceUrl": null,
       "needsReview": true,
-      "reviewNote": "Automata P and Q are illegible in the 96-dpi scan (edge labels unreadable), so the product construction could not be redone. The option automata were redrawn from the scan; the arrow directions of the long arcs are hard to see (drawn left-to-right except option D's c-arc into r0). Answer A is from the gateoverflow accepted answer."
+      "reviewNote": "The arrow labels of P and Q cannot be read in the scan. They were recovered: of all labellings of the scan's arrows, exactly one gives option A as the product and agrees with the product table published with the accepted answer. The redrawn figure shows that labelling."
     },
     {
       "id": "it-2007-cs-51",

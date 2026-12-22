@@ -1,0 +1,59 @@
+{
+ "kind": "writes",
+ "title": "Every second 1",
+ "hint": "The zeros between the ones do not matter.",
+ "tries": [
+  "11011",
+  "1001",
+  "111"
+ ],
+ "writers": [
+  {
+   "name": "Every second 1",
+   "writer": {
+    "alphabet": [
+     "0",
+     "1"
+    ],
+    "start": "E",
+    "states": [
+     {
+      "id": "E",
+      "at": [
+       0.0,
+       0
+      ]
+     },
+     {
+      "id": "O",
+      "at": [
+       1.6,
+       0
+      ]
+     }
+    ],
+    "next": {
+     "E": {
+      "0": "E",
+      "1": "O"
+     },
+     "O": {
+      "0": "O",
+      "1": "E"
+     }
+    },
+    "out": {
+     "E": {
+      "0": "0",
+      "1": "0"
+     },
+     "O": {
+      "0": "0",
+      "1": "1"
+     }
+    }
+   },
+   "says": "E: an even number of 1’s so far. O: an odd number. The machine writes 1 only when it goes from O back to E, at every second 1."
+  }
+ ]
+}

@@ -1575,7 +1575,7 @@
           "reason": "Any 6-bit string that first reaches 10 and then ends with 1 (for example 000101) works; the question asks for the minimum, and 101 already does it in 3."
         }
       ],
-      "shortcut": "Look at the target arc first: only 10 –1/1 → 01 works. Reaching 10 from 00 takes 2 inputs (1, 0), so the answer is 2 + 1 = 3.",
+      "shortcut": "Work back from the target. State 01 is entered with output 1 only from 10, on input 1. The quickest way from 00 to 10 is `1`, then `0`. So `101` works, with length 3: A.\n\n- **Works when:** you use only arrows with the **right output**.\n- **Fails when:** you look at the state alone. 01 is reached from 00 after one symbol, but with output 0.",
       "pitfalls": [
         "Answering 1: input 1 from 00 does reach 01, but with output 0.",
         "Mixing up the present-state and next-state columns of the long table: the result has two arcs for some (state, input) and none for others, so count one arc per (state, input) before searching.",

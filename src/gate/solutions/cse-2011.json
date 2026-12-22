@@ -3344,7 +3344,7 @@
           "reason": "`bba` is accepted ($p\\to q\\to q\\to s$), but $D$ rejects it ($p\\to q\\to r$). There is no dead state for strings that start with `bb`."
         }
       ],
-      "shortcut": "Describe the language as \"starts with a or ba\". Then test each option on `b` and `bba`. Only (A) rejects both and accepts `a` and `ba`.",
+      "shortcut": "D accepts strings that start with $a$ or $ba$. So `b` and `bba` must be rejected. B and C accept `b`, and D accepts `bba`. Only A is left.\n\n- **Works when:** one option survives the tests.\n- **Fails when:** two survive. A larger machine for the same language passes every test too, so compare the number of states as well.",
       "pitfalls": [
         "Merging $p$ and $q$ because both go to an accepting state on `a`. The suffix `ba` tells them apart.",
         "Forgetting that a complete DFA needs the dead state $r$."

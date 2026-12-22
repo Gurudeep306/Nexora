@@ -2666,7 +2666,8 @@
       "pitfalls": [
         "Treating the NFA as complete like a DFA — only a complete automaton with all states accepting accepts $\\Sigma^*$."
       ],
-      "verification": "Any finite $A$ also works for II, since $A \\cap B \\subseteq A$ is finite and hence regular."
+      "verification": "Any finite $A$ also works for II, since $A \\cap B \\subseteq A$ is finite and hence regular.",
+      "shortcut": "Look for the smallest example. One accepting state with no arrow on $b$ rejects `b`, so I is false. For II take $A = \\varnothing$: every intersection is $\\varnothing$, which is regular. The answer is B.\n\n- **Works when:** a claim about **all** machines needs one bad case, and “there exists” needs one good case.\n- **Fails when:** every state has an arrow on every symbol. Then statement I is true."
     },
     "cse-2016-2-cs-43": {
       "approach": "L1 needs one stack comparison (c-count = a-count + b-count), so it is context-free; L2 needs two independent equalities (a = b and c = 2a), which a single stack cannot check.",

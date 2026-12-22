@@ -217,4 +217,31 @@ after = lambda w: {reduce(lambda s, c: go[s][int(c)], w, q) for q in go}
 assert next(w for w in words(B, 5) if after(w) == {"C"}) == "10"
 mealy = {"A": ("A0", "B1"), "B": ("A1", "B1")}
 assert {t for r in mealy.values() for t in r} == {"A0", "A1", "B1"}
+
+# ── The five categories of the second pass ──
+m = Fsm(AB, "p", {"q"}, {"p": {"b": ["p"], EPS: ["q"]}, "q": {"a": ["p"]}})  # remove the ε-arrow
+to = {(s, c): set(m.step(m.closure({s}), c)) for s in "pq" for c in AB}
+assert to == {("p", "a"): {"p", "q"}, ("p", "b"): {"p", "q"}, ("q", "a"): {"p", "q"}, ("q", "b"): set()} and "q" in m.closure({"p"})
+starts_ba, turned = (lambda w: w.startswith("ba")), (lambda w: w.endswith("ab"))
+assert all(starts_ba(w) == turned(w[::-1]) for w in words(AB, 6)) and (size(AB, starts_ba), size(AB, turned)) == (4, 3)
+two_, four_ = (Fsm("a", 0, acc, {i: {"a": [(i + 1) % n]} for i in range(n)}) for n, acc in ((2, {0}), (4, {0, 2})))
+assert equal(two_, four_) and len(product_of(two_, four_, lambda x, y: x).delta) == 4
+line = Fsm("a", "A", {"C"}, {"A": {"a": ["B"]}, "B": {"a": ["C"]}, "C": {"a": ["C"]}})
+assert [apart(line, *p) for p in ("AC", "BC", "AB")] == ["", "", "a"] and line.size() == 3
+for w in words(B, 8, 1):  # E and O: the running parity
+    s, o = "E", ""
+    for c in w:
+        s, o = {"E0": ("E", "0"), "E1": ("O", "1"), "O0": ("O", "1"), "O1": ("E", "0")}[s + c]
+    assert o == str(w.count("1") % 2)
+for name, i, rule in (("remove-eps", 1, full("a*b*")), ("reverse", 0, lambda w: w[2:3] == "a"), ("reverse", 1, lambda w: w.startswith("ab")), ("reverse", 2, lambda w: w == "b" or (w != "" and set(w) == {"a"}))):
+    agree(drawn(name, i), rule)
+pairs = drawn("pair-table")
+assert pairs.size() == 4 and apart(pairs, "A", "B") is None
+assert [len(apart(pairs, *p)) for p in ("AC", "AD", "AE", "BC", "BD", "BE", "CD", "CE", "DE")] == [1, 2, 0, 1, 2, 0, 1, 0, 0]
+assert equal(drawn("equal", 0), drawn("equal", 1)) and not equal(drawn("equal", 0), drawn("equal", 2))
+job = [w["writer"] for w in _figs03.F["toc-03-writes"]["writers"]]
+for w in words(B, 8, 1):
+    x = int(w[::-1], 2)
+    assert int(writes(job[0], w)[::-1], 2) == (x - 1) % 2 ** len(w)
+    assert writes(job[1], w)[-1] == str(int(w.endswith("101")))
 print("rules, examples and figures agree")

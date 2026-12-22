@@ -5063,7 +5063,8 @@
         "current": [
           "q0"
         ]
-      }
+      },
+      "shortcut": "Drop $q_3$: nothing reaches it. $q_1$ and $q_2$ both accept and lead only to each other, so they are one state. With $q_0$ that makes 2: B.\n\n- **Works when:** no arrow leaves the group of accepting states.\n- **Fails when:** one arrow leaves it. If $q_2$ went to $q_0$ on $a$, the machine would count $a$'s in threes and need 3 states."
     },
     "cse-2007-cs-76": {
       "approach": "Each probability is half of the previous one (with the last two equal), so Huffman repeatedly merges the two smallest and produces a skewed tree: code lengths 1, 2, 3, 4, 5, 5. Only one option is prefix-free with those lengths.",

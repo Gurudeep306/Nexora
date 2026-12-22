@@ -1678,7 +1678,7 @@
           "reason": "Option A is true."
         }
       ],
-      "shortcut": "Notice that B and C have identical rows: the machine only remembers the previous bit. With a 1-bit memory and a 2-bit output that counts 0, 1, 2, 'sum of the last two bits' is the natural reading.",
+      "shortcut": "B and C have the same row, so the machine remembers only the last bit. Then two-bit inputs are enough. `11` ends with output 10, so B is false. `10` ends with 01, so C is false. All four fit the sum: A.\n\n- **Works when:** twin states show that only one bit is kept.\n- **Fails when:** more is kept. A machine that adds the last **three** bits looks the same on every two-bit input.",
       "pitfalls": [
         "Reading the 2-bit output 10 as 'ten' or as two separate signals instead of the binary number 2.",
         "Thinking B and C mean different things: they are equivalent states (same outputs, same next states)."
@@ -4523,7 +4523,8 @@
       "pitfalls": [
         "Adding a self-loop on q3 — that would accept strings like abba."
       ],
-      "verification": "Accepted strings are exactly those whose last three symbols are a, b, b."
+      "verification": "Accepted strings are exactly those whose last three symbols are a, b, b.",
+      "shortcut": "Draw the pattern as a plain chain, $a$, $b$, $b$, and put one loop on $a, b$ at the **start**. Three arrows give 4 states, exactly the number allowed.\n\n- **Works when:** the pattern must come at the **end** of the string.\n- **Fails when:** the pattern must come at the beginning, as in $abb(a|b)^*$. Then the loop belongs on the last state, and a loop on the start is wrong."
     },
     "cse-2002-b-69-b": {
       "approach": "Each DFA state records the longest suffix of the input that is a prefix of $abb$ ($\\varepsilon$, $a$, $ab$, $abb$). On each symbol move to the longest such suffix — same as subset construction on the NFA.",
@@ -4692,7 +4693,8 @@
         "Sending $q_2\\xrightarrow{a}$ to $q_0$ — loses the fresh $a$ (would reject $ababb$).",
         "Sending $q_3\\xrightarrow{b}$ to $q_2$ — $\\ldots abbb$ does not end in $ab$."
       ],
-      "verification": "Subset construction from the NFA gives exactly the four reachable subsets $\\{q_0\\},\\{q_0,q_1\\},\\{q_0,q_2\\},\\{q_0,q_3\\}$."
+      "verification": "Subset construction from the NFA gives exactly the four reachable subsets $\\{q_0\\},\\{q_0,q_1\\},\\{q_0,q_2\\},\\{q_0,q_3\\}$.",
+      "shortcut": "Name each state by how much of $abb$ has just been read: nothing, $a$, $ab$, $abb$. As $a$ is only the **first** letter, every $a$ goes to state “$a$”. A $b$ moves one step on, or back to nothing.\n\n- **Works when:** the first letter of the pattern does not come again inside it.\n- **Fails when:** it does. For the pattern $aba$, reading $a$ after $ab$ completes the pattern and does not go to “$a$”."
     },
     "cse-2002-b-70-a": {
       "approach": "The root production is either $E\\to E+E$ or $E\\to E*E$; each choice forces the rest of the tree, giving exactly two parse trees.",

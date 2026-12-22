@@ -4251,7 +4251,8 @@
         ],
         "reveal": 8,
         "mono": true
-      }
+      },
+      "shortcut": "Guess, then verify. Guess C = D and E = F = G. With that, the rows of C and D agree, and so do those of E, F and G, so the guess is right. A, B and H go to different groups: $\\{A\\}, \\{B\\}, \\{C, D\\}, \\{E, F, G\\}, \\{H\\}$.\n\n- **Works when:** every row agrees under **all** guesses together.\n- **Fails when:** you look only for equal rows. Here no two rows are equal, and you would answer 8."
     },
     "cse-1997-b-70-b": {
       "approach": "Use the equivalence classes from (a) — {A}, {B}, {CD}, {EFG}, {H} — as the new states; for each class take any member's row and replace every next state by its class.",
@@ -4281,7 +4282,8 @@
       "pitfalls": [
         "Forgetting to rename next states (e.g. leaving B → F instead of B → EFG)."
       ],
-      "verification": "Each member of a class gives the same renamed row: C → (CD/0, EFG/1) and D → (CD/0, EFG/1); E, F, G → (CD/1, CD/1). Partition from (a) is stable, so the 5-state machine is minimal."
+      "verification": "Each member of a class gives the same renamed row: C → (CD/0, EFG/1) and D → (CD/0, EFG/1); E, F, G → (CD/1, CD/1). Partition from (a) is stable, so the 5-state machine is minimal.",
+      "shortcut": "Copy one row from each group and rename the targets. For CD use C: 0 goes to CD with 0, 1 goes to EFG with 1. Check with D: the same row. Five groups give five rows.\n\n- **Works when:** the groups are final, so every member gives the same row.\n- **Fails when:** you stop splitting too early. After round one A and F are together, but on 0 A goes to B's group and F to C's."
     },
     "cse-1997-b-71-a": {
       "approach": "Concept tested: **POS → minimal SOP**. Find the 0-rows of each factor, take the remaining rows as the minterms, and loop them on a K-map.",

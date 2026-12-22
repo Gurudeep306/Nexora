@@ -3258,7 +3258,8 @@
           "reason": "Exponential states are never needed; n + 1 suffice."
         }
       ],
-      "verification": "w = 0: substrings {ε, 0} need 2 = n + 1 states."
+      "verification": "w = 0: substrings {ε, 0} need 2 = n + 1 states.",
+      "shortcut": "Put in $w = 0$, so $n = 1$. The substrings are $\\varepsilon$ and `0`, which need 2 states. The options give 0, 1, 2 and 1. Only $n + 1$ fits: C.\n\n- **Works when:** the options give different numbers for that $n$.\n- **Fails when:** two options meet. At $n = 3$ both $n + 1$ and $2^{n-1}$ give 4, so this test alone could not decide."
     },
     "cse-2010-cs-42": {
       "approach": "Draw the precedence graph from conflicting pairs (same item, different transactions, at least one write) in schedule order and topologically sort it.",
