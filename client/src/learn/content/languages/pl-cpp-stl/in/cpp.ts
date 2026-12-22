@@ -6,33 +6,39 @@ const pack: LangPack = {
   lang: 'cpp',
   animations: {
     'pl-cpp-stl-find': prog`
-std::vector<int> v = {7, 3, 9, 4};              // @start
-auto it = std::find(v.begin(), v.end(), 9);     // @look
+std::vector v = {7, 3, 9, 4};   // @start
+auto it = std::find(            // @look
+    v.begin(), v.end(), 9);     // @look
 if (it != v.end())
-    std::cout << "found at " << it - v.begin(); // @hit
+    std::cout << "found at "    // @hit
+              << it - v.begin();
 else
-    std::cout << "not there";                   // @miss
+    std::cout << "not there";   // @miss
 `,
     'pl-cpp-stl-walk': prog`
-int sum = 0;                          // @start
+int sum = 0;              // @start
 for (auto it = c.begin();
-     it != c.end();                   // @test,exit
+     it != c.end();       // @test,exit
      ++it) {
-    sum += *it;                       // @body
+    sum += *it;           // @body
 }
-std::cout << sum;                     // @after
+std::cout << sum;         // @after
 `,
     'pl-cpp-stl-count': prog`
-auto passed = [](int m) { return m >= 40; };                 // @start
-int n = std::count_if(marks.begin(), marks.end(), passed);   // @ask
-std::cout << n;                                              // @after
+auto passed = [](int m) {   // @start
+    return m >= 40;         // @ask
+};
+int n = std::count_if(
+    marks.begin(),
+    marks.end(), passed);
+std::cout << n;             // @after
 `,
     'pl-cpp-stl-stale': prog`
-std::vector<int> v = {10, 20, 30};   // @start
-auto it = v.begin();                 // @it
-v.push_back(40);                     // @push
-it = v.begin();                      // @again
-std::cout << *it;                    // @use
+std::vector v = {10, 20, 30};   // @start
+auto it = v.begin();            // @it
+v.push_back(40);                // @push
+it = v.begin();                 // @again
+std::cout << *it;               // @use
 `,
   },
   syntax: {
@@ -98,12 +104,12 @@ int main() {
     std::list<int> l = {7, 3, 9};
     std::set<int> s = {7, 3, 9};
 
-    std::cout << (std::find(v.begin(), v.end(), 9) != v.end() ? "yes " : "no ");
-    std::cout << (std::find(l.begin(), l.end(), 9) != l.end() ? "yes " : "no ");
-    std::cout << (std::find(s.begin(), s.end(), 9) != s.end() ? "yes" : "no") << "\n";
+    if (std::find(v.begin(), v.end(), 9) != v.end()) std::cout << "vector\n";
+    if (std::find(l.begin(), l.end(), 9) != l.end()) std::cout << "list\n";
+    if (std::find(s.begin(), s.end(), 9) != s.end()) std::cout << "set\n";
 }
 `,
-      out: 'yes yes yes\n',
+      out: 'vector\nlist\nset\n',
     },
     'half-open': {
       code: prog`
@@ -144,7 +150,8 @@ int main() {
 
 int main() {
     std::vector<int> marks = {72, 35, 90, 58};
-    std::cout << std::ranges::count_if(marks, [](int m) { return m >= 40; }) << "\n";
+    auto passed = [](int m) { return m >= 40; };
+    std::cout << std::ranges::count_if(marks, passed) << "\n";
 }
 `,
       out: '3\n',
@@ -234,11 +241,12 @@ int main() {
 int main() {
     std::vector<int> v = {20, 90, 35, 70};
     int limit = 50;
-    std::cout << std::count_if(v.begin(), v.end(), [](int x) { return x > limit; }) << "\n";
+    auto above = [](int x) { return x > limit; };
+    std::cout << std::count_if(v.begin(), v.end(), above) << "\n";
 }
 `,
       kind: 'compile',
-      shows: 'main.cpp:8:75: error: ‘limit’ is not captured',
+      shows: 'main.cpp:8:41: error: ‘limit’ is not captured',
       match: '‘limit’ is not captured',
       why: 'A lambda sees only what its brackets take in. `[limit]` gives it a copy.',
       fix: prog`
@@ -249,7 +257,8 @@ int main() {
 int main() {
     std::vector<int> v = {20, 90, 35, 70};
     int limit = 50;
-    std::cout << std::count_if(v.begin(), v.end(), [limit](int x) { return x > limit; }) << "\n";
+    auto above = [limit](int x) { return x > limit; };
+    std::cout << std::count_if(v.begin(), v.end(), above) << "\n";
 }
 `,
       out: '2\n',

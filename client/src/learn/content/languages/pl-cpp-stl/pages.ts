@@ -16,7 +16,7 @@ const parts: Page = {
       title: 'Swap the container',
       ask: {
         q: 'The same call to find runs on a vector, a list and a set. What does it print?',
-        options: ['yes no no', 'yes yes yes', 'It does not compile for the list'],
+        options: ['vector', 'vector, list and set', 'It does not compile for the list'],
         answer: 1,
         why: 'find only steps from place to place, and every container can do that.',
       },
