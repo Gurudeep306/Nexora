@@ -38,6 +38,9 @@ $\delta : Q \times \Sigma \to Q$, one start state $q_0$, and the accepting state
 
 **Deterministic** means exactly one arrow for every state and every symbol. The strings it accepts
 form its **language**, $L(M)$.
+
+GATE also writes $\hat\delta(q, w)$: the state you reach from $q$ after the whole string $w$. So $w$ is
+accepted when $\hat\delta(q_0, w) \in F$.
 :::
 
 :::trap{#trap-empty title="The empty string" depth="quick"}
@@ -77,6 +80,59 @@ If a block of symbols brings **every** state back to itself, strike it out of th
 - **Example:** in the even or odd machine `0` and `11` do nothing, so `11010` becomes `1`: odd.
 :::
 
+::::example{#ex-run-empty view="row" level="easy" title="It accepts nothing but ε" adds="a start state can accept once and never again" depth="quick"}
+Which of the strings ε, `0` and `10` does this machine accept?
+
+:::machine{#fig-only-empty spec="toc-02-ex-only-empty" depth="quick"}
+:::
+
+:::step{why="With ε nothing is read, so you stop where you start."}
+ε ends in S, which has a double ring.
+:::
+
+:::step{why="Look at the arrows into S. There are none."}
+The first symbol leaves S, and no arrow comes back.
+:::
+
+:::answer
+Only **ε**. The language is $\{\varepsilon\}$, which is not the empty language.
+:::
+::::
+
+::::example{#ex-run-from view="row" level="medium" title="Start from another state" adds="a run can begin at any state, not only at the start" depth="quick"}
+The states are the remainders mod 3 of a binary number. Find $\hat\delta(2, 101)$.
+
+:::step{why="Follow the arrows out of 2, not out of the start."}
+2 →(1) 2 →(0) 1 →(1) 0
+:::
+
+:::answer
+$\hat\delta(2, 101) = 0$. The same string from the start ends in 2, because 101 is five.
+:::
+
+:::machine{#fig-from-two spec="toc-02-ex-from-two" depth="quick"}
+:::
+::::
+
+::::example{#ex-run-block view="row" level="gate" title="A string of 202 symbols" adds="a repeated block becomes one big arrow" depth="quick"}
+Where does this machine stop on $(ab)^{101}$?
+
+:::machine{#fig-big-arrow spec="toc-02-ex-big-arrow" depth="quick"}
+:::
+
+:::step{why="Run the block once from the start, then from where it lands."}
+On `ab`: q0 goes to **q2**, and q2 goes back to **q0**.
+:::
+
+:::step{why="Two blocks bring you home, so only odd or even matters."}
+101 is odd, so the string acts like one block.
+:::
+
+:::answer
+In **q2**: accepted. $(ab)^{100}$ would stop in q0 and be rejected.
+:::
+::::
+
 :::pyq{id="it-2006-cs-3" view="row" title="Three strings, one machine" tests="ex-run" depth="quick"}
 :::
 :::practice{id="nx-toc-02-01-q01" view="row" title="Four strings on a ring" depth="quick"}
@@ -94,12 +150,20 @@ Do not guess from the picture. Ask of each state: **what is true of every string
 The accepting state remembers “ends in two or more 0s”, so the language is *all strings that end
 with 00*.
 
-:::trick{#kill-options title="Fast way: kill options with short strings" depth="quick"}
-1. Try $\varepsilon$, then every string of length 1 and 2.
-2. Then take the shortest accepted string and add one more symbol. This separates “ends with” from
-   “contains”.
+:::trick{#kill-options title="Kill options with short strings" depth="quick"}
+Try $\varepsilon$, then the strings of length 1 and 2, then the shortest accepted string with **one more symbol** added. Stop when one option is left.
 
-Stop as soon as one option is left.
+- **Works when:** the options are given and one of them must be right.
+- **Fails when:** you stop at the pattern itself. `00` fits “ends with 00” and “contains 00”; only `001` separates them.
+- **Example:** “ends with 1” or “contains 1”? Try `10`.
+:::
+
+:::trick{#trick-exit title="Look at the arrows out of the double ring" depth="quick"}
+If the accepting state loops on **every** symbol, accepted strings stay accepted: think “contains”, “starts with”, “at least”. If an arrow leaves, the **end** of the string matters: think “ends with” or a count.
+
+- **Works when:** there is one accepting state.
+- **Fails when:** you read the pattern from the loop. It shows only the kind; the shortest accepted string shows the pattern.
+- **Example:** in the figure above 1 leaves q2, so it is not “contains 00”.
 :::
 
 ::::example{#ex-words level="medium" title="Ends with, or contains?" depth="quick"}
@@ -128,6 +192,8 @@ Run `1001`: q0, q0, q1, q2, then 1 takes q2 back to **q0**.
 :::note{#note-05-53 title="About GATE 2005" depth="quick"}
 Option B is the accepted key, but as printed the start state does not accept. So $\varepsilon$ and `bb`
 satisfy option B and are still rejected. The other three options are plainly wrong, so mark B.
+:::
+:::practice{id="nx-toc-02-01-q09" view="row" title="A machine given as a table" depth="quick"}
 :::
 :::practice{id="nx-toc-02-01-q02" view="row" title="One sentence for two states" depth="quick"}
 :::
@@ -160,10 +226,20 @@ $5 + 3 = 8$ strings of length 4.
 :::
 ::::
 
-:::trick{#count-free title="Before you count" depth="quick"}
-If every path of length $k$ already sits in an accepting trap, all $|\Sigma|^n$ strings with
-$n \ge k$ are accepted. If some positions are fixed, push the numbers along only the allowed arrow
-at those positions.
+:::trick{#count-free title="Count the smaller side" depth="quick"}
+Accepted + rejected = $\lvert\Sigma\rvert^n$. If fewer strings are rejected, count those and subtract. If none can be rejected any more, all are accepted.
+
+- **Works when:** every missing arrow has its dead state, so each string is on one of the two sides.
+- **Fails when:** you forget the strings that fell off at a missing arrow. They are rejected too.
+- **Example:** of the 16 strings of length 4, 8 never contain `11`. So $16 - 8 = 8$ do contain it.
+:::
+
+:::trick{#trick-fibonacci title="No 11: add the last two counts" depth="quick"}
+For binary strings without `11`, the count for each length is the sum of the two before it: 2, 3, 5, 8, 13, 21, …
+
+- **Works when:** the alphabet has two symbols and the forbidden pattern is one symbol **twice**: `11` or `00`.
+- **Fails when:** the pattern is longer or mixed. Without `111`, add the last **three**: 2, 4, 7, 13. Without `01` there are only $n + 1$.
+- **Example:** length 6: 21 strings.
 :::
 :::pyq{id="cse-2003-cs-50" view="row" title="Seven bits, three of them fixed" tests="ex-count,count-free" depth="quick"}
 :::
@@ -172,6 +248,45 @@ at those positions.
 :::practice{id="nx-toc-02-01-q04" view="row" title="Length 8 with no 11" depth="quick"}
 :::
 :::practice{id="nx-toc-02-01-q05" view="row" title="Read it first, then count" depth="quick"}
+:::
+
+## How many DFAs are possible?
+
+**Spot it:** “how many DFAs with 2 states over $\{0, 1\}$?”
+
+Building a machine is a row of free choices. Every arrow picks a state, and every state picks a ring or
+no ring.
+
+:::machine{#fig-how-many spec="toc-02-how-many" depth="quick"}
+:::
+
+**Rule:** $n$ named states, $k$ symbols, start state fixed: $n^{nk} \cdot 2^n$. If the start may be any
+state, multiply by $n$.
+
+::::example{#ex-how-many level="medium" title="Exactly one accepting state" depth="quick"}
+States A and B, start A, alphabet $\{0, 1\}$. How many DFAs have exactly one accepting state?
+
+:::step{why="The arrows do not care which states accept."}
+$2 \cdot 2 = 4$ arrows with 2 choices each: $2^4 = 16$.
+:::
+
+:::step{why="Only the choice of rings changed."}
+One ring on A or on B: 2 ways, not $2^2$.
+:::
+
+:::answer
+$16 \cdot 2 = 32$ machines.
+:::
+::::
+
+:::trick{#trick-same-machine title="Fixed detail, factor gone" depth="quick"}
+Write one factor for each free choice. Whatever the question fixes, cross out its factor.
+
+- **Works when:** it asks for **machines** with named states.
+- **Fails when:** it asks for **languages**. Different machines can accept the same language: the 64 machines with 2 states over 2 symbols give only 26 languages.
+- **Example:** if ε must be accepted, the ring on the start is fixed: $16 \cdot 2 = 32$.
+:::
+:::practice{id="nx-toc-02-01-q08" view="row" title="Three states, one accepting" depth="quick"}
 :::
 
 ## Compare two machines
@@ -203,6 +318,14 @@ $L(D_1)$ is a **proper subset** of $L(D_2)$. The witness is `010`.
 :::
 ::::
 
+:::trick{#trick-long-enough title="How long must you test?" depth="quick"}
+If two DFAs with $m$ and $n$ states agree on every string of length up to $m + n - 2$, they are equal. Longer strings cannot separate them.
+
+- **Works when:** both machines are complete.
+- **Fails when:** an arrow is missing. The hidden dead state counts, so test one length more for each such machine.
+- **Example:** two DFAs with 2 states each: $\varepsilon$ and the strings of length 1 and 2 decide it.
+:::
+
 :::pyq{id="cse-2026-2-cs-37" view="row" title="Two machines, four claims" tests="ex-compare,fig-compare" depth="quick"}
 :::
 :::practice{id="nx-toc-02-01-q06" view="row" title="The shortest witness" depth="quick"}
@@ -224,6 +347,7 @@ string it gets wrong.
 - A missing arrow is a dead state. Count it when the question asks for a complete DFA.
 - Words: kill options with $\varepsilon$, short strings, and one symbol past an accepted string.
 - Counting: one number per state, pushed along the arrows.
+- How many DFAs: one factor for each arrow, one for each ring.
 - Comparing: one witness proves “different”. Agreeing on a few strings proves nothing.
 :::
 

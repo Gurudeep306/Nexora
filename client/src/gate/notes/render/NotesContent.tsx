@@ -524,7 +524,9 @@ function Example({ node }: { node: DirectiveNode }) {
   const isStep = (c: Node): c is DirectiveNode => c.t === 'block' && c.name === 'step'
   const steps = node.c.filter(isStep)
   const answer = node.c.find((c): c is DirectiveNode => c.t === 'block' && c.name === 'answer')
-  const problem = node.c.filter((c) => c !== answer && !isStep(c))
+  // A folded example (view="row") may end with a figure that shows its answer.
+  const ending = answer ? node.c.slice(node.c.indexOf(answer) + 1) : []
+  const problem = node.c.filter((c) => c !== answer && !isStep(c) && !ending.includes(c))
   const [shown, setShown] = useState(useNotes()?.expandExamples ? steps.length : 0)
   const listId = useId()
   const all = shown >= steps.length
@@ -549,8 +551,8 @@ function Example({ node }: { node: DirectiveNode }) {
         <ExampleRelated node={node} />
       </Frame>
     )
-  return (
-    <Frame node={node} icon="edit" kicker="Worked example" title={title} className="nb-example--steps">
+  const card = (
+    <>
       <div className="nb-ex-problem">
         <span className="nb-ex-problem-label">Problem</span>
         <Nodes nodes={problem} />
@@ -586,6 +588,12 @@ function Example({ node }: { node: DirectiveNode }) {
           </div>
         </div>
       )}
+      {all && ending.length > 0 && <Nodes nodes={ending} />}
+      {all && node.attrs.adds && (
+        <p className="nb-ex-adds">
+          <b>New here:</b> {node.attrs.adds}
+        </p>
+      )}
       <div className="nb-ex-controls">
         {!all ? (
           <>
@@ -606,6 +614,17 @@ function Example({ node }: { node: DirectiveNode }) {
         )}
       </div>
       {all && <ExampleRelated node={node} />}
+    </>
+  )
+  if (node.attrs.view === 'row')
+    return (
+      <QuestionRow node={node} tag="Example" facts={LEVEL[node.attrs.level!]}>
+        <div className="nb nb-example nb-example--steps nb-example--row">{card}</div>
+      </QuestionRow>
+    )
+  return (
+    <Frame node={node} icon="edit" kicker="Worked example" title={title} className="nb-example--steps">
+      {card}
     </Frame>
   )
 }

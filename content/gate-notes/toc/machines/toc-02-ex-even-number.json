@@ -1,0 +1,17 @@
+{
+ "title": "Even binary numbers",
+ "hint": "The state is the remainder mod 2, which is the last bit.",
+ "tabs": [
+  "build",
+  "run"
+ ],
+ "tries": [
+  "110",
+  "101",
+  ""
+ ],
+ "family": {
+  "kind": "divisible",
+  "n": 2
+ }
+}
