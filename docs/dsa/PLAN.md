@@ -210,8 +210,8 @@ lessons keep their old page id where the lesson still exists.
 
 | Part | Chapter | Status |
 |---|---|---|
-| 1 | Plan, format v2, syllabus | in progress |
-| 2 | Start here | planned |
+| 1 | Plan, format v2, syllabus | done (pull request 694) |
+| 2 | Start here | done: 11 lessons, 16 animations, 62 checks, 31 judged problems |
 | 3 | Complexity | planned (old version live) |
 | 4 | Arrays | planned (old version live) |
 | 5 | Strings | planned |
