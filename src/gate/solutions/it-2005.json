@@ -5684,7 +5684,8 @@
           "reason": "Inside the outer (E*E), the left E is id and the right E is id + id with one + — unique parse."
         }
       ],
-      "verification": "Each of B, C, D has at most one + per parenthesis level."
+      "verification": "Each of B, C, D has at most one + per parenthesis level.",
+      "shortcut": "Count the + signs that stand in one chain, with no bracket between them. A has three. Every other option has at most one. Two or more give a choice. Mark A.\n\n- **Works when:** the grammar writes the brackets around every `*` itself.\n- **Fails when:** the + signs stand on different levels. `id + (id + id * id)` has two of them and one tree."
     },
     "it-2005-cs-83-2": {
       "approach": "Parse trees of x₁+x₂+x₃+x₄ under E → E + E correspond to full binary bracketings of 4 operands, counted by the Catalan number C₃.",
@@ -5732,7 +5733,8 @@
           "reason": "2 would be the count for three operands (C₂)."
         }
       ],
-      "verification": "Split by the root +: left part sizes 1,2,3 give C₀C₂ + C₁C₁ + C₂C₀ = 2 + 1 + 2 = 5."
+      "verification": "Split by the root +: left part sizes 1,2,3 give C₀C₂ + C₁C₁ + C₂C₀ = 2 + 1 + 2 = 5.",
+      "shortcut": "Three + signs in one chain: read off 1, 2, **5**. Mark A.\n\n- **Works when:** all the operators stand in one chain.\n- **Fails when:** brackets cut the chain. `(id + id + id * id) + id + id` has four + signs, but 2 · 2 = 4 trees and not 14."
     },
     "it-2005-cs-84-1": {
       "approach": "The first loop is candidate elimination: compare candidate i with each later j. If i → j is absent, j cannot be the sink, so keep i; if i → j exists, i cannot be the sink, so make j the candidate.",

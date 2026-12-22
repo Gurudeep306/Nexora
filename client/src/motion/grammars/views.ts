@@ -12,11 +12,11 @@ import {
 import { frontier, monoW, placeTree, planOf, rowOf, sansW, treePieces, type GrammarFrame, type Line, type Piece, type RuleRow, type Scene, type Tone } from './scene.ts'
 
 const NUM = ['no', 'one', 'two', 'three', 'four', 'five', 'six', 'seven', 'eight', 'nine']
-const num = (n: number) => NUM[n] ?? String(n)
+export const num = (n: number) => NUM[n] ?? String(n)
 export const plural = (n: number, one: string, many = `${one}s`) => `${n} ${n === 1 ? one : many}`
-const cap = (s: string) => s[0].toUpperCase() + s.slice(1)
-const listed = (xs: string[]) => (xs.length < 2 ? xs.join('') : `${xs.slice(0, -1).join(', ')} and ${xs[xs.length - 1]}`)
-const show = (w: string[]) => w.join('') || EPS
+export const cap = (s: string) => s[0].toUpperCase() + s.slice(1)
+export const listed = (xs: string[]) => (xs.length < 2 ? xs.join('') : `${xs.slice(0, -1).join(', ')} and ${xs[xs.length - 1]}`)
+export const show = (w: string[]) => w.join('') || EPS
 
 /** The rules in rows, one alternative marked. */
 export function ruleRows(g: Grammar, hot?: Rule | null, tone: Tone = 'hot'): RuleRow[] {
@@ -301,10 +301,11 @@ export function chargeFrames(g: Grammar, word: string[]): GrammarFrame[] {
     })
     const y2 = y + 68
     pieces.push({ id: 'lab', kind: 'text', x: 0, y: y2, w: 0, h: 0, text: 'Wrote nothing:', anchor: 'start', tone: 'quiet' })
+    const each = Math.floor((width - 146) / 34) + 1
     silent.forEach((s, k) => {
-      if (s < n) pieces.push({ id: `q${s}`, kind: 'chip', x: 132 + k * 34, y: y2, w: 28, h: 26, text: String(s + 1), mono: true, tone: s === n - 1 && !end ? 'hot' : undefined })
+      if (s < n) pieces.push({ id: `q${s}`, kind: 'chip', x: 132 + (k % each) * 34, y: y2 + Math.floor(k / each) * 32, w: 28, h: 26, text: String(s + 1), mono: true, tone: s === n - 1 && !end ? 'hot' : undefined })
     })
-    return { w: width, h: y2 + 16, pieces, lines }
+    return { w: width, h: y2 + 16 + 32 * Math.max(0, Math.ceil(silent.length / each) - 1), pieces, lines }
   }
   const out: GrammarFrame[] = [{ title: 'Number the steps', text: 'Under each symbol goes the number of the step that wrote it. Steps that write nothing go in the bottom row.', rules: ruleRows(g), scene: scene(0) }]
   steps.forEach((s, i) => {

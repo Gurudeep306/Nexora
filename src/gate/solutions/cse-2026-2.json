@@ -3333,7 +3333,7 @@
           "reason": "Right-linear: each $a^n$ is produced by the unique chain $S \\to aS$ ($n$ times), $S \\to \\epsilon$."
         }
       ],
-      "shortcut": "A production with the nonterminal on **both** sides of a symbol, or two productions that can build the same string from opposite ends ($S \\to aS \\mid Sa$), is a red flag — try the shortest string first.",
+      "shortcut": "Look for a variable that can come back on both sides. B has `E + E`. C has `aS` and `Sa`, so `a` already has two trees. A and D have one rule for each first symbol. Mark B and C.\n\n- **Works when:** the variable can finish as a string.\n- **Fails when:** it cannot. `S → a | A`, `A → AA` has the sign, but A never finishes, and `a` has one tree.",
       "pitfalls": [
         "Thinking A is ambiguous because it is not regular — ambiguity and regularity are unrelated.",
         "Missing C: the language is just $a^*$, but the grammar (not the language) is what is ambiguous."

@@ -2933,7 +2933,8 @@
       "pitfalls": [
         "Confusing 'closer to root' with 'higher precedence' — it is the opposite."
       ],
-      "verification": "Fully parenthesised: $a\\#(((b\\$c)\\$d)\\#(e\\#f))$, consistent with option A's grammar."
+      "verification": "Fully parenthesised: $a\\#(((b\\$c)\\$d)\\#(e\\#f))$, consistent with option A's grammar.",
+      "shortcut": "Deeper means done earlier. The \\$ nodes hang below the # nodes, so \\$ has the higher precedence: A or C. Now follow the # nodes: the second hangs on the right of the first, so # is right associative. Mark A.\n\n- **Works when:** an operator occurs at least twice in one chain.\n- **Fails when:** it occurs once. The tree of `a#b` looks the same for left and right."
     },
     "cse-2018-cs-39": {
       "approach": "Apply the Banker's safety algorithm: compute Need = Max − Allocation, then repeatedly pick any process whose Need fits in Work, let it finish and release its allocation.",

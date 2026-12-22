@@ -473,6 +473,127 @@
     "source": "nexora"
   },
   {
+    "id": "nx-toc-06-01-q13",
+    "type": "MCQ",
+    "marks": 2,
+    "text": "Which grammar generates $\\{a^i b^j c^k \\mid j = i + k,\\ i, k \\ge 0\\}$?",
+    "options": [
+      {
+        "l": "A",
+        "t": "`S → XY`, `X → aXb | ε`, `Y → bYc | ε`"
+      },
+      {
+        "l": "B",
+        "t": "`S → aSc | X`, `X → bXc | ε`"
+      },
+      {
+        "l": "C",
+        "t": "`S → aSb | X`, `X → bXc | ε`"
+      },
+      {
+        "l": "D",
+        "t": "`S → aSbSc | ε`"
+      }
+    ],
+    "answer": "A",
+    "solution": [
+      "The b's are the sum, and they stand between the a's and the c's. The left b's pair with the a's, the right b's with the c's.",
+      "Two nests side by side: `X → aXb | ε` and `Y → bYc | ε`, joined by `S → XY`.",
+      "Check with `abbc`: X makes `ab`, Y makes `bc`."
+    ],
+    "concept": "When the sum is in the middle, the two nests stand side by side.",
+    "common_wrong": [
+      {
+        "answer": "B",
+        "why": "There the c's are the sum: it makes `ac`, which has no b."
+      },
+      {
+        "answer": "C",
+        "why": "The inner nest sits between a and b, so it makes `abcb`. That is not even of the form a…b…c."
+      }
+    ],
+    "blocks": [
+      "fig-blocks3",
+      "ex-blocks3"
+    ],
+    "source": "nexora"
+  },
+  {
+    "id": "nx-toc-06-01-q14",
+    "type": "NAT",
+    "marks": 2,
+    "text": "How many different strings of length 8 does this grammar generate?\n\n```\nS → aSc | X\nX → aXb | ε\n```",
+    "answer": 5,
+    "solution": [
+      "Let $x$ be the uses of `S → aSc` and $y$ the uses of `X → aXb`. The string is $a^{x+y} b^y c^x$.",
+      "Its length is $2x + 2y = 8$, so $x + y = 4$.",
+      "$x$ can be 0, 1, 2, 3 or 4, and each gives another string: 5 strings."
+    ],
+    "concept": "Count the ways to share the uses between the two nests.",
+    "common_wrong": [
+      {
+        "answer": 4,
+        "why": "$x = 0$ is allowed too: `aaaabbbb`."
+      },
+      {
+        "answer": 9,
+        "why": "Every use of a rule writes two symbols, so there are 4 uses, not 8."
+      }
+    ],
+    "blocks": [
+      "fig-blocks3",
+      "ex-exponents"
+    ],
+    "source": "nexora"
+  },
+  {
+    "id": "nx-toc-06-01-q15",
+    "type": "MSQ",
+    "marks": 2,
+    "text": "Which of these grammars generate $\\{a^i b^j \\mid i > j \\ge 0\\}$?",
+    "options": [
+      {
+        "l": "A",
+        "t": "`S → aSb | A`, `A → aA | a`"
+      },
+      {
+        "l": "B",
+        "t": "`S → aS | aSb | a`"
+      },
+      {
+        "l": "C",
+        "t": "`S → aS | aSb | ε`"
+      },
+      {
+        "l": "D",
+        "t": "`S → AC`, `A → aA | a`, `C → aCb | ε`"
+      }
+    ],
+    "answer": [
+      "A",
+      "B",
+      "D"
+    ],
+    "solution": [
+      "A: an equal core with at least one extra a in the centre.",
+      "B: every use adds one a and at most one b, and the last a has no partner. So $i > j$, and every such pair can be reached.",
+      "C ends with ε, so it makes ε and `ab`, where the counts are equal.",
+      "D: at least one free a, then an equal core."
+    ],
+    "concept": "For “more than”, the surplus must write at least one symbol.",
+    "common_wrong": [
+      {
+        "answer": "C",
+        "why": "ε has $i = j = 0$, which is not allowed."
+      }
+    ],
+    "blocks": [
+      "ex-write",
+      "trick-surplus"
+    ],
+    "source": "nexora"
+  },
+  {
     "id": "nx-toc-06-02-q01",
     "type": "NAT",
     "marks": 2,
@@ -722,6 +843,111 @@
     "source": "nexora"
   },
   {
+    "id": "nx-toc-06-02-q07",
+    "type": "NAT",
+    "marks": 2,
+    "text": "F is a digit in this grammar. What is the value of `9-4-2*2`?\n\n```\nE → T-E | T\nT → F*T | F\n```",
+    "answer": 9,
+    "solution": [
+      "T is one level deeper than E, so * is done first: $2 * 2 = 4$.",
+      "`E → T-E` repeats on the right, so − groups from the right: $9 - (4 - 4)$.",
+      "$9 - 0 = 9$."
+    ],
+    "concept": "Deeper is earlier. Repeating on the right groups from the right.",
+    "common_wrong": [
+      {
+        "answer": 1,
+        "why": "That groups − from the left: $(9 - 4) - 4$."
+      },
+      {
+        "answer": 14,
+        "why": "That does − before *: $(9 - (4 - 2)) * 2$. Here * is deeper, so it comes first."
+      }
+    ],
+    "blocks": [
+      "fig-operators",
+      "ex-operators"
+    ],
+    "source": "nexora"
+  },
+  {
+    "id": "nx-toc-06-02-q08",
+    "type": "MCQ",
+    "marks": 1,
+    "text": "`E → E+E | E*E | id` is ambiguous. Which grammar generates the same language with one tree for every string, does * before +, and groups both from the left?",
+    "options": [
+      {
+        "l": "A",
+        "t": "`E → E+T | T`, `T → T*F | F`, `F → id`"
+      },
+      {
+        "l": "B",
+        "t": "`E → E*T | T`, `T → T+F | F`, `F → id`"
+      },
+      {
+        "l": "C",
+        "t": "`E → T+E | T`, `T → F*T | F`, `F → id`"
+      },
+      {
+        "l": "D",
+        "t": "`E → E+E | T`, `T → T*T | id`"
+      }
+    ],
+    "answer": "A",
+    "solution": [
+      "* must be deeper than +, so it is written by T and not by E. That removes B.",
+      "Both must repeat on the left. That removes C.",
+      "D has the levels but repeats on both sides, so `id+id+id` still has two trees. A is left."
+    ],
+    "concept": "One variable per operator, the weakest first, each repeating on one side.",
+    "common_wrong": [
+      {
+        "answer": "B",
+        "why": "It does + before *."
+      },
+      {
+        "answer": "C",
+        "why": "It has one tree for each string, but groups from the right."
+      },
+      {
+        "answer": "D",
+        "why": "The levels are right, but it is still ambiguous."
+      }
+    ],
+    "blocks": [
+      "fig-operators"
+    ],
+    "source": "nexora"
+  },
+  {
+    "id": "nx-toc-06-02-q09",
+    "type": "NAT",
+    "marks": 2,
+    "text": "`S → AB`, `A → aA | a`, `B → bB | b`. The string `aabb` has one parse tree. How many different derivations does it have, when any variable may be replaced in any step?",
+    "answer": 6,
+    "solution": [
+      "The first step is `S → AB`. After that, A needs 2 steps and B needs 2 steps.",
+      "The two A steps come in a fixed order, and so do the two B steps. Only the mixing is free.",
+      "Choose which 2 of the 4 steps belong to A: $\\binom{4}{2} = 6$."
+    ],
+    "concept": "One tree, many orders. Only one of them is leftmost.",
+    "common_wrong": [
+      {
+        "answer": 1,
+        "why": "That is the number of trees, and of leftmost derivations."
+      },
+      {
+        "answer": 2,
+        "why": "Leftmost and rightmost are only two of the orders."
+      }
+    ],
+    "blocks": [
+      "fig-orders",
+      "amb-def"
+    ],
+    "source": "nexora"
+  },
+  {
     "id": "nx-toc-06-03-q01",
     "type": "NAT",
     "marks": 2,
@@ -940,6 +1166,155 @@
     ],
     "blocks": [
       "fig-gnf"
+    ],
+    "source": "nexora"
+  },
+  {
+    "id": "nx-toc-06-03-q07",
+    "type": "NAT",
+    "marks": 2,
+    "text": "A grammar in Chomsky normal form generates a string of length 100. What is the smallest possible height of its parse tree? The height is the number of steps down on the longest path from S to a terminal.",
+    "answer": 8,
+    "solution": [
+      "A tree of height $h$ holds at most $2^{h-1}$ symbols.",
+      "$2^6 = 64 < 100 \\le 128 = 2^7$, so $h - 1 = 7$.",
+      "The height is at least 8."
+    ],
+    "concept": "The next power of 2, plus one step for the terminals.",
+    "common_wrong": [
+      {
+        "answer": 7,
+        "why": "The last step, from a variable to a terminal, does not double. It still counts."
+      },
+      {
+        "answer": 100,
+        "why": "That is the largest possible height, of the thinnest tree."
+      }
+    ],
+    "blocks": [
+      "fig-height",
+      "ex-height"
+    ],
+    "source": "nexora"
+  },
+  {
+    "id": "nx-toc-06-03-q08",
+    "type": "MSQ",
+    "marks": 2,
+    "text": "The parse tree of a string in a CNF grammar has height 6, counted in steps down from S to a terminal. Which lengths are possible?",
+    "options": [
+      {
+        "l": "A",
+        "t": "5"
+      },
+      {
+        "l": "B",
+        "t": "6"
+      },
+      {
+        "l": "C",
+        "t": "32"
+      },
+      {
+        "l": "D",
+        "t": "33"
+      }
+    ],
+    "answer": [
+      "B",
+      "C"
+    ],
+    "solution": [
+      "The thinnest tree adds one symbol per level: length 6.",
+      "The fullest tree doubles 5 times and then writes: $2^5 = 32$.",
+      "So 6 to 32 are possible. 5 is too short and 33 too long."
+    ],
+    "concept": "Height h holds from h to 2 to the power h − 1 symbols.",
+    "common_wrong": [
+      {
+        "answer": "A",
+        "why": "A path of 6 steps passes 5 splits, and each leaves another symbol at the side."
+      },
+      {
+        "answer": "D",
+        "why": "Only 5 levels can double."
+      }
+    ],
+    "blocks": [
+      "fig-height"
+    ],
+    "source": "nexora"
+  },
+  {
+    "id": "nx-toc-06-03-q09",
+    "type": "MSQ",
+    "marks": 2,
+    "text": "Which of these grammars generate an infinite language?",
+    "options": [
+      {
+        "l": "A",
+        "t": "`S → aA`, `A → bS | c`"
+      },
+      {
+        "l": "B",
+        "t": "`S → AB | a`, `A → aA`, `B → b`"
+      },
+      {
+        "l": "C",
+        "t": "`S → A | a`, `A → S | b`"
+      },
+      {
+        "l": "D",
+        "t": "`S → AB`, `A → a | ε`, `B → bS | c`"
+      }
+    ],
+    "answer": [
+      "A",
+      "D"
+    ],
+    "solution": [
+      "A: S leads to A and A leads to S, writing a and b on the way. Infinite.",
+      "B: A never ends, so it is useless. Only `a` is left.",
+      "C: S and A lead to each other but write nothing. The language is `a` and `b`.",
+      "D: S leads to B and B leads to S, writing b. Infinite."
+    ],
+    "concept": "The loop must be useful and must write something.",
+    "common_wrong": [
+      {
+        "answer": "B",
+        "why": "The loop at A is real, but no string ever comes out of it."
+      },
+      {
+        "answer": "C",
+        "why": "Going round gives the same form again."
+      }
+    ],
+    "blocks": [
+      "fig-loops",
+      "ex-loops"
+    ],
+    "source": "nexora"
+  },
+  {
+    "id": "nx-toc-06-03-q10",
+    "type": "NAT",
+    "marks": 1,
+    "text": "How many different strings does this grammar generate?\n\n```\nS → AB\nA → a | ab\nB → c | bc\n```",
+    "answer": 3,
+    "solution": [
+      "No variable comes back, so the language is finite.",
+      "The four choices give `ac`, `abc`, `abc` and `abbc`.",
+      "`abc` appears twice, so there are 3 different strings."
+    ],
+    "concept": "List the choices, then remove equal strings.",
+    "common_wrong": [
+      {
+        "answer": 4,
+        "why": "`a` with `bc` and `ab` with `c` are the same string."
+      }
+    ],
+    "blocks": [
+      "fig-loops"
     ],
     "source": "nexora"
   },

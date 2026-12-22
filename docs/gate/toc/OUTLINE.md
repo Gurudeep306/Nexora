@@ -23,13 +23,13 @@ problem category. `content/gate-notes/_checks/toc/outline_pyq_assignment.py` fai
 | 3 | Nondeterminism and the smallest DFA | `03-nfa-and-minimisation` | Part A | 6 | 26 | 34 | 8 |
 | 4 | Regular expressions | `04-regular-expressions` | Part B | 4 | 14 | 40 | 10 |
 | 5 | Regular or not? | `05-regular-or-not` | Part C | 5 | 20 | 35 | 9 |
-| 6 | Context-free grammars | `06-context-free-grammars` | Part D | 4 | 15 | 36 | 10 |
+| 6 | Context-free grammars | `06-context-free-grammars` | Part D | 4 | 19 | 36 | 10 |
 | 7 | Pushdown automata | `07-pushdown-automata` | Part E | 3 | 10 | 29 | 5 |
 | 8 | Context-free or not? | `08-context-free-or-not` | Part F | 3 | 11 | 33 | 14 |
 | 9 | Turing machines and language classes | `09-turing-machines` | Part G | 4 | 15 | 27 | 7 |
 | 10 | Undecidability | `10-undecidability` | Part H | 6 | 13 | 34 | 11 |
 | 11 | Revision | `11-revision` | Part I | 2 | 5 | 0 | 0 |
-| | **Total** | | | **40** | **151** | **306** | **85** |
+| | **Total** | | | **41** | **160** | **306** | **85** |
 
 ## Chapter 1: Strings and languages
 
@@ -394,6 +394,7 @@ lesson 5; `cse-2001-b-59-a`, `cse-2002-a-30`, `cse-2005-cs-63`, `cse-2009-cs-27`
 | Recursive in the middle, yet regular | The rule grows both ends, but with the same letter: only the length matters | `cse-2000-a-1-5` **`cse-2023-cs-29`** |
 | Which of these strings is generated? | A derivation is searched top down; a wrong option breaks a count that every rule keeps | `it-2006-cs-4` `cse-2007-cs-78` `it-2007-cs-48` `it-2008-it-78` **`cse-2017-1-cs-34`** |
 | Which count relations always hold? | A balance sheet per rule: (#a, #b) added by each rule; the totals stay on one side of a line | **`cse-2024-2-cs-42`** **`cse-2026-1-cs-42`** |
+| Three blocks: who is paired with whom? | Arcs join each symbol to its partner; they nest or stand side by side, and never cross | — |
 | Write a grammar for a condition | aⁱbʲ with i ≠ j: the matched core forms first, then the surplus is added on one side only | `cse-1998-b-66-b` `cse-2006-cs-84` |
 | Number of steps in a derivation | A step counter runs beside the derivation; each step is charged to the symbol it creates | `cse-2006-cs-85` |
 
@@ -412,6 +413,7 @@ lesson 5; `cse-2001-b-59-a`, `cse-2002-a-30`, `cse-2005-cs-63`, `cse-2009-cs-27`
 | How many parse trees? | The top split point moves along the string; each split multiplies the counts of its two sides | `it-2005-cs-83-1` `it-2005-cs-83-2` `cse-2007-cs-79` `it-2008-it-79` |
 | Smallest string with two trees | Two trees for bcde grow side by side and differ at the marked node | `cse-1997-a-55-b` |
 | Is this grammar ambiguous? What else is true of it? | SS splits in two ways: the two trees overlay; then the same language is given a deterministic machine | `cse-2003-cs-51` `cse-2006-cs-32` |
+| Which operator is done first? | Only operators and digits of the parse tree are drawn; the values are worked out from the bottom up | — |
 | Inherent ambiguity | {aⁱbʲcᵏ : i = j or j = k}: the strings aⁿbⁿcⁿ sit in the overlap and always get two trees | `cse-1998-b-66-c` |
 
 ### toc-06-03-normal-forms · Simplify a grammar, CNF and GNF
@@ -428,7 +430,12 @@ lesson 5; `cse-2001-b-59-a`, `cse-2002-a-30`, `cse-2005-cs-63`, `cse-2009-cs-27`
 |---|---|---|
 | Remove ε-rules and unit rules | Nullable variables light up; each rule splits into its versions with and without them | `cse-1996-b-59` |
 | Length of a derivation in CNF | The binary tree on n leaves: n − 1 branch steps and n leaf steps are counted | `cse-1992-a-2-xviii` `cse-1994-b-42` **`cse-2024-1-cs-49`** |
+| Longest string in a tree of height h | Every level doubles, and the last one only writes: 2ʰ⁻¹ against h | — |
 | Convert to CNF (and what GNF is) | Long rules are cut into pairs with new variables; GNF is shown as a form, not a drill | — |
+| Empty, finite or infinite? | Useless rules go first; then arrows show who calls whom, and a loop that writes something is lit | — |
+
+The lessons of this chapter also embed 19 past questions on grammars that the bank files under Compiler Design
+(operator order, counting trees, ambiguity, ε-rules). They are not part of the 306.
 
 ### toc-06-04-cyk · CYK: does the grammar generate this string?
 

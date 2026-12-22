@@ -1473,7 +1473,8 @@
           "reason": "$l$ counts only the terminal rules."
         }
       ],
-      "verification": "$l = 1$: $S \\to a$ is $1 = 2(1) - 1$ step. $l = 2$: $S \\to AB \\to aB \\to ab$ is $3 = 2(2) - 1$ steps."
+      "verification": "$l = 1$: $S \\to a$ is $1 = 2(1) - 1$ step. $l = 2$: $S \\to AB \\to aB \\to ab$ is $3 = 2(2) - 1$ steps.",
+      "shortcut": "Put $l = 2$: one split and two terminals are 3 steps. Only $2l - 1$ gives 3. Mark C.\n\n- **Works when:** the options are formulas in $l$.\n- **Fails when:** you test only $l = 1$. Then $2l - 1$ and $l$ both give 1."
     },
     "cse-1992-a-2-xx": {
       "approach": "Recall which machine classes lose power when made deterministic: finite automata and Turing machines do not; pushdown automata do.",

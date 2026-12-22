@@ -4,7 +4,7 @@ import re
 import sys
 
 sys.path.insert(0, os.path.dirname(__file__))
-from _lib06 import Grammar, equivalent, grammar, is_cnf, language, remove_epsilon, remove_unit, same_as, steps_of, to_cnf, trees, words
+from _lib06 import Grammar, equivalent, grammar, height, is_cnf, is_infinite, language, remove_epsilon, remove_unit, same_as, steps_of, to_cnf, trees, value, words
 from toclib import practice, smallest
 
 P = {k[-6:]: v for k, v in practice("06-context-free-grammars").items()}
@@ -95,6 +95,11 @@ ts = trees(given("01-q12"), "aaaacccbbbb")
 got["01-q12"] = steps_of(ts[0])
 assert len(ts) == 1
 
+L3 = shape("abc", lambda i, j, k: j == i + k)
+got["01-q13"] = pick("01-q13", {l: same_as(x, L3, "abc", 7) is None for l, x in options("01-q13").items()})
+got["01-q14"] = sum(len(w) == 8 for w in language(given("01-q14"), 8))
+got["01-q15"] = pick("01-q15", {l: same_as(x, shape(AB, lambda i, j: i > j), AB, 9) is None for l, x in options("01-q15").items()})
+
 # ── Lesson 2 ────────────────────────────────────────────────────────────────
 ID = lambda q: grammar(re.search(r"```\n(.*?)\n```", P[q]["text"], re.S).group(1), tokens=("id",))
 split = lambda s: re.findall(r"id|.", s)
@@ -127,6 +132,35 @@ for text, rule in good.values():
     assert same_as(g, rule, AB, 8) is None and single(g, 8)
 got["02-q06"] = sorted(good)  # B is the theorem stated in the lesson
 
+q7 = given("02-q07").rules
+got["02-q07"] = value(Grammar("E", q7 + (("F", ("d",)),)), "9-4-2*2")
+o = {x["l"]: grammar(x["t"].replace("`", "").replace(", ", "\n").replace("id", "d")) for x in P["02-q08"]["options"]}
+first = grammar("E → E+E | E*E | d")
+says = {}
+for l, x in o.items():
+    one = all(len(trees(x, w, 2)) == 1 for w in language(first, 7))
+    # a value tells the grouping: * before +, and the left pair first (∘ is not associative)
+    shape_of = value(x, "1+2+3*4*5", {"+": lambda a, b: ("+", a, b), "*": lambda a, b: ("*", a, b)}) if one else None
+    says[l] = one and equivalent(first, x, 7) is None and shape_of == ("+", ("+", 1, 2), ("*", ("*", 3, 4), 5))
+got["02-q08"] = pick("02-q08", says)
+
+
+def orders(g, w):
+    """Derivations of w when any variable may be replaced in any step."""
+    from functools import lru_cache
+
+    @lru_cache(None)
+    def ways(form):
+        if len(form) > len(w):
+            return 0
+        if not any(g.is_var(s) for s in form):
+            return "".join(form) == w
+        return sum(ways(form[:i] + r + form[i + 1:]) for i, s in enumerate(form) if g.is_var(s) for r in g.alts(s))
+    return ways((g.start,))
+
+
+got["02-q09"] = orders(grammar("S → AB\nA → aA | a\nB → bB | b"), "aabb")
+
 # ── Lesson 3 ────────────────────────────────────────────────────────────────
 g = given("03-q01")
 places = [[x, ""] for x in "XXY"]
@@ -142,7 +176,6 @@ cnf = grammar("S → SS | a")
 for k in range(1, 7):
     assert {steps_of(t) for t in trees(cnf, "a" * k)} == {2 * k - 1}
 got["03-q03"] = next(k for k in range(1, 40) if 2 * k - 1 == 23)
-height = lambda t: 0 if isinstance(t, str) else 1 + max(map(height, t[1]))
 splits = lambda t: 0 if isinstance(t, str) else (len(t[1]) == 2) + sum(map(splits, t[1]))
 eight = trees(cnf, "a" * 8)
 assert {steps_of(t) for t in eight} == {15}
@@ -154,6 +187,13 @@ by_hand = grammar("S → AX | c\nX → SY\nY → BS\nA → a\nB → b")
 assert is_cnf(by_hand) and equivalent(by_hand, given("03-q05"), 10) is None
 got["03-q05"] = 1 + 2 + 3
 got["03-q06"] = pick("03-q06", {o["l"]: re.fullmatch(r"`[A-Z] → [a-z][A-Z]*`", o["t"]) is not None for o in P["03-q06"]["options"]})
+
+got["03-q07"] = next(h for h in range(1, 20) if 2 ** (h - 1) >= 100)
+sizes = {n for n in range(1, 40) if next(h for h in range(1, 20) if 2 ** (h - 1) >= n) <= 6 <= n}  # proved for small n in ch06_lessons.py
+got["03-q08"] = pick("03-q08", {o["l"]: int(o["t"]) in sizes for o in P["03-q08"]["options"]})
+got["03-q09"] = pick("03-q09", {l: is_infinite(x) for l, x in options("03-q09").items()})
+assert language(options("03-q09")["B"], 9) == {"a"} and language(options("03-q09")["C"], 9) == {"a", "b"}
+got["03-q10"] = len(language(given("03-q10"), 9))
 
 # ── Lesson 4 ────────────────────────────────────────────────────────────────
 def makes(g, w):

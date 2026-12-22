@@ -1305,7 +1305,8 @@
           "reason": "Correct: every string over $\\{a,b\\}$."
         }
       ],
-      "verification": "The grammar is the standard right-linear form of (a+b)*."
+      "verification": "The grammar is the standard right-linear form of (a+b)*.",
+      "shortcut": "Every step may write either letter, and S stays at the end. So nothing is forbidden. Check with `ba` (kills A and C) and `a` (kills B). Mark D.\n\n- **Works when:** one variable alone offers every letter in every step.\n- **Fails when:** the letters belong to different variables. `S → aS | B`, `B → bB | ε` never makes `ba`, and A would be right."
     },
     "cse-2016-1-cs-17": {
       "approach": "Classify each problem: emptiness of an intersection of regular languages and CFG membership are decidable; CFG equivalence and TM emptiness are classic undecidable problems.",
@@ -2827,7 +2828,8 @@
       "pitfalls": [
         "Missing that $S \\to bB$ lets $G_2$ derive $b$ alone, and $S \\to aA$, $A \\to \\varepsilon$ lets it derive $a$ alone."
       ],
-      "verification": "Test words: $\\varepsilon$ (neither grammar), $a$ ($G_2$ only), $b$ (both), $ab$ (both) — only option D classifies all four correctly."
+      "verification": "Test words: $\\varepsilon$ (neither grammar), $a$ ($G_2$ only), $b$ (both), $ab$ (both) — only option D classifies all four correctly.",
+      "shortcut": "Test $G_1$ with `a` and `b`. It makes `b` and not `a`. The first set of A and of C contains `a`. The first set of B does not contain `b`. Only D is left, and $G_2$ need not be read.\n\n- **Works when:** the options say only “more than 0” or “may be 0” about $m$ and $n$.\n- **Fails when:** an option compares $m$ with $n$. $n > m$ also has `b` and not `a`, so test `ab` too: $G_1$ makes it."
     },
     "cse-2016-1-cs-43": {
       "approach": "Read the PDA: it pushes one $X$ per $a$, pops one $X$ per $b$, and accepts at the start state (any $a^n$) or at the final state once the stack is back to $Z$ (exactly $a^n b^n$). Every move is forced, so the PDA is deterministic.",
@@ -3061,7 +3063,8 @@
           }
         ],
         "reveal": 1
-      }
+      },
+      "shortcut": "Put in brackets by the table. + first: 2 − (5 + 1) − 7 ∗ 3. Then −, from the right: 2 − (6 − 7) = 3. Then ∗: 3 ∗ 3 = 9.\n\n- **Works when:** you finish one level completely before the next.\n- **Fails when:** school precedence slips in. That gives 2 − 5 + 1 − 21 = −23."
     },
     "cse-2016-1-cs-46": {
       "approach": "A bottom-up parser executes each action when it reduces by that production, so the output is the sequence of reductions — the reverse of a rightmost derivation.",

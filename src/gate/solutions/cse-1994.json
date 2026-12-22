@@ -3491,7 +3491,8 @@
       "pitfalls": [
         "Answering $l$ or $2l$: forgetting that a full binary tree with $l$ leaves has $l-1$ internal nodes."
       ],
-      "verification": "With $S \\to AB$, $A \\to a$, $B \\to b$: $w = ab$, $l = 2$: $S \\Rightarrow AB \\Rightarrow aB \\Rightarrow ab$ — 3 steps $= 2(2)-1$."
+      "verification": "With $S \\to AB$, $A \\to a$, $B \\to b$: $w = ab$, $l = 2$: $S \\Rightarrow AB \\Rightarrow aB \\Rightarrow ab$ — 3 steps $= 2(2)-1$.",
+      "shortcut": "Forgotten the formula? Count two cases. Length 1: one step. Length 2: one split and two terminals, 3 steps. Each new symbol costs 2 more, so $2l - 1$.\n\n- **Works when:** every rule is `A → BC` or `A → a`.\n- **Fails when:** unit rules are allowed. With `S → A` and `A → a`, length 1 already takes 2 steps."
     },
     "cse-1994-b-43": {
       "approach": "The stack holds at most one frame per active call; find the frame size and the deepest chain of simultaneously active calls of `fib(n)`.",

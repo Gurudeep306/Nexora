@@ -36,6 +36,10 @@ One line in `rules` per variable, the start first; a capital letter is a variabl
 | `simplify` | What is left after ε, unit, useless or CNF steps? | `grammars`, `stages` |
 | `cnf-tree` | Why 2n − 1 steps in CNF? | `n` |
 | `cyk` | Which variables make each piece? | `rules` in CNF, `tries` |
+| `nests` | Three blocks: who is paired with whom? | `grammars` with a `relation`, `counts` |
+| `order` | Which operator is done first, and what is the value? | `grammars` with `d` for a digit, `tries` |
+| `loops` | Is the language empty, finite or infinite? | `grammars` |
+| `height` | Longest and shortest string of a CNF tree of height h | `n` |
 | `write` | The reader writes a grammar and it is checked | `rules` (the answer), `ask`, `clue`, `also` |
 | `fill` | The reader fills a CYK table | `rules` in CNF, `word`, `ask`, `clue` |
 

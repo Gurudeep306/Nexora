@@ -5,7 +5,7 @@
   the automata: solid ink is where we are, one accent is what just happened,
   green and red only for a verdict.
 */
-import { useEffect, useLayoutEffect, useMemo, useRef, useState } from 'react'
+import { useEffect, useId, useLayoutEffect, useMemo, useRef, useState } from 'react'
 import { usePrefersReduced } from '../MotionStage.tsx'
 import { useBox } from '../automata/MachineStage.tsx'
 import type { GrammarFrame, Line, Piece, Scene } from './scene.ts'
@@ -81,13 +81,20 @@ function path(l: Line, at: Map<string, Shown>): string | null {
     const k = Math.min(r, l.lift!)
     return `M${a.x},${ya} V${top + k} Q${a.x},${top} ${a.x + r},${top} H${b.x - r} Q${b.x},${top} ${b.x},${top + k} V${yb}`
   }
+  if (l.kind === 'loop') {
+    const [r, turn] = [a.w / 2, (l.lift! * Math.PI) / 180]
+    const on = (d: number, far: number) => `${n1(a.x + far * Math.cos(turn + d))},${n1(a.y + far * Math.sin(turn + d))}`
+    return `M${on(-0.55, r)} C${on(-0.62, r + 26)} ${on(0.62, r + 26)} ${on(0.5, r + 3)}`
+  }
   // Trim a straight line at the edge of what it joins.
   const len = Math.hypot(b.x - a.x, b.y - a.y) || 1
   const trim = (p: typeof a) => (p.kind === 'var' ? p.w / 2 : p.kind === 'dot' ? 0 : p.kind === 'text' ? 9 : Math.min(p.h / 2 / (Math.abs(b.y - a.y) / len || 1e-6), p.w / 2 / (Math.abs(b.x - a.x) / len || 1e-6)))
   const [ux, uy] = [(b.x - a.x) / len, (b.y - a.y) / len]
   const [s, e] = [trim(a), trim(b)]
   if (s + e >= len) return null
-  return `M${a.x + ux * s},${a.y + uy * s} L${b.x - ux * e},${b.y - uy * e}`
+  const [ox, oy] = l.head ? [-uy * (l.lift ?? 0), ux * (l.lift ?? 0)] : [0, 0]
+  const gap = l.head ? 3 : 0
+  return `M${a.x + ux * s + ox},${a.y + uy * s + oy} L${b.x - ux * (e + gap) + ox},${b.y - uy * (e + gap) + oy}`
 }
 
 const n1 = (x: number) => Math.round(x * 10) / 10
@@ -112,6 +119,7 @@ function Drawn({ p }: { p: Shown }) {
 export function GrammarStage({ frames, index, speed = 1, still = false, label, onSettled }: { frames: GrammarFrame[]; index: number; speed?: number; still?: boolean; label: string; onSettled?: () => void }) {
   const [ref, width] = useBox<HTMLDivElement>()
   const reduced = usePrefersReduced()
+  const heads = useId()
   const goal = Math.max(0, Math.min(frames.length - 1, index))
   const { step, t } = useChange(goal, frames, MS / speed, reduced || still, onSettled)
   const at = Math.min(step, frames.length - 1)
@@ -144,6 +152,12 @@ export function GrammarStage({ frames, index, speed = 1, still = false, label, o
       <div className="gm-draw" ref={ref} style={{ minHeight: tall }}>
         {pic && now && (
           <svg className="gm-svg" viewBox={`0 0 ${width} ${Math.max(1, n1(tall))}`} width={width} height={tall} role="img" aria-label={label}>
+            {now.lines.some((l) => l.head || l.kind === 'loop') &&
+              ['', '-hot'].map((k) => (
+                <marker key={k} id={heads + k} viewBox="0 0 8 8" refX="6" refY="4" markerWidth="8" markerHeight="8" markerUnits="userSpaceOnUse" orient="auto">
+                  <path className="gm-head" data-tone={k ? 'hot' : undefined} d="M0,0 L8,4 L0,8 Z" />
+                </marker>
+              ))}
             {now.plan?.map(([x1, y1, x2, y2], i) => (
               <g key={i} className="gm-plan" aria-hidden="true">
                 <path d={`M${n1(x1)},${n1(y1)} L${n1(x2)},${n1(y2)}`} />
@@ -152,7 +166,8 @@ export function GrammarStage({ frames, index, speed = 1, still = false, label, o
             ))}
             {pic.lines.map((l) => {
               const d = path(l, pic.at)
-              return d && <path key={l.id} className="gm-line" data-tone={l.tone} data-dashed={l.dashed || undefined} d={d} pathLength={l.dashed ? undefined : 1} strokeDasharray={l.o < 1 && !l.dashed ? `${l.o} 1` : undefined} />
+              const arrow = l.head || l.kind === 'loop'
+              return d && <path key={l.id} className="gm-line" data-tone={l.tone} data-dashed={l.dashed || undefined} d={d} pathLength={l.dashed ? undefined : 1} strokeDasharray={l.o < 1 && !l.dashed ? `${l.o} 1` : undefined} markerEnd={arrow && l.o === 1 ? `url(#${heads}${l.tone === 'hot' ? '-hot' : ''})` : undefined} />
             })}
             {pic.pieces.map((p) => (
               <Drawn key={p.id} p={p} />

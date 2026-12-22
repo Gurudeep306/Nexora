@@ -2484,7 +2484,7 @@
     689
    ],
    "lessons": 21,
-   "pyqs": 68,
+   "pyqs": 88,
    "written": 2,
    "size": {
     "w": 1622,
@@ -2493,15 +2493,15 @@
    "links": [
     [
      "02-finite-automata",
-     "05-regular-or-not"
+     "z2"
     ],
     [
-     "05-regular-or-not",
-     "z3"
-    ],
-    [
-     "z3",
+     "06-context-free-grammars",
      "z4"
+    ],
+    [
+     "z2",
+     "06-context-free-grammars"
     ],
     [
      "z4",
@@ -2546,60 +2546,34 @@
      ]
     },
     {
-     "id": "05-regular-or-not",
-     "title": "Regular or not?",
-     "written": true,
+     "id": "z2",
+     "title": "Regular languages",
+     "written": false,
      "lessons": [
       {
-       "id": "closure-regular",
-       "title": "Closure of regular languages",
-       "href": "/courses/toc/closure-regular",
-       "minutes": 50,
-       "pyq": [
-        "toc/pumping",
-        "toc/regular"
-       ],
-       "pyqs": 15
+       "id": "regular-expressions",
+       "title": "Regular expressions",
+       "href": "/courses/toc/skill/regular-expressions"
       },
       {
-       "id": "is-it-regular",
-       "title": "Is it regular? The patterns",
-       "href": "/courses/toc/is-it-regular",
-       "minutes": 60,
-       "pyq": [
-        "toc/pumping",
-        "toc/regular"
-       ],
-       "pyqs": 17
+       "id": "regular-languages",
+       "title": "Regular languages",
+       "href": "/courses/toc/skill/regular-languages"
       },
       {
-       "id": "pumping-lemma",
-       "title": "The pumping lemma as a game",
-       "href": "/courses/toc/pumping-lemma",
-       "minutes": 40,
-       "pyq": [
-        "toc/pumping"
-       ],
-       "pyqs": 2
+       "id": "regular-closure",
+       "title": "Closure properties",
+       "href": "/courses/toc/skill/regular-closure"
       },
       {
-       "id": "myhill-nerode",
-       "title": "Myhill–Nerode: states are classes of strings",
-       "href": "/courses/toc/myhill-nerode",
-       "minutes": 35,
-       "pyq": [
-        "toc/regular"
-       ],
-       "pyqs": 1
+       "id": "pumping-lemma-regular",
+       "title": "Pumping lemma",
+       "href": "/courses/toc/skill/pumping-lemma-regular"
       },
       {
-       "id": "regular-shortcuts",
-       "title": "Shortcuts: simplify, combine, rename",
-       "href": "/courses/toc/regular-shortcuts",
-       "minutes": 40,
-       "pyq": [
-        "toc/regular"
-       ]
+       "id": "string-operations",
+       "title": "Language operations",
+       "href": "/courses/toc/skill/string-operations"
       }
      ],
      "zone": 2,
@@ -2609,29 +2583,48 @@
      ]
     },
     {
-     "id": "z3",
+     "id": "06-context-free-grammars",
      "title": "Context-free grammars",
-     "written": false,
+     "written": true,
      "lessons": [
       {
-       "id": "cfg",
-       "title": "Context-free grammars",
-       "href": "/courses/toc/skill/cfg"
-      },
-      {
-       "id": "regular-grammars",
-       "title": "Regular grammars",
-       "href": "/courses/toc/skill/regular-grammars"
+       "id": "grammars",
+       "title": "What does this grammar generate?",
+       "href": "/courses/toc/grammars",
+       "minutes": 70,
+       "pyq": [
+        "toc/cfg"
+       ],
+       "pyqs": 25
       },
       {
        "id": "ambiguity",
-       "title": "Ambiguity",
-       "href": "/courses/toc/skill/ambiguity"
+       "title": "Parse trees and ambiguity",
+       "href": "/courses/toc/ambiguity",
+       "minutes": 45,
+       "pyq": [
+        "toc/cfg"
+       ],
+       "pyqs": 25
       },
       {
        "id": "normal-forms",
-       "title": "Normal forms",
-       "href": "/courses/toc/skill/normal-forms"
+       "title": "Simplify a grammar, CNF and GNF",
+       "href": "/courses/toc/normal-forms",
+       "minutes": 40,
+       "pyq": [
+        "toc/cfg"
+       ],
+       "pyqs": 5
+      },
+      {
+       "id": "cyk",
+       "title": "CYK: does the grammar generate this string?",
+       "href": "/courses/toc/cyk",
+       "minutes": 25,
+       "pyq": [
+        "toc/cfg"
+       ]
       }
      ],
      "zone": 3,

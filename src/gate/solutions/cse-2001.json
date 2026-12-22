@@ -5494,7 +5494,8 @@
       "pitfalls": [
         "One parse tree per split: inner S → ε is forced in every sub-derivation, so there are no more than two trees."
       ],
-      "verification": "Leftmost derivations: $S \\Rightarrow aSbS \\Rightarrow abS \\Rightarrow abaSbS \\Rightarrow ababS \\Rightarrow abab$ and $S \\Rightarrow aSbS \\Rightarrow abSaSbS \\Rightarrow abaSbS \\Rightarrow ababS \\Rightarrow abab$ differ at step 2."
+      "verification": "Leftmost derivations: $S \\Rightarrow aSbS \\Rightarrow abS \\Rightarrow abaSbS \\Rightarrow ababS \\Rightarrow abab$ and $S \\Rightarrow aSbS \\Rightarrow abSaSbS \\Rightarrow abaSbS \\Rightarrow ababS \\Rightarrow abab$ differ at step 2.",
+      "shortcut": "The first a needs a partner b. In `abab` the first b leaves nothing inside, the second b leaves `ba` inside. Both insides are balanced: two partners, two trees. So it is ambiguous.\n\n- **Works when:** each inside and each rest has one tree.\n- **Fails when:** a rest has two trees itself. `ababab` has 3 partners for the first a, but 5 trees."
     },
     "cse-2001-b-67-a": {
       "approach": "A violation needs P1 to pass its R2 test while P2 has not yet marked R2 busy, and P2 to pass its R1 test while P1 has not yet marked R1 busy. Write these as ordering constraints and show they form a cycle.",

@@ -1536,7 +1536,8 @@
           "reason": "Excludes $n = 0$, but $a$ (from $X \\to a$, $Y \\to \\epsilon$) is in the language."
         }
       ],
-      "verification": "Shortest strings: $a$ ($m=1,n=0$), $aa$, $aab$ ($m=2,n=1$). $ab$ cannot be derived, since $X$ consumes at least one $a$ and $Y$ needs one more $a$ for its $b$."
+      "verification": "Shortest strings: $a$ ($m=1,n=0$), $aa$, $aab$ ($m=2,n=1$). $ab$ cannot be derived, since $X$ consumes at least one $a$ and $Y$ needs one more $a$ for its $b$.",
+      "shortcut": "Make the shortest string: X gives `a`, Y gives ε. So $n = 0$ is allowed, and A and D are out. ε is not made, but B contains it. Mark C.\n\n- **Works when:** the options differ only in $>$ against $\\ge$.\n- **Fails when:** you test only `a`. Both B and C contain it. It takes ε to separate them."
     },
     "cse-2017-2-cs-17": {
       "approach": "R’s table can be folded into A’s table when each A entity is related to at most one B, that is, A is on the many side. Total participation of A means the merged foreign key column is never NULL.",

@@ -7,7 +7,7 @@ import sys
 from math import comb
 
 sys.path.insert(0, os.path.dirname(__file__))
-from _lib06 import Grammar, ambiguous_within, equivalent, grammar, is_cnf, language, leftmost, remove_epsilon, remove_unit, same_as, steps_of, trees, words
+from _lib06 import Grammar, ambiguous_within, equivalent, grammar, height, is_cnf, is_infinite, language, leftmost, remove_epsilon, remove_unit, same_as, steps_of, trees, value, words
 from toclib import smallest
 
 HERE = os.path.dirname(__file__)
@@ -62,6 +62,9 @@ for text in ("S → aSa | aa", "S → aSSa | a", "S → SaS | aaa", "S → aaSa 
     have = {len(w) for w in language(grammar(text), 40)}
     assert any(all((k in have) == (k + p in have) for k in range(12, 41 - p)) for p in range(1, 7)), text
 
+is_("S → aSc | X; X → aXb | ε", shape("abc", lambda i, j, k: i == j + k), "abc", 8)
+assert "aaabcc" in language(grammar("S → aSc | X; X → aXb | ε"), 6)
+
 # ── Lesson 2 ────────────────────────────────────────────────────────────────
 catalan = [comb(2 * n, n) // (n + 1) for n in range(6)]
 assert catalan[1:] == [1, 2, 5, 14, 42]
@@ -85,6 +88,10 @@ assert one_tree(g, 9)
 part = lambda i, j, k: (i == j) + (j == k)
 assert {(i, j, k) for i in range(5) for j in range(5) for k in range(5) if part(i, j, k) == 2} == {(n, n, n) for n in range(5)}
 
+levels = grammar("E → T+E | T; T → T-F | F; F → d")
+assert (value(levels, "7-2"), value(levels, "6-3-1"), value(levels, "7-2+6-3-1")) == (5, 2, 7)
+assert equivalent(grammar("E → E+E | E*E | d"), grammar("E → E+T | T; T → T*F | F; F → d")) is None and one_tree(grammar("E → E+T | T; T → T*F | F; F → d"))
+
 # ── Lesson 3 ────────────────────────────────────────────────────────────────
 before = grammar("S → XbX; X → aX | ε")
 after = grammar("S → XbX | bX | Xb | b; X → aX | a")
@@ -99,6 +106,14 @@ for n in range(1, 8):
 for n in range(1, 6):
     assert steps_of(trees(grammar("S → aSB | aB; B → b"), "a" * n + "b" * n)[0]) == 2 * n
 assert 2 * 15 - 1 == 29
+
+# height: a string of length n has CNF trees from the smallest h with 2^(h-1) ≥ n up to n
+for n in range(1, 10):
+    tall = {height(t) for t in trees(grammar("S → SS | a"), "a" * n, 5000)}
+    assert max(tall) == n and min(tall) == next(h for h in range(1, 9) if 2 ** (h - 1) >= n)
+assert next(h for h in range(1, 9) if 2 ** (h - 1) >= 20) == 6
+g = grammar("S → aA | b; A → Sc | B; B → bB")
+assert is_infinite(g) and {"b", "abc", "aabcc"} == language(g, 5)
 
 # ── Lesson 4 ────────────────────────────────────────────────────────────────
 g = grammar("S → AB | SC; A → a; B → b; C → AB | c")

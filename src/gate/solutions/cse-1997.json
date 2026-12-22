@@ -331,7 +331,8 @@
       "pitfalls": [
         "Precedence is a separate matter: ⊙ (deeper in the grammar) binds tighter than ⊕."
       ],
-      "verification": "Deriving $id\\oplus id\\oplus id$ forces $X\\Rightarrow X\\oplus Y\\Rightarrow X\\oplus Y\\oplus Y$, grouping the left pair first."
+      "verification": "Deriving $id\\oplus id\\oplus id$ forces $X\\Rightarrow X\\oplus Y\\Rightarrow X\\oplus Y\\oplus Y$, grouping the left pair first.",
+      "shortcut": "See where the variable comes back. In `X ⊕ Y` it is on the left of ⊕, so ⊕ groups from the left. In `Z ⊙ Y` the Y is on the right of ⊙, so ⊙ groups from the right. Mark A.\n\n- **Works when:** the variable comes back on one side only.\n- **Fails when:** it comes back on both sides, as in `X → X ⊕ X`. Then the grammar fixes no grouping."
     },
     "cse-1997-a-7": {
       "approach": "In the shunting-yard conversion, operands go straight to the output; only operators must wait until precedence decides their order, so one operator stack suffices.",
@@ -3390,7 +3391,8 @@
       "pitfalls": [
         "Answering $i=m$ and $j=k$ — that misses strings such as $bccd$ ($i=1,j=2,k=1,m=0$)."
       ],
-      "verification": "$bccd$: $a=0,p=1,q=1,r=0$ derives it, and $1+1=2+0$ ✓. $bbccdd$ ($i=j=k=2$, $m=0$): $4\\ne2$, and it cannot be derived."
+      "verification": "$bccd$: $a=0,p=1,q=1,r=0$ derives it, and $1+1=2+0$ ✓. $bbccdd$ ($i=j=k=2$, $m=0$): $4\\ne2$, and it cannot be derived.",
+      "shortcut": "Put the letters in two groups, {b, d} and {c, e}. Every rule writes one letter from each group. So the groups stay equal: $i + k = j + m$.\n\n- **Works when:** one split into two groups fits every rule.\n- **Fails when:** one rule takes both letters from the same group. With `S → bSd` the grammar makes `bd`: 2 against 0."
     },
     "cse-1997-a-55-b": {
       "approach": "Two parse trees exist when the same $(i,j,k,m)$ comes from two parameter tuples $(a,p,q,r)$. Find the smallest string for which two values of $a$ are possible.",
@@ -3419,7 +3421,8 @@
       "pitfalls": [
         "Proposing $be$ — it has only the derivation $S\\Rightarrow bSe$ with $PQR\\Rightarrow\\varepsilon$."
       ],
-      "verification": "Checked every string of length ≤ 2 in the language: each has exactly one parameter tuple."
+      "verification": "Checked every string of length ≤ 2 in the language: each has exactly one parameter tuple.",
+      "shortcut": "There are two ways to pair the letters: b with c and d with e, or b with e and c with d. Both need b, c, d and e. One of each is the shortest: `bcde`.\n\n- **Works when:** the two trees come from two pairings of the same letters.\n- **Fails when:** a letter is missing. `bbce` has four letters too, but only one pairing."
     },
     "cse-1997-b-56-a": {
       "approach": "Each insertion misses bucket 1 with probability $(n-1)/n$, independently of the others.",

@@ -1,0 +1,15 @@
+{
+  "kind": "grammar",
+  "view": "cyk",
+  "title": "Ten cells for four symbols",
+  "hint": "Choose the longer string: fifteen cells.",
+  "rules": [
+    "S → SS | AB",
+    "A → a",
+    "B → b | BB"
+  ],
+  "tries": [
+    "abab",
+    "ababb"
+  ]
+}

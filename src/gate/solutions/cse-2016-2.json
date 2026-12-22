@@ -3148,7 +3148,8 @@
       "pitfalls": [
         "Rejecting G2 because it is left-recursive — that matters for top-down parsing, not for the language generated."
       ],
-      "verification": "Both grammars also derive the 1-D case int id [ num ] ; and cannot derive a declaration with zero dimensions."
+      "verification": "Both grammars also derive the 1-D case int id [ num ] ; and cannot derive a declaration with zero dimensions.",
+      "shortcut": "Ask what one more E adds. In G1 it adds `[ num ]` at the end, in G2 also. Then test the smallest case, one dimension: both make `int id [ num ] ;`. So both are right. Mark A.\n\n- **Works when:** each repeating rule adds exactly one dimension.\n- **Fails when:** E can vanish. With `E → ε` in G2, `int id ;` has no dimension, and G2 is wrong."
     },
     "cse-2016-2-cs-47": {
       "approach": "Simulate preemptive SRTF, re-deciding at every arrival, then TAT = completion − arrival.",
