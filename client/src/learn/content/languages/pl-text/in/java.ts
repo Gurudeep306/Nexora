@@ -187,6 +187,7 @@ public class Main {
     }
 }
 `,
+      line: 3,
       kind: 'wrong',
       shows: '66\n',
       why: 'A character plus a number is a number, 66. Turn it back into a char.',
@@ -208,6 +209,7 @@ public class Main {
     }
 }
 `,
+      line: 4,
       kind: 'wrong',
       shows: '2\n',
       why: 'length() counts pieces of 2 bytes, and an emoji needs two. codePointCount counts characters.',
@@ -229,6 +231,7 @@ public class Main {
     }
 }
 `,
+      line: 3,
       kind: 'wrong',
       shows: 'D:\notes\n',
       why: '\\n is a new line, even in the middle of a path. Type the backslash twice.',
@@ -249,6 +252,7 @@ public class Main {
     }
 }
 `,
+      line: 3,
       kind: 'wrong',
       shows: 'Total: 34\n',
       why: 'From left to right: text plus 3 is text, and then 4 is joined on. Put the sum in brackets.',
@@ -271,6 +275,7 @@ public class Main {
     }
 }
 `,
+      line: 5,
       kind: 'wrong',
       shows: 'false\n',
       why: '== asks whether both are the same object. equals compares the letters.',
@@ -311,55 +316,86 @@ public class Main {
   makes: {
     twice: {
       starter: prog`
+import java.util.Scanner;
+
 public class Main {
     public static void main(String[] args) {
-        char d = '7';
+        // This part reads d.
+        Scanner in = new Scanner(System.in);
+        char d = in.next().charAt(0);
+
         System.out.println(d * 2);
     }
 }
 `,
+      idiom: '`d - \'0\'` is common; `Character.getNumericValue(d)` says what it means.',
     },
     room: {
       starter: prog`
+import java.util.Scanner;
+
 public class Main {
     public static void main(String[] args) {
-        String s = "नमस्ते";
+        // This part reads s.
+        Scanner in = new Scanner(System.in);
+        String s = in.nextLine();
+
         int left = 20;
         System.out.println(s + " " + left);
     }
 }
 `,
+      idiom: 'Always name the encoding: `getBytes(StandardCharsets.UTF_8)`.',
     },
     quoted: {
       starter: prog`
+import java.util.Scanner;
+
 public class Main {
     public static void main(String[] args) {
-        System.out.println("C: temp");
+        // This part reads name.
+        Scanner in = new Scanner(System.in);
+        String name = in.nextLine();
+
+        System.out.println(name);
     }
 }
 `,
+      idiom: '`Path.of("C:", name)` builds a path without a backslash of your own.',
     },
     report: {
       starter: prog`
+import java.util.Scanner;
+
 public class Main {
     public static void main(String[] args) {
-        String name = "Asha";
-        int right = 37;
-        int total = 40;
-        System.out.println(name + " " + right + " " + total);
+        // This part reads name, right and total.
+        Scanner in = new Scanner(System.in);
+        String name = in.next();
+        int right = in.nextInt();
+        int total = in.nextInt();
+
+        System.out.println(name);
     }
 }
 `,
+      idiom: '`"%s scored %d of %d".formatted(name, right, total)` keeps the sentence in one piece.',
     },
     hat: {
       starter: prog`
+import java.util.Scanner;
+
 public class Main {
     public static void main(String[] args) {
-        String s = "cat";
+        // This part reads s.
+        Scanner in = new Scanner(System.in);
+        String s = in.nextLine();
+
         System.out.println(s);
     }
 }
 `,
+      idiom: 'For many changes, `StringBuilder` has `setCharAt`, and changes in place.',
     },
   },
   questions: {

@@ -196,6 +196,7 @@ int main(void) {
     return 0;
 }
 `,
+      line: 4,
       kind: 'wrong',
       shows: '8\n',
       why: 'A 0 in front switches to base 8, where 10 means eight. Leave the 0 out.',
@@ -220,6 +221,7 @@ int main(void) {
     return 0;
 }
 `,
+      line: 5,
       kind: 'wrong',
       shows: '0\n',
       why: '== goes before &, so it asks whether 1 equals 0, and combines that "no" with n. Put brackets around n & 1.',
@@ -243,6 +245,7 @@ int main(void) {
     return 0;
 }
 `,
+      line: 4,
       kind: 'wrong',
       shows: '16\n',
       why: '+ goes before <<, so the bit slides 4 places. Put brackets around the shift.',
@@ -268,6 +271,7 @@ int main(void) {
     return 0;
 }
 `,
+      line: [5, 6],
       kind: 'wrong',
       shows: '5\n',
       why: 'Adding 2 to a row that already has it carries over into the next switch. | leaves a switch that is on alone.',
@@ -294,6 +298,7 @@ int main(void) {
     return 0;
 }
 `,
+      line: 5,
       kind: 'wrong',
       shows: '2580\n',
       why: 'Red is still there, in front of green. & 0xFF keeps only the last 8 bits.',
@@ -337,57 +342,76 @@ int main(void) {
 #include <stdio.h>
 
 int main(void) {
-    int lamps = 100101;
-    printf("%d\n", lamps);
+    // This part reads today.
+    int today;
+    scanf("%d", &today);
+
+    int code = 100101;
+    printf("%d\n", code + today);
     return 0;
 }
 `,
+      idiom: 'Bits are written in hex: one digit for every four, so `0x25`.',
     },
     changed: {
       starter: prog`
 #include <stdio.h>
 
 int main(void) {
-    int before = 29;
-    int after = 23;
+    // This part reads before and after.
+    int before, after;
+    scanf("%d %d", &before, &after);
+
     printf("%d\n", before & after);
     return 0;
 }
 `,
+      idiom: '`^` is the usual way to ask what changed. An answer of 0 means: nothing.',
     },
     power: {
       starter: prog`
 #include <stdio.h>
 
 int main(void) {
-    printf("%d\n", 1 << 5);
+    // This part reads n.
+    int n;
+    scanf("%d", &n);
+
+    printf("%d\n", n);
     return 0;
 }
 `,
+      idiom: '`1 << n` is the usual way. From 31 places on, start with `1LL`.',
     },
     'switch-off': {
       starter: prog`
 #include <stdio.h>
 
 int main(void) {
-    int lights = 13;
+    // This part reads lights.
+    int lights;
+    scanf("%d", &lights);
+
     printf("%d\n", lights);
     return 0;
 }
 `,
+      idiom: 'With a name for the mask it reads like a sentence: `lights & ~KITCHEN`.',
     },
     pack: {
       starter: prog`
 #include <stdio.h>
 
 int main(void) {
-    int r = 255;
-    int g = 136;
-    int b = 0;
-    printf("%d\n", r + g + b);
+    // This part reads r, g and b.
+    int r, g, b;
+    scanf("%d %d %d", &r, &g, &b);
+
+    printf("%d\n", r | g | b);
     return 0;
 }
 `,
+      idiom: 'To see the parts again, print in hex: `%06X` shows FF8800.',
     },
   },
   questions: {

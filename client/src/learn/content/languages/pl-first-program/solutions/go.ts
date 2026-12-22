@@ -51,7 +51,11 @@ package main
 import "fmt"
 
 func main() {
-	fmt.Println("Change:", 100 - (30 + 20))
+	// This part reads paid, first and second.
+	var paid, first, second int
+	fmt.Scan(&paid, &first, &second)
+
+	fmt.Println("Change:", paid-(first+second))
 }
 `,
 }

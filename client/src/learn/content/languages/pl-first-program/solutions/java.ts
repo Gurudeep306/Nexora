@@ -38,9 +38,17 @@ public class Main {
 }
 `,
   'fix-change': prog`
+import java.util.Scanner;
+
 public class Main {
     public static void main(String[] args) {
-        System.out.println("Change: " + (100 - (30 + 20)));
+        // This part reads paid, first and second.
+        Scanner in = new Scanner(System.in);
+        int paid = in.nextInt();
+        int first = in.nextInt();
+        int second = in.nextInt();
+
+        System.out.println("Change: " + (paid - (first + second)));
     }
 }
 `,

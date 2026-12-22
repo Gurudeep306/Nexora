@@ -9,9 +9,8 @@ const chars: Page = {
   id: 'chars',
   title: 'Letters are numbers',
   summary: 'How a letter is stored, and how to get the next one.',
-  minutes: 8,
   blocks: [
-    { t: 'viz', algo: 'pl-text-codes', caption: 'Type your own word and watch its numbers.' },
+    { t: 'viz', algo: 'pl-text-codes', caption: 'Type your own word, in English letters and digits. The next page has all the others.' },
     { t: 'syntax', id: 'code', title: 'The number behind a letter' },
     { t: 'md', md: 'The letters stand in order, and so do the digits: the character 7 comes 7 places after the character 0.' },
     {
@@ -26,9 +25,18 @@ const chars: Page = {
       t: 'make',
       id: 'twice',
       title: 'Twice seven',
-      task: '`d` holds the *character* 7. Print twice its value, as a number: `14`.',
-      tests: [{ input: '', output: '14\n' }],
-      hints: ['Run it first. Which number does the computer see behind the character 7?', 'You need the value 7, not the code 55 and not the text.', 'The digits stand in order from 0. In C, C++, Java, Go and Rust, take away the character 0. In Python and JavaScript, turn the text into a number.'],
+      task: '`d` holds a digit as a *character*. Print twice its value, as a number: `14` for 7.',
+      tests: [
+        { input: '7\n', output: '14\n' },
+        { input: '0\n', output: '0\n' },
+        { input: '9\n', output: '18\n' },
+      ],
+      hints: ['Run it first. Which number does the computer see behind the character 7?', 'You need the value 7, not the code 55 and not the text.', 'The digits stand in order from 0: how far is `d` from the character 0? Some languages read the number for you: see the bridge below.'],
+      slips: [
+        { id: 'code', out: ['110\n', '96\n', '114\n'], say: 'You doubled the code of the character. Turn it into its value first.' },
+        { id: 'once', out: ['7\n', '0\n', '9\n'], say: 'That is the value itself. Print twice as much.' },
+        { id: 'glued', out: ['77\n', '00\n', '99\n'], say: 'That is the text twice, side by side. Turn it into a number first.', langs: ['python', 'js'] },
+      ],
     },
     {
       t: 'bridge',
@@ -60,7 +68,6 @@ const unicode: Page = {
   id: 'unicode',
   title: 'Every language in the world',
   summary: 'What नमस्ते and an emoji look like in memory, and why their length surprises you.',
-  minutes: 9,
   blocks: [
     { t: 'viz', algo: 'pl-text-utf8', caption: 'UTF-8 uses one byte for English letters and up to four for the rest.' },
     { t: 'syntax', id: 'length', title: 'Ask for the length' },
@@ -71,9 +78,18 @@ const unicode: Page = {
       t: 'make',
       id: 'room',
       title: 'Room for more',
-      task: 'A message has room for 20 **bytes**. Work out how many are left after `नमस्ते`, and print the text and the number: `नमस्ते 2`.',
-      tests: [{ input: '', output: 'नमस्ते 2\n' }],
+      task: 'A message has room for 20 **bytes**. Print the text and how many bytes are left: `नमस्ते 2`.',
+      tests: [
+        { input: 'नमस्ते\n', output: 'नमस्ते 2\n' },
+        { input: 'hello\n', output: 'hello 15\n' },
+        { input: 'café\n', output: 'café 15\n' },
+      ],
       hints: ['How many bytes does the text take? Not characters: bytes.', 'The syntax card "Count the bytes" shows how your language does it.', 'Take that number away from 20.'],
+      slips: [
+        { id: 'letters', out: ['नमस्ते 14\n', 'hello 15\n', 'café 16\n'], say: 'You counted characters. The question is about bytes.', langs: ['java', 'python', 'js', 'go', 'rust'] },
+        { id: 'used', out: ['नमस्ते 18\n', 'hello 5\n', 'café 5\n'], say: 'That is how much the text uses. Take it away from 20.' },
+        { id: 'below', out: ['नमस्ते -2\n', 'hello -15\n', 'café -15\n'], say: 'Below zero: the two numbers changed places.' },
+      ],
     },
     {
       t: 'bridge',
@@ -103,7 +119,6 @@ const literals: Page = {
   id: 'literals',
   title: 'Quotes and backslashes',
   summary: 'How to put a quote, a tab or a file path inside a text.',
-  minutes: 7,
   blocks: [
     { t: 'viz', algo: 'pl-text-escape', caption: 'A backslash and the character after it are kept as one.' },
     { t: 'syntax', id: 'escape', title: 'A path in a text' },
@@ -113,9 +128,17 @@ const literals: Page = {
       t: 'make',
       id: 'quoted',
       title: 'A path in quotes',
-      task: 'Print the path with its backslash, and with the double quotes around it.',
-      tests: [{ input: '', output: '"C:\\temp"\n' }],
-      hints: ['Two things need a backslash in front: the quote and the backslash itself.', 'Each quote you want to see is typed as \\".', 'The backslash you want to see is typed twice.'],
+      task: 'Print the path of the folder that comes in, with its backslash and with the quotes: `"C:\\temp"` for temp.',
+      tests: [
+        { input: 'temp\n', output: '"C:\\temp"\n' },
+        { input: 'notes\n', output: '"C:\\notes"\n' },
+        { input: 'new\n', output: '"C:\\new"\n' },
+      ],
+      hints: ['Two things need a backslash in front: the quote and the backslash itself.', 'Each quote you want to see is typed as \\".', 'Start the text with \\"C:\\\\ and end it with \\".'],
+      slips: [
+        { id: 'bare', out: ['C:\\temp\n', 'C:\\notes\n', 'C:\\new\n'], say: 'The path is right. The quotes around it are missing.' },
+        { id: 'joined', out: ['"C:temp"\n', '"C:notes"\n', '"C:new"\n'], say: 'The backslash is gone. To see one, type two.' },
+      ],
     },
     {
       t: 'bridge',
@@ -146,7 +169,6 @@ const joining: Page = {
   id: 'joining',
   title: 'Put pieces together',
   summary: 'Join texts, and drop numbers into them.',
-  minutes: 9,
   blocks: [
     { t: 'viz', algo: 'pl-text-join', caption: 'A number has to become text before it can be joined to one.' },
     { t: 'syntax', id: 'template', title: 'A text with gaps' },
@@ -157,9 +179,17 @@ const joining: Page = {
       t: 'make',
       id: 'report',
       title: 'A line of a report',
-      task: 'Use the three variables to print `Asha scored 37 of 40`.',
-      tests: [{ input: '', output: 'Asha scored 37 of 40\n' }],
+      task: 'Use the three variables to print a line of a report: `Asha scored 37 of 40`.',
+      tests: [
+        { input: 'Asha 37 40\n', output: 'Asha scored 37 of 40\n' },
+        { input: 'Kabir 8 10\n', output: 'Kabir scored 8 of 10\n' },
+        { input: 'Zoya 25 30\n', output: 'Zoya scored 25 of 30\n' },
+      ],
       hints: ['Write the sentence, with a gap for each variable.', 'Mind the spaces around the words.', 'The syntax card shows a text with two gaps. You need three.'],
+      slips: [
+        { id: 'glued', out: ['Ashascored37of40\n', 'Kabirscored8of10\n', 'Zoyascored25of30\n'], say: 'The spaces are part of the text too. Put them around the words.' },
+        { id: 'swapped', out: ['Asha scored 40 of 37\n', 'Kabir scored 10 of 8\n', 'Zoya scored 30 of 25\n'], say: 'Two gaps changed places: the larger number is the total.' },
+      ],
     },
     {
       t: 'bridge',
@@ -189,7 +219,6 @@ const changing: Page = {
   id: 'changing',
   title: 'Change and compare',
   summary: 'Can a text change? And when are two texts the same?',
-  minutes: 9,
   blocks: [
     { t: 'viz', algo: 'pl-text-change', caption: 'In Java, Python, JavaScript and Go a text never changes. In C, C++ and Rust your own can.' },
     { t: 'syntax', id: 'equal', title: 'Are they the same?' },
@@ -204,9 +233,17 @@ const changing: Page = {
       t: 'make',
       id: 'hat',
       title: 'From cat to hat',
-      task: 'Change the first letter of the text and print the result: `hat`.',
-      tests: [{ input: '', output: 'hat\n' }],
+      task: 'Change the first letter of the text to h and print the result: cat becomes `hat`.',
+      tests: [
+        { input: 'cat\n', output: 'hat\n' },
+        { input: 'mat\n', output: 'hat\n' },
+        { input: 'big\n', output: 'hig\n' },
+      ],
       hints: ['Counting starts at 0, so the first letter is at place 0.', 'The animation turns cat into bat. What would you change in its program?', 'Can your text change? Then store a new first letter. If not, join `h` and the rest into a new text.'],
+      slips: [
+        { id: 'kept', out: ['hcat\n', 'hmat\n', 'hbig\n'], say: 'The old first letter is still there. It has to go.' },
+        { id: 'second', out: ['cht\n', 'mht\n', 'bhg\n'], say: 'Counting starts at 0. You changed place 1.' },
+      ],
     },
     {
       t: 'bridge',

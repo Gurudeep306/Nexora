@@ -20,8 +20,8 @@ std::cout << bags << " " << left << "\n";   // @print
     'pl-num-stored': prog`
 double a = 0.1;   // @a
 double b = 0.2;   // @b
-double sum = a + b;   // @sum
-std::cout << sum == 0.3 << "\n";   // @want,compare
+double total = a + b;   // @sum
+std::cout << (total == 0.3) << "\n";   // @want,compare
 `,
     'pl-num-order': prog`
 std::cout << 2 + 3 * 4 << "\n";   // @plain,times,plus
@@ -195,6 +195,7 @@ int main() {
     std::cout << a * a << "\n";
 }
 `,
+      line: [4, 5],
       kind: 'wrong',
       shows: '-1794967296\n',
       why: 'The answer, 2500000000, doesn\'t fit in an int. In C++ this is undefined; most computers print a number like this one. Use long long.',
@@ -216,6 +217,7 @@ int main() {
     std::cout << 7 / 2 << "\n";
 }
 `,
+      line: 4,
       kind: 'wrong',
       shows: '3\n',
       why: 'Both numbers are whole, so the answer is whole too, and .5 is thrown away. Give the numbers a decimal point.',
@@ -238,6 +240,7 @@ int main() {
     std::cout << std::setprecision(17) << price * 3 << "\n";
 }
 `,
+      line: [5, 6],
       kind: 'wrong',
       shows: '3.3000000000000003\n',
       why: '1.1 can\'t be stored exactly, and multiplying makes the tiny error visible. Count money in paise, as whole numbers.',
@@ -259,6 +262,7 @@ int main() {
     std::cout << (5 ^ 2) << "\n";
 }
 `,
+      line: 4,
       kind: 'wrong',
       shows: '7\n',
       why: '^ looks like a power sign, but it combines bits. To square a number, multiply it by itself.',
@@ -276,10 +280,11 @@ int main() {
 #include <iostream>
 
 int main() {
-    int sum = 145;
-    std::cout << static_cast<double>(sum / 2) << "\n";
+    int total = 145;
+    std::cout << static_cast<double>(total / 2) << "\n";
 }
 `,
+      line: 5,
       kind: 'wrong',
       shows: '72\n',
       why: 'The whole division ran first and had already lost the .5. Convert first, then divide.',
@@ -287,8 +292,8 @@ int main() {
 #include <iostream>
 
 int main() {
-    int sum = 145;
-    std::cout << static_cast<double>(sum) / 2 << "\n";
+    int total = 145;
+    std::cout << static_cast<double>(total) / 2 << "\n";
 }
 `,
       out: '72.5\n',
@@ -323,55 +328,71 @@ int main() {
 #include <iostream>
 
 int main() {
-    int seconds = 365 * 24 * 60 * 60;
+    // This part reads days.
+    int days;
+    std::cin >> days;
+
+    int seconds = days * 24 * 60 * 60;
     std::cout << seconds << "\n";
 }
 `,
+      idiom: 'For an exact size, C++ programmers write `std::int64_t` from `<cstdint>`.',
     },
     hours: {
       starter: prog`
 #include <iostream>
 
 int main() {
-    int minutes = 500;
+    // This part reads minutes.
+    int minutes;
+    std::cin >> minutes;
+
     std::cout << minutes << "\n";
 }
 `,
+      idiom: '`/` and `%` side by side, just like this. Compilers work out both in one step.',
     },
     average: {
       starter: prog`
-#include <iomanip>
 #include <iostream>
 
 int main() {
-    double a = 70.0;
-    double b = 85.0;
-    double c = 92.0;
+    // This part reads a, b and c.
+    double a, b, c;
+    std::cin >> a >> b >> c;
+
     std::cout << a + b + c << "\n";
 }
 `,
+      idiom: 'Round only when you print. Keep the full value for every sum that follows.',
     },
     'two-orders': {
       starter: prog`
 #include <iostream>
 
 int main() {
-    int price = 40;
-    int delivery = 25;
+    // This part reads price and delivery.
+    int price, delivery;
+    std::cin >> price >> delivery;
+
     std::cout << price * 3 + delivery * 2 << "\n";
 }
 `,
+      idiom: 'Give the order a name first, `order = price * 3 + delivery`, then print `order * 2`. No brackets needed.',
     },
     percent: {
       starter: prog`
 #include <iostream>
 
 int main() {
-    int right = 45;
-    int total = 60;
+    // This part reads right and total.
+    int right, total;
+    std::cin >> right >> total;
+
     std::cout << right / total << "\n";
 }
 `,
+      idiom: 'Multiplying first is the usual trick: no decimal type needed.',
     },
   },
   questions: {

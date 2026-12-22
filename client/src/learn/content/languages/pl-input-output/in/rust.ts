@@ -200,13 +200,14 @@ fn main() {
     judge: {
       code: prog`
 fn main() {
-    println!("{}", "Your name?");
+    println!("Your name?");
     let mut name = String::new();
     std::io::stdin().read_line(&mut name).unwrap();
     let name = name.trim_end();
     println!("Hello, {}!", name);
 }
 `,
+      line: 2,
       kind: 'wrong',
       shows: 'Your name?\nHello, Asha!\n',
       why: 'A judge gives the input and compares everything you print. "Your name?" was not asked for, so the answer counts as wrong.',
@@ -228,6 +229,7 @@ fn main() {
     println!("Hello, {}!", name);
 }
 `,
+      line: [3, 4],
       kind: 'wrong',
       shows: 'Hello, Asha Rao\n!\n',
       why: 'The line end was read too, so the ! landed on a new line. Cut it off.',
@@ -252,6 +254,7 @@ fn main() {
     println!("{}", a + b);
 }
 `,
+      line: [5, 6],
       kind: 'compile',
       shows: 'error[E0369]: cannot add `&str` to `&str`\n --> main.rs:7:22\n  |\n7 |     println!("{}", a + b);\n  |                    - ^ - &str\n  |                    | |\n  |                    | `+` cannot be used to concatenate two `&str` strings\n  |                    &str\n  |\n  = note: string concatenation requires an owned `String` on the left\nhelp: create an owned `String` from a string reference\n  |\n7 |     println!("{}", a.to_owned() + b);\n  |                     +++++++++++',
       match: 'cannot add',
@@ -276,6 +279,7 @@ fn main() {
     println!("{}", a, b);
 }
 `,
+      line: 4,
       kind: 'compile',
       shows: 'error: argument never used\n --> main.rs:4:23\n  |\n4 |     println!("{}", a, b);\n  |              ----     ^ argument never used\n  |              |\n  |              formatting specifier missing',
       match: 'argument never used',
@@ -323,6 +327,7 @@ fn main() {
     println!("{}", city);
 }
 `,
+      idiom: '`trim_end()` right after the read, under the same name: a habit worth copying.',
     },
     surname: {
       starter: prog`
@@ -336,6 +341,7 @@ fn main() {
     println!("{} {}", first, last);
 }
 `,
+      idiom: 'Names such as `first` and `last` make the print line easy to check.',
     },
     area: {
       starter: prog`
@@ -345,15 +351,24 @@ fn main() {
     println!("{}", width * height);
 }
 `,
+      idiom: '`split_whitespace` and `parse` always go together like this.',
     },
     column: {
       starter: prog`
 fn main() {
-    println!("{}", 5);
-    println!("{}", 50);
-    println!("{}", 500);
+    // This part reads a, b and c.
+    let text = std::io::read_to_string(std::io::stdin()).unwrap();
+    let mut parts = text.split_whitespace();
+    let a: i32 = parts.next().unwrap().parse().unwrap();
+    let b: i32 = parts.next().unwrap().parse().unwrap();
+    let c: i32 = parts.next().unwrap().parse().unwrap();
+
+    println!("{}", a);
+    println!("{}", b);
+    println!("{}", c);
 }
 `,
+      idiom: 'Numbers go right and texts go left by themselves; `>` and `<` choose.',
     },
     three: {
       starter: prog`
@@ -365,10 +380,10 @@ fn main() {
     let a: i64 = parts.next().unwrap().parse().unwrap();
     let b: i64 = parts.next().unwrap().parse().unwrap();
     let c: i64 = parts.next().unwrap().parse().unwrap();
-    let mut out = std::io::BufWriter::new(std::io::stdout());
-    writeln!(out, "{}", a + b - c).unwrap();
+    // print the sum through a BufWriter
 }
 `,
+      idiom: '`io::stdout().lock()` in the `BufWriter` saves a little more time.',
     },
   },
   questions: {

@@ -52,6 +52,7 @@ export const codes: Algorithm = {
         g.role(1, n, 'dim')
         t.step('end', 'C adds one more number, a 0, so that it can find the end.')
       }
+      t.ask({ q: `Print ${word[0] === ' ' ? 'the space' : word[0]} as a number. What appears?`, answer: String(word[0].charCodeAt(0)), wrong: ['1', 'An error'] })
       g.clear().role(1, 0, 'active')
       t.print(String(word[0].charCodeAt(0)))
       t.step('print', 'Ask for the first character as a number, and you see its code.')
@@ -63,7 +64,7 @@ export const codes: Algorithm = {
 
 const CHARS: [string, string, string[], string][] = [
   ['a', '97', ['61'], 'A plain English letter takes one byte.'],
-  ['é', '233', ['C3', 'A9'], 'An accent: two bytes.'],
+  ['é', '233', ['C3', 'A9'], 'A letter with an accent: two bytes.'],
   ['न', '2344', ['E0', 'A4', 'A8'], 'A letter of Hindi: three bytes.'],
   ['🙂', '128578', ['F0', '9F', '99', '82'], 'An emoji: four bytes.'],
 ]
@@ -90,6 +91,7 @@ export const utf8: Algorithm = {
       g.clear()
       const units = lang === 'java' || lang === 'js'
       const n = lang === 'python' ? 4 : units ? 5 : 10
+      t.ask({ q: 'Four characters, ten bytes. What length does your language give?', answer: String(n), wrong: ['4', '5', '10'].filter((x) => x !== String(n)) })
       t.print(String(n))
       t.step('count', lang === 'python' ? 'Python counts characters: 4.' : units ? 'Your language counts pieces of 2 bytes, and the emoji needs two of them: 5.' : 'Your language counts bytes: 1 + 2 + 3 + 4 is 10.')
     }),
@@ -118,6 +120,7 @@ export const escapes: Algorithm = {
         t.step(step, note)
       }
       go(0, 'a', 'plain', 'An ordinary letter is kept as it is.')
+      t.ask({ q: 'Next come a backslash and a t. How many characters are kept?', answer: '1', wrong: ['2', '0'] })
       go(2, 'tab', 'pair', 'A backslash changes the meaning of the next character. Together they are one tab.')
       go(4, '"', 'pair', 'Alone, this quote would end the text. With a backslash it is just a quote.')
       go(5, 'b', 'plain', 'Another ordinary letter.')
@@ -145,6 +148,8 @@ export const joining: Algorithm = {
       g.clear().set(1, 0, 92)
       g.role(1, 0, 'active')
       t.step('number', 'And a number. The two are stored in different ways.')
+      const glues = lang === 'java' || lang === 'js'
+      t.ask({ q: 'Can a text and the number 92 be joined as they are?', answer: glues ? 'Yes, + makes 92 a text' : 'No, 92 must become text', wrong: [glues ? 'No, 92 must become text' : 'Yes, + makes 92 a text', 'Yes, and they are added up'] })
       g.clear().set(2, 0, q('92'))
       g.role(2, 0, 'active').arrow([1, 0], [2, 0])
       t.step('convert', lang === 'java' || lang === 'js' ? '+ next to a text turns the number into the characters 9 and 2 for you.' : 'First the number becomes two characters, 9 and 2.')
@@ -170,6 +175,7 @@ export const change: Algorithm = {
       const inPlace = lang === 'c' || lang === 'cpp' || lang === 'rust'
       const g = t.grid('texts', inPlace ? [['c', 'a', 't']] : [['c', 'a', 't'], ['', '', '']], { rowLabels: inPlace ? ['s'] : ['s', 't'] })
       t.step('start', 's holds three letters.')
+      t.ask({ q: 'The c should become a b. Can s itself change?', answer: inPlace ? 'Yes, right where it is' : 'No, a new text is made', wrong: [inPlace ? 'No, a new text is made' : 'Yes, right where it is', 'Only if it gets longer'] })
       if (inPlace) {
         g.set(0, 0, 'b')
         g.role(0, 0, 'active')

@@ -15,21 +15,21 @@ package main
 
 import "fmt"
 
-func main() {   // @start
-	fmt.Println("NexoraGuru Express")   // @s1
-	fmt.Println("From: Pune")   // @s2
-	fmt.Println("To: Mumbai")   // @s3
-}   // @end
+func main() { // @start
+	fmt.Println("NexoraGuru Express") // @s1
+	fmt.Println("From: Pune")         // @s2
+	fmt.Println("To: Mumbai")         // @s3
+} // @end
 `,
     'pl-print-cursor': prog`
 package main
 
 import "fmt"
 
-func main() {   // @start
-	fmt.Print("Go")   // @a
-	fmt.Println("al")   // @b,nl
-	fmt.Println("2-1")   // @c,end
+func main() { // @start
+	fmt.Print("Go")    // @a
+	fmt.Println("al")  // @b,nl
+	fmt.Println("2-1") // @c,end
 }
 `,
     'pl-skip-comments': prog`
@@ -37,10 +37,10 @@ package main
 
 import "fmt"
 
-func main() {   // @start
-	fmt.Println("Pune")   // @s1
+func main() { // @start
+	fmt.Println("Pune") // @s1
 	// fmt.Println("Lonavala") @s2
-	fmt.Println("Mumbai")  // last stop @s3,note
+	fmt.Println("Mumbai") // last stop @s3,note
 }
 `,
     'pl-three-gates': prog`
@@ -195,7 +195,7 @@ import "fmt"
 func main() {
 	fmt.Println("Pune")
 	// fmt.Println("Lonavala")
-	fmt.Println("Mumbai")  // last stop
+	fmt.Println("Mumbai") // last stop
 }
 `,
       out: 'Pune\nMumbai\n',
@@ -207,7 +207,7 @@ package main
 import "fmt"
 
 func main() {
-	fmt.Println("Change:", 100 - 30 + 20)
+	fmt.Println("Change:", 100-30+20)
 }
 `,
       out: 'Change: 90\n',
@@ -225,6 +225,7 @@ func main() {
 	fmt.Prinltn("end")
 }
 `,
+      line: 7,
       kind: 'compile',
       shows: './main.go:7:6: undefined: fmt.Prinltn',
       match: 'undefined: fmt.Prinltn',
@@ -251,6 +252,7 @@ func main() {
 	fmt.Println("From: Pune)
 }
 `,
+      line: 6,
       kind: 'compile',
       shows: './main.go:6:26: newline in string\n./main.go:6:26: syntax error: unexpected newline in argument list; possibly missing comma or )',
       match: 'newline in string',
@@ -276,6 +278,7 @@ func main() {
 	fmt.Println("She said "go"")
 }
 `,
+      line: 6,
       kind: 'compile',
       shows: './main.go:6:25: syntax error: unexpected keyword go in argument list; possibly missing comma or )',
       match: 'syntax error',
@@ -303,6 +306,7 @@ func main()
 	fmt.Println("Mumbai")
 }
 `,
+      line: [5, 6],
       kind: 'compile',
       shows: './main.go:6:1: syntax error: unexpected semicolon or newline before {',
       match: 'syntax error',
@@ -330,6 +334,7 @@ func main() {
 	fmt.Println(totl)
 }
 `,
+      line: 7,
       kind: 'compile',
       shows: './main.go:6:2: declared and not used: total\n./main.go:7:14: undefined: totl',
       match: 'undefined: totl',
@@ -371,7 +376,8 @@ func main() {
     },
   },
   makes: {
-    'two-lines': { starter: prog`
+    'two-lines': {
+      starter: prog`
 package main
 
 import "fmt"
@@ -380,8 +386,11 @@ func main() {
 	fmt.Println("I can code")
 	// your code here
 }
-` },
-    board: { starter: prog`
+`,
+      idiom: 'One `fmt.Println` for each line of output.',
+    },
+    board: {
+      starter: prog`
 package main
 
 import "fmt"
@@ -389,8 +398,11 @@ import "fmt"
 func main() {
 	fmt.Println() // your code here
 }
-` },
-    'marks-table': { starter: prog`
+`,
+      idiom: 'For several lines at once, a text in back quotes keeps them as you typed them.',
+    },
+    'marks-table': {
+      starter: prog`
 package main
 
 import "fmt"
@@ -399,8 +411,11 @@ func main() {
 	fmt.Println("Name Marks")
 	// your code here
 }
-` },
-    quiet: { starter: prog`
+`,
+      idiom: 'A text in back quotes needs no backslash: write the quotes as they are.',
+    },
+    quiet: {
+      starter: prog`
 package main
 
 import "fmt"
@@ -410,16 +425,25 @@ func main() {
 	fmt.Println("debug: step 2")
 	fmt.Println("Goodbye")
 }
-` },
-    'fix-change': { starter: prog`
+`,
+      idiom: 'Switch a line off while you test. Before you share the program, delete it.',
+    },
+    'fix-change': {
+      starter: prog`
 package main
 
 import "fmt"
 
 func main() {
-	fmt.Println("Change:", 100 - 30 + 20)
+	// This part reads paid, first and second.
+	var paid, first, second int
+	fmt.Scan(&paid, &first, &second)
+
+	fmt.Println("Change:", paid-first+second)
 }
-` },
+`,
+      idiom: '`paid - first - second` is right too. Choose the one that reads like your thought.',
+    },
   },
   questions: {
     'pf-runs-when': { answer: 0, explain: 'Every name is checked before the program starts, whether or not its line would run.' },

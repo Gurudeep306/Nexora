@@ -35,6 +35,7 @@ println!("{}", SEATS);   // @end
 let best_score = 92;   // @good
 let 2nd_score = 85;   // @digit
 let best score = 92;   // @space
+let return = 90;   // @kept
 `,
   },
   syntax: {
@@ -164,20 +165,20 @@ fn main() {
     'one-place': {
       code: prog`
 fn main() {
-    const PRICE: i32 = 40;
+    const PRICE: i32 = 50;
     println!("{}", PRICE * 2);
     println!("{}", PRICE * 5);
 }
 `,
-      out: '80\n200\n',
+      out: '100\n250\n',
     },
     capitals: {
       code: prog`
 fn main() {
-    const MAX: i32 = 100;
-    let max = 64;
-    println!("{}", max);
-    println!("{}", MAX);
+    const SCORE: i32 = 100;
+    let score = 64;
+    println!("{}", score);
+    println!("{}", SCORE);
 }
 `,
       out: '64\n100\n',
@@ -191,6 +192,7 @@ fn main() {
     println!("age");
 }
 `,
+      line: 3,
       kind: 'wrong',
       shows: 'age\n',
       why: 'In quotes, age is just three letters. Without quotes it means the value.',
@@ -212,6 +214,7 @@ fn main() {
     println!("{} {}", a, b);
 }
 `,
+      line: [4, 5],
       kind: 'wrong',
       shows: '9 9\n',
       why: 'The first line overwrites a, so its 5 is gone. The second line copies 9 back into b. Save one value first.',
@@ -234,6 +237,7 @@ fn main() {
     println!("{}", age + 1);
 }
 `,
+      line: 2,
       kind: 'compile',
       shows: 'error[E0308]: mismatched types\n --> main.rs:2:20\n  |\n2 |     let age: i32 = "19";\n  |              ---   ^^^^ expected `i32`, found `&str`\n  |              |\n  |              expected due to this',
       match: 'mismatched types',
@@ -254,6 +258,7 @@ fn main() {
     println!("{}", SEATS);
 }
 `,
+      line: 3,
       kind: 'compile',
       shows: 'error[E0070]: invalid left-hand side of assignment\n --> main.rs:3:11\n  |\n3 |     SEATS = 80;\n  |     ----- ^\n  |     |\n  |     cannot assign to this expression',
       match: 'invalid left-hand side',
@@ -266,24 +271,25 @@ fn main() {
 `,
       out: '72\n',
     },
-    space: {
+    kept: {
       code: prog`
 fn main() {
-    let best score = 92;
-    println!("{}", best);
+    let return = 90;
+    println!("{}", return * 2);
 }
 `,
+      line: [2, 3],
       kind: 'compile',
-      shows: 'error: expected one of `:`, `;`, `=`, `@`, or `|`, found `score`\n --> main.rs:2:14\n  |\n2 |     let best score = 92;\n  |              ^^^^^ expected one of `:`, `;`, `=`, `@`, or `|`',
-      match: 'expected',
-      why: 'A space ends a name, so score is an extra word nobody expected. Write best_score.',
+      shows: 'error: expected identifier, found keyword `return`\n --> main.rs:2:9\n  |\n2 |     let return = 90;\n  |         ^^^^^^ expected identifier, found keyword',
+      match: 'found keyword',
+      why: 'return is one of the language\'s own words, so it can\'t be a name. Write return_fare.',
       fix: prog`
 fn main() {
-    let best_score = 92;
-    println!("{}", best_score);
+    let return_fare = 90;
+    println!("{}", return_fare * 2);
 }
 `,
-      out: '92\n',
+      out: '180\n',
     },
   },
   arrange: {
@@ -291,7 +297,7 @@ fn main() {
       before: 'fn main() {\n    const SEATS: i32 = 40;',
       lines: [
         '    let mut buses = 3;',
-        '    buses = buses + {{1|3|4}};',
+        '    buses += {{1|3|4}};',
         '    println!("{}", SEATS * buses);',
       ],
       after: '}',
@@ -313,50 +319,74 @@ fn main() {
     apples: {
       starter: prog`
 fn main() {
-    let mut apples = 7;
+    // This part reads apples.
+    let text = std::io::read_to_string(std::io::stdin()).unwrap();
+    let apples: i32 = text.trim().parse().unwrap();
+
     println!("{}", apples);
-    // your code here
+    // add 5 to apples, then print it again
 }
 `,
+      idiom: '`apples += 5`: Rust\'s own checker, clippy, asks for this short form.',
     },
     rotate: {
       starter: prog`
 fn main() {
-    let mut a = 1;
-    let mut b = 2;
-    let mut c = 3;
+    // This part reads a, b and c.
+    let text = std::io::read_to_string(std::io::stdin()).unwrap();
+    let mut parts = text.split_whitespace();
+    let a: i32 = parts.next().unwrap().parse().unwrap();
+    let b: i32 = parts.next().unwrap().parse().unwrap();
+    let c: i32 = parts.next().unwrap().parse().unwrap();
+
     // your code here
     println!("{} {} {}", a, b, c);
 }
 `,
+      idiom: '`(a, b, c) = (b, c, a);` does it in one line, with no temp.',
     },
     'half-rupee': {
       starter: prog`
 fn main() {
-    let price = 99;
+    // This part reads price.
+    let text = std::io::read_to_string(std::io::stdin()).unwrap();
+    let price: f64 = text.trim().parse().unwrap();
+
+    // your code here
     println!("{}", price);
 }
 `,
+      idiom: 'The compiler works out `f64` by itself. You could write `let higher: f64`.',
     },
     'bigger-bus': {
       starter: prog`
 fn main() {
     const SEATS: i32 = 40;
+    // This part reads buses.
+    let text = std::io::read_to_string(std::io::stdin()).unwrap();
+    let buses: i32 = text.trim().parse().unwrap();
+
     println!("{}", SEATS);
     println!("{}", SEATS * 2);
-    println!("{}", SEATS * 7);
+    println!("{}", SEATS * buses);
 }
 `,
+      idiom: '`SCREAMING_SNAKE_CASE` is the style for constants; the compiler warns about anything else.',
     },
     room: {
       starter: prog`
 fn main() {
-    let length = 12;
-    let width = 5;
+    // This part reads length and width.
+    let text = std::io::read_to_string(std::io::stdin()).unwrap();
+    let mut parts = text.split_whitespace();
+    let length: i32 = parts.next().unwrap().parse().unwrap();
+    let width: i32 = parts.next().unwrap().parse().unwrap();
+
     println!("{}", length * width);
     // your code here
 }
 `,
+      idiom: 'In a longer program, give the result a name too: `perimeter` says more than the sum does.',
     },
   },
   questions: {

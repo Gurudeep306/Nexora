@@ -178,6 +178,7 @@ fn main() {
     println!("{}", 1 << 3 + 1);
 }
 `,
+      line: 2,
       kind: 'wrong',
       shows: '16\n',
       why: '+ goes before <<, so the bit slides 4 places. Put brackets around the shift.',
@@ -197,14 +198,15 @@ fn main() {
     println!("{}", p);
 }
 `,
+      line: [3, 4],
       kind: 'wrong',
       shows: '5\n',
-      why: 'Adding 2 to a row that already has it carries over into the next switch. | leaves a switch that is on alone.',
+      why: 'Adding 2 to a row that already has it carries over into the next switch. | leaves a switch that is on alone. `p |= 2` is short for `p = p | 2`.',
       fix: prog`
 fn main() {
     let mut p = 1;
-    p = p | 2;
-    p = p | 2;
+    p |= 2;
+    p |= 2;
     println!("{}", p);
 }
 `,
@@ -217,6 +219,7 @@ fn main() {
     println!("{}", color >> 8);
 }
 `,
+      line: 3,
       kind: 'wrong',
       shows: '2580\n',
       why: 'Red is still there, in front of green. & 0xFF keeps only the last 8 bits.',
@@ -231,21 +234,21 @@ fn main() {
   },
   arrange: {
     'take-green': {
-      before: 'fn main() {\n    let mut color = 0x0A1405;',
+      before: 'fn main() {\n    let color = 0x0A1405;',
       lines: [
-        '    color = color >> 8;',
-        '    let green = color & {{0xFF|0x0F|8}};',
+        '    let moved = color >> 8;',
+        '    let green = moved & {{0xFF|0x0F|8}};',
         '    println!("{}", green);',
       ],
       after: '}',
       out: '20\n',
     },
     'on-then-slide': {
-      before: 'fn main() {\n    let mut p = 1;',
+      before: 'fn main() {\n    let p = 1;',
       lines: [
-        '    p = p | {{4|2|8}};',
-        '    p = p << 1;',
-        '    println!("{}", p);',
+        '    let on = p | {{4|2|8}};',
+        '    let moved = on << 1;',
+        '    println!("{}", moved);',
       ],
       after: '}',
       out: '10\n',
@@ -255,44 +258,68 @@ fn main() {
     lamps: {
       starter: prog`
 fn main() {
-    let lamps = 100101;
-    println!("{}", lamps);
+    // This part reads today.
+    let text = std::io::read_to_string(std::io::stdin()).unwrap();
+    let today: i32 = text.trim().parse().unwrap();
+
+    let code = 100101;
+    println!("{}", code + today);
 }
 `,
+      idiom: 'Long rows get a separator: `0b10_0101`.',
     },
     changed: {
       starter: prog`
 fn main() {
-    let before = 29;
-    let after = 23;
+    // This part reads before and after.
+    let text = std::io::read_to_string(std::io::stdin()).unwrap();
+    let mut parts = text.split_whitespace();
+    let before: i32 = parts.next().unwrap().parse().unwrap();
+    let after: i32 = parts.next().unwrap().parse().unwrap();
+
     println!("{}", before & after);
 }
 `,
+      idiom: '`^` is the usual way to ask what changed. An answer of 0 means: nothing.',
     },
     power: {
       starter: prog`
 fn main() {
-    println!("{}", 1 << 5);
+    // This part reads n.
+    let text = std::io::read_to_string(std::io::stdin()).unwrap();
+    let n: i32 = text.trim().parse().unwrap();
+
+    println!("{}", n);
 }
 `,
+      idiom: '`1 << n` for bits; `2_i32.pow(n)` when you mean a sum.',
     },
     'switch-off': {
       starter: prog`
 fn main() {
-    let lights = 13;
+    // This part reads lights.
+    let text = std::io::read_to_string(std::io::stdin()).unwrap();
+    let lights: i32 = text.trim().parse().unwrap();
+
     println!("{}", lights);
 }
 `,
+      idiom: '`!` flips the bits here: Rust has no `~`.',
     },
     pack: {
       starter: prog`
 fn main() {
-    let r = 255;
-    let g = 136;
-    let b = 0;
-    println!("{}", r + g + b);
+    // This part reads r, g and b.
+    let text = std::io::read_to_string(std::io::stdin()).unwrap();
+    let mut parts = text.split_whitespace();
+    let r: i32 = parts.next().unwrap().parse().unwrap();
+    let g: i32 = parts.next().unwrap().parse().unwrap();
+    let b: i32 = parts.next().unwrap().parse().unwrap();
+
+    println!("{}", r | g | b);
 }
 `,
+      idiom: 'To see the parts again, print in hex: `{:06X}` shows FF8800.',
     },
   },
   questions: {

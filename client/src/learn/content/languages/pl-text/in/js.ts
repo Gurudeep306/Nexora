@@ -1,5 +1,5 @@
 import type { LangPack } from '../../pack'
-import { prog } from '../../prog'
+import { BT, prog } from '../../prog'
 
 /* Characters and strings in JavaScript. Outputs and messages are recorded from real runs. */
 const pack: LangPack = {
@@ -161,6 +161,7 @@ console.log(a < b);
       code: prog`
 console.log("A" + 1);
 `,
+      line: 1,
       kind: 'wrong',
       shows: 'A1\n',
       why: '+ joins text here, so you get A and 1 side by side. Go to the code, add, and come back.',
@@ -174,6 +175,7 @@ console.log(String.fromCodePoint("A".codePointAt(0) + 1));
 const s = "🙂";
 console.log(s.length);
 `,
+      line: 2,
       kind: 'wrong',
       shows: '2\n',
       why: 'length counts pieces of 2 bytes, and an emoji needs two. Spreading the text into a list splits it into characters.',
@@ -187,6 +189,7 @@ console.log([...s].length);
       code: prog`
 console.log("D:\notes");
 `,
+      line: 1,
       kind: 'wrong',
       shows: 'D:\notes\n',
       why: '\\n is a new line, even in the middle of a path. Type the backslash twice.',
@@ -199,6 +202,7 @@ console.log("D:\\notes");
       code: prog`
 console.log("Total: " + 3 + 4);
 `,
+      line: 1,
       kind: 'wrong',
       shows: 'Total: 34\n',
       why: 'From left to right: text plus 3 is text, and then 4 is joined on. Put the sum in brackets.',
@@ -213,6 +217,7 @@ let s = "cat";
 s[0] = "b";
 console.log(s);
 `,
+      line: 2,
       kind: 'wrong',
       shows: 'cat\n',
       why: 'A JavaScript text never changes, and the attempt is quietly ignored. Make a new one.',
@@ -246,35 +251,49 @@ console.log(s);
   makes: {
     twice: {
       starter: prog`
-const d = "7";
-console.log(d + d);
+// This part reads d.
+const d = require("fs").readFileSync(0, "utf8").trim();
+
+console.log(d.charCodeAt(0) * 2);
 `,
+      idiom: '`Number(d)` reads one digit or a whole number, just the same.',
     },
     room: {
       starter: prog`
-const s = "नमस्ते";
+// This part reads s.
+const s = require("fs").readFileSync(0, "utf8").trim();
+
 const left = 20;
 console.log(s, left);
 `,
+      idiom: 'In Node you also see `Buffer.byteLength(s)`. `TextEncoder` works in browsers too.',
     },
     quoted: {
       starter: prog`
-console.log("C: temp");
+// This part reads name.
+const name = require("fs").readFileSync(0, "utf8").trim();
+
+console.log(name);
 `,
+      idiom: 'For paths, `path.join` puts the right sign between the pieces.',
     },
     report: {
       starter: prog`
-const name = "Asha";
-const right = 37;
-const total = 40;
-console.log(name, right, total);
+// This part reads name, right and total.
+const [name, right, total] = require("fs").readFileSync(0, "utf8").trim().split(" ");
+
+console.log(${BT}${'$'}{name}${BT});
 `,
+      idiom: 'A text in backticks with `${}`, just like this.',
     },
     hat: {
       starter: prog`
-const s = "cat";
+// This part reads s.
+const s = require("fs").readFileSync(0, "utf8").trim();
+
 console.log(s);
 `,
+      idiom: '`s.replace("c", "h")` works for cat only. Slicing works for every text.',
     },
   },
   questions: {

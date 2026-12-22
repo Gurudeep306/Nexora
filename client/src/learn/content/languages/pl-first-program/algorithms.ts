@@ -46,6 +46,7 @@ export const pipeline: Algorithm = {
         t.step(step, note)
       }
       next('write', `${file} is plain text. The CPU cannot read it.`)
+      t.ask({ q: `The CPU can't read ${file}. What happens to it now?`, answer: 'It is translated', wrong: ['It is printed', 'The CPU runs it anyway'] })
       next('compile', checksNames ? `${tool} checks every line first. One mistake and nothing runs.` : 'The whole file is translated first. Only its grammar is checked.')
       next('emit', vm ? 'The result is bytecode: simple steps for a pretend computer.' : `The result is machine code, saved as ${made}. This is done once.`)
       if (vm) next('load', `${the} is that pretend computer. It carries out the steps one by one.`)
@@ -70,9 +71,10 @@ export const lineByLine: Algorithm = {
   run: (_, lang = 'python') =>
     trace((t) => {
       const main = COMPILED.includes(lang)
-      const a = t.array('lines', ['print 1', 'print 2', 'print 3'], { label: 'Statements, in order' })
+      const a = t.array('lines', ['print 1', 'print 2', 'print 3'], { label: 'Statements, in order', index: false })
       t.step('start', main ? 'The computer looks for main and starts there.' : 'There is no main: the computer starts at the first line.')
       TICKET.forEach((text, i) => {
+        if (i === 1) t.ask({ q: 'The first line is done. What runs next?', answer: 'print 2', wrong: ['print 3', 'Both that are left'] })
         a.clear()
         for (let k = 0; k < i; k++) a.role(k, 'done')
         a.role(i, 'active').ptr('now', i)
@@ -121,6 +123,7 @@ export const cursor: Algorithm = {
       mark()
       t.step('start', 'The cursor waits at the top left.')
       put('Go', 'a', (ch, first) => (first ? `${ch} lands at the cursor, and the cursor moves right.` : `${ch} lands next to it.`))
+      t.ask({ q: 'The next print writes al. Where does it land?', answer: 'Right behind Go', wrong: ['On a new line', 'On top of Go'] })
       put('al', 'b', (ch, first) => (first ? 'No new line was asked for, so this print carries on here.' : `${ch} lands next to it.`))
       newline('nl', 'A newline moves the cursor down to the start of the next line.')
       put('2-1', 'c', (ch, first) => (first ? 'The next print starts on the new line.' : `${ch} lands next to it.`))
@@ -144,6 +147,7 @@ export const skipping: Algorithm = {
       t.print('Pune')
       t.step('s1', 'A statement: it runs.')
       g.role(0, 0, 'done').role(1, 1, 'dim')
+      t.ask({ q: 'The next line starts with a comment mark. What is printed?', answer: 'Nothing', wrong: ['Lonavala', 'print Lonavala'] })
       t.step('s2', 'This whole line is behind a comment mark. Nothing happens.')
       g.role(2, 0, 'active')
       t.print('Mumbai')
@@ -180,6 +184,7 @@ export const gates: Algorithm = {
       at(1, 1, 'stop', 'removed', 'crash', 'It starts, and stops on that line.')
       at(2, 0, 'ok', 'active', 'sum', 'Program 3 should multiply 6 by 7, but it adds. The check sees nothing wrong.')
       at(2, 1, 'ok', 'active', 'sum', 'It runs to the end.')
+      t.ask({ q: 'Program 3 adds instead of multiplying. Who tells you?', answer: 'Nobody', wrong: ['The check', 'The run: it stops'] })
       at(2, 2, '13', 'pivot', 'sum', '13, not 42. Nobody tells you. Only you can notice.')
     }),
 }

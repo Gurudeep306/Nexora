@@ -6,7 +6,7 @@ const pack: LangPack = {
   lang: 'js',
   animations: {
     'pl-num-limit': prog`
-let n = 9007199254740990;   // @start
+let n = 9007199254740991;   // @start
 n = n + 1;   // @one
 n = n + 1;   // @two
 console.log(n);   // @print
@@ -20,8 +20,8 @@ console.log(bags, left);   // @print
     'pl-num-stored': prog`
 const a = 0.1;   // @a
 const b = 0.2;   // @b
-const sum = a + b;   // @sum
-console.log(sum == 0.3);   // @want,compare
+const total = a + b;   // @sum
+console.log(total == 0.3);   // @want,compare
 `,
     'pl-num-order': prog`
 console.log(2 + 3 * 4);   // @plain,times,plus
@@ -167,6 +167,7 @@ const a = 123456789;
 const b = 987654321;
 console.log(a * b);
 `,
+      line: [3, 1, 2],
       kind: 'wrong',
       shows: '121932631112635260\n',
       why: 'The last digits are wrong: an ordinary number keeps only about 16 digits. BigInt keeps them all.',
@@ -181,6 +182,7 @@ console.log(String(a * b));
       code: prog`
 console.log(7 / 2);
 `,
+      line: 1,
       kind: 'wrong',
       shows: '3.5\n',
       why: '/ always keeps the fraction here. You asked for whole pairs, so cut the fraction off with Math.trunc.',
@@ -194,6 +196,7 @@ console.log(Math.trunc(7 / 2));
 const price = 1.1;
 console.log(price * 3);
 `,
+      line: [1, 2],
       kind: 'wrong',
       shows: '3.3000000000000003\n',
       why: '1.1 can\'t be stored exactly, and multiplying makes the tiny error visible. Count money in paise, as whole numbers.',
@@ -207,6 +210,7 @@ console.log(paise * 3);
       code: prog`
 console.log(5 ^ 2);
 `,
+      line: 1,
       kind: 'wrong',
       shows: '7\n',
       why: '^ looks like a power sign, but it combines bits. To square a number, multiply it by itself.',
@@ -219,6 +223,7 @@ console.log(5 * 5);
       code: prog`
 console.log(Number("72,5"));
 `,
+      line: 1,
       kind: 'wrong',
       shows: 'NaN\n',
       why: 'Number() doesn\'t know a decimal comma, so it gives NaN: "not a number". Write a point.',
@@ -250,39 +255,50 @@ console.log(Number("72.5"));
     },
   },
   makes: {
-    century: {
+    chain: {
       starter: prog`
-const seconds = 365 * 24 * 60 * 60;
-console.log(seconds);
+// This part reads n.
+const n = Number(require("fs").readFileSync(0, "utf8"));
+
+console.log(3 ** n);
 `,
+      idiom: 'Use `BigInt` from start to end. Turning an ordinary number into one comes too late.',
     },
     hours: {
       starter: prog`
-const minutes = 500;
+// This part reads minutes.
+const minutes = Number(require("fs").readFileSync(0, "utf8"));
+
 console.log(minutes);
 `,
+      idiom: '`Math.floor` is seen more often here. Below zero, `Math.trunc` is the one that cuts.',
     },
     average: {
       starter: prog`
-const a = 70;
-const b = 85;
-const c = 92;
+// This part reads a, b and c.
+const [a, b, c] = require("fs").readFileSync(0, "utf8").split(" ").map(Number);
+
 console.log(a + b + c);
 `,
+      idiom: 'Round only when you print. Keep the full value for every sum that follows.',
     },
     'two-orders': {
       starter: prog`
-const price = 40;
-const delivery = 25;
+// This part reads price and delivery.
+const [price, delivery] = require("fs").readFileSync(0, "utf8").split(" ").map(Number);
+
 console.log(price * 3 + delivery * 2);
 `,
+      idiom: 'Give the order a name first, `order = price * 3 + delivery`, then print `order * 2`. No brackets needed.',
     },
     percent: {
       starter: prog`
-const right = 45;
-const total = 60;
+// This part reads right and total.
+const [right, total] = require("fs").readFileSync(0, "utf8").split(" ").map(Number);
+
 console.log(right / total);
 `,
+      idiom: '`Math.round` instead of `Math.trunc` gives the nearest percent.',
     },
   },
   questions: {

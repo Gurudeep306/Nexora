@@ -35,6 +35,7 @@ fmt.Println(seats)   // @end
 bestScore := 92   // @good
 2nd_score := 85   // @digit
 best score := 92   // @space
+return := 90   // @kept
 `,
   },
   syntax: {
@@ -168,12 +169,12 @@ package main
 import "fmt"
 
 func main() {
-	const price = 40
+	const price = 50
 	fmt.Println(price * 2)
 	fmt.Println(price * 5)
 }
 `,
-      out: '80\n200\n',
+      out: '100\n250\n',
     },
     capitals: {
       code: prog`
@@ -182,10 +183,10 @@ package main
 import "fmt"
 
 func main() {
-	const MAX = 100
-	max := 64
-	fmt.Println(max)
-	fmt.Println(MAX)
+	const SCORE = 100
+	score := 64
+	fmt.Println(score)
+	fmt.Println(SCORE)
 }
 `,
       out: '64\n100\n',
@@ -203,6 +204,7 @@ func main() {
 	fmt.Println("age")
 }
 `,
+      line: 7,
       kind: 'compile',
       shows: './main.go:6:2: declared and not used: age',
       match: 'declared and not used',
@@ -233,6 +235,7 @@ func main() {
 	fmt.Println(a, b)
 }
 `,
+      line: [8, 9],
       kind: 'wrong',
       shows: '9 9\n',
       why: 'The first line overwrites a, so its 5 is gone. The second line copies 9 back into b. Save one value first.',
@@ -263,6 +266,7 @@ func main() {
 	fmt.Println(age + 1)
 }
 `,
+      line: 6,
       kind: 'compile',
       shows: './main.go:6:16: cannot use "19" (untyped string constant) as int value in variable declaration',
       match: 'cannot use "19"',
@@ -291,6 +295,7 @@ func main() {
 	fmt.Println(seats)
 }
 `,
+      line: 7,
       kind: 'compile',
       shows: './main.go:7:2: cannot assign to seats (neither addressable nor a map index expression)',
       match: 'cannot assign to seats',
@@ -307,32 +312,33 @@ func main() {
 `,
       out: '72\n',
     },
-    space: {
+    kept: {
       code: prog`
 package main
 
 import "fmt"
 
 func main() {
-	best score := 92
-	fmt.Println(best)
+	return := 90
+	fmt.Println(return * 2)
 }
 `,
+      line: [6, 7],
       kind: 'compile',
-      shows: './main.go:6:7: syntax error: unexpected name score at end of statement',
+      shows: './main.go:6:9: syntax error: unexpected :=, expected expression\n./main.go:7:14: syntax error: unexpected keyword return at end of statement',
       match: 'syntax error',
-      why: 'A space ends a name, so score is an extra word nobody expected. Write bestScore.',
+      why: 'return is one of the language\'s own words, so it can\'t be a name. Write returnFare.',
       fix: prog`
 package main
 
 import "fmt"
 
 func main() {
-	bestScore := 92
-	fmt.Println(bestScore)
+	returnFare := 90
+	fmt.Println(returnFare * 2)
 }
 `,
-      out: '92\n',
+      out: '180\n',
     },
   },
   arrange: {
@@ -366,11 +372,15 @@ package main
 import "fmt"
 
 func main() {
-	apples := 7
+	// This part reads apples.
+	var apples int
+	fmt.Scan(&apples)
+
 	fmt.Println(apples)
-	// your code here
+	// add 5 to apples, then print it again
 }
 `,
+      idiom: '`apples += 5` says the same, shorter. Most programmers write it that way.',
     },
     rotate: {
       starter: prog`
@@ -379,13 +389,15 @@ package main
 import "fmt"
 
 func main() {
-	a := 1
-	b := 2
-	c := 3
+	// This part reads a, b and c.
+	var a, b, c int
+	fmt.Scan(&a, &b, &c)
+
 	// your code here
 	fmt.Println(a, b, c)
 }
 `,
+      idiom: '`a, b, c = b, c, a` does it in one line, with no temp.',
     },
     'half-rupee': {
       starter: prog`
@@ -394,10 +406,15 @@ package main
 import "fmt"
 
 func main() {
-	price := 99
+	// This part reads price.
+	var price float64
+	fmt.Scan(&price)
+
+	// your code here
 	fmt.Println(price)
 }
 `,
+      idiom: '`:=` picks `float64` from the value. Go programmers rarely write the type here.',
     },
     'bigger-bus': {
       starter: prog`
@@ -407,11 +424,16 @@ import "fmt"
 
 func main() {
 	const seats = 40
+	// This part reads buses.
+	var buses int
+	fmt.Scan(&buses)
+
 	fmt.Println(seats)
 	fmt.Println(seats * 2)
-	fmt.Println(seats * 7)
+	fmt.Println(seats * buses)
 }
 `,
+      idiom: 'Constants use the same style as other names: `seats`, not `SEATS`.',
     },
     room: {
       starter: prog`
@@ -420,12 +442,15 @@ package main
 import "fmt"
 
 func main() {
-	length := 12
-	width := 5
+	// This part reads length and width.
+	var length, width int
+	fmt.Scan(&length, &width)
+
 	fmt.Println(length * width)
 	// your code here
 }
 `,
+      idiom: 'In a longer program, give the result a name too: `perimeter` says more than the sum does.',
     },
   },
   questions: {

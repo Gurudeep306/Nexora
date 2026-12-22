@@ -189,6 +189,7 @@ int main() {
     std::cout << seat << "\n";
 }
 `,
+      line: 4,
       kind: 'wrong',
       shows: '8\n',
       why: 'A 0 in front switches to base 8, where 10 means eight. Leave the 0 out.',
@@ -211,6 +212,7 @@ int main() {
     std::cout << (n & 1 == 0) << "\n";
 }
 `,
+      line: 5,
       kind: 'wrong',
       shows: '0\n',
       why: '== goes before &, so it asks whether 1 equals 0, and combines that "no" with n. Put brackets around n & 1.',
@@ -232,6 +234,7 @@ int main() {
     std::cout << (1 << 3 + 1) << "\n";
 }
 `,
+      line: 4,
       kind: 'wrong',
       shows: '16\n',
       why: '+ goes before <<, so the bit slides 4 places. Put brackets around the shift.',
@@ -255,6 +258,7 @@ int main() {
     std::cout << p << "\n";
 }
 `,
+      line: [5, 6],
       kind: 'wrong',
       shows: '5\n',
       why: 'Adding 2 to a row that already has it carries over into the next switch. | leaves a switch that is on alone.',
@@ -279,6 +283,7 @@ int main() {
     std::cout << (color >> 8) << "\n";
 }
 `,
+      line: 5,
       kind: 'wrong',
       shows: '2580\n',
       why: 'Red is still there, in front of green. & 0xFF keeps only the last 8 bits.',
@@ -321,52 +326,71 @@ int main() {
 #include <iostream>
 
 int main() {
-    int lamps = 100101;
-    std::cout << lamps << "\n";
+    // This part reads today.
+    int today;
+    std::cin >> today;
+
+    int code = 100101;
+    std::cout << code + today << "\n";
 }
 `,
+      idiom: 'Long rows get a separator: `0b10\'0101`.',
     },
     changed: {
       starter: prog`
 #include <iostream>
 
 int main() {
-    int before = 29;
-    int after = 23;
+    // This part reads before and after.
+    int before, after;
+    std::cin >> before >> after;
+
     std::cout << (before & after) << "\n";
 }
 `,
+      idiom: '`^` is the usual way to ask what changed. An answer of 0 means: nothing.',
     },
     power: {
       starter: prog`
 #include <iostream>
 
 int main() {
-    std::cout << (1 << 5) << "\n";
+    // This part reads n.
+    int n;
+    std::cin >> n;
+
+    std::cout << n << "\n";
 }
 `,
+      idiom: '`1 << n` is the usual way. From 31 places on, start with `1LL`.',
     },
     'switch-off': {
       starter: prog`
 #include <iostream>
 
 int main() {
-    int lights = 13;
+    // This part reads lights.
+    int lights;
+    std::cin >> lights;
+
     std::cout << lights << "\n";
 }
 `,
+      idiom: 'With a name for the mask it reads like a sentence: `lights & ~kitchen`.',
     },
     pack: {
       starter: prog`
 #include <iostream>
 
 int main() {
-    int r = 255;
-    int g = 136;
-    int b = 0;
-    std::cout << (r + g + b) << "\n";
+    // This part reads r, g and b.
+    int r, g, b;
+    std::cin >> r >> g >> b;
+
+    std::cout << (r | g | b) << "\n";
 }
 `,
+      idiom: 'To see the parts again, print in hex: `std::hex` shows ff8800.',
     },
   },
   questions: {

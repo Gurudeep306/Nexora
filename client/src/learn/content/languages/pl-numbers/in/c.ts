@@ -20,8 +20,8 @@ printf("%d %d\n", bags, left);   // @print
     'pl-num-stored': prog`
 double a = 0.1;   // @a
 double b = 0.2;   // @b
-double sum = a + b;   // @sum
-printf("%d\n", sum == 0.3);   // @want,compare
+double total = a + b;   // @sum
+printf("%d\n", total == 0.3);   // @want,compare
 `,
     'pl-num-order': prog`
 printf("%d\n", 2 + 3 * 4);   // @plain,times,plus
@@ -197,6 +197,7 @@ int main(void) {
     return 0;
 }
 `,
+      line: [4, 5],
       kind: 'wrong',
       shows: '-1794967296\n',
       why: 'The answer, 2500000000, doesn\'t fit in an int. In C this is undefined; most computers print a number like this one. Use long long.',
@@ -220,6 +221,7 @@ int main(void) {
     return 0;
 }
 `,
+      line: 4,
       kind: 'wrong',
       shows: '3\n',
       why: 'Both numbers are whole, so the answer is whole too, and .5 is thrown away. Give the numbers a decimal point.',
@@ -243,6 +245,7 @@ int main(void) {
     return 0;
 }
 `,
+      line: [4, 5],
       kind: 'wrong',
       shows: '3.3000000000000003\n',
       why: '1.1 can\'t be stored exactly, and multiplying makes the tiny error visible. Count money in paise, as whole numbers.',
@@ -266,6 +269,7 @@ int main(void) {
     return 0;
 }
 `,
+      line: 4,
       kind: 'wrong',
       shows: '7\n',
       why: '^ looks like a power sign, but it combines bits. To square a number, multiply it by itself.',
@@ -284,11 +288,12 @@ int main(void) {
 #include <stdio.h>
 
 int main(void) {
-    int sum = 145;
-    printf("%.1f\n", (double) (sum / 2));
+    int total = 145;
+    printf("%.1f\n", (double) (total / 2));
     return 0;
 }
 `,
+      line: 5,
       kind: 'wrong',
       shows: '72.0\n',
       why: 'The whole division ran first and had already lost the .5. Convert first, then divide.',
@@ -296,8 +301,8 @@ int main(void) {
 #include <stdio.h>
 
 int main(void) {
-    int sum = 145;
-    printf("%.1f\n", (double) sum / 2);
+    int total = 145;
+    printf("%.1f\n", (double) total / 2);
     return 0;
 }
 `,
@@ -333,59 +338,76 @@ int main(void) {
 #include <stdio.h>
 
 int main(void) {
-    int seconds = 365 * 24 * 60 * 60;
+    // This part reads days.
+    int days;
+    scanf("%d", &days);
+
+    int seconds = days * 24 * 60 * 60;
     printf("%d\n", seconds);
     return 0;
 }
 `,
+      idiom: 'For an exact size, C programmers write `int64_t` from `<stdint.h>`.',
     },
     hours: {
       starter: prog`
 #include <stdio.h>
 
 int main(void) {
-    int minutes = 500;
+    // This part reads minutes.
+    int minutes;
+    scanf("%d", &minutes);
+
     printf("%d\n", minutes);
     return 0;
 }
 `,
+      idiom: '`/` and `%` side by side, just like this. Compilers work out both in one step.',
     },
     average: {
       starter: prog`
 #include <stdio.h>
 
 int main(void) {
-    double a = 70.0;
-    double b = 85.0;
-    double c = 92.0;
+    // This part reads a, b and c.
+    double a, b, c;
+    scanf("%lf %lf %lf", &a, &b, &c);
+
     printf("%.1f\n", a + b + c);
     return 0;
 }
 `,
+      idiom: 'Round only when you print. Keep the full value for every sum that follows.',
     },
     'two-orders': {
       starter: prog`
 #include <stdio.h>
 
 int main(void) {
-    int price = 40;
-    int delivery = 25;
+    // This part reads price and delivery.
+    int price, delivery;
+    scanf("%d %d", &price, &delivery);
+
     printf("%d\n", price * 3 + delivery * 2);
     return 0;
 }
 `,
+      idiom: 'Give the order a name first, `order = price * 3 + delivery`, then print `order * 2`. No brackets needed.',
     },
     percent: {
       starter: prog`
 #include <stdio.h>
 
 int main(void) {
-    int right = 45;
-    int total = 60;
+    // This part reads right and total.
+    int right, total;
+    scanf("%d %d", &right, &total);
+
     printf("%d\n", right / total);
     return 0;
 }
 `,
+      idiom: 'To print the sign too, type it twice: `printf("%d%%\\n", p);`.',
     },
   },
   questions: {

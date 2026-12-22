@@ -210,6 +210,7 @@ public class Main {
     }
 }
 `,
+      line: 6,
       kind: 'wrong',
       shows: 'Your name?\nHello, Asha!\n',
       why: 'A judge gives the input and compares everything you print. "Your name?" was not asked for, so the answer counts as wrong.',
@@ -238,6 +239,7 @@ public class Main {
     }
 }
 `,
+      line: 6,
       kind: 'wrong',
       shows: 'Hello, Asha!\n',
       why: 'next() reads one word and stops at the space. nextLine() reads the whole line.',
@@ -267,6 +269,7 @@ public class Main {
     }
 }
 `,
+      line: [6, 7],
       kind: 'wrong',
       shows: '45\n',
       why: 'a and b are texts, so + puts them side by side. Read them with nextInt.',
@@ -294,6 +297,7 @@ public class Main {
     }
 }
 `,
+      line: 5,
       kind: 'wrong',
       shows: '39\n',
       why: '\' \' in single quotes is a character with the code 32, and it was added. Use double quotes.',
@@ -326,6 +330,7 @@ public class Main {
     }
 }
 `,
+      line: 13,
       kind: 'wrong',
       shows: '',
       why: 'The answer was collected and never handed over. Flush once, at the very end.',
@@ -385,6 +390,7 @@ public class Main {
     }
 }
 `,
+      idiom: '`Scanner` for small inputs; the last page of this stop has the fast way.',
     },
     surname: {
       starter: prog`
@@ -399,6 +405,7 @@ public class Main {
     }
 }
 `,
+      idiom: 'Names such as `first` and `last` make the print line easy to check.',
     },
     area: {
       starter: prog`
@@ -410,17 +417,27 @@ public class Main {
     }
 }
 `,
+      idiom: '`nextInt` skips spaces and line ends by itself.',
     },
     column: {
       starter: prog`
+import java.util.Scanner;
+
 public class Main {
     public static void main(String[] args) {
-        System.out.println(5);
-        System.out.println(50);
-        System.out.println(500);
+        // This part reads a, b and c.
+        Scanner in = new Scanner(System.in);
+        int a = in.nextInt();
+        int b = in.nextInt();
+        int c = in.nextInt();
+
+        System.out.println(a);
+        System.out.println(b);
+        System.out.println(c);
     }
 }
 `,
+      idiom: '`%5d` for numbers, `%-10s` for names: most tables need no more.',
     },
     three: {
       starter: prog`
@@ -432,16 +449,15 @@ import java.util.StringTokenizer;
 public class Main {
     public static void main(String[] args) throws java.io.IOException {
         BufferedReader in = new BufferedReader(new InputStreamReader(System.in));
-        PrintWriter out = new PrintWriter(System.out);
         StringTokenizer st = new StringTokenizer(in.readLine());
         long a = Long.parseLong(st.nextToken());
         long b = Long.parseLong(st.nextToken());
         long c = Long.parseLong(st.nextToken());
-        out.println(a + b - c);
-        out.flush();
+        // print the sum through a PrintWriter, and hand it over
     }
 }
 `,
+      idiom: '`try (PrintWriter out = …) { … }` hands over by itself, even after an error.',
     },
   },
   questions: {

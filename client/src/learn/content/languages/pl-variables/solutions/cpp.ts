@@ -6,7 +6,10 @@ const solutions: PackSolutions = {
 #include <iostream>
 
 int main() {
-    int apples = 7;
+    // This part reads apples.
+    int apples;
+    std::cin >> apples;
+
     std::cout << apples << "\n";
     apples = apples + 5;
     std::cout << apples << "\n";
@@ -16,9 +19,10 @@ int main() {
 #include <iostream>
 
 int main() {
-    int a = 1;
-    int b = 2;
-    int c = 3;
+    // This part reads a, b and c.
+    int a, b, c;
+    std::cin >> a >> b >> c;
+
     int temp = a;
     a = b;
     b = c;
@@ -30,8 +34,12 @@ int main() {
 #include <iostream>
 
 int main() {
-    double price = 99.5;
-    std::cout << price << "\n";
+    // This part reads price.
+    double price;
+    std::cin >> price;
+
+    double higher = price + 0.5;
+    std::cout << higher << "\n";
 }
 `,
   'bigger-bus': prog`
@@ -39,17 +47,23 @@ int main() {
 
 int main() {
     const int SEATS = 50;
+    // This part reads buses.
+    int buses;
+    std::cin >> buses;
+
     std::cout << SEATS << "\n";
     std::cout << SEATS * 2 << "\n";
-    std::cout << SEATS * 7 << "\n";
+    std::cout << SEATS * buses << "\n";
 }
 `,
   room: prog`
 #include <iostream>
 
 int main() {
-    int length = 12;
-    int width = 5;
+    // This part reads length and width.
+    int length, width;
+    std::cin >> length >> width;
+
     std::cout << length * width << "\n";
     std::cout << 2 * (length + width) << "\n";
 }

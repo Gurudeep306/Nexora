@@ -165,6 +165,7 @@ console.log((color >> 8) & 0xFF);
 const seat = 010;
 console.log(seat);
 `,
+      line: 1,
       kind: 'wrong',
       shows: '8\n',
       why: 'A 0 in front switches to base 8, where 10 means eight. Leave the 0 out.',
@@ -179,6 +180,7 @@ console.log(seat);
 const n = 6;
 console.log(n & 1 == 0);
 `,
+      line: 2,
       kind: 'wrong',
       shows: '0\n',
       why: '== goes before &, so it asks whether 1 equals 0, and combines that "no" with n. Put brackets around n & 1.',
@@ -192,6 +194,7 @@ console.log((n & 1) == 0);
       code: prog`
 console.log(1 << 3 + 1);
 `,
+      line: 1,
       kind: 'wrong',
       shows: '16\n',
       why: '+ goes before <<, so the bit slides 4 places. Put brackets around the shift.',
@@ -207,6 +210,7 @@ p = p + 2;
 p = p + 2;
 console.log(p);
 `,
+      line: [2, 3],
       kind: 'wrong',
       shows: '5\n',
       why: 'Adding 2 to a row that already has it carries over into the next switch. | leaves a switch that is on alone.',
@@ -223,6 +227,7 @@ console.log(p);
 const color = 0x0A1405;
 console.log(color >> 8);
 `,
+      line: 2,
       kind: 'wrong',
       shows: '2580\n',
       why: 'Red is still there, in front of green. & 0xFF keeps only the last 8 bits.',
@@ -256,35 +261,49 @@ console.log((color >> 8) & 0xFF);
   makes: {
     lamps: {
       starter: prog`
-const lamps = 100101;
-console.log(lamps);
+// This part reads today.
+const today = Number(require("fs").readFileSync(0, "utf8"));
+
+const code = 100101;
+console.log(code + today);
 `,
+      idiom: 'Long rows get a separator: `0b10_0101`.',
     },
     changed: {
       starter: prog`
-const before = 29;
-const after = 23;
+// This part reads before and after.
+const [before, after] = require("fs").readFileSync(0, "utf8").split(" ").map(Number);
+
 console.log(before & after);
 `,
+      idiom: '`^` is the usual way to ask what changed. An answer of 0 means: nothing.',
     },
     power: {
       starter: prog`
-console.log(1 << 5);
+// This part reads n.
+const n = Number(require("fs").readFileSync(0, "utf8"));
+
+console.log(n);
 `,
+      idiom: '`1 << n` for bits, up to 30 places; `2 ** n` when you mean a sum.',
     },
     'switch-off': {
       starter: prog`
-const lights = 13;
+// This part reads lights.
+const lights = Number(require("fs").readFileSync(0, "utf8"));
+
 console.log(lights);
 `,
+      idiom: 'With a name for the mask it reads like a sentence: `lights & ~KITCHEN`.',
     },
     pack: {
       starter: prog`
-const r = 255;
-const g = 136;
-const b = 0;
-console.log(r + g + b);
+// This part reads r, g and b.
+const [r, g, b] = require("fs").readFileSync(0, "utf8").split(" ").map(Number);
+
+console.log(r | g | b);
 `,
+      idiom: 'To see the parts again: `color.toString(16)` shows ff8800.',
     },
   },
   questions: {

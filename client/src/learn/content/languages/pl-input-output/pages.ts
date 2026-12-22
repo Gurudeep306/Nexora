@@ -10,7 +10,6 @@ const streams: Page = {
   id: 'streams',
   title: 'In, and out again',
   summary: 'A program that asks, and answers with what it was given.',
-  minutes: 8,
   blocks: [
     { t: 'viz', algo: 'pl-io-streams', caption: 'Type another name and run it again.' },
     { t: 'syntax', id: 'read-line', title: 'Read one line' },
@@ -33,6 +32,10 @@ const streams: Page = {
         { input: 'New Delhi\n', output: 'Welcome to New Delhi!\n' },
       ],
       hints: ['The program already reads the city. Only the print has to change.', 'Put "Welcome to " in front and "!" behind.', 'Mind the space after "to", and don\'t put one before the "!".'],
+      slips: [
+        { id: 'space', out: ['Welcome toPune!\n', 'Welcome toNew Delhi!\n'], say: 'The space after "to" is missing.' },
+        { id: 'word', out: ['Welcome to city!\n', 'Welcome to city!\n'], say: 'city stands inside the text as a word. Put its value there.' },
+      ],
     },
     {
       t: 'bridge',
@@ -61,7 +64,6 @@ const lines: Page = {
   id: 'lines',
   title: 'Line by line',
   summary: 'Every read takes the next line. Watch out for what stays at its end.',
-  minutes: 8,
   blocks: [
     { t: 'viz', algo: 'pl-io-lines', caption: 'Enter is a character too. Some languages hand it to you, others drop it.' },
     { t: 'syntax', id: 'trim', title: 'Clean ends' },
@@ -83,6 +85,10 @@ const lines: Page = {
         { input: 'Kabir\nMehta\n', output: 'Mehta, Kabir\n' },
       ],
       hints: ['Both lines are read already. Look only at the print.', 'Which variable has to come first now?', 'The comma stands right after the surname, and the space comes after the comma.'],
+      slips: [
+        { id: 'order', out: ['Asha, Rao\n', 'Kabir, Mehta\n'], say: 'The surname comes first.' },
+        { id: 'comma', out: ['Rao , Asha\n', 'Mehta , Kabir\n'], say: 'There is a space in front of the comma. It belongs only after it.' },
+      ],
     },
     {
       t: 'bridge',
@@ -114,7 +120,6 @@ const numbers: Page = {
   id: 'numbers',
   title: 'Reading numbers',
   summary: 'What is typed is always text. Turn it into numbers before you count.',
-  minutes: 9,
   blocks: [
     { t: 'viz', algo: 'pl-io-numbers', caption: 'Spaces and line ends stand between the numbers. They are not part of them.' },
     { t: 'syntax', id: 'read-int', title: 'Read one number' },
@@ -138,6 +143,10 @@ const numbers: Page = {
         { input: '10 25\n', output: '250\n' },
       ],
       hints: ['The last line can stay. Only the way width and height get their values changes.', 'The syntax card above reads two numbers from one line.', 'The program under "Add them" reads two numbers from one line. Use the same lines, with your names.'],
+      slips: [
+        { id: 'sum', out: ['7\n', '35\n'], say: 'You added the sides. An area is one times the other.' },
+        { id: 'square', out: ['9\n', '100\n'], say: 'You used the width twice. The second one is the height.' },
+      ],
     },
     {
       t: 'bridge',
@@ -168,7 +177,6 @@ const printing: Page = {
   id: 'printing',
   title: 'Printing exactly',
   summary: 'Tidy columns, and spaces only where they belong.',
-  minutes: 7,
   blocks: [
     { t: 'viz', algo: 'pl-io-width', caption: 'Tables, bills and scoreboards line up because every value gets the same width.' },
     { t: 'syntax', id: 'width', title: 'Give it a width' },
@@ -183,10 +191,18 @@ const printing: Page = {
       t: 'make',
       id: 'column',
       title: 'A neat column',
-      task: 'Print 5, 50 and 500 under each other, each **5** places wide, so that the last digits line up.',
-      tests: [{ input: '', output: '    5\n   50\n  500\n' }],
+      task: 'Print the three numbers under each other, each **5** places wide, so that the last digits line up.',
+      tests: [
+        { input: '5 50 500\n', output: '    5\n   50\n  500\n' },
+        { input: '1 22 333\n', output: '    1\n   22\n  333\n' },
+        { input: '1234 7 99\n', output: ' 1234\n    7\n   99\n' },
+      ],
       exact: true,
       hints: ['The syntax card uses 4 places. You need 5.', 'Do it for all three prints.', 'Don\'t type the spaces yourself: the width adds the right number.'],
+      slips: [
+        { id: 'narrow', out: ['   5\n  50\n 500\n', '   1\n  22\n 333\n', '1234\n   7\n  99\n'], say: 'They line up, but each is one place short. The width is 5.' },
+        { id: 'left', out: ['5    \n50   \n500  \n', '1    \n22   \n333  \n', '1234 \n7    \n99   \n'], say: 'They start at the left. Numbers are pushed to the right end.' },
+      ],
     },
     {
       t: 'bridge',
@@ -217,7 +233,6 @@ const fast: Page = {
   id: 'fast',
   title: 'When there is a lot of it',
   summary: 'Why printing can be the slowest part of a program, and the fast way.',
-  minutes: 8,
   blocks: [
     { t: 'viz', algo: 'pl-io-buffer', caption: 'The trip is what costs time, not the text. So send one full box.' },
     { t: 'syntax', id: 'fast', title: 'The fast way' },
@@ -233,13 +248,18 @@ const fast: Page = {
     {
       t: 'make',
       id: 'three',
-      title: 'Three large numbers',
-      task: 'Read three numbers from one line and print their **sum**. They can be as large as 2 billion each.',
+      title: 'Add and hand over',
+      task: 'The three numbers are read the fast way already. Print their **sum** the fast way too. They can be as large as 2 billion each.',
       tests: [
         { input: '1 2 3\n', output: '6\n' },
         { input: '2000000000 2000000000 2000000000\n', output: '6000000000\n' },
       ],
-      hints: ['Reading and printing are already right.', 'One sign in the calculation is wrong.', 'Try it with 1 2 3: it should give 6, not 0.'],
+      hints: ['The syntax card has the fast way to print in your language.', 'Look at "A start for every contest": its last lines do what you need.', 'If your language collects in a box of its own, hand the box over at the end.'],
+      slips: [
+        { id: 'no-flush', out: ['', ''], say: 'Nothing came out. The answer is still waiting in the box: hand it over at the end.', langs: ['java', 'go'] },
+        { id: 'two', out: ['3\n', '4000000000\n'], say: 'One of the three numbers is not in the sum.' },
+        { id: 'average', out: ['2\n', '2000000000\n'], say: 'That is the average. The task wants the sum.' },
+      ],
     },
     {
       t: 'bridge',

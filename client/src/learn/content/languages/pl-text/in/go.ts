@@ -194,6 +194,7 @@ func main() {
 	fmt.Println('A' + 1)
 }
 `,
+      line: 6,
       kind: 'wrong',
       shows: '66\n',
       why: 'A character plus a number is a number, 66. Turn it back into text.',
@@ -219,6 +220,7 @@ func main() {
 	fmt.Println(len(s))
 }
 `,
+      line: 7,
       kind: 'wrong',
       shows: '4\n',
       why: 'len counts bytes, and an emoji takes 4. RuneCountInString counts characters.',
@@ -247,6 +249,7 @@ func main() {
 	fmt.Println("D:\notes")
 }
 `,
+      line: 6,
       kind: 'wrong',
       shows: 'D:\notes\n',
       why: '\\n is a new line, even in the middle of a path. Type the backslash twice.',
@@ -272,6 +275,7 @@ func main() {
 	fmt.Println("Total: " + total)
 }
 `,
+      line: 7,
       kind: 'compile',
       shows: './main.go:7:14: invalid operation: "Total: " + total (mismatched types untyped string and int)',
       match: 'mismatched types',
@@ -300,6 +304,7 @@ func main() {
 	fmt.Println(s)
 }
 `,
+      line: 7,
       kind: 'compile',
       shows: './main.go:7:2: cannot assign to s[0] (neither addressable nor a map index expression)',
       match: 'cannot assign to s[0]',
@@ -348,34 +353,58 @@ package main
 import "fmt"
 
 func main() {
-	d := '7'
+	// This part reads d.
+	var word string
+	fmt.Scan(&word)
+	d := word[0]
+
 	fmt.Println(d * 2)
 }
 `,
+      idiom: '`d - \'0\'` for one digit; `strconv.Atoi` for a whole text.',
     },
     room: {
       starter: prog`
 package main
 
-import "fmt"
+import (
+	"bufio"
+	"fmt"
+	"os"
+)
 
 func main() {
-	s := "नमस्ते"
+	// This part reads s.
+	in := bufio.NewScanner(os.Stdin)
+	in.Scan()
+	s := in.Text()
+
 	left := 20
 	fmt.Println(s, left)
 }
 `,
+      idiom: '`len(s)` counts bytes, so this is all there is to it.',
     },
     quoted: {
       starter: prog`
 package main
 
-import "fmt"
+import (
+	"bufio"
+	"fmt"
+	"os"
+)
 
 func main() {
-	fmt.Println("C: temp")
+	// This part reads name.
+	in := bufio.NewScanner(os.Stdin)
+	in.Scan()
+	name := in.Text()
+
+	fmt.Println(name)
 }
 `,
+      idiom: '`%q` puts quotes around a text; `filepath.Join` puts the right sign in a path.',
     },
     report: {
       starter: prog`
@@ -384,24 +413,36 @@ package main
 import "fmt"
 
 func main() {
-	name := "Asha"
-	right := 37
-	total := 40
-	fmt.Println(name, right, total)
+	// This part reads name, right and total.
+	var name string
+	var right, total int
+	fmt.Scan(&name, &right, &total)
+
+	fmt.Printf("%s\n", name)
 }
 `,
+      idiom: '`Printf` with `%v` prints any kind of value.',
     },
     hat: {
       starter: prog`
 package main
 
-import "fmt"
+import (
+	"bufio"
+	"fmt"
+	"os"
+)
 
 func main() {
-	s := "cat"
+	// This part reads s.
+	in := bufio.NewScanner(os.Stdin)
+	in.Scan()
+	s := in.Text()
+
 	fmt.Println(s)
 }
 `,
+      idiom: '`s[1:]` skips a byte. For letters outside English, use `[]rune(s)`.',
     },
   },
   questions: {

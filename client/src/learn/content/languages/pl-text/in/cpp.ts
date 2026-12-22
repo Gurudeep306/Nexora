@@ -190,6 +190,7 @@ int main() {
     std::cout << 'A' + 1 << "\n";
 }
 `,
+      line: 4,
       kind: 'wrong',
       shows: '66\n',
       why: 'A character plus a number is a number, 66. Turn it back into a char.',
@@ -212,6 +213,7 @@ int main() {
     std::cout << s.size() << "\n";
 }
 `,
+      line: 5,
       kind: 'wrong',
       shows: '4\n',
       why: 'size() counts bytes, and an emoji takes 4. A u32string keeps one character in each place.',
@@ -234,6 +236,7 @@ int main() {
     std::cout << "D:\notes" << "\n";
 }
 `,
+      line: 4,
       kind: 'wrong',
       shows: 'D:\notes\n',
       why: '\\n is a new line, even in the middle of a path. Type the backslash twice.',
@@ -254,6 +257,7 @@ int main() {
     std::cout << "Total: " + 3 + 4 << "\n";
 }
 `,
+      line: 4,
       kind: 'wrong',
       shows: '\n',
       why: 'A text in quotes plus 7 means "start 7 characters later", so nothing is left. Send the pieces one by one.',
@@ -277,6 +281,7 @@ int main() {
     std::cout << s << "\n";
 }
 `,
+      line: 6,
       kind: 'compile',
       shows: 'main.cpp:6:12: error: invalid conversion from ‘const char*’ to ‘__gnu_cxx::__alloc_traits<std::allocator<char>, char>::value_type’ {aka ‘char’} [-fpermissive]\n    6 |     s[0] = "b";\n      |            ^~~\n      |            |\n      |            const char*',
       match: 'invalid conversion',
@@ -322,10 +327,14 @@ int main() {
 #include <iostream>
 
 int main() {
-    char d = '7';
+    // This part reads d.
+    char d;
+    std::cin >> d;
+
     std::cout << d * 2 << "\n";
 }
 `,
+      idiom: '`d - \'0\'` is the usual way. Everybody who reads C++ knows it.',
     },
     room: {
       starter: prog`
@@ -333,20 +342,30 @@ int main() {
 #include <string>
 
 int main() {
-    std::string s = "नमस्ते";
+    // This part reads s.
+    std::string s;
+    std::getline(std::cin, s);
+
     int left = 20;
     std::cout << s << " " << left << "\n";
 }
 `,
+      idiom: '`s.size()` counts bytes, so this is all there is to it.',
     },
     quoted: {
       starter: prog`
 #include <iostream>
+#include <string>
 
 int main() {
-    std::cout << "C: temp" << "\n";
+    // This part reads name.
+    std::string name;
+    std::getline(std::cin, name);
+
+    std::cout << name << "\n";
 }
 `,
+      idiom: 'A raw text needs no doubling: `R"("C:\\)"`.',
     },
     report: {
       starter: prog`
@@ -354,12 +373,15 @@ int main() {
 #include <string>
 
 int main() {
-    std::string name = "Asha";
-    int right = 37;
-    int total = 40;
-    std::cout << name << " " << right << " " << total << "\n";
+    // This part reads name, right and total.
+    std::string name;
+    int right, total;
+    std::cin >> name >> right >> total;
+
+    std::cout << name << "\n";
 }
 `,
+      idiom: 'In C++20, `std::format("{} scored {} of {}", name, right, total)` reads better.',
     },
     hat: {
       starter: prog`
@@ -367,10 +389,14 @@ int main() {
 #include <string>
 
 int main() {
-    std::string s = "cat";
+    // This part reads s.
+    std::string s;
+    std::getline(std::cin, s);
+
     std::cout << s << "\n";
 }
 `,
+      idiom: '`s.front() = \'h\';` says the same in words.',
     },
   },
   questions: {

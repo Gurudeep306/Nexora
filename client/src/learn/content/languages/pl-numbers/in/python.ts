@@ -20,8 +20,8 @@ print(bags, left)   # @print
     'pl-num-stored': prog`
 a = 0.1   # @a
 b = 0.2   # @b
-sum = a + b   # @sum
-print(sum == 0.3)   # @want,compare
+total = a + b   # @sum
+print(total == 0.3)   # @want,compare
 `,
     'pl-num-order': prog`
 print(2 + 3 * 4)   # @plain,times,plus
@@ -165,6 +165,7 @@ print(int(x), int(y))
       code: prog`
 print(7 / 2)
 `,
+      line: 1,
       kind: 'wrong',
       shows: '3.5\n',
       why: '/ always keeps the fraction here. You asked for whole pairs, so use //.',
@@ -178,6 +179,7 @@ print(7 // 2)
 price = 1.1
 print(price * 3)
 `,
+      line: [1, 2],
       kind: 'wrong',
       shows: '3.3000000000000003\n',
       why: '1.1 can\'t be stored exactly, and multiplying makes the tiny error visible. Count money in paise, as whole numbers.',
@@ -191,6 +193,7 @@ print(paise * 3)
       code: prog`
 print(5 ^ 2)
 `,
+      line: 1,
       kind: 'wrong',
       shows: '7\n',
       why: '^ looks like a power sign, but it combines bits. To square a number, multiply it by itself.',
@@ -203,6 +206,7 @@ print(5 * 5)
       code: prog`
 print(int("72.5"))
 `,
+      line: 1,
       kind: 'runtime',
       shows: 'Traceback (most recent call last):\n  File "main.py", line 1, in <module>\n    print(int("72.5"))\n          ~~~^^^^^^^^\nValueError: invalid literal for int() with base 10: \'72.5\'',
       match: 'ValueError',
@@ -235,39 +239,50 @@ print(float("72.5"))
     },
   },
   makes: {
-    century: {
+    chain: {
       starter: prog`
-seconds = 365 * 24 * 60 * 60
-print(seconds)
+# This part reads n.
+n = int(input())
+
+print(3.0 ** n)
 `,
+      idiom: 'Nothing special: an `int` grows as far as it has to.',
     },
     hours: {
       starter: prog`
-minutes = 500
+# This part reads minutes.
+minutes = int(input())
+
 print(minutes)
 `,
+      idiom: '`divmod(minutes, 60)` gives both answers at once.',
     },
     average: {
       starter: prog`
-a = 70
-b = 85
-c = 92
+# This part reads a, b and c.
+a, b, c = map(float, input().split())
+
 print(a + b + c)
 `,
+      idiom: 'Round only when you print. Keep the full value for every sum that follows.',
     },
     'two-orders': {
       starter: prog`
-price = 40
-delivery = 25
+# This part reads price and delivery.
+price, delivery = map(int, input().split())
+
 print(price * 3 + delivery * 2)
 `,
+      idiom: 'Give the order a name first, `order = price * 3 + delivery`, then print `order * 2`. No brackets needed.',
     },
     percent: {
       starter: prog`
-right = 45
-total = 60
+# This part reads right and total.
+right, total = map(int, input().split())
+
 print(right / total)
 `,
+      idiom: 'To show a share as percent, there is a format: `f"{right / total:.0%}"`. It rounds.',
     },
   },
   questions: {

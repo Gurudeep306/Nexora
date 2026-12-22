@@ -20,8 +20,8 @@ fmt.Println(bags, left)   // @print
     'pl-num-stored': prog`
 a := 0.1   // @a
 b := 0.2   // @b
-sum := a + b   // @sum
-fmt.Println(sum == 0.3)   // @want,compare
+total := a + b   // @sum
+fmt.Println(total == 0.3)   // @want,compare
 `,
     'pl-num-order': prog`
 fmt.Println(2 + 3 * 4)   // @plain,times,plus
@@ -156,7 +156,7 @@ import "fmt"
 func main() {
 	a := 0.1
 	b := 0.2
-	fmt.Println(a + b == 0.3)
+	fmt.Println(a+b == 0.3)
 }
 `,
       out: 'false\n',
@@ -169,7 +169,7 @@ import "fmt"
 
 func main() {
 	fmt.Println(10 - 4 - 3)
-	fmt.Println(2 + 6 * 5)
+	fmt.Println(2 + 6*5)
 }
 `,
       out: '3\n32\n',
@@ -201,6 +201,7 @@ func main() {
 	fmt.Println(a * a)
 }
 `,
+      line: [6, 7],
       kind: 'wrong',
       shows: '-1794967296\n',
       why: 'The answer, 2500000000, doesn\'t fit in an int32, so it rolled over. Use int64.',
@@ -226,6 +227,7 @@ func main() {
 	fmt.Println(7 / 2)
 }
 `,
+      line: 6,
       kind: 'wrong',
       shows: '3\n',
       why: 'Both numbers are whole, so the answer is whole too, and .5 is thrown away. Give the numbers a decimal point.',
@@ -251,6 +253,7 @@ func main() {
 	fmt.Println(price * 3)
 }
 `,
+      line: [6, 7],
       kind: 'wrong',
       shows: '3.3000000000000003\n',
       why: '1.1 can\'t be stored exactly, and multiplying makes the tiny error visible. Count money in paise, as whole numbers.',
@@ -276,6 +279,7 @@ func main() {
 	fmt.Println(5 ^ 2)
 }
 `,
+      line: 6,
       kind: 'wrong',
       shows: '7\n',
       why: '^ looks like a power sign, but it combines bits. To square a number, multiply it by itself.',
@@ -297,10 +301,11 @@ package main
 import "fmt"
 
 func main() {
-	sum := 145
-	fmt.Println(float64(sum / 2))
+	total := 145
+	fmt.Println(float64(total / 2))
 }
 `,
+      line: 7,
       kind: 'wrong',
       shows: '72\n',
       why: 'The whole division ran first and had already lost the .5. Convert first, then divide.',
@@ -310,8 +315,8 @@ package main
 import "fmt"
 
 func main() {
-	sum := 145
-	fmt.Println(float64(sum) / 2)
+	total := 145
+	fmt.Println(float64(total) / 2)
 }
 `,
       out: '72.5\n',
@@ -348,10 +353,15 @@ package main
 import "fmt"
 
 func main() {
-	var seconds int32 = 365 * 24 * 60 * 60
+	// This part reads days.
+	var days int32
+	fmt.Scan(&days)
+
+	seconds := days * 24 * 60 * 60
 	fmt.Println(seconds)
 }
 `,
+      idiom: 'Plain `int` has 64 bits on today\'s computers, so most Go code never meets this limit.',
     },
     hours: {
       starter: prog`
@@ -360,10 +370,14 @@ package main
 import "fmt"
 
 func main() {
-	minutes := 500
+	// This part reads minutes.
+	var minutes int
+	fmt.Scan(&minutes)
+
 	fmt.Println(minutes)
 }
 `,
+      idiom: '`/` and `%` for a sum like this; the `time` package when a program is full of times.',
     },
     average: {
       starter: prog`
@@ -372,12 +386,14 @@ package main
 import "fmt"
 
 func main() {
-	a := 70.0
-	b := 85.0
-	c := 92.0
+	// This part reads a, b and c.
+	var a, b, c float64
+	fmt.Scan(&a, &b, &c)
+
 	fmt.Println(a + b + c)
 }
 `,
+      idiom: 'Round only when you print. Keep the full value for every sum that follows.',
     },
     'two-orders': {
       starter: prog`
@@ -386,11 +402,14 @@ package main
 import "fmt"
 
 func main() {
-	price := 40
-	delivery := 25
-	fmt.Println(price * 3 + delivery * 2)
+	// This part reads price and delivery.
+	var price, delivery int
+	fmt.Scan(&price, &delivery)
+
+	fmt.Println(price*3 + delivery*2)
 }
 `,
+      idiom: 'Give the order a name first, `order = price * 3 + delivery`, then print `order * 2`. No brackets needed.',
     },
     percent: {
       starter: prog`
@@ -399,11 +418,14 @@ package main
 import "fmt"
 
 func main() {
-	right := 45
-	total := 60
+	// This part reads right and total.
+	var right, total int
+	fmt.Scan(&right, &total)
+
 	fmt.Println(right / total)
 }
 `,
+      idiom: 'To print the sign too, type it twice: `Printf("%d%%\\n", p)`.',
     },
   },
   questions: {

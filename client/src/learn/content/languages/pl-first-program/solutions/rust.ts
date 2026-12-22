@@ -31,7 +31,14 @@ fn main() {
 `,
   'fix-change': prog`
 fn main() {
-    println!("Change: {}", 100 - (30 + 20));
+    // This part reads paid, first and second.
+    let text = std::io::read_to_string(std::io::stdin()).unwrap();
+    let mut parts = text.split_whitespace();
+    let paid: i32 = parts.next().unwrap().parse().unwrap();
+    let first: i32 = parts.next().unwrap().parse().unwrap();
+    let second: i32 = parts.next().unwrap().parse().unwrap();
+
+    println!("Change: {}", paid - (first + second));
 }
 `,
 }

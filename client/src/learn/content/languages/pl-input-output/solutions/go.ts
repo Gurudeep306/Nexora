@@ -53,9 +53,13 @@ package main
 import "fmt"
 
 func main() {
-	fmt.Printf("%5d\n", 5)
-	fmt.Printf("%5d\n", 50)
-	fmt.Printf("%5d\n", 500)
+	// This part reads a, b and c.
+	var a, b, c int
+	fmt.Scan(&a, &b, &c)
+
+	fmt.Printf("%5d\n", a)
+	fmt.Printf("%5d\n", b)
+	fmt.Printf("%5d\n", c)
 }
 `,
   three: prog`
@@ -72,7 +76,7 @@ func main() {
 	out := bufio.NewWriter(os.Stdout)
 	var a, b, c int64
 	fmt.Fscan(in, &a, &b, &c)
-	fmt.Fprintln(out, a + b + c)
+	fmt.Fprintln(out, a+b+c)
 	out.Flush()
 }
 `,

@@ -3,15 +3,17 @@ import { prog } from '../../prog'
 
 const solutions: PackSolutions = {
   apples: prog`
-let apples = 7;
+// This part reads apples.
+let apples = Number(require("fs").readFileSync(0, "utf8"));
+
 console.log(apples);
 apples = apples + 5;
 console.log(apples);
 `,
   rotate: prog`
-let a = 1;
-let b = 2;
-let c = 3;
+// This part reads a, b and c.
+let [a, b, c] = require("fs").readFileSync(0, "utf8").split(" ").map(Number);
+
 const temp = a;
 a = b;
 b = c;
@@ -19,18 +21,25 @@ c = temp;
 console.log(a, b, c);
 `,
   'half-rupee': prog`
-const price = 99.5;
-console.log(price);
+// This part reads price.
+const price = Number(require("fs").readFileSync(0, "utf8"));
+
+const higher = price + 0.5;
+console.log(higher);
 `,
   'bigger-bus': prog`
 const SEATS = 50;
+// This part reads buses.
+const buses = Number(require("fs").readFileSync(0, "utf8"));
+
 console.log(SEATS);
 console.log(SEATS * 2);
-console.log(SEATS * 7);
+console.log(SEATS * buses);
 `,
   room: prog`
-const length = 12;
-const width = 5;
+// This part reads length and width.
+const [length, width] = require("fs").readFileSync(0, "utf8").split(" ").map(Number);
+
 console.log(length * width);
 console.log(2 * (length + width));
 `,

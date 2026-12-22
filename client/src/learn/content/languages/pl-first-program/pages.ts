@@ -9,7 +9,6 @@ const runs: Page = {
   id: 'runs',
   title: 'From text to a running program',
   summary: 'You write text. The CPU runs numbers. Something has to translate.',
-  minutes: 8,
   blocks: [
     { t: 'viz', algo: 'pl-run-pipeline', caption: 'Your file is translated on its way to the CPU, the part that does the work.' },
     { t: 'md', md: 'One command starts the whole trip.' },
@@ -33,6 +32,10 @@ const runs: Page = {
       task: 'Print a second line: `This is my first program`',
       tests: [{ input: '', output: 'I can code\nThis is my first program\n' }],
       hints: ['Copy the line that prints `I can code`.', 'Change only the text between the quotes.', 'Your new line goes under the first one, in place of the comment.'],
+      slips: [
+        { id: 'copied', out: ['I can code\nI can code\n'], say: 'You copied the line. Now change the text between the quotes.' },
+        { id: 'replaced', out: ['This is my first program\n'], say: 'The first line is gone. Keep it, and add yours below.' },
+      ],
     },
     { t: 'bridge', id: 'command', title: 'The same trip in another language', rows: [{ id: 'translate', name: 'Translate' }, { id: 'run', name: 'Run' }] },
     { t: 'check', ids: ['pf-runs-cpu', 'pf-runs-when', 'pf-runs-order'] },
@@ -59,7 +62,6 @@ const anatomy: Page = {
   id: 'anatomy',
   title: 'The parts of a program',
   summary: 'Where a program starts, and what each piece of it is for.',
-  minutes: 8,
   blocks: [
     { t: 'viz', algo: 'pl-line-by-line', caption: 'A program is a list of instructions, run one at a time from top to bottom.' },
     { t: 'md', md: 'Tap each piece to see what it is for.' },
@@ -84,6 +86,10 @@ const anatomy: Page = {
       task: 'Print these three lines, exactly.',
       tests: [{ input: '', output: 'Train 12951\nMumbai to Delhi\nPlatform 3\n' }],
       hints: ['You need three statements, one for each line.', 'Each one looks like the line that printed `From: Pune`.', 'Check capitals and spaces: `Platform 3`, not `platform3`.'],
+      slips: [
+        { id: 'one-line', out: ['Train 12951 Mumbai to Delhi Platform 3\n'], say: 'Every line of the board needs its own print.' },
+        { id: 'small', out: ['train 12951\nmumbai to delhi\nplatform 3\n'], say: 'Capital letters count: Train, Mumbai, Delhi, Platform.' },
+      ],
     },
     {
       t: 'bridge',
@@ -122,7 +128,6 @@ const printing: Page = {
   id: 'printing',
   title: 'Printing',
   summary: 'Every character has its place. You decide when a new line starts.',
-  minutes: 9,
   blocks: [
     { t: 'viz', algo: 'pl-print-cursor', caption: 'The cursor marks where the next character lands. Only a newline moves it down.' },
     { t: 'md', md: 'Text goes in quotes. A sum without quotes is worked out first.' },
@@ -148,6 +153,10 @@ const printing: Page = {
       task: 'Print a table with a **tab** between the columns, then the result in quotes.',
       tests: [{ input: '', output: 'Name\tMarks\nAsha\t92\nResult: "pass"\n' }],
       hints: ['A tab inside text is written `\\t`.', 'The first line is `Name\\tMarks`, with no spaces.', 'In the last line, write each quote as `\\"`.'],
+      slips: [
+        { id: 'spaces', out: ['Name    Marks\nAsha    92\nResult: "pass"\n'], say: 'It looks right, but those are spaces. A tab is one character, written `\\t`.' },
+        { id: 'no-quotes', out: ['Name\tMarks\nAsha\t92\nResult: pass\n'], say: 'The quotes around pass are missing. Write each as `\\"`.' },
+      ],
     },
     {
       t: 'bridge',
@@ -186,7 +195,6 @@ const layout: Page = {
   id: 'layout',
   title: 'Comments, statements and layout',
   summary: 'Notes for people, and how the computer knows where a statement ends.',
-  minutes: 7,
   blocks: [
     { t: 'viz', algo: 'pl-skip-comments', caption: 'Everything after a comment mark is for people. The computer skips it.' },
     { t: 'md', md: 'A **statement** is one complete instruction. A **comment** explains why it is there.' },
@@ -210,6 +218,11 @@ const layout: Page = {
       task: 'The `debug` line was only for testing. Stop it from printing, but keep it in the file.',
       tests: [{ input: '', output: 'Marks saved\nGoodbye\n' }],
       hints: ['You don\'t need to delete anything.', 'Put a comment mark at the start of the line.', 'In the editor, Ctrl + / (⌘ + / on a Mac) does it for you.'],
+      slips: [
+        { id: 'too-much', out: ['Marks saved\n'], say: 'Goodbye is switched off as well. The mark goes in front of the debug line only.' },
+        { id: 'inside', out: ['Marks saved\n// debug: step 2\nGoodbye\n'], say: 'Inside the quotes the mark is just text. Put it at the start of the line.', langs: ['c', 'cpp', 'java', 'js', 'go', 'rust'] },
+        { id: 'inside-py', out: ['Marks saved\n# debug: step 2\nGoodbye\n'], say: 'Inside the quotes the mark is just text. Put it at the start of the line.', langs: ['python'] },
+      ],
     },
     {
       t: 'bridge',
@@ -241,7 +254,6 @@ const errors: Page = {
   id: 'errors',
   title: 'Your first errors',
   summary: 'Three kinds of mistake, and how to read what the computer says about them.',
-  minutes: 9,
   blocks: [
     { t: 'viz', algo: 'pl-three-gates', caption: 'A mistake can stop you before the run, during it, or not at all.' },
     { t: 'md', md: 'An error message is an address and a reason. Below, `total` is a name for a sum: the next lesson explains names.' },
@@ -262,9 +274,17 @@ const errors: Page = {
       t: 'make',
       id: 'fix-change',
       title: 'Fix the change',
-      task: 'Change the program so that it prints `Change: 50`. Let the computer do the sum.',
-      tests: [{ input: '', output: 'Change: 50\n' }],
-      hints: ['What do the two things cost together?', 'That sum has to happen first, and brackets are always worked out first.', 'Put brackets around `30 + 20`.'],
+      task: 'You pay 100 for two things, at 30 and 20. Repair the last line, so that the change is right for any three numbers.',
+      tests: [
+        { input: '100 30 20\n', output: 'Change: 50\n' },
+        { input: '50 10 5\n', output: 'Change: 35\n' },
+        { input: '500 120 80\n', output: 'Change: 300\n' },
+      ],
+      hints: ['What do the two things cost together?', 'That sum has to happen first, and brackets are always worked out first.', 'Put brackets around `first + second`.'],
+      slips: [
+        { id: 'same-order', out: ['Change: 90\n', 'Change: 45\n', 'Change: 460\n'], say: 'The second price was added, not taken away. Which two numbers belong together?' },
+        { id: 'one', out: ['Change: 70\n', 'Change: 40\n', 'Change: 380\n'], say: 'Only the first thing was paid for. Both prices have to go.' },
+      ],
     },
     {
       t: 'bridge',

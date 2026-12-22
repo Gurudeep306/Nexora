@@ -35,6 +35,7 @@ console.log(SEATS);   // @end
 const bestScore = 92;   // @good
 const 2nd_score = 85;   // @digit
 const best score = 92;   // @space
+const return = 90;   // @kept
 `,
   },
   syntax: {
@@ -150,18 +151,18 @@ console.log("1 + 1");
     },
     'one-place': {
       code: prog`
-const PRICE = 40;
+const PRICE = 50;
 console.log(PRICE * 2);
 console.log(PRICE * 5);
 `,
-      out: '80\n200\n',
+      out: '100\n250\n',
     },
     capitals: {
       code: prog`
-const MAX = 100;
-const max = 64;
-console.log(max);
-console.log(MAX);
+const SCORE = 100;
+const score = 64;
+console.log(score);
+console.log(SCORE);
 `,
       out: '64\n100\n',
     },
@@ -172,6 +173,7 @@ console.log(MAX);
 const age = 19;
 console.log("age");
 `,
+      line: 2,
       kind: 'wrong',
       shows: 'age\n',
       why: 'In quotes, age is just three letters. Without quotes it means the value.',
@@ -189,6 +191,7 @@ a = b;
 b = a;
 console.log(a, b);
 `,
+      line: [3, 4],
       kind: 'wrong',
       shows: '9 9\n',
       why: 'The first line overwrites a, so its 5 is gone. The second line copies 9 back into b. Save one value first.',
@@ -207,6 +210,7 @@ console.log(a, b);
 const age = "19";
 console.log(age + 1);
 `,
+      line: 1,
       kind: 'wrong',
       shows: '191\n',
       why: '"19" is text, and + joins text: "19" and 1 become 191. Leave the quotes off for a number.',
@@ -222,6 +226,7 @@ const SEATS = 72;
 SEATS = 80;
 console.log(SEATS);
 `,
+      line: 2,
       kind: 'runtime',
       shows: 'main.js:2\nSEATS = 80;\n      ^\n\nTypeError: Assignment to constant variable.',
       match: 'Assignment to constant variable',
@@ -232,20 +237,21 @@ console.log(SEATS);
 `,
       out: '72\n',
     },
-    space: {
+    kept: {
       code: prog`
-const best score = 92;
-console.log(best);
+const return = 90;
+console.log(return * 2);
 `,
+      line: [1, 2],
       kind: 'compile',
-      shows: 'main.js:1\nconst best score = 92;\n      ^^^^\n\nSyntaxError: Missing initializer in const declaration',
-      match: 'Missing initializer',
-      why: 'A space ends a name, so score is an extra word nobody expected. Write bestScore.',
+      shows: 'main.js:1\nconst return = 90;\n      ^^^^^^\n\nSyntaxError: Unexpected token \'return\'',
+      match: 'Unexpected token',
+      why: 'return is one of the language\'s own words, so it can\'t be a name. Write returnFare.',
       fix: prog`
-const bestScore = 92;
-console.log(bestScore);
+const returnFare = 90;
+console.log(returnFare * 2);
 `,
-      out: '92\n',
+      out: '180\n',
     },
   },
   arrange: {
@@ -272,41 +278,55 @@ console.log(bestScore);
   makes: {
     apples: {
       starter: prog`
-let apples = 7;
+// This part reads apples.
+let apples = Number(require("fs").readFileSync(0, "utf8"));
+
 console.log(apples);
-// your code here
+// add 5 to apples, then print it again
 `,
+      idiom: '`apples += 5` says the same, shorter. Most programmers write it that way.',
     },
     rotate: {
       starter: prog`
-let a = 1;
-let b = 2;
-let c = 3;
+// This part reads a, b and c.
+let [a, b, c] = require("fs").readFileSync(0, "utf8").split(" ").map(Number);
+
 // your code here
 console.log(a, b, c);
 `,
+      idiom: '`[a, b, c] = [b, c, a];` does it in one line, with no temp.',
     },
     'half-rupee': {
       starter: prog`
-const price = 99;
+// This part reads price.
+const price = Number(require("fs").readFileSync(0, "utf8"));
+
+// your code here
 console.log(price);
 `,
+      idiom: 'Nothing to say: every ordinary number here has the same type.',
     },
     'bigger-bus': {
       starter: prog`
 const SEATS = 40;
+// This part reads buses.
+const buses = Number(require("fs").readFileSync(0, "utf8"));
+
 console.log(SEATS);
 console.log(SEATS * 2);
-console.log(SEATS * 7);
+console.log(SEATS * buses);
 `,
+      idiom: 'Fixed numbers like this one are often written in capitals at the top of the file.',
     },
     room: {
       starter: prog`
-const length = 12;
-const width = 5;
+// This part reads length and width.
+const [length, width] = require("fs").readFileSync(0, "utf8").split(" ").map(Number);
+
 console.log(length * width);
 // your code here
 `,
+      idiom: 'In a longer program, give the result a name too: `perimeter` says more than the sum does.',
     },
   },
   questions: {

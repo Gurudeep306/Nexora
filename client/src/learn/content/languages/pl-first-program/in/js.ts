@@ -156,6 +156,7 @@ console.log("Change:", 100 - 30 + 20);
 console.log("start");
 consle.log("end");
 `,
+      line: 2,
       kind: 'runtime',
       shows: 'start\nmain.js:2\nconsle.log("end");\n^\n\nReferenceError: consle is not defined',
       match: 'ReferenceError',
@@ -170,6 +171,7 @@ console.log("end");
       code: prog`
 console.log("From: Pune);
 `,
+      line: 1,
       kind: 'compile',
       shows: 'main.js:1\nconsole.log("From: Pune);\n            ^^^^^^^^^^^^^\n\nSyntaxError: Invalid or unexpected token',
       match: 'SyntaxError',
@@ -183,6 +185,7 @@ console.log("From: Pune");
       code: prog`
 console.log("She said "go"");
 `,
+      line: 1,
       kind: 'compile',
       shows: 'main.js:1\nconsole.log("She said "go"");\n            ^^^^^^^^^^^\n\nSyntaxError: missing ) after argument list',
       match: 'SyntaxError',
@@ -197,6 +200,7 @@ console.log("She said \"go\"");
 console.log("Pune");  last stop
 console.log("Mumbai");
 `,
+      line: 1,
       kind: 'compile',
       shows: 'main.js:1\nconsole.log("Pune");  last stop\n                           ^^^^\n\nSyntaxError: Unexpected identifier \'stop\'',
       match: 'SyntaxError',
@@ -212,6 +216,7 @@ console.log("Mumbai");
 const total = 70 + 90;
 console.log(totl);
 `,
+      line: 2,
       kind: 'runtime',
       shows: 'main.js:2\nconsole.log(totl);\n            ^\n\nReferenceError: totl is not defined',
       match: 'ReferenceError',
@@ -242,25 +247,43 @@ console.log(total);
     },
   },
   makes: {
-    'two-lines': { starter: prog`
+    'two-lines': {
+      starter: prog`
 console.log("I can code");
 // your code here
-` },
-    board: { starter: prog`
+`,
+      idiom: 'One `console.log` for each line of output.',
+    },
+    board: {
+      starter: prog`
 // your code here
-` },
-    'marks-table': { starter: prog`
+`,
+      idiom: 'For several lines at once, a text in backticks keeps them as you typed them.',
+    },
+    'marks-table': {
+      starter: prog`
 console.log("Name Marks");
 // your code here
-` },
-    quiet: { starter: prog`
+`,
+      idiom: 'With quotes inside, use the other kind outside: `\'Result: "pass"\'` needs no backslash.',
+    },
+    quiet: {
+      starter: prog`
 console.log("Marks saved");
 console.log("debug: step 2");
 console.log("Goodbye");
-` },
-    'fix-change': { starter: prog`
-console.log("Change:", 100 - 30 + 20);
-` },
+`,
+      idiom: 'Switch a line off while you test. Before you share the program, delete it.',
+    },
+    'fix-change': {
+      starter: prog`
+// This part reads paid, first and second.
+const [paid, first, second] = require("fs").readFileSync(0, "utf8").split(" ").map(Number);
+
+console.log("Change:", paid - first + second);
+`,
+      idiom: '`paid - first - second` is right too. Choose the one that reads like your thought.',
+    },
   },
   questions: {
     'pf-runs-when': { answer: 2, explain: 'Names are looked up only when their line runs. This line never runs, so nobody notices.' },
