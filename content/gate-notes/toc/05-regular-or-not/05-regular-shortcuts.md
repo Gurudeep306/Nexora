@@ -55,6 +55,72 @@ Intersect with $a^*b^*$. For strings of the form $ww$ use $a^*ba^*b$. Then read 
 - **Example:** $\{w : n_a(w) < n_b(w)\}$ becomes $a^nb^m$ with $n < m$: not regular.
 :::
 
+::::example{#ex-sieve-more view="row" level="easy" title="More a’s than b’s, any order" adds="an inequality in any order" depth="quick"}
+$L$ = strings with more a’s than b’s. Which sieve, and what is left?
+
+:::step{why="Force the order."}
+$L \cap a^*b^* = \{a^nb^m : n > m\}$.
+:::
+
+:::answer
+Two free counts are compared: **not regular**, so $L$ is not either.
+:::
+
+:::pattern{#fig-x-sieve-more spec="toc-05-x-sieve-more" depth="quick"}
+:::
+::::
+
+::::example{#ex-sieve-pal view="row" level="medium" title="Palindromes" adds="let exactly one marker through" depth="quick"}
+Show with a sieve that the palindromes over $\{a,b\}$ are not regular.
+
+:::step{why="Allow exactly one b."}
+$L \cap a^*ba^*$: the b must stand in the middle.
+:::
+
+:::step{why="Read off the exponents."}
+$\{a^nba^n\}$.
+:::
+
+:::answer
+**Not regular.**
+:::
+
+:::pattern{#fig-x-sieve-pal spec="toc-05-x-sieve-pal" depth="quick"}
+:::
+::::
+
+::::example{#ex-sieve-brackets view="row" level="gate" title="Balanced brackets" adds="recognise the shape under other letters" depth="quick"}
+Write a for an opening and b for a closing bracket. Which sieve shows that the balanced strings are not regular?
+
+:::step{why="Let all opening brackets come first."}
+Intersect with $a^*b^*$.
+:::
+
+:::step{why="What is balanced there?"}
+As many closing as opening brackets: $a^nb^n$.
+:::
+
+:::answer
+$a^*b^*$, and the brackets are **not regular**.
+:::
+::::
+
+::::example{#ex-sieve-complement view="row" level="gate" title="Complement first, then the sieve" adds="sometimes the complement is faster than a sieve" depth="quick"}
+$L = \{a,b\}^* - \{a^nb^n\}$. Someone tries $L \cap a^*b^*$. Is there a faster way?
+
+:::step{why="What does the sieve give?"}
+$\{a^nb^m : n \ne m\}$. That is not regular, but it needs one more step to see it.
+:::
+
+:::step{why="L is written as a complement."}
+Its complement is $a^nb^n$: not regular, done.
+:::
+
+:::answer
+**Judge the complement.** One step, no sieve.
+:::
+::::
+
 :::trap{#trap-sieve title="A regular result proves nothing" depth="quick"}
 $L \cap R$ regular tells you nothing about $L$. Even $R = \varnothing$ gives a regular result.
 :::
@@ -100,6 +166,72 @@ To refute “never regular”, let $B$ be the complement of $A$. The union is $\
 - **Example:** the symmetric difference of $A$ with itself is $\varnothing$, so that can be regular too.
 :::
 
+::::example{#ex-mix-cover view="row" level="easy" title="Two halves of a plane" adds="two halves can cover everything" depth="quick"}
+$A = \{a^nb^m : n \le m\}$, $B = \{a^nb^m : n \ge m\}$. What are $A \cup B$ and $A \cap B$?
+
+:::step{why="Any two numbers satisfy one of the two conditions."}
+$A \cup B = a^*b^*$.
+:::
+
+:::step{why="Both hold only when the numbers are equal."}
+$A \cap B = \{a^nb^n\}$.
+:::
+
+:::answer
+The union is **regular**, the intersection is **not**.
+:::
+
+:::pattern{#fig-x-mix-cover spec="toc-05-x-mix-cover" depth="quick"}
+:::
+::::
+
+::::example{#ex-mix-minus view="row" level="medium" title="Difference" adds="the difference of two hard languages" depth="quick"}
+$A$ and $B$ are not regular. Can $A - B$ be regular?
+
+:::step{why="Take the simplest case, B = A."}
+$A - A = \varnothing$.
+:::
+
+:::answer
+**Yes.**
+:::
+::::
+
+::::example{#ex-mix-with-regular view="row" level="gate" title="One of them is regular" adds="one regular partner, and the operation that never hides" depth="quick"}
+$R$ is regular, $N$ is not. Which **can** be regular: $R \cup N$, $R \cap N$, $RN$? Can $R \oplus N$?
+
+:::step{why="Hide N."}
+$\Sigma^* \cup N = \Sigma^*$, $\varnothing \cap N = \varnothing$, $\varnothing N = \varnothing$.
+:::
+
+:::step{why="This one can be undone."}
+If $R \oplus N$ were regular, so would $R \oplus (R \oplus N) = N$ be.
+:::
+
+:::answer
+The first three **can**. $R \oplus N$ **never** is.
+:::
+
+:::pattern{#fig-x-mix-with-regular spec="toc-05-x-mix-xor" depth="quick"}
+:::
+::::
+
+::::example{#ex-mix-star view="row" level="gate" title="The star of a hard language" adds="the star does not help with two letters" depth="quick"}
+$A = \{a^nb^n : n \ge 0\}$. Is $A^*$ regular?
+
+:::step{why="A star often helps with one letter. Here there are two."}
+Try a sieve that allows only one block.
+:::
+
+:::step{why="Cut with a*b*."}
+$A^* \cap a^*b^* = \{a^nb^n\}$: a second block would put an a after a b.
+:::
+
+:::answer
+**Not regular.** “The star is always regular” is only for one letter.
+:::
+::::
+
 :::practice{id="nx-toc-05-05-q03" view="row" title="Two non-regular languages" depth="quick"}
 :::
 :::practice{id="nx-toc-05-05-q04" view="row" title="Glue something to aⁿbⁿ" depth="quick"}
@@ -141,6 +273,78 @@ For blocks of $x$ and $y$ it is $xy - x - y$. Every larger length can be made.
 - **Fails when:** they have one. For 4 and 6 the formula says 14, but 14 = 4 + 4 + 6. Divide by 2 first: 2 and 3 give 1, so the longest missing even length is 2.
 - **Example:** 3 and 5: $15 - 8 = 7$.
 :::
+
+::::example{#ex-tiles-23 view="row" level="easy" title="Blocks of 2 and 3" adds="only one length is missing" depth="quick"}
+How many states has the smallest DFA of $(aa + aaa)^*$?
+
+:::step{why="Which lengths are missing?"}
+Only 1.
+:::
+
+:::step{why="Use the rule."}
+$1 \cdot 2 + 1 = 3$.
+:::
+
+:::answer
+**3 states.**
+:::
+
+:::pattern{#fig-x-tiles-23 spec="toc-05-x-tiles-23" depth="quick"}
+:::
+::::
+
+::::example{#ex-tiles-36 view="row" level="medium" title="One block divides the other" adds="the rule needs blocks that do not divide each other" depth="quick"}
+Smallest DFA of $(a^3 + a^6)^*$?
+
+:::step{why="6 = 3 + 3 adds nothing new."}
+The language is $(aaa)^*$.
+:::
+
+:::answer
+**3 states.** The rule with $(x-g)(y-g)/g + 1$ would give 1: it needs blocks that do not divide each other.
+:::
+
+:::pattern{#fig-x-tiles-36 spec="toc-05-x-tiles-36" depth="quick"}
+:::
+::::
+
+::::example{#ex-tiles-58 view="row" level="gate" title="Blocks of 5 and 8" adds="the longest missing string and the states together" depth="quick"}
+$L = (a^5 + a^8)^*$. The longest string not in $L$, and the number of states?
+
+:::step{why="No common divisor."}
+$5 \cdot 8 - 5 - 8 = 27$.
+:::
+
+:::step{why="One state for each length 0 to 27, one for “28 or more”."}
+$27 + 2 = 29 = 4 \cdot 7 + 1$.
+:::
+
+:::answer
+$a^{27}$, and **29 states**.
+:::
+
+:::pattern{#fig-x-tiles-58 spec="toc-05-x-tiles-58" depth="quick"}
+:::
+::::
+
+::::example{#ex-tiles-odd view="row" level="gate" title="Endlessly many blocks" adds="endlessly many blocks, but few are needed" depth="quick"}
+$L = \{a^3, a^5, a^7, a^9, \ldots\}$. How many states has the smallest DFA of $L^*$?
+
+:::step{why="Which blocks are really needed?"}
+Every odd number from 9 on is a smaller odd block plus 3 + 3. So 3, 5 and 7 are enough.
+:::
+
+:::step{why="Fill the line."}
+0, 3, 5, 6, 7, 8, … Only 1, 2 and 4 are missing.
+:::
+
+:::answer
+**6 states**: lengths 0 to 4, and one for “5 or more”.
+:::
+
+:::pattern{#fig-x-tiles-odd spec="toc-05-x-tiles-odd" depth="quick"}
+:::
+::::
 
 :::practice{id="nx-toc-05-05-q05" view="row" title="States for blocks of 4 and 7" depth="quick"}
 :::
@@ -184,6 +388,79 @@ Write the language with exponents and replace the letters there: $a^nb^n$ become
 - **Fails when:** a separator stays between them. With $a, b \to 0$ and $c \to 1$, $a^ncb^n$ becomes $0^n10^n$: still not regular.
 - **Example:** $a \to 0,\ b \to 00$: $0^{3n}$, regular.
 :::
+
+::::example{#ex-h-simple view="row" level="easy" title="Replace the letters in an expression" adds="replace letters inside an expression" depth="quick"}
+$h(a) = 00$, $h(b) = 1$. What is $h((ab)^*)$?
+
+:::step{why="Replace inside the expression and keep all operators."}
+$(00 \cdot 1)^*$.
+:::
+
+:::answer
+$(001)^*$: **regular**.
+:::
+
+:::machine{#fig-x-h-simple spec="toc-05-x-h-simple" depth="quick"}
+:::
+::::
+
+::::example{#ex-h-inverse view="row" level="medium" title="Backwards" adds="a letter whose image never fits" depth="quick"}
+$L = (01)^*$, $h(a) = 01$, $h(b) = 10$. What is $h^{-1}(L)$?
+
+:::step{why="Which strings over a and b land in L?"}
+Only a’s: 01 01 01.
+:::
+
+:::step{why="Can a b help?"}
+A b writes 10. After any number of 01 a 1 cannot come next.
+:::
+
+:::answer
+$a^*$. **Regular**, as always.
+:::
+
+:::machine{#fig-x-h-inverse spec="toc-05-x-h-inverse" depth="quick"}
+:::
+::::
+
+::::example{#ex-quotient view="row" level="gate" title="Cut off one string" adds="cut off one string, or any number" depth="quick"}
+$L = a^*bb$. What is $L/\{b\}$, and what is $L/b^*$?
+
+:::step{why="Take away exactly one b at the end."}
+$L/\{b\} = a^*b$.
+:::
+
+:::step{why="Now any number of b’s, also none."}
+What is left may be $a^*bb$, $a^*b$ or $a^*$.
+:::
+
+:::answer
+$a^*b$, and $a^*(\varepsilon + b + bb)$.
+:::
+
+:::machine{#fig-x-quotient spec="toc-05-x-quotient" depth="quick"}
+:::
+::::
+
+::::example{#ex-h-proof view="row" level="gate" title="Use h to prove something" adds="use the inverse replacement as a proof" depth="quick"}
+Prove that $\{0^n1^m0^n : n \ge 0, m \ge 1\}$ is not regular, without pumping.
+
+:::step{why="Make the first and the last block look different."}
+Let $h(a) = 0$, $h(b) = 1$, $h(c) = 0$.
+:::
+
+:::step{why="Go backwards and fix the order with a sieve."}
+$h^{-1}(L) \cap a^*bc^* = \{a^nbc^n\}$.
+:::
+
+:::step{why="This compares two free counts."}
+It is not regular, and both steps keep regular languages regular.
+:::
+
+:::answer
+**Not regular.** Inverse homomorphism and intersection together rename letters.
+:::
+::::
 
 :::machine{#try-preimage spec="toc-05-try-preimage" depth="quick"}
 :::

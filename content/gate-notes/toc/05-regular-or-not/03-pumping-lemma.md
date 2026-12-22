@@ -86,6 +86,82 @@ Start on the border of the condition. Then pump the way that crosses it: fewer o
 - **Example:** $n \ge m$: take $s = a^pb^p$ and $i = 0$.
 :::
 
+::::example{#ex-prove-pal view="row" level="easy" title="One b in the middle" adds="the marker b splits the string" depth="quick"}
+Prove that $\{a^nba^n : n \ge 0\}$ is not regular.
+
+:::step{why="Make the first p symbols all a."}
+Pick $s = a^pba^p$.
+:::
+
+:::step{why="y is a block of a’s before the b."}
+Repeat it: more a’s before the b than after it.
+:::
+
+:::answer
+Every cut breaks: **not regular**.
+:::
+
+:::pattern{#fig-x-prove-pal spec="toc-05-x-game-pal" depth="quick"}
+:::
+::::
+
+::::example{#ex-prove-less view="row" level="medium" title="Fewer a’s than b’s" adds="a proof that needs i = 2" depth="quick"}
+Prove that $\{a^nb^m : n < m\}$ is not regular.
+
+:::step{why="Stay on the border."}
+Pick $s = a^pb^{p+1}$.
+:::
+
+:::step{why="Removing a’s would keep it inside, so add some."}
+$i = 2$: at least $p + 1$ a’s and only $p + 1$ b’s. Out.
+:::
+
+:::answer
+**Not regular**, and $i = 0$ would have proved nothing.
+:::
+
+:::pattern{#fig-x-prove-less spec="toc-05-x-game-less" depth="quick"}
+:::
+::::
+
+::::example{#ex-prove-powers view="row" level="gate" title="Lengths that double" adds="squeeze the new length between two members" depth="quick"}
+Prove that $\{a^{2^n} : n \ge 0\}$ is not regular.
+
+:::step{why="One letter: only the length changes."}
+Pick $s = a^{2^p}$, and let $|y| = k$ with $1 \le k \le p$.
+:::
+
+:::step{why="Repeat y once and compare with the next power."}
+$2^p < 2^p + k \le 2^p + p < 2^{p+1}$, because $p < 2^p$.
+:::
+
+:::answer
+The new length lies strictly between two powers of 2: **not regular**.
+:::
+
+:::pattern{#fig-x-prove-powers spec="toc-05-x-game-powers" depth="quick"}
+:::
+::::
+
+::::example{#ex-prove-ww view="row" level="gate" title="A good and a bad choice for ww" adds="a bad choice of s proves nothing" depth="quick"}
+Prove that $\{ww : w \in \{a,b\}^*\}$ is not regular. Why does $s = a^{2p}$ not work?
+
+:::step{why="With only a’s the opponent takes y = aa."}
+Every even number of a’s is in the language. The cut survives.
+:::
+
+:::step{why="Put a marker into w, so that the two halves cannot slide."}
+Pick $s = a^pba^pb$. Now y changes only the first block of a’s.
+:::
+
+:::answer
+$a^pba^pb$ wins against every cut, $a^{2p}$ does not.
+:::
+
+:::pattern{#fig-x-prove-ww spec="toc-05-x-game-ww" depth="quick"}
+:::
+::::
+
 :::practice{id="nx-toc-05-03-q01" view="row" title="Choose the winning move" depth="quick"}
 :::
 :::practice{id="nx-toc-05-03-q02" view="row" title="How many legal cuts?" depth="quick"}
@@ -126,6 +202,72 @@ If $p$ works, every larger number works too. So when just one option can be a pu
 - **Fails when:** it asks for the **smallest** one. For $\{a^{4+2k}\}$, 6 works, but the smallest is 5.
 - **Example:** $\{a^{1+5k}\}$ with options 2, 3, 4, 7: only 7 can be right. Check: $\max(2, 5) = 5 \le 7$.
 :::
+
+::::example{#ex-len-astar view="row" level="easy" title="The smallest possible case" adds="the smallest value there is" depth="quick"}
+Smallest pumping length of $a^*$? (p is at least 1.)
+
+:::step{why="Take the shortest string with one symbol."}
+a: with y = a you get every number of a’s.
+:::
+
+:::answer
+**1.**
+:::
+::::
+
+::::example{#ex-len-ab view="row" level="medium" title="One fixed letter first" adds="the loop may come after a fixed start" depth="quick"}
+Smallest pumping length of $ab^*$?
+
+:::step{why="The string a is stuck: remove it and nothing legal is left."}
+So $p \ge 2$.
+:::
+
+:::step{why="Longer strings have a b among the first two symbols."}
+y = b works.
+:::
+
+:::answer
+**2.**
+:::
+
+:::machine{#fig-x-len-ab spec="toc-05-x-len-ab" depth="quick"}
+:::
+::::
+
+::::example{#ex-len-loop view="row" level="gate" title="The loop is longer than the start" adds="the loop decides, not the shortest string" depth="quick"}
+Smallest pumping length of $\{a^{3+5k}\}$, $k \ge 0$?
+
+:::step{why="The shortest string is stuck."}
+$a^3$: $p \ge 4$.
+:::
+
+:::step{why="y must be a whole loop of 5."}
+$a^8$ needs $|y| = 5 \le p$.
+:::
+
+:::answer
+$\max(3 + 1, 5) =$ **5**.
+:::
+
+:::pattern{#fig-x-len-loop spec="toc-05-x-len-loop" depth="quick"}
+:::
+::::
+
+::::example{#ex-len-finite view="row" level="gate" title="A finite language" adds="no string is long enough" depth="quick"}
+Smallest pumping length of $\{a, bb, abab\}$?
+
+:::step{why="In a finite language nothing can be repeated for ever."}
+Every string of the language is stuck.
+:::
+
+:::step{why="p must be larger than the longest one."}
+Then no string is long enough, and the lemma holds without any work.
+:::
+
+:::answer
+**5**, one more than the longest string.
+:::
+::::
 
 :::trap{#trap-states title="p is not the number of states" depth="quick"}
 A DFA with $n$ states shows that $p = n$ **works**. A smaller $p$ may work as well. For a finite language the smallest is (longest length) + 1.
@@ -177,6 +319,76 @@ Any option that concludes something from “$L$ satisfies the pumping lemma” i
 - **Example:** “$L$ satisfies the lemma, so $L$ is infinite” is wrong as well: every finite language satisfies it.
 :::
 
+::::example{#ex-finite-passes view="row" level="easy" title="Do finite languages satisfy the lemma?" adds="finite languages pass without any pumping" depth="quick"}
+$L = \{ab\}$. Is there a pumping length?
+
+:::step{why="The lemma speaks only about strings of length at least p."}
+Take $p = 3$. There are none.
+:::
+
+:::answer
+**Yes.** Every finite language is regular, so it has to satisfy the lemma.
+:::
+
+:::pattern{#fig-x-finite-passes spec="toc-05-x-finite-passes" depth="quick"}
+:::
+::::
+
+::::example{#ex-shield view="row" level="medium" title="A shield of c’s" adds="build a language that fools the lemma" depth="quick"}
+$L = \{c^ia^nb^n : i \ge 1\} \cup \{a,b\}^*$. Does it satisfy the lemma? Is it regular?
+
+:::step{why="Find something harmless to pump in every string."}
+With a c in front, pump one c. If no c is left, the string is in $\{a,b\}^*$. Without c’s anything may be pumped.
+:::
+
+:::step{why="Now look behind the shield."}
+$L \cap ca^*b^* = \{ca^nb^n\}$: not regular.
+:::
+
+:::answer
+It **passes the lemma and is not regular**.
+:::
+
+:::pattern{#fig-x-shield spec="toc-05-x-shield" depth="quick"}
+:::
+::::
+
+::::example{#ex-contra view="row" level="gate" title="Which argument is correct?" adds="failing can be carried over to the complement" depth="quick"}
+(i) “$L$ fails the lemma, so $L$ is not regular.” (ii) “$\overline{L}$ fails the lemma, so $L$ is not regular.” (iii) “$L$ passes, so $L$ is regular.”
+
+:::step{why="Failing is the one safe direction."}
+(i) is correct.
+:::
+
+:::step{why="Use closure under complement."}
+(ii) $\overline{L}$ is not regular, so $L$ is not either. Correct.
+:::
+
+:::step{why="This is the trap."}
+(iii) is wrong.
+:::
+
+:::answer
+**(i) and (ii).** When $L$ passes, try its complement.
+:::
+::::
+
+::::example{#ex-choose-tool view="row" level="gate" title="When the lemma is stuck" adds="two tools for when the lemma is stuck" depth="quick"}
+$L = \{c^ia^nb^n : i \ge 1\} \cup \{a,b\}^*$ passes the lemma. Name two other ways to show that it is not regular.
+
+:::step{why="Cut the shield away."}
+Intersect with $ca^*b^*$ and use that $ca^nb^n$ is not regular.
+:::
+
+:::step{why="Or name endless classes."}
+$x_i = ca^i$ with the ending $b^i$.
+:::
+
+:::answer
+**Intersection** with a regular language, or **Myhill–Nerode**.
+:::
+::::
+
 :::pyq{id="it-2005-cs-40" view="row" title="It satisfies both pumping lemmas" tests="fig-survive" depth="quick"}
 :::
 :::practice{id="nx-toc-05-03-q05" view="row" title="Which claims about the lemma hold?" depth="quick"}
@@ -217,6 +429,68 @@ Cross out states that the start cannot reach, and states that cannot reach a dou
 - **Fails when:** the loop reads only ε. Going round it adds nothing, so the language can still be finite.
 - **Example:** in the figure, choose *Loop in the dead state*: the loop is crossed out, so $L$ is finite.
 :::
+
+::::example{#ex-one-long view="row" level="easy" title="One long string is enough" adds="a single string can prove “infinite”" depth="quick"}
+A DFA with 5 states accepts a string of length 9. What do you know about $L$?
+
+:::step{why="9 symbols and 5 states: some state comes twice."}
+Walk that loop again and again.
+:::
+
+:::answer
+**$L$ is infinite.**
+:::
+::::
+
+::::example{#ex-unreachable view="row" level="medium" title="A loop that does not count" adds="a loop on an accepting state may not count" depth="quick"}
+A DFA has a loop on an accepting state, but the start cannot reach that state. Is $L$ infinite?
+
+:::step{why="Cross out what cannot be reached."}
+The loop goes with it.
+:::
+
+:::answer
+**Not because of that loop.** Check the states that are left.
+:::
+
+:::pattern{#fig-x-unreachable spec="toc-05-x-unreachable" depth="quick"}
+:::
+::::
+
+::::example{#ex-how-many view="row" level="gate" title="How many strings must be tested?" adds="count the strings of the test" depth="quick"}
+A DFA over $\{a,b\}$ has 3 states. How many strings must be tested at most to decide (i) whether $L$ is empty, (ii) whether $L$ is infinite?
+
+:::step{why="Empty: lengths 0 to n − 1."}
+$1 + 2 + 4 = 7$.
+:::
+
+:::step{why="Infinite: lengths n to 2n − 1, here 3 to 5."}
+$8 + 16 + 32 = 56$.
+:::
+
+:::answer
+**7 and 56.**
+:::
+::::
+
+::::example{#ex-same-language view="row" level="gate" title="Are two DFAs equal?" adds="decide whether two DFAs are equal" depth="quick"}
+$M_1$ has 3 states and $M_2$ has 4. They differ on some string. How long is the shortest such string at most, by the product machine?
+
+:::step{why="Accept where exactly one of the two accepts."}
+That is a product DFA with $3 \cdot 4 = 12$ states.
+:::
+
+:::step{why="It is not empty, so it accepts something shorter than its number of states."}
+At most $12 - 1$ symbols.
+:::
+
+:::answer
+**11.** So comparing two DFAs is a finite job.
+:::
+
+:::machine{#fig-x-same-language spec="toc-05-x-same" depth="quick"}
+:::
+::::
 
 :::practice{id="nx-toc-05-03-q06" view="row" title="A long string in an infinite language" depth="quick"}
 :::

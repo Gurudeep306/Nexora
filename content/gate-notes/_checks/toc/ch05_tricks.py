@@ -470,4 +470,6 @@ def replaced_exponents():
     not_regular(lambda w: any(w == "0" * n + "1" + "0" * n for n in range(30)), lambda i: "0" * i + "1", lambda i, j: "0" * i)
 
 
+import ch05_examples  # noqa: E402,F401  the proofs of the folded examples join the same count
+
 finish("05-regular-or-not")
