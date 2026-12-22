@@ -285,7 +285,7 @@ function Step({ s, subjectName }: { s: NextStep; subjectName: (x: string) => str
           title: subjectName(s.subject),
           line: `${marks(s.score)} of ${marks(s.max)} marks. More marks are open here than in any other subject.`,
           go: 'Build a mock on it',
-          to: `${GATE_ROUTES.tests}?build=1&subjects=${encodeURIComponent(s.subject)}`,
+          to: GATE_ROUTES.build({ subjects: s.subject }),
         }
       : s.kind === 'negative'
         ? {

@@ -1921,17 +1921,20 @@ Builder (Sheet 560px desktop / 94dvh sheet on a phone), rebuilt 2026-12-22 (rese
     shows the real interface; it does not grade answers." (https://gate2027.iitm.ac.in/mock_test_links).
   - Papers filtered by the paper menu (§3.0.2); IT papers under CSE.
   - Keys: `b` build, `f` full paper, `j`/`k` in tables, `Enter` sit/resume.
-  - URL: `?build=1&step=filters|size&subjects=&topics=os/deadlock&bank=&from=&types=&each=&years=&figures=
+  - URL: `/gate/tests/build?subjects=&topics=os/deadlock&bank=&from=&types=&each=&years=&figures=
     &level=&right=&marks=` (or `&count=`) `&minutes=&spread=&negative=` (a shared link opens the builder
-    filled in), `#papers`.
+    filled in; the old `/gate/tests?build=1&…` leads there), `#papers`.
   - "Mock by subject": a card per subject opens the builder on it (this replaced the Sectional row).
 - **States:** no history → that section is absent; resumable attempt → Resume row; error starting a
   paper → inline on that row "This paper couldn't be loaded. [Try again]"; unknown paper id in the URL
   → not-found page "No paper called cse-2024. Did you mean GATE CSE 2024 Set 1 or Set 2?" (ids are
-  `cse-2024-1`, `cse-2024-2`); builder with 0 matching → summary line "No questions match · widen the
-  years" and Start disabled with that reason.
-- **Motion:** M0; sheet `--d-sheet --ease-sheet`.
-- **Accessibility:** A0; the builder steps are tabs; the summary line is a polite live region.
+  `cse-2024-1`, `cse-2024-2`); builder with 0 matching → "No questions match. Choose more topics or fewer
+  filters." and Start disabled with that reason.
+- **Motion:** M0.
+- **Accessibility:** A0; the builder's counts line is a polite live region.
+- **Build a mock is a page, not a sheet** (owner, 2026-12-22: the box from the side "is looking worse, i want on page
+  good premium level of thing with good quality filters"). Three parts down the page (what it covers, which questions,
+  marks and time), and "Your mock" beside them, always in view: size, filters on (each removable), a possible mix, Start.
 - **Built 2026-12-22** (`polish/research/gate-mock-screens.md`; this replaces the rows above): "Carry on"
   (open tests and papers) · "Start a test" (three cards) · predicted mocks (three best, then twenty
   numbered tiles at a time) · a card per subject with its picture · past papers, the last eight years
@@ -1941,7 +1944,7 @@ Builder (Sheet 560px desktop / 94dvh sheet on a phone), rebuilt 2026-12-22 (rese
   `tests/gate-tests*.test.js` for the "mistakes" and "weak" sources if the server builds them (check
   `gate-me.js`).
 - **Build steps:** `pages/gate/ink/GateTestsInk.tsx` (merging the CBT list), redirect `/gate/cbt` →
-  `/gate/tests#papers` (`/gate/cbt/:paperId` stays the console), `gate/ink/TestBuilderSheet.tsx`
+  `/gate/tests#papers` (`/gate/cbt/:paperId` stays the console), `GateBuildInk.tsx`
   reusing `testsData.ts` presets.
 - **Done when:** D0; no tiles; no Easy/Medium/Hard words; the official mock link says it doesn't grade.
 

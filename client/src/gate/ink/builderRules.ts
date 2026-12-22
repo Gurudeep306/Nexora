@@ -29,9 +29,13 @@ export function toggleSubject(s: Scope, subject: string): Scope {
   return s.subjects.includes(subject) ? { subjects: s.subjects.filter((x) => x !== subject), topics } : { subjects: [...s.subjects, subject], topics }
 }
 
-/** One topic's box; `all` is every topic of the subject. */
+/**
+ * One topic tapped; `all` is every topic of the subject. From a whole subject
+ * it takes only that topic (what a tap on one of twelve means); after that,
+ * each tap adds or removes one. All of them is the whole subject again.
+ */
 export function toggleTopic(s: Scope, subject: string, topic: string, all: string[]): Scope {
-  const now = all.filter((t) => topicOn(s, subject, t))
+  const now = s.subjects.includes(subject) ? [] : all.filter((t) => topicOn(s, subject, t))
   const next = now.includes(topic) ? now.filter((t) => t !== topic) : [...now, topic]
   const rest: Scope = { subjects: s.subjects.filter((x) => x !== subject), topics: s.topics.filter((t) => !of(subject)(t)) }
   if (next.length === all.length) return { ...rest, subjects: [...rest.subjects, subject] }
@@ -67,4 +71,31 @@ export function testTitle(s: Scope, subjects: NamedSubject[]): string {
 export function matchesSearch(q: string, ...names: string[]): boolean {
   const hay = names.join(' ').toLowerCase()
   return q.toLowerCase().split(/\s+/).filter(Boolean).every((w) => hay.includes(w))
+}
+
+/** A mix's largest parts first ({ "os/scheduling": 4 } marks), as subjects or, for one subject, its topics. */
+export function mixParts(mix: Record<string, number>, subjects: NamedSubject[], most = 5): { parts: { id: string; name: string; marks: number }[]; more: number } {
+  const ids = new Set(Object.keys(mix).map((k) => k.split('/')[0]!))
+  const byTopic = ids.size === 1
+  const sum = new Map<string, number>()
+  for (const [k, n] of Object.entries(mix)) sum.set(byTopic ? k : k.split('/')[0]!, (sum.get(byTopic ? k : k.split('/')[0]!) ?? 0) + n)
+  const nameOf = (k: string) => {
+    const [id, t] = k.split('/')
+    const s = subjects.find((x) => x.id === id)
+    if (!t) return s?.name ?? 'Other'
+    return splitName(s?.topics.find((x) => x.id === t)?.name ?? 'Other').name
+  }
+  const all = [...sum].map(([id, marks]) => ({ id, name: nameOf(id), marks })).sort((a, b) => b.marks - a.marks || a.name.localeCompare(b.name))
+  return { parts: all.slice(0, most), more: Math.max(0, all.length - most) }
+}
+
+const MATHS = ['dm', 'la', 'calc', 'prob']
+/** The quick choices above the subjects; a group whose subjects the paper lacks is left out. */
+export function subjectGroups(subjects: { id: string }[]): { id: string; label: string; subjects: string[] }[] {
+  const ids = subjects.map((s) => s.id)
+  return [
+    { id: 'main', label: 'Main subjects', subjects: ids.filter((id) => id !== 'ga' && !MATHS.includes(id)) },
+    { id: 'maths', label: 'Engineering maths', subjects: ids.filter((id) => MATHS.includes(id)) },
+    { id: 'ga', label: 'Aptitude', subjects: ids.filter((id) => id === 'ga') },
+  ].filter((g) => g.subjects.length)
 }
