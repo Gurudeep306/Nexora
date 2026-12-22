@@ -12,8 +12,8 @@
       { "id": "start", "means": "look at the first symbol" },
       { "id": "had a", "means": "the first symbol was a" },
       { "id": "had b", "means": "the first symbol was b" },
-      { "id": "want a", "means": "the last symbol must be a" },
-      { "id": "want b", "means": "the last symbol must be b" }
+      { "id": "is a?", "means": "the last symbol must be a" },
+      { "id": "is b?", "means": "the last symbol must be b" }
     ],
     "start": "start",
     "accept": ["yes"],
@@ -27,18 +27,18 @@
       "had a": {
         "a": ["had a", "=", "R"],
         "b": ["had a", "=", "R"],
-        "⊔": ["want a", "=", "L", "The end. Step back onto the last symbol."]
+        "⊔": ["is a?", "=", "L", "The end. Step back onto the last symbol."]
       },
       "had b": {
         "a": ["had b", "=", "R"],
         "b": ["had b", "=", "R"],
-        "⊔": ["want b", "=", "L", "The end. Step back onto the last symbol."]
+        "⊔": ["is b?", "=", "L", "The end. Step back onto the last symbol."]
       },
-      "want a": {
+      "is a?": {
         "a": ["yes", "=", "S"],
         "b": ["no", "=", "S"]
       },
-      "want b": {
+      "is b?": {
         "b": ["yes", "=", "S"],
         "a": ["no", "=", "S"]
       }

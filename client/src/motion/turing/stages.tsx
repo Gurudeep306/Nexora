@@ -62,20 +62,23 @@ function Strip({ confs, conf, wrote, end, label }: { confs: Conf[]; conf: Conf; 
   const shift = all <= width ? (width - all) / 2 : Math.min(0, Math.max(width - all, width / 2 - at - cell / 2))
   return (
     <div className="tm-tape" ref={ref} data-end={end}>
-      <div className="tm-strip" style={{ width: all, transform: `translateX(${shift}px)`, ['--cell' as string]: `${cell}px` }}>
-        {Array.from({ length: n }, (_, k) => {
-          const i = lo + k
-          const sym = symbolAt(conf, i)
-          return (
-            <span key={i} className="tm-cell" data-blank={sym === BLANK || undefined} data-here={i === conf.head || undefined} data-wrote={i === wrote || undefined}>
-              {sym}
-            </span>
-          )
-        })}
-        <span className="tm-head" style={{ transform: `translateX(${at}px)` }}>
-          <b>{label ?? conf.state}</b>
-        </span>
-      </div>
+      {/* Drawn once the width is known, so the tape never slides in from a wrong place. */}
+      {width > 0 && (
+        <div className="tm-strip" style={{ width: all, transform: `translateX(${shift}px)`, ['--cell' as string]: `${cell}px` }}>
+          {Array.from({ length: n }, (_, k) => {
+            const i = lo + k
+            const sym = symbolAt(conf, i)
+            return (
+              <span key={i} className="tm-cell" data-blank={sym === BLANK || undefined} data-here={i === conf.head || undefined} data-wrote={i === wrote || undefined}>
+                {sym}
+              </span>
+            )
+          })}
+          <span className="tm-head" style={{ transform: `translateX(${at}px)` }}>
+            <b>{label ?? conf.state}</b>
+          </span>
+        </div>
+      )}
     </div>
   )
 }

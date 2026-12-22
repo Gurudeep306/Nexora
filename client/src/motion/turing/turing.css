@@ -192,13 +192,13 @@
   .tm-lane-name { grid-row: 1; }
   .tm-snap-pair { grid-template-columns: minmax(0, 1fr); }
   .am .tm-stage.tm-stage .tm-table { font-size: 11.5px; border-spacing: 2px; }
-  .am .tm-stage.tm-stage .tm-table td { min-width: 40px; padding: 3px 0; }
+  .am .tm-stage.tm-stage .tm-table td { min-width: 34px; padding: 3px 0; }
   .am .tm-stage.tm-stage .tm-table th { padding: 3px 1px; font-size: 11.5px; }
   .tm-next { font-size: 11px; }
   .am .tm-stage.tm-stage .tm-gates { border-spacing: 3px; }
   .am .tm-stage.tm-stage .tm-gates th { padding: 4px 3px; font-size: 13px; }
   .am .tm-stage.tm-stage .tm-gates thead small { display: none; }
-  .am .tm-stage.tm-stage .tm-gates td { min-width: 42px; }
+  .am .tm-stage.tm-stage .tm-gates td { min-width: 37px; }
   .tm-lists:has(.tm-list + .tm-list) .tm-list-head { min-height: 42px; align-content: start; }
   .tm-part.tm-part { width: 40px; }
   .tm-part.tm-part[data-part='to'] { width: 60px; font-size: 12.5px; }
@@ -234,6 +234,7 @@
 
 /* a folded tape */
 .tm-fold .tm-tcell { height: 34px; }
+.tm-fold .tm-memory { margin-top: 16px; }
 .tm-fold > div { --c: min(40px, calc(100cqi / var(--n))); }
 .tm-fold .tm-track-cells + .tm-track-cells { margin-top: 3px; }
 
