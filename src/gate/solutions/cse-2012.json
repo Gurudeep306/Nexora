@@ -10,12 +10,20 @@
       ],
       "steps": [
         {
-          "title": "Profit function",
-          "body": "$P(q) = 50q - 5q^2$."
+          "title": "Write the profit",
+          "body": "Profit = income − cost. Selling $q$ units at $50$ each gives $50q$, so $P(q) = 50q - 5q^2$."
         },
         {
-          "title": "Maximise",
-          "body": "$P'(q) = 50 - 10q = 0 \\Rightarrow q = 5$; $P''(q) = -10 < 0$, so it is a maximum ($P(5) = 250 - 125 = 125$)."
+          "title": "Find the turning point",
+          "body": "$P'(q) = 50 - 10q = 0$, so $q = 5$."
+        },
+        {
+          "title": "Check it is a maximum",
+          "body": "$P''(q) = -10 < 0$, so the curve bends down and $q = 5$ is the maximum. The profit there is $250 - 125 = 125$."
+        },
+        {
+          "title": "Answer",
+          "body": "$5$ units, option (A). At $q = 10$ the profit is $500 - 500 = 0$."
         }
       ],
       "answer": {
@@ -57,12 +65,16 @@
       ],
       "steps": [
         {
-          "title": "Read the connective",
-          "body": "\"Despite X, the mission succeeded\" requires X to be something that works against success."
+          "title": "Use the linking word",
+          "body": "*Despite* joins two opposite ideas. The mission succeeded, so the blank must be something that made success hard."
         },
         {
-          "title": "Pick the word",
-          "body": "Only *setbacks* (reverses, obstacles) contrasts with success."
+          "title": "Test the options",
+          "body": "*Setbacks* are problems that slow progress: this fits. *Attempts*, *meetings* and *delegations* do not work against success."
+        },
+        {
+          "title": "Answer",
+          "body": "Option (B)."
         }
       ],
       "answer": {
@@ -105,11 +117,15 @@
       "steps": [
         {
           "title": "Meaning",
-          "body": "*Mitigate* = lessen, alleviate (e.g. mitigate a risk)."
+          "body": "*Mitigate* means to make something bad less serious: \"planting trees mitigates the effect of floods\"."
         },
         {
-          "title": "Match",
-          "body": "*Diminish* = make smaller/less — the closest synonym."
+          "title": "Test the options",
+          "body": "*Divulge* means to reveal a secret. *Dedicate* means to devote. *Denote* means to stand for. *Diminish* means to make smaller or less."
+        },
+        {
+          "title": "Choose",
+          "body": "The closest meaning is **diminish**, option (A)."
         }
       ],
       "answer": {
@@ -151,12 +167,16 @@
       ],
       "steps": [
         {
-          "title": "Spot the error",
-          "body": "\"very less\" is incorrect — \"very\" modifies positive forms (very low, very little), not the comparative \"less\". The sentence should read \"… is very low\"."
+          "title": "Find the mistake",
+          "body": "\"very less\" is not correct English. \"Less\" is a comparative, and \"very\" does not go with it. Say \"very little\" or \"very low\"."
         },
         {
-          "title": "Check the rest",
-          "body": "\"less the service charges\" (= minus), \"not less than\", and \"a lesser sum\" are all standard uses."
+          "title": "Check the others",
+          "body": "\"less the service charges\" means *minus* the charges. \"not less than\" is a normal comparison. \"a lesser sum\" is correct too."
+        },
+        {
+          "title": "Answer",
+          "body": "Option (D)."
         }
       ],
       "answer": {
@@ -198,20 +218,29 @@
       ],
       "steps": [
         {
-          "title": "Subject pronoun needed",
-          "body": "The pronoun is the subject of \"was hurt\", so \"whom\" (object form) is out."
+          "title": "Work of the missing word",
+          "body": "It is the subject of \"was hurt\". So *whom*, an object form, is out."
         },
         {
-          "title": "Restrictive clause about an animal",
-          "body": "The clause identifies *which* one (the one that was hurt) — a defining clause, for which \"that\" is preferred; \"who\" is reserved for people."
+          "title": "Person or animal",
+          "body": "*Who* is normally used for people. The sentence is about a dog."
+        },
+        {
+          "title": "That or which",
+          "body": "The clause tells us **which** dog is meant, so it is a defining clause. *That* is preferred there: option (A)."
+        },
+        {
+          "title": "Note on the key",
+          "body": "*Which* is also accepted by many in such clauses, and the official key gave marks to all."
         }
       ],
       "answer": {
-        "value": "that",
+        "value": "that — option **(A)**",
         "choice": [
           "A"
         ],
-        "matchesKey": true
+        "matchesKey": false,
+        "keyNote": "The official key gave **marks to all** for this question. Both *that* and *which* are used for an animal in such a clause; A is the best single choice."
       },
       "optionAnalysis": [
         {
@@ -245,12 +274,16 @@
       ],
       "steps": [
         {
-          "title": "List the requirements",
-          "body": "High-school pass; available Day, Evening and Saturday; perks: transport paid, expenses reimbursed."
+          "title": "What the advertisement asks for",
+          "body": "High school passed, and free for day, evening and Saturday work. Transport and expenses are paid."
         },
         {
-          "title": "Infer",
-          "body": "No condition restricts gender (or nationality), so the ad is *not gender-discriminatory*. The perks also show it is designed to attract applicants."
+          "title": "Test the options",
+          "body": "Nothing is said about men or women, so it does not discriminate by gender: (A) is wrong and (D) is right. Nothing is said about foreigners, so (B) is wrong. The paid transport and expenses make the post attractive, so (C) is wrong."
+        },
+        {
+          "title": "Answer",
+          "body": "Option (D)."
         }
       ],
       "answer": {
@@ -291,12 +324,16 @@
       ],
       "steps": [
         {
-          "title": "Vertex",
-          "body": "$\\frac{dy}{dx} = 2 - 0.2x = 0 \\Rightarrow x = 10$."
+          "title": "Find where the arch stops rising",
+          "body": "At the top the slope is zero: $$\\frac{dy}{dx} = 2 - 0.2x = 0 \\Rightarrow x = 10$$"
         },
         {
-          "title": "Height",
-          "body": "$y(10) = 2(10) - 0.1(10)^2 = 20 - 10 = 10$ m."
+          "title": "Make sure it is a maximum",
+          "body": "$\\frac{d^2y}{dx^2} = -0.2 < 0$, so the curve bends down there: it is the highest point."
+        },
+        {
+          "title": "Height at the top",
+          "body": "$y(10) = 2(10) - 0.1(10)^2 = 20 - 10 = 10$ metres, option (B)."
         }
       ],
       "answer": {
@@ -338,12 +375,20 @@
       ],
       "steps": [
         {
-          "title": "Total probability of reliable",
-          "body": "$P(R) = 0.6\\times0.96 + 0.4\\times0.72 = 0.576 + 0.288 = 0.864$."
+          "title": "What is asked",
+          "body": "We know the absorber is reliable and want the chance that Y made it: $P(Y \\mid R)$. Use Bayes' theorem."
         },
         {
-          "title": "Bayes",
-          "body": "$P(Y\\mid R) = \\frac{0.288}{0.864} = \\frac{1}{3} \\approx 0.334$."
+          "title": "Reliable from each supplier",
+          "body": "From X: $0.6 \\times 0.96 = 0.576$. From Y: $0.4 \\times 0.72 = 0.288$."
+        },
+        {
+          "title": "All reliable ones",
+          "body": "$P(R) = 0.576 + 0.288 = 0.864$."
+        },
+        {
+          "title": "Share made by Y",
+          "body": "$P(Y \\mid R) = \\dfrac{0.288}{0.864} = \\dfrac13 \\approx 0.333$. The matching option is (B), printed as $0.334$. Option (A), $0.288$, forgets to divide by $P(R)$."
         }
       ],
       "answer": {
@@ -386,12 +431,16 @@
       ],
       "steps": [
         {
-          "title": "Adding 7",
-          "body": "Mean becomes $\\mu + 7$ (P true); deviations $x_i - \\mu$ are unchanged, so SD is unchanged (Q false)."
+          "title": "Add 7 to every entry",
+          "body": "The whole list moves up by $7$, so the mean rises by $7$: P is true. The distances from the mean do not change, so the standard deviation stays the same: Q is false."
         },
         {
-          "title": "Doubling",
-          "body": "Mean becomes $2\\mu$ (R true); deviations double, so SD becomes $2\\sigma$ (S false)."
+          "title": "Double every entry",
+          "body": "The mean doubles: R is true. The distances from the mean double too, so the standard deviation doubles: S is false."
+        },
+        {
+          "title": "Answer",
+          "body": "P and R: option (C)."
         }
       ],
       "answer": {
@@ -433,11 +482,15 @@
       "steps": [
         {
           "title": "First letters",
-          "body": "A, C, F, J = 1, 3, 6, 10: gaps +2, +3, +4 → next +5: $10+5=15$ = **O**."
+          "body": "A, C, F, J are letters $1, 3, 6, 10$. The gaps are $2, 3, 4$, so the next gap is $5$: letter $15$, which is O."
         },
         {
           "title": "Second letters",
-          "body": "In each term the second letter is ahead by 3, 4, 5, 6 (A→D, C→G, F→K, J→P) → next gap 7: $15+7=22$ = **V**. Next term: **OV**."
+          "body": "D, G, K, P are letters $4, 7, 11, 16$. The gaps are $3, 4, 5$, so the next gap is $6$: letter $22$, which is V."
+        },
+        {
+          "title": "Answer",
+          "body": "OV, option (A)."
         }
       ],
       "answer": {
@@ -592,12 +645,24 @@
       ],
       "steps": [
         {
-          "title": "Definitions",
-          "body": "For every non-trivial FD $X \\rightarrow A$:\n- **BCNF:** $X$ is a superkey.\n- **3NF:** $X$ is a superkey **or** $A$ is a prime attribute.\n\nThe BCNF condition is the first disjunct of the 3NF condition, so every BCNF relation satisfies 3NF."
+          "title": "The two conditions",
+          "body": "For each nontrivial $X \\to A$. BCNF: $X$ is a superkey. 3NF: $X$ is a superkey **or** $A$ is prime."
         },
         {
-          "title": "Converse fails",
-          "body": "$R(A,B,C)$ with $AB \\rightarrow C$, $C \\rightarrow B$: keys $AB$, $AC$; all attributes prime, so it is in 3NF, but $C$ is not a superkey, so it is **not** in BCNF."
+          "title": "(C)",
+          "body": "Who fulfils the first condition also fulfils the second. True."
+        },
+        {
+          "title": "(A)",
+          "body": "$AB \\to C$ and $C \\to B$: in 3NF but not in BCNF. False."
+        },
+        {
+          "title": "(B)",
+          "body": "\"Fully dependent on every key\" is only 2NF. False. (D) goes against (C)."
+        },
+        {
+          "title": "Answer",
+          "body": "Option (C)."
         }
       ],
       "answer": {
@@ -689,11 +754,12 @@
         "output": ""
       },
       "answer": {
-        "value": "Choice A\nChoice B No Choice",
+        "value": "`Choice A`, then `Choice B No Choice` on the next line — option **(C)**",
         "choice": [
           "C"
         ],
-        "matchesKey": true
+        "matchesKey": false,
+        "keyNote": "The official key gave **marks to all** for this question. The code itself is clear: option C is what it prints."
       },
       "optionAnalysis": [
         {
@@ -731,12 +797,16 @@
       ],
       "steps": [
         {
-          "title": "Key implication",
-          "body": "Suppose $L \\in \\text{NPC} \\cap \\text{P}$. Every $L' \\in \\text{NP}$ satisfies $L' \\le_p L$, and $L \\in \\text{P}$, so $L' \\in \\text{P}$. Hence $\\text{NP} \\subseteq \\text{P}$, i.e. P = NP — contradiction. Therefore $\\text{NPC} \\cap \\text{P} = \\emptyset$."
+          "title": "Suppose a problem is in both",
+          "body": "It is NP-complete, so every problem in NP can be reduced to it. It is in P, so all of them would be easy. Then P = NP, which is excluded."
         },
         {
-          "title": "Reject the rest",
-          "body": "P problems are in NP but (under P ≠ NP) not NP-complete, so NPC ≠ NP; NP-hard contains undecidable problems (e.g. halting) not in NP; P ∩ NPC is empty so P ≠ NPC."
+          "title": "What follows",
+          "body": "No problem is in both: option (B)."
+        },
+        {
+          "title": "The others",
+          "body": "(A): the problems in P belong to NP but are not NP-complete. (C): NP-hard also contains problems outside NP, such as the halting problem. (D) contradicts (B)."
         }
       ],
       "answer": {
@@ -778,12 +848,16 @@
       ],
       "steps": [
         {
-          "title": "Height of the tree",
-          "body": "A balanced BST with $N$ nodes has height $\\Theta(\\log N)$, and the worst-case search walks one root-to-leaf path."
+          "title": "Cost of a search",
+          "body": "In a balanced binary search tree with $N$ elements the height is $\\Theta(\\log N)$, and a search goes down one path."
         },
         {
-          "title": "Substitute",
-          "body": "$$\\log_2(n2^n) = \\log_2 n + \\log_2 2^n = \\log_2 n + n = \\Theta(n)$$"
+          "title": "Put in N",
+          "body": "$\\log_2(n 2^n) = \\log_2 n + \\log_2 2^n = \\log_2 n + n$."
+        },
+        {
+          "title": "Keep the larger term",
+          "body": "$n$ grows faster than $\\log_2 n$, so the time is $\\Theta(n)$: option (C)."
         }
       ],
       "answer": {
@@ -1167,12 +1241,11 @@
         }
       ],
       "answer": {
-        "value": "Two, at π/4 and 3π/2",
+        "value": "Two, at $\\pi/4$ and $3\\pi/2$ — option **(D)**",
         "choice": [
           "D"
         ],
-        "matchesKey": false,
-        "keyNote": "The stored key B counts only the interior minimum. On the closed interval $[\\pi/4, 7\\pi/4]$ the endpoint $\\pi/4$ is also a local minimum ($\\sin$ is increasing there), which is the intended answer D (as widely reported for GATE 2012). Flagged for review."
+        "matchesKey": true
       },
       "optionAnalysis": [
         {
@@ -1210,12 +1283,16 @@
       ],
       "steps": [
         {
-          "title": "PDU per layer",
-          "body": "| Layer | PDU |\n|---|---|\n| Application | Message |\n| Transport | Segment (TCP) / datagram (UDP) |\n| Network | Datagram / packet |\n| Link | Frame |"
+          "title": "Name the unit of each layer",
+          "body": "Application: message. Transport: segment (TCP) or datagram (UDP). Network: datagram, also called packet. Data link: frame."
+        },
+        {
+          "title": "How they are built",
+          "body": "Each layer puts the unit of the layer above inside its own and adds a header."
         },
         {
           "title": "Answer",
-          "body": "The application layer exchanges **messages**."
+          "body": "The application layer uses a **message**: option (C)."
         }
       ],
       "answer": {
@@ -1437,6 +1514,10 @@
           "body": "Some-statement: an object that is real and rational, $\\exists x\\, (\\text{real}(x) \\wedge \\text{rational}(x))$."
         },
         {
+          "title": "Why not the arrow",
+          "body": "In option D, $\\text{rational}(x) \\rightarrow \\text{real}(x)$ is true for any $x$ that is not rational. So $\\exists x$ with $\\rightarrow$ can be true even when no rational number exists. \"Some\" always goes with $\\wedge$."
+        },
+        {
           "title": "Check",
           "body": "It is option C; the others use ∨, ∀ or →."
         }
@@ -1484,12 +1565,16 @@
       ],
       "steps": [
         {
-          "title": "ER model",
-          "body": "Attributes may be **multivalued** (e.g. phone numbers) and **composite** (e.g. name = first + last). So A and B are correct."
+          "title": "In the ER model",
+          "body": "An attribute may have several values (phone numbers) and may have parts (a name with first and last name). (A) and (B) are correct."
         },
         {
-          "title": "Relational model",
-          "body": "Each tuple component is atomic: exactly one value from the domain, or NULL. So D is correct and C is **incorrect**."
+          "title": "In the relational model",
+          "body": "Each cell of a table holds a single value from its domain, or NULL. (D) is correct."
+        },
+        {
+          "title": "Answer",
+          "body": "(C) allows more than one value in a cell, so it is the incorrect one."
         }
       ],
       "answer": {
@@ -1531,20 +1616,29 @@
       ],
       "steps": [
         {
-          "title": "P vs Q",
-          "body": "`SELECT COUNT(*) FROM emp HAVING COUNT(*) > 5;` is valid standard SQL: with no GROUP BY the whole table is one group. So P is true and Q is false."
+          "title": "Test P against Q: HAVING without GROUP BY",
+          "body": "`SELECT COUNT(*) FROM emp HAVING COUNT(*) > 5;` has no GROUP BY. SQL then treats the whole table as **one group** and applies HAVING to it. The query is valid, so P is true and Q (\"only if it has a GROUP BY\") is false."
         },
         {
-          "title": "R vs S",
-          "body": "`SELECT SUM(sal) FROM emp GROUP BY dept;` is valid — `dept` is grouped on but not selected. The rule runs the other way: non-aggregated SELECT columns must appear in GROUP BY. So R is false and S is true."
+          "title": "Test R against S: must grouped columns be selected?",
+          "body": "`SELECT SUM(sal) FROM emp GROUP BY dept;` groups on `dept` but does not select it. The query is valid: it returns one sum per department without its name. So R is false and S is true."
+        },
+        {
+          "title": "The rule that really exists",
+          "body": "It runs the other way: a column in SELECT that is **not** inside an aggregate must appear in GROUP BY. `SELECT dept, SUM(sal) FROM emp;` is the query that fails."
+        },
+        {
+          "title": "Compare with the key",
+          "body": "P and S is option (B). The official key gives (C), Q and R; see the note under the answer."
         }
       ],
       "answer": {
-        "value": "P and S",
+        "value": "**P and S** — option (B) in standard SQL; the official key says (C)",
         "choice": [
           "B"
         ],
-        "matchesKey": true
+        "matchesKey": false,
+        "keyNote": "The official GATE 2012 key is **C** (Q and R), so C gets the marks here. That key follows the simplified classroom rule \"HAVING needs GROUP BY, and grouped columns are selected\". Standard SQL and real databases accept both example queries below, which makes P and S the true statements. Learn B as the fact."
       },
       "optionAnalysis": [
         {
@@ -1568,7 +1662,10 @@
           "reason": "Q is false: HAVING is allowed without GROUP BY."
         }
       ],
-      "verification": "Both example queries are accepted by standard SQL engines (PostgreSQL, Oracle)."
+      "verification": "Both example queries are accepted by standard SQL engines (PostgreSQL, Oracle).",
+      "pitfalls": [
+        "Reversing the rule: selected plain columns must be grouped; grouped columns need not be selected."
+      ]
     },
     "cse-2012-cs-16": {
       "approach": "To move $n$ discs: move $n-1$ to the spare peg, move the largest disc once, move the $n-1$ back on top — two subproblems of size $n-1$ plus one move.",
@@ -1578,12 +1675,20 @@
       ],
       "steps": [
         {
-          "title": "Recursive structure",
-          "body": "$T(n) = T(n-1) + 1 + T(n-1) = 2T(n-1) + 1$, with $T(1) = 1$."
+          "title": "Move the small discs away",
+          "body": "To free the largest disc, move the $n - 1$ discs above it to the spare peg. This takes $T(n-1)$ moves."
         },
         {
-          "title": "Solution",
-          "body": "Unrolling: $T(n) = 2^n - 1$ moves, which is optimal."
+          "title": "Move the largest disc",
+          "body": "One move."
+        },
+        {
+          "title": "Bring the small discs back",
+          "body": "Move the $n - 1$ discs on top of the largest one: again $T(n-1)$ moves."
+        },
+        {
+          "title": "Add up",
+          "body": "$T(n) = 2T(n-1) + 1$, option (D). With $T(1) = 1$ it gives $1, 3, 7, 15, \\dots = 2^n - 1$."
         }
       ],
       "answer": {
@@ -1625,12 +1730,16 @@
       ],
       "steps": [
         {
-          "title": "Total faces",
-          "body": "$f = e - v + 2 = 15 - 10 + 2 = 7$."
+          "title": "All faces",
+          "body": "Euler's formula for a connected planar graph is $v - e + f = 2$: $$f = 2 - v + e = 2 - 10 + 15 = 7$$"
+        },
+        {
+          "title": "Remove the outer face",
+          "body": "In any drawing exactly one face is unbounded: the region outside the graph."
         },
         {
           "title": "Bounded faces",
-          "body": "Exactly one face is unbounded, so bounded faces $= 7 - 1 = 6$."
+          "body": "$7 - 1 = 6$, option (D)."
         }
       ],
       "answer": {
@@ -1672,12 +1781,20 @@
       ],
       "steps": [
         {
-          "title": "Always true",
-          "body": "$A(n)$ is a weighted average of running times each $\\le W(n)$, so $A(n) \\le W(n)$ ⇒ $A(n) = O(W(n))$."
+          "title": "Compare the two",
+          "body": "No input takes longer than $W(n)$. An average cannot be above the largest value, so $A(n) \\le W(n)$."
         },
         {
-          "title": "Counter-examples for the rest",
-          "body": "Quicksort: $A(n) = \\Theta(n\\log n)$, $W(n) = \\Theta(n^2)$ — so $\\Omega$ and $\\Theta$ fail. Merge sort: $A(n) = W(n) = \\Theta(n\\log n)$ — so little-$o$ fails."
+          "title": "In symbols",
+          "body": "$A(n) = O(W(n))$: option (C)."
+        },
+        {
+          "title": "Why not (A) and (B)",
+          "body": "Quicksort: $A(n) = \\Theta(n \\log n)$ but $W(n) = \\Theta(n^2)$."
+        },
+        {
+          "title": "Why not (D)",
+          "body": "Merge sort: both are $\\Theta(n \\log n)$, so $A$ is not strictly smaller."
         }
       ],
       "answer": {
@@ -1832,12 +1949,16 @@
       ],
       "steps": [
         {
-          "title": "What it removes",
-          "body": "Example: `R1 = R2 + R3` then `R2 = R4 + R5` has a WAR hazard on `R2`. Renaming the second destination to a fresh physical register `P7` removes the conflict, letting the instructions execute out of order."
+          "title": "The problem",
+          "body": "Two instructions use the same register name, but not because one needs the value of the other. For example `R1 = R2 + R3` and then `R2 = R4 + R5`."
         },
         {
-          "title": "Conclusion",
-          "body": "Renaming exists to handle certain kinds of hazards (WAR, WAW); it cannot remove true RAW dependences."
+          "title": "The solution",
+          "body": "The second one writes to another, new register. Now their order does not matter."
+        },
+        {
+          "title": "Answer",
+          "body": "It removes certain hazards (write after read and write after write): option (C). A true dependence, read after write, stays."
         }
       ],
       "answer": {
@@ -1879,12 +2000,16 @@
       ],
       "steps": [
         {
+          "title": "What F(x) means",
+          "body": "$F(x) = P(X \\le x)$: the total probability of all values up to **and including** $x$."
+        },
+        {
           "title": "At x = −1",
-          "body": "$F(-1) = P(X \\le -1) = P(X = -1) = 0.5$."
+          "body": "The only value of $X$ that is at most $-1$ is $-1$ itself, so $F(-1) = P(X = -1) = 0.5$."
         },
         {
           "title": "At x = +1",
-          "body": "$F(1) = P(X \\le 1) = 0.5 + 0.5 = 1$."
+          "body": "Both values are at most $1$, so $F(1) = 0.5 + 0.5 = 1$. The pair is $0.5$ and $1$, option (C)."
         }
       ],
       "answer": {
@@ -1927,12 +2052,16 @@
       ],
       "steps": [
         {
-          "title": "Identify the layer asked",
-          "body": "The question asks for a **transport-layer** protocol. Of the options only TCP and UDP are transport-layer protocols; SMTP is application layer and IP is network layer."
+          "title": "Which layer?",
+          "body": "The question asks for a **transport** protocol. SMTP is in the application layer and IP in the network layer."
         },
         {
-          "title": "Pick the reliable one",
-          "body": "Mail transfer must not lose or reorder bytes of a message, so SMTP opens a **TCP** connection (port 25). UDP gives no such guarantee."
+          "title": "TCP or UDP?",
+          "body": "No part of a mail may be lost or change places. TCP takes care of that, UDP does not."
+        },
+        {
+          "title": "Answer",
+          "body": "TCP: option (C). SMTP runs on top of it."
         }
       ],
       "answer": {
@@ -1977,12 +2106,16 @@
       ],
       "steps": [
         {
-          "title": "Class C layout",
-          "body": "Class C: leading bits `110`, network ID = first 24 bits, host ID = last 8 bits."
+          "title": "Layout of a class C address",
+          "body": "The first $24$ bits name the network and the last $8$ name the host."
         },
         {
-          "title": "Count networks",
-          "body": "Free network bits $= 24 - 3 = 21$, so the number of Class C networks $= 2^{21}$ (192.0.0.x to 223.255.255.x)."
+          "title": "Fixed bits",
+          "body": "Every class C address starts with `110`, so $3$ of the $24$ bits cannot change."
+        },
+        {
+          "title": "Count",
+          "body": "$24 - 3 = 21$ free bits give $2^{21}$ networks: option (C)."
         }
       ],
       "answer": {
@@ -2329,11 +2462,12 @@
         }
       ],
       "answer": {
-        "value": "**(D) None of the above** (strictly); (B) for every graph with ≥ 3 vertices",
+        "value": "**(D) None of the above** (strictly); (B) for every graph with 3 or more vertices",
         "choice": [
           "D"
         ],
-        "matchesKey": true
+        "matchesKey": false,
+        "keyNote": "The official key gave **marks to all** for this question. B holds for every tree with two or more edges, but fails for a single edge, where $t' = t^2$; so strictly the answer is D."
       },
       "optionAnalysis": [
         {
@@ -2406,6 +2540,10 @@
               }
             ]
           }
+        },
+        {
+          "title": "Write the answer",
+          "body": "The two loops cover all four 1s ($m_0, m_2, m_8, m_9$) and touch no 0. So the minimal form is $\\overline{b}\\,\\overline{d} + \\overline{b}\\,\\overline{c}$: option (B)."
         }
       ],
       "answer": {
@@ -2826,11 +2964,19 @@
       "steps": [
         {
           "title": "Empty",
-          "body": "Initially REAR = FRONT = 0 and the queue is empty; deletions that catch FRONT up to REAR restore this ⇒ empty ⇔ `REAR == FRONT`."
+          "body": "At the start `REAR == FRONT == 0`, and the queue is empty. When all elements are taken out, FRONT reaches REAR again. So empty means `REAR == FRONT`."
         },
         {
           "title": "Full",
-          "body": "Only $n - 1$ elements may be stored, so the queue is full when the next insertion position equals FRONT ⇒ full ⇔ `(REAR + 1) mod n == FRONT`. Keeping one slot unused is exactly what lets the two conditions differ."
+          "body": "One place always stays free. The queue is full when REAR would reach FRONT with the next step: `(REAR+1) mod n == FRONT`."
+        },
+        {
+          "title": "Why leave a place free?",
+          "body": "Otherwise full and empty would both look like `REAR == FRONT`."
+        },
+        {
+          "title": "Answer",
+          "body": "Option (A)."
         }
       ],
       "answer": {
@@ -2931,11 +3077,19 @@
       "steps": [
         {
           "title": "All functions",
-          "body": "Each of the $n$ elements independently maps to one of 2 values: $2^n$ functions."
+          "body": "Each of the $n$ elements goes to one of $2$ values: $2^n$ functions."
         },
         {
-          "title": "Remove non-onto",
-          "body": "A function to a 2-element set fails to be onto only if all elements map to the same value: 2 such functions. Onto count $= 2^n - 2$."
+          "title": "Functions that are not onto",
+          "body": "They miss one of the values, so all elements go to the other one. There are $2$ such functions."
+        },
+        {
+          "title": "Subtract",
+          "body": "$2^n - 2$, option (C)."
+        },
+        {
+          "title": "Check",
+          "body": "For $n = 2$ there are $2$ onto functions, and $4 - 2 = 2$."
         }
       ],
       "answer": {
@@ -2993,11 +3147,12 @@
         }
       ],
       "answer": {
-        "value": "**90** — option (C) (strict undirected count is 45, not offered)",
+        "value": "**45** distinct cycles, which is not an option; the closest option is **(C) 90**, which counts both directions",
         "choice": [
           "C"
         ],
-        "matchesKey": true
+        "matchesKey": false,
+        "keyNote": "The official key gave **marks to all** for this question. The correct count is **45**, which is not among the options. C (90) counts every cycle twice, once in each direction."
       },
       "optionAnalysis": [
         {
@@ -3047,11 +3202,12 @@
         }
       ],
       "answer": {
-        "value": "$O(n^2 \\log n)$ — option (B)",
+        "value": "$O(n^2 \\log n)$ — option **(B)**",
         "choice": [
           "B"
         ],
-        "matchesKey": true
+        "matchesKey": false,
+        "keyNote": "The official key gave **marks to all** for this question. The standard bound is $O(n^2 \\log n)$, option B."
       },
       "optionAnalysis": [
         {
@@ -3715,12 +3871,16 @@
       ],
       "steps": [
         {
-          "title": "Constraint",
-          "body": "B references C ⇒ each (non-null) $t.B$ in $r_1$ equals some $s.C$ in $r_2$: $\\Pi_B(r_1) \\subseteq \\Pi_C(r_2)$."
+          "title": "What the constraint says",
+          "body": "Every value of B in r1 must appear as a value of C in r2. As sets, $\\Pi_B(r_1) \\subseteq \\Pi_C(r_2)$."
         },
         {
-          "title": "Translate",
-          "body": "$X \\subseteq Y \\iff X - Y = \\emptyset$, so $\\Pi_B(r_1) - \\Pi_C(r_2) = \\emptyset$ always holds."
+          "title": "Write it as a difference",
+          "body": "If nothing is in the first set but outside the second, then $\\Pi_B(r_1) - \\Pi_C(r_2) = \\emptyset$: option (A)."
+        },
+        {
+          "title": "Why not (B) or (C)",
+          "body": "C may have values that no row of r1 uses. For example a department without employees. So the sets need not be equal."
         }
       ],
       "answer": {
@@ -4043,11 +4203,12 @@
         }
       ],
       "answer": {
-        "value": "7 MSS",
+        "value": "**7 MSS** — option (C)",
         "choice": [
           "C"
         ],
-        "matchesKey": true
+        "matchesKey": false,
+        "keyNote": "The official key gave **marks to all** for this question. With the usual TCP rules the window is 7 MSS, option C."
       },
       "optionAnalysis": [
         {
@@ -4381,12 +4542,20 @@
       ],
       "steps": [
         {
-          "title": "Box B1: only a right child",
-          "body": "Here `n->left == NULL` and `n->right != NULL`. The longest path goes through the edge to the right child, so\n$$\\text{height}(n)=1+\\text{height}(n\\to\\text{right}).$$"
+          "title": "Box 1: when do we get there?",
+          "body": "There is no left child, but there is a right one. The longest path goes through the right child: one edge plus its height, `1 + height(n->right)`."
         },
         {
-          "title": "Box B2: both children exist",
-          "body": "`h1` and `h2` are the heights of the two subtrees; one more edge reaches each, so\n$$\\text{height}(n)=1+\\max(h_1,h_2).$$ This matches the existing line `return (1+h1)` for the left-only case."
+          "title": "Box 2: when do we get there?",
+          "body": "Both children exist. Take the higher one and add one edge: `1 + max(h1, h2)`."
+        },
+        {
+          "title": "Compare",
+          "body": "The line `return (1+h1)` for \"only a left child\" has the same form."
+        },
+        {
+          "title": "Answer",
+          "body": "Option (A). The other options forget the edge to the child in at least one box."
         }
       ],
       "answer": {
@@ -4711,12 +4880,20 @@
       ],
       "steps": [
         {
-          "title": "Evaluate the subquery",
-          "body": "B contains Shreya, Hari, Rohit, Rohit — no tuple with Name = 'Arun'. The subquery result is the empty set."
+          "title": "Inner query",
+          "body": "It looks for people named Arun in B. B has Shreya, Hari and two called Rohit, so the result is empty."
         },
         {
-          "title": "Apply > ALL",
-          "body": "$x > \\text{ALL}(\\varnothing)$ is true for every $x$ (no element to violate it). So all $3$ tuples of A (Ids 12, 15, 99) are output."
+          "title": "Compare with ALL of nothing",
+          "body": "\"Age > ALL (empty set)\" is true, because there is no value that breaks the condition."
+        },
+        {
+          "title": "Outer query",
+          "body": "Every row of A passes: $3$ tuples, option (B)."
+        },
+        {
+          "title": "Common mistake",
+          "body": "Treating the comparison as false and answering $0$. That would be right for `> ANY`."
         }
       ],
       "answer": {
@@ -4990,12 +5167,16 @@
       ],
       "steps": [
         {
-          "title": "Offset and number of sets",
-          "body": "Block offset $= \\log_2 32 = 5$ bits. Blocks $= \\frac{256\\text{ KB}}{32\\text{ B}} = \\frac{2^{18}}{2^5} = 2^{13}$. Sets $= \\frac{2^{13}}{4} = 2^{11}$ → index $= 11$ bits."
+          "title": "Offset",
+          "body": "A block has $32 = 2^5$ bytes: $5$ bits."
+        },
+        {
+          "title": "Sets",
+          "body": "$256$ KB $/\\ 32$ B $= 2^{18} / 2^5 = 2^{13}$ blocks. In groups of $4$ that is $2^{11}$ sets: $11$ index bits."
         },
         {
           "title": "Tag",
-          "body": "Tag $= 32 - 11 - 5 = 16$ bits."
+          "body": "$32 - 11 - 5 = 16$ bits, option (C). The valid, modified and replacement bits are stored with the tag but are not part of the address."
         }
       ],
       "answer": {
@@ -5040,12 +5221,12 @@
               {
                 "bits": "xxxxxxxxxxxxxxxx",
                 "label": "tag (16)",
-                "tone": "accent"
+                "tone": "cat1"
               },
               {
                 "bits": "xxxxxxxxxxx",
                 "label": "set (11)",
-                "tone": "info"
+                "tone": "cat2"
               },
               {
                 "bits": "xxxxx",
@@ -5064,12 +5245,16 @@
       ],
       "steps": [
         {
-          "title": "Bits per entry",
-          "body": "Tag (from Q54) $16$ + valid $2$ + modified $1$ + replacement $1$ $= 20$ bits."
+          "title": "Bits in one entry",
+          "body": "Tag $16$ (from question 54) $+\\ 2$ valid $+\\ 1$ modified $+\\ 1$ replacement $= 20$ bits."
         },
         {
-          "title": "Number of entries and total",
-          "body": "Blocks $= \\frac{2^{18}}{2^{5}} = 2^{13} = 8192$. Directory $= 2^{13}\\times 20 = 163840$ bits $= \\frac{163840}{1024} = 160$ Kbits."
+          "title": "Number of entries",
+          "body": "One for each block: $2^{18} / 2^5 = 2^{13} = 8192$."
+        },
+        {
+          "title": "Total",
+          "body": "$8192 \\times 20 = 163840$ bits $= 160$ Kbits, option (A)."
         }
       ],
       "answer": {
