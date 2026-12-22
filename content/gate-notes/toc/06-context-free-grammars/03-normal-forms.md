@@ -63,9 +63,18 @@ Remove the ε-rule from `S → XbX`, `X → aX |⁠ ε`.
 :::
 ::::
 
+:::trick{#trick-versions title="Equal neighbours: count plus one" depth="quick"}
+When $m$ equal variables stand **side by side** and can vanish, only how many you keep matters: $m + 1$ versions, not $2^m$.
+
+- **Works when:** nothing stands between them.
+- **Fails when:** something does. `XbX` keeps all 4 versions, because `bX` and `Xb` differ.
+- **Example:** `S → AAb` with A vanishing: `AAb`, `Ab`, `b`. Three versions.
+:::
 :::trap{#trap-start title="When S itself can vanish" depth="quick"}
 A grammar with no ε-rule cannot make ε. If ε is in the language, the new grammar makes everything
 except ε. Say so in the answer.
+:::
+:::pyq{id="cse-2008-cs-50" view="row" title="Four statements about grammars" tests="trap-start,cnf-def" depth="quick"}
 :::
 :::pyq{id="cse-1996-b-59" view="row" title="S → ABAC, with two that vanish" tests="ex-epsilon,fig-simplify" depth="quick"}
 :::
@@ -101,6 +110,14 @@ $n = 15$: 14 splits and 15 terminals.
 :::
 ::::
 
+:::trick{#trick-odd title="An even number is wrong" depth="quick"}
+$2n - 1$ is always **odd**. Strike out every even option before you calculate.
+
+- **Works when:** the grammar is in CNF and the string is not empty.
+- **Fails when:** the grammar is in another form. With `S → aB`, `B → b` the string `ab` takes 2 steps.
+- **Example:** options 38, 39, 40 and 42 for a string of length 20: only 39 is odd.
+:::
+
 :::pyq{id="cse-2024-1-cs-49" view="row" title="Ninety symbols, ten variables" tests="fig-cnf-tree,cnf-def" depth="quick"}
 :::
 :::pyq{id="cse-1994-b-42" view="row" title="A string of length l" tests="fig-cnf-tree" depth="quick"}
@@ -110,6 +127,42 @@ $n = 15$: 14 splits and 15 terminals.
 :::practice{id="nx-toc-06-03-q03" view="row" title="23 steps" depth="quick"}
 :::
 :::practice{id="nx-toc-06-03-q04" view="row" title="What must be the same?" depth="quick"}
+:::
+
+## How long a string fits in a tree of height h?
+
+**Spot it:** “the parse tree of a CNF grammar has height $h$”, or “the smallest possible height”.
+
+Every level down to the last can double. The last step cannot: it only turns a variable into a
+terminal.
+
+:::machine{#fig-height spec="toc-06-height" depth="quick"}
+:::
+
+**Rule:** a tree of height $h$, counted in steps down, holds from $h$ to $2^{h-1}$ symbols.
+
+::::example{#ex-height level="gate" title="The smallest height for 20 symbols" depth="quick"}
+A CNF grammar generates a string of length 20. What is the smallest possible height of its tree?
+
+:::step{why="Height h holds at most 2^(h − 1) symbols."}
+$2^4 = 16$ is too small. $2^5 = 32$ is enough.
+:::
+
+:::answer
+$h - 1 = 5$, so the height is at least **6**.
+:::
+::::
+
+:::trick{#trick-powers title="Next power of 2, then one more" depth="quick"}
+Go up to the next power of 2. Its exponent, **plus 1** for the last step, is the smallest height.
+
+- **Works when:** height means steps from S down to a terminal.
+- **Fails when:** the question counts levels of nodes, with S as level 1. Then add one more: `S → a` has height 1 and 2 levels.
+- **Example:** length 20: 32 = $2^5$, so height 6. Length 16 is a power itself: height 5.
+:::
+:::practice{id="nx-toc-06-03-q07" view="row" title="The smallest tree for 100 symbols" depth="quick"}
+:::
+:::practice{id="nx-toc-06-03-q08" view="row" title="Which lengths fit in height 6?" depth="quick"}
 :::
 
 ## Convert to CNF, and know GNF
@@ -140,6 +193,14 @@ Add `A → a`. Now `S → ASA |⁠ b`.
 :::
 ::::
 
+:::trick{#trick-count-rules title="Count the rules without converting" depth="quick"}
+Add $k - 1$ for every right side of $k \ge 2$ symbols, 1 for every single terminal, and 1 for **each different** terminal that stands inside a longer side.
+
+- **Works when:** the grammar is clean, and you add new variables only.
+- **Fails when:** an old variable can do the job. In `S → aA`, `A → a` the count is 3, but `S → AA`, `A → a` has 2 rules.
+- **Example:** `S → aSa |⁠ b`: 2 + 1 + 1 = 4 rules.
+:::
+
 :::machine{#try-cnf spec="toc-06-try-cnf" depth="quick"}
 :::
 
@@ -156,13 +217,53 @@ a pushdown automaton.
 :::practice{id="nx-toc-06-03-q06" view="row" title="Allowed in Greibach form?" depth="quick"}
 :::
 
+## Is the language empty, finite or infinite?
+
+**Spot it:** “L(G) is finite”, “L(G) is empty”, or “how many strings does it generate?”
+
+Remove the useless variables. If S goes, the language is **empty**. Then draw an arrow from each
+variable to the variables in its right sides, and look for a way back.
+
+:::machine{#fig-loops spec="toc-06-loops" depth="quick"}
+:::
+
+**Rule:** a loop that writes something on the way means **infinite**. No such loop means finite.
+
+::::example{#ex-loops level="gate" title="Two rules that call each other" depth="quick"}
+`S → aA |⁠ b`, `A → Sc |⁠ B`, `B → bB`. Finite or infinite?
+
+:::step{why="Useless first. B calls itself and never ends."}
+Remove B. Left: `S → aA |⁠ b`, `A → Sc`.
+:::
+
+:::step{why="S calls A and A calls S."}
+One round writes a and c: S, `aA`, `aSc`.
+:::
+
+:::answer
+Infinite: `b`, `abc`, `aabcc`, …
+:::
+::::
+
+:::trick{#trick-loop title="Look for the loop, not for strings" depth="quick"}
+Do not list strings. Find one variable that comes back to itself with a symbol beside it, and **stop**: infinite.
+
+- **Works when:** that variable is useful.
+- **Fails when:** the loop never ends or is never reached. In `S → a |⁠ A`, `A → bA` the loop is real, but the language is only `a`.
+- **Example:** `S → AB`, `A → aS |⁠ a`, `B → b`: S, `AB`, `aSB`. Infinite.
+:::
+:::practice{id="nx-toc-06-03-q09" view="row" title="Which of these are infinite?" depth="quick"}
+:::
+:::practice{id="nx-toc-06-03-q10" view="row" title="How many different strings?" depth="quick"}
+:::
+
 :::summary{#summary title="On one screen" depth="quick"}
-- Order: ε-rules, unit rules, useless variables, then CNF.
-- Useless: first keep what can finish, then keep what can be reached.
+- Order: ε-rules, unit rules, useless variables (finish first, reach second), then CNF.
 - ε-rules: write every version with and without. The new grammar never makes ε.
 - CNF: `A → BC` or `A → a`. A string of length $n$ takes $2n - 1$ steps.
 - GNF: one terminal, then variables. A string of length $n$ takes $n$ steps.
-- Every CFG has both forms, for its language without ε.
+- Height $h$ in CNF holds from $h$ to $2^{h-1}$ symbols.
+- A useful loop that writes something: infinite. No such loop: finite.
 :::
 
 Next: [CYK, a table that answers “is it generated?”](lesson:cyk).

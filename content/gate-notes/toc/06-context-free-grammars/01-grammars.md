@@ -79,6 +79,14 @@ $\{a^n b^m \mid m \ge n \ge 1\}$. The B's need **not** be equal to each other.
 :::
 ::::
 
+:::trick{#trick-ends title="Read the end first, then the tail" depth="quick"}
+In `A → Aα |⁠ β` the string **starts** with β and the α's follow. In `A → αA |⁠ β` the α's come first and β **ends** it.
+
+- **Works when:** A stands once in the rule, at one end of it.
+- **Fails when:** A stands in the middle. `S → aSb |⁠ c` ties the two sides: `acbb` is not generated.
+- **Example:** `S → Sab |⁠ b` makes `b`, `bab`, `babab`, … that is $b(ab)^*$.
+:::
+
 :::pyq{id="cse-2025-1-cs-9" view="row" title="Two choices at the start" tests="shapes,ex-language" depth="quick"}
 :::
 :::pyq{id="cse-2017-1-cs-10" view="row" title="abScT, and T is free" tests="ex-language" depth="quick"}
@@ -115,7 +123,7 @@ Do not list strings. Give each rule a counter and ask **what one use adds** to e
 **Rule:** write each exponent as a sum of uses, then remove the counters.
 
 ::::example{#ex-exponents level="gate" title="Two nested rules, one letter pair" depth="quick"}
-`S → aSb |⁠ aSbb |⁠ ε` makes $a^i b^j$. What is the condition?
+`S → aSb |⁠ aSbb |⁠ ε` makes $a^i b^j$. What is the condition?
 
 :::step{why="Let x and y be the uses of the first and the second rule."}
 $i = x + y$ and $j = x + 2y$.
@@ -129,6 +137,14 @@ $y = j - i \ge 0$ and $x = 2i - j \ge 0$.
 $i \le j \le 2i$.
 :::
 ::::
+
+:::trick{#trick-edges title="Use one rule alone: that is an edge" depth="quick"}
+Use only the first recursive rule, then only the second. Each gives an **edge** of the condition, and mixing them fills the space between.
+
+- **Works when:** the rules differ by one symbol, so no value is jumped over.
+- **Fails when:** they differ by more. `S → aSb |⁠ aSbbb |⁠ ε` has the edges $j = i$ and $j = 3i$, but never makes `abb`.
+- **Example:** `S → aSb |⁠ aaSb |⁠ ε`: the edges are $i = j$ and $i = 2j$, so $j \le i \le 2j$.
+:::
 
 :::pyq{id="cse-2017-2-cs-16" view="row" title="One free part, one nested part" tests="fig-exponents,trap-eps" depth="quick"}
 :::
@@ -174,6 +190,14 @@ Every string of **odd length**. Regular: a DFA with 2 states.
 :::
 ::::
 
+:::trick{#trick-lengths title="One letter: write only the lengths" depth="quick"}
+Start with the length of the last rule. Add what one use of the repeating rule adds. A fixed step means **regular**.
+
+- **Works when:** all terminals are the same letter and each rule has at most one variable.
+- **Fails when:** a rule has two variables. In `S → aSS |⁠ a` one use writes one a, but the extra S needs one too: 1, 3, 5, … and not 1, 2, 3.
+- **Example:** `S → aaaS |⁠ aa`: 2, 5, 8, … that is length 2 mod 3, a DFA with 3 states.
+:::
+
 :::pyq{id="cse-2023-cs-29" view="row" title="A nest around a free middle" tests="ex-regular,trap-eps" depth="quick"}
 :::
 :::pyq{id="cse-2000-a-1-5" view="row" title="S → 0S0 | 00" tests="fig-ends,trap-eps" depth="quick"}
@@ -194,7 +218,7 @@ always replacing the first variable, and drop a line as soon as it disagrees wit
 :::
 
 ::::example{#ex-peel level="medium" title="Peel both ends" depth="quick"}
-`S → aSa |⁠ bSb |⁠ aa`. Which of `abba`, `baab`, `aabb` is generated?
+`S → aSa |⁠ bSb |⁠ aa`. Which of `abba`, `baab`, `aabb` is generated?
 
 :::step{why="Every rule fixes both ends, so go from the string back to S."}
 `baab`: peel b and b. `aa` is left, and `S → aa` makes it.
@@ -209,6 +233,16 @@ Only `baab`.
 :::
 ::::
 
+:::trick{#trick-reject title="Let the counts reject, not accept" depth="quick"}
+Find a count that no rule can break, and strike out every option that breaks it. Derive only what is left.
+
+- **Works when:** every rule keeps the relation.
+- **Fails when:** a string passes the count and you accept it at once. `S → aSb |⁠ SS |⁠ ε` never makes `ba`, although its counts are equal.
+- **Example:** `S → aSb |⁠ aS |⁠ ε` keeps #a ≥ #b, so `abb` is out without a derivation.
+:::
+
+:::pyq{id="cse-2016-2-cs-46" view="row" title="Two grammars for an array declaration" tests="fig-search" depth="quick"}
+:::
 :::pyq{id="cse-2017-1-cs-34" view="row" title="The one it cannot make" tests="fig-search" depth="quick"}
 :::
 :::pyq{id="it-2008-it-78" view="row" title="Four strings of length 7" tests="fig-search,ex-peel" depth="quick"}
@@ -255,6 +289,14 @@ $n_a = n_b + 1$ in every string.
 :::
 ::::
 
+:::trick{#trick-value title="Give S a value and test every rule" depth="quick"}
+Take the shortest string and work out #a − #b. That is the value of S. Put it into every other rule. If each gives the same value, it holds for **every** string.
+
+- **Works when:** all rules agree on the value.
+- **Fails when:** one rule gives another value. Add `S → aS` below and it gives 2, so only $\ge$ is left.
+- **Example:** `S → SbS |⁠ a`: S = 1 from `a`, and `SbS` gives 1 − 1 + 1 = 1. So #a = #b + 1 always.
+:::
+
 :::pyq{id="cse-2026-1-cs-42" view="row" title="Twice as many, or never fewer?" tests="ex-counts,fig-plane" depth="quick"}
 :::
 :::pyq{id="cse-2024-2-cs-42" view="row" title="Three letters, three rules" tests="ex-counts" depth="quick"}
@@ -262,6 +304,47 @@ $n_a = n_b + 1$ in every string.
 :::practice{id="nx-toc-06-01-q09" view="row" title="Which are always true?" depth="quick"}
 :::
 :::practice{id="nx-toc-06-01-q10" view="row" title="The most b’s with five a’s" depth="quick"}
+:::
+
+## Three blocks: who is paired with whom?
+
+**Spot it:** a condition such as $k = i + j$ on $a^i b^j c^k$.
+
+The letter that is the **sum** has to pay for both others. Draw an arc from every symbol to its
+partner. Each arc is one use of a rule.
+
+:::machine{#fig-blocks3 spec="toc-06-three-blocks" depth="quick"}
+:::
+
+**Rule:** arcs inside each other are one nest inside another. Arcs next to each other are two
+variables side by side. **Crossing** arcs have no context-free grammar.
+
+::::example{#ex-blocks3 level="gate" title="The sum is at the front" depth="quick"}
+Write a grammar for $\{a^i b^j c^k \mid i = j + k\}$.
+
+:::step{why="The a's touch the b's first, so the b's take the inner a's."}
+Inner nest: `X → aXb |⁠ ε`
+:::
+
+:::step{why="The c's stand outside the b's, so their a's stand outside too."}
+Outer nest: `S → aSc |⁠ X`
+:::
+
+:::answer
+`S → aSc |⁠ X`, `X → aXb |⁠ ε`. For `aaabcc`: two outer arcs and one inner arc.
+:::
+::::
+
+:::trick{#trick-far title="Far pair outside, near pair inside" depth="quick"}
+Find the two blocks that stand farthest apart and are paired. Write that rule first, for S. The nearer pair goes in the middle.
+
+- **Works when:** the arcs nest or stand side by side.
+- **Fails when:** they cross. For $a^n b^m c^n d^m$ the first rule `S → aSc` leaves no place for the d’s, and no other rule helps.
+- **Example:** $a^n b^m c^m d^n$: a with d outside, b with c inside: `S → aSd |⁠ X`, `X → bXc |⁠ ε`.
+:::
+:::practice{id="nx-toc-06-01-q13" view="row" title="The sum is in the middle" depth="quick"}
+:::
+:::practice{id="nx-toc-06-01-q14" view="row" title="How many strings of length 8?" depth="quick"}
 :::
 
 ## Write a grammar for a condition
@@ -292,11 +375,21 @@ End the core with free b's: `S → B`, `B → bB |⁠ ε`.
 
 :::machine{#try-more-b spec="toc-06-try-more-b" depth="quick"}
 :::
+:::trick{#trick-surplus title="Read the sign, choose the ending" depth="quick"}
+Build the equal core. For $\ge$ end it with a variable that may stop at ε. For $>$ it must write at least one symbol. For $\ne$ choose $>$ or $<$ at the start.
+
+- **Works when:** the surplus has no upper limit.
+- **Fails when:** the condition has two sides, as in $i \le j \le 2i$. A free ending makes `abbb`, which is too much. Use two core rules, `aSb` and `aSbb`.
+- **Example:** $i \ge j$: `S → aSb |⁠ A`, `A → aA |⁠ ε`.
+:::
+
 :::pyq{id="cse-2006-cs-84" view="row" title="Which grammar gives i ≠ j?" tests="fig-core,trap-eps" depth="quick"}
 :::
 :::pyq{id="cse-1998-b-66-b" view="row" title="Two blocks, joined by “or”" tests="fig-core,ex-write" depth="quick"}
 :::
 :::practice{id="nx-toc-06-01-q11" view="row" title="At least twice as many a’s" depth="quick"}
+:::
+:::practice{id="nx-toc-06-01-q15" view="row" title="More a’s than b’s" depth="quick"}
 :::
 
 ## How many steps does the derivation take?
@@ -323,6 +416,14 @@ $m + (l - m) + 1 = l + 1$ steps. For `aaaabb`: 5.
 :::
 ::::
 
+:::trick{#trick-one-each title="One symbol for each step" depth="quick"}
+If every rule writes exactly one terminal, the number of steps **is** the length. Add 1 for each use of an ε-rule or a unit rule.
+
+- **Works when:** no rule writes two terminals.
+- **Fails when:** one does. With `S → aSb |⁠ ε`, `aabb` takes 3 steps and not 5.
+- **Example:** `S → aS |⁠ bS |⁠ ε`: a string of length 6 takes 6 + 1 = 7 steps.
+:::
+
 :::pyq{id="cse-2006-cs-85" view="row" title="Steps for a string with l ≠ m" tests="ex-steps,fig-steps" depth="quick"}
 :::
 :::practice{id="nx-toc-06-01-q12" view="row" title="Pairs outside, c’s inside" depth="quick"}
@@ -331,11 +432,11 @@ $m + (l - m) + 1 = l + 1$ steps. For `aaaabb`: 5.
 :::summary{#summary title="On one screen" depth="quick"}
 - Shortest strings first: length 0, 1 and 2 remove most options.
 - Shapes: `X → aX` is free, `X → aXb` is nested, `XY` is side by side, `|` is a choice.
-- Exponents: one counter per rule, then remove the counters.
+- Exponents: one counter per rule, then remove the counters. Steps: add all uses, ε-rules too.
 - Over one letter, every context-free language is regular.
 - Membership: count, then search from the top and drop a line at the first wrong symbol.
-- “For every string” is proved by the rules. “There is a string” needs one string.
-- Steps: add the uses of all rules, with ε-rules and unit rules.
+- Count relations: give S a value and test every rule.
+- Three blocks: far pair outside, near pair inside. Crossing pairs have no grammar.
 :::
 
 Next: [parse trees and ambiguity](lesson:ambiguity).

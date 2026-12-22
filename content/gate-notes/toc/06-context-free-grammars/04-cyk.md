@@ -70,6 +70,14 @@ Only S. So `abc` is generated.
 **Rule:** a string of length $n$ has $\frac{n(n+1)}{2}$ cells, and all of them together have
 $\frac{n^3 - n}{6}$ cuts. For a fixed grammar the time is $O(n^3)$ and the space is $O(n^2)$.
 
+:::trick{#trick-empty title="An empty cell kills its cut" depth="quick"}
+Look at the bottom rows first. If a piece has no variable, **skip** every cut that uses it.
+
+- **Works when:** one of the two pieces of that cut is empty.
+- **Fails when:** you call the longer cell empty too. In the example `bc` is empty, but `ab` with `c` still makes `abc`.
+- **Example:** for `abc` above, `bc` is empty, so the cut a·bc needs no work. Only ab·c is left.
+:::
+
 :::practice{id="nx-toc-06-04-q01" view="row" title="Which variable makes abb?" depth="quick"}
 :::
 :::practice{id="nx-toc-06-04-q02" view="row" title="How many cells?" depth="quick"}

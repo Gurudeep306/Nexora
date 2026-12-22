@@ -71,12 +71,20 @@ $1 \cdot 2 + 1 \cdot 1 + 2 \cdot 1 = 5$
 ::::
 
 :::trick{#brackets title="Brackets leave no choice" depth="quick"}
-If a rule writes its own brackets, as in `E → (E*E)`, the string itself shows the cut. Treat each
-bracket as one operand and count only the free operators.
+Treat each bracket that a rule writes as **one operand**. Count only the operators in the same chain and read off 1, 2, 5, 14.
+
+- **Works when:** the brackets are part of the rule, as in `E → (E*E)`, and their insides have one tree.
+- **Fails when:** a bracket has a choice inside it. Then multiply: `(id+id+id*id)+id+id` has 2 · 2 = 4 trees.
+- **Example:** `id+(id*id)+id` has two operators in the chain, so 2 trees.
 :::
+
 :::pyq{id="it-2008-it-79" view="row" title="Steps and trees of one string" tests="amb-def" depth="quick"}
 :::
 :::pyq{id="cse-2007-cs-79" view="row" title="Trees for aabbab" tests="amb-def,fig-count" depth="quick"}
+:::
+:::pyq{id="cse-2002-b-70-a" view="row" title="All the trees of i + j * k" tests="fig-count" depth="quick"}
+:::
+:::pyq{id="cse-2001-b-66-b" view="row" title="All the trees of abab" tests="fig-count,amb-def" depth="quick"}
 :::
 :::pyq{id="it-2005-cs-83-1" view="row" title="Which string has a second tree?" tests="brackets,fig-count" depth="quick"}
 :::
@@ -85,6 +93,8 @@ bracket as one operand and count only the free operators.
 :::practice{id="nx-toc-06-02-q01" view="row" title="Two kinds of operator" depth="quick"}
 :::
 :::practice{id="nx-toc-06-02-q02" view="row" title="One bracket in front" depth="quick"}
+:::
+:::practice{id="nx-toc-06-02-q09" view="row" title="Count the derivations, not the trees" depth="quick"}
 :::
 
 ## The smallest string with two trees
@@ -116,6 +126,16 @@ No string of length 1 or 2 has a choice.
 :::
 ::::
 
+:::trick{#trick-meet title="Where can two choices meet?" depth="quick"}
+Take two right sides of one variable. Write what each forces at the ends. The shortest string that fits **both** is the answer.
+
+- **Works when:** the two trees differ at the top.
+- **Fails when:** both use the same rule there. In `S → SS |⁠ a` the choices never meet, but `aaa` has two trees.
+- **Example:** `S → aS |⁠ Sba |⁠ c`: a in front, or `ba` at the end. They meet in `acba`.
+:::
+
+:::pyq{id="cse-1996-a-35" view="row" title="Why is if-then-else ambiguous?" tests="fig-else" depth="quick"}
+:::
 :::pyq{id="cse-1997-a-55-b" view="row" title="Two ways to make the same pairs" tests="ex-smallest" depth="quick"}
 :::
 :::practice{id="nx-toc-06-02-q03" view="row" title="One a or two at a time" depth="quick"}
@@ -150,15 +170,99 @@ Ambiguous grammar, regular language. `S → aS |⁠ a` makes the same langua
 :::
 ::::
 
+:::trick{#trick-first title="Different first symbols: one tree" depth="quick"}
+If every right side starts with its **own terminal**, the string itself names the rule. So there is only one tree.
+
+- **Works when:** every right side starts with a terminal, different for each rule of the variable.
+- **Fails when:** there is also an ε-rule. `S → aSbS |⁠ bS |⁠ ε` starts with a and b, and `abb` still has two trees.
+- **Example:** `S → aSS |⁠ b`: a or b decides each step, so it is unambiguous.
+:::
+:::trick{#trick-both-ends title="The same variable at both ends" depth="quick"}
+A rule that starts **and** ends with its own variable gives two trees. No search is needed.
+
+- **Works when:** that variable can finish and can be reached.
+- **Fails when:** it cannot finish. In `S → a |⁠ A`, `A → AA` the variable A never ends, and `a` has one tree.
+- **Example:** `S → SbS |⁠ a`: `ababa` can be cut at either b.
+:::
+
 :::machine{#try-one-tree spec="toc-06-try-one-tree" depth="quick"}
+:::
+:::pyq{id="cse-2026-1-cs-15" view="row" title="Two trees, or only one?" tests="trick-first,amb-def" depth="quick"}
+:::
+:::pyq{id="cse-2026-2-cs-19" view="row" title="Which of the four is ambiguous?" tests="trick-first,trick-both-ends" depth="quick"}
 :::
 :::pyq{id="cse-2006-cs-32" view="row" title="S → SS | ab | ba | ε" tests="ex-both,fig-blocks" depth="quick"}
 :::
 :::pyq{id="cse-2003-cs-51" view="row" title="S → aSb | SS | ε" tests="fig-blocks" depth="quick"}
 :::
+:::pyq{id="cse-1999-a-40" view="row" title="Recursive on the left and on the right" tests="trick-both-ends" depth="quick"}
+:::
 :::practice{id="nx-toc-06-02-q04" view="row" title="What proves ambiguity?" depth="quick"}
 :::
 :::practice{id="nx-toc-06-02-q05" view="row" title="Which grammar gives one tree?" depth="quick"}
+:::
+
+## Which operator is done first?
+
+**Spot it:** “precedence”, “left associative”, or “make the grammar unambiguous”.
+
+`E → E+E |⁠ E*E |⁠ id` leaves two choices open. Give each operator **its own variable**, and let each
+rule repeat on **one side** only. Then one tree is left.
+
+:::machine{#fig-operators spec="toc-06-operators" depth="quick"}
+:::
+
+**Rule:** the farther from the start variable an operator is written, the earlier it is done. A rule
+that repeats on the left groups from the left.
+
+::::example{#ex-operators level="gate" title="One value from one grammar" depth="quick"}
+`E → T+E |⁠ T`, `T → T-F |⁠ F`, and F is a digit. What is `7-2+6-3-1`?
+
+:::step{why="T is one level deeper than E, so − is done before +."}
+Two parts: `7-2` and `6-3-1`.
+:::
+
+:::step{why="T → T-F repeats on the left."}
+`6-3-1` is (6 − 3) − 1 = 2, and `7-2` is 5.
+:::
+
+:::answer
+5 + 2 = **7**.
+:::
+::::
+
+:::trick{#trick-brackets-in title="Bracket level by level" depth="quick"}
+Draw no tree. Put brackets around the strongest operator first, and treat each bracket as **one number**. Then go to the next level.
+
+- **Works when:** every operator has its own level.
+- **Fails when:** two operators share a level. In `8-3+2`, bracketing + first gives 3. Both group together from the left: 7.
+- **Example:** * before −, and − from the right: `9-4-2*1` is 9 − (4 − (2)) = 7.
+:::
+:::pyq{id="cse-2024-1-cs-23" view="row" title="A value from a table of four operators" tests="trick-brackets-in" depth="quick"}
+:::
+:::pyq{id="cse-2018-cs-38" view="row" title="Read the rules from a tree" tests="ex-operators" depth="quick"}
+:::
+:::pyq{id="cse-2016-1-cs-45" view="row" title="A value from a table of three operators" tests="trick-brackets-in" depth="quick"}
+:::
+:::pyq{id="cse-2014-2-cs-17" view="row" title="Left or right associative?" tests="fig-operators" depth="quick"}
+:::
+:::pyq{id="cse-2011-cs-27" view="row" title="Which tree is right?" tests="trick-brackets-in" depth="quick"}
+:::
+:::pyq{id="it-2007-cs-9" view="row" title="A grammar and its repaired version" tests="fig-operators" depth="quick"}
+:::
+:::pyq{id="cse-2002-b-70-b" view="row" title="No levels: what is the precedence?" tests="fig-operators" depth="quick"}
+:::
+:::pyq{id="cse-2002-b-70-c" view="row" title="Repair the expression grammar" tests="fig-operators" depth="quick"}
+:::
+:::pyq{id="cse-2000-a-2-21" view="row" title="One operator behind its operand" tests="fig-operators" depth="quick"}
+:::
+:::pyq{id="cse-1997-a-6" view="row" title="Two operators, two sides" tests="fig-operators" depth="quick"}
+:::
+:::pyq{id="cse-1991-b-10-a" view="row" title="Minus and divide" tests="fig-operators" depth="quick"}
+:::
+:::practice{id="nx-toc-06-02-q07" view="row" title="What is the value?" depth="quick"}
+:::
+:::practice{id="nx-toc-06-02-q08" view="row" title="Which grammar repairs it?" depth="quick"}
 :::
 
 ## When no grammar can help
@@ -193,6 +297,14 @@ $n$ or $2n$ a's before $n$ b's: never both.
 :::
 ::::
 
+:::trick{#trick-overlap title="Test the “or” for strings in both parts" depth="quick"}
+Find the strings that satisfy **both** conditions. If there are none, give each part its own grammar, and every string has one tree.
+
+- **Works when:** the parts do not meet and each has a grammar with one tree.
+- **Fails when:** the parts meet and you say “inherently ambiguous” at once. For $i = j$ or $k = l$ they meet, but three separate cases cure it.
+- **Example:** $\{a^n b^n\} \cup \{a^n b^{2n}\}$ with $n \ge 1$: no string is in both, so not inherently ambiguous.
+:::
+
 :::pyq{id="cse-1998-b-66-c" view="row" title="i = j or k = l" tests="ex-inherent,fig-overlap" depth="quick"}
 :::
 :::practice{id="nx-toc-06-02-q06" view="row" title="Which have a grammar with one tree?" depth="quick"}
@@ -208,8 +320,7 @@ short string settles it.
 - Trees with $n$ free operators: 1, 2, 5, 14, 42. Brackets remove the choice.
 - Smallest string: find one piece that two choices make, and finish the rest cheaply.
 - Signs: `S → SS`, recursion on both sides, a variable that turns back into itself.
-- Ambiguous is about the grammar. Regular and deterministic are about the language.
-- Inherently ambiguous: every grammar fails. Remember $i = j$ or $j = k$.
+- Ambiguous is about the grammar. Inherently ambiguous is about the language: $i = j$ or $j = k$.
 :::
 
 Next: [simplify a grammar, CNF and GNF](lesson:normal-forms).

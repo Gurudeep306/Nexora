@@ -15,6 +15,7 @@ Two independent ways of deciding membership are kept on purpose, so that one can
 from __future__ import annotations
 
 import itertools
+import re
 from collections import deque
 from dataclasses import dataclass
 from functools import lru_cache
@@ -378,6 +379,40 @@ def cyk(g, w):
             heads = {h for *_, h in why}
             T[i, j] = ([a for a in g.variables if a in heads], why)
     return T
+
+
+# ── size, height and operators ───────────────────────────────────────────────
+
+def is_infinite(g):
+    """Infinite exactly when a cleaned grammar has a variable that comes back to itself."""
+    h = remove_useless(remove_unit(remove_epsilon(g)))
+    calls = {a: {s for r in h.alts(a) for s in r if h.is_var(s)} for a in h.variables}
+    for _ in calls:
+        calls = {a: c.union(*(calls[b] for b in c)) for a, c in calls.items()}
+    return any(a in c for a, c in calls.items())
+
+
+def height(t):
+    """Steps down on the longest path."""
+    return 0 if isinstance(t, str) else 1 + max(map(height, t[1]))
+
+
+def value(g, text, apply=None):
+    """The value of an expression under a grammar that writes every digit as d. One tree is required."""
+    ts = trees(g, re.sub(r"\d", "d", text), 2)
+    assert len(ts) == 1, (text, len(ts))
+    digits = iter(re.findall(r"\d", text))
+    do = apply or {"+": lambda a, b: a + b, "-": lambda a, b: a - b, "*": lambda a, b: a * b, "/": lambda a, b: a / b}
+
+    def go(t):
+        if isinstance(t, str):
+            return int(next(digits))
+        kids = t[1]
+        if len(kids) == 1:
+            return go(kids[0])
+        left = go(kids[0])
+        return do[kids[1]](left, go(kids[2]))
+    return go(ts[0])
 
 
 def report(name, ok, detail=""):
