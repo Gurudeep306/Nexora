@@ -2111,6 +2111,7 @@
           "reason": "Correct."
         }
       ],
+      "shortcut": "II and III are opposites, so exactly one of them is true. NP has finitely many certificates to try, so every search ends: III is true and II is false. With I, the bar on a decidable language, the answer is D.\n\n- **Works when:** one statement is the exact negation of another.\n- **Fails when:** NP is replaced by RE. One of the two is still true, but then it is II: halting is RE and not decidable.",
       "pitfalls": [
         "Confusing \"Turing recognizable\" (not closed under complement) with \"Turing decidable\"."
       ],

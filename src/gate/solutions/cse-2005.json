@@ -3720,6 +3720,7 @@
           "reason": "$\\overline{L_2}$ is not even RE, let alone recursive."
         }
       ],
+      "shortcut": "Put a bar on each and read it off: recursive stays recursive, and RE but not recursive becomes **not RE**. A, C and D all promise something RE for $\\overline{L_2}$. Only B is left.\n\n- **Works when:** the question says “RE **but not recursive**”.\n- **Fails when:** it says only “RE”. $L_2$ may then be recursive, and nothing is certain about $\\overline{L_2}$.",
       "verification": "Concrete instance: $L_2$ = halting problem; its complement is the classic non-RE language."
     },
     "cse-2005-cs-57": {

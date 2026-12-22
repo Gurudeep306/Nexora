@@ -1573,6 +1573,7 @@
           "reason": "3 is true; and 2 is false, which D misses."
         }
       ],
+      "shortcut": "Search for “complementation” next to “recognizable”. That pair stands in statement 2 only, and it is the one false closure here. So C.\n\n- **Works when:** the class is **recognizable** (RE).\n- **Fails when:** the word beside it is **decidable**. Statement 3 has complementation too, and it is true.",
       "pitfalls": [
         "Forgetting that if an RE language and its complement were both RE the language would be decidable."
       ],

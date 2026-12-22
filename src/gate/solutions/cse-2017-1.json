@@ -2950,6 +2950,7 @@
           "reason": "The forward direction gives the stronger \"recursive\", and the converse holds."
         }
       ],
+      "shortcut": "C and D both say “not conversely”. Test the converse: $f$ is total, so try $x\\#y$ for all y in turns until one is accepted. That computes $f$, so C and D are out. Between A and B mark A, the stronger one and the official key.\n\n- **Works when:** $f$ is **total**, so exactly one y is accepted.\n- **Fails when:** $f$ may be undefined. If $f(x) = 0$ only when program x halts, the graph is RE but not recursive.",
       "pitfalls": [
         "Forgetting that f is total — that is what makes the search for f(x) terminate."
       ],

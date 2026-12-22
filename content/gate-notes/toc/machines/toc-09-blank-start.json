@@ -1,0 +1,29 @@
+{
+  "kind": "turing",
+  "show": "run",
+  "title": "An empty tape that does not stay empty",
+  "hint": "Press the input 1 too: the same table does something else.",
+  "tabs": ["moves"],
+  "tries": ["", "1"],
+  "computes": true,
+  "machine": {
+    "input": ["1"],
+    "symbols": ["1", "⊔"],
+    "states": [
+      { "id": "A", "means": "the start state" },
+      { "id": "B", "means": "the other state" }
+    ],
+    "start": "A",
+    "accept": ["halt"],
+    "rules": {
+      "A": {
+        "⊔": ["B", "1", "R"],
+        "1": ["B", "=", "L"]
+      },
+      "B": {
+        "⊔": ["A", "1", "L"],
+        "1": ["halt", "=", "R", "The halting box: B reading 1."]
+      }
+    }
+  }
+}

@@ -761,6 +761,7 @@
           "reason": "Recursiveness is already settled; only the specific decider is unknown."
         }
       ],
+      "shortcut": "Solve it twice. If P = NP, L is $(0+1)^*$. If not, L is ∅. Both are recursive, so L is recursive today, whoever is right: A.\n\n- **Works when:** the open question is one fixed yes or no.\n- **Fails when:** the condition depends on the input, as in “x is in L if program x halts”. Then no single case covers all inputs, and L is not recursive.",
       "pitfalls": [
         "Decidability asks whether a decider *exists*, not whether we can identify it."
       ],
@@ -878,6 +879,7 @@
           "reason": "Ordered enumeration ⇔ recursive (standard theorem)."
         }
       ],
+      "shortcut": "Ask when you may stop waiting for w: as soon as a longer string is printed. So membership is decided, and L is recursive. Nothing smaller is certain, because $a^nb^nc^n$ can be listed in this order. So D.\n\n- **Works when:** the order goes by length first.\n- **Fails when:** the strings come in any order, or in dictionary order with a, aa, aaa, … before b. Then the list alone gives only RE.",
       "pitfalls": [
         "\"Lexicographic\" here means canonical (shortlex) order; plain dictionary order on infinite sets would not give a terminating decider."
       ],
@@ -3417,6 +3419,7 @@
           "reason": "False: M loops on \"1\"."
         }
       ],
+      "shortcut": "M halts only in $q_0$ on B. Look at the end of the tape: $q_1$ on B steps left into $q_0$, and $q_0$ on the 1 there steps right into $q_1$ again. That is a ping-pong for ever, and every nonempty string runs into it. So A.\n\n- **Works when:** the two boxes leave the tape as it is when the head comes back.\n- **Fails when:** the input is empty. $q_0$ then reads B at once and M halts. So B is false, because $\\varepsilon \\in (00+1)^*$.",
       "verification": "Traced inputs 0, 1, 00, 01 by hand — all fall into the $q_0\\leftrightarrow q_1$ oscillation on the last two cells.",
       "animation": {
         "kind": "table",
@@ -3517,6 +3520,7 @@
           "reason": "Correct: $\\overline{HP}$ reduces to both $L$ and $\\overline{L}$."
         }
       ],
+      "shortcut": "Look for the silent question, “does not halt”. L asks it when the bit is 1, so L is not RE. $\\overline{L}$ asks it when the bit is 0, so $\\overline{L}$ is not RE either: D.\n\n- **Works when:** each side has one value of the bit that leaves a question which is not RE.\n- **Fails when:** both bits ask “halts”. Then L is RE and only $\\overline{L}$ is not, which is option A.",
       "pitfalls": [
         "Thinking $L_0\\cup L_1$ \"covers everything\" and is therefore decidable — the bit decides which half applies, and one half is $\\overline{HP}$."
       ],

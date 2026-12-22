@@ -1,0 +1,8 @@
+{
+  "kind": "turing",
+  "show": "sift",
+  "title": "Is the length prime?",
+  "hint": "Marking off blocks of d cells needs only the cells of the input.",
+  "what": "divisor",
+  "start": 7
+}

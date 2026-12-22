@@ -3586,6 +3586,7 @@
         "value": "Such a TM has finitely many work-tape configurations, so it is equivalent to a two-way DFA, which accepts exactly the regular languages; conversely a DFA is such a TM.",
         "matchesKey": true
       },
+      "shortcut": "List what can change during a run: the state, the place of the work head, what the work tape holds. With a fixed tape that is a finite number of combinations. So the machine is a finite automaton that walks both ways, and those accept exactly the regular languages.\n\n- **Works when:** the input cannot be written on, and the size of the work tape does not depend on the input.\n- **Fails when:** the work tape may grow, even as slowly as $\\log n$. A binary counter then accepts $a^nb^n$.",
       "pitfalls": [
         "Letting the work tape grow with the input (e.g. $\\log n$ cells) — then non-regular languages such as $a^nb^n$ become accepted."
       ],

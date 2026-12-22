@@ -696,6 +696,7 @@
           "reason": "Correct: I and IV."
         }
       ],
+      "shortcut": "Only the bars matter. A bar over a CFL: recursive, but maybe not context-free. So I is true and III is false. A bar over RE but not recursive: not even RE, so II is false. A or D is left, and recursive ∪ RE is RE. So D.\n\n- **Works when:** $L_2$ is RE **and not recursive**.\n- **Fails when:** $L_2$ is only called RE. It may be recursive, and then II can be true.",
       "pitfalls": [
         "Assuming CFLs are closed under complement (only DCFLs are)."
       ],

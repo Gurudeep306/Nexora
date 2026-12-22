@@ -12,8 +12,8 @@ import type { FigureStage } from '../Figure.tsx'
 import { MachineStage, Tape, useBox } from '../automata/MachineStage.tsx'
 import { BLANK, symbolAt, type Conf, type End, type Tm } from './tm.ts'
 import { CLASS_NAME, CLASSES } from './classes.ts'
-import { TYPE_NAME, ruleText, type GType } from './grammar.ts'
-import { guessTree, snapMachine, TREE_LEVELS, type BoxFrame, type Box, type GateFrame, type ListFrame, type Ring, type RingFrame, type SnapFrame, type SwitchFrame, type TapeFrame, type TracksFrame, type TreeFrame, type TrioFrame } from './frames.ts'
+import { TYPE_NAME, ruleText, type GRule, type GType } from './grammar.ts'
+import { guessTree, snapMachine, TREE_LEVELS, type BoxFrame, type Box, type DeriveFrame, type GateFrame, type ListFrame, type Ring, type RingFrame, type SnapFrame, type StacksFrame, type SwitchFrame, type TapeFrame, type TracksFrame, type TreeFrame, type TrioFrame } from './frames.ts'
 
 const MOVE_MS = 420
 
@@ -28,7 +28,7 @@ function useSettle(s: FigureStage) {
   }, [step, speed, cut, onSettled])
   return { cut, style: { ['--ms' as string]: `${cut ? 0 : MOVE_MS / speed}ms` } as CSSProperties }
 }
-function Stage({ s, children, className }: { s: FigureStage; children: ReactNode; className?: string }) {
+export function Stage({ s, children, className }: { s: FigureStage; children: ReactNode; className?: string }) {
   const { style } = useSettle(s)
   return (
     <div className={`tm-stage ${className ?? ''}`} role="img" aria-label={s.label} style={style}>
@@ -131,7 +131,7 @@ function Table({ m, lit }: { m: Tm; lit?: [string, string] }) {
   )
 }
 
-export function TapeStage({ s, machine, frames, table, rounds }: { s: FigureStage; machine: Tm; frames: TapeFrame[]; table: boolean; rounds?: boolean }) {
+export function TapeStage({ s, machine, frames, table, rounds, computes }: { s: FigureStage; machine: Tm; frames: TapeFrame[]; table: boolean; rounds?: boolean; computes?: boolean }) {
   const f = frames[Math.min(s.step, frames.length - 1)]
   const confs = useMemo(() => frames.map((x) => x.conf), [frames])
   return (
@@ -139,7 +139,7 @@ export function TapeStage({ s, machine, frames, table, rounds }: { s: FigureStag
       <div className="tm-over">
         <span className="tm-round">{rounds && f.round ? `Round ${f.round}` : ''}</span>
         <span className="am-verdict" data-verdict={f.end && (f.end === 'accept' ? 'accept' : 'reject')}>
-          {f.end ? WORD[f.end] : ''}
+          {f.end ? (computes && f.end === 'accept' ? 'Halts' : WORD[f.end]) : ''}
         </span>
       </div>
       <Strip confs={confs} conf={f.conf} wrote={f.wrote} end={f.end} />
@@ -213,7 +213,7 @@ export function TracksStage({ s, frames }: { s: FigureStage; frames: TracksFrame
 /* ── the tree of choices ──────────────────────────────────────────────── */
 
 const ROW = 62
-export function TreeStage({ s, frames, word }: { s: FigureStage; frames: TreeFrame[]; word: string }) {
+export function TreeStage({ s, frames, word, swap }: { s: FigureStage; frames: TreeFrame[]; word: string; /** Yes and no have changed places. */ swap?: boolean }) {
   const [ref, width] = useBox<HTMLDivElement>()
   const f = frames[Math.min(s.step, frames.length - 1)]
   const tree = useMemo(() => guessTree(word), [word])
@@ -239,9 +239,9 @@ export function TreeStage({ s, frames, word }: { s: FigureStage; frames: TreeFra
               const cs = chars(n.head)
               const cw = Math.min(13, (w / 3 - 10) / cs.length)
               return (
-                <g key={n.id} className="tm-node" data-hot={f.hot.includes(n.id) || undefined} data-kind={n.kind} transform={`translate(${x(n.col)} ${y(n.level)})`}>
+                <g key={n.id} className="tm-node" data-hot={f.hot.includes(n.id) || undefined} data-kind={swap && n.kind !== 'open' ? (n.kind === 'yes' ? 'dead' : 'yes') : n.kind} transform={`translate(${x(n.col)} ${y(n.level)})`}>
                   <text className="tm-node-state" y={-10}>
-                    {n.kind === 'dead' ? 'no' : n.state}
+                    {n.kind === 'open' ? n.state : (n.kind === 'yes') !== !!swap ? 'yes' : 'no'}
                   </text>
                   {cs.map((c, i) => (
                     <g key={i} transform={`translate(${(i - cs.length / 2) * cw} -2)`}>
@@ -494,6 +494,64 @@ export function GateStage({ s, frames }: { s: FigureStage; frames: GateFrame[] }
           ))}
         </tbody>
       </table>
+    </Stage>
+  )
+}
+
+/* ── a tape cut in two stacks ─────────────────────────────────────────── */
+
+export function StacksStage({ s, frames }: { s: FigureStage; frames: StacksFrame[] }) {
+  const f = frames[Math.min(s.step, frames.length - 1)]
+  const confs = useMemo(() => frames.map((x) => x.conf), [frames])
+  const deep = Math.max(...frames.flatMap((x) => [x.left.length, x.right.length]))
+  return (
+    <Stage s={s}>
+      <Strip confs={confs} conf={f.conf} end={f.end} />
+      <div className="tm-stacks" style={{ ['--deep' as string]: deep }}>
+        {(['left', 'right'] as const).map((side) => (
+          <div key={side} className="tm-stack">
+            <div className="tm-stack-cells">
+              {f[side].map((c, i) => (
+                <span key={i} className="tm-cell" data-blank={c === BLANK || undefined} data-top={i === f[side].length - 1 || undefined} data-wrote={(f.pushed === side && i === f[side].length - 1) || undefined}>
+                  {c}
+                </span>
+              ))}
+            </div>
+            <b>{side === 'left' ? 'left of the head' : 'from the head on'}</b>
+          </div>
+        ))}
+      </div>
+    </Stage>
+  )
+}
+
+/* ── a derivation ─────────────────────────────────────────────────────── */
+
+export function DeriveStage({ s, frames, rules }: { s: FigureStage; frames: DeriveFrame[]; rules: GRule[] }) {
+  const f = frames[Math.min(s.step, frames.length - 1)]
+  const inside = (k: number, part?: [number, number]) => (part && k >= part[0] && k < part[0] + part[1]) || undefined
+  return (
+    <Stage s={s} className="tm-derive">
+      <ul className="tm-rules">
+        {rules.map((r, i) => (
+          <li key={i} data-on={i === f.rule || undefined}>
+            {ruleText(r)}
+          </li>
+        ))}
+      </ul>
+      <div className="tm-form">
+        {[...f.form].map((c, k) => (
+          <span key={k} className="tm-cell" data-var={(c >= 'A' && c <= 'Z') || undefined} data-wrote={inside(k, f.fresh)} data-next={inside(k, f.next)}>
+            {c}
+          </span>
+        ))}
+      </div>
+      <div className="tm-over">
+        <span className="tm-round">Steps: {f.steps}</span>
+        <span className="am-verdict" data-verdict={f.verdict === 'yes' ? 'accept' : f.verdict === 'no' ? 'reject' : undefined}>
+          {f.verdict === 'yes' ? 'Derived' : f.verdict === 'no' ? 'Not in the language' : ''}
+        </span>
+      </div>
     </Stage>
   )
 }

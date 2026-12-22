@@ -3426,7 +3426,7 @@
           "reason": "Run both recognisers sequentially (or in parallel); accept iff both accept — a recogniser for the intersection."
         }
       ],
-      "shortcut": "Of REG, CFL, REC, RE only CFL is not closed under intersection (it is closed under intersection with a regular language, though).",
+      "shortcut": "Of regular, CFL, recursive and RE, only the CFLs break under ∩. So strike out B and mark the other three.\n\n- **Works when:** **both** languages are only known to be context-free. $a^nb^nc^m$ and $a^mb^nc^n$ meet in $a^nb^nc^n$.\n- **Fails when:** one of the two is regular. A CFL ∩ a regular language is context-free.",
       "pitfalls": [
         "Mixing up \"CFL ∩ regular is CFL\" (true) with \"CFL ∩ CFL is CFL\" (false).",
         "Thinking RE fails because the machines may loop — sequential simulation is fine for intersection (it is complement that fails for RE)."

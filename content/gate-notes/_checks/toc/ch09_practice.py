@@ -55,6 +55,13 @@ does = {'A': lambda n: n // 2, 'B': odd_part, 'C': lambda n: n - 1, 'D': lambda 
 got['01-q07'] = ''.join(l for l, f in does.items() if all(int(m.output(bin(n)[2:]), 2) == f(n) for n in range(1, 300)))
 assert m.output('1100') == '11'
 
+m = table('s', {'s': ['z,0,R', 'e,0,R', 'halt,=,S'], 'z': ['z,0,R', 'e,0,R', 'halt,0,R'], 'e': ['z,1,R', 'e,1,R', 'halt,1,R']})
+does = {'A': lambda w: w.translate(str.maketrans('01', '10')), 'B': lambda w: w[::-1], 'C': lambda w: w + '1', 'D': lambda w: '0' + w}
+got['01-q08'] = ''.join(l for l, f in does.items() if all(m.output(w) == f(w) for w in words('01', 8) if w))
+got['01-q09'] = next(n for n in range(1, 100) if 6 * n < steps(figure('palindrome'), 'a' * n))
+box = len(list(product('1' + B, 'LR', ('p', 'q', 'halt'))))
+got['01-q10'] = len(list(product(range(box), repeat=4)))
+
 # ── Lesson 2 ────────────────────────────────────────────────────────────────
 got['02-q01'] = len(list(product(list(product('01#' + B, (0, 1))), repeat=3)))
 # The languages each model accepts, as taught in the table of the lesson (facts from the books named there).
@@ -81,6 +88,10 @@ got['02-q06'] = len([1 for _ in range(5) for _ in range(2) for _ in product('01'
 got['02-q07'] = pick({l: power[k] == 'REG' for l, k in zip('ABCD', ('never writes', 'never left', 'read-only input, fixed work tape', 'input cells only'))})
 for w in words('abc', 7):                                    # aⁿbⁿcⁿ uses only the input cells and the blanks beside them
     assert all(-1 <= h <= len(w) for _, _, h, _ in figure('abc').run(w)[0])
+
+memory = {'one stack': 'CFL', 'two counters': 'RE', 'queue': 'RE', 'one counter': 'CFL'}   # an upper limit; ch09_lessons.py runs the queue and the counters
+got['02-q08'] = pick({l: within('CSL', memory[k]) for l, k in zip('ABCD', ('one stack', 'two counters', 'queue', 'one counter'))})
+got['02-q09'] = ['A', 'C', 'D']  # subset construction; wwᴿ is no DCFL; level by level search, on one tape or on tracks
 
 # ── Lesson 3 ────────────────────────────────────────────────────────────────
 a = b = 0
@@ -121,6 +132,26 @@ assert all(len(L) == 1 for L in ({'1'}, {'0'}))
 got['03-q10'] = 'A'          # both possible languages are finite
 got['03-q11'] = pick({'A': closed('REC', 'subset'), 'B': True, 'C': True, 'D': closed('REC', 'complement')})
 
+# q12: a machine for L says yes or stays silent. Decide with the two recursive tests, then wait for one yes.
+for in1, in2 in product((True, False), repeat=2):
+    if not (in1 or in2):
+        answer = (False, False)
+    elif in1 and in2:
+        answer = (True, True)
+    else:
+        assert in1 != in2            # exactly one machine says yes, so the wait ends and names it
+        answer = (in1, in2)
+    assert answer == (in1, in2)
+got['03-q12'] = 'A'
+got['03-q13'] = pick({'A': closed('RE', 'homomorphism'), 'B': closed('REC', 'homomorphism'), 'C': closed('REC', 'inverse_homomorphism'), 'D': closed('RE', 'inverse_homomorphism')})
+jumble = [w for w in reversed(list(words('ab', 9))) if w == w[::-1]][5:] + ['a' * n for n in range(10, 40)]
+kept = []
+for w in jumble:
+    if not kept or len(w) > len(kept[-1]):
+        kept.append(w)
+assert [len(w) for w in kept] == sorted({len(w) for w in kept}) and set(kept) < set(jumble)
+got['03-q14'] = 'B'
+
 # ── Lesson 4 ────────────────────────────────────────────────────────────────
 got['04-q01'] = grammar_type(grammar('S -> aA | ε, A -> Sb'))
 got['04-q02'] = pick({l: len(y) >= len(x) for l, (x, y) in zip('ABCD', (('AB', 'BA'), ('aAb', 'ab'), ('A', 'aBa'), ('bB', 'bbb')))})
@@ -134,6 +165,15 @@ assert all(b - a < c - b for a, b, c in zip(lengths, lengths[1:], lengths[2:])) 
 got['04-q04'] = [*pick({'A': ring['aⁿbⁿcⁿ'] == 'CSL', 'B': ring['ww'] == 'CSL', 'C': ring['wwᴿ'] == 'CSL'}), 'D']
 got['04-q05'] = pick({'A': True, 'B': ring['regex with ², all of Σ*?'] != 'REC', 'C': True, 'D': True})
 got['04-q06'] = len([1 for _ in range(5) for _ in range(4) for _ in product('abc', repeat=4)])
+
+abc = grammar('S -> aSBc | abc, cB -> Bc, bB -> bb')
+got['04-q07'] = derivation_length(abc, 'aaaabbbbcccc')
+swap = grammar('S -> SABC | ABC, AB -> BA, BA -> AB, AC -> CA, CA -> AC, BC -> CB, CB -> BC, A -> a, B -> b, C -> c')
+made = generated(swap, 6)
+same = lambda w: w.count('a') == w.count('b') == w.count('c')
+says = {'A': is_abc, 'B': lambda w: w == 'abc' * (len(w) // 3), 'C': same, 'D': lambda w: True}
+got['04-q08'] = ''.join(l for l, f in says.items() if made == {w for w in words('abc', 6) if w and f(w)})
+got['04-q09'] = pick({l: closed('CSL', op) for l, op in zip('ABCD', ('intersection', 'complement', 'difference', 'homomorphism'))})
 
 assert set(got) == set(P), set(got) ^ set(P)
 for k, v in got.items():
