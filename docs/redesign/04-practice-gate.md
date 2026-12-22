@@ -1891,20 +1891,19 @@ Desktop
 │ 16 Dec   Sectional · OS   14.67 / 25   59%   41 m   Report ›                  │
 └───────────────────────────────────────────────────────────────────────────────┘
 
-Builder (Sheet 560px desktop / full-screen Drawer phone)
+Builder (Sheet 560px desktop / 94dvh sheet on a phone), rebuilt 2026-12-22 (research/gate-mock-builder.md)
 ┌────────────────────────────────────────────┐
-│ Build a test                          ×    │
-│ 1 What    2 How                            │ steps as tabs (both reachable)
-│ From   All · Not tried · Mistakes · Weak   │
-│ Subjects  ☑ Operating systems  312         │ list with counts
-│ Years     1991 ━━━●━━━━━━●━ 2026            │
-│ Types     ☑ MCQ ☑ MSQ ☑ NAT                │
-│ Right %   any · under 30% · 30–60% · over 60% │ facts, not Easy/Medium/Hard
+│ Build a mock                          ×    │
+│ 1 Topics    2 Filters    3 Marks and time  │ steps as tabs (all reachable)
+│ ⌕ Find a subject or topic                  │
+│ ☑ Operating Systems              283   ⌄   │ a subject opens into its topics
+│    ☑ Deadlock                     32       │ counts follow the other filters
+│ ☐ Databases                      234   ›   │
 │ ───────────────────────────────            │
-│ Questions 20 ━━●━━   Time 55 min (GATE pace) │
-│ ☑ Negative marking   ☐ Strict GATE mode    │
-│ 20 questions · 55 min · from 312 matching  │ live summary line
-│                         [Start test]       │
+│ 2: questions from · your history · types · marks per question · years · figures · level · right %
+│ 3: total marks (5–100) or a number of questions · time · spread over topics · negative marking
+│ 25 marks · 16 questions · 45 min · from 283 matching │ live summary line
+│                         [Start mock]       │
 └────────────────────────────────────────────┘
 ```
 
@@ -1922,8 +1921,10 @@ Builder (Sheet 560px desktop / full-screen Drawer phone)
     shows the real interface; it does not grade answers." (https://gate2027.iitm.ac.in/mock_test_links).
   - Papers filtered by the paper menu (§3.0.2); IT papers under CSE.
   - Keys: `b` build, `f` full paper, `j`/`k` in tables, `Enter` sit/resume.
-  - URL: `?build=1&step=what|how&from=&subjects=&years=&types=&count=&minutes=` (a shared link opens
-    the builder filled in), `#papers`.
+  - URL: `?build=1&step=filters|size&subjects=&topics=os/deadlock&bank=&from=&types=&each=&years=&figures=
+    &level=&right=&marks=` (or `&count=`) `&minutes=&spread=&negative=` (a shared link opens the builder
+    filled in), `#papers`.
+  - "Mock by subject": a card per subject opens the builder on it (this replaced the Sectional row).
 - **States:** no history → that section is absent; resumable attempt → Resume row; error starting a
   paper → inline on that row "This paper couldn't be loaded. [Try again]"; unknown paper id in the URL
   → not-found page "No paper called cse-2024. Did you mean GATE CSE 2024 Set 1 or Set 2?" (ids are
@@ -1931,6 +1932,10 @@ Builder (Sheet 560px desktop / full-screen Drawer phone)
   years" and Start disabled with that reason.
 - **Motion:** M0; sheet `--d-sheet --ease-sheet`.
 - **Accessibility:** A0; the builder steps are tabs; the summary line is a polite live region.
+- **Built 2026-12-22** (`polish/research/gate-mock-screens.md`; this replaces the rows above): "Carry on"
+  (open tests and papers) · "Start a test" (three cards) · predicted mocks (three best, then twenty
+  numbered tiles at a time) · a card per subject with its picture · past papers, the last eight years
+  first · "Your tests", built tests and whole papers together, each row opening its report.
 - **Data and API:** `GET /api/gate/meta` (papers), `GET /api/gate/paper/:paperId`,
   `POST /api/gate/tests` (create), `GET /api/gate/tests/:id`, `GET /api/gate/me/tests`. Test: extend
   `tests/gate-tests*.test.js` for the "mistakes" and "weak" sources if the server builds them (check
@@ -1990,6 +1995,10 @@ and the GATE 2027 brochure (https://gate2027.iitm.ac.in/static/doc/IB/GATE2027-I
    for review (`QuestionStatus` in `cbtCore.ts`).
 
 #### 3.5.2 Layout
+
+> On a phone (2026-12-22) the top bar holds leave, mic, calculator, paper, the clock and the question
+> list; the list opens as a side drawer that also holds Instructions and Submit. In dark mode only,
+> Classic's "Not visited" tiles are dark instead of white.
 
 ```
 Desktop 1440×900, full screen, no app chrome (no sidebar, top bar, tab bar, ⌘K search, Guru)
@@ -2223,6 +2232,11 @@ Mirrors the real two-page flow, as **one reading column** (max 760px), not three
 ---
 
 ### 3.6 The result page (after a test or paper) — four views
+
+> **Built 2026-12-22 as one report** (`client/src/gate/report/`, address `/gate/tests/<id>` for a built
+> test `t_…` and a whole paper `pa_…`): score, what to do next, marks by subject and topic, time on each
+> question, and every question with its solution. It replaces the four views, `GateAiReport.tsx` and the
+> client's use of `/api/gate/ai-analysis`. The honesty rules below still hold.
 
 - **Job:** tell the student exactly how the attempt went, honestly, and turn mistakes into the next
   practice.

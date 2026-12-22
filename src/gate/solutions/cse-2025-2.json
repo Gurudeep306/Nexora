@@ -1330,6 +1330,10 @@
         {
           "title": "B, C, D fail",
           "body": "B: P = {0}. C: P = {0, …, 1000}. D: P = {1000, 1001, …}. Each meets its hypothesis but not ∀x P(x)."
+        },
+        {
+          "title": "Conclude",
+          "body": "Option A is the principle of mathematical induction: a base case at $0$ and a step that goes up reach every natural number. The other three leave some numbers unreached. The answer is option (A)."
         }
       ],
       "answer": {
@@ -4271,6 +4275,10 @@
         {
           "title": "Option by option",
           "body": "(A) the four corner minterms written out plus $xz$: same set. (B) has $w\\overline{x}yz = m_{11}$ (a 0) and lacks $m_8, m_{10}$. (C) has $w\\overline{x}\\,\\overline{y}z = m_9$ (a 0) and lacks $m_2, m_{10}$. (D) $\\overline{x}\\,\\overline{z} + xz$ is the minimal form."
+        },
+        {
+          "title": "Conclude",
+          "body": "(A) and (D) give exactly the eight 1s of the map, so both represent $F$. (B) and (C) do not. The answer is (A) and (D)."
         }
       ],
       "answer": {

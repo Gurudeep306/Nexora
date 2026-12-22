@@ -102,18 +102,18 @@
     {
       "id": "cse-2010-cs-49",
       "field": "needsReview",
-      "before": false,
-      "after": true,
-      "reason": "Independent solution gives 902 ns (C); stored key is B (888 ns).",
-      "source": "solved"
+      "before": true,
+      "after": false,
+      "reason": "Key corrected; the derivation and a second published solution agree",
+      "source": "https://testbook.com/question-answer/when-there-is-a-miss-in-both-l1-cache-and-l2-cache--60b712ba019dafa37f719e8d"
     },
     {
       "id": "cse-2010-cs-49",
       "field": "reviewNote",
-      "before": null,
-      "after": "Stored key B (888 = 4 x 222) disagrees with the derived 902 ns (C): MM->L2 needs 16/4 = 4 transfers x (200 + 20) = 880 ns, then one L2->L1 transfer of the 4-word block = 22 ns (consistent with Q48 = 22 ns). Verify against an authoritative key.",
-      "reason": "Explain the disagreement.",
-      "source": "solved"
+      "before": "Stored key B (888 = 4 x 222) disagrees with the derived 902 ns (C): MM->L2 needs 16/4 = 4 transfers x (200 + 20) = 880 ns, then one L2->L1 transfer of the 4-word block = 22 ns (consistent with Q48 = 22 ns). Verify against an authoritative key.",
+      "after": null,
+      "reason": "Key corrected; the derivation and a second published solution agree",
+      "source": "https://testbook.com/question-answer/when-there-is-a-miss-in-both-l1-cache-and-l2-cache--60b712ba019dafa37f719e8d"
     },
     {
       "id": "cse-2010-ga-60",
@@ -154,6 +154,14 @@
       "after": "**Concept:** stacked NOR gates (a NOR of NORs is an AND of ORs).\n\n- First level: $\\overline{P+Q}$, $\\overline{Q+R}$, $\\overline{P+R}$, $\\overline{Q+R}$.\n- Second level: $G_5 = (P+Q)(Q+R) = Q + PR$, $G_6 = (P+R)(Q+R) = R + PQ$.\n- Output: $f = \\overline{G_5 + G_6} = \\overline{Q + R + PR + PQ} = \\overline{Q + R}$ (absorption).\n- Check: $P = 1, Q = R = 0$ gives $f = 1$, which rules out $\\overline{P+Q+R}$.\n\n**Answer: (A) $\\overline{Q+R}$.**",
       "reason": "The legacy free-text solution argued for the old, wrong key D; it now matches the corrected key and the v2 solution.",
       "source": "Independent derivation (content/gate-notes/_checks/dl/l2_05_universal_gates.py, l2_06_circuit_analysis.py) and the paper scan; errata dl.md section 3"
+    },
+    {
+      "id": "cse-2010-cs-49",
+      "field": "answer",
+      "before": "B",
+      "after": "C",
+      "reason": "Four 4-word transfers from memory to L2 (4 x 220 ns) and one L2 to L1 transfer (22 ns) give 902 ns",
+      "source": "https://testbook.com/question-answer/when-there-is-a-miss-in-both-l1-cache-and-l2-cache--60b712ba019dafa37f719e8d"
     }
   ]
 }

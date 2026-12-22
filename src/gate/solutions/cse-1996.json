@@ -10,12 +10,20 @@
       ],
       "steps": [
         {
-          "title": "Name the regions",
-          "body": "$A-B$ = elements only in A, $B-A$ = elements only in B, $A\\cap B$ = elements in both."
+          "title": "Draw two circles",
+          "body": "$A - B$ is the part only in $A$. $B - A$ is the part only in $B$. $A \\cap B$ is the part in both."
         },
         {
-          "title": "Union of all three",
-          "body": "Every element of $A\\cup B$ lies in exactly one of the three regions, and nothing outside $A\\cup B$ lies in any of them, so\n$$(A-B)\\cup(B-A)\\cup(A\\cap B)=A\\cup B.$$"
+          "title": "Join the parts",
+          "body": "Together they fill both circles and nothing outside: $A \\cup B$."
+        },
+        {
+          "title": "Answer",
+          "body": "Option (A)."
+        },
+        {
+          "title": "Check",
+          "body": "$A = \\{1, 2\\}$, $B = \\{2, 3\\}$: $\\{1\\} \\cup \\{3\\} \\cup \\{2\\} = \\{1, 2, 3\\}$."
         }
       ],
       "optionAnalysis": [
@@ -113,12 +121,16 @@
       ],
       "steps": [
         {
-          "title": "Count functions",
-          "body": "Each of the $|X|$ elements independently picks one of $|Y|$ images: $|Y|^{|X|}=97$."
+          "title": "Number of functions",
+          "body": "From $X$ to $Y$ there are $|Y|^{|X|}$ functions. So $|Y|^{|X|} = 97$."
         },
         {
-          "title": "Use primality",
-          "body": "97 is prime, so $a^b=97$ with integers $a\\ge 0$, $b\\ge 0$ forces $a=97, b=1$ ($b=0$ gives 1, and $a=1$ gives 1).\n\nHence $|X|=1$, $|Y|=97$."
+          "title": "Use that 97 is prime",
+          "body": "A prime is not a power of a smaller whole number. So the only way is $97^1$."
+        },
+        {
+          "title": "Answer",
+          "body": "$|Y| = 97$ and $|X| = 1$: option (A). Option (B) would give $1^{97} = 1$ function."
         }
       ],
       "optionAnalysis": [
@@ -163,12 +175,24 @@
       ],
       "steps": [
         {
-          "title": "Additive groups",
-          "body": "$(\\mathbb{Q},+)$ and $(\\mathbb{Z},+)$: closed, associative, identity 0, inverse $-a$, commutative — both abelian groups."
+          "title": "What a group needs",
+          "body": "The result stays in the set, there is a neutral element, and **every** element has an inverse. Abelian means that the order does not matter."
         },
         {
-          "title": "Multiplicative structures",
-          "body": "$(\\mathbb{Q},\\times)$: identity 1, but $0\\in\\mathbb{Q}$ has no $b$ with $0\\cdot b=1$ — **not a group**.\n\n$(\\mathbb{R}\\setminus\\{0\\},\\times)$: every $a\\neq0$ has inverse $1/a$, product of non-zeros is non-zero — abelian group."
+          "title": "(A) and (B)",
+          "body": "The neutral element is $0$ and the inverse of $a$ is $-a$. Both are fine."
+        },
+        {
+          "title": "(C)",
+          "body": "The neutral element is $1$. But $0$ has no inverse: nothing times $0$ gives $1$. Not a group."
+        },
+        {
+          "title": "(D)",
+          "body": "Here $0$ is left out, and every $a$ has the inverse $\\frac1a$. Fine."
+        },
+        {
+          "title": "Answer",
+          "body": "Statement (C) is false."
         }
       ],
       "optionAnalysis": [
@@ -210,12 +234,16 @@
       ],
       "steps": [
         {
-          "title": "No six on both dice",
-          "body": "$P(\\text{no }6)=\\frac{5}{6}\\cdot\\frac{5}{6}=\\frac{25}{36}$."
+          "title": "Use the complement",
+          "body": "\"At least one 6\" is the opposite of \"no 6 on either die\", which is easier to count."
         },
         {
-          "title": "Complement",
-          "body": "$P(\\text{at least one }6)=1-\\frac{25}{36}=\\frac{11}{36}$."
+          "title": "No 6 at all",
+          "body": "Each die avoids 6 with probability $\\frac{5}{6}$, and the dice are independent: $\\frac{5}{6} \\times \\frac{5}{6} = \\frac{25}{36}$."
+        },
+        {
+          "title": "Subtract",
+          "body": "$1 - \\frac{25}{36} = \\frac{11}{36}$, option (D). Direct count: $6 + 6 - 1 = 11$ outcomes, because $(6,6)$ is counted twice."
         }
       ],
       "optionAnalysis": [
@@ -260,12 +288,20 @@
       ],
       "steps": [
         {
-          "title": "Expand",
-          "body": "$f(x_0\\pm h)=f(x_0)\\pm hf'(x_0)+\\frac{h^2}{2}f''(x_0)\\pm\\frac{h^3}{6}f'''(x_0)+\\cdots$"
+          "title": "Write both Taylor series",
+          "body": "$f(x_0 \\pm h) = f(x_0) \\pm h f'(x_0) + \\frac{h^2}{2}f''(x_0) \\pm \\frac{h^3}{6}f'''(x_0) + \\dots$"
         },
         {
-          "title": "Add the two",
-          "body": "$f(x_0+h)+f(x_0-h)=2f(x_0)+h^2f''(x_0)+O(h^4)$, so\n$$f''(x_0)\\approx\\frac{f(x_0+h)-2f(x_0)+f(x_0-h)}{h^2}.$$"
+          "title": "Add them",
+          "body": "The odd terms cancel: $f(x_0 + h) + f(x_0 - h) \\approx 2f(x_0) + h^2 f''(x_0)$."
+        },
+        {
+          "title": "Solve for the second derivative",
+          "body": "$$f''(x_0) \\approx \\frac{f(x_0 + h) - 2f(x_0) + f(x_0 - h)}{h^2}$$ This is option (D)."
+        },
+        {
+          "title": "Quick check",
+          "body": "For $f(x) = x^2$ at $0$ it gives $\\frac{h^2 - 0 + h^2}{h^2} = 2$, the right value. Option (B) is the formula for the first derivative."
         }
       ],
       "optionAnalysis": [
@@ -308,12 +344,28 @@
       ],
       "steps": [
         {
-          "title": "A, B, D are true",
-          "body": "- A: Rouché–Capelli: consistent iff $\\text{rank}(A)=\\text{rank}([A\\,b])$.\n- B: homogeneous with $m<n$ ⇒ $\\text{rank}\\le m<n$ ⇒ free variables ⇒ infinitely many solutions.\n- D: $\\text{rank}(A)=n$ ⇒ only $x=0$ solves $Ax=0$."
+          "title": "(C) with an example",
+          "body": "$x_1 + x_2 = 1$ and $x_1 + x_2 = 2$. Here $m = n = 2$ and $b \\ne 0$, but there is no solution at all. So (C) is false."
         },
         {
-          "title": "Counter-example to C",
-          "body": "$A=\\begin{pmatrix}1&1\\\\1&1\\end{pmatrix}$, $b=\\begin{pmatrix}1\\\\2\\end{pmatrix}$: $m=n=2$, $b\\neq0$, but $x_1+x_2$ cannot be both 1 and 2 — no solution. So C is false."
+          "title": "What is missing",
+          "body": "A unique solution also needs that $A$ has full rank."
+        },
+        {
+          "title": "(A)",
+          "body": "This is the general test for a solution. True."
+        },
+        {
+          "title": "(B)",
+          "body": "More unknowns than equations: some can be chosen freely. True."
+        },
+        {
+          "title": "(D)",
+          "body": "Full rank and $b = 0$: only $x = 0$. True."
+        },
+        {
+          "title": "Answer",
+          "body": "Option (C)."
         }
       ],
       "optionAnalysis": [
@@ -355,12 +407,16 @@
       ],
       "steps": [
         {
-          "title": "Lengths in each language",
-          "body": "| RE | lengths |\n|---|---|\n| (i) $(00)^*(\\varepsilon+0)$ | even, or even+1 = all $n\\ge0$ |\n| (ii) $(00)^*$ | even |\n| (iii) $0^*$ | all $n\\ge0$ |\n| (iv) $0(00)^*$ | odd |"
+          "title": "Idea",
+          "body": "All four languages use only the symbol $0$. So a language is fixed by the lengths it allows."
         },
         {
-          "title": "Match",
-          "body": "(i) and (iii) both give every string of 0s, so they are equivalent."
+          "title": "Find the lengths",
+          "body": "(i) an even number, and then $0$ or $1$ more: every length. (ii) Even lengths only. (iii) Every length. (iv) Odd lengths only."
+        },
+        {
+          "title": "Answer",
+          "body": "(i) and (iii) are equal: option (C)."
         }
       ],
       "optionAnalysis": [
@@ -405,12 +461,16 @@
       ],
       "steps": [
         {
-          "title": "Undecidable ones",
-          "body": "Halting problem (A), CFG ambiguity (B) and CFG equivalence (C) are all classical undecidable problems — so A, B, C are true statements."
+          "title": "(A), (B) and (C)",
+          "body": "The halting problem, the ambiguity of a context free grammar and the equality of two context free grammars are all known to be undecidable. These statements are true."
         },
         {
-          "title": "Regular equivalence is decidable",
-          "body": "Convert each regular grammar to a DFA, minimise both, compare up to renaming (or test $L(G_1)\\triangle L(G_2)=\\emptyset$). So D is **false**."
+          "title": "(D)",
+          "body": "Regular grammars can be changed into finite automata. Two automata can be compared, for example by reducing both to the smallest form. So the problem is **decidable**, and the statement is false."
+        },
+        {
+          "title": "Answer",
+          "body": "Option (D)."
         }
       ],
       "optionAnalysis": [
@@ -452,12 +512,20 @@
       ],
       "steps": [
         {
-          "title": "Counting languages",
-          "body": "A (equal a and b), B ($a^nb^n$) and C (more a's than b's) all need to compare two unbounded counts; pumping $a^pb^p$ (or $a^{p+1}b^p$ pumped down) shows each is non-regular."
+          "title": "What a finite automaton can do",
+          "body": "It has a fixed number of states, so it cannot count without a limit."
         },
         {
-          "title": "Option D",
-          "body": "$\\{a^mb^n\\mid m,n\\ge1\\}=aa^*bb^*$ — a regular expression, so regular."
+          "title": "(A), (B) and (C)",
+          "body": "Each compares the number of $a$'s with the number of $b$'s. That needs unlimited counting, so none is regular."
+        },
+        {
+          "title": "(D)",
+          "body": "$a^m b^n$ with $m, n \\ge 1$ only fixes the order, not the numbers. It is $aa^*bb^*$, a regular expression."
+        },
+        {
+          "title": "Answer",
+          "body": "Option (D)."
         }
       ],
       "optionAnalysis": [
@@ -499,12 +567,24 @@
       ],
       "steps": [
         {
-          "title": "Check B",
-          "body": "Put $m=\\log n$: $\\sqrt{\\log n}=m^{1/2}$ and $\\log\\log n=\\log m$. Since $\\frac{\\log m}{m^{1/2}}\\to0$, $\\sqrt{\\log n}$ grows **faster**, so $\\sqrt{\\log n}\\neq O(\\log\\log n)$ — B is false."
+          "title": "(A)",
+          "body": "The two sides differ only by a constant factor. True."
         },
         {
-          "title": "Others are true",
-          "body": "A: $100n\\log n=10^4\\cdot\\frac{n\\log n}{100}$ — constant factor. C: $n^x\\le n^y$ for $n\\ge1$ when $x<y$. D: $2^n/n^k\\to\\infty$, so $2^n\\notin O(n^k)$."
+          "title": "(B)",
+          "body": "Let $m = \\log n$. We compare $\\sqrt m$ with $\\log m$. A root grows **faster** than a logarithm, so $\\sqrt{\\log n}$ is not $O(\\log\\log n)$. False."
+        },
+        {
+          "title": "(C)",
+          "body": "A smaller power is always bounded by a larger one. True."
+        },
+        {
+          "title": "(D)",
+          "body": "$2^n$ grows faster than every power of $n$. True."
+        },
+        {
+          "title": "Answer",
+          "body": "Option (B)."
         }
       ],
       "optionAnalysis": [
@@ -548,12 +628,24 @@
       ],
       "steps": [
         {
-          "title": "i and iv are false",
-          "body": "Stacks support LIFO, queues support FIFO. Statement i assigns FIFO to stacks and iv assigns LIFO to queues — both swapped, both false."
+          "title": "(i)",
+          "body": "A stack gives back the **last** one first. First-in-first-out belongs to queues. False."
         },
         {
-          "title": "ii and iii are true",
-          "body": "ii: insertion/deletion in a linked list is $O(1)$ once the position is known, vs $O(n)$ shifting in an array (the intended answer for \"almost all basic operations\").\n\niii: with a linear array and front/rear indices, freed slots at the front are never reused (or elements must be shifted); a circular array wraps around and reuses them."
+          "title": "(iv)",
+          "body": "A queue gives back the **first** one first. False."
+        },
+        {
+          "title": "(ii)",
+          "body": "In a linked list we only change pointers. In an array many elements must be moved. True."
+        },
+        {
+          "title": "(iii)",
+          "body": "In a linear array the free places at the front are lost. A circular array uses them again. True."
+        },
+        {
+          "title": "Answer",
+          "body": "(ii) and (iii): option (A)."
         }
       ],
       "optionAnalysis": [
@@ -599,12 +691,20 @@
       ],
       "steps": [
         {
-          "title": "Deletion",
-          "body": "Chaining: delete = remove a node from the slot's linked list. Open addressing: emptying a slot would break searches that probed past it, so a special \"deleted\" marker is needed."
+          "title": "Deleting with chains",
+          "body": "Take the node out of its list. Nothing else changes."
         },
         {
-          "title": "Other options",
-          "body": "Worst-case search is $O(n)$ in both schemes; chaining uses extra space for pointers."
+          "title": "Deleting with open addressing",
+          "body": "An emptied slot can stop a later search too early, because the key it looks for may lie behind the gap. A special \"deleted\" mark is needed."
+        },
+        {
+          "title": "Answer",
+          "body": "Deletion is easier: option (C)."
+        },
+        {
+          "title": "The others",
+          "body": "The worst search takes $O(n)$ in both, and the pointers of the chains need extra space."
         }
       ],
       "optionAnalysis": [
@@ -1080,12 +1180,16 @@
       ],
       "steps": [
         {
-          "title": "Effective address",
-          "body": "EA = PC + offset. The offset between instruction and target is fixed regardless of load address."
+          "title": "How the address is found",
+          "body": "Address $=$ program counter $+$ offset. The instruction stores only the distance to the target."
         },
         {
-          "title": "Consequence",
-          "body": "Code using only relative addresses can be loaded at any address without relocation — position-independent code."
+          "title": "What happens if the program moves",
+          "body": "The instruction and its target move by the same amount, so the distance stays the same. The code works wherever it is loaded."
+        },
+        {
+          "title": "Answer",
+          "body": "Such code is called **position-independent code**: option (B)."
         }
       ],
       "optionAnalysis": [
@@ -1128,12 +1232,16 @@
       ],
       "steps": [
         {
-          "title": "Pass 1",
-          "body": "Scans source, maintains the location counter, enters labels into the symbol table (resolving the addresses of local symbols) and enters literals into the literal table → activities **ii** and **iv**."
+          "title": "First pass",
+          "body": "The source is read once. Labels get their addresses (iv), and constants go into the literal table (ii)."
         },
         {
-          "title": "Pass 2",
-          "body": "With all addresses known, it generates object code and prints the listing (with addresses and code) → activities **i** and **iii**.\n\nSequence (i, ii, iii, iv) = 2, 1, 2, 1."
+          "title": "Second pass",
+          "body": "Now all addresses are known. The code is made (i) and the listing is printed (iii)."
+        },
+        {
+          "title": "Answer",
+          "body": "In the order i, ii, iii, iv: $2, 1, 2, 1$. Option (B)."
         }
       ],
       "optionAnalysis": [
@@ -1175,12 +1283,16 @@
       ],
       "steps": [
         {
-          "title": "Read the diagram",
-          "body": "Edges: NEW→READY, READY→RUNNING, RUNNING→READY, RUNNING→BLOCKED, BLOCKED→READY, RUNNING→TERMINATED."
+          "title": "Read the arrows",
+          "body": "NEW to READY, READY to RUNNING, RUNNING to READY, RUNNING to BLOCKED, BLOCKED to READY, RUNNING to TERMINATED."
         },
         {
-          "title": "Key edge",
-          "body": "RUNNING→READY happens only when the OS takes the CPU away (time-slice expiry or higher-priority arrival) — that is preemption."
+          "title": "Find the arrow that decides",
+          "body": "RUNNING to READY: a process that could go on loses the CPU. This happens when its time is over or a more important process arrives."
+        },
+        {
+          "title": "Answer",
+          "body": "Taking the CPU away is **preemption**: option (B). Without it, a process would leave RUNNING only by ending or by waiting."
         }
       ],
       "optionAnalysis": [
@@ -1222,12 +1334,16 @@
       ],
       "steps": [
         {
-          "title": "Definition",
-          "body": "The critical section is the part of a program that reads/writes shared resources; concurrent execution of it by two processes could cause a race condition."
+          "title": "Meaning",
+          "body": "A critical section is a part of a program that uses shared data. Two processes must not be in it at the same time, or the data may become wrong."
         },
         {
-          "title": "Eliminate",
-          "body": "Timing (A) and deadlock-avoidance (B) are not part of the definition; semaphores (D) are one way to protect it, not what it is."
+          "title": "Test the options",
+          "body": "(A) speaks of time and (B) of deadlocks, which are other topics. (D) names **one way** to protect it, but locks or monitors also work."
+        },
+        {
+          "title": "Answer",
+          "body": "Option (C)."
         }
       ],
       "optionAnalysis": [
@@ -1269,12 +1385,16 @@
       ],
       "steps": [
         {
-          "title": "What spooling does",
-          "body": "SPOOL = Simultaneous Peripheral Operation On-Line: jobs write output to disk files; a spooler feeds them one by one to the slow device."
+          "title": "What spooling is",
+          "body": "Many programs want a slow device that only one can use at a time. Each program writes its output to the disk, and the outputs are then sent to the device one by one."
         },
         {
           "title": "Match",
-          "body": "A printer shared by several jobs is exactly this."
+          "body": "A line printer shared by many jobs is the usual example: option (A)."
+        },
+        {
+          "title": "Why not the others",
+          "body": "A terminal and a graphic display work directly with the user. Secondary storage in virtual memory is used for paging, not as a queue of jobs."
         }
       ],
       "optionAnalysis": [
@@ -1435,12 +1555,16 @@
       ],
       "steps": [
         {
-          "title": "Machine cycles",
-          "body": "1. Opcode fetch (6 T-states)\n2. Memory read — low byte of return address from [SP]\n3. Memory read — high byte from [SP+1]"
+          "title": "What RET does",
+          "body": "It takes the return address from the top of the stack and puts it in the program counter."
         },
         {
-          "title": "Total",
-          "body": "3 machine cycles (10 T-states)."
+          "title": "Count the memory accesses",
+          "body": "$1$: fetch the opcode. $2$: read the low byte of the address from the stack. $3$: read the high byte. An address has $16$ bits but memory gives $8$ bits at a time, so two reads are needed."
+        },
+        {
+          "title": "Answer",
+          "body": "$3$ machine cycles, option (C). Together they take $10$ T-states."
         }
       ],
       "optionAnalysis": [
@@ -1538,12 +1662,20 @@
       ],
       "steps": [
         {
-          "title": "How it works",
-          "body": "All devices share one interrupt-request line. The acknowledge travels serially; a requesting device absorbs it, others pass it on."
+          "title": "How the devices are joined",
+          "body": "They share one interrupt line. The acknowledge signal goes from device to device."
         },
         {
-          "title": "Consequence",
-          "body": "The closest device always wins ⇒ fixed, **non-uniform** priority by position. Only one interrupt pin is needed."
+          "title": "Who gets it",
+          "body": "The first device in the chain that has asked keeps the signal and does not pass it on."
+        },
+        {
+          "title": "Result",
+          "body": "A device close to the processor always wins over one further away. The priority is **not uniform**: option (A)."
+        },
+        {
+          "title": "The others",
+          "body": "(B) says the opposite. (C) is not a rule of the scheme. (D) is false, since all devices share one line."
         }
       ],
       "optionAnalysis": [
@@ -1648,12 +1780,20 @@
       ],
       "steps": [
         {
-          "title": "Invert",
-          "body": "Let $f(x,y)=(u,v)$ with $u=x+y,\\ v=x-y$.\n\nAdd: $u+v=2x\\Rightarrow x=\\frac{u+v}{2}$. Subtract: $u-v=2y\\Rightarrow y=\\frac{u-v}{2}$."
+          "title": "Name the output",
+          "body": "Let $u = x + y$ and $v = x - y$. We must find $x$ and $y$ from $u$ and $v$."
         },
         {
-          "title": "Rename variables",
-          "body": "$f^{-1}(x,y)=\\left(\\frac{x+y}{2},\\frac{x-y}{2}\\right)$."
+          "title": "Solve",
+          "body": "Adding, $u + v = 2x$, so $x = \\frac{u+v}{2}$. Subtracting, $u - v = 2y$, so $y = \\frac{u-v}{2}$."
+        },
+        {
+          "title": "Rename the variables",
+          "body": "$f^{-1}(x, y) = \\left(\\frac{x+y}{2}, \\frac{x-y}{2}\\right)$, option (C)."
+        },
+        {
+          "title": "Check",
+          "body": "$f(3, 1) = (4, 2)$, and the inverse gives $\\left(\\frac62, \\frac22\\right) = (3, 1)$."
         }
       ],
       "answer": {
@@ -1811,12 +1951,24 @@
       ],
       "steps": [
         {
-          "title": "Strings fail inverses",
-          "body": "Concatenation is closed and associative and $\\varepsilon$ is the identity, but for $w=a$ no string $v$ gives $av=\\varepsilon$. So $(\\Sigma^*,\\cdot)$ is only a **monoid**, not a group: C is false."
+          "title": "(C)",
+          "body": "Joining words is associative, and the empty word is the neutral element. But there is no inverse: nothing can be added to $a$ to get the empty word. No group, so (C) is false."
         },
         {
-          "title": "The others hold",
-          "body": "A: bijections on a finite set form the symmetric group. B: $\\mathbb{Z}_p^*$ is a group because every non-zero residue has an inverse mod prime $p$. D: the one-step subgroup test $a,b\\in s\\Rightarrow a*b^{-1}\\in s$ for non-empty $s$ is a standard theorem."
+          "title": "(A)",
+          "body": "Bijections can be put one after the other and turned back. A group."
+        },
+        {
+          "title": "(B)",
+          "body": "Modulo a prime every number from $1$ to $p - 1$ has an inverse. A group."
+        },
+        {
+          "title": "(D)",
+          "body": "This is the well-known test for a subgroup. True."
+        },
+        {
+          "title": "Answer",
+          "body": "Option (C)."
         }
       ],
       "answer": {
@@ -1857,12 +2009,20 @@
       ],
       "steps": [
         {
-          "title": "Choose f",
-          "body": "$f(x)=x^3-c$, $f'(x)=3x^2$."
+          "title": "Pick f(x)",
+          "body": "We want $x = \\sqrt[3]{c}$, that is $x^3 = c$. So solve $f(x) = x^3 - c = 0$, with $f'(x) = 3x^2$."
         },
         {
-          "title": "Iterate",
-          "body": "$$x_{n+1}=x_n-\\frac{x_n^3-c}{3x_n^2}=\\frac{3x_n^3-x_n^3+c}{3x_n^2}=\\frac{2x_n^3+c}{3x_n^2}$$"
+          "title": "Put it in the formula",
+          "body": "$$x_{n+1} = x_n - \\frac{f(x_n)}{f'(x_n)} = x_n - \\frac{x_n^3 - c}{3x_n^2}$$"
+        },
+        {
+          "title": "Simplify",
+          "body": "$$x_{n+1} = \\frac{3x_n^3 - x_n^3 + c}{3x_n^2} = \\frac{2x_n^3 + c}{3x_n^2}$$ This is option (C)."
+        },
+        {
+          "title": "Check",
+          "body": "At the root $x_n^3 = c$, the formula gives $\\frac{3c}{3x_n^2} = x_n$, so the value stays put as it should."
         }
       ],
       "answer": {
@@ -1904,12 +2064,20 @@
       ],
       "steps": [
         {
-          "title": "Products",
-          "body": "$$RD=\\begin{bmatrix}a\\cos\\theta & -b\\sin\\theta\\\\ a\\sin\\theta & b\\cos\\theta\\end{bmatrix},\\quad DR=\\begin{bmatrix}a\\cos\\theta & -a\\sin\\theta\\\\ b\\sin\\theta & b\\cos\\theta\\end{bmatrix}$$"
+          "title": "Multiply both ways",
+          "body": "$RD = \\begin{bmatrix}a\\cos\\theta & -b\\sin\\theta\\\\ a\\sin\\theta & b\\cos\\theta\\end{bmatrix}$ and $DR = \\begin{bmatrix}a\\cos\\theta & -a\\sin\\theta\\\\ b\\sin\\theta & b\\cos\\theta\\end{bmatrix}$."
         },
         {
-          "title": "Equate",
-          "body": "Off-diagonal entries: $b\\sin\\theta=a\\sin\\theta\\iff(a-b)\\sin\\theta=0\\iff a=b$ or $\\sin\\theta=0$, i.e. $\\theta=n\\pi$."
+          "title": "Compare",
+          "body": "The diagonals agree. The other places agree when $a \\sin\\theta = b \\sin\\theta$."
+        },
+        {
+          "title": "Solve",
+          "body": "$(a - b)\\sin\\theta = 0$: either $a = b$ or $\\sin\\theta = 0$, which means $\\theta = n\\pi$."
+        },
+        {
+          "title": "Answer",
+          "body": "Option (A)."
         }
       ],
       "answer": {
@@ -1952,11 +2120,15 @@
       "steps": [
         {
           "title": "Top card",
-          "body": "$P(\\text{top is ace})=\\frac{4}{52}$."
+          "body": "$4$ of the $52$ cards are aces: probability $\\frac{4}{52}$."
         },
         {
-          "title": "Bottom card given top",
-          "body": "51 cards remain with 3 aces: $P=\\frac{3}{51}$. Multiply: $\\frac{4}{52}\\times\\frac{3}{51}=\\frac{1}{221}$."
+          "title": "Bottom card, once the top is an ace",
+          "body": "One ace is used, so $3$ aces remain among $51$ cards: probability $\\frac{3}{51}$. The position (bottom) makes no difference in a shuffled deck."
+        },
+        {
+          "title": "Multiply",
+          "body": "$\\frac{4}{52} \\times \\frac{3}{51} = \\frac{1}{221}$, option (C). Option (A) would need the first card to be put back."
         }
       ],
       "answer": {
@@ -1997,12 +2169,20 @@
       ],
       "steps": [
         {
-          "title": "Closed cases",
-          "body": "$L_1L_2$ and $L_1\\cup L_2$ are CFLs (combine the grammars). $L_1\\cap R$ is a CFL (product of a PDA with a DFA)."
+          "title": "What always stays context-free",
+          "body": "Union and concatenation: join the two grammars with a new start symbol. The intersection with a regular set: run the finite automaton beside the pushdown automaton."
         },
         {
-          "title": "Not closed",
-          "body": "$L_1=\\{a^nb^nc^m\\}$ and $L_2=\\{a^mb^nc^n\\}$ are CFLs but $L_1\\cap L_2=\\{a^nb^nc^n\\}$ is not. So $L_1\\cap L_2$ is not necessarily context-free."
+          "title": "What may fail",
+          "body": "The intersection of two context-free languages. Two stacks would be needed at the same time."
+        },
+        {
+          "title": "Example",
+          "body": "$\\{a^n b^n c^m\\} \\cap \\{a^m b^n c^n\\} = \\{a^n b^n c^n\\}$, which is not context-free."
+        },
+        {
+          "title": "Answer",
+          "body": "$L_1 \\cap L_2$: option (B). (Option (C) is printed in the same way here; it was meant to be $L_1 \\cap R$.)"
         }
       ],
       "answer": {
@@ -2047,12 +2227,20 @@
       ],
       "steps": [
         {
-          "title": "Extend any string",
-          "body": "Let $u$ have $p$ zeros and $q$ ones. Append $v=1^{p-q}$ if $p\\ge q$ or $0^{q-p}$ otherwise; then $uv$ has equal counts."
+          "title": "What must be shown",
+          "body": "Which strings can be the **beginning** of a string with equally many $0$'s and $1$'s?"
         },
         {
-          "title": "Non-emptiness",
-          "body": "If $u=\\varepsilon$ (or $p=q$ with $u$ empty), take $v=01$ so $uv$ is non-empty. Hence every string, including $\\varepsilon$, is in $\\text{init}(L)$: $\\text{init}(L)=\\{0,1\\}^*$."
+          "title": "Take any string",
+          "body": "If it has more $0$'s, add the missing $1$'s at the end, and the other way round. The result is in $L$."
+        },
+        {
+          "title": "The empty string",
+          "body": "Add $01$: the result is in $L$."
+        },
+        {
+          "title": "Answer",
+          "body": "Every string, also the empty one: option (B)."
         }
       ],
       "answer": {
@@ -2094,12 +2282,20 @@
       ],
       "steps": [
         {
-          "title": "Two attachments",
-          "body": "For *if a then if b then c := d else e := f* the else can bind to either if:\n\n1. inner: if a then (if b then c := d else e := f)\n2. outer: if a then (if b then c := d) else e := f"
+          "title": "Two ways to read it",
+          "body": "In \"if a then if b then c := d else e := f\" the else can belong to the inner if or to the outer one."
         },
         {
           "title": "Count",
-          "body": "There are exactly these two parse trees, so the grammar is ambiguous because this sentence has **two** parse trees."
+          "body": "That gives exactly **two** parse trees."
+        },
+        {
+          "title": "Answer",
+          "body": "Option (D). A sentence with more than one parse tree makes the grammar ambiguous."
+        },
+        {
+          "title": "The others",
+          "body": "(C) says *more than two*, which is false. In (B) a leftmost and a rightmost derivation may differ even in a clear grammar."
         }
       ],
       "answer": {
@@ -2388,12 +2584,24 @@
       ],
       "steps": [
         {
-          "title": "Parameters",
-          "body": "$a=3,\\ b=4,\\ f(n)=n$. $\\log_4 3\\approx 0.79<1$."
+          "title": "Set up the Master theorem",
+          "body": "$a = 3$, $b = 4$, $f(n) = n$. Compare $f(n)$ with $n^{\\log_4 3} \\approx n^{0.79}$."
         },
         {
-          "title": "Case 3",
-          "body": "$f(n)=n=\\Omega(n^{0.79+\\epsilon})$ and regularity holds: $3\\cdot\\frac{n}{4}=\\frac34 n\\le cn$ with $c=\\frac34<1$. So $T(n)=\\Theta(n)$, hence $O(n)$."
+          "title": "Which is larger",
+          "body": "$f(n) = n$ grows faster, so case 3 applies: the work at the top decides."
+        },
+        {
+          "title": "Check the extra condition",
+          "body": "$3 f(n/4) = \\frac34 n$, which is a fixed fraction (less than $1$) of $f(n)$. It holds."
+        },
+        {
+          "title": "Answer",
+          "body": "$T(n) = \\Theta(n)$, so option (A)."
+        },
+        {
+          "title": "Seen directly",
+          "body": "The levels cost $n, \\frac34 n, \\frac{9}{16}n, \\dots$, and their sum is at most $4n$."
         }
       ],
       "answer": {
@@ -2435,12 +2643,16 @@
       ],
       "steps": [
         {
-          "title": "Cost per position",
-          "body": "If the key is at position $i$ ($1\\le i\\le n$), the search compares it with $A[1],\\dots,A[i]$: $i$ comparisons, each position with probability $\\frac1n$."
+          "title": "Cost for each position",
+          "body": "If the key is at position $i$, the search makes $i$ comparisons."
         },
         {
-          "title": "Average",
-          "body": "$$\\frac{1}{n}\\sum_{i=1}^{n} i=\\frac{1}{n}\\cdot\\frac{n(n+1)}{2}=\\frac{n+1}{2}$$"
+          "title": "All positions equally likely",
+          "body": "The average is $\\dfrac{1 + 2 + \\dots + n}{n} = \\dfrac{1}{n} \\cdot \\dfrac{n(n+1)}{2} = \\dfrac{n+1}{2}$, option (D)."
+        },
+        {
+          "title": "Check",
+          "body": "For $n = 1$ there is $1$ comparison, and $\\frac{1+1}{2} = 1$. Option (C) would give $\\frac12$."
         }
       ],
       "answer": {
@@ -2481,8 +2693,16 @@
       ],
       "steps": [
         {
-          "title": "Split by root",
-          "body": "Root 50. Less than 50: 15, 5, 20, 3, 8, 37, 24 → **7**. Greater than 50: 62, 58, 91, 60 → **4**.",
+          "title": "What decides the split",
+          "body": "The first key inserted, $50$, is the root and stays the root. Every smaller key ends up in the left subtree and every larger key in the right one."
+        },
+        {
+          "title": "Left side",
+          "body": "$15, 5, 20, 3, 8, 37, 24$ are smaller than $50$: $7$ nodes."
+        },
+        {
+          "title": "Right side",
+          "body": "$62, 58, 91, 60$ are larger: $4$ nodes.",
           "scene": {
             "root": {
               "label": 50,
@@ -2554,7 +2774,7 @@
         },
         {
           "title": "Answer",
-          "body": "Left and right subtrees have $(7,4)$ nodes."
+          "body": "$(7, 4)$, option (B). With the root the total is $12$, which matches the $12$ keys given."
         }
       ],
       "answer": {
@@ -2707,12 +2927,16 @@
       ],
       "steps": [
         {
-          "title": "Trace M1",
-          "body": "For X = 0, M1 calls itself with X+1 = 1. With X = 1 the `.IF EQ` part is skipped and `.WORD 1` is emitted — expansion stops. For X ≠ 0 there is no recursion. M1 always terminates."
+          "title": "M1 with X = 0",
+          "body": "It calls itself with $0 + 1 = 1$. Now X is not $0$, so there is no further call. It ends."
         },
         {
-          "title": "Trace M2",
-          "body": "For X = 0, M2 calls `M2 X` with the same X = 0, which calls `M2 0` again, forever. So M2 sends the assembler into an infinite loop."
+          "title": "M2 with X = 0",
+          "body": "It calls itself with the **same** X. X is still $0$, so it calls itself again and again. It never ends."
+        },
+        {
+          "title": "Answer",
+          "body": "(ii) only: option (A)."
         }
       ],
       "answer": {
@@ -2756,12 +2980,24 @@
       ],
       "steps": [
         {
-          "title": "Match",
-          "body": "| Item | Used by |\n|---|---|\n| Activation record | Subroutine call (3) — created on each call |\n| Location counter | Assembler (4) — tracks the address of the next instruction |\n| Reference counts | Garbage collection (2) — free an object when its count is 0 |\n| Address relocation | Linking loader (1) — adjusts addresses when loading |"
+          "title": "A. Activation record",
+          "body": "It is made at each call of a subroutine: 3."
         },
         {
-          "title": "Code",
-          "body": "Reading the pairs in order gives A-3, B-4, C-2, D-1, which is option D."
+          "title": "B. Location counter",
+          "body": "The assembler uses it to know the address of the next instruction: 4."
+        },
+        {
+          "title": "C. Reference counts",
+          "body": "They say how many pointers show to an object. With $0$ it can be thrown away: garbage collection, 2."
+        },
+        {
+          "title": "D. Address relocation",
+          "body": "The linking loader adjusts the addresses: 1."
+        },
+        {
+          "title": "Answer",
+          "body": "A–3, B–4, C–2, D–1: option (D)."
         }
       ],
       "answer": {
@@ -2854,12 +3090,16 @@
       ],
       "steps": [
         {
-          "title": "Same order deadlocks",
-          "body": "If everyone picks the left fork first (or everyone the right first), all can hold one fork and wait for the next — a cycle, so A and B can deadlock."
+          "title": "All the same way",
+          "body": "If everybody takes the left fork first, each may hold one fork and wait for the next. The waiting forms a circle: deadlock. The same with the right fork. So (A) and (B) fail."
         },
         {
-          "title": "Break the cycle",
-          "body": "If one philosopher picks left-then-right while the others pick right-then-left, two neighbours compete for the same first fork; the circular chain cannot close, so deadlock is impossible."
+          "title": "One is different",
+          "body": "If one philosopher starts with the other fork, two neighbours want the **same** fork first. One of them holds nothing while waiting, and the circle cannot close."
+        },
+        {
+          "title": "Answer",
+          "body": "Option (C)."
         }
       ],
       "answer": {
@@ -3507,12 +3747,20 @@
       ],
       "steps": [
         {
-          "title": "Values per field",
-          "body": "Each field must encode 25 signals + \"no signal\" $=26$ values, so $\\lceil\\log_2 26\\rceil=5$ bits."
+          "title": "Idea",
+          "body": "At most two signals are active at once, so use two fields. Each field names one signal by its number."
         },
         {
-          "title": "Two fields",
-          "body": "Two simultaneously active signals need 2 fields: $2\\times5=10$ bits (versus 25 bits for a horizontal word)."
+          "title": "Values for a field",
+          "body": "$25$ signals and one more value for \"no signal\": $26$ values."
+        },
+        {
+          "title": "Bits for a field",
+          "body": "$2^4 = 16 < 26 \\le 32 = 2^5$, so $5$ bits."
+        },
+        {
+          "title": "Total",
+          "body": "$2 \\times 5 = 10$ bits, option (C). One bit per signal would need $25$."
         }
       ],
       "answer": {
@@ -4424,11 +4672,19 @@
       "steps": [
         {
           "title": "Call by reference",
-          "body": "b := 3; a ≡ b. a := 5 makes b = 5 → **point 1: 5 5**. test2 sets b = 10, so a = 10 → **point 2: 10 10**. After return **point3: 10**."
+          "body": "`a` and `b` are the same variable. After `a := 5` both are $5$: **point 1: 5 5**. `test2` sets `b` to $10$, so `a` is $10$ too: **point 2: 10 10**. After the return: **point3: 10**."
         },
         {
-          "title": "Call by value-result",
-          "body": "a gets a copy 3. a := 5 (b still 3) → **point 1: 5 3**. test2 sets b = 10, a unchanged → **point 2: 5 10**. On return a (5) is copied back into b, overwriting 10 → **point3: 5**."
+          "title": "Call by value-result: on entry",
+          "body": "`a` is a copy with the value $3$. After `a := 5` only the copy changes: **point 1: 5 3**."
+        },
+        {
+          "title": "Inside",
+          "body": "`test2` sets `b` to $10$. The copy stays: **point 2: 5 10**."
+        },
+        {
+          "title": "On return",
+          "body": "The value of `a` is copied back into `b`: **point3: 5**. The $10$ is lost."
         }
       ],
       "answer": {
@@ -4450,11 +4706,19 @@
       "steps": [
         {
           "title": "Parse tree",
-          "body": "Root $E\\to E*E$. Left child $E\\to(E)$ with inside $E\\to E+E$ over $E\\to id(a)$, $E\\to id(b)$; right child $E\\to(E)$ with inside $E\\to E+E$ over $id(c)$, $id(d)$."
+          "body": "The root is $E \\to E * E$. Its left child is $E \\to (E)$ with $a + b$ inside, and its right child is $E \\to (E)$ with $c + d$ inside."
         },
         {
-          "title": "Reductions in order",
-          "body": "1. $a\\to E$: print **a**\n2. $b\\to E$: print **b**\n3. $E+E\\to E$: print **+**\n4. $(E)\\to E$: nothing\n5. $c\\to E$: **c**; 6. $d\\to E$: **d**; 7. $E+E$: **+**; 8. $(E)$: nothing\n9. $E*E\\to E$: print \\*"
+          "title": "When something is printed",
+          "body": "At each reduction, so from the bottom to the top and from left to right."
+        },
+        {
+          "title": "Follow the reductions",
+          "body": "`a`, `b`, then `+` for the left bracket. `c`, `d`, then `+` for the right one. At last `*`. The production with the brackets prints nothing."
+        },
+        {
+          "title": "Answer",
+          "body": "**a b + c d + \\***. This is the postfix form."
         }
       ],
       "answer": {
@@ -4751,12 +5015,20 @@
       ],
       "steps": [
         {
-          "title": "Query (a)",
-          "body": "$(USERS\\bowtie ISSUED)\\bowtie BOOKS$ pairs every issue record with its user and book. Projecting User#, BookTitle and then selecting User# = 6 leaves the titles of books issued to user 6."
+          "title": "How to read such a query",
+          "body": "From the inside to the outside: join, then select, then project."
         },
         {
-          "title": "Query (b)",
-          "body": "$\\sigma_{HomeTown=Delhi}(USERS\\bowtie ISSUED)$ keeps issues made to users from Delhi; joining with BOOKS gives those books, and $\\pi_{AuthorName}$ lists their authors."
+          "title": "(a)",
+          "body": "The joins put each issue together with its user and its book. We keep the user number and the title, and only user $6$. So: **the titles of the books issued to the user with number 6.**"
+        },
+        {
+          "title": "(b)",
+          "body": "First only issues to users from Delhi, then the join with the books, then only the author. So: **the authors of the books issued to users whose home town is Delhi.**"
+        },
+        {
+          "title": "Remark",
+          "body": "The result of (a) also shows the number $6$ next to each title."
         }
       ],
       "answer": {

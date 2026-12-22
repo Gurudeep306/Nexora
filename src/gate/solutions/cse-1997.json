@@ -10,12 +10,16 @@
       "given": "| Event | Probability |\n|---|---|\n| $P(A)$ rain today | 0.5 |\n| $P(B)$ rain tomorrow | 0.6 |\n| $P(A\\cup B)$ | 0.7 |",
       "steps": [
         {
+          "title": "Name the events",
+          "body": "Let $A$ be rain today and $B$ rain tomorrow. Given: $P(A) = 0.5$, $P(B) = 0.6$ and $P(A \\cup B) = 0.7$. We want $P(A \\cap B)$."
+        },
+        {
           "title": "Addition rule",
-          "body": "$$P(A\\cup B)=P(A)+P(B)-P(A\\cap B)$$"
+          "body": "$P(A) + P(B)$ counts the case \"both days\" twice, so $$P(A \\cup B) = P(A) + P(B) - P(A \\cap B)$$"
         },
         {
           "title": "Solve",
-          "body": "$$P(A\\cap B)=0.5+0.6-0.7=1.1-0.7=0.4$$"
+          "body": "$$P(A \\cap B) = 0.5 + 0.6 - 0.7 = 0.4$$ Do not multiply $0.5 \\times 0.6 = 0.3$: nothing says the two days are independent."
         }
       ],
       "answer": {
@@ -113,12 +117,16 @@
       ],
       "steps": [
         {
-          "title": "Recognise triangular form",
-          "body": "All entries below the main diagonal are 0, so $\\det = \\prod a_{ii}$."
+          "title": "Look at the shape",
+          "body": "Every entry below the main diagonal is $0$: the matrix is upper triangular."
         },
         {
-          "title": "Multiply the diagonal",
-          "body": "$$6\\times2\\times4\\times(-1)=12\\times4\\times(-1)=48\\times(-1)=-48$$"
+          "title": "Use the shortcut",
+          "body": "The determinant of a triangular matrix is the product of its diagonal entries. (Expanding along the first column leaves only one non-zero term each time.)"
+        },
+        {
+          "title": "Multiply",
+          "body": "$6 \\times 2 \\times 4 \\times (-1) = -48$, option (B). The entries above the diagonal do not matter."
         }
       ],
       "answer": {
@@ -216,12 +224,24 @@
       ],
       "steps": [
         {
-          "title": "Match each item",
-          "body": "| Problem | Algorithm | Paradigm |\n|---|---|---|\n| A. All pairs shortest paths | Floyd–Warshall | 3. Dynamic Programming |\n| B. Quick sort | partition + recurse | 4. Divide and Conquer |\n| C. Minimum spanning tree | Prim / Kruskal | 1. Greedy |\n| D. Connected components | graph traversal | 2. Depth-First Search |"
+          "title": "A. All pairs shortest paths",
+          "body": "Floyd and Warshall use the results of smaller problems: dynamic programming, 3."
         },
         {
-          "title": "Code",
-          "body": "A–3, B–4, C–1, D–2 → code **3 4 1 2**, option B."
+          "title": "B. Quick sort",
+          "body": "Divide the array and sort the parts: divide and conquer, 4."
+        },
+        {
+          "title": "C. Minimum weight spanning tree",
+          "body": "Always take the best edge: greedy, 1."
+        },
+        {
+          "title": "D. Connected components",
+          "body": "Start at a vertex and visit all that can be reached: depth-first search, 2."
+        },
+        {
+          "title": "Answer",
+          "body": "3 4 1 2, option (B)."
         }
       ],
       "answer": {
@@ -263,12 +283,20 @@
       ],
       "steps": [
         {
-          "title": "Rule for ⊕",
-          "body": "$X\\to X\\oplus Y$: the recursive non-terminal $X$ is on the **left**, so $a\\oplus b\\oplus c$ parses as $(a\\oplus b)\\oplus c$ — left associative."
+          "title": "Rule",
+          "body": "Look at the side on which the same symbol comes back. Left recursion gives left associative, right recursion gives right associative."
         },
         {
-          "title": "Rule for ⊙",
-          "body": "$Y\\to Z\\odot Y$: the recursive $Y$ is on the **right**, so $a\\odot b\\odot c$ parses as $a\\odot(b\\odot c)$ — right associative."
+          "title": "The first operator",
+          "body": "$X ::= X \\oplus Y$: $X$ comes back on the left, so $a \\oplus b \\oplus c = (a \\oplus b) \\oplus c$."
+        },
+        {
+          "title": "The second operator",
+          "body": "$Y ::= Z \\odot Y$: $Y$ comes back on the right, so $a \\odot b \\odot c = a \\odot (b \\odot c)$."
+        },
+        {
+          "title": "Answer",
+          "body": "Option (A)."
         }
       ],
       "answer": {
@@ -313,12 +341,20 @@
       ],
       "steps": [
         {
-          "title": "Algorithm",
-          "body": "Scan left to right: operand → append to output; operator → pop operators of higher/equal precedence to output, then push; `(` push; `)` pop to the matching `(`."
+          "title": "What happens to operands",
+          "body": "They go directly to the output, in the same order. They need no stack."
         },
         {
-          "title": "What is stored",
-          "body": "Only operators (and parentheses) ever wait on the stack. E.g. `a+b*c` → `a b c * +`, with stack contents `+`, then `+ *`."
+          "title": "What happens to operators",
+          "body": "An operator must wait until we know that the next one is not stronger. So operators wait on a stack."
+        },
+        {
+          "title": "Example",
+          "body": "`a + b * c`: `+` waits, `*` is put on top, and at the end both come out: `a b c * +`."
+        },
+        {
+          "title": "Answer",
+          "body": "An operator stack: option (A)."
         }
       ],
       "answer": {
@@ -359,12 +395,16 @@
       ],
       "steps": [
         {
-          "title": "Static allocation fails",
-          "body": "Static allocation fixes every object's size and address at compile time; an array of unknown size cannot be laid out, and over-allocating wastes memory."
+          "title": "Static allocation",
+          "body": "All sizes must be known when the program is compiled. Here they are not, so (A) is wrong. Taking a very large size would waste memory."
         },
         {
-          "title": "Dynamic allocation works",
-          "body": "The compiler emits code that computes the size at run time and allocates the array on the stack (activation record + dope vector) or heap — as for Algol/Ada arrays or C99 VLAs."
+          "title": "Dynamic allocation",
+          "body": "The compiler writes code that finds the size at run time and then takes just enough memory."
+        },
+        {
+          "title": "Answer",
+          "body": "Option (C). (B) is wrong: no interpreter is needed."
         }
       ],
       "answer": {
@@ -406,12 +446,20 @@
       ],
       "steps": [
         {
-          "title": "When the condition is evaluated",
-          "body": "Statements like `AIF (&ARG EQ 0) .SKIP` are evaluated by the macro processor using macro parameters and expansion-time variables."
+          "title": "When does a macro processor work?",
+          "body": "Before the program runs. It only writes program text."
         },
         {
-          "title": "Effect",
-          "body": "Depending on the result, some model statements are included in the expansion and others are skipped, so the generated code itself differs. The running program never sees these conditions."
+          "title": "What a condition does",
+          "body": "It decides which lines of the macro are written into the program. The test uses values that are known during the expansion, such as the parameters."
+        },
+        {
+          "title": "Answer",
+          "body": "Option (D)."
+        },
+        {
+          "title": "Why not (A) and (B)",
+          "body": "During the execution the macro processor is long finished."
         }
       ],
       "answer": {
@@ -453,12 +501,16 @@
       ],
       "steps": [
         {
-          "title": "Stack suffices for",
-          "body": "Recursion: activation records are LIFO. Dynamic scope: names are resolved through the stack of activations (deep/shallow access)."
+          "title": "What the stack can do",
+          "body": "Memory on the stack is freed in the reverse order of the calls. That is enough for recursion and also for dynamic scope rules."
         },
         {
-          "title": "Heap needed for",
-          "body": "Lists, trees etc. created with `new`/`malloc` whose lifetime outlives the creating procedure — non-LIFO lifetimes need the heap."
+          "title": "What it cannot do",
+          "body": "A list or a tree can live on after the procedure that created it has returned. Its parts are created and freed in any order."
+        },
+        {
+          "title": "Answer",
+          "body": "Dynamic data structures need the heap: option (B)."
         }
       ],
       "answer": {
@@ -557,11 +609,19 @@
       "steps": [
         {
           "title": "Vector rule",
-          "body": "RST $n$ jumps to address $8n$. Hardware RSTs: 4.5 → 0024H, 5.5 → 002CH, 6.5 → 0034H."
+          "body": "An 8085 restart instruction RST $n$ jumps to address $8 \\times n$. The half-numbered ones follow the same rule."
         },
         {
           "title": "Compute",
-          "body": "$8\\times7.5=60_{10}=3\\times16+12=3C_{16}$ → **003CH**."
+          "body": "$8 \\times 7.5 = 60$ in decimal."
+        },
+        {
+          "title": "Convert to hexadecimal",
+          "body": "$60 = 3 \\times 16 + 12$, and $12$ is C, so the address is **003CH**: option (C)."
+        },
+        {
+          "title": "Check with the others",
+          "body": "RST 5.5 gives $44 =$ 002CH and RST 6.5 gives $52 =$ 0034H, each $8$ bytes before the next."
         }
       ],
       "answer": {
@@ -603,12 +663,20 @@
       ],
       "steps": [
         {
-          "title": "Frame format",
-          "body": "Idle line = 1 (mark). Each character: start bit (0), 5–8 data bits, optional parity, stop bit(s)."
+          "title": "What the line looks like",
+          "body": "At rest it is $1$. The start bit is $0$."
         },
         {
-          "title": "Role of the start bit",
-          "body": "The 1→0 transition tells the receiver a new character begins; it then samples at mid-bit intervals. This repeats for **every** byte because the two clocks may drift between characters."
+          "title": "What the receiver does",
+          "body": "The change from $1$ to $0$ tells it that a character begins. It starts its clock there and reads the bits at the right moments."
+        },
+        {
+          "title": "Once per byte",
+          "body": "The two clocks are never exactly equal, so this is done again for **every** byte."
+        },
+        {
+          "title": "Answer",
+          "body": "Option (A)."
         }
       ],
       "answer": {
@@ -652,12 +720,24 @@
       ],
       "steps": [
         {
-          "title": "Pairings",
-          "body": "| List I | List II | Why |\n|---|---|---|\n| A. DMA I/O | 2. Disk | high-speed block transfers |\n| B. Cache | 1. High speed RAM | cache is fast SRAM |\n| C. Interrupt I/O | 3. Printer | slow, character-at-a-time device |\n| D. Condition code register | 4. ALU | flags are set by ALU results |"
+          "title": "DMA",
+          "body": "Large blocks at high speed: disk, A–2."
         },
         {
-          "title": "Code",
-          "body": "A–2, B–1, C–3, D–4 → **2 1 3 4**, option B."
+          "title": "Cache",
+          "body": "It is made of fast RAM: B–1."
+        },
+        {
+          "title": "Interrupt I/O",
+          "body": "Good for slow devices that ask for attention now and then: printer, C–3."
+        },
+        {
+          "title": "Condition code register",
+          "body": "It stores the flags that the ALU sets: D–4."
+        },
+        {
+          "title": "Answer",
+          "body": "2 1 3 4, option (B)."
         }
       ],
       "answer": {
@@ -926,12 +1006,24 @@
       ],
       "steps": [
         {
-          "title": "Countable sets",
-          "body": "$\\Sigma^*$: list strings by length, then lexicographically. Regular and TM-recognisable languages are each described by a finite string (a DFA or TM encoding), so there are only countably many of them."
+          "title": "What countable means",
+          "body": "We can write the elements in one list, first, second, third and so on."
         },
         {
-          "title": "Uncountable set",
-          "body": "All languages $=2^{\\Sigma^*}$, the power set of a countably infinite set — uncountable (Cantor)."
+          "title": "Strings",
+          "body": "List them by length. Countable."
+        },
+        {
+          "title": "Regular languages, languages of Turing machines",
+          "body": "Each is described by a finite text (the automaton or the machine). Texts can be listed. Countable."
+        },
+        {
+          "title": "All languages",
+          "body": "A language is any **subset** of the infinite set of strings. The subsets of an infinite set cannot be listed (Cantor)."
+        },
+        {
+          "title": "Answer",
+          "body": "Option (B)."
         }
       ],
       "answer": {
@@ -973,12 +1065,16 @@
       ],
       "steps": [
         {
-          "title": "Meaning",
-          "body": "Programs spend time in loops and on nearby data, so the next reference is **likely** to be to a page in the recently used set (the working set)."
+          "title": "What locality means",
+          "body": "Programs run in loops and work on data that lies close together. So a page used recently will probably be used again soon."
         },
         {
-          "title": "Eliminate absolutes",
-          "body": "Options with \"will always\" overstate it — locality is probabilistic."
+          "title": "Watch the words",
+          "body": "\"Will always\" is too strong in (A), (C) and (D): a program can go to a new page at any time."
+        },
+        {
+          "title": "Answer",
+          "body": "\"Is **likely** to be to one of the pages used in the last few page references\": option (B). This is why LRU works well."
         }
       ],
       "answer": {
@@ -1021,12 +1117,24 @@
       ],
       "steps": [
         {
-          "title": "Pairings",
-          "body": "| List I | List II | Why |\n|---|---|---|\n| A. Disk scheduling | 2. SCAN | elevator algorithm for the disk arm |\n| B. Batch processing | 4. FIFO | jobs run in arrival order |\n| C. Time sharing | 1. Round robin | time quantum per user |\n| D. Interrupt processing | 3. LIFO | nested interrupts are serviced last-in first-out (stack) |"
+          "title": "A. Disk scheduling",
+          "body": "SCAN moves the head from one end to the other: 2."
         },
         {
-          "title": "Code",
-          "body": "A–2, B–4, C–1, D–3 → **2 4 1 3**, option C."
+          "title": "B. Batch processing",
+          "body": "The jobs are done in the order in which they came: FIFO, 4."
+        },
+        {
+          "title": "C. Time sharing",
+          "body": "Each user gets a short time in turn: round robin, 1."
+        },
+        {
+          "title": "D. Interrupt processing",
+          "body": "The interrupt that came last is finished first, as on a stack: LIFO, 3."
+        },
+        {
+          "title": "Answer",
+          "body": "2 4 1 3, option (C)."
         }
       ],
       "answer": {
@@ -1070,11 +1178,19 @@
       "steps": [
         {
           "title": "What redirection does",
-          "body": "Redirection rebinds a process's standard streams to files: `prog < in.txt` makes the existing file `in.txt` the input of `prog`; `prog > out.txt` sends its output to a file."
+          "body": "A program normally reads from the keyboard and writes to the screen. Redirection connects these to files instead."
         },
         {
-          "title": "Match with options",
-          "body": "Using an existing file as the input file of a program is exactly input redirection, so (B)."
+          "title": "Example",
+          "body": "`prog < in.txt` lets the program read from the existing file `in.txt`. `prog > out.txt` writes to a file."
+        },
+        {
+          "title": "Answer",
+          "body": "Option (B)."
+        },
+        {
+          "title": "Why not (C)",
+          "body": "Joining two programs is a pipe: `prog1 (pipe) prog2`. No file is renamed either, so (A) is wrong."
         }
       ],
       "answer": {
@@ -1120,12 +1236,16 @@
       ],
       "steps": [
         {
-          "title": "Handler runs first",
-          "body": "On an interrupt the CPU saves the context of the running process and executes the interrupt service routine; the interrupt is never simply ignored."
+          "title": "What happens first",
+          "body": "The state of the running process is saved, and the interrupt routine runs. So (A) is wrong."
         },
         {
-          "title": "After the handler",
-          "body": "Depending on the cause (I/O request, timer expiry, a waiting process becoming ready) the OS may resume the interrupted process or block/preempt it and schedule another. Hence \"may change state … and schedule another process\" — (D)."
+          "title": "What happens then",
+          "body": "It depends. The old process may go on, or another one is chosen, for example when its time slice is over."
+        },
+        {
+          "title": "Answer",
+          "body": "\"**May**\" is right: option (D). The word \"always\" makes (B) and (C) wrong."
         }
       ],
       "answer": {
@@ -1171,12 +1291,20 @@
       ],
       "steps": [
         {
-          "title": "Definition",
-          "body": "When the total working-set demand exceeds physical frames, every process keeps faulting; pages are swapped in and out continuously — **excessive page I/O** — while CPU utilisation collapses."
+          "title": "What happens",
+          "body": "There are too many processes for the memory. Each has too few frames, so pages are thrown out and needed again at once."
         },
         {
-          "title": "Pick the option",
-          "body": "Thrashing implies excessive page I/O: (C). It is *caused by* too high a degree of multiprogramming; reducing that degree is the cure, not a consequence."
+          "title": "What we see",
+          "body": "The system is busy with moving pages, and the CPU has little to do."
+        },
+        {
+          "title": "Answer",
+          "body": "Excessive page I/O: option (C)."
+        },
+        {
+          "title": "The trap in (B)",
+          "body": "Fewer processes at the same time is the **cure** for thrashing, not what it does."
         }
       ],
       "answer": {
@@ -1222,12 +1350,16 @@
       ],
       "steps": [
         {
-          "title": "Role of the dirty bit",
-          "body": "Hardware sets the bit on any write to the page. On eviction the OS writes the page to the paging device only if the bit is 1; a clean page already has an identical copy on disk."
+          "title": "What the bit records",
+          "body": "The hardware sets the dirty bit when the page is written to. If the page is only read, the bit stays $0$."
         },
         {
-          "title": "Conclusion",
-          "body": "So it avoids unnecessary writes to the paging device — (A)."
+          "title": "When it is used",
+          "body": "The page must leave memory. If the bit is $0$, the copy on the disk is still correct, so the page can simply be dropped. If it is $1$, the page must be written back."
+        },
+        {
+          "title": "Answer",
+          "body": "It avoids unnecessary writes on the paging device: option (A). LRU uses reference information, and read-only access uses protection bits."
         }
       ],
       "answer": {
@@ -1328,12 +1460,16 @@
       ],
       "steps": [
         {
-          "title": "Column view of the product",
-          "body": "The $j$-th column of $AI_{12}$ is $A$ times the $j$-th column of $I_{12}$. Column 1 of $I_{12}$ is $e_2$ and column 2 is $e_1$ (other columns unchanged)."
+          "title": "A small case",
+          "body": "$\\begin{bmatrix}a & b\\\\ c & d\\end{bmatrix}\\begin{bmatrix}0 & 1\\\\ 1 & 0\\end{bmatrix} = \\begin{bmatrix}b & a\\\\ d & c\\end{bmatrix}$. The two **columns** are exchanged."
         },
         {
-          "title": "Result",
-          "body": "$A e_2$ = second column of $A$, so the first column of $AI_{12}$ is the second column of $A$ (and vice-versa) — (C)."
+          "title": "In general",
+          "body": "Multiplying from the right works on columns: the first column of $A I_{12}$ is the second column of $A$."
+        },
+        {
+          "title": "Answer",
+          "body": "Option (C). Multiplying from the left, $I_{12} A$, would exchange rows, as in (B)."
         }
       ],
       "answer": {
@@ -1434,12 +1570,20 @@
       ],
       "steps": [
         {
-          "title": "Difference table",
-          "body": "| $x$ | $p$ | $\\Delta$ | $\\Delta^2$ |\n|---|---|---|---|\n| 0 | 5 | $-1$ | 6 |\n| 1 | 4 | 5 | 6 |\n| 2 | 9 | 11 | |\n| 3 | 20 | | |"
+          "title": "First differences",
+          "body": "$4 - 5 = -1$, $9 - 4 = 5$, $20 - 9 = 11$. They are not equal, so the degree is not $1$."
         },
         {
-          "title": "Conclusion",
-          "body": "First differences $-1,5,11$ are not constant (so degree $>1$); second differences are both $6$, so a degree-2 polynomial fits: $p(x)=3x^2-4x+5$. Minimum degree 2 — (B)."
+          "title": "Second differences",
+          "body": "$5 - (-1) = 6$ and $11 - 5 = 6$. They are equal, so degree $2$ is enough."
+        },
+        {
+          "title": "Answer",
+          "body": "$2$, option (B)."
+        },
+        {
+          "title": "Check",
+          "body": "$p(x) = 3x^2 - 4x + 5$ gives $5, 4, 9, 20$."
         }
       ],
       "answer": {
@@ -1539,12 +1683,16 @@
       ],
       "steps": [
         {
-          "title": "Compare",
-          "body": "$n^{\\log_2 2}=n^1$ and $g(n)=n^{1/2}=O(n^{1-\\varepsilon})$ with $\\varepsilon=\\tfrac12$ — case 1."
+          "title": "Set up the Master theorem",
+          "body": "Here $a = 2$, $b = 2$ and $f(n) = \\sqrt n$. Compare $f(n)$ with $n^{\\log_b a} = n^{\\log_2 2} = n$."
+        },
+        {
+          "title": "Which is larger",
+          "body": "$\\sqrt n = n^{1/2}$ is smaller than $n$ by the factor $n^{1/2}$, so case 1 applies: the leaves of the recursion do most of the work."
         },
         {
           "title": "Result",
-          "body": "$T(n)=\\Theta(n)$, so $T(n)=O(n)$ is true — (B)."
+          "body": "$T(n) = \\Theta(n)$. So $T(n) = O(n)$ is true: option (B). The bounds in (A) and (C) are too small."
         }
       ],
       "answer": {
@@ -1589,12 +1737,20 @@
       ],
       "steps": [
         {
-          "title": "Requirement",
-          "body": "POP = DELETEMIN must remove the last pushed character. Hence key of the newest element < keys of all elements already present."
+          "title": "What a stack needs",
+          "body": "POP must return the element that came **last**."
         },
         {
-          "title": "Order of keys",
-          "body": "Keys must be strictly decreasing in push order. Equal keys are not allowed: with ties DELETEMIN could return either element, breaking LIFO. Answer (D)."
+          "title": "What the queue gives",
+          "body": "DELETEMIN returns the element with the smallest key."
+        },
+        {
+          "title": "Put together",
+          "body": "Each new element must have a smaller key than all before it: strictly decreasing."
+        },
+        {
+          "title": "Answer",
+          "body": "Option (D). With equal keys the queue could return the wrong one, so \"non-increasing\" is not enough."
         }
       ],
       "answer": {
@@ -1918,12 +2074,20 @@
       ],
       "steps": [
         {
-          "title": "ADD C",
-          "body": "$55\\text{H}+25\\text{H}=7\\text{AH}$; low nibbles $5+5=A$ give no auxiliary carry, CY = 0."
+          "title": "Add",
+          "body": "`ADD C` gives $55\\text{H} + 25\\text{H} = 7\\text{AH}$."
         },
         {
-          "title": "DAA",
-          "body": "Low nibble $A>9$ ⇒ add 06H: $7\\text{AH}+06\\text{H}=80\\text{H}$. High nibble now $8\\le9$ and CY = 0 ⇒ no 60H correction. A = 80H — (B)."
+          "title": "Why correct it",
+          "body": "`DAA` turns the result into decimal digits (BCD). The digit A is more than $9$, which is not allowed."
+        },
+        {
+          "title": "Correct",
+          "body": "Add $06$H to the low digit: $7\\text{AH} + 06\\text{H} = 80\\text{H}$. The high digit $8$ is fine."
+        },
+        {
+          "title": "Answer",
+          "body": "$80$H, option (B). This matches ordinary decimal addition: $55 + 25 = 80$."
         }
       ],
       "answer": {
@@ -2142,12 +2306,16 @@
       ],
       "steps": [
         {
-          "title": "Fixed ends",
-          "body": "$x\\le a_i\\le y$ for all $i$ ⇒ in any linear extension $x$ is the minimum and $y$ the maximum."
+          "title": "Fixed places",
+          "body": "$x$ is below every $a_i$ and every $a_i$ is below $y$. So in every total order $x$ comes first and $y$ comes last."
         },
         {
-          "title": "Middle",
-          "body": "No relation exists between distinct $a_i$, so any permutation of $a_1,\\dots,a_n$ yields a valid total order: $n!$ ways — (A)."
+          "title": "Free places",
+          "body": "Nothing is said about the order among $a_1, \\dots, a_n$. Any arrangement is allowed."
+        },
+        {
+          "title": "Count",
+          "body": "$n$ elements can be arranged in $n!$ ways: option (A)."
         }
       ],
       "answer": {
@@ -2360,12 +2528,24 @@
       ],
       "steps": [
         {
-          "title": "Decidable ones",
-          "body": "- A: simulate $M$ on $s$ for at most $k$ steps — always halts.\n- C: FSM emptiness — check whether a final state is reachable from the start state.\n- D: CFG emptiness — mark generating variables iteratively and check whether $S$ is generating."
+          "title": "(A)",
+          "body": "Let $M$ run for $k$ steps and look. This always ends. Decidable."
         },
         {
-          "title": "Undecidable one",
-          "body": "B: $\\{\\langle M_1,M_2\\rangle : L(M_1)=L(M_2)\\}$ is undecidable. Even \"$L(M)=\\emptyset$\" is undecidable (Rice's theorem), and emptiness reduces to equivalence with a machine that rejects everything."
+          "title": "(C)",
+          "body": "Can a final state be reached? Decidable."
+        },
+        {
+          "title": "(D)",
+          "body": "Mark the variables that can produce a word. Decidable."
+        },
+        {
+          "title": "(B)",
+          "body": "Two Turing machines may run for ever, and no test can compare them on all words. Already the question \"is the language empty?\" is undecidable, and it is a special case. Undecidable."
+        },
+        {
+          "title": "Answer",
+          "body": "Option (B)."
         }
       ],
       "answer": {
@@ -2411,12 +2591,24 @@
       ],
       "steps": [
         {
-          "title": "Option A is deterministic",
-          "body": "Push each $a/b$ until $c$ is read; after $c$ pop and match each symbol; accept when the stack is back to the bottom marker at the end of input. Every move is forced, so a DPDA accepts $\\{wcw^R\\}$."
+          "title": "What a deterministic machine needs",
+          "body": "It must know at each moment what to do, without guessing."
         },
         {
-          "title": "Why the rest fail",
-          "body": "- B ($ww^R$) and D (all palindromes) need a guess of the middle: they are CFLs that no DPDA accepts.\n- C ($a^nb^nc^n$) is not even context-free (pumping lemma)."
+          "title": "(A)",
+          "body": "The $c$ shows where the middle is. Push until $c$, then compare and pop. Fine."
+        },
+        {
+          "title": "(B) and (D)",
+          "body": "There is no sign for the middle, so the machine would have to guess."
+        },
+        {
+          "title": "(C)",
+          "body": "$a^n b^n c^n$ is not context-free. No pushdown automaton accepts it."
+        },
+        {
+          "title": "Answer",
+          "body": "Option (A)."
         }
       ],
       "answer": {
@@ -2461,12 +2653,20 @@
       ],
       "steps": [
         {
-          "title": "Deadlock with 3 units",
-          "body": "With 3 units, each of the 3 processes can hold 1 unit and wait for its second — circular wait, deadlock."
+          "title": "Worst case",
+          "body": "Every process holds one unit and waits for its second. With $3$ units this is a deadlock."
         },
         {
-          "title": "Add one unit",
-          "body": "$$n(k-1)+1 = 3(2-1)+1 = 4$$ With 4 units, even when each process holds 1, one unit is free; some process gets its 2nd unit, finishes and releases both."
+          "title": "One more unit",
+          "body": "With $4$ units one unit is still free in this situation. Some process gets it, finishes and gives back both."
+        },
+        {
+          "title": "Answer",
+          "body": "$4$, option (C)."
+        },
+        {
+          "title": "Rule",
+          "body": "$n(k - 1) + 1$ for $n$ processes that need $k$ units each: $3 \\times 1 + 1 = 4$."
         }
       ],
       "answer": {
@@ -3039,12 +3239,20 @@
       ],
       "steps": [
         {
-          "title": "Arguments of successive calls",
-          "body": "$z=10$ during the descent, so each call passes $x+10$ to the next: arguments $10, 20, 30, 40, 50$."
+          "title": "What each call passes on",
+          "body": "The first call is `recur(10)`, since `z = 10`. Each call adds `z` to its own copy of `x` and calls again. `z` is still $10$ on the way down, because it changes only after a call returns."
         },
         {
-          "title": "Stopping call",
-          "body": "The call with $x=50$ fails $x\\le40$ and returns without recursing. Total calls $=5$, counting this last call."
+          "title": "List the calls",
+          "body": "$x = 10, 20, 30, 40, 50$."
+        },
+        {
+          "title": "Where it stops",
+          "body": "With $x = 50$ the test $x \\le 40$ fails, so there is no further call."
+        },
+        {
+          "title": "Count",
+          "body": "$5$ calls, including the last one that does nothing."
         }
       ],
       "answer": {
@@ -3222,12 +3430,16 @@
       "given": "| Item | Value |\n|---|---|\n| Buckets | $n$, each with probability $1/n$ |\n| Insertions | $K$ distinct keys, independent |",
       "steps": [
         {
-          "title": "One insertion",
-          "body": "$P(\\text{key avoids bucket 1}) = 1-\\frac1n = \\frac{n-1}{n}$."
+          "title": "One key",
+          "body": "A key goes to bucket 1 with probability $\\frac{1}{n}$, so it goes somewhere else with probability $1 - \\frac{1}{n} = \\frac{n-1}{n}$."
         },
         {
-          "title": "All K insertions",
-          "body": "$$P = \\left(\\frac{n-1}{n}\\right)^K$$"
+          "title": "All K keys",
+          "body": "With chaining a bucket never becomes full, so every key hashes independently of the others. Bucket 1 is empty only if all $K$ keys miss it, and the probabilities multiply: $$P = \\left(\\frac{n-1}{n}\\right)^K$$"
+        },
+        {
+          "title": "Check",
+          "body": "With $n = 1$ and $K \\ge 1$ the formula gives $0$: the only bucket cannot stay empty."
         }
       ],
       "answer": {
@@ -3248,12 +3460,20 @@
       "given": "| Item | Value |\n|---|---|\n| Buckets | $n$, each with probability $1/n$ |\n| Insertions | $K$ distinct keys, independent |",
       "steps": [
         {
-          "title": "Key by key",
-          "body": "Key $i$ avoids the $i-1$ occupied buckets with probability $\\frac{n-i+1}{n}$."
+          "title": "First key",
+          "body": "It can go to any bucket."
+        },
+        {
+          "title": "Next keys",
+          "body": "When $i - 1$ buckets are used, key $i$ must go to one of the other $n - i + 1$: probability $\\dfrac{n - i + 1}{n}$."
         },
         {
           "title": "Multiply",
-          "body": "$$P=\\prod_{i=1}^{K}\\frac{n-i+1}{n}=\\frac{n(n-1)\\cdots(n-K+1)}{n^K}=\\frac{n!}{(n-K)!\\,n^K}$$ For $K>n$ a collision is certain, so $P=0$ (the product contains the factor $0$)."
+          "body": "$$P = \\frac{n(n-1)\\cdots(n-K+1)}{n^K}$$"
+        },
+        {
+          "title": "Special case",
+          "body": "If $K > n$, two keys must share a bucket, and $P = 0$. The formula agrees, since it then has the factor $0$."
         }
       ],
       "answer": {
@@ -3274,12 +3494,24 @@
       "given": "| Item | Value |\n|---|---|\n| Buckets | $n$, each with probability $1/n$ |\n| Insertions | $K$ distinct keys, independent |",
       "steps": [
         {
-          "title": "First K−1 distinct",
-          "body": "Part (b) with $K-1$ keys: $\\frac{n(n-1)\\cdots(n-K+2)}{n^{K-1}}$."
+          "title": "Say the event in parts",
+          "body": "The first $K - 1$ keys go to different buckets, and then the $K$-th key goes to a bucket that is already used."
         },
         {
-          "title": "K-th key collides",
-          "body": "Exactly $K-1$ buckets are occupied, so $P(\\text{hit}) = \\frac{K-1}{n}$. Multiply:\n$$P=\\frac{n(n-1)\\cdots(n-K+2)}{n^{K-1}}\\cdot\\frac{K-1}{n}$$"
+          "title": "First part",
+          "body": "From part (b) with $K - 1$ keys: $\\dfrac{n(n-1)\\cdots(n-K+2)}{n^{K-1}}$."
+        },
+        {
+          "title": "Second part",
+          "body": "$K - 1$ of the $n$ buckets are used, so the probability is $\\dfrac{K-1}{n}$."
+        },
+        {
+          "title": "Multiply",
+          "body": "$$P = \\frac{n(n-1)\\cdots(n-K+2)}{n^{K-1}} \\cdot \\frac{K-1}{n}$$"
+        },
+        {
+          "title": "Check",
+          "body": "For $K = 2$ it gives $\\frac nn \\cdot \\frac1n = \\frac1n$, as expected."
         }
       ],
       "answer": {
@@ -3299,12 +3531,20 @@
       ],
       "steps": [
         {
-          "title": "Assign images in order",
-          "body": "$f(1)$ has $m$ choices, $f(2)$ has $m-1$ (must differ from $f(1)$), …, $f(n)$ has $m-n+1$ choices."
+          "title": "Give the images one at a time",
+          "body": "$f(1)$ can be any of $m$ values. $f(2)$ must differ from $f(1)$, so $m - 1$ values are left. This goes on until $f(n)$, which has $m - n + 1$ choices."
         },
         {
           "title": "Multiply",
-          "body": "$$|F| = m(m-1)(m-2)\\cdots(m-n+1)=\\frac{m!}{(m-n)!}$$"
+          "body": "$$|F| = m(m-1)(m-2)\\cdots(m-n+1)$$"
+        },
+        {
+          "title": "Write with factorials",
+          "body": "$$|F| = \\frac{m!}{(m-n)!}$$"
+        },
+        {
+          "title": "Check",
+          "body": "$n = 2$, $m = 3$: $3 \\times 2 = 6 = 3!/1!$."
         }
       ],
       "answer": {
@@ -3354,12 +3594,20 @@
       ],
       "steps": [
         {
-          "title": "Bijection with subsets",
-          "body": "If $f(1)<f(2)<\\dots<f(n)$, the image is an $n$-subset of $\\{1,\\dots,m\\}$. Conversely each $n$-subset, sorted, defines exactly one increasing $f$."
+          "title": "What the condition means",
+          "body": "The values must grow: $f(1) < f(2) < \\dots < f(n)$."
         },
         {
-          "title": "Count subsets",
-          "body": "$$\\binom{m}{n}=\\frac{m!}{n!\\,(m-n)!}$$\n(Equivalently: each image set appears in $n!$ injective functions, and exactly one of those orders is increasing: $\\frac{m!/(m-n)!}{n!}$.)"
+          "title": "Choose the values",
+          "body": "Pick any $n$ of the $m$ numbers. There is only one way to put them in increasing order."
+        },
+        {
+          "title": "Answer",
+          "body": "$\\binom mn$."
+        },
+        {
+          "title": "Check",
+          "body": "$n = 2$, $m = 3$: $(1,2), (1,3), (2,3)$ are $3$ functions, and $\\binom32 = 3$."
         }
       ],
       "answer": {
@@ -3567,12 +3815,20 @@
       ],
       "steps": [
         {
-          "title": "Levels above the last are full",
-          "body": "By induction: the subtrees of the root have sizes $k$ and $k$ or $k+1$. If their heights differ, the shorter one (height $h-2$, < $2^{h-1}$ nodes) and taller one (≥ $2^{h-1}$ nodes, part (a)) differ in size by 1, which forces sizes $2^{h-1}-1$ and $2^{h-1}$ — the shorter is perfect. So in every case all levels $0..h-1$ are full."
+          "title": "Idea",
+          "body": "In such a tree both sides are almost equally large at every node. So a new level begins only when the one above is full."
         },
         {
-          "title": "Count level h − 1",
-          "body": "A full level at distance $h-1$ in a binary tree has $2^{h-1}$ nodes."
+          "title": "Reason",
+          "body": "A tree of height $h$ has at least $2^h$ nodes, as part (a) shows. If one subtree of the root ended a level earlier than the other, their sizes could differ by at most $1$, and this is only possible if the shorter one is completely full."
+        },
+        {
+          "title": "What follows",
+          "body": "All levels from $0$ to $h - 1$ are full. Only the last one may have gaps."
+        },
+        {
+          "title": "Answer",
+          "body": "$2^{h-1}$ nodes at the distance $h - 1$."
         }
       ],
       "answer": {
@@ -3624,12 +3880,20 @@
       ],
       "steps": [
         {
-          "title": "Loop range",
-          "body": "$t_2$ starts at node 2 and moves one node per iteration (`t2 = t2->next` is unconditional) until it becomes NULL after node $n$."
+          "title": "What the loop does",
+          "body": "`t2` starts at the second node and moves on by one node in every round, until the end of the list."
         },
         {
           "title": "Count",
-          "body": "Iterations for nodes $2,3,\\dots,n$: $n-1$. S1 is evaluated once per iteration, so $n-1$ comparisons. Note: the printed code writes `t1.val`/`t2.val`; read them as `t1->val`/`t2->val`."
+          "body": "It visits the nodes $2, 3, \\dots, n$: $n - 1$ rounds. S1 is tested once in each."
+        },
+        {
+          "title": "Answer",
+          "body": "$n - 1$ comparisons."
+        },
+        {
+          "title": "Remark",
+          "body": "It does not matter how many duplicates there are. (Read `t1.val` in the program as `t1->val`.)"
         }
       ],
       "answer": {
@@ -3672,12 +3936,20 @@
       ],
       "steps": [
         {
-          "title": "Invariant",
-          "body": "After `*j = 1`, `*j` equals the number of nodes kept so far (head, then every node linked by `t1->next = t2`)."
+          "title": "What *j counts",
+          "body": "It starts at $1$ for the first node. It goes up only when a node with a **new** value is found and kept."
         },
         {
-          "title": "At the end",
-          "body": "Kept nodes = one per distinct value, so `*j` = number of distinct elements = length of the resulting list (0 for an empty list, 1 for a single node)."
+          "title": "Why this counts distinct values",
+          "body": "The list is ordered, so equal values stand next to each other. Each value is kept exactly once."
+        },
+        {
+          "title": "Answer",
+          "body": "`*j` is the number of distinct elements, which is the length of the new list. For an empty list it is $0$."
+        },
+        {
+          "title": "Check",
+          "body": "$1, 1, 2, 3, 3$: the list becomes $1, 2, 3$ and `*j` is $3$."
         }
       ],
       "answer": {
@@ -3694,12 +3966,20 @@
       ],
       "steps": [
         {
-          "title": "Children total",
-          "body": "Let $I$ = number of internal nodes. Every node except the root is a child of an internal node: total children $=(I+l)-1$."
+          "title": "Set up",
+          "body": "Let there be $I$ internal nodes and $l$ leaves."
         },
         {
-          "title": "Keys total",
-          "body": "Node $x$ with $M_x$ keys has $M_x+1$ children, so $\\sum M_x=\\sum(\\text{children}_x)-I=(I+l-1)-I=l-1$."
+          "title": "Count the children",
+          "body": "Every node except the root is a child, so there are $I + l - 1$ children."
+        },
+        {
+          "title": "From children to keys",
+          "body": "An internal node has one key fewer than children. Over all $I$ internal nodes: keys $= (I + l - 1) - I = l - 1$."
+        },
+        {
+          "title": "Check",
+          "body": "A root with $2$ leaves has $1$ key."
         }
       ],
       "answer": {
@@ -3747,12 +4027,20 @@
       ],
       "steps": [
         {
-          "title": "Level counts",
-          "body": "Depth 0: 1 root. Depth 1: ≥ 2 nodes. Each internal node at depth $1..h-1$ has ≥ $d+1$ children, so depth $k$ has ≥ $2(d+1)^{k-1}$ nodes."
+          "title": "Make the tree as thin as possible",
+          "body": "For the fewest leaves, give every node the fewest children allowed."
         },
         {
-          "title": "Leaves at depth h",
-          "body": "$$l_{\\min}=2(d+1)^{h-1}$$"
+          "title": "Root",
+          "body": "It may have only $1$ key, so $2$ children. There are $2$ nodes at depth $1$."
+        },
+        {
+          "title": "Other internal nodes",
+          "body": "They need at least $d$ keys, so $d + 1$ children. Each new level has $(d + 1)$ times as many nodes: $2(d+1)$ at depth $2$, $2(d+1)^2$ at depth $3$, and so on."
+        },
+        {
+          "title": "Leaves",
+          "body": "They are at depth $h$: at least $2(d+1)^{h-1}$."
         }
       ],
       "answer": {
@@ -4542,8 +4830,12 @@
       "given": "| Quantity | Value |\n|---|---|\n| Records | 1000 × 3200 B |\n| Access time | 10 ms |\n| Transfer of one record | $3200/(800\\times10^3)$ s $=4$ ms |\n| CPU per record | 3 ms |",
       "steps": [
         {
-          "title": "Time per record",
-          "body": "Read: $10+4=14$ ms; process: $3$ ms; total $14+3=17$ ms.",
+          "title": "Read one record",
+          "body": "With unblocked records every record needs its own disk access. One read = access time + transfer time. Transfer time $= 3200 / (800 \\times 10^3) = 0.004$ s $= 4$ ms, so a read takes $10 + 4 = 14$ ms."
+        },
+        {
+          "title": "Add the CPU time",
+          "body": "Without buffering, P waits for the read to finish and only then processes the record. The two times cannot overlap, so they add: $14 + 3 = 17$ ms per record.",
           "scene": {
             "upto": 34,
             "cursor": 34
@@ -4551,7 +4843,7 @@
         },
         {
           "title": "All 1000 records",
-          "body": "$1000\\times17\\text{ ms}=17000\\text{ ms}=17$ s."
+          "body": "$1000 \\times 17$ ms $= 17000$ ms $= 17$ seconds."
         }
       ],
       "answer": {
@@ -4570,12 +4862,14 @@
               {
                 "start": 0,
                 "end": 14,
-                "label": "read R1"
+                "label": "read R1",
+                "tone": "cat1"
               },
               {
                 "start": 17,
                 "end": 31,
-                "label": "read R2"
+                "label": "read R2",
+                "tone": "cat1"
               }
             ]
           },
@@ -4585,12 +4879,14 @@
               {
                 "start": 14,
                 "end": 17,
-                "label": "P1"
+                "label": "P1",
+                "tone": "cat2"
               },
               {
                 "start": 31,
                 "end": 34,
-                "label": "P2"
+                "label": "P2",
+                "tone": "cat2"
               }
             ]
           }
@@ -4612,8 +4908,12 @@
       "given": "| Quantity | Value |\n|---|---|\n| Records | 1000 × 3200 B |\n| Access time | 10 ms |\n| Transfer of one record | $3200/(800\\times10^3)$ s $=4$ ms |\n| CPU per record | 3 ms |",
       "steps": [
         {
-          "title": "Overlap pattern",
-          "body": "When R1 arrives at 14 ms it is moved to P's variable (negligible time) and the read of R2 starts at once, while the CPU processes R1 (14–17 ms). The CPU then idles until R2 arrives at 28 ms.",
+          "title": "Time to read one record",
+          "body": "Access $10$ ms, and transfer $\\frac{3200}{800000}$ s $= 4$ ms. Together $14$ ms."
+        },
+        {
+          "title": "Work at the same time",
+          "body": "With one buffer the next record can be read while the CPU works on the last one. The CPU needs only $3$ ms, so it always waits for the disk.",
           "scene": {
             "upto": 45,
             "cursor": 45
@@ -4621,7 +4921,11 @@
         },
         {
           "title": "Total",
-          "body": "Disk busy continuously: $1000\\times14=14000$ ms. The last record is processed after its read: $+3$ ms.\n\n$$14000+3=14003\\text{ ms}=14.003\\text{ s}\\approx14\\text{ s}$$"
+          "body": "The disk reads for $1000 \\times 14 = 14000$ ms. The last record still has to be processed: $+3$ ms."
+        },
+        {
+          "title": "Answer",
+          "body": "$14003$ ms, or **about 14 seconds**. Without the overlap it would be $17$ seconds."
         }
       ],
       "answer": {
@@ -4643,17 +4947,20 @@
               {
                 "start": 0,
                 "end": 14,
-                "label": "read R1"
+                "label": "read R1",
+                "tone": "cat1"
               },
               {
                 "start": 14,
                 "end": 28,
-                "label": "read R2"
+                "label": "read R2",
+                "tone": "cat1"
               },
               {
                 "start": 28,
                 "end": 42,
-                "label": "read R3"
+                "label": "read R3",
+                "tone": "cat1"
               }
             ]
           },
@@ -4663,17 +4970,20 @@
               {
                 "start": 14,
                 "end": 17,
-                "label": "P1"
+                "label": "P1",
+                "tone": "cat2"
               },
               {
                 "start": 28,
                 "end": 31,
-                "label": "P2"
+                "label": "P2",
+                "tone": "cat2"
               },
               {
                 "start": 42,
                 "end": 45,
-                "label": "P3"
+                "label": "P3",
+                "tone": "cat2"
               }
             ]
           }
@@ -4692,15 +5002,23 @@
       "steps": [
         {
           "title": "One block",
-          "body": "Block = 2 records = 6400 B. Read: $10+\\dfrac{6400}{800\\times10^3}\\text{ s}=10+8=18$ ms. Processing a block: $2\\times3=6$ ms $<18$ ms, so the disk is the bottleneck.",
+          "body": "Two records have $6400$ bytes. Reading takes $10 + \\dfrac{6400}{800 \\times 10^3}$ s $= 10 + 8 = 18$ ms.",
           "scene": {
             "upto": 60,
             "cursor": 60
           }
         },
         {
-          "title": "Total",
-          "body": "$1000/2=500$ blocks: $500\\times18=9000$ ms, plus processing of the last block $6$ ms.\n\n$$9000+6=9006\\text{ ms}=9.006\\text{ s}\\approx9\\text{ s}$$"
+          "title": "What works at the same time",
+          "body": "While the next block is read, the two records before it are processed: $2 \\times 3 = 6$ ms. That is shorter, so the disk sets the pace."
+        },
+        {
+          "title": "All blocks",
+          "body": "$1000 / 2 = 500$ blocks: $500 \\times 18 = 9000$ ms."
+        },
+        {
+          "title": "The last block",
+          "body": "It must still be processed: $6$ ms. In total $9006$ ms $\\approx 9$ s."
         }
       ],
       "answer": {
@@ -4723,17 +5041,20 @@
               {
                 "start": 0,
                 "end": 18,
-                "label": "read B1"
+                "label": "read B1",
+                "tone": "cat1"
               },
               {
                 "start": 18,
                 "end": 36,
-                "label": "read B2"
+                "label": "read B2",
+                "tone": "cat1"
               },
               {
                 "start": 36,
                 "end": 54,
-                "label": "read B3"
+                "label": "read B3",
+                "tone": "cat1"
               }
             ]
           },
@@ -4743,17 +5064,20 @@
               {
                 "start": 18,
                 "end": 24,
-                "label": "B1"
+                "label": "B1",
+                "tone": "cat2"
               },
               {
                 "start": 36,
                 "end": 42,
-                "label": "B2"
+                "label": "B2",
+                "tone": "cat2"
               },
               {
                 "start": 54,
                 "end": 60,
-                "label": "B3"
+                "label": "B3",
+                "tone": "cat2"
               }
             ]
           }
@@ -4770,12 +5094,16 @@
       ],
       "steps": [
         {
-          "title": "Direction of every wait",
-          "body": "A process P waits only in rule (ii), i.e. when the holder Q has $TS(Q)<TS(P)$. In rule (iii) an older requester never waits — it takes the resource. When a holder releases, the resource goes to the waiter with the smallest TS, so every remaining waiter is younger than the new holder and keeps waiting for an **older** process."
+          "title": "Who waits for whom?",
+          "body": "A process waits only if the holder is **older**. If the holder is younger, it is restarted and nobody waits."
         },
         {
-          "title": "No cycle",
-          "body": "So every edge $P\\to Q$ of the wait-for graph satisfies $TS(P)>TS(Q)$. A cycle $P_1\\to P_2\\to\\dots\\to P_1$ would need $TS(P_1)>TS(P_2)>\\dots>TS(P_1)$ — impossible since timestamps are unique and totally ordered. Hence **deadlock can never arise**."
+          "title": "Look for a circle",
+          "body": "In a circle each would wait for an older one: $P_1$ for an older $P_2$, this for a still older $P_3$, and at last back to $P_1$. Then $P_1$ would be older than itself. Impossible."
+        },
+        {
+          "title": "Answer",
+          "body": "**No**, a deadlock cannot happen. This rule is known as wound-wait."
         }
       ],
       "answer": {
@@ -4796,12 +5124,20 @@
       ],
       "steps": [
         {
-          "title": "The oldest process always finishes",
-          "body": "Let P have the smallest timestamp in the system. It never waits (no holder is older) and is never restarted (only an older requester can restart it). Since there is no deadlock (part a), it obtains every resource it requests and finishes in finite time."
+          "title": "The oldest process",
+          "body": "It never waits, because it only would for an older one. And nobody can restart it, because only an older one could. So it gets all it needs and finishes."
         },
         {
-          "title": "Every process becomes the oldest",
-          "body": "Timestamps are kept on restart and later arrivals get larger timestamps, so the set of processes older than P is finite and never grows. Each of them finishes in finite time (by induction on timestamp order), after which P is the oldest and finishes too. Hence **no process starves**."
+          "title": "All others",
+          "body": "A restarted process keeps its **old** timestamp. New processes are always younger. So the number of processes older than P never grows."
+        },
+        {
+          "title": "Result",
+          "body": "The older ones finish one after the other, and at some time P is the oldest itself."
+        },
+        {
+          "title": "Answer",
+          "body": "**No**, starvation cannot happen. With a new timestamp at each restart it could."
         }
       ],
       "answer": {
@@ -4823,12 +5159,24 @@
       ],
       "steps": [
         {
-          "title": "Map each clause",
-          "body": "FROM EMP, INVOLVED $\\to EMP\\times INVOLVED$; WHERE $\\to\\sigma_{EMP.eno=INVOLVED.eno\\,\\wedge\\,INVOLVED.pno=3}$; SELECT eno $\\to\\pi_{eno}$."
+          "title": "FROM",
+          "body": "Two tables without a join: the product $EMP \\times INVOLVED$."
         },
         {
-          "title": "Expression",
-          "body": "$$\\pi_{eno}\\big(\\sigma_{EMP.eno=INVOLVED.eno\\ \\wedge\\ INVOLVED.pno=3}(EMP\\times INVOLVED)\\big)$$\n(Equivalently $\\pi_{eno}(\\sigma_{pno=3}(INVOLVED))$, since every eno in INVOLVED is also in EMP.)"
+          "title": "WHERE",
+          "body": "Two conditions together: the same eno, and pno $= 3$."
+        },
+        {
+          "title": "SELECT",
+          "body": "Only eno: a projection."
+        },
+        {
+          "title": "Answer",
+          "body": "$$\\pi_{eno}\\big(\\sigma_{EMP.eno = INVOLVED.eno\\ \\wedge\\ INVOLVED.pno = 3}(EMP \\times INVOLVED)\\big)$$"
+        },
+        {
+          "title": "Remark",
+          "body": "EMP is not really needed: $\\pi_{eno}(\\sigma_{pno = 3}(INVOLVED))$ gives the same, if every eno in INVOLVED is in EMP."
         }
       ],
       "answer": {
@@ -4848,12 +5196,24 @@
       ],
       "steps": [
         {
-          "title": "Inner part",
-          "body": "$\\pi_{eno}(INVOLVED)\\times\\pi_{pno}(PROJ)$ = every (employee, project) combination. Subtracting INVOLVED leaves the pairs where the employee is **not** in that project. $\\pi_{eno}$ of that = employees missing at least one project."
+          "title": "The product",
+          "body": "All pairs of an employee and a project."
         },
         {
-          "title": "Outer difference",
-          "body": "$\\pi_{eno}(INVOLVED)$ minus those = employees involved in **every** project, i.e. $INVOLVED\\div\\pi_{pno}(PROJ)$."
+          "title": "Minus INVOLVED",
+          "body": "The pairs where the employee is **not** in this project."
+        },
+        {
+          "title": "Project on eno",
+          "body": "Employees who miss at least one project."
+        },
+        {
+          "title": "The outer minus",
+          "body": "Take these away. Those who miss no project are left."
+        },
+        {
+          "title": "Answer",
+          "body": "**Employees (eno) who are involved in every project.** This is the division $INVOLVED \\div \\pi_{pno}(PROJ)$."
         }
       ],
       "answer": {
@@ -4874,12 +5234,20 @@
       ],
       "steps": [
         {
-          "title": "Interpret the printed expression",
-          "body": "The subscript $E.age<EMP.age$ is a selection condition on $\\rho_E(EMP)\\times EMP$ (the paper merges $\\sigma$ into $\\pi$). The pairs kept are those where the copy's age is less than some employee's age; the projected ages are therefore the **non-maximum** ages."
+          "title": "Two copies of EMP",
+          "body": "The query compares each employee with every other and keeps those whose age is **less** than somebody else's."
         },
         {
-          "title": "Difference",
-          "body": "$\\pi_{age}(EMP)$ − (ages that are less than some other age) = ages not less than any age = the **maximum age**, i.e. the age of the oldest employee(s)."
+          "title": "Projected on age",
+          "body": "All ages that are not the largest."
+        },
+        {
+          "title": "The minus",
+          "body": "All ages without these: only the largest is left."
+        },
+        {
+          "title": "Answer",
+          "body": "**The maximum age among the employees.** Relational algebra has no MAX, and this is the usual way round it."
         }
       ],
       "answer": {
