@@ -58,6 +58,8 @@ function Arrange({ a, lang, item, title, goal, stdin }: { a: PackArrange; lang: 
     const ok = !lines.size && !bad.size
     if (ok || !isDone(items[item])) mark(item, ok ? 'correct' : 'wrong')
   }
+  // The space every line shares says nothing, and on a phone it costs a third of the width.
+  const shared = Math.min(...a.lines.map((l) => l.length - l.trimStart().length))
   const off = checked ? checked.lines.size : 0
 
   return (
@@ -71,7 +73,7 @@ function Arrange({ a, lang, item, title, goal, stdin }: { a: PackArrange; lang: 
               line={line}
               place={place}
               last={order.length - 1}
-              text={a.lines[line]}
+              text={a.lines[line].slice(shared)}
               lang={lang}
               fixed={right}
               wrong={!!checked?.lines.has(line)}

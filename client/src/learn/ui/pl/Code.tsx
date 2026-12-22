@@ -49,13 +49,14 @@ export function Span({ text, tokens, lang, from = 0, to = text.length }: { text:
   )
 }
 
-export function CodeText({ code, lang, numbers = true, marks }: { code: string; lang: PlLang; numbers?: boolean; marks?: Set<number> }) {
+export function CodeText({ code: source, lang, numbers = true }: { code: string; lang: PlLang; numbers?: boolean }) {
+  const code = source.trimEnd()
   const tokens = useTokens(code, lang)
   return (
     <pre className="plb-code" data-numbers={numbers || undefined} tabIndex={0} aria-label={`${plInfo(lang).label} code`}>
       <code>
         {code.split('\n').map((l, i) => (
-          <span key={i} className="plb-line" data-mark={marks?.has(i) || undefined}>
+          <span key={i} className="plb-line">
             <Span text={l} tokens={tokens?.[i]} lang={lang} />
             {'\n'}
           </span>
@@ -66,7 +67,8 @@ export function CodeText({ code, lang, numbers = true, marks }: { code: string; 
 }
 
 /** The highlighter's tokens in the mover's shape. */
-async function keyed(code: string, lang: PlLang) {
+async function keyed(source: string, lang: PlLang) {
+  const code = source.trimEnd()
   const l = SHIKI_LANG[lang]
   if (!l) throw new Error('no highlighter')
   const [{ toKeyedTokens }, lines] = await Promise.all([import('@shikijs/magic-move/core'), highlight(code, l)])

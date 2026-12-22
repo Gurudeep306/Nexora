@@ -16,11 +16,11 @@
   quick and a re-link is unhurried. Everything is a pure function of the
   two frames and a time t in [0, 1], so a scrubber can stop anywhere.
 */
-import type { Block, Field, Frame, Tone } from './model.ts'
+import type { Arc, Block, Field, Frame, Tone } from './model.ts'
 import { FONT, refWidth, rowLift, textWidth, union, type FrameLayout, type Placed, type Rect, type Zone } from './layout.ts'
 import { easeEnter, easeExit, easeExpressive } from './bezier.ts'
 import { INK_BEATS, VALUE_FADE_MS, slideMs } from './grammar.ts'
-import { HEAD_LEN, orthoPath, pointAt, portsOf, routeOrtho, routeStraight, slice, toD, tracksOf, type Exit, type Path, type Pt, type Track } from './route.ts'
+import { HEAD_LEN, orthoPath, pointAt, portsOf, routeOrtho, routeArc, routeStraight, slice, toD, tracksOf, type Exit, type Path, type Pt, type Track } from './route.ts'
 
 export const ease = (t: number) => (t <= 0 ? 0 : t >= 1 ? 1 : t < 0.5 ? 4 * t * t * t : 1 - Math.pow(-2 * t + 2, 3) / 2)
 const easeOut = (t: number) => (t <= 0 ? 0 : t >= 1 ? 1 : 1 - Math.pow(1 - t, 3))
@@ -44,7 +44,7 @@ export interface Wire {
   dashed?: boolean
   traffic?: 1 | 2 | 3
   ends?: { head?: 'triangle'; tail?: 'diamond' }
-  bow?: number
+  arc?: Arc
 }
 
 /** Every connector a frame draws: reference fields and links. */
@@ -66,7 +66,7 @@ export function wiresOf(f: Frame): Wire[] {
       }
   }
   for (const l of Object.values(f.links))
-    if (f.blocks[l.from] && f.blocks[l.to]) out.push({ id: l.id, kind: 'link', from: l.from, to: l.to, directed: l.directed, tone: l.tone, label: l.label, toPin: l.toPin, flow: l.flow, dashed: l.dashed, traffic: l.traffic, ...(l.ends ? { ends: l.ends } : {}), ...(l.bow ? { bow: l.bow } : {}) })
+    if (f.blocks[l.from] && f.blocks[l.to]) out.push({ id: l.id, kind: 'link', from: l.from, to: l.to, directed: l.directed, tone: l.tone, label: l.label, toPin: l.toPin, flow: l.flow, dashed: l.dashed, traffic: l.traffic, ...(l.ends ? { ends: l.ends } : {}), ...(l.arc ? { arc: l.arc } : {}) })
   return out
 }
 
@@ -233,6 +233,9 @@ export function routeWires(f: Frame, wires: Wire[], rects: Record<string, Rect>,
       path ??= routeOrtho([{ p: s0, out: 'right' }], [{ p: [rb.x + inset, py], side: 'left' }], obstacles, taken, w.from)
       taken.push(...tracksOf(path, w.from))
       out.push({ ...w, path })
+    } else if (w.arc) {
+      const path = routeArc(ra, rb, w.arc, w.directed)
+      out.push({ ...w, path, labelAt: w.label ? pointAt(path.pts, path.len / 2).p : undefined })
     } else if (cellKind(f, ba, bb)) {
       out.push({ ...w, ...cellRoute(ra, rb, w, rects, obstacles, arcs) })
     } else if (w.from === w.to) {
@@ -248,7 +251,7 @@ export function routeWires(f: Frame, wires: Wire[], rects: Record<string, Rect>,
       // Through a state is far worse than through the room kept for a loop.
       // A name kept clear (a band's name) costs less than a block, more than loop room.
       const cost = (pts: Pt[]) => blocksInWay.filter((r) => hits(pts, r)).length * 10 + keepOff.filter((r) => hits(pts, r)).length * 3 + loopSpace.filter((r) => hits(pts, r)).length
-      const base = w.bow ?? (two ? 14 : 0)
+      const base = two ? 14 : 0
       let path = routeStraight(ra, rb, ba.shape === 'circle', bb.shape === 'circle', base, w.directed)
       // Touching neighbours (a DP table): arc out so the arrow has room for its head.
       if (path.len < 26) path = routeStraight(ra, rb, ba.shape === 'circle', bb.shape === 'circle', 20, w.directed)

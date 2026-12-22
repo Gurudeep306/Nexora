@@ -1,4 +1,4 @@
-import { lazy, Suspense, useState } from 'react'
+import { lazy, Suspense, useRef, useState } from 'react'
 import { Check, Lightbulb, X } from '@/components/icon/lucide'
 import { Icon } from '@/components/icon/Icon'
 import { Button } from '@/components/sc/button'
@@ -74,6 +74,7 @@ function MakeTask({ b, m, lang, topic }: { b: Make; m: PackMake; lang: PlLang; t
   const [solution, setSolution] = useState<string | null>(null)
   const [solutionFailed, setSolutionFailed] = useState(false)
   const info = plInfo(lang)
+  const runButton = useRef<HTMLButtonElement>(null)
   const change = (v: string) => {
     setCode(v)
     writeDraft(key, v === m.starter ? null : v)
@@ -130,13 +131,15 @@ function MakeTask({ b, m, lang, topic }: { b: Make; m: PackMake; lang: PlLang; t
             </dd>
           </div>
         </dl>
-        <div className="plb-editor" style={{ blockSize: `${Math.min(420, Math.max(180, lines * 20 + 48))}px` }}>
+        {/* Tab types a tab in here, so Esc is the way out for the keyboard; an Esc that closes the editor's own list stays there. */}
+        <div className="plb-editor" onKeyDown={(e) => e.key === 'Escape' && !e.defaultPrevented && !e.currentTarget.querySelector('.suggest-widget.visible, .parameter-hints-widget.visible') && runButton.current?.focus()} style={{ blockSize: `${Math.min(420, Math.max(180, lines * 20 + 48))}px` }}>
           <Suspense fallback={<CodeText code={code} lang={lang} />}>
             <CodeEditor value={code} language={info.editor} onChange={change} onRunShortcut={() => void run()} onSubmitShortcut={() => void run()} diagnostics={compile ? parseDiagnostics(compile, info.judge).filter((d) => d.line > 0) : []} minimal savedLabel="Saved on this device" />
           </Suspense>
         </div>
+        <p className="plb-quiet plb-leave">Press Esc to leave the editor.</p>
         <div className="plb-actions">
-          <Button size="sm" onClick={() => void run()} disabled={state.at === 'running'}>
+          <Button ref={runButton} size="sm" onClick={() => void run()} disabled={state.at === 'running'}>
             {state.at === 'running' ? 'Running…' : `Run ${b.tests.length} test${b.tests.length === 1 ? '' : 's'}`}
           </Button>
           {hints < 3 && (
