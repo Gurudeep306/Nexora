@@ -84,11 +84,11 @@ question twice: *necessarily*, *always* and *can be* have different answers.
 ::::example{#ex-three-in-one view="row" level="easy" title="Several safe steps in a row" adds="check a long expression from the inside out" depth="quick"}
 $L_1, L_2, L_3$ are context-free. Is $(L_1 \cup L_2)\,L_3^*$ always context-free?
 
-:::step{why="Take it from the inside out."}
+:::step[Take it from the inside out]{why="Each step takes context-free languages and gives a context-free one."}
 The union is safe, the star is safe, and joining the two is safe.
 :::
 
-:::step{why="You can also write the rules."}
+:::step[You can also write the rules]{why="A grammar is a proof: X is the union, Y is the star."}
 $S \to XY$, $X \to S_1 \mid S_2$, $Y \to S_3 Y \mid \varepsilon$.
 :::
 
@@ -103,11 +103,11 @@ $S \to XY$, $X \to S_1 \mid S_2$, $Y \to S_3 Y \mid \varepsilon$.
 ::::example{#ex-hidden-intersection view="row" level="medium" title="An intersection in disguise" adds="De Morgan can hide an intersection" depth="quick"}
 Is $\overline{\overline{L_1} \cup \overline{L_2}}$ always context-free, for context-free $L_1$ and $L_2$?
 
-:::step{why="Remove the long bar with De Morgan."}
+:::step[Remove the long bar with De Morgan]{why="De Morgan: “not (not A or not B)” is “A and B”."}
 The expression is $L_1 \cap L_2$.
 :::
 
-:::step{why="Now use the table."}
+:::step[Now use the table]{why="A safe operation would have to be safe for every pair."}
 Two context-free languages may meet in $a^n b^n c^n$.
 :::
 
@@ -122,11 +122,11 @@ Two context-free languages may meet in $a^n b^n c^n$.
 ::::example{#ex-symmetric-difference view="row" level="gate" title="In exactly one of the two" adds="test each half of “exactly one” on its own" depth="quick"}
 $L$ is context-free and $R$ is regular. Is $(L - R) \cup (R - L)$ always context-free?
 
-:::step{why="Check each half."}
+:::step[Check each half]{why="L − R is L with the complement of R, which is regular."}
 $L - R$ is safe. $R - L$ needs the complement of $L$.
 :::
 
-:::step{why="Try the extreme $R = \Sigma^*$."}
+:::step[Try the extreme $R = \Sigma^*$]{why="With all strings as R, only the complement is left."}
 Then $L - R$ is empty and $R - L$ is $\overline{L}$.
 :::
 
@@ -204,11 +204,11 @@ All strings that are not $a^n b^n$: a wrong order such as `ba`, and unequal coun
 ::::example{#ex-union-with-regular view="row" level="medium" title="A union that stays deterministic" adds="a regular partner never forces a guess" depth="quick"}
 $L$ is deterministic and $R$ is regular. Is $L \cup R$ deterministic?
 
-:::step{why="Run both at the same time."}
+:::step[Run both at the same time]{why="A pair of states can hold the state of both machines."}
 The DFA for $R$ needs no stack, so it runs beside the DPDA without a guess.
 :::
 
-:::step{why="Or use only safe steps."}
+:::step[Or use only safe steps]{why="De Morgan turns a union into an intersection."}
 $L \cup R = \overline{\overline{L} \cap \overline{R}}$: complement and “with a regular language” are both safe.
 :::
 
@@ -220,11 +220,11 @@ $L \cup R = \overline{\overline{L} \cap \overline{R}}$: complement and “with a
 ::::example{#ex-mark-first view="row" level="gate" title="Where does the mark stand?" adds="a mark helps only when it is read before the counting" depth="quick"}
 Which is deterministic: $\{1a^nb^n\} \cup \{2a^nb^{2n}\}$, or $\{a^nb^n1\} \cup \{a^nb^{2n}2\}$?
 
-:::step{why="With the mark first, the job is known before the counting starts."}
+:::step[With the mark first, the job is known before the counting starts]{why="The states remember the mark, so every step has one choice only."}
 After `1` pop one a for each b, after `2` pop one a for each two b's.
 :::
 
-:::step{why="With the mark last, the b's must be counted before the job is known."}
+:::step[With the mark last, the b's must be counted before the job is known]{why="Cutting off a last symbol keeps a deterministic language deterministic."}
 Without the marks this is $a^nb^n$ together with $a^nb^{2n}$, a standard example that needs a guess.
 :::
 
@@ -309,7 +309,7 @@ $L = \{a^nb^n : n \ge 0\}$. Is $L - \{ab, aabb\}$ context-free? Can it become re
 So $L - F$ is context-free for every finite $F$.
 :::
 
-:::step{why="Put the strings back."}
+:::step[Put the strings back]{why="Regular languages stay regular when you add finitely many strings."}
 If $L - F$ were regular, then $L = (L - F) \cup (L \cap F)$ would be regular too.
 :::
 
@@ -321,7 +321,7 @@ Context-free, and **never regular** as long as only finitely many strings are re
 ::::example{#ex-filter-any-order view="row" level="gate" title="Equal counts of three letters" adds="a filter puts the letters in order for you" depth="quick"}
 Is $\{w \in \{a,b,c\}^* : \#a = \#b = \#c\}$ context-free?
 
-:::step{why="Letters in any order are hard to draw. Sort them with a filter."}
+:::step[Letters in any order are hard to draw. Sort them with a filter]{why="A regular filter cannot make a context-free language harder."}
 Take $R = a^*b^*c^*$.
 :::
 
@@ -487,8 +487,8 @@ What is $\text{init}(L)$ for $L = \{a^n b^n\}$?
 So $a^i b^j$ with $j \le i$ is fine.
 :::
 
-:::step{why="Too many b's can never be repaired."}
-No a may follow a b.
+:::step{why="Nothing that comes later can take a symbol away."}
+More b's than a's, or an a after a b: no ending helps.
 :::
 
 :::answer
@@ -502,7 +502,7 @@ $\{a^i b^j : j \le i\}$: context-free, not regular.
 ::::example{#ex-prefix-finite view="row" level="medium" title="Write all prefixes of a small language" adds="ε and the whole string count as prefixes" depth="quick"}
 What is $\text{init}(\{ab, ba\})$?
 
-:::step{why="Cut each string after every symbol, and also before the first one."}
+:::step[Cut each string after every symbol, and also before the first one]{why="A prefix may be empty, and it may be the whole string."}
 `ab` gives $\varepsilon$, `a`, `ab`. `ba` gives $\varepsilon$, `b`, `ba`.
 :::
 
@@ -514,11 +514,11 @@ $\{\varepsilon, a, b, ab, ba\}$: five strings. $\varepsilon$ is a prefix of ever
 ::::example{#ex-prefix-with-marker view="row" level="gate" title="A marker that fixes the ending" adds="the prefixes can stay non-regular" depth="quick"}
 What is $\text{init}(L)$ for $L = \{w c w^R : w \in \{0,1\}^*\}$? Is it regular?
 
-:::step{why="Before the c everything is still open."}
+:::step[Before the c everything is still open]{why="Any w can still be finished with c and its reverse."}
 Every string over 0 and 1 is a prefix.
 :::
 
-:::step{why="After the c the rest is decided."}
+:::step[After the c the rest is decided]{why="Once w is complete, only one ending is right."}
 $wcx$ is a prefix exactly when $x$ is a prefix of $w^R$.
 :::
 
@@ -570,7 +570,7 @@ Rename every other letter to $\varepsilon$. If the lengths that remain have grow
 ::::example{#ex-write-the-image view="row" level="easy" title="Write the image of a language" adds="one letter may turn into a whole string" depth="quick"}
 $h(a) = 01$, $h(b) = 1$. What is $h(\{a^n b^n\})$?
 
-:::step{why="Replace every letter, one at a time."}
+:::step[Replace every letter, one at a time]{why="h of a string is h of each letter, joined together."}
 `aabb` becomes `01 01 1 1`.
 :::
 
@@ -589,7 +589,7 @@ $h(0) = aa$, $h(1) = b$. Which strings $w$ have $h(w)$ in $\{a^n b^n\}$?
 So $w = 0^i 1^j$, and $h(w) = a^{2i} b^j$.
 :::
 
-:::step{why="Now use the condition of the language."}
+:::step[Now use the condition of the language]{why="h doubles the 0's and keeps the number of 1's."}
 $j = 2i$.
 :::
 

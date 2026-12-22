@@ -125,11 +125,11 @@ The three counts are no longer equal, for every cut. **Not context-free.**
 ::::example{#ex-at-most-game view="row" level="medium" title="When twice is not enough" adds="when i = 2 fails, try i = 0" depth="quick"}
 In the proof for $\{a^n b^n c^m : m \le n\}$ with $s = a^p b^p c^p$, which cut survives $i = 2$?
 
-:::step{why="Look for a cut where the condition stays true."}
+:::step[Look for a cut where the condition stays true]{why="The opponent needs only one cut that survives."}
 $v = a$ and $y = b$: twice gives $a^{p+1} b^{p+1} c^p$, and $p \le p + 1$.
 :::
 
-:::step{why="The same cut must still fall for another i."}
+:::step[The same cut must still fall for another i]{why="A cut wins only when every i stays in the language. One bad i is enough."}
 With $i = 0$ it gives $a^{p-1} b^{p-1} c^p$: too many c's.
 :::
 
@@ -144,15 +144,15 @@ A cut with equally many a's and b's. Use $i = 0$ there.
 ::::example{#ex-climbing-game view="row" level="gate" title="Three counts that climb" adds="two cases, each with its own i" depth="quick"}
 Show that $\{a^i b^j c^k : i < j < k\}$ is not context-free.
 
-:::step{why="Stand on the edge of both conditions."}
+:::step[Stand on the edge of both conditions]{why="On the edge, the smallest change breaks a condition."}
 Choose $s = a^p b^{p+1} c^{p+2}$.
 :::
 
-:::step{why="With an a in v or y, there is no c in them."}
+:::step[With an a in v or y, there is no c in them]{why="The c's start more than p symbols after the last a."}
 Take $i = 2$. The a's reach at least $p + 1$, so the b's need $p + 2$ and the c's $p + 3$. But the c's did not grow.
 :::
 
-:::step{why="Without an a, the a's stay at p."}
+:::step[Without an a, the a's stay at p]{why="Dropping v and y can only make the b's and c's fewer."}
 Take $i = 0$. The b's or c's shrink, and there is no room below: $p < j < k$ needs $j \ge p+1$ and $k \ge p + 2$.
 :::
 
@@ -171,11 +171,11 @@ Show with the lemma that $\{a^n b^{n^2}\}$ is not context-free.
 Choose $s = a^p b^{p^2}$ and $i = 2$.
 :::
 
-:::step{why="If v and y hold at least one a, the b's must grow a lot."}
+:::step[If v and y hold at least one a, the b's must grow a lot]{why="The window has at most p symbols, and at least one of them is an a."}
 $p + 1$ a's need $(p+1)^2 = p^2 + 2p + 1$ b's. The window adds fewer than $p$.
 :::
 
-:::step{why="If they hold only b's, the a's stay."}
+:::step[If they hold only b's, the a's stay]{why="The number of a's fixes the number of b's."}
 Then $p$ a's stand next to more than $p^2$ b's.
 :::
 
@@ -213,7 +213,7 @@ $R$ appears twice. The upper $R$ already contains the lower one, and that part c
 ::::example{#ex-tree level="medium" title="Two pieces from two rules" depth="quick"}
 In $S \to aSbb \mid c$, which $v$ and $y$ does the repeated variable $S$ give?
 
-:::step{why="Go from one S to the next S and note what was written on each side."}
+:::step[Go from one S to the next S]{why="v is what one round writes on the left, y what it writes on the right."}
 One use of $S \Rightarrow aSbb$ writes `a` on the left and `bb` on the right.
 :::
 
@@ -261,7 +261,7 @@ $v = $ `(` and $y = $ `)`. They always come in pairs, so the brackets stay balan
 ::::example{#ex-one-side-empty view="row" level="medium" title="When y is empty" adds="v or y may be empty, but never both" depth="quick"}
 In $S \to aS \mid b$, which $v$ and $y$ does the repeated $S$ give?
 
-:::step{why="Note what stands on each side of the new S."}
+:::step[Note what stands on each side of the new S]{why="v is what one round writes on the left, y what it writes on the right."}
 $S \Rightarrow aS$ writes `a` on the left and nothing on the right.
 :::
 
@@ -276,7 +276,7 @@ $v = $ `a`, $y = \varepsilon$. One of them may be empty. In a regular grammar li
 ::::example{#ex-finite-or-not view="row" level="gate" title="Finite or infinite?" adds="no loop among the variables means a finite language" depth="quick"}
 Is the language of this grammar finite? $S \to AB \mid a$, $A \to BC \mid b$, $B \to CC \mid c$, $C \to a$
 
-:::step{why="Draw an arrow from each variable to the variables on its right side."}
+:::step[Draw an arrow from each variable to the variables on its right side]{why="A path of arrows shows which variables can appear below another one in a tree."}
 S to A and B, A to B and C, B to C. C has none.
 :::
 
@@ -341,11 +341,11 @@ $p = 1$. Every context-free language must pass for some $p$.
 ::::example{#ex-always-a-good-cut view="row" level="medium" title="Look for the harmless piece" adds="one harmless letter saves the opponent" depth="quick"}
 Why does $\{a^i b^j c^k d^\ell : i = 0 \text{ or } j = k = \ell\}$ pass for $p = 1$?
 
-:::step{why="With an a in the string, the condition does not count the a's."}
+:::step[With an a in the string, the condition does not count the a's]{why="With i > 0 only b, c and d are tied together."}
 Take $v = a$. More a's change nothing. With no a left, every string is allowed.
 :::
 
-:::step{why="Without an a, there is no condition."}
+:::step[Without an a, there is no condition]{why="With i = 0 the language allows every j, k and l."}
 Take the first symbol as $v$.
 :::
 
@@ -360,11 +360,11 @@ The opponent always has a cut that survives. The lemma cannot catch this languag
 ::::example{#ex-prime-behind-a view="row" level="gate" title="Primes that hide behind an a" adds="hide any hard set of lengths behind one letter" depth="quick"}
 $L = \{a^i b^q : i = 0 \text{ or } q \text{ is prime}\}$. Does it pass the lemma? Is it context-free?
 
-:::step{why="Use the same harmless piece."}
+:::step[Use the same harmless piece]{why="The language ties q to a prime only when there is an a, and never counts the a's."}
 With an a, take $v = a$. Without one, any $b^q$ is allowed, so take $v = b$. It passes with $p = 1$.
 :::
 
-:::step{why="Pin the a with a regular filter."}
+:::step[Pin the a with a regular filter]{why="Filtering and erasing keep a context-free language context-free, so L would give the primes."}
 $L \cap ab^* = \{ab^q : q \text{ prime}\}$. Erase the a, and the prime lengths are left.
 :::
 
