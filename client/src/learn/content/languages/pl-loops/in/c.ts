@@ -21,11 +21,11 @@ printf("go!\n");    // @after
 int count = 0;          // @start
 do {
     count++;            // @body
-    n = n / 10;         // @step
+    n /= 10;         // @step
 } while (n > 0);        // @test
 printf("%d\n", count);  // @after
 `,
-      words: { before: 'int count = 0;', body: 'count++;', step: 'n = n / 10;', test: 'n > 0', after: 'printf(…, count)' },
+      words: { before: 'int count = 0;', body: 'count++;', step: 'n /= 10;', test: 'n > 0', after: 'printf(…, count)' },
     },
     'pl-loop-for': {
       code: prog`
@@ -205,7 +205,7 @@ int main(void) {
     int digits = 0;
     while (n > 0) {
         digits++;
-        n = n / 10;
+        n /= 10;
     }
     printf("digits: %d\n", digits);
 }
@@ -222,7 +222,7 @@ int main(void) {
     int digits = 0;
     do {
         digits++;
-        n = n / 10;
+        n /= 10;
     } while (n > 0);
     printf("digits: %d\n", digits);
 }
@@ -344,7 +344,8 @@ int main(void) {
     printf("go!\n");
 }
 `,
-      line: [5, 6],
+      line: 6,
+      missing: true,
       kind: 'forever',
       shows: '3\n3\n3\n3\n3\n3\n3\n3\n',
       why: 'n is 3 for ever, so the test is always true. Something in the body has to change n.',

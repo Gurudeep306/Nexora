@@ -24,6 +24,15 @@ while money < goal:
     days += 1
 print(money)
 `,
+    'no-update': prog`
+goal = int(input())
+
+money = 1
+days = 0
+while money < goal:
+    days += 1
+print(days)
+`,
   },
   table: {
     'stops-early': prog`
@@ -36,6 +45,12 @@ for i in range(1, 5):
 n = int(input())
 
 for i in range(0, 5):
+    print(n * i)
+`,
+    'six-lines': prog`
+n = int(input())
+
+for i in range(0, 6):
     print(n * i)
 `,
   },
@@ -101,6 +116,25 @@ if at >= 0:
     print(at)
 else:
     print("none")
+`,
+    'none-each': prog`
+xs = [int(w) for w in input().split()]
+
+for i, x in enumerate(xs):
+    if x < 0:
+        print(i)
+        break
+    else:
+        print("none")
+`,
+    'none-after': prog`
+xs = [int(w) for w in input().split()]
+
+for i, x in enumerate(xs):
+    if x < 0:
+        print(i)
+        break
+print("none")
 `,
   },
   streak: {
