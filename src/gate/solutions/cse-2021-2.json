@@ -2941,7 +2941,7 @@
       "pitfalls": [
         "Thinking a subset of a regular language must be regular (or at least decidable) — subsets inherit nothing."
       ],
-      "verification": "Concrete witness for S1: for $L = 0^*$, the set ${0^n mid \text{TM } M_n \text{ halts on } epsilon}$ is an undecidable subset."
+      "verification": "Concrete witness for S1: for $L = 0^*$, the set $\\{0^n \\mid \\text{TM } M_n \\text{ halts on } \\varepsilon\\}$ is an undecidable subset."
     },
     "cse-2021-2-cs-37": {
       "approach": "$s(P,Q)$ is the dot product, so the set consists of mutually orthogonal non-zero vectors. Such vectors are linearly independent, and $\\mathbb{R}^{10}$ has at most 10 independent vectors; the standard basis attains 10.",
