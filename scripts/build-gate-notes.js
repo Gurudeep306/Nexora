@@ -293,7 +293,8 @@ class Compiler {
   /** A step's why="…" with maths, code or bold in it, as inline nodes. Plain words need none: null. */
   whyOf(why, n) {
     if (!why || !this.parse) return null;
-    const paras = this.parse(why).children;
+    // A reason such as "* is the strongest" starts with an operator, not with a list.
+    const paras = this.parse(why.replace(/^[-+*#>](?=\s)/, "\\$&")).children;
     if (paras.length !== 1 || paras[0].type !== "paragraph") {
       this.err(n, ':::step why="…" must be one line of text');
       return null;

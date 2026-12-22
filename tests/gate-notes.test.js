@@ -112,6 +112,7 @@ test("a step's reason shows its maths, code and bold instead of the raw signs", 
   assert.deepEqual(rich.why.filter((n) => n.t).map((n) => n.t), ['im', 'code', 'strong']);
   assert.ok(!JSON.stringify(rich.why).includes('$'));
   assert.equal((await stepOf('Plain words.')).why, undefined);
+  assert.equal((await stepOf('+ is written by T.')).why, undefined, 'an operator at the start is no list');
 });
 
 test('internal planning notes (_outline.md, _plan.md) are skipped; other stray files still fail', async () => {
