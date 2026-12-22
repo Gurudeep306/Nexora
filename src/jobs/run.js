@@ -529,6 +529,8 @@ async function housekeeping() {
     await require('./upkeep').sweep().catch((e) => console.warn('[jobs] upkeep failed:', e.message));
     // New openings posted to the Telegram channel, when staff connected one (src/jobs/telegram.js).
     await require('./telegram').step().catch((e) => console.warn('[jobs] telegram failed:', e.message));
+    // Members' saved-search alerts and last-date reminders (src/jobs/member.js).
+    await require('./member').step().catch((e) => console.warn('[jobs] alerts failed:', e.message));
     // Stored descriptions read again by today's cleaner, a batch a run, after it improves (src/jobs/repair.js).
     await require('./repair').recleanAll().catch((e) => console.warn('[jobs] description re-clean failed:', e.message));
     await require('./repair').rereadFacts().then((r) => r.changed && require('./feed').invalidate()).catch((e) => console.warn('[jobs] facts re-read failed:', e.message));

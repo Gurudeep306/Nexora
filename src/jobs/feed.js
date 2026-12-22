@@ -246,7 +246,9 @@ function parseFilters(q = {}) {
     // Early career only (owner, 2026-12-21: freshers first): internships,
     // apprenticeships, entry roles and anything asking a year or less.
     early: q.early === '1',
-    sort: ['early', 'new', 'pay', 'closing', 'relevance', 'exp'].includes(q.sort) ? q.sort : q.q ? 'relevance' : 'early',
+    // Best match: the member's own skills, sent by the page (src/jobs/member.js).
+    have: q.sort === 'match' ? list(q.have) : [],
+    sort: ['early', 'new', 'pay', 'closing', 'relevance', 'exp', 'match'].includes(q.sort) ? q.sort : q.q ? 'relevance' : 'early',
   };
   return f;
 }
@@ -354,6 +356,8 @@ const SORTS = {
   closing: (a, b) => (a.closes || 9e15) - (b.closes || 9e15) || newest(a, b),
   exp: (a, b) => (a.exp_min ?? 99) - (b.exp_min ?? 99) || newest(a, b),
 };
+// These two are worked out per search, on top of an order that is ready.
+const BASE_ORDER = { relevance: 'new', match: 'early' };
 /** Every row in one order, sorted once for each index: a search filters it and never sorts. */
 function ordered(idx, sort) {
   if (!idx.orders[sort]) idx.orders[sort] = idx.rows.slice().sort(SORTS[sort]);
@@ -370,6 +374,22 @@ function relevance(r, f) {
     if (r.skills.some((x) => x.name.toLowerCase() === w || x.id === w)) s += 2;
   }
   return s;
+}
+
+/**
+ * Best match for the skills a member says they know: the share of the asked
+ * skills they have, counted over at least four so a posting that names one
+ * skill does not beat one that names six and matches five. The rows come in
+ * the "early" order, which stays between equals (the sort is stable).
+ */
+function byMatch(rows, f) {
+  const have = new Set(f.have);
+  const score = (r) => {
+    let n = 0;
+    for (const s of r.skills) if (have.has(s.id)) n++;
+    return n / Math.max(4, r.skills.length);
+  };
+  return rows.map((r) => [score(r), r]).sort((a, b) => b[0] - a[0]).map((x) => x[1]);
 }
 
 /** Counts of each value `keysOf` gives (one value, or a list of them) over several lists of rows. */
@@ -492,7 +512,9 @@ function payText(r) {
   };
   const a = fmt(r.pay_min);
   const b = fmt(r.pay_max);
-  return `${a && b && a !== b ? `${a}–${b}` : a || b}${per}`;
+  // Only a top figure: say so, so "up to 10 LPA" never reads as a fixed pay. A
+  // single stated figure is stored as pay_min alone, so it is shown as it is.
+  return `${a && b ? (a === b ? a : `${a}–${b}`) : b ? `Up to ${b}` : a}${per}`;
 }
 
 /** The light form of an opening sent to the feed. */
@@ -517,7 +539,7 @@ function card(r) {
     lastChecked: r.last_checked,
     closesAt: r.closes_at,
     updated: r.version > 1,
-    skills: r.skills.slice(0, 8).map((s) => s.name),
+    skills: r.skills.map((s) => s.name),
     trust: r.trust,
     own: r.tier <= 2,
     source: r.source_id,
@@ -547,12 +569,15 @@ async function search(query = {}, { limit = 30, offset = 0, withFacets = true } 
   const f = parseFilters(query);
   const lim = Math.max(1, Math.min(100, Number(limit) || 30));
   const off = Math.max(0, Number(offset) || 0);
-  const { sort, ...choice } = f;
+  // Everything that changes an answer is in its key; the counts do not depend on the order.
+  const { sort, have, ...choice } = f;
   const filterKey = JSON.stringify(choice);
-  return kept(idx.answers, `${sort}|${lim}|${off}|${withFacets}|${filterKey}`, ANSWERS_MAX, () => {
+  const listKey = `${sort}|${have.join()}|${filterKey}`;
+  return kept(idx.answers, `${lim}|${off}|${withFacets}|${listKey}`, ANSWERS_MAX, () => {
     let split = null;
-    const hits = kept(idx.lists, `${sort}|${filterKey}`, LISTS_MAX, () => {
-      split = sortByFailure(ordered(idx, sort === 'relevance' ? 'new' : sort), f);
+    const hits = kept(idx.lists, listKey, LISTS_MAX, () => {
+      split = sortByFailure(ordered(idx, BASE_ORDER[sort] || sort), f);
+      if (sort === 'match') return byMatch(split.pass, f);
       if (sort !== 'relevance' || !f.q) return split.pass;
       return split.pass.map((r) => [relevance(r, f), r]).sort((a, b) => b[0] - a[0] || b[1].when - a[1].when).map((x) => x[1]);
     });
@@ -565,18 +590,31 @@ async function search(query = {}, { limit = 30, offset = 0, withFacets = true } 
   });
 }
 
-/** Openings like this one, for its own page: the same company first, then the same field and level; newest first. */
-async function similar(o, n = 6) {
-  const { rows, byCompany, orders } = await index();
-  const out = (byCompany.get(o.company_id) || []).filter((r) => r.id !== o.id).slice(0, n);
-  if (out.length < n) {
-    for (const r of orders.new || rows) {
-      if (r.company_id === o.company_id || r.id === o.id) continue;
-      if (r.field === o.field && r.level === o.level && r.in_india === o.in_india) out.push(r);
-      if (out.length >= n) break;
+/**
+ * Up to four more at the same company and up to five like it elsewhere (same
+ * field, closest level, most skills in common; one per company), so a big
+ * employer never crowds out the rest. Kept for each opening like any answer.
+ */
+async function similar(o) {
+  const idx = await index();
+  return kept(idx.answers, `similar|${o.id}|${o.version}`, ANSWERS_MAX, () => {
+    let asked = [];
+    try { asked = JSON.parse(o.skills || '[]'); } catch { /* stored by us; empty on damage */ }
+    const skills = new Set(asked.map((s) => s.id));
+    const common = (r) => r.skills.reduce((n, s) => n + (skills.has(s.id) ? 1 : 0), 0);
+    const score = (r, shared) => shared + (r.level === o.level ? 3 : 0) + (r.type === o.type ? 1 : 0);
+    const best = (a, b) => b[0] - a[0] || b[1].when - a[1].when;
+    const same = (idx.byCompany.get(o.company_id) || []).filter((r) => r.id !== o.id).map((r) => [score(r, common(r)), r]);
+    const like = [];
+    for (const r of idx.rows) {
+      if (r.field !== o.field || r.in_india !== o.in_india || r.company_id === o.company_id) continue;
+      const shared = common(r);
+      if (r.level === o.level || shared >= 2) like.push([score(r, shared), r]);
     }
-  }
-  return out.map(card);
+    const seen = new Set();
+    const spread = like.sort(best).filter(([, r]) => !seen.has(r.company_id) && seen.add(r.company_id));
+    return [...same.sort(best).slice(0, 4), ...spread.slice(0, 5)].map(([, r]) => card(r));
+  });
 }
 
 /** Work a page needs from the whole index, done once for each index: `make(idx)` under a name. */

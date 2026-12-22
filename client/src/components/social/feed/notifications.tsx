@@ -1,7 +1,7 @@
 import { useCallback, useEffect, useState } from 'react'
 import { Link } from 'react-router-dom'
 import { motion } from 'motion/react'
-import { AlarmClock, AtSign, Check, CircleCheckBig, Heart, MessageCircle, PhoneMissed, Quote, Radio, Repeat2, Reply, Swords, UserCheck, UserPlus } from 'lucide-react'
+import { AlarmClock, AtSign, BriefcaseBusiness, Check, CircleCheckBig, Heart, MessageCircle, PhoneMissed, Quote, Radio, Repeat2, Reply, Swords, UserCheck, UserPlus } from 'lucide-react'
 import { Avatar, Button, Card, EmptyState, ErrorState, Skeleton, useToast } from '@/components/ui'
 import { api } from '@/lib/api'
 import { useSocket } from '@/lib/socket'
@@ -27,6 +27,7 @@ export const NOTIF_META: Record<NotificationType, { icon: typeof Heart; cls: str
   room_invite: { icon: Radio, cls: 'bg-accent-brand/12 text-accent-brand', verb: () => 'invited you to a live room' },
   missed_call: { icon: PhoneMissed, cls: 'bg-state-error/12 text-state-error', verb: () => 'called you' },
   reminder: { icon: AlarmClock, cls: 'bg-state-warning/12 text-state-warning', verb: () => 'asked to be reminded about' },
+  job_alert: { icon: BriefcaseBusiness, cls: 'bg-accent-brand/12 text-accent-brand', verb: () => 'asked to hear about' },
 }
 
 /** "Ana", "Ana and Ben", "Ana and 3 others" */
