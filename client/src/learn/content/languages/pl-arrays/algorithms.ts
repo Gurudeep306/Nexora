@@ -62,18 +62,18 @@ export const bounds: Algorithm = {
   id: 'pl-arr-bounds',
   title: 'Asking for an item that is not there',
   blurb: 'Memory goes on after the array. What happens there depends on the language.',
-  legend: { active: 'the item asked for', removed: 'not part of a' },
-  inputs: [{ name: 'i', label: 'i', type: 'number', default: '5', min: -1, max: 7 }],
-  random: () => ({ i: String([-1, 4, 5, 7][rint(0, 3)]) }),
+  legend: { active: 'the item asked for', removed: 'not part of a', window: 'a' },
+  inputs: [{ name: 'i', label: 'i', type: 'number', default: '5', min: -1, max: 5 }],
+  random: () => ({ i: String([-1, 0, 4, 5][rint(0, 3)]) }),
   code: {},
   run: (inp, lang = 'python') => {
     const a = [3, 1, 4, 1, 5]
     const n = a.length
-    const i = num(inp.i, 5, -1, 7)
+    const i = num(inp.i, 5, -1, 5)
     const size = sizeIn(lang)
     const unchecked = lang === 'c' || lang === 'cpp'
     return trace((t) => {
-      const M = t.array('memory', ['?', ...a, '?', '?', '?'], { label: 'memory', index: false, address: { base: 1000 - size, size } })
+      const M = t.array('memory', ['?', ...a, '?'], { index: false, address: { base: 1000 - size, size } })
       M.range([{ from: 1, to: n, role: 'window', label: 'a' }])
       t.step('start', 'a has 5 items, at positions 0 to 4. Around it lies memory that is not part of a.')
       const inside = i >= 0 && i < n
@@ -115,7 +115,7 @@ export const insert: Algorithm = {
   id: 'pl-arr-insert',
   title: 'Making room in the middle',
   blurb: 'The items stay side by side, so everything after the new one first moves one place right.',
-  legend: { active: 'moving, or just put in', done: 'never moved' },
+  legend: { active: 'moving, or just put in', done: 'never moved', dim: 'free' },
   inputs: [
     { name: 'a', label: 'xs', type: 'array', default: '10 20 30 40', maxLen: 7 },
     { name: 'at', label: 'Insert at', type: 'number', default: '1', min: 0, max: 7 },
@@ -130,26 +130,25 @@ export const insert: Algorithm = {
     const n = a.length
     const at = num(inp.at, 1, 0, n)
     return trace((t) => {
-      const A = t.array('xs', a, { label: 'xs', capacity: n + 1 })
-      const paint = (hot?: number) => {
+      const A = t.array('xs', [...a, ''], { label: 'xs' })
+      const paint = (hot?: number, gap?: number) => {
         A.clear()
         for (let k = 0; k < at; k++) A.role(k, 'done')
+        if (gap !== undefined) A.role(gap, 'dim')
         if (hot !== undefined) A.role(hot, 'active')
       }
-      A.ptr('here', Math.min(at, n - 1))
-      if (at === n) A.ptr('here', null)
+      A.role(n, 'dim').ptr('here', at)
       t.step('start', `Put 15 at position ${at}. There is one free place, at the end.`, { moved: 0 })
       let moved = 0
       for (let j = n - 1; j >= at; j--) {
         A.move(j + 1, j)
+        A.set(j, '')
         moved++
-        paint(j + 1)
+        paint(j + 1, j)
         t.step('shift', moved === 1 ? `Start from the end: ${a[j]} moves one place right.` : `Then ${a[j]}.`, { moved })
       }
-      if (at === n) A.push(15)
-      else A.set(at, 15)
+      A.set(at, 15)
       paint(at)
-      A.ptr('here', at)
       t.step('put', `Position ${at} is free. Put 15 in it.`, { moved })
       paint()
       A.ptr('here', null)
@@ -167,7 +166,7 @@ export const grow: Algorithm = {
   id: 'pl-arr-grow',
   title: 'A full list moves house',
   blurb: 'No free place left: get a bigger block, copy everything over, give the old block back.',
-  legend: { active: 'just added', dim: 'in the old block' },
+  legend: { active: 'just added', dim: 'free, or left behind' },
   inputs: [{ name: 'n', label: 'Items to add', type: 'number', default: '6', min: 1, max: 10 }],
   random: () => ({ n: String(rint(5, 10)) }),
   code: {},
@@ -176,34 +175,48 @@ export const grow: Algorithm = {
     const size = sizeIn(lang)
     return trace((t) => {
       let cap = 4
-      let base = 1000
-      let block = 1
-      let A = t.array('block1', [], { label: 'xs', capacity: cap, address: { base, size } })
+      let len = 0
       let copied = 0
-      const vars = () => ({ length: A.length, capacity: cap, copied })
+      let blocks = 0
+      const block = (label?: string) => {
+        blocks++
+        return t.array(`block${blocks}`, Array.from({ length: cap }, () => ''), { label, address: { base: 1000 * blocks, size } })
+      }
+      let A = block('xs')
+      /** The free places are drawn as empty dashed ones. */
+      const paint = (hot?: number) => {
+        A.clear()
+        for (let k = len; k < cap; k++) A.role(k, 'dim')
+        if (hot !== undefined) A.role(hot, 'active')
+      }
+      const vars = () => ({ length: len, capacity: cap, copied })
+      paint()
       t.step('start', 'An empty list with room for 4.', vars())
       for (let x = 1; x <= n; x++) {
-        A.clear()
-        if (A.length === cap) {
+        if (len === cap) {
+          paint()
           t.step('full', `Add ${x}? The block is full, and the memory after it may belong to something else.`, vars())
           const old = A
           cap = nextSize(cap, lang)
-          base += 1000
-          A = t.array(`block${++block}`, [], { label: 'a bigger block', capacity: cap, address: { base, size } })
+          A = block()
+          for (let k = 0; k < cap; k++) A.role(k, 'dim')
           t.step('bigger', `So get a new block somewhere else, with room for ${cap}.${lang === 'js' ? ' (The engine picks the size. Here it doubles.)' : ''}`, vars())
-          for (const v of old.values()) A.push(v ?? null)
-          for (let k = 0; k < old.length; k++) old.role(k, 'dim')
-          copied += old.length
-          t.step('copy', `Copy all ${old.length} items across. This is the slow part.`, vars())
+          for (let k = 0; k < len; k++) {
+            A.set(k, old.get(k) ?? '')
+            old.role(k, 'dim')
+          }
+          paint()
+          copied += len
+          t.step('copy', `Copy all ${len} items across. This is the slow part.`, vars())
           t.drop(old)
           A.opts.label = 'xs'
           t.step('free', 'Give the old block back. The list has moved: its items live at new addresses.', vars())
         }
-        A.push(x)
-        A.role(A.length - 1, 'active')
+        A.set(len++, x)
+        paint(len - 1)
         t.step('push', `Add ${x} in the next free place.`, vars())
       }
-      A.clear()
+      paint()
       t.step('after', copied ? `${items(n)} added, ${copied} copied. The bigger the list, the rarer the moves.` : `${items(n)} added, and nothing had to move yet.`, vars())
     })
   },

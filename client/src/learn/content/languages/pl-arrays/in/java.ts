@@ -15,12 +15,12 @@ int[] a = {3, 1, 4, 1, 5};        // @start
 System.out.println(a[i]);         // @ask,read,stop
 `,
     'pl-arr-insert': prog`
-List<Integer> xs = new ArrayList<>(List.of(10, 20, 30, 40)); // @start
+// xs is 10, 20, 30, 40                @start
 xs.add(at, 15);                   // @shift,put
 System.out.println(xs);           // @after
 `,
     'pl-arr-grow': prog`
-List<Integer> xs = new ArrayList<>(4); // @start
+var xs = new ArrayList<Integer>(4); // @start
 for (int x = 1; x <= n; x++) {
     // full? a bigger block          @full,bigger,copy,free
     xs.add(x);                    // @push
