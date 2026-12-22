@@ -8,7 +8,7 @@ import { EPS, targets, type Machine } from '../automata/machine.ts'
 import { make } from '../automata/families.ts'
 import { MAX_INPUT } from '../automata/spec.ts'
 import { merging, tellApart, type Op, type Writer } from './rules.ts'
-import { adderStory, changeStory, complementStory, convertStory, guessStory, insideStory, joinStory, listStory, mergeStory, minimiseStory, minimiseWriterStory, pairStory, productStory, setsStory, sizesStory, sameBothWays, subsetStory, substringStory, swapStory, togetherStory, treeStory, versusStory, windowStory, type Change, type Guess, type Join, type Story } from './story.ts'
+import { adderStory, changeStory, complementStory, convertStory, equalStory, guessStory, insideStory, joinStory, listStory, mergeStory, minimiseStory, minimiseWriterStory, pairStory, pairTableStory, productStory, removeStory, reverseStory, setsStory, sizesStory, sameBothWays, subsetStory, substringStory, swapStory, togetherStory, treeStory, versusStory, windowStory, writesStory, type Change, type Guess, type Join, type Story } from './story.ts'
 
 export interface Named {
   name: string
@@ -22,7 +22,10 @@ interface Base {
 }
 export type ConstructSpec = Base &
   (
-    | { kind: 'sets' | 'tree' | 'swap' | 'merge' | 'subset' | 'minimise' | 'sizes'; machines: Named[] }
+    | { kind: 'sets' | 'tree' | 'swap' | 'merge' | 'subset' | 'minimise' | 'sizes' | 'reverse' | 'remove-eps' | 'pair-table'; machines: Named[] }
+    /** The first machine is compared with each of the others in turn. */
+    | { kind: 'equal'; machines: Named[] }
+    | { kind: 'writes'; writers: { name: string; writer: Writer; says: string; number?: boolean }[] }
     | { kind: 'versus' | 'inside'; machines: [Named, Named] }
     | { kind: 'product' | 'together'; machines: [Named, Named]; op: Op }
     | { kind: 'guess'; alphabet: string[]; guess: Guess }
@@ -110,14 +113,22 @@ export function tell(s: ConstructSpec, k: Knobs): Story {
     case 'change': return changeStory(s.machines[k.pick].machine, k.mode as Change, s.w, s.machines[k.pick].name)
     case 'minimise-writer': return minimiseWriterStory(s.writer)
     case 'convert': return convertStory(s.writer, k.mode as 'to-moore' | 'to-mealy', k.word)
+    case 'remove-eps': return removeStory(s.machines[k.pick].machine)
+    case 'reverse': return reverseStory(s.machines[k.pick].machine, s.machines[k.pick].name, s.tries!)
+    case 'equal': return equalStory(s.machines[0], s.machines[k.pick + 1])
+    case 'pair-table': return pairTableStory(s.machines[k.pick].machine)
+    case 'writes': {
+      const w = s.writers[k.pick]
+      return writesStory(w.writer, w.says, !!w.number, k.word)
+    }
     case 'adder': return adderStory(k.a, k.b)
     default: throw new Error(`${s.kind} is not a story`)
   }
 }
 
 /** Kinds that read a string the reader may type. */
-export const READS: Kind[] = ['sets', 'tree', 'versus', 'swap', 'merge', 'window', 'together', 'convert']
-export const alphabetOf = (s: ConstructSpec): string[] => ('machines' in s ? s.machines[0].machine.alphabet : 'writer' in s ? s.writer.alphabet : 'alphabet' in s ? s.alphabet : ['0', '1'])
+export const READS: Kind[] = ['sets', 'tree', 'versus', 'swap', 'merge', 'window', 'together', 'convert', 'writes']
+export const alphabetOf = (s: ConstructSpec): string[] => ('machines' in s ? s.machines[0].machine.alphabet : 'writer' in s ? s.writer.alphabet : 'writers' in s ? s.writers[0].writer.alphabet : 'alphabet' in s ? s.alphabet : ['0', '1'])
 
 /** The button that finds a telling string by itself: its words, and the string (null when there is none). */
 export function finder(s: ConstructSpec, k: Knobs): { label: string; none: string; find: () => string | null } | null {
@@ -130,7 +141,7 @@ export function finder(s: ConstructSpec, k: Knobs): { label: string; none: strin
 /* ── Checking a file ─────────────────────────────────────────────────── */
 
 const isStr = (v: unknown, max: number) => typeof v === 'string' && v.trim().length > 0 && v.length <= max
-const DFA_ONLY: Kind[] = ['product', 'together', 'inside', 'minimise', 'pair', 'change', 'merge']
+const DFA_ONLY: Kind[] = ['product', 'together', 'inside', 'minimise', 'pair', 'change', 'merge', 'equal', 'pair-table']
 
 function machineProblems(m: Machine, dfa: boolean): string[] {
   if (!Array.isArray(m?.alphabet) || !Array.isArray(m.states) || !m.delta) return ['a machine needs alphabet, states and delta']
@@ -153,7 +164,7 @@ function machineProblems(m: Machine, dfa: boolean): string[] {
 const FIELDS: Record<Kind, string[]> = {
   sets: ['machines'], tree: ['machines'], swap: ['machines'], merge: ['machines'], subset: ['machines'], minimise: ['machines'], sizes: ['machines'], versus: ['machines'], inside: ['machines'],
   product: ['machines', 'op'], together: ['machines', 'op'], guess: ['alphabet', 'guess'], substrings: ['alphabet', 'w'], list: ['machines'], join: ['machines', 'op'], window: ['alphabet', 'sym', 'k'],
-  complement: ['machines', 'says', 'deadAt'], pair: ['machines', 'pair'], change: ['machines', 'how', 'w'], 'minimise-writer': ['writer'], convert: ['writer'], adder: ['a', 'b'], 'make-nfa': ['ask', 'machines', 'most'], 'make-writer': ['ask', 'writer'],
+  complement: ['machines', 'says', 'deadAt'], pair: ['machines', 'pair'], change: ['machines', 'how', 'w'], 'minimise-writer': ['writer'], convert: ['writer'], adder: ['a', 'b'], 'make-nfa': ['ask', 'machines', 'most'], 'make-writer': ['ask', 'writer'], 'remove-eps': ['machines'], reverse: ['machines'], equal: ['machines'], 'pair-table': ['machines'], writes: ['writers'],
 }
 
 /** Every kind of construction, for the list in motion/figures.ts. */
@@ -181,8 +192,10 @@ export function constructProblems(v: unknown): string[] {
     if (['versus', 'inside', 'product', 'together', 'join'].includes(s.kind) && s.machines.length !== 2) out.push('this figure needs two machines')
     if (s.kind === 'tree' && s.machines.some((m) => m.machine.states.some((q) => targets(m.machine, q.id, EPS).length))) out.push('a tree of runs is for machines without ε')
   }
-  if ((READS.includes(s.kind) || s.kind === 'join' || s.kind === 'complement') && !s.tries?.length) out.push('tries is required')
+  if ((READS.includes(s.kind) || s.kind === 'join' || s.kind === 'complement' || s.kind === 'reverse') && !s.tries?.length) out.push('tries is required')
   for (const w of s.tries ?? []) if (w.length > MAX_INPUT || [...w].some((c) => !alphabetOf(s).includes(c))) out.push(`the string "${w}" is not over the alphabet, or is longer than ${MAX_INPUT}`)
+  if (s.kind === 'equal' && s.machines.length < 2) out.push('this figure needs a machine to compare with')
+  if (s.kind === 'writes') for (const w of s.writers) if (!isStr(w.name, 40) || !isStr(w.says, 260)) out.push('every writer needs a name (40) and says (260)')
   if (out.length || s.kind.startsWith('make-')) return out
   for (const k of everyKnob(s)) {
     const story = tell(s, k)
@@ -192,10 +205,14 @@ export function constructProblems(v: unknown): string[] {
   return [...new Set(out)]
 }
 
+/** The names on the row of buttons that chooses a machine, or none. */
+export const choices = (s: ConstructSpec): string[] =>
+  s.kind === 'writes' ? s.writers.map((w) => w.name) : s.kind === 'equal' ? s.machines.slice(1).map((m) => m.name) : 'machines' in s && !['versus', 'inside', 'product', 'together', 'join'].includes(s.kind) ? s.machines.map((m) => m.name) : []
+
 /** Every setting a reader can reach with buttons, on the offered strings (typed strings and patterns are tested apart). */
 export function everyKnob(s: ConstructSpec): Knobs[] {
   const base = firstKnobs(s)
-  const picks = 'machines' in s && !['versus', 'inside', 'product', 'together', 'join'].includes(s.kind) ? s.machines.map((_, i) => i) : [0]
+  const picks = choices(s).length ? choices(s).map((_, i) => i) : [0]
   const modes = MODES[s.kind]?.map(([m]) => m) ?? ['']
   const words = READS.includes(s.kind) ? s.tries! : [base.word]
   const ks = s.kind === 'window' ? [1, 2, 3] : [1]

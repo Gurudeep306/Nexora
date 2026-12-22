@@ -67,6 +67,8 @@ ends_b = fsm("ab", "y", "x a>x b>y | y a>x b>y", line(2, 1.6))
 has_ab = fsm("ab", "2", "0 a>1 b>0 | 1 a>1 b>2 | 2 a>2 b>2", line(3))
 end_ab = fsm("ab", "z", "x a>y b>x | y a>y b>z | z a>y b>x", line(3))
 
+PAIRS = fsm("ab", "E", "A a>D b>B | B a>D b>A | C a>E b>B | D a>D b>C | E a>A b>C", [(0, 0.65), (1.4, 0), (1.4, 1.35), (2.8, 0), (2.8, 1.35)])
+
 F = {}
 
 # ── Lesson 1 ──
@@ -134,6 +136,33 @@ F["toc-03-adder"] = dict(kind="adder", title="Add with one bit of memory", hint=
 F["toc-03-tokens-merge"] = dict(kind="merge", title="Bring every token together", hint="Tokens that meet stay together for ever.", tries=["0", "11", "010"], machines=[named("Unknown start", fsm("01", "", "A 0>B 1>A | B 0>C 1>A | C 0>C 1>D | D 0>B 1>D", [(0, 0), (1.4, 0), (2.8, 0), (1.4, 1.35)]))])
 F["toc-03-convert"] = dict(kind="convert", title="Move the output", hint="Mealy writes on the arrow. Moore writes in the state, so it also writes at the start.", tries=["0110", "1111", "10"], writer=writer("p 0>p/0 1>q/0 | q 0>p/0 1>q/1", line(2, 1.7)))
 F["toc-03-try-writer"] = dict(kind="make-writer", title="Build it yourself", ask="Build a Mealy machine that writes 1 exactly when this bit differs from the bit before it. For the first bit it writes 0.", hint="Z remembers a 0, O remembers a 1, and S has read nothing.", writer=writer("S 0>Z/0 1>O/0 | Z 0>Z/0 1>O/1 | O 0>Z/1 1>O/0", [(0, 0.65), (1.5, 0), (1.5, 1.35)]))
+
+# ── Second pass: ε removed, a machine reversed, equality, the pair table, reading a writer ──
+F["toc-03-remove-eps"] = dict(kind="remove-eps", title="Take the ε-arrows out", hint="Same states before and after. Each row says where one symbol can lead.", machines=[named("One free move", fsm("ab", "r", "p a>q | q b>q ε>r | r b>p", TRI)), named("a*b*", fsm("ab", "q", "p a>p ε>q | q b>q", line(2, 1.5)))])
+F["toc-03-reverse"] = dict(
+    kind="reverse",
+    title="Read the machine backwards",
+    hint="Every arrow turns round. Watch how many states the reverse needs.",
+    tries=["aba", "bba", "aab", "b"],
+    machines=[
+        named("third symbol is a", fsm("ab", "3", "0 a>1 b>1 | 1 a>2 b>2 | 2 a>3 | 3 a>3 b>3", line(4))),
+        named("starts with ab", fsm("ab", "2", "0 a>1 | 1 b>2 | 2 a>2 b>2", line(3))),
+        named("a⁺ or one b", fsm("ab", "q r", "p a>q b>r | q a>q | r", [(0, 0.65), (1.4, 0), (1.4, 1.35)])),
+    ],
+)
+F["toc-03-equal"] = dict(kind="equal", title="Same language or not?", hint="Pairs, shortest string first. One pair with different answers settles it.", machines=[named("M", even_a), named("N1", fsm("ab", "0 2", "0 a>1 b>0 | 1 a>2 b>1 | 2 a>1 b>2", line(3))), named("N2", fsm("ab", "0 2", "0 a>1 b>0 | 1 a>2 b>1 | 2 a>0 b>2", TRI))])
+F["toc-03-pair-table"] = dict(kind="pair-table", title="Mark the pairs that differ", hint="The number in a box is the round that marked it. Boxes left empty merge.", machines=[named("DFA", PAIRS)])
+F["toc-03-writes"] = {
+    "kind": "writes",
+    "title": "What is this machine for?",
+    "hint": "An arrow 1/0 means: read 1, write 0. Follow one string and name the memory of each state.",
+    "tries": ["0011", "10101", "0110"],
+    "writers": [
+        {"name": "A number, last bit first", "writer": writer("B 0>B/1 1>D/0 | D 0>D/0 1>D/1", line(2, 1.7)), "says": "B turns 0 into 1 until it meets the first 1, which becomes 0. From then on D copies. That is how you subtract 1: B means “still borrowing”.", "number": True},
+        {"name": "A pattern", "writer": writer("S 0>S/0 1>A/0 | A 0>B/0 1>A/0 | B 0>S/0 1>A/1", TRI), "says": "It writes 1 exactly when the last three bits are 101. A means “seen 1” and B “seen 10”. After a match it goes to A, so two matches may share a 1."},
+        {"name": "A memory", "writer": writer("Z 0>Z/0 1>O/0 | O 0>Z/1 1>O/1", line(2, 1.7)), "says": "The state is the last bit read, and every arrow writes that bit. So the machine repeats its input one step late."},
+    ],
+}
 
 # The two table challenges use the DFA chapter's own figure.
 F["toc-03-try-product"] = dict(title="Build it yourself", tabs=[], machine=fsm("ab", "eb", "e a>o b>eb | o a>e b>ob | eb a>o b>eb | ob a>e b>ob", SQUARE), challenge=dict(ask="Build the smallest DFA over {a, b} for: an even number of a’s and the last symbol is b.", hint="Remember two things at once: even or odd, and whether the last symbol was b."))
