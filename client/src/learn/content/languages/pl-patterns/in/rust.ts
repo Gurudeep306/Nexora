@@ -1,0 +1,481 @@
+import type { LangPack } from '../../pack'
+import { prog } from '../../prog'
+
+/** Nested loops and patterns, in Rust. */
+const pack: LangPack = {
+  lang: 'rust',
+  animations: {
+    'pl-pat-rect': prog`
+for _ in 1..=rows { // @start,row
+    for _ in 1..=cols { // @again
+        print!("*"); // @cell
+    }
+    println!(); // @line,done
+}
+`,
+    'pl-pat-triangle': prog`
+for r in 1..=n { // @start,row
+    for _ in 1..=r { // @again
+        print!("*"); // @cell
+    }
+    println!(); // @line,done
+}
+`,
+    'pl-pat-pyramid': prog`
+for r in 1..=n { // @start,row
+    for _ in 1..=n - r {
+        print!(" "); // @space
+    }
+    for _ in 1..=2 * r - 1 {
+        print!("*"); // @star
+    }
+    println!(); // @line,done
+}
+`,
+    'pl-pat-numbers': prog`
+for r in 1..=n { // @start,row
+    for c in 1..=n {
+        print!("{:4}", r * c); // @cell
+    }
+    println!(); // @line,done
+}
+`,
+    'pl-pat-frame': prog`
+for r in 1..=n { // @start
+    for c in 1..=n {
+        if r == 1 || r == n || c == 1 || c == n { // @ask
+            print!("*"); // @star
+        } else {
+            print!(" "); // @space
+        }
+    }
+    println!(); // @line,done
+}
+`,
+  },
+  syntax: {
+    put: [['print!', 'print without ln: stay on this line'], '(', ['"*"', 'what to print'], ');'],
+    upto: ['for ', ['c', 'the column'], ' in ', ['1', 'where it starts'], ['..=', 'up to and including'], ['r', 'the last column is the row number'], ' {'],
+    spaces: ['for ', ['c', 'the column'], ' in ', ['1', 'where it starts'], ['..=', 'up to and including'], ['n - r', 'fewer spaces on every row'], ' {'],
+    width: ['print!("', ['{:4}', 'a value goes here, in 4 places'], '", ', ['r * c', 'row times column'], ');'],
+    edges: [['r == 1', 'the top row'], ' ', ['||', 'one yes is enough'], ' ', ['r == n', 'the bottom row'], ' || ', ['c == 1', 'the left column'], ' || ', ['c == n', 'the right column']],
+  },
+  bridge: {
+    nest: {
+      code: prog`
+for _ in 1..=3 {
+    for _ in 1..=5 {
+        print!("*");
+    }
+    println!();
+}`,
+      rows: {
+        stay: { code: 'print!("*");', look: 'print!("*");' },
+        end: { code: 'println!();', look: 'println!();' },
+      },
+    },
+    upto: {
+      code: prog`
+for r in 1..=n {
+    for _ in 1..=r {
+        print!("*");
+    }
+    println!();
+}`,
+      rows: {
+        last: { code: '1..=r', look: 'rust', note: 'The = makes it include r. 1..r stops one before.' },
+      },
+    },
+    repeat: {
+      code: 'println!("{}{}", " ".repeat(n - r), "*".repeat(r));',
+      rows: {
+        many: { code: '"*".repeat(r)', look: '.repeat', note: 'r has to be a usize, the type for sizes.' },
+      },
+    },
+    width: {
+      code: prog`
+for r in 1..=n {
+    for c in 1..=n {
+        print!("{:4}", r * c);
+    }
+    println!();
+}`,
+      rows: {
+        four: { code: '{:4}', look: '{:4}' },
+      },
+    },
+    edges: {
+      code: prog`
+if r == 1 || r == n || c == 1 || c == n {
+    print!("*");
+} else {
+    print!(" ");
+}`,
+      rows: {
+        any: { code: 'r == 1 || r == n', look: '== ||' },
+      },
+    },
+  },
+  labs: {
+    rect: {
+      code: prog`
+fn main() {
+    for _ in 1..=2 {
+        for _ in 1..=4 {
+            print!("*");
+        }
+        println!();
+    }
+}
+`,
+      out: '****\n****\n',
+    },
+    down: {
+      code: prog`
+fn main() {
+    for r in 1..=3 {
+        for _ in r..=3 {
+            print!("*");
+        }
+        println!();
+    }
+}
+`,
+      out: '***\n**\n*\n',
+    },
+    lean: {
+      code: prog`
+fn main() {
+    let n = 3;
+    for r in 1..=n {
+        for _ in 1..=n - r {
+            print!(" ");
+        }
+        for _ in 1..=r {
+            print!("*");
+        }
+        println!();
+    }
+}
+`,
+      out: '  *\n **\n***\n',
+    },
+    digits: {
+      code: prog`
+fn main() {
+    for r in 1..=3 {
+        for c in 1..=r {
+            print!("{c}");
+        }
+        println!();
+    }
+}
+`,
+      out: '1\n12\n123\n',
+    },
+    count: {
+      code: prog`
+fn main() {
+    let n = 4;
+    for r in 1..=n {
+        for c in 1..=n {
+            if r == 1 || r == n || c == 1 || c == n {
+                print!("*");
+            } else {
+                print!(" ");
+            }
+        }
+        println!();
+    }
+}
+`,
+      out: '****\n*  *\n*  *\n****\n',
+    },
+  },
+  breaks: {
+    newline: {
+      kind: 'wrong',
+      code: prog`
+fn main() {
+    for _ in 1..=2 {
+        for _ in 1..=3 {
+            print!("*");
+            println!();
+        }
+    }
+}
+`,
+      shows: prog`
+*
+*
+*
+*
+*
+*`,
+      why: 'The line ends after every star, because that line stands inside the inner loop. It belongs after it.',
+      fix: prog`
+fn main() {
+    for _ in 1..=2 {
+        for _ in 1..=3 {
+            print!("*");
+        }
+        println!();
+    }
+}
+`,
+      out: '***\n***\n',
+    },
+    zero: {
+      kind: 'wrong',
+      code: prog`
+fn main() {
+    for r in 0..3 {
+        for _ in 0..r {
+            print!("*");
+        }
+        println!();
+    }
+}
+`,
+      shows: prog`
+
+*
+**`,
+      why: 'Counting from 0 makes the first row 0 stars long. Start the rows at 1, or print r + 1 stars.',
+      fix: prog`
+fn main() {
+    for r in 1..=3 {
+        for _ in 1..=r {
+            print!("*");
+        }
+        println!();
+    }
+}
+`,
+      out: '*\n**\n***\n',
+    },
+    slope: {
+      kind: 'wrong',
+      code: prog`
+fn main() {
+    let n = 3;
+    for r in 1..=n {
+        for _ in 1..=r {
+            print!(" ");
+        }
+        for _ in 1..=r {
+            print!("*");
+        }
+        println!();
+    }
+}
+`,
+      shows: prog`
+ *
+  **
+   ***`,
+      why: 'The spaces grow with the row, so every row is pushed further right. They have to shrink: n - r.',
+      fix: prog`
+fn main() {
+    let n = 3;
+    for r in 1..=n {
+        for _ in 1..=n - r {
+            print!(" ");
+        }
+        for _ in 1..=r {
+            print!("*");
+        }
+        println!();
+    }
+}
+`,
+      out: '  *\n **\n***\n',
+    },
+    columns: {
+      kind: 'wrong',
+      code: prog`
+fn main() {
+    for r in 3..=4 {
+        for c in 1..=4 {
+            print!("{} ", r * c);
+        }
+        println!();
+    }
+}
+`,
+      shows: prog`
+3 6 9 12 
+4 8 12 16`,
+      why: 'Numbers with two digits push the rest along. Give every number the same width.',
+      fix: prog`
+fn main() {
+    for r in 3..=4 {
+        for c in 1..=4 {
+            print!("{:4}", r * c);
+        }
+        println!();
+    }
+}
+`,
+      out: '   3   6   9  12\n   4   8  12  16\n',
+    },
+    corners: {
+      kind: 'wrong',
+      code: prog`
+fn main() {
+    let n = 4;
+    for r in 1..=n {
+        for c in 1..=n {
+            if (r == 1 || r == n) && (c == 1 || c == n) {
+                print!("*");
+            } else {
+                print!(" ");
+            }
+        }
+        println!();
+    }
+}
+`,
+      shows: prog`
+*  *
+    
+    
+*  *`,
+      why: '"And" wants a cell on two edges at once, which only the corners are. One edge is enough: "or".',
+      fix: prog`
+fn main() {
+    let n = 4;
+    for r in 1..=n {
+        for c in 1..=n {
+            if r == 1 || r == n || c == 1 || c == n {
+                print!("*");
+            } else {
+                print!(" ");
+            }
+        }
+        println!();
+    }
+}
+`,
+      out: '****\n*  *\n*  *\n****\n',
+    },
+  },
+  arrange: {
+    triangle: {
+      before: prog`
+use std::io;
+
+fn main() {
+    let mut line = String::new();
+    io::stdin().read_line(&mut line).unwrap();
+    let n: i32 = line.trim().parse().unwrap();`,
+      lines: [
+        '    for r in 1..=n {',
+        '        for _ in 1..={{r|n}} {',
+        '            print!("*");',
+        '        }',
+        '        println!();',
+      ],
+      after: prog`
+    }
+}
+`,
+      out: '*\n**\n***\n',
+    },
+  },
+  makes: {
+    rect: {
+      starter: prog`
+use std::io;
+
+fn main() {
+    let mut line = String::new();
+    io::stdin().read_line(&mut line).unwrap();
+    let mut numbers = line.split_whitespace().map(|n| n.parse::<i32>().unwrap());
+    let rows = numbers.next().unwrap();
+    let cols = numbers.next().unwrap();
+    for _ in 1..=rows {
+        print!("*"); // one star is not a row
+        println!();
+    }
+}
+`,
+    },
+    down: {
+      starter: prog`
+use std::io;
+
+fn main() {
+    let mut line = String::new();
+    io::stdin().read_line(&mut line).unwrap();
+    let n: i32 = line.trim().parse().unwrap();
+    for r in 1..=n {
+        for _ in 1..=r {
+            print!("*");
+        }
+        println!();
+    }
+}
+`,
+    },
+    pyramid: {
+      starter: prog`
+use std::io;
+
+fn main() {
+    let mut line = String::new();
+    io::stdin().read_line(&mut line).unwrap();
+    let n: i32 = line.trim().parse().unwrap();
+    for r in 1..=n {
+        for _ in 1..=n - r {
+            print!(" ");
+        }
+        for _ in 1..=r {
+            print!("*");
+        }
+        println!();
+    }
+}
+`,
+    },
+    table: {
+      starter: prog`
+use std::io;
+
+fn main() {
+    let mut line = String::new();
+    io::stdin().read_line(&mut line).unwrap();
+    let n: i32 = line.trim().parse().unwrap();
+    for _ in 1..=n {
+        for c in 1..=n {
+            print!("{c:4}");
+        }
+        println!();
+    }
+}
+`,
+    },
+    frame: {
+      starter: prog`
+use std::io;
+
+fn main() {
+    let mut line = String::new();
+    io::stdin().read_line(&mut line).unwrap();
+    let n: i32 = line.trim().parse().unwrap();
+    for r in 1..=n {
+        for _ in 1..=n {
+            if r == 1 || r == n {
+                print!("*");
+            } else {
+                print!(" ");
+            }
+        }
+        println!();
+    }
+}
+`,
+    },
+  },
+}
+export default pack
