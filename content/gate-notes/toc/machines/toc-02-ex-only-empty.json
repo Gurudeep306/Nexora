@@ -1,0 +1,52 @@
+{
+ "title": "Accepting, but only once",
+ "hint": "The double ring is left on the first symbol and never entered again.",
+ "tabs": [
+  "run"
+ ],
+ "tries": [
+  "",
+  "0",
+  "10"
+ ],
+ "machine": {
+  "alphabet": [
+   "0",
+   "1"
+  ],
+  "start": "S",
+  "accept": [
+   "S"
+  ],
+  "states": [
+   {
+    "id": "S",
+    "at": [
+     0,
+     0
+    ],
+    "means": "nothing has been read"
+   },
+   {
+    "id": "x",
+    "label": "✕",
+    "at": [
+     1.5,
+     0
+    ],
+    "means": "at least one symbol has been read",
+    "dead": true
+   }
+  ],
+  "delta": {
+   "S": {
+    "0": "x",
+    "1": "x"
+   },
+   "x": {
+    "0": "x",
+    "1": "x"
+   }
+  }
+ }
+}

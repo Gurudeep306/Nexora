@@ -14,7 +14,7 @@ longer lessons. What to teach is in `OUTLINE.md`; who builds what is in `docs/ga
 
 1. A promise in two or three sentences. No history, no "in this lesson".
 2. The one idea, with its first figure.
-3. One `##` section per category in the outline. Every category has the same seven parts, in this order:
+3. One `##` section per category in the outline. Every category has the same eight parts, in this order:
 
 | Part | How it is written | |
 |---|---|---|
@@ -24,6 +24,7 @@ longer lessons. What to teach is in `OUTLINE.md`; who builds what is in `docs/ga
 | The rule | `**Rule:**` one line, when the category has a number (states, length) that GATE asks for | R |
 | The trick | `:::trick`, one or two in every category, written as in §6 | M |
 | One worked example | `:::example`, a twist on the figure, never a copy of a past question. Every step has a `why` | M |
+| More examples | At least three folded `:::example{view="row"}`, easy to GATE level, two or more with their own figure (§5) | M |
 | The questions | Past questions, newest first, then our own practice. All folded to one line | M |
 
 4. Traps sit inside the category where they bite, at most one per category.
@@ -34,9 +35,12 @@ longer lessons. What to teach is in `OUTLINE.md`; who builds what is in `docs/ga
 
 | Limit | Value | |
 |---|---|---|
-| Words in a lesson, without proofs, tricks and folded questions | 1,500 | M |
-| Words in one section, without its tricks | 200 | M |
+| Words in a lesson, without proofs, tricks, folded examples and folded questions | 1,500 | M |
+| Words in one section, without its tricks and folded examples | 200 | M |
 | Tricks in a category | 1 or 2 | M |
+| Folded examples in a category | at least 3: easy, medium and GATE level, in that order | M |
+| Of these, with their own animated figure | at least 2 | M |
+| Words in one folded example | 130 | M |
 | Words in one trick | 75 in a lesson, 90 under a past question | M |
 | Words in one paragraph or list item | 45 | M |
 | Summary | 7 lines | M |
@@ -85,6 +89,41 @@ A category that does not fit is two categories, or has a sentence too many. Cut 
 - Our own questions are new cases, in GATE's words and GATE's types. Mix MCQ, MSQ and NAT as GATE does.
 - Every practice question has a full solution of 2 to 4 steps, the idea in one line, and `common_wrong`: the wrong
   answers students really give, with the reason (M).
+
+### More examples
+
+The open lesson shows one worked example in each category. Everything else a student may want to see is one line
+that opens in place, so the page stays short and holds as many examples as the topic deserves:
+
+```
+::::example{#ex-ends-overlap view="row" level="medium" title="A pattern that overlaps itself" adds="a full match can still be half of the next one" depth="quick"}
+How many states for the strings over $\{a, b\}$ that end with `aa`, and where does the last state go on a?
+
+:::step{why="aaa also ends with aa."}
+From `aa`, reading a keeps the last two symbols `aa`: a loop.
+:::
+
+:::answer
+**3 states**, and the accepting state loops on a.
+:::
+
+:::machine{#fig-ends-overlap spec="toc-02-ends-aa" depth="quick"}
+:::
+::::
+```
+
+- **At least three in every category**, in the order easy, medium, GATE level (M). More is better, while each one is new.
+- **Each teaches something new.** `adds="…"` says what, in one line, and is shown at the end as “New here”. No two in a
+  lesson may add the same (M). Changing the numbers is not a new example. Good reasons for another one: an edge case (ε,
+  one symbol, an empty set), the same words with one word changed, two ideas together, a second method, a case where the
+  usual rule fails, a question asked backwards, a third alphabet symbol.
+- **At least two of them move** (M): a figure of **this** example, built or run with its own machine, tree, tape or stack.
+  Put it in the problem when the question is about the figure. Put it after the `:::answer` when it shows the
+  solution; it then appears with the answer.
+- Steps are revealed one at a time, so write each step as the next thing the student would do.
+- Place them after the trick and before the past questions.
+- **Every answer is worked out by program**, with `@proves("ex-id")` in `_checks/toc/`, the same way as a trick. `finish()`
+  fails while one is missing (M).
 
 ## 6. Tricks
 
