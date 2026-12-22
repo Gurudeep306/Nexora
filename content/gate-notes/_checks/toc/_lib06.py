@@ -145,6 +145,8 @@ def trees(g, w, limit=1000):
             return
         s, rest = rhs[0], rhs[1:]
         tail = sum(least(x) for x in rest)
+        if tail == INF or least(s) == INF:
+            return  # a variable here can never finish
         if not g.is_var(s):
             if i < j and w[i] == s:
                 for r in seq(rest, i + 1, j, open_):

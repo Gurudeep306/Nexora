@@ -5680,7 +5680,7 @@
         }
       ],
       "verification": "Each of B, C, D has at most one + per parenthesis level.",
-      "shortcut": "Count the + signs that stand in one chain, with no bracket between them. A has three. Every other option has at most one. Two or more give a choice. Mark A.\n\n- **Works when:** the grammar writes the brackets around every `*` itself.\n- **Fails when:** the + signs stand on different levels. `id + ((id + id) * id)` has two of them and one tree."
+      "shortcut": "Count the + signs that stand in one chain, with no bracket between them. A has three. Every other option has at most one. Two or more give a choice. Mark A.\n\n- **Works when:** the grammar writes the brackets around every `*` itself.\n- **Fails when:** the + signs stand on different levels. `id + (id + id * id)` has two of them and one tree."
     },
     "it-2005-cs-83-2": {
       "approach": "Parse trees of x₁+x₂+x₃+x₄ under E → E + E correspond to full binary bracketings of 4 operands, counted by the Catalan number C₃.",
