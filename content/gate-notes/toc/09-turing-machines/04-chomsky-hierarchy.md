@@ -59,7 +59,7 @@ What type is $S \to aSBc \mid abc$, $\;cB \to Bc$, $\;bB \to bb$?
 $cB$ has two symbols on the left, so the grammar is not type 2.
 :::
 
-:::step{why="Compare lengths: 1 to 4, 1 to 3, 2 to 2 and 2 to 2."}
+:::step{why="The lengths go from 1 to 4, 1 to 3, 2 to 2 and 2 to 2."}
 No right side is shorter than its left side.
 :::
 
@@ -88,7 +88,7 @@ What type is $S \to aS \mid bA$, $\;A \to b$? What does it generate?
 Type 3.
 :::
 
-:::step{why="Follow the only way through."}
+:::step{why="S adds a’s until it turns into bA, and A can only become b."}
 Some a’s, then b, then b.
 :::
 
@@ -126,7 +126,7 @@ What type is $S \to aSB \mid ab$, $\;aB \to Ba$, $\;bB \to b$?
 Not type 2 or 3.
 :::
 
-:::step{why="Compare lengths rule by rule."}
+:::step{why="This rule makes the string shorter, and type 1 never allows that."}
 bB → b goes from 2 symbols to 1.
 :::
 
@@ -208,7 +208,7 @@ In the grammar for $a^nb^nc^n$ the last rule $bB \to bb$ is replaced by $B \to b
 From aaBcBc, turn both at once: `aabcbc`.
 :::
 
-:::step{why="Or let the second B pass the c first."}
+:::step{why="The second B may also pass the c first, as in the old grammar."}
 `aabbcc`
 :::
 
@@ -227,7 +227,7 @@ The grammar $S \to aSBc \mid aBc$, $\;cB \to Bc$, $\;B \to b$ makes strings with
 Read from the left, there are never more c’s than b’s.
 :::
 
-:::step{why="So b and c behave like opening and closing brackets."}
+:::step{why="The b’s and c’s behave like opening and closing brackets."}
 3 pairs of brackets: 5 ways.
 :::
 
@@ -424,7 +424,7 @@ Which is the smallest class for $\{a^p \mid p$ is prime$\}$?
 The primes have gaps of any size. Not context-free.
 :::
 
-:::step{why="Mark off blocks of d cells on the input itself, for d = 2, 3, …"}
+:::step{why="It marks off blocks of d cells on the input itself, for d = 2, 3, …, and needs no other cells."}
 An LBA can do this.
 :::
 
