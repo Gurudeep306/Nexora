@@ -6,6 +6,7 @@
   level. The address holds kind, collection, search and the open item.
   The rows come from gate/ink/notebook/model.ts (tested).
 */
+import { PageLoading } from '@/components/page/Loading'
 import { useMemo, useState, useSyncExternalStore } from 'react'
 import { Link, useSearchParams } from 'react-router-dom'
 import { Button } from '@/components/sc/button'
@@ -159,7 +160,7 @@ export default function GateNotebookInk() {
           ) : notes.error && !notes.data ? (
             <ErrorRow message="Your notebook couldn't load." onRetry={notes.refetch} />
           ) : loading ? (
-            <p className="nbi-quiet">Loading your notebook…</p>
+            <PageLoading label="Loading your notebook" />
           ) : shown.length === 0 && !query && !collection && !kind ? (
             <section className="nbi-empty" aria-labelledby="nbi-empty-h">
               <h2 id="nbi-empty-h" className="nbi-empty-h">
