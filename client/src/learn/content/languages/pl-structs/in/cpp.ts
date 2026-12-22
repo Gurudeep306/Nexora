@@ -175,7 +175,7 @@ int main() {
 }
 `,
       out: '82\n96\n',
-      ask: { answer: 0, why: 't = s copied every field, so s keeps 82. r is another name for t, which ends at 96.' },
+      ask: { miss: ['', 'That is written into t, a student of its own.', 'Nobody wrote a 0.', 'Nothing is added to s.'], answer: 0, why: 't = s copied every field, so s keeps 82. r is another name for t, which ends at 96.' },
     },
     lists: {
       code: prog`
@@ -544,7 +544,7 @@ Point p{1, 3};
 Point q = p;
 q.x = 9;
 std::cout << p.x << "\n";`, answer: 1, explain: 'q = p copied both fields. The 9 goes into q, and p.x is still 1.' },
-    'rec-cp-fn': { prompt: 'The function `void clear(Student s)` sets the mark of s to 0. The caller passes its record. What is the mark in the caller afterwards?', answer: 1, explain: 'Without an & the function receives a copy. `Student& s` would reach the original.' },
+    'rec-cp-fn': { miss: ['The function changed only what it was given.', '', 'Nothing forbids it.'], prompt: 'The function `void clear(Student s)` sets the mark of s to 0. The caller passes its record. What is the mark in the caller afterwards?', answer: 1, explain: 'Without an & the function receives a copy. `Student& s` would reach the original.' },
   },
 }
 export default pack

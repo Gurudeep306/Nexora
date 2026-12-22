@@ -188,7 +188,7 @@ func main() {
 }
 `,
       out: '82\n96\n',
-      ask: { answer: 0, why: 't := s copied every field, so s keeps 82. The arrow p leads to t, which ends at 96.' },
+      ask: { miss: ['', 'That is written into t, a student of its own.', 'Nobody wrote a 0.', 'Nothing is added to s.'], answer: 0, why: 't := s copied every field, so s keeps 82. The arrow p leads to t, which ends at 96.' },
     },
     lists: {
       code: prog`
@@ -620,7 +620,7 @@ p := Point{1, 3}
 q := p
 q.x = 9
 fmt.Println(p.x)`, answer: 1, explain: 'q := p copied both fields. The 9 goes into q, and p.x is still 1.' },
-    'rec-cp-fn': { answer: 1, explain: 'The function received a copy of the whole struct. To change the original, pass `&s`.' },
+    'rec-cp-fn': { miss: ['The function changed only what it was given.', '', 'Nothing forbids it.'], answer: 1, explain: 'The function received a copy of the whole struct. To change the original, pass `&s`.' },
   },
 }
 export default pack

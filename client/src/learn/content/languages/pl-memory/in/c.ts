@@ -639,7 +639,7 @@ int *a = numbers;
 int *b = a;
 b[0] = 8;
 printf("%d\n", a[0]);` },
-    'mem-obj-copy': { prompt: 'a leads to three numbers, c to a second block of the same size. Which line gives c the same numbers?', options: ['`c = a;`', '`*c = *a;`', '`memcpy(c, a, 3 * sizeof *a);`'], answer: 2, explain: 'c = a copies the address and loses the second block. *c = *a copies only the first number.' },
+    'mem-obj-copy': { miss: ['That copies the address, and the second block is lost.', 'That copies only the first number.', ''], prompt: 'a leads to three numbers, c to a second block of the same size. Which line gives c the same numbers?', options: ['`c = a;`', '`*c = *a;`', '`memcpy(c, a, 3 * sizeof *a);`'], answer: 2, explain: 'c = a copies the address and loses the second block. *c = *a copies only the first number.' },
   },
 }
 export default pack

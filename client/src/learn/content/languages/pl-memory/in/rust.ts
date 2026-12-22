@@ -538,7 +538,7 @@ let a = vec![1, 2, 3];
 let mut b = a.clone();
 b[0] = 8;
 println!("{}", a[0]);`, answer: 1, explain: 'clone makes a second list. The 8 goes into the clone, and a keeps its 1.' },
-    'mem-obj-copy': { options: ['`let b = a;`', '`let b = &a;`', '`let b = a.clone();`'], answer: 2, explain: 'clone copies the numbers into a new block. `b = a` moves the list, and `&a` only borrows it.' },
+    'mem-obj-copy': { miss: ['That moves the list. a can’t be used any more.', 'That only borrows it.', ''], options: ['`let b = a;`', '`let b = &a;`', '`let b = a.clone();`'], answer: 2, explain: 'clone copies the numbers into a new block. `b = a` moves the list, and `&a` only borrows it.' },
   },
 }
 export default pack

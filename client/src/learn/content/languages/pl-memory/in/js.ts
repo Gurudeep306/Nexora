@@ -451,7 +451,7 @@ const a = [1, 2, 3];
 const b = a;
 b[0] = 8;
 console.log(a[0]);` },
-    'mem-obj-copy': { options: ['`const b = a;`', '`const b = [...a];`', '`const b = [a];`'], answer: 1, explain: 'The three dots lay out the numbers of a inside a new array. `[a]` is an array holding the old one.' },
+    'mem-obj-copy': { miss: ['A second name, still one list.', '', 'That is a list with one item: the old list.'], options: ['`const b = a;`', '`const b = [...a];`', '`const b = [a];`'], answer: 1, explain: 'The three dots lay out the numbers of a inside a new array. `[a]` is an array holding the old one.' },
   },
 }
 export default pack

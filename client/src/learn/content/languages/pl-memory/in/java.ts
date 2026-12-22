@@ -596,7 +596,7 @@ int[] a = {1, 2, 3};
 int[] b = a;
 b[0] = 8;
 System.out.println(a[0]);` },
-    'mem-obj-copy': { options: ['`int[] b = a.clone();`', '`int[] b = a;`', '`final int[] b = a;`'], answer: 0, explain: 'clone makes a new array. final only stops b from pointing somewhere else.' },
+    'mem-obj-copy': { miss: ['', 'A second name, still one list.', 'final only stops b from pointing elsewhere.'], options: ['`int[] b = a.clone();`', '`int[] b = a;`', '`final int[] b = a;`'], answer: 0, explain: 'clone makes a new array. final only stops b from pointing somewhere else.' },
   },
 }
 export default pack

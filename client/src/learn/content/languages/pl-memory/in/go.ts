@@ -662,7 +662,7 @@ a := []int{1, 2, 3}
 b := a
 b[0] = 8
 fmt.Println(a[0])` },
-    'mem-obj-copy': { options: ['`b := a`', '`b := a[:]`', '`b := slices.Clone(a)`'], answer: 2, explain: 'Clone makes a new list. `a[:]` is another slice over the same numbers.' },
+    'mem-obj-copy': { miss: ['A second slice over the same numbers.', 'Another slice, still over the same numbers.', ''], options: ['`b := a`', '`b := a[:]`', '`b := slices.Clone(a)`'], answer: 2, explain: 'Clone makes a new list. `a[:]` is another slice over the same numbers.' },
   },
 }
 export default pack

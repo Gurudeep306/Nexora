@@ -173,7 +173,7 @@ fn main() {
 }
 `,
       out: 'Asha 82\nAsha 95\n',
-      ask: { q: 's has 82. t is a clone of s, and t.mark becomes 95. Which mark is on the first line, the one of s?', answer: 0, why: 'A clone is a second record with its own mark, so s keeps 82.' },
+      ask: { miss: ['', 'That is written into the clone.', 'Nobody wrote a 0.', 'Nothing is added to s.'], q: 's has 82. t is a clone of s, and t.mark becomes 95. Which mark is on the first line, the one of s?', answer: 0, why: 'A clone is a second record with its own mark, so s keeps 82.' },
     },
     lists: {
       code: prog`
@@ -547,7 +547,7 @@ let p = Point { x: 1, y: 3 };
 let mut q = p.clone();
 q.x = 9;
 println!("{} {}", p.x, q.x);`, prompt: 'Which number is printed first?', answer: 1, explain: 'q is a clone with fields of its own. The 9 goes into q, and p.x is still 1.' },
-    'rec-cp-fn': { prompt: 'The function `fn clear(mut s: Student)` sets the mark of s to 0. The caller passes its record and then prints the mark. What happens?', answer: 2, explain: 'The record moved into the function, so the caller may not read it any more. Pass `&mut s` to lend it.' },
+    'rec-cp-fn': { miss: ['The caller has no record left to look at.', 'It was moved, not copied.', ''], prompt: 'The function `fn clear(mut s: Student)` sets the mark of s to 0. The caller passes its record and then prints the mark. What happens?', answer: 2, explain: 'The record moved into the function, so the caller may not read it any more. Pass `&mut s` to lend it.' },
   },
 }
 export default pack

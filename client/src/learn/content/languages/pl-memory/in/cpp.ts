@@ -580,7 +580,7 @@ std::vector<int> a = {1, 2, 3};
 std::vector<int> b = a;
 b[0] = 8;
 std::cout << a[0] << "\n";`, answer: 1, explain: 'Without an & the whole list is copied. The 8 goes into the copy, and a keeps its 1.' },
-    'mem-obj-copy': { options: ['`auto& b = a;`', '`auto b = a;`', '`auto* b = &a;`'], answer: 1, explain: 'A plain variable gets its own copy. & and * both lead back to a.' },
+    'mem-obj-copy': { miss: ['The & makes b another name for a.', '', 'That is the address of a.'], options: ['`auto& b = a;`', '`auto b = a;`', '`auto* b = &a;`'], answer: 1, explain: 'A plain variable gets its own copy. & and * both lead back to a.' },
   },
 }
 export default pack
