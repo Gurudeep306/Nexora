@@ -1,0 +1,145 @@
+/*
+  The languages course's lesson blocks under Nexora Ink (docs/languages/PLAN.md
+  §5, 03-learn §I3). One frame for every beat: a small heading, at most one
+  line, then a solid card with the thing to do. Colour is only state: a trap,
+  a right answer, a wrong one. Tokens only; every rule starts with
+  :root[data-ui='ink'], and :is(.rf-prose, body) beats the reader's resets.
+*/
+:root[data-ui='ink'] .plb { min-inline-size: 0; margin-block: var(--s7) 0; }
+:root[data-ui='ink'] .plb-head { display: flex; align-items: baseline; justify-content: space-between; gap: var(--s3); margin-block-end: var(--s2); }
+:root[data-ui='ink'] :is(.rf-prose, body) .plb-h { margin: 0; color: var(--text); font: var(--w-label) var(--t-h3, 1.125rem) / var(--lh-sm) var(--font-ui); }
+:root[data-ui='ink'] :is(.rf-prose, body) .plb-say { max-inline-size: 68ch; margin: 0 0 var(--s3); color: var(--text); font: var(--w-ui) var(--t-ui) / var(--lh-read) var(--font-ui); }
+:root[data-ui='ink'] :is(.rf-prose, body) .plb-quiet { margin: 0; color: var(--text-2); font: var(--w-ui) var(--t-sm) / var(--lh-sm) var(--font-ui); }
+:root[data-ui='ink'] :is(.rf-prose, body) .plb-strong { margin: 0 0 var(--s2); color: var(--text); font-weight: var(--w-label); }
+:root[data-ui='ink'] .plb-card { display: grid; grid-template-columns: minmax(0, 1fr); gap: var(--s3); min-inline-size: 0; padding: var(--card-pad); border-radius: var(--r-md); background-color: var(--surface-1); box-shadow: var(--ui-solid); }
+:root[data-ui='ink'] .plb-card > .lab { margin: 0; }
+:root[data-ui='ink'] :is(.plb-wait, .lbi-wait, .plb-wait-viz) { margin-block-start: var(--s7); border-radius: var(--r-md); background-color: var(--surface-1); }
+:root[data-ui='ink'] .lbi-wait { block-size: 240px; }
+:root[data-ui='ink'] .plb-wait-viz { block-size: 460px; margin-block-start: 0; }
+:root[data-ui='ink'] .plb-link { padding: 0; border: 0; background: none; color: var(--link); font: inherit; cursor: pointer; text-decoration: underline; text-underline-offset: 3px; }
+:root[data-ui='ink'] .plb-done { display: inline-flex; align-items: center; gap: var(--s1); color: var(--ok); font: var(--w-label) var(--t-sm) / var(--lh-sm) var(--font-ui); }
+
+/* ── Code ── */
+:root[data-ui='ink'] :is(.rf-prose, body) .plb-code {
+  min-inline-size: 0; margin: 0; padding: var(--s3) var(--s4); border: 0; border-radius: var(--r-sm); background-color: var(--surface-2); box-shadow: none;
+  color: var(--text); font: var(--w-ui) var(--t-sm) / 1.7 var(--font-code); white-space: pre; overflow-x: auto; tab-size: 4;
+}
+:root[data-ui='ink'] :is(.rf-prose, body) .plb-code code { padding: 0; background: none; font: inherit; color: inherit; }
+:root[data-ui='ink'] .plb-code:focus-visible { outline: 2px solid var(--link); outline-offset: 2px; }
+:root[data-ui='ink'] .plb-code[data-numbers] code { counter-reset: plb; }
+:root[data-ui='ink'] .plb-code[data-numbers] .plb-line::before { counter-increment: plb; content: counter(plb); display: inline-block; inline-size: 2ch; margin-inline-end: var(--s4); color: var(--text-3); text-align: end; }
+:root[data-ui='ink'] .plb :is([data-tok='com']) { color: var(--text-2); font-style: italic; }
+:root[data-ui='ink'] .plb :is([data-tok='kw']) { color: var(--text-2); }
+
+/* The change from one language to another: the mover lies over the settled code while it runs. */
+:root[data-ui='ink'] .plb-morph { position: relative; display: grid; grid-template-columns: minmax(0, 1fr); min-inline-size: 0; }
+:root[data-ui='ink'] .plb-morph > pre { grid-area: 1 / 1; }
+:root[data-ui='ink'] .plb-mover { visibility: hidden; block-size: 0; overflow: hidden; }
+:root[data-ui='ink'] .plb-morph[data-moving] > .plb-code { visibility: hidden; }
+:root[data-ui='ink'] .plb-morph[data-moving] > .plb-mover { visibility: visible; block-size: auto; }
+:root[data-ui='ink'] .shiki-magic-move-container { position: relative; display: block; white-space: pre; }
+:root[data-ui='ink'] .shiki-magic-move-item { display: inline-block; }
+:root[data-ui='ink'] :is(.shiki-magic-move-enter-active, .shiki-magic-move-leave-active, .shiki-magic-move-move) { transition: transform var(--smm-duration) var(--ease-move, ease), opacity var(--smm-duration) ease; }
+:root[data-ui='ink'] .shiki-magic-move-move { transition-delay: calc(var(--smm-duration) * var(--smm-delay-move)); z-index: 1; }
+:root[data-ui='ink'] .shiki-magic-move-enter-active { transition-delay: calc(var(--smm-duration) * var(--smm-delay-enter)); }
+:root[data-ui='ink'] .shiki-magic-move-leave-active { transition-delay: calc(var(--smm-duration) * var(--smm-delay-leave)); }
+:root[data-ui='ink'] :is(.shiki-magic-move-enter-from, .shiki-magic-move-leave-to) { opacity: 0; }
+:root[data-ui='ink'] br.shiki-magic-move-leave-active { display: none; }
+:root[data-ui='ink'][data-mode='light'] .plb-tok { color: var(--shiki-light); font-style: var(--shiki-light-font-style, normal); font-weight: var(--shiki-light-font-weight, inherit); }
+:root[data-ui='ink'][data-mode='dark'] .plb-tok { color: var(--shiki-dark); font-style: var(--shiki-dark-font-style, normal); font-weight: var(--shiki-dark-font-weight, inherit); }
+
+/* ── Syntax: the parts to tap, and the job of the one tapped ── */
+:root[data-ui='ink'] .plb-parts { padding: var(--s4); border-radius: var(--r-sm); background-color: var(--surface-2); font: var(--w-ui) 1.125rem / 2.1 var(--font-code); overflow-x: auto; }
+:root[data-ui='ink'] .plb-parts-line { white-space: pre; }
+:root[data-ui='ink'] .plb-part {
+  position: relative; margin: 0 -2px; padding: 3px 2px; border: 0; border-radius: var(--r-xs); background: none; font: inherit; line-height: 1.4; color: inherit; cursor: pointer; white-space: pre;
+  box-shadow: inset 0 -1px 0 var(--text-3); transition: background-color var(--d-hover) var(--ease-hover);
+}
+:root[data-ui='ink'] .plb-part:hover { background-color: var(--surface-3); }
+:root[data-ui='ink'] .plb-part[aria-pressed='true'] { background-color: var(--surface-3); box-shadow: inset 0 -3px 0 var(--text); }
+:root[data-ui='ink'] .plb-part:focus-visible { outline: 2px solid var(--link); outline-offset: 1px; }
+:root[data-ui='ink'] .plb-job { display: flex; align-items: center; justify-content: space-between; gap: var(--s4); min-block-size: 3rem; }
+:root[data-ui='ink'] :is(.rf-prose, body) .plb-job-text { margin: 0; color: var(--text); font: var(--w-ui) var(--t-read) / var(--lh-sm) var(--font-read); animation: plb-in var(--d-panel, 200ms) ease-out; }
+:root[data-ui='ink'] .plb-job-nav { display: inline-flex; flex: none; align-items: center; gap: var(--s1); }
+:root[data-ui='ink'] .plb-count { color: var(--text-2); font: var(--w-ui) var(--t-sm) / 1 var(--font-ui); font-variant-numeric: tabular-nums; white-space: nowrap; }
+@keyframes plb-in { from { opacity: 0; transform: translateY(4px); } }
+
+/* ── Bridge ── */
+:root[data-ui='ink'] .plb-bridge-pick { display: flex; flex-wrap: wrap; align-items: center; gap: var(--s2) var(--s3); }
+:root[data-ui='ink'] .plb-sides { display: grid; grid-template-columns: repeat(2, minmax(0, 1fr)); gap: var(--s3); }
+:root[data-ui='ink'] :is(.rf-prose, body) .plb-side { min-inline-size: 0; margin: 0; }
+:root[data-ui='ink'] :is(.rf-prose, body) .plb-side > figcaption { margin: 0 0 var(--s1); color: var(--text-2); font: var(--w-label) var(--t-sm) / var(--lh-sm) var(--font-ui); text-align: start; }
+:root[data-ui='ink'] :is(.rf-prose, body) .plb-rows { margin: 0; padding: 0; list-style: none; }
+:root[data-ui='ink'] :is(.rf-prose, body) .plb-row {
+  display: grid; grid-template-columns: minmax(6.5rem, 0.8fr) minmax(0, 1.2fr) minmax(0, 1.2fr) 8.5rem; align-items: center; gap: var(--s1) var(--s3); margin: 0; padding-block: var(--s2);
+  box-shadow: inset 0 var(--hair-w) 0 var(--hair); color: var(--text); font: var(--w-ui) var(--t-sm) / var(--lh-sm) var(--font-ui); animation: plb-in 240ms ease-out;
+}
+:root[data-ui='ink'] .plb-row-name { color: var(--text-2); }
+:root[data-ui='ink'] :is(.rf-prose, body) .plb-row-code code { padding: 0; background: none; color: var(--text); font: var(--w-ui) var(--t-sm) / var(--lh-sm) var(--font-code); overflow-wrap: anywhere; white-space: pre-wrap; }
+:root[data-ui='ink'] .plb-chip { display: inline-flex; align-items: center; justify-self: end; gap: var(--s1); color: var(--text-2); font: var(--w-label) var(--t-sm) / var(--lh-sm) var(--font-ui); white-space: nowrap; }
+:root[data-ui='ink'] .plb-chip[data-label='trap'] { color: var(--warn); }
+:root[data-ui='ink'] .plb-chip:is([data-label='only'], [data-label='not']) { color: var(--text); }
+:root[data-ui='ink'] .plb-row-note { grid-column: 2 / -1; color: var(--text-2); }
+@media (max-width: 767.98px) {
+  :root[data-ui='ink'] .plb-sides { grid-template-columns: minmax(0, 1fr); }
+  :root[data-ui='ink'] .plb-side[data-mine] { display: none; }
+  :root[data-ui='ink'] :is(.rf-prose, body) .plb-row { grid-template-columns: minmax(0, 1fr) minmax(0, 1fr); }
+  :root[data-ui='ink'] .plb-row-name { grid-area: 1 / 1; }
+  :root[data-ui='ink'] .plb-chip { grid-area: 1 / 2; }
+  :root[data-ui='ink'] .plb-row-note { grid-column: 1 / -1; }
+}
+
+/* ── What happened: a verdict, then the words ── */
+:root[data-ui='ink'] .plb-actions { display: flex; flex-wrap: wrap; align-items: center; gap: var(--s2); }
+:root[data-ui='ink'] .plb-result { display: grid; grid-template-columns: minmax(0, 1fr); gap: var(--s2); }
+:root[data-ui='ink'] .plb-result:is([hidden], :empty) { display: none; }
+:root[data-ui='ink'] :is(.rf-prose, body) .plb-verdict { display: flex; align-items: center; gap: var(--s2); margin: 0; color: var(--text); font: var(--w-label) var(--t-ui) / var(--lh-sm) var(--font-ui); }
+:root[data-ui='ink'] .plb-verdict[data-tone='ok'] > svg { color: var(--ok); }
+:root[data-ui='ink'] .plb-verdict[data-tone='err'] > svg { color: var(--err); }
+:root[data-ui='ink'] :is(.rf-prose, body) .plb-out {
+  max-block-size: 260px; margin: 0; padding: var(--s3) var(--s4); border: 0; border-radius: var(--r-sm); background-color: var(--surface-2); box-shadow: none; color: var(--text);
+  font: var(--w-ui) var(--t-sm) / var(--lh-read) var(--font-code); white-space: pre-wrap; overflow-wrap: anywhere; overflow-y: auto;
+}
+:root[data-ui='ink'] .plb-result :is(.plb-say) { margin-block: 0; }
+
+/* ── Arrange ── */
+:root[data-ui='ink'] :is(.rf-prose, body) .plb-lines { display: grid; grid-template-columns: minmax(0, 1fr); gap: var(--s1); margin: 0; padding: 0; list-style: none; }
+:root[data-ui='ink'] :is(.rf-prose, body) .plb-aline {
+  position: relative; display: flex; align-items: center; gap: var(--s2); min-block-size: 44px; margin: 0; padding: 0 var(--s1) 0 0; border-radius: var(--r-sm); background-color: var(--surface-2); color: var(--text); list-style: none;
+}
+:root[data-ui='ink'] .plb-aline::marker { content: none; }
+:root[data-ui='ink'] .plb-aline[data-wrong] { box-shadow: inset 3px 0 0 var(--err); }
+:root[data-ui='ink'] .plb-grip { display: grid; place-items: center; flex: none; align-self: stretch; inline-size: 36px; color: var(--text-3); cursor: grab; touch-action: none; }
+:root[data-ui='ink'] .plb-grip:active { cursor: grabbing; }
+:root[data-ui='ink'] .plb-grip[data-off] { visibility: hidden; }
+:root[data-ui='ink'] :is(.rf-prose, body) .plb-atext { flex: 1; min-inline-size: 0; padding: var(--s1) 0; background: none; color: var(--text); font: var(--w-ui) var(--t-sm) / 1.7 var(--font-code); white-space: pre-wrap; overflow-wrap: anywhere; }
+:root[data-ui='ink'] .plb-blank { display: inline-flex; inline-size: auto; min-inline-size: 5.5rem; vertical-align: middle; font-family: var(--font-code); }
+:root[data-ui='ink'] .plb-blank[data-wrong] { box-shadow: 0 2px 0 var(--err); }
+:root[data-ui='ink'] .plb-amove { display: inline-flex; flex: none; }
+
+/* ── Make ── */
+:root[data-ui='ink'] :is(.rf-prose, body) .plb-example { display: flex; flex-wrap: wrap; gap: var(--s3) var(--s6); margin: 0; }
+:root[data-ui='ink'] .plb-example > div { min-inline-size: 0; max-inline-size: 100%; }
+:root[data-ui='ink'] :is(.rf-prose, body) .plb-example dt { margin: 0; color: var(--text-2); font: var(--w-label) var(--t-sm) / var(--lh-sm) var(--font-ui); }
+:root[data-ui='ink'] :is(.rf-prose, body) .plb-example dd { margin: var(--s1) 0 0; }
+:root[data-ui='ink'] :is(.rf-prose, body) .plb-example pre { min-inline-size: 4rem; max-block-size: 180px; margin: 0; padding: var(--s2) var(--s3); border: 0; border-radius: var(--r-sm); background-color: var(--surface-2); box-shadow: none; color: var(--text); font: var(--w-ui) var(--t-sm) / 1.6 var(--font-code); white-space: pre; overflow: auto; }
+:root[data-ui='ink'] .plb-editor { min-inline-size: 0; overflow: hidden; border-radius: var(--r-sm); background-color: var(--surface-2); }
+:root[data-ui='ink'] :is(.rf-prose, body) .plb-hints { display: grid; gap: var(--s2); margin: 0; padding-inline-start: var(--s5); color: var(--text); font: var(--w-ui) var(--t-ui) / var(--lh-read) var(--font-ui); }
+:root[data-ui='ink'] :is(.rf-prose, body) .plb-hints > li { margin: 0; animation: plb-in 200ms ease-out; }
+
+/* ── Deeper and doors ── */
+:root[data-ui='ink'] .plb-deeper-t { display: flex; align-items: center; gap: var(--s2); inline-size: 100%; min-block-size: 44px; padding: var(--s2) var(--s4); border: 0; border-radius: var(--r-md); background-color: var(--surface-1); box-shadow: var(--ui-solid); color: var(--text); font: var(--w-label) var(--t-ui) / var(--lh-sm) var(--font-ui); text-align: start; cursor: pointer; }
+:root[data-ui='ink'] .plb-deeper-t:hover { box-shadow: var(--ui-solid-hover); }
+:root[data-ui='ink'] .plb-deeper-t:focus-visible { outline: 2px solid var(--link); outline-offset: 2px; }
+:root[data-ui='ink'] .plb-deeper-i { flex: none; color: var(--text-2); transition: transform var(--d-hover) var(--ease-hover); }
+:root[data-ui='ink'] .plb-deeper-t[data-panel-open] .plb-deeper-i { transform: rotate(90deg); }
+:root[data-ui='ink'] .plb-deeper-b { padding: var(--s4) var(--s4) 0; }
+:root[data-ui='ink'] :is(.rf-prose, body) .plb-door { color: var(--text-2); font: var(--w-ui) var(--t-ui) / var(--lh-read) var(--font-ui); }
+
+@media (prefers-reduced-motion: reduce) {
+  :root[data-ui='ink'] :is(.plb-job-text, .plb-row, .plb-hints > li) { animation: none; }
+  :root[data-ui='ink'] .plb-deeper-i { transition: none; }
+}
+@media print {
+  :root[data-ui='ink'] :is(.plb-actions, .plb-job-nav, .plb-bridge-pick, .plb-amove, .plb-grip) { display: none; }
+}
