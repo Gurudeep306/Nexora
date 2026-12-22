@@ -7,16 +7,17 @@ export interface ParsedCode {
   steps: Map<string, number[]>
 }
 
-const MARK = /\s*(?:\/\/|#|--)\s*@([\w,.-]+)\s*$/
+const MARK = /\s*(?:\/\/|#|--)\s*@([\w,.!-]+)\s*$/
 /** A marker after a real comment: `x = 1   // 1 op   @init` keeps "// 1 op". */
-const MARK_NOTE = /(\/\/|#)(\s*)([^@]*?\S)\s+@([\w,.-]+)\s*$/
+const MARK_NOTE = /(\/\/|#)(\s*)([^@]*?\S)\s+@([\w,.!-]+)\s*$/
 
 /**
  * Code is authored with trailing step markers, e.g.
  *   `if (a[j] < a[best]) best = j;   // @compare`
  * The marker is stripped from what the learner sees and remembered as
  * "this line belongs to step compare". A line may carry several steps
- * (`@compare,swap`), and a step may span several lines.
+ * (`@compare,swap`), and a step may span several lines. `@!step` marks a line
+ * that step skips: it is struck through, never lit as if it ran.
  */
 export function parseCode(src: string): ParsedCode {
   const raw = src.replace(/^\n+|\s+$/g, '').split('\n')

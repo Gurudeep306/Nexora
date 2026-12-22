@@ -64,7 +64,26 @@ t.step('stop', …)
 `answer` and `wrong` are text worked out from the input, so a changed input asks again and is still right. A wrong
 option that becomes right is dropped, and the order on screen is chosen for you. `why?` is one short line for when the
 step's own sentence does not explain it. At most 16 words in `q` and 32 characters in an option. The first animation of
-every page asks, never before the first step; the checker tries 25 random inputs.
+every page asks, never before the first step; the checker tries 25 random inputs. Three short options share one row on a
+phone; longer ones push the buttons off the first screen.
+
+**The code follows the reader's input.** Where a program holds an input's default, write `{=n}` in its place, in `code`
+and in `words`: `int n = {=n};`. It is filled with the value the reader typed (a list becomes `4, 0, 7`). The checker
+refuses code that types the default itself. In `words`, a plain `{n}` is for your own `run` to fill in at each step.
+
+**A line that is skipped is struck through, not lit.** `// @!step` marks a line the program passes over at that step:
+`if (a != 0 && b / a > 1)  // @test,!short`, for example, or a branch that is not taken.
+
+**Every wrong option says why it is wrong.** `miss` in an `ask` and in a multiple-choice question: one short line per
+option, in the same order, `''` for the right one. Say what the mistaken idea is ("10 is the end, and the end is left
+out"), not what the right answer is. When a pack gives its own `options` it gives its own `miss` too.
+
+**A task that only one answer can't pass.** The tests of a make need different outputs, or a program that prints the
+answer passes. Before reading input is taught, give the reading lines in the starter. `noInput: true` is only for the
+first stop, where printing is the lesson.
+
+**"Have your own approach?"** shows under an animation only when its algorithm says `approach: true`. Use it where there
+is a method to choose (find the largest, reverse a list), not where a picture explains a word.
 
 **The reader taps the wrong line before running.** `line` in `breaks[id]` counts from 1 in `code`. Give a list when
 several lines are fair answers (a missing update: the test, or the body), the one to point at first. The fix must
@@ -124,7 +143,8 @@ LOOK_USER=… LOOK_PASS=… node scripts/languages/first-screen.cjs pl-loops   #
 node --test tests/nexora-motion-*.test.js             # every animation, in every language, at 760 and 330 px
 ```
 
-It runs every lab, mistake, fix, arrange and make. What it accepts as each kind of mistake:
+It runs every lab, mistake, fix, arrange and make. In the second format, Go programs must also be laid out as `gofmt`
+leaves them. What it accepts as each kind of mistake:
 
 - `compile`: the compiler refuses it. In Python and JavaScript, it stops with an error before printing anything.
 - `runtime`: it runs, then stops with an error. If it printed first, `shows` starts with that output. A crash in C

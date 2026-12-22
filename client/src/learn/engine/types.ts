@@ -382,4 +382,6 @@ export interface Algorithm {
   legend?: Partial<Record<Role, string>>
   /** Random input generator (for the shuffle button). */
   random?: () => Record<string, string>
+  /** Languages course: there is a method to choose here, so the reader may describe their own and watch it run (Mirror Run). */
+  approach?: true
 }

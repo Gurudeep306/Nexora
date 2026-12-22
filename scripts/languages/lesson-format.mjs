@@ -94,7 +94,7 @@ function changedLines(a, b) {
 }
 
 export function checkStop({ T, topic, second, covered, packs, solutions, slips, format, err, warn, runs, checks, record, runProgram, faultOf, defaultsOf, FOREVER }) {
-  const { isNotHere, animationOf, arrangeLine, arrangePieces, arrangeProgram, arrangeWrong, questionIn } = format
+  const { isNotHere, animationOf, fillInputs, arrangeLine, arrangePieces, arrangeProgram, arrangeWrong, questionIn } = format
   let labs = 0
   for (const l of covered) if (!packs[l]) err(T, `no in/${l}.ts`)
   const langs = covered.filter((l) => packs[l])
@@ -109,12 +109,14 @@ export function checkStop({ T, topic, second, covered, packs, solutions, slips, 
   const seen = { make: 0, arrange: 0 }
   const algo = new Map((topic.algorithms ?? []).map((a) => [a.id, a]))
   if (!second) warn(T, 'is still in the first lesson format: bring it up to the second, then say format: 2 in meta.ts')
+  /** The words with an input's values in them, as the player gives them to the animation. */
+  const filled = (words, inputs) => Object.fromEntries(Object.entries(words).map(([k, w]) => [k, fillInputs(w, inputs)]))
   /** Every run of an animation the reader can meet: its own input, and some random ones. */
   const asksOf = (a, l) => {
     const own = packs[l].animations[a.id]
     if (!own) return []
     const inputs = [defaultsOf(a), ...(a.random ? Array.from({ length: 25 }, () => defaultsOf({ inputs: a.inputs.map((f) => ({ ...f, default: a.random()[f.name] ?? f.default })) })) : [])]
-    return inputs.map((i) => a.run(i, l, animationOf(own).words).flatMap((f, at) => (f.ask ? [{ ...f.ask, at }] : [])))
+    return inputs.map((i) => a.run(i, l, filled(animationOf(own).words, i)).flatMap((f, at) => (f.ask ? [{ ...f.ask, at }] : [])))
   }
   for (const p of topic.pages) {
     const where = `${T}/${p.id}`
@@ -156,6 +158,8 @@ export function checkStop({ T, topic, second, covered, packs, solutions, slips, 
       }
       if (second && b.t === 'breakit') for (const k of ['title', 'say']) if (GIVEAWAY.test(b[k] ?? '')) err(where, `breakit "${b.id}": its ${k} gives the mistake away ("${b[k].match(GIVEAWAY)[0]}"). Say what it should print instead`)
       if (second && b.t === 'make') {
+        // Otherwise a program that only prints the answer passes.
+        if (!b.noInput && new Set(b.tests.map((t) => t.output)).size < 2) err(where, `make "${b.id}": every test has the same answer, so printing it passes. Read input and use tests with different answers (noInput: true only where reading is not taught yet)`)
         const list = b.slips ?? []
         if (list.length < 2) err(where, `make "${b.id}" needs two slips or more; it has ${list.length}`)
         for (const s of list) {
@@ -199,9 +203,18 @@ export function checkStop({ T, topic, second, covered, packs, solutions, slips, 
         continue
       }
       const { code, words: w } = animationOf(own)
-      const tags = new Set([...code.matchAll(/@([\w,-]+)\s*$/gm)].flatMap((m) => m[1].split(',')))
+      const tags = new Set([...code.matchAll(/@([\w,.!-]+)\s*$/gm)].flatMap((m) => m[1].split(',')))
+      for (const text of [code, ...Object.values(w)]) for (const [all, k] of text.matchAll(/\{=(\w+)\}/g)) if (!a.inputs.some((f) => f.name === k)) err(where, `${all}: there is no input "${k}"`)
+      if (second)
+        for (const f of a.inputs) {
+          const v = f.type === 'array' ? f.default.trim().split(/[\s,]+/).join(', ') : f.default
+          const typed = v.replace(/[.*+?^${}()|[\]\\]/g, '\\$&')
+          // A number counts only where the input's own name gets it: a 0 elsewhere may be a real 0.
+          const fixed = f.type === 'number' ? new RegExp(`\\b${f.name}\\b[^\\n=]*=\\s*${typed}\\b`) : new RegExp(typed)
+          if (fixed.test(code)) err(where, `the code says ${v}, whatever the reader types: write {=${f.name}}`)
+        }
       try {
-        const frames = a.run(defaultsOf(a), l, w)
+        const frames = a.run(defaultsOf(a), l, filled(w, defaultsOf(a)))
         if (!frames.length) err(where, 'records no frames')
         for (const f of frames) if (!f.note) err(where, `a frame with no note (step ${f.step})`)
         for (const s of new Set(frames.map((f) => f.step))) if (!tags.has(s)) err(where, `no line is tagged @${s}`)
@@ -237,6 +250,12 @@ export function checkStop({ T, topic, second, covered, packs, solutions, slips, 
   for (const l of langs) for (const id of Object.keys(packs[l].animations)) if (!(topic.algorithms ?? []).some((a) => a.id === id)) err(`${T}/in/${l}`, `code for animation "${id}", which does not exist`)
 
   /* ── The questions, as each language asks them ── */
+  /** A wrong choice is answered with why that choice is wrong. */
+  const missing = (where, name, q) => {
+    if (q.miss?.length !== q.options.length) err(where, `${name}: \`miss\` needs one line per option ('' for the right one); it has ${q.miss?.length ?? 0} for ${q.options.length}`)
+    else q.miss.forEach((m, i) => i !== q.answer && !m?.trim() && err(where, `${name}: \`miss\` does not say why "${q.options[i]}" is wrong`))
+  }
+  if (second) for (const q of topic.questions) if (q.kind === 'mcq') missing(T, `question ${q.id}`, q)
   for (const l of langs) {
     for (const id of Object.keys(packs[l].questions ?? {})) {
       const q = topic.questions.find((x) => x.id === id)
@@ -245,6 +264,7 @@ export function checkStop({ T, topic, second, covered, packs, solutions, slips, 
         continue
       }
       const own = questionIn(q, packs[l], l)
+      if (second && own.kind === 'mcq') missing(`${T}/in/${l}`, `question ${id}`, own)
       if (own.kind === 'mcq' && !(own.answer >= 0 && own.answer < own.options.length)) err(`${T}/in/${l}`, `question ${id}: answer out of range`)
     }
   }
@@ -279,11 +299,12 @@ export function checkStop({ T, topic, second, covered, packs, solutions, slips, 
       if (part === 'labs') {
         labs++
         const ask = { ...b.ask, ...it.ask }
+        if (second && b.ask) missing(where, `${l} prediction`, ask)
         if (b.ask && !(ask.answer >= 0 && ask.answer < ask.options.length)) err(where, `${l} prediction: answer out of range`)
         later(l, where, async () => {
           const r = await runProgram(l, it.code, b.stdin)
           if (record) console.log(`--- ${where} [${l}]\n${r.stdout}`)
-          return faultOf(r, it.out)
+          return faultOf(r, it.out, { tidy: second })
         })
       }
 
@@ -321,7 +342,7 @@ export function checkStop({ T, topic, second, covered, packs, solutions, slips, 
           }
           return r.said.includes(it.match) ? null : `the real message does not say "${it.match}"${got}`
         })
-        later(l, `${where} fix`, async () => faultOf(await runProgram(l, it.fix, b.stdin), it.out))
+        later(l, `${where} fix`, async () => faultOf(await runProgram(l, it.fix, b.stdin), it.out, { tidy: second }))
       }
 
       if (part === 'arrange') {
@@ -380,7 +401,7 @@ export function checkStop({ T, topic, second, covered, packs, solutions, slips, 
         b.tests.forEach((t, n) =>
           later(l, where, async () => {
             const r = await runProgram(l, solution, t.input)
-            return passes(r, t) ? null : `solution, test ${n + 1}: ${faultOf(r, t.output) ?? 'wrong spaces'}`
+            return passes(r, t) && !(second && r.layout) ? null : `solution, test ${n + 1}: ${faultOf(r, t.output, { tidy: second }) ?? 'wrong spaces'}`
           }),
         )
         later(l, where, async () => {

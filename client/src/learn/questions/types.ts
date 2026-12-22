@@ -21,7 +21,7 @@ interface Base {
 }
 
 export type Question =
-  | (Base & { kind: 'mcq'; options: string[]; answer: number })
+  | (Base & { kind: 'mcq'; options: string[]; answer: number; /** Why each wrong option is wrong: one line per option, '' for the right one. */ miss?: string[] })
   | (Base & { kind: 'multi'; options: string[]; answers: number[] })
   | (Base & { kind: 'numeric'; answer: number; tolerance?: number; unit?: string })
   | (Base & { kind: 'text'; accept: string[]; placeholder?: string; caseSensitive?: boolean })

@@ -7,7 +7,7 @@ const pack: LangPack = {
   animations: {
     'pl-loop-ring': {
       code: prog`
-n := 3                  // @start
+n := {=n}                  // @start
 for n > 0 {             // @test,stop
 	fmt.Println(n)      // @body
 	n--                 // @step
@@ -66,7 +66,7 @@ fmt.Println(total)           // @after
 for r := 0; r < 3; r++ {       // @start,row
 	for c := 0; c < 3; c++ {   // @look
 		if grid[r][c] == x {
-			fmt.Println(r, c)  // @hit
+			fmt.Println(r)     // @hit
 			break
 		}
 	}
@@ -108,6 +108,15 @@ fmt.Println(best)       // @done
       ['fmt.Println(i)', 'the body: runs five times, for 0 to 4'],
       '\n}',
     ],
+    list: [
+      ['marks := []int{72, 35, 90}', 'three numbers in a row, under one name'],
+      '\n',
+      ['marks[0]', 'the first one, 72: places count from 0'],
+      '\n',
+      ['marks[1]', 'the second one, 35'],
+      '\n',
+      ['len(marks)', 'how many there are: 3'],
+    ],
     each: [
       ['for', 'once for every item'],
       ' ',
@@ -123,12 +132,13 @@ fmt.Println(best)       // @done
       '\n}',
     ],
     jumps: [
-      'if v == 0 {\n    ',
+      'for _, v := range values {\n    if v == 0 {\n        ',
       ['continue', 'skip the rest of this pass; take the next item'],
-      '\n}\nif v < 0 {\n    ',
+      '\n    }\n    if v < 0 {\n        ',
       ['break', 'leave the loop now'],
-      '\n}\n',
+      '\n    }\n    ',
       ['total += v', 'reached only when neither happened'],
+      '\n}',
     ],
     largest: [
       ['best := a[0]', 'true at the start: one item, and it is the largest'],
@@ -265,25 +275,6 @@ func main() {
 `,
       out: 'passed 3 of 4\n',
     },
-    keep: {
-      code: prog`
-package main
-
-import "fmt"
-
-func main() {
-	xs := []int{1, 2, 2, 3}
-	kept := []any{}
-	for _, x := range xs {
-		if x != 2 {
-			kept = append(kept, x)
-		}
-	}
-	fmt.Println(kept...)
-}
-`,
-      out: '1 3\n',
-    },
     'skip-stop': {
       code: prog`
 package main
@@ -315,7 +306,7 @@ import "fmt"
 
 func main() {
 	grid := [3][3]int{{1, 2, 3}, {4, 8, 6}, {7, 8, 9}}
-	rows: // a name for the outer loop
+rows: // a name for the outer loop
 	for r := 0; r < 3; r++ {
 		for c := 0; c < 3; c++ {
 			if grid[r][c] == 8 {
@@ -443,44 +434,36 @@ func main() {
 `,
       out: '15\n',
     },
-    remove: {
+    position: {
       code: prog`
 package main
 
 import "fmt"
 
 func main() {
-	xs := []int{1, 2, 2, 3}
-	for i := range xs {
-		if xs[i] == 2 {
-			xs = append(xs[:i], xs[i+1:]...)
-		}
+	marks := []int{72, 35, 90}
+	for m := range marks {
+		fmt.Println(m)
 	}
-	fmt.Println(xs)
 }
 `,
-      line: [9, 7],
-      kind: 'runtime',
-      shows: 'panic: runtime error: index out of range [3] with length 3\n\ngoroutine 1 [running]:\nmain.main()\n\tmain.go:8\nexit status 2\n',
-      match: 'index out of range [3] with length 3',
-      why: '`range` measured the slice once: 4 items. After a removal there are 3, and the loop still asks for number 3.',
+      line: 7,
+      kind: 'wrong',
+      shows: '0\n1\n2\n',
+      why: 'With one name, range gives the position. The item is the second name.',
       fix: prog`
 package main
 
 import "fmt"
 
 func main() {
-	xs := []int{1, 2, 2, 3}
-	kept := []int{}
-	for _, x := range xs {
-		if x != 2 {
-			kept = append(kept, x)
-		}
+	marks := []int{72, 35, 90}
+	for _, m := range marks {
+		fmt.Println(m)
 	}
-	fmt.Println(kept)
 }
 `,
-      out: '[1 3]\n',
+      out: '72\n35\n90\n',
     },
     'skipped-update': {
       code: prog`
@@ -592,17 +575,17 @@ func main() {
     },
   },
   makes: {
-    doubling: { starter: 'package main\n\nimport "fmt"\n\nfunc main() {\n\tvar goal int\n\tfmt.Scan(&goal)\n\n\t// your code here\n}\n' },
-    table: { starter: 'package main\n\nimport "fmt"\n\nfunc main() {\n\tvar n int\n\tfmt.Scan(&n)\n\n\t// your code here\n}\n' },
-    above: { starter: 'package main\n\nimport "fmt"\n\nfunc main() {\n\ttemps := []int{}\n\tfor t := 0; ; {\n\t\tif _, err := fmt.Scan(&t); err != nil {\n\t\t\tbreak\n\t\t}\n\t\ttemps = append(temps, t)\n\t}\n\n\t// your code here\n}\n' },
-    'first-negative': { starter: 'package main\n\nimport "fmt"\n\nfunc main() {\n\txs := []int{}\n\tfor x := 0; ; {\n\t\tif _, err := fmt.Scan(&x); err != nil {\n\t\t\tbreak\n\t\t}\n\t\txs = append(xs, x)\n\t}\n\n\t// your code here\n}\n' },
-    streak: { starter: 'package main\n\nimport "fmt"\n\nfunc main() {\n\tdays := []int{}\n\tfor d := 0; ; {\n\t\tif _, err := fmt.Scan(&d); err != nil {\n\t\t\tbreak\n\t\t}\n\t\tdays = append(days, d)\n\t}\n\n\t// your code here\n}\n' },
+    doubling: { starter: 'package main\n\nimport "fmt"\n\nfunc main() {\n\tvar goal int\n\tfmt.Scan(&goal)\n\n\t// your code here\n}\n', idiom: '`for money < goal`: Go has no `while`, only `for`.' },
+    table: { starter: 'package main\n\nimport "fmt"\n\nfunc main() {\n\tvar n int\n\tfmt.Scan(&n)\n\n\t// your code here\n}\n', idiom: '`i <= 5` when the end counts. From 0, `for i := range 5` is shorter.' },
+    above: { starter: 'package main\n\nimport "fmt"\n\nfunc main() {\n\ttemps := []int{}\n\tfor t := 0; ; {\n\t\tif _, err := fmt.Scan(&t); err != nil {\n\t\t\tbreak\n\t\t}\n\t\ttemps = append(temps, t)\n\t}\n\n\t// your code here\n}\n', idiom: '`for _, t := range temps`: the `_` says you don’t need the position.' },
+    'first-negative': { starter: 'package main\n\nimport "fmt"\n\nfunc main() {\n\txs := []int{}\n\tfor x := 0; ; {\n\t\tif _, err := fmt.Scan(&x); err != nil {\n\t\t\tbreak\n\t\t}\n\t\txs = append(xs, x)\n\t}\n\n\t// your code here\n}\n', idiom: '`for i, x := range xs` gives both; nobody counts `i` by hand.' },
+    streak: { starter: 'package main\n\nimport "fmt"\n\nfunc main() {\n\tdays := []int{}\n\tfor d := 0; ; {\n\t\tif _, err := fmt.Scan(&d); err != nil {\n\t\t\tbreak\n\t\t}\n\t\tdays = append(days, d)\n\t}\n\n\t// your code here\n}\n', idiom: '`best = max(best, now)`: `max` is built into Go.' },
   },
   questions: {
     'lp-while-count': { code: 'n := 50\nfor n > 1 {\n    n = n / 2\n}' },
     'lp-while-forever': { code: 'i := 1\nfor i != 10 {\n    i += 2\n}' },
     'lp-for-range': { code: 'for i := 2; i < 10; i += 3 {\n    fmt.Println(i)\n}' },
-    'lp-each-index': { options: ['for i, m := range marks', 'for _, m := range marks'], explain: 'range gives the position first and the item second. The _ throws the position away.' },
+    'lp-each-index': { options: ['for i, m := range marks', 'for _, m := range marks', 'for m := range marks'], miss: ['', 'The _ throws the position away.', 'With one name, range gives only the position.'], explain: 'range gives the position first and the item second. The _ throws the position away.' },
     'lp-each-js': { code: 'for x := range []int{10, 20} {\n    fmt.Println(x)\n}', accept: ['0'], explain: 'With one name, range gives the positions: 0, then 1. For the items, write `for _, x := range`.' },
     'lp-brk-trace': { code: 's := 0\nfor _, v := range []int{3, -1, 4, 0, 6, 2} {\n    if v < 0 {\n        continue\n    }\n    if v == 0 {\n        break\n    }\n    s += v\n}\nfmt.Println(s)' },
     'lp-brk-inner': { code: 'for r := 0; r < 3; r++ {\n    for c := 0; c < 3; c++ {\n        if c == 1 {\n            break\n        }\n        fmt.Println(r, c)\n    }\n}' },
