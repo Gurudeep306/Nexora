@@ -1,0 +1,66 @@
+{
+ "kind": "pushdown",
+ "title": "Every stack symbol lives and dies",
+ "hint": "Under each column is the letter read by that move. ε means no letter.",
+ "show": "bricks",
+ "machine": {
+  "alphabet": [
+   "a",
+   "b"
+  ],
+  "states": [
+   {
+    "id": "p"
+   },
+   {
+    "id": "q"
+   }
+  ],
+  "start": "p",
+  "bottom": "Z",
+  "accept": [],
+  "by": "empty",
+  "moves": [
+   [
+    "p",
+    "a",
+    "Z",
+    "p",
+    "XZ"
+   ],
+   [
+    "p",
+    "a",
+    "X",
+    "p",
+    "XX"
+   ],
+   [
+    "p",
+    "b",
+    "X",
+    "q",
+    ""
+   ],
+   [
+    "q",
+    "b",
+    "X",
+    "q",
+    ""
+   ],
+   [
+    "q",
+    "",
+    "Z",
+    "q",
+    ""
+   ]
+  ]
+ },
+ "tries": [
+  "aabb",
+  "ab",
+  "aaabbb"
+ ]
+}

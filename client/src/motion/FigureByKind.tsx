@@ -7,7 +7,9 @@ import { lazy, type ComponentType } from 'react'
 import type { FigureSpec } from './figures.ts'
 
 const Automaton = lazy(() => import('./automata/MachineFigure.tsx').then((m) => ({ default: m.MachineFigure })))
-const KINDS: Record<string, ComponentType<{ spec: never }>> = {}
+const KINDS: Record<string, ComponentType<{ spec: never }>> = {
+  pushdown: lazy(() => import('./pushdown/PushdownFigure.tsx').then((m) => ({ default: m.PushdownFigure }))),
+}
 
 export function FigureByKind({ spec }: { spec: FigureSpec }) {
   const Kind = (spec.kind ? KINDS[spec.kind] : Automaton) as ComponentType<{ spec: FigureSpec }> | undefined

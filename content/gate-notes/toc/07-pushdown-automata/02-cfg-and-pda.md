@@ -1,0 +1,154 @@
+---
+id: cfg-and-pda
+subject: toc
+chapter: pushdown-automata
+title: From grammar to machine, and back
+order: 2
+prerequisites: [pda]
+pyq_topics: []
+est_minutes: 25
+difficulty: core
+status: published
+needs_review: false
+sources:
+  - "Nexora's own text, examples and figures. Every machine and grammar is worked out by _checks/toc/ch07_lessons.py and ch07_practice.py."
+  - "GATE has asked no past question on these two conversions alone; they explain why the PDA questions have the answers they have."
+  - "Facts checked against Sipser, Introduction to the Theory of Computation, section 2.2."
+updated: "2026-12-22"
+---
+
+A context-free grammar writes strings. A pushdown automaton reads them. They describe exactly the same
+languages, and both directions fit on one page. You need only a leftmost derivation: always replace the
+first variable.
+
+## The stack holds what is still to come
+
+Put the start symbol on the stack. The stack is now a **promise**: the rest of the input must be
+something this stack can turn into.
+
+:::machine{#fig-one-state spec="toc-07-one-state" depth="quick"}
+:::
+
+The state never changes. All the memory is in the stack, so **one working state is enough** for every
+context-free language.
+
+:::trap{#trap-one-state title="How many states does it need?" depth="quick"}
+One, if it accepts by empty stack, however large the grammar is. Books often draw three: one puts S on
+the stack, one works, one accepts. Only the middle one works.
+:::
+
+## Grammar to machine
+
+**Spot it:** “construct a PDA for this grammar”, or a machine whose stack holds variables and letters.
+
+There are only two kinds of move:
+
+1. **Expand.** A variable is on top: replace it by the right side of one of its rules. Read nothing.
+2. **Match.** A letter is on top: read the same letter and pop it.
+
+Pick a grammar below, or type your own.
+
+:::machine{#fig-grammar spec="toc-07-grammar" depth="quick"}
+:::
+
+**Rule:** number of moves = number of rules + number of different letters.
+
+::::example{#ex-expand level="medium" title="Palindromes with a c in the middle" depth="quick"}
+Write the machine for $S \to aSa \mid bSb \mid c$, and run `aca`.
+
+:::step{why="One expand move for each rule."}
+`ε, S/aSa`, `ε, S/bSb` and `ε, S/c`
+:::
+
+:::step{why="One match move for each letter."}
+`a, a/ε`, `b, b/ε` and `c, c/ε`
+:::
+
+:::step{why="Write the stack with the top first."}
+S, aSa, Sa, ca, a, empty
+:::
+
+:::answer
+Six moves in one state. `aca` is accepted by empty stack after 2 expansions and 3 matches.
+:::
+::::
+
+:::trap{#trap-order title="Which end goes on top?" depth="quick"}
+The **first** symbol of the right side goes on top, because it must be matched first. If a question
+pushes one symbol at a time, push the right side backwards.
+:::
+
+:::proof{#proof-expand of="the machine built from a grammar" depth="deep"}
+At every moment, the letters read so far followed by the stack form one line of a leftmost derivation.
+At the start this line is $S$.
+
+A match moves one letter from the stack to the read part, so the line stays the same. An expansion
+replaces the first variable, which is one leftmost step.
+
+The run ends with an empty stack and the whole input $w$ read. Then the line is $w$, so the grammar
+derives $w$. In the other direction, every leftmost derivation of $w$ tells the machine which rule to
+use at each expansion.
+:::
+
+:::practice{id="nx-toc-07-02-q01" view="row" title="Count the moves" depth="quick"}
+:::
+:::practice{id="nx-toc-07-02-q02" view="row" title="What is on the stack now?" depth="quick"}
+:::
+:::practice{id="nx-toc-07-02-q03" view="row" title="How long is the run?" depth="quick"}
+:::
+
+## Machine to grammar
+
+**Spot it:** variables with three parts, such as $[p\,X\,q]$.
+
+Take a machine that accepts by empty stack. Follow one symbol X from the moment it is on top until it is
+gone. That needs three facts: the state at the start, the symbol, and the state at the end.
+
+**$[p\,X\,q]$ generates every string that takes the machine from $p$ to $q$ and removes X.**
+
+:::machine{#fig-bricks spec="toc-07-bricks" depth="quick"}
+:::
+
+**Rule:** a move that pushes $k$ symbols gives one rule for every way to choose the $k$ end states.
+
+::::example{#ex-triple level="gate" title="Two moves into rules" depth="quick"}
+The states are p and q. Write the rules for `b, X/ε` from p to q, and for the loop `a, X/XX` on p.
+
+:::step{why="The first move removes X at once, so nothing is left to do."}
+$[p\,X\,q] \to b$
+:::
+
+:::step{why="After a there are two X's to remove. The first may end in any state s, and the second starts there."}
+$[p\,X\,r] \to a\,[p\,X\,s]\,[s\,X\,r]$ for every choice of $s$ and $r$. With two states that is 4 rules.
+:::
+
+:::answer
+5 rules. In the machine of the figure only $s = q$, $r = q$ is useful, because X is always gone in q. The
+other three never produce a string.
+:::
+::::
+
+:::practice{id="nx-toc-07-02-q04" view="row" title="How many names can there be?" depth="quick"}
+:::
+:::practice{id="nx-toc-07-02-q05" view="row" title="Rules from one move" depth="quick"}
+:::
+:::practice{id="nx-toc-07-02-q06" view="row" title="What does one variable generate?" depth="quick"}
+:::
+
+## Now build one
+
+The grammar is given. Choose the moves, and remember which end of a rule goes on top.
+
+:::machine{#try-grammar spec="toc-07-try-grammar" depth="quick"}
+:::
+
+:::summary{#summary title="On one screen" depth="quick"}
+- A language is context-free exactly when some PDA accepts it.
+- Grammar to machine: **expand** a variable on top, **match** a letter on top.
+- One working state is enough, with acceptance by empty stack.
+- Moves = rules + letters. The first symbol of a right side goes on top.
+- A run is a leftmost derivation: letters read, then the stack.
+- $[p\,X\,q]$ generates what is read while X is removed, from state $p$ to state $q$.
+:::
+
+Next: [take the guessing away](lesson:dpda).
