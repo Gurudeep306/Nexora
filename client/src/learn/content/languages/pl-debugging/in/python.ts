@@ -52,9 +52,9 @@ return (y % 4 == 0 and y % 100 != 0
     message: [
       ['Traceback (most recent call last):', 'the calls follow, the newest at the bottom'],
       '\n  File "main.py", ',
-      ['line 14, in <module>', 'where the first call was made'],
+      ['line 15, in <module>', 'where the first call was made'],
       '\n    report("Zoya")\n  File "main.py", ',
-      ['line 11, in report', 'where it stopped'],
+      ['line 13, in report', 'where it stopped'],
       '\n    print(s.mark)\n',
       ['AttributeError', 'the kind of error'],
       ': ',

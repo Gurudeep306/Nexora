@@ -1,6 +1,6 @@
 import { trace } from '../../../engine/tracer'
 import type { Algorithm } from '../../../engine/types'
-import { pick, rint } from '../../../algorithms/util'
+import { rint } from '../../../algorithms/util'
 
 /*
  * Debugging: a crash and the list of calls behind it, a failing list made
@@ -23,8 +23,8 @@ export const crash: Algorithm = {
   id: 'pl-dbg-crash',
   title: 'Where it stopped, and why',
   legend: { active: 'happening now', removed: 'stopped here' },
-  inputs: [{ name: 'name', label: 'name to look up', type: 'string', deremoved: 'Zoya', maxLen: 8 }],
-  random: () => ({ name: pick(['Zoya', 'Ravi', 'Kabir', 'Asha']) }),
+  inputs: [{ name: 'name', label: 'name to look up', type: 'string', default: 'Zoya', maxLen: 8 }],
+  random: () => ({ name: ['Zoya', 'Ravi', 'Kabir', 'Asha'][rint(0, 3)] }),
   code: {},
   run: (inp, _lang, words = {}) => {
     const name = String(inp.name ?? '').trim() || 'Zoya'
@@ -61,7 +61,7 @@ export const shrink: Algorithm = {
   id: 'pl-dbg-shrink',
   title: 'Make the failing list small',
   legend: { active: 'tried now', dim: 'not needed' },
-  inputs: [{ name: 'xs', label: 'a list', type: 'array', deremoved: '4 9 2 7 5 8 3 11', maxLen: 8, min: 0, max: 99 }],
+  inputs: [{ name: 'xs', label: 'a list', type: 'array', default: '4 9 2 7 5 8 3 11', maxLen: 8, min: 0, max: 99 }],
   random: () => ({ xs: [...Array.from({ length: 7 }, () => rint(1, 40)), rint(41, 99)].join(' ') }),
   code: {},
   run: (inp) => {
@@ -74,7 +74,7 @@ export const shrink: Algorithm = {
         xs.forEach((_, i) => {
           if (i < a || i >= b) A.role(i, 'dim')
         })
-        A.range([{ from: a, to: b - 1, label: now ? 'tried now' : 'still wrong' }])
+        A.range([{ from: a, to: b - 1, label: now ? 'tried now' : 'still wrong', role: 'window' }])
       }
       let lo = 0
       let hi = xs.length
@@ -114,7 +114,7 @@ export const freeze: Algorithm = {
   id: 'pl-dbg-freeze',
   title: 'Freeze it and compare',
   legend: { active: 'as it should be', removed: 'the first difference' },
-  inputs: [{ name: 'marks', label: 'marks', type: 'array', deremoved: '70 80 60', maxLen: 5, min: 1, max: 99 }],
+  inputs: [{ name: 'marks', label: 'marks', type: 'array', default: '70 80 60', maxLen: 5, min: 1, max: 99 }],
   random: () => ({ marks: Array.from({ length: rint(3, 5) }, () => rint(40, 99)).join(' ') }),
   code: {},
   run: (inp) => {
@@ -145,7 +145,7 @@ export const halves: Algorithm = {
   id: 'pl-dbg-halves',
   title: 'Eight steps, three looks',
   legend: { active: 'looked at now', dim: 'cannot be it', removed: 'the broken step' },
-  inputs: [{ name: 'bad', label: 'broken step', type: 'number', deremoved: '6', min: 1, max: 8 }],
+  inputs: [{ name: 'bad', label: 'broken step', type: 'number', default: '6', min: 1, max: 8 }],
   random: () => ({ bad: String(rint(1, 8)) }),
   code: {},
   run: (inp) => {
@@ -189,7 +189,7 @@ export const table: Algorithm = {
   id: 'pl-dbg-table',
   title: 'One change, every test',
   legend: { removed: 'wrong answer' },
-  inputs: [{ name: 'year', label: 'one more year', type: 'number', deremoved: '2024', min: 1600, max: 2400 }],
+  inputs: [{ name: 'year', label: 'one more year', type: 'number', default: '2024', min: 1600, max: 2400 }],
   random: () => ({ year: String(rint(1990, 2040)) }),
   code: {},
   run: (inp) => {

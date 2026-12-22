@@ -53,7 +53,7 @@ return (y % 4 === 0 && y % 100 !== 0)
   },
   syntax: {
     message: [
-      '/app/main.js:7\n  console.log(s.mark);\n                ',
+      '/app/main.js:6\n  console.log(s.mark);\n                ',
       ['^', 'the exact spot in the line'],
       '\n\n',
       ['TypeError', 'the kind of error'],
@@ -62,10 +62,10 @@ return (y % 4 === 0 && y % 100 !== 0)
       ' ',
       ["(reading 'mark')", 'the field you asked for'],
       '\n    at report (',
-      ['/app/main.js:7:17', 'file, line and column where it stopped'],
+      ['/app/main.js:6:17', 'file, line and column where it stopped'],
       ')\n    at ',
       ['Object.<anonymous>', 'the main program, which made the call'],
-      ' (/app/main.js:10:1)',
+      ' (/app/main.js:9:1)',
     ],
     repeat: [
       'const assert = ',
