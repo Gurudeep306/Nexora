@@ -67,6 +67,14 @@ Every piece is regular, the union is **not**.
 :::
 ::::
 
+:::trick{#trick-single title="Take it apart into single strings" depth="quick"}
+Every language is a union of single strings, each of them regular. So $a^nb^n$ breaks “infinite union” and “every subset” at once.
+
+- **Works when:** the claim says “every”, “always” or “closed under”. One counterexample is enough.
+- **Fails when:** the claim says “some” or “has a”. “Every language has a regular subset” is true: take $\varnothing$.
+- **Example:** infinite intersections fail too: remove the strings $a^nb^n$ from $\Sigma^*$ one by one.
+:::
+
 :::trap{#trap-subset title="Finite is about the subset" depth="quick"}
 “Every **finite** subset of a non-regular set is regular” is true. A finite set is always regular, wherever it comes from.
 :::
@@ -115,8 +123,20 @@ Both languages on the right are regular, so $L$ is too.
 :::
 ::::
 
-:::trick{#trick-complement title="Complement works both ways" depth="quick"}
-$L$ is regular **exactly when** its complement is. So the complement of a non-regular language is never regular.
+:::trick{#trick-plug title="Plug in the extreme sets" depth="quick"}
+Put $\Sigma^*$ for the known part of a union, and $\varnothing$ for the known part of an intersection. The unknown part can then be $a^nb^n$.
+
+- **Works when:** the question asks what is “always” true, and the extreme set fits every condition given.
+- **Fails when:** the parts may not meet, $A \cap B = \varnothing$. Then $B$ is always regular.
+- **Example:** $A$ and $A - B$ are regular. Is $B$? Put $A = \varnothing$: no.
+:::
+
+:::trick{#trick-complement title="Judge the complement instead" depth="quick"}
+If the complement looks easier, decide that one. $L$ is regular exactly when its complement is.
+
+- **Works when:** the question is about “regular”.
+- **Fails when:** the question says “context-free”. The strings that are **not** of the form $ww$ are context-free, but $\{ww\}$ is not.
+- **Example:** $\{a^n : n \text{ is not a prime}\}$: its complement has the prime lengths, so it is not regular.
 :::
 
 :::pyq{id="cse-2026-1-cs-41" view="row" title="L₁ ∩ L₂ and L₂ are regular" tests="fig-plate,ex-backwards" depth="quick"}
@@ -162,6 +182,14 @@ $R$ can fail. $S$ is **always regular**.
 :::
 ::::
 
+:::trick{#trick-twice title="Is a part repeated in the result?" depth="quick"}
+Look at the **new** strings. A part written twice, such as $ww$, can break it: test $L = a^*b$. A missing beginning or end does no harm.
+
+- **Works when:** the operation is defined for every regular $L$.
+- **Fails when:** the **middle** is missing and the lengths are linked. The outer thirds of $a^*bc^*$, cut with $a^*c^*$, give $a^nc^n$: not regular.
+- **Example:** $\{w : ww \in L\}$: the result has $w$ once, so it is regular.
+:::
+
 :::machine{#try-prefix spec="toc-05-try-prefix" depth="quick"}
 :::
 
@@ -201,6 +229,14 @@ From `a` and `b` alone the star already builds every string.
 $Q^* = \Sigma^*$. $Q$ has dropped out, so it is **always regular**.
 :::
 ::::
+
+:::trick{#trick-sigma title="Set P to everything" depth="quick"}
+Put $P = \Sigma^*$ and $Q = a^nb^n$. Strike every option that turns into $Q$ or its complement. Prove what is left with the closure table.
+
+- **Works when:** nothing forbids $P = \Sigma^*$. The condition $Q \subseteq P$ allows it.
+- **Fails when:** $P$ is known to be finite. Then $P \cap Q$ is finite, so it is regular after all.
+- **Example:** $P \cup Q$ becomes $\Sigma^*$ and survives. Proof: $Q \subseteq P$, so it is just $P$. Always regular.
+:::
 
 :::pyq{id="cse-2011-cs-24" view="row" title="P regular, Q context-free, Q inside P" tests="fig-regions" depth="quick"}
 :::

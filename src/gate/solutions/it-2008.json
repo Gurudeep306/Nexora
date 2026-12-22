@@ -2007,6 +2007,7 @@
           "reason": "Palindromes are the only non-regular language here."
         }
       ],
+      "shortcut": "Clear the easy ones. $L_1$ has the limit 10000, so it is finite. $L_3$ needs 4 states. Every option except **D** names one of these two.\n\n- **Works when:** the options are combinations, so two verdicts are enough.\n- **Fails when:** you call palindromes non-regular without looking at the alphabet. Over one letter every string is a palindrome, and $a^*$ is regular.",
       "pitfalls": [
         "Seeing $0^m1^n$ with $m\\le n$ and calling it non-regular — the bound 10000 makes it finite."
       ],

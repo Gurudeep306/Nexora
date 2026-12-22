@@ -511,6 +511,7 @@
           "reason": "$\\{1^n01^n\\mid n\\ge0\\}$ needs matching counts; not regular."
         }
       ],
+      "shortcut": "Write the strings out. A: 1, 10, 100, 1000 is $10^*$, a machine at a glance. B has growing gaps. C and D must match two counts. **A**.\n\n- **Works when:** the numbers are powers of the **base** in which they are written.\n- **Fails when:** the base is another one. The powers of 3 are $10^*$ in base 3, but written in binary they are not regular.",
       "pitfalls": [
         "Assuming 'powers of two' is non-regular in every encoding; the binary encoding makes it trivial."
       ],
@@ -2232,6 +2233,7 @@
           "reason": "True: regular sets are closed under intersection via the product automaton."
         }
       ],
+      "shortcut": "Strike A and C at once: a finite set is regular wherever it comes from. D is on the closure list. The false one is **B**, and $a^nb^n$ inside $a^*b^*$ shows it.\n\n- **Works when:** “finite” describes the set you judge.\n- **Fails when:** “finite” describes something else. “Every language over a finite alphabet is regular” is false.",
       "pitfalls": [
         "Confusing \"subset\" closure with closure under operations like intersection."
       ],

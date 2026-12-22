@@ -78,6 +78,14 @@ Every cut breaks with $i = 0$: **not regular**. Repeating $y$ would prove nothin
 :::
 ::::
 
+:::trick{#trick-direction title="Which way should you pump?" depth="quick"}
+Start on the border of the condition. Then pump the way that crosses it: fewer of the first letter for $n > m$, more for $n < m$.
+
+- **Works when:** the condition compares two blocks, and $y$ lies in the first one.
+- **Fails when:** you use $i = 0$ out of habit. For $n < m$ and $s = a^pb^{p+1}$, removing a’s keeps the string in $L$. Take $i = 2$.
+- **Example:** $n \ge m$: take $s = a^pb^p$ and $i = 0$.
+:::
+
 :::practice{id="nx-toc-05-03-q01" view="row" title="Choose the winning move" depth="quick"}
 :::
 :::practice{id="nx-toc-05-03-q02" view="row" title="How many legal cuts?" depth="quick"}
@@ -110,6 +118,14 @@ $b^{10}$ needs $|y| = 7$, so $p \ge 7$.
 $\max(5, 2, 4, 7) =$ **7**.
 :::
 ::::
+
+:::trick{#trick-largest title="Take the largest option" depth="quick"}
+If $p$ works, every larger number works too. So when just one option can be a pumping length, it is the largest.
+
+- **Works when:** the question asks which one **can** be a pumping length, with a single answer.
+- **Fails when:** it asks for the **smallest** one. For $\{a^{4+2k}\}$, 6 works, but the smallest is 5.
+- **Example:** $\{a^{1+5k}\}$ with options 2, 3, 4, 7: only 7 can be right. Check: $\max(2, 5) = 5 \le 7$.
+:::
 
 :::trap{#trap-states title="p is not the number of states" depth="quick"}
 A DFA with $n$ states shows that $p = n$ **works**. A smaller $p$ may work as well. For a finite language the smallest is (longest length) + 1.
@@ -153,6 +169,14 @@ Only **(ii)** is true.
 :::
 ::::
 
+:::trick{#trick-one-way title="Strike out “satisfies, so”" depth="quick"}
+Any option that concludes something from “$L$ satisfies the pumping lemma” is wrong, whichever way it concludes.
+
+- **Works when:** passing the lemma is the only fact you have.
+- **Fails when:** the text says $L$ does **not** satisfy it. Then “$L$ is not regular” is a correct conclusion.
+- **Example:** “$L$ satisfies the lemma, so $L$ is infinite” is wrong as well: every finite language satisfies it.
+:::
+
 :::pyq{id="it-2005-cs-40" view="row" title="It satisfies both pumping lemmas" tests="fig-survive" depth="quick"}
 :::
 :::practice{id="nx-toc-05-03-q05" view="row" title="Which claims about the lemma hold?" depth="quick"}
@@ -185,6 +209,14 @@ The longest possible length is 3, and one such string is accepted.
 **Finite**, and the longest string has length 3.
 :::
 ::::
+
+:::trick{#trick-cross-out title="Cross out useless states" depth="quick"}
+Cross out states that the start cannot reach, and states that cannot reach a double ring. If any loop is left, $L$ is infinite.
+
+- **Works when:** every arrow reads a symbol.
+- **Fails when:** the loop reads only ε. Going round it adds nothing, so the language can still be finite.
+- **Example:** in the figure, choose *Loop in the dead state*: the loop is crossed out, so $L$ is finite.
+:::
 
 :::practice{id="nx-toc-05-03-q06" view="row" title="A long string in an infinite language" depth="quick"}
 :::

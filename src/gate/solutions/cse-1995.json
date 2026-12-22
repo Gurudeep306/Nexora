@@ -2629,6 +2629,7 @@
           "reason": "A union can be regular even when one part is not — here it is $\\Sigma^*$."
         }
       ],
+      "shortcut": "$L$ is everything, so $L \\cup R$ is everything: regular. $R$ alone is $0^n1^n$: not regular. **C**.\n\n- **Works when:** the operation is a union with $\\Sigma^*$.\n- **Fails when:** it is an intersection. $\\Sigma^* \\cap R$ is $R$ itself, so that answer would be “not regular”.",
       "pitfalls": [
         "Assuming the union of a regular and a non-regular language must be non-regular."
       ],

@@ -47,6 +47,14 @@ $a^*b^*$ is regular, so $L$ is **not**.
 :::
 ::::
 
+:::trick{#trick-sieve title="Try a*b* first" depth="quick"}
+Intersect with $a^*b^*$. For strings of the form $ww$ use $a^*ba^*b$. Then read off the exponents.
+
+- **Works when:** two free counts are still compared after the cut.
+- **Fails when:** the sieve fixes the counts itself. “As many a’s as b’s” cut with $(ab)^*$ gives $(ab)^*$, which is regular. That says nothing about $L$.
+- **Example:** $\{w : n_a(w) < n_b(w)\}$ becomes $a^nb^m$ with $n < m$: not regular.
+:::
+
 :::trap{#trap-sieve title="A regular result proves nothing" depth="quick"}
 $L \cap R$ regular tells you nothing about $L$. Even $R = \varnothing$ gives a regular result.
 :::
@@ -84,6 +92,14 @@ $A \cdot \Sigma^* = \Sigma^*$.
 :::
 ::::
 
+:::trick{#trick-pair title="Take A and its complement" depth="quick"}
+To refute “never regular”, let $B$ be the complement of $A$. The union is $\Sigma^*$ and the intersection is $\varnothing$.
+
+- **Works when:** $A$ and $B$ are not linked by any other condition.
+- **Fails when:** the question adds $A \subseteq B$. Then $A \cup B = B$ and $A \cap B = A$, and both stay not regular.
+- **Example:** the symmetric difference of $A$ with itself is $\varnothing$, so that can be regular too.
+:::
+
 :::practice{id="nx-toc-05-05-q03" view="row" title="Two non-regular languages" depth="quick"}
 :::
 :::practice{id="nx-toc-05-05-q04" view="row" title="Glue something to aⁿbⁿ" depth="quick"}
@@ -119,7 +135,11 @@ $\frac{4 \cdot 6}{2} + 1 = 13$.
 ::::
 
 :::trick{#trick-frobenius title="The longest length you cannot make" depth="quick"}
-If $x$ and $y$ have no common divisor, every length above $xy - x - y$ can be made, and that one cannot. For 3 and 5 it is 7. Three or more block lengths have no such rule: fill in a number line.
+For blocks of $x$ and $y$ it is $xy - x - y$. Every larger length can be made.
+
+- **Works when:** $x$ and $y$ have no common divisor.
+- **Fails when:** they have one. For 4 and 6 the formula says 14, but 14 = 4 + 4 + 6. Divide by 2 first: 2 and 3 give 1, so the longest missing even length is 2.
+- **Example:** 3 and 5: $15 - 8 = 7$.
 :::
 
 :::practice{id="nx-toc-05-05-q05" view="row" title="States for blocks of 4 and 7" depth="quick"}
@@ -156,6 +176,14 @@ $h(L) = a^*$.
 **Regular**, though $L$ is not. So never reason backwards from $h(L)$.
 :::
 ::::
+
+:::trick{#trick-image title="Replace inside the exponents" depth="quick"}
+Write the language with exponents and replace the letters there: $a^nb^n$ becomes $h(a)^nh(b)^n$. If one part vanishes, or both become powers of the same string, the comparison is gone.
+
+- **Works when:** the two blocks stand next to each other.
+- **Fails when:** a separator stays between them. With $a, b \to 0$ and $c \to 1$, $a^ncb^n$ becomes $0^n10^n$: still not regular.
+- **Example:** $a \to 0,\ b \to 00$: $0^{3n}$, regular.
+:::
 
 :::machine{#try-preimage spec="toc-05-try-preimage" depth="quick"}
 :::

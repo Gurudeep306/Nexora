@@ -1976,6 +1976,7 @@
           "reason": "(D) is correct."
         }
       ],
+      "shortcut": "“Strongest” means the **smallest** class. Go up the ladder: regular, context-free, context-sensitive, recognizable. Regular is already true for every finite language, so stop there: **D**.\n\n- **Works when:** the question asks for the strongest claim, and the options lie on this ladder.\n- **Fails when:** the word “strongest” is missing. Then B and C are correct too, since every regular language is also context-sensitive and recognizable.",
       "verification": "Hierarchy: finite ⊂ regular ⊂ CFL ⊂ CSL ⊂ recursive ⊂ RE."
     },
     "cse-1991-a-4-i": {

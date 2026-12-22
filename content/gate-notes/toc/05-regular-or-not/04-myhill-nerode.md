@@ -59,6 +59,14 @@ After ε: ab or ba. After `a`: b. After `b`: a. After `ab` or `ba`: only ε. Aft
 :::
 ::::
 
+:::trick{#trick-endings title="Count lists of endings" depth="quick"}
+Next to each prefix write **all** endings that complete it. Different lists are different classes. Add one for the empty list.
+
+- **Works when:** the language is finite, or the lists have short names.
+- **Fails when:** you compare only the shortest ending. In $\{ab, bb, bab\}$ both `a` and `b` can end with b, but `b` can also end with ab: two classes.
+- **Example:** $\{aa, ba\}$: after `a` and after `b` the list is {a}. In all 4 classes.
+:::
+
 :::trap{#trap-accept title="Two groups are not two classes" depth="quick"}
 “In $L$” and “not in $L$” is only the first cut, made by the ending ε. Strings that are both rejected can still be separated by a longer ending.
 :::
@@ -105,8 +113,12 @@ Endless classes, so **not regular**. No $p$, no cuts.
 :::
 ::::
 
-:::trick{#trick-mn title="It never gets stuck" depth="quick"}
-The pumping lemma can fail to prove that a language is not regular. Myhill–Nerode works in both directions, so such a list always exists.
+:::trick{#trick-mn title="Finish the shorter one" depth="quick"}
+Take the part that must be remembered as $x_i$. For a pair $i < j$ use the ending that **just** completes $x_i$.
+
+- **Works when:** this ending does not complete $x_j$ as well.
+- **Fails when:** you complete the longer one. For $a^nb^m$ with $n \le m$, the ending $b^j$ completes both $a^i$ and $a^j$. The ending $b^i$ completes only $a^i$.
+- **Example:** $a^nb^n$: $x_i = a^i$, ending $b^i$.
 :::
 
 :::practice{id="nx-toc-05-04-q04" view="row" title="Which list of strings proves it?" depth="quick"}

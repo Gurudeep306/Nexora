@@ -2938,6 +2938,7 @@
           "reason": "Both statements are true, so \"neither\" is wrong."
         }
       ],
+      "shortcut": "$S_2$ is a known fact. For $S_1$ count: an infinite set has uncountably many subsets, but there are only countably many Turing machines. So some subset is undecidable. Both are true: **C**.\n\n- **Works when:** the language is infinite and the claim only needs **some** subset.\n- **Fails when:** the word “infinite” is missing. “Every regular language contains an undecidable subset” is false: all subsets of a finite language are finite.",
       "pitfalls": [
         "Thinking a subset of a regular language must be regular (or at least decidable) — subsets inherit nothing."
       ],

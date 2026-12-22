@@ -2526,7 +2526,7 @@
           "reason": "True: complement and union both preserve regularity."
         }
       ],
-      "shortcut": "\"Regular op non-regular\" can go either way (pick $\\phi$ or $\\Sigma^*$ to break it); \"complement of non-regular\" is always non-regular because complement is an involution that preserves regularity.",
+      "shortcut": "Break options with $\\varnothing$ and $\\Sigma^*$. A: $L_1 = \\varnothing$, $L_2 = \\Sigma^*$. B: $L_1 = \\Sigma^*$. C holds because complement works both ways, D by closure: **C and D**.\n\n- **Works when:** $L_1$ and $L_2$ may be any regular languages.\n- **Fails when:** $L_1$ is known to be finite. Then B is true: adding finitely many strings cannot repair $L_3$.",
       "pitfalls": [
         "Reading $L_1 \\cap \\overline{L_2} = \\phi$ as equality — it is only containment.",
         "Assuming \"regular ∪ non-regular is non-regular\" — true for some pairs, not always."

@@ -211,6 +211,7 @@
           "reason": "S1 is regular."
         }
       ],
+      "shortcut": "Look for an exponent letter that stands twice. S1: $n$ stands once, even lengths. S2: $m$ and $n$ come back in $0^{m+n}$. So only S1 is correct: **A**.\n\n- **Works when:** the blocks can be told apart because their symbols differ.\n- **Fails when:** all blocks use one symbol. $0^m0^n0^{m+n}$ is only “even length, at least 4”: regular.",
       "verification": "S2 is context-free (push for every symbol of $0^m1^n$, pop on the final block) but not regular, consistent with the pumping argument."
     },
     "cse-2001-a-5": {
@@ -1583,6 +1584,7 @@
           "reason": "Only $L3$ (even-length strings of 0s) is regular."
         }
       ],
+      "shortcut": "Skip $L1$ and $L2$. $L3$ has even lengths: regular, so A is out. $L4$ has gaps that grow for ever: not regular, so B and C are out. **D**.\n\n- **Works when:** the options differ in the languages you have judged.\n- **Fails when:** you see growing gaps only at the start. Lengths 0, 1, 4, 9 and then everything from 16 on form a regular set, because the gaps settle.",
       "pitfalls": [
         "Mistaking $ww^R$ for regular because palindromes \"look simple\"."
       ],

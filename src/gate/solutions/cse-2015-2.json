@@ -3995,6 +3995,7 @@
           "reason": "Misses $L_1$, which is regular despite the $w^R$."
         }
       ],
+      "shortcut": "$L_3$ is regular and $L_2$ is not ($m \\ne n$ joins two counts). That leaves A and D, which differ in $L_1$. There $x$ is in the middle, so $w$ shrinks to one letter: regular. **A**.\n\n- **Works when:** $x$ is free, not empty, and stands between $w$ and $w^R$.\n- **Fails when:** $x$ is missing. In $\\{ww^R\\}$ nothing can swallow the inner letters, and the language is not regular.",
       "pitfalls": [
         "Seeing $w^R$ and assuming a palindrome-like non-regular language; the free middle $x$ absorbs everything."
       ],

@@ -3527,6 +3527,7 @@
         "value": "No.",
         "matchesKey": true
       },
+      "shortcut": "Take $A = \\Sigma^*$. Then $A \\cup B = \\Sigma^*$ whatever $B$ is, for example $B = \\{a^nb^n\\}$. The answer is **no**.\n\n- **Works when:** $A$ is allowed to cover $B$.\n- **Fails when:** the question adds $A \\cap B = \\varnothing$. Then $B = (A \\cup B) - A$, a difference of regular languages, and the answer turns into yes.",
       "pitfalls": [
         "Closure under union goes one way only: regular ∪ regular is regular. The converse does not hold."
       ],

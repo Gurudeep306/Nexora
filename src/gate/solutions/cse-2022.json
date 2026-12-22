@@ -2581,6 +2581,7 @@
           "reason": "False: both languages are regular."
         }
       ],
+      "shortcut": "Put the smallest value. $L_1$ with $n = 0$ is $\\Sigma^*$. $L_2$ with $|w| = 1$ is “first letter = last letter, length at least 3”. Both are regular, and so also context-free: **A, B, C**.\n\n- **Works when:** the middle part is **any** string, so that it swallows the rest.\n- **Fails when:** the middle is restricted. $\\{a^nwa^n : w \\in b^+\\}$ is $a^nb^ka^n$, and the two ends must match: not regular.",
       "pitfalls": [
         "Seeing $a^n \\dots a^n$ or $w \\dots w^R$ and assuming non-regular — the unrestricted middle string absorbs the matching."
       ],

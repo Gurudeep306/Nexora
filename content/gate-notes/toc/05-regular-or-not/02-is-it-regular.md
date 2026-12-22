@@ -63,6 +63,14 @@ Both are **regular**. The memory needs a limit, not the length.
 :::
 ::::
 
+:::trick{#trick-limit title="Look for a number before the shape" depth="quick"}
+Scan for a limit such as $n \le 10^6$ first. If every exponent is bounded, tick “regular” and do not look at the shape.
+
+- **Works when:** the limit covers **all** exponents.
+- **Fails when:** one exponent stays free and is compared: $\{a^nb^mc^m : n \le 10\}$ is not regular.
+- **Example:** $\{a^nb^nc^n : n \le 100\}$ is regular, though without the limit it is not even context-free.
+:::
+
 :::pyq{id="it-2005-cs-6" view="row" title="0ⁿ1ⁿ2ⁿ with n up to a million" tests="fig-limit" depth="quick"}
 :::
 :::pyq{id="cse-1991-a-3-xiv" view="row" title="The strongest true claim about a finite language" tests="ex-bounded" depth="quick"}
@@ -101,6 +109,14 @@ Which are regular? (i) $a^nb^{3m}$, (ii) $a^nb^{3n}$, (iii) $a^nb^m$ with $n + m
 **(i) and (iii).**
 :::
 ::::
+
+:::trick{#trick-underline title="Underline the letters in the exponents" depth="quick"}
+A letter that stands in two exponents, or a condition that joins two of them, means a comparison: not regular. Separate letters: regular.
+
+- **Works when:** the blocks use different symbols and nothing has a limit.
+- **Fails when:** there is only one symbol, or only a remainder counts. $a^na^n$ is just $(aa)^*$, and $a^nb^m$ with $n + m$ even is regular.
+- **Example:** $a^nb^mc^n$: $n$ stands twice, so not regular.
+:::
 
 :::trap{#trap-intersection title="Simplify the set before you judge it" depth="quick"}
 An intersection can remove the hard part. With $L = \{a,b\}^*$ and $M = \{a^nb^nc^m\}$, a string of $L \cap M$ has no c, so $a^nb^n$ is what remains.
@@ -150,6 +166,14 @@ That is four states, and one dead state for leaving the band on either side.
 :::
 ::::
 
+:::trick{#trick-long-run title="Start with a million 0s" depth="quick"}
+Read $0^{1000000}$ and ask: can the string still be saved, and does it need about as many 1s? If yes, the count has no limit: not regular.
+
+- **Works when:** the condition compares two counts.
+- **Fails when:** only remainders matter. For $n_0 \equiv n_1 \pmod 3$ the long run can be saved too, but one or two symbols are enough: regular.
+- **Example:** “$|n_0 - n_1| \le 2$ at every prefix” is lost after `000`. So the count is bounded: regular.
+:::
+
 :::pyq{id="cse-2006-cs-29" view="row" title="Four conditions on 0s and 1s" tests="fig-band" depth="quick"}
 :::
 :::practice{id="nx-toc-05-02-q04" view="row" title="States for a band of 3" depth="quick"}
@@ -181,6 +205,14 @@ $ab^n \cdot b \cdot ab^n$ needs all of $w = ab^n$: **not regular**.
 $wxw^R$ and $a^nxa^n$ are regular, $wxw$ is not.
 :::
 ::::
+
+:::trick{#trick-where-x title="Where does the free part stand?" depth="quick"}
+If $x$ stands **between** $w$ and $w^R$, shrink $w$ to one letter: regular. If $x$ stands outside, as in $ww^Rx$, the pair still has to match: not regular.
+
+- **Works when:** there are two or more symbols, and no part may be empty.
+- **Fails when:** the second copy is not reversed. $wxw$ is not regular: `abbab` begins with a and ends with b.
+- **Example:** $xww^R$: outside, so not regular.
+:::
 
 :::trap{#trap-empty-w title="Check whether w may be empty" depth="quick"}
 If $w = \varepsilon$ is allowed, then $\{wxw\}$ with a free $x$ is simply $\Sigma^*$.
@@ -223,6 +255,14 @@ $0(0+1)^*1$: **regular**.
 :::
 ::::
 
+:::trick{#trick-in-a-row title="Two in a row?" depth="quick"}
+Try to write one pattern twice without the other in between. Then swap the roles. If both are impossible, the difference stays small: regular.
+
+- **Works when:** you have tried it both ways.
+- **Fails when:** one pattern contains the other. `0` can come twice without `01`, yet “as many `0` as `01`” is regular. It only says that a 1 follows every 0.
+- **Example:** `000` against `111`: `0000` holds `000` twice, so the difference has no limit. Not regular.
+:::
+
 :::pyq{id="cse-2014-2-cs-36" view="row" title="110 against 011, 000 against 111" tests="fig-pair" depth="quick"}
 :::
 :::practice{id="nx-toc-05-02-q07" view="row" title="States for “as many ab as ba”" depth="quick"}
@@ -256,6 +296,14 @@ Unary: lengths 1, 4, 16, 64. The gaps grow for ever, so **not regular**.
 Regular in binary only.
 :::
 ::::
+
+:::trick{#trick-gaps title="Write down the gaps" depth="quick"}
+For lengths of one letter, write the first six lengths and the gaps between them. Gaps that grow for ever: not regular.
+
+- **Works when:** the string has one letter, so it is its length.
+- **Fails when:** the numbers are in binary, or a star stands around the set. $\{a^{n^2}\}$ has growing gaps, but $\{a^{n^2}\}^* = a^*$.
+- **Example:** $n(n+1)$: lengths 0, 2, 6, 12, 20, gaps 2, 4, 6, 8. Not regular.
+:::
 
 :::pyq{id="cse-1998-a-10" view="row" title="Which set can a DFA recognise?" tests="fig-numbers" depth="quick"}
 :::
