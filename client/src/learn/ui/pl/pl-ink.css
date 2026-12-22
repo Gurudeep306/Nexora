@@ -137,9 +137,10 @@
 :root[data-ui='ink'] :is(.rf-prose, body) .plb-hints { display: grid; gap: var(--s2); margin: 0; padding-inline-start: var(--s5); color: var(--text); font: var(--w-ui) var(--t-ui) / var(--lh-read) var(--font-ui); }
 :root[data-ui='ink'] :is(.rf-prose, body) .plb-hints > li { margin: 0; animation: plb-in 200ms ease-out; }
 
-/* Said only while the keyboard is in the editor. */
-:root[data-ui='ink'] .plb-leave { display: none; }
-:root[data-ui='ink'] .plb-editor:focus-within + .plb-leave { display: block; }
+/* Said only while the keyboard is in the editor. It always keeps its space: if it left the page,
+   pressing the mouse on Run would move the button away before the click landed. */
+:root[data-ui='ink'] .plb-leave { visibility: hidden; }
+:root[data-ui='ink'] .plb-editor:focus-within + .plb-leave { visibility: visible; }
 
 /* ── Deeper and doors ── */
 :root[data-ui='ink'] .plb-deeper-t { display: flex; align-items: center; gap: var(--s2); inline-size: 100%; min-block-size: 44px; padding: var(--s2) var(--s4); border: 0; border-radius: var(--r-md); background-color: var(--surface-1); box-shadow: var(--ui-solid); color: var(--text); font: var(--w-label) var(--t-ui) / var(--lh-sm) var(--font-ui); text-align: start; cursor: pointer; }
