@@ -32,6 +32,7 @@ truth = bool(value)             # @start,test,done
   },
   syntax: {
     store: [['passed', 'the name for the answer'], ' ', ['=', 'stores what is on its right'], ' ', ['marks >= 40', 'a question; its answer is True or False']],
+    six: [['<', 'below'], '   ', ['<=', 'below or equal'], '   ', ['>', 'above'], '   ', ['>=', 'above or equal'], '   ', ['==', 'equal'], '   ', ['!=', 'not equal']],
     range: [['3 <=', 'first question: is x at least 3?'], ' ', ['x', 'written once, used in both questions'], ' ', ['<= 7', 'second question: is x at most 7?']],
     logic: ['(', ['sat or sun', 'true when at least one is'], ') ', ['and', 'true when both sides are'], ' ', ['not exam', 'turns True into False, False into True']],
     guard: [['x != 0', 'the guard, always checked first'], ' ', ['and', 'stops here when the guard is false'], ' ', ['10 / x >= 2', 'runs only when dividing is safe']],

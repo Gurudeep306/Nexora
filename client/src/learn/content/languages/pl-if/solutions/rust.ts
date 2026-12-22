@@ -43,7 +43,7 @@ fn main() {
     io::stdin().read_line(&mut line).unwrap();
     let day: i32 = line.trim().parse().unwrap();
     match day {
-        1 | 2 | 3 | 4 | 5 => println!("weekday"),
+        1..=5 => println!("weekday"),
         6 | 7 => println!("weekend"),
         _ => println!("no such day"),
     }

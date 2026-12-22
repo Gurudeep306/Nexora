@@ -38,11 +38,11 @@ if ticket == 1 { // @start,q1
 }
 `,
     'pl-if-jump': prog`
-match place {                     // @start,jump
-  1 => println!("gold"),        // @l0
-  2 => println!("silver"),      // @l1
-  3 => println!("bronze"),      // @l2
-  _ => println!("thank you"),   // @l3
+match place {                     // @start
+  1 => println!("gold"),        // @c0,l0
+  2 => println!("silver"),      // @c1,l1
+  3 => println!("bronze"),      // @c2,l2
+  _ => println!("thank you"),   // @c3,l3
 }                                 // @end
 `,
     'pl-if-choose': prog`

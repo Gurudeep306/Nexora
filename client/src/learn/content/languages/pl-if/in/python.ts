@@ -34,11 +34,11 @@ else:
     print("buy a ticket")   # @buy
 `,
     'pl-if-jump': prog`
-match place:                      # @start,jump
-    case 1: print("gold")         # @l0
-    case 2: print("silver")       # @l1
-    case 3: print("bronze")       # @l2
-    case _: print("thank you")    # @l3
+match place:                      # @start
+    case 1: print("gold")         # @c0,l0
+    case 2: print("silver")       # @c1,l1
+    case 3: print("bronze")       # @c2,l2
+    case _: print("thank you")    # @c3,l3
 # carry on here                   # @end
 `,
     'pl-if-choose': prog`

@@ -5,7 +5,7 @@ import type { PlLang } from '../langs'
 
 /*
  * if, else and switch: two roads that meet again, a chain of gates, a switch
- * that jumps (and, in the C family, runs on), a value chosen in one line, and
+ * that finds its case (and, in C, C++ and JavaScript, runs on), a value chosen in one line, and
  * one if inside another. The code beside each one is in in/<language>.ts.
  */
 
@@ -102,28 +102,30 @@ export const ladder: Algorithm = {
         g.clear()
         finish(i)
         t.print(grade)
-        t.step(`y${i}`, i < LADDER.length - 1 ? `Grade ${grade}, and out. ${marks} is at least ${LADDER[i + 1][0]} too, but nobody asks any more.` : `Grade ${grade}, and out.`, { marks, grade })
+        t.step(`y${i}`, i < LADDER.length - 1 ? `Grade ${grade}, and out. ${marks} is at least ${LADDER[i + 1][0]} too, but nobody asks any more.` : `Grade ${grade}, and out.`, { marks })
         return
       }
       t.ask({ q: 'Four times no. What is printed?', answer: 'F', wrong: ['nothing', 'D'], why: 'else has no question of its own. It runs when every question above it said no.' })
       g.clear()
       finish(rows.length - 1)
       t.print('F')
-      t.step('y4', 'Four times no. else asks nothing: it takes whoever is left.', { marks, grade: 'F' })
+      t.step('y4', 'Four times no. else asks nothing: it takes whoever is left.', { marks })
     })
   },
 }
 
-/* ───────────── switch: a jump ───────────── */
+/* ───────────── switch: one case ───────────── */
 
 const PLACES = ['gold', 'silver', 'bronze', 'thank you']
 /** In these a case runs on into the next one until a break (Java's arrow form doesn't). */
 const RUNS_ON: PlLang[] = ['c', 'cpp', 'js']
+/** These go straight to the case. The others try the cases from the top (JavaScript's and Go's switch, Python's and Rust's match). */
+const JUMPS: PlLang[] = ['c', 'cpp', 'java']
 
 export const jump: Algorithm = {
   id: 'pl-if-jump',
-  title: 'A switch jumps straight to its case',
-  blurb: 'One value, several cases. It goes straight to the one that matches.',
+  title: 'One value, several cases',
+  blurb: 'The case that fits is where it starts. Watch where it ends, too.',
   legend: { active: 'running now', done: 'already run', dim: 'not run' },
   inputs: [{ name: 'place', label: 'place', type: 'number', default: '2', min: 1, max: 9 }],
   random: () => ({ place: String(rint(1, 5)) }),
@@ -148,8 +150,17 @@ export const jump: Algorithm = {
         for (let r = at; r < now; r++) g.role(r, 1, 'done')
         g.role(now, col, 'active')
       }
-      paint(at, 0)
-      t.step('jump', place <= 3 ? `place is ${place}, so it jumps straight to case ${place}.` : `No case for ${place}, so it goes to ${other}.`, { place })
+      if (JUMPS.includes(lang)) {
+        paint(at, 0)
+        t.step('jump', place <= 3 ? `place is ${place}, so it jumps straight to case ${place}.` : `No case for ${place}, so it goes to ${other}.`, { place })
+      } else {
+        for (let r = 0; r <= at; r++) {
+          g.clear()
+          for (let k = 0; k < r; k++) for (let c = 0; c < g.rows[k].length; c++) g.role(k, c, 'dim')
+          g.role(r, 0, 'active')
+          t.step(`c${r}`, r === 3 ? `Nothing fitted, so ${other} takes it.` : `Is ${place} the same as ${r + 1}? ${r === at ? 'Yes, this case fits.' : 'No, on to the next case.'}`, { place })
+        }
+      }
       const upTo = (from: number, to: number) => PLACES.slice(from, to + 1).join(', ')
       const last = runsOn && at === 1 ? 2 : at
       t.ask({

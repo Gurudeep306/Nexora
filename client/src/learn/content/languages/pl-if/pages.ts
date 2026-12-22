@@ -47,7 +47,7 @@ const ifElse: Page = {
           t: 'md',
           md: `In 2014 Apple's code for checking secure websites had one line written twice under an if without braces. The second copy looked as if it belonged to the if. It did not: it always ran and skipped the last check, so a fake site could pass as a real one. It is known as "goto fail" (CVE-2014-1266).
 
-That is why Go and Rust make the braces compulsory, and why Python made the indentation itself the rule.
+Go and Rust make the braces compulsory, and in Python the indentation itself is the rule, so this can't happen there.
 
 **Sources.** Kernighan and Ritchie, *The C Programming Language*, §3.2. Lutz, *Learning Python*, ch. 12. The Go specification, "If statements". The Rust Reference, "if expressions".`,
         },
@@ -111,9 +111,9 @@ const chains: Page = {
 const switchMatch: Page = {
   id: 'switch',
   title: 'switch and match',
-  summary: 'One value, many cases: jump straight to the right one.',
+  summary: 'One value, many cases: run the one that fits.',
   blocks: [
-    { t: 'viz', algo: 'pl-if-jump', caption: 'No asking from the top: it jumps. Try 1, 2 and 5.' },
+    { t: 'viz', algo: 'pl-if-jump', caption: 'Watch how it finds its case. Try 1, 2 and 5.' },
     { t: 'syntax', id: 'case', title: 'One case' },
     {
       t: 'lab',
@@ -150,7 +150,9 @@ const switchMatch: Page = {
           t: 'md',
           md: `In C, C++ and JavaScript a case runs on until a break. It lets several cases share a block, and it is also a well-known source of bugs. C++ can mark it as meant with \`[[fallthrough]];\`, and Go has the word \`fallthrough\` for the rare time you want it.
 
-Newer designs dropped the habit: Java's arrow cases, Python's match (3.10) and Rust's match never run on. Python and Rust can also match shapes, not only values.
+**Jump or ask?** C, C++ and Java go straight to the case. JavaScript, Go, Python and Rust try the cases from the top, and the first that fits wins. With plain numbers you never notice.
+
+Newer designs dropped the running on: Java's arrow cases, Python's match (3.10) and Rust's match never run on. Python and Rust can also match shapes, not only values.
 
 **Sources.** Van der Linden, *Expert C Programming*, ch. 2. Java Language Specification, §14.11. PEP 636, "Structural Pattern Matching: Tutorial". The Go specification, "Switch statements".`,
         },
@@ -254,7 +256,7 @@ const clearBranches: Page = {
           md: `Every level of nesting is one more thing to hold in your head. Two ways out:
 
 - **Join the questions** with and, when the inner if has no else.
-- **Send the special cases away first**: no ticket, done; too young, done; and the normal case stands last, not indented at all. A chain does this, and so does leaving a function early, which comes two stops from here.
+- **Send the special cases away first**: no ticket, done; too young, done; and the normal case stands last, not indented at all. A chain does this, and so does leaving a function early, which Functions shows.
 
 **Sources.** Kernighan and Ritchie, *The C Programming Language*, §3.2, on the else that belongs to the nearest if. Bodner, *Learning Go*, ch. 4. Slatkin, *Effective Python*.`,
         },

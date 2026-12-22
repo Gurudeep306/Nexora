@@ -38,11 +38,11 @@ if ticket == 1 { // @start,q1
 }
 `,
     'pl-if-jump': prog`
-switch place {                    // @start,jump
-case 1: fmt.Println("gold")       // @l0
-case 2: fmt.Println("silver")     // @l1
-case 3: fmt.Println("bronze")     // @l2
-default: fmt.Println("thank you") // @l3
+switch place {                    // @start
+case 1: fmt.Println("gold")       // @c0,l0
+case 2: fmt.Println("silver")     // @c1,l1
+case 3: fmt.Println("bronze")     // @c2,l2
+default: fmt.Println("thank you") // @c3,l3
 }                                 // @end
 `,
     'pl-if-choose': prog`

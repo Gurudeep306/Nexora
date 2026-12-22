@@ -38,11 +38,11 @@ if (ticket === 1) {   // @start,q1
 }
 `,
     'pl-if-jump': prog`
-switch (place) {                  // @start,jump
-  case 1: console.log("gold"); break;   // @l0
-  case 2: console.log("silver");          // @l1
-  case 3: console.log("bronze"); break; // @l2
-  default: console.log("thank you");     // @l3
+switch (place) {                  // @start
+  case 1: console.log("gold"); break;   // @c0,l0
+  case 2: console.log("silver");          // @c1,l1
+  case 3: console.log("bronze"); break; // @c2,l2
+  default: console.log("thank you");     // @c3,l3
 }                                 // @end
 `,
     'pl-if-choose': prog`
@@ -52,7 +52,7 @@ const bigger = a > b ? a : b;     // @start,fill,answer,pick
   syntax: {
     if: [['if', 'what follows runs only on a yes'], ' ', ['(marks >= 40)', 'the question, always in ( )'], ' ', ['{ … }', 'the yes block'], ' ', ['else', 'otherwise, on a no'], ' ', ['{ … }', 'the no block']],
     chain: [['}', 'ends the block before'], ' ', ['else if', 'asked only when every answer above was no'], ' ', ['(marks >= 40)', 'the next question'], ' ', ['{', 'its block starts']],
-    case: [['case 2:', 'jump here when the value is 2'], ' ', ['console.log("silver");', 'what to do'], ' ', ['break;', 'leave the switch; without it the next case runs too']],
+    case: [['case 2:', 'start here when the value is 2'], ' ', ['console.log("silver");', 'what to do'], ' ', ['break;', 'leave the switch; without it the next case runs too']],
     choose: [['count === 1', 'the question'], ' ', ['?', 'is it true?'], ' ', ['"item"', 'the value on a yes'], ' ', [':', 'otherwise'], ' ', ['"items"', 'the value on a no']],
     both: ['if (', ['ticket === 1', 'the outer question'], ' ', ['&&', 'two ifs, one inside the other, in one'], ' ', ['age >= 18', 'the inner question'], ') {'],
   },

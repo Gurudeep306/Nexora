@@ -23,7 +23,7 @@ const booleans: Page = {
       t: 'make',
       id: 'pass',
       title: 'Did they pass?',
-      task: 'The input is the marks, 0 to 100. Print `yes` for 40 or more, otherwise `no`.',
+      task: 'The input is the marks, 0 to 100. Print `yes` for 40 or more, otherwise `no`. The part that picks between the two words is written for you; the next stop explains it.',
       tests: [
         { input: '72\n', output: 'yes\n' },
         { input: '40\n', output: 'yes\n' },
@@ -63,6 +63,7 @@ const comparison: Page = {
   summary: 'Six ways to compare, the edges of a range, and the difference between storing and asking.',
   blocks: [
     { t: 'viz', algo: 'pl-cond-range', caption: 'A range has two ends, so it takes two questions. Try 2, 3 and 8.' },
+    { t: 'syntax', id: 'six', title: 'Six questions about two values' },
     { t: 'syntax', id: 'range', title: 'From 3 to 7' },
     {
       t: 'lab',
@@ -152,7 +153,7 @@ const logic: Page = {
           t: 'md',
           md: `These are **De Morgan's laws**. "Not (from 3 to 7)" becomes "below 3 or above 7".
 
-**What binds first:** and always goes before or, and both wait for the comparisons. Only not differs. In Python it waits for the comparison, so \`not x > 5\` flips the answer. In the other languages it goes first, so \`!x > 5\` flips x: write \`!(x > 5)\`. When and and or meet on one line, write the brackets anyway.
+**What binds first:** and always goes before or, and both wait for the comparisons. Only not differs. In Python it waits for the comparison, so \`not x > 5\` flips the answer. In the other languages it goes first, so \`!x > 5\` asks about a flipped x. Java and Go refuse that; C, C++, JavaScript and Rust quietly answer something else. Write \`!(x > 5)\`. When and and or meet on one line, write the brackets anyway.
 
 A single \`&\` or \`|\` is a different operator: it works on the bits of numbers and always runs both sides.
 

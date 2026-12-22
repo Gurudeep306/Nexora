@@ -18,6 +18,7 @@ const words = (lang: PlLang = 'python') => ({
   and: lang === 'python' ? 'and' : '&&',
   or: lang === 'python' ? 'or' : '||',
   not: (s: string) => (lang === 'python' ? `not ${s}` : `!${s}`),
+  eq: lang === 'js' ? '===' : '==',
   ne: lang === 'js' ? '!==' : '!=',
   bool: (b: boolean) => (lang === 'c' ? (b ? '1' : '0') : lang === 'python' ? (b ? 'True' : 'False') : String(b)),
 })
@@ -113,9 +114,9 @@ export const leap: Algorithm = {
       const T = t.tree('expr', { label: `Is ${y} a leap year?` })
       const or = T.node(w.or)
       const and = T.node(w.and)
-      const d4 = T.node('%4 = 0')
-      const d100 = T.node('%100 ≠ 0')
-      const d400 = T.node('%400 = 0')
+      const d4 = T.node(`% 4 ${w.eq} 0`)
+      const d100 = T.node(`% 100 ${w.ne} 0`)
+      const d400 = T.node(`% 400 ${w.eq} 0`)
       T.setRoot(or)
       T.setChild(or, 0, and)
       T.setChild(or, 1, d400)
@@ -127,7 +128,7 @@ export const leap: Algorithm = {
         T.note(id, w.bool(v))
       }
       T.role(d4, 'active')
-      t.step('start', `Three small questions, joined by ${w.and} and ${w.or}. %4 = 0 asks whether ${y} divides by 4 with nothing left over.`, { y })
+      t.step('start', `Three small questions, joined by ${w.and} and ${w.or}. % 4 ${w.eq} 0 asks whether ${y} divides by 4 with nothing left over.`, { y })
       const a = y % 4 === 0
       settle(d4, a)
       t.step('d4', `${y} ${a ? 'divides' : 'does not divide'} by 4: ${w.bool(a)}.`, { y })

@@ -61,7 +61,7 @@ const triangles: Page = {
   title: 'Triangles',
   summary: 'Let the row decide where the inner loop stops.',
   blocks: [
-    { t: 'viz', algo: 'pl-pat-triangle', caption: 'See how far c goes in each row. Try n at 1 and 5.' },
+    { t: 'viz', algo: 'pl-pat-triangle', caption: 'See how long each row gets. Try n at 1 and 5.' },
     { t: 'syntax', id: 'upto', title: 'As far as the row number' },
     {
       t: 'lab',
