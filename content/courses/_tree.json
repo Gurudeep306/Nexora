@@ -874,7 +874,8 @@
       {
        "id": "companies",
        "title": "Company rounds",
-       "href": "/courses/dsa/companies"
+       "href": "/courses/dsa/companies",
+       "pages": 8
       }
      ],
      "at": [
