@@ -73,11 +73,3 @@ export function upNext(stages: readonly { stops: Stop[] }[]): Stop | undefined {
   const open = stages.flatMap((s) => s.stops).filter((s) => s.pages && s.state !== 'done')
   return open.find((s) => s.state === 'part') ?? open[0]
 }
-
-/** The written stop after a topic for this reader: along the path, then into their language's tracks. */
-export function nextStop(topic: string, lang: PlLang): { id: string; title: string; to: string } | undefined {
-  const all = [...pathFor(lang, []), ...tracksFor(lang, '', [])].flatMap((s) => s.stops)
-  const at = all.findIndex((s) => s.id === topic)
-  const next = at < 0 ? undefined : all.slice(at + 1).find((s) => s.pages)
-  return next && { id: next.id, title: next.title, to: next.to }
-}
