@@ -13,8 +13,8 @@
 :root[data-ui='ink'] :is(.rf-prose, body) .plb-strong { margin: 0 0 var(--s2); color: var(--text); font-weight: var(--w-label); }
 :root[data-ui='ink'] .plb-card { display: grid; grid-template-columns: minmax(0, 1fr); gap: var(--s3); min-inline-size: 0; padding: var(--card-pad); border-radius: var(--r-md); background-color: var(--surface-1); box-shadow: var(--ui-solid); }
 :root[data-ui='ink'] .plb-card > .lab { margin: 0; }
-:root[data-ui='ink'] :is(.plb-wait, .plb-wait-viz) { margin-block-start: var(--s7); border-radius: var(--r-md); background-color: var(--surface-1); }
-:root[data-ui='ink'] .plb-wait-viz { block-size: 460px; margin-block-start: 0; }
+:root[data-ui='ink'] :is(.plb-wait, .plb-wait-viz) { border-radius: var(--r-md); background-color: var(--surface-1); }
+:root[data-ui='ink'] .plb-wait-viz { block-size: 460px; }
 :root[data-ui='ink'] .plb-link { padding: 0; border: 0; background: none; color: var(--link); font: inherit; cursor: pointer; text-decoration: underline; text-underline-offset: 3px; }
 :root[data-ui='ink'] .plb-done { display: inline-flex; align-items: center; gap: var(--s1); color: var(--ok); font: var(--w-label) var(--t-sm) / var(--lh-sm) var(--font-ui); }
 

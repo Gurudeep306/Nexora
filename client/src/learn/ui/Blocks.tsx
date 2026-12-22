@@ -120,7 +120,14 @@ const Stage = lazy(() => import('@/ai/stage/Stage'))
 const PlBlockView = lazy(() => import('./pl'))
 function PlBlock({ b, bank }: { b: ComponentProps<typeof PlBlockView>['b']; bank: Map<string, Question> }) {
   return (
-    <Suspense fallback={<div className="lbi-wait" aria-busy="true" />}>
+    <Suspense
+      fallback={
+        <>
+          {'title' in b && b.title && <h2 className="sr-only">{b.title}</h2>}
+          <div className="lbi-wait" aria-busy="true" />
+        </>
+      }
+    >
       <PlBlockView b={b} render={(x, i) => <LessonBlock key={i} b={x} bank={bank} />} />
     </Suspense>
   )
