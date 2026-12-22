@@ -8,6 +8,8 @@
 import type { Frame, Lesson } from './model.ts'
 import { motion } from './record.ts'
 import { gateFrame } from './adapt/gate.ts'
+import { traceFrames } from './adapt/trace.ts'
+import { trace } from '../learn/engine/tracer.ts'
 import type { Frame as GFrame } from '../gate/solution/types.ts'
 
 export interface KindExample {
@@ -138,6 +140,34 @@ export const KIND_EXAMPLES: KindExample[] = [
       m.step('Two classes keep one promise: area().')
       K.row('Circle', 'm', 'area', { tone: 'active' })
       m.step('A call to area() on a circle runs the circle’s own code.')
+      return m.done()
+    },
+  },
+  {
+    id: 'ex-loop',
+    kind: 'loop',
+    title: 'A loop as a ring: test, body, update',
+    lesson: () => {
+      const m = motion({ id: 'ex-loop', eyebrow: 'Languages', title: 'A loop as a ring' })
+      m.frames = traceFrames(
+        trace((t) => {
+          const R = t.loop('ring', { parts: [{ id: 'test', text: 'i <= 2', job: 'test' }, { id: 'body', text: 'print(i)', job: 'body' }, { id: 'step', text: 'i = i + 1', job: 'update' }], before: 'i = 1', after: 'the next line', counter: 'i' })
+          R.go('in').count(1)
+          t.step('init', 'The counter starts at 1.')
+          for (let i = 1; i <= 2; i++) {
+            R.pass(i).go('test')
+            t.step('test', `${i} is at most 2: go in.`)
+            R.go('body')
+            t.step('body', `Print ${i}.`)
+            R.go('step').count(i + 1)
+            t.step('step', 'Count one more.')
+          }
+          R.go('test')
+          t.step('test', '3 is more than 2: the loop ends.')
+          R.go('out')
+          t.step('out', 'The program goes on.')
+        }),
+      )
       return m.done()
     },
   },

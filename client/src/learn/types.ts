@@ -2,6 +2,7 @@ import type { Algorithm, Lang } from './engine/types'
 import type { Question } from './questions/types'
 import type { StageSpec } from '@/ai/stage/spec'
 import type { PlLang } from './content/languages/langs'
+import type { Ask } from './content/languages/pack'
 
 export type CalloutKind = 'note' | 'tip' | 'warn' | 'insight' | 'interview' | 'pitfall'
 
@@ -38,6 +39,27 @@ export type Block =
   | { t: 'compare'; title?: string; rows: { aspect: string; cells: Partial<Record<PlLang, string>> }[] }
   /** Blocks shown only to readers of these languages. */
   | { t: 'only'; langs: PlLang[]; blocks: Block[] }
+  /*
+   * The languages course's lesson format (docs/languages/PLAN.md §5). Each of
+   * these names something by `id`; what it is in the reader's language comes
+   * from the topic's pack (content/languages/pack.ts).
+   */
+  /** One piece of code taken apart: tap a part, it says its job. */
+  | { t: 'syntax'; id: string; title?: string }
+  /** The same code in another language: it changes shape piece by piece, each difference labelled. */
+  | { t: 'bridge'; id: string; title?: string; rows: { id: string; name: string }[] }
+  /** A program to predict, then run. */
+  | { t: 'lab'; id: string; title: string; ask: Ask; stdin?: string }
+  /** A common mistake: run it, read the real message, see the fix. */
+  | { t: 'breakit'; id: string; title: string; say?: string; stdin?: string }
+  /** Shuffled lines to put in order, some with a blank to fill. */
+  | { t: 'arrange'; id: string; title: string; goal: string; stdin?: string }
+  /** A small program to write, judged on several inputs. */
+  | { t: 'make'; id: string; title: string; task: string; /** `input: ''` for a program that reads nothing. */ tests: { input: string; output: string }[]; /** Spaces at the ends of lines count (star patterns). */ exact?: boolean; hints: [string, string, string] }
+  /** A way into another stop or a track's chapter, for readers of these languages; hidden until that topic is written. */
+  | { t: 'door'; topic: string; langs?: PlLang[]; say: string }
+  /** A closed fold with the longer story: derivations, details, history, sources. */
+  | { t: 'deeper'; title: string; blocks: Block[] }
   /** Books and chapters to read alongside (ids from docs/ai-courses/sources/books.json). */
   | { t: 'readmore'; items: { book: string; where: string; why: string }[] }
 
