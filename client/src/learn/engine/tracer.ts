@@ -12,6 +12,8 @@ import type {
   ListNode,
   ListState,
   LoopState,
+  FramesState,
+  FrameVar,
   MeterState,
   OutputState,
   QueueState,
@@ -769,6 +771,151 @@ export class TLoop {
 }
 
 /**
+ * The call stack (FramesState). Variables are named in the running call;
+ * `up` counts calls below it (1 is the caller).
+ *
+ *   const S = t.calls('calls')
+ *   S.push('main', { a: 3 })
+ *   S.push('square', { x: 3 }).copy('a', 'x'); t.step('call', …)
+ *   S.gives(9); t.step('run', …)
+ *   S.pop('y'); t.step('ret', …)        // 9 glides into the caller's y
+ */
+export class TCalls {
+  private s: FramesState
+  constructor(id: string, label?: string, rooms?: boolean) {
+    this.s = { kind: 'frames', id, label, calls: [], objects: [], copies: [], rooms }
+  }
+  get depth() {
+    return this.s.calls.length
+  }
+  private call(up = 0) {
+    return this.s.calls[this.s.calls.length - 1 - up]
+  }
+  private box(name: string, up = 0) {
+    return this.call(up)?.vars.find((x) => x.name === name)
+  }
+  push(name: string, vars: Record<string, Scalar> = {}) {
+    this.s.calls.push({ id: nextId(), name, vars: Object.entries(vars).map(([n, v]) => ({ id: nextId(), name: n, v })) })
+    return this
+  }
+  /** Rooms: a word under a room's name ("not here"), 0 being the innermost room. */
+  note(text: string | undefined, up = 0) {
+    const c = this.call(up)
+    if (c) c.note = text
+    return this
+  }
+  /** The running call ends. With `into`, what it gives lands in that box of the caller. */
+  pop(into?: string) {
+    const gives = this.s.calls.pop()?.gives
+    const c = this.call()
+    if (into && gives && c) {
+      const landed: FrameVar = { ...gives, name: into, role: 'active' }
+      const i = c.vars.findIndex((x) => x.name === into)
+      if (i < 0) c.vars.push(landed)
+      else c.vars[i] = landed
+    }
+    return this
+  }
+  /** The running call ends, and the caller hands the same value on (`return f(x)`). */
+  passOn() {
+    const gives = this.s.calls.pop()?.gives
+    const c = this.call()
+    if (gives && c) c.gives = { ...gives, role: 'active' }
+    return this
+  }
+  /** Give a variable a value (made if it is new). */
+  set(name: string, v: Scalar, up = 0) {
+    const b = this.box(name, up)
+    if (b) Object.assign(b, { v, ref: undefined })
+    else this.call(up)?.vars.push({ id: nextId(), name, v })
+    return this
+  }
+  /** A variable that goes out of scope. */
+  forget(name: string, up = 0) {
+    const c = this.call(up)
+    if (c) c.vars = c.vars.filter((x) => x.name !== name)
+    return this
+  }
+  /** The value the running call hands back. */
+  gives(v: Scalar, role: Role = 'active') {
+    const c = this.call()
+    if (c) c.gives = { id: nextId(), name: 'gives', v, role }
+    return this
+  }
+  /** Make a variable refer to an object. */
+  ref(name: string, object: string, up = 0) {
+    this.set(name, null, up)
+    this.box(name, up)!.ref = object
+    return this
+  }
+  /** Make a variable refer to a box of a call further down (a pointer or reference to a local). */
+  refTo(name: string, target: string, down = 1) {
+    const box = this.box(target, down)
+    return box ? this.ref(name, box.id) : this
+  }
+  /** What the running call hands back is a reference to an object. */
+  givesRef(object: string) {
+    this.gives(null)
+    this.call()!.gives!.ref = object
+    return this
+  }
+  role(name: string, r: Role | null, up = 0) {
+    const b = this.box(name, up)
+    if (b) b.role = r ?? undefined
+    return this
+  }
+  /** Draw a value going from the caller's box to a parameter (cleared by clear()). */
+  copy(from: string, to: string, label?: string) {
+    const a = this.box(from, 1)
+    const b = this.box(to)
+    if (a && b) this.s.copies.push({ from: a.id, to: b.id, label })
+    return this
+  }
+  /** Something that lives outside the calls: a list, a function with what it captured. */
+  object(id: string, label: string, cells: Scalar[] | Record<string, Scalar>) {
+    const list = Array.isArray(cells) ? cells.map((v) => ({ id: nextId(), v })) : Object.entries(cells).map(([name, v]) => ({ id: nextId(), name, v }))
+    const o = this.s.objects.find((x) => x.id === id)
+    if (o) Object.assign(o, { label, cells: list })
+    else this.s.objects.push({ id, label, cells: list })
+    return this
+  }
+  private cellOf(id: string, k: number | string) {
+    const cells = this.s.objects.find((x) => x.id === id)?.cells
+    return typeof k === 'number' ? cells?.[k] : cells?.find((x) => x.name === k)
+  }
+  /** Change one cell of an object (by place, or by name). */
+  put(id: string, k: number | string, v: Scalar, role: Role = 'write') {
+    const c = this.cellOf(id, k)
+    if (c) Object.assign(c, { v, role })
+    return this
+  }
+  append(id: string, v: Scalar, role: Role = 'write') {
+    this.s.objects.find((x) => x.id === id)?.cells.push({ id: nextId(), v, role })
+    return this
+  }
+  /** Take an object away (freed, or nothing refers to it any more). */
+  drop(id: string) {
+    this.s.objects = this.s.objects.filter((x) => x.id !== id)
+    return this
+  }
+  /** Clears roles and copy arrows. */
+  clear() {
+    this.s.copies = []
+    for (const c of this.s.calls) for (const x of [...c.vars, ...(c.gives ? [c.gives] : [])]) x.role = undefined
+    for (const o of this.s.objects) for (const x of o.cells) x.role = undefined
+    return this
+  }
+  snap(): FramesState {
+    return {
+      ...this.s,
+      calls: this.s.calls.map((c) => ({ ...c, vars: c.vars.map((x) => ({ ...x })), ...(c.gives ? { gives: { ...c.gives } } : {}) })),
+      objects: this.s.objects.map((o) => ({ ...o, cells: o.cells.map((x) => ({ ...x })) })),
+      copies: this.s.copies.map((x) => ({ ...x })),
+    }
+  }
+}
+
+/**
  * An ask's options in the order the reader sees them: numbers from small to
  * large, words in an order that depends on the question, so the right one has
  * no usual place. A wrong option that this input makes right is left out.
@@ -837,6 +984,18 @@ export class Tracer {
     const l = new TLoop(id, o)
     this.live.push(l)
     return l
+  }
+  /** The call stack: a card per call with its variables (TCalls). */
+  calls(id: string, label?: string) {
+    const s = new TCalls(id, label)
+    this.live.push(s)
+    return s
+  }
+  /** Scopes, drawn as rooms inside each other: `push` opens one, `pop` closes it. */
+  rooms(id: string, label?: string) {
+    const s = new TCalls(id, label, true)
+    this.live.push(s)
+    return s
   }
   meter(id: string, label?: string, marks?: { label: string; value: number }[]) {
     const m = new TMeter(id, label, marks)
