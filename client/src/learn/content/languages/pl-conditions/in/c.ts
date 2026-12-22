@@ -1,0 +1,381 @@
+import type { LangPack } from '../../pack'
+import { prog } from '../../prog'
+
+/** Booleans and conditions, in C. */
+const pack: LangPack = {
+  lang: 'c',
+  animations: {
+    'pl-cond-question': prog`
+scanf("%d", &marks);            // @start
+bool passed = marks >= 40;      // @ask,answer,store
+`,
+    'pl-cond-range': prog`
+bool ok = 3 <= x                // @start,low
+       && x <= 9;               // @high,both
+`,
+    'pl-cond-leap': prog`
+bool leap = (y % 4 == 0         // @start,d4
+         && y % 100 != 0)       // @d100,skip100,and
+         || y % 400 == 0;       // @d400,skip400,done
+`,
+    'pl-cond-short': prog`
+bool big = x != 0               // @start,left
+        && 10 / x >= 2;         // @right,skip,done
+`,
+    'pl-cond-demorgan': prog`
+bool left  = !(a && b);         // @start,row
+bool right = !a || !b;          // @same
+`,
+    'pl-cond-truthy': prog`
+bool truth = value;             // @start,test,done
+`,
+  },
+  syntax: {
+    store: [['bool', 'the type: true or false (from stdbool.h)'], ' ', ['passed', 'the name of the box'], ' ', ['=', 'stores what is on its right'], ' ', ['marks >= 40', 'a question; its answer is 1 or 0'], ';'],
+    range: [['3 <= x', 'first question: is x at least 3?'], ' ', ['&&', 'and: both answers must be true'], ' ', ['x <= 9', 'second question: is x at most 9?']],
+    logic: ['(', ['sat || sun', 'or: true when at least one is'], ') ', ['&&', 'and: true when both sides are'], ' ', ['!exam', 'not: turns true into false, false into true']],
+    guard: [['x != 0', 'the guard, always checked first'], ' ', ['&&', 'stops here when the guard is false'], ' ', ['10 / x >= 2', 'runs only when dividing is safe']],
+    empty: ['bool typed = ', ['name[0]', 'the first character of the text'], ' ', ['!=', 'is different from'], ' ', ['\'\\0\'', 'the end mark; first place means empty text'], ';'],
+  },
+  bridge: {
+    store: {
+      code: prog`
+bool passed = marks >= 40;
+printf("%d\n", passed);`,
+      rows: {
+        name: { code: 'bool passed = …', look: 'bool x =', note: 'bool needs #include <stdbool.h>.' },
+        prints: { code: '1', look: '1', note: 'C prints 1 for true and 0 for false.' },
+      },
+    },
+    range: {
+      code: 'bool ok = 3 <= x && x <= 9;',
+      rows: {
+        both: { code: '3 <= x && x <= 9', look: '&&' },
+        chain: { code: '3 <= x <= 9', look: 'chain', means: 'always', note: 'Compiles, but is always 1: it compares 0 or 1 with 9.' },
+        equal: { code: 'x == 9', look: '==' },
+      },
+    },
+    logic: {
+      code: 'bool free = (sat || sun) && !exam;',
+      rows: {
+        and: { code: 'sat && sun', look: '&&' },
+        or: { code: 'sat || sun', look: '||' },
+        not: { code: '!exam', look: '!' },
+      },
+    },
+    guard: {
+      code: 'bool big = x != 0 && 10 / x >= 2;',
+      rows: {
+        stop: { code: 'a && b', look: '&&' },
+        fallback: { code: 'name || "guest"', look: '||', means: 'bool', note: 'Gives 1, not the text. Use name[0] ? name : "guest".' },
+      },
+    },
+    empty: {
+      code: 'bool typed = name[0] != \'\\0\';',
+      rows: {
+        number: { code: 'if (count)', look: 'if (count)', note: '0 is false, every other number is true.' },
+        text: { code: 'name[0] != \'\\0\'', look: 'first char' },
+        list: { none: true, instead: 'An array never counts as empty. Keep its length yourself: n > 0.' },
+      },
+    },
+  },
+  labs: {
+    store: {
+      code: prog`
+#include <stdbool.h>
+#include <stdio.h>
+
+int main(void) {
+    int marks = 72;
+    bool passed = marks >= 40;
+    bool topper = marks > 90;
+    printf("%d\n", passed);
+    printf("%d\n", topper);
+    return 0;
+}
+`,
+      out: '1\n0\n',
+      ask: { options: ['`0`, then `1`', '`1`, then `0`', '`true`, then `false`', '`72`, then `72`'], why: 'In C a true comparison is the number 1 and a false one is 0.' },
+    },
+    edges: {
+      code: prog`
+#include <stdio.h>
+
+int main(void) {
+    int x = 10;
+    printf("%d\n", x < 10);
+    printf("%d\n", x <= 10);
+    printf("%d\n", x != 10);
+    return 0;
+}
+`,
+      out: '0\n1\n0\n',
+      ask: { options: ['`1`, then `1`, then `0`', '`0`, then `1`, then `1`', '`0`, then `1`, then `0`', '`0`, then `0`, then `1`'] },
+    },
+    not: {
+      code: prog`
+#include <stdbool.h>
+#include <stdio.h>
+
+int main(void) {
+    bool rain = false;
+    bool cold = false;
+    printf("%d\n", !rain && cold);
+    printf("%d\n", !(rain && cold));
+    return 0;
+}
+`,
+      out: '0\n1\n',
+      ask: { options: ['`0`, then `1`', '`1`, then `1`', '`0`, then `0`', '`1`, then `0`'] },
+    },
+    guard: {
+      code: prog`
+#include <stdio.h>
+
+int main(void) {
+    int x = 0;
+    printf("%d\n", x != 0 && 10 / x >= 2);
+    printf("still running\n");
+    return 0;
+}
+`,
+      out: '0\nstill running\n',
+      ask: { options: ['`1`, then `still running`', '`0`, then `still running`', 'it crashes: division by zero'] },
+    },
+    truthy: {
+      code: prog`
+#include <stdbool.h>
+#include <stdio.h>
+
+int main(void) {
+    int zero = 0;
+    int minus = -1;
+    bool a = zero;
+    bool b = minus;
+    printf("%d\n", a);
+    printf("%d\n", b);
+    return 0;
+}
+`,
+      out: '0\n1\n',
+      ask: { options: ['`0`, then `0`', '`1`, then `0`', '`0`, then `1`', '`0`, then `-1`'], why: 'Zero is false. Every other number, negative ones too, is true, and bool stores true as 1.' },
+    },
+  },
+  breaks: {
+    spelling: {
+      kind: 'compile',
+      code: prog`
+#include <stdio.h>
+
+int main(void) {
+    int marks = 72;
+    bool passed = marks >= 40;
+    printf("%d\n", passed);
+    return 0;
+}
+`,
+      shows: prog`
+main.c: In function ‘main’:
+main.c:5:5: error: unknown type name ‘bool’
+    5 |     bool passed = marks >= 40;
+      |     ^~~~
+main.c:2:1: note: ‘bool’ is defined in header ‘<stdbool.h>’; did you forget to ‘#include <stdbool.h>’?
+    1 | #include <stdio.h>
+  +++ |+#include <stdbool.h>
+    2 |`,
+      match: 'error: unknown type name ‘bool’',
+      why: 'In C17, bool comes from stdbool.h. Include it.',
+      fix: prog`
+#include <stdbool.h>
+#include <stdio.h>
+
+int main(void) {
+    int marks = 72;
+    bool passed = marks >= 40;
+    printf("%d\n", passed);
+    return 0;
+}
+`,
+      out: '1\n',
+    },
+    assign: {
+      kind: 'wrong',
+      code: prog`
+#include <stdbool.h>
+#include <stdio.h>
+
+int main(void) {
+    int x = 3;
+    bool same = (x = 5);
+    printf("%d\n", same);
+    printf("x is %d\n", x);
+    return 0;
+}
+`,
+      shows: prog`
+1
+x is 5`,
+      why: 'One = stores 5 in x, and 5 counts as true. Two == ask.',
+      fix: prog`
+#include <stdbool.h>
+#include <stdio.h>
+
+int main(void) {
+    int x = 3;
+    bool same = (x == 5);
+    printf("%d\n", same);
+    printf("x is %d\n", x);
+    return 0;
+}
+`,
+      out: '0\nx is 3\n',
+    },
+    either: {
+      kind: 'wrong',
+      code: prog`
+#include <stdbool.h>
+#include <stdio.h>
+
+int main(void) {
+    int day = 2;
+    bool weekend = day == 6 || 7;
+    printf("%d\n", weekend);
+    return 0;
+}
+`,
+      shows: '1',
+      why: 'The right side is just 7, and 7 is not zero, so it is always true. Ask the full question twice.',
+      fix: prog`
+#include <stdbool.h>
+#include <stdio.h>
+
+int main(void) {
+    int day = 2;
+    bool weekend = day == 6 || day == 7;
+    printf("%d\n", weekend);
+    return 0;
+}
+`,
+      out: '0\n',
+    },
+    order: {
+      kind: 'runtime',
+      code: prog`
+#include <stdio.h>
+
+int main(void) {
+    int x;
+    if (scanf("%d", &x) != 1) return 1;
+    printf("%d\n", 10 / x >= 2 && x != 0);
+    return 0;
+}
+`,
+      shows: 'Floating point exception (core dumped)',
+      why: 'The left side runs first. A guard on the right is too late.',
+      fix: prog`
+#include <stdio.h>
+
+int main(void) {
+    int x;
+    if (scanf("%d", &x) != 1) return 1;
+    printf("%d\n", x != 0 && 10 / x >= 2);
+    return 0;
+}
+`,
+      out: '0\n',
+    },
+    truthy: {
+      kind: 'wrong',
+      code: prog`
+#include <stdbool.h>
+#include <stdio.h>
+
+int main(void) {
+    const char *name = "";
+    bool typed = name;
+    printf("%d\n", typed);
+    return 0;
+}
+`,
+      shows: '1',
+      why: 'name is an address, and a real address is never zero. Look at the first character instead.',
+      fix: prog`
+#include <stdbool.h>
+#include <stdio.h>
+
+int main(void) {
+    const char *name = "";
+    bool typed = name[0] != '\0';
+    printf("%d\n", typed);
+    return 0;
+}
+`,
+      out: '0\n',
+    },
+  },
+  arrange: {
+    range: {
+      before: prog`
+#include <stdbool.h>
+#include <stdio.h>
+
+int main(void) {`,
+      lines: [
+        '    int age;',
+        '    if (scanf("%d", &age) != 1) return 1;',
+        '    bool teen = age {{>=|>}} 13 && age {{<=|<}} 19;',
+        '    puts(teen ? "yes" : "no");',
+      ],
+      after: prog`
+    return 0;
+}
+`,
+      out: 'yes\n',
+    },
+  },
+  makes: {
+    pass: {
+      starter: prog`
+#include <stdbool.h>
+#include <stdio.h>
+
+int main(void) {
+    int marks;
+    if (scanf("%d", &marks) != 1) return 1;
+    bool passed = false;   // change this
+    puts(passed ? "yes" : "no");
+    return 0;
+}
+`,
+    },
+    leap: {
+      starter: prog`
+#include <stdbool.h>
+#include <stdio.h>
+
+int main(void) {
+    int year;
+    if (scanf("%d", &year) != 1) return 1;
+    bool leap = year % 4 == 0;   // not the whole rule yet
+    puts(leap ? "yes" : "no");
+    return 0;
+}
+`,
+    },
+    average: {
+      starter: prog`
+#include <stdbool.h>
+#include <stdio.h>
+
+int main(void) {
+    int total, count;
+    if (scanf("%d %d", &total, &count) != 2) return 1;
+    bool good = total / count >= 40;   // unsafe when count is 0
+    puts(good ? "yes" : "no");
+    return 0;
+}
+`,
+    },
+  },
+}
+export default pack
