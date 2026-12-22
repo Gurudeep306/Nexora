@@ -6,19 +6,19 @@ const pack: LangPack = {
   animations: {
     'pl-rec-snap': prog`
 const name = "Asha";             // @loose
-const year = 2;
 
-const s = { name, mark, year };  // @make
+const s = { name, mark };  // @make
 s.mark += 5;                     // @change
 console.log(s.name, s.mark);     // @done`,
     'pl-rec-copy': prog`
-const s = { name: "Asha", mark: 82 }; // @start
+const s =
+  { name: "Asha", mark: 82 };    // @start
 const t = s;                     // @copy
 t.mark = mark;                   // @change
 console.log(s.mark, t.mark);     // @read`,
     'pl-rec-scan': prog`
 let best = students[0];          // @start
-for (const s of students.slice(1)) {
+for (const s of students) {
   if (s.mark > best.mark)        // @look
     best = s;                    // @better
 }

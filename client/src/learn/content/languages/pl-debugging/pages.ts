@@ -111,7 +111,7 @@ export const repeat: Page = {
 export const look: Page = {
   id: 'look',
   title: 'Guess, then look',
-  summary: 'Say what a variable should be. Then freeze the program and compare.',
+  summary: 'Say what it should be, freeze, compare.',
   blocks: [
     { t: 'viz', algo: 'pl-dbg-freeze', caption: 'Moves 3 and 4, **guess** and **look**. The first difference is where the mistake happens.' },
     { t: 'syntax', id: 'look', title: 'A line that shows you' },
@@ -208,8 +208,8 @@ export const halve: Page = {
 
 export const tests: Page = {
   id: 'tests',
-  title: 'Fix one thing, test everything',
-  summary: 'A repair can break what worked. A table of tests notices.',
+  title: 'One change, all tests',
+  summary: 'A repair can break what worked.',
   blocks: [
     { t: 'viz', algo: 'pl-dbg-table', caption: 'Moves 5 and 6, **fix** and **test all**. One change, then every test, old ones too.' },
     { t: 'syntax', id: 'tests', title: 'Tests in a table' },

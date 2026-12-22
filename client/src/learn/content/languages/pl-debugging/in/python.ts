@@ -16,7 +16,8 @@ report(name)                     # @call,cause`,
     'pl-dbg-shrink': prog`
 def largest(xs):
     best = xs[0]
-    for i in range(1, len(xs) - 1): # @done
+    last = len(xs) - 1           # @done
+    for i in range(1, last):
         if xs[i] > best:
             best = xs[i]
     return best
@@ -45,7 +46,8 @@ return y % 4 == 0                # @first
 return y % 4 == 0 and y % 100 != 0 # @second
 
 # third version
-return (y % 4 == 0 and y % 100 != 0
+return (y % 4 == 0
+        and y % 100 != 0
         or y % 400 == 0)         # @third,done`,
   },
   syntax: {

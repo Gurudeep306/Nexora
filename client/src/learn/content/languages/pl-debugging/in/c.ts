@@ -8,22 +8,25 @@ const pack: LangPack = {
       words: { none: 'NULL', msg: 'Segmentation fault' },
       code: prog`
 void report(const char *name) {
-    struct student *s = find(name); // @find,back
+    struct student *s;
+    s = find(name);              // @find,back
     printf("%d\n", s->mark);     // @stop
 }
 // in main
 report(name);                    // @call,cause`,
     },
     'pl-dbg-shrink': prog`
-int largest(const int xs[], int n) {
+int largest(int xs[], int n) {
     int best = xs[0];
-    for (int i = 1; i < n - 1; i++) // @done
-        if (xs[i] > best) best = xs[i];
+    int last = n - 1;            // @done
+    for (int i = 1; i < last; i++)
+        if (xs[i] > best)
+            best = xs[i];
     return best;
 }
 // in main
 printf("%d\n", largest(xs, n));  // @start
-printf("%d\n", largest(xs + from, count)); // @cut`,
+printf("%d\n", largest(part, m)); // @cut`,
     'pl-dbg-freeze': prog`
 int total = 0;                   // @start
 for (int i = 0; i < n; i++) {    // @hand
@@ -48,7 +51,8 @@ return y % 4 == 0;               // @first
 return y % 4 == 0 && y % 100 != 0; // @second
 
 // third version
-return (y % 4 == 0 && y % 100 != 0)
+return (y % 4 == 0
+    && y % 100 != 0)
     || y % 400 == 0;             // @third,done`,
   },
   syntax: {

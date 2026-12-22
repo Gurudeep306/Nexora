@@ -6,14 +6,13 @@ const pack: LangPack = {
   animations: {
     'pl-rec-snap': prog`
 const char *name = "Asha";       // @loose
-int year = 2;
 
 struct student {
     const char *name;
     int mark;
-    int year;
 };
-struct student s = {name, mark, year}; // @make
+struct student s =
+    {name, mark};                // @make
 s.mark += 5;                     // @change
 printf("%s %d\n", s.name, s.mark); // @done`,
     'pl-rec-copy': prog`
@@ -24,18 +23,20 @@ printf("%d %d\n", s.mark, t.mark); // @read`,
     'pl-rec-scan': prog`
 struct student best = students[0]; // @start
 for (int i = 1; i < n; i++) {
-    if (students[i].mark > best.mark) // @look
-        best = students[i];      // @better
+  struct student s = students[i];
+  if (s.mark > best.mark)        // @look
+    best = s;                    // @better
 }
 printf("%s\n", best.name);       // @done`,
     'pl-enum-light': prog`
 enum light light = RED;          // @start
 for (int i = 0; i < n; i++) {
-    switch (light) {
-    case RED:    light = GREEN;  break; // @green
-    case GREEN:  light = YELLOW; break; // @yellow
-    case YELLOW: light = RED;    break; // @red
-    }
+    if (light == RED)
+        light = GREEN;           // @green
+    else if (light == GREEN)
+        light = YELLOW;          // @yellow
+    else
+        light = RED;             // @red
 }
 printf("%s\n", names[light]);    // @done`,
   },

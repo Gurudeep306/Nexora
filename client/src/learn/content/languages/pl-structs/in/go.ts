@@ -6,14 +6,12 @@ const pack: LangPack = {
   animations: {
     'pl-rec-snap': prog`
 name := "Asha"                   // @loose
-year := 2
 
 type Student struct {
 	name string
 	mark int
-	year int
 }
-s := Student{name, mark, year}   // @make
+s := Student{name, mark}   // @make
 s.mark += 5                      // @change
 fmt.Println(s.name, s.mark)      // @done`,
     'pl-rec-copy': prog`

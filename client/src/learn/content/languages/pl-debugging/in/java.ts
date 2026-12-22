@@ -17,8 +17,10 @@ report(name);                    // @call,cause`,
     'pl-dbg-shrink': prog`
 static int largest(int[] xs) {
     int best = xs[0];
-    for (int i = 1; i < xs.length - 1; i++) // @done
-        if (xs[i] > best) best = xs[i];
+    int last = xs.length - 1;    // @done
+    for (int i = 1; i < last; i++)
+        if (xs[i] > best)
+            best = xs[i];
     return best;
 }
 // in main
@@ -39,7 +41,7 @@ while (hi - lo > 1) {
     else
         hi = mid;                // @wrong
 }
-System.out.println("step " + (lo + 1)); // @done`,
+System.out.println(lo + 1); // @done`,
     'pl-dbg-table': prog`
 // first version                 // @start
 return y % 4 == 0;               // @first
@@ -48,7 +50,8 @@ return y % 4 == 0;               // @first
 return y % 4 == 0 && y % 100 != 0; // @second
 
 // third version
-return (y % 4 == 0 && y % 100 != 0)
+return (y % 4 == 0
+    && y % 100 != 0)
     || y % 400 == 0;             // @third,done`,
   },
   syntax: {

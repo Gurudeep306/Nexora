@@ -6,18 +6,18 @@ const pack: LangPack = {
   animations: {
     'pl-rec-snap': prog`
 let name = String::from("Asha"); // @loose
-let year = 2;
 
 struct Student {
     name: String,
     mark: i32,
-    year: i32,
 }
-let mut s = Student { name, mark, year }; // @make
+let mut s =
+    Student { name, mark };      // @make
 s.mark += 5;                     // @change
 println!("{} {}", s.name, s.mark); // @done`,
     'pl-rec-copy': prog`
-let s = Student { name, mark: 82 }; // @start
+let s =
+    Student { name, mark: 82 };  // @start
 let mut t = s;                   // @copy
 t.mark = mark;                   // @change
 println!("{}", t.mark);          // @read`,
@@ -32,11 +32,11 @@ println!("{}", best.name);       // @done`,
     'pl-enum-light': prog`
 let mut light = Light::Red;      // @start
 for _ in 0..n {
-    light = match light {
-        Light::Red => Light::Green, // @green
-        Light::Green => Light::Yellow, // @yellow
-        Light::Yellow => Light::Red, // @red
-    };
+  light = match light {
+    Light::Red => Light::Green,  // @green
+    Light::Green => Light::Yellow, // @yellow
+    Light::Yellow => Light::Red, // @red
+  };
 }
 println!("{light:?}");           // @done`,
   },

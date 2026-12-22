@@ -27,7 +27,8 @@ fn squares(n: i32) -> Vec<i32> { // @call
 }
 fn main() {
     let s = squares(n);          // @start
-    println!("{}", s[s.len() - 1]); // @use
+    let last = s.len() - 1;
+    println!("{}", s[last]);     // @use
 }                                // @free`,
     'pl-mem-copy': prog`
 let a = vec![1, 2, 3];           // @start

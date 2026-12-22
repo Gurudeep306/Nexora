@@ -32,7 +32,8 @@ s = null;                        // @free`,
 int[] a = {1, 2, 3};             // @start
 int[] b = a;                     // @copy
 b[0] = x;                        // @change
-System.out.println(a[0] + " " + b[0]); // @read`,
+System.out.println(
+    a[0] + " " + b[0]);          // @read`,
     'pl-mem-free': prog`
 static void work(int r) {
     int[] xs = {r, r};           // @make

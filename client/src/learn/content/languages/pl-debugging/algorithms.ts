@@ -37,6 +37,7 @@ export const crash: Algorithm = {
       S.push('report', { name })
       t.step('find', `find looks through ${CLASS.map(([n]) => n).join(', ')}.`)
       S.set('s', hit ? `${hit[0]} ${hit[1]}` : none).role('s', 'active')
+      t.ask({ q: `What does find hand back for ${name}?`, answer: hit ? 'A record' : none, wrong: [hit ? none : 'A record', 'An error'] })
       t.step('back', hit ? `It hands back the record of ${hit[0]}.` : `Nobody has that name, so it hands back ${none}. No error yet.`)
       S.clear()
       if (hit) {
@@ -84,6 +85,7 @@ export const shrink: Algorithm = {
       }
       paint(lo, hi, false)
       t.step('start', `largest says ${largest(xs)}. It should say ${Math.max(...xs)}. Which numbers matter?`)
+      let asked = false
       for (;;) {
         const mid = (lo + hi) >> 1
         const tries: [number, number][] = hi - lo > 1 ? [[lo, mid], [mid, hi]] : []
@@ -92,6 +94,8 @@ export const shrink: Algorithm = {
         for (const [a, b] of tries) {
           paint(a, b, true)
           const wrong = bad(a, b)
+          if (!asked) t.ask({ q: 'Only the first half this time. Will largest still be wrong?', answer: wrong ? 'Yes' : 'No', wrong: [wrong ? 'No' : 'Yes'] })
+          asked = true
           t.step('cut', `Only ${xs.slice(a, b).join(', ')}: it says ${largest(xs.slice(a, b))}, ${wrong ? 'still wrong. Keep this part.' : 'which is right. Not this part.'}`)
           if (wrong) {
             lo = a
@@ -121,7 +125,7 @@ export const freeze: Algorithm = {
     const marks = nums(inp.marks, [70, 80, 60], 5)
     return trace((t) => {
       const G = t.grid('g', marks.map((m) => [m, '', '']), { label: 'after each round', rowLabels: marks.map((_, i) => String(i + 1)), colLabels: ['mark', 'expected', 'total'] })
-      t.step('start', 'The sum comes out wrong. Work out by hand what total should be, then freeze the loop and look.')
+      t.step('start', 'The sum is wrong. Work out total by hand, then freeze the loop.')
       let want = 0
       for (let i = 0; i < marks.length; i++) {
         want += marks[i]
@@ -131,10 +135,11 @@ export const freeze: Algorithm = {
         G.set(i, 2, marks[i])
         const same = want === marks[i]
         G.role(i, 2, same ? 'active' : 'removed')
-        t.step('pause', same ? `Frozen: total is ${marks[i]}. As expected, so go on.` : `Frozen: total is ${marks[i]}, not ${want}. This is the first difference.`)
+        if (i === 1) t.ask({ q: 'Round 2 is done. What does total hold?', answer: String(marks[i]), wrong: [String(want), '0'] })
+        t.step('pause', same ? `Frozen: total is ${marks[i]}. As expected, so go on.` : `Frozen: total is ${marks[i]}, not ${want}. The first difference.`)
         if (!same) break
       }
-      t.step('done', want === marks[0] ? 'One number hides this mistake. Try two or more.' : 'The old total was thrown away. The line says = where it should add.')
+      t.step('done', want === marks[0] ? 'One number hides this mistake. Try two or more.' : 'The old total was thrown away. The line says =, not +=.')
     })
   },
 }
@@ -170,6 +175,7 @@ export const halves: Algorithm = {
         if (ok) lo = mid
         else hi = mid
         paint()
+        if (looks === 1) t.ask({ q: `After step ${mid} the value is ${ok ? 'right' : 'wrong'}. Where is the mistake?`, answer: ok ? `After step ${mid}` : `In steps 1 to ${mid}`, wrong: [ok ? `In steps 1 to ${mid}` : `After step ${mid}`, 'No way to tell'] })
         t.step(ok ? 'right' : 'wrong', ok ? `Steps 1 to ${mid} did their job. The mistake is after them.` : `It is already broken here. Everything after step ${mid} is out.`)
       }
       A.role(lo, 'removed')
@@ -203,6 +209,7 @@ export const table: Algorithm = {
         G.clear()
         const wrong = years.filter((y) => f(y) !== right(y))
         years.forEach((y, i) => G.set(i, 1, yes(f(y))))
+        if (id === 'second') t.ask({ q: 'Now no full hundred counts. Which test breaks?', answer: '2000', wrong: ['1900', '2023'] })
         if (wrong.length) G.role(years.indexOf(wrong[0]), 1, 'removed')
         t.step(id, wrong.length ? `${id[0].toUpperCase()}${id.slice(1)} version, ${rule}: ${wrong.join(' and ')} ${wrong.length > 1 ? 'are' : 'is'} wrong.${id === 'second' ? ' The change broke a test that passed before.' : ''}` : `${id[0].toUpperCase()}${id.slice(1)} version, ${rule}: all right.`)
       })

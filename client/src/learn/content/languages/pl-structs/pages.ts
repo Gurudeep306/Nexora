@@ -7,8 +7,8 @@ import type { Page } from '@/learn/types'
 
 export const record: Page = {
   id: 'record',
-  title: 'One name for several values',
-  summary: 'A record keeps values together that belong together.',
+  title: 'One name, many values',
+  summary: 'A record keeps related values together.',
   blocks: [
     { t: 'viz', algo: 'pl-rec-snap', caption: 'A record has **fields**. Each field has a name, and the dot reaches it.' },
     { t: 'syntax', id: 'record', title: 'Describe it, then make one' },
@@ -117,7 +117,7 @@ export const copies: Page = {
 export const lists: Page = {
   id: 'lists',
   title: 'Lists of records',
-  summary: 'The shape of most real data: many things, each with the same fields.',
+  summary: 'Many things, each with the same fields.',
   blocks: [
     { t: 'viz', algo: 'pl-rec-scan', caption: 'One row, one record. The loop looks at a field but remembers the whole record.' },
     { t: 'syntax', id: 'lists', title: 'A list of students' },
@@ -168,7 +168,7 @@ export const lists: Page = {
 export const enums: Page = {
   id: 'enums',
   title: 'A fixed set of choices',
-  summary: 'When a value can only be one of a few things, name them all.',
+  summary: 'Name every value there can be.',
   blocks: [
     { t: 'viz', algo: 'pl-enum-light', caption: 'An **enum** lists every value there is. The arrows say which one follows.' },
     { t: 'syntax', id: 'enums', title: 'Naming the choices' },

@@ -17,8 +17,10 @@ report(name);                    // @call,cause`,
     'pl-dbg-shrink': prog`
 function largest(xs) {
   let best = xs[0];
-  for (let i = 1; i < xs.length - 1; i++) // @done
-    if (xs[i] > best) best = xs[i];
+  const last = xs.length - 1;    // @done
+  for (let i = 1; i < last; i++)
+    if (xs[i] > best)
+      best = xs[i];
   return best;
 }
 
@@ -33,7 +35,7 @@ console.log(total);`,
     'pl-dbg-halves': prog`
 let lo = 0, hi = 8;              // @start
 while (hi - lo > 1) {
-  const mid = Math.floor((lo + hi) / 2);
+  const mid = (lo + hi) / 2;
   if (rightAfter(mid))           // @look
     lo = mid;                    // @right
   else
@@ -45,10 +47,12 @@ console.log("step", lo + 1);     // @done`,
 return y % 4 === 0;              // @first
 
 // second version
-return y % 4 === 0 && y % 100 !== 0; // @second
+return y % 4 === 0
+  && y % 100 !== 0;              // @second
 
 // third version
-return (y % 4 === 0 && y % 100 !== 0)
+return (y % 4 === 0
+  && y % 100 !== 0)
   || y % 400 === 0;              // @third,done`,
   },
   syntax: {

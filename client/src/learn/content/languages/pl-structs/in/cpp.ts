@@ -6,24 +6,24 @@ const pack: LangPack = {
   animations: {
     'pl-rec-snap': prog`
 std::string name = "Asha";       // @loose
-int year = 2;
 
 struct Student {
     std::string name;
     int mark;
-    int year;
 };
-Student s{name, mark, year};     // @make
+Student s{name, mark};     // @make
 s.mark += 5;                     // @change
-std::cout << s.name << " " << s.mark; // @done`,
+std::cout << s.name << " "
+          << s.mark;             // @done`,
     'pl-rec-copy': prog`
 Student s{"Asha", 82};           // @start
 Student t = s;                   // @copy
 t.mark = mark;                   // @change
-std::cout << s.mark << " " << t.mark; // @read`,
+std::cout << s.mark << " "
+          << t.mark;             // @read`,
     'pl-rec-scan': prog`
 Student best = students[0];      // @start
-for (const Student& s : students) {
+for (const auto& s : students) {
     if (s.mark > best.mark)      // @look
         best = s;                // @better
 }
@@ -31,11 +31,12 @@ std::cout << best.name << "\n";  // @done`,
     'pl-enum-light': prog`
 Light light = Light::red;        // @start
 for (int i = 0; i < n; i++) {
-    switch (light) {
-    case Light::red:    light = Light::green;  break; // @green
-    case Light::green:  light = Light::yellow; break; // @yellow
-    case Light::yellow: light = Light::red;    break; // @red
-    }
+  if (light == Light::red)
+    light = Light::green;        // @green
+  else if (light == Light::green)
+    light = Light::yellow;       // @yellow
+  else
+    light = Light::red;          // @red
 }
 std::cout << name(light) << "\n"; // @done`,
   },

@@ -19,7 +19,8 @@ int y = cube(a);
 printf("%d\n", x + y);           // @done`,
     'pl-mem-heap': prog`
 int *squares(int n) {            // @call
-    int *xs = malloc(n * sizeof *xs); // @alloc
+    int *xs;
+    xs = malloc(n * sizeof *xs); // @alloc
     for (int i = 0; i < n; i++)
         xs[i] = i * i;           // @fill
     return xs;                   // @ret

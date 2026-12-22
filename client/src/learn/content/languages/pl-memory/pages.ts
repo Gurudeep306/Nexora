@@ -8,7 +8,7 @@ import type { Page } from '@/learn/types'
 export const stack: Page = {
   id: 'stack',
   title: 'The stack',
-  summary: 'Where a call keeps its variables, and why they end with it.',
+  summary: 'Why a local variable ends with its call.',
   blocks: [
     { t: 'viz', algo: 'pl-mem-stack', caption: 'A call takes the next free slots. When it returns, the next call uses them again.' },
     { t: 'syntax', id: 'stack', title: 'What lands in the frame' },
@@ -46,7 +46,7 @@ export const stack: Page = {
 export const heap: Page = {
   id: 'heap',
   title: 'The heap',
-  summary: 'Memory that does not end with the call that asked for it.',
+  summary: 'Memory that outlives the call.',
   blocks: [
     { t: 'viz', algo: 'pl-mem-heap', caption: 'A list made in a function can outlive it, because it is not in the frame.' },
     { t: 'syntax', id: 'heap', title: 'Asking for a block' },
@@ -154,7 +154,7 @@ export const objects: Page = {
 export const cleanup: Page = {
   id: 'cleanup',
   title: 'Giving it back',
-  summary: 'By hand, at the closing brace, or by a collector.',
+  summary: 'By hand, by a brace, or by a collector.',
   blocks: [
     { t: 'viz', algo: 'pl-mem-free', caption: 'Someone has to give each block back. Who that is depends on the language.' },
     { t: 'syntax', id: 'cleanup', title: 'The line that lets go' },
@@ -194,7 +194,7 @@ export const cleanup: Page = {
 export const depth: Page = {
   id: 'depth',
   title: 'When the stack is full',
-  summary: 'How deep calls can go, and what happens one call later.',
+  summary: 'What happens one call too many.',
   blocks: [
     { t: 'viz', algo: 'pl-mem-depth', caption: 'Every call that waits keeps its frame. Too many waiting calls, and the stack is full.' },
     { t: 'syntax', id: 'depth', title: 'The line that keeps a frame waiting' },

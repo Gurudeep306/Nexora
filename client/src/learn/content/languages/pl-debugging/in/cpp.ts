@@ -7,7 +7,7 @@ const pack: LangPack = {
     'pl-dbg-crash': {
       words: { none: 'nullptr', msg: 'Segmentation fault' },
       code: prog`
-void report(const std::string& name) {
+void report(std::string name) {
     const Student* s = find(name); // @find,back
     std::cout << s->mark << "\n"; // @stop
 }
@@ -15,15 +15,17 @@ void report(const std::string& name) {
 report(name);                    // @call,cause`,
     },
     'pl-dbg-shrink': prog`
-int largest(const std::vector<int>& xs) {
+int largest(std::vector<int> xs) {
     int best = xs[0];
-    for (size_t i = 1; i < xs.size() - 1; i++) // @done
-        if (xs[i] > best) best = xs[i];
+    int last = xs.size() - 1;    // @done
+    for (int i = 1; i < last; i++)
+        if (xs[i] > best)
+            best = xs[i];
     return best;
 }
 // in main
-std::cout << largest(xs) << "\n"; // @start
-std::cout << largest(part) << "\n"; // @cut`,
+std::cout << largest(xs);         // @start
+std::cout << largest(part);        // @cut`,
     'pl-dbg-freeze': prog`
 int total = 0;                   // @start
 for (int m : marks) {            // @hand
@@ -48,7 +50,8 @@ return y % 4 == 0;               // @first
 return y % 4 == 0 && y % 100 != 0; // @second
 
 // third version
-return (y % 4 == 0 && y % 100 != 0)
+return (y % 4 == 0
+    && y % 100 != 0)
     || y % 400 == 0;             // @third,done`,
   },
   syntax: {

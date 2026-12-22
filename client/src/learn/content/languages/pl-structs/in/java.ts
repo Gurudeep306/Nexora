@@ -6,19 +6,23 @@ const pack: LangPack = {
   animations: {
     'pl-rec-snap': prog`
 String name = "Asha";            // @loose
-int year = 2;
 
-record Student(String name, int mark, int year) {}
+record Student(
+    String name, int mark) {}
 
-var s = new Student(name, mark, year); // @make
-s = new Student(s.name(), s.mark() + 5, s.year()); // @change
-System.out.println(s.name() + " " + s.mark()); // @done`,
+Student s =
+    new Student(name, mark);     // @make
+s = new Student(
+    s.name(), s.mark() + 5);     // @change
+System.out.println(
+    s.name() + " " + s.mark());  // @done`,
     'pl-rec-copy': prog`
-// a class, so its fields may change
-Student s = new Student("Asha", 82); // @start
+// a class: fields may change
+var s = new Student("Asha", 82); // @start
 Student t = s;                   // @copy
 t.mark = mark;                   // @change
-System.out.println(s.mark + " " + t.mark); // @read`,
+System.out.println(
+    s.mark + " " + t.mark);      // @read`,
     'pl-rec-scan': prog`
 Student best = students[0];      // @start
 for (Student s : students) {
@@ -29,11 +33,11 @@ System.out.println(best.name()); // @done`,
     'pl-enum-light': prog`
 Light light = Light.RED;         // @start
 for (int i = 0; i < n; i++) {
-    light = switch (light) {
-        case RED -> Light.GREEN; // @green
-        case GREEN -> Light.YELLOW; // @yellow
-        case YELLOW -> Light.RED; // @red
-    };
+  light = switch (light) {
+    case RED -> Light.GREEN;     // @green
+    case GREEN -> Light.YELLOW;  // @yellow
+    case YELLOW -> Light.RED;    // @red
+  };
 }
 System.out.println(light);       // @done`,
   },

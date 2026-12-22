@@ -19,7 +19,7 @@ const home = (lang: PlLang) => (lang === 'python' || lang === 'js' ? 'program' :
 
 export const memStack: Algorithm = {
   id: 'pl-mem-stack',
-  title: 'The same slots, used twice',
+  title: 'Two calls, one place',
   legend: { active: 'written now', dim: 'free again' },
   inputs: [{ name: 'a', label: 'a', type: 'number', default: '3', min: 1, max: 9 }],
   random: () => ({ a: String(rint(2, 9)) }),
@@ -28,28 +28,31 @@ export const memStack: Algorithm = {
     const a = num(inp.a, 3, 1, 9)
     const base = home(lang)
     return trace((t) => {
-      const M = t.array('mem', [`a = ${a}`, 'x', 'y', '', '', ''], { label: 'Stack memory' })
-      M.ptr('top', 3)
-      M.role(0, 'active')
-      t.step('start', `${base} has three slots: a, x and y. top marks where free memory begins.`)
+      const M = t.grid('mem', [['a', 'x', 'y', '', ''], [a, '', '', '', '']], { label: 'Stack memory', rowLabels: ['name', 'value'] })
+      M.role(1, 0, 'active')
+      t.step('start', `${base} has three slots. The rest of the stack is free.`)
       const call = (name: string, local: string, value: number, how: string, into: number, first: boolean) => {
-        M.clear().ptr('top', 5)
-        M.set(3, `n = ${a}`)
-        M.set(4, local)
-        M.role(3, 'active')
-        t.step(`${name}In`, first ? `${name} starts. top moves up two slots, and its frame is ready.` : `${name} starts. It gets the very same two slots.`)
         M.clear()
-        M.set(4, `${local} = ${value}`)
-        M.role(4, 'active')
+        M.set(0, 3, 'n')
+        M.set(1, 3, a)
+        M.set(0, 4, local)
+        M.set(1, 4, '')
+        M.role(1, 3, 'active')
+        if (!first) t.ask({ q: 'cube starts now. Which slots does it get?', answer: 'The same two', wrong: ['Two new ones', 'None'] })
+        t.step(`${name}In`, first ? `${name} starts and takes the next two slots. They are its frame.` : `${name} starts. It gets the very same two slots.`)
+        M.clear()
+        M.set(1, 4, value)
+        M.role(1, 4, 'active')
         t.step(`${name}Run`, `${how} = ${value} goes into ${name}'s own slot.`)
-        M.clear().ptr('top', 3)
-        M.set(into, `${into === 1 ? 'x' : 'y'} = ${value}`)
-        M.role(into, 'active').role(3, 'dim').role(4, 'dim')
-        t.step(`${name}Out`, first ? `${name} returns: top moves back. Nothing is erased, the slots are just free.` : `${name} returns, and the slots are free once more.`)
+        M.clear()
+        M.set(1, into, value)
+        M.role(1, into, 'active')
+        for (const r of [0, 1]) M.role(r, 3, 'dim').role(r, 4, 'dim')
+        t.step(`${name}Out`, first ? `${name} returns. Nothing is erased, its slots are just free.` : `${name} returns, and the slots are free once more.`)
       }
       call('square', 's', a * a, `${a} × ${a}`, 1, true)
       call('cube', 'c', a * a * a, `${a} × ${a} × ${a}`, 2, false)
-      M.role(1, null).role(2, null)
+      M.role(1, 2, null)
       t.print(String(a * a + a * a * a))
       t.step('done', 'Two calls, one place in memory. That is why a local ends with its call.')
     })
@@ -60,7 +63,7 @@ export const memStack: Algorithm = {
 
 export const memHeap: Algorithm = {
   id: 'pl-mem-heap',
-  title: 'The frame goes, the block stays',
+  title: 'The block stays',
   legend: { active: 'new now' },
   inputs: [{ name: 'n', label: 'how many squares', type: 'number', default: '3', min: 1, max: 5 }],
   random: () => ({ n: String(rint(2, 5)) }),
@@ -75,13 +78,14 @@ export const memHeap: Algorithm = {
       S.push('squares', { n }).role('n', 'active')
       t.step('call', 'squares gets a frame, as every call does.')
       S.clear().object('block', 'Heap', []).ref('xs', 'block').role('xs', 'active')
-      t.step('alloc', 'It asks for a block on the heap. The frame keeps only an arrow to it.')
+      t.step('alloc', 'It gets a block on the heap. xs is an arrow to it.')
       for (let i = 0; i < n; i++) {
         S.clear().append('block', i * i, 'active')
-        t.step('fill', `${i} × ${i} = ${i * i} goes into the block, not into the frame.`)
+        t.step('fill', `${i} × ${i} = ${i * i} goes into the block.`)
       }
       S.clear().givesRef('block').pop('s')
-      t.step('ret', 'squares is over. Its frame is gone, but the block is still there.')
+      t.ask({ q: 'What is left on the heap?', answer: 'The block', wrong: ['Nothing', 'One number'] })
+      t.step('ret', 'The frame is gone. The block is still there.')
       S.clear().put('block', n - 1, (n - 1) * (n - 1), 'active')
       t.print(String((n - 1) * (n - 1)))
       t.step('use', `${base} follows its own arrow and reads the last number.`)
@@ -92,10 +96,10 @@ export const memHeap: Algorithm = {
         lang === 'c'
           ? 'free gives the block back. In C this line is your job.'
           : lang === 'cpp' || lang === 'rust'
-            ? 's reaches the end of its room, and its block goes with it.'
+            ? 's ends, and its block goes with it.'
             : lang === 'python'
               ? 'No arrow is left, so Python takes the block away.'
-              : 'No arrow is left. The collector will take the block some time later.',
+              : 'No arrow is left. The collector takes the block later.',
       )
     })
   },
@@ -123,6 +127,7 @@ export const memCopy: Algorithm = {
       else S.ref('b', 'one')
       S.role('b', 'active')
       if (moves) S.set('a', 'moved').role('a', 'dim')
+      t.ask({ q: 'b = a runs. How many blocks of numbers are there now?', answer: copies ? 'Two' : 'One', wrong: [copies ? 'One' : 'Two', 'None'] })
       t.step(
         'copy',
         copies
@@ -148,7 +153,7 @@ export const memCopy: Algorithm = {
 
 export const memFree: Algorithm = {
   id: 'pl-mem-free',
-  title: 'Who gives the block back?',
+  title: 'Who frees the block?',
   legend: { active: 'new now', dim: 'no arrow left' },
   inputs: [{ name: 'rounds', label: 'calls', type: 'number', default: '3', min: 1, max: 4 }],
   random: () => ({ rounds: String(rint(2, 4)) }),
@@ -166,11 +171,18 @@ export const memFree: Algorithm = {
         t.step('make', r === 1 ? 'work makes a block. xs is the only arrow to it.' : `Call ${r} makes a block of its own.`)
         if (lang === 'c') {
           S.clear().drop(id).set('xs', 'old address')
-          t.step('free', r === 1 ? 'free gives the block back. xs still holds the old address, which is now useless.' : 'free gives this one back too.')
+          if (r === 1) t.ask({ q: 'What does xs hold now?', answer: 'Old address', wrong: ['NULL', 'Numbers'] })
+          t.step('free', r === 1 ? 'free gives the block back. xs keeps the old address.' : 'free gives this one back too.')
         }
         S.clear().pop()
         if (collected) S.object(id, `Block ${r}`, [r, r]).put(id, 0, r, 'dim').put(id, 1, r, 'dim')
         else S.drop(id)
+        if (r === 1 && lang !== 'c')
+          t.ask(
+            collected
+              ? { q: 'work is over. When is its block freed?', answer: 'Later', wrong: ['Right now', 'Never'] }
+              : { q: 'work is over. When is its block freed?', answer: 'Right now', wrong: ['Later', 'Never'] },
+          )
         if (collected) for (let k = 1; k < r; k++) S.put(`b${k}`, 0, k, 'dim').put(`b${k}`, 1, k, 'dim')
         t.step(
           'end',
@@ -210,37 +222,36 @@ const FULL: Record<string, string> = {
 
 export const memDepth: Algorithm = {
   id: 'pl-mem-depth',
-  title: 'A stack with room for five frames',
-  legend: { active: 'handed back', removed: 'no room' },
-  inputs: [{ name: 'n', label: 'n', type: 'number', default: '5', min: 1, max: 6, hint: '3 fits, 4 does not' }],
-  random: () => ({ n: String(rint(2, 6)) }),
+  title: 'Room for three frames',
+  legend: { removed: 'no room' },
+  inputs: [{ name: 'n', label: 'n', type: 'number', default: '2', min: 1, max: 4, hint: '1 fits, 2 does not' }],
+  random: () => ({ n: String(rint(1, 4)) }),
   code: {},
   run: (inp, lang = 'python') => {
-    const n = num(inp.n, 5, 1, 6)
-    let room = 5
+    const n = num(inp.n, 2, 1, 4)
+    let room = 3
+    let used = 1
     return trace((t) => {
       const S = t.calls('calls', 'Stack')
-      const used = t.meter('used', 'Frames in use', [{ label: 'full', value: room }])
       S.push(home(lang), {})
-      used.add()
-      t.step('start', 'A tiny stack, so that you can see it fill. A real one has room for thousands of frames.')
+      t.step('start', 'A tiny stack, room for 3 frames. A real one has room for thousands.')
       for (let k = n; k >= 0; k--) {
         S.clear()
-        if (used.value === room) {
+        if (used === room) {
+          t.ask({ q: `All ${room} frames are in use, and sum(${k}) needs one. What now?`, answer: lang === 'go' ? 'It grows' : 'It crashes', wrong: [lang === 'go' ? 'It crashes' : 'It grows', 'It waits'] })
           if (lang !== 'go') {
             S.role('n', 'removed')
-            used.role = 'removed'
             t.print(FULL[lang] ?? 'stack overflow')
-            t.step('full', `sum(${k}) needs a frame, and there is no room. This is a stack overflow.`)
+            t.step('full', `No room for sum(${k}). This is a stack overflow.`)
             return
           }
           room *= 2
-          used.marks = [{ label: 'full', value: room }]
-          t.step('full', 'The stack is full, so Go moves it to a place twice as big and carries on.')
+          t.step('full', 'Go moves the stack to a place twice as big and carries on.')
         }
         S.push('sum', { n: k }).role('n', 'active')
-        used.add()
-        t.step(k ? 'call' : 'base', k ? `sum(${k}) starts, and will wait for sum(${k - 1}).` : 'n is 0: no more calls. Now the frames can go.')
+        used++
+        if (!k && room === 3) t.ask({ q: 'n is 0 now. What does this call do?', answer: 'Gives 0', wrong: ['Calls again', 'Crashes'] })
+        t.step(k ? 'call' : 'base', k ? `sum(${k}) starts, and will wait for sum(${k - 1}). ${used} of ${room} used.` : 'n is 0: no more calls. Now the frames can go.')
       }
       let total = 0
       for (let k = 0; k <= n; k++) {
@@ -248,11 +259,10 @@ export const memDepth: Algorithm = {
         S.clear().gives(total)
         t.step(k ? 'ret' : 'base', k ? `${k} + ${total - k} = ${total}.` : 'sum(0) hands back 0.')
         S.pop()
-        used.add(-1)
       }
       S.clear()
       t.print(String(total))
-      t.step('done', lang === 'go' ? 'It fitted, because the stack grew.' : `It fitted: ${n + 2} frames at the deepest point.`)
+      t.step('done', lang === 'go' ? (room > 3 ? 'It fitted, because the stack grew.' : 'It fitted without growing.') : `It fitted: ${n + 2} frames at the deepest point.`)
     })
   },
 }

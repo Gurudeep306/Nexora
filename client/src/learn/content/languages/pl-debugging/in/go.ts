@@ -18,7 +18,8 @@ report(name)                     // @call,cause`,
     'pl-dbg-shrink': prog`
 func largest(xs []int) int {
 	best := xs[0]
-	for i := 1; i < len(xs)-1; i++ { // @done
+	last := len(xs) - 1          // @done
+	for i := 1; i < last; i++ {
 		if xs[i] > best {
 			best = xs[i]
 		}

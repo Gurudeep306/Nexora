@@ -9,7 +9,8 @@ const pack: LangPack = {
       code: prog`
 fn report(name: &str) {
     let s = find(name);          // @find,back
-    println!("{}", s.unwrap().mark); // @stop
+    let s = s.unwrap();          // @stop
+    println!("{}", s.mark);
 }
 
 // in main
@@ -27,7 +28,8 @@ fn largest(xs: &[i32]) -> i32 {
 }
 
 println!("{}", largest(&xs));    // @start
-println!("{}", largest(&xs[from..to])); // @cut`,
+let part = &xs[from..to];
+println!("{}", largest(part));   // @cut`,
     'pl-dbg-freeze': prog`
 let mut total = 0;               // @start
 for m in marks {                 // @hand
