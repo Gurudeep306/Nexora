@@ -19,7 +19,7 @@ export type Match =
   /** aⁿbⁿcⁿ with one stack: choose which pair it checks. */
   | { figure: 'three'; check: Check; tries: string[] }
   /** Reverse, copy, and "not a copy". */
-  | { figure: 'mirror'; tries: Record<Mirror, string[]> }
+  | { figure: 'mirror'; tries: Record<Mirror, string[]>; start?: Mirror }
   | { figure: 'lengths'; set: LengthSet; step: number }
   | { figure: 'pump'; languages: PumpId[] }
   /** `letters` are p, a, c, b, q of S → pRq and R → aRb | c. */
@@ -75,13 +75,16 @@ const FIELDS: Record<Match['figure'], string[]> = {
   meet: ['ask', 'syms', 'answer'],
 }
 
+/** Fields a figure may leave out. */
+const OPTIONAL: Record<string, string[]> = { tree: ['letters'], mirror: ['start'] }
+
 /** Why a matching figure cannot be drawn ([] when it can). */
 export function matchProblems(v: unknown): string[] {
   const s = v as MatchSpec
   const out: string[] = []
   const fields = FIELDS[s.figure]
   if (!fields) return [`figure must be one of ${Object.keys(FIELDS).join(' | ')}`]
-  for (const k of Object.keys(s)) if (!['kind', 'title', 'hint', 'figure', ...(s.figure === 'tree' ? ['letters'] : []), ...fields].includes(k)) out.push(`unknown field "${k}"`)
+  for (const k of Object.keys(s)) if (!['kind', 'title', 'hint', 'figure', ...(OPTIONAL[s.figure] ?? []), ...fields].includes(k)) out.push(`unknown field "${k}"`)
   for (const k of fields) if (!(k in s)) out.push(`${k} is required`)
   if (!str(s.title, 80)) out.push('title is required (at most 80 characters)')
   if (s.hint !== undefined && !str(s.hint, 160)) out.push('hint must be at most 160 characters')
@@ -108,6 +111,7 @@ export function matchProblems(v: unknown): string[] {
       break
     case 'mirror':
       for (const m of ['reverse', 'copy', 'differ'] as const) words(s.tries[m], ['a', 'b'], `tries.${m}`)
+      if (s.start !== undefined && !['reverse', 'copy', 'differ'].includes(s.start)) out.push('start must be reverse | copy | differ')
       break
     case 'lengths':
       if (!LENGTH_SETS.includes(s.set)) out.push(`set must be ${LENGTH_SETS.join(' | ')}`)
@@ -152,7 +156,7 @@ export function matchProblems(v: unknown): string[] {
       if (!whole(s.times, 1, MAX_REPEAT)) out.push(`times must be 1 to ${MAX_REPEAT}`)
       break
     case 'sift':
-      if (!str(s.from, 40) || !str(s.left, 30) || !str(s.filter, 20) || !/^[a-z0-9*|]+$/.test(s.filter)) out.push('from, left and a filter of letters, * and | are required')
+      if (!str(s.from, 48) || !str(s.left, 30) || !str(s.filter, 20) || !/^[a-z0-9*|]+$/.test(s.filter)) out.push('from, left and a filter of letters, * and | are required')
       if (!Array.isArray(s.words) || s.words.length < 3 || s.words.length > 9 || s.words.some((w) => typeof w !== 'string' || w.length > 6)) out.push('words: 3 to 9 strings of at most 6 symbols')
       break
     case 'cutoff':
