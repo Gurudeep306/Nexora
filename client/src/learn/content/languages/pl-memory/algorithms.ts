@@ -64,7 +64,7 @@ export const memStack: Algorithm = {
 export const memHeap: Algorithm = {
   id: 'pl-mem-heap',
   title: 'The block stays',
-  legend: { active: 'new now' },
+  legend: {},
   inputs: [{ name: 'n', label: 'how many squares', type: 'number', default: '3', min: 1, max: 5 }],
   random: () => ({ n: String(rint(2, 5)) }),
   code: {},
@@ -84,7 +84,7 @@ export const memHeap: Algorithm = {
         t.step('fill', `${i} × ${i} = ${i * i} goes into the block.`)
       }
       S.clear().givesRef('block').pop('s')
-      t.ask({ q: 'What is left on the heap?', answer: 'The block', wrong: ['Nothing', 'One number'] })
+      t.ask({ q: 'What is left on the heap?', answer: 'The block', wrong: ['Nothing'] })
       t.step('ret', 'The frame is gone. The block is still there.')
       S.clear().put('block', n - 1, (n - 1) * (n - 1), 'active')
       t.print(String((n - 1) * (n - 1)))
@@ -234,11 +234,11 @@ export const memDepth: Algorithm = {
     return trace((t) => {
       const S = t.calls('calls', 'Stack')
       S.push(home(lang), {})
-      t.step('start', 'A tiny stack, room for 3 frames. A real one has room for thousands.')
+      t.step('start', 'A tiny stack, with room for only 3 frames.')
       for (let k = n; k >= 0; k--) {
         S.clear()
         if (used === room) {
-          t.ask({ q: `All ${room} frames are in use, and sum(${k}) needs one. What now?`, answer: lang === 'go' ? 'It grows' : 'It crashes', wrong: [lang === 'go' ? 'It crashes' : 'It grows', 'It waits'] })
+          t.ask({ q: `All ${room} frames are in use. What now?`, answer: lang === 'go' ? 'It grows' : 'It crashes', wrong: [lang === 'go' ? 'It crashes' : 'It grows', 'It waits'] })
           if (lang !== 'go') {
             S.role('n', 'removed')
             t.print(FULL[lang] ?? 'stack overflow')
@@ -246,7 +246,7 @@ export const memDepth: Algorithm = {
             return
           }
           room *= 2
-          t.step('full', 'Go moves the stack to a place twice as big and carries on.')
+          t.step('full', 'Go moves the stack to a place twice as big.')
         }
         S.push('sum', { n: k }).role('n', 'active')
         used++
