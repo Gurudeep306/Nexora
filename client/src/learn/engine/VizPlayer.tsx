@@ -1,4 +1,4 @@
-import { useMemo, useState } from 'react'
+import { useMemo, useState, type ReactNode } from 'react'
 import { Play, Shuffle } from 'lucide-react'
 import { cn } from '@/lib/utils'
 import { parsed } from './code'
@@ -64,10 +64,13 @@ export function VizPlayer({
   className,
   initial,
   syncTo,
+  ask,
 }: {
   algo: Algorithm
   className?: string
   initial?: Record<string, string>
+  /** Pause and predict: stop on the nth frame with this step id (1-based) and show a question. */
+  ask?: { at: string; nth?: number; render: (resume: () => void) => ReactNode }[]
   /** Scroll-sync: a position 0–1 through the steps, set by the text beside the figure (null: off). */
   syncTo?: number | null
 }) {
@@ -86,6 +89,17 @@ export function VizPlayer({
       return { frames: [], error: e instanceof Error ? e.message : 'Could not run this input.' }
     }
   }, [algo, applied])
+
+  // Each question's frame: the nth time the run reaches its step (skipped when this input never does).
+  const stops = useMemo(() => {
+    const out: { frame: number; render: (resume: () => void) => ReactNode }[] = []
+    for (const a of ask ?? []) {
+      let seen = 0
+      const i = frames.findIndex((f) => f.step === a.at && ++seen === (a.nth ?? 1))
+      if (i >= 0 && !out.some((o) => o.frame === i)) out.push({ frame: i, render: a.render })
+    }
+    return out
+  }, [ask, frames])
 
   const setLang = (l: Lang) => {
     setLangState(l)
@@ -171,6 +185,7 @@ export function VizPlayer({
       resetKey={applied}
       syncTo={syncTo}
       className={className}
+      ask={stops.length ? stops : undefined}
       after={frames.length ? <MirrorRun sceneId={algo.id} title={algo.title} inputs={parsedInputs} frames={frames} /> : undefined}
       onWhatIf={(input: WhatIf) => {
         const r = whatIfInputs(algo.inputs, applied, input)

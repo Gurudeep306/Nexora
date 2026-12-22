@@ -1,5 +1,13 @@
 # Writing a DSA course topic
 
+> **The course is being rebuilt (2026-12).** Read `docs/dsa/PLAN.md` (the
+> chapters, sizes and order) and `docs/dsa/LESSON-FORMAT.md` (lesson format 2:
+> short text, an animation in every lesson, pause-and-predict questions,
+> proofs folded under "Go deeper"; checked by `check-learn.mjs`). For a
+> chapter with `format: 2` in its `meta.ts`, format 2 wins wherever it and
+> this file disagree (page sizes and prose rules in §2 especially). The rest of
+> this file (where files live, ids, animations, problems, verifying) still applies.
+
 This is the contract for every topic in the NexoraGuru DSA course. The goal is the
 best DSA course anywhere: a student who works through it end to end should be
 able to clear the coding rounds at any company. That means **depth** (every
@@ -71,7 +79,9 @@ hashing `hash`, linked-lists `ll`, stacks `stk`, queues `que`, binary-trees `bt`
 bst `bst`, heaps `heap`, tries `trie`, segment-trees `seg`, graph-basics `gb`,
 shortest-paths `sp`, mst-dsu `mst`, topo `topo`, advanced-graphs `ag`,
 greedy `gr`, backtracking `bk`, dp-1 `dp1`, dp-2 `dp2`, dp-3 `dp3`,
-string-algorithms `sal`, interview `int`.
+string-algorithms `sal`, interview `int`, start `st`, prefix-sums `pre`,
+two-pointers `tp`, sliding-window `sw`, intervals `iv`, design `des`,
+advanced-ds `ads`, geometry `geo`, companies `co`.
 
 ---
 

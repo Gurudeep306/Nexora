@@ -71,16 +71,21 @@ function PracticeList({ ids, title, bank }: { ids: string[]; title?: string; ban
 }
 
 /** A lesson figure: the animation on a figure spread, numbered, with its caption. */
-function Figure({ b, syncTo }: { b: Extract<Block, { t: 'viz' }>; syncTo?: number | null }) {
+function Figure({ b, syncTo, bank = EMPTY_BANK }: { b: Extract<Block, { t: 'viz' }>; syncTo?: number | null; bank?: Map<string, Question> }) {
   const algo = getAlgorithm(b.algo)
   if (!algo) return <p className="text-state-error">Missing animation: {b.algo}</p>
+  // Pause and predict: each question stops the animation; a right answer plays on.
+  const ask = b.ask
+    ?.map((a) => ({ a, q: bank.get(a.q) }))
+    .filter((x): x is { a: (typeof x)['a']; q: Question } => !!x.q)
+    .map(({ a, q }) => ({ at: a.at, nth: a.nth, render: (resume: () => void) => <QuestionCard q={q} titleAs="h4" onResult={(ok) => ok && resume()} /> }))
   return (
     <figure className="nr-figure">
       <figcaption className="nr-figure-label">
         <span className="nr-fig-no" />
         {algo.title}
       </figcaption>
-      <VizPlayer algo={algo} initial={b.initial} syncTo={syncTo} />
+      <VizPlayer algo={algo} initial={b.initial} syncTo={syncTo} ask={ask} />
       {b.caption && <p className="nr-figure-caption">{b.caption}</p>}
     </figure>
   )
@@ -118,7 +123,38 @@ export function LessonBlock({ b, bank }: { b: Block; bank: Map<string, Question>
     case 'md':
       return <Markdown md={b.md} />
     case 'viz':
-      return <Figure b={b} />
+      return <Figure b={b} bank={bank} />
+    case 'idea':
+      return (
+        <section className="nr-idea" aria-label="Key idea">
+          <span className="nx-aside-label">Key idea</span>
+          <Markdown md={b.md} />
+          {b.points && b.points.length > 0 && (
+            <ul>
+              {b.points.map((p, i) => (
+                <li key={i}>
+                  <Markdown md={p} />
+                </li>
+              ))}
+            </ul>
+          )}
+        </section>
+      )
+    case 'deeper':
+      return (
+        <details className="nr-deeper">
+          <summary>
+            <span className="nx-aside-label">Go deeper</span>
+            <span className="nr-deeper-title">{b.title}</span>
+            <ChevronRight className="nr-deeper-chev" aria-hidden="true" />
+          </summary>
+          <div className="nr-deeper-body">
+            {b.blocks.map((x, i) => (
+              <LessonBlock key={i} b={x} bank={bank} />
+            ))}
+          </div>
+        </details>
+      )
     case 'stage':
       return (
         <figure className="m-0 space-y-2" data-wide>

@@ -178,6 +178,12 @@ export interface FramePlayerProps {
   className?: string
   /** Scene Voice "what if…": re-run on a changed input (VizPlayer supplies it). */
   onWhatIf?: (input: WhatIf) => { say: string } | { error: string }
+  /**
+   * Pause and predict: on each of these frames the player stops and shows the
+   * question under the stage; playing goes on once `resume` is called (a right
+   * answer, or Skip). Stepping by hand is never blocked.
+   */
+  ask?: { frame: number; render: (resume: () => void) => ReactNode }[]
 }
 
 const GUESS_STOP = new Set(['the', 'a', 'an', 'is', 'it', 'will', 'to', 'of', 'and', 'then', 'so', 'now', 'next', 'hoga', 'hogi', 'ho', 'ga', 'ki', 'ka', 'ke', 'se', 'aur', 'phir', 'woh', 'yeh', 'i', 'think', 'we', 'karenge', 'karega', 'karegi', 'jayega', 'jayegi', 'wala', 'wali', 'with', 'at', 'in', 'on'])
@@ -198,7 +204,7 @@ function guessScore(guess: string, frame: Frame): number {
   return hit / said.length
 }
 
-export function FramePlayer({ id, title, blurb, frames, error, header, code, codeTabs, legend, resetKey, syncTo, autoplay = true, marks, footnote, after, className, onWhatIf }: FramePlayerProps) {
+export function FramePlayer({ id, title, blurb, frames, error, header, code, codeTabs, legend, resetKey, syncTo, autoplay = true, marks, footnote, after, className, onWhatIf, ask }: FramePlayerProps) {
   const [idx, setIdx] = useState(0)
   const [playing, setPlaying] = useState(false)
   // One speed shared with every lesson animation (viz/speed.ts).
@@ -223,9 +229,12 @@ export function FramePlayer({ id, title, blurb, frames, error, header, code, cod
 
   // A new input or a new run starts from the first step (adjusted during
   // render, not in an effect).
+  // Pause and predict: the questions already answered or skipped (by frame).
+  const [cleared, setCleared] = useState<ReadonlySet<number>>(() => new Set())
   const [seenKey, setSeenKey] = useState(resetKey)
   if (resetKey !== seenKey) {
     setSeenKey(resetKey)
+    setCleared(new Set())
     setIdx(0)
     setPlaying(false)
     setTouched(true)
@@ -234,7 +243,14 @@ export function FramePlayer({ id, title, blurb, frames, error, header, code, cod
   const last = frames.length - 1
   const at = Math.max(0, Math.min(idx, last))
   const frame = frames[at]
-  const running = playing && at < last && !(hold && !touched)
+  // The question on this frame, until it is answered or skipped.
+  const pending = ask?.find((a) => a.frame === at && !cleared.has(a.frame))
+  const resume = (f: number) => () => {
+    setCleared((c) => new Set(c).add(f))
+    setTouched(true)
+    setPlaying(true)
+  }
+  const running = playing && at < last && !(hold && !touched) && !pending
 
   useEffect(() => {
     const el = rootRef.current
@@ -457,6 +473,17 @@ export function FramePlayer({ id, title, blurb, frames, error, header, code, cod
                   ))}
                 </div>
               )}
+            </div>
+          )}
+          {pending && frame && (
+            <div className="viz-ask border-t border-border px-4 py-3" role="group" aria-label="Predict the next step">
+              <p className="vzi-predict-q">Paused. Predict before you go on.</p>
+              {pending.render(resume(pending.frame))}
+              <div className="mt-2 flex flex-wrap gap-2">
+                <button type="button" className="vzi-btn vzi-btn-quiet" onClick={resume(pending.frame)}>
+                  Skip and keep playing
+                </button>
+              </div>
             </div>
           )}
           {waiting && frame && at < last && (
