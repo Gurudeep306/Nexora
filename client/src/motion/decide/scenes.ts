@@ -98,7 +98,6 @@ export function codeFrames(exps: number[]): BoardFrame[] {
   const used = exps.slice(0, last + 1)
   const gap = used.indexOf(0)
   const parts = used.map((e) => (e ? decodeWord(e, CODE) : null))
-  const name = used.map((e, i) => (e ? `${PRIMES[i]}${sup(e)}` : '')).filter(Boolean).join(' · ') || '1'
   /** done: how many columns are decoded. */
   const draw = (done: number, verdict?: 'ok' | 'bad') => (w: number) =>
     board(w, (p) => {
@@ -116,11 +115,11 @@ export function codeFrames(exps: number[]): BoardFrame[] {
       })
     })
   const out: BoardFrame[] = [
-    { title: `Read the number ${name}`, text: 'The power on the first prime is the code of the first string, the power on the second prime is the code of the second string, and so on.', draw: draw(-1) },
+    { title: used.length ? `Read the powers ${used.join(', ')}` : 'Read the number 1', text: 'The power on the first prime is the code of the first string, the power on the second prime is the code of the second string, and so on.', draw: draw(-1) },
     { title: 'What a code must look like', text: 'The primes are used in order with no gap, and each power is itself the code of a string. Inside a string the power is a letter: 2 is x, 3 is y, 4 is z.', draw: draw(-1) },
   ]
   if (!used.length) return [...out, { title: 'The number is 1', text: 'No prime is used, so there is no first string.', result: 'Not a code of a non-empty list.', draw: draw(0) }]
-  if (gap >= 0) return [...out, { title: `The prime ${PRIMES[gap]} is skipped`, text: `Primes are used in order, with no gaps. ${name} has no ${PRIMES[gap]}, so there is no string number ${gap + 1}.`, result: 'Not a code.', draw: draw(0, 'bad') }]
+  if (gap >= 0) return [...out, { title: `The prime ${PRIMES[gap]} is skipped`, text: `Primes are used in order, with no gaps. This number has no ${PRIMES[gap]}, so there is no string number ${gap + 1}.`, result: 'Not a code.', draw: draw(0, 'bad') }]
   for (let i = 0; i < used.length; i++) {
     const d = parts[i]!
     const e = used[i]
@@ -446,6 +445,7 @@ export function sortFrames(id: string): BoardFrame[] {
         const placed = Math.floor(i / 2) < pairs
         const words = `${m.name}\n${m.lang}\n${m.states}${single ? '\n' : ' '}${m.states === 1 ? 'state' : 'states'}`
         if (!placed) return p.box(`m${i}`, shelf.x(i % per), Math.floor(i / per) * (ch + 6), c.w, ch, words, 'rest', { size: 12 })
+        p.box(`s${i}`, shelf.x(i % per), Math.floor(i / per) * (ch + 6), c.w, ch, '', 'ghost')
         const b = prop.test(m) ? 0 : 1
         const n = fill[b]++
         p.box(`m${i}`, side.x(b) + pad + c.x(n % cols), top + 34 + Math.floor(n / cols) * (ch + 6), c.w, ch, words, Math.floor(i / 2) === pairs - 1 ? 'strong' : 'rest', { size: 12 })

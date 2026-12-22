@@ -5,7 +5,7 @@
   "scene": "dominoes",
   "sets": [
     {
-      "name": "A set that closes",
+      "name": "Closes",
       "tiles": [
         [
           "b",
@@ -28,7 +28,7 @@
       ]
     },
     {
-      "name": "A set that never does",
+      "name": "Never closes",
       "tiles": [
         [
           "ab",

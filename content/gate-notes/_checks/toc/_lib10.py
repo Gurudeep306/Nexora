@@ -196,8 +196,6 @@ class CFG:
     def is_infinite(self):
         """A useful variable that can come back inside something that adds letters."""
         seen, rules = self.useful()
-        null = self.nullable()
-        g = CFG(rules, self.start)
         # Which variables can produce a non-empty string?
         fat, grew = set(), True
         while grew:
@@ -213,7 +211,6 @@ class CFG:
                     if c in rules:
                         grows = any(x not in rules or x in fat for j, x in enumerate(r) if j != i)
                         edges[v].add((c, grows))
-        del g, null
         for v in rules:
             # Is there a cycle v -> … -> v using at least one growing edge?
             todo, done = deque([(v, False)]), set()

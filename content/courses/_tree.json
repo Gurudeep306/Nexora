@@ -2483,9 +2483,9 @@
     1452,
     689
    ],
-   "lessons": 21,
-   "pyqs": 33,
-   "written": 1,
+   "lessons": 24,
+   "pyqs": 67,
+   "written": 2,
    "size": {
     "w": 1622,
     "h": 130
@@ -2494,6 +2494,10 @@
     [
      "02-finite-automata",
      "z2"
+    ],
+    [
+     "10-undecidability",
+     "z6"
     ],
     [
      "z2",
@@ -2505,11 +2509,7 @@
     ],
     [
      "z4",
-     "z5"
-    ],
-    [
-     "z5",
-     "z6"
+     "10-undecidability"
     ]
    ],
    "chapters": [
@@ -2647,24 +2647,66 @@
      ]
     },
     {
-     "id": "z5",
-     "title": "Turing machines",
-     "written": false,
+     "id": "10-undecidability",
+     "title": "Undecidability",
+     "written": true,
      "lessons": [
       {
-       "id": "turing-machines",
-       "title": "Turing machines",
-       "href": "/courses/toc/skill/turing-machines"
+       "id": "countability",
+       "title": "Countable and uncountable",
+       "href": "/courses/toc/countability",
+       "minutes": 25,
+       "pyq": [
+        "toc/tm"
+       ],
+       "pyqs": 4
       },
       {
-       "id": "recursive-re",
-       "title": "Recursive & RE sets",
-       "href": "/courses/toc/skill/recursive-re"
+       "id": "halting",
+       "title": "The halting problem",
+       "href": "/courses/toc/halting",
+       "minutes": 30,
+       "pyq": [
+        "toc/tm"
+       ],
+       "pyqs": 5
       },
       {
-       "id": "chomsky-hierarchy",
-       "title": "Chomsky hierarchy",
-       "href": "/courses/toc/skill/chomsky-hierarchy"
+       "id": "reductions",
+       "title": "Reductions: which way does it go?",
+       "href": "/courses/toc/reductions",
+       "minutes": 35,
+       "pyq": [
+        "toc/tm"
+       ],
+       "pyqs": 7
+      },
+      {
+       "id": "rice",
+       "title": "Rice's theorem and the step-limit trap",
+       "href": "/courses/toc/rice",
+       "minutes": 35,
+       "pyq": [
+        "toc/tm",
+        "toc/turing"
+       ],
+       "pyqs": 5
+      },
+      {
+       "id": "decision-table",
+       "title": "Decidable or not: the full table",
+       "href": "/courses/toc/decision-table",
+       "minutes": 40,
+       "pyq": [
+        "toc/tm"
+       ],
+       "pyqs": 13
+      },
+      {
+       "id": "post-correspondence",
+       "title": "Post's correspondence problem",
+       "href": "/courses/toc/post-correspondence",
+       "minutes": 25
       }
      ],
      "zone": 5,

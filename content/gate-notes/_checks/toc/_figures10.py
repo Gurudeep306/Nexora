@@ -19,7 +19,7 @@ FIGURES = {
     # 1. Countable and uncountable
     "diagonal": {"title": "The list of languages that misses one", "hint": "Step back to the start to see the list of strings first.", "scene": "diagonal"},
     "list-code": {"title": "From one number back to a list of strings", "hint": "x has code 2, y has code 3, z has code 4. Try the powers 36, 0, 8, or 5, 8, 0.", "scene": "code", "exps": [4, 108, 8]},
-    "try-diagonal": {"title": "Try to put D in the list", "ask": "Set the four languages as you like. A tick means the string is in the language. Can you make one row equal to D?", "hint": "Watch the shaded cells: D is built from them.", "make": "diagonal"},
+    "try-diagonal": {"title": "Try to put D in the list", "ask": "Set the four languages as you like. A tick means the string is in the language. Can you make one row equal to D?", "hint": "Watch the outlined cells: D is built from them.", "make": "diagonal"},
     # 2. The halting problem
     "halt": {"title": "A judge that cannot be right", "hint": "Change what H says about D. Both answers fail.", "scene": "halt", "says": "halts"},
     "turns": {"title": "Two recognisers in turns make a decider", "hint": "Change the truth about M, and the step at which its recogniser answers.", "scene": "turns", "truth": "halts", "need": 3},
@@ -62,11 +62,11 @@ FIGURES = {
     },
     # 6. Post's dominoes
     "dominoes": {"title": "Lay tiles until both rows agree", "hint": "The second set can go on for ever.", "scene": "dominoes", "sets": [
-        {"name": "A set that closes", "tiles": [["b", "bba"], ["aba", "a"], ["abb", "b"]], "seq": [0, 0, 2, 1]},
-        {"name": "A set that never does", "tiles": [["ab", "a"], ["bb", "b"], ["ba", "b"]], "seq": [0, 1, 2]},
+        {"name": "Closes", "tiles": [["b", "bba"], ["aba", "a"], ["abb", "b"]], "seq": [0, 0, 2, 1]},
+        {"name": "Never closes", "tiles": [["ab", "a"], ["bb", "b"], ["ba", "b"]], "seq": [0, 1, 2]},
     ]},
     "twin": {"title": "The same dominoes, as two grammars", "hint": "Change the order of the tiles.", "scene": "twin", "tiles": [["ab", "a"], ["b", "bb"], ["a", "ba"]], "orders": [
-        {"name": "1, 2", "seq": [0, 1]}, {"name": "2, 1", "seq": [1, 0]}, {"name": "1, 1, 3", "seq": [0, 0, 2]},
+        {"name": "1, 2", "seq": [0, 1]}, {"name": "2, 1", "seq": [1, 0]}, {"name": "1, 2, 1, 3", "seq": [0, 1, 0, 2]},
     ]},
     "try-dominoes": {"title": "Find the match", "ask": "Press tiles to lay them. Both rows must spell the same string. Tiles can be used again.", "hint": "Only one tile can come first.", "make": "lay", "tiles": [["a", "aaa"], ["a", "bba"], ["abb", "b"]]},
 }
