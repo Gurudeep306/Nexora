@@ -236,7 +236,7 @@ lessons keep their old page id where the lesson still exists.
 | 24 | Tries | planned |
 | 25 | Range queries | planned |
 | 26 | Graphs, BFS and DFS | built: 11 lessons, 22 animations, 83 quiz questions, 51 judged problems (pull request open) |
-| 27 | Topological sort | planned |
+| 27 | Topological sort | built: 7 lessons, 13 animations, 58 quiz questions, 25 judged problems (pull request open) |
 | 28 | Shortest paths | planned |
 | 29 | Union-find and MST | planned |
 | 30 | Advanced graphs | planned |

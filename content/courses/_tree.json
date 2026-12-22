@@ -776,7 +776,8 @@
       {
        "id": "topo",
        "title": "Topological sort",
-       "href": "/courses/dsa/topo"
+       "href": "/courses/dsa/topo",
+       "pages": 7
       },
       {
        "id": "shortest-paths",
