@@ -1,7 +1,7 @@
 {
  "kind": "inside",
  "title": "No bad pair",
- "hint": "Then switch the direction and find `ab`.",
+ "hint": "Then switch the direction and find ab.",
  "machines": [
   {
    "name": "Contains aab",

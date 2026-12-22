@@ -283,7 +283,12 @@ export function layoutMachine(m: Machine, width: number): MachineLayout {
     at[s.id] = turned ? [p[1], p[0]] : p
   }
   const s0 = at[m.start]
-  const from: [Pt, Pt] = turned ? [[s0[0], s0[1] - r - LEAD + 4], [s0[0], s0[1] - r - 2]] : [[s0[0] - r - LEAD + 4, s0[1]], [s0[0] - r - 2, s0[1]]]
+  // The start arrow comes from before the state; from behind it when a neighbour stands before it and none behind.
+  const ax = turned ? 1 : 0
+  const beside = (way: 1 | -1) => m.states.some((s) => s.id !== m.start && Math.abs(at[s.id][1 - ax] - s0[1 - ax]) < r && (at[s.id][ax] - s0[ax]) * way > 0)
+  const way = beside(-1) && !beside(1) ? 1 : -1
+  const lead = (d: number): Pt => (turned ? [s0[0], s0[1] + way * d] : [s0[0] + way * d, s0[1]])
+  const from: [Pt, Pt] = [lead(r + LEAD - 4), lead(r + 2)]
   const edges = solve(m, at, r, from)
 
   // Trim the canvas to what is drawn.

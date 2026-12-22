@@ -570,7 +570,7 @@ function Example({ node }: { node: DirectiveNode }) {
               <Nodes nodes={st.c} />
               {st.attrs.why && (
                 <p className="nb-ex-why">
-                  <span className="nb-ex-why-label">Why:</span> {st.attrs.why}
+                  <span className="nb-ex-why-label">Why:</span> {st.why ? <Inlines nodes={st.why} /> : st.attrs.why}
                 </p>
               )}
             </div>

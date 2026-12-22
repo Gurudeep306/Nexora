@@ -66,6 +66,8 @@ export interface DirectiveNode {
   depth: Depth
   attrs: Record<string, string>
   label?: Inline[]
+  /** A step's reason, when it has maths, code or bold in it; plain words stay in `attrs.why`. */
+  why?: Inline[]
   c: Node[]
   line: number
 }

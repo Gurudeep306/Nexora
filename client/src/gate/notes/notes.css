@@ -665,8 +665,12 @@ h4.notes-h {
   background: var(--color-bg-surface-2);
 }
 
-/* Revealed on demand (answers, worked steps, solutions); see print below. */
-.notes-root [data-concealed] {
+/* Revealed on demand (answers, worked steps, solutions); see print below.
+   Named by the parts themselves: the lesson reader has no .notes-root around it. */
+.notes-root [data-concealed],
+.nb-answer[data-concealed],
+.nb-ex-step[data-concealed],
+.nb-ex-answer[data-concealed] {
   display: none;
 }
 
