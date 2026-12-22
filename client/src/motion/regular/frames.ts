@@ -412,20 +412,21 @@ export function numberFrames(kind: Numbers): PatternFrame[] {
 
 /* --------------------------------------------- the pumping lemma game */
 
-const letters = (w: string, c: string) => (count(w, c) === 1 ? `1 ${c}` : `${count(w, c) || 'no'} ${c}’s`)
+const some = (n: number, c: string) => (n === 1 ? `1 ${c}` : `${n || 'no'} ${c}’s`)
+const letters = (w: string, c: string) => some(count(w, c), c)
 /** What went wrong with a pumped string, in the language's own terms. */
 export function why(id: LanguageId, w: string): string {
   if (id === 'anbn') return `${letters(w, 'a')} and ${letters(w, 'b')}`
   if (id === 'squares') return `length ${w.length} is not a square`
-  if (id === 'palindromes') return `${w.indexOf('b')} a’s before the b, ${w.length - 1 - w.indexOf('b')} after`
+  if (id === 'palindromes') return `${some(w.indexOf('b'), 'a')} before the b, ${w.length - 1 - w.indexOf('b')} after`
   return `length ${w.length} is odd`
 }
-export const spansOf = (w: string, c: Cut): Span[] => [...(c.x ? [{ from: 0, to: c.x, label: 'x' }] : []), { from: c.x, to: c.x + c.y, label: 'y', hot: true }, { from: c.x + c.y, to: w.length, label: 'z' }]
+export const spansOf = (w: string, c: Cut): Span[] => [...(c.x ? [{ from: 0, to: c.x, label: 'x' }] : []), { from: c.x, to: c.x + c.y, label: 'y', hot: true }, ...(c.x + c.y < w.length ? [{ from: c.x + c.y, to: w.length, label: 'z' }] : [])]
 /** The pumped string's parts: every copy of y is marked. */
 export const pumpedSpans = (w: string, c: Cut, i: number): Span[] => [
   ...(c.x ? [{ from: 0, to: c.x, label: 'x' }] : []),
   ...Array.from({ length: i }, (_, k) => ({ from: c.x + k * c.y, to: c.x + (k + 1) * c.y, label: 'y', hot: true })),
-  { from: c.x + i * c.y, to: w.length + (i - 1) * c.y, label: 'z' },
+  ...(c.x + c.y < w.length ? [{ from: c.x + i * c.y, to: w.length + (i - 1) * c.y, label: 'z' }] : []),
 ]
 export function gameFrames(id: LanguageId, p: number): PatternFrame[] {
   const s = pick(id, p)
@@ -469,13 +470,13 @@ export function lengthFrames(loops: Loop[], p: number): PatternFrame[] {
   const fail = loops.map((l) => failsAt(l.first, l.loop, p))
   const row = (i: number, hot?: number, bad?: number): Panel => ({ kind: 'dots', name: `Lengths made of ${loops[i].letter}’s`, upto: DOTS, lit: lits[i], hot, bad, from: p, note: `loop of ${loops[i].loop}` })
   const least = Math.max(...loops.map((l) => smallestLength(l.first, l.loop)))
-  const out: PatternFrame[] = [{ title: `Try p = ${p}`, text: `Every string with ${p} or more symbols must allow a cut: some y of at most ${p} symbols that can be removed and repeated.`, panels: loops.map((_, i) => row(i)) }]
+  const out: PatternFrame[] = [{ title: `Try p = ${p}`, text: `Every string of length ${p} or more must allow a cut: some y of at most ${plural(p, 'symbol')} that can be removed and repeated.`, panels: loops.map((_, i) => row(i)) }]
   loops.forEach((l, i) => {
     const n = fail[i]
     const from = lits[i].find((x) => x >= p) ?? l.first
     out.push({
       title: `The ${l.letter}’s: ${n === null ? 'every long string can lose a loop' : `length ${n} is stuck`}`,
-      text: n === null ? `Take y = ${l.loop} ${l.letter}’s. From length ${from} on, removing y lands on a shorter length of the language.` : n === l.first ? `${n} is the shortest length. Remove anything and you land on a length that is not in the language.` : `Only a whole loop of ${l.loop} can be removed, but y may have at most ${p} symbols.`,
+      text: n === null ? `Take y = ${some(l.loop, l.letter)}. From length ${from} on, removing y lands on a shorter length of the language.` : n === l.first ? `${n} is the shortest length. Remove anything and you land on a length that is not in the language.` : `Only a whole loop of ${l.loop} can be removed, but y may have at most ${plural(p, 'symbol')}.`,
       panels: loops.map((_, j) => row(j, i === j && n === null ? from : undefined, j <= i ? (fail[j] ?? undefined) : undefined)),
     })
   })
@@ -494,9 +495,10 @@ export function surviveFrames(w: string): PatternFrame[] {
   const { test } = languageOf('tricky')
   const size = Math.max(9, w.length + 2)
   if (!test(w)) return [{ title: `${say(w)} is not in the language`, text: 'With exactly one a, the numbers of b’s and c’s must be equal. Pick a string of the language.', panels: [{ kind: 'string', name: 's', cells: w, size, lanes: 1, verdict: 'no' }] }]
+  if (w.length < 2) return [{ title: `${say(w)} is too short to be tested`, text: 'With p = 2 the lemma only speaks about strings of length 2 or more. Pick a longer one.', panels: [{ kind: 'string', name: 's', cells: w, size, lanes: 1 }] }]
   const c = savingCut(w)
-  const row = (i: number, on: boolean): Panel => ({ kind: 'string', name: `i = ${i}`, cells: on ? pump(w, c, i) : '', spans: on ? pumpedSpans(w, c, i).filter((s) => s.to > s.from) : [], lanes: 1, size, verdict: on ? yes(test(pump(w, c, i))) : undefined })
-  const panels = (k: number): Panel[] => [{ kind: 'string', name: 's', cells: w, spans: k ? spansOf(w, c).filter((s) => s.to > s.from) : [], lanes: 1, size }, row(0, k > 1), row(2, k > 2)]
+  const row = (i: number, on: boolean): Panel => ({ kind: 'string', name: `i = ${i}`, cells: on ? pump(w, c, i) : '', spans: on ? pumpedSpans(w, c, i) : [], lanes: 1, size, verdict: on ? yes(test(pump(w, c, i))) : undefined })
+  const panels = (k: number): Panel[] => [{ kind: 'string', name: 's', cells: w, spans: k ? spansOf(w, c) : [], lanes: 1, size }, row(0, k > 1), row(2, k > 2)]
   const y = w.slice(0, c.y)
   return [
     { title: `You pick ${w}`, text: 'The opponent has p = 2, so y must lie in the first two symbols.', panels: panels(0) },
