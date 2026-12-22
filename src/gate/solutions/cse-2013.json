@@ -61,12 +61,16 @@
       ],
       "steps": [
         {
-          "title": "Relation",
-          "body": "Universalism (general rules) is the opposite of particularism (case by case)."
+          "title": "Find the relation",
+          "body": "*Universalism* applies one rule to everyone. *Particularism* judges each case separately. They are opposites."
         },
         {
-          "title": "Apply",
-          "body": "Diffuseness (spread out, general) is the opposite of **specificity**."
+          "title": "Apply it",
+          "body": "*Diffuseness* means spread out and general. Its opposite is precise and limited to one thing: **specificity**, option (A)."
+        },
+        {
+          "title": "Rule out the trap",
+          "body": "*Generality* is close in meaning to diffuseness, not opposite to it."
         }
       ],
       "answer": {
@@ -107,12 +111,16 @@
       ],
       "steps": [
         {
-          "title": "Terms to include",
-          "body": "$44, 42, \\dots, 2$ (adding 0 changes nothing). That is $44/2 = 22$ terms."
+          "title": "When is the sum largest",
+          "body": "The terms fall by $2$ each time. Adding a positive term raises the sum and adding a negative term lowers it, so stop at the last positive term."
+        },
+        {
+          "title": "Terms to add",
+          "body": "$44, 42, \\dots, 2$: that is $44/2 = 22$ terms. (Including $0$ changes nothing.)"
         },
         {
           "title": "Sum",
-          "body": "$$S = \\frac{22}{2}(44 + 2) = 11 \\times 46 = 506$$"
+          "body": "$$S = \\frac{n}{2}(\\text{first} + \\text{last}) = \\frac{22}{2}(44 + 2) = 11 \\times 46 = 506$$ This is option (C)."
         }
       ],
       "answer": {
@@ -157,12 +165,16 @@
       ],
       "steps": [
         {
-          "title": "Identify the conditional",
-          "body": "\"Were you a bird\" = \"If you were a bird\" — an unreal present condition."
+          "title": "See the hidden \"if\"",
+          "body": "\"Were you a bird\" is a short form of \"If you were a bird\". It speaks of something not real now."
         },
         {
-          "title": "Main clause",
-          "body": "Unreal present ⇒ *would* + base verb: \"you **would fly** in the sky.\""
+          "title": "Use the right form",
+          "body": "An unreal present condition takes *would* + base verb in the main part: \"you **would fly** in the sky\"."
+        },
+        {
+          "title": "Answer",
+          "body": "Option (A). *Shall fly* states a real future, and *should fly* gives advice."
         }
       ],
       "answer": {
@@ -204,12 +216,16 @@
       ],
       "steps": [
         {
-          "title": "Check C",
-          "body": "\"European\" is pronounced /jʊə-/ (consonant y-sound), so the correct form is \"She is **a** European\". \"an European\" is wrong."
+          "title": "Rule for a and an",
+          "body": "The choice depends on the **sound** that follows, not the letter. Use *an* before a vowel sound."
         },
         {
-          "title": "Others",
-          "body": "A, B, D are grammatical sentences."
+          "title": "Apply it to (C)",
+          "body": "*European* starts with the sound \"yoo\", a consonant sound. So the correct form is \"She is **a** European\", and (C) is incorrect."
+        },
+        {
+          "title": "Check the others",
+          "body": "\"Of Asian origin\", \"belonged to Africa\" and \"migrated from India to Australia\" are all correct. The answer is (C)."
         }
       ],
       "answer": {
@@ -251,12 +267,16 @@
       ],
       "steps": [
         {
-          "title": "Rationalise one term",
-          "body": "$$\\frac{1}{\\sqrt n+\\sqrt{n+1}} = \\frac{\\sqrt{n+1}-\\sqrt n}{(n+1)-n} = \\sqrt{n+1}-\\sqrt n$$"
+          "title": "Simplify one term",
+          "body": "Multiply top and bottom by $\\sqrt{n+1} - \\sqrt n$: $$\\frac{1}{\\sqrt n + \\sqrt{n+1}} = \\frac{\\sqrt{n+1} - \\sqrt n}{(n+1) - n} = \\sqrt{n+1} - \\sqrt n$$"
         },
         {
-          "title": "Telescope",
-          "body": "$$\\sum_{n=1}^{80}(\\sqrt{n+1}-\\sqrt n) = \\sqrt{81}-\\sqrt1 = 9 - 1 = 8$$"
+          "title": "Write the sum",
+          "body": "$(\\sqrt2 - \\sqrt1) + (\\sqrt3 - \\sqrt2) + \\dots + (\\sqrt{81} - \\sqrt{80})$."
+        },
+        {
+          "title": "Cancel",
+          "body": "Each root appears once with plus and once with minus, except the first and the last: $\\sqrt{81} - \\sqrt1 = 9 - 1 = 8$, option (B)."
         }
       ],
       "answer": {
@@ -298,12 +318,16 @@
       ],
       "steps": [
         {
-          "title": "Totals",
-          "body": "2-digit numbers: $99 - 10 + 1 = 90$.\nMultiples of 7: $14, 21, \\dots, 98$ ⇒ $\\lfloor 99/7\\rfloor - \\lfloor 9/7\\rfloor = 14 - 1 = 13$."
+          "title": "Count the 2-digit numbers",
+          "body": "From $10$ to $99$: $90$ numbers."
         },
         {
-          "title": "Complement",
-          "body": "$$P(\\text{not divisible}) = \\frac{90-13}{90} = \\frac{77}{90}$$"
+          "title": "Count the multiples of 7",
+          "body": "$14, 21, \\dots, 98$, that is $7 \\times 2$ to $7 \\times 14$: $13$ numbers."
+        },
+        {
+          "title": "Not divisible",
+          "body": "$90 - 13 = 77$, so the probability is $\\frac{77}{90}$, option (D). Option (A) is the chance of being divisible."
         }
       ],
       "answer": {
@@ -345,12 +369,20 @@
       ],
       "steps": [
         {
-          "title": "Core message",
-          "body": "Bruce, in exile and suicidal (extreme adversity), sees the spider persist despite failures and decides not to give up; he goes on to win."
+          "title": "What happens in the story",
+          "body": "Bruce has lost everything and wants to give up. He sees a spider that fails again and again but keeps trying. He tries once more and wins."
         },
         {
-          "title": "Best match",
-          "body": "\"No adversity justifies giving up hope\" captures exactly this; the others are either partial or unrelated."
+          "title": "The lesson",
+          "body": "However bad things are, do not give up hope: option (D)."
+        },
+        {
+          "title": "Why not (A)",
+          "body": "\"Failure is the pillar of success\" says that failure itself leads to success. The story is about not losing hope in a hard time."
+        },
+        {
+          "title": "The others",
+          "body": "Honesty and adventures are not what the story is about."
         }
       ],
       "answer": {
@@ -446,12 +478,20 @@
       ],
       "steps": [
         {
+          "title": "What the cost depends on",
+          "body": "The labour cost is the wage per day times the working time. So multiply the old cost by the change in each one."
+        },
+        {
           "title": "Factors",
           "body": "Wages: $1+\\tfrac15 = \\tfrac65$. Hours: $1-\\tfrac1{24} = \\tfrac{23}{24}$."
         },
         {
           "title": "New cost",
           "body": "$$13200 \\times \\frac65 \\times \\frac{23}{24} = 15840 \\times \\frac{23}{24} = 660 \\times 23 = 15180$$"
+        },
+        {
+          "title": "Answer",
+          "body": "The new cost is Rs. 15,180: option (B)."
         }
       ],
       "answer": {
@@ -495,11 +535,19 @@
       "steps": [
         {
           "title": "Commutative",
-          "body": "$x \\oplus y = x^2 + y^2 = y^2 + x^2 = y \\oplus x$ for all integers, so $\\oplus$ is commutative."
+          "body": "$x^2 + y^2 = y^2 + x^2$. Yes."
         },
         {
-          "title": "Associative?",
-          "body": "$(x \\oplus y) \\oplus z = (x^2+y^2)^2 + z^2$ while $x \\oplus (y \\oplus z) = x^2 + (y^2+z^2)^2$.\n\nTake $x=1, y=0, z=0$: left $= (1+0)^2 + 0 = 1$; right $= 1 + (0+0)^2 = 1$ — equal, so try $x=1,y=1,z=0$: left $= (1+1)^2 + 0 = 4$; right $= 1 + (1+0)^2 = 2$. Since $4 \\ne 2$, $\\oplus$ is not associative."
+          "title": "Associative: test it",
+          "body": "Take $x = 1$, $y = 1$, $z = 0$. $(1 \\oplus 1) \\oplus 0 = 2 \\oplus 0 = 4$. $1 \\oplus (1 \\oplus 0) = 1 \\oplus 1 = 2$. Different, so no."
+        },
+        {
+          "title": "Answer",
+          "body": "Option (A)."
+        },
+        {
+          "title": "Remark",
+          "body": "One test that agrees proves nothing: $x = 1$, $y = z = 0$ gives $1$ on both sides."
         }
       ],
       "answer": {
@@ -543,12 +591,16 @@
       ],
       "steps": [
         {
-          "title": "Poisson pmf",
-          "body": "$P(p=k) = \\dfrac{e^{-\\lambda}\\lambda^k}{k!}$ with $\\lambda = 3$."
+          "title": "Poisson formula",
+          "body": "$P(p = k) = \\dfrac{e^{-\\lambda}\\lambda^k}{k!}$ with $\\lambda = 3$."
         },
         {
-          "title": "Sum k = 0, 1, 2",
-          "body": "$$P(p<3) = e^{-3}\\left(\\frac{3^0}{0!} + \\frac{3^1}{1!} + \\frac{3^2}{2!}\\right) = e^{-3}\\left(1 + 3 + \\frac{9}{2}\\right) = \\frac{17}{2}e^{-3} = \\frac{17}{2e^3}$$"
+          "title": "Which values count",
+          "body": "\"Fewer than $3$\" means $0$, $1$ or $2$."
+        },
+        {
+          "title": "Add",
+          "body": "$$e^{-3}\\left(1 + 3 + \\frac92\\right) = \\frac{17}{2}e^{-3} = \\frac{17}{2e^3}$$ This is option (C). Option (D) also includes $k = 3$."
         }
       ],
       "answer": {
@@ -845,12 +897,16 @@
       ],
       "steps": [
         {
-          "title": "Swaps per pass",
-          "body": "Pass $i$ finds the minimum of $A[i..n-1]$ and swaps it into position $i$: at most 1 swap."
+          "title": "What one pass does",
+          "body": "Selection sort finds the smallest remaining element and swaps it into its place. This is at most **one** swap."
         },
         {
-          "title": "Total",
-          "body": "There are $n-1$ passes, so at most $n-1$ swaps $= O(n)$. (Comparisons are $\\Theta(n^2)$, but swaps are only $O(n)$.)"
+          "title": "Count the passes",
+          "body": "For $n$ numbers there are $n - 1$ passes, so at most $n - 1$ swaps."
+        },
+        {
+          "title": "Answer",
+          "body": "$O(n)$, option (B). The comparisons are $\\Theta(n^2)$, but the question asks only about swaps."
         }
       ],
       "answer": {
@@ -895,12 +951,16 @@
       ],
       "steps": [
         {
-          "title": "Cost of insertion",
-          "body": "Insert = search down to a null child, then attach: cost $= O(h)$ where $h$ is the height."
+          "title": "Steps of an insertion",
+          "body": "Go down from the root, comparing at each node, until an empty place is found. Then attach the new node. The cost is the length of this path."
         },
         {
-          "title": "Worst-case height",
-          "body": "An ordinary BST is not balanced; inserting sorted keys gives a chain with $h = n-1$, so the tightest upper bound is $O(n)$."
+          "title": "Longest possible path",
+          "body": "A plain binary search tree is not balanced. If the keys were inserted in sorted order, the tree is a chain of $n$ nodes."
+        },
+        {
+          "title": "Answer",
+          "body": "The path can have $n$ nodes, so the bound is $O(n)$: option (C). $O(\\log n)$ needs a balanced tree."
         }
       ],
       "answer": {
@@ -1056,12 +1116,20 @@
       ],
       "steps": [
         {
-          "title": "Dynamics",
-          "body": "All start at priority 0 at time 0. Whoever runs during an interval of length $T$ does not wait, so its priority stays behind; every other process's priority grows. At the next re-evaluation the process that has waited longest has the highest priority and is scheduled."
+          "title": "What happens",
+          "body": "All begin with the same priority. The one that runs does not wait, so its priority does not grow. All others grow."
         },
         {
-          "title": "Result",
-          "body": "Each process runs for $T$ units in turn and goes to the back of the \"waiting longest\" order — exactly round-robin with time quantum $T$."
+          "title": "After T",
+          "body": "The one that has waited longest is next. This is always the one that ran longest ago."
+        },
+        {
+          "title": "What we see",
+          "body": "Each gets $T$ in turn and then goes to the end: round robin with the time slice $T$."
+        },
+        {
+          "title": "Answer",
+          "body": "Option (B). The length of the jobs is never used, so (C) and (D) are out."
         }
       ],
       "answer": {
@@ -1107,12 +1175,24 @@
       ],
       "steps": [
         {
-          "title": "Match",
-          "body": "| Domain | Technology |\n|---|---|\n| P Service oriented computing | 3 Publish-find-bind (service registry model) |\n| Q Heterogeneous communicating systems | 1 Interoperability |\n| R Information representation | 4 XML |\n| S Process description | 2 BPMN (Business Process Model and Notation) |"
+          "title": "Service oriented computing",
+          "body": "A service is published, found and then used (bound): P–3."
         },
         {
-          "title": "Option",
-          "body": "P-3, Q-1, R-4, S-2 is option C."
+          "title": "Heterogeneous communicating systems",
+          "body": "Different systems must understand each other: interoperability, Q–1."
+        },
+        {
+          "title": "Information representation",
+          "body": "XML describes data as text: R–4."
+        },
+        {
+          "title": "Process description",
+          "body": "BPMN is a notation for business processes: S–2."
+        },
+        {
+          "title": "Answer",
+          "body": "Option (C)."
         }
       ],
       "answer": {
@@ -1157,12 +1237,24 @@
       ],
       "steps": [
         {
-          "title": "Each application",
-          "body": "- Real-time multimedia: late packets are useless, so no retransmission — **UDP** (RTP over UDP).\n- File transfer (FTP): must be reliable — **TCP**.\n- DNS: short query/response — **UDP** (port 53).\n- Email (SMTP): reliable — **TCP**."
+          "title": "Real time multimedia",
+          "body": "A packet that comes too late is useless, so sending it again makes no sense: UDP."
         },
         {
-          "title": "Option",
-          "body": "UDP, TCP, UDP, TCP is option C."
+          "title": "File transfer",
+          "body": "Every byte must arrive: TCP."
+        },
+        {
+          "title": "DNS",
+          "body": "One short question and one short answer: UDP."
+        },
+        {
+          "title": "Email",
+          "body": "Nothing may be lost: TCP."
+        },
+        {
+          "title": "Answer",
+          "body": "UDP, TCP, UDP, TCP: option (C)."
         }
       ],
       "answer": {
@@ -1207,12 +1299,20 @@
       ],
       "steps": [
         {
-          "title": "Sender X",
-          "body": "Signature $\\sigma$ uses **X's private key** (only X can create it). Then $\\langle M, \\sigma\\rangle$ is encrypted with **Y's public key** so only Y can read it."
+          "title": "Signature",
+          "body": "It must prove that the message is from X. So X uses X's **private** key."
         },
         {
-          "title": "Receiver Y",
-          "body": "Operations are undone in reverse order: first decrypt with **Y's private key**, then verify $\\sigma$ with **X's public key**."
+          "title": "Encryption",
+          "body": "Only Y may read it. So X uses Y's **public** key."
+        },
+        {
+          "title": "At Y",
+          "body": "Undo the steps in reverse: first decrypt with Y's private key, then check the signature with X's public key."
+        },
+        {
+          "title": "Answer",
+          "body": "Option (D)."
         }
       ],
       "answer": {
@@ -1260,11 +1360,15 @@
       "steps": [
         {
           "title": "Network layer",
-          "body": "S, R, R and D each process the packet at the network layer (routers route by IP): $1 + 1 + 1 + 1 = 4$ times."
+          "body": "S, both routers and D look at the IP address: $4$ times."
         },
         {
           "title": "Data link layer",
-          "body": "S: 1 (send). Each router: 1 on receive + 1 on send $= 2$, so $2 \\times 2 = 4$. D: 1 (receive). Total $= 1 + 4 + 1 = 6$ times (equivalently, 2 per link $\\times$ 3 links)."
+          "body": "On each link the packet passes it twice: once when it is sent and once when it is received. There are $3$ links: $6$ times."
+        },
+        {
+          "title": "Answer",
+          "body": "Option (C). A router uses the data link layer twice, once on each side."
         }
       ],
       "answer": {
@@ -1309,12 +1413,16 @@
       ],
       "steps": [
         {
-          "title": "Definition",
-          "body": "A clustered index is one where the data file is physically ordered on the same key as the index, so the data records follow the order of the index entries."
+          "title": "What clustered means",
+          "body": "The records in the file lie in the same order as the entries of the index."
         },
         {
-          "title": "Key not required",
-          "body": "The clustering field need not be a key: a clustered index can be built on a non-key field (duplicates stored together). So A and B are not the defining condition."
+          "title": "Answer",
+          "body": "Option (C)."
+        },
+        {
+          "title": "Why not (A) or (B)",
+          "body": "The index may also be on a field that is no key, for example the department. All records of a department then lie together."
         }
       ],
       "answer": {
@@ -1415,12 +1523,24 @@
       ],
       "steps": [
         {
-          "title": "Check each",
-          "body": "1. True — every NTM can be simulated by a DTM (breadth-first over computation branches).\n2. **False** — RE languages are not closed under complement (e.g. $L_{TM}$ is RE, its complement is not).\n3. True — decidable languages are closed under intersection and complement.\n4. True — RE languages are closed under union (dovetail) and intersection (run both)."
+          "title": "Statement 1",
+          "body": "A deterministic machine can try all choices of the other one step by step. True."
+        },
+        {
+          "title": "Statement 2",
+          "body": "Recognizable languages are closed under union, but **not** under complement. The complement of the halting problem is an example. False."
+        },
+        {
+          "title": "Statement 3",
+          "body": "For decidable languages we always get an answer, so we can exchange yes and no, or ask two machines. True."
+        },
+        {
+          "title": "Statement 4",
+          "body": "Run both machines side by side (union) or one after the other (intersection). True."
         },
         {
           "title": "Answer",
-          "body": "Only statement 2 is false."
+          "body": "Only 2 is false: option (C)."
         }
       ],
       "answer": {
@@ -1466,12 +1586,20 @@
       ],
       "steps": [
         {
-          "title": "Statements 1 and 2",
-          "body": "DFS/union-find detects a cycle in $O(V+E)$, so the problem is in P. Since $P \\subseteq NP$, it is also in NP. Both true."
+          "title": "Statement 1",
+          "body": "Depth first search finds a cycle in $O(V + E)$ time, so the problem is in P. True."
+        },
+        {
+          "title": "Statement 2",
+          "body": "Every problem in P is also in NP. True."
         },
         {
           "title": "Statement 3",
-          "body": "NP-complete means in NP and NP-hard; being in NP means a nondeterministic TM decides it in polynomial time. True."
+          "body": "An NP-complete problem is in NP. That means a non-deterministic machine can solve it in polynomial time. True."
+        },
+        {
+          "title": "Answer",
+          "body": "All three: option (A)."
         }
       ],
       "answer": {
@@ -1516,12 +1644,16 @@
       ],
       "steps": [
         {
-          "title": "Edges",
-          "body": "Complete graph on $n$ vertices: $E = \\frac{n(n-1)}{2} = \\Theta(n^2)$."
+          "title": "Cost of Bellman–Ford",
+          "body": "It relaxes every edge once in each round and needs $V - 1$ rounds, so the time is $\\Theta(V E)$."
         },
         {
-          "title": "Time",
-          "body": "$\\Theta(V \\cdot E) = \\Theta(n \\cdot n^2) = \\Theta(n^3)$."
+          "title": "Edges of a complete graph",
+          "body": "Every pair of vertices is joined: $E = \\dfrac{n(n-1)}{2} = \\Theta(n^2)$."
+        },
+        {
+          "title": "Combine",
+          "body": "$V = n$, so the time is $\\Theta(n \\cdot n^2) = \\Theta(n^3)$, option (C)."
         }
       ],
       "answer": {
@@ -1565,12 +1697,24 @@
       ],
       "steps": [
         {
-          "title": "Set index",
-          "body": "With $v$ sets, block $j$ goes to set $s = j \\bmod v$."
+          "title": "Which set",
+          "body": "There are $v$ sets, so block $j$ goes to set $s = j \\bmod v$."
         },
         {
-          "title": "Line range",
-          "body": "Sets are laid out in order, $k$ lines each, so set $s$ occupies lines $s\\cdot k$ to $s\\cdot k + (k-1)$. Substituting: $(j \\bmod v)\\cdot k$ to $(j \\bmod v)\\cdot k + (k-1)$."
+          "title": "Where the set starts",
+          "body": "Each set has $k$ lines, and $s$ sets come before it. So its first line is $s \\times k$."
+        },
+        {
+          "title": "Its last line",
+          "body": "$s \\times k + (k - 1)$."
+        },
+        {
+          "title": "Answer",
+          "body": "From $(j \\bmod v) \\times k$ to $(j \\bmod v) \\times k + (k - 1)$: option (A)."
+        },
+        {
+          "title": "Example",
+          "body": "$v = 4$, $k = 2$, block $5$: set $1$, which is lines $2$ and $3$."
         }
       ],
       "answer": {
@@ -1670,12 +1814,20 @@
       ],
       "steps": [
         {
-          "title": "Option A",
-          "body": "$f(3) = 2$. Right: $\\lim_{x\\to3^+}(x-1) = 3-1 = 2$. Left: $\\lim_{x\\to3^-}\\frac{x+3}{3} = \\frac{6}{3} = 2$. All equal → continuous."
+          "title": "What continuous means",
+          "body": "The value at $3$ and the limits from both sides must be equal."
         },
         {
-          "title": "Others",
-          "body": "B: $\\lim_{x\\to3}(8-x) = 5 \\ne 4 = f(3)$.\n\nC: left $= f(3) = 3+3 = 6$, right $= 3-4 = -1$ — jump.\n\nD: $x^3 - 27 \\to 0$, so $f$ is unbounded near 3 and not defined at 3."
+          "title": "(A)",
+          "body": "Value $2$. From the right $3 - 1 = 2$. From the left $\\frac{3 + 3}{3} = 2$. All equal: continuous."
+        },
+        {
+          "title": "The others",
+          "body": "(B): the limit is $5$ but the value is $4$. (C): $6$ from the left and $-1$ from the right. (D): not defined at $3$, and it grows without limit."
+        },
+        {
+          "title": "Answer",
+          "body": "Option (A)."
         }
       ],
       "answer": {
@@ -1831,12 +1983,16 @@
       ],
       "steps": [
         {
-          "title": "Q is true",
-          "body": "Every edge adds 1 to the degree of each of its two ends, so $\\sum_v \\deg(v)=2|E|$, which is even (a self-loop adds 2, still even)."
+          "title": "Statement Q",
+          "body": "Every edge has two ends, so it adds $2$ to the sum of the degrees. The sum is $2|E|$, which is even. True."
         },
         {
-          "title": "P follows",
-          "body": "Split the sum into even-degree and odd-degree vertices. The even part is even, so the odd part must be even too; a sum of odd numbers is even only when there is an even number of terms."
+          "title": "Statement P",
+          "body": "Take the even degrees away from the sum. What is left is the sum of the odd degrees, and it is still even. A sum of odd numbers is even only if there is an even number of them. True."
+        },
+        {
+          "title": "Answer",
+          "body": "Both: option (C)."
         }
       ],
       "answer": {
@@ -2001,12 +2157,20 @@
       ],
       "steps": [
         {
-          "title": "Read the micro-ops",
-          "body": "- $MBR\\leftarrow PC$: copy the return address into the buffer.\n- $MAR\\leftarrow X$: X is a save location (e.g. stack top).\n- $PC\\leftarrow Y$: Y is the service-routine address.\n- $Memory\\leftarrow MBR$: store the old PC at X."
+          "title": "Follow the steps",
+          "body": "The PC is put into MBR. MAR gets an address X. The PC gets a new address Y. The old PC is written to memory at X."
         },
         {
-          "title": "Match",
-          "body": "Saving the return address and jumping to a fixed handler address is the interrupt cycle, i.e. initiation of interrupt service."
+          "title": "In words",
+          "body": "The return address is saved, and the program goes on at a fixed other place."
+        },
+        {
+          "title": "Compare",
+          "body": "This is how an interrupt begins. A fetch would **read** memory, and a branch would not save the old PC."
+        },
+        {
+          "title": "Answer",
+          "body": "Option (D)."
         }
       ],
       "answer": {
@@ -2108,12 +2272,20 @@
       ],
       "steps": [
         {
-          "title": "Equation",
-          "body": "We need $k\\log k=\\Theta(\\log n)$."
+          "title": "Write the condition",
+          "body": "Heap sort needs $\\Theta(k \\log k)$ time for $k$ elements. We want $k \\log k = \\Theta(\\log n)$."
         },
         {
-          "title": "Solve",
-          "body": "Try $k=\\frac{\\log n}{\\log\\log n}$: $\\log k=\\log\\log n-\\log\\log\\log n=\\Theta(\\log\\log n)$, so $k\\log k=\\frac{\\log n}{\\log\\log n}\\cdot\\Theta(\\log\\log n)=\\Theta(\\log n)$."
+          "title": "Try the options",
+          "body": "$k = \\log n$ gives $\\log n \\cdot \\log\\log n$: too much. $k = \\sqrt{\\log n}$ gives $\\frac12\\sqrt{\\log n}\\,\\log\\log n$: too little."
+        },
+        {
+          "title": "Try option (C)",
+          "body": "$k = \\dfrac{\\log n}{\\log\\log n}$ has $\\log k = \\log\\log n - \\log\\log\\log n = \\Theta(\\log\\log n)$."
+        },
+        {
+          "title": "Multiply",
+          "body": "$k \\log k = \\dfrac{\\log n}{\\log\\log n} \\cdot \\Theta(\\log\\log n) = \\Theta(\\log n)$. So the answer is (C)."
         }
       ],
       "answer": {
@@ -2210,12 +2382,24 @@
       ],
       "steps": [
         {
-          "title": "L1 is regular",
-          "body": "$L_1=L(0^*1^*0^*)$, so $\\overline{L_1}$ is regular (closure under complement). D says \"not regular\" — FALSE."
+          "title": "Language L1",
+          "body": "$0^* 1^* 0^*$ is a regular expression. So $L_1$ is regular, and its complement is too. (D) says \"not regular\" and is **false**."
         },
         {
-          "title": "Check A, B, C",
-          "body": "- A: $L_2$ is CFL — a PDA pushes the leading 0s and compares with the trailing 0s, accepting when the counts differ.\n- B: $L_1\\cap L_2=L_2$ (since $L_2\\subseteq L_1$), CFL.\n- C: $L_2$ is CFL hence decidable, and recursive languages are closed under complement."
+          "title": "(A)",
+          "body": "Push the first zeros, pass over the ones, compare with the last zeros. Context-free: true."
+        },
+        {
+          "title": "(B)",
+          "body": "$L_2$ is a part of $L_1$, so the intersection is $L_2$ itself: true."
+        },
+        {
+          "title": "(C)",
+          "body": "A context-free language is recursive, and so is its complement: true."
+        },
+        {
+          "title": "Answer",
+          "body": "Option (D)."
         }
       ],
       "answer": {
@@ -2840,12 +3024,24 @@
       ],
       "steps": [
         {
-          "title": "1 and 4 decidable",
-          "body": "1: mark generating variables; $L(G)=\\emptyset$ iff S is not generating. 4: convert the NFA to a DFA (subset construction) and compare minimal DFAs."
+          "title": "1. Is the language of a grammar empty?",
+          "body": "Mark all variables that can produce a word. If the start symbol is not marked, the language is empty. Decidable."
         },
         {
-          "title": "2 and 3 undecidable",
-          "body": "2: \"Is $L(G)=\\Sigma^*$?\" for CFGs is a classic undecidable problem (reduction from PCP / TM computation histories). 3: regularity is a non-trivial property of r.e. languages, undecidable by Rice's theorem."
+          "title": "2. Does a grammar make all words?",
+          "body": "A well-known undecidable question."
+        },
+        {
+          "title": "3. Is the language of a Turing machine regular?",
+          "body": "This is a property of the **language**, and some languages have it and others do not. By Rice's theorem it is undecidable."
+        },
+        {
+          "title": "4. DFA and NFA equal?",
+          "body": "Change the NFA into a DFA and compare the smallest DFAs. Decidable."
+        },
+        {
+          "title": "Answer",
+          "body": "2 and 3: option (D)."
         }
       ],
       "answer": {
@@ -3514,12 +3710,20 @@
       ],
       "steps": [
         {
-          "title": "Chip arrangement",
-          "body": "Width: $16/8 = 2$ chips side by side. Depth: $16\\text{K}/1\\text{K} = 16$ rows. Total $16 \\times 2 = 32$ chips, and the address decoding must select one of **16 rows** (both chips in a row share the chip-select)."
+          "title": "Chips",
+          "body": "Two chips side by side give $16$ bits. $16$K words need $16$ such rows."
         },
         {
-          "title": "Build a 4×16 decoder",
-          "body": "Selecting 1 of 16 rows needs a $4\\times16$ decoder (4 high-order address bits). From $2\\times4$ decoders with enable:\n- 4 decoders on the leaves give $4\\times4 = 16$ outputs (driven by 2 address bits),\n- 1 decoder drives their 4 enable lines (other 2 address bits).\n\nTotal $= 4 + 1 = 5$."
+          "title": "What must be chosen",
+          "body": "One of $16$ rows. For this we need a $4 \\times 16$ decoder."
+        },
+        {
+          "title": "Build it from 2 × 4 decoders",
+          "body": "Four of them give the $16$ outputs. A fifth one decides which of the four is switched on."
+        },
+        {
+          "title": "Answer",
+          "body": "$4 + 1 = 5$, option (B)."
         }
       ],
       "answer": {
@@ -3974,12 +4178,20 @@
       ],
       "steps": [
         {
-          "title": "Set up",
-          "body": "Let page size $= 2^p$ bytes. PTE $= 32$ bits $= 4$ B, so a page holds $2^{p}/2^{2} = 2^{p-2}$ entries ⇒ each level indexes $p-2$ bits."
+          "title": "Name the page size",
+          "body": "Let it be $2^p$ bytes. An entry has $32$ bits $= 4$ bytes, so one page holds $2^{p-2}$ entries. Each level uses $p - 2$ bits of the address."
+        },
+        {
+          "title": "Split the address",
+          "body": "Three levels and the offset make $46$ bits: $3(p - 2) + p = 46$."
         },
         {
           "title": "Solve",
-          "body": "$$46 = p + 3(p-2) \\Rightarrow 46 = 4p - 6 \\Rightarrow p = 13$$\nPage size $= 2^{13}$ B $= 8$ KB."
+          "body": "$4p = 52$, so $p = 13$."
+        },
+        {
+          "title": "Answer",
+          "body": "$2^{13}$ bytes $= 8$ KB, option (C). The first level fills exactly one page, so it uses all $p - 2$ bits."
         }
       ],
       "answer": {
@@ -4025,12 +4237,20 @@
       ],
       "steps": [
         {
-          "title": "Cache index + offset bits",
-          "body": "Sets $= \\dfrac{1\\text{ MB}}{16 \\times 64\\text{ B}} = \\dfrac{2^{20}}{2^{4}\\cdot2^{6}} = 2^{10}$. Index + block offset $= 10 + 6 = 16$ bits."
+          "title": "From question 52",
+          "body": "The page size is $8$ KB, so the page offset has $13$ bits."
         },
         {
-          "title": "Bits beyond the page offset",
-          "body": "Page offset $= 13$ bits (8 KB page from Q52). Index bits taken from the virtual page number $= 16 - 13 = 3$.\n$$\\text{colours} = 2^{3} = 8$$"
+          "title": "Cache",
+          "body": "$\\dfrac{2^{20}}{16 \\times 64} = 2^{10}$ sets. The index has $10$ bits and the block offset $6$: together $16$."
+        },
+        {
+          "title": "Overlap with the page number",
+          "body": "$16 - 13 = 3$ index bits come from the page number. The physical and the virtual address may differ in them."
+        },
+        {
+          "title": "Answer",
+          "body": "$2^3 = 8$ colours, option (C). Pages of the same colour have the same $3$ bits, so they go to the same sets."
         }
       ],
       "answer": {
@@ -4131,12 +4351,20 @@
       ],
       "steps": [
         {
-          "title": "Prime vs non-prime",
-          "body": "Keys (Q54): $AD, BD, ED, FD$. Prime $= \\{A,B,D,E,F\\}$; non-prime $= \\{C, G, H\\}$."
+          "title": "Keys (from question 54)",
+          "body": "$AD, BD, ED, FD$. The prime attributes are $A, B, D, E, F$. The others are $C, G, H$."
         },
         {
-          "title": "Partial dependency",
-          "body": "$A \\to BC$ gives $A \\to C$: $A$ is a proper subset of key $AD$ and $C$ is non-prime. That is a partial dependency, so R is **not in 2NF**. Values are atomic, so R is in 1NF."
+          "title": "Test 2NF",
+          "body": "No non-prime attribute may depend on only a **part** of a key. But $A \\to C$, where $A$ is a part of the key $AD$ and $C$ is not prime. So it is not in 2NF."
+        },
+        {
+          "title": "1NF",
+          "body": "The fields are atomic, so it is in 1NF."
+        },
+        {
+          "title": "Answer",
+          "body": "In 1NF but not in 2NF: option (A)."
         }
       ],
       "answer": {

@@ -9,12 +9,20 @@
       ],
       "steps": [
         {
-          "title": "Worst case without three of a suit",
-          "body": "There are 4 suits (pigeonholes). The largest hand with **at most 2 cards per suit** has $4 \\times 2 = 8$ cards."
+          "title": "Be as unlucky as possible",
+          "body": "Take two cards from each of the four suits. That is $8$ cards and still no three of one suit."
         },
         {
-          "title": "One more card forces it",
-          "body": "The next card must go into a suit that already has 2 cards, so $8 + 1 = 9$ cards guarantee three cards of the same suit.\n\nGeneral form: $k(r-1)+1 = 4(3-1)+1 = 9$."
+          "title": "One more card",
+          "body": "The ninth card must belong to a suit that already has two."
+        },
+        {
+          "title": "Answer",
+          "body": "$9$: option (C)."
+        },
+        {
+          "title": "General rule",
+          "body": "To force $r$ of the same kind among $k$ kinds: $k(r - 1) + 1$."
         }
       ],
       "answer": {
@@ -59,12 +67,20 @@
       ],
       "steps": [
         {
-          "title": "Match each mode",
-          "body": "| Mode | Typical use |\n|---|---|\n| X: Indirect | 2: Pointers (the operand holds an address) |\n| Y: Immediate | 3: Constants (value is in the instruction) |\n| Z: Auto-decrement | 1: Loops (step a pointer/counter each iteration) |"
+          "title": "Indirect",
+          "body": "The instruction names a place that holds the **address** of the data. That is what a pointer is: X–2."
         },
         {
-          "title": "Pick the option",
-          "body": "X–2, Y–3, Z–1 is option (C)."
+          "title": "Immediate",
+          "body": "The value itself is inside the instruction. That suits constants: Y–3."
+        },
+        {
+          "title": "Auto decrement",
+          "body": "The register is lowered by itself after or before each use. That suits stepping through an array in a loop: Z–1."
+        },
+        {
+          "title": "Answer",
+          "body": "Option (C)."
         }
       ],
       "answer": {
@@ -106,12 +122,20 @@
       ],
       "steps": [
         {
-          "title": "Parse the declarator",
-          "body": "Start at `s`: `s[10]` → array of 10; then `*` → pointers; then `struct node` → to struct node. So `s` is an array of 10 pointers to `struct node`."
+          "title": "How to read a declaration",
+          "body": "Start at the name. Brackets `[ ]` on the right come before the star on the left."
         },
         {
-          "title": "Contrast",
-          "body": "An array of structures would be `struct node s[10];`; a pointer to an array would be `struct node (*s)[10];`."
+          "title": "Read it",
+          "body": "`s[10]`: s is an array of $10$. `*`: of pointers. `struct node`: to structures of this type."
+        },
+        {
+          "title": "Answer",
+          "body": "An array of pointers to structures: option (A)."
+        },
+        {
+          "title": "Compare",
+          "body": "`struct node s[10]` would be an array of structures. `struct node (*s)[10]` would be one pointer to an array."
         }
       ],
       "answer": {
@@ -157,12 +181,20 @@
       ],
       "steps": [
         {
-          "title": "Classify each snippet",
-          "body": "| Code | Problem |\n|---|---|\n| X: `m=malloc(5); m=NULL;` | 3: lost memory (leak) — the block is unreachable |\n| Y: `free(n); n->value=5;` | 1: dangling pointer — n points to freed memory |\n| Z: `char *p; *p='a';` | 2: uninitialised pointer — p holds garbage |"
+          "title": "Case X",
+          "body": "`m` pointed to a block. After `m = NULL` nobody knows its address any more: lost memory, X–3."
         },
         {
-          "title": "Pick the option",
-          "body": "X–3, Y–1, Z–2 is option (D)."
+          "title": "Case Y",
+          "body": "`n` still points to a block that has been freed: a dangling pointer, Y–1."
+        },
+        {
+          "title": "Case Z",
+          "body": "`p` never got a value, so it points to an unknown place: an uninitialized pointer, Z–2."
+        },
+        {
+          "title": "Answer",
+          "body": "Option (D)."
         }
       ],
       "answer": {
@@ -205,12 +237,20 @@
       ],
       "steps": [
         {
-          "title": "Match",
-          "body": "- DFS goes deep and backtracks → **stack** (3).\n- BFS visits level by level → **queue** (2).\n- Sorting → **heap** (heap sort) (1)."
+          "title": "Depth first search",
+          "body": "It goes as deep as it can and then returns to the last node seen. Last in, first out: a **stack** (3)."
         },
         {
-          "title": "Pick the option",
-          "body": "X–3, Y–2, Z–1 is option (C)."
+          "title": "Breadth first search",
+          "body": "It visits nodes in the order they were found, level by level. First in, first out: a **queue** (2)."
+        },
+        {
+          "title": "Sorting",
+          "body": "Heap sort repeatedly takes the largest item from a **heap** (1)."
+        },
+        {
+          "title": "Answer",
+          "body": "X–3, Y–2, Z–1: option (C)."
         }
       ],
       "answer": {
@@ -252,12 +292,28 @@
       ],
       "steps": [
         {
-          "title": "Rule",
-          "body": "A tree is a leaf/NULL or `(X Y Z)` with **exactly three** components."
+          "title": "The rule",
+          "body": "Every bracket has exactly **three** parts: node, left, right."
         },
         {
-          "title": "Check each option",
-          "body": "- (A) inner group `(4 5 6 7)` has four items → invalid.\n- (B) `(1 (2 3 4) 5 6) 7)` has 2 opening and 3 closing brackets, and the outer group has four items → invalid.\n- (C) `(1 (2 3 4) (5 6 7))`: root 1, left `(2 3 4)`, right `(5 6 7)`, each with three items → valid.\n- (D) `(4 5)` has only two items → invalid."
+          "title": "(A)",
+          "body": "`(4 5 6 7)` has four parts."
+        },
+        {
+          "title": "(B)",
+          "body": "More brackets are closed than opened."
+        },
+        {
+          "title": "(D)",
+          "body": "`(4 5)` has only two parts."
+        },
+        {
+          "title": "(C)",
+          "body": "`(2 3 4)`, `(5 6 7)` and the outer bracket have three each."
+        },
+        {
+          "title": "Answer",
+          "body": "Option (C)."
         }
       ],
       "answer": {
@@ -299,12 +355,16 @@
       ],
       "steps": [
         {
-          "title": "Smallest pair",
-          "body": "Since $s[0] \\le s[1] \\le \\dots$, any pair sum is at least $s[0] + s[1]$."
+          "title": "Which pair has the smallest sum",
+          "body": "The array is sorted, so the first two elements are the two smallest. No pair can have a smaller sum."
         },
         {
-          "title": "Single test",
-          "body": "A pair with sum $< 1000$ exists iff $s[0] + s[1] < 1000$: one addition and one comparison, so $t(n) = O(1)$."
+          "title": "One test is enough",
+          "body": "If $s[0] + s[1] < 1000$, the answer is yes. If not, no pair can do it and the answer is no."
+        },
+        {
+          "title": "Time",
+          "body": "One addition and one comparison, whatever $n$ is: $O(1)$, option (A)."
         }
       ],
       "answer": {
@@ -348,12 +408,20 @@
       ],
       "steps": [
         {
-          "title": "Definition",
-          "body": "Two names are aliases if they denote the **same memory location**, e.g. `int *p = &x;` makes `*p` and `x` aliases."
+          "title": "What aliasing means",
+          "body": "Two names are aliases when they stand for the **same place in memory**. A change through one name is seen through the other."
         },
         {
-          "title": "Check the options",
-          "body": "Equal values (B) or equal identifiers in different scopes (C) do not share storage; (A) is the definition."
+          "title": "Example",
+          "body": "After `int *p = &x;` the names `*p` and `x` are aliases."
+        },
+        {
+          "title": "Rule out the others",
+          "body": "Two variables with equal values (B) can still be in different places. The same name used in two functions (C) means two different variables."
+        },
+        {
+          "title": "Answer",
+          "body": "Option (A)."
         }
       ],
       "answer": {
@@ -449,12 +517,20 @@
       ],
       "steps": [
         {
-          "title": "List the tokens",
-          "body": "| # | Token | Kind |\n|---|---|---|\n| 1 | `printf` | identifier |\n| 2 | `(` | punctuator |\n| 3 | `\"i=%d, &i=%x\"` | string literal |\n| 4 | `,` | punctuator |\n| 5 | `i` | identifier |\n| 6 | `,` | punctuator |\n| 7 | `&` | operator |\n| 8 | `i` | identifier |\n| 9 | `)` | punctuator |\n| 10 | `;` | punctuator |"
+          "title": "What a token is",
+          "body": "The smallest unit for the compiler: a name, a constant, a string, an operator or a sign."
+        },
+        {
+          "title": "A string is one token",
+          "body": "`\"i=%d, &i=%x\"` counts as one, whatever is inside."
         },
         {
           "title": "Count",
-          "body": "There are 10 tokens."
+          "body": "`printf`, `(`, the string, `,`, `i`, `,`, `&`, `i`, `)`, `;` make $10$."
+        },
+        {
+          "title": "Answer",
+          "body": "Option (C). $26$ would be close to counting characters."
         }
       ],
       "answer": {
@@ -499,12 +575,16 @@
       ],
       "steps": [
         {
-          "title": "Top-down",
-          "body": "LL / recursive-descent parsers grow the parse tree from the root, expanding the leftmost non-terminal first to match the next input symbol → **leftmost derivation**."
+          "title": "How a top-down parser works",
+          "body": "It starts with the start symbol and replaces the **leftmost** non-terminal first, because the input is read from left to right."
         },
         {
-          "title": "Contrast with bottom-up",
-          "body": "LR (shift-reduce) parsers trace a **rightmost derivation in reverse**, which is option (D), not top-down."
+          "title": "Name",
+          "body": "This is a leftmost derivation: option (A)."
+        },
+        {
+          "title": "Do not confuse",
+          "body": "A bottom-up parser (LR) finds a rightmost derivation in reverse, option (D)."
         }
       ],
       "answer": {
@@ -546,12 +626,20 @@
       ],
       "steps": [
         {
-          "title": "Split the double sum",
-          "body": "$$\\sum_{i=1}^{n}\\sum_{j=1}^{n}(i-j) = n\\sum_{i=1}^{n} i - n\\sum_{j=1}^{n} j$$"
+          "title": "See the pairs",
+          "body": "$v[i,j] = i - j$ and $v[j,i] = j - i$ are opposite numbers, so they cancel."
         },
         {
-          "title": "Evaluate",
-          "body": "Both sums equal $\\frac{n(n+1)}{2}$, so the total is $n\\cdot\\frac{n(n+1)}{2} - n\\cdot\\frac{n(n+1)}{2} = 0$."
+          "title": "The diagonal",
+          "body": "$v[i,i] = 0$."
+        },
+        {
+          "title": "Total",
+          "body": "Everything cancels: the sum is $0$, option (A)."
+        },
+        {
+          "title": "Check with sums",
+          "body": "$\\sum\\sum (i - j) = n\\sum i - n\\sum j = 0$, since the two sums are equal."
         }
       ],
       "answer": {
@@ -594,12 +682,16 @@
       ],
       "steps": [
         {
-          "title": "Must be saved",
-          "body": "General-purpose registers and the program counter are part of the process's execution state; losing them corrupts the process, so they are saved in the PCB."
+          "title": "What must not be lost",
+          "body": "The registers and the program counter exist only in the processor. Without them the process could not go on. They must be saved."
         },
         {
-          "title": "Need not be saved",
-          "body": "The TLB only caches translations that are already in the page table. On a switch it is flushed or its entries are ASID-tagged; it is rebuilt from the page table on later misses."
+          "title": "The translation look-aside buffer",
+          "body": "It is only a fast copy of parts of the page table. It can be emptied, and it fills again by itself."
+        },
+        {
+          "title": "Answer",
+          "body": "Option (B)."
         }
       ],
       "answer": {
@@ -770,12 +862,20 @@
       ],
       "steps": [
         {
-          "title": "Cost model",
-          "body": "A database index lives on disk; a search costs one block access per tree level, and a disk access (milliseconds) is orders of magnitude slower than a memory access (nanoseconds)."
+          "title": "Where the index is",
+          "body": "On the disk. Each level of the tree costs one disk access."
         },
         {
-          "title": "Why B+-trees",
-          "body": "With fan-out $m$, height is $\\log_m n$ instead of $\\log_2 n$ for a binary tree, e.g. $n = 10^6$, $m = 100$: 3 levels versus about 20."
+          "title": "How slow a disk is",
+          "body": "Milliseconds, while memory needs nanoseconds. So the number of accesses is what counts."
+        },
+        {
+          "title": "B+ tree",
+          "body": "A node holds many keys, so the tree is very low: about $3$ levels for a million keys. A binary tree has about $20$."
+        },
+        {
+          "title": "Answer",
+          "body": "Option (B). The other options are not the reason, even where they are true."
         }
       ],
       "answer": {
@@ -817,12 +917,20 @@
       ],
       "steps": [
         {
-          "title": "Expressible queries",
-          "body": "- (A) $\\pi_{name,address}(employee \\bowtie department)$.\n- (B) $\\pi_{name}(\\sigma_{name = deptname}(employee \\bowtie department))$.\n- (D) $\\pi_{name}(\\sigma_{deptno = d}(employee))$."
+          "title": "What the basic operations can do",
+          "body": "They choose, combine and compare rows. They never calculate a new value from several rows."
         },
         {
-          "title": "Not expressible",
-          "body": "(C) needs $\\text{SUM}(salary)$, an aggregate function. The basic operators $\\sigma, \\pi, \\times, \\bowtie, \\cup, \\cap, -$ only produce tuples built from existing values, so they cannot compute a sum."
+          "title": "(A), (B), (D)",
+          "body": "A join and a projection, a join with a comparison, a selection. All possible."
+        },
+        {
+          "title": "(C)",
+          "body": "A sum needs all salaries together. This is an aggregate function and does not belong to the basic operations."
+        },
+        {
+          "title": "Answer",
+          "body": "Option (C)."
         }
       ],
       "answer": {
@@ -970,12 +1078,20 @@
       ],
       "steps": [
         {
-          "title": "Derive the language",
-          "body": "$S \\to 00$ gives $00$; $S \\to 0S0$ wraps two more 0s. So $L = \\{0^{2n} \\mid n \\ge 1\\} = (00)^+$."
+          "title": "Shortest strings",
+          "body": "$S \\to 00$ gives $00$. Using $S \\to 0S0$ first adds two more 0s each time: $0000$, $000000$, and so on."
         },
         {
-          "title": "Classify",
-          "body": "$(00)^+$ is a regular expression, so $L$ is regular. It is not $0^+$ because odd-length strings such as $0$ or $000$ are missing."
+          "title": "The language",
+          "body": "All strings with an even number of 0s, at least two: $(00)^+$."
+        },
+        {
+          "title": "Is it regular?",
+          "body": "Yes, $(00)^+$ is a regular expression."
+        },
+        {
+          "title": "Is it 0⁺?",
+          "body": "No, $0$ and $000$ are missing. So the answer is (B). A context-free grammar can also generate a regular language."
         }
       ],
       "answer": {
@@ -1075,12 +1191,20 @@
       ],
       "steps": [
         {
-          "title": "Role of READY",
-          "body": "READY lets slow memory or I/O stretch a bus cycle. When READY is **low** the 8085 enters wait states ($T_W$) and stays there until READY returns high."
+          "title": "What READY is for",
+          "body": "A slow memory needs more time. It keeps the READY pin **low** until the data is there."
         },
         {
-          "title": "Why not HOLD",
-          "body": "HOLD requests the buses for DMA; raising it puts the CPU in the hold state (buses tri-stated), not the wait state."
+          "title": "What the processor does",
+          "body": "While READY is low, it adds wait states. When READY goes high, it goes on."
+        },
+        {
+          "title": "Answer",
+          "body": "Lower the READY input: option (B)."
+        },
+        {
+          "title": "Do not confuse",
+          "body": "HOLD is raised by a device that wants the buses for DMA. That is the hold state, not the wait state."
         }
       ],
       "answer": {
@@ -1125,12 +1249,20 @@
       ],
       "steps": [
         {
-          "title": "Latency on a pipeline",
-          "body": "With $k$ stages and clock period $t_p = \\max(\\text{stage delay}) + \\text{latch delay}$, one instruction takes $T_1 = k \\cdot t_p$."
+          "title": "Non-pipelined",
+          "body": "One instruction needs the sum of the times of all stages."
         },
         {
-          "title": "Compare",
-          "body": "The non-pipelined CPU takes $T_2 = \\sum \\text{stage delays} \\le k\\cdot\\max(\\text{stage delay}) \\le k\\cdot t_p = T_1$. Hence $T_1 \\ge T_2$, with equality only for perfectly balanced stages and zero latch delay."
+          "title": "Pipelined",
+          "body": "Every stage gets the same time, that of the slowest one, plus the delay of the registers between the stages. So one instruction needs at least as long."
+        },
+        {
+          "title": "Answer",
+          "body": "$T_1 \\ge T_2$, option (B)."
+        },
+        {
+          "title": "Then why use a pipeline?",
+          "body": "It finishes **more** instructions in the same time, because several are worked on at once. A single one does not get faster."
         }
       ],
       "answer": {
@@ -1175,12 +1307,16 @@
       ],
       "steps": [
         {
-          "title": "When interrupts are recognised",
-          "body": "The 8085 checks the interrupt inputs during the last clock cycle of each instruction (and in HALT/HOLD states). If one is pending, it acknowledges it after finishing the current instruction."
+          "title": "When does the 8085 look?",
+          "body": "At the end of every instruction. An instruction is never stopped in the middle."
         },
         {
-          "title": "Apply to TRAP",
-          "body": "TRAP is non-maskable but follows the same rule: it is checked at the end of the execution of each instruction, not instantly and not on a timer."
+          "title": "Is TRAP special?",
+          "body": "It cannot be switched off, but it is looked at in the same moment as the others."
+        },
+        {
+          "title": "Answer",
+          "body": "At the end of the execution of each instruction: option (C)."
         }
       ],
       "answer": {
@@ -1549,12 +1685,20 @@
       ],
       "steps": [
         {
-          "title": "Bytes per pixel",
-          "body": "$256=2^8$ ⇒ 8 bits = 1 byte. $16\\text{ million}\\approx2^{24}$ ⇒ 24 bits = 3 bytes."
+          "title": "Bytes for one pixel",
+          "body": "$256$ colours need $8$ bits, or $1$ byte. $16$ million colours need $24$ bits, or $3$ bytes."
         },
         {
-          "title": "Memory per mode",
-          "body": "| Mode | Pixels | Bytes |\n|---|---|---|\n| A: 1600×400, 256 col | 640,000 | 640,000 |\n| B: 1600×400, 16M col | 640,000 | 1,920,000 |\n| C: 800×400, 16M col | 320,000 | 960,000 |\n| D: 800×800, 256 col | 640,000 | 640,000 |\n\nOnly B exceeds $1{,}048{,}576$ bytes."
+          "title": "Memory needed",
+          "body": "(A) $1600 \\times 400 \\times 1 = 640000$. (B) $1600 \\times 400 \\times 3 = 1920000$. (C) $800 \\times 400 \\times 3 = 960000$. (D) $800 \\times 800 \\times 1 = 640000$."
+        },
+        {
+          "title": "Compare",
+          "body": "$1$ MB is $1048576$ bytes. Only (B) needs more."
+        },
+        {
+          "title": "Answer",
+          "body": "Option (B). The size of the monitor plays no role."
         }
       ],
       "answer": {
@@ -1877,12 +2021,16 @@
       ],
       "steps": [
         {
-          "title": "f vs g",
-          "body": "$n^{\\sqrt n}=\\left(2^{\\log_2 n}\\right)^{\\sqrt n}=2^{\\sqrt n\\log_2 n}=g(n)$, so $f(n)=3g(n)$ ⇒ $f=\\Theta(g)$: $f$ is $O(g)$ and $g$ is $O(f)$."
+          "title": "Rewrite f",
+          "body": "$n^{\\sqrt n} = (2^{\\log_2 n})^{\\sqrt n} = 2^{\\sqrt n \\log_2 n} = g(n)$. So $f = 3g$: they grow in the same way."
         },
         {
-          "title": "h vs g",
-          "body": "$\\log_2 n!=\\Theta(n\\log n)$ while $\\log_2 g=\\sqrt n\\log_2 n$. Since $n\\log n\\gg\\sqrt n\\log n$, $h$ grows faster: $h$ is not $O(f)$ or $O(g)$."
+          "title": "Compare h",
+          "body": "$\\log_2(n!)$ is of the order $n \\log n$, but $\\log_2 g = \\sqrt n \\log_2 n$. So $h$ grows much faster."
+        },
+        {
+          "title": "Answer",
+          "body": "$f$ is $O(g)$: option (D). (A) and (B) are false because $h$ is larger, and (C) because $g$ is $O(f)$ too."
         }
       ],
       "answer": {
@@ -1925,12 +2073,24 @@
       ],
       "steps": [
         {
-          "title": "True statements",
-          "body": "**(A)** $e_{min}$ is the lightest edge across the cut around either endpoint ⇒ in every MST.\n\n**(B)** If $e_{max}$ lay on a cycle, the cycle property (it is the heaviest edge on that cycle) would exclude it. So if it is in an MST it is on no cycle, i.e. a bridge ⇒ removing it disconnects $G$.\n\n**(D)** Distinct weights ⇒ unique MST."
+          "title": "(A)",
+          "body": "The lightest edge is always taken first by Kruskal. True."
         },
         {
-          "title": "False statement",
-          "body": "If $e_{max}$ is a bridge (e.g. $G$ is itself a tree, or a pendant vertex hangs off $e_{max}$), every spanning tree contains it. So “No MST contains $e_{max}$” is **false**."
+          "title": "(D)",
+          "body": "With distinct weights there is only one minimum spanning tree. True."
+        },
+        {
+          "title": "(B)",
+          "body": "If the heaviest edge lay on a circle, it would never be used. So if it is in the tree, it is the only connection between two parts. True."
+        },
+        {
+          "title": "(C)",
+          "body": "Exactly this can happen: if $G$ is itself a tree, **all** its edges are in it, also the heaviest. False."
+        },
+        {
+          "title": "Answer",
+          "body": "Option (C)."
         }
       ],
       "answer": {
@@ -2023,12 +2183,20 @@
       ],
       "steps": [
         {
-          "title": "Union with independence",
-          "body": "Let $p=\\Pr(E_1)=\\Pr(E_2)$. Independence gives $\\Pr(E_1\\cap E_2)=p\\cdot p=p^2$, so\n$$\\Pr(E_1\\cup E_2)=p+p-p^2=2p-p^2.$$"
+          "title": "Name the unknown",
+          "body": "Let $p = \\Pr(E_1) = \\Pr(E_2)$."
         },
         {
-          "title": "Solve",
-          "body": "$$2p-p^2=1 \\;\\Rightarrow\\; p^2-2p+1=0 \\;\\Rightarrow\\; (p-1)^2=0 \\;\\Rightarrow\\; p=1.$$"
+          "title": "Use independence",
+          "body": "$\\Pr(E_1 \\cap E_2) = p^2$."
+        },
+        {
+          "title": "Use the union",
+          "body": "$\\Pr(E_1 \\cup E_2) = p + p - p^2 = 1$, so $p^2 - 2p + 1 = (p - 1)^2 = 0$."
+        },
+        {
+          "title": "Answer",
+          "body": "$p = 1$, option (D). With $\\frac12$ the two events would have to exclude each other, and then they would not be independent."
         }
       ],
       "answer": {
@@ -2166,12 +2334,16 @@
       ],
       "steps": [
         {
-          "title": "Levels",
-          "body": "$E\\to E*F\\mid F+E\\mid F$: both `*` and `+` are produced by $E$ — **same level**, so same precedence (`*` left-assoc, `+` right-assoc).\n\n$F\\to F-\\mid id$: postfix `-` is applied inside $F$, i.e. to operands before any `*`/`+` — **highest precedence**."
+          "title": "The first line",
+          "body": "`*` and `+` both appear in the rules for $E$. So they stand on the same level: neither is stronger. (A) and (D) are false."
         },
         {
-          "title": "Pick the true statement",
-          "body": "`-` binds tighter than `*` (and `+`). Hence (B)."
+          "title": "The second line",
+          "body": "`-` appears in the rule for $F$, one level lower. It is done before the others, so it is stronger. (C) is false."
+        },
+        {
+          "title": "Answer",
+          "body": "`-` has higher precedence than `*`: option (B)."
         }
       ],
       "answer": {
@@ -2216,12 +2388,16 @@
       ],
       "steps": [
         {
-          "title": "Convert",
-          "body": "$10\\text{ ms}=10{,}000\\ \\mu s$; hit ratio $0.9999$, miss ratio $0.0001$."
+          "title": "Use one unit",
+          "body": "A page fault takes $10$ ms $= 10{,}000\\ \\mu s$ and a memory access takes $1\\ \\mu s$."
         },
         {
-          "title": "Compute",
-          "body": "$$T=0.9999\\times1+0.0001\\times10{,}000=0.9999+1=1.9999\\ \\mu s.$$"
+          "title": "Miss ratio",
+          "body": "$99.99\\%$ hits means $0.9999$ hits and $0.0001$ misses."
+        },
+        {
+          "title": "Weighted average",
+          "body": "$$T = 0.9999 \\times 1 + 0.0001 \\times 10{,}000 = 0.9999 + 1 = 1.9999\\ \\mu s$$ This is option (D). Option (A) has the same number but the wrong unit."
         }
       ],
       "answer": {
@@ -2264,12 +2440,24 @@
       ],
       "steps": [
         {
-          "title": "Valid schemes",
-          "body": "**(A)** Hold nothing while requesting ⇒ no hold-and-wait.\n\n**(B)** Requests in increasing resource order ⇒ no circular wait.\n\n**(D)** Get everything before starting ⇒ no hold-and-wait."
+          "title": "What prevention means",
+          "body": "One of the four conditions for a deadlock is made impossible."
         },
         {
-          "title": "Invalid scheme",
-          "body": "**(C)** is a growing/shrinking (two-phase) rule: a process may still hold $R_1$ and request $R_2$ while another holds $R_2$ and requests $R_1$ — deadlock is possible."
+          "title": "(A) and (D)",
+          "body": "A process never holds something while it asks for more. Hold and wait is impossible."
+        },
+        {
+          "title": "(B)",
+          "body": "Everyone asks in rising order, so no circle can form."
+        },
+        {
+          "title": "(C)",
+          "body": "A process may still hold $R_1$ and ask for $R_2$, while another holds $R_2$ and asks for $R_1$. Neither has released anything yet, so the rule is kept, and they are in a deadlock."
+        },
+        {
+          "title": "Answer",
+          "body": "Option (C)."
         }
       ],
       "answer": {
@@ -2311,12 +2499,16 @@
       ],
       "steps": [
         {
-          "title": "Useful facts",
-          "body": "Y values $4,5,6,2$ are all distinct ⇒ $Y\\to Z$, $Y\\to X$, $YZ\\to X$ hold.\n\nRows $(1,5,3)$ and $(1,6,3)$ agree on X and Z but differ on Y ⇒ $Z\\to Y$ and $XZ\\to Y$ fail.\n\nRows $(1,4,2)$ and $(1,5,3)$ agree on X, differ on Z ⇒ $X\\to Z$ fails."
+          "title": "A quick look at Y",
+          "body": "The values $4, 5, 6, 2$ are all different. So $Y$ gives everything: $Y \\to Z$ and $YZ \\to X$ hold."
         },
         {
-          "title": "Options",
-          "body": "(A) $Z\\to Y$ ✗. (B) $YZ\\to X$ ✓, $Y\\to Z$ ✓. (C) $X\\to Z$ ✗. (D) $XZ\\to Y$ ✗."
+          "title": "Test the others",
+          "body": "Rows $2$ and $3$ have the same X and Z but different Y: $Z \\to Y$ and $XZ \\to Y$ fail. Rows $1$ and $2$ have the same X but different Z: $X \\to Z$ fails."
+        },
+        {
+          "title": "Answer",
+          "body": "Option (B)."
         }
       ],
       "answer": {
@@ -2359,12 +2551,24 @@
       ],
       "steps": [
         {
-          "title": "Effect of s",
-          "body": "Each tuple of $r$ appears $|s|$ times in $r\\times s$. If $s$ is empty the product (and the result) is empty, so $s$ must be **non-empty**. Duplicates in $s$ only increase repetitions, which DISTINCT removes."
+          "title": "No join condition",
+          "body": "Every row of $r$ is paired with every row of $s$."
         },
         {
-          "title": "Effect of DISTINCT",
-          "body": "The result is the *set* of $r$’s tuples. It equals $r$ only if $r$ has **no duplicates**."
+          "title": "If s is empty",
+          "body": "There are no pairs, so the result is empty. So $s$ must be non-empty."
+        },
+        {
+          "title": "If r has duplicates",
+          "body": "`distinct` removes them, and the result differs from $r$. So $r$ must have no duplicates."
+        },
+        {
+          "title": "Duplicates in s",
+          "body": "They only repeat rows of $r$, and `distinct` removes the copies."
+        },
+        {
+          "title": "Answer",
+          "body": "Option (A)."
         }
       ],
       "answer": {
@@ -2571,12 +2775,20 @@
       ],
       "steps": [
         {
-          "title": "Check the three properties",
-          "body": "**Reflexive:** $x+x=2x$ is even.\n\n**Symmetric:** $x+y=y+x$.\n\n**Transitive:** $x+y$ and $y+z$ even ⇒ $(x+y)+(y+z)=x+z+2y$ even ⇒ $x+z$ even."
+          "title": "In words",
+          "body": "$x + y$ is even when both are even or both are odd."
         },
         {
-          "title": "Count classes",
-          "body": "$xRy$ ⇔ $x\\equiv y\\pmod 2$. Classes: $[0]=\\{\\dots,-2,0,2,\\dots\\}$ and $[1]=\\{\\dots,-1,1,3,\\dots\\}$ — exactly **2**."
+          "title": "Three properties",
+          "body": "$x + x = 2x$ is even: reflexive. $x + y = y + x$: symmetric. If $x$ and $y$ are of the same kind and $y$ and $z$ too, then so are $x$ and $z$: transitive."
+        },
+        {
+          "title": "Classes",
+          "body": "The even numbers and the odd numbers: $2$ classes."
+        },
+        {
+          "title": "Answer",
+          "body": "Option (C)."
         }
       ],
       "answer": {
@@ -2789,11 +3001,15 @@
       "steps": [
         {
           "title": "Problem P1",
-          "body": "Simulate the finite automaton on the given string (for an NFA, track the state set). It halts after $|w|$ moves and answers yes/no — **decidable**."
+          "body": "Follow the string through the automaton. After the last symbol we know the answer. Decidable."
         },
         {
           "title": "Problem P2",
-          "body": "Remove useless symbols, ε- and unit productions (CNF). Build a graph with an edge $A\\to B$ if $A\\to BC$ or $A\\to CB$. $L(G)$ is infinite iff this graph has a cycle — **decidable**."
+          "body": "Clean up the grammar and draw an arrow from each variable to the variables that it uses. There are infinitely many strings exactly when a useful variable can come back to itself, that is, when there is a cycle. This can be tested. Decidable."
+        },
+        {
+          "title": "Answer",
+          "body": "Both: option (A)."
         }
       ],
       "answer": {
@@ -2874,12 +3090,20 @@
       ],
       "steps": [
         {
-          "title": "Cayley table",
-          "body": "| $\\otimes$ | 0 | 1 |\n|---|---|---|\n| **0** | 0 | 0 |\n| **1** | 0 | 1 |\n\nClosed; associative (ordinary multiplication mod 8); identity is $1$."
+          "title": "What to check",
+          "body": "Closed, associative, identity, inverses. One failure is enough."
         },
         {
-          "title": "Inverse of 0 fails",
-          "body": "We need $y \\in \\{0,1\\}$ with $0 \\otimes y = 1$. But $0 \\otimes y = 0$ for every $y$, so 0 has no inverse. Hence $(\\{0,1\\},\\otimes)$ is not a group (it is only a monoid)."
+          "title": "What holds",
+          "body": "$0 \\otimes 0 = 0$, $0 \\otimes 1 = 0$, $1 \\otimes 1 = 1$: closed. The identity is $1$."
+        },
+        {
+          "title": "What fails",
+          "body": "$0$ needs a partner $y$ with $0 \\otimes y = 1$. But $0 \\otimes y$ is always $0$."
+        },
+        {
+          "title": "Conclusion",
+          "body": "$0$ has no inverse, so it is not a group."
         }
       ],
       "answer": {
@@ -2963,12 +3187,20 @@
       ],
       "steps": [
         {
-          "title": "No size bound",
-          "body": "For any element $a$ and every $k \\ge 1$, the multiset with $a$ repeated $k$ times is distinct. So there are infinitely many (countably many) multisets for any $n \\ge 1$."
+          "title": "What may change",
+          "body": "An element may repeat **any** number of times, and no size is given."
         },
         {
-          "title": "For a fixed size (contrast)",
-          "body": "If the size were fixed at $k$, stars and bars gives $\\binom{n+k-1}{k}$ multisets."
+          "title": "Take one element",
+          "body": "$\\{a\\}, \\{a, a\\}, \\{a, a, a\\}, \\dots$ are all different, and the list never ends."
+        },
+        {
+          "title": "Answer",
+          "body": "Infinitely many (for $n \\ge 1$)."
+        },
+        {
+          "title": "Compare",
+          "body": "If the size were fixed at $k$, the number would be $\\binom{n+k-1}{k}$."
         }
       ],
       "answer": {
@@ -2989,12 +3221,20 @@
       ],
       "steps": [
         {
-          "title": "Neighbours = toggles of 2 elements",
-          "body": "$R_1 \\triangle R_2 = T$ with $|T| = 2$ means $R_2 = R_1 \\triangle T$. Each 2-element $T \\subseteq S$ gives a distinct neighbour, and every neighbour arises this way."
+          "title": "What a neighbour looks like",
+          "body": "The symmetric difference of two sets is the set of elements that are in only one of them. It has $2$ elements, so to reach a neighbour we change exactly two elements: put each in if it was out, take it out if it was in."
+        },
+        {
+          "title": "Different choices, different neighbours",
+          "body": "Each choice of two elements gives one neighbour, and no two choices give the same one."
         },
         {
           "title": "Count",
-          "body": "Number of 2-element subsets of an $n$-set: $\\binom{n}{2} = \\frac{n(n-1)}{2}$."
+          "body": "The degree is $\\binom n2 = \\dfrac{n(n-1)}{2}$."
+        },
+        {
+          "title": "Check",
+          "body": "$n = 2$: the set $\\emptyset$ has the single neighbour $\\{1, 2\\}$, and $\\binom22 = 1$."
         }
       ],
       "answer": {
@@ -3747,12 +3987,20 @@
       "given": "| Address | Byte |\n|---|---|\n| 3050H | DAH (opcode of IN) |\n| 3051H | 09H (port address) |",
       "steps": [
         {
-          "title": "ALE",
-          "body": "High in T1 (address 50H on $AD_7$–$AD_0$ is latched), low afterwards: **ALE = 1, 0, 0, 0**."
+          "title": "Which cycle this is",
+          "body": "T1 to T4 are the opcode fetch: the processor reads the instruction from address $3050$."
         },
         {
-          "title": "RD̄",
-          "body": "Inactive (1) in T1 while the address is out; active (0) in T2 and T3 while the opcode is read; inactive (1) in T4 while the CPU decodes: **$\\overline{RD}$ = 1, 0, 0, 1**."
+          "title": "ALE",
+          "body": "It is high only in T1, while the low half of the address is on the shared pins: $1, 0, 0, 0$."
+        },
+        {
+          "title": "RD (active low)",
+          "body": "In T1 only the address is sent: $1$. In T2 and T3 the opcode is read: $0, 0$. In T4 the processor decodes: $1$."
+        },
+        {
+          "title": "Answer",
+          "body": "ALE $= 1, 0, 0, 0$ and $\\overline{RD} = 1, 0, 0, 1$."
         }
       ],
       "answer": {
@@ -3773,12 +4021,20 @@
       "given": "| Address | Byte |\n|---|---|\n| 3050H | DAH (opcode of IN) |\n| 3051H | 09H (port address) |",
       "steps": [
         {
-          "title": "Required condition",
-          "body": "The peripheral may drive the data bus only in an I/O read cycle: $IO/\\overline{M} = 1$ **and** $\\overline{RD} = 0$."
+          "title": "When may the device answer?",
+          "body": "Only when the processor reads, and only when it reads from a device, not from memory."
         },
         {
-          "title": "Logic",
-          "body": "$\\overline{IOR} = \\overline{RD} + \\overline{IO/\\overline{M}}$, i.e. $\\overline{IOR}$ is low exactly when $\\overline{RD} = 0$ and $IO/\\overline{M} = 1$ (an OR gate with $IO/\\overline{M}$ inverted, or a 3-to-8 decoder)."
+          "title": "The two signals",
+          "body": "$\\overline{RD} = 0$ means read. $IO/\\overline M = 1$ means a device."
+        },
+        {
+          "title": "Combine",
+          "body": "$\\overline{IOR} = \\overline{RD} + \\overline{(IO/\\overline M)}$. It is $0$ (active) only when both conditions hold."
+        },
+        {
+          "title": "Answer",
+          "body": "By combining the signals $IO/\\overline M$ and $\\overline{RD}$."
         }
       ],
       "answer": {
@@ -3898,12 +4154,20 @@
       "given": "```\nS1: MVI A,99H ; MVI D,00H\n    SUB C ; ADD B ; DAA\nS2: JC S3            (assumed; cut off in the scan)\n    MOV E,A ; MVI A,99H ; SUB E ; MOV E,A\n    JZ S4 ; MVI D,FFH ; JMP S4\nS3: INC A ; DAA ; MOV E,A\nS4:\n```",
       "steps": [
         {
-          "title": "Pair 1 (A = 18H, CY = 1)",
-          "body": "JC → S3: INC A → 19H; DAA → 19H (valid BCD); MOV E,A ⇒ **E = 19H**, D still **00H**. Indeed $44 - 25 = 19$."
+          "title": "What the program does",
+          "body": "It computes $B - C$ in decimal, using $99 - C + B$. A carry means that the result is not negative."
         },
         {
-          "title": "Pair 2 (A = 86H, CY = 0)",
-          "body": "MOV E,A → E = 86H; MVI A,99H; SUB E → $99H - 86H = 13H$; MOV E,A ⇒ E = 13H. Z = 0, so JZ is not taken; MVI D,FFH ⇒ **D = FFH, E = 13H**. Indeed $33 - 46 = -13$."
+          "title": "First pair: B = 44, C = 25",
+          "body": "$99 - 25 = 74$ and $74 + 44 = 118$: A $= 18$H with a carry. At S3 one is added: E $= 19$H, and D stays $00$H. Indeed $44 - 25 = 19$."
+        },
+        {
+          "title": "Second pair: B = 33, C = 46",
+          "body": "$99 - 46 = 53$ and $53 + 33 = 86$: no carry. Then E $= 99 - 86 = 13$H, and D $=$ FFH marks a negative result. Indeed $33 - 46 = -13$."
+        },
+        {
+          "title": "Remark",
+          "body": "This is the result the question intends. Strictly, the carry is still set at S3 and the second DAA would add $60$H; the program would need to clear the carry first."
         }
       ],
       "answer": {
@@ -3956,12 +4220,16 @@
       ],
       "steps": [
         {
-          "title": "Per-instruction times",
-          "body": "Non-branch: 1 cycle = 2 ns. Branch: the next fetch waits for completion ⇒ $5 \\times 2 = 10$ ns."
+          "title": "Normal instruction",
+          "body": "In a full pipeline one instruction finishes every cycle, so each adds $2$ ns."
         },
         {
-          "title": "Average",
-          "body": "$T_{avg} = 0.8 \\times 2 + 0.2 \\times 10 = 1.6 + 2.0 = 3.6$ ns."
+          "title": "Branch instruction",
+          "body": "The next instruction is fetched only after the branch has passed all five stages. So a branch uses $5 \\times 2 = 10$ ns alone."
+        },
+        {
+          "title": "Weighted average",
+          "body": "$80\\%$ are normal and $20\\%$ are branches: $0.8 \\times 2 + 0.2 \\times 10 = 1.6 + 2 = 3.6$ ns."
         }
       ],
       "answer": {
@@ -3982,12 +4250,16 @@
       ],
       "steps": [
         {
-          "title": "Stalling fraction",
-          "body": "Unconditional: $0.2 \\times 0.2 = 0.04$. Conditional taken: $0.2 \\times 0.8 \\times 0.5 = 0.08$. Total stalling $= 0.12$; overlapped $= 0.88$."
+          "title": "Which branches cost extra",
+          "body": "Only branches that are **taken** hold up the pipeline and cost $5 \\times 2 = 10$ ns. All other instructions cost $2$ ns."
+        },
+        {
+          "title": "Share of these branches",
+          "body": "$20\\%$ are branches, of which $80\\%$ are conditional. Unconditional: $0.2 \\times 0.2 = 0.04$. Conditional and taken ($50\\%$): $0.2 \\times 0.8 \\times 0.5 = 0.08$. Together $0.12$."
         },
         {
           "title": "Average",
-          "body": "$T_{avg} = 0.88 \\times 2 + 0.12 \\times 10 = 1.76 + 1.20 = 2.96$ ns."
+          "body": "$0.88 \\times 2 + 0.12 \\times 10 = 1.76 + 1.20 = 2.96$ ns."
         }
       ],
       "answer": {
@@ -4007,8 +4279,8 @@
       ],
       "steps": [
         {
-          "title": "Operations",
-          "body": "- ENQUEUE(x) = PUSH(x)\n- DEQUEUE = REVERSE; POP; REVERSE",
+          "title": "ENQUEUE",
+          "body": "A new item joins the rear. Let the top of the stack be the rear: ENQUEUE is just **PUSH**.",
           "scene": {
             "items": [
               "a",
@@ -4019,8 +4291,12 @@
           }
         },
         {
+          "title": "DEQUEUE",
+          "body": "The oldest item is at the bottom of the stack. REVERSE brings it to the top, POP removes it, and a second REVERSE restores the order."
+        },
+        {
           "title": "Example",
-          "body": "Stack (bottom→top) $a,b,c$. REVERSE → $c,b,a$; POP returns $a$ (the oldest) → $c,b$; REVERSE → $b,c$, ready for further PUSHes at the rear.",
+          "body": "Bottom to top: $a, b, c$. REVERSE gives $c, b, a$. POP removes $a$, the oldest. REVERSE gives $b, c$, ready for the next PUSH.",
           "scene": {
             "items": [
               "b",
@@ -4052,8 +4328,12 @@
       ],
       "steps": [
         {
-          "title": "5 2 *",
-          "body": "Push 5, push 2; `*` pops 2 and 5 and pushes $5 \\times 2 = 10$.",
+          "title": "Rule",
+          "body": "Read the expression left to right. Push each operand. For an operator, pop two values, apply it and push the result."
+        },
+        {
+          "title": "After 5 2 *",
+          "body": "Push $5$, push $2$. The `*` pops both and pushes $5 \\times 2 = 10$. Stack: $10$.",
           "scene": {
             "items": [
               "10"
@@ -4062,8 +4342,8 @@
           }
         },
         {
-          "title": "3 4 +",
-          "body": "Push 3, push 4; `+` pops 4 and 3 and pushes $3 + 4 = 7$.",
+          "title": "After 3 4 +",
+          "body": "Push $3$, push $4$. The `+` pops both and pushes $3 + 4 = 7$. The $10$ below is not touched.",
           "scene": {
             "items": [
               "10",
@@ -4071,6 +4351,10 @@
             ],
             "caption": "After 5 2 * 3 4 +"
           }
+        },
+        {
+          "title": "Answer",
+          "body": "From bottom to top the stack holds $10, 7$."
         }
       ],
       "animation": {
@@ -4153,12 +4437,20 @@
       ],
       "steps": [
         {
-          "title": "Height of the line at x = p",
-          "body": "On the line, $y = \\frac{n}{m}p$. The point $(p,q)$ is below the line iff $q < \\frac{n}{m}p$."
+          "title": "Compare heights",
+          "body": "At $x = p$ the line has the height $\\frac nm p$. The point has the height $q$."
         },
         {
-          "title": "Clear the fraction",
-          "body": "Since $m > 0$: $q < \\frac{n}{m}p \\iff mq < np \\iff mq - np < 0$.\n\nSo $mq - np < 0$ means the point is **below** the line ($> 0$ above, $= 0$ on it)."
+          "title": "Use the condition",
+          "body": "$mq - np < 0$ means $mq < np$. Since $m > 0$, we can divide by it: $q < \\frac nm p$."
+        },
+        {
+          "title": "Answer",
+          "body": "The point is **below** the line."
+        },
+        {
+          "title": "Check",
+          "body": "Take $y = x$ ($m = n = 1$) and the point $(2, 1)$: $1 - 2 < 0$, and the point is below the line."
         }
       ],
       "answer": {
@@ -4366,12 +4658,20 @@
       ],
       "steps": [
         {
-          "title": "What set writes into q",
-          "body": "The k-th call `set(i)` makes count $= k$ and stores q[k] = i. Nothing else ever writes q."
+          "title": "What set does",
+          "body": "The $k$-th call raises `count` to $k$ and writes the argument into `q[k]`. The array `p` only remembers the position."
         },
         {
-          "title": "Invariant",
-          "body": "After count calls, q[1], …, q[count] hold the arguments of those calls:\n\n\"The first count elements of **q** contain values i such that set(**i**) has been called.\""
+          "title": "So after some calls",
+          "body": "`q[1], ..., q[count]` hold exactly the arguments of the calls so far."
+        },
+        {
+          "title": "Fill the blanks",
+          "body": "\"The first count elements of **q** contain values i such that set(**i**) has been called.\""
+        },
+        {
+          "title": "Why this is useful",
+          "body": "The rest of the arrays may hold any rubbish. `is_set` believes `p[i]` only if `q` confirms it."
         }
       ],
       "answer": {
@@ -4421,12 +4721,20 @@
       ],
       "steps": [
         {
-          "title": "Use 0 as the \"empty\" marker",
-          "body": "f is initialised to 0 and every fib value is $\\ge 1$, so f[n] $\\ne 0$ exactly when fib(n) has already been stored."
+          "title": "Which value means \"not calculated yet\"?",
+          "body": "The array is full of $0$ at the start, and no result is ever $0$. So $0$ means \"empty\"."
         },
         {
-          "title": "Fill the boxes",
-          "body": "- Box (1): `f[n] != 0`\n- Box (2): `f[n]` (return the stored value)\n- Box (3): `f[n] = t` (store before returning)\n\n```c\nfib(n) {\n  if (n > M) error();\n  if (n == 0) return 1;\n  if (n == 1) return 1;\n  if (f[n] != 0)      /* (1) */\n    return f[n];      /* (2) */\n  t = fib(n-1) + fib(n-2);\n  f[n] = t;           /* (3) */\n  return t;\n}\n```"
+          "title": "The boxes",
+          "body": "(1): is something there? (2): give it back. (3): put the new result in."
+        },
+        {
+          "title": "Program",
+          "body": "```c\nfib(n) {\n    if (n > M) error();\n    if (n == 0) return 1;\n    if (n == 1) return 1;\n    if (f[n] != 0)              /* (1) */\n        return f[n];            /* (2) */\n    t = fib(n-1) + fib(n-2);\n    f[n] = t;                   /* (3) */\n    return t;\n}\n```"
+        },
+        {
+          "title": "Answer",
+          "body": "**(1) f[n] != 0, (2) f[n], (3) f[n] = t.**"
         }
       ],
       "answer": {
@@ -4447,12 +4755,20 @@
       ],
       "steps": [
         {
-          "title": "Each value computed once",
-          "body": "The first call fib(k) computes and stores f[k]; any later call fib(k) hits box (1) and returns f[k] in O(1)."
+          "title": "What the array changes",
+          "body": "Each value is calculated only once. After that it is read from the array."
         },
         {
           "title": "Count the calls",
-          "body": "The first evaluation of fib(n) calls fib(n−1) (which fills f[2..n−1]) and then fib(n−2), which is already stored. So each k from 2 to n does one full evaluation making 2 calls: total calls $\\le 2(n-1) + 1 = O(n)$, each O(1) work.\n\nTime $= \\Theta(n)$ (versus exponential without memoisation)."
+          "body": "For each $k$ from $2$ to $n$ there is one real calculation, and it makes two calls. Together about $2n$ calls."
+        },
+        {
+          "title": "Each call",
+          "body": "Constant time."
+        },
+        {
+          "title": "Answer",
+          "body": "$O(n)$. Without the array the time would be exponential, because the same values are calculated again and again."
         }
       ],
       "answer": {
@@ -4472,12 +4788,20 @@
       ],
       "steps": [
         {
-          "title": "Swaps = inversions",
-          "body": "Swapping adjacent out-of-order elements removes exactly one inversion, and no adjacent swap removes more than one. So min swaps = number of inversions."
+          "title": "What one swap can do",
+          "body": "Exchanging two neighbours puts exactly **one** pair into the right order. So we need as many swaps as there are pairs in the wrong order."
         },
         {
-          "title": "Maximise inversions",
-          "body": "Only pairs of different values can be inversions. The maximum is when every larger value precedes every smaller value (2s, then 1s, then 0s):\n\n$$\\underbrace{3\\cdot5}_{(2,1)} + \\underbrace{3\\cdot4}_{(2,0)} + \\underbrace{5\\cdot4}_{(1,0)} = 15 + 12 + 20 = 47$$"
+          "title": "Worst case",
+          "body": "All pairs of different values are wrong: first the $2$s, then the $1$s, then the $0$s."
+        },
+        {
+          "title": "Count",
+          "body": "- $2$ before $1$: $3 \\cdot 5 = 15$\n- $2$ before $0$: $3 \\cdot 4 = 12$\n- $1$ before $0$: $5 \\cdot 4 = 20$"
+        },
+        {
+          "title": "Answer",
+          "body": "$15 + 12 + 20 = 47$. Equal values never need a swap."
         }
       ],
       "answer": {
@@ -4496,12 +4820,16 @@
       ],
       "steps": [
         {
-          "title": "Reverse sorted order",
-          "body": "Place all 2s, then all 1s, then all 0s:\n\n`2 2 2 1 1 1 1 1 0 0 0 0`"
+          "title": "What decides the number of swaps",
+          "body": "A swap of neighbours repairs exactly one wrong pair (a larger value before a smaller one). So we want as many wrong pairs as possible."
         },
         {
-          "title": "Check it is the maximum",
-          "body": "Every pair of different values is inverted: $3\\cdot5 + 3\\cdot4 + 5\\cdot4 = 47$ inversions, the maximum found in (a). It is the only ordering achieving 47."
+          "title": "Make every pair wrong",
+          "body": "Put the largest values first: `2 2 2 1 1 1 1 1 0 0 0 0`."
+        },
+        {
+          "title": "Count",
+          "body": "2 before 1: $3 \\times 5 = 15$. 2 before 0: $3 \\times 4 = 12$. 1 before 0: $5 \\times 4 = 20$. Total $47$, the maximum from part (a)."
         }
       ],
       "answer": {
@@ -4581,15 +4909,23 @@
       ],
       "steps": [
         {
-          "title": "Structure",
-          "body": "* only appears in $E \\to E * T$, so the top split is at *: E (for 4 − 2 − 4) * T (for 2). Inside, $T \\to F - T$ groups to the right: $4 - (2 - 4)$.",
+          "title": "Shape of the tree",
+          "body": "`*` appears only in the rule for $E$, so it is at the top and is done last. The minus appears in $T \\to F - T$, so it groups to the **right**.",
           "scene": {
             "caption": "parse tree for 4 − 2 − 4 * 2"
           }
         },
         {
-          "title": "Evaluate bottom-up",
-          "body": "- Innermost $T = F(4)$: val 4\n- $T = 2 - 4 = -2$\n- $T = 4 - (-2) = 6$, so $E = 6$\n- Right $T = F(2) = 2$\n- Root $E = 6 \\times 2 = 12$"
+          "title": "What is computed",
+          "body": "$\\big(4 - (2 - 4)\\big) * 2$."
+        },
+        {
+          "title": "From the bottom up",
+          "body": "$2 - 4 = -2$. Then $4 - (-2) = 6$. Then $6 \\times 2 = 12$."
+        },
+        {
+          "title": "Answer",
+          "body": "E.val $= 12$. In this grammar the minus binds more tightly than `*`, unlike in normal arithmetic."
         }
       ],
       "answer": {
@@ -4731,12 +5067,20 @@
       ],
       "steps": [
         {
-          "title": "Reader boxes",
-          "body": "- (1) After R = R + 1 the reader is admitted; release the lock: `signal(mutex)`.\n- (2) A writer is active (W = 1); release the lock before retrying, else nobody (including the writer finishing) can ever get mutex: `signal(mutex)`."
+          "title": "Box (1)",
+          "body": "The reader has counted itself. The lock can be given back: `signal(mutex)`."
         },
         {
-          "title": "Writer box",
-          "body": "A writer must wait while any reader reads or another writer writes:\n\n- (3) `R != 0 || W != 0` (equivalently `R > 0 || W == 1`) — then signal and retry."
+          "title": "Box (2)",
+          "body": "A writer is at work. The reader must give the lock back **before** it tries again. Otherwise the writer could never report that it has finished: `signal(mutex)`."
+        },
+        {
+          "title": "Box (3)",
+          "body": "When must a writer wait? If somebody is reading or writing: `R != 0 || W != 0`."
+        },
+        {
+          "title": "Answer",
+          "body": "**(1) signal(mutex), (2) signal(mutex), (3) R != 0 or W != 0.**"
         }
       ],
       "answer": {
@@ -4757,12 +5101,16 @@
       ],
       "steps": [
         {
-          "title": "Readers never check for waiting writers",
-          "body": "A reader only tests W == 0. A waiting writer does not set W (it only sets W = 1 after succeeding), so new readers keep entering."
+          "title": "What a reader checks",
+          "body": "Only whether W is $0$. It does not see that a writer is waiting, because a waiting writer does not change W."
         },
         {
-          "title": "Starvation scenario",
-          "body": "Reader r1 is reading (R = 1). Before r1 finishes, r2 enters (R = 2); r1 leaves (R = 1); r3 enters before r2 leaves, and so on. R never reaches 0, so the writer's test (3) always fails and it loops forever.\n\nSo **yes**, writers can starve."
+          "title": "How a writer can starve",
+          "body": "Reader 1 is reading. Before it ends, reader 2 comes in. Before that one ends, reader 3 comes in, and so on. R never becomes $0$."
+        },
+        {
+          "title": "Answer",
+          "body": "**Yes.** The writer can go round its loop forever."
         }
       ],
       "answer": {
@@ -4782,8 +5130,8 @@
       ],
       "steps": [
         {
-          "title": "Inserts 1–5",
-          "body": "All fit in the root leaf: [1 2 3 4 5].",
+          "title": "Values 1 to 5",
+          "body": "One node can hold $5$ keys, so they all fit in a single leaf: [1 2 3 4 5].",
           "scene": {
             "root": {
               "label": [
@@ -4798,8 +5146,8 @@
           }
         },
         {
-          "title": "Insert 6: split",
-          "body": "[1 2 3 4 5 6] has 6 > 5 keys, so it splits into [1 2 3] and [4 5 6]. The smallest key of the right leaf, 4, is copied into a new root.\n\nTree: root **[4]**, leaves **[1 2 3] → [4 5 6]**.",
+          "title": "Value 6",
+          "body": "Six keys are too many, so the leaf splits in two equal parts: [1 2 3] and [4 5 6].",
           "scene": {
             "root": {
               "label": [
@@ -4825,6 +5173,14 @@
             },
             "caption": "after 6 insertions"
           }
+        },
+        {
+          "title": "New root",
+          "body": "The first key of the right leaf, $4$, is **copied** into a new root. In a B+-tree the key also stays in the leaf."
+        },
+        {
+          "title": "Result",
+          "body": "Root **[4]**, leaves **[1 2 3] → [4 5 6]**."
         }
       ],
       "answer": {
@@ -5163,12 +5519,20 @@
       ],
       "steps": [
         {
-          "title": "Ordinary splitting (scheme of (a))",
-          "body": "When the rightmost leaf overflows with $m+1$ keys it splits into $\\lfloor (m+1)/2 \\rfloor$ and $\\lceil (m+1)/2 \\rceil$. New keys are all larger, so the left leaf stays frozen at about $\\frac{m}{2}$ keys.\n\nAverage over a long sequence ≈ **m/2** keys per leaf (≈ 50 % full)."
+          "title": "What happens at a split",
+          "body": "The full leaf on the right end becomes two halves with about $m/2$ keys each."
         },
         {
-          "title": "For contrast: scheme (b)",
-          "body": "With shifting into the left sibling, a left leaf keeps receiving keys until it is full, so leaves end with ≈ **m** keys (≈ 100 % full) — the motivation for (b)."
+          "title": "Rising order",
+          "body": "All new keys are larger, so they go only into the right half. The left half never gets another key."
+        },
+        {
+          "title": "Answer",
+          "body": "On the average about **m/2** keys in each leaf: half full."
+        },
+        {
+          "title": "Compare",
+          "body": "With the method of part (b), where keys are moved into the left neighbour first, the leaves become almost full."
         }
       ],
       "answer": {
@@ -5222,12 +5586,20 @@
       ],
       "steps": [
         {
-          "title": "Pairs on the same account",
-          "body": "Use two aliases T1, T2 of transaction joined on `T1.acctno = T2.acctno` with `T2.date <= T1.date` (T2 = T1 itself is included)."
+          "title": "Use the table twice",
+          "body": "T1 and T2 are two names for the same table `transaction`."
         },
         {
-          "title": "The view",
-          "body": "```sql\nCREATE VIEW TP (acctno, date, amount) AS\n  SELECT T1.acctno, T1.date, T2.amount\n  FROM transaction T1, transaction T2\n  WHERE T1.acctno = T2.acctno\n    AND T2.date <= T1.date;\n```\nFor each transaction date T1.date, TP lists the amounts of all transactions on that account up to and including that date."
+          "title": "The conditions",
+          "body": "The same account, and T2 not later than T1."
+        },
+        {
+          "title": "View",
+          "body": "```sql\nCREATE VIEW TP (acctno, date, amount) AS\nSELECT T1.acctno, T1.date, T2.amount\nFROM   transaction T1, transaction T2\nWHERE  T1.acctno = T2.acctno\nAND    T2.date <= T1.date;\n```"
+        },
+        {
+          "title": "What it is good for",
+          "body": "For each day it lists all amounts up to that day. Their sum is the balance on this day, which part (b) needs."
         }
       ],
       "answer": {
@@ -5248,12 +5620,20 @@
       ],
       "steps": [
         {
-          "title": "View V: balance after each transaction",
-          "body": "```sql\nCREATE VIEW V (acctno, date, balance) AS\n  SELECT acctno, date, SUM(amount)\n  FROM TP\n  GROUP BY acctno, date;\n```\nWith at most one transaction per day, each (acctno, date) group is the balance after exactly one transaction."
+          "title": "What TP gives",
+          "body": "For each day the transactions up to this day. If we add their amounts, we have the balance on this day."
         },
         {
-          "title": "Minimum balance per account",
-          "body": "```sql\nSELECT acctno, MIN(balance)\nFROM V\nGROUP BY acctno;\n```\nThe initial 0 balance never appears in V (every row includes at least one transaction), as required."
+          "title": "A view for the balances",
+          "body": "```sql\nCREATE VIEW V (acctno, date, balance) AS\nSELECT acctno, date, SUM(amount)\nFROM   TP\nGROUP BY acctno, date;\n```"
+        },
+        {
+          "title": "The smallest for each account",
+          "body": "```sql\nSELECT acctno, MIN(balance)\nFROM   V\nGROUP BY acctno;\n```"
+        },
+        {
+          "title": "Why the 0 at the start does not count",
+          "body": "Each row of V contains at least one transaction. The empty account never appears."
         }
       ],
       "answer": {

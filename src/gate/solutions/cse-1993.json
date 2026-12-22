@@ -121,12 +121,20 @@
       ],
       "steps": [
         {
-          "title": "Error term",
-          "body": "For one panel of width $2h$: $E=-\\frac{h^5}{90}f^{(4)}(\\xi)$. If $f$ is a polynomial of degree $\\le3$, $f^{(4)}\\equiv0$ so $E=0$."
+          "title": "Where the error comes from",
+          "body": "The error of Simpson's rule contains the **fourth** derivative of $f$."
         },
         {
-          "title": "Check degree 3 and 4 on $[-1,1]$",
-          "body": "$h=1$: rule gives $\\frac13[f(-1)+4f(0)+f(1)]$. For $x^3$: $\\frac13[-1+0+1]=0=\\int_{-1}^1x^3dx$ ✓. For $x^4$: $\\frac13[1+0+1]=\\frac23$ but $\\int_{-1}^1x^4dx=\\frac25$ ✗."
+          "title": "Degree up to 3",
+          "body": "The fourth derivative is $0$, so the result is exact. (A), (B) and (C) are right."
+        },
+        {
+          "title": "Degree 4",
+          "body": "The fourth derivative is not $0$. Example: for $x^4$ from $-1$ to $1$ the rule gives $\\frac23$, but the true value is $\\frac25$."
+        },
+        {
+          "title": "Answer",
+          "body": "(A), (B), (C). The rule uses a parabola, but it is exact even for degree $3$."
         }
       ],
       "answer": {
@@ -174,12 +182,28 @@
       ],
       "steps": [
         {
-          "title": "Remove the blanks",
-          "body": "(a) `DO13I=1` (b) `A=DIM***7` (c) `READ=15.0` (d) `GOTO3=10`."
+          "title": "The key to it",
+          "body": "FORTRAN 77 takes no notice of blanks, and it has no reserved words."
         },
         {
-          "title": "Classify each",
-          "body": "(a) No comma after `1`, so it is not a DO loop but an assignment to variable `DO13I` (5 characters) — valid.\n\n(b) `DIM***7` = `DIM ** *7`: two operators in a row (unary `*` does not exist) — invalid.\n\n(c) `READ` is not reserved, so `READ=15.0` assigns to the variable `READ` — valid.\n\n(d) Assignment to variable `GOTO3` — valid."
+          "title": "(A)",
+          "body": "Without blanks: `DO13I=1`. There is no comma, so it is no loop but a variable called DO13I. Valid."
+        },
+        {
+          "title": "(B)",
+          "body": "`DIM***7` has two operators next to each other. Not valid."
+        },
+        {
+          "title": "(C)",
+          "body": "READ may be used as the name of a variable. Valid."
+        },
+        {
+          "title": "(D)",
+          "body": "`GOTO3=10`: a variable called GOTO3. Valid."
+        },
+        {
+          "title": "Answer",
+          "body": "(A), (C) and (D)."
         }
       ],
       "answer": {
@@ -456,12 +480,20 @@
       ],
       "steps": [
         {
-          "title": "Ratio of coefficients",
-          "body": "$\\frac{a_{m+1}}{a_m}=\\frac{(3m+3)!}{(3m)!}\\cdot\\frac{(m!)^3}{((m+1)!)^3}=\\frac{(3m+3)(3m+2)(3m+1)}{(m+1)^3}\\to27$."
+          "title": "Name the coefficients",
+          "body": "Let $a_m = \\dfrac{(3m)!}{(m!)^3}$, so the terms are $a_m x^{3m}$."
         },
         {
-          "title": "Apply the ratio test",
-          "body": "Term ratio $\\to27|x|^3<1\\iff|x|<\\frac{1}{\\sqrt[3]{27}}=\\frac13$."
+          "title": "Ratio of neighbours",
+          "body": "$$\\frac{a_{m+1}}{a_m} = \\frac{(3m+1)(3m+2)(3m+3)}{(m+1)^3} \\to 27$$ For large $m$ the top behaves like $27m^3$ and the bottom like $m^3$."
+        },
+        {
+          "title": "Ratio test",
+          "body": "The power of $x$ grows by $3$ each time, so the series converges when $27|x|^3 < 1$."
+        },
+        {
+          "title": "Solve",
+          "body": "$|x| < \\dfrac{1}{\\sqrt[3]{27}} = \\dfrac13$. The radius is $\\frac13$, not $\\frac{1}{27}$."
         }
       ],
       "answer": {
@@ -510,12 +542,24 @@
       ],
       "steps": [
         {
-          "title": "Slopes",
-          "body": "$k_1=h\\,f(0,0)=0.1(0-0)=0$.\n\n$k_2=h\\,f(0+h,\\;0+k_1)=0.1(0.1-0)=0.01$."
+          "title": "The method",
+          "body": "The second order Runge–Kutta method finds the change in $y$ from the slope at the start and the slope at the end of the step, and uses their average. Here $f(x, y) = x - y$."
         },
         {
-          "title": "Update",
-          "body": "$y(0.1)=y_0+\\tfrac12(k_1+k_2)=0+\\tfrac12(0+0.01)=0.005$."
+          "title": "Change from the starting slope",
+          "body": "$k_1 = h f(0, 0) = 0.1 \\times (0 - 0) = 0$."
+        },
+        {
+          "title": "Change from the end slope",
+          "body": "$k_2 = h f(0 + h, 0 + k_1) = 0.1 \\times (0.1 - 0) = 0.01$."
+        },
+        {
+          "title": "Average and update",
+          "body": "$$y(0.1) = 0 + \\tfrac12(k_1 + k_2) = \\tfrac12(0.01) = 0.005$$"
+        },
+        {
+          "title": "Check",
+          "body": "The exact solution is $y = x - 1 + e^{-x}$, which gives $0.0048$ at $x = 0.1$: $0.005$ to three places."
         }
       ],
       "answer": {
@@ -597,12 +641,16 @@
       ],
       "steps": [
         {
-          "title": "Characteristic polynomial",
-          "body": "Diagonal entries $1,-1,i,-i$: $p(\\lambda)=(\\lambda-1)(\\lambda+1)(\\lambda-i)(\\lambda+i)=(\\lambda^2-1)(\\lambda^2+1)=\\lambda^4-1$."
+          "title": "Eigenvalues",
+          "body": "$A$ is upper triangular, so its eigenvalues are the diagonal entries: $1, -1, i, -i$."
         },
         {
-          "title": "Cayley–Hamilton",
-          "body": "$p(A)=A^4-I=0\\Rightarrow A^4=I_4$."
+          "title": "Characteristic polynomial",
+          "body": "$$(\\lambda - 1)(\\lambda + 1)(\\lambda - i)(\\lambda + i) = (\\lambda^2 - 1)(\\lambda^2 + 1) = \\lambda^4 - 1$$"
+        },
+        {
+          "title": "Cayley–Hamilton theorem",
+          "body": "A matrix satisfies its own characteristic equation: $A^4 - I = 0$, so $A^4 = I$, the $4 \\times 4$ identity matrix."
         }
       ],
       "answer": {
@@ -622,12 +670,16 @@
       ],
       "steps": [
         {
-          "title": "Divergence",
-          "body": "$\\nabla\\cdot\\vec V=\\frac{\\partial}{\\partial x}(x\\cos^2y)+\\frac{\\partial}{\\partial y}(x^2e^z)+\\frac{\\partial}{\\partial z}(z\\sin^2y)=\\cos^2y+0+\\sin^2y=1$."
+          "title": "Choose the tool",
+          "body": "The surface is closed, so the divergence theorem turns the surface integral into a volume integral."
         },
         {
-          "title": "Volume integral",
-          "body": "$\\iint_S\\vec V\\cdot\\hat n\\,dS=\\iiint_{\\text{cube}}1\\,dV=1^3=1$."
+          "title": "Divergence",
+          "body": "$\\dfrac{\\partial}{\\partial x}(x\\cos^2 y) = \\cos^2 y$, $\\dfrac{\\partial}{\\partial y}(x^2 e^z) = 0$, $\\dfrac{\\partial}{\\partial z}(z\\sin^2 y) = \\sin^2 y$. Their sum is $\\cos^2 y + \\sin^2 y = 1$."
+        },
+        {
+          "title": "Integrate over the cube",
+          "body": "The integral of $1$ is the volume, and a unit cube has volume $1$. The answer is **1**."
         }
       ],
       "answer": {
@@ -648,11 +700,19 @@
       "steps": [
         {
           "title": "General solution",
-          "body": "Auxiliary equation $m^2+1=0\\Rightarrow m=\\pm i$, so $y=A\\cos x+B\\sin x$."
+          "body": "$y'' + y = 0$ has the solution $y = A\\cos x + B\\sin x$."
         },
         {
-          "title": "Apply the conditions",
-          "body": "$y(0)=A=0$. Then $y(\\lambda)=B\\sin\\lambda=0$. A non-trivial solution needs $B\\neq0$, hence $\\sin\\lambda=0\\Rightarrow\\lambda=n\\pi$, $n$ an integer."
+          "title": "First condition",
+          "body": "$y(0) = A = 0$, so $y = B\\sin x$."
+        },
+        {
+          "title": "Second condition",
+          "body": "$y(\\lambda) = B\\sin\\lambda = 0$. A solution that is not zero everywhere needs $B \\ne 0$, so $\\sin\\lambda = 0$."
+        },
+        {
+          "title": "Answer",
+          "body": "$\\lambda = n\\pi$, where $n$ is an integer (not $0$, since the two conditions are at different points)."
         }
       ],
       "answer": {
@@ -1023,12 +1083,16 @@
       ],
       "steps": [
         {
-          "title": "Frame size",
-          "body": "$1$ start $+8$ data $+2$ stop $=11$ bits per character."
+          "title": "Bits sent per character",
+          "body": "An asynchronous line sends $1$ start bit, the $8$ data bits and here $2$ stop bits: $1 + 8 + 2 = 11$ bits."
+        },
+        {
+          "title": "Speed of the line",
+          "body": "$2400$ baud with two signal levels carries $2400$ bits each second."
         },
         {
           "title": "Characters per second",
-          "body": "$\\frac{2400}{11}=218.18\\ldots\\Rightarrow218$ complete characters per second."
+          "body": "$2400 / 11 = 218.18$, so $218$ complete characters: option (C). Forgetting the start bit would give $240$."
         }
       ],
       "answer": {
@@ -1240,12 +1304,20 @@
       "given": "| Phase | Time |\n|---|---|\n| Main program continues after arrival | 10 µs |\n| Save CPU state | 10 µs |\n| Interrupt service | 80 µs |\n| Restore CPU state | 10 µs |\n| Interrupt period | 1 ms = 1000 µs |",
       "steps": [
         {
-          "title": "Time lost per interrupt",
-          "body": "$10 + 80 + 10 = 100\\ \\mu s$ (the low part of the waveform)."
+          "title": "Read the figure",
+          "body": "Each interrupt takes the CPU away from the main program for three parts: $10\\ \\mu s$ to enter, $80\\ \\mu s$ of service and $10\\ \\mu s$ to return."
         },
         {
-          "title": "Fraction for the main program",
-          "body": "$\\dfrac{1000 - 100}{1000} = \\dfrac{900}{1000} = 90\\%$."
+          "title": "Time lost per interrupt",
+          "body": "$10 + 80 + 10 = 100\\ \\mu s$."
+        },
+        {
+          "title": "Time left for the main program",
+          "body": "An interrupt comes every $1$ ms $= 1000\\ \\mu s$, so $1000 - 100 = 900\\ \\mu s$ remain in each period."
+        },
+        {
+          "title": "Percentage",
+          "body": "$\\dfrac{900}{1000} \\times 100 = 90\\%$."
         }
       ],
       "answer": {
@@ -1539,12 +1611,20 @@
       ],
       "steps": [
         {
-          "title": "Where m is redeclared",
-          "body": "P has `var m : integer;`, so inside P the name `m` means P's local and the global `m` is hidden."
+          "title": "What scope means",
+          "body": "The scope of a name is the part of the program where that name means this declaration."
         },
         {
-          "title": "Scope",
-          "body": "Q declares no `m`, so the global `m` is visible in the main program PARAM and in Q: scope = PARAM, Q."
+          "title": "Look for redeclarations",
+          "body": "P declares its own `m`, so inside P the name `m` means the local one and the global `m` is hidden."
+        },
+        {
+          "title": "Look at Q",
+          "body": "Q does not declare `m`, so the global `m` can be seen there."
+        },
+        {
+          "title": "Answer",
+          "body": "The scope is the main program PARAM and Q: option (C)."
         }
       ],
       "answer": {
@@ -1593,12 +1673,20 @@
       ],
       "steps": [
         {
-          "title": "Trace",
-          "body": "`a := a + b` → $a = A+B$\n\n`b := a - b` → $b = (A+B) - B = A$\n\n`a := a - b` → $a = (A+B) - A = B$"
+          "title": "Give the start values names",
+          "body": "Let $a = A$ and $b = B$ before the code runs."
+        },
+        {
+          "title": "Trace the code",
+          "body": "`a := a + b` makes $a = A + B$. `b := a - b` makes $b = (A + B) - B = A$. `a := a - b` makes $a = (A + B) - A = B$."
         },
         {
           "title": "Result",
-          "body": "Now $a = B$, $b = A$: the values are exchanged (ignoring overflow)."
+          "body": "Now $a = B$ and $b = A$: the values are exchanged, option (A)."
+        },
+        {
+          "title": "Example",
+          "body": "$a = 5$, $b = 3$: $a = 8$, then $b = 5$, then $a = 3$."
         }
       ],
       "answer": {
@@ -1709,12 +1797,20 @@
       ],
       "steps": [
         {
-          "title": "Pass 1",
-          "body": "Advances the location counter over every statement, enters labels with their addresses into the symbol table, collects literals and assigns them addresses (at LTORG/END), and ends knowing the program length."
+          "title": "Goal of the first pass",
+          "body": "Find the address of every symbol. Then the second pass can fill them in."
         },
         {
-          "title": "Pass 2",
-          "body": "Uses those tables to generate machine code for all instructions, including loads and stores."
+          "title": "What it needs for this",
+          "body": "It counts through the program, writes labels and addresses into the symbol table, and gives places to the literals. At the end it knows the length of the program. (A), (B) and (C) are right."
+        },
+        {
+          "title": "What it cannot do yet",
+          "body": "Produce the code. Some symbols are defined only later in the program. That is the work of pass two, so (D) is wrong."
+        },
+        {
+          "title": "Answer",
+          "body": "(A), (B), (C)."
         }
       ],
       "answer": {
@@ -1763,12 +1859,16 @@
       ],
       "steps": [
         {
-          "title": "Reason",
-          "body": "Editors, assemblers and linkers are ordinary programs that are loaded only when needed. Loading any of them requires the loader, so the loader (at least its bootstrap part) must always be in main memory."
+          "title": "Who loads the programs?",
+          "body": "A program must be brought from the disk into memory before it can run. The loader does this."
         },
         {
-          "title": "Conclusion",
-          "body": "Of the listed programs only the loader must always be resident."
+          "title": "Who loads the loader?",
+          "body": "Nobody could, if it were not already in memory. So it must always stay there."
+        },
+        {
+          "title": "Answer",
+          "body": "The loader: (D). Editor, assembler and linker are ordinary programs that are loaded when they are needed."
         }
       ],
       "answer": {
@@ -1815,12 +1915,20 @@
       ],
       "steps": [
         {
-          "title": "Reason",
-          "body": "Every path lookup starts at the root. Nothing points to the root, so its location must be fixed and known in advance on each disk (for example just after the boot block or superblock)."
+          "title": "How a file is found",
+          "body": "Every path starts at the root directory. All other directories are found through it."
         },
         {
-          "title": "Not main memory",
-          "body": "Main memory is volatile, so the root directory cannot live only there; and \"anywhere\" would make it impossible to find."
+          "title": "How the root is found",
+          "body": "Nothing points to it. So the system must know its place beforehand: a fixed location on the disk."
+        },
+        {
+          "title": "Answer",
+          "body": "(B)."
+        },
+        {
+          "title": "The others",
+          "body": "Main memory forgets everything when the power is off. \"Anywhere\" would mean that nobody can find it. And every disk has its own root, not only the system disk."
         }
       ],
       "answer": {
@@ -1928,12 +2036,20 @@
       ],
       "steps": [
         {
-          "title": "Structure",
-          "body": "Connected with $n$ edges $= (n-1)+1$: a spanning tree plus one edge, so $G$ has **exactly one** cycle."
+          "title": "Compare with a tree",
+          "body": "A tree on $n$ vertices has $n - 1$ edges. $G$ has one more, so it has exactly one cycle. (A) is false and (C) is true."
         },
         {
-          "title": "Removing edges",
-          "body": "Removing a cycle edge leaves a connected tree, so (b) fails. Removing any two edges leaves $n-2 < n-1$ edges, which can never connect $n$ vertices, so (d) holds."
+          "title": "Remove one edge",
+          "body": "If the edge is on the cycle, the graph stays connected. So \"any edge\" is wrong and (B) is false."
+        },
+        {
+          "title": "Remove two edges",
+          "body": "$n - 2$ edges are left. That is too few to connect $n$ vertices, so (D) is true."
+        },
+        {
+          "title": "Answer",
+          "body": "(C) and (D)."
         }
       ],
       "answer": {
@@ -2096,12 +2212,24 @@
       ],
       "steps": [
         {
-          "title": "Contrapositive",
-          "body": "If every $S_i$ were finite, $|S| \\le |S_1| + \\dots + |S_n|$ would be finite — contradiction. So at least one $S_i$ is infinite."
+          "title": "(C)",
+          "body": "If all the sets were finite, their union would be finite too. But $S$ is infinite. So at least one is infinite: true."
         },
         {
-          "title": "Other options",
-          "body": "Take $S = \\mathbb N$, $n = 2$, $S_1 = S_2 = \\mathbb N$: no $S_i$ is finite and two are infinite, refuting (a) and (d). Take $S_1 = \\{1\\}, S_2 = \\{2\\}, S_3 = \\mathbb N$: two finite sets, refuting (b)."
+          "title": "(A)",
+          "body": "All sets may be infinite, for example $S_1 = S_2 = \\mathbb N$. False."
+        },
+        {
+          "title": "(B)",
+          "body": "$\\{1\\}, \\{2\\}, \\mathbb N$: two of them are finite. False."
+        },
+        {
+          "title": "(D)",
+          "body": "$S_1 = S_2 = \\mathbb N$ again: two are infinite. False."
+        },
+        {
+          "title": "Answer",
+          "body": "(C)."
         }
       ],
       "answer": {
@@ -2319,12 +2447,20 @@
       ],
       "steps": [
         {
-          "title": "Bound",
-          "body": "$\\sum_{k=1}^{n} O(n) \\le \\sum_{k=1}^{n} c\\,n = c\\,n^2$, so the sum is $O(n^2)$."
+          "title": "Bound the sum",
+          "body": "Each term is at most $c\\,n$ for one constant $c$, and there are $n$ terms: at most $c\\,n^2$. So the sum is $O(n^2)$: (B) is right."
         },
         {
-          "title": "Equivalent forms",
-          "body": "$O(3n^2) = O(1.5n^2) = O(n^2)$, and every $O(n^2)$ function is also $O(n^3)$ (a valid, loose upper bound). It is not $O(n)$ in general."
+          "title": "Constants do not matter",
+          "body": "$O(3n^2)$ and $O(1.5n^2)$ are the same class as $O(n^2)$: (D) and (E) are right."
+        },
+        {
+          "title": "A looser bound is still a bound",
+          "body": "Anything that is $O(n^2)$ is also $O(n^3)$: (C) is right."
+        },
+        {
+          "title": "What fails",
+          "body": "If each term is really $n$, the sum is $n^2$, which is not $O(n)$: (A) is wrong. The answer is (B), (C), (D), (E)."
         }
       ],
       "answer": {
@@ -3415,12 +3551,20 @@
       ],
       "steps": [
         {
-          "title": "What is pushed",
-          "body": "For **var x** the caller pushes the **address (l-value) of a**; for **y** it pushes a **copy of the value (r-value) of b**."
+          "title": "(a) var means: may be changed",
+          "body": "P must be able to reach the variable $a$ itself. So **the address of a** is pushed. For $b$ a copy is enough: **the value of b** is pushed."
         },
         {
-          "title": "Addressing inside P",
-          "body": "Both live at fixed offsets in P's activation record. **y** is accessed **directly**: its stack slot holds the value, e.g. `M[fp + off_y]`. **x** is accessed **indirectly**: its slot holds a pointer, so every use is `M[M[fp + off_x]]` — and assignments to x change a in the caller."
+          "title": "(b) y",
+          "body": "The value lies on the stack. It is read directly: the frame pointer plus a fixed distance."
+        },
+        {
+          "title": "(b) x",
+          "body": "On the stack there is only the address. So it takes two steps: first read the address, then go there (indirect addressing)."
+        },
+        {
+          "title": "What follows",
+          "body": "If P changes $x$, then $a$ changes too. If P changes $y$, then $b$ stays as it was."
         }
       ],
       "answer": {

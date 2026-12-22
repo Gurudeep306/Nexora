@@ -11,11 +11,15 @@
       "steps": [
         {
           "title": "Meaning of the word",
-          "body": "*Post-* means *after*; **post-colonial** describes the period after colonial rule ended. So India is post-colonial **because it was once a colony** (a British colony until 1947)."
+          "body": "\"post\" means after. \"Post-colonial\" means after the time as a colony."
         },
         {
-          "title": "Check the options",
-          "body": "Only (A) gives that defining reason. The others talk about present-day behaviour, which has nothing to do with being *post*-colonial."
+          "title": "Find the reason",
+          "body": "India is post-colonial because it was a colony before: option (A)."
+        },
+        {
+          "title": "The others",
+          "body": "They speak of professionals, practices and help for others. That has nothing to do with the word."
         }
       ],
       "answer": {
@@ -60,12 +64,20 @@
       ],
       "steps": [
         {
-          "title": "Underlying structure",
-          "body": "Statement: *You said (that) X was coming.* Questioning X with *who* gives **Who did you say was coming to see us?** The auxiliary *did* goes before *you* in a direct question."
+          "title": "Start from the statement",
+          "body": "\"You said **X** was coming to see us this evening.\""
         },
         {
-          "title": "Why not 'that'",
-          "body": "When the subject of the inner clause is questioned, *that* must be dropped: *Who did you say **that** was coming* is ungrammatical."
+          "title": "Ask for X",
+          "body": "The question word goes to the front, and the main verb \"said\" becomes \"did ... say\": \"Who **did you say** was coming to see us?\""
+        },
+        {
+          "title": "Answer",
+          "body": "Option (B)."
+        },
+        {
+          "title": "Why not (C)",
+          "body": "When the question is about the subject of the inner sentence, \"that\" must be left out."
         }
       ],
       "answer": {
@@ -110,12 +122,16 @@
       ],
       "steps": [
         {
-          "title": "Meanings",
-          "body": "- eradicate → destroy utterly (S)\n- distort → misrepresent (P)\n- saturate → soak completely (Q)\n- utilize → use (R)"
+          "title": "Recall each meaning",
+          "body": "*Eradicate*: to remove completely, so S (destroy utterly). *Distort*: to twist the truth, so P (misrepresent)."
         },
         {
-          "title": "Choose the option",
-          "body": "The matching is 1:S, 2:P, 3:Q, 4:R, which is option (A)."
+          "title": "The other two",
+          "body": "*Saturate*: to fill until no more can be held, so Q (soak completely). *Utilize*: to make use of, so R (use)."
+        },
+        {
+          "title": "Match",
+          "body": "1:S, 2:P, 3:Q, 4:R, option (A). Knowing *saturate* → Q is enough to tell (A) from (D)."
         }
       ],
       "answer": {
@@ -158,12 +174,16 @@
       ],
       "steps": [
         {
-          "title": "List the terms",
-          "body": "Multiples of 10 in $[2,198]$: $10, 20, \\ldots, 190$, which is $19$ terms."
+          "title": "List the numbers",
+          "body": "The multiples of $10$ from $2$ to $198$ are $10, 20, \\dots, 190$."
         },
         {
-          "title": "Average of an AP",
-          "body": "$$\\text{Average}=\\frac{10+190}{2}=\\frac{200}{2}=100$$\nCheck via the sum: $\\frac{19}{2}(10+190)=1900$ and $1900/19=100$."
+          "title": "Use equal spacing",
+          "body": "They are equally spaced, so the average is the middle of the first and the last: $\\dfrac{10 + 190}{2} = 100$."
+        },
+        {
+          "title": "Check",
+          "body": "There are $19$ numbers with sum $10(1 + 2 + \\dots + 19) = 1900$, and $1900 / 19 = 100$. Option (B)."
         }
       ],
       "answer": {
@@ -208,12 +228,20 @@
       ],
       "steps": [
         {
-          "title": "Self-similar equation",
-          "body": "Let $x=\\sqrt{12+\\sqrt{12+\\cdots}}$. The part under the first root is again $x$, so $x=\\sqrt{12+x}$."
+          "title": "Give it a name",
+          "body": "Let $x$ be the whole expression. The part under the first root, after $12 +$, is the same expression again."
+        },
+        {
+          "title": "Write the equation",
+          "body": "$x = \\sqrt{12 + x}$, so $x^2 = 12 + x$."
         },
         {
           "title": "Solve",
-          "body": "$$x^2=12+x\\;\\Rightarrow\\;x^2-x-12=0\\;\\Rightarrow\\;(x-4)(x+3)=0$$\nSince $x>0$, $x=4$."
+          "body": "$x^2 - x - 12 = (x - 4)(x + 3) = 0$, so $x = 4$ or $x = -3$."
+        },
+        {
+          "title": "Choose",
+          "body": "A square root is not negative, so $x = 4$: option (C)."
         }
       ],
       "answer": {
@@ -255,12 +283,16 @@
       ],
       "steps": [
         {
-          "title": "Facts given",
-          "body": "Kaliningrad is now Russian territory. Its borders: Baltic Sea (north), Poland (south and west), Lithuania (east). No land border with Russia is mentioned."
+          "title": "What the passage says",
+          "body": "Kaliningrad belongs to Russia today. Around it are the sea, Poland and Lithuania."
         },
         {
-          "title": "Inference",
-          "body": "A territory surrounded by the sea and two other countries is **not contiguous** with the rest of Russia, yet it belongs to Russia: statement (B)."
+          "title": "What follows",
+          "body": "It has no border with the rest of Russia. So it is a part of Russia without being joined to it: option (B)."
+        },
+        {
+          "title": "The others",
+          "body": "(A) is wrong, since most people were German before the war. (C) is wrong, since the old name was Koenigsberg. (D) speaks of a route, which the passage does not mention."
         }
       ],
       "answer": {
@@ -305,12 +337,28 @@
       ],
       "steps": [
         {
-          "title": "What would contradict it",
-          "body": "The conclusion assumes the doubled count comes from **more local mosquito bites**. Any statement that explains the rise *without* more local mosquitoes weakens it: imported cases, better reporting, better diagnosis."
+          "title": "What the conclusion assumes",
+          "body": "There are more cases because there are more **mosquitoes here**. Every other explanation for the rise speaks against it."
         },
         {
-          "title": "Test each option",
-          "body": "(A) infections caught abroad: alternative cause.  \n(B) better reporting: alternative cause.  \n(C) better diagnostic test: alternative cause.  \n(D) malaria, also spread by mosquitoes, has also risen: **consistent with more mosquitoes**, so it does not contradict the conclusion."
+          "title": "(A)",
+          "body": "They were infected in other countries. Another explanation."
+        },
+        {
+          "title": "(B)",
+          "body": "More cases are only reported. Another explanation."
+        },
+        {
+          "title": "(C)",
+          "body": "A better test finds more cases. Another explanation."
+        },
+        {
+          "title": "(D)",
+          "body": "Malaria, which also comes from mosquitoes, has risen too. This fits with more mosquitoes."
+        },
+        {
+          "title": "Answer",
+          "body": "Option (D)."
         }
       ],
       "answer": {
@@ -412,11 +460,15 @@
       "steps": [
         {
           "title": "Read the graph",
-          "body": "Let the number of females in 2008 be $F$. Then males in 2008 $=2.5F$.\nIn 2009 females $=2F$ and the ratio is 3, so males $=3\\times 2F=6F$."
+          "body": "The ratio of males to females is $2.5$ in $2008$ and $3$ in $2009$."
         },
         {
-          "title": "Percentage increase",
-          "body": "$$\\frac{6F-2.5F}{2.5F}\\times100=\\frac{3.5}{2.5}\\times100=140\\%$$"
+          "title": "Write the numbers",
+          "body": "With $F$ females in $2008$ there were $2.5F$ males. In $2009$ the females doubled to $2F$, so there were $3 \\times 2F = 6F$ males."
+        },
+        {
+          "title": "Percent increase",
+          "body": "$\\dfrac{6F - 2.5F}{2.5F} \\times 100 = \\dfrac{3.5}{2.5} \\times 100 = 140\\%$."
         }
       ],
       "answer": {
@@ -518,12 +570,16 @@
       ],
       "steps": [
         {
-          "title": "Word lengths",
-          "body": "| Word | The | quick | brown | fox | jumps | over | the | lazy | dog |\n|---|---|---|---|---|---|---|---|---|---|\n| Length | 3 | 5 | 5 | 3 | 5 | 4 | 3 | 4 | 3 |"
+          "title": "Lengths of the words",
+          "body": "The $3$, quick $5$, brown $5$, fox $3$, jumps $5$, over $4$, the $3$, lazy $4$, dog $3$."
+        },
+        {
+          "title": "Add",
+          "body": "$3 + 5 + 5 + 3 + 5 + 4 + 3 + 4 + 3 = 35$."
         },
         {
           "title": "Average",
-          "body": "Sum $=3+5+5+3+5+4+3+4+3=35$.\n$$E[L]=\\frac{35}{9}=3.888\\ldots\\approx3.9$$"
+          "body": "Each of the $9$ papers is equally likely: $\\dfrac{35}{9} = 3.89 \\approx 3.9$."
         }
       ],
       "answer": {
@@ -544,12 +600,16 @@
       ],
       "steps": [
         {
-          "title": "Upper bound",
-          "body": "With parts $X,Y$, $|X|=a$, $|Y|=12-a$, every edge joins $X$ to $Y$, so $|E|\\le a(12-a)$."
+          "title": "Edges for given sides",
+          "body": "Split the $12$ vertices into sides of $a$ and $12 - a$. Edges only join the two sides, so there are at most $a(12 - a)$."
         },
         {
-          "title": "Maximise",
-          "body": "$a(12-a)$ is largest at $a=6$: $6\\times6=36$. This is attained by $K_{6,6}$."
+          "title": "Find the best split",
+          "body": "$a(12 - a)$: $1 \\times 11 = 11$, $4 \\times 8 = 32$, $5 \\times 7 = 35$, $6 \\times 6 = 36$. Equal sides give the most."
+        },
+        {
+          "title": "Answer",
+          "body": "$36$ edges, reached by the complete bipartite graph $K_{6,6}$."
         }
       ],
       "answer": {
@@ -571,12 +631,20 @@
       ],
       "steps": [
         {
-          "title": "Form A",
-          "body": "$$A=\\begin{bmatrix}2&18&10\\\\-4&-36&-20\\\\7&63&35\\end{bmatrix}$$"
+          "title": "Multiply out",
+          "body": "$$A = \\begin{bmatrix}2 & 18 & 10\\\\ -4 & -36 & -20\\\\ 7 & 63 & 35\\end{bmatrix}$$"
         },
         {
-          "title": "Rank and determinant",
-          "body": "Row 2 $=-2\\times$ Row 1 and Row 3 $=3.5\\times$ Row 1, so the rows are dependent: $\\operatorname{rank}A=1<3$, hence $\\det A=0$."
+          "title": "Compare the rows",
+          "body": "Row 2 is $-2$ times row 1 and row 3 is $3.5$ times row 1."
+        },
+        {
+          "title": "Determinant",
+          "body": "Rows that are multiples of each other make the determinant $0$."
+        },
+        {
+          "title": "General rule",
+          "body": "A column times a row always has rank $1$ (or $0$), so for size $2$ or more its determinant is $0$ without any calculation."
         }
       ],
       "answer": {
@@ -1287,12 +1355,20 @@
       ],
       "steps": [
         {
-          "title": "BFS levels",
-          "body": "BFS from $W$ discovers all vertices at distance 1, then distance 2, and so on. A vertex $v$ is first discovered from a vertex at level $d(v)-1$, and that discovery edge becomes a tree arc."
+          "title": "How BFS goes",
+          "body": "First all neighbours of $W$, then everything at the distance $2$, and so on."
         },
         {
-          "title": "Tree paths are shortest",
-          "body": "Following tree arcs back from $v$ decreases the level by exactly 1 each step, so the tree path has $d(v)$ edges, the shortest distance from $W$. This holds for **every** vertex, not just leaves."
+          "title": "What a tree arc means",
+          "body": "A vertex is found from one that is exactly one step nearer to $W$. So the way in the tree has as few edges as possible."
+        },
+        {
+          "title": "For whom does it hold?",
+          "body": "For **every** vertex, not only for the leaves (C). But it holds only for ways that begin at $W$, so (A) is wrong."
+        },
+        {
+          "title": "Answer",
+          "body": "Option (B)."
         }
       ],
       "answer": {
@@ -1337,12 +1413,20 @@
       ],
       "steps": [
         {
-          "title": "Compute $L_1\\cdot L_2$",
-          "body": "$L_1=a^*$, $L_2=b^*$, so $L_1\\cdot L_2=\\{a^mb^n\\mid m,n\\ge 0\\}=a^*b^*$, given by a regular expression. (I) is true."
+          "title": "What joining two languages means",
+          "body": "Take any string of $L_1$ and any string of $L_2$. The two are chosen separately, so their lengths need not agree."
         },
         {
-          "title": "Check (II)",
-          "body": "$a^2b^1 = a^2\\cdot b \\in L_1L_2$ but $a^2b\\notin\\{a^nb^n\\}$. So (II) is false (and $\\{a^nb^n\\}$ is not even regular)."
+          "title": "Result",
+          "body": "$L_1 \\cdot L_2 = \\{a^m b^n \\mid m, n \\ge 0\\} = a^* b^*$. This is a regular expression, so (I) is true."
+        },
+        {
+          "title": "Test (II)",
+          "body": "$aab$ is in $L_1 \\cdot L_2$ but is not of the form $a^n b^n$. So (II) is false."
+        },
+        {
+          "title": "Answer",
+          "body": "Only (I): option (A)."
         }
       ],
       "answer": {
@@ -1388,12 +1472,24 @@
       ],
       "steps": [
         {
-          "title": "Valid directions",
-          "body": "If $B$ is recursive (or r.e.), decide (or semi-decide) $A$ by computing $f(w)$ and running $B$'s machine: (A) and (C) are true. Contrapositive of (A): $A$ undecidable $\\Rightarrow$ $B$ undecidable, so (B) is true."
+          "title": "Reading $A \\le_m B$",
+          "body": "$B$ is at least as hard as $A$."
         },
         {
-          "title": "The invalid direction",
-          "body": "(D) says \"B not r.e. $\\Rightarrow$ A not r.e.\" — hardness flowing **down**. Counter-example: a decidable $A$ can reduce to $\\overline{HALT}$, which is not r.e. E.g. $A=\\{0\\}$ reduces to $\\overline{HALT}$ by mapping $0$ to a fixed non-halting instance. So (D) is FALSE."
+          "title": "(A) and (C)",
+          "body": "If the harder one is recursive or r.e., so is the easier one. True."
+        },
+        {
+          "title": "(B)",
+          "body": "If the easier one is undecidable, so is the harder one. True."
+        },
+        {
+          "title": "(D)",
+          "body": "If the **harder** one is not r.e., this says nothing about the easier one. For example, $A = \\{0\\}$ can be reduced to the complement of the halting problem. False."
+        },
+        {
+          "title": "Answer",
+          "body": "Option (D)."
         }
       ],
       "answer": {
@@ -1439,12 +1535,20 @@
       ],
       "steps": [
         {
-          "title": "Operator $*$",
-          "body": "$T\\to T*U\\mid U$ is left recursive, so $Id*Id*Id$ inside $T$ groups as $(Id*Id)*Id$: **$*$ is left associative**."
+          "title": "Rule to use",
+          "body": "A left recursive rule ($T \\to T * U$) groups from the left. A right recursive rule ($P \\to Q + P$) groups from the right."
         },
         {
-          "title": "Operator $+$",
-          "body": "$P\\to Q+P\\mid Q$ is right recursive, so $Id+Id+Id$ groups as $Id+(Id+Id)$: **$+$ is right associative**."
+          "title": "Operator *",
+          "body": "$T \\to T * U$ has $T$ on the left side, so $a * b * c$ means $(a * b) * c$: left associative."
+        },
+        {
+          "title": "Operator +",
+          "body": "$P \\to Q + P$ has $P$ on the right side, so $a + b + c$ means $a + (b + c)$: right associative."
+        },
+        {
+          "title": "Answer",
+          "body": "Option (B)."
         }
       ],
       "answer": {
@@ -1489,12 +1593,16 @@
       ],
       "steps": [
         {
-          "title": "Compile-time tasks",
-          "body": "Type checking (semantic analysis), symbol table management (all phases) and inline expansion (an optimisation that substitutes a function body at the call site) are done by the compiler."
+          "title": "What the compiler does",
+          "body": "It checks types, keeps the symbol table, and may copy a short function to the place of its call (inline expansion)."
         },
         {
-          "title": "Run-time task",
-          "body": "Dynamic memory allocation depends on run-time values (e.g. `malloc(n)`) and is performed by the run-time system while the program executes."
+          "title": "What must wait",
+          "body": "Dynamic memory, for example `malloc(n)`. The value of `n` is known only when the program runs."
+        },
+        {
+          "title": "Answer",
+          "body": "Dynamic memory allocation: option (A)."
         }
       ],
       "answer": {
@@ -1536,12 +1644,24 @@
       ],
       "steps": [
         {
-          "title": "Validation techniques",
-          "body": "Standard requirements validation techniques are requirements reviews, **prototyping** (users try an executable model to check the requirements) and test-case generation. So (C) is true."
+          "title": "(C)",
+          "body": "With a prototype the users can try out whether the requirements are what they need. This is validation. True."
         },
         {
-          "title": "Reject the others",
-          "body": "An SRS describes what the system should do, not how it is implemented; perfect consistency and completeness are rarely achieved in practice; a requirements review looks for errors in the requirements, not in the design."
+          "title": "(A)",
+          "body": "The document says **what** the system should do, not how. False."
+        },
+        {
+          "title": "(B)",
+          "body": "Complete and without contradictions: a goal which large projects almost never reach. False."
+        },
+        {
+          "title": "(D)",
+          "body": "The review looks for mistakes in the requirements, not in the design. False."
+        },
+        {
+          "title": "Answer",
+          "body": "Option (C)."
         }
       ],
       "answer": {
@@ -1615,12 +1735,16 @@
       ],
       "steps": [
         {
-          "title": "Count supersets of {E}",
-          "body": "Each of F, G, H is either included or not: $2^3 = 8$ superkeys."
+          "title": "What a superkey is",
+          "body": "A superkey is any set of attributes that contains a key. The only key is E, so every superkey must contain E."
         },
         {
-          "title": "List them",
-          "body": "{E}, {E,F}, {E,G}, {E,H}, {E,F,G}, {E,F,H}, {E,G,H}, {E,F,G,H}: 8."
+          "title": "Count them",
+          "body": "E is fixed. Each of F, G and H may be in or out: $2 \\times 2 \\times 2 = 2^3 = 8$."
+        },
+        {
+          "title": "List to check",
+          "body": "{E}, {E,F}, {E,G}, {E,H}, {E,F,G}, {E,F,H}, {E,G,H}, {E,F,G,H}: **8** superkeys."
         }
       ],
       "answer": {
@@ -1641,12 +1765,20 @@
       ],
       "steps": [
         {
-          "title": "Find tuples that could clash",
-          "body": "Row 1 is (Shankar, X). The only other Shankar is (Shankar, 19)."
+          "title": "What a key needs",
+          "body": "No two rows may have the same pair (name, age)."
+        },
+        {
+          "title": "Rows that could clash with row 1",
+          "body": "Only the other Shankar, who is $19$ years old."
         },
         {
           "title": "Condition",
-          "body": "If $X=19$, rows 1 and 3 would both be (Shankar, 19), violating uniqueness. All other (name, age) pairs — (Swati,19), (Swati,18), (Ganesh,19) — are already distinct. So $X\\ne 19$."
+          "body": "$X$ must not be $19$."
+        },
+        {
+          "title": "Check the rest",
+          "body": "(Swati, 19), (Swati, 18) and (Ganesh, 19) are all different, so nothing else can go wrong."
         }
       ],
       "answer": {
@@ -1670,11 +1802,15 @@
       "steps": [
         {
           "title": "RIP",
-          "body": "RIP exchanges distance vectors with neighbours and uses hop count (max 15): distance vector."
+          "body": "Each router tells its neighbours its whole table of distances, counted in hops. This is **distance vector** routing."
         },
         {
           "title": "OSPF",
-          "body": "OSPF floods link-state advertisements and runs Dijkstra's SPF on the full topology: link state."
+          "body": "Each router tells all others about its own links. Every router then knows the full map and runs Dijkstra's algorithm. This is **link state** routing."
+        },
+        {
+          "title": "Answer",
+          "body": "Option (A)."
         }
       ],
       "answer": {
@@ -1716,12 +1852,20 @@
       ],
       "steps": [
         {
-          "title": "Socket states",
-          "body": "A newly created TCP socket is *active* (it could `connect()`). `listen()` converts it into a *passive* socket that the kernel uses to queue incoming connection requests."
+          "title": "Active and passive",
+          "body": "An active socket can start a connection. A passive one waits for connections from others."
         },
         {
-          "title": "Other calls",
-          "body": "`bind()` only assigns a local address; `accept()` operates on an already passive socket and returns a new connected socket; `connect()` performs an active open."
+          "title": "listen",
+          "body": "It makes the socket passive and sets up a queue for connection requests."
+        },
+        {
+          "title": "The others",
+          "body": "`bind` only gives the socket an address. `connect` starts a connection. `accept` takes a connection from a socket that is already passive."
+        },
+        {
+          "title": "Answer",
+          "body": "listen: option (C)."
         }
       ],
       "answer": {
@@ -1764,12 +1908,24 @@
       ],
       "steps": [
         {
-          "title": "Count IP routers on the path",
-          "body": "Squares in the figure are routers: 1 at the edge of L1, 2 inside ISP1, 2 inside ISP2 (the last one attaches to L2). Total **5** routers. The triangle devices in L1 and the token ring in L2 work at the data-link layer and leave TTL unchanged."
+          "title": "Who changes the TTL?",
+          "body": "Every router lowers it by $1$. Switches and bridges inside a LAN do not."
         },
         {
-          "title": "Apply the decrements",
-          "body": "Each router decrements TTL by 1: $32-5=27$ on the frame delivered over L2. Following the official GATE key, the receiving IP layer at R is also counted as a network-layer hop that decrements TTL once more: $27-1=26$."
+          "title": "Count the routers",
+          "body": "One at the edge of L1, two in ISP1 and two in ISP2: $5$. So $32 - 5 = 27$."
+        },
+        {
+          "title": "The last step",
+          "body": "The official answer also counts the receiver R itself, which works on the packet in the network layer: $27 - 1 = 26$."
+        },
+        {
+          "title": "Answer",
+          "body": "$26$."
+        },
+        {
+          "title": "Remark",
+          "body": "In real networks the receiver normally does not lower the TTL. For this exam question the official value is $26$."
         }
       ],
       "answer": {
@@ -2125,12 +2281,16 @@
       ],
       "steps": [
         {
-          "title": "Number of requests",
-          "body": "The browser first GETs the HTML; parsing it reveals the image URL, which needs a second GET. Hence **at least 2 HTTP requests**."
+          "title": "Requests",
+          "body": "The first request brings the HTML page. Only then does the browser see that there is an image, and it asks for it with a second request. So at least $2$ requests."
         },
         {
-          "title": "Number of connections",
-          "body": "With persistent connections the second request reuses the first TCP connection, so a single TCP connection is sufficient (not necessarily separate ones)."
+          "title": "Connections",
+          "body": "HTTP can keep a TCP connection open and send several requests over it. One connection is enough."
+        },
+        {
+          "title": "Answer",
+          "body": "Option (B)."
         }
       ],
       "answer": {
@@ -2329,12 +2489,20 @@
       ],
       "steps": [
         {
-          "title": "Cost formula",
-          "body": "With one buffer for the outer block and one for the inner block, each outer block is read once and the whole inner relation is scanned for every outer block: $\\text{cost}=b_{o}+b_{o}\\,b_{i}$."
+          "title": "How the buffers are used",
+          "body": "One for a block of the outer relation, one for a block of the inner one, one for results."
+        },
+        {
+          "title": "Cost",
+          "body": "The outer relation is read once. For **each** of its blocks the whole inner relation is read: $b_{outer} + b_{outer} \\times b_{inner}$."
         },
         {
           "title": "Compare",
-          "body": "$r$ outer: $b_r+b_rb_s$. $s$ outer: $b_s+b_rb_s$. Since $b_r<b_s$, $r$ outer is cheaper."
+          "body": "The product is the same both ways. The first term is smaller if the smaller relation is outside."
+        },
+        {
+          "title": "Answer",
+          "body": "$r$ in the outer loop: option (A). How many tuples match does not change the number of blocks read."
         }
       ],
       "answer": {
@@ -3562,12 +3730,20 @@
       ],
       "steps": [
         {
-          "title": "j ≠ 50",
-          "body": "\\`i\\` is initialised once to 50 and never changed. If $j\\ne 50$, \\`i == j\\` is false and the function returns 0 without printing."
+          "title": "j is not 50",
+          "body": "The condition is false, and the function returns $0$ without printing."
         },
         {
           "title": "j = 50",
-          "body": "\\`i == j\\` holds, it prints \"something\" and calls \\`f(i)\\` $=$ \\`f(50)\\`, which again finds \\`i == 50\\`, prints and calls \\`f(50)\\` … The \\`return 0\\` is never reached; every call adds a frame until the runtime stack is exhausted (or loops forever if the compiler turns it into a tail call)."
+          "body": "It prints and calls `f(50)`. There `i` is still $50$, so the same happens again and again."
+        },
+        {
+          "title": "Does it end?",
+          "body": "Never. `return 0` is not reached, and each call takes more of the stack."
+        },
+        {
+          "title": "Answer",
+          "body": "Option (D)."
         }
       ],
       "answer": {
@@ -3612,11 +3788,19 @@
       "steps": [
         {
           "title": "Miss penalty",
-          "body": "On a miss the whole block is transferred from memory; a smaller block means fewer words to transfer, so the **miss penalty is lower**."
+          "body": "At a miss a whole block is loaded. A smaller block is loaded faster: (D) is correct."
         },
         {
-          "title": "Tags and locality",
-          "body": "For a fixed capacity, smaller blocks mean **more** lines, hence more tags to store (higher tag overhead), and less of the neighbouring data is brought in, so spatial locality is exploited **less**."
+          "title": "Spatial locality",
+          "body": "A smaller block brings fewer neighbours, so it uses this locality less. (A) is wrong."
+        },
+        {
+          "title": "Tags",
+          "body": "With smaller blocks the cache has more blocks, and each needs a tag. So the cost for tags goes **up**. (B) and (C) are wrong."
+        },
+        {
+          "title": "Answer",
+          "body": "Option (D)."
         }
       ],
       "answer": {
@@ -3659,12 +3843,20 @@
       ],
       "steps": [
         {
-          "title": "Effect on address fields",
-          "body": "Sets halve ⇒ index loses 1 bit ⇒ tag gains 1 bit. So the tag comparator gets wider and the set-index decoder gets narrower."
+          "title": "What changes",
+          "body": "Twice as many blocks in a set means half as many sets. The index loses one bit and the tag gets one more."
         },
         {
-          "title": "Effect on data path",
-          "body": "Twice the ways ⇒ the way-selection multiplexer has twice the inputs. The processor–memory data bus width depends on the memory interface/block transfer, not on associativity — it is unaffected."
+          "title": "Test the options",
+          "body": "Tag comparator: wider. Set index decoder: smaller. Way selection multiplexor: twice as many inputs. All are affected."
+        },
+        {
+          "title": "What stays",
+          "body": "The data bus to main memory has nothing to do with how the cache is organized."
+        },
+        {
+          "title": "Answer",
+          "body": "Option (D)."
         }
       ],
       "answer": {
@@ -3984,12 +4176,20 @@
       ],
       "steps": [
         {
-          "title": "Edge count equation",
-          "body": "$C_n$ has $n$ edges; its complement has $\\binom n2-n$. Equal ⇒ $\\frac{n(n-1)}{2}-n=n$ ⇒ $n(n-1)=4n$ ⇒ $n=5$."
+          "title": "What isomorphic needs",
+          "body": "The two graphs must have the same number of edges."
         },
         {
-          "title": "Check",
-          "body": "Complement of $C_5$ joins each vertex to its two non-neighbours: $1\\!-\\!3\\!-\\!5\\!-\\!2\\!-\\!4\\!-\\!1$, which is again a 5-cycle ✓."
+          "title": "Count",
+          "body": "$C_n$ has $n$ edges. Its complement has all the others: $\\frac{n(n-1)}{2} - n$."
+        },
+        {
+          "title": "Solve",
+          "body": "$\\frac{n(n-1)}{2} - n = n$ gives $n(n - 1) = 4n$, so $n = 5$."
+        },
+        {
+          "title": "Check that it really works",
+          "body": "In the complement of $C_5$ each vertex is joined to its two non-neighbours: $1 - 3 - 5 - 2 - 4 - 1$. This is again a cycle on $5$ vertices."
         }
       ],
       "answer": {
@@ -4299,12 +4499,20 @@
       ],
       "steps": [
         {
-          "title": "Semantics of IN",
-          "body": "Each tuple of R appears in the result exactly as many times as it appears in R, provided its \\`a\\` value occurs in S at least once."
+          "title": "What IN does",
+          "body": "It keeps each row of R whose value occurs in S. A row is never repeated because of S. But duplicates that are already in R stay."
         },
         {
           "title": "Test with duplicates",
-          "body": "Let R $=\\{(1),(1)\\}$, S $=\\{(1),(1)\\}$. IN gives 2 rows.\n- (A) join: $2\\times2=4$ rows ✗.\n- (B) distinct: 1 row ✗.\n- (C) S1 $=\\{1\\}$, join: 2 rows ✓."
+          "body": "Let R have the value $1$ twice and S also twice. The nested query gives $2$ rows."
+        },
+        {
+          "title": "The options",
+          "body": "(A) pairs every row with every match: $4$ rows. (B) removes all duplicates: $1$ row. (C) first makes S free of duplicates: $2$ rows, the same."
+        },
+        {
+          "title": "Answer",
+          "body": "Option (C)."
         }
       ],
       "answer": {
@@ -4346,12 +4554,16 @@
       ],
       "steps": [
         {
-          "title": "Module busy time vs bus time",
-          "body": "A module is busy $100+500=600$ ns per store. Issuing stores to modules $0,1,\\ldots,7$ in rotation, one every 100 ns, a module is reused after $8\\times100=800\\ \\text{ns}\\ge600$ ns — never a conflict."
+          "title": "Times",
+          "body": "A store uses the bus for $100$ ns. The module itself is busy for $100 + 500 = 600$ ns."
         },
         {
-          "title": "Rate",
-          "body": "So a new store can start every 100 ns. In $1\\ \\text{ms}=10^{6}$ ns: $10^{6}/100=10^{4}=10000$ stores."
+          "title": "Use the modules in turn",
+          "body": "A new store can start every $100$ ns, each time in another module. After $8 \\times 100 = 800$ ns the first module is used again, and it has been free since $600$ ns."
+        },
+        {
+          "title": "So the bus is the limit",
+          "body": "$\\dfrac{10^6 \\text{ ns}}{100 \\text{ ns}} = 10000$ stores in one millisecond."
         }
       ],
       "answer": {

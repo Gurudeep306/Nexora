@@ -326,6 +326,7 @@ SOLUTIONS["cse-2025-2-cs-5"] = {
     "steps": [
         {"title": "Option A", "body": "P(0) and P(x) ⇒ P(x + 1): every n is reached from 0 in n steps, so ∀x P(x). True for every P."},
         {"title": "B, C, D fail", "body": "B: P = {0}. C: P = {0, …, 1000}. D: P = {1000, 1001, …}. Each meets its hypothesis but not ∀x P(x)."},
+        {"title": "Conclude", "body": "Option A is the principle of mathematical induction: a base case at $0$ and a step that goes up reach every natural number. The other three leave some numbers unreached. The answer is option (A)."},
     ],
     "answer": {"value": "A", "choice": ["A"], "matchesKey": True},
     "optionAnalysis": [
