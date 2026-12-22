@@ -22,7 +22,7 @@ it breaks. If you cannot, open it: you land on the trick, beside its example.
 
 | Lesson | The fast way |
 |:--|:--|
-| Strings languages | [Read set notation with small numbers](lesson:strings-languages#read-sets) |
+| Strings | [Read set notation with small numbers](lesson:strings-languages#read-sets) |
 |   | [Two blocks of letters: multiply](lesson:strings-languages#two-blocks) |
 |   | [Write 0 and 1](lesson:strings-languages#zero-one) |
 |   | [Break the claim with one short string](lesson:strings-languages#take-shortest) |
@@ -110,10 +110,10 @@ it breaks. If you cannot, open it: you land on the trick, beside its example.
 |   | [Count the runs](lesson:regex#trick-runs) |
 |   | [Know the count per length](lesson:regex#trick-per-length) |
 |   | [Blocks of one size: use a power](lesson:regex#trick-same-length) |
-| Regex to automaton | [Count without drawing](lesson:regex-to-automaton#trick-state-sum) |
+| Regex to DFA | [Count without drawing](lesson:regex-to-automaton#trick-state-sum) |
 |   | [Look at the start state first](lesson:regex-to-automaton#trick-start) |
 |   | [The shortest string gives a lower limit](lesson:regex-to-automaton#trick-lower) |
-| Automaton to regex | [One formula for two states](lesson:automaton-to-regex#trick-two-states) |
+| DFA to regex | [One formula for two states](lesson:automaton-to-regex#trick-two-states) |
 |   | [Forbid a run of one symbol](lesson:automaton-to-regex#trick-short-runs) |
 |   | [Put the option into the equation](lesson:automaton-to-regex#trick-put-in) |
 |   | [Powers of 2: only the last bits count](lesson:automaton-to-regex#trick-last-bits) |
@@ -142,7 +142,7 @@ it breaks. If you cannot, open it: you land on the trick, beside its example.
 |   | [Take the largest option](lesson:pumping-lemma#trick-largest) |
 |   | [Strike out “satisfies, so”](lesson:pumping-lemma#trick-one-way) |
 |   | [Cross out useless states](lesson:pumping-lemma#trick-cross-out) |
-| Myhill nerode | [Count lists of endings](lesson:myhill-nerode#trick-endings) |
+| Myhill–Nerode | [Count lists of endings](lesson:myhill-nerode#trick-endings) |
 |   | [Finish the shorter one](lesson:myhill-nerode#trick-mn) |
 | Regular shortcuts | [Try a*b* first](lesson:regular-shortcuts#trick-sieve) |
 |   | [Take A and its complement](lesson:regular-shortcuts#trick-pair) |
@@ -229,7 +229,7 @@ it breaks. If you cannot, open it: you land on the trick, beside its example.
 |   | [Count the memories without a limit](lesson:tm-variants#trick-memories) |
 |   | [D or N matters only for the PDA](lesson:tm-variants#trick-dn) |
 |   | [No pencil, or no way back: regular](lesson:tm-variants#trick-pencil) |
-| Decidable recognisable | [Wait for a yes on each side](lesson:decidable-recognisable#trick-wait) |
+| Decidable or RE | [Wait for a yes on each side](lesson:decidable-recognisable#trick-wait) |
 |   | [Look for the hidden bar](lesson:decidable-recognisable#trick-bar) |
 |   | [Larger class, three dangers](lesson:decidable-recognisable#trick-dangers) |
 |   | [Ask when you may stop waiting](lesson:decidable-recognisable#trick-stop) |
