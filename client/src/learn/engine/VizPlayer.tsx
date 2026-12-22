@@ -4,6 +4,7 @@ import { cn } from '@/lib/utils'
 import { parsed } from './code'
 import { CodeLines, FramePlayer } from './FramePlayer'
 import { LANGS, type Algorithm, type Frame, type Inputs, type Lang } from './types'
+import type { PlLang } from '../content/languages/langs'
 import { whatIfInputs } from '@/voice/scene/resolve'
 import type { WhatIf } from '@/voice/scene/parse'
 import { MirrorRun } from '@/voice/mirror/MirrorRun'
@@ -45,8 +46,7 @@ function parseInputs(algo: Algorithm, raw: Record<string, string>): { inputs?: I
   return { inputs: out }
 }
 
-export function CodePanel({ algo, lang, step }: { algo: Algorithm; lang: Lang; step: string }) {
-  const src = algo.code[lang] ?? algo.code.pseudo ?? ''
+export function CodePanel({ algo, lang, step, src = algo.code[lang as Lang] ?? algo.code.pseudo ?? '' }: { algo: Algorithm; lang: Lang | PlLang; step: string; src?: string }) {
   const { lines, steps } = parsed(src)
   // Named after its animation: a lesson with several players must not have several regions all called "Code".
   return <CodeLines lines={lines} hot={new Set(steps.get(step) ?? [])} lang={lang} layoutKey={algo.id} label={`Code: ${algo.title}`} />
@@ -64,28 +64,33 @@ export function VizPlayer({
   className,
   initial,
   syncTo,
+  own,
 }: {
   algo: Algorithm
   className?: string
   initial?: Record<string, string>
   /** Scroll-sync: a position 0–1 through the steps, set by the text beside the figure (null: off). */
   syncTo?: number | null
+  /** The languages course: the reader's language and this animation's code in it. The steps are recorded for that language, and there are no code tabs. */
+  own?: { lang: PlLang; code: string; words: Record<string, string> }
 }) {
   const defaults = useMemo(() => Object.fromEntries(algo.inputs.map((f) => [f.name, initial?.[f.name] ?? f.default])), [algo, initial])
   const [draft, setDraft] = useState<Record<string, string>>(defaults)
   const [applied, setApplied] = useState<Record<string, string>>(defaults)
   const [lang, setLangState] = useState<Lang>(readLang)
 
+  const ownLang = own?.lang
+  const words = own?.words
   const parsedInputs = useMemo(() => parseInputs(algo, applied).inputs ?? null, [algo, applied])
   const { frames, error } = useMemo((): { frames: Frame[]; error?: string } => {
     const p = parseInputs(algo, applied)
     if (!p.inputs) return { frames: [], error: p.error }
     try {
-      return { frames: algo.run(p.inputs) }
+      return { frames: algo.run(p.inputs, ownLang, words) }
     } catch (e) {
       return { frames: [], error: e instanceof Error ? e.message : 'Could not run this input.' }
     }
-  }, [algo, applied])
+  }, [algo, applied, ownLang, words])
 
   const setLang = (l: Lang) => {
     setLangState(l)
@@ -99,7 +104,7 @@ export function VizPlayer({
 
   const header = (
     <form
-      className="mt-3 flex flex-wrap items-end gap-2"
+      className={cn('flex flex-wrap items-end gap-2', own ? 'mb-3' : 'mt-3')}
       onSubmit={(e) => {
         e.preventDefault()
         setApplied({ ...draft })
@@ -141,7 +146,7 @@ export function VizPlayer({
     </form>
   )
 
-  const codeTabs = (
+  const codeTabs = own ? undefined : (
     <div className="viz-tabs flex min-w-0 gap-0.5 overflow-x-auto rounded-lg p-0.5 [scrollbar-width:none]">
       {LANGS.filter((l) => algo.code[l.id]).map((l) => (
         <button
@@ -164,14 +169,22 @@ export function VizPlayer({
       blurb={algo.blurb}
       frames={frames}
       error={error}
-      header={header}
+      header={own ? undefined : header}
+      compact={!!own}
       codeTabs={codeTabs}
-      code={(frame) => <CodePanel algo={algo} lang={codeLang} step={frame?.step ?? ''} />}
+      code={(frame) => <CodePanel algo={algo} lang={own?.lang ?? codeLang} step={frame?.step ?? ''} src={own?.code} />}
       legend={algo.legend}
       resetKey={applied}
       syncTo={syncTo}
       className={className}
-      after={frames.length ? <MirrorRun sceneId={algo.id} title={algo.title} inputs={parsedInputs} frames={frames} /> : undefined}
+      after={
+        frames.length || (own && algo.inputs.length) ? (
+          <>
+            {own && algo.inputs.length > 0 && header}
+            {frames.length > 0 && <MirrorRun sceneId={algo.id} title={algo.title} inputs={parsedInputs} frames={frames} />}
+          </>
+        ) : undefined
+      }
       onWhatIf={(input: WhatIf) => {
         const r = whatIfInputs(algo.inputs, applied, input)
         if ('error' in r) return r
@@ -179,7 +192,7 @@ export function VizPlayer({
         const p = parseInputs(algo, r.raw)
         if (!p.inputs) return { error: `That input doesn’t work here — ${p.error}` }
         try {
-          if (!algo.run(p.inputs).length) return { error: 'That input gives nothing to show.' }
+          if (!algo.run(p.inputs, ownLang, words).length) return { error: 'That input gives nothing to show.' }
         } catch (e) {
           return { error: `That input doesn’t work here — ${e instanceof Error ? e.message : 'it can’t run'}` }
         }

@@ -24,7 +24,7 @@ Types: `learn/types.ts` (what a page writes) and `pack.ts` (what a language writ
 
 | Beat | In `pages.ts` | In `in/<language>.ts` |
 |---|---|---|
-| Watch | `{ t: 'viz', algo, caption? }` | `animations[algo]`: code tagged `@step` |
+| Watch | `{ t: 'viz', algo, caption? }` | `animations[algo]`: code tagged `@step`, or `{ code, words }` when the drawing shows code itself (`run(inputs, lang, words)`) |
 | Syntax | `{ t: 'syntax', id }` | `syntax[id]`: text, or `[text, job]` with a job of at most 12 words |
 | Switch | `{ t: 'bridge', id, rows: [{ id, name }] }` | `bridge[id]`: the code, and a cell per row |
 | Predict | `{ t: 'lab', id, title, ask }` | `labs[id]`: `code`, `out`; `ask` where this language's answer differs |
