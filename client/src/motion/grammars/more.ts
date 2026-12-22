@@ -51,10 +51,14 @@ export function nestFrames(g: Grammar, counts: number[], relation: { left: strin
     })
     // A waiting variable stands over the places it still has to fill.
     const waiting = [tree, ...done.flatMap((x) => x.kids!)].filter((x) => isVar(x.sym) && !done.includes(x))
-    for (const v of waiting) {
+    let free = -Infinity
+    for (const v of waiting.sort((a, b) => all.indexOf(leaves(a)[0]) - all.indexOf(leaves(b)[0]))) {
       const own = under(v)
       const before = [...placed].filter((i) => !own.length && i < firstAfter(v)).length
-      const x = own.length ? (row.x(own[0]) + row.x(own[own.length - 1])) / 2 : row.x(before) - row.step / 2
+      const wish = own.length ? (row.x(own[0]) + row.x(own[own.length - 1])) / 2 : row.x(before) - row.step / 2
+      // Two empty variables would stand in one place.
+      const x = Math.max(wish, free)
+      free = x + 34
       pieces.push({ id: `v${v.id}`, kind: 'var', x, y: y + 48, w: 28, h: 28, text: v.sym, mono: true, tone: v === steps[n] ? 'now' : undefined, from: upOf.get(v.id) })
       for (const i of own.length > 1 ? [own[0], own[own.length - 1]] : own) lines.push({ id: `w${v.id}.${i}`, a: `v${v.id}`, b: [row.x(i), y + 16], tone: 'quiet', dashed: true })
     }
@@ -306,6 +310,6 @@ export function heightFrames(h: number, thin: boolean): GrammarFrame[] {
       scene: scene(k),
     })
   }
-  out.push({ title: thin ? 'The shortest string for this height' : 'The longest string for this height', text: thin ? 'Every level adds one symbol.' : `${cap(num(h - 1))} ${h === 2 ? 'level doubles' : 'levels double'}, and the last one only writes.`, result: thin ? `Height ${h}: at least ${plural(total, 'symbol')}.` : `Height ${h}: at most 2^${h - 1} = ${plural(total, 'symbol')}.`, verdict: 'accept', scene: scene(h, true) })
+  out.push({ title: thin ? 'The shortest string for this height' : 'The longest string for this height', text: thin ? 'Every level adds one symbol.' : `${cap(num(h - 1))} ${h === 2 ? 'level doubles' : 'levels double'}, and the last one only writes.`, result: thin ? `Height ${h}: at least ${plural(total, 'symbol')}.` : `Height ${h}: at most 2${"⁰¹²³"[h - 1]} = ${plural(total, 'symbol')}.`, verdict: 'accept', scene: scene(h, true) })
   return out
 }

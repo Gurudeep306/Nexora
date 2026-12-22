@@ -37,12 +37,12 @@ finish” first. In the other order B would survive.
 ::::example{#ex-dead-end view="row" level="easy" title="A variable that never ends" adds="a variable that never ends" depth="quick"}
 Remove the useless rules from `S → aA |⁠ b`, `A → aA`.
 
-:::step{why="Which variables can become a string?"}
-S, over `b`. A always keeps an A.
+:::step{why="S has b. A always leaves another A."}
+Only S can become a string.
 :::
 
-:::step{why="Drop every rule with A."}
-`S → aA` and `A → aA` go.
+:::step{why="Every rule with A is useless."}
+Drop `S → aA` and `A → aA`.
 :::
 
 :::answer
@@ -56,16 +56,16 @@ S, over `b`. A always keeps an A.
 ::::example{#ex-order view="row" level="medium" title="The order of the two tests" adds="why the order of the two tests matters" depth="quick"}
 `S → AB |⁠ a`, `A → b`, `B → bB`. Which rules are left after both tests?
 
-:::step{why="First: who can become a string?"}
-S and A. B never ends, so `S → AB` goes.
+:::step{why="B always leaves another B."}
+Ending first: S and A can end, B cannot. Drop `S → AB` and `B → bB`.
 :::
 
-:::step{why="Then: who can be reached from S?"}
-Only S. Now A is out of reach, so `A → b` goes.
+:::step{why="The only rule that called A has just gone."}
+Then reaching: A is out of reach. Drop `A → b`.
 :::
 
-:::step{why="Try the other order."}
-A is reached by `AB` first and stays. Then `AB` goes, and `A → b` is left over.
+:::step{why="A is still reached through AB when you test for reaching."}
+In the other order `A → b` is left over.
 :::
 
 :::answer
@@ -79,12 +79,12 @@ A is reached by `AB` first and stays. Then `AB` goes, and `A → b` is left ov
 ::::example{#ex-count-useful view="row" level="gate" title="How many variables are useful?" adds="both tests on a larger grammar" depth="quick"}
 `S → AC |⁠ bB`, `A → aA |⁠ b`, `B → bB |⁠ CB`, `C → c |⁠ BA`, `D → AS |⁠ d`. How many of the 5 variables are useful?
 
-:::step{why="Who can become a string?"}
-A by `b`, C by `c`, D by `d`, then S by `AC`. B always keeps a B.
+:::step{why="b, c and d end three of them, and S has AC. Every rule of B holds B again."}
+A, C, D and S can end. B cannot.
 :::
 
-:::step{why="Drop the rules with B, then start from S."}
-S reaches A and C. Nothing leads to D.
+:::step{why="S → bB has gone, and no rule calls D."}
+From S you reach A and C, but not D.
 :::
 
 :::answer
@@ -138,12 +138,12 @@ except ε. Say so in the answer.
 ::::example{#ex-start-empty view="row" level="easy" title="The empty string is lost" adds="the start symbol itself vanishes" depth="quick"}
 Remove the ε-rule from `S → aSb |⁠ ε`. Is the language the same?
 
-:::step{why="S can vanish, so write the rule with and without S."}
-`S → aSb |⁠ ab`
+:::step{why="S can vanish, so the rule is written with S and without it."}
+`S → aSb` gives `S → aSb |⁠ ab`.
 :::
 
-:::step{why="Compare the shortest strings."}
-The old grammar makes ε. The new one cannot.
+:::step{why="The shortest string of the new grammar is ab."}
+ε is lost.
 :::
 
 :::answer
@@ -157,11 +157,11 @@ Everything stays **except ε**. To keep it, add a new start: `T → S |⁠ �
 ::::example{#ex-all-vanish view="row" level="medium" title="All three can vanish" adds="a right side where everything can vanish" depth="quick"}
 `S → ABC`, `A → a |⁠ ε`, `B → b |⁠ ε`, `C → c |⁠ ε`. How many right sides has S after the ε-rules are removed?
 
-:::step{why="Each variable stays or goes."}
+:::step{why="Each of the three variables stays or goes."}
 $2 \cdot 2 \cdot 2 = 8$ versions.
 :::
 
-:::step{why="The empty version is not allowed."}
+:::step{why="The version without any variable would be a new ε-rule."}
 $8 - 1 = 7$
 :::
 
@@ -176,16 +176,16 @@ $8 - 1 = 7$
 ::::example{#ex-unit-chain view="row" level="medium" title="A chain of unit rules" adds="unit rules that go in a circle" depth="quick"}
 Remove the unit rules from `S → A |⁠ ab`, `A → B |⁠ a`, `B → A |⁠ bb`.
 
-:::step{why="Whom can S reach by unit rules alone?"}
-S, A and B.
+:::step{why="S → A and A → B."}
+S reaches A and B by unit rules alone.
 :::
 
-:::step{why="Give S all their right sides that are not single variables."}
-`ab`, `a`, `bb`
+:::step{why="Copy every right side that is not a single variable."}
+S gets `ab`, `a` and `bb`.
 :::
 
-:::step{why="A and B reach each other."}
-Both get `a` and `bb`.
+:::step{why="They reach each other, so they are the same."}
+A and B both get `a` and `bb`.
 :::
 
 :::answer
@@ -199,12 +199,12 @@ Both get `a` and `bb`.
 ::::example{#ex-new-units view="row" level="gate" title="Removing ε makes new unit rules" adds="why ε-rules go before unit rules" depth="quick"}
 `S → AB`, `A → aA |⁠ ε`, `B → bB |⁠ b`. What is left after ε-rules, then unit rules?
 
-:::step{why="A can vanish."}
-`S → AB |⁠ B`, `A → aA |⁠ a`
+:::step{why="A can vanish, in both rules that hold it."}
+ε-rules: `S → AB |⁠ B`, `A → aA |⁠ a`
 :::
 
-:::step{why="`S → B` is a new unit rule."}
-S takes over `bB` and `b`.
+:::step{why="S → B is new. It came from the first stage."}
+Unit rules: S takes over `bB` and `b`.
 :::
 
 :::answer
@@ -262,12 +262,12 @@ $2n - 1$ is always **odd**. Strike out every even option before you calculate.
 ::::example{#ex-five view="row" level="easy" title="Count both kinds of rule" adds="splitting the steps into two kinds" depth="quick"}
 In CNF, how many steps make a string of length 5? How many of them use a rule `A → BC`?
 
-:::step{why="Each terminal needs one step `A → a`."}
-5 steps.
+:::step{why="Each terminal needs one."}
+5 steps use `A → a`.
 :::
 
-:::step{why="Each step `A → BC` adds one variable. From 1 variable to 5."}
-4 steps.
+:::step{why="Each adds one variable, and it takes 5 variables to write 5 terminals."}
+4 steps use `A → BC`.
 :::
 
 :::answer
@@ -281,11 +281,11 @@ In CNF, how many steps make a string of length 5? How many of them use a rule `A
 ::::example{#ex-nodes view="row" level="medium" title="Count the nodes" adds="nodes of the tree instead of steps" depth="quick"}
 How many nodes has the parse tree of a string of length $n$ in CNF?
 
-:::step{why="One node for each step: a variable that is replaced."}
+:::step{why="One for each step: every step replaces one variable."}
 $2n - 1$ variable nodes.
 :::
 
-:::step{why="One leaf for each symbol."}
+:::step{why="One for each symbol of the string."}
 $n$ leaves.
 :::
 
@@ -300,16 +300,12 @@ $3n - 1$ nodes. For $n = 4$ that is 11.
 ::::example{#ex-three-at-once view="row" level="gate" title="Not CNF, the same idea" adds="the same count for a form that is not CNF" depth="quick"}
 `S → SSS |⁠ a`. How many steps make a string of 9 a's?
 
-:::step{why="Each use of `SSS` turns one S into three."}
-2 more S each time.
+:::step{why="Each adds two S's. From 1 to 9 is 8 more."}
+4 steps use `S → SSS`.
 :::
 
-:::step{why="From 1 S to 9."}
-4 steps.
-:::
-
-:::step{why="Then 9 steps `S → a`."}
-$4 + 9 = 13$
+:::step{why="Every S becomes one a."}
+9 steps use `S → a`.
 :::
 
 :::answer
@@ -365,16 +361,12 @@ Go up to the next power of 2. Its exponent, **plus 1** for the last step, is the
 ::::example{#ex-longest view="row" level="easy" title="The longest string for a height" adds="the longest and the shortest string for one height" depth="quick"}
 A CNF parse tree has height 4. How long can its string be? How short?
 
-:::step{why="The last step on every path writes a terminal."}
-3 levels are left for doubling.
+:::step{why="The last step on every path writes a terminal, so 3 levels are left for doubling."}
+Longest: $2^3 = 8$.
 :::
 
-:::step{why="Longest: every variable splits on all 3 levels."}
-$2^3 = 8$
-:::
-
-:::step{why="Shortest: only one path is long."}
-One new leaf for each level: 4.
+:::step{why="Only one path is long. Each of its 3 splits adds one more symbol to the first."}
+Shortest: 4.
 :::
 
 :::answer
@@ -388,12 +380,12 @@ Between **4** and **8** symbols. In general from $h$ to $2^{h-1}$.
 ::::example{#ex-nine view="row" level="medium" title="The smallest height for 9 symbols" adds="one symbol more than a power of 2" depth="quick"}
 What is the smallest height of a CNF parse tree for a string of length 9?
 
-:::step{why="Height $h$ carries at most $2^{h-1}$ symbols."}
-$h = 4$ gives 8: one too few.
+:::step{why="A tree of height h carries at most 2ʰ⁻¹ symbols: here 8."}
+Height 4 is not enough.
 :::
 
-:::step{why="Take the next one."}
-$h = 5$ gives 16, so 9 fits.
+:::step{why="It carries up to 16, so 9 fit."}
+Height 5 is.
 :::
 
 :::answer
@@ -407,12 +399,16 @@ $h = 5$ gives 16, so 9 fits.
 ::::example{#ex-repeat view="row" level="gate" title="When must a variable repeat?" adds="the link to the pumping lemma" depth="quick"}
 A CNF grammar has 3 variables. From which length on must some path of the parse tree hold a variable twice?
 
-:::step{why="A path of height $h$ holds $h$ variables."}
-With 4 of them one is there twice.
+:::step{why="There are only 3 different ones, so one of them comes twice."}
+A path must hold 4 variables.
 :::
 
-:::step{why="Height 3 carries at most $2^2 = 4$ symbols."}
-So 5 symbols need height 4 or more.
+:::step{why="A path of height h holds h variables."}
+So the height must be at least 4.
+:::
+
+:::step{why="Height 3 carries at most 2² = 4 symbols."}
+5 symbols force that.
 :::
 
 :::answer
@@ -478,11 +474,11 @@ a pushdown automaton.
 ::::example{#ex-ab view="row" level="easy" title="Convert the best-known grammar" adds="terminals inside longer rules" depth="quick"}
 Convert `S → aSb |⁠ ab` to CNF. How many rules are there?
 
-:::step{why="Give each terminal a variable."}
-`A → a`, `B → b`, so `S → ASB |⁠ AB`
+:::step{why="A terminal may stand only alone, so each gets a variable."}
+`S → ASB |⁠ AB`, `A → a`, `B → b`
 :::
 
-:::step{why="Cut the three symbols."}
+:::step{why="Three variables are cut into two pairs."}
 `S → AX`, `X → SB`
 :::
 
@@ -497,16 +493,16 @@ Convert `S → aSb |⁠ ab` to CNF. How many rules are there?
 ::::example{#ex-full view="row" level="medium" title="All the stages in order" adds="all stages in one conversion" depth="quick"}
 Convert `S → aAb`, `A → cA |⁠ ε` to CNF.
 
-:::step{why="ε-rules first."}
-`S → aAb |⁠ ab`, `A → cA |⁠ c`
+:::step{why="A can vanish. There are no unit rules after this."}
+ε-rules: `S → aAb |⁠ ab`, `A → cA |⁠ c`
 :::
 
-:::step{why="No unit rules here. Give the terminals variables inside longer rules only."}
-`A → c` may stay as it is.
+:::step{why="Only a terminal in a longer rule needs a variable."}
+Terminals: X for a, Z for b, C for c. `A → c` stays.
 :::
 
-:::step{why="Cut `S → aAb`."}
-`S → XY`, `Y → AZ`
+:::step{why="XAZ has three symbols."}
+Cut: `S → XY`, `Y → AZ`
 :::
 
 :::answer
@@ -520,12 +516,12 @@ Convert `S → aAb`, `A → cA |⁠ ε` to CNF.
 ::::example{#ex-gnf view="row" level="gate" title="Left recursion to Greibach form" adds="from left recursion to a terminal at the front" depth="quick"}
 Bring `S → Sa |⁠ b` to Greibach normal form.
 
-:::step{why="Greibach form needs a terminal at the **front**. Read the language first."}
-`b` and then any number of a's: $ba^*$.
+:::step{why="The b is written last, but it stands in front."}
+Read the language: $ba^*$.
 :::
 
-:::step{why="Write the b first, then the a's."}
-`S → bA |⁠ b`, `A → aA |⁠ a`
+:::step{why="In Greibach form each rule starts with a terminal."}
+Write the b first: `S → bA |⁠ b`, `A → aA |⁠ a`
 :::
 
 :::answer
@@ -579,12 +575,12 @@ Do not list strings. Find one variable that comes back to itself with a symbol b
 ::::example{#ex-self view="row" level="easy" title="A loop that writes nothing" adds="a loop that adds nothing" depth="quick"}
 Is the language of `S → S |⁠ aA`, `A → a |⁠ b` infinite?
 
-:::step{why="S leads back to S."}
-But the rule `S → S` adds no symbol.
+:::step{why="No symbol is written on the way."}
+`S → S` leads back, but adds nothing.
 :::
 
-:::step{why="No other way back exists."}
-A only ends.
+:::step{why="S calls A, and A only ends."}
+There is no other way back.
 :::
 
 :::answer
@@ -598,12 +594,12 @@ A only ends.
 ::::example{#ex-count-finite view="row" level="medium" title="How many strings?" adds="counting strings that are made twice" depth="quick"}
 `S → AB |⁠ b`, `A → a |⁠ ab`, `B → b |⁠ bb`. How many strings are in the language?
 
-:::step{why="No variable leads back."}
-Finite. Multiply the choices: $2 \cdot 2 = 4$ from `AB`, 1 from `b`.
+:::step{why="No variable leads back to itself. AB gives 4 ways, b one."}
+The language is finite, with $2 \cdot 2 + 1 = 5$ ways to derive a string.
 :::
 
-:::step{why="Look for equal strings."}
-`a`·`bb` and `ab`·`b` are both `abb`.
+:::step{why="a·bb and ab·b are the same string."}
+Two of the ways give `abb`.
 :::
 
 :::answer
@@ -617,12 +613,16 @@ Finite. Multiply the choices: $2 \cdot 2 = 4$ from `AB`, 1 from `b`.
 ::::example{#ex-hidden-dead view="row" level="gate" title="A loop that does not count" adds="a loop that useless rules make harmless" depth="quick"}
 `S → aAb |⁠ c`, `A → SB`, `B → bB`. Empty, finite or infinite?
 
-:::step{why="Before looking for loops, drop the useless rules."}
-B never ends, so `A → SB` goes. Then A never ends, so `S → aAb` goes.
+:::step{why="Every rule of B holds B again."}
+B never ends, so `A → SB` goes.
 :::
 
-:::step{why="What is left?"}
-`S → c`
+:::step{why="A has no rule left."}
+Then `S → aAb` goes too.
+:::
+
+:::step{why="The loop S, A, S has disappeared with the useless rules."}
+Only `S → c` is left.
 :::
 
 :::answer

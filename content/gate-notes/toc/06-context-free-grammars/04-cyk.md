@@ -40,12 +40,12 @@ another variable, and that variable may be the one a higher cell needs.
 ::::example{#ex-count-cells view="row" level="easy" title="How many cells, how many cuts?" adds="counting cells and cuts" depth="quick"}
 How many cells has the table for a string of length 5? How many cuts are tried for the top cell?
 
-:::step{why="One row for each length: 5 pieces of length 1, 4 of length 2, …"}
-$5 + 4 + 3 + 2 + 1 = 15$
+:::step{why="There are 5 pieces of length 1, 4 of length 2, and so on."}
+$5 + 4 + 3 + 2 + 1 = 15$ cells.
 :::
 
 :::step{why="The whole string can be cut after 1, 2, 3 or 4 symbols."}
-4 cuts.
+4 cuts for the top cell.
 :::
 
 :::answer
@@ -59,12 +59,12 @@ $5 + 4 + 3 + 2 + 1 = 15$
 ::::example{#ex-other-pieces view="row" level="medium" title="The table answers more questions" adds="reading the answer for every piece" depth="quick"}
 `S → AB |⁠ AX`, `X → SB`, `A → a`, `B → b`, string `aabb`. The table is filled. Which **pieces** of the string are in the language too?
 
-:::step{why="Every cell belongs to one piece."}
-A piece is in the language when S is in its cell.
+:::step{why="Each cell belongs to one piece, and S in it means that S makes that piece."}
+Look for S in the table.
 :::
 
-:::step{why="Look for S."}
-In the cell of `ab` in the middle, and at the top.
+:::step{why="No other piece has equal numbers of a's and b's."}
+It stands in the cell of `ab`, and at the top.
 :::
 
 :::answer
@@ -78,16 +78,16 @@ In the cell of `ab` in the middle, and at the top.
 ::::example{#ex-not-start view="row" level="gate" title="The top cell is full, and still no" adds="a full top cell without S" depth="quick"}
 `S → AB`, `A → BA |⁠ a`, `B → b`. Is `bba` generated?
 
-:::step{why="Bottom row."}
-B, B, A
+:::step{why="B → b and A → a."}
+Bottom row: B, B, A.
 :::
 
-:::step{why="Length 2."}
-`bb`: nothing. `ba`: A by `A → BA`.
+:::step{why="BB is no right side. BA is one, of A."}
+`bb`: nothing. `ba`: A.
 :::
 
-:::step{why="Top cell: cut b·ba."}
-B and A give **A**.
+:::step{why="The cut b·ba gives BA. The cut bb·a gives nothing."}
+Top cell: A.
 :::
 
 :::answer
@@ -142,12 +142,12 @@ Look at the bottom rows first. If a piece has no variable, **skip** every cut th
 ::::example{#ex-two-in-one view="row" level="easy" title="Two variables in one cell" adds="cells with more than one variable" depth="quick"}
 `S → AB |⁠ a`, `A → a`, `B → AS |⁠ b`. What is in the table for `aa`?
 
-:::step{why="Both S and A write an a."}
-Bottom cells: {S, A} and {S, A}.
+:::step{why="Both have a rule for a."}
+Both bottom cells hold S and A.
 :::
 
-:::step{why="Try **every** pair, left from the first cell, right from the second."}
-SS, SA, AS, AA. Only AS is a right side.
+:::step{why="Every variable on the left goes with every variable on the right. Only AS is a right side."}
+Try SS, SA, AS and AA for the top cell.
 :::
 
 :::answer
@@ -164,20 +164,20 @@ Top cell: {B}. So `aa` is not generated, but `B` could use it in a longer string
 :::machine{#mv-try spec="toc-06-ex-try" depth="quick"}
 :::
 
-:::step{why="Bottom row."}
-A, A, B, B
+:::step{why="A → a and B → b."}
+Bottom row: A, A, B, B.
 :::
 
-:::step{why="Length 2."}
-`aa`: nothing. `ab`: S. `bb`: nothing.
+:::step{why="AB is a right side of S. AA and BB are not."}
+Length 2: nothing, S, nothing.
 :::
 
-:::step{why="Length 3."}
-`aab`: nothing. `abb`: S·b gives B.
+:::step{why="The cut ab·b gives SB."}
+Length 3: nothing, then B for `abb`.
 :::
 
-:::step{why="Top: a·abb."}
-A and B give S.
+:::step{why="The cut a·abb gives AB."}
+Top cell: S.
 :::
 
 :::answer
@@ -188,16 +188,16 @@ S is at the top: `aabb` is generated.
 ::::example{#ex-two-cuts view="row" level="gate" title="The same variable by two cuts" adds="what the table says about ambiguity" depth="quick"}
 `S → SS |⁠ a`. What does the table for `aaa` say about ambiguity?
 
-:::step{why="Length 2."}
-S by a·a, in both cells.
+:::step{why="The pair is SS."}
+Both cells of length 2 hold S.
 :::
 
-:::step{why="Top cell, cut a·aa."}
-S and S give S.
+:::step{why="S and S again."}
+The cut a·aa gives S.
 :::
 
-:::step{why="Top cell, cut aa·a."}
-S and S give S again.
+:::step{why="So the top cell is reached in two ways."}
+The cut aa·a gives S too.
 :::
 
 :::answer

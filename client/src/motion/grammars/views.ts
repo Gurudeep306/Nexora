@@ -301,10 +301,11 @@ export function chargeFrames(g: Grammar, word: string[]): GrammarFrame[] {
     })
     const y2 = y + 68
     pieces.push({ id: 'lab', kind: 'text', x: 0, y: y2, w: 0, h: 0, text: 'Wrote nothing:', anchor: 'start', tone: 'quiet' })
+    const each = Math.floor((width - 146) / 34) + 1
     silent.forEach((s, k) => {
-      if (s < n) pieces.push({ id: `q${s}`, kind: 'chip', x: 132 + k * 34, y: y2, w: 28, h: 26, text: String(s + 1), mono: true, tone: s === n - 1 && !end ? 'hot' : undefined })
+      if (s < n) pieces.push({ id: `q${s}`, kind: 'chip', x: 132 + (k % each) * 34, y: y2 + Math.floor(k / each) * 32, w: 28, h: 26, text: String(s + 1), mono: true, tone: s === n - 1 && !end ? 'hot' : undefined })
     })
-    return { w: width, h: y2 + 16, pieces, lines }
+    return { w: width, h: y2 + 16 + 32 * Math.max(0, Math.ceil(silent.length / each) - 1), pieces, lines }
   }
   const out: GrammarFrame[] = [{ title: 'Number the steps', text: 'Under each symbol goes the number of the step that wrote it. Steps that write nothing go in the bottom row.', rules: ruleRows(g), scene: scene(0) }]
   steps.forEach((s, i) => {
