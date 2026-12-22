@@ -216,7 +216,7 @@ long long total_wait(long long *d, int n) {
       t: 'viz',
       algo: 'gr-lateness',
       caption: 'Jobs run one after another by deadline. A job\'s finishing cell is marked as a fault when it ends past its deadline.',
-      ask: [{ at: 'sort', q: 'gr-q-lateness-predict' }],
+      ask: [{ at: 'run', nth: 1, q: 'gr-q-lateness-predict' }],
     },
     {
       t: 'md',
@@ -475,7 +475,7 @@ export const jumpsGas: Page = {
       t: 'viz',
       algo: 'gr-gas',
       caption: 'Each box is gas − cost. A negative tank rules out every station since the last start.',
-      ask: [{ at: 'init', q: 'gr-q-gas-start' }],
+      ask: [{ at: 'drive', nth: 1, q: 'gr-q-gas-start' }],
     },
     { t: 'check', ids: ['gr-q-reach-prefix', 'gr-q-jumps-bfs', 'gr-q-gas-total', 'gr-q-gas-skip', 'gr-q-jump-fill'] },
     {
