@@ -29,6 +29,7 @@ Types: `learn/types.ts` (what a page writes) and `pack.ts` (what a language writ
 | Switch | `{ t: 'bridge', id, rows: [{ id, name }] }` | `bridge[id]`: the code, and a cell per row |
 | Predict | `{ t: 'lab', id, title, ask }` | `labs[id]`: `code`, `out`; `ask` where this language's answer differs |
 | Break | `{ t: 'breakit', id, title }` | `breaks[id]`: the mistake, the real message, why, the fix |
+| Project | `{ t: 'project', id, title, say? }` | `projects[id]`: `files` and `run`, a program of several files |
 | Arrange | `{ t: 'arrange', id, title, goal }` | `arrange[id]`: lines in the right order, blanks as `{{right\|wrong}}` |
 | Make | `{ t: 'make', id, title, task, tests, hints }` | `makes[id].starter`, and `solutions/<language>.ts` |
 | Deeper | `{ t: 'deeper', title, blocks }` | |
@@ -42,6 +43,14 @@ Types: `learn/types.ts` (what a page writes) and `pack.ts` (what a language writ
 - **A task with no input**: `tests: [{ input: '', output: '…' }]`. Where spaces matter, `exact: true`.
 - **A door to a track chapter**: `{ t: 'door', topic: 'pl-rust-ownership', langs: ['rust'], say }`, hidden until that
   chapter is written.
+
+- **A program of several files** (`project`): `files` are the tabs, `run` the commands with everything they say. The
+  checker writes the files into an empty folder and runs each command there, with no network and no shell: `gcc`, `g++`,
+  `javac`, `java`, `python3`, `node`, `go`, `rustc`, or the program just built (`./shop`). `fails: true` for one that must end
+  with an error. Write `…` for what changes from run to run (`Ran 3 tests in …s`); a line of only `…` stands for any lines.
+- **Drawing files** in an animation: `t.files(id, [{ id, name }])`, then `put(part, text, file)`, `move(part, file)`,
+  `use(from, to, { label })` and `role(part, role)`. A file is a band, its functions are boxes, and an arrow says
+  that one uses the other.
 
 Questions in the bank can speak the reader's language: `questions[id]` in the pack goes over the shared one.
 

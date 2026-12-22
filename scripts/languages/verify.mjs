@@ -103,9 +103,9 @@ async function slot(work) {
     waiting.shift()?.()
   }
 }
-function exec([cmd, a], dir, { input = '', timeout = TIMEOUT } = {}) {
+function exec([cmd, a], dir, { input = '', timeout = TIMEOUT, env: own = {} } = {}) {
   return new Promise((resolve) => {
-    const env = { ...process.env, ...goEnv, LC_ALL: 'C.UTF-8', PYTHONHASHSEED: '0', PYTHONIOENCODING: 'utf-8', NO_COLOR: '1' }
+    const env = { ...process.env, ...goEnv, LC_ALL: 'C.UTF-8', PYTHONHASHSEED: '0', PYTHONIOENCODING: 'utf-8', NO_COLOR: '1', ...own }
     // Its own process group, so a program started by a wrapper ends with it.
     const p = spawn(cmd, a, { cwd: dir, env, detached: true })
     const out = { stdout: '', stderr: '', status: null, ended: false }
@@ -177,6 +177,26 @@ async function runProgram(lang, code, stdin, timeout) {
   if (b.error) return { refused: b.error, stdout: '', said: b.error }
   const r = await slot(() => exec(TOOLS[lang].run, b.dir, { input: stdin ?? '', timeout }))
   return { ...r, noise: b.noise, said: quiet(r.stderr) }
+}
+/** A project (pack.ts, PackProject): its files in a fresh folder, then its commands in order. No network. */
+async function runProject({ files, run }) {
+  const dir = path.join(tmp, `project-${++made}`)
+  for (const f of files) {
+    const at = path.join(dir, f.name)
+    fs.mkdirSync(path.dirname(at), { recursive: true })
+    fs.writeFileSync(at, f.code)
+  }
+  const offline = { GO111MODULE: 'on', GOFLAGS: '', GOPROXY: 'off', GOTOOLCHAIN: 'local', PYTHONDONTWRITEBYTECODE: '1' }
+  const said = []
+  for (const { cmd } of run) {
+    totals.runs++
+    const [tool, ...a] = cmd.split(' ')
+    const r = await slot(() => exec([tool.startsWith('./') ? path.join(dir, tool) : tool, a], dir, { env: offline }))
+    if (r.error) return [...said, { ...r, status: 1, said: r.error }]
+    const err = quiet(r.stderr)
+    said.push({ ...r, said: r.stdout + (err && `${err}\n`) })
+  }
+  return said
 }
 /** What is wrong with a program that should print `out`, or null. */
 function faultOf(r, out, { clean = true } = {}) {
@@ -354,7 +374,7 @@ try {
         const solutions = {}
         for (const l of Object.keys(packs)) solutions[l] = await reg.loadSolutions(T, l).catch(() => ({}))
         const runs = (l) => !shapeOnly && !missing.has(l) && (!onlyLang || l === onlyLang)
-        totals.labs += checkStop({ T, topic, covered, packs, solutions, format, err, warn, runs, checks, record, runProgram, faultOf, defaultsOf, FOREVER })
+        totals.labs += checkStop({ T, topic, covered, packs, solutions, format, err, warn, runs, checks, record, runProgram, runProject, faultOf, defaultsOf, FOREVER })
       }
       console.log(`· ${T}: ${topic.pages.length} pages, ${topic.questions.length} questions, ${(topic.algorithms ?? []).length} animations`)
     }

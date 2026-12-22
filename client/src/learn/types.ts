@@ -52,6 +52,8 @@ export type Block =
   | { t: 'lab'; id: string; title: string; ask: Ask; stdin?: string }
   /** A common mistake: run it, read the real message, see the fix. */
   | { t: 'breakit'; id: string; title: string; say?: string; stdin?: string }
+  /** A program of several files: read each one, then the commands that build and run it and what they really print. */
+  | { t: 'project'; id: string; title: string; say?: string }
   /** Shuffled lines to put in order, some with a blank to fill. */
   | { t: 'arrange'; id: string; title: string; goal: string; stdin?: string }
   /** A small program to write, judged on several inputs. */

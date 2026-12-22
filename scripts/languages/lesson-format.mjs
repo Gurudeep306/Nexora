@@ -9,9 +9,9 @@ const GAP_WORDS = 45
 const JOB_WORDS = 12
 
 /** Things to look at or do: they break up the words. */
-const BEATS = new Set(['viz', 'syntax', 'bridge', 'lab', 'breakit', 'arrange', 'make', 'check', 'compare'])
+const BEATS = new Set(['viz', 'syntax', 'bridge', 'lab', 'breakit', 'project', 'arrange', 'make', 'check', 'compare'])
 /** Which part of a pack a block's id names. */
-const PART = { syntax: 'syntax', bridge: 'bridge', lab: 'labs', breakit: 'breaks', arrange: 'arrange', make: 'makes' }
+const PART = { syntax: 'syntax', bridge: 'bridge', lab: 'labs', breakit: 'breaks', project: 'projects', arrange: 'arrange', make: 'makes' }
 const LANG_NAME = { python: 'Python', js: 'JavaScript' }
 
 /** Words a reader sees: a fenced block is code, a link is its text. */
@@ -37,6 +37,7 @@ function prose(b) {
     case 'lab':
       return [0, words(b.note)]
     case 'breakit':
+    case 'project':
       return [words(b.say), 0]
     case 'arrange':
       return [words(b.goal), 0]
@@ -65,7 +66,19 @@ const tidy = (s, exact) =>
         .join('\n')
         .trim()
 
-export function checkStop({ T, topic, covered, packs, solutions, format, err, warn, runs, checks, record, runProgram, faultOf, defaultsOf, FOREVER }) {
+/** What a project's commands may start: the toolchains the checker has, or a program just built. */
+const PROJECT_TOOLS = new Set(['gcc', 'g++', 'javac', 'java', 'python3', 'node', 'go', 'rustc'])
+const insideFolder = (name) => /^[\w.-]+(\/[\w.-]+)*$/.test(name) && !name.split('/').some((p) => p === '..' || p === '.')
+
+/** Does `got` say what the page says? `…` is any text in a line; a line of only `…` is any lines. */
+export function saysTheSame(said, got) {
+  const escape = (s) => s.replace(/[.*+?^${}()|[\]\\]/g, '\\$&')
+  const line = (l) => (l === '…' ? '(?:.*\\n)*?' : `${l.split('…').map(escape).join('[^\\n]*?')}\\n`)
+  const lines = said.replace(/\n+$/, '').split('\n')
+  return new RegExp(`^${said.trim() ? lines.map(line).join('') : ''}$`).test(got.trim() ? `${got.replace(/\n+$/, '')}\n` : '')
+}
+
+export function checkStop({ T, topic, covered, packs, solutions, format, err, warn, runs, checks, record, runProgram, runProject, faultOf, defaultsOf, FOREVER }) {
   const { isNotHere, animationOf, arrangeLine, arrangePieces, arrangeProgram, arrangeWrong, questionIn } = format
   let labs = 0
   for (const l of covered) if (!packs[l]) err(T, `no in/${l}.ts`)
@@ -228,6 +241,30 @@ export function checkStop({ T, topic, covered, packs, solutions, format, err, wa
           return r.said.includes(it.match) ? null : `the real message does not say "${it.match}"${got}`
         })
         later(l, `${where} fix`, async () => faultOf(await runProgram(l, it.fix, b.stdin), it.out))
+      }
+
+      if (part === 'projects') {
+        const names = it.files.map((f) => f.name)
+        if (new Set(names).size !== names.length) err(where, `${l} has two files with one name`)
+        for (const n of names) if (!insideFolder(n)) err(where, `${l} "${n}" is not a name inside the project's folder`)
+        if (!it.run.length) err(where, `${l} has no command to run`)
+        for (const { cmd } of it.run) {
+          const [tool] = cmd.split(' ')
+          if (!PROJECT_TOOLS.has(tool) && !/^\.\/[\w-]+$/.test(tool)) err(where, `${l} "${cmd}": a project runs ${[...PROJECT_TOOLS].join(', ')} or its own program`)
+          if (/["'`$&|;<>*\\]/.test(cmd)) err(where, `${l} "${cmd}": plain words only, no shell`)
+        }
+        if (names.every(insideFolder))
+          later(l, where, async () => {
+            const said = await runProject(it)
+            for (const [i, r] of said.entries()) {
+              const { cmd, out, fails } = it.run[i]
+              if (record) console.log(`--- ${where} [${l}] $ ${cmd}\n${r.said}`)
+              if (r.ended) return `"${cmd}" never stops`
+              if ((r.status !== 0) !== !!fails) return `"${cmd}" ${fails ? 'should fail, but it ends well' : `exited with ${r.status}`}:\n${r.said}`
+              if (!saysTheSame(out, r.said)) return `"${cmd}" says something else\n      expected ${JSON.stringify(out)}\n      got      ${JSON.stringify(r.said.slice(0, 3000))}`
+            }
+            return null
+          })
       }
 
       if (part === 'arrange') {

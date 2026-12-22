@@ -101,6 +101,17 @@
 }
 :root[data-ui='ink'] .plb-result :is(.plb-say) { margin-block: 0; }
 
+/* ── Project: its files as tabs, then each command with what it said ── */
+:root[data-ui='ink'] .plb-files { min-inline-size: 0; }
+:root[data-ui='ink'] .plb-files-list { max-inline-size: 100%; overflow-x: auto; justify-content: flex-start; scrollbar-width: none; }
+:root[data-ui='ink'] .plb-files-list > [data-slot='tabs-trigger'] { flex: none; padding-inline: var(--s3); font-family: var(--font-code); }
+:root[data-ui='ink'] :is(.rf-prose, body) .plb-run { display: grid; grid-template-columns: minmax(0, 1fr); gap: var(--s3); margin: 0; padding: 0; list-style: none; }
+:root[data-ui='ink'] :is(.rf-prose, body) .plb-run > li { display: grid; grid-template-columns: minmax(0, 1fr); gap: var(--s1); margin: 0; }
+:root[data-ui='ink'] .plb-run > li::marker { content: none; }
+:root[data-ui='ink'] :is(.rf-prose, body) .plb-cmd { display: flex; flex-wrap: wrap; align-items: baseline; gap: 0 var(--s2); margin: 0; color: var(--text-2); font: var(--w-ui) var(--t-sm) / var(--lh-sm) var(--font-ui); }
+:root[data-ui='ink'] :is(.rf-prose, body) .plb-cmd code { padding: 0; border: 0; box-shadow: none; background: none; color: var(--text); font: var(--w-label) var(--t-sm) / var(--lh-sm) var(--font-code); overflow-wrap: anywhere; }
+:root[data-ui='ink'] .plb-cmd > svg { flex: none; align-self: center; color: var(--err); }
+
 /* ── Arrange ── */
 :root[data-ui='ink'] :is(.rf-prose, body) .plb-lines { display: grid; grid-template-columns: minmax(0, 1fr); gap: var(--s1); margin: 0; padding: 0; list-style: none; }
 :root[data-ui='ink'] :is(.rf-prose, body) .plb-aline {
