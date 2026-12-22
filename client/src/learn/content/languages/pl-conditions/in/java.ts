@@ -151,6 +151,7 @@ public class Main {
   breaks: {
     spelling: {
       kind: 'compile',
+      line: 3,
       code: prog`
 public class Main {
     public static void main(String[] args) {
@@ -180,6 +181,7 @@ public class Main {
     },
     assign: {
       kind: 'compile',
+      line: 4,
       code: prog`
 public class Main {
     public static void main(String[] args) {
@@ -211,6 +213,7 @@ public class Main {
     },
     either: {
       kind: 'compile',
+      line: 4,
       code: prog`
 public class Main {
     public static void main(String[] args) {
@@ -242,6 +245,7 @@ public class Main {
     },
     order: {
       kind: 'runtime',
+      line: 6,
       code: prog`
 import java.util.Scanner;
 
@@ -271,6 +275,7 @@ public class Main {
     },
     truthy: {
       kind: 'compile',
+      line: 4,
       code: prog`
 public class Main {
     public static void main(String[] args) {
@@ -354,6 +359,7 @@ public class Main {
     }
 }
 `,
+      idiom: 'Yes-or-no methods start with `is` or `has`: `isEmpty()`, `hasNext()`.',
     },
     leap: {
       starter: prog`
@@ -367,6 +373,7 @@ public class Main {
     }
 }
 `,
+      idiom: 'It comes with Java: `Year.isLeap(2024)`, from `java.time`.',
     },
     average: {
       starter: prog`
@@ -382,6 +389,7 @@ public class Main {
     }
 }
 `,
+      idiom: 'Check first, then use: this order is everywhere in Java, as in `name != null && name.length() > 3`.',
     },
     digits: {
       starter: prog`
@@ -395,6 +403,7 @@ public class Main {
     }
 }
 `,
+      idiom: 'Many write it along the number line: `10 <= n && n <= 99`.',
     },
     left: {
       starter: prog`
@@ -408,6 +417,7 @@ public class Main {
     }
 }
 `,
+      idiom: 'For a list the usual question is `!tickets.isEmpty()`.',
     },
   },
 }

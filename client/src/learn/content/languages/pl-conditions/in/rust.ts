@@ -142,6 +142,7 @@ fn main() {
   breaks: {
     spelling: {
       kind: 'compile',
+      line: 2,
       code: prog`
 fn main() {
     let passed = True;
@@ -172,6 +173,7 @@ fn main() {
     },
     assign: {
       kind: 'compile',
+      line: 3,
       code: prog`
 fn main() {
     let mut x = 3;
@@ -205,6 +207,7 @@ fn main() {
     },
     either: {
       kind: 'compile',
+      line: 3,
       code: prog`
 fn main() {
     let day = 2;
@@ -233,6 +236,7 @@ fn main() {
     },
     order: {
       kind: 'runtime',
+      line: 7,
       code: prog`
 use std::io;
 
@@ -262,6 +266,7 @@ fn main() {
     },
     truthy: {
       kind: 'compile',
+      line: 3,
       code: prog`
 fn main() {
     let count = 3;
@@ -344,6 +349,7 @@ fn main() {
     println!("{}", if passed { "yes" } else { "no" });
 }
 `,
+      idiom: 'Yes-or-no functions start with `is_` or `has_`, like `is_empty()`.',
     },
     leap: {
       starter: prog`
@@ -357,6 +363,7 @@ fn main() {
     println!("{}", if leap { "yes" } else { "no" });
 }
 `,
+      idiom: 'Often seen the other way round: `year % 4 == 0 && (year % 100 != 0 || year % 400 == 0)`.',
     },
     average: {
       starter: prog`
@@ -372,6 +379,7 @@ fn main() {
     println!("{}", if good { "yes" } else { "no" });
 }
 `,
+      idiom: 'Rust can also divide with care: `total.checked_div(count)` gives `None` for a count of 0.',
     },
     digits: {
       starter: prog`
@@ -385,6 +393,7 @@ fn main() {
     println!("{}", if two { "yes" } else { "no" });
 }
 `,
+      idiom: 'Rust programmers ask the range itself: `(10..=99).contains(&n)`.',
     },
     left: {
       starter: prog`
@@ -398,6 +407,7 @@ fn main() {
     println!("{}", if some { "yes" } else { "no" });
 }
 `,
+      idiom: 'For a list the usual question is `!tickets.is_empty()`.',
     },
   },
 }

@@ -164,6 +164,7 @@ int main(void) {
   breaks: {
     spelling: {
       kind: 'compile',
+      line: [5, 1],
       code: prog`
 #include <stdio.h>
 
@@ -200,6 +201,7 @@ int main(void) {
     },
     assign: {
       kind: 'wrong',
+      line: 6,
       code: prog`
 #include <stdbool.h>
 #include <stdio.h>
@@ -230,6 +232,7 @@ int main(void) {
     },
     either: {
       kind: 'wrong',
+      line: 6,
       code: prog`
 #include <stdbool.h>
 #include <stdio.h>
@@ -258,6 +261,7 @@ int main(void) {
     },
     order: {
       kind: 'runtime',
+      line: 6,
       code: prog`
 #include <stdio.h>
 
@@ -285,6 +289,7 @@ int main(void) {
     },
     truthy: {
       kind: 'wrong',
+      line: 6,
       code: prog`
 #include <stdbool.h>
 #include <stdio.h>
@@ -368,6 +373,7 @@ int main(void) {
     return 0;
 }
 `,
+      idiom: '`bool` needs `<stdbool.h>` before C23. Older code keeps the answer in an `int`, as 0 or 1.',
     },
     leap: {
       starter: prog`
@@ -382,6 +388,7 @@ int main(void) {
     return 0;
 }
 `,
+      idiom: 'The C library has no ready-made test, so programs keep one small function, `is_leap(year)`.',
     },
     average: {
       starter: prog`
@@ -396,6 +403,7 @@ int main(void) {
     return 0;
 }
 `,
+      idiom: 'Check first, then use: this order is everywhere in C, as in `i < n && a[i] > 0`.',
     },
     digits: {
       starter: prog`
@@ -410,6 +418,7 @@ int main(void) {
     return 0;
 }
 `,
+      idiom: 'Often written as `10 <= n && n <= 99`. The short `10 <= n <= 99` compiles, but is always true.',
     },
     left: {
       starter: prog`
@@ -424,6 +433,7 @@ int main(void) {
     return 0;
 }
 `,
+      idiom: '`if (left)` is common in C, but it says yes to -1 too. `left > 0` says what you mean.',
     },
   },
 }

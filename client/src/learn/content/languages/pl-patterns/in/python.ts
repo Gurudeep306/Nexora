@@ -155,6 +155,7 @@ for r in range(1, n + 1):
   breaks: {
     newline: {
       kind: 'wrong',
+      line: 4,
       code: prog`
 for r in range(1, 3):
     for c in range(1, 4):
@@ -173,6 +174,7 @@ for r in range(1, 3):
     },
     zero: {
       kind: 'wrong',
+      line: [1, 2],
       code: prog`
 for r in range(3):
     for c in range(r):
@@ -191,6 +193,7 @@ for r in range(1, 4):
     },
     slope: {
       kind: 'wrong',
+      line: 3,
       code: prog`
 n = 3
 for r in range(1, n + 1):
@@ -215,6 +218,7 @@ for r in range(1, n + 1):
     },
     columns: {
       kind: 'wrong',
+      line: 3,
       code: prog`
 for r in range(3, 5):
     for c in range(1, 5):
@@ -233,6 +237,7 @@ for r in range(3, 5):
     },
     corners: {
       kind: 'wrong',
+      line: 4,
       code: prog`
 n = 4
 for r in range(1, n + 1):
@@ -292,6 +297,7 @@ for r in range(1, rows + 1):
     print("*", end="")   # one star is not a row
     print()
 `,
+      idiom: 'Python can repeat text, so the inner loop becomes `print("*" * cols)`.',
     },
     down: {
       starter: prog`
@@ -301,6 +307,7 @@ for r in range(1, n + 1):
         print("*", end="")
     print()
 `,
+      idiom: 'Or let the rows count down: `for r in range(n, 0, -1):`, with r stars in each.',
     },
     pyramid: {
       starter: prog`
@@ -312,6 +319,7 @@ for r in range(1, n + 1):
         print("*", end="")
     print()
 `,
+      idiom: 'In one line: `print(" " * (n - r) + "*" * (2 * r - 1))`.',
     },
     table: {
       starter: prog`
@@ -321,6 +329,7 @@ for r in range(1, n + 1):
         print(f"{c:4}", end="")
     print()
 `,
+      idiom: '`{x:4}` puts numbers to the right but text to the left. `{x:>4}` is right for both.',
     },
     frame: {
       starter: prog`
@@ -333,6 +342,7 @@ for r in range(1, n + 1):
             print(" ", end="")
     print()
 `,
+      idiom: 'Give the question a name: `edge = r in (1, n) or c in (1, n)`.',
     },
   },
 }

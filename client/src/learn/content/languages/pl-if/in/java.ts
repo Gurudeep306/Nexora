@@ -203,6 +203,7 @@ public class Main {
   breaks: {
     block: {
       kind: 'wrong',
+      line: [4, 6],
       code: prog`
 public class Main {
     public static void main(String[] args) {
@@ -232,6 +233,7 @@ public class Main {
     },
     separate: {
       kind: 'wrong',
+      line: [7, 10],
       code: prog`
 public class Main {
     public static void main(String[] args) {
@@ -268,6 +270,7 @@ public class Main {
     },
     stop: {
       kind: 'wrong',
+      line: [9, 10],
       code: prog`
 public class Main {
     public static void main(String[] args) {
@@ -306,6 +309,7 @@ public class Main {
     },
     half: {
       kind: 'compile',
+      line: 4,
       code: prog`
 public class Main {
     public static void main(String[] args) {
@@ -335,6 +339,7 @@ public class Main {
     },
     dangling: {
       kind: 'wrong',
+      line: [5, 8],
       code: prog`
 public class Main {
     public static void main(String[] args) {
@@ -429,6 +434,7 @@ public class Main {
     }
 }
 `,
+      idiom: 'Give the 40 a name at the top of the class: `static final int PASS_MARK = 40;`.',
     },
     fare: {
       starter: prog`
@@ -445,6 +451,7 @@ public class Main {
     }
 }
 `,
+      idiom: '`} else if (age < 18) {` on one line keeps the chain flat, however long it gets.',
     },
     days: {
       starter: prog`
@@ -460,6 +467,7 @@ public class Main {
     }
 }
 `,
+      idiom: 'A `switch` can also give back a value: `String kind = switch (day) { case 6, 7 -> "weekend"; … };`.',
     },
     bigger: {
       starter: prog`
@@ -475,6 +483,7 @@ public class Main {
     }
 }
 `,
+      idiom: 'It comes with Java: `Math.max(a, b)`.',
     },
     door: {
       starter: prog`
@@ -493,6 +502,7 @@ public class Main {
     }
 }
 `,
+      idiom: 'Often written flat, special cases first: `if (ticket != 1)`, `else if (age < 18)`, `else`.',
     },
   },
 }

@@ -206,6 +206,7 @@ public class Main {
   breaks: {
     newline: {
       kind: 'wrong',
+      line: 6,
       code: prog`
 public class Main {
     public static void main(String[] args) {
@@ -236,6 +237,7 @@ public class Main {
     },
     zero: {
       kind: 'wrong',
+      line: [3, 4],
       code: prog`
 public class Main {
     public static void main(String[] args) {
@@ -266,6 +268,7 @@ public class Main {
     },
     slope: {
       kind: 'wrong',
+      line: 5,
       code: prog`
 public class Main {
     public static void main(String[] args) {
@@ -304,6 +307,7 @@ public class Main {
     },
     columns: {
       kind: 'wrong',
+      line: 5,
       code: prog`
 public class Main {
     public static void main(String[] args) {
@@ -334,6 +338,7 @@ public class Main {
     },
     corners: {
       kind: 'wrong',
+      line: 6,
       code: prog`
 public class Main {
     public static void main(String[] args) {
@@ -436,6 +441,7 @@ public class Main {
     }
 }
 `,
+      idiom: 'Text can repeat itself, so the inner loop becomes `"*".repeat(cols)`.',
     },
     down: {
       starter: prog`
@@ -453,6 +459,7 @@ public class Main {
     }
 }
 `,
+      idiom: 'Or let the rows count down: `for (int r = n; r >= 1; r--)`, with r stars in each.',
     },
     pyramid: {
       starter: prog`
@@ -473,6 +480,7 @@ public class Main {
     }
 }
 `,
+      idiom: 'In one line: `" ".repeat(n - r) + "*".repeat(2 * r - 1)`.',
     },
     table: {
       starter: prog`
@@ -490,6 +498,7 @@ public class Main {
     }
 }
 `,
+      idiom: '`%4d` puts the number to the right of its 4 places, `%-4d` to the left.',
     },
     frame: {
       starter: prog`
@@ -511,6 +520,7 @@ public class Main {
     }
 }
 `,
+      idiom: 'With the question in a `boolean edge`, one line prints both: `System.out.print(edge ? "*" : " ")`.',
     },
   },
 }

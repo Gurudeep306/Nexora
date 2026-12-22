@@ -193,6 +193,7 @@ fn main() {
   breaks: {
     block: {
       kind: 'compile',
+      line: 3,
       code: prog`
 fn main() {
     let marks = 72;
@@ -234,6 +235,7 @@ fn main() {
     },
     separate: {
       kind: 'wrong',
+      line: [6, 9],
       code: prog`
 fn main() {
     let marks = 82;
@@ -266,6 +268,7 @@ fn main() {
     },
     stop: {
       kind: 'compile',
+      line: [6, 3],
       code: prog`
 fn main() {
     let place = 2;
@@ -306,6 +309,7 @@ fn main() {
     },
     half: {
       kind: 'compile',
+      line: 3,
       code: prog`
 fn main() {
     let count = 1;
@@ -334,6 +338,7 @@ fn main() {
     },
     dangling: {
       kind: 'wrong',
+      line: [7, 8],
       code: prog`
 fn main() {
     let ticket = 1;
@@ -426,6 +431,7 @@ fn main() {
     }
 }
 `,
+      idiom: 'Give the 40 a name at the top: `const PASS_MARK: i32 = 40;`.',
     },
     fare: {
       starter: prog`
@@ -442,6 +448,7 @@ fn main() {
     }
 }
 `,
+      idiom: 'Ranges fit a `match`: `..=4 => 0`, `5..=17 | 60.. => 10`, `_ => 20`.',
     },
     days: {
       starter: prog`
@@ -457,6 +464,7 @@ fn main() {
     }
 }
 `,
+      idiom: '`match` is the everyday choice in Rust, and ranges fit in: `1..=5 => …`, `6 | 7 => …`.',
     },
     bigger: {
       starter: prog`
@@ -472,6 +480,7 @@ fn main() {
     println!("{bigger}");
 }
 `,
+      idiom: 'Every number can do it: `a.max(b)`.',
     },
     door: {
       starter: prog`
@@ -490,6 +499,7 @@ fn main() {
     }
 }
 `,
+      idiom: 'A `match` can look at both at once: `(0, _) => …`, `(_, ..=17) => …`, `_ => …`.',
     },
   },
 }

@@ -160,6 +160,7 @@ func main() {
   breaks: {
     spelling: {
       kind: 'compile',
+      line: 6,
       code: prog`
 package main
 
@@ -187,6 +188,7 @@ func main() {
     },
     assign: {
       kind: 'compile',
+      line: 7,
       code: prog`
 package main
 
@@ -218,6 +220,7 @@ func main() {
     },
     either: {
       kind: 'compile',
+      line: 7,
       code: prog`
 package main
 
@@ -247,6 +250,7 @@ func main() {
     },
     order: {
       kind: 'runtime',
+      line: 8,
       code: prog`
 package main
 
@@ -276,6 +280,7 @@ func main() {
     },
     truthy: {
       kind: 'compile',
+      line: 7,
       code: prog`
 package main
 
@@ -372,6 +377,7 @@ func main() {
 	}
 }
 `,
+      idiom: 'Go likes short names. A yes-or-no answer is very often called `ok`.',
     },
     leap: {
       starter: prog`
@@ -390,6 +396,7 @@ func main() {
 	}
 }
 `,
+      idiom: 'The Go library keeps its own test to itself, so programs write a small `isLeap(year)`.',
     },
     average: {
       starter: prog`
@@ -408,6 +415,7 @@ func main() {
 	}
 }
 `,
+      idiom: 'Check first, then use: this order is everywhere in Go, as in `i < len(a) && a[i] > 0`.',
     },
     digits: {
       starter: prog`
@@ -426,6 +434,7 @@ func main() {
 	}
 }
 `,
+      idiom: 'Many write it along the number line: `10 <= n && n <= 99`.',
     },
     left: {
       starter: prog`
@@ -444,6 +453,7 @@ func main() {
 	}
 }
 `,
+      idiom: 'For a list the usual question is `len(tickets) > 0`.',
     },
   },
 }

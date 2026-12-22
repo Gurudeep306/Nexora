@@ -218,6 +218,7 @@ int main(void) {
   breaks: {
     newline: {
       kind: 'wrong',
+      line: 7,
       code: prog`
 #include <stdio.h>
 
@@ -250,6 +251,7 @@ int main(void) {
     },
     zero: {
       kind: 'wrong',
+      line: [4, 5],
       code: prog`
 #include <stdio.h>
 
@@ -282,6 +284,7 @@ int main(void) {
     },
     slope: {
       kind: 'wrong',
+      line: 6,
       code: prog`
 #include <stdio.h>
 
@@ -322,6 +325,7 @@ int main(void) {
     },
     columns: {
       kind: 'wrong',
+      line: 6,
       code: prog`
 #include <stdio.h>
 
@@ -354,6 +358,7 @@ int main(void) {
     },
     corners: {
       kind: 'wrong',
+      line: 7,
       code: prog`
 #include <stdio.h>
 
@@ -456,6 +461,7 @@ int main(void) {
     return 0;
 }
 `,
+      idiom: 'C can\'t repeat text, so two loops are the real thing. For one character, `putchar(\'*\')` is enough.',
     },
     down: {
       starter: prog`
@@ -473,6 +479,7 @@ int main(void) {
     return 0;
 }
 `,
+      idiom: 'Or let the rows count down: `for (int r = n; r >= 1; r--)`, with r stars in each.',
     },
     pyramid: {
       starter: prog`
@@ -493,6 +500,7 @@ int main(void) {
     return 0;
 }
 `,
+      idiom: 'The spaces have a shortcut: `printf("%*s", n - r, "")` prints n - r of them.',
     },
     table: {
       starter: prog`
@@ -510,6 +518,7 @@ int main(void) {
     return 0;
 }
 `,
+      idiom: '`%4d` puts the number to the right of its 4 places, `%-4d` to the left.',
     },
     frame: {
       starter: prog`
@@ -531,6 +540,7 @@ int main(void) {
     return 0;
 }
 `,
+      idiom: 'With the question in a `bool edge`, one line prints both: `putchar(edge ? \'*\' : \' \')`.',
     },
   },
 }

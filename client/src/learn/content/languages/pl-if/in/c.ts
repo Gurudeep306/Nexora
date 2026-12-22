@@ -217,6 +217,7 @@ int main(void) {
   breaks: {
     block: {
       kind: 'wrong',
+      line: [5, 7],
       code: prog`
 #include <stdio.h>
 
@@ -248,6 +249,7 @@ int main(void) {
     },
     separate: {
       kind: 'wrong',
+      line: [8, 11],
       code: prog`
 #include <stdio.h>
 
@@ -286,6 +288,7 @@ int main(void) {
     },
     stop: {
       kind: 'wrong',
+      line: [10, 11],
       code: prog`
 #include <stdio.h>
 
@@ -333,6 +336,7 @@ int main(void) {
     },
     half: {
       kind: 'compile',
+      line: 5,
       code: prog`
 #include <stdio.h>
 
@@ -365,6 +369,7 @@ int main(void) {
     },
     dangling: {
       kind: 'wrong',
+      line: [6, 9],
       code: prog`
 #include <stdio.h>
 
@@ -461,6 +466,7 @@ int main(void) {
     return 0;
 }
 `,
+      idiom: 'Give the 40 a name at the top: `#define PASS_MARK 40`.',
     },
     fare: {
       starter: prog`
@@ -477,6 +483,7 @@ int main(void) {
     return 0;
 }
 `,
+      idiom: '`} else if (age < 18) {` on one line keeps the chain flat, however long it gets.',
     },
     days: {
       starter: prog`
@@ -495,6 +502,7 @@ int main(void) {
     return 0;
 }
 `,
+      idiom: 'C has no short form for 1 to 5. GCC accepts `case 1 ... 5:`, but it is not standard C.',
     },
     bigger: {
       starter: prog`
@@ -508,6 +516,7 @@ int main(void) {
     return 0;
 }
 `,
+      idiom: 'C has no ready-made one for whole numbers, so `a > b ? a : b` is what you will meet.',
     },
     door: {
       starter: prog`
@@ -524,6 +533,7 @@ int main(void) {
     return 0;
 }
 `,
+      idiom: 'Often written flat, special cases first: `if (ticket != 1)`, `else if (age < 18)`, `else`.',
     },
   },
 }

@@ -158,6 +158,7 @@ int main() {
   breaks: {
     spelling: {
       kind: 'compile',
+      line: 4,
       code: prog`
 #include <iostream>
 
@@ -185,6 +186,7 @@ int main() {
     },
     assign: {
       kind: 'wrong',
+      line: 5,
       code: prog`
 #include <iostream>
 
@@ -211,6 +213,7 @@ int main() {
     },
     either: {
       kind: 'wrong',
+      line: 5,
       code: prog`
 #include <iostream>
 
@@ -235,6 +238,7 @@ int main() {
     },
     order: {
       kind: 'runtime',
+      line: 6,
       code: prog`
 #include <iostream>
 
@@ -260,6 +264,7 @@ int main() {
     },
     truthy: {
       kind: 'compile',
+      line: 6,
       code: prog`
 #include <string>
 #include <iostream>
@@ -342,6 +347,7 @@ int main() {
     std::cout << (passed ? "yes" : "no") << "\n";
 }
 `,
+      idiom: 'Yes-or-no names often start with `is` or `has`, and `std::boolalpha` prints `true` instead of `1`.',
     },
     leap: {
       starter: prog`
@@ -354,6 +360,7 @@ int main() {
     std::cout << (leap ? "yes" : "no") << "\n";
 }
 `,
+      idiom: 'It comes with C++20: `std::chrono::year(2024).is_leap()`.',
     },
     average: {
       starter: prog`
@@ -366,6 +373,7 @@ int main() {
     std::cout << (good ? "yes" : "no") << "\n";
 }
 `,
+      idiom: 'Check first, then use: this order is everywhere in C++, as in `i < n && a[i] > 0`.',
     },
     digits: {
       starter: prog`
@@ -378,6 +386,7 @@ int main() {
     std::cout << (two ? "yes" : "no") << "\n";
 }
 `,
+      idiom: 'Often written as `10 <= n && n <= 99`. The short `10 <= n <= 99` compiles, but is always true.',
     },
     left: {
       starter: prog`
@@ -390,6 +399,7 @@ int main() {
     std::cout << (some ? "yes" : "no") << "\n";
 }
 `,
+      idiom: 'For a list of things the usual question is `!tickets.empty()`.',
     },
   },
 }

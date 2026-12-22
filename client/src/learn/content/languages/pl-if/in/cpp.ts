@@ -213,6 +213,7 @@ int main() {
   breaks: {
     block: {
       kind: 'wrong',
+      line: [5, 7],
       code: prog`
 #include <iostream>
 
@@ -242,6 +243,7 @@ int main() {
     },
     separate: {
       kind: 'wrong',
+      line: [8, 11],
       code: prog`
 #include <iostream>
 
@@ -278,6 +280,7 @@ int main() {
     },
     stop: {
       kind: 'wrong',
+      line: [10, 11],
       code: prog`
 #include <iostream>
 
@@ -323,6 +326,7 @@ int main() {
     },
     half: {
       kind: 'compile',
+      line: 6,
       code: prog`
 #include <iostream>
 #include <string>
@@ -356,6 +360,7 @@ int main() {
     },
     dangling: {
       kind: 'wrong',
+      line: [6, 9],
       code: prog`
 #include <iostream>
 
@@ -447,6 +452,7 @@ int main() {
     }
 }
 `,
+      idiom: 'Give the 40 a name: `constexpr int pass_mark = 40;`.',
     },
     fare: {
       starter: prog`
@@ -462,6 +468,7 @@ int main() {
     }
 }
 `,
+      idiom: '`} else if (age < 18) {` on one line keeps the chain flat, however long it gets.',
     },
     days: {
       starter: prog`
@@ -479,6 +486,7 @@ int main() {
     }
 }
 `,
+      idiom: 'Turn warnings on: `-Wextra` tells you about a forgotten `break`.',
     },
     bigger: {
       starter: prog`
@@ -491,6 +499,7 @@ int main() {
     std::cout << bigger << "\n";
 }
 `,
+      idiom: 'It comes with C++: `std::max(a, b)`, from `<algorithm>`.',
     },
     door: {
       starter: prog`
@@ -506,6 +515,7 @@ int main() {
     }
 }
 `,
+      idiom: 'Often written flat, special cases first: `if (ticket != 1)`, `else if (age < 18)`, `else`.',
     },
   },
 }

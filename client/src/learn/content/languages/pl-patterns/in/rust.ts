@@ -196,6 +196,7 @@ fn main() {
   breaks: {
     newline: {
       kind: 'wrong',
+      line: 5,
       code: prog`
 fn main() {
     for _ in 1..=2 {
@@ -222,6 +223,7 @@ fn main() {
     },
     zero: {
       kind: 'wrong',
+      line: [2, 3],
       code: prog`
 fn main() {
     for r in 0..3 {
@@ -248,6 +250,7 @@ fn main() {
     },
     slope: {
       kind: 'wrong',
+      line: 4,
       code: prog`
 fn main() {
     let n = 3;
@@ -282,6 +285,7 @@ fn main() {
     },
     columns: {
       kind: 'wrong',
+      line: 4,
       code: prog`
 fn main() {
     for r in 3..=4 {
@@ -308,6 +312,7 @@ fn main() {
     },
     corners: {
       kind: 'wrong',
+      line: 5,
       code: prog`
 fn main() {
     let n = 4;
@@ -406,6 +411,7 @@ fn main() {
     }
 }
 `,
+      idiom: 'Text can repeat itself, so the inner loop becomes `"*".repeat(cols)`.',
     },
     down: {
       starter: prog`
@@ -423,6 +429,7 @@ fn main() {
     }
 }
 `,
+      idiom: 'Or let the rows count down: `for r in (1..=n).rev()`, with r stars in each.',
     },
     pyramid: {
       starter: prog`
@@ -443,6 +450,7 @@ fn main() {
     }
 }
 `,
+      idiom: 'Each part in one go: `" ".repeat(n - r)`, then `"*".repeat(2 * r - 1)`.',
     },
     table: {
       starter: prog`
@@ -460,6 +468,7 @@ fn main() {
     }
 }
 `,
+      idiom: '`{x:4}` puts numbers to the right but text to the left. `{x:>4}` is right for both.',
     },
     frame: {
       starter: prog`
@@ -481,6 +490,7 @@ fn main() {
     }
 }
 `,
+      idiom: 'With the question in `edge`, one line prints both: `print!("{}", if edge { \'*\' } else { \' \' })`.',
     },
   },
 }

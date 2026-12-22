@@ -9,11 +9,9 @@ const ifElse: Page = {
   id: 'if-else',
   title: 'if and else',
   summary: 'Ask a question, and run one block or the other.',
-  minutes: 6,
   blocks: [
     { t: 'viz', algo: 'pl-if-gate', caption: 'One road runs, the other is skipped. Try 39.' },
     { t: 'syntax', id: 'if', title: 'An if and its else' },
-    { t: 'bridge', id: 'if', rows: [{ id: 'question', name: 'The question' }, { id: 'block', name: 'The block' }, { id: 'what', name: 'A number as the question' }] },
     {
       t: 'lab',
       id: 'branch',
@@ -33,7 +31,12 @@ const ifElse: Page = {
         { input: '0\n', output: 'needs 40 more\n' },
       ],
       hints: ['The starter says nothing on a no. What runs on a no?', 'Add an else with one print in it.', 'What is missing is 40 - marks.'],
+      slips: [
+        { id: 'edge', out: ['pass\n', 'needs 5 more\n', 'needs 0 more\n', 'needs 40 more\n'], say: 'With 40 marks it says "needs 0 more". 40 is a pass already. Look at the question.' },
+        { id: 'minus', out: ['pass\n', 'needs -5 more\n', 'pass\n', 'needs -40 more\n'], say: 'The number comes out below 0. Look at the order of the subtraction.' },
+      ],
     },
+    { t: 'bridge', id: 'if', rows: [{ id: 'question', name: 'The question' }, { id: 'block', name: 'The block' }, { id: 'what', name: 'A number as the question' }] },
     { t: 'arrange', id: 'price', title: 'Small children travel free', goal: 'The price is 20, and 0 for anyone under 5. Print it.', stdin: '5\n' },
     { t: 'check', ids: ['pi-if-run', 'pi-if-both', 'pi-if-twice'] },
     {
@@ -57,11 +60,9 @@ const chains: Page = {
   id: 'chains',
   title: 'Chains of conditions',
   summary: 'More than two cases: ask from the top, and stop at the first yes.',
-  minutes: 7,
   blocks: [
     { t: 'viz', algo: 'pl-if-ladder', caption: 'The first yes wins. Try 95, 40 and 12.' },
     { t: 'syntax', id: 'chain', title: 'One more question' },
-    { t: 'bridge', id: 'chain', rows: [{ id: 'next', name: 'The next question' }, { id: 'last', name: 'The last resort' }] },
     {
       t: 'lab',
       id: 'order',
@@ -83,7 +84,12 @@ const chains: Page = {
         { input: '60\n', output: '10\n' },
       ],
       hints: ['The starter knows two cases. There are four.', 'Put the new questions between the first block and the else.', 'After "under 5" said no, "under 18" already means 5 to 17.'],
+      slips: [
+        { id: 'order', out: ['20\n', '20\n', '20\n', '20\n', '10\n'], say: 'A child pays 20: "under 60" is asked first, and a child is under 60 too. Which question should come first?' },
+        { id: 'apart', out: ['0\n10\n20\n', '10\n20\n', '10\n20\n', '20\n', '10\n'], say: 'It prints more than one fare. Separate ifs are all asked. How do you ask only after a no?' },
+      ],
     },
+    { t: 'bridge', id: 'chain', rows: [{ id: 'next', name: 'The next question' }, { id: 'last', name: 'The last resort' }] },
     { t: 'check', ids: ['pi-chain-first', 'pi-chain-order', 'pi-chain-dead'] },
     {
       t: 'deeper',
@@ -106,11 +112,9 @@ const switchMatch: Page = {
   id: 'switch',
   title: 'switch and match',
   summary: 'One value, many cases: jump straight to the right one.',
-  minutes: 7,
   blocks: [
     { t: 'viz', algo: 'pl-if-jump', caption: 'No asking from the top: it jumps. Try 1, 2 and 5.' },
     { t: 'syntax', id: 'case', title: 'One case' },
-    { t: 'bridge', id: 'switch', rows: [{ id: 'word', name: 'The first line' }, { id: 'many', name: 'Two values, one case' }, { id: 'end', name: 'Where a case ends' }, { id: 'other', name: 'Every other value' }] },
     {
       t: 'lab',
       id: 'days',
@@ -131,7 +135,12 @@ const switchMatch: Page = {
         { input: '0\n', output: 'no such day\n' },
       ],
       hints: ['The starter sends 6 and 9 to the same place.', 'The last case should be for days that do not exist, so weekdays need a case of their own.', 'One case can hold 1 to 5 together, and another 6 and 7.'],
+      slips: [
+        { id: 'six', out: ['weekday\n', 'weekday\n', 'weekend\n', 'no such day\n', 'no such day\n'], say: 'Day 6 came out as a weekday. Which day does it belong with?' },
+        { id: 'below', out: ['weekday\n', 'weekend\n', 'weekend\n', 'no such day\n', 'weekday\n'], say: 'Day 0 came out as a weekday. A question like "below 6" has no lower end.' },
+      ],
     },
+    { t: 'bridge', id: 'switch', rows: [{ id: 'word', name: 'The first line' }, { id: 'many', name: 'Two values, one case' }, { id: 'end', name: 'Where a case ends' }, { id: 'other', name: 'Every other value' }] },
     { t: 'check', ids: ['pi-sw-when', 'pi-sw-other', 'pi-sw-range'] },
     {
       t: 'deeper',
@@ -154,11 +163,9 @@ const ternary: Page = {
   id: 'ternary',
   title: 'Choosing a value',
   summary: 'When the two roads differ only in a value, one line is enough.',
-  minutes: 5,
   blocks: [
     { t: 'viz', algo: 'pl-if-choose', caption: 'Watch the line shrink to one value. Try a at 20.' },
     { t: 'syntax', id: 'choose', title: 'Item or items?' },
-    { t: 'bridge', id: 'choose', rows: [{ id: 'pick', name: 'Pick a value' }] },
     {
       t: 'lab',
       id: 'plural',
@@ -178,7 +185,12 @@ const ternary: Page = {
         { input: '-3 -8\n', output: '-3\n' },
       ],
       hints: ['The starter always takes a. When is that wrong?', 'Ask whether a is above b.', 'On a yes take a, otherwise take b.'],
+      slips: [
+        { id: 'smaller', out: ['7\n', '7\n', '5\n', '-8\n'], say: 'That is the smaller one. When your question says yes, which of the two do you take?' },
+        { id: 'zero', out: ['7\n', '12\n', '5\n', '-8\n'], say: 'You get a whenever a is above 0. Which two numbers should be compared?' },
+      ],
     },
+    { t: 'bridge', id: 'choose', rows: [{ id: 'pick', name: 'Pick a value' }] },
     { t: 'check', ids: ['pi-tern-value', 'pi-tern-fit', 'pi-tern-same'] },
     {
       t: 'deeper',
@@ -203,11 +215,9 @@ const clearBranches: Page = {
   id: 'clear-branches',
   title: 'Ifs inside ifs',
   summary: 'A question behind a question, and how to keep it easy to read.',
-  minutes: 6,
   blocks: [
     { t: 'viz', algo: 'pl-if-nested', caption: 'Three endings, one path. Try ticket 0, then age 18.' },
     { t: 'syntax', id: 'both', title: 'Two ifs in one' },
-    { t: 'bridge', id: 'nested', rows: [{ id: 'flat', name: 'Both in one question' }, { id: 'belongs', name: 'Which if owns the else?' }] },
     {
       t: 'lab',
       id: 'nested',
@@ -228,7 +238,12 @@ const clearBranches: Page = {
         { input: '1 18\n', output: 'come in\n' },
       ],
       hints: ['The starter tells a child with a ticket to buy one.', 'Ask about the ticket first. Ask about the age only when there is one.', 'Put a whole if and else inside the yes block of the first if.'],
+      slips: [
+        { id: 'age', out: ['come in\n', 'too young\n', 'buy a ticket\n', 'too young\n', 'come in\n'], say: 'A child without a ticket hears "too young". Which question has to come first?' },
+        { id: 'edge', out: ['come in\n', 'too young\n', 'buy a ticket\n', 'buy a ticket\n', 'too young\n'], say: '18 is old enough: only under 18 is too young. Look at the age question.' },
+      ],
     },
+    { t: 'bridge', id: 'nested', rows: [{ id: 'flat', name: 'Both in one question' }, { id: 'belongs', name: 'Which if owns the else?' }] },
     { t: 'check', ids: ['pi-clear-flat', 'pi-clear-paths', 'pi-clear-return'] },
     {
       t: 'deeper',

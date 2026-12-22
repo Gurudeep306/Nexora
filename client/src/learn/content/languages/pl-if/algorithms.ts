@@ -45,6 +45,7 @@ export const gate: Algorithm = {
       t.step('start', 'Two blocks, and only one of them will run.', { marks })
       g.role('ask', 'active')
       t.step('ask', `Is ${marks} at least 40? ${yes ? 'Yes' : 'No'}.`, { marks })
+      t.ask({ q: 'What will be printed, in all?', answer: `${yes ? 'pass' : 'fail'}, then done`, wrong: [yes ? 'pass' : 'fail', 'pass, then fail, then done'], why: 'One block is skipped. The line after the if belongs to neither block, so it always runs.' })
       g.role('ask', 'done')
       g.role(yes ? 'yes' : 'no', 'active')
       g.role(yes ? 'no' : 'yes', 'dim')
@@ -96,12 +97,15 @@ export const ladder: Algorithm = {
         g.role(i, 0, 'active')
         t.step(`t${i}`, `Is ${marks} at least ${bound}? ${ok ? 'Yes.' : 'No, so on to the next one.'}`, { marks })
         if (!ok) continue
+        if (i < LADDER.length - 1) t.ask({ q: `${marks} is at least ${LADDER[i + 1][0]} too. What happens to that question?`, answer: 'It is never asked', wrong: ['It is asked, and prints too', 'It is asked, and wins'], why: 'The first yes ends the whole chain.' })
+        else t.ask({ q: 'What is printed?', answer: grade, wrong: ['F', `${grade}, then F`], why: 'A yes ends the chain, so else is skipped.' })
         g.clear()
         finish(i)
         t.print(grade)
         t.step(`y${i}`, i < LADDER.length - 1 ? `Grade ${grade}, and out. ${marks} is at least ${LADDER[i + 1][0]} too, but nobody asks any more.` : `Grade ${grade}, and out.`, { marks, grade })
         return
       }
+      t.ask({ q: 'Four times no. What is printed?', answer: 'F', wrong: ['nothing', 'D'], why: 'else has no question of its own. It runs when every question above it said no.' })
       g.clear()
       finish(rows.length - 1)
       t.print('F')
@@ -146,6 +150,14 @@ export const jump: Algorithm = {
       }
       paint(at, 0)
       t.step('jump', place <= 3 ? `place is ${place}, so it jumps straight to case ${place}.` : `No case for ${place}, so it goes to ${other}.`, { place })
+      const upTo = (from: number, to: number) => PLACES.slice(from, to + 1).join(', ')
+      const last = runsOn && at === 1 ? 2 : at
+      t.ask({
+        q: 'What will be printed, in all?',
+        answer: upTo(at, last),
+        wrong: [...new Set([PLACES[at], upTo(at, 3), upTo(0, at), 'nothing'])].filter((x) => x !== upTo(at, last)).slice(0, 2),
+        why: !runsOn ? 'Only the case that matches runs. The others are not touched.' : last > at ? 'A case ends at its break, not at the next case. This one has lost its break.' : at === 3 ? 'It is the last case, so nothing is left to run on into.' : 'Its break ends the switch right after this line.',
+      })
       for (let r = at; r < 4; r++) {
         paint(r, 1)
         t.print(PLACES[r])
@@ -190,6 +202,7 @@ export const choose: Algorithm = {
     return trace((t) => {
       const g = t.grid('q', lines.map(() => ['']), { label: 'From a question to a value', rowLabels: labels })
       ;(['start', 'fill', 'answer', 'pick'] as const).forEach((id, i) => {
+        if (id === 'answer') t.ask({ q: 'What will bigger be?', answer: String(yes ? a : b), wrong: [String(yes ? b : a), tf], why: 'The answer to the question picks a value. It is not the value itself.' })
         g.clear()
         for (let k = 0; k < i; k++) g.role(k, 0, 'done')
         g.set(i, 0, lines[i])
@@ -234,8 +247,11 @@ export const nested: Algorithm = {
       }
       t.step('start', 'Two questions, one behind the other, and three ways to end.', { ticket, age })
       T.role(q1, 'active')
+      const owner = (e: 'inner' | 'outer' | 'no') => ({ inner: 'The inner one', outer: 'The outer one', no: 'Neither' })[e]
+      const askElse = (e: 'inner' | 'outer' | 'no', why: string) => t.ask({ q: 'There are two elses. Which one runs?', answer: owner(e), wrong: (['inner', 'outer', 'no'] as const).filter((x) => x !== e).map(owner), why })
       t.step('q1', `Is there a ticket? ${ticket ? 'Yes, so the inner question is reached.' : 'No.'}`, { ticket, age })
       if (!ticket) {
+        askElse('outer', 'The ticket question said no, so its own else runs.')
         end(buy, [q1])
         t.print('buy a ticket')
         t.step('buy', 'The outer else runs. Nobody asked about the age.', { ticket, age })
@@ -245,6 +261,7 @@ export const nested: Algorithm = {
       T.role(q2, 'active')
       const ok = age >= 18
       t.step('q2', `Is ${age} at least 18? ${ok ? 'Yes' : 'No'}.`, { ticket, age })
+      askElse(ok ? 'no' : 'inner', ok ? 'Both questions said yes.' : 'The age question said no, so its own else runs.')
       end(ok ? enter : young, [q1, q2])
       t.print(ok ? 'come in' : 'too young')
       t.step(ok ? 'in' : 'young', ok ? 'Two times yes: come in.' : 'The inner else runs. The outer one belongs to the other question.', { ticket, age })

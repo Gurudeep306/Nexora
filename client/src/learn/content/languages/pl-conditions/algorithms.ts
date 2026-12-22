@@ -51,6 +51,7 @@ export const question: Algorithm = {
       g.set(2, 0, w.bool(passed))
       g.role(2, 0, 'active')
       t.step('answer', `${passed ? 'Yes' : 'No'}. The whole question is now one value: ${w.bool(passed)}.`, { marks })
+      t.ask({ q: 'What does passed hold from now on?', answer: w.bool(passed), wrong: ['marks >= 40', String(marks)], why: 'The question was worked out once. Only its answer is stored.' })
       t.step('store', `passed keeps the answer, ${w.bool(passed)}, not the question. If marks changes later, passed does not.`, { marks, passed: w.bool(passed) })
     })
   },
@@ -81,12 +82,14 @@ export const range: Algorithm = {
       paint((i) => i >= 3)
       t.step('low', `First question, 3 <= x: everything from 3 up passes. x is ${low ? 'in' : 'out'}.`, { x, '3 <= x': w.bool(low) })
       const high = x <= 7
+      if (!low) t.ask({ q: 'The first answer is no. Can the second question still save x?', answer: 'No', wrong: ['Yes, if x <= 7', 'Only if x is above 0'], why: `${w.and} needs two yeses, and one is already missing.` })
       if (!low) {
         t.step('high', `The first answer is ${w.bool(false)}, so x is outside already. The second question can't change that.`, { x, '3 <= x': w.bool(false), ok: w.bool(false) })
         return
       }
       paint((i) => i <= 7)
       t.step('high', `Second question, x <= 7: everything up to 7 passes. x is ${high ? 'in' : 'out'}.`, { x, '3 <= x': w.bool(low), 'x <= 7': w.bool(high) })
+      t.ask({ q: `Which numbers are left once ${w.and} joins the two questions?`, answer: '3 to 7', wrong: ['All from 3 up', 'All from 0 to 9'], why: 'Only a number that passes both questions stays.' })
       paint((i) => i >= 3 && i <= 7)
       t.step('both', `${w.and} keeps what passed both: 3 to 7. So the answer for ${x} is ${w.bool(high)}.`, { x, ok: w.bool(high) })
     })
@@ -128,6 +131,12 @@ export const leap: Algorithm = {
       const a = y % 4 === 0
       settle(d4, a)
       t.step('d4', `${y} ${a ? 'divides' : 'does not divide'} by 4: ${w.bool(a)}.`, { y })
+      t.ask({
+        q: 'Which question does it look at next?',
+        answer: a ? 'Does it divide by 100?' : 'Does it divide by 400?',
+        wrong: [a ? 'Does it divide by 400?' : 'Does it divide by 100?', 'None, it is settled'],
+        why: a ? `${w.and} needs both of its sides, so its right side has to be asked too.` : `One no settles ${w.and}, so its right side is skipped. The other side of ${w.or} can still give a yes.`,
+      })
       let both = false
       if (a) {
         const b = y % 100 !== 0
@@ -189,6 +198,12 @@ export const shortCircuit: Algorithm = {
       const left = x !== 0
       settle(l, left)
       t.step('left', `Is ${x} different from 0? ${w.bool(left)}.`, { x })
+      t.ask({
+        q: 'What happens to the right side now?',
+        answer: left ? 'It runs' : 'It never runs',
+        wrong: [left ? 'It never runs' : `It gives ${w.bool(false)}`, 'It divides by 0'],
+        why: left ? `A yes on the left doesn't settle ${w.and}: both sides have to be true.` : `A no on the left settles ${w.and}, whatever stands on the right.`,
+      })
       if (!left) {
         T.role(r, 'dim')
         t.step('skip', `The answer is settled: nothing on the right can make it true. So the right side never runs, and nothing is divided by 0.`, { x })
@@ -321,7 +336,10 @@ export const truthy: Algorithm = {
     return trace((t) => {
       const g = t.grid('v', list.map((x) => [x.v, '']), { label: strict ? 'Used as a condition' : 'Turned into true or false', colLabels: ['value', strict ? 'result' : 'counts as'] })
       t.step('start', strict ? 'Can these values be used as a condition?' : 'Every value here can be used as a condition. Which count as true?')
+      // The value most people get wrong in this language.
+      const trap = { c: '-1', cpp: '-1', python: '"0"', js: '[]' }[lang as string] ?? '3'
       list.forEach((x, i) => {
+        if (x.v === trap) t.ask({ q: strict ? `And ${x.v} as a condition?` : `What does ${x.v} count as?`, answer: x.is === null ? 'refused' : w.bool(x.is), wrong: x.is === null ? [w.bool(true), w.bool(false)] : [w.bool(!x.is), 'refused'], why: x.why })
         g.clear()
         for (let j = 0; j < i; j++) g.role(j, 1, 'done')
         g.set(i, 1, x.is === null ? 'refused' : w.bool(x.is))

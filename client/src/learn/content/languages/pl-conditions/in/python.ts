@@ -133,6 +133,7 @@ print(bool([]))
   breaks: {
     spelling: {
       kind: 'runtime',
+      line: 1,
       code: prog`
 passed = true
 print(passed)
@@ -153,6 +154,7 @@ print(passed)
     },
     assign: {
       kind: 'compile',
+      line: 2,
       code: prog`
 x = 3
 same = (x = 5)
@@ -176,6 +178,7 @@ print("x is", x)
     },
     either: {
       kind: 'wrong',
+      line: 2,
       code: prog`
 day = 2
 weekend = day == 6 or 7
@@ -192,6 +195,7 @@ print(weekend)
     },
     order: {
       kind: 'runtime',
+      line: 2,
       code: prog`
 x = int(input())
 print(10 / x >= 2 and x != 0)
@@ -212,6 +216,7 @@ print(x != 0 and 10 / x >= 2)
     },
     truthy: {
       kind: 'wrong',
+      line: 2,
       code: prog`
 answer = "False"
 print(bool(answer))
@@ -256,6 +261,7 @@ marks = int(input())
 passed = False   # change this
 print("yes" if passed else "no")
 `,
+      idiom: 'Yes-or-no names often start with `is_` or `has_`: `is_pass = marks >= 40`.',
     },
     leap: {
       starter: prog`
@@ -263,6 +269,7 @@ year = int(input())
 leap = year % 4 == 0   # not the whole rule yet
 print("yes" if leap else "no")
 `,
+      idiom: 'It comes with Python: `calendar.isleap(year)`.',
     },
     average: {
       starter: prog`
@@ -270,6 +277,7 @@ total, count = map(int, input().split())
 good = total / count >= 40   # unsafe when count is 0
 print("yes" if good else "no")
 `,
+      idiom: 'You may meet `count and total / count >= 40`. For a count of 0 it gives 0, not False.',
     },
     digits: {
       starter: prog`
@@ -277,6 +285,7 @@ n = int(input())
 two = n >= 10
 print("yes" if two else "no")
 `,
+      idiom: 'Python lets you write it as in maths: `10 <= n <= 99`.',
     },
     left: {
       starter: prog`
@@ -284,6 +293,7 @@ left = int(input())
 some = left != 0
 print("yes" if some else "no")
 `,
+      idiom: 'For a list, Python programmers just write `if tickets:`. An empty one counts as false.',
     },
   },
 }

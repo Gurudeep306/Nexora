@@ -192,6 +192,7 @@ if (ticket === 1) {
   breaks: {
     block: {
       kind: 'wrong',
+      line: [2, 4],
       code: prog`
 const marks = 72;
 if (marks < 40)
@@ -213,6 +214,7 @@ console.log("done");
     },
     separate: {
       kind: 'wrong',
+      line: [5, 8],
       code: prog`
 const marks = 82;
 if (marks >= 75) {
@@ -241,6 +243,7 @@ if (marks >= 75) {
     },
     stop: {
       kind: 'wrong',
+      line: [7, 8],
       code: prog`
 const place = 2;
 switch (place) {
@@ -278,6 +281,7 @@ switch (place) {
     },
     half: {
       kind: 'compile',
+      line: 2,
       code: prog`
 const count = 1;
 const word = count === 1 ? "item";
@@ -300,6 +304,7 @@ console.log(${BT}${'$'}{count} ${'$'}{word}${BT});
     },
     dangling: {
       kind: 'wrong',
+      line: [3, 6],
       code: prog`
 const ticket = 1;
 const age = 12;
@@ -366,6 +371,7 @@ if (marks >= 40) {
   console.log("pass");
 }
 `,
+      idiom: 'Give the 40 a name at the top: `const PASS_MARK = 40;`.',
     },
     fare: {
       starter: prog`
@@ -376,6 +382,7 @@ if (age < 5) {
   console.log("20");
 }
 `,
+      idiom: '`} else if (age < 18) {` on one line keeps the chain flat, however long it gets.',
     },
     days: {
       starter: prog`
@@ -388,6 +395,7 @@ switch (day) {
     console.log("weekday");
 }
 `,
+      idiom: 'Fixed pairs often go into an object instead: `{ 6: "weekend", 7: "weekend" }[day]`.',
     },
     bigger: {
       starter: prog`
@@ -395,6 +403,7 @@ const [a, b] = require("fs").readFileSync(0, "utf8").split(" ").map(Number);
 const bigger = a;   // not always
 console.log(bigger);
 `,
+      idiom: 'It comes with JavaScript: `Math.max(a, b)`.',
     },
     door: {
       starter: prog`
@@ -405,6 +414,7 @@ if (ticket === 1 && age >= 18) {
   console.log("buy a ticket");
 }
 `,
+      idiom: 'Often written flat, special cases first: `if (ticket !== 1)`, `else if (age < 18)`, `else`.',
     },
   },
 }

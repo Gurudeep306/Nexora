@@ -206,6 +206,7 @@ int main() {
   breaks: {
     newline: {
       kind: 'wrong',
+      line: 7,
       code: prog`
 #include <iostream>
 
@@ -236,6 +237,7 @@ int main() {
     },
     zero: {
       kind: 'wrong',
+      line: [4, 5],
       code: prog`
 #include <iostream>
 
@@ -266,6 +268,7 @@ int main() {
     },
     slope: {
       kind: 'wrong',
+      line: 6,
       code: prog`
 #include <iostream>
 
@@ -304,6 +307,7 @@ int main() {
     },
     columns: {
       kind: 'wrong',
+      line: 6,
       code: prog`
 #include <iostream>
 
@@ -335,6 +339,7 @@ int main() {
     },
     corners: {
       kind: 'wrong',
+      line: 7,
       code: prog`
 #include <iostream>
 
@@ -433,6 +438,7 @@ int main() {
     }
 }
 `,
+      idiom: 'A row can be made in one go: `std::string(cols, \'*\')`.',
     },
     down: {
       starter: prog`
@@ -449,6 +455,7 @@ int main() {
     }
 }
 `,
+      idiom: 'Or let the rows count down: `for (int r = n; r >= 1; r--)`, with r stars in each.',
     },
     pyramid: {
       starter: prog`
@@ -468,6 +475,7 @@ int main() {
     }
 }
 `,
+      idiom: 'Each part in one go: `std::string(n - r, \' \')`, then `std::string(2 * r - 1, \'*\')`.',
     },
     table: {
       starter: prog`
@@ -485,6 +493,7 @@ int main() {
     }
 }
 `,
+      idiom: 'C++20 can write it like Python: `std::format("{:4}", r * c)`.',
     },
     frame: {
       starter: prog`
@@ -505,6 +514,7 @@ int main() {
     }
 }
 `,
+      idiom: 'With the question in a `bool edge`, one line prints both: `std::cout << (edge ? \'*\' : \' \')`.',
     },
   },
 }

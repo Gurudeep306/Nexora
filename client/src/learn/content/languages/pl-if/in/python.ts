@@ -173,6 +173,7 @@ else:
   breaks: {
     block: {
       kind: 'wrong',
+      line: 4,
       code: prog`
 marks = 72
 if marks < 40:
@@ -193,6 +194,7 @@ print("done")
     },
     separate: {
       kind: 'wrong',
+      line: [4, 6],
       code: prog`
 marks = 82
 if marks >= 75:
@@ -217,6 +219,7 @@ elif marks >= 40:
     },
     stop: {
       kind: 'wrong',
+      line: 3,
       code: prog`
 day = 6
 match day:
@@ -239,6 +242,7 @@ match day:
     },
     half: {
       kind: 'compile',
+      line: 2,
       code: prog`
 count = 1
 word = "item" if count == 1
@@ -260,6 +264,7 @@ print(f"{count} {word}")
     },
     dangling: {
       kind: 'wrong',
+      line: [6, 7],
       code: prog`
 ticket = 1
 age = 12
@@ -319,6 +324,7 @@ marks = int(input())
 if marks >= 40:
     print("pass")
 `,
+      idiom: 'Give the 40 a name at the top, `PASS_MARK = 40`. Capitals say: this never changes.',
     },
     fare: {
       starter: prog`
@@ -328,6 +334,7 @@ if age < 5:
 else:
     print("20")
 `,
+      idiom: '`elif` keeps the whole chain at one indentation. That is what it was made for.',
     },
     days: {
       starter: prog`
@@ -338,6 +345,7 @@ match day:
     case _:
         print("weekday")
 `,
+      idiom: 'With numbers in a row, `if 1 <= day <= 5:` is just as common as `match`.',
     },
     bigger: {
       starter: prog`
@@ -345,6 +353,7 @@ a, b = map(int, input().split())
 bigger = a   # not always
 print(bigger)
 `,
+      idiom: 'It is built in: `max(a, b)`.',
     },
     door: {
       starter: prog`
@@ -354,6 +363,7 @@ if ticket == 1 and age >= 18:
 else:
     print("buy a ticket")
 `,
+      idiom: 'Often written flat, special cases first: `if ticket != 1:`, then `elif age < 18:`, then `else:`.',
     },
   },
 }

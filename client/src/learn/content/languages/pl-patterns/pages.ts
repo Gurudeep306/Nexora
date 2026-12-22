@@ -9,11 +9,9 @@ const rowsColumns: Page = {
   id: 'rows-columns',
   title: 'Rows and columns',
   summary: 'A loop inside a loop: for every row, all the columns.',
-  minutes: 6,
   blocks: [
     { t: 'viz', algo: 'pl-pat-rect', caption: 'Watch the two counters. Try 1 row, then 1 column.' },
     { t: 'syntax', id: 'put', title: 'Print and stay on the line' },
-    { t: 'bridge', id: 'nest', rows: [{ id: 'stay', name: 'Stay on the line' }, { id: 'end', name: 'End the line' }] },
     {
       t: 'lab',
       id: 'rect',
@@ -34,7 +32,12 @@ const rowsColumns: Page = {
         { input: '4 1\n', output: '*\n*\n*\n*\n' },
       ],
       hints: ['The starter prints one star in each row.', 'The star line needs a loop of its own, inside the first one.', 'That inner loop counts from 1 to cols. The line ends after it.'],
+      slips: [
+        { id: 'swapped', out: ['**\n**\n**\n**\n**\n', '***\n***\n***\n', '*\n*\n*\n*\n*\n*\n*\n', '****\n'], say: 'Rows and columns have changed places. Which loop makes the rows?' },
+        { id: 'each', out: ['*\n*\n*\n*\n*\n*\n*\n*\n*\n*\n', '*\n*\n*\n*\n*\n*\n*\n*\n*\n', '*\n*\n*\n*\n*\n*\n*\n', '*\n*\n*\n*\n'], say: 'The line ends after every star. Which loop should be over before it ends?' },
+      ],
     },
+    { t: 'bridge', id: 'nest', rows: [{ id: 'stay', name: 'Stay on the line' }, { id: 'end', name: 'End the line' }] },
     { t: 'check', ids: ['pt-rect-count', 'pt-rect-order', 'pt-rect-restart'] },
     {
       t: 'deeper',
@@ -57,11 +60,9 @@ const triangles: Page = {
   id: 'triangles',
   title: 'Triangles',
   summary: 'Let the row decide where the inner loop stops.',
-  minutes: 7,
   blocks: [
     { t: 'viz', algo: 'pl-pat-triangle', caption: 'See how far c goes in each row. Try n at 1 and 5.' },
     { t: 'syntax', id: 'upto', title: 'As far as the row number' },
-    { t: 'bridge', id: 'upto', rows: [{ id: 'last', name: 'Up to r, r included' }] },
     {
       t: 'lab',
       id: 'down',
@@ -82,7 +83,12 @@ const triangles: Page = {
         { input: '3\n', output: '***\n**\n*\n' },
       ],
       hints: ['The starter grows. Only the end of the inner loop has to change.', 'For n = 4, rows 1, 2, 3, 4 need 4, 3, 2, 1 stars. Row plus stars is always 5.', 'So row r needs n - r + 1 stars.'],
+      slips: [
+        { id: 'less', out: ['***\n**\n*\n\n', '\n', '**\n*\n\n'], say: 'One star short in every row, and the last row is empty. How many stars does row 1 need?' },
+        { id: 'square', out: ['****\n****\n****\n****\n', '*\n', '***\n***\n***\n'], say: 'Every row has n stars. Where the inner loop stops has to depend on the row.' },
+      ],
     },
+    { t: 'bridge', id: 'upto', rows: [{ id: 'last', name: 'Up to r, r included' }] },
     { t: 'check', ids: ['pt-tri-total', 'pt-tri-rule', 'pt-tri-swap'] },
     {
       t: 'deeper',
@@ -109,11 +115,9 @@ const spaces: Page = {
   id: 'pyramids',
   title: 'Spaces and pyramids',
   summary: 'Print spaces first, and a shape can stand anywhere.',
-  minutes: 7,
   blocks: [
     { t: 'viz', algo: 'pl-pat-pyramid', caption: 'The dots are spaces. Try n at 4.' },
     { t: 'syntax', id: 'spaces', title: 'The loop for the spaces' },
-    { t: 'bridge', id: 'repeat', rows: [{ id: 'many', name: 'One star, r times, with no loop' }] },
     {
       t: 'lab',
       id: 'lean',
@@ -133,7 +137,12 @@ const spaces: Page = {
         { input: '5\n', output: '    *\n   ***\n  *****\n *******\n*********\n' },
       ],
       hints: ['The spaces of the starter are right. Count the stars you need: 1, 3, 5.', 'They grow by 2 a row, so the rule starts with 2 * r.', 'Row 1 needs 1 star: 2 * r - 1.'],
+      slips: [
+        { id: 'even', out: ['  **\n ****\n******\n', '**\n', '    **\n   ****\n  ******\n ********\n**********\n'], say: 'One star too many in every row, so the top is not a single star. What does your formula give for row 1?' },
+        { id: 'slope', out: [' *\n  ***\n   *****\n', ' *\n', ' *\n  ***\n   *****\n    *******\n     *********\n'], say: 'The stars are right, but the spaces grow from row to row. They have to shrink.' },
+      ],
     },
+    { t: 'bridge', id: 'repeat', rows: [{ id: 'many', name: 'One star, r times, with no loop' }] },
     { t: 'check', ids: ['pt-pyr-parts', 'pt-pyr-last', 'pt-pyr-after'] },
     {
       t: 'deeper',
@@ -156,11 +165,9 @@ const numbers: Page = {
   id: 'number-tables',
   title: 'Numbers in columns',
   summary: 'Print the counters themselves, and line them up.',
-  minutes: 6,
   blocks: [
     { t: 'viz', algo: 'pl-pat-numbers', caption: 'The counters write the table. Try n at 5.' },
     { t: 'syntax', id: 'width', title: 'A number in 4 places' },
-    { t: 'bridge', id: 'width', rows: [{ id: 'four', name: 'At least 4 places' }] },
     {
       t: 'lab',
       id: 'digits',
@@ -180,7 +187,12 @@ const numbers: Page = {
         { input: '5\n', output: '   1   2   3   4   5\n   2   4   6   8  10\n   3   6   9  12  15\n   4   8  12  16  20\n   5  10  15  20  25\n' },
       ],
       hints: ['The starter prints the same row every time. What is missing?', 'Each number depends on the row and on the column.', 'Print r * c instead of c, and keep the 4 places.'],
+      slips: [
+        { id: 'plus', out: ['   2   3   4\n   3   4   5\n   4   5   6\n', '   2\n', '   2   3   4   5   6\n   3   4   5   6   7\n   4   5   6   7   8\n   5   6   7   8   9\n   6   7   8   9  10\n'], say: 'These are sums. In a times table, row 2, column 3 is 6.' },
+        { id: 'width', out: ['1 2 3 \n2 4 6 \n3 6 9 \n', '1 \n', '1 2 3 4 5 \n2 4 6 8 10 \n3 6 9 12 15 \n4 8 12 16 20 \n5 10 15 20 25 \n'], say: 'The numbers are right, but they do not all take 4 places.' },
+      ],
     },
+    { t: 'bridge', id: 'width', rows: [{ id: 'four', name: 'At least 4 places' }] },
     { t: 'arrange', id: 'floyd', title: 'Counting on', goal: 'Print 1, then 2 3, then 4 5 6: a new row goes on counting where the last one stopped.', stdin: '3\n' },
     { t: 'check', ids: ['pt-num-cell', 'pt-num-width', 'pt-num-which'] },
     {
@@ -204,11 +216,9 @@ const frames: Page = {
   id: 'frames',
   title: 'Frames and hollow shapes',
   summary: 'Visit every cell, and let an if choose what it gets.',
-  minutes: 7,
   blocks: [
     { t: 'viz', algo: 'pl-pat-frame', caption: 'Each cell gets one question. Try n at 5, then 2.' },
     { t: 'syntax', id: 'edges', title: 'Is this cell on an edge?' },
-    { t: 'bridge', id: 'edges', rows: [{ id: 'any', name: 'One of several is enough' }] },
     {
       t: 'lab',
       id: 'count',
@@ -229,7 +239,12 @@ const frames: Page = {
         { input: '1\n', output: '*\n' },
       ],
       hints: ['The starter knows two of the four edges.', 'The left edge is column 1. Which column is the right edge?', 'Join two more questions with or: c is 1, c is n.'],
+      slips: [
+        { id: 'corners', out: ['*  *\n    \n    \n*  *\n', '*   *\n     \n     \n     \n*   *\n', '**\n**\n', '*\n'], say: 'Only the corners are left. "And" wants two edges at once. How many should be enough?' },
+        { id: 'hole', out: ['****\n**\n**\n****\n', '*****\n**\n**\n**\n*****\n', '**\n**\n', '*\n'], say: 'The side stars stand together, because nothing was printed inside. An empty place has to be printed too.' },
+      ],
     },
+    { t: 'bridge', id: 'edges', rows: [{ id: 'any', name: 'One of several is enough' }] },
     { t: 'check', ids: ['pt-frame-inside', 'pt-frame-diagonal', 'pt-frame-else'] },
     {
       t: 'deeper',

@@ -216,6 +216,7 @@ func main() {
   breaks: {
     newline: {
       kind: 'wrong',
+      line: 9,
       code: prog`
 package main
 
@@ -250,6 +251,7 @@ func main() {
     },
     zero: {
       kind: 'wrong',
+      line: [6, 7],
       code: prog`
 package main
 
@@ -284,6 +286,7 @@ func main() {
     },
     slope: {
       kind: 'wrong',
+      line: 8,
       code: prog`
 package main
 
@@ -326,6 +329,7 @@ func main() {
     },
     columns: {
       kind: 'wrong',
+      line: 8,
       code: prog`
 package main
 
@@ -360,6 +364,7 @@ func main() {
     },
     corners: {
       kind: 'wrong',
+      line: 9,
       code: prog`
 package main
 
@@ -467,6 +472,7 @@ func main() {
 	}
 }
 `,
+      idiom: 'The library can repeat text, so the inner loop becomes `strings.Repeat("*", cols)`.',
     },
     down: {
       starter: prog`
@@ -485,6 +491,7 @@ func main() {
 	}
 }
 `,
+      idiom: 'Or let the rows count down: `for r := n; r >= 1; r--`, with r stars in each.',
     },
     pyramid: {
       starter: prog`
@@ -506,6 +513,7 @@ func main() {
 	}
 }
 `,
+      idiom: 'Each part in one go: `strings.Repeat(" ", n-r)`, then `strings.Repeat("*", 2*r-1)`.',
     },
     table: {
       starter: prog`
@@ -524,6 +532,7 @@ func main() {
 	}
 }
 `,
+      idiom: '`%4d` puts the number to the right of its 4 places, `%-4d` to the left.',
     },
     frame: {
       starter: prog`
@@ -546,6 +555,7 @@ func main() {
 	}
 }
 `,
+      idiom: 'Give the question a name: `edge := r == 1 || r == n || c == 1 || c == n`. Then the `if` reads by itself.',
     },
   },
 }

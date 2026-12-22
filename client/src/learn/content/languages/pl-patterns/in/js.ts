@@ -186,6 +186,7 @@ for (let r = 1; r <= n; r++) {
   breaks: {
     newline: {
       kind: 'wrong',
+      line: 4,
       code: prog`
 for (let r = 1; r <= 2; r++) {
   for (let c = 1; c <= 3; c++) {
@@ -208,6 +209,7 @@ for (let r = 1; r <= 2; r++) {
     },
     zero: {
       kind: 'wrong',
+      line: [1, 2],
       code: prog`
 for (let r = 0; r < 3; r++) {
   for (let c = 0; c < r; c++) {
@@ -230,6 +232,7 @@ for (let r = 1; r <= 3; r++) {
     },
     slope: {
       kind: 'wrong',
+      line: 3,
       code: prog`
 const n = 3;
 for (let r = 1; r <= n; r++) {
@@ -260,6 +263,7 @@ for (let r = 1; r <= n; r++) {
     },
     columns: {
       kind: 'wrong',
+      line: 3,
       code: prog`
 for (let r = 3; r <= 4; r++) {
   for (let c = 1; c <= 4; c++) {
@@ -282,6 +286,7 @@ for (let r = 3; r <= 4; r++) {
     },
     corners: {
       kind: 'wrong',
+      line: 4,
       code: prog`
 const n = 4;
 for (let r = 1; r <= n; r++) {
@@ -356,6 +361,7 @@ for (let r = 1; r <= rows; r++) {
   console.log();
 }
 `,
+      idiom: 'Text can repeat itself, so the inner loop becomes `"*".repeat(cols)`.',
     },
     down: {
       starter: prog`
@@ -367,6 +373,7 @@ for (let r = 1; r <= n; r++) {
   console.log();
 }
 `,
+      idiom: 'Or let the rows count down: `for (let r = n; r >= 1; r--)`, with r stars in each.',
     },
     pyramid: {
       starter: prog`
@@ -381,6 +388,7 @@ for (let r = 1; r <= n; r++) {
   console.log();
 }
 `,
+      idiom: 'In one line: `" ".repeat(n - r) + "*".repeat(2 * r - 1)`.',
     },
     table: {
       starter: prog`
@@ -392,6 +400,7 @@ for (let r = 1; r <= n; r++) {
   console.log();
 }
 `,
+      idiom: '`padStart(4)` puts the text to the right of its 4 places, `padEnd(4)` to the left.',
     },
     frame: {
       starter: prog`
@@ -407,6 +416,7 @@ for (let r = 1; r <= n; r++) {
   console.log();
 }
 `,
+      idiom: 'With the question in a `const edge`, one line prints both: `process.stdout.write(edge ? "*" : " ")`.',
     },
   },
 }

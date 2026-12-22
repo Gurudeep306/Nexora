@@ -130,6 +130,7 @@ console.log(Boolean([]));
   breaks: {
     spelling: {
       kind: 'runtime',
+      line: 1,
       code: prog`
 const passed = True;
 console.log(passed);
@@ -150,6 +151,7 @@ console.log(passed);
     },
     assign: {
       kind: 'wrong',
+      line: 2,
       code: prog`
 let x = 3;
 const same = (x = 5);
@@ -168,6 +170,7 @@ console.log("x is", x);
     },
     either: {
       kind: 'wrong',
+      line: 2,
       code: prog`
 const day = 2;
 const weekend = day === 6 || 7;
@@ -184,6 +187,7 @@ console.log(weekend);
     },
     order: {
       kind: 'runtime',
+      line: 2,
       code: prog`
 const name = null;
 console.log(name.length > 3 && name !== null);
@@ -204,6 +208,7 @@ console.log(name !== null && name.length > 3);
     },
     truthy: {
       kind: 'wrong',
+      line: 2,
       code: prog`
 const cart = [];
 const hasItems = Boolean(cart);
@@ -250,6 +255,7 @@ const marks = Number(require("fs").readFileSync(0, "utf8"));
 const passed = false;   // change this
 console.log(passed ? "yes" : "no");
 `,
+      idiom: 'Yes-or-no names often start with `is` or `has`: `const isPass = marks >= 40`.',
     },
     leap: {
       starter: prog`
@@ -257,6 +263,7 @@ const year = Number(require("fs").readFileSync(0, "utf8"));
 const leap = year % 4 === 0;   // not the whole rule yet
 console.log(leap ? "yes" : "no");
 `,
+      idiom: 'Nothing ready-made, but `new Date(year, 1, 29).getDate() === 29` asks whether 29 February exists.',
     },
     average: {
       starter: prog`
@@ -264,6 +271,7 @@ const [total, count] = require("fs").readFileSync(0, "utf8").split(" ").map(Numb
 const good = total / count >= 40;   // wrong when count is 0
 console.log(good ? "yes" : "no");
 `,
+      idiom: 'For a missing value there is a short form: `name?.length > 3` never fails.',
     },
     digits: {
       starter: prog`
@@ -271,6 +279,7 @@ const n = Number(require("fs").readFileSync(0, "utf8"));
 const two = n >= 10;
 console.log(two ? "yes" : "no");
 `,
+      idiom: 'Often written as `10 <= n && n <= 99`. The short `10 <= n <= 99` runs, but is always true.',
     },
     left: {
       starter: prog`
@@ -278,6 +287,7 @@ const left = Number(require("fs").readFileSync(0, "utf8"));
 const some = left !== 0;
 console.log(some ? "yes" : "no");
 `,
+      idiom: 'For a list you will often see `if (cart.length)`: 0 counts as false.',
     },
   },
 }

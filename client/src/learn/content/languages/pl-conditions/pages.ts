@@ -9,11 +9,9 @@ const booleans: Page = {
   id: 'booleans',
   title: 'True and false',
   summary: 'A comparison is a question, and its answer is a value you can keep.',
-  minutes: 5,
   blocks: [
     { t: 'viz', algo: 'pl-cond-question', caption: 'Ask a question, keep the answer. Try 39 and 40.' },
     { t: 'syntax', id: 'store', title: 'Keep an answer' },
-    { t: 'bridge', id: 'store', rows: [{ id: 'name', name: 'Making the name' }, { id: 'prints', name: 'How true prints' }] },
     {
       t: 'lab',
       id: 'store',
@@ -34,7 +32,12 @@ const booleans: Page = {
         { input: '100\n', output: 'yes\n' },
       ],
       hints: ['Only the line that sets passed has to change.', 'passed can hold the answer to a question about marks.', 'The question is: marks >= 40.'],
+      slips: [
+        { id: 'edge', out: ['yes\n', 'no\n', 'no\n', 'no\n', 'yes\n'], say: '40 itself should be a pass. Does your question let exactly 40 through?' },
+        { id: 'reversed', out: ['no\n', 'no\n', 'yes\n', 'yes\n', 'no\n'], say: 'Every answer is the wrong way round. Your question asks who failed.' },
+      ],
     },
+    { t: 'bridge', id: 'store', rows: [{ id: 'name', name: 'Making the name' }, { id: 'prints', name: 'How true prints' }] },
     { t: 'arrange', id: 'bonus', title: 'Five bonus marks', goal: 'Add 5 to the marks. Then print `yes` for 40 or more, otherwise `no`.', stdin: '35\n' },
     { t: 'check', ids: ['pc-bool-store', 'pc-bool-count', 'pc-bool-later'] },
     {
@@ -58,11 +61,9 @@ const comparison: Page = {
   id: 'comparison',
   title: 'Comparing values',
   summary: 'Six ways to compare, the edges of a range, and the difference between storing and asking.',
-  minutes: 6,
   blocks: [
     { t: 'viz', algo: 'pl-cond-range', caption: 'A range has two ends, so it takes two questions. Try 2, 3 and 8.' },
     { t: 'syntax', id: 'range', title: 'From 3 to 7' },
-    { t: 'bridge', id: 'range', rows: [{ id: 'both', name: 'Both questions' }, { id: 'chain', name: 'Written as in maths' }, { id: 'equal', name: 'Are they equal?' }] },
     {
       t: 'lab',
       id: 'edges',
@@ -84,7 +85,12 @@ const comparison: Page = {
         { input: '100\n', output: 'no\n' },
       ],
       hints: ['The starter only looks at the lower end. Try 100 in your head.', 'The smallest number with two digits is 10. What is the biggest?', 'Two questions joined: at least 10, and at most 99.'],
+      slips: [
+        { id: 'ends', out: ['yes\n', 'no\n', 'no\n', 'no\n', 'no\n'], say: '10 and 99 have two digits as well. Do your two questions let the ends in?' },
+        { id: 'or', out: ['yes\n', 'yes\n', 'yes\n', 'yes\n', 'yes\n'], say: 'It says yes to every number. How many of your two questions have to be true?' },
+      ],
     },
+    { t: 'bridge', id: 'range', rows: [{ id: 'both', name: 'Both questions' }, { id: 'chain', name: 'Written as in maths' }, { id: 'equal', name: 'Are they equal?' }] },
     { t: 'check', ids: ['pc-cmp-edge', 'pc-cmp-opposite', 'pc-cmp-outside'] },
     {
       t: 'deeper',
@@ -107,11 +113,9 @@ const logic: Page = {
   id: 'logic',
   title: 'And, or, not',
   summary: 'Small questions joined into bigger ones, and what binds first.',
-  minutes: 7,
   blocks: [
     { t: 'viz', algo: 'pl-cond-leap', caption: 'Every fourth year is a leap year, but a century only every 400 years. Try 2000 and 2024.' },
     { t: 'syntax', id: 'logic', title: 'Free at the weekend, unless there is an exam' },
-    { t: 'bridge', id: 'logic', rows: [{ id: 'and', name: 'And: both' }, { id: 'or', name: 'Or: at least one' }, { id: 'not', name: 'Not: the opposite' }] },
     {
       t: 'lab',
       id: 'not',
@@ -132,7 +136,12 @@ const logic: Page = {
         { input: '2100\n', output: 'no\n' },
       ],
       hints: ['The starter says yes to 1900. Which question would stop it?', 'A century divides by 100. So: divides by 4 and does not divide by 100.', '2000 still has to pass: add "or divides by 400" around the pair.'],
+      slips: [
+        { id: 'four', out: ['yes\n', 'yes\n', 'yes\n', 'no\n', 'yes\n'], say: 'Right for most years, but 1900 was not a leap year. Centuries need a question of their own.' },
+        { id: 'century', out: ['yes\n', 'no\n', 'no\n', 'no\n', 'no\n'], say: 'Now no century is a leap year, but 2000 was one. What is special about it?' },
+      ],
     },
+    { t: 'bridge', id: 'logic', rows: [{ id: 'and', name: 'And: both' }, { id: 'or', name: 'Or: at least one' }, { id: 'not', name: 'Not: the opposite' }] },
     { t: 'check', ids: ['pc-log-prec', 'pc-log-leap', 'pc-log-demorgan'] },
     {
       t: 'deeper',
@@ -158,11 +167,9 @@ const shortCircuit: Page = {
   id: 'short-circuit',
   title: 'Short-circuiting',
   summary: 'The right side sometimes never runs, and that keeps programs safe.',
-  minutes: 6,
   blocks: [
     { t: 'viz', algo: 'pl-cond-short', caption: 'With x at 0, the right side goes dark. Try 5 to wake it up.' },
     { t: 'syntax', id: 'guard', title: 'A guard and what it guards' },
-    { t: 'bridge', id: 'guard', rows: [{ id: 'stop', name: 'Stops when settled' }, { id: 'fallback', name: 'A value to fall back on' }] },
     {
       t: 'lab',
       id: 'guard',
@@ -183,7 +190,12 @@ const shortCircuit: Page = {
         { input: '40 1\n', output: 'yes\n' },
       ],
       hints: ['Which input makes the division go wrong?', 'Ask about count before you divide by it.', 'Put "count is not 0, and" in front of the question that is there.'],
+      slips: [
+        { id: 'above', out: ['yes\n', 'no\n', 'no\n', 'no\n', 'no\n'], say: 'An average of exactly 40 is enough. Does your question let it through?' },
+        { id: 'zero', out: ['yes\n', 'no\n', 'yes\n', 'no\n', 'yes\n'], say: 'A count of 0 gives yes here. With nobody to count there is no average, so the answer should be no.' },
+      ],
     },
+    { t: 'bridge', id: 'guard', rows: [{ id: 'stop', name: 'Stops when settled' }, { id: 'fallback', name: 'A value to fall back on' }] },
     { t: 'check', ids: ['pc-sc-skip', 'pc-sc-or', 'pc-sc-guard'] },
     {
       t: 'deeper',
@@ -204,11 +216,9 @@ const truthiness: Page = {
   id: 'truthiness',
   title: 'What counts as true',
   summary: 'Numbers, text and lists used as conditions: welcome in some languages, refused in others.',
-  minutes: 5,
   blocks: [
     { t: 'viz', algo: 'pl-cond-truthy', caption: 'Guess each one before you press next.' },
     { t: 'syntax', id: 'empty', title: 'Did they type anything?' },
-    { t: 'bridge', id: 'empty', rows: [{ id: 'number', name: 'A number as a condition' }, { id: 'text', name: 'Is there any text?' }, { id: 'list', name: 'An empty list' }] },
     {
       t: 'lab',
       id: 'truthy',
@@ -228,7 +238,12 @@ const truthiness: Page = {
         { input: '-2\n', output: 'no\n' },
       ],
       hints: ['The starter asks "is it anything but 0?". For which input is that wrong?', '-2 is not 0, but nobody can buy a ticket.', 'Say it as it is meant: is it above 0?'],
+      slips: [
+        { id: 'none', out: ['yes\n', 'yes\n', 'yes\n', 'no\n'], say: '0 tickets left is not "at least one", but your question lets 0 through.' },
+        { id: 'two', out: ['yes\n', 'no\n', 'no\n', 'no\n'], say: '1 ticket left is enough. Which number does your question start from?' },
+      ],
     },
+    { t: 'bridge', id: 'empty', rows: [{ id: 'number', name: 'A number as a condition' }, { id: 'text', name: 'Is there any text?' }, { id: 'list', name: 'An empty list' }] },
     { t: 'check', ids: ['pc-truth-say', 'pc-truth-space', 'pc-truth-word'] },
     {
       t: 'deeper',

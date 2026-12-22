@@ -228,6 +228,7 @@ func main() {
   breaks: {
     block: {
       kind: 'compile',
+      line: 7,
       code: prog`
 package main
 
@@ -262,6 +263,7 @@ func main() {
     },
     separate: {
       kind: 'wrong',
+      line: [10, 13],
       code: prog`
 package main
 
@@ -302,6 +304,7 @@ func main() {
     },
     stop: {
       kind: 'wrong',
+      line: [8, 9],
       code: prog`
 package main
 
@@ -341,6 +344,7 @@ func main() {
     },
     half: {
       kind: 'compile',
+      line: 7,
       code: prog`
 package main
 
@@ -375,6 +379,7 @@ func main() {
     },
     dangling: {
       kind: 'wrong',
+      line: [11, 12],
       code: prog`
 package main
 
@@ -478,6 +483,7 @@ func main() {
 	}
 }
 `,
+      idiom: 'Give the 40 a name: `const passMark = 40`.',
     },
     fare: {
       starter: prog`
@@ -495,6 +501,7 @@ func main() {
 	}
 }
 `,
+      idiom: 'Go programmers like a `switch` with no value for this: `switch { case age < 5: … case age < 18: … }`.',
     },
     days: {
       starter: prog`
@@ -513,6 +520,7 @@ func main() {
 	}
 }
 `,
+      idiom: 'Go programmers reach for `switch` early. Commas do the grouping: `case 1, 2, 3, 4, 5:`.',
     },
     bigger: {
       starter: prog`
@@ -527,6 +535,7 @@ func main() {
 	fmt.Println(bigger)
 }
 `,
+      idiom: 'It is built in since Go 1.21: `max(a, b)`.',
     },
     door: {
       starter: prog`
@@ -544,6 +553,7 @@ func main() {
 	}
 }
 `,
+      idiom: 'Go style deals with the special cases first and keeps the normal case on the left, not indented.',
     },
   },
 }

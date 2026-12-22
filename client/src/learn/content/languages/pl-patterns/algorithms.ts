@@ -75,12 +75,14 @@ export const rect: Algorithm = {
       for (let r = 1; r <= rows; r++) {
         p.row(r)
         t.step('row', `Row ${r}. The outer counter waits here until the row is finished.`, { r })
+        if (r === 2) t.ask({ q: 'Row 2 begins. Which column comes first?', answer: '1', wrong: [String(cols + 1), String(cols)], why: 'The inner loop starts from the beginning every time the outer one takes a step.' })
         p.again()
         t.step('again', r === 1 ? 'The inner counter starts at 1.' : 'The inner counter starts at 1 again, not where it stopped.', { r, c: 1 })
         for (let c = 1; c <= cols; c++) {
           p.put(r, c, c, '*')
           t.step('cell', c === cols ? `Column ${c}: the last star of this row.` : `Row ${r}, column ${c}: one star.`, { r, c })
         }
+        if (rows === 1) t.ask({ q: 'The star loop is over. What happens now?', answer: 'The line ends', wrong: ['One more star', 'The line has ended already'], why: 'The line ends once, after the inner loop, not after each star.' })
         p.end()
         t.step('line', 'The inner loop is over. Now, and only now, the line ends.', { r })
       }
@@ -109,6 +111,7 @@ export const triangle: Algorithm = {
       for (let r = 1; r <= n; r++) {
         p.row(r)
         t.step('row', `Row ${r}.`, { n, r })
+        if (r === Math.min(2, n)) t.ask({ q: `How many stars will row ${r} get?`, answer: String(r), wrong: [n, r + 1, r - 1].filter((x) => x !== r).slice(0, 2).map(String), why: 'The inner loop stops when c reaches r.' })
         p.again()
         t.step('again', `r is ${r}, so c goes from 1 to ${r}: ${s(r, 'star')}.`, { n, r, c: 1 })
         for (let c = 1; c <= r; c++) {
@@ -143,6 +146,8 @@ export const pyramid: Algorithm = {
       for (let r = 1; r <= n; r++) {
         const gap = n - r
         const stars = 2 * r - 1
+        const need = (a: number, b: number) => `${s(a, 'space')}, ${s(b, 'star')}`
+        if (r === Math.min(2, n)) t.ask({ q: `What will row ${r} need?`, answer: need(gap, stars), wrong: [need(gap + 1, stars), need(gap, stars + 1)], why: `n - r spaces push the stars in, and row ${r} has 2 * ${r} - 1 stars.` })
         p.row(r)
         t.step('row', `Row ${r}: ${gap ? s(gap, 'space') : 'no space'}, then ${s(stars, 'star')}.`, { n, r })
         for (let c = 1; c <= gap; c++) {
@@ -177,6 +182,7 @@ export const numbers: Algorithm = {
     return trace((t) => {
       const p = press(t, n, n)
       t.step('start', 'No stars now: each cell prints its row times its column.', { n })
+      let asked = false
       for (let r = 1; r <= n; r++) {
         p.row(r)
         t.step('row', `Row ${r}: the ${r} times table.`, { n, r })
@@ -184,6 +190,11 @@ export const numbers: Algorithm = {
           const text = String(r * c).padStart(4)
           p.put(r, c, c, text, text.replace(/ /g, DOT))
           const gap = 4 - String(r * c).length
+          // Stop at the first number with two digits, or at the last one if there is none.
+          if (!asked && (r * c > 9 || (r === n && c === n))) {
+            asked = true
+            t.ask({ q: `${r * c} comes next. How many spaces go in front of it?`, answer: String(gap), wrong: [String(gap === 3 ? 2 : 3), '4'], why: `Each number gets 4 places in all, and ${r * c} takes ${4 - gap} of them.` })
+          }
           t.step('cell', `${r} times ${c} is ${r * c}: ${s(gap, 'space')} and ${s(4 - gap, 'digit')}.`, { n, r, c })
         }
         p.end()
@@ -216,6 +227,8 @@ export const frame: Algorithm = {
         p.row(r)
         for (let c = 1; c <= n; c++) {
           const edge = [r === 1 && 'the top row', r === n && 'the bottom row', c === 1 && 'the left column', c === n && 'the right column'].filter(Boolean) as string[]
+          const first = n > 2 ? r === 2 && c === 2 : r === 1 && c === 1
+          if (first) t.ask({ q: `Row ${r}, column ${c} comes next. What is printed there?`, answer: edge.length ? 'a star' : 'a space', wrong: [edge.length ? 'a space' : 'a star', 'nothing at all'], why: edge.length ? 'It lies on an edge.' : 'It is on no edge, but something has to be printed, or the next star would slide in here.' })
           // The question is shown on its own twice: once for a yes, once for a no.
           if (!asked || (!edge.length && !inside)) {
             if (c === 1) p.again()
