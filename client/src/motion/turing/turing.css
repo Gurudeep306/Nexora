@@ -11,7 +11,7 @@
 /* the tape */
 .tm-over { display: flex; justify-content: space-between; min-height: 20px; }
 .tm-round { font: 600 14px/20px var(--fig-sans); color: var(--text-2); }
-.tm-tape { position: relative; overflow: hidden; height: 88px; mask-image: linear-gradient(90deg, transparent, #000 28px calc(100% - 28px), transparent); }
+.tm-tape { position: relative; overflow: hidden; height: 88px; }
 .tm-strip { position: relative; display: flex; padding-top: 38px; transition: transform var(--ms, 0ms) cubic-bezier(0.2, 0, 0.1, 1); }
 .tm-cell { display: grid; place-items: center; flex: none; width: calc(var(--cell, 38px) - 2px); height: 38px; margin-inline: 1px; border-radius: 4px; background: var(--surface-3); font: 600 16px var(--fig-mono); color: var(--fig-ink); transition: background-color var(--ms, 0ms), color var(--ms, 0ms); }
 .tm-cell[data-blank] { color: var(--text-3); font-weight: 400; }
@@ -186,7 +186,7 @@
   .tm-part.tm-part[data-part='to'] { width: 60px; font-size: 12.5px; }
   .am.tm.nm .tm-make.tm-make { border-spacing: 2px 4px; }
   .am.tm.nm .tm-make.tm-make :is(td, th) { font-size: 13px; }
-  .am.tm.nm .tm-make.tm-make th { padding-right: 3px; }
+  .am.tm.nm .tm-make.tm-make th { padding-right: 8px; }
   .tm-band { gap: 6px 10px; padding: 7px 6px; }
   .tm .am-seg button { padding: 0 10px; }
   :root[data-ui='ink'] .tm-list ol li { padding: 0 8px; gap: 4px; }

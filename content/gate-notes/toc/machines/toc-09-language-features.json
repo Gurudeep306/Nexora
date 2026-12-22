@@ -2,7 +2,7 @@
   "kind": "turing",
   "show": "rings",
   "title": "What a compiler checks, and the class it needs",
-  "hint": "The dark chip is the new one in each step.",
+  "hint": "The filled chip is the new one in each step.",
   "drops": [
     {
       "title": "Names, numbers, keywords",
