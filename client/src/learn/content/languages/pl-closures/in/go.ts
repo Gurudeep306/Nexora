@@ -16,7 +16,9 @@ fmt.Println(y)                   // @done`,
     'pl-fn-lambda': prog`
 // in countIf
 for _, x := range xs {
-	if test(x) { count++ }       // @test
+	if test(x) {                 // @test
+		count++
+	}
 }
 // in main
 odd := countIf(xs,               // @start
@@ -47,7 +49,9 @@ fmt.Println(show())              // @done`,
     'pl-fn-pipeline': prog`
 total := 0                       // @start
 for _, x := range xs {
-	if x%2 != 0 { continue }     // @filter
+	if x%2 != 0 {                // @filter
+		continue
+	}
 	square := x * x              // @map
 	total += square              // @reduce
 }
@@ -464,10 +468,9 @@ import "fmt"
 
 func main() {
 `,
-      lines: ['\tfor _, x := range []int{1, 2, 3, 4} {', '\t\tif {{x%2 == 0|x%2 != 0|x > 2}} { continue }', '\t\tout := x * 10', '\t\tfmt.Println(out)', '\t}'],
+      lines: ['\tfor _, x := range []int{1, 2, 3, 4} {', '\t\tif {{x%2 != 0|x%2 == 0|x > 2}} {', '\t\t\tfmt.Println(x * 10)', '\t\t}', '\t}'],
       after: '}',
       out: '10\n30\n',
-      free: [[1, 2]],
     },
   },
   makes: {
