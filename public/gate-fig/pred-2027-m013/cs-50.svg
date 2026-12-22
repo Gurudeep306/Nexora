@@ -1,0 +1,24 @@
+<svg xmlns="http://www.w3.org/2000/svg" viewBox="0 0 420 314" role="img" aria-label="Hasse diagram. Lines from the lower to the upper element: b to c, b to d, c to a, d to a, e to c, e to d, f to b, f to e" fill="none" stroke="currentColor" stroke-width="1.6" font-family="Arial, Helvetica, sans-serif" font-size="16">
+<title>Hasse diagram. Lines from the lower to the upper element: b to c, b to d, c to a, d to a, e to c, e to d, f to b, f to e</title>
+<defs><marker id="ah" viewBox="0 0 10 10" refX="9" refY="5" markerWidth="7" markerHeight="7" orient="auto"><path d="M0,0.8 L10,5 L0,9.2 z" fill="currentColor" stroke="none"/></marker></defs>
+<line x1="130" y1="179" x2="130" y2="135"/>
+<line x1="145.3" y1="188.6" x2="274.7" y2="125.4"/>
+<line x1="142.2" y1="106.1" x2="197.8" y2="51.9"/>
+<line x1="277.8" y1="106.1" x2="222.2" y2="51.9"/>
+<line x1="274.7" y1="188.6" x2="145.3" y2="125.4"/>
+<line x1="290" y1="179" x2="290" y2="135"/>
+<line x1="197.8" y1="262.1" x2="142.2" y2="207.9"/>
+<line x1="222.2" y1="262.1" x2="277.8" y2="207.9"/>
+<circle cx="210" cy="40" r="17"/>
+<text x="210" y="45" fill="currentColor" stroke="none" text-anchor="middle" >a</text>
+<circle cx="130" cy="196" r="17"/>
+<text x="130" y="201" fill="currentColor" stroke="none" text-anchor="middle" >b</text>
+<circle cx="130" cy="118" r="17"/>
+<text x="130" y="123" fill="currentColor" stroke="none" text-anchor="middle" >c</text>
+<circle cx="290" cy="118" r="17"/>
+<text x="290" y="123" fill="currentColor" stroke="none" text-anchor="middle" >d</text>
+<circle cx="290" cy="196" r="17"/>
+<text x="290" y="201" fill="currentColor" stroke="none" text-anchor="middle" >e</text>
+<circle cx="210" cy="274" r="17"/>
+<text x="210" y="279" fill="currentColor" stroke="none" text-anchor="middle" >f</text>
+</svg>

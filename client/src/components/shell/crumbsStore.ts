@@ -10,6 +10,7 @@
 import { useEffect, useSyncExternalStore } from 'react'
 import { useLocation } from 'react-router-dom'
 import { crumbs, mergeCrumbs, type Crumb, type NavViewer } from './nav'
+import { rememberName } from './pageNames'
 
 let current: { key: string; list: Crumb[] } | null = null
 const listeners = new Set<() => void>()
@@ -20,11 +21,12 @@ const subscribe = (l: () => void) => {
 }
 
 export function useCrumbs(list: Crumb[] | null | undefined): void {
-  const { key } = useLocation()
+  const { key, pathname } = useLocation()
   const sig = JSON.stringify(list ?? null)
   useEffect(() => {
     const parsed = JSON.parse(sig) as Crumb[] | null
     current = parsed?.length ? { key, list: parsed } : null
+    if (parsed?.length) rememberName(pathname, parsed)
     emit()
     return () => {
       if (current?.key === key) {
@@ -32,7 +34,7 @@ export function useCrumbs(list: Crumb[] | null | undefined): void {
         emit()
       }
     }
-  }, [key, sig])
+  }, [key, pathname, sig])
 }
 
 /** The full trail for the page on screen. */

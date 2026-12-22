@@ -64,12 +64,20 @@
       ],
       "steps": [
         {
-          "title": "Find the contrast",
-          "body": "\"but typically **organized** ones are more successful\" — the word in the blank must be an antonym of *organized*."
+          "title": "Look for the contrast",
+          "body": "The word \"but\" sets the blank against **organized**."
         },
         {
-          "title": "Pick the antonym",
-          "body": "*Meandering* = wandering aimlessly, without a fixed plan — the opposite of organized. Such an investigation can *sometimes* stumble on new facts."
+          "title": "Find the opposite",
+          "body": "*Meandering* means wandering without a plan."
+        },
+        {
+          "title": "The others",
+          "body": "*Systematic* and *consistent* are close to organized, and *timely* means at the right time. None is an opposite."
+        },
+        {
+          "title": "Answer",
+          "body": "meandering: option (A)."
         }
       ],
       "answer": {
@@ -114,12 +122,20 @@
       ],
       "steps": [
         {
-          "title": "Diagonal of the square",
-          "body": "Side $= \\sqrt{d}$, so diagonal $= \\sqrt{2}\\cdot\\sqrt{d}$ and $\\text{diagonal}^2 = 2d$."
+          "title": "Side of the square",
+          "body": "The area is $d$, so the side is $\\sqrt d$."
         },
         {
-          "title": "Area of the circle",
-          "body": "Radius $r = \\dfrac{\\text{diagonal}}{2}$, so $\\pi r^2 = \\pi\\dfrac{\\text{diagonal}^2}{4} = \\pi\\dfrac{2d}{4} = \\dfrac{1}{2}\\pi d$."
+          "title": "Diagonal",
+          "body": "By Pythagoras, diagonal$^2 = d + d = 2d$."
+        },
+        {
+          "title": "Circle",
+          "body": "The diameter is the diagonal, so $r^2 = \\dfrac{\\text{diagonal}^2}{4} = \\dfrac{2d}{4} = \\dfrac d2$. The area is $\\pi r^2 = \\frac12 \\pi d$, option (D)."
+        },
+        {
+          "title": "Check",
+          "body": "Only (A) and (D) grow like an area ($d$ is already an area), and $\\pi d$ would be twice too large."
         }
       ],
       "answer": {
@@ -218,12 +234,16 @@
       ],
       "steps": [
         {
-          "title": "Ratios",
-          "body": "$12/2 = 6$, $60/12 = 5$, $240/60 = 4$, $720/240 = 3$, $1440/720 = 2$."
+          "title": "Look at the ratios",
+          "body": "$\\frac{12}{2} = 6$, $\\frac{60}{12} = 5$, $\\frac{240}{60} = 4$, $\\frac{720}{240} = 3$, $\\frac{1440}{720} = 2$. The multiplier falls by $1$ each time."
         },
         {
-          "title": "Continue",
-          "body": "Next multiplier is 1: $1440\\times1 = 1440$; then $\\times 0$ gives $0$, matching the last term."
+          "title": "Next term",
+          "body": "The next multiplier is $1$: $1440 \\times 1 = 1440$, option (B)."
+        },
+        {
+          "title": "Check with the last term",
+          "body": "The multiplier after that is $0$: $1440 \\times 0 = 0$, as given."
         }
       ],
       "answer": {
@@ -266,12 +286,20 @@
       "given": "| Quantity | Men | Women |\n|---|---|---|\n| Gift each | Rs 750 | Rs 1000 |\n| Fraction claiming | 8/9 | 2/3 |\n| Total eligible | m + w = 300 | |",
       "steps": [
         {
-          "title": "Payout per eligible person",
-          "body": "Men: $750\\cdot\\frac{8}{9} = \\frac{2000}{3}$. Women: $1000\\cdot\\frac{2}{3} = \\frac{2000}{3}$."
+          "title": "Set up",
+          "body": "Let there be $m$ men and $w$ women, with $m + w = 300$. We are not told $m$ and $w$ separately."
+        },
+        {
+          "title": "Average paid per eligible man",
+          "body": "$\\frac89$ of them take $750$ each: $\\frac89 \\times 750 = \\frac{2000}{3}$."
+        },
+        {
+          "title": "Average paid per eligible woman",
+          "body": "$\\frac23$ of them take $1000$ each: $\\frac23 \\times 1000 = \\frac{2000}{3}$. It is the same amount, so the split does not matter."
         },
         {
           "title": "Total",
-          "body": "Total $= \\frac{2000}{3}(m + w) = \\frac{2000}{3}\\cdot300 = 2{,}00{,}000$."
+          "body": "$\\frac{2000}{3} \\times 300 = 2{,}00{,}000$ rupees, option (B)."
         }
       ],
       "answer": {
@@ -523,12 +551,20 @@
       ],
       "steps": [
         {
-          "title": "Standard series",
-          "body": "$\\sum_{n\\ge0} x^n = \\frac{1}{1-x}$, $\\sum_{n\\ge0} n x^n = \\frac{x}{(1-x)^2}$."
+          "title": "Write the generating function",
+          "body": "$G(x) = \\sum (2n + 3)x^n = 2\\sum n x^n + 3\\sum x^n$."
+        },
+        {
+          "title": "Use two standard series",
+          "body": "$\\sum x^n = \\dfrac{1}{1-x}$ and $\\sum n x^n = \\dfrac{x}{(1-x)^2}$."
         },
         {
           "title": "Combine",
-          "body": "$G(x) = \\frac{2x}{(1-x)^2} + \\frac{3}{1-x} = \\frac{2x + 3(1-x)}{(1-x)^2} = \\frac{3 - x}{(1-x)^2}$."
+          "body": "$$G(x) = \\frac{2x}{(1-x)^2} + \\frac{3}{1-x} = \\frac{2x + 3 - 3x}{(1-x)^2} = \\frac{3 - x}{(1-x)^2}$$ This is option (D)."
+        },
+        {
+          "title": "Check",
+          "body": "At $x = 0$ it gives $3$, and $a_0 = 3$."
         }
       ],
       "answer": {
@@ -626,12 +662,20 @@
       ],
       "steps": [
         {
-          "title": "enqueue at head",
-          "body": "New node's next = head; head = new node. Constant work: $\\Theta(1)$."
+          "title": "Enqueue at the head",
+          "body": "The new node points to the old head, and the head pointer moves. The length of the list does not matter: $\\Theta(1)$."
         },
         {
-          "title": "dequeue at tail",
-          "body": "After removing the tail, the new tail (its predecessor) must get next = NULL and tail must point to it. With only forward links, finding the predecessor requires traversing from head: $\\Theta(n)$."
+          "title": "Dequeue at the tail",
+          "body": "After removing the last node, the node **before** it becomes the tail. The links only go forward, so we must walk from the head to find it: $\\Theta(n)$."
+        },
+        {
+          "title": "Answer",
+          "body": "$\\Theta(1), \\Theta(n)$: option (B)."
+        },
+        {
+          "title": "Remark",
+          "body": "Doing it the other way round (insert at the tail, delete at the head) would make both $\\Theta(1)$."
         }
       ],
       "answer": {
@@ -731,12 +775,20 @@
       ],
       "steps": [
         {
-          "title": "Check each trait",
-          "body": "**I.** RISC is load/store: arithmetic works only on registers ✓. **II.** Fixed-length instructions simplify fetch/decode and pipelining ✓. **III.** Simple instructions allow a hardwired (not microprogrammed) control unit ✓."
+          "title": "Statement I",
+          "body": "A RISC processor computes only with registers. Memory is reached only by load and store. Yes."
         },
         {
-          "title": "Conclude",
-          "body": "All three are RISC characteristics: I, II and III."
+          "title": "Statement II",
+          "body": "All instructions have the same length, which makes fetching and decoding simple. Yes."
+        },
+        {
+          "title": "III",
+          "body": "Simple instructions need only simple control, so it can be built directly in hardware. Yes."
+        },
+        {
+          "title": "Answer",
+          "body": "I, II and III: option (D)."
         }
       ],
       "answer": {
@@ -781,12 +833,20 @@
       ],
       "steps": [
         {
-          "title": "Upper bound",
-          "body": "Subset construction gives an equivalent DFA with at most $2^n$ states, so the minimal DFA has $k \\le 2^n$."
+          "title": "From NFA to DFA",
+          "body": "Each state of the DFA is a **set** of states of the NFA. There are $2^n$ such sets, so $k \\le 2^n$."
         },
         {
-          "title": "No lower bound",
-          "body": "An NFA may have redundant states, e.g. an $n$-state NFA for $\\Sigma^*$ has a 1-state minimal DFA, so $k \\ge n$ and $k \\ge 2^n$ fail. Some languages need $k = 2^n$, which exceeds $n^2$ for $n \\ge 5$."
+          "title": "(A) and (B)",
+          "body": "An NFA can have many useless states. For the language of all strings one state is enough, so $k$ may be smaller than $n$."
+        },
+        {
+          "title": "(C)",
+          "body": "For some languages all $2^n$ states are really needed, and for large $n$ that is more than $n^2$."
+        },
+        {
+          "title": "Answer",
+          "body": "Option (D)."
         }
       ],
       "answer": {
@@ -829,12 +889,24 @@
       ],
       "steps": [
         {
-          "title": "Intersection",
-          "body": "Given TMs $M_1, M_2$, run both on $w$ (sequentially is fine — accept only if both accept). If $w \\in L_1\\cap L_2$ both halt and accept. So RE is closed under intersection."
+          "title": "(B)",
+          "body": "Run both machines one after the other. If the word is in both languages, both stop and say yes. True."
         },
         {
-          "title": "Other options",
-          "body": "Complement: if RE were closed under complement, every RE language would be recursive — but the halting language is RE and not recursive. Every recursive language is RE, not the other way round. RE languages correspond to TMs, which are countable."
+          "title": "(A)",
+          "body": "Otherwise the halting problem would be decidable. False."
+        },
+        {
+          "title": "(C)",
+          "body": "It is the other way round: every recursive language is recursively enumerable. False."
+        },
+        {
+          "title": "(D)",
+          "body": "Each such language has a Turing machine, and Turing machines can be numbered. Countable. False."
+        },
+        {
+          "title": "Answer",
+          "body": "Option (B)."
         }
       ],
       "answer": {
@@ -876,12 +948,20 @@
       ],
       "steps": [
         {
-          "title": "Type checking",
-          "body": "Type checking is part of semantic analysis, which works on the parse tree / AST — so it happens **after** parsing. Statement (B) is false."
+          "title": "Order of the phases",
+          "body": "Lexical analysis, parsing (syntax), then semantic analysis."
         },
         {
-          "title": "Others are true",
-          "body": "Regular (lexical) languages are a subset of CFLs, so a CFG can describe tokens too. Programs can be lowered to many IRs (3-address code, SSA, AST, DAG). Arguments are commonly passed on the run-time stack."
+          "title": "Type checking",
+          "body": "It belongs to semantic analysis and works on the tree which the parser has built. So it comes **after** parsing."
+        },
+        {
+          "title": "The others are true",
+          "body": "Regular languages are also context-free (A). There are many kinds of intermediate code (C). The stack is the usual place for arguments (D)."
+        },
+        {
+          "title": "Answer",
+          "body": "Statement (B) is false."
         }
       ],
       "answer": {
@@ -923,12 +1003,20 @@
       ],
       "steps": [
         {
-          "title": "Order of events",
-          "body": "1. **Q** — finish the current instruction.\n2. **P** — push the status of L onto the control stack.\n3. **T** — load the new PC (ISR address from the interrupt vector).\n4. **R** — execute the ISR.\n5. **S** — pop the status of L to resume it."
+          "title": "Q first",
+          "body": "The processor finishes the current instruction. Only then does it look at the interrupt."
         },
         {
-          "title": "Result",
-          "body": "Sequence: Q P T R S."
+          "title": "P and T",
+          "body": "It saves the status of $L$ on the stack. After that it can load the address of the service routine into the PC."
+        },
+        {
+          "title": "R and S",
+          "body": "The routine runs. At the end the saved status is taken back and $L$ goes on."
+        },
+        {
+          "title": "Answer",
+          "body": "Q P T R S, option (A). In (D) the PC is changed before it has been saved."
         }
       ],
       "answer": {
@@ -970,12 +1058,16 @@
       ],
       "steps": [
         {
-          "title": "Weighted average",
-          "body": "$X = (1 - p)M + pD$."
+          "title": "Two kinds of access",
+          "body": "Let $p$ be the page fault rate. A fraction $p$ of the accesses takes $D$ units. The other fraction $1 - p$ takes $M$ units."
+        },
+        {
+          "title": "Write the average",
+          "body": "$$X = (1 - p)M + pD = M + p(D - M)$$"
         },
         {
           "title": "Solve for p",
-          "body": "$X = M + p(D - M) \\Rightarrow p = \\dfrac{X - M}{D - M}$."
+          "body": "$$X - M = p(D - M) \\Rightarrow p = \\frac{X - M}{D - M}$$ This is option (B). Check: $X = M$ gives $p = 0$ and $X = D$ gives $p = 1$, as it should."
         }
       ],
       "answer": {
@@ -1017,12 +1109,20 @@
       ],
       "steps": [
         {
-          "title": "E1 side",
-          "body": "Many-to-one E1 → E2: each E1 entity is linked to **at most one** E2 entity. Total participation of E1: **at least one**. Hence exactly one."
+          "title": "Many-to-one from E1 to E2",
+          "body": "Every entity of E1 has **at most one** partner in E2."
+        },
+        {
+          "title": "Total participation",
+          "body": "Every entity of E1 has **at least one** partner."
+        },
+        {
+          "title": "Together",
+          "body": "Exactly one: option (A) is true, and (B) is false."
         },
         {
           "title": "E2 side",
-          "body": "Each E2 entity relates to at least one E1 entity (total participation). Since $|E1| > |E2|$ and every E1 entity maps to one E2 entity, by pigeonhole some E2 entity has $\\ge 2$ E1 partners."
+          "body": "E1 has more entities than E2, so some entity of E2 must have two or more partners. (C) and (D) are false."
         }
       ],
       "answer": {
@@ -1064,12 +1164,24 @@
       ],
       "steps": [
         {
-          "title": "What each query returns",
-          "body": "| Query | Rows |\n|---|---|\n| 1 Inner | matched pairs |\n| 2 Left | matched + unmatched Book rows |\n| 3 Right | matched + unmatched Stock rows |\n| 4 Full | matched + unmatched Book + unmatched Stock |"
+          "title": "Inner join",
+          "body": "Only rows with a partner on the other side."
         },
         {
-          "title": "Superset",
-          "body": "Query 4 contains every row of Queries 1, 2 and 3 for any data, so it is the guaranteed superset."
+          "title": "Left join",
+          "body": "These, plus books without stock."
+        },
+        {
+          "title": "Right join",
+          "body": "The inner rows, plus stock rows without a book."
+        },
+        {
+          "title": "Full join",
+          "body": "All of them together."
+        },
+        {
+          "title": "Answer",
+          "body": "Query 4 always contains the results of the other three: option (D)."
         }
       ],
       "answer": {
@@ -1113,12 +1225,24 @@
       ],
       "steps": [
         {
-          "title": "Field widths",
-          "body": "| Field | Width |\n|---|---|\n| UDP source/destination port | 16 bits (port range $0$ to $65535$) |\n| Ethernet MAC address | 48 bits (6 bytes) |\n| IPv6 Next Header | 8 bits (same role as the IPv4 Protocol field) |\n| TCP sequence number | 32 bits |"
+          "title": "P. UDP port",
+          "body": "Ports go from $0$ to $65535$: $16$ bits, IV."
         },
         {
-          "title": "Map to the list",
-          "body": "P → 16 = IV, Q → 48 = I, R → 8 = II, S → 32 = III. So the mapping is **P-IV, Q-I, R-II, S-III**, which is option C."
+          "title": "Q. MAC address",
+          "body": "$6$ bytes: $48$ bits, I."
+        },
+        {
+          "title": "R. IPv6 Next Header",
+          "body": "It is like the protocol field of IPv4: $8$ bits, II."
+        },
+        {
+          "title": "S. TCP sequence number",
+          "body": "It counts bytes: $32$ bits, III."
+        },
+        {
+          "title": "Answer",
+          "body": "Option (C)."
         }
       ],
       "answer": {
@@ -1458,12 +1582,20 @@
       ],
       "steps": [
         {
-          "title": "Divisors",
-          "body": "$84 = 2^2 \\cdot 3 \\cdot 7$. Proper divisors (excluding 84): 1, 2, 3, 4, 6, 7, 12, 14, 21, 28, **42**."
+          "title": "Lagrange's theorem",
+          "body": "The size of a subgroup divides the size of the group. A proper subgroup is smaller than the group."
         },
         {
-          "title": "Achievable",
-          "body": "In $\\mathbb{Z}_{84}$ the subgroup $\\langle 2 \\rangle = \\{0, 2, 4, \\ldots, 82\\}$ has $84/2 = 42$ elements. So the largest possible proper subgroup size is **42**."
+          "title": "Largest proper divisor of 84",
+          "body": "$84 / 2 = 42$."
+        },
+        {
+          "title": "Can it exist?",
+          "body": "Yes. In $\\mathbb Z_{84}$ (addition modulo $84$) the even numbers form a subgroup with $42$ elements."
+        },
+        {
+          "title": "Answer",
+          "body": "$42$."
         }
       ],
       "answer": {
@@ -1653,8 +1785,12 @@
       ],
       "steps": [
         {
-          "title": "Call chain",
-          "body": "| Call | b | Action |\n|---|---|---|\n| 1 | 81 | counter = 1, recurse with 81/3 = 27 |\n| 2 | 27 | counter = 2, recurse with 9 |\n| 3 | 9 | counter = 3, recurse with 3 |\n| 4 | 3 | counter = 4, base case returns $4^3$ |",
+          "title": "What is printed?",
+          "body": "Only `counter`. It grows by $1$ at every call of `calc`. So we count the calls."
+        },
+        {
+          "title": "The chain of calls",
+          "body": "$b$ is divided by $3$ each time: $81 \\to 27 \\to 9 \\to 3$. At $b = 3$ the function returns without another call.",
           "scene": {
             "items": [
               "calc(4,81)",
@@ -1666,8 +1802,12 @@
           }
         },
         {
-          "title": "Output",
-          "body": "The return values ($4^3$, then cubed again, and so on) overflow `int` but are never printed. Only `counter` is printed: **4**."
+          "title": "Count",
+          "body": "$4$ calls, so `counter` is $4$."
+        },
+        {
+          "title": "Do not be misled",
+          "body": "The returned cubes become far too large for an `int`, but they are never printed. The answer asked for is **4**."
         }
       ],
       "answer": {
@@ -1801,12 +1941,20 @@
       ],
       "steps": [
         {
-          "title": "Condition",
-          "body": "With $n = 3$ processes and $R = 4$ instances, deadlock is always avoided iff $3(K - 1) + 1 \\le 4$, i.e. $3(K-1) \\le 3$, i.e. $K \\le 2$."
+          "title": "The worst case",
+          "body": "Every process has one less than it needs: $3(K - 1)$ instances are taken, and all are waiting."
         },
         {
-          "title": "Check both sides",
-          "body": "- $K = 2$: at worst each holds 1 ($3$ total) and the 4th instance lets one process finish and release.\n- $K = 3$: the allocation (2, 1, 1) uses all 4 instances, and each process still needs more (1, 2 and 2 instances). Nobody can proceed, so this is a deadlock.\n\nThe largest safe $K$ is **2**."
+          "title": "Safe if",
+          "body": "One more instance is still free: $3(K - 1) + 1 \\le 4$. So $K \\le 2$."
+        },
+        {
+          "title": "Check",
+          "body": "$K = 2$: each holds one, and the fourth lets one of them finish. $K = 3$: with $2, 1, 1$ all four are taken, and nobody has three. Deadlock."
+        },
+        {
+          "title": "Answer",
+          "body": "$2$."
         }
       ],
       "answer": {
@@ -1827,12 +1975,20 @@
       ],
       "steps": [
         {
-          "title": "Sequence space",
-          "body": "32-bit field, so $2^{32} = 4294967296$ distinct byte numbers before 1234 comes back."
+          "title": "What is numbered",
+          "body": "TCP gives a number to every byte. The field has $32$ bits, so there are $2^{32}$ numbers."
+        },
+        {
+          "title": "When a number comes back",
+          "body": "After all $2^{32}$ bytes have been sent. At full speed this is the shortest time."
         },
         {
           "title": "Time",
-          "body": "$$T = \\frac{2^{32}\\times 8\\text{ bits}}{10^9\\text{ bits/s}} = \\frac{34359738368}{10^9} = 34.36\\text{ s}$$\nRounded: **34** seconds."
+          "body": "$$\\frac{2^{32} \\times 8 \\text{ bits}}{10^9 \\text{ bits/s}} = 34.36 \\text{ s}$$"
+        },
+        {
+          "title": "Answer",
+          "body": "Rounded: **34** seconds. The starting number $1234$ makes no difference."
         }
       ],
       "answer": {
@@ -2327,11 +2483,19 @@
       "steps": [
         {
           "title": "First loop",
-          "body": "$i = 2^{40}, 2^{39}, \\ldots, 2^1$: the body runs while $i > 1$, so 40 times. $j = 40$."
+          "body": "$i$ starts at $2^{40}$ and is halved until it is $1$. That takes $40$ rounds, so $j = 40$."
         },
         {
           "title": "Second loop",
-          "body": "| j | j > 1? | sum after |\n|---|---|---|\n| 40 | yes | 1 |\n| 20 | yes | 2 |\n| 10 | yes | 3 |\n| 5 | yes | 4 |\n| 2 | yes | 5 |\n| 1 | no | stop |\n\nReturns **5**, which is option B."
+          "body": "$j$ goes $40, 20, 10, 5, 2, 1$. The body runs for $40, 20, 10, 5, 2$, which is $5$ times."
+        },
+        {
+          "title": "Answer",
+          "body": "$5$, option (B)."
+        },
+        {
+          "title": "Remark",
+          "body": "The first loop finds $\\log_2 n$, and the second the logarithm of that: $\\lfloor \\log_2 40 \\rfloor = 5$."
         }
       ],
       "answer": {
@@ -2434,12 +2598,20 @@
       ],
       "steps": [
         {
-          "title": "Offset and index",
-          "body": "Block size $= 2^M \\cdot 2^W = 2^{M+W}$ bytes, so the offset is $M + W$ bits.\nNumber of blocks $= 2^N / 2^{M+W} = 2^{N-M-W}$; sets $= 2^{N-M-W}/K$, so the index is $N - M - W - \\log_2 K$ bits."
+          "title": "Offset",
+          "body": "A block has $2^M$ words of $2^W$ bytes: $M + W$ bits."
+        },
+        {
+          "title": "Index",
+          "body": "The cache has $2^{N - M - W}$ blocks and $K$ of them form a set: $N - M - W - \\log_2 K$ bits."
         },
         {
           "title": "Tag",
-          "body": "$$\\text{tag} = P - (N - M - W - \\log_2 K) - (M + W) = P - N + \\log_2 K$$ This is option B."
+          "body": "$P - (M + W) - (N - M - W - \\log_2 K) = P - N + \\log_2 K$."
+        },
+        {
+          "title": "Answer",
+          "body": "Option (B). Check: for $K = 1$ (direct mapped) the tag has $P - N$ bits. More ways mean fewer sets, so the tag gets longer."
         }
       ],
       "answer": {
@@ -3128,12 +3300,16 @@
       ],
       "steps": [
         {
-          "title": "Total probability",
-          "body": "$P(H_D) = 0.2\\times0.40 + 0.5\\times0.10 + 0.3\\times0.01 = 0.080 + 0.050 + 0.003 = 0.133$"
+          "title": "What is asked",
+          "body": "Delhi has high temperature. What is the chance that Guwahati has it too? This is $P(H_G \\mid H_D)$, so use Bayes' theorem."
         },
         {
-          "title": "Bayes",
-          "body": "$P(H_G\\mid H_D) = \\dfrac{P(H_D\\mid H_G)P(H_G)}{P(H_D)} = \\dfrac{0.080}{0.133} = 0.6015\\ldots \\approx 0.60$"
+          "title": "All ways to get high in Delhi",
+          "body": "$0.2 \\times 0.40 + 0.5 \\times 0.10 + 0.3 \\times 0.01 = 0.080 + 0.050 + 0.003 = 0.133$."
+        },
+        {
+          "title": "Share from high in Guwahati",
+          "body": "$\\dfrac{0.080}{0.133} = 0.6015 \\approx 0.60$."
         }
       ],
       "answer": {
@@ -3738,12 +3914,20 @@
       ],
       "steps": [
         {
-          "title": "Data per fragment",
-          "body": "IP payload $= 4500 - 20 = 4480$ bytes. Max data per fragment $= 600 - 20 = 580$, rounded down to a multiple of 8 ⇒ $576$ bytes."
+          "title": "Data to send",
+          "body": "$4500 - 20 = 4480$ bytes after the IP header. The TCP header is part of the data for IP."
         },
         {
-          "title": "Offsets",
-          "body": "Fragment 1: offset $0$. Fragment 2: $576/8 = 72$. Fragment 3: $2\\times576/8 = 1152/8 = 144$."
+          "title": "Data in one fragment",
+          "body": "$600 - 20 = 580$ bytes fit. All fragments but the last must carry a multiple of $8$ bytes, so $576$."
+        },
+        {
+          "title": "Where the third starts",
+          "body": "Two fragments come before it: $2 \\times 576 = 1152$ bytes."
+        },
+        {
+          "title": "Offset",
+          "body": "It is counted in units of $8$ bytes: $1152 / 8 = 144$."
         }
       ],
       "answer": {

@@ -106,8 +106,14 @@ function changedLines(a, b) {
   return new Set([...out].sort((x, y) => x - y))
 }
 
-export function checkStop({ T, topic, second, covered, packs, solutions, slips, format, err, warn, runs, checks, record, runProgram, runProject, faultOf, defaultsOf, FOREVER }) {
+export function checkStop({ T, topic, second, covered, packs, solutions, slips, format, err, warn, runs, checks, record, runProgram, runProject, strict, faultOf, defaultsOf, FOREVER }) {
   const { isNotHere, animationOf, fillInputs, arrangeLine, arrangePieces, arrangeProgram, arrangeWrong, questionIn } = format
+  // The rules of the first review came after some stops had joined. A stop that has not started on them gets one
+  // warning with the count; one that has, and every stop under --strict (the launch), gets each as an error.
+  const asks = topic.pages.flatMap((p) => [...walk(p.blocks, Object.keys(packs))]).map(({ b }) => b.ask)
+  const began = strict || [...topic.questions, ...asks].some((q) => q?.miss)
+  let owed = 0
+  const owes = (where, msg) => (began ? err(where, msg) : owed++)
   let labs = 0
   for (const l of covered) if (!packs[l]) err(T, `no in/${l}.ts`)
   const langs = covered.filter((l) => packs[l])
@@ -121,7 +127,7 @@ export function checkStop({ T, topic, second, covered, packs, solutions, slips, 
   const named = new Map()
   const seen = { make: 0, arrange: 0 }
   const algo = new Map((topic.algorithms ?? []).map((a) => [a.id, a]))
-  if (!second) warn(T, 'is still in the first lesson format: bring it up to the second, then say format: 2 in meta.ts')
+  if (!second) (strict ? err : warn)(T, 'is still in the first lesson format: bring it up to the second, then say format: 2 in meta.ts')
   /** The words with an input's values in them, as the player gives them to the animation. */
   const filled = (words, inputs) => Object.fromEntries(Object.entries(words).map(([k, w]) => [k, fillInputs(w, inputs)]))
   /** Every run of an animation the reader can meet: its own input, and some random ones. */
@@ -172,7 +178,7 @@ export function checkStop({ T, topic, second, covered, packs, solutions, slips, 
       if (second && b.t === 'breakit') for (const k of ['title', 'say']) if (GIVEAWAY.test(b[k] ?? '')) err(where, `breakit "${b.id}": its ${k} gives the mistake away ("${b[k].match(GIVEAWAY)[0]}"). Say what it should print instead`)
       if (second && b.t === 'make') {
         // Otherwise a program that only prints the answer passes.
-        if (!b.noInput && new Set(b.tests.map((t) => t.output)).size < 2) err(where, `make "${b.id}": every test has the same answer, so printing it passes. Read input and use tests with different answers (noInput: true only where reading is not taught yet)`)
+        if (!b.noInput && new Set(b.tests.map((t) => t.output)).size < 2) owes(where, `make "${b.id}": every test has the same answer, so printing it passes. Read input and use tests with different answers (noInput: true only where reading is not taught yet)`)
         const list = b.slips ?? []
         if (list.length < 2) err(where, `make "${b.id}" needs two slips or more; it has ${list.length}`)
         for (const s of list) {
@@ -223,8 +229,8 @@ export function checkStop({ T, topic, second, covered, packs, solutions, slips, 
           const v = f.type === 'array' ? f.default.trim().split(/[\s,]+/).join(', ') : f.default
           const typed = v.replace(/[.*+?^${}()|[\]\\]/g, '\\$&')
           // A number counts only where the input's own name gets it: a 0 elsewhere may be a real 0.
-          const fixed = f.type === 'number' ? new RegExp(`\\b${f.name}\\b[^\\n=]*=\\s*${typed}\\b`) : new RegExp(typed)
-          if (fixed.test(code)) err(where, `the code says ${v}, whatever the reader types: write {=${f.name}}`)
+          const fixed = f.type === 'number' ? new RegExp(`\\b${f.name}\\b[^\\n=]*(?<![<>!=])=\\s*${typed}\\b`) : new RegExp(typed)
+          if (fixed.test(code)) owes(where, `the code says ${v}, whatever the reader types: write {=${f.name}}`)
         }
       try {
         const frames = a.run(defaultsOf(a), l, filled(w, defaultsOf(a)))
@@ -265,7 +271,7 @@ export function checkStop({ T, topic, second, covered, packs, solutions, slips, 
   /* ── The questions, as each language asks them ── */
   /** A wrong choice is answered with why that choice is wrong. */
   const missing = (where, name, q) => {
-    if (q.miss?.length !== q.options.length) err(where, `${name}: \`miss\` needs one line per option ('' for the right one); it has ${q.miss?.length ?? 0} for ${q.options.length}`)
+    if (q.miss?.length !== q.options.length) owes(where, `${name}: \`miss\` needs one line per option ('' for the right one); it has ${q.miss?.length ?? 0} for ${q.options.length}`)
     else q.miss.forEach((m, i) => i !== q.answer && !m?.trim() && err(where, `${name}: \`miss\` does not say why "${q.options[i]}" is wrong`))
   }
   if (second) for (const q of topic.questions) if (q.kind === 'mcq') missing(T, `question ${q.id}`, q)
@@ -449,5 +455,6 @@ export function checkStop({ T, topic, second, covered, packs, solutions, slips, 
       }
     }
   }
+  if (owed) warn(T, `${owed} things from the first review still to do (--strict lists them): why each wrong option is wrong, code that follows the input, tests with different answers`)
   return labs
 }

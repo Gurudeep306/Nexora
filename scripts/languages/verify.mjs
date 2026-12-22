@@ -27,6 +27,7 @@
  *   node scripts/languages/verify.mjs --since=<ref>   # topics changed since a commit (all, when the format changed)
  *   node scripts/languages/verify.mjs --shape         # shape only, no compilers
  *   node scripts/languages/verify.mjs --lang=go       # run one language only
+ *   node scripts/languages/verify.mjs --strict        # before the launch: what is still owed is an error
  *   node scripts/languages/verify.mjs --record        # print what each lab and mistake really says
  */
 import { spawn, spawnSync } from 'node:child_process'
@@ -40,6 +41,7 @@ const client = path.join(repo, 'client')
 const args = process.argv.slice(2)
 let shapeOnly = args.includes('--shape')
 const record = args.includes('--record')
+const strict = args.includes('--strict')
 const onlyLang = args.find((a) => a.startsWith('--lang='))?.slice(7)
 const since = args.find((a) => a.startsWith('--since='))?.slice(8)
 const only = args.filter((a) => !a.startsWith('--'))
@@ -110,6 +112,8 @@ async function slot(work) {
 function exec([cmd, a], dir, { input = '', timeout = TIMEOUT, env: own = {} } = {}) {
   return new Promise((resolve) => {
     const env = { ...process.env, ...goEnv, LC_ALL: 'C.UTF-8', PYTHONHASHSEED: '0', PYTHONIOENCODING: 'utf-8', NO_COLOR: '1', ...own }
+    // Java programs running side by side fight over a statistics file in /tmp, and say so in the middle of the output.
+    if (cmd === 'java') a = ['-XX:-UsePerfData', ...a]
     // Its own process group, so a program started by a wrapper ends with it.
     const p = spawn(cmd, a, { cwd: dir, env, detached: true })
     const out = { stdout: '', stderr: '', status: null, ended: false }
@@ -389,7 +393,7 @@ try {
           if (fs.existsSync(path.join(client, file))) slips[l] = (await server.ssrLoadModule(file)).default
         }
         const runs = (l) => !shapeOnly && !missing.has(l) && (!onlyLang || l === onlyLang)
-        totals.labs += checkStop({ T, topic, second, covered, packs, solutions, slips, format, err, warn, runs, checks, record, runProgram, runProject, faultOf, defaultsOf, FOREVER })
+        totals.labs += checkStop({ T, topic, second, covered, packs, solutions, slips, format, err, warn, runs, checks, record, runProgram, runProject, strict, faultOf, defaultsOf, FOREVER })
       }
       console.log(`· ${T}: ${topic.pages.length} pages, ${topic.questions.length} questions, ${(topic.algorithms ?? []).length} animations`)
     }

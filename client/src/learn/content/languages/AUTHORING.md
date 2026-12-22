@@ -109,6 +109,7 @@ slips: [{ id: 'one-more', out: ['5\n', '4\n', '1\n', '11\n'], say: 'Each answer 
 this, they read `say` (at most 25 words: what the output shows and where to look, never the answer). The wrong program
 is `slips/<language>.ts`, `{ [makeId]: { [slipId]: code } }`, and the checker runs it. `langs` limits a slip to the
 languages where it can be made. No two slips of a make may print the same.
+`swap.ts` writes a slip as the solution with one piece changed, and throws when that piece is not there.
 
 **How this language's programmers write it.** `makes[id].idiom`: one line of at most 20 words, shown after the tests
 pass, `code` allowed.
@@ -146,6 +147,7 @@ after the bridge, and everything exists in every language the topic covers. Reco
 ```bash
 node scripts/languages/verify.mjs pl-loops            # everything, about a minute a topic
 node scripts/languages/verify.mjs pl-loops --shape    # the word limits and what is missing, no compilers
+node scripts/languages/verify.mjs pl-loops --strict   # before the launch: everything still owed is an error
 node scripts/languages/verify.mjs pl-loops --lang=go  # one language
 node scripts/languages/verify.mjs pl-loops --record   # what each lab and mistake really says, to paste in
 LOOK_USER=… LOOK_PASS=… node scripts/languages/first-screen.cjs pl-loops   # with the site running: what fits on arrival
