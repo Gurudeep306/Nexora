@@ -1,0 +1,152 @@
+{
+ "title": "At least two 0s between 1s",
+ "hint": "The state counts the 0s since the last 1.",
+ "tabs": [
+  "build",
+  "run"
+ ],
+ "tries": [
+  "1001",
+  "101",
+  "0010"
+ ],
+ "machine": {
+  "alphabet": [
+   "0",
+   "1"
+  ],
+  "start": "free",
+  "accept": [
+   "free",
+   "one",
+   "zero"
+  ],
+  "states": [
+   {
+    "id": "free",
+    "at": [
+     0,
+     0
+    ],
+    "means": "no 1 yet, or two 0s since the last 1"
+   },
+   {
+    "id": "one",
+    "label": "1",
+    "at": [
+     1.5,
+     0
+    ],
+    "means": "just read a 1"
+   },
+   {
+    "id": "zero",
+    "label": "10",
+    "at": [
+     3,
+     0
+    ],
+    "means": "one 0 since the last 1"
+   },
+   {
+    "id": "x",
+    "label": "✕",
+    "at": [
+     2.25,
+     1.3
+    ],
+    "means": "two 1s were too close",
+    "dead": true
+   }
+  ],
+  "delta": {
+   "free": {
+    "0": "free",
+    "1": "one"
+   },
+   "one": {
+    "0": "zero",
+    "1": "x"
+   },
+   "zero": {
+    "0": "free",
+    "1": "x"
+   },
+   "x": {
+    "0": "x",
+    "1": "x"
+   }
+  }
+ },
+ "steps": [
+  {
+   "title": "Before any 1",
+   "text": "0s are always fine, and the first 1 is too.",
+   "states": [
+    "free",
+    "one"
+   ],
+   "arcs": [
+    [
+     "free",
+     "0"
+    ],
+    [
+     "free",
+     "1"
+    ]
+   ]
+  },
+  {
+   "title": "Count the gap",
+   "text": "After a 1, two 0s are needed before the next one. Then the machine is free again.",
+   "states": [
+    "zero"
+   ],
+   "arcs": [
+    [
+     "one",
+     "0"
+    ],
+    [
+     "zero",
+     "0"
+    ]
+   ]
+  },
+  {
+   "title": "Too close",
+   "text": "11 and 101 are the two forbidden patterns. Both end in the dead state.",
+   "states": [
+    "x"
+   ],
+   "arcs": [
+    [
+     "one",
+     "1"
+    ],
+    [
+     "zero",
+     "1"
+    ],
+    [
+     "x",
+     "0"
+    ],
+    [
+     "x",
+     "1"
+    ]
+   ]
+  },
+  {
+   "title": "Accept all but dead",
+   "text": "The string may stop at any time. Total: 4 states, not one path per pattern.",
+   "accept": [
+    "free",
+    "one",
+    "zero"
+   ]
+  }
+ ]
+}
