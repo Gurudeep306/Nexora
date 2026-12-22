@@ -169,7 +169,7 @@ const PIPE_WRAP_MAX = 120
 /** A file's path wraps at its folders, so two files sit side by side on a phone. */
 const FILE_WRAP_MAX = 140
 /** A loop's stations: two side by side and the counter between them still fit a phone. */
-const LOOP_WRAP_MAX = 124
+const LOOP_WRAP_MAX = 140
 const wrapMax = (s: Structure | undefined) => s?.wrapMax ?? (s?.kind === 'pipeline' ? PIPE_WRAP_MAX : s?.kind === 'filemap' ? FILE_WRAP_MAX : s?.kind === 'loop' ? LOOP_WRAP_MAX : WRAP_MAX)
 /** Line height for wrapped text at a size. */
 export const lineHeight = (size: number) => Math.round(size * 1.25)
@@ -1399,8 +1399,8 @@ const scope: Builder = (s, f, m, width) => {
 
 /**
  * A loop as a ring: the stations clockwise from the top, the counter in the
- * middle, what runs before and after the loop above the ring (or at the
- * test's sides when the stage is wide). One size for the whole run.
+ * middle, what runs before and after the loop above the ring. One
+ * size for the whole run.
  */
 const loop: Builder = (s, f, m, width) => {
   const ids = (s.order ?? []).filter((x): x is string => !!x && !!f.blocks[x])
@@ -1411,12 +1411,12 @@ const loop: Builder = (s, f, m, width) => {
   const gate = gates.length ? size(f, m, s, gates[0]) : { w: 0, h: 0 }
   const four = ids.length > 3
   const NAME = 18
-  // Two stations side by side, with an arrow (or the counter) between them.
-  const across = ids.length < 3 ? st.w + 2 * 62 : 2 * st.w + (four && mid.w ? mid.w + 2 * 22 : 46)
-  const beside = !!gates.length && width >= st.w + 2 * gate.w + 2 * 64
-  const w = Math.max(across, beside ? st.w + 2 * gate.w + 2 * 64 : 2 * gate.w + 56)
+  // Two stations side by side, with an arrow (or the counter) between them; wider apart where there is room, so the ring looks round.
+  const room = Math.max(46, Math.min(96, width - 2 * st.w - 16))
+  const across = ids.length < 3 ? st.w + 2 * 62 : 2 * st.w + (four && mid.w ? Math.max(room, mid.w + 2 * 22) : room)
+  const w = Math.max(across, 2 * gate.w + 56)
   const cx = w / 2
-  const top = beside || !gates.length ? TAG_BAND : gate.h + 40
+  const top = gates.length ? gate.h + 44 : TAG_BAND
   // Down the middle: the first station and its job, the counter with its name and old value, then the last row.
   const inner = NAME + 26 + mid.h + 22 + NAME
   const low = top + st.h + (four ? inner + 34 : inner)
@@ -1437,7 +1437,7 @@ const loop: Builder = (s, f, m, width) => {
     if (job) marks.push({ id: `${id}-job`, text: job, x: x + st.w / 2, y: last ? y - 8 : y + st.h + 15, anchor: 'middle', sans: true, clear: true })
   })
   if (s.centre && mid.w) out.push({ id: s.centre, x: cx - mid.w / 2, y: midY, w: mid.w, h: mid.h, tagSide: 'bottom', enter: [0, 0] })
-  gates.forEach((id, i) => out.push({ id, x: beside ? (i ? w - gate.w : 0) : i ? w - gate.w : 0, y: beside ? top : 0, w: gate.w, h: gate.h, tagSide: 'top', enter: [0, 0] }))
+  gates.forEach((id, i) => out.push({ id, x: i ? w - gate.w : 0, y: 0, w: gate.w, h: gate.h, tagSide: 'top', enter: [0, 0] }))
   return { blocks: out, trays: [], marks, w, h: low + st.h + TAG_BAND }
 }
 

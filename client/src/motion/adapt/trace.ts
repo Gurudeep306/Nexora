@@ -10,7 +10,7 @@
   Variables, output and the call stack stay beside the code (FramePlayer);
   only what belongs on the stage is converted here.
 */
-import type { Block, Field, Frame as MFrame, Link, Pointer, Region, Structure as MStructure, Tone } from '../model.ts'
+import type { Arc, Block, Field, Frame as MFrame, Link, Pointer, Region, Structure as MStructure, Tone } from '../model.ts'
 import type { Frame as TFrame, Role, Scalar, Structure as TStructure } from '../../learn/engine/types.ts'
 import { layeredLayout, type GraphPositions } from '../graphLayout.ts'
 
@@ -71,7 +71,7 @@ function array(c: Ctx, s: Extract<TStructure, { kind: 'array' }>): MStructure {
     const id = bid(s.id, x.id)
     const addr = s.address ? String(s.address.base + i * s.address.size) : undefined
     c.blocks[id] = cell(id, s.id, x.v, tone(s.roles?.[i]), {
-      under: String(i),
+      under: s.index === false ? undefined : String(i),
       caption: addr,
       level: s.bars && typeof x.v === 'number' ? Math.abs(x.v) / max : undefined,
     })
@@ -274,8 +274,15 @@ function map(c: Ctx, s: Extract<TStructure, { kind: 'map' }>): MStructure {
   return { id: s.id, kind: 'table', title: `${s.label ?? 'Map'}${more}`, columns, rows }
 }
 
-/** How far the ring's arrows curve, by how many parts it has. */
-const RING_BOW: Record<number, number[]> = { 2: [-52, -52], 3: [-20, 0, -20], 4: [-16, -16, -16, -16] }
+/** The ring's arrows, by how many parts it has: each leaves one station's side and lands on the next one's. */
+const RING: Record<number, (Arc | undefined)[]> = {
+  2: [{ from: [0, 0.5], to: [0, 0.5], turn: -44 }, { from: [1, 0.5], to: [1, 0.5], turn: 44 }],
+  3: [{ from: [1, 0.5], to: [0.82, 0], turn: 'h' }, undefined, { from: [0.18, 0], to: [0, 0.5], turn: 'v' }],
+  4: [{ from: [1, 0.5], to: [0.5, 0], turn: 'h' }, { from: [0.82, 1], to: [1, 0.5], turn: 'v' }, { from: [0, 0.5], to: [0.18, 1], turn: 'h' }, { from: [0.5, 0], to: [0, 0.5], turn: 'v' }],
+}
+/** The ways out and the shortcuts of a three-part ring, by the station they leave: outside the ring, or straight across it. */
+const JUMP_OUT: Record<number, Arc> = { 1: { from: [1, 0.5], to: [0.85, 1], turn: 40 }, 2: { from: [0, 0.5], to: [0.15, 1], turn: -40 } }
+const JUMP_BACK: Record<number, Arc> = { 1: { from: [0.16, 0], to: [0.9, 1], turn: 0 }, 2: { from: [0.84, 0], to: [0.1, 1], turn: 0 } }
 
 function loop(c: Ctx, s: Extract<TStructure, { kind: 'loop' }>): MStructure {
   const id = (k: string) => bid(s.id, k)
@@ -292,8 +299,11 @@ function loop(c: Ctx, s: Extract<TStructure, { kind: 'loop' }>): MStructure {
   }
   const n = s.parts.length
   wire('in', s.parts[0].id)
-  s.parts.forEach((p, i) => wire(p.id, s.parts[(i + 1) % n].id, { bow: RING_BOW[Math.min(4, Math.max(2, n))][i], label: i === 0 ? s.yes : undefined }))
-  for (const j of s.jumps) wire(j.from, j.to, { label: j.label, dashed: j.dashed })
+  s.parts.forEach((p, i) => wire(p.id, s.parts[(i + 1) % n].id, { arc: RING[Math.min(4, Math.max(2, n))][i], label: i === 0 ? s.yes : undefined }))
+  const place = (part: string) => s.parts.findIndex((p) => p.id === part)
+  for (const j of s.jumps) wire(j.from, j.to, { label: j.label, dashed: j.dashed, arc: n !== 3 ? undefined : j.to === 'out' ? JUMP_OUT[place(j.from)] : place(j.to) === 0 ? JUMP_BACK[place(j.from)] : undefined })
+  // The way out is on the side it leaves from, so its arrow never crosses the ring.
+  if (n === 3 && s.jumps.some((j) => j.to === 'out' && place(j.from) === 2)) gates.reverse()
   let centre: string | undefined
   if (s.counter) {
     centre = id('counter')

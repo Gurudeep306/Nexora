@@ -42,11 +42,11 @@ export class TArray {
   arrows: Arrow[] = []
   capacity?: number
   id: string
-  opts: { label?: string; capacity?: number; bars?: boolean; dense?: boolean; address?: { base: number; size: number } }
+  opts: { label?: string; capacity?: number; bars?: boolean; dense?: boolean; index?: boolean; address?: { base: number; size: number } }
   constructor(
     id: string,
     values: Scalar[],
-    opts: { label?: string; capacity?: number; bars?: boolean; dense?: boolean; address?: { base: number; size: number } } = {},
+    opts: { label?: string; capacity?: number; bars?: boolean; dense?: boolean; index?: boolean; address?: { base: number; size: number } } = {},
   ) {
     this.id = id
     this.opts = opts
@@ -121,6 +121,7 @@ export class TArray {
       ranges: this.ranges.map((r) => ({ ...r })),
       bars: this.opts.bars,
       dense: this.opts.dense,
+      ...(this.opts.index === false ? { index: false } : {}),
       address: this.opts.address,
       arrows: this.arrows.map((a) => ({ ...a })),
     }

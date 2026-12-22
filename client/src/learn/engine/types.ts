@@ -57,6 +57,8 @@ export interface ArrayState {
   capacity?: number
   /** Narrow cells for short values (bits, digits), so a long row fits the stage without wrapping. */
   dense?: boolean
+  /** false: no positions under the cells (one box that stands for a variable). */
+  index?: boolean
   roles?: Record<number, Role>
   pointers?: Record<string, number>
   ranges?: Range[]
