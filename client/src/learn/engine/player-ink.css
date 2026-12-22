@@ -118,5 +118,5 @@
    from step to step, and the columns must stand still. */
 @media (width >= 64rem) {
   :root[data-ui='ink'] .vzi[data-compact]:not(.viz-focus) > .grid { grid-template-columns: minmax(45%, 1fr) minmax(38%, max-content); }
-  :root[data-ui='ink'] .vzi[data-compact]:not(.viz-focus) .viz-side > :not(.viz-code, :has(.viz-code)) { contain: inline-size; }
+  :root[data-ui='ink'] .vzi[data-compact]:not(.viz-focus) .viz-side > :not(.viz-code):not(:has(.viz-code)) { contain: inline-size; }
 }
