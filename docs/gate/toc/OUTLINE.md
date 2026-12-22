@@ -25,11 +25,11 @@ problem category. `content/gate-notes/_checks/toc/outline_pyq_assignment.py` fai
 | 5 | Regular or not? | `05-regular-or-not` | Part C | 5 | 20 | 35 | 9 |
 | 6 | Context-free grammars | `06-context-free-grammars` | Part D | 4 | 19 | 36 | 10 |
 | 7 | Pushdown automata | `07-pushdown-automata` | Part E | 4 | 17 | 29 | 5 |
-| 8 | Context-free or not? | `08-context-free-or-not` | Part F | 3 | 11 | 33 | 14 |
+| 8 | Context-free or not? | `08-context-free-or-not` | Part F | 3 | 15 | 33 | 14 |
 | 9 | Turing machines and language classes | `09-turing-machines` | Part G | 4 | 15 | 27 | 7 |
 | 10 | Undecidability | `10-undecidability` | Part H | 6 | 16 | 34 | 11 |
 | 11 | Revision | `11-revision` | Part I | 1 | 3 | 0 | 0 |
-| | **Total** | | | **41** | **168** | **306** | **85** |
+| | **Total** | | | **41** | **172** | **306** | **85** |
 
 ## Chapter 1: Strings and languages
 
@@ -539,6 +539,7 @@ The lessons of this chapter also embed 19 past questions on grammars that the ba
 | Three counts at once | The stack is emptied by the second block; nothing is left to check the third | `cse-2006-cs-19` `cse-2011-cs-26` **`cse-2016-2-cs-43`** **`cse-2025-1-cs-35`** |
 | Copy, reverse, and their complements | ww reads the stack in the wrong order; “not a copy” needs only one mismatch, which a PDA can guess | **`cse-2020-cs-32`** **`cse-2022-cs-38`** |
 | Lengths that are primes or squares | Accepted lengths on a number line: the gaps never settle into a repeating pattern | `cse-2008-cs-9` **`cse-2017-2-cs-40`** |
+| A square, a power or a product of counts | A grid of i and j: a jump that repeats for ever stays on a line and leaves every curve | — |
 
 ### toc-08-02-cfl-pumping · Pumping lemma for context-free languages
 
@@ -554,6 +555,7 @@ The lessons of this chapter also embed 19 past questions on grammars that the ba
 |---|---|---|
 | Play the game with u v x y z | The window vxy slides along the string and never reaches all the parts that must match; v and y repeat and one count is left behind | `cse-1999-b-55` |
 | Why it holds | A tall parse tree repeats a variable on one path; the lower tree is pasted into the upper | — |
+| When a language passes the lemma | One harmless symbol repeats and the string stays in, although the language is not context-free | — |
 
 ### toc-08-03-closure-cfl · Closure of context-free and deterministic languages
 
@@ -567,9 +569,11 @@ The lessons of this chapter also embed 19 past questions on grammars that the ba
 | Category | The animation | PYQs |
 |---|---|---|
 | Which operations are safe? | Union and star are built as grammars in front of you; for ∩ two stacks are needed, and only one is there | `cse-1992-a-2-xix` `cse-1999-a-5` `cse-2001-a-5` **`cse-2017-2-cs-4`** **`cse-2021-1-cs-1`** |
+| Deterministic languages | One run for each string, so yes and no can be swapped; union and reversal need a guess | — |
 | With a regular language: ∩ R and − R | A PDA and a DFA run in step: one stack, one more finite part | `cse-1996-a-33` `cse-1999-a-29` `it-2005-cs-4` `it-2006-cs-32` **`cse-2021-2-cs-12`** |
 | Work out this intersection or union | Two sets of exponent conditions overlap; the strings that survive are listed and named | `cse-2005-cs-55` `cse-2009-cs-40` **`cse-2017-1-cs-37`** **`cse-2017-1-cs-38`** |
 | Prefixes of a context-free language | Every string can be extended until the counts are equal: init(L) is everything | `cse-1996-a-34` |
+| Rename letters, or cut off an end | A homomorphism rewrites the rules of the grammar; a quotient cuts endings off | — |
 
 ## Chapter 9: Turing machines and language classes
 

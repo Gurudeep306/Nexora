@@ -17,10 +17,10 @@ content/gate-notes/<subject>/machines/<name>.json   →   :::machine{#fig-x spec
 | `count` | A signed counter over the blocks. The weights, the condition and the string |
 | `pairs` | Arcs between blocks that must be equal: nested, side by side, crossing, or three at once |
 | `three` | One stack against three counts. Which pair it compares, and the string |
-| `mirror` | Reverse, copy and “not a copy”, with the stack |
+| `mirror` | Reverse, copy and “not a copy”, with the stack; `start` opens one of the three |
 | `lengths` | Accepted lengths of a one-letter language, and a step to test |
 | `pump` | The window slides, or the student cuts the string; every split can be tried |
-| `tree` | Why the pumping lemma holds: a subtree pasted into itself |
+| `tree` | Why the pumping lemma holds: a subtree pasted into itself; `letters` names the five symbols p, a, c, b, q of S → pRq, R → aRb \| c |
 | `closure` | Union, concatenation, star as grammars; intersection and complement by example |
 | `step` | A PDA and a DFA run in step: ∩ R and − R |
 | `overlap` | Two conditions on aⁱbʲ, an operation, and the name of the result |
@@ -37,5 +37,5 @@ content/gate-notes/<subject>/machines/<name>.json   →   :::machine{#fig-x spec
 
 - `rules.ts` decides every answer and holds no drawing; `frames.ts` turns a decision into steps; `layout.ts` places
   the picture for a width; `spec.ts` refuses a bad file at build time.
-- `tests/matching.test.js` checks the answers against brute force and every picture at 292 and 640 px.
+- `tests/matching.test.js` checks the answers against brute force and every picture at 238 px (an example on a 360 px phone), 254 and 640 px.
 - Look at them in dev at `/viz-lab?machine=toc/toc-08-pumping`.

@@ -305,7 +305,7 @@ async function runs() {
   for (const o of ['union', 'concat', 'star', 'meet', 'complement']) add(`closure ${o}`, f.closureFrames(o));
   for (const w of ['', '0', '01', 'c', '01c', '01c1', '01c10', '01c0', '01c100', 'c0', '0c0c', '011010110101']) add(`marker ${w}`, f.prefixFrames('marker', w));
   for (let n = 1; n <= 4; n++) { for (const [v, y, x] of [['a', '', 'b'], ['', 'b', 'a'], ['0', '11', '2'], ['ab', 'cd', 'ef']]) add(`grow ${v}${y}${n}`, f.growFrames(v, y, x, n)); for (const k of [0, 1]) if (n > 1) add(`cutoff ${n} ${k}`, f.cutFrames(n, k)); }
-  add('sift', f.siftFrames('strings with equal counts', ['abc', 'acb', 'cab', 'aabbcc', 'abcabc', 'ccbbaa', '', 'bbccaa', 'aabcbc'], 'a*b*c*', 'aⁿbⁿcⁿ'));
+  add('sift', f.siftFrames('strings with equally many a’s, b’s and c’s', ['abc', 'acb', 'cab', 'aabbcc', 'abcabc', 'ccbbaa', '', 'bbccaa', 'aabcbc'], 'a*b*c*', 'aⁿbⁿcⁿ'));
   for (const s of CURVE_SETS) for (let di = 0; di <= 4; di++) for (let dj = 0; dj <= 4; dj++) if (di + dj) add(`curve ${s} ${di} ${dj}`, f.curveFrames(s, [di, dj]));
   for (const w of ['', 'a', 'd', 'abbccdd', 'aabcd', 'bbccccd', 'abcdd', 'ba', 'aaabbbcccddd', 'bbbbbbbbbbbb', 'aaaaaaaaaaaa']) add(`loose ${w}`, f.looseFrames(w));
   for (const o of ['swap', 'guess', 'union', 'reverse']) add(`deterministic ${o}`, f.deterministicFrames(o));
@@ -315,12 +315,12 @@ async function runs() {
   return out;
 }
 
-test('every picture is clean at 292 and 640 px, and every sentence is short enough', async () => {
+test('every picture is clean from 238 px (an example on a phone) to 640 px, and every sentence is short enough', async () => {
   const { layoutRun, layoutProblems } = await load('layout.ts');
   const bad = [];
   for (const [name, frames] of await runs()) {
     // The two pictures of the step figure stand side by side, so its stage is also drawn half as wide.
-    for (const w of name.startsWith('step') ? [292, 300] : [292, 640]) bad.push(...layoutProblems(layoutRun(frames.map((f) => f.pic), w)).map((p) => `${name} at ${w}: ${p}`));
+    for (const w of name.startsWith('step') ? [238, 254, 300] : [238, 254, 640]) bad.push(...layoutProblems(layoutRun(frames.map((f) => f.pic), w)).map((p) => `${name} at ${w}: ${p}`));
     for (const f of frames) if (f.title.length > 72 || (f.text ?? '').length > 260 || /—|undefined|NaN/.test(`${f.title}${f.text ?? ''}${f.result ?? ''}`)) bad.push(`${name}: “${f.title}” “${f.text}”`);
     if (!/^(split|step)/.test(name) && (frames.length < 2 || frames.length > 9)) bad.push(`${name}: ${frames.length} steps`);
   }

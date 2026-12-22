@@ -677,7 +677,7 @@ export function siftFrames(from: string, words: string[], filter: string, left: 
   const cards = (tone: (w: string) => Tone | undefined, lines: (w: string) => string): Card[] => words.map((w, i) => ({ id: `w${i}`, lines: [w || 'ε', lines(w)], row: Math.floor(i / 3), tone: tone(w) }))
   const kept = words.filter((w) => passes.test(w))
   return [
-    { title: `Some strings of ${from}`, text: 'They belong to the language in this form, before any filter.', pic: { cards: cards(() => undefined, () => ' ') } },
+    { title: 'Before the filter', text: `These are ${from}.`, pic: { cards: cards(() => undefined, () => ' ') } },
     { title: `Filter with ${filter}`, text: `Keep a string only when it also fits ${filter}. A DFA can check that.`, pic: { cards: cards((w) => (passes.test(w) ? 'now' : undefined), (w) => (passes.test(w) ? 'stays' : 'out')) } },
     { title: `Left: ${left}`, text: `Here ${list(kept.map((w) => w || 'ε'))}.`, result: 'If this is not context-free, the language before the filter was not either.', pic: { cards: cards((w) => (passes.test(w) ? 'ok' : undefined), (w) => (passes.test(w) ? 'stays' : 'out')) }, stamp: { ok: true, text: left } },
   ]
