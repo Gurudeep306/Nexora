@@ -7,24 +7,32 @@ const pack: LangPack = {
   animations: {
     'pl-io-streams': prog`
 let mut name = String::new();   // @start
-std::io::stdin().read_line(&mut name).unwrap();   // @read
+stdin().read_line(&mut name)   // @read
+  .unwrap();   // @read
 let name = name.trim_end();   // @read
 println!("Hello, {}!", name);   // @write
 `,
     'pl-io-lines': prog`
-let (mut a, mut b) = (String::new(), String::new());   // @start
-stdin().read_line(&mut a).unwrap();   // @first
+let mut a = String::new();   // @start
+let mut b = String::new();   // @start
+stdin().read_line(&mut a)   // @first
+  .unwrap();   // @first
 let a = a.trim_end();   // @trim
-stdin().read_line(&mut b).unwrap();   // @second
+stdin().read_line(&mut b)   // @second
+  .unwrap();   // @second
 let b = b.trim_end();   // @trim2
 println!("{} {}", b, a);   // @print
 `,
     'pl-io-numbers': prog`
 let mut line = String::new();   // @start
-std::io::stdin().read_line(&mut line).unwrap();   // @start
-let mut parts = line.split_whitespace();   // @start
-let a: i32 = parts.next().unwrap().parse().unwrap();   // @a
-let b: i32 = parts.next().unwrap().parse().unwrap();   // @b
+stdin().read_line(&mut line)   // @start
+  .unwrap();   // @start
+let mut parts =   // @start
+  line.split_whitespace();   // @start
+let a: i32 = parts.next()   // @a
+  .unwrap().parse().unwrap();   // @a
+let b: i32 = parts.next()   // @b
+  .unwrap().parse().unwrap();   // @b
 println!("{}", a + b);   // @print
 `,
     'pl-io-width': prog`

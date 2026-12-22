@@ -35,7 +35,8 @@ let color = 0xFF8800;   // @start
 let red = color >> 16;   // @red
 let green = (color >> 8) & 0xFF;   // @slide,mask
 let blue = color & 0xFF;   // @blue
-println!("{} {} {}", red, green, blue);   // @print
+println!("{} {} {}",   // @print
+  red, green, blue);   // @print
 `,
   },
   syntax: {

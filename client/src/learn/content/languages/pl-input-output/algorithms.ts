@@ -33,7 +33,7 @@ export const streams: Algorithm = {
       g.role(0, 0, 'done').role(1, 0, 'active').arrow([0, 0], [1, 0])
       t.step('read', 'Now the read is finished, and the line is in the variable.')
       const out = `Hello, ${name}!`
-      t.ask({ q: `name holds ${name}. What goes out?`, answer: out, wrong: ['Hello, name!', name] })
+      t.ask({ q: 'What goes out now?', answer: out, wrong: [name] })
       g.clear().set(2, 0, out)
       g.role(0, 0, 'done').role(1, 0, 'done').role(2, 0, 'active').arrow([1, 0], [2, 0])
       t.print(out)
@@ -69,7 +69,7 @@ export const lines: Algorithm = {
         v.set(0, 0, 'Pune')
         t.step('trim', 'So cut the line end off.')
       }
-      t.ask({ q: 'a has the first line. What does b get?', answer: 'Goa', wrong: ['Pune again', 'Both lines'] })
+      t.ask({ q: 'What does b get?', answer: 'Goa', wrong: ['Pune', 'Both'] })
       taken(9)
       v.clear().set(1, 0, keeps ? 'Goa⏎' : 'Goa')
       v.role(1, 0, 'active')
@@ -110,7 +110,7 @@ export const numbers: Algorithm = {
       v.clear().set(1, 0, 30)
       v.role(1, 0, 'active')
       t.step('b', splits ? 'The second piece becomes the number 30.' : 'The next one skips the space, and makes 30. The line end stays behind.')
-      t.ask({ q: 'a is 12 and b is 30. What does a + b give?', answer: '42', wrong: ['1230', '12 30'] })
+      t.ask({ q: 'What does a + b give now?', answer: '42', wrong: ['1230', '12 30'] })
       v.clear()
       t.print('42')
       t.step('print', 'Now + adds. With two texts it would have glued 12 and 30 together.')
@@ -142,7 +142,7 @@ export const width: Algorithm = {
         t.step(step, note)
       }
       put(0, '7', 'one', 'One digit, so three spaces are put in front.')
-      t.ask({ q: '7 got three spaces in front. How many does 42 get?', answer: '2', wrong: ['3', '4'] })
+      t.ask({ q: 'How many spaces does 42 get?', answer: '2', wrong: ['3', '4'] })
       put(1, '42', 'two', 'Two digits, two spaces.')
       put(2, '365', 'three', 'Three digits, one space.')
       g.clear()

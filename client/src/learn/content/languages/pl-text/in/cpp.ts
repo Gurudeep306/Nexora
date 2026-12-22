@@ -7,7 +7,8 @@ const pack: LangPack = {
   animations: {
     'pl-text-codes': prog`
 std::string word = "Cab 7";   // @start,read
-std::cout << static_cast<int>(word[0]) << "\n";   // @print
+int code = word[0];   // @print
+std::cout << code << "\n";   // @print
 `,
     'pl-text-utf8': prog`
 std::string s = "aéन🙂";   // @start,char
@@ -20,7 +21,8 @@ std::cout << s << "\n";   // @print
     'pl-text-join': prog`
 std::string name = "Asha";   // @start
 int score = 92;   // @number
-std::string line = name + ": " + std::to_string(score);   // @convert,join
+std::string line = name + ": "   // @convert,join
+  + std::to_string(score);   // @convert,join
 std::cout << line << "\n";   // @print
 `,
     'pl-text-change': prog`

@@ -7,8 +7,8 @@ import type { Page } from '@/learn/types'
 
 const integers: Page = {
   id: 'integers',
-  title: 'Whole numbers and their limits',
-  summary: 'A number gets a fixed amount of room. What happens when it runs out?',
+  title: 'Numbers have a limit',
+  summary: 'What happens when the room runs out?',
   blocks: [
     { t: 'viz', algo: 'pl-num-limit', caption: 'Most languages give a whole number a fixed number of bits, so there is a largest one.' },
     { t: 'syntax', id: 'big', title: 'A number that needs more room' },
@@ -144,7 +144,7 @@ const division: Page = {
 const floats: Page = {
   id: 'floats',
   title: 'Numbers with a fraction',
-  summary: 'Why 0.1 + 0.2 is not quite 0.3, and what to do about it.',
+  summary: 'Why 0.1 + 0.2 is not quite 0.3.',
   blocks: [
     { t: 'viz', algo: 'pl-num-stored', caption: 'Decimals are stored in binary with limited room, so most are a tiny bit off.' },
     { t: 'md', md: 'The value stays a little off. You choose how many digits to show. `==` asks: are both sides the same?' },
@@ -249,7 +249,7 @@ const operators: Page = {
 const conversions: Page = {
   id: 'conversions',
   title: 'From one kind to another',
-  summary: 'Cut, round, or read a number out of text.',
+  summary: 'Cut, round, or read it from text.',
   blocks: [
     { t: 'viz', algo: 'pl-num-convert', caption: 'Converting to a whole number cuts the fraction off. Rounding is something else.' },
     { t: 'syntax', id: 'cut', title: 'Cut the fraction off' },

@@ -7,8 +7,8 @@ import type { Page } from '@/learn/types'
 
 const runs: Page = {
   id: 'runs',
-  title: 'From text to a running program',
-  summary: 'You write text. The CPU runs numbers. Something has to translate.',
+  title: 'From text to program',
+  summary: 'The CPU can\'t read text. What helps?',
   blocks: [
     { t: 'viz', algo: 'pl-run-pipeline', caption: 'Your file is translated on its way to the CPU, the part that does the work.' },
     { t: 'md', md: 'One command starts the whole trip.' },
@@ -193,7 +193,7 @@ A tab does not have a fixed width. It jumps to the next tab stop, usually every 
 
 const layout: Page = {
   id: 'layout',
-  title: 'Comments, statements and layout',
+  title: 'Comments and layout',
   summary: 'Notes for people, and how the computer knows where a statement ends.',
   blocks: [
     { t: 'viz', algo: 'pl-skip-comments', caption: 'Everything after a comment mark is for people. The computer skips it.' },

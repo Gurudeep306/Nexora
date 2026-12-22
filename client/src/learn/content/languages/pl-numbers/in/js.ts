@@ -13,7 +13,8 @@ console.log(n);   // @print
 `,
     'pl-num-share': prog`
 const sweets = 17;   // @start
-const bags = Math.trunc(sweets / 5);   // @group,bags
+const bags =   // @group,bags
+  Math.trunc(sweets / 5);   // @group,bags
 const left = sweets % 5;   // @left
 console.log(bags, left);   // @print
 `,

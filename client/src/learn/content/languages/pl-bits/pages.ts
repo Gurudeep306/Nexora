@@ -63,7 +63,7 @@ const rows: Page = {
 const combine: Page = {
   id: 'combine',
   title: 'And, or, xor, not',
-  summary: 'Two rows of bits go in, one comes out. Four rules, one bit at a time.',
+  summary: 'Two rows of bits go in. One comes out.',
   blocks: [
     { t: 'viz', algo: 'pl-bit-combine', caption: '& needs both. | needs one. ^ needs them to differ.' },
     { t: 'syntax', id: 'ops', title: 'Combine two rows' },
@@ -234,7 +234,7 @@ const masks: Page = {
 const packing: Page = {
   id: 'packing',
   title: 'Three numbers inside one',
-  summary: 'This page can wait too. How a colour fits into a single number, and how to take it apart.',
+  summary: 'Can wait too: a colour in one number.',
   blocks: [
     { t: 'viz', algo: 'pl-bit-colour', caption: 'Slide the part you want to the right end, then mask away the rest.' },
     { t: 'syntax', id: 'unpack', title: 'Take out the green' },

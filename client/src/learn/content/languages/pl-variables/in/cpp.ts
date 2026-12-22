@@ -9,7 +9,8 @@ const pack: LangPack = {
 int age = 19;   // @make
 int copy = age;   // @copy
 age = 30;   // @change
-std::cout << age << " " << copy << "\n";   // @print
+std::cout << age << " "   // @print
+  << copy << "\n";   // @print
 `,
     'pl-var-swap': prog`
 int a = 5;   // @start
@@ -17,7 +18,8 @@ int b = 9;
 int temp = a;   // @save
 a = b;   // @move
 b = temp;   // @back
-std::cout << a << " " << b << "\n";   // @print
+std::cout << a << " "   // @print
+  << b << "\n";   // @print
 `,
     'pl-var-types': prog`
 int age = 19;   // @age

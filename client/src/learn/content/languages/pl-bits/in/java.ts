@@ -35,7 +35,8 @@ int color = 0xFF8800;   // @start
 int red = color >> 16;   // @red
 int green = (color >> 8) & 0xFF;   // @slide,mask
 int blue = color & 0xFF;   // @blue
-System.out.println(red + " " + green + " " + blue);   // @print
+System.out.println(red + " "   // @print
+  + green + " " + blue);   // @print
 `,
   },
   syntax: {

@@ -15,13 +15,15 @@ std::cout << n << "\n";   // @print
 int sweets = 17;   // @start
 int bags = sweets / 5;   // @group,bags
 int left = sweets % 5;   // @left
-std::cout << bags << " " << left << "\n";   // @print
+std::cout << bags << " "   // @print
+  << left << "\n";   // @print
 `,
     'pl-num-stored': prog`
 double a = 0.1;   // @a
 double b = 0.2;   // @b
 double total = a + b;   // @sum
-std::cout << (total == 0.3) << "\n";   // @want,compare
+std::cout << (total == 0.3)   // @want,compare
+  << "\n";   // @want,compare
 `,
     'pl-num-order': prog`
 std::cout << 2 + 3 * 4 << "\n";   // @plain,times,plus

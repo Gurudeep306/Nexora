@@ -14,9 +14,9 @@ g++ main.cpp -o hello   # @compile,emit
 #include <iostream>
 
 int main() {   // @start
-    std::cout << "NexoraGuru Express\n";   // @s1
-    std::cout << "From: Pune\n";   // @s2
-    std::cout << "To: Mumbai\n";   // @s3
+    std::cout << "Train 12\n";   // @s1
+    std::cout << "Pune\n";   // @s2
+    std::cout << "Goa\n";   // @s3
 }   // @end
 `,
     'pl-print-cursor': prog`
@@ -29,13 +29,9 @@ int main() {   // @start
 }
 `,
     'pl-skip-comments': prog`
-#include <iostream>
-
-int main() {   // @start
-    std::cout << "Pune\n";   // @s1
-    // std::cout << "Lonavala\n"; @s2
-    std::cout << "Mumbai\n";  // last stop @s3,note
-}
+std::cout << "Pune\n";   // @start,s1
+// std::cout << "Agra\n"; @s2
+std::cout << "Goa\n";  // end @s3,note
 `,
     'pl-three-gates': prog`
 std::cout << "Hello\n;   // @quote

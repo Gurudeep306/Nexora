@@ -119,7 +119,7 @@ const lines: Page = {
 const numbers: Page = {
   id: 'numbers',
   title: 'Reading numbers',
-  summary: 'What is typed is always text. Turn it into numbers before you count.',
+  summary: 'What is typed is text, not a number.',
   blocks: [
     { t: 'viz', algo: 'pl-io-numbers', caption: 'Spaces and line ends stand between the numbers. They are not part of them.' },
     { t: 'syntax', id: 'read-int', title: 'Read one number' },

@@ -7,7 +7,8 @@ const pack: LangPack = {
   animations: {
     'pl-text-codes': prog`
 let word = "Cab 7";   // @start,read
-println!("{}", word.as_bytes()[0]);   // @print
+println!("{}",   // @print
+  word.as_bytes()[0]);   // @print
 `,
     'pl-text-utf8': prog`
 let s = "aéन🙂";   // @start,char
@@ -20,7 +21,8 @@ println!("{}", s);   // @print
     'pl-text-join': prog`
 let name = "Asha";   // @start
 let score = 92;   // @number
-let line = format!("{}: {}", name, score);   // @convert,join
+let line = format!(   // @convert,join
+  "{}: {}", name, score);   // @convert,join
 println!("{}", line);   // @print
 `,
     'pl-text-change': prog`

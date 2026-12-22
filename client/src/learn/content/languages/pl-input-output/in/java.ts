@@ -6,18 +6,22 @@ const pack: LangPack = {
   lang: 'java',
   animations: {
     'pl-io-streams': prog`
-Scanner in = new Scanner(System.in);   // @start
+Scanner in =   // @start
+  new Scanner(System.in);   // @start
 String name = in.nextLine();   // @read
-System.out.println("Hello, " + name + "!");   // @write
+System.out.println(   // @write
+  "Hello, " + name + "!");   // @write
 `,
     'pl-io-lines': prog`
-Scanner in = new Scanner(System.in);   // @start
+Scanner in =   // @start
+  new Scanner(System.in);   // @start
 String a = in.nextLine();   // @first
 String b = in.nextLine();   // @second
 System.out.println(b + " " + a);   // @print
 `,
     'pl-io-numbers': prog`
-Scanner in = new Scanner(System.in);   // @start
+Scanner in =   // @start
+  new Scanner(System.in);   // @start
 int a = in.nextInt();   // @a
 int b = in.nextInt();   // @b
 System.out.println(a + b);   // @print

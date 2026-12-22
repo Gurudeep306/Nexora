@@ -14,9 +14,9 @@ gcc main.c -o hello   # @compile,emit
 #include <stdio.h>
 
 int main(void) {   // @start
-    printf("NexoraGuru Express\n");   // @s1
-    printf("From: Pune\n");   // @s2
-    printf("To: Mumbai\n");   // @s3
+    printf("Train 12\n");   // @s1
+    printf("Pune\n");   // @s2
+    printf("Goa\n");   // @s3
     return 0;
 }   // @end
 `,
@@ -31,14 +31,9 @@ int main(void) {   // @start
 }
 `,
     'pl-skip-comments': prog`
-#include <stdio.h>
-
-int main(void) {   // @start
-    printf("Pune\n");   // @s1
-    // printf("Lonavala\n"); @s2
-    printf("Mumbai\n");  // last stop @s3,note
-    return 0;
-}
+printf("Pune\n");   // @start,s1
+// printf("Agra\n"); @s2
+printf("Goa\n");  // end @s3,note
 `,
     'pl-three-gates': prog`
 printf("Hello\n);   // @quote

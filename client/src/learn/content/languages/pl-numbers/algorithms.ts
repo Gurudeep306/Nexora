@@ -13,17 +13,17 @@ const num = (inp: Inputs, k: string, d: number) => (typeof inp[k] === 'number' &
 
 /* ── Page 1: one more than the largest ── */
 
-type Limit = { values: [string, string, string]; wrong: string[]; top: string; past: string; bad: boolean }
+type Limit = { values: [string, string, string]; wrong: string[]; says?: string; top: string; past: string; bad: boolean }
 const signed = (type: string): Limit => ({
   values: ['2147483646', '2147483647', '-2147483648'],
-  wrong: ['2147483648', '0'],
+  wrong: ['2147483648'],
   top: `The largest ${type}. There is no room above it.`,
   past: 'One more, and it rolls over to the smallest. No message.',
   bad: true,
 })
 const unsigned: Limit = {
   values: ['4294967294', '4294967295', '0'],
-  wrong: ['4294967296', '-1'],
+  wrong: ['4294967296'],
   top: 'The largest unsigned int. All 32 bits are used.',
   past: 'One more, and it rolls over to 0, like the counter in a car.',
   bad: true,
@@ -34,8 +34,8 @@ const LIMIT: Partial<Record<PlLang, Limit>> = {
   java: signed('int'),
   go: signed('int32'),
   rust: { ...signed('i32'), past: 'wrapping_add rolls over on purpose. A plain + would stop a debug build.' },
-  python: { values: ['2147483646', '2147483647', '2147483648'], wrong: ['-2147483648', '0'], top: 'Many languages stop here: it is the largest 32-bit number.', past: 'Python just goes on. Its whole numbers have no limit.', bad: false },
-  js: { values: ['9007199254740991', '9007199254740992', '9007199254740992'], wrong: ['9007199254740993', '0'], top: 'Still right. But we are past the largest number it counts safely.', past: 'Nothing changed! From here on, not every whole number exists.', bad: true },
+  python: { values: ['2147483646', '2147483647', '2147483648'], wrong: ['-2147483648'], top: 'Many languages stop here: it is the largest 32-bit number.', past: 'Python just goes on. Its whole numbers have no limit.', bad: false },
+  js: { values: ['9007199254740991', '9007199254740992', '9007199254740992'], wrong: ['It grows'], says: 'It stays', top: 'Still right. But we are past the largest number it counts safely.', past: 'Nothing changed! From here on, not every whole number exists.', bad: true },
 }
 
 export const limit: Algorithm = {
@@ -46,7 +46,7 @@ export const limit: Algorithm = {
   code: {},
   run: (_, lang = 'python') =>
     trace((t) => {
-      const { values, wrong, top, past, bad } = LIMIT[lang] ?? LIMIT.python!
+      const { values, wrong, says, top, past, bad } = LIMIT[lang] ?? LIMIT.python!
       const g = t.grid('n', [[''], [''], ['']], { rowLabels: ['start', '+ 1', '+ 1'], colLabels: ['n'] })
       const put = (i: number, role: 'active' | 'pivot' | 'found', step: string, note: string) => {
         g.clear()
@@ -57,7 +57,7 @@ export const limit: Algorithm = {
       }
       put(0, 'active', 'start', 'A large number, one step from the edge.')
       put(1, 'active', 'one', top)
-      t.ask({ q: '1 is added once more. What is n now?', answer: values[2], wrong })
+      t.ask({ q: 'One more + 1. What happens to n?', answer: says ?? values[2], wrong })
       put(2, bad ? 'pivot' : 'found', 'two', past)
       t.print(values[2])
       t.step('print', bad ? 'Your program carries on with this value. You have to know the limit.' : 'Large numbers only take more memory.')
@@ -85,7 +85,7 @@ export const share: Algorithm = {
       const cells = (k: number) => Array.from({ length: size }, (_, i) => (i < k ? '●' : ''))
       const g = t.grid('bags', Array.from({ length: bags + 1 }, () => cells(0)), { rowLabels: [...Array.from({ length: bags }, (_, i) => `bag ${i + 1}`), 'left'] })
       t.step('start', `${n} sweets, ${size} to a bag.`)
-      t.ask({ q: `${n} sweets, ${size} to a bag. How many full bags?`, answer: String(bags), wrong: [String(bags + 1), String(n)] })
+      t.ask({ q: `${n} sweets, ${size} a bag. Full bags?`, answer: String(bags), wrong: [String(bags + 1), String(n)] })
       const doneTo = (r: number) => {
         g.clear()
         for (let y = 0; y < r; y++) for (let c = 0; c < size; c++) g.role(y, c, 'done')
@@ -125,11 +125,11 @@ export const stored: Algorithm = {
         g.role(r, 0, 'active')
         t.step(step, note)
       }
-      put(0, '0.10000000000000000555', 'a', 'Stored in binary, 0.1 never ends, like 1/3 in decimals. The nearest value is kept.')
+      put(0, '0.10000000000000000555', 'a', '0.1 never ends in binary. The nearest value is kept.')
       put(1, '0.20000000000000001110', 'b', '0.2 is a tiny bit off too.')
       put(2, '0.30000000000000004441', 'sum', 'The two errors add up.')
       put(3, '0.29999999999999998890', 'want', 'And 0.3, written directly, is stored just below.')
-      t.ask({ q: 'Is the total equal to 0.3?', answer: 'No', wrong: ['Yes', 'Only on some computers'] })
+      t.ask({ q: 'Is the total equal to 0.3?', answer: 'No', wrong: ['Yes'] })
       g.clear().role(2, 0, 'compare').role(3, 0, 'compare')
       t.print({ python: 'False', c: '0', cpp: '0' }[lang as string] ?? 'false')
       t.step('compare', 'Almost the same, but not the same. So they are not equal.')
@@ -193,7 +193,7 @@ export const convert: Algorithm = {
         g.role(r, 1, 'active').arrow([r, 0], [r, 1])
         t.step(step, note)
       }
-      t.ask({ q: '3.99 is turned into a whole number. What comes out?', answer: '3', wrong: ['4', '399'] })
+      t.ask({ q: '3.99 is cut. What is left?', answer: '3', wrong: ['4', '399'] })
       put(0, '3', 'cut', 'Converting cuts. The .99 is dropped, not rounded.')
       put(1, '4', 'round', 'Rounding goes to the nearest whole number.')
       put(2, '42', 'text', 'Text has to be read as a number before you can count with it.')

@@ -7,7 +7,8 @@ const pack: LangPack = {
   animations: {
     'pl-text-codes': prog`
 String word = "Cab 7";   // @start,read
-System.out.println((int) word.charAt(0));   // @print
+System.out.println(   // @print
+  (int) word.charAt(0));   // @print
 `,
     'pl-text-utf8': prog`
 String s = "aéन🙂";   // @start,char

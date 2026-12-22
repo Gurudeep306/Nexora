@@ -46,7 +46,7 @@ export const pipeline: Algorithm = {
         t.step(step, note)
       }
       next('write', `${file} is plain text. The CPU cannot read it.`)
-      t.ask({ q: `The CPU can't read ${file}. What happens to it now?`, answer: 'It is translated', wrong: ['It is printed', 'The CPU runs it anyway'] })
+      t.ask({ q: `What happens to ${file} now?`, answer: 'Translated', wrong: ['Printed', 'Run'] })
       next('compile', checksNames ? `${tool} checks every line first. One mistake and nothing runs.` : 'The whole file is translated first. Only its grammar is checked.')
       next('emit', vm ? 'The result is bytecode: simple steps for a pretend computer.' : `The result is machine code, saved as ${made}. This is done once.`)
       if (vm) next('load', `${the} is that pretend computer. It carries out the steps one by one.`)
@@ -60,7 +60,7 @@ export const pipeline: Algorithm = {
 
 /* ── Page 2: one line at a time, top to bottom ── */
 
-const TICKET = ['NexoraGuru Express', 'From: Pune', 'To: Mumbai']
+const TICKET = ['Train 12', 'Pune', 'Goa']
 
 export const lineByLine: Algorithm = {
   id: 'pl-line-by-line',
@@ -91,7 +91,7 @@ export const lineByLine: Algorithm = {
 
 export const cursor: Algorithm = {
   id: 'pl-print-cursor',
-  title: 'Where the next character lands',
+  title: 'Where a character lands',
   legend: { new: 'just printed', window: 'the cursor', done: 'printed' },
   inputs: [],
   code: {},
@@ -123,7 +123,7 @@ export const cursor: Algorithm = {
       mark()
       t.step('start', 'The cursor waits at the top left.')
       put('Go', 'a', (ch, first) => (first ? `${ch} lands at the cursor, and the cursor moves right.` : `${ch} lands next to it.`))
-      t.ask({ q: 'The next print writes al. Where does it land?', answer: 'Right behind Go', wrong: ['On a new line', 'On top of Go'] })
+      t.ask({ q: 'The next print writes al. Where?', answer: 'After Go', wrong: ['New line', 'On Go'] })
       put('al', 'b', (ch, first) => (first ? 'No new line was asked for, so this print carries on here.' : `${ch} lands next to it.`))
       newline('nl', 'A newline moves the cursor down to the start of the next line.')
       put('2-1', 'c', (ch, first) => (first ? 'The next print starts on the new line.' : `${ch} lands next to it.`))
@@ -135,22 +135,22 @@ export const cursor: Algorithm = {
 
 export const skipping: Algorithm = {
   id: 'pl-skip-comments',
-  title: 'What the computer skips',
+  title: 'What is skipped',
   legend: { active: 'running now', done: 'finished', dim: 'skipped' },
   inputs: [],
   code: {},
   run: () =>
     trace((t) => {
-      const g = t.grid('src', [['print Pune', ''], ['', 'print Lonavala'], ['print Mumbai', 'last stop']], { label: 'Your file', colLabels: ['statement', 'comment'] })
+      const g = t.grid('src', [['print Pune', ''], ['', 'print Agra'], ['print Goa', 'end']], { label: 'Your file', colLabels: ['statement', 'comment'] })
       t.step('start', 'Three lines. A comment mark hides everything after it on its line.')
       g.role(0, 0, 'active')
       t.print('Pune')
       t.step('s1', 'A statement: it runs.')
       g.role(0, 0, 'done').role(1, 1, 'dim')
-      t.ask({ q: 'The next line starts with a comment mark. What is printed?', answer: 'Nothing', wrong: ['Lonavala', 'print Lonavala'] })
+      t.ask({ q: 'What does the second line print?', answer: 'Nothing', wrong: ['Agra'] })
       t.step('s2', 'This whole line is behind a comment mark. Nothing happens.')
       g.role(2, 0, 'active')
-      t.print('Mumbai')
+      t.print('Goa')
       t.step('s3', 'The statement in front of the mark runs.')
       g.role(2, 0, 'done').role(2, 1, 'dim')
       t.step('note', 'The note after it is only for people.')
@@ -161,7 +161,7 @@ export const skipping: Algorithm = {
 
 export const gates: Algorithm = {
   id: 'pl-three-gates',
-  title: 'Three mistakes, three moments',
+  title: 'Three mistakes',
   legend: { active: 'here now', done: 'passed', removed: 'stopped here', pivot: 'wrong, and silent', dim: 'stopped earlier' },
   inputs: [],
   code: {},
@@ -184,7 +184,7 @@ export const gates: Algorithm = {
       at(1, 1, 'stop', 'removed', 'crash', 'It starts, and stops on that line.')
       at(2, 0, 'ok', 'active', 'sum', 'Program 3 should multiply 6 by 7, but it adds. The check sees nothing wrong.')
       at(2, 1, 'ok', 'active', 'sum', 'It runs to the end.')
-      t.ask({ q: 'Program 3 adds instead of multiplying. Who tells you?', answer: 'Nobody', wrong: ['The check', 'The run: it stops'] })
+      t.ask({ q: 'Program 3 is wrong. Who says so?', answer: 'Nobody', wrong: ['The check', 'The run'] })
       at(2, 2, '13', 'pivot', 'sum', '13, not 42. Nobody tells you. Only you can notice.')
     }),
 }

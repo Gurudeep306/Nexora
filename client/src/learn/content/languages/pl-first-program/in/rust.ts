@@ -12,9 +12,9 @@ rustc main.rs -o hello   # @compile,emit
 `,
     'pl-line-by-line': prog`
 fn main() {   // @start
-    println!("NexoraGuru Express");   // @s1
-    println!("From: Pune");   // @s2
-    println!("To: Mumbai");   // @s3
+    println!("Train 12");   // @s1
+    println!("Pune");   // @s2
+    println!("Goa");   // @s3
 }   // @end
 `,
     'pl-print-cursor': prog`
@@ -25,11 +25,9 @@ fn main() {   // @start
 }
 `,
     'pl-skip-comments': prog`
-fn main() {   // @start
-    println!("Pune");   // @s1
-    // println!("Lonavala"); @s2
-    println!("Mumbai"); // last stop @s3,note
-}
+println!("Pune");   // @start,s1
+// println!("Agra"); @s2
+println!("Goa");  // end @s3,note
 `,
     'pl-three-gates': prog`
 println!("Hello);   // @quote

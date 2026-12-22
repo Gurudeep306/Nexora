@@ -115,7 +115,7 @@ const declare: Page = {
 const types: Page = {
   id: 'types',
   title: 'Every value has a type',
-  summary: 'Whole numbers, decimals, text, and true or false.',
+  summary: 'Numbers, text, and true or false.',
   blocks: [
     { t: 'viz', algo: 'pl-var-types', caption: 'A type says what kind of value it is, and so what you can do with it.' },
     { t: 'syntax', id: 'typed', title: 'A decimal number' },

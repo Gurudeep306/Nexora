@@ -76,7 +76,7 @@ export const swap: Algorithm = {
       m.set(0, 0, b)
       m.clear().role(0, 0, 'write').arrow([0, 1], [0, 0])
       t.step('move', `a takes b's value. The old ${a} is gone from a, but temp has it.`)
-      t.ask({ q: 'b should get the first value of a. Where is it?', answer: 'In temp', wrong: a === b ? ['Nowhere'] : ['In a', 'Nowhere'] })
+      t.ask({ q: 'Where is the first value of a?', answer: 'In temp', wrong: a === b ? ['Nowhere'] : ['In a', 'Nowhere'] })
       m.set(0, 1, a)
       m.clear().role(0, 1, 'write').arrow([0, 2], [0, 1])
       t.step('back', `b takes the saved ${a} from temp.`)
@@ -122,7 +122,7 @@ export const types: Algorithm = {
         g.set(i, 1, r[1])
         g.set(i, 2, r[2])
         g.role(i, 2, 'new')
-        if (i === 2) t.ask({ q: '"Asha" stands in quotes. What kind of value is it?', answer: 'Text', wrong: ['A whole number', 'Yes or no'] })
+        if (i === 2) t.ask({ q: '"Asha" has quotes. What is it?', answer: 'Text', wrong: ['A number', 'Yes or no'] })
         t.step(r[0], r[3])
       })
     }),
@@ -146,7 +146,7 @@ export const locked: Algorithm = {
         t.step('make', `The compiler reads your file: ${name} is a constant, 72.`)
         m.clear().role(0, 0, 'active')
         t.step('read', 'Reading it is fine, as often as you like.')
-        t.ask({ q: 'The next line stores 80 in it. What happens?', answer: 'The compiler refuses', wrong: ['It becomes 80', 'It keeps both numbers'] })
+        t.ask({ q: 'May the next line store 80 in it?', answer: 'No', wrong: ['Yes'] })
         m.clear().role(0, 0, 'removed')
         t.step('change', 'This line tries to change it. The compiler refuses the program.')
         return
@@ -158,12 +158,12 @@ export const locked: Algorithm = {
       t.step('read', 'Reading it is fine, as often as you like.')
       m.clear()
       if (lang === 'js') {
-        t.ask({ q: 'The next line stores 80 in it. What happens?', answer: 'The program stops', wrong: ['It becomes 80', 'It keeps both numbers'] })
+        t.ask({ q: 'May the next line store 80 in it?', answer: 'No', wrong: ['Yes'] })
         m.role(0, 0, 'removed')
         t.step('change', 'This line tries to change it. The program stops here with a TypeError.')
         return
       }
-      t.ask({ q: 'The next line stores 80 in it. What happens?', answer: 'It becomes 80', wrong: ['The program stops', 'It keeps both numbers'] })
+      t.ask({ q: 'May the next line store 80 in it?', answer: 'Yes', wrong: ['No'] })
       m.set(0, 0, 80)
       m.role(0, 0, 'write')
       t.step('change', 'Python lets the change happen. Capitals are only a promise.')

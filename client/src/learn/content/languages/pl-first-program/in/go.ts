@@ -16,9 +16,9 @@ package main
 import "fmt"
 
 func main() { // @start
-	fmt.Println("NexoraGuru Express") // @s1
-	fmt.Println("From: Pune")         // @s2
-	fmt.Println("To: Mumbai")         // @s3
+	fmt.Println("Train 12") // @s1
+	fmt.Println("Pune")     // @s2
+	fmt.Println("Goa")      // @s3
 } // @end
 `,
     'pl-print-cursor': prog`
@@ -33,15 +33,9 @@ func main() { // @start
 }
 `,
     'pl-skip-comments': prog`
-package main
-
-import "fmt"
-
-func main() { // @start
-	fmt.Println("Pune") // @s1
-	// fmt.Println("Lonavala") @s2
-	fmt.Println("Mumbai") // last stop @s3,note
-}
+fmt.Println("Pune")   // @start,s1
+// fmt.Println("Agra") @s2
+fmt.Println("Goa")  // end @s3,note
 `,
     'pl-three-gates': prog`
 fmt.Println("Hello)   // @quote

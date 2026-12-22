@@ -10,9 +10,9 @@ edit main.py   # @write
 python3 main.py   # @compile,emit,load,run,output
 `,
     'pl-line-by-line': prog`
-print("NexoraGuru Express")   # @start,s1
-print("From: Pune")   # @s2
-print("To: Mumbai")   # @s3,end
+print("Train 12")   # @start,s1
+print("Pune")   # @s2
+print("Goa")   # @s3,end
 `,
     'pl-print-cursor': prog`
 print("Go", end="")   # @start,a
@@ -21,8 +21,8 @@ print("2-1")   # @c,end
 `,
     'pl-skip-comments': prog`
 print("Pune")   # @start,s1
-# print("Lonavala") @s2
-print("Mumbai")  # last stop @s3,note
+# print("Agra") @s2
+print("Goa")  # end @s3,note
 `,
     'pl-three-gates': prog`
 print("Hello)   # @quote

@@ -9,7 +9,8 @@ const pack: LangPack = {
 int age = 19;   // @make
 int copy = age;   // @copy
 age = 30;   // @change
-System.out.println(age + " " + copy);   // @print
+System.out.println(   // @print
+  age + " " + copy);   // @print
 `,
     'pl-var-swap': prog`
 int a = 5;   // @start

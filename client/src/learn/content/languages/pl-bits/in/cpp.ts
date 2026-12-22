@@ -35,7 +35,9 @@ int color = 0xFF8800;   // @start
 int red = color >> 16;   // @red
 int green = (color >> 8) & 0xFF;   // @slide,mask
 int blue = color & 0xFF;   // @blue
-std::cout << red << " " << green << " " << blue << "\n";   // @print
+std::cout << red << " "   // @print
+  << green << " "   // @print
+  << blue << "\n";   // @print
 `,
   },
   syntax: {

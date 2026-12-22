@@ -11,31 +11,22 @@ javac Main.java   # @compile,emit
 java Main   # @load,run,output
 `,
     'pl-line-by-line': prog`
-public class Main {
-    public static void main(String[] args) {   // @start
-        System.out.println("NexoraGuru Express");   // @s1
-        System.out.println("From: Pune");   // @s2
-        System.out.println("To: Mumbai");   // @s3
-    }   // @end
-}
+public static void main(   // @start
+    String[] args) {   // @start
+  System.out.println("Train 12");   // @s1
+  System.out.println("Pune");   // @s2
+  System.out.println("Goa");   // @s3
+}   // @end
 `,
     'pl-print-cursor': prog`
-public class Main {
-    public static void main(String[] args) {   // @start
-        System.out.print("Go");   // @a
-        System.out.println("al");   // @b,nl
-        System.out.println("2-1");   // @c,end
-    }
-}
+System.out.print("Go");   // @start,a
+System.out.println("al");   // @b,nl
+System.out.println("2-1");   // @c,end
 `,
     'pl-skip-comments': prog`
-public class Main {
-    public static void main(String[] args) {   // @start
-        System.out.println("Pune");   // @s1
-        // System.out.println("Lonavala"); @s2
-        System.out.println("Mumbai");  // last stop @s3,note
-    }
-}
+System.out.println("Pune");   // @start,s1
+// System.out.println("Agra"); @s2
+System.out.println("Goa"); // end @s3,note
 `,
     'pl-three-gates': prog`
 System.out.println("Hello);   // @quote

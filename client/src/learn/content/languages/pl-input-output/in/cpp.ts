@@ -8,13 +8,15 @@ const pack: LangPack = {
     'pl-io-streams': prog`
 std::string name;   // @start
 std::getline(std::cin, name);   // @read
-std::cout << "Hello, " << name << "!\n";   // @write
+std::cout << "Hello, "   // @write
+  << name << "!\n";   // @write
 `,
     'pl-io-lines': prog`
 std::string a, b;   // @start
 std::getline(std::cin, a);   // @first
 std::getline(std::cin, b);   // @second
-std::cout << b << " " << a << "\n";   // @print
+std::cout << b << " "   // @print
+  << a << "\n";   // @print
 `,
     'pl-io-numbers': prog`
 int a, b;   // @start
@@ -23,9 +25,12 @@ std::cin >> b;   // @b
 std::cout << a + b << "\n";   // @print
 `,
     'pl-io-width': prog`
-std::cout << std::setw(4) << 7 << "\n";   // @start,one
-std::cout << std::setw(4) << 42 << "\n";   // @two
-std::cout << std::setw(4) << 365 << "\n";   // @three,done
+std::cout << std::setw(4)   // @start,one
+  << 7 << "\n";   // @start,one
+std::cout << std::setw(4)   // @two
+  << 42 << "\n";   // @two
+std::cout << std::setw(4)   // @three,done
+  << 365 << "\n";   // @three,done
 `,
     'pl-io-buffer': prog`
 std::cout << 1 << std::endl;   // @slow1

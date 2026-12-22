@@ -21,7 +21,8 @@ printf("%s\n", s);   // @print
 const char *name = "Asha";   // @start
 int score = 92;   // @number
 char line[32];
-snprintf(line, sizeof line, "%s: %d", name, score);   // @convert,join
+snprintf(line, sizeof line,   // @convert,join
+  "%s: %d", name, score);   // @convert,join
 puts(line);   // @print
 `,
     'pl-text-change': prog`

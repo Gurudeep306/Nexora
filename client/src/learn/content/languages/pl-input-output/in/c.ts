@@ -7,7 +7,7 @@ const pack: LangPack = {
   animations: {
     'pl-io-streams': prog`
 char name[50];   // @start
-if (!fgets(name, sizeof name, stdin)) return 1;   // @read
+fgets(name, 50, stdin);   // @read
 name[strcspn(name, "\n")] = '\0';   // @read
 printf("Hello, %s!\n", name);   // @write
 `,

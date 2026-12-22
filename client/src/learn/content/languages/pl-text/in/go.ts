@@ -20,7 +20,8 @@ fmt.Println(s)   // @print
     'pl-text-join': prog`
 name := "Asha"   // @start
 score := 92   // @number
-line := name + ": " + strconv.Itoa(score)   // @convert,join
+line := name + ": " +   // @convert,join
+  strconv.Itoa(score)   // @convert,join
 fmt.Println(line)   // @print
 `,
     'pl-text-change': prog`

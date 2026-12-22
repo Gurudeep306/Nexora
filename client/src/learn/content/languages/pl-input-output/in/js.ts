@@ -6,24 +6,38 @@ const pack: LangPack = {
   lang: 'js',
   animations: {
     'pl-io-streams': prog`
-const lines = require("fs").readFileSync(0, "utf8").split("\n");   // @start
+const fs = require("fs");   // @start
+const text =   // @start
+  fs.readFileSync(0, "utf8");   // @start
+const lines = text.split("\n");   // @start
 const name = lines[0];   // @read
-console.log(${BT}Hello, ${'$'}{name}!${BT});   // @write
+console.log(   // @write
+  ${BT}Hello, ${'$'}{name}!${BT});   // @write
 `,
     'pl-io-lines': prog`
-const lines = require("fs").readFileSync(0, "utf8").split("\n");   // @start
+const fs = require("fs");   // @start
+const text =   // @start
+  fs.readFileSync(0, "utf8");   // @start
+const lines = text.split("\n");   // @start
 const a = lines[0];   // @first
 const b = lines[1];   // @second
 console.log(${BT}${'$'}{b} ${'$'}{a}${BT});   // @print
 `,
     'pl-io-numbers': prog`
-const [a, b] = require("fs").readFileSync(0, "utf8").split(" ").map(Number);   // @start,a,b
+const fs = require("fs");   // @start,a,b
+const text =   // @start,a,b
+  fs.readFileSync(0, "utf8");   // @start,a,b
+const [a, b] =   // @start,a,b
+  text.split(" ").map(Number);   // @start,a,b
 console.log(a + b);   // @print
 `,
     'pl-io-width': prog`
-console.log(String(7).padStart(4));   // @start,one
-console.log(String(42).padStart(4));   // @two
-console.log(String(365).padStart(4));   // @three,done
+console.log(   // @start,one
+  String(7).padStart(4));   // @start,one
+console.log(   // @two
+  String(42).padStart(4));   // @two
+console.log(   // @three,done
+  String(365).padStart(4));   // @three,done
 `,
     'pl-io-buffer': prog`
 console.log(1);   // @slow1

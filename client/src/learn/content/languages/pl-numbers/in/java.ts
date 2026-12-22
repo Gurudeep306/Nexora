@@ -15,7 +15,8 @@ System.out.println(n);   // @print
 int sweets = 17;   // @start
 int bags = sweets / 5;   // @group,bags
 int left = sweets % 5;   // @left
-System.out.println(bags + " " + left);   // @print
+System.out.println(   // @print
+  bags + " " + left);   // @print
 `,
     'pl-num-stored': prog`
 double a = 0.1;   // @a

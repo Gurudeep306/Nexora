@@ -72,7 +72,7 @@ export const combine: Algorithm = {
           g.clear()
           g.role(0, c, 'compare').role(1, c, 'compare').role(r, c, 'active')
           g.set(r, c, z)
-          if (r === 2 && c === 1) t.ask({ q: `& needs two ones. Here are ${g.rows[0][c]} and ${g.rows[1][c]}. What comes out?`, answer: String(z), wrong: [String(1 - z)] })
+          if (r === 2 && c === 1) t.ask({ q: `What is ${g.rows[0][c]} & ${g.rows[1][c]}?`, answer: String(z), wrong: [String(1 - z)] })
           t.step(step, bit(g.rows[0][c] as number, g.rows[1][c] as number, z))
         })
         g.clear()
@@ -113,7 +113,7 @@ export const shift: Algorithm = {
       left()
       show(10, 1)
       t.step('left', 'One place to the left. Every bit is now worth twice as much: 10.')
-      t.ask({ q: 'n is 10. Two more places to the left. What is n then?', answer: '40', wrong: ['20', '12'] })
+      t.ask({ q: 'Two more places. What is n then?', answer: '40', wrong: ['20', '12'] })
       left()
       left()
       show(40, 3)
@@ -147,7 +147,7 @@ export const masks: Algorithm = {
         g.rows = [bits(p, 3), mask, ['', '', '']]
         g.role(1, c, 'active')
         t.step(step, first)
-        if (step === 'set') t.ask({ q: 'The sign is |. Which switches are on afterwards?', answer: 'All three', wrong: ['Only write', 'Read and run'] })
+        if (step === 'set') t.ask({ q: 'The sign is |. What is on now?', answer: 'All three', wrong: ['Only write'] })
         g.rows[2] = bits(next, 3)
         g.clear()
         for (let k = 0; k < 3; k++) if (k !== c) g.role(2, k, 'done')
@@ -192,7 +192,7 @@ export const colour: Algorithm = {
       g.rows[2] = ['', 'FF', '88', '']
       g.clear().role(1, 3, 'done').role(2, 2, 'active').role(2, 1, 'dim').arrow([0, 1], [2, 2])
       t.step('slide', 'Green needs only 8 places. But red is still in front of it.')
-      t.ask({ q: 'Red is still in front of green. What takes it away?', answer: 'A mask', wrong: ['One more slide', 'Printing in hex'] })
+      t.ask({ q: 'What takes the red away?', answer: 'A mask', wrong: ['A slide'] })
       g.rows[2] = ['', '', '88', 136]
       g.clear().role(1, 3, 'done').role(2, 2, 'active')
       t.step('mask', '& 0xFF lets only the last 8 bits through: 136.')
