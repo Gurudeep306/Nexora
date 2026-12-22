@@ -72,6 +72,14 @@ Two tapes check a palindrome in about $3n$ moves. One tape needs about $n^2$. Eq
 about time.
 :::
 
+:::trick{#trick-square title="Same languages, squared time" depth="quick"}
+More tapes, tracks or heads: answer “the same languages”. If the question is about time, turn $t$ into $t^2$.
+
+- **Works when:** the machine can write.
+- **Fails when:** it can only read. A finite automaton with **two reading heads** accepts $a^nb^n$, and one with a single head does not.
+- **Example:** a 5-tape machine that needs $n^3$ moves becomes a one-tape machine with about $n^6$.
+:::
+
 :::practice{id="nx-toc-09-02-q01" view="row" title="Three tapes as tracks" depth="quick"}
 :::
 :::practice{id="nx-toc-09-02-q02" view="row" title="Which machines are as strong as a TM?" depth="quick"}
@@ -196,6 +204,14 @@ $4 \times 3 \times 2^3$
 96 states. The head may still walk both ways on the input. The proof below shows that this adds nothing.
 :::
 ::::
+
+:::trick{#trick-pencil title="No pencil, or no way back: regular" depth="quick"}
+Ask whether the head can **return to something it wrote**. If not, the tape is no memory and only the states count.
+
+- **Works when:** the machine never writes, or never moves left.
+- **Fails when:** it may write and return, even if only inside the input. Then $a^nb^nc^n$ is possible.
+- **Example:** a machine that writes but only moves right never sees its own marks: a DFA.
+:::
 
 :::pyq{id="cse-1991-b-17-a" view="row" title="Prove it: exactly the regular languages" tests="ex-space,two-way" depth="quick"}
 :::

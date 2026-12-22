@@ -87,6 +87,14 @@ def probe():
     assert rev('11') == same('11') and rev('10') != same('10')
 
 
+@proves('trick-halt-once')
+def halting_state_once():
+    """Every full table of a tiny machine is counted, and every table with empty boxes."""
+    choices = list(product('1' + B, 'LR', ('p', 'q', 'halt')))
+    assert len(choices) == 12 and len(list(product(range(12), repeat=4))) == 12 ** 4
+    assert len(list(product([None, *choices], repeat=2))) == 13 ** 2      # one working state, 2 boxes
+
+
 # ── Lesson 2 ────────────────────────────────────────────────────────────────
 def pda_with_buffer(word, size):
     """A stack machine for {wcwᴿ} that keeps the top `size` symbols in a second stack: the buffer never holds more states than counted."""
@@ -106,6 +114,39 @@ def pda_with_buffer(word, size):
                 return False, seen
         seen.add(''.join(second))
     return not half and not stack and not second, seen
+
+
+def two_heads(word):
+    """A finite automaton with two reading heads on aⁿbⁿ: head 2 finds the first b, then both walk together."""
+    i, j = 0, 0
+    while j < len(word) and word[j] == 'a':
+        j += 1
+    while j < len(word):
+        if word[j] != 'b' or word[i] != 'a':
+            return False
+        i, j = i + 1, j + 1
+    return i == len(word) or word[i] == 'b'
+
+
+@proves('trick-square')
+def squared_time():
+    """One sweep there and back per move: at most about t² moves. Two reading heads accept aⁿbⁿ, one cannot."""
+    for t in range(2, 200):
+        assert sum(2 * (k + 1) + 4 for k in range(1, t + 1)) <= 8 * t * t     # after k moves at most k + 1 cells are used
+    assert all(two_heads(w) == (w == 'a' * (len(w) // 2) + 'b' * (len(w) // 2)) for w in words('ab', 11))
+
+
+@proves('trick-pencil')
+def no_way_back():
+    """Without left moves the writes change nothing. With them, inside the input alone, aⁿbⁿcⁿ is accepted."""
+    rng = random.Random(4)
+    for _ in range(300):
+        rules = {(q, a): (rng.choice(['p', 'q', 'yes', 'no']), rng.choice('01'), 'R') for q in 'pq' for a in '01' + B}
+        make = lambda keep: TM('right only', 'p', ['yes'], '\n'.join(f"{q} {a} {t} {w if keep else '='} R" for (q, a), (t, w, _) in rules.items()), '01', reject=['no'])
+        with_pencil, without = make(True), make(False)
+        assert all((with_pencil.verdict(w, 40) == 'accept') == (without.verdict(w, 40) == 'accept') for w in words('01', 4))
+    abc = figure('abc')
+    assert all((abc.verdict(w) == 'accept') == is_abc(w) and all(-1 <= h <= len(w) for _, _, h, _ in abc.run(w)[0]) for w in words('abc', 6))
 
 
 @proves('trick-memories')

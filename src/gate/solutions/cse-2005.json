@@ -3161,6 +3161,7 @@
           "body": "$q_0$ is not final, so strings with no $a$ (e.g. $\\varepsilon$, $bbb$) are rejected although they vacuously satisfy (B). The machine actually accepts (B) $\\cap$ \\{strings with at least one $a$\\}; among the options (B) is the only one consistent with the machine, and it is the intended answer."
         }
       ],
+      "shortcut": "One string for each wrong option. `abbb` is accepted, so “exactly two” (A) is out. `abba` is rejected, so “contains abb” (C) is out. `ab` is rejected, so “no aa” (D) is out. B is left.\n\n- **Works when:** the options are sentences. Pick a string that one sentence and the machine judge differently.\n- **Fails when:** you test $\\varepsilon$ or `bb` here. The printed start state rejects them, which goes against the accepted key B too.",
       "animation": {
         "kind": "automaton",
         "states": [

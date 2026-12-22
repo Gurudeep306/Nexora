@@ -3502,7 +3502,7 @@
           "reason": "The final states $s_1$ and $s_3$ are the two mixed-parity states."
         }
       ],
-      "shortcut": "Total length parity: s1 and s3 are exactly the states reached after an odd number of symbols, so the DFA accepts odd-length strings, and an odd length means exactly one of the counts is odd.",
+      "shortcut": "Every arrow goes from $\\{s_0, s_2\\}$ to $\\{s_1, s_3\\}$ or back, and $\\{s_1, s_3\\}$ is the accepting half. So it accepts the strings of **odd length**. An odd total means one count is odd and the other even: D.\n\n- **Works when:** **every** symbol crosses from the accepting half to the other half, in both directions.\n- **Fails when:** one symbol stays inside its half. Then that symbol does not count: if only x crosses, the language is “odd number of x”, whatever the length.",
       "verification": "Traced x (accepted, s1), xy (rejected, s2), y (accepted, s3) and the empty string (rejected, s0); all agree with D.",
       "animation": {
         "kind": "automaton",

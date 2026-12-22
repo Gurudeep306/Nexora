@@ -70,7 +70,7 @@ Neither L nor $\overline{L}$ is RE.
 ::::
 
 :::trick{#trick-wait title="Wait for a yes on each side" depth="quick"}
-Ask twice: if the answer is yes, will I see it one day? If it is no, will I see that? Two times yes: recursive. Only the first: RE.
+If the answer is yes, will I see it one day? And if it is no? Two times yes: recursive. Only the first: RE.
 
 - **Works when:** for a “never” you can name a known hard question, such as “runs for ever”.
 - **Fails when:** a step limit is in the question. “M halts on w within 100 steps” is recursive.

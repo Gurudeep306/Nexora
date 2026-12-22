@@ -2939,6 +2939,7 @@
           "reason": "8 double-counts $1001001$, which is in both cases."
         }
       ],
+      "shortcut": "Count the rejected ones. The strings look like `1 _ _ 1 _ _ 1`, 16 in all. The machine looks for `001`, so it accepts as soon as one gap is `00`. Each gap avoids `00` in 3 ways: $16 - 3 \\cdot 3 = 7$.\n\n- **Works when:** the pattern can only sit inside one gap and the 1 behind it, so the gaps do not affect each other.\n- **Fails when:** the pattern can reach across a fixed bit. `010` can use the fixed 1 in the middle, so two gaps decide together and the product is wrong.",
       "verification": "Enumerated: $1001\\,b_5b_6\\,1$ gives 4 strings; $1\\,b_2b_3\\,1001$ gives 4; the common one $1001001$ is counted twice, leaving 7 distinct strings.",
       "animation": {
         "kind": "automaton",

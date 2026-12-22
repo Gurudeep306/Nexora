@@ -259,6 +259,14 @@ $18^6 = 34012224$ machines.
 :::
 ::::
 
+:::trick{#trick-halt-once title="The halting state counts once" depth="quick"}
+It is a possible next state, so it belongs in the base. It has no row, so it is not in the exponent.
+
+- **Works when:** every box must be filled.
+- **Fails when:** boxes may stay empty. “No move” is then one more choice per box.
+- **Example:** 2 working states, 1 halting, symbols 1 and ⊔: $(2 \cdot 2 \cdot 3)^{4}$, or $13^4$ with empty boxes.
+:::
+
 :::practice{id="nx-toc-09-01-q10" view="row" title="Count the tables" depth="quick"}
 :::
 
