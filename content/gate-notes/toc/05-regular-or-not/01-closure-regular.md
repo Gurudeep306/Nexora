@@ -80,8 +80,8 @@ Every language is a union of single strings, each of them regular. So $a^nb^n$ b
 ::::example{#ex-finite-union view="row" level="easy" title="Fifty pieces" adds="a union of many pieces is still finite" depth="quick"}
 $L = \{ab\} \cup \{aabb\} \cup \ldots \cup \{a^{50}b^{50}\}$. Regular? How many states has its smallest DFA?
 
-:::step{why="Count the pieces before you look at the shape."}
-Fifty strings: a finite language.
+:::step{why="Each piece holds one string, so the union holds fifty."}
+A finite language: regular.
 :::
 
 :::step{why="For n up to N the rule says 2N + 2, with the dead state."}
@@ -99,12 +99,12 @@ $2 \cdot 50 + 2 = 102$.
 ::::example{#ex-good-union view="row" level="medium" title="An endless union that is regular" adds="an infinite union can be regular" depth="quick"}
 For each $n \ge 1$ let $L_n = \{a^n\}$. Is $\bigcup L_n$ regular?
 
-:::step{why="“Infinite union” promises nothing, so look at the result itself."}
+:::step{why="The pieces give a, aa, aaa and so on: every block of a’s that is not empty."}
 The union is $aa^*$.
 :::
 
-:::step{why="Now decide it like any language."}
-A machine only checks for one a and no b.
+:::step{why="This is an ordinary regular expression. One look for an a and one for a b are enough."}
+A machine checks for at least one a and no b.
 :::
 
 :::answer
@@ -118,11 +118,11 @@ A machine only checks for one a and no b.
 ::::example{#ex-intersection view="row" level="gate" title="Endless intersection" adds="infinite intersection fails as well" depth="quick"}
 $R_n = \Sigma^* - \{a^nb^n\}$ is regular for every $n \ge 0$. Is the intersection of all $R_n$ regular?
 
-:::step{why="Each step removes one string."}
+:::step{why="Every step removes one string, and in the end all of them are gone."}
 What is left in the end is $\Sigma^* - \{a^nb^n : n \ge 0\}$.
 :::
 
-:::step{why="This is the complement of a language you know."}
+:::step{why="Two complements give the language back, and regular languages are closed under complement."}
 Its complement $a^nb^n$ is not regular.
 :::
 
@@ -138,8 +138,8 @@ True or false: every **infinite** regular language has a subset that is not regu
 It contains $xy^iz$ for all $i \ge 0$, with $y \ne \varepsilon$.
 :::
 
-:::step{why="Keep only some of these strings, with growing gaps."}
-Take $i = 1, 4, 9, 16, \ldots$ Their lengths have growing gaps, so no DFA fits.
+:::step{why="A set of lengths is regular only if its gaps repeat. Here they grow."}
+Keep only $i = 1, 4, 9, 16, \ldots$ This subset is not regular.
 :::
 
 :::answer
@@ -185,7 +185,7 @@ Think of $A$ as a full plate. Slide anything under it: nothing changes from abov
 ::::example{#ex-backwards level="gate" title="When backwards does work" depth="quick"}
 $R$ is regular, $L \cap R = \varnothing$, and $L \cup R$ is regular. Is $L$ regular?
 
-:::step{why="Try to write L with regular languages only. Nothing of L is hidden inside R."}
+:::step{why="Nothing of L is hidden inside R, so taking R away leaves exactly L."}
 $L = (L \cup R) - R$.
 :::
 
@@ -217,11 +217,11 @@ If the complement looks easier, decide that one. $L$ is regular exactly when its
 ::::example{#ex-meet view="row" level="easy" title="Only the intersection is known" adds="an empty intersection says nothing about the parts" depth="quick"}
 $A \cap B = \varnothing$, which is regular. Must $A$ be regular?
 
-:::step{why="Choose two hard languages that do not meet."}
+:::step{why="Both are hard, and they have no string in common."}
 $A = \{a^nb^n : n \ge 1\}$ and $B = \{b^na^n : n \ge 1\}$.
 :::
 
-:::step{why="Check the condition."}
+:::step{why="One look at the first letter tells the two apart."}
 A string of A starts with a, one of B with b. They share nothing.
 :::
 
@@ -236,12 +236,12 @@ A string of A starts with a, one of B with b. They share nothing.
 ::::example{#ex-xor view="row" level="medium" title="Symmetric difference" adds="an operation that can be undone lets you go backwards" depth="quick"}
 $A$ is regular, and so is $A \oplus B$, the strings in exactly one of the two. Is $B$ regular?
 
-:::step{why="Do it twice and it cancels."}
+:::step{why="Doing it twice cancels: what B changed, B changes back."}
 $A \oplus (A \oplus B) = B$.
 :::
 
-:::step{why="Symmetric difference is built from union and difference."}
-Both are on the closure list.
+:::step{why="Symmetric difference is built from union and difference, and both are safe."}
+So $B$ comes from two regular languages by a safe step.
 :::
 
 :::answer
@@ -255,7 +255,7 @@ Both are on the closure list.
 ::::example{#ex-three-parts view="row" level="gate" title="Three regular pieces" adds="put a language together from its pieces" depth="quick"}
 $A - B$, $B - A$ and $A \cap B$ are all regular. Is $A$ regular?
 
-:::step{why="Put A together from the pieces."}
+:::step{why="Every string of A is either in B as well or not."}
 $A = (A - B) \cup (A \cap B)$.
 :::
 
@@ -274,11 +274,11 @@ The same works for $B$.
 ::::example{#ex-tail view="row" level="gate" title="Something is glued on" adds="undo the operation, or hide something under it" depth="quick"}
 (i) $L\{a\}$ is regular. (ii) $L\Sigma^*$ is regular. (iii) $L^*$ is regular. In which case must $L$ be regular?
 
-:::step{why="Can you undo the operation?"}
+:::step{why="The glued letter is known, so the operation can be undone."}
 (i) Every string of $L\{a\}$ ends in one known a. Cut it off: $L$ is the quotient by $\{a\}$, so regular.
 :::
 
-:::step{why="Try to hide a hard language."}
+:::step{why="ε in L lets the free part make every string, and L is hidden."}
 (ii) $L = \{a^nb^n : n \ge 0\}$ contains ε, so $L\Sigma^* = \Sigma^*$.
 :::
 
@@ -345,11 +345,11 @@ Look at the **new** strings. A part written twice, such as $ww$, can break it: t
 ::::example{#ex-prefix-one view="row" level="easy" title="Prefixes of one string" adds="the prefixes of a single string" depth="quick"}
 How many states has the smallest DFA for the prefixes of $\{abb\}$?
 
-:::step{why="List them."}
+:::step{why="A prefix is what you have after reading 0, 1, 2 or 3 letters."}
 ε, a, ab, abb.
 :::
 
-:::step{why="Each one can still grow in its own way, and all other strings are dead."}
+:::step{why="Each prefix can still grow in its own way, and all other strings are dead."}
 4 states and the dead state.
 :::
 
@@ -368,8 +368,8 @@ $L$ = strings over $\{a,b\}$ that start with ab. How many states for $L$, and ho
 $L$: three states and a dead one, 4 in all.
 :::
 
-:::step{why="Read backwards: the strings that end in ba."}
-There is always another chance, so no dead state: 3.
+:::step{why="The reversal holds the strings that end in ba, and there is always another chance."}
+$L^R$: no dead state, so 3.
 :::
 
 :::answer
@@ -383,11 +383,11 @@ There is always another chance, so no dead state: 3.
 ::::example{#ex-cut-first view="row" level="gate" title="Cut off the first letter" adds="move the start, not the accepting states" depth="quick"}
 $L$ = strings over $\{a,b\}$ with an even number of a’s. What is $\{w : aw \in L\}$?
 
-:::step{why="The a has been read already. Where does it lead?"}
-To the state “odd”.
+:::step{why="The a has been read already, and one a is an odd number."}
+Start in the state “odd”.
 :::
 
-:::step{why="Start there and change nothing else."}
+:::step{why="The accepting state has not changed: the whole string needs an even count."}
 Now w must bring the count back to even, so w has an odd number of a’s.
 :::
 
@@ -402,11 +402,11 @@ Now w must bring the count back to even, so w has an odd number of a’s.
 ::::example{#ex-cyclic view="row" level="gate" title="Move the front to the back" adds="an operation that swaps the two parts" depth="quick"}
 $L = a^*b$. Describe $\{yx : xy \in L\}$, and count the states of its smallest DFA.
 
-:::step{why="Cut a string of L anywhere and swap the parts."}
+:::step{why="The cut may fall anywhere, and the part behind it moves to the front."}
 $aa|aab \to aab\,aa$. The one b can end up anywhere.
 :::
 
-:::step{why="Check that every place is reached."}
+:::step{why="Every place can be reached, for any i and j."}
 $a^iba^j$ comes from $x = a^j$, $y = a^ib$.
 :::
 
@@ -448,7 +448,7 @@ Simplify each option. If $Q$ drops out, it is regular. If $Q$ stays, put $Q = a^
 ::::example{#ex-pq level="medium" title="A star around the unknown" depth="quick"}
 $Q$ is any language that contains both `a` and `b`, over $\{a, b\}$. Is $Q^*$ regular?
 
-:::step{why="See what the star makes, whatever else Q holds."}
+:::step{why="The star joins pieces freely, whatever else Q holds."}
 From `a` and `b` it builds every string.
 :::
 
@@ -468,7 +468,7 @@ Put $P = \Sigma^*$ and $Q = a^nb^n$. Strike every option that turns into $Q$ or 
 ::::example{#ex-pq-union view="row" level="easy" title="The union with Q inside P" adds="use the condition Q ⊆ P before anything else" depth="quick"}
 $P$ is regular, $Q$ is context-free, $Q \subseteq P$. Is $P \cup Q$ always regular?
 
-:::step{why="Use the condition first."}
+:::step{why="The condition says that Q lies inside P."}
 Everything in $Q$ is already in $P$.
 :::
 
@@ -483,7 +483,7 @@ Everything in $Q$ is already in $P$.
 ::::example{#ex-pq-finite view="row" level="medium" title="Q is finite" adds="a finite Q makes every option regular" depth="quick"}
 $P$ is regular and $Q$ is **finite**. Which are always regular: $P \cup Q$, $P \cap Q$, $P - Q$, $Q - P$?
 
-:::step{why="A finite language is regular, so both parts are."}
+:::step{why="A finite language is regular, so both parts are regular."}
 Union, intersection and difference are all on the list.
 :::
 
@@ -495,15 +495,15 @@ Union, intersection and difference are all on the list.
 ::::example{#ex-pq-difference view="row" level="gate" title="Name the difference" adds="the difference can be context-free and not regular" depth="quick"}
 $P = a^*b^*$, $Q = \{a^nb^n : n \ge 0\}$. Is $P - Q$ regular? Is it context-free?
 
-:::step{why="Write down what is left."}
+:::step{why="P allows any two numbers, and Q takes the equal ones away."}
 $\{a^nb^m : n \ne m\}$.
 :::
 
-:::step{why="If it were regular, take it away from P again."}
+:::step{why="Regular languages are closed under difference, so taking P − Q away from P must stay regular."}
 $P - (P - Q) = Q$ would be regular. It is not.
 :::
 
-:::step{why="Not equal means larger or smaller. Take the two cases apart."}
+:::step{why="Not equal means larger or smaller, and a stack can check each case."}
 $n > m$ or $n < m$: each has a grammar, and so has the union.
 :::
 
@@ -526,8 +526,8 @@ $P$ is regular and $Q$ context-free. Which are **always context-free**: (i) $P \
 (iii) yes, by (i).
 :::
 
-:::step{why="Set P to everything."}
-(ii) is then the complement of $Q$, and context-free languages are not closed under complement.
+:::step{why="With P equal to Σ* nothing is left but the complement of Q."}
+(ii) no: context-free languages are not closed under complement.
 :::
 
 :::answer

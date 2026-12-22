@@ -86,8 +86,8 @@ $\{a^nb^nc^n : n \le 3\}$ over $\{a,b,c\}$. How many strings, and is it regular?
 ::::example{#ex-two-as view="row" level="medium" title="Only one letter is limited" adds="an infinite language with a limited count" depth="quick"}
 At most two a’s, any number of b’s. How many states?
 
-:::step{why="Remember the number of a’s, up to 2."}
-0, 1, 2, and one state for “too many”.
+:::step{why="Only the number of a’s matters, and beyond 2 it no longer changes the answer."}
+States 0, 1, 2, and one for “too many”.
 :::
 
 :::answer
@@ -101,12 +101,12 @@ At most two a’s, any number of b’s. How many states?
 ::::example{#ex-lower-limit view="row" level="gate" title="A limit on the wrong side" adds="a lower limit does not help" depth="quick"}
 Is $\{a^nb^n : n \ge 5\}$ regular?
 
-:::step{why="Does the limit stop n from growing?"}
-No. $n \ge 5$ cuts off the small values and keeps the endless rest.
+:::step{why="The limit cuts off the small values and keeps the endless rest."}
+n can still grow without end.
 :::
 
-:::step{why="Add the missing strings again."}
-With $\{a^nb^n : n \le 4\}$, a finite set, you get $a^nb^n$. If this one were regular, so would $a^nb^n$ be.
+:::step{why="Adding a finite set never makes a regular language hard."}
+Together with the finite set $\{a^nb^n : n \le 4\}$ it is $a^nb^n$. If this one were regular, so would $a^nb^n$ be.
 :::
 
 :::answer
@@ -121,7 +121,7 @@ $\{a^nb^m : n \le 2,\ m \ge n\}$ over $\{a,b\}$. Regular? How many states?
 Remember how many a’s there are, then how many b’s are still missing.
 :::
 
-:::step{why="List the situations."}
+:::step{why="The machine only needs to know the debt, and whether another a is still allowed."}
 0 a’s; 1 a, one b missing; 2 a’s, two b’s missing; two a’s, one missing; paid, only b’s may follow; dead.
 :::
 
@@ -199,7 +199,7 @@ $\{a^nb^m : n + m \text{ even}\}$. Regular? How many states?
 Remember: even or odd, still in the a’s or already in the b’s.
 :::
 
-:::step{why="Add the dead state for an a after a b."}
+:::step{why="Two parities in each of the two blocks, and a dead state for an a after a b."}
 $2 \cdot 2 + 1$.
 :::
 
@@ -256,7 +256,7 @@ Is $\{a^nb^mc^{n+m} : n, m \ge 0\}$ regular?
 After the a’s and b’s the length read so far must be known exactly.
 :::
 
-:::step{why="Fix the easy part."}
+:::step{why="Holding m at 1 leaves one free count, and that is already too much."}
 Even with only one b, $a^ib$ wants exactly $c^{i+1}$.
 :::
 
@@ -327,8 +327,8 @@ Read $0^{1000000}$ and ask: can the string still be saved, and does it need abou
 ::::example{#ex-zero-one view="row" level="easy" title="Never behind, never two ahead" adds="a band that is not centred on 0" depth="quick"}
 In every prefix, $n_a - n_b$ is 0 or 1. Which strings are these?
 
-:::step{why="Start at 0. Only an a is allowed."}
-Then the difference is 1, and only a b is allowed.
+:::step{why="At difference 0 a b would lead to −1. At difference 1 an a would lead to 2."}
+At 0 only an a is allowed, at 1 only a b. The letters take turns, starting with a.
 :::
 
 :::answer
@@ -342,7 +342,7 @@ $(ab)^*(\varepsilon + a)$: **regular, 3 states.**
 ::::example{#ex-band-one view="row" level="medium" title="At most one apart, always" adds="count the states of the smallest band" depth="quick"}
 In every prefix $|n_a - n_b| \le 1$. How many states?
 
-:::step{why="Allowed differences: −1, 0, 1."}
+:::step{why="The difference can only be −1, 0 or 1, and leaving the band is final."}
 3 states and a dead one.
 :::
 
@@ -376,12 +376,12 @@ So i must be remembered.
 ::::example{#ex-substring view="row" level="gate" title="Every substring" adds="every substring instead of every prefix" depth="quick"}
 $|n_a(u) - n_b(u)| \le 1$ for every **substring** $u$ of $w$. Regular?
 
-:::step{why="Try the shortest bad substring."}
+:::step{why="Two equal letters side by side are the shortest bad substring."}
 aa and bb already have difference 2.
 :::
 
-:::step{why="Is anything else forbidden?"}
-Without aa and bb the letters alternate, and then every substring is fine.
+:::step{why="In a substring with alternating letters the counts differ by at most 1."}
+Nothing else is forbidden: without aa and bb the letters alternate.
 :::
 
 :::answer
@@ -411,7 +411,7 @@ Take a string of the language and make $w$ as **short** as you can. The free par
 ::::example{#ex-swallow level="gate" title="Three forms, one letter apart" depth="quick"}
 Over $\{a,b\}$ with all parts non-empty: $wxw$, $wxw^R$, and $a^nxa^n$.
 
-:::step{why="Shrink w to one letter and see whether the two ends still match."}
+:::step{why="With w one letter long the two ends still match."}
 $wxw^R$: the outer letters are equal, so $|w| = 1$ always works. $a^nxa^n$: use $n = 1$. Both **regular**.
 :::
 
@@ -435,12 +435,12 @@ If $x$ stands **between** $w$ and $w^R$, shrink $w$ to one letter: regular. If $
 ::::example{#ex-same-ends view="row" level="easy" title="First letter = last letter" adds="count the states for equal ends" depth="quick"}
 Strings over $\{a,b\}$ of length at least 2 whose first and last letter are equal. How many states?
 
-:::step{why="Remember the first letter for ever."}
-For first letter a: is the last letter a as well, or not?
+:::step{why="The first letter never changes, and the last one is the letter just read."}
+Remember the first letter, and whether the last one equals it.
 :::
 
-:::step{why="What about the string a alone?"}
-It is rejected, and one more a makes it accepted. So it behaves like ab and needs no state of its own.
+:::step{why="One more a makes it accepted, exactly as after ab."}
+The string a alone is rejected. It behaves like ab and needs no state of its own.
 :::
 
 :::answer
@@ -454,11 +454,11 @@ It is rejected, and one more a makes it accepted. So it behaves like ab and need
 ::::example{#ex-fixed-w view="row" level="medium" title="w has a fixed length" adds="a w of fixed length makes wxw regular" depth="quick"}
 $\{wxw : w, x \in \{a,b\}^*,\ |w| = 2\}$. Regular?
 
-:::step{why="How many different w are there?"}
+:::step{why="w has two letters, and each is a or b."}
 Only four: aa, ab, ba, bb.
 :::
 
-:::step{why="Write one expression for each."}
+:::step{why="With w known, only the middle is free."}
 $aa\Sigma^*aa + ab\Sigma^*ab + ba\Sigma^*ba + bb\Sigma^*bb$.
 :::
 
@@ -470,8 +470,8 @@ $aa\Sigma^*aa + ab\Sigma^*ab + ba\Sigma^*ba + bb\Sigma^*bb$.
 ::::example{#ex-marker view="row" level="gate" title="A marker in the middle" adds="a marker stops the middle from swallowing" depth="quick"}
 $\{wcw^R : w \in \{a,b\}^*\}$ over $\{a,b,c\}$. Regular?
 
-:::step{why="Can the middle swallow anything?"}
-No. The c is fixed, so the whole of w must come back.
+:::step{why="The marker c is fixed, so the middle can swallow nothing."}
+All of w must come back after the c.
 :::
 
 :::step{why="After i a’s only c and the same i a’s are right."}
@@ -493,7 +493,7 @@ $\{xww^Ry : x, y \in \{a,b\}^*,\ w \in \{a,b\}^+\}$. Regular?
 The middle of $ww^R$ is a double letter, aa or bb. The rest can go into $x$ and $y$.
 :::
 
-:::step{why="Now say it without w."}
+:::step{why="A double letter is the shortest piece of this kind, with w one letter long."}
 The string contains aa or bb.
 :::
 
@@ -576,7 +576,7 @@ Strings over $\{a,b\}$ with as many ab as aba. Regular?
 They are equal when every ab is followed by an a.
 :::
 
-:::step{why="Say what is forbidden."}
+:::step{why="An ab without an a behind it is followed by a b, or stands at the end."}
 No abb, and no ab at the very end.
 :::
 
@@ -591,8 +591,8 @@ No abb, and no ab at the very end.
 ::::example{#ex-aab-baa view="row" level="gate" title="Longer patterns" adds="patterns that mark the two ends of a block" depth="quick"}
 Strings over $\{a,b\}$ with as many aab as baa. Regular?
 
-:::step{why="Look at a block of two or more a’s."}
-baa marks its beginning, aab its end.
+:::step{why="A block of two or more a’s begins after a b and ends before one."}
+baa marks the beginning of such a block, aab its end.
 :::
 
 :::step{why="Blocks come one after the other."}
@@ -610,11 +610,11 @@ So beginnings and ends take turns, and the difference is −1, 0 or 1.
 ::::example{#ex-double-pairs view="row" level="gate" title="00 against 11" adds="patterns that can pile up" depth="quick"}
 Strings over $\{0,1\}$ with as many 00 as 11. Regular?
 
-:::step{why="Can 00 come many times without a 11?"}
-Yes: $0^{i+1}$ has i of them.
+:::step{why="A long block of 0s holds many 00 and not a single 11."}
+00 can pile up: $0^{i+1}$ has i of them.
 :::
 
-:::step{why="And the 1s can pay back later."}
+:::step{why="The 1s must pay back exactly that number."}
 $0^{i+1}1^{i+1}$ is balanced, and $0^{i+1}1^{j+1}$ is not.
 :::
 
@@ -651,7 +651,7 @@ $\{4^n : n \ge 0\}$ in binary, and in unary.
 Binary: 1, 100, 10000, … is $1(00)^*$, **regular**.
 :::
 
-:::step{why="Look at the gaps between neighbouring lengths."}
+:::step{why="Each gap is four times the one before."}
 Unary: lengths 1, 4, 16, 64. The gaps grow for ever, so **not regular**.
 :::
 
@@ -686,11 +686,11 @@ Remember how many 0s stand at the end, up to 2. The strings ε, 0, 00 have value
 ::::example{#ex-mersenne view="row" level="medium" title="2ⁿ − 1 in two notations" adds="2ⁿ − 1 is as simple as 2ⁿ" depth="quick"}
 $\{2^n - 1 : n \ge 1\}$ in binary, and in unary.
 
-:::step{why="Write down a few in binary."}
+:::step{why="One less than a power of 2 is a row of 1s in binary."}
 1, 11, 111, 1111: this is $11^*$.
 :::
 
-:::step{why="Look at the gaps in unary."}
+:::step{why="Each gap is twice the one before, so no fixed step fits."}
 1, 3, 7, 15, 31: gaps 2, 4, 8, 16.
 :::
 
@@ -705,8 +705,8 @@ $\{2^n - 1 : n \ge 1\}$ in binary, and in unary.
 ::::example{#ex-coprime view="row" level="gate" title="Lengths not divisible by 2 or 3" adds="uneven gaps that repeat" depth="quick"}
 $\{a^n : n \text{ is divisible by neither 2 nor 3}\}$. Regular? How many states?
 
-:::step{why="Lengths 1, 5, 7, 11, 13, 17: the gaps are 4, 2, 4, 2."}
-They look irregular, but they repeat.
+:::step{why="They look irregular, but the gaps repeat: 4, 2, 4, 2."}
+The lengths are 1, 5, 7, 11, 13, 17, and so on.
 :::
 
 :::step{why="Remainders by 2 and by 3 together are the remainder by 6."}

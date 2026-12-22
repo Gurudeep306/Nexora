@@ -61,7 +61,7 @@ letter.
 ::::example{#ex-prove level="gate" title="More a’s than b’s" depth="quick"}
 Prove that $\{a^nb^m : n > m\}$ is not regular.
 
-:::step{why="Stay as close to the border as possible, so that a small change breaks the rule."}
+:::step{why="This string is close to the border, so a small change breaks the rule."}
 Pick $s = a^{p+1}b^p$.
 :::
 
@@ -89,11 +89,11 @@ Start on the border of the condition. Then pump the way that crosses it: fewer o
 ::::example{#ex-prove-pal view="row" level="easy" title="One b in the middle" adds="the marker b splits the string" depth="quick"}
 Prove that $\{a^nba^n : n \ge 0\}$ is not regular.
 
-:::step{why="Make the first p symbols all a."}
+:::step{why="The first p symbols are all a, so y holds only a’s."}
 Pick $s = a^pba^p$.
 :::
 
-:::step{why="y is a block of a’s before the b."}
+:::step{why="y stands before the b, so only the front block changes."}
 Repeat it: more a’s before the b than after it.
 :::
 
@@ -108,11 +108,11 @@ Every cut breaks: **not regular**.
 ::::example{#ex-prove-less view="row" level="medium" title="Fewer a’s than b’s" adds="a proof that needs i = 2" depth="quick"}
 Prove that $\{a^nb^m : n < m\}$ is not regular.
 
-:::step{why="Stay on the border."}
+:::step{why="This string lies on the border: one more a and it is out."}
 Pick $s = a^pb^{p+1}$.
 :::
 
-:::step{why="Removing a’s would keep it inside, so add some."}
+:::step{why="Repeating y adds at least one a. Removing it would keep the string inside."}
 $i = 2$: at least $p + 1$ a’s and only $p + 1$ b’s. Out.
 :::
 
@@ -127,11 +127,11 @@ $i = 2$: at least $p + 1$ a’s and only $p + 1$ b’s. Out.
 ::::example{#ex-prove-powers view="row" level="gate" title="Lengths that double" adds="squeeze the new length between two members" depth="quick"}
 Prove that $\{a^{2^n} : n \ge 0\}$ is not regular.
 
-:::step{why="One letter: only the length changes."}
+:::step{why="With one letter only the length changes."}
 Pick $s = a^{2^p}$, and let $|y| = k$ with $1 \le k \le p$.
 :::
 
-:::step{why="Repeat y once and compare with the next power."}
+:::step{why="Repeating y once adds k, and that is too little to reach the next power."}
 $2^p < 2^p + k \le 2^p + p < 2^{p+1}$, because $p < 2^p$.
 :::
 
@@ -147,10 +147,10 @@ The new length lies strictly between two powers of 2: **not regular**.
 Prove that $\{ww : w \in \{a,b\}^*\}$ is not regular. Why does $s = a^{2p}$ not work?
 
 :::step{why="With only a’s the opponent takes y = aa."}
-Every even number of a’s is in the language. The cut survives.
+$s = a^{2p}$ is a bad pick: every even number of a’s is in the language.
 :::
 
-:::step{why="Put a marker into w, so that the two halves cannot slide."}
+:::step{why="The marker b keeps the two halves from sliding."}
 Pick $s = a^pba^pb$. Now y changes only the first block of a’s.
 :::
 
@@ -206,8 +206,8 @@ If $p$ works, every larger number works too. So when just one option can be a pu
 ::::example{#ex-len-astar view="row" level="easy" title="The smallest possible case" adds="the smallest value there is" depth="quick"}
 Smallest pumping length of $a^*$? (p is at least 1.)
 
-:::step{why="Take the shortest string with one symbol."}
-a: with y = a you get every number of a’s.
+:::step{why="Already the string a can be pumped: with y = a you get every number of a’s."}
+$p = 1$ works, and p cannot be smaller.
 :::
 
 :::answer
@@ -337,11 +337,11 @@ Take $p = 3$. There are none.
 ::::example{#ex-shield view="row" level="medium" title="A shield of c’s" adds="build a language that fools the lemma" depth="quick"}
 $L = \{c^ia^nb^n : i \ge 1\} \cup \{a,b\}^*$. Does it satisfy the lemma? Is it regular?
 
-:::step{why="Find something harmless to pump in every string."}
+:::step{why="Pumping a c never touches the a’s and b’s."}
 With a c in front, pump one c. If no c is left, the string is in $\{a,b\}^*$. Without c’s anything may be pumped.
 :::
 
-:::step{why="Now look behind the shield."}
+:::step{why="Cutting with ca*b* leaves exactly one c, and the shield is gone."}
 $L \cap ca^*b^* = \{ca^nb^n\}$: not regular.
 :::
 
@@ -356,15 +356,15 @@ It **passes the lemma and is not regular**.
 ::::example{#ex-contra view="row" level="gate" title="Which argument is correct?" adds="failing can be carried over to the complement" depth="quick"}
 (i) “$L$ fails the lemma, so $L$ is not regular.” (ii) “$\overline{L}$ fails the lemma, so $L$ is not regular.” (iii) “$L$ passes, so $L$ is regular.”
 
-:::step{why="Failing is the one safe direction."}
+:::step{why="Every regular language passes, so one that fails is not regular."}
 (i) is correct.
 :::
 
-:::step{why="Use closure under complement."}
+:::step{why="Regular languages are closed under complement."}
 (ii) $\overline{L}$ is not regular, so $L$ is not either. Correct.
 :::
 
-:::step{why="This is the trap."}
+:::step{why="Some languages that are not regular pass as well."}
 (iii) is wrong.
 :::
 
@@ -376,11 +376,11 @@ It **passes the lemma and is not regular**.
 ::::example{#ex-choose-tool view="row" level="gate" title="When the lemma is stuck" adds="two tools for when the lemma is stuck" depth="quick"}
 $L = \{c^ia^nb^n : i \ge 1\} \cup \{a,b\}^*$ passes the lemma. Name two other ways to show that it is not regular.
 
-:::step{why="Cut the shield away."}
+:::step{why="The cut allows one c only, and that takes the shield away."}
 Intersect with $ca^*b^*$ and use that $ca^nb^n$ is not regular.
 :::
 
-:::step{why="Or name endless classes."}
+:::step{why="Each start wants its own number of b’s, so the classes never end."}
 $x_i = ca^i$ with the ending $b^i$.
 :::
 
@@ -409,7 +409,7 @@ $n$. $L$ is infinite exactly when some accepted string has length $n$ to $2n - 1
 ::::example{#ex-endless level="gate" title="Read the lengths" depth="quick"}
 A DFA with 4 states accepts exactly one string of length 3 and no string of length 4, 5, 6 or 7. Is $L$ finite? How long is its longest string?
 
-:::step{why="Here n is 4. Test the lengths 4 to 7."}
+:::step{why="With n = 4 states, an infinite language has a string of length 4 to 7."}
 None is accepted, so $L$ is finite.
 :::
 
@@ -433,7 +433,7 @@ Cross out states that the start cannot reach, and states that cannot reach a dou
 ::::example{#ex-one-long view="row" level="easy" title="One long string is enough" adds="a single string can prove “infinite”" depth="quick"}
 A DFA with 5 states accepts a string of length 9. What do you know about $L$?
 
-:::step{why="9 symbols and 5 states: some state comes twice."}
+:::step{why="9 symbols visit 10 states, and there are only 5: some state comes twice."}
 Walk that loop again and again.
 :::
 
@@ -445,8 +445,8 @@ Walk that loop again and again.
 ::::example{#ex-unreachable view="row" level="medium" title="A loop that does not count" adds="a loop on an accepting state may not count" depth="quick"}
 A DFA has a loop on an accepting state, but the start cannot reach that state. Is $L$ infinite?
 
-:::step{why="Cross out what cannot be reached."}
-The loop goes with it.
+:::step{why="No string ever arrives at that state."}
+The state can be crossed out, and the loop goes with it.
 :::
 
 :::answer
@@ -460,11 +460,11 @@ The loop goes with it.
 ::::example{#ex-how-many view="row" level="gate" title="How many strings must be tested?" adds="count the strings of the test" depth="quick"}
 A DFA over $\{a,b\}$ has 3 states. How many strings must be tested at most to decide (i) whether $L$ is empty, (ii) whether $L$ is infinite?
 
-:::step{why="Empty: lengths 0 to n − 1."}
+:::step{why="L is not empty exactly when a string of length 0 to 2 is accepted."}
 $1 + 2 + 4 = 7$.
 :::
 
-:::step{why="Infinite: lengths n to 2n − 1, here 3 to 5."}
+:::step{why="L is infinite exactly when a string of length 3 to 5 is accepted."}
 $8 + 16 + 32 = 56$.
 :::
 
@@ -476,7 +476,7 @@ $8 + 16 + 32 = 56$.
 ::::example{#ex-same-language view="row" level="gate" title="Are two DFAs equal?" adds="decide whether two DFAs are equal" depth="quick"}
 $M_1$ has 3 states and $M_2$ has 4. They differ on some string. How long is the shortest such string at most, by the product machine?
 
-:::step{why="Accept where exactly one of the two accepts."}
+:::step{why="Both machines run side by side, and a state accepts when exactly one of them does."}
 That is a product DFA with $3 \cdot 4 = 12$ states.
 :::
 
