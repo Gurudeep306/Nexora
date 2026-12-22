@@ -63,7 +63,7 @@ export function moveFrames(m: Tm, input: string, words: RunWords = {}): TapeFram
     return {
       conf,
       title: `“${by.state}” reads ${by.read}: ${changed ? `write ${by.write}, ` : ''}${DIR[by.move]}`,
-      text: by.why ? stop(by.why) : meansOf(m, conf.state),
+      text: by.why ? stop(by.why) : meansOf(m, conf.state) ?? (halted ? 'The machine knows enough and halts.' : undefined),
       lit: [by.state, by.read],
       wrote: changed ? by.at : undefined,
       ...(halted ? { end, result: words.computes ? `The tape holds ${output(conf) || 'nothing'}.` : end === 'accept' ? 'Accepted.' : 'Rejected.' } : {}),
@@ -110,8 +110,8 @@ export function trioFrames(ms: { name: string; machine: Tm; forever?: string }[]
     const no = ms.filter((_, k) => each[k].end === 'reject').map((m) => m.name)
     const rest = ms.filter((_, k) => !yes.includes(ms[k].name) && !no.includes(ms[k].name))
     const parts = [yes.length ? `${names(yes)} said yes.` : '', no.length ? `${names(no)} said no.` : '', rest.length && i ? `${names(rest.map((m) => m.name))} ${rest.length === 1 ? 'is' : 'are'} still running.` : ''].filter(Boolean)
-    if (i === steps && rest.length) return { each, title: `After ${i} moves`, text: rest.map((m) => m.forever).filter(Boolean).join(' '), result: `${names(rest.map((m) => m.name))} will never answer.` }
-    if (i === steps) return { each, title: `After ${i} moves`, text: parts.join(' '), result: 'Every machine has answered.' }
+    if (i === steps && rest.length) return { each, title: `After ${i} move${i === 1 ? '' : 's'}`, text: rest.map((m) => m.forever).filter(Boolean).join(' '), result: `${names(rest.map((m) => m.name))} will never answer.` }
+    if (i === steps) return { each, title: `After ${i} move${i === 1 ? '' : 's'}`, text: parts.join(' '), result: 'Every machine has answered.' }
     return { each, title: i ? `After ${i} move${i === 1 ? '' : 's'}` : `${ms.length === 2 ? 'Two' : 'Three'} machines get the same input`, text: i ? parts.join(' ') : 'They run side by side, one move at a time.' }
   })
 }

@@ -24,7 +24,7 @@ export function MemoryStage({ s, frames, word }: { s: FigureStage; frames: Memor
           <div key={l.name} className="tm-mem">
             <span className="tm-mem-name">
               {l.name}
-              {l.cells.every((c) => c === '1') && <b>{l.cells.length}</b>}
+              {l.count && <b>{l.cells.length}</b>}
             </span>
             <div className="tm-mem-cells" data-change={l.change}>
               {l.cells.map((c, i) => (

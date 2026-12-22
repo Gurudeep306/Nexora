@@ -24,7 +24,7 @@ export interface CounterMachine {
 export interface MemoryFrame extends Said {
   /** Symbols of the input already read. */
   read: number
-  lanes: { name: string; cells: string[]; change?: 'in' | 'out' }[]
+  lanes: { name: string; cells: string[]; /** Show the number too. */ count?: boolean; change?: 'in' | 'out' }[]
   verdict?: 'accept' | 'reject'
 }
 
@@ -47,7 +47,7 @@ export function counterProblems(m: CounterMachine): string[] {
 export function counterFrames(m: CounterMachine, w: string): MemoryFrame[] {
   let q = m.start
   let have = m.counters.map(() => 0)
-  const lanes = (d: number[] = []): MemoryFrame['lanes'] => m.counters.map((name, i) => ({ name, cells: Array(have[i]).fill('1'), change: d[i] > 0 ? 'in' : d[i] < 0 ? 'out' : undefined }))
+  const lanes = (d: number[] = []): MemoryFrame['lanes'] => m.counters.map((name, i) => ({ name, cells: Array(have[i]).fill('1'), count: true, change: d[i] > 0 ? 'in' : d[i] < 0 ? 'out' : undefined }))
   const out: MemoryFrame[] = [{ read: 0, lanes: lanes(), title: m.counters.length === 1 ? 'The counter starts at 0' : 'Both counters start at 0', text: 'A counter can only go up by 1, go down by 1, and say whether it is 0.' }]
   const no = (read: number, title: string, text: string) => [...out, { read, lanes: lanes(), title, text, verdict: 'reject' as const, result: 'Rejected.' }]
   for (let i = 0; i < w.length; i++) {

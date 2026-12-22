@@ -6,6 +6,7 @@
   "tabs": ["moves"],
   "tries": ["1011", "0110"],
   "forever": "State p on a blank goes right and stays p. There are only blanks ahead, so nothing will ever change.",
+  "computes": true,
   "machine": {
     "input": ["0", "1"],
     "symbols": ["0", "1", "⊔"],
