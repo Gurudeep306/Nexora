@@ -42,6 +42,37 @@
   ],
   "nodes": [
     {
+      "id": "strings-languages",
+      "zone": 1,
+      "name": "Strings and languages",
+      "icon": "list",
+      "desc": "Strings, languages as sets of strings, joining, powers and star, and the empty set against the empty string.",
+      "summary": "You will be able to read a language written in set notation and compute with it: count substrings, join languages, and decide membership in a star.",
+      "topics": [
+        "Strings, prefixes, suffixes and substrings",
+        "Languages in set notation",
+        "Concatenation, powers and star",
+        "The empty set and the empty string"
+      ],
+      "kind": "concept",
+      "requires": [],
+      "pyqTopics": [
+        "toc/regular"
+      ],
+      "pyqTags": [
+        "substrings",
+        "strings",
+        "kleene star",
+        "empty language",
+        "concatenation",
+        "language-power"
+      ],
+      "lessons": [
+        "strings-languages"
+      ],
+      "xpReward": 50
+    },
+    {
       "id": "finite-automata",
       "zone": 1,
       "name": "Finite automata",

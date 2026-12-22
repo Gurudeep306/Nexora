@@ -2079,7 +2079,7 @@
       "verification": "Complement of a DFA (swap final states) and of a total TM decider (swap accept/reject) are constructive, confirming 3 and 4."
     },
     "cse-2012-cs-25": {
-      "approach": "Parse each string greedily from the left into pieces ab, aa, baa. Every piece ends in a or b preceded by a, so a string ending in a lone b after an odd run of a's cannot be parsed.",
+      "approach": "Cut each string into pieces ab, aa, baa from the left. No piece is the beginning of another, so at most one piece fits at each place and the cut is forced: if it gets stuck, the string is not in $L^*$.",
       "concepts": [
         "Kleene star",
         "String parsing"
@@ -2095,7 +2095,7 @@
         },
         {
           "title": "String 3",
-          "body": "`baaaaabaaaab` (positions 1–12, b at 1, 7, 12). Each b is either the start of **baa** or the end of **ab**. b1 must start baa (1–3); b12 must end ab (11–12). For b7: if it starts baa (7–9), positions 4–6 = `aaa` must be all aa pieces — odd ✗; if it ends ab (6–7), positions 4–5 = aa ✓ but positions 8–10 = `aaa` — odd ✗. So string 3 $\\notin L^*$."
+          "body": "`baaaaabaaaab` = baa · aa · ab · aa · aa, and a single `b` is left. No piece is `b`, and every piece before it was forced, so string 3 $\\notin L^*$ ✗."
         },
         {
           "title": "String 4",
@@ -2131,9 +2131,9 @@
           "reason": "Includes string 3 and omits string 2, which is valid."
         }
       ],
-      "shortcut": "Every b is the start of baa or the end of ab, so between consecutive b's the run of a's, after giving 2 to a preceding baa and/or 1 to a following ab, must leave an even count. Check the a-runs of string 3 (5 then 4) against this: no assignment works.",
+      "shortcut": "First check whether any piece begins another. Here none does, so one pass from the left decides each string and there is never anything to try again.",
       "pitfalls": [
-        "Trying only greedy splits and giving up on valid strings — backtrack between aa and ab."
+        "Backing up and trying other cuts here only costs time. It is needed when one piece begins another, for example with $\\{a, ab, ba\\}$."
       ],
       "verification": "Lengths check: string 1 = 2+2+3+2+2 = 11 ✓, string 2 = 2+2+3+2 = 9 ✓, string 4 = 3+2+2+2 = 9 ✓."
     },

@@ -1,0 +1,131 @@
+/*
+  Nexora Motion, strings and languages (docs/ui/strings-figures.md). Figure
+  grammar ink and accent (motion.css --fig-*), controls from automata.css.
+  A picture has its full size from the first step; steps only fill it in.
+*/
+.st-stage { display: grid; gap: 20px; min-width: 0; padding: 4px 0 8px; font-family: var(--fig-sans); color: var(--text-2); }
+.st-stage p { margin: 0; }
+.st-row-name { font-size: 13px; line-height: 20px; color: var(--text-3); }
+
+/* a string on a tile */
+.st-tile { display: inline-grid; place-items: center; min-width: 26px; height: 28px; padding: 0 7px; border-radius: 6px; background: var(--surface-3); color: var(--fig-ink); font: 600 13px/1 var(--fig-mono); white-space: nowrap; transition: background-color 200ms, color 200ms; }
+.st-tile[data-state='new'] { background: color-mix(in srgb, var(--fig-accent) 14%, transparent); color: var(--fig-accent); }
+.st-tile[data-state='in'] { background: var(--fig-ink); color: var(--fig-on-ink); }
+.st-tile[data-state='out'] { background: transparent; color: var(--text-3); font-weight: 500; }
+.st-tile[data-state='again'] { background: transparent; color: var(--text-3); font-weight: 500; text-decoration: line-through; }
+.st-tiles { display: flex; flex-wrap: wrap; gap: 4px; min-width: 0; }
+.st-none { font-size: 14px; line-height: 28px; color: var(--text-3); }
+
+/* rows by length */
+.st-rows { display: grid; }
+.st-row, .st-head { display: grid; grid-template-columns: 46px minmax(0, 1fr) 46px; align-items: baseline; gap: 10px; padding: 7px 0; }
+.st-row { border-top: 1px solid var(--hair); }
+.st-head { grid-template-columns: 1fr auto; padding-top: 0; font-size: 13px; color: var(--text-3); }
+.st-row .st-row-name { font: 500 13px/20px var(--fig-mono); }
+.st-row-end { text-align: end; }
+.st-row .st-row-end { font: 600 13px/20px var(--fig-mono); color: var(--fig-ink); }
+.st-row > * { visibility: hidden; }
+.st-row[data-on] > * { visibility: visible; }
+
+/* the word and its window */
+.st-word { --c: min(44px, calc(100cqi / var(--n))); position: relative; display: flex; justify-self: center; padding: 6px 0; }
+.st-word .am-cell { width: calc(var(--c) - 4px); height: 40px; margin: 0 2px; font-size: 16px; }
+.st-window { position: absolute; top: 0; left: 0; width: calc(var(--k) * var(--c)); height: 52px; border-radius: 9px; box-shadow: inset 0 0 0 2px var(--fig-accent); transform: translateX(calc(var(--to) * var(--c))); }
+
+/* joining two sets */
+.st-join { display: grid; grid-template-columns: auto repeat(var(--n), minmax(0, auto)); justify-content: center; align-items: center; justify-items: start; gap: 8px 14px; }
+.st-join-row { display: contents; }
+.st-corner { font-size: 12px; color: var(--text-3); }
+.st-side { padding: 0 7px; font: 600 14px/28px var(--fig-mono); color: var(--fig-ink); }
+.st-side[data-now] { color: var(--fig-accent); }
+.st-made { visibility: hidden; }
+.st-made[data-on] { visibility: visible; }
+.st-gap { justify-self: stretch; min-width: 90px; border-top: 1px solid var(--fig-quiet); }
+.st-result { display: flex; flex-wrap: wrap; align-items: center; justify-content: center; gap: 6px 12px; min-height: 28px; visibility: hidden; }
+.st-result[data-on] { visibility: visible; }
+
+/* two dials */
+.st-dials { display: grid; grid-template-columns: minmax(290px, auto) auto; justify-content: center; align-items: center; gap: 20px 48px; }
+.st-choices { display: grid; gap: 16px; }
+.st-choice { display: grid; gap: 6px; transition: opacity 200ms; }
+.st-line { display: flex; gap: 2px; min-height: 32px; align-items: center; }
+.st-line .am-cell { width: min(28px, calc((100cqi - 20px) / 10)); }
+.st-choice [data-new] { color: var(--fig-accent); }
+.st-choice[data-off] .st-line { opacity: 0; }
+.st-plane { position: relative; display: grid; gap: 3px; justify-content: center; padding: 0 0 0 20px; }
+.st-plane-row { display: flex; gap: 3px; }
+.st-tick { display: grid; place-items: center; width: 28px; font: 500 12px/18px var(--fig-mono); color: var(--text-3); }
+.st-plane-row .st-tick:first-child { width: 18px; }
+.st-axis { font-size: 13px; color: var(--text-3); }
+.st-axis-x { grid-row: 8; padding-left: 21px; text-align: center; }
+.st-axis-y { position: absolute; left: 0; top: 92px; writing-mode: vertical-rl; transform: translateY(-50%) rotate(180deg); }
+.st-square { display: inline-block; flex: none; width: 28px; height: 28px; border-radius: 5px; background: var(--surface-3); transition: background-color 200ms; }
+.st-square[data-lane] { background: color-mix(in srgb, var(--fig-accent) 22%, var(--surface-3)); }
+.st-square[data-all] { background: var(--fig-quiet); }
+.st-square[data-same] { background: var(--fig-ink); }
+.st-square[data-here] { box-shadow: 0 0 0 2px var(--fig-paper), 0 0 0 4px var(--fig-accent); }
+.st-key { display: flex; align-items: center; justify-content: center; gap: 6px; padding: 4px 0 0 21px; font-size: 13px; }
+.st-key .st-square { width: 14px; height: 14px; border-radius: 3px; }
+.st-key .st-square + .st-square, .st-key .st-square:nth-of-type(2) { margin-left: 10px; }
+.st-key[data-off], .st-key [data-off] { visibility: hidden; }
+
+/* cutting a string into pieces */
+.st-cut { --c: min(40px, calc(100cqi / var(--n))); justify-self: center; position: relative; width: calc(var(--n) * var(--c)); }
+.st-cells { display: flex; }
+.st-cut .am-cell { width: calc(var(--c) - 2px); height: 36px; margin: 0 1px; }
+.st-cut .am-cell[data-covered] { background: transparent; }
+.st-marks { position: relative; height: 22px; }
+.st-dead { position: absolute; left: calc(var(--at) * var(--c)); top: 0; width: 20px; margin-left: -10px; text-align: center; font: 700 17px/20px var(--fig-mono); color: var(--err); }
+.st-dead[style*='--at: 0'], .st-dead[style*='--at:0'] { margin-left: -2px; text-align: start; }
+.st-lane { position: relative; height: 40px; margin-top: 4px; }
+.st-piece { position: absolute; left: calc(var(--at) * var(--c) + 1px); width: calc(var(--k) * var(--c) - 2px); display: grid; place-items: center; height: 34px; border-radius: 6px; background: var(--fig-ink); color: var(--fig-on-ink); font: 600 14px var(--fig-mono); transition: background-color 200ms; }
+.st-piece[data-new] { background: var(--fig-accent); }
+.st-piece[data-verdict='in'] { background: var(--ok); }
+.st-piece-gone { background: transparent; color: var(--text-3); box-shadow: inset 0 0 0 1px var(--fig-quiet); text-decoration: line-through; }
+.st-verdict { min-height: 22px; text-align: center; }
+
+/* powers on a line of lengths */
+.st-powers { display: grid; justify-content: center; gap: 2px; }
+.st-power { display: grid; grid-template-columns: 52px repeat(var(--n), min(34px, calc((100cqi - 60px) / var(--n)))); align-items: center; justify-items: center; height: 32px; padding: 0 4px; border-radius: 8px; visibility: hidden; }
+.st-power[data-on], .st-power-head { visibility: visible; }
+.st-power-head { height: 24px; font: 500 12px var(--fig-mono); color: var(--text-3); }
+.st-power > :first-child { justify-self: start; }
+.st-power-name { font: 600 14px var(--fig-mono); color: var(--fig-ink); }
+.st-power[data-same] { background: var(--surface-3); }
+.st-dot { width: 5px; height: 5px; border-radius: 50%; background: var(--fig-faint); }
+.st-dot[data-on] { width: 14px; height: 14px; background: var(--fig-ink); }
+.st-dot[data-new] { background: var(--fig-accent); }
+
+/* the change into a step: what it adds arrives in reading order */
+@keyframes st-in { from { opacity: 0; transform: translateY(4px); } }
+@keyframes st-pop { from { opacity: 0; } }
+@keyframes st-slide { from { transform: translateX(calc(var(--from) * var(--c))); } }
+@keyframes st-gone { from { background: var(--fig-ink); color: var(--fig-on-ink); } }
+.st-stage[data-moving] :is(.st-tile[data-state='new'], .st-row[data-on]:has(> .st-tiles > [data-state='new']) .st-tile, .st-result:not(.st-result[data-kind]) > .st-tiles > [data-state='in']) { animation: st-in 220ms ease-out both; animation-delay: calc(var(--wait, 0) * var(--ms)); }
+.st-stage[data-moving] :is(.st-piece[data-new], .st-dead-new, .st-cell-in[data-new], .st-side[data-now]) { animation: st-in 260ms ease-out; }
+.st-stage[data-moving] .st-piece-gone { animation: st-gone var(--ms) ease-in; }
+.st-stage[data-moving] .st-dot[data-new] { animation: st-pop 220ms ease-out both; animation-delay: calc(var(--wait) * var(--ms)); }
+.st-stage[data-moving] .st-square[data-all]:not([data-same]) { transition-delay: calc(var(--wait) * var(--ms)); }
+.st-stage[data-moving] .st-window { animation: st-slide var(--ms) ease-in-out; }
+
+/* the reader's own case */
+.st-own { display: flex; flex-wrap: wrap; align-items: center; gap: 10px 20px; font-size: 14px; color: var(--text-2); }
+.st-own .am-field { flex-wrap: wrap; }
+.st-own .am-input { width: 9em; }
+.st-own .am-try { padding-inline: 8px; }
+.am .am-run.st-run { margin-bottom: 0; }
+
+@container (max-width: 560px) {
+  .st-dials { grid-template-columns: minmax(0, 1fr); }
+  .st-row { grid-template-columns: 22px minmax(0, 1fr) 24px; }
+  .st-tile { padding: 0 5px; min-width: 24px; }
+}
+@container (max-width: 400px) {
+  .st-seg.am-seg { display: flex; flex: 1 1 100%; min-width: 0; }
+  .st-seg.am-seg button { flex: 1 1 auto; min-width: 0; padding: 0 6px; }
+  .st-own .am-field:has(.am-try) > label { flex-basis: 100%; }
+  .st-own .am-field:has(.am-try) .am-input { width: 8em; }
+}
+@media (prefers-reduced-motion: reduce) {
+  .st-stage * { transition: none !important; animation: none !important; }
+}

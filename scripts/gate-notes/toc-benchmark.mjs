@@ -27,7 +27,7 @@ export const LIMITS = {
   /** Practice questions in a lesson. */
   practice: 5,
 }
-const FIGURE = /^:{3,}(machine|viz|lab)\{/m
+const FIGURE = /^:{3,}(machine|strings|viz|lab)\{/m
 const BANNED = [/—/, /\bobviously\b/i, /\bclearly\b/i, /\btrivial(ly)?\b/i, /\bit is easy to see\b/i, /\bas we all know\b/i, /\bin this section\b/i]
 
 const attr = (line, name) => new RegExp(`\\b${name}="([^"]*)"`).exec(line)?.[1]

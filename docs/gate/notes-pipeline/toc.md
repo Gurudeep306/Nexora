@@ -117,7 +117,7 @@ Each part is one session, one branch and one folder. No two parts share a lesson
 | **F** Context-free or not? | `08-context-free-or-not` | 3 | 11 | 33 | matching arcs over a string (nested, crossing) |
 | **G** Turing machines and classes | `09-turing-machines` | 4 | 15 | 27 | a two-way tape with blanks; nested class regions |
 | **H** Undecidability | `10-undecidability` | 6 | 13 | 34 | reduction boxes; the diagonal table |
-| **I** Start and finish | `01-foundations`, `11-revision` | 2 | 8 | 5 | none; also joins the subject together (below) |
+| **I** Start and finish | `01-foundations`, `11-revision` | 2 | 8 | 5 | `client/src/motion/strings/`, `:::strings`; also joins the subject together (below) |
 
 ### When each part can start
 

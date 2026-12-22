@@ -39,7 +39,7 @@ problem category. `content/gate-notes/_checks/toc/outline_pyq_assignment.py` fai
 - Goal: Read any language written in set notation and compute with it: length, substrings, concatenation, powers, star, ∅ against {ε}.
 - Needs first: none
 - `pyq_topics`: toc/regular
-- Lab: none (small checks only)
+- Lab: none; the figures are `:::strings` (`docs/ui/strings-figures.md`), each open to the student's own input
 - Traps: ∅* = {ε}; L⁰ = {ε}, even for L = ∅; L⁺ contains ε exactly when L does.
 - PYQs: 5
 
