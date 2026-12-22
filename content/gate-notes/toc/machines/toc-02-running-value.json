@@ -1,0 +1,24 @@
+{
+ "title": "A product that wraps round",
+ "hint": "A state’s name is the product so far, mod 7.",
+ "tabs": [
+  "build",
+  "run"
+ ],
+ "vary": true,
+ "tries": [
+  "22",
+  "33",
+  "232",
+  "3333"
+ ],
+ "family": {
+  "kind": "product",
+  "n": 7,
+  "goal": 4,
+  "alphabet": [
+   "2",
+   "3"
+  ]
+ }
+}

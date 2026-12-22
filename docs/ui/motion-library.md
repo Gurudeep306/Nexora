@@ -53,6 +53,9 @@ with it off, the solid look below draws and moves exactly as before.
   structure kind (`gallery.ts` adds the kinds the lessons do not draw) and a
   contact sheet of every step.
 
+Finite automata have their own drawing inside the library: `client/src/motion/automata/`, guide
+[`automata.md`](automata.md). It uses the same `Figure` shell through its `draw` prop.
+
 ## The four ways an animation reaches the screen
 
 | Content | Written as | Drawn by |
