@@ -56,7 +56,7 @@ $L_1$ is recursive and $L_2$ is context-free. What is the smallest class certain
 $L_1 - L_2 = L_1 \cap \overline{L_2}$.
 :::
 
-:::step{why="CFLs are not closed under complement, so climb. Context-sensitive languages are."}
+:::step{why="CFLs are not closed under complement, but context-sensitive languages are."}
 $\overline{L_2}$ is context-sensitive, so it is recursive too.
 :::
 
@@ -103,7 +103,7 @@ Context-free: no. $a^nb^nc^m$ and $a^mb^nc^n$ meet in $a^nb^nc^n$.
 ::::example{#ex-cl-finite view="row" level="medium" title="One string more" adds="a finite change never changes the class" depth="quick"}
 $L \cup \{ab\}$ is regular. Must $L$ be regular?
 
-:::step{why="Get L back from the union."}
+:::step{why="Only the string ab can differ between the union and L."}
 $L$ is $L \cup \{ab\}$, or the same without `ab`.
 :::
 
@@ -123,7 +123,7 @@ $D$ is deterministic context-free and $R$ is regular. Is $D \cup R$ deterministi
 Use De Morgan: $D \cup R = \overline{\overline{D} \cap \overline{R}}$.
 :::
 
-:::step{why="Follow the rows for complement and ∩ regular."}
+:::step{why="DCFLs are closed under complement and under ∩ with a regular language."}
 Each step stays deterministic context-free.
 :::
 
@@ -154,7 +154,7 @@ $\varnothing \cap L_2 = \varnothing$ for every $L_2$, even $a^nb^n$.
 ::::example{#ex-cl-differ view="row" level="gate" title="Two differences of one pair" adds="the order inside a difference decides the class" depth="quick"}
 $L_1$ is recursive and $L_2$ is RE. Which of $L_2 - L_1$ and $L_1 - L_2$ is always RE?
 
-:::step{why="Write each one with a complement."}
+:::step{why="A − B is A without the strings of B, so it is A ∩ the complement of B."}
 $L_2 \cap \overline{L_1}$ and $L_1 \cap \overline{L_2}$
 :::
 
@@ -162,7 +162,7 @@ $L_2 \cap \overline{L_1}$ and $L_1 \cap \overline{L_2}$
 The first is an intersection of two RE languages.
 :::
 
-:::step{why="Take Σ* for L₁ in the second."}
+:::step{why="Σ* is recursive, so it is a fair choice for L₁."}
 $\Sigma^* - L_2 = \overline{L_2}$ may not be RE.
 :::
 
@@ -194,7 +194,7 @@ Find the class of $\{a^ib^jc^k : i = j\}$, and of the same set with $j = k$ adde
 The first set needs one stack and no guess.
 :::
 
-:::step{why="Now all three counts are equal. The stack is empty when the c's arrive."}
+:::step{why="All three counts are equal, and the stack is empty when the c's arrive."}
 The second set is $a^nb^nc^n$. The input's own cells are enough.
 :::
 
@@ -222,7 +222,7 @@ Over one letter, context-free and regular are the same. So look at the lengths: 
 ::::example{#ex-pa-mod view="row" level="easy" title="Equal, or equal remainders?" adds="a remainder needs a fixed amount of memory" depth="quick"}
 Find the class of $\{a^ib^j \mid i \equiv j \pmod 3\}$ and of $\{a^ib^j \mid i = j\}$.
 
-:::step{why="How much must be remembered after the a’s?"}
+:::step{why="The class follows from how much must be remembered after the a’s."}
 First set: one of 3 remainders. Second set: the whole number $i$.
 :::
 
@@ -237,7 +237,7 @@ First set: one of 3 remainders. Second set: the whole number $i$.
 ::::example{#ex-pa-marker view="row" level="medium" title="A marker in the middle" adds="a marker takes the guess away" depth="quick"}
 Find the class of $\{wcw^R\}$ and of $\{ww^R\}$ for $w \in \{a, b\}^*$.
 
-:::step{why="When must the machine stop pushing?"}
+:::step{why="A machine without a guess must see when to stop pushing."}
 With c: when c comes. Without it: nobody says.
 :::
 
@@ -256,7 +256,7 @@ The second needs a machine that guesses.
 ::::example{#ex-pa-arcs view="row" level="medium" title="Two pairs of blocks" adds="nested arcs fit one stack, crossing arcs do not" depth="quick"}
 Find the class of $a^mb^nc^nd^m$ and of $a^mb^nc^md^n$.
 
-:::step{why="Draw an arc from each block to its partner."}
+:::step{why="Arcs between partner blocks show the order in which they must be matched."}
 First: b–c lies inside a–d. Second: a–c crosses b–d.
 :::
 
@@ -317,7 +317,7 @@ No extra cells are needed.
 ::::example{#ex-pa-empty view="row" level="gate" title="Some word, or no word" adds="finding one word can end, checking that there is none cannot" depth="quick"}
 Which is RE: the machines $M$ with $L(M) \ne \varnothing$, or those with $L(M) = \varnothing$?
 
-:::step{why="One accepted word is a proof. Search for it."}
+:::step{why="One accepted word is a proof, and a search finds it if it exists."}
 Run $M$ on all words in turns: RE.
 :::
 
@@ -385,7 +385,7 @@ Swap the machine’s answers, then ask if anything is left.
 ::::example{#ex-de-equal view="row" level="easy" title="Do two expressions agree?" adds="equality of regular languages is emptiness of the strings where they differ" depth="quick"}
 Is it decidable whether two regular expressions describe the same language?
 
-:::step{why="Turn both into DFAs and run them side by side."}
+:::step{why="Both can be turned into DFAs, and a pair of states can follow both at once."}
 Accept when exactly one of them accepts.
 :::
 
@@ -404,11 +404,11 @@ Emptiness of a DFA is a search in a graph.
 ::::example{#ex-de-loops view="row" level="medium" title="Three questions about one grammar" adds="“finite” can be read from the grammar, “everything” cannot" depth="quick"}
 $G$ is a CFG. Which are decidable: $L(G) = \varnothing$, $L(G)$ is finite, $L(G) = \Sigma^*$?
 
-:::step{why="Mark the variables that can produce a string."}
+:::step{why="Marking the variables that can produce a string always comes to an end."}
 Emptiness: decidable.
 :::
 
-:::step{why="Clean the grammar, then look for a variable that produces itself with something around it."}
+:::step{why="In a clean grammar, the language is infinite exactly when a variable produces itself with something around it."}
 Finiteness: decidable.
 :::
 
@@ -513,7 +513,7 @@ Write $\varepsilon$ and the two shortest strings of the language. Cross out each
 ::::example{#ex-mx-four view="row" level="easy" title="Divisible by 4" adds="a power of 2 needs only the last bits" depth="quick"}
 How many states has the smallest DFA for binary numbers divisible by 4 (with $\varepsilon$ as 0)?
 
-:::step{why="Name the chapter: a DFA, counted by what must be remembered."}
+:::step{why="A DFA is counted by what it must remember."}
 4 remainders, but remainders 1 and 3 behave the same.
 :::
 
@@ -555,7 +555,7 @@ $N$ is an NFA with 5 states for $L$. How many states are always enough for a DFA
 No swap in the NFA.
 :::
 
-:::step{why="The subset construction gives a complete DFA. Swap there."}
+:::step{why="The subset construction gives a complete DFA, and there the swap is safe."}
 $2^5$ states.
 :::
 

@@ -108,7 +108,7 @@ In a string $a^mb^n$, every substring keeps some of the a's and some of the b's.
 ::::example{#ex-sub-eps view="row" level="easy" title="Non-empty, or with ε?" adds="one word in the question changes the count by exactly 1" depth="quick"}
 How many substrings does `gate` have? And how many **non-empty** ones?
 
-:::step{why="All letters differ, so count windows."}
+:::step{why="All letters differ, so every window gives a new string."}
 4 + 3 + 2 + 1 = 10 windows of length 1 to 4.
 :::
 
@@ -127,7 +127,7 @@ Add 1 when the question does not say non-empty.
 ::::example{#ex-sub-gap view="row" level="medium" title="Inside, or only in order?" adds="a substring has no gaps" depth="quick"}
 Which of `aab`, `abb` and `bab` are substrings of `aabab`?
 
-:::step{why="Slide a window of length 3."}
+:::step{why="A substring of length 3 is a window of 3 neighbours."}
 The windows are `aab`, `aba` and `bab`.
 :::
 
@@ -154,7 +154,7 @@ Each length below the full one gives 2 strings.
 `abab`: $1 + 2 \cdot 3 + 1 = 8$.
 :::
 
-:::step{why="Now the length is 20."}
+:::step{why="With length 20, the lengths 1 to 19 give 2 strings each."}
 $1 + 2 \cdot 19 + 1 = 40$.
 :::
 
@@ -173,7 +173,7 @@ A string of different letters has 56 substrings, with $\varepsilon$. How long is
 $\frac{n(n+1)}{2} = 55$, so $n(n+1) = 110$.
 :::
 
-:::step{why="Two neighbouring numbers with product 110."}
+:::step{why="n and n + 1 are neighbours, and only one such pair has the product 110."}
 $10 \cdot 11 = 110$.
 :::
 
@@ -260,11 +260,11 @@ $\varnothing^* = \{\varepsilon\}$: one.
 ::::example{#ex-empty-keep view="row" level="medium" title="ε in the second set" adds="ε in one set keeps the other set inside the product" depth="quick"}
 Find $\{a, b\}\{\varepsilon, a\}$. Is $\{a, b\}$ a part of it?
 
-:::step{why="Take ε from the second set."}
+:::step{why="ε from the second set adds nothing."}
 This gives `a` and `b` back.
 :::
 
-:::step{why="Take a from the second set."}
+:::step{why="The a from the second set is written behind each string."}
 This gives `aa` and `ba`.
 :::
 
@@ -298,7 +298,7 @@ $L = \{\varepsilon, b\}$, and **no**.
 ::::example{#ex-empty-plus view="row" level="gate" title="Star, plus, and nothing" adds="plus of {ε} is not empty, plus of ∅ is" depth="quick"}
 Simplify $(\varnothing^* \cup \varnothing)^+$ and $\varnothing^+\,\{a\}^*$.
 
-:::step{why="Work inside the brackets first."}
+:::step{why="∅* is {ε}, and a union with ∅ adds nothing."}
 $\varnothing^* \cup \varnothing = \{\varepsilon\}$, and joining $\varepsilon$ with itself gives $\varepsilon$.
 :::
 
@@ -356,7 +356,7 @@ Take the shortest string of one set and a longer one of the other. If the claim 
 ::::example{#ex-dial-pick view="row" level="easy" title="Set both numbers yourself" adds="to show a string is in a product, name both halves" depth="quick"}
 Is `abbbb` in $\{a^n \mid n \ge 0\}\{b^n \mid n \ge 0\}$?
 
-:::step{why="Cut the string where a changes to b."}
+:::step{why="The first half holds only a’s and the second only b’s, so the cut is where they meet."}
 `a` and `bbbb`.
 :::
 
@@ -375,7 +375,7 @@ Is `abbbb` in $\{a^n \mid n \ge 0\}\{b^n \mid n \ge 0\}$?
 ::::example{#ex-dial-one view="row" level="medium" title="Counts that start at 1" adds="a lower limit in each set moves into the product" depth="quick"}
 Which of $\varepsilon$, `a`, `ab`, `abb` are in $\{a^n \mid n \ge 1\}\{b^n \mid n \ge 1\}$?
 
-:::step{why="Take the smallest string of each set."}
+:::step{why="The shortest product string joins the shortest string of each set."}
 The shortest product string is `ab`.
 :::
 
@@ -398,7 +398,7 @@ Which lengths are missing from $\{a^{2n} \mid n \ge 0\}\{a^{3n} \mid n \ge 0\}$?
 $0, 2, 3, 4 = 2+2, 5 = 2+3, 6, \dots$
 :::
 
-:::step{why="From 2 on, use 3 once for an odd length and 2 for the rest."}
+:::step{why="From 2 on, one 3 makes an odd length and 2s fill the rest."}
 Every length from 2 on appears. Length 1 does not.
 :::
 
@@ -413,11 +413,11 @@ Only **length 1**.
 ::::example{#ex-dial-three view="row" level="gate" title="Tied inside, free outside" adds="a count stays tied only inside its own set" depth="quick"}
 Describe $\{a^n \mid n \ge 0\}\{b^nc^n \mid n \ge 0\}$ and give a string that shows it is not $\{a^nb^nc^n\}$.
 
-:::step{why="Rename each count before you join."}
+:::step{why="The two sets choose their counts independently, so they need two names."}
 $a^i$, then $b^jc^j$.
 :::
 
-:::step{why="Choose i and j different, as small as possible."}
+:::step{why="Any string with two different counts is outside the other set, and the smallest is easiest to check."}
 $i = 1$, $j = 0$ gives `a`.
 :::
 
@@ -466,7 +466,7 @@ $L = \{aa, ba, abb\}$. Is `aabaabbaabb` in $L^*$?
 The cut is forced.
 :::
 
-:::step{why="Lay the only piece that fits, again and again."}
+:::step{why="With a forced cut, only one piece fits at each place."}
 `aa · ba · abb · aa`, and then `bb` is left.
 :::
 
@@ -482,7 +482,7 @@ $L = \{ab\}$. Which of $\varepsilon$, `ab`, `aab` and `abab` are in $L^*$?
 $\varepsilon$ is in, although it is not in $L$.
 :::
 
-:::step{why="Lay ab from the left."}
+:::step{why="The only piece is ab, so the string must start with it."}
 `ab` and `ab · ab` work. `aab` starts with `aa`, so nothing fits.
 :::
 
@@ -516,11 +516,11 @@ An odd length is never reached.
 ::::example{#ex-cut-spare view="row" level="medium" title="A piece you can leave out" adds="a piece made from the others changes nothing" depth="quick"}
 $L = \{a, aa, ab\}$. Find the smallest $M \subset L$ with $M^* = L^*$.
 
-:::step{why="Can a piece be built from the rest?"}
+:::step{why="A piece that the others can build adds no string."}
 `aa` is `a · a`, so drop it.
 :::
 
-:::step{why="Now try the other two."}
+:::step{why="A piece must stay when some string needs it."}
 Only `a` gives the string `a`. Only `ab` brings a b.
 :::
 
@@ -535,7 +535,7 @@ $M = \{a, ab\}$.
 ::::example{#ex-cut-many view="row" level="gate" title="How many ways to cut?" adds="one string can have several cuts and is still one string" depth="quick"}
 $L = \{a, b, ab\}$. In how many ways can `abab` be cut into pieces of $L$?
 
-:::step{why="Look at the first ab. It is one piece or two."}
+:::step{why="The first ab is one piece or two."}
 2 ways.
 :::
 

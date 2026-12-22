@@ -35,11 +35,11 @@ for each length.
 ::::example{#ex-powers level="gate" title="It settles, but not at 0*" depth="quick"}
 $L = \{\varepsilon\} \cup \{0^n \mid n \ge 2\}$. Find the smallest $k$ with $L^k = L^{k+1}$.
 
-:::step{why="L⁰ is always {ε}. Never skip it."}
+:::step{why="L⁰ is always {ε}, whatever L is."}
 $L^0 = \{\varepsilon\} \ne L^1$, so $k = 0$ fails.
 :::
 
-:::step{why="Add two lengths from 0, 2, 3, 4, … and look for something new."}
+:::step{why="The lengths of L² are the sums of two lengths from 0, 2, 3, 4, …"}
 Every sum is 0 or at least 2. So $L^2 = L^1$.
 :::
 
@@ -90,7 +90,7 @@ $L = \{0^n \mid n \text{ is even}\}$. Find the smallest $k$ with $L^k = L^{k+1}$
 $k = 0$ fails.
 :::
 
-:::step{why="Add two even lengths."}
+:::step{why="A string of L² has the sum of two even lengths."}
 The sum is even, so $L^2 \subseteq L$. And $\varepsilon \in L$ gives $L \subseteq L^2$.
 :::
 
@@ -128,7 +128,7 @@ $L = \{\varepsilon, a, b\}$. How many strings has $L^4$? Is there a $k$ with $L^
 $L^4$ is every string of length 0 to 4.
 :::
 
-:::step{why="Count length by length."}
+:::step{why="There are 2ⁿ strings of length n."}
 $1 + 2 + 4 + 8 + 16 = 31$.
 :::
 
@@ -189,7 +189,7 @@ Write the expression from its right end to its left end. Each star travels with 
 ::::example{#ex-rev-sets view="row" level="easy" title="Turn two small sets round" adds="work it out string by string to check the order" depth="quick"}
 $L_1 = \{ab, b\}$ and $L_2 = \{a\}$. Find $(L_1L_2)^R$ and check it against the rule.
 
-:::step{why="Join first."}
+:::step{why="The left side joins the sets and then turns the result."}
 $L_1L_2 = \{aba, ba\}$. Backwards: `aba` and `ab`.
 :::
 
@@ -208,7 +208,7 @@ $\{aba, ab\}$ both ways.
 ::::example{#ex-rev-same view="row" level="medium" title="Which languages stay the same?" adds="a condition that only counts survives the reversal" depth="quick"}
 Which equal their own reversal: $a^*b^*$, the strings with as many a as b, the strings that start with a?
 
-:::step{why="Reverse the order and see if the condition still holds."}
+:::step{why="A condition about the order is read from the other end."}
 $a^*b^*$ becomes $b^*a^*$. “Starts with a” becomes “ends with a”.
 :::
 
@@ -231,7 +231,7 @@ $L = L^R$. Must every string of $L$ be a palindrome?
 Look for two strings that are each other’s reversal.
 :::
 
-:::step{why="Take ab and ba."}
+:::step{why="ab and ba are each other’s reversal."}
 $\{ab, ba\}^R = \{ba, ab\}$, and neither is a palindrome.
 :::
 
@@ -246,11 +246,11 @@ $\{ab, ba\}^R = \{ba, ab\}$, and neither is a palindrome.
 ::::example{#ex-rev-long view="row" level="gate" title="Three parts and two stars" adds="in a longer join every part changes its place" depth="quick"}
 Find the reversal of $a^*\,b\,(ab)^*$, and the shortest string of it that has two b’s.
 
-:::step{why="Write the parts from the last to the first."}
+:::step{why="The reversal of a join puts the last part first."}
 $((ab)^*)^R\;b\;(a^*)^R$
 :::
 
-:::step{why="Turn the inside of the bracket too."}
+:::step{why="The reversal of a star turns each round, and one letter stays as it is."}
 $(ba)^*\,b\,a^*$
 :::
 
@@ -283,11 +283,11 @@ $(L_1 \cup L_2)^* = (L_1^*L_2^*)^*$.
 ::::example{#ex-laws level="gate" title="Break it, or prove it" depth="quick"}
 Is $(L_1 \cap L_2)^* = L_1^* \cap L_2^*$ for all languages?
 
-:::step{why="Single letters first."}
+:::step{why="Small sets are the quickest test."}
 $\{a\}$ and $\{b\}$ give $\{\varepsilon\}$ on both sides. Nothing is decided.
 :::
 
-:::step{why="A star can build the same string from different pieces. Use that."}
+:::step{why="A star can build the same string from different pieces."}
 Take $\{a\}$ and $\{aa\}$. Left: $\varnothing^* = \{\varepsilon\}$. Right: `aa` is in both stars.
 :::
 
@@ -315,11 +315,11 @@ If the inside holds all of $L_1 \cup L_2$ and is built from their pieces only, i
 ::::example{#ex-law-luck view="row" level="easy" title="True here, false in general" adds="one example can break a law and can never prove one" depth="quick"}
 $L_1 = \{a\}$, $L_2 = \{aa\}$. Is $L_1L_2 = L_2L_1$? Is it a law?
 
-:::step{why="Join both ways."}
+:::step{why="With one letter only the length counts, and 1 + 2 = 2 + 1."}
 `aaa` on both sides: equal.
 :::
 
-:::step{why="Look for sets where the order can be seen."}
+:::step{why="With two different letters the order can be seen."}
 $\{a\}$ and $\{b\}$ give `ab` and `ba`.
 :::
 
@@ -334,11 +334,11 @@ Equal here, but **not a law**.
 ::::example{#ex-law-square view="row" level="medium" title="The square of a union" adds="joining is not commutative, so the middle products stay apart" depth="quick"}
 Expand $(L_1 \cup L_2)^2$. Is it $L_1^2 \cup L_1L_2 \cup L_2^2$?
 
-:::step{why="Take the first half from L₁ or L₂, then the second half."}
+:::step{why="Each half comes from L₁ or from L₂, so there are four cases."}
 $L_1^2 \cup L_1L_2 \cup L_2L_1 \cup L_2^2$
 :::
 
-:::step{why="Test with a and b."}
+:::step{why="With $L_1 = \{a\}$ and $L_2 = \{b\}$ every string shows which product made it."}
 `ba` is in the square, and only $L_2L_1$ gives it.
 :::
 
@@ -353,11 +353,11 @@ $L_1^2 \cup L_1L_2 \cup L_2L_1 \cup L_2^2$
 ::::example{#ex-law-cancel view="row" level="medium" title="Can you cancel a language?" adds="different second sets can give one product" depth="quick"}
 If $L_1L_2 = L_1L_3$ and $L_1 \ne \varnothing$, must $L_2 = L_3$?
 
-:::step{why="Look for an L₁ that can fill a gap in the other set."}
+:::step{why="L₁ can fill a gap in the other set, so two different sets may give one product."}
 $L_1 = \{\varepsilon, a\}$, $L_2 = \{\varepsilon, a, aa\}$ and $L_3 = \{\varepsilon, aa\}$.
 :::
 
-:::step{why="Write both products as lengths."}
+:::step{why="With one letter a product is just a set of lengths."}
 Both are 0, 1, 2, 3.
 :::
 
@@ -372,11 +372,11 @@ Both are 0, 1, 2, 3.
 ::::example{#ex-law-tail view="row" level="gate" title="Repair a false law" adds="a star that loses the last pieces is mended by one more star" depth="quick"}
 $(L_1^*L_2)^*$ is not $(L_1 \cup L_2)^*$. Which short tail makes them equal?
 
-:::step{why="What is missing? With a and b: every string that ends in a."}
+:::step{why="Without it, every string that ends in a piece of L₁ is missing."}
 After the last piece of $L_2$, only pieces of $L_1$ can be left.
 :::
 
-:::step{why="Any number of them, zero included."}
+:::step{why="There can be any number of them, zero included."}
 Add $L_1^*$ at the end.
 :::
 
@@ -410,7 +410,7 @@ for whole strings: $N$ strings give $2^N$ languages.
 ::::example{#ex-choose level="medium" title="Languages of short strings" depth="quick"}
 How many languages over $\{0, 1\}$ contain only strings of length 3?
 
-:::step{why="First count the strings you may choose from."}
+:::step{why="A language of this kind is a choice from all strings of length 3."}
 $2^3 = 8$ strings.
 :::
 
@@ -442,11 +442,11 @@ Start with 1 and double for each letter. If the letter came before, subtract the
 ::::example{#ex-ch-both view="row" level="easy" title="Subsequence but not substring" adds="every substring is a subsequence, not the other way round" depth="quick"}
 Which subsequences of `abc` are not substrings?
 
-:::step{why="Count both."}
+:::step{why="All letters differ, so no choice and no window comes twice."}
 8 subsequences. Substrings: 6 windows and $\varepsilon$, so 7.
 :::
 
-:::step{why="One is left. It must skip a letter."}
+:::step{why="8 − 7 = 1 is left, and it must skip a letter."}
 Leave out `b`.
 :::
 
@@ -469,7 +469,7 @@ From `aa` you take 0, 1 or 2 letters: 3 ways.
 $3 \cdot 2 = 6$.
 :::
 
-:::step{why="Now blocks of 3 and 2."}
+:::step{why="A block of 3 has 4 choices and a block of 2 has 3."}
 $4 \cdot 3 = 12$.
 :::
 
@@ -484,7 +484,7 @@ $4 \cdot 3 = 12$.
 ::::example{#ex-ch-forced view="row" level="medium" title="Languages that must hold ε" adds="a string that is forced is not a choice" depth="quick"}
 How many languages over $\{0, 1\}$ use only strings of length 2 or less and contain $\varepsilon$?
 
-:::step{why="Count the strings."}
+:::step{why="There are 1, 2 and 4 strings of length 0, 1 and 2."}
 $1 + 2 + 4 = 7$.
 :::
 
@@ -500,7 +500,7 @@ $1 + 2 + 4 = 7$.
 ::::example{#ex-ch-exact view="row" level="gate" title="Languages with exactly two strings" adds="“exactly” turns 2ᴺ into a binomial" depth="quick"}
 How many languages over $\{0, 1\}$ have exactly two strings, both of length 3?
 
-:::step{why="The strings to choose from."}
+:::step{why="Each of the 3 places has 2 choices."}
 $2^3 = 8$.
 :::
 
@@ -520,7 +520,7 @@ Is `abba` a subsequence of `aabbab`? Is `babb`?
 `abba`: a at place 1, b at 3, b at 4, a at 5.
 :::
 
-:::step{why="Same method for babb."}
+:::step{why="The earliest place is the best choice here too."}
 b at 3, a at 5, b at 6, and no b is left.
 :::
 
@@ -549,7 +549,7 @@ $x_n = x_{n-1} + x_{n-2}$, with $x_1 = 2$ and $x_2 = 3$.
 ::::example{#ex-grow level="gate" title="No 000" depth="quick"}
 How many binary strings of length 5 do not contain `000`?
 
-:::step{why="Look at what comes after the last 1."}
+:::step{why="Behind the last 1 there are at most two 0s."}
 A long good string ends in `1`, `10` or `100`. So $x_n = x_{n-1} + x_{n-2} + x_{n-3}$.
 :::
 
@@ -592,11 +592,11 @@ There can be 0 to 5 ones: 6 strings.
 ::::example{#ex-gr-fib view="row" level="medium" title="Length 10, by adding only" adds="the counts are Fibonacci numbers, so 10 steps are enough" depth="quick"}
 How many binary strings of length 10 have no `00`?
 
-:::step{why="Swap the two letters. Nothing else changes."}
+:::step{why="Swapping the two letters turns one rule into the other."}
 The count is the same as for no `11`.
 :::
 
-:::step{why="Start with 2 and 3 and add the last two."}
+:::step{why="The first two counts are 2 and 3, and each later one is the sum of the two before."}
 2, 3, 5, 8, 13, 21, 34, 55, 89, 144
 :::
 
@@ -608,7 +608,7 @@ The count is the same as for no `11`.
 ::::example{#ex-gr-minus view="row" level="gate" title="Take away the new bad ones" adds="a recurrence can also subtract" depth="quick"}
 Over $\{a, b, c\}$, let $x_n$ count the strings with no `ab`. Find $x_4$.
 
-:::step{why="Put any of 3 symbols behind a good string."}
+:::step{why="Any of the 3 symbols can follow a good string."}
 $3x_{n-1}$ strings. Some now end in `ab`.
 :::
 
@@ -616,7 +616,7 @@ $3x_{n-1}$ strings. Some now end in `ab`.
 There are $x_{n-2}$ of them, so $x_n = 3x_{n-1} - x_{n-2}$.
 :::
 
-:::step{why="Start with 1 and 3."}
+:::step{why="The empty string is the only one of length 0, and all 3 of length 1 are good."}
 1, 3, 8, 21, 55
 :::
 
@@ -708,11 +708,11 @@ $4 \cdot 2 =$ **8**
 ::::example{#ex-tw-least view="row" level="gate" title="At least one 11" adds="read the good strings, then subtract from all" depth="quick"}
 How many binary strings of length 4 contain `11`?
 
-:::step{why="All strings."}
+:::step{why="Each of the 4 places has 2 choices."}
 $2^4 = 16$.
 :::
 
-:::step{why="With no 11: 2, 3, 5, 8."}
+:::step{why="The counts with no 11 are 2, 3, 5, 8."}
 8 strings have none.
 :::
 

@@ -328,7 +328,7 @@ An NFA for “ends with ab” has 3 states. How many states has the smallest DFA
 Do not write 8.
 :::
 
-:::step{why="Remember only how much of ab is matched at the end."}
+:::step{why="Only the part of ab that is matched at the end can still matter."}
 Nothing, a, or ab.
 :::
 
