@@ -64,12 +64,20 @@
       ],
       "steps": [
         {
-          "title": "Types of each expression",
-          "body": "| Expr | Type | Assignable? |\n|---|---|---|\n| `A[2]` | `int *` | yes — a pointer variable |\n| `A[2][3]` | `int` | yes — `*(A[2]+3)` is an int object |\n| `B[1]` | `int[10]` | **no** — array type is not a modifiable lvalue |\n| `B[2][3]` | `int` | yes |"
+          "title": "A[2]",
+          "body": "`A` is an array of pointers, so this is a pointer variable. It can be assigned to."
         },
         {
-          "title": "Conclusion",
-          "body": "Only `B[1]` causes a compile-time error, so I, II and IV are valid left-hand sides."
+          "title": "A[2][3] and B[2][3]",
+          "body": "Both are normal integers. They can be assigned to."
+        },
+        {
+          "title": "B[1]",
+          "body": "This is a whole row, an **array** of $10$ integers. C does not allow an array on the left side."
+        },
+        {
+          "title": "Answer",
+          "body": "I, II and IV: option (A)."
         }
       ],
       "answer": {
@@ -113,12 +121,20 @@
       ],
       "steps": [
         {
-          "title": "Intersection",
-          "body": "$P(A \\cap B) = P(B) - P(B \\cap A^c)$ and $P(B\\cap A^c) \\le P(A^c) = 1 - 1 = 0$, so $P(A\\cap B) = P(B) = \\frac12$."
+          "title": "A is certain",
+          "body": "$P(A) = 1$, so whenever $B$ happens, $A$ happens too: $P(A \\cap B) = P(B) = \\frac12$."
         },
         {
-          "title": "Both conditionals",
-          "body": "$$P(A\\mid B) = \\frac{P(A\\cap B)}{P(B)} = \\frac{1/2}{1/2} = 1, \\qquad P(B\\mid A) = \\frac{P(A\\cap B)}{P(A)} = \\frac{1/2}{1} = \\frac12$$"
+          "title": "First value",
+          "body": "$P(A \\mid B) = \\dfrac{1/2}{1/2} = 1$."
+        },
+        {
+          "title": "Second value",
+          "body": "$P(B \\mid A) = \\dfrac{1/2}{1} = \\dfrac12$. Knowing that a certain event happened tells us nothing new."
+        },
+        {
+          "title": "Answer",
+          "body": "$1, \\frac12$: option (D)."
         }
       ],
       "answer": {
@@ -160,12 +176,16 @@
       ],
       "steps": [
         {
-          "title": "Bijection with subsets",
-          "body": "Any 3-element subset of A, written in ascending order, is a valid C; the remaining 5 in ascending order form B, and merging gives A back. Conversely every valid pair defines such a subset."
+          "title": "What decides the pair",
+          "body": "Choose which $3$ of the $8$ numbers go to $C$. The others go to $B$."
+        },
+        {
+          "title": "Order",
+          "body": "Both must be sorted, so once the numbers are chosen, the sequences are fixed. Merging always gives $A$ back."
         },
         {
           "title": "Count",
-          "body": "$$\\binom{8}{3} = \\frac{8\\cdot7\\cdot6}{3\\cdot2\\cdot1} = 56$$"
+          "body": "$\\binom83 = \\dfrac{8 \\times 7 \\times 6}{6} = 56$, option (C)."
         }
       ],
       "answer": {
@@ -206,12 +226,16 @@
       ],
       "steps": [
         {
-          "title": "Options per couple",
-          "body": "A husband cannot come alone. Allowed: nobody, wife only, both — **3** options (husband-only is forbidden)."
+          "title": "Look at one couple",
+          "body": "A husband comes only with his wife. So the possible cases are: nobody comes, only the wife comes, or both come. That is $3$ cases."
         },
         {
           "title": "All couples",
-          "body": "Couples are independent, so the number of gatherings is $3 \\cdot 3 \\cdots 3 = 3^n$."
+          "body": "Each couple decides separately, so multiply: $3 \\times 3 \\times \\dots \\times 3 = 3^n$, option (B)."
+        },
+        {
+          "title": "Check",
+          "body": "For $n = 1$ the gatherings are {}, {wife}, {wife, husband}: $3$."
         }
       ],
       "answer": {
@@ -253,12 +277,20 @@
       ],
       "steps": [
         {
-          "title": "Split by root",
-          "body": "With the $k$-th smallest as root, keys $1..k-1$ form the left BST ($T(k-1)$ shapes) and keys $k+1..n$ form the right BST — that is $n - k$ keys, $T(n-k)$ shapes."
+          "title": "Choose the root",
+          "body": "Let the $k$-th smallest element be the root."
         },
         {
-          "title": "Recurrence",
-          "body": "$$T(n) = \\sum_{k=1}^{n} T(k-1)\\,T(n-k), \\quad T(0) = 1$$ so $x = n - k$."
+          "title": "Left side",
+          "body": "It gets the $k - 1$ smaller elements: $T(k - 1)$ trees."
+        },
+        {
+          "title": "Right side",
+          "body": "It gets the larger elements. There are $n - k$ of them: $T(n - k)$ trees."
+        },
+        {
+          "title": "Answer",
+          "body": "$x = n - k$, option (B). Check: $(k - 1) + 1 + (n - k) = n$."
         }
       ],
       "answer": {
@@ -300,12 +332,20 @@
       ],
       "steps": [
         {
-          "title": "Axioms that hold",
-          "body": "Closure and associativity hold; the empty string $\\varepsilon$ is a two-sided identity ($w\\varepsilon = \\varepsilon w = w$)."
+          "title": "What a group needs",
+          "body": "Closure, associativity, an identity and an inverse for each element."
         },
         {
-          "title": "Inverse fails",
-          "body": "For $w = 0$, no $v$ gives $0v = \\varepsilon$ because concatenation never shortens a string ($|0v| \\ge 1$). So it is a monoid, **not a group**."
+          "title": "What holds",
+          "body": "Joining two strings gives a string. The order of joining does not matter for the result. The empty string is the identity on both sides, so (C) is wrong."
+        },
+        {
+          "title": "What fails",
+          "body": "$0$ has no inverse: joining something to it never gives the empty string, because strings do not get shorter."
+        },
+        {
+          "title": "Answer",
+          "body": "It is not a group: option (A). Without the empty string even the identity is lost, so (D) is wrong."
         }
       ],
       "answer": {
@@ -347,12 +387,16 @@
       ],
       "steps": [
         {
-          "title": "Lower bound",
-          "body": "If the removed vertex is isolated, its component disappears: $k - 1$ components. Removing a vertex never merges components, so fewer is impossible."
+          "title": "Fewest components",
+          "body": "If the removed vertex stood alone, its component disappears: $k - 1$. It cannot be less, because removing a vertex never joins components."
         },
         {
-          "title": "Upper bound",
-          "body": "Only $n - 1$ vertices remain, so at most $n - 1$ components. This is reached e.g. by removing the centre of a star $K_{1,n-1}$ ($k = 1$), leaving $n - 1$ isolated vertices."
+          "title": "Most components",
+          "body": "$n - 1$ vertices are left, so there are at most $n - 1$ components. This happens when we remove the centre of a star."
+        },
+        {
+          "title": "Answer",
+          "body": "Between $k - 1$ and $n - 1$: option (C)."
         }
       ],
       "answer": {
@@ -448,12 +492,20 @@
       ],
       "steps": [
         {
-          "title": "Classify",
-          "body": "- I: RAW dependence between consecutive instructions → **data hazard**.\n- II: the next instruction to fetch is unknown until the branch resolves → **control hazard**.\n- III: two instructions need the single ALU in the same cycle → **structural hazard**."
+          "title": "Situation I",
+          "body": "The second instruction needs a result that may not be ready yet: a **data** hazard."
         },
         {
-          "title": "Conclusion",
-          "body": "All three can cause a hazard."
+          "title": "Situation II",
+          "body": "We do not know which instruction comes next until the jump is decided: a **control** hazard."
+        },
+        {
+          "title": "III",
+          "body": "Two instructions want the only ALU in the same cycle: a **structural** hazard."
+        },
+        {
+          "title": "Answer",
+          "body": "All three: option (D)."
         }
       ],
       "answer": {
@@ -663,12 +715,20 @@
       ],
       "steps": [
         {
-          "title": "Both cases",
-          "body": "If $P = NP$, $L = (0+1)^*$, decided by a TM that always accepts. Otherwise $L = \\phi$, decided by a TM that always rejects."
+          "title": "What recursive means",
+          "body": "There **exists** a Turing machine that always stops with the right answer. We do not need to know which one."
         },
         {
-          "title": "Conclusion",
-          "body": "In either case a decider exists, so $L$ is recursive — even though we do not know *which* decider is the right one."
+          "title": "If P = NP",
+          "body": "$L$ is every string. A machine that always says yes decides it."
+        },
+        {
+          "title": "If P ≠ NP",
+          "body": "$L$ is empty. A machine that always says no decides it."
+        },
+        {
+          "title": "Answer",
+          "body": "One of the two machines is right, so $L$ is recursive: option (A). Option (D) mixes up \"it exists\" with \"we know it\"."
         }
       ],
       "answer": {
@@ -712,12 +772,24 @@
       ],
       "steps": [
         {
-          "title": "Given expression = (0+1)*",
-          "body": "Any string is a (possibly empty) run of 0s followed by blocks that each start with a 1 followed by 0s: $w = 0^{a}\\,(1\\,0^{b_1})(1\\,0^{b_2})\\cdots$. So $0^*(10^*)^* = (0+1)^*$."
+          "title": "What the expression makes",
+          "body": "Some zeros, then blocks that begin with a $1$ and go on with zeros. **Every** word over $0$ and $1$ can be cut in this way. So it is $(0+1)^*$."
         },
         {
-          "title": "Check options",
-          "body": "- (A) $(1^*0)^*1^*$: any string is blocks each ending in a 0, followed by trailing 1s — also $(0+1)^*$. ✓\n- (B) $0 + (0+10)^*$ cannot produce `1` (every 1 is followed by 0).\n- (C) $(0+1)^*10(0+1)^*$ requires substring `10`, so misses $\\varepsilon$."
+          "title": "(A)",
+          "body": "Blocks that end with a $0$, and at the end some ones. This is also possible for every word. The same set."
+        },
+        {
+          "title": "(B)",
+          "body": "The word $1$ is missing, because each $1$ is followed by a $0$."
+        },
+        {
+          "title": "(C)",
+          "body": "Every word must contain $10$. The empty word is missing."
+        },
+        {
+          "title": "Answer",
+          "body": "Option (A)."
         }
       ],
       "answer": {
@@ -759,12 +831,20 @@
       ],
       "steps": [
         {
-          "title": "Decider from the enumerator",
-          "body": "To decide $w$: run the enumerator. If it prints $w$, accept. If it prints a string that comes after $w$ in the order, reject (it can never come back to $w$). If L is finite, it is regular and trivially decidable. So L is **recursive**."
+          "title": "How to test a word w",
+          "body": "Let the words be listed in order. If $w$ appears: yes. If a word appears that comes **after** $w$: no, because the list never goes back."
         },
         {
-          "title": "Not necessarily CFL",
-          "body": "$\\{a^n b^n c^n\\}$ is recursive, not context-free, and can be enumerated in order. Hence \"recursive but not necessarily context-free\"."
+          "title": "If the list ends",
+          "body": "Then $L$ is finite, and a finite language can always be decided. So $L$ is recursive in every case."
+        },
+        {
+          "title": "Must it be context-free?",
+          "body": "No. $a^n b^n c^n$ can be listed in order too."
+        },
+        {
+          "title": "Answer",
+          "body": "Option (D)."
         }
       ],
       "answer": {
@@ -809,12 +889,20 @@
       ],
       "steps": [
         {
-          "title": "Why the transformations are not enough",
-          "body": "An ambiguous grammar is never LL(1), and some context-free languages (e.g. inherently ambiguous ones, or $\\{a^n b^n\\} \\cup \\{a^n c^n\\}$) have **no** LL(1) grammar at all. No transformation can produce one."
+          "title": "What the two changes do",
+          "body": "Removing left recursion and left factoring take away two common reasons why a grammar is not LL(1)."
         },
         {
-          "title": "Conclusion",
-          "body": "None of (A)–(C) suffices for an arbitrary CFG."
+          "title": "Other reasons remain",
+          "body": "The grammar may still be ambiguous, and an ambiguous grammar is never LL(1)."
+        },
+        {
+          "title": "No LL(1) grammar at all",
+          "body": "Some context-free languages have none, whatever we change. An example is a language for which every grammar is ambiguous."
+        },
+        {
+          "title": "Answer",
+          "body": "None of these is enough for an arbitrary grammar: option (D)."
         }
       ],
       "answer": {
@@ -857,12 +945,16 @@
       ],
       "steps": [
         {
-          "title": "Same cores",
-          "body": "SLR states = canonical LR(0) item sets. Merging canonical LR(1) states with equal cores yields one LALR state per LR(0) item set."
+          "title": "States of an SLR parser",
+          "body": "They are the sets of LR(0) items."
         },
         {
-          "title": "Result",
-          "body": "Only the lookaheads differ, so $n_1 = n_2$ always."
+          "title": "States of an LALR parser",
+          "body": "Build the canonical LR(1) sets and merge those with the same core (the same items without lookaheads). What is left is one state for each set of LR(0) items."
+        },
+        {
+          "title": "Compare",
+          "body": "Both parsers have the same states; only the lookaheads used for reductions differ. So $n_1 = n_2$ always: option (B)."
         }
       ],
       "answer": {
@@ -904,12 +996,20 @@
       ],
       "steps": [
         {
-          "title": "What bottom-up evaluation sees",
-          "body": "When a node is reduced, only the values of symbols to its **left** are on the parser stack. An inherited attribute that depends on a right sibling cannot be computed in time."
+          "title": "What the parser knows",
+          "body": "Working bottom-up it has read everything to the **left**, but nothing to the right yet."
         },
         {
-          "title": "L-attributed case",
-          "body": "If every inherited attribute depends only on the parent's inherited attributes and left siblings (L-attributed), marker non-terminals can copy those values onto the stack, so they can be evaluated during the bottom-up parse."
+          "title": "Inherited attributes",
+          "body": "They come from the parent and the neighbours. If a value comes from the right, it is not there in time."
+        },
+        {
+          "title": "L-attributed",
+          "body": "This means that values come only from the left and from above. Then they can be found in time."
+        },
+        {
+          "title": "Answer",
+          "body": "Option (B)."
         }
       ],
       "answer": {
@@ -951,12 +1051,20 @@
       ],
       "steps": [
         {
-          "title": "Key fact",
-          "body": "In-order = left subtree, root, right subtree. By the BST property every left key < root < every right key, so by induction the output is sorted."
+          "title": "Rule of in-order",
+          "body": "Visit the left subtree, then the root, then the right subtree."
         },
         {
-          "title": "Apply",
-          "body": "Sorted order of $\\{7,5,1,8,3,6,0,9,4,2\\}$ is $0\\,1\\,2\\,3\\,4\\,5\\,6\\,7\\,8\\,9$."
+          "title": "Rule of a search tree",
+          "body": "Everything on the left is smaller than the root and everything on the right is larger."
+        },
+        {
+          "title": "Together",
+          "body": "In-order always gives the keys in increasing order, whatever the shape of the tree. There is no need to draw it."
+        },
+        {
+          "title": "Answer",
+          "body": "$0\\,1\\,2\\,3\\,4\\,5\\,6\\,7\\,8\\,9$, option (C)."
         }
       ],
       "answer": {
@@ -1338,12 +1446,20 @@
       ],
       "steps": [
         {
-          "title": "Depth bound",
-          "body": "An element at depth $d$ has $d$ strictly smaller ancestors. The 7th smallest has at most 6 smaller elements, so its depth is $\\le 6$."
+          "title": "Where can it be?",
+          "body": "All nodes above an element are smaller. The $7$th smallest has only $6$ smaller ones, so at most $6$ nodes are above it."
         },
         {
-          "title": "Constant work",
-          "body": "Levels 0–6 contain at most $2^7 - 1 = 127$ nodes. Selecting the 7th smallest among them (e.g. sort them, or extract-min 7 times from an auxiliary heap of candidates) costs a constant independent of $n$: $\\Theta(1)$."
+          "title": "How many places",
+          "body": "The first $7$ levels have at most $2^7 - 1 = 127$ nodes. This does not depend on $n$."
+        },
+        {
+          "title": "Cost",
+          "body": "Searching among at most $127$ elements takes constant time."
+        },
+        {
+          "title": "Answer",
+          "body": "$\\Theta(1)$, option (D). Taking out the minimum seven times would need $\\Theta(\\log n)$, but there is no need for it."
         }
       ],
       "answer": {
@@ -1389,12 +1505,20 @@
       ],
       "steps": [
         {
-          "title": "Definitions",
-          "body": "- **Statically typed**: every variable has one declared/inferred type, fixed for the whole program.\n- **Dynamically typed**: values carry types; a variable may hold values of different types over time — its type is the type of whatever value it currently holds.\n- **Untyped** (e.g. assembly, BCPL): values are raw bit patterns with no types."
+          "title": "Static",
+          "body": "The type belongs to the variable and is fixed before the program runs. (A) and (D) are true."
         },
         {
-          "title": "Check each statement",
-          "body": "(A) true by definition. (B) true by definition. (D) is the usual reading of static typing — a variable holds values of its single type. (C) says variables in dynamically typed languages have *no* types; in fact they do have types, they are simply bound at run time (the type of the current value). So (C) is the FALSE statement."
+          "title": "Untyped",
+          "body": "There are only bits, and nobody says what they mean. (B) is true."
+        },
+        {
+          "title": "Dynamic",
+          "body": "A variable has the type of the value that it holds **at the moment**. So it does have a type, only one that can change. \"No types\" is false."
+        },
+        {
+          "title": "Answer",
+          "body": "Option (C)."
         }
       ],
       "answer": {
@@ -1441,11 +1565,15 @@
       "steps": [
         {
           "title": "Throughput",
-          "body": "Each block access pays seek + rotational latency. With larger blocks a file needs fewer accesses, and each transfer moves more data, so effective **throughput improves**."
+          "body": "For each block the head must first move and wait. With larger blocks this happens less often, and more data come each time. Better."
         },
         {
-          "title": "Space utilisation",
-          "body": "A file of size $F$ occupies $\\lceil F/b \\rceil$ blocks; on average about $b/2$ bytes of the last block are wasted (internal fragmentation). Larger $b$ ⇒ more waste ⇒ **poorer space utilisation**, especially with many small files."
+          "title": "Use of space",
+          "body": "The last block of a file is usually not full. On average half a block is lost. With larger blocks more is lost. Poorer."
+        },
+        {
+          "title": "Answer",
+          "body": "Option (A)."
         }
       ],
       "answer": {
@@ -1488,12 +1616,20 @@
       ],
       "steps": [
         {
-          "title": "Number of entries",
-          "body": "Pages $= \\dfrac{2^{32}}{2^{10}} = 2^{22} \\approx 4\\text{ M}$ entries."
+          "title": "Number of pages",
+          "body": "$\\dfrac{2^{32}}{2^{10}} = 2^{22}$, about $4$ million. A one-level table needs an entry for each of them."
         },
         {
-          "title": "Table size",
-          "body": "At 4 bytes per entry: $2^{22}\\times 4 = 2^{24}$ B $= 16$ MB **per process**, mostly for unused pages. That memory overhead is why multi-level (or inverted/hashed) tables are used."
+          "title": "Size of the table",
+          "body": "With $4$ bytes per entry it takes $2^{24}$ bytes $= 16$ MB for **each** process, even if the process is small."
+        },
+        {
+          "title": "Answer",
+          "body": "The memory overhead: option (C)."
+        },
+        {
+          "title": "The others",
+          "body": "Paging has no external fragmentation, small pages waste little inside, and a one-level table is quick to use."
         }
       ],
       "answer": {
@@ -1537,12 +1673,24 @@
       ],
       "steps": [
         {
-          "title": "True statements",
-          "body": "- (A) A host with several interfaces (or aliases) has several IP addresses — true.\n- (B) IP is connectionless; each datagram is routed independently — true.\n- (C) The TTL field is decremented at each hop and the packet is dropped at 0 — true."
+          "title": "(A)",
+          "body": "A computer with two network cards has two addresses. True."
         },
         {
-          "title": "The false one",
-          "body": "(D) IP has **Strict and Loose Source Route options**, so the source *can* specify (part of) the route — the claim that the route is determined *only* by routing tables is false."
+          "title": "(B)",
+          "body": "Each packet is sent on its own way. True."
+        },
+        {
+          "title": "(C)",
+          "body": "The field TTL falls by $1$ at each router. At $0$ the packet is thrown away. True."
+        },
+        {
+          "title": "(D)",
+          "body": "IP has an option called source routing, with which the sender gives the way. So \"cannot\" is **false**."
+        },
+        {
+          "title": "Answer",
+          "body": "Option (D)."
         }
       ],
       "answer": {
@@ -1585,12 +1733,20 @@
       ],
       "steps": [
         {
-          "title": "Optional features",
-          "body": "Loss recovery, duplicate detection and in-order delivery are provided by TCP but **not** by UDP — so they are not *mandatory* for a transport protocol."
+          "title": "The word \"must\"",
+          "body": "We look for something that **every** transport protocol does, also the simplest one, UDP."
         },
         {
-          "title": "Mandatory feature",
-          "body": "IP delivers host to host; the transport layer must at least provide end-to-end (process-to-process) connectivity via ports/multiplexing. Even UDP does this. Answer **(D)**."
+          "title": "What UDP leaves out",
+          "body": "It does not recover lost packets, find duplicates or keep the order. So (A), (B) and (C) are not required."
+        },
+        {
+          "title": "What UDP does",
+          "body": "IP brings a packet to a host. The transport protocol brings it to the right process, with port numbers. That is end to end connectivity."
+        },
+        {
+          "title": "Answer",
+          "body": "Option (D)."
         }
       ],
       "answer": {
@@ -1633,12 +1789,20 @@
       ],
       "steps": [
         {
-          "title": "Recoverability condition",
-          "body": "A schedule is recoverable if whenever $T_j$ reads a value written by $T_i$, $T_i$ commits before $T_j$. A violation requires $T_j$ to read data **written by an uncommitted** $T_i$."
+          "title": "What cannot be repaired?",
+          "body": "Suppose T2 has used a value of T1 and has already committed. Then T1 is aborted. T2 cannot be undone any more, although its value was never valid."
         },
         {
-          "title": "Match the scenario",
-          "body": "Only (D) — reading an item written by an uncommitted transaction — creates such a dependency. If the reader commits and the writer later aborts, the database is in an irrecoverable state."
+          "title": "When can this happen?",
+          "body": "Only when T2 **reads** something that was **written** by a T1 which has not committed."
+        },
+        {
+          "title": "The others",
+          "body": "In (B) both only read. In (C) the writer has already committed. In (A) nothing is read from the uncommitted transaction."
+        },
+        {
+          "title": "Answer",
+          "body": "Option (D)."
         }
       ],
       "answer": {
@@ -1681,12 +1845,24 @@
       ],
       "steps": [
         {
-          "title": "Map the clauses",
-          "body": "`from r1, …, rm` → $r_1 \\times r_2 \\times \\cdots \\times r_m$; `where P` → $\\sigma_P$; `select distinct a1,…,an` → $\\Pi_{a_1,\\ldots,a_n}$ (set semantics, so DISTINCT matches)."
+          "title": "from",
+          "body": "`from r1, ..., rm` takes every combination of rows: the cross product $r_1 \\times \\dots \\times r_m$."
         },
         {
-          "title": "Result",
-          "body": "$$\\Pi_{a_1,\\ldots,a_n}\\,\\sigma_P\\,(r_1\\times r_2\\times\\cdots\\times r_m)$$ — option (A)."
+          "title": "where",
+          "body": "Keep the combinations for which $P$ holds: $\\sigma_P$."
+        },
+        {
+          "title": "select distinct",
+          "body": "Keep the named columns, without duplicates: $\\Pi_{a_1, \\dots, a_n}$."
+        },
+        {
+          "title": "Answer",
+          "body": "Option (A)."
+        },
+        {
+          "title": "Why not (B)",
+          "body": "A natural join compares columns with the same name by itself. SQL does that only if the `where` part says so."
         }
       ],
       "answer": {
@@ -1893,12 +2069,20 @@
       ],
       "steps": [
         {
-          "title": "Remove the lower bound",
-          "body": "Put $k$ balls in each of the $n$ bags: $kn$ balls used (possible since $m\\ge kn$). Remaining balls: $m-kn$, with no restriction."
+          "title": "Give each bag its k balls first",
+          "body": "This uses $kn$ balls. It is possible because $m \\ge kn$. Now $m - kn$ balls are left, with no condition."
         },
         {
-          "title": "Stars and bars",
-          "body": "Distributing $r=m-kn$ identical balls into $n$ distinct bags: $\\dbinom{r+n-1}{n-1} = \\dbinom{m-kn+n-1}{n-1}$."
+          "title": "Share out the rest",
+          "body": "$r$ identical balls go into $n$ distinct bags in $\\binom{r + n - 1}{n - 1}$ ways (stars and bars)."
+        },
+        {
+          "title": "Answer",
+          "body": "With $r = m - kn$: $\\binom{m - kn + n - 1}{n - 1}$, option (B)."
+        },
+        {
+          "title": "Check",
+          "body": "For $m = kn$ there is one way, and the formula gives $\\binom{n-1}{n-1} = 1$."
         }
       ],
       "answer": {
@@ -1996,12 +2180,20 @@
       ],
       "steps": [
         {
-          "title": "Count",
-          "body": "Number of perfect matchings of $K_{2n}$ is $(2n-1)!! = (2n-1)(2n-3)\\cdots1$. For 6 vertices: $5\\times3\\times1 = 15$."
+          "title": "What is counted",
+          "body": "A perfect matching splits the $6$ vertices into $3$ pairs."
         },
         {
-          "title": "Cross-check",
-          "body": "$\\dfrac{6!}{2^3\\cdot 3!} = \\dfrac{720}{48} = 15$ (divide by order within pairs and order of pairs)."
+          "title": "Build it step by step",
+          "body": "The first vertex can be paired with any of $5$ others. Take the next free vertex: it has $3$ choices. The last two are then a pair: $1$ choice."
+        },
+        {
+          "title": "Multiply",
+          "body": "$5 \\times 3 \\times 1 = 15$, option (A)."
+        },
+        {
+          "title": "Check",
+          "body": "$\\dfrac{6!}{2^3 \\cdot 3!} = \\dfrac{720}{48} = 15$, removing the order inside the pairs and the order of the pairs."
         }
       ],
       "answer": {
@@ -2044,12 +2236,20 @@
       ],
       "steps": [
         {
-          "title": "Compute g(h(D))",
-          "body": "$h(D)=f^{-1}(D)=\\{x\\in A: f(x)\\in D\\}$. Then $g(h(D))=\\{f(x): f(x)\\in D\\}=D\\cap f(A)\\subseteq D$."
+          "title": "Say it in words",
+          "body": "$g$ gives the images of a set. $h$ gives all elements of $A$ whose image lies in $D$."
         },
         {
-          "title": "Why not equality",
-          "body": "If some $d\\in D$ is not in the range of $f$, it is lost: e.g. $A=\\{1\\}$, $B=\\{p,q\\}$, $f(1)=p$, $D=\\{q\\}$ gives $g(h(D))=\\varnothing\\subsetneq D$."
+          "title": "Combine",
+          "body": "$h(D)$ holds only elements whose image is in $D$. Taking their images brings us back into $D$. So $g(h(D)) \\subseteq D$: option (A)."
+        },
+        {
+          "title": "Why not equal",
+          "body": "An element of $D$ that is nobody's image gets lost. Take $A = \\{1\\}$, $B = \\{p, q\\}$, $f(1) = p$, $D = \\{q\\}$: the result is empty. So (B) can fail."
+        },
+        {
+          "title": "The other two",
+          "body": "With $D = \\{p\\}$ the result is $\\{p\\}$, so (C) fails. And the result never leaves $D$, so (D) is always false."
         }
       ],
       "answer": {
@@ -2196,12 +2396,16 @@
       ],
       "steps": [
         {
-          "title": "Degree sum bound",
-          "body": "$\\sum_v \\deg(v)=2|E|\\le 6|V|-12 < 6|V|$."
+          "title": "Turn edges into degrees",
+          "body": "The degrees add up to twice the number of edges: $\\sum \\deg(v) = 2|E| \\le 2(3|V| - 6) = 6|V| - 12$."
+        },
+        {
+          "title": "Suppose every degree is at least 6",
+          "body": "Then the sum would be at least $6|V|$, which is more than $6|V| - 12$. That is impossible."
         },
         {
           "title": "Conclude",
-          "body": "If min-degree were $\\ge 6$, the sum would be $\\ge 6|V|$ — contradiction. So min-degree $\\le 5$; it cannot be 6."
+          "body": "Some vertex has degree at most $5$, so the minimum degree cannot be $6$: option (D). This bound on edges is the one planar graphs satisfy."
         }
       ],
       "answer": {
@@ -2845,12 +3049,20 @@
       ],
       "steps": [
         {
-          "title": "State after the loop",
-          "body": "Treat (A, CY) as the 9-bit word $a_7a_6\\ldots a_0\\,c_0$. Rotating right 8 times on 9 bits = rotating left once, giving $A=a_6a_5\\ldots a_0c_0$ and $CY=a_7$. So A is generally **not** $A_0$ after the program."
+          "title": "A ring of 9 bits",
+          "body": "A and the carry together form a ring of $8 + 1 = 9$ bits. `RRC` turns it by one place."
         },
         {
-          "title": "One more RRC",
-          "body": "`RRC A, #1` gives $A = CY\\,a_6\\ldots a_1a_0 = a_7a_6\\ldots a_0 = A_0$ and $CY=c_0$. Nine rotations of a 9-bit ring are the identity."
+          "title": "After the program",
+          "body": "The ring has been turned $8$ times. One more turn makes $9$, and then every bit is back in its place."
+        },
+        {
+          "title": "Answer",
+          "body": "`RRC A, #1`: option (A)."
+        },
+        {
+          "title": "Why not NOP",
+          "body": "After only $8$ turns A is still shifted by one place."
         }
       ],
       "answer": {
@@ -3029,12 +3241,28 @@
       ],
       "steps": [
         {
-          "title": "Identify L(G)",
-          "body": "$S\\to aSb$ nests, $S\\to SS$ concatenates, $S\\to\\varepsilon$ ends: $L(G)$ = all balanced $a/b$ strings."
+          "title": "What the grammar makes",
+          "body": "If we read $a$ as an opening and $b$ as a closing bracket: all correct bracket words."
         },
         {
-          "title": "Check each claim",
-          "body": "- Ambiguous: $ab$ has two leftmost derivations, $S\\Rightarrow aSb\\Rightarrow ab$ and $S\\Rightarrow SS\\Rightarrow aSbS\\Rightarrow abS\\Rightarrow ab$.\n- Closed under concatenation: if $x,y\\in L$ then $S\\Rightarrow SS\\Rightarrow^* xy$.\n- Not regular: $L\\cap a^*b^* = \\{a^nb^n\\}$ is not regular.\n- A DPDA pushes on $a$, pops on $b$ and accepts when only the bottom marker remains — fully deterministic."
+          "title": "(A)",
+          "body": "$ab$ comes directly from $aSb$, or from $SS$ with one $S$ empty. Two trees, so it is ambiguous. False."
+        },
+        {
+          "title": "(B)",
+          "body": "With $S \\to SS$ two words can always be joined. False."
+        },
+        {
+          "title": "(D)",
+          "body": "How deep the brackets are must be remembered, without a limit. No finite automaton. False."
+        },
+        {
+          "title": "(C)",
+          "body": "Push at $a$, pop at $b$. No guessing. True."
+        },
+        {
+          "title": "Answer",
+          "body": "Option (C). An ambiguous **grammar** can still have a deterministic language."
         }
       ],
       "answer": {
@@ -3241,12 +3469,20 @@
       ],
       "steps": [
         {
-          "title": "L is not RE",
-          "body": "Map $\\langle M,w\\rangle \\mapsto \\langle M,w,1\\rangle$. Then $\\langle M,w,1\\rangle\\in L \\iff \\langle M,w,1\\rangle\\in L_1 \\iff M$ does not halt on $w$. So $\\overline{HP}\\le_m L$; since $\\overline{HP}$ is not RE, $L$ is not RE."
+          "title": "What we know",
+          "body": "\"M halts on w\" is recursively enumerable: just let M run. \"M does **not** halt on w\" is not."
         },
         {
-          "title": "L-bar is not RE",
-          "body": "Map $\\langle M,w\\rangle\\mapsto\\langle M,w,0\\rangle$. Then $\\langle M,w,0\\rangle\\in\\overline{L} \\iff \\langle M,w,0\\rangle\\notin L_0 \\iff M$ does not halt on $w$. So $\\overline{HP}\\le_m\\overline{L}$, and $\\overline{L}$ is not RE."
+          "title": "The language L",
+          "body": "Ask $L$ about $\\langle M, w, 1 \\rangle$. It says yes exactly when $M$ does not halt. So if $L$ were r.e., \"does not halt\" would be too. Not r.e."
+        },
+        {
+          "title": "The complement of L",
+          "body": "Ask it about $\\langle M, w, 0 \\rangle$. This is outside $L$ exactly when $M$ does not halt. So the same holds here: not r.e."
+        },
+        {
+          "title": "Answer",
+          "body": "Neither of the two: option (D)."
         }
       ],
       "answer": {
@@ -3344,12 +3580,20 @@
       ],
       "steps": [
         {
-          "title": "FIRST and FOLLOW",
-          "body": "FIRST($eS$) $=\\{e\\}$. FOLLOW($S$) $\\ni \\$$; from $S\\to iEtSS'$, FIRST($S'$)$\\setminus\\{\\varepsilon\\}=\\{e\\}\\subseteq$ FOLLOW($S$). FOLLOW($S'$) = FOLLOW($S$) $=\\{e,\\$\\}$."
+          "title": "How the table is filled",
+          "body": "$S' \\to eS$ goes under the letters with which $eS$ can begin: `e`. $S' \\to \\varepsilon$ goes under everything that can **follow** $S'$."
         },
         {
-          "title": "Fill the entries",
-          "body": "$S'\\to eS$ goes in $M[S',e]$. $S'\\to\\varepsilon$ goes in $M[S',a]$ for every $a\\in$ FOLLOW($S'$) $=\\{e,\\$\\}$.\n\nSo $M[S',e]=\\{S'\\to eS,\\ S'\\to\\varepsilon\\}$ and $M[S',\\$]=\\{S'\\to\\varepsilon\\}$."
+          "title": "What can follow S'?",
+          "body": "$S'$ stands at the end of $S$, so the same as follows $S$: the end sign $\\$$, and also `e`, because an $S'$ comes after an $S$."
+        },
+        {
+          "title": "Fill in",
+          "body": "$M[S', e]$ has **both** productions, and $M[S', \\$]$ has $S' \\to \\varepsilon$."
+        },
+        {
+          "title": "Answer",
+          "body": "Option (D). The double entry is the well-known problem of the dangling else."
         }
       ],
       "answer": {
@@ -3393,11 +3637,15 @@
       "steps": [
         {
           "title": "LL(1) test",
-          "body": "$S$ has a single production. For $C\\to cC\\mid d$: FIRST($cC$) $=\\{c\\}$, FIRST($d$) $=\\{d\\}$, disjoint, and neither derives $\\varepsilon$, so no FOLLOW check is needed. The grammar is LL(1)."
+          "body": "$S$ has only one rule. The two rules for $C$ start with $c$ and with $d$. They are different, so the next symbol always tells which one to use."
         },
         {
-          "title": "Consequence",
-          "body": "Every LL(1) grammar is also LR(1); this one is SLR(1) and LALR(1) as well. Options B–D all assert \"but not …\", which are false."
+          "title": "Answer",
+          "body": "It is LL(1): option (A)."
+        },
+        {
+          "title": "The others",
+          "body": "They all say \"but not ...\" about a smaller class. An LL(1) grammar like this one is also SLR(1), LALR(1) and LR(1)."
         }
       ],
       "answer": {
@@ -3439,15 +3687,19 @@
       ],
       "steps": [
         {
-          "title": "Parse 9 + 5 + 2",
-          "body": "$S\\to TR$: $T\\to$ num prints **9**. $R\\to +T\\{\\text{print}(+)\\}R$: $T$ prints **5**, then **+** is printed. The inner $R\\to +T\\{\\text{print}(+)\\}R$: $T$ prints **2**, then **+**. Last $R\\to\\varepsilon$.",
+          "title": "Follow the first part",
+          "body": "$S \\to T\\,R$. $T$ reads $9$ and prints **9**.",
           "scene": {
             "reveal": 12
           }
         },
         {
-          "title": "Output",
-          "body": "Printed sequence: 9 5 + 2 + (the postfix form of $(9+5)+2$).",
+          "title": "First plus",
+          "body": "$R \\to +\\,T\\,\\{print\\ +\\}\\,R$. $T$ reads $5$ and prints **5**, and only then the **+** is printed."
+        },
+        {
+          "title": "Second plus",
+          "body": "The inner $R$ does the same: it prints **2** and then **+**. The last $R$ becomes $\\varepsilon$.",
           "scene": {
             "hl": [
               {
@@ -3456,6 +3708,10 @@
               }
             ]
           }
+        },
+        {
+          "title": "Answer",
+          "body": "9 5 + 2 +, option (B). This is the postfix form of $(9 + 5) + 2$."
         }
       ],
       "answer": {
@@ -3540,12 +3796,20 @@
       ],
       "steps": [
         {
-          "title": "Leaves",
-          "body": "$E_1\\to$ id gives $E_1.place=Y$; $E_2\\to$ id gives $E_2.place=Z$. No code, no temporaries."
+          "title": "The two names",
+          "body": "$E \\to id$ only passes the name upwards: one $E$ has the place `Y` and the other has `Z`. No code is made and no temporary is used."
         },
         {
-          "title": "Addition and assignment",
-          "body": "$E\\to E_1+E_2$: $t_1$ = newtemp(); gen($t_1 = Y + Z$); $E.place=t_1$. Then $S\\to$ id $:=E$ emits $X = t_1$.\n\nCode: $t_1 = Y+Z;\\ X = t_1$."
+          "title": "The addition",
+          "body": "$E \\to E_1 + E_2$ makes a new temporary $t_1$ and writes the code `t1 = Y + Z`. The place of this $E$ is $t_1$."
+        },
+        {
+          "title": "The assignment",
+          "body": "$S \\to id := E$ writes `X = t1`."
+        },
+        {
+          "title": "Answer",
+          "body": "$t_1 = Y + Z;\\ X = t_1$: option (B). The copy at the end cannot be avoided, because the addition does not know the name `X`."
         }
       ],
       "answer": {
@@ -3588,11 +3852,15 @@
       "steps": [
         {
           "title": "Set up",
-          "body": "$P(T\\le t)=\\int_0^t f_1(x)\\,P(T_2\\le t-x)\\,dx$ (condition on $T_1=x$)."
+          "body": "The modules run one after the other, so the total time is $T = T_1 + T_2$."
         },
         {
-          "title": "Differentiate",
-          "body": "$f_T(t)=\\int_0^t f_1(x)\\,f_2(t-x)\\,dx$ — the convolution, with limits $0$ to $t$ because times are non-negative."
+          "title": "Fix the first time",
+          "body": "If the first module takes $x$, the second must take $t - x$ to finish at time $t$. The density of this is $f_1(x) f_2(t - x)$."
+        },
+        {
+          "title": "Add over all x",
+          "body": "$x$ can be anything from $0$ to $t$, since times are not negative: $$f_T(t) = \\int_0^t f_1(x) f_2(t - x)\\,dx$$ This is option (C), the convolution of the two densities."
         }
       ],
       "answer": {
@@ -3635,12 +3903,20 @@
       ],
       "steps": [
         {
-          "title": "One pair",
-          "body": "For positions $i<j$, swapping the two values maps permutations with $a_i>a_j$ one-to-one onto those with $a_i<a_j$, so $P(a_i>a_j)=\\tfrac12$."
+          "title": "One pair of positions",
+          "body": "In a random order the two elements are equally likely to stand either way. So a pair is an inversion with probability $\\frac12$."
         },
         {
-          "title": "Sum",
-          "body": "$E[\\text{inversions}]=\\binom{n}{2}\\cdot\\tfrac12=\\dfrac{n(n-1)}{2}\\cdot\\dfrac12=\\dfrac{n(n-1)}{4}$."
+          "title": "Number of pairs",
+          "body": "$\\binom n2 = \\dfrac{n(n-1)}{2}$."
+        },
+        {
+          "title": "Add the expectations",
+          "body": "$\\dfrac{n(n-1)}{2} \\times \\dfrac12 = \\dfrac{n(n-1)}{4}$, option (B). Expectations can be added even though the pairs are not independent."
+        },
+        {
+          "title": "Check",
+          "body": "$n = 2$: the two orders have $0$ and $1$ inversions, a mean of $\\frac12$. The formula gives $\\frac{2 \\times 1}{4} = \\frac12$."
         }
       ],
       "answer": {
@@ -3682,12 +3958,20 @@
       ],
       "steps": [
         {
-          "title": "Cost model",
-          "body": "Inserting $a_j$ shifts it past exactly the earlier elements greater than it, i.e. the inversions ending at $j$. Total shifts $=I$; plus one comparison per element, $n-1$."
+          "title": "What insertion sort does",
+          "body": "Each shift moves an element past one larger element. That removes exactly one inversion."
         },
         {
-          "title": "Bound",
-          "body": "Time $=\\Theta(n+I)\\le\\Theta(n+n)=\\Theta(n)$, and it is at least $n-1$ comparisons, so the worst case is $\\Theta(n)$."
+          "title": "Cost",
+          "body": "The number of inversions plus one comparison for each element: about $I + n$."
+        },
+        {
+          "title": "Here",
+          "body": "$I \\le n$, so the time is at most about $2n$. It cannot be less than $n - 1$ comparisons."
+        },
+        {
+          "title": "Answer",
+          "body": "$\\Theta(n)$: option (D). Insertion sort is very good for lists that are nearly sorted."
         }
       ],
       "answer": {
@@ -3730,12 +4014,16 @@
       ],
       "steps": [
         {
-          "title": "Balanced BST",
-          "body": "Delete-min: walk to the leftmost node and delete, $O(\\log n)$. Insert-if-absent: search $O(\\log n)$, insert with rebalancing $O(\\log n)$. Both fine."
+          "title": "Balanced search tree",
+          "body": "The smallest element is at the far left: $O(\\log n)$. Whether an element is present is found by going down once: $O(\\log n)$. Both work."
         },
         {
           "title": "Heap",
-          "body": "Delete-min is $O(\\log n)$ in a min-heap, but \"if it is not already present\" needs a search, and a heap has no order between siblings — $\\Theta(n)$ in the worst case."
+          "body": "The smallest element can be removed in $O(\\log n)$. But \"if not already present\" needs a search, and a heap is not ordered for searching: $O(n)$."
+        },
+        {
+          "title": "Answer",
+          "body": "The tree can be used but not the heap: option (B)."
         }
       ],
       "answer": {
@@ -4079,12 +4367,20 @@
       ],
       "steps": [
         {
-          "title": "Upper bound",
-          "body": "Binary search over $[0,n]$: $\\lceil\\log_2(n+1)\\rceil$ iterations. Each computes $m^3$ with $m$ of $O(\\log n)$ bits: $O((\\log n)^2)$ by schoolbook multiplication. Total $O((\\log n)^3)$, i.e. $O((\\log n)^k)$ with $k=3$."
+          "title": "How to search",
+          "body": "Binary search between $0$ and $n$. This needs about $\\log n$ steps."
         },
         {
-          "title": "Lower bound",
-          "body": "The answer $m\\approx n^{1/3}$ has about $\\tfrac13\\log_2 n$ bits, and all must be written (and the input read). So time is $\\Omega(\\log n)$, which is not $O((\\log\\log n)^m)$ for any constant $m$."
+          "title": "Cost of one step",
+          "body": "Calculate $m^3$ with a number of $\\log n$ bits: at most $(\\log n)^2$. Together $O((\\log n)^3)$."
+        },
+        {
+          "title": "Can it be much faster?",
+          "body": "No. The answer itself has about $\\frac13 \\log n$ bits, and all must be written down. So $\\log\\log n$ is impossible."
+        },
+        {
+          "title": "Answer",
+          "body": "Option (C)."
         }
       ],
       "answer": {
@@ -4127,12 +4423,20 @@
       ],
       "steps": [
         {
-          "title": "Meaning of cost 0",
-          "body": "Every edge of $E_1$ has weight 0, others weight 1. $d(v_1,v)=0$ iff there is a $v_1$–$v$ path using only $E_1$ edges, i.e. $v$ is in $v_1$'s component of $G_1$."
+          "title": "What cost 0 means",
+          "body": "The path uses only edges of $G_1$. So a vertex has cost $0$ exactly when it can be reached from $v_1$ inside $G_1$."
         },
         {
-          "title": "Inference",
-          "body": "$G_1$ is connected $\\iff d(v_1,v)=0$ for every $v\\in V_1$. Both directions follow from step 1, so connectivity of $G_1$ can always be read off the costs."
+          "title": "What we can see",
+          "body": "If all vertices of $V_1$ have cost $0$, $G_1$ is connected. If one has a higher cost, it is not. So we can always tell."
+        },
+        {
+          "title": "The others",
+          "body": "The costs do not show how many edges a path has, so (A) fails. They also do not show whether all pairs are joined (C) or whether there is a cycle (D)."
+        },
+        {
+          "title": "Answer",
+          "body": "Option (B)."
         }
       ],
       "answer": {
@@ -4412,15 +4716,19 @@
       ],
       "steps": [
         {
-          "title": "Sweep",
-          "body": "Running count after each event:\n\n$a_s{:}1,\\ b_s{:}2,\\ c_s{:}3,\\ a_e{:}2,\\ d_s{:}3,\\ c_e{:}2,\\ e_s{:}3,\\ f_s{:}4,\\ b_e{:}3,\\ d_e{:}2,\\ g_s{:}3,\\ e_e{:}2,\\ f_e{:}1,\\ h_s{:}2,\\ g_e{:}1,\\ h_e{:}0$",
+          "title": "Idea",
+          "body": "We need as many rooms as there are activities at the same moment. Add $1$ at a start and take away $1$ at an end."
+        },
+        {
+          "title": "Go through the events",
+          "body": "$1, 2, 3, 2, 3, 2, 3, 4, 3, 2, 3, 2, 1, 2, 1, 0$.",
           "scene": {
             "reveal": 16
           }
         },
         {
-          "title": "Peak",
-          "body": "The maximum is 4, right after $f_s$: $b,d,e,f$ are all running. So at least 4 rooms are needed, and the greedy assignment (reuse any freed room) achieves 4.",
+          "title": "The largest number",
+          "body": "$4$, right after F starts. Then B, D, E and F are running.",
           "scene": {
             "hl": [
               {
@@ -4429,6 +4737,10 @@
               }
             ]
           }
+        },
+        {
+          "title": "Answer",
+          "body": "$4$ rooms, option (B). They are also enough: a new activity simply takes any free room."
         }
       ],
       "answer": {
@@ -4715,8 +5027,16 @@
       ],
       "steps": [
         {
-          "title": "First use of x",
-          "body": "Inside \\`P\\`, the first \\`print(x + 10)\\` forces \\`x\\`. Static scoping binds \\`i\\`, \\`j\\` in \\`i + j\\` to the globals: $x = 100 + 5 = 105$. Printed: $105 + 10 = 115$.",
+          "title": "Static scoping",
+          "body": "`i` and `j` in the text `i + j` belong to `main`, so they are the **global** ones."
+        },
+        {
+          "title": "Call by need",
+          "body": "The argument is worked out when it is used for the first time, and then the value is **kept**."
+        },
+        {
+          "title": "First print",
+          "body": "$x = 100 + 5 = 105$, so it prints $115$.",
           "scene": {
             "line": 4,
             "vars": {
@@ -4729,8 +5049,8 @@
           }
         },
         {
-          "title": "Updates do not matter",
-          "body": "\\`i = 200\\` changes the **local** \\`i\\`; \\`j = 20\\` changes the global \\`j\\`. But call by need memoised $x = 105$, so \\`print(x)\\` prints **105**.",
+          "title": "Second print",
+          "body": "`i = 200` changes the local `i`, and `j = 20` changes the global `j`. But $x$ is already fixed: it prints $105$.",
           "scene": {
             "line": 7,
             "vars": {
@@ -4741,6 +5061,10 @@
             },
             "output": "115 105"
           }
+        },
+        {
+          "title": "Answer",
+          "body": "115, 105: option (D)."
         }
       ],
       "answer": {
@@ -4796,8 +5120,16 @@
       ],
       "steps": [
         {
-          "title": "First use",
-          "body": "At \\`print(x + 10)\\`, \\`x\\` is replaced by \\`i + j\\`. Dynamic scope: the most recent \\`i\\` is P's local $i = 10$, \\`j\\` is global $5$. $x = 10 + 5 = 15$, printed $15 + 10 = 25$.",
+          "title": "Call by name",
+          "body": "`x` is not a value. Each time it is used, the text `i + j` is worked out again."
+        },
+        {
+          "title": "Dynamic scoping",
+          "body": "The `i` in this text is the newest one, the local `i` of P. `j` is the global one."
+        },
+        {
+          "title": "First print",
+          "body": "$i + j = 10 + 5 = 15$, and the program prints $15 + 10 = 25$.",
           "scene": {
             "line": 4,
             "vars": {
@@ -4809,8 +5141,8 @@
           }
         },
         {
-          "title": "Second use",
-          "body": "After \\`i = 200\\` (local) and \\`j = 20\\` (global), \\`print(x)\\` re-evaluates $i + j = 200 + 20 = 220$.",
+          "title": "Second print",
+          "body": "Now $i = 200$ and $j = 20$: it prints $220$.",
           "scene": {
             "line": 7,
             "vars": {
@@ -4820,6 +5152,10 @@
             },
             "output": "25 220"
           }
+        },
+        {
+          "title": "Answer",
+          "body": "25, 220: option (B)."
         }
       ],
       "answer": {
@@ -4876,12 +5212,20 @@
       ],
       "steps": [
         {
-          "title": "Run-time types",
-          "body": "x, y and z all refer to objects created by `new Q()`, so their run-time class is Q."
+          "title": "What dynamic binding means",
+          "body": "The method is chosen by the class of the **object**, not by the type of the variable."
         },
         {
-          "title": "Dispatch",
-          "body": "Each call \\`f(1)\\` dispatches to \\`Q.f\\`, which prints $2 \\times 1 = 2$. The cast \\`((P) y)\\` only changes the static type; it does not change the object. Output: **2 2 2**."
+          "title": "The objects",
+          "body": "x, y and z were all made with `new Q()`."
+        },
+        {
+          "title": "The calls",
+          "body": "Each one runs `Q.f`, which prints $2 \\times 1 = 2$. The cast `((P) y)` changes how we see the object, not the object itself."
+        },
+        {
+          "title": "Answer",
+          "body": "2 2 2, option (D)."
         }
       ],
       "answer": {
@@ -4923,12 +5267,24 @@
       ],
       "steps": [
         {
-          "title": "Advantages",
-          "body": "- Executables do not embed library code — smaller files (a).\n- One copy of library pages is shared by all processes, so less memory pressure and fewer page faults overall (b).\n- A new library version is picked up at the next load without re-linking (d)."
+          "title": "(A)",
+          "body": "The library is not copied into the program file. An advantage."
         },
         {
-          "title": "The cost",
-          "body": "At start-up the loader must locate, map and relocate shared libraries and resolve symbols (or do it lazily on first call). This makes start-up **slower**, not faster, so (c) is not an advantage."
+          "title": "(B)",
+          "body": "One copy in memory serves all programs. So there are fewer page faults. An advantage."
+        },
+        {
+          "title": "(D)",
+          "body": "A new version of the library is used at the next start without new linking. An advantage."
+        },
+        {
+          "title": "(C)",
+          "body": "At the start the library must first be found and connected. So the start becomes **slower**."
+        },
+        {
+          "title": "Answer",
+          "body": "Option (C)."
         }
       ],
       "answer": {
@@ -5315,12 +5671,24 @@
       ],
       "steps": [
         {
-          "title": "Required pattern",
-          "body": "The output 00 11 00 11 … means P's pair, then Q's pair, alternating, **P first**. So P waits on $S$ and hands over with $V(T)$; Q waits on $T$ and hands back with $V(S)$; initially $S=1$, $T=0$."
+          "title": "What we want",
+          "body": "`00 11 00 11 ...`: P prints its pair, then Q, and so on. P is the first."
         },
         {
-          "title": "Check (b)",
-          "body": "$S=1, T=0$: Q blocks at $P(T)$. P does $P(S)$ ($S=0$), prints 00, $V(T)$. Q prints 11, $V(S)$. P cannot run again before that $V(S)$, so the output is 001100110011… always."
+          "title": "How to build it",
+          "body": "P waits for S and then lets Q go with V(T). Q waits for T and then lets P go with V(S)."
+        },
+        {
+          "title": "Who may begin?",
+          "body": "Only P: S $= 1$, T $= 0$."
+        },
+        {
+          "title": "Answer",
+          "body": "Option (B)."
+        },
+        {
+          "title": "The others",
+          "body": "In (A) and (D) each process wakes only itself, so there is no fixed order. In (C) both may start at once."
         }
       ],
       "answer": {
@@ -5362,12 +5730,20 @@
       ],
       "steps": [
         {
-          "title": "What the condition means",
-          "body": "If each process prints its two characters atomically, every run of 0s and every run of 1s has even length, so $01^n0$ / $10^n1$ with odd $n$ can never occur. Conversely, splitting a pair (e.g. 0 1 1 1 0) creates an odd run."
+          "title": "What must not happen",
+          "body": "A pair `00` or `11` must never be torn apart. If the pairs stay together, the zeros and ones always come in even groups. Then `010` and similar words with an odd group cannot appear."
         },
         {
-          "title": "Pick the mutex",
-          "body": "(c): both processes use $P(S)$ before and $V(S)$ after their prints, $S=1$. This is a critical section, so pairs are never split.\n\nCounter-example for (a)/(b)/(d): P prints 0, Q prints 1, P prints 0 → \"010\" ($n=1$)."
+          "title": "How to get this",
+          "body": "Only one process may print at a time: both ask for the **same** semaphore before and give it back after."
+        },
+        {
+          "title": "Answer",
+          "body": "P(S) at W, V(S) at X, P(S) at Y, V(S) at Z, with S $= 1$: option (C)."
+        },
+        {
+          "title": "The others",
+          "body": "In (A) each has its own semaphore. In (B) both start with $1$. In both cases the two can print at the same time."
         }
       ],
       "answer": {
@@ -5409,12 +5785,20 @@
       ],
       "steps": [
         {
-          "title": "Quick eliminations",
-          "body": "The first two mask octets are 255, so the first two octets must match: (a) has 57 vs 56 and (c) has 203 vs 234 — rejected."
+          "title": "What must agree",
+          "body": "(address AND mask) must be the same for both."
         },
         {
-          "title": "Third octet AND 31",
-          "body": "(b): $28 \\wedge 31 = 28$, $29 \\wedge 31 = 29$ — differ.\n\n(d): $129 = 10000001_2 \\Rightarrow 129 \\wedge 00011111_2 = 1$; $161 = 10100001_2 \\Rightarrow 161 \\wedge 00011111_2 = 1$ — equal. Network: 128.8.1.0 for both."
+          "title": "First two bytes",
+          "body": "The mask is $255$ there, so these bytes must be equal. (A) has $57$ and $56$, and (C) has $203$ and $234$. Both are out."
+        },
+        {
+          "title": "Third byte",
+          "body": "The mask $31$ keeps the last five bits. (B): $28$ and $29$ stay different. (D): $129 = 10000001$ and $161 = 10100001$ both give $1$. Equal."
+        },
+        {
+          "title": "Answer",
+          "body": "Option (D). (Such a mask with gaps is unusual, but the rule is the same.)"
         }
       ],
       "answer": {
@@ -5457,11 +5841,19 @@
       "steps": [
         {
           "title": "Propagation delay",
-          "body": "$$T_p = \\frac{2000}{2 \\times 10^8} = 10^{-5}\\text{ s} = 10\\ \\mu\\text{s}$$"
+          "body": "$T_p = \\dfrac{2000 \\text{ m}}{2 \\times 10^8 \\text{ m/s}} = 10^{-5}$ s $= 10\\ \\mu s$."
         },
         {
-          "title": "Minimum size",
-          "body": "$$L_{\\min} = 2T_p \\times B = 2 \\times 10^{-5} \\times 10^7 = 200 \\text{ bits} = 25 \\text{ bytes}$$\n\n25 bytes is not among (a)–(c)."
+          "title": "Rule for CSMA/CD",
+          "body": "The sender must still be sending when a collision signal returns, so the packet must last at least $2T_p = 20\\ \\mu s$."
+        },
+        {
+          "title": "Size",
+          "body": "$20 \\times 10^{-6} \\times 10^7 = 200$ bits $= 25$ bytes."
+        },
+        {
+          "title": "Answer",
+          "body": "$25$ bytes is not listed: option (D). Option (C) has the number $200$, but in bytes instead of bits."
         }
       ],
       "answer": {
@@ -5508,12 +5900,20 @@
       "given": "| Item | Value |\n|---|---|\n| Window | 5 packets |\n| Packet | 1000 bytes, $T_t$ = 50 µs |\n| Propagation | $T_p$ = 200 µs |",
       "steps": [
         {
-          "title": "Cycle length",
-          "body": "$$T_t + 2T_p = 50 + 2 \\times 200 = 450\\ \\mu\\text{s}$$\n\nThe window occupies only $5 \\times 50 = 250\\ \\mu\\text{s} < 450\\ \\mu\\text{s}$, so the sender idles waiting for the first ACK."
+          "title": "Time until the first acknowledgement",
+          "body": "$50 + 200 + 200 = 450$ µs."
+        },
+        {
+          "title": "What is sent in this time",
+          "body": "$5$ packets need $250$ µs. Then the window is used up and A must wait."
         },
         {
           "title": "Throughput",
-          "body": "$$\\frac{5 \\times 1000 \\text{ bytes}}{450 \\times 10^{-6}\\text{ s}} = 11.11 \\times 10^6 \\text{ bytes/s}\\ (= 88.9 \\times 10^6 \\text{ bits/s})$$\n\nThis matches option (b) numerically; the option's unit \"bps\" must be read as bytes per second."
+          "body": "$5 \\times 1000$ bytes in $450$ µs $= 11.11 \\times 10^6$ bytes per second."
+        },
+        {
+          "title": "Answer",
+          "body": "Option (B). The options write \"bps\", but here it means **bytes** per second. In bits it would be $88.9 \\times 10^6$."
         }
       ],
       "answer": {
@@ -5613,12 +6013,20 @@
       ],
       "steps": [
         {
-          "title": "Read the WHERE clause",
-          "body": "Each surviving tuple is one (student, course, grade) triple with Instructor = Korth and grade = A."
+          "title": "What one row means",
+          "body": "One student, one course by Korth and one A grade in it."
         },
         {
-          "title": "Existential meaning",
-          "body": "A name appears if **at least one** such triple exists. Expressing \"all courses taught by Korth\" would need division (NOT EXISTS / GROUP BY … HAVING COUNT), which the query does not have."
+          "title": "When does a name appear?",
+          "body": "As soon as **one** such row exists."
+        },
+        {
+          "title": "Answer",
+          "body": "At least one of the courses taught by Korth: option (C)."
+        },
+        {
+          "title": "What \"all courses\" would need",
+          "body": "A test that no course by Korth is missing, for example with NOT EXISTS. This query has none."
         }
       ],
       "answer": {
@@ -5991,12 +6399,20 @@
       ],
       "steps": [
         {
-          "title": "Base cases",
-          "body": "p == NULL or p->next == NULL returns 1: empty and single-element lists are (trivially) sorted."
+          "title": "When it stops",
+          "body": "An empty list or a list with one element gives $1$."
         },
         {
-          "title": "Recursive case",
-          "body": "Otherwise it returns $(p\\to data \\le p\\to next\\to data) \\wedge f(p\\to next)$. Unrolling: $d_1 \\le d_2 \\le \\dots \\le d_m$ — the list is in **non-decreasing** order. Any adjacent pair with $d_i > d_{i+1}$ returns 0."
+          "title": "Otherwise",
+          "body": "The first element must not be larger than the second, **and** the rest of the list must pass the same test."
+        },
+        {
+          "title": "Together",
+          "body": "$d_1 \\le d_2 \\le d_3 \\le \\dots$: the list is sorted in non-decreasing order."
+        },
+        {
+          "title": "Answer",
+          "body": "Option (B). (A) only describes the two simplest cases."
         }
       ],
       "answer": {

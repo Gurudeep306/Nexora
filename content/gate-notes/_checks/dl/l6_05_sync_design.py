@@ -270,7 +270,7 @@ s15, s16 = [0, 0, 1, 1, 2, 2, 3, 3], [0, 1, 0, 2, 0, 3]
 assert sq.counter_states_needed(s15) == 8 and sq.counter_states_needed(s16) == 6
 assert sq.ff_count(8) == 3 == sq.ff_count(6)
 assert bank["cse-2015-2-cs-7"]["answer"] == 3 == sq.ff_count(sq.counter_states_needed(s15))
-assert bank["cse-2016-1-cs-8"]["answer"] == 3 == sq.ff_count(sq.counter_states_needed(s16))
+assert bank["cse-2016-1-cs-8"]["answer"] == "3 to 4" and sq.ff_count(sq.counter_states_needed(s16)) == 3  # official range
 assert sq.ff_count(len(set(s15))) == 2 == sq.ff_count(len(set(s16)))  # the trap answer
 assert [v >> 1 for v in range(8)] == s15  # Q2Q1 of a mod-8 binary counter
 assert sq.counter_states_needed([0, 1, 0, 1]) == 2 and sq.ff_count(2) == 1

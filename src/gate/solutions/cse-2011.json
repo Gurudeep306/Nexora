@@ -9,12 +9,16 @@
       ],
       "steps": [
         {
-          "title": "Meaning",
-          "body": "*Inexplicable* means it cannot be explained, so it is beyond understanding."
+          "title": "Break up the word",
+          "body": "*In-* means \"not\" and *explicable* means \"able to be explained\". So *inexplicable* means \"cannot be explained\"."
         },
         {
-          "title": "Match",
-          "body": "*Incomprehensible* means \"cannot be understood\", which is the closest meaning."
+          "title": "Test the options",
+          "body": "*Incomprehensible*: cannot be understood. *Indelible*: cannot be erased. *Inextricable*: cannot be separated or escaped from. *Infallible*: never wrong."
+        },
+        {
+          "title": "Answer",
+          "body": "The closest is *incomprehensible*, option (A)."
         }
       ],
       "answer": {
@@ -55,12 +59,16 @@
       ],
       "steps": [
         {
-          "title": "Common value",
-          "body": "Let $\\log P=\\tfrac12\\log Q=\\tfrac13\\log R=k$. Then $\\log P=k$, $\\log Q=2k$ and $\\log R=3k$."
+          "title": "Give the common value a name",
+          "body": "Let $\\log P = \\frac12 \\log Q = \\frac13 \\log R = k$. Then $\\log P = k$, $\\log Q = 2k$, $\\log R = 3k$."
         },
         {
-          "title": "Test option B",
-          "body": "$\\log Q^2=2\\cdot2k=4k$ and $\\log(PR)=k+3k=4k$. They are equal, so $Q^2=PR$."
+          "title": "Turn products into sums",
+          "body": "Powers multiply a log and products add logs. The options become: (A) $2k$ and $2k \\cdot 3 + 3k \\cdot 2 = 12k$; (B) $4k$ and $k + 3k = 4k$; (C) $4k$ and $9k + k = 10k$; (D) $3k$ and $2k + 4k = 6k$."
+        },
+        {
+          "title": "Answer",
+          "body": "Only (B) is equal on both sides: $Q^2 = PR$."
         }
       ],
       "answer": {
@@ -101,12 +109,16 @@
       ],
       "steps": [
         {
-          "title": "Verb pattern",
-          "body": "\"Contemplate\" works like *consider*: you contemplate **doing** something."
+          "title": "Grammar rule",
+          "body": "*Contemplate* is followed by the *-ing* form of a verb, like *consider*: \"contemplate doing something\"."
         },
         {
-          "title": "Complete",
+          "title": "Fill the blank",
           "body": "\"I contemplated **visiting** Singapore for my vacation but decided against it.\""
+        },
+        {
+          "title": "Rule out the others",
+          "body": "\"Contemplated to visit\" and \"contemplated for a visit\" are not correct. \"Having to visit\" would mean being forced to go, which does not fit a vacation. Option (C)."
         }
       ],
       "answer": {
@@ -148,12 +160,16 @@
       ],
       "steps": [
         {
-          "title": "Sense of the list",
-          "body": "A strong impression cannot come from being understated, tentative or ___. All three must describe a low-key, hesitant manner."
+          "title": "Read the list",
+          "body": "\"Understated, tentative or ___\" lists ways that do **not** make a strong impression. The missing word must be similar to the first two."
         },
         {
-          "title": "Pick",
-          "body": "*Restrained* (holding back, controlled) fits the list."
+          "title": "Test the options",
+          "body": "*Restrained* means held back: it fits. *Hyperbolic* means exaggerated and *argumentative* means ready to argue: both are the opposite of quiet. *Indifferent* means not caring, which is a different idea."
+        },
+        {
+          "title": "Answer",
+          "body": "Option (B)."
         }
       ],
       "answer": {
@@ -188,24 +204,28 @@
       "verification": "Only (B) shares the \"holding back\" sense of the other two words."
     },
     "cse-2011-ga-60": {
-      "approach": "Amalgamate means to combine several things into one. Its opposite is to divide one whole into parts.",
+      "approach": "Fix the meaning of the word first, remove the options that mean the same, then choose the closest opposite among what is left.",
       "concepts": [
         "Antonyms"
       ],
       "steps": [
         {
           "title": "Meaning",
-          "body": "*Amalgamate* means to merge or unite into a single whole (for example, two companies amalgamate)."
+          "body": "*Amalgamate* means to combine or unite different things into one: \"the two companies were amalgamated\"."
         },
         {
-          "title": "Opposite",
-          "body": "Breaking one whole into parts is to **split** it. A split is the direct reversal of an amalgamation."
+          "title": "Remove the similar words",
+          "body": "*Merge* is a synonym. *Collect* (bring together) also points the same way."
+        },
+        {
+          "title": "Split or separate",
+          "body": "Both remaining words point the other way. *Split* means breaking one thing, often suddenly, into pieces. *Separate* means moving apart things that were joined or mixed, which directly undoes \"combine different things\". The official key is **separate**."
         }
       ],
       "answer": {
-        "value": "split",
+        "value": "separate — option **(D)**",
         "choice": [
-          "B"
+          "D"
         ],
         "matchesKey": true
       },
@@ -213,28 +233,28 @@
         {
           "option": "A",
           "correct": false,
-          "reason": "Merge is a synonym."
+          "reason": "A synonym of *amalgamate*."
         },
         {
           "option": "B",
-          "correct": true,
-          "reason": "Split reverses the action: one whole is divided into parts."
+          "correct": false,
+          "reason": "Close, but *split* is about breaking a single thing into pieces; the official key does not take it."
         },
         {
           "option": "C",
           "correct": false,
-          "reason": "Collect is close to a synonym (bring together)."
+          "reason": "Bringing things together: near in meaning, not opposite."
         },
         {
           "option": "D",
-          "correct": false,
-          "reason": "Separate is close, but it mainly means keeping apart things that were together. Split is the exact counter-action to merging into one, and it is the accepted key."
+          "correct": true,
+          "reason": "Correct (official key): *amalgamate* joins different things, *separate* takes them apart again."
         }
       ],
       "pitfalls": [
-        "Choosing \"separate\": both B and D are near-opposites, but GATE's key is \"split\"."
+        "*Split* is a near-opposite too. When two options fit, prefer the word used for the same kind of object: different things joined, different things separated."
       ],
-      "verification": "Pairing check: the opposite of a company amalgamating is the company splitting."
+      "verification": "Swap test: \"The two units were amalgamated in 2005 and separated again in 2010\" reads as a clean reversal."
     },
     "cse-2011-ga-61": {
       "approach": "A unit on bereavement teaches students how to cope with grief and loss. Pick the topic that is about something other than coping.",
@@ -244,12 +264,20 @@
       ],
       "steps": [
         {
-          "title": "Scope of the unit",
-          "body": "The passage is about dealing with bereavement and grief. That means expressing sympathy, understanding grief and supporting others."
+          "title": "What the unit is about",
+          "body": "How to deal with **grief** after a loss."
         },
         {
-          "title": "Odd one out",
-          "body": "The leading causes of death are a medical or statistical topic. They do not help anyone deal with grief, so this topic would not be in the unit."
+          "title": "Topics that fit",
+          "body": "Writing a letter of condolence, the emotional stages of healing, and helping a friend who grieves."
+        },
+        {
+          "title": "The one that does not",
+          "body": "The leading causes of death are medical facts. They do not help anybody with grief."
+        },
+        {
+          "title": "Answer",
+          "body": "Option (C)."
         }
       ],
       "answer": {
@@ -292,12 +320,16 @@
       "given": "| Microbe | Potency (x) | mg to destroy half body mass (y) | Diameter d (mm) |\n|---|---|---|---|\n| P | 0.4 | 800 | 50 |\n| Q | 0.5 | 600 | 40 |\n| R | 0.4 | 300 | 30 |\n| S | 0.8 | 200 | 20 |",
       "steps": [
         {
-          "title": "Danger index",
-          "body": "Danger $\\propto \\dfrac{x\\cdot d^2}{y}$, since area $\\propto d^2$ and toxicity $\\propto 1/y$."
+          "title": "Set up the danger",
+          "body": "It grows with toxicity, potency and growth. A smaller dose that kills half means **more** toxic, so we divide by it. Growth is the area, and it goes with the square of the diameter."
         },
         {
-          "title": "Compute",
-          "body": "- P: $0.4\\times2500/800=1000/800=1.25$\n- Q: $0.5\\times1600/600=800/600\\approx1.33$\n- R: $0.4\\times900/300=360/300=1.2$\n- S: $0.8\\times400/200=320/200=1.6$\n\nS is the most dangerous."
+          "title": "Compute potency × diameter² / dose",
+          "body": "P: $\\frac{0.4 \\times 2500}{800} = 1.25$. Q: $\\frac{0.5 \\times 1600}{600} = 1.33$. R: $\\frac{0.4 \\times 900}{300} = 1.2$. S: $\\frac{0.8 \\times 400}{200} = 1.6$."
+        },
+        {
+          "title": "Answer",
+          "body": "S is the most dangerous: option (D). The factor $\\frac\\pi4$ of the area is the same for all and can be left out."
         }
       ],
       "answer": {
@@ -343,12 +375,20 @@
       ],
       "steps": [
         {
-          "title": "Differentiate",
-          "body": "$C'(q)=4-\\dfrac{100}{q^2}=0 \\Rightarrow q^2=25 \\Rightarrow q=5$. Also $C''(q)=200/q^3>0$, so this is a minimum."
+          "title": "Write the total cost",
+          "body": "$C(q) = 4q + \\dfrac{100}{q}$."
         },
         {
-          "title": "Check",
-          "body": "$C(5)=20+20=40$. Neighbours: $C(4)=16+25=41$ and $C(6)=24+16.67=40.67$. So $q=5$ is the minimum."
+          "title": "Find the turning point",
+          "body": "$C'(q) = 4 - \\dfrac{100}{q^2} = 0$, so $q^2 = 25$ and $q = 5$."
+        },
+        {
+          "title": "Check it is a minimum",
+          "body": "$C(5) = 20 + 20 = 40$, while $C(4) = 16 + 25 = 41$ and $C(6) \\approx 24 + 16.67 = 40.67$."
+        },
+        {
+          "title": "Answer",
+          "body": "$5$ units, option (A)."
         }
       ],
       "answer": {
@@ -441,12 +481,20 @@
       ],
       "steps": [
         {
-          "title": "Fraction kept per step",
-          "body": "Removing 1 L of the uniform mixture removes $1/10$ of the spirit present, so $0.9$ of it remains each time."
+          "title": "One replacement",
+          "body": "Taking $1$ litre out of $10$ removes $\\frac{1}{10}$ of the spirit that is there. So $0.9$ of it stays."
         },
         {
-          "title": "Three replacements",
-          "body": "The process happens 3 times in total (first, again, and one more time):\n\n$10\\times0.9^3=10\\times0.729=7.29$ litres."
+          "title": "How many times",
+          "body": "First, \"again\", and \"one more time\": $3$ replacements."
+        },
+        {
+          "title": "Compute",
+          "body": "$10 \\times 0.9^3 = 10 \\times 0.729 = 7.29$ litres, option (D)."
+        },
+        {
+          "title": "Why not 7 litres",
+          "body": "From the second time on, the litre taken out is a mixture, with less than $1$ litre of spirit."
         }
       ],
       "answer": {
@@ -489,12 +537,16 @@
       ],
       "steps": [
         {
-          "title": "What the scanner does",
-          "body": "The lexical analyser reads the character stream and groups it into **tokens** (identifiers, keywords, literals, operators) using regular-expression patterns."
+          "title": "What the lexical analysis does",
+          "body": "It reads characters and builds tokens: names, numbers, operators and keywords."
         },
         {
-          "title": "Keywords vs identifiers",
-          "body": "A keyword such as `while` matches the same pattern as an identifier; the scanner distinguishes it by looking it up in a reserved-word table (or by a dedicated pattern) and emits a keyword token. The parser only ever sees the token class."
+          "title": "Keywords",
+          "body": "`while` looks like a name at first. The lexical analyzer finds it in a table of keywords and reports it as one."
+        },
+        {
+          "title": "Answer",
+          "body": "Option (C). The parser already receives the finished token."
         }
       ],
       "answer": {
@@ -540,12 +592,28 @@
       ],
       "steps": [
         {
-          "title": "What a layer-4 filter can see",
-          "body": "Source/destination IP, protocol field (TCP, UDP, ICMP), source/destination ports, TCP flags and direction of the packet. Rules can also be activated by time of day."
+          "title": "What the firewall sees",
+          "body": "Addresses (layer 3), the kind of protocol, and ports (layer 4). It also knows the time."
         },
         {
-          "title": "Check each rule",
-          "body": "- HTTP traffic is identifiable by port 80 — can be blocked in a time window.\n- ICMP is identified by the IP protocol field — can be blocked.\n- Incoming vs outgoing to one IP: match on source vs destination address — possible.\n- A **specific user** on a multi-user host: no header up to layer 4 carries the user identity; all users share the same host IP. **Not possible.**"
+          "title": "(A)",
+          "body": "HTTP uses port $80$. With the time added this is possible."
+        },
+        {
+          "title": "(B)",
+          "body": "ICMP stands in the IP header. Possible."
+        },
+        {
+          "title": "(C)",
+          "body": "Incoming packets have the address as the source, outgoing ones as the destination. Possible."
+        },
+        {
+          "title": "(D)",
+          "body": "All users of one computer share its address. Nothing in these headers says which user it is. **Not possible.**"
+        },
+        {
+          "title": "Answer",
+          "body": "Option (D)."
         }
       ],
       "answer": {
@@ -756,12 +824,16 @@
       ],
       "steps": [
         {
-          "title": "Mode switch ($t_1$)",
-          "body": "A trap/interrupt flips the privilege bit and saves a few registers to the kernel stack — the same process keeps running."
+          "title": "Change of mode",
+          "body": "The same process goes on, only with more rights. A few registers are saved."
         },
         {
-          "title": "Process switch ($t_2$)",
-          "body": "Requires entering kernel mode (at least one mode switch), saving the full register state into the PCB, running the scheduler, loading the next PCB, switching page tables / flushing the TLB, and returning to user mode. Hence $t_2 > t_1$."
+          "title": "Change of process",
+          "body": "First the kernel must be entered, which is already a change of mode. Then all registers are saved, the next process is chosen and loaded, and the memory tables are changed."
+        },
+        {
+          "title": "Answer",
+          "body": "$t_1 < t_2$, option (C). The first is only a part of the second."
         }
       ],
       "answer": {
@@ -861,12 +933,20 @@
       ],
       "steps": [
         {
-          "title": "Equivalent pairs",
-          "body": "- DFA = NFA (subset construction).\n- Deterministic TM = nondeterministic TM (breadth-first simulation of the computation tree).\n- Single-tape TM = multi-tape TM (encode the $k$ tapes on one tape)."
+          "title": "(A)",
+          "body": "Every NFA can be changed into a DFA. Equal."
         },
         {
-          "title": "The odd one out",
-          "body": "DPDAs accept only deterministic CFLs. $L = \\{ww^R \\mid w \\in \\{a,b\\}^*\\}$ is accepted by an NPDA (guess the middle) but by no DPDA. So DPDA $\\subsetneq$ NPDA."
+          "title": "(C) and (D)",
+          "body": "A Turing machine with one tape can imitate several tapes, and it can try all choices of a nondeterministic one. Equal."
+        },
+        {
+          "title": "(B)",
+          "body": "$ww^R$ needs a guess for the middle. The nondeterministic pushdown automaton can do this, the deterministic one cannot. Different."
+        },
+        {
+          "title": "Answer",
+          "body": "Option (B)."
         }
       ],
       "answer": {
@@ -912,12 +992,20 @@
       ],
       "steps": [
         {
-          "title": "What markup can do",
-          "body": "- Embed objects from other sites: `<img src=...>`, `<iframe src=...>`, `<object>`.\n- Auto-refresh: `<meta http-equiv=\"refresh\" content=\"30\">`.\n- Auto-redirect: `<meta http-equiv=\"refresh\" content=\"0; url=...\">`."
+          "title": "(A)",
+          "body": "`<img>` and `<iframe>` can load things from other sites. Possible."
         },
         {
-          "title": "What it cannot do",
-          "body": "Displaying the **client's** time requires reading the local clock when the page is rendered — only a client-side script (e.g. JavaScript `new Date()`) can do that. A server cannot know the client's clock either."
+          "title": "(B) and (C)",
+          "body": "`<meta http-equiv=\"refresh\" content=\"30\">` loads the page again after $30$ seconds. With an address it leads to another page. Possible."
+        },
+        {
+          "title": "(D)",
+          "body": "The time of the visitor's computer must be read while the page is shown. HTML cannot do that. It needs a script."
+        },
+        {
+          "title": "Answer",
+          "body": "Option (D)."
         }
       ],
       "answer": {
@@ -962,12 +1050,20 @@
       ],
       "steps": [
         {
-          "title": "What belongs in an SRS",
-          "body": "Functional requirements, non-functional requirements (performance, security, reliability), and goals of implementation/constraints that guide the developers."
+          "title": "Purpose of an SRS",
+          "body": "It tells **what** the system must do and how well."
+        },
+        {
+          "title": "What belongs there",
+          "body": "Functions, qualities such as speed and safety, and goals of the implementation."
         },
         {
           "title": "What does not",
-          "body": "Algorithms describe *how* a requirement is realised. Fixing them in the SRS over-specifies the system and belongs to the design document."
+          "body": "Algorithms tell **how** the work is done. They are chosen later, in the design."
+        },
+        {
+          "title": "Answer",
+          "body": "Option (D)."
         }
       ],
       "answer": {
@@ -1012,12 +1108,16 @@
       ],
       "steps": [
         {
-          "title": "Rank by urgency",
-          "body": "- CPU temperature: a critical machine-check-type event; delay could damage hardware or crash the system.\n- Hard disk: fast device, completion should be served soon to keep the disk busy.\n- Keyboard and mouse: slow human-input devices; a few milliseconds of delay is unnoticeable."
+          "title": "Ask what happens if we wait",
+          "body": "Mouse, keyboard: a few milliseconds are not noticed. Hard disk: the work gets a little slower."
         },
         {
-          "title": "Highest priority",
-          "body": "The temperature sensor interrupt must pre-empt the others."
+          "title": "CPU temperature",
+          "body": "If it is ignored, the processor may be damaged or the system may crash."
+        },
+        {
+          "title": "Answer",
+          "body": "The temperature sensor gets the highest priority: option (D)."
         }
       ],
       "answer": {
@@ -1063,12 +1163,28 @@
       ],
       "steps": [
         {
-          "title": "BankAccount_Num",
-          "body": "Accounts can be **joint**, so two students may both store the same account as their primary account. Duplicate values are possible ⇒ it is not a key. Statement (A) is incorrect."
+          "title": "What a candidate key needs",
+          "body": "No two students may have the same value."
         },
         {
-          "title": "Other options",
-          "body": "- Registration_Num is unique per student ⇒ can be the primary key.\n- UID is unique for every citizen; if all students are from one country it identifies each student ⇒ candidate key.\n- Any superset of a superkey is a superkey, so $S \\cup \\{UID\\}$ is a superkey."
+          "title": "(A)",
+          "body": "Two students can have a **joint** account and both give its number. So it is no key, and the statement is wrong."
+        },
+        {
+          "title": "(B)",
+          "body": "The registration number is different for each student. Right."
+        },
+        {
+          "title": "(C)",
+          "body": "The UID is unique in a country. Right."
+        },
+        {
+          "title": "(D)",
+          "body": "If a superkey gets one more attribute, it is still a superkey. Right."
+        },
+        {
+          "title": "Answer",
+          "body": "Option (A)."
         }
       ],
       "answer": {
@@ -1325,12 +1441,20 @@
       ],
       "steps": [
         {
-          "title": "Per-thread state",
-          "body": "Thread ID, register set (PC, SP, general registers), a separate stack, state/priority and accounting information."
+          "title": "Kept for each thread",
+          "body": "Its registers and program counter, its own stack, its state and scheduling data."
         },
         {
-          "title": "Shared (per-process) state",
-          "body": "Code, data, heap, open files and the **virtual-memory state** (page tables). Hence the OS does not maintain VM state per thread."
+          "title": "Shared by all threads of the process",
+          "body": "Code, data, heap, open files and the address space with its page tables."
+        },
+        {
+          "title": "Test the options",
+          "body": "(A) and (D) say \"only\", but the thread also needs the other things. (B) is false, because each thread has its own stack. (C) is true: virtual memory belongs to the process."
+        },
+        {
+          "title": "Answer",
+          "body": "Option (C)."
         }
       ],
       "answer": {
@@ -1376,12 +1500,16 @@
       ],
       "steps": [
         {
-          "title": "$K_4$",
-          "body": "Move one diagonal outside the square: the drawing has no crossings. Check: $e = 6 \\le 3v - 6 = 6$. Planar."
+          "title": "The graph K4",
+          "body": "Four vertices, all joined. Draw a square with one diagonal inside and the other one outside. No lines cross, so it is planar."
         },
         {
-          "title": "$Q_3$",
-          "body": "Draw the cube as a small square inside a larger square with the four corners joined (no crossings). Check with Euler: $v = 8$, $e = 12$, $f = e - v + 2 = 6$ faces, each a 4-cycle: $4f = 24 = 2e$. Planar."
+          "title": "The graph Q3",
+          "body": "This is the graph of a cube. Draw a small square inside a large one and join the corners. No lines cross, so it is planar."
+        },
+        {
+          "title": "Answer",
+          "body": "Both are planar: option (B)."
         }
       ],
       "answer": {
@@ -1426,12 +1554,16 @@
       ],
       "steps": [
         {
-          "title": "Identify R",
-          "body": "$$R = E[X^2] - (E[X])^2 = E[(X - \\mu)^2] = \\operatorname{Var}(X)$$"
+          "title": "Recognise R",
+          "body": "$E[X^2] - (E[X])^2$ is the variance of $X$, which is also $E[(X - \\mu)^2]$ with $\\mu = E[X]$."
         },
         {
-          "title": "Sign",
-          "body": "$(X-\\mu)^2 \\ge 0$ always, so $R \\ge 0$. $R = 0$ exactly when $X$ is constant (almost surely), so strict $R > 0$ is not guaranteed."
+          "title": "Its sign",
+          "body": "A square is never negative, so its average is never negative: $R \\ge 0$."
+        },
+        {
+          "title": "Can it be 0?",
+          "body": "Yes, when $X$ always takes the same value. So $R > 0$ is not always true, and the answer is (C)."
         }
       ],
       "answer": {
@@ -1477,12 +1609,20 @@
       ],
       "steps": [
         {
-          "title": "Sufficient",
-          "body": "Each token class is a regular language (e.g. identifiers $[A{-}Za{-}z\\_][A{-}Za{-}z0{-}9\\_]^*$), and a finite union of regular languages is regular. Scanner generators (lex) build a DFA."
+          "title": "What the lexical analysis does",
+          "body": "It cuts the text into tokens: names, numbers, keywords, operators."
         },
         {
-          "title": "Necessary",
-          "body": "Something weaker than an FA cannot recognise even these simple patterns, while stack/tape power (PDA, TM) is not needed — matching nested structure is the parser's job."
+          "title": "What they look like",
+          "body": "Each kind of token can be described by a regular expression. A name, for example, is a letter followed by letters and digits."
+        },
+        {
+          "title": "The right machine",
+          "body": "Regular expressions and finite automata are equally strong. More is not needed: brackets that must fit together are the work of the parser."
+        },
+        {
+          "title": "Answer",
+          "body": "Option (A)."
         }
       ],
       "answer": {
@@ -1528,12 +1668,20 @@
       "given": "| Quantity | Value |\n|---|---|\n| Memory access time | 20 ns |\n| Page fault service time | 10 ms $= 10^7$ ns |\n| Fault rate $p$ | $1/10^6$ |",
       "steps": [
         {
-          "title": "Formula",
-          "body": "$$\\text{EAT} = (1-p)\\,t_m + p\\,(t_{pf}) \\approx t_m + p\\,t_{pf}$$"
+          "title": "Use one unit",
+          "body": "$10$ ms $= 10^7$ ns."
         },
         {
-          "title": "Substitute",
-          "body": "$$p\\,t_{pf} = \\frac{10^7 \\text{ ns}}{10^6} = 10 \\text{ ns}$$\n$$\\text{EAT} = 20 + 10 = 30 \\text{ ns}$$\n(Using $(1-p)\\cdot 20$ changes it by only $2\\times10^{-5}$ ns.)"
+          "title": "Extra time per access",
+          "body": "One access in $10^6$ has a fault. Spread over all accesses this is $\\dfrac{10^7}{10^6} = 10$ ns."
+        },
+        {
+          "title": "Add the normal time",
+          "body": "$20 + 10 = 30$ ns, option (B)."
+        },
+        {
+          "title": "Remark",
+          "body": "The exact formula uses $(1 - 10^{-6}) \\times 20$ for the first part, which is the same up to $0.00002$ ns."
         }
       ],
       "answer": {
@@ -1578,12 +1726,16 @@
       ],
       "steps": [
         {
-          "title": "Effective address",
-          "body": "$$EA = [R2] + 20$$ The operand is fetched from memory at $EA$ — a register value plus a constant offset."
+          "title": "How the address is made",
+          "body": "A register plus a constant: $R2 + 20$. The operand is in memory at this address."
         },
         {
-          "title": "Name the mode",
-          "body": "Register + constant offset is base/displacement (base-indexed in the options' terminology). It is not immediate (operand is in memory), not register (operand not in a register), and nothing is scaled."
+          "title": "Rule out",
+          "body": "Immediate: the operand would be in the instruction. Register: it would be in a register. Scaled: a register would be multiplied by a factor."
+        },
+        {
+          "title": "Answer",
+          "body": "Base indexed addressing: option (D). Many books call it base or displacement addressing."
         }
       ],
       "answer": {
@@ -1756,12 +1908,28 @@
       ],
       "steps": [
         {
-          "title": "Two conditions",
-          "body": "A binary max-heap must be (1) a **complete** binary tree and (2) satisfy $\\text{parent} \\ge \\text{child}$ for every edge."
+          "title": "Two things to test",
+          "body": "Each parent is at least as large as its children. And the tree is complete: all levels full, the last one filled from the left without gaps."
         },
         {
-          "title": "Test each tree",
-          "body": "- (A): order holds ($10\\ge8,6$; $8\\ge4$; $6\\ge5,2$; $5\\ge1$) but node 8 has no right child while level 3 continues under 5 — **not complete**.\n- (B): complete; $10\\ge 8,6$; $8\\ge4,5$; $6\\ge1,2$ — **valid**.\n- (C): $5 < 8$ (child) — violates order.\n- (D): root $5 < 8$ and $8 < 10$ — this is a min-heap-like layout, not a max-heap."
+          "title": "(A)",
+          "body": "The order is right, but there is a gap in the last level. Not complete."
+        },
+        {
+          "title": "(B)",
+          "body": "$10 \\ge 8, 6$, then $8 \\ge 4, 5$ and $6 \\ge 1, 2$. Complete. A heap."
+        },
+        {
+          "title": "(C)",
+          "body": "$5$ stands above $8$. Wrong order."
+        },
+        {
+          "title": "(D)",
+          "body": "The root $5$ is smaller than its child $8$. Wrong order."
+        },
+        {
+          "title": "Answer",
+          "body": "Option (B)."
         }
       ],
       "answer": {
@@ -1807,11 +1975,15 @@
       "steps": [
         {
           "title": "Complement of P",
-          "body": "$P$ is regular and regular languages are closed under complement, so $\\Sigma^*-P$ is **always** regular."
+          "body": "Regular languages stay regular under complement. So $\\Sigma^* - P$ is always regular: option (C)."
         },
         {
-          "title": "Use the example for the rest",
-          "body": "With $P=p^*q^*$, $Q=\\{p^nq^n\\}$:\n- $P\\cap Q = Q$ — not regular.\n- $P-Q=\\{p^iq^j: i\\ne j\\}$ — not regular.\n- $\\Sigma^*-Q$ — complement of a non-regular language is non-regular."
+          "title": "Test the others with the example",
+          "body": "$P = p^*q^*$ and $Q = \\{p^n q^n\\}$. $P \\cap Q = Q$, not regular."
+        },
+        {
+          "title": "(B) and (D)",
+          "body": "$P - Q$ has all $p^i q^j$ with $i \\ne j$, not regular. And if $\\Sigma^* - Q$ were regular, $Q$ would be too."
         }
       ],
       "answer": {
@@ -1856,12 +2028,24 @@
       ],
       "steps": [
         {
-          "title": "Recognise the recurrence",
-          "body": "$L_i$ depends only on $L_{i+1}$, which is stored and reused. Solving subproblems from $i=n-1$ down to $0$ and reusing them is **dynamic programming**."
+          "title": "What the algorithm does",
+          "body": "It works out $L_i$ from $L_{i+1}$, which was stored before. Then it takes the largest one."
         },
         {
-          "title": "Complexity",
-          "body": "One pass computing $L_i$ plus one pass for the max: $O(n)$ — linear. There is no bounding/pruning (branch and bound) and no splitting into independent halves (divide and conquer)."
+          "title": "What this is",
+          "body": "Results of smaller problems are stored and used again: dynamic programming."
+        },
+        {
+          "title": "Time",
+          "body": "One pass to compute and one to find the maximum: $O(n)$. So (C) is wrong."
+        },
+        {
+          "title": "The others",
+          "body": "Nothing is cut off as in branch and bound, and the array is not divided into halves."
+        },
+        {
+          "title": "Answer",
+          "body": "Option (A)."
         }
       ],
       "answer": {
@@ -1906,12 +2090,24 @@
       ],
       "steps": [
         {
-          "title": "Classify each language",
-          "body": "- $L_1=0^*1^*$: regular.\n- $L_2=\\{0^n1^n\\}$: context-free (PDA pushes 0s, pops on 1s), not regular.\n- $L_3=\\{0^n1^n0^n\\}$: needs two equalities; by the CFL pumping lemma a pumped window of length $\\le p$ touches at most two of the three blocks, unbalancing them — **not context-free**, but decidable by a TM."
+          "title": "Language L1",
+          "body": "$0^* 1^*$: regular. So (B) is true."
         },
         {
-          "title": "Check the statements",
-          "body": "(A) true (regular ⊂ CFL), (B) true, (D) true (TM recognises every CSL). (C) is false because of $L_3$."
+          "title": "Language L2",
+          "body": "Equal numbers of $0$ and $1$: context-free with a stack. So (A) is true."
+        },
+        {
+          "title": "Language L3",
+          "body": "Three equal numbers. A stack can compare only two, and then it is empty. Not context-free."
+        },
+        {
+          "title": "Turing machine",
+          "body": "It can recognize all three. So (D) is true."
+        },
+        {
+          "title": "Answer",
+          "body": "(C) is not true."
         }
       ],
       "answer": {
@@ -2066,12 +2262,20 @@
       ],
       "steps": [
         {
-          "title": "Inorder fixes positions",
-          "body": "Traverse the unlabeled tree in-order: this gives a fixed sequence of the $n$ nodes $v_1,\\ldots,v_n$."
+          "title": "The shape is fixed",
+          "body": "Only the labels must be put in. Walk through the tree in-order: this gives a fixed order of its $n$ places."
         },
         {
-          "title": "Assign sorted keys",
-          "body": "The tree is a BST iff in-order yields sorted keys, so $v_k$ must receive the $k$-th smallest element. Exactly **one** way."
+          "title": "What a search tree needs",
+          "body": "In-order must give the elements in increasing order."
+        },
+        {
+          "title": "So there is no choice",
+          "body": "The first place gets the smallest element, the second place the next one, and so on. There is exactly **one** way: option (B)."
+        },
+        {
+          "title": "Remark",
+          "body": "Option (D), the Catalan number, counts the different shapes."
         }
       ],
       "answer": {
@@ -2117,12 +2321,16 @@
       "given": "$P(x) = \\neg(x = 1) \\wedge \\forall y\\, (\\exists z\\, (x = y * z) \\Rightarrow (y = x) \\vee (y = 1))$ over positive integers.",
       "steps": [
         {
-          "title": "Translate",
-          "body": "$x \\ne 1$, and every divisor $y$ of $x$ is $x$ or 1: the definition of a prime."
+          "title": "Read the inner part",
+          "body": "$\\exists z\\,(x = y * z)$ says that $y$ divides $x$."
         },
         {
-          "title": "Test",
-          "body": "$P(1)$ = F; $P(7)$ = T; $P(6)$ = F (divisor 2)."
+          "title": "Read the whole predicate",
+          "body": "$x$ is not $1$, and every $y$ that divides $x$ is either $x$ or $1$. That is the definition of a **prime number**, option (A)."
+        },
+        {
+          "title": "Test it",
+          "body": "$P(1)$ is false because of the first part. $P(7)$ is true: only $1$ and $7$ divide it. $P(6)$ is false, since $2$ divides $6$ but is neither $6$ nor $1$. So (B) and (C) are wrong."
         }
       ],
       "answer": {
@@ -2168,12 +2376,16 @@
       ],
       "steps": [
         {
-          "title": "Simplify",
-          "body": "$\\cos x+i\\sin x=e^{ix}$, $\\cos x-i\\sin x=e^{-ix}$, so the integrand is $e^{2ix}$."
+          "title": "Use Euler's formula",
+          "body": "$\\cos x + i\\sin x = e^{ix}$ and $\\cos x - i\\sin x = e^{-ix}$. Their quotient is $e^{2ix}$."
         },
         {
           "title": "Integrate",
-          "body": "$$\\int_0^{\\pi/2}e^{2ix}dx=\\left[\\frac{e^{2ix}}{2i}\\right]_0^{\\pi/2}=\\frac{e^{i\\pi}-1}{2i}=\\frac{-1-1}{2i}=\\frac{-1}{i}=i$$"
+          "body": "$$\\int_0^{\\pi/2} e^{2ix}\\,dx = \\left[\\frac{e^{2ix}}{2i}\\right]_0^{\\pi/2} = \\frac{e^{i\\pi} - 1}{2i}$$"
+        },
+        {
+          "title": "Evaluate",
+          "body": "$e^{i\\pi} = -1$, so it is $\\dfrac{-2}{2i} = -\\dfrac1i = i$, option (D). (Since $i \\cdot i = -1$, $\\frac1i = -i$.)"
         }
       ],
       "answer": {
@@ -2218,12 +2430,20 @@
       ],
       "steps": [
         {
-          "title": "List the rows",
-          "body": "| X | 1 | 2 | 3 | 4 | 5 | 6 | 7 |\n|---|---|---|---|---|---|---|---|\n| Y | 1 | 3 | 7 | 15 | 31 | 63 | 127 |"
+          "title": "First rows",
+          "body": "Start with $(1, 1)$. Each new row has $X = MX + 1$ and $Y = 2MY + 1$, so the rows are $(1,1), (2,3), (3,7), (4,15), \\dots$"
         },
         {
-          "title": "Closed form",
-          "body": "$Y_X=2Y_{X-1}+1$, $Y_1=1$ ⇒ $Y_X=2^X-1$, so $Y_7=2^7-1=127$. Exactly one row has $X=7$."
+          "title": "See the pattern",
+          "body": "$Y$ is always one less than a power of $2$: $Y = 2^X - 1$. It continues, since $2(2^X - 1) + 1 = 2^{X+1} - 1$."
+        },
+        {
+          "title": "The query",
+          "body": "It asks for $Y$ in the row with $X = 7$. $X$ grows by $1$ each time, so there is exactly one such row."
+        },
+        {
+          "title": "Answer",
+          "body": "$2^7 - 1 = 127$, option (A)."
         }
       ],
       "answer": {
@@ -2269,12 +2489,20 @@
       ],
       "steps": [
         {
-          "title": "Mean and SD",
-          "body": "$\\mu_y=\\frac1n\\sum(ax_i+b)=a\\mu_x+b$.\n$\\sigma_y^2=\\frac1n\\sum(ax_i+b-a\\mu_x-b)^2=a^2\\sigma_x^2$ ⇒ $\\sigma_y=a\\sigma_x$ (not $+b$)."
+          "title": "Mean",
+          "body": "Multiplying by $a$ and adding $b$ does the same to the mean: $\\mu_y = a\\mu_x + b$. (C) is correct."
+        },
+        {
+          "title": "Standard deviation",
+          "body": "Adding $b$ moves all values together, so the spread does not change. Multiplying by $a$ makes it $a$ times as large: $\\sigma_y = a\\sigma_x$. (D) is **incorrect**."
         },
         {
           "title": "Mode and median",
-          "body": "The map is one-to-one and increasing ($a>0$), so equal values stay equal and order is preserved: the mode and median sit at the same index positions."
+          "body": "$a$ is positive, so the order stays and equal values stay equal. The positions do not change. (A) and (B) are correct."
+        },
+        {
+          "title": "Answer",
+          "body": "Option (D)."
         }
       ],
       "answer": {
@@ -2319,12 +2547,20 @@
       ],
       "steps": [
         {
-          "title": "Sample space",
-          "body": "Ordered pairs of distinct cards: $5\\times4=20$."
+          "title": "Count all outcomes",
+          "body": "The order matters (first card, second card) and the cards are different: $5 \\times 4 = 20$ equally likely ordered pairs."
         },
         {
-          "title": "Favourable",
-          "body": "$(2,1),(3,2),(4,3),(5,4)$ — 4 pairs. Probability $=\\dfrac{4}{20}=\\dfrac15$."
+          "title": "Count the good ones",
+          "body": "The first number must be one more than the second: $(2,1), (3,2), (4,3), (5,4)$. That is $4$ pairs."
+        },
+        {
+          "title": "Probability",
+          "body": "$\\dfrac{4}{20} = \\dfrac{1}{5}$, option (A)."
+        },
+        {
+          "title": "Common slip",
+          "body": "$4/25$ would be the answer if the first card were put back, but here it is not."
         }
       ],
       "answer": {
@@ -2916,12 +3152,16 @@
       ],
       "steps": [
         {
-          "title": "Q1 — equality",
-          "body": "$A_p=c$: hashing jumps straight to the bucket (≈1 access); an ordered index needs a root-to-leaf traversal. Hashing is better."
+          "title": "Q1 asks for one value",
+          "body": "Hashing goes directly to the right bucket. An ordered index must go down the tree first. Hashing is better."
         },
         {
-          "title": "Q2 — range",
-          "body": "$c_1\\le A_p\\le c_2$: hash values are unordered, so the range cannot be located; an ordered index finds $c_1$ and scans leaves sequentially. Ordered indexing is better."
+          "title": "Q2 asks for a range",
+          "body": "Neighbouring values lie in quite different buckets, so hashing does not help. An ordered index finds the first value and then reads on. The index is better."
+        },
+        {
+          "title": "Answer",
+          "body": "Option (C)."
         }
       ],
       "answer": {
@@ -2965,12 +3205,16 @@
       ],
       "steps": [
         {
+          "title": "Look at the shape",
+          "body": "All entries below the diagonal are $0$, so the matrix is upper triangular."
+        },
+        {
           "title": "Characteristic polynomial",
-          "body": "$\\det(A-\\lambda I)=(1-\\lambda)(4-\\lambda)(3-\\lambda)$ because $A-\\lambda I$ stays upper triangular."
+          "body": "$A - \\lambda I$ is also upper triangular, so its determinant is the product of the diagonal: $(1 - \\lambda)(4 - \\lambda)(3 - \\lambda)$."
         },
         {
           "title": "Eigenvalues",
-          "body": "Setting each factor to zero: $\\lambda_1=1$, $\\lambda_2=4$, $\\lambda_3=3$."
+          "body": "Setting it to $0$ gives $1, 4, 3$: just the diagonal entries. Option (A)."
         }
       ],
       "answer": {
@@ -3069,12 +3313,20 @@
       ],
       "steps": [
         {
-          "title": "Construction",
-          "body": "States $q_0$ (start, length 0) and $r_1,\\ldots,r_n$ where $r_j$ means length $\\equiv j \\pmod n$ with length $\\ge1$ ($r_n$ accepting). $q_0\\to r_1\\to\\cdots\\to r_n\\to r_1$. Total $n+1$ states."
+          "title": "The language",
+          "body": "$n$ is fixed and $k$ varies: the words $a^n, a^{2n}, a^{3n}, \\dots$ The empty word does **not** belong to it, since $k > 0$."
         },
         {
-          "title": "Minimality",
-          "body": "$a^0,a^1,\\ldots,a^{n-1}$ are pairwise distinguishable (different residues), and $\\varepsilon$ vs $a^n$ is distinguished by suffix $\\varepsilon$ (only $a^n$ accepted). So $n+1$ classes are needed."
+          "title": "Counting modulo n",
+          "body": "This needs $n$ states in a circle."
+        },
+        {
+          "title": "One more",
+          "body": "The state after $n$ letters accepts, but the start state must not. So the start needs its own state."
+        },
+        {
+          "title": "Answer",
+          "body": "$n + 1$, option (B). With $k \\ge 0$ it would be $n$."
         }
       ],
       "answer": {
@@ -3175,12 +3427,16 @@
       ],
       "steps": [
         {
-          "title": "Rotational latency",
-          "body": "$6000$ rpm $=100$ rotations/s ⇒ one rotation $=10$ ms; average latency $=10/2=5$ ms."
+          "title": "Rotational delay",
+          "body": "$6000$ rotations per minute is $100$ per second, so one rotation takes $10$ ms. On average the disk waits half a rotation: $5$ ms."
         },
         {
-          "title": "Total",
-          "body": "Per library $10+5=15$ ms; for 100 libraries $100\\times15=1500$ ms $=1.50$ s."
+          "title": "One library",
+          "body": "Seek $10$ ms $+$ rotational delay $5$ ms $= 15$ ms. The transfer time is ignored, as the question says."
+        },
+        {
+          "title": "All libraries",
+          "body": "They are at random places, so each needs a new seek and wait: $100 \\times 15 = 1500$ ms $= 1.50$ s, option (B)."
         }
       ],
       "answer": {
@@ -3431,12 +3687,20 @@
       ],
       "steps": [
         {
-          "title": "Common attribute",
-          "body": "S has columns (Borrower, Bank_Manager) and T has columns (Bank_Manager, Loan_Amount). The only shared column is **Bank_Manager**, so rows join when their managers are equal. Each projection keeps all 3 rows, because every row has a distinct (Borrower) or (Loan_Amount) value."
+          "title": "What NATURAL JOIN compares",
+          "body": "The columns with the same name in both parts: only Bank_Manager."
         },
         {
-          "title": "Count matches per manager",
-          "body": "| Bank_Manager | rows in S | rows in T | joined rows |\n|---|---|---|---|\n| Sunderajan | 2 (Ramesh, Mahesh) | 2 (10000, 7000) | $2\\times2=4$ |\n| Ramgopal | 1 (Suresh) | 1 (5000) | $1\\times1=1$ |\n\n$\\text{count}(*)=4+1=5$."
+          "title": "Sunderajan",
+          "body": "$2$ rows in S (Ramesh, Mahesh) and $2$ in T ($10000$, $7000$). Each with each: $2 \\times 2 = 4$."
+        },
+        {
+          "title": "Ramgopal",
+          "body": "$1 \\times 1 = 1$."
+        },
+        {
+          "title": "Answer",
+          "body": "$4 + 1 = 5$, option (C). More rows than in the table: also wrong pairs appear, such as Ramesh with $7000$. The split is lossy."
         }
       ],
       "answer": {
@@ -3481,12 +3745,20 @@
       ],
       "steps": [
         {
-          "title": "Classify each test",
-          "body": "With $\\Delta=b^2-4ac$:\n\n| Test | a | $\\Delta$ | Class |\n|---|---|---|---|\n| T1 | 0 | — | (i) $a=0$ |\n| T2 | 0 | — | (i) $a=0$ |\n| T3 | 1 | $4-4=0$ | (iii) $\\Delta=0$ |\n| T4 | 4 | $144-144=0$ | (iii) $\\Delta=0$ |\n| T5 | 1 | $4+12=16>0$ | (ii) $\\Delta>0$ |\n| T6 | 1 | $1-16=-15<0$ | (iv) $\\Delta<0$ |"
+          "title": "Idea",
+          "body": "A good set tests each of the four cases exactly once."
         },
         {
-          "title": "Pick one per class",
-          "body": "T1/T2 are redundant with each other, and so are T3/T4. A non-redundant set needs one of {T1, T2}, one of {T3, T4}, plus T5 and T6. Only **T2, T4, T5, T6** has this form."
+          "title": "Sort the tests",
+          "body": "- T1 and T2: $a = 0$, case (i)\n- T3: $4 - 4 = 0$, case (iii)\n- T4: $144 - 144 = 0$, case (iii)\n- T5: $4 + 12 = 16$, positive, case (ii)\n- T6: $1 - 16 = -15$, negative, case (iv)"
+        },
+        {
+          "title": "Choose",
+          "body": "One of T1 and T2, one of T3 and T4, and T5 and T6."
+        },
+        {
+          "title": "Answer",
+          "body": "T2, T4, T5, T6: option (C)."
         }
       ],
       "answer": {
@@ -3531,12 +3803,16 @@
       ],
       "steps": [
         {
-          "title": "Unroll the recursion",
-          "body": "| call | n % 10 | next call |\n|---|---|---|\n| foo(345,10) | 5 | foo(34,10) |\n| foo(34,10) | 4 | foo(3,10) |\n| foo(3,10) | 3 | foo(0,10) |\n| foo(0,10) | returns 0 | — |"
+          "title": "What the function does",
+          "body": "`n % 10` gives the last digit and `n / 10` removes it, so `foo` adds the decimal digits of $n$."
         },
         {
-          "title": "Add the returns",
-          "body": "$5+4+3+0=12$."
+          "title": "Trace the calls",
+          "body": "`foo(345)` adds $5$ and calls `foo(34)`. That adds $4$ and calls `foo(3)`. That adds $3$ and calls `foo(0)`, which returns $0$."
+        },
+        {
+          "title": "Add",
+          "body": "$5 + 4 + 3 + 0 = 12$, option (B)."
         }
       ],
       "answer": {
@@ -3579,12 +3855,16 @@
       ],
       "steps": [
         {
-          "title": "Binary of 513",
-          "body": "$513=512+1=2^9+2^0$, so $513=(1000000001)_2$."
+          "title": "What the function does",
+          "body": "`n % r` is the last digit of $n$ in base $r$, and `n / r` removes that digit. So `foo` adds up all the digits of $n$ in base $r$."
         },
         {
-          "title": "Sum the bits",
-          "body": "Each call adds `n % 2`, the current lowest bit. The bits are 1 (at the start), eight 0s, then 1, so the result is $1+0+\\dots+0+1=2$."
+          "title": "Write 513 in base 2",
+          "body": "$513 = 512 + 1 = 2^9 + 2^0 = (1000000001)_2$."
+        },
+        {
+          "title": "Add the digits",
+          "body": "Two ones and the rest zeros: $1 + 1 = 2$, option (D)."
         }
       ],
       "answer": {
@@ -3741,15 +4021,15 @@
       "given": "| Vector | N1 | N2 | N3 | N4 | N5 |\n|---|---|---|---|---|---|\n| N2 (after link change) | 1 | 0 | 2 | 7 | 3 |\n| N4 | 8 | 7 | 2 | 0 | 4 |",
       "steps": [
         {
-          "title": "Vectors N3 receives",
-          "body": "Before the round, only the N3 entry of N2 changed (6 → 2), so N2 sends $(1,0,2,7,3)$ and N4 sends $(8,7,2,0,4)$. Both links cost 2.",
+          "title": "What N3 receives",
+          "body": "Its neighbours are N2 and N4, both now at the distance $2$. N2 sends $(1, 0, 2, 7, 3)$ and N4 sends $(8, 7, 2, 0, 4)$.",
           "scene": {
             "reveal": 10
           }
         },
         {
-          "title": "Bellman–Ford at N3",
-          "body": "| dest | via N2: $2+D_{N2}$ | via N4: $2+D_{N4}$ | min |\n|---|---|---|---|\n| N1 | $2+1=3$ | $2+8=10$ | 3 |\n| N2 | $2+0=2$ | $2+7=9$ | 2 |\n| N4 | $2+7=9$ | $2+0=2$ | 2 |\n| N5 | $2+3=5$ | $2+4=6$ | 5 |\n\nThe new vector at N3 is $(3,2,0,2,5)$.",
+          "title": "Take the better way",
+          "body": "- to N1: $2 + 1 = 3$ or $2 + 8 = 10$, so $3$\n- to N2: $2 + 0 = 2$\n- to N4: $2 + 0 = 2$\n- to N5: $2 + 3 = 5$ or $2 + 4 = 6$, so $5$",
           "scene": {
             "reveal": 15,
             "hl": [
@@ -3759,6 +4039,10 @@
               }
             ]
           }
+        },
+        {
+          "title": "Answer",
+          "body": "$(3, 2, 0, 2, 5)$, option (A)."
         }
       ],
       "answer": {
@@ -4090,8 +4374,8 @@
       ],
       "steps": [
         {
-          "title": "MST for n = 10",
-          "body": "MST edges: $v_1v_2$ (3) and $v_iv_{i+2}$ for $i=1..8$, with weights $4,6,8,10,12,14,16,18$.\n\nOdd chain: $v_1-v_3-v_5-v_7-v_9$. Even chain: $v_2-v_4-v_6-v_8-v_{10}$. The only link between the chains is $v_1v_2$.",
+          "title": "The spanning tree for n = 10",
+          "body": "From question 54: the edge $v_1 v_2$ and all edges $v_i v_{i+2}$. The odd vertices form one chain, the even ones another, and only $v_1 v_2$ joins them.",
           "scene": {
             "edgeTones": {
               "v1>v3": "muted",
@@ -4108,8 +4392,8 @@
           }
         },
         {
-          "title": "Path v5 → v6",
-          "body": "The unique tree path is $v_5\\to v_3\\to v_1\\to v_2\\to v_4\\to v_6$:\n\n$$(5+3)+(3+1)+(1+2)+(2+4)+(4+6)=8+4+3+6+10=31.$$",
+          "title": "The path",
+          "body": "From $v_5$ down to $v_1$, over to $v_2$ and up to $v_6$: $v_5 - v_3 - v_1 - v_2 - v_4 - v_6$.",
           "scene": {
             "edgeTones": {
               "v1>v3": "warning",
@@ -4123,11 +4407,19 @@
               "v1>v2": "warning"
             },
             "tones": {
-              "v5": "accent",
-              "v6": "accent"
+              "v5": "cat1",
+              "v6": "cat1"
             },
             "caption": "Path length 31"
           }
+        },
+        {
+          "title": "Add the weights",
+          "body": "$8 + 4 + 3 + 6 + 10 = 31$."
+        },
+        {
+          "title": "Answer",
+          "body": "Option (C). The edge $v_5 v_6$ with weight $11$ exists in the graph but not in the tree."
         }
       ],
       "answer": {

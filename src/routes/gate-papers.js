@@ -2,7 +2,7 @@ const express = require("express");
 const crypto = require("crypto");
 const { get, all, run } = require("../db");
 const { requireAuthenticatedUser } = require("../middleware/auth");
-const { loadGateBank, sortPaperQuestions } = require("./gate");
+const { loadGateBank, findPaper } = require("./gate");
 const { recordAttempts } = require("../gate/attempts");
 const { gradeQuestion } = require("../gate/grade");
 const { evaluatePaper, rankAmongMembers, membersMedianTimes } = require("../gate/paper-eval");
@@ -10,7 +10,7 @@ const { sharedCache } = require("../shared-cache");
 const { parseAttemptState, gradedResponses, answerChanges } = require("../gate/attempt-state");
 
 /*
- * Past-paper attempts kept on the server (docs/redesign/04-practice-gate.md
+ * Attempts on a whole paper (past papers and our own mocks) kept on the server (docs/redesign/04-practice-gate.md
  * §3.5.9). Before this, a paper attempt lived only in the browser's
  * localStorage, so it could not resume on another device and "your best"
  * could not exist.
@@ -67,13 +67,7 @@ function userLimiter(max, windowMs) {
   };
 }
 
-function paperOf(paperId) {
-  const b = loadGateBank();
-  const paper = b.papers.find((p) => p.id === paperId);
-  if (!paper) return null;
-  const questions = sortPaperQuestions(b.questions.filter((x) => x.paper === paper.id));
-  return { paper, questions, title: `GATE ${paper.exam} ${paper.year}${paper.set ? ` Set ${paper.set}` : ""}` };
-}
+const paperOf = (paperId) => findPaper(loadGateBank(), paperId);
 
 /** Each member's best submitted score on a paper. */
 async function memberBests(paperId) {

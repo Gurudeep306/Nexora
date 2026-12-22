@@ -11,12 +11,20 @@
       ],
       "steps": [
         {
-          "title": "Start at the identifier",
-          "body": "In `int (*f)(int *);` the parentheses group `(*f)`, so **$f$ is a pointer**."
+          "title": "Start at the name",
+          "body": "In `int (*f)(int *)` the brackets around `*f` join the star to `f`. So `f` is a **pointer**."
         },
         {
-          "title": "Move right, then left",
-          "body": "To the right of `(*f)` is `(int *)`: the pointer points to a **function taking an `int *`**. To the left is `int`: that function **returns an int**."
+          "title": "Look to its right",
+          "body": "`(int *)` is a list of arguments. So `f` points to a **function** that takes an integer pointer."
+        },
+        {
+          "title": "Look to its left",
+          "body": "The function returns an `int`."
+        },
+        {
+          "title": "Answer",
+          "body": "Option (C). Without the brackets, `int *f(int *)` would be a function that returns a pointer."
         }
       ],
       "answer": {
@@ -62,12 +70,20 @@
       ],
       "steps": [
         {
-          "title": "What an ADT is",
-          "body": "An ADT specifies a set of values together with the operations on them, independent of implementation (e.g. a Stack with push, pop, top). Users may manipulate the data **only through those operations**."
+          "title": "What an ADT says",
+          "body": "Which values there are, and which operations. Not how it is built inside."
         },
         {
-          "title": "Compare with the other notions",
-          "body": "An *abstract class* is an OOP language construct that cannot be instantiated; an ADT is a specification concept and its implementations are instantiated freely. So (a) and (b) are false, and hence (d) is false."
+          "title": "Example",
+          "body": "A stack: push, pop, top. Who uses it can do nothing else with the data."
+        },
+        {
+          "title": "Compare",
+          "body": "An abstract **class** is something in object-oriented languages from which no object can be made. An abstract data **type** can be used like any other type. So (A), (B) and with them (D) are wrong."
+        },
+        {
+          "title": "Answer",
+          "body": "Option (C)."
         }
       ],
       "answer": {
@@ -114,12 +130,20 @@
       ],
       "steps": [
         {
-          "title": "Classify each paradigm",
-          "body": "Logic languages (Prolog) are based on first-order logic and Horn clauses; functional languages (Haskell, ML, Lisp) are based on $\\lambda$-calculus. Both avoid explicit control flow and mutable state."
+          "title": "Functional languages",
+          "body": "They build on the $\\lambda$-calculus. So (B) fits only them."
         },
         {
-          "title": "Common property",
-          "body": "Specifying the result rather than the step-by-step procedure is exactly the definition of **declarative** programming, so this is what they share."
+          "title": "Logic languages",
+          "body": "They build on Horn clauses, as in Prolog. So (D) fits only them."
+        },
+        {
+          "title": "What both share",
+          "body": "The program says **what** is wanted, not step by step how to get it. This is called declarative."
+        },
+        {
+          "title": "Answer",
+          "body": "Option (C). (A) is the opposite."
         }
       ],
       "answer": {
@@ -166,12 +190,20 @@
       ],
       "steps": [
         {
-          "title": "Essential features",
-          "body": "(i) Abstraction and encapsulation — objects bundle state with operations and hide the representation. (iv) Polymorphism in the presence of inheritance — a subclass object can be used where a superclass is expected, with dynamic binding. These two are required."
+          "title": "(i)",
+          "body": "Data and operations belong together, and the inside is hidden. This is the heart of objects. Essential."
         },
         {
-          "title": "Non-essential features",
-          "body": "(ii) Strict typing and (iii) type safety with a subtype rule are properties of *some* OO languages (Java, C++ partially) but not of all: Smalltalk, Python, Ruby are fully object-oriented yet dynamically typed. So they are not essential."
+          "title": "(iv)",
+          "body": "An object of a subclass can stand where the superclass is expected, and its own method is called. Essential."
+        },
+        {
+          "title": "(ii) and (iii)",
+          "body": "They speak about strict types. Smalltalk and Python are object-oriented without them. Not essential."
+        },
+        {
+          "title": "Answer",
+          "body": "(i) and (iv): option (B)."
         }
       ],
       "answer": {
@@ -216,12 +248,20 @@
       ],
       "steps": [
         {
-          "title": "Count the needed counters",
-          "body": "Scores lie in $[0,100]$; those above 50 are $51, 52, \\dots, 100$: $100-51+1 = 50$ values."
+          "title": "What must be stored",
+          "body": "One counter for each score above $50$. The scores below are not printed."
         },
         {
-          "title": "Store them",
-          "body": "Use `freq[50]`, incrementing `freq[s-51]` for each score $s>50$ and ignoring the rest. The number of students (500) is irrelevant to the array size."
+          "title": "Count the counters",
+          "body": "The scores are $51, 52, \\dots, 100$: $100 - 51 + 1 = 50$ values."
+        },
+        {
+          "title": "Use them",
+          "body": "Score $s$ goes to `freq[s - 51]`."
+        },
+        {
+          "title": "Answer",
+          "body": "An array of $50$ numbers: option (A). The number of students changes how large the counters get, not how many there are."
         }
       ],
       "answer": {
@@ -321,12 +361,20 @@
       ],
       "steps": [
         {
-          "title": "Warshall's algorithm",
-          "body": "Represent the relation by an $n\\times n$ matrix $M$. For $k=1..n$, for $i=1..n$, for $j=1..n$: $M[i][j] \\leftarrow M[i][j] \\lor (M[i][k] \\land M[k][j])$."
+          "title": "Method",
+          "body": "Warshall's algorithm works on the $n \\times n$ matrix of the relation."
         },
         {
-          "title": "Count the work",
-          "body": "Three nested loops of $n$ iterations each with $O(1)$ work: $n \\cdot n \\cdot n = n^3$, so $O(n^3)$."
+          "title": "Idea",
+          "body": "For each $k$ ask for every pair $(i, j)$: can we go from $i$ to $k$ and from $k$ to $j$? If so, mark $(i, j)$."
+        },
+        {
+          "title": "Count",
+          "body": "Three loops of $n$ rounds with constant work inside: $O(n^3)$, option (D)."
+        },
+        {
+          "title": "Why not less",
+          "body": "The result alone can have $n^2$ pairs, so (A), (B) and (C) are too small."
         }
       ],
       "answer": {
@@ -483,12 +531,16 @@
       ],
       "steps": [
         {
-          "title": "Check applicability",
-          "body": "$G$ is simple, connected and planar, so Euler's formula $v-e+f=2$ holds for any planar embedding, with $v=13$, $e=19$."
+          "title": "Choose the formula",
+          "body": "For a connected planar graph, Euler's formula says $v - e + f = 2$."
         },
         {
-          "title": "Apply Euler",
-          "body": "$f = e - v + 2 = 19 - 13 + 2 = 8$ (counting the outer face)."
+          "title": "Substitute",
+          "body": "$13 - 19 + f = 2$."
+        },
+        {
+          "title": "Solve",
+          "body": "$f = 8$, option (B). This count includes the outer face."
         }
       ],
       "answer": {
@@ -534,12 +586,20 @@
       ],
       "steps": [
         {
-          "title": "Complement relation",
-          "body": "If $C$ covers every edge, no edge has both ends outside $C$, so $V\\setminus C$ is independent; conversely the complement of an independent set is a cover. Hence the smallest cover pairs with the largest independent set."
+          "title": "Vertex cover",
+          "body": "A set of vertices that touches every edge."
         },
         {
-          "title": "Compute",
-          "body": "$\\alpha = n - \\tau = 20 - 8 = 12$. The edge count (100) is not needed."
+          "title": "What is left outside",
+          "body": "No edge can lie between two vertices outside the cover. So these vertices are an independent set. The other way round it also works."
+        },
+        {
+          "title": "Result",
+          "body": "Largest independent set $=$ number of vertices $-$ smallest cover $= 20 - 8 = 12$."
+        },
+        {
+          "title": "Answer",
+          "body": "Option (A). The number of edges is not needed."
         }
       ],
       "answer": {
@@ -584,12 +644,20 @@
       ],
       "steps": [
         {
-          "title": "CDF difference",
-          "body": "With CDF $F(t)=P(X\\le t)$: $P(a<X\\le b)=P(X\\le b)-P(X\\le a)=F(b)-F(a)$."
+          "title": "What a density gives",
+          "body": "For a continuous variable, probability is the **area** under the density curve, not its height."
         },
         {
-          "title": "Area under the pdf",
-          "body": "Since $F(t)=\\int_{-\\infty}^{t} f(x)\\,dx$, $F(b)-F(a)=\\int_a^b f(x)\\,dx$. (Whether endpoints are included does not matter for a continuous variable.)"
+          "title": "Area between a and b",
+          "body": "$P(a < X \\le b) = \\int_a^b f(x)\\,dx$, option (C)."
+        },
+        {
+          "title": "Rule out the others",
+          "body": "(B) would be right for the distribution function $F$, not for the density $f$. (D) has an extra $x$, which is used for the mean."
+        },
+        {
+          "title": "Remark",
+          "body": "One single point has probability $0$, so it does not matter whether $a$ and $b$ are included."
         }
       ],
       "answer": {
@@ -634,12 +702,20 @@
       ],
       "steps": [
         {
+          "title": "What an inverse is",
+          "body": "In this group the identity is $1$. The inverse of $a$ is the element $b$ of the set with $a \\times b \\equiv 1 \\pmod{15}$."
+        },
+        {
           "title": "Inverse of 4",
-          "body": "$4\\times4=16=15+1\\equiv1 \\pmod{15}$, so $4^{-1}=4$."
+          "body": "We need a multiple of $4$ that is one more than a multiple of $15$. $4 \\times 4 = 16 = 15 + 1$, so $4$ is its own inverse."
         },
         {
           "title": "Inverse of 7",
-          "body": "$7\\times13=91=6\\times15+1\\equiv1 \\pmod{15}$, so $7^{-1}=13$."
+          "body": "$7 \\times 13 = 91 = 6 \\times 15 + 1$, so the inverse of $7$ is $13$."
+        },
+        {
+          "title": "Answer",
+          "body": "The inverses are $4$ and $13$: option (C)."
         }
       ],
       "answer": {
@@ -1035,12 +1111,16 @@
       ],
       "steps": [
         {
-          "title": "Multiple devices",
-          "body": "All devices wire-OR onto the one INTR line. The INTA (grant) line is daisy-chained: the highest-priority requesting device keeps the grant, others pass it on. So multiple interrupting devices are possible."
+          "title": "Several devices with one line",
+          "body": "All devices use the same request line. The grant line goes from one device to the next (daisy chain). The first one that has asked keeps the grant."
         },
         {
-          "title": "Vectored",
-          "body": "The device that captures the grant places its interrupt vector (or ID) on the data bus, so the CPU can jump to the right handler: vectored interrupts are possible too."
+          "title": "Vectored interrupts",
+          "body": "The device that has the grant puts its number on the data bus. The CPU uses it to find the right routine."
+        },
+        {
+          "title": "Answer",
+          "body": "Both are possible: option (C)."
         }
       ],
       "answer": {
@@ -1086,12 +1166,20 @@
       ],
       "steps": [
         {
-          "title": "No privileged instruction",
-          "body": "There is no special I/O instruction to mark as privileged; I/O is done with loads/stores to device addresses."
+          "title": "The usual protection",
+          "body": "I/O instructions are privileged. With memory mapped I/O there are none: a device is used with a normal load or store."
         },
         {
-          "title": "How protection happens",
-          "body": "The OS sets up page tables / segment limits so that user processes have no mapping for the I/O address range; only kernel routines can access it. Thus protection is ensured by operating-system routines (using the memory-management hardware)."
+          "title": "What now?",
+          "body": "The addresses of the devices must be kept away from user programs. The operating system does this: it sets up the memory protection so that only its own routines reach them."
+        },
+        {
+          "title": "Answer",
+          "body": "Option (A)."
+        },
+        {
+          "title": "Remark",
+          "body": "The hardware checks each address, but the operating system decides what is allowed."
         }
       ],
       "answer": {
@@ -1136,12 +1224,16 @@
       ],
       "steps": [
         {
-          "title": "What swap is",
-          "body": "Swap space is a raw disk partition or file reserved by the OS as backing store for virtual memory; it holds no ordinary files."
+          "title": "What swap space is",
+          "body": "A part of the disk that serves as an extension of main memory."
         },
         {
-          "title": "Purpose",
-          "body": "When RAM is short, the OS writes out pages (or an entire process image) of inactive processes to swap space, and reads them back on demand. So swap holds **process data**."
+          "title": "How it is used",
+          "body": "When memory gets short, pages of processes are written there. They are brought back when needed."
+        },
+        {
+          "title": "Answer",
+          "body": "Process data: option (B). Web pages, the super-block and drivers are kept elsewhere on the disk."
         }
       ],
       "answer": {
@@ -1184,12 +1276,20 @@
       ],
       "steps": [
         {
-          "title": "What limits performance",
-          "body": "In a virtual-memory system, a page fault costs a disk access (milliseconds), versus nanoseconds for a RAM access, so the fault rate dominates effective access time."
+          "title": "What is slow",
+          "body": "A page fault. The page must be read from the disk, which takes milliseconds."
         },
         {
-          "title": "Effect of more frames",
-          "body": "Physical frames increase, so more pages stay resident and the page-fault rate falls. Each avoided fault saves milliseconds of disk I/O — this is the main performance gain."
+          "title": "What more RAM does",
+          "body": "More pages fit in memory at the same time, so there are fewer page faults."
+        },
+        {
+          "title": "The others",
+          "body": "Virtual memory does not depend on the RAM. Larger RAMs are not faster. Segmentation faults are errors in a program."
+        },
+        {
+          "title": "Answer",
+          "body": "Option (C)."
         }
       ],
       "answer": {
@@ -1232,12 +1332,16 @@
       ],
       "steps": [
         {
-          "title": "Who routes",
-          "body": "Routers forward each IP datagram independently using their current tables; they do not know about TCP connections. TCP is connection-oriented only end-to-end (in the hosts)."
+          "title": "Who chooses the path?",
+          "body": "The routers. They look only at the IP header and handle every packet by itself."
         },
         {
-          "title": "Consequence",
-          "body": "Segments of one TCP session and datagrams of one UDP flow may follow different routes; TCP reorders them at the receiver using sequence numbers."
+          "title": "Do they know about TCP?",
+          "body": "No. A TCP connection exists only in the two end hosts. So packets of TCP and of UDP may both take different paths."
+        },
+        {
+          "title": "Answer",
+          "body": "TCP and UDP: option (B). TCP puts the segments back in order at the receiver."
         }
       ],
       "answer": {
@@ -1282,12 +1386,20 @@
       ],
       "steps": [
         {
-          "title": "What ARP resolves",
-          "body": "A host knows the next-hop **IP address** but must put a **MAC address** into the Ethernet frame. It broadcasts \"Who has IP $x$?\" and the owner replies with its MAC address."
+          "title": "What a host knows",
+          "body": "The IP address of the next machine. But an Ethernet frame needs a MAC address."
         },
         {
-          "title": "Direction of the mapping",
-          "body": "IP $\\to$ MAC. The reverse direction (MAC $\\to$ IP) is RARP/BOOTP/DHCP; name $\\to$ IP is DNS."
+          "title": "What ARP does",
+          "body": "It asks everybody on the local network: \"Who has this IP address?\" The owner answers with its MAC address."
+        },
+        {
+          "title": "Answer",
+          "body": "From the IP address to the MAC address: option (D)."
+        },
+        {
+          "title": "Do not confuse",
+          "body": "Option (C) is the other direction, which was the job of RARP."
         }
       ],
       "answer": {
@@ -1333,12 +1445,20 @@
       ],
       "steps": [
         {
-          "title": "Constraint",
-          "body": "With send window $W_s$ and receive window $W_r$, selective repeat needs $W_s + W_r \\le 2^n$, otherwise a retransmitted old frame can be mistaken for a new one. With $W_s = W_r = W$: $2W \\le 2^n \\Rightarrow W \\le 2^{n-1}$."
+          "title": "The danger",
+          "body": "All acknowledgements are lost. The sender sends the old frames again, but the receiver already waits for new ones. The numbers of old and new frames must not overlap."
+        },
+        {
+          "title": "Rule",
+          "body": "Window of the sender plus window of the receiver is at most $2^n$. Both are equal here, so each is at most $2^{n-1}$."
+        },
+        {
+          "title": "Answer",
+          "body": "Option (B)."
         },
         {
           "title": "Example",
-          "body": "$n = 3$: 8 sequence numbers, window $\\le 4$. With window 5, if all ACKs of frames 0–4 are lost, the receiver now expects 5,6,7,0,1 and would accept the retransmitted old frame 0 as new."
+          "body": "$n = 3$: $8$ numbers, window $4$. After the frames $0$ to $3$ the receiver waits for $4$ to $7$: no overlap. With window $5$ it would wait for $5, 6, 7, 0, 1$ and take the old $0$ for a new one."
         }
       ],
       "answer": {
@@ -1383,12 +1503,20 @@
       ],
       "steps": [
         {
-          "title": "Problem with cycles",
-          "body": "A broadcast or unknown-destination frame is forwarded on every port; in a cyclic topology copies come back and are forwarded again (broadcast storm), and address-learning tables oscillate."
+          "title": "The danger",
+          "body": "Several paths between two LANs form a circle. A frame that is sent out on all ports comes back and is sent out again, without end."
         },
         {
-          "title": "What the spanning tree does",
-          "body": "Bridges elect a root and keep only the ports on a spanning tree of the LAN graph active. A tree has exactly one path between any two LANs, so loops are impossible."
+          "title": "What the tree does",
+          "body": "The bridges switch off some ports until exactly one path is left between any two LANs. There are no circles any more."
+        },
+        {
+          "title": "The others",
+          "body": "The paths are not always the shortest ones. A second bridge helps with failures, but this is not the reason for the **tree**."
+        },
+        {
+          "title": "Answer",
+          "body": "Option (B)."
         }
       ],
       "answer": {
@@ -1431,12 +1559,16 @@
       ],
       "steps": [
         {
-          "title": "Bits needed",
-          "body": "$2^6 = 64$, so 6 bits are borrowed. Class B has a 16-bit network part, giving a $/22$ prefix."
+          "title": "Bits to borrow",
+          "body": "$64 = 2^6$ subnets need $6$ bits, taken from the host part."
         },
         {
-          "title": "Third octet",
-          "body": "Six leading 1s in the third octet: $11111100_2 = 128+64+32+16+8+4 = 252$. Mask $=$ 255.255.252.0."
+          "title": "Length of the mask",
+          "body": "A class B network has $16$ network bits, so the mask has $16 + 6 = 22$ ones."
+        },
+        {
+          "title": "Write it",
+          "body": "The third octet has six ones: $11111100_2 = 252$. The mask is $255.255.252.0$, option (D)."
         }
       ],
       "answer": {
@@ -1482,12 +1614,20 @@
       ],
       "steps": [
         {
-          "title": "Cost model",
-          "body": "Disk I/O is done one block at a time and dominates the cost. A BST node holds 1 key, so a search touches about $\\log_2 N$ blocks."
+          "title": "What costs time",
+          "body": "Reading from the disk. A disk always gives a whole block, never a single key."
         },
         {
-          "title": "Why B+-trees win",
-          "body": "A B+-tree node fills a whole block with hundreds of keys, so height is $\\log_{m} N$ with large $m$ — e.g. $N = 10^6$, $m = 100$: 3 levels versus about 20 for a BST."
+          "title": "Binary search tree",
+          "body": "One key per node. A search in a million records needs about $20$ steps, and each may be a disk access."
+        },
+        {
+          "title": "B+ tree",
+          "body": "A node fills a whole block with, say, $100$ keys. Three levels are enough for a million records."
+        },
+        {
+          "title": "Answer",
+          "body": "The transfer in blocks: option (D). (A) is true too, but it does not say why a B+ tree is better."
         }
       ],
       "answer": {
@@ -1531,12 +1671,24 @@
       ],
       "steps": [
         {
-          "title": "Counter-example for BCNF",
-          "body": "$R(A,B,C)$ with $AB \\to C$, $C \\to B$. Key $AB$ (also $AC$). $C \\to B$ violates BCNF ($C$ not a superkey). Any BCNF decomposition splits off $(C,B)$ and $(A,C)$, which loses $AB \\to C$. So (C) is false."
+          "title": "(A)",
+          "body": "BCNF allows less than 3NF. True."
         },
         {
-          "title": "Check the rest",
-          "body": "BCNF $\\subset$ 3NF (stricter) — true. 3NF synthesis is lossless and dependency-preserving — true. Any two-attribute relation is in BCNF (every non-trivial FD has a key on the left) — true."
+          "title": "(B)",
+          "body": "The synthesis algorithm for 3NF always gives both. True."
+        },
+        {
+          "title": "(D)",
+          "body": "With only two attributes the left side of each nontrivial dependency is a key. True."
+        },
+        {
+          "title": "(C)",
+          "body": "$R(A, B, C)$ with $AB \\to C$ and $C \\to B$: every BCNF decomposition loses $AB \\to C$. So \"always\" is **false**."
+        },
+        {
+          "title": "Answer",
+          "body": "Option (C)."
         }
       ],
       "answer": {
@@ -1579,12 +1731,20 @@
       ],
       "steps": [
         {
-          "title": "Always $r \\subseteq s$",
-          "body": "For any $t = (a,b,c,d) \\in r$: $(a,b,c) \\in r_1$ and $(a,d) \\in r_2$ agree on $A$, so their join gives back $t \\in s$."
+          "title": "Nothing gets lost",
+          "body": "Take any tuple of $r$. Its two parts are in $r_1$ and $r_2$ and agree on $A$. Joining them gives the tuple back. So $r \\subseteq s$ always."
         },
         {
-          "title": "Lossy ⇒ proper subset",
-          "body": "Lossy means $s \\ne r$; combined with $r \\subseteq s$ this gives $r \\subset s$. E.g. $r = \\{(1,1,1,1),(1,2,2,2)\\}$: $s$ also contains $(1,1,1,2)$ and $(1,2,2,1)$."
+          "title": "What lossy means",
+          "body": "$s$ is not equal to $r$. So $s$ must have **extra** tuples: $r \\subset s$."
+        },
+        {
+          "title": "Answer",
+          "body": "Option (C)."
+        },
+        {
+          "title": "Example",
+          "body": "$r = \\{(1,1,1,1), (1,2,2,2)\\}$. The join also has $(1,1,1,2)$ and $(1,2,2,1)$. We lose information because we no longer know which tuples were real."
         }
       ],
       "answer": {
@@ -1764,12 +1924,20 @@
       ],
       "steps": [
         {
-          "title": "Effect of deleting Line 1",
-          "body": "At `db = foo(da);` no declaration of foo is visible, so the compiler assumes `int foo();` (implicit declaration)."
+          "title": "What Line 1 does",
+          "body": "It tells the compiler that `foo` takes and returns a `double`."
         },
         {
-          "title": "Conflict at the definition",
-          "body": "Later `double foo(double a)` is defined in the same file. Its return type `double` differs from the implicitly declared `int`, so the compiler reports **conflicting types for foo** — an error, not just a warning."
+          "title": "Without it",
+          "body": "When the compiler sees `foo(da)`, it knows nothing about `foo`. In older C it then assumes that `foo` returns an `int`."
+        },
+        {
+          "title": "The conflict",
+          "body": "Later it finds `double foo(double a)`. This does not agree with `int`, so it reports conflicting types: an **error**."
+        },
+        {
+          "title": "Answer",
+          "body": "Option (D). (In modern C a call without a declaration is an error by itself.)"
         }
       ],
       "answer": {
@@ -1815,12 +1983,16 @@
       ],
       "steps": [
         {
-          "title": "Inorder = sorted",
-          "body": "In a BST, left subtree < root < right subtree at every node, so inorder visits keys in ascending order. Sorting the 12 keys: 9, 10, 15, 22, 23, 25, 27, 29, 40, 50, 60, 95."
+          "title": "The short way",
+          "body": "In a binary search tree inorder always gives the keys in rising order. So we only have to sort them."
         },
         {
-          "title": "Tree from the postorder (check)",
-          "body": "Last key 29 is the root; keys < 29 (10,9,23,22,27,25,15) form the left subtree with root 15, keys > 29 (50,95,60,40) the right with root 40. Recursing gives the tree shown, whose inorder is the sorted list.",
+          "title": "Answer",
+          "body": "$9, 10, 15, 22, 23, 25, 27, 29, 40, 50, 60, 95$: option (A). The postorder is not needed at all."
+        },
+        {
+          "title": "The tree, as a check",
+          "body": "The last key of the postorder is the root: $29$. The smaller keys are on the left with the root $15$, the larger ones on the right with the root $40$.",
           "scene": {
             "caption": "Reconstructed BST; inorder reads 9, 10, 15, 22, 23, 25, 27, 29, 40, 50, 60, 95."
           }
@@ -2114,12 +2286,20 @@
       ],
       "steps": [
         {
-          "title": "Formula",
-          "body": "$C_4 = \\frac{1}{5}\\binom{8}{4} = \\frac{70}{5} = 14$."
+          "title": "Choose the root",
+          "body": "If the root is the $i$-th smallest key, then $i - 1$ keys go left and $4 - i$ go right. Let $b(n)$ be the number of trees with $n$ keys."
         },
         {
-          "title": "Check by root choice",
-          "body": "$b(n) = \\sum_{i=1}^{n} b(i-1)\\,b(n-i)$ with $b(0)=1, b(1)=1, b(2)=2, b(3)=5$: $b(4) = 5\\cdot1 + 1\\cdot2 + 2\\cdot1 + 1\\cdot5 = 14$."
+          "title": "Small cases",
+          "body": "$b(0) = 1$, $b(1) = 1$, $b(2) = 2$, $b(3) = 5$."
+        },
+        {
+          "title": "Four keys",
+          "body": "$b(4) = b(0)b(3) + b(1)b(2) + b(2)b(1) + b(3)b(0) = 5 + 2 + 2 + 5 = 14$, option (B)."
+        },
+        {
+          "title": "Check with the formula",
+          "body": "The Catalan number $\\frac{1}{5}\\binom84 = \\frac{70}{5} = 14$."
         }
       ],
       "answer": {
@@ -2161,12 +2341,20 @@
       ],
       "steps": [
         {
-          "title": "Two counts of edges",
-          "body": "Let $L$ = leaves. Total nodes $= n + L$, so edges $= n + L - 1$. Also edges $= nk$."
+          "title": "Count the children",
+          "body": "Each of the $n$ internal nodes has $k$ children, which gives $nk$ child nodes."
         },
         {
-          "title": "Solve",
-          "body": "$n + L - 1 = nk \\Rightarrow L = nk - n + 1 = n(k-1) + 1$."
+          "title": "Count all nodes",
+          "body": "Every node except the root is a child, so there are $nk + 1$ nodes."
+        },
+        {
+          "title": "Subtract the internal nodes",
+          "body": "Leaves $= nk + 1 - n = n(k - 1) + 1$, option (C)."
+        },
+        {
+          "title": "Check",
+          "body": "$k = 2$, $n = 1$: a root with two leaves, and the formula gives $2$."
         }
       ],
       "answer": {
@@ -2208,12 +2396,20 @@
       ],
       "steps": [
         {
-          "title": "Solve the recurrence",
-          "body": "$n^{\\log_b a} = n^{\\log_2 2} = n$ and $f(n) = n$ — case 2, so $T(n) = \\Theta(n \\log n)$. (Recursion tree: $\\log_2 n$ levels each costing $n$.)"
+          "title": "Solve",
+          "body": "Each level of the recursion costs $n$, and there are about $\\log_2 n$ levels: $T(n) = \\Theta(n \\log n)$."
         },
         {
-          "title": "Test each option",
-          "body": "$n\\log n = O(n^2)$ ✓, $\\Theta(n\\log n)$ ✓, $O(n\\log n)$ ✓. But $n\\log n$ grows slower than $n^2$, so $T(n) = \\Omega(n^2)$ is **false**."
+          "title": "Test the options",
+          "body": "$n \\log n$ is at most $n^2$: (A) is true. (B) is exactly this result, and (D) follows from it."
+        },
+        {
+          "title": "The false one",
+          "body": "$\\Omega(n^2)$ would mean that $T$ grows at least as fast as $n^2$. It grows more slowly."
+        },
+        {
+          "title": "Answer",
+          "body": "Option (C)."
         }
       ],
       "answer": {
@@ -2256,12 +2452,20 @@
       ],
       "steps": [
         {
-          "title": "Count operations",
-          "body": "Build heap: $O(|V|)$. Extract-min: $|V|$ times. Decrease-key (relaxation): at most once per edge end, $O(|E|)$ times."
+          "title": "Count the operations",
+          "body": "Each vertex is taken out of the heap once: $|V|$ times. Each edge may lower a distance: $O(|E|)$ times."
         },
         {
-          "title": "Cost with a binary heap",
-          "body": "Each extract-min and decrease-key is $O(\\log|V|)$, so total $O(|V|\\log|V| + |E|\\log|V|) = O((|E|+|V|)\\log|V|)$."
+          "title": "Cost of each",
+          "body": "In a binary heap both take $O(\\log |V|)$."
+        },
+        {
+          "title": "Total",
+          "body": "$O((|E| + |V|)\\log |V|)$, option (D)."
+        },
+        {
+          "title": "Compare",
+          "body": "Option (A) belongs to a simple array and option (B) to a Fibonacci heap."
         }
       ],
       "answer": {
@@ -2475,12 +2679,16 @@
       ],
       "steps": [
         {
-          "title": "Intersection works",
-          "body": "Reflexive: $(a,a)$ in both. Symmetric: $(a,b)$ in both ⇒ $(b,a)$ in both. Transitive: $(a,b),(b,c)$ in both ⇒ $(a,c)$ in both. So $R\\cap S$ is an equivalence relation."
+          "title": "Intersection",
+          "body": "$(a, a)$ is in both. If $(a, b)$ is in both, so is $(b, a)$. If $(a, b)$ and $(b, c)$ are in both, so is $(a, c)$. So it is an equivalence relation."
         },
         {
-          "title": "Union can fail",
-          "body": "$A=\\{1,2,3\\}$, $R$ = classes $\\{1,2\\},\\{3\\}$, $S$ = classes $\\{1\\},\\{2,3\\}$. $R\\cup S$ contains $(1,2)$ and $(2,3)$ but not $(1,3)$ — not transitive."
+          "title": "Union",
+          "body": "Let $R$ put $1$ and $2$ together, and let $S$ put $2$ and $3$ together. The union has $(1, 2)$ and $(2, 3)$ but not $(1, 3)$: not transitive."
+        },
+        {
+          "title": "Answer",
+          "body": "Option (C)."
         }
       ],
       "answer": {
@@ -2522,12 +2730,20 @@
       ],
       "steps": [
         {
+          "title": "Read the composition",
+          "body": "$h(a) = f(g(a))$: first $g$ from $A$ to $B$, then $f$ from $B$ to $C$."
+        },
+        {
           "title": "f must be onto",
-          "body": "For any $c\\in C$, $h$ onto gives $a$ with $f(g(a)) = c$; so $b = g(a)$ satisfies $f(b) = c$."
+          "body": "Every $c$ in $C$ is $h(a) = f(g(a))$ for some $a$. So $f$ reaches every $c$, from the element $g(a)$."
         },
         {
           "title": "g need not be onto",
-          "body": "$A=\\{1\\}$, $B=\\{x,y\\}$, $C=\\{z\\}$; $g(1)=x$, $f(x)=f(y)=z$. Then $h(1)=z$ is onto, but $g$ misses $y$."
+          "body": "Take $A = \\{1\\}$, $B = \\{x, y\\}$, $C = \\{z\\}$ with $g(1) = x$ and $f(x) = f(y) = z$. Then $h$ is onto, but $g$ never reaches $y$."
+        },
+        {
+          "title": "Answer",
+          "body": "Option (B)."
         }
       ],
       "answer": {
@@ -2569,12 +2785,20 @@
       ],
       "steps": [
         {
-          "title": "Pigeonholes",
-          "body": "$a \\bmod 3 \\in\\{0,1,2\\}$, $b\\bmod5 \\in\\{0,\\dots,4\\}$: $15$ classes."
+          "title": "Make the classes",
+          "body": "What matters for a pair is $(a \\bmod 3,\\ b \\bmod 5)$. There are $3 \\times 5 = 15$ classes."
         },
         {
-          "title": "Minimum count",
-          "body": "15 pairs can all lie in different classes (e.g. $(i,j)$, $0\\le i<3$, $0\\le j<5$), so 15 is not enough. With $15+1 = 16$ pairs two must share a class."
+          "title": "Is 15 enough?",
+          "body": "No. We could be unlucky and choose one pair from each class, so that no two match."
+        },
+        {
+          "title": "One more",
+          "body": "With $16$ pairs and only $15$ classes, two pairs must be in the same class (pigeonhole principle)."
+        },
+        {
+          "title": "Answer",
+          "body": "$16$, option (C)."
         }
       ],
       "answer": {
@@ -2616,12 +2840,20 @@
       ],
       "steps": [
         {
-          "title": "Rule",
-          "body": "$A \\le B$: a decider for $B$ plus the reduction decides $A$. Contrapositive: $A$ undecidable ⇒ $B$ undecidable."
+          "title": "What \"A reduces to B\" gives",
+          "body": "If we could decide $B$, we could decide $A$. So $B$ is at least as hard as $A$."
         },
         {
-          "title": "Apply",
-          "body": "$P_2 \\le P_3$ with $P_2$ undecidable ⇒ $P_3$ undecidable. That is option (C)."
+          "title": "Two safe conclusions",
+          "body": "If $B$ is decidable, then $A$ is decidable. If $A$ is undecidable, then $B$ is undecidable."
+        },
+        {
+          "title": "Apply it to (C)",
+          "body": "$P_2$ reduces to $P_3$ and $P_2$ is undecidable, so $P_3$ is undecidable. True."
+        },
+        {
+          "title": "Rule out the others",
+          "body": "In (A) an easy problem reduces to $P_3$, which says nothing about $P_3$. In (B) and (D) $P_3$ reduces to an undecidable problem, and easy problems can do that too."
         }
       ],
       "answer": {
@@ -2664,12 +2896,20 @@
       ],
       "steps": [
         {
-          "title": "Closure and associativity",
-          "body": "The product of two upper-triangular matrices is upper-triangular, with diagonal entries $a a', b b', c c'$, so $(aa')(bb')(cc') = (abc)(a'b'c') \\ne 0$. Matrix multiplication is associative."
+          "title": "Closed",
+          "body": "The product of two such matrices has zeros below the diagonal again. On the diagonal stand $aa'$, $bb'$, $cc'$, and their product is not $0$."
         },
         {
-          "title": "Identity and inverses",
-          "body": "$I_3$ is in $H$ ($a=b=c=1$, $d=e=f=0$). $\\det = abc \\ne 0$, so each matrix is invertible, and the inverse of an upper-triangular matrix is upper-triangular with diagonal $1/a, 1/b, 1/c$ (product $\\ne 0$). Hence $H$ is a group."
+          "title": "Associative and identity",
+          "body": "Matrix multiplication is associative, and $I$ belongs to $H$."
+        },
+        {
+          "title": "Inverse",
+          "body": "The determinant is $abc \\ne 0$, so there is an inverse. It is again of this form, with $\\frac1a, \\frac1b, \\frac1c$ on the diagonal."
+        },
+        {
+          "title": "Answer",
+          "body": "A group: option (A)."
         }
       ],
       "answer": {
@@ -2911,12 +3151,20 @@
       ],
       "steps": [
         {
+          "title": "Characteristic equation",
+          "body": "For a $2 \\times 2$ matrix it is $\\lambda^2 - (\\text{trace})\\lambda + \\det = 0$."
+        },
+        {
           "title": "Trace and determinant",
-          "body": "$\\operatorname{tr}A = 2+5 = 7$, $\\det A = 2\\cdot5-(-1)(-4) = 10-4 = 6$."
+          "body": "Trace $= 2 + 5 = 7$. Determinant $= 2 \\cdot 5 - (-1)(-4) = 10 - 4 = 6$."
         },
         {
           "title": "Solve",
-          "body": "$\\lambda^2-7\\lambda+6=0 \\Rightarrow (\\lambda-1)(\\lambda-6)=0 \\Rightarrow \\lambda = 1, 6.$"
+          "body": "$\\lambda^2 - 7\\lambda + 6 = (\\lambda - 1)(\\lambda - 6) = 0$, so $\\lambda = 1$ and $6$: option (B)."
+        },
+        {
+          "title": "Check",
+          "body": "Their sum is $7$ and their product is $6$."
         }
       ],
       "answer": {
@@ -3019,12 +3267,16 @@
       ],
       "steps": [
         {
-          "title": "Joint probabilities",
-          "body": "$P(P)P(R\\mid P)=\\frac13\\cdot\\frac25=\\frac{2}{15}=\\frac{4}{30}$; $P(Q)P(R\\mid Q)=\\frac23\\cdot\\frac34=\\frac12=\\frac{15}{30}$."
+          "title": "Red through each box",
+          "body": "Through P: $\\frac13 \\times \\frac25 = \\frac{2}{15} = \\frac{4}{30}$. Through Q: $\\frac23 \\times \\frac34 = \\frac12 = \\frac{15}{30}$."
         },
         {
-          "title": "Total and posterior",
-          "body": "$P(R)=\\frac{4}{30}+\\frac{15}{30}=\\frac{19}{30}$, so $P(P\\mid R)=\\dfrac{4/30}{19/30}=\\dfrac{4}{19}$."
+          "title": "All ways to get red",
+          "body": "$\\frac{4}{30} + \\frac{15}{30} = \\frac{19}{30}$."
+        },
+        {
+          "title": "Bayes' theorem",
+          "body": "$P(\\text{P} \\mid \\text{red}) = \\dfrac{4/30}{19/30} = \\dfrac{4}{19}$, option (A). Option (D) is only the chance of red."
         }
       ],
       "answer": {
@@ -3066,12 +3318,20 @@
       ],
       "steps": [
         {
-          "title": "Probability they are equal",
-          "body": "Whatever the first string is, the second must match it bit by bit: $\\left(\\frac12\\right)^n = \\frac{1}{2^n}$."
+          "title": "Work with the opposite",
+          "body": "\"Not identical\" can happen in many ways, so first find the chance that the strings are identical."
         },
         {
-          "title": "Complement",
-          "body": "$P(\\text{not identical}) = 1-\\frac{1}{2^n}$."
+          "title": "Probability of identical strings",
+          "body": "Whatever the first string is, each bit of the second must match it, with probability $\\frac12$ each: $\\left(\\frac12\\right)^n = \\frac{1}{2^n}$."
+        },
+        {
+          "title": "Subtract from 1",
+          "body": "$1 - \\dfrac{1}{2^n}$, option (D)."
+        },
+        {
+          "title": "Check",
+          "body": "For $n = 1$ the two bits differ half the time, and the formula gives $\\frac12$."
         }
       ],
       "answer": {
@@ -3299,11 +3559,15 @@
       "steps": [
         {
           "title": "Finite automata",
-          "body": "Subset construction converts any NFA with $n$ states into a DFA with at most $2^n$ states accepting the same language, so $D_f = N_f$ (both = regular languages)."
+          "body": "Every NFA can be changed into a DFA. So $D_f = N_f$."
         },
         {
           "title": "Pushdown automata",
-          "body": "Every DPDA is an NPDA, so $D_p\\subseteq N_p$. The inclusion is strict: $L=\\{ww^R\\}$ is accepted by an NPDA that guesses the middle, but no DPDA accepts it (DCFLs are closed under complement while this language's behaviour needs guessing the midpoint). So $D_p\\subset N_p$."
+          "body": "$ww^R$ is accepted by a machine that guesses the middle. No deterministic one can do this. So $D_p$ is really smaller than $N_p$."
+        },
+        {
+          "title": "Answer",
+          "body": "Option (D)."
         }
       ],
       "answer": {
@@ -3346,12 +3610,24 @@
       ],
       "steps": [
         {
-          "title": "Each language is CFL",
-          "body": "$L_1 = \\{a^nb^n\\}\\cdot\\{c^m\\}$ and $L_2=\\{a^n\\}\\cdot\\{b^mc^m\\}$ — each is a concatenation of CFLs, hence CFL. So (C) is true, and (B) is true since CFLs are closed under union."
+          "title": "L1 and L2",
+          "body": "Each needs only one comparison, and one stack can do that. Both are context-free: (C) is true."
+        },
+        {
+          "title": "Union",
+          "body": "Context-free languages are closed under union: (B) is true."
         },
         {
           "title": "Intersection",
-          "body": "$L_1\\cap L_2=\\{a^nb^nc^n\\mid n>0\\}$, which is not context-free (pumping lemma), but is context-sensitive. So (D) is true and (A) is FALSE."
+          "body": "It asks for equal numbers of $a$, $b$ **and** $c$: $a^n b^n c^n$. This is not context-free, so (A) is **false**."
+        },
+        {
+          "title": "(D)",
+          "body": "$a^n b^n c^n$ is context sensitive: true."
+        },
+        {
+          "title": "Answer",
+          "body": "Option (A)."
         }
       ],
       "answer": {
@@ -3398,11 +3674,19 @@
       "steps": [
         {
           "title": "Complement of L1",
-          "body": "A total TM deciding $L_1$ with its accept/reject swapped decides $\\overline{L_1}$, so $\\overline{L_1}$ is recursive."
+          "body": "A machine for $L_1$ always stops with yes or no. Exchange the two answers, and it decides $\\overline{L_1}$. So $\\overline{L_1}$ is recursive."
+        },
+        {
+          "title": "A useful theorem",
+          "body": "If a language and its complement are both recursively enumerable, the language is recursive."
         },
         {
           "title": "Complement of L2",
-          "body": "Theorem: $L$ and $\\overline{L}$ both RE $\\Rightarrow$ $L$ recursive. Since $L_2$ is RE but not recursive, $\\overline{L_2}$ cannot be RE."
+          "body": "$L_2$ is recursively enumerable but not recursive. So $\\overline{L_2}$ cannot be recursively enumerable."
+        },
+        {
+          "title": "Answer",
+          "body": "Option (B)."
         }
       ],
       "answer": {
@@ -3445,12 +3729,20 @@
       ],
       "steps": [
         {
-          "title": "L2 is DCFL",
-          "body": "DPDA: push each symbol until # is read, then pop and match each remaining symbol; accept on empty stack at the end. Every move is forced, so $L_2$ is a DCFL."
+          "title": "Language L2",
+          "body": "The `#` shows the middle. Push until `#`, then compare and pop. No guessing: a deterministic context-free language."
         },
         {
-          "title": "L1 and L3",
-          "body": "$L_1=\\{ww^R\\}$ is a CFL but not a DCFL — the machine cannot know where the middle is. $L_3=\\{ww\\}$ is not context-free at all (pumping $0^p1^p0^p1^p$ breaks it), so (C) and (D) are false."
+          "title": "Language L1",
+          "body": "$ww^R$ has no mark. The machine must guess where the middle is. Context-free, but not deterministic."
+        },
+        {
+          "title": "Language L3",
+          "body": "$ww$ needs the first letter first, but a stack gives the last one first. It is not context-free."
+        },
+        {
+          "title": "Answer",
+          "body": "Option (B)."
         }
       ],
       "answer": {
@@ -4212,12 +4504,20 @@
       ],
       "steps": [
         {
-          "title": "Match",
-          "body": "| Statement | Natural mode | Why |\n|---|---|---|\n| `A[I] = B[J];` | (b) Indexed | base address + index register |\n| `while (*A++);` | (c) Autoincrement | dereference then advance the pointer |\n| `int temp = *x;` | (a) Indirect | operand's address is held in `x` |"
+          "title": "A[I] = B[J]",
+          "body": "Start of the array plus an index: indexed addressing, $(1, b)$."
         },
         {
-          "title": "Pick the option",
-          "body": "$(1,b),(2,c),(3,a)$ — option (C)."
+          "title": "while (*A++)",
+          "body": "Use the value and then move the pointer on: autoincrement, $(2, c)$."
+        },
+        {
+          "title": "int temp = *x",
+          "body": "$x$ holds the address of the value: indirect addressing, $(3, a)$."
+        },
+        {
+          "title": "Answer",
+          "body": "Option (C)."
         }
       ],
       "answer": {
@@ -4259,12 +4559,20 @@
       ],
       "steps": [
         {
-          "title": "Offset and index",
-          "body": "Block $=32=2^5$ B → offset 5 bits. Lines $=\\frac{32\\text{ KB}}{32\\text{ B}}=\\frac{2^{15}}{2^5}=2^{10}$ → index 10 bits."
+          "title": "Offset bits",
+          "body": "A block has $32 = 2^5$ bytes: $5$ bits."
         },
         {
-          "title": "Tag",
-          "body": "$32-10-5 = 17$ tag bits. Answer: $(10, 17)$."
+          "title": "Index bits",
+          "body": "The cache has $32 \\text{ KB} / 32 \\text{ B} = 2^{15} / 2^5 = 2^{10}$ lines, and in a direct mapped cache the index names a line: $10$ bits."
+        },
+        {
+          "title": "Tag bits",
+          "body": "$32 - 10 - 5 = 17$ bits."
+        },
+        {
+          "title": "Answer",
+          "body": "$10$ and $17$: option (A). Option (B) forgets the offset bits."
         }
       ],
       "answer": {
@@ -4603,12 +4911,20 @@
       ],
       "steps": [
         {
-          "title": "Values of a",
-          "body": "`fork()` returns 0 in the child, so the child prints $x = a + 5$ and the parent prints $u = a - 5$. Hence $u + 10 = x$."
+          "title": "Who is who",
+          "body": "`fork()` gives $0$ to the child. So the child adds $5$ and the parent takes away $5$."
+        },
+        {
+          "title": "Values",
+          "body": "Child: $x = a + 5$. Parent: $u = a - 5$. So $u + 10 = x$."
         },
         {
           "title": "Addresses",
-          "body": "`&a` is a **virtual** address. The child is an identical copy of the parent's address space (copy-on-write only changes the physical frame), so the printed addresses are equal: $v = y$."
+          "body": "The child is an exact copy of the parent, so its variable has the same **virtual** address: $v = y$. The physical places are different, but a program does not see them."
+        },
+        {
+          "title": "Answer",
+          "body": "Option (C)."
         }
       ],
       "answer": {
@@ -4709,12 +5025,20 @@
       ],
       "steps": [
         {
-          "title": "Bits during one RTT",
-          "body": "$$46.4\\ \\mu\\text{s} \\times 10 \\text{ Mbps} = 46.4 \\times 10^{-6} \\times 10^{7} = 464 \\text{ bits}$$"
+          "title": "Why a minimum size",
+          "body": "The sender must still be sending when news of a collision reaches it. This takes one round trip."
         },
         {
-          "title": "Add the jam",
-          "body": "The 48-bit jam must also reach the sender while it is transmitting:\n\n$$L_{min} = 464 + 48 = 512 \\text{ bits}$$"
+          "title": "Bits sent in one round trip",
+          "body": "$46.4\\ \\mu s \\times 10$ Mbps $= 464$ bits."
+        },
+        {
+          "title": "Add the jamming signal",
+          "body": "The $48$ bits of the jam must also arrive while the sender is still sending: $464 + 48 = 512$ bits, option (D)."
+        },
+        {
+          "title": "Check",
+          "body": "$512$ bits $= 64$ bytes, the known minimum frame size of Ethernet."
         }
       ],
       "answer": {
@@ -4761,11 +5085,19 @@
       "steps": [
         {
           "title": "Entities",
-          "body": "$E_1$ and $E_2$ each need a table (simple single-valued attributes, no extra tables for attributes): 2 tables."
+          "body": "One table each: $2$."
         },
         {
-          "title": "Relationships",
-          "body": "$R_1$ (one-to-many) is represented by a foreign key in the \"many\"-side table — no new table. $R_2$ (many-to-many) needs a separate table with both keys.\n\n$$2 + 0 + 1 = 3$$"
+          "title": "One-to-many R1",
+          "body": "Put the key of the \"one\" side as a foreign key into the table of the \"many\" side. No new table."
+        },
+        {
+          "title": "Many-to-many R2",
+          "body": "An entity can have many partners on both sides, so a foreign key is not enough. It needs its own table."
+        },
+        {
+          "title": "Answer",
+          "body": "$2 + 0 + 1 = 3$, option (B)."
         }
       ],
       "answer": {
@@ -4972,12 +5304,20 @@
       ],
       "steps": [
         {
-          "title": "Rank by count",
-          "body": "With distinct prices, the most expensive book has 0 costlier books, the 2nd has 1, …, the $k$-th has $k - 1$."
+          "title": "Read the inner query",
+          "body": "For one book B it counts the books that cost more than B."
         },
         {
-          "title": "Apply < 5",
-          "body": "$k - 1 < 5 \\iff k \\le 5$, so the query returns the titles of the five most expensive books."
+          "title": "Turn the count into a rank",
+          "body": "The most expensive book has count $0$, the second has $1$, and so on. The book at rank $k$ has count $k - 1$."
+        },
+        {
+          "title": "Apply the condition",
+          "body": "Count less than $5$ means counts $0, 1, 2, 3, 4$: ranks $1$ to $5$."
+        },
+        {
+          "title": "Answer",
+          "body": "The titles of the five most expensive books: option (D)."
         }
       ],
       "answer": {
@@ -5186,12 +5526,20 @@
       ],
       "steps": [
         {
-          "title": "Deepest chain",
-          "body": "foo(n) calls foo(n−1) (among others), which calls foo(n−2), … down to foo(0): depth $n + 1$."
+          "title": "What uses space",
+          "body": "Each active call has a frame with `n`, `i` and `sum`, which is a fixed amount. So count how many calls can be active at the same time."
         },
         {
-          "title": "Space",
-          "body": "Each frame stores `n`, `i`, `sum` — $O(1)$. Calls in the loop run one after another, so frames are reused.\n\n$$S(n) = O(n)$$"
+          "title": "Longest chain",
+          "body": "`foo(n)` calls `foo(n-1)`, which calls `foo(n-2)`, down to `foo(0)`: $n + 1$ calls."
+        },
+        {
+          "title": "Other calls",
+          "body": "The calls in the loop run one after another. One ends before the next begins, and its space is used again."
+        },
+        {
+          "title": "Answer",
+          "body": "$O(n)$, option (B). The time is exponential, but the space is not."
         }
       ],
       "answer": {
@@ -5236,12 +5584,16 @@
       ],
       "steps": [
         {
-          "title": "Table",
-          "body": "Values foo(i), $0 \\le i < n$, are stored: $n$ doubles → $O(n)$."
+          "title": "Space for the stored values",
+          "body": "`foo(0)` to `foo(n-1)` are kept: $n$ numbers, $O(n)$."
         },
         {
-          "title": "Stack",
-          "body": "The recursion still goes at most $n$ deep → $O(n)$. Total $O(n) + O(n) = O(n)$. (Time drops from exponential to $O(n^2)$, or $O(n)$ with a running sum.)"
+          "title": "Space for the calls",
+          "body": "The chain of active calls is still at most $n + 1$ deep: $O(n)$."
+        },
+        {
+          "title": "Add",
+          "body": "$O(n) + O(n) = O(n)$, option (B). Storing the values saves much time, but the order of the space does not change."
         }
       ],
       "answer": {
@@ -5283,12 +5635,20 @@
       ],
       "steps": [
         {
-          "title": "Cut property",
-          "body": "[X, Y] is a cut and $e$ is its unique minimum crossing edge. If an MST $T$ omitted $e$, adding $e$ makes a cycle that crosses the cut again through another edge $f$ with $w(f) > w(e)$; swapping $f$ for $e$ gives a lighter spanning tree — contradiction."
+          "title": "Which rule is this?",
+          "body": "The cut property: the lightest edge between two parts of the graph belongs to every minimum spanning tree."
         },
         {
-          "title": "Other options fail",
-          "body": "Shortest and longest s–t paths, or every s–t path, need not use $e$ — e.g. a direct heavy-but-short route s–t may beat a route through $e$."
+          "title": "Why",
+          "body": "Suppose a tree does not have $e$. Put it in, and a circle appears. This circle crosses between $X$ and $Y$ a second time, with a heavier edge. Take that one out, and the tree has become lighter."
+        },
+        {
+          "title": "The others",
+          "body": "A path from $s$ to $t$ may cross at another place, and the shortest path may do so too."
+        },
+        {
+          "title": "Answer",
+          "body": "Option (A)."
         }
       ],
       "answer": {
@@ -5333,12 +5693,24 @@
       ],
       "steps": [
         {
-          "title": "Suppose a better path exists",
-          "body": "Let $P$ be the s–t path in the MST with heaviest edge $f$, and $Q$ an s–t path whose every edge is lighter than $f$."
+          "title": "What is asked",
+          "body": "A path whose **heaviest** edge is as light as possible."
         },
         {
-          "title": "Contradiction",
-          "body": "Removing $f$ splits the MST into two parts with $s$, $t$ on opposite sides; $Q$ must cross this cut with some edge $g$, $w(g) < w(f)$. Replacing $f$ by $g$ gives a lighter spanning tree — contradiction. So the MST path has minimum congestion."
+          "title": "Claim",
+          "body": "The path in the minimum spanning tree is such a path."
+        },
+        {
+          "title": "Why",
+          "body": "Let $f$ be its heaviest edge. Suppose another path has only lighter edges. Take $f$ out of the tree: it falls into two parts, with $s$ and $t$ on different sides. The other path must cross somewhere with a lighter edge. Putting it in place of $f$ gives a lighter tree, which is impossible."
+        },
+        {
+          "title": "Answer",
+          "body": "Option (A)."
+        },
+        {
+          "title": "Not (B)",
+          "body": "A shortest path has the smallest **sum**, but it may contain one heavy edge."
         }
       ],
       "answer": {
@@ -5381,12 +5753,20 @@
       ],
       "steps": [
         {
-          "title": "Where the conflict arises",
-          "body": "After reading $E + E$ with lookahead + or ×, the parser can reduce by $E \\to E + E$ or shift the operator — a shift-reduce conflict (same for $E × E$). No two productions share a right-hand side, so there is no reduce-reduce conflict."
+          "title": "A doubtful moment",
+          "body": "After reading `E + E` the next sign is `×`. The parser can reduce to `E`, or shift the `×`. Both are allowed: a shift-reduce conflict."
         },
         {
-          "title": "yacc default",
-          "body": "Without `%left`/`%right`/precedence declarations, yacc reports the S/R conflicts and resolves each in favour of **shift**."
+          "title": "Is there a reduce-reduce conflict?",
+          "body": "No. There is never a choice between two productions to reduce by."
+        },
+        {
+          "title": "What yacc does",
+          "body": "Without any precedence rules it reports the conflict and always chooses **shift**."
+        },
+        {
+          "title": "Answer",
+          "body": "Option (C). As a result `+` and `×` are both grouped from the right."
         }
       ],
       "answer": {
@@ -5428,12 +5808,20 @@
       ],
       "steps": [
         {
-          "title": "Parse 3 × 2 + 1",
-          "body": "Stack $E × E$ with lookahead +: conflict → shift +. Then reduce $E + E$ (2 + 1 = 3) first, then $E × E$ (3 × 3)."
+          "title": "What the parser does",
+          "body": "Every conflict is solved by **shift**. So it reads on and does not reduce the first operator yet."
         },
         {
-          "title": "Value",
-          "body": "$$3 \\times (2 + 1) = 9$$\nSimilarly $a + b × c$ would give $a + (b × c)$: operators group to the right regardless of kind — equal precedence, right associative."
+          "title": "Follow 3 × 2 + 1",
+          "body": "After $E \\times E$ the next symbol is $+$: shift. Now $2 + 1 = 3$ is reduced first, and then $3 \\times 3 = 9$."
+        },
+        {
+          "title": "What this means",
+          "body": "The operator on the right is always done first, whichever it is. So both have equal precedence and are right associative."
+        },
+        {
+          "title": "Answer",
+          "body": "The value is $9$: option (B)."
         }
       ],
       "answer": {
@@ -5653,12 +6041,20 @@
       ],
       "steps": [
         {
-          "title": "Schedule",
-          "body": "Slots 1–7: $T_2, T_7, T_9, T_5, T_3, T_1, T_8$ (from part (a))."
+          "title": "Use the schedule of part (a)",
+          "body": "There are $7$ time slots (the last deadline is $7$) and $9$ tasks. The best schedule leaves out $T_4$ (profit $18$) and $T_6$ (profit $10$)."
         },
         {
-          "title": "Profit",
-          "body": "$$20 + 23 + 25 + 18 + 30 + 15 + 16 = 147$$\nEquivalently total $175 - 18 - 10 = 147$."
+          "title": "Check that it is valid",
+          "body": "Slots $1$ to $7$ hold $T_2, T_7, T_9, T_5, T_3, T_1, T_8$, with deadlines $2, 2, 3, 4, 5, 7, 7$: each one is met."
+        },
+        {
+          "title": "Add the profits",
+          "body": "$20 + 23 + 25 + 18 + 30 + 15 + 16 = 147$, option (A)."
+        },
+        {
+          "title": "Check",
+          "body": "All nine profits add to $175$, and $175 - 18 - 10 = 147$."
         }
       ],
       "answer": {
