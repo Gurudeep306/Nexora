@@ -387,9 +387,9 @@ export interface Algorithm {
   /**
    * Runs the algorithm on the inputs and records the frames. The languages
    * course passes the reader's language: the steps may differ by language, not
-   * only the code beside them.
+   * only the code beside them, and `words` holds code the drawing shows itself.
    */
-  run: (inp: Inputs, lang?: PlLang) => Frame[]
+  run: (inp: Inputs, lang?: PlLang, words?: Record<string, string>) => Frame[]
   /** What each colour means in this animation, where the generic word would mislead. */
   legend?: Partial<Record<Role, string>>
   /** Random input generator (for the shuffle button). */

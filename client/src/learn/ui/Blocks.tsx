@@ -1,4 +1,4 @@
-import { lazy, Suspense, useRef } from 'react'
+import { lazy, Suspense, useRef, type ComponentProps } from 'react'
 import { Link } from 'react-router-dom'
 import { Sidenote } from '@/components/reader/Sidenote'
 import { useScrollSync } from '@/components/reader/useScrollSync'
@@ -13,9 +13,11 @@ import { codeKey, isDone, useProgress } from '../progress'
 import type { Question } from '../questions/types'
 import type { Block, CalloutKind } from '../types'
 import { CodeTabs } from './CodeTabs'
-import { QuestionCard } from './QuestionCard'
+import { LocalQuestion } from './pl/LocalQuestion'
 import { PythonBlock } from './PythonBlock'
 import { InkLabBlock as LabBlock } from './InkLabBlock'
+import { useTopicPack } from './pl/packs'
+import { animationOf } from '../content/languages/pack'
 import { PL_LANGS, usePlLang, type PlLang } from '../content/languages/langs'
 import { AI_BOOKS } from '../content/ai/web.gen'
 
@@ -73,6 +75,8 @@ function PracticeList({ ids, title, bank }: { ids: string[]; title?: string; ban
 /** A lesson figure: the animation on a figure spread, numbered, with its caption. */
 function Figure({ b, syncTo }: { b: Extract<Block, { t: 'viz' }>; syncTo?: number | null }) {
   const algo = getAlgorithm(b.algo)
+  const t = useTopicPack()
+  const own = t?.pack && t.pack.animations[b.algo] !== undefined ? { lang: t.pack.lang, ...animationOf(t.pack.animations[b.algo]) } : undefined
   if (!algo) return <p className="text-state-error">Missing animation: {b.algo}</p>
   return (
     <figure className="nr-figure">
@@ -80,7 +84,7 @@ function Figure({ b, syncTo }: { b: Extract<Block, { t: 'viz' }>; syncTo?: numbe
         <span className="nr-fig-no" />
         {algo.title}
       </figcaption>
-      <VizPlayer algo={algo} initial={b.initial} syncTo={syncTo} />
+      {t && !own ? <div className="plb-wait-viz" aria-busy="true" aria-label={`Loading: ${algo.title}`} /> : <VizPlayer key={own?.lang} algo={algo} initial={b.initial} syncTo={syncTo} own={own} />}
       {b.caption && <p className="nr-figure-caption">{b.caption}</p>}
     </figure>
   )
@@ -111,6 +115,16 @@ const EMPTY_BANK = new Map<string, Question>()
 const BOOKS: Record<string, { title: string; authors: string; url: string }> = AI_BOOKS
 // The 2D/3D engine is large, so it loads only on pages that have a stage block.
 const Stage = lazy(() => import('@/ai/stage/Stage'))
+
+// The languages course's lesson blocks load with its lessons, not with every course's.
+const PlBlockView = lazy(() => import('./pl'))
+function PlBlock({ b, bank }: { b: ComponentProps<typeof PlBlockView>['b']; bank: Map<string, Question> }) {
+  return (
+    <Suspense fallback={<div className="lbi-wait" aria-busy="true" />}>
+      <PlBlockView b={b} render={(x, i) => <LessonBlock key={i} b={x} bank={bank} />} />
+    </Suspense>
+  )
+}
 
 /** Renders one lesson block. */
 export function LessonBlock({ b, bank }: { b: Block; bank: Map<string, Question> }) {
@@ -179,7 +193,7 @@ export function LessonBlock({ b, bank }: { b: Block; bank: Map<string, Question>
         <section className="nr-check space-y-3">
           <h3 className="!mt-0">{b.title ?? 'Check yourself'}</h3>
           {qs.map((q, i) => (
-            <QuestionCard key={q.id} q={q} index={i + 1} />
+            <LocalQuestion key={q.id} q={q} index={i + 1} />
           ))}
         </section>
       )
@@ -216,13 +230,12 @@ export function LessonBlock({ b, bank }: { b: Block; bank: Map<string, Question>
         </section>
       )
     case 'lab':
-      if ('id' in b) return null
+      if ('id' in b) return <PlBlock b={b} bank={bank} />
       return <LabBlock code={b.code} out={b.out} title={b.title} note={b.note} stdin={b.stdin} />
     case 'compare':
       return <CompareTable title={b.title} rows={b.rows} />
     case 'only':
       return <OnlyFor langs={b.langs} blocks={b.blocks} bank={bank} />
-    // The languages course's new blocks are drawn in learn/ui/pl (next commit).
     case 'syntax':
     case 'bridge':
     case 'breakit':
@@ -230,7 +243,7 @@ export function LessonBlock({ b, bank }: { b: Block; bank: Map<string, Question>
     case 'make':
     case 'door':
     case 'deeper':
-      return null
+      return <PlBlock b={b} bank={bank} />
     case 'readmore':
       return (
         <section className="nr-readmore" aria-label="Read more">

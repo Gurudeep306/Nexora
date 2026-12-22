@@ -54,3 +54,14 @@ export const loadSolutions = (id: string, lang: PlLang): Promise<PackSolutions> 
   const load = SOLUTIONS[`./${id}/solutions/${lang}.ts`]
   return load ? load().then((m) => m.default) : Promise.reject(new Error(`${id} has no ${lang} solutions`))
 }
+
+/** The next written stop for a reader of `lang`: along the path, then their own track. */
+export const nextPlTopic = (id: string, lang: PlLang): SyllabusEntry | undefined => {
+  const walk = PL_CURRICULUM.filter((u) => !u.lang || u.lang === lang).flatMap((u) => u.topics)
+  const at = walk.findIndex((t) => t.id === id)
+  return walk
+    .slice(at + 1)
+    .filter((t) => !t.langs || t.langs.includes(lang))
+    .map((t) => BY_ID.get(t.id)!)
+    .find((t) => at >= 0 && t.load)
+}
