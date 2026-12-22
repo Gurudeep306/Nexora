@@ -33,6 +33,31 @@ export function yearDays(heat: NonNullable<Showcase['heatmap']>, now = Date.now(
   return { days, facts }
 }
 
+/** Room the weekday names take at the grid's left (Mon, Wed, Fri at 12px). */
+const LABEL_W = 32
+
+/**
+ * Square size for the year grid in a box `width` wide: the whole year when the
+ * squares can be at least 9px, else the latest weeks that fit at 11px (weeks set).
+ */
+export function heatFit(width: number, dayCount = 365): { block: number; margin: number; weeks: number } {
+  const cols = Math.ceil(dayCount / 7) + 1
+  const room = Math.max(0, width - LABEL_W)
+  const cell = Math.floor(room / cols)
+  if (cell >= 12) {
+    const margin = cell >= 16 ? 4 : 3
+    return { block: Math.min(14, cell - margin), margin, weeks: 0 }
+  }
+  return { block: 11, margin: 3, weeks: Math.max(8, Math.floor(room / 14) - 1) }
+}
+
+/** Index of the first Monday that leaves `weeks` whole weeks to the end of `days`. */
+export function firstMonday(days: { date: string }[], weeks: number): number {
+  let i = Math.max(0, days.length - weeks * 7)
+  while (i > 0 && new Date(`${days[i].date}T00:00:00Z`).getUTCDay() !== 1) i--
+  return i
+}
+
 export interface Series {
   id: string
   label: string
