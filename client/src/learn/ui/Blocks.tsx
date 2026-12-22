@@ -239,6 +239,7 @@ export function LessonBlock({ b, bank }: { b: Block; bank: Map<string, Question>
     case 'syntax':
     case 'bridge':
     case 'breakit':
+    case 'project':
     case 'arrange':
     case 'make':
     case 'door':
