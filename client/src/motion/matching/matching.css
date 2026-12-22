@@ -1,0 +1,110 @@
+/*
+  Nexora Motion, matching. The figure grammar's ink and one accent (motion.css
+  --fig-*); green and red only for a verdict. Controls come from automata.css.
+*/
+.mt-stage { gap: 6px; }
+.mt { transition: none; }
+[data-play] > .mt { transition: transform var(--mt-ms) cubic-bezier(0.2, 0, 0.1, 1), fill 200ms, stroke 200ms, opacity 200ms; }
+[data-play] > .mt { animation: mt-in var(--mt-ms) cubic-bezier(0, 0, 0.3, 1); }
+[data-play] > .mt[data-draw] { stroke-dasharray: 1 1; animation: mt-draw var(--mt-ms) cubic-bezier(0.3, 0, 0.2, 1); }
+@keyframes mt-in { from { opacity: 0; } }
+@keyframes mt-draw { from { stroke-dashoffset: 1; } to { stroke-dashoffset: 0; } }
+
+text.mt { text-anchor: middle; dominant-baseline: central; font-family: var(--fig-mono); font-weight: 600; fill: var(--fig-ink); }
+path.mt { fill: none; stroke-linecap: round; stroke-linejoin: round; }
+
+/* the string */
+.mt-cell { fill: var(--surface-3); }
+.mt-cell[data-tone='read'] { fill: var(--fig-wash); }
+.mt-ch[data-tone='read'] { fill: var(--text-3); }
+.mt-cell[data-tone='now'] { fill: var(--fig-accent); }
+.mt-cell[data-tone='ink'] { fill: var(--fig-ink); }
+.mt-cell[data-tone='bad'] { fill: var(--err); }
+.mt-ch:is([data-tone='now'], [data-tone='ink'], [data-tone='bad']) { fill: var(--fig-on-ink); }
+.mt-cell[data-tone='extra'] { fill: transparent; stroke: var(--fig-line); stroke-width: 1.5; stroke-dasharray: 4 3; }
+
+/* arcs, names of parts, gaps */
+.mt-arc { stroke: var(--fig-quiet); stroke-width: 1.5; }
+.mt-arc[data-tone='now'] { stroke: var(--fig-accent); stroke-width: 2.25; }
+.mt-arc[data-tone='ink'] { stroke: var(--fig-line); stroke-width: 2; }
+.mt-arc[data-tone='bad'] { stroke: var(--err); stroke-width: 2; }
+.mt-brace { stroke: var(--fig-quiet); stroke-width: 1.5; }
+.mt-brace[data-tone='now'] { stroke: var(--fig-accent); stroke-width: 2.5; }
+text.mt-part { font-family: var(--fig-sans); font-weight: 500; fill: var(--text-2); }
+text.mt-part[data-tone='now'] { font-weight: 700; fill: var(--fig-accent); }
+text.mt-gap { fill: var(--text-2); }
+text.mt-gap[data-tone='now'] { fill: var(--fig-accent); }
+text.mt-gap[data-tone='bad'] { fill: var(--err); }
+text.mt-quiet { font-family: var(--fig-sans); font-weight: 500; fill: var(--text-3); }
+text.mt-num { font-weight: 500; fill: var(--text-2); }
+
+/* the counter */
+.mt-zero { stroke: var(--fig-quiet); stroke-width: 1; stroke-dasharray: 3 4; }
+.mt-axis { stroke-dasharray: none; stroke: var(--fig-line); }
+.mt-walk { stroke: var(--fig-line); stroke-width: 2.25; }
+.mt-walk[data-tone='now'] { stroke: var(--fig-accent); stroke-width: 2.75; }
+.mt-walk[data-tone='ok'] { stroke: var(--ok); }
+.mt-walk[data-tone='bad'] { stroke: var(--err); }
+.mt-walker { fill: var(--fig-ink); }
+.mt-walker[data-tone='now'] { fill: var(--fig-accent); }
+.mt-walker[data-tone='ok'] { fill: var(--ok); }
+.mt-walker[data-tone='bad'] { fill: var(--err); }
+.mt-dot { fill: var(--fig-ink); }
+.mt-hole { fill: var(--fig-paper); stroke: var(--err); stroke-width: 2; }
+
+/* the stack */
+.mt-tray { stroke: var(--fig-line); stroke-width: 1.75; }
+
+/* rules, trees, the grid */
+.mt-card { fill: var(--surface-3); }
+.mt-card[data-tone='now'] { fill: var(--fig-accent); }
+.mt-card[data-tone='bad'] { fill: var(--err); }
+.mt-card-line:is([data-tone='now'], [data-tone='bad']) { fill: var(--fig-on-ink); }
+text.mt-card-title { font-family: var(--fig-sans); font-weight: 500; fill: var(--text-2); }
+.mt-card:is([data-tone='now'], [data-tone='bad']) + text.mt-card-title { fill: var(--fig-on-ink); }
+.mt-join, .mt-branch { stroke: var(--fig-quiet); stroke-width: 1.5; }
+.mt-branch[data-tone='ink'] { stroke: var(--fig-ink); stroke-width: 2.5; }
+.mt-branch[data-tone='now'] { stroke: var(--fig-accent); stroke-width: 2; }
+.mt-node { fill: var(--surface-1); stroke: var(--fig-line); stroke-width: 1.5; }
+.mt-node[data-tone='now'] { fill: var(--fig-accent); stroke: var(--fig-accent); }
+.mt-node[data-tone='ink'] { fill: var(--fig-ink); stroke: var(--fig-ink); }
+text.mt-node-name[data-tone='on'] { fill: var(--fig-on-ink); }
+.mt-sq { fill: var(--fig-wash); stroke: transparent; stroke-width: 2; }
+.mt-sq[data-tone='one'] { fill: var(--fig-faint); }
+.mt-sq[data-tone='two'] { stroke: var(--fig-accent); }
+.mt-sq[data-tone='both'] { fill: var(--fig-faint); stroke: var(--fig-accent); }
+.mt-sq[data-tone='result'] { fill: var(--fig-ink); }
+.mt-sq[data-tone='gone'] { fill: var(--fig-wash); stroke: var(--fig-faint); }
+
+:root[data-ui='ink'] .am .mt-stamp { min-height: 22px; margin: 0; font: 600 14px/22px var(--fig-sans); text-align: center; color: var(--text-2); }
+:root[data-ui='ink'] .am .mt-stamp[data-ok='true'] { color: var(--ok); }
+:root[data-ui='ink'] .am .mt-stamp[data-ok='false'] { color: var(--err); }
+
+/* controls of its own */
+[data-figure] > * { min-width: 0; }
+.mt-seg-wrap { max-width: 100%; }
+.mt-seg-wrap .am-seg { flex-wrap: wrap; }
+.mt-links { display: flex; flex-wrap: wrap; gap: 6px; }
+.mt-chip { min-height: 32px; padding: 0 12px; border: 0; border-radius: 8px; background: var(--surface-3); color: var(--text-2); font: 500 14px var(--fig-mono); white-space: nowrap; cursor: pointer; transition: background-color 180ms, color 180ms; }
+.mt-chip:hover { color: var(--text); }
+.mt-chip[aria-pressed='true'] { background: var(--primary); color: var(--on-primary); }
+@media (pointer: coarse) { .mt-chip { min-height: 44px; } }
+.mt-two { display: grid; grid-template-columns: repeat(2, minmax(0, 1fr)); gap: 14px 24px; }
+.mt-side { display: grid; gap: 8px; align-content: start; min-width: 0; font-size: 14px; }
+.mt-side > span { font-weight: 600; color: var(--text); }
+.mt-jobs { display: grid; gap: 10px; justify-items: start; }
+.mt-job { display: flex; flex-wrap: wrap; align-items: center; gap: 8px 12px; font-size: 14px; color: var(--text-2); }
+.mt-job > b { min-width: 5.5em; font: 600 14px var(--fig-sans); color: var(--text); }
+.mt-job .am-seg button { padding: 0 10px; }
+.mt-pick { min-width: 9.5em; }
+@container (max-width: 560px) {
+  .mt-two { grid-template-columns: minmax(0, 1fr); }
+}
+@media (prefers-reduced-motion: reduce) {
+  .mt { transition: none !important; animation: none !important; }
+}
+.am-result :is(.mt-ok, .mt-no) { display: block; }
+.am-result .mt-ok b { color: var(--ok); }
+.am-result .mt-no b { color: var(--err); }
+.am-result .am-btn { margin-inline-start: 10px; }
+[data-figure='step'] .am-tape > :last-child { min-height: 24px; }

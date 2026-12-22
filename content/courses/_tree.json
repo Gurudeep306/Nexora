@@ -2483,8 +2483,8 @@
     1452,
     689
    ],
-   "lessons": 24,
-   "pyqs": 67,
+   "lessons": 20,
+   "pyqs": 66,
    "written": 2,
    "size": {
     "w": 1622,
@@ -2496,20 +2496,20 @@
      "z2"
     ],
     [
-     "10-undecidability",
-     "z6"
-    ],
-    [
-     "z2",
-     "z3"
-    ],
-    [
-     "z3",
+     "08-context-free-or-not",
      "z4"
     ],
     [
+     "z2",
+     "08-context-free-or-not"
+    ],
+    [
      "z4",
-     "10-undecidability"
+     "z5"
+    ],
+    [
+     "z5",
+     "z6"
     ]
    ],
    "chapters": [
@@ -2583,29 +2583,42 @@
      ]
     },
     {
-     "id": "z3",
-     "title": "Context-free grammars",
-     "written": false,
+     "id": "08-context-free-or-not",
+     "title": "Context-free or not?",
+     "written": true,
      "lessons": [
       {
-       "id": "cfg",
-       "title": "Context-free grammars",
-       "href": "/courses/toc/skill/cfg"
+       "id": "is-it-context-free",
+       "title": "Is it context-free? The patterns",
+       "href": "/courses/toc/is-it-context-free",
+       "minutes": 60,
+       "pyq": [
+        "toc/cfg",
+        "toc/pumping"
+       ],
+       "pyqs": 17
       },
       {
-       "id": "regular-grammars",
-       "title": "Regular grammars",
-       "href": "/courses/toc/skill/regular-grammars"
+       "id": "cfl-pumping",
+       "title": "Pumping lemma for context-free languages",
+       "href": "/courses/toc/cfl-pumping",
+       "minutes": 35,
+       "pyq": [
+        "toc/pumping"
+       ],
+       "pyqs": 1
       },
       {
-       "id": "ambiguity",
-       "title": "Ambiguity",
-       "href": "/courses/toc/skill/ambiguity"
-      },
-      {
-       "id": "normal-forms",
-       "title": "Normal forms",
-       "href": "/courses/toc/skill/normal-forms"
+       "id": "closure-cfl",
+       "title": "Closure of context-free and deterministic languages",
+       "href": "/courses/toc/closure-cfl",
+       "minutes": 50,
+       "pyq": [
+        "toc/cfg",
+        "toc/pumping",
+        "toc/regular"
+       ],
+       "pyqs": 15
       }
      ],
      "zone": 3,
@@ -2647,66 +2660,24 @@
      ]
     },
     {
-     "id": "10-undecidability",
-     "title": "Undecidability",
-     "written": true,
+     "id": "z5",
+     "title": "Turing machines",
+     "written": false,
      "lessons": [
       {
-       "id": "countability",
-       "title": "Countable and uncountable",
-       "href": "/courses/toc/countability",
-       "minutes": 25,
-       "pyq": [
-        "toc/tm"
-       ],
-       "pyqs": 4
+       "id": "turing-machines",
+       "title": "Turing machines",
+       "href": "/courses/toc/skill/turing-machines"
       },
       {
-       "id": "halting",
-       "title": "The halting problem",
-       "href": "/courses/toc/halting",
-       "minutes": 30,
-       "pyq": [
-        "toc/tm"
-       ],
-       "pyqs": 5
+       "id": "recursive-re",
+       "title": "Recursive & RE sets",
+       "href": "/courses/toc/skill/recursive-re"
       },
       {
-       "id": "reductions",
-       "title": "Reductions: which way does it go?",
-       "href": "/courses/toc/reductions",
-       "minutes": 35,
-       "pyq": [
-        "toc/tm"
-       ],
-       "pyqs": 7
-      },
-      {
-       "id": "rice",
-       "title": "Rice’s theorem and the step-limit trap",
-       "href": "/courses/toc/rice",
-       "minutes": 35,
-       "pyq": [
-        "toc/tm",
-        "toc/turing"
-       ],
-       "pyqs": 5
-      },
-      {
-       "id": "decision-table",
-       "title": "Decidable or not: the full table",
-       "href": "/courses/toc/decision-table",
-       "minutes": 40,
-       "pyq": [
-        "toc/tm"
-       ],
-       "pyqs": 13
-      },
-      {
-       "id": "post-correspondence",
-       "title": "Post’s correspondence problem",
-       "href": "/courses/toc/post-correspondence",
-       "minutes": 25
+       "id": "chomsky-hierarchy",
+       "title": "Chomsky hierarchy",
+       "href": "/courses/toc/skill/chomsky-hierarchy"
       }
      ],
      "zone": 5,
