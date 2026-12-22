@@ -112,6 +112,14 @@ All RE languages. The smallest second memory without a limit is enough.
 :::
 ::::
 
+:::trick{#trick-memories title="Count the memories without a limit" depth="quick"}
+No unlimited memory: regular. One stack: context-free. Two of any kind: everything a Turing machine can do.
+
+- **Works when:** the memory can really grow for ever, and it can be read again.
+- **Fails when:** the second memory has a fixed size. It then fits into the states and adds nothing.
+- **Example:** a PDA with a second stack of height at most 10 is still an ordinary PDA.
+:::
+
 :::practice{id="nx-toc-09-02-q08" view="row" title="Who accepts aⁿbⁿcⁿ?" depth="quick"}
 :::
 
@@ -148,6 +156,14 @@ $1 + 2 + 4 + 8 + 16 + 32$
 At most 63. So the search ends whenever some branch accepts, but the time can grow like $2^t$.
 :::
 ::::
+
+:::trick{#trick-dn title="D or N matters only for the PDA" depth="quick"}
+If two options differ only in “deterministic”, treat them as equal, except for pushdown automata.
+
+- **Works when:** the question compares **classes of languages**.
+- **Fails when:** it asks about time or number of states. There the difference can be exponential.
+- **Example:** “every nondeterministic Turing machine has an equal deterministic one” is true. For a PDA it is false.
+:::
 
 :::practice{id="nx-toc-09-02-q04" view="row" title="Three choices, four moves" depth="quick"}
 :::

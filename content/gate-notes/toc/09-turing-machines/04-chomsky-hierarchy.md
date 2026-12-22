@@ -73,6 +73,14 @@ $S \to aA \mid \varepsilon$ with $A \to Sb$ makes exactly $a^n b^n$. Each rule a
 are only type 2.
 :::
 
+:::trick{#trick-two-looks title="Left sides first, then lengths" depth="quick"}
+Look down the left sides. Two symbols somewhere: not context-free. Then look for a rule that shrinks: type 0.
+
+- **Works when:** the question asks for the type of the **grammar**.
+- **Fails when:** it asks for the **language**. A grammar with $aB \to ab$ can still make a regular language.
+- **Example:** $S \to aB,\ aB \to ab$ is type 1, but its language is only {ab}.
+:::
+
 :::pyq{id="cse-1995-a-10" view="row" title="Productions with two symbols on the left" tests="ex-gates" depth="quick"}
 :::
 
@@ -113,6 +121,14 @@ $3 + 3 + 2 = 8$ steps.
 :::
 ::::
 
+:::trick{#trick-balance title="Follow the numbers, not the rules" depth="quick"}
+Write down what each rule adds: so many a, b and c. Options with other numbers are out.
+
+- **Works when:** the options differ in how many letters they allow.
+- **Fails when:** they differ only in the **order**. Then ask which swaps the rules allow.
+- **Example:** $S \to aSBc$ adds one a, one b, one c. So $a^nb^nc^{2n}$ is impossible.
+:::
+
 :::practice{id="nx-toc-09-04-q07" view="row" title="Count the steps of a derivation" depth="quick"}
 :::
 :::practice{id="nx-toc-09-04-q08" view="row" title="Letters that swap freely" depth="quick"}
@@ -140,6 +156,14 @@ A stack is enough: context-free. If tags could close in the order they were open
 $ww$, and that needs type 1.
 :::
 ::::
+
+:::trick{#trick-arcs title="Draw the arcs" depth="quick"}
+Join the letters that must match. Arcs that nest: context-free. Arcs that cross: context-sensitive.
+
+- **Works when:** every letter has at most one partner.
+- **Fails when:** a letter has two partners. In $a^nb^nc^n$ each b must match an a **and** a c: not context-free.
+- **Example:** $ww^R$ nests. $ww$ and $a^nb^mc^nd^m$ cross.
+:::
 
 :::pyq{id="cse-2008-cs-51" view="row" title="Match features with languages" tests="fig-features" depth="quick"}
 :::
@@ -184,6 +208,14 @@ Context-sensitive.
 :::trap{#trap-csl title="Recursive is larger than context-sensitive" depth="quick"}
 Every context-sensitive language is recursive. The converse is false: some decidable problems need far more cells
 than the input has.
+:::
+
+:::trick{#trick-gaps title="One letter: look at the gaps" depth="quick"}
+List the lengths. Gaps that repeat in the end: regular. Gaps that keep growing: not even context-free.
+
+- **Works when:** the alphabet has **one** letter.
+- **Fails when:** there are two letters. $a^nb^n$ has lengths 0, 2, 4, … and is not regular.
+- **Example:** lengths 1, 4, 9, 16: gaps 3, 5, 7. Lengths 2, 5, 8: always 3, so regular.
 :::
 
 :::practice{id="nx-toc-09-04-q04" view="row" title="Context-sensitive but not context-free" depth="quick"}

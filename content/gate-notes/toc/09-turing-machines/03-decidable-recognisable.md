@@ -69,6 +69,14 @@ Neither L nor $\overline{L}$ is RE.
 :::
 ::::
 
+:::trick{#trick-wait title="Wait for a yes on each side" depth="quick"}
+Ask twice: if the answer is yes, will I see it one day? If it is no, will I see that? Two times yes: recursive. Only the first: RE.
+
+- **Works when:** for a “never” you can name a known hard question, such as “runs for ever”.
+- **Fails when:** a step limit is in the question. “M halts on w within 100 steps” is recursive.
+- **Example:** “M halts on w”: a yes shows itself, a no does not. RE, not recursive.
+:::
+
 :::pyq{id="cse-2022-cs-13" view="row" title="Four claims about subsets and complements" tests="pairs,fig-both" depth="quick"}
 :::
 :::pyq{id="cse-2014-1-cs-35" view="row" title="Which pair is impossible?" tests="pairs" depth="quick"}
@@ -117,6 +125,14 @@ Only $E - R$ must be RE.
 :::
 ::::
 
+:::trick{#trick-bar title="Look for the hidden bar" depth="quick"}
+Write $A - B$ as $A \cap \overline{B}$. A bar over a language that is only RE breaks the promise.
+
+- **Works when:** the barred language is RE and not recursive.
+- **Fails when:** the barred language is recursive. Its complement is recursive, so nothing breaks.
+- **Example:** $E - R$ stays RE. $R - E$ does not.
+:::
+
 :::pyq{id="cse-2018-cs-7" view="row" title="The set of all RE languages is…" tests="fig-closure" depth="quick"}
 :::
 :::pyq{id="cse-2013-cs-17" view="row" title="Four statements on power and closure" tests="fig-closure" depth="quick"}
@@ -160,6 +176,14 @@ It is recursive. “Context-free” is not certain.
 :::
 ::::
 
+:::trick{#trick-dangers title="Larger class, three dangers" depth="quick"}
+Take the larger of the two classes. Doubt it only if you see CFL ∩ CFL, a bar over a CFL, or a bar over RE.
+
+- **Works when:** the classes are regular, CFL, recursive and RE, with ∪, ∩, · and bars.
+- **Fails when:** a **deterministic** CFL is there. Even the union of two need not be a DCFL.
+- **Example:** regular ∪ recursive: recursive. CFL · CFL: CFL. CFL ∩ CFL: danger.
+:::
+
 :::pyq{id="cse-2025-2-cs-20" view="row" title="Match the class with its closure" tests="fig-mix" depth="quick"}
 :::
 :::pyq{id="cse-2023-cs-14" view="row" title="Intersection in four classes" tests="fig-mix" depth="quick"}
@@ -202,6 +226,14 @@ The wait always ends, so the question is decided.
 :::
 ::::
 
+:::trick{#trick-stop title="Ask when you may stop waiting" depth="quick"}
+In a list, look for the moment after which your string can no longer come. If there is one, the language is recursive.
+
+- **Works when:** the list is in length order.
+- **Fails when:** it is in dictionary order: a, aa, aaa, … never lets b come.
+- **Example:** printed so far: ab, ba, aaa. Then bb will never come.
+:::
+
 :::pyq{id="cse-2004-cs-89" view="row" title="Pairs taken from a list" tests="fig-print,ex-print" depth="quick"}
 :::
 :::pyq{id="cse-2003-cs-15" view="row" title="Listed in lexicographic order" tests="ex-print" depth="quick"}
@@ -241,6 +273,14 @@ Yes. So for such an $f$, “the graph is RE” already gives “the graph is rec
 :::
 ::::
 
+:::trick{#trick-total title="Defined everywhere? Then RE is enough" depth="quick"}
+For a function defined on every input, three things are the same: $f$ computable, graph RE, graph recursive.
+
+- **Works when:** the question says “total”, or gives a value for every input.
+- **Fails when:** $f$ may be undefined. Then the graph can be RE and not recursive.
+- **Example:** $f(x) = 0$ only when program x halts. The graph is as hard as halting.
+:::
+
 :::pyq{id="cse-2017-1-cs-39" view="row" title="f is computable if and only if…" tests="fig-graph,ex-graph" depth="quick"}
 :::
 
@@ -275,6 +315,14 @@ Both are regular. Nobody knows which one it is, and L is regular anyway.
 :::
 ::::
 
+:::trick{#trick-cases title="Solve it once for yes, once for no" depth="quick"}
+Suppose the unknown fact is true and name the class of L. Then suppose it is false. The larger class is certain.
+
+- **Works when:** the fact is one fixed yes or no, the same for every input.
+- **Fails when:** the fact changes with the input, as in “program x halts”.
+- **Example:** L is $\Sigma^*$ or ∅. Both are regular, so L is regular.
+:::
+
 :::pyq{id="cse-2003-cs-13" view="row" title="A language built on P = NP" tests="fig-switch" depth="quick"}
 :::
 :::pyq{id="cse-1994-b-41-a" view="row" title="Blocks of 5s in π" tests="ex-switch" depth="quick"}
@@ -308,6 +356,14 @@ $H \subseteq \Sigma^*$, and $\varnothing \subseteq H$.
 So H sits between two regular languages, and neither of them makes it recursive.
 :::
 ::::
+
+:::trick{#trick-subset title="“Every subset”: try Σ*" depth="quick"}
+$\Sigma^*$ is regular and has **all** languages as subsets. So “every subset of a … language is …” is false.
+
+- **Works when:** the class holds an infinite language such as $\Sigma^*$.
+- **Fails when:** the sentence says “finite”. Every subset of a finite set is finite, so regular.
+- **Example:** “every subset of a regular set is regular” fails: $a^nb^n$ is inside $\Sigma^*$.
+:::
 
 :::pyq{id="cse-2015-2-cs-21" view="row" title="NP and decidable" tests="fig-cert" depth="quick"}
 :::

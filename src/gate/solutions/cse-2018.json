@@ -866,6 +866,7 @@
           "reason": "False: each RE language has a TM, and TMs are countable."
         }
       ],
+      "shortcut": "RE breaks only under a bar, a minus, and “every subset”. So A is false and B is true. C has the two classes the wrong way round. D is false, because every RE language has a machine, and machines are finite texts that can be listed.\n\n- **Works when:** the operation is a usual one: ∪, ∩, ·, star.\n- **Fails when:** the set is “**all** languages”. That one is uncountable.",
       "verification": "Standard closure table: RE is closed under ∪, ∩, ·, *, but not complement or set difference."
     },
     "cse-2018-cs-8": {

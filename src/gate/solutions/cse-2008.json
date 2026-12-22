@@ -724,6 +724,7 @@
           "reason": "RE and co-RE together give recursive."
         }
       ],
+      "shortcut": "Two yes-machines, one for each side, make one decider. That gives recursive and nothing smaller, because every recursive language has both sides RE. So D.\n\n- **Works when:** RE is all you know about both sides.\n- **Fails when:** one side is only “not RE” or unknown. L can then be RE without being recursive.",
       "verification": "Theorem: $\\text{R}=\\text{RE}\\cap\\text{co-RE}$."
     },
     "cse-2008-cs-14": {
@@ -3101,6 +3102,7 @@
           "reason": "False — the halting language is a non-recursive subset of the r.e. set $\\Sigma^*$."
         }
       ],
+      "shortcut": "“Every subset” is the warning sign. $\\Sigma^*$ is RE and has all languages as subsets, so D is false. No need to check the other three.\n\n- **Works when:** the question asks for **one** false statement.\n- **Fails when:** the word is “finite” subset, which is always recursive, or when a PDA stands in B. A nondeterministic PDA cannot always be made deterministic.",
       "pitfalls": [
         "Confusing \"subset of a language\" with \"subclass of languages\"; subsets of even regular sets can be undecidable."
       ],
@@ -3315,6 +3317,7 @@
           "reason": "Swaps both E/F and G/H."
         }
       ],
+      "shortcut": "Start with the easiest pairs. Palindromes grow from both ends: H is S. Only Q has a pair of brackets, $dXf$: G is Q. That leaves A and C. The same name twice, with text between, is $wcw$: E is R. So C.\n\n- **Works when:** the options are full matchings, so two sure pairs already kill most of them.\n- **Fails when:** you must judge a pair alone. The rules in S make only palindromes of **even** length.",
       "pitfalls": [
         "Mixing up R (copy, declare/use) with P (count matching)."
       ],

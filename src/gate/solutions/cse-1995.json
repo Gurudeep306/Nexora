@@ -493,6 +493,7 @@
           "reason": "LR(k) grammars are context-free, which this grammar is not."
         }
       ],
+      "shortcut": "Look down the left sides. $b\\alpha$ has two symbols, so the grammar is not regular and not context-free. LR(k) grammars are context-free, so D goes too. Only C is left.\n\n- **Works when:** the question asks about the **grammar**.\n- **Fails when:** it asks about the **language**, which can be simpler than its grammar. And with an option “type 0” you must check lengths: $b\\alpha \\to b$ shrinks, so type 0 would be right.",
       "pitfalls": [
         "Looking only at the $S$-rules (all CFG-like) and missing the $b\\alpha$ rule."
       ],

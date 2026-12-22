@@ -1362,7 +1362,7 @@
           "reason": "Accept on $L$ + reject on the complement = halts on every input with the correct answer — the definition of deciding."
         }
       ],
-      "shortcut": "Decider = total + correct. Only (D) pins down the verdict on every string; totality then follows automatically.",
+      "shortcut": "Test every option on one string inside L and one outside. A promises only that M stops, B says nothing outside L, C says nothing inside L. Only D fixes both answers.\n\n- **Works when:** you ask for both strings. “Decides” means a yes inside and a no outside.\n- **Fails when:** the question says “recognises”. Then silence outside L is allowed, and rejecting there is not required.",
       "pitfalls": [
         "Treating \"halts on all inputs\" as the definition of a decider — it must also give the right answer.",
         "Confusing \"decides\" with \"recognises\" (accepts exactly $L$, may loop outside)."

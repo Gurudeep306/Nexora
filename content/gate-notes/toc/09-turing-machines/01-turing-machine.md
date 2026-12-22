@@ -83,6 +83,14 @@ It halts after 5 moves with `00` on the tape.
 :::
 ::::
 
+:::trick{#trick-ping-pong title="Look for two boxes that play ping-pong" depth="quick"}
+If one box steps right and the next box steps back left into the first, the head swings between two cells for ever. No longer trace is needed.
+
+- **Works when:** both boxes write back the symbol they read.
+- **Fails when:** one of them changes its symbol. The next visit then uses another box.
+- **Example:** in GATE 2003, $q_1$ on B steps left into $q_0$, and $q_0$ on 1 steps right into $q_1$.
+:::
+
 :::pyq{id="cse-2003-cs-53" view="row" title="Two states, one Halt box" tests="ex-trace,fig-trace" depth="quick"}
 :::
 :::practice{id="nx-toc-09-01-q01" view="row" title="When does it reach the halt box?" depth="quick"}
@@ -114,6 +122,14 @@ Strings in L now get no. Strings outside L now get yes.
 It decides $\overline{L}$. If M only recognised L, the strings on which it loops would still get no answer.
 :::
 ::::
+
+:::trick{#trick-outside title="Test the option on a string outside L" depth="quick"}
+Ask what the option promises for a string that is **not** in L. Nothing: M recognises L. A “no”: M decides L.
+
+- **Works when:** the option also promises a yes for every string in L.
+- **Fails when:** it only says “M halts on every input”. M may halt with the wrong answer.
+- **Example:** “M accepts every string in L” promises nothing outside L, so M may even accept everything.
+:::
 
 :::pyq{id="cse-2026-2-cs-3" view="row" title="Which sentence means “decides”?" tests="ex-words,fig-three" depth="quick"}
 :::
@@ -160,6 +176,14 @@ On 8 zeros: 8, 4, 2, 1, yes. On 6 zeros: 6, 3, no.
 :::
 ::::
 
+:::trick{#trick-rounds title="Rounds times width" depth="quick"}
+For the growth of the running time, multiply the number of rounds by the length of one trip.
+
+- **Works when:** every round crosses about the whole input.
+- **Fails when:** the exact number is asked. On $a^6$ a palindrome takes 28 moves, not 36.
+- **Example:** halving needs about $\log n$ rounds of $n$ moves: $n \log n$. Crossing off pairs needs about $n$ rounds: $n^2$.
+:::
+
 :::practice{id="nx-toc-09-01-q05" view="row" title="Where does the halving stop?" depth="quick"}
 :::
 :::practice{id="nx-toc-09-01-q06" view="row" title="Count every move on six a's" depth="quick"}
@@ -191,6 +215,14 @@ $m + n$, then $m + n + 1$, then $m + n$.
 $1^{m+n}$: it adds two numbers.
 :::
 ::::
+
+:::trick{#trick-probe title="Two probes kill three options" depth="quick"}
+Run `1` and `10`. Strike out every option that disagrees.
+
+- **Works when:** the options give different results on your probes.
+- **Fails when:** a probe is too even. On `11`, “reversed” and “unchanged” look the same.
+- **Example:** a table that turns `10` into `01` may swap or reverse. On `1` one of them gives `0`, the other `1`.
+:::
 
 :::practice{id="nx-toc-09-01-q07" view="row" title="What does this machine compute?" depth="quick"}
 :::
