@@ -291,3 +291,319 @@ add('co-c-to-binary', 'Decimal to binary', T, 'service-tests', 800, ['math', 'nu
     '<p>One integer n (0 ≤ n ≤ 10<sup>18</sup>).</p>', '<p>The binary digits.</p>', sol_binary,
     samples=[one(13), one(0)], edge=[one(1), one(2), one(1023), one(1024), one(10**18)],
     rand=lambda: one(random.randint(0, 10**random.randint(1, 18))), n_rand=8)
+
+
+# ─────────────────────────── Arrays and strings, counted ───────────────────────────
+
+
+def rword(n, alpha='abcdefghijklmnopqrstuvwxyz'):
+    return ''.join(random.choice(alpha) for _ in range(n))
+
+
+def sol_first_unique(s):
+    t = s.split()[0]
+    c = Counter(t)
+    for i, ch in enumerate(t):
+        if c[ch] == 1:
+            return str(i)
+    return '-1'
+
+
+def gen_unique(n, alpha):
+    t = list(rword(n, alpha))
+    return one(''.join(t))
+
+
+add('co-c-first-unique', 'First letter that appears once', T, 'service-arrays-strings', 900, ['strings', 'counting'],
+    '<p>Print the index (from 0) of the first letter of s that appears exactly once in s, or <code>-1</code> if every letter repeats.</p>',
+    '<p>One line: s, 1 to 2·10<sup>5</sup> lowercase letters.</p>', '<p>The index, or −1.</p>', sol_first_unique,
+    samples=[one('aabcbdc'), one('aabb')], edge=[one('z'), one('zz'), one('abcabcd'), one('a' * 1000 + 'b')],
+    rand=lambda: gen_unique(random.randint(1, SIZE), random.choice(['ab', 'abcdef', 'abcdefghijklmnopqrstuvwxyz'])), n_rand=8,
+    large=lambda: one(''.join(random.choice('abcdefghijklmnopqrstuvwxy') for _ in range(BIG * 3)) + 'z'),
+    viz='co-first-unique')
+
+
+def sol_second(s):
+    v = ints(s)
+    d = sorted(set(v[1:1 + v[0]]), reverse=True)
+    return str(d[1]) if len(d) > 1 else '-1'
+
+
+add('co-c-second-largest', 'Second largest, distinct', T, 'service-arrays-strings', 900, ['arrays', 'one pass'],
+    '<p>Print the second largest <b>distinct</b> value of the array, or <code>-1</code> if all values are equal. (For <code>7 7 5</code> it is 5.) Values are positive, so −1 is never a real answer.</p>',
+    N_SPEC + '<p>1 ≤ a<sub>i</sub> ≤ 10<sup>9</sup>.</p>', '<p>The value, or −1.</p>', sol_second,
+    samples=[arr_input([7, 7, 3, 7, 5]), arr_input([4, 4])], edge=[arr_input([1]), arr_input([1, 2]), arr_input([2, 1]), arr_input([10**9, 1, 10**9])],
+    rand=lambda: arr_input([random.randint(1, random.choice([3, 10**9])) for _ in range(random.randint(1, SIZE))]), n_rand=8,
+    large=lambda: arr_input([random.randint(1, 10**9) for _ in range(BIG)]))
+
+
+def sol_rotate(s):
+    v = ints(s)
+    n, k = v[0], v[1]
+    a = v[2:2 + n]
+    k %= n
+    return fmt(a[n - k:] + a[:n - k])
+
+
+add('co-c-rotate-array', 'Rotate the queue', T, 'service-arrays-strings', 1000, ['arrays', 'reversal'],
+    '<p>Rotate the array to the right by k places: the last value moves to the front, k times over. k can be much larger than n.</p>',
+    '<p>The first line holds n and k (1 ≤ n ≤ 2·10<sup>5</sup>, 0 ≤ k ≤ 10<sup>18</sup>). The second line holds n integers (|a<sub>i</sub>| ≤ 10<sup>9</sup>).</p>',
+    '<p>The rotated array.</p>', sol_rotate,
+    samples=['5 2\n1 2 3 4 5\n', '5 7\n1 2 3 4 5\n'], edge=['1 1000000000000000000\n9\n', '3 0\n1 2 3\n', '3 3\n1 2 3\n', '4 1000000000000000000\n1 2 3 4\n'],
+    rand=lambda: (lambda n: f"{n} {random.randint(0, random.choice([n, 10**18]))}\n{fmt([random.randint(-9, 9) for _ in range(n)])}\n")(random.randint(1, SIZE)), n_rand=8,
+    large=lambda: f"{BIG} 123456789012\n{fmt([random.randint(1, 10**5) for _ in range(BIG)])}\n")
+
+
+def sol_dedupe(s):
+    v = ints(s)
+    seen, out = set(), []
+    for x in v[1:1 + v[0]]:
+        if x not in seen:
+            seen.add(x)
+            out.append(x)
+    return fmt(out)
+
+
+add('co-c-remove-duplicates', 'Remove repeats, keep the order', T, 'service-arrays-strings', 900, ['hashing', 'arrays'],
+    '<p>Print each value once, at its first appearance, keeping the original order.</p>',
+    N_SPEC + '<p>|a<sub>i</sub>| ≤ 10<sup>9</sup>.</p>', '<p>The values, space-separated.</p>', sol_dedupe,
+    samples=[arr_input([4, 2, 4, 1, 2, 5])], edge=[arr_input([1]), arr_input([3, 3, 3]), arr_input([1, 2, 3])],
+    rand=lambda: arr_input([random.randint(-random.choice([3, 10**9]), 10**9 if random.random() < 0.3 else 5) for _ in range(random.randint(1, SIZE))]), n_rand=8,
+    large=lambda: arr_input([random.randint(1, 5000) for _ in range(BIG)]))
+
+
+def sol_freq(s):
+    v = ints(s)
+    c = Counter(v[1:1 + v[0]])
+    return '\n'.join(f"{x} {k}" for x, k in c.items())
+
+
+add('co-c-frequency', 'How often does each value appear?', T, 'service-arrays-strings', 900, ['hashing', 'counting'],
+    '<p>For every distinct value, in order of its first appearance, print the value and how many times it appears.</p>',
+    N_SPEC + '<p>|a<sub>i</sub>| ≤ 10<sup>9</sup>.</p>', '<p>One line per distinct value: the value and its count.</p>', sol_freq,
+    samples=[arr_input([4, 2, 4, 1, 2, 4])], edge=[arr_input([1]), arr_input([-5, -5]), arr_input([3, 2, 1])],
+    rand=lambda: arr_input([random.randint(-5, random.choice([5, 10**9])) for _ in range(random.randint(1, SIZE))]), n_rand=8,
+    large=lambda: arr_input([random.randint(1, 3000) for _ in range(BIG)]))
+
+
+def sol_vowels(s):
+    line = s.split('\n')[0]
+    v = sum(1 for ch in line if ch.lower() in 'aeiou')
+    c = sum(1 for ch in line if ch.isalpha() and ch.lower() not in 'aeiou')
+    return f"{v} {c}"
+
+
+def gen_line(n, alpha):
+    t = ''.join(random.choice(alpha) for _ in range(n)).strip()
+    return one(t if t else 'a')
+
+
+TEXT = 'abcdefghijklmnopqrstuvwxyzABCDEFGHIJKLMNOPQRSTUVWXYZ    0123456789,.!?-'
+
+add('co-c-vowel-count', 'Vowels and consonants', T, 'service-arrays-strings', 800, ['strings', 'counting'],
+    '<p>Count the vowels (a, e, i, o, u, in either case) and the consonants (all other letters) in a line of text. Digits, spaces and punctuation count as neither.</p>',
+    '<p>One line of 1 to 10<sup>5</sup> characters: letters, digits, spaces and <code>,.!?-</code>. It does not start or end with a space.</p>',
+    '<p>Two numbers: vowels, then consonants.</p>', sol_vowels,
+    samples=[one('Placement Season 2026!'), one('rhythm')], edge=[one('a'), one('7'), one('AEIOU aeiou'), one('xyz XYZ')],
+    rand=lambda: gen_line(random.randint(1, SIZE), TEXT), n_rand=8, large=lambda: gen_line(10**5, TEXT))
+
+
+def sol_anagram(s):
+    a, b = s.split()[:2]
+    return 'YES' if Counter(a) == Counter(b) else 'NO'
+
+
+def gen_anagram(n, alpha):
+    a = rword(n, alpha)
+    b = list(a)
+    random.shuffle(b)
+    if random.random() < 0.4:
+        b[random.randrange(n)] = random.choice(alpha)
+    return f"{a}\n{''.join(b)}\n"
+
+
+add('co-c-anagram-check', 'Same letters?', T, 'service-arrays-strings', 800, ['strings', 'counting'],
+    '<p>Two words are anagrams if one is a rearrangement of the other (same letters, same counts). Print <code>YES</code> or <code>NO</code>.</p>',
+    '<p>Two lines, each a word of 1 to 10<sup>5</sup> lowercase letters.</p>', '<p><code>YES</code> or <code>NO</code>.</p>', sol_anagram,
+    samples=['listen\nsilent\n', 'apple\npaple\n', 'aab\nabb\n'], edge=['a\na\n', 'a\nb\n', 'ab\nabc\n'],
+    rand=lambda: gen_anagram(random.randint(1, SIZE), random.choice(['ab', 'abcde'])), n_rand=8,
+    large=lambda: gen_anagram(BIG * 3, 'abcdefghijklmnopqrstuvwxyz'))
+
+
+def sol_rev_words(s):
+    return ' '.join(w[::-1] for w in s.split('\n')[0].split(' '))
+
+
+def gen_words_line(k, L):
+    return one(' '.join(rword(random.randint(1, L)) for _ in range(k)))
+
+
+add('co-c-reverse-each-word', 'Reverse every word', T, 'service-arrays-strings', 800, ['strings'],
+    '<p>Reverse the letters of each word, keeping the words in their places.</p>',
+    '<p>One line: 1 to 10<sup>4</sup> words of lowercase letters, separated by single spaces.</p>', '<p>The changed line.</p>', sol_rev_words,
+    samples=[one('code every day'), one('a')], edge=[one('ab'), one('a b c'), one('racecar level')],
+    rand=lambda: gen_words_line(random.randint(1, 200), random.choice([3, 10])), n_rand=8, large=lambda: gen_words_line(10**4, 8))
+
+
+def sol_toggle(s):
+    return s.split('\n')[0].swapcase()
+
+
+add('co-c-toggle-case', 'Swap the case', T, 'service-arrays-strings', 800, ['strings'],
+    '<p>Change every uppercase letter to lowercase and every lowercase letter to uppercase. Leave all other characters as they are.</p>',
+    '<p>One line of 1 to 10<sup>5</sup> characters: letters, digits, spaces and <code>,.!?-</code>. It does not start or end with a space.</p>',
+    '<p>The changed line.</p>', sol_toggle,
+    samples=[one('Hello World 42!')], edge=[one('a'), one('Z'), one('9'), one('ABC def')],
+    rand=lambda: gen_line(random.randint(1, SIZE), TEXT), n_rand=8, large=lambda: gen_line(10**5, TEXT))
+
+
+def sol_leaders(s):
+    v = ints(s)
+    a = v[1:1 + v[0]]
+    out, best = [], None
+    for x in reversed(a):
+        if best is None or x > best:
+            out.append(x)
+            best = x
+    return fmt(out[::-1])
+
+
+add('co-c-leaders', 'Leaders of the line', T, 'service-arrays-strings', 1000, ['arrays', 'suffix maximum'],
+    '<p>A value is a leader if it is <b>strictly greater</b> than every value to its right (the last value is always a leader). Print the leaders in their original order.</p>',
+    N_SPEC + '<p>|a<sub>i</sub>| ≤ 10<sup>9</sup>.</p>', '<p>The leaders, space-separated.</p>', sol_leaders,
+    samples=[arr_input([16, 17, 4, 3, 5, 2])], edge=[arr_input([5]), arr_input([3, 3, 3]), arr_input([1, 2, 3]), arr_input([3, 2, 1])],
+    rand=lambda: arr_input([random.randint(-random.choice([5, 10**9]), 10**9) for _ in range(random.randint(1, SIZE))]), n_rand=8,
+    large=lambda: arr_input([random.randint(1, 10**9) for _ in range(BIG)]))
+
+
+def sol_miss_rep(s):
+    v = ints(s)
+    n = v[0]
+    c = Counter(v[1:1 + n])
+    rep = next(x for x, k in c.items() if k == 2)
+    miss = next(x for x in range(1, n + 1) if x not in c)
+    return f"{rep} {miss}"
+
+
+def gen_miss_rep(n):
+    a = list(range(1, n + 1))
+    i, j = random.sample(range(n), 2)
+    a[i] = a[j]
+    random.shuffle(a)
+    return arr_input(a)
+
+
+add('co-c-missing-repeating', 'One repeated, one missing', T, 'service-arrays-strings', 1100, ['arrays', 'math', 'counting'],
+    '<p>The array should hold each number 1 to n once, but one number appears twice and one is missing. Print the repeated number, then the missing one.</p>',
+    '<p>The first line holds n (2 ≤ n ≤ 2·10<sup>5</sup>). The second line holds n integers between 1 and n.</p>', '<p>Two numbers: repeated, then missing.</p>', sol_miss_rep,
+    samples=[arr_input([3, 1, 3]), arr_input([4, 3, 6, 2, 1, 1])], edge=[arr_input([1, 1]), arr_input([2, 2]), arr_input([1, 2, 2])],
+    rand=lambda: gen_miss_rep(random.randint(2, SIZE)), n_rand=8, large=lambda: gen_miss_rep(BIG))
+
+
+def sol_equilibrium(s):
+    v = ints(s)
+    a = v[1:1 + v[0]]
+    total, left = sum(a), 0
+    for i, x in enumerate(a):
+        if left == total - left - x:
+            return str(i)
+        left += x
+    return '-1'
+
+
+def gen_equi(n):
+    a = [random.randint(-5, 5) for _ in range(n)]
+    if random.random() < 0.5 and n >= 3:
+        i = random.randint(1, n - 2)
+        diff = sum(a[:i]) - sum(a[i + 1:])
+        a[n - 1] += diff
+    return arr_input(a)
+
+
+add('co-c-equilibrium', 'The balance point', T, 'service-arrays-strings', 1000, ['prefix sums'],
+    '<p>Find the first index i (from 0) where the sum of the values before i equals the sum of the values after i (an empty side sums to 0). Print <code>-1</code> if there is none.</p>',
+    N_SPEC + '<p>|a<sub>i</sub>| ≤ 10<sup>9</sup>.</p>', '<p>The index, or −1.</p>', sol_equilibrium,
+    samples=[arr_input([-7, 1, 5, 2, -4, 3, 0]), arr_input([1, 2, 3])], edge=[arr_input([5]), arr_input([0, 0]), arr_input([1, -1]), arr_input([10**9, 1, 10**9])],
+    rand=lambda: gen_equi(random.randint(1, SIZE)), n_rand=8, large=lambda: gen_equi(BIG))
+
+
+def sol_sort012(s):
+    v = ints(s)
+    return fmt(sorted(v[1:1 + v[0]]))
+
+
+add('co-c-sort-012', 'Sort the 0s, 1s and 2s', T, 'service-arrays-strings', 900, ['counting sort', 'two pointers'],
+    '<p>The array holds only 0, 1 and 2. Print it sorted. A count of each value, or the three-pointer "Dutch flag" pass, does it in O(n).</p>',
+    N_SPEC + '<p>Each a<sub>i</sub> is 0, 1 or 2.</p>', '<p>The sorted array.</p>', sol_sort012,
+    samples=[arr_input([2, 0, 2, 1, 1, 0])], edge=[arr_input([1]), arr_input([2, 2]), arr_input([0, 1, 2]), arr_input([2, 1, 0])],
+    rand=lambda: arr_input([random.randint(0, 2) for _ in range(random.randint(1, SIZE))]), n_rand=8,
+    large=lambda: arr_input([random.randint(0, 2) for _ in range(BIG * 3)]))
+
+
+def sol_ones(s):
+    v = ints(s)
+    best = cur = 0
+    for x in v[1:1 + v[0]]:
+        cur = cur + 1 if x == 1 else 0
+        best = max(best, cur)
+    return str(best)
+
+
+add('co-c-max-ones', 'Longest run of 1s', T, 'service-arrays-strings', 800, ['arrays', 'one pass'],
+    '<p>The array holds only 0s and 1s. Print the length of the longest run of consecutive 1s.</p>',
+    N_SPEC + '<p>Each a<sub>i</sub> is 0 or 1.</p>', '<p>The length.</p>', sol_ones,
+    samples=[arr_input([1, 1, 0, 1, 1, 1]), arr_input([0, 0])], edge=[arr_input([1]), arr_input([0]), arr_input([1] * 50)],
+    rand=lambda: arr_input([1 if random.random() < random.choice([0.5, 0.9]) else 0 for _ in range(random.randint(1, SIZE))]), n_rand=8,
+    large=lambda: arr_input([1 if random.random() < 0.95 else 0 for _ in range(BIG * 3)]))
+
+
+def sol_rle(s):
+    t = s.split()[0]
+    out, i = [], 0
+    while i < len(t):
+        ch = t[i]
+        j = i + 1
+        while j < len(t) and t[j].isdigit():
+            j += 1
+        out.append(ch * int(t[i + 1:j]))
+        i = j
+    return ''.join(out)
+
+
+def gen_rle(total):
+    parts, used = [], 0
+    while used < total:
+        k = min(random.choice([1, 2, 3, 9, 12, 100]), total - used)
+        parts.append(random.choice('abcxyz') + str(k))
+        used += k
+    return one(''.join(parts))
+
+
+add('co-c-rle-decode', 'Unpack the counts', T, 'service-arrays-strings', 900, ['strings', 'parsing'],
+    '<p>A string is stored as letters, each followed by how many times it repeats: <code>a3b1c12</code> means <code>aaab</code> followed by twelve <code>c</code>s. Print the unpacked string.</p>',
+    '<p>One line: the packed string. Every count is between 1 and 10<sup>5</sup> (it may have several digits), and the unpacked string has 1 to 10<sup>5</sup> letters.</p>',
+    '<p>The unpacked string.</p>', sol_rle,
+    samples=[one('a3b1c2'), one('x12')], edge=[one('a1'), one('z100000'), one('a1b1a1')],
+    rand=lambda: gen_rle(random.randint(1, 3000)), n_rand=8, large=lambda: gen_rle(10**5))
+
+
+def sol_pangram(s):
+    line = s.split('\n')[0].lower()
+    return 'YES' if set('abcdefghijklmnopqrstuvwxyz') <= set(line) else 'NO'
+
+
+def gen_pangram(n):
+    t = list(rword(n, 'abcdefghijklmnopqrstuvwxyz ABCDEFGHIJKLMNOPQRSTUVWXYZ'))
+    if random.random() < 0.5:
+        drop = random.choice('abcdefghijklmnopqrstuvwxyz')
+        t = [c for c in t if c.lower() != drop]
+    line = ''.join(t).strip() or 'a'
+    return one(line)
+
+
+add('co-c-pangram', 'Every letter at least once?', T, 'service-arrays-strings', 800, ['strings', 'counting'],
+    '<p>A pangram uses every letter of the English alphabet at least once (case does not matter). Print <code>YES</code> or <code>NO</code>.</p>',
+    '<p>One line of 1 to 10<sup>5</sup> characters: letters, digits, spaces and <code>,.!?-</code>. It does not start or end with a space.</p>',
+    '<p><code>YES</code> or <code>NO</code>.</p>', sol_pangram,
+    samples=[one('The quick brown fox jumps over the lazy dog'), one('Hello world')], edge=[one('abcdefghijklmnopqrstuvwxy'), one('ABCDEFGHIJKLMNOPQRSTUVWXYZ'), one('a')],
+    rand=lambda: gen_pangram(random.randint(20, 400)), n_rand=8, large=lambda: gen_pangram(10**5))
