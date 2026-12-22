@@ -47,7 +47,7 @@ function Diagonal() {
         <caption className="sr-only">Four languages and the diagonal language D. Press a cell to put a string in or take it out.</caption>
         <thead>
           <tr>
-            <th scope="col">Language</th>
+            <td />
             {words.map((w) => (
               <th key={w} scope="col">{w || 'ε'}</th>
             ))}
@@ -102,7 +102,7 @@ function Judge() {
           <tr>
             <th scope="col">Machine, on its own code</th>
             <th scope="col">You say</th>
-            <th scope="col">It does</th>
+            <th scope="col">Truth</th>
           </tr>
         </thead>
         <tbody>

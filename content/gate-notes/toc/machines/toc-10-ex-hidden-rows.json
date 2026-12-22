@@ -8,7 +8,7 @@
   ],
   "rows": [
     {
-      "name": "(a) Is the complement empty?",
+      "name": "(a) Is L̅ empty?",
       "cells": [
         "Is it Σ*?",
         "-no"

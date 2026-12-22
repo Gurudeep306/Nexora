@@ -513,7 +513,7 @@ export function limitFrames(which: LimitCase, k: number): BoardFrame[] {
       const t = columns(0, w, n, 44, 4)
       p.text('tn', t.x(0), 8, 'Tape')
       for (let i = 0; i < n; i++) p.box(`t${i}`, t.x(i), 22, t.w, 38, i < k ? '?' : i === n - 1 ? '…' : '', i < k ? 'strong' : 'quiet', { mono: true, size: 15 })
-      p.text('tr', t.x(0), 76, `${k === 1 ? 'The one cell' : `The ${k} cells`} that ${k} ${k === 1 ? 'step' : 'steps'} can read`, { size: 13 })
+      p.text('tr', t.x(0), 76, `What ${k} ${k === 1 ? 'step' : 'steps'} can read`, { size: 13 })
       if (!cards) return
       const per = p.slim ? 5 : 8
       const c = columns(0, w, per, 74, 6)
@@ -550,7 +550,7 @@ export interface TableRow {
 export function tableFrames(cols: string[], rows: TableRow[]): BoardFrame[] {
   const draw = (k: number) => (w: number) =>
     board(w, (p) => {
-      const lab = p.slim ? 104 : 210
+      const lab = p.slim ? Math.min(104, w * 0.32) : 210
       const c = columns(lab, w - lab, cols.length, 140, 5)
       cols.forEach((t, j) => p.box(`h${j}`, c.x(j), 0, c.w, 48, t, 'quiet', { size: 12 }))
       rows.forEach((r, i) => {

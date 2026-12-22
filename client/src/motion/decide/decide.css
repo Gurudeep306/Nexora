@@ -37,11 +37,13 @@
 /* the reader's own case */
 .dc-picks { display: flex; flex-wrap: wrap; gap: 4px; min-width: 0; }
 .dc-picks .am-try { font-family: var(--fig-sans); }
+/* too long for one line: the label goes above the choices, and no choice is squeezed */
+.dc-choice { flex-wrap: wrap; max-width: 100%; }
 .dc-label { font-size: 14px; color: var(--text-2); }
 
 /* make it yourself */
 .dc-grid { border-collapse: separate; border-spacing: 4px; max-width: 100%; font-size: 14px; }
-.dc-grid th { padding: 4px 6px; font-weight: 500; color: var(--text-3); text-align: center; overflow-wrap: anywhere; }
+.dc-grid th { padding: 4px 6px; font-weight: 500; color: var(--text-3); text-align: center; overflow-wrap: normal; }
 .dc-grid tbody th { text-align: start; font-weight: 550; color: var(--text); overflow-wrap: normal; }
 .dc-grid td { padding: 0; }
 .dc-grid .am-cellbtn { width: 100%; min-width: 48px; padding: 0 8px; font: 600 13px/1.2 var(--fig-sans); }

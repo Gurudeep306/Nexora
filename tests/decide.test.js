@@ -11,7 +11,8 @@ const dir = path.join(__dirname, '..', 'client', 'src', 'motion', 'decide');
 const load = (f) => import(pathToFileURL(path.join(dir, f)).href);
 const machines = path.join(__dirname, '..', 'content', 'gate-notes', 'toc', 'machines');
 const files = fs.readdirSync(machines).map((f) => [f, JSON.parse(fs.readFileSync(path.join(machines, f), 'utf8'))]).filter(([, s]) => s.kind === 'decide');
-const WIDTHS = [246, 254, 264, 292, 328, 400, 479, 480, 560, 640];
+// 238 px is what a folded example leaves on a 360 px phone.
+const WIDTHS = [238, 246, 254, 264, 292, 328, 400, 479, 480, 560, 640];
 
 const subsets = (all) => Array.from({ length: 2 ** all.length - 1 }, (_, i) => all.filter((_, j) => ((i + 1) >> j) & 1));
 

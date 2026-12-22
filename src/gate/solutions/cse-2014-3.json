@@ -1736,7 +1736,7 @@
       ],
       "steps": [
         {
-          "title": "Σ* is countable",
+          "title": "$\\Sigma^*$ is countable",
           "body": "List strings by length, then in dictionary order: $\\varepsilon, a, b, aa, ab, \\dots$ (for $\\Sigma = \\{a, b\\}$). Every string gets a finite position, so $\\Sigma^*$ is countably infinite."
         },
         {
@@ -1745,7 +1745,7 @@
         }
       ],
       "answer": {
-        "value": "2^(Σ*) is uncountable and Σ* is countable",
+        "value": "$2^{\\Sigma^*}$ is uncountable and $\\Sigma^*$ is countable",
         "choice": [
           "C"
         ],
