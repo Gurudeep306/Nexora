@@ -55,6 +55,14 @@ Joining the last $b$ adds $2 - 1 = 1$. So **6 states**, with one start and one a
 :::
 ::::
 
+:::trick{#trick-state-sum title="Count without drawing" depth="quick"}
+Add the symbols, the unions and the stars, and double the sum. Take away 1 for each joining.
+
+- **Works when:** the construction shares a state when it joins two parts, as here.
+- **Fails when:** your book joins with an $\varepsilon$-arrow. Then nothing is taken away: $(ab)^*b$ has 8 states, not 6.
+- **Example:** $(ab)^*b$ has 3 symbols, 1 star and 2 joinings: $2 \cdot 4 - 2 = 6$.
+:::
+
 :::note{#note-textbook title="Your book may count more" depth="quick"}
 Some books join two parts with an $\varepsilon$-arrow and keep both states. The language is the same. The
 smallest DFA is a different question: there you may merge states.
@@ -94,20 +102,71 @@ Five strings: `a`, `ba`, `ab`, $\varepsilon$ and `aa`. Most wrong machines fail 
 :::
 ::::
 
+:::trick{#trick-start title="Look at the start state first" depth="quick"}
+Can the expression make $\varepsilon$? In a DFA the start state accepts exactly then. This drops options before you run anything.
+
+- **Works when:** the machine has no $\varepsilon$-arrow at the start.
+- **Fails when:** an $\varepsilon$-arrow leads from the start to an accepting state. Then $\varepsilon$ is accepted, although the start state has no double circle.
+- **Example:** for $(a+b)^*b$ drop every DFA whose start state accepts.
+:::
+
 :::pyq{id="it-2007-cs-72" view="row" title="Which DFA is R?" tests="ex-which,fig-which" depth="quick"}
 :::
 :::pyq{id="it-2007-cs-71" view="row" title="Which NFA is R?" tests="ex-which,fig-which" depth="quick"}
 :::
 :::practice{id="nx-toc-04-02-q03" view="row" title="Read an NFA from its table" depth="quick"}
 :::
-:::practice{id="nx-toc-04-02-q04" view="row" title="Smallest DFA for a(a+b)*b" depth="quick"}
+:::pyq{id="cse-2023-cs-9" view="row" title="An ε-NFA for identifiers" tests="ex-which,trap-star" depth="quick"}
 :::
 :::practice{id="nx-toc-04-02-q05" view="row" title="Which strings get through?" depth="quick"}
 :::
 
+## Straight to the smallest DFA
+
+**Spot it:** “the minimum number of states of a DFA for this expression”.
+
+Skip the NFA. Ask after each symbol: **what may still come?** The answer is again an expression. Two
+prefixes with the same answer share one state, so the DFA is the smallest from the beginning.
+
+:::regex{#fig-direct spec="toc-04-direct" depth="quick"}
+:::
+
+**Rule:** the smallest complete DFA has one state for each different answer. “Nothing” is an answer too: the dead state.
+
+::::example{#ex-direct level="gate" title="Count the different answers" depth="quick"}
+How many states does the smallest complete DFA for $b^*a(a+b)$ have?
+
+:::step{why="Before the first a, a b changes nothing."}
+Start: $b^*a(a+b)$. After b the same is still to come. After a only $a+b$ is.
+:::
+
+:::step{why="Follow the new answer until nothing new appears."}
+From $a+b$ any symbol leaves $\varepsilon$. From $\varepsilon$ any symbol leaves nothing.
+:::
+
+:::answer
+Four answers: the whole expression, $a+b$, $\varepsilon$ and nothing. So 4 states.
+:::
+::::
+
+:::trick{#trick-lower title="The shortest string gives a lower limit" depth="quick"}
+If the shortest string has length n, the smallest DFA has at least $n+1$ states. Drop every smaller option.
+
+- **Works when:** you use it to drop options.
+- **Fails when:** you take it as the answer. $ab(a+b)^*$ needs 4 states, not 3, because of the dead state.
+- **Example:** $(a+b)^*aba$ needs at least 4 states, and 4 are enough.
+:::
+
+:::practice{id="nx-toc-04-02-q04" view="row" title="Smallest DFA for a(a+b)*b" depth="quick"}
+:::
+:::practice{id="nx-toc-04-02-q06" view="row" title="Two ways to begin" depth="quick"}
+:::
+:::practice{id="nx-toc-04-02-q07" view="row" title="Which prefixes share a state?" depth="quick"}
+:::
+
 ## Now build one
 
-Go straight from the expression to a DFA. Ask of each state: what may still come?
+Use the same question for each state: what may still come?
 
 :::machine{#try-dfa spec="toc-04-try-dfa" depth="quick"}
 :::
@@ -118,6 +177,7 @@ Go straight from the expression to a DFA. Ask of each state: what may still come
 - A star needs an arrow back and an arrow past.
 - Which machine: run $\varepsilon$, the shortest string, then each star used once.
 - One wrong answer drops a machine. Agreeing on a few strings proves nothing.
+- Smallest DFA: one state for each different answer to “what may still come?”
 :::
 
 Next: [go back from a machine to an expression](lesson:automaton-to-regex).

@@ -3092,6 +3092,7 @@
           "reason": "Both terms start with $10$ or $110$, so the shortest string $11$ is missing."
         }
       ],
+      "shortcut": "Follow the equations on the shortest way to $\\lambda$: $X_0 \\to 1X_1 \\to 11X_2 \\to 11$. A, B and D need at least three symbols. Only C makes `11`.\n\n- **Works when:** the options have different shortest strings.\n- **Fails when:** two options share it. $1(0+1)^*1$ also makes `11`, but it makes `111` too, which the equations cannot.",
       "pitfalls": [
         "Forgetting the $\\lambda$ in $X_2$, which produces the trailing 1 in $X_1$.",
         "Assuming every string contains a 0 — $11 \\in X_0$."

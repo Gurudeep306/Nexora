@@ -441,6 +441,7 @@
           "reason": "$L.(L.D)^*$ forces strict alternation after the first letter, so it rejects \"ab\" and \"a12\"."
         }
       ],
+      "shortcut": "The first symbol must be a letter, so it must stand outside every bracket and star. That leaves B and D. D cannot make `LL`, so it is B.\n\n- **Works when:** one kind of symbol is required at the first place.\n- **Fails when:** the first place has a choice. If a name may also begin with `_`, the right answer begins with a bracket: $(L+\\_)(L+D+\\_)^*$.",
       "verification": "Test \"x\", \"ab\", \"a1b2c\": only B accepts all three and rejects \"1a\"."
     },
     "cse-1995-a-10": {

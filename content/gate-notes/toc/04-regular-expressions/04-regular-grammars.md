@@ -25,7 +25,7 @@ you see that, four kinds of GATE question become questions about a small machine
 **Spot it:** transitions $\delta(A,a)=B$ on one side and rules $A \to aB$ on the other.
 
 In a **right-linear** grammar the variable stands at the right end: $A \to aB$. Read it as an arrow on
-a from A to B. $A \to \varepsilon$ makes A accepting. $A \to a$ goes to one extra accepting state.
+a from A to B. $A \to \varepsilon$ makes A accepting. $A \to a$ goes to one extra accepting state, and $A \to B$ is an $\varepsilon$-arrow.
 
 :::regex{#fig-machine spec="toc-04-grammar-machine" depth="quick"}
 :::
@@ -55,6 +55,30 @@ $P \to 0P \mid 1Q$, $\;Q \to 0Q \mid 1P \mid \varepsilon$: an odd number of 1s.
 :::
 ::::
 
+::::example{#ex-turn level="medium" title="From left-linear to right-linear" depth="quick"}
+Write a right-linear grammar for $S \to Ab$, $\;A \to Aa \mid a$.
+
+:::step{why="In a left-linear grammar an arrow runs from the variable on the right to the one on the left."}
+start to A on a, A to A on a, A to S on b, and S accepts.
+:::
+
+:::step{why="Now read the same arrows forwards: from, symbol, to."}
+$T \to aA$, $\;A \to aA \mid bS$, $\;S \to \varepsilon$
+:::
+
+:::answer
+$T \to aA$, $\;A \to aA \mid b$ with start variable T. Both make $aa^*b$.
+:::
+::::
+
+:::trick{#trick-mirror title="Mirror the rules, mirror the strings" depth="quick"}
+Write every rule of a left-linear grammar backwards. The new grammar is right-linear and easy to read. Then read its strings backwards.
+
+- **Works when:** you turn the strings back at the end.
+- **Fails when:** you forget that. $S \to Ab$, $A \to Aa \mid a$ makes `ab`, but the mirrored rules make `ba`.
+- **Example:** $S \to S0 \mid 1$ mirrored is $S \to 0S \mid 1$, which makes $0^*1$. So the answer is $10^*$.
+:::
+
 :::pyq{id="it-2004-it-41" view="row" title="Rules for a two-state machine" tests="ex-convert" depth="quick"}
 :::
 
@@ -62,6 +86,8 @@ $P \to 0P \mid 1Q$, $\;Q \to 0Q \mid 1P \mid \varepsilon$: an odd number of 1s.
 $\delta(B,a)$ is printed twice. Read the first one as $\delta(B,b)=B$. Then option B fits exactly.
 :::
 :::practice{id="nx-toc-04-04-q01" view="row" title="Which grammar is this machine?" depth="quick"}
+:::
+:::practice{id="nx-toc-04-04-q06" view="row" title="The same language, built forwards" depth="quick"}
 :::
 
 ## Which language does it make?
@@ -89,6 +115,14 @@ So exactly two 1s must be written.
 All binary strings with exactly two 1s: $0^*10^*10^*$.
 :::
 ::::
+
+:::trick{#trick-loop-exit title="Loops with a star, then the exit" depth="quick"}
+Read $A \to rA \mid s$ as $r^*s$ at once. For $A \to Ar \mid s$ it is $sr^*$.
+
+- **Works when:** every other rule of A is an exit that does not come back to A.
+- **Fails when:** A has two loops and you star them one by one. $A \to aA \mid bA \mid c$ is $(a+b)^*c$, not $a^*b^*c$.
+- **Example:** $S \to abS \mid bA$, $A \to aA \mid \varepsilon$ makes $(ab)^*ba^*$.
+:::
 
 :::pyq{id="it-2007-cs-46" view="row" title="Two grammars over x, y, z" tests="ex-language" depth="quick"}
 :::
@@ -126,6 +160,14 @@ $\max(2, 1+1) = 2$ states: odd and even.
 :::
 ::::
 
+:::trick{#trick-drop-loop title="Drop the longer round trip" depth="quick"}
+If one round trip is a multiple of another, cross it out. It adds no new length.
+
+- **Works when:** the longer trip is a multiple of the shorter one.
+- **Fails when:** it is not. Trips of 2 and 3 with the exit $\varepsilon$ make every length except 1. That DFA has 3 states, not 2.
+- **Example:** $S \to aaS \mid aaaaS \mid \varepsilon$ makes the even lengths, so 2 states.
+:::
+
 :::pyq{id="it-2005-cs-39" view="row" title="Two paths back to S" tests="ex-ring,fig-ring" depth="quick"}
 :::
 :::practice{id="nx-toc-04-04-q03" view="row" title="A long exit" depth="quick"}
@@ -159,6 +201,14 @@ Only the total length matters: $(aa)^*$.
 Regular, although the rule has symbols on both sides. With a b in the middle it is not.
 :::
 ::::
+
+:::trick{#trick-one-terminal title="One terminal means regular" depth="quick"}
+If a context-free grammar writes only a's, its language is regular, whatever the rules look like. Tick it and go on.
+
+- **Works when:** exactly one terminal appears in the whole grammar.
+- **Fails when:** a second terminal appears, even once. $S \to aSa \mid b$ makes $a^nba^n$, which is not regular.
+- **Example:** $S \to aSa \mid aa$ makes all even lengths from 2: regular.
+:::
 
 :::pyq{id="cse-2016-2-cs-17" view="row" title="Two small grammars" tests="fig-owed" depth="quick"}
 :::

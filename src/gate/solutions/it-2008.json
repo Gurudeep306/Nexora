@@ -256,6 +256,7 @@
           "reason": "Accepts $1101$ (three 1s) and rejects $11$."
         }
       ],
+      "shortcut": "“Exactly” means no free part may hold a 1. A and D contain $(0+1)$, so they can add a third 1. B glues the two 1s together and loses `101`. C is left.\n\n- **Works when:** the question says “exactly” or “at most”.\n- **Fails when:** it says “at least two 1s”. Then the free parts are needed, and C would lose `111`.",
       "verification": "Checked 11, 101, 0110 (accepted) and 111, 1 (rejected) against C."
     },
     "it-2008-it-6": {

@@ -7,7 +7,7 @@
 */
 import { type Machine } from '../automata/machine.ts'
 import { CONDITION_KINDS, CONDITION_MAX, type Condition } from './conditions.ts'
-import { compareFrames, countFrames, cutFrames, deriveFrames, eliminateFrames, makeFrames, matchFrames, missFrames, optionFrames, owedFrames, samplesOf, solveFrames, unrollFrames, type Owing } from './frames.ts'
+import { blockFrames, compareFrames, countFrames, cutFrames, deriveFrames, directFrames, eliminateFrames, makeFrames, matchFrames, missFrames, optionFrames, owedFrames, samplesOf, shortenFrames, solveFrames, unrollFrames, type Owing } from './frames.ts'
 import { useful } from './eliminate.ts'
 import { grammarMachine, readGrammar } from './grammar.ts'
 import { alphabetOf, leaves, nullable, parse, type Re } from './regex.ts'
@@ -32,6 +32,9 @@ export type RegexSpec = Base &
     | { kind: 'compare'; left: string; right: string; pairs?: [string, string][] }
     | { kind: 'miss'; expr: string }
     | { kind: 'count'; parts: string[]; length: number; goal: 'in' | 'out' }
+    | { kind: 'blocks'; blocks: [string, string]; length: number }
+    | { kind: 'simplify'; expr: string; more: string[] }
+    | { kind: 'direct'; expr: string; more: string[] }
     | { kind: 'thompson'; expr: string; tries: string[] }
     | { kind: 'options'; expr: string; options: { name: string; machine: Machine }[] }
     | { kind: 'remove'; cases: Case[] }
@@ -44,7 +47,7 @@ export type RegexSpec = Base &
 export type RegexKind = RegexSpec['kind']
 
 /** The figure must stay readable: a reader's own expression, string and grammar stop here. */
-export const LIMITS = { text: 24, symbols: 9, letters: 3, input: 10, build: 7, step: 5, stop: 5, length: 4 }
+export const LIMITS = { text: 24, symbols: 9, letters: 3, input: 10, build: 7, step: 5, stop: 5, length: 4, block: 4, blocks: 7 }
 
 /** Reads a reader's expression; throws a sentence they can act on. */
 export function readExpression(text: string, most = LIMITS.symbols): Re {
@@ -53,6 +56,14 @@ export function readExpression(text: string, most = LIMITS.symbols): Re {
   if (leaves(r).length > most) throw new Error(`Use at most ${most} symbols, so that it can be drawn.`)
   if (alphabetOf(r).length > LIMITS.letters) throw new Error(`Use at most ${LIMITS.letters} different symbols.`)
   return r
+}
+/** Reads the two blocks of a count; throws a sentence. */
+export function readBlocks(texts: string[]): [string, string] {
+  const l = texts.map((t) => t.trim())
+  if (l.length !== 2 || l.some((t) => !/^[a-zA-Z0-9]+$/.test(t))) throw new Error('A block is a plain string, such as 0 or 10.')
+  if (l.some((t) => t.length > LIMITS.block)) throw new Error(`A block has at most ${LIMITS.block} symbols here.`)
+  if (l[0] === l[1]) throw new Error('The two blocks must be different.')
+  return [l[0], l[1]]
 }
 /** The symbols of a figure: those of its expressions, and never fewer than two, so that something can go wrong. */
 export function alphabetFor(...rs: Re[]): string[] {
@@ -71,6 +82,9 @@ const FIELDS: Record<RegexKind, string[]> = {
   compare: ['left', 'right', 'pairs'],
   miss: ['expr'],
   count: ['parts', 'length', 'goal'],
+  blocks: ['blocks', 'length'],
+  simplify: ['expr', 'more'],
+  direct: ['expr', 'more'],
   thompson: ['expr', 'tries'],
   options: ['expr', 'options'],
   remove: ['cases'],
@@ -97,6 +111,12 @@ export function storiesOf(s: RegexSpec): { title: string; text?: string; result?
       return [missFrames(parse(s.expr), alphabetFor(parse(s.expr)))]
     case 'count':
       return [countFrames(s.parts.map(parse), alphabetFor(...s.parts.map(parse)), s.length, s.goal)]
+    case 'blocks':
+      return [blockFrames(s.blocks, s.length)]
+    case 'simplify':
+      return [s.expr, ...s.more].map((e) => shortenFrames(parse(e)))
+    case 'direct':
+      return [s.expr, ...s.more].map((e) => directFrames(parse(e), alphabetFor(parse(e))).frames)
     case 'thompson':
       return [thompson(parse(s.expr), alphabetFor(parse(s.expr))).steps]
     case 'options':
@@ -160,6 +180,18 @@ export function regexSpecProblems(v: unknown): string[] {
     s.parts?.forEach((p) => expr(p, 'parts'))
     if (!(s.length >= 1 && s.length <= LIMITS.length)) out.push(`length must be from 1 to ${LIMITS.length}`)
     if (s.goal !== 'in' && s.goal !== 'out') out.push('goal must be in | out')
+  }
+  if (s.kind === 'blocks') {
+    try {
+      readBlocks(s.blocks ?? [])
+    } catch (e) {
+      out.push(`blocks: ${said(e)}`)
+    }
+    if (!(s.length >= 2 && s.length <= LIMITS.blocks)) out.push(`length must be from 2 to ${LIMITS.blocks}`)
+  }
+  if (s.kind === 'simplify' || s.kind === 'direct') {
+    if (!Array.isArray(s.more)) out.push('more must list expressions')
+    ;[s.expr, ...(s.more ?? [])].forEach((e) => expr(e, 'expr'))
   }
   if (s.kind === 'thompson') {
     expr(s.expr, 'expr', LIMITS.build)

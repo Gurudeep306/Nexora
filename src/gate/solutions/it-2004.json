@@ -360,6 +360,7 @@
           "reason": "Equivalent: a and b come from a\\*b\\*, and c from c\\*."
         }
       ],
+      "shortcut": "Every option is one big star, so ask only for the single symbols. If a, b and c can each be made, every string can. In C an a comes only together with a b. So C is the odd one.\n\n- **Works when:** the whole expression stands under a star.\n- **Fails when:** it does not. $a^*b^*c^*$ makes a, b and c, but not `ba`.",
       "pitfalls": [
         "(ab)\\* is not a\\*b\\*. It forces a and b to appear as adjacent \"ab\" pairs."
       ],
@@ -2372,6 +2373,7 @@
           "reason": "$A\\to bA$ and $A\\to\\varepsilon$ are wrong; B is the final state, not A."
         }
       ],
+      "shortcut": "Look first at the $\\varepsilon$-rule: it belongs to the accepting state B, so C and D are out. Then one arrow decides: $\\delta(A,a)=A$ needs $A \\to aA$. That is B.\n\n- **Works when:** the grammars stop only with $\\varepsilon$-rules.\n- **Fails when:** a grammar stops with a symbol. $A \\to aA \\mid bB \\mid b$, $B \\to bB \\mid aA \\mid b$ has no $\\varepsilon$-rule and still fits this machine.",
       "pitfalls": [
         "Adding $\\varepsilon$-productions to the start state instead of to the final state."
       ],

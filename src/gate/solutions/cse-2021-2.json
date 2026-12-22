@@ -3780,6 +3780,7 @@
           "reason": "Generates 11100 (= 28), which is not a multiple of 3; after \"11\" the DFA is back at state 0, so (1+00)\\* and the closing 00 are wrong there."
         }
       ],
+      "shortcut": "A star may use one block alone, so every block must be a multiple of 3 by itself. In D the block $11(1+00)^*00$ makes `11100`, which is 28. So D is out. The blocks of A, B and C pass, and each has `11` and `1001`.\n\n- **Works when:** the option is one big star and you look for a wrong number in it.\n- **Fails when:** you take it as a proof. All blocks of $(0+11)^*$ are multiples of 3, but it cannot make `1001`, which is 9.",
       "pitfalls": [
         "Reading \"11\" in D as a path to state 2 — \"11\" returns to state 0."
       ],

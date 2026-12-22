@@ -49,6 +49,19 @@
 .rx-chip[data-mark='right'] { box-shadow: inset 0 0 0 2px var(--fig-accent); background: transparent; font-weight: 700; }
 .rx-chip[data-mark='again'] { background: var(--fig-line); color: var(--fig-on-ink); text-decoration: line-through; text-decoration-thickness: 2px; text-decoration-color: var(--fig-accent); }
 
+/* what may still come */
+:root[data-ui='ink'] .am .rx-future { display: table; width: 100%; max-width: 34rem; margin: 0; border-collapse: collapse; background: none; box-shadow: none; font-size: 14px; }
+:root[data-ui='ink'] .am .rx-future tr { background: none; border: 0; }
+:root[data-ui='ink'] .am .rx-future tbody tr { border-top: 1px solid var(--hairline, var(--edge)); animation: rx-in 260ms both; }
+:root[data-ui='ink'] .am .rx-future :is(th, td) { padding: 9px 8px; border: 0; background: none; text-align: center; vertical-align: middle; font: 600 14px var(--fig-mono); color: var(--fig-ink); }
+:root[data-ui='ink'] .am .rx-future thead th { font: 500 13px var(--fig-sans); color: var(--text-3); }
+:root[data-ui='ink'] .am .rx-future :is(th, td):first-child { width: 4.2em; text-align: start; }
+:root[data-ui='ink'] .am .rx-future :is(th, td):nth-child(2) { text-align: start; overflow-wrap: anywhere; }
+:root[data-ui='ink'] .am .rx-future tr[data-now] :is(th, td) { background: var(--surface-3); }
+:root[data-ui='ink'] .am .rx-future tr[data-now] th { color: var(--fig-accent); }
+:root[data-ui='ink'] .am .rx-stop { display: block; font: 500 12px var(--fig-sans); color: var(--ok); }
+:root[data-ui='ink'] .am .rx-none { font: 500 14px var(--fig-sans); color: var(--text-3); }
+
 /* removing states */
 .rx-arc, .rx-state { transition: opacity 260ms; }
 .rx-arc[data-off] { opacity: 0; }

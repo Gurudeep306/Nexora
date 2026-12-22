@@ -38,7 +38,7 @@ export function RegexStage({ frames, index, speed, still, label, onSettled, mach
     done.current = onSettled
   })
   // The machine views settle with their token; every other view after its change.
-  const own = view.k !== 'form'
+  const own = view.k !== 'form' && view.k !== 'direct'
   useEffect(() => {
     if (!own) return
     const t = window.setTimeout(() => done.current(), still ? 0 : CHANGE / speed)
@@ -84,6 +84,8 @@ export function RegexStage({ frames, index, speed, still, label, onSettled, mach
       )
     case 'form':
       return <Form frames={frames} view={view} at={at} speed={speed} still={still} label={label} onSettled={onSettled} machine={machine!} />
+    case 'direct':
+      return <Direct frames={frames} view={view} at={at} speed={speed} still={still} label={label} onSettled={onSettled} machine={machine!} />
     case 'owed':
       return (
         <div className="rx-pair" role="img" aria-label={label}>
@@ -163,10 +165,10 @@ function List({ view, label }: { view: Extract<View, { k: 'list' }>; label: stri
         {view.heads.map((h, i) => (
           <li key={i} data-tone={h.tone} data-on={h.on || undefined}>
             <code>{h.text}</code>
-            {two && <span>only this one</span>}
+            {two && <span>{view.plain ? 'last block' : 'only this one'}</span>}
           </li>
         ))}
-        {two && (
+        {two && !view.plain && (
           <li data-tone="in" data-on>
             <span>both</span>
           </li>
@@ -182,7 +184,7 @@ function List({ view, label }: { view: Extract<View, { k: 'list' }>; label: stri
                   {r.items.map((i) => (
                     <span key={i.w} className="rx-chip" data-mark={i.mark}>
                       {i.w || 'ε'}
-                      {TONE[i.mark] && <span className="sr-only"> {TONE[i.mark]}</span>}
+                      {TONE[i.mark] && !view.plain && <span className="sr-only"> {TONE[i.mark]}</span>}
                     </span>
                   ))}
                 </span>
@@ -229,6 +231,43 @@ function Form({ frames, view, at, speed, still, label, onSettled, machine }: { f
       </p>
       <p className="rx-rule">{view.rule ?? (view.used.length ? ruleText(view.used[view.used.length - 1]) : ' ')}</p>
       <MachineStage machine={machine} frames={run} index={at} speed={speed} still={still} label={`${label}${verdict ? `: ${verdict}ed` : ''}`} onSettled={onSettled} />
+    </div>
+  )
+}
+
+/** The table a student writes in the exam, and the machine that grows from it. */
+function Direct({ frames, view, at, speed, still, label, onSettled, machine }: { frames: RegexFrame[]; view: Extract<View, { k: 'direct' }>; at: number; speed: number; still: boolean; label: string; onSettled: () => void; machine: Machine }) {
+  const run = useMemo(() => frames.map((f): MachineFrame => (f.view.k === 'direct' ? f.view.machine : { title: '' })), [frames])
+  return (
+    <div className="rx-stage">
+      <table className="rx-future" aria-label={label}>
+        <thead>
+          <tr>
+            <th scope="col">State</th>
+            <th scope="col">May still come</th>
+            {view.alphabet.map((c) => (
+              <th key={c} scope="col">
+                {c}
+              </th>
+            ))}
+          </tr>
+        </thead>
+        <tbody>
+          {view.rows.map((r) => (
+            <tr key={r.id} data-now={r.id === view.now || undefined}>
+              <th scope="row">
+                {r.id}
+                {r.accepts && <span className="rx-stop">accepts</span>}
+              </th>
+              <td>{r.still === '∅' ? <span className="rx-none">nothing</span> : r.still}</td>
+              {view.alphabet.map((c) => (
+                <td key={c}>{r.to[c] ?? ''}</td>
+              ))}
+            </tr>
+          ))}
+        </tbody>
+      </table>
+      <MachineStage machine={machine} frames={run} index={at} speed={speed} still={still} label={label} onSettled={onSettled} />
     </div>
   )
 }

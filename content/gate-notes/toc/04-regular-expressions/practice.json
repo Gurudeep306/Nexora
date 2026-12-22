@@ -284,6 +284,109 @@
     "source": "nexora"
   },
   {
+    "id": "nx-toc-04-01-q08",
+    "type": "MCQ",
+    "marks": 1,
+    "text": "Which expression makes the same strings as $\\varnothing^*(\\varepsilon + a)^* + \\varnothing b$?",
+    "options": [
+      {
+        "l": "A",
+        "t": "$\\varnothing$"
+      },
+      {
+        "l": "B",
+        "t": "$a^*$"
+      },
+      {
+        "l": "C",
+        "t": "$a^*+b$"
+      },
+      {
+        "l": "D",
+        "t": "$aa^*$"
+      }
+    ],
+    "answer": "B",
+    "solution": [
+      "$\\varnothing^* = \\varepsilon$, because zero rounds are always allowed. So the first factor vanishes.",
+      "$(\\varepsilon+a)^* = a^*$, because zero rounds already make $\\varepsilon$.",
+      "$\\varnothing b = \\varnothing$, and $\\varnothing$ adds nothing to the union. What is left is $a^*$."
+    ],
+    "concept": "∅ kills a concatenation and vanishes from a union, but its star is ε.",
+    "common_wrong": [
+      {
+        "answer": "A",
+        "why": "$\\varnothing^*$ is not empty. It makes $\\varepsilon$."
+      },
+      {
+        "answer": "C",
+        "why": "$\\varnothing b$ makes no string at all, not even `b`."
+      }
+    ],
+    "blocks": [
+      "fig-shorten",
+      "ex-shorten"
+    ],
+    "source": "nexora"
+  },
+  {
+    "id": "nx-toc-04-01-q09",
+    "type": "NAT",
+    "marks": 2,
+    "text": "How many binary strings of length 7 have no two 1s next to each other?",
+    "answer": 34,
+    "solution": [
+      "The expression is $(0+10)^*(\\varepsilon+1)$: the star part, or the star part and one last 1.",
+      "For $(0+10)^*$ the last block is 0 or 10, so $f(n) = f(n-1) + f(n-2)$: 1, 1, 2, 3, 5, 8, 13, 21 for lengths 0 to 7.",
+      "Without the last 1 there are $f(7) = 21$ strings, and with it $f(6) = 13$. No string is in both groups. $21 + 13 = 34$."
+    ],
+    "concept": "Split by the loose end, then look back from the last block.",
+    "common_wrong": [
+      {
+        "answer": 21,
+        "why": "These are only the strings that end with 0. The ones that end with 1 are missing."
+      },
+      {
+        "answer": 55,
+        "why": "That is the count for length 8."
+      }
+    ],
+    "blocks": [
+      "fig-blocks",
+      "ex-blocks",
+      "patterns"
+    ],
+    "source": "nexora"
+  },
+  {
+    "id": "nx-toc-04-01-q10",
+    "type": "NAT",
+    "marks": 1,
+    "text": "How many strings over $\\{a,b\\}$ of length at most 4 are made by both $a^*b^*$ and $b^*a^*$?",
+    "answer": 9,
+    "solution": [
+      "$a^*b^*$ puts every a in front, and $b^*a^*$ puts every b in front.",
+      "A string with both symbols cannot do both. So the common strings use one symbol only, or none.",
+      "$\\varepsilon$, four strings of a's and four strings of b's: $1 + 4 + 4 = 9$."
+    ],
+    "concept": "The overlap of two ordered stars is the empty string and the strings of one symbol.",
+    "common_wrong": [
+      {
+        "answer": 8,
+        "why": "$\\varepsilon$ is made by both too."
+      },
+      {
+        "answer": 10,
+        "why": "$\\varepsilon$ was counted twice, once for each symbol."
+      }
+    ],
+    "blocks": [
+      "fig-count",
+      "ex-count"
+    ],
+    "source": "nexora"
+  },
+  {
     "id": "nx-toc-04-02-q01",
     "type": "NAT",
     "marks": 1,
@@ -473,6 +576,90 @@
     "blocks": [
       "fig-thompson",
       "ex-which"
+    ],
+    "source": "nexora"
+  },
+  {
+    "id": "nx-toc-04-02-q06",
+    "type": "NAT",
+    "marks": 2,
+    "text": "How many states does the smallest complete DFA for $ab(a+b)^* + ba(a+b)^*$ have?",
+    "answer": 5,
+    "solution": [
+      "Start: the whole expression may still come.",
+      "After a: only $b(a+b)^*$. After b: only $a(a+b)^*$. These are two different answers.",
+      "After `ab` or `ba` anything may come: $(a+b)^*$. After `aa` or `bb` nothing can.",
+      "Five answers: the start, after a, after b, anything, nothing."
+    ],
+    "concept": "Count the different answers to “what may still come?”, and do not forget “nothing”.",
+    "common_wrong": [
+      {
+        "answer": 4,
+        "why": "The dead state for `aa` and `bb` is missing."
+      },
+      {
+        "answer": 6,
+        "why": "After `ab` and after `ba` the same strings may follow, so they share one state."
+      }
+    ],
+    "blocks": [
+      "fig-direct",
+      "ex-direct"
+    ],
+    "source": "nexora"
+  },
+  {
+    "id": "nx-toc-04-02-q07",
+    "type": "MSQ",
+    "marks": 2,
+    "text": "In the smallest DFA for $(a+b)^*ab(a+b)^*$, which strings lead to the same state as `bba`?",
+    "options": [
+      {
+        "l": "A",
+        "t": "`a`"
+      },
+      {
+        "l": "B",
+        "t": "`b`"
+      },
+      {
+        "l": "C",
+        "t": "`aa`"
+      },
+      {
+        "l": "D",
+        "t": "`ab`"
+      }
+    ],
+    "answer": [
+      "A",
+      "C"
+    ],
+    "solution": [
+      "After `bba` a b finishes the pattern: either a b comes next, or the pattern is still ahead.",
+      "The same is true after every string that ends in a and does not contain `ab` yet: `a` and `aa`.",
+      "`b` leaves the start answer. `ab` has found the pattern, so anything may follow."
+    ],
+    "concept": "Two strings share a state exactly when the same strings may follow them.",
+    "common_wrong": [
+      {
+        "answer": [
+          "A",
+          "B",
+          "C"
+        ],
+        "why": "After `b` the string b does not finish the pattern. After `bba` it does."
+      },
+      {
+        "answer": [
+          "A"
+        ],
+        "why": "`aa` also waits for a b."
+      }
+    ],
+    "blocks": [
+      "fig-direct",
+      "ex-direct"
     ],
     "source": "nexora"
   },
@@ -725,6 +912,53 @@
     "source": "nexora"
   },
   {
+    "id": "nx-toc-04-03-q06",
+    "type": "MCQ",
+    "marks": 2,
+    "text": "Which expression describes all strings over $\\{a,b\\}$ that contain neither `aa` nor `bb`?",
+    "options": [
+      {
+        "l": "A",
+        "t": "$(ab)^*(\\varepsilon+a)$"
+      },
+      {
+        "l": "B",
+        "t": "$(ab+ba)^*(\\varepsilon+a+b)$"
+      },
+      {
+        "l": "C",
+        "t": "$(\\varepsilon+b)(ab)^*(\\varepsilon+a)$"
+      },
+      {
+        "l": "D",
+        "t": "$(ab)^*+(ba)^*$"
+      }
+    ],
+    "answer": "C",
+    "solution": [
+      "The symbols must alternate. The DFA remembers only the latest symbol, and both dead ends go.",
+      "An alternating string is a run of `ab`, perhaps with one loose b in front and one loose a behind.",
+      "That is $(\\varepsilon+b)(ab)^*(\\varepsilon+a)$. It makes $\\varepsilon$, `a`, `b`, `ab` and `ba`.",
+      "A misses `ba`. B makes `abba`. D misses `a`."
+    ],
+    "concept": "For “neither … nor”, build the DFA, swap, and read off what is left.",
+    "common_wrong": [
+      {
+        "answer": "A",
+        "why": "It starts with a whenever it is not empty, so `b` and `ba` are lost."
+      },
+      {
+        "answer": "B",
+        "why": "`ab` then `ba` puts two b's together."
+      }
+    ],
+    "blocks": [
+      "fig-avoid",
+      "ex-avoid"
+    ],
+    "source": "nexora"
+  },
+  {
     "id": "nx-toc-04-04-q01",
     "type": "MCQ",
     "marks": 1,
@@ -936,6 +1170,53 @@
     "blocks": [
       "trap-mix",
       "fig-owed"
+    ],
+    "source": "nexora"
+  },
+  {
+    "id": "nx-toc-04-04-q06",
+    "type": "MCQ",
+    "marks": 2,
+    "text": "$S \\to S0 \\mid A1$, $\\;A \\to A1 \\mid \\varepsilon$. Which right-linear grammar makes the same strings?",
+    "options": [
+      {
+        "l": "A",
+        "t": "$S \\to 1S \\mid 1A,\\; A \\to 0A \\mid \\varepsilon$"
+      },
+      {
+        "l": "B",
+        "t": "$S \\to 0S \\mid 1A,\\; A \\to 1A \\mid \\varepsilon$"
+      },
+      {
+        "l": "C",
+        "t": "$S \\to 1S \\mid 0A,\\; A \\to 0A \\mid \\varepsilon$"
+      },
+      {
+        "l": "D",
+        "t": "$S \\to 1A,\\; A \\to 0A \\mid \\varepsilon$"
+      }
+    ],
+    "answer": "A",
+    "solution": [
+      "Left-linear: the last symbols are written first. S writes 0s at the end, then one 1, and A writes more 1s in front.",
+      "So the language is $1^*10^*$: at least one 1, then any number of 0s.",
+      "A does the same from the front: 1s, one last 1, then 0s.",
+      "B only turns every rule around, and that reverses the strings: $0^*11^*$."
+    ],
+    "concept": "Turning each rule around reverses the language. Go through the machine instead.",
+    "common_wrong": [
+      {
+        "answer": "B",
+        "why": "`01` is made by B, but not by the given grammar."
+      },
+      {
+        "answer": "D",
+        "why": "`11` is made by the given grammar, but not by D."
+      }
+    ],
+    "blocks": [
+      "ex-turn",
+      "fig-machine"
     ],
     "source": "nexora"
   }
