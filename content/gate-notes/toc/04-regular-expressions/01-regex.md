@@ -243,7 +243,7 @@ Write them down: a in front and b behind.
 :::
 
 :::step{why="Nothing is said about the middle."}
-So the middle is free: $(a+b)^*$.
+The middle is free: $(a+b)^*$.
 :::
 
 :::answer
@@ -315,7 +315,7 @@ $b^*aa^*bb^*a^*$. Test: `bab` and `aba` are in, `abab` is out.
 Write an expression for the strings over $\{a,b\}$ that contain an a and a b.
 
 :::step{why="If both symbols appear, the string changes from one to the other somewhere."}
-So `ab` or `ba` stands somewhere inside.
+`ab` or `ba` stands somewhere inside.
 :::
 
 :::step{why="Around that place everything is free."}
@@ -454,7 +454,7 @@ Shorten $(a+ab+b+bba)^*$.
 `ab` is an a-round and then a b-round. `bba` is three rounds.
 :::
 
-:::step{why="So the two long blocks add nothing. The short blocks stay."}
+:::step{why="The two long blocks add nothing. The short blocks stay."}
 Drop `ab` and `bba`.
 :::
 
@@ -544,7 +544,7 @@ One side fixes an order of blocks, the other is free. Put the blocks in the oppo
 Is $a^*+b^*$ the same as $(a+b)^*$?
 
 :::step{why="Left: choose once, then repeat. Right: repeat, and choose in every round."}
-So look for a string that needs two different choices.
+Look for a string that needs two different choices.
 :::
 
 :::answer
@@ -601,7 +601,7 @@ Choose the first one.
 :::
 
 :::step{why="In front of the first a only b's can stand."}
-So the free part in front may shrink to $b^*$ and nothing is lost.
+The free part in front may shrink to $b^*$ and nothing is lost.
 :::
 
 :::answer
@@ -616,7 +616,7 @@ Equal: both mean “contains an a”. The second one points at a fixed a, so a D
 Is $(a^*b)^*$ the same as $\varepsilon + (a+b)^*b$?
 
 :::step{why="Each round on the left ends with b."}
-So a string that is not empty ends with b.
+A string that is not empty ends with b.
 :::
 
 :::step{why="Now the reverse: cut any string that ends with b behind every b."}
@@ -696,7 +696,7 @@ What is the length of the shortest string over $\{a,b\}$ that $a^*+b^*$ cannot m
 $\varepsilon$, `a` and `b` are made.
 :::
 
-:::step{why="So the first string with two different symbols is a gap."}
+:::step{why="The first string with two different symbols is a gap."}
 At length 2 `aa` and `bb` are fine, `ab` is not.
 :::
 
@@ -754,7 +754,7 @@ Inside: at most 2 before a b. At the end: at most 2.
 :::
 
 :::step{why="No bracket can join two groups of a's without a b between them."}
-So the first string that fails has three a's together.
+The first string that fails has three a's together.
 :::
 
 :::answer

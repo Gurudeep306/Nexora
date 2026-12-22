@@ -37,10 +37,26 @@ No reason given.
 - **Fails when:** never.
 :::
 
+::::example{#more view="row" level="gate" title="First" adds="One idea" depth="quick"}
+${'word '.repeat(140)}
+::::
+::::example{#again view="row" level="easy" title="A title that is far too long to fit on one line of a phone" adds="one idea" depth="quick"}
+Short.
+::::
+::::example{#third view="row" level="gate" title="Third" depth="quick"}
+Short.
+::::
+
 :::proof{#p depth="standard"}
 Shown to everyone.
 :::
 `;
   const said = lessonProblems(bad, { practice: [{ id: 'q', common_wrong: [] }], years: { 'cse-2023-cs-53': 2023 }, shortcuts: {} }).join('\n');
-  for (const part of ['depth="deep"', '—', 'clearly', 'the limit is 200', 'the limit is 45', 'must be folded', 'Spot it', 'animated figure', 'two practice questions', 'no why', 'no :::summary', 'at least 5', 'common_wrong', 'needs a #id', '“Example:”', 'starts with the move', 'look-alike', 'has no trick']) assert.ok(said.includes(part), `not caught: ${part}`);
+  for (const part of ['depth="deep"', '—', 'clearly', 'the limit is 200', 'the limit is 45', 'must be folded', 'Spot it', 'animated figure', 'two practice questions', 'no why', 'no :::summary', 'at least 5', 'common_wrong', 'needs a #id', '“Example:”', 'starts with the move', 'look-alike', 'the limit is 130', 'already adds the same', 'says what is new', 'the example again: its title is over', 'must include an easy', 'go from easy to GATE level', 'folded examples hold an animated figure', 'has no trick']) assert.ok(said.includes(part), `not caught: ${part}`);
+});
+
+test('a category with too few folded examples is caught', async () => {
+  const { lessonProblems } = await load();
+  const said = lessonProblems('---\nid: x\n---\n\nHello.\n\n## A category\n\n**Spot it:** this.\n\n:::pyq{id="a" view="row" title="A"}\n:::\n', { practice: [], years: { a: 2020 }, shortcuts: { a: '' } }).join('\n');
+  assert.ok(said.includes('0 folded examples; a category has at least 3'));
 });

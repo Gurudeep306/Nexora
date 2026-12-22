@@ -274,7 +274,7 @@ $\varepsilon + b + (a+b)^*(a+bb)$
 Write an expression for all strings over $\{a,b\}$ without `aba`.
 
 :::step{why="After some a's, a single b is dangerous: an a may not follow it."}
-So a group of a's is followed by at least two b's, or it is near the end.
+A group of a's is followed by at least two b's, or it is near the end.
 :::
 
 :::step{why="One full round is a lone b, or a's and two b's."}
@@ -455,7 +455,7 @@ Count the 1s at the odd places and at the even places. The number is divisible b
 Write an expression for the binary numbers divisible by 2, with $\varepsilon$ as 0.
 
 :::step{why="Reading bit b takes remainder r to $2r+b$, and $2r$ has remainder 0."}
-So the new remainder is the last bit.
+The new remainder is the last bit.
 :::
 
 :::step{why="Accept at remainder 0: nothing read, or the last bit is 0."}
@@ -515,7 +515,7 @@ Numbers are written in base 3 with the digits 0, 1, 2. Write an expression for t
 0 and 2 keep the remainder, and 1 changes it.
 :::
 
-:::step{why="So the number is even when it has an even number of 1s."}
+:::step{why="The number is even when it has an even number of 1s."}
 Remove the odd state: $1(0+2)^*1$ is one trip.
 :::
 

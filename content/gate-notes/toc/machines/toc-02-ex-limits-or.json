@@ -165,7 +165,7 @@
    ]
   },
   {
-   "title": "a moves right",
+   "title": "a adds one to the first number",
    "text": "It stops at 2+.",
    "arcs": [
     [
@@ -207,7 +207,7 @@
    ]
   },
   {
-   "title": "b moves down",
+   "title": "b adds one to the second",
    "text": "It stops at 2+.",
    "arcs": [
     [

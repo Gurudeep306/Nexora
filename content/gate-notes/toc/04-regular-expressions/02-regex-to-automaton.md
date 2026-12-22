@@ -71,11 +71,11 @@ smallest DFA is a different question: there you may merge states.
 How many states does the construction use for $a+b$?
 
 :::step{why="Each symbol is a small machine with 2 states."}
-2 and 2.
+2 states for a and 2 for b.
 :::
 
 :::step{why="A union adds a new start before both and a new end behind both."}
-2 more.
+The union adds 2 more.
 :::
 
 :::answer

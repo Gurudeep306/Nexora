@@ -208,7 +208,7 @@ A free part: $(a+b)^*$.
 :::
 
 :::step{why="The only rule that stops writes an a."}
-So the last symbol is a.
+The last symbol is a.
 :::
 
 :::answer
@@ -227,7 +227,7 @@ a changes it. b keeps it.
 :::
 
 :::step{why="Only S may stop, and S is where it began."}
-So the a's come in pairs.
+The a's come in pairs.
 :::
 
 :::answer
@@ -242,7 +242,7 @@ All strings with an even number of a's.
 What does $S \to aA$, $\;A \to aA \mid bA \mid b$ make?
 
 :::step{why="No rule leads back to S."}
-So its a is written once, at the front.
+The a of S is written once, at the front.
 :::
 
 :::step{why="A writes anything, and it stops with b."}
@@ -264,7 +264,7 @@ What does $S \to aA \mid bS$, $\;A \to aA \mid bB$, $\;B \to aA \mid bS \mid \va
 A is reached only by a. B is reached only by b from A.
 :::
 
-:::step{why="So the variable tells how the string ends."}
+:::step{why="The variable tells how the string ends."}
 A: ends in a. B: ends in `ab`. S: neither.
 :::
 
@@ -370,7 +370,7 @@ $r = 4$ and $k = 2$.
 :::
 
 :::step{why="Lengths 0 and 2 are even too, but they must be rejected."}
-So they cannot share a state with 4. A chain comes first.
+They cannot share a state with 4. A chain comes first.
 :::
 
 :::answer

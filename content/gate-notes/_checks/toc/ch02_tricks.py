@@ -6,6 +6,7 @@ from itertools import permutations, product
 from math import gcd
 
 sys.path.insert(0, os.path.dirname(__file__))
+import _examples02  # noqa: F401  (proves the folded examples)
 from _tricks import finish, proves
 from toclib import Fsm, agree, dfa, equal, product_of, smallest, witness, words
 
@@ -222,15 +223,13 @@ def where_an_arrow_can_land():
 
 @proves("trick-several-endings", "cse-1998-a-40")
 def count_the_different_prefixes():
-    """Different starts of the endings: never too few, exact for 00 and 11 and for 01 and 10, too many for 01 and 11."""
-    exact = 0
+    """Different starts of the endings: never too few, exact when the endings finish differently, too many for 01 and 11."""
     for a, b in product(words(B, 3, 1), repeat=2):
         if a < b:
             names = {x[:i] for x in (a, b) for i in range(len(x) + 1)}
             n = size(B, lambda s: s.endswith(a) or s.endswith(b))
             assert n <= len(names)
-            exact += n == len(names)
-    assert exact
+            assert n == len(names) or a[-1] == b[-1] or len(a) == len(b) == 1
     n = lambda a, b: size(B, lambda s: s.endswith(a) or s.endswith(b))
     assert n("00", "11") == n("01", "10") == 5 and n("01", "11") == 3
     assert size(B, lambda s: len(s) >= 2 and s[-1] == "1") == 3
