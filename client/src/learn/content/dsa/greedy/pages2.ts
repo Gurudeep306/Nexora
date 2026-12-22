@@ -15,7 +15,7 @@ export const huffman: Page = {
     {
       t: 'viz',
       algo: 'gr-huffman',
-      caption: 'The queue on the right is the min-heap. Each round joins the two lightest trees.',
+      caption: 'The queue is the min-heap, lightest first. Each round joins the two lightest trees.',
       ask: [{ at: 'merge', nth: 1, q: 'gr-q-huffman-next' }],
     },
     {

@@ -11,9 +11,9 @@ const need = (ok: boolean, msg: string) => {
   if (!ok) throw new Error(msg)
 }
 
-/** A Gantt chart: one row per interval, one column per time unit. */
+/** A Gantt chart: one row per interval (its full name on the left), one column per time unit (just its letter in the cells). */
 function gantt(t: Tracer, rows: { name: string; from: number; to: number }[], T: number, label: string) {
-  const cells: Scalar[][] = rows.map((r) => Array.from({ length: T }, (_, c) => (c >= r.from && c <= r.to ? r.name : '')))
+  const cells: Scalar[][] = rows.map((r) => Array.from({ length: T }, (_, c) => (c >= r.from && c <= r.to ? r.name.split(' ')[0] : '')))
   const g = t.grid('chart', cells, {
     label,
     rowLabels: rows.map((r) => r.name),
@@ -22,7 +22,12 @@ function gantt(t: Tracer, rows: { name: string; from: number; to: number }[], T:
   const paint = (i: number, role: Parameters<typeof g.role>[2]) => {
     for (let c = rows[i].from; c <= rows[i].to; c++) g.role(i, c, role)
   }
-  return { g, paint }
+  /** Outlines the interval's two ends: the numbers the greedy test reads (at most two compared cells). */
+  const ends = (i: number) => {
+    g.role(i, rows[i].from, 'compare')
+    g.role(i, rows[i].to, 'compare')
+  }
+  return { g, paint, ends }
 }
 
 /* ───────────────────────── 1. Change with the fewest notes ───────────────────────── */
@@ -136,7 +141,7 @@ export const grCookies: Algorithm = {
   id: 'gr-cookies',
   title: 'Assign cookies: the smallest cookie that is enough',
   blurb: 'Sort both lists. Give the least greedy child the smallest cookie that satisfies them.',
-  legend: { active: 'being compared', found: 'matched', removed: 'too small, thrown away' },
+  legend: { compare: 'being compared', found: 'matched', dim: 'too small, thrown away' },
   inputs: [
     { name: 'greed', label: 'Greed of each child', type: 'array', default: '5 2 8 3', maxLen: 8, min: 1, max: 20 },
     { name: 'size', label: 'Cookie sizes', type: 'array', default: '1 6 3 2 9', maxLen: 8, min: 1, max: 20 },
@@ -221,8 +226,8 @@ int content_children(int *g, int n, int *s, int m) {
       S.ptr('j', 0)
       t.step('sort', 'Sort both lists. The least greedy child is first, the smallest cookie is first.', { i, j, happy: 0 })
       while (i < g.length && j < s.length) {
-        G.role(i, 'active')
-        S.role(j, 'active')
+        G.role(i, 'compare')
+        S.role(j, 'compare')
         t.step('cmp', `Does cookie ${s[j]} satisfy greed ${g[i]}?`, { i, j, happy: i })
         if (s[j] >= g[i]) {
           G.role(i, 'found')
@@ -230,7 +235,8 @@ int content_children(int *g, int n, int *s, int m) {
           i++
           t.step('match', `Yes: ${s[j]} ≥ ${g[i - 1]}. This is the smallest cookie that works, so bigger ones stay free for greedier children.`, { i, j, happy: i })
         } else {
-          S.role(j, 'removed')
+          S.role(j, 'dim')
+          G.role(i, null)
           t.step('next', `No: ${s[j]} < ${g[i]}. Every other child is at least as greedy, so this cookie helps nobody.`, { i, j, happy: i })
         }
         j++
@@ -247,7 +253,7 @@ export const grExchange: Algorithm = {
   id: 'gr-exchange',
   title: 'Exchange argument: swap any long-before-short pair',
   blurb: 'Jobs run one after another; each job waits for all jobs before it. Swapping an adjacent long-then-short pair always lowers the total wait.',
-  legend: { compare: 'out-of-order pair', swap: 'just swapped', done: 'in final order' },
+  legend: { compare: 'the pair being exchanged', done: 'in final order' },
   inputs: [{ name: 'arr', label: 'Job durations (in the given order)', type: 'array', default: '6 2 8 1 4', maxLen: 7, min: 1, max: 20 }],
   random: () => ({ arr: list(rarr(rint(4, 6), 1, 12)) }),
   code: {
@@ -346,6 +352,7 @@ long long improve(long long *d, int n) {
       const start = wait()
       const m = t.meter('wait', 'total waiting time', [{ label: 'given order', value: start }])
       m.value = start
+      m.role = 'done'
       t.step('find', `In this order the jobs wait ${start} time units in total. Look for a longer job right before a shorter one.`, { wait: start })
       let changed = true
       while (changed) {
@@ -357,7 +364,7 @@ long long improve(long long *d, int n) {
             A.clear().role(k, 'compare').role(k + 1, 'compare')
             t.step('find', `${a} runs before ${b}. Swap them: ${b} starts ${a} earlier, ${a} starts ${b} later, nobody else moves.`, { wait: wait() })
             A.swap(k, k + 1)
-            A.clear().role(k, 'swap').role(k + 1, 'swap')
+            A.clear().role(k, 'compare').role(k + 1, 'compare')
             m.value = wait()
             t.step('swap', `The total wait drops by ${a} − ${b} = ${a - b}, to ${m.value}.`, { wait: m.value })
             changed = true
@@ -376,7 +383,7 @@ export const grLateness: Algorithm = {
   id: 'gr-lateness',
   title: 'Earliest deadline first: the smallest maximum lateness',
   blurb: 'Run the jobs one after another, in order of deadline. Red cells run past the deadline.',
-  legend: { active: 'running on time', removed: 'running late', done: 'finished' },
+  legend: { active: 'finishes on time', removed: 'finishes late', done: 'time used' },
   inputs: [
     { name: 'dur', label: 'Durations', type: 'array', default: '3 2 1 4 3', maxLen: 6, min: 1, max: 6 },
     { name: 'due', label: 'Deadlines', type: 'array', default: '6 8 9 9 14', maxLen: 6, min: 1, max: 24 },
@@ -467,17 +474,18 @@ long long max_lateness(Job *jobs, int n) {
       time = 0
       let worst = 0
       jobs.forEach((j, k) => {
-        g.keep('done', 'removed')
         for (let c = time; c < time + j.d && c < g.rows[0].length; c++) {
           g.set(k, c, j.name)
-          g.role(k, c, c >= j.due ? 'removed' : 'active')
+          g.role(k, c, 'done')
         }
         time += j.d
+        const last = Math.min(time, g.rows[0].length) - 1
+        if (last >= time - j.d) g.role(k, last, time > j.due ? 'removed' : 'active')
         t.step('run', `${j.name} runs from ${time - j.d} to ${time}.`, { time, worst })
         const late = time - j.due
         worst = Math.max(worst, late)
-        for (let c = time - j.d; c < time && c < g.rows[0].length; c++) if (g.roles[`${k},${c}`] === 'active') g.role(k, c, 'done')
         t.step('late', late > 0 ? `${j.name} finishes at ${time}, ${late} after its deadline ${j.due}. Worst lateness so far: ${worst}.` : `${j.name} finishes at ${time}, on time for ${j.due}. Worst lateness so far: ${worst}.`, { time, worst })
+        if (last >= time - j.d) g.role(k, last, 'done')
       })
       t.step('done', `Maximum lateness ${worst}. Any other order has an adjacent pair with deadlines out of order, and swapping it never makes things worse.`, { time, worst })
     }),
@@ -491,7 +499,7 @@ export const grActivity: Algorithm = {
   id: 'gr-activity',
   title: 'Interval scheduling: earliest finish first',
   blurb: 'Sort by finishing time. Take a meeting whenever it starts after the last one you took ends.',
-  legend: { active: 'being considered', found: 'taken', removed: 'clashes, skipped' },
+  legend: { compare: 'start and end being checked', found: 'taken', dim: 'clashes, skipped' },
   inputs: [
     { name: 'start', label: 'Starts', type: 'array', default: '1 3 0 5 3 5 8 6', maxLen: 10, min: 0, max: 18 },
     { name: 'end', label: 'Ends (each after its start)', type: 'array', default: '4 5 6 7 9 9 11 10', maxLen: 10, min: 1, max: 20 },
@@ -576,7 +584,7 @@ int max_meetings(Iv *iv, int n) {
       need(s.every((x, k) => x >= 0 && e[k] > x && e[k] <= 20), 'Each meeting needs 0 ≤ start < end ≤ 20.')
       const iv = s.map((x, k) => ({ name: LETTERS[k], s: x, e: e[k] })).sort((a, b) => a.e - b.e || a.s - b.s)
       const T = Math.max(...iv.map((m) => m.e))
-      const { g, paint } = gantt(
+      const { g, paint, ends } = gantt(
         t,
         iv.map((m) => ({ name: `${m.name} [${m.s},${m.e})`, from: m.s, to: m.e - 1 })),
         T,
@@ -586,8 +594,8 @@ int max_meetings(Iv *iv, int n) {
       let lastEnd = -Infinity
       t.step('sort', 'Sorted by end time. The meeting that ends first leaves the most room for the rest.', { count, lastEnd: '−∞' })
       iv.forEach((m, k) => {
-        g.keep('found', 'removed')
-        paint(k, 'active')
+        g.keep('found', 'dim')
+        ends(k)
         t.step('try', `${m.name} runs [${m.s}, ${m.e}). Does it start at or after ${Number.isFinite(lastEnd) ? lastEnd : '−∞'}?`, { count, lastEnd: Number.isFinite(lastEnd) ? lastEnd : '−∞' })
         if (m.s >= lastEnd) {
           count++
@@ -595,11 +603,11 @@ int max_meetings(Iv *iv, int n) {
           paint(k, 'found')
           t.step('take', `Yes. Take ${m.name}; the room is now busy until ${m.e}.`, { count, lastEnd })
         } else {
-          paint(k, 'removed')
+          paint(k, 'dim')
           t.step('skip', `No: ${m.name} starts at ${m.s}, before ${lastEnd}. Skip it.`, { count, lastEnd })
         }
       })
-      g.keep('found', 'removed')
+      g.keep('found', 'dim')
       t.step('done', `${count} meetings fit. At every step our last finish is no later than any other plan's, so no plan fits more.`, { count, lastEnd })
     }),
 }
@@ -610,7 +618,7 @@ export const grArrows: Algorithm = {
   id: 'gr-arrows',
   title: 'Fewest arrows: shoot at the earliest end',
   blurb: 'Every balloon is a closed range. Sort by end; when a balloon is not yet burst, shoot at its end.',
-  legend: { active: 'not burst yet', found: 'shot here', done: 'burst', write: 'burst by this arrow' },
+  legend: { compare: 'balloon being checked', active: 'the arrow', found: 'burst by this arrow', done: 'burst' },
   inputs: [
     { name: 'start', label: 'Starts', type: 'array', default: '1 2 7 10 3 9', maxLen: 10, min: 0, max: 18 },
     { name: 'end', label: 'Ends (≥ start)', type: 'array', default: '6 8 12 16 5 11', maxLen: 10, min: 0, max: 19 },
@@ -697,12 +705,12 @@ int fewest_arrows(Ball *b, int n) {
       need(s.every((x, k) => x >= 0 && e[k] >= x && e[k] <= 19), 'Each balloon needs 0 ≤ start ≤ end ≤ 19.')
       const b = s.map((x, k) => ({ name: LETTERS[k], s: x, e: e[k] })).sort((p, q) => p.e - q.e || p.s - q.s)
       const T = Math.max(...b.map((m) => m.e)) + 1
-      const { g, paint } = gantt(t, b.map((m) => ({ name: `${m.name} [${m.s},${m.e}]`, from: m.s, to: m.e })), T, 'balloons sorted by end; column x is the point x')
-      b.forEach((_, k) => paint(k, 'active'))
+      const { g, paint, ends } = gantt(t, b.map((m) => ({ name: `${m.name} [${m.s},${m.e}]`, from: m.s, to: m.e })), T, 'balloons sorted by end; column x is the point x')
       let arrows = 0
       let x = -Infinity
       t.step('sort', 'Sorted by end. The first balloon must be hit somewhere in its range; its end hits the most others.', { arrows, x: '−∞' })
       b.forEach((m, k) => {
+        if (g.roles[`${k},${m.s}`] !== 'done') ends(k)
         t.step('check', `${m.name} spans [${m.s}, ${m.e}]. Is it already burst by the arrow at ${Number.isFinite(x) ? x : '−∞'}?`, { arrows, x: Number.isFinite(x) ? x : '−∞' })
         if (m.s > x) {
           arrows++
@@ -710,13 +718,13 @@ int fewest_arrows(Ball *b, int n) {
           g.keep('done')
           b.forEach((o, j) => {
             if (j >= k && o.s <= x && x <= o.e && g.roles[`${j},${o.s}`] !== 'done') {
-              paint(j, 'write')
-              g.role(j, x, 'found')
+              paint(j, 'found')
             }
           })
-          t.step('shoot', `No, so shoot arrow ${arrows} at x = ${x}, the end of ${m.name}. Every lit balloon contains ${x} and bursts.`, { arrows, x })
+          g.role(k, x, 'active')
+          t.step('shoot', `No, so shoot arrow ${arrows} at x = ${x}, the end of ${m.name}. Every marked balloon contains ${x} and bursts.`, { arrows, x })
           b.forEach((_, j) => {
-            if (Object.entries(g.roles).some(([key, r]) => key.startsWith(`${j},`) && (r === 'write' || r === 'found'))) paint(j, 'done')
+            if (Object.entries(g.roles).some(([key, r]) => key.startsWith(`${j},`) && (r === 'active' || r === 'found'))) paint(j, 'done')
           })
         } else {
           t.step('burst', `Yes: ${m.s} ≤ ${x} ≤ ${m.e}, so ${m.name} burst already.`, { arrows, x })
@@ -732,7 +740,7 @@ export const grCover: Algorithm = {
   id: 'gr-cover',
   title: 'Cover [0, T] with the fewest clips',
   blurb: 'Among the clips that start where the covered part ends, take the one that reaches farthest.',
-  legend: { active: 'can extend now', found: 'chosen', dim: 'starts too late for now', done: 'covered' },
+  legend: { compare: 'reaches farthest', found: 'chosen', dim: 'starts too late for now', done: 'covered' },
   inputs: [
     { name: 'start', label: 'Clip starts', type: 'array', default: '0 4 1 2 5 8 6', maxLen: 10, min: 0, max: 18 },
     { name: 'end', label: 'Clip ends', type: 'array', default: '2 7 4 6 9 10 8', maxLen: 10, min: 1, max: 20 },
@@ -833,7 +841,7 @@ int fewest_clips(Clip *c, int n, int T) {
       need(s.every((x, k) => x >= 0 && e[k] > x && e[k] <= 20), 'Each clip needs 0 ≤ start < end ≤ 20.')
       const c = s.map((x, k) => ({ name: LETTERS[k], s: x, e: e[k] })).sort((a, b) => a.s - b.s || b.e - a.e)
       const W = Math.max(L, ...c.map((m) => m.e))
-      const { g, paint } = gantt(t, c.map((m) => ({ name: `${m.name} [${m.s},${m.e}]`, from: m.s, to: m.e - 1 })), W, 'clips sorted by start; column x is the piece from x to x + 1')
+      const { g, paint, ends } = gantt(t, c.map((m) => ({ name: `${m.name} [${m.s},${m.e}]`, from: m.s, to: m.e - 1 })), W, 'clips sorted by start; column x is the piece from x to x + 1')
       const line = t.array('cov', Array.from({ length: L }, () => '·'), { label: `the segment [0, ${L}]`, dense: true })
       let covered = 0
       let used = 0
@@ -848,9 +856,9 @@ int fewest_clips(Clip *c, int n, int T) {
             best = c[k].e
             bestK = k
           }
-          paint(k, 'active')
           k++
         }
+        if (bestK >= 0) ends(bestK)
         for (let j = k; j < c.length; j++) if (c[j].s > covered) paint(j, 'dim')
         t.step('scan', `Clips starting at or before ${covered} can extend the cover. The farthest one reaches ${best}.`, { covered, used, best })
         if (best === covered) {
@@ -878,7 +886,7 @@ export const grJobSeq: Algorithm = {
   id: 'gr-job-seq',
   title: 'Job sequencing: richest job first, latest free slot',
   blurb: 'Each job takes one hour and pays only if done by its deadline. Take jobs by profit; put each in the latest free hour it can use.',
-  legend: { active: 'job being placed', found: 'placed', removed: 'no free hour, dropped', compare: 'hour checked' },
+  legend: { active: 'job being placed', found: 'placed', removed: 'no free hour, dropped', compare: 'its deadline and the hour checked' },
   inputs: [
     { name: 'due', label: 'Deadlines (hours)', type: 'array', default: '2 1 2 1 3 3', maxLen: 8, min: 1, max: 6 },
     { name: 'profit', label: 'Profits', type: 'array', default: '100 19 27 25 15 40', maxLen: 8, min: 1, max: 999 },
@@ -975,7 +983,7 @@ long long max_profit(Job *jobs, int n, int D, char *taken) {   // taken[0..D] al
       t.step('sort', 'Sort by profit, largest first. A rich job should never lose its place to a poorer one.', { total })
       jobs.forEach((j, k) => {
         J.clear().role(k, 'active')
-        due2.clear().role(k, 'active')
+        due2.clear().role(k, 'compare')
         for (const key of Object.keys(H.roles)) if (H.roles[Number(key)] !== 'found') delete H.roles[Number(key)]
         let h = j.due
         while (h >= 1 && H.get(h - 1) !== '—') {

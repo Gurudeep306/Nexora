@@ -17,7 +17,7 @@ export const grJump: Algorithm = {
   id: 'gr-jump',
   title: 'Jump game: carry the farthest reach',
   blurb: 'a[i] is the longest jump from square i. Walk left to right and remember the farthest square you can reach.',
-  legend: { window: 'reachable', active: 'standing here', found: 'reach grew', removed: 'cannot be reached' },
+  legend: { window: 'reachable', active: 'standing here', found: 'reach grew', dim: 'cannot be reached' },
   inputs: [{ name: 'arr', label: 'Jump lengths', type: 'array', default: '2 3 1 0 2 0 1', maxLen: 12, min: 0, max: 9 }],
   random: () => ({ arr: list(rarr(rint(6, 10), 0, 3)) }),
   code: {
@@ -91,7 +91,7 @@ int can_reach_end(const int *a, int n) {
         if (i > reach) {
           A.clear()
           A.range([{ from: 0, to: reach, role: 'window', label: 'reachable' }])
-          for (let j = i; j < n; j++) A.role(j, 'removed')
+          for (let j = i; j < n; j++) A.role(j, 'dim')
           A.ptr('i', i)
           t.step('stuck', `Square ${i} is past reach ${reach}. Nothing before it jumps this far, so the end is out of reach.`, { i, reach })
           return
@@ -223,7 +223,7 @@ export const grGas: Algorithm = {
   id: 'gr-gas',
   title: 'Gas station: restart after the tank goes negative',
   blurb: 'Drive round the circle. If the tank goes below zero, no station from the current start up to here can be the start.',
-  legend: { window: 'tried from the current start', active: 'at this station', removed: 'cannot be a start', found: 'answer' },
+  legend: { window: 'tried from the current start', active: 'at this station', dim: 'cannot be a start', found: 'answer' },
   inputs: [
     { name: 'gas', label: 'Fuel at each station', type: 'array', default: '1 2 3 4 5', maxLen: 10, min: 0, max: 20 },
     { name: 'cost', label: 'Fuel to reach the next one', type: 'array', default: '3 4 5 1 2', maxLen: 10, min: 0, max: 20 },
@@ -323,13 +323,13 @@ int start_station(const int *gas, const int *cost, int n) {
         total += d
         tank += d
         D.clear()
-        for (let j = 0; j < start; j++) D.role(j, 'removed')
+        for (let j = 0; j < start; j++) D.role(j, 'dim')
         D.range([{ from: start, to: i, role: 'window', label: `from ${start}` }])
         D.role(i, 'active')
         D.ptr('i', i)
         t.step('drive', `At station ${i} the tank changes by ${d}, to ${tank}.`, { start, tank, total })
         if (tank < 0) {
-          for (let j = start; j <= i; j++) D.role(j, 'removed')
+          for (let j = start; j <= i; j++) D.role(j, 'dim')
           D.range([])
           const was = start
           start = i + 1
@@ -339,7 +339,7 @@ int start_station(const int *gas, const int *cost, int n) {
       }
       D.clear().ptr('i', null)
       if (total < 0) {
-        for (let j = 0; j < n; j++) D.role(j, 'removed')
+        for (let j = 0; j < n; j++) D.role(j, 'dim')
         t.step('fail', `Total fuel minus total cost is ${total} < 0. No start can work.`, { start: -1, tank, total })
         return
       }
@@ -354,7 +354,7 @@ export const grHuffman: Algorithm = {
   id: 'gr-huffman',
   title: 'Huffman coding: merge the two rarest',
   blurb: 'Keep every tree in a min-heap by weight. Take out the two lightest, join them, put the result back.',
-  legend: { active: 'two lightest, being joined', new: 'new parent', done: 'finished tree' },
+  legend: { compare: 'two lightest, being joined', new: 'new parent', done: 'finished tree' },
   inputs: [
     { name: 'chars', label: 'Letters', type: 'string', default: 'ABCDEF' },
     { name: 'freq', label: 'Frequencies', type: 'array', default: '45 13 12 16 9 5', maxLen: 8, min: 1, max: 99 },
@@ -454,8 +454,7 @@ long long huffman_cost(long long *h, int n) {
       t.step('init', 'Every letter starts as a tree of one leaf, weighed by how often it appears.', { trees: pool.length, cost })
       while (pool.length > 1) {
         const [x, y] = [pool[0], pool[1]]
-        T.clear().role(x.id, 'active').role(y.id, 'active')
-        heap.role(0, 'active').role(1, 'active')
+        T.clear().role(x.id, 'compare').role(y.id, 'compare')
         t.step('pop', `The two lightest trees weigh ${x.w} and ${y.w}. Rare letters go deepest, so join these two.`, { trees: pool.length, cost })
         const z = T.node(x.w + y.w)
         T.removeRoot(x.id).removeRoot(y.id)
@@ -478,7 +477,7 @@ export const grFractional: Algorithm = {
   id: 'gr-fractional',
   title: 'Fractional knapsack: best value per kilo first',
   blurb: 'You may take part of an item. Sort by value per kilo and pour items in until the bag is full.',
-  legend: { found: 'taken whole', write: 'taken in part', active: 'being poured', dim: 'left out' },
+  legend: { found: 'taken whole', write: 'taken in part', dim: 'left out' },
   inputs: [
     { name: 'w', label: 'Weights', type: 'array', default: '10 20 30', maxLen: 7, min: 1, max: 50 },
     { name: 'v', label: 'Values', type: 'array', default: '60 100 120', maxLen: 7, min: 1, max: 500 },
@@ -569,19 +568,18 @@ double best_value(Item *it, int n, double cap) {
       const R = t.array('ratio', items.map((x) => Math.round(x.r * 100) / 100), { label: 'value per kilo, best first' })
       const IW = t.array('w', items.map((x) => x.w), { label: 'weight (kg)' })
       const bag = t.meter('bag', 'kilos in the bag', [{ label: 'capacity', value: C }])
+      bag.role = 'done'
       let total = 0
       const show = (x: number) => Math.round(x * 100) / 100
       t.step('sort', 'Sort by value per kilo. Every kilo of space should hold the most valuable kilo still available.', { cap: C, total: 0 })
       for (let k = 0; k < items.length; k++) {
         const it = items[k]
         const take = Math.min(it.w, C)
-        R.role(k, 'active')
-        IW.role(k, 'active')
         total += (it.v * take) / it.w
         C -= take
         bag.add(take)
         R.role(k, take === it.w ? 'found' : 'write')
-        IW.role(k, take === it.w ? 'found' : 'write')
+        IW.role(k, take === it.w ? 'found' : 'compare')
         t.step('take', take === it.w ? `Take all ${it.w} kg (${it.v} worth, ${show(it.r)} a kilo). ${C} kg of space left; total ${show(total)}.` : `Only ${take} kg fit, so take ${take} of ${it.w} kg: ${show((it.v * take) / it.w)} worth. The bag is full; total ${show(total)}.`, { cap: C, total: show(total) })
         if (C === 0) {
           for (let j = k + 1; j < items.length; j++) {
@@ -602,7 +600,7 @@ export const grCoinsFail: Algorithm = {
   id: 'gr-coins-fail',
   title: 'When greedy fails: coins 1, 3 and 4',
   blurb: 'Greedy grabs the 4 and pays 4 + 1 + 1. A table of best answers for every smaller amount finds 3 + 3.',
-  legend: { active: 'greedy pick', compare: 'tried', found: 'best for this amount', done: 'filled' },
+  legend: { active: 'greedy pick, or the amount being filled', compare: 'a coin to try', found: 'best for this amount', done: 'filled' },
   inputs: [
     { name: 'coins', label: 'Coins', type: 'array', default: '1 3 4', maxLen: 5, min: 1, max: 20 },
     { name: 'amount', label: 'Amount', type: 'number', default: '6', min: 1, max: 15 },
@@ -709,7 +707,7 @@ int best_count(const int *coins, int k, int x, int *best) {    /* best has x + 1
         let bestC = -1
         for (const c of cs) {
           if (c > a) continue
-          B.role(a - c, 'compare')
+          B.arrow(a - c, a, `+${c}`, 'compare')
           if (val(a - c) + 1 < val(a)) {
             B.set(a, val(a - c) + 1)
             bestC = c
@@ -878,7 +876,7 @@ export const grCandy: Algorithm = {
   id: 'gr-candy',
   title: 'Candy: one pass for each neighbour',
   blurb: 'Each child gets at least one sweet, and more than a neighbour with a lower rating. Fix the left neighbours, then the right ones.',
-  legend: { active: 'checking', write: 'raised', done: 'final' },
+  legend: { compare: 'neighbours compared', write: 'raised', done: 'final' },
   inputs: [{ name: 'arr', label: 'Ratings', type: 'array', default: '1 3 4 5 2 1 2 2 1', maxLen: 12, min: 0, max: 9 }],
   random: () => ({ arr: list(rarr(rint(6, 10), 1, 6)) }),
   code: {
@@ -947,7 +945,7 @@ long long candy(const int *r, int n, long long *c) {         /* c has n slots */
       t.step('init', 'Everyone starts with one sweet.', { total: n })
       const sum = () => (C.values() as number[]).reduce((a, b) => a + b, 0)
       for (let i = 1; i < n; i++) {
-        R.clear().role(i, 'active').role(i - 1, 'active')
+        R.clear().role(i, 'compare').role(i - 1, 'compare')
         C.clear()
         if (r[i] > r[i - 1]) {
           C.set(i, (C.get(i - 1) as number) + 1)
@@ -958,7 +956,7 @@ long long candy(const int *r, int n, long long *c) {         /* c has n slots */
         C.arrows = []
       }
       for (let i = n - 2; i >= 0; i--) {
-        R.clear().role(i, 'active').role(i + 1, 'active')
+        R.clear().role(i, 'compare').role(i + 1, 'compare')
         C.clear()
         const raise = r[i] > r[i + 1] && (C.get(i + 1) as number) + 1 > (C.get(i) as number)
         if (raise) {
@@ -1099,7 +1097,7 @@ export const grRemoveDigits: Algorithm = {
   id: 'gr-remove-digits',
   title: 'Remove k digits: drop a digit bigger than the next',
   blurb: 'The leftmost digits matter most. Keep a stack; while the top is bigger than the new digit and you may still remove, pop it.',
-  legend: { active: 'new digit', removed: 'removed', found: 'kept' },
+  legend: { active: 'new digit', dim: 'removed', found: 'kept' },
   inputs: [
     { name: 'num', label: 'Number', type: 'string', default: '1432219' },
     { name: 'k', label: 'Digits to remove', type: 'number', default: '3', min: 0, max: 10 },
@@ -1195,7 +1193,7 @@ char *remove_k(const char *num, int k, char *st) {           /* st: room for str
           st.pop()
           K--
           const idx = [...Array(i).keys()].reverse().find((j) => D.roles[j] === 'found')
-          if (idx !== undefined) D.role(idx, 'removed')
+          if (idx !== undefined) D.role(idx, 'dim')
           t.step('pop', `${top} > ${d}: putting ${d} in ${top}'s place makes the number smaller, so remove ${top}. ${K} removal${K === 1 ? '' : 's'} left.`, { k: K })
         }
         st.push(d)
@@ -1206,7 +1204,7 @@ char *remove_k(const char *num, int k, char *st) {           /* st: room for str
         st.pop()
         K--
         const idx = [...Array(s.length).keys()].reverse().find((j) => D.roles[j] === 'found')
-        if (idx !== undefined) D.role(idx, 'removed')
+        if (idx !== undefined) D.role(idx, 'dim')
       }
       const kept = st.items.map((c) => c.v).join('')
       const out = kept.replace(/^0+/, '') || '0'

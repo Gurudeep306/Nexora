@@ -215,7 +215,7 @@ long long total_wait(long long *d, int n) {
     {
       t: 'viz',
       algo: 'gr-lateness',
-      caption: 'Jobs run one after another by deadline. Red cells are time spent past a deadline.',
+      caption: 'Jobs run one after another by deadline. A job\'s finishing cell is marked as a fault when it ends past its deadline.',
       ask: [{ at: 'sort', q: 'gr-q-lateness-predict' }],
     },
     {
@@ -273,7 +273,7 @@ export const intervalScheduling: Page = {
     {
       t: 'viz',
       algo: 'gr-activity',
-      caption: 'Meetings are sorted by end. Green rows are taken; red rows clash with the last one taken.',
+      caption: 'Meetings are sorted by end. Each step outlines one meeting\'s start and end; taken meetings settle, clashing ones fade.',
       ask: [{ at: 'try', nth: 4, q: 'gr-q-take-d' }],
     },
     {
@@ -339,7 +339,7 @@ int max_meetings(Iv *iv, int n) {
       t: 'md',
       md: '**The mirror problem.** Balloons are ranges; an arrow at x bursts every balloon containing x. The fewest arrows? Sort by end and shoot at the end of the first balloon not yet burst.',
     },
-    { t: 'viz', algo: 'gr-arrows', caption: 'Each arrow goes at the earliest end still unburst. Lit rows burst together.' },
+    { t: 'viz', algo: 'gr-arrows', caption: 'Each arrow goes at the earliest end still unburst. The marked rows burst together.' },
     {
       t: 'md',
       md: '**Covering.** To cover the line from 0 to T with the fewest clips, sort by start and, among clips that start inside the covered part, take the one reaching farthest.',
