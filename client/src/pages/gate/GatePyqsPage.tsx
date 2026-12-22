@@ -13,6 +13,7 @@
   work, too early to tell). Numbers come from the question bank (counts) and
   the student's own summary and progress; nothing is guessed.
 */
+import { PageLoading } from '@/components/page/Loading'
 import { indiaToday } from '@/gate/examSchedule'
 import { SubjectArt } from '@/components/ink/SubjectArt'
 import { useMemo, useState, type FormEvent, type ReactNode } from 'react'
@@ -66,7 +67,7 @@ function ByPaper() {
     return [...m.entries()]
   }, [papers])
 
-  if (!papers.length) return <p className="pq-empty">Loading papers…</p>
+  if (!papers.length) return <PageLoading label="Loading papers" />
   const years = papers.map((p) => p.year)
   const other = GATE_EXAMS.find((x) => x.id !== exam)!
   const otherYears = (meta.data?.papers ?? []).filter((p) => bankExams(other.id).includes(p.exam)).map((p) => p.year)
@@ -234,7 +235,7 @@ function InkSubjects() {
   const summary = useGateSummary()
   const stat = useMemo(() => new Map((summary.data?.bySubject ?? []).map((s) => [s.subject, s])), [summary.data])
   const subjects = list.filter((s) => (facets.data?.subject[s.id] ?? 0) > 0 || !facets.data)
-  if (!subjects.length) return <p className="pqi-quiet">Loading subjects…</p>
+  if (!subjects.length) return <PageLoading label="Loading subjects" />
   return (
     // One row per subject, as on Courses and GATE Lessons (the sweep, 2026-12-19).
     <ul className="pqr-list" aria-label="Past questions by subject">

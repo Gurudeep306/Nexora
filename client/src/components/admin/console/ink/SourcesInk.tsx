@@ -14,6 +14,7 @@
   their current parts in their tabs for now. API: /api/problem-sources*
   (unchanged). Words in ./sources.ts (tested). No toasts for errors (D36).
 */
+import { PageLoading } from '@/components/page/Loading'
 import { useCallback, useEffect, useMemo, useRef, useState } from 'react'
 import { Link, useSearchParams } from 'react-router-dom'
 import { Ellipsis, ExternalLink } from '@/components/icon/lucide'
@@ -154,7 +155,7 @@ function SourcesTable() {
     }
   }
 
-  if (loading && !data) return <p className="spi-quiet">Loading the sources…</p>
+  if (loading && !data) return <PageLoading label="Loading the sources" />
   if (error || !data)
     return (
       <div className="spi-failed" role="alert">

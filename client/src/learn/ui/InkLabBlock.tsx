@@ -251,7 +251,7 @@ export function InkLabBlock({ code: programs, out, title, note, stdin = '', ask 
 
       {(editing || stdin) && (
         <label className="lab-stdin">
-          <span>stdin</span>
+          <span>Input</span>
           <textarea value={input} onChange={(e) => setInput(e.target.value)} rows={Math.min(4, Math.max(1, input.split('\n').length))} spellCheck={false} />
         </label>
       )}

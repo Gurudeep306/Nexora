@@ -201,7 +201,7 @@ test('every structure kind has an example in the motion lab gallery (03 §G12)',
     for (const f of frames) for (const s of f.structures) kinds.add(s.kind);
   }
   // 'free' is laid out as a graph and no recorder or adapter makes it, so it has no example of its own.
-  const all = ['list', 'array', 'tree', 'graph', 'stack', 'queue', 'hash', 'table', 'grid', 'timeline', 'circuit', 'axis', 'venn', 'sequence', 'note', 'scope', 'wire', 'pipeline', 'filemap', 'classes'];
+  const all = ['list', 'array', 'tree', 'graph', 'stack', 'queue', 'hash', 'table', 'grid', 'timeline', 'circuit', 'axis', 'venn', 'sequence', 'note', 'scope', 'wire', 'pipeline', 'filemap', 'classes', 'loop'];
   const missing = all.filter((k) => !kinds.has(k));
   assert.deepEqual(missing, [], `kinds with no example: ${missing.join(', ')}`);
 });

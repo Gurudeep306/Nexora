@@ -6,6 +6,7 @@
   (four grades when Advanced grading is on). The last grade waits until the
   next one, so `z` can still change it. No timer and no points.
 */
+import { PageLoading } from '@/components/page/Loading'
 import { indiaToday } from '@/gate/examSchedule'
 import { useEffect, useMemo, useRef, useState } from 'react'
 import { Link, useSearchParams } from 'react-router-dom'
@@ -213,7 +214,7 @@ function Session({ ids, advanced, onDone }: { ids: string[]; advanced: boolean; 
   )
 
   if (failed) return <ErrorRow message="The questions couldn't load." onRetry={() => window.location.reload()} />
-  if (!questions) return <p className="rvi-quiet">Loading the questions…</p>
+  if (!questions) return <PageLoading label="Loading the questions" />
   if (!q) return null
 
   const lastQ = last ? questions.find((x) => x.id === last.id) : null
@@ -353,6 +354,7 @@ export default function GateReviewInk() {
     >
       <div className="rvi">
         {res.error && !d && <ErrorRow message="Your review queue couldn't load." onRetry={res.refetch} />}
+        {res.loading && !d && <PageLoading label="Loading your review" />}
         {finished && (
           <div className="rvi-done rvi-card" data-tone="jade" role="status">
             <span className="rvi-icon" aria-hidden="true">

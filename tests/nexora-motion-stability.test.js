@@ -11,7 +11,7 @@ const test = require('node:test');
 const assert = require('node:assert/strict');
 const H = require('./helpers/motion-check.js');
 
-for (const set of ['library', 'dsa', 'gate']) {
+for (const set of ['library', 'dsa', 'languages', 'gate']) {
   test(`stability: ${set} animations keep their landmarks, only move what changed, and keep labels clear`, async () => {
     const { mods, runs } = await H.loadRuns([set]);
     const problems = [];

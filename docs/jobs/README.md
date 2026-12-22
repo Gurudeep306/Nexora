@@ -1286,6 +1286,15 @@ Phase 1 (the feed) is being built on the branch of pull request 660. Not merged.
 
 ### Done (server)
 
+- **Freshers, and an honest 0–1 years (2026-12-22, owner's ask)**: a third
+  choice under the search, **Freshers** (`early=fresher`, `isFresher` in
+  `src/jobs/feed.js`), holds only what someone with no experience can apply
+  to: the employer's range starts at 0 and ends by 3, or no years are stated
+  and it is an internship, an apprenticeship or an entry-level role. Anything
+  asking for a year or more is out, internships too. The 0–1 band used to take
+  in "1+", "0–3" and "1–3 years"; it now ends by 1, and those sit in "1–3
+  years" (`inBand`).
+  The Telegram channel's own experience filter is unchanged.
 - **Suggestions, jobs in ⌘K and the weekly summary (2026-12-22, second pass)**:
   `GET /api/jobs/suggest?q=` (`src/jobs/suggest.js`, open to visitors) offers
   roles, skills, companies and cities while typing on `/jobs`

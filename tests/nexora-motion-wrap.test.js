@@ -66,7 +66,7 @@ test('pseudo-language: words 40% longer, numbers and ids untouched', async () =>
 });
 
 const P_ = () => load('pseudo.ts');
-for (const set of ['library', 'dsa', 'gate']) {
+for (const set of ['library', 'dsa', 'languages', 'gate']) {
   test(`${set} animations in wrap mode and the pseudo-language: no overlap, nothing crossed, stable, clear mid-move`, async () => {
     const P = await P_();
     const { mods, runs } = await H.loadRuns([set]);
