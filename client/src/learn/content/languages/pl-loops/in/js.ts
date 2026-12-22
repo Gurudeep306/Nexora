@@ -302,6 +302,7 @@ while (n > 0) {
 }
 console.log("go!");
 `,
+      line: [2, 3],
       kind: 'forever',
       shows: '3\n3\n3\n3\n3\n3\n3\n3\n',
       why: 'n is 3 for ever, so the test is always true. Something in the body has to change n.',
@@ -323,6 +324,7 @@ for (let i = 1; i < 5; i++) {
 }
 console.log(total);
 `,
+      line: 2,
       kind: 'wrong',
       shows: '10\n',
       why: 'i < 5 is false when i is 5, so the 5 was never added.',
@@ -343,6 +345,7 @@ for (const x of xs) {
 }
 console.log(xs.join(" "));
 `,
+      line: [3, 2],
       kind: 'wrong',
       shows: '1 2 3\n',
       why: 'When the first 2 goes, the second one moves into its place. The loop has already passed that place.',
@@ -362,6 +365,7 @@ while (i < 5) {
   i++;
 }
 `,
+      line: [3, 5],
       kind: 'forever',
       shows: '0\n1\n',
       why: 'At 2, `continue` jumps over `i++` too. i stays 2, and the loop goes round in silence.',
@@ -382,6 +386,7 @@ for (const x of a) {
 }
 console.log(best);
 `,
+      line: 2,
       kind: 'wrong',
       shows: '0\n',
       why: '0 is not in the list. "best is the largest so far" was false from the start, and nothing ever beat it.',
