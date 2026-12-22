@@ -122,7 +122,7 @@ test('every figure holds for every string and number a reader can set', async ()
     for (const i of inputs) {
       const frames = S.framesOf(spec, i), at = `${name} ${JSON.stringify(i)}`;
       assert.ok(frames.length > 0, at);
-      assert.deepEqual(S.frameProblems(frames, inputs.length > 200 ? [292] : [292, 640]), [], at);
+      assert.deepEqual(S.frameProblems(frames, inputs.length > 200 ? [254] : [254, 640]), [], at);
       if (['derive', 'search', 'cyk'].includes(spec.view)) {
         const good = S.makes(S.grammarOf(spec), [...i.word]);
         const end = frames[frames.length - 1].verdict;

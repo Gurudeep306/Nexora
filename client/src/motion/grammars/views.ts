@@ -9,7 +9,7 @@ import {
   ambiguous, cutLong, cyk, dropEpsilon, dropUnits, dropUseless, EPS, furthest, generating, isUnit, isVar, keepOnly, leaves, liftTerminals, nullable, order,
   parses, parting, reachable, rhsText, ruleText, search, terminals, variables, versions, type Grammar, type Rule, type Tree,
 } from './grammar.ts'
-import { frontier, monoW, placeTree, rowOf, sansW, treePieces, type GrammarFrame, type Line, type Piece, type RuleRow, type Scene, type Tone } from './scene.ts'
+import { frontier, monoW, placeTree, planOf, rowOf, sansW, treePieces, type GrammarFrame, type Line, type Piece, type RuleRow, type Scene, type Tone } from './scene.ts'
 
 const NUM = ['no', 'one', 'two', 'three', 'four', 'five', 'six', 'seven', 'eight', 'nine']
 const num = (n: number) => NUM[n] ?? String(n)
@@ -36,7 +36,7 @@ export function deriveFrames(g: Grammar, word: string[], means: Record<string, s
     const y = place.h + 34
     const t = treePieces(tree, place, open, { now: steps[n]?.id, fresh: n ? steps[n - 1].id : undefined })
     const row = frontier(tree, place, open, y).map((p): Piece => (end && p.kind === 'term' ? { ...p, tone: end } : p))
-    return { w: width, h: y + 15, pieces: [...t.pieces, ...row], lines: t.lines }
+    return { w: width, h: y + 15, pieces: [...t.pieces, ...row], lines: t.lines, plan: whole && planOf(tree, place, open) }
   }
   const out: GrammarFrame[] = [{ title: `Start with ${g.start}`, text: `${g.start} stands for every string the grammar can make. The bottom row is the string so far.`, rules: ruleRows(g), scene: scene(0) }]
   steps.forEach((x, i) => {
@@ -185,13 +185,17 @@ export function searchFrames(g: Grammar, word: string[], keeps?: Keeps): Grammar
     const indent = Math.max(10, wide)
     const pieces = target(width, (i) => (i < readOf(rows[last && found ? rows.findIndex((r) => r.done) : now].form) ? (last && found ? 'good' : 'hot') : undefined))
     const links: Line[] = []
-    let y = 40
-    const place: Record<number, number> = {}
+    // Every row has its place from the start, so nothing moves when a branch opens above it.
+    const place = Object.fromEntries(line.map((i, k) => [i, 70 + 30 * k]))
+    const plan: [number, number, number, number][] = []
     for (const i of line) {
-      if (i >= shown) continue
       const r = rows[i]
-      y += 30
-      place[i] = y
+      const y = place[i]
+      if (r.parent >= 0 && i >= shown) {
+        const px = 2 + rows[r.parent].depth * indent + 5
+        plan.push([px, place[r.parent], px, y], [px, y, px + indent, y])
+      }
+      if (i >= shown) continue
       const text = r.form.join('') || EPS
       const w = monoW(text) + 16
       const x = 2 + r.depth * indent
@@ -203,7 +207,7 @@ export function searchFrames(g: Grammar, word: string[], keeps?: Keeps): Grammar
         links.push({ id: `l${i}`, a: [px, place[r.parent] + 13], b: [px, y], tone: 'quiet' }, { id: `m${i}`, a: [px, y], b: [x - 1, y], tone: 'quiet' })
       }
     }
-    return { w: width, h: y + 14, pieces, lines: links }
+    return { w: width, h: 70 + 30 * (line.length - 1) + 14, pieces, lines: links, plan }
   }
   opened.forEach((at, n) => {
     const kids = rows.filter((r) => r.parent === at)
@@ -365,7 +369,7 @@ export function twoTreeFrames(g: Grammar, word: string[]): GrammarFrame[] {
   const scene = (k: number, end = false) => (width: number): Scene => {
     const beside = width >= 440 && pair.length > 1
     const w = beside ? (width - 32) / 2 : width
-    const out: Scene = { w: width, h: 0, pieces: [], lines: [] }
+    const out: Scene = { w: width, h: 0, pieces: [], lines: [], plan: [] }
     pair.forEach((t, i) => {
       const key = i ? 'y:' : 'x:'
       const x0 = beside ? i * (w + 32) : 0
@@ -378,6 +382,7 @@ export function twoTreeFrames(g: Grammar, word: string[]): GrammarFrame[] {
       if (pair.length > 1) out.pieces.push({ id: `${key}name`, kind: 'text', x: x0 + w / 2, y: y0 - 14, w: 0, h: 0, text: `Tree ${i + 1}`, bold: true })
       out.pieces.push(...p.pieces, ...frontier(t, place, open, fy, `${key}f:`).map((q): Piece => (end ? { ...q, tone: 'good' } : q)))
       out.lines.push(...p.lines)
+      out.plan!.push(...planOf(t, place, open))
       out.h = Math.max(out.h, fy + 15)
     })
     return out
@@ -387,7 +392,7 @@ export function twoTreeFrames(g: Grammar, word: string[]): GrammarFrame[] {
   for (let k = 1; k <= n; k++) {
     const [a, b] = steps.map((s) => s[k - 1]?.rule)
     const agree = !b || (a && ruleText(a) === ruleText(b))
-    const title = pair.length === 1 ? `Use ${ruleText(a!)}` : k - 1 < at ? 'The same so far' : k - 1 === at ? 'Here they part' : 'Each goes its own way'
+    const title = pair.length === 1 ? `Use ${ruleText(a!)}` : k - 1 < at ? 'The same so far' : k - 1 === at ? 'Here they part' : agree ? 'The same rule, in different trees' : 'Each goes its own way'
     const text = pair.length === 1 ? 'No other choice leads to this string.' : agree ? `Both use ${ruleText(a!)}${k - 1 === at ? ', but the parts will cover different pieces of the string' : ''}.` : `${a ? `Tree 1 uses ${ruleText(a)}` : 'Tree 1 is finished'}, ${b ? `tree 2 uses ${ruleText(b)}` : 'tree 2 is finished'}.`
     out.push({ title, text, rules: ruleRows(g, agree ? a : undefined), scene: scene(k) })
   }
@@ -669,8 +674,8 @@ export function cnfTreeFrames(n: number, lean: boolean): GrammarFrame[] {
     const y = place.h + 32
     const [b, l] = [Math.min(k, n - 1), Math.max(0, k - n + 1)]
     const says = [`branch steps: ${b}`, `leaf steps: ${l}`]
-    says.forEach((s, i) => pieces.push({ id: `s${i}`, kind: 'chip', x: width / 2 + (i ? 70 : -70), y, w: 130, h: 30, text: s, tone: end ? 'good' : undefined }))
-    return { w: width, h: y + 17, pieces, lines: t.lines }
+    says.forEach((s, i) => pieces.push({ id: `s${i}`, kind: 'chip', x: width / 2 + (i ? 64 : -64), y, w: 120, h: 30, text: s, tone: end ? 'good' : undefined }))
+    return { w: width, h: y + 17, pieces, lines: t.lines, plan: planOf(tree, place, open) }
   }
   const out: GrammarFrame[] = [{ title: 'One variable, S', text: `We need ${plural(n, 'symbol')}. A CNF rule either splits one variable into two, or turns one into a terminal.`, scene: scene(0) }]
   for (let k = 1; k <= steps.length; k++) {

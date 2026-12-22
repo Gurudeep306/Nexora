@@ -43,7 +43,7 @@ draw the same tree. Compare leftmost with leftmost.
 
 ## How many parse trees?
 
-**Spot it:** a grammar such as `E → E+E | id`, one long string, “how many parse trees?”
+**Spot it:** a grammar such as `E → E+E |⁠ id`, one long string, “how many parse trees?”
 
 Ask which operator stands at the **top** of the tree. It cuts the string in two. Multiply the
 trees of the two sides, and add over all possible tops.
@@ -55,7 +55,7 @@ trees of the two sides, and add over all possible tops.
 $n = 1, 2, 3, 4, 5$. These are the Catalan numbers.
 
 ::::example{#ex-count level="medium" title="No operator to see" depth="quick"}
-`S → SS | a`. How many parse trees has `aaaa`?
+`S → SS |⁠ a`. How many parse trees has `aaaa`?
 
 :::step{why="Each use of S → SS is one join, like an operator."}
 Four a's need 3 joins.
@@ -71,7 +71,7 @@ $1 \cdot 2 + 1 \cdot 1 + 2 \cdot 1 = 5$
 ::::
 
 :::trick{#brackets title="Brackets leave no choice" depth="quick"}
-If a rule writes its own brackets, as in `E → (E*E)`, the string itself shows the cut. Treat each
+If a rule writes its own brackets, as in `E → (E*E)`, the string itself shows the cut. Treat each
 bracket as one operand and count only the free operators.
 :::
 :::pyq{id="it-2008-it-79" view="row" title="Steps and trees of one string" tests="amb-def" depth="quick"}
@@ -101,7 +101,7 @@ This is the dangling else of every programming language. The rule “an else bel
 free if” chooses one tree.
 
 ::::example{#ex-smallest level="medium" title="Left first or right first" depth="quick"}
-`S → aS | Sb | c`. Find the shortest string with two parse trees.
+`S → aS |⁠ Sb |⁠ c`. Find the shortest string with two parse trees.
 
 :::step{why="Length 1 is only c. Length 2 is ac or cb, each made by one rule."}
 No string of length 1 or 2 has a choice.
@@ -125,8 +125,8 @@ No string of length 1 or 2 has a choice.
 
 **Spot it:** several statements together: ambiguous, regular, accepted by a DPDA.
 
-Three signs settle most grammars: a rule with the same variable at both ends (`S → SS`,
-`E → E+E`), recursion on the left **and** on the right, or a variable that can turn back into itself.
+Three signs settle most grammars: a rule with the same variable at both ends (`S → SS`,
+`E → E+E`), recursion on the left **and** on the right, or a variable that can turn back into itself.
 
 :::machine{#fig-blocks spec="toc-06-blocks" depth="quick"}
 :::
@@ -135,7 +135,7 @@ Three signs settle most grammars: a rule with the same variable at both ends (`S
 **language**. Judge them separately.
 
 ::::example{#ex-both level="gate" title="Ambiguous, and still regular" depth="quick"}
-`S → aS | Sa | a`. Is the grammar ambiguous? Is its language regular?
+`S → aS |⁠ Sa |⁠ a`. Is the grammar ambiguous? Is its language regular?
 
 :::step{why="Recursion on both sides: look at a short string."}
 `aa` comes from `aS` and from `Sa`. Two trees.
@@ -146,7 +146,7 @@ One or more a's: $a^+$.
 :::
 
 :::answer
-Ambiguous grammar, regular language. `S → aS | a` makes the same language with one tree each.
+Ambiguous grammar, regular language. `S → aS |⁠ a` makes the same language with one tree each.
 :::
 ::::
 
@@ -185,7 +185,7 @@ $n$ or $2n$ a's before $n$ b's: never both.
 :::
 
 :::step{why="Write one grammar for each part and choose at the start."}
-`S → X | Y`, `X → aXb | ab`, `Y → aaYb | aab`. One tree per string.
+`S → X |⁠ Y`, `X → aXb |⁠ ab`, `Y → aaYb |⁠ aab`. One tree per string.
 :::
 
 :::answer
@@ -207,7 +207,7 @@ short string settles it.
 - Two trees for one string means ambiguous. Compare leftmost with leftmost.
 - Trees with $n$ free operators: 1, 2, 5, 14, 42. Brackets remove the choice.
 - Smallest string: find one piece that two choices make, and finish the rest cheaply.
-- Signs: `S → SS`, recursion on both sides, a variable that turns back into itself.
+- Signs: `S → SS`, recursion on both sides, a variable that turns back into itself.
 - Ambiguous is about the grammar. Regular and deterministic are about the language.
 - Inherently ambiguous: every grammar fails. Remember $i = j$ or $j = k$.
 :::

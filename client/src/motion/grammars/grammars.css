@@ -6,8 +6,9 @@
 .gm-stage { display: grid; gap: 18px 28px; min-width: 0; padding: 4px 0 10px; }
 .gm-stage[data-rules] { grid-template-columns: minmax(0, max-content) minmax(0, 1fr); align-items: start; }
 .gm-draw { min-width: 0; }
-.gm-type { display: flex; flex: 0 1 280px; min-width: 232px; gap: 8px; }
-.gm-type .am-input { flex: 1 1 auto; min-width: 0; }
+.gm { grid-template-columns: minmax(0, 1fr); }
+.gm-type { display: flex; width: min(280px, 100%); gap: 8px; }
+.gm-type .am-input { flex: 1 1 0; width: 0; min-width: 0; max-width: none; }
 .gm-svg { display: block; overflow: visible; }
 .gm .gm-rules { display: grid; gap: 6px; margin: 0; padding: 12px 14px; border-radius: 10px; background: var(--surface-3); font: 500 14px/24px var(--fig-mono); color: var(--text); }
 .gm .gm-rules > div { display: grid; grid-template-columns: auto auto; justify-content: start; gap: 0; }
@@ -18,6 +19,10 @@
 .gm .gm-rules i { padding: 0 6px; font-style: normal; color: var(--text-3); }
 .gm .gm-rules b { padding: 2px 4px; margin: 0 -4px; border-radius: 5px; font-weight: 500; transition: background-color 180ms, color 180ms; }
 .gm .gm-rules b[data-tone='hot'] { background: var(--fig-accent); color: var(--fig-on-ink); font-weight: 600; }
+
+.gm-plan { opacity: 0.65; }
+.gm-plan path { fill: none; stroke: var(--fig-faint); stroke-width: 1; }
+.gm-plan circle { fill: var(--fig-faint); }
 
 .gm-face { fill: var(--surface-1); stroke: var(--fig-line); stroke-width: 1.5; transition: fill 200ms, stroke 200ms; }
 .gm-text { font: 500 13px var(--fig-sans); fill: var(--fig-ink); dominant-baseline: central; transition: fill 200ms; }

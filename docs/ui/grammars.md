@@ -54,7 +54,7 @@ automata figures (`docs/ui/automata.md`).
 ## What the checks hold it to
 
 `npm run notes:build` refuses a file whose picture overlaps or leaves its frame
-at phone width (292 px), whose step text is longer than 260 characters, or
+at phone width (254 px, the inside of a figure on a 360 px screen), whose step text is longer than 260 characters, or
 whose first run is too long. `tests/grammars.test.js` compares the engine with
 languages written straight from their words, and runs every figure on the
 strings, numbers and grammars a reader can put into it.

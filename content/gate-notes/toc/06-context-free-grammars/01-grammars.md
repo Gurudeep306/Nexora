@@ -17,7 +17,7 @@ sources:
 updated: "2026-12-22"
 ---
 
-No DFA can check that a string has as many a's as b's. One line can: `S → aSb | ε`. By the end of
+No DFA can check that a string has as many a's as b's. One line can: `S → aSb |⁠ ε`. By the end of
 this lesson you can read a grammar the way you read a sentence, and say exactly which strings it
 makes.
 
@@ -41,7 +41,7 @@ it stands.
 :::
 
 :::trap{#trap-eps title="Try the shortest strings first" depth="quick"}
-Ask which strings of length 0, 1 and 2 are possible. One rule `S → ε` more or less changes the
+Ask which strings of length 0, 1 and 2 are possible. One rule `S → ε` more or less changes the
 answer, and usually removes two options.
 :::
 
@@ -51,20 +51,20 @@ answer, and usually removes two options.
 
 Do not expand at random. Read one variable at a time, the innermost first, and name its **shape**.
 
-:::table{#shapes title="Four shapes to know at sight" depth="quick"}
-| Rules | Shape | Strings |
-|:--|:--|:--|
-| `X → aX \| a` | free | $a^n,\ n \ge 1$ |
-| `X → aXb \| ab` | nested | $a^n b^n,\ n \ge 1$ |
-| `S → XY` | side by side | one from X, then one from Y |
-| `S → X \| Y` | choice | the union |
+:::table{#shapes title="Four shapes, with n ≥ 1" depth="quick"}
+| Rules | Shape and strings |
+|:--|:--|
+| `X → aX \|⁠ a` | **free:** $a^n$ |
+| `X → aXb \|⁠ ab` | **nested:** $a^n b^n$ |
+| `S → XY` | **side by side:** X, then Y |
+| `S → X \|⁠ Y` | **choice:** X or Y |
 :::
 
 :::machine{#fig-shapes spec="toc-06-shapes" depth="quick"}
 :::
 
 ::::example{#ex-language level="medium" title="A new copy every time" depth="quick"}
-What does `S → aSB | aB`, `B → bB | b` generate?
+What does `S → aSB |⁠ aB`, `B → bB |⁠ b` generate?
 
 :::step{why="Innermost first. B is free."}
 B makes one or more b's.
@@ -115,7 +115,7 @@ Do not list strings. Give each rule a counter and ask **what one use adds** to e
 **Rule:** write each exponent as a sum of uses, then remove the counters.
 
 ::::example{#ex-exponents level="gate" title="Two nested rules, one letter pair" depth="quick"}
-`S → aSb | aSbb | ε` makes $a^i b^j$. What is the condition?
+`S → aSb |⁠ aSbb |⁠ ε` makes $a^i b^j$. What is the condition?
 
 :::step{why="Let x and y be the uses of the first and the second rule."}
 $i = x + y$ and $j = x + 2y$.
@@ -152,7 +152,7 @@ extra b's come only after some a. The exact condition is $j \ge i \ge 1$, or bot
 
 ## Grows in the middle, yet regular
 
-**Spot it:** a rule like `S → 0S0`, and options that say “regular” and “not regular”.
+**Spot it:** a rule like `S → 0S0`, and options that say “regular” and “not regular”.
 
 A nested rule does not decide the matter. Ask: **do the two ends have to be compared?**
 
@@ -163,7 +163,7 @@ A nested rule does not decide the matter. Ask: **do the two ends have to be comp
 letters, look for rules that let one end grow alone.
 
 ::::example{#ex-regular level="gate" title="It looks like palindromes" depth="quick"}
-`S → aSa | aSb | bSa | bSb | a | b`. Is the language regular?
+`S → aSa |⁠ aSb |⁠ bSa |⁠ bSb |⁠ a |⁠ b`. Is the language regular?
 
 :::step{why="All four pairs of ends are allowed, so the left end says nothing about the right end."}
 Each step adds any two symbols. The last step puts any one symbol in the middle.
@@ -194,10 +194,10 @@ always replacing the first variable, and drop a line as soon as it disagrees wit
 :::
 
 ::::example{#ex-peel level="medium" title="Peel both ends" depth="quick"}
-`S → aSa | bSb | aa`. Which of `abba`, `baab`, `aabb` is generated?
+`S → aSa |⁠ bSb |⁠ aa`. Which of `abba`, `baab`, `aabb` is generated?
 
 :::step{why="Every rule fixes both ends, so go from the string back to S."}
-`baab`: peel b and b. `aa` is left, and `S → aa` makes it.
+`baab`: peel b and b. `aa` is left, and `S → aa` makes it.
 :::
 
 :::step{why="The others must fail somewhere."}
@@ -221,8 +221,8 @@ Only `baab`.
 :::
 
 :::note{#note-07-48 title="About IT 2007" depth="quick"}
-As printed, with `B → yBB`, only (iii) and (iv) are generated and no option fits. The key C belongs
-to the usual grammar for equal counts, with `B → xBB`. Use that rule.
+As printed, with `B → yBB`, only (iii) and (iv) are generated and no option fits. The key C belongs
+to the usual grammar for equal counts, with `B → xBB`. Use that rule.
 :::
 :::practice{id="nx-toc-06-01-q07" view="row" title="Pick the generated string" depth="quick"}
 :::
@@ -240,10 +240,10 @@ to the usual grammar for equal counts, with `B → xBB`. Use that rule.
 “for every”.
 
 ::::example{#ex-counts level="gate" title="Every S ends as one a" depth="quick"}
-`S → SbS | a`. How are $n_a$ and $n_b$ related?
+`S → SbS |⁠ a`. How are $n_a$ and $n_b$ related?
 
 :::step{why="Follow the number of S's. Each S ends by writing exactly one a."}
-One use of `S → SbS` adds one b and one more S.
+One use of `S → SbS` adds one b and one more S.
 :::
 
 :::step{why="Start from one S."}
@@ -278,15 +278,15 @@ one symbol of it. “Or” becomes a choice at the start.
 Write a grammar for $\{a^i b^j \mid j \ge 2i\}$.
 
 :::step{why="The core carries the smallest allowed ratio."}
-`S → aSbb`
+`S → aSbb`
 :::
 
 :::step{why="“At least” allows a surplus of 0."}
-End the core with free b's: `S → B`, `B → bB | ε`.
+End the core with free b's: `S → B`, `B → bB |⁠ ε`.
 :::
 
 :::answer
-`S → aSbb | B`, `B → bB | ε`. Test it: ε, `b` and `abb` are in, `ab` is not.
+`S → aSbb |⁠ B`, `B → bB |⁠ ε`. Test it: ε, `b` and `abb` are in, `ab` is not.
 :::
 ::::
 
@@ -308,7 +308,7 @@ One step is one use of a rule. The order of the steps does not matter.
 :::machine{#fig-steps spec="toc-06-count-steps" depth="quick"}
 :::
 
-**Rule:** add the uses of every rule. An ε-rule and a rule such as `S → A` write nothing, but each
+**Rule:** add the uses of every rule. An ε-rule and a rule such as `S → A` write nothing, but each
 use is still a step.
 
 ::::example{#ex-steps level="medium" title="A formula for the figure" depth="quick"}
@@ -330,7 +330,7 @@ $m + (l - m) + 1 = l + 1$ steps. For `aaaabb`: 5.
 
 :::summary{#summary title="On one screen" depth="quick"}
 - Shortest strings first: length 0, 1 and 2 remove most options.
-- Shapes: `X → aX` is free, `X → aXb` is nested, `XY` is side by side, `|` is a choice.
+- Shapes: `X → aX` is free, `X → aXb` is nested, `XY` is side by side, `|` is a choice.
 - Exponents: one counter per rule, then remove the counters.
 - Over one letter, every context-free language is regular.
 - Membership: count, then search from the top and drop a line at the first wrong symbol.

@@ -45,6 +45,8 @@ export interface Scene {
   h: number
   pieces: Piece[]
   lines: Line[]
+  /** The places a tree will fill: links as [x1, y1, x2, y2], drawn very faintly so no step shows an empty stage. */
+  plan?: [number, number, number, number][]
 }
 export interface RuleRow {
   lhs: string
@@ -116,6 +118,10 @@ export function treePieces(t: Tree, place: TreePlace, open: Set<string>, opts: {
   go(t)
   return { pieces, lines }
 }
+
+/** The links of the finished tree that are still to come, for the faint plan behind it. */
+export const planOf = (t: Tree, place: TreePlace, open: Set<string>): [number, number, number, number][] =>
+  (t.kids ?? []).flatMap((k) => [...(open.has(t.id) ? [] : [[...place.at[t.id], ...place.at[k.id]] as [number, number, number, number]]), ...planOf(k, place, open)])
 
 /** The string so far, as a row of tiles that sit straight under their places in the tree. */
 export function frontier(t: Tree, place: TreePlace, open: Set<string>, y: number, key = 'f:'): Piece[] {

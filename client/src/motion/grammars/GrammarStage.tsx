@@ -144,6 +144,12 @@ export function GrammarStage({ frames, index, speed = 1, still = false, label, o
       <div className="gm-draw" ref={ref} style={{ minHeight: tall }}>
         {pic && now && (
           <svg className="gm-svg" viewBox={`0 0 ${width} ${Math.max(1, n1(tall))}`} width={width} height={tall} role="img" aria-label={label}>
+            {now.plan?.map(([x1, y1, x2, y2], i) => (
+              <g key={i} className="gm-plan" aria-hidden="true">
+                <path d={`M${n1(x1)},${n1(y1)} L${n1(x2)},${n1(y2)}`} />
+                <circle cx={n1(x2)} cy={n1(y2)} r={3} />
+              </g>
+            ))}
             {pic.lines.map((l) => {
               const d = path(l, pic.at)
               return d && <path key={l.id} className="gm-line" data-tone={l.tone} data-dashed={l.dashed || undefined} d={d} pathLength={l.dashed ? undefined : 1} strokeDasharray={l.o < 1 && !l.dashed ? `${l.o} 1` : undefined} />

@@ -2484,8 +2484,8 @@
     689
    ],
    "lessons": 21,
-   "pyqs": 33,
-   "written": 1,
+   "pyqs": 69,
+   "written": 2,
    "size": {
     "w": 1622,
     "h": 130
@@ -2496,12 +2496,12 @@
      "z2"
     ],
     [
-     "z2",
-     "z3"
+     "06-context-free-grammars",
+     "z4"
     ],
     [
-     "z3",
-     "z4"
+     "z2",
+     "06-context-free-grammars"
     ],
     [
      "z4",
@@ -2583,29 +2583,48 @@
      ]
     },
     {
-     "id": "z3",
+     "id": "06-context-free-grammars",
      "title": "Context-free grammars",
-     "written": false,
+     "written": true,
      "lessons": [
       {
-       "id": "cfg",
-       "title": "Context-free grammars",
-       "href": "/courses/toc/skill/cfg"
-      },
-      {
-       "id": "regular-grammars",
-       "title": "Regular grammars",
-       "href": "/courses/toc/skill/regular-grammars"
+       "id": "grammars",
+       "title": "What does this grammar generate?",
+       "href": "/courses/toc/grammars",
+       "minutes": 70,
+       "pyq": [
+        "toc/cfg"
+       ],
+       "pyqs": 24
       },
       {
        "id": "ambiguity",
-       "title": "Ambiguity",
-       "href": "/courses/toc/skill/ambiguity"
+       "title": "Parse trees and ambiguity",
+       "href": "/courses/toc/ambiguity",
+       "minutes": 45,
+       "pyq": [
+        "toc/cfg"
+       ],
+       "pyqs": 8
       },
       {
        "id": "normal-forms",
-       "title": "Normal forms",
-       "href": "/courses/toc/skill/normal-forms"
+       "title": "Simplify a grammar, CNF and GNF",
+       "href": "/courses/toc/normal-forms",
+       "minutes": 40,
+       "pyq": [
+        "toc/cfg"
+       ],
+       "pyqs": 4
+      },
+      {
+       "id": "cyk",
+       "title": "CYK: does the grammar generate this string?",
+       "href": "/courses/toc/cyk",
+       "minutes": 25,
+       "pyq": [
+        "toc/cfg"
+       ]
       }
      ],
      "zone": 3,

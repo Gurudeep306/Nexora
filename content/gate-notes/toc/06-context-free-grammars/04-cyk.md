@@ -23,7 +23,7 @@ and quickly.
 
 ## One cell for every piece
 
-The grammar must be in CNF. Then a piece longer than one symbol is always made by a rule `A → BC`: a
+The grammar must be in CNF. Then a piece longer than one symbol is always made by a rule `A → BC`: a
 left part from B and a right part from C. Both parts are shorter, so their cells are already full.
 
 :::machine{#fig-cyk spec="toc-06-cyk" depth="quick"}
@@ -45,7 +45,7 @@ Bottom row: every variable with a rule for that symbol. Higher cells: for each c
 from the left piece and one from the right piece, and look for the pair on a right side.
 
 ::::example{#ex-cell level="gate" title="One cell with two cuts" depth="quick"}
-`S → AB | SC`, `A → a`, `B → b`, `C → AB | c`. Which variables make `abc`?
+`S → AB |⁠ SC`, `A → a`, `B → b`, `C → AB |⁠ c`. Which variables make `abc`?
 
 :::step{why="Bottom row first."}
 a: A. b: B. c: C.

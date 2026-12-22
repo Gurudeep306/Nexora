@@ -38,7 +38,7 @@ finish” first. In the other order B would survive.
 
 **Spot it:** “an equivalent grammar with no ε-productions and no unit productions”.
 
-A **unit rule** has one single variable on the right, such as `S → A`. Work in this order: ε-rules,
+A **unit rule** has one single variable on the right, such as `S → A`. Work in this order: ε-rules,
 unit rules, useless variables. Removing ε-rules can create new unit rules, so ε comes first.
 
 :::machine{#fig-simplify spec="toc-06-simplify" depth="quick"}
@@ -48,18 +48,18 @@ unit rules, useless variables. Removing ε-rules can create new unit rules, so �
 empty one, and write equal ones once.
 
 ::::example{#ex-epsilon level="gate" title="Every version, once" depth="quick"}
-Remove the ε-rule from `S → XbX`, `X → aX | ε`.
+Remove the ε-rule from `S → XbX`, `X → aX |⁠ ε`.
 
 :::step{why="Only X can vanish. Leave out neither, the first, the second or both."}
-`S → XbX | bX | Xb | b`
+`S → XbX |⁠ bX |⁠ Xb |⁠ b`
 :::
 
 :::step{why="The same in X → aX. Then drop the ε-rule itself."}
-`X → aX | a`
+`X → aX |⁠ a`
 :::
 
 :::answer
-`S → XbX | bX | Xb | b`, `X → aX | a`. No unit rule appeared, so nothing is left to do.
+`S → XbX |⁠ bX |⁠ Xb |⁠ b`, `X → aX |⁠ a`. No unit rule appeared, so nothing is left to do.
 :::
 ::::
 
@@ -79,8 +79,8 @@ except ε. Say so in the answer.
 **Spot it:** “G is in Chomsky normal form, $w$ has length $n$: how many steps?”
 
 :::definition{#cnf-def term="CNF (Chomsky normal form)" depth="quick"}
-Every rule is `A → BC` (two variables) or `A → a` (one terminal). Only a start symbol that never
-appears on a right side may also have `S → ε`.
+Every rule is `A → BC` (two variables) or `A → a` (one terminal). Only a start symbol that never
+appears on a right side may also have `S → ε`.
 :::
 
 :::machine{#fig-cnf-tree spec="toc-06-cnf-tree" depth="quick"}
@@ -125,18 +125,18 @@ cut long right sides into pairs.
 **Rule:** a right side of $k \ge 3$ symbols becomes $k - 1$ rules, with $k - 2$ new variables.
 
 ::::example{#ex-cnf level="medium" title="Three symbols on the right" depth="quick"}
-Convert `S → aSa | b` to CNF.
+Convert `S → aSa |⁠ b` to CNF.
 
 :::step{why="A terminal may stand only alone. The rule S → b is already fine."}
-Add `A → a`. Now `S → ASA | b`.
+Add `A → a`. Now `S → ASA |⁠ b`.
 :::
 
 :::step{why="Three symbols: one new variable for the last two."}
-`S → AX`, `X → SA`
+`S → AX`, `X → SA`
 :::
 
 :::answer
-`S → AX | b`, `X → SA`, `A → a`. Four rules.
+`S → AX |⁠ b`, `X → SA`, `A → a`. Four rules.
 :::
 ::::
 
@@ -160,7 +160,7 @@ a pushdown automaton.
 - Order: ε-rules, unit rules, useless variables, then CNF.
 - Useless: first keep what can finish, then keep what can be reached.
 - ε-rules: write every version with and without. The new grammar never makes ε.
-- CNF: `A → BC` or `A → a`. A string of length $n$ takes $2n - 1$ steps.
+- CNF: `A → BC` or `A → a`. A string of length $n$ takes $2n - 1$ steps.
 - GNF: one terminal, then variables. A string of length $n$ takes $n$ steps.
 - Every CFG has both forms, for its language without ε.
 :::

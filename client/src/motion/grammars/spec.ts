@@ -109,7 +109,7 @@ export function small(g: Grammar): Grammar {
 }
 
 /** What is wrong with a run: words too long, or a picture that does not fit. */
-export function frameProblems(frames: GrammarFrame[], widths = [292, 640]): string[] {
+export function frameProblems(frames: GrammarFrame[], widths = [254, 640]): string[] {
   const out: string[] = []
   for (const f of frames) {
     if (!f.title || f.title.length > 60) out.push(`the title “${f.title}” must be 1 to 60 characters`)
