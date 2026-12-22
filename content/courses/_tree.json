@@ -2483,9 +2483,9 @@
     1452,
     689
    ],
-   "lessons": 21,
-   "pyqs": 33,
-   "written": 1,
+   "lessons": 22,
+   "pyqs": 67,
+   "written": 2,
    "size": {
     "w": 1622,
     "h": 130
@@ -2493,10 +2493,10 @@
    "links": [
     [
      "02-finite-automata",
-     "z2"
+     "03-nfa-and-minimisation"
     ],
     [
-     "z2",
+     "03-nfa-and-minimisation",
      "z3"
     ],
     [
@@ -2546,34 +2546,69 @@
      ]
     },
     {
-     "id": "z2",
-     "title": "Regular languages",
-     "written": false,
+     "id": "03-nfa-and-minimisation",
+     "title": "NFA and minimisation",
+     "written": true,
      "lessons": [
       {
-       "id": "regular-expressions",
-       "title": "Regular expressions",
-       "href": "/courses/toc/skill/regular-expressions"
+       "id": "nfa",
+       "title": "NFA: many moves at once",
+       "href": "/courses/toc/nfa",
+       "minutes": 35,
+       "pyq": [
+        "toc/regular"
+       ],
+       "pyqs": 8
       },
       {
-       "id": "regular-languages",
-       "title": "Regular languages",
-       "href": "/courses/toc/skill/regular-languages"
+       "id": "epsilon-nfa",
+       "title": "ε-moves and ε-closure",
+       "href": "/courses/toc/epsilon-nfa",
+       "minutes": 25,
+       "pyq": [
+        "toc/regular"
+       ],
+       "pyqs": 3
       },
       {
-       "id": "regular-closure",
-       "title": "Closure properties",
-       "href": "/courses/toc/skill/regular-closure"
+       "id": "subset-construction",
+       "title": "NFA to DFA, and what it costs",
+       "href": "/courses/toc/subset-construction",
+       "minutes": 30,
+       "pyq": [
+        "toc/regular"
+       ],
+       "pyqs": 8
       },
       {
-       "id": "pumping-lemma-regular",
-       "title": "Pumping lemma",
-       "href": "/courses/toc/skill/pumping-lemma-regular"
+       "id": "product-and-complement",
+       "title": "Product, complement and containment",
+       "href": "/courses/toc/product-and-complement",
+       "minutes": 30,
+       "pyq": [
+        "toc/regular"
+       ],
+       "pyqs": 5
       },
       {
-       "id": "string-operations",
-       "title": "Language operations",
-       "href": "/courses/toc/skill/string-operations"
+       "id": "minimise-dfa",
+       "title": "Minimise a DFA",
+       "href": "/courses/toc/minimise-dfa",
+       "minutes": 35,
+       "pyq": [
+        "toc/regular"
+       ],
+       "pyqs": 8
+      },
+      {
+       "id": "machines-with-output",
+       "title": "Moore and Mealy machines",
+       "href": "/courses/toc/machines-with-output",
+       "minutes": 20,
+       "pyq": [
+        "toc/regular"
+       ],
+       "pyqs": 2
       }
      ],
      "zone": 2,

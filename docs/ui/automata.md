@@ -50,6 +50,9 @@ The notes build refuses a bad file (`machineSpecProblems` in `spec.ts`). Gallery
 | `MachineStage.tsx` | Draws one step and plays the change to it |
 | `MachineFigure.tsx`, `Challenge.tsx`, `Compare.tsx`, `RunRow.tsx` | The figure a lesson shows, in the library's `Figure` shell |
 
+A machines file with a `kind` is a construction (NFA runs, subset construction, product, minimising, Mealy and
+Moore): see `docs/ui/constructions.md`.
+
 Give states a grid place and nothing else. Never place an arrow or a label.
 
 **A new family** needs a case in `make`, `describe`, `familyProblems` and `Vary`, and a rule written from its

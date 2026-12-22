@@ -1,0 +1,66 @@
+{
+ "title": "Build it yourself",
+ "tabs": [],
+ "machine": {
+  "alphabet": [
+   "a",
+   "b"
+  ],
+  "start": "e",
+  "accept": [
+   "eb"
+  ],
+  "states": [
+   {
+    "id": "e",
+    "at": [
+     0,
+     0
+    ]
+   },
+   {
+    "id": "o",
+    "at": [
+     1.4,
+     0
+    ]
+   },
+   {
+    "id": "eb",
+    "at": [
+     0,
+     1.35
+    ]
+   },
+   {
+    "id": "ob",
+    "at": [
+     1.4,
+     1.35
+    ]
+   }
+  ],
+  "delta": {
+   "e": {
+    "a": "o",
+    "b": "eb"
+   },
+   "o": {
+    "a": "e",
+    "b": "ob"
+   },
+   "eb": {
+    "a": "o",
+    "b": "eb"
+   },
+   "ob": {
+    "a": "e",
+    "b": "ob"
+   }
+  }
+ },
+ "challenge": {
+  "ask": "Build the smallest DFA over {a, b} for: an even number of a’s and the last symbol is b.",
+  "hint": "Remember two things at once: even or odd, and whether the last symbol was b."
+ }
+}
