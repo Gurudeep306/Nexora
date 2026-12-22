@@ -300,7 +300,7 @@
    "States can check that, so $L_1$ is regular.",
    "In $L_2$ the string must **begin** with an even palindrome $ww^R$. Its middle must be guessed and the match can be as long as we like, so it is context-free and not regular."
   ],
-  "concept": "A free $x$ in the middle can swallow almost all of $w$. A free $x$ at the end cannot.",
+  "concept": "A free x in the middle can swallow almost all of w. A free x at the end cannot.",
   "common_wrong": [
    {
     "answer": "A",
@@ -615,7 +615,7 @@
    "$v^4$ has 4 symbols and $y^4$ has $4 \\cdot 2 = 8$.",
    "In total $12 + 4 + 8 = 24$. The string is $a^8 b^{16}$."
   ],
-  "concept": "Going from $i = 1$ to $i$ adds $(i - 1)\\cdot\\lvert vy\\rvert$ symbols.",
+  "concept": "Every extra copy adds the length of v and y once. From one copy to i copies there are i − 1 of them.",
   "common_wrong": [
    {
     "answer": "27",
@@ -643,7 +643,7 @@
    "8 is possible without a repeat: $S \\to AA,\\ A \\to BB,\\ B \\to CC,\\ C \\to a$.",
    "So a repeat is forced from length **9** on."
   ],
-  "concept": "With $k$ variables, the longest string without a repeat has length $2^{k-1}$.",
+  "concept": "In Chomsky normal form a tree can at most double at every level, so its height limits the length of the string.",
   "common_wrong": [
    {
     "answer": "16",
@@ -689,7 +689,7 @@
    "On the left of the last $S$ stand `0`, then `1`: $v = $ `01`.",
    "On the right stand `0`, then `11`: $y = $ `011`. The middle is $x = $ `2`."
   ],
-  "concept": "$v$ is what the loop writes on the left, $y$ what it writes on the right, in the order of the string.",
+  "concept": "v is what the loop writes on the left, y what it writes on the right, in the order of the string.",
   "common_wrong": [
    {
     "answer": "A",
@@ -873,7 +873,7 @@
    "C: $(L \\cap R) \\cup (L - R) = L$, which is context-free.",
    "D: with $R = \\varnothing$ this is the complement of $L$. Not safe."
   ],
-  "concept": "Ask which language gets the complement. $\\overline{R}$ is harmless, $\\overline{L}$ is not.",
+  "concept": "Ask which language gets the complement. The complement of R is harmless, the complement of L is not.",
   "common_wrong": [
    {
     "answer": "B",
@@ -1131,7 +1131,7 @@
    "Such a language exists: the strings that are **not** of the form $ww$. They are context-free, and $ww$ is not. So D is false.",
    "B is left, and it holds for every such $L$."
   ],
-  "concept": "Complement is safe for DCFLs. A complement outside CFL shows that $L$ is not deterministic.",
+  "concept": "Complement is safe for DCFLs. So a complement that is not context-free shows that L is not deterministic.",
   "common_wrong": [
    {
     "answer": "D",
@@ -1218,7 +1218,7 @@
    "This is the language of the pumping game with $s = a^pb^pc^p$: it is not context-free.",
    "That does not break the rule “quotient is safe”: $L$ was not context-free to begin with."
   ],
-  "concept": "$y$ may be any string of $R$, also a short one. So cut off every possible amount.",
+  "concept": "y may be any string of R, also a short one. So cut off every possible amount.",
   "common_wrong": [
    {
     "answer": "A",

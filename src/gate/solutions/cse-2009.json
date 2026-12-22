@@ -3298,7 +3298,7 @@
       "pitfalls": [
         "Do not assume the intersection keeps both blocks; $L_2$ kills the trailing $a^n b^n$."
       ],
-      "verification": "CFL ∩ regular is CFL; the result is an a^m b^m language, the textbook non-regular CFL."
+      "verification": "CFL ∩ regular is CFL; the result is an $a^mb^m$ language, the textbook non-regular CFL."
     },
     "cse-2009-cs-41": {
       "approach": "Read off what each state remembers about the suffix read so far: q0 = \"does not end in 0\", q1 = \"ends in exactly one 0\", q2 = \"ends in 00\". The accepting state is q2, so the language is strings ending with 00; then kill the other options with one-string counterexamples.",

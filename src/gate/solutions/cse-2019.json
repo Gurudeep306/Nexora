@@ -2088,7 +2088,7 @@
         {
           "option": "B",
           "correct": false,
-          "reason": "The a^n b^n block sits inside the w … w^R nesting, so a single stack handles it."
+          "reason": "The $a^nb^n$ block sits inside the $w \\ldots w^R$ nesting, so a single stack handles it."
         },
         {
           "option": "C",
@@ -2105,7 +2105,7 @@
       "pitfalls": [
         "Assuming D is not context-free because of the \"set of choices\" for i; a finite union keeps it context-free."
       ],
-      "verification": "Nesting test: B is properly nested (w ( a^n b^n ) w^R); C interleaves w | a^n | w^R | b^n."
+      "verification": "Nesting test: B is properly nested ($w$ outside, $a^nb^n$ inside, $w^R$ to close); C interleaves $w$, $a^n$, $w^R$, $b^n$."
     },
     "cse-2019-cs-32": {
       "approach": "Project F onto each schema and test BCNF; then check that every FD is covered by one schema and that the common attribute is a key of one side.",

@@ -3341,7 +3341,7 @@
       "approach": "Compute $L_1\\cap L_2$ directly: a string in both must have $\\#a=\\#b$ and $\\#b=\\#c$, giving $\\{a^nb^nc^n\\}$, the textbook non-CFL.",
       "concepts": [
         "Closure properties of CFLs",
-        "a^n b^n c^n",
+        "aⁿbⁿcⁿ",
         "Context-sensitive languages"
       ],
       "steps": [

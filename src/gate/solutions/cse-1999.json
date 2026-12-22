@@ -253,7 +253,7 @@
         }
       ],
       "shortcut": "Cross out every option that names intersection or complement. A, C and D go in one look: B.\n\n- **Works when:** the class is context-free.\n- **Fails when:** the class is regular. Regular languages are closed under all four operations, so every option would be right.",
-      "verification": "The counterexample a^n b^n c^n confirms intersection fails."
+      "verification": "The counterexample $a^nb^nc^n$ confirms intersection fails."
     },
     "cse-1999-a-6": {
       "approach": "Every PDA accepting by final state can be converted to one accepting by empty stack and vice versa, so the classes coincide (both are the CFLs).",
