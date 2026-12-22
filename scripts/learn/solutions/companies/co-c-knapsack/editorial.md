@@ -15,4 +15,4 @@ O(n · W) time (2·10⁶ here), O(W) memory.
 ## Pitfalls
 - Going upwards lets an item be taken many times: that is the unbounded knapsack.
 - Values add to 10¹¹: use 64-bit.
-- Greedy by value per weight fails: items (3, 4), (2, 3), (2, 3) with W = 4 take the 4 first (best ratio) and miss 3 + 3 = 6.
+- Greedy by value per weight fails: items (3, 5), (2, 3), (2, 3) with W = 4 take (3, 5) first (best ratio, 5/3) and miss 3 + 3 = 6.
