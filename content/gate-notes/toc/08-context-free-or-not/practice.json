@@ -412,6 +412,56 @@
   "source": "nexora"
  },
  {
+  "id": "nx-toc-08-01-q10",
+  "type": "MSQ",
+  "marks": 2,
+  "text": "Which languages are context-free?",
+  "options": [
+   {
+    "l": "A",
+    "t": "$\\{a^i b^j : i \\cdot j = 36\\}$"
+   },
+   {
+    "l": "B",
+    "t": "$\\{a^i b^j c^k : k = i \\cdot j\\}$"
+   },
+   {
+    "l": "C",
+    "t": "$\\{a^i b^j : j = 2^i\\}$"
+   },
+   {
+    "l": "D",
+    "t": "$\\{a^i b^j c^k : k = 2i + 3j\\}$"
+   }
+  ],
+  "answer": [
+   "A",
+   "D"
+  ],
+  "solution": [
+   "A: 36 can be written as a product in only 9 ways, so there are 9 strings. Finite, so regular and context-free.",
+   "B: the c's must follow a real product of two growing counts. Not context-free.",
+   "C: $j = 2^i$ is a curve. No jump can be repeated on it, so it is not context-free.",
+   "D: multiplying by a **fixed** number is one balance: push 2 for each a and 3 for each b, pop 1 for each c. Context-free."
+  ],
+  "concept": "Times a fixed number is a balance. Times another count is not.",
+  "common_wrong": [
+   {
+    "answer": "B",
+    "why": "Fixing $i = 2$ gives $k = 2j$, which is easy. But $i$ is not fixed."
+   },
+   {
+    "answer": "C",
+    "why": "Each $i$ has one $j$, but the gaps between these $j$ grow without limit."
+   }
+  ],
+  "blocks": [
+   "fig-curve",
+   "trick-fake-product"
+  ],
+  "source": "nexora"
+ },
+ {
   "id": "nx-toc-08-02-q01",
   "type": "MCQ",
   "marks": 1,
@@ -653,6 +703,49 @@
   "blocks": [
    "fig-tree",
    "ex-tree"
+  ],
+  "source": "nexora"
+ },
+ {
+  "id": "nx-toc-08-02-q07",
+  "type": "MCQ",
+  "marks": 1,
+  "text": "A language $L$ satisfies all conditions of the pumping lemma for context-free languages, with $p = 5$. What follows?",
+  "options": [
+   {
+    "l": "A",
+    "t": "$L$ is context-free."
+   },
+   {
+    "l": "B",
+    "t": "$L$ is infinite."
+   },
+   {
+    "l": "C",
+    "t": "$L$ is not regular."
+   },
+   {
+    "l": "D",
+    "t": "None of these."
+   }
+  ],
+  "answer": "D",
+  "solution": [
+   "A: some languages pass the lemma and are not context-free, such as $\\{a^ib^jc^kd^\\ell : i = 0 \\text{ or } j = k = \\ell\\}$.",
+   "B: the finite language $\\{ab\\}$ passes, because it has no string of length 5 or more.",
+   "C: every regular language is context-free, so it passes for some $p$. For example, $a^*$ passes with $p = 5$.",
+   "So nothing on the list follows: D."
+  ],
+  "concept": "The lemma can only be used to show that a language is not context-free.",
+  "common_wrong": [
+   {
+    "answer": "A",
+    "why": "This reads the lemma backwards. Context-free gives pumping, not the other way round."
+   }
+  ],
+  "blocks": [
+   "fig-passes",
+   "ex-finite"
   ],
   "source": "nexora"
  },
@@ -955,6 +1048,185 @@
   "blocks": [
    "fig-prefix",
    "ex-prefix"
+  ],
+  "source": "nexora"
+ },
+ {
+  "id": "nx-toc-08-03-q08",
+  "type": "MSQ",
+  "marks": 2,
+  "text": "Which statements are true for all languages?",
+  "options": [
+   {
+    "l": "A",
+    "t": "Every subset of a context-free language is context-free."
+   },
+   {
+    "l": "B",
+    "t": "The union of 100 context-free languages is context-free."
+   },
+   {
+    "l": "C",
+    "t": "The union of infinitely many context-free languages is context-free."
+   },
+   {
+    "l": "D",
+    "t": "If $L$ is context-free and $F$ is finite, then $L - F$ is context-free."
+   }
+  ],
+  "answer": [
+   "B",
+   "D"
+  ],
+  "solution": [
+   "A: every language is a subset of $\\Sigma^*$, also $\\{a^nb^nc^n\\}$. False.",
+   "B: use the union rule 99 times. True.",
+   "C: take one language $\\{w\\}$ for each string $w = a^nb^nc^n$. Each is finite, but the union is not context-free. False.",
+   "D: $F$ is finite, so it is regular, and $L - F$ is safe. True."
+  ],
+  "concept": "Closure lets you combine a fixed number of languages. It says nothing about subsets or infinite unions.",
+  "common_wrong": [
+   {
+    "answer": "A",
+    "why": "“Smaller” does not mean “simpler”. $\\Sigma^*$ is regular and contains everything."
+   },
+   {
+    "answer": "C",
+    "why": "The union rule works for two languages, and so for any fixed number. Infinitely many would need infinitely many rules."
+   }
+  ],
+  "blocks": [
+   "closure-table",
+   "fig-safe"
+  ],
+  "source": "nexora"
+ },
+ {
+  "id": "nx-toc-08-03-q09",
+  "type": "MCQ",
+  "marks": 2,
+  "text": "$L$ is context-free, and its complement is **not** context-free. Which statement is true?",
+  "options": [
+   {
+    "l": "A",
+    "t": "$L$ is deterministic context-free."
+   },
+   {
+    "l": "B",
+    "t": "$L$ is context-free but not deterministic."
+   },
+   {
+    "l": "C",
+    "t": "$L$ is regular."
+   },
+   {
+    "l": "D",
+    "t": "Such a language $L$ does not exist."
+   }
+  ],
+  "answer": "B",
+  "solution": [
+   "If $L$ were deterministic, its complement would be deterministic too, and so context-free. So A is false.",
+   "If $L$ were regular, its complement would be regular. So C is false.",
+   "Such a language exists: the strings that are **not** of the form $ww$. They are context-free, and $ww$ is not. So D is false.",
+   "B is left, and it holds for every such $L$."
+  ],
+  "concept": "Complement is safe for DCFLs. A complement outside CFL shows that $L$ is not deterministic.",
+  "common_wrong": [
+   {
+    "answer": "D",
+    "why": "“Not closed under complement” means exactly that such languages exist."
+   }
+  ],
+  "blocks": [
+   "fig-deterministic",
+   "trick-complement-test"
+  ],
+  "source": "nexora"
+ },
+ {
+  "id": "nx-toc-08-03-q10",
+  "type": "MSQ",
+  "marks": 2,
+  "text": "$L = \\{a^nb^n : n \\ge 0\\}$. For which homomorphisms $h$ is $h(L)$ **regular**?",
+  "options": [
+   {
+    "l": "A",
+    "t": "$h(a) = 0,\\ h(b) = 0$"
+   },
+   {
+    "l": "B",
+    "t": "$h(a) = 0,\\ h(b) = \\varepsilon$"
+   },
+   {
+    "l": "C",
+    "t": "$h(a) = 0,\\ h(b) = 1$"
+   },
+   {
+    "l": "D",
+    "t": "$h(a) = 01,\\ h(b) = 0$"
+   }
+  ],
+  "answer": [
+   "A",
+   "B"
+  ],
+  "solution": [
+   "A: $0^n0^n = 0^{2n}$, all even lengths. Regular.",
+   "B: $0^n$, that is $0^*$. Regular.",
+   "C: $0^n1^n$ is the same language with new names. Not regular.",
+   "D: $(01)^n0^n$. The number of `01` must still match the number of `0` at the end. Not regular."
+  ],
+  "concept": "h(L) is always context-free here. It becomes regular when there is nothing left to compare.",
+  "common_wrong": [
+   {
+    "answer": "D",
+    "why": "Both words contain a 0, but they are different words, so the two halves can still be told apart."
+   }
+  ],
+  "blocks": [
+   "fig-rename"
+  ],
+  "source": "nexora"
+ },
+ {
+  "id": "nx-toc-08-03-q11",
+  "type": "MCQ",
+  "marks": 2,
+  "text": "$L = \\{a^nb^nc^n : n \\ge 0\\}$ and $R = c^*$. The quotient $L / R = \\{x : xy \\in L \\text{ for some } y \\in R\\}$ is",
+  "options": [
+   {
+    "l": "A",
+    "t": "$\\{a^nb^n : n \\ge 0\\}$, context-free"
+   },
+   {
+    "l": "B",
+    "t": "$\\{a^nb^nc^k : k \\ge 0\\}$, context-free"
+   },
+   {
+    "l": "C",
+    "t": "$\\{a^nb^nc^k : k \\le n\\}$, not context-free"
+   },
+   {
+    "l": "D",
+    "t": "$L$ itself, not context-free"
+   }
+  ],
+  "answer": "C",
+  "solution": [
+   "From $a^nb^nc^n$ we may cut off any number of c's, from none to all. So $x = a^nb^nc^k$ with $0 \\le k \\le n$.",
+   "This is the language of the pumping game with $s = a^pb^pc^p$: it is not context-free.",
+   "That does not break the rule “quotient is safe”: $L$ was not context-free to begin with."
+  ],
+  "concept": "$y$ may be any string of $R$, also a short one. So cut off every possible amount.",
+  "common_wrong": [
+   {
+    "answer": "A",
+    "why": "This cuts off all the c's only. $y$ may also be shorter, even empty."
+   }
+  ],
+  "blocks": [
+   "ex-quotient"
   ],
   "source": "nexora"
  }

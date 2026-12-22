@@ -1118,6 +1118,7 @@
           "reason": "Correct: $L_2$ and $L_3$ need two simultaneous count comparisons."
         }
       ],
+      "shortcut": "Write $k = n + m$. $L_3$ is $0^k1^k0^k$ and $L_2$ is $0^k1^k0^m$ with $m \\le k$: both tie three counts. For $L_1$ cut the sum as $0^m0^n1^n0^m$: nested. D.\n\n- **Works when:** the parts of the sum use the same letter, so you may choose their order.\n- **Fails when:** the letters differ. In $a^nd^m1^n0^m$ the order is fixed, the pairs cross, and it is not context-free.",
       "verification": "$L_2$ needs both $\\#0_{\\text{first}}=\\#1$ and $\\#0_{\\text{last}}\\le\\#1$ (two crossing constraints on one stack); $L_3$ is the $a^kb^kc^k$ pattern; $L_1$ has an explicit CFG."
     },
     "cse-2006-cs-20": {

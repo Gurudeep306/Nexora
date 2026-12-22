@@ -1235,6 +1235,7 @@
           "reason": "$S \\to S S_1 \\mid \\varepsilon$."
         }
       ],
+      "shortcut": "Ask: can one new grammar rule do it? Union: $S \\to S_1 \\mid S_2$. Star: $S \\to S_1S \\mid \\varepsilon$. No rule can say “both” or “not”. So A and D.\n\n- **Works when:** the operation joins whole strings, one after the other or one instead of the other.\n- **Fails when:** one partner is regular. No single rule gives $L \\cap R$, but it is always context-free.",
       "verification": "$a^nb^nc^n$ fails the pumping lemma for CFLs, confirming the intersection counterexample."
     },
     "cse-1992-a-2-xv": {

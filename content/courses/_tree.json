@@ -2483,8 +2483,8 @@
     1452,
     689
    ],
-   "lessons": 21,
-   "pyqs": 62,
+   "lessons": 20,
+   "pyqs": 67,
    "written": 2,
    "size": {
     "w": 1622,
@@ -2496,16 +2496,16 @@
      "z2"
     ],
     [
-     "07-pushdown-automata",
-     "z5"
+     "08-context-free-or-not",
+     "z4"
     ],
     [
      "z2",
-     "z3"
+     "08-context-free-or-not"
     ],
     [
-     "z3",
-     "07-pushdown-automata"
+     "z4",
+     "z5"
     ],
     [
      "z5",
@@ -2583,29 +2583,42 @@
      ]
     },
     {
-     "id": "z3",
-     "title": "Context-free grammars",
-     "written": false,
+     "id": "08-context-free-or-not",
+     "title": "Context-free or not?",
+     "written": true,
      "lessons": [
       {
-       "id": "cfg",
-       "title": "Context-free grammars",
-       "href": "/courses/toc/skill/cfg"
+       "id": "is-it-context-free",
+       "title": "Is it context-free? The patterns",
+       "href": "/courses/toc/is-it-context-free",
+       "minutes": 70,
+       "pyq": [
+        "toc/cfg",
+        "toc/pumping"
+       ],
+       "pyqs": 18
       },
       {
-       "id": "regular-grammars",
-       "title": "Regular grammars",
-       "href": "/courses/toc/skill/regular-grammars"
+       "id": "cfl-pumping",
+       "title": "Pumping lemma for context-free languages",
+       "href": "/courses/toc/cfl-pumping",
+       "minutes": 45,
+       "pyq": [
+        "toc/pumping"
+       ],
+       "pyqs": 1
       },
       {
-       "id": "ambiguity",
-       "title": "Ambiguity",
-       "href": "/courses/toc/skill/ambiguity"
-      },
-      {
-       "id": "normal-forms",
-       "title": "Normal forms",
-       "href": "/courses/toc/skill/normal-forms"
+       "id": "closure-cfl",
+       "title": "Closure of context-free and deterministic languages",
+       "href": "/courses/toc/closure-cfl",
+       "minutes": 65,
+       "pyq": [
+        "toc/cfg",
+        "toc/pumping",
+        "toc/regular"
+       ],
+       "pyqs": 15
       }
      ],
      "zone": 3,
@@ -2615,47 +2628,29 @@
      ]
     },
     {
-     "id": "07-pushdown-automata",
+     "id": "z4",
      "title": "Pushdown automata",
-     "written": true,
+     "written": false,
      "lessons": [
       {
-       "id": "pda",
-       "title": "Read and run a PDA",
-       "href": "/courses/toc/pda",
-       "minutes": 35,
-       "pyq": [
-        "toc/cfg",
-        "toc/regular"
-       ],
-       "pyqs": 11
+       "id": "pushdown-automata",
+       "title": "Pushdown automata",
+       "href": "/courses/toc/skill/pushdown-automata"
       },
       {
-       "id": "pda-design",
-       "title": "Design a PDA, pattern by pattern",
-       "href": "/courses/toc/pda-design",
-       "minutes": 40,
-       "pyq": [
-        "toc/cfg"
-       ],
-       "pyqs": 4
+       "id": "dpda-dcfl",
+       "title": "DPDAs & DCFLs",
+       "href": "/courses/toc/skill/dpda-dcfl"
       },
       {
-       "id": "cfg-and-pda",
-       "title": "From grammar to machine, and back",
-       "href": "/courses/toc/cfg-and-pda",
-       "minutes": 25
+       "id": "cfl-closure",
+       "title": "CFL closure",
+       "href": "/courses/toc/skill/cfl-closure"
       },
       {
-       "id": "dpda",
-       "title": "Deterministic PDA and guessing",
-       "href": "/courses/toc/dpda",
-       "minutes": 40,
-       "pyq": [
-        "toc/cfg",
-        "toc/tm"
-       ],
-       "pyqs": 14
+       "id": "pumping-lemma-cfl",
+       "title": "Pumping for CFLs",
+       "href": "/courses/toc/skill/pumping-lemma-cfl"
       }
      ],
      "zone": 4,

@@ -3485,6 +3485,7 @@
           "reason": "It is context-free."
         }
       ],
+      "shortcut": "In $L_2$ no a may follow the c. So $a^nb^n$ must be empty, and $a^mb^mc$ is left. One pair, no limit: context-free but not regular, C.\n\n- **Works when:** the part you remove shares no exponent with the rest.\n- **Fails when:** it does. In $a^mb^nca^nb^m$ an empty end forces $m = n = 0$, and only the string `c` is left: regular.",
       "pitfalls": [
         "Do not assume the intersection keeps both blocks; $L_2$ kills the trailing $a^n b^n$."
       ],

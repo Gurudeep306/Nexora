@@ -119,7 +119,7 @@ test('the pumping game: no split of a non-context-free string survives, and aⁿ
     }
     // Every window shown on the tour is legal, and repeating twice does what its sentence says.
     for (const s of tour(l)) assert.ok(all.some((t) => JSON.stringify(t) === JSON.stringify(s)), `${l.id} ${JSON.stringify(s)}`);
-    if (!l.contextFree) for (const s of tour(l)) assert.equal(l.has(pumped(l.word, s, 2)), false, `${l.id}: twice must already fail`);
+    if (!l.contextFree) for (const s of tour(l)) assert.notEqual(killer(l, s), null, l.id);
     assert.equal(last(tourFrames(l)).stamp.ok, l.contextFree);
   }
 });
@@ -127,6 +127,7 @@ test('the pumping game: no split of a non-context-free string survives, and aⁿ
 test('the pasted tree spells u vⁱ x yⁱ z', async () => {
   const { treeFrames } = await load('frames.ts');
   for (let i = 0; i <= 4; i++) assert.equal(last(treeFrames(i)).pic.tree.yield.join(''), `p${'a'.repeat(i)}c${'b'.repeat(i)}q`);
+  for (let i = 0; i <= 4; i++) assert.equal(last(treeFrames(i, '[(x)]')).pic.tree.yield.join(''), `[${'('.repeat(i)}x${')'.repeat(i)}]`);
 });
 
 test('a PDA and a DFA in step decide the intersection and the difference', async () => {
@@ -208,10 +209,79 @@ test('two languages for aⁿbⁿcⁿdⁿ: the check knows every right answer', a
   assert.ok(right > 0);
 });
 
+test('a jump: straight sets have one that never leaves, curves have none', async () => {
+  const { CURVE, CURVE_SETS, leavesAfter } = await load('rules.ts');
+  const { curveFrames } = await load('frames.ts');
+  for (const set of CURVE_SETS) {
+    const { has, first, works } = CURVE[set];
+    assert.ok(has(...first));
+    // From every pair of the set, not only the first: does a jump of 0 to 4 a's and b's ever stay for 30 jumps?
+    let stays = false;
+    for (let di = 0; di <= 4; di++) for (let dj = 0; dj <= 4; dj++) if (di + dj) {
+      for (let i = 0; i <= 12; i++) for (let j = 0; j <= 40; j++) if (has(i, j) && Array.from({ length: 30 }, (_, t) => has(i + (t + 1) * di, j + (t + 1) * dj)).every(Boolean)) stays = true;
+      const said = last(curveFrames(set, [di, dj]));
+      assert.equal(said.stamp.ok, !!works);
+      assert.equal(/for ever/.test(said.title), leavesAfter(set, [di, dj]) === null, `${set} ${di} ${dj}`);
+    }
+    assert.equal(stays, !!works, set);
+    if (works) assert.equal(leavesAfter(set, works), null);
+  }
+});
+
+test('the language that passes the lemma: taking the first symbol as v works for every string', async () => {
+  const { looseHas } = await load('rules.ts');
+  const { looseFrames } = await load('frames.ts');
+  let seen = 0;
+  for (const w of strings('abcd', 7)) if (w && looseHas(w)) {
+    seen++;
+    for (const i of [0, 2, 3, 4]) assert.ok(looseHas(w[0].repeat(i) + w.slice(1)), `${w} ${i}`);
+    assert.equal(looseFrames(w).length, 6);
+  } else assert.equal(last(looseFrames(w)).stamp.text, 'Not a legal choice');
+  assert.ok(seen > 100);
+  // The filter ab*c*d* leaves exactly the strings with one a and three equal blocks.
+  for (const w of strings('abcd', 7)) if (/^ab*c*d*$/.test(w)) assert.equal(looseHas(w), count(w, 'b') === count(w, 'c') && count(w, 'c') === count(w, 'd'), w);
+});
+
+test('renaming the letters of aⁿbⁿ: the class it names is right', async () => {
+  const { IMAGES, renamedRegular } = await load('rules.ts');
+  const { renameFrames } = await load('frames.ts');
+  for (const x of IMAGES) for (const y of IMAGES) {
+    const N = 14;
+    const lang = new Set(Array.from({ length: 4 * N }, (_, n) => x.repeat(n) + y.repeat(n)));
+    // Different futures after xᵏ: finitely many for a regular language, a new one for every k otherwise.
+    const futures = (n) => new Set(Array.from({ length: n }, (_, k) => [...lang].filter((w) => w.startsWith(x.repeat(k)) && w.length <= 4 * N).map((w) => w.slice(x.length * k)).filter((t) => t.length <= N).sort().join())).size;
+    assert.equal(futures(12) > futures(6), !renamedRegular(x, y), `${x} ${y}`);
+    const f = last(renameFrames(x, y));
+    assert.equal(f.pic.cells.map((c) => c.ch).join(''), x + x + y + y);
+    assert.equal(f.stamp.text, renamedRegular(x, y) ? 'Regular' : 'Context-free');
+  }
+});
+
+test('prefixes of w c wᴿ, a rule used again and again, a filter and a cut-off ending', async () => {
+  const { ending } = await load('rules.ts');
+  const { prefixFrames, growFrames, siftFrames, cutFrames } = await load('frames.ts');
+  const back = (w) => [...w].reverse().join('');
+  const inL = (s) => s.split('c').length === 2 && s.split('c')[1] === back(s.split('c')[0]);
+  const starts = new Set([...strings('01', 5)].flatMap((w) => { const s = `${w}c${back(w)}`; return Array.from({ length: s.length + 1 }, (_, i) => s.slice(0, i)); }));
+  for (const u of strings('01c', 5)) {
+    const v = ending('marker', u);
+    assert.equal(v !== null, starts.has(u), u);
+    if (v !== null) assert.ok(inL(u + v), u + v);
+    assert.equal(last(prefixFrames('marker', u)).stamp.ok, v !== null);
+  }
+  for (let n = 1; n <= 4; n++) assert.equal(last(growFrames('a', '', 'b', n)).pic.cells.map((c) => c.ch).join(''), `${'a'.repeat(n)}b`);
+  assert.equal(last(growFrames('0', '11', '2', 3)).pic.cells.map((c) => c.ch).join(''), '0002111111');
+  assert.match(last(siftFrames('L', ['abc', 'acb', 'aabbcc', 'cab'], 'a*b*c*', 'aⁿbⁿcⁿ')).text, /abc and aabbcc/);
+  for (let n = 1; n <= 4; n++) for (const least of [0, 1]) {
+    const said = last(cutFrames(n, least)).text;
+    for (let k = 0; k <= n; k++) assert.equal(new RegExp(`(: |, | and )${'a'.repeat(n)}${'b'.repeat(k)}(,|\\.| and )`).test(said), k <= n - least, `${n} ${k} ${said}`);
+  }
+});
+
 /** Every run a figure can show, for a spread of what a student can set. */
 async function runs() {
   const f = await load('frames.ts');
-  const { PUMP, RELS, SET_OPS, allSplits } = await load('rules.ts');
+  const { PUMP, RELS, SET_OPS, CURVE_SETS, IMAGES, allSplits } = await load('rules.ts');
   const out = [];
   const add = (name, frames) => out.push([name, frames]);
   const words = [...strings('ab', 4), 'abababababab', 'aaaaaaaaaaaa', 'aaaaaabbbbbb', 'bbbbbbaaaaaa', 'aaaaaabbbbbc', 'aabaabaabaab', 'aaabbbabbbab'];
@@ -231,8 +301,15 @@ async function runs() {
     add(`tour ${l.id}`, f.tourFrames(l));
     for (const s of allSplits(l)) add(`split ${l.id} ${JSON.stringify(s)}`, f.splitFrames(l, s));
   }
-  for (let i = 0; i <= 4; i++) add(`tree ${i}`, f.treeFrames(i));
+  for (let i = 0; i <= 4; i++) for (const letters of ['pacbq', '[(x)]']) add(`tree ${letters} ${i}`, f.treeFrames(i, letters));
   for (const o of ['union', 'concat', 'star', 'meet', 'complement']) add(`closure ${o}`, f.closureFrames(o));
+  for (const w of ['', '0', '01', 'c', '01c', '01c1', '01c10', '01c0', '01c100', 'c0', '0c0c', '011010110101']) add(`marker ${w}`, f.prefixFrames('marker', w));
+  for (let n = 1; n <= 4; n++) { for (const [v, y, x] of [['a', '', 'b'], ['', 'b', 'a'], ['0', '11', '2'], ['ab', 'cd', 'ef']]) add(`grow ${v}${y}${n}`, f.growFrames(v, y, x, n)); for (const k of [0, 1]) if (n > 1) add(`cutoff ${n} ${k}`, f.cutFrames(n, k)); }
+  add('sift', f.siftFrames('strings with equal counts', ['abc', 'acb', 'cab', 'aabbcc', 'abcabc', 'ccbbaa', '', 'bbccaa', 'aabcbc'], 'a*b*c*', 'aⁿbⁿcⁿ'));
+  for (const s of CURVE_SETS) for (let di = 0; di <= 4; di++) for (let dj = 0; dj <= 4; dj++) if (di + dj) add(`curve ${s} ${di} ${dj}`, f.curveFrames(s, [di, dj]));
+  for (const w of ['', 'a', 'd', 'abbccdd', 'aabcd', 'bbccccd', 'abcdd', 'ba', 'aaabbbcccddd', 'bbbbbbbbbbbb', 'aaaaaaaaaaaa']) add(`loose ${w}`, f.looseFrames(w));
+  for (const o of ['swap', 'guess', 'union', 'reverse']) add(`deterministic ${o}`, f.deterministicFrames(o));
+  for (const x of IMAGES) for (const y of IMAGES) add(`rename ${x} ${y}`, f.renameFrames(x, y));
   for (const l of RELS) for (const r of RELS) for (const o of SET_OPS) add(`overlap ${l} ${o} ${r}`, f.overlapFrames(l, r, o));
   for (const jobs of [[2, 1, -1], [0, 0, 0], [2, 2, 2], [-1, 0, 0], [1, -2, 1]]) for (const e of [[0, 0, 0], [1, 0, 2], [3, 3, 4], [0, 0, 10], [10, 0, 0]]) add(`jobs ${jobs} ${e}`, f.jobFrames(['a', 'b', 'c'], jobs, e));
   return out;
@@ -254,7 +331,7 @@ test('the spec check accepts every published figure and refuses a broken one', a
   const { matchProblems } = await load('spec.ts');
   const at = path.join(__dirname, '..', 'content', 'gate-notes', 'toc', 'machines');
   const files = fs.readdirSync(at).filter((f) => f.startsWith('toc-08-'));
-  assert.ok(files.length >= 13);
+  assert.ok(files.length >= 17);
   for (const f of files) assert.deepEqual(matchProblems(JSON.parse(fs.readFileSync(path.join(at, f), 'utf8'))), [], f);
   const base = { kind: 'matching', title: 'T' };
   for (const [spec, said] of [

@@ -277,6 +277,7 @@
           "reason": "Fails on complement."
         }
       ],
+      "shortcut": "Cross out every option that names intersection or complement. A, C and D go in one look: B.\n\n- **Works when:** the class is context-free.\n- **Fails when:** the class is regular. Regular languages are closed under all four operations, so every option would be right.",
       "verification": "The counterexample a^n b^n c^n confirms intersection fails."
     },
     "cse-1999-a-6": {
@@ -1879,6 +1880,7 @@
           "reason": "True statement: regular sets are closed under complement."
         }
       ],
+      "shortcut": "In $L_1 - L_2$ only the **second** language gets a bar. Here that is the regular one, so the result is context-free and A is false. C puts the bar on the CFL: not promised, false. So A and C.\n\n- **Works when:** the regular language is taken away.\n- **Fails when:** the order is $L_2 - L_1$. Then the bar is on the CFL, and the result need not be context-free.",
       "pitfalls": [
         "The question asks for the **false** statements."
       ],
@@ -3865,6 +3867,7 @@
         "value": "Pump $s = 0^p1^pc0^p1^p$ with the CFL pumping lemma.",
         "matchesKey": true
       },
+      "shortcut": "Give $x$ **two** blocks: $s = 0^p1^pc0^p1^p$. Then take $i = 0$ every time. Losing symbols on one side makes the sides unequal. Around c, only 1s are lost on the left and only 0s on the right.\n\n- **Works when:** the end of $x$ and its start are different letters.\n- **Fails when:** $x$ has one block. $0^pc0^p$ survives: $v$ and $y$ take one 0 from each side of c, and the copy stays a copy.",
       "pitfalls": [
         "Choosing $0^pc0^p$ fails, because it can be pumped symmetrically around $c$. The $1^p$ blocks are what defeat the straddling case."
       ],

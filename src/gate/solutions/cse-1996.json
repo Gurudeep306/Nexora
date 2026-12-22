@@ -2215,6 +2215,7 @@
           "reason": "CFLs are closed under union."
         }
       ],
+      "shortcut": "The list has no complement and no difference. So only an intersection can be unsafe, and concatenation and union are out: B.\n\n- **Works when:** the intersection is of two context-free languages.\n- **Fails when:** one partner is regular. $L_1 \\cap R$ is always context-free, which is what the misprinted option was meant to say.",
       "pitfalls": [
         "The scan prints options B and C identically; the question mentions R, so C is meant to be $L_1\\cap R$."
       ],
@@ -2273,6 +2274,7 @@
           "reason": "B is correct."
         }
       ],
+      "shortcut": "Test one short string. `01` is a prefix of itself, and its counts are equal, so A and C are out. Any start can be repaired by adding the missing symbols, so every string is in: B.\n\n- **Works when:** the letters may come in any order.\n- **Fails when:** the blocks have a fixed order. For $\\{0^n1^n\\}$ the start `10` can never be repaired, so B would be wrong.",
       "verification": "Example: $u=0001$ extends with $v=11$ to $000111\\in L$."
     },
     "cse-1996-a-35": {

@@ -2704,7 +2704,7 @@
           "reason": "IV is not a CFL, and I (a CFL) is left out."
         }
       ],
-      "shortcut": "Count how many quantities must be compared at once: one balance or two separate pairs is CFL; three equal blocks or a product is not.",
+      "shortcut": "Put $q = 0$. III becomes $a^nb^nc^n$ with $n \\ge 1$, and IV becomes $a^mb^nc^{mn}$. Both are known bad, so III and IV are out. Only B has neither of them.\n\n- **Works when:** what is left after dropping the block is a known bad pattern.\n- **Fails when:** what is left is easy. IV with $n = 1$ is $m = p + q$, which is context-free, but IV itself is not.",
       "pitfalls": [
         "Thinking I is not a CFL because four counters appear; only the net balance matters.",
         "Forgetting that $p\\ne q$ does not rescue III: the $m=n=p$ part already breaks context-freeness."

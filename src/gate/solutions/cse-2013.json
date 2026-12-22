@@ -2432,6 +2432,7 @@
           "reason": "FALSE: $\\overline{L_1}$ is regular."
         }
       ],
+      "shortcut": "$L_1$ sets no condition on $p, q, r$, so it is just $0^*1^*0^*$: regular. The complement of a regular language is regular, so “not regular” in D is false. No need to look at A, B or C.\n\n- **Works when:** the blocks are in order and every count is free.\n- **Fails when:** a condition ties two counts. The complement of $L_2$, which has $p \\ne r$, is **not** regular.",
       "verification": "A DFA for $0^*1^*0^*$ has 4 states (3 phases + dead), confirming regularity."
     },
     "cse-2013-cs-33": {

@@ -1,0 +1,9 @@
+{
+ "kind": "matching",
+ "figure": "pump",
+ "title": "Every window fails for aⁿb²ⁿcⁿ",
+ "hint": "Cut the string yourself, or let the program try every split.",
+ "languages": [
+  "ratio"
+ ]
+}

@@ -2841,6 +2841,7 @@
           "reason": "Selected (statement is FALSE): the complement of $\\{ww\\}$ is context-free."
         }
       ],
+      "shortcut": "An option joined by “and” is false as soon as one part is. $L_2$ is context-free, so B is false. $L_2 \\cap L_3 = a^nb^nc^n$ is not, so C is false. “Not a copy” is context-free, so D is false. A holds: B, C, D.\n\n- **Works when:** the option says “and”, “all” or “neither”.\n- **Fails when:** it says “or”. “$L_1$ or $L_2$ is context-free” is true, although $L_1$ is not.",
       "pitfalls": [
         "The question asks for FALSE statements.",
         "Assuming CFLs are closed under intersection."

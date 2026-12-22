@@ -751,6 +751,7 @@
           "reason": "Misses III; $L_1 - R = L_1 \\cap \\overline{R}$ is always context-free."
         }
       ],
+      "shortcut": "Start with II: a complement is never promised, so A and C are out. B and D differ only in III. $L_1 - R$ has a regular partner, so it is safe: B.\n\n- **Works when:** the regular language is the one taken away.\n- **Fails when:** it is the other way round. $R - L_1$ needs the complement of $L_1$, and then only I would be true: D.",
       "pitfalls": [
         "Thinking $L_1 - R$ needs closure under difference of CFLs; here $R$ is regular, so its complement is regular too."
       ],
@@ -3204,6 +3205,7 @@
           "reason": "III and IV are exactly the true statements — correct."
         }
       ],
+      "shortcut": "I says “context-free but not regular” about **one letter**: impossible, so A and C are out. $a^nb^n$ is deterministic, so IV is true, and B leaves it out. Only D is left.\n\n- **Works when:** the language uses a single letter.\n- **Fails when:** there are two letters. For $a^nb^n$ “context-free but not regular” is exactly right.",
       "pitfalls": [
         "Believing $\\{a^p\\}$ is context-free: unary CFLs are always regular."
       ],

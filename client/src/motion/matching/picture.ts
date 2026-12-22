@@ -55,7 +55,7 @@ export interface Picture {
   line?: { max: number; dots: number[]; over?: Arc[]; under?: Arc[]; hot?: number[] }
   /** S on top, `depth` copies of R under it; the string underneath is `yield`. */
   tree?: { yield: string[]; depth: number; tone?: 'path' | 'cut'; fresh?: number }
-  grid?: { size: number; at: (i: number, j: number) => 'none' | 'one' | 'two' | 'both' | 'result' | 'gone' }
+  grid?: { size: number; at: (i: number, j: number) => 'none' | 'one' | 'two' | 'both' | 'result' | 'gone' | 'hop' | 'miss' }
 }
 
 export interface MatchFrame {
