@@ -20,19 +20,22 @@ export interface Seen {
 }
 interface Device {
   seen: Seen[]
+  /** What was searched for, newest first. */
+  searched: string[]
   hidden: number[]
 }
 
 const KEY = 'nexora:jobs'
 const SEEN_MAX = 200
 const HIDDEN_MAX = 500
-const EMPTY: Device = { seen: [], hidden: [] }
+const EMPTY: Device = { seen: [], searched: [], hidden: [] }
 
 function read(): Device {
   try {
     const d = JSON.parse(localStorage.getItem(KEY) || 'null') as Partial<Device> | null
     return {
       seen: Array.isArray(d?.seen) ? d.seen.filter((x) => x && Number.isInteger(x.id) && typeof x.title === 'string' && typeof x.company?.id === 'string') : [],
+      searched: Array.isArray(d?.searched) ? d.searched.filter((x) => typeof x === 'string' && x) : [],
       hidden: Array.isArray(d?.hidden) ? d.hidden.filter(Number.isInteger) : [],
     }
   } catch {
@@ -72,6 +75,12 @@ export function markSeen(x: Omit<Seen, 'at'>) {
   write({ ...state, seen: [{ ...x, at: Date.now() }, ...state.seen.filter((s) => s.id !== x.id)].slice(0, SEEN_MAX) })
 }
 export const clearSeen = () => write({ ...state, seen: [] })
+export function markSearched(text: string) {
+  const q = text.replace(/\s+/g, ' ').trim().slice(0, 80)
+  if (q.length < 2 || state.searched[0]?.toLowerCase() === q.toLowerCase()) return
+  write({ ...state, searched: [q, ...state.searched.filter((s) => s.toLowerCase() !== q.toLowerCase())].slice(0, 8) })
+}
+export const clearSearched = () => write({ ...state, searched: [] })
 export const hide = (id: number) => write({ ...state, hidden: [id, ...state.hidden.filter((x) => x !== id)].slice(0, HIDDEN_MAX) })
 export const unhide = (ids: number[]) => write({ ...state, hidden: state.hidden.filter((x) => !ids.includes(x)) })
 

@@ -408,3 +408,12 @@ export function hostOf(url: string | null | undefined): string {
 
 const COUNT = new Intl.NumberFormat('en-IN')
 export const fmtCount = (n: number) => COUNT.format(n)
+
+/** What the search field and ⌘K offer while typing (server: src/jobs/suggest.js). `count` is in India. */
+export interface Suggestions {
+  roles: { label: string }[]
+  skills: { id: string; label: string; count: number }[]
+  companies: { id: string; label: string; count: number; open: number }[]
+  cities: { id: string; label: string; count: number }[]
+  openings: { id: number; title: string; company: string; place: string | null }[]
+}

@@ -6,6 +6,8 @@
 //                   where the member allowed it, their devices.
 //   Skills          the skills the member says they know, for "matches 4 of
 //                   your skills" and the Best match order. Never guessed.
+//   Weekly summary  on Monday morning in India, for members who ask for it: how
+//                   many openings of the last seven days ask for skills they know.
 //   Reminders       a saved opening whose last date is within two days, and a
 //                   next step whose day has come: once each.
 //
@@ -37,6 +39,9 @@ function ensureMemberSchema() {
       )`);
       await run('CREATE UNIQUE INDEX IF NOT EXISTS idx_jobs_searches_once ON jobs_searches(username, query)');
       await run('CREATE TABLE IF NOT EXISTS jobs_skills (username TEXT PRIMARY KEY, skills TEXT NOT NULL, updated_at TEXT NOT NULL)');
+      const has = new Set((await all('PRAGMA table_info(jobs_skills)')).map((c) => c.name));
+      if (!has.has('weekly')) await run('ALTER TABLE jobs_skills ADD COLUMN weekly INTEGER NOT NULL DEFAULT 0');
+      if (!has.has('weekly_for')) await run('ALTER TABLE jobs_skills ADD COLUMN weekly_for TEXT');
       await require('./keys').ensureTrackerColumns();
     })().catch((e) => {
       ready = null;
@@ -152,12 +157,20 @@ async function skillsOf(username) {
   return ids.filter((id) => SKILLS.has(id)).map((id) => ({ id, name: SKILLS.get(id).name }));
 }
 
-async function setSkills(username, ids) {
+/** `weekly`: true or false to change the Monday summary; left out, it stays as it was. */
+async function setSkills(username, ids, weekly) {
   await ensureMemberSchema();
   if (!Array.isArray(ids)) throw refuse('Send a list of skills.');
   const clean = [...new Set(ids.map(String))].filter((id) => SKILLS.has(id)).slice(0, MAX_SKILLS);
   await run('INSERT INTO jobs_skills (username, skills, updated_at) VALUES (?,?,?) ON CONFLICT(username) DO UPDATE SET skills = excluded.skills, updated_at = excluded.updated_at', [username, JSON.stringify(clean), new Date().toISOString()]);
+  // Switched on, it starts with the next Monday, never at once.
+  if (typeof weekly === 'boolean') await run('UPDATE jobs_skills SET weekly = ?, weekly_for = CASE WHEN weekly = 1 AND ? = 1 THEN weekly_for ELSE ? END WHERE username = ?', [weekly ? 1 : 0, weekly ? 1 : 0, weekOf(Date.now()), username]);
   return skillsOf(username);
+}
+
+async function weeklyOf(username) {
+  await ensureMemberSchema();
+  return !!(await get('SELECT weekly FROM jobs_skills WHERE username = ?', [username]))?.weekly;
 }
 
 /* ── Alerts and reminders (each housekeeping run) ───────────────────────── */
@@ -193,6 +206,43 @@ async function alertSearches(now) {
 /** India's calendar day ("2026-12-22"): the day a student means by "tomorrow". */
 const indiaDay = (ms) => new Date(ms + 5.5 * 3600e3).toISOString().slice(0, 10);
 
+/** The Monday (India) whose 9 AM last passed: one summary for each. */
+function weekOf(ms) {
+  const d = new Date(ms + 5.5 * 3600e3 - 9 * 3600e3);
+  d.setUTCDate(d.getUTCDate() - ((d.getUTCDay() + 6) % 7));
+  return d.toISOString().slice(0, 10);
+}
+
+/** On Monday or Tuesday (a server that was down on Monday still sends it), once a week each. */
+async function weeklySummary(now) {
+  const week = weekOf(now);
+  if (now - (Date.parse(week) + 3.5 * 3600e3) > 2 * 86400e3) return 0;
+  const due = await all("SELECT username, skills FROM jobs_skills WHERE weekly = 1 AND skills <> '[]' AND (weekly_for IS NULL OR weekly_for < ?) ORDER BY username LIMIT 500", [week]);
+  if (!due.length) return 0;
+  const f = feed.parseFilters({});
+  const { rows } = await feed.index();
+  const recent = rows.filter((r) => r.skills.length && r.seen > now - 7 * 86400e3 && feed.matches(r, f));
+  let sent = 0;
+  for (const m of due) {
+    let have;
+    try { have = new Set(JSON.parse(m.skills)); } catch { continue; }
+    let n = 0;
+    let early = 0;
+    for (const r of recent) {
+      // At least half of the skills an opening names.
+      if (r.skills.filter((s) => have.has(s.id)).length * 2 < r.skills.length) continue;
+      n++;
+      if (feed.isEarly(r)) early++;
+    }
+    await run('UPDATE jobs_skills SET weekly_for = ? WHERE username = ?', [week, m.username]);
+    if (!n) continue; // a quiet week says nothing
+    const tail = early && early < n ? `, ${early} of them early career` : '';
+    await tell(m.username, { title: `This week: ${plural(n, 'opening')} for the skills you know${tail}`, link: '/jobs?posted=7&sort=match', tag: 'jobs-week' });
+    sent++;
+  }
+  return sent;
+}
+
 async function remindTracked(now) {
   const list = await all("SELECT username, opening_id, state, next_at, next_what, reminded, title_snap FROM jobs_tracker WHERE state = 'saved' OR next_at IS NOT NULL");
   if (!list.length) return 0;
@@ -224,7 +274,7 @@ async function remindTracked(now) {
 
 async function step(now = Date.now()) {
   await ensureMemberSchema();
-  return { searches: await alertSearches(now), reminders: await remindTracked(now) };
+  return { searches: await alertSearches(now), weekly: await weeklySummary(now), reminders: await remindTracked(now) };
 }
 
-module.exports = { ensureMemberSchema, cleanQuery, filtersOf, searches, addSearch, changeSearch, removeSearch, skillList, skillsOf, setSkills, learnFor, step, MAX_SEARCHES };
+module.exports = { ensureMemberSchema, cleanQuery, filtersOf, searches, addSearch, changeSearch, removeSearch, skillList, skillsOf, setSkills, weeklyOf, weekOf, learnFor, step, MAX_SEARCHES };
