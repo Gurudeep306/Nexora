@@ -1,0 +1,23 @@
+{
+ "title": "Even a’s or even b’s",
+ "hint": "Only one of the four rejects.",
+ "tabs": [
+  "build",
+  "run"
+ ],
+ "tries": [
+  "ab",
+  "aab",
+  "abb"
+ ],
+ "family": {
+  "kind": "grid",
+  "m": 2,
+  "n": 2,
+  "when": "either",
+  "alphabet": [
+   "a",
+   "b"
+  ]
+ }
+}

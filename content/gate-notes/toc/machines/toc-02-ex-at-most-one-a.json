@@ -1,0 +1,23 @@
+{
+ "title": "At most one a",
+ "hint": "b never moves the finger.",
+ "tabs": [
+  "build",
+  "run"
+ ],
+ "tries": [
+  "bbab",
+  "aba",
+  "bb"
+ ],
+ "family": {
+  "kind": "count",
+  "of": "a",
+  "op": "at-most",
+  "n": 1,
+  "alphabet": [
+   "a",
+   "b"
+  ]
+ }
+}
