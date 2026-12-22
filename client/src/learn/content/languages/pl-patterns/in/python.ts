@@ -7,7 +7,7 @@ const pack: LangPack = {
   animations: {
     'pl-pat-rect': prog`
 for r in range(1, rows + 1):   # @start,row
-    for c in range(1, cols + 1):   # @again
+    for c in range(1, n + 1):   # @again
         print("*", end="")   # @cell
     print()   # @line,done
 `,
@@ -28,14 +28,14 @@ for r in range(1, n + 1):   # @start,row
     'pl-pat-numbers': prog`
 for r in range(1, n + 1):   # @start,row
     for c in range(1, n + 1):
-        print(f"{r * c:4}", end="")   # @cell
+        print(f"{r*c:4}", end="")   # @cell
     print()   # @line,done
 `,
     'pl-pat-frame': prog`
 for r in range(1, n + 1):   # @start
     for c in range(1, n + 1):
         if (r == 1 or r == n   # @ask
-                or c == 1 or c == n):
+            or c == 1 or c == n):
             print("*", end="")   # @star
         else:
             print(" ", end="")   # @space

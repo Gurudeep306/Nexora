@@ -8,7 +8,7 @@ import type { Page } from '@/learn/types'
 const ifElse: Page = {
   id: 'if-else',
   title: 'if and else',
-  summary: 'Ask a question, and run one block or the other.',
+  summary: 'Ask a question, run one block or the other.',
   blocks: [
     { t: 'viz', algo: 'pl-if-gate', caption: 'One road runs, the other is skipped. Try 39.' },
     { t: 'syntax', id: 'if', title: 'An if and its else' },
@@ -59,7 +59,7 @@ Go and Rust make the braces compulsory, and in Python the indentation itself is 
 const chains: Page = {
   id: 'chains',
   title: 'Chains of conditions',
-  summary: 'More than two cases: ask from the top, and stop at the first yes.',
+  summary: 'Ask from the top, stop at the first yes.',
   blocks: [
     { t: 'viz', algo: 'pl-if-ladder', caption: 'The first yes wins. Try 95, 40 and 12.' },
     { t: 'syntax', id: 'chain', title: 'One more question' },
@@ -164,7 +164,7 @@ Newer designs dropped the running on: Java's arrow cases, Python's match (3.10) 
 const ternary: Page = {
   id: 'ternary',
   title: 'Choosing a value',
-  summary: 'When the two roads differ only in a value, one line is enough.',
+  summary: 'Two values, one question, one line.',
   blocks: [
     { t: 'viz', algo: 'pl-if-choose', caption: 'Watch the line shrink to one value. Try a at 20.' },
     { t: 'syntax', id: 'choose', title: 'Item or items?' },
@@ -216,7 +216,7 @@ One choice in a line reads well. Two or more read better as a chain. Go left the
 const clearBranches: Page = {
   id: 'clear-branches',
   title: 'Ifs inside ifs',
-  summary: 'A question behind a question, and how to keep it easy to read.',
+  summary: 'A question behind a question.',
   blocks: [
     { t: 'viz', algo: 'pl-if-nested', caption: 'Three endings, one path. Try ticket 0, then age 18.' },
     { t: 'syntax', id: 'both', title: 'Two ifs in one' },

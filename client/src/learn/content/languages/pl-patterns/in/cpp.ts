@@ -7,7 +7,7 @@ const pack: LangPack = {
   animations: {
     'pl-pat-rect': prog`
 for (int r = 1; r <= rows; r++) {   // @start,row
-  for (int c = 1; c <= cols; c++) {   // @again
+  for (int c = 1; c <= n; c++) {   // @again
     std::cout << "*";   // @cell
   }
   std::cout << "\n";   // @line,done
@@ -23,10 +23,11 @@ for (int r = 1; r <= n; r++) {   // @start,row
 `,
     'pl-pat-pyramid': prog`
 for (int r = 1; r <= n; r++) {   // @start,row
-  for (int c = 1; c <= n - r; c++) {
+  int gap = n - r;
+  for (int c = 1; c <= gap; c++) {
     std::cout << " ";   // @space
   }
-  for (int c = 1; c <= 2 * r - 1; c++) {
+  for (int c = 1; c < 2 * r; c++) {
     std::cout << "*";   // @star
   }
   std::cout << "\n";   // @line,done
@@ -35,7 +36,8 @@ for (int r = 1; r <= n; r++) {   // @start,row
     'pl-pat-numbers': prog`
 for (int r = 1; r <= n; r++) {   // @start,row
   for (int c = 1; c <= n; c++) {
-    std::cout << std::setw(4) << r * c;   // @cell
+    std::cout << std::setw(4)   // @cell
+              << r * c;
   }
   std::cout << "\n";   // @line,done
 }

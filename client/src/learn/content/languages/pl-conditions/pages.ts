@@ -8,7 +8,7 @@ import type { Page } from '@/learn/types'
 const booleans: Page = {
   id: 'booleans',
   title: 'True and false',
-  summary: 'A comparison is a question, and its answer is a value you can keep.',
+  summary: 'A question whose answer is a value.',
   blocks: [
     { t: 'viz', algo: 'pl-cond-question', caption: 'Ask a question, keep the answer. Try 39 and 40.' },
     { t: 'syntax', id: 'store', title: 'Keep an answer' },
@@ -60,7 +60,7 @@ Some languages still treat the answers as numbers. In C a comparison *is* the nu
 const comparison: Page = {
   id: 'comparison',
   title: 'Comparing values',
-  summary: 'Six ways to compare, the edges of a range, and the difference between storing and asking.',
+  summary: 'Six ways to compare, and the edges of a range.',
   blocks: [
     { t: 'viz', algo: 'pl-cond-range', caption: 'A range has two ends, so it takes two questions. Try 2, 3 and 8.' },
     { t: 'syntax', id: 'six', title: 'Six questions about two values' },
@@ -113,7 +113,7 @@ const comparison: Page = {
 const logic: Page = {
   id: 'logic',
   title: 'And, or, not',
-  summary: 'Small questions joined into bigger ones, and what binds first.',
+  summary: 'Small questions joined into bigger ones.',
   blocks: [
     { t: 'viz', algo: 'pl-cond-leap', caption: 'Every fourth year is a leap year, but a century only every 400 years. Try 2000 and 2024.' },
     { t: 'syntax', id: 'logic', title: 'Free at the weekend, unless there is an exam' },
@@ -167,7 +167,7 @@ A single \`&\` or \`|\` is a different operator: it works on the bits of numbers
 const shortCircuit: Page = {
   id: 'short-circuit',
   title: 'Short-circuiting',
-  summary: 'The right side sometimes never runs, and that keeps programs safe.',
+  summary: 'The right side sometimes never runs.',
   blocks: [
     { t: 'viz', algo: 'pl-cond-short', caption: 'With x at 0, the right side goes dark. Try 5 to wake it up.' },
     { t: 'syntax', id: 'guard', title: 'A guard and what it guards' },
@@ -216,7 +216,7 @@ const shortCircuit: Page = {
 const truthiness: Page = {
   id: 'truthiness',
   title: 'What counts as true',
-  summary: 'Numbers, text and lists used as conditions: welcome in some languages, refused in others.',
+  summary: 'Numbers, text and lists as conditions.',
   blocks: [
     { t: 'viz', algo: 'pl-cond-truthy', caption: 'Guess each one before you press next.' },
     { t: 'syntax', id: 'empty', title: 'Did they type anything?' },

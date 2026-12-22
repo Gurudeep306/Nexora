@@ -8,7 +8,7 @@ import type { Page } from '@/learn/types'
 const rowsColumns: Page = {
   id: 'rows-columns',
   title: 'Rows and columns',
-  summary: 'A loop inside a loop: for every row, all the columns.',
+  summary: 'A loop inside a loop: rows, then columns.',
   blocks: [
     { t: 'viz', algo: 'pl-pat-rect', caption: 'Watch the two counters. Try 1 row, then 1 column.' },
     { t: 'syntax', id: 'put', title: 'Print and stay on the line' },
@@ -59,7 +59,7 @@ Rows outside, columns inside is not a law. It is the order a screen prints in: l
 const triangles: Page = {
   id: 'triangles',
   title: 'Triangles',
-  summary: 'Let the row decide where the inner loop stops.',
+  summary: 'The row decides how long it gets.',
   blocks: [
     { t: 'viz', algo: 'pl-pat-triangle', caption: 'See how long each row gets. Try n at 1 and 5.' },
     { t: 'syntax', id: 'upto', title: 'As far as the row number' },
@@ -114,7 +114,7 @@ A triangle of n rows has n × (n + 1) / 2 stars: put a second one on it upside d
 const spaces: Page = {
   id: 'pyramids',
   title: 'Spaces and pyramids',
-  summary: 'Print spaces first, and a shape can stand anywhere.',
+  summary: 'Spaces first, and a shape stands anywhere.',
   blocks: [
     { t: 'viz', algo: 'pl-pat-pyramid', caption: 'The dots are spaces. Try n at 4.' },
     { t: 'syntax', id: 'spaces', title: 'The loop for the spaces' },
@@ -164,7 +164,7 @@ Judges compare text exactly. Spaces after the last star can't be seen, and may s
 const numbers: Page = {
   id: 'number-tables',
   title: 'Numbers in columns',
-  summary: 'Print the counters themselves, and line them up.',
+  summary: 'Print the counters, and line them up.',
   blocks: [
     { t: 'viz', algo: 'pl-pat-numbers', caption: 'The counters write the table. Try n at 5.' },
     { t: 'syntax', id: 'width', title: 'A number in 4 places' },
@@ -215,7 +215,7 @@ const numbers: Page = {
 const frames: Page = {
   id: 'frames',
   title: 'Frames and hollow shapes',
-  summary: 'Visit every cell, and let an if choose what it gets.',
+  summary: 'Visit every cell; an if picks what it gets.',
   blocks: [
     { t: 'viz', algo: 'pl-pat-frame', caption: 'Each cell gets one question. Try n at 5, then 2.' },
     { t: 'syntax', id: 'edges', title: 'Is this cell on an edge?' },

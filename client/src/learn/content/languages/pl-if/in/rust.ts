@@ -42,11 +42,12 @@ match place {                     // @start
   1 => println!("gold"),        // @c0,l0
   2 => println!("silver"),      // @c1,l1
   3 => println!("bronze"),      // @c2,l2
-  _ => println!("thank you"),   // @c3,l3
+  _ => println!("thanks"),   // @c3,l3
 }                                 // @end
 `,
     'pl-if-choose': prog`
-let bigger = if a > b { a } else { b };   // @start,fill,answer,pick
+let bigger =   // @start,pick
+    if a > b { a } else { b };   // @fill,answer
 `,
   },
   syntax: {
@@ -268,7 +269,7 @@ fn main() {
     },
     stop: {
       kind: 'compile',
-      line: [6, 3],
+      line: [3, 6],
       code: prog`
 fn main() {
     let place = 2;

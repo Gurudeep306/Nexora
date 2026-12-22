@@ -7,7 +7,7 @@ const pack: LangPack = {
   animations: {
     'pl-pat-rect': prog`
 for (let r = 1; r <= rows; r++) {   // @start,row
-  for (let c = 1; c <= cols; c++) {   // @again
+  for (let c = 1; c <= n; c++) {   // @again
     process.stdout.write("*");   // @cell
   }
   console.log();   // @line,done
@@ -23,10 +23,11 @@ for (let r = 1; r <= n; r++) {   // @start,row
 `,
     'pl-pat-pyramid': prog`
 for (let r = 1; r <= n; r++) {   // @start,row
-  for (let c = 1; c <= n - r; c++) {
+  const gap = n - r;
+  for (let c = 1; c <= gap; c++) {
     process.stdout.write(" ");   // @space
   }
-  for (let c = 1; c <= 2 * r - 1; c++) {
+  for (let c = 1; c < 2 * r; c++) {
     process.stdout.write("*");   // @star
   }
   console.log();   // @line,done
@@ -35,7 +36,9 @@ for (let r = 1; r <= n; r++) {   // @start,row
     'pl-pat-numbers': prog`
 for (let r = 1; r <= n; r++) {   // @start,row
   for (let c = 1; c <= n; c++) {
-    process.stdout.write(String(r * c).padStart(4));   // @cell
+    const t = String(r * c);
+    process.stdout.write(   // @cell
+      t.padStart(4));
   }
   console.log();   // @line,done
 }

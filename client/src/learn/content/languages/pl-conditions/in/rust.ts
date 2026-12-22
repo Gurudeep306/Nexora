@@ -6,7 +6,8 @@ const pack: LangPack = {
   lang: 'rust',
   animations: {
     'pl-cond-question': prog`
-let marks: i32 = line.trim().parse().unwrap();   // @start
+let marks: i32 = line            // @start
+    .trim().parse().unwrap();
 let passed = marks >= 40;       // @ask,answer,store
 `,
     'pl-cond-range': prog`

@@ -31,19 +31,25 @@ if (ticket == 1) {   // @start,q1
   if (age >= 18) {   // @q2
     System.out.println("come in");   // @in
   } else {
-    System.out.println("too young");   // @young
+    System.out.println(   // @young
+        "too young");
   }
 } else {
-  System.out.println("buy a ticket");   // @buy
+  System.out.println(   // @buy
+      "buy a ticket");
 }
 `,
     'pl-if-jump': prog`
-switch (place) {                                      // @start,jump
-  case 1 -> System.out.println("gold");             // @l0
-  case 2 -> System.out.println("silver");           // @l1
-  case 3 -> System.out.println("bronze");           // @l2
-  default -> System.out.println("thank you");       // @l3
-}                                                     // @end
+switch (place) {   // @start,jump
+  case 1 ->
+    System.out.println("gold");   // @l0
+  case 2 ->
+    System.out.println("silver");   // @l1
+  case 3 ->
+    System.out.println("bronze");   // @l2
+  default ->
+    System.out.println("thanks");   // @l3
+}   // @end
 `,
     'pl-if-choose': prog`
 int bigger = a > b ? a : b;       // @start,fill,answer,pick

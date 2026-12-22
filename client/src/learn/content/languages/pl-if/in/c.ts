@@ -42,7 +42,7 @@ switch (place) {                  // @start,jump
 case 1: puts("gold"); break;   // @l0
 case 2: puts("silver");          // @l1
 case 3: puts("bronze"); break; // @l2
-default: puts("thank you");     // @l3
+default: puts("thanks");     // @l3
 }                                 // @end
 `,
     'pl-if-choose': prog`

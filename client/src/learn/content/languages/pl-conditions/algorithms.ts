@@ -27,7 +27,7 @@ const words = (lang: PlLang = 'python') => ({
 
 export const question: Algorithm = {
   id: 'pl-cond-question',
-  title: 'A question becomes a value',
+  title: 'From question to value',
   blurb: 'A comparison is a question. Its answer is a value, stored like any other.',
   legend: { active: 'this step', done: 'worked out' },
   inputs: [{ name: 'marks', label: 'marks', type: 'number', default: '72', min: 0, max: 100 }],
@@ -52,8 +52,8 @@ export const question: Algorithm = {
       g.set(2, 0, w.bool(passed))
       g.role(2, 0, 'active')
       t.step('answer', `${passed ? 'Yes' : 'No'}. The whole question is now one value: ${w.bool(passed)}.`, { marks })
-      t.ask({ q: 'What does passed hold from now on?', answer: w.bool(passed), wrong: ['marks >= 40', String(marks)], why: 'The question was worked out once. Only its answer is stored.' })
-      t.step('store', `passed keeps the answer, ${w.bool(passed)}, not the question. If marks changes later, passed does not.`, { marks, passed: w.bool(passed) })
+      t.ask({ q: 'What does passed hold from now on?', answer: w.bool(passed), wrong: ['marks >= 40', String(marks)] })
+      t.step('store', 'It keeps the answer, not the question.', { marks, passed: w.bool(passed) })
     })
   },
 }
@@ -101,7 +101,7 @@ export const range: Algorithm = {
 
 export const leap: Algorithm = {
   id: 'pl-cond-leap',
-  title: 'A leap year, worked out piece by piece',
+  title: 'Is it a leap year?',
   blurb: 'Small questions are answered first; and, or join their answers until one is left.',
   legend: { active: 'this step', done: 'worked out', dim: 'not needed' },
   inputs: [{ name: 'y', label: 'year', type: 'number', default: '1900', min: 1, max: 9999 }],
@@ -128,16 +128,11 @@ export const leap: Algorithm = {
         T.note(id, w.bool(v))
       }
       T.role(d4, 'active')
-      t.step('start', `Three small questions, joined by ${w.and} and ${w.or}. % 4 ${w.eq} 0 asks whether ${y} divides by 4 with nothing left over.`, { y })
+      t.step('start', `First: does ${y} divide by 4?`, { y })
       const a = y % 4 === 0
       settle(d4, a)
       t.step('d4', `${y} ${a ? 'divides' : 'does not divide'} by 4: ${w.bool(a)}.`, { y })
-      t.ask({
-        q: 'Which question does it look at next?',
-        answer: a ? 'Does it divide by 100?' : 'Does it divide by 400?',
-        wrong: [a ? 'Does it divide by 400?' : 'Does it divide by 100?', 'None, it is settled'],
-        why: a ? `${w.and} needs both of its sides, so its right side has to be asked too.` : `One no settles ${w.and}, so its right side is skipped. The other side of ${w.or} can still give a yes.`,
-      })
+      t.ask({ q: 'Which question is looked at next?', answer: a ? '% 100' : '% 400', wrong: [a ? '% 400' : '% 100', 'none'] })
       let both = false
       if (a) {
         const b = y % 100 !== 0
@@ -149,19 +144,19 @@ export const leap: Algorithm = {
       } else {
         T.role(d100, 'dim')
         settle(and, false)
-        t.step('skip100', `One side of ${w.and} is ${w.bool(false)}, so the pair is ${w.bool(false)}. The other side isn't needed.`, { y })
+        t.step('skip100', `One no settles ${w.and}, so its right side is skipped.`, { y })
       }
       if (both) {
         T.role(d400, 'dim')
         settle(or, true)
-        t.step('skip400', `One side of ${w.or} is ${w.bool(true)}, and one is enough. ${y} is a leap year.`, { y, leap: w.bool(true) })
+        t.step('skip400', `${w.or} needs only one yes: ${y} is a leap year.`, { y, leap: w.bool(true) })
         return
       }
       const c = y % 400 === 0
       settle(d400, c)
       t.step('d400', `Last chance: ${y} ${c ? 'divides' : 'does not divide'} by 400: ${w.bool(c)}.`, { y })
       settle(or, c)
-      t.step('done', `${w.or} needs at least one: ${w.bool(false)} ${w.or} ${w.bool(c)} is ${w.bool(c)}. ${y} is ${c ? '' : 'not '}a leap year.`, { y, leap: w.bool(c) })
+      t.step('done', `${w.bool(false)} ${w.or} ${w.bool(c)} is ${w.bool(c)}: ${y} is ${c ? '' : 'not '}a leap year.`, { y, leap: w.bool(c) })
     })
   },
 }
@@ -199,15 +194,10 @@ export const shortCircuit: Algorithm = {
       const left = x !== 0
       settle(l, left)
       t.step('left', `Is ${x} different from 0? ${w.bool(left)}.`, { x })
-      t.ask({
-        q: 'What happens to the right side now?',
-        answer: left ? 'It runs' : 'It never runs',
-        wrong: [left ? 'It never runs' : `It gives ${w.bool(false)}`, 'It divides by 0'],
-        why: left ? `A yes on the left doesn't settle ${w.and}: both sides have to be true.` : `A no on the left settles ${w.and}, whatever stands on the right.`,
-      })
+      t.ask({ q: 'And the right side now?', answer: left ? 'it runs' : 'it never runs', wrong: [left ? 'it never runs' : 'it runs', `it is ${w.bool(false)}`] })
       if (!left) {
         T.role(r, 'dim')
-        t.step('skip', `The answer is settled: nothing on the right can make it true. So the right side never runs, and nothing is divided by 0.`, { x })
+        t.step('skip', 'Settled. The right side never runs: no dividing by 0.', { x })
         settle(and, false)
         t.step('done', `The whole condition is ${w.bool(false)}, and the program carries on.`, { x, big: w.bool(false) })
         return
@@ -216,7 +206,7 @@ export const shortCircuit: Algorithm = {
       T.role(r, 'active')
       const q = whole ? Math.trunc(10 / x) : 10 / x
       const right = q >= 2
-      t.step('right', `Not settled yet, so the right side runs. Dividing by ${x} is safe: 10 / ${x} is ${Number.isInteger(q) ? q : `about ${q.toFixed(2)}`}.`, { x })
+      t.step('right', `Not settled yet. Dividing by ${x} is safe: 10 / ${x} is ${Number.isInteger(q) ? q : `about ${q.toFixed(2)}`}.`, { x })
       settle(r, right)
       settle(and, right)
       t.step('done', `The right side is ${w.bool(right)}, so the whole condition is ${w.bool(right)}.`, { x, big: w.bool(right) })
@@ -278,7 +268,7 @@ const VALUES: Record<'c' | 'cpp' | 'python' | 'js' | 'java' | 'go' | 'rust', Ver
     { v: '0', is: false, why: 'Zero is false.' },
     { v: '-1', is: true, why: 'Negative numbers are not zero, so they are true.' },
     { v: '0.0', is: false, why: 'Zero with a decimal point is still zero.' },
-    { v: '""', is: true, why: 'Text is held by its address, and a real address is never zero. Even empty text is true.' },
+    { v: '""', is: true, why: 'Text is held by its address, and that is never zero.' },
   ],
   cpp: [
     { v: '3', is: true, why: 'Any number except zero is true.' },
@@ -340,7 +330,7 @@ export const truthy: Algorithm = {
       // The value most people get wrong in this language.
       const trap = { c: '-1', cpp: '-1', python: '"0"', js: '[]' }[lang as string] ?? '3'
       list.forEach((x, i) => {
-        if (x.v === trap) t.ask({ q: strict ? `And ${x.v} as a condition?` : `What does ${x.v} count as?`, answer: x.is === null ? 'refused' : w.bool(x.is), wrong: x.is === null ? [w.bool(true), w.bool(false)] : [w.bool(!x.is), 'refused'], why: x.why })
+        if (x.v === trap) t.ask({ q: strict ? `And ${x.v} as a condition?` : `What does ${x.v} count as?`, answer: x.is === null ? 'refused' : w.bool(x.is), wrong: x.is === null ? [w.bool(true), w.bool(false)] : [w.bool(!x.is), 'refused'] })
         g.clear()
         for (let j = 0; j < i; j++) g.role(j, 1, 'done')
         g.set(i, 1, x.is === null ? 'refused' : w.bool(x.is))
@@ -351,7 +341,7 @@ export const truthy: Algorithm = {
       list.forEach((x, i) => {
         if (x.ask) g.set(i, 1, x.ask)
       })
-      t.step('done', strict ? 'So write the question out. The reader sees what you meant, and the compiler checks it.' : 'Zero and "nothing" are false, the rest is true. When in doubt, write the question out.')
+      t.step('done', strict ? 'So write the question out. Then everyone sees what you meant.' : 'Zero and "nothing" are false, the rest is true.')
     })
   },
 }

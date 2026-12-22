@@ -38,12 +38,18 @@ if (ticket == 1) {   // @start,q1
 }
 `,
     'pl-if-jump': prog`
-switch (place) {                  // @start,jump
-case 1: std::cout << "gold\n"; break;   // @l0
-case 2: std::cout << "silver\n";          // @l1
-case 3: std::cout << "bronze\n"; break; // @l2
-default: std::cout << "thank you\n";     // @l3
-}                                 // @end
+switch (place) {   // @start,jump
+case 1:
+  std::cout << "gold\n";   // @l0
+  break;
+case 2:
+  std::cout << "silver\n";   // @l1
+case 3:
+  std::cout << "bronze\n";   // @l2
+  break;
+default:
+  std::cout << "thanks\n";   // @l3
+}   // @end
 `,
     'pl-if-choose': prog`
 int bigger = a > b ? a : b;       // @start,fill,answer,pick

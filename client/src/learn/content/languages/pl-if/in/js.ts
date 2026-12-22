@@ -38,12 +38,18 @@ if (ticket === 1) {   // @start,q1
 }
 `,
     'pl-if-jump': prog`
-switch (place) {                  // @start
-  case 1: console.log("gold"); break;   // @c0,l0
-  case 2: console.log("silver");          // @c1,l1
-  case 3: console.log("bronze"); break; // @c2,l2
-  default: console.log("thank you");     // @c3,l3
-}                                 // @end
+switch (place) {   // @start
+  case 1:   // @c0
+    console.log("gold");   // @l0
+    break;
+  case 2:   // @c1
+    console.log("silver");   // @l1
+  case 3:   // @c2
+    console.log("bronze");   // @l2
+    break;
+  default:   // @c3
+    console.log("thanks");   // @l3
+}   // @end
 `,
     'pl-if-choose': prog`
 const bigger = a > b ? a : b;     // @start,fill,answer,pick

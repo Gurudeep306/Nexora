@@ -38,7 +38,7 @@ match place:                      # @start
     case 1: print("gold")         # @c0,l0
     case 2: print("silver")       # @c1,l1
     case 3: print("bronze")       # @c2,l2
-    case _: print("thank you")    # @c3,l3
+    case _: print("thanks")    # @c3,l3
 # carry on here                   # @end
 `,
     'pl-if-choose': prog`

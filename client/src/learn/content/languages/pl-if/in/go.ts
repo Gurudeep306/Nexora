@@ -42,7 +42,7 @@ switch place {                    // @start
 case 1: fmt.Println("gold")       // @c0,l0
 case 2: fmt.Println("silver")     // @c1,l1
 case 3: fmt.Println("bronze")     // @c2,l2
-default: fmt.Println("thank you") // @c3,l3
+default: fmt.Println("thanks") // @c3,l3
 }                                 // @end
 `,
     'pl-if-choose': prog`

@@ -7,7 +7,7 @@ const pack: LangPack = {
   animations: {
     'pl-pat-rect': prog`
 for _ in 1..=rows { // @start,row
-  for _ in 1..=cols { // @again
+  for _ in 1..=n { // @again
     print!("*"); // @cell
   }
   println!(); // @line,done

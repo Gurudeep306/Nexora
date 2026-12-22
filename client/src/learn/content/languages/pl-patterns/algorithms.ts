@@ -71,12 +71,12 @@ function press(t: Tracer, rows: number, cols: number, inner = 'column c', outer 
 
 export const rect: Algorithm = {
   id: 'pl-pat-rect',
-  title: 'Two counters, one rectangle',
+  title: 'Two counters',
   blurb: 'The inner counter goes all the way round for every single step of the outer one, like the hands of a clock.',
   legend: { active: 'now', dim: 'not printed' },
   inputs: [
     { name: 'rows', label: 'rows', type: 'number', default: '3', min: 1, max: 4 },
-    { name: 'cols', label: 'cols', type: 'number', default: '4', min: 1, max: 6 },
+    { name: 'cols', label: 'n: stars in a row', type: 'number', default: '4', min: 1, max: 6 },
   ],
   random: () => ({ rows: String(rint(1, 4)), cols: String(rint(1, 6)) }),
   code: {},
@@ -88,7 +88,7 @@ export const rect: Algorithm = {
     return trace((t) => {
       const p = named ? press(t, rows, cols) : press(t, rows, cols, 'star', 'row')
       const stars = (n: number) => Array<string>(n).fill('*')
-      t.step('start', `${s(rows, 'row')} of ${s(cols, 'star')}. One loop counts rows, the loop inside it counts columns.`, {})
+      t.step('start', `${s(rows, 'row')} of ${s(cols, 'star')}: one loop inside another.`, {})
       for (let r = 1; r <= rows; r++) {
         p.row(r)
         if (r > 2) {
@@ -99,7 +99,7 @@ export const rect: Algorithm = {
           continue
         }
         t.step('row', `Row ${r}. The outer counter waits here until the row is finished.`, at(r))
-        if (r === 2) t.ask({ q: 'Row 2 begins. Which column comes first?', answer: '1', wrong: [String(cols + 1), String(cols)], why: 'The inner loop starts from the beginning every time the outer one takes a step.' })
+        if (r === 2) t.ask({ q: 'Row 2 begins. Which column comes first?', answer: '1', wrong: [String(cols + 1), String(cols)] })
         p.again()
         t.step('again', r === 1 ? 'The inner counter starts at 1.' : 'The inner counter starts at 1 again, not where it stopped.', at(r, 1))
         if (r === 1)
@@ -111,7 +111,7 @@ export const rect: Algorithm = {
           p.run(r, 1, cols, stars(cols))
           t.step('cell', `And it goes all the way to ${cols} once more.`, at(r, cols))
         }
-        if (rows === 1) t.ask({ q: 'The star loop is over. What happens now?', answer: 'The line ends', wrong: ['One more star', 'The line has ended already'], why: 'The line ends once, after the inner loop, not after each star.' })
+        if (rows === 1) t.ask({ q: 'The star loop is over. What happens now?', answer: 'The line ends', wrong: ['One more star', 'The line has ended already'] })
         p.end()
         t.step('line', 'The inner loop is over. Now, and only now, the line ends.', at(r))
       }
@@ -125,7 +125,7 @@ export const rect: Algorithm = {
 
 export const triangle: Algorithm = {
   id: 'pl-pat-triangle',
-  title: 'The row decides how far the column goes',
+  title: 'The row sets the limit',
   blurb: 'The inner loop stops at the row number, so every row is one star longer.',
   legend: { active: 'now', dim: 'not printed' },
   inputs: [{ name: 'n', label: 'n', type: 'number', default: '4', min: 1, max: 5 }],
@@ -137,7 +137,7 @@ export const triangle: Algorithm = {
     const at = (r: number, c?: number): Record<string, number> => (named && c !== undefined ? { n, r, c } : { n, r })
     return trace((t) => {
       const p = press(t, n, n, named ? undefined : 'star')
-      t.step('start', 'The same two loops. Only the place where the inner one stops has changed.', { n })
+      t.step('start', 'The same two loops, but the inner one stops earlier.', { n })
       for (let r = 1; r <= n; r++) {
         p.row(r)
         if (r > 2) {
@@ -147,7 +147,7 @@ export const triangle: Algorithm = {
           continue
         }
         t.step('row', `Row ${r}.`, at(r))
-        if (r === Math.min(2, n)) t.ask({ q: `How many stars will row ${r} get?`, answer: String(r), wrong: [n, r + 1, r - 1].filter((x) => x !== r).slice(0, 2).map(String), why: 'The inner loop stops at the row number.' })
+        if (r === Math.min(2, n)) t.ask({ q: `How many stars will row ${r} get?`, answer: String(r), wrong: [n, r + 1, r - 1].filter((x) => x !== r).slice(0, 2).map(String) })
         p.again()
         t.step('again', `r is ${r}, so the inner loop goes from 1 to ${r}: ${s(r, 'star')}.`, at(r, 1))
         for (let c = 1; c <= r; c++) {
@@ -179,12 +179,11 @@ export const pyramid: Algorithm = {
     const at = (r: number, c?: number): Record<string, number> => (named && c !== undefined ? { n, r, c } : { n, r })
     return trace((t) => {
       const p = press(t, n, 2 * n - 1, named ? undefined : 'print')
-      t.step('start', 'The screen fills from the left only. To start in the middle, print spaces first.', { n })
+      t.step('start', 'Printing starts at the left. To move in, print spaces first.', { n })
       for (let r = 1; r <= n; r++) {
         const gap = n - r
         const stars = 2 * r - 1
         const spaces = Array<string>(gap).fill(' ')
-        const need = (a: number, b: number) => `${s(a, 'space')}, ${s(b, 'star')}`
         if (r > 2) {
           p.row(r)
           if (gap) p.run(r, 1, gap, spaces, spaces.map(() => DOT))
@@ -193,7 +192,7 @@ export const pyramid: Algorithm = {
           t.step('line', `Row ${r}: ${gap ? s(gap, 'space') : 'no space'}, ${s(stars, 'star')}, and the line ends.`, at(r))
           continue
         }
-        if (r === Math.min(2, n)) t.ask({ q: `What will row ${r} need?`, answer: need(gap, stars), wrong: [need(gap + 1, stars), need(gap, stars + 1)], why: `n - r spaces push the stars in, and row ${r} has 2 * ${r} - 1 stars.` })
+        if (r === Math.min(2, n)) t.ask({ q: `How many stars will row ${r} get?`, answer: String(stars), wrong: [String(stars - 1), String(stars + 1)], why: `2 * ${r} - 1 is ${stars}.` })
         p.row(r)
         t.step('row', `Row ${r}: ${gap ? s(gap, 'space') : 'no space'}, then ${s(stars, 'star')}.`, at(r))
         for (let c = 1; c <= gap; c++) {
@@ -217,7 +216,7 @@ export const pyramid: Algorithm = {
 
 export const numbers: Algorithm = {
   id: 'pl-pat-numbers',
-  title: 'The counters are the data',
+  title: 'A times table',
   blurb: 'Print r times c, and the two counters write a multiplication table. Each number gets 4 places; a dot is a printed space.',
   legend: { active: 'now', dim: 'not printed' },
   inputs: [{ name: 'n', label: 'n', type: 'number', default: '4', min: 1, max: 5 }],
@@ -252,7 +251,7 @@ export const numbers: Algorithm = {
             continue
           }
           const gap = 4 - String(r * c).length
-          if (r === ar && c === ac) t.ask({ q: `${r * c} comes next. How many spaces go in front of it?`, answer: String(gap), wrong: [String(gap === 3 ? 2 : 3), '4'], why: `Each number gets 4 places in all, and ${r * c} takes ${4 - gap} of them.` })
+          if (r === ar && c === ac) t.ask({ q: `${r * c} comes next. How many spaces go in front of it?`, answer: String(gap), wrong: [String(gap === 3 ? 2 : 3), '4'] })
           p.put(r, c, c, row[c - 1], dots(row[c - 1]))
           t.step('cell', `${r} times ${c} is ${r * c}: ${s(gap, 'space')} and ${s(4 - gap, 'digit')}.`, { n, r, c })
         }
@@ -283,7 +282,7 @@ export const frame: Algorithm = {
       const edges = (r: number, c: number) => [r === 1 && 'the top row', r === n && 'the bottom row', c === 1 && 'the left column', c === n && 'the right column'].filter(Boolean) as string[]
       const guess = (r: number, c: number) => {
         const edge = edges(r, c).length > 0
-        t.ask({ q: `Row ${r}, column ${c} comes next. What is printed there?`, answer: edge ? 'a star' : 'a space', wrong: [edge ? 'a space' : 'a star', 'nothing at all'], why: edge ? 'It lies on an edge.' : 'It is on no edge, but something has to be printed, or the next star would slide in here.' })
+        t.ask({ q: `Row ${r}, column ${c} comes next. What is printed there?`, answer: edge ? 'a star' : 'a space', wrong: [edge ? 'a space' : 'a star', 'nothing'], why: edge ? undefined : 'A gap has to be printed too.' })
       }
       for (let r = 1; r <= n; r++) {
         const row = Array.from({ length: n }, (_, i) => (edges(r, i + 1).length ? '*' : ' '))
@@ -301,11 +300,11 @@ export const frame: Algorithm = {
           if (c === 1 && r === 1) {
             if (n < 3) guess(r, c)
             p.again()
-            t.step('ask', `Row ${r}, column ${c}: is it on an edge? Yes, ${e[0]}.`, { n, r, c })
+            t.step('ask', `On an edge? Yes, ${e[0]}.`, { n, r, c })
           }
           if (c === 2 && r === 2 && !e.length) {
             guess(r, c)
-            t.step('ask', `Row ${r}, column ${c}: is it on an edge? Not one of the four.`, { n, r, c })
+            t.step('ask', 'On an edge? Not one of the four.', { n, r, c })
           }
           if (r === 1 && c === 2) {
             // The rest of the top row.
