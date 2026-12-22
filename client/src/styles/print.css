@@ -13,7 +13,7 @@
   }
   :root[data-ui='ink'] { color-scheme: light; }
   :root[data-ui='ink'] :is(html, body) { background: #fff !important; color: #151922 !important; }
-  :root[data-ui='ink'] :is(.ink-tabbar, .tb-phone, [data-slot='sheet-content'], .rp, .rp-sheet, .rp-resize, .no-print, [data-sonner-toaster]) { display: none !important; }
+  :root[data-ui='ink'] :is(.ink-tabbar, .tb-phone, [data-slot='sheet-content'], .rp, .rp-sheet, .rp-resize, .no-print, .ink-skip, .ph-tabs, .ph-tile, [data-sonner-toaster]) { display: none !important; }
   :root[data-ui='ink'] .ink-main { padding: 0 !important; overflow: visible !important; }
   :root[data-ui='ink'] :is(h1, h2, h3, h4) { break-after: avoid; page-break-after: avoid; }
   :root[data-ui='ink'] :is(figure, table, pre, [data-slot='callout'], img, svg) { break-inside: avoid; page-break-inside: avoid; }

@@ -365,7 +365,7 @@ const BlockView = memo(function BlockView({ d, side, capLeft }: BlockProps) {
         {b.shape === 'record' ? <Record d={d} /> : b.shape === 'circle' ? <Circle d={d} /> : b.shape === 'gate' ? <Gate d={d} /> : b.shape === 'bar' ? <Bar d={d} /> : b.shape === 'keys' ? <Keys d={d} /> : b.shape === 'dot' ? <Dot d={d} /> : b.shape === 'part' ? <Part d={d} /> : b.shape === 'card' ? <Card d={d} /> : <Cell d={d} />}
       </g>
       {cap && (
-        <text className="nm-caption" x={cap.x} y={cap.y} textAnchor="middle">
+        <text className={b.halo ? 'nm-caption nm-halo' : 'nm-caption'} x={cap.x} y={cap.y} textAnchor="middle">
           {b.caption}
         </text>
       )}

@@ -126,6 +126,26 @@ export const KIND_EXAMPLES: KindExample[] = [
     },
   },
   {
+    id: 'ex-files',
+    kind: 'filemap',
+    title: 'One long file becomes two',
+    lesson: () => {
+      const m = motion({ id: 'ex-files', eyebrow: 'Languages', title: 'One long file becomes two' })
+      m.frames = traceFrames(
+        trace((t) => {
+          const F = t.files('files', [{ id: 'main', name: 'main.py' }, { id: 'prices', name: 'prices.py' }])
+          F.put('main', 'main()', 'main').put('total', 'total()', 'main').use('main', 'total')
+          t.step('one', 'Two functions in one file.')
+          F.move('total', 'prices').role('total', 'active')
+          t.step('move', 'total moves to a file of its own.')
+          F.clear().use('main', 'total', { label: 'import', role: 'active' })
+          t.step('use', 'main imports it.')
+        }),
+      )
+      return m.done()
+    },
+  },
+  {
     id: 'ex-classes',
     kind: 'classes',
     title: 'Classes: an interface and two shapes',
@@ -166,6 +186,31 @@ export const KIND_EXAMPLES: KindExample[] = [
           t.step('test', '3 is more than 2: the loop ends.')
           R.go('out')
           t.step('out', 'The program goes on.')
+        }),
+      )
+      return m.done()
+    },
+  },
+  {
+    id: 'ex-frames',
+    kind: 'frames',
+    title: 'The call stack: a call, a shared list and a value handed back',
+    lesson: () => {
+      const m = motion({ id: 'ex-frames', eyebrow: 'Languages', title: 'The call stack' })
+      m.frames = traceFrames(
+        trace((t) => {
+          const S = t.calls('calls', 'Call stack')
+          S.object('list', 'list', [4, 7])
+          S.push('main', { n: 5 }).ref('marks', 'list')
+          t.step('start', 'main has a number and a list.')
+          S.push('add', { x: 5 }).ref('xs', 'list').copy('n', 'x')
+          t.step('call', 'x is a copy of n. xs is the same list.')
+          S.clear().append('list', 5)
+          t.step('run', 'The list grows, and both names see it.')
+          S.clear().gives(3)
+          t.step('gives', 'add hands back the new length.')
+          S.pop('size')
+          t.step('ret', 'The value lands in main.')
         }),
       )
       return m.done()

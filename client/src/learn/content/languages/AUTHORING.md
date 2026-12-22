@@ -31,6 +31,7 @@ In the order they stand on a page:
 | Syntax | `{ t: 'syntax', id }` | `syntax[id]`: text, or `[text, job]` with a job of at most 12 words |
 | Predict | `{ t: 'lab', id, title, ask }` | `labs[id]`: `code`, `out`; `ask` where this language's answer differs |
 | Break | `{ t: 'breakit', id, title, say }` | `breaks[id]`: the mistake, its wrong `line`, the real message, why, the fix |
+| Project | `{ t: 'project', id, title, say? }` | `projects[id]`: `files` and `run`, a program of several files |
 | Arrange | `{ t: 'arrange', id, title, goal }` | `arrange[id]`: lines in the right order, blanks as `{{right\|wrong}}` |
 | Make | `{ t: 'make', id, title, task, tests, hints, slips }` | `makes[id]`: `starter`, `idiom`; also `solutions/` and `slips/` |
 | Switch | `{ t: 'bridge', id, rows: [{ id, name }] }` | `bridge[id]`: the code, and a cell per row |
@@ -46,6 +47,14 @@ In the order they stand on a page:
 - **A task with no input**: `tests: [{ input: '', output: '…' }]`. Where spaces matter, `exact: true`.
 - **A door to a track chapter**: `{ t: 'door', topic: 'pl-rust-ownership', langs: ['rust'], say }`, hidden until that
   chapter is written.
+
+- **A program of several files** (`project`): `files` are the tabs, `run` the commands with everything they say. The
+  checker writes the files into an empty folder and runs each command there, with no network and no shell: `gcc`, `g++`,
+  `javac`, `java`, `python3`, `node`, `go`, `rustc`, or the program just built (`./shop`). `fails: true` for one that must end
+  with an error. Write `…` for what changes from run to run (`Ran 3 tests in …s`); a line of only `…` stands for any lines.
+- **Drawing files** in an animation: `t.files(id, [{ id, name }])`, then `put(part, text, file)`, `move(part, file)`,
+  `use(from, to, { label })` and `role(part, role)`. A file is a band, its functions are boxes, and an arrow says
+  that one uses the other.
 
 Questions in the bank can speak the reader's language: `questions[id]` in the pack goes over the shared one.
 
@@ -100,6 +109,7 @@ slips: [{ id: 'one-more', out: ['5\n', '4\n', '1\n', '11\n'], say: 'Each answer 
 this, they read `say` (at most 25 words: what the output shows and where to look, never the answer). The wrong program
 is `slips/<language>.ts`, `{ [makeId]: { [slipId]: code } }`, and the checker runs it. `langs` limits a slip to the
 languages where it can be made. No two slips of a make may print the same.
+`swap.ts` writes a slip as the solution with one piece changed, and throws when that piece is not there.
 
 **How this language's programmers write it.** `makes[id].idiom`: one line of at most 20 words, shown after the tests
 pass, `code` allowed.
@@ -137,6 +147,7 @@ after the bridge, and everything exists in every language the topic covers. Reco
 ```bash
 node scripts/languages/verify.mjs pl-loops            # everything, about a minute a topic
 node scripts/languages/verify.mjs pl-loops --shape    # the word limits and what is missing, no compilers
+node scripts/languages/verify.mjs pl-loops --strict   # before the launch: everything still owed is an error
 node scripts/languages/verify.mjs pl-loops --lang=go  # one language
 node scripts/languages/verify.mjs pl-loops --record   # what each lab and mistake really says, to paste in
 LOOK_USER=… LOOK_PASS=… node scripts/languages/first-screen.cjs pl-loops   # with the site running: what fits on arrival
