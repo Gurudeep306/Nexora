@@ -937,3 +937,605 @@ add('int-c-two-rect', 'Area under two tarpaulins', T, 'testing', 1100, ['geometr
           '-1000000000 -1000000000 1000000000 1000000000\n0 0 1 1\n', '0 0 1 1\n5 5 6 6\n', '0 0 4 4\n1 4 3 6\n',
           '-1000000000 -1000000000 0 0\n0 0 1000000000 1000000000\n'],
     rand=lambda: gen_rect(random.choice([5, 10**9])) + '\n' + gen_rect(random.choice([5, 10**9])) + '\n', n_rand=8)
+
+
+# ─────────────────────────── Talking about cost ───────────────────────────
+
+
+def sol_pair_count(s):
+    v = ints(s)
+    n, t = v[0], v[1]
+    a = sorted(v[2:2 + n])
+    i, j, cnt = 0, n - 1, 0
+    while i < j:
+        if a[i] + a[j] <= t:
+            cnt += j - i
+            i += 1
+        else:
+            j -= 1
+    return str(cnt)
+
+
+def brute_pair_count(s):
+    v = ints(s)
+    n, t = v[0], v[1]
+    a = v[2:2 + n]
+    return str(sum(1 for i in range(n) for j in range(i + 1, n) if a[i] + a[j] <= t))
+
+
+for _ in range(200):
+    _n = random.randint(1, 9)
+    _s = f"{_n} {random.randint(-10, 10)}\n{fmt([random.randint(-6, 6) for _ in range(_n)])}\n"
+    assert sol_pair_count(_s) == brute_pair_count(_s)
+
+
+def gen_pairs(n, big):
+    a = [random.randint(-big, big) for _ in range(n)]
+    return f"{n} {random.randint(-2 * big, 2 * big)}\n{fmt(a)}\n"
+
+
+add('int-c-pair-count', 'Pairs within budget', T, 'complexity-talk', 1300, ['sorting', 'two pointers'],
+    '<p>Count the pairs of positions i &lt; j with a<sub>i</sub> + a<sub>j</sub> ≤ T. With n up to 10<sup>5</sup> there can be about 5·10<sup>9</sup> pairs, so checking each one is too slow, and the count itself needs 64 bits.</p>',
+    '<p>The first line holds n and T (1 ≤ n ≤ 10<sup>5</sup>, |T| ≤ 2·10<sup>9</sup>). The second line holds n integers, |a<sub>i</sub>| ≤ 10<sup>9</sup>.</p>',
+    '<p>Print the number of pairs.</p>', sol_pair_count,
+    samples=['5 6\n1 5 3 2 4\n', '3 0\n5 6 7\n'],
+    edge=['1 5\n1\n', '4 100\n1 1 1 1\n', '4 1\n1 1 1 1\n', '3 -2000000000\n-1000000000 -1000000000 -1000000000\n'],
+    rand=lambda: gen_pairs(random.randint(1, SIZE), random.choice([10, 10**9])), n_rand=8,
+    large=lambda: gen_pairs(BIG, 10**5))
+
+
+def sol_range_sum(s):
+    v = ints(s)
+    n = v[0]
+    a = v[1:1 + n]
+    pre = [0]
+    for x in a:
+        pre.append(pre[-1] + x)
+    q = v[1 + n]
+    out = []
+    for k in range(q):
+        l, r = v[2 + n + 2 * k], v[3 + n + 2 * k]
+        out.append(str(pre[r + 1] - pre[l]))
+    return '\n'.join(out)
+
+
+def gen_range(n, q, big):
+    a = [random.randint(-big, big) for _ in range(n)]
+    qs = []
+    for _ in range(q):
+        l = random.randint(0, n - 1)
+        qs.append(f"{l} {random.randint(l, n - 1)}")
+    return f"{n}\n{fmt(a)}\n{q}\n" + '\n'.join(qs) + '\n'
+
+
+add('int-c-range-sum', 'Runs scored between overs', T, 'complexity-talk', 1000, ['prefix sums'],
+    '<p>A bowler\'s runs conceded in each of n overs are listed. Answer q questions "how many runs from over l to over r (0-based, inclusive)?". Both n and q go up to 10<sup>5</sup>, so adding up each range afresh is too slow.</p>',
+    '<p>n (1 ≤ n ≤ 10<sup>5</sup>), then n integers (|a<sub>i</sub>| ≤ 10<sup>9</sup>). Then q (1 ≤ q ≤ 10<sup>5</sup>) and q lines with l and r (0 ≤ l ≤ r &lt; n).</p>',
+    '<p>One sum per line.</p>', sol_range_sum,
+    samples=['5\n4 2 7 1 6\n3\n0 2\n1 3\n4 4\n'],
+    edge=['1\n-5\n1\n0 0\n', '3\n1000000000 1000000000 1000000000\n1\n0 2\n'],
+    rand=lambda: gen_range(random.randint(1, 800), random.randint(1, 300), random.choice([10, 10**9])), n_rand=8,
+    large=lambda: gen_range(10000, 10000, 10**5))
+
+
+def sol_distinct_window(s):
+    v = ints(s)
+    n, k = v[0], v[1]
+    a = v[2:2 + n]
+    cnt = Counter(a[:k])
+    out = [len(cnt)]
+    for i in range(k, n):
+        cnt[a[i]] += 1
+        cnt[a[i - k]] -= 1
+        if cnt[a[i - k]] == 0:
+            del cnt[a[i - k]]
+        out.append(len(cnt))
+    return fmt(out)
+
+
+def gen_window(n, span):
+    return f"{n} {random.randint(1, n)}\n{fmt([random.randint(1, span) for _ in range(n)])}\n"
+
+
+add('int-c-distinct-window', 'Different dishes each week', T, 'complexity-talk', 1300, ['sliding window', 'hash map'],
+    '<p>A mess served dish number a<sub>i</sub> on day i. For every block of k consecutive days (days 0..k−1, 1..k, and so on), print how many different dishes were served.</p>',
+    '<p>The first line holds n and k (1 ≤ k ≤ n ≤ 10<sup>5</sup>). The second line holds n integers (1 ≤ a<sub>i</sub> ≤ 10<sup>9</sup>).</p>',
+    '<p>n − k + 1 numbers, space-separated.</p>', sol_distinct_window,
+    samples=['7 4\n1 2 1 3 4 2 3\n', '3 1\n5 5 5\n'],
+    edge=['1 1\n9\n', '5 5\n1 2 3 4 5\n', '5 2\n7 7 7 7 7\n'],
+    rand=lambda: gen_window(random.randint(1, SIZE), random.choice([5, 50, 10**9])), n_rand=8,
+    large=lambda: gen_window(BIG, 3000))
+
+
+def sol_inversions(s):
+    v = ints(s)
+    a = v[1:1 + v[0]]
+
+    def sort(x):
+        if len(x) <= 1:
+            return x, 0
+        m = len(x) // 2
+        l, cl = sort(x[:m])
+        r, cr = sort(x[m:])
+        out, i, j, c = [], 0, 0, cl + cr
+        while i < len(l) and j < len(r):
+            if l[i] <= r[j]:
+                out.append(l[i])
+                i += 1
+            else:
+                out.append(r[j])
+                c += len(l) - i
+                j += 1
+        out += l[i:] + r[j:]
+        return out, c
+
+    return str(sort(a)[1])
+
+
+add('int-c-inversions', 'How unsorted is the merit list?', T, 'complexity-talk', 1600, ['merge sort', 'divide and conquer', 'fenwick tree'],
+    '<p>An inversion is a pair of positions i &lt; j with a<sub>i</sub> &gt; a<sub>j</sub>. Count them. With n up to 10<sup>5</sup> there may be about 5·10<sup>9</sup> pairs, so an O(n²) count is too slow.</p>',
+    N_SPEC.replace('2·10<sup>5</sup>', '10<sup>5</sup>') + '<p>|a<sub>i</sub>| ≤ 10<sup>9</sup>.</p>',
+    '<p>Print the number of inversions.</p>', sol_inversions,
+    samples=[arr_input([3, 1, 2, 5, 4]), arr_input([5, 4, 3, 2, 1])],
+    edge=[arr_input([1]), arr_input([2, 2, 2]), arr_input([1, 2, 3]), arr_input([2, 1, 2, 1])],
+    rand=lambda: arr_input([random.randint(1, random.choice([5, 10**9])) for _ in range(random.randint(1, SIZE))]), n_rand=8,
+    large=lambda: arr_input(list(range(BIG, 0, -1))))
+
+
+def sol_majority(s):
+    v = ints(s)
+    a = v[1:1 + v[0]]
+    c = Counter(a).most_common(1)[0]
+    return str(c[0]) if c[1] * 2 > len(a) else '-1'
+
+
+def gen_majority(n):
+    if random.random() < 0.6:
+        m = random.randint(1, 10**9)
+        k = n // 2 + 1
+        a = [m] * k + [random.randint(1, 10**9) for _ in range(n - k)]
+    else:
+        a = [random.randint(1, 3) for _ in range(n)]
+    random.shuffle(a)
+    return arr_input(a)
+
+
+add('int-c-majority', 'The clear winner', T, 'complexity-talk', 1000, ['boyer-moore', 'counting'],
+    '<p>Votes for n candidates are listed by candidate number. Print the candidate who got <b>more than half</b> of the votes, or <code>-1</code> if nobody did. Aim for O(n) time and O(1) extra memory.</p>',
+    N_SPEC + '<p>1 ≤ a<sub>i</sub> ≤ 10<sup>9</sup>.</p>', '<p>The winner, or <code>-1</code>.</p>', sol_majority,
+    samples=[arr_input([2, 2, 1, 1, 1, 2, 2]), arr_input([1, 2, 3, 1])],
+    edge=[arr_input([7]), arr_input([1, 2]), arr_input([1, 1, 2]), arr_input([3, 3, 4, 4])],
+    rand=lambda: gen_majority(random.randint(1, SIZE)), n_rand=8, large=lambda: gen_majority(BIG))
+
+
+def sol_next_greater(s):
+    v = ints(s)
+    a = v[1:1 + v[0]]
+    out = [-1] * len(a)
+    st = []
+    for i, x in enumerate(a):
+        while st and a[st[-1]] < x:
+            out[st.pop()] = x
+        st.append(i)
+    return fmt(out)
+
+
+add('int-c-next-greater', 'Next taller student', T, 'complexity-talk', 1200, ['monotonic stack'],
+    '<p>Students stand in a line with heights a<sub>i</sub>. For each student, print the height of the first student to their right who is strictly taller, or <code>-1</code> if there is none.</p>',
+    N_SPEC + '<p>1 ≤ a<sub>i</sub> ≤ 10<sup>9</sup>.</p>', '<p>n numbers, space-separated.</p>', sol_next_greater,
+    samples=[arr_input([4, 5, 2, 25, 7, 8]), arr_input([3, 3, 3])],
+    edge=[arr_input([1]), arr_input([5, 4, 3, 2, 1]), arr_input([1, 2, 3, 4, 5])],
+    rand=lambda: arr_input([random.randint(1, random.choice([5, 10**9])) for _ in range(random.randint(1, SIZE))]), n_rand=8,
+    large=lambda: arr_input([random.randint(1, 10**5) for _ in range(BIG)]), viz='int-mock-temps',
+    viz_input={'temps': '4 5 2 25 7 8'})
+
+
+# ─────────────────────────── Mixed sets ───────────────────────────
+
+
+def sol_sum_k(s):
+    v = ints(s)
+    n, k = v[0], v[1]
+    seen, P, cnt = Counter({0: 1}), 0, 0
+    for x in v[2:2 + n]:
+        P += x
+        cnt += seen[P - k]
+        seen[P] += 1
+    return str(cnt)
+
+
+add('int-c-subarray-sum-k', 'Stretches that balance to k', T, 'mixed-sets', 1400, ['prefix sums', 'hash map'],
+    '<p>Count the subarrays (non-empty contiguous stretches) whose sum is exactly k. Values can be negative.</p>',
+    '<p>The first line holds n and k (1 ≤ n ≤ 2·10<sup>5</sup>, |k| ≤ 10<sup>9</sup>). The second line holds n integers, |a<sub>i</sub>| ≤ 10<sup>4</sup>.</p>',
+    '<p>Print the count (it can exceed 2<sup>31</sup>).</p>', sol_sum_k,
+    samples=['8 7\n3 4 -7 3 1 3 1 -4\n', '3 2\n1 1 1\n'],
+    edge=['1 0\n0\n', '1 5\n5\n', '5 0\n0 0 0 0 0\n', '4 0\n1 -1 1 -1\n'],
+    rand=lambda: (lambda n: f"{n} {random.randint(-5, 5)}\n{fmt([random.randint(-3, 3) for _ in range(n)])}\n")(random.randint(1, SIZE)),
+    n_rand=8, large=lambda: f"{BIG} 0\n{fmt([random.choice([0, 0, 1, -1]) for _ in range(BIG)])}\n",
+    viz='int-window-vs-prefix', viz_input={'arr': '3 4 -7 3 1 3 1 -4', 'k': '7'})
+
+
+def sol_min_len(s):
+    v = ints(s)
+    n, S = v[0], v[1]
+    a = v[2:2 + n]
+    left = tot = 0
+    best = n + 1
+    for r, x in enumerate(a):
+        tot += x
+        while tot >= S:
+            best = min(best, r - left + 1)
+            tot -= a[left]
+            left += 1
+    return str(best if best <= n else 0)
+
+
+add('int-c-min-len-sum', 'Shortest stretch reaching the target', T, 'mixed-sets', 1300, ['sliding window'],
+    '<p>All values are positive. Print the length of the shortest contiguous stretch whose sum is at least S, or <code>0</code> if even the whole array falls short.</p>',
+    '<p>The first line holds n and S (1 ≤ n ≤ 2·10<sup>5</sup>, 1 ≤ S ≤ 10<sup>15</sup>). The second line holds n integers (1 ≤ a<sub>i</sub> ≤ 10<sup>9</sup>).</p>',
+    '<p>Print the length, or 0.</p>', sol_min_len,
+    samples=['6 7\n2 3 1 2 4 3\n', '3 100\n1 2 3\n'],
+    edge=['1 1\n1\n', '1 2\n1\n', '4 4\n1 1 1 1\n', '3 1000000000000000\n1000000000 1000000000 1000000000\n', '5 11\n1 2 3 4 5\n'],
+    rand=lambda: (lambda n: f"{n} {random.randint(1, 30 * n)}\n{fmt([random.randint(1, 50) for _ in range(n)])}\n")(random.randint(1, SIZE)),
+    n_rand=8, large=lambda: f"{BIG} {10**6}\n{fmt([random.randint(1, 100) for _ in range(BIG)])}\n")
+
+
+def sol_three_sum(s):
+    v = ints(s)
+    a = sorted(v[1:1 + v[0]])
+    n, res = len(a), 0
+    for i in range(n):
+        if i and a[i] == a[i - 1]:
+            continue
+        lo, hi = i + 1, n - 1
+        while lo < hi:
+            t = a[i] + a[lo] + a[hi]
+            if t < 0:
+                lo += 1
+            elif t > 0:
+                hi -= 1
+            else:
+                res += 1
+                x, y = a[lo], a[hi]
+                while lo < hi and a[lo] == x:
+                    lo += 1
+                while lo < hi and a[hi] == y:
+                    hi -= 1
+    return str(res)
+
+
+def brute_three(s):
+    v = ints(s)
+    a = v[1:1 + v[0]]
+    seen = set()
+    for i in range(len(a)):
+        for j in range(i + 1, len(a)):
+            for k in range(j + 1, len(a)):
+                if a[i] + a[j] + a[k] == 0:
+                    seen.add(tuple(sorted((a[i], a[j], a[k]))))
+    return str(len(seen))
+
+
+for _ in range(150):
+    _s = arr_input([random.randint(-5, 5) for _ in range(random.randint(1, 10))])
+    assert sol_three_sum(_s) == brute_three(_s)
+
+
+add('int-c-three-sum', 'Three that cancel out', T, 'mixed-sets', 1500, ['sorting', 'two pointers'],
+    '<p>Count the different triples of values {x, y, z}, taken from three <b>different positions</b>, with x + y + z = 0. Triples with the same values count once, whatever positions they come from (so <code>-1 0 1 0</code> has one triple).</p>',
+    '<p>The first line holds n (1 ≤ n ≤ 3000). The second line holds n integers, |a<sub>i</sub>| ≤ 10<sup>5</sup>.</p>',
+    '<p>Print the number of different triples.</p>', sol_three_sum,
+    samples=[arr_input([-1, 0, 1, 2, -1, -4]), arr_input([0, 0, 0, 0])],
+    edge=[arr_input([0]), arr_input([0, 0]), arr_input([1, 2, 3]), arr_input([-2, 1, 1, 1]), arr_input([5, -5, 0, 5, -5, 0])],
+    rand=lambda: arr_input([random.randint(-random.choice([5, 50, 10**5]), 50) for _ in range(random.randint(1, 400))]), n_rand=8,
+    large=lambda: arr_input([random.randint(-2000, 2000) for _ in range(3000)]))
+
+
+def sol_container(s):
+    v = ints(s)
+    h = v[1:1 + v[0]]
+    i, j, best = 0, len(h) - 1, 0
+    while i < j:
+        best = max(best, min(h[i], h[j]) * (j - i))
+        if h[i] < h[j]:
+            i += 1
+        else:
+            j -= 1
+    return str(best)
+
+
+add('int-c-container', 'Widest water tank', T, 'mixed-sets', 1300, ['two pointers', 'greedy'],
+    '<p>n vertical walls stand at positions 0, 1, …, n−1 with heights h<sub>i</sub>. Pick two walls; the water they hold is (distance between them) × (height of the shorter one). Print the most water any pair can hold.</p>',
+    '<p>The first line holds n (2 ≤ n ≤ 2·10<sup>5</sup>). The second line holds n integers (0 ≤ h<sub>i</sub> ≤ 10<sup>9</sup>).</p>',
+    '<p>Print the largest amount (64-bit).</p>', sol_container,
+    samples=[arr_input([1, 8, 6, 2, 5, 4, 8, 3, 7]), arr_input([1, 1])],
+    edge=[arr_input([0, 0]), arr_input([10**9, 10**9]), arr_input([5, 1, 1, 1, 5]), arr_input([1, 2, 3, 4, 5])],
+    rand=lambda: arr_input([random.randint(0, random.choice([10, 10**9])) for _ in range(random.randint(2, SIZE))]), n_rand=8,
+    large=lambda: arr_input([random.randint(0, 10**5) for _ in range(BIG)]))
+
+
+def sol_trap(s):
+    v = ints(s)
+    h = v[1:1 + v[0]]
+    L, R, lm, rm, w = 0, len(h) - 1, 0, 0, 0
+    while L < R:
+        if h[L] < h[R]:
+            lm = max(lm, h[L])
+            w += lm - h[L]
+            L += 1
+        else:
+            rm = max(rm, h[R])
+            w += rm - h[R]
+            R -= 1
+    return str(w)
+
+
+add('int-c-trap-rain', 'Rain on the rooftops', T, 'mixed-sets', 1600, ['two pointers', 'prefix maximum'],
+    '<p>Buildings of width 1 stand side by side with heights h<sub>i</sub>. After heavy rain, how many units of water stay trapped between them?</p>',
+    '<p>The first line holds n (1 ≤ n ≤ 2·10<sup>5</sup>). The second line holds n integers (0 ≤ h<sub>i</sub> ≤ 10<sup>9</sup>).</p>',
+    '<p>Print the total water (64-bit).</p>', sol_trap,
+    samples=[arr_input([0, 2, 0, 3, 1, 0, 1, 3, 2, 1, 2, 1]), arr_input([4, 2, 0, 3, 2, 5])],
+    edge=[arr_input([5]), arr_input([1, 2, 3]), arr_input([3, 2, 1]), arr_input([3, 0, 3]), arr_input([10**9, 0, 0, 10**9])],
+    rand=lambda: arr_input([random.randint(0, random.choice([6, 10**9])) for _ in range(random.randint(1, SIZE))]), n_rand=8,
+    large=lambda: arr_input([random.randint(0, 10**5) for _ in range(BIG)]), viz='int-trap',
+    viz_input={'h': '0 2 0 3 1 0 1 3 2 1 2 1'})
+
+
+def sol_rotten(s):
+    v = ints(s)
+    R, C = v[0], v[1]
+    g = [v[2 + r * C:2 + (r + 1) * C] for r in range(R)]
+    q = deque((r, c) for r in range(R) for c in range(C) if g[r][c] == 2)
+    fresh = sum(row.count(1) for row in g)
+    minute = 0
+    while q and fresh:
+        minute += 1
+        for _ in range(len(q)):
+            r, c = q.popleft()
+            for x, y in ((r + 1, c), (r - 1, c), (r, c + 1), (r, c - 1)):
+                if 0 <= x < R and 0 <= y < C and g[x][y] == 1:
+                    g[x][y] = 2
+                    fresh -= 1
+                    q.append((x, y))
+    return str(minute if fresh == 0 else -1)
+
+
+def gen_fruit(R, C, p_empty):
+    g = [[0 if random.random() < p_empty else 1 for _ in range(C)] for _ in range(R)]
+    for _ in range(random.randint(0, 3)):
+        g[random.randrange(R)][random.randrange(C)] = 2
+    return rect_input(g)
+
+
+add('int-c-rotten', 'Spoiling mangoes', T, 'mixed-sets', 1400, ['bfs', 'multi-source bfs', 'grid'],
+    '<p>A crate is an R × C grid: 0 is an empty spot, 1 a fresh mango, 2 a spoilt one. Every minute, each spoilt mango spoils the fresh mangoes directly above, below, left and right of it. How many minutes until no fresh mango is left? Print <code>-1</code> if some fresh mango can never spoil, and 0 if there is none to begin with.</p>',
+    '<p>The first line holds R and C (1 ≤ R, C ≤ 300). Then R lines of C values, each 0, 1 or 2.</p>',
+    '<p>Print the number of minutes, or −1.</p>', sol_rotten,
+    samples=[rect_input([[2, 1, 1], [1, 1, 0], [0, 1, 1]]), rect_input([[2, 1, 1, 0], [1, 1, 0, 1], [0, 1, 1, 1], [1, 0, 1, 2]])],
+    edge=[rect_input([[0]]), rect_input([[1]]), rect_input([[2]]), rect_input([[0, 2]]), rect_input([[2, 1, 1, 1, 1, 1, 1]]), rect_input([[1, 1], [1, 2]])],
+    rand=lambda: gen_fruit(random.randint(1, 30), random.randint(1, 30), random.choice([0.05, 0.2, 0.4])), n_rand=7,
+    large=lambda: rect_input([[2 if (r, c) == (0, 0) else 1 for c in range(300)] for r in range(300)]),
+    viz='int-rotten-bfs', viz_input={'grid': '2 1 1 0 / 1 1 0 1 / 0 1 1 1 / 1 0 1 2'})
+
+
+def sol_maze(s):
+    lines = lines_of(s)
+    R, C = map(int, lines[0].split())
+    g = [lines[1 + r].strip() for r in range(R)]
+    for r in range(R):
+        for c in range(C):
+            if g[r][c] == 'S':
+                sr, sc = r, c
+    dist = [[-1] * C for _ in range(R)]
+    dist[sr][sc] = 0
+    q = deque([(sr, sc)])
+    while q:
+        r, c = q.popleft()
+        if g[r][c] == 'E':
+            return str(dist[r][c])
+        for x, y in ((r + 1, c), (r - 1, c), (r, c + 1), (r, c - 1)):
+            if 0 <= x < R and 0 <= y < C and g[x][y] != '#' and dist[x][y] < 0:
+                dist[x][y] = dist[r][c] + 1
+                q.append((x, y))
+    return '-1'
+
+
+def gen_maze(R, C, p):
+    g = [['#' if random.random() < p else '.' for _ in range(C)] for _ in range(R)]
+    cells = random.sample([(r, c) for r in range(R) for c in range(C)], 2) if R * C >= 2 else None
+    (a, b), (x, y) = cells
+    g[a][b] = 'S'
+    g[x][y] = 'E'
+    return grid_input([''.join(row) for row in g])
+
+
+add('int-c-maze', 'Fewest steps through the campus', T, 'mixed-sets', 1300, ['bfs', 'grid'],
+    '<p>A campus map is a grid: <code>.</code> is open ground, <code>#</code> a wall, <code>S</code> where you start and <code>E</code> the exam hall. Each step moves up, down, left or right onto a non-wall cell. Print the fewest steps from S to E, or <code>-1</code> if E cannot be reached.</p>',
+    '<p>The first line holds R and C (1 ≤ R, C ≤ 500, R·C ≥ 2). Then R lines of C characters, with exactly one S and one E.</p>',
+    '<p>Print the number of steps, or −1.</p>', sol_maze,
+    samples=[grid_input(['S.#.', '..#E', '#...']), grid_input(['S#E'])],
+    edge=[grid_input(['SE']), grid_input(['S', 'E']), grid_input(['S.', '#E']), grid_input(['S#', '#E'])],
+    rand=lambda: gen_maze(random.randint(1, 40), random.randint(2, 40), random.choice([0.1, 0.3, 0.45])), n_rand=8,
+    large=lambda: grid_input(['S' + '.' * 399] + [('.' * 399 + '#') if r % 2 else ('#' + '.' * 399) for r in range(1, 299)] + ['.' * 399 + 'E']))
+
+
+def sol_robber(s):
+    v = ints(s)
+    take = skip = 0
+    for x in v[1:1 + v[0]]:
+        take, skip = skip + x, max(take, skip)
+    return str(max(take, skip))
+
+
+add('int-c-house-robber', 'Festival stalls, no two side by side', T, 'mixed-sets', 1200, ['dp'],
+    '<p>n stalls stand in a row and stall i would earn a<sub>i</sub> rupees. The organisers will not let you run two <b>adjacent</b> stalls. What is the most you can earn? (You may run no stalls at all.)</p>',
+    N_SPEC + '<p>0 ≤ a<sub>i</sub> ≤ 10<sup>9</sup>.</p>', '<p>Print the largest total (64-bit).</p>', sol_robber,
+    samples=[arr_input([2, 7, 9, 3, 1]), arr_input([5, 1, 1, 5])],
+    edge=[arr_input([4]), arr_input([0, 0]), arr_input([3, 10]), arr_input([10**9] * 5)],
+    rand=lambda: arr_input([random.randint(0, random.choice([10, 10**9])) for _ in range(random.randint(1, SIZE))]), n_rand=8,
+    large=lambda: arr_input([random.randint(0, 10**5) for _ in range(BIG)]))
+
+
+def sol_lis(s):
+    import bisect
+    v = ints(s)
+    tails = []
+    for x in v[1:1 + v[0]]:
+        i = bisect.bisect_left(tails, x)
+        if i == len(tails):
+            tails.append(x)
+        else:
+            tails[i] = x
+    return str(len(tails))
+
+
+add('int-c-lis', 'Longest rising streak (not necessarily together)', T, 'mixed-sets', 1600, ['dp', 'binary search', 'patience sorting'],
+    '<p>From a list of n numbers, pick some (keeping their order, not necessarily adjacent) so that each picked number is <b>strictly larger</b> than the one before. Print the largest number of picks possible.</p>',
+    N_SPEC + '<p>|a<sub>i</sub>| ≤ 10<sup>9</sup>.</p>', '<p>Print the length.</p>', sol_lis,
+    samples=[arr_input([10, 9, 2, 5, 3, 7, 101, 18]), arr_input([7, 7, 7])],
+    edge=[arr_input([5]), arr_input([1, 2, 3, 4]), arr_input([4, 3, 2, 1]), arr_input([1, 3, 2, 3])],
+    rand=lambda: arr_input([random.randint(-random.choice([5, 10**9]), 10**9) for _ in range(random.randint(1, SIZE))]), n_rand=8,
+    large=lambda: arr_input([random.randint(1, 10**5) for _ in range(BIG)]))
+
+
+def sol_edit(s):
+    a, b = s.split()[:2]
+    prev = list(range(len(b) + 1))
+    for i in range(1, len(a) + 1):
+        cur = [i] + [0] * len(b)
+        for j in range(1, len(b) + 1):
+            cur[j] = prev[j - 1] if a[i - 1] == b[j - 1] else 1 + min(prev[j - 1], prev[j], cur[j - 1])
+        prev = cur
+    return str(prev[-1])
+
+
+add('int-c-edit-distance', 'Fix the typo', T, 'mixed-sets', 1600, ['dp', 'strings'],
+    '<p>Change word A into word B using the fewest edits, where one edit inserts a letter, deletes a letter or replaces a letter. Print the number of edits.</p>',
+    '<p>Two lines, each a word of 1 to 2000 lowercase letters.</p>', '<p>Print the fewest edits.</p>', sol_edit,
+    samples=[two_lines('horse', 'ros'), two_lines('intention', 'execution')],
+    edge=[two_lines('a', 'a'), two_lines('a', 'b'), two_lines('abc', 'abcdef'), two_lines('abcdef', 'f')],
+    rand=lambda: two_lines(rword(random.randint(1, 120), 'abc'), rword(random.randint(1, 120), 'abc')), n_rand=7,
+    large=lambda: two_lines(rword(1500, 'abcd'), rword(1500, 'abcd')))
+
+
+def sol_topk(s):
+    v = ints(s)
+    n, k = v[0], v[1]
+    c = Counter(v[2:2 + n])
+    return fmt([x for x, _ in sorted(c.items(), key=lambda p: (-p[1], p[0]))[:k]])
+
+
+def gen_topk(n, span):
+    a = [random.randint(1, span) for _ in range(n)]
+    return f"{n} {random.randint(1, len(set(a)))}\n{fmt(a)}\n"
+
+
+add('int-c-top-k-frequent', 'Most requested songs', T, 'mixed-sets', 1300, ['hash map', 'heap', 'bucket sort'],
+    '<p>A radio station logged n song requests by song number. Print the k most requested songs, most requests first; when two songs have the same number of requests, the smaller song number comes first.</p>',
+    '<p>The first line holds n and k (1 ≤ n ≤ 2·10<sup>5</sup>; k is at most the number of different songs). The second line holds n integers (1 ≤ a<sub>i</sub> ≤ 10<sup>9</sup>).</p>',
+    '<p>k song numbers, space-separated.</p>', sol_topk,
+    samples=['6 2\n1 1 1 2 2 3\n', '5 3\n4 4 9 9 1\n'],
+    edge=['1 1\n5\n', '4 4\n4 3 2 1\n', '3 1\n7 7 7\n'],
+    rand=lambda: gen_topk(random.randint(1, SIZE), random.choice([5, 50, 10**9])), n_rand=8,
+    large=lambda: gen_topk(BIG, 2000))
+
+
+def sol_rooms(s):
+    v = ints(s)
+    n = v[0]
+    ev = []
+    for i in range(n):
+        ev.append((v[1 + 2 * i], 1))
+        ev.append((v[2 + 2 * i], -1))
+    ev.sort(key=lambda e: (e[0], e[1]))
+    cur = best = 0
+    for _, d in ev:
+        cur += d
+        best = max(best, cur)
+    return str(best)
+
+
+def gen_meetings(n, span):
+    out = []
+    for _ in range(n):
+        s0 = random.randint(0, span)
+        out.append(f"{s0} {s0 + random.randint(1, max(1, span // 10))}")
+    return f"{n}\n" + '\n'.join(out) + '\n'
+
+
+add('int-c-meeting-rooms', 'How many classrooms?', T, 'mixed-sets', 1400, ['sweep line', 'sorting', 'heap'],
+    '<p>n classes each run from time s to time e (the class uses the room for s ≤ t &lt; e, so a class ending at 11 and one starting at 11 can share a room). Print the fewest rooms needed so that no two classes in the same room overlap.</p>',
+    '<p>The first line holds n (1 ≤ n ≤ 10<sup>5</sup>). Then n lines with s and e (0 ≤ s &lt; e ≤ 10<sup>9</sup>).</p>',
+    '<p>Print the fewest rooms.</p>', sol_rooms,
+    samples=['5\n9 12\n10 11\n11 13\n12 14\n9 10\n', '2\n1 5\n5 9\n'],
+    edge=['1\n0 1\n', '3\n1 4\n1 4\n1 4\n', '3\n1 2\n2 3\n3 4\n', '2\n0 1000000000\n999999999 1000000000\n'],
+    rand=lambda: gen_meetings(random.randint(1, 800), random.choice([30, 10**9])), n_rand=8,
+    large=lambda: gen_meetings(BIG // 2, 10**6), viz='int-rooms-sweep', viz_input={'iv': '9 12 10 11 11 13 12 14 9 10'})
+
+
+def sol_jump(s):
+    v = ints(s)
+    a = v[1:1 + v[0]]
+    reach = 0
+    for i, x in enumerate(a):
+        if i > reach:
+            return 'NO'
+        reach = max(reach, i + x)
+    return 'YES'
+
+
+def gen_jump(n):
+    return arr_input([random.choice([0, 0, 1, 1, 2, 3, random.randint(0, n)]) for _ in range(n)])
+
+
+add('int-c-jump-game', 'Hop to the last stone', T, 'mixed-sets', 1200, ['greedy'],
+    '<p>Stones are numbered 0 to n−1. From stone i you may hop forward to any stone from i+1 up to i+a<sub>i</sub>. Starting on stone 0, can you reach stone n−1? Print <code>YES</code> or <code>NO</code>.</p>',
+    N_SPEC + '<p>0 ≤ a<sub>i</sub> ≤ 10<sup>5</sup>.</p>', '<p><code>YES</code> or <code>NO</code>.</p>', sol_jump,
+    samples=[arr_input([2, 3, 1, 1, 4]), arr_input([3, 2, 1, 0, 4])],
+    edge=[arr_input([0]), arr_input([0, 1]), arr_input([1, 0]), arr_input([5, 0, 0, 0, 0, 0])],
+    rand=lambda: gen_jump(random.randint(1, SIZE)), n_rand=8, large=lambda: arr_input([1] * BIG))
+
+
+def sol_delay(s):
+    v = ints(s)
+    n, m, src = v[0], v[1], v[2]
+    adj = [[] for _ in range(n + 1)]
+    for i in range(m):
+        a, b, w = v[3 + 3 * i:6 + 3 * i]
+        adj[a].append((b, w))
+    dist = [None] * (n + 1)
+    pq = [(0, src)]
+    while pq:
+        d, u = heapq.heappop(pq)
+        if dist[u] is not None:
+            continue
+        dist[u] = d
+        for w2, c in adj[u]:
+            if dist[w2] is None:
+                heapq.heappush(pq, (d + c, w2))
+    return '-1' if any(x is None for x in dist[1:]) else str(max(dist[1:]))
+
+
+def gen_delay(n, m, wmax):
+    edges = []
+    order = list(range(1, n + 1))
+    random.shuffle(order)
+    if random.random() < 0.7:
+        for i in range(1, n):
+            edges.append((order[random.randint(0, i - 1)], order[i], random.randint(1, wmax)))
+    while len(edges) < m:
+        a, b = random.randint(1, n), random.randint(1, n)
+        if a != b:
+            edges.append((a, b, random.randint(1, wmax)))
+    random.shuffle(edges)
+    return f"{n} {len(edges)} {order[0]}\n" + ''.join(f"{a} {b} {w}\n" for a, b, w in edges)
+
+
+add('int-c-network-delay', 'Message across the network', T, 'mixed-sets', 1600, ['dijkstra', 'shortest paths', 'heap'],
+    '<p>A network has n servers and m one-way links; a message takes w milliseconds to cross link (a → b). A message starts at server s. How long until every server has received it? Print <code>-1</code> if some server never gets it.</p>',
+    '<p>The first line holds n, m and s (1 ≤ n ≤ 10<sup>5</sup>, 0 ≤ m ≤ 2·10<sup>5</sup>, 1 ≤ s ≤ n). Then m lines with a, b and w (1 ≤ a, b ≤ n, a ≠ b, 1 ≤ w ≤ 10<sup>9</sup>).</p>',
+    '<p>Print the time (64-bit), or −1.</p>', sol_delay,
+    samples=['4 3 2\n2 1 1\n2 3 1\n3 4 1\n', '2 1 2\n1 2 1\n'],
+    edge=['1 0 1\n', '3 3 1\n1 2 5\n1 3 1\n3 2 1\n', '3 2 1\n1 2 1000000000\n2 3 1000000000\n'],
+    rand=lambda: (lambda n: gen_delay(n, random.randint(n, 3 * n), random.choice([10, 10**9])))(random.randint(1, 300)), n_rand=8,
+    large=lambda: gen_delay(BIG // 3, BIG // 2, 10**6))
