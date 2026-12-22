@@ -2069,6 +2069,7 @@
           }
         }
       ],
+      "shortcut": "The good endings are `00` and `11`. Write down every different start of them: ε, `0`, `1`, `00`, `11`. That is 5 states.\n\n- **Works when:** the endings need different things to finish, as here.\n- **Fails when:** endings differ only at the front. For `01` and `11` the list has 5 names, but only the last symbol and “at least 2 symbols” matter: 3 states.",
       "animation": {
         "kind": "automaton",
         "layout": "circle",
@@ -3154,6 +3155,7 @@
           "body": "For remainders $r\\ne s$ the states are distinguishable: pick a suffix $w$ taking $r$ to 0; it takes $s$ to a different remainder since $x\\mapsto 2^{|w|}x+c$ is a bijection mod 5. Hence 5 states is the minimum."
         }
       ],
+      "shortcut": "Fill the table by counting. Write 0, 1, 2, 3, 4 again and again, two in each row: row 0 gets 0 1, row 1 gets 2 3, row 2 gets 4 0, row 3 gets 1 2, row 4 gets 3 4. Start and accept at 0.\n\n- **Works when:** the number is read from its first digit, in base 2: row $r$ holds $2r$ and $2r + 1$. In base $b$ write $b$ numbers in each row.\n- **Fails when:** it is read from the **last** digit first. Then each digit has another weight and this table is wrong.",
       "animation": {
         "kind": "automaton",
         "layout": "circle",

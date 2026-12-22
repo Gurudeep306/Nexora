@@ -34,6 +34,7 @@ Ask: **what is the least I must remember about the string so far?** Each differe
 | length exactly $n$ / at least $n$ | the length | $n + 2$ / $n + 1$ |
 | count divisible by $n$ | the remainder | $n$ |
 | two symbols, mod $m$ and mod $n$ | both remainders | at most $m \cdot n$ |
+| at least, exactly, at most | each count, up to its limit | live parts multiplied, + 1 dead |
 | binary number divisible by $n$ | the remainder | at most $n$ |
 | lengths made of blocks | the length, until it repeats | tail + loop |
 :::
@@ -61,6 +62,14 @@ Build “starts with ab” (4 states) and swap. The dead state now accepts.
 Still **4 states**.
 :::
 ::::
+
+:::trick{#trick-add-parts title="Fixed start: add the parts" depth="quick"}
+“Starts with $u$, then the rest must…”: take $\lvert u\rvert$ states, add the states for the rest, and one dead state if the rest has none.
+
+- **Works when:** the rest never needs the start of $u$ again.
+- **Fails when:** the rest leads back into $u$. $b(ab)^*$ adds up to $1 + 3 = 4$, but it needs only 3: after `ba` you are where you began.
+- **Example:** starts with `ab` and has even length: $2 + 2 + 1 = 5$.
+:::
 
 :::practice{id="nx-toc-02-02-q01" view="row" title="Starts with 0110" depth="quick"}
 :::
@@ -97,6 +106,22 @@ On 0 to `010`, on 1 to ε. The machine has $4 + 1 = 5$ states.
 After a mismatch, part of what you read may still be useful. This single arrow is what separates the
 right figure from the wrong ones in the options.
 :::
+:::trick{#trick-land-on title="Where can an arrow land?" depth="quick"}
+An arrow on 1 can land only on a state whose name **ends in 1**, or on ε. Take the longest such name that fits. Cross out every figure that breaks this.
+
+- **Works when:** a state's name is the longest useful end of the string.
+- **Fails when:** the full match loops, as in “contains”. That state keeps everything.
+- **Example:** for `011` the names are ε, `0`, `01`, `011`. So every arrow on 0 lands on `0`.
+:::
+
+:::trick{#trick-several-endings title="Several endings: count their starts" depth="quick"}
+“Ends with this **or** that”: write every different start of all the endings, ε included. Each is a state.
+
+- **Works when:** the endings differ after their first symbol. If not sure, take the number as an upper limit.
+- **Fails when:** only their fronts differ. `01` or `11` lists 5 names, but 3 states are enough.
+- **Example:** `00` or `11`: ε, `0`, `1`, `00`, `11`. That is 5.
+:::
+
 :::pyq{id="cse-2021-1-cs-38" view="row" title="Pick the DFA for “ends with 011”" tests="ex-ends,trap-fallback" depth="quick"}
 :::
 :::pyq{id="cse-2015-2-cs-53" view="row" title="States for (0+1)*(10)" tests="fig-ends" depth="quick"}
@@ -104,6 +129,8 @@ right figure from the wrong ones in the options.
 :::pyq{id="cse-1998-a-40" view="row" title="Last two symbols the same" tests="fig-ends" depth="quick"}
 :::
 :::practice{id="nx-toc-02-02-q02" view="row" title="Ends with 0100" depth="quick"}
+:::
+:::practice{id="nx-toc-02-02-q21" view="row" title="Ends with 01 or 10" depth="quick"}
 :::
 :::practice{id="nx-toc-02-02-q03" view="row" title="Where does the arrow fall back to?" depth="quick"}
 :::
@@ -134,7 +161,17 @@ States: start, “a…a”, “a…b”, dead.
 
 :::machine{#try-ab spec="toc-02-try-a-to-b" depth="quick"}
 :::
+:::trick{#trick-01-10 title="As many 01 as 10" depth="quick"}
+Each `01` or `10` is a switch, and the switches take turns. So “as many `01` as `10`” means the string starts and ends with the **same symbol**, or is empty.
+
+- **Works when:** there are two symbols and the pairs are the two switches.
+- **Fails when:** the pairs are `00` and `11`, or there is a third symbol. In `0120` there is one `01` and no `10`.
+- **Example:** `0110` has one of each. The DFA has 5 states.
+:::
+
 :::practice{id="nx-toc-02-02-q04" view="row" title="Same first and last, three letters" depth="quick"}
+:::
+:::practice{id="nx-toc-02-02-q20" view="row" title="As many 01 as 10" depth="quick"}
 :::
 
 ## Contains a substring
@@ -159,6 +196,14 @@ Remember: nothing, `0`, one copy, one copy and then a `0`, two copies.
 **5 states**. The last one accepts and loops.
 :::
 ::::
+
+:::trick{#trick-copies title="Several copies: walk the path again" depth="quick"}
+“At least $t$ copies of $w$” takes $t \cdot \lvert w\rvert + 1$ states: the end of one copy is the start of the next search.
+
+- **Works when:** it says **at least**. Copies may overlap.
+- **Fails when:** it says **exactly** $t$ or at most $t$. Then the next copy must be caught by a dead state: $(t + 1)\lvert w\rvert + 1$.
+- **Example:** `01` at least 3 times: 7 states. Exactly once: 5, not 3.
+:::
 
 :::pyq{id="cse-2001-b-53-a" view="row" title="Draw it: contains baab" tests="fig-contains" depth="quick"}
 :::
@@ -201,6 +246,14 @@ dead state: 4, not 3.
 
 :::machine{#try-00 spec="toc-02-try-no-00" depth="quick"}
 :::
+:::trick{#trick-runs title="Runs: k + 2" depth="quick"}
+“At most $k$ in a row” takes $k + 2$ states: runs of 0 to $k$, and dead. If **every** symbol is limited, take $\lvert\Sigma\rvert \cdot k + 2$.
+
+- **Works when:** the limit is an upper limit on a run.
+- **Fails when:** runs must have **exactly** a length. “Every run of a's has length 2” also needs 4 states, but the state after one a must reject.
+- **Example:** neither `000` nor `111`: $2 \cdot 2 + 2 = 6$.
+:::
+
 :::pyq{id="cse-2023-cs-53" view="row" title="No three consecutive 1s" tests="fig-avoids,trap-dead" depth="quick"}
 :::
 :::pyq{id="cse-2012-cs-46" view="row" title="Fill in the missing arrows" tests="fig-avoids,trap-fallback" depth="quick"}
@@ -242,9 +295,19 @@ States: 0 read, 1 read, then “ends in a”, “ends in b”, and dead.
 “The $k$-th symbol **from the end**” needs $2^k$ states, because the machine never knows when the end
 is coming. That belongs with NFAs, in the next chapter.
 :::
+:::trick{#trick-free-test title="Length first, then add one" depth="quick"}
+Count the states for the length alone. A test at a fixed place adds **one dead state**, and only if there was none. Two or three tests still add just one.
+
+- **Works when:** the places are counted from the start and lie inside the length.
+- **Fails when:** the place is counted from the **end**. “3rd from the end is a” needs 8 states, not $4 + 1$.
+- **Example:** length at least 6: 7 states. With “3rd symbol is a”: 8.
+:::
+
 :::pyq{id="cse-2017-2-cs-25" view="row" title="|w₁| = 2 and |w₂| ≥ 3" tests="fig-from-start,ex-kth" depth="quick"}
 :::
 :::practice{id="nx-toc-02-02-q08" view="row" title="|w₁| = 3 and |w₂| ≥ 4" depth="quick"}
+:::
+:::practice{id="nx-toc-02-02-q23" view="row" title="Every odd place holds a 1" depth="quick"}
 :::
 :::practice{id="nx-toc-02-02-q09" view="row" title="Length exactly 6, 3rd symbol a" depth="quick"}
 :::
@@ -277,6 +340,22 @@ Keep a separate start, then a ring of 2.
 **3 states**: 0, odd, even. In the same way “a positive multiple of $n$” needs $n + 1$.
 :::
 ::::
+
+:::trick{#trick-factors title="Count the factors without a star" depth="quick"}
+In $(0+1)^*(0+1)(0+1)^*$ only the factors without a star force a symbol. With $m$ of them, the language is “length at least $m$”; with no star anywhere, “exactly $m$”.
+
+- **Works when:** every factor is the **whole** alphabet.
+- **Fails when:** one factor is a single symbol. $(0+1)^*1(0+1)$ needs 4 states, not 3.
+- **Example:** $(0+1)(0+1)^*(0+1)$: at least 2, so 3 states.
+:::
+
+:::trick{#trick-longest title="Finite language: longest string + 2" depth="quick"}
+A finite language whose longest string has $n$ symbols needs **at least** $n + 2$ states. Cross out every smaller option.
+
+- **Works when:** the language is finite: every loop is dead.
+- **Fails when:** you take it as the exact count. $\{ab, bba\}$ has longest length 3, but needs 6 states, not 5.
+- **Example:** strings of length exactly 4: at least 6, and here exactly 6.
+:::
 
 :::pyq{id="cse-2016-2-cs-16" view="row" title="States for (0+1)*(0+1)(0+1)*" tests="fig-length" depth="quick"}
 :::
@@ -322,6 +401,22 @@ It is “even length”: **2 states**, not 4.
 Before you mark $m \cdot n$, ask whether two cells always give the same answer from here on. If they
 do, they are one state.
 :::
+:::trick{#trick-one-number title="Two counts: can one number decide?" depth="quick"}
+Try to answer the question from a **single** number: the total, the difference, or a sum like $a + 2b$. If you can, one ring is enough. If not, multiply.
+
+- **Works when:** the question joins the two counts in one remainder.
+- **Fails when:** each count has its own condition. “a's by 6 and b's by 8” needs $6 \cdot 8 = 48$, not the lcm 24.
+- **Example:** “(a's − b's) divisible by 3”: 3 states, not 9.
+:::
+
+:::trick{#trick-verdict-row title="One count: write the row of verdicts" depth="quick"}
+Write yes or no for 0, 1, 2, … and stop when the row repeats. The shortest repeat is the number of states.
+
+- **Works when:** all conditions are remainders of the **same** count.
+- **Fails when:** there is a limit too, such as “positive”. Then the start of the row does not repeat, and you need extra states.
+- **Example:** divisible by 2 but not by 3: no no yes no yes no. 6 states.
+:::
+
 :::pyq{id="cse-2020-cs-51" view="row" title="Divisible by 2 but not by 3" tests="fig-one-count" depth="quick"}
 :::
 :::pyq{id="cse-2007-cs-29" view="row" title="0s by 3 and 1s by 5" tests="fig-grid" depth="quick"}
@@ -335,6 +430,45 @@ do, they are one state.
 :::practice{id="nx-toc-02-02-q12" view="row" title="a’s by 4 but b’s not by 3" depth="quick"}
 :::
 :::practice{id="nx-toc-02-02-q13" view="row" title="Divisible by 4 but not by 6" depth="quick"}
+:::
+
+## Counts with a limit
+
+**Spot it:** “exactly one a and at least two b's”, “at most…”, “no more than…”.
+
+A limit does not wrap round. Each count walks along a path, and passing an upper limit is final.
+
+:::machine{#fig-limits spec="toc-02-limits" depth="quick"}
+:::
+
+**Rule:** for one symbol, at least $n$ takes $n + 1$ states; exactly $n$ or at most $n$ takes $n + 2$.
+
+::::example{#ex-limits level="gate" title="A limit and a remainder" depth="quick"}
+Strings over $\{a, b\}$ with exactly two a's and a number of b's divisible by 3.
+
+:::step{why="Take each count alone and leave the dead state out."}
+a's: 0, 1, 2. b's: 0, 1, 2. That is $3 \cdot 3 = 9$ live pairs.
+:::
+
+:::step{why="A third a is final, whatever the b's are."}
+All of those share **one** dead state.
+:::
+
+:::answer
+$9 + 1 = 10$ states.
+:::
+::::
+
+:::trick{#trick-live-parts title="Multiply the live parts, add one" depth="quick"}
+Two limits joined by “and”: multiply the states that are **not dead**, then add one shared dead state if there is an upper limit.
+
+- **Works when:** the limits are on different symbols and joined by “and”.
+- **Fails when:** they are joined by “or”. One broken limit is then not fatal, so the dead states stay in the product: “2 a's or 1 b” needs $4 \cdot 3 = 12$.
+- **Example:** exactly 2 a's **and** exactly 1 b: $3 \cdot 2 + 1 = 7$, not 12.
+:::
+:::practice{id="nx-toc-02-02-q18" view="row" title="Exactly two a’s, at least two b’s" depth="quick"}
+:::
+:::practice{id="nx-toc-02-02-q19" view="row" title="At most one a, at most two b’s" depth="quick"}
 :::
 
 ## A binary number modulo n
@@ -364,9 +498,19 @@ Remainders 1 and 3 merge: **3 states**. The rule gives $1 + 2 = 3$.
 
 :::machine{#try-rem spec="toc-02-try-rem" depth="quick"}
 :::
+:::trick{#trick-count-table title="Fill the table by counting" depth="quick"}
+Write $0, 1, 2, \ldots, n-1$ again and again, **two in each row**. Row $r$ is then exactly where remainder $r$ goes on 0 and on 1.
+
+- **Works when:** the number is read from its first digit. In base $b$ write $b$ numbers in each row.
+- **Fails when:** you read the row count as the answer. Two rows that are the same, with the same verdict, are one state.
+- **Example:** $n = 3$: rows 0 1, 2 0, 1 2.
+:::
+
 :::pyq{id="cse-2006-cs-30" view="row" title="mod 5 and mod 7 together" tests="fig-divisible" depth="quick"}
 :::
 :::pyq{id="cse-1998-a-57" view="row" title="Draw it: divisible by five" tests="fig-divisible" depth="quick"}
+:::
+:::practice{id="nx-toc-02-02-q22" view="row" title="Base 3, divisible by 4" depth="quick"}
 :::
 :::practice{id="nx-toc-02-02-q14" view="row" title="Binary numbers divisible by 6" depth="quick"}
 :::
@@ -394,6 +538,14 @@ $2 \cdot 3 - 2 - 3 = 1$. Only length 1 fails.
 States 0, 1 and 2, with 2 looping: **3 states**.
 :::
 ::::
+
+:::trick{#trick-common-factor title="Take out the common factor" depth="quick"}
+Blocks $dp$ and $dq$: solve for $p$ and $q$ first. If $F$ is their largest impossible length, the DFA has $d \cdot F + d + 1$ states.
+
+- **Works when:** neither block divides the other.
+- **Fails when:** one does. Blocks 3 and 6 make only multiples of 3: 3 states.
+- **Example:** blocks 4 and 6: $d = 2$, and 2 and 3 give $F = 1$. So $2 + 2 + 1 = 5$.
+:::
 
 :::pyq{id="cse-2006-cs-34" view="row" title="(111 + 11111)*" tests="fig-unary" depth="quick"}
 :::
@@ -427,6 +579,14 @@ Keep the difference mod 3. Reading 0 adds 1, reading 1 subtracts 1.
 :::
 ::::
 
+:::trick{#trick-undo title="Can every symbol be undone?" depth="quick"}
+If yes, there is **no dead state** and nothing merges: just count the values you reach from the start.
+
+- **Works when:** each symbol has an opposite: adding, multiplying by something with no factor in common with $n$, composing bijections.
+- **Fails when:** one cannot be undone. For products mod 4 with 1, 2, 3 and goal 1, the values 0 and 2 can never return to 1. They merge: 3 states, not 4.
+- **Example:** sums mod 5 with the symbol 1: 5 states.
+:::
+
 :::pyq{id="cse-2025-2-cs-50" view="row" title="Product of symbols mod 7" tests="fig-running" depth="quick"}
 :::
 :::pyq{id="cse-2019-cs-48" view="row" title="Bijections of five elements" tests="fig-running" depth="quick"}
@@ -440,6 +600,14 @@ Keep the difference mod 3. Reading 0 adds 1, reading 1 subtracts 1.
 
 For any two states, find one ending that is accepted from one and rejected from the other. If every
 pair has such an ending, no state can be removed.
+
+:::trick{#trick-floor title="The shortest string gives a floor" depth="quick"}
+If the shortest accepted string has length $n$, the DFA has **at least** $n + 1$ states. A path that visits a state twice could be cut shorter.
+
+- **Works when:** you want to cross out options that are too small.
+- **Fails when:** you take it as the answer. For “a's by 5” the shortest string is ε, so the floor is 1, but 5 states are needed.
+- **Example:** contains `baab`: at least 5. That is also the exact answer.
+:::
 
 :::proof{#why-minimal of="the count for “ends with w”" depth="deep"}
 Take the states $i < j$, where $i$ symbols of $w$ (length $n$) are matched in the first and $j$ in the

@@ -3095,6 +3095,7 @@
           "body": "$D$ is the only non-final state. $q_0$ vs $A$: suffix $0$ is accepted from $q_0$ but not from $A$. $q_0$ vs $B$: suffix $1$. $A$ vs $B$: suffix $0$ (accepted from $B$, rejected from $A$). All 4 states are distinguishable, so the 4-state DFA is minimal."
         }
       ],
+      "shortcut": "Both symbols may run for at most 1. That is $2 \\cdot 1 + 2 = 4$ states: start, “last was 0”, “last was 1”, dead. A repeated symbol goes to dead, and everything else accepts.\n\n- **Works when:** **every** symbol of the alphabet has the same limit $k$: then $2k + 2$ states for two symbols.\n- **Fails when:** only one symbol is limited. “No 00” alone takes $1 + 2 = 3$.",
       "animation": {
         "kind": "automaton",
         "states": [
