@@ -5,6 +5,7 @@
 // problem, GATE question or notes lesson.
 const express = require("express");
 const { me } = require("../context");
+const { dayOf } = require("../day");
 const { getOpenCatalog: getCatalog } = require("../problem-catalog"); // sources that are off stay out
 const { loadGateBank } = require("./gate");
 const { loadGateNotes } = require("./gate-notes");
@@ -54,7 +55,7 @@ function createTodayRouter({ all }) {
   router.get("/api/today/picks", async (req, res) => {
     try {
       const user = me();
-      const day = new Date().toISOString().slice(0, 10);
+      const day = dayOf();
       const shuffle = Math.max(0, Math.min(999, Number(req.query.shuffle) || 0));
       const rand = rng(`${user}|${day}|${shuffle}`);
       const out = { day, problem: null, gate: null, notes: [] };

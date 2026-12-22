@@ -18,7 +18,7 @@ import { Button } from '@/components/sc/button'
 import { useAuth } from '@/context/AuthContext'
 import { GATE_ROUTES, gateApi, type GateSummary, type StudyPlan } from '@/gate/api'
 import { GateFrame } from '@/gate/ink/GateFrame'
-import { planBlockId, suggestedSubjects, weekFacts } from '@/gate/ink/home'
+import { paperName, planBlockId, suggestedSubjects, weekFacts } from '@/gate/ink/home'
 import { indiaToday } from '@/gate/examSchedule'
 import { useGateExam } from '@/gate/shell/examStore'
 import { practiceLink, testLink } from '@/gate/shell/links'
@@ -194,7 +194,7 @@ function ContinueRow() {
         Continue where you left off
       </h2>
       <Link to={`/gate/cbt/${encodeURIComponent(open.paperId)}`} className="ghi-row-main ghi-continue-row">
-        <span className="ghi-row-label">{open.paperId.replace(/-/g, ' ')}</span>
+        <span className="ghi-row-label">{paperName(open.paperId)}</span>
         <span className="ghi-row-meta tnum">
           {h > 0 ? `${h} h ${m} m left` : `${m} m left`} · Resume
         </span>
@@ -268,7 +268,7 @@ export default function GateHomeInk() {
   const fact = !user
     ? 'Sign in to save your plan and progress.'
     : today.planned
-      ? `${done} of ${today.rows.length} done${due ? ` · ${due} to review` : ''}`
+      ? `${today.rows.length ? `${done} of ${today.rows.length} done` : 'Nothing planned today'}${due ? ` · ${due} to review` : ''}`
       : `No plan yet: three places to start${due ? ` · ${due} to review` : ''}`
 
   return (
@@ -279,7 +279,7 @@ export default function GateHomeInk() {
     >
       <div className="ghi">
         <div className="ghi-main">
-          {today.planned && <InkLine done={done} total={today.rows.length} />}
+          {today.planned && today.rows.length > 0 && <InkLine done={done} total={today.rows.length} />}
           <TodayList rows={today.rows} planned={today.planned} onToggle={(r) => void toggle(r)} busy={busy} />
           {failed && (
             <p className="ghi-err" role="alert">

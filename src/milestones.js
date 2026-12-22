@@ -5,6 +5,8 @@
 // The ids and the old game names (achievements.title) stay as they are, since
 // the old page and saved progress use them; the new name is title_plain.
 
+const { dayOf, addDays } = require("./day");
+
 /** Plain names for the built-in achievements (ids unchanged). */
 const PLAIN_TITLES = {
   first_blood: "Solve your first problem",
@@ -56,7 +58,6 @@ async function seedMilestoneNames({ all, run }) {
   }
 }
 
-const DAY = 24 * 60 * 60 * 1000;
 /** How far back a member counts as active, for "% of members". */
 const ACTIVE_DAYS = 90;
 
@@ -69,7 +70,7 @@ const ACTIVE_DAYS = 90;
  */
 async function computeShares({ all, get }, { now = Date.now() } = {}) {
   const { notHiddenSql } = require("./members/hidden");
-  const since = new Date(now - ACTIVE_DAYS * DAY).toISOString().slice(0, 10);
+  const since = addDays(dayOf(now), -ACTIVE_DAYS);
   const activeSql = `SELECT DISTINCT username FROM daily_activity
     WHERE date >= ? AND username IS NOT NULL AND username <> '' AND ${notHiddenSql("username")}
       AND (COALESCE(problems_solved, 0) > 0 OR COALESCE(problems_attempted, 0) > 0)`;
@@ -95,7 +96,7 @@ let sharesCache = null;
 /** computeShares, cached for the day (one computation per day per server). */
 function sharesToday(db) {
   if (!sharesCache) sharesCache = require("./shared-cache").sharedCache({ name: "milestone-shares", ttlMs: 24 * 60 * 60 * 1000, max: 4 });
-  return sharesCache.get(new Date().toISOString().slice(0, 10), () => computeShares(db));
+  return sharesCache.get(dayOf(), () => computeShares(db));
 }
 
 /** A member's achievements joined with their progress (title_plain and hidden included). */

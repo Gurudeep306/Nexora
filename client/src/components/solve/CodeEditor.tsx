@@ -593,6 +593,24 @@ export function CodeEditor({
   const editorRef = useRef<Parameters<OnMount>[0] | null>(null)
   const voiceId = useId()
   const formatRef = useRef<() => void>(() => {})
+  // Esc closes whichever of the bar's panels is open, wherever the focus is (they draw a
+  // cover over the page, so until now only a click outside got back to the code).
+  const panelOpen = cheatOpen || snipOpen || settingsOpen || helpOpen
+  useEffect(() => {
+    if (!panelOpen) return
+    const onKey = (e: KeyboardEvent) => {
+      if (e.key !== 'Escape' || e.defaultPrevented) return
+      e.preventDefault()
+      e.stopPropagation()
+      setCheatOpen(false)
+      setSnipOpen(false)
+      setSettingsOpen(false)
+      setHelpOpen(false)
+    }
+    window.addEventListener('keydown', onKey, true)
+    return () => window.removeEventListener('keydown', onKey, true)
+  }, [panelOpen])
+
   useEffect(() => {
     const ed = editorRef.current
     if (!reveal || !ed) return
@@ -1004,7 +1022,7 @@ export function CodeEditor({
       {/* ── Editor header: the file, and only the tools used while writing.
             Everything else lives in "Editor settings". ── */}
       {!minimal && (
-        <div className="flex shrink-0 items-center gap-1.5 border-b border-border bg-surface px-2 py-1.5">
+        <div data-editor-bar="" className="flex shrink-0 items-center gap-1.5 border-b border-border bg-surface px-2 py-1.5">
           <span className="inline-flex min-w-0 items-center gap-1.5 rounded-md ui-solid bg-background px-2 py-1 font-mono text-[11.5px] text-foreground-dim" title={saveState === 'saving' ? 'Saving…' : savedLabel}>
             <span className={cn('size-1.5 shrink-0 rounded-full', saveState === 'saving' ? 'bg-warning' : 'bg-state-success')} aria-hidden="true" />
             <span className="truncate">{language === 'java' ? 'Main.java' : `main.${LANG_EXT[language] ?? language}`}</span>
@@ -1049,7 +1067,6 @@ export function CodeEditor({
             role="dialog"
             aria-label={`Cheat sheet for ${language}`}
             className="card-neon absolute top-11 right-2 z-50 max-h-[calc(100%-3.25rem)] w-[min(30rem,calc(100%-1rem))] overflow-y-auto overscroll-contain p-0"
-            onKeyDown={(e) => e.key === 'Escape' && setCheatOpen(false)}
           >
             <div className="sticky top-0 flex items-center border-b border-border bg-surface px-3 py-2">
               <h2 className="m-0 text-[12px] font-semibold text-foreground-dim">Cheat sheet</h2>

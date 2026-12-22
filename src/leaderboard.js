@@ -1,6 +1,6 @@
 // The redesigned leaderboard (docs/redesign/05, "Leaderboard"): one metric, one period, one scope.
 //   metric  xp | solved | lessons | days
-//   period  week | month | all      (weeks start on Monday, days are UTC like daily_activity)
+//   period  week | month | all      (weeks start on Monday, days are India's, like daily_activity: src/day.js)
 //   scope   everyone | friends      (friends: your accepted friends and you)
 // Every count comes from existing tables, each read on its own (no statement spans two stores):
 //   xp       user_stats (+ admin override) for all time, daily_activity.xp_earned for a period
@@ -11,22 +11,19 @@
 "use strict";
 
 const { all } = require("./db");
+const { dayOf, dayStart, mondayOf } = require("./day");
 const { isHiddenMember } = require("./members/hidden");
 const { offBoards } = require("./member-privacy");
 
 const METRICS = ["xp", "solved", "lessons", "days"];
 const PERIODS = ["week", "month", "all"];
 const SCOPES = ["everyone", "friends"];
-const DAY_MS = 24 * 60 * 60 * 1000;
 
-/** The first day (YYYY-MM-DD, UTC) of the period that holds `now`; null for all time. */
+/** The first day (YYYY-MM-DD, India's day) of the period that holds `now`; null for all time. */
 function periodStart(period, now = Date.now()) {
-  const d = new Date(now);
-  if (period === "week") {
-    const back = (d.getUTCDay() + 6) % 7; // Monday = 0
-    return new Date(Date.UTC(d.getUTCFullYear(), d.getUTCMonth(), d.getUTCDate()) - back * DAY_MS).toISOString().slice(0, 10);
-  }
-  if (period === "month") return new Date(Date.UTC(d.getUTCFullYear(), d.getUTCMonth(), 1)).toISOString().slice(0, 10);
+  const today = dayOf(now);
+  if (period === "week") return mondayOf(today);
+  if (period === "month") return `${today.slice(0, 7)}-01`;
   return null;
 }
 
@@ -71,7 +68,7 @@ async function totals(metric, period, now = Date.now()) {
     return out;
   }
   // lessons
-  const since = start ? Date.parse(`${start}T00:00:00Z`) : 0;
+  const since = start ? dayStart(start) : 0;
   const notes = await all(
     `SELECT username, COUNT(*) AS n FROM gate_notes_progress WHERE completed = 1${start ? " AND completed_at >= ?" : ""} GROUP BY username`,
     start ? [since] : [],

@@ -109,10 +109,10 @@ export function TestResultView({ test, questions, subjectName }: { test: GateTes
           <div className="flex flex-wrap items-center gap-3 rounded-xl ui-solid bg-bg-surface px-4 py-3">
             <Icon name="target" className="size-5 text-text-secondary" />
             <p className="min-w-0 flex-1 text-[13.5px] text-text-secondary">
-              <strong className="font-semibold text-text-primary">{wrongIds.length}</strong> question{wrongIds.length === 1 ? '' : 's'} to revisit ({r.wrong} wrong, {r.skipped} skipped). Wrong answers are already queued for review tomorrow.
+              <strong className="font-semibold text-text-primary">{wrongIds.length}</strong> question{wrongIds.length === 1 ? '' : 's'} to revisit ({r.wrong} wrong, {r.skipped} skipped).{r.wrong > 0 && ' Wrong answers are already queued for review tomorrow.'}
             </p>
             <Link to={`${GATE_ROUTES.practice}?ids=${wrongIds.join(',')}`} className="btn-primary !px-4 !py-2 !text-[13px]">
-              Retry wrong ones
+              {r.wrong === 0 ? 'Try the skipped ones' : r.skipped === 0 ? 'Retry wrong ones' : 'Retry wrong and skipped'}
             </Link>
           </div>
         )}

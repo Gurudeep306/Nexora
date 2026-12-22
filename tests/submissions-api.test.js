@@ -4,6 +4,7 @@
 const { freePort } = require('./helpers/free-port');
 const test = require('node:test');
 const assert = require('node:assert/strict');
+const { dayOf } = require('../src/day');
 const { spawn } = require('node:child_process');
 const fs = require('node:fs');
 const os = require('node:os');
@@ -99,7 +100,7 @@ test('the list is yours only, newest first, with the summary line', async () => 
   assert.equal(r.body.summary.verdicts.reduce((n, v) => n + v.count, 0), 4);
   assert.equal(r.body.summary.verdicts.find((v) => v.verdict === 'AC').count, 2);
   assert.equal(r.body.summary.last14.length, 14);
-  assert.equal(r.body.summary.last14[13].day, new Date().toISOString().slice(0, 10));
+  assert.equal(r.body.summary.last14[13].day, dayOf());
   const wa = r.body.items.find((x) => x.id === ids.a1);
   assert.deepEqual([wa.verdict, wa.failedTest, wa.passed, wa.total, wa.title], ['WA', 7, 6, 10, 'Theatre Square']);
   assert.equal((await call('GET', '/api/submissions')).status, 401);
@@ -116,7 +117,7 @@ test('filters and paging run on the server', async () => {
   const page = await f('limit=2&offset=2');
   assert.deepEqual(page.items.map((x) => x.id), [ids.a2, ids.a1]);
   assert.equal(page.total, 4);
-  const today = new Date().toISOString().slice(0, 10);
+  const today = dayOf();
   assert.equal((await f(`from=${today}&to=${today}`)).total >= 0, true);
   assert.equal((await f('from=2001-01-01&to=2001-12-31')).total, 0);
   assert.equal((await f("verdict=AC'--")).total, 4, 'a bad verdict is ignored, not injected');

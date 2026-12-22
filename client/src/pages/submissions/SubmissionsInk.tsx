@@ -226,7 +226,7 @@ export default function SubmissionsInk() {
   if (firstUse) {
     return (
       <IndexTemplate header={header}>
-        <EmptyState align="start" glyphSize={20} title="Your judged runs show here" description="Submit a solution on any problem and its verdict, time and code are kept here." action={<Button variant="secondary" render={<Link to="/problems" />}>Open a problem</Button>} />
+        <EmptyState align="start" glyphSize={20} title="Your judged runs show here" description="Submit a solution to any problem in Practice and its verdict, time and code are kept here." action={<Button variant="secondary" render={<Link to="/problems" />}>Open a problem</Button>} />
       </IndexTemplate>
     )
   }

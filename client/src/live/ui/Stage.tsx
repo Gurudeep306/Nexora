@@ -378,7 +378,7 @@ function Invite({ code, compact }: { code: string; compact: boolean }) {
         <p className="lv-invite-code" aria-label={`Room code ${code.split('').join(' ')}`} translate="no">
           {code}
         </p>
-        <button type="button" className="lv-chip-btn" onClick={() => void navigator.clipboard?.writeText(url).then(() => toast.success('Link copied', 'Send it to your group.'))}>
+        <button type="button" className="lv-chip-btn" onClick={() => void navigator.clipboard?.writeText(url).then(() => toast.done('Link copied', 'Send it to your group.'))}>
           <Copy className="size-3.5" aria-hidden="true" /> Copy the link
         </button>
         <button type="button" className="lv-chip-btn is-primary" onClick={() => window.dispatchEvent(new Event('lv:invite'))}>

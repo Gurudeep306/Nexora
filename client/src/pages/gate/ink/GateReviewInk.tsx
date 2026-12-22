@@ -6,6 +6,7 @@
   (four grades when Advanced grading is on). The last grade waits until the
   next one, so `z` can still change it. No timer and no points.
 */
+import { indiaToday } from '@/gate/examSchedule'
 import { useEffect, useMemo, useRef, useState } from 'react'
 import { Link, useSearchParams } from 'react-router-dom'
 import { Bar, BarChart, CartesianGrid, Cell, ResponsiveContainer, XAxis, YAxis } from 'recharts'
@@ -295,7 +296,7 @@ export default function GateReviewInk() {
   useEffect(() => ensureGateSync(user?.username), [user?.username])
   const [round, setRound] = useState(0)
   const res = useApi(() => loadQueue(SESSION), [round, user?.username], { cacheKey: undefined, skip: !user })
-  const [today] = useState(() => iso(Date.now()))
+  const [today] = useState(() => indiaToday())
   const [finished, setFinished] = useState<{ reviewed: number; forgotten: number } | null>(null)
   const d = res.data
   const ids = useMemo(() => d?.due ?? [], [d])

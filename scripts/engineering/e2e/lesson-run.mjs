@@ -136,27 +136,43 @@ const freePort = () =>
     })
   })
 
+/** Starts the server on a free port. A port can be taken between asking for it
+ *  and listening on it (an outgoing connection gets its number from the same
+ *  range), so a clash asks for another port instead of failing the run. */
+async function startServer(env) {
+  for (let tries = 1; ; tries++) {
+    const port = await freePort()
+    const child = spawn(process.execPath, ['src/server.js'], { cwd: ROOT, env: { ...env, PORT: String(port) }, stdio: ['ignore', 'pipe', 'pipe'] })
+    let log = ''
+    // Its own word that it listens: a health answer alone may come from another server on that port.
+    let listening = false
+    child.stdout.on('data', (d) => (listening ||= /running on/.test(String(d))))
+    child.stderr.on('data', (d) => (log = (log + d).slice(-4000)))
+    const base = `http://127.0.0.1:${port}`
+    const clash = () => /EADDRINUSE/.test(log)
+    let up = false
+    for (let i = 0; i <= 120 && child.exitCode === null && !clash(); i++) {
+      try {
+        if (listening && (await fetch(`${base}/api/health`)).ok) {
+          up = true
+          break
+        }
+      } catch {}
+      await new Promise((r) => setTimeout(r, 500))
+    }
+    if (up) return { child, base }
+    child.kill()
+    if (!clash() || tries >= 5) throw new Error(`the server did not start:\n${log}`)
+    console.log(`Port ${port} was taken before the server could use it: trying another.`)
+  }
+}
+
 async function serve() {
   if (!existsSync(join(ROOT, 'client/dist/index.html'))) throw new Error('build the client first: cd client && npx vite build')
-  const port = await freePort()
   const dir = mkdtempSync(join(tmpdir(), 'eng-e2e-'))
   const user = 'rigowner'
   const password = `rig-${Math.random().toString(36).slice(2)}-${Date.now()}`
-  const child = spawn(process.execPath, ['src/server.js'], {
-    cwd: ROOT,
-    env: { ...process.env, PORT: String(port), DB_PATH: join(dir, 'e2e.db'), OWNER_USERNAME: user, DISABLE_PUPPETEER: '1', DISABLE_SCRAPER: '1', STATEMENT_BACKFILL: '0' },
-    stdio: ['ignore', 'ignore', 'pipe'],
-  })
-  let log = ''
-  child.stderr.on('data', (d) => (log = (log + d).slice(-4000)))
-  const base = `http://127.0.0.1:${port}`
-  for (let i = 0; ; i++) {
-    try {
-      if ((await fetch(`${base}/api/health`)).ok) break
-    } catch {}
-    if (i > 120) throw new Error(`the server did not start:\n${log}`)
-    await new Promise((r) => setTimeout(r, 500))
-  }
+  const { child, base } = await startServer({ ...process.env, DB_PATH: join(dir, 'e2e.db'), OWNER_USERNAME: user, DISABLE_PUPPETEER: '1', DISABLE_SCRAPER: '1', STATEMENT_BACKFILL: '0' })
   const r = await fetch(`${base}/api/user/register`, { method: 'POST', headers: { 'Content-Type': 'application/json', Origin: base }, body: JSON.stringify({ username: user, password }) })
   if (!r.ok) throw new Error(`could not make the runner's staff account: ${r.status} ${await r.text()}`)
   return {

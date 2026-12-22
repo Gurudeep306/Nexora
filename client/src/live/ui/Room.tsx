@@ -157,7 +157,7 @@ function useRecorder(session: LiveSession, s: LiveState) {
         setOn(false)
         session.setRecording(false)
         rec.current = null
-        toast.success('Recording saved', 'It is in your downloads.')
+        toast.done('Recording saved', 'It is in your downloads.')
       }
       display.getVideoTracks()[0].addEventListener('ended', stop)
       mr.start(1000)
@@ -232,7 +232,7 @@ export function Room({ session, s, onLeft }: { session: LiveSession; s: LiveStat
     window.addEventListener('lv:invite', open)
     return () => window.removeEventListener('lv:invite', open)
   }, [])
-  const copyLink = () => void navigator.clipboard?.writeText(`${window.location.origin}/live/${session.code}`).then(() => toast.success('Link copied', 'Anyone signed in with the link can ask to join.'))
+  const copyLink = () => void navigator.clipboard?.writeText(`${window.location.origin}/live/${session.code}`).then(() => toast.done('Link copied', 'Anyone signed in with the link can ask to join.'))
   const leave = () => {
     session.leave()
     onLeft()

@@ -260,7 +260,7 @@ export function ForwardDialog({ message, onClose, conversations, me, people }: {
               setBusy(true)
               try {
                 await api.post(`/api/chat/messages/${message.id}/forward`, { conversationIds: picked })
-                toast.success(picked.length === 1 ? 'Forwarded' : `Forwarded to ${picked.length} conversations`)
+                toast.done(picked.length === 1 ? 'Forwarded' : `Forwarded to ${picked.length} conversations`)
                 setPicked([])
                 onClose()
               } catch (e) {
@@ -294,7 +294,7 @@ export function ReportDialog({ message, onClose }: { message: Message | null; on
           if (!message || !reason) return
           try {
             const r = await api.post<{ duplicate: boolean }>(`/api/chat/messages/${message.id}/report`, { reason, details })
-            toast.success(r.duplicate ? 'You already reported it' : 'Reported. Thank you.')
+            toast.done(r.duplicate ? 'You already reported it' : 'Reported. Thank you.')
             setReason('')
             setDetails('')
             onClose()
@@ -482,7 +482,7 @@ export function InfoBody({
   const act = async (fn: () => Promise<unknown>, ok?: string) => {
     try {
       await fn()
-      if (ok) toast.success(ok)
+      if (ok) toast.done(ok)
       onChanged()
     } catch (e) {
       toast.error(err(e, 'Could not do that'))
