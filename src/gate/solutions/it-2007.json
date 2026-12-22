@@ -5334,7 +5334,7 @@
       "verification": "A is complete and deterministic (two outgoing edges per state) and its final states are closed under both symbols."
     },
     "it-2007-cs-73": {
-      "approach": "Split every string of R at its first aa or bb: the part before it alternates, so it is a(ba)* or b(ab)*; the repeated pair then follows, and anything after.",
+      "approach": "Split every string of R at its first aa or bb: the part before it alternates, so it is a(ba)\\* or b(ab)\\*; the repeated pair then follows, and anything after.",
       "concepts": [
         "Regular expression equivalence"
       ],
@@ -5368,7 +5368,7 @@
         {
           "option": "B",
           "correct": false,
-          "reason": "Equals (a+b)*, accepting even ε."
+          "reason": "Equals (a+b)\\*, accepting even ε."
         },
         {
           "option": "C",
@@ -5382,7 +5382,7 @@
         }
       ],
       "pitfalls": [
-        "Forgetting that a(ba)* may be followed by bb, giving the term a(ba)*bb."
+        "Forgetting that a(ba)\\* may be followed by bb, giving the term a(ba)\\*bb."
       ],
       "verification": "abaa = a(ba)·a, ababb = a(ba)·bb, baa = b·aa all match C; ab, aba match neither part."
     },

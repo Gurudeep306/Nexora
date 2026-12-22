@@ -3770,12 +3770,12 @@
         {
           "option": "C",
           "correct": true,
-          "reason": "Equivalent to A by the identity (a*b*)* = (a + b)*."
+          "reason": "Equivalent to A by the identity (a\\*b\\*)\\* = (a + b)\\*."
         },
         {
           "option": "D",
           "correct": false,
-          "reason": "Generates 11100 (= 28), which is not a multiple of 3; after \"11\" the DFA is back at state 0, so (1+00)* and the closing 00 are wrong there."
+          "reason": "Generates 11100 (= 28), which is not a multiple of 3; after \"11\" the DFA is back at state 0, so (1+00)\\* and the closing 00 are wrong there."
         }
       ],
       "pitfalls": [

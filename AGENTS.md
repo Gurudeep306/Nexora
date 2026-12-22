@@ -753,7 +753,7 @@ from a range, since test files run in parallel and a clash fails the run.
   point, not a notes-style course: every topic is taught by its categories of problems, each with one
   animated figure. Every chapter meets `docs/gate/toc/BENCHMARK.md`, partly measured by
   `node scripts/gate-notes/toc-benchmark.mjs` (also a test). Automata are drawn with `:::machine`
-  (`docs/ui/automata.md`); answers and state counts are worked out by `_checks/toc/`, never typed.
+  (`docs/ui/automata.md`), regular expressions and linear grammars with `:::regex` (`docs/ui/regex-figures.md`); answers and state counts are worked out by `_checks/toc/`, never typed.
   Job book, the split into parallel parts and the shared-file rules: `docs/gate/notes-pipeline/toc.md`;
   every category and its past questions: `docs/gate/toc/OUTLINE.md`.
 - In TypeScript template strings, escape math backslashes (`\\infty`).

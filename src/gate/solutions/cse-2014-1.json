@@ -2617,11 +2617,11 @@
           }
         },
         {
-          "title": "Check I: 0*1(1+00*1)*",
+          "title": "Check I: 0\\*1(1+00\\*1)\\*",
           "body": "$0^*1$ reads up to the first 1. After that the remainder of a string ending in 1 splits into blocks, each block being a lone $1$ or a run of zeros followed by 1, i.e. $00^*1$. So $0^*1(1+00^*1)^*$ generates exactly the strings ending in 1. **I is correct.**"
         },
         {
-          "title": "Check II: 0*1*1+11*0*1",
+          "title": "Check II: 0\\*1\\*1+11\\*0\\*1",
           "body": "Every string of $0^*1^*1$ or $11^*0^*1$ ends in 1, but the string $10101$ (ends in 1, accepted by the DFA) has the shape 1-0-1-0-1, which fits neither $0^*1^*1$ (no 0 after a 1) nor $11^*0^*1$ (only one 0-run). Even $0101$ is missed. **II is wrong.**",
           "scene": {
             "caption": "Trace 10101: it ends in the accepting state, but II cannot generate it.",
@@ -2678,7 +2678,7 @@
       "pitfalls": [
         "Checking only that each expression generates strings ending in 1 (soundness) and forgetting completeness — II is sound but incomplete."
       ],
-      "verification": "Traced 0101 and 10101 through the DFA (both accepted) and confirmed neither matches either branch of II, while both match I as 0*1 · (00*1) · (00*1) style splits.",
+      "verification": "Traced 0101 and 10101 through the DFA (both accepted) and confirmed neither matches either branch of II, while both match I as 0\\*1 · (00\\*1) · (00\\*1) style splits.",
       "animation": {
         "kind": "automaton",
         "states": [

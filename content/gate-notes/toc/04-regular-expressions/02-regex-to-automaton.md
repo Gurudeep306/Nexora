@@ -17,8 +17,8 @@ sources:
 updated: "2026-12-22"
 ---
 
-Every regular expression can be turned into an NFA by a rule you can do half asleep: one small machine
-for each symbol, and a fixed way to join machines for each operator. GATE then asks the reverse: which
+Every regular expression can be turned into an NFA by a fixed rule: one small machine for each symbol,
+and one way to join machines for each operator. GATE then asks the reverse: which
 drawn machine fits this expression?
 
 ## Thompson's construction

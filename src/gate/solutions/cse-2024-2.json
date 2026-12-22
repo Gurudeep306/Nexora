@@ -4480,7 +4480,7 @@
           }
         },
         {
-          "title": "Upper branch: (00)* and 0(00)*(11)*",
+          "title": "Upper branch: (00)\\* and 0(00)\\*(11)\\*",
           "body": "Between 2 and 3 every $0$ toggles the state: after an **even** number of 0s we are in 2 (accept), after an **odd** number in 3, whose $\\epsilon$-move reaches 5 (accept). From 5, $1$ goes to 4 and $1$ returns to 5, so 5 accepts after any $(11)^*$.\n\nUpper branch: $(00)^* \\;+\\; 0(00)^*(11)^*$. (After even 0s we sit in 2, which has no 1-move.)",
           "scene": {
             "current": [
@@ -4506,7 +4506,7 @@
           }
         },
         {
-          "title": "Lower branch: 1(11)*",
+          "title": "Lower branch: 1(11)\\*",
           "body": "From 4, $1$ reaches 5 (accept), and every further $11$ goes $5 \\to 4 \\to 5$. Lower branch: $1(11)^*$ — an **odd** number of 1s and no 0s.",
           "scene": {
             "current": [
