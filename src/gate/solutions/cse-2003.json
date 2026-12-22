@@ -113,12 +113,20 @@
       ],
       "steps": [
         {
-          "title": "Intersection",
-          "body": "$P(A \\cap B) = P(B) - P(B \\cap A^c)$ and $P(B\\cap A^c) \\le P(A^c) = 1 - 1 = 0$, so $P(A\\cap B) = P(B) = \\frac12$."
+          "title": "A is certain",
+          "body": "$P(A) = 1$, so whenever $B$ happens, $A$ happens too: $P(A \\cap B) = P(B) = \\frac12$."
         },
         {
-          "title": "Both conditionals",
-          "body": "$$P(A\\mid B) = \\frac{P(A\\cap B)}{P(B)} = \\frac{1/2}{1/2} = 1, \\qquad P(B\\mid A) = \\frac{P(A\\cap B)}{P(A)} = \\frac{1/2}{1} = \\frac12$$"
+          "title": "First value",
+          "body": "$P(A \\mid B) = \\dfrac{1/2}{1/2} = 1$."
+        },
+        {
+          "title": "Second value",
+          "body": "$P(B \\mid A) = \\dfrac{1/2}{1} = \\dfrac12$. Knowing that a certain event happened tells us nothing new."
+        },
+        {
+          "title": "Answer",
+          "body": "$1, \\frac12$: option (D)."
         }
       ],
       "answer": {
@@ -160,12 +168,16 @@
       ],
       "steps": [
         {
-          "title": "Bijection with subsets",
-          "body": "Any 3-element subset of A, written in ascending order, is a valid C; the remaining 5 in ascending order form B, and merging gives A back. Conversely every valid pair defines such a subset."
+          "title": "What decides the pair",
+          "body": "Choose which $3$ of the $8$ numbers go to $C$. The others go to $B$."
+        },
+        {
+          "title": "Order",
+          "body": "Both must be sorted, so once the numbers are chosen, the sequences are fixed. Merging always gives $A$ back."
         },
         {
           "title": "Count",
-          "body": "$$\\binom{8}{3} = \\frac{8\\cdot7\\cdot6}{3\\cdot2\\cdot1} = 56$$"
+          "body": "$\\binom83 = \\dfrac{8 \\times 7 \\times 6}{6} = 56$, option (C)."
         }
       ],
       "answer": {
@@ -206,12 +218,16 @@
       ],
       "steps": [
         {
-          "title": "Options per couple",
-          "body": "A husband cannot come alone. Allowed: nobody, wife only, both — **3** options (husband-only is forbidden)."
+          "title": "Look at one couple",
+          "body": "A husband comes only with his wife. So the possible cases are: nobody comes, only the wife comes, or both come. That is $3$ cases."
         },
         {
           "title": "All couples",
-          "body": "Couples are independent, so the number of gatherings is $3 \\cdot 3 \\cdots 3 = 3^n$."
+          "body": "Each couple decides separately, so multiply: $3 \\times 3 \\times \\dots \\times 3 = 3^n$, option (B)."
+        },
+        {
+          "title": "Check",
+          "body": "For $n = 1$ the gatherings are {}, {wife}, {wife, husband}: $3$."
         }
       ],
       "answer": {
@@ -253,12 +269,20 @@
       ],
       "steps": [
         {
-          "title": "Split by root",
-          "body": "With the $k$-th smallest as root, keys $1..k-1$ form the left BST ($T(k-1)$ shapes) and keys $k+1..n$ form the right BST — that is $n - k$ keys, $T(n-k)$ shapes."
+          "title": "Choose the root",
+          "body": "Let the $k$-th smallest element be the root."
         },
         {
-          "title": "Recurrence",
-          "body": "$$T(n) = \\sum_{k=1}^{n} T(k-1)\\,T(n-k), \\quad T(0) = 1$$ so $x = n - k$."
+          "title": "Left side",
+          "body": "It gets the $k - 1$ smaller elements: $T(k - 1)$ trees."
+        },
+        {
+          "title": "Right side",
+          "body": "It gets the larger elements. There are $n - k$ of them: $T(n - k)$ trees."
+        },
+        {
+          "title": "Answer",
+          "body": "$x = n - k$, option (B). Check: $(k - 1) + 1 + (n - k) = n$."
         }
       ],
       "answer": {
@@ -300,12 +324,20 @@
       ],
       "steps": [
         {
-          "title": "Axioms that hold",
-          "body": "Closure and associativity hold; the empty string $\\varepsilon$ is a two-sided identity ($w\\varepsilon = \\varepsilon w = w$)."
+          "title": "What a group needs",
+          "body": "Closure, associativity, an identity and an inverse for each element."
         },
         {
-          "title": "Inverse fails",
-          "body": "For $w = 0$, no $v$ gives $0v = \\varepsilon$ because concatenation never shortens a string ($|0v| \\ge 1$). So it is a monoid, **not a group**."
+          "title": "What holds",
+          "body": "Joining two strings gives a string. The order of joining does not matter for the result. The empty string is the identity on both sides, so (C) is wrong."
+        },
+        {
+          "title": "What fails",
+          "body": "$0$ has no inverse: joining something to it never gives the empty string, because strings do not get shorter."
+        },
+        {
+          "title": "Answer",
+          "body": "It is not a group: option (A). Without the empty string even the identity is lost, so (D) is wrong."
         }
       ],
       "answer": {
@@ -347,12 +379,16 @@
       ],
       "steps": [
         {
-          "title": "Lower bound",
-          "body": "If the removed vertex is isolated, its component disappears: $k - 1$ components. Removing a vertex never merges components, so fewer is impossible."
+          "title": "Fewest components",
+          "body": "If the removed vertex stood alone, its component disappears: $k - 1$. It cannot be less, because removing a vertex never joins components."
         },
         {
-          "title": "Upper bound",
-          "body": "Only $n - 1$ vertices remain, so at most $n - 1$ components. This is reached e.g. by removing the centre of a star $K_{1,n-1}$ ($k = 1$), leaving $n - 1$ isolated vertices."
+          "title": "Most components",
+          "body": "$n - 1$ vertices are left, so there are at most $n - 1$ components. This happens when we remove the centre of a star."
+        },
+        {
+          "title": "Answer",
+          "body": "Between $k - 1$ and $n - 1$: option (C)."
         }
       ],
       "answer": {
@@ -448,12 +484,20 @@
       ],
       "steps": [
         {
-          "title": "Classify",
-          "body": "- I: RAW dependence between consecutive instructions → **data hazard**.\n- II: the next instruction to fetch is unknown until the branch resolves → **control hazard**.\n- III: two instructions need the single ALU in the same cycle → **structural hazard**."
+          "title": "I",
+          "body": "The second instruction needs a result that may not be ready yet: a **data** hazard."
         },
         {
-          "title": "Conclusion",
-          "body": "All three can cause a hazard."
+          "title": "II",
+          "body": "We do not know which instruction comes next until the jump is decided: a **control** hazard."
+        },
+        {
+          "title": "III",
+          "body": "Two instructions want the only ALU in the same cycle: a **structural** hazard."
+        },
+        {
+          "title": "Answer",
+          "body": "All three: option (D)."
         }
       ],
       "answer": {
@@ -663,12 +707,20 @@
       ],
       "steps": [
         {
-          "title": "Both cases",
-          "body": "If $P = NP$, $L = (0+1)^*$, decided by a TM that always accepts. Otherwise $L = \\phi$, decided by a TM that always rejects."
+          "title": "What recursive means",
+          "body": "There **exists** a Turing machine that always stops with the right answer. We do not need to know which one."
         },
         {
-          "title": "Conclusion",
-          "body": "In either case a decider exists, so $L$ is recursive — even though we do not know *which* decider is the right one."
+          "title": "If P = NP",
+          "body": "$L$ is every string. A machine that always says yes decides it."
+        },
+        {
+          "title": "If P ≠ NP",
+          "body": "$L$ is empty. A machine that always says no decides it."
+        },
+        {
+          "title": "Answer",
+          "body": "One of the two machines is right, so $L$ is recursive: option (A). Option (D) mixes up \"it exists\" with \"we know it\"."
         }
       ],
       "answer": {
@@ -809,12 +861,20 @@
       ],
       "steps": [
         {
-          "title": "Why the transformations are not enough",
-          "body": "An ambiguous grammar is never LL(1), and some context-free languages (e.g. inherently ambiguous ones, or $\\{a^n b^n\\} \\cup \\{a^n c^n\\}$) have **no** LL(1) grammar at all. No transformation can produce one."
+          "title": "What the two changes do",
+          "body": "Removing left recursion and left factoring take away two common reasons why a grammar is not LL(1)."
         },
         {
-          "title": "Conclusion",
-          "body": "None of (A)–(C) suffices for an arbitrary CFG."
+          "title": "Other reasons remain",
+          "body": "The grammar may still be ambiguous, and an ambiguous grammar is never LL(1)."
+        },
+        {
+          "title": "No LL(1) grammar at all",
+          "body": "Some context-free languages have none, whatever we change. An example is a language for which every grammar is ambiguous."
+        },
+        {
+          "title": "Answer",
+          "body": "None of these is enough for an arbitrary grammar: option (D)."
         }
       ],
       "answer": {
@@ -857,12 +917,16 @@
       ],
       "steps": [
         {
-          "title": "Same cores",
-          "body": "SLR states = canonical LR(0) item sets. Merging canonical LR(1) states with equal cores yields one LALR state per LR(0) item set."
+          "title": "States of an SLR parser",
+          "body": "They are the sets of LR(0) items."
         },
         {
-          "title": "Result",
-          "body": "Only the lookaheads differ, so $n_1 = n_2$ always."
+          "title": "States of an LALR parser",
+          "body": "Build the canonical LR(1) sets and merge those with the same core (the same items without lookaheads). What is left is one state for each set of LR(0) items."
+        },
+        {
+          "title": "Compare",
+          "body": "Both parsers have the same states; only the lookaheads used for reductions differ. So $n_1 = n_2$ always: option (B)."
         }
       ],
       "answer": {
@@ -951,12 +1015,20 @@
       ],
       "steps": [
         {
-          "title": "Key fact",
-          "body": "In-order = left subtree, root, right subtree. By the BST property every left key < root < every right key, so by induction the output is sorted."
+          "title": "Rule of in-order",
+          "body": "Visit the left subtree, then the root, then the right subtree."
         },
         {
-          "title": "Apply",
-          "body": "Sorted order of $\\{7,5,1,8,3,6,0,9,4,2\\}$ is $0\\,1\\,2\\,3\\,4\\,5\\,6\\,7\\,8\\,9$."
+          "title": "Rule of a search tree",
+          "body": "Everything on the left is smaller than the root and everything on the right is larger."
+        },
+        {
+          "title": "Together",
+          "body": "In-order always gives the keys in increasing order, whatever the shape of the tree. There is no need to draw it."
+        },
+        {
+          "title": "Answer",
+          "body": "$0\\,1\\,2\\,3\\,4\\,5\\,6\\,7\\,8\\,9$, option (C)."
         }
       ],
       "answer": {
@@ -1488,12 +1560,20 @@
       ],
       "steps": [
         {
-          "title": "Number of entries",
-          "body": "Pages $= \\dfrac{2^{32}}{2^{10}} = 2^{22} \\approx 4\\text{ M}$ entries."
+          "title": "Number of pages",
+          "body": "$\\dfrac{2^{32}}{2^{10}} = 2^{22}$, about $4$ million. A one-level table needs an entry for each of them."
         },
         {
-          "title": "Table size",
-          "body": "At 4 bytes per entry: $2^{22}\\times 4 = 2^{24}$ B $= 16$ MB **per process**, mostly for unused pages. That memory overhead is why multi-level (or inverted/hashed) tables are used."
+          "title": "Size of the table",
+          "body": "With $4$ bytes per entry it takes $2^{24}$ bytes $= 16$ MB for **each** process, even if the process is small."
+        },
+        {
+          "title": "Answer",
+          "body": "The memory overhead: option (C)."
+        },
+        {
+          "title": "The others",
+          "body": "Paging has no external fragmentation, small pages waste little inside, and a one-level table is quick to use."
         }
       ],
       "answer": {
@@ -1681,12 +1761,24 @@
       ],
       "steps": [
         {
-          "title": "Map the clauses",
-          "body": "`from r1, …, rm` → $r_1 \\times r_2 \\times \\cdots \\times r_m$; `where P` → $\\sigma_P$; `select distinct a1,…,an` → $\\Pi_{a_1,\\ldots,a_n}$ (set semantics, so DISTINCT matches)."
+          "title": "from",
+          "body": "`from r1, ..., rm` takes every combination of rows: the cross product $r_1 \\times \\dots \\times r_m$."
         },
         {
-          "title": "Result",
-          "body": "$$\\Pi_{a_1,\\ldots,a_n}\\,\\sigma_P\\,(r_1\\times r_2\\times\\cdots\\times r_m)$$ — option (A)."
+          "title": "where",
+          "body": "Keep the combinations for which $P$ holds: $\\sigma_P$."
+        },
+        {
+          "title": "select distinct",
+          "body": "Keep the named columns, without duplicates: $\\Pi_{a_1, \\dots, a_n}$."
+        },
+        {
+          "title": "Answer",
+          "body": "Option (A)."
+        },
+        {
+          "title": "Why not (B)",
+          "body": "A natural join compares columns with the same name by itself. SQL does that only if the `where` part says so."
         }
       ],
       "answer": {
@@ -1893,12 +1985,20 @@
       ],
       "steps": [
         {
-          "title": "Remove the lower bound",
-          "body": "Put $k$ balls in each of the $n$ bags: $kn$ balls used (possible since $m\\ge kn$). Remaining balls: $m-kn$, with no restriction."
+          "title": "Give each bag its k balls first",
+          "body": "This uses $kn$ balls. It is possible because $m \\ge kn$. Now $m - kn$ balls are left, with no condition."
         },
         {
-          "title": "Stars and bars",
-          "body": "Distributing $r=m-kn$ identical balls into $n$ distinct bags: $\\dbinom{r+n-1}{n-1} = \\dbinom{m-kn+n-1}{n-1}$."
+          "title": "Share out the rest",
+          "body": "$r$ identical balls go into $n$ distinct bags in $\\binom{r + n - 1}{n - 1}$ ways (stars and bars)."
+        },
+        {
+          "title": "Answer",
+          "body": "With $r = m - kn$: $\\binom{m - kn + n - 1}{n - 1}$, option (B)."
+        },
+        {
+          "title": "Check",
+          "body": "For $m = kn$ there is one way, and the formula gives $\\binom{n-1}{n-1} = 1$."
         }
       ],
       "answer": {
@@ -1996,12 +2096,20 @@
       ],
       "steps": [
         {
-          "title": "Count",
-          "body": "Number of perfect matchings of $K_{2n}$ is $(2n-1)!! = (2n-1)(2n-3)\\cdots1$. For 6 vertices: $5\\times3\\times1 = 15$."
+          "title": "What is counted",
+          "body": "A perfect matching splits the $6$ vertices into $3$ pairs."
         },
         {
-          "title": "Cross-check",
-          "body": "$\\dfrac{6!}{2^3\\cdot 3!} = \\dfrac{720}{48} = 15$ (divide by order within pairs and order of pairs)."
+          "title": "Build it step by step",
+          "body": "The first vertex can be paired with any of $5$ others. Take the next free vertex: it has $3$ choices. The last two are then a pair: $1$ choice."
+        },
+        {
+          "title": "Multiply",
+          "body": "$5 \\times 3 \\times 1 = 15$, option (A)."
+        },
+        {
+          "title": "Check",
+          "body": "$\\dfrac{6!}{2^3 \\cdot 3!} = \\dfrac{720}{48} = 15$, removing the order inside the pairs and the order of the pairs."
         }
       ],
       "answer": {
@@ -2044,12 +2152,20 @@
       ],
       "steps": [
         {
-          "title": "Compute g(h(D))",
-          "body": "$h(D)=f^{-1}(D)=\\{x\\in A: f(x)\\in D\\}$. Then $g(h(D))=\\{f(x): f(x)\\in D\\}=D\\cap f(A)\\subseteq D$."
+          "title": "Say it in words",
+          "body": "$g$ gives the images of a set. $h$ gives all elements of $A$ whose image lies in $D$."
         },
         {
-          "title": "Why not equality",
-          "body": "If some $d\\in D$ is not in the range of $f$, it is lost: e.g. $A=\\{1\\}$, $B=\\{p,q\\}$, $f(1)=p$, $D=\\{q\\}$ gives $g(h(D))=\\varnothing\\subsetneq D$."
+          "title": "Combine",
+          "body": "$h(D)$ holds only elements whose image is in $D$. Taking their images brings us back into $D$. So $g(h(D)) \\subseteq D$: option (A)."
+        },
+        {
+          "title": "Why not equal",
+          "body": "An element of $D$ that is nobody's image gets lost. Take $A = \\{1\\}$, $B = \\{p, q\\}$, $f(1) = p$, $D = \\{q\\}$: the result is empty. So (B) can fail."
+        },
+        {
+          "title": "The other two",
+          "body": "With $D = \\{p\\}$ the result is $\\{p\\}$, so (C) fails. And the result never leaves $D$, so (D) is always false."
         }
       ],
       "answer": {
@@ -2196,12 +2312,16 @@
       ],
       "steps": [
         {
-          "title": "Degree sum bound",
-          "body": "$\\sum_v \\deg(v)=2|E|\\le 6|V|-12 < 6|V|$."
+          "title": "Turn edges into degrees",
+          "body": "The degrees add up to twice the number of edges: $\\sum \\deg(v) = 2|E| \\le 2(3|V| - 6) = 6|V| - 12$."
+        },
+        {
+          "title": "Suppose every degree is at least 6",
+          "body": "Then the sum would be at least $6|V|$, which is more than $6|V| - 12$. That is impossible."
         },
         {
           "title": "Conclude",
-          "body": "If min-degree were $\\ge 6$, the sum would be $\\ge 6|V|$ — contradiction. So min-degree $\\le 5$; it cannot be 6."
+          "body": "Some vertex has degree at most $5$, so the minimum degree cannot be $6$: option (D). This bound on edges is the one planar graphs satisfy."
         }
       ],
       "answer": {
@@ -3391,11 +3511,15 @@
       "steps": [
         {
           "title": "LL(1) test",
-          "body": "$S$ has a single production. For $C\\to cC\\mid d$: FIRST($cC$) $=\\{c\\}$, FIRST($d$) $=\\{d\\}$, disjoint, and neither derives $\\varepsilon$, so no FOLLOW check is needed. The grammar is LL(1)."
+          "body": "$S$ has only one rule. The two rules for $C$ start with $c$ and with $d$. They are different, so the next symbol always tells which one to use."
         },
         {
-          "title": "Consequence",
-          "body": "Every LL(1) grammar is also LR(1); this one is SLR(1) and LALR(1) as well. Options B–D all assert \"but not …\", which are false."
+          "title": "Answer",
+          "body": "It is LL(1): option (A)."
+        },
+        {
+          "title": "The others",
+          "body": "They all say \"but not ...\" about a smaller class. An LL(1) grammar like this one is also SLR(1), LALR(1) and LR(1)."
         }
       ],
       "answer": {
@@ -3437,15 +3561,19 @@
       ],
       "steps": [
         {
-          "title": "Parse 9 + 5 + 2",
-          "body": "$S\\to TR$: $T\\to$ num prints **9**. $R\\to +T\\{\\text{print}(+)\\}R$: $T$ prints **5**, then **+** is printed. The inner $R\\to +T\\{\\text{print}(+)\\}R$: $T$ prints **2**, then **+**. Last $R\\to\\varepsilon$.",
+          "title": "Follow the first part",
+          "body": "$S \\to T\\,R$. $T$ reads $9$ and prints **9**.",
           "scene": {
             "reveal": 12
           }
         },
         {
-          "title": "Output",
-          "body": "Printed sequence: 9 5 + 2 + (the postfix form of $(9+5)+2$).",
+          "title": "First plus",
+          "body": "$R \\to +\\,T\\,\\{print\\ +\\}\\,R$. $T$ reads $5$ and prints **5**, and only then the **+** is printed."
+        },
+        {
+          "title": "Second plus",
+          "body": "The inner $R$ does the same: it prints **2** and then **+**. The last $R$ becomes $\\varepsilon$.",
           "scene": {
             "hl": [
               {
@@ -3454,6 +3582,10 @@
               }
             ]
           }
+        },
+        {
+          "title": "Answer",
+          "body": "9 5 + 2 +, option (B). This is the postfix form of $(9 + 5) + 2$."
         }
       ],
       "answer": {
@@ -3538,12 +3670,20 @@
       ],
       "steps": [
         {
-          "title": "Leaves",
-          "body": "$E_1\\to$ id gives $E_1.place=Y$; $E_2\\to$ id gives $E_2.place=Z$. No code, no temporaries."
+          "title": "The two names",
+          "body": "$E \\to id$ only passes the name upwards: one $E$ has the place `Y` and the other has `Z`. No code is made and no temporary is used."
         },
         {
-          "title": "Addition and assignment",
-          "body": "$E\\to E_1+E_2$: $t_1$ = newtemp(); gen($t_1 = Y + Z$); $E.place=t_1$. Then $S\\to$ id $:=E$ emits $X = t_1$.\n\nCode: $t_1 = Y+Z;\\ X = t_1$."
+          "title": "The addition",
+          "body": "$E \\to E_1 + E_2$ makes a new temporary $t_1$ and writes the code `t1 = Y + Z`. The place of this $E$ is $t_1$."
+        },
+        {
+          "title": "The assignment",
+          "body": "$S \\to id := E$ writes `X = t1`."
+        },
+        {
+          "title": "Answer",
+          "body": "$t_1 = Y + Z;\\ X = t_1$: option (B). The copy at the end cannot be avoided, because the addition does not know the name `X`."
         }
       ],
       "answer": {
@@ -3586,11 +3726,15 @@
       "steps": [
         {
           "title": "Set up",
-          "body": "$P(T\\le t)=\\int_0^t f_1(x)\\,P(T_2\\le t-x)\\,dx$ (condition on $T_1=x$)."
+          "body": "The modules run one after the other, so the total time is $T = T_1 + T_2$."
         },
         {
-          "title": "Differentiate",
-          "body": "$f_T(t)=\\int_0^t f_1(x)\\,f_2(t-x)\\,dx$ — the convolution, with limits $0$ to $t$ because times are non-negative."
+          "title": "Fix the first time",
+          "body": "If the first module takes $x$, the second must take $t - x$ to finish at time $t$. The density of this is $f_1(x) f_2(t - x)$."
+        },
+        {
+          "title": "Add over all x",
+          "body": "$x$ can be anything from $0$ to $t$, since times are not negative: $$f_T(t) = \\int_0^t f_1(x) f_2(t - x)\\,dx$$ This is option (C), the convolution of the two densities."
         }
       ],
       "answer": {
@@ -3633,12 +3777,20 @@
       ],
       "steps": [
         {
-          "title": "One pair",
-          "body": "For positions $i<j$, swapping the two values maps permutations with $a_i>a_j$ one-to-one onto those with $a_i<a_j$, so $P(a_i>a_j)=\\tfrac12$."
+          "title": "One pair of positions",
+          "body": "In a random order the two elements are equally likely to stand either way. So a pair is an inversion with probability $\\frac12$."
         },
         {
-          "title": "Sum",
-          "body": "$E[\\text{inversions}]=\\binom{n}{2}\\cdot\\tfrac12=\\dfrac{n(n-1)}{2}\\cdot\\dfrac12=\\dfrac{n(n-1)}{4}$."
+          "title": "Number of pairs",
+          "body": "$\\binom n2 = \\dfrac{n(n-1)}{2}$."
+        },
+        {
+          "title": "Add the expectations",
+          "body": "$\\dfrac{n(n-1)}{2} \\times \\dfrac12 = \\dfrac{n(n-1)}{4}$, option (B). Expectations can be added even though the pairs are not independent."
+        },
+        {
+          "title": "Check",
+          "body": "$n = 2$: the two orders have $0$ and $1$ inversions, a mean of $\\frac12$. The formula gives $\\frac{2 \\times 1}{4} = \\frac12$."
         }
       ],
       "answer": {
@@ -3680,12 +3832,20 @@
       ],
       "steps": [
         {
-          "title": "Cost model",
-          "body": "Inserting $a_j$ shifts it past exactly the earlier elements greater than it, i.e. the inversions ending at $j$. Total shifts $=I$; plus one comparison per element, $n-1$."
+          "title": "What insertion sort does",
+          "body": "Each shift moves an element past one larger element. That removes exactly one inversion."
         },
         {
-          "title": "Bound",
-          "body": "Time $=\\Theta(n+I)\\le\\Theta(n+n)=\\Theta(n)$, and it is at least $n-1$ comparisons, so the worst case is $\\Theta(n)$."
+          "title": "Cost",
+          "body": "The number of inversions plus one comparison for each element: about $I + n$."
+        },
+        {
+          "title": "Here",
+          "body": "$I \\le n$, so the time is at most about $2n$. It cannot be less than $n - 1$ comparisons."
+        },
+        {
+          "title": "Answer",
+          "body": "$\\Theta(n)$: option (D). Insertion sort is very good for lists that are nearly sorted."
         }
       ],
       "answer": {
@@ -3728,12 +3888,16 @@
       ],
       "steps": [
         {
-          "title": "Balanced BST",
-          "body": "Delete-min: walk to the leftmost node and delete, $O(\\log n)$. Insert-if-absent: search $O(\\log n)$, insert with rebalancing $O(\\log n)$. Both fine."
+          "title": "Balanced search tree",
+          "body": "The smallest element is at the far left: $O(\\log n)$. Whether an element is present is found by going down once: $O(\\log n)$. Both work."
         },
         {
           "title": "Heap",
-          "body": "Delete-min is $O(\\log n)$ in a min-heap, but \"if it is not already present\" needs a search, and a heap has no order between siblings — $\\Theta(n)$ in the worst case."
+          "body": "The smallest element can be removed in $O(\\log n)$. But \"if not already present\" needs a search, and a heap is not ordered for searching: $O(n)$."
+        },
+        {
+          "title": "Answer",
+          "body": "The tree can be used but not the heap: option (B)."
         }
       ],
       "answer": {
@@ -4125,12 +4289,20 @@
       ],
       "steps": [
         {
-          "title": "Meaning of cost 0",
-          "body": "Every edge of $E_1$ has weight 0, others weight 1. $d(v_1,v)=0$ iff there is a $v_1$–$v$ path using only $E_1$ edges, i.e. $v$ is in $v_1$'s component of $G_1$."
+          "title": "What cost 0 means",
+          "body": "The path uses only edges of $G_1$. So a vertex has cost $0$ exactly when it can be reached from $v_1$ inside $G_1$."
         },
         {
-          "title": "Inference",
-          "body": "$G_1$ is connected $\\iff d(v_1,v)=0$ for every $v\\in V_1$. Both directions follow from step 1, so connectivity of $G_1$ can always be read off the costs."
+          "title": "What we can see",
+          "body": "If all vertices of $V_1$ have cost $0$, $G_1$ is connected. If one has a higher cost, it is not. So we can always tell."
+        },
+        {
+          "title": "The others",
+          "body": "The costs do not show how many edges a path has, so (A) fails. They also do not show whether all pairs are joined (C) or whether there is a cycle (D)."
+        },
+        {
+          "title": "Answer",
+          "body": "Option (B)."
         }
       ],
       "answer": {
@@ -4713,8 +4885,16 @@
       ],
       "steps": [
         {
-          "title": "First use of x",
-          "body": "Inside \\`P\\`, the first \\`print(x + 10)\\` forces \\`x\\`. Static scoping binds \\`i\\`, \\`j\\` in \\`i + j\\` to the globals: $x = 100 + 5 = 105$. Printed: $105 + 10 = 115$.",
+          "title": "Static scoping",
+          "body": "`i` and `j` in the text `i + j` belong to `main`, so they are the **global** ones."
+        },
+        {
+          "title": "Call by need",
+          "body": "The argument is worked out when it is used for the first time, and then the value is **kept**."
+        },
+        {
+          "title": "First print",
+          "body": "$x = 100 + 5 = 105$, so it prints $115$.",
           "scene": {
             "line": 4,
             "vars": {
@@ -4727,8 +4907,8 @@
           }
         },
         {
-          "title": "Updates do not matter",
-          "body": "\\`i = 200\\` changes the **local** \\`i\\`; \\`j = 20\\` changes the global \\`j\\`. But call by need memoised $x = 105$, so \\`print(x)\\` prints **105**.",
+          "title": "Second print",
+          "body": "`i = 200` changes the local `i`, and `j = 20` changes the global `j`. But $x$ is already fixed: it prints $105$.",
           "scene": {
             "line": 7,
             "vars": {
@@ -4739,6 +4919,10 @@
             },
             "output": "115 105"
           }
+        },
+        {
+          "title": "Answer",
+          "body": "115, 105: option (D)."
         }
       ],
       "answer": {
@@ -4794,8 +4978,16 @@
       ],
       "steps": [
         {
-          "title": "First use",
-          "body": "At \\`print(x + 10)\\`, \\`x\\` is replaced by \\`i + j\\`. Dynamic scope: the most recent \\`i\\` is P's local $i = 10$, \\`j\\` is global $5$. $x = 10 + 5 = 15$, printed $15 + 10 = 25$.",
+          "title": "Call by name",
+          "body": "`x` is not a value. Each time it is used, the text `i + j` is worked out again."
+        },
+        {
+          "title": "Dynamic scoping",
+          "body": "The `i` in this text is the newest one, the local `i` of P. `j` is the global one."
+        },
+        {
+          "title": "First print",
+          "body": "$i + j = 10 + 5 = 15$, and the program prints $15 + 10 = 25$.",
           "scene": {
             "line": 4,
             "vars": {
@@ -4807,8 +4999,8 @@
           }
         },
         {
-          "title": "Second use",
-          "body": "After \\`i = 200\\` (local) and \\`j = 20\\` (global), \\`print(x)\\` re-evaluates $i + j = 200 + 20 = 220$.",
+          "title": "Second print",
+          "body": "Now $i = 200$ and $j = 20$: it prints $220$.",
           "scene": {
             "line": 7,
             "vars": {
@@ -4818,6 +5010,10 @@
             },
             "output": "25 220"
           }
+        },
+        {
+          "title": "Answer",
+          "body": "25, 220: option (B)."
         }
       ],
       "answer": {
@@ -4874,12 +5070,20 @@
       ],
       "steps": [
         {
-          "title": "Run-time types",
-          "body": "x, y and z all refer to objects created by `new Q()`, so their run-time class is Q."
+          "title": "What dynamic binding means",
+          "body": "The method is chosen by the class of the **object**, not by the type of the variable."
         },
         {
-          "title": "Dispatch",
-          "body": "Each call \\`f(1)\\` dispatches to \\`Q.f\\`, which prints $2 \\times 1 = 2$. The cast \\`((P) y)\\` only changes the static type; it does not change the object. Output: **2 2 2**."
+          "title": "The objects",
+          "body": "x, y and z were all made with `new Q()`."
+        },
+        {
+          "title": "The calls",
+          "body": "Each one runs `Q.f`, which prints $2 \\times 1 = 2$. The cast `((P) y)` changes how we see the object, not the object itself."
+        },
+        {
+          "title": "Answer",
+          "body": "2 2 2, option (D)."
         }
       ],
       "answer": {
@@ -5455,11 +5659,19 @@
       "steps": [
         {
           "title": "Propagation delay",
-          "body": "$$T_p = \\frac{2000}{2 \\times 10^8} = 10^{-5}\\text{ s} = 10\\ \\mu\\text{s}$$"
+          "body": "$T_p = \\dfrac{2000 \\text{ m}}{2 \\times 10^8 \\text{ m/s}} = 10^{-5}$ s $= 10\\ \\mu s$."
         },
         {
-          "title": "Minimum size",
-          "body": "$$L_{\\min} = 2T_p \\times B = 2 \\times 10^{-5} \\times 10^7 = 200 \\text{ bits} = 25 \\text{ bytes}$$\n\n25 bytes is not among (a)–(c)."
+          "title": "Rule for CSMA/CD",
+          "body": "The sender must still be sending when a collision signal returns, so the packet must last at least $2T_p = 20\\ \\mu s$."
+        },
+        {
+          "title": "Size",
+          "body": "$20 \\times 10^{-6} \\times 10^7 = 200$ bits $= 25$ bytes."
+        },
+        {
+          "title": "Answer",
+          "body": "$25$ bytes is not listed: option (D). Option (C) has the number $200$, but in bytes instead of bits."
         }
       ],
       "answer": {
@@ -5611,12 +5823,20 @@
       ],
       "steps": [
         {
-          "title": "Read the WHERE clause",
-          "body": "Each surviving tuple is one (student, course, grade) triple with Instructor = Korth and grade = A."
+          "title": "What one row means",
+          "body": "One student, one course by Korth and one A grade in it."
         },
         {
-          "title": "Existential meaning",
-          "body": "A name appears if **at least one** such triple exists. Expressing \"all courses taught by Korth\" would need division (NOT EXISTS / GROUP BY … HAVING COUNT), which the query does not have."
+          "title": "When does a name appear?",
+          "body": "As soon as **one** such row exists."
+        },
+        {
+          "title": "Answer",
+          "body": "At least one of the courses taught by Korth: option (C)."
+        },
+        {
+          "title": "What \"all courses\" would need",
+          "body": "A test that no course by Korth is missing, for example with NOT EXISTS. This query has none."
         }
       ],
       "answer": {
@@ -5989,12 +6209,20 @@
       ],
       "steps": [
         {
-          "title": "Base cases",
-          "body": "p == NULL or p->next == NULL returns 1: empty and single-element lists are (trivially) sorted."
+          "title": "When it stops",
+          "body": "An empty list or a list with one element gives $1$."
         },
         {
-          "title": "Recursive case",
-          "body": "Otherwise it returns $(p\\to data \\le p\\to next\\to data) \\wedge f(p\\to next)$. Unrolling: $d_1 \\le d_2 \\le \\dots \\le d_m$ — the list is in **non-decreasing** order. Any adjacent pair with $d_i > d_{i+1}$ returns 0."
+          "title": "Otherwise",
+          "body": "The first element must not be larger than the second, **and** the rest of the list must pass the same test."
+        },
+        {
+          "title": "Together",
+          "body": "$d_1 \\le d_2 \\le d_3 \\le \\dots$: the list is sorted in non-decreasing order."
+        },
+        {
+          "title": "Answer",
+          "body": "Option (B). (A) only describes the two simplest cases."
         }
       ],
       "answer": {

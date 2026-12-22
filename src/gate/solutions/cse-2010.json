@@ -11,11 +11,15 @@
       "steps": [
         {
           "title": "Meaning needed",
-          "body": "Casual remarks are evidence **of** non-seriousness, so they *showed* it."
+          "body": "Casual remarks are a sign that he is not serious. So the remarks *showed* his lack of seriousness."
         },
         {
-          "title": "Pick the verb",
-          "body": "*Betray* = reveal unintentionally. *Belie* = contradict; *mask*/*suppress* = hide."
+          "title": "Test the options",
+          "body": "*Betrayed* can mean \"showed without meaning to\": it fits. *Masked* and *suppressed* mean hid. *Belied* means gave a false impression of. These say the opposite."
+        },
+        {
+          "title": "Answer",
+          "body": "Option (C)."
         }
       ],
       "answer": {
@@ -208,12 +212,16 @@
       ],
       "steps": [
         {
-          "title": "Relation",
-          "body": "Unemployed describes a worker who is **not being used** for productive work."
+          "title": "Say the relation in words",
+          "body": "An *unemployed worker* is a worker who is not being put to use."
         },
         {
-          "title": "Match",
-          "body": "*Fallow* describes land **left unused** (not cultivated). Same relation."
+          "title": "Test the options",
+          "body": "*Fallow land* is land left unused, not sown with a crop: the same relation. An unaware sleeper, wit of a jester and a renovated house do not speak of something unused."
+        },
+        {
+          "title": "Answer",
+          "body": "Option (A)."
         }
       ],
       "answer": {
@@ -255,12 +263,20 @@
       ],
       "steps": [
         {
-          "title": "Find the base",
-          "body": "Units: $7+6=13$ written as 5 carry 1 ⇒ $13-b=5$ ⇒ $b=8$.\nCheck: $3+7+1=11=8+3$ → 3 carry 1; $1+2+1=4$. ✓ Base 8."
+          "title": "See that it is not base 10",
+          "body": "$7 + 6 = 13$, but the last digit is written as $5$. So $13 - 5 = 8$ was carried away: the base is $8$."
         },
         {
-          "title": "Add 731 + 672 in octal",
-          "body": "Units: $1+2=3$. Eights: $3+7=10=8+2$ → 2 carry 1. Sixty-fours: $7+6+1=14=8+6$ → 6 carry 1.\nResult $1623_8$."
+          "title": "Check the base",
+          "body": "$1 + 3 + 7 = 11 = 8 + 3$: write $3$, carry $1$. $1 + 1 + 2 = 4$. The result $435$ is right."
+        },
+        {
+          "title": "Add 731 + 672 in base 8",
+          "body": "$1 + 2 = 3$. $3 + 7 = 10 = 8 + 2$: write $2$, carry $1$. $1 + 7 + 6 = 14 = 8 + 6$: write $6$, carry $1$."
+        },
+        {
+          "title": "Answer",
+          "body": "$1623$, option (C)."
         }
       ],
       "answer": {
@@ -400,12 +416,16 @@
       ],
       "steps": [
         {
-          "title": "Per-worker rates",
-          "body": "Skilled: $\\frac{1}{5\\times20}=\\frac1{100}$; semi-skilled: $\\frac1{8\\times25}=\\frac1{200}$; unskilled: $\\frac1{10\\times30}=\\frac1{300}$."
+          "title": "Work of one person in a day",
+          "body": "Skilled: $\\frac{1}{5 \\times 20} = \\frac{1}{100}$ of the wall. Semi-skilled: $\\frac{1}{8 \\times 25} = \\frac{1}{200}$. Unskilled: $\\frac{1}{10 \\times 30} = \\frac{1}{300}$."
         },
         {
-          "title": "Team rate",
-          "body": "$\\frac{2}{100}+\\frac{6}{200}+\\frac{5}{300}=\\frac{12}{600}+\\frac{18}{600}+\\frac{10}{600}=\\frac{40}{600}=\\frac1{15}$ ⇒ **15 days**."
+          "title": "Work of the team in a day",
+          "body": "$\\frac{2}{100} + \\frac{6}{200} + \\frac{5}{300} = \\frac{12 + 18 + 10}{600} = \\frac{1}{15}$."
+        },
+        {
+          "title": "Answer",
+          "body": "$15$ days, option (D)."
         }
       ],
       "answer": {
@@ -501,12 +521,16 @@
       ],
       "steps": [
         {
-          "title": "ξ is the degree sum",
-          "body": "$i_d$ vertices each contribute degree $d$, so $\\xi(G)=\\sum_d i_d\\times d=\\sum_{v\\in V}\\deg(v)=2|E|$."
+          "title": "What the sum means",
+          "body": "It adds the degrees of all vertices. Every edge is counted at both ends, so $\\xi(G) = 2|E|$."
         },
         {
-          "title": "Apply to trees",
-          "body": "A tree with $n$ vertices has $n-1$ edges, so $\\xi=2(n-1)$.\n\n$\\xi(S)=\\xi(T)\\Rightarrow 2(|S|-1)=2(|T|-1)\\Rightarrow |S|=|T|$ (here $|S|$ = number of vertices)."
+          "title": "For a tree",
+          "body": "$n$ vertices have $n - 1$ edges: $\\xi = 2(n - 1)$."
+        },
+        {
+          "title": "Compare",
+          "body": "$2(|S| - 1) = 2(|T| - 1)$ gives $|S| = |T|$, option (C)."
         }
       ],
       "answer": {
@@ -550,12 +574,20 @@
       ],
       "steps": [
         {
-          "title": "Evaluate f and f′ at 3.5",
-          "body": "$f(3.5)=3.5^2-13=12.25-13=-0.75$\n\n$f'(3.5)=2\\times3.5=7$"
+          "title": "Write the formula",
+          "body": "Newton–Raphson moves from $x_0$ to $$x_1 = x_0 - \\frac{f(x_0)}{f'(x_0)}$$ Here $f(x) = x^2 - 13$, so $f'(x) = 2x$, and $x_0 = 3.5$."
+        },
+        {
+          "title": "Evaluate at 3.5",
+          "body": "$f(3.5) = 12.25 - 13 = -0.75$ and $f'(3.5) = 7$."
         },
         {
           "title": "One iteration",
-          "body": "$$x_1=3.5-\\frac{-0.75}{7}=3.5+0.10714=3.60714\\approx 3.607$$"
+          "body": "$$x_1 = 3.5 - \\frac{-0.75}{7} = 3.5 + 0.107 = 3.607$$ This is option (D)."
+        },
+        {
+          "title": "Check",
+          "body": "$\\sqrt{13} \\approx 3.6056$, so one step already lands very close to the root."
         }
       ],
       "answer": {
@@ -598,12 +630,16 @@
       ],
       "steps": [
         {
-          "title": "Count the free pairs",
-          "body": "$n=5$: total pairs $5^2=25$; diagonal pairs $(a,a)$: 5 (must be present). Free pairs: $25-5=20$."
+          "title": "All possible pairs",
+          "body": "A set of $5$ elements has $5 \\times 5 = 25$ ordered pairs."
         },
         {
-          "title": "Count relations",
-          "body": "Each free pair is in or out independently: $2^{20}$ reflexive relations."
+          "title": "Pairs that must be there",
+          "body": "A reflexive relation contains $(a, a)$ for every element: $5$ pairs with no choice."
+        },
+        {
+          "title": "Pairs we may choose",
+          "body": "The other $20$ pairs can each be in or out: $2^{20}$ relations, option (C)."
         }
       ],
       "answer": {
@@ -692,12 +728,16 @@
       ],
       "steps": [
         {
-          "title": "Rewrite",
-          "body": "$$\\left(1-\\frac1n\\right)^{2n}=\\left[\\left(1-\\frac1n\\right)^{n}\\right]^{2}$$"
+          "title": "Recall the standard limit",
+          "body": "$\\left(1 - \\frac1n\\right)^n \\to e^{-1}$ as $n \\to \\infty$."
+        },
+        {
+          "title": "Rewrite the expression with it",
+          "body": "$$\\left(1 - \\frac1n\\right)^{2n} = \\left[\\left(1 - \\frac1n\\right)^n\\right]^2$$"
         },
         {
           "title": "Take the limit",
-          "body": "$\\left(1-\\frac1n\\right)^n\\to e^{-1}$, so the limit is $(e^{-1})^2=e^{-2}$."
+          "body": "$(e^{-1})^2 = e^{-2}$, option (B)."
         }
       ],
       "answer": {
@@ -791,12 +831,20 @@
       ],
       "steps": [
         {
-          "title": "Chips and rows",
-          "body": "Capacity 4 MB $=4\\times2^{20}\\times8=2^{25}$ bits; one chip $=2^{20}$ bits ⇒ 32 chips. Each chip has $1\\text{K}=2^{10}$ rows."
+          "title": "How refresh works",
+          "body": "One refresh operation renews a whole **row** of a chip."
         },
         {
-          "title": "Refresh time",
-          "body": "All 32 chips refresh the same row simultaneously, so the memory needs $2^{10}$ row-refresh operations:\n\n$$2^{10}\\times100\\text{ ns}=100\\times2^{10}\\text{ ns}$$"
+          "title": "Many chips",
+          "body": "The memory needs $\\frac{4 \\times 8 \\text{ M bits}}{1 \\text{ M bit}} = 32$ chips. All of them refresh the same row at the same time."
+        },
+        {
+          "title": "Count",
+          "body": "Each chip has $1$K $= 2^{10}$ rows, so $2^{10}$ operations are needed: $100 \\times 2^{10}$ ns."
+        },
+        {
+          "title": "Answer",
+          "body": "Option (B). Multiplying by $32$ would be wrong, because the chips work in parallel."
         }
       ],
       "answer": {
@@ -1033,12 +1081,16 @@
       ],
       "steps": [
         {
-          "title": "Suppose a node has one child",
-          "body": "Let $v$ have a single child $c$. Descendants of $v$ $=1+(\\text{descendants of }c)$. By hypothesis $c$ has an odd count, so $v$ has $1+\\text{odd}=\\text{even}$ descendants — contradicting the hypothesis for $v$."
+          "title": "Suppose a node has exactly one child",
+          "body": "Its descendants are itself and all descendants of the child."
         },
         {
-          "title": "Conclusion",
-          "body": "No node can have exactly one child: every node has 0 or 2 children (a full binary tree). Answer: **0**."
+          "title": "Count",
+          "body": "The child has an odd number. One more makes it **even**. But every node must have an odd number."
+        },
+        {
+          "title": "Answer",
+          "body": "So this is impossible: $0$ nodes, option (A). Every node has two children or none."
         }
       ],
       "answer": {
@@ -1276,12 +1328,16 @@
       ],
       "steps": [
         {
-          "title": "Role of each structure",
-          "body": "The **symbol table** stores names with attributes; the AST represents program structure; a semantic stack holds attribute values during translation; the parse table drives the parser."
+          "title": "What is needed",
+          "body": "For every variable the compiler must remember its name, type, size, scope and address, and find them quickly."
         },
         {
-          "title": "Conclusion",
-          "body": "Information about variables and their attributes lives in the **symbol table**."
+          "title": "Answer",
+          "body": "That is the **symbol table**: option (B)."
+        },
+        {
+          "title": "The others",
+          "body": "The syntax tree shows the structure of the program. The semantic stack holds values during translation. The parse table tells the parser what to do next."
         }
       ],
       "answer": {
@@ -1371,11 +1427,15 @@
       "steps": [
         {
           "title": "How TTL works",
-          "body": "The sender sets TTL; each router decrements it by 1 and drops the datagram (sending ICMP Time Exceeded) when it reaches 0."
+          "body": "The sender puts a number in the field. Every router lowers it by $1$. A router that gets $0$ throws the packet away."
         },
         {
-          "title": "Purpose",
-          "body": "This bounds a packet's lifetime, preventing it from **looping** indefinitely when routing tables are inconsistent."
+          "title": "Why it is needed",
+          "body": "When routing tables disagree for a while, a packet can go round and round between routers. Without TTL it would never stop."
+        },
+        {
+          "title": "Answer",
+          "body": "It prevents packet looping: option (D). TTL gives no priority and does not make packets faster."
         }
       ],
       "answer": {
@@ -1417,12 +1477,20 @@
       ],
       "steps": [
         {
-          "title": "Check each application",
-          "body": "Chat, web browsing (HTTP) and e-mail (SMTP/POP/IMAP) each have a client program talking to a server program.\n\nPing uses ICMP Echo Request/Reply; any host's IP layer answers it — no server process."
+          "title": "What client-server means",
+          "body": "A client program asks, and a server program on another machine answers."
         },
         {
-          "title": "Conclusion",
-          "body": "**Ping** is not a client–server application."
+          "title": "Three that fit",
+          "body": "A browser asks a web server. A mail program asks a mail server. Chat programs talk to a chat server."
+        },
+        {
+          "title": "Ping",
+          "body": "It sends an ICMP echo request. The network software of the other host answers by itself; no server program runs."
+        },
+        {
+          "title": "Answer",
+          "body": "Ping: option (D)."
         }
       ],
       "answer": {
@@ -1511,12 +1579,20 @@
       ],
       "steps": [
         {
-          "title": "Order of the tree",
-          "body": "A node with 5 keys has $5+1=6$ pointers ⇒ order $p=6$."
+          "title": "Pointers in a full node",
+          "body": "A node with $k$ keys has $k + 1$ child pointers. With at most $5$ keys, a node has at most $6$ pointers, so the order is $6$."
         },
         {
-          "title": "Minimum keys",
-          "body": "Non-root node: at least $\\lceil6/2\\rceil=3$ children ⇒ $3-1=2$ keys."
+          "title": "Half-full rule",
+          "body": "Every non-root internal node must have at least $\\lceil 6/2 \\rceil = 3$ children."
+        },
+        {
+          "title": "Convert back to keys",
+          "body": "$3$ children need $3 - 1 = 2$ keys. The minimum is $2$: option (B)."
+        },
+        {
+          "title": "Check with a split",
+          "body": "An overfull node has $6$ keys. An internal split sends one key up and leaves $5$ keys as $2$ and $3$, so $2$ is indeed the smallest."
         }
       ],
       "answer": {
@@ -1723,12 +1799,16 @@
       ],
       "steps": [
         {
-          "title": "2PL",
-          "body": "Serializable (in lock-point order). Deadlock example: $T_1$ locks X, $T_2$ locks Y, then $T_1$ requests Y and $T_2$ requests X — both wait forever."
+          "title": "Two-phase locking",
+          "body": "It gives serializable schedules. But T1 can hold X and wait for Y while T2 holds Y and waits for X. A deadlock is possible."
         },
         {
-          "title": "Timestamp ordering",
-          "body": "Conflicting operations execute in timestamp order ⇒ conflict serializable. A late operation causes a rollback, never a wait ⇒ no deadlock. Answer: **II only**."
+          "title": "Time-stamp ordering",
+          "body": "Conflicting actions must follow the order of the time stamps, so the schedule is serializable. A transaction that comes too late is restarted. Nobody waits, so there is no deadlock."
+        },
+        {
+          "title": "Answer",
+          "body": "II only: option (B)."
         }
       ],
       "answer": {
@@ -1773,12 +1853,24 @@
       ],
       "steps": [
         {
-          "title": "Each module",
-          "body": "$E_A-N_A+2=10\\Rightarrow E_A-N_A=8$; likewise $E_B-N_B=8$."
+          "title": "Formula",
+          "body": "The cyclomatic complexity of a connected flow graph is $V = E - N + 2$, with $E$ edges and $N$ nodes."
         },
         {
-          "title": "Sequential integration",
-          "body": "Nodes $N_A+N_B$; edges $E_A+E_B+1$ (the A→B link).\n\n$$V=(E_A+E_B+1)-(N_A+N_B)+2=8+8+1+2=19$$"
+          "title": "Each module",
+          "body": "$E_A - N_A + 2 = 10$, so $E_A - N_A = 8$. In the same way $E_B - N_B = 8$."
+        },
+        {
+          "title": "Join them in sequence",
+          "body": "All nodes are kept and one new edge goes from the end of A to the start of B: $E = E_A + E_B + 1$."
+        },
+        {
+          "title": "Compute",
+          "body": "$V = 8 + 8 + 1 + 2 = 19$, option (A)."
+        },
+        {
+          "title": "Check",
+          "body": "Complexity is the number of decisions plus $1$. Each module has $9$ decisions, so together $18 + 1 = 19$."
         }
       ],
       "answer": {
@@ -1820,12 +1912,24 @@
       ],
       "steps": [
         {
-          "title": "Match",
-          "body": "| Phase | Activity |\n|---|---|\n| P. Requirements capture | 2. Domain analysis |\n| Q. Design | 3. Structural and behavioural modelling |\n| R. Implementation | 1. Module development and integration |\n| S. Maintenance | 4. Performance tuning |"
+          "title": "Requirements capture",
+          "body": "Understand the field in which the software will work: domain analysis, P–2."
         },
         {
-          "title": "Pick the option",
-          "body": "P-2, Q-3, R-1, S-4 = option (B)."
+          "title": "Design",
+          "body": "Draw the structure and the behaviour as models: Q–3."
+        },
+        {
+          "title": "Implementation",
+          "body": "Write the modules and put them together: R–1."
+        },
+        {
+          "title": "Maintenance",
+          "body": "Improve the running system, for example its speed: S–4."
+        },
+        {
+          "title": "Answer",
+          "body": "Option (B)."
         }
       ],
       "answer": {
@@ -2933,12 +3037,20 @@
       ],
       "steps": [
         {
-          "title": "State after the loop",
-          "body": "For list $1 \\to 2 \\to 3 \\to 4$: $q$ = node 3, $p$ = node 4, $p \\to next$ = NULL."
+          "title": "After the loop",
+          "body": "`p` is the last node and `q` is the one before it. For $1 \\to 2 \\to 3 \\to 4$: `q` is at $3$ and `p` at $4$."
         },
         {
-          "title": "Required updates",
-          "body": "1. `q->next = NULL;` — node 3 becomes the tail.\n2. `p->next = head;` — node 4 points to node 1.\n3. `head = p;` — result $4 \\to 1 \\to 2 \\to 3$. This is option D."
+          "title": "What must happen",
+          "body": "Node $3$ becomes the end: `q->next = NULL`. Node $4$ points to the old first node: `p->next = head`. The list now starts at $4$: `head = p`."
+        },
+        {
+          "title": "Order matters",
+          "body": "`head` must be used before it is changed. In (B) `head = p` comes first, so `p->next = head` makes node $4$ point to itself."
+        },
+        {
+          "title": "Answer",
+          "body": "Option (D): $4 \\to 1 \\to 2 \\to 3$."
         }
       ],
       "answer": {
@@ -3099,11 +3211,15 @@
       "steps": [
         {
           "title": "LL(1) test",
-          "body": "Alternatives of $S$: $aSa$, $bS$, $c$ with FIRST sets $\\{a\\}$, $\\{b\\}$, $\\{c\\}$ — pairwise disjoint, no $\\varepsilon$-productions. One symbol of lookahead always picks the production, so the grammar is **LL(1)**."
+          "body": "The three choices for $S$ start with $a$, $b$ and $c$. They are all different, and there is no $\\varepsilon$. The next symbol always tells which rule to use."
         },
         {
           "title": "LR(1)",
-          "body": "Every LL(1) grammar is LR(1), so it is **also LR(1)**."
+          "body": "Every LL(1) grammar is also LR(1)."
+        },
+        {
+          "title": "Answer",
+          "body": "Both: option (C)."
         }
       ],
       "answer": {
@@ -3399,12 +3515,20 @@
       ],
       "steps": [
         {
-          "title": "B is a key of R",
-          "body": "$B \\to A$ and $A \\to C$ give $B \\to AC$, so no two R tuples share a B value."
+          "title": "Common attribute",
+          "body": "$R$ and $S$ share $B$, so the join matches tuples with the same $B$."
         },
         {
-          "title": "Bound the join",
-          "body": "The join attribute is $B$. Each of the 100 S tuples joins with at most one R tuple, so $|R \\bowtie S| \\le 100$, reached when every S tuple's B value appears in R."
+          "title": "Is B a key of R?",
+          "body": "$B \\to A$ and $A \\to C$, so $B$ gives all of $R$. No two tuples of $R$ have the same $B$."
+        },
+        {
+          "title": "Bound",
+          "body": "Each of the $100$ tuples of $S$ meets at most one tuple of $R$. The join has at most $100$ tuples."
+        },
+        {
+          "title": "Can it be reached?",
+          "body": "Yes, when every $B$ value of $S$ also appears in $R$. Option (A)."
         }
       ],
       "answer": {
@@ -3446,12 +3570,20 @@
       ],
       "steps": [
         {
-          "title": "Path conditions",
-          "body": "S1: $a = b$ (T1 or T3). S2: $a \\ne b, c = d$ (T4); S4 runs right after S2 (S1 and S3 both exit). S3: $a \\ne b, c \\ne d$ (T2)."
+          "title": "What is needed",
+          "body": "Statement coverage means that S1, S2, S3 and S4 must each run at least once."
         },
         {
-          "title": "Pick the suite",
-          "body": "Need T4 and T2, plus T1 or T3. Only **T1, T2, T4** fits."
+          "title": "Which test reaches which statement",
+          "body": "S1 needs $a = b$: T1 or T3. S2, and then S4, needs $a \\ne b$ and $c = d$: only T4. S3 needs $a \\ne b$ and $c \\ne d$: only T2."
+        },
+        {
+          "title": "Choose the set",
+          "body": "T2 and T4 are required, plus T1 or T3."
+        },
+        {
+          "title": "Answer",
+          "body": "T1, T2, T4: option (D). Option (B) never runs S1."
         }
       ],
       "answer": {
@@ -3657,12 +3789,16 @@
       "given": "| Item | Value |\n|---|---|\n| L1 block | 4 words |\n| L2 block | 16 words |\n| L1 / L2 / MM time | 2 / 20 / 200 ns |\n| Bus width | 4 words |",
       "steps": [
         {
-          "title": "Number of bus transfers",
-          "body": "Block to move $=$ L1 block $=4$ words; the bus carries 4 words $\\Rightarrow \\dfrac{4}{4}=1$ transfer."
+          "title": "What moves",
+          "body": "On an L1 miss that hits in L2, one L1 block is brought from L2 to L1. An L1 block is $4$ words."
         },
         {
-          "title": "Time per transfer",
-          "body": "Read 4 words from L2 ($20$ ns) and write them into L1 ($2$ ns): $20+2=22$ ns."
+          "title": "Number of transfers",
+          "body": "From the figure, the bus between L1 and L2 carries $4$ words at a time, so one transfer is enough."
+        },
+        {
+          "title": "Time",
+          "body": "Read the words from L2 ($20$ ns) and write them into L1 ($2$ ns): $22$ ns, option (C)."
         }
       ],
       "answer": {
@@ -3924,12 +4060,16 @@
       ],
       "steps": [
         {
-          "title": "One and two edges",
-          "body": "1 edge: $1\\to2 = 12$.\n2 edges: $1\\to0\\to2=1+8=9$, $1\\to3\\to2=4+7=11$, $1\\to4\\to2=9+3=12$.\nBest so far $9$."
+          "title": "One edge",
+          "body": "$1 \\to 2$ has weight $12$."
+        },
+        {
+          "title": "Two edges",
+          "body": "Through $0$: $1 + 8 = 9$. Through $3$: $4 + 7 = 11$. Through $4$: $9 + 3 = 12$. The best so far is $9$."
         },
         {
           "title": "Three edges",
-          "body": "$1\\to0\\to4\\to2=1+4+3=8$\n$1\\to0\\to3\\to2=1+1+7=9$\n$1\\to3\\to4\\to2=4+2+3=9$\n$1\\to3\\to0\\to2=4+1+8=13$, $1\\to4\\to3\\to2=9+2+7=18$, $1\\to4\\to0\\to2=9+4+8=21$.\nMinimum $=8$.",
+          "body": "$1 \\to 0 \\to 4 \\to 2 = 1 + 4 + 3 = 8$. $1 \\to 0 \\to 3 \\to 2 = 1 + 1 + 7 = 9$. $1 \\to 3 \\to 4 \\to 2 = 4 + 2 + 3 = 9$. $1 \\to 3 \\to 0 \\to 2 = 13$, $1 \\to 4 \\to 3 \\to 2 = 18$, $1 \\to 4 \\to 0 \\to 2 = 21$.",
           "scene": {
             "edgeTones": {
               "0>1": "success",
@@ -3942,6 +4082,14 @@
             },
             "caption": "1 → 0 → 4 → 2 = 1 + 4 + 3 = 8"
           }
+        },
+        {
+          "title": "Answer",
+          "body": "The smallest is $8$: option (B)."
+        },
+        {
+          "title": "Remark",
+          "body": "With four edges $1 \\to 0 \\to 3 \\to 4 \\to 2$ has weight $7$, option (A). But only three edges are allowed."
         }
       ],
       "answer": {

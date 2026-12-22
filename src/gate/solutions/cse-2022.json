@@ -61,12 +61,20 @@
       "given": "| Interval | Width | Height |\n|---|---|---|\n| $[0,\\frac13)$ | $\\frac13$ | 2 |\n| $[\\frac13,\\frac34)$ | $\\frac34-\\frac13=\\frac{5}{12}$ | 3 |\n| $[\\frac34,1]$ | $\\frac14$ | 1 |",
       "steps": [
         {
-          "title": "Rectangle areas",
-          "body": "$$2\\cdot\\tfrac13=\\tfrac23,\\qquad 3\\cdot\\tfrac{5}{12}=\\tfrac{15}{12}=\\tfrac54,\\qquad 1\\cdot\\tfrac14=\\tfrac14$$"
+          "title": "See the shape",
+          "body": "The function is constant on three parts, so the area is made of three rectangles: height times width."
+        },
+        {
+          "title": "Areas",
+          "body": "$2 \\times \\frac13 = \\frac23$. Then $3 \\times \\left(\\frac34 - \\frac13\\right) = 3 \\times \\frac{5}{12} = \\frac54$. Then $1 \\times \\frac14 = \\frac14$."
         },
         {
           "title": "Add",
-          "body": "$$\\tfrac23+\\tfrac54+\\tfrac14=\\tfrac23+\\tfrac{6}{4}=\\tfrac23+\\tfrac32=\\tfrac{4}{6}+\\tfrac{9}{6}=\\tfrac{13}{6}$$"
+          "body": "$\\frac23 + \\frac54 + \\frac14 = \\frac23 + \\frac32 = \\frac{13}{6}$, option (C)."
+        },
+        {
+          "title": "Check",
+          "body": "The value lies between $1$ and $3$, as an average height on an interval of length $1$ must."
         }
       ],
       "answer": {
@@ -265,12 +273,16 @@
       ],
       "steps": [
         {
-          "title": "What the passage states",
-          "body": "- Good work culture: metrics **help improve outcomes**.\n- Poor work culture: metrics are **counterproductive**."
+          "title": "What the passage says",
+          "body": "With good work culture, metrics help improve outcomes. With poor work culture, the same metrics do harm."
         },
         {
-          "title": "Match options",
-          "body": "'Metrics are useful in organizations with good work culture' restates the first fact. The others contradict the passage."
+          "title": "Test the options",
+          "body": "(A) contradicts the second sentence. (C) and (D) contradict the first one."
+        },
+        {
+          "title": "Answer",
+          "body": "Metrics are useful in organizations with good work culture: option (B)."
         }
       ],
       "answer": {
@@ -312,12 +324,20 @@
       ],
       "steps": [
         {
-          "title": "Translate the data",
-          "body": "Appeared: boys $65\\%$, girls $100-65=35\\%$.\n\nQualified: girls $60\\%$, boys $100-60=40\\%$."
+          "title": "Who appeared",
+          "body": "Boys $65\\%$, so girls $35\\%$."
         },
         {
-          "title": "Compare",
-          "body": "Among the qualified, boys $40\\% <$ girls $60\\%$, so fewer boys than girls qualified."
+          "title": "Who qualified",
+          "body": "Girls are $60\\%$ of the qualified candidates, so boys are $40\\%$."
+        },
+        {
+          "title": "Test the options",
+          "body": "(A) is false: $40\\%$ and $60\\%$ are not equal. (B) and (C) are false: more boys than girls appeared."
+        },
+        {
+          "title": "Answer",
+          "body": "Fewer boys than girls qualified: option (D)."
         }
       ],
       "answer": {
@@ -721,12 +741,20 @@
       ],
       "steps": [
         {
-          "title": "Algorithm",
-          "body": "```c\nprev = NULL; cur = head;\nwhile (cur) { next = cur->next; cur->next = prev; prev = cur; cur = next; }\nhead = prev;\n```\nThree pointers ⇒ $O(1)$ space; one pass ⇒ $O(n)$ time."
+          "title": "Method",
+          "body": "Walk through the list once and turn each pointer round. Three helper pointers are enough: the node before, the current node and the next one. So the space is $O(1)$."
         },
         {
-          "title": "Lower bound",
-          "body": "All $n$ next-pointers must be rewritten, so any algorithm needs $\\Omega(n)$ time. Hence the best is $\\Theta(n)$."
+          "title": "Time",
+          "body": "One pass: $O(n)$."
+        },
+        {
+          "title": "Can it be faster?",
+          "body": "No. All $n$ pointers must change, so at least $n$ steps are needed."
+        },
+        {
+          "title": "Answer",
+          "body": "$\\Theta(n)$, option (A)."
         }
       ],
       "answer": {
@@ -769,12 +797,16 @@
       ],
       "steps": [
         {
-          "title": "Per-key probability",
-          "body": "Odd key: $h_1$ uniform ⇒ $P(\\text{slot } j)=\\frac1m$. Even key: $h_2$ uniform ⇒ also $\\frac1m$."
+          "title": "One odd key",
+          "body": "It uses $h_1$, which is uniform over $m$ slots, so it lands in a given slot with probability $\\frac1m$."
         },
         {
-          "title": "Sum over keys",
-          "body": "$$E[\\text{keys in slot } j]=\\sum_{k=1}^{n}\\frac1m=\\frac nm$$"
+          "title": "One even key",
+          "body": "It uses $h_2$, which is also uniform: again $\\frac1m$."
+        },
+        {
+          "title": "Add over all keys",
+          "body": "Expected values add, whatever the mix of odd and even keys: $$n \\times \\frac1m = \\frac nm$$ This is option (B)."
         }
       ],
       "answer": {
@@ -1597,12 +1629,16 @@
       ],
       "steps": [
         {
-          "title": "Best split",
-          "body": "Splitting $n$ vertices into components of sizes $k$ and $n-k$ gives at most $\\binom{k}{2} + \\binom{n-k}{2}$ edges, which is largest when the split is as uneven as possible: $k = 1$."
+          "title": "Shape of a disconnected graph",
+          "body": "The vertices split in at least two groups with no edge between them. Use two groups of sizes $k$ and $10 - k$, with all edges inside each."
         },
         {
-          "title": "Count",
-          "body": "$\\binom{9}{2} + 0 = \\dfrac{9 \\cdot 8}{2} = 36$."
+          "title": "Which split is best",
+          "body": "$1$ and $9$: $0 + 36 = 36$. $2$ and $8$: $1 + 28 = 29$. $5$ and $5$: $10 + 10 = 20$. The most uneven split wins."
+        },
+        {
+          "title": "Answer",
+          "body": "One vertex alone and a complete graph on $9$: $\\binom92 = 36$ edges."
         }
       ],
       "answer": {
@@ -1673,12 +1709,20 @@
       ],
       "steps": [
         {
-          "title": "Before",
-          "body": "$T_{old} = 10 + (1 - 0.8)\\times 100 = 10 + 20 = 30$ ns."
+          "title": "Average time before",
+          "body": "Every access takes $10$ ns, and the $20\\%$ that miss take $100$ ns more: $10 + 0.2 \\times 100 = 30$ ns."
         },
         {
-          "title": "After",
-          "body": "$T_{new} = 15 + (1 - h)\\times 100 \\le 30$\n\n$(1-h)\\times 100 \\le 15 \\Rightarrow 1 - h \\le 0.15 \\Rightarrow h \\ge 0.85$."
+          "title": "Average time after",
+          "body": "With hit rate $h$: $15 + (1 - h) \\times 100$ ns."
+        },
+        {
+          "title": "Condition",
+          "body": "It must not be more than before: $15 + (1 - h) \\times 100 \\le 30$, so $1 - h \\le 0.15$."
+        },
+        {
+          "title": "Answer",
+          "body": "$h \\ge 0.85$. The minimum hit rate is **0.85**."
         }
       ],
       "answer": {
@@ -1699,12 +1743,16 @@
       ],
       "steps": [
         {
-          "title": "Substitute",
-          "body": "With $t = \\sqrt{x}$: $\\displaystyle\\lim_{t\\to0^+} \\frac{t}{1 - e^{2t}} = -\\lim_{t\\to0^+} \\frac{t}{e^{2t} - 1}$."
+          "title": "Change the variable",
+          "body": "Let $t = \\sqrt x$. When $x \\to 0^+$, $t \\to 0^+$ and the expression is $\\dfrac{t}{1 - e^{2t}}$, which has the form $\\frac00$."
         },
         {
-          "title": "Standard limit",
-          "body": "$\\dfrac{e^{2t}-1}{2t} \\to 1$, so $\\dfrac{t}{e^{2t}-1} \\to \\dfrac{1}{2}$. The limit is $-\\dfrac{1}{2} = -0.5$."
+          "title": "Use L'Hôpital's rule",
+          "body": "Differentiate top and bottom: $\\dfrac{1}{-2e^{2t}}$."
+        },
+        {
+          "title": "Take the limit",
+          "body": "At $t = 0$ this is $\\dfrac{1}{-2} = -0.5$."
         }
       ],
       "answer": {
@@ -1722,12 +1770,16 @@
       ],
       "steps": [
         {
-          "title": "Walk the hierarchy",
-          "body": "1. Root server → referral to the `.in` TLD server.\n2. `.in` server → referral to the `org.in` server.\n3. `org.in` server → referral to the `gate.org.in` authoritative server.\n4. `gate.org.in` server → address record for `www.gate.org.in`."
+          "title": "How iterative resolution works",
+          "body": "The resolver asks one server after the other. Each tells it whom to ask next."
         },
         {
-          "title": "Count",
-          "body": "Each step is one query-response pair: **4**."
+          "title": "The steps",
+          "body": "$1$: root server, which names the server for `in`. $2$: `in`, which names `org.in`. $3$: `org.in`, which names `gate.org.in`. $4$: `gate.org.in`, which gives the address of `www`."
+        },
+        {
+          "title": "Answer",
+          "body": "$4$ query-response pairs. Nothing is cached, so no step can be left out."
         }
       ],
       "answer": {
@@ -1799,12 +1851,20 @@
       ],
       "steps": [
         {
-          "title": "Meaning of the trace",
-          "body": "$(A^k)_{ij}$ = number of walks of length $k$ from $i$ to $j$. In a simple graph a closed walk of length 3 must be a triangle $i \\to j \\to k \\to i$."
+          "title": "What the matrix power counts",
+          "body": "The entry $(i, i)$ of $A^3$ is the number of walks with $3$ steps from $i$ back to $i$."
         },
         {
-          "title": "Overcounting",
-          "body": "Triangle $\\{i,j,k\\}$ yields walks starting at any of its 3 vertices, in either of 2 directions: $3 \\times 2 = 6$ walks. So $\\#\\text{triangles} = \\operatorname{tr}(A^3)/6$."
+          "title": "Such a walk is a triangle",
+          "body": "In a simple graph there is no other way to come back after three steps."
+        },
+        {
+          "title": "How often is each triangle counted?",
+          "body": "It can start at any of its $3$ vertices and go in $2$ directions: $6$ times."
+        },
+        {
+          "title": "Answer",
+          "body": "Trace of $A^3$ divided by $6$: option (D)."
         }
       ],
       "answer": {
@@ -2326,12 +2386,20 @@
       ],
       "steps": [
         {
-          "title": "How the initialiser fills a",
-          "body": "Each inner brace list of 9 values fills one $a[i]$ ($3\\times3$) row-major: $a[i][j][k] = 9i + 3j + k + 1$."
+          "title": "How the array is filled",
+          "body": "Each inner list has $9$ numbers and fills one block $a[i]$, row by row. So $a[i][0]$ has the first three numbers of the list."
         },
         {
-          "title": "Trace the loops",
-          "body": "$j = 0$ throughout, so line $i$ prints $a[i][0][0], a[i][0][1], a[i][0][2] = 9i+1, 9i+2, 9i+3$:\n\n- $i=0$: 1 2 3\n- $i=1$: 10 11 12\n- $i=2$: 19 20 21"
+          "title": "What the loops print",
+          "body": "$j$ stays $0$. For each $i$ the program prints $a[i][0][0]$, $a[i][0][1]$, $a[i][0][2]$."
+        },
+        {
+          "title": "Trace",
+          "body": "$i = 0$: 1 2 3. $i = 1$: 10 11 12. $i = 2$: 19 20 21."
+        },
+        {
+          "title": "Answer",
+          "body": "Option (A)."
         }
       ],
       "answer": {
@@ -3347,12 +3415,20 @@
       ],
       "steps": [
         {
-          "title": "Transmission delay",
-          "body": "$T_t = \\dfrac{1000 \\times 8}{100 \\times 10^6} = \\dfrac{8000}{10^8} = 8 \\times 10^{-5}\\text{ s} = 0.08\\text{ ms}$"
+          "title": "What must be added",
+          "body": "The receiver has the whole packet when the last bit arrives. That takes the time to send all bits plus the time for the last bit to travel."
         },
         {
-          "title": "Propagation delay and total",
-          "body": "$T_p = \\dfrac{2100 \\times 10^3}{3 \\times 10^8} = 7 \\times 10^{-3}\\text{ s} = 7\\text{ ms}$\n\nTotal $= 0.08 + 7 = $ **7.08 ms**."
+          "title": "Transmission",
+          "body": "$\\dfrac{1000 \\times 8}{100 \\times 10^6} = 8 \\times 10^{-5}$ s $= 0.08$ ms."
+        },
+        {
+          "title": "Propagation",
+          "body": "$\\dfrac{2100 \\times 10^3}{3 \\times 10^8} = 7 \\times 10^{-3}$ s $= 7$ ms."
+        },
+        {
+          "title": "Total",
+          "body": "$7 + 0.08 = 7.08$ ms."
         }
       ],
       "answer": {
@@ -3374,12 +3450,20 @@
       ],
       "steps": [
         {
-          "title": "Bytes sent in one MSL",
-          "body": "$\\dfrac{10^9 \\times 60}{8} = 7.5 \\times 10^9$ bytes."
+          "title": "What TCP numbers",
+          "body": "Every **byte** has its own sequence number. A number must not be used again while an old segment may still be alive, which is $60$ s."
+        },
+        {
+          "title": "Bytes sent in 60 s",
+          "body": "$10^9 \\times 60 / 8 = 7.5 \\times 10^9$ bytes."
         },
         {
           "title": "Bits needed",
-          "body": "$2^{32} \\approx 4.29 \\times 10^9 < 7.5 \\times 10^9 \\le 2^{33} \\approx 8.59 \\times 10^9$\n\nSo $\\lceil \\log_2(7.5 \\times 10^9) \\rceil = $ **33** bits."
+          "body": "$2^{32} \\approx 4.29 \\times 10^9$ is too small. $2^{33} \\approx 8.59 \\times 10^9$ is enough."
+        },
+        {
+          "title": "Answer",
+          "body": "**33** bits."
         }
       ],
       "answer": {
@@ -3401,12 +3485,16 @@
       ],
       "steps": [
         {
-          "title": "CPIs",
-          "body": "$\\text{CPI}_{X1} = 1 + 0.3 \\times 2 = 1.6$\n\n$\\text{CPI}_{X2} = 1 + 0.3 \\times (1 - 0.8) \\times 2 = 1 + 0.12 = 1.12$"
+          "title": "CPI of X₁",
+          "body": "Every branch ($30\\%$) adds $2$ stall cycles: $1 + 0.3 \\times 2 = 1.6$."
+        },
+        {
+          "title": "CPI of X₂",
+          "body": "The predictor removes the stall for the $80\\%$ of branches it predicts correctly, so only $20\\%$ of branches still stall: $1 + 0.3 \\times 0.2 \\times 2 = 1.12$."
         },
         {
           "title": "Speedup",
-          "body": "$\\dfrac{1.6}{1.12} = 1.4286 \\approx$ **1.43**"
+          "body": "The clock and the number of instructions are the same, so compare CPIs: $\\dfrac{1.6}{1.12} = 1.43$."
         }
       ],
       "answer": {
@@ -3594,12 +3682,20 @@
       ],
       "steps": [
         {
-          "title": "Grouping from the grammar",
-          "body": "$S \\to S\\,\\#\\,T$ (left-recursive) and $T \\to T\\,\\%\\,R$: % binds tighter, both group left.\n\n$20 \\# 10 \\% 5 \\# 8 \\% 2 \\% 2 = \\big(20 \\# (10 \\% 5)\\big) \\# \\big((8 \\% 2) \\% 2\\big)$"
+          "title": "Which operator is stronger?",
+          "body": "% is made lower in the grammar (in $T$), so it is done first. # is made in $S$."
         },
         {
-          "title": "Evaluate",
-          "body": "$10 \\% 5 = 10 \\div 5 = 2$\n\n$(8 \\% 2) \\% 2 = (8 \\div 2) \\div 2 = 4 \\div 2 = 2$\n\n$S.val = (20 \\times 2) \\times 2 = $ **80**"
+          "title": "Which way do they group?",
+          "body": "Both rules repeat on the left, so both group from the left."
+        },
+        {
+          "title": "Compute",
+          "body": "$10 \\div 5 = 2$. And $(8 \\div 2) \\div 2 = 2$. Then $20 \\times 2 = 40$ and $40 \\times 2 = 80$."
+        },
+        {
+          "title": "Answer",
+          "body": "$80$."
         }
       ],
       "answer": {

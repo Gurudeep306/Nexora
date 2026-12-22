@@ -64,12 +64,16 @@
       ],
       "steps": [
         {
-          "title": "Meaning of the underlined phrase",
-          "body": "To **cope with** the difficult, seamer-friendly wickets = to *manage / endure* those hard conditions."
+          "title": "Meaning in the sentence",
+          "body": "To *cope with* difficult wickets is to manage in spite of them."
         },
         {
-          "title": "Match the phrasal verb",
-          "body": "**Put up with** means to tolerate or endure something unpleasant, which is the same sense. The answer is **A**."
+          "title": "Test the options",
+          "body": "*Put up with* means to bear something unpleasant: closest. *Put down to* means to give as the reason. *Put in with* and *put up against* do not fit this sense."
+        },
+        {
+          "title": "Answer",
+          "body": "Option (A)."
         }
       ],
       "answer": {
@@ -111,12 +115,16 @@
       ],
       "steps": [
         {
-          "title": "Meaning of each word",
-          "body": "| Word | Meaning |\n|---|---|\n| mock | make fun of |\n| deride | ridicule, treat with contempt |\n| praise | express approval or admiration |\n| jeer | shout mocking remarks |"
+          "title": "Meaning of the words",
+          "body": "*Mock*, *deride* and *jeer* all mean to laugh at somebody in an unkind way."
         },
         {
-          "title": "Pick the odd one",
-          "body": "mock, deride and jeer all express scorn; **praise** expresses approval. The answer is **C**."
+          "title": "The odd one",
+          "body": "*Praise* means to say something good about somebody."
+        },
+        {
+          "title": "Answer",
+          "body": "praise: option (C)."
         }
       ],
       "answer": {
@@ -206,12 +214,20 @@
       ],
       "steps": [
         {
-          "title": "Simplify the denominator",
-          "body": "$$\\alpha^{-n}+\\beta^{-n} = \\frac{1}{\\alpha^n}+\\frac{1}{\\beta^n} = \\frac{\\beta^n+\\alpha^n}{\\alpha^n\\beta^n} = \\frac{\\alpha^n+\\beta^n}{(\\alpha\\beta)^n}$$"
+          "title": "Work on the bottom",
+          "body": "$\\alpha^{-n} + \\beta^{-n} = \\dfrac{1}{\\alpha^n} + \\dfrac{1}{\\beta^n} = \\dfrac{\\alpha^n + \\beta^n}{(\\alpha\\beta)^n}$."
         },
         {
           "title": "Divide",
-          "body": "$$\\frac{\\alpha^n+\\beta^n}{\\alpha^{-n}+\\beta^{-n}} = (\\alpha^n+\\beta^n)\\cdot\\frac{(\\alpha\\beta)^n}{\\alpha^n+\\beta^n} = (\\alpha\\beta)^n = 4^n$$\nThe answer is **B**."
+          "body": "The sum $\\alpha^n + \\beta^n$ is above and below and cancels. What is left is $(\\alpha\\beta)^n$."
+        },
+        {
+          "title": "Answer",
+          "body": "$4^n$, option (B)."
+        },
+        {
+          "title": "Check",
+          "body": "$\\alpha = \\beta = 2$, $n = 1$: $\\frac{4}{1} = 4$."
         }
       ],
       "answer": {
@@ -405,12 +421,16 @@
       ],
       "steps": [
         {
-          "title": "Count the grid lines",
-          "body": "2 rows → $2+1 = 3$ horizontal lines; 4 columns → $4+1 = 5$ vertical lines."
+          "title": "What fixes a rectangle",
+          "body": "Every rectangle in the grid is made by choosing two horizontal lines and two vertical lines."
+        },
+        {
+          "title": "Count the lines",
+          "body": "$2$ rows have $3$ horizontal lines and $4$ columns have $5$ vertical lines."
         },
         {
           "title": "Choose two of each",
-          "body": "$$\\binom{3}{2}\\times\\binom{5}{2} = 3 \\times 10 = 30$$\nThe answer is **C**."
+          "body": "$\\binom32 \\times \\binom52 = 3 \\times 10 = 30$, option (C)."
         }
       ],
       "answer": {
@@ -654,12 +674,16 @@
       ],
       "steps": [
         {
-          "title": "Upper bound",
-          "body": "Four Colour Theorem: the vertices of any planar graph can be properly coloured with **4** colours."
+          "title": "Always enough",
+          "body": "The four colour theorem says that every planar graph can be coloured with $4$ colours."
         },
         {
-          "title": "Fewer colours do not always suffice",
-          "body": "$K_4$ is planar (draw one vertex inside a triangle) and its 4 vertices are mutually adjacent, so it needs 4 colours. Hence 3 colours are not sufficient for every planar graph; the minimum is **4**."
+          "title": "Is 3 enough?",
+          "body": "No. Draw a triangle, put a fourth vertex inside and join it to all three corners. All four vertices are neighbours of each other, so $4$ colours are needed. This graph ($K_4$) is planar."
+        },
+        {
+          "title": "Answer",
+          "body": "$4$."
         }
       ],
       "answer": {
@@ -732,12 +756,16 @@
       ],
       "steps": [
         {
-          "title": "Set up",
-          "body": "Let $L$ = 'lasts more than 100 hours'. Equal stock means $P(T_1) = P(T_2) = 0.5$; $P(L \\mid T_1) = 0.7$, $P(L \\mid T_2) = 0.4$."
+          "title": "Two ways to choose a bulb",
+          "body": "The shop has equally many of both types, so each type has probability $0.5$."
         },
         {
-          "title": "Total probability",
-          "body": "$$P(L) = P(L\\mid T_1)P(T_1) + P(L\\mid T_2)P(T_2) = 0.7 \\times 0.5 + 0.4 \\times 0.5 = 0.35 + 0.20 = 0.55$$"
+          "title": "Long life in each case",
+          "body": "Type 1: $0.5 \\times 0.7 = 0.35$. Type 2: $0.5 \\times 0.4 = 0.20$."
+        },
+        {
+          "title": "Add",
+          "body": "$0.35 + 0.20 = 0.55$. It lies halfway between $0.4$ and $0.7$, as it should."
         }
       ],
       "answer": {
@@ -906,11 +934,15 @@
       ],
       "steps": [
         {
-          "title": "Opcode and register fields",
-          "body": "Opcode: $\\lceil \\log_2 40 \\rceil = 6$ bits ($2^5 = 32 < 40 \\le 64 = 2^6$).\nRegister: $\\lceil \\log_2 24 \\rceil = 5$ bits ($16 < 24 \\le 32$); two operands → $2 \\times 5 = 10$ bits."
+          "title": "Opcode",
+          "body": "$40$ instructions need $6$ bits, because $2^5 = 32$ is too few and $2^6 = 64$ is enough."
         },
         {
-          "title": "Immediate field",
+          "title": "Registers",
+          "body": "$24$ registers need $5$ bits ($2^4 = 16 < 24 \\le 32$). Two operands use $10$ bits."
+        },
+        {
+          "title": "Immediate",
           "body": "$32 - 6 - 10 = 16$ bits."
         }
       ],
@@ -929,12 +961,16 @@
       ],
       "steps": [
         {
-          "title": "Nodes visited before level 4",
-          "body": "Levels 0–3 hold at most $1 + 2 + 4 + 8 = 15$ nodes, all visited before any depth-4 node."
+          "title": "What comes before t",
+          "body": "BFS visits all vertices at distances $0, 1, 2, 3$ before any vertex at distance $4$."
         },
         {
-          "title": "Position within level 4",
-          "body": "Level 4 holds at most $2^4 = 16$ nodes; if $t$ is the last of them, $n = 15 + 16 = 31$."
+          "title": "Make these levels full",
+          "body": "A binary tree has at most $1 + 2 + 4 + 8 = 15$ vertices there."
+        },
+        {
+          "title": "Make t the last on its level",
+          "body": "The level at distance $4$ has at most $16$ vertices, and $t$ may be the last one: $15 + 16 = 31$."
         }
       ],
       "answer": {
@@ -955,12 +991,16 @@
       ],
       "steps": [
         {
-          "title": "Inside f(&i, j)",
-          "body": "`p = &i`, `m = 10` (copy of `j`).\n- `m = m + 5` → `m = 15` (only the local copy changes).\n- `*p = *p + m` → `i = 5 + 15 = 20`."
+          "title": "What the call passes",
+          "body": "`p` gets the address of `i`, so `f` can change `i`. `m` gets a copy of the value of `j`, so `j` cannot change."
+        },
+        {
+          "title": "Inside f",
+          "body": "`m = 10 + 5 = 15`. Then `*p = *p + m` makes `i = 5 + 15 = 20`."
         },
         {
           "title": "Back in main",
-          "body": "`i = 20`, `j = 10` (unchanged), so `printf` prints $20 + 10 = 30$."
+          "body": "`i = 20` and `j = 10`, so it prints $20 + 10 = 30$."
         }
       ],
       "answer": {
@@ -1270,12 +1310,24 @@
       ],
       "steps": [
         {
-          "title": "Front-end phases",
-          "body": "- **Lexical analysis** — tokens are specified by **regular expressions** (iii).\n- **Top-down parsing** — traces a **leftmost derivation** (i)."
+          "title": "Lexical analysis",
+          "body": "Tokens are described by regular expressions: P–iii."
         },
         {
-          "title": "Later phases and the option",
-          "body": "- **Semantic analysis** — performs **type checking** (ii).\n- **Runtime environment** — manages **activation records** (iv).\n\nP–iii, Q–i, R–ii, S–iv → option **(B)**."
+          "title": "Top down parsing",
+          "body": "It follows a leftmost derivation: Q–i."
+        },
+        {
+          "title": "Semantic analysis",
+          "body": "It checks the types: R–ii."
+        },
+        {
+          "title": "Runtime environment",
+          "body": "It manages the activation records of the calls: S–iv."
+        },
+        {
+          "title": "Answer",
+          "body": "Option (B)."
         }
       ],
       "answer": {
@@ -1317,12 +1369,20 @@
       ],
       "steps": [
         {
-          "title": "Stack algorithms are safe",
-          "body": "LRU and OPT are **stack algorithms**: the set of pages held with $k$ frames is always a subset of those held with $k+1$ frames, so faults can never rise with more frames."
+          "title": "What is asked",
+          "body": "A method that can get **worse** with more memory. This is called Belady's anomaly."
         },
         {
-          "title": "FIFO shows the anomaly",
-          "body": "On $1,2,3,4,1,2,5,1,2,3,4,5$ FIFO gives **9** faults with 3 frames but **10** with 4 frames. Option **(D)**."
+          "title": "LRU and OPT",
+          "body": "With $k + 1$ frames they always hold all the pages that they would hold with $k$ frames. So more frames never give more faults."
+        },
+        {
+          "title": "FIFO",
+          "body": "It looks only at the time of loading. For $1, 2, 3, 4, 1, 2, 5, 1, 2, 3, 4, 5$ it has $9$ faults with $3$ frames and $10$ with $4$."
+        },
+        {
+          "title": "Answer",
+          "body": "FIFO: option (D)."
         }
       ],
       "answer": {
@@ -1363,12 +1423,16 @@
       ],
       "steps": [
         {
-          "title": "How the height changes",
-          "body": "Insertions split full nodes and push a key **up**; only when the root splits is a new root created, deepening every leaf by one together. Deletions merge nodes and remove a level only at the root."
+          "title": "What balanced means",
+          "body": "Every leaf is equally far from the root."
         },
         {
-          "title": "Conclusion",
-          "body": "Height changes only at the root, hence all root-to-leaf paths have **equal** length → option **(A)**."
+          "title": "Why it stays so",
+          "body": "When a node is full, it is split and a key goes **up**. The tree gets higher only when the root is split, and then all leaves get one level deeper together."
+        },
+        {
+          "title": "Answer",
+          "body": "All paths from the root to the leaves have equal length: option (A). (B) describes trees like AVL, where the heights may differ a little."
         }
       ],
       "answer": {
@@ -1411,12 +1475,16 @@
       ],
       "steps": [
         {
-          "title": "What the edges mean",
-          "body": "A conflict edge $T_i\\to T_j$ says some operation of $T_i$ conflicts with and comes before one of $T_j$, so $T_i$ must come first in any equivalent serial order."
+          "title": "What an edge says",
+          "body": "$T_i \\to T_j$: something in $T_i$ came before a conflicting action in $T_j$. So $T_i$ must come first in the serial schedule."
         },
         {
-          "title": "Order the vertices",
-          "body": "$S$ serializable ⇒ graph is acyclic ⇒ a topological order exists and puts every $T_i$ before each $T_j$ it points to. Option **(A)**."
+          "title": "Which order respects all edges?",
+          "body": "A topological order. It exists because the schedule is serializable and so the graph has no cycle."
+        },
+        {
+          "title": "Answer",
+          "body": "Option (A). Depth-first or breadth-first order may put a vertex before one that must come earlier."
         }
       ],
       "answer": {
@@ -1458,12 +1526,16 @@
       ],
       "steps": [
         {
-          "title": "Signing",
-          "body": "Anarkali signs with her **private** key: $\\sigma=\\text{Sign}(K^{-}_{A},\\ h(m))$; only she can produce it."
+          "title": "How Anarkali signs",
+          "body": "She uses her **private** key, which nobody else has. That is what makes the signature hers."
         },
         {
-          "title": "Verifying",
-          "body": "Salim checks $\\text{Verify}(K^{+}_{A},\\ \\sigma)=h(m)$ — he needs **Anarkali's public key**. Option **(A)**."
+          "title": "How Salim checks",
+          "body": "What was done with a private key is checked with the matching **public** key. Everyone can have it."
+        },
+        {
+          "title": "Answer",
+          "body": "Anarkali's public key: option (A). Salim's own keys would be used for sending him secret messages, not for checking signatures."
         }
       ],
       "answer": {
@@ -1553,12 +1625,24 @@
       ],
       "steps": [
         {
-          "title": "Name resolution first",
-          "body": "After a restart the DNS cache is empty, so the host first sends a **DNS query** for the server's IP address."
+          "title": "What the host knows",
+          "body": "Only the name of the server. After a restart the DNS cache is empty."
         },
         {
-          "title": "Connect, then request",
-          "body": "1. With the IP, open a TCP connection: **TCP SYN** (three-way handshake).\n2. On the established connection send the **HTTP GET**.\n\nOption **(C)**."
+          "title": "First",
+          "body": "Ask for the IP address: DNS query."
+        },
+        {
+          "title": "Second",
+          "body": "Open a connection to this address: TCP SYN."
+        },
+        {
+          "title": "Third",
+          "body": "Ask for the page over the connection: HTTP GET."
+        },
+        {
+          "title": "Answer",
+          "body": "DNS query, TCP SYN, HTTP GET: option (C). Each step needs the result of the one before."
         }
       ],
       "answer": {
@@ -1605,11 +1689,19 @@
       "steps": [
         {
           "title": "P: reflexive",
-          "body": "$(a,b)R(a,b)$ since $a\\le a$. **P true.**"
+          "body": "$(a, b)\\,R\\,(a, b)$ needs $a \\le a$ or $b \\le b$. Both are true, so $P$ is true."
         },
         {
-          "title": "Q: transitive? — counterexample",
-          "body": "$(3,2)R(1,3)$ because $2\\le 3$; $(1,3)R(2,1)$ because $1\\le 2$. But $(3,2)R(2,1)$ needs $3\\le 2$ or $2\\le 1$ — both false. **Q false.** Option **(B)**."
+          "title": "Q: how it could fail",
+          "body": "The rule says \"or\", so two steps can use different coordinates. Look for such a case."
+        },
+        {
+          "title": "Counterexample",
+          "body": "$(3, 2)\\,R\\,(1, 3)$ because $2 \\le 3$. $(1, 3)\\,R\\,(2, 1)$ because $1 \\le 2$. But $(3, 2)\\,R\\,(2, 1)$ needs $3 \\le 2$ or $2 \\le 1$, and both are false."
+        },
+        {
+          "title": "Answer",
+          "body": "$P$ is true and $Q$ is false: option (B)."
         }
       ],
       "answer": {
@@ -1757,12 +1849,20 @@
       ],
       "steps": [
         {
-          "title": "Find the cycle",
-          "body": "$13\\equiv-4$. $(-4)^2=16\\equiv-1$, so $(-4)^4\\equiv 1\\pmod{17}$."
+          "title": "Use a smaller number",
+          "body": "$13 \\equiv 13 - 17 = -4 \\pmod{17}$."
+        },
+        {
+          "title": "Find when the powers repeat",
+          "body": "$(-4)^2 = 16 \\equiv -1$, so $(-4)^4 \\equiv 1$. The powers repeat every $4$."
         },
         {
           "title": "Reduce the exponent",
-          "body": "$99=4\\cdot 24+3$, so $13^{99}\\equiv(-4)^3=-64$. $-64+4\\cdot17=-64+68=4$. Answer **4**."
+          "body": "$99 = 4 \\times 24 + 3$, so $13^{99} \\equiv (-4)^3 = -64$."
+        },
+        {
+          "title": "Bring it into range",
+          "body": "$-64 + 68 = 4$. The answer is **4**."
         }
       ],
       "answer": {
@@ -1951,12 +2051,24 @@
       ],
       "steps": [
         {
-          "title": "Field widths",
-          "body": "Opcode: $\\lceil\\log_2 12\\rceil=4$ bits. Each register id: $\\log_2 64=6$ bits, three of them $=18$. Immediate $=12$. Total $=4+18+12=34$ bits."
+          "title": "Opcode",
+          "body": "$12$ instructions need $4$ bits ($2^3 = 8 < 12 \\le 16$)."
         },
         {
-          "title": "Byte-align and multiply",
-          "body": "$\\lceil 34/8\\rceil=5$ bytes per instruction, so $100\\times5=$ **500** bytes."
+          "title": "Registers",
+          "body": "$64 = 2^6$ registers need $6$ bits each. There are three: $18$ bits."
+        },
+        {
+          "title": "Whole instruction",
+          "body": "$4 + 18 + 12 = 34$ bits."
+        },
+        {
+          "title": "Align to bytes",
+          "body": "$34$ bits do not fit in $4$ bytes ($32$ bits), so each instruction takes $5$ bytes."
+        },
+        {
+          "title": "Program",
+          "body": "$100 \\times 5 = 500$ bytes."
         }
       ],
       "answer": {
@@ -1977,12 +2089,20 @@
       ],
       "steps": [
         {
-          "title": "Index + offset",
-          "body": "Let block $=2^b$ bytes. Sets $=\\dfrac{2^{19}}{8\\cdot 2^b}=2^{16-b}$ ⇒ index $=16-b$, offset $=b$, so index + offset $=16$ bits for **any** block size."
+          "title": "The block size is not given",
+          "body": "Call it $2^b$ bytes, so the offset has $b$ bits."
+        },
+        {
+          "title": "Sets",
+          "body": "The cache has $512$ KB $= 2^{19}$ bytes in $8$ ways: $\\dfrac{2^{19}}{2^3 \\cdot 2^b} = 2^{16-b}$ sets, so the index has $16 - b$ bits."
+        },
+        {
+          "title": "Add index and offset",
+          "body": "$(16 - b) + b = 16$ bits. The unknown $b$ cancels."
         },
         {
           "title": "Tag",
-          "body": "Tag $=40-16=$ **24** bits."
+          "body": "$40 - 16 = 24$ bits."
         }
       ],
       "answer": {
@@ -2388,11 +2508,11 @@
       "steps": [
         {
           "title": "What f computes",
-          "body": "`f(p, n)` = `max(f(p+1, n-1), p[0]-p[1])`, base value 0 when `n <= 1`. Unrolling, $f = \\max(0, a_0-a_1, a_1-a_2, a_2-a_3, a_3-a_4)$."
+          "body": "It takes `p[0] - p[1]`, compares it with the result for the rest of the array and returns the larger. With one element left it returns $0$."
         },
         {
           "title": "Adjacent differences",
-          "body": "For $a = \\{3,5,2,6,4\\}$:\n\n- $3-5 = -2$\n- $5-2 = 3$\n- $2-6 = -4$\n- $6-4 = 2$\n\n$\\max(0, -2, 3, -4, 2) = 3$.",
+          "body": "$3 - 5 = -2$, $5 - 2 = 3$, $2 - 6 = -4$, $6 - 4 = 2$.",
           "scene": {
             "hl": [
               {
@@ -2405,6 +2525,14 @@
             ],
             "caption": "Largest drop: 5 − 2 = 3"
           }
+        },
+        {
+          "title": "Take the maximum",
+          "body": "$\\max(-2, 3, -4, 2, 0) = 3$. The program prints $3$."
+        },
+        {
+          "title": "Remark",
+          "body": "It is the biggest drop from one element to the next, here from $5$ to $2$."
         }
       ],
       "answer": {
@@ -3070,12 +3198,20 @@
       ],
       "steps": [
         {
-          "title": "Miss-rate threshold",
-          "body": "With miss rate $m$:\n\n$$T = 10m + 1(1 - m) = 1 + 9m < 6 \\Rightarrow m < \\frac{5}{9} \\approx 55.6\\%$$"
+          "title": "Average time",
+          "body": "With miss rate $m$: $10m + 1(1 - m) = 1 + 9m$ ms."
         },
         {
-          "title": "Read the graph",
-          "body": "- 10 MB: $m = 80\\%$, $T = 1 + 9(0.8) = 8.2$ ms ✗\n- 20 MB: $m = 60\\%$, $T = 1 + 9(0.6) = 6.4$ ms ✗\n- 30 MB: $m = 40\\%$, $T = 1 + 9(0.4) = 4.6$ ms ✓\n\nSmallest size: **30 MB**."
+          "title": "Condition",
+          "body": "$1 + 9m < 6$ means $m < \\frac59$, about $55.6\\%$."
+        },
+        {
+          "title": "Read the figure",
+          "body": "$10$ MB: $80\\%$, too much. $20$ MB: $60\\%$, still too much ($6.4$ ms). $30$ MB: $40\\%$, which gives $4.6$ ms."
+        },
+        {
+          "title": "Answer",
+          "body": "$30$ MB."
         }
       ],
       "answer": {
@@ -3148,12 +3284,20 @@
       ],
       "steps": [
         {
-          "title": "total",
-          "body": "| name | capacity |\n|---|---|\n| Ajmer | 20 |\n| Bikaner | $10+10+20 = 40$ |\n| Churu | $10+20 = 30$ |\n| Dungargarh | 10 |"
+          "title": "First table: total",
+          "body": "The sum for each district: Ajmer $20$, Bikaner $10 + 10 + 20 = 40$, Churu $10 + 20 = 30$, Dungargarh $10$."
         },
         {
-          "title": "total_avg and filter",
-          "body": "Average of the totals $= \\dfrac{20 + 40 + 30 + 10}{4} = \\dfrac{100}{4} = 25$.\n\nTotals $\\ge 25$: Bikaner (40), Churu (30) → **2** tuples."
+          "title": "Second table: the average",
+          "body": "$\\dfrac{20 + 40 + 30 + 10}{4} = 25$. It is the average of the four **totals**, not of the seven rows."
+        },
+        {
+          "title": "Final query",
+          "body": "Districts whose total is at least $25$: Bikaner and Churu."
+        },
+        {
+          "title": "Answer",
+          "body": "$2$ tuples."
         }
       ],
       "answer": {
@@ -3174,12 +3318,20 @@
       ],
       "steps": [
         {
-          "title": "Condition",
-          "body": "$$\\frac{L}{B} \\ge 2T_p \\Rightarrow L_{min} = 2 T_p B$$"
+          "title": "Why there is a minimum size",
+          "body": "In CSMA/CD the sender must still be sending when news of a collision comes back. In the worst case that takes a full round trip, $2T_p$."
         },
         {
-          "title": "Compute",
-          "body": "$L_{min} = 2 \\times 40\\times10^{-6} \\times 20\\times10^{6} = 1600$ bits $= \\dfrac{1600}{8} = 200$ bytes."
+          "title": "Round trip",
+          "body": "$2 \\times 40\\ \\mu s = 80\\ \\mu s$."
+        },
+        {
+          "title": "Bits sent in that time",
+          "body": "$80 \\times 10^{-6} \\times 20 \\times 10^6 = 1600$ bits."
+        },
+        {
+          "title": "Convert to bytes",
+          "body": "$1600 / 8 = 200$ bytes."
         }
       ],
       "answer": {

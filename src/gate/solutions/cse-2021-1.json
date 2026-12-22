@@ -11,11 +11,15 @@
       "steps": [
         {
           "title": "Write the total",
-          "body": "Boys $=7k$, girls $=3k$, total $=7k+3k=10k$ with $k$ a positive integer."
+          "body": "With $7k$ boys and $3k$ girls the class has $10k$ students, where $k$ is a whole number."
         },
         {
-          "title": "Check the options",
-          "body": "$21, 37, 73$ are not multiples of $10$. $50=10\\times5$ gives $k=5$: $35$ boys and $15$ girls."
+          "title": "Use it",
+          "body": "The total must be a multiple of $10$. Among $21, 37, 50, 73$ only $50$ is."
+        },
+        {
+          "title": "Check",
+          "body": "$k = 5$ gives $35$ boys and $15$ girls: option (C)."
         }
       ],
       "answer": {
@@ -111,11 +115,15 @@
       "steps": [
         {
           "title": "Sentence (i)",
-          "body": "\"Everybody\" is a singular indefinite pronoun, so \"Everybody … *is* prepared\" is grammatically correct."
+          "body": "*Everybody* is singular in grammar, so \"Everybody ... **is** prepared\" is correct."
         },
         {
           "title": "Sentence (ii)",
-          "body": "\"he\" can refer to either Babu or Danish — we cannot tell who enjoys chess. The sentence is ambiguous."
+          "body": "\"He\" can mean Babu or Danish. We cannot tell who enjoys chess, so the sentence has two meanings: it is ambiguous."
+        },
+        {
+          "title": "Answer",
+          "body": "Option (C)."
         }
       ],
       "answer": {
@@ -217,12 +225,16 @@
       ],
       "steps": [
         {
-          "title": "Find the relation",
-          "body": "A writer creates/performs writing (a book); the professional who performs surgery is a doctor."
+          "title": "Read the full pair",
+          "body": "\"Writer is to ___\": a writer produces a **book**. The first blank must be the person who does surgery: a **doctor**."
         },
         {
-          "title": "Fill the blanks",
-          "body": "\"*Doctor* is to surgery as writer is to *book*\" — practitioner : work."
+          "title": "Check the relation",
+          "body": "Doctor : surgery and writer : book are both \"person : the work they do\"."
+        },
+        {
+          "title": "Rule out the others",
+          "body": "A plan, a hospital and a medicine are not persons. The answer is (C)."
         }
       ],
       "answer": {
@@ -375,12 +387,20 @@
       ],
       "steps": [
         {
-          "title": "All distinct",
-          "body": "Total outcomes $10^5$. All different: $10\\cdot9\\cdot8\\cdot7\\cdot6=30240$. $P=\\dfrac{30240}{100000}=0.3024$."
+          "title": "Work with the opposite",
+          "body": "\"At least two identical\" has many cases. \"All five different\" is one simple case."
         },
         {
-          "title": "Complement",
-          "body": "$P(\\text{at least two identical})=1-0.3024=0.6976$."
+          "title": "Count all outcomes",
+          "body": "$10$ choices from each of $5$ bags: $10^5 = 100000$."
+        },
+        {
+          "title": "Count \"all different\"",
+          "body": "$10 \\times 9 \\times 8 \\times 7 \\times 6 = 30240$, so its probability is $0.3024$."
+        },
+        {
+          "title": "Subtract",
+          "body": "$1 - 0.3024 = 0.6976$, option (C). Option (A) is the opposite case."
         }
       ],
       "answer": {
@@ -479,12 +499,16 @@
       ],
       "steps": [
         {
-          "title": "Key phrase",
-          "body": "\"Such measures sidestep addressing the core problems\" — they avoid the root causes (poverty, inequality)."
+          "title": "Find the main claim",
+          "body": "\"Such measures **sidestep** addressing the core problems\": they avoid the real causes, which are poverty and income inequality."
         },
         {
-          "title": "Match",
-          "body": "Only (D) says AOM address the problem superficially."
+          "title": "Test the options",
+          "body": "(A) and (C) say that the measures do address the core problems: the opposite. (B) says that less obesity reduces poverty: the passage does not say this."
+        },
+        {
+          "title": "Answer",
+          "body": "(D): the measures deal with the problem only on the surface."
         }
       ],
       "answer": {
@@ -629,12 +653,16 @@
       ],
       "steps": [
         {
-          "title": "Take logs",
-          "body": "$\\log f_1=n\\log 10=\\Theta(n)$, $\\log f_2=\\log^2 n$, $\\log f_3=\\sqrt n\\,\\log n$."
+          "title": "Take logarithms",
+          "body": "$\\log f_1 = n \\log 10$. $\\log f_2 = (\\log n)^2$. $\\log f_3 = \\sqrt n \\log n$."
         },
         {
-          "title": "Order the logs",
-          "body": "$\\log^2 n \\ll \\sqrt n\\log n \\ll n$ (since $\\log n\\ll\\sqrt n$ and $\\sqrt n\\log n\\ll n$). Because the gaps are not just constant factors, the functions themselves follow the same order: $f_2<f_3<f_1$."
+          "title": "Compare",
+          "body": "$(\\log n)^2$ is smallest, since $\\log n$ grows more slowly than $\\sqrt n$. Then comes $\\sqrt n \\log n$, and $n$ is largest."
+        },
+        {
+          "title": "Answer",
+          "body": "$f_2, f_3, f_1$: option (D). The logarithms differ by more than a constant factor, so the order of the functions is the same."
         }
       ],
       "answer": {
@@ -679,12 +707,20 @@
       ],
       "steps": [
         {
+          "title": "Activation tree",
+          "body": "The main procedure is the root, and the children of a node are the procedures it calls, from left to right in time."
+        },
+        {
           "title": "Calls",
-          "body": "A procedure is called before any procedure it calls, and siblings are called left to right: that is preorder."
+          "body": "A procedure is called first, and then it calls its children one after another. Parent before children is **preorder**: $S_1$ is true."
         },
         {
           "title": "Returns",
-          "body": "A procedure returns only after all its callees have returned: that is postorder."
+          "body": "A procedure returns only after all its children have returned. Children before parent is **postorder**: $S_2$ is true."
+        },
+        {
+          "title": "Answer",
+          "body": "Both are true: option (C)."
         }
       ],
       "answer": {
@@ -893,12 +929,20 @@
       ],
       "steps": [
         {
-          "title": "Request",
-          "body": "The sender knows only the target IP, so it sends to `FF:FF:FF:FF:FF:FF`. $S_2$ true."
+          "title": "What ARP does",
+          "body": "It finds the MAC address that belongs to a known IP address."
         },
         {
-          "title": "Reply",
-          "body": "The target learned the requester's MAC from the request and replies directly (unicast). $S_1$ false."
+          "title": "The request",
+          "body": "The sender does not know the MAC address yet, so it asks everyone: the destination is the broadcast address `FF:FF:FF:FF:FF:FF`. $S_2$ is true."
+        },
+        {
+          "title": "The reply",
+          "body": "The request contained the sender's MAC address, so the reply goes only to that machine (unicast). $S_1$ is false."
+        },
+        {
+          "title": "Answer",
+          "body": "Option (C)."
         }
       ],
       "answer": {
@@ -943,8 +987,12 @@
       ],
       "steps": [
         {
+          "title": "Look at the array",
+          "body": "It is already sorted."
+        },
+        {
           "title": "Insertion sort",
-          "body": "Each new key is compared once with its left neighbour, which is smaller, so it stays: $n-1=7$ comparisons.",
+          "body": "Each element is compared once with its left neighbour and stays: $7$ comparisons.",
           "scene": {
             "hl": [
               {
@@ -959,8 +1007,12 @@
           }
         },
         {
-          "title": "Others",
-          "body": "Selection sort: always $\\binom{8}{2}=28$. Quicksort with last pivot on sorted input: worst case $7+6+\\dots+1=28$. Mergesort on sorted input: each merge exhausts the left run first: $4\\cdot1+2\\cdot2+1\\cdot4=12$."
+          "title": "The others",
+          "body": "Selection sort always needs $28$. Quicksort with the last element as pivot has its worst case: $28$. Mergesort needs $4 + 4 + 4 = 12$."
+        },
+        {
+          "title": "Answer",
+          "body": "Insertion sort: option (C)."
         }
       ],
       "answer": {
@@ -1019,12 +1071,16 @@
       ],
       "steps": [
         {
-          "title": "Constant-time choice",
-          "body": "Look at the root (assume $n\\ge2$). If it has a right child, the root is smaller than that child, so it is not the maximum — pick the root. Otherwise the root is the maximum and has a left child; pick that left child."
+          "title": "What is asked",
+          "body": "**Any** element that is not the maximum. We need not find the maximum."
+        },
+        {
+          "title": "How to get one",
+          "body": "Look at the root. If it has a right child, that child is larger, so the root is a good choice. If it has none, the root is the maximum, and its left child is a good choice."
         },
         {
           "title": "Cost",
-          "body": "At most one comparison/pointer check: $\\Theta(1)$."
+          "body": "A fixed number of steps: $\\Theta(1)$, option (D). (There must be at least two elements.)"
         }
       ],
       "answer": {
@@ -1556,12 +1612,20 @@
       ],
       "steps": [
         {
-          "title": "Mean",
-          "body": "With rate $\\lambda = 2$: $f(x) = 2e^{-2x}$ for $x \\ge 0$ and $E[X] = \\frac{1}{\\lambda} = \\frac{1}{2}$."
+          "title": "Expected lifetime",
+          "body": "For an exponential variable with parameter $\\lambda$ the mean is $\\frac1\\lambda = \\frac12$."
         },
         {
-          "title": "Tail probability",
-          "body": "$P(X > \\tfrac12) = \\int_{1/2}^{\\infty} 2e^{-2x}\\,dx = e^{-2 \\cdot \\frac12} = e^{-1} \\approx 0.3679 \\approx 0.37$."
+          "title": "Chance to live longer than t",
+          "body": "$P(X > t) = e^{-\\lambda t}$."
+        },
+        {
+          "title": "Put in the mean",
+          "body": "$P\\left(X > \\frac12\\right) = e^{-2 \\times \\frac12} = e^{-1} \\approx 0.37$."
+        },
+        {
+          "title": "Remark",
+          "body": "The answer is $e^{-1}$ for every $\\lambda$. It is not $0.5$, because the mean is not the middle value of this distribution."
         }
       ],
       "answer": {
@@ -1614,12 +1678,20 @@
       ],
       "steps": [
         {
-          "title": "Rationalise",
-          "body": "$\\dfrac{\\sqrt{2x+22}-4}{x+3} \\cdot \\dfrac{\\sqrt{2x+22}+4}{\\sqrt{2x+22}+4} = \\dfrac{2x+22-16}{(x+3)(\\sqrt{2x+22}+4)} = \\dfrac{2(x+3)}{(x+3)(\\sqrt{2x+22}+4)} = \\dfrac{2}{\\sqrt{2x+22}+4}$."
+          "title": "Put x = −3",
+          "body": "We get $\\frac{4 - 4}{0} = \\frac00$. So we must simplify first."
         },
         {
-          "title": "Substitute",
-          "body": "At $x=-3$: $\\sqrt{-6+22} = \\sqrt{16} = 4$, so the limit is $\\dfrac{2}{4+4} = \\dfrac14 = 0.25$."
+          "title": "Multiply above and below by the sum",
+          "body": "$\\dfrac{(2x + 22) - 16}{(x+3)(\\sqrt{2x+22} + 4)} = \\dfrac{2(x+3)}{(x+3)(\\sqrt{2x+22}+4)} = \\dfrac{2}{\\sqrt{2x+22}+4}$."
+        },
+        {
+          "title": "Now put x = −3",
+          "body": "$\\dfrac{2}{4 + 4} = 0.25$."
+        },
+        {
+          "title": "Check with derivatives",
+          "body": "L'Hôpital: the derivative of the top is $\\frac{1}{\\sqrt{2x+22}} = \\frac14$, and that of the bottom is $1$."
         }
       ],
       "answer": {
@@ -1694,12 +1766,20 @@
       ],
       "steps": [
         {
-          "title": "Offset and index",
-          "body": "Offset: $64 = 2^6$ bytes → 6 bits. Lines: $\\dfrac{32\\text{ KB}}{64\\text{ B}} = \\dfrac{2^{15}}{2^6} = 2^9$ → 9 index bits."
+          "title": "Address length",
+          "body": "$2^{32}$ bytes of memory need $32$-bit addresses."
+        },
+        {
+          "title": "Offset",
+          "body": "A block has $64 = 2^6$ bytes: $6$ bits."
+        },
+        {
+          "title": "Index",
+          "body": "The cache has $2^{15} / 2^6 = 2^9$ lines, and it is direct mapped: $9$ bits."
         },
         {
           "title": "Tag",
-          "body": "Address is 32 bits, so tag $= 32 - 9 - 6 = 17$ bits."
+          "body": "$32 - 9 - 6 = 17$ bits."
         }
       ],
       "answer": {
@@ -1782,8 +1862,12 @@
       ],
       "steps": [
         {
-          "title": "Order by burst",
-          "body": "Run 10, then 16, then 20 ms.",
+          "title": "Choose the schedule",
+          "body": "All processes arrive together and the burst lengths are known. Shortest Job First gives the least average waiting time, because a short job placed early delays the others the least."
+        },
+        {
+          "title": "Order the jobs",
+          "body": "Run the $10$ ms job, then $16$ ms, then $20$ ms.",
           "scene": {
             "upto": 46,
             "cursor": 46,
@@ -1792,7 +1876,11 @@
         },
         {
           "title": "Waiting times",
-          "body": "Waits are $0$, $10$, $10+16 = 26$. Average $= \\frac{0+10+26}{3} = \\frac{36}{3} = 12$ ms."
+          "body": "The first waits $0$. The second waits for the first: $10$. The third waits for both: $10 + 16 = 26$."
+        },
+        {
+          "title": "Average",
+          "body": "$\\dfrac{0 + 10 + 26}{3} = \\dfrac{36}{3} = 12$ ms."
         }
       ],
       "animation": {
@@ -1895,11 +1983,19 @@
       "steps": [
         {
           "title": "What the join pairs",
-          "body": "$empAge \\bowtie_{age > age1} \\rho_{empNo1,age1}(empAge)$ pairs each employee $e$ with every employee $e'$ whose age is strictly less than $e$'s age."
+          "body": "Every employee with every **younger** employee."
         },
         {
-          "title": "Projection",
-          "body": "$\\Pi_{empNo}$ keeps $e$ iff at least one such $e'$ exists, i.e. $e$'s age is not the minimum. Employees with the minimum age have no partner and disappear."
+          "title": "Who is left",
+          "body": "An employee appears if there is at least one younger person. Those with the minimum age have no partner and disappear."
+        },
+        {
+          "title": "Answer",
+          "body": "All employees whose age is not the minimum: option (C)."
+        },
+        {
+          "title": "Remark",
+          "body": "To get those with the minimum age, take away this result from all employee numbers."
         }
       ],
       "answer": {
@@ -2093,12 +2189,20 @@
       ],
       "steps": [
         {
-          "title": "Work per level",
-          "body": "Level 0 does $7n$. Level 1 does $7(\\frac n2 + \\frac{2n}{5}) = 7n \\cdot \\frac{9}{10}$. Level $k$ does at most $7n(\\frac{9}{10})^k$."
+          "title": "Work at the top",
+          "body": "$7n$."
         },
         {
-          "title": "Sum",
-          "body": "$T(n) \\le 7n \\sum_{k \\ge 0} (0.9)^k = 7n \\cdot \\frac{1}{1 - 0.9} = 70n$ (plus $O(n)$ leaves). Also $T(n) \\ge 7n$. Hence $T(n) = \\Theta(n)$."
+          "title": "Work one level lower",
+          "body": "The two parts have together $\\frac n2 + \\frac{2n}{5} = \\frac{9n}{10}$ elements, so the work is $7n \\times 0.9$. Each level has at most $0.9$ times the work of the one above."
+        },
+        {
+          "title": "Add",
+          "body": "$7n(1 + 0.9 + 0.9^2 + \\dots) \\le 7n \\times 10 = 70n$. And the first level alone is $7n$."
+        },
+        {
+          "title": "Answer",
+          "body": "$\\Theta(n)$, option (C). When the parts together are smaller than the whole, the top level decides."
         }
       ],
       "answer": {
@@ -2431,12 +2535,20 @@
       ],
       "steps": [
         {
-          "title": "Order of H",
-          "body": "$|H|$ divides 6 and $1 < |H| < 6$, so $|H| \\in \\{2, 3\\}$. Every group of prime order is cyclic (any non-identity element generates it). So $H$ is always cyclic."
+          "title": "Size of H",
+          "body": "It divides $6$ and lies between $1$ and $6$: $2$ or $3$. Both are prime."
+        },
+        {
+          "title": "H is cyclic",
+          "body": "In a group of prime order every element except the identity generates the whole group."
         },
         {
           "title": "G need not be cyclic",
-          "body": "$S_3$ has order 6 but no element of order 6 (its elements have orders 1, 2, 3), so it is not cyclic. Hence $G$ may not be cyclic."
+          "body": "The group $S_3$ of all permutations of three things has $6$ elements, but none of order $6$."
+        },
+        {
+          "title": "Answer",
+          "body": "Option (B)."
         }
       ],
       "answer": {
@@ -3392,12 +3504,20 @@
       ],
       "steps": [
         {
-          "title": "Recognise Horner",
-          "body": "$\\text{total} = (\\dots((Y_0 x + Y_1)x + Y_2)\\dots)x + Y_9 = \\sum_{k=0}^{9} Y_k\\,x^{9-k}$."
+          "title": "What the loop does",
+          "body": "`total = x * total + Y[i]` with $x = 2$ and all $Y[i] = 1$: each step doubles the total and adds $1$."
         },
         {
-          "title": "Evaluate",
-          "body": "With $Y_k = 1$, $x = 2$: $\\sum_{k=0}^{9} 2^k = 2^{10} - 1 = 1023$. (Trace: 1, 3, 7, 15, …, each step $2t+1$, giving $2^{i+1}-1$ after index $i$.)"
+          "title": "Follow the values",
+          "body": "$1, 3, 7, 15, 31, 63, 127, 255, 511, 1023$. The start and $9$ steps give $10$ values."
+        },
+        {
+          "title": "See the rule",
+          "body": "After $k$ values the total is $2^k - 1$. For $k = 10$ it is $1023$."
+        },
+        {
+          "title": "Remark",
+          "body": "This is Horner's rule for a polynomial: here $2^9 + 2^8 + \\dots + 1$."
         }
       ],
       "answer": {
@@ -3447,12 +3567,24 @@
       ],
       "steps": [
         {
-          "title": "Build the DAG",
-          "body": "- Leaves: `b`, `c`, `1` (3 nodes).\n- `+(b, c)` labelled a, d (1 node).\n- `+(a, 1)` labelled e, f — since d is the same node as a, `d + 1` is the same as `a + 1` (1 node).\n- `+(e, f)` labelled g (1 node)."
+          "title": "Leaves",
+          "body": "`b`, `c` and the constant `1`: $3$ nodes."
+        },
+        {
+          "title": "First sums",
+          "body": "`b + c` is computed twice, but a DAG keeps one node for it, with the labels a and d."
+        },
+        {
+          "title": "Next sums",
+          "body": "`a + 1` and `d + 1` are the same, since a and d are one node. One node with the labels e and f."
+        },
+        {
+          "title": "Last sum",
+          "body": "`e + f` is a node for g. Both its edges go to the same node."
         },
         {
           "title": "Count",
-          "body": "$3 + 1 + 1 + 1 = 6$ nodes."
+          "body": "$3 + 1 + 1 + 1 = 6$."
         }
       ],
       "answer": {
@@ -3501,12 +3633,20 @@
       ],
       "steps": [
         {
-          "title": "Eigenvalues of J",
-          "body": "$J$ has rank 1 with eigenvector $(1,1,1,1)^T$: $J\\mathbf 1 = 4\\cdot\\mathbf 1$, so its eigenvalues are $4, 0, 0, 0$."
+          "title": "See the pattern",
+          "body": "The matrix is $J - I$, where $J$ has all entries $1$ and $I$ is the identity."
         },
         {
-          "title": "Shift by I",
-          "body": "$(J - I)v = (\\lambda - 1)v$, so eigenvalues are $3, -1, -1, -1$. Largest $= 3$. Check: trace $= 3 - 3 = 0$ ✓."
+          "title": "Eigenvalues of J",
+          "body": "Each row adds up to $4$, so $(1,1,1,1)$ has eigenvalue $4$. $J$ has rank $1$, so the others are $0, 0, 0$."
+        },
+        {
+          "title": "Subtract I",
+          "body": "Every eigenvalue goes down by $1$: $3, -1, -1, -1$. The largest is **3**."
+        },
+        {
+          "title": "Check",
+          "body": "They add up to $0$, which is the trace of the matrix."
         }
       ],
       "answer": {
@@ -3527,12 +3667,16 @@
       ],
       "steps": [
         {
-          "title": "Cycle time",
-          "body": "$\\max(150,120,150,160,140) + 5 = 160 + 5 = 165$ ns."
+          "title": "Clock cycle",
+          "body": "All stages move together, so the cycle must fit the slowest stage plus one register delay: $160 + 5 = 165$ ns."
+        },
+        {
+          "title": "Number of cycles",
+          "body": "The first instruction needs $5$ cycles to pass through all stages. After that one instruction finishes in every cycle, so the other $99$ need $99$ cycles: $5 + 99 = 104$."
         },
         {
           "title": "Total time",
-          "body": "$(k + n - 1)\\times t = (5 + 100 - 1) \\times 165 = 104 \\times 165 = 17160$ ns."
+          "body": "$104 \\times 165 = 17160$ ns."
         }
       ],
       "answer": {
@@ -3553,12 +3697,20 @@
       ],
       "steps": [
         {
-          "title": "P(received H)",
-          "body": "$P(H_r) = 0.1 \\times 0.3 + 0.9 \\times 0.8 = 0.03 + 0.72 = 0.75$."
+          "title": "What is asked",
+          "body": "We know the received signal is $H$ and want the chance that $H$ was sent: $P(H_s \\mid H_r)$. This reverses the given probabilities, so use Bayes' theorem."
         },
         {
-          "title": "Posterior",
-          "body": "$P(H_s \\mid H_r) = \\dfrac{0.03}{0.75} = 0.04$."
+          "title": "Two ways to receive H",
+          "body": "Sent $H$ and received $H$: $0.1 \\times 0.3 = 0.03$. Sent $L$ and received $H$: $0.9 \\times 0.8 = 0.72$."
+        },
+        {
+          "title": "Total probability",
+          "body": "$P(H_r) = 0.03 + 0.72 = 0.75$."
+        },
+        {
+          "title": "Bayes' theorem",
+          "body": "$$P(H_s \\mid H_r) = \\frac{0.03}{0.75} = 0.04$$ It is small because $H$ is rarely sent and $L$ is usually received wrongly as $H$."
         }
       ],
       "answer": {

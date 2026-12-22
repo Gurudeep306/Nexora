@@ -65,12 +65,16 @@
       ],
       "steps": [
         {
-          "title": "Size of E",
-          "body": "$|W|=|X\\times Y|=xy$, so $|E|=|\\mathcal P(W)|=2^{xy}$."
+          "title": "Size of W",
+          "body": "$W = X \\times Y$ has $xy$ pairs."
         },
         {
-          "title": "Count functions Z → E",
-          "body": "Each of the $z$ elements of $Z$ independently picks one of $2^{xy}$ images:\n$$|E|^{|Z|}=\\left(2^{xy}\\right)^{z}=2^{xyz}.$$"
+          "title": "Size of E",
+          "body": "$E$ holds all subsets of $W$: $2^{xy}$ elements."
+        },
+        {
+          "title": "Functions from Z to E",
+          "body": "Each of the $z$ elements of $Z$ can go to any of the $2^{xy}$ elements: $$\\left(2^{xy}\\right)^z = 2^{xyz}$$ This is option (D). The number of functions is always $|\\text{target}|^{|\\text{source}|}$."
         }
       ],
       "answer": {
@@ -115,12 +119,20 @@
       ],
       "steps": [
         {
-          "title": "Closure",
-          "body": "$2\\times5=10\\equiv0\\pmod{10}$ and $0\\notin$ the set, so it is not closed — (A) is true."
+          "title": "(A)",
+          "body": "$2 \\times 5 = 10$, which is $0$ modulo $10$, and $0$ is not in the set. Not closed: true."
         },
         {
-          "title": "Inverses",
-          "body": "$\\gcd(2,10)=2$ and $\\gcd(8,10)=2$, so $2$ and $8$ have no inverse mod 10 — (B), (D) true.\n\n$3\\times7=21\\equiv1\\pmod{10}$ and $7$ is in the set, so $3$ **does** have an inverse — (C) is false."
+          "title": "(B) and (D)",
+          "body": "Multiples of $2$ and $8$ are even, so they never give $1$ modulo $10$. No inverse: true."
+        },
+        {
+          "title": "(C)",
+          "body": "$3 \\times 7 = 21$, which is $1$ modulo $10$. So $3$ **has** an inverse, and the statement is false."
+        },
+        {
+          "title": "Answer",
+          "body": "Option (C)."
         }
       ],
       "answer": {
@@ -166,12 +178,20 @@
       ],
       "steps": [
         {
-          "title": "Reflexivity fails",
-          "body": "$(x,y)\\,R\\,(x,y)$ needs $x<x$, which is false. So $R$ is irreflexive, hence not reflexive."
+          "title": "What both kinds need",
+          "body": "A partial order and an equivalence relation must both be **reflexive**: every element is related to itself."
         },
         {
-          "title": "Conclude",
-          "body": "Without reflexivity $R$ can be neither a partial order (nor total order) nor an equivalence relation. (It is in fact a strict order: irreflexive and transitive.)"
+          "title": "Test it",
+          "body": "$(x, y)\\,R\\,(x, y)$ would need $x < x$ and $y > y$. Both are false."
+        },
+        {
+          "title": "Answer",
+          "body": "$R$ is not reflexive, so it is neither: option (A)."
+        },
+        {
+          "title": "Remark",
+          "body": "$R$ is transitive and never relates an element to itself. That makes it a *strict* order, like $<$, which is not the same as a partial order."
         }
       ],
       "answer": {
@@ -217,11 +237,15 @@
       "steps": [
         {
           "title": "How TTL works",
-          "body": "Each router decrements TTL by 1 and discards the datagram (sending ICMP Time Exceeded) when it reaches 0."
+          "body": "Each router lowers TTL by one. When it reaches $0$, the packet is thrown away."
         },
         {
-          "title": "Purpose",
-          "body": "This bounds the number of hops, preventing packets from looping indefinitely when routing tables are inconsistent."
+          "title": "What it protects against",
+          "body": "If routing tables are wrong for a while, a packet can go round in a circle. Without TTL it would do so for ever."
+        },
+        {
+          "title": "Answer",
+          "body": "It prevents endless looping: option (C). In spite of its name it counts hops, not time, so (A), (B) and (D) are wrong."
         }
       ],
       "answer": {
@@ -490,12 +514,20 @@
       ],
       "steps": [
         {
-          "title": "Instruction size",
-          "body": "$24$ bits $=3$ bytes, so legal PCs are $300+3k$, i.e. $(PC-300)\\bmod 3=0$."
+          "title": "Size of an instruction",
+          "body": "$24$ bits $= 3$ bytes."
         },
         {
-          "title": "Test options",
-          "body": "$400-300=100$, $100\\bmod3=1$ ✗; $500-300=200$, $200\\bmod3=2$ ✗; $600-300=300$, $300\\bmod3=0$ ✓; $700-300=400$, $400\\bmod3=1$ ✗."
+          "title": "Legal addresses",
+          "body": "The program counter starts at $300$ and moves in steps of $3$, so it is always $300 + 3k$. Since $300$ is a multiple of $3$, every legal value is a multiple of $3$."
+        },
+        {
+          "title": "Test the options",
+          "body": "$400$, $500$ and $700$ are not multiples of $3$. $600$ is."
+        },
+        {
+          "title": "Answer",
+          "body": "$600$, option (C)."
         }
       ],
       "answer": {
@@ -537,12 +569,20 @@
       ],
       "steps": [
         {
-          "title": "Minimum is a leaf",
-          "body": "Any internal node is larger than its children, so the minimum has no children."
+          "title": "Where the smallest can be",
+          "body": "In a max heap every parent is at least as large as its children. So the smallest element is in a leaf."
         },
         {
-          "title": "Scan the leaves",
-          "body": "Leaves occupy indices $\\lfloor n/2\\rfloor+1\\dots n$: about $n/2$ elements, unordered among themselves. Scanning them costs $\\Theta(n/2)=\\Theta(n)$, and no algorithm can skip a leaf."
+          "title": "How many leaves",
+          "body": "About $\\frac n2$, and they have no order among themselves."
+        },
+        {
+          "title": "Cost",
+          "body": "We must look at all of them: $\\Theta(n)$, option (A)."
+        },
+        {
+          "title": "Compare",
+          "body": "The **largest** element is at the root and needs only $\\Theta(1)$."
         }
       ],
       "answer": {
@@ -584,11 +624,19 @@
       "steps": [
         {
           "title": "Lightest edges",
-          "body": "Weight $2|i-j|\\ge2$, with equality iff $|i-j|=1$."
+          "body": "The weight $2|i - j|$ is at least $2$. It is exactly $2$ for neighbours, such as $v_1$ and $v_2$."
         },
         {
-          "title": "Build the MST",
-          "body": "The path $v_1-v_2-\\dots-v_n$ has $n-1$ edges, each weight 2, and spans all vertices. Any spanning tree has $n-1$ edges of weight $\\ge2$, so this is optimal.\n$$W=2(n-1)=2n-2.$$"
+          "title": "Use only these",
+          "body": "The path $v_1, v_2, \\dots, v_n$ joins all vertices with $n - 1$ edges of weight $2$."
+        },
+        {
+          "title": "Why nothing is better",
+          "body": "Every spanning tree has $n - 1$ edges, and none weighs less than $2$."
+        },
+        {
+          "title": "Answer",
+          "body": "$2(n - 1) = 2n - 2$, option (B)."
         }
       ],
       "answer": {
@@ -630,12 +678,20 @@
       ],
       "steps": [
         {
-          "title": "Equal weights",
-          "body": "Every edge adds 1, so tentative distances of discovered vertices are $d$ or $d+1$ and are discovered in nondecreasing order."
+          "title": "What Dijkstra needs",
+          "body": "At each step it takes the unvisited vertex with the smallest distance. A heap costs $O(\\log V)$ for this."
+        },
+        {
+          "title": "What changes without weights",
+          "body": "Every edge has the same length, so vertices are found in order of distance. The one found first is always the nearest."
         },
         {
           "title": "Data structure",
-          "body": "A FIFO queue extracts the minimum in $O(1)$; the run is BFS, $O(V+E)$ — linear."
+          "body": "\"First found, first taken\" is a **queue**, with $O(1)$ per operation. The algorithm becomes BFS, with time $O(V + E)$."
+        },
+        {
+          "title": "Answer",
+          "body": "Option (A)."
         }
       ],
       "answer": {
@@ -677,12 +733,20 @@
       ],
       "steps": [
         {
-          "title": "Worst case",
-          "body": "Right-skewed chain: indices $1,3,7,15,\\dots$; node $k$ sits at $2^k-1$ (since $i\\to2i+1$)."
+          "title": "Which tree needs the most room?",
+          "body": "The one whose last node has the largest index. Going right gives $2i + 1$, larger than $2i$."
         },
         {
-          "title": "Size",
-          "body": "The $n$-th node needs index $2^n-1$, and no tree on $n$ nodes uses a larger index (depth $\\le n-1$, max index $2^n-1$). So the minimum size is $2^n-1$."
+          "title": "Follow a chain to the right",
+          "body": "$1, 3, 7, 15, \\dots$: the $k$-th node is at $2^k - 1$."
+        },
+        {
+          "title": "Answer",
+          "body": "With $n$ nodes the last one is at $2^n - 1$, so $X$ needs that size: option (D)."
+        },
+        {
+          "title": "Check",
+          "body": "$n = 2$: root at $1$ and right child at $3$. The size needed is $3 = 2^2 - 1$."
         }
       ],
       "answer": {
@@ -724,12 +788,20 @@
       ],
       "steps": [
         {
-          "title": "Swap counts",
-          "body": "Selection sort: one swap per position, $\\le n-1$ total.\nInsertion sort: one shift per inversion, up to $\\Theta(n^2)$.\nQuick sort: $\\Theta(n\\log n)$ swaps on average.\nHeap sort: $\\Theta(n\\log n)$ swaps (sift-downs)."
+          "title": "Selection sort",
+          "body": "It finds the smallest element that is left and puts it in place with **one** swap. That is at most $n - 1$ swaps."
         },
         {
-          "title": "Conclude",
-          "body": "Selection sort needs the fewest swaps."
+          "title": "Insertion sort",
+          "body": "Elements move by one place at a time, up to $\\Theta(n^2)$ moves."
+        },
+        {
+          "title": "Quick sort and heap sort",
+          "body": "Both use about $n \\log n$ swaps."
+        },
+        {
+          "title": "Answer",
+          "body": "Selection sort: option (C). It still makes many comparisons; only the swaps are few."
         }
       ],
       "answer": {
@@ -822,12 +894,24 @@
       ],
       "steps": [
         {
-          "title": "S ≤ R",
-          "body": "Every NP problem reduces to $S$ (NP-complete), and $S\\le_pR$; by transitivity every NP problem reduces to $R$, so $R$ is **NP-hard**. Since $R$ is not known to be in NP, it is not known to be NP-complete."
+          "title": "Read \"reducible\" as \"not harder than\"",
+          "body": "$Q$ is not harder than $S$, and $S$ is not harder than $R$."
         },
         {
-          "title": "Q ≤ S",
-          "body": "This shows $Q$ is no harder than $S$ (indeed $Q\\in$ NP), but says nothing about $Q$ being hard."
+          "title": "About R",
+          "body": "$S$ is among the hardest problems of NP. $R$ is at least as hard, so $R$ is **NP-hard**."
+        },
+        {
+          "title": "Is R NP-complete?",
+          "body": "For that $R$ must also be in NP, and we do not know this. So (A) is wrong."
+        },
+        {
+          "title": "About Q",
+          "body": "It may be very easy. Nothing says that it is hard, so (C) and (D) are wrong."
+        },
+        {
+          "title": "Answer",
+          "body": "Option (B)."
         }
       ],
       "answer": {
@@ -872,12 +956,20 @@
       ],
       "steps": [
         {
-          "title": "Right-to-left pass",
-          "body": "`max = -inf; for i = n-1 down to 0: if X[i] > max: output X[i]; max = X[i]`"
+          "title": "What must be known",
+          "body": "An element is a leader if it is greater than the largest element on its right."
+        },
+        {
+          "title": "Go from right to left",
+          "body": "Keep the largest value seen so far. For each element compare once: if it is greater, it is a leader and becomes the new largest value."
+        },
+        {
+          "title": "Cost",
+          "body": "One comparison for each element: linear time. Option (B)."
         },
         {
           "title": "Example",
-          "body": "$X=[16,17,4,3,5,2]$: from the right, $2$ (max $-\\infty$) leader, $5>2$ leader, $3<5$, $4<5$, $17>5$ leader, $16<17$. Leaders: $17,5,2$."
+          "body": "For $16, 17, 4, 3, 5, 2$ the leaders found from the right are $2, 5, 17$. A pass from the left cannot decide this, because it does not know what comes later."
         }
       ],
       "answer": {
@@ -919,12 +1011,16 @@
       ],
       "steps": [
         {
-          "title": "Distribution of the minimum",
-          "body": "$P(\\min S=x_i)=\\left(\\tfrac12\\right)^{i-1}\\cdot\\tfrac12=\\tfrac1{2^i}$, for $i=1,\\dots,n$. (With probability $2^{-n}$ the sample is empty; that case contributes nothing.)"
+          "title": "When is $x_i$ the smallest",
+          "body": "$x_i$ must be chosen, and all of $x_1, \\dots, x_{i-1}$ must be left out. The probability is $\\left(\\frac12\\right)^{i-1} \\times \\frac12 = \\frac{1}{2^i}$."
         },
         {
-          "title": "Expectation",
-          "body": "$$E=\\sum_{i=1}^{n}2^i\\cdot\\frac1{2^i}=\\sum_{i=1}^{n}1=n.$$"
+          "title": "What it adds to the mean",
+          "body": "Value times probability: $2^i \\times \\frac{1}{2^i} = 1$, the same for every $i$."
+        },
+        {
+          "title": "Add",
+          "body": "$n$ terms of $1$ give $n$: option (D). (The empty sample adds nothing.)"
         }
       ],
       "answer": {
@@ -1020,12 +1116,20 @@
       ],
       "steps": [
         {
-          "title": "Classify",
-          "body": "T1 has a commit record (4) → redo list. T2 has start (5) but no commit (7 was never written) → undo list."
+          "title": "Which transactions are finished?",
+          "body": "T1 has a commit record. T2 has a start but no commit, because the crash came before record $7$."
         },
         {
-          "title": "Recovery actions",
-          "body": "Undo record 6: $B\\leftarrow$ old value $10000$. Then redo records 2 and 3: $B\\leftarrow10000$, $M\\leftarrow2000$. Final state reflects T1 only."
+          "title": "Rule",
+          "body": "Undo what is not committed. Redo what is committed."
+        },
+        {
+          "title": "Apply",
+          "body": "Undo record $6$: $B$ goes back to $10000$. Redo records $2$ and $3$: $B = 10000$, $M = 2000$."
+        },
+        {
+          "title": "Answer",
+          "body": "Option (B). A commit does not promise that the data is already on the disk, so (C) is wrong."
         }
       ],
       "answer": {
@@ -1069,12 +1173,20 @@
       ],
       "steps": [
         {
-          "title": "Count outcomes",
-          "body": "All $2^{2n}$ toss outcomes are equally likely; $\\binom{2n}{n}$ of them have exactly $n$ heads."
+          "title": "Count all outcomes",
+          "body": "$2n$ independent tosses give $2^{2n} = 4^n$ equally likely results."
+        },
+        {
+          "title": "Count the good outcomes",
+          "body": "Exactly $n$ of the $2n$ tosses must be heads. Choose which ones: $\\binom{2n}{n}$ ways."
         },
         {
           "title": "Probability",
-          "body": "$$P=\\frac{\\binom{2n}{n}}{2^{2n}}=\\frac{\\binom{2n}{n}}{4^n}.$$"
+          "body": "$$\\frac{\\binom{2n}{n}}{4^n}$$ This is option (A)."
+        },
+        {
+          "title": "Check",
+          "body": "For $n = 1$: two tosses with exactly one head have probability $\\frac12$, and the formula gives $\\frac24$."
         }
       ],
       "answer": {
@@ -2913,12 +3025,20 @@
       ],
       "steps": [
         {
-          "title": "Required mask",
-          "body": "`temp = reg & mask` is non-zero iff some bit set in `mask` is also set in `reg`. To depend on bit `pos` only, `mask` must be $2^{pos}$, i.e. `0x1 << pos`."
+          "title": "What we want",
+          "body": "`reg & mask` must be non-zero exactly when bit `pos` of `reg` is $1$."
         },
         {
-          "title": "Check example",
-          "body": "`pos = 3`: `mask = 0b1000`. For `reg = 0b1010`, `temp = 0b1000 ≠ 0` → branch (bit 3 is 1). For `reg = 0b0111`, `temp = 0` → no branch."
+          "title": "So the mask",
+          "body": "It must have a $1$ at place `pos` and $0$ everywhere else. Take the number $1$ and move it to the left by `pos` places: `0x1 << pos`."
+        },
+        {
+          "title": "Check",
+          "body": "`pos = 3`: the mask is `1000`. With `reg = 1010` the result is `1000`, so we branch. With `reg = 0111` it is $0$, so we do not."
+        },
+        {
+          "title": "Answer",
+          "body": "Option (A)."
         }
       ],
       "answer": {
@@ -2960,12 +3080,20 @@
       ],
       "steps": [
         {
-          "title": "Bandwidth–delay product",
-          "body": "$128\\,\\text{kbps} \\times 80\\,\\text{ms} = 128000 \\times 0.08 = 10240$ bits $= 10240 / 8 = 1280$ bytes."
+          "title": "What \"optimal window\" means",
+          "body": "The sender should have enough packets to keep sending until the first acknowledgement returns. So the window must cover the data sent in one round trip."
         },
         {
-          "title": "Window in packets",
-          "body": "$1280 / 32 = 40$ packets."
+          "title": "Data in one round trip",
+          "body": "$128$ kbps $\\times\\ 80$ ms $= 128000 \\times 0.08 = 10240$ bits $= 1280$ bytes."
+        },
+        {
+          "title": "Convert to packets",
+          "body": "Each packet is $32$ bytes: $1280 / 32 = 40$ packets, option (B)."
+        },
+        {
+          "title": "Common slip",
+          "body": "The $80$ ms is already the round trip delay, so do not double it. Doubling gives $80$."
         }
       ],
       "answer": {
@@ -3419,12 +3547,16 @@
       ],
       "steps": [
         {
-          "title": "Translate each term",
-          "body": "$x_i \\wedge \\lnot y_i = 1 \\iff i \\in X - Y$, and $\\lnot x_i \\wedge y_i = 1 \\iff i \\in Y - X$."
+          "title": "First part",
+          "body": "`x[i] ^ ~y[i]` (\"and\", \"not\") is true when $i$ is in $X$ but not in $Y$: this is $X - Y$."
+        },
+        {
+          "title": "Second part",
+          "body": "`~x[i] ^ y[i]` is true when $i$ is in $Y$ but not in $X$: this is $Y - X$."
         },
         {
           "title": "Combine",
-          "body": "OR of the two: $i \\in Z \\iff i \\in (X - Y) \\cup (Y - X)$, the symmetric difference."
+          "body": "`V` means \"or\", which is a union: $Z = (X - Y) \\cup (Y - X)$, option (D). These are the elements in exactly one of the two sets."
         }
       ],
       "answer": {
@@ -3466,12 +3598,20 @@
       ],
       "steps": [
         {
-          "title": "Change variable",
-          "body": "Let $n = 2^m$, $S(m) = T(2^m)$. Then $\\sqrt{n} = 2^{m/2}$ and $S(m) = 2S(m/2) + 1$."
+          "title": "Remove the square root",
+          "body": "Put $n = 2^m$. Then $\\sqrt n = 2^{m/2}$. With $S(m) = T(2^m)$ the recurrence becomes $S(m) = 2S(m/2) + 1$."
         },
         {
-          "title": "Solve",
-          "body": "$a = 2, b = 2$: $m^{\\log_2 2} = m$ dominates $f(m) = 1$, so $S(m) = \\Theta(m)$. Hence $T(n) = \\Theta(\\log n)$."
+          "title": "Solve it",
+          "body": "The levels cost $1, 2, 4, \\dots$ and there are about $\\log_2 m$ of them, so the last level, about $m$, decides: $S(m) = \\Theta(m)$."
+        },
+        {
+          "title": "Go back to n",
+          "body": "$m = \\log_2 n$, so $T(n) = \\Theta(\\log n)$: option (B)."
+        },
+        {
+          "title": "Compare",
+          "body": "With one recursive call instead of two the answer would be $\\Theta(\\log\\log n)$, option (A)."
         }
       ],
       "answer": {
@@ -3514,12 +3654,20 @@
       ],
       "steps": [
         {
-          "title": "Recurrence",
-          "body": "$T(n) = 2T(n/2) + O(n)$ (median finding $O(n)$ + partitioning $O(n)$)."
+          "title": "Cost of one call",
+          "body": "Finding the median takes $O(n)$ and partitioning around it takes $O(n)$."
+        },
+        {
+          "title": "What the median gives",
+          "body": "It splits the array into two halves every time: $$T(n) = 2T(n/2) + \\Theta(n)$$"
         },
         {
           "title": "Solve",
-          "body": "Master theorem case 2: $T(n) = \\Theta(n \\log n)$, in the worst case too."
+          "body": "There are about $\\log_2 n$ levels and each costs $\\Theta(n)$ in total, so $T(n) = \\Theta(n \\log n)$, option (B)."
+        },
+        {
+          "title": "Remark",
+          "body": "This holds even in the worst case, because the split can never be uneven."
         }
       ],
       "answer": {
@@ -4020,12 +4168,16 @@
       ],
       "steps": [
         {
-          "title": "VPN size",
-          "body": "Page $= 4\\text{ KB} = 2^{12}$ B → offset 12 bits; VPN $= 32 - 12 = 20$ bits."
+          "title": "Virtual page number",
+          "body": "A page has $4$ KB $= 2^{12}$ bytes, so $12$ bits are the offset and $32 - 12 = 20$ bits are the page number."
         },
         {
-          "title": "Index and tag",
-          "body": "Sets $= 128 / 4 = 32 = 2^5$ → 5 index bits. Tag $= 20 - 5 = 15$ bits."
+          "title": "Set index",
+          "body": "The TLB has $128 / 4 = 32 = 2^5$ sets, so $5$ of these bits choose the set."
+        },
+        {
+          "title": "Tag",
+          "body": "The remaining bits are stored to recognise the page: $20 - 5 = 15$ bits, option (C)."
         }
       ],
       "answer": {
@@ -4684,12 +4836,20 @@
       ],
       "steps": [
         {
-          "title": "Sets with at least 2 elements have a neighbour",
-          "body": "If $|S|\\ge3$, pick a 2-subset $P\\subset S$: $P\\ne S$ and $S\\cap P=P$ has 2 elements. If $|S|=2$, take $T=S\\cup\\{x\\}$ with $x\\notin S$ (possible as $n\\ge6$): $S\\cap T=S$. So degree $>0$."
+          "title": "Small sets",
+          "body": "The empty set and the sets with one element can share at most one element with any set. They have no neighbour: $1 + n$ vertices."
         },
         {
-          "title": "Count isolated vertices",
-          "body": "Sets with 0 or 1 element intersect every set in at most 1 element, so they are isolated: $\\binom n0+\\binom n1=1+n$."
+          "title": "Sets with two elements",
+          "body": "Add one more element to get another set. The two share exactly two elements. So there is a neighbour."
+        },
+        {
+          "title": "Larger sets",
+          "body": "Take any two elements of the set as a new set. They share exactly these two. So there is a neighbour."
+        },
+        {
+          "title": "Answer",
+          "body": "$n + 1$, option (C)."
         }
       ],
       "answer": {
@@ -4831,12 +4991,16 @@
       "given": "| | value |\n|---|---|\n| cache | 32 KB, block 32 B |\n| address | 32 bits |\n| 2-to-1 MUX | 0.6 ns |\n| $k$-bit comparator | $k/10$ ns |",
       "steps": [
         {
-          "title": "Address split",
-          "body": "Blocks $=32\\text{K}/32=1024$; sets $=1024/2=512=2^9$. Offset $=\\log_2 32=5$ bits, index $=9$ bits, tag $=32-9-5=18$ bits."
+          "title": "What a hit needs",
+          "body": "The tag must be compared, and then the multiplexer must pick the right one of the two ways."
         },
         {
-          "title": "Latency",
-          "body": "$h_1=\\dfrac{18}{10}+0.6=1.8+0.6=2.4$ ns (comparator, then the 2-to-1 MUX picks the hitting way)."
+          "title": "Tag length",
+          "body": "Offset: $5$ bits. Sets: $32$ KB $/\\ (2 \\times 32$ B$) = 512 = 2^9$, so $9$ bits. Tag: $32 - 9 - 5 = 18$ bits."
+        },
+        {
+          "title": "Time",
+          "body": "Comparator: $\\frac{18}{10} = 1.8$ ns. Multiplexer: $0.6$ ns. Together $h_1 = 2.4$ ns, option (A)."
         }
       ],
       "answer": {
@@ -4932,12 +5096,12 @@
       ],
       "steps": [
         {
-          "title": "Parent–child positions",
-          "body": "$a[0]$ has children $a[1..3]$; $a[1]$ has children $a[4..6]$. With 6 elements only $a[0]$ and $a[1]$ have children."
+          "title": "Who are the children?",
+          "body": "$a[1], a[2], a[3]$ are the children of $a[0]$. $a[4], a[5], a[6]$ are the children of $a[1]$."
         },
         {
-          "title": "Check options",
-          "body": "A: $a[0]=1<3$ — fails.\n\nB: $a[1]=6$ has child $a[4]=8>6$ — fails.\n\nC: $a[1]=3$ has child $a[4]=5>3$ — fails.\n\nD: $9\\ge5,6,8$ and $a[1]=5\\ge a[4]=3,\\ a[5]=1$ — **valid**.",
+          "title": "Test the options",
+          "body": "(A): the root $1$ is not the largest. (B): $a[1] = 6$ has the child $8$. (C): $a[1] = 3$ has the child $5$. All fail.",
           "scene": {
             "kind": "tree",
             "root": {
@@ -4963,6 +5127,14 @@
               ]
             }
           }
+        },
+        {
+          "title": "(D)",
+          "body": "$9$ is larger than $5, 6, 8$, and $a[1] = 5$ is larger than $3$ and $1$. It is a heap."
+        },
+        {
+          "title": "Answer",
+          "body": "Option (D)."
         }
       ],
       "answer": {
@@ -5399,12 +5571,20 @@
       ],
       "steps": [
         {
-          "title": "Elements per block",
-          "body": "$128/8=16$ elements per block."
+          "title": "Elements in one block",
+          "body": "A block has $128$ bytes and an element has $8$: $128 / 8 = 16$ elements."
         },
         {
-          "title": "Count misses",
-          "body": "Total elements $=512\\times512=262144$. Sequential access misses once per block: $M_1=262144/16=16384$."
+          "title": "How P1 reads the array",
+          "body": "C stores a matrix row by row, and P1 also reads it row by row (`j` changes fastest). So it reads memory in order."
+        },
+        {
+          "title": "Misses per block",
+          "body": "The first element of a block misses and brings in all $16$; the next $15$ hit. So there is one miss per block."
+        },
+        {
+          "title": "Count the blocks",
+          "body": "$\\dfrac{512 \\times 512}{16} = \\dfrac{262144}{16} = 16384$ misses, option (C)."
         }
       ],
       "answer": {

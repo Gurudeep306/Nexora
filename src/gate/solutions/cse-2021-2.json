@@ -11,12 +11,16 @@
       ],
       "steps": [
         {
-          "title": "What the frame needs",
-          "body": "The pattern **as + positive-degree word + as** compares two equal things. The word modifies the verb *play*, so it must be an adverb in the positive degree: *well*."
+          "title": "The pattern",
+          "body": "\"as ... as\" compares two equal things. Between them stands the simple form of the word, not the comparative or the superlative."
         },
         {
-          "title": "Pick the option",
-          "body": "\"Gauri said that she can play the keyboard **as well as** her sister.\" Only (A) uses a positive-degree adverb."
+          "title": "Test the options",
+          "body": "\"better\" and \"worse\" are comparatives and \"nicest\" is a superlative. Only \"well\" is a simple form."
+        },
+        {
+          "title": "Answer",
+          "body": "as well as: option (A)."
         }
       ],
       "answer": {
@@ -167,12 +171,20 @@
       ],
       "steps": [
         {
-          "title": "Factor",
-          "body": "With $a = x - \\tfrac12$ and $b = x - \\tfrac32$: $a - b = 1$ and $a + b = 2x - 2$, so $$a^2 - b^2 = 1\\cdot(2x - 2) = 2x - 2.$$"
+          "title": "Use a² − b²",
+          "body": "With $a = x - \\frac12$ and $b = x - \\frac32$, the left side is $(a - b)(a + b)$."
+        },
+        {
+          "title": "Find the factors",
+          "body": "$a - b = 1$ and $a + b = 2x - 2$, so the left side is $2x - 2$."
         },
         {
           "title": "Solve",
-          "body": "$2x - 2 = x + 2 \\Rightarrow x = 4$."
+          "body": "$2x - 2 = x + 2$, so $x = 4$: option (B)."
+        },
+        {
+          "title": "Check",
+          "body": "$(3.5)^2 - (2.5)^2 = 12.25 - 6.25 = 6 = 4 + 2$."
         }
       ],
       "answer": {
@@ -265,12 +277,20 @@
       ],
       "steps": [
         {
-          "title": "Facts in the passage",
-          "body": "1. Music during exercise **improves performance** — a clear positive effect.\n2. For studying, results were **inconclusive**: students needing external stimulation did worse, those not needing it **benefited**."
+          "title": "Music and exercise",
+          "body": "The passage says clearly that music improves performance."
         },
         {
-          "title": "Match",
-          "body": "So music clearly helps exercise and helps learning **only for some students** — option (C)."
+          "title": "Music and studying",
+          "body": "The results were mixed: some students did better and others worse."
+        },
+        {
+          "title": "Answer",
+          "body": "A clear positive effect on exercise, and on learning only for some students: option (C)."
+        },
+        {
+          "title": "The others",
+          "body": "(A) and (D) turn it round, and (B) claims a clear effect on learning for all."
         }
       ],
       "answer": {
@@ -368,11 +388,19 @@
       "steps": [
         {
           "title": "Set up",
-          "body": "$$\\frac{3k+18}{13k+18} = \\frac{15}{35} = \\frac{3}{7}$$ $7(3k+18) = 3(13k+18) \\Rightarrow 21k + 126 = 39k + 54 \\Rightarrow 18k = 72 \\Rightarrow k = 4.$"
+          "body": "Let the classes have $3k$, $13k$ and $6k$ students."
         },
         {
-          "title": "Total",
-          "body": "Classes: $12, 52, 24$; total $= 3k+13k+6k = 22k = 22\\times4 = 88$."
+          "title": "Use the new ratio",
+          "body": "$\\dfrac{3k + 18}{13k + 18} = \\dfrac{15}{35} = \\dfrac37$, so $21k + 126 = 39k + 54$ and $k = 4$."
+        },
+        {
+          "title": "Total at the start",
+          "body": "$22k = 88$, option (C)."
+        },
+        {
+          "title": "Check",
+          "body": "The classes are $12, 52, 24$. With $18$ more: $30, 70, 42$, which is $15 : 35 : 21$."
         }
       ],
       "answer": {
@@ -916,12 +944,16 @@
       ],
       "steps": [
         {
-          "title": "S1 is false",
-          "body": "A relation can reference several relations, e.g. `Enrolment(student_id → Student, course_id → Course)` has **two** foreign keys."
+          "title": "Test S1",
+          "body": "A table may refer to several others. `Enrolment(student_id, course_id)` has one foreign key to Student and another to Course. So S1 is false."
         },
         {
-          "title": "S2 is false",
-          "body": "A foreign key can refer to its own relation: `Employee(emp_id, manager_id → Employee.emp_id)`."
+          "title": "Test S2",
+          "body": "A foreign key may refer to its own table. In `Employee(emp_id, manager_id)`, `manager_id` refers to `emp_id` of the same table. So S2 is false."
+        },
+        {
+          "title": "Answer",
+          "body": "Both are false: option (D)."
         }
       ],
       "answer": {
@@ -964,12 +996,24 @@
       ],
       "steps": [
         {
-          "title": "Fields of the reply",
-          "body": "- SYN = 1: Q synchronises its own sequence number.\n- SEQ = $Y$: Q's initial sequence number.\n- ACK bit = 1 and ACK number $= X+1$: the SYN flag occupies one sequence number, so Q expects byte $X+1$ next.\n- FIN = 0: nobody is closing."
+          "title": "Q accepts",
+          "body": "Q must do two things at once: confirm P's number and announce its own."
         },
         {
-          "title": "Match",
-          "body": "SYN = 1, SEQ = $Y$, ACK = 1, ACK no. = $X+1$, FIN = 0 — option (C)."
+          "title": "Confirm",
+          "body": "ACK bit $= 1$ and ACK number $= X + 1$, because the SYN itself counts as one."
+        },
+        {
+          "title": "Announce",
+          "body": "SYN bit $= 1$ and SEQ number $= Y$."
+        },
+        {
+          "title": "FIN",
+          "body": "$0$, because nobody wants to close."
+        },
+        {
+          "title": "Answer",
+          "body": "Option (C)."
         }
       ],
       "answer": {
@@ -1012,12 +1056,16 @@
       ],
       "steps": [
         {
-          "title": "Recurrence",
-          "body": "One call: compute $\\text{mid} = \\lfloor(\\text{lo}+\\text{hi})/2\\rfloor$ and $\\text{mid}\\pm1$ — $O(1)$ operations — then recurse on half the array: $T(n) = T(n/2) + c$."
+          "title": "One call",
+          "body": "A fixed number of operations: find the middle, compare, and move one limit."
         },
         {
-          "title": "Solve",
-          "body": "Unrolling: $T(n) = c\\log_2 n + T(1) = \\Theta(\\log_2 n)$. The worst case (key absent or found last) reaches depth $\\lfloor\\log_2 n\\rfloor + 1$."
+          "title": "Number of calls",
+          "body": "Each call halves the part that is left: about $\\log_2 n$ calls until nothing is left."
+        },
+        {
+          "title": "Answer",
+          "body": "$\\Theta(\\log_2 n)$, option (B). The recursion does not change this; it only needs stack space."
         }
       ],
       "answer": {
@@ -1940,12 +1988,20 @@
       ],
       "steps": [
         {
-          "title": "Cycles used for DMA",
-          "body": "$2\\times10^6 \\text{ cycles/s} \\times 0.005 = 10^4$ cycles/s."
+          "title": "Cycles per second",
+          "body": "A $2$ MHz processor has $2 \\times 10^6$ cycles each second."
         },
         {
-          "title": "Rate",
-          "body": "Each stolen cycle moves 8 bits: $10^4 \\times 8 = $ **80000 bits/s**."
+          "title": "Cycles taken by DMA",
+          "body": "$0.5\\% = 0.005$ of them: $2 \\times 10^6 \\times 0.005 = 10^4$ cycles per second."
+        },
+        {
+          "title": "Data moved",
+          "body": "Each of these cycles carries one $8$-bit character: $10^4 \\times 8 = 80000$ bits per second."
+        },
+        {
+          "title": "Unit check",
+          "body": "The question asks for bits per second. $10^4$ would be characters per second."
         }
       ],
       "answer": {
@@ -1998,12 +2054,20 @@
       ],
       "steps": [
         {
+          "title": "Identify the distribution",
+          "body": "The number of heads in $1000$ independent tosses is binomial with $n = 1000$ and $p = 0.4$."
+        },
+        {
           "title": "Variance",
-          "body": "$np(1-p) = 1000 \\times 0.4 \\times 0.6 = 240$."
+          "body": "$\\sigma^2 = np(1 - p) = 1000 \\times 0.4 \\times 0.6 = 240$."
         },
         {
           "title": "Standard deviation",
-          "body": "$\\sigma = \\sqrt{240} \\approx 15.49$ (since $15.49^2 = 239.94$ and $15.5^2 = 240.25$)."
+          "body": "$\\sigma = \\sqrt{240} \\approx 15.49$."
+        },
+        {
+          "title": "Common slip",
+          "body": "$240$ is the variance. The question asks for its square root."
         }
       ],
       "answer": {
@@ -2024,12 +2088,12 @@
       ],
       "steps": [
         {
-          "title": "Recognise the pattern",
-          "body": "Replacing the larger argument by the difference keeps the gcd unchanged; it stops when $x = y$ (the gcd) or when one becomes 1 (gcd 1)."
+          "title": "What the function does",
+          "body": "It takes the smaller number away from the larger one until both are equal. That finds the greatest common divisor."
         },
         {
           "title": "Trace",
-          "body": "$y > x$ each time: $(15,255) \\to (15,240) \\to (15,225) \\to \\dots \\to (15,30) \\to (15,15)$, i.e. 16 subtractions of 15 until $y = 15$. Then $x == y$ returns **15**.",
+          "body": "$(15, 255) \\to (15, 240) \\to (15, 225) \\to \\dots \\to (15, 30) \\to (15, 15)$. Now $x = y$, and $15$ is returned.",
           "scene": {
             "line": 4,
             "vars": {
@@ -2038,6 +2102,10 @@
             },
             "output": "15"
           }
+        },
+        {
+          "title": "Check",
+          "body": "$255 = 15 \\times 17$, so the greatest common divisor is $15$."
         }
       ],
       "answer": {
@@ -2066,11 +2134,15 @@
       "steps": [
         {
           "title": "Nullity",
-          "body": "All solutions of $P\\mathbf{x}=0$ are multiples of one non-zero vector → $\\dim N(P) = 1$."
+          "body": "Every solution of $Px = 0$ is a multiple of one non-zero vector, so the solution space has dimension $1$."
         },
         {
-          "title": "Rank–nullity",
-          "body": "$\\text{rank}(P) = n - \\text{nullity} = 5 - 1 = $ **4**."
+          "title": "Rank–nullity theorem",
+          "body": "rank + nullity = number of columns, and $P$ has $5$ columns."
+        },
+        {
+          "title": "Answer",
+          "body": "rank $= 5 - 1 = 4$. This is possible, since $P$ has $4$ rows."
         }
       ],
       "answer": {
@@ -2090,12 +2162,20 @@
       ],
       "steps": [
         {
-          "title": "Apply MVT",
-          "body": "For some $c \\in (-3,3)$: $\\dfrac{f(3) - f(-3)}{3 - (-3)} = f'(c) \\le 2$."
+          "title": "Choose the tool",
+          "body": "We know a limit on the slope and one value of $f$, and want a limit on another value. The Mean Value Theorem links them, and $f$ is continuous on $[-3,3]$ and differentiable inside, so it applies."
         },
         {
-          "title": "Bound",
-          "body": "$f(3) \\le f(-3) + 2 \\times 6 = 7 + 12 = $ **19**."
+          "title": "Apply it",
+          "body": "For some $c$ in $(-3, 3)$: $$\\frac{f(3) - f(-3)}{3 - (-3)} = f'(c) \\le 2$$"
+        },
+        {
+          "title": "Solve for f(3)",
+          "body": "$f(3) \\le f(-3) + 2 \\times 6 = 7 + 12 = 19$."
+        },
+        {
+          "title": "Can 19 be reached?",
+          "body": "Yes: the line $f(x) = 2x + 13$ has slope $2$, $f(-3) = 7$ and $f(3) = 19$. So the maximum is **19**."
         }
       ],
       "answer": {
@@ -2553,12 +2633,20 @@
       ],
       "steps": [
         {
-          "title": "Subquery",
-          "body": "`select avg(salary) from emp` has no reference to the outer row and no filter → a single value: average salary of **all employees in the company**."
+          "title": "The inner query",
+          "body": "`select avg(salary) from emp` has no condition and does not mention the department. It gives one number: the average salary of the whole company."
         },
         {
-          "title": "Outer query",
-          "body": "Keeps female employees earning more than that value, then counts them per `deptId` → option **(B)**."
+          "title": "The outer query",
+          "body": "It keeps women who earn more than this number, and counts them for each department."
+        },
+        {
+          "title": "Answer",
+          "body": "The average is over the employees in the company: option (B)."
+        },
+        {
+          "title": "What (A) would need",
+          "body": "A condition in the inner query that compares its `deptId` with that of the outer row."
         }
       ],
       "answer": {
@@ -3008,12 +3096,20 @@
       ],
       "steps": [
         {
-          "title": "Liveness equations",
-          "body": "$$IN(S) = USE(S) \\cup \\big(OUT(S) - DEF(S)\\big), \\qquad OUT(S) = \\bigcup_{T \\in succ(S)} IN(T)$$"
+          "title": "Meaning of OUT",
+          "body": "A variable is live at the exit of $S$ if some statement that can run next still needs it. So $OUT(S)$ is the union of the $IN$ sets of all statements that can follow $S$."
         },
         {
-          "title": "Apply to S1",
-          "body": "In a basic block control flows straight from $S_1$ to $S_2$, so $succ(S_1) = \\{S_2\\}$ and $OUT(S_1) = IN(S_2)$."
+          "title": "What follows S₁",
+          "body": "In a basic block there are no jumps in between, so only $S_2$ follows $S_1$."
+        },
+        {
+          "title": "Answer",
+          "body": "$OUT(S_1) = IN(S_2)$, option (A)."
+        },
+        {
+          "title": "Why not more",
+          "body": "Adding $OUT(S_2)$ would be wrong: a variable that $S_2$ gives a new value may be live after $S_2$ but not before it."
         }
       ],
       "answer": {
@@ -4513,12 +4609,20 @@
       ],
       "steps": [
         {
-          "title": "Offered load",
-          "body": "Frame time $T = \\frac{1000}{10^6} = 1$ ms. $G = 1000 \\text{ frames/s} \\times 10^{-3}\\text{ s} = 1$ frame per frame-time."
+          "title": "Time of one frame",
+          "body": "$\\dfrac{1000}{10^6}$ s $= 1$ ms."
         },
         {
-          "title": "Throughput",
-          "body": "$$S = G e^{-2G} = 1 \\cdot e^{-2} \\approx 0.1353 \\text{ frames per frame-time}$$\n$$0.1353 \\times 1000 \\text{ frame-times/s} \\approx 135 \\text{ frames/s}$$"
+          "title": "Offered load",
+          "body": "$1000$ frames per second are $G = 1$ frame per frame time."
+        },
+        {
+          "title": "Throughput of pure ALOHA",
+          "body": "$S = G e^{-2G} = e^{-2} = 0.1353$ frames per frame time."
+        },
+        {
+          "title": "Per second",
+          "body": "There are $1000$ frame times in a second: about $135$ frames. The $2$ in the exponent is there because a frame can be hit by those just before and just after it."
         }
       ],
       "answer": {

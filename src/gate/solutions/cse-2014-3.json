@@ -60,12 +60,20 @@
       ],
       "steps": [
         {
-          "title": "Identify the conditional type",
-          "body": "\"she ___ done the experiment\" needs a modal + have + past participle (would/could have done) — an unreal past result. That is the **third conditional**: *If + past perfect, … would/could have + V3*."
+          "title": "Which situation is it?",
+          "body": "She did not do the experiment, because she did not know how. It is an unreal past."
         },
         {
-          "title": "Fill the blanks",
-          "body": "\"If she **had known** how to calibrate the instrument, she **could have** done the experiment.\" — option C."
+          "title": "The form",
+          "body": "If + had + past participle, and then would or could + have + past participle."
+        },
+        {
+          "title": "Fill in",
+          "body": "\"If she **had known** ..., she **could have** done the experiment.\""
+        },
+        {
+          "title": "Answer",
+          "body": "Option (C)."
         }
       ],
       "answer": {
@@ -107,12 +115,16 @@
       ],
       "steps": [
         {
-          "title": "Meaning of the word",
-          "body": "*Coherent* = logical, consistent, well-connected (a coherent argument)."
+          "title": "Meaning",
+          "body": "*Coherent* describes speech or thought that is clear, logical and well connected."
         },
         {
-          "title": "Pick the opposite",
-          "body": "*Rambling* = lengthy and confused, wandering from one point to another — the opposite of coherent."
+          "title": "Find the opposite",
+          "body": "*Rambling* speech wanders from one point to another without order. This is the opposite."
+        },
+        {
+          "title": "Check the traps",
+          "body": "*Well-connected* is close to the same meaning. *Sticky* plays on \"cohere\" (stick together). *Friendly* is unrelated. The answer is (C)."
         }
       ],
       "answer": {
@@ -154,12 +166,16 @@
       ],
       "steps": [
         {
-          "title": "Find the pattern",
-          "body": "Differences: $5-2=3$, $10-5=5$, $17-10=7$, $26-17=9$, $37-26=11$, $50-37=13$. So the terms are $n^2+1$: $1^2+1=2,\\;2^2+1=5,\\;\\dots,\\;7^2+1=50$."
+          "title": "Look at the gaps",
+          "body": "$3, 5, 7, 9, 11, 13$ and then $14$. The odd numbers should go on with $15$."
         },
         {
-          "title": "Check the last term",
-          "body": "Next should be $50+15 = 65 = 8^2+1$, but the series has $64$. So **64** does not belong."
+          "title": "See the rule",
+          "body": "The terms are $n^2 + 1$: $1 + 1, 4 + 1, 9 + 1, \\dots, 49 + 1 = 50$. The next is $64 + 1 = 65$."
+        },
+        {
+          "title": "Answer",
+          "body": "$64$ does not belong: option (C)."
         }
       ],
       "answer": {
@@ -255,12 +271,16 @@
       ],
       "steps": [
         {
-          "title": "List the requirements",
-          "body": "1. Participating students: one hour before 10 a.m. → 9 a.m.\n2. They must be accompanied by a parent.\n3. Other students and parents: in time for the 10 a.m. programme."
+          "title": "Who comes when",
+          "body": "Students who take part: one hour before $10$, so at $9$ a.m., **with a parent**. All others: by $10$ a.m."
         },
         {
-          "title": "Match with the options",
-          "body": "Only option B states all three: participating students at 9 a.m. accompanied by a parent, others by 10 a.m."
+          "title": "Test the options",
+          "body": "(A) sends all students at $9$. (C) speaks only of some of the people. (D) says *before* $9$ and does not send a parent along."
+        },
+        {
+          "title": "Answer",
+          "body": "Option (B)."
         }
       ],
       "answer": {
@@ -349,12 +369,20 @@
       ],
       "steps": [
         {
-          "title": "Set up the ratio",
-          "body": "Let the 2012 GDP be $G$ rupees. In USD: $\\dfrac{G}{50}$ in 2012 and $\\dfrac{1.07G}{60}$ in 2013."
+          "title": "Take easy numbers",
+          "body": "Let the GDP before be Rs. $100$. After the growth it is Rs. $107$."
         },
         {
-          "title": "Compute the change",
-          "body": "$\\dfrac{1.07G/60}{G/50} = \\dfrac{1.07 \\times 50}{60} = \\dfrac{53.5}{60} = 0.8917$.\n\nChange $= 0.8917 - 1 = -0.1083 \\approx -11\\%$: a **decrease of about 11%**."
+          "title": "In dollars",
+          "body": "Before: $\\frac{100}{50} = 2$. After: $\\frac{107}{60} = 1.783$."
+        },
+        {
+          "title": "Change",
+          "body": "$\\dfrac{1.783 - 2}{2} = -0.108$, a decrease of about $11\\%$: option (D)."
+        },
+        {
+          "title": "Common mistake",
+          "body": "Taking $20\\% - 7\\% = 13\\%$ as in option (B). Percentages of this kind must be multiplied, not subtracted."
         }
       ],
       "answer": {
@@ -400,11 +428,15 @@
       "steps": [
         {
           "title": "Read the graph",
-          "body": "Male : female ratio in 2011 $= 1$, in 2012 $= 1.5$."
+          "body": "The male to female ratio is $1$ in $2011$ and $1.5$ in $2012$."
         },
         {
-          "title": "Compare male counts",
-          "body": "Let female students be $F$ in both years. Males: $M_{2011} = 1 \\times F$, $M_{2012} = 1.5F$.\n\n$M_{2012} : M_{2011} = 1.5F : F = 1.5 : 1$."
+          "title": "Use the equal number of females",
+          "body": "Let there be $F$ female students in each year. Then there are $1 \\times F$ males in $2011$ and $1.5F$ in $2012$."
+        },
+        {
+          "title": "Ratio",
+          "body": "$1.5F : F = 1.5 : 1$, option (C). This works only because $F$ is the same in both years."
         }
       ],
       "answer": {
@@ -446,12 +478,20 @@
       ],
       "steps": [
         {
-          "title": "Subtract in base 8",
-          "body": "Units: $6-4 = 2$.\n\nEights: $2-6$ needs a borrow: $2+8-6 = 4$.\n\nSixty-fours: $(5-1)-3 = 1$.\n\n512s: $7-4 = 3$.\n\nSo $Y = (3142)_8$."
+          "title": "Rewrite",
+          "body": "$Y = 7526 - 4364$, both in base $8$."
+        },
+        {
+          "title": "Subtract digit by digit",
+          "body": "$6 - 4 = 2$. Then $2 - 6$: borrow $8$, so $10 - 6 = 4$. Then $4 - 3 = 1$. Then $7 - 4 = 3$."
+        },
+        {
+          "title": "Answer",
+          "body": "$Y = 3142$ in base $8$, option (C)."
         },
         {
           "title": "Check in decimal",
-          "body": "$(7526)_8 = 3584+320+16+6 = 3926$; $(4364)_8 = 2048+192+48+4 = 2292$; $(3142)_8 = 1536+64+32+2 = 1634$.\n\n$3926 - 2292 = 1634$ ✓."
+          "body": "$3926 - 2292 = 1634$ and $(3142)_8 = 1634$. Option (A) is this decimal value, but $Y$ is asked in base $8$."
         }
       ],
       "answer": {
@@ -679,12 +719,16 @@
       ],
       "steps": [
         {
-          "title": "Lower bound",
-          "body": "$\\dim(V_1\\cap V_2) = 4 + 4 - \\dim(V_1+V_2) \\ge 8 - 6 = 2$."
+          "title": "Use the dimension formula",
+          "body": "$\\dim(V_1 \\cap V_2) = \\dim V_1 + \\dim V_2 - \\dim(V_1 + V_2)$."
         },
         {
-          "title": "Attainable",
-          "body": "In $\\mathbb{R}^6$ take $V_1 = \\operatorname{span}(e_1,e_2,e_3,e_4)$, $V_2 = \\operatorname{span}(e_3,e_4,e_5,e_6)$: $V_1\\cap V_2 = \\operatorname{span}(e_3,e_4)$, dimension 2."
+          "title": "Bound it",
+          "body": "$V_1 + V_2$ lies inside $V$, so its dimension is at most $6$. The intersection has dimension at least $4 + 4 - 6 = 2$."
+        },
+        {
+          "title": "Can it be 2?",
+          "body": "Yes: take $V_1$ spanned by $e_1, e_2, e_3, e_4$ and $V_2$ by $e_3, e_4, e_5, e_6$. They share exactly $e_3$ and $e_4$."
         }
       ],
       "answer": {
@@ -892,12 +936,16 @@
       ],
       "steps": [
         {
-          "title": "Slowest stage per processor",
-          "body": "| Processor | Max stage | Frequency |\n|---|---|---|\n| P1 | 2 ns | 0.5 GHz |\n| P2 | 1.5 ns | 0.667 GHz |\n| P3 | 1 ns | 1 GHz |\n| P4 | 1.1 ns | 0.909 GHz |"
+          "title": "What sets the clock",
+          "body": "One cycle must be long enough for the slowest stage. The peak frequency is $1$ divided by this time."
         },
         {
-          "title": "Pick the maximum",
-          "body": "P3 has the shortest clock period (1 ns), so the highest peak frequency, 1 GHz."
+          "title": "Slowest stage of each",
+          "body": "P1: $2$ ns. P2: $1.5$ ns. P3: $1$ ns. P4: $1.1$ ns."
+        },
+        {
+          "title": "Answer",
+          "body": "P3 has the shortest cycle: $1$ ns, or $1$ GHz. Option (C). The number of stages does not matter by itself."
         }
       ],
       "answer": {
@@ -1887,12 +1935,16 @@
       ],
       "steps": [
         {
-          "title": "Definitions",
-          "body": "**Cohesion**: how closely the elements inside one module belong together; we want it high.\n\n**Coupling**: how much modules depend on each other; we want it low, so a change stays local."
+          "title": "Cohesion",
+          "body": "How well the parts **inside** one module belong together. High is good: the module does one clear job."
+        },
+        {
+          "title": "Coupling",
+          "body": "How much **different** modules depend on each other. Low is good: a change in one module does not break others."
         },
         {
           "title": "Answer",
-          "body": "The desirable combination is high cohesion and low coupling."
+          "body": "High cohesion and low coupling: option (B)."
         }
       ],
       "answer": {
@@ -1999,12 +2051,20 @@
       ],
       "steps": [
         {
-          "title": "Merge the selections",
-          "body": "$$\\sigma_{F1}(\\sigma_{F2}(r)) = \\sigma_{F1 \\wedge F2}(r)$$\nA tuple survives only if it satisfies both conditions."
+          "title": "Two selections",
+          "body": "A tuple must pass $F2$ and then $F1$. One test with both conditions does the same: $\\sigma_{F1 \\wedge F2}(r)$."
         },
         {
-          "title": "Reduce the projections",
-          "body": "Since $A1 \\subset A2$, $\\pi_{A1}(\\pi_{A2}(E)) = \\pi_{A1}(E)$. So the expression becomes $\\pi_{A1}(\\sigma_{F1 \\wedge F2}(r))$."
+          "title": "Two projections",
+          "body": "The inner one keeps $A2$, and the outer one keeps only $A1$, which is a part of $A2$. The inner one is not needed."
+        },
+        {
+          "title": "Answer",
+          "body": "$\\pi_{A1}(\\sigma_{F1 \\wedge F2}(r))$, option (A)."
+        },
+        {
+          "title": "Why not \"or\"",
+          "body": "$F1 \\vee F2$ would also keep tuples that pass only one of the tests."
         }
       ],
       "answer": {
@@ -2047,11 +2107,15 @@
       "steps": [
         {
           "title": "Definition",
-          "body": "A prime attribute belongs to **some** candidate key; a non-prime attribute belongs to none."
+          "body": "A candidate key is a smallest set of attributes that identifies every row. A relation can have several. An attribute that is in **at least one** of them is prime."
         },
         {
           "title": "Example",
-          "body": "In $R(A, B, C)$ with candidate keys $AB$ and $AC$, all of $A$, $B$ and $C$ are prime, even though only $A$ is in every key."
+          "body": "Let $R(A, B, C)$ have the candidate keys $AB$ and $AC$. All three attributes are prime, although $B$ is not in every key."
+        },
+        {
+          "title": "Answer",
+          "body": "\"In some candidate key\": option (B). Foreign keys and the choice of the primary key do not matter."
         }
       ],
       "answer": {
@@ -2092,12 +2156,16 @@
       ],
       "steps": [
         {
-          "title": "Correct pairs",
-          "body": "Network layer: routing ✓. Transport layer: end-to-end process communication ✓. MAC sub-layer: channel sharing ✓."
+          "title": "Go through the pairs",
+          "body": "Network layer – routing: right. Transport layer – communication between processes on the two ends: right. MAC sub-layer – sharing the channel: right."
         },
         {
-          "title": "Incorrect pair",
-          "body": "The data link layer does framing, error control and flow control. **Bit synchronisation belongs to the physical layer**, so pair B is incorrect."
+          "title": "The wrong one",
+          "body": "Bit synchronization means that sender and receiver agree when each bit starts. That is the job of the **physical** layer."
+        },
+        {
+          "title": "Answer",
+          "body": "Option (B). The data link layer cares about frames, errors and flow control."
         }
       ],
       "answer": {
@@ -2139,15 +2207,19 @@
       ],
       "steps": [
         {
+          "title": "Why bits are stuffed",
+          "body": "The delimiter `01111110` has six 1s in a row. To keep it out of the data, the sender puts a `0` after every run of five 1s."
+        },
+        {
           "title": "Find the stuffed bit",
-          "body": "Output $= 0\\,11111\\,\\underline{0}\\,0101$. After the run of five 1s, the sender inserted a 0.",
+          "body": "The output is `0 11111 0 0101`. The `0` right after the five 1s was added by the sender.",
           "scene": {
             "caption": "Stuffed 0 after five 1s"
           }
         },
         {
           "title": "Remove it",
-          "body": "Input $= 0\\,11111\\,0101 = 0111110101$.",
+          "body": "The input is `0 11111 0101` = `0111110101`, option (B).",
           "scene": {
             "kind": "bits",
             "rows": [
@@ -2172,6 +2244,10 @@
             ],
             "caption": "Input = 0111110101"
           }
+        },
+        {
+          "title": "Check",
+          "body": "Stuff it again: after `011111` insert `0`, then `0101`, giving `01111100101`, the given output."
         }
       ],
       "answer": {
@@ -2242,12 +2318,20 @@
       ],
       "steps": [
         {
-          "title": "Each field",
-          "body": "(i) **TTL** is decremented by every router.\n\n(iii) If a link on the way has a smaller MTU, D is fragmented, and a fragment that reaches B can have a non-zero **fragment offset**.\n\n(ii) Because the header changed, the **checksum** is recomputed at each hop."
+          "title": "TTL",
+          "body": "Every router lowers it by $1$. It is different at B."
+        },
+        {
+          "title": "Checksum",
+          "body": "It covers the header. The header has changed, so the checksum changes too."
+        },
+        {
+          "title": "Fragment offset",
+          "body": "If a link on the way takes only smaller packets, D is cut into fragments. All but the first have an offset that is not $0$."
         },
         {
           "title": "Answer",
-          "body": "All three may differ: (i), (ii) and (iii)."
+          "body": "All three may differ: option (D)."
         }
       ],
       "answer": {
@@ -2319,12 +2403,16 @@
       ],
       "steps": [
         {
-          "title": "Allocate the bits",
-          "body": "IPv4 address (unique across hosts): 32 bits.\n\nUp to 1000 IDs per second: $\\lceil \\log_2 1000 \\rceil = 10$ bits ($2^{10} = 1024$).\n\nLeft for the 1-second clock: $50 - 32 - 10 = 8$ bits."
+          "title": "What the ID must contain",
+          "body": "Which host (the IP address), which second (the clock) and which number within that second."
+        },
+        {
+          "title": "Bits",
+          "body": "IP address: $32$. Up to $1000$ numbers: $10$ bits, since $2^{10} = 1024$. For the clock $50 - 32 - 10 = 8$ bits are left."
         },
         {
           "title": "Wrap-around",
-          "body": "An 8-bit seconds field repeats after $2^8 = 256$ seconds."
+          "body": "$8$ bits count $2^8 = 256$ seconds, and then they start again."
         }
       ],
       "answer": {
@@ -2583,11 +2671,15 @@
       "steps": [
         {
           "title": "Worst case",
-          "body": "Each of the 3 programs holds $3 - 1 = 2$ tape units and waits for one more: with $3 \\times 2 = 6$ units all can be stuck."
+          "body": "Every program holds $2$ tape units and waits for its third. With $6$ units this is a deadlock."
         },
         {
           "title": "One more unit",
-          "body": "With $6 + 1 = 7$ units, some program always gets its third unit, finishes and releases its units, so deadlock never happens. Minimum $=$ **7**."
+          "body": "With $7$ units one is still free. Some program gets it, finishes and gives back all three."
+        },
+        {
+          "title": "Answer",
+          "body": "$7$. In general: $n(k - 1) + 1 = 3 \\times 2 + 1$."
         }
       ],
       "answer": {
@@ -2707,12 +2799,20 @@
       ],
       "steps": [
         {
-          "title": "Hit and miss costs",
-          "body": "Hit: $10 + 80 = 90$ ms. Miss: $10 + 80 + 80 = 170$ ms."
+          "title": "TLB hit",
+          "body": "Search the TLB ($10$ ms), then read the data from memory ($80$ ms): $10 + 80 = 90$ ms."
+        },
+        {
+          "title": "TLB miss",
+          "body": "Search the TLB ($10$), read the page table in memory ($80$), then read the data ($80$): $10 + 80 + 80 = 170$ ms."
         },
         {
           "title": "Weighted average",
-          "body": "$$\\text{EMAT} = 0.6 \\times 90 + 0.4 \\times 170 = 54 + 68 = 122 \\text{ ms}$$"
+          "body": "The hit ratio is $0.6$, so the miss ratio is $0.4$: $$\\text{EMAT} = 0.6 \\times 90 + 0.4 \\times 170 = 54 + 68 = 122 \\text{ ms}$$"
+        },
+        {
+          "title": "Quick check",
+          "body": "The TLB and data accesses always happen ($90$ ms); the extra $80$ ms happens $40\\%$ of the time: $90 + 32 = 122$."
         }
       ],
       "answer": {
@@ -3091,11 +3191,15 @@
       "steps": [
         {
           "title": "One insertion",
-          "body": "$P(\\text{key avoids slots }1,2,3)=\\dfrac{97}{100}$. With chaining, earlier keys do not block slots, so this is the same for every insertion."
+          "body": "The key must go to one of the other $97$ slots: probability $\\frac{97}{100}$."
         },
         {
-          "title": "Three independent insertions",
-          "body": "$$P=\\frac{97}{100}\\times\\frac{97}{100}\\times\\frac{97}{100}=\\frac{97\\times97\\times97}{100^3}$$"
+          "title": "Next insertions",
+          "body": "With chaining a slot can hold many keys, so a used slot is still allowed. The probability stays $\\frac{97}{100}$."
+        },
+        {
+          "title": "All three",
+          "body": "$$\\frac{97 \\times 97 \\times 97}{100^3}$$ This is option (A). Option (C) would be right if each slot could hold only one key."
         }
       ],
       "answer": {
@@ -3727,12 +3831,24 @@
       ],
       "steps": [
         {
-          "title": "Antiderivative",
-          "body": "Tabular: derivatives $x^2, 2x, 2, 0$; successive integrals of $\\cos x$: $\\sin x, -\\cos x, -\\sin x$; signs $+,-,+$:\n$$\\int x^2\\cos x\\,dx = x^2\\sin x + 2x\\cos x - 2\\sin x + C$$"
+          "title": "Method",
+          "body": "Integrate by parts twice. Each time the power of $x$ goes down by one."
         },
         {
-          "title": "Evaluate",
-          "body": "At $\\pi$: $\\pi^2\\cdot0+2\\pi(-1)-2\\cdot0=-2\\pi$.\n\nAt $0$: $0+0-0=0$.\n\n$$\\int_0^{\\pi}x^2\\cos x\\,dx=-2\\pi-0=-2\\pi$$"
+          "title": "Result",
+          "body": "$\\displaystyle\\int x^2 \\cos x\\,dx = x^2 \\sin x + 2x \\cos x - 2 \\sin x + C$."
+        },
+        {
+          "title": "Limits",
+          "body": "At $\\pi$: $0 + 2\\pi(-1) - 0 = -2\\pi$. At $0$: $0$."
+        },
+        {
+          "title": "Answer",
+          "body": "$-2\\pi$, option (A)."
+        },
+        {
+          "title": "Check",
+          "body": "The derivative of the result is $2x\\sin x + x^2 \\cos x + 2\\cos x - 2x \\sin x - 2\\cos x = x^2 \\cos x$."
         }
       ],
       "answer": {
@@ -3777,12 +3893,20 @@
       ],
       "steps": [
         {
-          "title": "Sum constraint",
-          "body": "$A\\cap B=\\emptyset$ and $A\\cup B=S$ ⇒ $P(A)+P(B)=P(S)=1$. Let $P(A)=p$, $P(B)=1-p$."
+          "title": "Use the conditions",
+          "body": "$A$ and $B$ do not overlap and together fill $S$, so $P(A) + P(B) = 1$."
+        },
+        {
+          "title": "Write the product",
+          "body": "With $P(A) = p$, the product is $p(1 - p)$."
         },
         {
           "title": "Maximise",
-          "body": "$p(1-p)=\\tfrac14-(p-\\tfrac12)^2\\le\\tfrac14$, with equality at $p=\\tfrac12$.\n\nMaximum $=0.5\\times0.5=0.25$."
+          "body": "$p(1 - p) = \\frac14 - \\left(p - \\frac12\\right)^2$, which is largest when $p = \\frac12$."
+        },
+        {
+          "title": "Answer",
+          "body": "$0.5 \\times 0.5 = 0.25$."
         }
       ],
       "answer": {
@@ -3889,12 +4013,16 @@
       ],
       "steps": [
         {
-          "title": "Sum over components",
-          "body": "$$|E|=\\sum_{i=1}^{k}(n_i-1)=\\Big(\\sum n_i\\Big)-k=n-k$$"
+          "title": "One component",
+          "body": "Each component of a forest is a tree. A tree with $n_i$ vertices has $n_i - 1$ edges."
         },
         {
-          "title": "Sanity check",
-          "body": "One tree ($k=1$): $n-1$ edges. No edges ($k=n$ isolated vertices): $n-n=0$."
+          "title": "Add all components",
+          "body": "The vertex counts add up to $n$, and we subtract $1$ for each of the $k$ trees: $$|E| = \\sum_{i=1}^{k}(n_i - 1) = n - k$$"
+        },
+        {
+          "title": "Check",
+          "body": "One tree ($k = 1$) gives $n - 1$ edges. With no edges at all ($k = n$) it gives $0$. So option (C) is right."
         }
       ],
       "answer": {

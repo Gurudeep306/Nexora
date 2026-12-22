@@ -9,12 +9,16 @@
       ],
       "steps": [
         {
-          "title": "Meaning",
-          "body": "*Inexplicable* means it cannot be explained, so it is beyond understanding."
+          "title": "Break up the word",
+          "body": "*In-* means \"not\" and *explicable* means \"able to be explained\". So *inexplicable* means \"cannot be explained\"."
         },
         {
-          "title": "Match",
-          "body": "*Incomprehensible* means \"cannot be understood\", which is the closest meaning."
+          "title": "Test the options",
+          "body": "*Incomprehensible*: cannot be understood. *Indelible*: cannot be erased. *Inextricable*: cannot be separated or escaped from. *Infallible*: never wrong."
+        },
+        {
+          "title": "Answer",
+          "body": "The closest is *incomprehensible*, option (A)."
         }
       ],
       "answer": {
@@ -55,12 +59,16 @@
       ],
       "steps": [
         {
-          "title": "Common value",
-          "body": "Let $\\log P=\\tfrac12\\log Q=\\tfrac13\\log R=k$. Then $\\log P=k$, $\\log Q=2k$ and $\\log R=3k$."
+          "title": "Give the common value a name",
+          "body": "Let $\\log P = \\frac12 \\log Q = \\frac13 \\log R = k$. Then $\\log P = k$, $\\log Q = 2k$, $\\log R = 3k$."
         },
         {
-          "title": "Test option B",
-          "body": "$\\log Q^2=2\\cdot2k=4k$ and $\\log(PR)=k+3k=4k$. They are equal, so $Q^2=PR$."
+          "title": "Turn products into sums",
+          "body": "Powers multiply a log and products add logs. The options become: (A) $2k$ and $2k \\cdot 3 + 3k \\cdot 2 = 12k$; (B) $4k$ and $k + 3k = 4k$; (C) $4k$ and $9k + k = 10k$; (D) $3k$ and $2k + 4k = 6k$."
+        },
+        {
+          "title": "Answer",
+          "body": "Only (B) is equal on both sides: $Q^2 = PR$."
         }
       ],
       "answer": {
@@ -101,12 +109,16 @@
       ],
       "steps": [
         {
-          "title": "Verb pattern",
-          "body": "\"Contemplate\" works like *consider*: you contemplate **doing** something."
+          "title": "Grammar rule",
+          "body": "*Contemplate* is followed by the *-ing* form of a verb, like *consider*: \"contemplate doing something\"."
         },
         {
-          "title": "Complete",
+          "title": "Fill the blank",
           "body": "\"I contemplated **visiting** Singapore for my vacation but decided against it.\""
+        },
+        {
+          "title": "Rule out the others",
+          "body": "\"Contemplated to visit\" and \"contemplated for a visit\" are not correct. \"Having to visit\" would mean being forced to go, which does not fit a vacation. Option (C)."
         }
       ],
       "answer": {
@@ -148,12 +160,16 @@
       ],
       "steps": [
         {
-          "title": "Sense of the list",
-          "body": "A strong impression cannot come from being understated, tentative or ___. All three must describe a low-key, hesitant manner."
+          "title": "Read the list",
+          "body": "\"Understated, tentative or ___\" lists ways that do **not** make a strong impression. The missing word must be similar to the first two."
         },
         {
-          "title": "Pick",
-          "body": "*Restrained* (holding back, controlled) fits the list."
+          "title": "Test the options",
+          "body": "*Restrained* means held back: it fits. *Hyperbolic* means exaggerated and *argumentative* means ready to argue: both are the opposite of quiet. *Indifferent* means not caring, which is a different idea."
+        },
+        {
+          "title": "Answer",
+          "body": "Option (B)."
         }
       ],
       "answer": {
@@ -248,12 +264,20 @@
       ],
       "steps": [
         {
-          "title": "Scope of the unit",
-          "body": "The passage is about dealing with bereavement and grief. That means expressing sympathy, understanding grief and supporting others."
+          "title": "What the unit is about",
+          "body": "How to deal with **grief** after a loss."
         },
         {
-          "title": "Odd one out",
-          "body": "The leading causes of death are a medical or statistical topic. They do not help anyone deal with grief, so this topic would not be in the unit."
+          "title": "Topics that fit",
+          "body": "Writing a letter of condolence, the emotional stages of healing, and helping a friend who grieves."
+        },
+        {
+          "title": "The one that does not",
+          "body": "The leading causes of death are medical facts. They do not help anybody with grief."
+        },
+        {
+          "title": "Answer",
+          "body": "Option (C)."
         }
       ],
       "answer": {
@@ -296,12 +320,16 @@
       "given": "| Microbe | Potency (x) | mg to destroy half body mass (y) | Diameter d (mm) |\n|---|---|---|---|\n| P | 0.4 | 800 | 50 |\n| Q | 0.5 | 600 | 40 |\n| R | 0.4 | 300 | 30 |\n| S | 0.8 | 200 | 20 |",
       "steps": [
         {
-          "title": "Danger index",
-          "body": "Danger $\\propto \\dfrac{x\\cdot d^2}{y}$, since area $\\propto d^2$ and toxicity $\\propto 1/y$."
+          "title": "Set up the danger",
+          "body": "It grows with toxicity, potency and growth. A smaller dose that kills half means **more** toxic, so we divide by it. Growth is the area, and it goes with the square of the diameter."
         },
         {
-          "title": "Compute",
-          "body": "- P: $0.4\\times2500/800=1000/800=1.25$\n- Q: $0.5\\times1600/600=800/600\\approx1.33$\n- R: $0.4\\times900/300=360/300=1.2$\n- S: $0.8\\times400/200=320/200=1.6$\n\nS is the most dangerous."
+          "title": "Compute potency × diameter² / dose",
+          "body": "P: $\\frac{0.4 \\times 2500}{800} = 1.25$. Q: $\\frac{0.5 \\times 1600}{600} = 1.33$. R: $\\frac{0.4 \\times 900}{300} = 1.2$. S: $\\frac{0.8 \\times 400}{200} = 1.6$."
+        },
+        {
+          "title": "Answer",
+          "body": "S is the most dangerous: option (D). The factor $\\frac\\pi4$ of the area is the same for all and can be left out."
         }
       ],
       "answer": {
@@ -347,12 +375,20 @@
       ],
       "steps": [
         {
-          "title": "Differentiate",
-          "body": "$C'(q)=4-\\dfrac{100}{q^2}=0 \\Rightarrow q^2=25 \\Rightarrow q=5$. Also $C''(q)=200/q^3>0$, so this is a minimum."
+          "title": "Write the total cost",
+          "body": "$C(q) = 4q + \\dfrac{100}{q}$."
         },
         {
-          "title": "Check",
-          "body": "$C(5)=20+20=40$. Neighbours: $C(4)=16+25=41$ and $C(6)=24+16.67=40.67$. So $q=5$ is the minimum."
+          "title": "Find the turning point",
+          "body": "$C'(q) = 4 - \\dfrac{100}{q^2} = 0$, so $q^2 = 25$ and $q = 5$."
+        },
+        {
+          "title": "Check it is a minimum",
+          "body": "$C(5) = 20 + 20 = 40$, while $C(4) = 16 + 25 = 41$ and $C(6) \\approx 24 + 16.67 = 40.67$."
+        },
+        {
+          "title": "Answer",
+          "body": "$5$ units, option (A)."
         }
       ],
       "answer": {
@@ -445,12 +481,20 @@
       ],
       "steps": [
         {
-          "title": "Fraction kept per step",
-          "body": "Removing 1 L of the uniform mixture removes $1/10$ of the spirit present, so $0.9$ of it remains each time."
+          "title": "One replacement",
+          "body": "Taking $1$ litre out of $10$ removes $\\frac{1}{10}$ of the spirit that is there. So $0.9$ of it stays."
         },
         {
-          "title": "Three replacements",
-          "body": "The process happens 3 times in total (first, again, and one more time):\n\n$10\\times0.9^3=10\\times0.729=7.29$ litres."
+          "title": "How many times",
+          "body": "First, \"again\", and \"one more time\": $3$ replacements."
+        },
+        {
+          "title": "Compute",
+          "body": "$10 \\times 0.9^3 = 10 \\times 0.729 = 7.29$ litres, option (D)."
+        },
+        {
+          "title": "Why not 7 litres",
+          "body": "From the second time on, the litre taken out is a mixture, with less than $1$ litre of spirit."
         }
       ],
       "answer": {
@@ -966,12 +1010,20 @@
       ],
       "steps": [
         {
-          "title": "What belongs in an SRS",
-          "body": "Functional requirements, non-functional requirements (performance, security, reliability), and goals of implementation/constraints that guide the developers."
+          "title": "Purpose of an SRS",
+          "body": "It tells **what** the system must do and how well."
+        },
+        {
+          "title": "What belongs there",
+          "body": "Functions, qualities such as speed and safety, and goals of the implementation."
         },
         {
           "title": "What does not",
-          "body": "Algorithms describe *how* a requirement is realised. Fixing them in the SRS over-specifies the system and belongs to the design document."
+          "body": "Algorithms tell **how** the work is done. They are chosen later, in the design."
+        },
+        {
+          "title": "Answer",
+          "body": "Option (D)."
         }
       ],
       "answer": {
@@ -1329,12 +1381,20 @@
       ],
       "steps": [
         {
-          "title": "Per-thread state",
-          "body": "Thread ID, register set (PC, SP, general registers), a separate stack, state/priority and accounting information."
+          "title": "Kept for each thread",
+          "body": "Its registers and program counter, its own stack, its state and scheduling data."
         },
         {
-          "title": "Shared (per-process) state",
-          "body": "Code, data, heap, open files and the **virtual-memory state** (page tables). Hence the OS does not maintain VM state per thread."
+          "title": "Shared by all threads of the process",
+          "body": "Code, data, heap, open files and the address space with its page tables."
+        },
+        {
+          "title": "Test the options",
+          "body": "(A) and (D) say \"only\", but the thread also needs the other things. (B) is false, because each thread has its own stack. (C) is true: virtual memory belongs to the process."
+        },
+        {
+          "title": "Answer",
+          "body": "Option (C)."
         }
       ],
       "answer": {
@@ -1380,12 +1440,16 @@
       ],
       "steps": [
         {
-          "title": "$K_4$",
-          "body": "Move one diagonal outside the square: the drawing has no crossings. Check: $e = 6 \\le 3v - 6 = 6$. Planar."
+          "title": "K4",
+          "body": "Four vertices, all joined. Draw a square with one diagonal inside and the other one outside. No lines cross, so it is planar."
         },
         {
-          "title": "$Q_3$",
-          "body": "Draw the cube as a small square inside a larger square with the four corners joined (no crossings). Check with Euler: $v = 8$, $e = 12$, $f = e - v + 2 = 6$ faces, each a 4-cycle: $4f = 24 = 2e$. Planar."
+          "title": "Q3",
+          "body": "This is the graph of a cube. Draw a small square inside a large one and join the corners. No lines cross, so it is planar."
+        },
+        {
+          "title": "Answer",
+          "body": "Both are planar: option (B)."
         }
       ],
       "answer": {
@@ -1430,12 +1494,16 @@
       ],
       "steps": [
         {
-          "title": "Identify R",
-          "body": "$$R = E[X^2] - (E[X])^2 = E[(X - \\mu)^2] = \\operatorname{Var}(X)$$"
+          "title": "Recognise R",
+          "body": "$E[X^2] - (E[X])^2$ is the variance of $X$, which is also $E[(X - \\mu)^2]$ with $\\mu = E[X]$."
         },
         {
-          "title": "Sign",
-          "body": "$(X-\\mu)^2 \\ge 0$ always, so $R \\ge 0$. $R = 0$ exactly when $X$ is constant (almost surely), so strict $R > 0$ is not guaranteed."
+          "title": "Its sign",
+          "body": "A square is never negative, so its average is never negative: $R \\ge 0$."
+        },
+        {
+          "title": "Can it be 0?",
+          "body": "Yes, when $X$ always takes the same value. So $R > 0$ is not always true, and the answer is (C)."
         }
       ],
       "answer": {
@@ -1532,12 +1600,20 @@
       "given": "| Quantity | Value |\n|---|---|\n| Memory access time | 20 ns |\n| Page fault service time | 10 ms $= 10^7$ ns |\n| Fault rate $p$ | $1/10^6$ |",
       "steps": [
         {
-          "title": "Formula",
-          "body": "$$\\text{EAT} = (1-p)\\,t_m + p\\,(t_{pf}) \\approx t_m + p\\,t_{pf}$$"
+          "title": "Use one unit",
+          "body": "$10$ ms $= 10^7$ ns."
         },
         {
-          "title": "Substitute",
-          "body": "$$p\\,t_{pf} = \\frac{10^7 \\text{ ns}}{10^6} = 10 \\text{ ns}$$\n$$\\text{EAT} = 20 + 10 = 30 \\text{ ns}$$\n(Using $(1-p)\\cdot 20$ changes it by only $2\\times10^{-5}$ ns.)"
+          "title": "Extra time per access",
+          "body": "One access in $10^6$ has a fault. Spread over all accesses this is $\\dfrac{10^7}{10^6} = 10$ ns."
+        },
+        {
+          "title": "Add the normal time",
+          "body": "$20 + 10 = 30$ ns, option (B)."
+        },
+        {
+          "title": "Remark",
+          "body": "The exact formula uses $(1 - 10^{-6}) \\times 20$ for the first part, which is the same up to $0.00002$ ns."
         }
       ],
       "answer": {
@@ -1582,12 +1658,16 @@
       ],
       "steps": [
         {
-          "title": "Effective address",
-          "body": "$$EA = [R2] + 20$$ The operand is fetched from memory at $EA$ — a register value plus a constant offset."
+          "title": "How the address is made",
+          "body": "A register plus a constant: $R2 + 20$. The operand is in memory at this address."
         },
         {
-          "title": "Name the mode",
-          "body": "Register + constant offset is base/displacement (base-indexed in the options' terminology). It is not immediate (operand is in memory), not register (operand not in a register), and nothing is scaled."
+          "title": "Rule out",
+          "body": "Immediate: the operand would be in the instruction. Register: it would be in a register. Scaled: a register would be multiplied by a factor."
+        },
+        {
+          "title": "Answer",
+          "body": "Base indexed addressing: option (D). Many books call it base or displacement addressing."
         }
       ],
       "answer": {
@@ -1811,11 +1891,15 @@
       "steps": [
         {
           "title": "Complement of P",
-          "body": "$P$ is regular and regular languages are closed under complement, so $\\Sigma^*-P$ is **always** regular."
+          "body": "Regular languages stay regular under complement. So $\\Sigma^* - P$ is always regular: option (C)."
         },
         {
-          "title": "Use the example for the rest",
-          "body": "With $P=p^*q^*$, $Q=\\{p^nq^n\\}$:\n- $P\\cap Q = Q$ — not regular.\n- $P-Q=\\{p^iq^j: i\\ne j\\}$ — not regular.\n- $\\Sigma^*-Q$ — complement of a non-regular language is non-regular."
+          "title": "Test the others with the example",
+          "body": "$P = p^*q^*$ and $Q = \\{p^n q^n\\}$. $P \\cap Q = Q$, not regular."
+        },
+        {
+          "title": "(B) and (D)",
+          "body": "$P - Q$ has all $p^i q^j$ with $i \\ne j$, not regular. And if $\\Sigma^* - Q$ were regular, $Q$ would be too."
         }
       ],
       "answer": {
@@ -2070,12 +2154,20 @@
       ],
       "steps": [
         {
-          "title": "Inorder fixes positions",
-          "body": "Traverse the unlabeled tree in-order: this gives a fixed sequence of the $n$ nodes $v_1,\\ldots,v_n$."
+          "title": "The shape is fixed",
+          "body": "Only the labels must be put in. Walk through the tree in-order: this gives a fixed order of its $n$ places."
         },
         {
-          "title": "Assign sorted keys",
-          "body": "The tree is a BST iff in-order yields sorted keys, so $v_k$ must receive the $k$-th smallest element. Exactly **one** way."
+          "title": "What a search tree needs",
+          "body": "In-order must give the elements in increasing order."
+        },
+        {
+          "title": "So there is no choice",
+          "body": "The first place gets the smallest element, the second place the next one, and so on. There is exactly **one** way: option (B)."
+        },
+        {
+          "title": "Remark",
+          "body": "Option (D), the Catalan number, counts the different shapes."
         }
       ],
       "answer": {
@@ -2176,12 +2268,16 @@
       ],
       "steps": [
         {
-          "title": "Simplify",
-          "body": "$\\cos x+i\\sin x=e^{ix}$, $\\cos x-i\\sin x=e^{-ix}$, so the integrand is $e^{2ix}$."
+          "title": "Use Euler's formula",
+          "body": "$\\cos x + i\\sin x = e^{ix}$ and $\\cos x - i\\sin x = e^{-ix}$. Their quotient is $e^{2ix}$."
         },
         {
           "title": "Integrate",
-          "body": "$$\\int_0^{\\pi/2}e^{2ix}dx=\\left[\\frac{e^{2ix}}{2i}\\right]_0^{\\pi/2}=\\frac{e^{i\\pi}-1}{2i}=\\frac{-1-1}{2i}=\\frac{-1}{i}=i$$"
+          "body": "$$\\int_0^{\\pi/2} e^{2ix}\\,dx = \\left[\\frac{e^{2ix}}{2i}\\right]_0^{\\pi/2} = \\frac{e^{i\\pi} - 1}{2i}$$"
+        },
+        {
+          "title": "Evaluate",
+          "body": "$e^{i\\pi} = -1$, so it is $\\dfrac{-2}{2i} = -\\dfrac1i = i$, option (D). (Since $i \\cdot i = -1$, $\\frac1i = -i$.)"
         }
       ],
       "answer": {
@@ -2226,12 +2322,20 @@
       ],
       "steps": [
         {
-          "title": "List the rows",
-          "body": "| X | 1 | 2 | 3 | 4 | 5 | 6 | 7 |\n|---|---|---|---|---|---|---|---|\n| Y | 1 | 3 | 7 | 15 | 31 | 63 | 127 |"
+          "title": "First rows",
+          "body": "Start with $(1, 1)$. Each new row has $X = MX + 1$ and $Y = 2MY + 1$, so the rows are $(1,1), (2,3), (3,7), (4,15), \\dots$"
         },
         {
-          "title": "Closed form",
-          "body": "$Y_X=2Y_{X-1}+1$, $Y_1=1$ ⇒ $Y_X=2^X-1$, so $Y_7=2^7-1=127$. Exactly one row has $X=7$."
+          "title": "See the pattern",
+          "body": "$Y$ is always one less than a power of $2$: $Y = 2^X - 1$. It continues, since $2(2^X - 1) + 1 = 2^{X+1} - 1$."
+        },
+        {
+          "title": "The query",
+          "body": "It asks for $Y$ in the row with $X = 7$. $X$ grows by $1$ each time, so there is exactly one such row."
+        },
+        {
+          "title": "Answer",
+          "body": "$2^7 - 1 = 127$, option (A)."
         }
       ],
       "answer": {
@@ -2277,12 +2381,20 @@
       ],
       "steps": [
         {
-          "title": "Mean and SD",
-          "body": "$\\mu_y=\\frac1n\\sum(ax_i+b)=a\\mu_x+b$.\n$\\sigma_y^2=\\frac1n\\sum(ax_i+b-a\\mu_x-b)^2=a^2\\sigma_x^2$ ⇒ $\\sigma_y=a\\sigma_x$ (not $+b$)."
+          "title": "Mean",
+          "body": "Multiplying by $a$ and adding $b$ does the same to the mean: $\\mu_y = a\\mu_x + b$. (C) is correct."
+        },
+        {
+          "title": "Standard deviation",
+          "body": "Adding $b$ moves all values together, so the spread does not change. Multiplying by $a$ makes it $a$ times as large: $\\sigma_y = a\\sigma_x$. (D) is **incorrect**."
         },
         {
           "title": "Mode and median",
-          "body": "The map is one-to-one and increasing ($a>0$), so equal values stay equal and order is preserved: the mode and median sit at the same index positions."
+          "body": "$a$ is positive, so the order stays and equal values stay equal. The positions do not change. (A) and (B) are correct."
+        },
+        {
+          "title": "Answer",
+          "body": "Option (D)."
         }
       ],
       "answer": {
@@ -2327,12 +2439,20 @@
       ],
       "steps": [
         {
-          "title": "Sample space",
-          "body": "Ordered pairs of distinct cards: $5\\times4=20$."
+          "title": "Count all outcomes",
+          "body": "The order matters (first card, second card) and the cards are different: $5 \\times 4 = 20$ equally likely ordered pairs."
         },
         {
-          "title": "Favourable",
-          "body": "$(2,1),(3,2),(4,3),(5,4)$ — 4 pairs. Probability $=\\dfrac{4}{20}=\\dfrac15$."
+          "title": "Count the good ones",
+          "body": "The first number must be one more than the second: $(2,1), (3,2), (4,3), (5,4)$. That is $4$ pairs."
+        },
+        {
+          "title": "Probability",
+          "body": "$\\dfrac{4}{20} = \\dfrac{1}{5}$, option (A)."
+        },
+        {
+          "title": "Common slip",
+          "body": "$4/25$ would be the answer if the first card were put back, but here it is not."
         }
       ],
       "answer": {
@@ -2924,12 +3044,16 @@
       ],
       "steps": [
         {
-          "title": "Q1 — equality",
-          "body": "$A_p=c$: hashing jumps straight to the bucket (≈1 access); an ordered index needs a root-to-leaf traversal. Hashing is better."
+          "title": "Q1 asks for one value",
+          "body": "Hashing goes directly to the right bucket. An ordered index must go down the tree first. Hashing is better."
         },
         {
-          "title": "Q2 — range",
-          "body": "$c_1\\le A_p\\le c_2$: hash values are unordered, so the range cannot be located; an ordered index finds $c_1$ and scans leaves sequentially. Ordered indexing is better."
+          "title": "Q2 asks for a range",
+          "body": "Neighbouring values lie in quite different buckets, so hashing does not help. An ordered index finds the first value and then reads on. The index is better."
+        },
+        {
+          "title": "Answer",
+          "body": "Option (C)."
         }
       ],
       "answer": {
@@ -2973,12 +3097,16 @@
       ],
       "steps": [
         {
+          "title": "Look at the shape",
+          "body": "All entries below the diagonal are $0$, so the matrix is upper triangular."
+        },
+        {
           "title": "Characteristic polynomial",
-          "body": "$\\det(A-\\lambda I)=(1-\\lambda)(4-\\lambda)(3-\\lambda)$ because $A-\\lambda I$ stays upper triangular."
+          "body": "$A - \\lambda I$ is also upper triangular, so its determinant is the product of the diagonal: $(1 - \\lambda)(4 - \\lambda)(3 - \\lambda)$."
         },
         {
           "title": "Eigenvalues",
-          "body": "Setting each factor to zero: $\\lambda_1=1$, $\\lambda_2=4$, $\\lambda_3=3$."
+          "body": "Setting it to $0$ gives $1, 4, 3$: just the diagonal entries. Option (A)."
         }
       ],
       "answer": {
@@ -3182,12 +3310,16 @@
       ],
       "steps": [
         {
-          "title": "Rotational latency",
-          "body": "$6000$ rpm $=100$ rotations/s ⇒ one rotation $=10$ ms; average latency $=10/2=5$ ms."
+          "title": "Rotational delay",
+          "body": "$6000$ rotations per minute is $100$ per second, so one rotation takes $10$ ms. On average the disk waits half a rotation: $5$ ms."
         },
         {
-          "title": "Total",
-          "body": "Per library $10+5=15$ ms; for 100 libraries $100\\times15=1500$ ms $=1.50$ s."
+          "title": "One library",
+          "body": "Seek $10$ ms $+$ rotational delay $5$ ms $= 15$ ms. The transfer time is ignored, as the question says."
+        },
+        {
+          "title": "All libraries",
+          "body": "They are at random places, so each needs a new seek and wait: $100 \\times 15 = 1500$ ms $= 1.50$ s, option (B)."
         }
       ],
       "answer": {
@@ -3538,12 +3670,16 @@
       ],
       "steps": [
         {
-          "title": "Unroll the recursion",
-          "body": "| call | n % 10 | next call |\n|---|---|---|\n| foo(345,10) | 5 | foo(34,10) |\n| foo(34,10) | 4 | foo(3,10) |\n| foo(3,10) | 3 | foo(0,10) |\n| foo(0,10) | returns 0 | — |"
+          "title": "What the function does",
+          "body": "`n % 10` gives the last digit and `n / 10` removes it, so `foo` adds the decimal digits of $n$."
         },
         {
-          "title": "Add the returns",
-          "body": "$5+4+3+0=12$."
+          "title": "Trace the calls",
+          "body": "`foo(345)` adds $5$ and calls `foo(34)`. That adds $4$ and calls `foo(3)`. That adds $3$ and calls `foo(0)`, which returns $0$."
+        },
+        {
+          "title": "Add",
+          "body": "$5 + 4 + 3 + 0 = 12$, option (B)."
         }
       ],
       "answer": {
@@ -3586,12 +3722,16 @@
       ],
       "steps": [
         {
-          "title": "Binary of 513",
-          "body": "$513=512+1=2^9+2^0$, so $513=(1000000001)_2$."
+          "title": "What the function does",
+          "body": "`n % r` is the last digit of $n$ in base $r$, and `n / r` removes that digit. So `foo` adds up all the digits of $n$ in base $r$."
         },
         {
-          "title": "Sum the bits",
-          "body": "Each call adds `n % 2`, the current lowest bit. The bits are 1 (at the start), eight 0s, then 1, so the result is $1+0+\\dots+0+1=2$."
+          "title": "Write 513 in base 2",
+          "body": "$513 = 512 + 1 = 2^9 + 2^0 = (1000000001)_2$."
+        },
+        {
+          "title": "Add the digits",
+          "body": "Two ones and the rest zeros: $1 + 1 = 2$, option (D)."
         }
       ],
       "answer": {

@@ -62,11 +62,15 @@
       "steps": [
         {
           "title": "Largest",
-          "body": "The universal relation $S\\times S$ is reflexive, symmetric and transitive, and nothing can be bigger. It has $n\\cdot n=n^2$ ordered pairs."
+          "body": "Relate everything to everything: all $n \\times n = n^2$ pairs. This is reflexive, symmetric and transitive."
         },
         {
           "title": "Smallest",
-          "body": "Reflexivity forces all $n$ pairs $(a,a)$. The identity relation $\\{(a,a)\\}$ is already symmetric and transitive, so the smallest equivalence relation has exactly $n$ pairs."
+          "body": "Every element must be related to itself, so the $n$ pairs $(a, a)$ are needed. These alone already form an equivalence relation."
+        },
+        {
+          "title": "Answer",
+          "body": "$n^2$ and $n$: option (B). The empty relation, with $0$ pairs, is not reflexive."
         }
       ],
       "answer": {
@@ -167,12 +171,16 @@
       ],
       "steps": [
         {
-          "title": "Candidates",
-          "body": "$K_5$: 5 vertices, $\\binom52=10$ edges. $K_{3,3}$: 6 vertices, $3\\cdot3=9$ edges. Both are non-planar."
+          "title": "Two basic non-planar graphs",
+          "body": "$K_5$ has $5$ vertices and $10$ edges. $K_{3,3}$ has $6$ vertices and $9$ edges."
         },
         {
-          "title": "Nothing smaller",
-          "body": "Every non-planar graph contains a subdivision of one of them, so it has at least $\\min(10,9)=9$ edges. With 9 edges, it must be $K_{3,3}$ itself (a subdivision of $K_5$ needs $\\ge10$), so 6 vertices."
+          "title": "Can there be a smaller one?",
+          "body": "Kuratowski's theorem says that every non-planar graph contains one of these two (perhaps with extra vertices on the edges). So at least $9$ edges are needed."
+        },
+        {
+          "title": "Answer",
+          "body": "$9$ edges and $6$ vertices: option (B). For the fewest **vertices** the answer would be $K_5$."
         }
       ],
       "answer": {
@@ -640,12 +648,20 @@
       ],
       "steps": [
         {
-          "title": "WORD and LINE (set) bits",
-          "body": "Line size $64=2^6$ words → WORD $=6$ bits.\n\nSets $=128/4=32=2^5$ → set index $=5$ bits."
+          "title": "WORD bits",
+          "body": "The CPU addresses words. A line has $64 = 2^6$ words, so $6$ bits pick the word."
         },
         {
-          "title": "TAG",
-          "body": "TAG $=20-5-6=9$ bits. Fields: 9, 5, 6."
+          "title": "LINE (set) bits",
+          "body": "The $128$ lines are grouped in sets of $4$: $128 / 4 = 32 = 2^5$ sets. So $5$ bits pick the set."
+        },
+        {
+          "title": "TAG bits",
+          "body": "The rest of the $20$-bit address: $20 - 5 - 6 = 9$ bits."
+        },
+        {
+          "title": "Answer",
+          "body": "TAG, LINE, WORD $= 9, 5, 6$: option (D). Using $7$ bits for the $128$ lines would be right only for a direct mapped cache."
         }
       ],
       "answer": {
@@ -690,12 +706,20 @@
       ],
       "steps": [
         {
-          "title": "Capacity",
-          "body": "$16\\times128\\times256\\times512=2^4\\cdot2^7\\cdot2^8\\cdot2^9=2^{28}$ bytes $=256$ MB."
+          "title": "Write everything as powers of 2",
+          "body": "$16 = 2^4$ surfaces, $128 = 2^7$ tracks, $256 = 2^8$ sectors, $512 = 2^9$ bytes."
         },
         {
-          "title": "Sector address",
-          "body": "Total sectors $=2^4\\cdot2^7\\cdot2^8=2^{19}$, so $19$ bits identify one sector."
+          "title": "Capacity",
+          "body": "$2^{4+7+8+9} = 2^{28}$ bytes $= 256$ MB."
+        },
+        {
+          "title": "Bits to name a sector",
+          "body": "There are $2^{4+7+8} = 2^{19}$ sectors, so $19$ bits. The byte inside the sector is not part of it."
+        },
+        {
+          "title": "Answer",
+          "body": "$256$ Mbyte and $19$ bits: option (A)."
         }
       ],
       "answer": {
@@ -794,12 +818,20 @@
       ],
       "steps": [
         {
-          "title": "Formula",
-          "body": "$C_3=\\frac{1}{4}\\binom63=\\frac{20}{4}=5$."
+          "title": "Place the root",
+          "body": "One node is the root. The other two are shared between the left and right subtrees."
         },
         {
-          "title": "Enumerate",
-          "body": "Root with both subtrees of size 1: 1 shape. Root with all 2 remaining nodes on one side: 2 sides × 2 shapes of a 2-node tree $=4$. Total $1+4=5$."
+          "title": "One on each side",
+          "body": "$1$ shape."
+        },
+        {
+          "title": "Both on the same side",
+          "body": "Two nodes can form $2$ shapes (the child on the left or on the right), and they can hang on either side: $2 \\times 2 = 4$ shapes."
+        },
+        {
+          "title": "Total",
+          "body": "$1 + 4 = 5$, option (B). The Catalan formula agrees: $\\frac14\\binom63 = 5$."
         }
       ],
       "answer": {
@@ -843,12 +875,20 @@
       ],
       "steps": [
         {
-          "title": "Worst cases",
-          "body": "Merge sort: $O(n\\log n)$ always. Bubble sort: $O(n^2)$. Quick sort: $O(n^2)$ (bad pivots). Selection sort: $O(n^2)$."
+          "title": "Write the worst cases",
+          "body": "Merge sort: $O(n \\log n)$. Bubble sort: $O(n^2)$. Quick sort: $O(n^2)$. Selection sort: $O(n^2)$."
         },
         {
-          "title": "Pick",
-          "body": "Only merge sort is $o(n^2)$ in the worst case."
+          "title": "Why merge sort never gets worse",
+          "body": "It always splits the array in two halves, whatever the data is, so there are $\\log n$ levels with $O(n)$ work each."
+        },
+        {
+          "title": "Why quick sort does",
+          "body": "A bad pivot, such as the smallest element, leaves $n - 1$ elements on one side."
+        },
+        {
+          "title": "Answer",
+          "body": "Merge sort, option (A). Quick sort reaches $O(n \\log n)$ only on average."
         }
       ],
       "answer": {
@@ -1043,11 +1083,15 @@
       "steps": [
         {
           "title": "Top-down",
-          "body": "Recursive descent starts at the start symbol and expands nonterminals by calling one procedure per nonterminal, tracing a leftmost derivation — **top-down**."
+          "body": "The parser begins with the start symbol and works towards the input. A recursive descent parser does so, with one procedure for each non-terminal."
         },
         {
           "title": "Bottom-up",
-          "body": "Operator precedence, LR(k) and LALR(k) are shift-reduce parsers: they reduce handles back to the start symbol (rightmost derivation in reverse) — **bottom-up**."
+          "body": "Operator precedence, LR(k) and LALR(k) parsers begin with the input and reduce it to the start symbol."
+        },
+        {
+          "title": "Answer",
+          "body": "Option (A)."
         }
       ],
       "answer": {
@@ -1089,12 +1133,16 @@
       ],
       "steps": [
         {
-          "title": "Signal elements per bit",
-          "body": "Each bit is sent as two half-bit levels (high→low or low→high), so baud rate $=2\\times$ bit rate."
+          "title": "How Manchester encoding sends a bit",
+          "body": "Each bit is sent as two halves, one high and one low, with a change in the middle. So one bit uses two signal elements."
         },
         {
-          "title": "Invert",
-          "body": "Bit rate $=\\tfrac12$ baud rate. (Classic 10 Mbps Ethernet runs at 20 Mbaud.)"
+          "title": "What baud rate means",
+          "body": "It counts signal elements per second, so baud rate $= 2 \\times$ bit rate."
+        },
+        {
+          "title": "Answer",
+          "body": "Bit rate $=$ half the baud rate: option (A). For example, $10$ Mbps Ethernet runs at $20$ Mbaud."
         }
       ],
       "answer": {
@@ -1136,12 +1184,16 @@
       ],
       "steps": [
         {
-          "title": "TCP users",
-          "body": "HTTP → TCP port 80, Telnet → TCP port 23, SMTP → TCP port 25: all need a reliable byte stream for a session."
+          "title": "Who needs TCP",
+          "body": "HTTP, Telnet and SMTP send streams of data in which nothing may be lost. They use TCP (ports $80$, $23$ and $25$)."
         },
         {
-          "title": "UDP user",
-          "body": "DNS queries are short request/response exchanges sent as UDP datagrams to port 53 (TCP only for zone transfers or oversized replies)."
+          "title": "DNS",
+          "body": "One short question and one short answer. Setting up a connection would cost more than the question itself, so it uses UDP (port $53$)."
+        },
+        {
+          "title": "Answer",
+          "body": "DNS: option (C). It changes to TCP only for large replies and zone transfers."
         }
       ],
       "answer": {
@@ -1183,12 +1235,20 @@
       ],
       "steps": [
         {
-          "title": "Partitions",
-          "body": "$4=2^2$; partitions of 2: $2$ and $1+1$."
+          "title": "Use the structure theorem",
+          "body": "Every finite Abelian group is a product of cyclic groups of prime power order. For order $4 = 2^2$ the possibilities are $4$ itself, or $2 \\times 2$."
         },
         {
-          "title": "Groups",
-          "body": "$2\\Rightarrow\\mathbb Z_4$; $1+1\\Rightarrow\\mathbb Z_2\\times\\mathbb Z_2$ (Klein four-group). They differ: $\\mathbb Z_4$ has an element of order 4, the Klein group does not. So **2** groups."
+          "title": "The groups",
+          "body": "$\\mathbb Z_4$ and $\\mathbb Z_2 \\times \\mathbb Z_2$."
+        },
+        {
+          "title": "Are they different?",
+          "body": "Yes. $\\mathbb Z_4$ has an element of order $4$. In $\\mathbb Z_2 \\times \\mathbb Z_2$ every element added to itself gives $0$."
+        },
+        {
+          "title": "Answer",
+          "body": "$2$ groups, option (A)."
         }
       ],
       "answer": {
@@ -1338,12 +1398,20 @@
       ],
       "steps": [
         {
-          "title": "Reduce to the even numbers",
-          "body": "The evens are $2,4,\\dots,20$ — 10 numbers. In a uniformly random permutation, their relative order is uniformly random over $10!$ orders."
+          "title": "Forget the odd numbers",
+          "body": "Only the order of the even numbers among themselves matters. There are $10$ of them: $2, 4, \\dots, 20$."
         },
         {
-          "title": "Probability",
-          "body": "Each of the 10 evens is equally likely to appear first among them, so\n$$P(2\\text{ first among evens})=\\frac{9!}{10!}=\\frac{1}{10}.$$"
+          "title": "Use symmetry",
+          "body": "In a random permutation each of the $10$ is equally likely to come first among them."
+        },
+        {
+          "title": "Answer",
+          "body": "The probability that $2$ comes first is $\\dfrac{1}{10}$, option (B)."
+        },
+        {
+          "title": "Common mistake",
+          "body": "Dividing by $20!$ as in (C) forgets that the odd numbers can be placed in many ways."
         }
       ],
       "answer": {
@@ -1481,12 +1549,20 @@
       ],
       "steps": [
         {
-          "title": "X is a subspace of dimension 2",
-          "body": "$X=\\{x: x_1+x_2+x_3=0\\}$ is the null space of the rank-1 matrix $[1\\ 1\\ 1]$, so it is a subspace with $\\dim X=3-1=2$."
+          "title": "Is X a subspace?",
+          "body": "It is the set of solutions of $x_1 + x_2 + x_3 = 0$. Sums and multiples of solutions are solutions. Yes, so (C) is false."
         },
         {
-          "title": "Check the two vectors",
-          "body": "$1+(-1)+0=0$ and $1+0+(-1)=0$, so both lie in X. They are not multiples of each other, hence independent. Two independent vectors in a 2-dimensional space form a basis."
+          "title": "Dimension",
+          "body": "One condition in three dimensions: $3 - 1 = 2$."
+        },
+        {
+          "title": "The two vectors",
+          "body": "$1 - 1 + 0 = 0$ and $1 + 0 - 1 = 0$: both are in $X$. Neither is a multiple of the other, so they are independent."
+        },
+        {
+          "title": "Answer",
+          "body": "Two independent vectors in a space of dimension $2$ form a basis: option (A)."
         }
       ],
       "answer": {
@@ -1528,12 +1604,20 @@
       ],
       "steps": [
         {
-          "title": "Fixed point",
-          "body": "At convergence $x_{n+1}=x_n=x$:\n$$x=\\frac{x}{2}+\\frac{9}{8x}\\ \\Rightarrow\\ \\frac{x}{2}=\\frac{9}{8x}\\ \\Rightarrow\\ x^2=\\frac{9}{4}\\ \\Rightarrow\\ x=\\pm1.5.$$"
+          "title": "At the end nothing changes",
+          "body": "When the series has converged, $x_{n+1} = x_n = x$."
         },
         {
-          "title": "Choose the root",
-          "body": "$x_0=0.5>0$ and every iterate stays positive, so the limit is $1.5$. (This is Newton's method for $f(x)=x^2-\\frac94$.)"
+          "title": "Solve",
+          "body": "$x = \\frac x2 + \\frac{9}{8x}$ gives $\\frac x2 = \\frac{9}{8x}$, so $x^2 = \\frac94$ and $x = \\pm 1.5$."
+        },
+        {
+          "title": "Which sign?",
+          "body": "We start at $0.5$, and all values stay positive."
+        },
+        {
+          "title": "Answer",
+          "body": "$1.5$, option (A)."
         }
       ],
       "answer": {
@@ -1575,12 +1659,20 @@
       ],
       "steps": [
         {
-          "title": "Product DFA",
-          "body": "State = $(a \\bmod 3,\\ b \\bmod 5)$ where $a$ = #0s and $b$ = #1s: $3\\times5=15$ states; accept only $(0,0)$."
+          "title": "What must be remembered",
+          "body": "The number of $0$s modulo $3$ and the number of $1$s modulo $5$."
         },
         {
-          "title": "All states distinct",
-          "body": "For two states $(a,b)\\ne(a',b')$, append $0^{(3-a)\\bmod 3}1^{(5-b)\\bmod 5}$: it leads $(a,b)$ to $(0,0)$ (accept) but $(a',b')$ elsewhere (reject). So no two merge, and the minimum DFA has **15** states."
+          "title": "Count",
+          "body": "$3 \\times 5 = 15$ pairs. Only $(0, 0)$ accepts."
+        },
+        {
+          "title": "Can states be merged?",
+          "body": "No. For any two different pairs there is a string that brings the first to $(0, 0)$ and the other one somewhere else."
+        },
+        {
+          "title": "Answer",
+          "body": "$15$, option (A)."
         }
       ],
       "answer": {
@@ -2625,12 +2717,20 @@
       ],
       "steps": [
         {
-          "title": "BFS gives shortest paths",
-          "body": "BFS explores level by level, so the level of a vertex is its shortest hop distance. Time $O(V+E)$."
+          "title": "What shortest means here",
+          "body": "All edges count the same, so the shortest path is the one with the fewest edges."
+        },
+        {
+          "title": "BFS",
+          "body": "It visits the vertices in order of distance: first all at distance $1$, then all at $2$. Time $O(V + E)$."
         },
         {
           "title": "Compare",
-          "body": "Dijkstra: $O((V+E)\\log V)$ with a heap — correct but slower. Warshall: $O(V^3)$ (transitive closure/all-pairs). DFS does not give shortest paths."
+          "body": "Dijkstra is correct but needs a heap: $O((V + E)\\log V)$. Warshall takes $O(V^3)$. DFS may reach a vertex by a long way first, so it is wrong."
+        },
+        {
+          "title": "Answer",
+          "body": "BFS from $S$: option (D)."
         }
       ],
       "answer": {
@@ -4094,12 +4194,20 @@
       ],
       "steps": [
         {
-          "title": "Inequality",
-          "body": "$$n(9+7)+6\\le 1024 \\Rightarrow 16n\\le 1018.$$"
+          "title": "What a leaf holds",
+          "body": "$n$ pairs of (value, data pointer), each $9 + 7 = 16$ bytes, and one block pointer of $6$ bytes to the next leaf."
         },
         {
-          "title": "Solve",
-          "body": "$n\\le \\tfrac{1018}{16}=63.625$, so $n=63$. Check: $63\\times16+6=1008+6=1014\\le1024$; $64\\times16+6=1030>1024$."
+          "title": "Fit it in the block",
+          "body": "$16n + 6 \\le 1024$, so $16n \\le 1018$ and $n \\le 63.6$."
+        },
+        {
+          "title": "Round down",
+          "body": "$n = 63$, option (A)."
+        },
+        {
+          "title": "Check",
+          "body": "$63$ pairs use $1008 + 6 = 1014$ bytes. $64$ pairs would need $1030$, which is too many."
         }
       ],
       "answer": {
@@ -4255,12 +4363,16 @@
       ],
       "steps": [
         {
-          "title": "One specific station",
-          "body": "$P(\\text{station } i \\text{ alone})=p(1-p)^{n-1}$."
+          "title": "One chosen station succeeds alone",
+          "body": "It must transmit (probability $p$) and each of the other $n - 1$ must stay silent (probability $1 - p$ each): $p(1-p)^{n-1}$."
         },
         {
-          "title": "Any one station",
-          "body": "These $n$ events are disjoint, so\n$$P=\\binom n1 p(1-p)^{n-1}=np(1-p)^{n-1}.$$"
+          "title": "Any station may be the one",
+          "body": "There are $n$ choices for the station. Two different stations cannot both be the only sender, so the cases do not overlap and the probabilities add."
+        },
+        {
+          "title": "Total",
+          "body": "$$P = n\\,p\\,(1-p)^{n-1}$$ This is option (A). Option (C) is only for one chosen station."
         }
       ],
       "answer": {
@@ -4303,12 +4415,16 @@
       ],
       "steps": [
         {
-          "title": "Bit time",
-          "body": "$$t_{bit}=\\frac{1}{10^7\\ \\text{bps}}=10^{-7}\\ \\text{s}=0.1\\ \\mu\\text{s}.$$"
+          "title": "What a 1-bit delay means",
+          "body": "It is the length of cable that a signal covers in the time taken to send one bit."
         },
         {
-          "title": "Distance",
-          "body": "$$d=200\\ \\tfrac{\\text{m}}{\\mu\\text{s}}\\times0.1\\ \\mu\\text{s}=20\\ \\text{m}.$$"
+          "title": "Time for one bit",
+          "body": "$\\dfrac{1}{10^7}$ s $= 0.1\\ \\mu s$."
+        },
+        {
+          "title": "Distance in that time",
+          "body": "$200$ m/$\\mu s \\times 0.1\\ \\mu s = 20$ m, option (C)."
         }
       ],
       "answer": {
@@ -4523,12 +4639,24 @@
       ],
       "steps": [
         {
-          "title": "Match each protocol",
-          "body": "| Protocol | Role | Layer |\n|---|---|---|\n| P. SMTP | e-mail transfer | 1. Application |\n| Q. BGP | inter-AS routing (builds IP routes) | 4. Network |\n| R. TCP | reliable end-to-end byte stream | 2. Transport |\n| S. PPP | framing over a serial link | 3. Data link |"
+          "title": "SMTP",
+          "body": "It sends e-mail: application layer, P–1."
         },
         {
-          "title": "Pick the option",
-          "body": "P-1, Q-4, R-2, S-3 is option (B)."
+          "title": "BGP",
+          "body": "It finds routes between large networks. The question counts it as network layer, Q–4, although its messages travel over TCP."
+        },
+        {
+          "title": "TCP",
+          "body": "Transport layer, R–2."
+        },
+        {
+          "title": "PPP",
+          "body": "It makes frames for a direct link: data link layer, S–3."
+        },
+        {
+          "title": "Answer",
+          "body": "Option (B)."
         }
       ],
       "answer": {
@@ -5192,12 +5320,16 @@
       ],
       "steps": [
         {
+          "title": "Code lengths from Q.76",
+          "body": "The Huffman codes of $a, b, c, d, e, f$ have lengths $1, 2, 3, 4, 5, 5$. Each probability is half of the one before, so each letter sits one level deeper."
+        },
+        {
           "title": "Weighted sum",
-          "body": "$$\\bar L=\\tfrac12(1)+\\tfrac14(2)+\\tfrac18(3)+\\tfrac1{16}(4)+\\tfrac1{32}(5)+\\tfrac1{32}(5)$$"
+          "body": "$$\\tfrac12(1) + \\tfrac14(2) + \\tfrac18(3) + \\tfrac1{16}(4) + \\tfrac1{32}(5) + \\tfrac1{32}(5)$$"
         },
         {
           "title": "Evaluate",
-          "body": "$=0.5+0.5+0.375+0.25+0.15625+0.15625=1.9375$ bits/symbol."
+          "body": "$0.5 + 0.5 + 0.375 + 0.25 + 0.15625 + 0.15625 = 1.9375$ bits, option (D)."
         }
       ],
       "answer": {
@@ -5887,12 +6019,16 @@
       ],
       "steps": [
         {
-          "title": "Moves needed",
-          "body": "From $(0,0)$ to $(10,10)$: exactly $10$ R and $10$ U, $20$ moves total."
+          "title": "What every path has",
+          "body": "To go from $(0,0)$ to $(10,10)$ the robot must make exactly $10$ moves right and $10$ moves up, in some order: $20$ moves."
         },
         {
-          "title": "Count arrangements",
-          "body": "$\\binom{20}{10}=184756$ distinct sequences, each a distinct path."
+          "title": "Turn paths into choices",
+          "body": "A path is fixed once we say which $10$ of the $20$ moves are \"right\"; the others are \"up\"."
+        },
+        {
+          "title": "Count",
+          "body": "$\\binom{20}{10} = 184756$ paths, option (A). $2^{20}$ would count every sequence of moves, including those that end elsewhere."
         }
       ],
       "answer": {
@@ -5938,12 +6074,20 @@
       ],
       "steps": [
         {
-          "title": "Paths through the segment",
-          "body": "To $(4,4)$: $4$ R + $4$ U → $\\binom84$. Then the step R to $(5,4)$. From $(5,4)$ to $(10,10)$: $5$ R + $6$ U → $\\binom{11}{5}$. Bad paths $=\\binom84\\binom{11}{5}$."
+          "title": "All paths",
+          "body": "$10$ steps to the right and $10$ up, in any order: $\\binom{20}{10}$."
+        },
+        {
+          "title": "Forbidden paths",
+          "body": "They go through $(4,4)$ and then right to $(5,4)$. To $(4,4)$: $\\binom84$ ways. From $(5,4)$ to $(10,10)$: $5$ right and $6$ up, $\\binom{11}{5}$ ways."
         },
         {
           "title": "Subtract",
-          "body": "Allowed $=\\binom{20}{10}-\\binom84\\times\\binom{11}{5}=184756-70\\times462=184756-32340=152416$."
+          "body": "$\\binom{20}{10} - \\binom84 \\times \\binom{11}{5}$, option (D)."
+        },
+        {
+          "title": "In numbers",
+          "body": "$184756 - 70 \\times 462 = 152416$."
         }
       ],
       "answer": {

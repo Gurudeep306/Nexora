@@ -204,12 +204,24 @@
       ],
       "steps": [
         {
-          "title": "Reflexive / symmetric",
-          "body": "Reflexive needs $(x,x)\\in R$, but $x \\ne x$ is false ✘.\n\nSymmetric: $x \\ne y \\Rightarrow y \\ne x$ ✔"
+          "title": "Reflexive?",
+          "body": "It would need $x \\ne x$, which is never true. No."
         },
         {
-          "title": "Antisymmetric / transitive",
-          "body": "Antisymmetric: $(1,2),(2,1) \\in R$ yet $1 \\ne 2$ ✘.\n\nTransitive: $(1,2),(2,1) \\in R$ but $(1,1) \\notin R$ ✘"
+          "title": "Symmetric?",
+          "body": "If $x \\ne y$, then $y \\ne x$. **Yes**."
+        },
+        {
+          "title": "Antisymmetric?",
+          "body": "$(1, 2)$ and $(2, 1)$ are both in $R$, although $1 \\ne 2$. No."
+        },
+        {
+          "title": "Transitive?",
+          "body": "$(1, 2)$ and $(2, 1)$ are in $R$, but $(1, 1)$ is not. No."
+        },
+        {
+          "title": "Answer",
+          "body": "Only symmetry."
         }
       ],
       "answer": {
@@ -229,12 +241,20 @@
       ],
       "steps": [
         {
-          "title": "Even = odd",
-          "body": "Expand $(1-1)^n = \\sum_{k=0}^{n} (-1)^k \\binom{n}{k} = 0$ for $n \\ge 1$, i.e. $\\sum_{k\\text{ even}}\\binom{n}{k} = \\sum_{k\\text{ odd}}\\binom{n}{k}$."
+          "title": "Pair the subsets",
+          "body": "Take each subset and change only one thing: put the element $1$ in if it is missing, or take it out if it is there."
         },
         {
-          "title": "Halve the total",
-          "body": "Total subsets $=2^n$, so odd-cardinality subsets $= \\dfrac{2^n}{2} = 2^{n-1}$."
+          "title": "What this does",
+          "body": "It turns every odd subset into an even one and back. So there are equally many of both."
+        },
+        {
+          "title": "Count",
+          "body": "There are $2^n$ subsets in all, and half of them are odd: $2^{n-1}$."
+        },
+        {
+          "title": "Check",
+          "body": "For $n = 2$ the odd subsets are $\\{1\\}$ and $\\{2\\}$: $2 = 2^1$."
         }
       ],
       "answer": {
@@ -283,12 +303,16 @@
       ],
       "steps": [
         {
-          "title": "Split A",
-          "body": "$A = (A \\cap B) \\cup (A \\cap \\overline{B})$, and the two pieces are disjoint."
+          "title": "Split A in two parts",
+          "body": "When $A$ happens, $B$ either happens or does not: $A = (A \\cap B) \\cup (A \\cap \\overline B)$."
         },
         {
-          "title": "Add",
-          "body": "$P(A) = P(A\\cap B) + P(A \\cap \\overline{B}) = P_2 + P_3$. ($P_1$ is not needed.)"
+          "title": "Add the parts",
+          "body": "The two parts cannot happen together, so their probabilities add: $$P(A) = P(A \\cap B) + P(A \\cap \\overline B) = P_2 + P_3$$"
+        },
+        {
+          "title": "What about P₁?",
+          "body": "$P(B)$ is extra information. It is not needed."
         }
       ],
       "answer": {
@@ -339,12 +363,16 @@
       ],
       "steps": [
         {
-          "title": "None occurs",
-          "body": "$P(\\overline{A}\\,\\overline{B}\\,\\overline{C}) = (1-0.8)(1-0.5)(1-0.3) = 0.2 \\times 0.5 \\times 0.7 = 0.07$."
+          "title": "Work with the opposite",
+          "body": "The opposite of \"at least one happens\" is \"none happens\"."
         },
         {
-          "title": "At least one",
-          "body": "$P(\\text{at least one}) = 1 - P(\\text{none}) = 1 - 0.07 = 0.93$."
+          "title": "None happens",
+          "body": "The events are independent, so are their complements: $(1 - 0.8)(1 - 0.5)(1 - 0.3) = 0.2 \\times 0.5 \\times 0.7 = 0.07$."
+        },
+        {
+          "title": "Subtract from 1",
+          "body": "$1 - 0.07 = 0.93$."
         }
       ],
       "answer": {
@@ -443,12 +471,20 @@
       ],
       "steps": [
         {
-          "title": "What it does",
-          "body": "AD0–AD7 carry the low address byte in T1 and data in T2–T3; ALE latches the address externally. This cuts 8 pins on the 40-pin package."
+          "title": "What multiplexing means here",
+          "body": "The same eight pins carry the low half of the address first and the data later."
         },
         {
-          "title": "Effect on time",
-          "body": "The extra demultiplexing (latch) phase adds to, rather than reduces, the bus cycle time. So the statement is **False**."
+          "title": "What it saves",
+          "body": "Pins: the chip is smaller and cheaper."
+        },
+        {
+          "title": "What it does to time",
+          "body": "Address and data cannot be sent at the same moment, and the address must first be stored in a latch. This does not make anything faster."
+        },
+        {
+          "title": "Answer",
+          "body": "**False**."
         }
       ],
       "answer": {
@@ -694,12 +730,16 @@
       ],
       "steps": [
         {
-          "title": "Expanding opcodes",
-          "body": "Instructions with fewer operands borrow unused address bits for a longer opcode, so the opcode length varies — harder decoding."
+          "title": "What expanding opcodes are",
+          "body": "Instructions with fewer operands use the free bits for a longer opcode. So the length of the opcode changes from one instruction to another."
         },
         {
-          "title": "RISC",
-          "body": "RISC uses fixed-length instructions with a fixed opcode field for single-cycle decode and pipelining. So the statement is **False**."
+          "title": "What RISC wants",
+          "body": "Simple and quick decoding: all instructions have the same length and the opcode is always in the same place."
+        },
+        {
+          "title": "Answer",
+          "body": "**False**. Expanding opcodes are typical of machines with many different instruction formats."
         }
       ],
       "answer": {
@@ -720,12 +760,20 @@
       ],
       "steps": [
         {
-          "title": "Serial input",
-          "body": "Input symbol at each step = pair $(a_i,b_i)$, LSB first. Output = sum bit $s_i = a_i \\oplus b_i \\oplus c_i$."
+          "title": "How the machine reads",
+          "body": "It gets the digits of both numbers together, one pair at a time, starting from the **lowest** place."
         },
         {
-          "title": "States",
-          "body": "Two states: carry 0 and carry 1. Next carry $c_{i+1} = a_ib_i + c_i(a_i\\oplus b_i)$. Finite, independent of length. So the statement is **True**."
+          "title": "What it must remember",
+          "body": "Only the carry, $0$ or $1$. So two states are enough."
+        },
+        {
+          "title": "What it writes",
+          "body": "The sum digit of the pair and the carry. The next state is the new carry."
+        },
+        {
+          "title": "Answer",
+          "body": "**True**. The number of states does not depend on the length of the numbers."
         }
       ],
       "answer": {
@@ -771,12 +819,20 @@
       ],
       "steps": [
         {
-          "title": "Notation and lexing",
-          "body": "- BNF is the notation for writing general context-free grammars → (d)\n- Lexical analysis: token patterns are specified by regular expressions (Lex) → (a)"
+          "title": "Backus-Naur form",
+          "body": "A way of writing **context-free grammars**: (i)–(d)."
         },
         {
-          "title": "Parsers",
-          "body": "- YACC generates LALR(1) (bottom-up) parsers → (b)\n- Recursive-descent (top-down, predictive) parsing works for LL(1) grammars → (c)"
+          "title": "Lexical analysis",
+          "body": "Tokens such as names and numbers are described by **regular expressions**: (ii)–(a)."
+        },
+        {
+          "title": "YACC",
+          "body": "It makes bottom-up parsers for **LALR(1)** grammars: (iii)–(b)."
+        },
+        {
+          "title": "Recursive-descent parsing",
+          "body": "It works from the top down and needs **LL(1)** grammars: (iv)–(c)."
         }
       ],
       "answer": {
@@ -822,12 +878,20 @@
       ],
       "steps": [
         {
-          "title": "Instance vs schema",
-          "body": "Distinct $A$ values in the current instance show only that no FD is violated *now*. A later legal insertion could repeat an $A$ value."
+          "title": "What a candidate key is",
+          "body": "A rule about **every** legal instance of the schema, not about the rows we see today."
         },
         {
-          "title": "Conclusion",
-          "body": "**No.** We cannot conclude $A$ is a candidate key; it is merely consistent with $A \\to BC$ for this instance."
+          "title": "What we know",
+          "body": "In this one instance no value of $A$ is repeated."
+        },
+        {
+          "title": "What may happen",
+          "body": "Tomorrow a new row may repeat an $A$ value, if the rules of the schema allow it. For example, the names in a small class may all differ, but a name is still not a key."
+        },
+        {
+          "title": "Answer",
+          "body": "No. An instance can only show that something is **not** a key."
         }
       ],
       "answer": {
@@ -847,12 +911,16 @@
       ],
       "steps": [
         {
-          "title": "Build it",
-          "body": "$R - S$ = tuples of $R$ not in $S$. Then $R - (R - S)$ = tuples of $R$ that **are** in $S$ = $R \\cap S$."
+          "title": "First difference",
+          "body": "$R - S$ is the part of $R$ that is not in $S$."
         },
         {
-          "title": "Minimality",
-          "body": "Union alone can never shrink $R$, and a single difference ($R-S$ or $S-R$) gives the wrong set, so two uses of $-$ is the minimum."
+          "title": "Second difference",
+          "body": "Take this part away from $R$: $R - (R - S)$. What stays is the part of $R$ that **is** in $S$, which is $R \\cap S$."
+        },
+        {
+          "title": "Is it the shortest?",
+          "body": "One operator is not enough: $R - S$ and $S - R$ leave out the common part, and $R \\cup S$ contains too much. So two is the minimum."
         }
       ],
       "answer": {
@@ -872,12 +940,16 @@
       ],
       "steps": [
         {
-          "title": "Definition",
-          "body": "A set $A$ is countable iff there is an injection $f: A \\to \\mathbb{N}$ (this covers finite and countably infinite sets)."
+          "title": "What countable means",
+          "body": "We can give each element its own natural number, and no two elements get the same number."
         },
         {
-          "title": "Restrict the injection",
-          "body": "For $B \\subseteq A$, the restriction $f|_B : B \\to \\mathbb{N}$ is still one-to-one (distinct elements of $B$ are distinct elements of $A$). Hence $B$ is countable — the statement is **True**."
+          "title": "Take a subset",
+          "body": "Let each element keep its number. Two elements still never share a number."
+        },
+        {
+          "title": "Answer",
+          "body": "**True**: the subset is countable (it may also be finite)."
         }
       ],
       "answer": {
@@ -897,12 +969,16 @@
       ],
       "steps": [
         {
-          "title": "Inclusion–exclusion",
-          "body": "$$P(A\\cup B)=P(A)+P(B)-P(A\\cap B)\\le P(A)+P(B)$$ because $P(A\\cap B)\\ge 0$. This holds for **any** two events."
+          "title": "The general rule",
+          "body": "$P(A \\cup B) = P(A) + P(B) - P(A \\cap B)$ for any two events."
         },
         {
-          "title": "Others need extra conditions",
-          "body": "(a) needs independence, (b) needs mutually exclusive events, and (c) is wrong: $P(A\\mid B)=P(A\\cap B)/P(B)$, a division, not a product."
+          "title": "Drop the last term",
+          "body": "$P(A \\cap B)$ is never negative, so $P(A \\cup B) \\le P(A) + P(B)$. This always holds: option (D)."
+        },
+        {
+          "title": "Why the others fail",
+          "body": "(A) needs independent events. (B) needs events that cannot happen together. (C) should have a division: $P(A \\mid B) = P(A \\cap B) / P(B)$."
         }
       ],
       "answer": {
@@ -991,12 +1067,24 @@
       ],
       "steps": [
         {
-          "title": "Count by size",
-          "body": "| Vertices | Non-isomorphic graphs | Count |\n|---|---|---|\n| 1 | single vertex | 1 |\n| 2 | no edge, one edge | 2 |\n| 3 | 0, 1, 2 or 3 edges | 4 |"
+          "title": "What \"distinct\" means",
+          "body": "Two graphs count as the same if one can be redrawn as the other (renaming the nodes). So count shapes, for $1$, $2$ and $3$ nodes."
+        },
+        {
+          "title": "One node",
+          "body": "Only a single point: $1$ graph."
+        },
+        {
+          "title": "Two nodes",
+          "body": "No edge, or one edge: $2$ graphs."
+        },
+        {
+          "title": "Three nodes",
+          "body": "With $0$, $1$, $2$ or $3$ edges. For each number of edges all drawings have the same shape: $4$ graphs."
         },
         {
           "title": "Total",
-          "body": "$1+2+4=7$."
+          "body": "$1 + 2 + 4 = 7$, option (C)."
         }
       ],
       "answer": {
@@ -1041,12 +1129,20 @@
       ],
       "steps": [
         {
-          "title": "Set up the recurrence",
-          "body": "Compare the key with the middle element ($k$ work), then search **one** half of size $n/2$: $$T(n)=T(n/2)+k.$$"
+          "title": "One step of binary search",
+          "body": "Compare the key with the middle element. This takes constant time $k$."
         },
         {
-          "title": "Solve",
-          "body": "Unrolling: $T(n)=T(n/2^i)+ik$; at $i=\\log_2 n$, $T(n)=T(1)+k\\log_2 n=\\Theta(\\log n)$."
+          "title": "What remains",
+          "body": "The key can only be in one half, so one problem of size $n/2$ is left."
+        },
+        {
+          "title": "Recurrence",
+          "body": "$T(n) = T(n/2) + k$, option (A)."
+        },
+        {
+          "title": "Check",
+          "body": "The size can be halved $\\log_2 n$ times, so $T(n) = \\Theta(\\log n)$, the known cost. Option (B) searches both halves and gives $\\Theta(n)$."
         }
       ],
       "answer": {
@@ -1144,12 +1240,16 @@
       ],
       "steps": [
         {
-          "title": "Find the dependency",
-          "body": "$R_2-3R_3=(9,3,5)-(9,3,3)=(0,0,2)=-\\tfrac23 R_1$, so the rows are dependent and rank $\\le 2$."
+          "title": "Look for a dependent row",
+          "body": "$R_2 - 3R_3 = (9, 3, 5) - (9, 3, 3) = (0, 0, 2)$, which is a multiple of $R_1 = (0, 0, -3)$. So the three rows are dependent and the rank is less than $3$."
         },
         {
-          "title": "Rank at least 2",
-          "body": "The minor from rows 1, 3 and columns 2, 3: $\\begin{vmatrix}0&-3\\\\1&1\\end{vmatrix}=0\\cdot1-(-3)\\cdot1=3\\neq0$. Hence rank $=2$."
+          "title": "Look for two independent rows",
+          "body": "$R_1 = (0, 0, -3)$ and $R_3 = (3, 1, 1)$ are not multiples of each other. So the rank is at least $2$."
+        },
+        {
+          "title": "Answer",
+          "body": "The rank is $2$, option (C)."
         }
       ],
       "answer": {
@@ -1191,12 +1291,20 @@
       ],
       "steps": [
         {
-          "title": "Expand",
-          "body": "$(g\\circ h)^2=g\\circ h\\circ g\\circ h=g\\circ(h\\circ g)\\circ h=g\\circ(g\\circ h)\\circ h=g^2\\circ h^2$ using $h\\circ g=g\\circ h$."
+          "title": "What abelian means",
+          "body": "$g \\circ h = h \\circ g$ for all $g$ and $h$."
         },
         {
-          "title": "Counterexample for the rest",
-          "body": "$(\\mathbb{Z},+)$ is abelian and infinite, and $1\\neq-1$ (its inverse), $1\\neq 1+1$; so (a), (b), (d) fail."
+          "title": "Test (C)",
+          "body": "$(g \\circ h)^2 = g \\circ h \\circ g \\circ h$. Exchange the two in the middle: $g \\circ g \\circ h \\circ h = g^2 \\circ h^2$. True."
+        },
+        {
+          "title": "Test the others",
+          "body": "Take the integers with addition, an abelian group. $1$ is not its own inverse, so (A) fails. $1 \\ne 1 + 1$, so (B) fails. The group is infinite, so (D) fails."
+        },
+        {
+          "title": "Answer",
+          "body": "Option (C)."
         }
       ],
       "answer": {
@@ -1238,12 +1346,20 @@
       ],
       "steps": [
         {
-          "title": "Elements before row i",
-          "body": "Row $r$ of a lower-triangular matrix has $r$ non-zero entries, so rows $1..i-1$ occupy $1+2+\\cdots+(i-1)=\\frac{i(i-1)}{2}$ positions."
+          "title": "Rows before row i",
+          "body": "Row $1$ has $1$ element, row $2$ has $2$, and so on. The rows before row $i$ hold $1 + 2 + \\dots + (i - 1) = \\dfrac{i(i-1)}{2}$ elements."
         },
         {
-          "title": "Offset in row i",
-          "body": "$(i,j)$ with $j\\le i$ is the $j$-th stored element of row $i$, so (1-based) $$\\text{index}=\\frac{i(i-1)}{2}+j.$$"
+          "title": "Inside row i",
+          "body": "The element $(i, j)$ is the $j$-th in its row."
+        },
+        {
+          "title": "Answer",
+          "body": "$j + \\dfrac{i(i-1)}{2}$, option (C)."
+        },
+        {
+          "title": "Check",
+          "body": "$(1, 1)$ gives $1$, $(2, 1)$ gives $2$, $(2, 2)$ gives $3$, $(3, 1)$ gives $4$."
         }
       ],
       "answer": {
@@ -1285,12 +1401,20 @@
       ],
       "steps": [
         {
-          "title": "Role of the IR",
-          "body": "Front end: source → machine-independent IR. Back end: IR → target code. Porting to a new machine needs only a new back end; the front end is reused unchanged ($m$ languages × $n$ machines need $m+n$, not $mn$, components)."
+          "title": "Two halves of a compiler",
+          "body": "The front end turns the source program into intermediate code. The back end turns this into machine code."
         },
         {
-          "title": "Note on wording",
-          "body": "The scanned paper prints 'probability', an obvious misprint for **portability**."
+          "title": "What we gain",
+          "body": "The front end does not depend on the machine. For a new machine we keep it and write only a new back end."
+        },
+        {
+          "title": "Answer",
+          "body": "Portability of the front end: option (C). (The paper prints \"probability\", a misprint.)"
+        },
+        {
+          "title": "The others",
+          "body": "(D) is false: direct code generation is possible, only less handy."
         }
       ],
       "answer": {
@@ -1333,11 +1457,15 @@
       "steps": [
         {
           "title": "FIFO",
-          "body": "The page was loaded very early, so it reaches the head of the FIFO queue and is evicted even though it is in constant use."
+          "body": "It looks only at **when** the page was loaded. This page came very early, so it is the first to go, although it is used all the time."
         },
         {
           "title": "LRU",
-          "body": "Being in constant use, the page is always among the most recently used and is never the LRU victim (a frequency-based policy would also keep it)."
+          "body": "It looks at the last use. This page was used just now, so it stays."
+        },
+        {
+          "title": "Answer",
+          "body": "FIFO: option (B)."
         }
       ],
       "answer": {
@@ -1466,11 +1594,19 @@
       "steps": [
         {
           "title": "Count by length",
-          "body": "There are $n-\\ell+1$ substrings of length $\\ell$, so $$\\sum_{\\ell=1}^{n}(n-\\ell+1)=n+(n-1)+\\cdots+1=\\frac{n(n+1)}{2}.$$"
+          "body": "A substring of length $l$ can start at $n - l + 1$ places."
         },
         {
-          "title": "Interpretation",
-          "body": "This counts non-empty substrings by position. Adding the empty string would give $\\frac{n(n+1)}2+1$, which is not offered."
+          "title": "Add",
+          "body": "$n + (n - 1) + \\dots + 1 = \\dfrac{n(n+1)}{2}$, option (D)."
+        },
+        {
+          "title": "Check",
+          "body": "`abc` has `a`, `b`, `c`, `ab`, `bc`, `abc`: $6 = \\frac{3 \\times 4}{2}$."
+        },
+        {
+          "title": "Remark",
+          "body": "The empty string is not counted here. Equal substrings at different places are counted separately."
         }
       ],
       "answer": {
@@ -1559,12 +1695,16 @@
       ],
       "steps": [
         {
-          "title": "Binary search on a list",
-          "body": "Reaching the middle node costs $\\Theta(n)$ pointer hops, and the hops over all halvings sum to $n/2+n/4+\\dots=\\Theta(n)$ — no better than linear search, defeating the purpose."
+          "title": "What binary search needs",
+          "body": "It must jump directly to the middle element. In a linked list we can only walk from node to node, so finding the middle already takes $\\Theta(n)$ steps."
         },
         {
           "title": "The others",
-          "body": "Insertion sort and radix sort (bucket lists) only scan and insert sequentially, and polynomials are classically stored as linked lists of terms."
+          "body": "Insertion sort goes through the list step by step. Radix sort puts elements into lists. A polynomial is a list of its terms. Linked lists suit all three."
+        },
+        {
+          "title": "Answer",
+          "body": "Binary search: option (B)."
         }
       ],
       "answer": {
@@ -1653,12 +1793,20 @@
       ],
       "steps": [
         {
-          "title": "Structure",
-          "body": "Partition $A[p..r]$ about a pivot into $A[p..q-1]\\le$ pivot $\\le A[q+1..r]$ ($\\Theta(n)$ work)."
+          "title": "Divide",
+          "body": "Quicksort picks a pivot and puts smaller elements on its left and larger ones on its right. This takes $\\Theta(n)$."
         },
         {
-          "title": "Recurse",
-          "body": "Sort both parts recursively; no merge is needed. Recurrence $T(n)=T(q)+T(n-q-1)+\\Theta(n)$ — the divide-and-conquer pattern."
+          "title": "Conquer",
+          "body": "It sorts the two parts by the same method. The parts do not depend on each other."
+        },
+        {
+          "title": "Combine",
+          "body": "Nothing is left to do, because the pivot is already in its final place."
+        },
+        {
+          "title": "Answer",
+          "body": "This is **divide and conquer**: option (C). Dynamic programming would store and reuse results of overlapping parts, which does not happen here."
         }
       ],
       "answer": {
@@ -2690,12 +2838,20 @@
       ],
       "steps": [
         {
-          "title": "Sequence",
-          "body": "Let initially $R_1=a,\\ R_2=b$. Recall `XOR Ri, Rj` sets $R_j\\leftarrow R_i\\oplus R_j$.\n\n1. `XOR R1, R2`: $R_2 = a\\oplus b$\n2. `XOR R2, R1`: $R_1 = (a\\oplus b)\\oplus a = b$\n3. `XOR R1, R2`: $R_2 = b\\oplus(a\\oplus b) = a$"
+          "title": "Idea",
+          "body": "$x \\oplus y \\oplus y = x$. So the XOR of both values together with one of them gives the other."
+        },
+        {
+          "title": "Remember",
+          "body": "`XOR Ri, Rj` writes its result into the **second** register."
+        },
+        {
+          "title": "Steps",
+          "body": "Start: $R_1 = a$, $R_2 = b$. `XOR R1, R2` gives $R_2 = a \\oplus b$. `XOR R2, R1` gives $R_1 = b$. `XOR R1, R2` gives $R_2 = a$."
         },
         {
           "title": "Result",
-          "body": "Now $R_1=b$, $R_2=a$: the contents are exchanged without any extra register."
+          "body": "$R_1 = b$ and $R_2 = a$: the contents are exchanged, without a third register."
         }
       ],
       "answer": {
@@ -2839,12 +2995,20 @@
       ],
       "steps": [
         {
-          "title": "Query",
-          "body": "```sql\nSELECT year, MIN(age)\nFROM STUDENTS\nGROUP BY year;\n```"
+          "title": "What is asked",
+          "body": "For each year, the age of the youngest student."
         },
         {
-          "title": "Why it is correct",
-          "body": "GROUP BY year forms one group per year; MIN(age) is the youngest student's age in that group, so each output row is (year, age of youngest)."
+          "title": "One group per year",
+          "body": "`GROUP BY year` puts the students of one year together."
+        },
+        {
+          "title": "Youngest in a group",
+          "body": "The smallest age: `MIN(age)`."
+        },
+        {
+          "title": "Write the query",
+          "body": "```sql\\nSELECT year, MIN(age)\\nFROM STUDENTS\\nGROUP BY year;\\n```"
         }
       ],
       "answer": {

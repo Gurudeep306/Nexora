@@ -497,8 +497,12 @@
       ],
       "steps": [
         {
-          "title": "Read leaf depths",
-          "body": "| Leaf weights | Depth |\n|---|---|\n| 15 | 1 |\n| 9, 10 | 3 |\n| 2, 4, 5, 7 | 4 |",
+          "title": "What is asked",
+          "body": "The weighted external path length is the sum over all leaves of (weight $\\times$ depth), with the root at depth $0$."
+        },
+        {
+          "title": "Read the depths from the figure",
+          "body": "Leaf $15$ is at depth $1$. Leaves $9$ and $10$ are at depth $3$. Leaves $2, 4, 5, 7$ are at depth $4$.",
           "scene": {
             "root": {
               "id": "r",
@@ -583,7 +587,7 @@
         },
         {
           "title": "Multiply and add",
-          "body": "$$15\\cdot1 + (9+10)\\cdot3 + (2+4+5+7)\\cdot4 = 15 + 57 + 72 = 144$$",
+          "body": "$$15 \\cdot 1 + (9 + 10) \\cdot 3 + (2 + 4 + 5 + 7) \\cdot 4 = 15 + 57 + 72 = 144$$",
           "scene": {
             "root": {
               "id": "r",
@@ -753,15 +757,15 @@
       ],
       "steps": [
         {
-          "title": "Recurrence",
-          "body": "$C(0) = C(1) = 1$ and for $n \\ge 2$:\n$$C(n) = 1 + C(n-1) + C(n-2)$$",
+          "title": "Count the calls",
+          "body": "Let $C(n)$ be the calls made for `fib(n)`. For $n = 0$ and $n = 1$ there is just one call. Otherwise there is the call itself and all calls of its two parts: $$C(n) = 1 + C(n-1) + C(n-2)$$",
           "scene": {
             "reveal": 2
           }
         },
         {
-          "title": "Tabulate up to 7",
-          "body": "$C(2) = 1+1+1 = 3$, $C(3) = 1+3+1 = 5$, $C(4) = 1+5+3 = 9$, $C(5) = 1+9+5 = 15$, $C(6) = 1+15+9 = 25$, $C(7) = 1+25+15 = 41$.",
+          "title": "Work upwards",
+          "body": "$C(2) = 1 + 1 + 1 = 3$, $C(3) = 1 + 3 + 1 = 5$, $C(4) = 1 + 5 + 3 = 9$, $C(5) = 1 + 9 + 5 = 15$, $C(6) = 1 + 15 + 9 = 25$, $C(7) = 1 + 25 + 15 = 41$.",
           "scene": {
             "reveal": 8,
             "hl": [
@@ -772,6 +776,10 @@
               }
             ]
           }
+        },
+        {
+          "title": "Answer",
+          "body": "`fib` is called **41** times, although the value of `fib(7)` is only $21$."
         }
       ],
       "answer": {
@@ -881,12 +889,20 @@
       ],
       "steps": [
         {
-          "title": "Residues are balanced",
-          "body": "$1..300$ contains 100 numbers $\\equiv 0$, 100 $\\equiv 1$ and 100 $\\equiv 2 \\pmod 3$."
+          "title": "Look at remainders",
+          "body": "From $1$ to $300$ there are $100$ numbers with remainder $0$, $100$ with remainder $1$ and $100$ with remainder $2$ when divided by $3$."
         },
         {
-          "title": "Choose i, j, then k",
-          "body": "$i$: 300 choices, $j$: 300 choices. For $i+j+k \\equiv 0$, $k \\equiv -(i+j) \\pmod 3$ — exactly 100 choices.\n$$300 \\times 300 \\times 100 = 9\\,000\\,000$$"
+          "title": "Choose i and j freely",
+          "body": "$300 \\times 300$ ways."
+        },
+        {
+          "title": "Choose k",
+          "body": "Its remainder is now fixed, so that the sum is divisible by $3$. There are $100$ such numbers, whatever $i$ and $j$ are."
+        },
+        {
+          "title": "Multiply",
+          "body": "$300 \\times 300 \\times 100 = 9{,}000{,}000$."
         }
       ],
       "answer": {
@@ -934,12 +950,24 @@
       ],
       "steps": [
         {
-          "title": "Why one big component",
-          "body": "If components have sizes $p \\ge q \\ge 2$ (both complete), moving one vertex from the smaller to the larger changes edges by $p - (q-1) \\ge 1 > 0$. So the optimum has one component of size $n-k+1$ and $k-1$ singletons."
+          "title": "Idea",
+          "body": "Edges exist only inside components. A big group has many more pairs than several small ones."
+        },
+        {
+          "title": "Why uneven is best",
+          "body": "Move a vertex from a small complete group to a larger one. It loses a few edges and gains more."
+        },
+        {
+          "title": "Best shape",
+          "body": "$k - 1$ components with one vertex each. The other $n - k + 1$ vertices form one complete graph."
         },
         {
           "title": "Count",
-          "body": "$$\\binom{n-k+1}{2} = \\frac{(n-k+1)(n-k)}{2}$$"
+          "body": "$\\binom{n-k+1}{2} = \\dfrac{(n-k)(n-k+1)}{2}$."
+        },
+        {
+          "title": "Check",
+          "body": "$k = 1$ gives $\\frac{n(n-1)}{2}$, and $k = n$ gives $0$."
         }
       ],
       "answer": {
@@ -1359,12 +1387,20 @@
       ],
       "steps": [
         {
-          "title": "Job of a link editor",
-          "body": "Each object module has a table of external references and of global definitions. The link editor matches every external name used in one program with its location in another program and relocates addresses, producing one load module."
+          "title": "Why it is needed",
+          "body": "A large program is made of parts that are compiled separately. One part may call a name that is defined in another part."
         },
         {
-          "title": "Conclusion",
-          "body": "That is exactly (B)."
+          "title": "What the link editor does",
+          "body": "It matches each such external name with its place in the other part, and joins the parts into one program."
+        },
+        {
+          "title": "Answer",
+          "body": "(B)."
+        },
+        {
+          "title": "The others",
+          "body": "Matching macro parameters is the job of the macro processor. (D) and (E) only play with the word \"link\"."
         }
       ],
       "answer": {
@@ -1412,12 +1448,20 @@
       ],
       "steps": [
         {
-          "title": "Multiplexed bus",
-          "body": "In T1 the pins AD7–AD0 carry the low byte of the address; in T2–T3 the same pins carry data."
+          "title": "Shared pins",
+          "body": "In the 8085 the pins AD7–AD0 first carry the low half of the address and then the data."
         },
         {
-          "title": "Role of ALE",
-          "body": "ALE goes high during T1; its falling edge latches AD7–AD0 into an external latch, which then holds A7–A0 for the rest of the machine cycle. Hence (C)."
+          "title": "The problem",
+          "body": "The memory needs the address during the whole cycle, so it must be stored before the data comes."
+        },
+        {
+          "title": "What ALE does",
+          "body": "It goes high while the address is on the pins. When it falls, an external latch stores the $8$ bits."
+        },
+        {
+          "title": "Answer",
+          "body": "(C). The outputs of I/O instructions, chip selects and TRAP have nothing to do with it."
         }
       ],
       "answer": {
@@ -1934,12 +1978,20 @@
       ],
       "steps": [
         {
-          "title": "Finite ⇒ regular",
-          "body": "A finite language $\\{w_1,\\dots,w_k\\}$ equals the regular expression $w_1 + w_2 + \\dots + w_k$."
+          "title": "Finite languages are regular",
+          "body": "List all the words with \"or\" between them: $w_1 + w_2 + \\dots + w_k$. That is a regular expression."
         },
         {
-          "title": "Strongest",
-          "body": "Regular implies context-sensitive and Turing-recognisable, so (B) and (C) are weaker; (A) is false since every regular language is decidable. Answer (D)."
+          "title": "Which statement is strongest?",
+          "body": "Every regular language is also context-sensitive and Turing-recognizable. So (B) and (C) are true but say less."
+        },
+        {
+          "title": "Test (A)",
+          "body": "False: every regular language is decidable."
+        },
+        {
+          "title": "Answer",
+          "body": "Option (D)."
         }
       ],
       "answer": {
@@ -1986,12 +2038,16 @@
       ],
       "steps": [
         {
-          "title": "Observe",
-          "body": "The `if` assigns `true` exactly when `x > 5` is true and `false` otherwise — i.e. $y$ takes the value of the condition itself."
+          "title": "See what the if does",
+          "body": "It gives `y` the value `true` when `x > 5` is true, and `false` when it is false."
         },
         {
-          "title": "Single assignment",
-          "body": "```pascal\ny := x > 5;\n```"
+          "title": "Notice the shortcut",
+          "body": "So `y` always gets the value of the condition itself, and the condition is already a Boolean value."
+        },
+        {
+          "title": "Write it",
+          "body": "`y := x > 5`"
         }
       ],
       "answer": {
@@ -2008,12 +2064,16 @@
       ],
       "steps": [
         {
-          "title": "Semantics",
-          "body": "`repeat` is a post-test loop: S, test B, S, test B, … until B is true. `while` is a pre-test loop."
+          "title": "How repeat works",
+          "body": "`repeat S until B` runs S first and tests B afterwards. It stops when B becomes **true**, so S runs at least once."
         },
         {
-          "title": "Equivalent",
-          "body": "```pascal\nbegin\n  S;\n  while not B do S\nend\n```"
+          "title": "How while works",
+          "body": "`while C do S` tests first and goes on while C is true. So the condition must be reversed: C is `not B`."
+        },
+        {
+          "title": "Force the first run",
+          "body": "Write S once before the loop: ```pascal\\nbegin\\n  S;\\n  while not B do S\\nend\\n```"
         }
       ],
       "answer": {
@@ -2974,11 +3034,19 @@
       "steps": [
         {
           "title": "Shape",
-          "body": "Levels 0–2 are full (1; 5, 18; 7, 13, 25, 20) and the last level 11, 9, 15, 17, 27 is filled from the left: the tree is complete."
+          "body": "All levels are full except the last, and the last one is filled from the left. So the tree is complete."
         },
         {
           "title": "Order",
-          "body": "Each parent is smaller than its children: $1<5,18$; $5<7,13$; $18<25,20$; $7<11,9$; $13<15,17$; $25<27$. Hence it is a **min-heap** (the smallest key at the root)."
+          "body": "Every parent is smaller than its children: $1 < 5, 18$, then $5 < 7, 13$ and $18 < 25, 20$, then $7 < 11, 9$, $13 < 15, 17$ and $25 < 27$."
+        },
+        {
+          "title": "Answer",
+          "body": "Complete, and every parent is smaller: a **min-heap**."
+        },
+        {
+          "title": "Not a search tree",
+          "body": "In a search tree $5$ and $18$ could not both be larger than the root and stand on two sides of it."
         }
       ],
       "answer": {

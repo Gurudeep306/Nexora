@@ -11,11 +11,15 @@
       "steps": [
         {
           "title": "Meaning of the phrase",
-          "body": "Life forms *coping with* varied environmental conditions means they **adjust** to them and survive."
+          "body": "To cope with a condition is to manage it and live with it."
         },
         {
-          "title": "Match with options",
-          "body": "- **adapt to** = adjust to new conditions ✔\n- *adopt* = take up / accept as one's own\n- *adept* = skilled\n- *accept with* = not idiomatic"
+          "title": "Test the options",
+          "body": "\"adapt to\" means to change so that you fit the conditions. \"adopt\" means to take something as your own. \"adept in\" means skilled. \"accept with\" is not a correct phrase."
+        },
+        {
+          "title": "Answer",
+          "body": "adapt to: option (B)."
         }
       ],
       "answer": {
@@ -109,12 +113,16 @@
       ],
       "steps": [
         {
-          "title": "Meaning of the idiom",
-          "body": "\"Passing the buck\" = shifting responsibility to someone else. \"The buck stops here\" = responsibility is not passed further — **I take final responsibility**."
+          "title": "Where the phrase comes from",
+          "body": "\"To pass the buck\" means to pass the responsibility to somebody else."
         },
         {
-          "title": "Pick the option",
-          "body": "Option C, \"He will assume final responsibility\", matches exactly."
+          "title": "The buck stops here",
+          "body": "So the responsibility is not passed on any further: it stays with the speaker."
+        },
+        {
+          "title": "Answer",
+          "body": "He will assume final responsibility: option (C). *Buck* does not mean money here."
         }
       ],
       "answer": {
@@ -158,12 +166,16 @@
       ],
       "steps": [
         {
-          "title": "Expand",
-          "body": "$$\\left(z+\\frac1z\\right)^2 = z^2 + 2\\cdot z\\cdot\\frac1z + \\frac1{z^2} = z^2 + \\frac1{z^2} + 2$$"
+          "title": "Expand the square",
+          "body": "$$\\left(z + \\frac1z\\right)^2 = z^2 + 2 \\cdot z \\cdot \\frac1z + \\frac{1}{z^2}$$"
         },
         {
-          "title": "Substitute",
-          "body": "$$z^2 + \\frac1{z^2} = 98 - 2 = 96$$"
+          "title": "Simplify the middle term",
+          "body": "$z \\cdot \\frac1z = 1$, so the middle term is just $2$: the square equals $z^2 + \\frac{1}{z^2} + 2$."
+        },
+        {
+          "title": "Solve",
+          "body": "$z^2 + \\frac{1}{z^2} = 98 - 2 = 96$. There is no need to find $z$ itself."
         }
       ],
       "answer": {
@@ -338,12 +350,16 @@
       ],
       "steps": [
         {
-          "title": "Total fare",
-          "body": "Round trip per person $= 2 \\times 100 = 200$ Rs. For 5 people: $5 \\times 200 = 1000$ Rs."
+          "title": "Fare before discount",
+          "body": "A round trip costs $2 \\times 100 = 200$ rupees for one person, so $5 \\times 200 = 1000$ rupees for the group."
         },
         {
-          "title": "Apply the discounts",
-          "body": "Discount $= (10\\% + 5\\%) \\times 1000 = 0.15 \\times 1000 = 150$ Rs.\n\nAmount charged $= 1000 - 150 = 850$ Rs."
+          "title": "Which discounts apply",
+          "body": "Round trip: $10\\%$. Group of $4$ or more: $5\\%$. Both are given on the **total fare**, so add them: $15\\%$ of $1000 = 150$ rupees."
+        },
+        {
+          "title": "Amount to pay",
+          "body": "$1000 - 150 = 850$ rupees."
         }
       ],
       "answer": {
@@ -365,12 +381,20 @@
       ],
       "steps": [
         {
-          "title": "Scooter owners",
-          "body": "Scooter only: $30 + 20 = 50$; Both: $60 + 46 = 106$. Total $= 50 + 106 = 156$."
+          "title": "Count the scooter owners",
+          "body": "Only a scooter: $30 + 20 = 50$. Both car and scooter: $60 + 46 = 106$. Together $156$."
         },
         {
-          "title": "Non-owners of scooters",
-          "body": "$300 - 156 = 144$ (car only $40 + 34 = 74$, plus no vehicle $20 + 50 = 70$: $74 + 70 = 144$ ✔).\n\n$$\\frac{144}{300} \\times 100 = 48\\%$$"
+          "title": "Everyone else",
+          "body": "$300 - 156 = 144$ do not own a scooter."
+        },
+        {
+          "title": "Check",
+          "body": "Only a car: $40 + 34 = 74$. No vehicle: $20 + 50 = 70$. Together $144$."
+        },
+        {
+          "title": "Percentage",
+          "body": "$\\dfrac{144}{300} \\times 100 = 48\\%$."
         }
       ],
       "answer": {
@@ -392,12 +416,20 @@
       ],
       "steps": [
         {
-          "title": "What makes a plane",
-          "body": "Joining the interior point $O$ to corners $A, B, C, D$ gives 4 lines. Any two of them, e.g. $OA$ and $OB$, meet at $O$ and span the plane $OAB$, which cuts through the solid."
+          "title": "What the lines do",
+          "body": "The point $O$ inside is joined to the $4$ corners: $4$ lines from $O$."
         },
         {
-          "title": "Count",
-          "body": "One plane per pair of corners (equivalently, per edge of the tetrahedron):\n$$\\binom42 = \\frac{4 \\times 3}{2} = 6$$"
+          "title": "What makes a plane",
+          "body": "Any two of these lines lie in one plane, for example $OA$ and $OB$ in the plane $OAB$."
+        },
+        {
+          "title": "Count the pairs",
+          "body": "$\\binom42 = 6$."
+        },
+        {
+          "title": "Check",
+          "body": "There is one new plane for each edge of the tetrahedron, and it has $6$ edges."
         }
       ],
       "answer": {
@@ -478,12 +510,20 @@
       ],
       "steps": [
         {
-          "title": "Set up",
-          "body": "Shorter length $L = \\min(X, 1-X)$ with $X \\sim U(0,1)$. By symmetry about $1/2$:\n$$E[L] = \\int_0^{1/2} x\\,dx + \\int_{1/2}^{1} (1-x)\\,dx = 2\\int_0^{1/2} x\\,dx$$"
+          "title": "Length of the shorter part",
+          "body": "If the stick breaks at $x$, the shorter part is $x$ when $x \\le \\frac12$ and $1 - x$ otherwise."
         },
         {
-          "title": "Compute",
-          "body": "$$E[L] = 2\\left[\\frac{x^2}{2}\\right]_0^{1/2} = 2 \\cdot \\frac{1}{8} = 0.25$$"
+          "title": "Its range",
+          "body": "It is uniform between $0$ and $\\frac12$, because both halves of the stick behave in the same way."
+        },
+        {
+          "title": "Mean",
+          "body": "The middle of this range: $\\frac14 = 0.25$."
+        },
+        {
+          "title": "Check by integrating",
+          "body": "$2\\int_0^{1/2} x\\,dx = 2 \\times \\frac18 = 0.25$."
         }
       ],
       "answer": {
@@ -590,12 +630,16 @@
       ],
       "steps": [
         {
-          "title": "Standard proof",
-          "body": "Let $Ax = \\lambda x$, $Ay = \\mu y$, $\\lambda \\ne \\mu$, $A = A^T$. Then\n$$\\lambda\\, x^T y = (Ax)^T y = x^T A^T y = x^T A y = \\mu\\, x^T y$$"
+          "title": "Set up",
+          "body": "Let $Ax = \\lambda x$ and $Ay = \\mu y$ with $\\lambda \\ne \\mu$, and $A = A^T$."
+        },
+        {
+          "title": "Compute the same number in two ways",
+          "body": "$\\lambda\\, x^T y = (Ax)^T y = x^T A y = \\mu\\, x^T y$. The middle step uses the symmetry of $A$."
         },
         {
           "title": "Conclude",
-          "body": "$(\\lambda - \\mu)\\, x^T y = 0$ and $\\lambda \\ne \\mu$ ⇒ $x \\cdot y = 0$."
+          "body": "$(\\lambda - \\mu)\\, x^T y = 0$. Since $\\lambda \\ne \\mu$, the dot product $x^T y$ must be **0**."
         }
       ],
       "answer": {
@@ -820,12 +864,20 @@
       ],
       "steps": [
         {
-          "title": "Field widths",
-          "body": "- Opcode: 45 instructions ⇒ $\\lceil \\log_2 45 \\rceil = 6$ bits ($2^5 = 32 < 45 \\le 64$).\n- Registers: 64 ⇒ 6 bits each, two operands ⇒ 12 bits."
+          "title": "Opcode",
+          "body": "$45$ instructions need $6$ bits ($2^5 = 32 < 45 \\le 64$)."
         },
         {
-          "title": "Immediate",
-          "body": "$32 - 6 - 12 = 14$ bits. Maximum unsigned value $= 2^{14} - 1 = 16384 - 1 = 16383$."
+          "title": "Registers",
+          "body": "$64$ registers need $6$ bits each. Two operands: $12$ bits."
+        },
+        {
+          "title": "Immediate field",
+          "body": "$32 - 6 - 12 = 14$ bits."
+        },
+        {
+          "title": "Largest value",
+          "body": "An unsigned number with $14$ bits goes up to $2^{14} - 1 = 16383$."
         }
       ],
       "answer": {
@@ -847,12 +899,20 @@
       ],
       "steps": [
         {
-          "title": "Trace",
-          "body": "`int *pi = &i;` — `pi` holds the address of `i`.\n\n`scanf(\"%d\", pi)` — same as `scanf(\"%d\", &i)`, so the entered integer is stored in `i`."
+          "title": "What pi holds",
+          "body": "`int *pi = &i;` stores the address of `i` in `pi`."
         },
         {
-          "title": "Output",
-          "body": "`printf(\"%d\\n\", i+5)` prints the entered value plus 5. Example: input 7 → output 12."
+          "title": "What scanf does",
+          "body": "`scanf` needs an address, and `pi` is one. It is the same as `scanf(\"%d\", &i)`, so the number typed goes into `i`."
+        },
+        {
+          "title": "What is printed",
+          "body": "`i + 5`, five more than the number entered: option (D)."
+        },
+        {
+          "title": "Remark",
+          "body": "`i` has no value at the start, but it gets one before it is used, so nothing goes wrong."
         }
       ],
       "answer": {
@@ -897,12 +957,16 @@
       ],
       "steps": [
         {
-          "title": "Cost per vertex",
-          "body": "When DFS visits $u$ it scans row $u$ of the matrix — $n$ entries — regardless of how many edges $u$ has."
+          "title": "Work at one vertex",
+          "body": "To find the neighbours of a vertex, DFS must read its whole row in the matrix: $n$ entries, even if it has few edges."
         },
         {
-          "title": "Total",
-          "body": "Every vertex is visited exactly once: $n \\times n = \\Theta(n^2)$ (plus $\\Theta(n)$ for initialisation)."
+          "title": "All vertices",
+          "body": "Each vertex is visited once: $n \\times n = \\Theta(n^2)$, option (C)."
+        },
+        {
+          "title": "Compare",
+          "body": "With adjacency lists only real edges are read, which gives $\\Theta(n + m)$, option (B)."
         }
       ],
       "answer": {
@@ -947,12 +1011,20 @@
       ],
       "steps": [
         {
-          "title": "Algorithm",
-          "body": "```c\nint size(node *t, int *cnt) {\n  if (!t) return 0;\n  int s = 1 + size(t->left, cnt) + size(t->right, cnt);\n  if (s == 4) (*cnt)++;\n  return s;\n}\n```\nEach node is visited once with $O(1)$ work."
+          "title": "Idea",
+          "body": "Every node is the root of exactly one subtree. So we must find the size of the subtree at each node."
         },
         {
-          "title": "Read off a, b",
-          "body": "Time $= O(n) = O(n^1 \\log^0 n)$ ⇒ $a = 1$, $b = 0$, so $a + 10b = 1 + 0 = 1$."
+          "title": "How",
+          "body": "Go through the tree from the bottom up: size $= 1 +$ size of the left part $+$ size of the right part. If it is $4$, count one."
+        },
+        {
+          "title": "Cost",
+          "body": "Each node is visited once with a fixed amount of work: $O(n)$."
+        },
+        {
+          "title": "Answer",
+          "body": "$O(n) = O(n^1 \\log^0 n)$: $a = 1$, $b = 0$, and $a + 10b = 1$."
         }
       ],
       "answer": {
@@ -1681,12 +1753,16 @@
       ],
       "steps": [
         {
-          "title": "Attributes never derived",
-          "body": "Right-hand sides: $G, I, J, K, L, M, N$. So $E, F, H$ are never derived and must be in every key."
+          "title": "What must be in every key",
+          "body": "Look at the right sides: $G, I, J, K, L, M, N$ can be derived. $E$, $F$ and $H$ appear on no right side, so every key contains them."
         },
         {
-          "title": "Closure of $\\{E,F,H\\}$",
-          "body": "$EF \\to G$; $F \\to IJ$; $EH \\to KL$; $K \\to M$; $L \\to N$:\n\n$$\\{E,F,H\\}^+ = \\{E,F,H,G,I,J,K,L,M,N\\} = R.$$\n\nIt is minimal (it contains only the mandatory attributes), so it is **the** key — option (B)."
+          "title": "Are they enough?",
+          "body": "$EF$ gives $G$. $F$ gives $I, J$. $EH$ gives $K, L$. $K$ gives $M$ and $L$ gives $N$. That is everything."
+        },
+        {
+          "title": "Answer",
+          "body": "$\\{E, F, H\\}$, option (B). (C) also gives everything, but it is not minimal."
         }
       ],
       "answer": {
@@ -1829,12 +1905,20 @@
       ],
       "steps": [
         {
-          "title": "Classify",
-          "body": "- RSA: public-key cipher / signatures.\n- SHA-1: hash, 160-bit digest.\n- DES: symmetric block cipher.\n- MD5: hash, 128-bit digest."
+          "title": "What a message digest is",
+          "body": "It is a short fixed-size value made from a message by a **hash function**. It cannot be turned back into the message."
+        },
+        {
+          "title": "Which are hash functions",
+          "body": "SHA-1 gives a $160$-bit digest and MD5 gives a $128$-bit digest."
+        },
+        {
+          "title": "Which are not",
+          "body": "RSA (public key) and DES (symmetric key) are encryption methods: the message can be recovered with a key."
         },
         {
           "title": "Answer",
-          "body": "Only SHA-1 (Q) and MD5 (S) generate digests — option (C)."
+          "body": "Q and S only: option (C)."
         }
       ],
       "answer": {
@@ -1877,12 +1961,20 @@
       ],
       "steps": [
         {
-          "title": "Order the actions",
-          "body": "4 (DNS resolves the name to an IP address) → 2 (TCP handshake with that IP) → 1 (HTTP GET over the connection) → 3 (server returns the page)."
+          "title": "First, find the server",
+          "body": "The user types a name, but a connection needs an IP address. DNS gives it: action 4."
+        },
+        {
+          "title": "Then connect",
+          "body": "HTTP runs over TCP, so the TCP connection is set up next: action 2."
+        },
+        {
+          "title": "Then ask and receive",
+          "body": "The browser sends the HTTP request (1) and the server sends the page (3)."
         },
         {
           "title": "Answer",
-          "body": "4, 2, 1, 3 — option (A)."
+          "body": "$4, 2, 1, 3$: option (A)."
         }
       ],
       "answer": {
@@ -2516,12 +2608,20 @@
       ],
       "steps": [
         {
-          "title": "Read the items",
-          "body": "$S \\to L\\,.\\!>R$ has the dot before $>$: shift only on $>$.\n$Q \\to R\\,.$ is complete: reduce by $Q\\to R$ (on its lookahead / FOLLOW symbols)."
+          "title": "First item",
+          "body": "The dot stands before $>$. So a shift is possible only on the symbol $>$."
         },
         {
-          "title": "On input $<$",
-          "body": "No item has the dot before $<$, so there is no shift on $<$ — no shift-reduce conflict. There is only one complete item, so a reduce-reduce conflict is impossible. Answer (D)."
+          "title": "Second item",
+          "body": "The dot is at the end: reduce."
+        },
+        {
+          "title": "On the symbol <",
+          "body": "No shift is possible, so there is no shift-reduce conflict. There is only one item to reduce, so there is no reduce-reduce conflict."
+        },
+        {
+          "title": "Answer",
+          "body": "Neither: option (D). Read the symbols carefully: the item has $>$, but the question asks about $<$."
         }
       ],
       "answer": {
@@ -2857,15 +2957,15 @@
       "steps": [
         {
           "title": "Hash every key",
-          "body": "$5\\to5,\\ 28\\to1,\\ 19\\to1,\\ 15\\to6,\\ 20\\to2,\\ 33\\to6,\\ 12\\to3,\\ 17\\to8,\\ 10\\to1$.",
+          "body": "The remainders by $9$: $5 \\to 5$, $28 \\to 1$, $19 \\to 1$, $15 \\to 6$, $20 \\to 2$, $33 \\to 6$, $12 \\to 3$, $17 \\to 8$, $10 \\to 1$.",
           "scene": {
             "reveal": 9,
             "caption": "Each key placed at slot k mod 9."
           }
         },
         {
-          "title": "Chain lengths",
-          "body": "Slot 1 holds $28, 19, 10$ (length 3); slot 6 holds $15, 33$ (2); slots 2, 3, 5, 8 hold one key each; slots 0, 4, 7 are empty.\n\nMaximum $=3$, minimum $=0$, average $= 9/9 = 1$.",
+          "title": "Look at the chains",
+          "body": "Slot $1$ has $28, 19, 10$. Slot $6$ has $15, 33$. Slots $2, 3, 5, 8$ have one key each. Slots $0, 4, 7$ are empty.",
           "scene": {
             "hl": [
               {
@@ -2887,6 +2987,18 @@
             ],
             "caption": "Longest chain 3 (slot 1); empty slots 0, 4, 7."
           }
+        },
+        {
+          "title": "Maximum and minimum",
+          "body": "$3$ and $0$."
+        },
+        {
+          "title": "Average",
+          "body": "$9$ keys in $9$ slots: $1$. Empty slots count too."
+        },
+        {
+          "title": "Answer",
+          "body": "$3, 0, 1$: option (A)."
         }
       ],
       "answer": {
@@ -3089,12 +3201,16 @@
       ],
       "steps": [
         {
-          "title": "Pipelined CPI",
-          "body": "$\\text{CPI} = 1 + 0.25 \\times 2 = 1.5$ cycles."
+          "title": "Time without a pipeline",
+          "body": "The six stages are equal, so one instruction takes $6$ cycles."
+        },
+        {
+          "title": "Average time with the pipeline",
+          "body": "Ideally one instruction finishes per cycle. $25\\%$ of them add $2$ stall cycles: $1 + 0.25 \\times 2 = 1.5$ cycles."
         },
         {
           "title": "Speedup",
-          "body": "Non-pipelined time per instruction $= 6$ cycles (one cycle per stage). Speedup $= \\frac{6}{1.5} = 4$."
+          "body": "$\\dfrac{6}{1.5} = 4$."
         }
       ],
       "answer": {
@@ -3302,12 +3418,20 @@
       ],
       "steps": [
         {
-          "title": "Derivatives",
-          "body": "$f'(x) = \\sin x + x\\cos x$, $f''(x) = \\cos x + \\cos x - x\\sin x = 2\\cos x - x\\sin x$."
+          "title": "First derivative",
+          "body": "By the product rule, $f'(x) = \\sin x + x\\cos x$."
+        },
+        {
+          "title": "Second derivative",
+          "body": "$f''(x) = \\cos x + \\cos x - x\\sin x = 2\\cos x - x\\sin x$."
         },
         {
           "title": "Substitute",
-          "body": "$f'' + f = 2\\cos x - x\\sin x + x\\sin x = 2\\cos x$. Then $2\\cos x + t\\cos x = 0$ for all $x$ gives $t = -2$."
+          "body": "$f'' + f = 2\\cos x - x\\sin x + x\\sin x = 2\\cos x$. The equation becomes $2\\cos x + t\\cos x = 0$."
+        },
+        {
+          "title": "Solve",
+          "body": "It must hold for every $x$, so $2 + t = 0$ and $t = -2$."
         }
       ],
       "answer": {
@@ -3382,12 +3506,20 @@
       ],
       "steps": [
         {
-          "title": "Deficit patterns",
-          "body": "Deficit 2 over four dice: either one die is short by 2 → $(6,6,6,4)$, or two dice short by 1 → $(6,6,5,5)$."
+          "title": "Start from the largest sum",
+          "body": "$4 \\times 6 = 24$. The sum $22$ is $2$ less."
         },
         {
-          "title": "Count arrangements",
-          "body": "$(6,6,6,4)$: $\\binom{4}{1} = 4$ orders. $(6,6,5,5)$: $\\binom{4}{2} = 6$ orders. Total $X = 4 + 6 = 10$, with $6^4 = 1296$ outcomes."
+          "title": "Two ways to lose 2",
+          "body": "One die loses $2$: $6, 6, 6, 4$. Or two dice lose $1$ each: $6, 6, 5, 5$."
+        },
+        {
+          "title": "Count the orders",
+          "body": "First case: the $4$ can be on any of $4$ dice. Second case: choose the two dice with $5$ in $\\binom42 = 6$ ways."
+        },
+        {
+          "title": "Add",
+          "body": "$X = 4 + 6 = 10$."
         }
       ],
       "answer": {
@@ -3405,12 +3537,16 @@
       ],
       "steps": [
         {
-          "title": "Recurrence",
-          "body": "$P(n) = P(n-1) + P(n-2)$ with $P(1) = 1$, $P(2) = 2$ (and $P(3) = 3$ as given)."
+          "title": "Look at the last number",
+          "body": "A sequence with sum $n$ ends in $1$ or $2$. Remove it and the rest has sum $n - 1$ or $n - 2$."
         },
         {
-          "title": "Iterate to n = 10",
-          "body": "$P(4)=5,\\ P(5)=8,\\ P(6)=13,\\ P(7)=21,\\ P(8)=34,\\ P(9)=55,\\ P(10)=34+55=89$."
+          "title": "Recurrence",
+          "body": "$P(n) = P(n-1) + P(n-2)$, with $P(1) = 1$ and $P(2) = 2$. This gives $P(3) = 3$, as in the question."
+        },
+        {
+          "title": "Go up to 10",
+          "body": "$P(4) = 5$, $P(5) = 8$, $P(6) = 13$, $P(7) = 21$, $P(8) = 34$, $P(9) = 55$, $P(10) = 34 + 55 = 89$."
         }
       ],
       "answer": {
@@ -3731,12 +3867,16 @@
       ],
       "steps": [
         {
-          "title": "Ratios",
-          "body": "$T_2 = 0.75\\,T_1$, $\\text{CPI}_2 = 1.2\\,\\text{CPI}_1$, same IC."
+          "title": "Formula",
+          "body": "Time = instructions $\\times$ CPI $/$ frequency. The number of instructions is the same for both."
         },
         {
-          "title": "Solve for f2",
-          "body": "$\\frac{T_2}{T_1} = \\frac{\\text{CPI}_2}{\\text{CPI}_1}\\cdot\\frac{f_1}{f_2} \\Rightarrow 0.75 = 1.2 \\cdot \\frac{1}{f_2} \\Rightarrow f_2 = \\frac{1.2}{0.75} = 1.6$ GHz."
+          "title": "Write the ratio",
+          "body": "$T_2 = 0.75\\,T_1$ and $\\text{CPI}_2 = 1.2\\,\\text{CPI}_1$, so $0.75 = 1.2 \\times \\dfrac{f_1}{f_2}$."
+        },
+        {
+          "title": "Solve",
+          "body": "$f_2 = \\dfrac{1.2}{0.75} \\times 1 \\text{ GHz} = 1.6$ GHz."
         }
       ],
       "answer": {

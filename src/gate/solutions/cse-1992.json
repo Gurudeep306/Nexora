@@ -278,12 +278,20 @@
       ],
       "steps": [
         {
-          "title": "Role",
-          "body": "LC is initialised (by ORG/START) and incremented by each instruction or data length. Its current value is the address of the statement being processed."
+          "title": "What it is",
+          "body": "A counter in the assembler that holds the address of the instruction or data that is being processed."
         },
         {
-          "title": "Use",
-          "body": "When a label is encountered, it is entered in the symbol table with the current LC value; generated code and data are placed at LC addresses."
+          "title": "How it moves",
+          "body": "It grows by the length of each instruction or data item."
+        },
+        {
+          "title": "What it is for",
+          "body": "When a label appears, the assembler writes the label and the counter value into the symbol table. So it knows the address of every label."
+        },
+        {
+          "title": "Answer",
+          "body": "To keep track of addresses, so that they can be given to labels and to the generated code."
         }
       ],
       "answer": {
@@ -303,12 +311,20 @@
       ],
       "steps": [
         {
-          "title": "Face count bound",
-          "body": "Each face has at least 3 edges on its boundary and each edge borders at most 2 faces: $3f\\le2e$."
+          "title": "Relate faces and edges",
+          "body": "In a simple graph every face has at least $3$ edges, and each edge lies on at most two faces: $3f \\le 2e$."
         },
         {
-          "title": "Combine with Euler",
-          "body": "$n-e+f=2\\Rightarrow f=2-n+e$. Then $3(2-n+e)\\le2e\\Rightarrow e\\le3n-6$ (for $n\\ge3$). Triangulations attain it."
+          "title": "Euler's formula",
+          "body": "$n - e + f = 2$, so $f = 2 - n + e$."
+        },
+        {
+          "title": "Combine",
+          "body": "$3(2 - n + e) \\le 2e$ gives $e \\le 3n - 6$, for $n \\ge 3$."
+        },
+        {
+          "title": "Check",
+          "body": "A triangle has $n = 3$ and $3 = 3 \\cdot 3 - 6$ edges, so the limit can be reached."
         }
       ],
       "answer": {
@@ -553,12 +569,20 @@
       ],
       "steps": [
         {
-          "title": "Comparison sorts",
-          "body": "Heapsort, quicksort and mergesort are comparison-based: $\\Omega(n\\log n)$ in the worst case."
+          "title": "Methods that compare",
+          "body": "Heapsort, quicksort and mergesort need at least about $n \\log n$ comparisons. They cannot be $O(n)$."
         },
         {
-          "title": "Radix sort in base $n$",
-          "body": "Write each key minus 1 (range $0..n^3-1$) in base $n$: exactly 3 digits. Each pass is a counting sort over $n$ digit values: $O(n+n)=O(n)$. Total $3\\cdot O(n)=O(n)$."
+          "title": "Radix sort",
+          "body": "Write each number in base $n$. A number up to $n^3$ has about $3$ digits."
+        },
+        {
+          "title": "Cost",
+          "body": "One counting sort for each digit takes $O(n + n) = O(n)$. Three of them are still $O(n)$."
+        },
+        {
+          "title": "Answer",
+          "body": "Radix sort: option (D). (Subtract $1$ first, so that $n^3$ also fits in $3$ digits.)"
         }
       ],
       "answer": {
@@ -604,12 +628,20 @@
       ],
       "steps": [
         {
+          "title": "The problem",
+          "body": "In asynchronous transmission no clock is sent. The receiver must find out by itself when a character begins."
+        },
+        {
           "title": "Start bit",
-          "body": "The idle line is 1; the 1→0 start-bit edge lets the receiver align its sampling clock to the character (sample at bit centres)."
+          "body": "The line rests at $1$. The change to $0$ tells the receiver to start timing."
         },
         {
           "title": "Stop bit",
-          "body": "Returns the line to 1, giving a guaranteed edge for the next start bit. Both serve **synchronization** of each character."
+          "body": "It brings the line back to $1$, so that the next start can be seen."
+        },
+        {
+          "title": "Answer",
+          "body": "Synchronization: option (C). Error detection is the job of the parity bit."
         }
       ],
       "answer": {
@@ -655,12 +687,16 @@
       ],
       "steps": [
         {
-          "title": "NP-hard ones",
-          "body": "Hamiltonian circuit, 0/1 knapsack (decision version) and graph colouring ($k\\ge3$) are NP-complete, hence NP-hard."
+          "title": "Three hard problems",
+          "body": "Hamiltonian circuit, 0/1 knapsack and graph colouring are well-known NP-complete problems (as yes/no questions). So they are NP-hard."
         },
         {
-          "title": "Polynomial one",
-          "body": "Biconnected components are found by one DFS computing discovery times and low values (Hopcroft–Tarjan) in $O(V+E)$. A problem in P is not NP-hard unless $P=NP$."
+          "title": "The easy one",
+          "body": "Bi-connected components are found with one depth first search in $O(V + E)$ time."
+        },
+        {
+          "title": "Answer",
+          "body": "(C). (This assumes $P \\ne NP$, as usual.)"
         }
       ],
       "answer": {
@@ -765,11 +801,19 @@
       "steps": [
         {
           "title": "Up to 4 vertices",
-          "body": "Every graph on $\\le4$ vertices is a subgraph of $K_4$, which is planar."
+          "body": "Even with all edges ($K_4$) the graph can be drawn without crossings. So a non-planar graph needs at least $5$ vertices."
         },
         {
-          "title": "5 vertices",
-          "body": "Planar on 5 vertices allows $e\\le3\\cdot5-6=9$ edges, and $K_5$ minus an edge (9 edges) is planar. So the only non-planar 5-vertex graph is $K_5$: 5 vertices, $\\binom52=10$ edges."
+          "title": "On 5 vertices",
+          "body": "A planar graph has at most $3 \\times 5 - 6 = 9$ edges. $K_5$ has $10$ edges, so it is not planar."
+        },
+        {
+          "title": "Is 9 edges enough?",
+          "body": "No. $K_5$ without one edge is planar."
+        },
+        {
+          "title": "Answer",
+          "body": "$10$ edges and $5$ vertices: option (C). Option (A) is $K_{3,3}$, which has fewer edges but one more vertex."
         }
       ],
       "answer": {
@@ -1299,12 +1343,20 @@
       ],
       "steps": [
         {
-          "title": "Grow to $l$ variables",
-          "body": "Start with $1$ symbol ($S$). Each $A \\to BC$ step increases the length by $1$, so reaching $l$ symbols takes $l - 1$ steps."
+          "title": "Rules in Chomsky normal form",
+          "body": "Each rule is either $A \\to BC$ (one symbol becomes two) or $A \\to a$ (a variable becomes a letter)."
         },
         {
-          "title": "Turn them into terminals",
-          "body": "Each of the $l$ variables needs one $A \\to a$ step: $l$ steps.\n$$(l - 1) + l = 2l - 1$$"
+          "title": "Steps that make the string longer",
+          "body": "We start with one symbol and need $l$. Each $A \\to BC$ step adds one, so $l - 1$ steps."
+        },
+        {
+          "title": "Steps that make letters",
+          "body": "Each of the $l$ variables becomes a letter once: $l$ steps."
+        },
+        {
+          "title": "Total",
+          "body": "$(l - 1) + l = 2l - 1$, option (C). For $l = 1$ it is $1$ step, $S \\to a$."
         }
       ],
       "answer": {
@@ -1445,12 +1497,16 @@
       ],
       "steps": [
         {
-          "title": "Per component",
-          "body": "Component $i$ is a tree with $n_i$ vertices, so it has $n_i - 1$ edges, where $n_1 + \\dots + n_p = n$."
+          "title": "One component",
+          "body": "Each component of a forest is a tree, and a tree with $n_i$ vertices has $n_i - 1$ edges."
         },
         {
-          "title": "Sum",
-          "body": "$$\\sum_{i=1}^{p}(n_i - 1) = n - p$$"
+          "title": "Add all components",
+          "body": "The vertex counts add up to $n$ and there are $p$ components: $$\\sum_{i=1}^{p}(n_i - 1) = n - p$$"
+        },
+        {
+          "title": "Check",
+          "body": "One tree ($p = 1$) has $n - 1$ edges, as expected."
         }
       ],
       "answer": {
@@ -1557,12 +1613,20 @@
       ],
       "steps": [
         {
-          "title": "Example",
-          "body": "Reference string $1,2,3,4,1,2,5,1,2,3,4,5$ under FIFO: $9$ faults with $3$ frames but $10$ faults with $4$ frames."
+          "title": "Answer",
+          "body": "**FIFO** (first in, first out). The effect is called Belady's anomaly."
         },
         {
-          "title": "Why not LRU / OPT",
-          "body": "LRU and optimal are stack algorithms: the pages held with k frames are always a subset of those held with k+1 frames, so faults can never increase."
+          "title": "Example",
+          "body": "For the string $1, 2, 3, 4, 1, 2, 5, 1, 2, 3, 4, 5$ FIFO has $9$ faults with $3$ frames and $10$ with $4$ frames."
+        },
+        {
+          "title": "Why it can happen",
+          "body": "FIFO removes the oldest page even if it is in use. The pages kept with $4$ frames need not include those kept with $3$."
+        },
+        {
+          "title": "Why not LRU",
+          "body": "With LRU (and the optimal method) the larger memory always holds everything the smaller one holds, so faults never increase."
         }
       ],
       "answer": {
@@ -2708,12 +2772,20 @@
       ],
       "steps": [
         {
+          "title": "Plan",
+          "body": "First find the snacks that Rama likes. Then find the hotels that serve at least one of them."
+        },
+        {
           "title": "Rama's snacks",
           "body": "$R_1 = \\pi_{SNACKS}\\big(\\sigma_{CUSTOMER = 'Rama'}(LIKES)\\big)$"
         },
         {
-          "title": "Hotels serving them",
-          "body": "$$\\pi_{HOTEL}\\big(SERVES \\bowtie R_1\\big) = \\pi_{HOTEL}\\Big(SERVES \\bowtie \\pi_{SNACKS}\\big(\\sigma_{CUSTOMER='Rama'}(LIKES)\\big)\\Big)$$\nThe join is on the common attribute SNACKS."
+          "title": "Hotels",
+          "body": "Join with SERVES on SNACKS and keep the hotel: $$\\pi_{HOTEL}(SERVES \\bowtie R_1)$$"
+        },
+        {
+          "title": "In one line",
+          "body": "$$\\pi_{HOTEL}\\Big(SERVES \\bowtie \\pi_{SNACKS}\\big(\\sigma_{CUSTOMER = 'Rama'}(LIKES)\\big)\\Big)$$"
         }
       ],
       "answer": {

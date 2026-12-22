@@ -11,11 +11,19 @@
       "steps": [
         {
           "title": "Order of events",
-          "body": "“After Rajendra Chola returned …” sets a past reference point; the wish to visit came after it, so it is also simple past: **wished**."
+          "body": "First he returned, and **after** that he wished to visit the temple."
         },
         {
-          "title": "Reject the rest",
-          "body": "Past perfect “had wished” would place the wish *before* the return, contradicting “after”; present continuous is the wrong time; past continuous is not used with a stative wish here."
+          "title": "Tense",
+          "body": "\"After\" already shows the order, and the first event is in the simple past. The second one is in the simple past too: **wished**."
+        },
+        {
+          "title": "The others",
+          "body": "\"had wished\" would put the wish before the return. \"is wishing\" is present. \"was wishing\" is not used for a wish of this kind."
+        },
+        {
+          "title": "Answer",
+          "body": "Option (C)."
         }
       ],
       "answer": {
@@ -58,11 +66,15 @@
       "steps": [
         {
           "title": "Choose the word",
-          "body": "People work for many reasons *in addition to* money ⇒ **besides**."
+          "body": "*Beside* means \"next to\". *Besides* means \"in addition to\". People work for many reasons in addition to money, so we need **besides**."
         },
         {
-          "title": "Word order",
-          "body": "“besides” is a preposition and precedes its object: “besides money”."
+          "title": "Put it in the right place",
+          "body": "*Besides* is a preposition here, so it comes before its object: \"besides money\"."
+        },
+        {
+          "title": "Answer",
+          "body": "\"People work for many reasons besides money\": option (D)."
         }
       ],
       "answer": {
@@ -156,11 +168,19 @@
       "steps": [
         {
           "title": "Factorise",
-          "body": "$162 = 2 \\times 81 = 2^1 \\times 3^4$."
+          "body": "$162 = 2 \\times 81 = 2 \\times 3^4$."
         },
         {
-          "title": "Complete the cube",
-          "body": "Raise $2^1 \\to 2^3$ (need $2^2$) and $3^4 \\to 3^6$ (need $3^2$): $y = 2^2 \\times 3^2 = 36$.\n\nCheck: $36 \\times 162 = 5832 = 18^3$."
+          "title": "What a perfect cube needs",
+          "body": "Every prime must have a power that is a multiple of $3$. So $2^1$ must become $2^3$ and $3^4$ must become $3^6$."
+        },
+        {
+          "title": "Missing factors",
+          "body": "$y = 2^2 \\times 3^2 = 36$, option (D)."
+        },
+        {
+          "title": "Check",
+          "body": "$36 \\times 162 = 5832 = 18^3$."
         }
       ],
       "answer": {
@@ -253,12 +273,20 @@
       ],
       "steps": [
         {
-          "title": "Paraphrase",
-          "body": "The nationalist imagination holds such sway over how we see the colonial past that only nationalist accounts count as history."
+          "title": "Say it in simple words",
+          "body": "The nationalist view has such a strong grip on how we see our colonial past that anything not nationalist enough is not even accepted as history."
         },
         {
-          "title": "Match",
-          "body": "That is exactly “history is viewed through the filter of nationalism”."
+          "title": "What the author means",
+          "body": "We look at history through nationalism, and it decides what counts."
+        },
+        {
+          "title": "Test the options",
+          "body": "(A) speaks of nationalists being imaginative and (D) gives advice on how to imagine: the author says neither. (C) is absurd."
+        },
+        {
+          "title": "Answer",
+          "body": "\"Viewed through the filter of nationalism\": option (B)."
         }
       ],
       "answer": {
@@ -351,12 +379,20 @@
       ],
       "steps": [
         {
-          "title": "Case x ≥ y",
-          "body": "$|x - y| = x - y$, so $\\dfrac{(x+y) - (x-y)}{2} = \\dfrac{2y}{2} = y = \\min(x, y)$."
+          "title": "If x is at least y",
+          "body": "Then $|x - y| = x - y$, and the expression is $\\dfrac{x + y - x + y}{2} = y$, the smaller one."
         },
         {
-          "title": "Case x < y",
-          "body": "$|x - y| = y - x$, so $\\dfrac{(x+y) - (y-x)}{2} = \\dfrac{2x}{2} = x = \\min(x, y)$."
+          "title": "If x is less than y",
+          "body": "Then $|x - y| = y - x$, and it is $\\dfrac{x + y - y + x}{2} = x$, again the smaller one."
+        },
+        {
+          "title": "Answer",
+          "body": "It is always the **minimum** of $x$ and $y$: option (B)."
+        },
+        {
+          "title": "Example",
+          "body": "$x = 7$, $y = 3$: $\\frac{10 - 4}{2} = 3$."
         }
       ],
       "answer": {
@@ -398,12 +434,20 @@
       ],
       "steps": [
         {
-          "title": "Bad cases",
-          "body": "Total $= 4! = 24$. Arun gets red: $3! = 6$. Shweta gets white: $3! = 6$. Both: $2! = 2$."
+          "title": "Count without limits",
+          "body": "Four people take four different shirts: $4! = 24$ ways."
         },
         {
-          "title": "Good cases",
-          "body": "$$24 - (6 + 6 - 2) = 24 - 10 = 14$$"
+          "title": "Count the bad ways",
+          "body": "Arun gets red: the other three shirts can go in $3! = 6$ ways. Shweta gets white: again $6$ ways."
+        },
+        {
+          "title": "Correct the overlap",
+          "body": "Both bad things happen together in $2! = 2$ ways, and these were counted twice. Bad ways $= 6 + 6 - 2 = 10$."
+        },
+        {
+          "title": "Answer",
+          "body": "$24 - 10 = 14$, option (D)."
         }
       ],
       "answer": {
@@ -769,12 +813,16 @@
       ],
       "steps": [
         {
-          "title": "Minimum height",
-          "body": "A binary tree of height $h$ holds at most $2^{h+1}-1$ nodes. $2^{h+1}-1\\ge 15 \\Rightarrow h\\ge 3$, and $h=3$ is reached by the perfect tree with exactly $2^4-1=15$ nodes."
+          "title": "Smallest height",
+          "body": "A tree of height $h$ holds at most $2^{h+1} - 1$ nodes. For $h = 3$ that is exactly $15$."
         },
         {
-          "title": "Maximum height",
-          "body": "Insert 15 keys in sorted order: every node has one child, a chain of 15 nodes has $15-1 = 14$ edges, so height 14."
+          "title": "Largest height",
+          "body": "If every node has only one child, the tree is a chain. $15$ nodes have $14$ edges."
+        },
+        {
+          "title": "Answer",
+          "body": "$3$ and $14$: option (B). Options with $4$ or $15$ count nodes instead of edges."
         }
       ],
       "answer": {
@@ -1039,12 +1087,20 @@
       ],
       "steps": [
         {
-          "title": "Offset of `grade`",
-          "body": "`grade` follows `int marks[100]`, so its offset is $100\\times\\text{sizeof(int)}$ (e.g. $400$ bytes with 4-byte ints) — a constant."
+          "title": "Where the field lies",
+          "body": "`marks` comes first and takes $100$ integers. With $4$ bytes each, `grade` starts $400$ bytes after the beginning. This distance is a constant."
         },
         {
-          "title": "Pick the mode",
-          "body": "Effective address $= R1 + X$ with $X = 400$ is index (displacement) mode `X(R1)`; a 16-bit 2's complement offset easily holds 400."
+          "title": "What we need",
+          "body": "Address $=$ base in R1 $+$ constant. That is the index mode `X(R1)` with $X = 400$."
+        },
+        {
+          "title": "Answer",
+          "body": "Option (D)."
+        },
+        {
+          "title": "Why not the others",
+          "body": "(R1)+ and −(R1) change R1 and suit stepping through an array. R1 alone holds the address, not the field."
         }
       ],
       "answer": {
@@ -1347,12 +1403,20 @@
       ],
       "steps": [
         {
-          "title": "Where $Q$ appears",
-          "body": "Only in $P\\to x\\,Q\\,R\\,S$, so FOLLOW($Q$) $=$ FIRST($RS$)."
+          "title": "Find Q on a right side",
+          "body": "It appears only in $P \\to xQRS$. So whatever can start $RS$ can follow $Q$."
         },
         {
-          "title": "Compute FIRST($RS$)",
-          "body": "FIRST($R$) $=\\{w,\\varepsilon\\}$; $R$ is nullable so add FIRST($S$) $=\\{y\\}$. $S$ is not nullable, so stop: $$\\text{FOLLOW}(Q)=\\{w, y\\}.$$"
+          "title": "What can start R",
+          "body": "$w$, or nothing at all, because $R \\to \\varepsilon$."
+        },
+        {
+          "title": "When R is empty",
+          "body": "Then $S$ comes right after $Q$, and $S$ starts with $y$."
+        },
+        {
+          "title": "Answer",
+          "body": "FOLLOW$(Q) = \\{w, y\\}$, option (C). `$` is not included, because $S$ is never empty."
         }
       ],
       "answer": {
@@ -1394,12 +1458,16 @@
       ],
       "steps": [
         {
-          "title": "Shared vs private",
-          "body": "| Shared by threads | Private per thread |\n|---|---|\n| code, global/static data, heap, open files | stack, registers, PC |"
+          "title": "What belongs to the whole process",
+          "body": "Code, global variables, the heap and open files. All threads of the process see the same ones."
         },
         {
-          "title": "Conclude",
-          "body": "Both global variables and the heap are shared."
+          "title": "What belongs to each thread",
+          "body": "Its own stack, registers and program counter, because each thread runs its own sequence of calls."
+        },
+        {
+          "title": "Answer",
+          "body": "The heap and global variables are both shared: option (D)."
         }
       ],
       "answer": {
@@ -1442,12 +1510,20 @@
       ],
       "steps": [
         {
-          "title": "Distribution of $Y$",
-          "body": "By symmetry $P(X\\le0)=\\tfrac12$. So $P(Y=0)=\\tfrac12$, and for $y>0$, $P(Y\\le y)=P(X\\le y)>\\tfrac12$."
+          "title": "What Y is",
+          "body": "When $X$ is negative, $Y$ is $0$. When $X$ is positive, $Y$ is $X$."
+        },
+        {
+          "title": "How often is Y zero?",
+          "body": "$X$ is negative half of the time, because its mean is $0$ and the curve is symmetric. So $Y = 0$ with probability $\\frac12$."
         },
         {
           "title": "Median",
-          "body": "$m$ is a median if $P(Y\\le m)\\ge\\tfrac12$ and $P(Y\\ge m)\\ge\\tfrac12$. At $m=0$: $P(Y\\le0)=\\tfrac12$ and $P(Y\\ge0)=1$. For any $m>0$, $P(Y\\ge m)=P(X\\ge m)<\\tfrac12$. Hence the median is $0$."
+          "body": "It is the value in the middle: half of the values are at or below it. Half are exactly $0$ and the others are above. So the median is $0$."
+        },
+        {
+          "title": "Remark",
+          "body": "The **mean** of $Y$ is greater than $0$. The question asks for the median."
         }
       ],
       "answer": {
@@ -1834,12 +1910,20 @@
       ],
       "steps": [
         {
-          "title": "Memory accesses and L1 misses",
-          "body": "Per 1000 instructions: $1.4\\times1000=1400$ accesses; L1 misses $=0.1\\times1400=140$."
+          "title": "Take 1000 instructions",
+          "body": "They make $1.4 \\times 1000 = 1400$ memory accesses."
         },
         {
-          "title": "L2 (local) miss rate",
-          "body": "Each L1 miss is an L2 access, so\n$$\\text{L2 miss rate}=\\frac{7}{140}=0.05$$"
+          "title": "Accesses that reach L2",
+          "body": "Only L1 misses go to L2: $0.1 \\times 1400 = 140$."
+        },
+        {
+          "title": "Miss rate of L2",
+          "body": "L2 misses $7$ of the $140$ accesses it receives: $\\dfrac{7}{140} = 0.05$."
+        },
+        {
+          "title": "Common slip",
+          "body": "Dividing by all $1400$ accesses gives $0.005$, which is the global miss rate."
         }
       ],
       "answer": {
@@ -1911,12 +1995,20 @@
       ],
       "steps": [
         {
-          "title": "One thread, one lock",
-          "body": "Thread T executes `lock(l); … lock(l);`. The second call blocks until l is released, but only T can release it, and T is blocked. T waits on itself forever."
+          "title": "What a deadlock needs",
+          "body": "A thread waits for a lock that will never be released."
         },
         {
-          "title": "Minimum values",
-          "body": "$x=0$ or $y=0$ cannot deadlock (nothing runs / nothing to wait on), so the minimum is $x=1,\\ y=1$."
+          "title": "One thread, one lock",
+          "body": "The thread takes lock $l$ and then asks for $l$ again. The lock is non-reentrant, so the thread blocks. Only this thread could release $l$, but it is blocked."
+        },
+        {
+          "title": "Fewer is impossible",
+          "body": "Without a thread nothing runs, and without a lock nothing can block."
+        },
+        {
+          "title": "Answer",
+          "body": "$x = 1$, $y = 1$: option (D). The usual picture with two threads and two locks is not the smallest one here."
         }
       ],
       "answer": {
@@ -1961,12 +2053,16 @@
       ],
       "steps": [
         {
-          "title": "Check the form",
-          "body": "At $x=1$: numerator $1-2+1=0$, denominator $1-3+2=0$ → $\\frac00$."
+          "title": "Try direct substitution",
+          "body": "At $x = 1$ the numerator is $1 - 2 + 1 = 0$ and the denominator is $1 - 3 + 2 = 0$. This is $\\frac00$, so L'Hôpital's rule applies."
         },
         {
-          "title": "Differentiate",
-          "body": "$$\\lim_{x\\to1}\\frac{7x^6-10x^4}{3x^2-6x}=\\frac{7-10}{3-6}=\\frac{-3}{-3}=1$$"
+          "title": "Differentiate top and bottom",
+          "body": "Numerator: $7x^6 - 10x^4$. Denominator: $3x^2 - 6x$."
+        },
+        {
+          "title": "Substitute again",
+          "body": "$$\\frac{7 - 10}{3 - 6} = \\frac{-3}{-3} = 1$$ The limit is $1$, option (C)."
         }
       ],
       "answer": {
@@ -2104,12 +2200,20 @@
       ],
       "steps": [
         {
-          "title": "Bisector direction",
-          "body": "$$\\frac{u}{\\|u\\|}+\\frac{v}{\\|v\\|}=\\frac{u}{2\\|v\\|}+\\frac{v}{\\|v\\|}=\\frac{1}{2\\|v\\|}\\,(u+2v)$$"
+          "title": "Idea",
+          "body": "The sum of two vectors of equal length lies along the bisector of the angle between them (the diagonal of a rhombus). So first make both vectors the same length."
         },
         {
-          "title": "Match the form",
-          "body": "So $w=u+2v$ bisects the angle: $\\alpha=2$."
+          "title": "Make the lengths equal",
+          "body": "$u$ is twice as long as $v$. The vector $2v$ has the same direction as $v$ and the same length as $u$."
+        },
+        {
+          "title": "Add them",
+          "body": "$w = u + 2v$ bisects the angle, so $\\alpha = 2$: option (A)."
+        },
+        {
+          "title": "Check",
+          "body": "Take $v = (1, 0)$ and $u = (0, 2)$. Then $w = (2, 2)$, which is at $45°$ to both."
         }
       ],
       "answer": {
@@ -2666,11 +2770,19 @@
       "steps": [
         {
           "title": "The two languages",
-          "body": "$L(G_1)=\\{a^nc^mb^n\\mid n,m\\ge0\\}$, $L(G_2)=\\{b^nc^ma^n\\mid n,m\\ge0\\}$."
+          "body": "$G_1$ gives $a^n c^m b^n$. $G_2$ gives $b^n c^m a^n$."
         },
         {
-          "title": "Intersect",
-          "body": "A string in $L(G_1)$ with $n\\ge1$ starts with $a$; every string in $L(G_2)$ starts with $b$ or $c$ (or is empty). So $n=0$ in both: $L(G_1)\\cap L(G_2)=\\{c^m\\mid m\\ge0\\}=c^*$ — infinite and regular."
+          "title": "Which strings are in both?",
+          "body": "If $n \\ge 1$, a string of $G_1$ starts with $a$ and a string of $G_2$ with $b$. They cannot be equal, so $n = 0$ in both."
+        },
+        {
+          "title": "Result",
+          "body": "Only $c^m$ is left: $c^*$. It is infinite and regular."
+        },
+        {
+          "title": "Answer",
+          "body": "Option (B). The intersection of two context-free languages can be simpler than both."
         }
       ],
       "answer": {
@@ -2713,12 +2825,20 @@
       ],
       "steps": [
         {
-          "title": "I: union",
-          "body": "$L_1$ and $L_2$ are CFLs (match one pair of counts). Union: $S\\to S_1\\mid S_2$ — a CFL."
+          "title": "Each language alone",
+          "body": "$L_1$ needs equal numbers of $a$ and $b$; $L_2$ needs equal numbers of $b$ and $c$. One stack can check one such pair, so both are context-free."
         },
         {
-          "title": "II: intersection",
-          "body": "$L_1\\cap L_2$ needs #a = #b and #b = #c: $\\{a^nb^nc^n\\mid n\\ge0\\}$, not context-free (pumping lemma)."
+          "title": "Union",
+          "body": "Context-free languages are closed under union: use the rule $S \\to S_1 \\mid S_2$. So I is context-free."
+        },
+        {
+          "title": "Intersection",
+          "body": "A string in both has equal numbers of $a$, $b$ and $c$: $\\{a^n b^n c^n\\}$. This is the standard example of a language that is not context-free."
+        },
+        {
+          "title": "Answer",
+          "body": "I only: option (A)."
         }
       ],
       "answer": {
@@ -2961,12 +3081,16 @@
       ],
       "steps": [
         {
-          "title": "Shape of P",
-          "body": "$stmt\\to \\textbf{if}\\ expr\\ \\textbf{then}\\ expr\\ \\textbf{else}\\ expr;\\ stmt\\mid\\epsilon$ — so P is 10 if-statements one after another."
+          "title": "Shape of the program",
+          "body": "By the grammar, after `then` and `else` comes only an expression, never another statement. So the ten `if` statements cannot be nested: they stand one after another."
         },
         {
-          "title": "Count paths",
-          "body": "Each statement has 2 paths and they are in sequence: $2^{10}=1024$."
+          "title": "Paths through one if",
+          "body": "Two: the `then` part or the `else` part."
+        },
+        {
+          "title": "All ten",
+          "body": "The choices are independent, so multiply: $2^{10} = 1024$ paths."
         }
       ],
       "answer": {
@@ -2989,12 +3113,24 @@
       ],
       "steps": [
         {
-          "title": "Totient",
-          "body": "$\\varphi(n)=(13-1)(17-1)=12\\times16=192$."
+          "title": "What the private key is",
+          "body": "The private key $d$ satisfies $e \\cdot d \\equiv 1 \\pmod{\\varphi(n)}$, with public key $e = 35$."
         },
         {
-          "title": "Inverse of 35 mod 192",
-          "body": "$192=5\\cdot35+17$, $35=2\\cdot17+1$ ⇒ $1=35-2\\cdot17=35-2(192-5\\cdot35)=11\\cdot35-2\\cdot192$. So $d=11$."
+          "title": "Find φ(n)",
+          "body": "$\\varphi(n) = (13 - 1)(17 - 1) = 12 \\times 16 = 192$."
+        },
+        {
+          "title": "Run Euclid's algorithm",
+          "body": "$192 = 5 \\times 35 + 17$ and $35 = 2 \\times 17 + 1$."
+        },
+        {
+          "title": "Work backwards",
+          "body": "$1 = 35 - 2 \\times 17 = 35 - 2(192 - 5 \\times 35) = 11 \\times 35 - 2 \\times 192$. So $d = 11$."
+        },
+        {
+          "title": "Check",
+          "body": "$35 \\times 11 = 385 = 2 \\times 192 + 1$."
         }
       ],
       "answer": {
@@ -3354,12 +3490,16 @@
       ],
       "steps": [
         {
-          "title": "Addresses",
-          "body": "Let instruction $i$ be at address $A$. Each instruction is 4 bytes, so beq ($i+3$) is at $A + 12$ and the next instruction ($i+4$) is at $A + 16$."
+          "title": "Give addresses",
+          "body": "Let instruction $i$ be at address $A$. Each instruction takes $4$ bytes, so the branch, instruction $i + 3$, is at $A + 12$."
+        },
+        {
+          "title": "What the offset is measured from",
+          "body": "The address of the **next** instruction, $i + 4$, which is $A + 16$."
         },
         {
           "title": "Offset",
-          "body": "$$\\text{Offset} = \\text{target} - \\text{PC}_{next} = A - (A + 16) = -16$$"
+          "body": "Target minus this address: $A - (A + 16) = -16$. It is negative because the branch goes backwards."
         }
       ],
       "answer": {
@@ -3663,12 +3803,20 @@
       ],
       "steps": [
         {
-          "title": "Evaluate the condition",
-          "body": "`strlen(s) = 3`, `strlen(t) = 5`. As unsigned 32-bit values:\n\n$$3 - 5 \\equiv 2^{32} - 2 = 4294967294$$\n\nCompared with `c = 0` (unsigned): $4294967294 > 0$ is **true**."
+          "title": "Lengths",
+          "body": "`strlen(s)` $= 3$ and `strlen(t)` $= 5$. Both are **unsigned**."
         },
         {
-          "title": "Pick the branch",
-          "body": "The conditional yields `strlen(s)` $= 3$, assigned to `len` and printed: output **3**."
+          "title": "The trap",
+          "body": "$3 - 5$ cannot be negative in unsigned arithmetic. It becomes $2^{32} - 2 = 4294967294$."
+        },
+        {
+          "title": "The test",
+          "body": "$4294967294 > 0$ is true, so `len = strlen(s)`."
+        },
+        {
+          "title": "Answer",
+          "body": "The program prints $3$. With signed numbers it would print $5$."
         }
       ],
       "answer": {
@@ -3690,11 +3838,15 @@
       "steps": [
         {
           "title": "Direct mapped",
-          "body": "Lines $= N/B$, index bits $= \\log_2(N/B)$, offset bits $= \\log_2 B$, TAG $= 10$."
+          "body": "The $N/B$ lines need $\\log_2(N/B)$ index bits. The tag has $10$ bits."
         },
         {
           "title": "16-way set associative",
-          "body": "Sets $= \\dfrac{N}{16B}$, so index bits $= \\log_2(N/B) - 4$. The address width is unchanged, so\n\n$$\\text{TAG} = 10 + 4 = 14\\text{ bits}$$"
+          "body": "The lines are grouped in sets of $16$, so there are $16$ times fewer sets. The index needs $\\log_2 16 = 4$ bits fewer."
+        },
+        {
+          "title": "Where these bits go",
+          "body": "The address and the offset do not change, so the tag gets the $4$ bits: $10 + 4 = 14$ bits."
         }
       ],
       "answer": {

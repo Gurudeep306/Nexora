@@ -10,12 +10,20 @@
       ],
       "steps": [
         {
-          "title": "Choose the mask",
-          "body": "Lower nibble must become 0, upper nibble must be kept: mask $= 1111\\,0000_2 = \\text{F0H}$."
+          "title": "Choose the operation",
+          "body": "AND with $0$ clears a bit. AND with $1$ keeps it."
         },
         {
-          "title": "Choose the operation",
-          "body": "$x \\land 0 = 0$ clears a bit, $x \\land 1 = x$ keeps it. So `ANI F0H` gives $A \\leftarrow A \\land \\text{F0H}$: lower four bits cleared, upper four unchanged."
+          "title": "Choose the mask",
+          "body": "The upper four bits stay and the lower four are cleared: $1111\\ 0000 = $ F0H."
+        },
+        {
+          "title": "Answer",
+          "body": "`ANI F0H`: option (B)."
+        },
+        {
+          "title": "The others",
+          "body": "`ANI 0FH` clears the upper half. XRI turns bits over, so it does not clear them."
         }
       ],
       "answer": {
@@ -62,12 +70,24 @@
       ],
       "steps": [
         {
-          "title": "Test each claim",
-          "body": "- ROM is read-only in normal operation.\n- PC holds the address of the **next** instruction to fetch.\n- A stack pushes and pops at the same end — Last In, First Out.\n- Many instructions (data transfer such as MOV, LXI; jumps) leave the flags unchanged."
+          "title": "(A)",
+          "body": "ROM can normally only be read. False."
         },
         {
-          "title": "Conclude",
-          "body": "Only \"Stack works on the principle of LIFO\" is true."
+          "title": "(B)",
+          "body": "The PC holds the address of the **next** instruction. False."
+        },
+        {
+          "title": "(C)",
+          "body": "What is put on a stack last is taken off first. True."
+        },
+        {
+          "title": "(D)",
+          "body": "Instructions like MOV or a jump do not change the flags. False."
+        },
+        {
+          "title": "Answer",
+          "body": "Option (C)."
         }
       ],
       "answer": {
@@ -162,12 +182,20 @@
       ],
       "steps": [
         {
-          "title": "Parse",
-          "body": "The else binds to the inner `if`:\n```pascal\nif X > Y then\n   begin\n     if X < 0 then X := abs(X) else X := 2*X\n   end;\n```"
+          "title": "Which if does the else belong to?",
+          "body": "The nearest one: `if X < 0`. The indentation in the program does not matter."
         },
         {
-          "title": "Evaluate",
-          "body": "$X = -10,\\ Y = 20$: $X > Y$ is $-10 > 20$ = false. The whole inner `if–else` is skipped, so $X$ stays $-10$."
+          "title": "Test the outer if",
+          "body": "$X > Y$ is $-10 > 20$, which is false."
+        },
+        {
+          "title": "What is skipped",
+          "body": "The whole inner `if ... else ...`. Nothing changes."
+        },
+        {
+          "title": "Answer",
+          "body": "$X = -10$, option (C). The other reading would run `X := 2*X` and give $-20$, option (B)."
         }
       ],
       "answer": {
@@ -212,12 +240,20 @@
       ],
       "steps": [
         {
-          "title": "Structure",
-          "body": "Divide: split into two halves. Conquer: sort each half recursively. Combine: merge the two sorted halves in $O(n)$."
+          "title": "Divide",
+          "body": "Merge sort splits the array into two halves."
         },
         {
-          "title": "Recurrence",
-          "body": "$T(n) = 2T(n/2) + O(n) = O(n\\log n)$ — a divide-and-conquer recurrence."
+          "title": "Conquer",
+          "body": "It sorts each half by the same method, down to single elements."
+        },
+        {
+          "title": "Combine",
+          "body": "It merges the two sorted halves in $O(n)$ time."
+        },
+        {
+          "title": "Answer",
+          "body": "These are the three parts of **divide and conquer**: option (A). It gives $T(n) = 2T(n/2) + O(n) = O(n \\log n)$."
         }
       ],
       "answer": {
@@ -259,12 +295,16 @@
       ],
       "steps": [
         {
-          "title": "Locality",
-          "body": "Temporal: a word used now is likely used again soon. Spatial: words near it are likely used soon."
+          "title": "What locality says",
+          "body": "A program uses the same places again soon (time), and places near them (space)."
         },
         {
-          "title": "Who exploits it",
-          "body": "A cache keeps recently used blocks (temporal) and loads whole blocks (spatial), so most accesses hit in fast memory. Without locality a cache would give no benefit."
+          "title": "What a cache does",
+          "body": "It keeps what was used lately and loads whole blocks. If programs jumped around at random, most accesses would miss and a cache would be useless."
+        },
+        {
+          "title": "Answer",
+          "body": "Cache memory: option (D). Interrupts, DMA and polling are ways to do input and output."
         }
       ],
       "answer": {
@@ -357,12 +397,20 @@
       ],
       "steps": [
         {
-          "title": "Stack property",
-          "body": "For OPT and LRU, the pages in memory with $k$ frames are always a subset of those with $k+1$ frames, so adding frames can never add faults."
+          "title": "What the anomaly is",
+          "body": "More frames give **more** page faults."
         },
         {
-          "title": "FIFO counter-example",
-          "body": "Reference string 1 2 3 4 1 2 5 1 2 3 4 5: FIFO gives **9** faults with 3 frames but **10** faults with 4 frames."
+          "title": "LRU and optimal",
+          "body": "The pages kept with $k$ frames are always among those kept with $k + 1$ frames. So more frames cannot hurt."
+        },
+        {
+          "title": "FIFO",
+          "body": "It looks only at the time of loading. For the string $1, 2, 3, 4, 1, 2, 5, 1, 2, 3, 4, 5$ it has $9$ faults with $3$ frames but $10$ with $4$ frames."
+        },
+        {
+          "title": "Answer",
+          "body": "FIFO: option (C)."
         }
       ],
       "answer": {
@@ -404,12 +452,16 @@
       ],
       "steps": [
         {
-          "title": "Translate",
-          "body": "\"a letter\" $\\to L$; \"followed by any number of letters or digits\" $\\to (L \\cup D)^*$. Concatenate: $L.(L \\cup D)^*$."
+          "title": "Translate the words",
+          "body": "\"A letter\" is $L$. \"Followed by any number of letters or digits\" is $(L \\cup D)^*$. Join them: $L.(L \\cup D)^*$, option (B)."
         },
         {
-          "title": "Check the others",
-          "body": "Each wrong option either allows a leading digit or forces letters and digits to alternate."
+          "title": "Why the others fail",
+          "body": "(A) also allows a digit first, such as `1a`. (C) and (D) force the pattern letter, digit, letter, digit. For example they cannot make `ab`."
+        },
+        {
+          "title": "Check",
+          "body": "`x`, `ab` and `a1b2` all fit option (B). `*` allows zero more characters, so one letter alone is fine."
         }
       ],
       "answer": {
@@ -506,12 +558,16 @@
       ],
       "steps": [
         {
-          "title": "Definition vs call",
-          "body": "In `macro Add x,y`, the names `x` and `y` appear in the **definition** and stand for whatever is passed in."
+          "title": "Definition and call",
+          "body": "The names in the **definition** of a macro are only place holders. They are the formal parameters."
         },
         {
-          "title": "Expansion",
-          "body": "A call such as `Add A,B` substitutes the actual parameters `A`, `B` for `x`, `y` in the body (`Load B / Mul A / Store B`). So `x`, `y` are formal parameters."
+          "title": "What a call does",
+          "body": "`Add A,B` puts the actual parameters `A` and `B` in the places of `x` and `y`: `Load B`, `Mul A`, `Store B`."
+        },
+        {
+          "title": "Answer",
+          "body": "x and y are formal parameters: option (D)."
         }
       ],
       "answer": {
@@ -609,12 +665,20 @@
       ],
       "steps": [
         {
-          "title": "Keywords",
-          "body": "`begin` could be the start of an identifier such as `beginner`; `program` could start `programs`. The lexer must read the next character to know whether the keyword has ended."
+          "title": "begin",
+          "body": "After these letters the text may go on: `beginner` would be a normal name. So the next character matters."
         },
         {
-          "title": "The <> operator",
-          "body": "In Pascal no token is longer than `<>` and begins with `<>`, so once `<>` is read it is definitely the not-equal token."
+          "title": "program",
+          "body": "The same: `programs` would be a name."
+        },
+        {
+          "title": "<>",
+          "body": "No longer token starts with these two characters. So we know at once that it is the \"not equal\" sign."
+        },
+        {
+          "title": "Answer",
+          "body": "III only: option (C)."
         }
       ],
       "answer": {
@@ -707,12 +771,20 @@
       ],
       "steps": [
         {
-          "title": "Requirement",
-          "body": "Interactive users share the CPU; each must get the CPU regularly so that response time is bounded."
+          "title": "What time sharing needs",
+          "body": "Many users work at the same time. Each of them must get the CPU again after a short while."
         },
         {
           "title": "Round robin",
-          "body": "With $n$ ready processes and quantum $q$, each waits at most $(n-1)q$ before running again — preemptive and fair, exactly what time sharing needs."
+          "body": "Every process gets a small time slice in turn. With $n$ processes and slice $q$ nobody waits longer than $(n - 1)q$."
+        },
+        {
+          "title": "The others",
+          "body": "With FCFS and SJF one long job can hold the CPU while everybody waits. The elevator method orders disk requests, not processes."
+        },
+        {
+          "title": "Answer",
+          "body": "Option (B)."
         }
       ],
       "answer": {
@@ -754,12 +826,16 @@
       ],
       "steps": [
         {
-          "title": "Count comparisons",
-          "body": "Each comparison places one element into the output. When one list empties, the rest of the other is copied with no comparisons. So at most $m + n - 1$ comparisons."
+          "title": "How merging works",
+          "body": "Compare the two front elements and move the smaller one to the output."
         },
         {
-          "title": "Order",
-          "body": "Worst case, e.g. when the lists interleave: $m+n-1 = \\Theta(m+n)$, so $O(m+n)$."
+          "title": "Count",
+          "body": "Every comparison puts one element in its place. The last element needs none, so at most $m + n - 1$ comparisons are made."
+        },
+        {
+          "title": "Answer",
+          "body": "$O(m + n)$, option (C). When the lists alternate, all of them are really needed, so $O(m)$ or $O(n)$ alone is not enough."
         }
       ],
       "answer": {
@@ -963,12 +1039,16 @@
       ],
       "steps": [
         {
-          "title": "Elements of S",
-          "body": "$S = \\{\\{\\phi\\},\\ 1,\\ \\{2,3\\}\\}$ has three elements: the set $\\{\\phi\\}$, the number 1, and the set $\\{2,3\\}$. So $|S| = 3$."
+          "title": "Count the elements of S",
+          "body": "Look only at the outer level: $\\{\\phi\\}$ is one element, $1$ is one element, and $\\{2, 3\\}$ is one element. So $|S| = 3$."
         },
         {
-          "title": "Power set",
-          "body": "Each element is either in or out of a subset, so $|P(S)| = 2^{|S|} = 2^3 = 8$."
+          "title": "Size of the power set",
+          "body": "Each element can be in or out of a subset: $2^3 = 8$, option (C)."
+        },
+        {
+          "title": "Common slip",
+          "body": "Do not count what is inside the inner sets: $2$ and $3$ are not elements of $S$."
         }
       ],
       "answer": {
@@ -1013,12 +1093,20 @@
       ],
       "steps": [
         {
-          "title": "Sign change",
-          "body": "$f(0) = 0 - 1 = -1 < 0$; $f(\\pi) = \\pi - (-1) = \\pi + 1 > 0$. By the IVT there is at least one root."
+          "title": "Make it a zero problem",
+          "body": "Let $f(x) = x - \\cos x$. We count the zeros of $f$ in $[0, \\pi]$."
         },
         {
-          "title": "Monotonic",
-          "body": "$f'(x) = 1 + \\sin x \\ge 0$ on $[0,\\pi]$ (it equals 1 at the ends and is > 1 inside). So $f$ is strictly increasing and has at most one root."
+          "title": "At least one",
+          "body": "$f(0) = -1$ is negative and $f(\\pi) = \\pi + 1$ is positive. $f$ is continuous, so it crosses zero."
+        },
+        {
+          "title": "At most one",
+          "body": "$f'(x) = 1 + \\sin x$ is positive on the whole interval, so $f$ only goes up."
+        },
+        {
+          "title": "Answer",
+          "body": "Exactly one solution, near $x = 0.739$: option (B)."
         }
       ],
       "answer": {
@@ -1162,12 +1250,20 @@
       ],
       "steps": [
         {
-          "title": "Reduce the rows",
-          "body": "Subtract row 1 from every other row: $R_i \\leftarrow R_i - R_1$ for $i = 2,\\dots,n+1$. Every such row becomes $[0\\ 0\\ \\cdots\\ 0]$."
+          "title": "Look at the rows",
+          "body": "They are all the same."
         },
         {
-          "title": "Count non-zero rows",
-          "body": "Only $R_1 = [1\\ a\\ a^2\\ \\cdots\\ a^n]$ remains, and it is non-zero because its first entry is $1$ (even when $a = 0$). Hence $\\text{rank} = 1$."
+          "title": "Reduce",
+          "body": "Subtract the first row from every other row. All of them become zero."
+        },
+        {
+          "title": "Is the first row zero?",
+          "body": "No, it begins with $1$, whatever $a$ is."
+        },
+        {
+          "title": "Answer",
+          "body": "One non-zero row is left: rank $1$, option (A)."
         }
       ],
       "answer": {
@@ -1212,12 +1308,20 @@
       ],
       "steps": [
         {
-          "title": "Lower bound",
-          "body": "A connected graph on $n$ vertices with exactly $n-1$ edges is a tree, which has no cycle. So a connected **cyclic** graph needs at least $(n-1)+1 = n$ edges."
+          "title": "Fewest edges to be connected",
+          "body": "$n - 1$. Such a graph is a tree, and a tree has no cycle."
         },
         {
-          "title": "Achievable",
-          "body": "The cycle $C_n$ is connected, has a cycle and has exactly $n$ edges. So the minimum is $n$."
+          "title": "One more edge",
+          "body": "An added edge joins two vertices that already have a path between them, so it makes a cycle. $n$ edges are enough."
+        },
+        {
+          "title": "Answer",
+          "body": "$n$, option (B)."
+        },
+        {
+          "title": "Check",
+          "body": "A triangle has $3$ vertices and $3$ edges."
         }
       ],
       "answer": {
@@ -1259,12 +1363,16 @@
       ],
       "steps": [
         {
-          "title": "XCHG",
-          "body": "XCHG swaps HL $\\leftrightarrow$ DE, so HL now holds the original DE value."
+          "title": "Doubling in the 8085",
+          "body": "There is no multiply instruction, but `DAD` adds a register pair to HL. `DAD H` computes HL + HL, which is $2 \\times$ HL."
         },
         {
-          "title": "DAD H",
-          "body": "DAD rp does $HL \\leftarrow HL + rp$. With rp = H: $HL \\leftarrow HL + HL = 2\\cdot DE$. The product is in HL as required."
+          "title": "Bring the value into HL",
+          "body": "`XCHG` exchanges DE and HL, so HL now holds the old DE."
+        },
+        {
+          "title": "Result",
+          "body": "`XCHG`, then `DAD H` leaves $2 \\times$ DE in HL: option (D). `DAD B` in option (A) would add BC instead."
         }
       ],
       "answer": {
@@ -1306,12 +1414,20 @@
       ],
       "steps": [
         {
+          "title": "Read 4K × 16",
+          "body": "There are $4$K words, and each word has $16$ bits."
+        },
+        {
           "title": "Address lines",
-          "body": "$4\\text{K} = 4 \\times 1024 = 2^2 \\cdot 2^{10} = 2^{12}$ words, so $\\log_2 2^{12} = 12$ address lines."
+          "body": "They must name each word. $4$K $= 4 \\times 1024 = 2^{12}$, so $12$ lines are needed."
         },
         {
           "title": "Data lines",
-          "body": "Word size is 16 bits, so 16 data lines."
+          "body": "A whole word is read or written at once, so one line per bit: $16$ lines."
+        },
+        {
+          "title": "Answer",
+          "body": "$12$ address and $16$ data lines: option (C)."
         }
       ],
       "answer": {
@@ -1404,12 +1520,16 @@
       ],
       "steps": [
         {
-          "title": "Parameter mode",
-          "body": "In \\`procedure FIND (X : real)\\` there is no \\`var\\`, so it is **call by value**. The integer argument 2 is converted to the real 2.0 and copied into a new local X."
+          "title": "How X is passed",
+          "body": "There is no `var` before the parameter, so FIND gets only a **copy** of the value."
         },
         {
-          "title": "Effect",
-          "body": "\\`X := sqrt(X)\\` assigns $\\sqrt{2}$ only to the local copy, which disappears when FIND returns. The global integer X is still 2, so \\`writeln(X)\\` prints 2."
+          "title": "What FIND does",
+          "body": "It changes its own `X`, a real number. The global `X` is not touched."
+        },
+        {
+          "title": "Answer",
+          "body": "The program prints $2$: option (A). With `var` the types integer and real would not match, and the program would not compile."
         }
       ],
       "answer": {
@@ -1622,17 +1742,25 @@
       "steps": [
         {
           "title": "Page numbers",
-          "body": "Page $= \\lfloor \\text{addr}/100 \\rfloor$:\n0100→1, 0200→2, 0430→4, 0499→4, 0510→5, 0530→5, 0560→5, 0120→1, 0220→2, 0240→2, 0260→2, 0320→3, 0370→3.\n\nReference string: 1, 2, 4, 4, 5, 5, 5, 1, 2, 2, 2, 3, 3.",
+          "body": "Divide each address by $100$: $1, 2, 4, 4, 5, 5, 5, 1, 2, 2, 2, 3, 3$.",
           "scene": {
             "upto": 0
           }
         },
         {
-          "title": "Simulate one frame",
-          "body": "A fault occurs whenever the page differs from the previous one: 1, 2, 4, 5, 1, 2, 3 → **7** faults.",
+          "title": "One frame",
+          "body": "Only one page fits in memory. A fault happens each time the page is different from the one just before.",
           "scene": {
             "upto": 13
           }
+        },
+        {
+          "title": "Count",
+          "body": "$1, 2, 4, 5, 1, 2, 3$: $7$ faults."
+        },
+        {
+          "title": "Answer",
+          "body": "Option (C)."
         }
       ],
       "answer": {
@@ -1696,11 +1824,19 @@
       "steps": [
         {
           "title": "Isolate the cube",
-          "body": "$(x-1)^3 = -8 \\Rightarrow \\left(\\frac{x-1}{-2}\\right)^3 = 1 \\Rightarrow \\frac{x-1}{-2} \\in \\{1, \\omega, \\omega^2\\}$."
+          "body": "$(x - 1)^3 = -8 = (-2)^3$."
+        },
+        {
+          "title": "Take cube roots",
+          "body": "A number has three cube roots: multiply one of them by $1$, $\\omega$ and $\\omega^2$. So $x - 1 = -2,\\ -2\\omega,\\ -2\\omega^2$."
         },
         {
           "title": "Solve",
-          "body": "$x - 1 = -2, -2\\omega, -2\\omega^2 \\Rightarrow x = -1,\\ 1 - 2\\omega,\\ 1 - 2\\omega^2$."
+          "body": "$x = -1,\\ 1 - 2\\omega,\\ 1 - 2\\omega^2$, option (C)."
+        },
+        {
+          "title": "Check",
+          "body": "$x = -1$: $(-2)^3 + 8 = 0$."
         }
       ],
       "answer": {
@@ -1882,12 +2018,16 @@
       ],
       "steps": [
         {
-          "title": "Size of one record",
-          "body": "Fixed part: number = 4 bytes. Variant var1: $2 \\times 4 = 8$ bytes; var2: $2 \\times 8 = 16$ bytes. Record $= 4 + \\max(8, 16) = 20$ bytes."
+          "title": "Fixed part",
+          "body": "`number` is an integer: $4$ bytes. It is in every record."
+        },
+        {
+          "title": "Variant part",
+          "body": "Either $x, y$ ($2 \\times 4 = 8$ bytes) or $p, q$ ($2 \\times 8 = 16$ bytes) is used, never both. They share the same space, so the compiler reserves the larger: $16$ bytes."
         },
         {
           "title": "Array",
-          "body": "$100 \\times 20 = 2000$ bytes."
+          "body": "One record is $4 + 16 = 20$ bytes, so $100$ records need $2000$ bytes: option (C). Adding both variants gives the wrong $2800$."
         }
       ],
       "answer": {
@@ -1984,12 +2124,20 @@
       ],
       "steps": [
         {
-          "title": "Cross product",
-          "body": "$$a\\times b = \\begin{vmatrix} i & j & k\\\\ 2 & -3 & 1\\\\ 1 & 1 & -2\\end{vmatrix}$$\n$i:\\ (-3)(-2) - (1)(1) = 6 - 1 = 5$; $j:\\ -[(2)(-2) - (1)(1)] = -(-5) = 5$; $k:\\ (2)(1) - (-3)(1) = 2 + 3 = 5$.\nSo $a \\times b = 5i + 5j + 5k$."
+          "title": "Which vector is perpendicular to both?",
+          "body": "The cross product $a \\times b$."
         },
         {
-          "title": "Normalise",
-          "body": "$|a\\times b| = 5\\sqrt{3}$, unit vector $= \\frac{1}{\\sqrt{3}}(i + j + k)$."
+          "title": "Compute",
+          "body": "$i$: $(-3)(-2) - 1 \\times 1 = 5$. $j$: $-(2 \\times (-2) - 1 \\times 1) = 5$. $k$: $2 \\times 1 - (-3) \\times 1 = 5$."
+        },
+        {
+          "title": "Make it a unit vector",
+          "body": "$5(i + j + k)$ has the length $5\\sqrt3$. Divide: $\\frac{1}{\\sqrt3}(i + j + k)$, option (A)."
+        },
+        {
+          "title": "Check",
+          "body": "$a \\cdot (i + j + k) = 2 - 3 + 1 = 0$ and $b \\cdot (i + j + k) = 1 + 1 - 2 = 0$."
         }
       ],
       "answer": {
@@ -2030,12 +2178,20 @@
       ],
       "steps": [
         {
-          "title": "Both orders",
-          "body": "$P(WB) = \\frac{10}{25}\\cdot\\frac{15}{24} = \\frac{150}{600}$, $P(BW) = \\frac{15}{25}\\cdot\\frac{10}{24} = \\frac{150}{600}$."
+          "title": "White first, then black",
+          "body": "$\\frac{10}{25} \\times \\frac{15}{24} = \\frac{150}{600} = \\frac14$."
+        },
+        {
+          "title": "Black first, then white",
+          "body": "$\\frac{15}{25} \\times \\frac{10}{24} = \\frac{150}{600} = \\frac14$."
         },
         {
           "title": "Add",
-          "body": "The two orders are disjoint: $\\frac{150}{600} + \\frac{150}{600} = \\frac{300}{600} = \\frac12$."
+          "body": "The two orders cannot both happen: $\\frac14 + \\frac14 = \\frac12$, option (C)."
+        },
+        {
+          "title": "Check by choosing",
+          "body": "$\\dfrac{10 \\times 15}{\\binom{25}{2}} = \\dfrac{150}{300} = \\dfrac12$."
         }
       ],
       "answer": {
@@ -2076,12 +2232,20 @@
       ],
       "steps": [
         {
-          "title": "Set up f",
-          "body": "$\\sqrt b$ is the positive root of $f(x) = x^2 - b$, with $f'(x) = 2x$."
+          "title": "Pick f(x)",
+          "body": "$\\sqrt b$ is a root of $f(x) = x^2 - b$, and $f'(x) = 2x$."
         },
         {
-          "title": "Iteration",
-          "body": "$x_{k+1} = x_k - \\frac{x_k^2 - b}{2x_k} = \\frac{2x_k^2 - x_k^2 + b}{2x_k} = \\frac{x_k^2 + b}{2x_k}$."
+          "title": "Put it in the Newton–Raphson formula",
+          "body": "$$x_{k+1} = x_k - \\frac{x_k^2 - b}{2x_k}$$"
+        },
+        {
+          "title": "Simplify",
+          "body": "$$x_{k+1} = \\frac{2x_k^2 - x_k^2 + b}{2x_k} = \\frac{x_k^2 + b}{2x_k}$$ This is option (B)."
+        },
+        {
+          "title": "Check",
+          "body": "At $x_k = \\sqrt b$ it gives $\\frac{2b}{2\\sqrt b} = \\sqrt b$, so the root stays fixed."
         }
       ],
       "answer": {
@@ -2122,12 +2286,16 @@
       ],
       "steps": [
         {
-          "title": "Versus physical memory",
-          "body": "If the address space were not larger than physical memory, virtual memory would be unnecessary; so it is **larger**."
+          "title": "Compared with physical memory",
+          "body": "Virtual memory exists so that programs can use more addresses than there is RAM. So the address space must be **larger**."
         },
         {
-          "title": "Versus secondary storage",
-          "body": "Pages not in RAM live on disk, so the whole virtual address space must fit on secondary storage: **smaller** than it."
+          "title": "Compared with the disk",
+          "body": "Pages that are not in RAM are kept on the disk. The disk must have room for all of them, so the address space must be **smaller** than secondary storage."
+        },
+        {
+          "title": "Answer",
+          "body": "Larger, smaller: option (C)."
         }
       ],
       "answer": {
@@ -2600,12 +2768,20 @@
       ],
       "steps": [
         {
-          "title": "L ∪ R",
-          "body": "$R \\subseteq \\Sigma^* = L$, so $L\\cup R = \\Sigma^*$, which is regular (accepted by a 1-state DFA)."
+          "title": "The union",
+          "body": "$L$ is already the set of **all** strings. Adding $R$ changes nothing: $L \\cup R = \\Sigma^*$, which is regular."
         },
         {
-          "title": "The language R",
-          "body": "$R=\\{0^n1^n : n>0\\}$ needs unbounded counting. Pumping lemma: for $w=0^p1^p$, any split with $|xy|\\le p$ puts $y$ inside the 0s, and $xy^2z = 0^{p+|y|}1^p \\notin R$. So R is **not regular**."
+          "title": "R alone",
+          "body": "It has as many $1$'s as $0$'s. A finite automaton cannot count without limit, so $R$ is not regular."
+        },
+        {
+          "title": "Answer",
+          "body": "Regular, not regular: option (C)."
+        },
+        {
+          "title": "Lesson",
+          "body": "The union of a regular and a non-regular language can be regular."
         }
       ],
       "answer": {
@@ -3276,12 +3452,20 @@
       ],
       "steps": [
         {
-          "title": "Parse structure",
-          "body": "$a * -(b+c)$ = $a * (\\text{uminus}(b+c))$: the operand of * on the right is the negated parenthesised sum."
+          "title": "Find the last operation",
+          "body": "The expression is $a$ times something, so the root is `*`."
         },
         {
-          "title": "Tree",
-          "body": "Root `*`; left child `a`; right child `uminus`, whose single child is `+` with children `b` and `c`."
+          "title": "Its children",
+          "body": "The left child is `a`. The right child is the negative of $(b + c)$: a node for unary minus."
+        },
+        {
+          "title": "Below the unary minus",
+          "body": "It has only one child, the `+` node, whose children are `b` and `c`."
+        },
+        {
+          "title": "Tree in short form",
+          "body": "`*( a, uminus( +( b, c ) ) )`. The brackets are not stored: the shape of the tree shows the order."
         }
       ],
       "animation": {
@@ -3985,12 +4169,16 @@
       ],
       "steps": [
         {
-          "title": "Immediate loads",
-          "body": "`MVI B,0AH` puts $0AH$ ($=10$) in B; `MVI A,05H` puts $05H$ in A."
+          "title": "Read the first two instructions",
+          "body": "`MVI` puts the given value straight into a register. `MVI B, 0AH` makes B $=$ 0AH ($10$ in decimal). `MVI A, 05H` makes A $=$ 05H."
         },
         {
-          "title": "Roles",
-          "body": "A holds the byte being searched for and B is the loop counter (10 locations)."
+          "title": "Check that nothing changes them before the call",
+          "body": "`LXI H, 1C40H` changes only H and L, so A and B still hold these values when SUB starts."
+        },
+        {
+          "title": "What they are for",
+          "body": "A is the value being searched for and B is the number of memory locations to check."
         }
       ],
       "answer": {
@@ -4011,12 +4199,20 @@
       ],
       "steps": [
         {
-          "title": "Match case",
-          "body": "If $M[1C40H+k]=05H$ for the first time at $k$ ($0\\le k\\le9$), `CMP M` sets Z and `RZ` returns before `INX H`. So $HL = 1C40H + k$, the address of the first 05H."
+          "title": "What the program does",
+          "body": "It looks for $05$H in ten places, starting at $1C40$H. HL is the address of the place that is looked at."
         },
         {
-          "title": "No-match case",
-          "body": "Each failed pass does `INX H`. After 10 passes $B=0$, `JNZ` falls through to `RET` and\n$$HL = 1C40H + 0AH = 1C4AH.$$"
+          "title": "Found",
+          "body": "`RZ` returns at once, before `INX H`. HL holds the address of the **first** $05$H."
+        },
+        {
+          "title": "Not found",
+          "body": "HL is raised after each of the $10$ tries: $1C40\\text{H} + 0A\\text{H} = 1C4A$H."
+        },
+        {
+          "title": "Answer",
+          "body": "The address of the first $05$H, or $1C4A$H if there is none."
         }
       ],
       "answer": {
@@ -4036,12 +4232,20 @@
       ],
       "steps": [
         {
-          "title": "Parity bit",
-          "body": "Data `0110101` has $0+1+1+0+1+0+1 = 4$ ones (even). For odd parity the parity bit must be **1** (total 5)."
+          "title": "Order of a character",
+          "body": "Start bit, data bits, parity bit, stop bit."
         },
         {
-          "title": "Assemble the frame",
-          "body": "| start | data (7) | parity | stop |\n|---|---|---|---|\n| 0 | 0110101 | 1 | 1 |\n\nBit stream: **0 0110101 1 1** — 10 bits per character."
+          "title": "Start and stop",
+          "body": "The line is at $1$ when idle. The start bit is $0$, so that the receiver notices it. The stop bit is $1$."
+        },
+        {
+          "title": "Parity",
+          "body": "`0110101` has four ones. Odd parity needs an odd total, so the parity bit is $1$."
+        },
+        {
+          "title": "Put together",
+          "body": "`0 0110101 1 1`, which is $10$ bits. (The data bits are written in the order given in the question.)"
         }
       ],
       "answer": {
@@ -4091,12 +4295,16 @@
       ],
       "steps": [
         {
-          "title": "Resolution",
-          "body": "Width $= 80 \\times 9 = 720$ pixels; height $= 25 \\times 12 = 300$ pixels."
+          "title": "Size of the screen in pixels",
+          "body": "Width: $80$ characters $\\times\\ 9 = 720$ pixels. Height: $25$ lines $\\times\\ 12 = 300$ pixels."
         },
         {
-          "title": "Buffer size",
-          "body": "$$720 \\times 300 \\times 1\\ \\text{bit} = 216000\\ \\text{bits} = \\frac{216000}{8} = 27000\\ \\text{bytes} \\approx 26.4\\ \\text{KB}$$"
+          "title": "Bits needed",
+          "body": "One bit for each pixel: $720 \\times 300 = 216000$ bits."
+        },
+        {
+          "title": "In bytes",
+          "body": "$216000 / 8 = 27000$ bytes, about $26.4$ KB."
         }
       ],
       "answer": {
@@ -4607,11 +4815,19 @@
       "steps": [
         {
           "title": "Complete the square",
-          "body": "$$2x^2 - 4x + 3 = 2(x^2 - 2x) + 3 = 2(x-1)^2 - 2 + 3 = 2(x-1)^2 + 1$$"
+          "body": "$$2x^2 - 4x + 3 = 2(x - 1)^2 + 1$$ (Multiply out to check: $2x^2 - 4x + 2 + 1$.)"
         },
         {
-          "title": "Minimum",
-          "body": "$2(x-1)^2 \\ge 0$, with equality at $x = 1$, so the minimum value is **1**. (Check: $f'(x) = 4x - 4 = 0 \\Rightarrow x=1$, $f''=4>0$.)"
+          "title": "Use the square",
+          "body": "$2(x - 1)^2$ is never negative and is $0$ at $x = 1$."
+        },
+        {
+          "title": "Answer",
+          "body": "The minimum value is **1**, at $x = 1$."
+        },
+        {
+          "title": "Check with calculus",
+          "body": "$f'(x) = 4x - 4 = 0$ gives $x = 1$, and $f'' = 4 > 0$, a minimum."
         }
       ],
       "answer": {
@@ -4631,12 +4847,24 @@
       ],
       "steps": [
         {
-          "title": "Inclusion–exclusion",
-          "body": "$|A_2|=360$, $|A_3|=240$, $|A_5|=144$; $|A_6|=120$, $|A_{10}|=72$, $|A_{15}|=48$; $|A_{30}|=24$.\n$$|A_2\\cup A_3\\cup A_5| = 360+240+144-120-72-48+24 = 528$$"
+          "title": "Count the multiples",
+          "body": "Of $2$: $360$. Of $3$: $240$. Of $5$: $144$."
         },
         {
-          "title": "Complement",
-          "body": "$$720 - 528 = 192$$\nCheck: $720\\cdot\\tfrac12\\cdot\\tfrac23\\cdot\\tfrac45 = 192$."
+          "title": "Those counted twice",
+          "body": "Of $6$: $120$. Of $10$: $72$. Of $15$: $48$. And of $30$: $24$."
+        },
+        {
+          "title": "Inclusion–exclusion",
+          "body": "$360 + 240 + 144 - 120 - 72 - 48 + 24 = 528$ numbers are divisible by at least one."
+        },
+        {
+          "title": "Subtract",
+          "body": "$720 - 528 = 192$."
+        },
+        {
+          "title": "Check",
+          "body": "$720 \\times \\frac12 \\times \\frac23 \\times \\frac45 = 192$."
         }
       ],
       "answer": {
@@ -4687,12 +4915,20 @@
       ],
       "steps": [
         {
-          "title": "B is mandatory",
-          "body": "No FD derives $B$, so every key contains $B$. $B^+ = \\{B\\}$ alone is not a key."
+          "title": "What every key must contain",
+          "body": "$B$ is not on the right side of any dependency, so nothing can give it. Every key contains $B$."
         },
         {
-          "title": "Two-attribute keys",
-          "body": "$(AB)^+$: $AB\\to C$ gives $\\{A,B,C\\}$ ✓. $(BC)^+$: $C\\to A$ gives $\\{A,B,C\\}$ ✓. Both are minimal because $A^+ = \\{A\\}$, $B^+=\\{B\\}$, $C^+ = \\{A,C\\}$."
+          "title": "B alone",
+          "body": "$B^+ = \\{B\\}$: not a key."
+        },
+        {
+          "title": "B with one more",
+          "body": "$AB$ gives $C$, so it is a key. $BC$ gives $A$ (from $C \\to A$), so it is a key too."
+        },
+        {
+          "title": "Answer",
+          "body": "$AB$ and $BC$. Both are minimal, because none of $A$, $B$, $C$ alone gives everything."
         }
       ],
       "answer": {
@@ -4741,12 +4977,20 @@
       ],
       "steps": [
         {
-          "title": "Books of the publisher",
-          "body": "$\\sigma_{\\text{PNAME}='\\text{TECHNICAL PUBLISHERS}'}(\\text{BOOK})$"
+          "title": "Books of this publisher",
+          "body": "$\\sigma_{PNAME = '\\text{TECHNICAL PUBLISHERS}'}(BOOK)$"
         },
         {
-          "title": "Join and project",
-          "body": "$$\\pi_{\\text{ANAME, INSTITUTION, ACITY, AGE}}\\big(\\text{AUTHOR} \\bowtie \\sigma_{\\text{PNAME}='\\text{TECHNICAL PUBLISHERS}'}(\\text{BOOK})\\big)$$\nThe join is on the common attribute ANAME; projection removes TITLE and PNAME and duplicate rows."
+          "title": "Their authors",
+          "body": "Join with AUTHOR. The common attribute is ANAME."
+        },
+        {
+          "title": "Only the attributes of the author",
+          "body": "$$\\pi_{ANAME,\\,INSTITUTION,\\,ACITY,\\,AGE}\\big(AUTHOR \\bowtie \\sigma_{PNAME = '\\text{TECHNICAL PUBLISHERS}'}(BOOK)\\big)$$"
+        },
+        {
+          "title": "Remark",
+          "body": "PUBLISHER is not needed, because BOOK already has the name of the publisher."
         }
       ],
       "answer": {
@@ -4767,12 +5011,20 @@
       ],
       "steps": [
         {
-          "title": "Madras publishers",
-          "body": "$\\sigma_{\\text{PCITY}='\\text{Madras}'}(\\text{PUBLISHER})$"
+          "title": "Publishers in Madras",
+          "body": "Choose these rows: $\\sigma_{\\text{PCITY}='\\text{Madras}'}(\\text{PUBLISHER})$."
         },
         {
-          "title": "Join and project",
-          "body": "$$\\pi_{\\text{ANAME}}\\big(\\text{BOOK} \\bowtie \\sigma_{\\text{PCITY}='\\text{Madras}'}(\\text{PUBLISHER})\\big)$$\nThe join is on PNAME; projection keeps each author once."
+          "title": "Their books",
+          "body": "Join with BOOK. The common attribute is PNAME, so each book meets its own publisher."
+        },
+        {
+          "title": "Names of the authors",
+          "body": "Keep only ANAME: $$\\pi_{\\text{ANAME}}\\big(\\text{BOOK} \\bowtie \\sigma_{\\text{PCITY}='\\text{Madras}'}(\\text{PUBLISHER})\\big)$$"
+        },
+        {
+          "title": "Why AUTHOR is not needed",
+          "body": "BOOK already contains the author's name. The projection also removes repeated names."
         }
       ],
       "answer": {
