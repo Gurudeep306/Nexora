@@ -77,7 +77,7 @@ export function Option({ label, count, on, onToggle, radio }: { label: string; c
   )
 }
 
-export function ListGroup({ title, values, chosen, onToggle, top = 6, find, open }: { title: string; values: FacetValue[]; chosen: string[]; onToggle: (v: string) => void; top?: number; find?: string; open?: boolean }) {
+export function ListGroup({ title, values, chosen, onToggle, top = 6, find, open, bare }: { title: string; values: FacetValue[]; chosen: string[]; onToggle: (v: string) => void; top?: number; find?: string; open?: boolean; bare?: boolean }) {
   const [all, setAll] = useState(false)
   const [q, setQ] = useState('')
   const shown = useMemo(() => {
@@ -89,21 +89,29 @@ export function ListGroup({ title, values, chosen, onToggle, top = 6, find, open
     return [...picked, ...(all || q ? rest : rest.slice(0, Math.max(0, top - picked.length)))]
   }, [values, chosen, all, q, top])
   if (!values.length && !chosen.length) return null
-  return (
-    <Group title={title} count={chosen.length} open={open}>
-      {find && values.length > top && (all || q) && (
+  const body = (
+    <>
+      {find && values.length > top && (
         <input className="jf-find" type="search" value={q} onChange={(e) => setQ(e.target.value)} placeholder={find} aria-label={find} />
       )}
       <div role="group" aria-label={title}>
         {shown.map((v) => (
           <Option key={v.value} label={v.label} count={v.count} on={chosen.includes(v.value)} onToggle={() => onToggle(v.value)} />
         ))}
+        {!shown.length && <p className="jf-hint">Nothing called “{q.trim()}” here.</p>}
       </div>
       {values.length > top && !q && (
         <button type="button" className="jf-more" onClick={() => setAll((v) => !v)}>
           {all ? 'Show fewer' : `Show all ${values.length}`}
         </button>
       )}
+    </>
+  )
+  // Inside a pill's own panel the pill already names it: no second, folding heading.
+  if (bare) return body
+  return (
+    <Group title={title} count={chosen.length} open={open}>
+      {body}
     </Group>
   )
 }

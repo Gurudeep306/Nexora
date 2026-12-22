@@ -60,8 +60,8 @@ export function FocusTimer() {
       const ended = finishIfDue()
       if (!ended) return
       if (readSound()) chime()
-      if (ended === 'focus') toast.success('Focus block done', 'Take a short break. The break timer has started.')
-      else toast.info('Break over', 'Start the next focus block when you are ready.')
+      if (ended === 'focus') toast.done('Focus block done', 'Take a short break. The break timer has started.')
+      else toast.done('Break over', 'Start the next focus block when you are ready.')
     }, 500)
     return () => window.clearInterval(id)
   }, [running, toast])

@@ -39,7 +39,7 @@ export function SiteMapInk() {
   const { data, error, refetch, setData } = useApi(() => api.get<Data>('/api/admin/sitemap'), [])
   const [q, setQ] = useState(params.get('q') ?? '')
   const changed = params.get('show') === 'changed'
-  const [folded, setFolded] = useState<Set<string>>(new Set())
+  const [chosen, setFolded] = useState<Set<string> | null>(null)
   const [rowState, setRowState] = useState<{ id: string; kind: 'saved' | 'error'; text: string } | null>(null)
   const [busy, setBusy] = useState<string | null>(null)
   const [focusIdx, setFocusIdx] = useState(0)
@@ -66,13 +66,18 @@ export function SiteMapInk() {
   const parts = useMemo(() => data?.parts ?? [], [data])
   const byId = useMemo(() => new Map(parts.map((p) => [p.id, p])), [parts])
   const keep = useMemo(() => keepSet(parts, { q: params.get('q') ?? '', changed }), [parts, params, changed])
+  const withKids = useMemo(() => {
+    const parents = new Set(parts.map((p) => p.parent))
+    return parts.filter((p) => parents.has(p.id)).map((p) => p.id)
+  }, [parts])
+  // Opens folded, so the page is a short list; a search opens what it finds.
+  const folded = useMemo(() => chosen ?? new Set(withKids), [chosen, withKids])
   const rows = useMemo(() => visibleRows(parts, { folded, keep }), [parts, folded, keep])
-  const withKids = useMemo(() => parts.filter((p) => parts.some((c) => c.parent === p.id)).map((p) => p.id), [parts])
   const notEveryone = parts.filter((p) => p.mode !== 'visible').length
 
   const toggle = (id: string, open?: boolean) =>
     setFolded((s) => {
-      const n = new Set(s)
+      const n = new Set(s ?? withKids)
       const isOpen = !n.has(id)
       if (open === undefined ? isOpen : !open) n.add(id)
       else n.delete(id)
@@ -186,134 +191,136 @@ export function SiteMapInk() {
           {q.trim() ? `No part matches “${q.trim()}”.` : 'Every part is open to everyone.'}
         </p>
       ) : (
-        <table className="smi-table" role="treegrid" aria-label="Site map">
-          <thead>
-            <tr>
-              <th scope="col">Part</th>
-              <th scope="col" className="smi-c-who">
-                Who sees it
-              </th>
-              <th scope="col" className="smi-c-more">
-                <span className="sr-only">More</span>
-              </th>
-            </tr>
-          </thead>
-          <tbody>
-            {rows.map((r, i) => {
-              const p = r.part
-              const parent = p.parent ? (byId.get(p.parent) ?? null) : null
-              const modes = p.adminSection ? ADMIN_MODES : MODES
-              const value: Mode = p.adminSection ? (p.mode === 'hidden' ? 'hidden' : 'visible') : p.effective
-              const reasons = modes.map((m) => (p.adminSection ? null : shutReason(m.value, parent))).filter(Boolean) as string[]
-              const pages = readablePaths(p.pages)
-              const st = rowState?.id === p.id ? rowState : null
-              return [
-                r.areaStart && (
-                  <tr key={`area-${r.area}`} className="smi-area" aria-hidden="true">
-                    <td colSpan={3}>{r.area}</td>
-                  </tr>
-                ),
-                <tr
-                  key={p.id}
-                  ref={(el) => {
-                    rowRefs.current[i] = el
-                  }}
-                  className="smi-row"
-                  data-open={p.mode !== 'visible' || undefined}
-                  role="row"
-                  aria-level={r.level}
-                  aria-expanded={r.hasKids ? r.expanded : undefined}
-                  tabIndex={focusIdx === i ? 0 : -1}
-                  onFocus={(e) => e.target === e.currentTarget && setFocusIdx(i)}
-                  onKeyDown={(e) => onKey(e, i)}
-                >
-                  <td role="gridcell">
-                    <span className="smi-name" style={{ paddingInlineStart: `calc(${r.level - 1} * 1.25rem)` }}>
-                      {r.hasKids ? (
-                        <button type="button" className="smi-twist" tabIndex={-1} aria-label={`${r.expanded ? 'Close' : 'Open'} ${p.label}`} onClick={() => toggle(p.id)}>
-                          <Icon icon={r.expanded ? ChevronDown : ChevronRight} size={16} />
-                        </button>
-                      ) : (
-                        <span className="smi-twist" aria-hidden="true" />
+        <div className="aci-card aci-tablecard">
+          <table className="smi-table" role="treegrid" aria-label="Site map">
+            <thead>
+              <tr>
+                <th scope="col">Part</th>
+                <th scope="col" className="smi-c-who">
+                  Who sees it
+                </th>
+                <th scope="col" className="smi-c-more">
+                  <span className="sr-only">More</span>
+                </th>
+              </tr>
+            </thead>
+            <tbody>
+              {rows.map((r, i) => {
+                const p = r.part
+                const parent = p.parent ? (byId.get(p.parent) ?? null) : null
+                const modes = p.adminSection ? ADMIN_MODES : MODES
+                const value: Mode = p.adminSection ? (p.mode === 'hidden' ? 'hidden' : 'visible') : p.effective
+                const reasons = modes.map((m) => (p.adminSection ? null : shutReason(m.value, parent))).filter(Boolean) as string[]
+                const pages = readablePaths(p.pages)
+                const st = rowState?.id === p.id ? rowState : null
+                return [
+                  r.areaStart && (
+                    <tr key={`area-${r.area}`} className="smi-area" aria-hidden="true">
+                      <td colSpan={3}>{r.area}</td>
+                    </tr>
+                  ),
+                  <tr
+                    key={p.id}
+                    ref={(el) => {
+                      rowRefs.current[i] = el
+                    }}
+                    className="smi-row"
+                    data-open={p.mode !== 'visible' || undefined}
+                    role="row"
+                    aria-level={r.level}
+                    aria-expanded={r.hasKids ? r.expanded : undefined}
+                    tabIndex={focusIdx === i ? 0 : -1}
+                    onFocus={(e) => e.target === e.currentTarget && setFocusIdx(i)}
+                    onKeyDown={(e) => onKey(e, i)}
+                  >
+                    <td role="gridcell">
+                      <span className="smi-name" style={{ paddingInlineStart: `calc(${r.level - 1} * 1.25rem)` }}>
+                        {r.hasKids ? (
+                          <button type="button" className="smi-twist" tabIndex={-1} aria-label={`${r.expanded ? 'Close' : 'Open'} ${p.label}`} onClick={() => toggle(p.id)}>
+                            <Icon icon={r.expanded ? ChevronDown : ChevronRight} size={16} />
+                          </button>
+                        ) : (
+                          <span className="smi-twist" aria-hidden="true" />
+                        )}
+                        <span className="smi-name-text">
+                          <span className="smi-label">{p.label}</span>
+                          <code className="smi-path">{pages ?? 'No pages · works behind the scenes'}</code>
+                          {p.note && <span className="smi-note">{p.note}</span>}
+                        </span>
+                      </span>
+                    </td>
+                    <td role="gridcell" className="smi-c-who">
+                      <span className="smi-state">{stateText(p, parent)}</span>
+                      {!p.core && (
+                        <span className="smi-control">
+                          <Segmented
+                            label={`Who sees ${p.label}`}
+                            value={value}
+                            onValueChange={(v) => void choose(p, v)}
+                            options={modes.map((m) => ({ value: m.value, label: m.label, disabled: busy === p.id || (!p.adminSection && !!shutReason(m.value, parent)) }))}
+                            size="sm"
+                          />
+                          {reasons.length > 0 && <span className="smi-reason">{reasons[0]}</span>}
+                        </span>
                       )}
-                      <span className="smi-name-text">
-                        <span className="smi-label">{p.label}</span>
-                        <code className="smi-path">{pages ?? 'No pages · works behind the scenes'}</code>
-                        {p.note && <span className="smi-note">{p.note}</span>}
-                      </span>
-                    </span>
-                  </td>
-                  <td role="gridcell" className="smi-c-who">
-                    <span className="smi-state">{stateText(p, parent)}</span>
-                    {!p.core && (
-                      <span className="smi-control">
-                        <Segmented
-                          label={`Who sees ${p.label}`}
-                          value={value}
-                          onValueChange={(v) => void choose(p, v)}
-                          options={modes.map((m) => ({ value: m.value, label: m.label, disabled: busy === p.id || (!p.adminSection && !!shutReason(m.value, parent)) }))}
-                          size="sm"
-                        />
-                        {reasons.length > 0 && <span className="smi-reason">{reasons[0]}</span>}
-                      </span>
-                    )}
-                    {st && (
-                      <span className={st.kind === 'error' ? 'smi-error' : 'smi-saved'} role={st.kind === 'error' ? 'alert' : 'status'}>
-                        {st.text}
-                        {st.kind === 'error' && (
-                          <>
-                            {' '}
-                            <button type="button" className="smi-link" onClick={() => setRowState(null)}>
-                              Dismiss
-                            </button>
-                          </>
-                        )}
-                      </span>
-                    )}
-                  </td>
-                  <td role="gridcell" className="smi-c-more">
-                    <DropdownMenu>
-                      <DropdownMenuTrigger render={<Button variant="ghost" size="icon-sm" aria-label={`More for ${p.label}`} />}>
-                        <Icon icon={Ellipsis} size={16} />
-                      </DropdownMenuTrigger>
-                      <DropdownMenuContent align="end">
-                        {p.href && (
-                          <>
-                            <DropdownMenuItem render={<Link to={p.href} />}>Open the page</DropdownMenuItem>
-                            <DropdownMenuSeparator />
-                          </>
-                        )}
-                        {p.files.length > 0 && (
-                          <DropdownMenuGroup>
-                            <DropdownMenuLabel>Open code on GitHub</DropdownMenuLabel>
-                            {p.files.map((f) => (
-                              <DropdownMenuItem key={f.path} render={<a href={f.url} target="_blank" rel="noreferrer" />}>
-                                {f.path}
-                                {f.kind === 'folder' && f.files != null ? ` · ${f.files} files` : ''}
-                                {!f.exists ? ' · not on this server' : ''} ↗
-                              </DropdownMenuItem>
-                            ))}
-                          </DropdownMenuGroup>
-                        )}
-                        {pages && (
-                          <>
-                            {p.files.length > 0 && <DropdownMenuSeparator />}
-                            <DropdownMenuItem onClick={() => void navigator.clipboard?.writeText(pages)}>Copy path</DropdownMenuItem>
-                          </>
-                        )}
-                        {!pages && !p.href && p.files.length === 0 && (
-                          <DropdownMenuGroup>
-                            <DropdownMenuLabel>No pages or code listed</DropdownMenuLabel>
-                          </DropdownMenuGroup>
-                        )}
-                      </DropdownMenuContent>
-                    </DropdownMenu>
-                  </td>
-                </tr>,
-              ]
-            })}
-          </tbody>
-        </table>
+                      {st && (
+                        <span className={st.kind === 'error' ? 'smi-error' : 'smi-saved'} role={st.kind === 'error' ? 'alert' : 'status'}>
+                          {st.text}
+                          {st.kind === 'error' && (
+                            <>
+                              {' '}
+                              <button type="button" className="smi-link" onClick={() => setRowState(null)}>
+                                Dismiss
+                              </button>
+                            </>
+                          )}
+                        </span>
+                      )}
+                    </td>
+                    <td role="gridcell" className="smi-c-more">
+                      <DropdownMenu>
+                        <DropdownMenuTrigger render={<Button variant="ghost" size="icon-sm" aria-label={`More for ${p.label}`} />}>
+                          <Icon icon={Ellipsis} size={16} />
+                        </DropdownMenuTrigger>
+                        <DropdownMenuContent align="end">
+                          {p.href && (
+                            <>
+                              <DropdownMenuItem render={<Link to={p.href} />}>Open the page</DropdownMenuItem>
+                              <DropdownMenuSeparator />
+                            </>
+                          )}
+                          {p.files.length > 0 && (
+                            <DropdownMenuGroup>
+                              <DropdownMenuLabel>Open code on GitHub</DropdownMenuLabel>
+                              {p.files.map((f) => (
+                                <DropdownMenuItem key={f.path} render={<a href={f.url} target="_blank" rel="noreferrer" />}>
+                                  {f.path}
+                                  {f.kind === 'folder' && f.files != null ? ` · ${f.files} files` : ''}
+                                  {!f.exists ? ' · not on this server' : ''} ↗
+                                </DropdownMenuItem>
+                              ))}
+                            </DropdownMenuGroup>
+                          )}
+                          {pages && (
+                            <>
+                              {p.files.length > 0 && <DropdownMenuSeparator />}
+                              <DropdownMenuItem onClick={() => void navigator.clipboard?.writeText(pages)}>Copy path</DropdownMenuItem>
+                            </>
+                          )}
+                          {!pages && !p.href && p.files.length === 0 && (
+                            <DropdownMenuGroup>
+                              <DropdownMenuLabel>No pages or code listed</DropdownMenuLabel>
+                            </DropdownMenuGroup>
+                          )}
+                        </DropdownMenuContent>
+                      </DropdownMenu>
+                    </td>
+                  </tr>,
+                ]
+              })}
+            </tbody>
+          </table>
+        </div>
       )}
       <p className="smi-quiet">{notEveryone ? `${notEveryone} ${notEveryone === 1 ? 'part is' : 'parts are'} not open to everyone.` : 'Everything is open to everyone.'} Shown as {Object.values(WORD).join(', ').toLowerCase()}.</p>
     </div>

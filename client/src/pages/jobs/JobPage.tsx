@@ -13,16 +13,21 @@ import { BoxSkeleton, TextSkeleton } from '@/components/page/Skeletons'
 import { ShareSheet } from '@/components/share/ShareSheet'
 import { Dialog, DialogBody, DialogContent, DialogDescription, DialogHeader, DialogTitle } from '@/components/sc/dialog'
 import { Button } from '@/components/sc/button'
+import { getShell } from '@/components/shell/shellStore'
+import { isTyping } from '@/components/shell/keys/keymap'
 import { useCrumbs } from '@/components/shell/crumbsStore'
 import { useViewport } from '@/components/shell/useViewport'
 import { useApi } from '@/hooks/useApi'
 import { useSite } from '@/context/SiteContext'
-import { Pencil, Send } from '@/components/icon/lucide'
-import { ApplyButton, ApplyPanel, Description, Hero, Highlights, TrustLine, Versions } from './JobBody'
-import { JobRow } from './parts'
+import { Bookmark, BookmarkCheck, ChevronLeft, ChevronRight, Pencil, Send } from '@/components/icon/lucide'
+import { ApplyButton, ApplyPanel, Description, Hero, Highlights, SkillsMatch, TrustLine, Versions } from './JobBody'
+import { CompanyLogo, JobRow, placeWords } from './parts'
 import { jobsApi } from './jobsApi'
 import { useTracker } from './useTracker'
-import { companyHref, jobHref, type JobDetail } from './jobsData'
+import { useJobsMe } from './useJobsMe'
+import { cardOf, getTrail, markSeen, prefetchOpening, startApplying } from './device'
+import { AppliedPrompt } from './AppliedPrompt'
+import { companyHref, jobHref, known, type JobDetail, type JobSkill } from './jobsData'
 import { StaffAssistant } from './StaffAssistant'
 import './jobs.css'
 
@@ -67,6 +72,7 @@ export default function JobPage() {
   const id = Number(slug.split('-')[0]) || 0
   const d = useApi(() => jobsApi.opening(id), [id], { cacheKey: `jobs:opening:${id}` })
   const tracker = useTracker()
+  const me = useJobsMe()
   const site = useSite()
   const navigate = useNavigate()
   const vp = useViewport()
@@ -85,7 +91,28 @@ export default function JobPage() {
   useEffect(() => {
     if (o) document.title = `${o.title} at ${d.data?.company?.name ?? ''} · Jobs · NexoraGuru`
   }, [o, d.data])
+  useEffect(() => {
+    if (o && d.data?.company) markSeen({ id: o.id, title: o.title, company: { id: d.data.company.id, name: d.data.company.name } })
+  }, [o, d.data])
 
+  // The list you came from: step through it without going back (j and k).
+  const trail = getTrail()
+  const place = trail ? trail.items.findIndex((x) => x.id === id) : -1
+  const prev = place > 0 ? trail!.items[place - 1] : null
+  const next = place >= 0 ? trail!.items[place + 1] ?? null : null
+  useEffect(() => {
+    if (next) prefetchOpening(next.id)
+    const onKey = (e: KeyboardEvent) => {
+      if (e.defaultPrevented || e.metaKey || e.ctrlKey || e.altKey || e.shiftKey) return
+      if (isTyping(e.target) || !getShell().account.singleKeys || document.querySelector('[role="dialog"]')) return
+      const to = e.key === 'j' ? next : e.key === 'k' ? prev : null
+      if (!to) return
+      e.preventDefault()
+      navigate(jobHref(to.id, to.title), { replace: true })
+    }
+    window.addEventListener('keydown', onKey)
+    return () => window.removeEventListener('keydown', onKey)
+  }, [next, prev, navigate])
 
   if (d.error && !d.data) {
     const gone = /not found/i.test(d.error)
@@ -103,25 +130,71 @@ export default function JobPage() {
       </div>
     )
   }
+  const steps = place >= 0 && (prev || next) && (
+    <nav className="jo-steps" aria-label="Openings in your list">
+      <Link className="jo-back" to={trail!.to}>
+        Back to the list
+      </Link>
+      <span>
+        {place + 1} of {trail!.total}
+      </span>
+      {prev ? (
+        <Link className="jb-icon-btn" replace to={jobHref(prev.id, prev.title)} aria-label={`Previous: ${prev.title}`} title="Previous (k)">
+          <ChevronLeft aria-hidden="true" />
+        </Link>
+      ) : (
+        <span className="jb-icon-btn is-off" aria-hidden="true">
+          <ChevronLeft />
+        </span>
+      )}
+      {next ? (
+        <Link className="jb-icon-btn" replace to={jobHref(next.id, next.title)} aria-label={`Next: ${next.title}`} title="Next (j)">
+          <ChevronRight aria-hidden="true" />
+        </Link>
+      ) : (
+        <span className="jb-icon-btn is-off" aria-hidden="true">
+          <ChevronRight />
+        </span>
+      )}
+    </nav>
+  )
+
   if (!d.data || !o) {
+    // From a list the heading is known already: only the description loads.
+    const card = cardOf(id)
     return (
-      <div className="jbx jb-page" aria-busy="true">
-        <div className="jb-page-grid">
-          <div className="jb-page-main">
-            <BoxSkeleton className="h-28" />
-            <TextSkeleton lines={10} className="pt-6" />
-          </div>
-        </div>
+      <div className="jbx jo" aria-busy="true">
+        {steps}
+        {card ? (
+          <header className="jo-hero">
+            <CompanyLogo id={card.company.id} name={card.company.name} size="lg" />
+            <div className="jo-hero-text">
+              <span className="jo-co">{card.company.name}</span>
+              <h1 className="jo-title">{card.title}</h1>
+              <p className="jo-line">
+                <span>{placeWords(card)}</span>
+              </p>
+            </div>
+          </header>
+        ) : (
+          <BoxSkeleton className="h-28" />
+        )}
+        <BoxSkeleton className="h-20" />
+        <TextSkeleton lines={10} />
       </div>
     )
   }
 
   const canEdit = site.can('jobs.manage')
   const saved = tracker.states[o.id] ?? null
+  const signIn = () => navigate(`/auth?next=${encodeURIComponent(jobHref(o.id, o.title))}`)
   const toggleSave = () => {
-    if (!tracker.signedIn) return navigate(`/login?next=${encodeURIComponent(jobHref(o.id, o.title))}`)
+    if (!tracker.signedIn) return signIn()
     void tracker.set(o.id, saved ? null : 'saved').catch(() => {})
   }
+  const markApplied = () => (tracker.signedIn ? void tracker.set(o.id, 'applied').catch(() => {}) : signIn())
+  const toggleSkill = (s: JobSkill) => void me.setSkills(me.mine.has(s.name) ? me.skills.filter((x) => x.id !== s.id) : [...me.skills, { id: s.id, name: s.name }]).catch(() => {})
+  const onApply = () => startApplying({ id: o.id, title: o.title, company: d.data!.company?.name ?? '' })
   // Under 1024 px the panel follows the description, so Apply stays fixed at the bottom instead.
   const docked = !wide && o.status === 'open'
   const others = d.data.similar.filter((s) => s.company.id === d.data!.company?.id)
@@ -131,6 +204,7 @@ export default function JobPage() {
     <div className="jbx jo" data-vp={vp} data-docked={docked || undefined} data-closed={o.status === 'closed' || undefined}>
       <script type="application/ld+json" dangerouslySetInnerHTML={{ __html: jsonLd(d.data) }} />
       <StaffAssistant context={{ id: o.id, title: o.title, company: d.data.company?.name ?? '' }} />
+      {steps}
       <Hero data={d.data} />
       <Highlights data={d.data} />
       <div className="jo-grid">
@@ -149,7 +223,8 @@ export default function JobPage() {
               <span>Staff only.</span>
             </p>
           )}
-          <Description data={d.data} />
+          <SkillsMatch skills={o.skills} mine={me.mine} signedIn={me.signedIn} onToggle={toggleSkill} />
+          <Description key={o.id} data={d.data} />
           {o.appliedCount != null && <p className="jo-note">{o.appliedCount} Nexora students marked this as applied.</p>}
           <Versions data={d.data} />
           {others.length > 0 && (
@@ -159,7 +234,7 @@ export default function JobPage() {
               </h2>
               <div className="jb-items">
                 {others.map((s) => (
-                  <JobRow key={s.id} job={s} saved={!!tracker.states[s.id]} hideCompany />
+                  <JobRow key={s.id} job={s} track={tracker.states[s.id]} match={known(s.skills, me.mine)} hideCompany />
                 ))}
               </div>
               {d.data.company && (
@@ -176,23 +251,26 @@ export default function JobPage() {
               </h2>
               <div className="jb-items">
                 {alike.map((s) => (
-                  <JobRow key={s.id} job={s} saved={!!tracker.states[s.id]} />
+                  <JobRow key={s.id} job={s} track={tracker.states[s.id]} match={known(s.skills, me.mine)} />
                 ))}
               </div>
             </section>
           )}
         </div>
-        <ApplyPanel data={d.data} track={saved} onSave={toggleSave} onShare={() => setShare(true)} onReport={() => setReport(true)} />
+        <ApplyPanel data={d.data} track={saved} onSave={toggleSave} onShare={() => setShare(true)} onReport={() => setReport(true)} onApply={onApply} onApplied={markApplied} />
       </div>
 
       {docked && (
         <div className="jo-dock">
-          <ApplyButton url={o.applyUrl} company={d.data.company?.name} block />
+          <button type="button" className="jo-act is-icon" data-on={saved || undefined} aria-pressed={!!saved} disabled={!!saved && saved !== 'saved'} onClick={toggleSave} aria-label={saved ? 'Saved' : 'Save'}>
+            {saved ? <BookmarkCheck aria-hidden="true" /> : <Bookmark aria-hidden="true" />}
+          </button>
+          <ApplyButton url={o.applyUrl} company={d.data.company?.name} block onApply={onApply} />
         </div>
       )}
 
       <Dialog open={share} onOpenChange={setShare}>
-        <DialogContent>
+        <DialogContent data-area="career">
           <DialogHeader>
             <DialogTitle>Share this opening</DialogTitle>
           </DialogHeader>
@@ -201,6 +279,7 @@ export default function JobPage() {
           </DialogBody>
         </DialogContent>
       </Dialog>
+      <AppliedPrompt />
       <ReportDialog id={o.id} open={report} onOpenChange={setReport} signedIn={tracker.signedIn} />
       {canEdit && tg && (
         <Suspense fallback={null}>
@@ -226,7 +305,7 @@ function ReportDialog({ id, open, onOpenChange, signedIn }: { id: number; open: 
   }
   return (
     <Dialog open={open} onOpenChange={(v) => { onOpenChange(v); if (!v) setState('idle') }}>
-      <DialogContent>
+      <DialogContent data-area="career">
         <DialogHeader>
           <DialogTitle>Report a problem</DialogTitle>
           <DialogDescription>Staff check every report and fix or remove the opening.</DialogDescription>

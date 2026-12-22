@@ -25,6 +25,7 @@ const PRIORITY = new Set([
   "invite_solve",
   "invite_solved",
   "reminder",
+  "job_alert",
 ]);
 const VIEWS = new Set(["priority", "all", "snoozed", "cleared"]);
 

@@ -77,7 +77,7 @@ function Card({ it }: { it: Item }) {
               <span style={{ inlineSize: `${Math.max(p ? 3 : 0, p)}%` }} />
             </span>
             <span className="msi-meta tnum">
-              {nf(it.progress)} of {nf(it.target)} · {nf(it.remaining)} more to go
+              {it.progress > 0 ? `${nf(it.progress)} of ${nf(it.target)} · ${nf(it.remaining)} more to go` : it.target === 1 ? 'Not started' : `${nf(it.target)} to go`}
             </span>
           </>
         )}

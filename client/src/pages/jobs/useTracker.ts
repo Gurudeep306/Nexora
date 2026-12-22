@@ -53,14 +53,14 @@ export function useTracker() {
     },
     () => states,
   )
-  const set = useCallback(async (id: number, state: TrackState | null) => {
+  const set = useCallback(async (id: number, state: TrackState | null, extra?: Parameters<typeof jobsApi.track>[2]) => {
     const before = states[id]
     states = { ...states }
     if (state) states[id] = state
     else delete states[id]
     emit()
     try {
-      if (state) await jobsApi.track(id, state)
+      if (state) await jobsApi.track(id, state, extra)
       else await jobsApi.untrack(id)
     } catch (e) {
       states = { ...states }

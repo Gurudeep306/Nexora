@@ -67,6 +67,36 @@ export interface JobSection {
   html: string
 }
 
+export interface JobSkill {
+  id: string
+  name: string
+  group: string
+  quote: string
+  /** Where Nexora teaches it (content/jobs/skill-learn.json), when it does. */
+  learn?: { label: string; to: string } | null
+}
+
+/** A search the member keeps: its filters as they stand in the address. */
+export interface SavedSearch {
+  id: number
+  name: string
+  query: string
+  alert: boolean
+  seenAt: string
+  createdAt: string
+  total: number
+  /** Openings first seen since the member last looked. */
+  fresh: number
+}
+export interface SkillRef {
+  id: string
+  name: string
+}
+export interface SkillList {
+  groups: Record<string, string>
+  skills: (SkillRef & { group: string })[]
+}
+
 export interface JobDetail {
   opening: {
     id: number
@@ -98,7 +128,7 @@ export interface JobDetail {
     cseReason?: string
     sections: JobSection[]
     html: string
-    skills: { id: string; name: string; group: string; quote: string }[]
+    skills: JobSkill[]
     version: number
     appliedCount: number | null
   }
@@ -137,6 +167,8 @@ export interface TrackerItem {
   createdAt: string
   updatedAt: string
   history: { state: TrackState; at: string }[]
+  /** The next step the member wrote down: a day ("2026-12-24") and what it is. */
+  next: { at: string | null; what: string | null } | null
   title: string
   company: { id: string; name: string; domain: string | null }
   status: 'open' | 'closed'
@@ -175,7 +207,7 @@ export interface JobStats {
 /* ── Filters in the address ─────────────────────────────────────────────── */
 
 export type Where = 'india' | 'world' | 'abroad'
-export type Sort = 'new' | 'pay' | 'closing' | 'exp' | 'relevance' | 'early'
+export type Sort = 'match' | 'new' | 'pay' | 'closing' | 'exp' | 'relevance' | 'early'
 
 export interface JobFilters {
   q: string
@@ -230,7 +262,7 @@ export function fromParams(p: URLSearchParams): JobFilters {
     closing: num(p.get('closing')),
     source: p.get('source') === 'own' ? 'own' : 'all',
     early: p.get('early') === '1',
-    sort: sort === 'new' || sort === 'early' || sort === 'pay' || sort === 'closing' || sort === 'exp' || sort === 'relevance' ? sort : '',
+    sort: sort === 'match' || sort === 'new' || sort === 'early' || sort === 'pay' || sort === 'closing' || sort === 'exp' || sort === 'relevance' ? sort : '',
   }
 }
 
@@ -290,6 +322,18 @@ export function tokens(f: JobFilters, facets?: Facets): { key: string; label: st
   if (f.source === 'own') out.push({ key: 'source', label: "Company's own site", clear: (g) => ({ ...g, source: 'all' }) })
   return out
 }
+
+/** A name for a search made from its own filters: "Internship, Pune, React". */
+export function searchName(f: JobFilters, facets?: Facets): string {
+  const parts = [f.q.trim() && `“${f.q.trim()}”`, f.early && 'Early career', ...tokens(f, facets).map((t) => t.label), f.where === 'abroad' && 'Abroad', f.where === 'world' && 'Everywhere'].filter(Boolean) as string[]
+  return (parts.slice(0, 4).join(', ') || 'All openings in India').slice(0, 60)
+}
+
+/** The skills a card asks for that the member knows. */
+export const known = (names: string[], mine: Set<string>): number => names.reduce((n, s) => n + (mine.has(s) ? 1 : 0), 0)
+
+/** Sentence case for a heading typed in capitals ("ADDITIONAL INFORMATION"); anything else unchanged. */
+export const calmHeading = (s: string): string => (s.length > 4 && s === s.toUpperCase() && /[A-Z]{4}/.test(s) ? s[0] + s.slice(1).toLowerCase() : s)
 
 /* ── Words ──────────────────────────────────────────────────────────────── */
 
@@ -362,4 +406,5 @@ export function hostOf(url: string | null | undefined): string {
   }
 }
 
-export const fmtCount = (n: number) => new Intl.NumberFormat('en-IN').format(n)
+const COUNT = new Intl.NumberFormat('en-IN')
+export const fmtCount = (n: number) => COUNT.format(n)
