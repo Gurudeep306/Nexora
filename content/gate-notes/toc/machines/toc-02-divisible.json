@@ -1,0 +1,19 @@
+{
+ "title": "Binary numbers divisible by n",
+ "hint": "Bits arrive from the left, the most significant first.",
+ "tabs": [
+  "build",
+  "run"
+ ],
+ "vary": true,
+ "tries": [
+  "110",
+  "1001",
+  "101",
+  "1111"
+ ],
+ "family": {
+  "kind": "divisible",
+  "n": 3
+ }
+}
