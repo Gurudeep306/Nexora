@@ -166,6 +166,7 @@ const g = new Array(2).fill([0, 0, 0]);
 g[0][0] = 7;
 for (const row of g) console.log(row.join(" "));
 `,
+      line: 1,
       kind: 'wrong',
       shows: '7 0 0\n7 0 0\n',
       why: '`fill` did not make two rows. It put two arrows to **one** row, so a change shows up twice.',
@@ -183,6 +184,7 @@ const rows = 3, cols = 4;
 const r = 2, c = 1;
 console.log(line[r * rows + c]);
 `,
+      line: 4,
       kind: 'wrong',
       shows: '8\n',
       why: 'To skip a row you skip its **width**: the number of columns. `r * rows` skips only 3 each time.',
@@ -205,6 +207,7 @@ for (let r = 0; r < g.length; r++) {
 }
 console.log(sum);
 `,
+      line: 4,
       kind: 'wrong',
       shows: '12\n',
       why: '`g.length` is the number of rows, 2. The columns need `g[r].length`, so column 2 was never seen.',
@@ -227,9 +230,9 @@ console.log(sum);
     turned: { before: 'const g = [[1, 2, 3], [4, 5, 6]];', lines: ['for (let c = 0; c < {{3|2}}; c++) {', '  for (let r = 0; r < {{2|1}}; r++) {', '    console.log({{g[r][c]|g[0][c]}});'], after: '  }\n}', out: '1\n4\n2\n5\n3\n6\n' },
   },
   makes: {
-    'col-sums': { starter: `${read}\n// your code here\n` },
-    reshape: { starter: 'const [width, ...xs] = require("fs").readFileSync(0, "utf8").trim().split(/\\s+/).map(Number);\n\n// your code here: process.stdout.write(x + " ") stays on the line\n' },
-    peak: { starter: `${read}\n// your code here\n` },
+    'col-sums': { idiom: '`g.reduce((t, row) => t + row[c], 0)` adds one column in one line.', starter: `${read}\n// your code here\n` },
+    reshape: { idiom: '`xs.slice(i, i + width).join(" ")` makes a whole row at once.', starter: 'const [width, ...xs] = require("fs").readFileSync(0, "utf8").trim().split(/\\s+/).map(Number);\n\n// your code here: process.stdout.write(x + " ") stays on the line\n' },
+    peak: { idiom: '`for (const [r, row] of g.entries())` gives the number and the row together.', starter: `${read}\n// your code here\n` },
   },
 }
 export default pack

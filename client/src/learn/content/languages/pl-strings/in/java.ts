@@ -219,6 +219,7 @@ System.out.println(n);                // @after
             System.out.println("not found");
         }
 `),
+      line: 4,
       kind: 'wrong',
       shows: 'not found\n',
       why: '`indexOf` gives 0, the very first position, and 0 is not more than 0. Missing is -1.',
@@ -237,6 +238,7 @@ System.out.println(n);                // @after
         String date = "2026-12-11";
         System.out.println(date.substring(5, 6));
 `),
+      line: 4,
       kind: 'wrong',
       shows: '1\n',
       why: 'The month is at 5 **and** 6. The end is left out, so it must be 7.',
@@ -251,6 +253,7 @@ System.out.println(n);                // @after
         String[] words = "red  blue".split(" ");
         System.out.println(words.length);
 `),
+      line: 3,
       kind: 'wrong',
       shows: '3\n',
       why: '`split(" ")` cuts at every single space. Between the two spaces lies an empty word.',
@@ -266,6 +269,7 @@ System.out.println(n);                // @after
         name.charAt(0) = 'J';
         System.out.println(name);
 `),
+      line: 4,
       kind: 'compile',
       shows: "Main.java:4: error: unexpected type\n        name.charAt(0) = 'J';\n                   ^\n  required: variable\n  found:    value\n1 error\n",
       match: 'unexpected type',
@@ -282,6 +286,7 @@ System.out.println(n);                // @after
         String[] w = "5 3".split(" ");
         System.out.println(w[0] + w[1]);
 `),
+      line: 4,
       kind: 'wrong',
       shows: '53\n',
       why: 'Both pieces are texts, so `+` joins them.',
@@ -327,11 +332,11 @@ System.out.println(n);                // @after
     },
   },
   makes: {
-    'every-start': { starter: main(`${readTwo}\n        // your code here\n`, SCAN) },
-    'after-at': { starter },
-    'sum-fields': { starter },
-    squeeze: { starter },
-    double: { starter },
+    'every-start': { idiom: '`while ((at = text.indexOf(w, at + 1)) != -1)` is common, and harder to read.', starter: main(`${readTwo}\n        // your code here\n`, SCAN) },
+    'after-at': { idiom: '`s.split("@", 2)` cuts once and gives both parts.', starter },
+    'sum-fields': { idiom: '`split(",", -1)` keeps the empty fields at the end. Plain `split` drops them.', starter },
+    squeeze: { idiom: 'Build with `StringBuilder`. In a loop, `+=` makes a new text each time.', starter },
+    double: { idiom: '`parseInt` and the exception it throws are the normal way in Java.', starter },
   },
 }
 export default pack

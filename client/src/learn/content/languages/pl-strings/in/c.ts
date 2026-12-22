@@ -254,6 +254,7 @@ printf("%d\n", n);                 // @after
         printf("not found\n");
     }
 `),
+      line: 7,
       kind: 'wrong',
       shows: 'not found\n',
       why: 'The match is at the very start, so `at - s` is 0. The question to ask is whether `at` is `NULL`.',
@@ -273,6 +274,7 @@ printf("%d\n", n);                 // @after
     const char *date = "2026-12-11";
     printf("%s\n", date + 5);
 `, ''),
+      line: 5,
       kind: 'wrong',
       shows: '12-11\n',
       why: '`date + 5` is only a place to start. `%s` prints on to the end of the text, so say how many you want.',
@@ -291,6 +293,7 @@ printf("%d\n", n);                 // @after
     }
     printf("%d\n", words);
 `, ''),
+      line: 7,
       kind: 'wrong',
       shows: '3\n',
       why: 'It counts every single space. Between the two spaces lies an empty word.',
@@ -310,6 +313,7 @@ printf("%d\n", n);                 // @after
     name[0] = 'J';
     printf("%s\n", name);
 `, ''),
+      line: [4, 5],
       kind: 'runtime',
       shows: 'Segmentation fault (core dumped)\n',
       match: 'Segmentation fault',
@@ -326,6 +330,7 @@ printf("%d\n", n);                 // @after
     const char *s = "5 3";
     printf("%d\n", s[0] + s[2]);
 `, ''),
+      line: 5,
       kind: 'wrong',
       shows: '104\n',
       why: "The characters '5' and '3' have the codes 53 and 51. C adds the codes.",
@@ -371,11 +376,11 @@ printf("%d\n", n);                 // @after
     },
   },
   makes: {
-    'every-start': { starter: main(`${readTwo}\n    // your code here\n`) },
-    'after-at': { starter: main(`${read}\n    // your code here\n`) },
-    'sum-fields': { starter: main(`${read}\n    // your code here: atoi(p) reads the number at p, and gives 0 if there is none\n`, NUM) },
-    squeeze: { starter: main(`${read}\n    // your code here\n`) },
-    double: { starter: main(`${read}\n    // your code here\n`, NUM) },
+    'every-start': { idiom: '`strstr` gives a pointer. `at - text` turns it into a position.', starter: main(`${readTwo}\n    // your code here\n`) },
+    'after-at': { idiom: '`strchr` for one letter, `strstr` for a word. Both give `NULL` for “not there”.', starter: main(`${read}\n    // your code here\n`) },
+    'sum-fields': { idiom: '`strtok` would skip empty fields. Here that is even fine, but it also changes s.', starter: main(`${read}\n    // your code here: atoi(p) reads the number at p, and gives 0 if there is none\n`, NUM) },
+    squeeze: { idiom: 'With two positions, one to read and one to write, it even works inside s itself.', starter: main(`${read}\n    // your code here\n`) },
+    double: { idiom: '`strtol` with an end pointer can say where it stopped. `atoi` can’t.', starter: main(`${read}\n    // your code here\n`, NUM) },
   },
 }
 export default pack

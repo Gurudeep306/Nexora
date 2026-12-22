@@ -231,6 +231,7 @@ std::cout << n << "\n";            // @after
         std::cout << "not found\n";
     }
 `),
+      line: 6,
       kind: 'wrong',
       shows: 'not found\n',
       why: '`find` gives 0, and 0 counts as false. If it were missing you would get `npos`, and that counts as true!',
@@ -249,6 +250,7 @@ std::cout << n << "\n";            // @after
     std::string date = "2026-12-11";
     std::cout << date.substr(5, 7) << "\n";
 `),
+      line: 6,
       kind: 'wrong',
       shows: '12-11\n',
       why: 'The second number is a **count**, not an end. It asked for 7 characters, and only 5 were left.',
@@ -268,6 +270,7 @@ std::cout << n << "\n";            // @after
     }
     std::cout << words << "\n";
 `, ['sstream']),
+      line: 9,
       kind: 'wrong',
       shows: '3\n',
       why: '`getline` stops at every single space. Between the two spaces lies an empty word.',
@@ -288,6 +291,7 @@ std::cout << n << "\n";            // @after
     name[0] = "J";
     std::cout << name << "\n";
 `),
+      line: 6,
       kind: 'compile',
       shows: 'main.cpp:6:15: error: invalid conversion from ‘const char*’ to ‘char’ [-fpermissive]\n    6 |     name[0] = "J";\n      |               ^~~\n      |               |\n      |               const char*\n',
       match: 'invalid conversion from',
@@ -306,6 +310,7 @@ std::cout << n << "\n";            // @after
     in >> a >> b;
     std::cout << a + b << "\n";
 `, ['sstream']),
+      line: 7,
       kind: 'wrong',
       shows: '53\n',
       why: 'Both pieces are texts, so `+` joins them.',
@@ -353,11 +358,11 @@ std::cout << n << "\n";            // @after
     },
   },
   makes: {
-    'every-start': { starter: main(`${readTwo}\n    // your code here\n`) },
-    'after-at': { starter },
-    'sum-fields': { starter: main(`${read}\n    // your code here\n`, ['sstream']) },
-    squeeze: { starter },
-    double: { starter },
+    'every-start': { idiom: 'Compare with `std::string::npos`, never with −1.', starter: main(`${readTwo}\n    // your code here\n`) },
+    'after-at': { idiom: 'In C++17, `if (auto at = s.find(\'@\'); at != std::string::npos)` keeps `at` inside.', starter },
+    'sum-fields': { idiom: '`std::getline` with a third argument is the usual way to split.', starter: main(`${read}\n    // your code here\n`, ['sstream']) },
+    squeeze: { idiom: '`std::unique` does exactly this: `s.erase(std::unique(s.begin(), s.end()), s.end());`.', starter },
+    double: { idiom: '`std::from_chars` in `<charconv>` does it without exceptions.', starter },
   },
 }
 export default pack

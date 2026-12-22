@@ -182,6 +182,7 @@ int main(void) {
     printf("%d %d\n", g[0][0], g[0][1]);
     printf("%d %d\n", g[1][0], g[1][1]);
 `),
+      line: 6,
       kind: 'wrong',
       shows: '0 0\n7 0\n',
       why: 'The 7 is bottom left, not top right. The row comes first. In a grid that isn’t square, this mistake can leave the array, and C won’t tell you.',
@@ -201,6 +202,7 @@ int main(void) {
     int r = 2, c = 1;
     printf("%d\n", line[r * rows + c]);
 `),
+      line: 7,
       kind: 'wrong',
       shows: '8\n',
       why: 'To skip a row you skip its **width**: the number of columns. `r * rows` skips only 3 each time.',
@@ -224,6 +226,7 @@ int main(void) {
     }
     printf("%d\n", sum);
 `),
+      line: 8,
       kind: 'wrong',
       shows: '12\n',
       why: 'The inner loop stops at the number of rows, 2. There are 3 columns, so column 2 was never seen.',
@@ -263,9 +266,9 @@ int main(void) {
     },
   },
   makes: {
-    'col-sums': { starter: main(`${read}\n    // your code here\n`) },
-    reshape: { starter: main('    int width;\n    if (scanf("%d", &width) != 1) return 1;\n    int xs[100];\n    int n = 0;\n    while (n < 100 && scanf("%d", &xs[n]) == 1) n++;\n\n    // xs holds n numbers: your code here\n') },
-    peak: { starter: main(`${read}\n    // your code here\n`) },
+    'col-sums': { idiom: 'With a big grid, walk row by row and keep one total for each column. Memory likes that.', starter: main(`${read}\n    // your code here\n`) },
+    reshape: { idiom: 'Many choose the sign in one go: `printf("%d%c", x, last ? \'\\n\' : \' \')`.', starter: main('    int width;\n    if (scanf("%d", &width) != 1) return 1;\n    int xs[100];\n    int n = 0;\n    while (n < 100 && scanf("%d", &xs[n]) == 1) n++;\n\n    // xs holds n numbers: your code here\n') },
+    peak: { idiom: 'Keep the position, not the value. From the position you can always look up the value.', starter: main(`${read}\n    // your code here\n`) },
   },
 }
 export default pack

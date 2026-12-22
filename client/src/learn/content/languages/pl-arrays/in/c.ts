@@ -224,6 +224,7 @@ int main(void) {
     return 0;
 }
 `,
+      line: 6,
       kind: 'wrong',
       shows: '11\n',
       why: 'The count starts at 1, but the first item is at 0. The 3 was never added.',
@@ -255,6 +256,7 @@ int main(void) {
     return 0;
 }
 `,
+      line: 6,
       kind: 'wrong',
       shows: '3\n1\n4\n1\n5\n99\n',
       why: 'The 99 is a leftover, and nothing warned you. One place further and even the block ends: then anything can happen.',
@@ -288,6 +290,7 @@ int main(void) {
     return 0;
 }
 `,
+      line: [6, 7],
       kind: 'wrong',
       shows: '10\n15\n20\n20\n20\n',
       why: 'Going from the front, the 20 lands on the 30 before the 30 has moved. Then it is copied again and again.',
@@ -325,6 +328,7 @@ int main(void) {
     return 0;
 }
 `,
+      line: 8,
       kind: 'wrong',
       shows: 'copied 4950\n',
       why: 'The list is full again after every single item, so every new item moves all the others.',
@@ -374,10 +378,10 @@ int main(void) {
     },
   },
   makes: {
-    backwards: { starter: '#include <stdio.h>\n\nint main(void) {\n    int xs[100];\n    int n = 0;\n    while (n < 100 && scanf("%d", &xs[n]) == 1) n++;\n\n    // xs holds n numbers: your code here\n}\n' },
-    lookup: { starter: '#include <stdio.h>\n\nint main(void) {\n    int i;\n    if (scanf("%d", &i) != 1) return 1;\n    int xs[100];\n    int n = 0;\n    while (n < 100 && scanf("%d", &xs[n]) == 1) n++;\n\n    // xs holds n numbers: your code here\n}\n' },
-    undo: { starter: '#include <stdio.h>\n\nint main(void) {\n    int xs[100];\n    int n = 0;\n    while (n < 100 && scanf("%d", &xs[n]) == 1) n++;\n\n    // xs holds n numbers: your code here\n}\n' },
-    room: { starter: '#include <stdio.h>\n\nint main(void) {\n    int n;\n    if (scanf("%d", &n) != 1) return 1;\n\n    // your code here\n}\n' },
+    backwards: { idiom: '`for (int i = n - 1; i >= 0; i--)` is the usual way. Keep i signed, or it never ends.', starter: '#include <stdio.h>\n\nint main(void) {\n    int xs[100];\n    int n = 0;\n    while (n < 100 && scanf("%d", &xs[n]) == 1) n++;\n\n    // xs holds n numbers: your code here\n}\n' },
+    lookup: { idiom: 'Check first, then read: C never checks for you. `&&` stops at the first false.', starter: '#include <stdio.h>\n\nint main(void) {\n    int i;\n    if (scanf("%d", &i) != 1) return 1;\n    int xs[100];\n    int n = 0;\n    while (n < 100 && scanf("%d", &xs[n]) == 1) n++;\n\n    // xs holds n numbers: your code here\n}\n' },
+    undo: { idiom: 'An array and a count make a stack: `kept[k++] = x` puts on, `--k` takes off.', starter: '#include <stdio.h>\n\nint main(void) {\n    int xs[100];\n    int n = 0;\n    while (n < 100 && scanf("%d", &xs[n]) == 1) n++;\n\n    // xs holds n numbers: your code here\n}\n' },
+    room: { idiom: 'For huge n, test `capacity > INT_MAX / 2` before doubling, or it overflows.', starter: '#include <stdio.h>\n\nint main(void) {\n    int n;\n    if (scanf("%d", &n) != 1) return 1;\n\n    // your code here\n}\n' },
   },
 }
 export default pack

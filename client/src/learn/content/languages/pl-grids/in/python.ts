@@ -149,6 +149,7 @@ g[0][0] = 7
 for row in g:
     print(*row)
 `,
+      line: 1,
       kind: 'wrong',
       shows: '7 0 0\n7 0 0\n',
       why: '`* 2` did not make two rows. It made two arrows to **one** row, so a change shows up twice.',
@@ -167,6 +168,7 @@ rows, cols = 3, 4
 r, c = 2, 1
 print(line[r * rows + c])
 `,
+      line: 4,
       kind: 'wrong',
       shows: '8\n',
       why: 'To skip a row you skip its **width**: the number of columns. `r * rows` skips only 3 each time.',
@@ -187,6 +189,7 @@ for r in range(len(g)):
         total += g[r][c]
 print(total)
 `,
+      line: 4,
       kind: 'wrong',
       shows: '12\n',
       why: '`len(g)` is the number of rows, 2. The columns need `len(g[r])`, so column 2 was never seen.',
@@ -207,9 +210,9 @@ print(total)
     turned: { before: 'g = [[1, 2, 3], [4, 5, 6]]', lines: ['for c in range({{3|2}}):', '    for r in range({{2|1}}):', '        print({{g[r][c]|g[0][c]}})'], out: '1\n4\n2\n5\n3\n6\n' },
   },
   makes: {
-    'col-sums': { starter: `${read}\n# your code here\n` },
-    reshape: { starter: 'width, *xs = [int(w) for w in input().split()]\n\n# your code here: print(x, end=" ") stays on the line\n' },
-    peak: { starter: `${read}\n# your code here\n` },
+    'col-sums': { idiom: '`[sum(col) for col in zip(*g)]`: here `zip(*g)` hands out the columns.', starter: `${read}\n# your code here\n` },
+    reshape: { idiom: '`print(*xs[i:i + width])` prints a whole row, for i in steps of width.', starter: 'width, *xs = [int(w) for w in input().split()]\n\n# your code here: print(x, end=" ") stays on the line\n' },
+    peak: { idiom: '`max(cells, key=…)` over all (r, c) finds it too, and keeps the first of equal ones.', starter: `${read}\n# your code here\n` },
   },
 }
 export default pack

@@ -219,6 +219,7 @@ fmt.Println(n)                   // @after
 		fmt.Println("not found")
 	}
 `, 'strings'),
+      line: 10,
       kind: 'wrong',
       shows: 'not found\n',
       why: '`Index` gives 0, the very first position, and 0 is not more than 0. Missing is -1.',
@@ -237,6 +238,7 @@ fmt.Println(n)                   // @after
 	date := "2026-12-11"
 	fmt.Println(date[5:6])
 `),
+      line: 7,
       kind: 'wrong',
       shows: '1\n',
       why: 'The month is at 5 **and** 6. The end is left out, so it must be 7.',
@@ -251,6 +253,7 @@ fmt.Println(n)                   // @after
 	words := strings.Split("red  blue", " ")
 	fmt.Println(len(words))
 `, 'strings'),
+      line: 9,
       kind: 'wrong',
       shows: '3\n',
       why: '`Split` cuts at every single space. Between the two spaces lies an empty word.',
@@ -266,6 +269,7 @@ fmt.Println(n)                   // @after
 	name[0] = 'J'
 	fmt.Println(name)
 `),
+      line: 7,
       kind: 'compile',
       shows: './main.go:7:2: cannot assign to name[0] (neither addressable nor a map index expression)\n',
       match: 'cannot assign to name[0]',
@@ -282,6 +286,7 @@ fmt.Println(n)                   // @after
 	w := strings.Fields("5 3")
 	fmt.Println(w[0] + w[1])
 `, 'strings'),
+      line: 10,
       kind: 'wrong',
       shows: '53\n',
       why: 'Both pieces are strings, so `+` joins them.',
@@ -331,11 +336,11 @@ fmt.Println(n)                   // @after
     },
   },
   makes: {
-    'every-start': { starter: main(`${readTwo}\n\t// your code here\n\tfmt.Println(strings.Index(text, w))\n`, 'bufio', 'os', 'strings') },
-    'after-at': { starter: main(`${read}\n\t// your code here\n\tfmt.Println(strings.Index(s, "@"))\n`, 'bufio', 'os', 'strings') },
-    'sum-fields': { starter: main(`${read}\n\ttotal := 0\n\tfor _, field := range strings.Split(s, ",") {\n\t\t// your code here: strconv.Atoi(field) reads the number\n\t\tn, _ := strconv.Atoi(field)\n\t\ttotal = n\n\t}\n\tfmt.Println(total)\n`, 'bufio', 'os', 'strconv', 'strings') },
-    squeeze: { starter: main(`${read}\n\tvar out strings.Builder\n\t// your code here: s[i] is one letter, out.WriteByte(s[i]) adds it\n\tout.WriteByte(s[0])\n\tfmt.Println(out.String())\n`, 'bufio', 'os', 'strings') },
-    double: { starter: main(`${read}\n\tn, err := strconv.Atoi(s)\n\t// your code here\n\tfmt.Println(n, err)\n`, 'bufio', 'os', 'strconv') },
+    'every-start': { idiom: '`strings.HasPrefix(text[i:], w)` says the same and checks the length for you.', starter: main(`${readTwo}\n\t// your code here\n\tfmt.Println(strings.Index(text, w))\n`, 'bufio', 'os', 'strings') },
+    'after-at': { idiom: '`_, rest, ok := strings.Cut(s, "@")` cuts and says whether it was there.', starter: main(`${read}\n\t// your code here\n\tfmt.Println(strings.Index(s, "@"))\n`, 'bufio', 'os', 'strings') },
+    'sum-fields': { idiom: 'Skipping on `err != nil` also skips real mistakes like “x”. Usually you report them.', starter: main(`${read}\n\ttotal := 0\n\tfor _, field := range strings.Split(s, ",") {\n\t\t// your code here: strconv.Atoi(field) reads the number\n\t\tn, _ := strconv.Atoi(field)\n\t\ttotal = n\n\t}\n\tfmt.Println(total)\n`, 'bufio', 'os', 'strconv', 'strings') },
+    squeeze: { idiom: 'Collect in a `strings.Builder`. For letters beyond a to z, walk with `range`.', starter: main(`${read}\n\tvar out strings.Builder\n\t// your code here: s[i] is one letter, out.WriteByte(s[i]) adds it\n\tout.WriteByte(s[0])\n\tfmt.Println(out.String())\n`, 'bufio', 'os', 'strings') },
+    double: { idiom: 'A number and an `err`, checked right away: that is Go everywhere.', starter: main(`${read}\n\tn, err := strconv.Atoi(s)\n\t// your code here\n\tfmt.Println(n, err)\n`, 'bufio', 'os', 'strconv') },
   },
 }
 export default pack

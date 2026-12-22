@@ -168,6 +168,7 @@ for i in range(1, len(a)):
     total += a[i]
 print(total)
 `,
+      line: 3,
       kind: 'wrong',
       shows: '11\n',
       why: 'The count starts at 1, but the first item is at 0. The 3 was never added.',
@@ -186,6 +187,7 @@ a = [3, 1, 4, 1, 5]
 for i in range(len(a) + 1):
     print(a[i])
 `,
+      line: 2,
       kind: 'runtime',
       shows: '3\n1\n4\n1\n5\nTraceback (most recent call last):\n  File "main.py", line 3, in <module>\n    print(a[i])\n          ~^^^\nIndexError: list index out of range\n',
       match: 'IndexError: list index out of range',
@@ -203,6 +205,7 @@ xs = [1, 2, 3]
 xs = xs.append(4)
 print(xs)
 `,
+      line: 2,
       kind: 'wrong',
       shows: 'None\n',
       why: '`append` changes the list and hands back `None`. The `xs =` then threw the list away.',
@@ -225,6 +228,7 @@ for x in range(100):
     length += 1
 print("copied", copied)
 `,
+      line: 7,
       kind: 'wrong',
       shows: 'copied 4950\n',
       why: 'The list is full again after every single item, so every new item moves all the others.',
@@ -253,10 +257,10 @@ print("copied", copied)
     },
   },
   makes: {
-    backwards: { starter: 'xs = [int(w) for w in input().split()]\n\n# your code here\n' },
-    lookup: { starter: 'i, *xs = [int(w) for w in input().split()]\n\n# your code here\n' },
-    undo: { starter: 'xs = [int(w) for w in input().split()]\n\n# your code here\n' },
-    room: { starter: 'n = int(input())\n\n# your code here\n' },
+    backwards: { idiom: '`for x in reversed(xs):` says it without positions. `xs[::-1]` makes a copy.', starter: 'xs = [int(w) for w in input().split()]\n\n# your code here\n' },
+    lookup: { idiom: '`0 <= i < len(xs)` is one test. Few languages can write it this way.', starter: 'i, *xs = [int(w) for w in input().split()]\n\n# your code here\n' },
+    undo: { idiom: '`if kept:` is how Python asks whether a list has anything in it.', starter: 'xs = [int(w) for w in input().split()]\n\n# your code here\n' },
+    room: { idiom: 'Lists do this by themselves. Python programmers never ask for the capacity.', starter: 'n = int(input())\n\n# your code here\n' },
   },
 }
 export default pack

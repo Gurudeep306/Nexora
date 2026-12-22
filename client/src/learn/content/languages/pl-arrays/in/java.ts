@@ -202,6 +202,7 @@ public class Main {
     }
 }
 `,
+      line: 5,
       kind: 'wrong',
       shows: '11\n',
       why: 'The count starts at 1, but the first item is at 0. The 3 was never added.',
@@ -230,6 +231,7 @@ public class Main {
     }
 }
 `,
+      line: 4,
       kind: 'runtime',
       shows: '3\n1\n4\n1\n5\nException in thread "main" java.lang.ArrayIndexOutOfBoundsException: Index 5 out of bounds for length 5\n\tat Main.main(Main.java:5)\n',
       match: 'Index 5 out of bounds for length 5',
@@ -259,6 +261,7 @@ public class Main {
     }
 }
 `,
+      line: 7,
       kind: 'wrong',
       shows: '[5, 1]\n',
       why: 'A plain number is read as a position. The 7 at position 1 went, and the 1 is still there.',
@@ -292,6 +295,7 @@ public class Main {
     }
 }
 `,
+      line: 7,
       kind: 'wrong',
       shows: 'copied 4950\n',
       why: 'The list is full again after every single item, so every new item moves all the others.',
@@ -340,10 +344,10 @@ public class Main {
     },
   },
   makes: {
-    backwards: { starter: 'import java.util.ArrayList;\nimport java.util.List;\nimport java.util.Scanner;\n\npublic class Main {\n    public static void main(String[] args) {\n        Scanner in = new Scanner(System.in);\n        List<Integer> xs = new ArrayList<>();\n        while (in.hasNextInt()) xs.add(in.nextInt());\n\n        // your code here: xs.get(i) reads one item\n    }\n}\n' },
-    lookup: { starter: 'import java.util.ArrayList;\nimport java.util.List;\nimport java.util.Scanner;\n\npublic class Main {\n    public static void main(String[] args) {\n        Scanner in = new Scanner(System.in);\n        int i = in.nextInt();\n        List<Integer> xs = new ArrayList<>();\n        while (in.hasNextInt()) xs.add(in.nextInt());\n\n        // your code here: xs.get(i) reads one item\n    }\n}\n' },
-    undo: { starter: 'import java.util.ArrayList;\nimport java.util.List;\nimport java.util.Scanner;\n\npublic class Main {\n    public static void main(String[] args) {\n        Scanner in = new Scanner(System.in);\n        List<Integer> xs = new ArrayList<>();\n        while (in.hasNextInt()) xs.add(in.nextInt());\n\n        // your code here\n    }\n}\n' },
-    room: { starter: 'import java.util.Scanner;\n\npublic class Main {\n    public static void main(String[] args) {\n        int n = new Scanner(System.in).nextInt();\n\n        // your code here\n    }\n}\n' },
+    backwards: { idiom: 'Since Java 21: `for (int x : xs.reversed())`.', starter: 'import java.util.ArrayList;\nimport java.util.List;\nimport java.util.Scanner;\n\npublic class Main {\n    public static void main(String[] args) {\n        Scanner in = new Scanner(System.in);\n        List<Integer> xs = new ArrayList<>();\n        while (in.hasNextInt()) xs.add(in.nextInt());\n\n        // your code here: xs.get(i) reads one item\n    }\n}\n' },
+    lookup: { idiom: 'Test the position first. Catching the exception instead is seen as bad style.', starter: 'import java.util.ArrayList;\nimport java.util.List;\nimport java.util.Scanner;\n\npublic class Main {\n    public static void main(String[] args) {\n        Scanner in = new Scanner(System.in);\n        int i = in.nextInt();\n        List<Integer> xs = new ArrayList<>();\n        while (in.hasNextInt()) xs.add(in.nextInt());\n\n        // your code here: xs.get(i) reads one item\n    }\n}\n' },
+    undo: { idiom: 'For a pure stack, Java programmers take an `ArrayDeque` with `push` and `pop`.', starter: 'import java.util.ArrayList;\nimport java.util.List;\nimport java.util.Scanner;\n\npublic class Main {\n    public static void main(String[] args) {\n        Scanner in = new Scanner(System.in);\n        List<Integer> xs = new ArrayList<>();\n        while (in.hasNextInt()) xs.add(in.nextInt());\n\n        // your code here\n    }\n}\n' },
+    room: { idiom: 'ArrayList grows by half, not by double. Never rely on the exact number.', starter: 'import java.util.Scanner;\n\npublic class Main {\n    public static void main(String[] args) {\n        int n = new Scanner(System.in).nextInt();\n\n        // your code here\n    }\n}\n' },
   },
 }
 export default pack

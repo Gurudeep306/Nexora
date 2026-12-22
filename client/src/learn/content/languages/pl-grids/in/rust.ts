@@ -178,6 +178,7 @@ println!("{sum}");             // @after
     g[0][0] = 7;
     println!("{g:?}");
 `),
+      line: 3,
       kind: 'compile',
       shows: 'error[E0382]: use of moved value: `row`\n --> main.rs:3:27\n  |\n2 |     let row = vec![0, 0, 0];\n  |         --- move occurs because `row` has type `Vec<i32>`, which does not implement the `Copy` trait\n3 |     let mut g = vec![row, row];\n  |                      ---  ^^^ value used here after move\n  |                      |\n  |                      value moved here\n',
       match: 'use of moved value: `row`',
@@ -197,6 +198,7 @@ println!("{sum}");             // @after
     let (r, c) = (2, 1);
     println!("{}", line[r * rows + c]);
 `),
+      line: 5,
       kind: 'wrong',
       shows: '8\n',
       why: 'To skip a row you skip its **width**: the number of columns. `r * rows` skips only 3 each time.',
@@ -219,6 +221,7 @@ println!("{sum}");             // @after
     }
     println!("{sum}");
 `),
+      line: 5,
       kind: 'wrong',
       shows: '12\n',
       why: '`g.len()` is the number of rows, 2. The columns need `g[r].len()`, so column 2 was never seen.',
@@ -257,9 +260,9 @@ println!("{sum}");             // @after
     },
   },
   makes: {
-    'col-sums': { starter: main(`${read}\n    // your code here\n`, IO) },
-    reshape: { starter: main('    let mut text = String::new();\n    io::stdin().read_to_string(&mut text).unwrap();\n    let mut xs: Vec<usize> = text.split_whitespace().map(|w| w.parse().unwrap()).collect();\n    let width = xs.remove(0);\n\n    // your code here\n', IO) },
-    peak: { starter: main(`${read}\n    // your code here\n`, IO) },
+    'col-sums': { idiom: '`g.iter().map(|row| row[c]).sum::<i32>()` adds one column.', starter: main(`${read}\n    // your code here\n`, IO) },
+    reshape: { idiom: '`xs.chunks(width)` hands out the rows one by one.', starter: main('    let mut text = String::new();\n    io::stdin().read_to_string(&mut text).unwrap();\n    let mut xs: Vec<usize> = text.split_whitespace().map(|w| w.parse().unwrap()).collect();\n    let width = xs.remove(0);\n\n    // your code here\n', IO) },
+    peak: { idiom: '`for (r, row) in g.iter().enumerate()` gives the number and the row together.', starter: main(`${read}\n    // your code here\n`, IO) },
   },
 }
 export default pack

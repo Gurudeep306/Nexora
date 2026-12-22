@@ -198,6 +198,7 @@ if s.find("the"):
 else:
     print("not found")
 `,
+      line: 2,
       kind: 'wrong',
       shows: 'not found\n',
       why: '`find` gives 0, and 0 counts as false. If it were missing you would get -1, and that counts as true!',
@@ -215,6 +216,7 @@ else:
 date = "2026-12-11"
 print(date[5:6])
 `,
+      line: 2,
       kind: 'wrong',
       shows: '1\n',
       why: 'The month is at 5 **and** 6. The end is left out, so it must be 7.',
@@ -229,6 +231,7 @@ print(date[5:7])
 words = "red  blue".split(" ")
 print(len(words))
 `,
+      line: 1,
       kind: 'wrong',
       shows: '3\n',
       why: '`split(" ")` cuts at every single space. Between the two spaces lies an empty word.',
@@ -244,6 +247,7 @@ name = "jo"
 name[0] = "J"
 print(name)
 `,
+      line: 2,
       kind: 'runtime',
       shows: `Traceback (most recent call last):\n  File "main.py", line 2, in <module>\n    name[0] = "J"\n    ~~~~^^^\nTypeError: 'str' object does not support item assignment\n`,
       match: "'str' object does not support item assignment",
@@ -260,6 +264,7 @@ print(name)
 a, b = "5 3".split()
 print(a + b)
 `,
+      line: 2,
       kind: 'wrong',
       shows: '53\n',
       why: 'Both pieces are texts, so `+` joins them. `input()` gives you text as well.',
@@ -302,11 +307,11 @@ print(int(a) + int(b))
     },
   },
   makes: {
-    'every-start': { starter: 'text = input()\nw = input()\n\n# your code here\n' },
-    'after-at': { starter: 's = input()\n\n# your code here\n' },
-    'sum-fields': { starter: 's = input()\n\n# your code here\n' },
-    squeeze: { starter: 's = input()\n\n# your code here\n' },
-    double: { starter: 's = input()\n\n# your code here\n' },
+    'every-start': { idiom: '`[i for i in range(len(text)) if text.startswith(w, i)]` finds them all, overlaps too.', starter: 'text = input()\nw = input()\n\n# your code here\n' },
+    'after-at': { idiom: '`name, sep, rest = s.partition("@")`: when there is no @, sep is empty.', starter: 's = input()\n\n# your code here\n' },
+    'sum-fields': { idiom: '`sum(int(f or 0) for f in s.split(","))`: an empty text counts as false.', starter: 's = input()\n\n# your code here\n' },
+    squeeze: { idiom: '`"".join(letter for letter, _ in itertools.groupby(s))` does it in one line.', starter: 's = input()\n\n# your code here\n' },
+    double: { idiom: 'Try it and catch the `ValueError`. Python programmers do that instead of checking first.', starter: 's = input()\n\n# your code here\n' },
   },
 }
 export default pack

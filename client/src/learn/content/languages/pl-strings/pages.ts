@@ -9,22 +9,9 @@ const search: Page = {
   id: 'search',
   title: 'Where is it?',
   summary: 'Finding a piece of text, and what you get when it is not there.',
-  minutes: 9,
   blocks: [
     { t: 'viz', algo: 'pl-str-find', caption: 'Then look for something that isn’t there.' },
     { t: 'syntax', id: 'search', title: 'Asking where, asking whether' },
-    {
-      t: 'bridge',
-      id: 'search',
-      title: 'Searching in another language',
-      rows: [
-        { id: 'first', name: 'The first place' },
-        { id: 'missing', name: 'Not there' },
-        { id: 'whether', name: 'Yes or no' },
-        { id: 'begins', name: 'Begins with' },
-        { id: 'last', name: 'The last place' },
-      ],
-    },
     {
       t: 'lab',
       id: 'where',
@@ -36,7 +23,7 @@ const search: Page = {
         why: 'Count from 0, and count the space: t 0, h 1, e 2, space 3, c 4, a 5.',
       },
     },
-    { t: 'breakit', id: 'at-zero', title: 'Found, but at 0', say: 'The text starts with “the”. The program says it isn’t there.' },
+    { t: 'breakit', id: 'at-zero', title: 'Is “the” in there?', say: 'The text is “the cat sat”. It should say that “the” is found.' },
     { t: 'arrange', id: 'count-all', title: 'Count them all', goal: 'Count “aa” in “aaaa”, using each letter only once: 2.' },
     {
       t: 'make',
@@ -51,6 +38,22 @@ const search: Page = {
         { input: 'aaa\na\n', output: '0\n1\n2\n' },
       ],
       hints: ['Search once, print the place, then search again from further on.', 'Matches may overlap, so go on **one** place after the start of the last match, not after its end.', 'Remember whether you printed anything. If not, print `none` at the end.'],
+      slips: [
+        { id: 'jumps-over', out: ['1\n', '5\n9\n', 'none\n', 'none\n', '0\n1\n2\n'], say: 'In banana, the second “ana” begins inside the first. How far may you jump after a match?' },
+        { id: 'first-only', out: ['1\n', '5\n', 'none\n', 'none\n', '0\n'], say: 'You print only the first place. The search has to go on behind it.' },
+      ],
+    },
+    {
+      t: 'bridge',
+      id: 'search',
+      title: 'Searching in another language',
+      rows: [
+        { id: 'first', name: 'The first place' },
+        { id: 'missing', name: 'Not there' },
+        { id: 'whether', name: 'Yes or no' },
+        { id: 'begins', name: 'Begins with' },
+        { id: 'last', name: 'The last place' },
+      ],
     },
     { t: 'check', ids: ['st-sea-first', 'st-sea-minus', 'st-sea-zero', 'st-sea-next'] },
     {
@@ -106,21 +109,9 @@ const slice: Page = {
   id: 'slice',
   title: 'Cutting out a piece',
   summary: 'Two cuts, one in front of the start and one in front of the end.',
-  minutes: 9,
   blocks: [
     { t: 'viz', algo: 'pl-str-slice', caption: 'Try 0 and 6. Then put the start after the end.' },
     { t: 'syntax', id: 'slice', title: 'From here to there' },
-    {
-      t: 'bridge',
-      id: 'slice',
-      title: 'Cutting in another language',
-      rows: [
-        { id: 'middle', name: 'Positions 5 and 6' },
-        { id: 'tail', name: 'From 8 to the end' },
-        { id: 'three', name: 'The last 3' },
-        { id: 'copy', name: 'Is it a copy?' },
-      ],
-    },
     {
       t: 'lab',
       id: 'date',
@@ -132,7 +123,7 @@ const slice: Page = {
         why: 'Positions 0 to 3 are the year and 4 is the dash. So 5 and 6 are the month.',
       },
     },
-    { t: 'breakit', id: 'month', title: 'That is not the month', say: 'It should print 12.' },
+    { t: 'breakit', id: 'month', title: 'The month', say: 'The date is 2026-12-24. It should print 12.' },
     { t: 'arrange', id: 'last-dot', title: 'Name and ending', goal: 'Cut “report.final.pdf” at its last dot. Print the name, then the ending.' },
     {
       t: 'make',
@@ -146,6 +137,22 @@ const slice: Page = {
         { input: 'a@b\n', output: 'b\n' },
       ],
       hints: ['First find out where the `@` is.', 'Ask whether it was found before you cut. It may be at position 0.', 'The part you want starts one place **after** the `@` and goes to the end.'],
+      slips: [
+        { id: 'keeps-at', out: ['@example.com\n', 'none\n', '@x\n', '@b\n'], say: 'The @ is still there. Your cut begins one place too early.' },
+        { id: 'other-side', out: ['asha\n', 'none\n', '\n', 'a\n'], say: 'That is the part before the @. The other side was asked for.' },
+        { id: 'whole-line', out: ['example.com\n', 'hello\n', 'x\n', 'b\n'], say: 'Without an @, the whole line came out. What does your search say when it finds nothing?', langs: ['cpp', 'java', 'python', 'js', 'go'] },
+      ],
+    },
+    {
+      t: 'bridge',
+      id: 'slice',
+      title: 'Cutting in another language',
+      rows: [
+        { id: 'middle', name: 'Positions 5 and 6' },
+        { id: 'tail', name: 'From 8 to the end' },
+        { id: 'three', name: 'The last 3' },
+        { id: 'copy', name: 'Is it a copy?' },
+      ],
     },
     { t: 'check', ids: ['st-slc-len', 'st-slc-take', 'st-slc-join', 'st-slc-neg'] },
     {
@@ -233,21 +240,9 @@ const split: Page = {
   id: 'split',
   title: 'Splitting and joining',
   summary: 'One line becomes many fields, and many become one again.',
-  minutes: 10,
   blocks: [
     { t: 'viz', algo: 'pl-str-split', caption: 'Two commas side by side: is there anything between them?' },
     { t: 'syntax', id: 'split', title: 'Apart and together' },
-    {
-      t: 'bridge',
-      id: 'split',
-      title: 'Splitting in another language',
-      rows: [
-        { id: 'comma', name: 'At every comma' },
-        { id: 'end', name: 'A comma at the end' },
-        { id: 'words', name: 'Into words' },
-        { id: 'join', name: 'Join with commas' },
-      ],
-    },
     {
       t: 'lab',
       id: 'fields',
@@ -259,7 +254,7 @@ const split: Page = {
         why: 'Three commas, four fields. The third is empty, and Pune keeps its place as the fourth.',
       },
     },
-    { t: 'breakit', id: 'two-spaces', title: 'One word too many', say: '“red  blue” is two words, with two spaces between them.' },
+    { t: 'breakit', id: 'two-spaces', title: 'How many words?', say: '“red  blue” is two words, with two spaces between them. It should print 2.' },
     { t: 'arrange', id: 'join', title: 'Commas only between', goal: 'Join red, green and blue, with a comma and a space between them: red, green, blue.' },
     {
       t: 'make',
@@ -274,6 +269,21 @@ const split: Page = {
         { input: '-5,20\n', output: '15\n' },
       ],
       hints: ['Cut the line at the commas and go over the fields.', 'An empty field can’t be turned into a number. Test for it first and skip it.', 'Turn each other field into a number before you add, or you will join text.'],
+      slips: [
+        { id: 'stops-at-gap', out: ['4\n', '7\n', '6\n', '0\n', '15\n'], say: 'After an empty field you stop. It counts as 0, and the walk goes on.' },
+        { id: 'first-field', out: ['4\n', '7\n', '1\n', '0\n', '-5\n'], say: 'Only the first field was counted. What about the ones after the commas?' },
+      ],
+    },
+    {
+      t: 'bridge',
+      id: 'split',
+      title: 'Splitting in another language',
+      rows: [
+        { id: 'comma', name: 'At every comma' },
+        { id: 'end', name: 'A comma at the end' },
+        { id: 'words', name: 'Into words' },
+        { id: 'join', name: 'Join with commas' },
+      ],
     },
     { t: 'check', ids: ['st-spl-count', 'st-spl-back', 'st-spl-words', 'st-spl-only'] },
     {
@@ -317,21 +327,9 @@ const build: Page = {
   id: 'build',
   title: 'Building a long text',
   summary: 'Adding letters in a loop can copy the same text again and again.',
-  minutes: 10,
   blocks: [
     { t: 'viz', algo: 'pl-str-build', caption: 'Look at the triangle. Those are the letters handled again.' },
     { t: 'syntax', id: 'build', title: 'Room to grow' },
-    {
-      t: 'bridge',
-      id: 'build',
-      title: 'Building in another language',
-      rows: [
-        { id: 'change', name: 'Change one letter' },
-        { id: 'add', name: 'Add a piece' },
-        { id: 'finish', name: 'The finished text' },
-        { id: 'reverse', name: 'Backwards' },
-      ],
-    },
     {
       t: 'lab',
       id: 'cost',
@@ -343,7 +341,7 @@ const build: Page = {
         why: '0 + 1 + 2 + … + 999 is 499,500. Double the length, and it is four times as much.',
       },
     },
-    { t: 'breakit', id: 'capital', title: 'A capital J', say: 'The name should start with a big letter.' },
+    { t: 'breakit', id: 'capital', title: 'A capital J', say: 'The name is jo. It should print Jo.' },
     { t: 'arrange', id: 'backwards', title: 'Backwards', goal: 'Build “stressed” backwards, letter by letter: desserts.' },
     {
       t: 'make',
@@ -357,6 +355,21 @@ const build: Page = {
         { input: 'x\n', output: 'x\n' },
       ],
       hints: ['Go over the letters by position and build a new text.', 'Add a letter only if it differs from the one before it.', 'The first letter has none before it: always add it.'],
+      slips: [
+        { id: 'once-ever', out: ['abc\n', 'helo\n', 'ab\n', 'x\n'], say: 'In aabaa the last a is gone too. Compare only with the letter just before.' },
+        { id: 'starts-late', out: ['bc\n', 'elo\n', 'ba\n', '\n'], say: 'The first letter is always missing. It has nothing before it to compare with.' },
+      ],
+    },
+    {
+      t: 'bridge',
+      id: 'build',
+      title: 'Building in another language',
+      rows: [
+        { id: 'change', name: 'Change one letter' },
+        { id: 'add', name: 'Add a piece' },
+        { id: 'finish', name: 'The finished text' },
+        { id: 'reverse', name: 'Backwards' },
+      ],
     },
     { t: 'check', ids: ['st-bld-why', 'st-bld-cost', 'st-bld-mut', 'st-bld-order'] },
     {
@@ -424,22 +437,9 @@ const parse: Page = {
   id: 'parse',
   title: 'From text to number',
   summary: 'Clean it, check it, and only then count with it.',
-  minutes: 10,
   blocks: [
     { t: 'viz', algo: 'pl-str-parse', caption: 'Then type 12x.' },
     { t: 'syntax', id: 'parse', title: 'Clean, then turn into a number' },
-    {
-      t: 'bridge',
-      id: 'parse',
-      title: 'The same tools in another language',
-      rows: [
-        { id: 'trim', name: 'Spaces off both ends' },
-        { id: 'lower', name: 'Small letters' },
-        { id: 'replace', name: 'Replace them all' },
-        { id: 'number', name: 'To a number' },
-        { id: 'bad', name: 'Given “12x”' },
-      ],
-    },
     {
       t: 'lab',
       id: 'clean',
@@ -451,7 +451,7 @@ const parse: Page = {
         why: 'Trimming goes first, so only the space in the middle is left to become a dash.',
       },
     },
-    { t: 'breakit', id: 'text-sum', title: '5 and 3 is not 8', say: 'Both came in as text.' },
+    { t: 'breakit', id: 'text-sum', title: '5 and 3', say: 'It reads two numbers, 5 and 3, and should print their sum: 8.' },
     { t: 'arrange', id: 'digits', title: 'One digit at a time', goal: 'Turn “407” into a number without any help, then add 1: 408.' },
     {
       t: 'make',
@@ -465,6 +465,23 @@ const parse: Page = {
         { input: 'abc\n', output: 'bad\n' },
       ],
       hints: ['Use your language’s way to turn text into a number, and find out how it says “no”.', 'Test `12x` with care: some tools read the 12 and stay silent about the x.', 'Only double it after you know that the whole line was used.'],
+      slips: [
+        { id: 'takes-the-start', out: ['42\n', '24\n', '-8\n', 'bad\n'], say: '12x is not a whole number, but you took the 12. Is anything left after the digits?', langs: ['c', 'cpp', 'js'] },
+        { id: 'text-twice', out: ['2121\n', 'bad\n', '-4-4\n', 'bad\n'], say: 'That is the text, two times. Turn it into a number before you count with it.', langs: ['cpp', 'java', 'python', 'js', 'go', 'rust'] },
+        { id: 'no-minus', out: ['42\n', 'bad\n', 'bad\n', 'bad\n'], say: '−4 is a whole number too. What does your check do with the minus?' },
+      ],
+    },
+    {
+      t: 'bridge',
+      id: 'parse',
+      title: 'The same tools in another language',
+      rows: [
+        { id: 'trim', name: 'Spaces off both ends' },
+        { id: 'lower', name: 'Small letters' },
+        { id: 'replace', name: 'Replace them all' },
+        { id: 'number', name: 'To a number' },
+        { id: 'bad', name: 'Given “12x”' },
+      ],
     },
     { t: 'check', ids: ['st-prs-step', 'st-prs-join', 'st-prs-match', 'st-prs-order'] },
     {

@@ -9,23 +9,9 @@ const maps: Page = {
   id: 'maps',
   title: 'Finding by name',
   summary: 'A map finds a value by its key, in one step, however big it is.',
-  minutes: 10,
   blocks: [
     { t: 'viz', algo: 'pl-map-put', caption: 'Two names have four letters. Watch them meet.' },
     { t: 'syntax', id: 'maps', title: 'A key and its value' },
-    {
-      t: 'bridge',
-      id: 'maps',
-      title: 'A map in another language',
-      rows: [
-        { id: 'empty', name: 'An empty map' },
-        { id: 'put', name: 'Put or replace' },
-        { id: 'get', name: 'Get' },
-        { id: 'missing', name: 'Get a missing key' },
-        { id: 'has', name: 'Is it there?' },
-        { id: 'remove', name: 'Remove' },
-      ],
-    },
     {
       t: 'lab',
       id: 'marks',
@@ -51,6 +37,19 @@ const maps: Page = {
         { input: '0\nravi\n', output: 'none\n' },
       ],
       hints: ['For each line, put the number under its name. A second put replaces the first by itself.', 'Read the last name only after the loop.', 'Ask first whether the key is there. Reading a missing key does something different in every language.'],
+    },
+    {
+      t: 'bridge',
+      id: 'maps',
+      title: 'A map in another language',
+      rows: [
+        { id: 'empty', name: 'An empty map' },
+        { id: 'put', name: 'Put or replace' },
+        { id: 'get', name: 'Get' },
+        { id: 'missing', name: 'Get a missing key' },
+        { id: 'has', name: 'Is it there?' },
+        { id: 'remove', name: 'Remove' },
+      ],
     },
     { t: 'check', ids: ['ms-map-same', 'ms-map-missing', 'ms-map-cost', 'ms-map-collide'] },
     {
@@ -84,22 +83,9 @@ const sets: Page = {
   id: 'sets',
   title: 'One of each',
   summary: 'A set answers one question fast: is it in there?',
-  minutes: 9,
   blocks: [
     { t: 'viz', algo: 'pl-set-add', caption: 'What happens to the second 3?' },
     { t: 'syntax', id: 'sets', title: 'Keys without values' },
-    {
-      t: 'bridge',
-      id: 'sets',
-      title: 'A set in another language',
-      rows: [
-        { id: 'make', name: 'A set with 1, 2, 3' },
-        { id: 'add', name: 'Add one' },
-        { id: 'has', name: 'Is it there?' },
-        { id: 'size', name: 'How many?' },
-        { id: 'both', name: 'In both sets' },
-      ],
-    },
     {
       t: 'lab',
       id: 'different',
@@ -121,6 +107,18 @@ const sets: Page = {
       ],
       hints: ['Keep a set of the numbers you have printed.', 'For each number, ask the set. If it is not in there, print it and add it.', 'Don’t print the set at the end: a set promises no order. Print while you walk.'],
     },
+    {
+      t: 'bridge',
+      id: 'sets',
+      title: 'A set in another language',
+      rows: [
+        { id: 'make', name: 'A set with 1, 2, 3' },
+        { id: 'add', name: 'Add one' },
+        { id: 'has', name: 'Is it there?' },
+        { id: 'size', name: 'How many?' },
+        { id: 'both', name: 'In both sets' },
+      ],
+    },
     { t: 'check', ids: ['ms-set-size', 'ms-set-ops', 'ms-set-again', 'ms-set-go'] },
     {
       t: 'deeper',
@@ -141,21 +139,9 @@ const counting: Page = {
   id: 'counting',
   title: 'Counting things',
   summary: 'One walk and one map tell you how often everything comes.',
-  minutes: 9,
   blocks: [
     { t: 'viz', algo: 'pl-map-count', caption: 'Three a’s, but only one place for a.' },
     { t: 'syntax', id: 'count', title: 'One more, or the first one' },
-    {
-      t: 'bridge',
-      id: 'count',
-      title: 'Counting in another language',
-      rows: [
-        { id: 'more', name: 'One more' },
-        { id: 'each', name: 'Every key and value' },
-        { id: 'order', name: 'In which order?' },
-        { id: 'group', name: 'A list for each key' },
-      ],
-    },
     {
       t: 'lab',
       id: 'letters',
@@ -177,6 +163,17 @@ const counting: Page = {
       ],
       hints: ['Count the letters of the first word.', 'Go over the second word and count **down**.', 'If the lengths are equal and no count goes below 0, the words match.'],
     },
+    {
+      t: 'bridge',
+      id: 'count',
+      title: 'Counting in another language',
+      rows: [
+        { id: 'more', name: 'One more' },
+        { id: 'each', name: 'Every key and value' },
+        { id: 'order', name: 'In which order?' },
+        { id: 'group', name: 'A list for each key' },
+      ],
+    },
     { t: 'check', ids: ['ms-cnt-result', 'ms-cnt-order', 'ms-cnt-keys', 'ms-cnt-match'] },
     {
       t: 'deeper',
@@ -197,21 +194,9 @@ const orderedPage: Page = {
   id: 'ordered',
   title: 'Keys in order',
   summary: 'A hash map forgets about order. What if you need it?',
-  minutes: 9,
   blocks: [
     { t: 'viz', algo: 'pl-map-tree', caption: 'In at random, out in order. Now look at another language.' },
     { t: 'syntax', id: 'ordered', title: 'Out in order' },
-    {
-      t: 'bridge',
-      id: 'ordered',
-      title: 'Order in another language',
-      rows: [
-        { id: 'sorted', name: 'A map with sorted keys' },
-        { id: 'walk', name: 'Walk the keys in order' },
-        { id: 'smallest', name: 'The smallest key' },
-        { id: 'plain', name: 'The everyday map' },
-      ],
-    },
     {
       t: 'lab',
       id: 'names',
@@ -231,6 +216,17 @@ const orderedPage: Page = {
         { input: 'one\n', output: 'one 1\n' },
       ],
       hints: ['Two jobs, one after the other: count first, then print in order.', 'Count as on the page before.', 'Then walk the keys in order: with a sorted map if you have one, or by sorting the keys.'],
+    },
+    {
+      t: 'bridge',
+      id: 'ordered',
+      title: 'Order in another language',
+      rows: [
+        { id: 'sorted', name: 'A map with sorted keys' },
+        { id: 'walk', name: 'Walk the keys in order' },
+        { id: 'smallest', name: 'The smallest key' },
+        { id: 'plain', name: 'The everyday map' },
+      ],
     },
     { t: 'check', ids: ['ms-ord-print', 'ms-ord-py', 'ms-ord-cost', 'ms-ord-which'] },
     {
@@ -254,20 +250,9 @@ const keys: Page = {
   id: 'keys',
   title: 'What makes a good key?',
   summary: 'A key has to stay the same, and equal keys have to meet.',
-  minutes: 9,
   blocks: [
     { t: 'viz', algo: 'pl-map-get', caption: 'Then look up john. He isn’t there.' },
     { t: 'syntax', id: 'keys', title: 'Two numbers, one key' },
-    {
-      t: 'bridge',
-      id: 'keys',
-      title: 'Keys in another language',
-      rows: [
-        { id: 'pair', name: 'A pair as key' },
-        { id: 'list', name: 'A list as key' },
-        { id: 'equal', name: 'Two equal lists' },
-      ],
-    },
     {
       t: 'lab',
       id: 'board',
@@ -288,6 +273,16 @@ const keys: Page = {
         { input: 'LLUURRDD\n', output: '8\n' },
       ],
       hints: ['Keep x and y. Each letter changes one of them by 1.', 'Put the pair (x, y) into a set after every step.', 'The start counts too: put (0, 0) in before the first move.'],
+    },
+    {
+      t: 'bridge',
+      id: 'keys',
+      title: 'Keys in another language',
+      rows: [
+        { id: 'pair', name: 'A pair as key' },
+        { id: 'list', name: 'A list as key' },
+        { id: 'equal', name: 'Two equal lists' },
+      ],
     },
     { t: 'check', ids: ['ms-key-rule', 'ms-key-js', 'ms-key-changed', 'ms-key-sum'] },
     {

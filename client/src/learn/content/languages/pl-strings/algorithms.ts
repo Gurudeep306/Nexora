@@ -62,6 +62,7 @@ export const find: Algorithm = {
         T.ptr('start', s)
         let j = 0
         while (j < m && text[s + j] === pat[j]) j++
+        if (!s) t.ask({ q: `At position 0, how many letters fit before one is wrong?`, answer: j === m ? `All ${m}` : String(j), wrong: [`All ${m}`, String(j ? j - 1 : 1)] })
         T.range([{ from: s, to: s + m - 1, role: 'window' }])
         if (j === m) {
           t.print(String(s))
@@ -122,6 +123,8 @@ export const slice: Algorithm = {
         t.step('take', `The start is after the end. ${BACKWARDS[lang]}`, { start: a, end: b })
         return
       }
+      const cut = s.slice(a, b).join('')
+      t.ask({ q: `Start ${a}, end ${b}. What comes out?`, answer: cut || 'Nothing', wrong: cut ? [s.slice(a, b + 1).join(''), s.slice(a + 1, b + 1).join(''), s.slice(a, b - 1).join('')].filter((v) => v && v !== cut).slice(0, 2) : [s[Math.min(a, n - 1)], 'An error'] })
       for (let k = 0; k < n; k++) if (k < a || k >= b) A.role(k, 'dim')
       if (b > a) A.range([{ from: a, to: b - 1, role: 'window' }])
       const out = s.slice(a, b).join('')
@@ -148,6 +151,8 @@ export const split: Algorithm = {
       const A = t.array('s', s.map(shown), { label: 'text', dense: true })
       const F = t.array('fields', [], { label: 'fields' })
       t.step('start', 'Walk along the text. A field starts at 0.', { from: 0 })
+      const commas = s.filter((c) => c === ',').length
+      t.ask({ q: 'How many fields will there be?', answer: String(commas + 1), wrong: [String(commas), String(commas + 2)] })
       let from = 0
       const field = (to: number) => {
         const v = s.slice(from, to).join('')
@@ -205,6 +210,7 @@ export const build: Algorithm = {
           G.role(r, c, c === r ? 'active' : 'done')
         }
         again += r
+        if (r === n - 1) t.ask({ q: `One more letter. How many old ones are ${name}?`, answer: r === 1 ? '1' : `All ${r}`, wrong: ['None', r > 2 ? 'Only the last one' : `${r + 1}`] })
         t.step(
           'add',
           r === 0
@@ -260,6 +266,7 @@ export const parse: Algorithm = {
         A.role(i, 'active')
         const was = n
         n = n * 10 + d
+        if (i && i === s.length - 1) t.ask({ q: `The number is ${was}, and ${d} comes next. What will it be?`, answer: String(n), wrong: [...new Set([was + d, d * 10 + was, was * 100 + d])].filter((v) => v !== n).slice(0, 2).map(String) })
         N.set(0, n)
         t.step('digit', `The number moves one place left and ${d} comes in: ${was} × 10 + ${d} = ${n}.`, { d, n })
       }

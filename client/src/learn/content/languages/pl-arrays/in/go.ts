@@ -216,6 +216,7 @@ func main() {
 	fmt.Println(total)
 }
 `,
+      line: 8,
       kind: 'wrong',
       shows: '11\n',
       why: 'The count starts at 1, but the first item is at 0. The 3 was never added.',
@@ -248,6 +249,7 @@ func main() {
 	}
 }
 `,
+      line: 7,
       kind: 'runtime',
       shows: '3\n1\n4\n1\n5\npanic: runtime error: index out of range [5] with length 5\n\ngoroutine 1 [running]:\nmain.main()\n\tmain.go:8\nexit status 2\n',
       match: 'index out of range [5] with length 5',
@@ -278,6 +280,7 @@ func main() {
 	fmt.Println(xs)
 }
 `,
+      line: 7,
       kind: 'compile',
       shows: 'main.go:7:2: append(xs, 4) (value of type []int) is not used\n',
       match: 'append(xs, 4) (value of type []int) is not used',
@@ -313,6 +316,7 @@ func main() {
 	fmt.Println("copied", copied)
 }
 `,
+      line: 10,
       kind: 'wrong',
       shows: 'copied 4950\n',
       why: 'The list is full again after every single item, so every new item moves all the others.',
@@ -363,10 +367,10 @@ func main() {
     },
   },
   makes: {
-    backwards: { starter: 'package main\n\nimport "fmt"\n\nfunc main() {\n\txs := []int{}\n\tfor x := 0; ; {\n\t\tif _, err := fmt.Scan(&x); err != nil {\n\t\t\tbreak\n\t\t}\n\t\txs = append(xs, x)\n\t}\n\n\t// your code here\n}\n' },
-    lookup: { starter: 'package main\n\nimport "fmt"\n\nfunc main() {\n\tvar i int\n\tfmt.Scan(&i)\n\txs := []int{}\n\tfor x := 0; ; {\n\t\tif _, err := fmt.Scan(&x); err != nil {\n\t\t\tbreak\n\t\t}\n\t\txs = append(xs, x)\n\t}\n\n\t// your code here\n}\n' },
-    undo: { starter: 'package main\n\nimport "fmt"\n\nfunc main() {\n\txs := []int{}\n\tfor x := 0; ; {\n\t\tif _, err := fmt.Scan(&x); err != nil {\n\t\t\tbreak\n\t\t}\n\t\txs = append(xs, x)\n\t}\n\n\t// your code here\n}\n' },
-    room: { starter: 'package main\n\nimport "fmt"\n\nfunc main() {\n\tvar n int\n\tfmt.Scan(&n)\n\n\t// your code here\n}\n' },
+    backwards: { idiom: '`for _, x := range slices.Backward(xs)` needs no positions.', starter: 'package main\n\nimport "fmt"\n\nfunc main() {\n\txs := []int{}\n\tfor x := 0; ; {\n\t\tif _, err := fmt.Scan(&x); err != nil {\n\t\t\tbreak\n\t\t}\n\t\txs = append(xs, x)\n\t}\n\n\t// your code here\n}\n' },
+    lookup: { idiom: 'Go has no shorter way: `if i >= 0 && i < len(xs)`.', starter: 'package main\n\nimport "fmt"\n\nfunc main() {\n\tvar i int\n\tfmt.Scan(&i)\n\txs := []int{}\n\tfor x := 0; ; {\n\t\tif _, err := fmt.Scan(&x); err != nil {\n\t\t\tbreak\n\t\t}\n\t\txs = append(xs, x)\n\t}\n\n\t// your code here\n}\n' },
+    undo: { idiom: '`kept = kept[:len(kept)-1]` is the usual way: Go has no pop.', starter: 'package main\n\nimport "fmt"\n\nfunc main() {\n\txs := []int{}\n\tfor x := 0; ; {\n\t\tif _, err := fmt.Scan(&x); err != nil {\n\t\t\tbreak\n\t\t}\n\t\txs = append(xs, x)\n\t}\n\n\t// your code here\n}\n' },
+    room: { idiom: '`cap(xs)` shows the capacity. `make([]int, 0, n)` gets the room at once.', starter: 'package main\n\nimport "fmt"\n\nfunc main() {\n\tvar n int\n\tfmt.Scan(&n)\n\n\t// your code here\n}\n' },
   },
 }
 export default pack

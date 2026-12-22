@@ -210,6 +210,7 @@ int main() {
     std::cout << total << "\n";
 }
 `,
+      line: 7,
       kind: 'wrong',
       shows: '11\n',
       why: 'The count starts at 1, but the first item is at 0. The 3 was never added.',
@@ -241,6 +242,7 @@ int main() {
     }
 }
 `,
+      line: 7,
       kind: 'runtime',
       shows: "3\n1\n4\n1\n5\nterminate called after throwing an instance of 'std::out_of_range'\n  what():  vector::_M_range_check: __n (which is 5) >= this->size() (which is 5)\n",
       match: 'std::out_of_range',
@@ -270,6 +272,7 @@ int main() {
     xs.at(0) = 7;
 }
 `,
+      line: 6,
       kind: 'runtime',
       shows: "size 0\nterminate called after throwing an instance of 'std::out_of_range'\n  what():  vector::_M_range_check: __n (which is 0) >= this->size() (which is 0)\n",
       match: 'which is 0) >= this->size()',
@@ -303,6 +306,7 @@ int main() {
     std::cout << "copied " << copied << "\n";
 }
 `,
+      line: 8,
       kind: 'wrong',
       shows: 'copied 4950\n',
       why: 'The list is full again after every single item, so every new item moves all the others.',
@@ -351,10 +355,10 @@ int main() {
     },
   },
   makes: {
-    backwards: { starter: '#include <iostream>\n#include <vector>\n\nint main() {\n    std::vector<int> xs;\n    for (int x; std::cin >> x; ) xs.push_back(x);\n\n    // your code here\n}\n' },
-    lookup: { starter: '#include <iostream>\n#include <vector>\n\nint main() {\n    int i;\n    std::cin >> i;\n    std::vector<int> xs;\n    for (int x; std::cin >> x; ) xs.push_back(x);\n\n    // your code here\n}\n' },
-    undo: { starter: '#include <iostream>\n#include <vector>\n\nint main() {\n    std::vector<int> xs;\n    for (int x; std::cin >> x; ) xs.push_back(x);\n\n    // your code here\n}\n' },
-    room: { starter: '#include <iostream>\n\nint main() {\n    int n;\n    std::cin >> n;\n\n    // your code here\n}\n' },
+    backwards: { idiom: 'With `<ranges>`, many write `for (int x : xs | std::views::reverse)`.', starter: '#include <iostream>\n#include <vector>\n\nint main() {\n    std::vector<int> xs;\n    for (int x; std::cin >> x; ) xs.push_back(x);\n\n    // your code here\n}\n' },
+    lookup: { idiom: '`std::ssize(xs)` is a signed length, so comparing it with i is safe.', starter: '#include <iostream>\n#include <vector>\n\nint main() {\n    int i;\n    std::cin >> i;\n    std::vector<int> xs;\n    for (int x; std::cin >> x; ) xs.push_back(x);\n\n    // your code here\n}\n' },
+    undo: { idiom: '`push_back` and `pop_back` make a vector a stack. `std::stack` offers only those two.', starter: '#include <iostream>\n#include <vector>\n\nint main() {\n    std::vector<int> xs;\n    for (int x; std::cin >> x; ) xs.push_back(x);\n\n    // your code here\n}\n' },
+    room: { idiom: 'C++20 has `std::bit_ceil`: the smallest power of two that is not below n.', starter: '#include <iostream>\n\nint main() {\n    int n;\n    std::cin >> n;\n\n    // your code here\n}\n' },
   },
 }
 export default pack

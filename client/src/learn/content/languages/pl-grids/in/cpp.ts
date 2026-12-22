@@ -177,6 +177,7 @@ std::cout << sum << "\n";             // @after
     g.at(0).at(0) = 7;
     std::cout << g.at(0).at(0) << "\n";
 `),
+      line: 5,
       kind: 'runtime',
       shows: "terminate called after throwing an instance of 'std::out_of_range'\n  what():  vector::_M_range_check: __n (which is 0) >= this->size() (which is 0)\n",
       match: 'which is 0) >= this->size()',
@@ -195,6 +196,7 @@ std::cout << sum << "\n";             // @after
     int r = 2, c = 1;
     std::cout << line[r * rows + c] << "\n";
 `),
+      line: 8,
       kind: 'wrong',
       shows: '8\n',
       why: 'To skip a row you skip its **width**: the number of columns. `r * rows` skips only 3 each time.',
@@ -217,6 +219,7 @@ std::cout << sum << "\n";             // @after
     }
     std::cout << sum << "\n";
 `),
+      line: 8,
       kind: 'wrong',
       shows: '12\n',
       why: '`g.size()` is the number of rows, 2. The columns need `g[r].size()`, so column 2 was never seen.',
@@ -255,9 +258,9 @@ std::cout << sum << "\n";             // @after
     },
   },
   makes: {
-    'col-sums': { starter: main(`${read}\n    // your code here\n`) },
-    reshape: { starter: main('    int width;\n    std::cin >> width;\n    std::vector<int> xs;\n    for (int x; std::cin >> x; ) xs.push_back(x);\n\n    // your code here\n') },
-    peak: { starter: main(`${read}\n    // your code here\n`) },
+    'col-sums': { idiom: 'With a big grid, walk row by row and keep a vector of totals, one for each column.', starter: main(`${read}\n    // your code here\n`) },
+    reshape: { idiom: 'C++23 adds `std::views::chunk(width)`, which cuts a list into rows.', starter: main('    int width;\n    std::cin >> width;\n    std::vector<int> xs;\n    for (int x; std::cin >> x; ) xs.push_back(x);\n\n    // your code here\n') },
+    peak: { idiom: 'Keep the position, not the value: the best height is always `g[br][bc]`.', starter: main(`${read}\n    // your code here\n`) },
   },
 }
 export default pack

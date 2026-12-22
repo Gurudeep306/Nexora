@@ -176,6 +176,7 @@ for (let i = 1; i < a.length; i++) {
 }
 console.log(total);
 `,
+      line: 3,
       kind: 'wrong',
       shows: '11\n',
       why: 'The count starts at 1, but the first item is at 0. The 3 was never added.',
@@ -196,6 +197,7 @@ for (let i = 0; i <= a.length; i++) {
   console.log(a[i]);
 }
 `,
+      line: 2,
       kind: 'wrong',
       shows: '3\n1\n4\n1\n5\nundefined\n',
       why: 'Position 5 has nothing, so the answer is `undefined`. No error tells you. Add it to a number and you get NaN.',
@@ -213,6 +215,7 @@ const xs = [5, 7, 1];
 delete xs[1];
 console.log(xs.length, xs);
 `,
+      line: 2,
       kind: 'wrong',
       shows: '3 [ 5, <1 empty item>, 1 ]\n',
       why: '`delete` empties the place and leaves the hole. The length is still 3, and nothing moved up.',
@@ -237,6 +240,7 @@ for (let x = 0; x < 100; x++) {
 }
 console.log("copied", copied);
 `,
+      line: 7,
       kind: 'wrong',
       shows: 'copied 4950\n',
       why: 'The list is full again after every single item, so every new item moves all the others.',
@@ -276,10 +280,10 @@ console.log("copied", copied);
     },
   },
   makes: {
-    backwards: { starter: 'const xs = require("fs").readFileSync(0, "utf8").trim().split(/\\s+/).map(Number);\n\n// your code here\n' },
-    lookup: { starter: 'const [i, ...xs] = require("fs").readFileSync(0, "utf8").trim().split(/\\s+/).map(Number);\n\n// your code here\n' },
-    undo: { starter: 'const xs = require("fs").readFileSync(0, "utf8").trim().split(/\\s+/).map(Number);\n\n// your code here\n' },
-    room: { starter: 'const n = Number(require("fs").readFileSync(0, "utf8"));\n\n// your code here\n' },
+    backwards: { idiom: '`xs.toReversed()` gives a new list the other way round. `reverse()` changes xs itself.', starter: 'const xs = require("fs").readFileSync(0, "utf8").trim().split(/\\s+/).map(Number);\n\n// your code here\n' },
+    lookup: { idiom: '`xs[i] ?? "none"` is short: `??` steps in when the answer is undefined.', starter: 'const [i, ...xs] = require("fs").readFileSync(0, "utf8").trim().split(/\\s+/).map(Number);\n\n// your code here\n' },
+    undo: { idiom: '`pop()` on an empty list does nothing, so many leave the test out.', starter: 'const xs = require("fs").readFileSync(0, "utf8").trim().split(/\\s+/).map(Number);\n\n// your code here\n' },
+    room: { idiom: 'The engine does this for you. A program can’t even see the capacity.', starter: 'const n = Number(require("fs").readFileSync(0, "utf8"));\n\n// your code here\n' },
   },
 }
 export default pack

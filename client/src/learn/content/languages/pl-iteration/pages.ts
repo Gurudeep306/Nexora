@@ -9,21 +9,9 @@ const protocol: Page = {
   id: 'protocol',
   title: 'What a for-each loop does',
   summary: 'It asks “next?” until nothing is left. You can ask yourself, too.',
-  minutes: 10,
   blocks: [
     { t: 'viz', algo: 'pl-it-next', caption: 'Three items. Count the questions.' },
     { t: 'syntax', id: 'next', title: 'The loop, by hand' },
-    {
-      t: 'bridge',
-      id: 'next',
-      title: 'Asking for the next one in another language',
-      rows: [
-        { id: 'get', name: 'Start walking' },
-        { id: 'next', name: 'The next item' },
-        { id: 'none', name: 'Nothing left' },
-        { id: 'each', name: 'All of it, in short' },
-      ],
-    },
     {
       t: 'lab',
       id: 'by-hand',
@@ -45,6 +33,17 @@ const protocol: Page = {
       ],
       hints: ['One walk over the list, but two places in the code that take the next number.', 'The outer loop takes a “how many”. The inner loop takes that many numbers and adds them.', 'Both must move the **same** iterator or position. Then the outer loop goes on where the inner one stopped.'],
     },
+    {
+      t: 'bridge',
+      id: 'next',
+      title: 'Asking for the next one in another language',
+      rows: [
+        { id: 'get', name: 'Start walking' },
+        { id: 'next', name: 'The next item' },
+        { id: 'none', name: 'Nothing left' },
+        { id: 'each', name: 'All of it, in short' },
+      ],
+    },
     { t: 'check', ids: ['it-pro-asks', 'it-pro-used', 'it-pro-match', 'it-pro-end'] },
     {
       t: 'deeper',
@@ -65,21 +64,9 @@ const combine: Page = {
   id: 'combine',
   title: 'Side by side',
   summary: 'Two lists, one walk. And how to sort without tearing pairs apart.',
-  minutes: 10,
   blocks: [
     { t: 'viz', algo: 'pl-it-zip', caption: 'Three names, four marks. What happens to the 60?' },
     { t: 'syntax', id: 'pairs', title: 'The position, and the partner' },
-    {
-      t: 'bridge',
-      id: 'pairs',
-      title: 'Side by side in another language',
-      rows: [
-        { id: 'index', name: 'Position and item' },
-        { id: 'zip', name: 'Two lists together' },
-        { id: 'sort', name: 'Sort, largest first' },
-        { id: 'back', name: 'Walk backwards' },
-      ],
-    },
     {
       t: 'lab',
       id: 'ranked',
@@ -101,6 +88,17 @@ const combine: Page = {
       ],
       hints: ['Make pairs of name and mark first.', 'Sort the pairs by mark, largest first. Use a sort that is **stable**: it leaves equal ones in their old order.', 'Count the places while you print. They start at 1.'],
     },
+    {
+      t: 'bridge',
+      id: 'pairs',
+      title: 'Side by side in another language',
+      rows: [
+        { id: 'index', name: 'Position and item' },
+        { id: 'zip', name: 'Two lists together' },
+        { id: 'sort', name: 'Sort, largest first' },
+        { id: 'back', name: 'Walk backwards' },
+      ],
+    },
     { t: 'check', ids: ['it-cmb-zip', 'it-cmb-enum', 'it-cmb-js', 'it-cmb-order'] },
   ],
 }
@@ -109,21 +107,9 @@ const comprehensions: Page = {
   id: 'comprehensions',
   title: 'Filter, map, reduce',
   summary: 'Keep some, change each, make one out of many.',
-  minutes: 10,
   blocks: [
     { t: 'viz', algo: 'pl-it-ride', caption: 'Follow the 4. Then follow the 5.' },
     { t: 'syntax', id: 'chain', title: 'Three stations in a line' },
-    {
-      t: 'bridge',
-      id: 'chain',
-      title: 'The same line in another language',
-      rows: [
-        { id: 'keep', name: 'Filter: keep some' },
-        { id: 'change', name: 'Map: change each' },
-        { id: 'fold', name: 'Reduce: many to one' },
-        { id: 'collect', name: 'A new list out of it' },
-      ],
-    },
     {
       t: 'lab',
       id: 'odd-squares',
@@ -145,6 +131,17 @@ const comprehensions: Page = {
       ],
       hints: ['Three stations: filter, map, reduce. Which is which here?', 'Filter first. A price of 105 stays, even though it is 95 afterwards.', 'Keep the new prices in a list. You need it twice: to print and to add.'],
     },
+    {
+      t: 'bridge',
+      id: 'chain',
+      title: 'The same line in another language',
+      rows: [
+        { id: 'keep', name: 'Filter: keep some' },
+        { id: 'change', name: 'Map: change each' },
+        { id: 'fold', name: 'Reduce: many to one' },
+        { id: 'collect', name: 'A new list out of it' },
+      ],
+    },
     { t: 'check', ids: ['it-ride-sum', 'it-ride-empty', 'it-com-out', 'it-com-rust'] },
     {
       t: 'deeper',
@@ -165,21 +162,9 @@ const pipelines: Page = {
   id: 'pipelines',
   title: 'Just enough work',
   summary: 'Stop at the answer, and even an endless list is no problem.',
-  minutes: 10,
   blocks: [
     { t: 'viz', algo: 'pl-it-lazy', caption: 'Now type eager and run it again. Compare the work.' },
     { t: 'syntax', id: 'lazy', title: 'An endless line' },
-    {
-      t: 'bridge',
-      id: 'lazy',
-      title: 'Lazy or eager in another language',
-      rows: [
-        { id: 'endless', name: '1, 2, 3, … for ever' },
-        { id: 'usual', name: 'The usual line' },
-        { id: 'first', name: 'The first that fits' },
-        { id: 'take', name: 'Only the first 3' },
-      ],
-    },
     {
       t: 'lab',
       id: 'first-over',
@@ -201,6 +186,17 @@ const pipelines: Page = {
       ],
       hints: ['You can’t know how far you must go. So start at `n + 1` with no end.', 'Is a number a mirror? Turn it round and compare the two.', 'Count the ones you have printed. Stop when it is `k`.'],
     },
+    {
+      t: 'bridge',
+      id: 'lazy',
+      title: 'Lazy or eager in another language',
+      rows: [
+        { id: 'endless', name: '1, 2, 3, … for ever' },
+        { id: 'usual', name: 'The usual line' },
+        { id: 'first', name: 'The first that fits' },
+        { id: 'take', name: 'Only the first 3' },
+      ],
+    },
     { t: 'check', ids: ['it-pip-count', 'it-pip-which', 'it-pip-java', 'it-pip-endless'] },
     {
       t: 'deeper',
@@ -221,21 +217,9 @@ const generators: Page = {
   id: 'generators',
   title: 'A function that pauses',
   summary: 'It hands out one value, waits, and remembers where it was.',
-  minutes: 10,
   blocks: [
     { t: 'viz', algo: 'pl-it-gen', caption: 'Each number is the sum of the two before. When is it worked out?' },
     { t: 'syntax', id: 'gen', title: 'One value at a time' },
-    {
-      t: 'bridge',
-      id: 'gen',
-      title: 'Pausing in another language',
-      rows: [
-        { id: 'write', name: 'Write one' },
-        { id: 'hand', name: 'Hand out a value' },
-        { id: 'keep', name: 'Where it remembers' },
-        { id: 'end', name: 'Say “no more”' },
-      ],
-    },
     {
       t: 'lab',
       id: 'fib',
@@ -256,6 +240,17 @@ const generators: Page = {
         { input: '1 4\n', output: '1\n4\n2\n1\n' },
       ],
       hints: ['Write one sequence that hands out one number each time. Then start it **twice**, from a and from b.', 'Each of the two remembers its own x. Taking from one does not move the other.', 'Go round while at least one of them still has a number. Ask each, and print only if something came.'],
+    },
+    {
+      t: 'bridge',
+      id: 'gen',
+      title: 'Pausing in another language',
+      rows: [
+        { id: 'write', name: 'Write one' },
+        { id: 'hand', name: 'Hand out a value' },
+        { id: 'keep', name: 'Where it remembers' },
+        { id: 'end', name: 'Say “no more”' },
+      ],
     },
     { t: 'check', ids: ['it-gen-call', 'it-gen-take', 'it-gen-out', 'it-gen-who'] },
     {

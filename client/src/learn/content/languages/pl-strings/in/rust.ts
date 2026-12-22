@@ -221,6 +221,7 @@ println!("{n}");                   // @after
         println!("not found");
     }
 `),
+      line: 3,
       kind: 'wrong',
       shows: 'not found\n',
       why: '`unwrap_or(0)` turns “missing” into 0. But 0 is also the very first position, so the two look the same.',
@@ -239,6 +240,7 @@ println!("{n}");                   // @after
     let date = "2026-12-11";
     println!("{}", &date[5..6]);
 `),
+      line: 3,
       kind: 'wrong',
       shows: '1\n',
       why: 'The month is at 5 **and** 6. The end is left out, so it must be 7.',
@@ -253,6 +255,7 @@ println!("{n}");                   // @after
     let words = "red  blue".split(' ').count();
     println!("{words}");
 `),
+      line: 2,
       kind: 'wrong',
       shows: '3\n',
       why: "`split(' ')` cuts at every single space. Between the two spaces lies an empty word.",
@@ -268,6 +271,7 @@ println!("{n}");                   // @after
     name[0] = 'J';
     println!("{name}");
 `),
+      line: 3,
       kind: 'compile',
       shows: "error[E0277]: the type `str` cannot be indexed by `{integer}`\n --> main.rs:3:10\n  |\n3 |     name[0] = 'J';\n  |          ^ string indices are ranges of `usize`\n",
       match: 'cannot be indexed by',
@@ -284,6 +288,7 @@ println!("{n}");                   // @after
     let w: Vec<&str> = "5 3".split(' ').collect();
     println!("{}", w[0].to_string() + w[1]);
 `),
+      line: [3, 2],
       kind: 'wrong',
       shows: '53\n',
       why: 'Both pieces are texts, so `+` joins them.',
@@ -329,11 +334,11 @@ println!("{n}");                   // @after
     },
   },
   makes: {
-    'every-start': { starter: main(`${readTwo}\n    // your code here\n    println!("{:?}", text.find(w));\n`, IO) },
-    'after-at': { starter: main(`${read}\n    // your code here\n    println!("{:?}", s.find('@'));\n`, IO) },
-    'sum-fields': { starter: main(`${read}\n    // your code here\n    println!("{s}");\n`, IO) },
-    squeeze: { starter: main(`${read}\n    // your code here: for c in s.chars() goes over the letters\n    println!("{s}");\n`, IO) },
-    double: { starter: main(`${read}\n    // your code here\n    println!("{s}");\n`, IO) },
+    'every-start': { idiom: '`text.match_indices(w)` is ready-made, but it leaves out matches that overlap.', starter: main(`${readTwo}\n    // your code here\n    println!("{:?}", text.find(w));\n`, IO) },
+    'after-at': { idiom: '`s.split_once(\'@\')` gives `Some((before, after))` or `None`.', starter: main(`${read}\n    // your code here\n    println!("{:?}", s.find('@'));\n`, IO) },
+    'sum-fields': { idiom: '`filter_map(|f| f.parse::<i32>().ok())` keeps what is a number and drops the rest.', starter: main(`${read}\n    // your code here\n    println!("{s}");\n`, IO) },
+    squeeze: { idiom: '`chars.dedup()` on a `Vec<char>` does exactly this.', starter: main(`${read}\n    // your code here: for c in s.chars() goes over the letters\n    println!("{s}");\n`, IO) },
+    double: { idiom: '`parse` gives a `Result`. `match` makes you handle both cases.', starter: main(`${read}\n    // your code here\n    println!("{s}");\n`, IO) },
   },
 }
 export default pack

@@ -39,6 +39,7 @@ export const index: Algorithm = {
       const A = t.array('a', a, { label: 'a', address: { base, size } })
       t.step('start', `${items(a.length)} side by side. The first is at address ${base}, and each place takes ${size} bytes.`)
       A.ptr('i', i)
+      t.ask({ q: `We want a[${i}]. How many places do we skip?`, answer: String(i), wrong: [String(i + 1), String(i + 2)] })
       t.step('where', `Where is a[${i}]? Start at ${base} and skip ${i} place${i === 1 ? '' : 's'}: ${base} + ${i} × ${size} = ${base + i * size}.`, { i })
       A.role(i, 'active')
       t.print(String(a[i]))
@@ -78,6 +79,7 @@ export const bounds: Algorithm = {
       t.step('start', 'a has 5 items, at positions 0 to 4. Around it lies memory that is not part of a.')
       const inside = i >= 0 && i < n
       const read = (at: number, note: string) => {
+        t.ask({ q: `What does a[${i}] give here?`, answer: String(a[at]), wrong: ['3', '4', '5', '1'].filter((v) => v !== String(a[at])).slice(0, 2) })
         M.ptr(`a[${i}]`, at + 1).role(at + 1, 'active')
         t.print(String(a[at]))
         t.step('read', note, { i })
@@ -86,6 +88,7 @@ export const bounds: Algorithm = {
         M.ptr(`a[${i}]`, i + 1)
         t.step('where', `The sum works for any number: 1000 + ${i} × ${size} = ${1000 + i * size}.`, { i })
         if (inside) return read(i, `That is inside a: the value is ${a[i]}.`)
+        t.ask({ q: `There is no item ${i}. What will the program do?`, answer: 'Nobody can say', wrong: ['Always stop with an error', 'Always give 0'] })
         M.role(i + 1, 'removed')
         t.print('?')
         t.step('read', 'Nobody checks. You get whatever lies there: a strange number, or a crash. The language promises nothing.', { i })
@@ -97,6 +100,7 @@ export const bounds: Algorithm = {
       }
       t.step('ask', inside ? `Is there a position ${i}? Yes.` : `Is there a position ${i}? No: they go from 0 to 4.`, { i })
       if (inside) return read(i, `Read it: ${a[i]}.`)
+      t.ask({ q: `There is no item ${i}. What will the program do?`, answer: lang === 'js' ? 'Go on without a value' : 'Stop with an error', wrong: [lang === 'js' ? 'Stop with an error' : 'Go on with whatever is there', 'Go on with 0'] })
       M.ptr(`a[${i}]`, i + 1).role(i + 1, 'removed')
       if (lang === 'js') {
         t.print('undefined')
@@ -139,6 +143,7 @@ export const insert: Algorithm = {
       }
       A.role(n, 'dim').ptr('here', at)
       t.step('start', `Put 15 at position ${at}. There is one free place, at the end.`, { moved: 0 })
+      t.ask(at < n ? { q: `Room is needed at position ${at}. Which item moves first?`, answer: String(a[n - 1]), wrong: [String(a[at]), 'All at the same time'] } : { q: `Room is needed at position ${at}. Which item moves first?`, answer: 'None', wrong: ['The last one', 'All of them'] })
       let moved = 0
       for (let j = n - 1; j >= at; j--) {
         A.move(j + 1, j)
@@ -201,6 +206,7 @@ export const grow: Algorithm = {
           A = block()
           for (let k = 0; k < cap; k++) A.role(k, 'dim')
           t.step('bigger', `So get a new block somewhere else, with room for ${cap}.${lang === 'js' ? ' (The engine picks the size. Here it doubles.)' : ''}`, vars())
+          if (!copied) t.ask({ q: `The new block is empty. How many items must be copied over?`, answer: `All ${len}`, wrong: ['Only the new one', 'None: they stay behind'] })
           for (let k = 0; k < len; k++) {
             A.set(k, old.get(k) ?? '')
             old.role(k, 'dim')

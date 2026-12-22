@@ -43,6 +43,7 @@ export const cell: Algorithm = {
       t.step('start', 'Three rows of four. Every item has a row and a column.')
       for (let k = 0; k < 3; k++) if (k !== r) for (let j = 0; j < 4; j++) G.role(k, j, 'dim')
       t.step('row', `g[${r}] is a whole row: ${G34[r].join(', ')}.`, { r })
+      t.ask({ q: `This is g[${r}]. Which item is g[${r}][${c}]?`, answer: String(G34[r][c]), wrong: [String(G34[r][c ? c - 1 : 3]), String(G34[r][c < 3 ? c + 1 : 1])] })
       G.role(r, c, 'active')
       t.print(String(G34[r][c]))
       t.step('item', `Then [${c}] picks from that row: ${G34[r][c]}.`, { r, c })
@@ -85,6 +86,7 @@ export const line: Algorithm = {
           M.range([{ from: k * 3, to: k * 3 + 2, role: 'window' as const, label: `row ${k}` }])
           t.step('row', k ? 'Row 1 follows right behind it.' : 'Row 0 goes in first.')
         })
+        t.ask({ q: `At which position of the line is g[${r}][${c}]?`, answer: String(r * 3 + c), wrong: [String(r * 2 + c + (r ? 0 : 1)), String(r * 3 + c + 1 + (r ? 0 : 1))] })
         M.range(r ? [{ from: 0, to: r * 3 - 1, role: 'window' as const, label: r === 1 ? 'skip 1 row' : `skip ${r} rows` }] : [])
         t.step('where', `Where is g[${r}][${c}]? Skip ${r} row${r === 1 ? '' : 's'} of 3, then ${c} more: ${r} × 3 + ${c} = ${r * 3 + c}.`, { r, c })
         G.role(r, c, 'compare')
@@ -100,6 +102,7 @@ export const line: Algorithm = {
         t.step('row', k ? 'Row 1 is another list, somewhere else in memory. It could even have another length.' : 'Row 0 is a list of its own.')
         return R
       })
+      t.ask({ q: `How do we reach g[${r}][${c}]?`, answer: 'First its row, then the item', wrong: ['One sum leads straight there', 'Walk past all the items before'] })
       L.role(r, 'active')
       t.step('where', `Where is g[${r}][${c}]? Follow the arrow in g[${r}] to its row.`, { r, c })
       L.clear()
@@ -149,6 +152,7 @@ export const walk: Algorithm = {
       const cells = g.flatMap((row, r) => row.map((_, c) => [r, c] as [number, number]))
       go('byRow', cells, 'Rows on the outside: finish a row, then take the next.')
       const rowSum = sum
+      t.ask({ q: 'By rows it changed rows once. How often going column by column?', answer: `${2 * C - 1} times`, wrong: ['Once, as before', `${C} times`] })
       go('byCol', [...cells].sort((a, b) => a[1] - b[1] || a[0] - b[0]), 'Now columns on the outside: go down, then one to the right.')
       G.clear()
       t.step('after', `Both sums are ${rowSum}. But by columns the walk changed rows ${counts[1]} times, not ${counts[0] === 1 ? 'once' : counts[0]}. In a big grid, each change can mean a slow trip to memory.`, { sum, 'row changes': hops })

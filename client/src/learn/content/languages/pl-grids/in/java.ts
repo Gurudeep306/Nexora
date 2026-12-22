@@ -173,6 +173,7 @@ System.out.println(sum);              // @after
         g[0][0] = 7;
         System.out.println(g[0][0]);
 `),
+      line: 3,
       kind: 'runtime',
       shows: 'Exception in thread "main" java.lang.NullPointerException: Cannot store to int array because "<local1>[0]" is null\n\tat Main.main(Main.java:4)\n',
       match: 'NullPointerException',
@@ -191,6 +192,7 @@ System.out.println(sum);              // @after
         int r = 2, c = 1;
         System.out.println(line[r * rows + c]);
 `),
+      line: 6,
       kind: 'wrong',
       shows: '8\n',
       why: 'To skip a row you skip its **width**: the number of columns. `r * rows` skips only 3 each time.',
@@ -213,6 +215,7 @@ System.out.println(sum);              // @after
         }
         System.out.println(sum);
 `),
+      line: 6,
       kind: 'wrong',
       shows: '12\n',
       why: '`g.length` is the number of rows, 2. The columns need `g[r].length`, so column 2 was never seen.',
@@ -251,9 +254,9 @@ System.out.println(sum);              // @after
     },
   },
   makes: {
-    'col-sums': { starter: main(`${read}\n        // your code here\n`, 'java.util.Scanner') },
-    reshape: { starter: main('        Scanner in = new Scanner(System.in);\n        int width = in.nextInt();\n        List<Integer> xs = new ArrayList<>();\n        while (in.hasNextInt()) xs.add(in.nextInt());\n\n        // your code here: xs.get(i) reads one number\n', 'java.util.ArrayList;\nimport java.util.List;\nimport java.util.Scanner') },
-    peak: { starter: main(`${read}\n        // your code here\n`, 'java.util.Scanner') },
+    'col-sums': { idiom: 'With a big grid, walk row by row and keep an `int[]` with one total for each column.', starter: main(`${read}\n        // your code here\n`, 'java.util.Scanner') },
+    reshape: { idiom: 'A `StringJoiner(" ")` collects a row and leaves no space at its end.', starter: main('        Scanner in = new Scanner(System.in);\n        int width = in.nextInt();\n        List<Integer> xs = new ArrayList<>();\n        while (in.hasNextInt()) xs.add(in.nextInt());\n\n        // your code here: xs.get(i) reads one number\n', 'java.util.ArrayList;\nimport java.util.List;\nimport java.util.Scanner') },
+    peak: { idiom: 'In a method of its own, hand both numbers back as a small `record`.', starter: main(`${read}\n        // your code here\n`, 'java.util.Scanner') },
   },
 }
 export default pack

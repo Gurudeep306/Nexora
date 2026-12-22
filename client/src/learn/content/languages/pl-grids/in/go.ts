@@ -179,6 +179,7 @@ fmt.Println(sum)                  // @after
 	g[0][0] = 7
 	fmt.Println(g)
 `),
+      line: [6, 7],
       kind: 'runtime',
       shows: 'panic: runtime error: index out of range [0] with length 0\n\ngoroutine 1 [running]:\nmain.main()\n\tmain.go:7\nexit status 2\n',
       match: 'index out of range [0] with length 0',
@@ -200,6 +201,7 @@ fmt.Println(sum)                  // @after
 	r, c := 2, 1
 	fmt.Println(line[r*rows+c])
 `),
+      line: 9,
       kind: 'wrong',
       shows: '8\n',
       why: 'To skip a row you skip its **width**: the number of columns. `r*rows` skips only 3 each time.',
@@ -222,6 +224,7 @@ fmt.Println(sum)                  // @after
 	}
 	fmt.Println(sum)
 `),
+      line: 9,
       kind: 'wrong',
       shows: '12\n',
       why: '`len(g)` is the number of rows, 2. The columns need `len(g[r])`, so column 2 was never seen.',
@@ -260,9 +263,9 @@ fmt.Println(sum)                  // @after
     },
   },
   makes: {
-    'col-sums': { starter: main(`${read}\n\t// your code here\n`) },
-    reshape: { starter: main('\tvar width int\n\tfmt.Scan(&width)\n\txs := []int{}\n\tfor x := 0; ; {\n\t\tif _, err := fmt.Scan(&x); err != nil {\n\t\t\tbreak\n\t\t}\n\t\txs = append(xs, x)\n\t}\n\n\t// your code here\n') },
-    peak: { starter: main(`${read}\n\t// your code here\n`) },
+    'col-sums': { idiom: '`for _, row := range g { total += row[c] }` needs no row number.', starter: main(`${read}\n\t// your code here\n`) },
+    reshape: { idiom: '`slices.Chunk(xs, width)` hands out the rows one by one.', starter: main('\tvar width int\n\tfmt.Scan(&width)\n\txs := []int{}\n\tfor x := 0; ; {\n\t\tif _, err := fmt.Scan(&x); err != nil {\n\t\t\tbreak\n\t\t}\n\t\txs = append(xs, x)\n\t}\n\n\t// your code here\n') },
+    peak: { idiom: '`for r, row := range g` gives the number and the row together.', starter: main(`${read}\n\t// your code here\n`) },
   },
 }
 export default pack

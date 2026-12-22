@@ -9,22 +9,9 @@ const fixed: Page = {
   id: 'fixed',
   title: 'A row of numbered places',
   summary: 'One name for many values. Each has a position, and positions start at 0.',
-  minutes: 9,
   blocks: [
     { t: 'viz', algo: 'pl-arr-index', caption: 'Side by side, all the same size. One sum finds any item.' },
     { t: 'syntax', id: 'fixed', title: 'Make it, change it, read it' },
-    {
-      t: 'bridge',
-      id: 'fixed',
-      title: 'The same row in another language',
-      rows: [
-        { id: 'make', name: 'With these values' },
-        { id: 'zeros', name: 'Five zeros' },
-        { id: 'length', name: 'How many' },
-        { id: 'last', name: 'The last one' },
-        { id: 'copy', name: 'A second name' },
-      ],
-    },
     {
       t: 'lab',
       id: 'change',
@@ -36,7 +23,7 @@ const fixed: Page = {
         why: 'Position 2 is the third place, because counting starts at 0. The 4 is replaced and nothing moves.',
       },
     },
-    { t: 'breakit', id: 'from-one', title: 'The forgotten first', say: '3 + 1 + 4 + 1 + 5 is 14. This program disagrees.' },
+    { t: 'breakit', id: 'from-one', title: 'The sum of a list', say: 'The numbers are 3, 1, 4, 1, 5. It should print 14.' },
     { t: 'arrange', id: 'swap', title: 'Trade places', goal: 'Swap the first and the last item, then print both: 5, then 3.' },
     {
       t: 'make',
@@ -49,6 +36,22 @@ const fixed: Page = {
         { input: '10 20 30 40 50\n', output: '50\n40\n30\n20\n10\n' },
       ],
       hints: ['The last item is at the length minus 1. The first is at 0.', 'Count i down, from the length minus 1 to 0, with 0 included.', 'On each pass, print the item at position `i`.'],
+      slips: [
+        { id: 'stops-early', out: ['4\n1\n', '', '50\n40\n30\n20\n'], say: 'One number is missing each time. Which position does your loop never reach?' },
+        { id: 'forwards', out: ['3\n1\n4\n', '7\n', '10\n20\n30\n40\n50\n'], say: 'The order has not changed. Where should i start, and which way should it go?' },
+      ],
+    },
+    {
+      t: 'bridge',
+      id: 'fixed',
+      title: 'The same row in another language',
+      rows: [
+        { id: 'make', name: 'With these values' },
+        { id: 'zeros', name: 'Five zeros' },
+        { id: 'length', name: 'How many' },
+        { id: 'last', name: 'The last one' },
+        { id: 'copy', name: 'A second name' },
+      ],
     },
     { t: 'check', ids: ['ar-fix-index', 'ar-fix-last', 'ar-fix-addr', 'ar-fix-copy'] },
     {
@@ -84,20 +87,9 @@ const boundsPage: Page = {
   id: 'bounds',
   title: 'One step past the end',
   summary: 'Five items have positions 0 to 4. What happens at 5?',
-  minutes: 9,
   blocks: [
     { t: 'viz', algo: 'pl-arr-bounds', caption: 'Try 4, then −1.' },
     { t: 'syntax', id: 'safe', title: 'Look before you read' },
-    {
-      t: 'bridge',
-      id: 'safe',
-      title: 'The missing item in another language',
-      rows: [
-        { id: 'past', name: 'Position 5 of 5 items' },
-        { id: 'minus', name: 'Position −1' },
-        { id: 'checked', name: 'Ask, then read' },
-      ],
-    },
     {
       t: 'lab',
       id: 'safe',
@@ -110,7 +102,7 @@ const boundsPage: Page = {
         why: '5 is not below 5, so the program never tries to read. The last item is at position 4.',
       },
     },
-    { t: 'breakit', id: 'too-far', title: 'One pass too many', say: 'Print all five items. The test says `<=`, or counts one too far.' },
+    { t: 'breakit', id: 'too-far', title: 'All five', say: 'It should print the five items, 3, 1, 4, 1, 5, and nothing else.' },
     { t: 'arrange', id: 'steps', title: 'From one to the next', goal: 'For 5, 9, 2, 8, print how much each item is above the one before it: 4, −7, 6.' },
     {
       t: 'make',
@@ -124,6 +116,22 @@ const boundsPage: Page = {
         { input: '0 7\n', output: '7\n' },
       ],
       hints: ['Two things can be wrong: `i` is too big, or `i` is below 0.', 'The position is good when it is at least 0 **and** below the length.', 'Test both in one `if`. Print the item there, and `none` in the `else`.'],
+      slips: [
+        { id: 'from-one', out: ['10\n', '30\n', 'none\n', 'none\n'], say: 'Position 1 gave the first item. At which number does counting start?' },
+        { id: 'last-missing', out: ['20\n', 'none\n', 'none\n', 'none\n'], say: 'In a list with one item, position 0 is the last one. Your test leaves the last one out.' },
+        { id: 'from-the-end', out: ['20\n', 'none\n', '30\n', '7\n'], say: 'For −1 you got the last item. Python counts from the end there, so test both sides.', langs: ['python'] },
+        { id: 'undefined', out: ['20\n', 'undefined\n', 'undefined\n', '7\n'], say: 'undefined means: there is no such position. Ask before you read.', langs: ['js'] },
+      ],
+    },
+    {
+      t: 'bridge',
+      id: 'safe',
+      title: 'The missing item in another language',
+      rows: [
+        { id: 'past', name: 'Position 5 of 5 items' },
+        { id: 'minus', name: 'Position −1' },
+        { id: 'checked', name: 'Ask, then read' },
+      ],
     },
     { t: 'check', ids: ['ar-bnd-js', 'ar-bnd-inside', 'ar-bnd-test', 'ar-bnd-next'] },
     {
@@ -152,23 +160,9 @@ const lists: Page = {
   id: 'lists',
   title: 'Lists that grow',
   summary: 'Add, insert, remove. The end is cheap, the front is not.',
-  minutes: 10,
   blocks: [
     { t: 'viz', algo: 'pl-arr-insert', caption: 'Everything after the new item makes room. Try inserting at 4.' },
     { t: 'syntax', id: 'ops', title: 'Five things to do with a list' },
-    {
-      t: 'bridge',
-      id: 'ops',
-      title: 'The same five in another language',
-      rows: [
-        { id: 'empty', name: 'An empty list' },
-        { id: 'add', name: 'Add at the end' },
-        { id: 'insert', name: 'Insert at 1' },
-        { id: 'remove', name: 'Remove at 1' },
-        { id: 'pop', name: 'Remove the last' },
-        { id: 'value', name: 'Remove the value 7' },
-      ],
-    },
     {
       t: 'lab',
       id: 'follow',
@@ -180,7 +174,7 @@ const lists: Page = {
         why: '10 15 20 30, then 15 20 30, then 15 20 30 40.',
       },
     },
-    { t: 'breakit', id: 'slip', title: 'The classic slip', say: 'Every language has its own. This is the one to know in yours.' },
+    { t: 'breakit', id: 'slip', title: 'A small change', say: 'Every language has its own classic. Read what the program wants to do, then look for the line that does something else.' },
     { t: 'arrange', id: 'pile', title: 'Add, add, take, add', goal: 'Add 4, then 8. Take the last one out, then add 6. Print what is left: 4 and 6.' },
     {
       t: 'make',
@@ -194,6 +188,23 @@ const lists: Page = {
         { input: '9 0\n', output: '' },
       ],
       hints: ['Start with an empty list, `kept`. Walk the numbers one by one.', 'If the number is 0, remove the last of `kept`. Otherwise add the number to the end.', 'An undo with nothing in `kept` must do nothing: check that its length is above 0 first.'],
+      slips: [
+        { id: 'only-skips', out: ['5\n8\n3\n', '1\n2\n3\n', '4\n', '9\n'], say: 'The zeros are gone, but the number each one should undo is still there.' },
+        { id: 'from-the-front', out: ['8\n3\n', '3\n', '4\n', ''], say: 'The first number went. Undo takes back the last one.' },
+      ],
+    },
+    {
+      t: 'bridge',
+      id: 'ops',
+      title: 'The same five in another language',
+      rows: [
+        { id: 'empty', name: 'An empty list' },
+        { id: 'add', name: 'Add at the end' },
+        { id: 'insert', name: 'Insert at 1' },
+        { id: 'remove', name: 'Remove at 1' },
+        { id: 'pop', name: 'Remove the last' },
+        { id: 'value', name: 'Remove the value 7' },
+      ],
     },
     { t: 'check', ids: ['ar-lst-follow', 'ar-lst-cost', 'ar-lst-moves', 'ar-lst-match'] },
     {
@@ -222,20 +233,9 @@ const growth: Page = {
   id: 'growth',
   title: 'A full list moves house',
   summary: 'A list keeps spare room. When it runs out, it moves to a bigger block.',
-  minutes: 10,
   blocks: [
     { t: 'viz', algo: 'pl-arr-grow', caption: '**Length** is how many items there are. **Capacity** is how many fit.' },
     { t: 'syntax', id: 'reserve', title: 'Ask for the room first' },
-    {
-      t: 'bridge',
-      id: 'reserve',
-      title: 'Spare room in another language',
-      rows: [
-        { id: 'see', name: 'See the capacity' },
-        { id: 'ask', name: 'Room for 1000' },
-        { id: 'factor', name: 'When it is full' },
-      ],
-    },
     {
       t: 'lab',
       id: 'copies',
@@ -247,7 +247,7 @@ const growth: Page = {
         why: '1 + 2 + 4 + 8 = 15. Fewer than two for each item added.',
       },
     },
-    { t: 'breakit', id: 'one-more', title: 'One more place each time', say: 'This list adds 100 items, and makes room for just **one** more when it is full.' },
+    { t: 'breakit', id: 'one-more', title: 'A hundred items', say: 'It adds 100 items to a list. With the rule from above, it should copy only 127 along the way.' },
     { t: 'arrange', id: 'rule', title: 'The growing rule', goal: 'Start with room for 1. Add 5 items, doubling the room whenever it is full. Print the capacity: 8.' },
     {
       t: 'make',
@@ -261,6 +261,20 @@ const growth: Page = {
         { input: '100\n', output: '128\n' },
       ],
       hints: ['You don’t need a list. Two numbers are enough: n and the capacity.', 'While n items don’t fit, double the capacity.', 'n items fit when the capacity is **at least** n, so go on while it is below n.'],
+      slips: [
+        { id: 'too-early', out: ['4\n', '8\n', '8\n', '128\n'], say: '4 items fit into 4 places. Only the fifth needs more room.' },
+        { id: 'adds-four', out: ['4\n', '4\n', '8\n', '100\n'], say: 'Small lists look right, but 100 does not. By how much does your room grow each time?' },
+      ],
+    },
+    {
+      t: 'bridge',
+      id: 'reserve',
+      title: 'Spare room in another language',
+      rows: [
+        { id: 'see', name: 'See the capacity' },
+        { id: 'ask', name: 'Room for 1000' },
+        { id: 'factor', name: 'When it is full' },
+      ],
     },
     { t: 'check', ids: ['ar-gro-copies', 'ar-gro-cap', 'ar-gro-why', 'ar-gro-none'] },
     {

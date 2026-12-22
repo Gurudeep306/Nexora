@@ -195,6 +195,7 @@ fn main() {
     println!("{total}");
 }
 `,
+      line: 4,
       kind: 'wrong',
       shows: '11\n',
       why: 'The count starts at 1, but the first item is at 0. The 3 was never added.',
@@ -219,6 +220,7 @@ fn main() {
     }
 }
 `,
+      line: 3,
       kind: 'runtime',
       shows: "3\n1\n4\n1\n5\nthread 'main' panicked at main.rs:4:25:\nindex out of bounds: the len is 5 but the index is 5\n",
       match: 'index out of bounds: the len is 5 but the index is 5',
@@ -241,6 +243,7 @@ fn main() {
     println!("{xs:?}");
 }
 `,
+      line: 2,
       kind: 'compile',
       shows: 'error[E0596]: cannot borrow `xs` as mutable, as it is not declared as mutable\n --> main.rs:3:5\n  |\n3 |     xs.push(4);\n  |     ^^ cannot borrow as mutable\n  |\nhelp: consider changing this to be mutable\n  |\n2 |     let mut xs = vec![1, 2, 3];\n  |         +++\n',
       match: 'cannot borrow `xs` as mutable, as it is not declared as mutable',
@@ -268,6 +271,7 @@ fn main() {
     println!("copied {copied}");
 }
 `,
+      line: 6,
       kind: 'wrong',
       shows: 'copied 4950\n',
       why: 'The list is full again after every single item, so every new item moves all the others.',
@@ -314,10 +318,10 @@ fn main() {
     },
   },
   makes: {
-    backwards: { starter: 'use std::io::{self, Read};\n\nfn main() {\n    let mut text = String::new();\n    io::stdin().read_to_string(&mut text).unwrap();\n    let xs: Vec<i32> = text.split_whitespace().map(|w| w.parse().unwrap()).collect();\n\n    // your code here\n}\n' },
-    lookup: { starter: 'use std::io::{self, Read};\n\nfn main() {\n    let mut text = String::new();\n    io::stdin().read_to_string(&mut text).unwrap();\n    let mut xs: Vec<i32> = text.split_whitespace().map(|w| w.parse().unwrap()).collect();\n    let i = xs.remove(0);\n\n    // your code here: once i is not below 0, xs[i as usize] reads one item\n}\n' },
-    undo: { starter: 'use std::io::{self, Read};\n\nfn main() {\n    let mut text = String::new();\n    io::stdin().read_to_string(&mut text).unwrap();\n    let xs: Vec<i32> = text.split_whitespace().map(|w| w.parse().unwrap()).collect();\n\n    // your code here\n}\n' },
-    room: { starter: 'use std::io;\n\nfn main() {\n    let mut line = String::new();\n    io::stdin().read_line(&mut line).unwrap();\n    let n: i32 = line.trim().parse().unwrap();\n\n    // your code here\n}\n' },
+    backwards: { idiom: '`for x in xs.iter().rev()` needs no positions.', starter: 'use std::io::{self, Read};\n\nfn main() {\n    let mut text = String::new();\n    io::stdin().read_to_string(&mut text).unwrap();\n    let xs: Vec<i32> = text.split_whitespace().map(|w| w.parse().unwrap()).collect();\n\n    // your code here\n}\n' },
+    lookup: { idiom: '`xs.get(i)` gives an Option: `Some` item or `None`, and never a panic.', starter: 'use std::io::{self, Read};\n\nfn main() {\n    let mut text = String::new();\n    io::stdin().read_to_string(&mut text).unwrap();\n    let mut xs: Vec<i32> = text.split_whitespace().map(|w| w.parse().unwrap()).collect();\n    let i = xs.remove(0);\n\n    // your code here: once i is not below 0, xs[i as usize] reads one item\n}\n' },
+    undo: { idiom: '`pop()` gives an Option, so an empty list is no special case.', starter: 'use std::io::{self, Read};\n\nfn main() {\n    let mut text = String::new();\n    io::stdin().read_to_string(&mut text).unwrap();\n    let xs: Vec<i32> = text.split_whitespace().map(|w| w.parse().unwrap()).collect();\n\n    // your code here\n}\n' },
+    room: { idiom: '`Vec::with_capacity(n)` gets the room at once. `xs.capacity()` shows it.', starter: 'use std::io;\n\nfn main() {\n    let mut line = String::new();\n    io::stdin().read_line(&mut line).unwrap();\n    let n: i32 = line.trim().parse().unwrap();\n\n    // your code here\n}\n' },
   },
 }
 export default pack

@@ -207,6 +207,7 @@ if (s.indexOf("the")) {
   console.log("not found");
 }
 `,
+      line: 2,
       kind: 'wrong',
       shows: 'not found\n',
       why: '`indexOf` gives 0, and 0 counts as false. If it were missing you would get -1, and that counts as true!',
@@ -225,6 +226,7 @@ if (s.includes("the")) {
 const date = "2026-12-11";
 console.log(date.slice(5, 6));
 `,
+      line: 2,
       kind: 'wrong',
       shows: '1\n',
       why: 'The month is at 5 **and** 6. The end is left out, so it must be 7.',
@@ -239,6 +241,7 @@ console.log(date.slice(5, 7));
 const words = "red  blue".split(" ");
 console.log(words.length);
 `,
+      line: 1,
       kind: 'wrong',
       shows: '3\n',
       why: '`split(" ")` cuts at every single space. Between the two spaces lies an empty word.',
@@ -254,6 +257,7 @@ let name = "jo";
 name[0] = "J";
 console.log(name);
 `,
+      line: 2,
       kind: 'wrong',
       shows: 'jo\n',
       why: 'A text never changes. JavaScript ignores the line without a word, unless the file is in strict mode, where it is a TypeError.',
@@ -269,6 +273,7 @@ console.log(name);
 const [a, b] = "5 3".split(" ");
 console.log(a + b);
 `,
+      line: 2,
       kind: 'wrong',
       shows: '53\n',
       why: 'Both pieces are texts, so `+` joins them. `a - b` would give 2, which makes this mistake hard to see.',
@@ -312,11 +317,11 @@ console.log(Number(a) + Number(b));
     },
   },
   makes: {
-    'every-start': { starter: 'const [text, w] = require("fs").readFileSync(0, "utf8").split("\\n");\n\n// your code here\n' },
-    'after-at': { starter: `${read}\n// your code here\n` },
-    'sum-fields': { starter: `${read}\n// your code here\n` },
-    squeeze: { starter: `${read}\n// your code here\n` },
-    double: { starter: `${read}\n// your code here\n` },
+    'every-start': { idiom: '`text.startsWith(w, i)` asks whether w begins at i, without cutting anything.', starter: 'const [text, w] = require("fs").readFileSync(0, "utf8").split("\\n");\n\n// your code here\n' },
+    'after-at': { idiom: '`const [, rest = "none"] = s.split("@")` is short, but a second @ cuts again.', starter: `${read}\n// your code here\n` },
+    'sum-fields': { idiom: '`Number("")` is 0, which helps here. More often it hides a mistake.', starter: `${read}\n// your code here\n` },
+    squeeze: { idiom: '`s.replace(/(.)\\1+/g, "$1")` does it with a pattern.', starter: `${read}\n// your code here\n` },
+    double: { idiom: '`Number` wants the whole text. `parseInt("12x")` happily gives 12.', starter: `${read}\n// your code here\n` },
   },
 }
 export default pack
