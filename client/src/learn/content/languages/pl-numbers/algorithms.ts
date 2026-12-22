@@ -125,14 +125,14 @@ export const stored: Algorithm = {
         g.role(r, 0, 'active')
         t.step(step, note)
       }
-      put(0, '0.10000000000000000555', 'a', '0.1 never ends in binary. The nearest value is kept.')
+      put(0, '0.10000000000000000555', 'a', '0.1 never ends in binary, so it is cut off.')
       put(1, '0.20000000000000001110', 'b', '0.2 is a tiny bit off too.')
       put(2, '0.30000000000000004441', 'sum', 'The two errors add up.')
       put(3, '0.29999999999999998890', 'want', '0.3 itself is stored just below.')
       t.ask({ q: 'Is total equal to 0.3?', answer: 'No', wrong: ['Yes'] })
       g.clear().role(2, 0, 'compare').role(3, 0, 'compare')
       t.print({ python: 'False', c: '0', cpp: '0' }[lang as string] ?? 'false')
-      t.step('compare', 'Almost the same, but not the same. So they are not equal.')
+      t.step('compare', 'Almost the same, but not equal.')
     }),
 }
 

@@ -22,7 +22,8 @@ export const streams: Algorithm = {
   inputs: [{ name: 'name', label: 'Typed by the user', type: 'string', default: 'Asha' }],
   code: {},
   run: (inp) => {
-    const name = str(inp, 'name', 'Asha').slice(0, 12)
+    const name = str(inp, 'name', 'Asha')
+    if ([...name].length > 12) throw new Error('Type a name of at most 12 characters.')
     return trace((t) => {
       const g = t.grid('flow', [[''], [''], ['']], { rowLabels: ['input', 'name', 'output'] })
       t.step('start', 'The program starts, gets to the read, and waits.')

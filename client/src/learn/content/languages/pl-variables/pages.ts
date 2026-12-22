@@ -59,7 +59,7 @@ const idea: Page = {
 
 const declare: Page = {
   id: 'declare',
-  title: 'Changing what a name holds',
+  title: 'Changing a variable',
   summary: 'The right side first, then store. And how to swap two values.',
   blocks: [
     { t: 'viz', algo: 'pl-var-swap', caption: 'Storing a value replaces the old one. To swap two, keep one safe first.' },
