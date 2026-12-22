@@ -2484,7 +2484,7 @@
     689
    ],
    "lessons": 40,
-   "pyqs": 306,
+   "pyqs": 309,
    "written": 10,
    "size": {
     "w": 2992,
@@ -2965,17 +2965,17 @@
        "id": "countability",
        "title": "Countable and uncountable",
        "href": "/courses/toc/countability",
-       "minutes": 25,
+       "minutes": 35,
        "pyq": [
         "toc/tm"
        ],
-       "pyqs": 4
+       "pyqs": 6
       },
       {
        "id": "halting",
        "title": "The halting problem",
        "href": "/courses/toc/halting",
-       "minutes": 30,
+       "minutes": 40,
        "pyq": [
         "toc/tm"
        ],
@@ -2985,17 +2985,17 @@
        "id": "reductions",
        "title": "Reductions: which way does it go?",
        "href": "/courses/toc/reductions",
-       "minutes": 35,
+       "minutes": 50,
        "pyq": [
         "toc/tm"
        ],
-       "pyqs": 7
+       "pyqs": 8
       },
       {
        "id": "rice",
        "title": "Rice’s theorem and the step-limit trap",
        "href": "/courses/toc/rice",
-       "minutes": 35,
+       "minutes": 45,
        "pyq": [
         "toc/tm",
         "toc/turing"
@@ -3006,7 +3006,7 @@
        "id": "decision-table",
        "title": "Decidable or not: the full table",
        "href": "/courses/toc/decision-table",
-       "minutes": 40,
+       "minutes": 55,
        "pyq": [
         "toc/tm"
        ],
@@ -3016,7 +3016,7 @@
        "id": "post-correspondence",
        "title": "Post’s correspondence problem",
        "href": "/courses/toc/post-correspondence",
-       "minutes": 25
+       "minutes": 35
       }
      ],
      "zone": 5,
