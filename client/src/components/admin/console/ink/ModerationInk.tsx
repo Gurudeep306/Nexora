@@ -123,7 +123,7 @@ export function ModerationInk({ me, onOpenUser, onChanged }: { me: AdminMe; onOp
   const restore = async (r: Report) => {
     try {
       await api.post('/api/admin/content/restore', { content_type: r.content_type, content_id: r.content_id })
-      toast.success('Content restored')
+      toast.done('Content restored')
       refetch()
       onChanged?.()
     } catch (e) {
@@ -385,7 +385,7 @@ export function ModerationInk({ me, onOpenUser, onChanged }: { me: AdminMe; onOp
             onConfirm={async (reason) => {
               try {
                 await api.post(`/api/admin/users/${enc(current.target_user!)}/warn`, { reason })
-                toast.success(`Warned @${current.target_user}`)
+                toast.done(`Warned @${current.target_user}`)
                 setWarning(false)
                 ctx.refetch()
               } catch (e) {
@@ -403,7 +403,7 @@ export function ModerationInk({ me, onOpenUser, onChanged }: { me: AdminMe; onOp
             onConfirm={async (reason, days) => {
               try {
                 await api.post(`/api/admin/users/${enc(current.target_user!)}/ban`, { kind: 'suspend', hours: (days ?? 7) * 24, reason })
-                toast.success(`Suspended @${current.target_user}`)
+                toast.done(`Suspended @${current.target_user}`)
                 setSuspending(false)
                 ctx.refetch()
               } catch (e) {

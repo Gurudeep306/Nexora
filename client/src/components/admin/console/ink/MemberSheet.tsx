@@ -103,7 +103,7 @@ function Member({ username, me, onChanged, onDeleted }: { username: string; me: 
     setBusy(key)
     try {
       await fn()
-      toast.success(done)
+      toast.done(done)
       refetch()
       onChanged()
       return true
@@ -234,7 +234,7 @@ function Member({ username, me, onChanged, onDeleted }: { username: string; me: 
             <p className="amb-hint">Send this to @{u.username} yourself (WhatsApp, email). It works once, for 24 hours, and older links stop working.</p>
             <div className="amb-inline">
               <input className="amb-input" readOnly value={resetLink} aria-label="Password reset link" onFocus={(e) => e.currentTarget.select()} />
-              <Button variant="secondary" size="sm" onClick={() => void navigator.clipboard?.writeText(resetLink).then(() => toast.success('Link copied'))}>
+              <Button variant="secondary" size="sm" onClick={() => void navigator.clipboard?.writeText(resetLink).then(() => toast.done('Link copied'))}>
                 <Icon icon={ClipboardCopy} size={16} /> Copy
               </Button>
             </div>

@@ -341,7 +341,7 @@ async function removeStaffLogo(companyId) {
 }
 
 /** { file, type } for the company's logo, fetching it when missing or old; null when there is none. */
-async function logoFor(company) {
+async function logoFor(company, { wait = true } = {}) {
   if (safeId(company.id) && (await staffSet().catch(() => new Set())).has(company.id)) {
     const disk = cached(company.id);
     if (disk) return disk;
@@ -365,7 +365,12 @@ async function logoFor(company) {
   }
   const lastFail = failed.get(company.id);
   if (lastFail && Date.now() - lastFail < FAILED_MS) return have || null;
-  return refresh(company, have);
+  const fresh = refresh(company, have);
+  if (wait) return fresh;
+  // A visitor never waits for a company's website: this page shows the copy in
+  // hand (or the initials) and the next one has the new logo.
+  fresh.catch(() => {});
+  return have || null;
 }
 
 /**

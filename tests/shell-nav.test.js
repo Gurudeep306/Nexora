@@ -127,8 +127,9 @@ test('every Staff item is staff only; dev-only labs stay out of production', asy
   assert.deepEqual(staffItems(false), []);
   assert.deepEqual(staffItems(true, true), [], 'View as member hides them');
   const prod = staffItems(true).map((i) => i.id);
-  assert.deepEqual(prod, ['admin', 'engineering-studio', 'engineering-design', 'ai-lab', 'kit']);
-  assert.ok(staffItems(true, false, true).some((i) => i.id === 'motion-lab'));
+  assert.deepEqual(prod, ['admin'], 'the labs are off the live site (config/labs.ts)');
+  const dev = staffItems(true, false, true).map((i) => i.id);
+  for (const id of ['engineering-studio', 'engineering-design', 'ai-lab', 'kit', 'motion-lab']) assert.ok(dev.includes(id), id);
 });
 
 test('crumbs: every route has a non-empty trail whose last crumb has no link', async () => {

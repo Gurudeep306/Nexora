@@ -133,6 +133,9 @@ test('the shell store: device and account parts are clamped; pins capped, unique
   assert.equal(s.recentAddress('/explore', '', []), null);
   assert.equal(s.recentAddress('/inbox', '', []), null);
   assert.equal(s.recentAddress('/kit', '', []), null);
+  // The labs are off the live site: an old visit never comes back as a dead link.
+  assert.equal(s.recentAddress('/kit', '?section=button', []), null);
+  assert.equal(s.recentAddress('/engineering-studio/course/02-01-refresh-warning', '', []), null);
   assert.equal(s.recentAddress('/achievements', '', []), '/achievements');
   // The staff look switch (?ink=1) is not part of an address (3.4).
   assert.equal(s.recentAddress('/hub', '?ink=1', []), null);

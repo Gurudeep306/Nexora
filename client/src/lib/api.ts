@@ -1,3 +1,5 @@
+import { dropBoot, takeBoot } from '@/lib/boot'
+
 /**
  * Where the API lives. Empty (the default) = same origin as the page, which is
  * how local dev (Vite proxy), tests and the single-host Render deploy work.
@@ -61,7 +63,10 @@ async function request<T>(method: string, path: string, options: RequestOptions 
   const timer = setTimeout(() => controller.abort(), timeoutMs)
 
   try {
-    const res = await fetch(url, {
+    // The first calls of a page are already on their way (lib/boot.ts).
+    if (method !== 'GET') dropBoot()
+    const early = method === 'GET' && !headers ? await takeBoot(url, controller.signal) : null
+    const res = early ?? await fetch(url, {
       method,
       credentials: 'include',
       signal: controller.signal,

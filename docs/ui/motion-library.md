@@ -11,7 +11,7 @@ hand, and no page keeps its own drawing code.
 so they are set in JetBrains Mono; every name or label written for people
 (box titles, captions, edge labels, step sentences, counters) is Inter.
 
-- Gallery: `npm run client:dev`, then `/motion-lab` (on the live site, staff only).
+- Gallery: `npm run client:dev`, then `/motion-lab` (off the live site, `client/src/config/labs.ts`).
   - `?l=round-robin&step=5&theme=light`: one library lesson, one step, one mode.
   - `?topic=linked-lists&algo=ll-reverse`: a DSA lesson animation in its real player.
   - `?gate=cse-2007-cs-75`: a GATE solution. `?viz=dl/arithmetic-shift`: a notes figure.

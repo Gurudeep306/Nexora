@@ -398,6 +398,11 @@ app.use(
   }),
 );
 
+/* ── The site's own files ── */
+// The build's hashed files, before the session and access control: they are the
+// same for everyone, and a page asks for more than a hundred (src/static-assets.js).
+app.use("/assets", require("./static-assets").createAssets(path.join(__dirname, "..", "client", "dist")));
+
 /* ── Body parsing ── */
 // Social image uploads carry a 2 MB image as base64 (~2.7 MB of JSON).
 app.use("/api/social/upload", express.json({ limit: "3mb" }));
@@ -783,21 +788,29 @@ function getAuthProviders() {
 /* ── Open Graph cards for shared links (docs/redesign/06 A5): /api/og/:kind/:id.png ── */
 app.use(require("./routes/og").createOgRouter({ get }));
 let spaIndexCache = null; // { mtimeMs, html }
-/** client/dist/index.html with this page's card tags, or null for the plain file. */
-async function spaIndexWithCard(req) {
+/** client/dist/index.html for this request: the page's card tags, the files it needs and its first API calls. */
+async function spaIndex(req) {
   const file = path.join(CLIENT_DIST, "index.html");
   const st = await fs.promises.stat(file);
   if (!spaIndexCache || spaIndexCache.mtimeMs !== st.mtimeMs) spaIndexCache = { mtimeMs: st.mtimeMs, html: await fs.promises.readFile(file, "utf8") };
   const base = (process.env.PUBLIC_URL || process.env.APP_URL || "https://nexoraguru.in").replace(/\/+$/, "");
   const lookup = require("./routes/og").pageMeta(spaIndexCache.html, { pathname: req.path, query: req.query, base, get });
   // A slow lookup never holds the page up.
-  return Promise.race([lookup, new Promise((r) => setTimeout(() => r(null), 300).unref?.())]);
+  const card = await Promise.race([lookup, new Promise((r) => setTimeout(() => r(null), 300).unref?.())]).catch(() => null);
+  const search = req.originalUrl.includes("?") ? req.originalUrl.slice(req.originalUrl.indexOf("?") + 1) : "";
+  return routePreload.inject(card || spaIndexCache.html, { pathname: req.path, search, user: getSessionUser(req)?.username || null });
 }
 
 /* ── New React client (client/dist) — mounted first so it owns `/` ── */
 const CLIENT_DIST = path.join(__dirname, "..", "client", "dist");
 const HAS_CLIENT_BUILD = fs.existsSync(path.join(CLIENT_DIST, "index.html"));
+// What each page needs, sent with index.html (src/route-preload.js).
+const routePreload = require("./route-preload").createRoutePreload(CLIENT_DIST);
 if (HAS_CLIENT_BUILD) {
+  // The home page goes through the same door as every other page.
+  app.get("/", (req, res, next) => {
+    spaIndex(req).then((html) => res.set("Cache-Control", "private, no-cache").type("html").send(html), next);
+  });
   app.use(
     express.static(CLIENT_DIST, {
       maxAge: IS_PROD ? "1h" : "0s",
@@ -6995,9 +7008,11 @@ io.on("connection", (socket) => {
     // the legacy SPA when no client build exists. Never served from a stale cache.
     res.setHeader("Cache-Control", "no-cache");
     if (!HAS_CLIENT_BUILD) return res.sendFile(path.join(__dirname, "..", "public", "index.html"));
-    // A shared link gets its page's own card (src/routes/og.js); anything else, the plain file.
-    spaIndexWithCard(req)
-      .then((html) => (html ? res.type("html").send(html) : res.sendFile(path.join(CLIENT_DIST, "index.html"))))
+    // A shared link gets its page's own card (src/routes/og.js), every page its own
+    // files and first calls (src/route-preload.js); if that fails, the plain file.
+    spaIndex(req)
+      // "private": it may name the signed-in member's own calls.
+      .then((html) => res.set("Cache-Control", "private, no-cache").type("html").send(html))
       .catch(() => res.sendFile(path.join(CLIENT_DIST, "index.html")));
   });
 
@@ -7131,6 +7146,11 @@ io.on("connection", (socket) => {
   // Jobs: every company's job feed about once an hour, spread over the hour (src/jobs/run.js).
   if (process.env.NODE_ENV !== "test" && process.env.DISABLE_SCRAPER !== "1" && process.env.DISABLE_JOBS !== "1") {
     require("./jobs/run").startJobsFetcher();
+  }
+
+  // The openings list, built before the first visitor opens Jobs (src/jobs/feed.js).
+  if (process.env.NODE_ENV !== "test") {
+    setTimeout(() => require("./jobs/feed").warm().catch((e) => console.warn("[jobs] list not ready:", e.message)), 2000).unref?.();
   }
 })();
 

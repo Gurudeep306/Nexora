@@ -1,7 +1,7 @@
 /*
   The gallery of Nexora Motion lessons at /motion-lab: in development with no
-  sign-in or server, and on the live site for staff (owner, 2026-12-17;
-  App.tsx MotionLabRoute). Under Nexora Ink it is the grammar lab
+  sign-in or server; off the live site (owner, 2026-12-21;
+  config/labs.ts). Under Nexora Ink it is the grammar lab
   (MotionLabInk.tsx); the query forms below still open single figures for
   screenshots.
 
