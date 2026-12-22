@@ -536,7 +536,7 @@
           "reason": "An empty language makes no sense for a disambiguated version."
         }
       ],
-      "verification": "E → E+E | E*E | id and its precedence-layered version both generate all expressions over +, *, id.",
+      "verification": "`E → E+E | E*E | id` and its precedence-layered version both generate all expressions over `+`, `*` and `id`.",
       "shortcut": "“Disambiguated” changes the trees and keeps the strings. So L(D) = L(G). Mark C.\n\n- **Works when:** the fixed grammar is still a grammar for the same language.\n- **Fails when:** someone only deletes a rule. `E → E + T | T`, `T → id` has one tree for each string, but it has lost every `*`."
     },
     "it-2007-cs-10": {
