@@ -25,7 +25,7 @@ export interface Placed {
 }
 
 const CELL = 34
-const MIN_CELL = 10
+const MIN_CELL = 8
 const PART = 26
 const STACK_W = 50
 const ROW = 36
@@ -58,8 +58,12 @@ export function layoutRun(pics: Picture[], width: number): Placed {
       const at = new Map<string, { x: number; y: number; w: number; h: number }>()
       for (let r = 0; r < rows; r++) {
         const row = (p.cards ?? []).filter((c) => c.row === r)
-        const need = row.map((c) => Math.max(textW(c.title ?? '', 12), ...c.lines.map((l) => textW(l, 14))) + 24)
-        const gap = Math.max(10, Math.min(36, (W - need.reduce((a, b) => a + b, 0)) / Math.max(1, row.length)))
+        const text = row.map((c) => Math.max(textW(c.title ?? '', 12), ...c.lines.map((l) => textW(l, 14))))
+        const words = text.reduce((a, b) => a + b, 0)
+        // On a phone the cards give up some of their side space before anything is cut off.
+        const inset = Math.max(6, Math.min(24, (W - 8 * (row.length - 1) - words) / Math.max(1, row.length)))
+        const need = text.map((t) => t + inset)
+        const gap = Math.max(6, Math.min(36, (W - need.reduce((a, b) => a + b, 0)) / Math.max(1, row.length)))
         let x = (W - need.reduce((a, b) => a + b, 0) - gap * (row.length - 1)) / 2
         row.forEach((c, k) => {
           at.set(c.id, { x, y: y + r * (tall + CARD_GAP), w: need[k], h: tall })

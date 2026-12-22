@@ -523,7 +523,7 @@ $wcx$ is a prefix exactly when $x$ is a prefix of $w^R$.
 :::
 
 :::answer
-$\{0,1\}^* \cup \{wcx : x \text{ is a prefix of } w^R\}$. Context-free, and **not regular**: the marker must still be matched.
+$\{0,1\}^* \cup \{wcx : x \text{ is a prefix of } w^R\}$. Context-free, and **not regular**: what follows the c must still match.
 :::
 
 :::machine{#fig-ex-prefix-with-marker spec="toc-08-ex-prefix-with-marker" depth="quick"}

@@ -194,8 +194,8 @@ $n = q$ is not: they cross. Look at the **places**, not at the number of conditi
 ::::example{#ex-side-by-side view="row" level="easy" title="Two pairs, one after the other" adds="arcs side by side use the stack one after the other" depth="quick"}
 Is $\{a^n b^n c^m d^m\}$ context-free?
 
-:::step{why="Draw one arc for each pair."}
-a to b, and c to d. The first pair is closed before the second one opens.
+:::step{why="The first pair is closed before the second one opens, so the stack is empty again."}
+Draw one arc from a to b, and one from c to d.
 :::
 
 :::answer

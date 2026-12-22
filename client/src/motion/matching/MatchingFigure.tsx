@@ -171,8 +171,8 @@ function Three({ spec }: { spec: Of<'three'> }) {
 }
 
 function MirrorFig({ spec }: { spec: Of<'mirror'> }) {
-  const [mode, setMode] = useState<Mirror>('reverse')
-  const w = useWord(spec.tries.reverse[0])
+  const [mode, setMode] = useState<Mirror>(spec.start ?? 'reverse')
+  const w = useWord(spec.tries[spec.start ?? 'reverse'][0])
   const frames = useMemo(() => mirrorFrames(mode, w.word), [mode, w.word])
   return (
     <>
