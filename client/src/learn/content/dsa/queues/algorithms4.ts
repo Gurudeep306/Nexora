@@ -29,25 +29,55 @@ while true                                        // the simulation (slow)
 total ← Σ min(t[i], t[k]) for i ≤ k
       + Σ min(t[i], t[k] − 1) for i > k           // the count (fast)   @formula`,
     cpp: `
-long long total = 0;
+queue<pair<int, int>> q;                          // (person, tickets left)
+int t = 0;
+while (true) {
+    auto [i, left] = q.front(); q.pop(); t++;     // @buy
+    if (left > 1) q.push({i, left - 1});          // @back
+    else if (i == k) break;                       // @done
+}
+long long total = 0;                              // or count, in O(n):
 for (int i = 0; i < n; i++)
-    total += i <= k ? min(t[i], t[k]) : min(t[i], t[k] - 1);   // @formula`,
+    total += i <= k ? min(w[i], w[k]) : min(w[i], w[k] - 1);   // @formula`,
     java: `
-long total = 0;
+int time = 0;
+while (true) {
+    int[] p = q.pollFirst(); time++;              // @buy
+    if (p[1] > 1) { p[1]--; q.addLast(p); }       // @back
+    else if (p[0] == k) break;                    // @done
+}
+long total = 0;                                   // or count, in O(n):
 for (int i = 0; i < n; i++)
-    total += i <= k ? Math.min(t[i], t[k]) : Math.min(t[i], t[k] - 1);   // @formula`,
+    total += i <= k ? Math.min(w[i], w[k]) : Math.min(w[i], w[k] - 1);   // @formula`,
     python: `
-total = sum(min(x, t[k]) if i <= k else min(x, t[k] - 1)
-            for i, x in enumerate(t))             # @formula`,
+time = 0
+while True:
+    i, left = q.popleft(); time += 1              # @buy
+    if left > 1: q.append((i, left - 1))          # @back
+    elif i == k: break                            # @done
+total = sum(min(x, w[k]) if i <= k else min(x, w[k] - 1)
+            for i, x in enumerate(w))             # or count, in O(n)   @formula`,
     js: `
-let total = 0;
+let time = 0;
+while (true) {
+  const i = id[head], left = rest[head++]; time++;   // @buy
+  if (left > 1) { id.push(i); rest.push(left - 1); } // @back
+  else if (i === k) break;                           // @done
+}
+let total = 0;                                       // or count, in O(n):
 for (let i = 0; i < n; i++)
-  total += i <= k ? Math.min(t[i], t[k]) : Math.min(t[i], t[k] - 1);   // @formula`,
+  total += i <= k ? Math.min(w[i], w[k]) : Math.min(w[i], w[k] - 1);   // @formula`,
     c: `
-long long total = 0;
+int time = 0;
+while (1) {
+    int i = id[head], left = rest[head++]; time++;   // @buy
+    if (left > 1) { id[tail] = i; rest[tail++] = left - 1; }   // @back
+    else if (i == k) break;                          // @done
+}
+long long total = 0;                                 /* or count, in O(n): */
 for (int i = 0; i < n; i++) {
-    long long cap = i <= k ? t[k] : t[k] - 1;
-    total += t[i] < cap ? t[i] : cap;             // @formula
+    long long cap = i <= k ? w[k] : w[k] - 1;
+    total += w[i] < cap ? w[i] : cap;                // @formula
 }`,
   },
   run: ({ arr, k }) =>
@@ -280,6 +310,7 @@ while queue not empty
   for each fresh neighbour: rot it, enqueue (it, m + 1)   // @rot
 answer ← last minute, or −1 if fresh remain            // @done`,
     cpp: `
+for (int i = 0; i < r; i++) for (int j = 0; j < c; j++) if (g[i][j] == '2') q.push({i, j, 0}); else if (g[i][j] == '1') fresh++;   // @start
 while (!q.empty()) {
     auto [i, j, m] = q.front(); q.pop(); last = m;     // @spread
     for (auto [a, b] : nbrs(i, j))
@@ -287,6 +318,7 @@ while (!q.empty()) {
 }
 return fresh ? -1 : last;                              // @done`,
     java: `
+for (int x = 0; x < r * c; x++) if (g[x] == '2') { q[t] = x; tm[t++] = 0; } else if (g[x] == '1') fresh++;   // @start
 while (h < t) {
     int cell = q[h], m = tm[h++]; last = m;            // @spread
     for (int nb : nbrs(cell))
@@ -294,6 +326,8 @@ while (h < t) {
 }
 return fresh > 0 ? -1 : last;                          // @done`,
     python: `
+q = deque((i, j, 0) for i in range(r) for j in range(c) if g[i][j] == '2')
+fresh = sum(row.count('1') for row in g)       # @start
 while q:
     i, j, m = q.popleft(); last = m               # @spread
     for a, b in nbrs(i, j):
@@ -301,6 +335,7 @@ while q:
             g[a][b] = '2'; fresh -= 1; q.append((a, b, m + 1))   # @rot
 return -1 if fresh else last                      # @done`,
     js: `
+for (let x = 0; x < r * c; x++) if (g[x] === '2') { q[t] = x; tm[t++] = 0; } else if (g[x] === '1') fresh++;   // @start
 while (h < t) {
   const cell = q[h], m = tm[h++]; last = m;       // @spread
   for (const nb of nbrs(cell))
@@ -308,6 +343,7 @@ while (h < t) {
 }
 return fresh ? -1 : last;                         // @done`,
     c: `
+for (int x = 0; x < r * c; x++) if (g[x] == '2') { q[t] = x; tm[t++] = 0; } else if (g[x] == '1') fresh++;   // @start
 while (h < t) {
     int cell = q[h], m = tm[h++]; last = m;       // @spread
     for (int k = 0; k < 4; k++) { int nb = nbr(cell, k);

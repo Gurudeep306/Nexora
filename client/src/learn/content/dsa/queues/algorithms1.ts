@@ -601,16 +601,20 @@ for i ← 0 to n − 1
   if tank < 0: start ← i + 1; tank ← 0         // nobody so far can start   @reset
 return start                                   // @done`,
     cpp: `
-int start = 0; long long tank = 0, total = 0;
+long long total = 0;                                       // a start exists only if total ≥ 0
+for (int i = 0; i < n; i++) total += gas[i] - cost[i];     // @total
+int start = 0; long long tank = 0;
 for (int i = 0; i < n; i++) {
-    tank += gas[i] - cost[i]; total += gas[i] - cost[i];   // @drive
+    tank += gas[i] - cost[i];                              // @drive
     if (tank < 0) { start = i + 1; tank = 0; }             // @reset
 }
 return total < 0 ? -1 : start;                             // @done`,
     java: `
-int start = 0; long tank = 0, total = 0;
+long total = 0;                                            // a start exists only if total ≥ 0
+for (int i = 0; i < n; i++) total += gas[i] - cost[i];     // @total
+int start = 0; long tank = 0;
 for (int i = 0; i < n; i++) {
-    tank += gas[i] - cost[i]; total += gas[i] - cost[i];   // @drive
+    tank += gas[i] - cost[i];                              // @drive
     if (tank < 0) { start = i + 1; tank = 0; }             // @reset
 }
 return total < 0 ? -1 : start;                             // @done`,
@@ -622,16 +626,20 @@ for i in range(n):
     if tank < 0: start, tank = i + 1, 0        # @reset
 return start                                   # @done`,
     js: `
-let start = 0, tank = 0, total = 0;
+let total = 0;                                             // a start exists only if total ≥ 0
+for (let i = 0; i < n; i++) total += gas[i] - cost[i];     // @total
+let start = 0, tank = 0;
 for (let i = 0; i < n; i++) {
-  tank += gas[i] - cost[i]; total += gas[i] - cost[i];     // @drive
+  tank += gas[i] - cost[i];                                // @drive
   if (tank < 0) { start = i + 1; tank = 0; }               // @reset
 }
 return total < 0 ? -1 : start;                             // @done`,
     c: `
-int start = 0; long long tank = 0, total = 0;
+long long total = 0;                                       /* a start exists only if total ≥ 0 */
+for (int i = 0; i < n; i++) total += gas[i] - cost[i];     // @total
+int start = 0; long long tank = 0;
 for (int i = 0; i < n; i++) {
-    tank += gas[i] - cost[i]; total += gas[i] - cost[i];   // @drive
+    tank += gas[i] - cost[i];                              // @drive
     if (tank < 0) { start = i + 1; tank = 0; }             // @reset
 }
 return total < 0 ? -1 : start;                             // @done`,
