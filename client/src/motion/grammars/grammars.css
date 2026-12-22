@@ -1,0 +1,77 @@
+/*
+  Nexora Motion, grammars (docs/ui/grammars.md). Controls and inks come from
+  automata.css; this file has only the drawing's own pieces. Variables are
+  circles, terminals are filled tiles, so they differ without colour.
+*/
+.gm-stage { display: grid; gap: 18px 28px; min-width: 0; padding: 4px 0 10px; }
+.gm-stage[data-rules] { grid-template-columns: minmax(0, max-content) minmax(0, 1fr); align-items: start; }
+.gm-draw { min-width: 0; }
+.gm-svg { display: block; overflow: visible; }
+.gm .gm-rules { display: grid; gap: 6px; margin: 0; padding: 12px 14px; border-radius: 10px; background: var(--surface-3); font: 500 14px/24px var(--fig-mono); color: var(--text); }
+.gm .gm-rules > div { display: grid; grid-template-columns: auto auto; justify-content: start; gap: 0; }
+.gm .gm-rules dt { margin: 0; font-weight: 600; }
+.gm .gm-rules dt::after { content: '→'; padding: 0 8px; font-weight: 400; color: var(--text-3); }
+.gm .gm-rules dd { max-width: 9.5em; margin: 0; }
+.gm .gm-rules dd > span { white-space: nowrap; display: inline-block; }
+.gm .gm-rules i { padding: 0 6px; font-style: normal; color: var(--text-3); }
+.gm .gm-rules b { padding: 2px 4px; margin: 0 -4px; border-radius: 5px; font-weight: 500; transition: background-color 180ms, color 180ms; }
+.gm .gm-rules b[data-tone='hot'] { background: var(--fig-accent); color: var(--fig-on-ink); font-weight: 600; }
+
+.gm-face { fill: var(--surface-1); stroke: var(--fig-line); stroke-width: 1.5; transition: fill 200ms, stroke 200ms; }
+.gm-text { font: 500 13px var(--fig-sans); fill: var(--fig-ink); dominant-baseline: central; transition: fill 200ms; }
+.gm-text[data-mono] { font-family: var(--fig-mono); font-weight: 600; }
+.gm-text[data-bold] { font-weight: 650; }
+.gm-term .gm-face, .gm-chip .gm-face, .gm-cell .gm-face { fill: var(--surface-3); stroke: transparent; }
+.gm-dot .gm-face { fill: var(--fig-line); stroke: var(--fig-paper); }
+.gm-strike { stroke: var(--text-3); stroke-width: 1.5; }
+
+.gm-piece[data-tone='now'] .gm-face { fill: var(--fig-ink); stroke: var(--fig-ink); }
+.gm-piece[data-tone='now'] .gm-text { fill: var(--fig-on-ink); }
+.gm-piece[data-tone='hot'] .gm-face { fill: var(--fig-accent); stroke: var(--fig-accent); }
+.gm-piece[data-tone='hot'] .gm-text { fill: var(--fig-on-ink); }
+.gm-piece[data-tone='named'] .gm-face { stroke: var(--fig-accent); stroke-width: 3; }
+.gm-piece[data-tone='read'] .gm-face { fill: transparent; stroke: var(--fig-faint); }
+.gm-piece[data-tone='read'] .gm-text, .gm-piece[data-tone='gone'] .gm-text { fill: var(--text-3); }
+.gm-piece[data-tone='gone'] .gm-face { fill: transparent; stroke: var(--fig-faint); stroke-dasharray: 4 3.5; }
+.gm-piece[data-tone='good'] .gm-face { fill: var(--ok); stroke: var(--ok); }
+.gm-piece[data-tone='bad'] .gm-face { fill: var(--err); stroke: var(--err); }
+.gm-piece:is([data-tone='good'], [data-tone='bad']) .gm-text { fill: var(--fig-on-ink); }
+.gm-words[data-tone='quiet'] .gm-text { fill: var(--text-3); }
+.gm-words[data-tone='hot'] .gm-text { fill: var(--fig-accent); }
+.gm-cell[data-tone='quiet'] .gm-face { opacity: 0.55; }
+
+.gm-line { fill: none; stroke: var(--fig-quiet); stroke-width: 1.5; stroke-linecap: round; transition: stroke 180ms; }
+.gm-line[data-tone='hot'] { stroke: var(--fig-accent); stroke-width: 2.5; }
+.gm-line[data-tone='named'] { stroke: var(--fig-ink); stroke-width: 2.25; }
+.gm-line[data-tone='quiet'] { stroke: var(--fig-faint); }
+.gm-line[data-tone='good'] { stroke: var(--ok); stroke-width: 2; }
+.gm-line[data-tone='bad'] { stroke: var(--err); stroke-width: 2.25; }
+.gm-line[data-dashed] { stroke-dasharray: 5 5; }
+
+/* write your own grammar, and the table to fill */
+.gm-own { display: grid; gap: 10px; }
+.gm-area { width: 100%; min-height: 104px; padding: 10px 12px; border: 0; border-radius: 10px; background: var(--surface-1); box-shadow: inset 0 0 0 1px var(--edge); color: var(--text); font: 500 15px/26px var(--fig-mono); resize: vertical; }
+.gm-area:focus-visible { outline: 2px solid var(--link); outline-offset: 2px; }
+.gm-tip { margin: 0; font-size: 14px; line-height: 1.5; color: var(--text-3); }
+.gm-tip code { font: 500 13px var(--fig-mono); color: var(--text-2); }
+.gm-pyramid { display: grid; justify-items: center; gap: 5px; }
+.gm-pyramid > div { display: flex; gap: 5px; }
+.gm-slot { display: grid; place-items: center; width: min(72px, calc((100cqi - 30px) / var(--n))); min-height: 44px; padding: 0 2px; border: 0; border-radius: 8px; background: var(--surface-3); color: var(--text); font: 600 14px var(--fig-mono); cursor: pointer; }
+.gm-slot[data-empty] { color: var(--text-3); }
+.gm-slot[data-open] { background: var(--fig-ink); color: var(--fig-on-ink); }
+.gm-slot[data-wrong] { background: var(--err); color: var(--fig-on-ink); }
+.gm-letter { width: min(72px, calc((100cqi - 30px) / var(--n))); text-align: center; font: 600 15px var(--fig-mono); color: var(--text-2); }
+.gm-pick { display: flex; flex-wrap: wrap; align-items: center; gap: 8px; min-height: 44px; font-size: 14px; color: var(--text-2); }
+
+@container (max-width: 560px) {
+  .gm-stage[data-rules] { grid-template-columns: minmax(0, 1fr); }
+  .gm .gm-rules { display: flex; flex-wrap: wrap; gap: 2px 22px; }
+  .gm .gm-rules dd { max-width: none; }
+}
+:root[data-ui='ink'] .gm .gm-tip { margin-block: 0; }
+:root[data-ui='ink'] .gm .gm-rules :is(dt, dd) { font: inherit; color: inherit; margin: 0; padding: 0; }
+:root[data-ui='ink'] .gm .gm-rules dt { font-weight: 600; }
+@media (prefers-reduced-motion: reduce) {
+  .gm-stage * { transition: none !important; }
+}
+.gm .gm-mono { font-family: var(--fig-mono); }
