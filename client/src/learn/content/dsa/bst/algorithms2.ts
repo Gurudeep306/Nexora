@@ -250,7 +250,7 @@ export const bstLca: Algorithm = {
   title: 'LCA in a BST: walk down until p and q split',
   blurb: 'If both keys are smaller than the node, their common ancestor is on the left; both larger, on the right. The first node where they fall on different sides (or that equals one of them) is the LCA.',
   legend: { active: 'current', compare: 'p and q', found: 'LCA' },
-  inputs: [KEYS('50 30 70 20 40 60 80 35 45 65'), NUM('p', 'p', 35), NUM('q', 'q', 20)],
+  inputs: [KEYS('50 30 70 20 40 60 80 35 45 65 42 48'), NUM('p', 'p', 42), NUM('q', 'q', 48)],
   random: () => {
     const ks = randomKeys(10)
     const a = ks[rint(0, ks.length - 1)]
@@ -673,10 +673,13 @@ struct Node* rotateRight(struct Node* y) {
         return out.join(' ')
       }
       const before = order()
-      T.clear().role(y, 'active').role(x, 'compare')
+      T.clear().role(y, 'active')
+      T.ptr('y', y)
+      t.step('before', `Rotate ${dir} at y = ${T.v(y)}. Note the inorder now: ${before}. A rotation must keep it.`, { inorder: before })
+      T.role(x, 'compare')
       if (mid) T.role(mid, 'found')
-      T.ptr('y', y).ptr('x', x)
-      t.step('before', `Rotate ${dir} at y = ${T.v(y)}. Its ${dir === 'right' ? 'left' : 'right'} child x = ${T.v(x)} will move up.${mid ? ` ${T.v(mid)}'s subtree lies between x and y in sorted order.` : ''}`, { inorder: before })
+      T.ptr('x', x)
+      t.step('before', `Its ${dir === 'right' ? 'left' : 'right'} child x = ${T.v(x)} will move up.${mid ? ` ${T.v(mid)}'s subtree lies between x and y in sorted order.` : ''}`, { inorder: before })
       rotate(T, y, dir)
       T.clear().role(y, 'active').role(x, 'compare')
       if (mid) T.role(mid, 'found')
