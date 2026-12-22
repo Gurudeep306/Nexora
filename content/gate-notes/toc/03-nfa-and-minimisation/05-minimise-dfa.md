@@ -124,7 +124,7 @@ Then 2 leaves the group, then 1.
 ::::example{#ex-mod-four view="row" level="gate" title="Divisible by 4: three states" adds="remainders are not always the minimum" depth="quick"}
 The DFA for binary numbers divisible by 4 keeps the remainder: on bit $c$, $r$ goes to $(2r + c) \bmod 4$. How many states has the minimal DFA?
 
-:::step{why="Write the rows."}
+:::step{why="Row $r$ is $2r$ and $2r + 1$, both mod 4."}
 0: 0, 1. 1: 2, 3. 2: 0, 1. 3: 2, 3.
 :::
 
@@ -299,7 +299,7 @@ Ask what the machine counts, and write the remainder on each state. If only the 
 ::::example{#ex-at-once view="row" level="easy" title="One look is enough" adds="ε is a separating string" depth="quick"}
 In the DFA for “ends with `ab`”, compare the start x with the accepting state z. Which is the shortest string that tells them apart?
 
-:::step{why="Read nothing."}
+:::step{why="The empty string ends where it starts, and only z has a ring."}
 z accepts and x does not.
 :::
 
@@ -337,7 +337,7 @@ The DFA for binary numbers divisible by 6 keeps the remainder $r$: on bit $c$ it
 So each pair has equal rows.
 :::
 
-:::step{why="Compare the answers. Only 0 accepts."}
+:::step{why="Only 0 accepts."}
 1 and 4 both reject. 2 and 5 both reject. 0 and 3 differ.
 :::
 
@@ -481,7 +481,7 @@ Each cell is next state / output.
 | C | D/0 | C/1 |
 | D | B/0 | D/0 |
 
-:::step{why="Compare what the rows write: 00, 00, 01, 00."}
+:::step{why="The rows write 00, 00, 01, 00."}
 $\{A, B, D\}$ and $\{C\}$.
 :::
 
@@ -524,7 +524,7 @@ They differ at once.
 ::::example{#ex-trade-places view="row" level="medium" title="They only trade places" adds="no equal rows, and still one state" depth="quick"}
 A: 0 → B/0, 1 → A/1. B: 0 → A/0, 1 → B/1. The rows are different. How many states are needed?
 
-:::step{why="Compare what they write, not where they go."}
+:::step{why="The first split looks at what a state writes, not at where it goes."}
 Both write 0 on 0 and 1 on 1: one group.
 :::
 
@@ -543,7 +543,7 @@ Nothing splits.
 ::::example{#ex-three-rounds view="row" level="gate" title="Five states, three rounds" adds="a split that only shows after two symbols" depth="quick"}
 A: C/0, E/0. B: D/1, A/0. C: C/0, C/0. D: B/1, A/0. E: D/0, D/0. (First on 0, then on 1.) Minimise.
 
-:::step{why="Split by output rows."}
+:::step{why="States with different output rows are told apart by one symbol."}
 $\{A, C, E\}$ write 00, $\{B, D\}$ write 10.
 :::
 
@@ -551,7 +551,7 @@ $\{A, C, E\}$ write 00, $\{B, D\}$ write 10.
 $\{A, C\}$, $\{E\}$, $\{B, D\}$
 :::
 
-:::step{why="Now A goes to E on 1, and C does not."}
+:::step{why="A goes to E on 1, and C does not."}
 $\{A\}$, $\{C\}$, $\{E\}$, $\{B, D\}$. B and D only trade places.
 :::
 

@@ -61,7 +61,7 @@ Find $\hat\delta(p, ab)$.
 | r | p | – | – |
 | s | – | s | – |
 
-:::step{why="Follow ε again and again: p to q, then q to s."}
+:::step{why="The ε-arrows form a chain: p to q, then q to s."}
 Close p: $\{p, q, s\}$.
 :::
 
@@ -89,7 +89,7 @@ If ε-arrows lead from p to q **and back**, the two are always live together. Wr
 ::::example{#ex-one-way view="row" level="easy" title="ε-arrows point one way" adds="the closure follows arrows forwards only" depth="quick"}
 p →(ε) q →(ε) r, and r loops on a. Write the ε-closure of each state.
 
-:::step{why="Start with the state itself, then follow ε-arrows forwards."}
+:::step{why="A closure holds the state itself and all that ε-arrows reach forwards."}
 $E(p) = \{p, q, r\}$, $E(q) = \{q, r\}$, $E(r) = \{r\}$
 :::
 
@@ -127,7 +127,7 @@ Its string has length 2.
 ::::example{#ex-survivors view="row" level="gate" title="How many strings keep a state alive?" adds="counting with the empty set" depth="quick"}
 p loops on a, p →(ε) q, q loops on b. For how many strings of length 4 is the live set **not** empty?
 
-:::step{why="Find what empties the set. After a b only q is live, and q cannot read a."}
+:::step{why="After a b only q is live, and q cannot read a."}
 The set dies exactly when an a comes after a b.
 :::
 
@@ -229,7 +229,7 @@ Over $\{a\}$: p →(a) q, q →(a) p, q →(ε) r, r →(a) t, t →(a) p. p is 
 One round reads 2 symbols, p q p. The other reads 3, p q r t p.
 :::
 
-:::step{why="Which lengths are sums of 2’s and 3’s?"}
+:::step{why="One round has length 2 or 3, so the lengths are the sums of 2’s and 3’s."}
 0, 2, 3, 4, 5, 6 and all later ones. Only 1 is missing.
 :::
 
@@ -329,11 +329,11 @@ To $\{s\}$. The rows of p, q and r become the same.
 ::::example{#ex-count-arrows view="row" level="gate" title="Count the arrows that come out" adds="one table answers a counting question" depth="quick"}
 p loops on a, q on b, r on a, with p →(ε) q →(ε) r. Remove the ε-arrows. How many arrows does the new NFA have, counting one for each state, symbol and target?
 
-:::step{why="Close, read a, close."}
+:::step{why="Each row is: close, read a, close."}
 p: $\{p, q, r\}$. q: $\{r\}$. r: $\{r\}$. That is 5.
 :::
 
-:::step{why="Close, read b, close."}
+:::step{why="Each row is: close, read b, close."}
 p: $\{q, r\}$. q: $\{q, r\}$. r: none. That is 4.
 :::
 
@@ -374,7 +374,7 @@ machine for $L(M)\,L(N)$.
 Add ε from p to q, and take the ring off p.
 :::
 
-:::step{why="Check strings that use one part."}
+:::step{why="$\varepsilon \in L(N)$, so the second part may be empty."}
 $\varepsilon$ and `aa` are still accepted: the machine slides to q for free at the end.
 :::
 
