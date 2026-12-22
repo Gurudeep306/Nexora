@@ -23,6 +23,7 @@ import { useAgentPageContext } from '@/context/AgentContext'
 import { useVoiceAction } from '@/voice/actions/useVoiceAction'
 import { subjectHref } from '@/components/nexus/course'
 import { useCourseTree } from '@/components/courses/tree'
+import { SubjectArt, hueFor } from '@/components/ink/SubjectArt'
 import { QuestionBank } from '@/gate/notes/QuestionBank'
 import { useBook } from './useBook'
 import { useSubject, useSubjectRoute, type SubjectData } from './useSubject'
@@ -68,6 +69,8 @@ function SubjectBook({ subject, data }: { subject: string; data: SubjectData }) 
   const navigate = useNavigate()
   const hasBook = isDsa || !!notesId
   const tree = useCourseTree()
+  // The subject's own picture beside its title, in its family's hue (as on the Courses cards).
+  const art = <SubjectArt id={subject} hue={hueFor(cluster?.stream ?? tree.data?.subjects.find((x) => x.id === subject)?.stream ?? 'core-cs')} size={56} />
   const webChapters = tree.data?.subjects.find((x) => x.id === subject)?.chapters.length ?? 0
   const offered = { lessons: hasBook, questions: !!notesId, map: webChapters >= 2 }
   const view = new URLSearchParams(location.search).get('view')
@@ -136,7 +139,7 @@ function SubjectBook({ subject, data }: { subject: string; data: SubjectData }) 
   if (!hasBook) {
     const pyq = cluster?.gate?.pyq ?? null
     return (
-      <BookTemplate className="sj" header={<PageHeader title={name} fact={firstLineOf(nexus.subject?.description ?? '') || undefined} />}>
+      <BookTemplate className="sj" header={<PageHeader title={name} art={art} fact={firstLineOf(nexus.subject?.description ?? '') || undefined} />}>
         <div className="pm-card sj-soon" data-area="learn">
           <span className="sj-soon-badge">Coming soon</span>
           <p className="sj-soon-title">The lessons for {name} are being written.</p>
@@ -215,7 +218,7 @@ function SubjectBook({ subject, data }: { subject: string; data: SubjectData }) 
       rail={rail}
       header={
         <>
-          <PageHeader title={name} fact={firstLine || undefined} menu={menu} tabs={tabs} />
+          <PageHeader title={name} art={art} fact={firstLine || undefined} menu={menu} tabs={tabs} />
           {tab !== 'lessons' && reading}
         </>
       }

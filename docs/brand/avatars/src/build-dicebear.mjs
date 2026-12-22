@@ -1,6 +1,8 @@
 /*
-  The 2026-12 avatar set: 72 pictures drawn with DiceBear (core MIT) from five
-  styles whose licences allow it (owner's ask: "a new and really good set").
+  The avatar set drawn with DiceBear (core MIT) from styles whose licences
+  allow it. Studio (32, 2026-12-20) is the one offered in the picker; the
+  earlier 72 in five styles (owner's ask: "a new and really good set") stay
+  so saved choices keep working.
   Each picture is a fixed seed, hand-picked from 40 candidates per style for a
   friendly face and a spread of skin tones, on the site's soft tones.
 
@@ -20,8 +22,21 @@ import { fileURLToPath } from 'node:url'
 
 const OUT = join(fileURLToPath(import.meta.url), '..', '..', '..', '..', '..', 'client', 'public', 'avatars')
 const BG = ['e7efff', 'ddf4e9', 'fdf0d9', 'fde7ed', 'eee8fd', 'dff2fa', 'fdebdd']
+// Studio (owner, 2026-12-20: "a top quality, decent set"): one style only, black line portraits
+// on quiet neutral grounds, clear glasses only (no sunglasses), no gestures or badges, an even
+// mix of women and men, hand-picked from 104 candidates (seeds studio-0 … studio-103).
+const NEUTRAL = ['ecebe7', 'e4e8ef', 'e8ece6', 'efe9e3', 'e9e6ee', 'e3ecee']
 
 export const GROUPS = [
+  {
+    group: 'studio',
+    style: notionists,
+    key: 'studio',
+    bg: NEUTRAL,
+    opts: { glasses: ['variant03', 'variant08', 'variant11'], glassesProbability: 20, beardProbability: 12, gestureProbability: 0, bodyIconProbability: 0 },
+    picks: [4,  0,  7,  2,  10,  9,  11,  12,  18,  13,  31,  21,  33,  22,  40,  29,  44,  36,  50,  43,  61,  49,  66,  55,  75,  59,  81,  71,  90,  82,  99,  91],
+    ids: ['aanya',  'advik',  'bhumi',  'chirag',  'esha',  'darsh',  'inaya',  'faiz',  'gargi',  'hiren',  'kashvi',  'jatin',  'mahi',  'lakshya',  'yamini',  'naveen',  'oviya',  'parth',  'rhea',  'samar',  'alina',  'ujjwal',  'trisha',  'wasim',  'vani',  'zubin',  'bina',  'aryan',  'ekta',  'devansh',  'latika',  'kunal'],
+  },
   {
     group: 'sketch',
     style: lorelei,
@@ -66,10 +81,13 @@ export const GROUPS = [
 
 if (process.argv[1] === fileURLToPath(import.meta.url)) {
   let n = 0
-  for (const g of GROUPS) {
+  // `node build-dicebear.mjs studio` writes one group only.
+  const only = process.argv[2]
+  for (const g of GROUPS.filter((x) => !only || x.group === only)) {
     g.picks.forEach((i, k) => {
       // The candidate seed and colour rotation used when the set was chosen.
-      const svg = createAvatar(g.style, { seed: `${g.key}-${i}`, backgroundColor: [BG[i % BG.length]], ...g.opts })
+      const bg = g.bg ?? BG
+      const svg = createAvatar(g.style, { seed: `${g.key}-${i}`, backgroundColor: [bg[i % bg.length]], ...g.opts })
         .toString()
       writeFileSync(join(OUT, `${g.ids[k]}.svg`), svg)
       n++

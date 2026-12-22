@@ -25,7 +25,7 @@
   output folder for a person to approve (copy it in, in a pull request);
   with --require-baselines a new picture fails too. Pictures are only
   comparable from the same browser and fonts, so CI takes them in the pinned
-  Playwright image (.github/workflows/ci.yml).
+  Playwright image (.github/workflows/engineering-browser.yml).
 
   Smoothness (VISUALS.md §6.5): on the mid-range phone profile (the CPU
   slowed to a mid-tier phone's speed, Lighthouse BenchmarkIndex 440, at most

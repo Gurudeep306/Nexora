@@ -11,6 +11,14 @@
 //          catalog_meta stays in core: triggers on problems bump it, and a
 //          trigger can only write to its own database.
 //   logs   append-only records (audit trail, code replays)
+//   jobs   job openings and everything read from companies' job systems
+//          (docs/jobs/research/fetching.md §4.1). It can always be read again
+//          from the sources, so in production it is a local file on the
+//          server's own disk (JOBS_DB_FILE, default data/jobs.db), never
+//          Turso: tens of thousands of openings rewritten every hour would
+//          pass the free plan's write and sync limits. What people make
+//          (trackers, reports, hand-added openings, corrections, staff logos,
+//          notices staff publish) stays in core.
 //
 // Each store can point at its own database (TURSO_<STORE>_URL and
 // TURSO_<STORE>_AUTH_TOKEN). A store with no URL of its own uses the core
@@ -20,11 +28,16 @@
 // it.
 // ─────────────────────────────────────────────────────────────────────────────
 
-const STORES = ['core', 'hive', 'files', 'cache', 'logs'];
+const STORES = ['core', 'hive', 'files', 'cache', 'logs', 'jobs'];
 
-const FILES = new Set(['uploads', 'upload_chunks', 'statement_media', 'statement_media_chunks']);
+const FILES = new Set(['uploads', 'upload_chunks', 'statement_media', 'statement_media_chunks', 'jobs_logos']);
 const CACHE = new Set(['translation_cache', 'catalog_snapshot', 'idem_keys', 'login_fail']);
 const LOGS = new Set(['audit_log', 'code_replays', 'eng_errors', 'eng_health', 'client_errors', 'runner_checks', 'service_checks', 'vitals']);
+const JOBS = new Set([
+  'jobs_openings', 'jobs_opening_sources', 'jobs_opening_versions', 'jobs_companies', 'jobs_sources',
+  'jobs_runs', 'jobs_fetch_cache', 'jobs_pending_companies', 'jobs_discover', 'jobs_settings',
+  'jobs_openings_fts', 'jobs_telegram_sent', 'jobs_telegram_queue', 'jobs_telegram_runs', 'jobs_tg_chat',
+]);
 
 /** The store a table belongs to. */
 function storeOfTable(name) {
@@ -34,6 +47,7 @@ function storeOfTable(name) {
   if (FILES.has(t)) return 'files';
   if (CACHE.has(t)) return 'cache';
   if (LOGS.has(t)) return 'logs';
+  if (JOBS.has(t)) return 'jobs';
   return 'core';
 }
 
@@ -62,6 +76,17 @@ function storeOfSql(sql) {
   return store;
 }
 
+/**
+ * Stores kept in a local file on this server instead of Turso, when the site
+ * runs on Turso and no TURSO_<STORE>_URL names one: the jobs store
+ * (JOBS_DB_FILE, default data/jobs.db). → { store: absolute file path }.
+ */
+function localStores(env = process.env) {
+  if (String(env.TURSO_JOBS_URL || '').trim()) return {};
+  const file = String(env.JOBS_DB_FILE || '').trim() || require('path').join(__dirname, '..', 'data', 'jobs.db');
+  return { jobs: require('path').resolve(file) };
+}
+
 /** Which stores have a database of their own in this environment. */
 function storeUrls(env = process.env) {
   const out = {};
@@ -73,4 +98,4 @@ function storeUrls(env = process.env) {
   return out;
 }
 
-module.exports = { STORES, storeOfTable, storeOfSql, storeUrls };
+module.exports = { STORES, storeOfTable, storeOfSql, storeUrls, localStores };

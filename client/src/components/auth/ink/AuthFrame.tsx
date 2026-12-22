@@ -66,15 +66,20 @@ function AppLinks() {
   )
 }
 
-export function AuthFrame({ children, colophon = true }: { children: ReactNode; colophon?: boolean }) {
+/**
+ * `wide` gives the card room for choice cards (Welcome, the first run after sign-up, sits in this
+ * same frame so the way in reads as one flow); `foot` replaces the footer line; `skip` names the
+ * skip link's target.
+ */
+export function AuthFrame({ children, colophon = true, wide, foot, skip = 'Skip to sign-in' }: { children: ReactNode; colophon?: boolean; wide?: boolean; foot?: ReactNode; skip?: string }) {
   const [paused, setPaused] = useState(false)
   const toggle = () => setPaused((p) => !p)
   return (
-    <div className="ai-page">
+    <div className="ai-page" data-wide={wide || undefined}>
       <Backdrop />
       {colophon && <EquationField paused={paused} avoid=".ai-col, .ai-top > *, .ai-foot > *" />}
       <a className="ai-skip" href="#ai-form">
-        Skip to sign-in
+        {skip}
       </a>
       <header className="ai-top">
         <Link to="/" className="ai-wordmark" aria-label="NexoraGuru home">
@@ -90,7 +95,7 @@ export function AuthFrame({ children, colophon = true }: { children: ReactNode; 
 
       </main>
       <footer className="ai-foot">
-        <p>Passwords are stored hashed. Reset links work once and expire in 30 minutes.</p>
+        {foot ?? <p>Passwords are stored hashed. Reset links work once and expire in 30 minutes.</p>}
         {colophon && <AppLinks />}
       </footer>
       {colophon && (

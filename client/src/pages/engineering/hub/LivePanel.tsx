@@ -19,6 +19,7 @@ import { lookup, measure, panel as readPanel, readHello, type HelloData, type Pa
 import { inDesktopApp } from '@/lib/desktopApp'
 import { visitOf, type Hop, type HopId, type Visit } from './visit'
 import { inkOn, useInk } from '@/lib/ink'
+import { Dropdown } from '@/components/sc/dropdown'
 
 /* Nexora Ink: text takes the ep-i-* classes (ep.css, under :root[data-ui='ink']); the old look keeps its own.
    Each panel subscribes with useInk(), so it re-renders when the switch flips. */
@@ -382,11 +383,11 @@ export function DnsLookup({ t, defaultName, level = 3 }: { t: Translator; defaul
         </label>
         <label className="grid gap-1">
           <span className={tx('ep-i-label', 'text-[13px] text-text-muted')}>{t('eng.ui.hub.dns.type')}</span>
-          <select className="ep-input" value={type} onChange={(e) => setType(e.target.value)}>
+          <Dropdown value={type} onChange={(e) => setType(e.target.value)}>
             {['A', 'AAAA', 'NS', 'CNAME', 'MX', 'TXT', 'SOA', 'CAA', 'HTTPS'].map((x) => (
               <option key={x}>{x}</option>
             ))}
-          </select>
+          </Dropdown>
         </label>
         <Button type="submit" variant="outline" className="ep-touch self-end" disabled={running || !name.trim()}>
           {running ? t('eng.ui.hub.dns.running') : t('eng.ui.hub.dns.run')}

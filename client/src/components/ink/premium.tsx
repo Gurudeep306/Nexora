@@ -78,7 +78,7 @@ export function StatCard({
             )}
             {note && <span className="pm-stat-note">{note}</span>}
           </span>
-          {trend && <Sparkline values={trend} label={trendLabel} />}
+          {trend && <Sparkline values={trend} width={64} label={trendLabel} />}
         </div>
       )}
     </>

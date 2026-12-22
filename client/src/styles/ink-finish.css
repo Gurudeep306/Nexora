@@ -24,11 +24,11 @@
   --shadow-raise: 0 0 0 2px rgb(255 255 255 / 0.1), inset 0 1px 0 rgb(255 255 255 / 0.05), 0 12px 32px rgb(0 0 0 / 0.45);
 }
 :root[data-ui='ink']:is([data-shell-sidebar], [data-shell-admin]) {
-  --r-sm: 10px;
-  --r-md: 16px;
+  --r-sm: 8px;
+  --r-md: 12px;
 }
 
-/* 2. Cards take --r-md (16px above); no card sets its own larger corner (00-decisions §4). */
+/* 2. Cards take --r-md (12px above; it was 16px until the owner found the boxes too big, 2026-12-20); no card sets its own larger corner (00-decisions §4). */
 
 /* 3. Buttons: pills. The quiet ones are outlined (2px), the main one is solid. */
 :root[data-ui='ink']:is([data-shell-sidebar], [data-shell-admin]) [data-slot='button']:not([data-variant='link']) {

@@ -221,9 +221,26 @@ from a range, since test files run in parallel and a clash fails the run.
   `client/src/styles/nexora-ui.css`) because the older code already uses
   `accent` and `secondary` with other meanings. What to fix next per page:
   `docs/ui/audit-2026-12.md`.
+- **Every dropdown uses the dropdown pack** (`components/sc/dropdown.tsx`,
+  rules in `dropdown-rules.ts`, styles `styles/ink-dropdown.css`, gallery
+  `/kit?section=dropdowns`; owner's ask, 2026-12-20): `Dropdown` to choose a
+  value (takes `<option>` children or `options` with icon, description, hint
+  and group; `onChange` gives `e.target.value`; a search field above 12
+  options), `ActionMenu`/`MoreMenu` for actions from data, `PickMenu` for a
+  toolbar picker. The old `components/ui` `Select` and `Menu*` names are thin
+  wrappers over it. Never write a plain `<select>` or a hand-built menu;
+  `tests/dropdown-pack.test.js` lists the few places a native list stays
+  (full-screen players and the live call's stage).
 - Grids that hold one column on phones need `grid-template-columns:
   minmax(0, 1fr)`; an auto column grows to its widest child and makes the
   page scroll sideways.
+- **No page sits to one side (owner, 2026-12-20).** A page column with a max
+  width is centred: the shell gives every block put straight in the frame
+  `margin-inline: auto`, and a body under a full-width bar (GATE, Community)
+  fills that bar's width. Never give a page column a max width that leaves it
+  at the left with an empty band on the right; after layout changes run
+  `node scripts/site/left-shift.cjs` (local server, signed in as the owner;
+  research `docs/redesign/polish/research/left-shift.md`).
 - Use the site's design tokens, not raw colours: `bg-bg-app`, `bg-bg-surface`,
   `text-text-primary`, `text-text-secondary`, `text-text-muted`,
   `accent-brand`, `state-success`, `state-warning`, `state-error` and
@@ -299,6 +316,22 @@ from a range, since test files run in parallel and a clash fails the run.
   `tests/signin-live.test.js`. Every number and line must stay true
   (3,987 GATE questions from 54 papers, 1991–2026; 66 subjects; 30+ judge
   languages, all from `lib/siteCounts`): check before changing.
+- **Welcome** (`/welcome`, `pages/welcome/InkWelcome.tsx`, `welcome.css`, rules
+  in `welcomeData.ts`; owner, 2026-12-20: the way in must read as one flow). It
+  opens after sign-up in the sign-in page's own frame (`AuthFrame wide`), with
+  four named steps on a progress bar: Goal (`focus`, `gate_year`, and the GATE
+  paper store), Pace (`daily_goal`, the setting Home counts and Settings →
+  Learning offers), Profile (name, a Studio picture or a photo) and Plan (the
+  answers read back with Change, and the first lesson). Owner, 2026-12-21: the
+  coloured cards did not read premium, so choices are calm and neutral (coss
+  ui's radio cards, MIT): reasons in one stacked list with a radio at the end,
+  the daily goal as number tiles, the chosen one raised with an ink ring; no
+  colour per answer. They are Base UI radios; the number keys pick one.
+  Sign-in and sign-up put the way to the other form in a band across the
+  card's foot (Stripe's sign-in). Sign-up adds a "Did you mean …?" email
+  check and a strength meter (`pages/auth/signupChecks.ts`, tested by
+  `tests/signup-checks.test.js`); the meter never says a password is safe,
+  because only the server checks leaked ones.
 - **Forgot password** (`src/password-reset.js`, `src/email.js`, routes in
   `src/routes/auth.js` and `src/routes/admin.js`): a reset link carries a
   random token (only its hash is stored), works once, expires (30 minutes by
@@ -311,16 +344,31 @@ from a range, since test files run in parallel and a clash fails the run.
   `/reset/<token>` and the reset APIs pass private mode. Tests:
   `tests/password-reset.test.js`.
 - **Profile** (`pages/ink/ProfileInk.tsx`, `profile-ink.css`; research
-  `docs/redesign/polish/research/profile.md`, owner's ask 2026-12-18): in the
-  landing's Brilliant look, with coloured tiles and moving parts allowed here.
-  The picture wears an animated frame (`components/profile/frames.tsx`, list in
-  `frameIds.ts` and `FRAMES` in `src/routes/social.js`, column
-  `social_profiles.frame`, default comet), and the default cover ("auto") is
-  one of the live "Ideas" covers (`coverIdeas.ts`, tested in
-  `tests/cover-frames.test.js`) that runs a real algorithm and says so. The
-  picture set is in `client/public/avatars/` (`lib/avatar.ts` and
-  `src/avatar-set.js` must list the same ids; credits
-  `docs/brand/avatars/CREDITS.md`).
+  `docs/redesign/polish/research/profile.md`). Owner's ask, 2026-12-20, which
+  replaces the colourful 2026-12-18 version: "most premium, with no fancy
+  things", and useful. Laid out like GitHub's profile: the member in a side
+  column (a still picture, name, bio, followers, facts, the level as one thin
+  bar), the sections under underline tabs. Neutral cards, colour only for state
+  and links; no cover, no animated frame, no coloured tiles. An empty section is
+  left out on someone else's profile; your own shows a short "Set up your
+  profile" list until each step is done. Edit profile no longer offers covers,
+  frames or accents (the saved columns stay; `components/profile/covers.tsx`,
+  `frames.tsx` and the cover files are now unused by the page). The picture
+  set is in `client/public/avatars/` (`lib/avatar.ts` and `src/avatar-set.js`
+  must list the same ids; credits `docs/brand/avatars/CREDITS.md`). The picker
+  offers one group, **Studio** (32 black line portraits, Notionists, CC0), which
+  is also everyone's default; older groups are `retired` (hidden, still valid).
+- **The sidebar** (`components/shell/Sidebar*.tsx`, owner's ask 2026-12-20 "way more premium,
+  better features"; plan `docs/redesign/02-shell.md` §3, research
+  `docs/redesign/polish/research/sidebar.md`): areas fold their own pages open under them
+  (`AREA_PAGES` in `nav.ts`; never repeat the area's own address; GATE's list must equal the
+  GATE bar's after Home, `tests/shell-nav.test.js`), the rail shows them in a flyout, the
+  marker glides (`SidebarGlide.tsx`), and Customize sidebar keeps `hiddenAreas`, `badges` and
+  `showToday` in `ui_shell` (client `shellStore.ts` and server `src/ui-shell.js` must agree).
+- **Box size (owner, 2026-12-20: boxes read "bigger than normal").** A card's
+  inside space is `--card-pad` (20px, 16px on phones; `styles/ink-premium.css`),
+  corners are `--r-md` 12px, and big numbers use `--t-num` (at most 30px). New
+  cards use `var(--card-pad)`, never `--s5`/`--s6` padding or a larger corner.
 - **The Field Journal kit** carries the landing look into the app (the
   Field Journal *theme* itself was retired in 2026-11; Himalaya is now the
   default): the shared `ed-*` classes in `styles/journal.css`, kit
@@ -693,6 +741,53 @@ the model farm.
   for byte by `node scripts/languages/verify.mjs <topic>` (CI job "Languages
   course labs"; a lab that compiles with warnings fails). Written so far:
   `pl-first-program`, `pl-variables`, `pl-numbers`, `pl-text`, `pl-input-output`, `pl-conditions`, `pl-if`, `pl-loops`, `pl-functions`, `pl-scope`, `pl-passing`, `pl-recursion`, `pl-closures`, `pl-arrays`, `pl-strings`, `pl-maps-sets`, `pl-iteration`, `pl-memory`, `pl-pointers`, `pl-dynamic-memory` (a lab's `stdin` is fed to every language); labs share `prog` from `languages/prog.ts` (write a backtick inside one as `${BT}`); `t.array(…, { dense: true })` gives narrow cells for bits and digits. One topic per pull request.
+- **Jobs (phase 1 being built, pull request 660):** `/jobs` (one centred
+  column, filter pills with counts, rows with highlights), each opening on
+  its own page (the description in reading order, Apply in a side panel),
+  companies with a hiring timeline, a tracker, PSU and government notices
+  (staff publish each) and Admin → Jobs. Server `src/jobs/*`,
+  `src/routes/jobs.js`; client `client/src/pages/jobs/`; content
+  `content/jobs/`. Job data lives in a local file on the server (store
+  `jobs`, never Turso; `docs/jobs/research/fetching.md`), technical roles
+  only (owner's decision 2026-12-21: job families in `src/jobs/families.js`),
+  read by a queue with per-system limits and kept clean by `src/jobs/upkeep.js`
+  (expired closed, old deleted, suspicious flagged for Admin → Jobs → Check).
+  New openings can post themselves to the owner's Telegram channel
+  (`src/jobs/telegram.js`, Admin → Jobs → Telegram; token sealed, filters,
+  per-tick and per-day limits, never twice, never an old backlog), each as a
+  picture card (`src/jobs/tgcard.js`) with its details; staff also pick any
+  job and send it now or on a schedule (also from a job's own page), and
+  closed jobs' posts say Closed. A chat assistant on its own free key
+  (`src/jobs/tgagent.js`, Telegram tools only, Confirm cards) is the core of
+  Admin → Jobs → Telegram and a round button on every Jobs page for staff;
+  it can also fetch, find a company's board and import links. Admin → Jobs →
+  Import links reads links from CSV, Excel, PDF, Word or text
+  (`src/jobs/importer.js`; companies' own job pages only). Experience, level
+  and pay readers were checked on 10,611 live openings
+  (`tests/jobs-accuracy.test.js`); never guess a unit or a number.
+  When a reader in `normalize.js` improves, raise `READER_VERSION`
+  (`pipeline.js`): stored openings are read again quietly. Companies are added
+  in `content/jobs/companies-overrides.json` (then
+  `node scripts/jobs/build-companies.mjs`), with `verify: true` until the live
+  server has read them; one feed per job system per company.
+  Freshers come first (owner, 2026-12-21): the feed's Early career switch
+  (`early=1`, `isEarly` in `src/jobs/feed.js`) and "Early career first" order.
+  The feed index is rebuilt in slices, at most every 90 s; never rebuild it
+  in one synchronous pass or after every fetch (it blocked the live server
+  for seconds). Jobs pages are open to visitors without an
+  account, even in private mode (`client/src/pages/jobs/guest.ts`, the same
+  list in `src/authz/access.js`, `tests/jobs-guest.test.js`).
+  What a member keeps (saved searches and followed companies with alerts, the
+  skills they know, next steps and reminders) is `src/jobs/member.js`; seen and
+  hidden openings stay on the device (`pages/jobs/device.ts`).
+  A statement may not join a jobs table with a core one (trackers, reports,
+  hand-added rows live in core): match rows with `src/jobs/keys.js`.
+  Progress and what is left: `docs/jobs/README.md` §19. Its
+  data quality rules (§5.8) are binding: nothing guessed, every fact sourced,
+  only sources whose terms allow it. Locally, `DB_PATH=… node
+  scripts/jobs/dev-seed.cjs` fills sample openings from made-up `.example`
+  companies; never seed real company names with invented jobs. In a build
+  container use `NODE_USE_ENV_PROXY=1 JOBS_VIA_PROXY=1` for live fetches.
 - **AI courses (planned, not built):** the plan, agent rules, notation, the
   200-topic curriculum and the verified sources are in `docs/ai-courses/`
   (start with its README). Any agent working on AI content follows
@@ -710,8 +805,13 @@ the model farm.
   `pages/engineering/hub/`: the live panel on the visitor's own request, the
   path of all 17 modules from `content/engineering/curriculum.json`, built by
   `scripts/engineering/build-curriculum.mjs` from `CURRICULUM.md`), module
-  pages, interview practice and labs, open to everyone (`release.ts`) with a
-  menu item and a Dock pin; visitors without an account may try the hub, the
+  pages, interview practice and labs (**hidden since 2026-12-21**, owner's
+  call while few lessons are published: `HUB_OPEN = false` in
+  `pages/engineering/release.ts` takes it out of the menu, Home, ⌘K, Explore,
+  search and the Courses map and shows "coming soon" to everyone but staff;
+  set it to true to bring it all back; its browser checks run in
+  `.github/workflows/engineering-browser.yml`, beside CI, so a deploy never
+  waits for them); visitors without an account may try the hub, the
   labs and lessons 00-00 and 00-01 (`guest.ts`, the same list in
   `src/authz/access.js`), and their device progress joins their account on
   sign-in, graded again (`POST /api/engineering/me/join`), the progress API (`src/routes/engineering.js`, done

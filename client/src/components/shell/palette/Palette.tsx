@@ -40,12 +40,14 @@ import { areaHue } from '@/components/ink/areas'
 import { cleanSearch, pin, setAccount, setDevice, unpin, useShell, MAX_PINS } from '../shellStore'
 import { reloadToUpdate, useUpdate } from '../feedback/UpdateBanner'
 import { useViewport } from '../useViewport'
+import { openCustomize } from '../customize'
 
 // Phones have no mic in the top bar: it sits in this sheet's input (02 §4, §6).
 const VoiceButton = lazy(() => import('@/voice/VoiceButton').then((m) => ({ default: m.VoiceButton })))
 import { prefetchNow } from '@/lib/prefetchIntent'
 import { capRows, promote, rank, type Candidate, type Ranked, type Source } from './rank'
 import { matchCommand } from '@/voice/actions/match'
+import { HUB_OPEN } from '@/pages/engineering/release'
 
 const MAC = typeof navigator !== 'undefined' && /Mac|iPhone|iPad/.test(navigator.platform || navigator.userAgent)
 // Actions GlobalActions registers on every page: not "On this page". The old theme picker and
@@ -122,7 +124,7 @@ interface Person { username: string; display_name?: string | null }
 const EXTRA_PLACES: { label: string; to: string; icon: LineIconName }[] = [
   { label: 'Past GATE questions', to: '/gate/pyqs', icon: 'gate' },
   { label: 'Review queue', to: '/gate/review', icon: 'review' },
-  { label: 'How Software Works', to: '/engineering', icon: 'courses' },
+  ...(HUB_OPEN ? [{ label: 'How Software Works', to: '/engineering', icon: 'courses' as const }] : []),
   { label: 'Contests', to: '/contests', icon: 'practice' },
 ]
 
@@ -345,6 +347,7 @@ export function Palette() {
               { id: 'sb:expanded', source: 'action', label: 'Expanded', run: () => (setDevice({ sidebar: 'expanded' }), close()) },
               { id: 'sb:rail', source: 'action', label: 'Icons only', run: () => (setDevice({ sidebar: 'rail', sidebarNarrow: 'rail' }), close()) },
               { id: 'sb:hidden', source: 'action', label: 'Hidden', run: () => (setDevice({ sidebar: 'hidden', sidebarNarrow: 'hidden' }), close()) },
+              { id: 'sb:customize', source: 'action', label: 'Customize sidebar…', keywords: ['hide', 'show', 'places', 'badges', 'dot', 'count'], run: () => (close(), openCustomize()) },
             ]
           : page.id === 'timer'
             ? PLANS.map((p) => ({ id: `timer:${p.id}`, source: 'action' as const, label: `${p.focus} minutes, then ${p.rest} off`, run: () => (focusTimer.setPlan(p.id), focusTimer.start(), close()) }))

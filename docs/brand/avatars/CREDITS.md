@@ -1,5 +1,13 @@
 # Avatar credits
 
+**Studio** (2026-12-20, 32 pictures, the only group the picker offers; owner's ask:
+"a top quality, decent set"): black line portraits drawn with DiceBear 9.4.3 from
+[Notionists](https://www.dicebear.com/styles/notionists/) by Zoish, CC0 1.0, on
+quiet neutral grounds, clear glasses only, no gestures or badges, an even mix of
+women and men, hand-picked from 104 candidates. Build:
+`node docs/brand/avatars/src/build-dicebear.mjs studio`. The groups below are
+hidden from the picker but kept, so saved choices keep working.
+
 The 2026-12 avatar set (72 pictures, `client/public/avatars/`) is drawn with
 [DiceBear](https://www.dicebear.com) 9.4.3 (code MIT) from these openly
 licensed styles. Each SVG also carries its own licence in its `<metadata>`.

@@ -1,21 +1,22 @@
 /*
-  The profile (lane P-B; research: docs/redesign/polish/research/profile.md).
-  Like GitHub, LeetCode and Codeforces, from real data only: the member's
-  cover, a big avatar in the level ring, key numbers (solved by difficulty,
-  streak, contest rating, GATE accuracy), the year heatmap, the rating graph
-  (NexoraGuru contests and verified Codeforces and AtCoder history), subject
-  strengths from Courses, topics and languages, badges, pinned items and
-  recent solves and posts. Follow, Message and Share for others; Edit, Pin
-  and Share for you. A private profile (or a block) shows the header only.
+  The profile (owner's ask, 2026-12-20: "most premium, with no fancy things",
+  and useful). Calm and plain, after GitHub's profile: the member on the left
+  (a still picture, the name, the bio, people, facts and the level as one thin
+  bar), the sections on the right under quiet underline tabs. No animated
+  cover, no frame, no coloured tiles: neutral cards, colour only for state
+  (difficulty, the heatmap) and links. Everything shown is real data, and an
+  empty section on someone else's profile is left out instead of shown empty.
+  On your own profile a short "Set up your profile" list says what is left.
+  Research: docs/redesign/polish/research/profile.md.
 
-  Data, in parallel: GET /api/profiles/:username (who, links, cover,
-  relation), GET /api/profile/:username/summary (pins, milestones, level
-  text) and GET /api/profiles/:username/showcase (numbers, heatmap,
-  ratings, subjects, timeline; src/routes/social.js).
+  Data, in parallel: GET /api/profiles/:username (who, links, relation),
+  GET /api/profile/:username/summary (pins, milestones, level text) and
+  GET /api/profiles/:username/showcase (numbers, heatmap, ratings, subjects,
+  timeline; src/routes/social.js).
 */
 import { lazy, Suspense, useRef, useState } from 'react'
 import { Link, useNavigate, useParams, useSearchParams } from 'react-router-dom'
-import { Activity as ActivityIcon, Award, CalendarDays, Globe, GraduationCap, History, Medal, MoreHorizontal, Tags, Camera, CircleCheck, Flame, ImagePlus, Link2, MapPin, Pencil, Pin as PinIcon, Share2, Target, Trophy } from '@/components/icon/lucide'
+import { Award, CalendarDays, Camera, Check, ChevronRight, Link2, MapPin, MoreHorizontal, Pencil, Share2, Users } from '@/components/icon/lucide'
 import { Icon } from '@/components/icon/Icon'
 import { Button } from '@/components/sc/button'
 import { ConfirmDialog } from '@/components/sc/confirm-dialog'
@@ -23,8 +24,6 @@ import { DropdownMenu, DropdownMenuContent, DropdownMenuItem, DropdownMenuTrigge
 import { DashboardTemplate } from '@/components/page/templates'
 import { ErrorRow } from '@/components/page/ErrorRow'
 import { useViewport } from '@/components/shell/useViewport'
-import { ACCENTS, CoverArt } from '@/components/profile/covers'
-import { ProfileFrame } from '@/components/profile/frames'
 import { FollowButton } from '@/components/social/feed/People'
 import { PostList, usePostList } from '@/components/social/feed/PostList'
 import { ReportDialog } from '@/components/social/feed/ReportDialog'
@@ -32,13 +31,11 @@ import { errorText } from '@/components/social/feed/lib'
 import type { FeedPage, ProfileResponse, Showcase } from '@/components/social/feed/types'
 import { useAuth } from '@/context/AuthContext'
 import { useApi } from '@/hooks/useApi'
-import { api } from '@/lib/api'
+import { api, assetUrl } from '@/lib/api'
+import { avatarName, avatarSetUrl, isImageUrl, resolveAvatarId } from '@/lib/avatar'
 import { LevelsDialog } from './LevelsDialog'
 import { ShareProfileInk } from './ShareProfileInk'
-import { Bars, DifficultySplit, HeadIcon, Kpi, LevelRing, Meter, RatingGraph, WeekDots, YearHeatmap, type Tone } from './profile/parts'
-import { assetUrl } from '@/lib/api'
-import { avatarName, avatarSetUrl, isImageUrl, resolveAvatarId } from '@/lib/avatar'
-import { seedOf } from '@/components/profile/coverFrames'
+import { Bars, DifficultySplit, Meter, RatingGraph, Stat, WeekDots, YearHeatmap } from './profile/parts'
 import { JUDGE, dayText, ratingSeries } from './profile/data'
 import { PinEditor, type Pin } from './profile/PinEditor'
 import '@/components/social/feed/social.css'
@@ -72,9 +69,6 @@ const PIN_HREF: Record<string, (id: string) => string> = {
   workshop: (id) => `/solve/custom/${encodeURIComponent(id)}`,
   video: () => '/explore',
 }
-const PIN_TONE: Record<string, Tone> = { problem: 'jade', set: 'blue', workshop: 'amber', video: 'pink' }
-const TONES: Tone[] = ['amber', 'blue', 'jade', 'violet', 'pink', 'cyan', 'orange']
-const toneOf = (id: string): Tone => TONES[seedOf(id) % TONES.length]!
 const PIN_KIND: Record<string, string> = { problem: 'Solved problem', set: 'Problem set', workshop: 'Workshop problem', video: 'Video' }
 const WHEN_KIND: Record<string, string> = { solved: 'Solved', post: 'Posted', achievement: 'Earned' }
 const ago = (t: number) => {
@@ -158,8 +152,8 @@ export default function ProfileInk() {
   const full = sum?.access === 'full' && !!show
   const st = show?.stats
   const lv = sum?.record?.level ?? null
-  // The next level needs both points and solved problems: the ring shows the one further behind.
-  const ring = st?.level && st.level.xpForNext > 0 ? Math.min(st.level.xpInLevel / st.level.xpForNext, st.level.probsForNext ? (st.level.probsInLevel ?? 0) / st.level.probsForNext : 1) : null
+  // The next level needs both points and solved problems: the bar shows the one further behind.
+  const share = st?.level && st.level.xpForNext > 0 ? Math.min(st.level.xpInLevel / st.level.xpForNext, st.level.probsForNext ? (st.level.probsInLevel ?? 0) / st.level.probsForNext : 1) : null
   const blocked = rel.blockedByMe || rel.blocksMe
 
   const relate = async (kind: 'mute' | 'block', on: boolean) => {
@@ -173,114 +167,116 @@ export default function ProfileInk() {
     }
   }
 
-  const tabs: { id: Tab; label: string }[] = [
+  const tabs: { id: Tab; label: string; count?: number }[] = [
     { id: 'overview', label: 'Overview' },
     ...(full
       ? ([
           { id: 'activity', label: 'Activity' },
-          { id: 'posts', label: `Posts${p.counts.posts ? ` ${nf(p.counts.posts)}` : ''}` },
-          { id: 'milestones', label: `Badges${sum?.milestones?.earned ? ` ${nf(sum.milestones.earned)}` : ''}` },
+          { id: 'posts', label: `Posts`, count: p.counts.posts || undefined },
+          { id: 'milestones', label: 'Badges', count: sum?.milestones?.earned || undefined },
         ] as const)
       : []),
   ]
 
-  const stats = [
-    { key: 'followers', n: p.counts.followers, label: p.counts.followers === 1 ? 'Follower' : 'Followers', to: `/social?tab=people&view=followers&user=${encodeURIComponent(p.username)}` },
-    { key: 'following', n: p.counts.following, label: 'Following', to: `/social?tab=people&view=following&user=${encodeURIComponent(p.username)}` },
-    ...(full ? [{ key: 'posts', n: p.counts.posts ?? 0, label: p.counts.posts === 1 ? 'Post' : 'Posts', to: '?tab=posts' }] : []),
+  const people = [
+    { key: 'followers', n: p.counts.followers, label: p.counts.followers === 1 ? 'follower' : 'followers', to: `/social?tab=people&view=followers&user=${encodeURIComponent(p.username)}` },
+    { key: 'following', n: p.counts.following, label: 'following', to: `/social?tab=people&view=following&user=${encodeURIComponent(p.username)}` },
   ]
   const toNext = st?.level && st.level.xpForNext > 0 ? Math.max(0, st.level.xpForNext - st.level.xpInLevel) : null
   const roleText = p.role && p.role !== 'member' ? p.team_title || `${p.role.charAt(0).toUpperCase()}${p.role.slice(1)}` : null
 
-  const hero = (
-    <header className="pfx-hero">
-      <div className="pfx-cover-wrap">
-        <CoverArt cover={p.cover || 'auto'} seed={p.username} accent={p.accent} className="pfx-cover" caption />
-        {own && (
-          <button type="button" className="pfx-cover-edit" onClick={() => open('edit')}>
-            <Icon icon={ImagePlus} size={16} /> Change cover
-          </button>
-        )}
-      </div>
-      <div className="pfx-id">
+  /* ── The member, on the left (on top on a phone) ─────────────────────────── */
+  const side = (
+    <aside className="pfx-side" aria-label={`About ${name}`}>
+      <div className="pfx-who">
         <div className="pfx-pic">
-          <ProfileFrame frame={p.frame} size={phone ? 116 : 164} color={ACCENTS[p.accent]?.color ?? ACCENTS.brand.color}>
-            <LevelRing share={ring} size={phone ? 116 : 164} label={lv ? `${lv.text}${ring != null ? `, ${Math.round(ring * 100)}% of the way to the next level` : ''}` : undefined}>
-              <ProfilePicture name={name} username={p.username} avatar={p.avatar} photo={photo} />
-            </LevelRing>
-          </ProfileFrame>
-          {lv && (
-            <span className="pfx-medal tnum" aria-hidden="true">
-              {lv.level}
-            </span>
-          )}
+          <ProfilePicture name={name} username={p.username} avatar={p.avatar} photo={photo} />
           {own && (
-            <button type="button" className="pfx-pic-edit" onClick={() => open('edit')} aria-label="Change your picture">
+            <button type="button" className="pfx-pic-edit" onClick={() => open('edit')} aria-label="Change your picture" title="Change your picture">
               <Icon icon={Camera} size={16} />
             </button>
           )}
         </div>
-        <div className="pfx-id-text">
-          <h1 className="pfx-name">
-            {name}
-            {roleText && <span className="pfx-role">{roleText}</span>}
-          </h1>
+        <div className="pfx-who-text">
+          <h1 className="pfx-name">{name}</h1>
           <p className="pfx-handle">
             @{p.username}
             {p.pronouns ? ` · ${p.pronouns}` : ''}
           </p>
+          {roleText && <p className="pfx-role">{roleText}</p>}
         </div>
-        <div className="pfx-actions">
-          {own ? (
-            <>
-              <Button variant="outline" onClick={() => open('edit')}>
-                <Icon icon={Pencil} size={16} /> Edit profile
+      </div>
+
+      <div className="pfx-actions">
+        {own ? (
+          <>
+            <Button variant="outline" className="pfx-grow" onClick={() => open('edit')}>
+              <Icon icon={Pencil} size={16} /> Edit profile
+            </Button>
+            <Button variant="outline" size="icon" onClick={() => open('share')} aria-label="Share your profile" title="Share">
+              <Icon icon={Share2} size={16} />
+            </Button>
+          </>
+        ) : (
+          <>
+            {!blocked && <FollowButton username={p.username} state={rel.following} onChange={() => load()} size="md" />}
+            {!blocked && (
+              <Button variant="outline" className="pfx-grow" onClick={() => navigate(`/social?tab=messages&peer=${encodeURIComponent(p.username)}`)}>
+                Message
               </Button>
-              <Button variant="ghost" onClick={() => open('share')}>
-                <Icon icon={Share2} size={16} /> Share
-              </Button>
-            </>
-          ) : (
-            <>
-              {!blocked && <FollowButton username={p.username} state={rel.following} onChange={() => load()} size="md" />}
-              {!blocked && (
-                <Button variant="outline" onClick={() => navigate(`/social?tab=messages&peer=${encodeURIComponent(p.username)}`)}>
-                  Message
-                </Button>
-              )}
-              <Button variant="ghost" onClick={() => open('share')}>
-                Share
-              </Button>
-              <DropdownMenu>
-                <DropdownMenuTrigger render={<Button variant="ghost" size="icon" aria-label={`More for @${p.username}`} title="More" />}>
-                  <Icon icon={MoreHorizontal} size={20} />
-                </DropdownMenuTrigger>
-                <DropdownMenuContent align="end">
-                  <DropdownMenuItem onClick={() => void relate('mute', !rel.muted)}>
-                    {rel.muted ? 'Unmute' : 'Mute'} @{p.username}
-                  </DropdownMenuItem>
-                  <DropdownMenuItem onClick={() => (rel.blockedByMe ? void relate('block', false) : setConfirmBlock(true))}>
-                    {rel.blockedByMe ? 'Unblock' : 'Block'} @{p.username}
-                  </DropdownMenuItem>
-                  <DropdownMenuItem variant="destructive" onClick={() => setReporting(true)}>
-                    Report profile
-                  </DropdownMenuItem>
-                </DropdownMenuContent>
-              </DropdownMenu>
-            </>
-          )}
-        </div>
+            )}
+            <Button variant="outline" size="icon" onClick={() => open('share')} aria-label={`Share @${p.username}'s profile`} title="Share">
+              <Icon icon={Share2} size={16} />
+            </Button>
+            <DropdownMenu>
+              <DropdownMenuTrigger render={<Button variant="ghost" size="icon" aria-label={`More for @${p.username}`} title="More" />}>
+                <Icon icon={MoreHorizontal} size={20} />
+              </DropdownMenuTrigger>
+              <DropdownMenuContent align="end">
+                <DropdownMenuItem onClick={() => void relate('mute', !rel.muted)}>
+                  {rel.muted ? 'Unmute' : 'Mute'} @{p.username}
+                </DropdownMenuItem>
+                <DropdownMenuItem onClick={() => (rel.blockedByMe ? void relate('block', false) : setConfirmBlock(true))}>
+                  {rel.blockedByMe ? 'Unblock' : 'Block'} @{p.username}
+                </DropdownMenuItem>
+                <DropdownMenuItem variant="destructive" onClick={() => setReporting(true)}>
+                  Report profile
+                </DropdownMenuItem>
+              </DropdownMenuContent>
+            </DropdownMenu>
+          </>
+        )}
       </div>
       {said && (
         <p className={said.bad ? 'pfx-said pfx-error' : 'pfx-said'} role={said.bad ? 'alert' : 'status'}>
           {said.text}
         </p>
       )}
-      {p.bio ? <p className="pfx-bio">{p.bio}</p> : own ? <p className="pfx-bio pfx-bio-empty">Add a line about yourself: what you're learning, your exam year, your college.</p> : null}
+
+      {p.bio ? (
+        <p className="pfx-bio">{p.bio}</p>
+      ) : own ? (
+        <button type="button" className="pfx-bio-add" onClick={() => open('edit')}>
+          Add a bio: what you're learning, your exam year, your college
+        </button>
+      ) : null}
+
+      <p className="pfx-people tnum">
+        <Icon icon={Users} size={16} />
+        {people.map((x, i) => (
+          <span key={x.key}>
+            {i > 0 && <span aria-hidden="true"> · </span>}
+            <Link to={x.to} className="pfx-people-link">
+              <strong>{nf(x.n)}</strong> {x.label}
+            </Link>
+          </span>
+        ))}
+      </p>
+
       <ul className="pfx-facts">
         {p.location && (
           <li>
-            <Icon icon={MapPin} size={16} /> {p.location}
+            <Icon icon={MapPin} size={16} /> <span>{p.location}</span>
           </li>
         )}
         {p.website && (
@@ -300,64 +296,111 @@ export default function ProfileInk() {
           </li>
         ))}
         <li>
-          <Icon icon={CalendarDays} size={16} /> Joined {monthYear(p.created_at)}
+          <Icon icon={CalendarDays} size={16} /> <span>Joined {monthYear(p.created_at)}</span>
         </li>
       </ul>
-      <div className="pfx-strip">
-        <ul className="pfx-counts tnum" aria-label="People">
-          {stats.map((x) => (
-            <li key={x.key}>
-              <Link to={x.to} className="pfx-count" replace={x.key === 'posts'}>
-                <strong>{nf(x.n)}</strong> <span>{x.label}</span>
-              </Link>
-            </li>
-          ))}
-        </ul>
-        {lv && (
-          <div className="pfx-lvl">
-            <p className="pfx-lvl-top">
-              <span className="pfx-lvl-name">
-                Level {lv.level} · {lv.name}
-              </span>
-              {toNext != null && <span className="pfx-quiet-inline tnum">{nf(toNext)} XP to level {lv.level + 1}</span>}
-            </p>
-            {ring != null && <Meter value={ring * 100} label={`${Math.round(ring * 100)}% of the way to level ${lv.level + 1}`} />}
-            <p className="pfx-lvl-foot">
-              {own && sum?.record?.points != null ? <span className="pfx-quiet-inline tnum">{nf(sum.record.points)} points · </span> : null}
-              <LevelsDialog current={lv.level} />
-            </p>
-          </div>
-        )}
-      </div>
-    </header>
+
+      {lv && (
+        <div className="pfx-lvl">
+          <p className="pfx-lvl-top">
+            <span className="pfx-lvl-name">
+              Level {lv.level} · {lv.name}
+            </span>
+            {toNext != null && <span className="pfx-quiet-inline tnum">{nf(toNext)} XP to go</span>}
+          </p>
+          {share != null && <Meter value={share * 100} label={`${Math.round(share * 100)}% of the way to level ${lv.level + 1}`} />}
+          <p className="pfx-lvl-foot">
+            {own && sum?.record?.points != null ? <span className="pfx-quiet-inline tnum">{nf(sum.record.points)} points · </span> : null}
+            <LevelsDialog current={lv.level} />
+          </p>
+        </div>
+      )}
+    </aside>
   )
+
   const nav = (
     <nav className="pfx-tabs" aria-label={`Sections of ${name}'s profile`}>
       {tabs.map((t) => (
         <Link key={t.id} to={`?tab=${t.id}`} className="pfx-tab" aria-current={tab === t.id ? 'page' : undefined} replace>
           {t.label}
+          {t.count != null && <span className="pfx-tab-count tnum">{nf(t.count)}</span>}
         </Link>
       ))}
     </nav>
   )
 
+  /* ── Sections ────────────────────────────────────────────────────────────── */
   const series = show ? ratingSeries(show) : []
   const rated = st?.contests.rating ?? null
   const judges = (show?.linked ?? []).filter((l) => l.rating != null)
   const topJudge = judges.slice().sort((a, b) => (b.rating ?? 0) - (a.rating ?? 0))[0]
-  const kpis = st && (
-    <section className="pfx-kpis" aria-label="Key numbers">
-      <Kpi tone="jade" icon={CircleCheck} label="Solved" value={nf(st.solved)} sub={st.attempted > st.solved ? `${nf(st.attempted)} tried` : st.solved ? 'Every one accepted' : 'Your first one is waiting'}>
+  const pins = sum?.pins ?? []
+
+  // Your own profile: what is left to set up, in the order it pays off. Hidden once all are done.
+  const steps = own && st
+    ? [
+        { key: 'bio', done: !!p.bio, text: 'Add a bio', act: 'edit' as const },
+        { key: 'solve', done: st.solved > 0, text: 'Solve your first problem', to: '/problems' },
+        { key: 'gate', done: st.gate.attempted > 0, text: 'Answer a GATE past question', to: '/gate/pyqs' },
+        { key: 'pin', done: pins.length > 0, text: 'Pin work you are proud of', act: 'pins' as const },
+      ]
+    : []
+  const left = steps.filter((s) => !s.done).length
+  const setup = left > 0 && (
+    <section className="pfx-card pfx-setup" aria-labelledby="pfx-setup-h">
+      <div className="pfx-section-head">
+        <h2 id="pfx-setup-h" className="pfx-h">
+          Set up your profile
+        </h2>
+        <span className="pfx-quiet-inline tnum">
+          {steps.length - left} of {steps.length} done
+        </span>
+      </div>
+      <ol className="pfx-steps">
+        {steps.map((s) => {
+          const inner = (
+            <>
+              <span className="pfx-step-mark" aria-hidden="true">
+                {s.done && <Icon icon={Check} size={16} />}
+              </span>
+              <span className="pfx-step-text">{s.text}</span>
+              {!s.done && <Icon icon={ChevronRight} size={16} className="pfx-step-go" />}
+            </>
+          )
+          return (
+            <li key={s.key} data-done={s.done ? '' : undefined}>
+              {s.done ? (
+                <span className="pfx-step">
+                  {inner}
+                  <span className="sr-only"> (done)</span>
+                </span>
+              ) : s.to ? (
+                <Link to={s.to} className="pfx-step">
+                  {inner}
+                </Link>
+              ) : (
+                <button type="button" className="pfx-step" onClick={() => s.act && open(s.act)}>
+                  {inner}
+                </button>
+              )}
+            </li>
+          )
+        })}
+      </ol>
+    </section>
+  )
+
+  const stats = st && (
+    <section className="pfx-card pfx-stats" aria-label="Key numbers">
+      <Stat label="Solved" value={nf(st.solved)} sub={st.attempted > st.solved ? `${nf(st.attempted)} tried` : st.solved ? 'Every one accepted' : 'None yet'}>
         <DifficultySplit d={st.difficulty} />
-      </Kpi>
-      <Kpi tone="orange" icon={Flame} label="Streak" value={`${nf(st.streak.current)} ${st.streak.current === 1 ? 'day' : 'days'}`} sub={`Best ${nf(st.streak.best)} ${st.streak.best === 1 ? 'day' : 'days'}`}>
+      </Stat>
+      <Stat label="Streak" value={`${nf(st.streak.current)} ${st.streak.current === 1 ? 'day' : 'days'}`} sub={`Best ${nf(st.streak.best)} ${st.streak.best === 1 ? 'day' : 'days'}`}>
         {show?.heatmap && <WeekDots heat={show.heatmap} />}
-      </Kpi>
-      <Kpi
-        tone="blue"
-        icon={Trophy}
+      </Stat>
+      <Stat
         label="Contest rating"
-        value={rated != null ? nf(rated) : topJudge ? nf(topJudge.rating!) : 'Unrated'}
+        value={rated != null ? nf(rated) : topJudge ? nf(topJudge.rating!) : '—'}
         sub={
           rated != null
             ? `Best ${nf(st.contests.best ?? rated)} · ${nf(st.contests.rated)} rated`
@@ -365,48 +408,43 @@ export default function ProfileInk() {
               ? `${JUDGE[topJudge.platform] ?? topJudge.platform}${topJudge.max_rating ? ` · best ${nf(topJudge.max_rating)}` : ''}`
               : st.contests.joined
                 ? `${nf(st.contests.joined)} joined, none rated yet`
-                : 'No contests yet'
+                : 'Unrated'
         }
       >
         {own && rated == null && !topJudge && (
-          <Link to="/contests" className="pfx-kpi-link">
+          <Link to="/contests" className="pfx-link">
             Find a contest
           </Link>
         )}
-      </Kpi>
-      <Kpi
-        tone="violet"
-        icon={Target}
+      </Stat>
+      <Stat
         label="GATE accuracy"
         value={st.gate.accuracy != null ? `${st.gate.accuracy}%` : '—'}
         sub={st.gate.attempted ? `${nf(st.gate.correct)} of ${nf(st.gate.attempted)} right${st.gate.tests ? ` · ${nf(st.gate.tests)} tests` : ''}` : 'No answers yet'}
       >
         {st.gate.accuracy != null && <Meter value={st.gate.accuracy} label={`${st.gate.accuracy}% right`} />}
-      </Kpi>
+      </Stat>
     </section>
   )
 
   const subjects = show?.subjects ?? []
-  const strengths = (
+  const strengths = (subjects.length > 0 || own) && (
     <section className="pfx-card" aria-labelledby="pfx-sub-h">
       <h2 id="pfx-sub-h" className="pfx-h">
-        <HeadIcon icon={GraduationCap} tone="violet" />
-        Subject strengths
+        Subjects
       </h2>
       {subjects.length ? (
         <Bars
           label="Mastery by subject"
-          rows={subjects.map((s) => ({ key: s.id, name: s.name, value: s.progress, max: 100, text: `${s.tier} · ${s.progress}%`, href: `/courses/${encodeURIComponent(s.id)}` }))}
+          rows={subjects.slice(0, 8).map((s) => ({ key: s.id, name: s.name, value: s.progress, max: 100, text: `${s.tier} · ${s.progress}%`, href: `/courses/${encodeURIComponent(s.id)}` }))}
         />
       ) : (
-        <div className="pfx-empty">
-          <p className="pfx-quiet">{own ? 'Finish a lesson or answer GATE questions and your subjects show here.' : 'No subject progress yet.'}</p>
-          {own && (
-            <Link to="/courses" className="pfx-link">
-              Open Courses
-            </Link>
-          )}
-        </div>
+        <p className="pfx-quiet">
+          Finish a lesson or answer GATE questions and your subjects show here.{' '}
+          <Link to="/courses" className="pfx-link">
+            Open Courses
+          </Link>
+        </p>
       )}
     </section>
   )
@@ -416,7 +454,6 @@ export default function ProfileInk() {
   const skills = (topics.length > 0 || langs.length > 0) && (
     <section className="pfx-card" aria-labelledby="pfx-skill-h">
       <h2 id="pfx-skill-h" className="pfx-h">
-        <HeadIcon icon={Tags} tone="cyan" />
         Topics
       </h2>
       {topics.length > 0 && (
@@ -431,85 +468,59 @@ export default function ProfileInk() {
     </section>
   )
 
-  const pins = sum?.pins ?? []
-  const pinned = (pins.length > 0 || own) && (
+  const pinned = pins.length > 0 && (
     <section className="pfx-section" aria-labelledby="pfx-pin-h">
       <div className="pfx-section-head">
         <h2 id="pfx-pin-h" className="pfx-h">
-          <HeadIcon icon={PinIcon} tone="pink" />
           Pinned
         </h2>
-        {own && pins.length > 0 && (
-          <Button variant="ghost" size="sm" onClick={() => open('pins')}>
+        {own && (
+          <button type="button" className="pfx-link" onClick={() => open('pins')}>
             Change pins
-          </Button>
+          </button>
         )}
       </div>
-      {pins.length ? (
-        <ul className="pfx-pins">
-          {pins.map((x) => (
-            <li key={`${x.type}:${x.id}`} className="pfx-card pfx-pin" data-tone={PIN_TONE[x.type] ?? 'blue'}>
-              <span className="pfx-pin-kind">
-                <span className="pfx-pin-icon" aria-hidden="true">
-                  <Icon icon={PinIcon} size={16} />
-                </span>
-                {PIN_KIND[x.type] ?? x.type}
-              </span>
-              <Link to={PIN_HREF[x.type]?.(x.id) ?? '/'} className="pfx-pin-link">
-                {x.title}
-              </Link>
-              {x.detail && <span className="pfx-quiet">{JUDGE[x.detail] ?? x.detail}</span>}
-            </li>
-          ))}
-        </ul>
-      ) : (
-        <div className="pfx-card pfx-empty">
-          <p className="pfx-quiet">Pin up to {sum?.maxPins ?? 6} problems, sets or videos you're proud of. People see them first.</p>
-          <Button variant="outline" size="sm" onClick={() => open('pins')}>
-            Choose pins
-          </Button>
-        </div>
-      )}
+      <ul className="pfx-pins">
+        {pins.map((x) => (
+          <li key={`${x.type}:${x.id}`} className="pfx-card pfx-pin">
+            <span className="pfx-pin-kind">{PIN_KIND[x.type] ?? x.type}</span>
+            <Link to={PIN_HREF[x.type]?.(x.id) ?? '/'} className="pfx-pin-link">
+              {x.title}
+            </Link>
+            {x.detail && <span className="pfx-quiet">{JUDGE[x.detail] ?? x.detail}</span>}
+          </li>
+        ))}
+      </ul>
     </section>
   )
 
-  const badges = (
+  const earned = sum?.milestones?.latest ?? []
+  const badgeList = (list: typeof earned, wide = false) => (
+    <ul className={wide ? 'pfx-badges pfx-badges-wide' : 'pfx-badges'}>
+      {list.map((m) => (
+        <li key={m.id} className="pfx-badge">
+          <span className="pfx-badge-mark" aria-hidden="true">
+            <Icon icon={Award} size={16} />
+          </span>
+          <span className="pfx-badge-text">
+            <span className="pfx-badge-name">{m.name}</span>
+            {m.earnedAt && <span className="pfx-quiet tnum">{dayText(m.earnedAt.slice(0, 10))}</span>}
+          </span>
+        </li>
+      ))}
+    </ul>
+  )
+  const badges = earned.length > 0 && (
     <section className="pfx-card" aria-labelledby="pfx-badge-h">
       <div className="pfx-section-head">
         <h2 id="pfx-badge-h" className="pfx-h">
-          <HeadIcon icon={Medal} tone="amber" />
           Badges
         </h2>
-        {(sum?.milestones?.earned ?? 0) > 0 && (
-          <Link to="?tab=milestones" className="pfx-link" replace>
-            All {nf(sum!.milestones!.earned)}
-          </Link>
-        )}
+        <Link to="?tab=milestones" className="pfx-link" replace>
+          All {nf(sum!.milestones!.earned)}
+        </Link>
       </div>
-      {sum?.milestones?.latest.length ? (
-        <ul className="pfx-badges">
-          {sum.milestones.latest.slice(0, 6).map((m) => (
-            <li key={m.id} className="pfx-badge" data-tone={toneOf(m.id)}>
-              <span className="pfx-badge-mark" aria-hidden="true">
-                <Icon icon={Award} size={20} />
-              </span>
-              <span className="pfx-badge-text">
-                <span className="pfx-badge-name">{m.name}</span>
-                {m.earnedAt && <span className="pfx-quiet tnum">{dayText(m.earnedAt.slice(0, 10))}</span>}
-              </span>
-            </li>
-          ))}
-        </ul>
-      ) : (
-        <div className="pfx-empty">
-          <p className="pfx-quiet">{own ? 'Your first badge comes with your first solve.' : 'No badges yet.'}</p>
-          {own && (
-            <Link to="/problems" className="pfx-link">
-              Open a problem
-            </Link>
-          )}
-        </div>
-      )}
+      {badgeList(earned.slice(0, 5))}
     </section>
   )
 
@@ -517,8 +528,7 @@ export default function ProfileInk() {
   const recent = (limit: number) => (
     <section className="pfx-card" aria-labelledby="pfx-recent-h">
       <h2 id="pfx-recent-h" className="pfx-h">
-        <HeadIcon icon={History} tone="orange" />
-        Recent
+        Recent activity
       </h2>
       {timeline.length ? (
         <ol className="pfx-timeline">
@@ -535,23 +545,16 @@ export default function ProfileInk() {
                 ) : (
                   t.title
                 )}
-                {t.meta && <span className="pfx-quiet"> · {t.meta.replace(/^(codeforces|atcoder|leetcode|codechef|dmoj)\b/, (m) => JUDGE[m] ?? m)}</span>}
+                {t.meta && <span className="pfx-quiet-inline"> · {t.meta.replace(/^(codeforces|atcoder|leetcode|codechef|dmoj)\b/, (m) => JUDGE[m] ?? m)}</span>}
               </span>
-              <time className="pfx-quiet tnum" dateTime={new Date(t.at).toISOString()}>
+              <time className="pfx-quiet-inline tnum" dateTime={new Date(t.at).toISOString()}>
                 {ago(t.at)}
               </time>
             </li>
           ))}
         </ol>
       ) : (
-        <div className="pfx-empty">
-          <p className="pfx-quiet">{own ? 'Nothing yet. Solve a problem or write a post and it shows here.' : 'Nothing yet.'}</p>
-          {own && (
-            <Link to="/problems" className="pfx-link">
-              Start with a problem
-            </Link>
-          )}
-        </div>
+        <p className="pfx-quiet">{own ? 'Nothing yet. Your solves, answers and posts show here.' : 'Nothing yet.'}</p>
       )}
     </section>
   )
@@ -559,7 +562,6 @@ export default function ProfileInk() {
   const heat = show?.heatmap && (
     <section className="pfx-card" aria-labelledby="pfx-heat-h">
       <h2 id="pfx-heat-h" className="pfx-h">
-        <HeadIcon icon={ActivityIcon} tone="jade" />
         Activity
       </h2>
       <YearHeatmap heat={show.heatmap} small={phone} />
@@ -569,7 +571,6 @@ export default function ProfileInk() {
   const linked = (show?.linked ?? []).length > 0 && (
     <section className="pfx-card" aria-labelledby="pfx-judge-h">
       <h2 id="pfx-judge-h" className="pfx-h">
-        <HeadIcon icon={Globe} tone="blue" />
         On other judges
       </h2>
       <ul className="pfx-judges">
@@ -586,11 +587,13 @@ export default function ProfileInk() {
       </ul>
     </section>
   )
+  // The rating graph only when there is a rating to draw; the stat above already says "Unrated".
+  const rating = series.length > 0 && <RatingGraph series={series} own={own} />
 
   let body
   if (!full)
     body = (
-      <div className="pfx-card pfx-empty">
+      <div className="pfx-card">
         <p className="pfx-quiet">{blocked ? 'You can’t see this profile.' : 'This profile is private. Only the name and bio show.'}</p>
       </div>
     )
@@ -599,68 +602,58 @@ export default function ProfileInk() {
     body = (
       <section className="pfx-card" aria-labelledby="pfx-ms-h">
         <h2 id="pfx-ms-h" className="pfx-h">
-          <HeadIcon icon={Medal} tone="amber" />
           Badges earned
         </h2>
-        {sum?.milestones?.latest.length ? (
-          <ul className="pfx-badges pfx-badges-wide">
-            {sum.milestones.latest.map((m) => (
-              <li key={m.id} className="pfx-badge" data-tone={toneOf(m.id)}>
-                <span className="pfx-badge-mark" aria-hidden="true">
-                  <Icon icon={Award} size={20} />
-                </span>
-                <span className="pfx-badge-text">
-                  <span className="pfx-badge-name">{m.name}</span>
-                  {m.earnedAt && <span className="pfx-quiet tnum">{dayText(m.earnedAt.slice(0, 10))}</span>}
-                </span>
-              </li>
-            ))}
-          </ul>
-        ) : (
-          <p className="pfx-quiet">No badges yet.</p>
-        )}
+        {earned.length ? badgeList(earned, true) : <p className="pfx-quiet">No badges yet.</p>}
         {own && (
-          <Link to="/milestones" className="pfx-link">
-            See every milestone and what's next
-          </Link>
+          <p className="pfx-more">
+            <Link to="/milestones" className="pfx-link">
+              See every milestone and what's next
+            </Link>
+          </p>
         )}
       </section>
     )
   else if (tab === 'activity')
     body = (
-      <div className="pfx-grid">
-        <div className="pfx-span-12">{heat}</div>
-        <div className="pfx-span-8">
-          <RatingGraph series={series} own={own} />
-        </div>
-        <div className="pfx-span-4">{linked || skills || strengths}</div>
-        <div className="pfx-span-12">{recent(12)}</div>
+      <div className="pfx-stack">
+        {heat}
+        {rating}
+        {recent(30)}
+        {linked}
       </div>
     )
   else
     body = (
-      <div className="pfx-grid">
-        <div className="pfx-span-12">{kpis}</div>
-        {pinned && <div className="pfx-span-12">{pinned}</div>}
-        <div className="pfx-span-12">{heat}</div>
-        <div className="pfx-span-8 pfx-stack">
-          <RatingGraph series={series} own={own} />
+      <div className="pfx-stack">
+        {setup}
+        {stats}
+        {pinned}
+        {heat}
+        {rating}
+        <div className="pfx-pair">
           {recent(phone ? 5 : 8)}
-          {skills}
-        </div>
-        <div className="pfx-span-4 pfx-stack">
-          {strengths}
-          {badges}
-          {linked}
+          {(strengths || skills || badges || linked) && (
+            <div className="pfx-stack">
+              {strengths}
+              {skills}
+              {badges}
+              {linked}
+            </div>
+          )}
         </div>
       </div>
     )
 
   return (
     <div className="tpl pfx">
-      {hero}
-      {nav}
-      {body}
+      <div className="pfx-layout">
+        {side}
+        <div className="pfx-main">
+          {nav}
+          {body}
+        </div>
+      </div>
       {!own && (
         <>
           <ReportDialog open={reporting} onClose={() => setReporting(false)} contentType="profile" contentId={p.username} targetUser={p.username} />
@@ -710,9 +703,8 @@ function UserPostsInk({ username, name, own }: { username: string; name: string;
 }
 
 /**
- * The big picture in the header, by the same rule as every Avatar: a photo,
- * else the set avatar the member chose, else their initials on a colour
- * picked from their username.
+ * The picture beside the name, by the same rule as every Avatar: a photo,
+ * else the set avatar the member chose, else their initials on a quiet tile.
  */
 function ProfilePicture({ name, username, avatar, photo }: { name: string; username: string; avatar: string | null; photo: string | null }) {
   const [failed, setFailed] = useState(false)
@@ -731,7 +723,7 @@ function ProfilePicture({ name, username, avatar, photo }: { name: string; usern
       </span>
     )
   return (
-    <span className="pfx-avatar pfx-initials" data-tone={toneOf(username)} role="img" aria-label={name}>
+    <span className="pfx-avatar pfx-initials" role="img" aria-label={name}>
       {initials(name)}
     </span>
   )

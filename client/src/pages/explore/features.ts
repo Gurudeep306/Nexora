@@ -5,6 +5,7 @@
   Numbers come from lib/siteCounts, never typed in.
 */
 import { gateQuestions, SITE_COUNTS } from '@/lib/siteCounts'
+import { HUB_OPEN } from '@/pages/engineering/release'
 
 const allGate = SITE_COUNTS.gate.all
 
@@ -37,7 +38,7 @@ export interface FeatureGroup {
   items: Feature[]
 }
 
-export const FEATURE_GROUPS: FeatureGroup[] = [
+const ALL_GROUPS: FeatureGroup[] = [
   {
     id: 'learn',
     title: 'Learn',
@@ -108,6 +109,17 @@ export const FEATURE_GROUPS: FeatureGroup[] = [
     ],
   },
   {
+    id: 'career',
+    title: 'Jobs',
+    line: 'Real CSE openings from company job feeds, checked every hour.',
+    items: [
+      { id: 'jobs', name: 'Jobs', what: 'Internships, apprenticeships, fresher and experienced roles in India, remote and abroad, read from the companies’ own job feeds. Filter by type, experience, city, pay and more; each opening has its full description and the official Apply link.', where: 'Jobs in the sidebar', to: '/jobs', icon: 'jobs', tags: 'jobs internship apprentice fresher placement career openings hiring', syn: 'naukri job internship placement company vacancy' },
+      { id: 'jobs-companies', name: 'Companies hiring', what: 'Every company we read, with its open CSE roles and a hiring timeline of the months it opened them. Follow one to hear when it posts a new opening.', where: 'Jobs → Companies', to: '/jobs/companies', icon: 'jobs', tags: 'companies hiring timeline', syn: 'company list hiring kaun' },
+      { id: 'jobs-alerts', name: 'Job alerts', what: 'Save a search such as internships in Pune, or say which skills you know, and hear about new openings that match.', where: 'Jobs → Save search', to: '/jobs', icon: 'jobs', tags: 'job alert saved search notify skills match', syn: 'naukri alert nayi job batao', account: true },
+      { id: 'jobs-tracker', name: 'Application tracker', what: 'Save openings and follow each one from applied to offer, as a list or a board, with your notes, the next step and a reminder on its day. Export it as a spreadsheet.', where: 'Jobs → My tracker', to: '/jobs/tracker', icon: 'jobs', tags: 'tracker applied interview offer', syn: 'application track status', account: true },
+    ],
+  },
+  {
     id: 'ai',
     title: 'AI and voice',
     line: 'Talk to the site in English, Hindi or Hinglish.',
@@ -153,3 +165,6 @@ export const FEATURE_GROUPS: FeatureGroup[] = [
     ],
   },
 ]
+
+/** Every group, without How Software Works while that course is hidden (pages/engineering/release.ts). */
+export const FEATURE_GROUPS: FeatureGroup[] = HUB_OPEN ? ALL_GROUPS : ALL_GROUPS.map((g) => ({ ...g, items: g.items.filter((f) => !f.id.startsWith('engineering')) }))

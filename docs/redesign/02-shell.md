@@ -409,6 +409,16 @@ Nothing in this file is paid.
     (D14); still under reduced motion; under `@media (forced-colors: active)` the line uses
     `CanvasText` and the stop `Highlight`. Areas, Explore and the staff rows carry their glyph on
     a 24px tile in the area's colour (`.sb-tile`, `styles/ink-premium.css` §6).
+  - **Round 3 (owner, 2026-12-20; research note `polish/research/sidebar.md`)**: an area's own
+    pages (`AREA_PAGES` in `nav.ts`; GATE's equal the GATE bar's after Home, tested) fold open
+    under it on a guide line (open on the area you are in; a hand fold is kept per device,
+    `areasOpen`); the page you are on is the marked item and its area keeps the tint. In the rail
+    they open in a flyout. The marker glides between rows (`SidebarGlide.tsx`; footer rows keep
+    the still pen line). Explore and Staff close the list; the footer is only the account.
+    **Customize sidebar** (`CustomizeSidebar.tsx`, opened from the header, the header menu,
+    "More" and an item's "Hide from sidebar"): hide areas (Home always stays; hidden ones wait
+    under "More"), news as a number or a dot, the study card and the level on or off; kept in
+    `ui_shell` (`hiddenAreas`, `badges`, `showToday`; `src/ui-shell.js` checks the same).
   - **The study card** (`SidebarToday.tsx`, expanded only): the streak, the level and the XP to
     the next (hidden when "Show XP and levels" is off, D26) and **Continue**: the last learning
     page left (Courses, GATE, Practice or Engineering). No request of its own. The account row
@@ -1504,13 +1514,15 @@ builds the **bell, the panel, the row, the triage actions and the API**, which t
     a full reload; only "Reload page" reloads.
   - **Chunk load failure** (`vite:preloadError` event, or an error whose message matches
     "Failed to fetch dynamically imported module"): show "NexoraGuru was updated. Reload to get
-    the new version." with "Reload" as the primary, and reload automatically **once** per session
-    if the user had not interacted for 10s (guard key `nexora:chunk-reload` in sessionStorage).
+    the new version." with "Reload" as the primary, and reload to the new version automatically
+    at once, at most once in two minutes (`reloadForNewVersion`; guard key `nexora:chunk-reload`
+    in sessionStorage holds the last time). A missing `/assets/*` file is a 404 (never the page),
+    and each deploy keeps the previous builds' files for 14 days, so old tabs rarely get here.
   - **Report**: errors post (deduplicated per reference) to a new `POST /api/client-errors`
     modelled on `POST /api/engineering/errors` in `src/routes/engineering.js` (anonymous,
-    rate-limited, small JSON: route, message, stack first 2 KB, build id, user agent family; no
-    personal data, no page content); stored in the **logs** store; listed later in Admin → Server
-    health (phase 12e). Test `tests/client-errors.test.js` (rate limit, size limit, no auth needed,
+    rate-limited, small JSON: route, message, stack first 2 KB with the component stack, build id,
+    user agent family; no personal data, no page content); stored in the **logs** store; listed in
+    Admin → Server health → Device errors (`GET /api/admin/client-errors`, `?ref=NG-…` finds one). Test `tests/client-errors.test.js` (rate limit, size limit, no auth needed,
     no username stored).
   - Section-level boundaries: panels (§8), the palette and each right-panel content get their own
     small boundary so a Guru crash never takes the page down (shows `ErrorRow` in the panel).
