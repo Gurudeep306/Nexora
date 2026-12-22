@@ -224,7 +224,7 @@ function checkFences(src, file, report) {
 */
 
 class Compiler {
-  constructor({ file, src, report, katex, allowBlocks = true, headingIds = null }) {
+  constructor({ file, src, report, katex, allowBlocks = true, headingIds = null, parse = null }) {
     this.file = file;
     // A translation takes the English lesson's heading ids, in order, so links and progress work in every language.
     this.headingIds = headingIds;
@@ -234,6 +234,7 @@ class Compiler {
     this.report = report;
     this.katex = katex;
     this.allowBlocks = allowBlocks;
+    this.parse = parse;
     this.headings = [];
     this.blocks = [];
     this.ids = new Map(); // id → line
@@ -537,6 +538,11 @@ class Compiler {
     }
 
     const node = { t: "block", name, id, depth, attrs, ...(label ? { label } : {}), c, line };
+    // A step's reason is written in an attribute; its maths, code and bold are compiled like any other line.
+    if (name === "step" && attrs.why && this.parse && /[$`*_\\]/.test(attrs.why)) {
+      const [p, ...more] = this.parse(attrs.why).children;
+      if (p?.type === "paragraph" && !more.length) node.why = this.inlineOf(p.children);
+    }
     const blockTitle = label ? this.plain(label) : attrs.term || attrs.name || attrs.title || attrs.of || "";
     this.blocks.push({ id, name, depth, line, title: String(blockTitle).trim() });
     if (name === "pyq" && attrs.id) this.pyqs.push({ id: attrs.id, line, tests: splitList(attrs.tests) });
@@ -1181,7 +1187,7 @@ function loadLesson(file, ctx) {
   }
 
   checkFences(split.body, file, report);
-  const c = new Compiler({ file, src: split.body, report, katex: ctx.katex });
+  const c = new Compiler({ file, src: split.body, report, katex: ctx.katex, parse: ctx.parse });
   let tree;
   try {
     tree = ctx.parse(split.body);
