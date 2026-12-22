@@ -68,36 +68,3 @@ export function matchesSearch(q: string, ...names: string[]): boolean {
   const hay = names.join(' ').toLowerCase()
   return q.toLowerCase().split(/\s+/).filter(Boolean).every((w) => hay.includes(w))
 }
-
-export interface TopicRow {
-  key: string
-  subject: string
-  topic: string
-  questions: number
-  attempted: number
-  correct: number
-  gained: number
-  lost: number
-}
-
-/** A finished test by topic, weakest first (topics with no answers last). */
-export function topicRows(
-  items: { questionId: string; outcome: string; marks: number }[],
-  byId: Map<string, { subject: string; topic: string }>,
-): TopicRow[] {
-  const rows = new Map<string, TopicRow>()
-  for (const it of items) {
-    const q = byId.get(it.questionId)
-    if (!q) continue
-    const key = topicKey(q.subject, q.topic)
-    const r = rows.get(key) ?? { key, subject: q.subject, topic: q.topic, questions: 0, attempted: 0, correct: 0, gained: 0, lost: 0 }
-    r.questions++
-    if (it.outcome !== 'skipped') r.attempted++
-    if (it.outcome === 'correct') r.correct++
-    if (it.marks > 0) r.gained += it.marks
-    else r.lost -= it.marks
-    rows.set(key, r)
-  }
-  const share = (r: TopicRow) => (r.attempted ? r.correct / r.attempted : 2)
-  return [...rows.values()].sort((a, b) => share(a) - share(b) || b.questions - a.questions)
-}

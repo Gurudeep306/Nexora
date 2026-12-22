@@ -1,16 +1,17 @@
 /*
  * Predicted mocks (GATE → Tests): whole papers we wrote for GATE 2027. The three
- * best predictions stand first, each on its own card; the numbered mocks are a
- * grid of small tiles that keep each one's best score.
+ * best predictions stand first, each on its own card; the numbered mocks are
+ * twenty small tiles at a time. A finished one shows its best score and opens its report.
  * What the page may claim is in docs/gate/PREDICTED.md.
  */
 import { useState } from 'react'
 import { Link } from 'react-router-dom'
 import { Button } from '@/components/sc/button'
-import { GATE_ROUTES } from '@/gate/api'
+import { Segmented } from '@/components/sc/segmented'
+import { GATE_ROUTES, type MyPapers } from '@/gate/api'
 import type { GateMockPaper } from '@/gate/types'
 
-const FIRST = 20
+const BLOCK = 20
 const BEST_LINES: Record<number, string> = {
   1: 'Built on our ranked list of the question types most likely in 2027.',
   2: 'The same ranked list, with a second set of new questions.',
@@ -24,81 +25,105 @@ export function PredictedMocks({
   open,
 }: {
   papers: GateMockPaper[]
-  stats: Map<string, { best: { score: number } }>
+  stats: Map<string, MyPapers['papers'][number]>
   open: Map<string, unknown>
 }) {
-  const [all, setAll] = useState(false)
   const best = papers.filter((p) => p.kind === 'best').sort((a, b) => (a.number ?? 0) - (b.number ?? 0))
   const mocks = papers.filter((p) => p.kind !== 'best').sort((a, b) => (a.number ?? 0) - (b.number ?? 0))
   const next = mocks.find((p) => open.has(p.id)) ?? mocks.find((p) => !stats.has(p.id))
   const sat = mocks.filter((p) => stats.has(p.id)).length
-  const to = (p: GateMockPaper) => `${GATE_ROUTES.cbt}/${encodeURIComponent(p.id)}`
+  const [picked, setPicked] = useState<number | null>(null)
+  // The tiles open on the block that holds the next mock to sit.
+  const block = picked ?? Math.floor(Math.max(0, next ? mocks.indexOf(next) : 0) / BLOCK)
+  const blocks = Array.from({ length: Math.ceil(mocks.length / BLOCK) }, (_, i) => mocks.slice(i * BLOCK, (i + 1) * BLOCK))
+  const sit = (p: GateMockPaper) => `${GATE_ROUTES.cbt}/${encodeURIComponent(p.id)}`
 
   return (
     <section id="predicted" aria-labelledby="tsi-pred-h">
       <h2 id="tsi-pred-h" className="tsi-h">
         Predicted mocks for GATE 2027
       </h2>
-      <p className="tsi-quiet">
-        New questions written from the patterns of past papers, all inside the 2027 syllabus. Each paper has 65 questions, 100 marks and 3 hours, and every question has a step-by-step solution.
-      </p>
+      <p className="tsi-quiet">New questions written from the patterns of past papers, all inside the 2027 syllabus. Each one is a full paper: 65 questions, 100 marks, 3 hours, with a step-by-step solution to every question.</p>
 
       {best.length > 0 && (
         <>
-          <h3 className="tsi-sub">Best predictions</h3>
           <ul className="tsi-best">
             {best.map((p) => {
               const s = stats.get(p.id)
+              const going = open.has(p.id)
               return (
                 <li key={p.id} className="pm-card tsi-best-card">
-                  <h4 className="tsi-best-name">{p.title}</h4>
+                  <span className="tsi-best-no tnum" aria-hidden="true">
+                    {p.number}
+                  </span>
+                  <h3 className="tsi-best-name">{p.title}</h3>
                   <p className="tsi-line">{BEST_LINES[p.number ?? 0]}</p>
-                  {s && <p className="tsi-ycard-best tnum">Your best: {score(s.best.score)} / 100</p>}
-                  <Button variant="secondary" className="tsi-best-go" render={<Link to={to(p)} />} aria-label={`${open.has(p.id) ? 'Resume' : 'Start'} ${p.title}`}>
-                    {open.has(p.id) ? 'Resume' : s ? 'Sit again' : 'Start'}
-                  </Button>
+                  <div className="tsi-best-foot">
+                    <Button variant="secondary" render={<Link to={sit(p)} />} aria-label={`${going ? 'Resume' : s ? 'Sit again' : 'Start'}: ${p.title}`}>
+                      {going ? 'Resume' : s ? 'Sit again' : 'Start'}
+                    </Button>
+                    {s && (
+                      <Link to={GATE_ROUTES.test(s.best.attemptId)} className="tsi-plain tnum" aria-label={`Report for ${p.title}, best score ${score(s.best.score)} of 100`}>
+                        {score(s.best.score)} / 100 · Report
+                      </Link>
+                    )}
+                  </div>
                 </li>
               )
             })}
           </ul>
-          <p className="tsi-quiet">
-            Treat these as likely question types, not leaked or promised questions. When we tested the method on past years, about 20 of its 55 predicted types appeared in each real paper.
-          </p>
+          <p className="tsi-quiet">These are likely question types, not leaked or promised questions. When we tested the method on past years, about 20 of its 55 predicted types appeared in each real paper.</p>
         </>
       )}
 
       {mocks.length > 0 && (
-        <>
-          <div className="tsi-head">
-            <h3 className="tsi-sub tnum">
-              {mocks.length} full mocks{sat > 0 ? ` · ${sat} done` : ''}
-            </h3>
+        <div className="pm-card tsi-set">
+          <div className="tsi-set-head">
+            <div>
+              <h3 className="tsi-best-name tnum">{mocks.length} full mocks</h3>
+              <p className="tsi-line tnum">{sat ? `${sat} done, ${mocks.length - sat} to go` : 'Start with the first one, or pick any.'}</p>
+            </div>
             {next && (
-              <Link to={to(next)} className="tsi-link">
+              <Button variant="secondary" render={<Link to={sit(next)} />}>
                 {open.has(next.id) ? 'Resume' : 'Start'} mock {next.number}
-              </Link>
+              </Button>
             )}
           </div>
-          <ul id="tsi-mocks" className="tsi-mocks">
-            {(all ? mocks : mocks.slice(0, FIRST)).map((p) => {
+          {sat > 0 && (
+            <div className="tsi-through" aria-hidden="true">
+              <span style={{ inlineSize: `${(sat / mocks.length) * 100}%` }} />
+            </div>
+          )}
+          {blocks.length > 1 && (
+            <Segmented
+              label="Which mocks to show"
+              value={String(block)}
+              onValueChange={(v) => setPicked(Number(v))}
+              options={blocks.map((b, i) => ({ value: String(i), label: `${b[0]!.number}–${b.at(-1)!.number}` }))}
+              size="sm"
+            />
+          )}
+          <ul className="tsi-mocks">
+            {(blocks[block] ?? []).map((p) => {
               const s = stats.get(p.id)
-              const state = open.has(p.id) ? 'Resume' : s ? `Best ${score(s.best.score)}` : 'Start'
+              const going = open.has(p.id)
+              const state = going ? 'open' : s ? 'done' : p === next ? 'next' : undefined
               return (
                 <li key={p.id}>
-                  <Link to={to(p)} className="tsi-mock" data-done={s ? '' : undefined}>
-                    <span className="tsi-name tnum">Mock {p.number}</span>{' '}
-                    <span className="tsi-line tnum">{state}</span>
+                  <Link
+                    to={s && !going ? GATE_ROUTES.test(s.best.attemptId) : sit(p)}
+                    className="tsi-mock tnum"
+                    data-state={state}
+                    aria-label={going ? `Mock ${p.number}, resume` : s ? `Mock ${p.number}, report, best score ${score(s.best.score)} of 100` : `Mock ${p.number}, start`}
+                  >
+                    <span className="tsi-mock-no">{p.number}</span>
+                    {state && <span className="tsi-mock-s">{going ? 'Resume' : s ? score(s.best.score) : 'Next'}</span>}
                   </Link>
                 </li>
               )
             })}
           </ul>
-          {mocks.length > FIRST && (
-            <Button variant="outline" className="tsi-more" aria-expanded={all} aria-controls="tsi-mocks" onClick={() => setAll((v) => !v)}>
-              {all ? `Show the first ${FIRST}` : `Show all ${mocks.length}`}
-            </Button>
-          )}
-        </>
+        </div>
       )}
     </section>
   )

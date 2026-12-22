@@ -567,6 +567,10 @@ from a range, since test files run in parallel and a clash fails the run.
   and 100 full mocks (`pred-2027-m001…`, `kind: "mock"`). Never edit a mock file by hand: correct its question pattern in
   `scripts/gate/predicted/families/` and run `node --no-warnings scripts/gate/predicted/build.mjs 100 --c`. A whole paper
   is found with `findPaper` (`src/routes/gate.js`), past or mock. Always called predicted: never promise questions or a score.
+- **One report for every mock** (owner, 2026-12-22; `client/src/gate/report/`, research
+  `docs/redesign/polish/research/gate-mock-screens.md`): built tests (`t_…`) and whole papers (`pa_…`) both open
+  `/gate/tests/<id>`; add to `MockReport.tsx`, never a second report. The exam console (`gate/cbt/CbtConsole.tsx`,
+  `cbt-*` classes) is shared with hosted contests. Screenshot it at 360 px after any change to its top bar or footer.
 - **Question bank and related questions** (`src/gate/notes-bank.js`,
   `gate/notes/QuestionBank.tsx`, `RelatedQuestions.tsx`): a notes subject's
   page has a Questions tab (`?view=questions`, `&q=` searches, ids too) with
