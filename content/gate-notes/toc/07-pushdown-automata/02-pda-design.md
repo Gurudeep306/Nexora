@@ -627,7 +627,7 @@ Do not check both. **Guess** which one is true, and check only that.
 ::::example{#ex-or level="medium" title="The other “or”" depth="quick"}
 Does $\{a^ib^jc^k \mid i = j \text{ or } i = k\}$ have a PDA?
 
-:::step{why="Take the two rules one at a time."}
+:::step{why="One stack can compare only one pair, so each rule gets its own branch."}
 $i = j$: match the b’s, let the c’s pass. $i = k$: let the b’s pass, match the c’s.
 :::
 

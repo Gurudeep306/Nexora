@@ -440,7 +440,7 @@ beginning of another.
 ::::example{#ex-prefix level="medium" title="One string too many" depth="quick"}
 Can a DPDA accept $\{a^nb^n \mid n \ge 0\}$ by empty stack?
 
-:::step{why="Look for a string that begins another one."}
+:::step{why="A machine that stops on an empty stack cannot accept a string and a longer one that begins with it."}
 $n = 0$ gives $\varepsilon$, and $\varepsilon$ is the beginning of `ab`.
 :::
 

@@ -163,7 +163,7 @@ def page():
             lesson = re.search(r"^id: (\S+)", text, re.M)[1]
             title = short(lesson)
             for head in re.findall(r"^:{3,}trick\{(.*)\}$", text, re.M):
-                name = re.search(r'title="([^"]*)"', head)[1].replace("|", "\\|")
+                name = re.search(r'title="([^"]*)"', head)[1].replace("|", "\\|").replace("*", "\\*")
                 rows.append(f"| {title} | [{name}](lesson:{lesson}#{re.search(r'#([a-z0-9-]+)', head)[1]}) |")
                 title = " "
         if rows:

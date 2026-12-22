@@ -144,7 +144,7 @@ it breaks. If you cannot, open it: you land on the trick, beside its example.
 |   | [Cross out useless states](lesson:pumping-lemma#trick-cross-out) |
 | Myhill–Nerode | [Count lists of endings](lesson:myhill-nerode#trick-endings) |
 |   | [Finish the shorter one](lesson:myhill-nerode#trick-mn) |
-| Regular shortcuts | [Try a*b* first](lesson:regular-shortcuts#trick-sieve) |
+| Regular shortcuts | [Try a\*b\* first](lesson:regular-shortcuts#trick-sieve) |
 |   | [Take A and its complement](lesson:regular-shortcuts#trick-pair) |
 |   | [The longest length you cannot make](lesson:regular-shortcuts#trick-frobenius) |
 |   | [Replace inside the exponents](lesson:regular-shortcuts#trick-image) |
@@ -209,7 +209,7 @@ it breaks. If you cannot, open it: you land on the trick, beside its example.
 | CFL pumping | [Stand on the edge of the condition](lesson:cfl-pumping#trick-witness) |
 |   | [Find the variable that comes back](lesson:cfl-pumping#trick-loop) |
 |   | [Pin the free letter, then look again](lesson:cfl-pumping#trick-pin) |
-| Closure CFL | [Put Σ* or ∅ in place of one language](lesson:closure-cfl#trick-extreme) |
+| Closure CFL | [Put Σ\* or ∅ in place of one language](lesson:closure-cfl#trick-extreme) |
 |   | [Look at the complement](lesson:closure-cfl#trick-complement-test) |
 |   | [Sort the letters so that the arcs cross](lesson:closure-cfl#trick-sort) |
 |   | [Count what is still free](lesson:closure-cfl#trick-free-counts) |
@@ -235,7 +235,7 @@ it breaks. If you cannot, open it: you land on the trick, beside its example.
 |   | [Ask when you may stop waiting](lesson:decidable-recognisable#trick-stop) |
 |   | [Defined everywhere? Then RE is enough](lesson:decidable-recognisable#trick-total) |
 |   | [Solve it once for yes, once for no](lesson:decidable-recognisable#trick-cases) |
-|   | [“Every subset”: try Σ*](lesson:decidable-recognisable#trick-subset) |
+|   | [“Every subset”: try Σ\*](lesson:decidable-recognisable#trick-subset) |
 | Chomsky hierarchy | [Left sides first, then lengths](lesson:chomsky-hierarchy#trick-two-looks) |
 |   | [Follow the numbers, not the rules](lesson:chomsky-hierarchy#trick-balance) |
 |   | [Draw the arcs](lesson:chomsky-hierarchy#trick-arcs) |
@@ -272,7 +272,7 @@ it breaks. If you cannot, open it: you land on the trick, beside its example.
 | Lesson | The fast way |
 |:--|:--|
 | TOC revision | [Meet a regular language, keep the class](lesson:toc-revision#keep-class) |
-|   | [Put in ∅ and Σ*](lesson:toc-revision#all-or-nothing) |
+|   | [Put in ∅ and Σ\*](lesson:toc-revision#all-or-nothing) |
 |   | [Count the comparisons](lesson:toc-revision#count-comparisons) |
 |   | [One letter: regular or not context-free](lesson:toc-revision#one-letter) |
 |   | [One given word? Run it](lesson:toc-revision#run-on-one) |

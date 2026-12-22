@@ -70,7 +70,7 @@ Next to each prefix write **all** endings that complete it. Different lists are 
 ::::example{#ex-classes-blocks view="row" level="easy" title="Classes of a*b*" adds="the dead class counts" depth="quick"}
 How many Myhill–Nerode classes has $a^*b^*$ over $\{a,b\}$?
 
-:::step{why="After only a’s everything of the form a*b* may follow. After a b, only b’s."}
+:::step{why="After only a’s everything of the form `a*b*` may follow. After a b, only b’s."}
 The strings ε and b are in different classes.
 :::
 

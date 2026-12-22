@@ -266,7 +266,7 @@ Do not list strings. Give each rule a counter and ask **what one use adds** to e
 $i = x + y$ and $j = x + 2y$.
 :::
 
-:::step{why="Remove the counters. Both must be 0 or more."}
+:::step{why="x and y count how often a rule is used, so both must be 0 or more."}
 $y = j - i \ge 0$ and $x = 2i - j \ge 0$.
 :::
 
@@ -626,11 +626,11 @@ to the usual grammar for equal counts, with `B → xBB`. Use that rule.
 ::::example{#ex-counts level="gate" title="Every S ends as one a" depth="quick"}
 `S → SbS |⁠ a`. How are $n_a$ and $n_b$ related?
 
-:::step{why="Follow the number of S's. Each S ends by writing exactly one a."}
+:::step{why="The number of a's at the end is the number of S's, because each S ends by writing exactly one a."}
 One use of `S → SbS` adds one b and one more S.
 :::
 
-:::step{why="Start from one S."}
+:::step{why="The derivation starts with one S, and every use adds one more."}
 After $x$ uses: $x$ b's and $x + 1$ S's, so $x + 1$ a's.
 :::
 
@@ -941,11 +941,11 @@ Write a grammar for all strings with #a = #b.
 :::machine{#mv-equal spec="toc-06-ex-equal" depth="quick"}
 :::
 
-:::step{why="Take the two ends as a pair. The rest is balanced again."}
+:::step{why="The two ends cancel each other, so the rest is balanced again."}
 Different ends: `S → aSb |⁠ bSa`
 :::
 
-:::step{why="Count #a − #b from the left. It returns to 0 somewhere inside, and there the string can be cut."}
+:::step{why="Counted from the left, #a − #b returns to 0 somewhere inside, and there the string can be cut."}
 Equal ends, as in `abba`: `S → SS`
 :::
 
@@ -1067,7 +1067,7 @@ How many steps does `S → aSbS |⁠ ε` need for a string with $n$ a's?
 $n$ steps write.
 :::
 
-:::step{why="Start with one S. Each use of the first rule turns one S into two. All of them must vanish."}
+:::step{why="Each use of the first rule turns one S into two, and all of them must vanish."}
 $n + 1$ steps are `S → ε`.
 :::
 

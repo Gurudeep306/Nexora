@@ -44,11 +44,11 @@ tile must start to repay it.
 ::::example{#ex-match level="easy" title="A match of two" depth="quick"}
 Tiles: 1 = (`ab`, `a`), 2 = (`b`, `bb`). Find a match.
 
-:::step{why="Which tile can come first?"}
+:::step{why="The two rows must agree from the first letter on."}
 Tile 1: the top is ahead by `b`. Tile 2 could also start, with the bottom ahead by `b`.
 :::
 
-:::step{why="Repay the debt."}
+:::step{why="The row that is behind must be given exactly the letters it is missing."}
 After tile 1 the bottom needs a `b`. Tile 2 gives it `bb` and gives the top `b`.
 :::
 
@@ -74,8 +74,8 @@ If every string is made of a’s, write top minus bottom for each tile. There is
 ::::example{#ex-no-start level="easy" title="No way to begin" view="row" adds="no first tile means no match" depth="quick"}
 Tiles: 1 = (`ab`, `ba`), 2 = (`b`, `ab`), 3 = (`ba`, `a`). Is there a match?
 
-:::step{why="Which tile can come first?"}
-In 1, a stands over b. In 2, b over a. In 3, b over a.
+:::step{why="A match has a first tile, and one of its strings must begin with the other."}
+In tile 1, a stands over b. In tiles 2 and 3, b stands over a.
 :::
 
 :::step{why="So the first letters always differ."}
@@ -90,7 +90,7 @@ No row of tiles can even start.
 ::::example{#ex-longer-match level="medium" title="Follow the debt" view="row" adds="following the debt through five tiles" depth="quick"}
 Tiles: 1 = (`a`, `ab`), 2 = (`b`, `ca`), 3 = (`ca`, `a`), 4 = (`abc`, `c`). Find a match.
 
-:::step{why="Start with the only tile that can come first."}
+:::step{why="A first tile whose two strings start with different letters can never be repaired."}
 In tiles 2, 3 and 4 the first letters differ. So tile 1: the bottom is ahead by `b`.
 :::
 
@@ -98,7 +98,7 @@ In tiles 2, 3 and 4 the first letters differ. So tile 1: the bottom is ahead by 
 Tile 2 leaves the bottom ahead by `ca`. Tile 3 leaves `a`. Tile 1 leaves `ab`.
 :::
 
-:::step{why="Close it."}
+:::step{why="A match is complete when neither row is ahead."}
 Tile 4 adds `abc` on top and `c` below. The bottom was ahead by `ab`, so both rows end together.
 :::
 
@@ -113,15 +113,15 @@ Tile 4 adds `abc` on top and `c` below. The bottom was ahead by `ab`, so both ro
 ::::example{#ex-never-ends level="gate" title="All checks pass, still no match" view="row" adds="the quick checks can all pass without a match" depth="quick"}
 Tiles: 1 = (`a`, `ab`), 2 = (`ab`, `b`). Show that there is no match.
 
-:::step{why="The quick checks say nothing."}
+:::step{why="A match can be ruled out quickly only when one of these three checks fails."}
 Tile 1 can come first, tile 2 can come last, and the lengths differ by $-1$ and $+1$.
 :::
 
-:::step{why="Follow the debt."}
+:::step{why="Whatever one row is ahead by, the next tile must supply in the other row."}
 Only tile 1 can come first. The bottom is ahead by `b`, so the next top must begin with b.
 :::
 
-:::step{why="Is there such a tile?"}
+:::step{why="Without a tile that fits, the row that is behind can never catch up."}
 Both tops begin with a.
 :::
 
@@ -157,7 +157,7 @@ Why does this make both questions undecidable?
 So $L(G_1) \cap L(G_2) \ne \emptyset$ exactly when the tiles have a match.
 :::
 
-:::step{why="Join the two grammars with S → S₁ | S₂."}
+:::step{why="With the rules S → S₁ and S → S₂, a string of both grammars gets one parse tree from each."}
 A string made in both ways has two parse trees. Each grammar alone gives only one. So the joined grammar is ambiguous exactly when there is a match.
 :::
 
@@ -176,11 +176,11 @@ A string of $G_1$ is letters, then numbers. The numbers from **right to left** a
 ::::example{#ex-write-string level="easy" title="Write the string" view="row" adds="from a row of tiles to the string of the grammar" depth="quick"}
 Tiles: 1 = (`ab`, `a`), 2 = (`b`, `bb`). Which strings do $G_1$ and $G_2$ give for the order 1, 2?
 
-:::step{why="Tops in order, then the numbers backwards."}
+:::step{why="Each rule puts its top before S and its number after S, so the numbers come out backwards."}
 $G_1$: `ab` and `b`, then 2 and 1: `abb21`.
 :::
 
-:::step{why="The same with the bottoms."}
+:::step{why="The second grammar has the same rules with the bottoms in place of the tops."}
 $G_2$: `a` and `bb`, then 2 and 1: `abb21`.
 :::
 
@@ -195,11 +195,11 @@ Both give `abb21`. A common string is a match.
 ::::example{#ex-one-tree level="medium" title="One grammar alone" view="row" adds="each grammar alone is unambiguous" depth="quick"}
 $G_1$ has the rules $S \to t_i S i$ and $S \to t_i i$. Can $G_1$ on its own be ambiguous?
 
-:::step{why="Read the last symbol of the string."}
-It is the number of the first rule used. There is no choice.
+:::step{why="Every rule writes its own tile number at the right end, outside everything that follows."}
+The last symbol of the string is the number of the first rule used. There is no choice.
 :::
 
-:::step{why="Take that rule away and repeat."}
+:::step{why="What is left was made by the same kind of rule, so the same reading works again."}
 The next number from the right gives the next rule, and so on to the last.
 :::
 
@@ -211,11 +211,11 @@ The next number from the right gives the next rule, and so on to the last.
 ::::example{#ex-finite-common level="gate" title="Finite, or infinite?" view="row" adds="one match gives infinitely many" depth="quick"}
 Is “$L(G_1) \cap L(G_2)$ is infinite” decidable for two CFGs?
 
-:::step{why="One match gives many."}
+:::step{why="Two matches side by side still have equal rows."}
 Lay a match twice: it is a match again. So with one match there are infinitely many.
 :::
 
-:::step{why="Read it in the grammars."}
+:::step{why="A match laid twice is a match again, so one common string brings infinitely many."}
 For the grammars of the tiles, the intersection is either empty or infinite. It is infinite exactly when there is a match.
 :::
 

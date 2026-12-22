@@ -4,7 +4,7 @@
   "icon": "shapes",
   "color": "syntax-type",
   "description": "Automata, grammars and Turing machines, taught by watching them run. Short lessons, every idea animated, machines you build and test yourself, and the GATE questions beside the idea they test.",
-  "status": "draft",
+  "status": "published",
   "pyq_scope": [
     "toc"
   ]

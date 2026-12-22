@@ -330,7 +330,7 @@ $a^{27}$, and **29 states**.
 ::::example{#ex-tiles-odd view="row" level="gate" title="Endlessly many blocks" adds="endlessly many blocks, but few are needed" depth="quick"}
 $L = \{a^3, a^5, a^7, a^9, \ldots\}$. How many states has the smallest DFA of $L^*$?
 
-:::step{why="Which blocks are really needed?"}
+:::step{why="A block that smaller blocks can build adds nothing new."}
 Every odd number from 9 on is a smaller odd block plus 3 + 3. So 3, 5 and 7 are enough.
 :::
 

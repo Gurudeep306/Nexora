@@ -242,7 +242,7 @@ that write a terminal. The number of variables and the shape of the tree play no
 ::::example{#ex-length level="easy" title="From steps back to length" depth="quick"}
 A derivation in a CNF grammar took 29 steps. How long is the string?
 
-:::step{why="Turn the rule round."}
+:::step{why="A string of length n always takes 2n − 1 steps, so the count of steps gives n."}
 $2n - 1 = 29$
 :::
 

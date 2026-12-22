@@ -341,7 +341,7 @@ $L = \{c^ia^nb^n : i \ge 1\} \cup \{a,b\}^*$. Does it satisfy the lemma? Is it r
 With a c in front, pump one c. If no c is left, the string is in $\{a,b\}^*$. Without c’s anything may be pumped.
 :::
 
-:::step{why="Cutting with ca*b* leaves exactly one c, and the shield is gone."}
+:::step{why="Cutting with `ca*b*` leaves exactly one c, and the shield is gone."}
 $L \cap ca^*b^* = \{ca^nb^n\}$: not regular.
 :::
 
