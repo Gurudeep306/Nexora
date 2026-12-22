@@ -71,7 +71,7 @@ For grammars, ask how many languages must be **compared**. One grammar, one simp
 :::trap{#trap-one-instance title="Hard in general, easy for you" depth="quick"}
 “Undecidable” means that no single program answers for **every** input. You may still settle one given grammar by hand.
 :::
-::::example{#ex-regular-grammars level="easy" title="Two regular grammars" view="row" depth="quick"}
+::::example{#ex-regular-grammars level="easy" title="Two regular grammars" view="row" adds="the word grammar does not decide the column" depth="quick"}
 “Do two right-linear grammars generate the same language?” Decidable?
 
 :::step{why="Name the column."}
@@ -86,7 +86,8 @@ Equality: build the DFA of the difference and test emptiness.
 **Decidable.** The word grammar alone does not put a question in the CFG column.
 :::
 ::::
-::::example{#ex-longer-than level="medium" title="A string longer than 100" view="row" depth="quick"}
+
+::::example{#ex-longer-than level="medium" title="A string longer than 100" view="row" adds="a test for one kind of string is a cut with a regular language" depth="quick"}
 “Does the CFG $G$ generate a string longer than 100?” Decidable?
 
 :::step{why="Say it as a cut."}
@@ -100,8 +101,12 @@ A CFL cut with a regular language is a CFL. Emptiness of a CFL is decidable.
 :::answer
 **Decidable.** So is any test “does $L(G)$ have a string with this regular property?”
 :::
+
+:::machine{#fig-longer-than spec="toc-10-ex-longer-than" depth="quick"}
+:::
 ::::
-::::example{#ex-hidden-rows level="gate" title="Three rows in disguise" view="row" depth="quick"}
+
+::::example{#ex-hidden-rows level="gate" title="Three rows in disguise" view="row" adds="rows of the table in other words" depth="quick"}
 $G$ is a CFG. (a) Is $\overline{L(G)}$ empty? (b) Is $L(G) \cup L(G)^R$ empty? (c) Does $G$ miss at least one string? Which are decidable?
 
 :::step{why="Translate (a)."}
@@ -118,6 +123,9 @@ Missing a string is the opposite of generating all of them: undecidable, like (a
 
 :::answer
 Only **(b)**. Put the question into the words of the table before you answer.
+:::
+
+:::machine{#fig-hidden-rows spec="toc-10-ex-hidden-rows" depth="quick"}
 :::
 ::::
 
@@ -199,7 +207,7 @@ A machine that always answers gives you **membership**. To get more, it must als
 - **Example:** “Does this LBA accept `0011`?” Decidable. “Does it accept any string?” Undecidable.
 :::
 
-::::example{#ex-dpda-dfa level="easy" title="A deterministic PDA and a DFA" view="row" depth="quick"}
+::::example{#ex-dpda-dfa level="easy" title="A deterministic PDA and a DFA" view="row" adds="a deterministic PDA can be compared with a DFA" depth="quick"}
 “Do the deterministic PDA $P$ and the DFA $A$ accept the same language?” Decidable?
 
 :::step{why="Which strings would show a difference?"}
@@ -214,7 +222,8 @@ A deterministic CFL has a complement of the same kind. So each part is a CFL cut
 **Decidable.** With an ordinary PDA the second part fails, and it is undecidable.
 :::
 ::::
-::::example{#ex-lba-count level="medium" title="How long can an LBA run?" view="row" depth="quick"}
+
+::::example{#ex-lba-count level="medium" title="How long can an LBA run?" view="row" adds="the number of steps after which an LBA must be looping" depth="quick"}
 An LBA has 3 states, 2 tape symbols and an input of length 4. It may use only these 4 cells. After how many steps are you sure that it loops?
 
 :::step{why="Count its configurations."}
@@ -228,8 +237,12 @@ Still running after 192 steps: a configuration came twice.
 :::answer
 After **192** steps. This is why membership is decidable for an LBA.
 :::
+
+:::machine{#fig-lba-count spec="toc-10-ex-lba-count" depth="quick"}
+:::
 ::::
-::::example{#ex-finite-regex level="gate" title="When the regex is finite" view="row" depth="quick"}
+
+::::example{#ex-finite-regex level="gate" title="When the regex is finite" view="row" adds="when the regex is finite the hard question becomes easy" depth="quick"}
 $L(G) = L(R)$ is undecidable. What if you are told that $L(R)$ is **finite**?
 
 :::step{why="Test the size of L(G) first."}
@@ -242,6 +255,9 @@ List the strings of both and compare.
 
 :::answer
 **Decidable.** The hard case needs an $R$ with infinitely many strings, such as $\Sigma^*$.
+:::
+
+:::machine{#fig-finite-regex spec="toc-10-ex-finite-regex" depth="quick"}
 :::
 ::::
 

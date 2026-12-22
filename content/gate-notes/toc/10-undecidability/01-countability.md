@@ -67,7 +67,7 @@ The first three. The languages that are **not RE** are uncountable.
 - **Fails when:** the starting set is itself countable. “CFLs that are not regular” also has a “not” in it, but it is part of the CFLs: countable.
 - **Example:** languages that no PDA accepts: all minus the CFLs, so uncountable.
 :::
-::::example{#ex-one-letter-languages level="easy" title="All languages over one letter" view="row" depth="quick"}
+::::example{#ex-one-letter-languages level="easy" title="All languages over one letter" view="row" adds="the diagonal needs strings, not letters: one letter is enough" depth="quick"}
 Is the set of all languages over $\{a\}$ countable?
 
 :::step{why="With one letter a string is just its length."}
@@ -81,8 +81,12 @@ List the languages, and flip the answer of language $i$ on $a^i$. The new langua
 :::answer
 **Uncountable.** The size of the alphabet does not matter.
 :::
+
+:::machine{#fig-one-letter-languages spec="toc-10-ex-one-letter-languages" depth="quick"}
+:::
 ::::
-::::example{#ex-subsets-of-regular level="medium" title="Inside one small language" view="row" depth="quick"}
+
+::::example{#ex-subsets-of-regular level="medium" title="Inside one small language" view="row" adds="a simple language can still have uncountably many subsets" depth="quick"}
 Take $0^*1^*$. Consider all its subsets, its regular subsets, and its finite subsets. Which of these three sets are countable?
 
 :::step{why="How many strings are there to choose from?"}
@@ -96,8 +100,12 @@ A regular subset has a regular expression. A finite subset can be written out.
 :::answer
 The regular subsets and the finite subsets. **All subsets** is uncountable, although $0^*1^*$ looks harmless.
 :::
+
+:::machine{#fig-subsets-of-regular spec="toc-10-ex-subsets-of-regular" depth="quick"}
+:::
 ::::
-::::example{#ex-length-bound level="gate" title="A bound on the length" view="row" depth="quick"}
+
+::::example{#ex-length-bound level="gate" title="A bound on the length" view="row" adds="finite sets joined one after another stay countable; a lower bound on length does not help" depth="quick"}
 $U$ is the set of languages over $\{0,1\}$ whose strings all have length at most $n$, for some $n$. $V$ is the set of languages with no string shorter than 5. Countable?
 
 :::step{why="Fix n and count."}
@@ -110,6 +118,9 @@ Every string of length 5 or more may be in or out. That is an infinite list of f
 
 :::answer
 $U$ is **countable** and $V$ is **uncountable**.
+:::
+
+:::machine{#fig-length-bound spec="toc-10-ex-length-bound" depth="quick"}
 :::
 ::::
 
@@ -163,7 +174,7 @@ The first two. **All subsets** is uncountable.
 - **Example:** $\{0,1\} \to \mathbb{N}$ is a pair of numbers: countable. $\mathbb{N} \to \{0,1\}$ is an endless row of bits: uncountable.
 :::
 
-::::example{#ex-pair-number level="easy" title="The number of one pair" view="row" depth="quick"}
+::::example{#ex-pair-number level="easy" title="The number of one pair" view="row" adds="how to work out a place in the list" depth="quick"}
 Pairs $(a, b)$ are listed by $a + b$, and by $a$ within one sum. $(0,0)$ has number 0. What is the number of $(3, 2)$?
 
 :::step{why="Count the finished lines first."}
@@ -177,8 +188,12 @@ On the line with sum 5 the pairs are $(0,5), (1,4), (2,3), (3,2), \dots$ So thre
 :::answer
 $15 + 3 =$ **18**.
 :::
+
+:::machine{#fig-pair-number spec="toc-10-ex-pair-number" depth="quick"}
+:::
 ::::
-::::example{#ex-three-functions level="medium" title="Three sets of functions" view="row" depth="quick"}
+
+::::example{#ex-three-functions level="medium" title="Three sets of functions" view="row" adds="an infinite domain is harmless when there is only one value" depth="quick"}
 How big is the set of functions from $\{1,2,3\}$ to $\{0,1\}$, from $\{1,2,3\}$ to $\mathbb{N}$, and from $\mathbb{N}$ to $\{7\}$?
 
 :::step{why="A finite domain: a finite row of values."}
@@ -192,8 +207,12 @@ Every number must go to 7. There is no choice at all.
 :::answer
 **8**, **countably infinite**, and **1**. An infinite domain needs two values before it is dangerous.
 :::
+
+:::machine{#fig-three-functions spec="toc-10-ex-three-functions" depth="quick"}
+:::
 ::::
-::::example{#ex-sequences level="gate" title="Endless rows of bits" view="row" depth="quick"}
+
+::::example{#ex-sequences level="gate" title="Endless rows of bits" view="row" adds="an infinite object can still have a finite description" depth="quick"}
 Consider infinite sequences of 0s and 1s: (i) with finitely many 1s, (ii) that repeat a block for ever from some place on, (iii) all of them. Which sets are countable?
 
 :::step{why="Look for a finite description of one sequence."}
@@ -206,6 +225,9 @@ In (iii) every place is a free choice. The diagonal gives a sequence that any li
 
 :::answer
 **(i) and (ii)** are countable, (iii) is not. Case (ii) is the regular languages over one letter in other words.
+:::
+
+:::machine{#fig-sequences spec="toc-10-ex-sequences" depth="quick"}
 :::
 ::::
 
@@ -253,7 +275,7 @@ Cross out an option when a prime is **skipped outside**, **skipped inside** a po
 - **Fails when:** you stop after the first check. $2^{5}$ skips no prime, but $5$ skips $2$ and $3$ inside, so it is not a code.
 - **Example:** in our code $2^{10} \cdot 3^{4}$ falls, because $10 = 2 \cdot 5$ skips 3 inside.
 :::
-::::example{#ex-encode level="easy" title="The other way round" view="row" depth="quick"}
+::::example{#ex-encode level="easy" title="The other way round" view="row" adds="going from the strings to the number" depth="quick"}
 With x = 2, y = 3, z = 4, what is the code of the list ⟨`z`, `x`⟩?
 
 :::step{why="Code each string first."}
@@ -267,8 +289,12 @@ First string on the prime 2, second on the prime 3.
 :::answer
 $2^{16} \cdot 3^{4}$.
 :::
+
+:::machine{#fig-encode spec="toc-10-ex-encode" depth="quick"}
+:::
 ::::
-::::example{#ex-broken-code level="medium" title="Where does it break?" view="row" depth="quick"}
+
+::::example{#ex-broken-code level="medium" title="Where does it break?" view="row" adds="the outside can be fine while the inside is broken" depth="quick"}
 Same letters. Is $2^{8} \cdot 3^{6} \cdot 5^{4}$ the code of a list?
 
 :::step{why="Outside first."}
@@ -282,8 +308,12 @@ $8 = 2^3$ is `y`, and $4 = 2^2$ is `x`. But $6 = 2^1 \cdot 3^1$, and no letter h
 :::answer
 **No.** The second string cannot be read.
 :::
+
+:::machine{#fig-broken-code spec="toc-10-ex-broken-code" depth="quick"}
+:::
 ::::
-::::example{#ex-small-lists level="gate" title="Count the small codes" view="row" depth="quick"}
+
+::::example{#ex-small-lists level="gate" title="Count the small codes" view="row" adds="counting codes by starting from the smallest" depth="quick"}
 Same letters. How many non-empty lists have a code below 1000?
 
 :::step{why="What are the smallest string codes?"}
@@ -300,6 +330,9 @@ $2^4 \cdot 3^4 = 1296$ is already too big.
 
 :::answer
 **2** lists: ⟨`x`⟩ and ⟨`y`⟩.
+:::
+
+:::machine{#fig-small-lists spec="toc-10-ex-small-lists" depth="quick"}
 :::
 ::::
 

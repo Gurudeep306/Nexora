@@ -69,7 +69,7 @@ Read $A \le B$ as “$A$ is at most as hard as $B$”. Small on the right makes 
 - **Fails when:** the fact is regular, finite or context-free. $0^n1^n \le_m \{1\}$ is true, and $\{1\}$ is regular, but $0^n1^n$ is not.
 - **Example:** $B$ is undecidable and $A \le B$: big on the right. $A$ may be anything.
 :::
-::::example{#ex-chain level="easy" title="Three in a row" view="row" depth="quick"}
+::::example{#ex-chain level="easy" title="Three in a row" view="row" adds="arrows can be joined" depth="quick"}
 $A \le_m B$ and $B \le_m C$, and $C$ is RE. What do you know about $A$ and $B$?
 
 :::step{why="Go back along the last arrow."}
@@ -83,8 +83,12 @@ $B$ is RE, so $A$ is RE.
 :::answer
 Both are **RE**. Arrows can be joined: $A \le_m C$.
 :::
+
+:::machine{#fig-chain spec="toc-10-ex-chain" depth="quick"}
+:::
 ::::
-::::example{#ex-both-halts level="medium" title="Hard from both sides" view="row" depth="quick"}
+
+::::example{#ex-both-halts level="medium" title="Hard from both sides" view="row" adds="two arrows can place both a problem and its complement" depth="quick"}
 HALT $\le_m P$ and $\overline{\text{HALT}} \le_m P$. Place $P$ and $\overline{P}$.
 
 :::step{why="Second arrow: a language that is not RE is on the left."}
@@ -98,8 +102,12 @@ $\overline{\text{HALT}} \le_m \overline{P}$. So $\overline{P}$ is not RE either.
 :::answer
 **Neither** $P$ nor $\overline{P}$ is RE.
 :::
+
+:::machine{#fig-both-halts spec="toc-10-ex-both-halts" depth="quick"}
+:::
 ::::
-::::example{#ex-regular-does-not level="gate" title="What does not come back" view="row" depth="quick"}
+
+::::example{#ex-regular-does-not level="gate" title="What does not come back" view="row" adds="a fact that does not come back: regular" depth="quick"}
 Let $f(w) = 1$ when $w$ has the form $0^n1^n$, and $f(w) = 0$ otherwise. Which reduction is this, and does “regular” come back along it?
 
 :::step{why="Compare the two memberships."}
@@ -112,6 +120,9 @@ $\{1\}$ is finite, so it is regular. $0^n1^n$ is not regular.
 
 :::answer
 **No.** The function may do all the work, so only facts about **any algorithm** come back: recursive and RE.
+:::
+
+:::machine{#fig-regular-does-not spec="toc-10-ex-regular-does-not" depth="quick"}
 :::
 ::::
 
@@ -164,7 +175,7 @@ Write $L(N)$ for “$M$ halts” and for “$M$ loops”. Then put the question 
 - **Fails when:** they are the same. The plain frame gives $\Sigma^*$ and $\emptyset$, both regular, so it says nothing about “is $L(N)$ regular?”. That question needs another $N$.
 - **Example:** “Is $L(N)$ empty?” gets no for $\Sigma^*$ and yes for $\emptyset$: proved.
 :::
-::::example{#ex-one-string level="easy" title="Exactly one string" view="row" depth="quick"}
+::::example{#ex-one-string level="easy" title="Exactly one string" view="row" adds="one N can prove one question and say nothing about another" depth="quick"}
 $N$ on $x$: if $x$ = `1`, accept. Otherwise run $M$ on $w$, and accept if it halts. Which is proved undecidable: “is $L(N)$ empty?” or “does $L(N)$ have exactly one string?”
 
 :::step{why="Write both languages."}
@@ -178,8 +189,12 @@ Empty: no and no. Exactly one string: no and yes.
 :::answer
 **Exactly one string.** Emptiness gets the same answer twice.
 :::
+
+:::machine{#fig-one-string spec="toc-10-ex-one-string" depth="quick"}
+:::
 ::::
-::::example{#ex-from-empty level="medium" title="Start from another problem" view="row" depth="quick"}
+
+::::example{#ex-from-empty level="medium" title="Start from another problem" view="row" adds="starting from a problem other than halting" depth="quick"}
 “Is $L(M) = \emptyset$?” is undecidable. Use it to show that “is $L(M_1) = L(M_2)$?” is undecidable.
 
 :::step{why="Which way must the arrow go?"}
@@ -197,8 +212,12 @@ $L(M_1) = L(M_2)$ exactly when $L(M) = \emptyset$.
 :::answer
 A decider for equality would decide emptiness. **Undecidable.**
 :::
+
+:::machine{#fig-from-empty spec="toc-10-ex-from-empty" depth="quick"}
+:::
 ::::
-::::example{#ex-stopwatch level="gate" title="Halts on every input: not even RE" view="row" depth="quick"}
+
+::::example{#ex-stopwatch level="gate" title="Halts on every input: not even RE" view="row" adds="the length of the input used as a time limit" depth="quick"}
 Show that “$N$ halts on every input” is not RE.
 
 :::step{why="We need an arrow from a problem that is not RE."}
@@ -215,6 +234,9 @@ $M$ loops: $N$ halts on every $x$. $M$ halts after $t$ steps: $N$ loops on every
 
 :::answer
 “$M$ loops on $w$” $\le_m$ “$N$ halts on every input”, so the second is **not RE**.
+:::
+
+:::machine{#fig-stopwatch spec="toc-10-ex-stopwatch" depth="quick"}
 :::
 ::::
 
@@ -262,7 +284,7 @@ Run $M$ on $w$ and watch for $q$. A yes is seen when it happens.
 - **Fails when:** without the event the run is too simple. “Does $M$ on $w$ ever move left?” is decidable.
 - **Example:** “Does $M$ on $w$ ever write #?” Use a new symbol # and write it at every stop: halting.
 :::
-::::example{#ex-five-times level="easy" title="Five visits" view="row" depth="quick"}
+::::example{#ex-five-times level="easy" title="Five visits" view="row" adds="a number of visits is not a number of steps" depth="quick"}
 Is “$M$ on $w$ enters $q$ at least 5 times” decidable?
 
 :::step{why="Make halting into this event."}
@@ -277,7 +299,8 @@ Run and count the visits.
 **Undecidable but RE.** A number of visits is not a limit on the steps.
 :::
 ::::
-::::example{#ex-first-change level="medium" title="Does M ever change a symbol?" view="row" depth="quick"}
+
+::::example{#ex-first-change level="medium" title="Does M ever change a symbol?" view="row" adds="an event so basic that it is decidable" depth="quick"}
 For a machine $M$ and an input $w$: does $M$ ever write a symbol different from the one it reads?
 
 :::step{why="Suppose it has not changed anything yet."}
@@ -295,8 +318,12 @@ Run until a change, a stop or a repeat.
 :::answer
 **Decidable.** Compare “ever writes #”: there $M$ may use the tape freely first.
 :::
+
+:::machine{#fig-first-change spec="toc-10-ex-first-change" depth="quick"}
+:::
 ::::
-::::example{#ex-moves-left level="gate" title="Does M ever move left?" view="row" depth="quick"}
+
+::::example{#ex-moves-left level="gate" title="Does M ever move left?" view="row" adds="how many steps are enough, with a proof" depth="quick"}
 $M$ has $k$ states. Show that “$M$ on $w$ ever moves left” is decidable.
 
 :::step{why="Suppose M has only moved right so far."}
@@ -309,6 +336,9 @@ After $k$ more steps a state has come twice. The machine will go on in the same 
 
 :::answer
 Run $|w| + k + 1$ steps. If no left move has come, none ever will. **Decidable.**
+:::
+
+:::machine{#fig-moves-left spec="toc-10-ex-moves-left" depth="quick"}
 :::
 ::::
 
@@ -356,11 +386,11 @@ Cross out the input. Halting on $\varepsilon$ or on `0110` is as hard as halting
 - **Example:** “Does $M$ halt on `0110`?” Undecidable and RE, like halting itself.
 :::
 
-::::example{#ex-count-states level="easy" title="How many states does N need?" view="row" depth="quick"}
-$M$ has 6 states and $w$ = `01101`. $N$ writes $w$, goes back to its first symbol and becomes $M$. The last writing step already moves left. How many states are enough?
+::::example{#ex-count-states level="easy" title="How many states does N need?" view="row" adds="the size of the machine you build" depth="quick"}
+$M$ has 6 states and $w$ = `011`. $N$ writes $w$, goes back to its first symbol and becomes $M$. The last writing step already moves left. How many states are enough?
 
 :::step{why="Writing: one state for each symbol."}
-5 states.
+3 states.
 :::
 
 :::step{why="Going back: one state is enough."}
@@ -368,25 +398,33 @@ Move left over 0 and 1. At the blank, move right and become $M$.
 :::
 
 :::answer
-$5 + 1 + 6 =$ **12** states. So $N$ is written down in finite time, whatever $M$ does.
+$3 + 1 + 6 =$ **10** states. So $N$ is written down in finite time, whatever $M$ does.
+:::
+
+:::machine{#fig-count-states spec="toc-10-ex-count-states" depth="quick"}
 :::
 ::::
-::::example{#ex-no-writing level="medium" title="A machine that cannot write" view="row" depth="quick"}
-$M$ has 7 states and never changes a symbol. It starts on the blank tape. Is halting decidable?
+
+::::example{#ex-no-writing level="medium" title="A machine that cannot write" view="row" adds="without writing, the state is the whole memory" depth="quick"}
+$M$ has 5 states and never changes a symbol. It starts on the blank tape. Is halting decidable?
 
 :::step{why="What can it see?"}
 Only blanks, wherever it goes. So the next state depends on the state alone.
 :::
 
 :::step{why="When does it repeat?"}
-After 7 steps it has been in 8 states, so one came twice.
+After 5 steps it has been in 6 states, so one came twice.
 :::
 
 :::answer
-**Decidable**: run 7 steps. If it is still running, it never stops.
+**Decidable**: run 5 steps. If it is still running, it never stops.
+:::
+
+:::machine{#fig-no-writing spec="toc-10-ex-no-writing" depth="quick"}
 :::
 ::::
-::::example{#ex-one-does-one-not level="gate" title="One halts, the other does not" view="row" depth="quick"}
+
+::::example{#ex-one-does-one-not level="gate" title="One halts, the other does not" view="row" adds="two machines, and neither side is RE" depth="quick"}
 $X = \{\langle M_1, M_2\rangle : M_1$ halts on the blank tape and $M_2$ does not$\}$. Is $X$ RE? Is its complement RE?
 
 :::step{why="Fix the first machine: one that halts at once."}

@@ -422,7 +422,8 @@
       "pitfalls": [
         "Equivalence is undecidable for CFGs, but decidable for FSAs — read which model the option names."
       ],
-      "verification": "Matches the standard table: for CFLs only membership, emptiness and finiteness are decidable; ambiguity, equivalence and universality are not."
+      "verification": "Matches the standard table: for CFLs only membership, emptiness and finiteness are decidable; ambiguity, equivalence and universality are not.",
+      "shortcut": "C and D say FSA, and for finite automata everything is decidable. A is membership, which CYK decides. B is left.\n\n- **Works when:** the letters FSA, NFA, DFA or regular expression stand on every side.\n- **Fails when:** one side changes. “Equivalence problem for CFGs” has the same words as D and is undecidable."
     },
     "cse-2007-cs-7": {
       "approach": "Test each statement against a standard example; every finite language is regular, which settles B immediately.",

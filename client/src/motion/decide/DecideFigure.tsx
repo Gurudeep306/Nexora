@@ -109,15 +109,21 @@ function Controls({ scene: s, pick, onChange, onPick }: { scene: Scene; pick: nu
   switch (s.scene) {
     case 'diagonal':
     case 'table':
+    case 'choices':
+    case 'run':
+    case 'sheet':
+    case 'chain':
+    case 'grow':
+    case 'flip':
       return null
     case 'code':
       return <Powers exps={s.exps} onChange={(exps) => onChange({ exps })} />
     case 'halt':
-      return <Row><Seg label="H says that D" value={s.says} options={HALTS} onChange={(says) => onChange({ says })} /></Row>
+      return <Row><Seg label={s.mode === 'print' ? 'H says' : 'H says that D'} value={s.says} options={s.mode === 'print' ? [['halts', 'prints'], ['loops', 'never']] : HALTS} onChange={(says) => onChange({ says })} /></Row>
     case 'turns':
       return (
         <Row>
-          <Seg label="In truth, M" value={s.truth} options={HALTS} onChange={(truth) => onChange({ truth })} />
+          <Seg label="In truth, M" value={s.truth} options={s.event ? [['halts', s.event[0]], ['loops', s.event[1]]] : HALTS} onChange={(truth) => onChange({ truth })} />
           <Steps label="Yes comes at step" value={s.need} min={1} max={6} onChange={(need) => onChange({ need })} />
         </Row>
       )

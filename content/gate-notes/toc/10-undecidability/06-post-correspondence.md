@@ -71,7 +71,7 @@ If every string is made of a’s, write top minus bottom for each tile. There is
 - **Fails when:** there are two letters. (`a`, `ab`), (`ab`, `b`) has $-1$ and $+1$, and no match.
 - **Example:** lengths (3, 1) and (2, 5): $+2$ and $-3$. Three of the first and two of the second balance.
 :::
-::::example{#ex-no-start level="easy" title="No way to begin" view="row" depth="quick"}
+::::example{#ex-no-start level="easy" title="No way to begin" view="row" adds="no first tile means no match" depth="quick"}
 Tiles: 1 = (`ab`, `ba`), 2 = (`b`, `ab`), 3 = (`ba`, `a`). Is there a match?
 
 :::step{why="Which tile can come first?"}
@@ -86,7 +86,8 @@ No row of tiles can even start.
 **No match**, and you need not look further.
 :::
 ::::
-::::example{#ex-longer-match level="medium" title="Follow the debt" view="row" depth="quick"}
+
+::::example{#ex-longer-match level="medium" title="Follow the debt" view="row" adds="following the debt through five tiles" depth="quick"}
 Tiles: 1 = (`a`, `ab`), 2 = (`b`, `ca`), 3 = (`ca`, `a`), 4 = (`abc`, `c`). Find a match.
 
 :::step{why="Start with the only tile that can come first."}
@@ -104,8 +105,12 @@ Tile 4 adds `abc` on top and `c` below. The bottom was ahead by `ab`, so both ro
 :::answer
 **1, 2, 3, 1, 4**: both rows spell `abcaaabc`.
 :::
+
+:::machine{#fig-longer-match spec="toc-10-ex-longer-match" depth="quick"}
+:::
 ::::
-::::example{#ex-never-ends level="gate" title="All checks pass, still no match" view="row" depth="quick"}
+
+::::example{#ex-never-ends level="gate" title="All checks pass, still no match" view="row" adds="the quick checks can all pass without a match" depth="quick"}
 Tiles: 1 = (`a`, `ab`), 2 = (`ab`, `b`). Show that there is no match.
 
 :::step{why="The quick checks say nothing."}
@@ -122,6 +127,9 @@ Both tops begin with a.
 
 :::answer
 **No match.** The debt decides, not the quick checks.
+:::
+
+:::machine{#fig-never-ends spec="toc-10-ex-never-ends" depth="quick"}
 :::
 ::::
 
@@ -165,7 +173,7 @@ A string of $G_1$ is letters, then numbers. The numbers from **right to left** a
 - **Fails when:** the rules write it on the left: $S \to i\, S\, t_i$. Then the numbers are in order, and it is the tiles’ strings that come out backwards.
 - **Example:** numbers `231` at the end mean tile 1, then 3, then 2.
 :::
-::::example{#ex-write-string level="easy" title="Write the string" view="row" depth="quick"}
+::::example{#ex-write-string level="easy" title="Write the string" view="row" adds="from a row of tiles to the string of the grammar" depth="quick"}
 Tiles: 1 = (`ab`, `a`), 2 = (`b`, `bb`). Which strings do $G_1$ and $G_2$ give for the order 1, 2?
 
 :::step{why="Tops in order, then the numbers backwards."}
@@ -179,8 +187,12 @@ $G_2$: `a` and `bb`, then 2 and 1: `abb21`.
 :::answer
 Both give `abb21`. A common string is a match.
 :::
+
+:::machine{#fig-write-string spec="toc-10-ex-write-string" depth="quick"}
+:::
 ::::
-::::example{#ex-one-tree level="medium" title="One grammar alone" view="row" depth="quick"}
+
+::::example{#ex-one-tree level="medium" title="One grammar alone" view="row" adds="each grammar alone is unambiguous" depth="quick"}
 $G_1$ has the rules $S \to t_i S i$ and $S \to t_i i$. Can $G_1$ on its own be ambiguous?
 
 :::step{why="Read the last symbol of the string."}
@@ -195,7 +207,8 @@ The next number from the right gives the next rule, and so on to the last.
 **No**, even if two tiles have the same top. So two trees in the joined grammar mean one from $G_1$ and one from $G_2$.
 :::
 ::::
-::::example{#ex-finite-common level="gate" title="Finite, or infinite?" view="row" depth="quick"}
+
+::::example{#ex-finite-common level="gate" title="Finite, or infinite?" view="row" adds="one match gives infinitely many" depth="quick"}
 Is “$L(G_1) \cap L(G_2)$ is infinite” decidable for two CFGs?
 
 :::step{why="One match gives many."}
@@ -208,6 +221,9 @@ For the grammars of the tiles, the intersection is either empty or infinite. It 
 
 :::answer
 **Undecidable**: it would decide the domino game.
+:::
+
+:::machine{#fig-finite-common spec="toc-10-ex-finite-common" depth="quick"}
 :::
 ::::
 

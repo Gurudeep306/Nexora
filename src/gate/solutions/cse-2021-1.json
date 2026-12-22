@@ -1161,7 +1161,8 @@
       "pitfalls": [
         "Assuming the complement trick works for PDAs — CFLs are not closed under complement."
       ],
-      "verification": "Standard results (Sipser Thm 4.4, 4.8, 5.13)."
+      "verification": "Standard results (Sipser Thm 4.4, 4.8, 5.13).",
+      "shortcut": "The word DFA settles A and B: recursive. For a PDA remember “**empty yes, everything no**”: C is recursive, D is not. So D.\n\n- **Works when:** the PDA is an ordinary one.\n- **Fails when:** it is a deterministic PDA. Its class is closed under complement, so “everything” becomes “empty”, and D would be recursive as well."
     },
     "cse-2021-1-cs-13": {
       "approach": "Without checkpoints, the log is the only record of what to undo/redo, and log-based undo/redo operations are idempotent; so a second recovery simply rebuilds its lists from the same log and runs again.",
@@ -2839,7 +2840,8 @@
       "pitfalls": [
         "Applying Rice's theorem to a property about running time, not the recognised language."
       ],
-      "verification": "Same argument as the classic \"M halts within k steps on some input\" being decidable."
+      "verification": "Same argument as the classic \"M halts within k steps on some input\" being decidable.",
+      "shortcut": "In 2022 steps M sees at most 2022 symbols. So finitely many short inputs stand for all, whether the question says “some” or “all”. Both are decidable: A.\n\n- **Works when:** the number limits the steps.\n- **Fails when:** the number is a length. “M accepts some input longer than 2021” has no limit on the steps: undecidable."
     },
     "cse-2021-1-cs-40": {
       "approach": "Fill the rod-cutting DP $R_n = \\max_{1\\le i\\le n}(p_i + R_{n-i})$ up to 7, then list every cut that reaches the maximum.",

@@ -2865,7 +2865,8 @@
           "reason": "Correct: only 2 and 3 are undecidable."
         }
       ],
-      "verification": "Matches the standard closure/decision table for regular, CFL and r.e. languages."
+      "verification": "Matches the standard closure/decision table for regular, CFL and r.e. languages.",
+      "shortcut": "For a CFG: empty yes, everything no. So 1 is decidable and 2 is not: that leaves D at once, because it is the only option with 2 and without 1.\n\n- **Works when:** 1 and 2 are about a CFG.\n- **Fails when:** they are about a DFA (both decidable) or a Turing machine (both undecidable). Then the pair tells you something else."
     },
     "cse-2013-cs-42": {
       "approach": "x is shared by reference, so all increments happen on the way down; when the calls return, every `* x` reads the final value 9. Result $9^4$.",

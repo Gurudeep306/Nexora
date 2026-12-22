@@ -2411,7 +2411,7 @@
           "reason": "Emptiness is decidable by the generating-symbols fixpoint algorithm."
         }
       ],
-      "shortcut": "For CFLs: emptiness, finiteness, membership — decidable. Anything comparing two languages (=, ⊆, ∩ = ∅) or \"= Σ*\" — undecidable.",
+      "shortcut": "Look for the option that does not **compare** a CFG with another language. A, B and C compare two languages. D looks at one grammar only, and emptiness is easy. D.\n\n- **Works when:** each comparison needs the complement of a CFL, or cuts two CFLs.\n- **Fails when:** the comparison is with a regular set on the outside. “$L(G_1) \\subseteq L(R)$” compares, and is still decidable.",
       "pitfalls": [
         "Thinking (C) is decidable because $R$ is regular: even the simplest regular $R = \\Sigma^*$ already gives universality.",
         "Thinking (B) reduces to emptiness: the intersection of two CFLs need not be context-free."

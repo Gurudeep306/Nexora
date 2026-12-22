@@ -69,7 +69,7 @@ A function is defined with the supposed judge inside. Give it its own name as in
 - **Fails when:** it agrees with one answer. If $D$ loops when $H$ says “loops”, that answer fits, and nothing is proved.
 - **Example:** “if $H$ says halts, loop; otherwise halt”. Both answers fail: no $H$.
 :::
-::::example{#ex-copycat level="easy" title="A machine that obeys" view="row" depth="quick"}
+::::example{#ex-copycat level="easy" title="A machine that obeys" view="row" adds="why the machine must do the opposite, not the same" depth="quick"}
 $E(M)$ halts if $H(M, M)$ says halts, and loops if it says loops. Does feeding $E$ to itself give a contradiction?
 
 :::step{why="Try the answer “halts”."}
@@ -83,8 +83,12 @@ Then $E$ loops. $H$ was right again.
 :::answer
 **No.** The proof needs the machine that does the opposite.
 :::
+
+:::machine{#fig-copycat spec="toc-10-ex-copycat" depth="quick"}
+:::
 ::::
-::::example{#ex-hello level="medium" title="A judge for printing" view="row" depth="quick"}
+
+::::example{#ex-hello level="medium" title="A judge for printing" view="row" adds="the proof works for printing as well as for halting" depth="quick"}
 Suppose $P(M, w)$ always tells correctly whether $M$ on $w$ ever prints `hello`. Show that $P$ cannot exist, with the same plan.
 
 :::step{why="Build the program that disagrees."}
@@ -98,8 +102,12 @@ $D$ on its own code prints `hello` exactly when $P$ says that it does not.
 :::answer
 $P$ is wrong about $(D, D)$, so it **cannot exist**. The plan works for anything a program can do or not do.
 :::
+
+:::machine{#fig-hello spec="toc-10-ex-hello" depth="quick"}
+:::
 ::::
-::::example{#ex-refuses-self level="gate" title="Leaving out the bad case" view="row" depth="quick"}
+
+::::example{#ex-refuses-self level="gate" title="Leaving out the bad case" view="row" adds="leaving out the bad case does not save the judge" depth="quick"}
 $H’$ answers correctly for all pairs $(M, w)$ except when $w$ is the code of $M$ itself. There it says nothing. Can $H’$ exist?
 
 :::step{why="Can we still ask about the pair (M, own code)?"}
@@ -160,7 +168,7 @@ Watch the run. If yes is **something that happens**, the problem is RE. If yes m
 - **Fails when:** there is a limit. “Never halts within 100 steps” also says never, and is decidable.
 - **Example:** “$M$ on $w$ prints 1” is RE. “$M$ on $w$ never prints 1” is not RE.
 :::
-::::example{#ex-never-prints level="easy" title="Never prints a 1" view="row" depth="quick"}
+::::example{#ex-never-prints level="easy" title="Never prints a 1" view="row" adds="“never” is the complement of an event" depth="quick"}
 “$M$ on $w$ prints a 1 at some time” is undecidable. Is “$M$ on $w$ never prints a 1” RE?
 
 :::step{why="Place the positive question."}
@@ -174,8 +182,12 @@ It is not decidable.
 :::answer
 **Not RE.**
 :::
+
+:::machine{#fig-never-prints spec="toc-10-ex-never-prints" depth="quick"}
+:::
 ::::
-::::example{#ex-not-re-side level="medium" title="Starting from the bad side" view="row" depth="quick"}
+
+::::example{#ex-not-re-side level="medium" title="Starting from the bad side" view="row" adds="what the complement can be when a language is not RE" depth="quick"}
 All you know is that $L$ is not RE. What can $\overline{L}$ be: recursive, RE but not recursive, or not RE?
 
 :::step{why="Test recursive."}
@@ -190,7 +202,8 @@ $L$ = “loops on $w$”: the complement is RE. $L$ = “halts on every input”
 **RE but not recursive, or not RE.** Being not RE on one side says nothing more about the other.
 :::
 ::::
-::::example{#ex-loop-in-8 level="gate" title="Loops, inside 8 cells" view="row" depth="quick"}
+
+::::example{#ex-loop-in-8 level="gate" title="Loops, inside 8 cells" view="row" adds="with a fence on the tape even “loops” can be decided" depth="quick"}
 $M$ has 5 states and 3 tape symbols, and never leaves 8 given cells. Is “$M$ loops on $w$” decidable? After how many steps can you be sure?
 
 :::step{why="Count the configurations."}
@@ -203,6 +216,9 @@ If $M$ is still running after 262440 steps, some configuration came twice.
 
 :::answer
 **Decidable**, after 262440 steps. “Loops” is only hard when memory has no limit.
+:::
+
+:::machine{#fig-loop-in-8 spec="toc-10-ex-loop-in-8" depth="quick"}
 :::
 ::::
 
@@ -246,7 +262,7 @@ Assignment, `if`, a fixed `for`, forward goto and calls without recursion are ha
 - **Fails when:** it asks what is **enough** to remove. Removing a harmless construct as well still leaves a language that always ends.
 - **Example:** (if, while), (while, recursion), (for, recursion): only the middle one is left.
 :::
-::::example{#ex-loop-variable level="easy" title="A for loop that never ends" view="row" depth="quick"}
+::::example{#ex-loop-variable level="easy" title="A for loop that never ends" view="row" adds="a for loop is dangerous when the body changes its variable" depth="quick"}
 `for i = 1 to 10 { i = i − 1 }`. The language lets the body change i. Does every program end?
 
 :::step{why="Follow the loop variable."}
@@ -260,8 +276,12 @@ The number of rounds is no longer fixed before the loop starts.
 :::answer
 **No.** A `for` is safe only when the body cannot change its variable or its limit.
 :::
+
+:::machine{#fig-loop-variable spec="toc-10-ex-loop-variable" depth="quick"}
+:::
 ::::
-::::example{#ex-ten-values level="medium" title="while with small variables" view="row" depth="quick"}
+
+::::example{#ex-ten-values level="medium" title="while with small variables" view="row" adds="finite memory beats unlimited loops" depth="quick"}
 A program has 20 lines, `while` loops and three variables that hold a digit from 0 to 9. There is no other memory. Is halting decidable?
 
 :::step{why="Count the configurations."}
@@ -276,7 +296,8 @@ A program still running after 20000 steps has repeated a configuration, and will
 **Decidable**, in spite of the `while`. The danger is unlimited memory together with unlimited loops.
 :::
 ::::
-::::example{#ex-total-language level="gate" title="What a safe language cannot do" view="row" depth="quick"}
+
+::::example{#ex-total-language level="gate" title="What a safe language cannot do" view="row" adds="a language that always ends cannot compute everything" depth="quick"}
 In language $S$ every program ends. Can every computable function that always gives an answer be written in $S$?
 
 :::step{why="List the programs of S that read a number: P₀, P₁, P₂ and so on."}
@@ -293,6 +314,9 @@ $f$ differs from $P_n$ at the input $n$. So no program of $S$ computes it.
 
 :::answer
 **No.** A language that cannot loop always misses some function. That is the price of safety.
+:::
+
+:::machine{#fig-total-language spec="toc-10-ex-total-language" depth="quick"}
 :::
 ::::
 

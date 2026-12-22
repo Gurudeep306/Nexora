@@ -13,14 +13,14 @@ const SUP = '⁰¹²³⁴⁵⁶⁷⁸⁹'
 const SUB = '₀₁₂₃₄₅₆₇₈₉'
 export const sup = (n: number) => [...String(n)].map((d) => SUP[+d]).join('')
 export const sub = (n: number) => [...String(n)].map((d) => SUB[+d]).join('')
-const show = (w: string) => w || 'ε'
-const board = (w: number, f: (p: Pen) => void): Item[] => {
+export const show = (w: string) => w || 'ε'
+export const board = (w: number, f: (p: Pen) => void): Item[] => {
   const p = new Pen(w)
   f(p)
   return p.items
 }
 /** `n` columns of at most `max` px in `room`, with a gap; centred from x0. */
-function columns(x0: number, room: number, n: number, max: number, gap: number) {
+export function columns(x0: number, room: number, n: number, max: number, gap: number) {
   const w = Math.min(max, (room - gap * (n - 1)) / n)
   const all = w * n + gap * (n - 1)
   return { w, x: (i: number) => x0 + (room - all) / 2 + i * (w + gap) }
@@ -143,8 +143,19 @@ export function codeFrames(exps: number[]): BoardFrame[] {
 
 export type Answer = 'halts' | 'loops'
 
-export function haltFrames(says: Answer): BoardFrame[] {
-  const does: Answer = says === 'halts' ? 'loops' : 'halts'
+/** What D does with the answer of H. opposite: the proof. copy: it obeys. print: the same proof for another question. */
+export type HaltMode = 'opposite' | 'copy' | 'print'
+const MODES: Record<HaltMode, { asks: [string, string]; yes: string; no: string; ifYes: string; ifNo: string; third: [string, string]; did: Record<Answer, string> }> = {
+  opposite: { asks: ['does M halt', 'does D halt'], yes: 'halts', no: 'loops', ifYes: 'loop for ever', ifNo: 'halt', third: ['D does the opposite of what H says', 'If H says halts, D loops for ever. If H says loops, D halts at once. This is the diagonal again.'], did: { halts: 'halts', loops: 'loops' } },
+  copy: { asks: ['does M halt', 'does D halt'], yes: 'halts', no: 'loops', ifYes: 'halt', ifNo: 'loop for ever', third: ['D does what H says', 'If H says halts, D halts. If H says loops, D loops. It never disagrees.'], did: { halts: 'halts', loops: 'loops' } },
+  print: { asks: ['does M print', 'does D print'], yes: 'prints', no: 'never', ifYes: 'stop, print nothing', ifNo: 'print hello', third: ['D does the opposite of what H says', 'If H says prints, D stops without printing. If H says never, D prints hello.'], did: { halts: 'prints', loops: 'never prints' } },
+}
+
+export function haltFrames(says: Answer, mode: HaltMode = 'opposite'): BoardFrame[] {
+  const m = MODES[mode]
+  const does: Answer = mode === 'copy' ? says : says === 'halts' ? 'loops' : 'halts'
+  const right = does === says
+  const answer = says === 'halts' ? m.yes : m.no
   /** 0 H alone, 1 D's wall, 2 the opposite, 3 its own code, 4 H answers, 5 the clash */
   const draw = (s: number) => (w: number) =>
     board(w, (p) => {
@@ -156,40 +167,43 @@ export function haltFrames(says: Answer): BoardFrame[] {
       if (s >= 1) p.box('D', x0, 54, W, 208, 'D', 'rest', { look: 'frame', size: 14 })
       p.wire('w0', [[cx, 34], [cx, 88]], s === 3 ? 'hot' : 'rest')
       const hw = Math.min(236, W - 40)
-      p.box('H', cx - hw / 2, 88, hw, 50, own ? 'H: does D halt\non its own code?' : 'H: does M halt\non its own code?', s === 4 ? 'now' : s === 0 ? 'strong' : 'rest', { size: 13 })
+      p.box('H', cx - hw / 2, 88, hw, 50, `H: ${m.asks[own ? 1 : 0]}\non its own code?`, s === 4 ? 'now' : s === 0 ? 'strong' : 'rest', { size: 13 })
       const bw = Math.min(150, (W - 48) / 2)
       const L = x0 + W / 4 + 4
       const R = x0 + (3 * W) / 4 - 4
       const lit = (a: Answer): Tone => (s >= 4 && says === a ? 'hot' : 'rest')
       const leg = (id: string, x: number, a: Answer, side: -1 | 1) => {
         p.wire(id, [[x, 138], [x, 206]], lit(a))
-        p.text(`${id}t`, x + side * 10, 170, a, { bold: true, tone: lit(a) === 'hot' ? 'hot' : 'strong', anchor: side < 0 ? 'end' : 'start' })
+        p.text(`${id}t`, x + side * 10, 170, a === 'halts' ? m.yes : m.no, { bold: true, tone: lit(a) === 'hot' ? 'hot' : 'strong', anchor: side < 0 ? 'end' : 'start' })
       }
       leg('wl', L, 'halts', -1)
       leg('wr', R, 'loops', 1)
       if (s >= 2) {
-        p.box('dl', L - bw / 2, 206, bw, 40, 'loop for ever', s >= 4 ? (says === 'halts' ? 'now' : 'quiet') : s === 2 ? 'strong' : 'rest')
-        p.box('dr', R - bw / 2, 206, bw, 40, 'halt', s >= 4 ? (says === 'loops' ? 'now' : 'quiet') : s === 2 ? 'strong' : 'rest')
+        p.box('dl', L - bw / 2, 206, bw, 40, m.ifYes, s >= 4 ? (says === 'halts' ? 'now' : 'quiet') : s === 2 ? 'strong' : 'rest')
+        p.box('dr', R - bw / 2, 206, bw, 40, m.ifNo, s >= 4 ? (says === 'loops' ? 'now' : 'quiet') : s === 2 ? 'strong' : 'rest')
       }
       if (s >= 5) {
         const c = columns(x0, W, 2, 210, 10)
-        p.box('said', c.x(0), 280, c.w, 40, `H said: ${says}`, 'bad')
-        p.box('did', c.x(1), 280, c.w, 40, `D did: ${does}`, 'bad')
+        p.box('said', c.x(0), 280, c.w, 40, `H said: ${answer}`, right ? 'ok' : 'bad')
+        p.box('did', c.x(1), 280, c.w, 40, `D: ${m.did[does]}`, right ? 'ok' : 'bad')
       }
     })
   return [
-    { title: 'Suppose a perfect judge H exists', text: 'H reads the code of any machine and any input. It always stops, and it always says the truth: halts or loops.', draw: draw(0) },
-    { title: 'Build a machine D around H', text: 'D reads the code of a machine M and asks H one thing: does M halt when it is given its own code?', draw: draw(1) },
-    { title: 'D does the opposite of what H says', text: 'If H says halts, D loops for ever. If H says loops, D halts at once. This is the diagonal again.', draw: draw(2) },
+    { title: 'Suppose a perfect judge H exists', text: `H reads the code of any machine and any input. It always stops, and it always says the truth: ${m.yes} or ${m.no}.`, draw: draw(0) },
+    { title: 'Build a machine D around H', text: `D reads the code of a machine M and asks H one thing: ${m.asks[0]}${mode === 'print' ? ' hello' : ''} when it is given its own code?`, draw: draw(1) },
+    { title: m.third[0], text: m.third[1], draw: draw(2) },
     { title: 'Give D its own code', text: 'D is a machine like any other, so its code is a fair input. Now H must judge D.', draw: draw(3) },
-    { title: `Say H answers “${says}”`, text: `Then D takes that branch, and it ${does === 'loops' ? 'loops for ever' : 'halts'}.`, draw: draw(4) },
-    { title: 'H was wrong', text: `H said that D ${says}, and D ${does}. The other answer fails in the same way, so no answer about D can be right.`, result: 'H cannot exist: halting is undecidable.', draw: draw(5) },
+    { title: `Say H answers “${answer}”`, text: `Then D takes that branch, and it ${mode === 'print' ? m.did[does] + (does === 'halts' ? ' hello' : '') : does === 'loops' ? 'loops for ever' : 'halts'}.`, draw: draw(4) },
+    right
+      ? { title: 'H was right', text: 'The other answer fits just as well. A machine that obeys H proves nothing about H.', result: 'No contradiction.', draw: draw(5) }
+      : { title: 'H was wrong', text: `H said “${answer}”, but D ${m.did[does]}. The other answer fails in the same way, so no answer about D can be right.`, result: mode === 'print' ? 'H cannot exist: this question is undecidable too.' : 'H cannot exist: halting is undecidable.', draw: draw(5) },
   ]
 }
 
 /* ------------------------------------------------ 4. two recognisers, in turns */
 
-export function turnFrames(truth: Answer, need: number): BoardFrame[] {
+export function turnFrames(truth: Answer, need: number, event?: [string, string]): BoardFrame[] {
+  const [yes, no] = event ?? ['halts on w', 'loops on w']
   const max = 6
   const draw = (round: number, end = false) => (w: number) =>
     board(w, (p) => {
@@ -201,19 +215,19 @@ export function turnFrames(truth: Answer, need: number): BoardFrame[] {
           p.box(`${id}${i}`, c.x(i), y + 16, c.w, 38, yes ? 'yes' : String(i + 1), yes ? 'ok' : i === round - 1 && !end ? 'now' : i < round ? 'rest' : 'ghost', { mono: !yes, size: 14 })
         }
       }
-      lane('a', 10, 'R says yes if M halts on w', truth === 'halts')
-      lane('b', 92, 'S says yes if M loops on w', truth === 'loops')
+      lane('a', 10, `R says yes if M ${yes}`, truth === 'halts')
+      lane('b', 92, `S says yes if M ${no}`, truth === 'loops')
     })
   const out: BoardFrame[] = [{ title: 'Suppose both sides had a recogniser', text: 'R is real: run M on w and wait. S is only supposed. Each may run for ever when its answer is not yes.', draw: draw(0) }]
   for (let k = 1; k <= need; k++) {
     const won = k === need
     out.push({
       title: won ? `Step ${k}: ${truth === 'halts' ? 'R' : 'S'} says yes` : `Step ${k} of each`,
-      text: won ? `M really ${truth === 'halts' ? 'halts' : 'loops'} on w, so its recogniser was bound to say yes at some step.` : 'One step of R, then one step of S. Taking turns means that neither can block the other.',
+      text: won ? `M really ${truth === 'halts' ? yes : no}, so its recogniser was bound to say yes at some step.` : 'One step of R, then one step of S. Taking turns means that neither can block the other.',
       draw: draw(k),
     })
   }
-  out.push({ title: 'One of the two always answers', text: 'M halts or it loops: there is no third case. So the pair always stops with the right answer, and halting would be decidable. It is not.', result: 'S cannot exist: “M loops on w” is not RE.', draw: draw(need, true) })
+  out.push({ title: 'One of the two always answers', text: event ? 'There is no third case. So the pair always stops with the right answer, and the question would be decidable. It is not.' : 'M halts or it loops: there is no third case. So the pair always stops with the right answer, and halting would be decidable. It is not.', result: `S cannot exist: “M ${no}” is not RE.`, draw: draw(need, true) })
   return out
 }
 
@@ -303,8 +317,16 @@ export function reduceFrames(fact: Fact): BoardFrame[] {
 
 /* --------------------------------------------- 7. a machine built round M, w */
 
-export function assembleFrames(m: Answer): BoardFrame[] {
-  const parts = ['Erase the input x', 'Write w, run M on w', 'Accept']
+/** An N that looks at x first: `first` is accepted at once, and the two languages are named. */
+export interface Gate {
+  first: string
+  halts: string
+  loops: string
+  end: { text: string; result: string }
+}
+
+export function assembleFrames(m: Answer, gate?: Gate): BoardFrame[] {
+  const parts = [gate ? `If x = ${gate.first}, accept` : 'Erase the input x', gate ? 'Else run M on w' : 'Write w, run M on w', 'Accept']
   const draw = (s: number) => (w: number) =>
     board(w, (p) => {
       const W = Math.min(w, 400)
@@ -321,17 +343,17 @@ export function assembleFrames(m: Answer): BoardFrame[] {
         p.box(`p${i}`, x0 + 32, y, W - 64, 38, shown ? `${i + 1}. ${t}` : `${i + 1}.`, !shown ? 'ghost' : s === i + 1 ? 'strong' : run && i === 1 && m === 'loops' ? 'bad' : passed && i === 2 ? 'ok' : run && i === 2 ? 'quiet' : 'rest', { size: 14 })
         if (i) p.wire(`w${i}`, [[cx, y - 16], [cx, y]], run && passed ? 'hot' : 'rest')
       })
-      p.box('out', x0, 260, W, 40, s < 4 ? 'L(N) = ?' : s === 4 ? (m === 'halts' ? 'x is accepted' : 'x is never accepted') : m === 'halts' ? 'L(N) = every string' : 'L(N) = ∅', s < 4 ? 'ghost' : s === 4 ? 'rest' : 'now', { size: 15 })
+      p.box('out', x0, 260, W, 40, s < 4 ? 'L(N) = ?' : s === 4 ? (m === 'halts' ? 'x is accepted' : gate ? `only ${gate.first} is accepted` : 'x is never accepted') : gate ? `L(N) = ${gate[m]}` : m === 'halts' ? 'L(N) = every string' : 'L(N) = ∅', s < 4 ? 'ghost' : s === 4 ? 'rest' : 'now', { size: 15 })
     })
   return [
     { title: 'Start from ⟨M, w⟩', text: 'Does M halt on w? Nobody can decide that. Build a new machine N so that the language of N gives the answer away.', draw: draw(0) },
-    { title: 'Part 1: erase the input x', text: 'N must behave the same on every x. So the first thing it does is forget x.', draw: draw(1) },
+    gate ? { title: `Part 1: is x the string ${gate.first}?`, text: 'This string is accepted whatever M does. So L(N) is never empty.', draw: draw(1) } : { title: 'Part 1: erase the input x', text: 'N must behave the same on every x. So the first thing it does is forget x.', draw: draw(1) },
     { title: 'Part 2: run M on w', text: 'M and w are written inside N. They do not come from the input. If M never stops here, neither does N.', draw: draw(2) },
     { title: 'Part 3: accept', text: 'N reaches this line only if M stopped on w.', draw: draw(3) },
     m === 'halts'
-      ? { title: 'Say M halts on w', text: 'Part 2 ends, so part 3 runs, whatever x was.', draw: draw(4) }
-      : { title: 'Say M loops on w', text: 'N is stuck in part 2 for ever, whatever x was.', draw: draw(4) },
-    {
+      ? { title: 'Say M halts on w', text: gate ? 'Part 2 ends, so part 3 accepts every other x as well.' : 'Part 2 ends, so part 3 runs, whatever x was.', draw: draw(4) }
+      : { title: 'Say M loops on w', text: gate ? `Every x but ${gate.first} is stuck in part 2 for ever.` : 'N is stuck in part 2 for ever, whatever x was.', draw: draw(4) },
+    gate ? { ...gate.end, title: `L(N) = ${gate[m]}`, draw: draw(5) } : {
       title: m === 'halts' ? 'N accepts every string' : 'N accepts nothing',
       text: 'M halts on w: L(N) is every string. M loops on w: L(N) is empty. A decider for “is L(N) empty?” would therefore decide halting.',
       result: 'Emptiness of L(M) is undecidable.',
@@ -566,7 +588,7 @@ function letters(p: Pen, y: number, rows: [string, string], max: number, o: { na
   })
 }
 
-export function dominoFrames(tiles: Tile[], seq: number[], closes: boolean): BoardFrame[] {
+export function dominoFrames(tiles: Tile[], seq: number[], closes: boolean, stuck?: string): BoardFrame[] {
   const at = seq.map((_, i) => rowsOf(tiles, seq.slice(0, i + 1)))
   const max = Math.max(8, ...at.flat().map((r) => r.length))
   const draw = (k: number, end = false) => (w: number) =>
@@ -584,7 +606,7 @@ export function dominoFrames(tiles: Tile[], seq: number[], closes: boolean): Boa
   out.push(
     closes
       ? { title: 'The rows agree', text: 'Finding a match proves yes. So the problem is RE: try all rows of 1 tile, then of 2, then of 3.', result: `Match: ${seq.map((i) => i + 1).join(', ')}.`, draw: draw(seq.length, true) }
-      : { title: 'It never closes', text: 'Here a reason is visible: no tile has a longer bottom, so the top never loses its lead. In general no program can find such a reason for every set.', result: 'No match exists.', draw: draw(seq.length, true) },
+      : { title: 'It never closes', text: stuck ?? 'Here a reason is visible: no tile has a longer bottom, so the top never loses its lead. In general no program can find such a reason for every set.', result: 'No match exists.', draw: draw(seq.length, true) },
   )
   return out
 }
@@ -625,7 +647,7 @@ export function twinFrames(tiles: Tile[], seq: number[]): BoardFrame[] {
 /* ------------------------------------------------- 14. pairs in one list */
 
 /** The largest a + b a student can ask for. */
-export const PAIR_MAX = 4
+export const PAIR_MAX = 5
 
 export function pairFrames(a: number, b: number): BoardFrame[] {
   const n = PAIR_MAX + 1

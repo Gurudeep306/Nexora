@@ -963,7 +963,8 @@
           "reason": "Each has a finite TM encoding — countable."
         }
       ],
-      "verification": "Diagonal argument: from any listing $L_1,L_2,\\dots$ build $D=\\{w_i: w_i\\notin L_i\\}$, which differs from every $L_i$."
+      "verification": "Diagonal argument: from any listing $L_1,L_2,\\dots$ build $D=\\{w_i: w_i\\notin L_i\\}$, which differs from every $L_i$.",
+      "shortcut": "Look for the option with **nothing finite behind it**. A has the strings themselves, C has regular expressions, D has machines. B has nothing: any language at all. So B.\n\n- **Works when:** each member of the other sets can be written down in finite space.\n- **Fails when:** an uncountable option hides behind a simple name. “All subsets of $a^*$” sounds regular, but most of these subsets have no machine: uncountable."
     },
     "cse-1997-a-20": {
       "approach": "Locality is a statistical tendency: recently used (temporal) and nearby (spatial) pages are likely to be referenced again soon — never a guarantee.",
@@ -2399,7 +2400,8 @@
       "pitfalls": [
         "Confusing A with the halting problem — the step bound $k$ makes it decidable."
       ],
-      "verification": "Reduction $E_{TM}\\le EQ_{TM}$: compare $M$ with a machine that rejects every input."
+      "verification": "Reduction $E_{TM}\\le EQ_{TM}$: compare $M$ with a machine that rejects every input.",
+      "shortcut": "A has a limit of $k$ steps: decidable. C and D test one small machine or grammar for emptiness: decidable. B compares two Turing machines without a limit. B.\n\n- **Works when:** you see the limit in A.\n- **Fails when:** you skip the words “within $k$ steps”. Without them A is halting in disguise, and undecidable like B."
     },
     "cse-1997-a-46": {
       "approach": "A DPDA must know where the middle of the string is. The centre marker $c$ gives exactly that in option A; the other languages lack it or are not context-free.",

@@ -2828,7 +2828,8 @@
       "pitfalls": [
         "Confusing infiniteness (decidable) with ambiguity or equivalence of CFGs (undecidable)."
       ],
-      "verification": "Standard results: membership for regular languages and finiteness/emptiness for CFLs are decidable."
+      "verification": "Standard results: membership for regular languages and finiteness/emptiness for CFLs are decidable.",
+      "shortcut": "P1 is a finite automaton: decidable. P2 is finiteness of a CFG, one of the three easy questions: decidable. A.\n\n- **Works when:** P2 asks for infinitely **many** strings.\n- **Fails when:** it asks for **all** strings. “Does a CFG generate every string?” sounds close and is undecidable. Then C would be the answer."
     },
     "cse-2000-b-3": {
       "approach": "Strong induction with two base cases ($n=1,2$) because $s_n$ depends on the two previous terms; the key fact is that $\\lceil k/2\\rceil$ is non-decreasing, so the minimum is always the older term $s_{n-2}$.",

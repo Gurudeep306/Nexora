@@ -4,10 +4,11 @@
   check that refuses a bad one. The guide is docs/ui/decide.md.
 */
 import type { BoardFrame } from './board.ts'
+import { EXAMPLE_FIELDS, exampleFrames, exampleProblems, isExample, type ExampleScene } from './examples.ts'
 import { FACTS, findMatch, rowsOf, type Fact, type Tile } from './rules.ts'
 import {
   assembleFrames, BLANK_WORDS, blankFrames, codeFrames, diagonalFrames, dominoFrames, ENTER, enterFrames, featureFrames, FEATURES, haltFrames, LIMIT_MAX, LIMITED, limitFrames, PAIR_MAX, pairFrames,
-  PROPERTIES, reduceFrames, sortFrames, tableFrames, turnFrames, twinFrames, type Answer, type EnterCase, type LimitCase, type TableRow,
+  PROPERTIES, reduceFrames, sortFrames, tableFrames, turnFrames, twinFrames, type Answer, type EnterCase, type Gate, type HaltMode, type LimitCase, type TableRow,
 } from './scenes.ts'
 
 export interface TileSet {
@@ -15,17 +16,19 @@ export interface TileSet {
   tiles: Tile[]
   /** Tile numbers from 0, in the order they are laid. */
   seq: number[]
+  /** Why it cannot be closed, when the reason is not the lengths. */
+  why?: string
 }
 
 /** The story a figure tells, with its first case. Everything but the table can be changed by the student. */
 export type Scene =
   | { scene: 'diagonal' }
   | { scene: 'code'; exps: number[] }
-  | { scene: 'halt'; says: Answer }
-  | { scene: 'turns'; truth: Answer; need: number }
+  | { scene: 'halt'; says: Answer; mode?: HaltMode }
+  | { scene: 'turns'; truth: Answer; need: number; event?: [string, string] }
   | { scene: 'features'; on: string[] }
   | { scene: 'reduce'; fact: Fact }
-  | { scene: 'assemble'; m: Answer }
+  | { scene: 'assemble'; m: Answer; gate?: Gate }
   | { scene: 'enter'; run: EnterCase }
   | { scene: 'pairs'; a: number; b: number }
   | { scene: 'blank'; w: string }
@@ -34,6 +37,7 @@ export type Scene =
   | { scene: 'table'; cols: string[]; rows: TableRow[] }
   | { scene: 'dominoes'; sets: TileSet[] }
   | { scene: 'twin'; tiles: Tile[]; orders: { name: string; seq: number[] }[] }
+  | ExampleScene
 
 export interface FillRow {
   q: string
@@ -52,25 +56,26 @@ export type Make =
 export type DecideSpec = { kind: 'decide'; title: string; hint?: string } & (({ ask?: undefined } & Scene) | ({ ask: string } & Make))
 
 /** Scenes that build a picture rest on the finished one; the others rest at the start. */
-export const BUILDS: Scene['scene'][] = ['diagonal', 'halt', 'features', 'reduce', 'assemble', 'sort', 'table', 'pairs']
+export const BUILDS: Scene['scene'][] = ['diagonal', 'halt', 'sheet', 'chain', 'features', 'reduce', 'assemble', 'sort', 'table', 'pairs']
 
 /** The steps of a scene. `pick`: which of the author's cases is shown. */
 export function framesOf(s: Scene, pick = 0): BoardFrame[] {
+  if (isExample(s)) return exampleFrames(s)
   switch (s.scene) {
     case 'diagonal':
       return diagonalFrames()
     case 'code':
       return codeFrames(s.exps)
     case 'halt':
-      return haltFrames(s.says)
+      return haltFrames(s.says, s.mode)
     case 'turns':
-      return turnFrames(s.truth, s.need)
+      return turnFrames(s.truth, s.need, s.event)
     case 'features':
       return featureFrames(s.on)
     case 'reduce':
       return reduceFrames(s.fact)
     case 'assemble':
-      return assembleFrames(s.m)
+      return assembleFrames(s.m, s.gate)
     case 'enter':
       return enterFrames(s.run)
     case 'pairs':
@@ -86,7 +91,7 @@ export function framesOf(s: Scene, pick = 0): BoardFrame[] {
     case 'dominoes': {
       const t = s.sets[pick]
       const [a, b] = rowsOf(t.tiles, t.seq)
-      return dominoFrames(t.tiles, t.seq, a === b)
+      return dominoFrames(t.tiles, t.seq, a === b, t.why)
     }
     case 'twin':
       return twinFrames(s.tiles, s.orders[pick].seq)
@@ -97,11 +102,13 @@ const isStr = (v: unknown, max: number) => typeof v === 'string' && v.trim().len
 const isTiles = (v: unknown): v is Tile[] => Array.isArray(v) && v.length >= 2 && v.length <= 4 && v.every((t) => Array.isArray(t) && t.length === 2 && t.every((s) => typeof s === 'string' && /^[a-z]{1,4}$/.test(s)))
 const isSeq = (v: unknown, n: number) => Array.isArray(v) && v.length >= 1 && v.length <= 6 && v.every((i) => Number.isInteger(i) && i >= 0 && i < n)
 const FIELDS: Record<string, string[]> = {
-  diagonal: [], code: ['exps'], halt: ['says'], turns: ['truth', 'need'], features: ['on'], reduce: ['fact'], assemble: ['m'], enter: ['run'], pairs: ['a', 'b'], blank: ['w'], sort: ['property'], limit: ['m', 'k'], table: ['cols', 'rows'], dominoes: ['sets'], twin: ['tiles', 'orders'],
+  ...EXAMPLE_FIELDS,
+  diagonal: [], code: ['exps'], halt: ['says', 'mode'], turns: ['truth', 'need', 'event'], features: ['on'], reduce: ['fact'], assemble: ['m', 'gate'], enter: ['run'], pairs: ['a', 'b'], blank: ['w'], sort: ['property'], limit: ['m', 'k'], table: ['cols', 'rows'], dominoes: ['sets'], twin: ['tiles', 'orders'],
 }
 const MAKES: Record<string, string[]> = { diagonal: [], judge: [], order: [], fill: ['cols', 'options', 'rows'], lay: ['tiles'] }
 
 function sceneProblems(s: Scene): string[] {
+  if (isExample(s)) return exampleProblems(s)
   const answer = (v: unknown, name: string) => (v === 'halts' || v === 'loops' ? [] : [`${name} must be halts or loops`])
   const oneOf = (v: unknown, all: readonly string[], name: string) => (all.includes(v as string) ? [] : [`${name} must be one of ${all.join(' | ')}`])
   const int = (v: unknown, lo: number, hi: number, name: string) => (Number.isInteger(v) && (v as number) >= lo && (v as number) <= hi ? [] : [`${name} must be a whole number from ${lo} to ${hi}`])
@@ -111,7 +118,7 @@ function sceneProblems(s: Scene): string[] {
     case 'code':
       return Array.isArray(s.exps) && s.exps.length === 3 ? s.exps.flatMap((e) => int(e, 0, 999, 'a power')) : ['exps must list 3 powers']
     case 'halt':
-      return answer(s.says, 'says')
+      return [...answer(s.says, 'says'), ...oneOf(s.mode ?? 'opposite', ['opposite', 'copy', 'print'], 'mode')]
     case 'turns':
       return [...answer(s.truth, 'truth'), ...int(s.need, 1, 6, 'need')]
     case 'features':

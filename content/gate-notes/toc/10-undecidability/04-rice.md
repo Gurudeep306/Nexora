@@ -71,7 +71,7 @@ Add states that are never used, or a few wasted steps. If the answer can change,
 - **Fails when:** you conclude “decidable” from it. “$M$ halts on $\varepsilon$” is not about the language, and it is undecidable all the same.
 - **Example:** “$M$ has at least 5 states” changes. Rice is out, and here you just count.
 :::
-::::example{#ex-nontrivial level="easy" title="Which are nontrivial?" view="row" depth="quick"}
+::::example{#ex-nontrivial level="easy" title="Which are nontrivial?" view="row" adds="properties that every machine has" depth="quick"}
 (a) $L(M)$ is RE. (b) $L(M)$ has a string of even length. (c) $L(M)$ is a subset of $\Sigma^*$. To which does Rice apply?
 
 :::step{why="Look for one machine that has it and one that does not."}
@@ -86,7 +86,8 @@ No. Both hold for every Turing machine.
 Only **(b)**: undecidable. (a) and (c) are decidable, because the answer is always yes.
 :::
 ::::
-::::example{#ex-exactly level="medium" title="Exactly this language" view="row" depth="quick"}
+
+::::example{#ex-exactly level="medium" title="Exactly this language" view="row" adds="“exactly” is a contains and a nothing-else" depth="quick"}
 Is $\{\langle M\rangle : L(M) = \{01\}\}$ RE? Is its complement RE?
 
 :::step{why="The set itself: grow the language."}
@@ -100,8 +101,12 @@ $\emptyset$ is different from $\{01\}$, but another RE language, $\{01\}$, is no
 :::answer
 **Neither** is RE. “Exactly” is two questions in one: contains `01`, and nothing else.
 :::
+
+:::machine{#fig-exactly spec="toc-10-ex-exactly" depth="quick"}
+:::
 ::::
-::::example{#ex-common-string level="medium" title="Two machines" view="row" depth="quick"}
+
+::::example{#ex-common-string level="medium" title="Two machines" view="row" adds="a question about two machines" depth="quick"}
 “$L(M_1) \cap L(M_2) \ne \emptyset$”: recursive, RE only, or not RE?
 
 :::step{why="Is it decidable?"}
@@ -116,7 +121,8 @@ Run both machines on all strings in turns. A common string is found if there is 
 **RE only.**
 :::
 ::::
-::::example{#ex-at-most level="gate" title="At most, at least" view="row" depth="quick"}
+
+::::example{#ex-at-most level="gate" title="At most, at least" view="row" adds="at most and at least are complements" depth="quick"}
 Place “$L(M)$ has at most 3 strings” and “$L(M)$ has at least 4 strings”.
 
 :::step{why="They are complements of each other, and nontrivial."}
@@ -133,6 +139,9 @@ Otherwise both would be decidable. Or use $\emptyset$: it has at most 3 strings.
 
 :::answer
 At most 3: **not RE**. At least 4: **RE only**.
+:::
+
+:::machine{#fig-at-most spec="toc-10-ex-at-most" depth="quick"}
 :::
 ::::
 
@@ -182,7 +191,7 @@ Find a number that stops the clock or fences the tape. If there is one, answer *
 - **Fails when:** the number counts something else. “$L(M)$ has at least 21 members” has a number, but no limit on the run: undecidable.
 - **Example:** “Reaches $q$ in exactly 100 steps” and “uses at most 50 cells” are decidable. “Accepts $\varepsilon$” is not.
 :::
-::::example{#ex-cube-steps level="easy" title="A limit that grows" view="row" depth="quick"}
+::::example{#ex-cube-steps level="easy" title="A limit that grows" view="row" adds="a limit may depend on the input" depth="quick"}
 Is “$M$ halts on $w$ within $|w|^3$ steps” decidable?
 
 :::step{why="Is the limit known before the run?"}
@@ -197,7 +206,8 @@ Stop at that number, and look.
 **Decidable.** The limit need not be a constant, but you must know it in advance.
 :::
 ::::
-::::example{#ex-three-cells level="medium" title="A fence on the tape" view="row" depth="quick"}
+
+::::example{#ex-three-cells level="medium" title="A fence on the tape" view="row" adds="a limit on cells instead of steps" depth="quick"}
 $M$ has 4 states and 2 tape symbols. Is “started on the blank tape, $M$ stays inside 3 given cells” decidable?
 
 :::step{why="Count configurations inside the fence."}
@@ -211,8 +221,12 @@ Either $M$ leaves the cells, or it stops, or a configuration has come twice and 
 :::answer
 **Decidable.** A limit on cells works like a limit on steps.
 :::
+
+:::machine{#fig-three-cells spec="toc-10-ex-three-cells" depth="quick"}
+:::
 ::::
-::::example{#ex-some-k level="gate" title="Ten steps, or some number of steps" view="row" depth="quick"}
+
+::::example{#ex-some-k level="gate" title="Ten steps, or some number of steps" view="row" adds="“some number of steps” is not a limit" depth="quick"}
 (a) $M$ halts on every input within 10 steps. (b) There is a number $k$ such that $M$ halts on every input within $k$ steps. Decidable?
 
 :::step{why="(a) has a fixed limit."}
@@ -229,6 +243,9 @@ Let $N$ leave its input alone and run $M$ on $w$ beside it. $N$ takes the same t
 
 :::answer
 (a) is **decidable**. (b) is **undecidable but RE**: nobody told you the limit.
+:::
+
+:::machine{#fig-some-k spec="toc-10-ex-some-k" depth="quick"}
 :::
 ::::
 

@@ -7,6 +7,7 @@ import sys
 sys.path.insert(0, os.path.dirname(__file__))
 from _decidability import CELLS, RE, WITH_REGEX, decidable
 from _lib10 import CFG, DFA, IS_CORE, IS_RE, KINDS, TM, can_reduce, complement, pcp_grammars, pcp_search, prime_exponents, shortlex, tiny_machines
+from _tricks import proves
 from toclib import ROOT
 
 done = set()
@@ -14,10 +15,13 @@ FOLDER = os.path.join(ROOT, "content/gate-notes/toc/10-undecidability")
 TEXT = "".join(open(os.path.join(FOLDER, f), encoding="utf-8").read() for f in sorted(os.listdir(FOLDER)) if f.endswith(".md"))
 
 
+FOLDED = set(re.findall(r'^::::example\{#([a-z0-9-]+) [^\n]*view="row"', TEXT, re.M))
+
+
 def example(*ids):
+    """Runs the check; the folded examples also count for finish() in ch10_tricks.py."""
     def run(check):
-        assert check.__doc__, check.__name__
-        check()
+        proves(*FOLDED.intersection(ids))(check)
         done.update(ids)
         return check
     return run
@@ -126,8 +130,7 @@ def write_then_run():
             n = TM(d, "w0")
             a, b = m.halts_within(w, 25), n.halts_within("", 25 + 2 * len(w))
             assert (a is None) == (b is None) and (a is None or b == a + 2 * len(w)), (w, m.delta)
-    assert 5 + 1 + 6 == 12
-    says("ex-count-states", "**12**")
+    says("ex-count-states", f"**{3 + 1 + 6}**")
 
 
 @example("ex-never-prints", "ex-not-re-side", "ex-loops")
@@ -255,7 +258,7 @@ def basic_events():
 def no_writing():
     """A machine with k states that only sees blanks stops within k steps or never: every table with 1 to 5 states."""
     assert all(longest_run(k) == k for k in range(1, 6))
-    says("ex-no-writing", "run 7 steps")
+    says("ex-no-writing", "run 5 steps")
 
 
 @example("ex-one-does-one-not")

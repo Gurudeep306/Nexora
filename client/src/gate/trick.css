@@ -8,10 +8,10 @@
 :root[data-ui='ink'] :is(.rf-prose, body) .is-trick li { margin: 0; padding: 0 0 0 6.4em; text-indent: -6.4em; list-style: none; }
 :root[data-ui='ink'] :is(.rf-prose, body) .is-trick li > p { margin: 0; }
 :root[data-ui='ink'] :is(.rf-prose, body) .is-trick li > * > *, :root[data-ui='ink'] :is(.rf-prose, body) .is-trick li > :not(p) { text-indent: 0; }
-:root[data-ui='ink'] :is(.rf-prose, body) .is-trick :is(li, li > p) > strong:first-child { display: inline-block; width: 6.4em; font-weight: 500; color: var(--text-3); }
+:root[data-ui='ink'] :is(.rf-prose, body) .is-trick :is(li, li > p) > strong:first-child { display: inline-block; width: 6.4em; margin-inline-end: -0.25em; font-weight: 500; color: var(--text-3); }
 :root[data-ui='ink'] .rf-prose .nb-trick { box-shadow: inset 2px 0 0 var(--ok); }
 @media (max-width: 639px) {
   /* no room for a column of labels: the label runs into its line */
   :root[data-ui='ink'] :is(.rf-prose, body) .is-trick li { padding: 0; text-indent: 0; }
-  :root[data-ui='ink'] :is(.rf-prose, body) .is-trick :is(li, li > p) > strong:first-child { display: inline; width: auto; }
+  :root[data-ui='ink'] :is(.rf-prose, body) .is-trick :is(li, li > p) > strong:first-child { display: inline; width: auto; margin: 0; }
 }
