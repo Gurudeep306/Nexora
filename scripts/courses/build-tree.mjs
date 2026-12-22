@@ -229,6 +229,22 @@ function zoneForChapter(s, book, ch, index) {
   return z ? z.level : Math.max(0, ...(s.zones ?? []).map((x) => x.level)) + 1
 }
 
+/**
+ * True when every concept of the map names the written lessons that teach it (`lessons` on the
+ * node). The book is then the whole subject: its own chapter order holds and no zone is left over.
+ */
+function bookTeachesMap(s, book) {
+  const nodes = s.nodes ?? []
+  return nodes.length > 0 && nodes.every((n) => n.lessons?.length && n.lessons.every((l) => book.lessons[l]))
+}
+
+/** The zone most of a chapter's concepts sit in (the earlier one on a tie), from those named lessons. */
+function zoneTaughtBy(s, ch) {
+  const count = new Map()
+  for (const n of s.nodes ?? []) if (n.lessons.some((l) => ch.lessons.includes(l))) count.set(n.zone, (count.get(n.zone) ?? 0) + 1)
+  return [...count].sort((a, b) => b[1] - a[1] || a[0] - b[0])[0]?.[0]
+}
+
 function buildSubject(s, dsa) {
   const chapters = []
   const chEdges = []
@@ -250,9 +266,10 @@ function buildSubject(s, dsa) {
     const conceptLessons = (lv) => nodesByZone(lv).map((n) => ({ id: n.id, title: n.name, href: `/courses/${s.id}/skill/${n.id}` }))
     const zoneChapters = new Map() // zone level → chapter ids (in order)
     const items = []
+    const whole = Boolean(notes) && bookTeachesMap(s, notes.book)
     if (notes) {
       notes.book.chapters.forEach((ch, i) => {
-        const zone = zoneForChapter(s, notes.book, ch, i)
+        const zone = (whole ? zoneTaughtBy(s, ch) : undefined) ?? zoneForChapter(s, notes.book, ch, i)
         items.push({
           zone,
           order: i,
@@ -278,10 +295,10 @@ function buildSubject(s, dsa) {
     }
     const covered = new Set(items.map((x) => x.zone))
     for (const z of zones) {
-      if (covered.has(z.level)) continue
+      if (whole || covered.has(z.level)) continue
       items.push({ zone: z.level, order: 1000 + z.level, chapter: { id: `z${z.level}`, title: z.name, written: false, lessons: conceptLessons(z.level) } })
     }
-    items.sort((a, b) => a.zone - b.zone || a.order - b.order)
+    items.sort((a, b) => (whole ? 0 : a.zone - b.zone) || a.order - b.order)
     for (const it of items) {
       // The zone it teaches: progress for unwritten chapters comes from the zone's concepts.
       if ((s.zones ?? []).some((z) => z.level === it.zone)) it.chapter.zone = it.zone

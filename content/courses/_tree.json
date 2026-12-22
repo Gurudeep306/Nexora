@@ -2484,25 +2484,25 @@
     1452,
     689
    ],
-   "lessons": 46,
+   "lessons": 42,
    "pyqs": 343,
    "written": 11,
    "size": {
-    "w": 3266,
+    "w": 2992,
     "h": 130
    },
    "links": [
     [
      "01-foundations",
-     "04-regular-expressions"
+     "02-finite-automata"
     ],
     [
      "02-finite-automata",
-     "01-foundations"
+     "03-nfa-and-minimisation"
     ],
     [
      "03-nfa-and-minimisation",
-     "06-context-free-grammars"
+     "04-regular-expressions"
     ],
     [
      "04-regular-expressions",
@@ -2510,19 +2510,19 @@
     ],
     [
      "05-regular-or-not",
-     "03-nfa-and-minimisation"
+     "06-context-free-grammars"
     ],
     [
      "06-context-free-grammars",
-     "08-context-free-or-not"
+     "07-pushdown-automata"
     ],
     [
      "07-pushdown-automata",
-     "09-turing-machines"
+     "08-context-free-or-not"
     ],
     [
      "08-context-free-or-not",
-     "07-pushdown-automata"
+     "09-turing-machines"
     ],
     [
      "09-turing-machines",
@@ -2530,14 +2530,42 @@
     ],
     [
      "10-undecidability",
-     "z6"
-    ],
-    [
-     "z6",
      "11-revision"
     ]
    ],
    "chapters": [
+    {
+     "id": "01-foundations",
+     "title": "Strings and languages",
+     "written": true,
+     "lessons": [
+      {
+       "id": "strings-languages",
+       "title": "Strings, languages and the operations on them",
+       "href": "/courses/toc/strings-languages",
+       "minutes": 30,
+       "pyq": [
+        "toc/regular"
+       ],
+       "pyqs": 5
+      },
+      {
+       "id": "language-laws",
+       "title": "Powers, laws and counting",
+       "href": "/courses/toc/language-laws",
+       "minutes": 35,
+       "pyq": [
+        "toc/regular"
+       ],
+       "pyqs": 6
+      }
+     ],
+     "zone": 1,
+     "at": [
+      126,
+      65
+     ]
+    },
     {
      "id": "02-finite-automata",
      "title": "Finite automata",
@@ -2566,155 +2594,7 @@
      ],
      "zone": 1,
      "at": [
-      126,
-      65
-     ]
-    },
-    {
-     "id": "01-foundations",
-     "title": "Strings and languages",
-     "written": true,
-     "lessons": [
-      {
-       "id": "strings-languages",
-       "title": "Strings, languages and the operations on them",
-       "href": "/courses/toc/strings-languages",
-       "minutes": 30,
-       "pyq": [
-        "toc/regular"
-       ],
-       "pyqs": 5
-      },
-      {
-       "id": "language-laws",
-       "title": "Powers, laws and counting",
-       "href": "/courses/toc/language-laws",
-       "minutes": 35,
-       "pyq": [
-        "toc/regular"
-       ],
-       "pyqs": 6
-      }
-     ],
-     "zone": 2,
-     "at": [
       400,
-      65
-     ]
-    },
-    {
-     "id": "04-regular-expressions",
-     "title": "Regular expressions",
-     "written": true,
-     "lessons": [
-      {
-       "id": "regex",
-       "title": "Read, write and compare expressions",
-       "href": "/courses/toc/regex",
-       "minutes": 45,
-       "pyq": [
-        "toc/regular"
-       ],
-       "pyqs": 22
-      },
-      {
-       "id": "regex-to-automaton",
-       "title": "From an expression to a machine",
-       "href": "/courses/toc/regex-to-automaton",
-       "minutes": 20,
-       "pyq": [
-        "toc/regular"
-       ],
-       "pyqs": 3
-      },
-      {
-       "id": "automaton-to-regex",
-       "title": "From a machine to an expression",
-       "href": "/courses/toc/automaton-to-regex",
-       "minutes": 35,
-       "pyq": [
-        "toc/regular"
-       ],
-       "pyqs": 10
-      },
-      {
-       "id": "regular-grammars",
-       "title": "Regular grammars",
-       "href": "/courses/toc/regular-grammars",
-       "minutes": 30,
-       "pyq": [
-        "toc/cfg",
-        "toc/regular"
-       ],
-       "pyqs": 6
-      }
-     ],
-     "zone": 2,
-     "at": [
-      674,
-      65
-     ]
-    },
-    {
-     "id": "05-regular-or-not",
-     "title": "Regular or not?",
-     "written": true,
-     "lessons": [
-      {
-       "id": "closure-regular",
-       "title": "Closure of regular languages",
-       "href": "/courses/toc/closure-regular",
-       "minutes": 50,
-       "pyq": [
-        "toc/pumping",
-        "toc/regular"
-       ],
-       "pyqs": 15
-      },
-      {
-       "id": "is-it-regular",
-       "title": "Is it regular? The patterns",
-       "href": "/courses/toc/is-it-regular",
-       "minutes": 60,
-       "pyq": [
-        "toc/pumping",
-        "toc/regular"
-       ],
-       "pyqs": 17
-      },
-      {
-       "id": "pumping-lemma",
-       "title": "The pumping lemma as a game",
-       "href": "/courses/toc/pumping-lemma",
-       "minutes": 40,
-       "pyq": [
-        "toc/pumping"
-       ],
-       "pyqs": 2
-      },
-      {
-       "id": "myhill-nerode",
-       "title": "Myhill–Nerode: states are classes of strings",
-       "href": "/courses/toc/myhill-nerode",
-       "minutes": 35,
-       "pyq": [
-        "toc/regular"
-       ],
-       "pyqs": 1
-      },
-      {
-       "id": "regular-shortcuts",
-       "title": "Shortcuts: simplify, combine, rename",
-       "href": "/courses/toc/regular-shortcuts",
-       "minutes": 40,
-       "pyq": [
-        "toc/regular"
-       ]
-      }
-     ],
-     "zone": 2,
-     "at": [
-      948,
       65
      ]
     },
@@ -2784,7 +2664,123 @@
        "pyqs": 7
       }
      ],
-     "zone": 3,
+     "zone": 1,
+     "at": [
+      674,
+      65
+     ]
+    },
+    {
+     "id": "04-regular-expressions",
+     "title": "Regular expressions",
+     "written": true,
+     "lessons": [
+      {
+       "id": "regex",
+       "title": "Read, write and compare expressions",
+       "href": "/courses/toc/regex",
+       "minutes": 45,
+       "pyq": [
+        "toc/regular"
+       ],
+       "pyqs": 22
+      },
+      {
+       "id": "regex-to-automaton",
+       "title": "From an expression to a machine",
+       "href": "/courses/toc/regex-to-automaton",
+       "minutes": 20,
+       "pyq": [
+        "toc/regular"
+       ],
+       "pyqs": 3
+      },
+      {
+       "id": "automaton-to-regex",
+       "title": "From a machine to an expression",
+       "href": "/courses/toc/automaton-to-regex",
+       "minutes": 35,
+       "pyq": [
+        "toc/regular"
+       ],
+       "pyqs": 10
+      },
+      {
+       "id": "regular-grammars",
+       "title": "Regular grammars",
+       "href": "/courses/toc/regular-grammars",
+       "minutes": 30,
+       "pyq": [
+        "toc/cfg",
+        "toc/regular"
+       ],
+       "pyqs": 6
+      }
+     ],
+     "zone": 2,
+     "at": [
+      948,
+      65
+     ]
+    },
+    {
+     "id": "05-regular-or-not",
+     "title": "Regular or not?",
+     "written": true,
+     "lessons": [
+      {
+       "id": "closure-regular",
+       "title": "Closure of regular languages",
+       "href": "/courses/toc/closure-regular",
+       "minutes": 50,
+       "pyq": [
+        "toc/pumping",
+        "toc/regular"
+       ],
+       "pyqs": 15
+      },
+      {
+       "id": "is-it-regular",
+       "title": "Is it regular? The patterns",
+       "href": "/courses/toc/is-it-regular",
+       "minutes": 60,
+       "pyq": [
+        "toc/pumping",
+        "toc/regular"
+       ],
+       "pyqs": 17
+      },
+      {
+       "id": "pumping-lemma",
+       "title": "The pumping lemma as a game",
+       "href": "/courses/toc/pumping-lemma",
+       "minutes": 40,
+       "pyq": [
+        "toc/pumping"
+       ],
+       "pyqs": 2
+      },
+      {
+       "id": "myhill-nerode",
+       "title": "Myhill–Nerode: states are classes of strings",
+       "href": "/courses/toc/myhill-nerode",
+       "minutes": 35,
+       "pyq": [
+        "toc/regular"
+       ],
+       "pyqs": 1
+      },
+      {
+       "id": "regular-shortcuts",
+       "title": "Shortcuts: simplify, combine, rename",
+       "href": "/courses/toc/regular-shortcuts",
+       "minutes": 40,
+       "pyq": [
+        "toc/regular"
+       ]
+      }
+     ],
+     "zone": 2,
      "at": [
       1222,
       65
@@ -2842,51 +2838,6 @@
      ]
     },
     {
-     "id": "08-context-free-or-not",
-     "title": "Context-free or not?",
-     "written": true,
-     "lessons": [
-      {
-       "id": "is-it-context-free",
-       "title": "Is it context-free? The patterns",
-       "href": "/courses/toc/is-it-context-free",
-       "minutes": 70,
-       "pyq": [
-        "toc/cfg",
-        "toc/pumping"
-       ],
-       "pyqs": 18
-      },
-      {
-       "id": "cfl-pumping",
-       "title": "Pumping lemma for context-free languages",
-       "href": "/courses/toc/cfl-pumping",
-       "minutes": 45,
-       "pyq": [
-        "toc/pumping"
-       ],
-       "pyqs": 1
-      },
-      {
-       "id": "closure-cfl",
-       "title": "Closure of context-free and deterministic languages",
-       "href": "/courses/toc/closure-cfl",
-       "minutes": 65,
-       "pyq": [
-        "toc/cfg",
-        "toc/pumping",
-        "toc/regular"
-       ],
-       "pyqs": 15
-      }
-     ],
-     "zone": 3,
-     "at": [
-      1770,
-      65
-     ]
-    },
-    {
      "id": "07-pushdown-automata",
      "title": "Pushdown automata",
      "written": true,
@@ -2928,6 +2879,51 @@
         "toc/tm"
        ],
        "pyqs": 14
+      }
+     ],
+     "zone": 4,
+     "at": [
+      1770,
+      65
+     ]
+    },
+    {
+     "id": "08-context-free-or-not",
+     "title": "Context-free or not?",
+     "written": true,
+     "lessons": [
+      {
+       "id": "is-it-context-free",
+       "title": "Is it context-free? The patterns",
+       "href": "/courses/toc/is-it-context-free",
+       "minutes": 70,
+       "pyq": [
+        "toc/cfg",
+        "toc/pumping"
+       ],
+       "pyqs": 18
+      },
+      {
+       "id": "cfl-pumping",
+       "title": "Pumping lemma for context-free languages",
+       "href": "/courses/toc/cfl-pumping",
+       "minutes": 45,
+       "pyq": [
+        "toc/pumping"
+       ],
+       "pyqs": 1
+      },
+      {
+       "id": "closure-cfl",
+       "title": "Closure of context-free and deterministic languages",
+       "href": "/courses/toc/closure-cfl",
+       "minutes": 65,
+       "pyq": [
+        "toc/cfg",
+        "toc/pumping",
+        "toc/regular"
+       ],
+       "pyqs": 15
       }
      ],
      "zone": 4,
@@ -3053,41 +3049,9 @@
        "minutes": 35
       }
      ],
-     "zone": 5,
-     "at": [
-      2592,
-      65
-     ]
-    },
-    {
-     "id": "z6",
-     "title": "Decidability",
-     "written": false,
-     "lessons": [
-      {
-       "id": "decidability",
-       "title": "Decidability",
-       "href": "/courses/toc/skill/decidability"
-      },
-      {
-       "id": "halting-reductions",
-       "title": "Halting & reductions",
-       "href": "/courses/toc/skill/halting-reductions"
-      },
-      {
-       "id": "countability",
-       "title": "Countability",
-       "href": "/courses/toc/skill/countability"
-      },
-      {
-       "id": "toc-revision",
-       "title": "Revision and mixed tests",
-       "href": "/courses/toc/skill/toc-revision"
-      }
-     ],
      "zone": 6,
      "at": [
-      2866,
+      2592,
       65
      ]
     },
@@ -3109,8 +3073,9 @@
        "minutes": 20
       }
      ],
+     "zone": 6,
      "at": [
-      3140,
+      2866,
       65
      ]
     }
