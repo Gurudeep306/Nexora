@@ -1,0 +1,74 @@
+{
+  "title": "Contains aa or bb",
+  "hint": "Each state is named after the shortest string that leads to it.",
+  "tabs": [
+    "run"
+  ],
+  "tries": [
+    "abba",
+    "abab",
+    "baab"
+  ],
+  "machine": {
+    "alphabet": [
+      "a",
+      "b"
+    ],
+    "start": "e",
+    "accept": [
+      "aa"
+    ],
+    "states": [
+      {
+        "id": "e",
+        "label": "ε",
+        "at": [
+          0,
+          0
+        ]
+      },
+      {
+        "id": "a",
+        "label": "a",
+        "at": [
+          1.5,
+          1.4
+        ]
+      },
+      {
+        "id": "b",
+        "label": "b",
+        "at": [
+          1.5,
+          0
+        ]
+      },
+      {
+        "id": "aa",
+        "label": "aa",
+        "at": [
+          3,
+          0
+        ]
+      }
+    ],
+    "delta": {
+      "e": {
+        "a": "a",
+        "b": "b"
+      },
+      "a": {
+        "a": "aa",
+        "b": "b"
+      },
+      "b": {
+        "a": "a",
+        "b": "aa"
+      },
+      "aa": {
+        "a": "aa",
+        "b": "aa"
+      }
+    }
+  }
+}
