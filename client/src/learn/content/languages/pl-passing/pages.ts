@@ -9,20 +9,9 @@ export const valuesPage: Page = {
   id: 'values',
   title: 'A number goes in as a copy',
   summary: 'What a function does to its copy stays in the function.',
-  minutes: 6,
   blocks: [
     { t: 'viz', algo: 'pl-pass-copy', caption: 'A parameter is a new box. The call fills it with a copy of the value.' },
     { t: 'syntax', id: 'values', title: 'Where the new value lands' },
-    {
-      t: 'bridge',
-      id: 'values',
-      title: 'Passing a number elsewhere',
-      rows: [
-        { id: 'call', name: 'The call' },
-        { id: 'change', name: 'Changing the parameter' },
-        { id: 'back', name: 'Keeping the result' },
-      ],
-    },
     {
       t: 'lab',
       id: 'values',
@@ -41,6 +30,16 @@ export const valuesPage: Page = {
         { input: '-30\n', output: '0\n' },
       ],
       hints: ['grow works on a copy of x.', 'grow hands the new value back, and nobody stores it.', 'Write x = grow(x), three times.'],
+    },
+    {
+      t: 'bridge',
+      id: 'values',
+      title: 'Passing a number elsewhere',
+      rows: [
+        { id: 'call', name: 'The call' },
+        { id: 'change', name: 'Changing the parameter' },
+        { id: 'back', name: 'Keeping the result' },
+      ],
     },
     {
       t: 'deeper',
@@ -62,20 +61,9 @@ export const referencesPage: Page = {
   id: 'references',
   title: 'Changing the caller\'s variable',
   summary: 'Hand over the way to a box instead of what is in it.',
-  minutes: 7,
   blocks: [
     { t: 'viz', algo: 'pl-pass-swap', caption: 'A copy cannot swap two numbers for you. Here is what your language does instead.' },
     { t: 'syntax', id: 'references', title: 'The parts of a swap' },
-    {
-      t: 'bridge',
-      id: 'references',
-      title: 'A swap elsewhere',
-      rows: [
-        { id: 'takes', name: 'What the function takes' },
-        { id: 'call', name: 'What the call says' },
-        { id: 'touch', name: 'Writing the first number' },
-      ],
-    },
     {
       t: 'lab',
       id: 'references',
@@ -95,6 +83,16 @@ export const referencesPage: Page = {
         { input: '4 4\n', output: '4 4\n' },
       ],
       hints: ['After the first line both hold the same number.', 'Something has to remember the first number before it is overwritten.', 'Keep the first in a third variable, or move both at once.'],
+    },
+    {
+      t: 'bridge',
+      id: 'references',
+      title: 'A swap elsewhere',
+      rows: [
+        { id: 'takes', name: 'What the function takes' },
+        { id: 'call', name: 'What the call says' },
+        { id: 'touch', name: 'Writing the first number' },
+      ],
     },
     {
       t: 'deeper',
@@ -119,20 +117,9 @@ export const sharingPage: Page = {
   id: 'sharing',
   title: 'What a list does',
   summary: 'Copied, shared or given away: here languages part.',
-  minutes: 8,
   blocks: [
     { t: 'viz', algo: 'pl-pass-share', caption: 'The same call, and three answers: C++ copies the list, Rust gives it away, the others share it.' },
     { t: 'syntax', id: 'sharing', title: 'Change the list, or change the name' },
-    {
-      t: 'bridge',
-      id: 'sharing',
-      title: 'A list goes in elsewhere',
-      rows: [
-        { id: 'what', name: 'What a plain call does' },
-        { id: 'item', name: 'Writing one item' },
-        { id: 'copy', name: 'Asking for a copy' },
-      ],
-    },
     {
       t: 'lab',
       id: 'sharing',
@@ -151,6 +138,16 @@ export const sharingPage: Page = {
         { input: '7\n0 1 2 3\n', output: '7 8 9 10\n' },
       ],
       hints: ['Print the list after the call: which items changed?', 'The items must change in the list itself, not in a copy of them.', 'The function must reach the caller\'s own list and write number + k back into every place.'],
+    },
+    {
+      t: 'bridge',
+      id: 'sharing',
+      title: 'A list goes in elsewhere',
+      rows: [
+        { id: 'what', name: 'What a plain call does' },
+        { id: 'item', name: 'Writing one item' },
+        { id: 'copy', name: 'Asking for a copy' },
+      ],
     },
     {
       t: 'deeper',
@@ -172,19 +169,9 @@ export const readonlyPage: Page = {
   id: 'readonly',
   title: 'Look, but do not change',
   summary: 'Sharing without copying, and without surprises.',
-  minutes: 6,
   blocks: [
     { t: 'viz', algo: 'pl-pass-lend', caption: 'A list of a million numbers costs one arrow to share. The question is who may write.' },
     { t: 'syntax', id: 'readonly', title: 'How a function says it only reads' },
-    {
-      t: 'bridge',
-      id: 'readonly',
-      title: 'Read only elsewhere',
-      rows: [
-        { id: 'promise', name: 'A parameter that only reads' },
-        { id: 'fixed', name: 'A list nobody can change' },
-      ],
-    },
     {
       t: 'lab',
       id: 'readonly',
@@ -203,6 +190,15 @@ export const readonlyPage: Page = {
         { input: '9 -4 7 0 7\n', output: '7\n9 -4 7 0 7\n' },
       ],
       hints: ['middle sorts. Whose list does it sort?', 'The caller\'s list must stay as it is, so the function needs one of its own.', 'Copy the list first, sort the copy, and take the middle of that.'],
+    },
+    {
+      t: 'bridge',
+      id: 'readonly',
+      title: 'Read only elsewhere',
+      rows: [
+        { id: 'promise', name: 'A parameter that only reads' },
+        { id: 'fixed', name: 'A list nobody can change' },
+      ],
     },
     {
       t: 'deeper',
@@ -227,19 +223,9 @@ export const stringsPage: Page = {
   id: 'strings',
   title: 'And a text?',
   summary: 'Adding to a text usually makes a new one.',
-  minutes: 6,
   blocks: [
     { t: 'viz', algo: 'pl-pass-string', caption: 'shout adds an exclamation mark. Does the caller notice?' },
     { t: 'syntax', id: 'strings', title: 'Getting the new text out' },
-    {
-      t: 'bridge',
-      id: 'strings',
-      title: 'Text elsewhere',
-      rows: [
-        { id: 'inplace', name: 'Changing it in place' },
-        { id: 'join', name: 'Adding to it' },
-      ],
-    },
     {
       t: 'lab',
       id: 'strings',
@@ -259,6 +245,15 @@ export const stringsPage: Page = {
         { input: 'hush 0\n', output: 'hush\n' },
       ],
       hints: ['What does word look like after one call?', 'The caller\'s word has to be longer after each call.', 'Take the new text back into word. In C, let shout write into the letters it was given.'],
+    },
+    {
+      t: 'bridge',
+      id: 'strings',
+      title: 'Text elsewhere',
+      rows: [
+        { id: 'inplace', name: 'Changing it in place' },
+        { id: 'join', name: 'Adding to it' },
+      ],
     },
     {
       t: 'deeper',

@@ -8,7 +8,6 @@ export const basics: Page = {
   id: 'basics',
   title: 'A function that calls itself',
   summary: 'Ask yourself a smaller question, and wait for the answer.',
-  minutes: 7,
   blocks: [
     { t: 'viz', algo: 'pl-rec-fact', caption: 'fact(3) is 3 × 2 × 1. Watch who waits for whom.' },
     { t: 'syntax', id: 'basics', title: 'Two parts, always' },
@@ -60,7 +59,6 @@ export const thinking: Page = {
   id: 'thinking',
   title: 'Trust the smaller call',
   summary: 'Do one small step yourself and leave the rest.',
-  minutes: 8,
   blocks: [
     { t: 'viz', algo: 'pl-rec-sum', caption: 'A list is its first number and the rest. The rest is a list again.' },
     { t: 'syntax', id: 'thinking', title: 'One step, and the rest' },
@@ -113,7 +111,6 @@ export const order: Page = {
   id: 'order',
   title: 'Before and after the call',
   summary: 'The same line, above or below the call, runs in a different order.',
-  minutes: 8,
   blocks: [
     { t: 'viz', algo: 'pl-rec-order', caption: 'One line above the call and one below. When does each get its turn?' },
     { t: 'syntax', id: 'order', title: 'Down, turn, up' },
@@ -166,7 +163,6 @@ export const tree: Page = {
   id: 'tree',
   title: 'Two calls make a tree',
   summary: 'Asking twice at every step soon means asking the same thing again.',
-  minutes: 8,
   blocks: [
     { t: 'viz', algo: 'pl-rec-fib', caption: 'Each Fibonacci number is the sum of the two before it: 0, 1, 1, 2, 3, 5.' },
     { t: 'syntax', id: 'tree', title: 'Two questions in one line' },
@@ -216,7 +212,6 @@ export const limits: Page = {
   id: 'limits',
   title: 'When the stack is full',
   summary: 'Every waiting call takes room. A loop needs one frame.',
-  minutes: 8,
   blocks: [
     { t: 'viz', algo: 'pl-rec-depth', caption: 'The numbers up to n, added twice: with calls, then with a loop.' },
     { t: 'syntax', id: 'limits', title: 'The same work as a loop' },

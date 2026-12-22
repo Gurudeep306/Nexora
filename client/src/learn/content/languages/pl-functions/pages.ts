@@ -9,22 +9,9 @@ export const define: Page = {
   id: 'define',
   title: 'Defining and calling',
   summary: 'Name a piece of work once, then use it by name.',
-  minutes: 7,
   blocks: [
     { t: 'viz', algo: 'pl-fn-call', caption: 'A call pushes a frame, does its work, and is replaced by the value it hands back.' },
     { t: 'syntax', id: 'define', title: 'One definition, taken apart' },
-    {
-      t: 'bridge',
-      id: 'define',
-      title: 'The same function elsewhere',
-      rows: [
-        { id: 'start', name: 'How it starts' },
-        { id: 'param', name: 'Type of the parameter' },
-        { id: 'result', name: 'Type of the result' },
-        { id: 'give', name: 'Handing a value back' },
-        { id: 'nothing', name: 'Nothing to hand back' },
-      ],
-    },
     {
       t: 'lab',
       id: 'define',
@@ -44,6 +31,18 @@ export const define: Page = {
         { input: '10\n', output: '1000\n' },
       ],
       hints: ['Only the line that hands a value back is wrong.', 'square multiplies x by itself once. cube needs one more.', 'Hand back n * n * n.'],
+    },
+    {
+      t: 'bridge',
+      id: 'define',
+      title: 'The same function elsewhere',
+      rows: [
+        { id: 'start', name: 'How it starts' },
+        { id: 'param', name: 'Type of the parameter' },
+        { id: 'result', name: 'Type of the result' },
+        { id: 'give', name: 'Handing a value back' },
+        { id: 'nothing', name: 'Nothing to hand back' },
+      ],
     },
     {
       t: 'deeper',
@@ -79,20 +78,9 @@ export const params: Page = {
   id: 'params',
   title: 'Parameters and results',
   summary: 'How values find their way in, and how two come out.',
-  minutes: 7,
   blocks: [
     { t: 'viz', algo: 'pl-fn-args', caption: 'The names in the definition are parameters. The values in the call are arguments. Position pairs them.' },
     { t: 'syntax', id: 'params', title: 'A call that brings back two values' },
-    {
-      t: 'bridge',
-      id: 'params',
-      title: 'Two results elsewhere',
-      rows: [
-        { id: 'two', name: 'Handing two back' },
-        { id: 'apart', name: 'Taking them apart' },
-        { id: 'names', name: 'Arguments by name' },
-      ],
-    },
     {
       t: 'lab',
       id: 'params',
@@ -112,6 +100,16 @@ export const params: Page = {
         { input: '7 7\n', output: '7 7\n' },
       ],
       hints: ['There are two cases: a is smaller, or it is not.', 'Test a < b and hand back a then b.', 'Otherwise hand back b then a.'],
+    },
+    {
+      t: 'bridge',
+      id: 'params',
+      title: 'Two results elsewhere',
+      rows: [
+        { id: 'two', name: 'Handing two back' },
+        { id: 'apart', name: 'Taking them apart' },
+        { id: 'names', name: 'Arguments by name' },
+      ],
     },
     {
       t: 'deeper',
@@ -134,7 +132,6 @@ export const callStack: Page = {
   id: 'stack',
   title: 'The call stack',
   summary: 'Who waits for whom, and why each call has its own variables.',
-  minutes: 6,
   blocks: [
     { t: 'viz', algo: 'pl-fn-stack', caption: 'Every call gets its own frame on top. The one below waits until it is gone.' },
     { t: 'syntax', id: 'stack', title: 'The line where a function waits' },
@@ -167,7 +164,6 @@ export const overloading: Page = {
   id: 'overloading',
   title: 'One name, two functions',
   summary: 'What happens when two functions share a name.',
-  minutes: 6,
   blocks: [
     { t: 'viz', algo: 'pl-fn-overload', caption: 'The same idea has three endings: the arguments choose, the newer one wins, or the compiler refuses.' },
     { t: 'syntax', id: 'overloading', title: 'Two areas, side by side' },
@@ -209,20 +205,9 @@ export const defaultsPage: Page = {
   id: 'defaults',
   title: 'Default arguments',
   summary: 'A value to use when the caller leaves one out.',
-  minutes: 7,
   blocks: [
     { t: 'viz', algo: 'pl-fn-default', caption: 'Leave an argument out and a value chosen in advance takes its place.' },
     { t: 'syntax', id: 'defaults', title: 'Where the default is written' },
-    {
-      t: 'bridge',
-      id: 'defaults',
-      title: 'Leaving arguments out elsewhere',
-      rows: [
-        { id: 'value', name: 'A default value' },
-        { id: 'list', name: 'An empty list as the default' },
-        { id: 'rest', name: 'Any number of arguments' },
-      ],
-    },
     {
       t: 'lab',
       id: 'defaults',
@@ -242,6 +227,16 @@ export const defaultsPage: Page = {
         { input: '50\n', output: '59\n' },
       ],
       hints: ['The tax is price × percent ÷ 100.', 'Use 18 only when no percent came in.', 'A percent of 0 was given on purpose. It is not missing.'],
+    },
+    {
+      t: 'bridge',
+      id: 'defaults',
+      title: 'Leaving arguments out elsewhere',
+      rows: [
+        { id: 'value', name: 'A default value' },
+        { id: 'list', name: 'An empty list as the default' },
+        { id: 'rest', name: 'Any number of arguments' },
+      ],
     },
     {
       t: 'deeper',

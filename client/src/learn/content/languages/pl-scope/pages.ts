@@ -9,7 +9,6 @@ export const blocksPage: Page = {
   id: 'blocks',
   title: 'Where a name can be used',
   summary: 'Names live in rooms. Leave the room and the name is gone.',
-  minutes: 7,
   blocks: [
     { t: 'viz', algo: 'pl-scope-blocks', caption: 'A scope is the part of a program where a name can be used.' },
     { t: 'syntax', id: 'blocks', title: 'Where each name begins and ends' },
@@ -53,20 +52,9 @@ export const globalsPage: Page = {
   id: 'globals',
   title: 'Shared by the whole program',
   summary: 'A name made outside every function, and who may change it.',
-  minutes: 7,
   blocks: [
     { t: 'viz', algo: 'pl-scope-global', caption: 'A global lives in the outermost room. A local lives in one call.' },
     { t: 'syntax', id: 'globals', title: 'Making one and changing it' },
-    {
-      t: 'bridge',
-      id: 'globals',
-      title: 'Shared names elsewhere',
-      rows: [
-        { id: 'make', name: 'Making one' },
-        { id: 'change', name: 'Changing it in a function' },
-        { id: 'fixed', name: 'One that never changes' },
-      ],
-    },
     {
       t: 'lab',
       id: 'globals',
@@ -85,6 +73,16 @@ export const globalsPage: Page = {
         { input: '5 -5 2 1\n', output: '3\n' },
       ],
       hints: ['add receives every number, but nothing adds up yet.', 'The total outside the function must change, not a new one inside.', 'Add n to the shared total.'],
+    },
+    {
+      t: 'bridge',
+      id: 'globals',
+      title: 'Shared names elsewhere',
+      rows: [
+        { id: 'make', name: 'Making one' },
+        { id: 'change', name: 'Changing it in a function' },
+        { id: 'fixed', name: 'One that never changes' },
+      ],
     },
     {
       t: 'deeper',
@@ -108,20 +106,9 @@ export const shadowingPage: Page = {
   id: 'shadowing',
   title: 'Two variables, one name',
   summary: 'An inner name can hide an outer one. Sometimes by accident.',
-  minutes: 7,
   blocks: [
     { t: 'viz', algo: 'pl-scope-shadow', caption: 'The inner name shadows the outer one: hidden for a while, never changed.' },
     { t: 'syntax', id: 'shadowing', title: 'New variable, or the old one?' },
-    {
-      t: 'bridge',
-      id: 'shadowing',
-      title: 'Hiding a name elsewhere',
-      rows: [
-        { id: 'inner', name: 'The same name in an inner block' },
-        { id: 'same', name: 'Twice in the same block' },
-        { id: 'fresh', name: 'What makes it a new one' },
-      ],
-    },
     {
       t: 'lab',
       id: 'shadowing',
@@ -140,6 +127,16 @@ export const shadowingPage: Page = {
         { input: '1 2 8 8 5\n', output: '8\n' },
       ],
       hints: ['There are two variables called best.', 'The inner best disappears as soon as its room closes.', 'Change the outer best instead of making a new one.'],
+    },
+    {
+      t: 'bridge',
+      id: 'shadowing',
+      title: 'Hiding a name elsewhere',
+      rows: [
+        { id: 'inner', name: 'The same name in an inner block' },
+        { id: 'same', name: 'Twice in the same block' },
+        { id: 'fresh', name: 'What makes it a new one' },
+      ],
     },
     {
       t: 'deeper',
@@ -163,20 +160,9 @@ export const lifetimePage: Page = {
   id: 'lifetime',
   title: 'How long a value lives',
   summary: 'Scope is about where. Lifetime is about when.',
-  minutes: 7,
   blocks: [
     { t: 'viz', algo: 'pl-scope-life', caption: 'The lifetime of a value is the time from when it is made until it is gone.' },
     { t: 'syntax', id: 'lifetime', title: 'Asking for a value that stays' },
-    {
-      t: 'bridge',
-      id: 'lifetime',
-      title: 'Keeping a value elsewhere',
-      rows: [
-        { id: 'kept', name: 'Kept between calls' },
-        { id: 'who', name: 'Who else can touch it' },
-        { id: 'freed', name: 'Who clears up unused data' },
-      ],
-    },
     {
       t: 'lab',
       id: 'lifetime',
@@ -195,6 +181,16 @@ export const lifetimePage: Page = {
         { input: '6\n', output: '6\n' },
       ],
       hints: ['One call cannot know what the calls before it were given.', 'Keep the largest number somewhere that outlives the call.', 'If n is larger than the kept number, replace it. Then hand the kept number back.'],
+    },
+    {
+      t: 'bridge',
+      id: 'lifetime',
+      title: 'Keeping a value elsewhere',
+      rows: [
+        { id: 'kept', name: 'Kept between calls' },
+        { id: 'who', name: 'Who else can touch it' },
+        { id: 'freed', name: 'Who clears up unused data' },
+      ],
     },
     {
       t: 'deeper',
@@ -218,7 +214,6 @@ export const lookupPage: Page = {
   id: 'lookup',
   title: 'Finding a name',
   summary: 'The nearest room that has the name wins.',
-  minutes: 6,
   blocks: [
     { t: 'viz', algo: 'pl-scope-lookup', caption: 'Look in this room, then the one around it, and so on outwards. The first match wins.' },
     { t: 'syntax', id: 'lookup', title: 'One line, three rooms' },
