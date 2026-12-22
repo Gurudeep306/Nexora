@@ -136,7 +136,7 @@ export default function GateNotebookInk() {
     URL.revokeObjectURL(url)
   }
   const retest = (kind === 'saved' || kind === 'mistake') && shown.length > 0
-  const retestHref = kind === 'mistake' ? '/gate/tests?build=1&from=mistakes' : `/gate/practice?ids=${shown.slice(0, 100).map((r) => r.ref).join(',')}`
+  const retestHref = kind === 'mistake' ? '/gate/tests/build?from=mistakes' : `/gate/practice?ids=${shown.slice(0, 100).map((r) => r.ref).join(',')}`
 
   return (
     <GateFrame

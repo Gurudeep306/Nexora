@@ -9,7 +9,7 @@
 import { useState } from 'react'
 import { Link } from 'react-router-dom'
 import { Icon } from '@/components/icon/Icon'
-import { Check, ChevronRight } from '@/components/icon/lucide'
+import { Check, ChevronRight, Flag } from '@/components/icon/lucide'
 import { StateGlyph } from '@/components/learn-kit'
 import { Collapsible, CollapsibleContent, CollapsibleTrigger } from '@/components/sc/collapsible'
 import { brief } from './brief'
@@ -53,6 +53,16 @@ function StageItem({ stage, n, next }: { stage: Stage; n: number; next?: Stop })
         </h3>
         <CollapsibleContent className="lh-stage-panel">
           <StopList stops={stage.stops} next={next} />
+          {stage.check && (
+            <Link to={stage.check.to} className="lh-stop-row lh-check" data-done={stage.check.done || undefined}>
+              <Icon icon={Flag} size={16} className="lh-check-flag" />
+              <span className="lh-stop-text">
+                <span className="lh-stop-title">Checkpoint: {stage.check.title}</span>
+              </span>
+              <span className="lh-stop-fact">{stage.check.done ? 'Passed' : 'Build and prove it'}</span>
+              <StateGlyph state={stage.check.done ? 'done' : 'none'} className="lh-stop-state" />
+            </Link>
+          )}
         </CollapsibleContent>
       </Collapsible>
     </li>

@@ -20,6 +20,7 @@ import { Changes } from './languages/Changes'
 import { canCompare, type CompareLang } from './languages/compare'
 import { NextStopCard } from './languages/NextStopCard'
 import { StopList } from './languages/PathLine'
+import { Sheet } from './languages/Sheet'
 import { ATLAS_LANGS, HOME, fullLangOf, languageHref } from './languages/slugs'
 import { useCourse } from './languages/useCourse'
 import './languages/languages.css'
@@ -48,18 +49,22 @@ function FullLanguage({ lang }: { lang: PlLang }) {
   const comparable = canCompare(lang)
   const from: CompareLang | null = comparable && asked && canCompare(asked) && asked !== lang ? asked : null
   const base = languageHref(lang)
+  const sheet = !from && params.get('view') === 'sheet'
   const tabs = comparable
     ? [
-        { label: 'Chapters', to: base, current: !from },
+        { label: 'Chapters', to: base, current: !from && !sheet },
+        { label: 'On one page', to: `${base}?view=sheet`, current: sheet },
         { label: 'From another language', to: `${base}?from=${from ?? (lang === 'python' ? 'c' : 'python')}`, current: !!from },
       ]
     : undefined
 
   return (
-    <IndexTemplate variant="narrow" header={<PageHeader title={info.label} fact={info.blurb} tabs={tabs} />}>
+    <IndexTemplate variant="narrow" header={<PageHeader title={info.label} fact={info.blurb} tabs={tabs} printable={sheet} />}>
       <div className="lh">
         {from && comparable ? (
           <Changes lang={lang} from={from} path={path} />
+        ) : sheet ? (
+          <Sheet lang={lang} path={path} />
         ) : (
           <>
             <NextStopCard lang={lang} next={next} done={done} total={total} started={started} />

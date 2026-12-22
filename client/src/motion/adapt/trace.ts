@@ -315,6 +315,61 @@ function loop(c: Ctx, s: Extract<TStructure, { kind: 'loop' }>): MStructure {
   return { id: s.id, kind: 'loop', textMode: 'wrap', title: s.label, order, centre, gates, jobs: Object.fromEntries(s.parts.filter((p) => p.job).map((p) => [id(p.id), p.job!])) }
 }
 
+/** The call stack: a box per variable, a row of cells per object; references and values on their way are arrows. */
+function frames(c: Ctx, s: Extract<TStructure, { kind: 'frames' }>): MStructure {
+  const id = (k: string) => bid(s.id, k)
+  const first = new Map(s.objects.map((o) => [o.id, o.cells.length ? id(o.cells[0].id) : id(`${o.id}-empty`)]))
+  const boxes = new Set(s.calls.flatMap((call) => call.vars.map((x) => x.id)))
+  const calls = s.calls.map((call, level) => {
+    const put = (x: (typeof call.vars)[number], group: string) => {
+      // A reference leads to an object, or to a box of another call (a pointer to a local).
+      const to = x.ref ? (first.get(x.ref) ?? (boxes.has(x.ref) ? id(x.ref) : undefined)) : undefined
+      c.blocks[id(x.id)] = {
+        id: id(x.id),
+        of: s.id,
+        shape: 'cell',
+        caption: x.name,
+        halo: true,
+        // Each name keeps its own width for the whole run, call by call.
+        group,
+        fields: [to ? { key: 'ref', value: to, ref: true } : { key: 'v', value: fmt(x.v) }],
+        tone: tone(x.role),
+      }
+      return id(x.id)
+    }
+    return { id: call.id, name: call.name, note: call.note, vars: call.vars.map((x) => put(x, `${level}:${x.name}`)), ...(call.gives ? { gives: put(call.gives, `${level}:=`) } : {}) }
+  })
+  const objects = s.objects.map((o) => {
+    const group = `o:${o.id}`
+    if (!o.cells.length) c.blocks[id(`${o.id}-empty`)] = { id: id(`${o.id}-empty`), of: s.id, shape: 'cell', group, fields: [{ key: 'v', value: 'empty' }], tone: 'muted' }
+    for (const x of o.cells) c.blocks[id(x.id)] = { id: id(x.id), of: s.id, shape: 'cell', group, caption: x.name, fields: [{ key: 'v', value: fmt(x.v) }], tone: tone(x.role) }
+    return { id: o.id, label: o.label, cells: o.cells.length ? o.cells.map((x) => id(x.id)) : [id(`${o.id}-empty`)] }
+  })
+  for (const x of s.copies) {
+    const key = `${s.id}~${x.from}>${x.to}`
+    c.links[key] = { id: key, from: id(x.from), to: id(x.to), directed: true, label: x.label, tone: 'active' }
+  }
+  return { id: s.id, kind: 'frames', title: s.label, calls, objects, rooms: s.rooms }
+}
+
+/** Code in its files, on the Project map: a band per file, a box per part of it, uses as arrows. */
+function files(c: Ctx, s: Extract<TStructure, { kind: 'files' }>): MStructure {
+  const place: Record<string, string> = {}
+  const order = s.parts.map((p) => {
+    const id = bid(s.id, p.id)
+    place[id] = p.file
+    c.blocks[id] = { id, of: s.id, shape: 'cell', group: 'file', fields: [{ key: 'v', value: p.text }], tone: tone(p.role) }
+    return id
+  })
+  for (const u of s.uses) {
+    const [from, to] = [bid(s.id, u.from), bid(s.id, u.to)]
+    if (!place[from] || !place[to]) continue
+    const id = `${s.id}:${from}>${to}`
+    c.links[id] = { id, from, to, directed: true, label: u.label, tone: tone(u.role) }
+  }
+  return { id: s.id, kind: 'filemap', title: s.label, textMode: 'wrap', layers: s.files.map((f) => ({ id: f.id, label: f.name })), order, place }
+}
+
 /**
  * The running function's variables as a Motion scope: a box per name, in
  * the order they were made. A box made or changed on this step is lit (with
@@ -380,8 +435,14 @@ export function traceFrame(f: TFrame, maxOf: Map<string, number>, spaced = new S
       case 'map':
         structures.push(map(c, s))
         break
+      case 'files':
+        structures.push(files(c, s))
+        break
       case 'loop':
         structures.push(loop(c, s))
+        break
+      case 'frames':
+        structures.push(frames(c, s))
         break
     }
   }

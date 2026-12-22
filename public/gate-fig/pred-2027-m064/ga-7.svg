@@ -1,0 +1,11 @@
+<svg xmlns="http://www.w3.org/2000/svg" viewBox="0 0 340 250" role="img" aria-label="Circle with centre O, points P, Q, R on it and the quadrilateral PQRO shaded" fill="none" stroke="currentColor" stroke-width="1.6" font-family="Arial, Helvetica, sans-serif" font-size="16">
+<title>Circle with centre O, points P, Q, R on it and the quadrilateral PQRO shaded</title>
+<defs><marker id="ah" viewBox="0 0 10 10" refX="9" refY="5" markerWidth="7" markerHeight="7" orient="auto"><path d="M0,0.8 L10,5 L0,9.2 z" fill="currentColor" stroke="none"/></marker></defs>
+<circle cx="170" cy="125" r="100"/>
+<polygon points="83.4,75 170,25 256.6,75 170,125" fill="currentColor" fill-opacity="0.22"/>
+<circle cx="170" cy="125" r="2.5" fill="currentColor"/>
+<text x="170" y="145" fill="currentColor" stroke="none" text-anchor="middle" >O</text>
+<text x="170" y="17" fill="currentColor" stroke="none" text-anchor="middle" >Q</text>
+<text x="69.4" y="87" fill="currentColor" stroke="none" text-anchor="middle" >P</text>
+<text x="270.6" y="87" fill="currentColor" stroke="none" text-anchor="middle" >R</text>
+</svg>

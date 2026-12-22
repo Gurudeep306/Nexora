@@ -288,6 +288,46 @@ export interface LoopState {
   yes?: string
 }
 
+/**
+ * The call stack as pictures: a card per call with a box per variable, the
+ * newest on top, and beside it the objects that live outside the calls.
+ */
+export interface FramesState {
+  kind: 'frames'
+  id: string
+  label?: string
+  /** The first call first. */
+  calls: { id: string; name: string; vars: FrameVar[]; gives?: FrameVar; note?: string }[]
+  /** Scopes instead of calls: each is a room inside the one before it. */
+  rooms?: boolean
+  objects: { id: string; label: string; cells: { id: string; name?: string; v: Scalar; role?: Role }[] }[]
+  /** Values on their way from a caller's box to a parameter, by box id. */
+  copies: { from: string; to: string; label?: string }[]
+}
+export interface FrameVar {
+  /** Stable: a value handed back keeps its id when it lands in the caller's box, so it glides there. */
+  id: string
+  name: string
+  v: Scalar
+  /** The object, or the box of another call, that this box refers to (its value is then an arrow). */
+  ref?: string
+  role?: Role
+}
+
+/**
+ * Code in its files: a band per file, and in it a box per function. A box can
+ * move to another file, and an arrow says that one uses the other.
+ */
+export interface FilesState {
+  kind: 'files'
+  id: string
+  label?: string
+  /** Top to bottom. A file with nothing in it is not drawn. */
+  files: { id: string; name: string }[]
+  parts: { id: string; text: string; file: string; role?: Role }[]
+  uses: { from: string; to: string; label?: string; role?: Role }[]
+}
+
 export interface OutputState {
   kind: 'output'
   id: string
@@ -310,6 +350,8 @@ export type Structure =
   | MapState
   | CallsState
   | LoopState
+  | FramesState
+  | FilesState
 
 export interface Frame {
   /** Step id; code lines tagged `@step` light up. */

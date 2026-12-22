@@ -301,6 +301,22 @@
       "after": "Consider the grammar given below:\n\n$S \\to Aa$\n\n$A \\to BD$\n\n$B \\to b \\mid \\epsilon$\n\n$D \\to d \\mid \\epsilon$\n\nLet a, b, d, and \\$ be indexed as follows:\n\n| a | b | d | \\$ |\n|---|---|---|---|\n| 3 | 2 | 1 | 0 |\n\nCompute the FOLLOW set of the non-terminal B and write the index values for the symbols in the FOLLOW set in the descending order. (For example, if the FOLLOW set is {a, b, d, \\$}, then the answer should be 3210)\n\nAnswer: ________.",
       "reason": "The end-of-input marker $ was written as a bare $, which the renderer reads as the start of maths (two on one line turned the text between them into maths); it is now escaped as \\$.",
       "source": "rendering audit (scripts/gate/audit-render.mjs)"
+    },
+    {
+      "id": "cse-2019-cs-12",
+      "field": "answer",
+      "before": "D",
+      "after": "C or D",
+      "reason": "Official key accepts C or D",
+      "source": "https://media.geeksforgeeks.org/wp-content/cdn-uploads/20211005204953/2019-Keys1.pdf"
+    },
+    {
+      "id": "cse-2019-cs-42",
+      "field": "answer",
+      "before": "4.0",
+      "after": "3.7 to 3.8 or 4.0 to 4.1",
+      "reason": "Official key accepts both ranges: 4.0 reading kB and GB the same way, 3.7 with 1 kB = 1000 B and 1 GB = 2^30 B",
+      "source": "https://media.geeksforgeeks.org/wp-content/cdn-uploads/20211005204953/2019-Keys1.pdf"
     }
   ]
 }
