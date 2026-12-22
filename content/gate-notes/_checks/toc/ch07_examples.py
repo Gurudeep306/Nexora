@@ -87,6 +87,7 @@ def language(e):
 
 
 for e in X:
+    assert not re.search(r"[`$*]", e["adds"] + "".join(why for why, _ in e["steps"])), f"{e['slug']}: why and adds are plain text"
     path = os.path.join(OUT, f"toc-07-ex-{e['slug']}.json")
     text = json.dumps(figure(e), ensure_ascii=False, indent=1) + "\n"
     if "--write" in sys.argv:

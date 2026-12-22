@@ -205,11 +205,11 @@ One stack symbol is enough. A second symbol is needed only when the **letters** 
 ::::example{#ex-mirror-tail view="row" level="medium" title="The mirror, and then anything" adds="Z on top can mean that the rest is free" depth="quick"}
 Design a PDA for $\{wcx \mid x \text{ begins with } w^R\}$ with $w, x \in \{a, b\}^*$.
 
-:::step{why="$x$ starts with the mirror of $w$."}
+:::step{why="x starts with the mirror of w."}
 After c, each letter must equal the top.
 :::
 
-:::step{why="The condition is met, and the rest of $x$ is free."}
+:::step{why="The condition is met, and the rest of x is free."}
 When Z shows, go to an accepting state that reads any letter.
 :::
 
@@ -372,11 +372,11 @@ Conditions about remainders go into the **state**. The stack stays free for the 
 ::::example{#ex-not-double view="row" level="gate" title="Not twice as many" adds="different endings work for a ratio too" depth="quick"}
 Accept $\{a^nb^m \mid m \ne 2n\}$.
 
-:::step{why="This is the machine for $m = 2n$."}
+:::step{why="This is the machine for exactly twice as many b’s."}
 Push XX for each a, pop X for each b.
 :::
 
-:::step{why="These are the two ways to be unequal: $m < 2n$ and $m > 2n$."}
+:::step{why="These are the two ways to be unequal: too few b’s, or too many."}
 Accept if an X is left, or if a b comes with Z on top.
 :::
 

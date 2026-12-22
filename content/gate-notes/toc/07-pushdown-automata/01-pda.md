@@ -384,12 +384,12 @@ $L(P) = \{a^nb^m \mid m \le n\}$ and $N(P) = \{a^nb^n \mid n \ge 0\}$.
 ::::example{#ex-why-dollar view="row" level="gate" title="Why a new bottom is needed" adds="what the new bottom marker protects from" depth="quick"}
 An old machine rejects `a`: it pops Z and stops in p, which does not accept. Someone turns it into an empty-stack machine and forgets the new bottom. What goes wrong?
 
-:::step{why="The old machine pops Z on `a`, so its stack is empty."}
+:::step{why="The old machine pops Z on this letter, so its stack is empty."}
 By empty stack, `a` is now accepted.
 :::
 
 :::answer
-A wrong string gets in. With $ under Z the stack still holds $, so nothing is accepted **by accident**.
+A wrong string gets in. With `$` under Z the stack still holds `$`, so nothing is accepted **by accident**.
 :::
 
 :::machine{#fig-x-why-dollar spec="toc-07-ex-why-dollar" depth="quick"}
@@ -553,11 +553,11 @@ A limit such as 10, 100 or $k$ makes the machine finite. Mark **regular**.
 ::::example{#ex-small-mirror view="row" level="easy" title="A mirror in three places" adds="a limit on the stack counted as a number of strings" depth="quick"}
 The machine for $ww^R$ over {a, b} gets a stack with 3 places, and Z takes one. How many strings can it still accept?
 
-:::step{why="Every letter of $w$ needs a place, and two are free."}
+:::step{why="Every letter of w needs a place, and two are free."}
 So $|w| \le 2$.
 :::
 
-:::step{why="$w$ has length 0, 1 or 2, with two choices for each letter."}
+:::step{why="w has length 0, 1 or 2, with two choices for each letter."}
 $1 + 2 + 4 = 7$
 :::
 
