@@ -258,8 +258,6 @@ Count lengths 1 to 4 by hand and put them into every option. Wrong recurrences d
 
 **Spot it:** “no two adjacent symbols are equal”, “no two ones are adjacent”, or “at least one”.
 
-Each new symbol only has to avoid the one before it.
-
 :::strings{#fig-twins spec="toc-01-twins" depth="quick"}
 :::
 
@@ -268,7 +266,7 @@ Each new symbol only has to avoid the one before it.
 ::::example{#ex-gaps level="gate" title="Four 0s, two 1s, and the 1s apart" depth="quick"}
 How many binary strings have four 0s and two 1s, with no two 1s together?
 
-:::step{why="The 0s have no rule. Put them down first."}
+:::step{why="The 0s have no rule, so they go first."}
 `_0_0_0_0_` has 5 gaps, the two ends included.
 :::
 
