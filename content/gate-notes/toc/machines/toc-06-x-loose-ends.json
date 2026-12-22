@@ -1,0 +1,14 @@
+{
+  "kind": "grammar",
+  "view": "derive",
+  "title": "aSb is not needed",
+  "hint": "The string aab: no pair is forced.",
+  "rules": [
+    "S → aSb | aS | Sb | ε"
+  ],
+  "tries": [
+    "aabbb",
+    "aaab",
+    "ba"
+  ]
+}

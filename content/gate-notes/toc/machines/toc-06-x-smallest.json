@@ -1,0 +1,7 @@
+{
+  "kind": "grammar",
+  "view": "cnf-tree",
+  "title": "Eight symbols are the most for height 4",
+  "hint": "Switch to the flat shape and count the levels.",
+  "n": 8
+}
