@@ -64,12 +64,20 @@
       ],
       "steps": [
         {
-          "title": "Inspect each shape",
-          "body": "Triangle, square and trapezium have all interior angles below $180^\\circ$, so any segment between two of their points stays inside."
+          "title": "What convex means",
+          "body": "Join any two points of the shape: the line must stay inside. In a polygon this means that no corner points inwards."
         },
         {
-          "title": "Find the dent",
-          "body": "Shape (A) is a chevron: its left side has a V-shaped notch whose vertex has an interior angle greater than $180^\\circ$. Join a point near the top-left corner to a point near the bottom-left corner: the segment passes through the notch, outside the shape. So (A) is not convex."
+          "title": "Look at the shapes",
+          "body": "The triangle, the square and the trapezium have no such corner."
+        },
+        {
+          "title": "Shape (A)",
+          "body": "It has a notch on the left side. Join a point above the notch to one below it: the line leaves the shape."
+        },
+        {
+          "title": "Answer",
+          "body": "Option (A)."
         }
       ],
       "answer": {
@@ -1150,12 +1158,24 @@
       ],
       "steps": [
         {
-          "title": "A and B",
-          "body": "Any free frame can hold any page, so external fragmentation disappears (A true). The last page of a process is partly empty — on average half a page — so larger pages mean more internal fragmentation (B false)."
+          "title": "(A)",
+          "body": "A page fits into every free frame. So no free piece is too small. True."
         },
         {
-          "title": "C and D",
-          "body": "Page tables (and TLB/frame tables) occupy memory: overhead (C true). Multi-level paging exists to shrink page-table size; supporting different page sizes is a separate mechanism (e.g. huge-page bits), not a necessity of multi-level paging (D false)."
+          "title": "(B)",
+          "body": "The last page of a process is usually not full. The larger the page, the more is lost. False."
+        },
+        {
+          "title": "(C)",
+          "body": "The page tables themselves need memory. True."
+        },
+        {
+          "title": "(D)",
+          "body": "Several levels make the table **smaller**. Different page sizes are another matter. False."
+        },
+        {
+          "title": "Answer",
+          "body": "(A) and (C)."
         }
       ],
       "answer": {
@@ -1326,12 +1346,24 @@
       ],
       "steps": [
         {
-          "title": "Always kernel",
-          "body": "`exit` must terminate the process, which only the kernel can do (it ends in the `_exit`/`exit_group` system call). `sleep` must block the process for a time, which needs the scheduler (`nanosleep` system call). Both always trap into the kernel."
+          "title": "exit",
+          "body": "Ending a process is something only the kernel can do. Always a system call."
         },
         {
-          "title": "Not always",
-          "body": "`malloc` serves most requests from the heap already obtained by the process and calls `brk`/`mmap` only when the free pool is exhausted. `strlen` just walks bytes in user memory and never needs the kernel."
+          "title": "sleep",
+          "body": "The process must be put aside for some time. Only the scheduler in the kernel can do that. Always."
+        },
+        {
+          "title": "malloc",
+          "body": "It usually takes memory that the process already has. Only when this is used up does it ask the kernel. Not always."
+        },
+        {
+          "title": "strlen",
+          "body": "It just counts characters. Never."
+        },
+        {
+          "title": "Answer",
+          "body": "(A) and (C)."
         }
       ],
       "answer": {
@@ -2539,12 +2571,20 @@
       ],
       "steps": [
         {
-          "title": "D1: chain of lossless joins",
-          "body": "$(Q,Y) \\bowtie (Y,Z,W)$: common $Y$, $Y \\to ZW$ → lossless, gives $QYZW$. Join with $(P,Q,S,T)$: common $Q$, $Q \\to Y \\to ZW$, so $Q$ is a key of $QYZW$ → $PQSTYZW$. Join with $(P,T,X)$: common $PT$, and $P \\to X$ gives $PT \\to PTX$ → lossless, giving all of $R$."
+          "title": "The rule",
+          "body": "A join of two parts is lossless if their common attributes determine one of the parts completely."
         },
         {
-          "title": "D2: isolated fragment",
-          "body": "$(T,X)$ shares only $T$ or $X$ with nothing: the other fragments $PQS, QY, YZW$ contain neither $T$ nor $X$. Joining with no common attribute is a Cartesian product, so spurious tuples appear — $D_2$ is lossy."
+          "title": "D1",
+          "body": "- $(Q, Y)$ and $(Y, Z, W)$: common $Y$, and $Y \\to ZW$. Fine\\n- with $(P, Q, S, T)$: common $Q$, and $Q \\to Y \\to ZW$. Fine\\n- with $(P, T, X)$: common $P, T$, and $P \\to X$. Fine"
+        },
+        {
+          "title": "D2",
+          "body": "$(T, X)$ has no attribute in common with any other part. Joining only gives all combinations, also wrong ones. Lossy."
+        },
+        {
+          "title": "Answer",
+          "body": "Option (A)."
         }
       ],
       "answer": {
@@ -2971,12 +3011,20 @@
       ],
       "steps": [
         {
-          "title": "Key observation",
-          "body": "In its first 2021 steps the head visits at most 2021 cells. So whether $M$ runs more than 2021 steps on $w$ depends only on the first 2021 symbols of $w$: any $w$ with $|w| > 2021$ behaves like its prefix of length 2021 padded as seen by the head (the head never reaches the rest)."
+          "title": "What 2021 steps can see",
+          "body": "The head moves by one place in each step. So the first $2021$ steps depend only on about the first $2021$ letters. What comes later plays no role."
         },
         {
-          "title": "Decide L₁ and L₂",
-          "body": "Enumerate all inputs of length $\\le 2022$ (finitely many, $\\sum_{k\\le 2022} |\\Sigma|^k$) and simulate $M$ on each for 2022 steps.\n- $L_1$: accept iff $M$ is still running after step 2021 on **every** such input.\n- $L_2$: accept iff it is still running on **some** such input.\n\nBoth procedures always halt, so both languages are decidable."
+          "title": "So",
+          "body": "Only finitely many words must be tested: all up to this length. On each we let $M$ run for $2022$ steps and look whether it is still running."
+        },
+        {
+          "title": "L1 and L2",
+          "body": "$L_1$: still running on **all** of them? $L_2$: on **some**? Both tests always come to an end."
+        },
+        {
+          "title": "Answer",
+          "body": "Both are decidable: option (A). A limit on the steps makes such questions decidable."
         }
       ],
       "answer": {
@@ -3278,12 +3326,24 @@
       ],
       "steps": [
         {
-          "title": "Reflexive + circular (C)",
-          "body": "Symmetric: from $aRb$ and $bRb$ (reflexive), circularity gives $bRa$. Transitive: from $aRb$, $bRc$ circularity gives $cRa$, and symmetry gives $aRc$. So S is an equivalence relation: (C) true."
+          "title": "(C), symmetric",
+          "body": "Let $aRb$. Reflexive gives $bRb$. From $aRb$ and $bRb$ follows $bRa$."
         },
         {
-          "title": "The other options",
-          "body": "- (A) reflexive + symmetric need not be transitive: $\\{(1,1),(2,2),(3,3),(1,2),(2,1),(2,3),(3,2)\\}$ lacks $(1,3)$.\n- (B), (D): the empty relation on $\\{1\\}$ is symmetric, transitive and (vacuously) circular, but not reflexive."
+          "title": "(C), transitive",
+          "body": "Let $aRb$ and $bRc$. Circular gives $cRa$, and symmetric gives $aRc$. So it is an equivalence relation. True."
+        },
+        {
+          "title": "(A)",
+          "body": "On $\\{1, 2, 3\\}$: all $(x, x)$, and $1$–$2$, $2$–$3$ both ways. It is reflexive and symmetric, but $(1, 3)$ is missing. False."
+        },
+        {
+          "title": "(B) and (D)",
+          "body": "The empty relation is symmetric, transitive and circular, but not reflexive. False."
+        },
+        {
+          "title": "Answer",
+          "body": "Only (C)."
         }
       ],
       "answer": {
@@ -3329,12 +3389,24 @@
       ],
       "steps": [
         {
-          "title": "Client that only waits (A)",
-          "body": "The rebooted server knows nothing of the connection and sends nothing. Without keepalive, a client that is only reading never sends a segment, so it can wait forever. (A) possible."
+          "title": "(A)",
+          "body": "After the restart the server knows nothing of the old connection and sends nothing. A client that only waits, without keepalive, may wait for ever. Possible."
         },
         {
-          "title": "Server side (B, C, D)",
-          "body": "- (B) After reboot the server application can bind and listen on port P again — possible.\n- (C) A segment for a connection the host does not know is answered with RST — possible.\n- (D) FIN is sent only by an endpoint closing a connection it knows about; the rebooted host has no such connection, so no FIN."
+          "title": "(B)",
+          "body": "The server program can start again and listen on the same port. Possible."
+        },
+        {
+          "title": "(C)",
+          "body": "A packet for an unknown connection is answered with RST. Possible."
+        },
+        {
+          "title": "(D)",
+          "body": "FIN means \"I am closing **our** connection\". The server knows of none. Not possible."
+        },
+        {
+          "title": "Answer",
+          "body": "(A), (B) and (C)."
         }
       ],
       "answer": {

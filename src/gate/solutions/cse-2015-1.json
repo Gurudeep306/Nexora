@@ -392,12 +392,24 @@
       ],
       "steps": [
         {
-          "title": "Problem to solve",
-          "body": "The lakes hold less water, so the available supply must be stretched: a valid action should reduce consumption in a practical and fair way."
+          "title": "What a good action does",
+          "body": "It fits the problem (less water) and is reasonable."
         },
         {
-          "title": "Evaluate each",
-          "body": "- **I** Partial cut in supply: practical rationing of a reduced resource → follows.\n- **II** Appeal for minimal use: reasonable demand-side measure → follows.\n- **III** Banning supply to lower areas only: extreme and discriminatory; does not fairly address the shortage → does not follow."
+          "title": "I",
+          "body": "Giving out a little less water saves some. It follows."
+        },
+        {
+          "title": "II",
+          "body": "Asking everybody to save water. It follows."
+        },
+        {
+          "title": "III",
+          "body": "Cutting off only the lower areas completely is unfair and too hard. It does not follow."
+        },
+        {
+          "title": "Answer",
+          "body": "I and II: option (A)."
         }
       ],
       "answer": {
@@ -1396,12 +1408,24 @@
       ],
       "steps": [
         {
-          "title": "Set up the product",
-          "body": "$$\\begin{bmatrix} l_{11} & 0 \\\\ l_{21} & l_{22} \\end{bmatrix}\\begin{bmatrix} 1 & u_{12} \\\\ 0 & 1 \\end{bmatrix} = \\begin{bmatrix} l_{11} & l_{11}u_{12} \\\\ l_{21} & l_{21}u_{12} + l_{22} \\end{bmatrix} = \\begin{bmatrix} 2 & 2 \\\\ 4 & 9 \\end{bmatrix}$$"
+          "title": "Set it up",
+          "body": "$L = \\begin{bmatrix}l_{11} & 0\\\\ l_{21} & l_{22}\\end{bmatrix}$ and $U = \\begin{bmatrix}1 & u_{12}\\\\ 0 & 1\\end{bmatrix}$."
         },
         {
-          "title": "Match entries",
-          "body": "$l_{11} = 2$; $\\;l_{11}u_{12} = 2 \\Rightarrow u_{12} = 1$; $\\;l_{21} = 4$; $\\;l_{21}u_{12} + l_{22} = 9 \\Rightarrow 4 \\cdot 1 + l_{22} = 9 \\Rightarrow l_{22} = 5$."
+          "title": "First column",
+          "body": "$l_{11} = 2$ and $l_{21} = 4$."
+        },
+        {
+          "title": "Second column",
+          "body": "$l_{11} u_{12} = 2$, so $u_{12} = 1$. Then $l_{21} u_{12} + l_{22} = 9$, so $l_{22} = 9 - 4 = 5$."
+        },
+        {
+          "title": "Answer",
+          "body": "$5$."
+        },
+        {
+          "title": "Check",
+          "body": "$\\det = 2 \\cdot 9 - 2 \\cdot 4 = 10 = l_{11} \\cdot l_{22} = 2 \\cdot 5$. Correct."
         }
       ],
       "answer": {

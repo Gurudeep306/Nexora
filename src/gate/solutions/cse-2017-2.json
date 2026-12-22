@@ -702,12 +702,24 @@
       ],
       "steps": [
         {
-          "title": "I and III hold",
-          "body": "I: union of two CFGs is a CFG ($S \\to S_1 \\mid S_2$). III: $L_1 - R = L_1 \\cap \\overline{R}$, and $\\overline{R}$ is regular, so this is a CFL intersected with a regular language, which is context-free (product of a PDA with a DFA)."
+          "title": "I",
+          "body": "$S \\to S_1 \\mid S_2$. Context-free."
         },
         {
-          "title": "II and IV fail in general",
-          "body": "IV: $\\{a^nb^nc^m\\} \\cap \\{a^mb^nc^n\\} = \\{a^nb^nc^n\\}$, which is not context-free. II: if CFLs were closed under complement, then $L_1 \\cap L_2 = \\overline{\\overline{L_1} \\cup \\overline{L_2}}$ would always be context-free, contradicting IV."
+          "title": "III",
+          "body": "$L_1 - R = L_1 \\cap \\overline{R}$, and $\\overline{R}$ is regular. Context-free with regular stays context-free."
+        },
+        {
+          "title": "IV",
+          "body": "$\\{a^n b^n c^m\\} \\cap \\{a^m b^n c^n\\} = \\{a^n b^n c^n\\}$, which is not context-free. False."
+        },
+        {
+          "title": "II",
+          "body": "If the complement were always context-free, then with the union so would be the intersection. But this fails in IV. False."
+        },
+        {
+          "title": "Answer",
+          "body": "I and III: option (B)."
         }
       ],
       "answer": {
@@ -1024,12 +1036,16 @@
       ],
       "steps": [
         {
-          "title": "Derivative condition gives R",
-          "body": "$f'(x) = \\frac{R\\pi}{2}\\cos\\frac{\\pi x}{2}$. At $x=\\frac12$: $\\frac{R\\pi}{2}\\cos\\frac{\\pi}{4} = \\frac{R\\pi}{2}\\cdot\\frac{\\sqrt2}{2} = \\frac{R\\pi\\sqrt2}{4} = \\sqrt2$, so $R = \\frac{4}{\\pi}$."
+          "title": "First condition",
+          "body": "$f'(x) = \\frac{R\\pi}{2} \\cos \\frac{\\pi x}{2}$. At $x = \\frac12$: $\\frac{R\\pi}{2} \\cdot \\frac{1}{\\sqrt2} = \\sqrt2$. So $R\\pi = 4$ and $R = \\frac4\\pi$."
         },
         {
-          "title": "Integral condition gives S",
-          "body": "$\\int_0^1 R\\sin\\frac{\\pi x}{2}\\,dx = R\\left[-\\frac{2}{\\pi}\\cos\\frac{\\pi x}{2}\\right]_0^1 = R\\cdot\\frac{2}{\\pi}(1-0) = \\frac{2R}{\\pi}$, and $\\int_0^1 S\\,dx = S$. So $\\frac{2R}{\\pi} + S = \\frac{2R}{\\pi}$, giving $S = 0$."
+          "title": "Second condition",
+          "body": "$\\int_0^1 R \\sin\\frac{\\pi x}{2}\\,dx = \\frac{2R}{\\pi}$, and $\\int_0^1 S\\,dx = S$. The sum should be $\\frac{2R}{\\pi}$, so $S = 0$."
+        },
+        {
+          "title": "Answer",
+          "body": "Option (C)."
         }
       ],
       "answer": {
@@ -1530,12 +1546,20 @@
       ],
       "steps": [
         {
-          "title": "Cardinality",
-          "body": "If R is many-to-one from A to B, each A row relates to at most one B row, so B’s key can be stored as one column (foreign key) in A’s table. If R were one-to-many, an A entity could relate to many B’s and one column could not hold them all; the merge would have to go into B instead."
+          "title": "When can one column be enough?",
+          "body": "If each A belongs to at most **one** B, we can write the key of B into the row of A. This is \"many-to-one\" from A to B."
         },
         {
-          "title": "Participation",
-          "body": "With total participation of A, every A row has a B partner, so the foreign key column has no NULLs and the merge is clean. This is the condition the question expects: many-to-one with total participation of A."
+          "title": "One-to-many",
+          "body": "One A could have many Bs. They do not fit into one column. So (A) and (B) are out."
+        },
+        {
+          "title": "Total or partial?",
+          "body": "If every A takes part (total), the column is never empty. This is the clean case that the question means."
+        },
+        {
+          "title": "Answer",
+          "body": "Option (C)."
         }
       ],
       "answer": {

@@ -889,12 +889,24 @@
       ],
       "steps": [
         {
-          "title": "Intersection",
-          "body": "Given TMs $M_1, M_2$, run both on $w$ (sequentially is fine — accept only if both accept). If $w \\in L_1\\cap L_2$ both halt and accept. So RE is closed under intersection."
+          "title": "(B)",
+          "body": "Run both machines one after the other. If the word is in both languages, both stop and say yes. True."
         },
         {
-          "title": "Other options",
-          "body": "Complement: if RE were closed under complement, every RE language would be recursive — but the halting language is RE and not recursive. Every recursive language is RE, not the other way round. RE languages correspond to TMs, which are countable."
+          "title": "(A)",
+          "body": "Otherwise the halting problem would be decidable. False."
+        },
+        {
+          "title": "(C)",
+          "body": "It is the other way round: every recursive language is recursively enumerable. False."
+        },
+        {
+          "title": "(D)",
+          "body": "Each such language has a Turing machine, and Turing machines can be numbered. Countable. False."
+        },
+        {
+          "title": "Answer",
+          "body": "Option (B)."
         }
       ],
       "answer": {
@@ -1929,12 +1941,20 @@
       ],
       "steps": [
         {
-          "title": "Condition",
-          "body": "With $n = 3$ processes and $R = 4$ instances, deadlock is always avoided iff $3(K - 1) + 1 \\le 4$, i.e. $3(K-1) \\le 3$, i.e. $K \\le 2$."
+          "title": "The worst case",
+          "body": "Every process has one less than it needs: $3(K - 1)$ instances are taken, and all are waiting."
         },
         {
-          "title": "Check both sides",
-          "body": "- $K = 2$: at worst each holds 1 ($3$ total) and the 4th instance lets one process finish and release.\n- $K = 3$: the allocation (2, 1, 1) uses all 4 instances, and each process still needs more (1, 2 and 2 instances). Nobody can proceed, so this is a deadlock.\n\nThe largest safe $K$ is **2**."
+          "title": "Safe if",
+          "body": "One more instance is still free: $3(K - 1) + 1 \\le 4$. So $K \\le 2$."
+        },
+        {
+          "title": "Check",
+          "body": "$K = 2$: each holds one, and the fourth lets one of them finish. $K = 3$: with $2, 1, 1$ all four are taken, and nobody has three. Deadlock."
+        },
+        {
+          "title": "Answer",
+          "body": "$2$."
         }
       ],
       "answer": {

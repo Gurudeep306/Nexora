@@ -12,11 +12,19 @@
       "steps": [
         {
           "title": "What recursion needs",
-          "body": "Each active invocation of a procedure needs its **own** copy of locals, parameters and return address — i.e. a new activation record per call, normally on a stack."
+          "body": "Each call that is still running needs its **own** variables and its own return address."
         },
         {
-          "title": "What FORTRAN does",
-          "body": "Classic FORTRAN (FORTRAN 77 and earlier) uses **static allocation**: every variable of a subprogram has a single address fixed at compile/link time. A recursive call would reuse — and overwrite — the caller's locals and return address, so recursion is disallowed."
+          "title": "What old FORTRAN does",
+          "body": "It gives each variable one fixed place before the program starts (static allocation). A second call of the same subroutine would overwrite the first."
+        },
+        {
+          "title": "Answer",
+          "body": "Option (A)."
+        },
+        {
+          "title": "Remark",
+          "body": "Since Fortran 90 recursion is possible, with the word RECURSIVE. (C) and (D) are not the reason."
         }
       ],
       "answer": {
@@ -2020,12 +2028,24 @@
       ],
       "steps": [
         {
-          "title": "Check A and D",
-          "body": "(a) True — optimal BST by the classic $O(n^3)$ DP (Knuth's $O(n^2)$ refinement). (d) True — DFS from each unvisited vertex visits exactly one component."
+          "title": "(A)",
+          "body": "Yes, with a table for all parts of the keys. True."
         },
         {
-          "title": "Check B and C",
-          "body": "(b) **False** — BFS works identically: start BFS at any unvisited vertex, everything reached is one component, repeat. (c) True — preorder + postorder cannot tell a node with only a left child from one with only a right child (root 1 with single child 2: both trees give pre 1 2, post 2 1)."
+          "title": "(D)",
+          "body": "Start at a vertex, and visit all that can be reached: one component. True."
+        },
+        {
+          "title": "(B)",
+          "body": "BFS can do exactly the same, only in another order. So \"cannot\" is **false**."
+        },
+        {
+          "title": "(C)",
+          "body": "With prefix and postfix alone we cannot tell a single left child from a single right child: both give $1, 2$ and $2, 1$. True."
+        },
+        {
+          "title": "Answer",
+          "body": "Option (B)."
         }
       ],
       "answer": {

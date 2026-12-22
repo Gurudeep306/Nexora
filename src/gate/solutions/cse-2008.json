@@ -1927,12 +1927,20 @@
       ],
       "steps": [
         {
-          "title": "Physics of a seek",
-          "body": "The head arm has mass: it accelerates, (for long seeks) coasts, decelerates and settles on the track. Under constant acceleration, short-seek time grows like $\\sqrt{d}$, plus a fixed settle overhead, so seek time $\\ne c\\cdot d$."
+          "title": "How the arm moves",
+          "body": "It has mass. It must first speed up, then slow down, and at last settle on the track."
         },
         {
-          "title": "Pick the cause",
-          "body": "This is exactly the arm's starting and stopping inertia — option (B). The other options affect *which* requests are served or track capacity, not the time–distance relation of one seek."
+          "title": "What follows",
+          "body": "Twice the distance does not take twice the time. On short ways it hardly reaches its full speed."
+        },
+        {
+          "title": "The others",
+          "body": "(A) and (D) decide **which** request comes next, and (C) is about how much a track can hold. None of them is about the time of one movement."
+        },
+        {
+          "title": "Answer",
+          "body": "Option (B)."
         }
       ],
       "answer": {
@@ -2242,12 +2250,20 @@
       ],
       "steps": [
         {
-          "title": "What the D-TLB needs",
-          "body": "The TLB is looked up with the virtual page number of the data address. That page number is part of the effective address computed as base + offset."
+          "title": "What the TLB is asked for",
+          "body": "The **page number** of the data address."
         },
         {
-          "title": "Earliest access",
-          "body": "Until the addition completes (carries propagate into the page-number bits) the page number is unknown. So the earliest D-TLB access is **after** effective-address calculation has completed. It need not wait for the cache — in a VIPT cache the TLB and cache are accessed in parallel."
+          "title": "When is it known?",
+          "body": "The address is made by adding a register and a number. The addition may still change the upper bits, where the page number is. So we must wait until it is finished."
+        },
+        {
+          "title": "Answer",
+          "body": "After the address calculation: option (C)."
+        },
+        {
+          "title": "Not (D)",
+          "body": "The cache lookup need not be finished. Both can even go on at the same time."
         }
       ],
       "answer": {
@@ -3584,12 +3600,28 @@
       ],
       "steps": [
         {
-          "title": "I, III, IV",
-          "body": "I false: recursion needs a fresh activation record per call, impossible with static allocation. III false: dynamic (stack/heap) allocation is exactly how recursion is implemented. IV false: Pascal-style languages implement nesting + recursion with a stack and access links."
+          "title": "I",
+          "body": "Recursion needs a new set of variables for each call. Fixed places are not enough. False."
         },
         {
-          "title": "II and V",
-          "body": "II true: access links / displays are needed only to reach non-local variables of enclosing procedures, i.e. only with nesting. V true: a returned function may refer to locals of a frame that has been popped, so frames must live on the heap."
+          "title": "II",
+          "body": "Access links lead to variables of the **surrounding** functions. Without nesting there are none. True."
+        },
+        {
+          "title": "III",
+          "body": "Dynamic storage is exactly what recursion uses. False."
+        },
+        {
+          "title": "IV",
+          "body": "Pascal has nesting and recursion and works with a stack. False."
+        },
+        {
+          "title": "V",
+          "body": "A returned function may still need variables of a call that has ended. On the stack they would be gone. So the heap is needed. True."
+        },
+        {
+          "title": "Answer",
+          "body": "II and V: option (A)."
         }
       ],
       "answer": {
@@ -3635,12 +3667,24 @@
       ],
       "steps": [
         {
-          "title": "Why merging adds no S-R conflict",
-          "body": "Suppose a merged LALR state has $[A\\to\\alpha\\cdot,\\ a]$ and $[B\\to\\beta\\cdot a\\gamma,\\ b]$. The shift item's core is in every LR(1) state being merged, so the LR(1) state that contributed $[A\\to\\alpha\\cdot, a]$ also contains a $B\\to\\beta\\cdot a\\gamma$ item ⇒ that LR(1) state already had the S-R conflict."
+          "title": "How LALR(1) comes from LR(1)",
+          "body": "States with the same items but different lookaheads are put together."
         },
         {
-          "title": "Conclude",
-          "body": "Conversely LR(1) S-R conflicts survive merging. Hence LALR(1) has S-R conflicts **iff** LR(1) does."
+          "title": "Can this make a new S-R conflict?",
+          "body": "A shift does not depend on the lookahead. If a shift and a reduce fight in the merged state, look at the old state from which this reduce came. It had the same items, so the same shift too. The conflict was already there."
+        },
+        {
+          "title": "The other way",
+          "body": "A conflict in LR(1) does not vanish by merging."
+        },
+        {
+          "title": "Answer",
+          "body": "Exactly when LR(1) has one: option (B)."
+        },
+        {
+          "title": "Remark",
+          "body": "New **reduce-reduce** conflicts can appear by merging."
         }
       ],
       "answer": {

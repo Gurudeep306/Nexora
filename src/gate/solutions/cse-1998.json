@@ -122,12 +122,28 @@
       ],
       "steps": [
         {
-          "title": "How bisection works",
-          "body": "Start with $[a,b]$, $f(a)f(b)<0$. Take $m=\\frac{a+b}{2}$; keep $[a,m]$ if $f(a)f(m)<0$, else $[m,b]$. The error halves each iteration: after $k$ steps it is $\\le\\frac{b-a}{2^k}$."
+          "title": "How it works",
+          "body": "Begin with an interval where $f$ has different signs at the ends. Take the middle, look at its **sign**, and keep the half with the change of sign."
         },
         {
-          "title": "Check each statement",
-          "body": "- Convergence is only linear (one bit per step), not 'a few iterations'.\n- It needs a sign change $f(a)f(b)<0$; e.g. $f(x)=x^2$ has a root but no bracketing interval, so it does not work for *all* continuous functions.\n- Newton–Raphson converges quadratically, so it is usually faster.\n- Every decision depends only on the **sign** of $f(m)$; one sign error discards the half containing the root. So it requires the sign to be determined correctly."
+          "title": "(D)",
+          "body": "If one sign is wrong, the wrong half is kept, and the root is lost. So the sign must be right. True."
+        },
+        {
+          "title": "(A)",
+          "body": "Each step gives only one more binary place. It is slow."
+        },
+        {
+          "title": "(B)",
+          "body": "$f(x) = x^2$ has a root but never changes its sign. It does not work there."
+        },
+        {
+          "title": "(C)",
+          "body": "Newton-Raphson is usually much faster."
+        },
+        {
+          "title": "Answer",
+          "body": "Option (D)."
         }
       ],
       "answer": {
@@ -506,12 +522,24 @@
       ],
       "steps": [
         {
-          "title": "(a) binary powers of two",
-          "body": "$2^n$ in binary is a 1 followed by $n$ zeros: $1, 10, 100,\\ldots$, i.e. the regular expression $10^*$. A 2-state DFA (plus a dead state) accepts it."
+          "title": "(A)",
+          "body": "In binary these are $1, 10, 100, 1000, \\dots$: a $1$ and then zeros, $10^*$. Regular."
         },
         {
-          "title": "(b), (c), (d) are not regular",
-          "body": "- (b) $\\{1^{2^n}\\}$: the gaps between lengths grow without bound; pumping $1^{2^k}$ gives lengths strictly between $2^k$ and $2^{k+1}$.\n- (c) equal numbers of 0s and 1s needs an unbounded counter (pump $0^p1^p$).\n- (d) $\\{1^n01^n\\}$: pump the leading 1s of $1^p01^p$ to unbalance the two sides."
+          "title": "(B)",
+          "body": "In unary the lengths are $1, 2, 4, 8, \\dots$ The gaps grow, and a finite automaton can only repeat the same length. Not regular."
+        },
+        {
+          "title": "(C)",
+          "body": "Zeros and ones must be compared. Not regular."
+        },
+        {
+          "title": "(D)",
+          "body": "The ones on both sides of the $0$ must be equally many. Not regular."
+        },
+        {
+          "title": "Answer",
+          "body": "Option (A). The way of writing decides: the same numbers are regular in binary and not in unary."
         }
       ],
       "answer": {
@@ -1323,12 +1351,28 @@
       ],
       "steps": [
         {
-          "title": "Counterexample for (B)",
-          "body": "Tree 1: root $a$ with **left** child $b$. Tree 2: root $a$ with **right** child $b$.\nBoth have preorder $a\\,b$ and postorder $b\\,a$, yet they are different trees — so preorder + postorder do not determine a binary tree uniquely."
+          "title": "(B) with an example",
+          "body": "The root $a$ with only a **left** child $b$, and the root $a$ with only a **right** child $b$. Both have the preorder $ab$ and the postorder $ba$. So the tree is not unique: false."
         },
         {
-          "title": "Other statements are true",
-          "body": "- (A) Every tree on $n$ nodes has $n-1$ edges.\n- (C) In a full (\"complete\" in the old sense) binary tree each internal node has 2 children: edges $=2i = (i+L)-1 \\Rightarrow L=i+1$.\n- (D) Levels $0..h$ hold at most $1+2+\\dots+2^h=2^{h+1}-1$ nodes."
+          "title": "What is needed",
+          "body": "Inorder together with preorder or postorder."
+        },
+        {
+          "title": "(A)",
+          "body": "Each node except the root has exactly one edge above it. True."
+        },
+        {
+          "title": "(C)",
+          "body": "Each inner node has two children, so there is one leaf more than inner nodes. True."
+        },
+        {
+          "title": "(D)",
+          "body": "$1 + 2 + 4 + \\dots + 2^h = 2^{h+1} - 1$. True."
+        },
+        {
+          "title": "Answer",
+          "body": "Option (B)."
         }
       ],
       "answer": {
@@ -3143,12 +3187,24 @@
       ],
       "steps": [
         {
-          "title": "Valid rewrites",
-          "body": "**A**: selections commute, $\\sigma_{C_1}\\sigma_{C_2}=\\sigma_{C_2}\\sigma_{C_1}$.\n\n**B**: the l.h.s. is only defined if $C_1$ uses attributes in $A_1$, so $\\pi_{A_1}\\sigma_{C_1}$ gives the same result.\n\n**C**: selection distributes over union."
+          "title": "(A)",
+          "body": "The order of two selections does not matter. Correct."
         },
         {
-          "title": "Invalid rewrite",
-          "body": "**D**: $\\pi_{A_2}(\\sigma_{C_1}(R_1))$ is always defined, but on the r.h.s. $\\pi_{A_2}$ drops all attributes except $A_2$; if $C_1$ refers to $A_1\\ne A_2$, $\\sigma_{C_1}$ can no longer be evaluated. So D is incorrect in general."
+          "title": "(B)",
+          "body": "On the left side the condition can only use $A_1$, because nothing else is left. Then the exchange is allowed. Correct."
+        },
+        {
+          "title": "(C)",
+          "body": "We may select before or after the union. Correct."
+        },
+        {
+          "title": "(D)",
+          "body": "On the left side the condition may use **any** attribute. On the right side only $A_2$ is left. If $C_1$ needs $A_1$, it can no longer be tested. Incorrect."
+        },
+        {
+          "title": "Answer",
+          "body": "Option (D)."
         }
       ],
       "answer": {
@@ -4880,12 +4936,20 @@
       ],
       "steps": [
         {
-          "title": "FIRST and FOLLOW",
-          "body": "| Non-terminal | FIRST | FOLLOW |\n|---|---|---|\n| Program | begin | \\$ |\n| X | d, s | end |\n| Y | semi, ε | end |\n\nFOLLOW(X) = {end} (from Program), FOLLOW(Y) = FOLLOW(X) = {end} (Y ends X → sY)."
+          "title": "With what can each side begin?",
+          "body": "- Program: `begin`\\n- X: `d` or `s`\\n- Y: `semi`, or it is empty"
         },
         {
-          "title": "Table",
-          "body": "| | begin | d | s | semi | end |\n|---|---|---|---|---|---|\n| Program | Program → begin d semi X end | | | | |\n| X | | X → d semi X | X → sY | | |\n| Y | | | | Y → semi s Y | Y → ε |\n\nNo cell has two entries, confirming the grammar is LL(1)."
+          "title": "What can follow Y?",
+          "body": "Y stands at the end of X, and after X comes `end`. So the empty production goes under `end`."
+        },
+        {
+          "title": "The table",
+          "body": "- M[Program, begin]: Program $\\to$ begin d semi X end\\n- M[X, d]: X $\\to$ d semi X\\n- M[X, s]: X $\\to$ s Y\\n- M[Y, semi]: Y $\\to$ semi s Y\\n- M[Y, end]: Y $\\to \\varepsilon$"
+        },
+        {
+          "title": "Check",
+          "body": "All other entries are errors. No entry has two productions, so the grammar is really LL(1)."
         }
       ],
       "answer": {

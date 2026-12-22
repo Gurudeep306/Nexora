@@ -4267,12 +4267,20 @@
       ],
       "steps": [
         {
-          "title": "B-tree",
-          "body": "Successful: the key may be found at the root, an internal node or a leaf, so the number of levels visited depends on the key — $X_1$ = **Variable**. Unsuccessful: the search must descend to a leaf (height $h$, same for all leaves) before failing — $X_2$ = **Constant**."
+          "title": "B-tree, key found",
+          "body": "Keys are on all levels. The search may end at the root or only at a leaf. X1: **Variable**."
+        },
+        {
+          "title": "B-tree, key not found",
+          "body": "We are sure only at a leaf, and all leaves have the same depth. X2: **Constant**."
         },
         {
           "title": "B+-tree",
-          "body": "Internal nodes hold only routing copies; records/keys are in the leaves. Every search follows one root-to-leaf path of length $h$, whether or not it finds the key — $X_3$ = $X_4$ = **Constant**."
+          "body": "The real keys are only in the leaves. Every search goes down to a leaf, found or not. X3 and X4: **Constant**."
+        },
+        {
+          "title": "Answer",
+          "body": "**X1 = Variable, X2 = X3 = X4 = Constant.**"
         }
       ],
       "answer": {
@@ -4445,12 +4453,16 @@
       ],
       "steps": [
         {
-          "title": "Transitions",
-          "body": "| From | To | Label |\n|---|---|---|\n| created | ready | admitted |\n| ready | running | dispatched by scheduler |\n| running | blocked | waits for I/O / event |\n| blocked | ready | I/O / event completes |\n| running | terminated | exit |"
+          "title": "The transitions",
+          "body": "- created $\\to$ ready: admitted\\n- ready $\\to$ running: chosen by the scheduler\\n- running $\\to$ blocked: waits for I/O or an event\\n- blocked $\\to$ ready: the I/O is finished\\n- running $\\to$ terminated: the process ends"
         },
         {
-          "title": "Missing arc",
-          "body": "There is **no running → ready** edge: no timer interrupt or higher-priority arrival can take the CPU away. Also blocked → running is not allowed (a woken process must be dispatched from ready)."
+          "title": "What non-preemptive changes",
+          "body": "Nobody can take the CPU away. So there is **no** arrow from running to ready."
+        },
+        {
+          "title": "Common mistake",
+          "body": "An arrow from blocked to running. A process that wakes up must always go to ready first and wait to be chosen."
         }
       ],
       "answer": {

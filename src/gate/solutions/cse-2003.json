@@ -772,12 +772,24 @@
       ],
       "steps": [
         {
-          "title": "Given expression = (0+1)*",
-          "body": "Any string is a (possibly empty) run of 0s followed by blocks that each start with a 1 followed by 0s: $w = 0^{a}\\,(1\\,0^{b_1})(1\\,0^{b_2})\\cdots$. So $0^*(10^*)^* = (0+1)^*$."
+          "title": "What the expression makes",
+          "body": "Some zeros, then blocks that begin with a $1$ and go on with zeros. **Every** word over $0$ and $1$ can be cut in this way. So it is $(0+1)^*$."
         },
         {
-          "title": "Check options",
-          "body": "- (A) $(1^*0)^*1^*$: any string is blocks each ending in a 0, followed by trailing 1s — also $(0+1)^*$. ✓\n- (B) $0 + (0+10)^*$ cannot produce `1` (every 1 is followed by 0).\n- (C) $(0+1)^*10(0+1)^*$ requires substring `10`, so misses $\\varepsilon$."
+          "title": "(A)",
+          "body": "Blocks that end with a $0$, and at the end some ones. This is also possible for every word. The same set."
+        },
+        {
+          "title": "(B)",
+          "body": "The word $1$ is missing, because each $1$ is followed by a $0$."
+        },
+        {
+          "title": "(C)",
+          "body": "Every word must contain $10$. The empty word is missing."
+        },
+        {
+          "title": "Answer",
+          "body": "Option (A)."
         }
       ],
       "answer": {
@@ -1493,12 +1505,20 @@
       ],
       "steps": [
         {
-          "title": "Definitions",
-          "body": "- **Statically typed**: every variable has one declared/inferred type, fixed for the whole program.\n- **Dynamically typed**: values carry types; a variable may hold values of different types over time — its type is the type of whatever value it currently holds.\n- **Untyped** (e.g. assembly, BCPL): values are raw bit patterns with no types."
+          "title": "Static",
+          "body": "The type belongs to the variable and is fixed before the program runs. (A) and (D) are true."
         },
         {
-          "title": "Check each statement",
-          "body": "(A) true by definition. (B) true by definition. (D) is the usual reading of static typing — a variable holds values of its single type. (C) says variables in dynamically typed languages have *no* types; in fact they do have types, they are simply bound at run time (the type of the current value). So (C) is the FALSE statement."
+          "title": "Untyped",
+          "body": "There are only bits, and nobody says what they mean. (B) is true."
+        },
+        {
+          "title": "Dynamic",
+          "body": "A variable has the type of the value that it holds **at the moment**. So it does have a type, only one that can change. \"No types\" is false."
+        },
+        {
+          "title": "Answer",
+          "body": "Option (C)."
         }
       ],
       "answer": {
@@ -1653,12 +1673,24 @@
       ],
       "steps": [
         {
-          "title": "True statements",
-          "body": "- (A) A host with several interfaces (or aliases) has several IP addresses — true.\n- (B) IP is connectionless; each datagram is routed independently — true.\n- (C) The TTL field is decremented at each hop and the packet is dropped at 0 — true."
+          "title": "(A)",
+          "body": "A computer with two network cards has two addresses. True."
         },
         {
-          "title": "The false one",
-          "body": "(D) IP has **Strict and Loose Source Route options**, so the source *can* specify (part of) the route — the claim that the route is determined *only* by routing tables is false."
+          "title": "(B)",
+          "body": "Each packet is sent on its own way. True."
+        },
+        {
+          "title": "(C)",
+          "body": "The field TTL falls by $1$ at each router. At $0$ the packet is thrown away. True."
+        },
+        {
+          "title": "(D)",
+          "body": "IP has an option called source routing, with which the sender gives the way. So \"cannot\" is **false**."
+        },
+        {
+          "title": "Answer",
+          "body": "Option (D)."
         }
       ],
       "answer": {
@@ -3208,12 +3240,28 @@
       ],
       "steps": [
         {
-          "title": "Identify L(G)",
-          "body": "$S\\to aSb$ nests, $S\\to SS$ concatenates, $S\\to\\varepsilon$ ends: $L(G)$ = all balanced $a/b$ strings."
+          "title": "What the grammar makes",
+          "body": "If we read $a$ as an opening and $b$ as a closing bracket: all correct bracket words."
         },
         {
-          "title": "Check each claim",
-          "body": "- Ambiguous: $ab$ has two leftmost derivations, $S\\Rightarrow aSb\\Rightarrow ab$ and $S\\Rightarrow SS\\Rightarrow aSbS\\Rightarrow abS\\Rightarrow ab$.\n- Closed under concatenation: if $x,y\\in L$ then $S\\Rightarrow SS\\Rightarrow^* xy$.\n- Not regular: $L\\cap a^*b^* = \\{a^nb^n\\}$ is not regular.\n- A DPDA pushes on $a$, pops on $b$ and accepts when only the bottom marker remains — fully deterministic."
+          "title": "(A)",
+          "body": "$ab$ comes directly from $aSb$, or from $SS$ with one $S$ empty. Two trees, so it is ambiguous. False."
+        },
+        {
+          "title": "(B)",
+          "body": "With $S \\to SS$ two words can always be joined. False."
+        },
+        {
+          "title": "(D)",
+          "body": "How deep the brackets are must be remembered, without a limit. No finite automaton. False."
+        },
+        {
+          "title": "(C)",
+          "body": "Push at $a$, pop at $b$. No guessing. True."
+        },
+        {
+          "title": "Answer",
+          "body": "Option (C). An ambiguous **grammar** can still have a deterministic language."
         }
       ],
       "answer": {
@@ -3420,12 +3468,20 @@
       ],
       "steps": [
         {
-          "title": "L is not RE",
-          "body": "Map $\\langle M,w\\rangle \\mapsto \\langle M,w,1\\rangle$. Then $\\langle M,w,1\\rangle\\in L \\iff \\langle M,w,1\\rangle\\in L_1 \\iff M$ does not halt on $w$. So $\\overline{HP}\\le_m L$; since $\\overline{HP}$ is not RE, $L$ is not RE."
+          "title": "What we know",
+          "body": "\"M halts on w\" is recursively enumerable: just let M run. \"M does **not** halt on w\" is not."
         },
         {
-          "title": "L-bar is not RE",
-          "body": "Map $\\langle M,w\\rangle\\mapsto\\langle M,w,0\\rangle$. Then $\\langle M,w,0\\rangle\\in\\overline{L} \\iff \\langle M,w,0\\rangle\\notin L_0 \\iff M$ does not halt on $w$. So $\\overline{HP}\\le_m\\overline{L}$, and $\\overline{L}$ is not RE."
+          "title": "L",
+          "body": "Ask $L$ about $\\langle M, w, 1 \\rangle$. It says yes exactly when $M$ does not halt. So if $L$ were r.e., \"does not halt\" would be too. Not r.e."
+        },
+        {
+          "title": "The complement of L",
+          "body": "Ask it about $\\langle M, w, 0 \\rangle$. This is outside $L$ exactly when $M$ does not halt. So the same holds here: not r.e."
+        },
+        {
+          "title": "Answer",
+          "body": "Neither of the two: option (D)."
         }
       ],
       "answer": {
@@ -4309,12 +4365,20 @@
       ],
       "steps": [
         {
-          "title": "Upper bound",
-          "body": "Binary search over $[0,n]$: $\\lceil\\log_2(n+1)\\rceil$ iterations. Each computes $m^3$ with $m$ of $O(\\log n)$ bits: $O((\\log n)^2)$ by schoolbook multiplication. Total $O((\\log n)^3)$, i.e. $O((\\log n)^k)$ with $k=3$."
+          "title": "How to search",
+          "body": "Binary search between $0$ and $n$. This needs about $\\log n$ steps."
         },
         {
-          "title": "Lower bound",
-          "body": "The answer $m\\approx n^{1/3}$ has about $\\tfrac13\\log_2 n$ bits, and all must be written (and the input read). So time is $\\Omega(\\log n)$, which is not $O((\\log\\log n)^m)$ for any constant $m$."
+          "title": "Cost of one step",
+          "body": "Calculate $m^3$ with a number of $\\log n$ bits: at most $(\\log n)^2$. Together $O((\\log n)^3)$."
+        },
+        {
+          "title": "Can it be much faster?",
+          "body": "No. The answer itself has about $\\frac13 \\log n$ bits, and all must be written down. So $\\log\\log n$ is impossible."
+        },
+        {
+          "title": "Answer",
+          "body": "Option (C)."
         }
       ],
       "answer": {
@@ -5201,12 +5265,24 @@
       ],
       "steps": [
         {
-          "title": "Advantages",
-          "body": "- Executables do not embed library code — smaller files (a).\n- One copy of library pages is shared by all processes, so less memory pressure and fewer page faults overall (b).\n- A new library version is picked up at the next load without re-linking (d)."
+          "title": "(A)",
+          "body": "The library is not copied into the program file. An advantage."
         },
         {
-          "title": "The cost",
-          "body": "At start-up the loader must locate, map and relocate shared libraries and resolve symbols (or do it lazily on first call). This makes start-up **slower**, not faster, so (c) is not an advantage."
+          "title": "(B)",
+          "body": "One copy in memory serves all programs. So there are fewer page faults. An advantage."
+        },
+        {
+          "title": "(D)",
+          "body": "A new version of the library is used at the next start without new linking. An advantage."
+        },
+        {
+          "title": "(C)",
+          "body": "At the start the library must first be found and connected. So the start becomes **slower**."
+        },
+        {
+          "title": "Answer",
+          "body": "Option (C)."
         }
       ],
       "answer": {
@@ -5652,12 +5728,20 @@
       ],
       "steps": [
         {
-          "title": "What the condition means",
-          "body": "If each process prints its two characters atomically, every run of 0s and every run of 1s has even length, so $01^n0$ / $10^n1$ with odd $n$ can never occur. Conversely, splitting a pair (e.g. 0 1 1 1 0) creates an odd run."
+          "title": "What must not happen",
+          "body": "A pair `00` or `11` must never be torn apart. If the pairs stay together, the zeros and ones always come in even groups. Then `010` and similar words with an odd group cannot appear."
         },
         {
-          "title": "Pick the mutex",
-          "body": "(c): both processes use $P(S)$ before and $V(S)$ after their prints, $S=1$. This is a critical section, so pairs are never split.\n\nCounter-example for (a)/(b)/(d): P prints 0, Q prints 1, P prints 0 → \"010\" ($n=1$)."
+          "title": "How to get this",
+          "body": "Only one process may print at a time: both ask for the **same** semaphore before and give it back after."
+        },
+        {
+          "title": "Answer",
+          "body": "P(S) at W, V(S) at X, P(S) at Y, V(S) at Z, with S $= 1$: option (C)."
+        },
+        {
+          "title": "The others",
+          "body": "In (A) each has its own semaphore. In (B) both start with $1$. In both cases the two can print at the same time."
         }
       ],
       "answer": {
@@ -5814,12 +5898,20 @@
       "given": "| Item | Value |\n|---|---|\n| Window | 5 packets |\n| Packet | 1000 bytes, $T_t$ = 50 µs |\n| Propagation | $T_p$ = 200 µs |",
       "steps": [
         {
-          "title": "Cycle length",
-          "body": "$$T_t + 2T_p = 50 + 2 \\times 200 = 450\\ \\mu\\text{s}$$\n\nThe window occupies only $5 \\times 50 = 250\\ \\mu\\text{s} < 450\\ \\mu\\text{s}$, so the sender idles waiting for the first ACK."
+          "title": "Time until the first acknowledgement",
+          "body": "$50 + 200 + 200 = 450$ µs."
+        },
+        {
+          "title": "What is sent in this time",
+          "body": "$5$ packets need $250$ µs. Then the window is used up and A must wait."
         },
         {
           "title": "Throughput",
-          "body": "$$\\frac{5 \\times 1000 \\text{ bytes}}{450 \\times 10^{-6}\\text{ s}} = 11.11 \\times 10^6 \\text{ bytes/s}\\ (= 88.9 \\times 10^6 \\text{ bits/s})$$\n\nThis matches option (b) numerically; the option's unit \"bps\" must be read as bytes per second."
+          "body": "$5 \\times 1000$ bytes in $450$ µs $= 11.11 \\times 10^6$ bytes per second."
+        },
+        {
+          "title": "Answer",
+          "body": "Option (B). The options write \"bps\", but here it means **bytes** per second. In bits it would be $88.9 \\times 10^6$."
         }
       ],
       "answer": {

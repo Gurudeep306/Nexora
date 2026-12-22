@@ -2527,12 +2527,24 @@
       ],
       "steps": [
         {
-          "title": "Decidable ones",
-          "body": "- A: simulate $M$ on $s$ for at most $k$ steps — always halts.\n- C: FSM emptiness — check whether a final state is reachable from the start state.\n- D: CFG emptiness — mark generating variables iteratively and check whether $S$ is generating."
+          "title": "(A)",
+          "body": "Let $M$ run for $k$ steps and look. This always ends. Decidable."
         },
         {
-          "title": "Undecidable one",
-          "body": "B: $\\{\\langle M_1,M_2\\rangle : L(M_1)=L(M_2)\\}$ is undecidable. Even \"$L(M)=\\emptyset$\" is undecidable (Rice's theorem), and emptiness reduces to equivalence with a machine that rejects everything."
+          "title": "(C)",
+          "body": "Can a final state be reached? Decidable."
+        },
+        {
+          "title": "(D)",
+          "body": "Mark the variables that can produce a word. Decidable."
+        },
+        {
+          "title": "(B)",
+          "body": "Two Turing machines may run for ever, and no test can compare them on all words. Already the question \"is the language empty?\" is undecidable, and it is a special case. Undecidable."
+        },
+        {
+          "title": "Answer",
+          "body": "Option (B)."
         }
       ],
       "answer": {
@@ -5064,12 +5076,16 @@
       ],
       "steps": [
         {
-          "title": "Direction of every wait",
-          "body": "A process P waits only in rule (ii), i.e. when the holder Q has $TS(Q)<TS(P)$. In rule (iii) an older requester never waits — it takes the resource. When a holder releases, the resource goes to the waiter with the smallest TS, so every remaining waiter is younger than the new holder and keeps waiting for an **older** process."
+          "title": "Who waits for whom?",
+          "body": "A process waits only if the holder is **older**. If the holder is younger, it is restarted and nobody waits."
         },
         {
-          "title": "No cycle",
-          "body": "So every edge $P\\to Q$ of the wait-for graph satisfies $TS(P)>TS(Q)$. A cycle $P_1\\to P_2\\to\\dots\\to P_1$ would need $TS(P_1)>TS(P_2)>\\dots>TS(P_1)$ — impossible since timestamps are unique and totally ordered. Hence **deadlock can never arise**."
+          "title": "Look for a circle",
+          "body": "In a circle each would wait for an older one: $P_1$ for an older $P_2$, this for a still older $P_3$, and at last back to $P_1$. Then $P_1$ would be older than itself. Impossible."
+        },
+        {
+          "title": "Answer",
+          "body": "**No**, a deadlock cannot happen. This rule is known as wound-wait."
         }
       ],
       "answer": {
@@ -5090,12 +5106,20 @@
       ],
       "steps": [
         {
-          "title": "The oldest process always finishes",
-          "body": "Let P have the smallest timestamp in the system. It never waits (no holder is older) and is never restarted (only an older requester can restart it). Since there is no deadlock (part a), it obtains every resource it requests and finishes in finite time."
+          "title": "The oldest process",
+          "body": "It never waits, because it only would for an older one. And nobody can restart it, because only an older one could. So it gets all it needs and finishes."
         },
         {
-          "title": "Every process becomes the oldest",
-          "body": "Timestamps are kept on restart and later arrivals get larger timestamps, so the set of processes older than P is finite and never grows. Each of them finishes in finite time (by induction on timestamp order), after which P is the oldest and finishes too. Hence **no process starves**."
+          "title": "All others",
+          "body": "A restarted process keeps its **old** timestamp. New processes are always younger. So the number of processes older than P never grows."
+        },
+        {
+          "title": "Result",
+          "body": "The older ones finish one after the other, and at some time P is the oldest itself."
+        },
+        {
+          "title": "Answer",
+          "body": "**No**, starvation cannot happen. With a new timestamp at each restart it could."
         }
       ],
       "answer": {
@@ -5192,12 +5216,20 @@
       ],
       "steps": [
         {
-          "title": "Interpret the printed expression",
-          "body": "The subscript $E.age<EMP.age$ is a selection condition on $\\rho_E(EMP)\\times EMP$ (the paper merges $\\sigma$ into $\\pi$). The pairs kept are those where the copy's age is less than some employee's age; the projected ages are therefore the **non-maximum** ages."
+          "title": "Two copies of EMP",
+          "body": "The query compares each employee with every other and keeps those whose age is **less** than somebody else's."
         },
         {
-          "title": "Difference",
-          "body": "$\\pi_{age}(EMP)$ − (ages that are less than some other age) = ages not less than any age = the **maximum age**, i.e. the age of the oldest employee(s)."
+          "title": "Projected on age",
+          "body": "All ages that are not the largest."
+        },
+        {
+          "title": "The minus",
+          "body": "All ages without these: only the largest is left."
+        },
+        {
+          "title": "Answer",
+          "body": "**The maximum age among the employees.** Relational algebra has no MAX, and this is the usual way round it."
         }
       ],
       "answer": {

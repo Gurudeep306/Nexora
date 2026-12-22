@@ -1134,12 +1134,16 @@
       ],
       "steps": [
         {
-          "title": "Statement P",
-          "body": "Kruskal's algorithm depends only on the **sorted order** of edge weights. $w_1<w_2 \\iff w_1+c<w_2+c$, so the order — and hence the (unique, since weights are distinct) MST — is unchanged. Also every spanning tree has exactly $|V|-1$ edges, so every tree's weight rises by the same $(|V|-1)c$. **P is true.**"
+          "title": "P",
+          "body": "Every spanning tree has $n - 1$ edges. So all of them become heavier by the **same** amount, and the lightest stays the lightest. True."
         },
         {
-          "title": "Statement Q — counter-example",
-          "body": "Let $A\\to B$ directly have weight $5$, and $A\\to C\\to B$ have weights $2+2=4$. Shortest path: $A\\,C\\,B$ (4). Add $c=2$: direct edge becomes $7$, two-edge path becomes $4+4=8$. Now the direct edge is shorter. **Q is false.**"
+          "title": "Q",
+          "body": "Paths can have different numbers of edges. Example: $A$–$B$ directly $5$, over $C$ it is $2 + 2 = 4$. Add $2$ to each edge: directly $7$, over $C$ it is $8$. Now the other path is shorter. False."
+        },
+        {
+          "title": "Answer",
+          "body": "P only: option (A)."
         }
       ],
       "answer": {
@@ -1186,7 +1190,7 @@
       "steps": [
         {
           "title": "What mystery does",
-          "body": "Inside `mystery`, `ptra` and `ptrb` are **local copies** of the addresses passed in. Swapping them (via `temp`) exchanges the local copies only; there is no `*ptra = …` or `*ptrb = …`, so the pointed-to integers are never modified. The swap vanishes when the function returns.",
+          "body": "It gets copies of two addresses and exchanges these **copies**. The numbers in main are never touched. For that it would need `*ptra = ...`.",
           "scene": {
             "line": 9,
             "vars": {
@@ -1199,8 +1203,8 @@
           }
         },
         {
-          "title": "Trace main",
-          "body": "- Start: $a=2016,\\ b=0,\\ c=4,\\ d=42$.\n- `mystery(&a,&b)`: no change.\n- `if (a < c)` is $2016<4$ → false, so `mystery(&c,&a)` is skipped.\n- `mystery(&a,&d)`: no change.\n- `printf` prints $a = 2016$.",
+          "title": "Go through main",
+          "body": "`mystery(&a, &b)`: nothing changes. `a < c`: $2016 < 4$ is false. `mystery(&a, &d)`: nothing changes.",
           "scene": {
             "line": 13,
             "hl": [
@@ -1209,6 +1213,14 @@
             "output": "2016",
             "caption": "a < c is false; a is still 2016"
           }
+        },
+        {
+          "title": "Answer",
+          "body": "$2016$."
+        },
+        {
+          "title": "Compare",
+          "body": "With `int t = *ptra; *ptra = *ptrb; *ptrb = t;` the values would really be exchanged."
         }
       ],
       "answer": {
@@ -1440,12 +1452,20 @@
       ],
       "steps": [
         {
-          "title": "SRTF = SJF here",
-          "body": "All processes arrive at time 0, so no new arrival can preempt; SRTF just runs jobs in increasing burst order — i.e. non-preemptive SJF."
+          "title": "All come at the same time",
+          "body": "So no job is ever interrupted by a shorter new one. Shortest remaining time first simply takes the shortest job first."
         },
         {
-          "title": "Why SJF is optimal",
-          "body": "If jobs run in order $b_1,b_2,\\ldots,b_n$, total waiting time $=\\sum_{k}(n-k)\\,b_k$. The largest multiplier $(n-1)$ should go to the smallest burst; any out-of-order adjacent pair can be swapped to reduce the sum (exchange argument). So shortest-first minimises average waiting time."
+          "title": "Why this is best",
+          "body": "A job lets all those behind it wait. The first job counts for everybody, so it should be the shortest."
+        },
+        {
+          "title": "Small example",
+          "body": "Jobs of $1$ and $10$: short first gives the waiting times $0$ and $1$, long first gives $0$ and $10$."
+        },
+        {
+          "title": "Answer",
+          "body": "Option (A). (D) does the opposite."
         }
       ],
       "answer": {
@@ -1705,12 +1725,28 @@
       ],
       "steps": [
         {
-          "title": "Check each",
-          "body": "- **HTTP**: each request is independent; the server keeps no session state (cookies are an add-on) → stateless.\n- **FTP**: server remembers the logged-in user and current directory across commands → stateful.\n- **TCP**: transport layer, not application layer → excluded.\n- **POP3**: session moves through AUTHORIZATION → TRANSACTION → UPDATE states and tracks messages marked for deletion → stateful."
+          "title": "What stateful means",
+          "body": "The server remembers something from one command to the next."
         },
         {
-          "title": "Conclude",
-          "body": "Stateful application-layer protocols: (ii) FTP and (iv) POP3."
+          "title": "HTTP",
+          "body": "Each request stands alone. Stateless."
+        },
+        {
+          "title": "FTP",
+          "body": "It remembers who is logged in and in which directory. Stateful."
+        },
+        {
+          "title": "TCP",
+          "body": "It has a state, but it belongs to the **transport** layer. Out."
+        },
+        {
+          "title": "POP3",
+          "body": "It remembers the login and which mails are to be deleted. Stateful."
+        },
+        {
+          "title": "Answer",
+          "body": "(ii) and (iv): option (C)."
         }
       ],
       "answer": {
@@ -2733,12 +2769,24 @@
       ],
       "steps": [
         {
-          "title": "Language of G1",
-          "body": "$B \\to b \\mid bB$ gives $b^n$ with $n \\ge 1$. $S \\to aS \\mid B$ puts any number of $a$'s in front. So $L(G_1) = \\{a^m b^n \\mid m \\ge 0 \\text{ and } n > 0\\}$."
+          "title": "G1",
+          "body": "$B$ makes at least one $b$. $S$ puts as many $a$ in front as we like, also none. So $a^m b^n$ with $m \\ge 0$ **and** $n > 0$."
         },
         {
-          "title": "Language of G2",
-          "body": "$B \\to bB \\mid \\varepsilon$ gives $b^n$, $n \\ge 0$. $A \\to aA \\mid B \\mid \\varepsilon$ gives $a^k b^n$, $k, n \\ge 0$.\n\n- $S \\to aA$: $a^m b^n$ with $m \\ge 1$, $n \\ge 0$.\n- $S \\to bB$: $b^n$ with $n \\ge 1$ (and $m = 0$).\n\nUnion: every $a^m b^n$ except $\\varepsilon$, i.e. $\\{a^m b^n \\mid m > 0 \\text{ or } n > 0\\}$ → **(D)**."
+          "title": "G2, first way",
+          "body": "$S \\to aA$: at least one $a$, then any number of $a$ and $b$."
+        },
+        {
+          "title": "G2, second way",
+          "body": "$S \\to bB$: no $a$, but at least one $b$."
+        },
+        {
+          "title": "Together",
+          "body": "Everything except the empty word: $m > 0$ **or** $n > 0$."
+        },
+        {
+          "title": "Answer",
+          "body": "Option (D)."
         }
       ],
       "answer": {
@@ -2784,8 +2832,8 @@
       ],
       "steps": [
         {
-          "title": "What is accepted",
-          "body": "- In $q_0$ each $a$ pushes an $X$. $q_0$ is accepting, so every $a^n$ ($n \\ge 0$, including $\\varepsilon$) is accepted.\n- The first $b$ (needs top $X$) moves to $q_1$; each further $b$ pops one $X$.\n- When the stack top is $Z$ again (as many $b$'s as $a$'s), $\\varepsilon, Z/Z$ moves to accepting $q_2$.\n\nSo $L = \\{a^n \\mid n \\ge 0\\} \\cup \\{a^n b^n \\mid n \\ge 0\\}$.",
+          "title": "Only a",
+          "body": "Each $a$ pushes an $X$. The state $q_0$ accepts, so every $a^n$ is accepted, also the empty word.",
           "scene": {
             "current": [
               "q0"
@@ -2793,8 +2841,12 @@
           }
         },
         {
-          "title": "It is deterministic",
-          "body": "In every (state, input, top) at most one move applies: $q_0$ reads $a$ or $b$ (on top $X$); in $q_1$, $b$ needs top $X$ while the $\\varepsilon$-move needs top $Z$, so they never compete. Hence a DPDA accepts $L$ and $L$ is a **deterministic CFL** → **(D)**.",
+          "title": "Then b",
+          "body": "Each $b$ takes away one $X$. When $Z$ is on top again, there were equally many $b$ and $a$, and the machine goes to the accepting state $q_2$. This gives $a^n b^n$."
+        },
+        {
+          "title": "Deterministic?",
+          "body": "In $q_1$ a $b$ needs $X$ on top, and the move without input needs $Z$. They never fit at the same time. So there is always one move at most.",
           "scene": {
             "current": [
               "q1"
@@ -2803,6 +2855,10 @@
               "q1>q2": "success"
             }
           }
+        },
+        {
+          "title": "Answer",
+          "body": "$L = \\{a^n\\} \\cup \\{a^n b^n\\}$, and it is deterministic context-free: option (D)."
         }
       ],
       "answer": {
@@ -3335,12 +3391,16 @@
       ],
       "steps": [
         {
-          "title": "Serializable",
-          "body": "T acquires all its locks (growing phase) before releasing any (shrinking phase), so the protocol is (in fact conservative/strict) 2PL. Every 2PL schedule is conflict serializable."
+          "title": "Serializable?",
+          "body": "All locks are taken before the first one is given back. This is two-phase locking, so yes."
         },
         {
-          "title": "Deadlock-free",
-          "body": "All transactions request exclusive locks in increasing order of address. A cycle in the wait-for graph would need some transaction to wait for a lower-addressed object while holding a higher one, which never happens. So no circular wait, no deadlock → **(A)**."
+          "title": "Free from deadlock?",
+          "body": "All take the locks in the same order, by address. In a circle of waiting someone would hold a larger address and wait for a smaller one. This never happens. So yes."
+        },
+        {
+          "title": "Answer",
+          "body": "Both: option (A). Normal two-phase locking gives only the first. The fixed **order** brings the second."
         }
       ],
       "answer": {

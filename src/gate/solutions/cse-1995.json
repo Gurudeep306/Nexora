@@ -2982,12 +2982,20 @@
       ],
       "steps": [
         {
-          "title": "What the code does",
-          "body": "Take $N=2$: I runs 1..1 and J runs 1..2.\n\n- $J=1$: swaps $A[1,1]$ with itself.\n- $J=2$: swaps $A[1,2]$ and $A[2,1]$.\n\nFor $N\\ge3$, a pair with $I<J\\le N-1$ is swapped at $(I,J)$ and again at $(J,I)$, so it is restored. A pair in column N is swapped only once. The result is not the transpose."
+          "title": "What a transpose does",
+          "body": "It exchanges $A[I,J]$ with $A[J,I]$, each pair exactly **once**."
+        },
+        {
+          "title": "What this program does",
+          "body": "$J$ begins at $1$. So the pair $(1, 2)$ is exchanged at $I = 1$, and again at $I = 2$, $J = 1$. Twice means: back to the beginning. Only pairs with the last column are exchanged once."
         },
         {
           "title": "Correction",
-          "body": "Only swap above the diagonal:\n\n```pascal\nfor I := 1 to N-1 do\n  for J := I+1 to N do\n    begin\n      TMP := A[I,J];\n      A[I,J] := A[J,I];\n      A[J,I] := TMP\n    end\n```\nEach pair $(I,J)$ with $I<J$ is now swapped exactly once."
+          "body": "Only go above the diagonal: $J$ begins at $I + 1$.\\n```pascal\\nfor I := 1 to N-1 do\\n  for J := I+1 to N do\\n  begin\\n    TMP := A[I,J];\\n    A[I,J] := A[J,I];\\n    A[J,I] := TMP\\n  end\\n```"
+        },
+        {
+          "title": "Check with N = 3",
+          "body": "The pairs $(1,2)$, $(1,3)$, $(2,3)$: each exactly once."
         }
       ],
       "answer": {
@@ -4650,12 +4658,20 @@
       ],
       "steps": [
         {
-          "title": "Counterexample",
-          "body": "In $(\\mathbb{Z}, +)$ take $G_1 = 2\\mathbb{Z}$, $G_2 = 3\\mathbb{Z}$. Then $2, 3 \\in G_1 \\cup G_2$ but $2 + 3 = 5$ is divisible by neither 2 nor 3, so $5 \\notin G_1 \\cup G_2$. Closure fails."
+          "title": "Look for an example",
+          "body": "In the integers with $+$ take $G_1$: multiples of $2$, and $G_2$: multiples of $3$. Both are subgroups."
         },
         {
-          "title": "General fact",
-          "body": "If $a \\in G_1\\setminus G_2$ and $b \\in G_2 \\setminus G_1$, then $ab \\in G_1$ would give $b = a^{-1}(ab) \\in G_1$, and $ab \\in G_2$ would give $a \\in G_2$ — both false. So $G_1 \\cup G_2$ is a subgroup **iff** $G_1 \\subseteq G_2$ or $G_2 \\subseteq G_1$."
+          "title": "Test",
+          "body": "$2$ and $3$ are in the union, but $2 + 3 = 5$ is not. So it is not closed."
+        },
+        {
+          "title": "Answer",
+          "body": "**No.**"
+        },
+        {
+          "title": "When does it work?",
+          "body": "Only when one of the two lies inside the other. The **intersection**, on the other hand, is always a subgroup."
         }
       ],
       "answer": {

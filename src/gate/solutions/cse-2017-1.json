@@ -2542,12 +2542,20 @@
       ],
       "steps": [
         {
-          "title": "Invariant",
-          "body": "$SaS$ adds one $a$; $aSb$, $bSa$ add one $a$ and one $b$; $SS,\\epsilon$ add nothing. So $\\#a\\ge\\#b$ in every generated string. $babba$ has 2 a’s and 3 b’s ⇒ not generated."
+          "title": "Count the letters",
+          "body": "Each production adds one $a$ alone, or one $a$ together with one $b$, or nothing. So there are never more $b$ than $a$."
         },
         {
-          "title": "The others are generated",
-          "body": "- $abab$: $S\\Rightarrow aSb\\Rightarrow a\\,bSa\\,b\\Rightarrow abab$.\n- $aaab$: $S\\Rightarrow SaS\\Rightarrow aS\\Rightarrow a\\,SaS\\Rightarrow aa\\,aSb\\Rightarrow aaab$.\n- $abbaa$: $S\\Rightarrow SS\\Rightarrow aSb\\,S\\Rightarrow ab\\,SaS\\Rightarrow ab\\,bSa\\,a\\Rightarrow abbaa$."
+          "title": "Test the options",
+          "body": "- $abab$: $2$ and $2$\\n- $aaab$: $3$ and $1$\\n- $abbaa$: $3$ and $2$\\n- $babba$: $2$ and $3$, not possible"
+        },
+        {
+          "title": "The others can be made",
+          "body": "For example $abab$: $S \\Rightarrow aSb \\Rightarrow a\\,bSa\\,b \\Rightarrow abab$."
+        },
+        {
+          "title": "Answer",
+          "body": "Option (D)."
         }
       ],
       "answer": {
@@ -3003,12 +3011,20 @@
       ],
       "steps": [
         {
-          "title": "What \"safe\" asks",
-          "body": "A TRC query is safe if it always returns a finite result whose values come from the database (its domain)."
+          "title": "What safe means",
+          "body": "The result is always finite and uses only values from the database."
         },
         {
-          "title": "All three queries",
-          "body": "In (I), (II), (III) the outer part $\\exists u\\in EMP(t[EmpName]=u[EmpName]\\wedge\\dots)$ ties $t$ to an EMP tuple, and the inner quantifier ranges over the finite relation DEPT — (I) keeps employees whose DeptId matches no department (e.g. NULL), (II) those whose DeptId differs from some department, (III) those whose DeptId matches one. The official key treats all three as safe."
+          "title": "What all three share",
+          "body": "They begin with \"there is a $u$ in EMP with $t[EmpName] = u[EmpName]$\". So each result comes from a row of EMP, and EMP is finite."
+        },
+        {
+          "title": "The rest",
+          "body": "\"For all\" or \"there is\" goes only over DEPT, which is finite too. The \"$\\ne$\" is then harmless."
+        },
+        {
+          "title": "Answer",
+          "body": "All three are safe: option (D)."
         }
       ],
       "answer": {
@@ -3436,12 +3452,12 @@
       ],
       "steps": [
         {
-          "title": "Lower bound",
-          "body": "The answer can be any of the 31 indices (or \"no 1 at all\") — up to $32$ outcomes. Each probe returns 0 or 1, so $k$ probes distinguish at most $2^k$ outcomes. $2^4 = 16 < 31$, so 4 probes are not enough; we need $k \\ge 5$."
+          "title": "At least how many?",
+          "body": "There are $31$ possible places for the first $1$. Each probe has two answers. Four probes give only $16$ cases, which is not enough. So at least $5$."
         },
         {
-          "title": "Binary search attains it",
-          "body": "Probe the middle; if it is 1 the boundary is at or left of it, else to its right. The candidate range shrinks $32 \\to 16 \\to 8 \\to 4 \\to 2 \\to 1$, i.e. exactly $5$ probes in the worst case.",
+          "title": "Five are enough",
+          "body": "Always probe the middle. If there is a $1$, go on to the left, otherwise to the right. The possible cases are halved: $32, 16, 8, 4, 2, 1$.",
           "scene": {
             "pointers": [
               {
@@ -3451,6 +3467,10 @@
             ],
             "caption": "First probe at the middle index 15 halves the 32 possibilities."
           }
+        },
+        {
+          "title": "Answer",
+          "body": "$5$."
         }
       ],
       "answer": {

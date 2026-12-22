@@ -319,11 +319,23 @@
       "steps": [
         {
           "title": "Use fact (ii)",
-          "body": "G and S differ by 1 year, all born on 1 January with no twins ⇒ nobody fits between them, so they are consecutive. A (HSIG) has I between S and G ⇒ out."
+          "body": "G and S differ by one year, and there are no twins. So they stand next to each other. (A) has I between them: out."
         },
         {
-          "title": "Test fact (i)",
-          "body": "C (IGSH): $G=S+1$, so $H+G>I+S \\Rightarrow H+1>I$, impossible since $H$ is youngest and $I$ oldest.\nD (IHSG): $G=S-1 \\Rightarrow H-1>I$, impossible since $I>H$.\nB (SGHI): $G=S-1 \\Rightarrow H-I>1$, so $H-I=2$ (gap $<3$) — consistent, e.g. ages 9, 8, 6, 4."
+          "title": "Use fact (i)",
+          "body": "H + G > I + S. In (C) the order is I, G, S, H: I is older than H by at least $3$ years, but G is older than S by only $1$. Then the left side is smaller: out."
+        },
+        {
+          "title": "(D)",
+          "body": "I, H, S, G: here I > H and S > G, so the left side is smaller: out."
+        },
+        {
+          "title": "(B)",
+          "body": "S, G, H, I: S is one year older than G. So H must be more than one year older than I, for example $9, 8, 6, 4$: $6 + 8 > 4 + 9$. Fine."
+        },
+        {
+          "title": "Answer",
+          "body": "Option (B)."
         }
       ],
       "answer": {
@@ -682,12 +694,20 @@
       ],
       "steps": [
         {
-          "title": "Group under multiplication",
-          "body": "Using $\\omega^3=1$: $\\omega\\cdot\\omega=\\omega^2$, $\\omega\\cdot\\omega^2=1$, $\\omega^2\\cdot\\omega^2=\\omega^4=\\omega$ — closed. Identity $1$; inverses $\\omega^{-1}=\\omega^2$, $(\\omega^2)^{-1}=\\omega$; multiplication of complex numbers is associative. So $\\{S,*\\}$ is a (cyclic) group of order 3."
+          "title": "Closed",
+          "body": "With $\\omega^3 = 1$: $\\omega \\cdot \\omega = \\omega^2$, $\\omega \\cdot \\omega^2 = 1$, $\\omega^2 \\cdot \\omega^2 = \\omega$. Always in $S$."
         },
         {
-          "title": "Not a ring",
-          "body": "A ring needs a second operation (addition) under which $S$ is closed: $1+\\omega=-\\omega^2\\notin S$, and $0\\notin S$. So it is not a ring, integral domain or field."
+          "title": "Neutral element and inverses",
+          "body": "The neutral element is $1$. $\\omega$ and $\\omega^2$ are inverse to each other. So it is a group."
+        },
+        {
+          "title": "Why not the others?",
+          "body": "A ring, an integral domain and a field need **two** operations. Here there is only one."
+        },
+        {
+          "title": "Answer",
+          "body": "Option (A)."
         }
       ],
       "answer": {
@@ -2104,12 +2124,20 @@
       ],
       "steps": [
         {
-          "title": "I and II",
-          "body": "SRTF keeps picking whichever job has the least remaining time; a long job can be bypassed forever by a stream of short arrivals — **I true**. SRTF and preemptive priority scheduling are preemptive policies that can starve a process — **II true** (\"may\")."
+          "title": "I",
+          "body": "If new short jobs keep coming, a long one never gets its turn. True."
+        },
+        {
+          "title": "II",
+          "body": "The method in I is preemptive, so this kind of scheduling **may** cause starvation. True."
         },
         {
           "title": "III",
-          "body": "Round robin gives every ready process the CPU within one round of time slices, whereas under FCFS a process waits behind all earlier jobs to completion. RR has better response time — **III true**."
+          "body": "With round robin everybody gets a first turn soon. With FCFS one must wait until all before are completely finished. True."
+        },
+        {
+          "title": "Answer",
+          "body": "All three: option (D)."
         }
       ],
       "answer": {
@@ -3116,8 +3144,12 @@
       ],
       "steps": [
         {
-          "title": "Live sets after each statement",
-          "body": "Working backwards (only $d$ and $f$ are used by the return; $d$ is redefined before use, so the first $d$ dies at $e = c + d$):\n\n| Statement | Live after |\n|---|---|\n| a = 1 | a |\n| b = 10 | a, b |\n| c = 20 | a, b, c |\n| d = a + b | c, d |\n| e = c + d | c, e |\n| f = c + e | c, e, f |\n| b = c + e | b, f |\n| e = b + f | e, f |\n| d = 5 + e | d, f |\n| return d + f | — |",
+          "title": "Idea",
+          "body": "At each moment count the values that are still needed later. The largest number decides."
+        },
+        {
+          "title": "Go through",
+          "body": "- after `a = 1`: a\\n- after `b = 10`: a, b\\n- after `c = 20`: a, b, c\\n- after `d = a + b`: c, d\\n- after `e = c + d`: c, e\\n- after `f = c + e`: c, e, f\\n- after `b = c + e`: b, f\\n- after `e = b + f`: e, f\\n- after `d = 5 + e`: d, f",
           "scene": {
             "reveal": 27,
             "hl": [
@@ -3133,8 +3165,12 @@
           }
         },
         {
-          "title": "Maximum",
-          "body": "At most **3** values are live at once (after `c = 20` and after `f = c + e`), and each statement can reuse a register of an operand that dies there, so 3 registers suffice."
+          "title": "Largest number",
+          "body": "$3$. A result can always take the register of a value that is no longer needed."
+        },
+        {
+          "title": "Answer",
+          "body": "$3$, option (B)."
         }
       ],
       "answer": {
@@ -3285,12 +3321,24 @@
       ],
       "steps": [
         {
-          "title": "Option B works",
-          "body": "$0^*(10^*10^*)^*$: leading zeros, then blocks each containing exactly two 1s followed by any zeros. Any string with $2k$ ones splits as $0^{m}\\,(1\\,0^{*}\\,1\\,0^{*})^k$, and every generated string has an even number of 1s."
+          "title": "(B)",
+          "body": "Zeros at the beginning, then blocks with exactly two $1$s and any zeros after each. The number of $1$s is always even, and every such word can be cut like this."
         },
         {
-          "title": "Others fail",
-          "body": "(A) $(0^*10^*1)^*$ cannot generate $0$ (or anything ending in 0 after the last 1, e.g. $110$).\n\n(C) $0^*(10^*1)^*0^*$ cannot generate $11011$: zeros between two pairs are not allowed.\n\n(D) $0^*1(10^*1)^*10^*$ needs at least two 1s, so it misses $0$ and $\\varepsilon$."
+          "title": "(A)",
+          "body": "It always ends with a $1$. The word $0$ is missing."
+        },
+        {
+          "title": "(C)",
+          "body": "No zeros are possible between two pairs. $11011$ is missing."
+        },
+        {
+          "title": "(D)",
+          "body": "At least two $1$s are needed. The empty word is missing."
+        },
+        {
+          "title": "Answer",
+          "body": "Option (B)."
         }
       ],
       "answer": {
@@ -3333,11 +3381,19 @@
       "steps": [
         {
           "title": "L2 and L3",
-          "body": "$L2$: $S \\to 0S1 \\mid \\varepsilon$. $L3$ ($i = 2j+1$): $S \\to 00S1 \\mid 0$."
+          "body": "$S \\to 0S1 \\mid \\varepsilon$, and for $i = 2j + 1$: $S \\to 00S1 \\mid 0$. Context-free."
         },
         {
-          "title": "L1 and L4",
-          "body": "$L1 = \\{0^i1^j : i > j\\} \\cup \\{0^i1^j : i < j\\}$; e.g. $i > j$: $S \\to 0S1 \\mid 0A,\\ A \\to 0A \\mid \\varepsilon$ (symmetric for $i<j$). CFLs are closed under union, so $L1$ is CFL.\n\n$L4 = \\{i > 2j\\} \\cup \\{i < 2j\\}$:\n- $i > 2j$: $S \\to 00S1 \\mid 0A,\\ A \\to 0A \\mid \\varepsilon$\n- $i < 2j$: $T \\to 00T1 \\mid U,\\ U \\to 0U1 \\mid U1 \\mid 01 \\mid 1$ (each 1 is matched with 0, 1 or 2 zeros, and $U$ guarantees a shortfall)\n\nSo $L4$ is CFL, and **all four are context free**."
+          "title": "L1",
+          "body": "$i \\ne j$ means more zeros **or** more ones. Each part is easy with a stack, and a union is allowed. Context-free."
+        },
+        {
+          "title": "L4",
+          "body": "$i \\ne 2j$ means $i > 2j$ or $i < 2j$. Push one sign for each $0$ and take away two for each $1$. At the end it does not come out even. Context-free."
+        },
+        {
+          "title": "Answer",
+          "body": "All four: option (D). Only **two** numbers are compared each time, and one stack can do that."
         }
       ],
       "answer": {
@@ -3381,12 +3437,16 @@
       ],
       "steps": [
         {
-          "title": "Upper bound n + 1",
-          "body": "States $q_0,\\dots,q_n$ with $q_{i-1} \\xrightarrow{w_i} q_i$, all accepting. From the start $q_0$ also add $q_0 \\xrightarrow{w_i} q_i$ for every $i$ (start anywhere). It accepts exactly the substrings of $w$ (including $\\varepsilon$)."
+          "title": "n + 1 are enough",
+          "body": "Take the states $q_0, \\dots, q_n$ along the letters of $w$, all accepting. From $q_0$ add arrows that let us begin at any letter."
         },
         {
-          "title": "Lower bound",
-          "body": "$w$ (length $n$) is accepted along a path of $n+1$ states. If a state repeated, the loop could be pumped to accept a string longer than $n$, which is not a substring. So at least $n+1$ states are needed."
+          "title": "Fewer are not possible",
+          "body": "$w$ itself has $n$ letters, so its path visits $n + 1$ states. If one came twice, there would be a loop, and also longer words would be accepted. But no substring is longer than $w$."
+        },
+        {
+          "title": "Answer",
+          "body": "$n + 1$, option (C)."
         }
       ],
       "answer": {
@@ -4412,8 +4472,12 @@
       ],
       "steps": [
         {
-          "title": "Test each link against its bypass",
-          "body": "| Link | weight | best alternative | used? |\n|---|---|---|---|\n| R1–R2 | 6 | R1–R3–R2 = 3+2 = 5 | no |\n| R1–R3 | 3 | R1–R2–R3 = 8 | yes |\n| R2–R3 | 2 | R2–R1–R3 = 9 | yes |\n| R2–R4 | 7 | R2–R3–R5–R4 = 12 | yes |\n| R3–R5 | 9 | R3–R2–R4–R5 = 10 | yes |\n| R4–R5 | 1 | R4–R6–R5 = 12 | yes |\n| R4–R6 | 8 | R4–R5–R6 = 1+4 = 5 | no |\n| R5–R6 | 4 | R5–R4–R6 = 9 | yes |",
+          "title": "When is a link unused?",
+          "body": "When there is a shorter way between its two ends."
+        },
+        {
+          "title": "Test each link",
+          "body": "- R1–R2 ($6$): over R3 $3 + 2 = 5$, **not used**\\n- R1–R3 ($3$): other way $8$\\n- R2–R3 ($2$): other way $9$\\n- R2–R4 ($7$): other way $12$\\n- R3–R5 ($9$): other way $10$\\n- R4–R5 ($1$): other way $12$\\n- R4–R6 ($8$): over R5 $1 + 4 = 5$, **not used**\\n- R5–R6 ($4$): other way $9$",
           "scene": {
             "edgeTones": {
               "R1>R2": "error",
@@ -4423,8 +4487,12 @@
           }
         },
         {
-          "title": "Why the bypass test is enough",
-          "body": "If a link is beaten by a shorter path between its own endpoints, replacing it in any route makes that route shorter, so it is on no shortest path. E.g. R1→R4: R1–R3–R2–R4 = 12 < R1–R2–R4 = 13; R2→R6: R2–R4–R5–R6 = 12 < R2–R4–R6 = 15.\n\nUnused links: R1–R2 and R4–R6 → **2**."
+          "title": "Why this test is enough",
+          "body": "A longer route over such a link can also be made shorter by going round it. So nobody uses it."
+        },
+        {
+          "title": "Answer",
+          "body": "$2$, option (C)."
         }
       ],
       "answer": {
@@ -4547,8 +4615,8 @@
       ],
       "steps": [
         {
-          "title": "Re-test every link",
-          "body": "| Link | weight | best alternative | used? |\n|---|---|---|---|\n| R1–R2 | 2 | R1–R3–R2 = 5 | yes |\n| R1–R3 | 3 | R1–R2–R3 = 4 | yes |\n| R2–R3 | 2 | R2–R1–R3 = 5 | yes |\n| R2–R4 | 7 | R2–R3–R5–R4 = 12 | yes |\n| R3–R5 | 9 | R3–R2–R4–R5 = 10 | yes |\n| R4–R5 | 1 | R4–R6–R5 = 6 | yes |\n| R4–R6 | 2 | R4–R5–R6 = 5 | yes |\n| R5–R6 | 4 | R5–R4–R6 = 1+2 = 3 | no |",
+          "title": "When is a link unused?",
+          "body": "When there is a shorter way between its two ends. Test each one:\\n- R1–R2 ($2$): other way $5$\\n- R1–R3 ($3$): other way $4$\\n- R2–R3 ($2$): other way $5$\\n- R2–R4 ($7$): other way $12$\\n- R3–R5 ($9$): other way $10$\\n- R4–R5 ($1$): other way $6$\\n- R4–R6 ($2$): other way $5$\\n- R5–R6 ($4$): through R4 only $1 + 2 = 3$",
           "scene": {
             "edgeTones": {
               "R5>R6": "error",
@@ -4559,8 +4627,8 @@
           }
         },
         {
-          "title": "Count",
-          "body": "Only R5–R6 has a shorter bypass ($3<4$), so it is on no shortest path. **1** link unused."
+          "title": "Answer",
+          "body": "Only R5–R6 is not used: $1$ link, option (B)."
         }
       ],
       "answer": {

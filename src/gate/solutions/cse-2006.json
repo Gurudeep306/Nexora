@@ -1699,12 +1699,24 @@
       ],
       "steps": [
         {
-          "title": "(A), (B), (D) are regular",
-          "body": "- (A): $n_0(s)$ must be one of the finitely many 3-digit primes $101, \\dots, 997$; a DFA counts 0s up to 998 and ignores 1s.\n- (B): along every prefix the difference stays in $\\{-2,\\dots,2\\}$, so 5 states plus a dead state suffice.\n- (D): track $(n_0 \\bmod 7, n_1 \\bmod 5)$: $7 \\times 5 = 35$ states."
+          "title": "(A)",
+          "body": "There are only finitely many prime numbers with three digits. A DFA can count the zeros up to $998$. Regular."
         },
         {
-          "title": "(C) is not regular",
-          "body": "Prefixes $0^k$ for $k = 0, 1, 2, \\dots$ are pairwise distinguishable: for $i < j$, append $1^{i+4}$. Then $0^i1^{i+4}$ has difference $4$ (accepted) while $0^j1^{i+4}$ has difference $|j - i - 4|$, which is $> 4$ once $j > i + 8$; choosing $0^{9k}$ gives infinitely many classes. Infinitely many Myhill–Nerode classes $\\Rightarrow$ not regular."
+          "title": "(B)",
+          "body": "At every moment the difference is between $-2$ and $2$. Five states and one for errors are enough. Regular."
+        },
+        {
+          "title": "(D)",
+          "body": "Remember both numbers modulo $7$ and modulo $5$: $35$ states. Regular."
+        },
+        {
+          "title": "(C)",
+          "body": "Here only the difference at the **end** is limited. In between it can be as large as we like, and it must be remembered exactly. Not regular."
+        },
+        {
+          "title": "Answer",
+          "body": "Option (C). Compare (B) and (C): \"for every prefix\" makes all the difference."
         }
       ],
       "answer": {
@@ -1801,12 +1813,20 @@
       ],
       "steps": [
         {
-          "title": "DHAM₃ is NP-hard",
-          "body": "Reduce general Hamiltonian cycle (NP-complete): replace each vertex $v$ by a path $v_{in} - v_{mid} - v_{out}$ and each edge $\\{u,v\\}$ by edges $u_{out}v_{in}$ and $v_{out}u_{in}$. The new graph has $3|V|$ vertices, and it has a Hamiltonian cycle iff the original does (every cycle must traverse each 3-vertex path end to end). So $DHAM_3$ is NP-hard."
+          "title": "DHAM3: is it still hard?",
+          "body": "Take any graph and replace each vertex by a path of three vertices. Now the number of vertices is divisible by $3$, and there is a Hamiltonian cycle exactly when there was one before. So the general problem can be reduced to it: NP-hard."
         },
         {
-          "title": "SHAM₃ is NP-hard",
-          "body": "Any algorithm that finds a Hamiltonian cycle also decides whether one exists, so $DHAM_3 \\le_p SHAM_3$; hence $SHAM_3$ is NP-hard too."
+          "title": "SHAM3",
+          "body": "Who can **find** a cycle also knows whether there is one. So it is at least as hard: NP-hard."
+        },
+        {
+          "title": "Answer",
+          "body": "Both: option (A)."
+        },
+        {
+          "title": "Remark",
+          "body": "\"Divisible by 3\" looks like an easier case, but it does not help at all."
         }
       ],
       "answer": {
@@ -3843,12 +3863,24 @@
       ],
       "steps": [
         {
-          "title": "Statement S1: aliasing counterexample",
-          "body": "Take $j = i + 2$ and $a[i+2] = 5$.\n\n- work1: $x = 5$, $a[j] = 6$ (this **is** $a[i+2]$), returns $a[i+2] - 3 = 3$.\n- work2: $t_2 = 5$, $a[j] = 6$, returns $t_2 - 3 = 2$.\n\nDifferent results, so the transformation is not valid: **S1 is false**."
+          "title": "What can go wrong",
+          "body": "`a[j]` and `a[i+2]` may be the **same** place, namely when $j = i + 2$."
         },
         {
-          "title": "Statement S2",
-          "body": "S2 claims the transformations *always* reduce CPU time. Introducing temporaries $t_1, t_2$ that stay live across the store adds register pressure, which can force spills (extra loads/stores), so the gain is not guaranteed. Moreover a transformation that changes results cannot be called an improvement. **S2 is false**."
+          "title": "Example",
+          "body": "Let `a[i+2]` be $5$ and $j = i + 2$. In both functions `a[j]` becomes $6$. work1 reads it again: $6 - 3 = 3$. work2 uses the old value: $5 - 3 = 2$."
+        },
+        {
+          "title": "S1",
+          "body": "The results are different, so the change is not valid. False."
+        },
+        {
+          "title": "S2",
+          "body": "It claims that it **always** gets faster. More variables may need more registers and then even cost time. False."
+        },
+        {
+          "title": "Answer",
+          "body": "Option (A)."
         }
       ],
       "answer": {
@@ -4108,12 +4140,24 @@
       ],
       "steps": [
         {
-          "title": "Present opportunities",
-          "body": "- `i % 2` and `5*i` do not change in the inner j-loop → **loop-invariant** (A true).\n- `4*j` is computed twice → **common subexpression** (B true).\n- `4*j` and `5*i` can be turned into running additions (+4 / +5 per iteration) → **strength reduction** (C true)."
+          "title": "(A)",
+          "body": "`i % 2` and `5*i` do not change in the inner loop. They can be moved out. True."
         },
         {
-          "title": "Dead code?",
-          "body": "Every statement updates `x` or `y`, and nothing is unreachable or unused within this segment, so there is no dead code to eliminate. **D is false.**"
+          "title": "(B)",
+          "body": "`4*j` is calculated twice. True."
+        },
+        {
+          "title": "(C)",
+          "body": "`4*j` can be replaced by adding $4$ each time. True."
+        },
+        {
+          "title": "(D)",
+          "body": "Dead code would be something whose result is never used. Here every line changes `x` or `y`. False."
+        },
+        {
+          "title": "Answer",
+          "body": "Option (D)."
         }
       ],
       "answer": {
@@ -4260,12 +4304,20 @@
       ],
       "steps": [
         {
-          "title": "What is lost",
-          "body": "Without address translation every process uses physical addresses directly: no separate address spaces, no page-level protection, no easy relocation or sharing. Multiple users/processes can no longer be isolated and placed efficiently → (A)."
+          "title": "What virtual memory is good for",
+          "body": "Not only for programs that are too large. It also gives each process its **own** address space and protects them from each other."
         },
         {
-          "title": "The other options",
-          "body": "Cache organisation and CPU scheduling do not depend on having virtual memory. Some hardware support (e.g. protection/relocation registers) would still be needed to isolate processes, so (C) is not a valid conclusion."
+          "title": "What is lost",
+          "body": "Without it, all programs share the same addresses. Several users are hard to separate and hard to place in memory. So (A)."
+        },
+        {
+          "title": "The others",
+          "body": "The cache (B) and CPU scheduling (D) do not become better. Some hardware for protection is still needed (C)."
+        },
+        {
+          "title": "Answer",
+          "body": "Option (A)."
         }
       ],
       "answer": {
@@ -4722,12 +4774,20 @@
       ],
       "steps": [
         {
-          "title": "Count rows per query",
-          "body": "Let a paying student $s$ be enrolled in $k_s\\ge1$ courses.\n\n| Query | rows for $s$ |\n|---|---|\n| Query1 (`enrolled` filtered by `IN paid`) | $k_s$ |\n| Query2 (`paid` filtered by `IN enrolled`) | 1 |\n| Query3 (join on student) | $k_s\\cdot1=k_s$ |\n| Query4 (`paid` filtered by `EXISTS enrolled`) | 1 |"
+          "title": "One student, k courses",
+          "body": "Suppose a student has paid and is enrolled in $k$ courses. How often does the student appear?"
+        },
+        {
+          "title": "Count",
+          "body": "- Query1 goes through `enrolled`: $k$ times\\n- Query2 goes through `paid`: once\\n- Query3, a join: $k$ times\\n- Query4 goes through `paid`: once"
         },
         {
           "title": "Compare",
-          "body": "Query2 and Query4 always give the same set (one row per paying, enrolled student). With a student enrolled in 2 courses, Query1 gives that student twice and Query2 once — so Query1 and Query2 can differ. This is statement **B**."
+          "body": "Query2 and Query4 are always the same. With $k = 2$ Query1 gives two rows and Query2 only one, so these can differ."
+        },
+        {
+          "title": "Answer",
+          "body": "Option (B)."
         }
       ],
       "answer": {
@@ -5524,12 +5584,20 @@
       ],
       "steps": [
         {
-          "title": "Fast process re-enters",
-          "body": "$P_1,P_2,P_3$ arrive: process_arrived $=3$, all exit line 4. $P_1$ leaves (process_left $=1$) and immediately calls the next barrier: line 2 makes process_arrived $=4$."
+          "title": "What is critical",
+          "body": "One process leaves the barrier and comes to the next one at once, while the others have not left yet."
         },
         {
-          "title": "Everyone gets stuck",
-          "body": "If $P_3$ has not yet passed line 4, it now sees $4\\ne3$ and spins forever. Otherwise $P_3$ reaches line 8 and resets process_arrived $=0$, erasing $P_1$'s arrival; in the second barrier the count reaches only 2, so all wait forever. Either way: **deadlock** with two invocations in immediate succession (B)."
+          "title": "Follow it",
+          "body": "All three have arrived: the counter is $3$. $P_1$ leaves and enters the next barrier: the counter becomes $4$. $P_3$, still waiting for \"$= 3$\", sees $4$ and waits for ever."
+        },
+        {
+          "title": "Or like this",
+          "body": "$P_3$ gets out and sets the counter to $0$. Then the new arrival of $P_1$ is lost, and the next barrier never reaches $3$."
+        },
+        {
+          "title": "Answer",
+          "body": "A deadlock with two barriers right after each other: option (B)."
         }
       ],
       "answer": {
@@ -5571,12 +5639,28 @@
       ],
       "steps": [
         {
-          "title": "Fix B",
-          "body": "Waiting at the start until process_arrived $=0$ means no process can increment process_arrived for the new barrier until the last leaver has executed lines 8–9. The two barrier instances can no longer overlap."
+          "title": "What must be prevented",
+          "body": "Nobody may enter the next barrier while others are still leaving the last one."
         },
         {
-          "title": "Why the others fail",
-          "body": "A: decrementing on exit makes process_arrived $=2$ while others may still be spinning on `!= 3` — they hang. C: disabling context switches while spinning at line 4 hangs a uniprocessor. D: a private process_left never reaches 3 across processes, so nothing is reset."
+          "title": "(B)",
+          "body": "At the entrance one waits until `process_arrived` is $0$ again. This happens only when the last one has left. Right."
+        },
+        {
+          "title": "(A)",
+          "body": "If each one lowers the counter on leaving, it falls to $2$ while others are still waiting for $3$. They hang."
+        },
+        {
+          "title": "(C)",
+          "body": "On one processor the waiting process would never let the others run."
+        },
+        {
+          "title": "(D)",
+          "body": "If each has its own `process_left`, it never reaches $3$, and nothing is set back."
+        },
+        {
+          "title": "Answer",
+          "body": "Option (B)."
         }
       ],
       "answer": {

@@ -1496,12 +1496,20 @@
       ],
       "steps": [
         {
-          "title": "Iteration",
-          "body": "$x_{n+1} = x_n - \\dfrac{f(x_n)}{f'(x_n)}$. Convergence (quadratic) is guaranteed only when $x_0$ is close enough to a simple root and $f'$ does not vanish nearby."
+          "title": "(A) Always?",
+          "body": "Take $f(x) = x^3 - 2x + 2$ and $x_0 = 0$. The next value is $1$, then $0$, then $1$, and so on without end. No."
         },
         {
-          "title": "Counter-examples",
-          "body": "- $f(x)=x^3-2x+2$ (a polynomial) with $x_0=0$: $f(0)=2$, $f'(0)=-2$, so $x_1 = 0-\\frac{2}{-2}=1$; $f(1)=1$, $f'(1)=1$, so $x_2 = 1-\\frac{1}{1}=0$ — it cycles $0,1,0,1,\\dots$ forever.\n- $f(x)=x^{1/3}$: $x_{n+1}=x_n-\\frac{x_n^{1/3}}{\\frac13 x_n^{-2/3}}=x_n-3x_n=-2x_n$, which diverges from every $x_0\\ne 0$.\n\nSo it does not always converge, being a polynomial is not enough, and the sign of $f(x_0)$ is irrelevant."
+          "title": "(B) Only for polynomials?",
+          "body": "The example is a polynomial and still fails. And for many other functions, such as $\\cos x - x$, it works well. No."
+        },
+        {
+          "title": "(C) Only if $f(x_0) < 0$?",
+          "body": "For $x^2 - 2$ it also works from $x_0 = 2$, where $f$ is positive. No."
+        },
+        {
+          "title": "Answer",
+          "body": "None of these: option (D). What matters is a starting value near the root, and $f' \\ne 0$ there."
         }
       ],
       "answer": {
@@ -1596,12 +1604,20 @@
       ],
       "steps": [
         {
-          "title": "Range queries",
-          "body": "In a B+ tree all keys are in the leaves, which are chained left-to-right. A range $[a,b]$ needs one root-to-leaf search for $a$ plus a sequential leaf scan. In a B-tree the keys are spread over internal nodes, so an in-order traversal up and down the tree is needed."
+          "title": "How they differ",
+          "body": "In a B$^+$ tree all keys are in the leaves, and the leaves are linked. In a B-tree the keys are spread over all levels."
         },
         {
-          "title": "Other claims",
-          "body": "Both structures are disk-oriented; either can serve as primary or secondary index; height grows as $\\Theta(\\log_m n)$ with the number of records $n$."
+          "title": "Range query",
+          "body": "In the B$^+$ tree: search the beginning once, then simply go along the leaves. In the B-tree one must go up and down again and again."
+        },
+        {
+          "title": "The others",
+          "body": "Both are used on disks (A) and for all kinds of indexes (C). The height grows with the number of records (D)."
+        },
+        {
+          "title": "Answer",
+          "body": "Option (B)."
         }
       ],
       "answer": {
@@ -1810,12 +1826,24 @@
       ],
       "steps": [
         {
-          "title": "Check each statement",
-          "body": "- (A) $L_1-L_2=L_1\\cap\\overline{L_2}$; $\\overline{L_2}$ is regular, so this is always context-free. The claim \"not context free\" is **false**.\n- (B) CFL $\\cap$ regular is CFL — **true**.\n- (C) CFLs are not closed under complement (the complement of $\\{ww\\}$ is a CFL but $\\{ww\\}$ is not), so \"$\\sim L_1$ is context free\" is **false** in general.\n- (D) Regular languages are closed under complement — **true**."
+          "title": "(A)",
+          "body": "$L_1 - L_2$ is $L_1$ together with the complement of $L_2$, which is regular. This is always context-free. The statement says \"not\", so it is **false**."
         },
         {
-          "title": "Pick the false ones",
-          "body": "The question asks which are **false**: (A) and (C)."
+          "title": "(B)",
+          "body": "Context-free together with regular stays context-free. True."
+        },
+        {
+          "title": "(C)",
+          "body": "Context-free languages are not closed under complement. As a general statement it is **false**."
+        },
+        {
+          "title": "(D)",
+          "body": "Exchange final and non-final states. True."
+        },
+        {
+          "title": "Answer",
+          "body": "The false ones are (A) and (C)."
         }
       ],
       "answer": {
@@ -1861,12 +1889,20 @@
       ],
       "steps": [
         {
-          "title": "Why",
-          "body": "If the language were Turing-complete, a program for terminates() would contradict the undecidability of halting. If every program in the language halts, terminates() is just \"return true\", which is programmable."
+          "title": "What the function terminates() needs",
+          "body": "If the language is as strong as a Turing machine, no program can test whether others halt. So we must leave out everything that could run without end. Then the answer is always \"yes\"."
         },
         {
-          "title": "Which constructs give unbounded computation",
-          "body": "- (v) arbitrary goto — backward jumps form unbounded loops.\n- (vii) recursive calls — unbounded recursion.\n- (viii) repeat loop — runs until a condition, unbounded.\n\nAssignment, if-then-else, forward goto, non-recursive calls and bounded for-loops (loop variable cannot be changed) always terminate."
+          "title": "Dangerous",
+          "body": "(v) jumping back, (vii) recursion, (viii) repeating until a condition holds. All of them may go on for ever."
+        },
+        {
+          "title": "Harmless",
+          "body": "Assignment, if-then-else, jumping forward, normal calls, and for loops whose number of rounds is fixed."
+        },
+        {
+          "title": "Answer",
+          "body": "(v), (vii), (viii): option (B)."
         }
       ],
       "answer": {
@@ -2009,12 +2045,20 @@
       ],
       "steps": [
         {
-          "title": "Keys",
-          "body": "$S^+ = \\{S,T,U,V\\}$ by following the cycle; likewise $T^+,U^+,V^+$. So $S$, $T$, $U$, $V$ are all keys."
+          "title": "Find the keys",
+          "body": "$S \\to T \\to U \\to V \\to S$ is a circle. From each attribute we reach all the others. So $S$, $T$, $U$ and $V$ are **all** keys."
         },
         {
-          "title": "Projected relations",
-          "body": "In any $R_i\\subseteq\\{S,T,U,V\\}$ every attribute still determines all of $R_i$ (through the cycle), so every attribute is a key there. No non-prime attribute exists, so there is no partial or transitive dependency of a non-prime attribute: each $R_i$ is in 3NF (indeed BCNF) and therefore also in 2NF."
+          "title": "After the split",
+          "body": "In each part every attribute still determines all others of this part, because we can go round the circle. So every attribute is a key there too."
+        },
+        {
+          "title": "Normal form",
+          "body": "If every attribute is a key, there is no non-prime attribute that could cause trouble. Each part is in 2NF, 3NF and even BCNF."
+        },
+        {
+          "title": "Answer",
+          "body": "Option (D). (C) is never possible: 3NF always includes 2NF."
         }
       ],
       "answer": {
@@ -2176,12 +2220,28 @@
       ],
       "steps": [
         {
-          "title": "Needed",
-          "body": "- Privileged vs user mode: otherwise any user program can execute I/O, halt, or reprogram the timer — no protection.\n- Address translation (at least base/limit relocation): otherwise a process can read or overwrite other processes and the kernel, and processes cannot be relocated in memory."
+          "title": "What must such a system do?",
+          "body": "It must protect the users from each other and itself from the users."
         },
         {
-          "title": "Not needed",
-          "body": "- DMA: the CPU can do programmed I/O, just slower.\n- Demand paging: many multi-user systems ran with swapping or plain segmentation."
+          "title": "Two modes (C)",
+          "body": "Without them every program could stop the machine or use the devices as it likes. Needed."
+        },
+        {
+          "title": "Address translation (A)",
+          "body": "Without it every program could read and change the memory of the others. Needed."
+        },
+        {
+          "title": "DMA (B)",
+          "body": "The processor can also move the data itself. This is slower, but it works."
+        },
+        {
+          "title": "Demand paging (D)",
+          "body": "Whole programs can be swapped in and out instead. Not needed."
+        },
+        {
+          "title": "Answer",
+          "body": "(A) and (C)."
         }
       ],
       "answer": {
@@ -2224,12 +2284,24 @@
       ],
       "steps": [
         {
-          "title": "Advantages",
-          "body": "- Each process has its own page table, so address spaces are protected from each other (B).\n- Only needed pages are resident, so a program larger than physical memory can run (D)."
+          "title": "(B)",
+          "body": "Each process has its own page table. So it cannot reach the memory of others. An advantage."
         },
         {
-          "title": "Not advantages",
-          "body": "- Access is *slower* on average (page-table/TLB lookup, page faults), so (A) is false.\n- Load-position-independent linking is provided by dynamic relocation in general (a base register does it too); it is not the characteristic advantage of virtual memory, and the accepted key lists only (B) and (D)."
+          "title": "(D)",
+          "body": "Only the pages in use must be in memory. So a program may be larger than the memory. An advantage."
+        },
+        {
+          "title": "(A)",
+          "body": "Each access needs a translation, and sometimes a page must be fetched. It is slower, not faster."
+        },
+        {
+          "title": "(C)",
+          "body": "A simple base register already makes this possible. So it is usually not counted as an advantage of virtual memory."
+        },
+        {
+          "title": "Answer",
+          "body": "(B) and (D). Some books also accept (C)."
         }
       ],
       "answer": {
@@ -3542,8 +3614,8 @@
       ],
       "steps": [
         {
-          "title": "Degrees",
-          "body": "deg A = 4, deg B = 3, deg C = 2, deg D = 4, deg E = 3, deg F = 4. Removing C's two edges, B–C and C–F, isolates C. So the min-cut is at most 2.",
+          "title": "Upper limit",
+          "body": "If we remove all edges at one vertex, it stands alone. C has the smallest degree, $2$ (edges B–C and C–F). So $2$ edges are enough.",
           "scene": {
             "tones": {
               "C": "warning"
@@ -3564,8 +3636,12 @@
           }
         },
         {
-          "title": "No bridge",
-          "body": "Every edge lies on a cycle. For example, B–C and C–F lie on B–C–F–A–B, A–E, E–F and D–E lie on A–E–F–A and A–E–D–A, and B–D and D–F lie on B–D–F–A–B. A graph where every edge lies on a cycle has no bridge, so no single edge is a cut.\n\nMin-cut cardinality = **2**."
+          "title": "Is one edge enough?",
+          "body": "Only if some edge lies on no circle. But every edge lies on one, for example on B–C–F–A–B, A–E–F–A, A–E–D–A or B–D–F–A–B. So after removing one edge everything is still connected."
+        },
+        {
+          "title": "Answer",
+          "body": "**2**."
         }
       ],
       "answer": {
@@ -4824,12 +4900,20 @@
       ],
       "steps": [
         {
-          "title": "Interleaving",
-          "body": "| # | Consumer | Producer | count |\n|---|---|---|---|\n| 1 | tests count = 0, decides to sleep; preempted before sleeping | | 0 |\n| 2 | | produces; count ≠ 1, places item | 0 |\n| 3 | | count := 1; wakeup(Consumer) — consumer not yet asleep, **wakeup lost** | 1 |\n| 4 | | produces next item; count = 1 → sleep | 1 |\n| 5 | resumes and executes sleep | | 1 |"
+          "title": "The weak point",
+          "body": "Testing `count` and going to sleep are **two** steps. Something can happen in between."
+        },
+        {
+          "title": "Such an order",
+          "body": "- The consumer sees count $= 0$ and wants to sleep, but is stopped just before\\n- The producer puts an item in, sets count $= 1$ and calls wakeup. Nobody is asleep yet, so the call is lost\\n- The producer makes the next item, sees count $= 1$ and sleeps\\n- The consumer goes on and sleeps too"
         },
         {
           "title": "Result",
-          "body": "The producer sleeps waiting for the consumer to empty the buffer, and the consumer sleeps waiting for a wakeup that already happened. Neither will ever wake the other, so both sleep forever."
+          "body": "Both sleep, and each waits for the other: **for ever**."
+        },
+        {
+          "title": "What helps",
+          "body": "A semaphore, because it remembers a wakeup that came too early."
         }
       ],
       "answer": {

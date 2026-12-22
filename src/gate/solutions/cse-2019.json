@@ -10,12 +10,16 @@
       ],
       "steps": [
         {
-          "title": "Find the subject",
-          "body": "The subject is **\"The expenditure\"** (singular; \"on the project\" is only a modifier). A singular subject in the simple present takes a verb ending in **-s**: so (A) \"break down\" and (B) \"break\" are out."
+          "title": "Singular or plural?",
+          "body": "The subject is \"the expenditure\", which is singular. So the verb needs an -s. (A) and (B) are out."
         },
         {
-          "title": "Pick the right meaning",
-          "body": "The sentence then lists the parts of the expenditure (equipment, salaries, contingency). \"To **break down**\" means *to divide into parts / itemise*. Plain \"breaks\" means *shatters*, which makes no sense. So the blank is **\"breaks down\"**."
+          "title": "Meaning",
+          "body": "The sentence lists the parts of a sum. \"To break down\" means to divide into parts. \"Breaks\" alone would mean that something goes to pieces."
+        },
+        {
+          "title": "Answer",
+          "body": "\"breaks down\", option (C)."
         }
       ],
       "answer": {
@@ -1095,12 +1099,24 @@
       ],
       "steps": [
         {
-          "title": "Statement I",
-          "body": "Any 2PL schedule is **conflict serializable** (order by lock points). *Strict* 2PL holds exclusive locks until commit/abort, so no transaction reads uncommitted data ⇒ schedules are strict ⇒ cascadeless ⇒ **recoverable**. **I is true.**"
+          "title": "I, serializable",
+          "body": "Every two-phase locking gives conflict serializable schedules."
         },
         {
-          "title": "Statement II",
-          "body": "With Thomas' write rule, an outdated write ($TS(T) < W\\text{-}TS(X)$) is ignored instead of aborting. E.g. with $TS(T_1) < TS(T_2)$, the schedule $R_1(X),\\ W_2(X),\\ W_1(X)$ is **not conflict serializable** ($T_1 \\to T_2$ via $R_1/W_2$ and $T_2 \\to T_1$ via $W_2/W_1$). Basic timestamp ordering would abort $T_1$, but Thomas' rule accepts it and simply drops the obsolete $W_1(X)$; the result is the same as the serial order $T_1, T_2$ — the standard example of a schedule the protocol admits that is view serializable but not conflict serializable. **II is true.**"
+          "title": "I, recoverable",
+          "body": "\"Strict\" means that write locks are kept until the commit. So nobody reads a value that is not committed. True."
+        },
+        {
+          "title": "II, the rule",
+          "body": "Thomas' write rule simply leaves out a write that comes too late, instead of restarting the transaction."
+        },
+        {
+          "title": "II, an example",
+          "body": "$T_1$ is older: $R_1(X), W_2(X), W_1(X)$. Between $T_1$ and $T_2$ there are conflicts in both directions, so it is not conflict serializable. The late $W_1$ is left out, and the result is the same as $T_1$, then $T_2$. True."
+        },
+        {
+          "title": "Answer",
+          "body": "Both: option (C)."
         }
       ],
       "answer": {
@@ -2179,12 +2195,24 @@
       ],
       "steps": [
         {
-          "title": "A, B, D are CFLs",
-          "body": "(A) even palindromes: $S \\to aSa \\mid bSb \\mid \\epsilon$.\n\n(B) $w\\,a^nb^n\\,w^R$: nested — $S \\to aSa \\mid bSb \\mid T,\\ T \\to aTb \\mid \\epsilon$.\n\n(D) union of $\\{a^nb^n\\}, \\{a^nb^{3n}\\}, \\{a^nb^{5n}\\}$, each context-free, and CFLs are closed under union."
+          "title": "What a stack can do",
+          "body": "It gives back the last thing first. So comparisons may lie **inside** each other, but they may not cross."
         },
         {
-          "title": "C is not",
-          "body": "In $w\\,a^n\\,w^R\\,b^n$ the block $a^n$ must be matched with $b^n$ **across** $w^R$, while $w$ must be matched with $w^R$ **across** $a^n$. These two dependencies cross, and a single stack can only check nested (LIFO) matchings: after pushing $w$ and then counting $a^n$, the PDA must pop $w$ before it can reach the $a$-count.\n\nA CFL pumping-lemma argument on a long witness (e.g. $w = (ab)^p$, $n = p$) makes this rigorous: a pump window of length $\\le p$ cannot change both crossing pairs consistently. So C is not context-free."
+          "title": "(A) and (B)",
+          "body": "$ww^R$ is one comparison around the middle. In $w a^n b^n w^R$ the pair $a^n b^n$ lies inside the pair $w$, $w^R$. Both context-free."
+        },
+        {
+          "title": "(D)",
+          "body": "Three simple languages, $b$ equal to $n$, $3n$ or $5n$, united. Context-free."
+        },
+        {
+          "title": "(C)",
+          "body": "In $w a^n w^R b^n$ the order is $w$, $a^n$, $w^R$, $b^n$. The pairs cross: to compare $w^R$ we would first have to throw away the count of $a^n$, but it is still needed. Not context-free."
+        },
+        {
+          "title": "Answer",
+          "body": "Option (C)."
         }
       ],
       "answer": {

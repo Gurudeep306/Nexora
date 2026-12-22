@@ -243,12 +243,20 @@
       ],
       "steps": [
         {
-          "title": "Read the rotated plates",
-          "body": "Each tilted plate in the options is an ordinary letter printed rotated by 180°; rotating it in its plane turns it upright. So the letter sets are:\n\n| Option | Letters with A, D |\n|---|---|\n| A | A, D, D, D, J |\n| B | A, D, R, A, R |\n| C | A, D, Z, E, D |\n| D | A, D, I, L, Y |"
+          "title": "What five letters need",
+          "body": "In a palindrome every letter has a partner. Only the one in the middle may be alone."
         },
         {
-          "title": "Palindrome test",
-          "body": "Allowed: at most one letter with an odd count.\n\n- A: D×3, A×1, J×1 → three odd counts ✗\n- B: R×2, A×2, D×1 → one odd count ✓ → **R A D A R**\n- C: D×2, A, Z, E → three odd ✗\n- D: all five distinct → five odd ✗"
+          "title": "Letters with A and D",
+          "body": "Turned plates are read the right way up:\\n- (A): A, D, D, D, J\\n- (B): A, D, R, A, R\\n- (C): A, D, Z, E, D\\n- (D): A, D, I, L, Y"
+        },
+        {
+          "title": "Look for pairs",
+          "body": "Only (B) has two pairs and one single letter: R, R, A, A and D."
+        },
+        {
+          "title": "Answer",
+          "body": "Option (B): **RADAR**."
         }
       ],
       "answer": {
@@ -564,12 +572,24 @@
       ],
       "steps": [
         {
-          "title": "Polynomial case",
-          "body": "Let $f(n)=a_dn^d+\\dots$ with $a_d>0$. Then $f(n^2)=a_dn^{2d}+\\dots$ and $f(n)^2=a_d^2n^{2d}+\\dots$, so $\\frac{f(n^2)}{f(n)^2}\\to\\frac{1}{a_d}$, a positive constant ⇒ $f(n^2)=\\Theta(f(n)^2)$."
+          "title": "(A)",
+          "body": "For $f(n) = n^d$ both sides are $n^{2d}$. Other polynomials differ only by a constant factor. True."
         },
         {
-          "title": "Counter-examples for the rest",
-          "body": "- $f(n)=n$: $f(n^2)=n^2$, $f(n)^2=n^2$ — not $o$ ⇒ (B) false.\n- $f(n)=2^n$: $f(n^2)=2^{n^2}$ vs $f(n)^2=2^{2n}$; $2^{n^2}\\ne O(2^{2n})$ ⇒ (C) false.\n- $f(n)=\\log n$: $f(n^2)=2\\log n$ vs $f(n)^2=\\log^2 n$; $2\\log n\\ne\\Omega(\\log^2n)$ ⇒ (D) false."
+          "title": "(B)",
+          "body": "For $f(n) = n$ both sides are $n^2$. Not smaller. False."
+        },
+        {
+          "title": "(C)",
+          "body": "For $f(n) = 2^n$ we compare $2^{n^2}$ with $2^{2n}$. The left side is much larger. False."
+        },
+        {
+          "title": "(D)",
+          "body": "For $f(n) = \\log n$ we compare $2\\log n$ with $(\\log n)^2$. The left side is smaller. False."
+        },
+        {
+          "title": "Answer",
+          "body": "Option (A)."
         }
       ],
       "answer": {
@@ -611,12 +631,20 @@
       ],
       "steps": [
         {
-          "title": "Loops at the start state",
-          "body": "Call the start state $s$, the upper accepting state $p$, the lower $q$.\n\n- $s\\xrightarrow{a}p$, loop $b$ at $p$, $p\\xrightarrow{b}s$: returns to $s$ on $ab^*b$.\n- $s\\xrightarrow{b}q$, loop $a$ at $q$, $q\\xrightarrow{a}s$: returns to $s$ on $ba^*a$.\n\nAll returns to $s$: $(ab^*b+ba^*a)^*$."
+          "title": "From the start back to the start",
+          "body": "With $a$ to the upper state, there any number of $b$, then with $b$ back: $ab^*b$. Below in the same way: $ba^*a$. This can be repeated: $(ab^*b + ba^*a)^*$."
         },
         {
-          "title": "Ending in an accepting state",
-          "body": "From $s$, finish in $p$ with $ab^*$ or in $q$ with $ba^*$. $s$ is not accepting, so $\\varepsilon$ is not in the language.\n\n$$L=(ab^*b+ba^*a)^*(ab^*+ba^*)$$\n\nThis is option (D) (the order inside the $+$ does not matter)."
+          "title": "The end",
+          "body": "We must stop in one of the two accepting states: $ab^*$ above or $ba^*$ below."
+        },
+        {
+          "title": "Together",
+          "body": "$(ba^*a + ab^*b)^*(ab^* + ba^*)$: option (D)."
+        },
+        {
+          "title": "The others",
+          "body": "(C) also contains the empty word, but the start state does not accept. (B) cannot mix the two kinds of circles."
         }
       ],
       "answer": {
@@ -662,12 +690,24 @@
       ],
       "steps": [
         {
-          "title": "LALR merging",
-          "body": "LALR(1) merges LR(1) states with the same core and unions their lookaheads. This never creates a shift-reduce conflict that LR(1) lacked, but it **can** create reduce-reduce conflicts ⇒ (A) false."
+          "title": "(A)",
+          "body": "LALR puts states of LR(1) together. This can make new reduce-reduce conflicts. False."
         },
         {
-          "title": "Other statements",
-          "body": "- Symbol table is used by parsing, semantic analysis, code generation… ⇒ (B) false.\n- Data-flow analysis serves optimization, not run-time memory management ⇒ (C) false.\n- Every deterministic CFL has an LR(1) grammar (Knuth), so LR(1) parsing suffices ⇒ (D) **true**."
+          "title": "(B)",
+          "body": "The symbol table is also used by the parser, the semantic analysis and the code generation. False."
+        },
+        {
+          "title": "(C)",
+          "body": "Data flow analysis serves optimization. The memory at run time does not need it. False."
+        },
+        {
+          "title": "(D)",
+          "body": "Every deterministic context-free language has an LR(1) grammar. True."
+        },
+        {
+          "title": "Answer",
+          "body": "Option (D)."
         }
       ],
       "answer": {
@@ -1561,12 +1601,24 @@
       ],
       "steps": [
         {
-          "title": "(A) and (B)",
-          "body": "(A): $xyxy = xxyy$; cancel $x$ on the left and $y$ on the right: $yx = xy$. True.\n\n(B): $x^2 = 1 \\Rightarrow x = x^{-1}$ for every $x$. Then $xy = (xy)^{-1} = y^{-1}x^{-1} = yx$. True."
+          "title": "(A)",
+          "body": "$xyxy = xxyy$. Take away $x$ on the left and $y$ on the right: $yx = xy$. True."
         },
         {
-          "title": "(C) and (D)",
-          "body": "(C): a group of order 2 is $\\{1, a\\}$ with $a^2 = 1$; any two elements commute. True.\n\n(D): a subgroup uses the same operation on a subset, so $xy = yx$ still holds — a subgroup of a commutative group **must** be commutative. False."
+          "title": "(B)",
+          "body": "$x^2 = 1$ means that each element is its own inverse. So $xy = (xy)^{-1} = y^{-1}x^{-1} = yx$. True."
+        },
+        {
+          "title": "(C)",
+          "body": "Only $1$ and $a$: they commute. True."
+        },
+        {
+          "title": "(D)",
+          "body": "A subgroup uses the same operation. If all of $G$ commutes, so does each part of it. False."
+        },
+        {
+          "title": "Answer",
+          "body": "(A), (B) and (C)."
         }
       ],
       "answer": {
@@ -1951,12 +2003,24 @@
       ],
       "steps": [
         {
-          "title": "Check A, B, D",
-          "body": "(A) True: a TLB is associative memory, compared in parallel with the page number.\n\n(B) True: a TLB hit means the page has a valid frame, i.e. it is resident in main memory; a cache miss is then served from that memory.\n\n(D) True: the colliding addresses sit at different positions in the hash chain, so their lookup times differ."
+          "title": "(A)",
+          "body": "The TLB compares all entries at the same time. True."
         },
         {
-          "title": "Check C",
-          "body": "An inverted page table has one entry per frame and is searched for (pid, page). The search stops at different positions for different addresses (or follows hash chains of different lengths), so access time is **not** always the same. (C) is FALSE."
+          "title": "(B)",
+          "body": "An entry in the TLB exists only for a page in main memory. So the word is there, even if the cache does not have it. True."
+        },
+        {
+          "title": "(D)",
+          "body": "Two addresses with the same hash value stand one behind the other in a chain. The second one is found later. True."
+        },
+        {
+          "title": "(C)",
+          "body": "In an inverted page table we must search, and sometimes it takes longer, sometimes shorter. So the time is **not** always the same. False."
+        },
+        {
+          "title": "Answer",
+          "body": "Option (C)."
         }
       ],
       "answer": {
@@ -2597,12 +2661,20 @@
       ],
       "steps": [
         {
-          "title": "A, B, C by Rice's theorem",
-          "body": "- (B) \"$L(M)$ is regular\" and (C) \"$L(M) = \\Sigma^*$\" are non-trivial properties of the language (some TMs have them, some do not), so by Rice's theorem they are **undecidable**.\n- (A) Equivalence $L(M_1) = L(M_2)$: fixing $M_2$ to accept $\\Sigma^*$ turns it into (C), so it is **undecidable** too (it is not even semi-decidable)."
+          "title": "(B) and (C)",
+          "body": "\"Is the language regular?\" and \"does it contain all words?\" are questions about the **language** of $M$. By Rice's theorem both are undecidable."
         },
         {
-          "title": "D is decidable",
-          "body": "In its first $1073$ steps the head can visit at most cells $0 \\dots 1073$, so whether $M$ runs more than $1073$ steps on $w$ depends only on the first $1074$ symbols of $w$.\n\nSo simulate $M$ for $1074$ steps on every string of length $\\le 1074$ (finitely many). $M$ takes more than $1073$ steps on every string iff it does on all of these. **Decidable.**\n\nUndecidable: **A, B, C**."
+          "title": "(A)",
+          "body": "Take for $M_2$ a machine that accepts everything. Then the question becomes (C). So it is undecidable too."
+        },
+        {
+          "title": "(D)",
+          "body": "A question about the number of **steps**. In $1073$ steps only the first letters can be seen, so finitely many words are enough to test. Decidable."
+        },
+        {
+          "title": "Answer",
+          "body": "(A), (B) and (C)."
         }
       ],
       "answer": {
@@ -2708,12 +2780,28 @@
       ],
       "steps": [
         {
-          "title": "Classify",
-          "body": "- $L_1 = \\{ww\\}$: not context-free (pumping lemma).\n- $L_2 = \\{a^nb^nc^m\\}$: DPDA pushes $a$'s, pops on $b$'s, then reads any $c$'s → **DCFL**.\n- $L_3 = \\{a^mb^nc^n\\}$: skip $a$'s, push $b$'s, pop on $c$'s → **DCFL**.\n- $L_2 \\cap L_3 = \\{a^nb^nc^n\\}$: not context-free.\n- $\\overline{L_1}$ (odd-length strings, or two halves differing somewhere) **is** context-free."
+          "title": "The languages",
+          "body": "- $L_1 = ww$: not context-free\\n- $L_2$: compare $a$ with $b$, then read $c$. Deterministic context-free\\n- $L_3$: pass over $a$, compare $b$ with $c$. Deterministic context-free\\n- $L_2 \\cap L_3 = a^n b^n c^n$: not context-free\\n- the complement of $L_1$: context-free, a machine can guess where the two halves differ"
         },
         {
-          "title": "Evaluate statements",
-          "body": "(A) true. (B) false — $L_2$ is context-free. (C) false — $L_2 \\cap L_3$ is not context-free. (D) false — $\\overline{L_1}$ is context-free.\n\nFALSE statements: **B, C, D**."
+          "title": "(A)",
+          "body": "True."
+        },
+        {
+          "title": "(B)",
+          "body": "$L_2$ is context-free. False."
+        },
+        {
+          "title": "(C)",
+          "body": "The intersection is not. False."
+        },
+        {
+          "title": "(D)",
+          "body": "The complement is context-free. False."
+        },
+        {
+          "title": "Answer",
+          "body": "The false ones are (B), (C) and (D)."
         }
       ],
       "answer": {
@@ -2938,12 +3026,24 @@
       ],
       "steps": [
         {
-          "title": "A is true",
-          "body": "$(A^2)_{ii} = \\sum_k A_{ik}A_{ki} = \\sum_k A_{ik}^2 = \\sum_k A_{ik} = \\deg(i)$ (entries are 0/1 and $A$ is symmetric)."
+          "title": "(A)",
+          "body": "$(A^2)_{ii}$ counts the ways from $i$ to a neighbour and back. There are as many as neighbours. True."
         },
         {
-          "title": "B, C, D are false",
-          "body": "- (B) Path $1-2-3$ ($n = 3$): $A^{2}$ counts walks of length exactly 2; there is none from 1 to 2, so $(A^2 + I_3)_{12} = 0$ although the graph is connected.\n- (C) Triangle plus an isolated vertex ($n = 4$): sum of entries $= 2 \\times 3 = 6 \\le 2(4-1) = 6$, yet it has a cycle.\n- (D) Two disjoint edges $1-2$, $3-4$: every row and column has a 1, but the graph is disconnected.\n\nOnly **A** holds."
+          "title": "(B)",
+          "body": "Path $1 - 2 - 3$, $n = 3$: $A^2$ counts only ways of length $2$. From $1$ to $2$ there is none, and $I$ does not help there. The entry is $0$. False."
+        },
+        {
+          "title": "(C)",
+          "body": "A triangle and a single vertex: the sum is $6 = 2(4 - 1)$, but there is a circle. False."
+        },
+        {
+          "title": "(D)",
+          "body": "Two separate edges: each row has a $1$, but the graph is not connected. False."
+        },
+        {
+          "title": "Answer",
+          "body": "Only (A)."
         }
       ],
       "answer": {
@@ -3329,12 +3429,20 @@
       ],
       "steps": [
         {
-          "title": "Ranges covered",
-          "body": "Masks: $255.255.252.0 = /22$ (4 values of the 3rd octet), $255.255.254.0 = /23$ (2 values).\n\n| Subnet | 3rd-octet range |\n|---|---|\n| 12.20.164.0/22 | 164–167 |\n| 12.20.166.0/23 | 166–167 (inside the first) |\n| 12.20.168.0/23 | 168–169 |\n| 12.20.170.0/23 | 170–171 |\n\nTogether: 164–171."
+          "title": "What does each line cover?",
+          "body": "Look at the third number:\\n- 12.20.164.0/22: $164$ to $167$\\n- 12.20.166.0/23: $166$ to $167$, already inside\\n- 12.20.168.0/23: $168$ to $169$\\n- 12.20.170.0/23: $170$ to $171$\\nTogether $164$ to $171$."
         },
         {
-          "title": "Aligned blocks",
-          "body": "$164 = 1010\\,0100_2$ and $168 = 1010\\,1000_2$ are both multiples of 4, so 12.20.164.0/22 (164–167) and 12.20.168.0/22 (168–171) are valid blocks and together cover exactly 164–171.\n\nA single /21 needs a multiple of 8: $164 = 8 \\cdot 20 + 4$, so \"12.20.164.0/21\" is really 160–167 and misses 168–171. A /20 (160–175) would also claim 172–175, which belong to the default route R3.\n\nAnswer: **B and D**."
+          "title": "Which blocks fit exactly?",
+          "body": "A /22 has $4$ numbers and begins at a multiple of $4$: $164$ to $167$ (B) and $168$ to $171$ (D). Together exactly right."
+        },
+        {
+          "title": "Why not one single block?",
+          "body": "A /21 begins at a multiple of $8$. $164$ is none, so (C) is really $160$ to $167$. (A) is $160$ to $175$, which is too much."
+        },
+        {
+          "title": "Answer",
+          "body": "(B) and (D)."
         }
       ],
       "answer": {
@@ -3415,12 +3523,24 @@
       ],
       "steps": [
         {
-          "title": "Converged state",
-          "body": "Before the failure: Q reaches R at cost 1 (direct); P reaches R at cost 2 via Q."
+          "title": "Before the failure",
+          "body": "Q reaches R directly with cost $1$. P reaches R through Q with cost $2$."
         },
         {
-          "title": "Race after the failure",
-          "body": "Q sets its distance to R to $\\infty$.\n\n- **Q updates first**: P learns R is unreachable; no loop.\n- **P updates first**: P says \"R at cost 2\"; Q adopts cost 3 via P, while P routes via Q — a routing loop, and the costs count up to infinity.\n\nEach router is equally likely to send first, so $P(\\text{loop}) = \\dfrac{1}{2} = $ **0.5**."
+          "title": "After the failure",
+          "body": "Q notices it. Now it matters who sends its table first."
+        },
+        {
+          "title": "Q first",
+          "body": "P learns that R cannot be reached any more. No loop."
+        },
+        {
+          "title": "P first",
+          "body": "P says \"I reach R with cost 2\". Q believes it and sends everything to P, and P sends it back to Q: a loop."
+        },
+        {
+          "title": "Answer",
+          "body": "Both cases are equally likely, so the probability is $0.5$."
         }
       ],
       "answer": {
@@ -3441,12 +3561,20 @@
       ],
       "steps": [
         {
-          "title": "Edges available",
-          "body": "$A[i][j] = 1$ for $j \\le i$: an edge $i \\to j$ exists whenever $i > j$ (self-loops $i \\to i$ are useless in a tree).\n\nIn a tree rooted at 5 every other vertex $v$ has exactly one incoming edge, from some $u > v$. Since parents are always larger, any choice of parents gives a tree with a path from 5 to every vertex."
+          "title": "Which edges are there?",
+          "body": "From every larger number to every smaller one. The loops cannot be used in a tree."
         },
         {
-          "title": "Count the choices",
-          "body": "| Vertex | Possible parents | Choices |\n|---|---|---|\n| 4 | 5 | 1 |\n| 3 | 4, 5 | 2 |\n| 2 | 3, 4, 5 | 3 |\n| 1 | 2, 3, 4, 5 | 4 |\n\nTotal $= 1 \\times 2 \\times 3 \\times 4 = $ **24**."
+          "title": "What a tree with root 5 needs",
+          "body": "Each other vertex gets exactly one edge coming in, always from a larger number. If we go backwards, the numbers grow, and so we always end at $5$. Every choice is a tree."
+        },
+        {
+          "title": "Count",
+          "body": "- vertex $4$: from $5$, $1$ way\\n- vertex $3$: from $4, 5$, $2$ ways\\n- vertex $2$: from $3, 4, 5$, $3$ ways\\n- vertex $1$: from $2, 3, 4, 5$, $4$ ways"
+        },
+        {
+          "title": "Answer",
+          "body": "$1 \\cdot 2 \\cdot 3 \\cdot 4 = 24$."
         }
       ],
       "answer": {

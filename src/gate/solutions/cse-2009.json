@@ -2785,12 +2785,20 @@
       ],
       "steps": [
         {
-          "title": "Why it exists",
-          "body": "A single-level table needs one entry for every virtual page, e.g. $2^{20}$ entries for a 32-bit space with 4 KB pages, even if most pages are unused. Splitting it lets unused inner tables be omitted."
+          "title": "One level",
+          "body": "The table needs an entry for **every** page of the address space, also for the unused ones. With $32$ bits and $4$ KB pages: $2^{20}$ entries for each process."
         },
         {
-          "title": "Check the others",
-          "body": "More levels mean more memory accesses per translation (slower, not faster), the TLB works with any page table format, and the page-fault count depends on frames and replacement policy, not on table structure."
+          "title": "Several levels",
+          "body": "If a large area is unused, its lower table is not made at all. This saves much memory."
+        },
+        {
+          "title": "The others",
+          "body": "Reading more tables makes it slower, not faster (A). The TLB does not ask for it (C). The number of page faults does not change (D)."
+        },
+        {
+          "title": "Answer",
+          "body": "Option (B)."
         }
       ],
       "answer": {

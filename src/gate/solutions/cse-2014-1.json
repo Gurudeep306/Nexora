@@ -1244,12 +1244,24 @@
       ],
       "steps": [
         {
-          "title": "Option (C) is regular",
-          "body": "\"Number of $b$'s is $3k+1$\" means #$b \\equiv 1 \\pmod 3$. A 3-state DFA tracks #$b \\bmod 3$ (self-loops on $a$) and accepts in state 1, e.g. $a^*b\\,a^*\\big(b\\,a^*b\\,a^*b\\,a^*\\big)^*$."
+          "title": "(C)",
+          "body": "We only need to know the number of $b$s modulo $3$. Three states are enough. Regular."
         },
         {
-          "title": "The others are not",
-          "body": "- $a^nb^n$: must remember $n$ — pumping inside the $a$ block breaks the balance.\n- $\\{a^p : p\\text{ prime}\\}$: unary regular languages have ultimately periodic lengths, primes are not.\n- $ww$: pumping $0^n1\\,0^n1$ in the first block destroys the copy."
+          "title": "(A)",
+          "body": "The number of $a$s must be remembered to compare it. Not regular."
+        },
+        {
+          "title": "(B)",
+          "body": "The gaps between prime numbers follow no fixed pattern. Not regular."
+        },
+        {
+          "title": "(D)",
+          "body": "The whole first half must be remembered. Not regular."
+        },
+        {
+          "title": "Answer",
+          "body": "Option (C)."
         }
       ],
       "answer": {
@@ -1499,12 +1511,24 @@
       ],
       "steps": [
         {
-          "title": "A, B, C are true",
-          "body": "- A basic block has one entry (its first instruction) and one exit (its last).\n- Available-expression analysis tells whether $e$ is already computed on every path — exactly what common subexpression elimination needs.\n- Live-variable analysis finds assignments whose value is never used — dead code."
+          "title": "(A)",
+          "body": "A basic block is entered only at the top and left only at the bottom. True."
         },
         {
-          "title": "D is false",
-          "body": "$x = 4*5 \\Rightarrow x = 20$ evaluates an expression whose operands are constants: **constant folding**, not CSE (CSE reuses an earlier computation of the same expression)."
+          "title": "(B)",
+          "body": "Available expressions tell which results are already there and can be used again. True."
+        },
+        {
+          "title": "(C)",
+          "body": "Live variables tell which values are still needed. If a value is not, its assignment is dead code. True."
+        },
+        {
+          "title": "(D)",
+          "body": "$4 * 5$ is replaced by $20$: this is **constant folding**. No expression appears twice here. False."
+        },
+        {
+          "title": "Answer",
+          "body": "Option (D)."
         }
       ],
       "answer": {
@@ -1734,12 +1758,24 @@
       ],
       "steps": [
         {
-          "title": "Check A–C",
-          "body": "- A: user threads are managed by a user-space library; the kernel schedules only the process. True.\n- B: in the many-to-one model a blocking system call blocks the whole process. True.\n- C: switching user threads needs no mode switch into the kernel, so it is faster. True."
+          "title": "(A)",
+          "body": "The kernel does not know the user level threads. A library takes care of them. True."
         },
         {
-          "title": "D is false",
-          "body": "Kernel-level threads of the same process share code, data and open files; only stack and registers are private. So \"cannot share the code segment\" is **false**."
+          "title": "(B)",
+          "body": "If one of them waits in the kernel, the kernel stops the whole process. True."
+        },
+        {
+          "title": "(C)",
+          "body": "Changing between them needs no visit to the kernel. So it is faster. True."
+        },
+        {
+          "title": "(D)",
+          "body": "Threads of one process always share code and data. Only the stack and the registers are their own. **False.**"
+        },
+        {
+          "title": "Answer",
+          "body": "Option (D)."
         }
       ],
       "answer": {
@@ -1886,12 +1922,20 @@
       ],
       "steps": [
         {
-          "title": "S1 and S3",
-          "body": "- S1: each LS router runs Dijkstra on the whole 500-node, 4000-link graph — more computation than DV's per-neighbour Bellman–Ford update. **True**.\n- S3: LS floods the change at once and every router recomputes, while DV propagates hop by hop and may count to infinity. LS converges faster. **True**."
+          "title": "S1",
+          "body": "With link state every router calculates all shortest paths in the whole network itself. This is more work. True."
         },
         {
-          "title": "S2 is false",
-          "body": "Split horizon stops only two-node loops; loops through three or more routers can still persist (count-to-infinity). LS routers all compute from the same map, so they do not form persistent loops. S2 has it backwards — **false**."
+          "title": "S3",
+          "body": "A change is told to all at once. With distance vector it goes only from neighbour to neighbour. So link state is ready sooner. True."
+        },
+        {
+          "title": "S2",
+          "body": "It is the other way round. With link state all have the same map, so there are no lasting loops. Split horizon stops loops only between two routers. False."
+        },
+        {
+          "title": "Answer",
+          "body": "Option (D)."
         }
       ],
       "answer": {
@@ -2257,12 +2301,20 @@
       ],
       "steps": [
         {
-          "title": "S1 is true",
-          "body": "For $R(A,B)$ the only possible non-trivial FDs are $A\\to B$ or $B\\to A$; in either case the left side is a key. So the table is in BCNF (hence 3NF, 2NF, 1NF)."
+          "title": "S1",
+          "body": "With two attributes only $A \\to B$ or $B \\to A$ is possible. In both cases the left side is a key. So the table is in BCNF, and then in all lower forms too. True."
         },
         {
-          "title": "S2 is false",
-          "body": "Under the proposed cover $\\{AB\\to C, D\\to E, E\\to C\\}$:\n$$AB^+ = \\{A,B,C\\} \\not\\ni E,$$ so $AB \\to E$ is lost — not equivalent. The real minimal cover drops the redundant $AB\\to C$ (it follows from $AB\\to E$, $E\\to C$): $\\{AB\\to E, D\\to E, E\\to C\\}$."
+          "title": "S2",
+          "body": "A cover must give back everything. Does it still give $AB \\to E$? From $AB$ we reach only $A, B, C$. $E$ is missing. False."
+        },
+        {
+          "title": "Answer",
+          "body": "Option (A)."
+        },
+        {
+          "title": "The right cover",
+          "body": "$AB \\to E$, $D \\to E$, $E \\to C$. Here $AB \\to C$ follows by itself."
         }
       ],
       "answer": {
@@ -2695,12 +2747,20 @@
       ],
       "steps": [
         {
-          "title": "The key theorem",
-          "body": "If $L$ and $\\overline{L}$ are both r.e., dovetail their two Turing machines: one of them must accept any input, so $L$ is decidable (recursive)."
+          "title": "The rule",
+          "body": "If $L$ and its complement are both r.e., run both machines side by side. One of them says yes at some time. So we always get an answer, and $L$ is recursive."
         },
         {
-          "title": "Apply it",
-          "body": "(C) claims both are r.e. but **not** recursive — this contradicts the theorem, so it is not viable. The other three cases all occur (D: any decidable language; B: the halting problem $H$ and $\\overline{H}$; A: e.g. $\\{\\langle M\\rangle : L(M)\\text{ is finite}\\}$ and its complement)."
+          "title": "Use it",
+          "body": "(C) says \"both r.e. but not recursive\". This contradicts the rule."
+        },
+        {
+          "title": "The others can happen",
+          "body": "(D): every regular language. (B): the halting problem and its complement. (A): for example \"the language of $M$ is finite\" and its complement."
+        },
+        {
+          "title": "Answer",
+          "body": "Option (C)."
         }
       ],
       "answer": {
@@ -3268,12 +3328,20 @@
       ],
       "steps": [
         {
-          "title": "Repeat accesses always hit",
-          "body": "When block $b$ is re-accessed, at most $k \\le A$ distinct blocks were used since its last access, so the intended reading is that the cache can hold $b$ together with all blocks used since — LRU then never evicts $b$ before its reuse. (Strictly, $A \\ge k+1$ ways guarantee this; the question's $A \\ge k$ intends the same \"the working set fits\" condition.)"
+          "title": "When a block is used again",
+          "body": "Since its last use at most $k$ other blocks were used. The cache has room for them ($A \\ge k$), so with LRU the block is still there. A hit."
         },
         {
-          "title": "Count misses",
-          "body": "Only compulsory (first) accesses miss: $n$ misses out of $N$ accesses. Miss ratio $= n/N$."
+          "title": "When do we miss?",
+          "body": "Only when a block is used for the first time. There are $n$ different blocks."
+        },
+        {
+          "title": "Miss ratio",
+          "body": "$\\frac nN$, option (A)."
+        },
+        {
+          "title": "Remark",
+          "body": "Strictly, the block itself needs a place too, so $A \\ge k + 1$ would be the exact condition. The question means that everything fits."
         }
       ],
       "answer": {
@@ -3659,12 +3727,24 @@
       ],
       "steps": [
         {
-          "title": "Test (3,3,3,1,0,0)",
-          "body": "Two vertices have degree 0, so the three degree-3 vertices can only use the other three non-isolated vertices. Each must be adjacent to the other two degree-3 vertices **and** the degree-1 vertex, giving that vertex degree 3, not 1. Havel–Hakimi: remove 3 → $(2,2,0,0,0)$ → remove 2 → $(1,-1,0,0)$, negative. **Not graphic.**"
+          "title": "Look at (C)",
+          "body": "Two vertices have degree $0$. Four are left: three with degree $3$ and one with degree $1$."
         },
         {
-          "title": "Others are graphic",
-          "body": "(A) three disjoint edges. (B) a 6-cycle. (D) Havel–Hakimi: $(3,2,1,1,1,0) \\to (1,0,0,1,0) = (1,1,0,0,0) \\to (0,0,0,0)$ ✓ — e.g. star centre $a$ joined to $b, c, d$, plus edge $b$–$e$."
+          "title": "Try it",
+          "body": "Each of the three needs $3$ neighbours, so it must be joined to **all** the others, also to the fourth. Then the fourth has degree $3$, not $1$. Impossible."
+        },
+        {
+          "title": "(A) and (B)",
+          "body": "Three separate edges, and a circle of six."
+        },
+        {
+          "title": "(D)",
+          "body": "$a$ is joined to $b, c, d$, and $b$ also to $e$: degrees $3, 2, 1, 1, 1, 0$."
+        },
+        {
+          "title": "Answer",
+          "body": "Option (C). The sum is even ($10$), but that alone is not enough."
         }
       ],
       "answer": {
@@ -3854,11 +3934,19 @@
       "steps": [
         {
           "title": "Inner query",
-          "body": "Joins employees with departments on dept-id, keeps location-id = 1700, groups by dept-id and returns $(\\text{dept-id}, \\max(\\text{hire-date}))$ for each such department."
+          "body": "For each department at the location $1700$ it gives a pair: the department and its latest hire date."
         },
         {
           "title": "Outer query",
-          "body": "The row-value comparison `(dept-id, hire-date) IN (...)` matches an employee only if both values equal one returned pair, i.e. the employee was hired on the latest date in a 1700-location department. It executes and gives the correct result."
+          "body": "It keeps the employees whose department **and** hire date together appear among these pairs. These are exactly the latest hires."
+        },
+        {
+          "title": "Is it allowed?",
+          "body": "Yes, comparing pairs with IN is permitted, and so is GROUP BY in a subquery."
+        },
+        {
+          "title": "Answer",
+          "body": "Option (B)."
         }
       ],
       "answer": {

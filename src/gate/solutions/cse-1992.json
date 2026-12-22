@@ -121,12 +121,20 @@
       ],
       "steps": [
         {
-          "title": "Where state is kept",
-          "body": "Many microprocessors (e.g. NMOS designs like the 8085) use dynamic circuits: internal registers and latches hold bits as charge on tiny gate/node capacitances instead of in static flip-flops."
+          "title": "Where the bits are kept",
+          "body": "Many of these processors use **dynamic** circuits. A bit is a small electric charge, not a switch that holds itself."
         },
         {
-          "title": "Why a lower limit",
-          "body": "That charge leaks through junctions in a few milliseconds or less. The clock periodically re-drives (refreshes) these nodes; if the clock is slower than the specified minimum, charge decays between edges and stored bits are lost."
+          "title": "The problem",
+          "body": "The charge leaks away in a short time. Each clock pulse refreshes it."
+        },
+        {
+          "title": "Answer",
+          "body": "**... they use dynamic circuits that store information as charge, and this charge is lost if the clock is too slow.**"
+        },
+        {
+          "title": "Remark",
+          "body": "A processor built only from static circuits can even be stopped completely."
         }
       ],
       "answer": {
@@ -1115,11 +1123,23 @@
       "steps": [
         {
           "title": "Same states",
-          "body": "LALR(1) states = LR(1) states merged by core = the LR(0) collection used by SLR(1). Same states and same transitions, so **shift** entries and the **goto** part are identical."
+          "body": "Both tables use the same states and the same arrows between them."
         },
         {
-          "title": "Different reduce look-aheads",
-          "body": "SLR puts reduce $A \\to \\alpha$ on every terminal in $\\text{FOLLOW}(A)$; LALR only on its look-ahead set, which is a subset of $\\text{FOLLOW}(A)$. So some reduce entries in SLR are blank (error) in LALR: **reduce** and **error** entries may differ."
+          "title": "(A) and (B)",
+          "body": "So the shift entries and the goto part are the same. (B) is true, (A) is false."
+        },
+        {
+          "title": "(C)",
+          "body": "SLR reduces for every sign in FOLLOW. LALR uses more exact lookaheads and reduces less often. So these entries may differ. True."
+        },
+        {
+          "title": "(D)",
+          "body": "Where LALR does not reduce, there is an error entry instead. So these may differ too. True."
+        },
+        {
+          "title": "Answer",
+          "body": "(B), (C) and (D)."
         }
       ],
       "answer": {
@@ -1344,12 +1364,24 @@
       ],
       "steps": [
         {
-          "title": "(a) and (b) are true",
-          "body": "- $(r^*)^* = r^*$: concatenating strings of $r^*$ gives a string of $r^*$.\n- $(r^*s^*)^* = (r+s)^*$: $r^*s^* \\supseteq \\{r, s\\}$, so its star contains every string over $r, s$; conversely every piece is in $(r+s)^*$."
+          "title": "(A)",
+          "body": "Repeating a repetition gives nothing new. True."
         },
         {
-          "title": "(c) and (d) are false",
-          "body": "Take $r = a$, $s = b$. The string $ab$ is in $(a+b)^*$ and in $a^*b^*$ but not in $a^* + b^*$, so (c) and (d) both fail. Also $ba \\in (a+b)^*$ but $ba \\notin a^*b^*$, which is why (b) needs the outer star."
+          "title": "(B)",
+          "body": "$r^* s^*$ contains $r$ alone and $s$ alone. Repeated, they give every mixture. True."
+        },
+        {
+          "title": "(C)",
+          "body": "The word $rs$ is on the left, but on the right there are only words of one kind. False."
+        },
+        {
+          "title": "(D)",
+          "body": "Again the word $rs$ is on the left and not on the right. False."
+        },
+        {
+          "title": "Answer",
+          "body": "(A) and (B)."
         }
       ],
       "answer": {
@@ -2920,12 +2952,20 @@
       ],
       "steps": [
         {
-          "title": "Lattice",
-          "body": "$\\{1,2,3,4,6,8,12,24\\}$ are exactly the divisors of 24. For divisors $a, b$ of 24, $\\gcd(a,b)$ and $\\operatorname{lcm}(a,b)$ also divide 24 (closure). Both are commutative, associative, idempotent and satisfy absorption ($\\operatorname{lcm}(a, \\gcd(a,b)) = a$), so $(D_{24}, \\operatorname{lcm}, \\gcd)$ is a **lattice** (join = lcm, meet = gcd under divisibility)."
+          "title": "The set",
+          "body": "These are all divisors of $24$. GCD and LCM of two divisors are divisors again."
         },
         {
-          "title": "Not a group, ring or field",
-          "body": "Identity for lcm is 1, but $\\operatorname{lcm}(2, x) = 1$ has no solution — no inverses, so not a group. A ring needs an abelian group under its first operation, so it is not a ring and hence not a field."
+          "title": "What a lattice needs",
+          "body": "Any two elements have a largest common lower bound (GCD) and a smallest common upper bound (LCM). This holds here."
+        },
+        {
+          "title": "Why not a group?",
+          "body": "For LCM the neutral element is $1$. But LCM$(2, x) = 1$ has no solution, so there is no inverse. Without a group there is no ring and no field either."
+        },
+        {
+          "title": "Answer",
+          "body": "**(iv) lattice.**"
         }
       ],
       "answer": {
@@ -3027,12 +3067,20 @@
       ],
       "steps": [
         {
-          "title": "Equivalence",
-          "body": "- Reflexive: $a - a = 0 = 0\\cdot n$.\n- Symmetric: $a - b = kn \\Rightarrow b - a = (-k)n$.\n- Transitive: $a - b = kn,\\ b - c = ln \\Rightarrow a - c = (k+l)n$."
+          "title": "Reflexive",
+          "body": "$a - a = 0 = 0 \\cdot n$."
+        },
+        {
+          "title": "Symmetric",
+          "body": "If $a - b = kn$, then $b - a = (-k)n$."
+        },
+        {
+          "title": "Transitive",
+          "body": "If $a - b = kn$ and $b - c = ln$, then $a - c = (k + l)n$. So $R$ is an equivalence relation."
         },
         {
           "title": "Classes for n = 5",
-          "body": "Every integer is $5k + r$ with $r \\in \\{0,1,2,3,4\\}$, and two integers are related iff they have the same $r$:\n$[r] = \\{\\ldots, r-10, r-5, r, r+5, r+10, \\ldots\\}$ for $r = 0,1,2,3,4$ — five classes, e.g. $[0] = \\{\\ldots,-5,0,5,10,\\ldots\\}$, $[1] = \\{\\ldots,-4,1,6,\\ldots\\}$."
+          "body": "Two numbers are related exactly when they leave the same rest modulo $5$. There are **five classes**:\\n- $[0] = \\{\\dots, -5, 0, 5, 10, \\dots\\}$\\n- $[1] = \\{\\dots, -4, 1, 6, 11, \\dots\\}$\\n- $[2] = \\{\\dots, -3, 2, 7, 12, \\dots\\}$\\n- $[3] = \\{\\dots, -2, 3, 8, 13, \\dots\\}$\\n- $[4] = \\{\\dots, -1, 4, 9, 14, \\dots\\}$"
         }
       ],
       "answer": {

@@ -677,12 +677,24 @@
       ],
       "steps": [
         {
-          "title": "Check each statement",
-          "body": "1. Kernel-thread switches need a trap into the kernel; user-level switches are just library calls → kernel switches are **slower**. **False.**\n2. The kernel sees one process; a blocking system call by one user thread blocks the whole process. **True.**\n3. The kernel schedules each kernel thread separately (even on different CPUs). **True.**\n4. The kernel is unaware of user-level threads — they are transparent to it. **True.**"
+          "title": "1",
+          "body": "Changing between kernel threads needs a visit to the kernel. This is slower, not faster. False."
         },
         {
-          "title": "Result",
-          "body": "True statements: 2, 3 and 4."
+          "title": "2",
+          "body": "The kernel sees only one process. If one user thread waits in the kernel, the whole process waits. True."
+        },
+        {
+          "title": "3",
+          "body": "The kernel knows each of its threads and schedules them one by one. True."
+        },
+        {
+          "title": "4",
+          "body": "\"Transparent\" means here: the kernel does not notice them. True."
+        },
+        {
+          "title": "Answer",
+          "body": "2, 3 and 4: option (A)."
         }
       ],
       "answer": {
@@ -777,12 +789,20 @@
       ],
       "steps": [
         {
-          "title": "Translate the constraint",
-          "body": "C is a foreign key referencing primary key D: for every tuple $t\\in r_1$ (with non-null C), $t.C\\in\\Pi_D(r_2)$. Hence $\\Pi_C(r_1)\\subseteq\\Pi_D(r_2)$."
+          "title": "What the foreign key promises",
+          "body": "Every value of C in $r_1$ also appears as D in $r_2$."
         },
         {
-          "title": "Evaluate the options",
-          "body": "$\\Pi_C(r_1)-\\Pi_D(r_2)$: subset minus superset $=\\varnothing$ always. The other expressions can be non-empty, e.g. $r_2=\\{(1,x),(2,y)\\}$, $r_1=\\{(a,b,1)\\}$: $\\Pi_D(r_2)-\\Pi_C(r_1)=\\{2\\}$, $\\Pi_D(r_1\\bowtie_{C\\ne D}r_2)=\\{2\\}$, $\\Pi_C(r_1\\bowtie_{C=D}r_2)=\\{1\\}$."
+          "title": "As sets",
+          "body": "$\\Pi_C(r_1)$ is a part of $\\Pi_D(r_2)$."
+        },
+        {
+          "title": "Part minus whole",
+          "body": "$\\Pi_C(r_1) - \\Pi_D(r_2)$ is always empty: option (B)."
+        },
+        {
+          "title": "The others",
+          "body": "(A) is the opposite: keys to which nobody refers. It need not be empty. (C) and (D) are joins and can have rows as well."
         }
       ],
       "answer": {
@@ -935,12 +955,20 @@
       ],
       "steps": [
         {
-          "title": "Check each statement",
-          "body": "A. Both forward selectively — a bridge filters by destination MAC, a router by destination IP: **true**.\nB. Reversed: a bridge uses **MAC**, a router uses **IP** addresses: **false**.\nC. A transparent bridge learns its forwarding table from the source MAC addresses of incoming frames (backward learning): **true**.\nD. Routers interconnect different networks, e.g. a LAN to a WAN: **true**."
+          "title": "A bridge",
+          "body": "It works in the data link layer. It looks at **MAC** addresses and learns from the frames that come in where each computer is."
+        },
+        {
+          "title": "A router",
+          "body": "It works in the network layer. It looks at **IP** addresses and can connect different networks, such as a LAN and a WAN."
+        },
+        {
+          "title": "Compare",
+          "body": "(B) has exchanged the two. (A), (C) and (D) are right."
         },
         {
           "title": "Answer",
-          "body": "The statement that is NOT true is B."
+          "body": "Option (B)."
         }
       ],
       "answer": {
@@ -1200,12 +1228,28 @@
       ],
       "steps": [
         {
-          "title": "Check each mode",
-          "body": "(i) **Absolute**: the instruction holds the final address; moving the program breaks it → unsuitable.\n(ii) **Based**: EA = base register + offset; relocating only needs a new base value → suitable.\n(iii) **Relative** (PC-relative): EA = PC + offset; the offset is unchanged wherever the code sits → suitable.\n(iv) **Indirect**: the pointer stored in memory is an absolute address that would also have to be patched → unsuitable."
+          "title": "Question",
+          "body": "Does the instruction still work when the program is moved while it runs?"
         },
         {
-          "title": "Result",
-          "body": "Suitable modes: (ii) and (iii)."
+          "title": "(i) Absolute",
+          "body": "The full address stands in the instruction. It becomes wrong. No."
+        },
+        {
+          "title": "(ii) Based",
+          "body": "Only the base register gets a new value. Yes."
+        },
+        {
+          "title": "(iii) Relative",
+          "body": "The distance to the present instruction stays the same. Yes."
+        },
+        {
+          "title": "(iv) Indirect",
+          "body": "The full address stands in memory. It becomes wrong as well. No."
+        },
+        {
+          "title": "Answer",
+          "body": "(ii) and (iii): option (C)."
         }
       ],
       "answer": {
@@ -1248,12 +1292,20 @@
       ],
       "steps": [
         {
-          "title": "Why there is a minimum",
-          "body": "If an instruction faults part-way, it is restarted. All pages it needs (the instruction itself, possibly spanning two pages, plus each operand, plus indirect pointers) must be resident at the same time, or it would fault forever."
+          "title": "Why there is a smallest number",
+          "body": "One instruction may need several pages at the same time: for itself and for each operand. If they do not all fit into memory, it can never be finished."
         },
         {
-          "title": "What fixes it",
-          "body": "That worst case depends on instruction length and the addressing modes allowed — i.e. the **ISA**. E.g. a memory-to-memory move with indirect operands can need 6 pages, while a load/store ISA needs fewer."
+          "title": "What decides it",
+          "body": "How long an instruction can be and how many operands in memory it can have. This is fixed by the instruction set."
+        },
+        {
+          "title": "The others",
+          "body": "The size of the memory decides the **largest** number, not the smallest."
+        },
+        {
+          "title": "Answer",
+          "body": "Option (A)."
         }
       ],
       "answer": {

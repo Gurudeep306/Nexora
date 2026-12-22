@@ -797,12 +797,16 @@
       ],
       "steps": [
         {
-          "title": "Key implication",
-          "body": "Suppose $L \\in \\text{NPC} \\cap \\text{P}$. Every $L' \\in \\text{NP}$ satisfies $L' \\le_p L$, and $L \\in \\text{P}$, so $L' \\in \\text{P}$. Hence $\\text{NP} \\subseteq \\text{P}$, i.e. P = NP — contradiction. Therefore $\\text{NPC} \\cap \\text{P} = \\emptyset$."
+          "title": "Suppose a problem is in both",
+          "body": "It is NP-complete, so every problem in NP can be reduced to it. It is in P, so all of them would be easy. Then P = NP, which is excluded."
         },
         {
-          "title": "Reject the rest",
-          "body": "P problems are in NP but (under P ≠ NP) not NP-complete, so NPC ≠ NP; NP-hard contains undecidable problems (e.g. halting) not in NP; P ∩ NPC is empty so P ≠ NPC."
+          "title": "So",
+          "body": "No problem is in both: option (B)."
+        },
+        {
+          "title": "The others",
+          "body": "(A): the problems in P belong to NP but are not NP-complete. (C): NP-hard also contains problems outside NP, such as the halting problem. (D) contradicts (B)."
         }
       ],
       "answer": {

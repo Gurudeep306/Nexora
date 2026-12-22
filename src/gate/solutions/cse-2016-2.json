@@ -1154,12 +1154,16 @@
       "given": "| Operation | Count | Cost each | Total |\n|---|---|---|---|\n| delete (pointer given) | $\\Theta(N)$ | $O(1)$ | $O(N)$ |\n| insert | $O(\\log N)$ | $O(N)$ | $O(N\\log N)$ |\n| find | $O(\\log N)$ | $O(N)$ | $O(N\\log N)$ |\n| decrease-key (pointer given) | $\\Theta(N)$ | $O(N)$ | $O(N^2)$ |",
       "steps": [
         {
-          "title": "Per-operation cost",
-          "body": "- **delete** with a pointer: relink prev/next, $O(1)$.\n- **insert** into a sorted list: walk to the position, $O(N)$ (no binary search on a list).\n- **find**: linear scan, $O(N)$.\n- **decrease-key** with a pointer: the key shrinks, so the node may have to move left past up to $N$ nodes to keep the list sorted, $O(N)$."
+          "title": "Cost of each operation",
+          "body": "- delete with a pointer: $O(1)$\\n- insert: look for the place, $O(N)$\\n- find: go through the list, $O(N)$\\n- decrease-key: the smaller key may have to move far to the left, $O(N)$"
         },
         {
-          "title": "Add up",
-          "body": "$$O(N)\\cdot 1+O(\\log N)\\cdot O(N)+O(\\log N)\\cdot O(N)+\\Theta(N)\\cdot O(N)=O(N)+O(N\\log N)+O(N^2)=O(N^2).$$ Option **(C)**."
+          "title": "Multiply by the number",
+          "body": "- delete: $N \\cdot 1 = N$\\n- insert and find: $\\log N \\cdot N$ each\\n- decrease-key: $N \\cdot N = N^2$"
+        },
+        {
+          "title": "Answer",
+          "body": "The largest counts: $O(N^2)$, option (C). A binary search does not help, because in a list we cannot jump to the middle."
         }
       ],
       "answer": {
@@ -1617,12 +1621,24 @@
       ],
       "steps": [
         {
-          "title": "Test each statement",
-          "body": "- (A) A station keeps sensing while sending — that is how it detects collisions. False.\n- (B) The jam signal tells all stations a collision occurred; padding is done by the PAD field. False.\n- (C) On detecting a collision the station aborts, sends a jam signal and backs off. False."
+          "title": "(A)",
+          "body": "A station goes on listening while it sends. This is how it notices a collision. False."
         },
         {
-          "title": "Check D",
-          "body": "(D) After the $n$-th collision a wait of $K\\cdot 51.2\\,\\mu s$ with $K\\in\\{0,\\dots,2^{\\min(n,10)}-1\\}$ is chosen at random; the growing range makes repeat collisions less likely. **True** → **(D)**."
+          "title": "(B)",
+          "body": "The jamming signal tells everybody that there was a collision. Filling up short frames is something else. False."
+        },
+        {
+          "title": "(C)",
+          "body": "It stops sending as soon as it notices the collision. False."
+        },
+        {
+          "title": "(D)",
+          "body": "After each collision the time is chosen by chance from a range twice as large. So the same collision becomes less likely. True."
+        },
+        {
+          "title": "Answer",
+          "body": "Option (D)."
         }
       ],
       "answer": {
@@ -2711,12 +2727,20 @@
       ],
       "steps": [
         {
-          "title": "Count calls on the worst path",
-          "body": "Every path starts with one call. Then:\n\n- left branch: 1 more call → 2 in total;\n- right branch: 2 calls, then either Return (3 total) or 1 call down and, at the last decision, either Return (4) or 1 more call (5).\n\nWorst case: $1 + 2 + 1 + 1 = 5$ calls on $n/2$."
+          "title": "Worst way through the chart",
+          "body": "Count the calls of $A(n/2)$ on the longest path: $1$ at the start, $2$ in the right branch, then $1$, and at the last decision $1$ more. Together $5$."
         },
         {
-          "title": "Solve the recurrence",
-          "body": "$$T(n) = 5\\,T(n/2) + O(1)$$\n\nWith $a = 5$, $b = 2$: $n^{\\log_2 5}$ dominates $O(1)$, so $T(n) = \\Theta(n^{\\log_2 5})$.\n\n$\\alpha = \\log_2 5 = \\dfrac{\\ln 5}{\\ln 2} = \\dfrac{1.6094}{0.6931} \\approx 2.32$."
+          "title": "Recurrence",
+          "body": "$T(n) = 5\\,T(n/2) + O(1)$."
+        },
+        {
+          "title": "Solve",
+          "body": "$n^{\\log_2 5}$ is much larger than the constant, so it decides: $\\alpha = \\log_2 5 = \\frac{1.6094}{0.6931} \\approx 2.32$."
+        },
+        {
+          "title": "Answer",
+          "body": "$2.32$. The left branch, with only $2$ calls, does not matter for the worst case."
         }
       ],
       "answer": {
@@ -2771,12 +2795,20 @@
       ],
       "steps": [
         {
-          "title": "Record every entry",
-          "body": "Scan all lists: for entry $[v]$ in the list of $u$, store a pointer to it in $T[u][v]$ (an $n \\times n$ table; memory is not a constraint, and it need not be initialised — or use a hash map / radix-bucket the $2m$ pairs). Cost $\\Theta(n + m)$."
+          "title": "First pass",
+          "body": "Go through all lists. For the entry $v$ in the list of $u$ write a pointer to it into a table at the place $(u, v)$. Memory does not matter here."
         },
         {
-          "title": "Link twins",
-          "body": "Scan again: for entry $[v]$ in list $u$, set its twin pointer to $T[v][u]$. Each lookup is $O(1)$, so this pass is $\\Theta(n + m)$. Every list must be visited at least once, so $\\Omega(n + m)$ is also a lower bound."
+          "title": "Second pass",
+          "body": "Go through all lists again. For the entry $v$ in the list of $u$ take the pointer at the place $(v, u)$: this is the twin."
+        },
+        {
+          "title": "Cost",
+          "body": "Each pass visits $n$ lists and $2m$ entries: $\\Theta(n + m)$. Faster is not possible, because every entry must get its pointer."
+        },
+        {
+          "title": "Answer",
+          "body": "Option (B). The table need not be cleared first, because only places that were written are read."
         }
       ],
       "answer": {
@@ -2879,12 +2911,20 @@
       ],
       "steps": [
         {
-          "title": "L1 is context-free",
-          "body": "Push a symbol for each $a$ and each $b$, then pop one per $c$; accept on empty stack. Grammar: $S \\to aSc \\mid aTc$, $T \\to bTc \\mid bc$ (gives $n, m \\ge 1$)."
+          "title": "L1",
+          "body": "Push one sign for each $a$ and each $b$. For each $c$ take one away. At the end the stack must be empty. Context-free."
         },
         {
-          "title": "L2 is not context-free",
-          "body": "Pump $s = a^p b^p c^{2p}$ with $s = uvwxy$, $|vwx| \\le p$, $|vx| \\ge 1$. The window $vwx$ touches at most two adjacent blocks, so pumping changes at most two of the three counts and breaks either $\\#a = \\#b$ or $\\#c = 2\\#a$ (or the $a^*b^*c^*$ order). Hence $L_2$ is not a CFL."
+          "title": "L2",
+          "body": "Here $a$ must also be compared with $b$, and then with $c$ once more. After the first comparison the stack is empty, and the number is lost. Not context-free."
+        },
+        {
+          "title": "Answer",
+          "body": "Option (B)."
+        },
+        {
+          "title": "Remark",
+          "body": "$L_2$ is the part of $L_1$ with $n = m$. A part of a context-free language can be harder than the whole."
         }
       ],
       "answer": {
@@ -2929,12 +2969,20 @@
       ],
       "steps": [
         {
-          "title": "L1 and L2 are decidable",
-          "body": "In 2016 steps M reads at most the first 2016 cells. So M's behaviour for 2016 steps on any input is identical to its behaviour on one of the finitely many strings of length ≤ 2016 (padded by blanks). Simulate M for 2016 steps on each of them:\n\n- $L_1$: accept if some run lasts ≥ 2016 steps.\n- $L_2$: accept if every run does.\n\nBoth simulations always halt, so $L_1$ and $L_2$ are recursive."
+          "title": "Why 2016 steps are harmless",
+          "body": "In $2016$ steps the machine sees at most $2016$ letters. So only words up to this length need to be tested, and there are finitely many."
         },
         {
-          "title": "L3 is undecidable",
-          "body": "“M accepts ε” is a non-trivial property of $L(M)$ (some TMs accept ε, some do not). By Rice's theorem $L_3$ is not recursive (it is r.e. only)."
+          "title": "L1 and L2",
+          "body": "Let $M$ run on each of these words for $2016$ steps. $L_1$: does it last that long on **some** word? $L_2$: on **all**? This always comes to an end. Recursive."
+        },
+        {
+          "title": "L3",
+          "body": "\"Does $M$ accept the empty word?\" is a question about the language of $M$. By Rice's theorem it is undecidable. Not recursive."
+        },
+        {
+          "title": "Answer",
+          "body": "Option (C)."
         }
       ],
       "answer": {
@@ -2979,12 +3027,28 @@
       ],
       "steps": [
         {
-          "title": "Direct left recursion",
-          "body": "(A) has $A \\to Aa$: the non-terminal $A$ is its own leftmost symbol — directly left-recursive."
+          "title": "What to look for",
+          "body": "A variable that can reach itself at the **left** end, directly or through others."
         },
         {
-          "title": "Indirect cycles",
-          "body": "- (B) $S \\to Ab \\mid Bb \\mid c$, $A \\to Bd \\mid \\varepsilon$, $B \\to e$: leftmost symbols lead $S \\to A \\to B \\to e$; no non-terminal can reach itself on the left. **Free of left recursion.**\n- (C) $S \\to Aa$, $A \\to Sc$: $S \\Rightarrow Aa \\Rightarrow Sca$ — indirect.\n- (D) $A \\to Bd$, $B \\to Ae$: $A \\Rightarrow Bd \\Rightarrow Aed$ — indirect."
+          "title": "(A)",
+          "body": "$A \\to Aa$: directly."
+        },
+        {
+          "title": "(C)",
+          "body": "$S \\to Aa$ and $A \\to Sc$: $S$ comes back to $S$."
+        },
+        {
+          "title": "(D)",
+          "body": "$A \\to Bd$ and $B \\to Ae$: $A$ comes back to $A$."
+        },
+        {
+          "title": "(B)",
+          "body": "$S$ leads to $A$ and $B$, $A$ leads to $B$, and $B$ only to $e$. Nothing comes back."
+        },
+        {
+          "title": "Answer",
+          "body": "Option (B)."
         }
       ],
       "answer": {
@@ -3029,12 +3093,20 @@
       ],
       "steps": [
         {
-          "title": "Grammar G1",
-          "body": "$D \\Rightarrow$ int $L$; $\\Rightarrow$ int id [ $E$ ; $\\Rightarrow$ int id [ num ] [ $E$ ; $\\Rightarrow$ int id [ num ] [ num ] ;\n\n$L \\to$ id [ $E$ supplies the first `[`, and each $E$ closes it with `num ]`, optionally opening the next with `[`. So G1 generates exactly id followed by one or more `[num]`."
+          "title": "G1",
+          "body": "$L$ writes `id [`. Then $E$ writes `num ]` and either ends or begins the next `[`. So: id and one or more `[num]`. For example `int id [ num ] [ num ] ;`."
         },
         {
-          "title": "Grammar G2",
-          "body": "$D \\Rightarrow$ int $L$; $\\Rightarrow$ int id $E$ ; $\\Rightarrow$ int id $E$ [ num ] ; $\\Rightarrow$ int id [ num ] [ num ] ;\n\n$E \\to E$ [num] $\\mid$ [num] is left-recursive but generates $([\\text{num}])^+$ — one or more dimensions."
+          "title": "G2",
+          "body": "$L$ writes `id`. $E$ writes `[num]` and can put more of them behind. Again one or more."
+        },
+        {
+          "title": "The least number",
+          "body": "In both grammars at least one `[num]` must come. This fits with \"at least one dimension\"."
+        },
+        {
+          "title": "Answer",
+          "body": "Both: option (A)."
         }
       ],
       "answer": {
@@ -3313,12 +3385,20 @@
       ],
       "steps": [
         {
-          "title": "No dirty reads",
-          "body": "Reads: $r_2(X)$ and $r_1(X)$ occur before any write on $X$; $r_2(Y)$, $r_1(Y)$ — nobody writes $Y$. No transaction reads uncommitted data, so the schedule is recoverable and cascadeless: aborting $T_1$ forces no other abort."
+          "title": "Does anyone read an uncommitted value?",
+          "body": "X is read twice, but both times **before** anybody writes it. Y is never written. So no."
         },
         {
-          "title": "Not strict",
-          "body": "$w_2(X)$ overwrites $X$ after $w_1(X)$ while $T_1$ is still active (it aborts only later). A strict schedule forbids reading **or writing** an item until the last writer commits/aborts, so $S$ is not strict."
+          "title": "What follows",
+          "body": "Nobody depends on the other. If $T_1$ aborts, $T_2$ need not abort too. There is no cascading abort, and the schedule is recoverable."
+        },
+        {
+          "title": "Strict?",
+          "body": "$w_2(X)$ writes over the value of $w_1(X)$ while $T_1$ is still running. This is not allowed in a strict schedule."
+        },
+        {
+          "title": "Answer",
+          "body": "Option (C)."
         }
       ],
       "answer": {

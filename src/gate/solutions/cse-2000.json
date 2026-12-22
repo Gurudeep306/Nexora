@@ -2073,12 +2073,24 @@
       ],
       "steps": [
         {
-          "title": "True statements",
-          "body": "**(A)** $e_{min}$ is the lightest edge across the cut around either endpoint ⇒ in every MST.\n\n**(B)** If $e_{max}$ lay on a cycle, the cycle property (it is the heaviest edge on that cycle) would exclude it. So if it is in an MST it is on no cycle, i.e. a bridge ⇒ removing it disconnects $G$.\n\n**(D)** Distinct weights ⇒ unique MST."
+          "title": "(A)",
+          "body": "The lightest edge is always taken first by Kruskal. True."
         },
         {
-          "title": "False statement",
-          "body": "If $e_{max}$ is a bridge (e.g. $G$ is itself a tree, or a pendant vertex hangs off $e_{max}$), every spanning tree contains it. So “No MST contains $e_{max}$” is **false**."
+          "title": "(D)",
+          "body": "With distinct weights there is only one minimum spanning tree. True."
+        },
+        {
+          "title": "(B)",
+          "body": "If the heaviest edge lay on a circle, it would never be used. So if it is in the tree, it is the only connection between two parts. True."
+        },
+        {
+          "title": "(C)",
+          "body": "Exactly this can happen: if $G$ is itself a tree, **all** its edges are in it, also the heaviest. False."
+        },
+        {
+          "title": "Answer",
+          "body": "Option (C)."
         }
       ],
       "answer": {
@@ -4709,12 +4721,20 @@
       ],
       "steps": [
         {
-          "title": "Use 0 as the \"empty\" marker",
-          "body": "f is initialised to 0 and every fib value is $\\ge 1$, so f[n] $\\ne 0$ exactly when fib(n) has already been stored."
+          "title": "Which value means \"not calculated yet\"?",
+          "body": "The array is full of $0$ at the start, and no result is ever $0$. So $0$ means \"empty\"."
         },
         {
-          "title": "Fill the boxes",
-          "body": "- Box (1): `f[n] != 0`\n- Box (2): `f[n]` (return the stored value)\n- Box (3): `f[n] = t` (store before returning)\n\n```c\nfib(n) {\n  if (n > M) error();\n  if (n == 0) return 1;\n  if (n == 1) return 1;\n  if (f[n] != 0)      /* (1) */\n    return f[n];      /* (2) */\n  t = fib(n-1) + fib(n-2);\n  f[n] = t;           /* (3) */\n  return t;\n}\n```"
+          "title": "The boxes",
+          "body": "(1): is something there? (2): give it back. (3): put the new result in."
+        },
+        {
+          "title": "Program",
+          "body": "```c\\nfib(n) {\\n    if (n > M) error();\\n    if (n == 0) return 1;\\n    if (n == 1) return 1;\\n    if (f[n] != 0)              /* (1) */\\n        return f[n];            /* (2) */\\n    t = fib(n-1) + fib(n-2);\\n    f[n] = t;                   /* (3) */\\n    return t;\\n}\\n```"
+        },
+        {
+          "title": "Answer",
+          "body": "**(1) f[n] != 0, (2) f[n], (3) f[n] = t.**"
         }
       ],
       "answer": {
@@ -4768,12 +4788,20 @@
       ],
       "steps": [
         {
-          "title": "Swaps = inversions",
-          "body": "Swapping adjacent out-of-order elements removes exactly one inversion, and no adjacent swap removes more than one. So min swaps = number of inversions."
+          "title": "What one swap can do",
+          "body": "Exchanging two neighbours puts exactly **one** pair into the right order. So we need as many swaps as there are pairs in the wrong order."
         },
         {
-          "title": "Maximise inversions",
-          "body": "Only pairs of different values can be inversions. The maximum is when every larger value precedes every smaller value (2s, then 1s, then 0s):\n\n$$\\underbrace{3\\cdot5}_{(2,1)} + \\underbrace{3\\cdot4}_{(2,0)} + \\underbrace{5\\cdot4}_{(1,0)} = 15 + 12 + 20 = 47$$"
+          "title": "Worst case",
+          "body": "All pairs of different values are wrong: first the $2$s, then the $1$s, then the $0$s."
+        },
+        {
+          "title": "Count",
+          "body": "- $2$ before $1$: $3 \\cdot 5 = 15$\\n- $2$ before $0$: $3 \\cdot 4 = 12$\\n- $1$ before $0$: $5 \\cdot 4 = 20$"
+        },
+        {
+          "title": "Answer",
+          "body": "$15 + 12 + 20 = 47$. Equal values never need a swap."
         }
       ],
       "answer": {
@@ -5491,12 +5519,20 @@
       ],
       "steps": [
         {
-          "title": "Ordinary splitting (scheme of (a))",
-          "body": "When the rightmost leaf overflows with $m+1$ keys it splits into $\\lfloor (m+1)/2 \\rfloor$ and $\\lceil (m+1)/2 \\rceil$. New keys are all larger, so the left leaf stays frozen at about $\\frac{m}{2}$ keys.\n\nAverage over a long sequence ≈ **m/2** keys per leaf (≈ 50 % full)."
+          "title": "What happens at a split",
+          "body": "The full leaf on the right end becomes two halves with about $m/2$ keys each."
         },
         {
-          "title": "For contrast: scheme (b)",
-          "body": "With shifting into the left sibling, a left leaf keeps receiving keys until it is full, so leaves end with ≈ **m** keys (≈ 100 % full) — the motivation for (b)."
+          "title": "Rising order",
+          "body": "All new keys are larger, so they go only into the right half. The left half never gets another key."
+        },
+        {
+          "title": "Answer",
+          "body": "On the average about **m/2** keys in each leaf: half full."
+        },
+        {
+          "title": "Compare",
+          "body": "With the method of part (b), where keys are moved into the left neighbour first, the leaves become almost full."
         }
       ],
       "answer": {
@@ -5550,12 +5586,20 @@
       ],
       "steps": [
         {
-          "title": "Pairs on the same account",
-          "body": "Use two aliases T1, T2 of transaction joined on `T1.acctno = T2.acctno` with `T2.date <= T1.date` (T2 = T1 itself is included)."
+          "title": "Use the table twice",
+          "body": "T1 and T2 are two names for the same table `transaction`."
         },
         {
-          "title": "The view",
-          "body": "```sql\nCREATE VIEW TP (acctno, date, amount) AS\n  SELECT T1.acctno, T1.date, T2.amount\n  FROM transaction T1, transaction T2\n  WHERE T1.acctno = T2.acctno\n    AND T2.date <= T1.date;\n```\nFor each transaction date T1.date, TP lists the amounts of all transactions on that account up to and including that date."
+          "title": "The conditions",
+          "body": "The same account, and T2 not later than T1."
+        },
+        {
+          "title": "View",
+          "body": "```sql\\nCREATE VIEW TP (acctno, date, amount) AS\\nSELECT T1.acctno, T1.date, T2.amount\\nFROM   transaction T1, transaction T2\\nWHERE  T1.acctno = T2.acctno\\nAND    T2.date <= T1.date;\\n```"
+        },
+        {
+          "title": "What it is good for",
+          "body": "For each day it lists all amounts up to that day. Their sum is the balance on this day, which part (b) needs."
         }
       ],
       "answer": {

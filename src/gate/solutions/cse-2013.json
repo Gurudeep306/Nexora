@@ -1108,12 +1108,20 @@
       ],
       "steps": [
         {
-          "title": "Dynamics",
-          "body": "All start at priority 0 at time 0. Whoever runs during an interval of length $T$ does not wait, so its priority stays behind; every other process's priority grows. At the next re-evaluation the process that has waited longest has the highest priority and is scheduled."
+          "title": "What happens",
+          "body": "All begin with the same priority. The one that runs does not wait, so its priority does not grow. All others grow."
         },
         {
-          "title": "Result",
-          "body": "Each process runs for $T$ units in turn and goes to the back of the \"waiting longest\" order — exactly round-robin with time quantum $T$."
+          "title": "After T",
+          "body": "The one that has waited longest is next. This is always the one that ran longest ago."
+        },
+        {
+          "title": "What we see",
+          "body": "Each gets $T$ in turn and then goes to the end: round robin with the time slice $T$."
+        },
+        {
+          "title": "Answer",
+          "body": "Option (B). The length of the jobs is never used, so (C) and (D) are out."
         }
       ],
       "answer": {
@@ -3694,12 +3702,20 @@
       ],
       "steps": [
         {
-          "title": "Chip arrangement",
-          "body": "Width: $16/8 = 2$ chips side by side. Depth: $16\\text{K}/1\\text{K} = 16$ rows. Total $16 \\times 2 = 32$ chips, and the address decoding must select one of **16 rows** (both chips in a row share the chip-select)."
+          "title": "Chips",
+          "body": "Two chips side by side give $16$ bits. $16$K words need $16$ such rows."
         },
         {
-          "title": "Build a 4×16 decoder",
-          "body": "Selecting 1 of 16 rows needs a $4\\times16$ decoder (4 high-order address bits). From $2\\times4$ decoders with enable:\n- 4 decoders on the leaves give $4\\times4 = 16$ outputs (driven by 2 address bits),\n- 1 decoder drives their 4 enable lines (other 2 address bits).\n\nTotal $= 4 + 1 = 5$."
+          "title": "What must be chosen",
+          "body": "One of $16$ rows. For this we need a $4 \\times 16$ decoder."
+        },
+        {
+          "title": "Build it from 2 × 4 decoders",
+          "body": "Four of them give the $16$ outputs. A fifth one decides which of the four is switched on."
+        },
+        {
+          "title": "Answer",
+          "body": "$4 + 1 = 5$, option (B)."
         }
       ],
       "answer": {

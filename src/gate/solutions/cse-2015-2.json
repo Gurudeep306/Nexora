@@ -11,11 +11,15 @@
       "steps": [
         {
           "title": "First blank",
-          "body": "\"We **completely forgot** our friend's birthday\" — the degree adverb sits before the main verb. \"Forgot completely\" followed directly by the object is awkward (the adverb would normally come after the object). So the first part is *completely forgot* → A or C."
+          "body": "The adverb stands before the verb: \"we **completely forgot** our friend's birthday\". So (A) or (C)."
         },
         {
           "title": "Second blank",
-          "body": "\"We **just don't know** how to make it up to him\" expresses helplessness (*just* = simply). \"We **don't just know** how…\" would mean \"we do not merely know how\", which makes no sense here. So the second part is *just don't know* → C."
+          "body": "\"We **just don't know**\" means: we really have no idea. \"We don't just know\" would mean: we know, and even more. That makes no sense here."
+        },
+        {
+          "title": "Answer",
+          "body": "Option (C)."
         }
       ],
       "answer": {
@@ -1577,12 +1581,24 @@
       ],
       "steps": [
         {
-          "title": "Counter-examples for A, B, D",
-          "body": "- (A) In a CFG a loop has a back edge: the successor of the loop-end block is the loop header, whose code appears **earlier**. False.\n- (B) The same back edge makes a **cycle** in the CFG. False.\n- (D) A CFG node is a basic block, which can contain **many** statements. False."
+          "title": "(A)",
+          "body": "In a control flow graph a loop goes back to code that stands **earlier**. False."
         },
         {
-          "title": "Check C",
-          "body": "An AST node for a call `f(a,b,c,...)` has as many children as arguments; a CFG node ending in a `switch` has as many successors as cases. Both are fixed only by the input program, so (C) is true."
+          "title": "(B)",
+          "body": "The same loop makes a cycle in the graph. False."
+        },
+        {
+          "title": "(D)",
+          "body": "One node of the control flow graph is a basic block, which may have many statements. False."
+        },
+        {
+          "title": "(C)",
+          "body": "A call with many arguments has many children in the AST. A switch with many cases has many successors in the CFG. It depends on the program. True."
+        },
+        {
+          "title": "Answer",
+          "body": "Option (C)."
         }
       ],
       "answer": {
@@ -3300,12 +3316,24 @@
       ],
       "steps": [
         {
-          "title": "Match each algorithm",
-          "body": "| Algorithm | Paradigm |\n|---|---|\n| 1. Dijkstra | iii. Greedy — always settle the vertex with the smallest tentative distance |\n| 2. Floyd–Warshall | ii. DP — $d_k(i,j) = \\min(d_{k-1}(i,j),\\ d_{k-1}(i,k)+d_{k-1}(k,j))$ |\n| 3. Binary search | i. Divide and conquer — recurse on one half |\n| 4. Backtracking | iv. DFS — extend a partial solution as deep as possible, undo on failure |"
+          "title": "1. Dijkstra",
+          "body": "It always takes the nearest vertex next: greedy, iii."
         },
         {
-          "title": "Pick the option",
-          "body": "1-iii, 2-ii, 3-i, 4-iv is option (C)."
+          "title": "2. Floyd-Warshall",
+          "body": "It builds on results with fewer intermediate vertices: dynamic programming, ii."
+        },
+        {
+          "title": "3. Binary search",
+          "body": "One half is thrown away each time: divide and conquer, i."
+        },
+        {
+          "title": "4. Backtracking",
+          "body": "It goes as deep as possible and comes back: depth-first search, iv."
+        },
+        {
+          "title": "Answer",
+          "body": "Option (C)."
         }
       ],
       "answer": {
@@ -3870,12 +3898,20 @@
       ],
       "steps": [
         {
-          "title": "Left recursion",
-          "body": "Elements `a[0..left_end-1]` are $\\le$ pivot and there are `left_end` of them. The $k$-th smallest is among them with the same rank: `kth_smallest(a, left_end, k)`."
+          "title": "Three cases",
+          "body": "After `partition` the pivot is at the place `left_end`. If `left_end + 1 == k`, it is the answer."
         },
         {
-          "title": "Right recursion",
-          "body": "The right part starts at `a + left_end + 1` and has $n - (\\text{left\\_end}+1)$ elements. The `left_end+1` elements before it are all smaller, so the rank becomes $k - \\text{left\\_end} - 1$:\n`kth_smallest(a+left_end+1, n-left_end-1, k-left_end-1)` → option (A)."
+          "title": "More on the left",
+          "body": "The $k$-th smallest lies in the left part, which begins at `a` and has `left_end` elements. Its number stays $k$: `(a, left_end, k)`."
+        },
+        {
+          "title": "Otherwise on the right",
+          "body": "This part begins **after** the pivot, at `a+left_end+1`, and has `n-left_end-1` elements. We have already passed `left_end+1` smaller ones: `(a+left_end+1, n-left_end-1, k-left_end-1)`."
+        },
+        {
+          "title": "Answer",
+          "body": "Option (A). (B) forgets to move the beginning of the array."
         }
       ],
       "answer": {

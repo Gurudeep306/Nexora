@@ -70,12 +70,20 @@
       ],
       "steps": [
         {
-          "title": "What an ADT is",
-          "body": "An ADT specifies a set of values together with the operations on them, independent of implementation (e.g. a Stack with push, pop, top). Users may manipulate the data **only through those operations**."
+          "title": "What an ADT says",
+          "body": "Which values there are, and which operations. Not how it is built inside."
         },
         {
-          "title": "Compare with the other notions",
-          "body": "An *abstract class* is an OOP language construct that cannot be instantiated; an ADT is a specification concept and its implementations are instantiated freely. So (a) and (b) are false, and hence (d) is false."
+          "title": "Example",
+          "body": "A stack: push, pop, top. Who uses it can do nothing else with the data."
+        },
+        {
+          "title": "Compare",
+          "body": "An abstract **class** is something in object-oriented languages from which no object can be made. An abstract data **type** can be used like any other type. So (A), (B) and with them (D) are wrong."
+        },
+        {
+          "title": "Answer",
+          "body": "Option (C)."
         }
       ],
       "answer": {
@@ -182,12 +190,20 @@
       ],
       "steps": [
         {
-          "title": "Essential features",
-          "body": "(i) Abstraction and encapsulation — objects bundle state with operations and hide the representation. (iv) Polymorphism in the presence of inheritance — a subclass object can be used where a superclass is expected, with dynamic binding. These two are required."
+          "title": "(i)",
+          "body": "Data and operations belong together, and the inside is hidden. This is the heart of objects. Essential."
         },
         {
-          "title": "Non-essential features",
-          "body": "(ii) Strict typing and (iii) type safety with a subtype rule are properties of *some* OO languages (Java, C++ partially) but not of all: Smalltalk, Python, Ruby are fully object-oriented yet dynamically typed. So they are not essential."
+          "title": "(iv)",
+          "body": "An object of a subclass can stand where the superclass is expected, and its own method is called. Essential."
+        },
+        {
+          "title": "(ii) and (iii)",
+          "body": "They speak about strict types. Smalltalk and Python are object-oriented without them. Not essential."
+        },
+        {
+          "title": "Answer",
+          "body": "(i) and (iv): option (B)."
         }
       ],
       "answer": {
@@ -1429,12 +1445,20 @@
       ],
       "steps": [
         {
-          "title": "Constraint",
-          "body": "With send window $W_s$ and receive window $W_r$, selective repeat needs $W_s + W_r \\le 2^n$, otherwise a retransmitted old frame can be mistaken for a new one. With $W_s = W_r = W$: $2W \\le 2^n \\Rightarrow W \\le 2^{n-1}$."
+          "title": "The danger",
+          "body": "All acknowledgements are lost. The sender sends the old frames again, but the receiver already waits for new ones. The numbers of old and new frames must not overlap."
+        },
+        {
+          "title": "Rule",
+          "body": "Window of the sender plus window of the receiver is at most $2^n$. Both are equal here, so each is at most $2^{n-1}$."
+        },
+        {
+          "title": "Answer",
+          "body": "Option (B)."
         },
         {
           "title": "Example",
-          "body": "$n = 3$: 8 sequence numbers, window $\\le 4$. With window 5, if all ACKs of frames 0–4 are lost, the receiver now expects 5,6,7,0,1 and would accept the retransmitted old frame 0 as new."
+          "body": "$n = 3$: $8$ numbers, window $4$. After the frames $0$ to $3$ the receiver waits for $4$ to $7$: no overlap. With window $5$ it would wait for $5, 6, 7, 0, 1$ and take the old $0$ for a new one."
         }
       ],
       "answer": {
@@ -2872,12 +2896,20 @@
       ],
       "steps": [
         {
-          "title": "Closure and associativity",
-          "body": "The product of two upper-triangular matrices is upper-triangular, with diagonal entries $a a', b b', c c'$, so $(aa')(bb')(cc') = (abc)(a'b'c') \\ne 0$. Matrix multiplication is associative."
+          "title": "Closed",
+          "body": "The product of two such matrices has zeros below the diagonal again. On the diagonal stand $aa'$, $bb'$, $cc'$, and their product is not $0$."
         },
         {
-          "title": "Identity and inverses",
-          "body": "$I_3$ is in $H$ ($a=b=c=1$, $d=e=f=0$). $\\det = abc \\ne 0$, so each matrix is invertible, and the inverse of an upper-triangular matrix is upper-triangular with diagonal $1/a, 1/b, 1/c$ (product $\\ne 0$). Hence $H$ is a group."
+          "title": "Associative and identity",
+          "body": "Matrix multiplication is associative, and $I$ belongs to $H$."
+        },
+        {
+          "title": "Inverse",
+          "body": "The determinant is $abc \\ne 0$, so there is an inverse. It is again of this form, with $\\frac1a, \\frac1b, \\frac1c$ on the diagonal."
+        },
+        {
+          "title": "Answer",
+          "body": "A group: option (A)."
         }
       ],
       "answer": {
@@ -3526,11 +3558,15 @@
       "steps": [
         {
           "title": "Finite automata",
-          "body": "Subset construction converts any NFA with $n$ states into a DFA with at most $2^n$ states accepting the same language, so $D_f = N_f$ (both = regular languages)."
+          "body": "Every NFA can be changed into a DFA. So $D_f = N_f$."
         },
         {
           "title": "Pushdown automata",
-          "body": "Every DPDA is an NPDA, so $D_p\\subseteq N_p$. The inclusion is strict: $L=\\{ww^R\\}$ is accepted by an NPDA that guesses the middle, but no DPDA accepts it (DCFLs are closed under complement while this language's behaviour needs guessing the midpoint). So $D_p\\subset N_p$."
+          "body": "$ww^R$ is accepted by a machine that guesses the middle. No deterministic one can do this. So $D_p$ is really smaller than $N_p$."
+        },
+        {
+          "title": "Answer",
+          "body": "Option (D)."
         }
       ],
       "answer": {

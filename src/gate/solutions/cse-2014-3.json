@@ -10,12 +10,20 @@
       ],
       "steps": [
         {
-          "title": "Check each underlined part",
-          "body": "- I \"While trying to collect\" — correct participial clause for an action in progress.\n- II \"from under the table\" — idiomatic double preposition, correct.\n- III \"fell down\" — simple past, correct.\n- IV \"was losing consciousness\" — past progressive describes an ongoing process, but the sentence narrates a completed event after the fall."
+          "title": "I, II, III",
+          "body": "\"While trying to collect\", \"from under the table\" and \"fell down\" are all correct."
         },
         {
-          "title": "Correct form",
-          "body": "Two completed past actions joined by \"and\" should both be simple past: \"Mr. X fell down **and lost consciousness**.\" So part IV is inappropriate."
+          "title": "IV",
+          "body": "He fell, and then he lost consciousness: two finished actions one after the other. So both need the simple past."
+        },
+        {
+          "title": "Correct sentence",
+          "body": "\"... Mr. X fell down and **lost** consciousness.\""
+        },
+        {
+          "title": "Answer",
+          "body": "Option (D)."
         }
       ],
       "answer": {
@@ -322,12 +330,24 @@
       ],
       "steps": [
         {
-          "title": "Test each statement",
-          "body": "- (i) Understanding changed because of evidence about a star's position, not that it generally changes with star positions — over-generalisation.\n- (ii) One shift happening at the start of the 20th century does not show shifts *usually* occur at century starts.\n- (iii) The passage says nothing about the importance of stars.\n- (iv) \"the clinching evidence was provided by experimental measurements\" — directly supported."
+          "title": "(i)",
+          "body": "The understanding changed because of a **measurement**, not because stars move. It does not follow."
         },
         {
-          "title": "Conclusion",
-          "body": "Only (iv) can be inferred → option D."
+          "title": "(ii)",
+          "body": "One example at the beginning of a century does not show that it is usually so. It does not follow."
+        },
+        {
+          "title": "(iii)",
+          "body": "The passage says nothing about how important stars are. It does not follow."
+        },
+        {
+          "title": "(iv)",
+          "body": "\"The clinching evidence was provided by experimental measurements.\" This is exactly what it says. It follows."
+        },
+        {
+          "title": "Answer",
+          "body": "Option (D)."
         }
       ],
       "answer": {
@@ -2425,12 +2445,20 @@
       "given": "Destination 131.23.151.76; second octet $23 = 00010111_2$.",
       "steps": [
         {
-          "title": "Compare the second octets",
-          "body": "| Prefix | 2nd octet | Bits compared | Match? |\n|---|---|---|---|\n| 131.16.0.0/12 | 00010000 | first 4: 0001 vs 0001 | yes |\n| 131.28.0.0/14 | 00011100 | first 6: 000111 vs 000101 | no |\n| 131.19.0.0/16 | 00010011 | all 8: 19 vs 23 | no |\n| 131.22.0.0/15 | 00010110 | first 7: 0001011 vs 0001011 | yes |"
+          "title": "What to compare",
+          "body": "Only the second number matters here: $23 = 00010111$."
         },
         {
-          "title": "Pick the longest",
-          "body": "Matching prefixes: /12 (interface 3) and /15 (interface 1). The longer one is /15, so the packet leaves on interface **1**."
+          "title": "Test each entry",
+          "body": "- /12, $16 = 0001\\,0000$: the first $4$ bits agree, yes\\n- /14, $28 = 000111\\,00$: the first $6$ bits do not agree\\n- /16, $19$: all $8$ bits must agree, no\\n- /15, $22 = 0001011\\,0$: the first $7$ bits agree, yes"
+        },
+        {
+          "title": "Longest prefix",
+          "body": "$/12$ and $/15$ fit. The longer one wins: $/15$."
+        },
+        {
+          "title": "Answer",
+          "body": "Interface $1$."
         }
       ],
       "answer": {
@@ -3016,12 +3044,24 @@
       ],
       "steps": [
         {
-          "title": "Decidable CFG problems",
-          "body": "- **Membership** $w \\in L(G)$: CYK algorithm, $O(|w|^3)$.\n- **Emptiness**: mark useful (generating) variables; $L(G)=\\emptyset$ iff $S$ is not generating.\n- **Finiteness**: convert to CNF, remove useless symbols, and check the variable-dependency graph for a cycle."
+          "title": "(B) Does a word belong to it?",
+          "body": "The CYK algorithm. Decidable."
         },
         {
-          "title": "Undecidable problem",
-          "body": "Given a PCP instance one can build a grammar $G$ that is ambiguous **iff** the PCP instance has a solution. Since PCP is undecidable, so is CFG ambiguity."
+          "title": "(C) Is the language empty?",
+          "body": "Mark the variables that can produce a word. Decidable."
+        },
+        {
+          "title": "(D) Is it finite?",
+          "body": "Look for a circle among the useful variables. Decidable."
+        },
+        {
+          "title": "(A) Is the grammar ambiguous?",
+          "body": "No algorithm can do this for all grammars. It is proved with Post's correspondence problem."
+        },
+        {
+          "title": "Answer",
+          "body": "Option (A)."
         }
       ],
       "answer": {
@@ -3837,12 +3877,20 @@
       ],
       "steps": [
         {
-          "title": "Statement I",
-          "body": "Trapezoidal error: exact − approx $=-\\dfrac{(b-a)h^2}{12}f''(\\xi)$. Here $f''(x)=2>0$, so exact − approx $\\le0$, i.e. the trapezoidal value is $\\ge$ exact. Geometrically: chords of a convex curve lie above it. **True.**"
+          "title": "I",
+          "body": "The trapezoidal rule uses straight lines between points of the curve. $x^2$ is open upwards, so these lines lie **above** the curve. The result is never too small. True."
         },
         {
-          "title": "Statement II",
-          "body": "Simpson error: $-\\dfrac{(b-a)h^4}{180}f^{(4)}(\\xi)$, and $f^{(4)}=0$ for $x^2$. So Simpson gives the exact value. Check with one panel: $\\frac{b-a}{6}\\big(a^2+4(\\tfrac{a+b}{2})^2+b^2\\big)=\\frac{b-a}{6}(2a^2+2ab+2b^2)=\\frac{b^3-a^3}{3}$. **True.**"
+          "title": "II",
+          "body": "Simpson's rule uses parabolas, and $x^2$ is a parabola itself. So the result is exact. True."
+        },
+        {
+          "title": "Answer",
+          "body": "Both: option (C)."
+        },
+        {
+          "title": "Check from 0 to 1",
+          "body": "Trapezoid: $\\frac12$, exact: $\\frac13$. Simpson: $\\frac16(0 + 4 \\cdot \\frac14 + 1) = \\frac13$."
         }
       ],
       "answer": {

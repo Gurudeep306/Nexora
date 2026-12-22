@@ -627,12 +627,24 @@
       ],
       "steps": [
         {
-          "title": "i and iv are false",
-          "body": "Stacks support LIFO, queues support FIFO. Statement i assigns FIFO to stacks and iv assigns LIFO to queues — both swapped, both false."
+          "title": "(i)",
+          "body": "A stack gives back the **last** one first. First-in-first-out belongs to queues. False."
         },
         {
-          "title": "ii and iii are true",
-          "body": "ii: insertion/deletion in a linked list is $O(1)$ once the position is known, vs $O(n)$ shifting in an array (the intended answer for \"almost all basic operations\").\n\niii: with a linear array and front/rear indices, freed slots at the front are never reused (or elements must be shifted); a circular array wraps around and reuses them."
+          "title": "(iv)",
+          "body": "A queue gives back the **first** one first. False."
+        },
+        {
+          "title": "(ii)",
+          "body": "In a linked list we only change pointers. In an array many elements must be moved. True."
+        },
+        {
+          "title": "(iii)",
+          "body": "In a linear array the free places at the front are lost. A circular array uses them again. True."
+        },
+        {
+          "title": "Answer",
+          "body": "(ii) and (iii): option (A)."
         }
       ],
       "optionAnalysis": [
@@ -1938,12 +1950,24 @@
       ],
       "steps": [
         {
-          "title": "Strings fail inverses",
-          "body": "Concatenation is closed and associative and $\\varepsilon$ is the identity, but for $w=a$ no string $v$ gives $av=\\varepsilon$. So $(\\Sigma^*,\\cdot)$ is only a **monoid**, not a group: C is false."
+          "title": "(C)",
+          "body": "Joining words is associative, and the empty word is the neutral element. But there is no inverse: nothing can be added to $a$ to get the empty word. No group, so (C) is false."
         },
         {
-          "title": "The others hold",
-          "body": "A: bijections on a finite set form the symmetric group. B: $\\mathbb{Z}_p^*$ is a group because every non-zero residue has an inverse mod prime $p$. D: the one-step subgroup test $a,b\\in s\\Rightarrow a*b^{-1}\\in s$ for non-empty $s$ is a standard theorem."
+          "title": "(A)",
+          "body": "Bijections can be put one after the other and turned back. A group."
+        },
+        {
+          "title": "(B)",
+          "body": "Modulo a prime every number from $1$ to $p - 1$ has an inverse. A group."
+        },
+        {
+          "title": "(D)",
+          "body": "This is the well-known test for a subgroup. True."
+        },
+        {
+          "title": "Answer",
+          "body": "Option (C)."
         }
       ],
       "answer": {
@@ -2955,12 +2979,24 @@
       ],
       "steps": [
         {
-          "title": "Match",
-          "body": "| Item | Used by |\n|---|---|\n| Activation record | Subroutine call (3) — created on each call |\n| Location counter | Assembler (4) — tracks the address of the next instruction |\n| Reference counts | Garbage collection (2) — free an object when its count is 0 |\n| Address relocation | Linking loader (1) — adjusts addresses when loading |"
+          "title": "A. Activation record",
+          "body": "It is made at each call of a subroutine: 3."
         },
         {
-          "title": "Code",
-          "body": "Reading the pairs in order gives A-3, B-4, C-2, D-1, which is option D."
+          "title": "B. Location counter",
+          "body": "The assembler uses it to know the address of the next instruction: 4."
+        },
+        {
+          "title": "C. Reference counts",
+          "body": "They say how many pointers show to an object. With $0$ it can be thrown away: garbage collection, 2."
+        },
+        {
+          "title": "D. Address relocation",
+          "body": "The linking loader adjusts the addresses: 1."
+        },
+        {
+          "title": "Answer",
+          "body": "A–3, B–4, C–2, D–1: option (D)."
         }
       ],
       "answer": {

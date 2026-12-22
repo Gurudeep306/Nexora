@@ -337,12 +337,28 @@
       ],
       "steps": [
         {
-          "title": "What would contradict it",
-          "body": "The conclusion assumes the doubled count comes from **more local mosquito bites**. Any statement that explains the rise *without* more local mosquitoes weakens it: imported cases, better reporting, better diagnosis."
+          "title": "What the conclusion assumes",
+          "body": "There are more cases because there are more **mosquitoes here**. Every other explanation for the rise speaks against it."
         },
         {
-          "title": "Test each option",
-          "body": "(A) infections caught abroad: alternative cause.  \n(B) better reporting: alternative cause.  \n(C) better diagnostic test: alternative cause.  \n(D) malaria, also spread by mosquitoes, has also risen: **consistent with more mosquitoes**, so it does not contradict the conclusion."
+          "title": "(A)",
+          "body": "They were infected in other countries. Another explanation."
+        },
+        {
+          "title": "(B)",
+          "body": "More cases are only reported. Another explanation."
+        },
+        {
+          "title": "(C)",
+          "body": "A better test finds more cases. Another explanation."
+        },
+        {
+          "title": "(D)",
+          "body": "Malaria, which also comes from mosquitoes, has risen too. This fits with more mosquitoes."
+        },
+        {
+          "title": "Answer",
+          "body": "Option (D)."
         }
       ],
       "answer": {
@@ -1456,12 +1472,24 @@
       ],
       "steps": [
         {
-          "title": "Valid directions",
-          "body": "If $B$ is recursive (or r.e.), decide (or semi-decide) $A$ by computing $f(w)$ and running $B$'s machine: (A) and (C) are true. Contrapositive of (A): $A$ undecidable $\\Rightarrow$ $B$ undecidable, so (B) is true."
+          "title": "Reading $A \\le_m B$",
+          "body": "$B$ is at least as hard as $A$."
         },
         {
-          "title": "The invalid direction",
-          "body": "(D) says \"B not r.e. $\\Rightarrow$ A not r.e.\" — hardness flowing **down**. Counter-example: a decidable $A$ can reduce to $\\overline{HALT}$, which is not r.e. E.g. $A=\\{0\\}$ reduces to $\\overline{HALT}$ by mapping $0$ to a fixed non-halting instance. So (D) is FALSE."
+          "title": "(A) and (C)",
+          "body": "If the harder one is recursive or r.e., so is the easier one. True."
+        },
+        {
+          "title": "(B)",
+          "body": "If the easier one is undecidable, so is the harder one. True."
+        },
+        {
+          "title": "(D)",
+          "body": "If the **harder** one is not r.e., this says nothing about the easier one. For example, $A = \\{0\\}$ can be reduced to the complement of the halting problem. False."
+        },
+        {
+          "title": "Answer",
+          "body": "Option (D)."
         }
       ],
       "answer": {
@@ -1616,12 +1644,24 @@
       ],
       "steps": [
         {
-          "title": "Validation techniques",
-          "body": "Standard requirements validation techniques are requirements reviews, **prototyping** (users try an executable model to check the requirements) and test-case generation. So (C) is true."
+          "title": "(C)",
+          "body": "With a prototype the users can try out whether the requirements are what they need. This is validation. True."
         },
         {
-          "title": "Reject the others",
-          "body": "An SRS describes what the system should do, not how it is implemented; perfect consistency and completeness are rarely achieved in practice; a requirements review looks for errors in the requirements, not in the design."
+          "title": "(A)",
+          "body": "The document says **what** the system should do, not how. False."
+        },
+        {
+          "title": "(B)",
+          "body": "Complete and without contradictions: a goal which large projects almost never reach. False."
+        },
+        {
+          "title": "(D)",
+          "body": "The review looks for mistakes in the requirements, not in the design. False."
+        },
+        {
+          "title": "Answer",
+          "body": "Option (C)."
         }
       ],
       "answer": {
@@ -1868,12 +1908,24 @@
       ],
       "steps": [
         {
-          "title": "Count IP routers on the path",
-          "body": "Squares in the figure are routers: 1 at the edge of L1, 2 inside ISP1, 2 inside ISP2 (the last one attaches to L2). Total **5** routers. The triangle devices in L1 and the token ring in L2 work at the data-link layer and leave TTL unchanged."
+          "title": "Who changes the TTL?",
+          "body": "Every router lowers it by $1$. Switches and bridges inside a LAN do not."
         },
         {
-          "title": "Apply the decrements",
-          "body": "Each router decrements TTL by 1: $32-5=27$ on the frame delivered over L2. Following the official GATE key, the receiving IP layer at R is also counted as a network-layer hop that decrements TTL once more: $27-1=26$."
+          "title": "Count the routers",
+          "body": "One at the edge of L1, two in ISP1 and two in ISP2: $5$. So $32 - 5 = 27$."
+        },
+        {
+          "title": "The last step",
+          "body": "The official answer also counts the receiver R itself, which works on the packet in the network layer: $27 - 1 = 26$."
+        },
+        {
+          "title": "Answer",
+          "body": "$26$."
+        },
+        {
+          "title": "Remark",
+          "body": "In real networks the receiver normally does not lower the TTL. For this exam question the official value is $26$."
         }
       ],
       "answer": {
@@ -3678,12 +3730,20 @@
       ],
       "steps": [
         {
-          "title": "j ≠ 50",
-          "body": "\\`i\\` is initialised once to 50 and never changed. If $j\\ne 50$, \\`i == j\\` is false and the function returns 0 without printing."
+          "title": "j is not 50",
+          "body": "The condition is false, and the function returns $0$ without printing."
         },
         {
           "title": "j = 50",
-          "body": "\\`i == j\\` holds, it prints \"something\" and calls \\`f(i)\\` $=$ \\`f(50)\\`, which again finds \\`i == 50\\`, prints and calls \\`f(50)\\` … The \\`return 0\\` is never reached; every call adds a frame until the runtime stack is exhausted (or loops forever if the compiler turns it into a tail call)."
+          "body": "It prints and calls `f(50)`. There `i` is still $50$, so the same happens again and again."
+        },
+        {
+          "title": "Does it end?",
+          "body": "Never. `return 0` is not reached, and each call takes more of the stack."
+        },
+        {
+          "title": "Answer",
+          "body": "Option (D)."
         }
       ],
       "answer": {

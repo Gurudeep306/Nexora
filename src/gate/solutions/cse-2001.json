@@ -506,12 +506,20 @@
       ],
       "steps": [
         {
-          "title": "Calls without SP",
-          "body": "A call can save the return address in a register (link register) or memory. To nest calls, software pushes that saved address onto a stack kept in memory, using any general-purpose register (or memory word) as the stack pointer — as on MIPS, which has no dedicated SP register."
+          "title": "Is the register necessary?",
+          "body": "No. A stack is only an area in memory. Any other register, or even a place in memory, can hold the address of its top."
         },
         {
-          "title": "Interrupts too",
-          "body": "An interrupt can save the PC in a fixed location or shadow register, and the handler then moves it onto the software stack. So arbitrary nesting of calls and interrupts is still possible."
+          "title": "Calls inside calls",
+          "body": "The program itself puts the return address on this stack. MIPS works like this."
+        },
+        {
+          "title": "Interrupts",
+          "body": "The hardware puts the PC in a fixed place. The interrupt routine then saves it on the stack itself."
+        },
+        {
+          "title": "Answer",
+          "body": "Everything is still possible: option (D)."
         }
       ],
       "answer": {
@@ -4245,8 +4253,8 @@
       ],
       "steps": [
         {
-          "title": "Forwarding paths",
-          "body": "- I1→I2 (r2): I1 result ready end of cycle 3, I2 EX in cycle 4 → EX/MEM → EX forward.\n- I1→I3 (r2): I3 EX in cycle 5 (and it needs the store data only in MEM, cycle 6) → MEM/WB → EX forward.\n- I2→I4 (r4): I2 result end of cycle 4, I4 EX in cycle 6 → MEM/WB → EX forward.",
+          "title": "Which values are passed on?",
+          "body": "- I2 needs r2 from I1, one instruction later\\n- I3 needs r2 from I1, two instructions later\\n- I4 needs r4 from I2, two instructions later",
           "scene": {
             "forwards": [
               {
@@ -4284,8 +4292,16 @@
           }
         },
         {
-          "title": "Verdict",
-          "body": "No instruction is a load, so no value is produced later than the end of EX; all hazards are removed by forwarding with zero stalls. **Yes.**"
+          "title": "When are they ready?",
+          "body": "All are results of the ALU, ready at the end of EX. The next instruction needs them at the beginning of its own EX, which comes right after. So forwarding is always in time."
+        },
+        {
+          "title": "What would be different",
+          "body": "Only a load gives its value later, after MEM. There is none that is used at once."
+        },
+        {
+          "title": "Answer",
+          "body": "**Yes**, forwarding removes all the hazards, without any waiting."
         }
       ],
       "answer": {
@@ -5486,12 +5502,20 @@
       ],
       "steps": [
         {
-          "title": "Interleaving",
-          "body": "| Step | Statement | R1 | R2 |\n|---|---|---|---|\n| 1 | S1 (R1 free) | free | free |\n| 2 | S2 | busy (P1) | free |\n| 3 | Q1 (R2 free) | busy | free |\n| 4 | Q2 | busy | busy (P2) |\n| 5 | S3: R2 busy, spin | busy | busy |\n| 6 | Q3: R1 busy, spin | busy | busy |"
+          "title": "What to look for",
+          "body": "Each process takes one resource and then waits for the other: P1 takes R1 first, P2 takes R2 first."
+        },
+        {
+          "title": "Such an order",
+          "body": "- S1, S2: P1 has R1\\n- Q1, Q2: P2 has R2\\n- S3: P1 waits for R2\\n- Q3: P2 waits for R1"
         },
         {
           "title": "Why it never ends",
-          "body": "P1 frees R1 only at S6, after it gets R2; P2 frees R2 only at Q6, after it gets R1. Each waits for the other: circular wait, so neither progresses."
+          "body": "P1 gives R1 back only after it has used both, and so does P2 with R2. Each waits for the other."
+        },
+        {
+          "title": "Answer",
+          "body": "**Yes**, a deadlock is possible. If both took R1 first, it could not happen."
         }
       ],
       "answer": {

@@ -1071,12 +1071,24 @@
       ],
       "steps": [
         {
-          "title": "True statements",
-          "body": "(A) Kernel-thread switches need a mode switch into the kernel, so they are slower than user-thread switches.\n\n(B) User threads are managed entirely by a library — no hardware support needed.\n\n(C) The kernel can place kernel threads of one process on different CPUs."
+          "title": "(A)",
+          "body": "Kernel threads need a visit to the kernel at each change, which takes longer. True."
         },
         {
-          "title": "False statement",
-          "body": "(D) A kernel thread blocking (e.g. on I/O) blocks only itself; the kernel schedules the other threads. It is **user-level** threads (many-to-one) where one block stalls all."
+          "title": "(B)",
+          "body": "User threads are managed by a library alone. True."
+        },
+        {
+          "title": "(C)",
+          "body": "The kernel knows its threads and can give them different processors. True."
+        },
+        {
+          "title": "(D)",
+          "body": "If one kernel thread waits, the kernel lets the others go on. **False.** This happens only with user threads."
+        },
+        {
+          "title": "Answer",
+          "body": "Option (D)."
         }
       ],
       "answer": {
@@ -1549,12 +1561,20 @@
       ],
       "steps": [
         {
-          "title": "Refinement relations",
-          "body": "$\\pi_i$ refines $\\pi_j$ if every block of $\\pi_i$ lies inside a block of $\\pi_j$.\n\n- $\\pi_4$ (all singletons) refines every partition.\n- Every partition refines $\\pi_1=\\{abcd\\}$.\n- $\\pi_2=\\{ab,cd\\}$ vs $\\pi_3=\\{abc,d\\}$: block $cd$ is not inside $abc$ or $d$, and block $abc$ is not inside $ab$ or $cd$ — **incomparable**."
+          "title": "What refining means",
+          "body": "Every block of the finer partition lies completely inside a block of the coarser one."
         },
         {
-          "title": "Hasse diagram",
-          "body": "Bottom $\\pi_4$, top $\\pi_1$, and $\\pi_2,\\pi_3$ incomparable in the middle: a **diamond**."
+          "title": "The two ends",
+          "body": "$\\pi_4$ has only single elements, so it refines all. $\\pi_1$ has one block, so all refine it."
+        },
+        {
+          "title": "π2 and π3",
+          "body": "$cd$ does not fit into $abc$ or $d$, and $abc$ does not fit into $ab$ or $cd$. They cannot be compared."
+        },
+        {
+          "title": "Answer",
+          "body": "$\\pi_4$ at the bottom, $\\pi_1$ at the top, $\\pi_2$ and $\\pi_3$ side by side: the diamond, option (C)."
         }
       ],
       "answer": {
@@ -3247,12 +3267,24 @@
       ],
       "steps": [
         {
-          "title": "Check (A), (B), (C)",
-          "body": "- (A) For any MST $T\\not\\ni e$, the cycle in $T+e$ has an edge $f$ with $w(f)\\ge w$; $T+e-f$ weighs $\\le w(T)$, so it is an MST containing $e$. **True.**\n- (B) If $e\\notin T$, every edge $f$ on the cycle of $T+e$ has $w(f)\\le w(e)=w$ (otherwise swapping $f$ out would lower the cost), and $w(f)\\ge w$ because $w$ is the minimum. So all equal $w$. **True.**\n- (C) If an MST $T$ had no edge of weight $w$, then $T+e-f$ for a cycle edge $f$ with $w(f)>w$ would be lighter — contradiction. **True.**"
+          "title": "(A)",
+          "body": "If a tree does not contain $e$, put it in and take out another edge of the circle. The tree does not become heavier. True."
         },
         {
-          "title": "Counter-example to (D)",
-          "body": "Triangle $u,v,x$ with all three edges of weight $1$ and $e=(u,v)$. The spanning tree $\\{(u,x),(x,v)\\}$ has weight $1+1=2$, the minimum possible, so it is an MST that does **not** contain $e$. Hence (D) is false."
+          "title": "(B)",
+          "body": "On this circle no edge can be heavier than $e$, because otherwise we could improve the tree. And none is lighter, since $w$ is the minimum. So all have the weight $w$. True."
+        },
+        {
+          "title": "(C)",
+          "body": "Without any edge of weight $w$ we could improve the tree with $e$. True."
+        },
+        {
+          "title": "(D)",
+          "body": "A triangle with three equal edges: we can leave out any of them, also $e$. False."
+        },
+        {
+          "title": "Answer",
+          "body": "Option (D). \"Every\" would be right only if $e$ were the **only** edge with weight $w$."
         }
       ],
       "animation": {
@@ -3505,12 +3537,20 @@
       ],
       "steps": [
         {
-          "title": "P is false",
-          "body": "The right-linear grammar $S\\to aS\\mid a$ generates $a^+$. Both alternatives of $S$ start with $a$, so $\\text{FIRST}(aS)\\cap\\text{FIRST}(a)=\\{a\\}$ and $M[S,a]$ has two entries — not LL(1). (Any ambiguous regular grammar, e.g. $S\\to aS\\mid aS\\mid a$, also fails.)"
+          "title": "P",
+          "body": "Take $S \\to aS \\mid a$. Both begin with $a$, so with one letter of lookahead we cannot choose. It is regular, but not LL(1). False."
         },
         {
-          "title": "Q is true",
-          "body": "Every regular set is accepted by a DFA, hence by a DPDA, so it is a DCFL. Every DCFL has an LR(1) grammar (Knuth). Concretely, the grammar from a DFA with rules $A\\to aB$ and $A\\to\\varepsilon$ for final states is LL(1), hence also LR(1)."
+          "title": "Q",
+          "body": "A regular set has a DFA. Make a grammar from it: $A \\to aB$ for each arrow and $A \\to \\varepsilon$ for each final state. The next letter always decides. So it is LL(1) and also LR(1). True."
+        },
+        {
+          "title": "Answer",
+          "body": "Option (C)."
+        },
+        {
+          "title": "Note the words",
+          "body": "P speaks of every **grammar**, Q only asks that there is **some** grammar for the set."
         }
       ],
       "answer": {
@@ -3807,12 +3847,20 @@
       ],
       "steps": [
         {
-          "title": "P is true",
-          "body": "For the reference string $1,2,3,4,1,2,5,1,2,3,4,5$, FIFO gives $9$ faults with 3 frames but $10$ faults with 4 frames — more frames, more faults (Belady's anomaly)."
+          "title": "P",
+          "body": "With FIFO and the pages $1,2,3,4,1,2,5,1,2,3,4,5$ there are $9$ faults with $3$ frames, but $10$ with $4$. This is Belady's anomaly. True."
         },
         {
-          "title": "Q is true but not the reason",
-          "body": "Some programs (e.g. random or large-stride access) show little locality, so Q is true. But the anomaly occurs because FIFO is **not a stack algorithm**: the set of pages in memory with $k$ frames need not be a subset of the set with $k+1$ frames. LRU/OPT never show it, regardless of locality. So Q does not explain P."
+          "title": "Q",
+          "body": "A program that jumps about in memory has no locality. Such programs exist. True."
+        },
+        {
+          "title": "Is Q the reason for P?",
+          "body": "No. The reason is FIFO itself: it throws out the oldest page, even if it is used all the time. LRU never shows the anomaly, whatever the program does."
+        },
+        {
+          "title": "Answer",
+          "body": "Option (B)."
         }
       ],
       "animation": {
@@ -4230,12 +4278,24 @@
       ],
       "steps": [
         {
-          "title": "(A), (B), (C) are true",
-          "body": "- (A) With attributes $\\{A,B\\}$ the only possible non-trivial FDs are $A\\to B$ or $B\\to A$, and then the left side is a key. So BCNF.\n- (B) 2NF forbids a non-prime attribute depending on a *proper part* of a key; single-attribute keys have no proper part, so 2NF holds.\n- (C) 3NF allows $X\\to A$ when $A$ is prime. Example $R(A,B,C)$ with $AB\\to C$, $C\\to B$: keys $AB, AC$; $AB\\to C\\to B$ makes prime $B$ transitively dependent, yet $R$ is in 3NF."
+          "title": "(A)",
+          "body": "With two attributes the left side of each nontrivial dependency is a key. True."
         },
         {
-          "title": "(D) is false",
-          "body": "A transitive dependency key $\\to X\\to A$ with $X\\not\\to$ key needs the FD $X\\to A$ where $X$ is not a superkey — BCNF forbids exactly that. So no attribute can be transitively dependent on a key in a BCNF relation."
+          "title": "(B)",
+          "body": "If each key has one attribute only, nothing can depend on a **part** of it. So 2NF. True."
+        },
+        {
+          "title": "(C)",
+          "body": "$AB \\to C$ and $C \\to B$: the prime attribute $B$ depends on the key $AB$ through $C$. The relation is in 3NF. True."
+        },
+        {
+          "title": "(D)",
+          "body": "For this we need $X \\to A$ where $X$ is no superkey. BCNF forbids exactly that, also for prime attributes. False."
+        },
+        {
+          "title": "Answer",
+          "body": "Option (D)."
         }
       ],
       "answer": {
@@ -4336,8 +4396,12 @@
       ],
       "steps": [
         {
-          "title": "S1 conflicts",
-          "body": "$S_1: r_1(X)\\,r_1(Y)\\,r_2(X)\\,r_2(Y)\\,w_2(Y)\\,w_1(X)$\n- $r_1(Y)$ before $w_2(Y)$ → $T_1\\to T_2$.\n- $r_2(X)$ before $w_1(X)$ → $T_2\\to T_1$.\n\nCycle $T_1\\to T_2\\to T_1$: **not** conflict serializable.",
+          "title": "What to do",
+          "body": "For two operations on the same item, by different transactions, at least one a write: draw an arrow from the earlier to the later. A circle means \"not conflict serializable\"."
+        },
+        {
+          "title": "S1",
+          "body": "$r_1(Y)$ before $w_2(Y)$: $T_1 \\to T_2$. And $r_2(X)$ before $w_1(X)$: $T_2 \\to T_1$. A circle, so no.",
           "scene": {
             "edgeTones": {
               "T1>T2": "error",
@@ -4347,8 +4411,8 @@
           }
         },
         {
-          "title": "S2 conflicts",
-          "body": "$S_2: r_1(X)\\,r_2(X)\\,r_2(Y)\\,w_2(Y)\\,r_1(Y)\\,w_1(X)$\n- $r_2(X)$ before $w_1(X)$ → $T_2\\to T_1$.\n- $w_2(Y)$ before $r_1(Y)$ → $T_2\\to T_1$.\n- $r_1(X)$, $r_2(X)$ — read/read, no conflict.\n\nOnly edges $T_2\\to T_1$: acyclic, equivalent to serial $T_2,T_1$.",
+          "title": "S2",
+          "body": "$r_2(X)$ before $w_1(X)$: $T_2 \\to T_1$. And $w_2(Y)$ before $r_1(Y)$: $T_2 \\to T_1$. No circle, so yes: first $T_2$, then $T_1$.",
           "scene": {
             "kind": "graph",
             "directed": true,
@@ -4377,6 +4441,10 @@
             },
             "caption": "S2: acyclic → serial order T2, T1"
           }
+        },
+        {
+          "title": "Answer",
+          "body": "Option (C)."
         }
       ],
       "animation": {
@@ -4900,12 +4968,20 @@
       ],
       "steps": [
         {
-          "title": "Instruction addresses",
-          "body": "1 word $=32$ bits $=4$ bytes.\n\n| Instruction | Words | Bytes | Address |\n|---|---|---|---|\n| MOV R1,(3000) | 2 | 8 | 1000–1007 |\n| MOV R2,(R3) | 1 | 4 | 1008–1011 |\n| ADD R2,R1 | 1 | 4 | 1012–1015 |\n| MOV (R3),R2 | 1 | 4 | 1016–1019 |\n| INC R3 | 1 | 4 | 1020–1023 |\n| DEC R1 | 1 | 4 | 1024–1027 |"
+          "title": "Size of a word",
+          "body": "$32$ bits, that is $4$ bytes. The memory counts bytes."
         },
         {
-          "title": "Return address",
-          "body": "The CPU finishes `INC R3` before acknowledging the interrupt; PC then points to the next instruction, `DEC R1` at **1024**, which is pushed."
+          "title": "Addresses",
+          "body": "- MOV R1,(3000): $2$ words, $1000$ to $1007$\\n- MOV R2,(R3): $1008$\\n- ADD R2,R1: $1012$\\n- MOV (R3),R2: $1016$\\n- INC R3: $1020$\\n- DEC R1: $1024$"
+        },
+        {
+          "title": "What is saved",
+          "body": "The instruction INC R3 is finished first. Then the address of the **next** instruction is saved."
+        },
+        {
+          "title": "Answer",
+          "body": "$1024$, option (C)."
         }
       ],
       "answer": {

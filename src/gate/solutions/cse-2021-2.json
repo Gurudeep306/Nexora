@@ -559,8 +559,8 @@
       ],
       "steps": [
         {
-          "title": "S1 is false",
-          "body": "Take a triangle $A, B, C$ with all three edges of weight $1$. Every edge is a minimum-weight edge. The MSTs are $\\{AB, BC\\}$, $\\{AB, AC\\}$, $\\{AC, BC\\}$ — each edge is **missing** from one of them, so no minimum-weight edge is in every MST.",
+          "title": "S1",
+          "body": "A triangle with three edges of weight $1$. Each minimum spanning tree leaves one of them out, and it can be any. So no edge is in **every** one. False.",
           "scene": {
             "kind": "graph",
             "nodes": [
@@ -606,8 +606,12 @@
           }
         },
         {
-          "title": "S2 is true",
-          "body": "If two different MSTs $T_1 \\ne T_2$ existed, let $e$ be the lightest edge in their symmetric difference, say $e \\in T_1$. Adding $e$ to $T_2$ forms a cycle containing an edge $f \\notin T_1$, with $w(f) > w(e)$ (weights distinct). Then $T_2 + e - f$ is lighter than $T_2$ — contradiction. So the MST is unique."
+          "title": "S2",
+          "body": "Suppose there were two different trees. Take the lightest edge that is in only one of them and put it into the other. A circle appears, with a heavier edge that can be taken out. That tree was not minimal. True."
+        },
+        {
+          "title": "Answer",
+          "body": "Option (C)."
         }
       ],
       "answer": {
@@ -653,12 +657,20 @@
       ],
       "steps": [
         {
-          "title": "Max is a leaf",
-          "body": "Every internal node is smaller than its children, so an internal node can never be the maximum. In an array heap the leaves are indices $\\lfloor n/2 \\rfloor + 1, \\ldots, n$ — about $n/2$ elements."
+          "title": "Where can the maximum be?",
+          "body": "A parent is smaller than its children. So the maximum has no children: it is a leaf."
         },
         {
-          "title": "All leaves must be checked",
-          "body": "The heap property says nothing about the order of leaves, so any one of them could be the maximum. Scanning $\\lceil n/2 \\rceil$ leaves costs $\\Theta(n)$, and no algorithm can skip one (an adversary makes the skipped leaf the largest). So the optimal worst case is $\\Theta(n)$."
+          "title": "How many leaves?",
+          "body": "About $\\frac n2$. The heap says nothing about their order."
+        },
+        {
+          "title": "Can we leave one out?",
+          "body": "No. The one we did not look at could be the largest."
+        },
+        {
+          "title": "Answer",
+          "body": "$\\Theta(n)$, option (C). A heap helps only for the end that stands at the root."
         }
       ],
       "answer": {
@@ -1116,12 +1128,24 @@
       ],
       "steps": [
         {
-          "title": "Complement keeps k states",
-          "body": "Swap final/non-final states of the minimal (complete) DFA for $L$. Two strings are equivalent for $L$ iff they are equivalent for $\\overline L$ (an extension is in $L$ exactly when it is not in $\\overline L$), so the number of Myhill–Nerode classes is the same: exactly $k$."
+          "title": "Complement (C)",
+          "body": "Exchange the final and the other states of the DFA. The number stays the same, and it cannot become smaller, because otherwise we could exchange back. Always $k$."
         },
         {
-          "title": "Others can change",
-          "body": "Take $L = \\emptyset$ ($k = 1$): $L \\cup \\{01\\} = \\{01\\}$ needs 4 states. Take $L = \\Sigma^*$ ($k=1$): $L - \\{01\\}$ needs more than 1 state. Concatenation $L\\cdot L$ can also change the count."
+          "title": "(A)",
+          "body": "Take $L$ = all words, $k = 1$. Without $01$ one state is no longer enough."
+        },
+        {
+          "title": "(B)",
+          "body": "Take the empty language, $k = 1$. With $01$ added we need $4$ states."
+        },
+        {
+          "title": "(D)",
+          "body": "Joining $L$ with itself can also change the number."
+        },
+        {
+          "title": "Answer",
+          "body": "Option (C)."
         }
       ],
       "answer": {
@@ -1363,12 +1387,24 @@
       ],
       "steps": [
         {
-          "title": "Simplify",
-          "body": "- (A) $L_1 \\cap \\overline{L_2}$: $\\overline{L_2}$ need not be CFL; with $L_1 = \\Sigma^*$ this is just $\\overline{L_2}$ — not necessarily CFL.\n- (B) De Morgan: $\\overline{\\overline{L_1}\\cup\\overline{L_2}} = L_1 \\cap L_2$ — regular ∩ CFL is CFL.\n- (C) $L_2 \\cup \\overline{L_2} = \\Sigma^*$, so the whole set is $\\Sigma^*$ — regular, hence CFL.\n- (D) $(L_1 \\cap L_2) \\cup (\\overline{L_1} \\cap L_2) = (L_1 \\cup \\overline{L_1}) \\cap L_2 = L_2$ — CFL."
+          "title": "(A)",
+          "body": "With $L_1$ = all words this is the complement of $L_2$, which need not be context-free. Out."
         },
         {
-          "title": "Counterexample for (A)",
-          "body": "$L_2 = \\{ w \\mid w \\text{ is not of the form } xx\\}$ is a CFL whose complement $\\{xx\\}$ is not CFL; with $L_1 = \\Sigma^*$, option (A) gives $\\{xx\\}$."
+          "title": "(B)",
+          "body": "By De Morgan's law this is $L_1 \\cap L_2$. Regular and context-free together: context-free."
+        },
+        {
+          "title": "(C)",
+          "body": "$L_2$ and its complement together are all words. So the result is $\\Sigma^*$: context-free."
+        },
+        {
+          "title": "(D)",
+          "body": "The words of $L_2$ inside $L_1$ and those outside: together $L_2$ itself. Context-free."
+        },
+        {
+          "title": "Answer",
+          "body": "(B), (C) and (D)."
         }
       ],
       "answer": {
@@ -3073,12 +3109,20 @@
       ],
       "steps": [
         {
-          "title": "Orthogonal ⇒ independent",
-          "body": "Suppose $\\sum_j c_j v_j = 0$ for distinct $v_j \\in \\mathcal{L}$. Take the dot product with $v_k$: all cross terms vanish, leaving $c_k\\, s(v_k, v_k) = c_k \\lVert v_k \\rVert^2 = 0$. Since $v_k \\ne 0$, $c_k = 0$. So $\\mathcal{L}$ is linearly independent."
+          "title": "What s = 0 means",
+          "body": "$s$ is the dot product. So all vectors stand at right angles to each other."
         },
         {
-          "title": "Bound and attain",
-          "body": "In $\\mathbb{R}^{10}$ at most $10$ vectors are linearly independent, so $|\\mathcal{L}| \\le 10$. The standard basis $e_1, \\dots, e_{10}$ are pairwise orthogonal and non-zero, so $10$ is achieved."
+          "title": "Such vectors are independent",
+          "body": "Suppose a sum $c_1 v_1 + c_2 v_2 + \\dots$ is $0$. Take the dot product with $v_1$: only $c_1 \\lVert v_1 \\rVert^2 = 0$ is left. So $c_1 = 0$, and the same holds for all others."
+        },
+        {
+          "title": "How many can there be?",
+          "body": "In $10$ dimensions at most $10$ independent vectors. The unit vectors $e_1, \\dots, e_{10}$ show that $10$ is possible."
+        },
+        {
+          "title": "Answer",
+          "body": "$10$, option (B)."
         }
       ],
       "answer": {
@@ -3183,12 +3227,28 @@
       ],
       "steps": [
         {
-          "title": "Option C is Case 1",
-          "body": "If $f(n) = O(n^{\\log_b a - \\epsilon})$ for some $\\epsilon > 0$, the leaves dominate and $T(n) = \\Theta(n^{\\log_b a})$. This holds for **all** $a \\ge 1$, $b > 1$."
+          "title": "What decides",
+          "body": "Compare $f(n)$ with $n^{\\log_b a}$."
         },
         {
-          "title": "Counterexamples for the rest",
-          "body": "- **A:** with $a = b = 2$, $f(n) = n\\log_2 n = \\Theta(n^{\\log_b a}\\log n)$ gives $T(n) = \\Theta(n \\log^2 n)$, not $\\Theta(n\\log n)$.\n- **B:** $T(n) \\ge f(n) = n/\\log_2 n$, which grows faster than $\\log_2 n$, so $T(n) \\ne \\Theta(\\log_2 n)$.\n- **D:** $f(n) = \\Theta(n^{\\log_b a})$ is Case 2, giving $T(n) = \\Theta(n^{\\log_b a}\\log n)$, not $\\Theta(n^{\\log_b a})$."
+          "title": "(C)",
+          "body": "$f$ is clearly smaller. Then the leaves decide: $T(n) = \\Theta(n^{\\log_b a})$. This is case 1 of the master theorem. True."
+        },
+        {
+          "title": "(D)",
+          "body": "Both are equal. Then a factor $\\log n$ is added. False."
+        },
+        {
+          "title": "(A)",
+          "body": "With $a = b = 2$ and $f = n \\log n$ we get $n \\log^2 n$. False."
+        },
+        {
+          "title": "(B)",
+          "body": "$T(n)$ is at least $f(n) = \\frac{n}{\\log n}$, which is much more than the claim says. False."
+        },
+        {
+          "title": "Answer",
+          "body": "Option (C)."
         }
       ],
       "answer": {
@@ -3235,12 +3295,24 @@
       ],
       "steps": [
         {
-          "title": "Closures",
-          "body": "- $P^+$: $P \\to QR$ gives $\\{P, Q, R\\}$; $RS \\to T$ needs $S$ — stop. $P^+ = PQR$.\n- $(PS)^+$: $\\{P,S\\} \\to$ add $Q, R$ $\\to$ now $RS \\subseteq$ set, add $T$. $(PS)^+ = PQRST$.\n- $R^+ = R$ (no FD has left side $\\subseteq \\{R\\}$)."
+          "title": "From PS",
+          "body": "$P \\to QR$ gives $P, Q, R, S$. Now $R$ and $S$ are there, so $T$ comes too. All attributes."
         },
         {
-          "title": "Check each FD",
-          "body": "| FD | Test | Inferred? |\n|---|---|---|\n| $PS \\to T$ | $T \\in (PS)^+$ | yes |\n| $R \\to T$ | $T \\notin R^+ = R$ | no |\n| $P \\to R$ | $R \\in P^+$ | yes |\n| $PS \\to Q$ | $Q \\in (PS)^+$ | yes |"
+          "title": "(A) and (D)",
+          "body": "$T$ and $Q$ are reached from $PS$. Both follow."
+        },
+        {
+          "title": "(C)",
+          "body": "$P \\to QR$ contains $P \\to R$. It follows."
+        },
+        {
+          "title": "(B)",
+          "body": "From $R$ alone nothing can be reached. $S$ is missing. It does not follow."
+        },
+        {
+          "title": "Answer",
+          "body": "(A), (C) and (D)."
         }
       ],
       "answer": {
@@ -3289,12 +3361,24 @@
       ],
       "steps": [
         {
-          "title": "Languages B, C, D",
-          "body": "- **B** $= L_{pal}\\cdot L_{pal}$ with $L_{pal} = \\{u u^R\\}$ (even palindromes, CFL); CFLs are closed under concatenation ⇒ CFL.\n- **C**: taking $w = \\epsilon$ gives every $x$, so $C = \\{0,1\\}^*$ — regular, hence CFL.\n- **D**: $w x x^R w^R = (wx)(wx)^R$, and every $u u^R$ arises with $w = u$, $x = \\epsilon$. So $D = L_{pal}$ ⇒ CFL ($S \\to 0S0 \\mid 1S1 \\mid \\epsilon$)."
+          "title": "(B)",
+          "body": "A palindrome and then another one. Two context-free languages one after the other: context-free."
         },
         {
-          "title": "Language A is not context-free",
-          "body": "Intersect $A$ with the regular set $0^+1^+0^+1^+$: the four blocks force $w = 0^i$ and $x = 1^j$, leaving $\\{0^i 1^j 0^i 1^j \\mid i,j \\ge 1\\}$. This crossing-count language is a classic non-CFL (pumping touches at most two adjacent blocks, breaking one of the two equalities). CFLs are closed under intersection with regular sets, so $A$ is **not** context-free."
+          "title": "(C)",
+          "body": "Let $w$ be empty. Then $x$ can be anything. So these are all words: regular, and context-free too."
+        },
+        {
+          "title": "(D)",
+          "body": "$w x x^R w^R$ is $(wx)$ and then its reverse. These are the palindromes of even length: context-free."
+        },
+        {
+          "title": "(A)",
+          "body": "In $w x w^R x^R$ the comparisons **cross** each other: $w$ with the third part, $x$ with the fourth. A stack gives back $x$ first, although $w^R$ comes first. The word $0^p 1^p 0^p 1^p$ belongs to it and cannot be pumped. Not context-free."
+        },
+        {
+          "title": "Answer",
+          "body": "(B), (C) and (D)."
         }
       ],
       "answer": {
@@ -3343,12 +3427,20 @@
       ],
       "steps": [
         {
-          "title": "x per process",
-          "body": "P1 and P2 are separate processes with separate address spaces, so each has its own \\`x\\` (initially 0). Inside one process, T1 and T2 both increment that process's \\`x\\` under lock \\`L1\\`, so no update is lost: $x = 0 + 1 + 1 = 2$. \\`main\\` waits for both threads, so **each process prints 2**."
+          "title": "What belongs to whom?",
+          "body": "Each **process** has its own memory, so its own `x`. The two threads of a process share this `x`. But `y` is a local variable, so each **thread** has its own."
         },
         {
-          "title": "y per thread",
-          "body": "\\`y\\` is a local of \\`foo\\`, so each thread has its own copy starting at 0; it is incremented once and printed: **every thread prints 1**."
+          "title": "x",
+          "body": "In each process it is raised by two threads. The lock takes care that no step gets lost: $2$. (A) is true, (B) is false."
+        },
+        {
+          "title": "y",
+          "body": "Each thread begins with $0$ and adds $1$ once: $1$. (D) is true, (C) is false."
+        },
+        {
+          "title": "Answer",
+          "body": "(A) and (D)."
         }
       ],
       "answer": {
@@ -3397,12 +3489,28 @@
       ],
       "steps": [
         {
-          "title": "Deadlock",
-          "body": "A process requesting a held resource never waits: it terminates the owner, takes the resource, and restarts the owner. Since nobody waits holding resources, the circular-wait/no-preemption conditions cannot both hold — **deadlock cannot occur** (A true). Everything happens under the global lock \\`L\\`, and an instance still has a single owner at any time — **mutual exclusion is preserved** (D false)."
+          "title": "What the scheme does",
+          "body": "If a resource is taken, the process does not wait. It ends the owner, takes the resource and starts the owner again."
         },
         {
-          "title": "Livelock and starvation",
-          "body": "P1 holds $R_1$, P2 holds $R_2$. P1 requests $R_2$ → kills/restarts P2. P2 restarts, grabs $R_2$ back, requests $R_1$ → kills/restarts P1, and so on. Both keep running but neither finishes — **livelock** (B true). Likewise one unlucky process can be terminated every time it gets going while others finish — **starvation** (C true)."
+          "title": "(A) Deadlock",
+          "body": "Nobody ever waits for another process while holding something. So no circle of waiting can form. True."
+        },
+        {
+          "title": "(B) Livelock",
+          "body": "P1 has $R_1$ and P2 has $R_2$. P1 wants $R_2$ and restarts P2. P2 then wants $R_1$ and restarts P1. Both always work, and nobody gets finished. True."
+        },
+        {
+          "title": "(C) Starvation",
+          "body": "One process can be restarted again and again while others finish. True."
+        },
+        {
+          "title": "(D) Mutual exclusion",
+          "body": "Everything happens under the lock, and each resource always has only one owner. It is kept, so (D) is false."
+        },
+        {
+          "title": "Answer",
+          "body": "(A), (B) and (C)."
         }
       ],
       "answer": {
@@ -4145,12 +4253,20 @@
       ],
       "steps": [
         {
-          "title": "GOTO(I0, <)",
-          "body": "In $I_0$ the only item with $<$ after the dot is $S \\to \\bullet < S >$. Advancing gives $S \\to <\\bullet S>$; closure adds all $S$-productions with the dot first:\n$$\\begin{aligned}&S \\to <\\bullet S>,\\ S \\to \\bullet S\\#cS,\\ S \\to \\bullet SS,\\ S \\to \\bullet S@,\\\\ &S \\to \\bullet <S>,\\ S \\to \\bullet a,\\ S \\to \\bullet b,\\ S \\to \\bullet c\\end{aligned}$$\nThat is $1 + 7 = 8$ items."
+          "title": "First step with <",
+          "body": "In $I_0$ only $S \\to \\bullet < S >$ has `<` after the dot. It becomes $S \\to < \\bullet S >$."
         },
         {
-          "title": "GOTO again on <",
-          "body": "The only item with $<$ after the dot is again $S \\to \\bullet <S>$, so the result is the same set of $8$ items."
+          "title": "Closure",
+          "body": "Now the dot stands before $S$. So all $7$ productions of $S$ are added with the dot at the beginning. Together $1 + 7 = 8$."
+        },
+        {
+          "title": "Second step with <",
+          "body": "Again only $S \\to \\bullet < S >$ has `<` after the dot. We get the same set."
+        },
+        {
+          "title": "Answer",
+          "body": "$8$ items."
         }
       ],
       "answer": {

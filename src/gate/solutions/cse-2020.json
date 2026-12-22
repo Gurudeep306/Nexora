@@ -3109,8 +3109,8 @@
       "given": "Given order: $R_1A,\\ R_2B,\\ W_2B,\\ R_1C,\\ R_2D,\\ W_1D,\\ W_2C,\\ W_1B$, then both commit.",
       "steps": [
         {
-          "title": "Conflicting pairs",
-          "body": "- On $B$: $R_2B$ and $W_2B$ come before $W_1B$ ⇒ $T_2$ before $T_1$ on $B$.\n- On $C$: $R_1C$ before $W_2C$ ⇒ $T_1$ before $T_2$ on $C$.\n- On $D$: $R_2D$ before $W_1D$ ⇒ $T_2$ before $T_1$ on $D$.\n- $A$ is touched only by $T_1$: no conflict.\n\n(The precedence graph has a cycle, so no **serial** schedule can be equivalent — options B and D are serial.)",
+          "title": "Which orders must be kept?",
+          "body": "- on B: $T_2$ reads and writes **before** $T_1$ writes\\n- on C: $T_1$ reads **before** $T_2$ writes\\n- on D: $T_2$ reads **before** $T_1$ writes\\nA is used only by $T_1$.",
           "scene": {
             "reveal": 4,
             "hl": [
@@ -3123,8 +3123,8 @@
           }
         },
         {
-          "title": "Test each option",
-          "body": "- (A) $R_2B, W_2B, R_2D$ first, then $R_1A, R_1C, W_1D, W_1B$, then $W_2C$: $B$ ✓, $D$ ✓, and $R_1C$ precedes $W_2C$ ✓.\n- (B) $W_1B$ before $R_2B$ and $W_1D$ before $R_2D$ ✗.\n- (C) $W_1D$ (3rd) before $R_2D$ ✗.\n- (D) $W_2C$ before $R_1C$ ✗.",
+          "title": "Test the options",
+          "body": "- (A): all three orders are kept\\n- (B): $T_1$ writes B before $T_2$ reads it, wrong\\n- (C): $T_1$ writes D before $T_2$ reads it, wrong\\n- (D): $T_2$ writes C before $T_1$ reads it, wrong",
           "scene": {
             "reveal": 20,
             "hl": [
@@ -3135,6 +3135,14 @@
             ],
             "caption": "Only A matches"
           }
+        },
+        {
+          "title": "Answer",
+          "body": "Option (A)."
+        },
+        {
+          "title": "Quick way",
+          "body": "$T_2$ must come first on B and $T_1$ on C. So no serial schedule can be right, and (B) and (D) are out at once."
         }
       ],
       "animation": {
@@ -3333,12 +3341,20 @@
       ],
       "steps": [
         {
-          "title": "Telescope",
-          "body": "For a path $v_0 \\to v_1 \\to \\dots \\to v_k$:\n$$w'(P)=\\sum_{i=1}^{k}\\big(w(v_{i-1},v_i)+f(v_{i-1})-f(v_i)\\big)=w(P)+f(v_0)-f(v_k).$$"
+          "title": "Add up along a path",
+          "body": "On a path $v_0, v_1, \\dots, v_k$ each $f$ in the middle appears once with plus and once with minus. Only the ends stay: $w'(P) = w(P) + f(v_0) - f(v_k)$."
         },
         {
-          "title": "Same shift for all u–v paths",
-          "body": "For fixed endpoints $u,v$, every path gets the same added constant $f(u)-f(v)$. The order of path lengths is unchanged, so a shortest path under $w$ is a shortest path under $w'$ — **for every** $f$ (cycle weights are unchanged too, so negative cycles neither appear nor vanish)."
+          "title": "Compare paths",
+          "body": "All paths from $u$ to $v$ get the **same** extra amount $f(u) - f(v)$. So the shortest stays the shortest."
+        },
+        {
+          "title": "Answer",
+          "body": "This holds for every $f$: option (A)."
+        },
+        {
+          "title": "Where it is used",
+          "body": "Johnson's algorithm uses it to get rid of negative weights."
         }
       ],
       "answer": {
@@ -3547,12 +3563,24 @@
       ],
       "steps": [
         {
-          "title": "Operand fields",
-          "body": "64 registers ⇒ 6-bit register field.\n- I-type: $6 + 4 = 10$ operand bits ⇒ opcode bits $= 16-10 = 6$.\n- R-type: $6+6 = 12$ operand bits ⇒ opcode bits $= 16-12 = 4$."
+          "title": "Bits for the opcode",
+          "body": "$64$ registers need $6$ bits each. R-type: $16 - 12 = 4$ bits are left. I-type: $16 - 6 - 4 = 6$ bits are left."
         },
         {
-          "title": "Share the space",
-          "body": "Total encodings $2^{16}$. Each R-type opcode occupies $2^{12}$ encodings, so the 4-bit opcode field has $2^4=16$ slots. 8 I-type opcodes need $8 \\times 2^{10} = 2^{13} = 2 \\times 2^{12}$ encodings, i.e. 2 of those slots.\n\nMaximum R-type opcodes $= 16 - 2 = \\mathbf{14}$."
+          "title": "Share the codes",
+          "body": "With the first $4$ bits there are $16$ groups. In one group there is room for $1$ R-type opcode, or for $2^2 = 4$ I-type opcodes."
+        },
+        {
+          "title": "Count",
+          "body": "$8$ I-type opcodes need $2$ groups. $16 - 2 = 14$ are left."
+        },
+        {
+          "title": "Answer",
+          "body": "$14$."
+        },
+        {
+          "title": "Check",
+          "body": "$14 \\cdot 2^{12} + 8 \\cdot 2^{10} = 57344 + 8192 = 65536 = 2^{16}$. Everything is used."
         }
       ],
       "answer": {
