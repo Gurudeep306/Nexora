@@ -355,6 +355,7 @@ int main() {
     std::cout << "go!\n";
 }
 `,
+      line: [5, 6],
       kind: 'forever',
       shows: '3\n3\n3\n3\n3\n3\n3\n3\n',
       why: 'n is 3 for ever, so the test is always true. Something in the body has to change n.',
@@ -384,6 +385,7 @@ int main() {
     std::cout << total << "\n";
 }
 `,
+      line: 5,
       kind: 'wrong',
       shows: '10\n',
       why: 'i < 5 is false when i is 5, so the 5 was never added.',
@@ -413,6 +415,7 @@ int main() {
     for (int x : xs) std::cout << x << " ";
 }
 `,
+      line: [7, 6],
       kind: 'wrong',
       shows: '1 2 3 ',
       why: 'When the first 2 goes, the second one moves into its place. Then i++ steps past it.',
@@ -441,6 +444,7 @@ int main() {
     }
 }
 `,
+      line: [6, 8],
       kind: 'forever',
       shows: '0\n1\n',
       why: 'At 2, `continue` jumps over `i++` too. i stays 2, and the loop goes round in silence.',
@@ -470,6 +474,7 @@ int main() {
     std::cout << best << "\n";
 }
 `,
+      line: 6,
       kind: 'wrong',
       shows: '0\n',
       why: '0 is not in the list. "best is the largest so far" was false from the start, and nothing ever beat it.',

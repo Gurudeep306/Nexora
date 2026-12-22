@@ -222,6 +222,7 @@ for user, used in uses:
 far = hypot(3, 4)
 print("distance", far)
 `,
+      line: 1,
       kind: 'runtime',
       shows: 'Traceback (most recent call last):\n  File "main.py", line 1, in <module>\n    far = hypot(3, 4)\n          ^^^^^\nNameError: name \'hypot\' is not defined\n',
       match: "NameError: name 'hypot' is not defined",
@@ -355,10 +356,17 @@ def show(price, quantity):
     },
   },
   makes: {
-    once: { starter: 'names = input().split()\n\n# your code here\n' },
-    pairs: { starter: 'words = input().split()\npairs = [(words[i], words[i + 1]) for i in range(0, len(words), 2)]\n\n# your code here\n' },
-    bulk: { starter: '# ---- prices ----\ndef total(price, quantity):\n    return 0    # your code here\n\n# ---- main ----\nprice, quantity = [int(w) for w in input().split()]\nprint(total(price, quantity))\n' },
-    wallet: { starter: '# ---- the module ----\n_balance = 100\n\ndef take(amount):\n    global _balance\n    return _balance    # your code here\n\n# ---- main ----\nfor word in input().split():\n    print(take(int(word)))\n' },
+    once: { starter: 'names = input().split()\n\n# your code here\n', idiom: 'A `set` answers `in` at once, however many names it holds. A list looks at them one by one.' },
+    pairs: { starter: 'words = input().split()\npairs = [(words[i], words[i + 1]) for i in range(0, len(words), 2)]\n\n# your code here\n', idiom: '`any(…)` with a generator reads like the question itself, and stops at the first yes.' },
+    bulk: { starter: '# ---- prices ----\ndef total(price, quantity):\n    return 0    # your code here\n\n# ---- main ----\nprice, quantity = [int(w) for w in input().split()]\nprint(total(price, quantity))\n', idiom: 'Both parts become files, and main says `from prices import total`.' },
+    wallet: { starter: '# ---- the module ----\n_balance = 100\n\ndef take(amount):\n    global _balance\n    return _balance    # your code here\n\n# ---- main ----\nfor word in input().split():\n    print(take(int(word)))\n', idiom: 'Python programmers often raise an exception instead of handing back a special number such as -1.' },
+  },
+  questions: {
+    'md-names-default': { explain: 'Python has no closed names. A leading `_` asks others to stay away, and nothing stops them.' },
+    'md-build-late': { answer: 1, explain: 'A name is looked up when its line runs, not before. That is why a line that rarely runs needs a test.' },
+    'md-build-once': { explain: 'The first import runs the file. After that the module is kept, and every later import gets the kept one.' },
+    'md-build-link': { code: 'ModuleNotFoundError: No module named \'prices\'', explain: 'Python looked beside the file you started, and then among the installed packages. There was no prices.py in either.' },
+    'md-lay-list': { options: ['pyproject.toml', 'main.py', 'README.md', '.gitignore'], explain: 'pyproject.toml lists them under dependencies. Older projects have requirements.txt.' },
   },
 }
 export default pack

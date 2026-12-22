@@ -4,7 +4,7 @@
   reaching the end, scroll-synced figures, the language picker for the
   languages course, section Explain marks and members' videos.
 */
-import { Suspense, lazy, useEffect, useMemo, useRef, useState } from 'react'
+import { Suspense, lazy, useEffect, useMemo, useRef, useState, useSyncExternalStore } from 'react'
 import { Link } from 'react-router-dom'
 import { MoreHorizontal } from '@/components/icon/lucide'
 import { Button } from '@/components/sc/button'
@@ -30,6 +30,7 @@ import { usePlLang } from '../content/languages/langs'
 import { PackProvider } from './pl/packs'
 import { PlLangMenu } from './PlLangPicker'
 import { Stuck, WhatYouNeed, WhereNext } from './AiWeb'
+import { pageMinutes } from '../minutes'
 import type { Block, Topic } from '../types'
 
 const ExplainVideos = lazy(() => import('@/explain/ExplainVideos').then((m) => ({ default: m.ExplainVideos })))
@@ -71,10 +72,12 @@ export default function InkTopicReader({ topic, pageIndex }: { topic: Topic; pag
   }, [key])
 
   const lang = usePlLang()
+  // A languages lesson opens on its animation, so its head takes little room.
+  const pl = isPlTopic(topic.id)
   const prev = topic.pages[pageIndex - 1]
   const next = topic.pages[pageIndex + 1]
   // After a stop of the languages course comes the next stop, with no menu in between.
-  const nextStop = !next && isPlTopic(topic.id) ? nextPlTopic(topic.id, lang) : undefined
+  const nextStop = !next && pl ? nextPlTopic(topic.id, lang) : undefined
   const read_ = topic.pages.filter((p) => isDone(items[pageKey(topic.id, p.id)])).length
   const vizCount = page.blocks.filter((b) => b.t === 'viz').length
   const checkCount = page.blocks.reduce((n, b) => n + (b.t === 'check' ? b.ids.length : 0), 0)
@@ -108,7 +111,7 @@ export default function InkTopicReader({ topic, pageIndex }: { topic: Topic; pag
       read={read}
       focus={focus.on}
       place={`${pageIndex + 1} / ${topic.pages.length}`}
-      timeLeft={<PageTimeLeft read={read} words={words} figures={vizCount} checks={checkCount} page={{ n: pageIndex + 1, of: topic.pages.length }} section={sectionPlace(outline, active)} />}
+      timeLeft={<PageTimeLeft late={pl} read={read} words={words} figures={vizCount} checks={checkCount} page={{ n: pageIndex + 1, of: topic.pages.length }} section={sectionPlace(outline, active)} />}
     >
       <LessonHead
         crumb={
@@ -119,11 +122,12 @@ export default function InkTopicReader({ topic, pageIndex }: { topic: Topic; pag
         stepper={<PageStepper page={pageIndex + 1} pages={topic.pages.map((p) => ({ title: p.title, to: `${base}/${p.id}` }))} onFinish={() => mark(key, 'read')} />}
         title={page.title}
         standfirst={page.summary}
-        meta={{ minutes: page.minutes, checks: checkCount, figures: vizCount, problems: practiceCount }}
+        meta={{ minutes: pageMinutes(page), checks: checkCount, figures: pl ? 0 : vizCount, problems: practiceCount }}
+        compact={pl}
         tools={
           <div className="lk-tools rf-tools" role="toolbar" aria-label="Lesson tools">
             <ReadAloud target={prose} />
-            {isPlTopic(topic.id) && <PlLangMenu langs={plTopicLangs(topic.id)} />}
+            {pl && <PlLangMenu langs={plTopicLangs(topic.id)} />}
             <DropdownMenu>
               <DropdownMenuTrigger render={<Button variant="ghost" size="sm" />}>
                 <Icon icon={MoreHorizontal} size={16} />
@@ -179,8 +183,8 @@ export default function InkTopicReader({ topic, pageIndex }: { topic: Topic; pag
           done={done}
           signedIn={!!user}
           onFinish={() => mark(key, 'read')}
-          next={next ? { to: `${base}/${next.id}`, title: next.title, minutes: next.minutes } : nextStop ? { to: topicBase(nextStop.id), title: nextStop.title } : { to: `${base}/practice`, title: `Question bank for ${topic.title}` }}
-          prev={prev ? { to: `${base}/${prev.id}`, title: prev.title, minutes: prev.minutes } : undefined}
+          next={next ? { to: `${base}/${next.id}`, title: next.title, minutes: pageMinutes(next) } : nextStop ? { to: topicBase(nextStop.id), title: nextStop.title } : { to: `${base}/practice`, title: `Question bank for ${topic.title}` }}
+          prev={prev ? { to: `${base}/${prev.id}`, title: prev.title, minutes: pageMinutes(prev) } : undefined}
           practise={{ to: `${base}/practice`, count: topic.questions.filter((q) => q.kind === 'code').length }}
         />
       </div>
@@ -188,8 +192,17 @@ export default function InkTopicReader({ topic, pageIndex }: { topic: Topic; pag
   )
 }
 
-function PageTimeLeft({ read, words, figures, checks, page, section }: { read: ReadStore; words: number; figures: number; checks: number; page: { n: number; of: number }; section: { n: number; of: number } | null }) {
+const scrolled = () => window.scrollY > 24
+const onScroll = (f: () => void) => {
+  window.addEventListener('scroll', f, { passive: true })
+  return () => window.removeEventListener('scroll', f)
+}
+
+/** `late`: says nothing until the page has moved, so the animation it opens on has the whole screen. */
+function PageTimeLeft({ late, read, words, figures, checks, page, section }: { late: boolean; read: ReadStore; words: number; figures: number; checks: number; page: { n: number; of: number }; section: { n: number; of: number } | null }) {
   const share = useReadShare(read)
+  const moved = useSyncExternalStore(onScroll, scrolled, () => false)
+  if (late && !moved) return null
   const minutes = minutesLeft({ wordsLeft: wordsAhead(words, share), wpm: readingPace(), figuresLeft: Math.round(figures * (1 - share)), checksLeft: Math.round(checks * (1 - share)) })
   const place = page.of > 1 ? { kind: 'page' as const, ...page } : section ? { kind: 'section' as const, ...section } : undefined
   return <TimeLeft facts={{ minutes: share >= 0.99 ? 0 : minutes, share, place }} />

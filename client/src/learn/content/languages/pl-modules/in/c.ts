@@ -266,6 +266,7 @@ int main(void) {
     return 0;
 }
 `,
+      line: [4, 1],
       kind: 'compile',
       shows: "main.c: In function 'main':\nmain.c:4:5: error: unknown type name 'bool'\n    4 |     bool open = 9 < 17;\n      |     ^~~~\n",
       match: 'unknown type name',
@@ -434,10 +435,17 @@ void show(int price, int quantity) {
     },
   },
   makes: {
-    bulk: { starter: '#include <stdio.h>\n\n// ---- prices ----\nint total(int price, int quantity) {\n    return 0 * price * quantity;    // your code here\n}\n\n// ---- main ----\nint main(void) {\n    int price, quantity;\n    scanf("%d %d", &price, &quantity);\n    printf("%d\\n", total(price, quantity));\n    return 0;\n}\n' },
-    wallet: { starter: '#include <stdio.h>\n\n// ---- the module ----\nstatic int balance = 100;\n\nint take(int amount) {\n    return balance + 0 * amount;    // your code here\n}\n\n// ---- main ----\nint main(void) {\n    int amount;\n    while (scanf("%d", &amount) == 1) {\n        printf("%d\\n", take(amount));\n    }\n    return 0;\n}\n' },
-    once: { starter: '#include <stdio.h>\n#include <string.h>\n\nint main(void) {\n    char loaded[50][30];    // the names so far\n    int count = 0;          // how many there are\n    char name[30];\n    while (scanf("%29s", name) == 1) {\n        strcpy(loaded[count], name);\n        count++;\n        // your code here\n    }\n    return 0;\n}\n' },
-    pairs: { starter: '#include <stdio.h>\n#include <string.h>\n\nint main(void) {\n    char user[50][30], used[50][30];\n    int n = 0;\n    while (n < 50 && scanf("%29s %29s", user[n], used[n]) == 2) n++;\n\n    // your code here\n    return 0;\n}\n' },
+    bulk: { starter: '#include <stdio.h>\n\n// ---- prices ----\nint total(int price, int quantity) {\n    return 0 * price * quantity;    // your code here\n}\n\n// ---- main ----\nint main(void) {\n    int price, quantity;\n    scanf("%d %d", &price, &quantity);\n    printf("%d\\n", total(price, quantity));\n    return 0;\n}\n', idiom: 'Shared functions are declared in a header, prices.h, and marked `static` when they are private to the file.' },
+    wallet: { starter: '#include <stdio.h>\n\n// ---- the module ----\nstatic int balance = 100;\n\nint take(int amount) {\n    return balance + 0 * amount;    // your code here\n}\n\n// ---- main ----\nint main(void) {\n    int amount;\n    while (scanf("%d", &amount) == 1) {\n        printf("%d\\n", take(amount));\n    }\n    return 0;\n}\n', idiom: '`static` in front of `balance` is C\'s lock: no other .c file can reach it.' },
+    once: { starter: '#include <stdio.h>\n#include <string.h>\n\nint main(void) {\n    char loaded[50][30];    // the names so far\n    int count = 0;          // how many there are\n    char name[30];\n    while (scanf("%29s", name) == 1) {\n        strcpy(loaded[count], name);\n        count++;\n        // your code here\n    }\n    return 0;\n}\n', idiom: 'C has no built-in set. For many names, programmers sort the list or write a small hash table.' },
+    pairs: { starter: '#include <stdio.h>\n#include <string.h>\n\nint main(void) {\n    char user[50][30], used[50][30];\n    int n = 0;\n    while (n < 50 && scanf("%29s %29s", user[n], used[n]) == 2) n++;\n\n    // your code here\n    return 0;\n}\n', idiom: '`<stdbool.h>` gives you `bool`, so `circle` can say true or false instead of 1 or 0.' },
+  },
+  questions: {
+    'md-names-default': { explain: 'C is open unless you write `static`. Another file only has to declare the function first.' },
+    'md-build-late': { explain: 'The compiler or, at the latest, the linker finds no `totl`. No program is made.' },
+    'md-build-once': { prompt: 'main and report both use `total` from the prices module. How many copies of its code are in the finished program?', options: ['None', 'One', 'Two', 'Three'], explain: 'prices.c is compiled once, into prices.o, and the linker puts it in once. Both callers jump to the same code.' },
+    'md-build-link': { code: 'undefined reference to `total\'', explain: 'The compiler knew what `total` looks like. The linker then looked for its code in the files it was given. prices.c was not one of them.' },
+    'md-lay-list': { prompt: 'Your C project uses CMake. Which file says what it is built from?', options: ['CMakeLists.txt', 'main.c', 'README.md', '.gitignore'], explain: 'C itself has no such list. CMakeLists.txt names the files and the libraries the project is built from.' },
   },
 }
 export default pack

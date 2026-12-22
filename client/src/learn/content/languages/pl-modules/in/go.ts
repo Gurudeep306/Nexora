@@ -267,6 +267,7 @@ func main() {
 	fmt.Println("distance", far)
 }
 `,
+      line: [6, 3],
       kind: 'compile',
       shows: './main.go:6:9: undefined: math\n',
       match: 'undefined: math',
@@ -415,10 +416,17 @@ func Offer() int { return cart.Price() / 10 }
     },
   },
   makes: {
-    bulk: { starter: 'package main\n\nimport "fmt"\n\n// ---- prices ----\nfunc total(price, quantity int) int {\n\treturn 0 // your code here\n}\n\n// ---- main ----\nfunc main() {\n\tvar price, quantity int\n\tfmt.Scan(&price, &quantity)\n\tfmt.Println(total(price, quantity))\n}\n' },
-    wallet: { starter: 'package main\n\nimport "fmt"\n\n// ---- the module ----\nvar balance = 100\n\nfunc take(amount int) int {\n\treturn balance // your code here\n}\n\n// ---- main ----\nfunc main() {\n\tvar amount int\n\tfor {\n\t\tif _, err := fmt.Scan(&amount); err != nil {\n\t\t\tbreak\n\t\t}\n\t\tfmt.Println(take(amount))\n\t}\n}\n' },
-    once: { starter: 'package main\n\nimport "fmt"\n\nfunc main() {\n\tloaded := map[string]bool{}\n\tvar name string\n\tfor {\n\t\tif _, err := fmt.Scan(&name); err != nil {\n\t\t\tbreak\n\t\t}\n\t\tloaded[name] = true\n\t\t// your code here\n\t}\n}\n' },
-    pairs: { starter: 'package main\n\nimport "fmt"\n\nfunc main() {\n\tpairs := [][2]string{}\n\tvar user, used string\n\tfor {\n\t\tif _, err := fmt.Scan(&user, &used); err != nil {\n\t\t\tbreak\n\t\t}\n\t\tpairs = append(pairs, [2]string{user, used})\n\t}\n\n\t// your code here\n}\n' },
+    bulk: { starter: 'package main\n\nimport "fmt"\n\n// ---- prices ----\nfunc total(price, quantity int) int {\n\treturn 0 // your code here\n}\n\n// ---- main ----\nfunc main() {\n\tvar price, quantity int\n\tfmt.Scan(&price, &quantity)\n\tfmt.Println(total(price, quantity))\n}\n', idiom: 'Go programmers return early and avoid `else`. The small first letter keeps `total` inside its package.' },
+    wallet: { starter: 'package main\n\nimport "fmt"\n\n// ---- the module ----\nvar balance = 100\n\nfunc take(amount int) int {\n\treturn balance // your code here\n}\n\n// ---- main ----\nfunc main() {\n\tvar amount int\n\tfor {\n\t\tif _, err := fmt.Scan(&amount); err != nil {\n\t\t\tbreak\n\t\t}\n\t\tfmt.Println(take(amount))\n\t}\n}\n', idiom: 'A Go function would return two values here: the balance, and an `error` when there is not enough.' },
+    once: { starter: 'package main\n\nimport "fmt"\n\nfunc main() {\n\tloaded := map[string]bool{}\n\tvar name string\n\tfor {\n\t\tif _, err := fmt.Scan(&name); err != nil {\n\t\t\tbreak\n\t\t}\n\t\tloaded[name] = true\n\t\t// your code here\n\t}\n}\n', idiom: 'A `map[string]bool` as a set is the usual way: a name that is not there reads as false.' },
+    pairs: { starter: 'package main\n\nimport "fmt"\n\nfunc main() {\n\tpairs := [][2]string{}\n\tvar user, used string\n\tfor {\n\t\tif _, err := fmt.Scan(&user, &used); err != nil {\n\t\t\tbreak\n\t\t}\n\t\tpairs = append(pairs, [2]string{user, used})\n\t}\n\n\t// your code here\n}\n', idiom: 'As soon as a circle is found, Go programmers return from a small function instead of setting a variable.' },
+  },
+  questions: {
+    'md-names-default': { prompt: 'You write a helper called `tax` in the package prices. Which files can use it?', options: ['Any file of the project', 'Only files of the same package', 'No other file'], answer: 1, explain: 'The small first letter closes it to other packages. Files in the same folder are the same package, so they can use it.' },
+    'md-build-late': { explain: 'The Go compiler checks every name, whether its line ever runs or not.' },
+    'md-build-once': { explain: 'A package is set up once, before main, however many others import it. Its `init` runs then.' },
+    'md-build-link': { code: 'main.go:3:8: package shop/prices is not in std', explain: 'Go looked for a folder called prices in your module, and then among its own packages. It was in neither.' },
+    'md-lay-list': { options: ['go.mod', 'main.go', 'README.md', '.gitignore'], explain: 'go.mod names the module and the exact version of every package it uses.' },
   },
 }
 export default pack

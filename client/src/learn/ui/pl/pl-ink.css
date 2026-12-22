@@ -14,7 +14,7 @@
 :root[data-ui='ink'] .plb-card { display: grid; grid-template-columns: minmax(0, 1fr); gap: var(--s3); min-inline-size: 0; padding: var(--card-pad); border-radius: var(--r-md); background-color: var(--surface-1); box-shadow: var(--ui-solid); }
 :root[data-ui='ink'] .plb-card > .lab { margin: 0; }
 :root[data-ui='ink'] :is(.plb-wait, .plb-wait-viz) { border-radius: var(--r-md); background-color: var(--surface-1); }
-:root[data-ui='ink'] .plb-wait-viz { block-size: 460px; }
+:root[data-ui='ink'] .plb-wait-viz { block-size: max(380px, calc(100svh - 320px)); }
 :root[data-ui='ink'] .plb-link { padding: 0; border: 0; background: none; color: var(--link); font: inherit; cursor: pointer; text-decoration: underline; text-underline-offset: 3px; }
 :root[data-ui='ink'] .plb-done { display: inline-flex; align-items: center; gap: var(--s1); color: var(--ok); font: var(--w-label) var(--t-sm) / var(--lh-sm) var(--font-ui); }
 
@@ -112,6 +112,20 @@
 :root[data-ui='ink'] :is(.rf-prose, body) .plb-cmd code { padding: 0; border: 0; box-shadow: none; background: none; color: var(--text); font: var(--w-label) var(--t-sm) / var(--lh-sm) var(--font-code); overflow-wrap: anywhere; }
 :root[data-ui='ink'] .plb-cmd > svg { flex: none; align-self: center; color: var(--err); }
 :root[data-ui='ink'] :is(.rf-prose, body) .plb-out[data-points] { white-space: pre; overflow-wrap: normal; overflow-x: auto; }
+
+/* ── Break it: tap the wrong line ── */
+:root[data-ui='ink'] :is(.rf-prose, body) .plb-ask { margin: 0; color: var(--text); font: var(--w-label) var(--t-ui) / var(--lh-sm) var(--font-ui); }
+:root[data-ui='ink'] .plb-taps { padding-block: var(--s2); border-radius: var(--r-sm); background-color: var(--surface-2); overflow-x: auto; }
+:root[data-ui='ink'] .plb-taps > div { inline-size: max-content; min-inline-size: 100%; }
+:root[data-ui='ink'] .plb-tap { display: flex; gap: var(--s3); inline-size: 100%; min-block-size: 28px; padding: 1px var(--s4) 1px var(--s2); border: 0; border-radius: 0; background: none; color: var(--text); font: var(--w-ui) var(--t-sm) / 26px var(--font-code); white-space: pre; tab-size: 4; text-align: start; }
+:root[data-ui='ink'] .plb-tap-n { flex: none; inline-size: 2ch; color: var(--text-3); text-align: end; user-select: none; }
+:root[data-ui='ink'] button.plb-tap { cursor: pointer; }
+:root[data-ui='ink'] button.plb-tap:hover { background-color: var(--surface-3); }
+:root[data-ui='ink'] button.plb-tap:focus-visible { outline: 2px solid var(--link); outline-offset: -2px; }
+:root[data-ui='ink'] .plb-tap[data-state] { background-color: var(--surface-3); box-shadow: inset 3px 0 0 var(--text); }
+:root[data-ui='ink'] .plb-tap[data-state='wrong'] { box-shadow: inset 3px 0 0 var(--err); }
+:root[data-ui='ink'] .plb-tap[data-state='other'] { background: none; box-shadow: inset 3px 0 0 var(--text-3); }
+:root[data-ui='ink'] :is(.rf-prose, body) .plb-gutter .plb-code { padding-inline-start: calc(2ch + var(--s2) + var(--s3)); }
 
 /* ── Arrange ── */
 :root[data-ui='ink'] :is(.rf-prose, body) .plb-lines { display: grid; grid-template-columns: minmax(0, 1fr); gap: var(--s1); margin: 0; padding: 0; list-style: none; }

@@ -234,6 +234,7 @@ fn main() {
     println!("{}", stock["pen"]);
 }
 `,
+      line: [2, 1],
       kind: 'compile',
       shows: 'error[E0433]: cannot find type `HashMap` in this scope\n --> main.rs:2:21\n  |\n2 |     let mut stock = HashMap::new();\n  |                     ^^^^^^^ use of undeclared type `HashMap`\n  |\nhelp: consider importing this struct\n  |\n1 + use std::collections::HashMap;\n  |\n',
       match: 'use of undeclared type `HashMap`',
@@ -387,10 +388,17 @@ pub fn show(price: i32, quantity: i32) {
     },
   },
   makes: {
-    bulk: { starter: 'use std::io::read_to_string;\n\n// ---- prices ----\nmod prices {\n    pub fn total(price: i32, quantity: i32) -> i32 {\n        0 * price * quantity // your code here\n    }\n}\n\n// ---- main ----\nfn main() {\n    let text = read_to_string(std::io::stdin()).unwrap();\n    let n: Vec<i32> = text.split_whitespace().map(|w| w.parse().unwrap()).collect();\n    println!("{}", prices::total(n[0], n[1]));\n}\n' },
-    wallet: { starter: 'use std::io::read_to_string;\n\n// ---- the module ----\nmod wallet {\n    pub fn take(balance: &mut i32, amount: i32) -> i32 {\n        *balance + 0 * amount // your code here\n    }\n}\n\n// ---- main ----\nfn main() {\n    let mut balance = 100;\n    let text = read_to_string(std::io::stdin()).unwrap();\n    for word in text.split_whitespace() {\n        println!("{}", wallet::take(&mut balance, word.parse().unwrap()));\n    }\n}\n' },
-    once: { starter: 'use std::collections::HashSet;\nuse std::io::read_to_string;\n\nfn main() {\n    let text = read_to_string(std::io::stdin()).unwrap();\n    let mut loaded = HashSet::new();\n    for name in text.split_whitespace() {\n        loaded.insert(name);\n        // your code here\n    }\n}\n' },
-    pairs: { starter: 'use std::io::read_to_string;\n\nfn main() {\n    let text = read_to_string(std::io::stdin()).unwrap();\n    let words: Vec<&str> = text.split_whitespace().collect();\n    let pairs: Vec<(&str, &str)> = words.chunks(2).map(|w| (w[0], w[1])).collect();\n\n    // your code here\n    println!("{}", pairs.len());\n}\n' },
+    bulk: { starter: 'use std::io::read_to_string;\n\n// ---- prices ----\nmod prices {\n    pub fn total(price: i32, quantity: i32) -> i32 {\n        let _ = (price, quantity);\n        0 // your code here\n    }\n}\n\n// ---- main ----\nfn main() {\n    let text = read_to_string(std::io::stdin()).unwrap();\n    let n: Vec<i32> = text.split_whitespace().map(|w| w.parse().unwrap()).collect();\n    println!("{}", prices::total(n[0], n[1]));\n}\n', idiom: 'An `if` gives back a value, so no variable has to change.' },
+    wallet: { starter: 'use std::io::read_to_string;\n\n// ---- the module ----\nmod wallet {\n    pub fn take(balance: &mut i32, amount: i32) -> i32 {\n        let _ = amount;\n        *balance // your code here\n    }\n}\n\n// ---- main ----\nfn main() {\n    let mut balance = 100;\n    let text = read_to_string(std::io::stdin()).unwrap();\n    for word in text.split_whitespace() {\n        println!("{}", wallet::take(&mut balance, word.parse().unwrap()));\n    }\n}\n', idiom: 'A Rust function would hand back an `Option<i32>`: `None` says "not enough" better than -1.' },
+    once: { starter: 'use std::collections::HashSet;\nuse std::io::read_to_string;\n\nfn main() {\n    let text = read_to_string(std::io::stdin()).unwrap();\n    let mut loaded = HashSet::new();\n    for name in text.split_whitespace() {\n        loaded.insert(name);\n        // your code here\n    }\n}\n', idiom: '`insert` hands back true for a new name, so asking and remembering is one step.' },
+    pairs: { starter: 'use std::io::read_to_string;\n\nfn main() {\n    let text = read_to_string(std::io::stdin()).unwrap();\n    let words: Vec<&str> = text.split_whitespace().collect();\n    let pairs: Vec<(&str, &str)> = words.chunks(2).map(|w| (w[0], w[1])).collect();\n\n    // your code here\n    println!("{}", pairs.len());\n}\n', idiom: '`any` stops at the first match, and `contains` compares whole pairs at once.' },
+  },
+  questions: {
+    'md-names-default': { answer: 2, explain: 'Rust is closed until you write `pub`. Only the module itself, and modules inside it, can use the function.' },
+    'md-build-late': { explain: 'The Rust compiler checks every name, whether its line ever runs or not.' },
+    'md-build-once': { prompt: 'main and report both use `total` from the prices module. How many copies of its code are in the finished program?', options: ['None', 'One', 'Two', 'Three'], explain: '`mod prices;` is written once, and the module is compiled once. Both callers use the same function.' },
+    'md-build-link': { code: 'error[E0583]: file not found for module `prices`', explain: '`mod prices;` sent the compiler to prices.rs. There was no such file beside main.rs.' },
+    'md-lay-list': { options: ['Cargo.toml', 'main.rs', 'README.md', '.gitignore'], explain: 'Cargo.toml names the package and lists the crates it uses under [dependencies].' },
   },
 }
 export default pack

@@ -224,6 +224,7 @@ for (const [user, used] of uses) {
 const name = basename('/home/asha/notes.txt')
 console.log(name)
 `,
+      line: 1,
       kind: 'runtime',
       shows: "main.js:1\nconst name = basename('/home/asha/notes.txt')\n             ^\n\nReferenceError: basename is not defined\n",
       match: 'ReferenceError: basename is not defined',
@@ -351,10 +352,17 @@ export function show(price, quantity) {
     },
   },
   makes: {
-    once: { starter: "const names = require('fs').readFileSync(0, 'utf8').trim().split(/\\s+/)\n\n// your code here\n" },
-    pairs: { starter: "const words = require('fs').readFileSync(0, 'utf8').trim().split(/\\s+/)\nconst pairs = []\nfor (let i = 0; i < words.length; i += 2) pairs.push([words[i], words[i + 1]])\n\n// your code here\n" },
-    bulk: { starter: "const input = require('fs').readFileSync(0, 'utf8')\n\n// ---- prices ----\nfunction total(price, quantity) {\n  return 0    // your code here\n}\n\n// ---- main ----\nconst [price, quantity] = input.trim().split(/\\s+/).map(Number)\nconsole.log(total(price, quantity))\n" },
-    wallet: { starter: "const input = require('fs').readFileSync(0, 'utf8')\n\n// ---- the module ----\nlet balance = 100\nfunction take(amount) {\n  return balance    // your code here\n}\n\n// ---- main ----\nfor (const word of input.trim().split(/\\s+/)) {\n  console.log(take(Number(word)))\n}\n" },
+    once: { starter: "const names = require('fs').readFileSync(0, 'utf8').trim().split(/\\s+/)\n\n// your code here\n", idiom: '`Set` keeps names in the order they came, and `has` stays quick however many there are.' },
+    pairs: { starter: "const words = require('fs').readFileSync(0, 'utf8').trim().split(/\\s+/)\nconst pairs = []\nfor (let i = 0; i < words.length; i += 2) pairs.push([words[i], words[i + 1]])\n\n// your code here\n", idiom: '`some` stops at the first match, so it does no more work than it has to.' },
+    bulk: { starter: "const input = require('fs').readFileSync(0, 'utf8')\n\n// ---- prices ----\nfunction total(price, quantity) {\n  return 0    // your code here\n}\n\n// ---- main ----\nconst [price, quantity] = input.trim().split(/\\s+/).map(Number)\nconsole.log(total(price, quantity))\n", idiom: 'Each part would be its own file, with `export function total` in it.' },
+    wallet: { starter: "const input = require('fs').readFileSync(0, 'utf8')\n\n// ---- the module ----\nlet balance = 100\nfunction take(amount) {\n  return balance    // your code here\n}\n\n// ---- main ----\nfor (const word of input.trim().split(/\\s+/)) {\n  console.log(take(Number(word)))\n}\n", idiom: '`balance` without `export` can\'t be reached from another file. Only `take` would be exported.' },
+  },
+  questions: {
+    'md-names-default': { answer: 2, explain: 'A module shows only what it exports. Without `export`, no other file can name it.' },
+    'md-build-late': { answer: 1, explain: 'A name is looked up when its line runs, not before. That is why a line that rarely runs needs a test.' },
+    'md-build-once': { explain: 'The first import runs the file. After that the module is kept, and every later import gets the kept one.' },
+    'md-build-link': { code: 'Error [ERR_MODULE_NOT_FOUND]: Cannot find module \'/shop/prices.mjs\' imported from /shop/main.mjs', explain: 'Node looked for exactly that path. In an import, the ending `.mjs` and the `./` are part of the name.' },
+    'md-lay-list': { options: ['package.json', 'main.js', 'README.md', '.gitignore'], explain: 'package.json names the project and its packages under "dependencies".' },
   },
 }
 export default pack

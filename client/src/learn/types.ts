@@ -50,14 +50,14 @@ export type Block =
   | { t: 'bridge'; id: string; title?: string; rows: { id: string; name: string }[] }
   /** A program to predict, then run. */
   | { t: 'lab'; id: string; title: string; ask: Ask; stdin?: string }
-  /** A common mistake: run it, read the real message, see the fix. */
+  /** A common mistake: tap the line that is wrong, run it, read the real message, see the fix. `title` and `say` never give it away. */
   | { t: 'breakit'; id: string; title: string; say?: string; stdin?: string }
   /** A program of several files: read each one, then the commands that build and run it and what they really print. */
   | { t: 'project'; id: string; title: string; say?: string }
   /** Shuffled lines to put in order, some with a blank to fill. */
   | { t: 'arrange'; id: string; title: string; goal: string; stdin?: string }
   /** A small program to write, judged on several inputs. */
-  | { t: 'make'; id: string; title: string; task: string; /** `input: ''` for a program that reads nothing. */ tests: { input: string; output: string }[]; /** Spaces at the ends of lines count (star patterns). */ exact?: boolean; hints: [string, string, string] }
+  | { t: 'make'; id: string; title: string; task: string; /** `input: ''` for a program that reads nothing. */ tests: { input: string; output: string }[]; /** Spaces at the ends of lines count (star patterns). */ exact?: boolean; hints: [string, string, string]; /** Mistakes students make here, each with its own reply. */ slips?: Slip[] }
   /** A way into another stop or a track's chapter, for readers of these languages; hidden until that topic is written. */
   | { t: 'door'; topic: string; langs?: PlLang[]; say: string }
   /** A closed fold with the longer story: derivations, details, history, sources. */
@@ -65,11 +65,27 @@ export type Block =
   /** Books and chapters to read alongside (ids from docs/ai-courses/sources/books.json). */
   | { t: 'readmore'; items: { book: string; where: string; why: string }[] }
 
+/**
+ * A known mistake in a `make`: when a student's program prints exactly this,
+ * they get this reply. The wrong program itself, in every language, is in
+ * slips/<language>.ts, and the checker runs it.
+ */
+export interface Slip {
+  id: string
+  /** What it prints for each test, in order; null for a test it never finishes. */
+  out: (string | null)[]
+  /** At most 25 words: what the output shows, and where to look. Never the answer. */
+  say: string
+  /** Only in these languages. */
+  langs?: PlLang[]
+}
+
 export interface Page {
   id: string
   title: string
   summary: string
-  minutes: number
+  /** Left out in the languages course: worked out from the blocks (minutes.ts). */
+  minutes?: number
   blocks: Block[]
 }
 
@@ -87,6 +103,8 @@ export interface Topic {
 export interface TopicMeta {
   ready: boolean
   pages: number
+  /** Languages course: 2 for the second lesson format, which turns its checks on (content/languages/AUTHORING.md). */
+  format?: 2
 }
 
 export interface SyllabusEntry {

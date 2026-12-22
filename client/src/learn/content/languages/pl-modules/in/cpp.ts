@@ -263,6 +263,7 @@ int main() {
     std::cout << marks.size() << "\n";
 }
 `,
+      line: [4, 1],
       kind: 'compile',
       shows: "main.cpp: In function 'int main()':\nmain.cpp:4:10: error: 'vector' is not a member of 'std'\n    4 |     std::vector<int> marks = {72, 35, 90};\n      |          ^~~~~~\n",
       match: 'is not a member of',
@@ -427,10 +428,17 @@ void report::show(int price, int quantity) {
     },
   },
   makes: {
-    bulk: { starter: '#include <iostream>\n\n// ---- prices ----\nnamespace prices {\nint total(int price, int quantity) {\n    return 0 * price * quantity;    // your code here\n}\n}\n\n// ---- main ----\nint main() {\n    int price, quantity;\n    std::cin >> price >> quantity;\n    std::cout << prices::total(price, quantity) << "\\n";\n}\n' },
-    wallet: { starter: '#include <iostream>\n\n// ---- the module ----\nnamespace wallet {\nstatic int balance = 100;\n\nint take(int amount) {\n    return balance + 0 * amount;    // your code here\n}\n}\n\n// ---- main ----\nint main() {\n    int amount;\n    while (std::cin >> amount) {\n        std::cout << wallet::take(amount) << "\\n";\n    }\n}\n' },
-    once: { starter: '#include <iostream>\n#include <set>\n#include <string>\n\nint main() {\n    std::set<std::string> loaded;\n    std::string name;\n    while (std::cin >> name) {\n        // your code here\n    }\n}\n' },
-    pairs: { starter: '#include <iostream>\n#include <string>\n#include <utility>\n#include <vector>\n\nint main() {\n    std::vector<std::pair<std::string, std::string>> pairs;\n    std::string user, used;\n    while (std::cin >> user >> used) pairs.push_back({user, used});\n\n    // your code here\n}\n' },
+    bulk: { starter: '#include <iostream>\n\n// ---- prices ----\nnamespace prices {\nint total(int price, int quantity) {\n    return 0 * price * quantity;    // your code here\n}\n}\n\n// ---- main ----\nint main() {\n    int price, quantity;\n    std::cin >> price >> quantity;\n    std::cout << prices::total(price, quantity) << "\\n";\n}\n', idiom: 'A named constant such as `constexpr int discount = 10;` says what the bare 10 means.' },
+    wallet: { starter: '#include <iostream>\n\n// ---- the module ----\nnamespace wallet {\nstatic int balance = 100;\n\nint take(int amount) {\n    return balance + 0 * amount;    // your code here\n}\n}\n\n// ---- main ----\nint main() {\n    int amount;\n    while (std::cin >> amount) {\n        std::cout << wallet::take(amount) << "\\n";\n    }\n}\n', idiom: 'Inside a .cpp file, an unnamed namespace hides `balance`; many write that instead of `static`.' },
+    once: { starter: '#include <iostream>\n#include <set>\n#include <string>\n\nint main() {\n    std::set<std::string> loaded;\n    std::string name;\n    while (std::cin >> name) {\n        // your code here\n    }\n}\n', idiom: '`loaded.insert(name).second` is true for a new name, so one line can ask and remember.' },
+    pairs: { starter: '#include <iostream>\n#include <string>\n#include <utility>\n#include <vector>\n\nint main() {\n    std::vector<std::pair<std::string, std::string>> pairs;\n    std::string user, used;\n    while (std::cin >> user >> used) pairs.push_back({user, used});\n\n    // your code here\n}\n', idiom: 'A `std::set` of pairs can answer "is the reverse here?" with one `contains`.' },
+  },
+  questions: {
+    'md-names-default': { explain: 'C++ is open unless you say otherwise: `static`, or a namespace without a name. Another file only has to declare the function first.' },
+    'md-build-late': { explain: 'The compiler checks every name in the file, used or not. No program is made.' },
+    'md-build-once': { explain: 'prices.cpp is one part of the program however many files include its header. Its set-up runs once, before main.' },
+    'md-build-link': { code: 'undefined reference to `total(int, int)\'', explain: 'The compiler knew what `total` looks like. The linker then looked for its code in the files it was given. prices.cpp was not one of them.' },
+    'md-lay-list': { prompt: 'You open a C++ project that uses vcpkg. Which file tells you which outside packages it uses?', options: ['vcpkg.json', 'main.cpp', 'README.md', '.gitignore'], explain: 'vcpkg.json names the packages. A project with Conan has conanfile.txt or conanfile.py instead.' },
   },
 }
 export default pack

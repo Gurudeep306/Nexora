@@ -245,6 +245,7 @@ public class Main {
     }
 }
 `,
+      line: [3, 1],
       kind: 'compile',
       shows: 'Main.java:3: error: cannot find symbol\n        List<Integer> marks = List.of(72, 35, 90);\n        ^\n  symbol:   class List\n  location: class Main\n',
       match: 'cannot find symbol',
@@ -415,10 +416,17 @@ public class Report {
     },
   },
   makes: {
-    bulk: { starter: 'import java.util.Scanner;\n\n// ---- prices ----\nclass Prices {\n    static int total(int price, int quantity) {\n        return 0;    // your code here\n    }\n}\n\n// ---- main ----\npublic class Main {\n    public static void main(String[] args) {\n        Scanner in = new Scanner(System.in);\n        int price = in.nextInt();\n        int quantity = in.nextInt();\n        System.out.println(Prices.total(price, quantity));\n    }\n}\n' },
-    wallet: { starter: 'import java.util.Scanner;\n\n// ---- the module ----\nclass Wallet {\n    private static int balance = 100;\n\n    static int take(int amount) {\n        return balance;    // your code here\n    }\n}\n\n// ---- main ----\npublic class Main {\n    public static void main(String[] args) {\n        Scanner in = new Scanner(System.in);\n        while (in.hasNextInt()) {\n            System.out.println(Wallet.take(in.nextInt()));\n        }\n    }\n}\n' },
-    once: { starter: 'import java.util.HashSet;\nimport java.util.Scanner;\nimport java.util.Set;\n\npublic class Main {\n    public static void main(String[] args) {\n        Scanner in = new Scanner(System.in);\n        Set<String> loaded = new HashSet<>();\n        while (in.hasNext()) {\n            String name = in.next();\n            // your code here\n        }\n    }\n}\n' },
-    pairs: { starter: 'import java.util.ArrayList;\nimport java.util.List;\nimport java.util.Scanner;\n\npublic class Main {\n    public static void main(String[] args) {\n        Scanner in = new Scanner(System.in);\n        List<String[]> pairs = new ArrayList<>();\n        while (in.hasNext()) pairs.add(new String[] {in.next(), in.next()});\n\n        // your code here\n    }\n}\n' },
+    bulk: { starter: 'import java.util.Scanner;\n\n// ---- prices ----\nclass Prices {\n    static int total(int price, int quantity) {\n        return 0;    // your code here\n    }\n}\n\n// ---- main ----\npublic class Main {\n    public static void main(String[] args) {\n        Scanner in = new Scanner(System.in);\n        int price = in.nextInt();\n        int quantity = in.nextInt();\n        System.out.println(Prices.total(price, quantity));\n    }\n}\n', idiom: 'The 10 and the 5 become `private static final int` constants at the top of the class.' },
+    wallet: { starter: 'import java.util.Scanner;\n\n// ---- the module ----\nclass Wallet {\n    private static int balance = 100;\n\n    static int take(int amount) {\n        return balance;    // your code here\n    }\n}\n\n// ---- main ----\npublic class Main {\n    public static void main(String[] args) {\n        Scanner in = new Scanner(System.in);\n        while (in.hasNextInt()) {\n            System.out.println(Wallet.take(in.nextInt()));\n        }\n    }\n}\n', idiom: 'A private field with one method that guards it: Java programmers call this encapsulation.' },
+    once: { starter: 'import java.util.HashSet;\nimport java.util.Scanner;\nimport java.util.Set;\n\npublic class Main {\n    public static void main(String[] args) {\n        Scanner in = new Scanner(System.in);\n        Set<String> loaded = new HashSet<>();\n        while (in.hasNext()) {\n            String name = in.next();\n            // your code here\n        }\n    }\n}\n', idiom: '`Set.add` already answers true for a new name, so no separate `contains` is needed.' },
+    pairs: { starter: 'import java.util.ArrayList;\nimport java.util.List;\nimport java.util.Scanner;\n\npublic class Main {\n    public static void main(String[] args) {\n        Scanner in = new Scanner(System.in);\n        List<String[]> pairs = new ArrayList<>();\n        while (in.hasNext()) pairs.add(new String[] {in.next(), in.next()});\n\n        // your code here\n    }\n}\n', idiom: 'A small `record Pair(String user, String used)` reads better than `a[0]` and `a[1]`.' },
+  },
+  questions: {
+    'md-names-default': { answer: 1, explain: 'Without a word, a Java method is open to its own package, the classes in the same folder. `public` opens it to all, `private` closes it.' },
+    'md-build-late': { explain: 'javac checks every name in the class, whether its line ever runs or not.' },
+    'md-build-once': { explain: 'The JVM loads a class once, when it is first used, and its `static` block runs then.' },
+    'md-build-link': { code: 'error: package shop does not exist\nimport shop.Prices;', explain: 'javac looked for a folder called shop, with Prices in it, from the folder you are in. It was not there.' },
+    'md-lay-list': { prompt: 'You open a Java project that uses Maven. Which file tells you which outside packages it uses?', options: ['pom.xml', 'Main.java', 'README.md', '.gitignore'], explain: 'pom.xml names the project and its dependencies. A project with Gradle has build.gradle instead.' },
   },
 }
 export default pack
