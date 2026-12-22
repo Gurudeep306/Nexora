@@ -384,7 +384,7 @@
         {
           "option": "A",
           "correct": true,
-          "reason": "Gain on A $= 2 \\times (55-50) = +10$; loss on B $= 1 \\times (80-70) = -10$; net $0$."
+          "reason": "Gain on A $= 2 \\times (55-50) = +10$; loss on B $= -1 \\times (80-70) = -10$; net $0$."
         },
         {
           "option": "B",
@@ -4714,6 +4714,10 @@
               }
             ]
           }
+        },
+        {
+          "title": "Match the option",
+          "body": "$F = \\overline{B}$, written $B'$ in the options: option (B). Check: $m_4$ ($0100$) has $B = 1$ and is not in the list, as expected."
         }
       ],
       "answer": {

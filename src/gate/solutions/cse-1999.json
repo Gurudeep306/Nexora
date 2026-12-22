@@ -10,12 +10,20 @@
       ],
       "steps": [
         {
-          "title": "Contrapositive",
-          "body": "Suppose $X(\\omega)<5$ at every sample point. Then $E[X]=\\sum_\\omega X(\\omega)P(\\omega)<\\sum_\\omega 5\\,P(\\omega)=5$, contradicting $E[X]=5$."
+          "title": "Think of the opposite",
+          "body": "Suppose $X$ were below $5$ at every point. Then the average would be below $5$ too. So some point has $X \\ge 5$."
         },
         {
-          "title": "Conclusion",
-          "body": "So at least one sample point has $X\\ge 5$. Equality alone or strict excess alone is not forced: $X\\equiv5$ has no point $>5$; $X\\in\\{0,10\\}$ with probability $\\tfrac12$ each has no point $=5$."
+          "title": "(A)",
+          "body": "Let $X$ be $0$ or $10$, each with probability $\\frac12$. The mean is $5$, but $X$ is never $5$. False."
+        },
+        {
+          "title": "(B)",
+          "body": "Let $X$ always be $5$. It is never greater than $5$. False."
+        },
+        {
+          "title": "Answer",
+          "body": "Greater than or equal to $5$: option (C)."
         }
       ],
       "answer": {
@@ -60,12 +68,16 @@
       ],
       "steps": [
         {
-          "title": "Size of A×A",
-          "body": "$|A\\times A|=n\\cdot n=n^2$."
+          "title": "What a relation is",
+          "body": "A binary relation on a set $A$ is any set of ordered pairs from $A$, that is, any subset of $A \\times A$."
         },
         {
-          "title": "Count subsets",
-          "body": "Each of the $n^2$ ordered pairs is either in or out of the relation: $2^{n^2}$ relations."
+          "title": "Number of pairs",
+          "body": "$|A \\times A| = n \\times n = n^2$."
+        },
+        {
+          "title": "Number of subsets",
+          "body": "Each pair is either in the relation or not: $2$ choices for each of the $n^2$ pairs, so $2^{n^2}$ relations. Option (C)."
         }
       ],
       "answer": {
@@ -215,12 +227,24 @@
       ],
       "steps": [
         {
-          "title": "Closed operations",
-          "body": "Given grammars with starts $S_1,S_2$: $S\\to S_1\\mid S_2$ gives union; $S\\to SS_1\\mid\\varepsilon$ gives Kleene star."
+          "title": "Union",
+          "body": "$S \\to S_1 \\mid S_2$ joins the two grammars."
         },
         {
-          "title": "Not closed",
-          "body": "$\\{a^nb^nc^m\\}\\cap\\{a^mb^nc^n\\}=\\{a^nb^nc^n\\}$ is not context-free, so no closure under intersection; by De Morgan with union, none under complement either."
+          "title": "Kleene closure",
+          "body": "$S \\to S S_1 \\mid \\varepsilon$ repeats one grammar."
+        },
+        {
+          "title": "Intersection",
+          "body": "$\\{a^n b^n c^m\\} \\cap \\{a^m b^n c^n\\} = \\{a^n b^n c^n\\}$ is not context-free. So there is no closure."
+        },
+        {
+          "title": "Complement",
+          "body": "With union and complement we could build the intersection. So complement fails too."
+        },
+        {
+          "title": "Answer",
+          "body": "Union and Kleene closure: option (B)."
         }
       ],
       "answer": {
@@ -484,12 +508,16 @@
       ],
       "steps": [
         {
-          "title": "Match",
-          "body": "- Thread → virtual **CPU** (3)\n- Virtual address space → **memory** (2)\n- File system → **disk** (4)\n- Signal → software **interrupt** (1)"
+          "title": "Thread and address space",
+          "body": "A thread is a stream of execution, as if it had its own **CPU** (3). A virtual address space makes each process feel it has its own **memory** (2)."
         },
         {
-          "title": "Result",
-          "body": "A-3, B-2, C-4, D-1 → option (c)."
+          "title": "File system and signal",
+          "body": "A file system hides the blocks of the **disk** (4). A signal stops a process to handle an event, as an **interrupt** (1) stops the CPU."
+        },
+        {
+          "title": "Answer",
+          "body": "A–3, B–2, C–4, D–1: option (C)."
         }
       ],
       "answer": {
@@ -531,12 +559,20 @@
       ],
       "steps": [
         {
-          "title": "Compare",
-          "body": "Nearest cylinder next (SSTF) always picks the request with the smallest seek, so the average seek per request is lowest and requests served per second highest. FCFS ignores head position, farthest-next maximises seeks, and the elevator algorithm trades some seek time for fairness."
+          "title": "What costs time",
+          "body": "The movement of the head. The less it moves for one request, the more requests are served per second."
+        },
+        {
+          "title": "Nearest cylinder next",
+          "body": "It always takes the shortest movement. So it is likely to give the best throughput."
+        },
+        {
+          "title": "The others",
+          "body": "(A) makes the movements as long as possible. (C) takes no notice of the position. (D) is fairer, but often moves a little more."
         },
         {
           "title": "Answer",
-          "body": "SSTF gives the best throughput (at the cost of possible starvation)."
+          "body": "Option (B). Its weakness: far requests may wait very long."
         }
       ],
       "answer": {
@@ -581,12 +617,20 @@
       ],
       "steps": [
         {
-          "title": "Mechanism",
-          "body": "The user process loads the call number and arguments, then executes a trap instruction; the CPU switches to kernel mode and jumps through the interrupt vector to the handler."
+          "title": "The problem",
+          "body": "A user program may not run operating system code directly. The processor must first change to kernel mode."
         },
         {
-          "title": "Why not others",
-          "body": "Privileged instructions cannot be executed in user mode — that is exactly why a trap is needed."
+          "title": "How it is done",
+          "body": "The program runs a special trap instruction, a **software interrupt**. The processor changes the mode and jumps to a fixed place in the kernel."
+        },
+        {
+          "title": "Answer",
+          "body": "Option (A)."
+        },
+        {
+          "title": "Why not (D)",
+          "body": "A privileged instruction is not allowed in user mode, so a user program could not use it to ask."
         }
       ],
       "answer": {
@@ -627,12 +671,16 @@
       ],
       "steps": [
         {
-          "title": "Definition",
-          "body": "If $a_i=a_j$ with $i<j$ in the input, a stable sort places $a_i$ before $a_j$ in the output."
+          "title": "What stable means",
+          "body": "Suppose two records have the **same key**. The sort is stable if the one that came first in the input also comes first in the output."
         },
         {
-          "title": "Answer",
-          "body": "Option (b)."
+          "title": "A small example",
+          "body": "Sort $(2,a), (1,b), (2,c)$ by the number. A stable sort gives $(1,b), (2,a), (2,c)$: $a$ stays before $c$. An unstable sort may give $(1,b), (2,c), (2,a)$."
+        },
+        {
+          "title": "Match",
+          "body": "\"Maintains the relative order of non-distinct elements\" is option (B). The others talk about time, method or space, which have nothing to do with stability."
         }
       ],
       "answer": {
@@ -1009,12 +1057,20 @@
       ],
       "steps": [
         {
-          "title": "Square repeatedly",
-          "body": "$a\\to a^2\\to a^4\\to\\cdots\\to a^{2^k}$: each step is one multiplication. With $n=2^k$, that is $k=\\log_2 n$ multiplications."
+          "title": "Square again and again",
+          "body": "$a \\to a^2 \\to a^4 \\to a^8 \\dots$ Each step is one multiplication and doubles the exponent."
         },
         {
-          "title": "Optimality",
-          "body": "Each multiplication at most doubles the largest exponent available, so reaching $n$ needs at least $\\log_2 n$ multiplications."
+          "title": "Count",
+          "body": "With $n = 2^k$ we need $k = \\log_2 n$ steps."
+        },
+        {
+          "title": "Can it be faster?",
+          "body": "No. One multiplication can at most double the largest exponent we have."
+        },
+        {
+          "title": "Answer",
+          "body": "$\\log_2 n$, option (A). Check: $a^8$ needs $3$ multiplications."
         }
       ],
       "answer": {
@@ -1056,12 +1112,20 @@
       ],
       "steps": [
         {
-          "title": "Hierarchy",
-          "body": "Canonical LR(1) items carry full lookahead per state; LALR merges states with equal cores (may add reduce–reduce conflicts); SLR uses FOLLOW sets (coarser still). LL(1) grammars are a subset of LR(1)."
+          "title": "What power means",
+          "body": "A parsing method is more powerful if it can handle more grammars."
+        },
+        {
+          "title": "Order the LR methods",
+          "body": "SLR uses FOLLOW sets. LALR uses more exact lookaheads but merges states. Canonical LR keeps all states apart. So SLR < LALR < canonical LR."
+        },
+        {
+          "title": "LL(1)",
+          "body": "Every LL(1) grammar is also LR(1)."
         },
         {
           "title": "Answer",
-          "body": "Canonical LR is the most powerful."
+          "body": "Canonical LR: option (B). Its price is a very large table."
         }
       ],
       "answer": {
@@ -1103,12 +1167,20 @@
       ],
       "steps": [
         {
+          "title": "How a join works",
+          "body": "It checks every pair (one tuple of R, one tuple of S) and keeps the pairs that satisfy the condition."
+        },
+        {
           "title": "Maximum",
-          "body": "If every tuple of R matches every tuple of S (or there is no join condition), the result is $R\\times S$ with $mn$ tuples."
+          "body": "There are $m \\times n$ pairs. If all of them match, the result has $mn$ tuples."
         },
         {
           "title": "Minimum",
-          "body": "If no pair satisfies the condition, the result is empty: 0 tuples."
+          "body": "If no pair matches, the result is empty: $0$ tuples."
+        },
+        {
+          "title": "Answer",
+          "body": "$mn$ and $0$: option (B)."
         }
       ],
       "answer": {
@@ -1150,12 +1222,16 @@
       ],
       "steps": [
         {
-          "title": "Translate",
-          "body": "The TRC expression is $\\sigma_{A=10\\wedge B=20}(r)$."
+          "title": "Read the expression",
+          "body": "It keeps the tuples of $r$ in which $A = 10$ **and** $B = 20$. In algebra this is $\\sigma_{A=10 \\wedge B=20}(r)$."
         },
         {
-          "title": "Rewrite",
-          "body": "$\\sigma_{p\\wedge q}(r)=\\sigma_p(r)\\cap\\sigma_q(r)$, which is option (c)."
+          "title": "Split the \"and\"",
+          "body": "A tuple passes both tests exactly when it is in both selections: $$\\sigma_{A=10 \\wedge B=20}(r) = \\sigma_{A=10}(r) \\cap \\sigma_{B=20}(r)$$ This is option (C)."
+        },
+        {
+          "title": "Why the others fail",
+          "body": "(A) and (B) keep tuples that pass only one of the tests (\"or\"). (D) keeps those with $A = 10$ and $B \\ne 20$."
         }
       ],
       "answer": {
@@ -1370,12 +1446,16 @@
       ],
       "steps": [
         {
-          "title": "Sets",
-          "body": "The cache has $2c$ blocks with 2 blocks per set: $2c/2=c$ sets."
+          "title": "Number of sets",
+          "body": "The cache has $2c$ blocks and every set holds $2$ of them: $\\frac{2c}{2} = c$ sets, numbered $0$ to $c - 1$."
         },
         {
-          "title": "Mapping",
-          "body": "Block $k$ goes to set $k\\bmod c$."
+          "title": "Where a block goes",
+          "body": "Memory blocks are dealt to the sets in turn: block $0$ to set $0$, block $1$ to set $1$, …, block $c$ back to set $0$. So block $k$ goes to set $k \\bmod c$, option (B)."
+        },
+        {
+          "title": "Why not k mod 2c",
+          "body": "That would be a direct-mapped cache, where each of the $2c$ blocks is its own set."
         }
       ],
       "answer": {
@@ -1417,12 +1497,20 @@
       ],
       "steps": [
         {
-          "title": "Iteration",
-          "body": "$x_{n+1} = x_n - \\dfrac{f(x_n)}{f'(x_n)}$. Convergence (quadratic) is guaranteed only when $x_0$ is close enough to a simple root and $f'$ does not vanish nearby."
+          "title": "(A) Always?",
+          "body": "Take $f(x) = x^3 - 2x + 2$ and $x_0 = 0$. The next value is $1$, then $0$, then $1$, and so on without end. No."
         },
         {
-          "title": "Counter-examples",
-          "body": "- $f(x)=x^3-2x+2$ (a polynomial) with $x_0=0$: $f(0)=2$, $f'(0)=-2$, so $x_1 = 0-\\frac{2}{-2}=1$; $f(1)=1$, $f'(1)=1$, so $x_2 = 1-\\frac{1}{1}=0$ — it cycles $0,1,0,1,\\dots$ forever.\n- $f(x)=x^{1/3}$: $x_{n+1}=x_n-\\frac{x_n^{1/3}}{\\frac13 x_n^{-2/3}}=x_n-3x_n=-2x_n$, which diverges from every $x_0\\ne 0$.\n\nSo it does not always converge, being a polynomial is not enough, and the sign of $f(x_0)$ is irrelevant."
+          "title": "(B) Only for polynomials?",
+          "body": "The example is a polynomial and still fails. And for many other functions, such as $\\cos x - x$, it works well. No."
+        },
+        {
+          "title": "(C) Only if $f(x_0) < 0$?",
+          "body": "For $x^2 - 2$ it also works from $x_0 = 2$, where $f$ is positive. No."
+        },
+        {
+          "title": "Answer",
+          "body": "None of these: option (D). What matters is a starting value near the root, and $f' \\ne 0$ there."
         }
       ],
       "answer": {
@@ -1464,12 +1552,16 @@
       ],
       "steps": [
         {
-          "title": "Closure of EC",
-          "body": "$\\{E,C\\}$ → $E\\to A$ adds $A$ → $A\\to B$ adds $B$ → $C\\to F$ adds $F$ → $EC\\to D$ adds $D$. So $(EC)^+ = \\{A,B,C,D,E,F\\}$."
+          "title": "What must be in every key",
+          "body": "$E$ and $C$ are on no right side, so nothing can give them. Every key contains both."
         },
         {
-          "title": "Minimality and others",
-          "body": "$E^+=\\{E,A,B\\}$, $C^+=\\{C,F\\}$, so EC is minimal. No FD has $E$ or $C$ on the right, so every key must contain both $E$ and $C$ — CD, AE, AC all fail."
+          "title": "Is EC enough?",
+          "body": "$E$ gives $A$, $A$ gives $B$, $C$ gives $F$, and $EC$ gives $D$. That is everything."
+        },
+        {
+          "title": "Answer",
+          "body": "$EC$: option (B). The other options miss $E$ or $C$."
         }
       ],
       "answer": {
@@ -1513,12 +1605,20 @@
       ],
       "steps": [
         {
-          "title": "Range queries",
-          "body": "In a B+ tree all keys are in the leaves, which are chained left-to-right. A range $[a,b]$ needs one root-to-leaf search for $a$ plus a sequential leaf scan. In a B-tree the keys are spread over internal nodes, so an in-order traversal up and down the tree is needed."
+          "title": "How they differ",
+          "body": "In a B$^+$ tree all keys are in the leaves, and the leaves are linked. In a B-tree the keys are spread over all levels."
         },
         {
-          "title": "Other claims",
-          "body": "Both structures are disk-oriented; either can serve as primary or secondary index; height grows as $\\Theta(\\log_m n)$ with the number of records $n$."
+          "title": "Range query",
+          "body": "In the B$^+$ tree: search the beginning once, then simply go along the leaves. In the B-tree one must go up and down again and again."
+        },
+        {
+          "title": "The others",
+          "body": "Both are used on disks (A) and for all kinds of indexes (C). The height grows with the number of records (D)."
+        },
+        {
+          "title": "Answer",
+          "body": "Option (B)."
         }
       ],
       "answer": {
@@ -1616,12 +1716,16 @@
       ],
       "steps": [
         {
-          "title": "Choices per kind",
-          "body": "The first girl can take $0..10$ roses (11 ways), $0..15$ sunflowers (16 ways), $0..14$ daffodils (15 ways); the second girl gets the rest."
+          "title": "What decides a division",
+          "body": "Flowers of one kind are all alike, so only the numbers matter. Once the first girl's share is fixed, the second girl gets the rest."
+        },
+        {
+          "title": "Choices for each kind",
+          "body": "Roses: $0$ to $10$, which is $11$ ways. Sunflowers: $0$ to $15$, $16$ ways. Daffodils: $0$ to $14$, $15$ ways."
         },
         {
           "title": "Multiply",
-          "body": "$11\\times16\\times15 = 176\\times15 = 2640$."
+          "body": "$11 \\times 16 \\times 15 = 2640$, option (C)."
         }
       ],
       "answer": {
@@ -1667,12 +1771,20 @@
       ],
       "steps": [
         {
-          "title": "Poset and lattice",
-          "body": "The three properties make $(L,R)$ a poset. Existence of $lub(a,b)$ and $glb(a,b)$ for every pair is the definition of a lattice."
+          "title": "Poset",
+          "body": "A relation that is reflexive, anti-symmetric and transitive is a partial order. So $L$ is a poset: (A) is true."
         },
         {
-          "title": "Not necessarily Boolean",
-          "body": "A Boolean algebra also needs a bounded, distributive, complemented lattice. The chain $\\{1,2,3\\}$ under $\\le$ is a lattice but $2$ has no complement, so it is not Boolean."
+          "title": "Lattice",
+          "body": "A poset in which every two elements have a least upper bound and a greatest lower bound is a lattice: (C) is true."
+        },
+        {
+          "title": "Boolean algebra",
+          "body": "It also needs a complement for every element. In the chain $1 < 2 < 3$ the element $2$ has none. So (B) need not be true."
+        },
+        {
+          "title": "Answer",
+          "body": "(A) and (C)."
         }
       ],
       "answer": {
@@ -1715,12 +1827,24 @@
       ],
       "steps": [
         {
-          "title": "Check each statement",
-          "body": "- (A) $L_1-L_2=L_1\\cap\\overline{L_2}$; $\\overline{L_2}$ is regular, so this is always context-free. The claim \"not context free\" is **false**.\n- (B) CFL $\\cap$ regular is CFL — **true**.\n- (C) CFLs are not closed under complement (the complement of $\\{ww\\}$ is a CFL but $\\{ww\\}$ is not), so \"$\\sim L_1$ is context free\" is **false** in general.\n- (D) Regular languages are closed under complement — **true**."
+          "title": "(A)",
+          "body": "$L_1 - L_2$ is $L_1$ together with the complement of $L_2$, which is regular. This is always context-free. The statement says \"not\", so it is **false**."
         },
         {
-          "title": "Pick the false ones",
-          "body": "The question asks which are **false**: (A) and (C)."
+          "title": "(B)",
+          "body": "Context-free together with regular stays context-free. True."
+        },
+        {
+          "title": "(C)",
+          "body": "Context-free languages are not closed under complement. As a general statement it is **false**."
+        },
+        {
+          "title": "(D)",
+          "body": "Exchange final and non-final states. True."
+        },
+        {
+          "title": "Answer",
+          "body": "The false ones are (A) and (C)."
         }
       ],
       "answer": {
@@ -1766,12 +1890,20 @@
       ],
       "steps": [
         {
-          "title": "Why",
-          "body": "If the language were Turing-complete, a program for terminates() would contradict the undecidability of halting. If every program in the language halts, terminates() is just \"return true\", which is programmable."
+          "title": "What the function terminates() needs",
+          "body": "If the language is as strong as a Turing machine, no program can test whether others halt. So we must leave out everything that could run without end. Then the answer is always \"yes\"."
         },
         {
-          "title": "Which constructs give unbounded computation",
-          "body": "- (v) arbitrary goto — backward jumps form unbounded loops.\n- (vii) recursive calls — unbounded recursion.\n- (viii) repeat loop — runs until a condition, unbounded.\n\nAssignment, if-then-else, forward goto, non-recursive calls and bounded for-loops (loop variable cannot be changed) always terminate."
+          "title": "Dangerous",
+          "body": "(v) jumping back, (vii) recursion, (viii) repeating until a condition holds. All of them may go on for ever."
+        },
+        {
+          "title": "Harmless",
+          "body": "Assignment, if-then-else, jumping forward, normal calls, and for loops whose number of rounds is fixed."
+        },
+        {
+          "title": "Answer",
+          "body": "(v), (vii), (viii): option (B)."
         }
       ],
       "answer": {
@@ -1914,12 +2046,20 @@
       ],
       "steps": [
         {
-          "title": "Keys",
-          "body": "$S^+ = \\{S,T,U,V\\}$ by following the cycle; likewise $T^+,U^+,V^+$. So $S$, $T$, $U$, $V$ are all keys."
+          "title": "Find the keys",
+          "body": "$S \\to T \\to U \\to V \\to S$ is a circle. From each attribute we reach all the others. So $S$, $T$, $U$ and $V$ are **all** keys."
         },
         {
-          "title": "Projected relations",
-          "body": "In any $R_i\\subseteq\\{S,T,U,V\\}$ every attribute still determines all of $R_i$ (through the cycle), so every attribute is a key there. No non-prime attribute exists, so there is no partial or transitive dependency of a non-prime attribute: each $R_i$ is in 3NF (indeed BCNF) and therefore also in 2NF."
+          "title": "After the split",
+          "body": "In each part every attribute still determines all others of this part, because we can go round the circle. So every attribute is a key there too."
+        },
+        {
+          "title": "Normal form",
+          "body": "If every attribute is a key, there is no non-prime attribute that could cause trouble. Each part is in 2NF, 3NF and even BCNF."
+        },
+        {
+          "title": "Answer",
+          "body": "Option (D). (C) is never possible: 3NF always includes 2NF."
         }
       ],
       "answer": {
@@ -2081,12 +2221,28 @@
       ],
       "steps": [
         {
-          "title": "Needed",
-          "body": "- Privileged vs user mode: otherwise any user program can execute I/O, halt, or reprogram the timer — no protection.\n- Address translation (at least base/limit relocation): otherwise a process can read or overwrite other processes and the kernel, and processes cannot be relocated in memory."
+          "title": "What must such a system do?",
+          "body": "It must protect the users from each other and itself from the users."
         },
         {
-          "title": "Not needed",
-          "body": "- DMA: the CPU can do programmed I/O, just slower.\n- Demand paging: many multi-user systems ran with swapping or plain segmentation."
+          "title": "Two modes (C)",
+          "body": "Without them every program could stop the machine or use the devices as it likes. Needed."
+        },
+        {
+          "title": "Address translation (A)",
+          "body": "Without it every program could read and change the memory of the others. Needed."
+        },
+        {
+          "title": "DMA (B)",
+          "body": "The processor can also move the data itself. This is slower, but it works."
+        },
+        {
+          "title": "Demand paging (D)",
+          "body": "Whole programs can be swapped in and out instead. Not needed."
+        },
+        {
+          "title": "Answer",
+          "body": "(A) and (C)."
         }
       ],
       "answer": {
@@ -2129,12 +2285,24 @@
       ],
       "steps": [
         {
-          "title": "Advantages",
-          "body": "- Each process has its own page table, so address spaces are protected from each other (B).\n- Only needed pages are resident, so a program larger than physical memory can run (D)."
+          "title": "(B)",
+          "body": "Each process has its own page table. So it cannot reach the memory of others. An advantage."
         },
         {
-          "title": "Not advantages",
-          "body": "- Access is *slower* on average (page-table/TLB lookup, page faults), so (A) is false.\n- Load-position-independent linking is provided by dynamic relocation in general (a base register does it too); it is not the characteristic advantage of virtual memory, and the accepted key lists only (B) and (D)."
+          "title": "(D)",
+          "body": "Only the pages in use must be in memory. So a program may be larger than the memory. An advantage."
+        },
+        {
+          "title": "(A)",
+          "body": "Each access needs a translation, and sometimes a page must be fetched. It is slower, not faster."
+        },
+        {
+          "title": "(C)",
+          "body": "A simple base register already makes this possible. So it is usually not counted as an advantage of virtual memory."
+        },
+        {
+          "title": "Answer",
+          "body": "(B) and (D). Some books also accept (C)."
         }
       ],
       "answer": {
@@ -2178,12 +2346,16 @@
       ],
       "steps": [
         {
-          "title": "What a context switch does",
-          "body": "Save A’s registers/PC into its PCB and load B’s (A); switch the page-table base register (B); flush/invalidate the TLB unless entries are tagged with an ASID (D)."
+          "title": "What a switch must do",
+          "body": "Save the registers of A and load those of B. Use the page tables of B. Clear the translation look-aside buffer, because its entries belong to A."
         },
         {
-          "title": "What it does not do",
-          "body": "Writing A’s memory image to disk (C) happens only when the medium-term scheduler swaps a process out under memory pressure."
+          "title": "What it need not do",
+          "body": "Write A's memory to the disk. That would be far too slow. It is done only when memory is short."
+        },
+        {
+          "title": "Answer",
+          "body": "(C). (Some processors mark the entries with the process number, so that they need not be cleared.)"
         }
       ],
       "answer": {
@@ -2299,12 +2471,16 @@
       ],
       "steps": [
         {
-          "title": "Remove blanks",
-          "body": "The statement becomes `DO10I=1.25`. A DO statement needs a comma after the initial value (`DO 10 I = 1,25`); here there is a decimal point."
+          "title": "A feature of old Fortran",
+          "body": "Blanks have no meaning, so the statement is the same as `DO10I = 1.25`."
         },
         {
-          "title": "Tokens",
-          "body": "It is an assignment to the variable `DO10I`: tokens `DO10I`, `=`, `1.25` → **3**."
+          "title": "Loop or assignment?",
+          "body": "A DO loop would need a comma: `DO 10 I = 1, 25`. Here there is a decimal point, so it is an assignment to a variable named `DO10I`."
+        },
+        {
+          "title": "Count the tokens",
+          "body": "`DO10I`, `=` and `1.25`: $3$ tokens, option (A)."
         }
       ],
       "answer": {
@@ -2518,12 +2694,20 @@
       ],
       "steps": [
         {
-          "title": "What RAID gives",
-          "body": "- Fault tolerance: mirroring (RAID 1) or parity (RAID 3/5) survive a disk failure.\n- High speed: striping (RAID 0, 5) reads/writes several disks in parallel."
+          "title": "Fault tolerance",
+          "body": "A copy of the data (mirroring) or a parity block lets the system go on when one disk fails. (A) is right."
         },
         {
-          "title": "What it does not give",
-          "body": "Data density is a property of the individual disk’s recording; redundancy actually lowers usable capacity."
+          "title": "Speed",
+          "body": "The data is spread over several disks, which work at the same time. (B) is right."
+        },
+        {
+          "title": "Data density",
+          "body": "This is how tightly bits are packed on one disk. RAID does not change it, and copies even cost space. (C) is wrong."
+        },
+        {
+          "title": "Answer",
+          "body": "(A) and (B)."
         }
       ],
       "answer": {
@@ -2567,12 +2751,20 @@
       ],
       "steps": [
         {
-          "title": "Compare",
-          "body": "- Hardwired: combinational logic, no control-memory access.\n- Horizontal: one control-memory access per micro-op, bits used directly.\n- Vertical: control-memory access **plus** decoders for the encoded fields, and fewer parallel micro-ops per word."
+          "title": "Hardwired",
+          "body": "Only logic gates. No memory must be read: the fastest."
         },
         {
-          "title": "Order",
-          "body": "Hardwired > horizontal > vertical."
+          "title": "Horizontal",
+          "body": "A control word is read from memory, and its bits drive the hardware directly."
+        },
+        {
+          "title": "Vertical",
+          "body": "A control word is read too, but its fields are coded and must first be decoded. Fewer things happen at the same time: the slowest."
+        },
+        {
+          "title": "Answer",
+          "body": "Hardwired, horizontal, vertical: (B)."
         }
       ],
       "answer": {
@@ -2846,12 +3038,20 @@
       ],
       "steps": [
         {
-          "title": "Instruction set and modes",
-          "body": "RISC keeps a small set of simple instructions (A) with only a few addressing modes (B). Only loads and stores touch memory."
+          "title": "(A) and (B)",
+          "body": "RISC means a small set of simple instructions with few addressing modes. Both right."
         },
         {
-          "title": "Registers and control",
-          "body": "Because operands stay in registers, RISC machines have many general-purpose registers (C). Simple fixed-length instructions make hard-wired control practical, whereas CISC usually needs microprogramming (D).\n\nAll four statements hold."
+          "title": "(C)",
+          "body": "Only load and store use the memory. All other operands are in registers, so many are needed. Right."
+        },
+        {
+          "title": "(D)",
+          "body": "Simple instructions of equal length can be controlled by fixed circuits. CISC usually uses a microprogram. Right."
+        },
+        {
+          "title": "Answer",
+          "body": "All four: (A), (B), (C) and (D)."
         }
       ],
       "answer": {
@@ -3072,12 +3272,20 @@
       ],
       "steps": [
         {
-          "title": "Statements A and B",
-          "body": "A SELECT keeps duplicate rows unless DISTINCT is written, so A is false. Indexes are physical access paths. A query runs without them, only slower, so B is false."
+          "title": "(A)",
+          "body": "SQL keeps duplicates. They go away only if we write DISTINCT. False."
         },
         {
-          "title": "Statement C",
-          "body": "A table cannot have two columns with the same name, so C is false. The only correct choice is **D**."
+          "title": "(B)",
+          "body": "An index only makes a query faster. Without one the table is read from start to end. False."
+        },
+        {
+          "title": "(C)",
+          "body": "Two columns of one table cannot have the same name. False."
+        },
+        {
+          "title": "Answer",
+          "body": "None of the above: (D)."
         }
       ],
       "answer": {
@@ -3121,12 +3329,20 @@
       ],
       "steps": [
         {
-          "title": "What reflexivity requires",
-          "body": "Reflexive means $\\forall x\\in A,\\ xRx$. The proof has to work for **every** element of $A$."
+          "title": "What must be shown",
+          "body": "$xRx$ for **every** element $x$ of the set."
         },
         {
-          "title": "The gap",
-          "body": "The proof starts from \"$xRy$\". This is only possible if $x$ is related to at least one $y$. An element $x$ that is related to nothing gives no $y$, and so no way to derive $xRx$.\n\nThe argument only shows: if $x$ is related to some $y$, then $xRx$."
+          "title": "Where the proof begins",
+          "body": "With \"$xRy$\". So it already assumes that $x$ is related to some $y$."
+        },
+        {
+          "title": "The flaw",
+          "body": "An element that is related to nothing has no such $y$. For it the proof says nothing, and $xRx$ need not hold."
+        },
+        {
+          "title": "What is really proved",
+          "body": "Only this: if $x$ is related to something, then $xRx$."
         }
       ],
       "answer": {
@@ -3146,12 +3362,20 @@
       ],
       "steps": [
         {
-          "title": "Construct R",
-          "body": "Let $A=\\{1,2\\}$ and $R=\\{(1,1)\\}$."
+          "title": "Find the hole in the proof",
+          "body": "It starts with \"from $xRy$\". If some $x$ is related to nothing, there is no such pair to start from. That $x$ is the place to look."
         },
         {
-          "title": "Check properties",
-          "body": "- **Symmetric:** the only pair $(1,1)$ is its own reverse.\n- **Transitive:** $(1,1),(1,1)\\Rightarrow(1,1)\\in R$.\n- **Not reflexive:** $(2,2)\\notin R$.\n\nThe empty relation on any non-empty set works as well."
+          "title": "Example",
+          "body": "$A = \\{1, 2\\}$ and $R = \\{(1, 1)\\}$."
+        },
+        {
+          "title": "Check",
+          "body": "Symmetric: $(1, 1)$ turned round is itself. Transitive: $(1, 1)$ and $(1, 1)$ give $(1, 1)$. Not reflexive: $(2, 2)$ is missing."
+        },
+        {
+          "title": "Even simpler",
+          "body": "The empty relation on a non-empty set also works."
         }
       ],
       "answer": {
@@ -3175,6 +3399,10 @@
         {
           "title": "One-to-one",
           "body": "If $ah_1=ah_2$, multiply on the left by $a^{-1}$ to get $h_1=h_2$. So $f$ is a bijection and $|aH|=|H|$."
+        },
+        {
+          "title": "Conclude",
+          "body": "A bijection between two finite sets means they have the same number of elements. $H$ is finite because $G$ is finite, so $|aH| = |H|$, as required."
         }
       ],
       "answer": {
@@ -3219,12 +3447,20 @@
       ],
       "steps": [
         {
-          "title": "Cosets cover G",
-          "body": "Each $a\\in G$ lies in its own coset $aH$, since $a=ae$ and $e\\in H$. So the cosets cover $G$."
+          "title": "Every element is in a coset",
+          "body": "$a = a e$ and $e \\in H$, so $a$ is in $aH$. The cosets together cover $G$."
         },
         {
-          "title": "Count",
-          "body": "By (b) the distinct cosets are pairwise disjoint, say $k$ of them. By (a) each has $|H|$ elements. So $|G|=k\\,|H|$, and $|H|$ divides $|G|$."
+          "title": "They do not overlap",
+          "body": "By part (b) two cosets are either equal or have nothing in common. Let there be $k$ different ones."
+        },
+        {
+          "title": "They have equal size",
+          "body": "By part (a) each coset has $|H|$ elements."
+        },
+        {
+          "title": "Conclude",
+          "body": "$|G| = k \\cdot |H|$, so $|H|$ divides $|G|$. This is Lagrange's theorem."
         }
       ],
       "answer": {
@@ -3242,8 +3478,12 @@
       "given": "Edges: A–B, A–D, A–E, A–F, B–C, B–D, C–F, D–E, D–F, E–F (10 edges).",
       "steps": [
         {
+          "title": "What to do",
+          "body": "Remove the edges of the set and see whether the graph falls apart."
+        },
+        {
           "title": "Set (i)",
-          "body": "Remove A–B, E–F, B–D, A–E and A–D. The edges left are A–F, B–C, C–F, D–E and D–F. Following them, A–F–C–B and F–D–E connect all six vertices. So (i) is **not** a cut.",
+          "body": "The edges left are A–F, B–C, C–F, D–E and D–F. We can still go A–F–C–B and F–D–E, so all six vertices are connected. **Not a cut.**",
           "scene": {
             "edgeTones": {
               "A>B": "muted",
@@ -3262,7 +3502,7 @@
         },
         {
           "title": "Set (ii)",
-          "body": "Remove B–D, C–F and A–B. B now has only edge B–C, and C has only C–B. So $\\{B,C\\}$ is separated from $\\{A,D,E,F\\}$, and (ii) **is** a cut.",
+          "body": "Without B–D, C–F and A–B, the vertices B and C are joined only with each other. They are separated from A, D, E, F. **A cut.**",
           "scene": {
             "edgeTones": {
               "B>D": "error",
@@ -3270,15 +3510,19 @@
               "A>B": "error"
             },
             "tones": {
-              "B": "warning",
-              "C": "warning",
-              "A": "info",
-              "D": "info",
-              "E": "info",
-              "F": "info"
+              "B": "cat1",
+              "C": "cat1",
+              "A": "cat2",
+              "D": "cat2",
+              "E": "cat2",
+              "F": "cat2"
             },
             "caption": "(ii) separates {B, C} from {A, D, E, F}"
           }
+        },
+        {
+          "title": "Answer",
+          "body": "Only (ii)."
         }
       ],
       "answer": {
@@ -3376,8 +3620,8 @@
       ],
       "steps": [
         {
-          "title": "Degrees",
-          "body": "deg A = 4, deg B = 3, deg C = 2, deg D = 4, deg E = 3, deg F = 4. Removing C's two edges, B–C and C–F, isolates C. So the min-cut is at most 2.",
+          "title": "Upper limit",
+          "body": "If we remove all edges at one vertex, it stands alone. C has the smallest degree, $2$ (edges B–C and C–F). So $2$ edges are enough.",
           "scene": {
             "tones": {
               "C": "warning"
@@ -3398,8 +3642,12 @@
           }
         },
         {
-          "title": "No bridge",
-          "body": "Every edge lies on a cycle. For example, B–C and C–F lie on B–C–F–A–B, A–E, E–F and D–E lie on A–E–F–A and A–E–D–A, and B–D and D–F lie on B–D–F–A–B. A graph where every edge lies on a cycle has no bridge, so no single edge is a cut.\n\nMin-cut cardinality = **2**."
+          "title": "Is one edge enough?",
+          "body": "Only if some edge lies on no circle. But every edge lies on one, for example on B–C–F–A–B, A–E–F–A, A–E–D–A or B–D–F–A–B. So after removing one edge everything is still connected."
+        },
+        {
+          "title": "Answer",
+          "body": "**2**."
         }
       ],
       "answer": {
@@ -3494,12 +3742,20 @@
       ],
       "steps": [
         {
-          "title": "Degree bound",
-          "body": "Removing all edges at a vertex $v$ isolates $v$, assuming $n\\ge 2$. So these $\\deg(v)$ edges form a cut, and $\\deg(v)\\ge k$ for every $v$."
+          "title": "Edges at one vertex form a cut",
+          "body": "Take any vertex $v$. Removing all edges at $v$ separates it from the rest of the graph (for $n \\ge 2$)."
         },
         {
-          "title": "Handshaking",
-          "body": "$$2|E| = \\sum_{v}\\deg(v) \\ge nk \\implies |E| \\ge \\frac{nk}{2}.$$"
+          "title": "Use the min-cut",
+          "body": "No cut is smaller than $k$, so $\\deg(v) \\ge k$ for every vertex $v$."
+        },
+        {
+          "title": "Add the degrees",
+          "body": "The degrees add up to twice the number of edges: $$2|E| = \\sum_v \\deg(v) \\ge nk$$"
+        },
+        {
+          "title": "Conclude",
+          "body": "$|E| \\ge \\dfrac{nk}{2}$, which was to be proved."
         }
       ],
       "answer": {
@@ -3517,12 +3773,20 @@
       ],
       "steps": [
         {
-          "title": "Counterexample",
-          "body": "Let $\\Sigma=\\{a,b\\}$, $A=\\Sigma^*$ (regular), and $B=\\{a^nb^n\\mid n\\ge0\\}$ (not regular)."
+          "title": "What to look for",
+          "body": "To show \"not necessarily\", one example is enough: $A$ regular, $A \\cup B$ regular, but $B$ not regular."
+        },
+        {
+          "title": "Choose A large",
+          "body": "Take $A = \\Sigma^*$ over $\\Sigma = \\{a, b\\}$. It contains every string, so it is regular and it hides whatever $B$ is."
+        },
+        {
+          "title": "Choose B not regular",
+          "body": "Take $B = \\{a^n b^n \\mid n \\ge 0\\}$, the standard language that is not regular."
         },
         {
           "title": "Check",
-          "body": "$A\\cup B=\\Sigma^*$, which is regular, but $B$ is not regular. So **no**, $B$ need not be regular."
+          "body": "$A \\cup B = \\Sigma^*$, which is regular. But $B$ is not. So the answer is **no**."
         }
       ],
       "answer": {
@@ -3674,12 +3938,20 @@
       ],
       "steps": [
         {
-          "title": "Evaluating the condition",
-          "body": "By hypothesis, HALTS terminates on every input and returns TRUE or FALSE. So the test HALTS($f\\,f$) always finishes."
+          "title": "First part: the test",
+          "body": "HALTS always gives an answer, TRUE or FALSE. So the test HALTS($f\\,f$) always ends."
         },
         {
-          "title": "Both branches",
-          "body": "If TRUE, then $f\\,f$ terminates, so evaluating $f\\,f$ and negating it terminates too. If FALSE, FUNNY returns TRUE immediately. Either way, FUNNY($f$) terminates for every $f$."
+          "title": "If it says TRUE",
+          "body": "Then $f\\,f$ terminates. Working it out and taking \"not\" also ends."
+        },
+        {
+          "title": "If it says FALSE",
+          "body": "FUNNY returns TRUE at once and never starts $f\\,f$."
+        },
+        {
+          "title": "Conclusion",
+          "body": "In both cases FUNNY($f$) terminates, for every $f$."
         }
       ],
       "answer": {
@@ -3697,12 +3969,20 @@
       ],
       "steps": [
         {
-          "title": "Self-application",
-          "body": "Suppose HALTS exists. Consider FUNNY(FUNNY). By (a) it terminates, so HALTS(FUNNY FUNNY) = TRUE."
+          "title": "Suppose HALTS exists",
+          "body": "Then FUNNY is a proper function. By part (a) it always terminates."
+        },
+        {
+          "title": "Apply FUNNY to itself",
+          "body": "FUNNY(FUNNY) terminates, so HALTS(FUNNY FUNNY) is TRUE."
+        },
+        {
+          "title": "Use the definition",
+          "body": "In this case FUNNY(FUNNY) = not(FUNNY FUNNY)."
         },
         {
           "title": "Contradiction",
-          "body": "Then by definition FUNNY(FUNNY) = not(FUNNY FUNNY). A terminating Boolean computation cannot equal its own negation. So HALTS cannot exist, and termination is undecidable."
+          "body": "A value cannot be its own opposite. So the function HALTS cannot exist: no program can decide termination for all programs."
         }
       ],
       "answer": {
@@ -3721,11 +4001,19 @@
       "steps": [
         {
           "title": "Recurrence",
-          "body": "$T(1)=O(1)$ for call A. For $n>1$: $T(n)=T(n-1)+O(1/n)+c$, where $c$ is the constant cost of the test and the call in each activation."
+          "body": "what(n) calls what(n−1) and then B(n). Each call also has a constant cost $c$ for the test and the call: $T(n) = T(n-1) + c + \\frac1n$."
         },
         {
           "title": "Unroll",
-          "body": "$$T(n)=\\sum_{k=2}^{n}\\left(c+\\frac1k\\right)+O(1)=c(n-1)+(H_n-1)+O(1).$$\n$H_n=\\Theta(\\log n)$, so $T(n)=\\Theta(n)+\\Theta(\\log n)=O(n)$."
+          "body": "$T(n) = c(n - 1) + \\left(\\frac12 + \\frac13 + \\dots + \\frac1n\\right) + O(1)$."
+        },
+        {
+          "title": "Compare the parts",
+          "body": "The first grows like $n$, the second only like $\\log n$."
+        },
+        {
+          "title": "Answer",
+          "body": "$O(n)$. Someone who counts only the work of A and B gets $O(\\log n)$, but the $n$ calls themselves take time too."
         }
       ],
       "answer": {
@@ -4334,15 +4622,19 @@
       ],
       "steps": [
         {
-          "title": "What one iteration does",
-          "body": "R2 := R1; R1 := (R1 >> 1) << 1 (LSB cleared). If R2 ≠ R1 the LSB was 1 → R3++. Then at Y, R1 := R1 >> 1, i.e. the original R1 shifted right by one.",
+          "title": "What one round does",
+          "body": "R1 is shifted right and left again, which clears its last bit. If it changed, the last bit was $1$, and R3 grows by $1$. Then R1 moves right by one place.",
           "scene": {
             "reveal": 5
           }
         },
         {
-          "title": "Trace",
-          "body": "- R1 = 5: R2 = 5, R1 → 4, $5 \\ne 4$ → R3 = 1, R1 → 2\n- R1 = 2: R2 = 2, R1 → 2, equal → skip INC, R1 → 1\n- R1 = 1: R2 = 1, R1 → 0, $1 \\ne 0$ → R3 = 2, R1 → 0\n- R1 = 0: JZ Z\n\nFinal: **R1 = 0, R3 = 2**.",
+          "title": "In words",
+          "body": "The program counts the $1$s in R1."
+        },
+        {
+          "title": "Run it with 5",
+          "body": "$5 = 101$: last bit $1$, R3 $= 1$. Then $10$: last bit $0$. Then $1$: last bit $1$, R3 $= 2$. Now R1 is $0$ and the loop ends.",
           "scene": {
             "reveal": 20,
             "hl": [
@@ -4352,6 +4644,10 @@
               }
             ]
           }
+        },
+        {
+          "title": "Answer",
+          "body": "**R1 = 0, R3 = 2.**"
         }
       ],
       "answer": {
@@ -4415,12 +4711,20 @@
       ],
       "steps": [
         {
-          "title": "One iteration",
-          "body": "With $R1 = r$: $R2 = r$, $R1 = 2\\lfloor r/2 \\rfloor$. $R2 \\ne R1$ iff $r$ is odd (LSB = 1), and then R3 increases by 1. At Y, $R1 = \\lfloor r/2 \\rfloor$."
+          "title": "What one round does",
+          "body": "The last bit of R1 is tested by shifting right and then left. If it was $1$, R3 grows by $1$. Then R1 loses this bit."
         },
         {
-          "title": "Invariant",
-          "body": "$R3 + (\\text{number of 1s in } R1) = \\text{number of 1s in } n$ holds initially ($R3=0, R1=n$) and is preserved by every iteration. When the loop ends $R1 = 0$, so R3 = number of 1s in the binary representation of $n$."
+          "title": "What stays true",
+          "body": "R3 $+$ the number of $1$s still in R1 $=$ the number of $1$s in $n$."
+        },
+        {
+          "title": "At the end",
+          "body": "R1 is $0$ and has no $1$s left. So R3 is the whole number."
+        },
+        {
+          "title": "Answer",
+          "body": "**The number of 1s in the binary form of n.** For $n = 5 = 101$ this is $2$, as in part (a)."
         }
       ],
       "answer": {
@@ -4474,12 +4778,20 @@
       ],
       "steps": [
         {
-          "title": "Segment size",
-          "body": "$2^{16}/8 = 2^{13}$ bytes per segment."
+          "title": "Size of a segment",
+          "body": "$2^{16}$ bytes in $8$ equal segments: $2^{13}$ bytes each."
         },
         {
-          "title": "Page-table size vs page size",
-          "body": "Page size $2^p$ ⇒ $2^{13-p}$ pages per segment ⇒ page table $= 2^{13-p} \\times 2 = 2^{14-p}$ bytes.\n$$2^{14-p} \\le 2^p \\iff 14 \\le 2p \\iff p \\ge 7.$$\nMinimum page size $= 2^7 = 128$ bytes."
+          "title": "Size of its page table",
+          "body": "With pages of $2^p$ bytes there are $2^{13-p}$ pages, and each entry takes $2$ bytes: $2^{14-p}$ bytes."
+        },
+        {
+          "title": "Condition",
+          "body": "The page table must fit in one page: $2^{14-p} \\le 2^p$, so $p \\ge 7$."
+        },
+        {
+          "title": "Answer",
+          "body": "The smallest page is $2^7 = 128$ bytes. Check: $64$ pages with $2$-byte entries take exactly $128$ bytes."
         }
       ],
       "answer": {
@@ -4501,11 +4813,15 @@
       "steps": [
         {
           "title": "Virtual page number",
-          "body": "Offset $= \\log_2 512 = 9$ bits, so VPN $= 16-9 = 7$ bits (3 segment bits + 4 page bits)."
+          "body": "A page has $512 = 2^9$ bytes, so $9$ bits are the offset. The page number has $16 - 9 = 7$ bits ($3$ for the segment and $4$ for the page in it)."
         },
         {
-          "title": "Split for a direct-mapped TLB",
-          "body": "16 entries ⇒ index $= \\log_2 16 = 4$ bits. Tag $= 7 - 4 = 3$ bits."
+          "title": "TLB index",
+          "body": "The TLB is direct mapped with $16 = 2^4$ entries, so $4$ bits choose the entry."
+        },
+        {
+          "title": "Tag",
+          "body": "The other bits are stored as the tag: $7 - 4 = 3$ bits."
         }
       ],
       "answer": {
@@ -4525,12 +4841,16 @@
       ],
       "steps": [
         {
-          "title": "Frame number",
-          "body": "Frames $= 2^{16}/2^9 = 2^7$, so 7 bits."
+          "title": "Bits for the frame number",
+          "body": "Physical memory has $2^{16}$ bytes and a page is $2^9 = 512$ bytes (part (b)), so there are $2^{16} / 2^9 = 2^7$ frames. A frame number needs $7$ bits."
         },
         {
-          "title": "Remaining bits",
-          "body": "$16 - 7 - (1+3+1) = 16 - 7 - 5 = 4$ bits for aging."
+          "title": "Bits for the control fields",
+          "body": "Valid $1$ + protection $3$ + dirty $1$ $= 5$ bits."
+        },
+        {
+          "title": "What is left",
+          "body": "A page table entry is $2$ bytes $= 16$ bits: $16 - 7 - 5 = 4$ bits are free for aging."
         }
       ],
       "answer": {
@@ -4551,12 +4871,20 @@
       ],
       "steps": [
         {
-          "title": "Entry code",
-          "body": "```\nENTRY: TSET R, flag     ; R := flag, flag := 1 (atomic)\n       CMP  R, 0\n       JNZ  ENTRY       ; flag was 1 -> someone inside, retry\n       ; critical region\n```"
+          "title": "Idea",
+          "body": "`flag` is $1$ when somebody is inside, and $0$ when nobody is."
         },
         {
-          "title": "Exit code",
-          "body": "```\nEXIT:  MOV  flag, 0      ; release the lock\n```\nflag starts at 0. Because TSET reads and sets in one atomic step, only one process can see R = 0 while flag goes 0 → 1."
+          "title": "Entry",
+          "body": "```\nENTRY: TSET R, flag    ; R := flag, flag := 1, in one step\n       CMP  R, 0\n       JNZ  ENTRY      ; somebody is inside, try again\n```"
+        },
+        {
+          "title": "Exit",
+          "body": "```\nEXIT:  MOV  flag, 0    ; free again\n```"
+        },
+        {
+          "title": "Why only one gets in",
+          "body": "Reading and setting happen in one step. So only one process can read the $0$. All others read $1$ and go on trying. (`flag` starts with $0$.)"
         }
       ],
       "answer": {
@@ -4578,12 +4906,20 @@
       ],
       "steps": [
         {
-          "title": "Interleaving",
-          "body": "| # | Consumer | Producer | count |\n|---|---|---|---|\n| 1 | tests count = 0, decides to sleep; preempted before sleeping | | 0 |\n| 2 | | produces; count ≠ 1, places item | 0 |\n| 3 | | count := 1; wakeup(Consumer) — consumer not yet asleep, **wakeup lost** | 1 |\n| 4 | | produces next item; count = 1 → sleep | 1 |\n| 5 | resumes and executes sleep | | 1 |"
+          "title": "The weak point",
+          "body": "Testing `count` and going to sleep are **two** steps. Something can happen in between."
+        },
+        {
+          "title": "Such an order",
+          "body": "- The consumer sees count $= 0$ and wants to sleep, but is stopped just before\n- The producer puts an item in, sets count $= 1$ and calls wakeup. Nobody is asleep yet, so the call is lost\n- The producer makes the next item, sees count $= 1$ and sleeps\n- The consumer goes on and sleeps too"
         },
         {
           "title": "Result",
-          "body": "The producer sleeps waiting for the consumer to empty the buffer, and the consumer sleeps waiting for a wakeup that already happened. Neither will ever wake the other, so both sleep forever."
+          "body": "Both sleep, and each waits for the other: **for ever**."
+        },
+        {
+          "title": "What helps",
+          "body": "A semaphore, because it remembers a wakeup that came too early."
         }
       ],
       "answer": {
@@ -4634,12 +4970,20 @@
       ],
       "steps": [
         {
-          "title": "Query",
-          "body": "```sql\nSELECT E.\"Employee-name\"\nFROM   EMP E, DEPT D\nWHERE  E.\"Dept-no\" = D.\"Dept-no\"\n  AND  D.Location = 'Calcutta'\n  AND  E.Salary > 50000;\n```\n(Hyphenated column names are quoted so they are not parsed as subtraction.)"
+          "title": "Which tables?",
+          "body": "The name and the salary are in EMP, the location is in DEPT. They are joined by the department number."
         },
         {
-          "title": "Why it works",
-          "body": "The join pairs each employee with their department; the two conditions keep only Calcutta departments and salaries above 50,000."
+          "title": "The conditions",
+          "body": "Location Calcutta, and salary above $50000$."
+        },
+        {
+          "title": "Query",
+          "body": "```sql\nSELECT E.Employee-name\nFROM   EMP E, DEPT D\nWHERE  E.Dept-no = D.Dept-no\nAND    D.Location = 'Calcutta'\nAND    E.Salary > 50000;\n```"
+        },
+        {
+          "title": "Remark",
+          "body": "In a real database system names with a hyphen must be put in double quotes, as in `E.\"Employee-name\"`. Otherwise the hyphen is read as a minus."
         }
       ],
       "answer": {
@@ -4661,12 +5005,20 @@
       ],
       "steps": [
         {
-          "title": "Query",
+          "title": "Choose the rows",
+          "body": "We count only employees with a salary above $100000$. This is a condition on single rows, so it goes in `WHERE`."
+        },
+        {
+          "title": "Make the groups",
+          "body": "We want one number for each department: `GROUP BY` the department number and use `COUNT(*)`."
+        },
+        {
+          "title": "Write the query",
           "body": "```sql\nSELECT \"Dept-no\", COUNT(*)\nFROM   EMP\nWHERE  Salary > 100000\nGROUP BY \"Dept-no\";\n```"
         },
         {
-          "title": "Why WHERE, not HAVING",
-          "body": "The condition is on each employee's salary, so it filters rows before grouping. HAVING filters whole groups."
+          "title": "Remark",
+          "body": "`HAVING` would be used for a condition on whole groups. A department without such employees does not appear in the result."
         }
       ],
       "answer": {
