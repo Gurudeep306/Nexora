@@ -96,12 +96,23 @@
 .st-dot[data-on] { width: 14px; height: 14px; background: var(--fig-ink); }
 .st-dot[data-new] { background: var(--fig-accent); }
 
+/* the two sides of a claim */
+.st-laws { display: grid; grid-template-columns: repeat(2, minmax(0, 1fr)); gap: 20px 40px; }
+.st-law-side { display: grid; align-content: start; }
+.st-law { display: grid; gap: 6px; padding: 10px 0; border-top: 1px solid var(--hair); }
+.st-law > * { visibility: hidden; }
+.st-law[data-on] > * { visibility: visible; }
+:root[data-ui='ink'] .st-law-side > p { margin: 0; padding-bottom: 6px; font: 400 13px/20px var(--font-ui, inherit); color: var(--text-3); }
+.st-law-name { font: 500 13px/20px var(--fig-mono); color: var(--text-2); }
+.st-law[data-whole] .st-law-name { font-weight: 700; color: var(--fig-ink); }
+.st-sets .am-input { width: 7em; }
+
 /* the change into a step: what it adds arrives in reading order */
 @keyframes st-in { from { opacity: 0; transform: translateY(4px); } }
 @keyframes st-pop { from { opacity: 0; } }
 @keyframes st-slide { from { transform: translateX(calc(var(--from) * var(--c))); } }
 @keyframes st-gone { from { background: var(--fig-ink); color: var(--fig-on-ink); } }
-.st-stage[data-moving] :is(.st-tile[data-state='new'], .st-row[data-on]:has(> .st-tiles > [data-state='new']) .st-tile, .st-result:not(.st-result[data-kind]) > .st-tiles > [data-state='in']) { animation: st-in 220ms ease-out both; animation-delay: calc(var(--wait, 0) * var(--ms)); }
+.st-stage[data-moving] :is(.st-tile[data-state='new'], .st-row[data-on]:has(> .st-tiles > [data-state='new']) .st-tile, .st-law[data-on] .st-tile[data-state='new'], .st-result:not(.st-result[data-kind]) > .st-tiles > [data-state='in']) { animation: st-in 220ms ease-out both; animation-delay: calc(var(--wait, 0) * var(--ms)); }
 .st-stage[data-moving] :is(.st-piece[data-new], .st-dead-new, .st-cell-in[data-new], .st-side[data-now]) { animation: st-in 260ms ease-out; }
 .st-stage[data-moving] .st-piece-gone { animation: st-gone var(--ms) ease-in; }
 .st-stage[data-moving] .st-dot[data-new] { animation: st-pop 220ms ease-out both; animation-delay: calc(var(--wait) * var(--ms)); }
@@ -116,6 +127,7 @@
 .am .am-run.st-run { margin-bottom: 0; }
 
 @container (max-width: 560px) {
+  .st-laws { gap: 20px 16px; }
   .st-dials { grid-template-columns: minmax(0, 1fr); }
   .st-row { grid-template-columns: 22px minmax(0, 1fr) 24px; }
   .st-tile { padding: 0 5px; min-width: 24px; }

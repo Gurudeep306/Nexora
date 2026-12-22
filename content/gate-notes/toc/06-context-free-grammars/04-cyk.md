@@ -228,3 +228,5 @@ S comes from **two cuts**, so `aaa` has two parse trees. The cell itself shows S
 - The answer is one cell: is the start variable at the top?
 - $\frac{n(n+1)}{2}$ cells and $O(n^3)$ time for a fixed grammar.
 :::
+
+Next: [a machine with a stack](lesson:pda).

@@ -5,9 +5,10 @@
   Figure shell.
 */
 import { useId, useMemo, useState, type ReactNode } from 'react'
-import { cutFrames, describeLengths, dialsFrames, joinFrames, languageFrames, partsFrames, powersFrames } from './frames.ts'
+import { chooseFrames, cutFrames, describeLengths, dialsFrames, growFrames, joinFrames, languageFrames, lawFrames, partsFrames, powersFrames } from './frames.ts'
+import { claim, LAWS, usedNames, type Expr, type Law, type LawId, type Sets } from './laws.ts'
 import { Make } from './Make.tsx'
-import { READINGS, show, type Lengths, type Part, type Reading } from './rules.ts'
+import { GROWS, READINGS, show, type Grow, type Lengths, type Part, type Reading } from './rules.ts'
 import { LIMITS, type StringsSpec } from './spec.ts'
 import { SetField } from './SetField.tsx'
 import { Shown } from './Shown.tsx'
@@ -30,6 +31,12 @@ export function StringsFigure({ spec }: { spec: StringsSpec }) {
       return <CutFigure spec={spec} />
     case 'powers':
       return <Powers spec={spec} />
+    case 'laws':
+      return <LawsFigure spec={spec} />
+    case 'choose':
+      return <Choose spec={spec} />
+    case 'grow':
+      return <GrowFigure spec={spec} />
     case 'make':
       return <Make spec={spec} />
   }
@@ -227,6 +234,97 @@ function Powers({ spec }: { spec: Of<'powers'> }) {
       <Says>
         L = <b>{describeLengths(l)}</b>
       </Says>
+      <Shown spec={spec} frames={frames} built />
+    </div>
+  )
+}
+
+const setsOf = (id: LawId): Sets => ({ L: [], M: [], N: [], ...(LAWS[id] as Law).try })
+
+function LawsFigure({ spec }: { spec: Of<'laws'> }) {
+  const [id, setId] = useState<LawId>(spec.laws[0])
+  // `deal` makes the fields show the sets again after "Break it".
+  const [own, setOwn] = useState({ sets: { ...setsOf(spec.laws[0]), ...spec.sets }, deal: 0 })
+  const law: Law = LAWS[id]
+  const names = [...new Set([...usedNames(law.left as Expr), ...usedNames(law.right as Expr)])].sort()
+  const frames = useMemo(() => lawFrames(id, own.sets), [id, own.sets])
+  const equal = frames[frames.length - 1].pic.kind === 'laws' && (frames[frames.length - 1].pic as { verdict?: string }).verdict === 'equal'
+  const pick = (to: LawId) => {
+    setId(to)
+    setOwn((o) => ({ sets: setsOf(to), deal: o.deal + 1 }))
+  }
+  return (
+    <div className="am nm">
+      {spec.laws.length > 1 && (
+        <div className="am-run st-run" role="group" aria-label="Choose a claim">
+          {spec.laws.map((l) => (
+            <button key={l} type="button" className="am-try" aria-pressed={l === id} onClick={() => pick(l)}>
+              {claim(l)}
+            </button>
+          ))}
+        </div>
+      )}
+      <div className="st-own st-sets">
+        {names.map((n) => (
+          <SetField key={`${n}${own.deal}`} label={n} value={own.sets[n]} most={LIMITS.lawSet} longest={LIMITS.lawWord} special onChange={(v) => setOwn((o) => ({ ...o, sets: { ...o.sets, [n]: v } }))} />
+        ))}
+        {!law.why && equal && (
+          <button type="button" className="am-btn" onClick={() => pick(id)}>
+            Break it
+          </button>
+        )}
+      </div>
+      <Shown spec={spec} frames={frames} built />
+    </div>
+  )
+}
+
+function Choose({ spec }: { spec: Of<'choose'> }) {
+  const [draft, setDraft] = useState(spec.word)
+  const [word, setWord] = useState(spec.word)
+  const frames = useMemo(() => chooseFrames(word), [word])
+  return (
+    <div className="am nm">
+      <div className="st-own">
+        <label className="am-field">
+          Your string
+          <input
+            className="am-input am-input-w"
+            value={draft}
+            maxLength={LIMITS.choose}
+            autoComplete="off"
+            autoCapitalize="off"
+            spellCheck={false}
+            onChange={(e) => {
+              const w = e.target.value.toLowerCase().replace(/[^a-z0-9]/g, '')
+              setDraft(w)
+              if (w) setWord(w)
+            }}
+          />
+        </label>
+      </div>
+      <Shown spec={spec} frames={frames} built />
+    </div>
+  )
+}
+
+/** The rules offered beside each other; any other rule belongs to one example and stands alone. */
+const CHOICES: Grow[] = ['no11', 'no111', 'noTwin']
+
+function GrowFigure({ spec }: { spec: Of<'grow'> }) {
+  const [id, setId] = useState<Grow>(spec.start)
+  const frames = useMemo(() => growFrames(id), [id])
+  return (
+    <div className="am nm">
+      {CHOICES.includes(spec.start) && (
+        <div className="am-run st-run" role="group" aria-label="Choose a rule">
+          {CHOICES.map((k) => (
+            <button key={k} type="button" className="am-try" aria-pressed={k === id} onClick={() => setId(k)}>
+              {GROWS[k].name}
+            </button>
+          ))}
+        </div>
+      )}
       <Shown spec={spec} frames={frames} built />
     </div>
   )

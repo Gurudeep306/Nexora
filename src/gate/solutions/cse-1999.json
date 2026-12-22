@@ -148,6 +148,7 @@
           "reason": "Correct: the count is $\\binom{n+1}{k}$, which is not listed."
         }
       ],
+      "shortcut": "Put $n = 1$ and $k = 1$. The strings are `01` and `10`: 2. Options A, B and C give 0, 1 and 0, so the answer is D. The real count is ${}^{n+1}C_k$, one gap more than the zeros.\n\n- **Works when:** $n$ counts the **zeros**.\n- **Fails when:** $n$ is the whole length. Then only $n - k$ symbols are zeros, and the count is ${}^{n-k+1}C_k$.",
       "pitfalls": [
         "Forgetting the slots at the two ends."
       ],

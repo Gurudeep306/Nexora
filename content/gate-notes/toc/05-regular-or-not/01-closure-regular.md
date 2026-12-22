@@ -4,7 +4,7 @@ subject: toc
 chapter: regular-or-not
 title: "Closure of regular languages"
 order: 1
-prerequisites: [dfa-design]
+prerequisites: [dfa-design, epsilon-nfa, product-and-complement]
 pyq_topics: [toc/pumping, toc/regular]
 est_minutes: 50
 difficulty: core
@@ -559,3 +559,5 @@ Let $L$ be infinite. It has uncountably many subsets. There are only countably m
 - $\{ww : w \in L\}$ is the one that breaks.
 - With $P$ and $Q$: simplify first, then test $Q = a^nb^n$.
 :::
+
+Next: [is this language regular?](lesson:is-it-regular)

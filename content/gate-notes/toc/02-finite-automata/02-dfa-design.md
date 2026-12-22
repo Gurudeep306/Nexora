@@ -577,7 +577,7 @@ States: 0 read, 1 read, then “ends in a”, “ends in b”, and dead.
 
 :::note{#note-from-end title="From the end is a different story" depth="quick"}
 “The $k$-th symbol **from the end**” needs $2^k$ states, because the machine never knows when the end
-is coming. That belongs with NFAs, in the next chapter.
+is coming. That belongs with [the subset construction](lesson:subset-construction).
 :::
 :::trick{#trick-free-test title="Length first, then add one" depth="quick"}
 Count the states for the length alone. A test at a fixed place adds **one dead state**, and only if there was none. Two or three tests still add just one.
@@ -1318,3 +1318,5 @@ cell, because every symbol only shifts the grid. So it is rejected, and all $m \
 - Products such as $m \cdot n$ and $n$ are **upper limits**. Look for states that always agree.
 - “Positive multiple of $n$” costs one more state than “multiple of $n$”.
 :::
+
+Next: [one string, many runs at once](lesson:nfa), a machine that may guess.

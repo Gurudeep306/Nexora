@@ -4,7 +4,7 @@ subject: toc
 chapter: context-free-or-not
 title: "Is it context-free? The patterns"
 order: 1
-prerequisites: [dfa]
+prerequisites: [pda, grammars]
 pyq_topics: [toc/cfg, toc/pumping]
 est_minutes: 70
 difficulty: core
@@ -697,3 +697,5 @@ Only $L_1$.
 - One letter: context-free means regular. Growing gaps mean neither.
 - A square, power or product of growing counts: no. First check that the product is real.
 :::
+
+Next: [prove it is not, with the pumping lemma](lesson:cfl-pumping).

@@ -18,7 +18,7 @@ problem category. `content/gate-notes/_checks/toc/outline_pyq_assignment.py` fai
 ## Chapters
 | # | Chapter | Folder | Built by | Lessons | Categories | PYQs | 2016 or later |
 |---|---|---|---|---|---|---|---|
-| 1 | Strings and languages | `01-foundations` | Part I | 1 | 5 | 5 | 1 |
+| 1 | Strings and languages | `01-foundations` | Part I | 2 | 10 | 5 | 1 |
 | 2 | Deterministic finite automata | `02-finite-automata` | Benchmark | 2 | 17 | 33 | 10 |
 | 3 | Nondeterminism and the smallest DFA | `03-nfa-and-minimisation` | Part A | 6 | 26 | 34 | 8 |
 | 4 | Regular expressions | `04-regular-expressions` | Part B | 4 | 14 | 40 | 10 |
@@ -29,7 +29,7 @@ problem category. `content/gate-notes/_checks/toc/outline_pyq_assignment.py` fai
 | 9 | Turing machines and language classes | `09-turing-machines` | Part G | 4 | 15 | 27 | 7 |
 | 10 | Undecidability | `10-undecidability` | Part H | 6 | 16 | 34 | 11 |
 | 11 | Revision | `11-revision` | Part I | 1 | 3 | 0 | 0 |
-| | **Total** | | | **40** | **159** | **306** | **85** |
+| | **Total** | | | **41** | **164** | **306** | **85** |
 
 ## Chapter 1: Strings and languages
 
@@ -41,7 +41,7 @@ problem category. `content/gate-notes/_checks/toc/outline_pyq_assignment.py` fai
 - `pyq_topics`: toc/regular
 - Lab: none; the figures are `:::strings` (`docs/ui/strings-figures.md`), each open to the student's own input
 - Traps: ∅* = {ε}; L⁰ = {ε}, even for L = ∅; L⁺ contains ε exactly when L does.
-- PYQs: 5
+- PYQs: 4
 
 | Category | The animation | PYQs |
 |---|---|---|
@@ -49,7 +49,28 @@ problem category. `content/gate-notes/_checks/toc/outline_pyq_assignment.py` fai
 | ∅, {ε} and what concatenation does to them | Two trays of strings are multiplied pair by pair; with ∅ no pair forms, with {ε} every string comes back unchanged | `cse-2013-cs-8` |
 | Concatenation does not match counts | aⁿ and bⁿ drawn as two independent dials; turning them separately shows aabbb is in L₁L₂ | `cse-2014-2-cs-15` |
 | Is this string in L*? | The string is cut left to right into tiles from L; a dead cut backs up and tries the next tile, and a wrong option gets stuck | `cse-2012-cs-25` |
+
+### toc-01-02-language-laws · Powers, laws and counting
+
+- Scope: GATE; counting is GATE support
+- Goal: Decide which claims about all languages are true, reverse an expression, and make the four counts GATE asks for.
+- Needs first: strings-languages
+- `pyq_topics`: toc/regular
+- Lab: none; the figures are `:::strings`
+- Traps: (L₁L₂)* is not L₁*L₂*; joining does not spread over ∩; 2x fits "no 111" until length 3.
+- PYQs: 1
+
+Related past questions from Discrete Maths, embedded and not counted: cse-1998-a-23 (in toc-01-01), cse-2003-cs-7,
+cse-2016-1-cs-2, cse-2015-1-cs-49, cse-2025-1-cs-20, cse-1999-a-3.
+
+| Category | The animation | PYQs |
+|---|---|---|
 | L⁰, L¹, L², … and when they stop growing | Lengths light up on a number line power by power until two rows are equal | **`cse-2018-cs-52`** |
+| Read a language backwards | (LM)ᴿ worked out one operation at a time on the student's own sets, next to the wrong order | — |
+| True for every language? | Both sides of six claims, and the shortest string that is on one side only | — |
+| Count subsequences and languages | Every symbol is kept or left; a repeated letter gives the same string twice | — |
+| Count strings that avoid a pattern | Only good strings grow; a bad one is struck out and nothing follows it | — |
+| No equal neighbours, and at least one pair | The same growth over three letters: every string has two good followers | — |
 
 ## Chapter 2: Deterministic finite automata
 

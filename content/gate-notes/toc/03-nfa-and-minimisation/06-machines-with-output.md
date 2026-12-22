@@ -451,4 +451,4 @@ No new start is needed.
 - Moore writes one symbol more.
 :::
 
-Next chapter: regular expressions, the same languages written as formulas.
+Next: [regular expressions](lesson:regex), the same languages written as formulas.

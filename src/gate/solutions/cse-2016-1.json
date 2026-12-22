@@ -585,6 +585,7 @@
           "reason": "Gives $a_3 = 6 + 4 = 10$, more than $2^3$."
         }
       ],
+      "shortcut": "Count by hand: length 1 has 2 strings, length 2 has 3, length 3 has 5. From 2 and 3 the options give 7, 5, 8 and 10. Only B gives 5.\n\n- **Works when:** the options give different numbers at that length.\n- **Fails when:** you stop too early. With no `111` the counts start 1, 2, 4, so $2a_{n-1}$ fits, until length 3 gives 7.",
       "verification": "Listing length-3 strings without \"11\": 000, 001, 010, 100, 101 — 5, as B predicts."
     },
     "cse-2016-1-cs-3": {

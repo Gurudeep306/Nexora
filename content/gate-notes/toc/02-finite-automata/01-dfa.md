@@ -4,7 +4,7 @@ subject: toc
 chapter: finite-automata
 title: Read and run a DFA
 order: 1
-prerequisites: []
+prerequisites: [strings-languages]
 pyq_topics: [toc/regular]
 est_minutes: 35
 difficulty: basic

@@ -4,7 +4,7 @@ subject: toc
 chapter: pushdown-automata
 title: Read and run a PDA
 order: 1
-prerequisites: [dfa]
+prerequisites: [nfa, grammars]
 pyq_topics: [toc/cfg, toc/regular]
 est_minutes: 35
 difficulty: core

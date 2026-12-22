@@ -4,7 +4,7 @@ subject: toc
 chapter: regular-or-not
 title: "Myhill–Nerode: states are classes of strings"
 order: 4
-prerequisites: [dfa-design]
+prerequisites: [dfa-design, minimise-dfa]
 pyq_topics: [toc/regular]
 est_minutes: 35
 difficulty: core
@@ -281,3 +281,5 @@ i is a multiple of i, but not of the larger j.
 - Endless classes: not regular.
 - It works both ways. The pumping lemma does not.
 :::
+
+Next: [grammars](lesson:grammars), which can match what no DFA can.

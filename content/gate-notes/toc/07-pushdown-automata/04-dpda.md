@@ -273,3 +273,5 @@ pass.
 - Regular, LL, DCFL = LR, unambiguous, CFL: each class is inside the next.
 - A DPDA with empty stack: no accepted string may begin another.
 :::
+
+Next: [is this language context-free?](lesson:is-it-context-free)

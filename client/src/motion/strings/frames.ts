@@ -4,7 +4,8 @@
   draws it and plays the change.
 */
 import type { Lesson } from '../model.ts'
-import { cut, layer, orderOf, partsOf, powerRows, products, READINGS, setOf, show, showSet, type Lengths, type Part, type Reading } from './rules.ts'
+import { claim, LAWS, lawDifference, lawRows, type Law, type LawId, type LawRow, type Sets } from './laws.ts'
+import { cut, growRows, GROWS, layer, orderOf, partsOf, powerRows, products, READINGS, setOf, show, showSet, type Grow, type Lengths, type Part, type Reading } from './rules.ts'
 
 /** The longest strings listed by the language figure, and the last length on the powers line. */
 export const LAYERS = 4
@@ -22,6 +23,9 @@ export type Picture =
   | { kind: 'dials'; i: number; j: number; show: 1 | 2 | 3 | 4 }
   | { kind: 'cut'; word: string; pieces: string[]; laid: string[]; gone?: string; stuckAt?: number; dead: number[]; verdict?: 'in' | 'out' }
   | { kind: 'powers'; rows: { k: number; on: boolean[]; fresh: boolean[] }[]; total: number; same?: [number, number] }
+  | { kind: 'laws'; rows: LawRow[]; on: number; verdict?: 'equal' | 'differ'; witness?: { word: string; left: boolean } }
+  | { kind: 'grow'; rows: { s: string; ok: boolean }[][]; on: number }
+  | { kind: 'choose'; word: string; rows: { chips: Chip[] }[]; on: number }
 
 export interface StringsFrame {
   title: string
@@ -221,6 +225,67 @@ export function powersFrames(l: Lengths): StringsFrame[] {
       result: 'No k works.',
       pic: upTo(count - 1),
     })
+  return out
+}
+
+/* ── Is it a law, or only sometimes true? ── */
+export function lawFrames(id: LawId, sets: Sets): StringsFrame[] {
+  const law: Law = LAWS[id]
+  const rows = lawRows(id, sets)
+  const diff = lawDifference(id, sets)
+  const say = (r: LawRow) => (r.words.length ? `${r.more ? 'It never ends; the short strings are shown.' : `${plural(r.words.length, 'string')}.`}` : 'No string at all.')
+  const out: StringsFrame[] = rows.map((r, i) => ({
+    title: `${r.side === 'left' ? 'Left' : 'Right'} side: ${r.name}`,
+    text: `${r.whole ? `This is the whole ${r.side} side.` : 'Work from the inside.'} ${say(r)}`,
+    pic: { kind: 'laws', rows, on: i + 1 },
+  }))
+  const done = { kind: 'laws' as const, rows, on: rows.length }
+  out.push(
+    diff
+      ? { title: 'The sides differ', text: `${show(diff.word)} is only on the ${diff.left ? 'left' : 'right'}. One such string is enough: ${claim(id)} is not a law.`, result: 'Not a law.', pic: { ...done, verdict: 'differ', witness: diff } }
+      : law.why
+        ? { title: 'The same strings on both sides', text: `${law.why} So it holds for every choice of sets.`, result: 'A law.', pic: { ...done, verdict: 'equal' } }
+        : { title: 'Equal here, but not a law', text: 'These sets happen to agree. That proves nothing: other sets break the claim. Press “Break it”.', result: 'Not a law.', pic: { ...done, verdict: 'equal' } },
+  )
+  return out
+}
+
+/* ── Keep it or leave it: subsequences ── */
+export function chooseFrames(word: string): StringsFrame[] {
+  const seen = new Set([''])
+  const rows: { chips: Chip[] }[] = [{ chips: [{ s: '' }] }]
+  let all = ['']
+  for (const c of word) {
+    const next = all.map((w) => w + c)
+    rows.push({ chips: next.map((s) => {
+      const again = seen.has(s)
+      seen.add(s)
+      return again ? { s, again } : { s }
+    }) })
+    all = [...all, ...next]
+  }
+  const out: StringsFrame[] = rows.map((r, k) => {
+    const twice = r.chips.filter((c) => c.again).length
+    return k === 0
+      ? { title: 'Nothing chosen yet', text: 'Before the first symbol there is one choice: ε.', pic: { kind: 'choose', word, rows, on: 0 } }
+      : { title: `Symbol ${k}: leave ${word[k - 1]}, or keep it`, text: `Leave it: everything above stays. Keep it: ${word[k - 1]} goes behind each of the ${2 ** (k - 1)} above. The number doubles to ${2 ** k}.${twice ? ` ${twice === 1 ? 'One is' : `${twice} are`} already listed.` : ''}`, pic: { kind: 'choose', word, rows, on: k } }
+  })
+  const n = word.length
+  out.push({ title: plural(seen.size, 'different subsequence'), text: seen.size === 2 ** n ? `All symbols differ, so all 2${sup(n)} = ${2 ** n} choices give different strings.` : `2${sup(n)} = ${2 ** n} choices, but a repeated symbol lets two choices write the same string.`, pic: { kind: 'choose', word, rows, on: n } })
+  return out
+}
+
+/* ── Grow the good strings only ── */
+export function growFrames(id: Grow): StringsFrame[] {
+  const g = GROWS[id]
+  const rows = growRows(id)
+  const good = rows.map((r) => r.filter((w) => w.ok).length)
+  const out: StringsFrame[] = rows.map((r, n) => ({
+    title: n ? `Length ${n}: ${good[n]} good` : 'Length 0: only ε',
+    text: n ? `Put each symbol behind the ${good[n - 1]} above.${r.length > good[n] ? ` ${r.length - good[n]} of ${r.length} ${r.length - good[n] === 1 ? 'breaks' : 'break'} the rule and never ${r.length - good[n] === 1 ? 'grows' : 'grow'} again.` : ' All are good.'}` : 'One string, and it breaks no rule.',
+    pic: { kind: 'grow', rows, on: n },
+  }))
+  out.push({ title: `The counts: ${good.join(', ')}, …`, text: g.how, result: `${g.rule}.`, pic: { kind: 'grow', rows, on: rows.length - 1 } })
   return out
 }
 

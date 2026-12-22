@@ -983,6 +983,7 @@
           "reason": "$\\{\\epsilon, a\\}$ has no justification."
         }
       ],
+      "shortcut": "Write 0 for $\\varnothing$ and 1 for $\\{\\varepsilon\\}$. Then $L_1L_2^* \\cup L_1^*$ is $0 \\cdot a^* + 0^* = 0 + 1 = 1$, which is $\\{\\varepsilon\\}$: option A.\n\n- **Works when:** you clear products and stars with $\\varnothing$ and $\\{\\varepsilon\\}$.\n- **Fails when:** the sum has another set in it. $1 + a$ stays $\\{\\varepsilon, a\\}$ (option D here).",
       "pitfalls": [
         "Confusing $\\Phi$ (no strings) with $\\{\\epsilon\\}$ (one empty string): $\\Phi \\cdot L = \\Phi$ but $\\{\\epsilon\\} \\cdot L = L$."
       ],

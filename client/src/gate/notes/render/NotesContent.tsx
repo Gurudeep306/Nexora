@@ -27,12 +27,14 @@ import type { BlockName, DirectiveNode, Inline, Node, NotesSubject, PracticeQues
 import { PracticeEmbed } from './PracticeEmbed'
 import { RelatedQuestions } from '../RelatedQuestions'
 import { LABS, type LabName } from '../labs'
+import { useTest, type TestState } from './testContext'
 import './question-row.css'
 import '../../trick.css'
 import { isTrick } from '../../trick'
 import { domId } from './ids'
 
 const PyqEmbed = lazy(() => import('./PyqEmbed'))
+const TimedTest = lazy(() => import('./TimedTest').then((m) => ({ default: m.TimedTest })))
 const StringsFigure = lazy(() => import('@/motion/strings/StringsFigure').then((m) => ({ default: m.StringsFigure })))
 const PatternFigure = lazy(() => import('@/motion/regular/PatternFigure').then((m) => ({ default: m.PatternFigure })))
 const RegexFigure = lazy(() => import('@/motion/regex/RegexFigure').then((m) => ({ default: m.RegexFigure })))
@@ -435,6 +437,7 @@ const BLOCK_RENDERERS: Record<BlockName, (p: BlockProps) => ReactNode> = {
   viz: ({ node }) => <VizSlot node={node} />,
   machine: ({ node }) => <MachineSlot node={node} />,
   strings: ({ node }) => <StringsSlot node={node} />,
+  mock: ({ node, children }) => <MockSlot node={node}>{children}</MockSlot>,
   pattern: ({ node }) => <PatternSlot node={node} />,
   regex: ({ node }) => <RegexSlot node={node} />,
   lab: ({ node }) => <LabSlot node={node} />,
@@ -723,6 +726,24 @@ function StringsSlot({ node }: { node: DirectiveNode }) {
   )
 }
 
+function MockSlot({ node, children }: { node: DirectiveNode; children: ReactNode }) {
+  const did = useDomId()
+  return (
+    <Suspense fallback={<div className="nb-loading" aria-busy="true" />}>
+      <TimedTest node={node} domId={did(node.id)}>
+        {children}
+      </TimedTest>
+    </Suspense>
+  )
+}
+
+const TEST_WORD = { right: 'Right', wrong: 'Wrong', skipped: 'Not answered' }
+/** What the row of a question in a timed test says at its left. */
+function testTag(test: TestState, id: string) {
+  if (test.phase === 'open') return 'Practice'
+  return test.phase === 'done' ? TEST_WORD[test.outcomes[id]] : test.outcomes[id] === 'skipped' ? 'Open' : 'Answered'
+}
+
 function PatternSlot({ node }: { node: DirectiveNode }) {
   const ctx = useNotes()
   const did = useDomId()
@@ -763,9 +784,10 @@ function PracticeSlot({ node }: { node: DirectiveNode }) {
   const ctx = useNotes()
   const q = ctx?.practice[node.attrs.id!]
   const did = useDomId()
+  const test = useTest()
   if (q && node.attrs.view === 'row')
     return (
-      <QuestionRow node={node} tag="Practice" facts={factsOf(q.marks, q.type)}>
+      <QuestionRow node={node} tag={test ? testTag(test, q.id) : 'Practice'} facts={factsOf(q.marks, q.type)}>
         <PracticeEmbed q={q} />
       </QuestionRow>
     )

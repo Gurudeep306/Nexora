@@ -4,7 +4,7 @@ subject: toc
 chapter: context-free-or-not
 title: Closure of context-free and deterministic languages
 order: 3
-prerequisites: [is-it-context-free]
+prerequisites: [is-it-context-free, dpda, closure-regular]
 pyq_topics: [toc/cfg, toc/pumping, toc/regular]
 est_minutes: 65
 difficulty: core
@@ -627,3 +627,5 @@ $\{a^n b^k : k < n\}$. The string $a^n b^n$ itself is **not** in it, and $\varep
 - Filter with a regular language, or erase letters, to reach a known bad pattern.
 - Prefixes: ask whether the string can still be saved.
 :::
+
+Next: [a machine that can write](lesson:turing-machine).

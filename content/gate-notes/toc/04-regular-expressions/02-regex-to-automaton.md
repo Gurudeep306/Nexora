@@ -4,7 +4,7 @@ subject: toc
 chapter: regular-expressions
 title: From an expression to a machine
 order: 2
-prerequisites: [regex, dfa]
+prerequisites: [regex, epsilon-nfa]
 pyq_topics: [toc/regular]
 est_minutes: 20
 difficulty: core

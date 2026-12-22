@@ -531,3 +531,5 @@ Now let $p \ge \max(f+1, s)$. Every tested string has length at least $f + s$, a
 - Failing proves “not regular”. Passing proves nothing.
 - $n$ states: infinite exactly when a length from $n$ to $2n-1$ is accepted.
 :::
+
+Next: [count the states before you draw](lesson:myhill-nerode).

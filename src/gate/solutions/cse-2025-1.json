@@ -3505,7 +3505,7 @@
         "number": 195,
         "matchesKey": true
       },
-      "shortcut": "\"At least one\" ⇒ complement. $3^n - 3 \\cdot 2^{n-1}$ with $n = 5$: $243 - 48 = 195$.",
+      "shortcut": "“At least one” is everything minus none. With no equal neighbours, the first symbol has 3 choices and each later one has 2: $3 \\cdot 2^4 = 48$. So $3^5 - 48 = 195$.\n\n- **Works when:** every equal pair counts: `aa`, `bb` and `cc`.\n- **Fails when:** only one pair counts. For “at least one `aa`” a later symbol may still be `b` after `b`, and the answer is 79.",
       "pitfalls": [
         "Counting the 4 adjacent positions × 3 doubled letters × $3^3$ fillers $= 324$: this over-counts strings with several equal pairs (e.g. \"aaaaa\").",
         "Using $2^5$ instead of $3 \\cdot 2^4$ for the complement (the first symbol has 3 choices, not 2)."

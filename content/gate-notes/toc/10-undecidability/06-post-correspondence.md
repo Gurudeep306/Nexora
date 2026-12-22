@@ -4,7 +4,7 @@ subject: toc
 chapter: undecidability
 title: "Post’s correspondence problem"
 order: 6
-prerequisites: [reductions]
+prerequisites: [reductions, ambiguity]
 pyq_topics: []
 est_minutes: 35
 difficulty: advanced
@@ -244,3 +244,5 @@ For the grammars of the tiles, the intersection is either empty or infinite. It 
 - A match is a string common to two grammars, so “disjoint?” is undecidable for CFGs.
 - Join the two grammars, and ambiguity is undecidable too.
 :::
+
+Next: [the whole subject on one page](lesson:toc-revision).

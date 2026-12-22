@@ -3627,6 +3627,7 @@
         "number": 2,
         "matchesKey": true
       },
+      "shortcut": "One letter, so work with lengths. $L_1$ has 0 and every odd length. Odd plus odd gives every even length, so $L_1^2$ has all lengths and cannot grow. $L_1$ itself has no 2, so the order is 2.\n\n- **Works when:** there is one letter and $\\varepsilon$ is in $L$.\n- **Fails when:** $\\varepsilon$ is missing. With the odd lengths alone, $L^2$ has only even lengths, and the powers never settle.",
       "pitfalls": [
         "Reading the automaton as accepting even lengths; the second (accepting) state is reached after an odd number of zeros."
       ],

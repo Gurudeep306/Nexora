@@ -10,6 +10,7 @@
 */
 import { machineSpecProblems, type MachineSpec } from './automata/spec.ts'
 import { pushdownProblems, type PushdownSpec } from './pushdown/spec.ts'
+import { revisionProblems, type RevisionSpec } from './revision/spec.ts'
 import { turingSpecProblems, type TuringSpec } from './turing/spec.ts'
 import { decideProblems, type DecideSpec } from './decide/spec.ts'
 import { matchProblems, type MatchSpec } from './matching/spec.ts'
@@ -22,12 +23,13 @@ const CHECKS: Record<string, (v: unknown) => string[]> = {
   turing: turingSpecProblems,
   decide: decideProblems,
   matching: matchProblems,
+  revision: revisionProblems,
   grammar: grammarSpecProblems,
   // NFAs, products and minimising: many kinds, one folder (docs/ui/constructions.md).
   ...Object.fromEntries(CONSTRUCT_KINDS.map((k) => [k, constructProblems])),
 }
 
-export type FigureSpec = (MachineSpec & { kind?: undefined }) | PushdownSpec | TuringSpec | DecideSpec | MatchSpec | GrammarSpec | ConstructSpec
+export type FigureSpec = (MachineSpec & { kind?: undefined }) | PushdownSpec | TuringSpec | DecideSpec | MatchSpec | RevisionSpec | GrammarSpec | ConstructSpec
 
 export function figureProblems(v: unknown): string[] {
   const kind = v && typeof v === 'object' ? (v as { kind?: unknown }).kind : undefined

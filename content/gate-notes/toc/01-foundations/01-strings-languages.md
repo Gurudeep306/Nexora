@@ -6,7 +6,7 @@ title: Strings, languages and the operations on them
 order: 1
 prerequisites: []
 pyq_topics: [toc/regular]
-est_minutes: 35
+est_minutes: 30
 difficulty: basic
 status: published
 needs_review: false
@@ -39,8 +39,11 @@ empty set.
 :::
 
 :::trick{#read-sets title="Read set notation with small numbers" depth="quick"}
-For $\{a^nb^n \mid n \ge 0\}$, put $n = 0, 1, 2$ and write the strings: $\varepsilon$, `ab`, `aabb`.
-Three strings show the pattern, and they are the first thing to test against the options.
+Put 0, 1 and 2 for the count and write the strings. Three strings show the pattern, and you can test the options with them.
+
+- **Works when:** one letter, such as $n$, sets every count.
+- **Fails when:** the counts are free, as in $a^ib^jc^k$ with $i = j$ or $j = k$. Equal values hide `abcc`, so try unequal ones.
+- **Example:** $\{a^nb^n \mid n \ge 0\}$ gives $\varepsilon$, `ab`, `aabb`.
 :::
 
 ## Three ways to combine languages
@@ -94,7 +97,94 @@ Length 1 gives only `a`, length 2 only `aa`, and so on up to `aaaaa`.
 If symbols can repeat, count different strings, not places. Then check whether $\varepsilon$ is
 counted: the two readings differ by exactly 1.
 :::
+:::trick{#two-blocks title="Two blocks of letters: multiply" depth="quick"}
+In a string $a^mb^n$, every substring keeps some of the a's and some of the b's. So there are $(m+1)(n+1)$ different substrings, with $\varepsilon$.
+
+- **Works when:** the string is one block of a letter, then one block of another.
+- **Fails when:** a letter comes back later. `aabaa` would give $3 \cdot 2 \cdot 3 = 18$, and the answer is 12.
+- **Example:** `aaabbbb` has $4 \cdot 5 = 20$.
+:::
+
+::::example{#ex-sub-eps view="row" level="easy" title="Non-empty, or with ε?" adds="one word in the question changes the count by exactly 1" depth="quick"}
+How many substrings does `gate` have? And how many **non-empty** ones?
+
+:::step{why="All letters differ, so count windows."}
+4 + 3 + 2 + 1 = 10 windows of length 1 to 4.
+:::
+
+:::step{why="ε is a substring of every string."}
+Add 1 when the question does not say non-empty.
+:::
+
+:::answer
+**11**, and **10** non-empty.
+:::
+
+:::strings{#fig-ex-sub-eps spec="toc-01-ex-gate" depth="quick"}
+:::
+::::
+
+::::example{#ex-sub-gap view="row" level="medium" title="Inside, or only in order?" adds="a substring has no gaps" depth="quick"}
+Which of `aab`, `abb` and `bab` are substrings of `aabab`?
+
+:::step{why="Slide a window of length 3."}
+The windows are `aab`, `aba` and `bab`.
+:::
+
+:::step{why="abb can be picked out in order, but only by skipping a letter."}
+So `abb` is a subsequence, not a substring.
+:::
+
+:::answer
+`aab` and `bab`.
+:::
+
+:::strings{#fig-ex-sub-gap spec="toc-01-ex-aabab" depth="quick"}
+:::
+::::
+
+::::example{#ex-sub-period view="row" level="gate" title="The same two letters, again and again" adds="after a repeat, each length gives only as many strings as the period" depth="quick"}
+How many different substrings does `abab` have, with $\varepsilon$? And $(ab)^{10}$?
+
+:::step{why="A window can start on a or on b, and the rest is then fixed."}
+Each length below the full one gives 2 strings.
+:::
+
+:::step{why="The full length has one window."}
+`abab`: $1 + 2 \cdot 3 + 1 = 8$.
+:::
+
+:::step{why="Now the length is 20."}
+$1 + 2 \cdot 19 + 1 = 40$.
+:::
+
+:::answer
+**8** and **40**.
+:::
+
+:::strings{#fig-ex-sub-period spec="toc-01-ex-abab" depth="quick"}
+:::
+::::
+
+::::example{#ex-sub-back view="row" level="gate" title="From the count to the length" adds="solve the formula for n" depth="quick"}
+A string of different letters has 56 substrings, with $\varepsilon$. How long is it?
+
+:::step{why="The formula counts the non-empty ones, so take ε away first."}
+$\frac{n(n+1)}{2} = 55$, so $n(n+1) = 110$.
+:::
+
+:::step{why="Two neighbouring numbers with product 110."}
+$10 \cdot 11 = 110$.
+:::
+
+:::answer
+**10**
+:::
+::::
+
 :::pyq{id="cse-1994-a-15" view="row" title="Substrings of a string of length n" tests="fig-substrings,trap-places" depth="quick"}
+:::
+:::pyq{id="cse-1998-a-23" view="row" title="The same count, asked again" tests="fig-substrings,trap-places" depth="quick"}
 :::
 :::practice{id="nx-toc-01-01-q01" view="row" title="Only length 3 or more" depth="quick"}
 :::
@@ -136,6 +226,91 @@ $\{\varepsilon\}\{a, b\}\{\varepsilon\} = \{a, b\}$
 $\varnothing^* = \{\varepsilon\}$ has **one** string. But $\varnothing^+ = \varnothing$, because plus needs at least
 one string to join.
 :::
+:::trick{#zero-one title="Write 0 and 1" depth="quick"}
+Write 0 for $\varnothing$ and 1 for $\{\varepsilon\}$. Joining is multiplying, union is adding, and $0^* = 1^* = 1$.
+
+- **Works when:** you clear products and stars with these two sets.
+- **Fails when:** you add. $1 + 1$ is 1, not 2, and $1 + a$ stays $\{\varepsilon, a\}$.
+- **Example:** $\varnothing a^* \cup \{\varepsilon\}b$ is $0 \cdot a^* + 1 \cdot b = b$.
+:::
+
+::::example{#ex-empty-three view="row" level="easy" title="Union, join, star" adds="a union keeps what a join destroys" depth="quick"}
+How many strings are in $\varnothing \cup \{\varepsilon\}$, in $\varnothing\{\varepsilon, a\}$ and in $\varnothing^*$?
+
+:::step{why="A union keeps everything that is in one of the sets."}
+$\varnothing \cup \{\varepsilon\} = \{\varepsilon\}$: one string.
+:::
+
+:::step{why="A join needs a first half, and there is none."}
+$\varnothing\{\varepsilon, a\} = \varnothing$: zero.
+:::
+
+:::step{why="Zero pieces are always allowed under a star."}
+$\varnothing^* = \{\varepsilon\}$: one.
+:::
+
+:::answer
+**1, 0 and 1.**
+:::
+
+:::strings{#fig-ex-empty-three spec="toc-01-ex-nothing-union" depth="quick"}
+:::
+::::
+
+::::example{#ex-empty-keep view="row" level="medium" title="ε in the second set" adds="ε in one set keeps the other set inside the product" depth="quick"}
+Find $\{a, b\}\{\varepsilon, a\}$. Is $\{a, b\}$ a part of it?
+
+:::step{why="Take ε from the second set."}
+This gives `a` and `b` back.
+:::
+
+:::step{why="Take a from the second set."}
+This gives `aa` and `ba`.
+:::
+
+:::answer
+$\{a, b, aa, ba\}$, and **yes**. In general $L \subseteq LM$ when $\varepsilon \in M$.
+:::
+
+:::strings{#fig-ex-empty-keep spec="toc-01-ex-keep-old" depth="quick"}
+:::
+::::
+
+::::example{#ex-empty-undo view="row" level="gate" title="Which set was joined?" adds="a join with one letter can be undone" depth="quick"}
+$\{a\}L = \{a, ab\}$. Find $L$. Can $\{a\}L$ ever be $\{\varepsilon, a\}$?
+
+:::step{why="Every string of the product is a, then a string of L."}
+Take the first `a` away: $\varepsilon$ and `b`.
+:::
+
+:::step{why="Every product string has the letter a in front."}
+So $\varepsilon$ can never be in it.
+:::
+
+:::answer
+$L = \{\varepsilon, b\}$, and **no**.
+:::
+
+:::strings{#fig-ex-empty-undo spec="toc-01-ex-undo-a" depth="quick"}
+:::
+::::
+
+::::example{#ex-empty-plus view="row" level="gate" title="Star, plus, and nothing" adds="plus of {ε} is not empty, plus of ∅ is" depth="quick"}
+Simplify $(\varnothing^* \cup \varnothing)^+$ and $\varnothing^+\,\{a\}^*$.
+
+:::step{why="Work inside the brackets first."}
+$\varnothing^* \cup \varnothing = \{\varepsilon\}$, and joining $\varepsilon$ with itself gives $\varepsilon$.
+:::
+
+:::step{why="Plus needs a piece, and ∅ has none."}
+$\varnothing^+ = \varnothing$, and $\varnothing$ destroys the join.
+:::
+
+:::answer
+$\{\varepsilon\}$ and $\varnothing$.
+:::
+::::
+
 :::pyq{id="cse-2013-cs-8" view="row" title="An expression with ∅ and a star" tests="fig-empty,ex-empty,trap-empty-star" depth="quick"}
 :::
 :::practice{id="nx-toc-01-01-q04" view="row" title="Three small sets, one expression" depth="quick"}
@@ -170,6 +345,87 @@ All $a^ib^k$ with $k \ge i$. For example `abb` is in, and `aab` is not.
 :::
 ::::
 
+:::trick{#take-shortest title="Break the claim with one short string" depth="quick"}
+Take the shortest string of one set and a longer one of the other. If the claim ties the counts, this string breaks it.
+
+- **Works when:** each set has its own count.
+- **Fails when:** you take $\varepsilon$ from a set that starts at $n = 1$. `a` is not in $\{a^n \mid n \ge 1\}\{b^n \mid n \ge 1\}$, but `abb` is.
+- **Example:** $\varepsilon \cdot$ `b` $=$ `b` shows $a^*b^* \ne \{a^nb^n\}$.
+:::
+
+::::example{#ex-dial-pick view="row" level="easy" title="Set both numbers yourself" adds="to show a string is in a product, name both halves" depth="quick"}
+Is `abbbb` in $\{a^n \mid n \ge 0\}\{b^n \mid n \ge 0\}$?
+
+:::step{why="Cut the string where a changes to b."}
+`a` and `bbbb`.
+:::
+
+:::step{why="Each half has its own n."}
+`a` is $a^1$ and `bbbb` is $b^4$.
+:::
+
+:::answer
+**Yes.** The two values of $n$ may differ.
+:::
+
+:::strings{#fig-ex-dial-pick spec="toc-01-ex-dials-23" depth="quick"}
+:::
+::::
+
+::::example{#ex-dial-one view="row" level="medium" title="Counts that start at 1" adds="a lower limit in each set moves into the product" depth="quick"}
+Which of $\varepsilon$, `a`, `ab`, `abb` are in $\{a^n \mid n \ge 1\}\{b^n \mid n \ge 1\}$?
+
+:::step{why="Take the smallest string of each set."}
+The shortest product string is `ab`.
+:::
+
+:::step{why="ε and a have no b, and the second set must give at least one."}
+They are out. `abb` is `a` and `bb`.
+:::
+
+:::answer
+`ab` and `abb`. The product is $a^+b^+$.
+:::
+
+:::strings{#fig-ex-dial-one spec="toc-01-ex-from-one" depth="quick"}
+:::
+::::
+
+::::example{#ex-dial-same view="row" level="gate" title="The same letter in both sets" adds="with one letter the counts add, and the cut is hidden" depth="quick"}
+Which lengths are missing from $\{a^{2n} \mid n \ge 0\}\{a^{3n} \mid n \ge 0\}$?
+
+:::step{why="The two counts are free, so the length is 2i + 3j."}
+$0, 2, 3, 4 = 2+2, 5 = 2+3, 6, \dots$
+:::
+
+:::step{why="From 2 on, use 3 once for an odd length and 2 for the rest."}
+Every length from 2 on appears. Length 1 does not.
+:::
+
+:::answer
+Only **length 1**.
+:::
+
+:::strings{#fig-ex-dial-same spec="toc-01-ex-two-three" depth="quick"}
+:::
+::::
+
+::::example{#ex-dial-three view="row" level="gate" title="Tied inside, free outside" adds="a count stays tied only inside its own set" depth="quick"}
+Describe $\{a^n \mid n \ge 0\}\{b^nc^n \mid n \ge 0\}$ and give a string that shows it is not $\{a^nb^nc^n\}$.
+
+:::step{why="Rename each count before you join."}
+$a^i$, then $b^jc^j$.
+:::
+
+:::step{why="Choose i and j different, as small as possible."}
+$i = 1$, $j = 0$ gives `a`.
+:::
+
+:::answer
+$\{a^ib^jc^j \mid i, j \ge 0\}$, and the string `a`.
+:::
+::::
+
 :::pyq{id="cse-2014-2-cs-15" view="row" title="Two claims about one product" tests="fig-dials,ex-dials" depth="quick"}
 :::
 :::practice{id="nx-toc-01-01-q06" view="row" title="How many strings in the product?" depth="quick"}
@@ -187,9 +443,20 @@ another piece. **One good cut is enough; to say no, every cut must fail.**
 :::strings{#fig-cut spec="toc-01-cut" depth="quick"}
 :::
 
-:::trick{#forced-cut title="Fast way: is the cut forced?" depth="quick"}
-Check whether any piece of $L$ is the beginning of another. If none is, only one piece can fit at each
-place. Cut once from the left: the first time you are stuck, the answer is no.
+:::trick{#forced-cut title="Is the cut forced?" depth="quick"}
+If no piece begins another, only one piece fits at each place. Cut once from the left. The first time you are stuck, the answer is no.
+
+- **Works when:** no piece of $L$ is the beginning of another.
+- **Fails when:** one is. With $\{a, ab, ba\}$, `aab` gets stuck after `a · a`, yet `a · ab` works.
+- **Example:** see the eleven symbols below.
+:::
+
+:::trick{#cut-from-right title="Or cut from the right" depth="quick"}
+Pieces begin each other? Check the ends. If no piece ends another, cut from the right end, and that cut is forced.
+
+- **Works when:** no piece of $L$ is the end of another.
+- **Fails when:** one is, as with $\{a, ab, ba\}$. Then try every cut.
+- **Example:** with $\{a, ab\}$, cut `abaab` from the right: `ab · a · ab`.
 :::
 
 ::::example{#ex-cut level="gate" title="Eleven symbols, one pass" depth="quick"}
@@ -208,52 +475,84 @@ No piece starts with `bb`, so the string is **not** in $L^*$.
 :::
 ::::
 
+::::example{#ex-cut-zero view="row" level="easy" title="Zero pieces count too" adds="ε is in every star, with no piece at all" depth="quick"}
+$L = \{ab\}$. Which of $\varepsilon$, `ab`, `aab` and `abab` are in $L^*$?
+
+:::step{why="Star allows zero pieces."}
+$\varepsilon$ is in, although it is not in $L$.
+:::
+
+:::step{why="Lay ab from the left."}
+`ab` and `ab · ab` work. `aab` starts with `aa`, so nothing fits.
+:::
+
+:::answer
+$\varepsilon$, `ab` and `abab`.
+:::
+
+:::strings{#fig-ex-cut-zero spec="toc-01-ex-cut-ab" depth="quick"}
+:::
+::::
+
+::::example{#ex-cut-words view="row" level="medium" title="Say L* in words" adds="describe the star once, and no cut is needed" depth="quick"}
+$L = \{aa, ab, ba, bb\}$. Which of `abbaab`, `abb` and `bbbb` are in $L^*$?
+
+:::step{why="L has every string of length 2."}
+So any string of even length can be cut into pairs.
+:::
+
+:::step{why="Every piece adds 2 to the length."}
+An odd length is never reached.
+:::
+
+:::answer
+`abbaab` and `bbbb`. $L^*$ is all strings of **even length**.
+:::
+
+:::strings{#fig-ex-cut-words spec="toc-01-ex-cut-even" depth="quick"}
+:::
+::::
+
+::::example{#ex-cut-spare view="row" level="medium" title="A piece you can leave out" adds="a piece made from the others changes nothing" depth="quick"}
+$L = \{a, aa, ab\}$. Find the smallest $M \subset L$ with $M^* = L^*$.
+
+:::step{why="Can a piece be built from the rest?"}
+`aa` is `a · a`, so drop it.
+:::
+
+:::step{why="Now try the other two."}
+Only `a` gives the string `a`. Only `ab` brings a b.
+:::
+
+:::answer
+$M = \{a, ab\}$.
+:::
+
+:::strings{#fig-ex-cut-spare spec="toc-01-ex-cut-spare" depth="quick"}
+:::
+::::
+
+::::example{#ex-cut-many view="row" level="gate" title="How many ways to cut?" adds="one string can have several cuts and is still one string" depth="quick"}
+$L = \{a, b, ab\}$. In how many ways can `abab` be cut into pieces of $L$?
+
+:::step{why="Look at the first ab. It is one piece or two."}
+2 ways.
+:::
+
+:::step{why="The second ab is free in the same way."}
+No piece crosses the middle, because `ba` is not in $L$. So $2 \cdot 2$.
+:::
+
+:::answer
+**4** cuts, but `abab` is **one** string of $L^*$.
+:::
+::::
+
 :::pyq{id="cse-2012-cs-25" view="row" title="Four strings, three pieces" tests="forced-cut,ex-cut" depth="quick"}
 :::
 :::practice{id="nx-toc-01-01-q08" view="row" title="Pieces that begin each other" depth="quick"}
 :::
 :::practice{id="nx-toc-01-01-q09" view="row" title="Count the strings of length 6" depth="quick"}
-:::
-
-## Powers, and when they stop growing
-
-**Spot it:** $L^0$, $L^i = L^{i-1}L$, and “the smallest $k$ with $L^k = L^{k+1}$”.
-
-Over one letter, a string is just its length. So joining strings means **adding lengths**. Draw a dot
-for each length and add one power at a time.
-
-:::strings{#fig-powers spec="toc-01-powers" depth="quick"}
-:::
-
-**Rule:** if $\varepsilon \in L$, each power contains the one before. Stop at the first that adds nothing.
-
-::::example{#ex-powers level="gate" title="It settles, but not at 0*" depth="quick"}
-$L = \{\varepsilon\} \cup \{0^n \mid n \ge 2\}$. Find the smallest $k$ with $L^k = L^{k+1}$.
-
-:::step{why="L⁰ is always {ε}. Never skip it."}
-$L^0 = \{\varepsilon\} \ne L^1$, so $k = 0$ fails.
-:::
-
-:::step{why="Add two lengths from 0, 2, 3, 4, … and look for something new."}
-Every sum is 0 or at least 2. So $L^2 = L^1$.
-:::
-
-:::answer
-$k = 1$. The length 1 never appears, so the powers settle without reaching $0^*$.
-:::
-::::
-
-:::trick{#machine-lengths title="When L is drawn as a machine" depth="quick"}
-Start at length 0 and add 1 for every arrow. Each time you stand on a double circle, that length is in
-$L$. Then work with the lengths.
-:::
-:::pyq{id="cse-2018-cs-52" view="row" title="The order of a language" tests="fig-powers,ex-powers,machine-lengths" depth="quick"}
-:::
-:::practice{id="nx-toc-01-01-q10" view="row" title="Remainders 1 and 2" depth="quick"}
-:::
-:::practice{id="nx-toc-01-01-q11" view="row" title="When is L⁺ the same as L*?" depth="quick"}
-:::
-:::practice{id="nx-toc-01-01-q12" view="row" title="Which language never settles?" depth="quick"}
 :::
 
 ## Now make one
@@ -271,7 +570,6 @@ wrong.
 - Joining two sets: rename the counts first, because they are not tied.
 - In $L^*$? Cut from the left. To say no, every cut must fail.
 - $L^0 = \{\varepsilon\}$ for every $L$. And $\varepsilon \in L^+$ exactly when $\varepsilon \in L$.
-- Powers over one letter: add lengths until nothing is new.
 :::
 
-Next: [read and run a DFA](lesson:dfa), a machine that decides whether a string is in a language.
+Next: [powers, laws and counting](lesson:language-laws), the questions that ask about whole languages at once.

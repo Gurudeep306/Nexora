@@ -1501,6 +1501,7 @@
           "reason": "Correct."
         }
       ],
+      "shortcut": "Put $n = 2$. The string `ab` has the substrings `a`, `b` and `ab`: 3. The options give 2, 4, 1 and 3, so only D is left.\n\n- **Works when:** the options are formulas in $n$.\n- **Fails when:** you test $n = 1$ only. A, B and D all give 1 there.",
       "verification": "$n=3$, 'abc': a, b, c, ab, bc, abc = 6 = $3\\cdot4/2$ ✓."
     },
     "cse-1994-a-16": {

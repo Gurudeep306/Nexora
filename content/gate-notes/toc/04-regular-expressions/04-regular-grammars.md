@@ -4,7 +4,7 @@ subject: toc
 chapter: regular-expressions
 title: Regular grammars
 order: 4
-prerequisites: [regex, dfa]
+prerequisites: [regex, nfa]
 pyq_topics: [toc/cfg, toc/regular]
 est_minutes: 30
 difficulty: core
@@ -234,3 +234,5 @@ Use one line for each variable. Both right-linear and left-linear answers are ac
 - One symbol only: lengths $r, r+k, \dots$ need $\max(k, r+1)$ states.
 - A rule that is not linear can still make a regular language. Write the language down first.
 :::
+
+Next: [what keeps a language regular](lesson:closure-regular).

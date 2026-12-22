@@ -4,7 +4,7 @@ subject: toc
 chapter: context-free-grammars
 title: What does this grammar generate?
 order: 1
-prerequisites: []
+prerequisites: [strings-languages]
 pyq_topics: [toc/cfg]
 est_minutes: 70
 difficulty: core

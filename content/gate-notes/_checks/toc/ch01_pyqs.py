@@ -1,6 +1,7 @@
 """Chapter 1: every past question's key worked out again, and compared with the bank."""
 import os
 import sys
+from math import comb
 
 sys.path.insert(0, os.path.dirname(__file__))
 from _lib01 import concat, order, star, substrings, tilings
@@ -37,7 +38,28 @@ language = {w for w in words("0", 40) if m.accepts(w)}
 assert language == {""} | {"0" * n for n in range(1, 41, 2)}
 got["cse-2018-cs-52"] = order(language, 40)
 
+# Related questions the bank keeps under Discrete Maths.
+fits = {"A": lambda n: n, "B": lambda n: n * n, "C": lambda n: 2 ** n, "D": lambda n: n * (n + 1) // 2}
+got["cse-1998-a-23"] = "".join(l for l, f in fits.items() if all(count[n] - 1 == f(n) for n in count))
+
+# Σ* with joining: ε is an identity on both sides, and no other string has an inverse.
+sample = words("01", 4)
+assert all(w + "" == "" + w == w for w in sample) and not any(u + v == "" for u in sample for v in sample if u)
+got["cse-2003-cs-7"] = "A"
+
+have = [sum("11" not in w for w in words("01", 9) if len(w) == n) for n in range(10)]
+with11 = [2 ** n - c for n, c in enumerate(have)]
+steps = {"A": (1, 2), "B": (1, 1), "C": (2, 1), "D": (2, 2)}
+got["cse-2016-1-cs-2"] = "".join(l for l, (p, q) in steps.items() if all(have[n] == p * have[n - 1] + q * have[n - 2] for n in range(2, 10)))
+steps = {"A": (1, 1), "B": (2, 1), "C": (1, 2), "D": (2, 2)}
+got["cse-2015-1-cs-49"] = "".join(l for l, (p, q) in steps.items() if all(with11[n] == p * with11[n - 1] + q * with11[n - 2] + 2 ** (n - 2) for n in range(2, 10)))
+got["cse-2025-1-cs-20"] = sum(any(x == y for x, y in zip(w, w[1:])) for w in words("abc", 5) if len(w) == 5)
+apart = {(n, k): sum(w.count("1") == k and "11" not in w for w in words("01", 7) if len(w) == n + k) for n in range(1, 5) for k in range(1, 4)}
+steps = {"A": lambda n, k: comb(n - 1, k), "B": lambda n, k: comb(n, k), "C": lambda n, k: comb(n, k + 1)}
+got["cse-1999-a-3"] = "".join(l for l, f in steps.items() if all(f(*nk) == v for nk, v in apart.items())) or "D"
+assert all(v == comb(n + 1, k) for (n, k), v in apart.items())
+
 rows = bank(got)
 for i, v in got.items():
-    assert rows[i]["answer"] == v, (i, v, rows[i]["answer"])
+    assert rows[i]["answer"] in (v, f"{v} to {v}"), (i, v, rows[i]["answer"])
 print(f"{len(got)} past questions agree with the bank")

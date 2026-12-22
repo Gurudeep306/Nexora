@@ -4,7 +4,7 @@ subject: toc
 chapter: context-free-or-not
 title: Pumping lemma for context-free languages
 order: 2
-prerequisites: [is-it-context-free]
+prerequisites: [is-it-context-free, normal-forms, pumping-lemma]
 pyq_topics: [toc/pumping]
 est_minutes: 45
 difficulty: advanced
@@ -387,3 +387,5 @@ It passes the lemma, and it is **not context-free**.
 - $i = 0$ is allowed, and often the quickest.
 - Passing the lemma proves nothing. Use a regular filter first, then try again.
 :::
+
+Next: [combine two context-free languages](lesson:closure-cfl).

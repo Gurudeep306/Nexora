@@ -4,7 +4,7 @@ subject: toc
 chapter: turing-machines
 title: Run and design a Turing machine
 order: 1
-prerequisites: [dfa]
+prerequisites: [dfa, pda]
 pyq_topics: [toc/tm, toc/turing]
 est_minutes: 45
 difficulty: core

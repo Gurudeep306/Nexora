@@ -761,3 +761,5 @@ Do these at exam speed: ten seconds each.
 - Patterns that take turns never drift apart.
 - Unary needs equal steps. Growing gaps mean not regular.
 :::
+
+Next: [prove it with the pumping lemma](lesson:pumping-lemma).

@@ -4,7 +4,7 @@ subject: toc
 chapter: turing-machines
 title: The Chomsky hierarchy
 order: 4
-prerequisites: [decidable-recognisable]
+prerequisites: [decidable-recognisable, grammars]
 pyq_topics: [toc/cfg]
 est_minutes: 40
 difficulty: core
@@ -243,3 +243,5 @@ impossible.
 - An LBA uses only the input cells. Its languages are recursive, and closed under complement.
 - Regular ⊂ DCFL ⊂ CFL ⊂ CSL ⊂ recursive ⊂ RE ⊂ all languages. Every step is strict.
 :::
+
+Next: [more languages than machines](lesson:countability).

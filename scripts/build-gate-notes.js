@@ -81,6 +81,8 @@ const BLOCKS = {
   machine: { attrs: { spec: "ref" }, required: ["spec"], leaf: true },
   // Strings and languages (client/src/motion/strings).
   strings: { attrs: { spec: "ref" }, required: ["spec"], leaf: true },
+  // A timed test of our own questions (client/src/gate/notes/render/TimedTest.tsx): holds :::practice rows only.
+  mock: { attrs: { title: "text", minutes: "ref" }, required: ["title", "minutes"] },
   // Regular or not (client/src/motion/regular): strings, meters, bins and the pumping game.
   pattern: { attrs: { spec: "ref" }, required: ["spec"], leaf: true },
   // Regular expression and linear grammar figures (client/src/motion/regex).
@@ -550,13 +552,18 @@ class Compiler {
       const row = attrs.view === "row";
       if (row && (!attrs.title || !attrs.level || !attrs.adds || !steps.length)) this.err(n, ':::example view="row" needs title, level, adds="what is new here" and steps');
       // A folded example may end with the figure that shows its answer.
-      const FIGURES = ["machine", "pattern", "viz"];
+      const FIGURES = ["machine", "viz", "strings", "pattern", "regex"];
       const ending = answers.length ? c.slice(c.indexOf(answers[0]) + 1) : [];
       if (ending.length && !(row && ending.length === 1 && FIGURES.includes(ending[0].name))) this.err(n, row ? "after its :::answer, a folded :::example takes one figure and nothing else" : ":::answer must be the last thing in its :::example");
       const firstStep = c.findIndex((x) => x.t === "block" && x.name === "step");
       if (firstStep >= 0 && c.slice(firstStep, c.length - ending.length).some((x) => !(x.t === "block" && (x.name === "step" || x.name === "answer"))))
         this.err(n, "in an :::example, put the problem first, then only :::step blocks and the :::answer");
       if (steps.length && firstStep === 0) this.err(n, ":::example needs the problem statement before its first :::step");
+    }
+
+    if (name === "mock") {
+      if (!/^[1-9]\d{0,2}$/.test(attrs.minutes || "")) this.err(n, ":::mock: minutes must be a whole number");
+      if (c.length < 2 || c.some((x) => x.t !== "block" || x.name !== "practice" || x.attrs.view !== "row")) this.err(n, ':::mock holds only :::practice{view="row"} questions, at least two');
     }
 
     const node = { t: "block", name, id, depth, attrs, ...(label ? { label } : {}), c, line };
@@ -611,7 +618,7 @@ function splitFrontmatter(src) {
 
 /* ── Practice questions ──────────────────────────────────────────────── */
 
-const PRACTICE_KEYS = new Set(["id", "type", "text", "options", "answer", "solution", "concept", "common_wrong", "blocks", "source", "marks"]);
+const PRACTICE_KEYS = new Set(["id", "type", "text", "options", "answer", "solution", "concept", "common_wrong", "blocks", "source", "marks", "revise"]);
 
 function compilePractice(file, raw, list, ctx) {
   const { report, katex, subject, chapterNum } = ctx;
@@ -675,10 +682,13 @@ function compilePractice(file, raw, list, ctx) {
     });
     if (!strList(q.blocks, 20, 48) && !(Array.isArray(q.blocks) && q.blocks.length === 0)) err("blocks must be a list of lesson block ids");
 
+    if (q.revise !== undefined && !isStr(q.revise, 60)) err("revise must be the id of the lesson to open again");
+
     out.push({
       id: q.id,
       lessonNum: m[2],
       line,
+      revise: q.revise,
       blocks: Array.isArray(q.blocks) ? q.blocks : [],
       compiled: {
         id: q.id,
@@ -845,6 +855,11 @@ async function build(opts = {}) {
         continue;
       }
       for (const b of q.blocks) if (!lesson.c.ids.has(b)) report.error(q.file, q.line, `${q.id}: block "${b}" is not in ${lesson.fm.id}`);
+      if (q.revise) {
+        const again = s.lessons.find((l) => l.fm.id === q.revise);
+        if (again) q.compiled.revise = { id: again.fm.id, title: again.fm.title };
+        else report.error(q.file, q.line, `${q.id}: revise "${q.revise}" is not a lesson of ${s.id}`);
+      }
     }
     for (const name of s.viz.keys()) if (!s.vizUsed.has(name)) report.warn(path.join(s.dir, "viz", `${name}.json`), 1, "viz spec is not used by any lesson");
     for (const name of s.regex.keys()) if (!s.regexUsed.has(name)) report.warn(path.join(s.dir, "regex", `${name}.json`), 1, "regex figure is not used by any lesson");

@@ -4,7 +4,7 @@ subject: toc
 chapter: pushdown-automata
 title: From grammar to machine, and back
 order: 3
-prerequisites: [pda]
+prerequisites: [pda, grammars]
 pyq_topics: []
 est_minutes: 25
 difficulty: core

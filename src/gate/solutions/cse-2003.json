@@ -337,6 +337,7 @@
           "reason": "Removing $\\varepsilon$ removes the identity; still no inverses — not even a monoid."
         }
       ],
+      "shortcut": "Joining never makes a string shorter. So nothing joined to `0` gives $\\varepsilon$ back, and `0` has no inverse: not a group. $\\varepsilon$ is an identity, which kills C, and without it D has no identity. The answer is A.\n\n- **Works when:** the question asks for a **group**.\n- **Fails when:** it asks for a monoid. That needs no inverses, so $\\Sigma^*$ is one.",
       "verification": "Length is additive under concatenation, so only $\\varepsilon$ (length 0) can have an inverse."
     },
     "cse-2003-cs-8": {
