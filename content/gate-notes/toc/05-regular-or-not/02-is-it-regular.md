@@ -703,7 +703,7 @@ $\{2^n - 1 : n \ge 1\}$ in binary, and in unary.
 ::::
 
 ::::example{#ex-coprime view="row" level="gate" title="Lengths not divisible by 2 or 3" adds="uneven gaps that repeat" depth="quick"}
-$\{a^n : n \text{ is divisible by neither 2 nor 3}\}$. Regular? How many states?
+The strings $a^n$ where n is divisible by neither 2 nor 3. Regular? How many states?
 
 :::step{why="They look irregular, but the gaps repeat: 4, 2, 4, 2."}
 The lengths are 1, 5, 7, 11, 13, 17, and so on.
