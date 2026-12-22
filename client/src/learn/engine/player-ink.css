@@ -118,5 +118,37 @@
    from step to step, and the columns must stand still. */
 @media (width >= 64rem) {
   :root[data-ui='ink'] .vzi[data-compact]:not(.viz-focus) > .grid { grid-template-columns: minmax(45%, 1fr) minmax(38%, max-content); }
-  :root[data-ui='ink'] .vzi[data-compact]:not(.viz-focus) .viz-side > :not(.viz-code, :has(.viz-code)) { contain: inline-size; }
+  :root[data-ui='ink'] .vzi[data-compact]:not(.viz-focus) .viz-side > :not(.viz-code):not(:has(.viz-code)) { contain: inline-size; }
 }
+
+/* Picture, sentence and buttons share the first screen: the drawing takes the height that is left (it is never stretched). */
+:root[data-ui='ink'] .vzi .vzi-fit { padding-block: var(--s2); }
+:root[data-ui='ink'] .vzi .vzi-fit .nm-svg { max-block-size: max(220px, calc(100svh - 470px)); }
+:root[data-ui='ink'] .vzi[data-compact] .viz-controls { padding: var(--s2) var(--s3); }
+:root[data-ui='ink'] .vzi[data-compact] .viz-note { padding: var(--s3); }
+@media (width < 40rem) {
+  /* The slider has its own thin row over the buttons. */
+  :root[data-ui='ink'] .vzi[data-compact] .viz-controls > .flex { column-gap: var(--s1); }
+  :root[data-ui='ink'] .vzi[data-compact] .viz-controls { padding-block: var(--s1) var(--s2); }
+  :root[data-ui='ink'] .vzi .vzi-scrub-box { order: -1; flex-basis: 100%; block-size: 24px; }
+  :root[data-ui='ink'] .vzi .vzi-count { margin-inline-start: auto; }
+  :root[data-ui='ink'] .vzi .vzi-fit .nm-svg { max-block-size: max(220px, calc(100svh - 572px)); }
+}
+
+/* The buttons are there on arrival, not only under the pointer. */
+:root[data-ui='ink'] .nr-figure .viz-player.vzi[data-compact] .viz-controls { opacity: 1; }
+
+:root[data-ui='ink'] .vzi .vzi-scrub-box { display: flex; align-items: center; }
+
+/* "What happens next?" takes the sentence's place; the taller of the two sets the space, so nothing moves. */
+:root[data-ui='ink'] .vzi .viz-note[data-asks] { display: grid; grid-template-columns: minmax(0, 1fr); }
+:root[data-ui='ink'] .vzi .viz-note[data-asks] > * { grid-area: 1 / 1; }
+:root[data-ui='ink'] .vzi :is(.vzi-say, .vzi-ask) { min-inline-size: 0; }
+:root[data-ui='ink'] .vzi [data-off] { visibility: hidden; }
+:root[data-ui='ink'] .vzi .vzi-ask-q { margin: 0 0 var(--s2); color: var(--text); font: var(--w-label) var(--t-ui) / var(--lh-sm) var(--font-ui); }
+:root[data-ui='ink'] .vzi .vzi-ask-options { display: flex; flex-wrap: wrap; gap: var(--s2); }
+:root[data-ui='ink'] .vzi .vzi-ask-options .vzi-btn { min-block-size: 40px; block-size: auto; padding-block: var(--s1); line-height: var(--lh-sm); }
+:root[data-ui='ink'] .vzi .vzi-verdict { display: flex; gap: var(--s2); margin: 0 0 var(--s1); color: var(--text); font: var(--w-label) var(--t-ui) / var(--lh-sm) var(--font-ui); }
+:root[data-ui='ink'] .vzi .vzi-verdict > svg { flex: none; inline-size: 16px; block-size: 16px; margin-block-start: 0.2em; color: var(--ok); }
+:root[data-ui='ink'] .vzi .vzi-verdict[data-tone='wrong'] > svg { color: var(--err); }
+:root[data-ui='ink'] .vzi .vzi-why { font-weight: var(--w-ui); color: var(--text-2); }

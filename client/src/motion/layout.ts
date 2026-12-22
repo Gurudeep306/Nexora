@@ -1416,9 +1416,9 @@ const loop: Builder = (s, f, m, width) => {
   const across = ids.length < 3 ? st.w + 2 * 62 : 2 * st.w + (four && mid.w ? Math.max(room, mid.w + 2 * 22) : room)
   const w = Math.max(across, 2 * gate.w + 56)
   const cx = w / 2
-  const top = gates.length ? gate.h + 44 : TAG_BAND
+  const top = gates.length ? gate.h + 36 : TAG_BAND
   // Down the middle: the first station and its job, the counter with its name and old value, then the last row.
-  const inner = NAME + 26 + mid.h + 22 + NAME
+  const inner = NAME + 26 + mid.h + 18 + NAME
   const low = top + st.h + (four ? inner + 34 : inner)
   const midY = top + st.h + NAME + 26
   const place: [number, number][] = four

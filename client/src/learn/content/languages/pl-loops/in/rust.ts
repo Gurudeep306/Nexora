@@ -356,6 +356,7 @@ fn main() {
     println!("go!");
 }
 `,
+      line: [3, 4],
       kind: 'forever',
       shows: '3\n3\n3\n3\n3\n3\n3\n3\n',
       why: 'n is 3 for ever, so the test is always true. Something in the body has to change n.',
@@ -381,6 +382,7 @@ fn main() {
     println!("{total}");
 }
 `,
+      line: 3,
       kind: 'wrong',
       shows: '10\n',
       why: '1..5 stops before 5, so the 5 was never added.',
@@ -407,6 +409,7 @@ fn main() {
     println!("{xs:?}");
 }
 `,
+      line: [5, 3],
       kind: 'compile',
       shows: 'error[E0502]: cannot borrow `xs` as mutable because it is also borrowed as immutable\n --> main.rs:5:13\n  |\n3 |     for (i, x) in xs.iter().enumerate() {\n  |                   ---------------------\n  |                   |\n  |                   immutable borrow occurs here\n  |                   immutable borrow later used here\n4 |         if *x == 2 {\n5 |             xs.remove(i);\n  |             ^^^^^^^^^^^^ mutable borrow occurs here\n',
       match: 'cannot borrow `xs` as mutable',
@@ -433,6 +436,7 @@ fn main() {
     }
 }
 `,
+      line: [5, 8],
       kind: 'forever',
       shows: '0\n1\n',
       why: 'At 2, `continue` jumps over the update too. i stays 2, and the loop goes round in silence.',
@@ -461,6 +465,7 @@ fn main() {
     println!("{best}");
 }
 `,
+      line: 3,
       kind: 'wrong',
       shows: '0\n',
       why: '0 is not in the list. "best is the largest so far" was false from the start, and nothing ever beat it.',

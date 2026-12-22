@@ -390,6 +390,7 @@ func main() {
 	fmt.Println("go!")
 }
 `,
+      line: [7, 8],
       kind: 'forever',
       shows: '3\n3\n3\n3\n3\n3\n3\n3\n',
       why: 'n is 3 for ever, so the test is always true. Something in the body has to change n.',
@@ -423,6 +424,7 @@ func main() {
 	fmt.Println(total)
 }
 `,
+      line: 7,
       kind: 'wrong',
       shows: '10\n',
       why: 'i < 5 is false when i is 5, so the 5 was never added.',
@@ -457,6 +459,7 @@ func main() {
 	fmt.Println(xs)
 }
 `,
+      line: [9, 7],
       kind: 'runtime',
       shows: 'panic: runtime error: index out of range [3] with length 3\n\ngoroutine 1 [running]:\nmain.main()\n\tmain.go:8\nexit status 2\n',
       match: 'index out of range [3] with length 3',
@@ -496,6 +499,7 @@ func main() {
 	}
 }
 `,
+      line: [9, 12],
       kind: 'forever',
       shows: '0\n1\n',
       why: 'At 2, `continue` jumps over `i++` too. i stays 2, and the loop goes round in silence.',
@@ -532,6 +536,7 @@ func main() {
 	fmt.Println(best)
 }
 `,
+      line: 7,
       kind: 'wrong',
       shows: '0\n',
       why: '0 is not in the list. "best is the largest so far" was false from the start, and nothing ever beat it.',
