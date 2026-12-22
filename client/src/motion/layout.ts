@@ -1499,24 +1499,24 @@ const frames: Builder = (s, f, m, width) => {
   // Beside the stack the first object stands level with the first call and later
   // ones above it, so each call's arrow finds its own row; the stack moves down
   // when the objects need more height. Under the stack they stand side by side
-  // where they fit. Names go below the cells: arrows come from above and the left.
+  // where they fit. Names (of fields too) go below the cells: arrows come from above and the left.
   const spots: { x: number; y: number }[] = []
   const ox = beside ? w + 72 : 24
   let drop = 0
   let wide = w
   let H2 = H
   if (beside && !s.rooms) {
-    // The cells are level with the call's boxes; the name hangs 24 below them.
-    let foot = H - pad + 24
+    // The cells are level with the call's boxes; field names and the name hang below them.
+    let top = H - pad - box
     for (const slot of g.objects) {
-      spots.push({ x: ox, y: foot - slot.h })
-      foot -= slot.h + 19
+      if (spots.length) top -= slot.h + 19
+      spots.push({ x: ox, y: top })
     }
     drop = Math.max(0, -Math.min(...spots.map((p) => p.y)))
     for (const p of [...out, ...trays, ...marks]) p.y += drop
     for (const p of spots) p.y += drop
     wide = ox + objW
-    H2 = H + drop + (g.objects.length ? 14 : 0)
+    H2 = Math.max(H + drop, ...g.objects.slice(0, 1).map((o) => spots[0].y + o.h))
   } else {
     let x = ox
     let y = beside ? 0 : H + 34
@@ -1541,7 +1541,7 @@ const frames: Builder = (s, f, m, width) => {
     marks.push({ id: `${s.id}-obj-${o.id}`, text: o.label, x: sx, y: sy + slot.h - 4, anchor: 'start', sans: true })
     o.cells.forEach((id, i) => {
       const z = size(f, m, s, id)
-      out.push({ id, x: sx + i * (z.w + join), y: sy + slot.h - 24 - box, w: z.w, h: box, tagSide: 'bottom', enter: [0, 10] })
+      out.push({ id, x: sx + i * (z.w + join), y: sy, w: z.w, h: box, tagSide: 'top', enter: [0, 10] })
     })
   })
   return { blocks: out, trays, marks, w: wide, h: H2 }
