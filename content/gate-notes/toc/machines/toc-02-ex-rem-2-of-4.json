@@ -1,0 +1,18 @@
+{
+ "title": "Remainder 2 mod 4",
+ "hint": "The last two bits decide.",
+ "tabs": [
+  "build",
+  "run"
+ ],
+ "tries": [
+  "110",
+  "100",
+  "10"
+ ],
+ "family": {
+  "kind": "divisible",
+  "n": 4,
+  "r": 2
+ }
+}
