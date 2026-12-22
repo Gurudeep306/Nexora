@@ -80,7 +80,7 @@ If the answer is yes, will I see it one day? And if it is no? Two times yes: rec
 ::::example{#ex-few-missing view="row" level="easy" title="All strings but five" adds="a finite complement settles everything" depth="quick"}
 Exactly five strings are missing from L. Nobody tells you which. Is L recursive?
 
-:::step{why="Look at the smaller side first."}
+:::step{why="It has only five strings, and every finite language is regular."}
 $\overline{L}$ is finite, so it is regular.
 :::
 
@@ -119,7 +119,7 @@ $N = \{\langle M \rangle \mid L(M) \ne \varnothing\}$ is not recursive. What can
 Run M on ε, 0, 1, 00, … in turns, and start one more in each round. So N is RE.
 :::
 
-:::step{why="N is RE and not recursive, so use the table of pairs."}
+:::step{why="N is RE. If its complement were RE too, N would be recursive."}
 $\overline{N}$, “M accepts nothing”, is not RE.
 :::
 
@@ -166,7 +166,7 @@ not**: erasing can delete the step count that made the question decidable. Going
 ::::example{#ex-closure level="medium" title="A difference is a hidden complement" depth="quick"}
 $R$ is recursive, $E$ is RE and not recursive. Which of $E - R$ and $R - E$ must be RE?
 
-:::step{why="A − B is A ∩ B̄, so look at the class of B̄."}
+:::step{why="A − B is A ∩ B̄, so the class of B̄ decides."}
 $E - R = E \cap \overline{R}$. The complement of $R$ is recursive, so this is RE.
 :::
 
@@ -213,7 +213,7 @@ In how many ways can a word of 6 letters be cut into nonempty pieces? Is `abaab`
 5 gaps: $2^5 = 32$ ways
 :::
 
-:::step{why="Do not take the first piece that fits. ab leaves aab, and that fails."}
+:::step{why="`aba` leaves ab, which is a piece. Starting with `ab` leaves aab, and that fails."}
 `aba·ab` works.
 :::
 
@@ -228,7 +228,7 @@ In how many ways can a word of 6 letters be cut into nonempty pieces? Is `abaab`
 ::::example{#ex-endless-union view="row" level="gate" title="A union without an end" adds="closed under union means finitely many" depth="quick"}
 $L_1, L_2, L_3, \ldots$ are all recursive. Is $L_1 \cup L_2 \cup L_3 \cup \ldots$ always recursive?
 
-:::step{why="Try the smallest pieces: one string each."}
+:::step{why="One string is a finite set, and every finite set can be decided."}
 Every set of one string is recursive.
 :::
 
@@ -271,11 +271,11 @@ operands and is closed under the operation.
 ::::example{#ex-mix level="gate" title="Two traps in one line" depth="quick"}
 $L_1$ is context-free, $L_2$ is recursive. What is certain about $\overline{L_1} \cap L_2$?
 
-:::step{why="CFLs are not closed under complement, so step up."}
+:::step{why="CFLs are not closed under complement, but recursive languages are."}
 $\overline{L_1}$ need not be context-free, but it is recursive, because every CFL is.
 :::
 
-:::step{why="Now both sides are recursive, and recursive is closed under intersection."}
+:::step{why="Both sides are recursive, and recursive is closed under intersection."}
 recursive ∩ recursive
 :::
 
@@ -295,7 +295,7 @@ Take the larger of the two classes. Doubt it only if you see CFL ∩ CFL, a bar 
 ::::example{#ex-union-re view="row" level="easy" title="Regular with RE" adds="the weaker machine sets the class" depth="quick"}
 $L_1$ is regular, $L_2$ is RE. Which class is certain for $L_1 \cup L_2$?
 
-:::step{why="A DFA is also a Turing machine, so move L₁ up."}
+:::step{why="A DFA is also a Turing machine, so L₁ is RE as well."}
 Both are RE, and RE is closed under union.
 :::
 
@@ -314,7 +314,7 @@ R is regular, C is context-free. Which of $C - R$ and $R - C$ is certainly conte
 $C - R = C \cap \overline{R}$: context-free.
 :::
 
-:::step{why="Now the bar falls on C."}
+:::step{why="The bar falls on C, and CFLs are not closed under complement."}
 $R - C = R \cap \overline{C}$. With $R = \Sigma^*$ this is $\overline{C}$.
 :::
 
@@ -329,7 +329,7 @@ Only $C - R$. $R - C$ is certainly context-sensitive, so recursive too.
 ::::example{#ex-backwards view="row" level="gate" title="From the result back to the parts" adds="closure cannot be read backwards" depth="quick"}
 $L_1 \cup L_2$ and $L_1$ are regular. Must $L_2$ be regular? And if $L_1 \cap L_2 = \varnothing$ as well?
 
-:::step{why="Look for a union that hides everything."}
+:::step{why="The union is then Σ* whatever L₂ is, so it hides L₂."}
 $L_1 = \Sigma^*$. Then $L_2$ can be any language.
 :::
 
@@ -395,7 +395,7 @@ In a list, look for the moment after which your string can no longer come. If th
 ::::example{#ex-decider-prints view="row" level="easy" title="From a decider to a list" adds="the way from recursive back to an ordered list" depth="quick"}
 A decider accepts the strings over $\{a, b\}$ with an even number of a’s. It is used to print them in length order. How many strings are tested before 5 are printed?
 
-:::step{why="Go through ε, a, b, aa, ab, ba, bb, aaa, aab, …"}
+:::step{why="The strings are tested in length order, and a, ab, ba and aaa have an odd number of a’s."}
 Printed: ε, b, aa, bb, aab.
 :::
 
@@ -488,11 +488,11 @@ For a function defined on every input, three things are the same: $f$ computable
 ::::example{#ex-test-pair view="row" level="easy" title="Use f to test a pair" adds="comparing is easier than computing" depth="quick"}
 f doubles the length: $f(1^n) = 1^{2n}$. Is $111\#11111$ in the graph of f?
 
-:::step{why="Compute f of the left part."}
+:::step{why="The left part has 3 strokes, and f doubles the length."}
 $f(111) = 111111$, six strokes.
 :::
 
-:::step{why="Compare with the right part."}
+:::step{why="The pair is in the graph only if the right part equals f(111)."}
 Five strokes: different.
 :::
 
@@ -504,7 +504,7 @@ No. A computable f always gives such a test, so its graph is recursive.
 ::::example{#ex-inverse view="row" level="medium" title="Run a function backwards" adds="search for the input instead of the output" depth="quick"}
 $f(x) = x^2$ on 0, 1, 2, … You are given 25 and told that it is a value of f. How do you find x, and how many values do you try?
 
-:::step{why="Compute f(0), f(1), f(2), … and compare."}
+:::step{why="These are f(0) to f(5), and the last one is the given value."}
 0, 1, 4, 9, 16, 25
 :::
 
@@ -592,7 +592,7 @@ Yes. **Every** finite set is regular. A DFA for it exists, although we cannot sa
 ::::example{#ex-two-cases view="row" level="medium" title="Two cases, two classes" adds="the two cases may give different classes" depth="quick"}
 $L = \Sigma^*$ if a certain unsolved claim is true, and $L = a^nb^n$ if it is false. What is certain: regular, context-free, recursive?
 
-:::step{why="Solve it once for yes, once for no."}
+:::step{why="L is Σ* in the first case and aⁿbⁿ in the second."}
 True: regular. False: context-free, not regular.
 :::
 
@@ -672,7 +672,7 @@ $\Sigma^*$ is regular and has **all** languages as subsets. So “every subset o
 ::::example{#ex-inside-a-star view="row" level="easy" title="Inside one small regular set" adds="one letter is already enough for every class" depth="quick"}
 Every language in the figure is a subset of $a^*$. Which of these can a subset of $a^*$ be: not regular, not context-free, not recursive, not RE?
 
-:::step{why="Keep aⁿ exactly when some question about n has the answer yes."}
+:::step{why="The set can hold aⁿ exactly when a question about n has the answer yes."}
 The set is then as hard as the question.
 :::
 

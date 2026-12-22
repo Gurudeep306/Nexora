@@ -69,7 +69,7 @@ M starts in p on the input `10`. Does it halt, and with what on the tape?
 | p | q, 1, R | p, 0, R | halt |
 | q | p, 0, L | q, 1, R | p, ⊔, L |
 
-:::step{why="Put brackets round the cell under the head. Only that cell can change."}
+:::step{why="The brackets mark the cell under the head, and only that cell can change."}
 p `[1]0`, then p `0[0]`, then q `01[⊔]`
 :::
 
@@ -201,7 +201,7 @@ Ask what the option promises for a string that is **not** in L. Nothing: M recog
 ::::example{#ex-halts-but-wrong view="row" level="easy" title="Always halts, still not a decider" adds="halting is only half of deciding" depth="quick"}
 L is the set of strings of even length. A says yes to every input. Does A decide L? Does A recognise L?
 
-:::step{why="Take a string outside L, such as 0."}
+:::step{why="`0` has odd length, so it is not in L."}
 A says yes to `0`. That is a wrong yes.
 :::
 
@@ -327,7 +327,7 @@ Design a machine for the strings with as many a’s as b’s, such as `abba`.
 Cross off the first letter that is left. Remember “need b” or “need a”.
 :::
 
-:::step{why="Walk right to the first letter of the other kind."}
+:::step{why="That letter is its partner, so the pair is done and the next pair can start."}
 Cross it off, go back to the left end, start again.
 :::
 
@@ -377,11 +377,11 @@ Do not guess from the table. **Run two short inputs, then say in words what each
 ::::example{#ex-compute level="medium" title="From three states to one sentence" depth="quick"}
 The input is $1^m{+}1^n$. What does the machine above leave on the tape?
 
-:::step{why="Name each state by the only thing it changes."}
+:::step{why="Each state changes only one thing, so its job fits in a few words."}
 *join* turns + into 1. *end* changes nothing. *trim* erases one 1.
 :::
 
-:::step{why="Count the ones: that is all a number in strokes is."}
+:::step{why="A number in strokes is its count of 1s. *join* adds one and *trim* takes one away."}
 $m + n$, then $m + n + 1$, then $m + n$.
 :::
 

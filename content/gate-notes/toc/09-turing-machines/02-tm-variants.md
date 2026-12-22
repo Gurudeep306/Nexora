@@ -83,7 +83,7 @@ More tapes, tracks or heads: answer “the same languages”. If the question is
 ::::example{#ex-fold view="row" level="easy" title="A tape without a left end" adds="two endless halves fit under each other" depth="quick"}
 A tape that is endless both ways is kept on a tape with a left end. Cell 0 goes to column 1, cell 1 to column 2, and so on. Where does cell −3 go?
 
-:::step{why="Fold the left half under the right half: −1 comes under 0."}
+:::step{why="The left half is folded under the right half, so −1 comes under 0."}
 −1, −2, −3 go to columns 1, 2, 3 of the lower track.
 :::
 
@@ -102,7 +102,7 @@ Two heads start on the same cell of their tapes. After 10 moves, how many cells 
 They are 20 cells apart.
 :::
 
-:::step{why="Count both end cells."}
+:::step{why="Cells that are 20 apart have 19 between them, and both end cells count too."}
 $20 + 1 = 21$
 :::
 
@@ -215,7 +215,7 @@ A queue. The stack is right for $w\#w^R$.
 ::::example{#ex-stack-number view="row" level="gate" title="A stack inside a number" adds="two counters can play a stack" depth="quick"}
 A stack over $\{0, 1\}$ is kept as a binary number with a 1 in front, the top as last digit. The stack is 1 0 1, top on the right. Push 0. Which number is it now?
 
-:::step{why="Read 1 and then the stack in binary."}
+:::step{why="The number is a 1 followed by the stack, and $8 + 4 + 1 = 13$."}
 `1101` is 13.
 :::
 
@@ -314,7 +314,7 @@ A machine accepts $1^n$ if n is composite: it guesses d with $1 < d < n$ and div
 ::::example{#ex-tree-swap view="row" level="gate" title="Swap yes and no" adds="a swap does not give the complement here" depth="quick"}
 In a guessing machine for “contains `aa`” every yes becomes no and every no becomes yes. Does the new machine accept the complement?
 
-:::step{why="Accepted means that some branch says yes. Test a string of the language."}
+:::step{why="`baa` contains aa, so one good branch is enough to accept it."}
 On `baa` one check finds aa. The check at the last a fails.
 :::
 
