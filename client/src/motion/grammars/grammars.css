@@ -6,6 +6,8 @@
 .gm-stage { display: grid; gap: 18px 28px; min-width: 0; padding: 4px 0 10px; }
 .gm-stage[data-rules] { grid-template-columns: minmax(0, max-content) minmax(0, 1fr); align-items: start; }
 .gm-draw { min-width: 0; }
+.gm-type { display: flex; flex: 0 1 280px; min-width: 232px; gap: 8px; }
+.gm-type .am-input { flex: 1 1 auto; min-width: 0; }
 .gm-svg { display: block; overflow: visible; }
 .gm .gm-rules { display: grid; gap: 6px; margin: 0; padding: 12px 14px; border-radius: 10px; background: var(--surface-3); font: 500 14px/24px var(--fig-mono); color: var(--text); }
 .gm .gm-rules > div { display: grid; grid-template-columns: auto auto; justify-content: start; gap: 0; }

@@ -6,7 +6,7 @@
   input as for ours.
 */
 import {
-  ambiguous, cutLong, cyk, dropEpsilon, dropUnits, EPS, furthest, generating, isUnit, isVar, keepOnly, leaves, liftTerminals, nullable, order,
+  ambiguous, cutLong, cyk, dropEpsilon, dropUnits, dropUseless, EPS, furthest, generating, isUnit, isVar, keepOnly, leaves, liftTerminals, nullable, order,
   parses, parting, reachable, rhsText, ruleText, search, terminals, variables, versions, type Grammar, type Rule, type Tree,
 } from './grammar.ts'
 import { frontier, monoW, placeTree, rowOf, sansW, treePieces, type GrammarFrame, type Line, type Piece, type RuleRow, type Scene, type Tone } from './scene.ts'
@@ -210,7 +210,7 @@ export function searchFrames(g: Grammar, word: string[], keeps?: Keeps): Grammar
     const v = rows[at].form.find(isVar)!
     const alive = kids.filter((k) => !k.dead)
     const text = !kids.length ? 'This form was tried before.' : alive.length === 0 ? `None of the ${num(kids.length)} choices fits. Go back to the last open form.` : alive.length === kids.length ? `${kids.length === 1 ? 'One choice, and it fits' : `All ${num(kids.length)} choices fit`} so far.` : `${cap(num(kids.length - alive.length))} of ${num(kids.length)} choices cannot match the string any more. Drop ${kids.length - alive.length === 1 ? 'it' : 'them'} at once.`
-    out.push({ title: `Replace ${v} in ${rows[at].form.join('')}`, text, rules: ruleRows(g), scene: scene(n) })
+    out.push({ title: at ? `Replace ${v} in ${rows[at].form.join('')}` : `Replace ${v}`, text, rules: ruleRows(g), scene: scene(n) })
   })
   if (!opened.length) out.push({ title: 'Start with S', text: 'Already too long for this string.', rules: ruleRows(g), scene: scene(-1) })
   if (found) out.push({ title: 'Found', text: `Read upwards from the green line: that path is the derivation.`, result: `${show(word)} is generated.`, verdict: 'accept', rules: ruleRows(g), scene: scene(opened.length - 1, true) })
@@ -296,7 +296,7 @@ export function chargeFrames(g: Grammar, word: string[]): GrammarFrame[] {
       if (ws.length === 2) lines.push({ id: `a${s}`, a: `t${ws[0]}`, b: `t${ws[1]}`, kind: 'arc', lift: Math.min(30, 9 + 5 * (ws[1] - ws[0])), tone: hot ? 'hot' : undefined })
     })
     const y2 = y + 68
-    pieces.push({ id: 'lab', kind: 'text', x: 0, y: y2, w: 0, h: 0, text: 'Write no symbol:', anchor: 'start', tone: 'quiet' })
+    pieces.push({ id: 'lab', kind: 'text', x: 0, y: y2, w: 0, h: 0, text: 'Wrote nothing:', anchor: 'start', tone: 'quiet' })
     silent.forEach((s, k) => {
       if (s < n) pieces.push({ id: `q${s}`, kind: 'chip', x: 132 + k * 34, y: y2, w: 28, h: 26, text: String(s + 1), mono: true, tone: s === n - 1 && !end ? 'hot' : undefined })
     })
@@ -583,6 +583,7 @@ export function simplifyFrames(start: Grammar, stages: Stage[]): GrammarFrame[] 
       }
       out.push({ title: 'Now the ε-rules can go', text: 'Every use of them is already written out.', scene: shelfScene({ rules: now.rules.map((r) => ({ rule: r.rule, tone: r.rule.rhs.length ? undefined : 'gone' })), marks }) })
       const next = dropEpsilon(g)
+      if (!next.rules.some((r) => r.lhs === g.start)) return [...out, { title: 'Nothing else was there', text: 'Every string this grammar can make is empty, so no rule is left.', result: 'The language has no string but ε.', scene: out[out.length - 1].scene }]
       out.push({ title: 'No ε-rule is left', text: all.has(g.start) ? `The language is the same except for ε itself. If ε is needed, only a new start symbol may have it.` : 'The language has not changed.', scene: shelfScene({ rules: inOrder(now.rules.map((r) => r.rule), next) }) })
       g = next
     }
@@ -607,6 +608,7 @@ export function simplifyFrames(start: Grammar, stages: Stage[]): GrammarFrame[] 
         g = { start: g.start, rules: [...done, ...fresh].sort((a, b) => variables(start).indexOf(a.lhs) - variables(start).indexOf(b.lhs)) }
       }
       g = next
+      if (!g.rules.some((r) => r.lhs === g.start)) return [...out, { title: 'Nothing is left', text: 'The variables only pointed at each other, so no string can be made.', result: 'L(G) = ∅', scene: out[out.length - 1].scene }]
       out.push({ title: 'No unit rule is left', text: 'Every step now writes a terminal or makes the form longer.', scene: shelfScene(plain(g)) })
     }
     if (stage === 'useless') {
@@ -623,10 +625,13 @@ export function simplifyFrames(start: Grammar, stages: Stage[]): GrammarFrame[] 
       const seen = reachable(g)
       const met = seen[seen.length - 1]
       const lost = variables(g).filter((v) => !met.has(v))
-      out.push({ title: `Who can be met from ${g.start}?`, text: lost.length ? `No derivation from ${g.start} ever reaches ${listed(lost)}.` : 'Every variable that is left can be reached.', scene: shelfScene({ rules: g.rules.map((rule) => ({ rule, tone: lost.includes(rule.lhs) ? 'gone' : undefined })), marks: Object.fromEntries([...met].map((v) => [v, 'named' as Tone])) }) })
+      out.push({ title: `Who can be met from ${g.start}?`, text: lost.length ? `No derivation from ${g.start} ever reaches ${listed(lost).replace(' and ', ' or ')}.` : 'Every variable that is left can be reached.', scene: shelfScene({ rules: g.rules.map((rule) => ({ rule, tone: lost.includes(rule.lhs) ? 'gone' : undefined })), marks: Object.fromEntries([...met].map((v) => [v, 'named' as Tone])) }) })
       if (lost.length || bad.length) out.push({ title: 'Only useful rules are left', text: 'First “can it finish”, then “can it be met”. In the other order something useless may survive.', scene: shelfScene(plain((g = keepOnly(g, met)))) })
     }
     if (stage === 'cnf') {
+      const clean = dropUseless(dropUnits(dropEpsilon(g)))
+      if (!clean.rules.length) return [...out, { title: 'Nothing to convert', text: 'This grammar makes no string of length 1 or more.', result: 'No rule is left.', scene: out[out.length - 1].scene }]
+      if (clean.rules.length !== g.rules.length || g.rules.some((r) => !has(clean, r))) out.push({ title: 'First clean up', text: 'The ε-rules, the unit rules and the useless variables go first, in that order.', scene: shelfScene(plain((g = clean))) })
       const one = liftTerminals(g)
       if (one.rules.some((r) => !has(g, r))) out.push({ title: 'A variable for each terminal', text: `Inside a right side of two or more symbols, only variables are allowed. New: ${listed(one.rules.filter((r) => !has(g, r) && r.rhs.length === 1).map(ruleText)) || 'none, the needed variables were there'}.`, scene: shelfScene({ rules: one.rules.map((rule) => ({ rule, tone: has(g, rule) ? undefined : 'hot' })) }) })
       const two = cutLong(one)
@@ -680,8 +685,9 @@ export function cnfTreeFrames(n: number, lean: boolean): GrammarFrame[] {
 /* ── CYK: a table over every piece of the string ─────────────────────── */
 
 export function cykFrames(g: Grammar, word: string[]): GrammarFrame[] {
-  const cells = cyk(g, word)
   const n = word.length
+  if (!n) return [{ title: 'Nothing to fill', text: 'A grammar in Chomsky normal form with these rules never makes the empty string.', result: 'ε is not generated.', verdict: 'reject', rules: ruleRows(g), scene: () => ({ w: 0, h: 0, pieces: [], lines: [] }) }]
+  const cells = cyk(g, word)
   const cellText = (vs: string[]) => vs.join(',') || '–'
   const scene = (k: number, end = false) => (width: number): Scene => {
     const u = Math.min(78, width / n)

@@ -88,7 +88,7 @@ export function language(g: Grammar, n: number): Set<string> {
       }
     }
   }
-  return new Set(lang[g.start].flatMap((x) => [...x]))
+  return new Set((lang[g.start] ?? []).flatMap((x) => [...x]))
 }
 
 const byLength = (a: string, b: string) => a.length - b.length || (a < b ? -1 : a > b ? 1 : 0)
@@ -308,9 +308,15 @@ export function versions(r: Rule, gone: Set<string>): string[][] {
   for (const s of r.rhs) out = out.flatMap((x) => (gone.has(s) ? [[...x, s], x] : [[...x, s]]))
   return out.filter((x, i) => x.length && !(x.length === 1 && x[0] === r.lhs) && out.findIndex((y) => same(x, y)) === i)
 }
+/** A variable left without rules makes nothing, so the right sides that mention it go too. */
+function settled(g: Grammar): Grammar {
+  const have = new Set(variables(g))
+  const rules = g.rules.filter((r) => r.rhs.every((s) => !isVar(s) || have.has(s)))
+  return rules.length === g.rules.length ? g : settled({ start: g.start, rules })
+}
 export function dropEpsilon(g: Grammar): Grammar {
   const gone = last(nullable(g))
-  return { start: g.start, rules: uniq(g.rules.flatMap((r) => versions(r, gone).map((rhs) => ({ lhs: r.lhs, rhs })))) }
+  return settled({ start: g.start, rules: uniq(g.rules.flatMap((r) => versions(r, gone).map((rhs) => ({ lhs: r.lhs, rhs })))) })
 }
 export const isUnit = (r: Rule) => r.rhs.length === 1 && isVar(r.rhs[0])
 /** Variables reached from v by unit rules alone, v first. */
@@ -320,7 +326,7 @@ export function unitReach(g: Grammar, v: string): string[] {
   return out
 }
 export function dropUnits(g: Grammar): Grammar {
-  return { start: g.start, rules: uniq(variables(g).flatMap((v) => unitReach(g, v).flatMap((w) => g.rules.filter((r) => r.lhs === w && !isUnit(r)).map((r) => ({ lhs: v, rhs: r.rhs }))))) }
+  return settled({ start: g.start, rules: uniq(variables(g).flatMap((v) => unitReach(g, v).flatMap((w) => g.rules.filter((r) => r.lhs === w && !isUnit(r)).map((r) => ({ lhs: v, rhs: r.rhs }))))) })
 }
 export const keepOnly = (g: Grammar, vs: Set<string>): Grammar => ({ start: g.start, rules: g.rules.filter((r) => vs.has(r.lhs) && r.rhs.every((s) => !isVar(s) || vs.has(s))) })
 export function dropUseless(g: Grammar): Grammar {

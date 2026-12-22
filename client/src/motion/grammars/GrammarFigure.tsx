@@ -114,10 +114,12 @@ function Word({ spec, word, onWord }: { spec: GrammarSpec; word: string; onWord:
           {w || 'ε (empty)'}
         </button>
       ))}
-      <input className="am-input" value={draft} onChange={(e) => setDraft(e.target.value)} placeholder="Your own string" aria-label={`Your own string of ${letters.join(', ')}`} aria-describedby={error ? id : undefined} autoComplete="off" autoCapitalize="off" spellCheck={false} />
-      <button type="submit" className="am-btn">
-        Run
-      </button>
+      <span className="gm-type">
+        <input className="am-input" value={draft} onChange={(e) => setDraft(e.target.value)} placeholder="Your own string" aria-label={`Your own string of ${letters.join(', ')}`} aria-describedby={error ? id : undefined} autoComplete="off" autoCapitalize="off" spellCheck={false} />
+        <button type="submit" className="am-btn">
+          Run
+        </button>
+      </span>
       {spec.view === 'two-trees' && (
         <button
           type="button"
@@ -187,7 +189,7 @@ function Grammars({ spec, rules, onRules }: { spec: GrammarSpec; rules: string[]
       </div>
       {own && (
         <>
-          <textarea className="gm-area" value={draft} onChange={(e) => setDraft(e.target.value)} aria-label="Your own grammar, one variable per line" aria-describedby={`${id}-tip`} spellCheck={false} autoCapitalize="off" />
+          <textarea className="gm-area" rows={Math.max(4, draft.split('\n').length)} value={draft} onChange={(e) => setDraft(e.target.value)} aria-label="Your own grammar, one variable per line" aria-describedby={`${id}-tip`} spellCheck={false} autoCapitalize="off" />
           <p className="gm-tip" id={`${id}-tip`}>
             One line for each variable, like <code>S -&gt; aSb | eps</code>. Capital letters are variables. The first line is the start.
           </p>

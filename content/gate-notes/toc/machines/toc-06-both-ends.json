@@ -2,6 +2,6 @@
   "kind": "grammar",
   "view": "pairs",
   "title": "Both ends grow, yet it may be regular",
-  "hint": "Change the second grammar’s last symbol and the same picture gives the opposite answer.",
+  "hint": "Switch to the second grammar: the same picture, the opposite answer.",
   "n": 3
 }
