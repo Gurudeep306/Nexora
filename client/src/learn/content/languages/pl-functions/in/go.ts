@@ -1,21 +1,22 @@
 import { prog } from '../../prog'
-import type { InLanguage } from '../draft'
+import type { LangPack } from '../../pack'
 
-export const go: InLanguage = {
-  viz: {
-    call: prog`
+const pack: LangPack = {
+  lang: 'go',
+  animations: {
+    'pl-fn-call': prog`
 func square(x int) int {
 	return x * x                 // @run
 }
 y := square(a) + square(b)       // @start,call,ret,add
 fmt.Println(y)                   // @done`,
-    args: prog`
+    'pl-fn-args': prog`
 func divide(total, size int) (int, int) { // @bind
 	return total / size, total % size // @work,pack
 }
 q, r := divide(a, b)             // @start,call,unpack
 fmt.Println(q, r)                // @done`,
-    stack: prog`
+    'pl-fn-stack': prog`
 func max2(a, b int) int {
 	if a > b { return a }        // @m2
 	return b                     // @ret2
@@ -25,14 +26,14 @@ func max3(a, b, c int) int {
 	return max2(first, c)        // @got2,ret3
 }
 fmt.Println(max3(a, b, c))       // @start,done`,
-    overload: prog`
+    'pl-fn-overload': prog`
 func area(side int) int {        // @one
 	return side * side
 }
 func area(w, h int) int {        // @two,stop
 	return w * h
 }`,
-    defaults: prog`
+    'pl-fn-default': prog`
 func totalWith(price, percent int) int { // @bind
 	return price + price*percent/100 // @work
 }
@@ -43,34 +44,115 @@ fmt.Println(total(a))            // @call1,done1
 fmt.Println(totalWith(a, b))     // @call2,done2`,
   },
   syntax: {
-    define: [['func', 'starts a definition'], [' '], ['square', 'the name you will call'], ['('], ['x int', 'the parameter: its name, then its type'], [') '], ['int', 'the type it hands back'], [' '], ['{', 'the body starts'], ['\n\t'], ['return', 'ends the call and hands a value back'], [' '], ['x * x', 'the value handed back'], ['\n'], ['}', 'the body ends']],
-    params: [['q, r', 'two new names, filled in order'], [' := '], ['divide', 'the function to call'], ['('], ['17', 'first argument: goes to total'], [', '], ['5', 'second argument: goes to size'], [')']],
-    stack: [['got', 'filled only after b returns'], [' := '], ['b', 'the function to run now'], ['()', 'the call: this function waits here']],
-    overloading: [['func '], ['areaSquare', 'one name for one job'], ['(side int) int { ... }\nfunc '], ['areaCircle', 'another job, another name'], ['(r float64) float64 { ... }']],
-    defaults: [['func '], ['greet', 'the short name, for everyday calls'], ['(name string) {\n\t'], ['greetWith(name, "Hello")', 'calls the full version with the default'], ['\n}']],
+    define: [
+      ['func', 'starts a definition'],
+      ' ',
+      ['square', 'the name you will call'],
+      '(',
+      ['x int', 'the parameter: its name, then its type'],
+      ') ',
+      ['int', 'the type it hands back'],
+      ' ',
+      ['{', 'the body starts'],
+      '\n\t',
+      ['return', 'ends the call and hands a value back'],
+      ' ',
+      ['x * x', 'the value handed back'],
+      '\n',
+      ['}', 'the body ends'],
+    ],
+    params: [
+      ['q, r', 'two new names, filled in order'],
+      ' := ',
+      ['divide', 'the function to call'],
+      '(',
+      ['17', 'first argument: goes to total'],
+      ', ',
+      ['5', 'second argument: goes to size'],
+      ')',
+    ],
+    stack: [
+      ['got', 'filled only after b returns'],
+      ' := ',
+      ['b', 'the function to run now'],
+      ['()', 'the call: this function waits here'],
+    ],
+    overloading: [
+      'func ',
+      ['areaSquare', 'one name for one job'],
+      '(side int) int { ... }\nfunc ',
+      ['areaCircle', 'another job, another name'],
+      '(r float64) float64 { ... }',
+    ],
+    defaults: [
+      'func ',
+      ['greet', 'the short name, for everyday calls'],
+      '(name string) {\n\t',
+      ['greetWith(name, "Hello")', 'calls the full version with the default'],
+      '\n}',
+    ],
   },
   bridge: {
     define: {
-      Start: { text: 'func', means: 'keyword starts it' },
-      'Parameter type': { text: 'x int', means: 'type' },
-      'Result type': { text: ') int {', means: 'type' },
-      Body: { text: '{ … }', means: 'body' },
-      'Give a value back': { text: 'return x * x', means: 'hand back' },
-      'Nothing to give back': { text: 'no result type', means: 'no value at all' },
+      code: prog`
+func square(x int) int {
+	return x * x
+}
+
+func hello() {
+	fmt.Println("hello")
+}`,
+      rows: {
+        start: { code: 'func', look: 'func' },
+        param: { code: 'x int', look: 'name type' },
+        result: { code: ') int {', look: 'type after' },
+        give: { code: 'return x * x', look: 'return x * x' },
+        nothing: { code: 'func hello() {', look: 'no result type' },
+      },
     },
     params: {
-      'Two results': { text: 'return q, r', means: 'several results', note: 'Two separate values, not one tuple.' },
-      'Take them apart': { text: 'q, r := divide(17, 5)', means: 'names in order' },
-      'Arguments by name': { text: null, means: 'by name', note: 'Order is all that counts.' },
+      code: prog`
+func divide(total, size int) (int, int) {
+	return total / size, total % size
+}
+
+q, r := divide(17, 5)`,
+      rows: {
+        two: { code: 'return a, b', look: 'return a, b', means: 'two values', note: 'Two separate values. They cannot be kept as one.' },
+        apart: { code: 'q, r := …', look: 'q, r :=' },
+        names: { none: true, instead: 'Only the order counts.' },
+      },
     },
     overloading: {
-      'Two functions named area': { text: 'refused', means: 'the compiler refuses' },
-      'What to write': { text: 'areaSquare, areaRect', means: 'a name each' },
+      code: prog`
+func areaSquare(side int) int {
+	return side * side
+}
+
+func areaRect(w, h int) int {
+	return w * h
+}`,
+      rows: {
+        twice: { code: 'area … area', look: 'area twice', means: 'refused', note: 'Refused. The program does not compile.' },
+        names: { code: 'areaSquare', look: 'areaSquare' },
+      },
     },
     defaults: {
-      'A default value': { text: null, means: 'default', note: 'Write a second function that fills it in.' },
-      'When it is worked out': { text: 'at each call', means: 'at each call' },
-      'Any number of arguments': { text: 'xs ...int', means: 'rest' },
+      code: prog`
+func greetWith(name, greeting string) {
+	fmt.Println(greeting, name)
+}
+
+func greet(name string) {
+	greetWith(name, "Hello")
+}
+
+greet("Asha")`,
+      rows: {
+        value: { none: true, instead: 'Write a second function that passes the usual value.' },
+        list: { none: true, instead: 'Pass nil: a nil slice works as an empty one.' },
+        rest: { code: 'xs ...int', look: 'xs ...int' },
+      },
     },
   },
   labs: {
@@ -206,9 +288,10 @@ func main() {
 }
 `,
       kind: 'compile',
-      shows: 'missing return',
+      shows: './main.go:7:1: missing return',
+      match: 'missing return',
       why: 'The function promises an int but never hands one back.',
-      fixed: prog`
+      fix: prog`
 package main
 
 import "fmt"
@@ -239,9 +322,10 @@ func main() {
 }
 `,
       kind: 'compile',
-      shows: 'not enough arguments in call to quotient',
+      shows: './main.go:10:23: not enough arguments in call to quotient',
+      match: 'not enough arguments in call',
       why: 'Two parameters need two arguments. The compiler counts them.',
-      fixed: prog`
+      fix: prog`
 package main
 
 import "fmt"
@@ -275,9 +359,10 @@ func main() {
 }
 `,
       kind: 'compile',
-      shows: 'area redeclared in this block',
+      shows: './main.go:9:6: area redeclared in this block',
+      match: 'redeclared',
       why: 'In Go a name belongs to one function only.',
-      fixed: prog`
+      fix: prog`
 package main
 
 import "fmt"
@@ -312,9 +397,10 @@ func main() {
 }
 `,
       kind: 'compile',
-      shows: 'syntax error: unexpected = in parameter list',
+      shows: './main.go:5:41: syntax error: unexpected = in parameter list',
+      match: 'syntax error',
       why: 'Go has no default values. A second function fills the value in.',
-      fixed: prog`
+      fix: prog`
 package main
 
 import "fmt"
@@ -335,7 +421,8 @@ func main() {
     },
   },
   arrange: {
-    before: prog`
+    sum: {
+      before: prog`
 package main
 
 import "fmt"
@@ -343,16 +430,22 @@ import "fmt"
 func square(x int) int {
 	return x * x
 }
-
 `,
-    lines: ['func sumSquares(a, b int) int {', '\tleft := square(a)', '\ttotal := left + square(b)', '\treturn total', '}'],
-    after: prog`
+      lines: [
+        'func sumSquares(a, b int) int {',
+        '\tleft := square(a)',
+        '\ttotal := left + {{square(b)|square(a)|b}}',
+        '\treturn total',
+        '}',
+      ],
+      after: prog`
 
 func main() {
 	fmt.Println(sumSquares(3, 4))
 }
 `,
-    blank: { line: 2, answer: 'square(b)', others: ['square(a)', 'b'] },
+      out: '25\n',
+    },
   },
   makes: {
     cube: {
@@ -372,21 +465,6 @@ func main() {
 	fmt.Println(cube(n))
 }
 `,
-      solution: prog`
-package main
-
-import "fmt"
-
-func cube(n int) int {
-	return n * n * n
-}
-
-func main() {
-	var n int
-	fmt.Scan(&n)
-	fmt.Println(cube(n))
-}
-`,
     },
     order: {
       starter: prog`
@@ -397,25 +475,6 @@ import "fmt"
 func order(a, b int) (int, int) {
 	// give back the smaller, then the larger
 	return a, b
-}
-
-func main() {
-	var a, b int
-	fmt.Scan(&a, &b)
-	low, high := order(a, b)
-	fmt.Println(low, high)
-}
-`,
-      solution: prog`
-package main
-
-import "fmt"
-
-func order(a, b int) (int, int) {
-	if a < b {
-		return a, b
-	}
-	return b, a
 }
 
 func main() {
@@ -452,29 +511,22 @@ func main() {
 	}
 }
 `,
-      solution: prog`
-package main
-
-import "fmt"
-
-func totalWith(price, percent int) int {
-	return price + price*percent/100
-}
-
-func total(price int) int {
-	return totalWith(price, 18)
+    },
+  },
+  questions: {
+    'fn-stk-locals': { code: prog`
+func f() int {
+	x := 50
+	return x
 }
 
 func main() {
-	var price, percent int
-	count, _ := fmt.Scan(&price, &percent)
-	if count == 2 {
-		fmt.Println(totalWith(price, percent))
-	} else {
-		fmt.Println(total(price))
-	}
-}
-`,
-    },
+	x := 1
+	y := f()
+	fmt.Println(x + y)
+}` },
+    'fn-dflt-how': { answer: 2, explain: 'There are no default values and no overloads, so the short version gets a name of its own.' },
+    'fn-par-two': { options: ['`low := order(9, 4)`', '`(low, high) := order(9, 4)`', '`low, high := order(9, 4)`'], answer: 2, explain: 'Two values need two names on the left: low is 4, high is 9.' },
   },
 }
+export default pack

@@ -1,21 +1,22 @@
 import { prog } from '../../prog'
-import type { InLanguage } from '../draft'
+import type { LangPack } from '../../pack'
 
-export const python: InLanguage = {
-  viz: {
-    call: prog`
+const pack: LangPack = {
+  lang: 'python',
+  animations: {
+    'pl-fn-call': prog`
 def square(x):
     return x * x                 # @run
 
 y = square(a) + square(b)        # @start,call,ret,add
 print(y)                         # @done`,
-    args: prog`
+    'pl-fn-args': prog`
 def divide(total, size):         # @bind
     return total // size, total % size   # @work,pack
 
 q, r = divide(a, b)              # @start,call,unpack
 print(q, r)                      # @done`,
-    stack: prog`
+    'pl-fn-stack': prog`
 def max2(a, b):
     return a if a > b else b     # @m2,ret2
 
@@ -24,16 +25,15 @@ def max3(a, b, c):
     return max2(first, c)        # @got2,ret3
 
 print(max3(a, b, c))             # @start,done`,
-    overload: prog`
+    'pl-fn-overload': prog`
 def area(side):                  # @one
     return side * side
 
 def area(w, h):                  # @two
     return w * h
 
-print(area(3, 5))                # @callTwo
-print(area(4))                   # @callOne,stop`,
-    defaults: prog`
+print(area(args))                # @call,stop`,
+    'pl-fn-default': prog`
 def total(price, percent=18):    # @bind,fill
     return price + price * percent // 100   # @work
 
@@ -41,34 +41,104 @@ print(total(a))                  # @call1,done1
 print(total(a, b))               # @call2,done2`,
   },
   syntax: {
-    define: [['def', 'starts a definition'], [' '], ['square', 'the name you will call'], ['('], ['x', 'the parameter: a name for what comes in'], [')'], [':', 'the body follows, indented'], ['\n    '], ['return', 'ends the call and hands a value back'], [' '], ['x * x', 'the value handed back']],
-    params: [['q, r', 'two names, filled in order'], [' = '], ['divide', 'the function to call'], ['('], ['17', 'first argument: goes to total'], [', '], ['5', 'second argument: goes to size'], [')']],
-    stack: [['got', 'filled only after b returns'], [' = '], ['b', 'the function to run now'], ['()', 'the call: this function waits here']],
-    overloading: [['def '], ['area_square', 'one name for one job'], ['(side): ...\n'], ['def '], ['area_circle', 'another job, another name'], ['(r): ...']],
-    defaults: [['def greet('], ['name', 'must be given at every call'], [', '], ['greeting', 'may be left out'], ['='], ['"Hello"', 'used when it is left out'], ['):']],
+    define: [
+      ['def', 'starts a definition'],
+      ' ',
+      ['square', 'the name you will call'],
+      '(',
+      ['x', 'the parameter: a name for what comes in'],
+      ')',
+      [':', 'the body follows, indented'],
+      '\n    ',
+      ['return', 'ends the call and hands a value back'],
+      ' ',
+      ['x * x', 'the value handed back'],
+    ],
+    params: [
+      ['q, r', 'two names, filled in order'],
+      ' = ',
+      ['divide', 'the function to call'],
+      '(',
+      ['17', 'first argument: goes to total'],
+      ', ',
+      ['5', 'second argument: goes to size'],
+      ')',
+    ],
+    stack: [
+      ['got', 'filled only after b returns'],
+      ' = ',
+      ['b', 'the function to run now'],
+      ['()', 'the call: this function waits here'],
+    ],
+    overloading: [
+      'def ',
+      ['area_square', 'one name for one job'],
+      '(side): ...\n',
+      'def ',
+      ['area_circle', 'another job, another name'],
+      '(r): ...',
+    ],
+    defaults: [
+      'def greet(',
+      ['name', 'must be given at every call'],
+      ', ',
+      ['greeting', 'may be left out'],
+      '=',
+      ['"Hello"', 'used when it is left out'],
+      '):',
+    ],
   },
   bridge: {
     define: {
-      Start: { text: 'def', means: 'keyword starts it' },
-      'Parameter type': { text: null, means: 'type', note: 'Leave it out. x: int is only a hint.' },
-      'Result type': { text: null, means: 'type', note: 'Leave it out. -> int is only a hint.' },
-      Body: { text: 'indented lines', means: 'body' },
-      'Give a value back': { text: 'return x * x', means: 'hand back' },
-      'Nothing to give back': { text: 'no return', means: 'a value that means nothing', note: 'The call gives None.' },
+      code: prog`
+def square(x):
+    return x * x
+
+def hello():
+    print("hello")`,
+      rows: {
+        start: { code: 'def', look: 'def' },
+        param: { none: true, instead: 'Leave it out. x: int is only a hint for people and tools.' },
+        result: { none: true, instead: 'Leave it out. -> int is only a hint for people and tools.' },
+        give: { code: 'return x * x', look: 'return x * x' },
+        nothing: { code: 'no return', look: 'no return', means: 'empty value', note: 'The call then gives None.' },
+      },
     },
     params: {
-      'Two results': { text: 'return q, r', means: 'tuple' },
-      'Take them apart': { text: 'q, r = divide(17, 5)', means: 'names in order' },
-      'Arguments by name': { text: 'divide(size=5, total=17)', means: 'by name' },
+      code: prog`
+def divide(total, size):
+    return total // size, total % size
+
+q, r = divide(17, 5)`,
+      rows: {
+        two: { code: 'return a, b', look: 'return a, b', means: 'one pair', note: 'It makes a tuple, one value holding both.' },
+        apart: { code: 'q, r = …', look: 'q, r =' },
+        names: { code: 'divide(size=5, total=17)', look: 'name=value' },
+      },
     },
     overloading: {
-      'Two functions named area': { text: 'allowed', means: 'the second replaces the first' },
-      'What to write': { text: 'area_square, area_rect', means: 'a name each' },
+      code: prog`
+def area_square(side):
+    return side * side
+
+def area_rect(w, h):
+    return w * h`,
+      rows: {
+        twice: { code: 'area … area', look: 'area twice', means: 'newer wins', note: 'Allowed, but the second replaces the first.' },
+        names: { code: 'area_square', look: 'area_square' },
+      },
     },
     defaults: {
-      'A default value': { text: 'greeting="Hello"', means: 'default' },
-      'When it is worked out': { text: 'once', means: 'at the def', note: 'A list as a default is shared by all calls.' },
-      'Any number of arguments': { text: '*xs', means: 'rest' },
+      code: prog`
+def greet(name, greeting="Hello"):
+    print(greeting, name)
+
+greet("Asha")`,
+      rows: {
+        value: { code: 'greeting="Hello"', look: 'name = value' },
+        list: { code: 'bag=[]', look: 'bag = []', means: 'shared', note: 'One list, made once, shared by every call.' },
+        rest: { code: '*xs', look: '*xs' },
+      },
     },
   },
   labs: {
@@ -163,7 +233,7 @@ print(square(7))
       kind: 'wrong',
       shows: 'None\n',
       why: '49 is worked out, then thrown away. A function without return gives None.',
-      fixed: prog`
+      fix: prog`
 def square(x):
     return x * x
 
@@ -181,10 +251,11 @@ def divide(total, size):
 q, r = divide(17)
 print(q, r)
 `,
-      kind: 'run',
+      kind: 'runtime',
       shows: "TypeError: divide() missing 1 required positional argument: 'size'",
+      match: 'missing 1 required positional argument',
       why: 'Two parameters need two arguments. Python only notices when the call runs.',
-      fixed: prog`
+      fix: prog`
 def divide(total, size):
     return total // size, total % size
 
@@ -206,10 +277,11 @@ def area(w, h):
 
 print(area(4))
 `,
-      kind: 'run',
+      kind: 'runtime',
       shows: "TypeError: area() missing 1 required positional argument: 'h'",
+      match: 'missing 1 required positional argument',
       why: 'The second def replaced the first. The one-parameter area is gone.',
-      fixed: prog`
+      fix: prog`
 def area_square(side):
     return side * side
 
@@ -233,9 +305,9 @@ add("pen")
 print(add("book"))
 `,
       kind: 'wrong',
-      shows: "['pen', 'book']\n",
+      shows: '[\'pen\', \'book\']\n',
       why: 'The list is made once, when def runs. Every call shares it.',
-      fixed: prog`
+      fix: prog`
 def add(item, bag=None):
     if bag is None:
         bag = []
@@ -246,18 +318,24 @@ def add(item, bag=None):
 add("pen")
 print(add("book"))
 `,
-      out: "['book']\n",
+      out: '[\'book\']\n',
     },
   },
   arrange: {
-    before: prog`
+    sum: {
+      before: prog`
 def square(x):
     return x * x
-
 `,
-    lines: ['def sum_squares(a, b):', '    left = square(a)', '    total = left + square(b)', '    return total', 'print(sum_squares(3, 4))'],
-    after: '',
-    blank: { line: 2, answer: 'square(b)', others: ['square(a)', 'b'] },
+      lines: [
+        'def sum_squares(a, b):',
+        '    left = square(a)',
+        '    total = left + {{square(b)|square(a)|b}}',
+        '    return total',
+        'print(sum_squares(3, 4))',
+      ],
+      out: '25\n',
+    },
   },
   makes: {
     cube: {
@@ -270,31 +348,12 @@ def cube(n):
 n = int(input())
 print(cube(n))
 `,
-      solution: prog`
-def cube(n):
-    return n * n * n
-
-
-n = int(input())
-print(cube(n))
-`,
     },
     order: {
       starter: prog`
 def order(a, b):
     # give back the smaller, then the larger
     return a, b
-
-
-a, b = map(int, input().split())
-low, high = order(a, b)
-print(low, high)
-`,
-      solution: prog`
-def order(a, b):
-    if a < b:
-        return a, b
-    return b, a
 
 
 a, b = map(int, input().split())
@@ -315,17 +374,21 @@ if len(numbers) == 1:
 else:
     print(total(numbers[0], numbers[1]))
 `,
-      solution: prog`
-def total(price, percent=18):
-    return price + price * percent // 100
-
-
-numbers = [int(word) for word in input().split()]
-if len(numbers) == 1:
-    print(total(numbers[0]))
-else:
-    print(total(numbers[0], numbers[1]))
-`,
     },
   },
+  questions: {
+    'fn-stk-locals': { code: prog`
+def f():
+    x = 50
+    return x
+
+x = 1
+y = f()
+print(x + y)` },
+    'fn-def-void': { answer: 0, explain: 'A Python function always hands something back. Without return it is None.' },
+    'fn-def-c': { answer: 1, explain: 'A def is a line that runs. Until it has run, the name square does not exist, so the call raises NameError.' },
+    'fn-ovl-which': { answer: 1, explain: 'The name area now means the two-parameter function. One argument is too few: TypeError.' },
+    'fn-par-two': { options: ['`low, high = order(9, 4)`', '`low = order(9, 4), high`', '`order(9, 4) = low, high`'], answer: 0, explain: 'The tuple is taken apart in order: low is 4, high is 9.' },
+  },
 }
+export default pack

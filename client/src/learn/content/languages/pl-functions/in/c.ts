@@ -1,15 +1,16 @@
 import { prog } from '../../prog'
-import type { InLanguage } from '../draft'
+import type { LangPack } from '../../pack'
 
-export const c: InLanguage = {
-  viz: {
-    call: prog`
+const pack: LangPack = {
+  lang: 'c',
+  animations: {
+    'pl-fn-call': prog`
 int square(int x) {
     return x * x;                // @run
 }
 int y = square(a) + square(b);   // @start,call,ret,add
 printf("%d\n", y);               // @done`,
-    args: prog`
+    'pl-fn-args': prog`
 struct parts { int q, r; };
 struct parts divide(int total, int size) { // @bind
     struct parts p = { total / size, total % size }; // @work
@@ -17,7 +18,7 @@ struct parts divide(int total, int size) { // @bind
 }
 struct parts p = divide(a, b);   // @start,call,unpack
 printf("%d %d\n", p.q, p.r);     // @done`,
-    stack: prog`
+    'pl-fn-stack': prog`
 int max2(int a, int b) {
     return a > b ? a : b;        // @m2,ret2
 }
@@ -26,14 +27,14 @@ int max3(int a, int b, int c) {
     return max2(first, c);       // @got2,ret3
 }
 printf("%d\n", max3(a, b, c));   // @start,done`,
-    overload: prog`
+    'pl-fn-overload': prog`
 int area(int side) {             // @one
     return side * side;
 }
 int area(int w, int h) {         // @two,stop
     return w * h;
 }`,
-    defaults: prog`
+    'pl-fn-default': prog`
 int total_with(int price, int percent) { // @bind
     return price + price * percent / 100; // @work
 }
@@ -44,34 +45,118 @@ printf("%d\n", total(a));        // @call1,done1
 printf("%d\n", total_with(a, b)); // @call2,done2`,
   },
   syntax: {
-    define: [['int', 'the type it hands back'], [' '], ['square', 'the name you will call'], ['('], ['int x', 'the parameter: its type, then its name'], [') '], ['{', 'the body starts'], ['\n    '], ['return', 'ends the call and hands a value back'], [' '], ['x * x', 'the value handed back'], [';\n'], ['}', 'the body ends']],
-    params: [['struct parts p', 'one struct holding both results'], [' = '], ['divide', 'the function to call'], ['('], ['17', 'first argument: goes to total'], [', '], ['5', 'second argument: goes to size'], [');']],
-    stack: [['int '], ['got', 'filled only after b returns'], [' = '], ['b', 'the function to run now'], ['()', 'the call: this function waits here'], [';']],
-    overloading: [['int '], ['area_square', 'one name for one job'], ['(int side) { ... }\ndouble '], ['area_circle', 'another job, another name'], ['(double r) { ... }']],
-    defaults: [['void '], ['greet', 'the short name, for everyday calls'], ['(const char *name) {\n    '], ['greet_with(name, "Hello")', 'calls the full version with the default'], [';\n}']],
+    define: [
+      ['int', 'the type it hands back'],
+      ' ',
+      ['square', 'the name you will call'],
+      '(',
+      ['int x', 'the parameter: its type, then its name'],
+      ') ',
+      ['{', 'the body starts'],
+      '\n    ',
+      ['return', 'ends the call and hands a value back'],
+      ' ',
+      ['x * x', 'the value handed back'],
+      ';\n',
+      ['}', 'the body ends'],
+    ],
+    params: [
+      ['struct parts p', 'one struct holding both results'],
+      ' = ',
+      ['divide', 'the function to call'],
+      '(',
+      ['17', 'first argument: goes to total'],
+      ', ',
+      ['5', 'second argument: goes to size'],
+      ');',
+    ],
+    stack: [
+      'int ',
+      ['got', 'filled only after b returns'],
+      ' = ',
+      ['b', 'the function to run now'],
+      ['()', 'the call: this function waits here'],
+      ';',
+    ],
+    overloading: [
+      'int ',
+      ['area_square', 'one name for one job'],
+      '(int side) { ... }\ndouble ',
+      ['area_circle', 'another job, another name'],
+      '(double r) { ... }',
+    ],
+    defaults: [
+      'void ',
+      ['greet', 'the short name, for everyday calls'],
+      '(const char *name) {\n    ',
+      ['greet_with(name, "Hello")', 'calls the full version with the default'],
+      ';\n}',
+    ],
   },
   bridge: {
     define: {
-      Start: { text: 'int', means: 'result type starts it', note: 'Must be declared above the line that calls it.' },
-      'Parameter type': { text: 'int x', means: 'type' },
-      'Result type': { text: 'int square', means: 'type' },
-      Body: { text: '{ … }', means: 'body' },
-      'Give a value back': { text: 'return x * x', means: 'hand back' },
-      'Nothing to give back': { text: 'void', means: 'no value at all' },
+      code: prog`
+int square(int x) {
+    return x * x;
+}
+
+void hello(void) {
+    printf("hello\n");
+}`,
+      rows: {
+        start: { code: 'int', look: 'type first', note: 'Must stand above the line that calls it.' },
+        param: { code: 'int x', look: 'type name' },
+        result: { code: 'int square', look: 'type before' },
+        give: { code: 'return x * x;', look: 'return x * x' },
+        nothing: { code: 'void', look: 'void' },
+      },
     },
     params: {
-      'Two results': { text: 'return p', means: 'record', note: 'struct parts { int q, r; };' },
-      'Take them apart': { text: 'p.q, p.r', means: 'by field' },
-      'Arguments by name': { text: null, means: 'by name', note: 'Order is all that counts.' },
+      code: prog`
+struct parts { int q, r; };
+
+struct parts divide(int total, int size) {
+    struct parts p = { total / size, total % size };
+    return p;
+}
+
+struct parts p = divide(17, 5);`,
+      rows: {
+        two: { code: 'return p;', look: 'return p', means: 'one pair', note: 'You name the two parts in a struct.' },
+        apart: { code: 'p.q', look: 'p.q' },
+        names: { none: true, instead: 'Only the order counts.' },
+      },
     },
     overloading: {
-      'Two functions named area': { text: 'refused', means: 'the compiler refuses' },
-      'What to write': { text: 'area_square, area_rect', means: 'a name each' },
+      code: prog`
+int area_square(int side) {
+    return side * side;
+}
+
+int area_rect(int w, int h) {
+    return w * h;
+}`,
+      rows: {
+        twice: { code: 'area … area', look: 'area twice', means: 'refused', note: 'Refused. The program does not compile.' },
+        names: { code: 'area_square', look: 'area_square' },
+      },
     },
     defaults: {
-      'A default value': { text: null, means: 'default', note: 'Write a second function that fills it in.' },
-      'When it is worked out': { text: 'at each call', means: 'at each call' },
-      'Any number of arguments': { text: '...', means: 'rest', note: 'As printf does. The types are not checked.' },
+      code: prog`
+void greet_with(const char *name, const char *greeting) {
+    printf("%s %s\n", greeting, name);
+}
+
+void greet(const char *name) {
+    greet_with(name, "Hello");
+}
+
+greet("Asha");`,
+      rows: {
+        value: { none: true, instead: 'Write a second function that passes the usual value.' },
+        list: { none: true, instead: 'The second function passes an empty array and its length, 0.' },
+        rest: { code: '...', look: '...', note: 'As in printf. Nobody checks the types.' },
+      },
     },
   },
   labs: {
@@ -189,19 +274,21 @@ int main(void) {
       code: prog`
 #include <stdio.h>
 
-int square(int x) {
-    x * x;
+void square(int x) {
+    x = x * x;
 }
 
 int main(void) {
-    printf("%d\n", square(7));
+    int y = square(7);
+    printf("%d\n", y);
     return 0;
 }
 `,
-      kind: 'warning',
-      shows: 'warning: control reaches end of non-void function [-Wreturn-type]',
-      why: 'C only warns. The caller then reads a value nobody set, so anything may print.',
-      fixed: prog`
+      kind: 'compile',
+      shows: 'main.c:8:13: error: void value not ignored as it ought to be',
+      match: 'void value not ignored',
+      why: 'void promises nothing back, so there is no value to put in y. Changing x inside does not help: x is square’s own.',
+      fix: prog`
 #include <stdio.h>
 
 int square(int x) {
@@ -209,7 +296,8 @@ int square(int x) {
 }
 
 int main(void) {
-    printf("%d\n", square(7));
+    int y = square(7);
+    printf("%d\n", y);
     return 0;
 }
 `,
@@ -229,9 +317,10 @@ int main(void) {
 }
 `,
       kind: 'compile',
-      shows: "error: too few arguments to function ‘quotient’",
+      shows: 'main.c:8:20: error: too few arguments to function ‘quotient’',
+      match: 'too few arguments to function',
       why: 'Two parameters need two arguments. The compiler counts them.',
-      fixed: prog`
+      fix: prog`
 #include <stdio.h>
 
 int quotient(int total, int size) {
@@ -263,9 +352,10 @@ int main(void) {
 }
 `,
       kind: 'compile',
-      shows: "error: conflicting types for ‘area’",
+      shows: 'main.c:7:5: error: conflicting types for ‘area’',
+      match: 'conflicting types for',
       why: 'In C a name belongs to one function only.',
-      fixed: prog`
+      fix: prog`
 #include <stdio.h>
 
 int area_square(int side) {
@@ -298,9 +388,10 @@ int main(void) {
 }
 `,
       kind: 'compile',
-      shows: "before ‘=’ token",
+      shows: 'main.c:3:51: error: expected ‘;’, ‘,’ or ‘)’ before ‘=’ token',
+      match: 'before',
       why: 'C has no default values. A second function fills the value in.',
-      fixed: prog`
+      fix: prog`
 #include <stdio.h>
 
 void greet_with(const char *name, const char *greeting) {
@@ -320,23 +411,30 @@ int main(void) {
     },
   },
   arrange: {
-    before: prog`
+    sum: {
+      before: prog`
 #include <stdio.h>
 
 int square(int x) {
     return x * x;
 }
-
 `,
-    lines: ['int sum_squares(int a, int b) {', '    int left = square(a);', '    int total = left + square(b);', '    return total;', '}'],
-    after: prog`
+      lines: [
+        'int sum_squares(int a, int b) {',
+        '    int left = square(a);',
+        '    int total = left + {{square(b)|square(a)|b}};',
+        '    return total;',
+        '}',
+      ],
+      after: prog`
 
 int main(void) {
     printf("%d\n", sum_squares(3, 4));
     return 0;
 }
 `,
-    blank: { line: 2, answer: 'square(b)', others: ['square(a)', 'b'] },
+      out: '25\n',
+    },
   },
   makes: {
     cube: {
@@ -346,20 +444,6 @@ int main(void) {
 int cube(int n) {
     // write the body here
     return n;
-}
-
-int main(void) {
-    int n;
-    if (scanf("%d", &n) != 1) return 1;
-    printf("%d\n", cube(n));
-    return 0;
-}
-`,
-      solution: prog`
-#include <stdio.h>
-
-int cube(int n) {
-    return n * n * n;
 }
 
 int main(void) {
@@ -390,36 +474,14 @@ int main(void) {
     return 0;
 }
 `,
-      solution: prog`
-#include <stdio.h>
-
-struct pair { int low, high; };
-
-struct pair order(int a, int b) {
-    struct pair p = { a, b };
-    if (b < a) {
-        p.low = b;
-        p.high = a;
-    }
-    return p;
-}
-
-int main(void) {
-    int a, b;
-    if (scanf("%d %d", &a, &b) != 2) return 1;
-    struct pair p = order(a, b);
-    printf("%d %d\n", p.low, p.high);
-    return 0;
-}
-`,
     },
     total: {
       starter: prog`
 #include <stdio.h>
 
 int total_with(int price, int percent) {
-    // add percent % to the price
-    return price;
+    // this adds rupees, not percent
+    return price + percent;
 }
 
 int total(int price) {
@@ -435,25 +497,24 @@ int main(void) {
     return 0;
 }
 `,
-      solution: prog`
-#include <stdio.h>
-
-int total_with(int price, int percent) {
-    return price + price * percent / 100;
-}
-
-int total(int price) {
-    return total_with(price, 18);
+    },
+  },
+  questions: {
+    'fn-stk-locals': { code: prog`
+int f(void) {
+    int x = 50;
+    return x;
 }
 
 int main(void) {
-    int price, percent;
-    int count = scanf("%d %d", &price, &percent);
-    if (count == 2) printf("%d\n", total_with(price, percent));
-    else printf("%d\n", total(price));
+    int x = 1;
+    int y = f();
+    printf("%d\n", x + y);
     return 0;
-}
-`,
-    },
+}` },
+    'fn-def-c': { answer: 2, explain: 'The compiler reads top to bottom. Put int square(int x); above the call, or move the definition up.' },
+    'fn-dflt-how': { answer: 2, explain: 'There are no default values and no overloads, so the short version gets a name of its own.' },
+    'fn-par-two': { options: ['`struct pair p = order(9, 4);`', '`int low, high = order(9, 4);`', '`int p[2] = order(9, 4);`'], answer: 0, explain: 'The function hands back one struct. p.low is 4 and p.high is 9.' },
   },
 }
+export default pack

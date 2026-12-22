@@ -1,21 +1,22 @@
 import { prog } from '../../prog'
-import type { InLanguage } from '../draft'
+import type { LangPack } from '../../pack'
 
-export const cpp: InLanguage = {
-  viz: {
-    call: prog`
+const pack: LangPack = {
+  lang: 'cpp',
+  animations: {
+    'pl-fn-call': prog`
 int square(int x) {
     return x * x;                // @run
 }
 int y = square(a) + square(b);   // @start,call,ret,add
 std::cout << y << "\n";          // @done`,
-    args: prog`
+    'pl-fn-args': prog`
 std::pair<int, int> divide(int total, int size) { // @bind
     return {total / size, total % size}; // @work,pack
 }
 auto [q, r] = divide(a, b);      // @start,call,unpack
 std::cout << q << " " << r << "\n"; // @done`,
-    stack: prog`
+    'pl-fn-stack': prog`
 int max2(int a, int b) {
     return a > b ? a : b;        // @m2,ret2
 }
@@ -24,13 +25,13 @@ int max3(int a, int b, int c) {
     return max2(first, c);       // @got2,ret3
 }
 std::cout << max3(a, b, c) << "\n"; // @start,done`,
-    overload: prog`
+    'pl-fn-overload': prog`
 int area(int side) { … }         // @one
 int area(int w, int h) { … }     // @two
 double area(double r) { … }      // @three
 
 area(args);                      // @start,count,types,pick,error`,
-    defaults: prog`
+    'pl-fn-default': prog`
 int total(int price, int percent = 18) { // @bind,fill
     return price + price * percent / 100; // @work
 }
@@ -38,34 +39,119 @@ std::cout << total(a) << "\n";   // @call1,done1
 std::cout << total(a, b) << "\n"; // @call2,done2`,
   },
   syntax: {
-    define: [['int', 'the type it hands back'], [' '], ['square', 'the name you will call'], ['('], ['int x', 'the parameter: its type, then its name'], [') '], ['{', 'the body starts'], ['\n    '], ['return', 'ends the call and hands a value back'], [' '], ['x * x', 'the value handed back'], [';\n'], ['}', 'the body ends']],
-    params: [['auto', 'let the compiler work out the types'], [' '], ['[q, r]', 'two names, filled in order'], [' = '], ['divide', 'the function to call'], ['('], ['17', 'first argument: goes to total'], [', '], ['5', 'second argument: goes to size'], [');']],
-    stack: [['int '], ['got', 'filled only after b returns'], [' = '], ['b', 'the function to run now'], ['()', 'the call: this function waits here'], [';']],
-    overloading: [['int '], ['area', 'the shared name'], ['('], ['int side', 'chosen for a whole number'], [') { ... }\ndouble '], ['area', 'the same name again'], ['('], ['double r', 'chosen for a decimal number'], [') { ... }']],
-    defaults: [['void greet('], ['std::string name', 'must be given at every call'], [', std::string '], ['greeting', 'may be left out'], [' = '], ['"Hello"', 'used when it is left out'], [') { ... }']],
+    define: [
+      ['int', 'the type it hands back'],
+      ' ',
+      ['square', 'the name you will call'],
+      '(',
+      ['int x', 'the parameter: its type, then its name'],
+      ') ',
+      ['{', 'the body starts'],
+      '\n    ',
+      ['return', 'ends the call and hands a value back'],
+      ' ',
+      ['x * x', 'the value handed back'],
+      ';\n',
+      ['}', 'the body ends'],
+    ],
+    params: [
+      ['auto', 'let the compiler work out the types'],
+      ' ',
+      ['[q, r]', 'two names, filled in order'],
+      ' = ',
+      ['divide', 'the function to call'],
+      '(',
+      ['17', 'first argument: goes to total'],
+      ', ',
+      ['5', 'second argument: goes to size'],
+      ');',
+    ],
+    stack: [
+      'int ',
+      ['got', 'filled only after b returns'],
+      ' = ',
+      ['b', 'the function to run now'],
+      ['()', 'the call: this function waits here'],
+      ';',
+    ],
+    overloading: [
+      'int ',
+      ['area', 'the shared name'],
+      '(',
+      ['int side', 'chosen for a whole number'],
+      ') { ... }\ndouble ',
+      ['area', 'the same name again'],
+      '(',
+      ['double r', 'chosen for a decimal number'],
+      ') { ... }',
+    ],
+    defaults: [
+      'void greet(',
+      ['std::string name', 'must be given at every call'],
+      ', std::string ',
+      ['greeting', 'may be left out'],
+      ' = ',
+      ['"Hello"', 'used when it is left out'],
+      ') { ... }',
+    ],
   },
   bridge: {
     define: {
-      Start: { text: 'int', means: 'result type starts it', note: 'Must be declared above the line that calls it.' },
-      'Parameter type': { text: 'int x', means: 'type' },
-      'Result type': { text: 'int square', means: 'type' },
-      Body: { text: '{ … }', means: 'body' },
-      'Give a value back': { text: 'return x * x', means: 'hand back' },
-      'Nothing to give back': { text: 'void', means: 'no value at all' },
+      code: prog`
+int square(int x) {
+    return x * x;
+}
+
+void hello() {
+    std::cout << "hello\n";
+}`,
+      rows: {
+        start: { code: 'int', look: 'type first', note: 'Must stand above the line that calls it.' },
+        param: { code: 'int x', look: 'type name' },
+        result: { code: 'int square', look: 'type before' },
+        give: { code: 'return x * x;', look: 'return x * x' },
+        nothing: { code: 'void', look: 'void' },
+      },
     },
     params: {
-      'Two results': { text: 'return {q, r}', means: 'tuple', note: 'The result type is std::pair<int, int>.' },
-      'Take them apart': { text: 'auto [q, r] = divide(17, 5)', means: 'names in order' },
-      'Arguments by name': { text: null, means: 'by name', note: 'Order is all that counts.' },
+      code: prog`
+std::pair<int, int> divide(int total, int size) {
+    return {total / size, total % size};
+}
+
+auto [q, r] = divide(17, 5);`,
+      rows: {
+        two: { code: 'return {a, b};', look: '{a, b}', means: 'one pair' },
+        apart: { code: 'auto [q, r] = …', look: 'auto [q, r]' },
+        names: { none: true, instead: 'Only the order counts.' },
+      },
     },
     overloading: {
-      'Two functions named area': { text: 'allowed', means: 'the arguments choose' },
-      'What to write': { text: 'area, area', means: 'one shared name' },
+      code: prog`
+int area(int side) {
+    return side * side;
+}
+
+int area(int w, int h) {
+    return w * h;
+}`,
+      rows: {
+        twice: { code: 'area … area', look: 'area twice', means: 'arguments choose', note: 'Allowed. The arguments choose which one runs.' },
+        names: { code: 'area', look: 'one name' },
+      },
     },
     defaults: {
-      'A default value': { text: 'greeting = "Hello"', means: 'default' },
-      'When it is worked out': { text: 'at each call', means: 'at each call' },
-      'Any number of arguments': { text: 'const auto&... xs', means: 'rest', note: 'The function becomes a template.' },
+      code: prog`
+void greet(std::string name, std::string greeting = "Hello") {
+    std::cout << greeting << " " << name << "\n";
+}
+
+greet("Asha");`,
+      rows: {
+        value: { code: 'greeting = "Hello"', look: 'name = value' },
+        list: { code: 'bag = {}', look: 'bag = {}', means: 'new each time', note: 'A new list at every call.' },
+        rest: { code: 'const auto&... xs', look: 'auto... xs', note: 'This makes the function a template.' },
+      },
     },
   },
   labs: {
@@ -175,18 +261,20 @@ int main() {
       code: prog`
 #include <iostream>
 
-int square(int x) {
-    x * x;
+void square(int x) {
+    x = x * x;
 }
 
 int main() {
-    std::cout << square(7) << "\n";
+    int y = square(7);
+    std::cout << y << "\n";
 }
 `,
-      kind: 'warning',
-      shows: 'warning: no return statement in function returning non-void [-Wreturn-type]',
-      why: 'C++ only warns, but the program is broken: it may print anything or crash.',
-      fixed: prog`
+      kind: 'compile',
+      shows: 'main.cpp:8:19: error: void value not ignored as it ought to be',
+      match: 'void value not ignored',
+      why: 'void promises nothing back, so there is no value to put in y. Changing x inside does not help: x is square’s own.',
+      fix: prog`
 #include <iostream>
 
 int square(int x) {
@@ -194,7 +282,8 @@ int square(int x) {
 }
 
 int main() {
-    std::cout << square(7) << "\n";
+    int y = square(7);
+    std::cout << y << "\n";
 }
 `,
       out: '49\n',
@@ -212,9 +301,10 @@ int main() {
 }
 `,
       kind: 'compile',
-      shows: "error: too few arguments to function ‘int quotient(int, int)’",
+      shows: 'main.cpp:8:26: error: too few arguments to function ‘int quotient(int, int)’',
+      match: 'too few arguments to function',
       why: 'Two parameters need two arguments. The compiler counts them.',
-      fixed: prog`
+      fix: prog`
 #include <iostream>
 
 int quotient(int total, int size) {
@@ -244,9 +334,10 @@ int main() {
 }
 `,
       kind: 'compile',
-      shows: "error: ambiguating new declaration of ‘double half(int)’",
+      shows: 'main.cpp:7:8: error: ambiguating new declaration of ‘double half(int)’',
+      match: 'ambiguating new declaration',
       why: 'half(5) fits both. The result type never helps to choose.',
-      fixed: prog`
+      fix: prog`
 #include <iostream>
 
 int half(int n) {
@@ -278,9 +369,10 @@ int main() {
 }
 `,
       kind: 'compile',
-      shows: 'error: default argument missing for parameter 2',
+      shows: 'main.cpp:4:56: error: default argument missing for parameter 2',
+      match: 'default argument missing',
       why: 'Arguments fill from the left, so defaults must come last.',
-      fixed: prog`
+      fix: prog`
 #include <iostream>
 #include <string>
 
@@ -296,22 +388,29 @@ int main() {
     },
   },
   arrange: {
-    before: prog`
+    sum: {
+      before: prog`
 #include <iostream>
 
 int square(int x) {
     return x * x;
 }
-
 `,
-    lines: ['int sum_squares(int a, int b) {', '    int left = square(a);', '    int total = left + square(b);', '    return total;', '}'],
-    after: prog`
+      lines: [
+        'int sum_squares(int a, int b) {',
+        '    int left = square(a);',
+        '    int total = left + {{square(b)|square(a)|b}};',
+        '    return total;',
+        '}',
+      ],
+      after: prog`
 
 int main() {
     std::cout << sum_squares(3, 4) << "\n";
 }
 `,
-    blank: { line: 2, answer: 'square(b)', others: ['square(a)', 'b'] },
+      out: '25\n',
+    },
   },
   makes: {
     cube: {
@@ -321,19 +420,6 @@ int main() {
 int cube(int n) {
     // write the body here
     return n;
-}
-
-int main() {
-    int n;
-    std::cin >> n;
-    std::cout << cube(n) << "\n";
-}
-`,
-      solution: prog`
-#include <iostream>
-
-int cube(int n) {
-    return n * n * n;
 }
 
 int main() {
@@ -360,22 +446,6 @@ int main() {
     std::cout << low << " " << high << "\n";
 }
 `,
-      solution: prog`
-#include <iostream>
-#include <utility>
-
-std::pair<int, int> order(int a, int b) {
-    if (a < b) return {a, b};
-    return {b, a};
-}
-
-int main() {
-    int a, b;
-    std::cin >> a >> b;
-    auto [low, high] = order(a, b);
-    std::cout << low << " " << high << "\n";
-}
-`,
     },
     total: {
       starter: prog`
@@ -393,20 +463,23 @@ int main() {
     else std::cout << total(price) << "\n";
 }
 `,
-      solution: prog`
-#include <iostream>
-
-int total(int price, int percent = 18) {
-    return price + price * percent / 100;
+    },
+  },
+  questions: {
+    'fn-stk-locals': { code: prog`
+int f() {
+    int x = 50;
+    return x;
 }
 
 int main() {
-    int price, percent;
-    std::cin >> price;
-    if (std::cin >> percent) std::cout << total(price, percent) << "\n";
-    else std::cout << total(price) << "\n";
-}
-`,
-    },
+    int x = 1;
+    int y = f();
+    std::cout << x + y << "\n";
+}` },
+    'fn-def-c': { answer: 2, explain: 'The compiler reads top to bottom. Put int square(int x); above the call, or move the definition up.' },
+    'fn-ovl-which': { answer: 0, explain: 'One argument fits only the one-parameter version, so that one runs.' },
+    'fn-par-two': { options: ['`int low, high = order(9, 4);`', '`auto [low, high] = order(9, 4);`', '`auto (low, high) = order(9, 4);`'], answer: 1, explain: 'Square brackets after auto take the pair apart: low is 4, high is 9.' },
   },
 }
+export default pack

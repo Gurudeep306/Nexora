@@ -1,21 +1,22 @@
 import { prog } from '../../prog'
-import type { InLanguage } from '../draft'
+import type { LangPack } from '../../pack'
 
-export const rust: InLanguage = {
-  viz: {
-    call: prog`
+const pack: LangPack = {
+  lang: 'rust',
+  animations: {
+    'pl-fn-call': prog`
 fn square(x: i32) -> i32 {
     x * x                        // @run
 }
 let y = square(a) + square(b);   // @start,call,ret,add
 println!("{y}");                 // @done`,
-    args: prog`
+    'pl-fn-args': prog`
 fn divide(total: i32, size: i32) -> (i32, i32) { // @bind
     (total / size, total % size) // @work,pack
 }
 let (q, r) = divide(a, b);       // @start,call,unpack
 println!("{q} {r}");             // @done`,
-    stack: prog`
+    'pl-fn-stack': prog`
 fn max2(a: i32, b: i32) -> i32 {
     if a > b { a } else { b }    // @m2,ret2
 }
@@ -24,14 +25,14 @@ fn max3(a: i32, b: i32, c: i32) -> i32 {
     max2(first, c)               // @got2,ret3
 }
 println!("{}", max3(a, b, c));   // @start,done`,
-    overload: prog`
+    'pl-fn-overload': prog`
 fn area(side: i32) -> i32 {      // @one
     side * side
 }
 fn area(w: i32, h: i32) -> i32 { // @two,stop
     w * h
 }`,
-    defaults: prog`
+    'pl-fn-default': prog`
 fn total(price: i32, percent: Option<i32>) -> i32 { // @bind
     let percent = percent.unwrap_or(18); // @fill
     price + price * percent / 100 // @work
@@ -40,34 +41,115 @@ println!("{}", total(a, None));  // @call1,done1
 println!("{}", total(a, Some(b))); // @call2,done2`,
   },
   syntax: {
-    define: [['fn', 'starts a definition'], [' '], ['square', 'the name you will call'], ['('], ['x: i32', 'the parameter: its name, then its type'], [') '], ['-> i32', 'the type it hands back'], [' '], ['{', 'the body starts'], ['\n    '], ['x * x', 'last line, no semicolon: the value handed back'], ['\n'], ['}', 'the body ends']],
-    params: [['let '], ['(q, r)', 'two names, filled in order'], [' = '], ['divide', 'the function to call'], ['('], ['17', 'first argument: goes to total'], [', '], ['5', 'second argument: goes to size'], [');']],
-    stack: [['let '], ['got', 'filled only after b returns'], [' = '], ['b', 'the function to run now'], ['()', 'the call: this function waits here'], [';']],
-    overloading: [['fn '], ['area_square', 'one name for one job'], ['(side: i32) -> i32 { ... }\nfn '], ['area_circle', 'another job, another name'], ['(r: f64) -> f64 { ... }']],
-    defaults: [['let greeting = '], ['greeting', 'Some(text) or None, from the caller'], ['.'], ['unwrap_or', 'take the text out, or else use'], ['('], ['"Hello"', 'the default'], [');']],
+    define: [
+      ['fn', 'starts a definition'],
+      ' ',
+      ['square', 'the name you will call'],
+      '(',
+      ['x: i32', 'the parameter: its name, then its type'],
+      ') ',
+      ['-> i32', 'the type it hands back'],
+      ' ',
+      ['{', 'the body starts'],
+      '\n    ',
+      ['x * x', 'last line, no semicolon: the value handed back'],
+      '\n',
+      ['}', 'the body ends'],
+    ],
+    params: [
+      'let ',
+      ['(q, r)', 'two names, filled in order'],
+      ' = ',
+      ['divide', 'the function to call'],
+      '(',
+      ['17', 'first argument: goes to total'],
+      ', ',
+      ['5', 'second argument: goes to size'],
+      ');',
+    ],
+    stack: [
+      'let ',
+      ['got', 'filled only after b returns'],
+      ' = ',
+      ['b', 'the function to run now'],
+      ['()', 'the call: this function waits here'],
+      ';',
+    ],
+    overloading: [
+      'fn ',
+      ['area_square', 'one name for one job'],
+      '(side: i32) -> i32 { ... }\nfn ',
+      ['area_circle', 'another job, another name'],
+      '(r: f64) -> f64 { ... }',
+    ],
+    defaults: [
+      'let greeting = ',
+      ['greeting', 'Some(text) or None, from the caller'],
+      '.',
+      ['unwrap_or', 'take the text out, or else use'],
+      '(',
+      ['"Hello"', 'the default'],
+      ');',
+    ],
   },
   bridge: {
     define: {
-      Start: { text: 'fn', means: 'keyword starts it' },
-      'Parameter type': { text: 'x: i32', means: 'type' },
-      'Result type': { text: '-> i32', means: 'type' },
-      Body: { text: '{ … }', means: 'body' },
-      'Give a value back': { text: 'x * x', means: 'hand back', note: 'No semicolon. return x * x; also works.' },
-      'Nothing to give back': { text: 'no ->', means: 'a value that means nothing', note: 'The call gives (), called unit.' },
+      code: prog`
+fn square(x: i32) -> i32 {
+    x * x
+}
+
+fn hello() {
+    println!("hello");
+}`,
+      rows: {
+        start: { code: 'fn', look: 'fn' },
+        param: { code: 'x: i32', look: 'name: type' },
+        result: { code: '-> i32', look: 'arrow type' },
+        give: { code: 'x * x', look: 'last expression', note: 'No semicolon. return x * x; works too.' },
+        nothing: { code: 'fn hello() {', look: 'no arrow', means: 'empty value', note: 'The call then gives (), called unit.' },
+      },
     },
     params: {
-      'Two results': { text: '(q, r)', means: 'tuple' },
-      'Take them apart': { text: 'let (q, r) = divide(17, 5)', means: 'names in order' },
-      'Arguments by name': { text: null, means: 'by name', note: 'Order is all that counts.' },
+      code: prog`
+fn divide(total: i32, size: i32) -> (i32, i32) {
+    (total / size, total % size)
+}
+
+let (q, r) = divide(17, 5);`,
+      rows: {
+        two: { code: '(a, b)', look: '(a, b)', means: 'one pair' },
+        apart: { code: 'let (q, r) = …', look: 'let (q, r)' },
+        names: { none: true, instead: 'Only the order counts.' },
+      },
     },
     overloading: {
-      'Two functions named area': { text: 'refused', means: 'the compiler refuses' },
-      'What to write': { text: 'area_square, area_rect', means: 'a name each' },
+      code: prog`
+fn area_square(side: i32) -> i32 {
+    side * side
+}
+
+fn area_rect(w: i32, h: i32) -> i32 {
+    w * h
+}`,
+      rows: {
+        twice: { code: 'area … area', look: 'area twice', means: 'refused', note: 'Refused. The program does not compile.' },
+        names: { code: 'area_square', look: 'area_square' },
+      },
     },
     defaults: {
-      'A default value': { text: null, means: 'default', note: 'Take an Option and use unwrap_or.' },
-      'When it is worked out': { text: 'at each call', means: 'at each call' },
-      'Any number of arguments': { text: null, means: 'rest', note: 'Pass a slice: &[i32]. Only macros like println! take any number.' },
+      code: prog`
+fn greet(name: &str, greeting: Option<&str>) {
+    let greeting = greeting.unwrap_or("Hello");
+    println!("{greeting} {name}");
+}
+
+greet("Asha", None);`,
+      rows: {
+        value: { none: true, instead: 'Take an Option. None means: use the usual value.' },
+        list: { none: true, instead: 'Take an Option and use unwrap_or_default().' },
+        rest: { none: true, instead: 'Take a slice: &[i32]. Only macros such as println! accept any number.' },
+      },
     },
   },
   labs: {
@@ -172,9 +254,10 @@ fn main() {
 }
 `,
       kind: 'compile',
-      shows: 'error[E0308]: mismatched types',
+      shows: 'error[E0308]: mismatched types\n  help: remove this semicolon to return this value',
+      match: 'mismatched types',
       why: 'The semicolon throws the value away, so nothing is handed back.',
-      fixed: prog`
+      fix: prog`
 fn square(x: i32) -> i32 {
     x * x
 }
@@ -197,8 +280,9 @@ fn main() {
 `,
       kind: 'compile',
       shows: 'error[E0061]: this function takes 2 arguments but 1 argument was supplied',
+      match: 'takes 2 arguments but 1 argument',
       why: 'Two parameters need two arguments. The compiler counts them.',
-      fixed: prog`
+      fix: prog`
 fn quotient(total: i32, size: i32) -> i32 {
     total / size
 }
@@ -225,8 +309,9 @@ fn main() {
 `,
       kind: 'compile',
       shows: 'error[E0428]: the name `area` is defined multiple times',
+      match: 'defined multiple times',
       why: 'In Rust a name belongs to one function only.',
-      fixed: prog`
+      fix: prog`
 fn area_square(side: i32) -> i32 {
     side * side
 }
@@ -254,8 +339,9 @@ fn main() {
 `,
       kind: 'compile',
       shows: 'error: parameter defaults are not supported',
+      match: 'error',
       why: 'Rust has no default values. An Option says "or use the default".',
-      fixed: prog`
+      fix: prog`
 fn greet(name: &str, greeting: Option<&str>) {
     let greeting = greeting.unwrap_or("Hello");
     println!("{greeting} {name}");
@@ -269,20 +355,27 @@ fn main() {
     },
   },
   arrange: {
-    before: prog`
+    sum: {
+      before: prog`
 fn square(x: i32) -> i32 {
     x * x
 }
-
 `,
-    lines: ['fn sum_squares(a: i32, b: i32) -> i32 {', '    let left = square(a);', '    let total = left + square(b);', '    total', '}'],
-    after: prog`
+      lines: [
+        'fn sum_squares(a: i32, b: i32) -> i32 {',
+        '    let left = square(a);',
+        '    let total = left + {{square(b)|square(a)|b}};',
+        '    total',
+        '}',
+      ],
+      after: prog`
 
 fn main() {
     println!("{}", sum_squares(3, 4));
 }
 `,
-    blank: { line: 2, answer: 'square(b)', others: ['square(a)', 'b'] },
+      out: '25\n',
+    },
   },
   makes: {
     cube: {
@@ -290,18 +383,6 @@ fn main() {
 fn cube(n: i32) -> i32 {
     // write the body here
     n
-}
-
-fn main() {
-    let mut line = String::new();
-    std::io::stdin().read_line(&mut line).unwrap();
-    let n: i32 = line.trim().parse().unwrap();
-    println!("{}", cube(n));
-}
-`,
-      solution: prog`
-fn cube(n: i32) -> i32 {
-    n * n * n
 }
 
 fn main() {
@@ -327,19 +408,6 @@ fn main() {
     println!("{low} {high}");
 }
 `,
-      solution: prog`
-fn order(a: i32, b: i32) -> (i32, i32) {
-    if a < b { (a, b) } else { (b, a) }
-}
-
-fn main() {
-    let mut line = String::new();
-    std::io::stdin().read_line(&mut line).unwrap();
-    let numbers: Vec<i32> = line.split_whitespace().map(|word| word.parse().unwrap()).collect();
-    let (low, high) = order(numbers[0], numbers[1]);
-    println!("{low} {high}");
-}
-`,
     },
     total: {
       starter: prog`
@@ -355,19 +423,23 @@ fn main() {
     println!("{}", total(numbers[0], numbers.get(1).copied()));
 }
 `,
-      solution: prog`
-fn total(price: i32, percent: Option<i32>) -> i32 {
-    let percent = percent.unwrap_or(18);
-    price + price * percent / 100
+    },
+  },
+  questions: {
+    'fn-stk-locals': { code: prog`
+fn f() -> i32 {
+    let x = 50;
+    x
 }
 
 fn main() {
-    let mut line = String::new();
-    std::io::stdin().read_line(&mut line).unwrap();
-    let numbers: Vec<i32> = line.split_whitespace().map(|word| word.parse().unwrap()).collect();
-    println!("{}", total(numbers[0], numbers.get(1).copied()));
-}
-`,
-    },
+    let x = 1;
+    let y = f();
+    println!("{}", x + y);
+}` },
+    'fn-def-void': { answer: 2, explain: 'Without -> the function hands back (), called unit: a value that holds nothing.' },
+    'fn-dflt-how': { answer: 3, explain: 'None means nothing was chosen, and unwrap_or supplies the usual value.' },
+    'fn-par-two': { options: ['`let (low, high) = order(9, 4);`', '`let low, high = order(9, 4);`', '`let [low, high] = order(9, 4);`'], answer: 0, explain: 'Round brackets take the tuple apart: low is 4, high is 9.' },
   },
 }
+export default pack
