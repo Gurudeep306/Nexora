@@ -34,6 +34,8 @@ again, **any finite number of times**.
 | $AB$, $A^*$ | join NFAs with ε moves |
 | reversal | turn every arrow round |
 | prefixes, suffixes | change where to stop, or where to start |
+| $h(A)$, $h^{-1}(A)$: letters replaced | write a string on each arrow, or draw new arrows |
+| $A / B$: endings cut off | change where to stop |
 :::
 
 Keep three counterexamples ready: the non-regular $a^nb^n$, everything ($\Sigma^*$), and nothing
@@ -100,7 +102,7 @@ Every language is a union of single strings, each of them regular. So $a^nb^n$ b
 
 **Spot it:** “$A \cup B$ is regular. Is $B$ regular?”
 
-Think of $A$ as a full plate. Slide anything under it and the picture from above stays the same.
+Think of $A$ as a full plate. Slide anything under it: nothing changes from above.
 
 :::pattern{#fig-plate spec="toc-05-plate" depth="quick"}
 :::
@@ -115,7 +117,7 @@ $L = (L \cup R) - R$.
 :::
 
 :::step{why="Difference is on the safe list."}
-Both languages on the right are regular, so $L$ is too.
+Both on the right are regular, so $L$ is.
 :::
 
 :::answer
@@ -161,8 +163,8 @@ Do not search for a formula. Take the DFA of $L$ and ask what must **change** in
 :::pattern{#fig-edit spec="toc-05-edit" depth="quick"}
 :::
 
-Try *Half*: the double rings walk backwards while the string walks forwards. Then try *Repeat*: there
-is nothing to change, because the first half can be as long as it likes.
+Try *Half*: the double rings walk backwards while the string walks forwards. Then try *Repeat*: no
+change helps.
 
 **Rule:** guessing a missing part costs nothing. Repeating a part you have read costs memory.
 
@@ -174,7 +176,7 @@ With $L = a^*b$, $R = \{a^nba^nb\}$. The number $n$ must be remembered: not regu
 :::
 
 :::step{why="In S the machine reads w once. The second reading happens on a finite table."}
-Reading $w$ sends every state to some state. That is one of finitely many tables, and the table says where $ww$ ends.
+Reading $w$ gives a table: from each state, where do I end? There are finitely many tables, and each says where $ww$ ends.
 :::
 
 :::answer
@@ -210,19 +212,18 @@ Look at the **new** strings. A part written twice, such as $ww$, can break it: t
 
 **Spot it:** “$P$ is regular, $Q$ is context-free, which is **always** regular?”
 
-Write each option again in the simplest way. If $Q$ drops out, the option is regular. If it stays, put
-$Q = a^nb^n$ and test.
+Simplify each option. If $Q$ drops out, it is regular. If $Q$ stays, put $Q = a^nb^n$ and test.
 
 :::pattern{#fig-regions spec="toc-05-regions" depth="quick"}
 :::
 
-**Rule:** an option is safe only when $Q$ disappears from it.
+**Rule:** safe only when $Q$ disappears.
 
 ::::example{#ex-pq level="medium" title="A star around the unknown" depth="quick"}
 $Q$ is any language that contains both `a` and `b`, over $\{a, b\}$. Is $Q^*$ regular?
 
-:::step{why="Look for what the star makes, whatever else Q holds."}
-From `a` and `b` alone the star already builds every string.
+:::step{why="See what the star makes, whatever else Q holds."}
+From `a` and `b` it builds every string.
 :::
 
 :::answer

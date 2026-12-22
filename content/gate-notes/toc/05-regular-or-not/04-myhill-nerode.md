@@ -87,29 +87,28 @@ Next to each prefix write **all** endings that complete it. Different lists are 
 
 **Spot it:** “prove that $L$ is not regular”, when pumping gets messy.
 
-Find an endless list of strings in which every two are separated. Then no finite number of states is
-enough.
+Find endlessly many strings, every two of them separated. No DFA is enough.
 
 :::pattern{#fig-grid spec="toc-05-grid" depth="quick"}
 :::
 
-Switch to $n - m$ divisible by 3. The rows start to repeat, and that is a regular language.
+Switch to $n - m$ divisible by 3: the rows repeat, so that one is regular.
 
-**Rule:** name the strings $x_0, x_1, x_2, \ldots$, and for every pair the ending that separates it.
+**Rule:** name the strings $x_0, x_1, x_2, \ldots$, and an ending for every pair.
 
 ::::example{#ex-palindromes level="gate" title="Palindromes in three lines" depth="quick"}
 Prove that the palindromes over $\{a, b\}$ are not regular.
 
-:::step{why="The start must be remembered exactly, so use starts of different lengths, closed by a b."}
+:::step{why="The start must be remembered, so use starts of different lengths."}
 Take $x_i = a^ib$ for $i = 0, 1, 2, \ldots$
 :::
 
-:::step{why="Complete one of the two to a palindrome."}
+:::step{why="Complete one of the two."}
 For $i \ne j$ use $z = a^i$: $a^iba^i$ is a palindrome, $a^jba^i$ is not.
 :::
 
 :::answer
-Endless classes, so **not regular**. No $p$, no cuts.
+Endless classes: **not regular**.
 :::
 ::::
 

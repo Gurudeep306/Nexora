@@ -153,27 +153,27 @@ For blocks of $x$ and $y$ it is $xy - x - y$. Every larger length can be made.
 
 **Spot it:** a homomorphism $h$, the inverse $h^{-1}(L)$, or a quotient $L / R$.
 
-A homomorphism replaces each letter by a fixed string. $h^{-1}(L)$ holds the strings that land in $L$
-**after** the replacement. $L / R$ holds what is left when an ending from $R$ is cut off a string of $L$.
+A homomorphism replaces each letter by a fixed string. $h^{-1}(L)$: strings that land in $L$
+**after** that. $L / R$: what is left when an ending from $R$ is cut off.
 
 :::pattern{#fig-letters spec="toc-05-letters" depth="quick"}
 :::
 
-**Rule:** $h(L)$, $h^{-1}(L)$ and $L / R$ are regular when $L$ is. The last two need no new states.
+**Rule:** all three are regular when $L$ is. The last two need no new states.
 
 ::::example{#ex-letters level="gate" title="Erase a letter" depth="quick"}
 Let $h(a) = a$ and $h(b) = \varepsilon$. Is $h(L)$ regular for $L = \{a^nb^n : n \ge 0\}$?
 
-:::step{why="Apply h to a few strings of L."}
-$ab \to a$, $aabb \to aa$. The b’s disappear.
+:::step{why="Try a few strings."}
+$ab \to a$, $aabb \to aa$. The b’s vanish.
 :::
 
-:::step{why="Nothing is left to compare with."}
+:::step{why="Nothing is left to compare."}
 $h(L) = a^*$.
 :::
 
 :::answer
-**Regular**, though $L$ is not. So never reason backwards from $h(L)$.
+**Regular**, though $L$ is not.
 :::
 ::::
 
