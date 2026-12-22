@@ -67,6 +67,7 @@ function Bridge({ id, title, rows, mine, pack, topic }: { id: string; title: str
     // eslint-disable-next-line react-hooks/exhaustive-deps
   }, [seen, to, topic, id, pack.lang, still])
 
+  // Until the chosen language arrives, the side still shows the code it will change from, and says so.
   const now = theirs ?? { lang: pack.lang, side: mine }
   const options = others.map((l) => ({ value: l, label: plInfo(l).label, content: plInfo(l).label }))
   return (
@@ -85,8 +86,8 @@ function Bridge({ id, title, rows, mine, pack, topic }: { id: string; title: str
             <figcaption>{plInfo(pack.lang).label}, yours</figcaption>
             <CodeText code={mine.code} lang={pack.lang} numbers={false} />
           </figure>
-          <figure className="plb-side" aria-live="polite">
-            <figcaption>{plInfo(now.lang).label}</figcaption>
+          <figure className="plb-side" aria-live="polite" aria-busy={now.lang !== to && !failed}>
+            <figcaption>{now.lang === to || failed ? plInfo(now.lang).label : `Turning into ${plInfo(to).label}`}</figcaption>
             <CodeMorph code={now.side.code} lang={now.lang} />
           </figure>
         </div>

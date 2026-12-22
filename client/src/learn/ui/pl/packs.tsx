@@ -66,22 +66,26 @@ export function PackProvider({ topic, children }: { topic: string; children: Rea
 export const useTopicPack = () => useContext(Ctx)
 
 /**
- * One entry of the pack for a block: draws `children` with it, a quiet space
- * while it loads, or what to do instead where this language has nothing to show.
+ * One entry of the pack for a block: draws `children` with it, its title
+ * over a quiet space while it loads, or what to do instead where this language has nothing to show.
  */
 export function FromPack<T>({ pick, title, height = 160, children }: { pick: (p: LangPack) => T | NotHere | undefined; title: string; height?: number; children: (entry: T, pack: LangPack, topic: string) => ReactNode }) {
   const t = useTopicPack()
   if (!t) return null
   if (!t.pack)
     return t.failed ? (
-      <p className="plb-quiet" role="alert">
-        This part did not load.{' '}
-        <button type="button" className="plb-link" onClick={t.retry}>
-          Try again
-        </button>
-      </p>
+      <Beat title={title} kind="wait">
+        <p className="plb-quiet" role="alert">
+          This part did not load.{' '}
+          <button type="button" className="plb-link" onClick={t.retry}>
+            Try again
+          </button>
+        </p>
+      </Beat>
     ) : (
-      <div className="plb-wait" style={{ blockSize: height }} aria-busy="true" aria-label={`Loading: ${title}`} />
+      <Beat title={title} kind="wait">
+        <div className="plb-wait" style={{ blockSize: height }} aria-busy="true" aria-label={`Loading: ${title}`} />
+      </Beat>
     )
   const entry = pick(t.pack)
   if (entry === undefined) return <p className="text-state-error">Missing in {plInfo(t.pack.lang).label}: {title}</p>
