@@ -53,7 +53,7 @@ Every form has equal a's and b's around one S or one c. So `aSbb` never appears.
 :::
 
 :::step{why="Only a form without variables is a string of the language."}
-`aaSbb` still holds S. It is on the way, not in the language.
+`aaSbb` appears, but it is not in the language. It still holds S.
 :::
 
 :::answer
@@ -71,11 +71,11 @@ Every form has equal a's and b's around one S or one c. So `aSbb` never appears.
 `S ⇒ aAS ⇒ aAa`
 :::
 
-:::step{why="Now A is the only variable. It must become abba."}
-`aAa ⇒ aSbAa`, and the rightmost variable is A again: `aSbbaa`.
+:::step{why="A must become abba: an S, a b, and ba from the inner A. That A is the rightmost variable."}
+`aAa ⇒ aSbAa ⇒ aSbbaa`
 :::
 
-:::step{why="One variable is left."}
+:::step{why="Only one variable is left."}
 `aSbbaa ⇒ aabbaa`
 :::
 
@@ -90,12 +90,12 @@ Every form has equal a's and b's around one S or one c. So `aSbb` never appears.
 ::::example{#ex-neither view="row" level="gate" title="Leftmost, rightmost or neither?" adds="a derivation that follows no fixed order" depth="quick"}
 With `S → AB`, `A → aA |⁠ a`, `B → bB |⁠ b`, what is the derivation `S ⇒ AB ⇒ AbB ⇒ aAbB ⇒ aabB ⇒ aabb`?
 
-:::step{why="In AB the leftmost variable is A."}
-The second step replaces B, so it is not leftmost.
+:::step{why="The leftmost variable of AB is A, but B was replaced."}
+The step `AB ⇒ AbB` is not leftmost.
 :::
 
-:::step{why="In AbB the rightmost variable is B."}
-The third step replaces A, so it is not rightmost.
+:::step{why="The rightmost variable of AbB is B, but A was replaced."}
+The step `AbB ⇒ aAbB` is not rightmost.
 :::
 
 :::answer
@@ -151,12 +151,12 @@ In `A → Aα |⁠ β` the string **starts** with β and the α's follow. In
 ::::example{#ex-step-two view="row" level="easy" title="One letter, two at a time" adds="the step size of a rule over one letter" depth="quick"}
 What does `S → aaS |⁠ a` generate?
 
-:::step{why="The last rule gives the shortest string."}
-Length 1.
+:::step{why="S can end only with its last rule."}
+The shortest string is `a`.
 :::
 
-:::step{why="Each use of the first rule adds two a's."}
-Lengths 1, 3, 5, …
+:::step{why="Each use of S → aaS adds two a's."}
+The other lengths are 3, 5, 7, …
 :::
 
 :::answer
@@ -170,12 +170,12 @@ All strings of a's of **odd** length: $a(aa)^*$.
 ::::example{#ex-two-centres view="row" level="medium" title="Two different centres" adds="several ways to end the nest" depth="quick"}
 What does `S → aSb |⁠ aa |⁠ bb` generate?
 
-:::step{why="The nest writes equal numbers."}
-After $n$ rounds: $a^n S b^n$.
+:::step{why="It adds one a and one b each time."}
+After $n$ rounds of the first rule: $a^n S b^n$.
 :::
 
-:::step{why="The centre decides who has more."}
-`aa` gives $a^{n+2} b^n$. `bb` gives $a^n b^{n+2}$.
+:::step{why="The centre is written once, so it alone decides who has more."}
+`aa` ends as $a^{n+2} b^n$, and `bb` as $a^n b^{n+2}$.
 :::
 
 :::answer
@@ -189,12 +189,12 @@ $\{a^i b^j \mid |i - j| = 2\}$. The difference is **exactly** 2, on either side.
 ::::example{#ex-mirror-swap view="row" level="gate" title="A mirror that swaps the letters" adds="equal counts that are still not enough" depth="quick"}
 What does `S → 0S1 |⁠ 1S0 |⁠ ε` generate? Is it every string with as many 0's as 1's?
 
-:::step{why="The first and last symbol always differ, and so do the pairs inside."}
+:::step{why="The first and last symbol always differ, and so does every pair inside."}
 Read from the right end, the second half is the first half with 0 and 1 swapped.
 :::
 
-:::step{why="Look for equal counts with equal ends."}
-`0110` has two of each, but starts and ends with 0.
+:::step{why="It has two of each symbol, but its two ends are equal."}
+`0110` is not generated.
 :::
 
 :::answer
@@ -208,12 +208,12 @@ Strings whose second half is the **swapped mirror** of the first, such as `0011`
 ::::example{#ex-states view="row" level="gate" title="A variable that remembers" adds="a variable that remembers what was read" depth="quick"}
 What does `S → bS |⁠ aX`, `X → aX |⁠ bX |⁠ ε` generate?
 
-:::step{why="S copies b's and cannot end by itself."}
-The only way out of S is to write an a.
+:::step{why="S cannot end by itself. Its only way out is aX."}
+From S come b's, until one a is written.
 :::
 
-:::step{why="X writes anything and can end."}
-After that a, everything is allowed.
+:::step{why="X writes both letters and can also end."}
+After that a, anything may follow.
 :::
 
 :::answer
@@ -286,8 +286,8 @@ Use only the first recursive rule, then only the second. Each gives an **edge** 
 ::::example{#ex-double view="row" level="easy" title="One against two" adds="a rule that writes two of one letter" depth="quick"}
 Which condition does `S → aSbb |⁠ ε` put on $a^i b^j$?
 
-:::step{why="Read off what one use adds."}
-One a and two b's.
+:::step{why="One use adds one a and two b's, and nothing else adds letters."}
+$n$ uses give $n$ a's and $2n$ b's.
 :::
 
 :::answer
@@ -301,12 +301,12 @@ $j = 2i$. There is only one rule that grows, so it is an equality.
 ::::example{#ex-at-least view="row" level="medium" title="A second rule that adds only a’s" adds="a free letter turns = into ≥" depth="quick"}
 Which condition does `S → aaSb |⁠ T`, `T → aT |⁠ ε` put on $a^i b^j$?
 
-:::step{why="The first variable ties the letters."}
-$n$ uses give $2n$ a's and $n$ b's.
+:::step{why="This rule ties two a's to one b."}
+$n$ uses of `S → aaSb` give $2n$ a's and $n$ b's.
 :::
 
-:::step{why="T adds a's for free."}
-$i = 2j + $ any number.
+:::step{why="T → aT writes an a without a b."}
+T adds any number of a's, so $i = 2j +$ something.
 :::
 
 :::answer
@@ -320,12 +320,12 @@ $i \ge 2j$. A rule that adds one letter alone turns = into ≥.
 ::::example{#ex-half view="row" level="gate" title="Two b’s for one c" adds="a rule that pays one for two, so a count must be even" depth="quick"}
 Which condition does `S → aSc |⁠ T`, `T → bbTc |⁠ ε` put on $a^i b^j c^k$?
 
-:::step{why="Count the c's by who wrote them."}
-One c for each a, and one c for each **two** b's.
+:::step{why="S writes one c for each a. T writes one c for each two b's."}
+The c's number $i + j/2$.
 :::
 
-:::step{why="The b's come only in pairs."}
-So $j$ is even.
+:::step{why="The only rule with b's writes two at a time."}
+$j$ is even.
 :::
 
 :::answer
@@ -339,12 +339,12 @@ $2k = 2i + j$, with $j$ even. In short: $k = i + j/2$.
 ::::example{#ex-start-value view="row" level="gate" title="The last rule moves the condition" adds="the last rule sets the starting difference" depth="quick"}
 Which condition does `S → aSb |⁠ abb` put on $a^i b^j$?
 
-:::step{why="Count only the last rule first."}
-$i = 1$ and $j = 2$, so $j - i = 1$.
+:::step{why="abb is the only way to end."}
+Start at $i = 1$, $j = 2$: the difference $j - i$ is 1.
 :::
 
-:::step{why="The other rule keeps the difference."}
-It adds one to each side.
+:::step{why="S → aSb adds one to each side."}
+The difference stays 1 in every string.
 :::
 
 :::answer
@@ -410,8 +410,8 @@ Start with the length of the last rule. Add what one use of the repeating rule a
 ::::example{#ex-same-letter view="row" level="easy" title="The same letter on both sides" adds="one letter: left and right cannot be told apart" depth="quick"}
 Is the language of `S → aSa |⁠ ε` regular?
 
-:::step{why="With one letter, left and right look the same."}
-Each use adds two a's, wherever they stand.
+:::step{why="With one letter nobody can see on which side an a was written. Each use adds two."}
+Only the length counts: 0, 2, 4, …
 :::
 
 :::answer
@@ -425,12 +425,12 @@ Each use adds two a's, wherever they stand.
 ::::example{#ex-loose-ends view="row" level="medium" title="Each side can also grow alone" adds="a nested rule that adds nothing" depth="quick"}
 Is the language of `S → aSb | aS | Sb | ε` regular?
 
-:::step{why="Look for a rule that grows one side only."}
-`aS` adds a's alone, `Sb` adds b's alone.
+:::step{why="aS and Sb each grow one side."}
+a's can be added alone, and so can b's.
 :::
 
-:::step{why="Then nothing ties the counts."}
-Any number of a's, then any number of b's. The rule `aSb` adds nothing new.
+:::step{why="The counts are free. The rule aSb adds nothing new."}
+Every string $a^i b^j$ is generated.
 :::
 
 :::answer
@@ -444,12 +444,12 @@ Any number of a's, then any number of b's. The rule `aSb` adds nothing new.
 ::::example{#ex-all-pairs view="row" level="medium" title="All four pairs of ends" adds="every pair of ends allowed, so only the length is left" depth="quick"}
 Is the language of `S → 0S0 | 0S1 | 1S0 | 1S1 | ε` regular?
 
-:::step{why="List the pairs of ends that are allowed."}
-All four, so the two ends say nothing about each other.
+:::step{why="All four pairs 00, 01, 10 and 11 are allowed."}
+The two ends say nothing about each other.
 :::
 
-:::step{why="What is left is the length."}
-Two more symbols each time.
+:::step{why="Every rule adds two symbols."}
+Only the length is fixed: 0, 2, 4, …
 :::
 
 :::answer
@@ -461,18 +461,18 @@ Two more symbols each time.
 ::::
 
 ::::example{#ex-marked-middle view="row" level="gate" title="One marker changes the answer" adds="a marker in the middle makes the length count again" depth="quick"}
-The last example with `S → c` in place of `S → ε`: is it still regular?
+Is the language of `S → 0S0 | 0S1 | 1S0 | 1S1 | c` regular? With `S → ε` in place of `S → c` it was.
 
-:::step{why="The ends are still free."}
-The strings are $x c y$ with x and y over {0, 1}.
+:::step{why="Each step adds one symbol on each side, and c ends it."}
+The strings are $x c y$ with $|x| = |y|$, x and y over {0, 1}.
 :::
 
-:::step{why="Now the middle can be seen."}
-The c shows where x stops, so $|x| = |y|$ is a real condition.
+:::step{why="Without c nobody could see where the middle is. The c shows it."}
+The equal length is now a real condition.
 :::
 
-:::step{why="A finite machine cannot compare two lengths."}
-It would have to count the symbols before c.
+:::step{why="It would have to remember how many symbols came before c."}
+No finite machine can test it.
 :::
 
 :::answer
@@ -529,12 +529,12 @@ Find a count that no rule can break, and strike out every option that breaks it.
 ::::example{#ex-prefix view="row" level="easy" title="Never more closed than open" adds="checking every prefix, not only the total" depth="quick"}
 `S → aSb |⁠ SS |⁠ ε`. Which of `aababb` and `abba` is generated?
 
-:::step{why="Read a as “open” and b as “close”."}
-From the left, the b's may never be ahead.
+:::step{why="aSb puts something inside one pair, SS puts two parts side by side."}
+Read a as “open” and b as “close”.
 :::
 
-:::step{why="Check every prefix."}
-`abb` in `abba` already has two b's and one a.
+:::step{why="After abb there are two b's and only one a: a b closes nothing."}
+`abba` fails at its third symbol.
 :::
 
 :::answer
@@ -548,16 +548,16 @@ From the left, the b's may never be ahead.
 ::::example{#ex-track view="row" level="medium" title="Walk instead of search" adds="one variable at the end: walk, do not search" depth="quick"}
 `S → aS |⁠ bA`, `A → aA |⁠ bS |⁠ ε`. Which of `babab` and `abab` is generated?
 
-:::step{why="Every rule writes one symbol, then one variable."}
-So the string is read from left to right with no choice.
+:::step{why="Each step writes one symbol, and the symbol decides the rule."}
+Read the string once, from left to right.
 :::
 
-:::step{why="Follow babab."}
-S, A, A, S, S, A. It ends in A, and A can vanish.
+:::step{why="It ends in A, and A can vanish. So it is generated."}
+`babab` goes S, A, A, S, S, A.
 :::
 
-:::step{why="Follow abab."}
-S, S, A, A, S. It ends in S, and S cannot vanish.
+:::step{why="It ends in S, and S cannot vanish."}
+`abab` goes S, S, A, A, S.
 :::
 
 :::answer
@@ -571,12 +571,16 @@ Only `babab`. A string is generated when its number of **b's is odd**.
 ::::example{#ex-pieces view="row" level="gate" title="Peel from the outside" adds="two sides that grow alone from a marker" depth="quick"}
 `S → abS |⁠ Sba |⁠ c`. Is `abcbaba` generated? Is `ababcab`?
 
-:::step{why="Every step writes `ab` at the front or `ba` at the back."}
-So cut the string at the c.
+:::step{why="c is written last, so it separates the front from the back."}
+Cut the string at the c.
 :::
 
-:::step{why="The front must be a chain of ab's, the back a chain of ba's."}
-`ab`·c·`baba` fits. In `ababcab` the back is `ab`.
+:::step{why="The front must be a chain of ab, the back a chain of ba."}
+`abcbaba` is `ab`, c, `baba`: it fits.
+:::
+
+:::step{why="Its back is ab, not ba."}
+`ababcab` does not fit.
 :::
 
 :::answer
@@ -646,12 +650,12 @@ Take the shortest string and work out #a − #b. That is the value of S. Put it 
 ::::example{#ex-strict view="row" level="easy" title="At least one more" adds="the last rule makes the relation strict" depth="quick"}
 Which relation always holds in `S → aS |⁠ aSb |⁠ a`?
 
-:::step{why="Start with the last rule."}
-`a` alone: one a, no b.
+:::step{why="It comes from the last rule, which every string needs."}
+The shortest string `a` has one a more than b's.
 :::
 
 :::step{why="No rule adds a b without an a."}
-So the lead never shrinks.
+The lead never shrinks.
 :::
 
 :::answer
@@ -665,12 +669,12 @@ So the lead never shrinks.
 ::::example{#ex-between view="row" level="medium" title="Two limits at once" adds="an upper and a lower limit from two rules" depth="quick"}
 Which relations always hold in `S → aSb |⁠ aSbb |⁠ ε`?
 
-:::step{why="The smallest ratio comes from the first rule."}
-One b for each a: #b ≥ #a.
+:::step{why="Even the rule with the fewest b's adds one for each a."}
+#b is never below #a.
 :::
 
-:::step{why="The largest comes from the second."}
-Two b's for each a: #b ≤ 2 · #a.
+:::step{why="The rule with the most b's adds two for each a."}
+#b is never above 2 · #a.
 :::
 
 :::answer
@@ -684,12 +688,12 @@ Two b's for each a: #b ≤ 2 · #a.
 ::::example{#ex-parity view="row" level="medium" title="Even, wherever they stand" adds="a relation about even and odd, and asking it backwards" depth="quick"}
 What is always true of the a's in `S → aSa | bS | Sb | ε`? Is that also enough for a string to be generated?
 
-:::step{why="See what each rule adds."}
-Two a's or none, so #a is **even**.
+:::step{why="Each rule adds two a's or none."}
+#a is always even.
 :::
 
-:::step{why="Now ask the other way."}
-Peel b's from both ends. Then an even number of a's has an a at each end: peel both, and go on.
+:::step{why="After the b's are gone, a string with an even number of a's has an a at each end. So nothing can stop you."}
+Peel off b's at both ends, then a pair of a's, and go on.
 :::
 
 :::answer
@@ -703,12 +707,12 @@ Peel b's from both ends. Then an even number of a's has an a at each end: peel b
 ::::example{#ex-weights view="row" level="gate" title="Three variables, three values" adds="a value for each variable, not only for S" depth="quick"}
 `S → aB |⁠ bA`, `A → a |⁠ aS`, `B → b |⁠ bS`. Compare #a and #b in every string from S, A and B.
 
-:::step{why="Guess a value #a − #b from the short rules."}
-A = 1 from `a`, B = −1 from `b`, S = 0 from `aB`.
+:::step{why="The short rules a, b and aB give these values."}
+Guess #a − #b: A = 1, B = −1, S = 0.
 :::
 
-:::step{why="Test the other rules."}
-`bA` = −1 + 1 = 0, `aS` = 1 + 0, `bS` = −1 + 0. All agree.
+:::step{why="If every rule of a variable gives the same value, all its strings have it."}
+Test the other rules: `bA` gives 0, `aS` gives 1, `bS` gives −1.
 :::
 
 :::answer
@@ -767,12 +771,12 @@ Find the two blocks that stand farthest apart and are paired. Write that rule fi
 ::::example{#ex-free-third view="row" level="easy" title="Two tied, one free" adds="a block tied to nobody" depth="quick"}
 Write a grammar for $\{a^n b^n c^m \mid n, m \ge 0\}$.
 
-:::step{why="a and b are neighbours and tied."}
-`X → aXb |⁠ ε`
+:::step{why="They are neighbours, and their counts are tied."}
+Nest a and b: `X → aXb |⁠ ε`
 :::
 
-:::step{why="c is tied to nobody."}
-`Y → cY |⁠ ε`, standing after X.
+:::step{why="Its count is tied to nobody."}
+Let c run freely: `Y → cY |⁠ ε`
 :::
 
 :::answer
@@ -786,12 +790,12 @@ Write a grammar for $\{a^n b^n c^m \mid n, m \ge 0\}$.
 ::::example{#ex-double-pay view="row" level="medium" title="The a’s pay double" adds="one letter that is worth two" depth="quick"}
 Write a grammar for $\{a^i b^j c^k \mid k = 2i + j\}$.
 
-:::step{why="The a's are outside, so their c's are outside."}
-`S → aScc |⁠ X`
+:::step{why="The a's stand outside, so their two c's each stand outside too."}
+Outer nest: `S → aScc |⁠ X`
 :::
 
-:::step{why="The b's take the inner c's."}
-`X → bXc |⁠ ε`
+:::step{why="The b's take the c's that are left in the middle."}
+Inner nest: `X → bXc |⁠ ε`
 :::
 
 :::answer
@@ -805,16 +809,16 @@ Write a grammar for $\{a^i b^j c^k \mid k = 2i + j\}$.
 ::::example{#ex-jump-over view="row" level="gate" title="Jump over the middle" adds="a pair with free letters of two kinds between" depth="quick"}
 Write a grammar for $\{a^i b^j c^k \mid k \ge i\}$.
 
-:::step{why="a and c are tied, with all the b's between them."}
-`S → aSc |⁠ T`
+:::step{why="Each a needs its own c, with everything else between them."}
+Pairs first: `S → aSc |⁠ T`
 :::
 
-:::step{why="Extra c's belong left of the paired c's, right of the b's."}
-`T → Tc |⁠ B`
+:::step{why="They stand to the right of all b's, so they are written before the b's, from the right."}
+Extra c's next: `T → Tc |⁠ B`
 :::
 
-:::step{why="The b's are free."}
-`B → bB |⁠ ε`
+:::step{why="No condition touches them."}
+Then the b's: `B → bB |⁠ ε`
 :::
 
 :::answer
@@ -828,16 +832,16 @@ Write a grammar for $\{a^i b^j c^k \mid k \ge i\}$.
 ::::example{#ex-four view="row" level="gate" title="Four blocks, one sum" adds="four blocks, and a choice of which one runs out" depth="quick"}
 Write a grammar for $\{a^i b^j c^k d^l \mid i + j = k + l\}$.
 
-:::step{why="Work from the outside. The a's pair with d's first."}
-`S → aSd |⁠ X |⁠ Y`
+:::step{why="a and d are the outermost blocks."}
+Pair a's with d's: `S → aSd |⁠ X |⁠ Y`
 :::
 
-:::step{why="One of the two runs out. If the a's run out, b's pair with the d's left. If the d's run out, a's pair with c's."}
-`X → bXd |⁠ Z`, `Y → aYc |⁠ Z`
+:::step{why="One of the two blocks runs out first. The other then pairs with the next block inside."}
+No a's left: `X → bXd |⁠ Z`. No d's left: `Y → aYc |⁠ Z`.
 :::
 
-:::step{why="In the centre only b's and c's are left."}
-`Z → bZc |⁠ ε`
+:::step{why="Only b's and c's are left, and they are neighbours."}
+Close with `Z → bZc |⁠ ε`.
 :::
 
 :::answer
@@ -892,16 +896,16 @@ Build the equal core. For $\ge$ end it with a variable that may stop at ε. For 
 ::::example{#ex-same-ends view="row" level="easy" title="Starts and ends with the same letter" adds="the shortest strings need rules of their own" depth="quick"}
 Write a grammar for all strings over {a, b} whose first and last symbol are equal.
 
-:::step{why="The ends are tied, the middle is free."}
-`S → aXa |⁠ bXb`
+:::step{why="They must be equal, so one rule writes both."}
+Fix both ends: `S → aXa |⁠ bXb`
 :::
 
-:::step{why="The middle can be anything."}
-`X → aX |⁠ bX |⁠ ε`
+:::step{why="Nothing is asked of it."}
+Free the middle: `X → aX |⁠ bX |⁠ ε`
 :::
 
-:::step{why="One symbol is its own first and last."}
-`S → a |⁠ b`
+:::step{why="One symbol is its own first and last. The other rules start at length 2."}
+Add `S → a |⁠ b`.
 :::
 
 :::answer
@@ -915,12 +919,12 @@ Write a grammar for all strings over {a, b} whose first and last symbol are equa
 ::::example{#ex-middle-a view="row" level="medium" title="An a in the middle" adds="fixing the centre instead of the ends" depth="quick"}
 Write a grammar for all strings of odd length over {a, b} whose **middle** symbol is a.
 
-:::step{why="The two sides need equal length, nothing more."}
-All four pairs: `aSa | aSb | bSa | bSb`.
+:::step{why="The two sides need equal length, and nothing more."}
+Use all four pairs of ends: `aSa | aSb | bSa | bSb`.
 :::
 
-:::step{why="The centre is fixed."}
-`S → a`
+:::step{why="The last symbol written stands in the middle."}
+End with `S → a`.
 :::
 
 :::answer
@@ -937,16 +941,16 @@ Write a grammar for all strings with #a = #b.
 :::machine{#mv-equal spec="toc-06-ex-equal" depth="quick"}
 :::
 
-:::step{why="If the two ends differ, take them as a pair."}
-`S → aSb |⁠ bSa`
+:::step{why="Take the two ends as a pair. The rest is balanced again."}
+Different ends: `S → aSb |⁠ bSa`
 :::
 
-:::step{why="If they are equal, as in `abba`, count from the left. The count returns to 0 somewhere inside, so the string can be cut there."}
-`S → SS`
+:::step{why="Count #a − #b from the left. It returns to 0 somewhere inside, and there the string can be cut."}
+Equal ends, as in `abba`: `S → SS`
 :::
 
-:::step{why="Close it."}
-`S → ε`
+:::step{why="The empty string is balanced too."}
+Close with `S → ε`.
 :::
 
 :::answer
@@ -957,16 +961,16 @@ Write a grammar for all strings with #a = #b.
 ::::example{#ex-not-palindrome view="row" level="gate" title="Everything that is not a palindrome" adds="writing a grammar for a “not”" depth="quick"}
 Write a grammar for all strings over {a, b} that are **not** palindromes.
 
-:::step{why="Peel equal ends as long as they agree."}
-`S → aSa |⁠ bSb`
+:::step{why="They agree so far, so the mistake must still come."}
+Equal ends: `S → aSa |⁠ bSb`
 :::
 
-:::step{why="At some point two ends differ."}
-`S → aXb |⁠ bXa`
+:::step{why="This pair breaks the palindrome."}
+Different ends: `S → aXb |⁠ bXa`
 :::
 
-:::step{why="After one mistake the inside no longer matters."}
-`X → aX |⁠ bX |⁠ ε`
+:::step{why="One mistake is enough. The inside no longer matters."}
+Then anything: `X → aX |⁠ bX |⁠ ε`
 :::
 
 :::answer
@@ -1021,12 +1025,12 @@ If every rule writes exactly one terminal, the number of steps **is** the length
 ::::example{#ex-linear view="row" level="easy" title="One symbol a step" adds="the extra step for ε" depth="quick"}
 How many steps does `S → aS |⁠ bS |⁠ ε` need for a string of length $n$?
 
-:::step{why="Each of the first two rules writes one symbol."}
-$n$ steps.
+:::step{why="The first two rules write one symbol each."}
+$n$ steps write the symbols.
 :::
 
-:::step{why="S must still vanish."}
-One more step.
+:::step{why="Only S → ε ends the derivation."}
+One more step removes S.
 :::
 
 :::answer
@@ -1040,12 +1044,12 @@ $n + 1$ steps.
 ::::example{#ex-joins view="row" level="medium" title="Pay for the joins too" adds="steps that only place two parts side by side" depth="quick"}
 `S → SS |⁠ aSb |⁠ ab`. How many steps does `abaabb` need?
 
-:::step{why="Each pair is written by one step."}
-3 pairs: 3 steps.
+:::step{why="Each pair is one use of aSb or ab."}
+3 steps write the 3 pairs.
 :::
 
-:::step{why="There are two parts side by side, `ab` and `aabb`."}
-One use of `S → SS`.
+:::step{why="There are two parts side by side: ab and aabb."}
+1 step is `S → SS`.
 :::
 
 :::answer
@@ -1059,12 +1063,12 @@ One use of `S → SS`.
 ::::example{#ex-two-s view="row" level="gate" title="Every pair leaves two variables" adds="counting how many variables must vanish" depth="quick"}
 How many steps does `S → aSbS |⁠ ε` need for a string with $n$ a's?
 
-:::step{why="Only the first rule writes, one a each time."}
-$n$ steps.
+:::step{why="Only the first rule writes, and it writes one a."}
+$n$ steps write.
 :::
 
-:::step{why="Count the S's that must vanish. Start with 1, and each use replaces one S by two."}
-$1 + n$ steps with ε.
+:::step{why="Start with one S. Each use of the first rule turns one S into two. All of them must vanish."}
+$n + 1$ steps are `S → ε`.
 :::
 
 :::answer
@@ -1078,16 +1082,16 @@ $n + (n + 1) = 2n + 1$ steps. The shape of the string does not matter.
 ::::example{#ex-expression view="row" level="gate" title="Steps for an expression" adds="unit rules in the count" depth="quick"}
 `E → E+T |⁠ T`, `T → T*F |⁠ F`, `F → i`. How many steps for `i+i*i`?
 
-:::step{why="Each i needs `F → i`."}
-3 steps.
+:::step{why="There are three i's."}
+3 steps are `F → i`.
 :::
 
-:::step{why="Each operator needs its rule."}
-2 steps.
+:::step{why="E → E+T and T → T*F once each."}
+2 steps write the operators.
 :::
 
-:::step{why="Unit rules bridge the levels: `E → T` once, `T → F` for the first i and at the start of `i*i`."}
-3 steps.
+:::step{why="The first i must come down from E to F. The product must come down from T to F at its left end."}
+3 steps are unit rules: `E → T` once, `T → F` twice.
 :::
 
 :::answer

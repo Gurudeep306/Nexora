@@ -103,7 +103,11 @@ test('every figure holds for every string and number a reader can set', async ()
     if (spec.view === 'write' || spec.view === 'fill') continue;
     const base = S.inputOf(spec);
     const inputs = [];
-    if (spec.tries) {
+    if (spec.view === 'order') {
+      const signs = S.lettersOf(spec).filter((c) => !/\d/.test(c));
+      const rows = ['7', ...signs.map((a) => `2${a}3`), ...signs.flatMap((a) => signs.map((b) => `9${a}4${b}2`)), ...signs.flatMap((a) => signs.map((b) => `8${a}3${b}1${a}2`)), '3+', '42', ''];
+      for (const g of spec.grammars) for (const word of [...spec.tries, ...rows]) inputs.push({ ...base, rules: g.rules, word });
+    } else if (spec.tries) {
       const letters = S.lettersOf(spec), max = S.maxWord(spec);
       // every short string; of the longest, all that the grammar makes and every ninth of the rest
       const made = language(spec.view === 'blocks' ? BLOCKS : S.grammarOf(spec), max);
@@ -111,12 +115,16 @@ test('every figure holds for every string and number a reader can set', async ()
       for (const word of all) for (const flag of spec.orders ? [false, true] : [base.flag]) inputs.push({ ...base, word, flag });
     } else if (spec.view === 'tally') {
       for (const a of range([0, LIMITS.uses])) for (const b of range([0, LIMITS.uses])) inputs.push({ ...base, counts: [a, b] });
+    } else if (spec.view === 'nests') {
+      for (const g of spec.grammars) for (const a of range([0, LIMITS.uses])) for (const b of range([0, LIMITS.uses])) inputs.push({ ...base, rules: g.rules, counts: [a, b] });
+    } else if (spec.view === 'loops') {
+      for (const g of spec.grammars) inputs.push({ ...base, rules: g.rules });
     } else if (spec.view === 'overlap') {
       for (const i of range([0, LIMITS.each])) for (const j of range([0, LIMITS.each])) for (const k of range([0, LIMITS.each])) inputs.push({ ...base, counts: [i, j, k] });
     } else if (spec.view === 'simplify') {
       for (const g of spec.grammars) inputs.push({ ...base, rules: g.rules });
     } else {
-      const span = { pairs: LIMITS.pairs, splits: LIMITS.splits, 'cnf-tree': LIMITS.leaves }[spec.view];
+      const span = { pairs: LIMITS.pairs, splits: LIMITS.splits, 'cnf-tree': LIMITS.leaves, height: LIMITS.height }[spec.view];
       for (const n of range(span)) for (const flag of [false, true]) inputs.push({ ...base, n, flag });
     }
     for (const i of inputs) {
@@ -176,4 +184,37 @@ test('a written grammar is judged on its language, its form and its trees', asyn
   assert.equal(judge('try-one-tree', 'S -> SS | aSb | eps').kind, 'cycle');
   assert.equal(judge('try-one-tree', 'S -> T | eps\nT -> TT | aTb | ab').kind, 'trees');
   assert.equal(judge('try-cnf', 'S -> abS | ab').kind, 'form');
+});
+
+test('finite or infinite: the picture agrees with the strings themselves', async () => {
+  const G = await load('grammar.ts');
+  const { loopFrames } = await load('more.ts');
+  const { small, frameProblems } = await load('spec.ts');
+  let seed = 11;
+  const pick = (n) => (seed = (seed * 48271) % 2147483647) % n;
+  const seen = { empty: 0, finite: 0, infinite: 0 };
+  for (let k = 0; k < 200; k++) {
+    const lines = ['S', 'A', 'B'].map((v) => `${v} -> ${Array.from({ length: 1 + pick(2) }, () => Array.from({ length: 1 + pick(2) }, () => 'aabSAB'[pick(6)]).join('')).join(' | ')}`);
+    const g = small(G.parseGrammar(lines));
+    const frames = loopFrames(g);
+    assert.deepEqual(frameProblems(frames), [], lines.join('; '));
+    // Three variables and right sides of two symbols: a tree without a repeat on a path makes at most 8 symbols,
+    // so the language is infinite exactly when it has a string of length 9 to 16.
+    const words = [...G.language(g, 16)];
+    const kind = !words.length ? 'empty' : words.some((w) => w.length > 8) ? 'infinite' : 'finite';
+    assert.match(frames[frames.length - 1].result, new RegExp(`language is ${kind}`), lines.join('; '));
+    seen[kind]++;
+  }
+  assert.ok(Math.min(...Object.values(seen)) > 10, JSON.stringify(seen));
+});
+
+test('operators: the tree gives the value that the brackets give', async () => {
+  const { parseGrammar } = await load('grammar.ts');
+  const { orderFrames } = await load('more.ts');
+  const last = (rules, word) => orderFrames(parseGrammar(rules), [...word]).at(-1).result;
+  const usual = ['E → E-T | T', 'T → T*F | F', 'F → d'], right = ['E → T-E | T', 'T → T*F | F', 'F → d'];
+  assert.match(last(usual, '8-3-2'), /= 3$/);
+  assert.match(last(right, '8-3-2'), /= 7$/);
+  assert.match(last(usual, '8-2*3-1'), /= 1$/);
+  assert.match(last(right, '8-2*3-1'), /= 3$/);
 });

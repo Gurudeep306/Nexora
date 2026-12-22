@@ -44,12 +44,12 @@ draw the same tree. Compare leftmost with leftmost.
 ::::example{#ex-two-ways view="row" level="easy" title="Two derivations, one tree" adds="the smallest case with two orders" depth="quick"}
 `S → AB`, `A → a`, `B → b`. How many derivations and how many trees has `ab`?
 
-:::step{why="After `S ⇒ AB` either variable can go first."}
-2 derivations: over `aB` or over `Ab`.
+:::step{why="After S ⇒ AB either variable can go first."}
+There are 2 derivations: over `aB` or over `Ab`.
 :::
 
-:::step{why="Both replace the same variables by the same rules."}
-1 tree.
+:::step{why="Both derivations replace the same variables by the same rules."}
+There is 1 tree.
 :::
 
 :::answer
@@ -63,16 +63,16 @@ draw the same tree. Compare leftmost with leftmost.
 ::::example{#ex-interleave view="row" level="medium" title="Count all the orders" adds="counting the orders with a binomial" depth="quick"}
 `S → AB`, `A → aA |⁠ a`, `B → bB |⁠ b`. How many derivations has `aabb`, in any order?
 
-:::step{why="The first step is fixed."}
-`S ⇒ AB`
+:::step{why="S has only one rule."}
+The first step is `S ⇒ AB`.
 :::
 
-:::step{why="A needs 2 steps, B needs 2 steps, each in its own order."}
-The 4 steps can be mixed freely.
+:::step{why="aa and bb each take one long rule and one short rule."}
+A needs 2 steps and B needs 2 steps.
 :::
 
-:::step{why="Choose which 2 of the 4 places belong to A."}
-$\binom{4}{2} = 6$
+:::step{why="The steps of A and B can be mixed in any way, but each keeps its own order."}
+Choose 2 of the 4 places for A: $\binom{4}{2} = 6$.
 :::
 
 :::answer
@@ -86,16 +86,16 @@ $\binom{4}{2} = 6$
 ::::example{#ex-definition view="row" level="gate" title="Which statement proves ambiguity?" adds="which pair of derivations is a proof" depth="quick"}
 For some string $w$: (1) two derivations, (2) two leftmost derivations, (3) one leftmost and one different rightmost derivation. Which one proves that the grammar is ambiguous?
 
-:::step{why="(1) can be two orders of one tree."}
-No proof.
+:::step{why="Two derivations can be two orders of one tree."}
+(1) proves nothing.
 :::
 
-:::step{why="(2): each tree has exactly one leftmost derivation."}
-Two of them mean two trees.
+:::step{why="Each tree has exactly one leftmost derivation, so two of them mean two trees."}
+(2) is a proof.
 :::
 
-:::step{why="(3): one tree with two variables side by side already gives different ones."}
-No proof.
+:::step{why="One tree with two variables side by side already has different ones."}
+(3) proves nothing.
 :::
 
 :::answer
@@ -146,12 +146,12 @@ Treat each bracket that a rule writes as **one operand**. Count only the operato
 ::::example{#ex-left-right view="row" level="easy" title="A free choice at every step" adds="powers of 2 instead of the 1, 2, 5, 14 pattern" depth="quick"}
 `S → aS |⁠ Sa |⁠ a`. How many parse trees has `aaaa`?
 
-:::step{why="Each step writes one a, at the left or at the right."}
-2 choices.
+:::step{why="It writes one a, at the left or at the right."}
+Each step but the last has 2 choices.
 :::
 
-:::step{why="The last a has no choice."}
-3 steps with a choice.
+:::step{why="The last a comes from S → a."}
+Four a's need 3 steps with a choice.
 :::
 
 :::answer
@@ -165,12 +165,12 @@ $2 \cdot 2 \cdot 2 = 8$ trees. In general $2^{n-1}$ for $n$ a's.
 ::::example{#ex-two-rules view="row" level="medium" title="The same piece from two rules" adds="two trees without any repeated variable" depth="quick"}
 `S → AB |⁠ aaB`, `A → a |⁠ Aa`, `B → b`. How many parse trees has `aab`?
 
-:::step{why="Start with the first rule."}
-`AB`: A makes `aa` in one way. 1 tree.
+:::step{why="A makes aa in one way only."}
+`S → AB` gives 1 tree.
 :::
 
-:::step{why="Start with the second."}
-`aaB`: 1 tree.
+:::step{why="The two a's are written at once."}
+`S → aaB` gives 1 tree.
 :::
 
 :::answer
@@ -184,12 +184,12 @@ $2 \cdot 2 \cdot 2 = 8$ trees. In general $2^{n-1}$ for $n$ a's.
 ::::example{#ex-one-loose view="row" level="gate" title="Only one level is loose" adds="a strict level next to a loose one" depth="quick"}
 `E → E+E |⁠ T`, `T → T*i |⁠ i`. How many parse trees has `i+i*i+i+i`?
 
-:::step{why="The * level uses T on the left only."}
-`i*i` is one block with one tree.
+:::step{why="T comes back only on the left, so the product has no choice."}
+`i*i` has 1 tree.
 :::
 
-:::step{why="The + level has E on both sides."}
-4 blocks with 3 plus signs: 5 ways to group them.
+:::step{why="E stands on both sides of +, so every + can be the top one."}
+4 blocks with 3 plus signs have 5 trees.
 :::
 
 :::answer
@@ -203,12 +203,12 @@ $5 \cdot 1 = 5$ trees. Count each level alone, then multiply.
 ::::example{#ex-nested-choice view="row" level="gate" title="Choices inside and outside" adds="rows inside rows" depth="quick"}
 `S → SS |⁠ (S) |⁠ ()`. How many parse trees has `(()()())()()`?
 
-:::step{why="Outside there are 3 parts: `(…)`, `()`, `()`."}
-3 parts in a row: 2 ways.
+:::step{why="The parts are (()()()), () and (). Three in a row can be grouped from the left or from the right."}
+Outside: 3 parts, so 2 ways.
 :::
 
-:::step{why="Inside the first part there are 3 parts too."}
-2 ways.
+:::step{why="It holds ()()(). This choice does not depend on the outer one."}
+Inside the first part: 3 parts, so 2 ways.
 :::
 
 :::answer
@@ -278,12 +278,12 @@ Take two right sides of one variable. Write what each forces at the ends. The sh
 ::::example{#ex-empty-meets view="row" level="easy" title="Nothing, in two ways" adds="ε as the shortest witness" depth="quick"}
 `S → A |⁠ B`, `A → aA |⁠ ε`, `B → bB |⁠ ε`. What is the shortest string with two trees?
 
-:::step{why="A makes only a's, B only b's."}
-What do both make?
+:::step{why="S only chooses between them, so a common string has two trees."}
+Look for a string that both A and B make.
 :::
 
-:::step{why="Zero a's and zero b's are the same string."}
-ε
+:::step{why="A makes only a's and B only b's. Zero a's and zero b's are the same string."}
+Take zero symbols: ε.
 :::
 
 :::answer
@@ -297,12 +297,12 @@ What do both make?
 ::::example{#ex-one-or-two view="row" level="medium" title="One step of two, or two of one" adds="one rule doing the work of another used twice" depth="quick"}
 `S → aS |⁠ aaS |⁠ b`. What is the shortest string with two trees?
 
-:::step{why="Two a's come from `aaS`, or from `aS` twice."}
-Both leave S.
+:::step{why="Both ways leave the same S."}
+Write two a's: `aaS` once, or `aS` twice.
 :::
 
-:::step{why="Finish it the short way."}
-`S → b`
+:::step{why="It is the shortest way to end."}
+Finish with `S → b`.
 :::
 
 :::answer
@@ -316,16 +316,16 @@ Both leave S.
 ::::example{#ex-pair-meets view="row" level="gate" title="Two languages meet later" adds="an overlap that starts later than the shortest strings" depth="quick"}
 `S → A |⁠ B`, `A → aAb |⁠ ab`, `B → aB |⁠ aC`, `C → bbC |⁠ bb`. What is the shortest string with two trees?
 
-:::step{why="A makes $a^n b^n$."}
-`ab`, `aabb`, `aaabbb`, …
+:::step{why="Equal numbers of a's and b's."}
+List what A makes: `ab`, `aabb`, `aaabbb`, …
 :::
 
-:::step{why="B makes at least one a, then an even number of b's."}
-`abb`, `aabb`, …
+:::step{why="At least one a, then an even number of b's, at least two."}
+List what B makes: `abb`, `aabb`, `aaabb`, …
 :::
 
-:::step{why="Take the first string in both lists."}
-`aabb`: $n = 2$ is even.
+:::step{why="S chooses between A and B, so a common string has two trees."}
+Take the first string in both lists: `aabb`.
 :::
 
 :::answer
@@ -392,12 +392,12 @@ A rule that starts **and** ends with its own variable gives two trees. No search
 ::::example{#ex-forced view="row" level="easy" title="No choice, no ambiguity" adds="how to argue that a grammar is not ambiguous" depth="quick"}
 Is `S → aSb |⁠ ab` ambiguous?
 
-:::step{why="At each step compare the two rules."}
-One leaves room inside, the other ends.
+:::step{why="Two trees need a step where both could lead to the same string."}
+Compare the two rules at each step.
 :::
 
-:::step{why="The length of the string decides which one is needed."}
-$a^n b^n$ needs exactly $n - 1$ times the first rule.
+:::step{why="Each use adds one pair, and the last rule adds one. The length leaves no choice."}
+$a^n b^n$ needs the first rule exactly $n - 1$ times.
 :::
 
 :::answer
@@ -411,16 +411,16 @@ $a^n b^n$ needs exactly $n - 1$ times the first rule.
 ::::example{#ex-repair-order view="row" level="medium" title="Fix the order, fix the grammar" adds="repairing by fixing one order" depth="quick"}
 `S → aS |⁠ aSb |⁠ ε` is ambiguous. Repair it without changing the language.
 
-:::step{why="See what is free."}
-`aab`: the lone a can come before or after the pair.
+:::step{why="That gives two trees."}
+See what is free: in `aab` the lone a can come before or after the pair.
 :::
 
-:::step{why="Decide on one order: all lone a's first."}
-`S → aS |⁠ T`
+:::step{why="After T no lone a can be written."}
+Fix one order, lone a's first: `S → aS |⁠ T`
 :::
 
-:::step{why="Then only pairs."}
-`T → aTb |⁠ ε`
+:::step{why="Now every string tells how often each rule is used."}
+Then pairs only: `T → aTb |⁠ ε`
 :::
 
 :::answer
@@ -434,12 +434,12 @@ $a^n b^n$ needs exactly $n - 1$ times the first rule.
 ::::example{#ex-nfa view="row" level="gate" title="Right-linear and ambiguous" adds="the link between ambiguity and accepting paths of an NFA" depth="quick"}
 `S → aS |⁠ bS |⁠ aA`, `A → aA |⁠ bA |⁠ ε`. Is it ambiguous? Is the language regular?
 
-:::step{why="Every rule is a symbol and one variable at the right end."}
-A regular grammar, so the language is regular: strings with an a.
+:::step{why="Every rule writes one symbol and has its variable at the right end."}
+The language is regular: strings with at least one a.
 :::
 
-:::step{why="S may leave at **any** a."}
-`aa` leaves at the first or at the second.
+:::step{why="S may leave at the first a or at the second."}
+`aa` has two trees.
 :::
 
 :::answer
@@ -504,12 +504,12 @@ Draw no tree. Put brackets around the strongest operator first, and treat each b
 ::::example{#ex-right view="row" level="easy" title="From the right" adds="one operator, read from the right" depth="quick"}
 `E → d-E |⁠ d`. What is the value of `9-5-2`?
 
-:::step{why="E comes back on the right."}
-The right part is worked out first: $5 - 2 = 3$.
+:::step{why="E comes back on the right, so the right part is one unit."}
+First $5 - 2 = 3$.
 :::
 
-:::step{why="Then the first −."}
-$9 - 3 = 6$
+:::step{why="The first − is at the top of the tree."}
+Then $9 - 3 = 6$.
 :::
 
 :::answer
@@ -524,11 +524,11 @@ $9 - 3 = 6$
 `E → E*T |⁠ T`, `T → T+F |⁠ F`, `F → d`. What is the value of `2*3+4*2`?
 
 :::step{why="+ is written by T, deeper than E."}
-It is done first: $3 + 4 = 7$.
+First $3 + 4 = 7$.
 :::
 
-:::step{why="Then * from the left."}
-$2 \cdot 7 = 14$, and $14 \cdot 2 = 28$.
+:::step{why="* is written by E, which comes back on the left."}
+Then $2 \cdot 7 = 14$ and $14 \cdot 2 = 28$.
 :::
 
 :::answer
@@ -543,11 +543,11 @@ $2 \cdot 7 = 14$, and $14 \cdot 2 = 28$.
 `E → E-T |⁠ E+T |⁠ T`, `T → T*F |⁠ F`, `F → d`. What is the value of `9-4+2*3`?
 
 :::step{why="* is deepest."}
-$2 \cdot 3 = 6$
+First $2 \cdot 3 = 6$.
 :::
 
-:::step{why="+ and − share one level, from the left."}
-$9 - 4 = 5$, then $5 + 6 = 11$.
+:::step{why="+ and − are both written by E, so they are done together from the left."}
+Then $9 - 4 = 5$, and $5 + 6 = 11$.
 :::
 
 :::answer
@@ -562,15 +562,15 @@ $9 - 4 = 5$, then $5 + 6 = 11$.
 `E → T-E |⁠ T`, `T → T*F |⁠ F`, `F → P+F |⁠ P`, `P → d`. What is the value of `9-2*1+2-1`?
 
 :::step{why="+ is deepest."}
-$1 + 2 = 3$
+First $1 + 2 = 3$.
 :::
 
-:::step{why="Then *."}
-$2 \cdot 3 = 6$
+:::step{why="* is one level higher."}
+Then $2 \cdot 3 = 6$.
 :::
 
-:::step{why="− is weakest, and E comes back on the right."}
-$6 - 1 = 5$, then $9 - 5 = 4$.
+:::step{why="− is weakest, and E comes back on the right, so the last − is done first."}
+Then $6 - 1 = 5$, and last $9 - 5 = 4$.
 :::
 
 :::answer
@@ -651,12 +651,12 @@ Find the strings that satisfy **both** conditions. If there are none, give each 
 ::::example{#ex-not-inherent view="row" level="easy" title="Ambiguous grammar, harmless language" adds="clearing a language with one better grammar" depth="quick"}
 `S → aSb |⁠ ab |⁠ ε` is ambiguous. Is the language inherently ambiguous?
 
-:::step{why="Find the string with two trees."}
-`ab`: directly, or `aSb` with S empty.
+:::step{why="It comes from S → ab, or from aSb with S empty."}
+`ab` has two trees.
 :::
 
-:::step{why="Drop the extra rule."}
-`S → aSb |⁠ ε` makes the same strings, each in one way.
+:::step{why="S → aSb | ε makes the same strings, each in one way."}
+Drop the rule `S → ab`.
 :::
 
 :::answer
@@ -670,12 +670,12 @@ Find the strings that satisfy **both** conditions. If there are none, give each 
 ::::example{#ex-same-pair view="row" level="medium" title="Two conditions on the same pair" adds="an “or” on one pair of letters, cut into parts that do not meet" depth="quick"}
 $\{a^i b^j c^k \mid i = j \text{ or } i = 2j\}$ is a union that overlaps. Is it inherently ambiguous?
 
-:::step{why="Where do the two parts meet?"}
-$i = j = 2j$ only for $i = j = 0$: strings of c's.
+:::step{why="i = j and i = 2j together give i = j = 0."}
+The two parts meet only in strings of c's.
 :::
 
-:::step{why="Give them to one part only."}
-Ask for $j \ge 1$ in the second part.
+:::step{why="If the second part starts at aab, no string belongs to both."}
+Give those strings to the first part only.
 :::
 
 :::answer
@@ -689,12 +689,12 @@ Ask for $j \ge 1$ in the second part.
 ::::example{#ex-three-cases view="row" level="gate" title="Which one is inherently ambiguous?" adds="telling the inherently ambiguous language from two that look like it" depth="quick"}
 (1) $\{a^i b^j c^k \mid i = j\}$, (2) $\{a^i b^j c^k \mid i = j \text{ or } j = k\}$, (3) $\{w \mid \#a = \#b\}$.
 
-:::step{why="(1) and (3) can be read by a deterministic machine with a stack."}
-Such a language always has an unambiguous grammar.
+:::step{why="A deterministic machine with a stack reads each of them, and such a language always has an unambiguous grammar."}
+(1) and (3) are not.
 :::
 
-:::step{why="(2) compares b with a, or b with c."}
-For $a^n b^n c^n$ both readings are correct, and no grammar can avoid it.
+:::step{why="Both equalities use b. For aⁿbⁿcⁿ both are true, and it is proved that no grammar can avoid two trees for some of these strings."}
+(2) is.
 :::
 
 :::answer
