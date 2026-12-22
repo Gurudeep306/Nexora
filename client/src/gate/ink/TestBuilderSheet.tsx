@@ -23,6 +23,7 @@ import { SwitchField } from '@/components/sc/switch'
 import { Tabs, TabsContent, TabsList, TabsTrigger } from '@/components/sc/tabs'
 import { useViewport } from '@/components/shell/useViewport'
 import { GATE_ROUTES, gateApi, type TestConfig, type TestPreview } from '@/gate/api'
+import { SubjectArt } from '@/components/ink/SubjectArt'
 import { createTest } from '@/gate/tests/testsData'
 import type { GateMeta } from '@/gate/types'
 import { marksPace, matchesSearch, splitName, subjectTick, testTitle, toggleSubject, toggleTopic, topicKey, topicOn, type NamedSubject, type Scope } from './builderRules'
@@ -301,6 +302,7 @@ export function TestBuilderSheet({ meta, exam }: { meta: GateMeta | null; exam: 
                           <div className="tbi-subject">
                             <label className="tbi-check">
                               <Checkbox checked={tick === 'all'} indeterminate={tick === 'some'} onCheckedChange={() => setScope(toggleSubject(scope, s.id))} />
+                              <SubjectArt id={s.id} hue="amber" size={32} />
                               <span className="tbi-name">{s.name}</span>
                               {n != null && <span className="tbi-count tnum">{num(n)}</span>}
                             </label>

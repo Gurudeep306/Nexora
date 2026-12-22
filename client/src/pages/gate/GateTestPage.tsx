@@ -9,12 +9,18 @@ import { GATE_ROUTES, type GateTest } from '@/gate/api'
 import { CbtConsole, type CbtSection } from '@/gate/cbt/CbtConsole'
 import { fetchQuestions, loadTest, submitTest } from '@/gate/tests/testsData'
 import { splitName } from '@/gate/ink/builderRules'
+import { PaperReportPage } from '@/gate/report/PaperReport'
 import { TestResultView } from '@/gate/tests/TestResultView'
 import type { GateMeta, GateQuestion } from '@/gate/types'
 
-/** A custom test: the CBT console until submitted, then the report. */
+/** A mock you built (t_…), or the report of a whole paper you sat (pa_…). */
 export default function GateTestPage() {
   const { testId = '' } = useParams()
+  return testId.startsWith('pa_') ? <PaperReportPage key={testId} attemptId={testId} /> : <BuiltMock testId={testId} />
+}
+
+/** The CBT console until submitted, then the report. */
+function BuiltMock({ testId }: { testId: string }) {
   const navigate = useNavigate()
   const [test, setTest] = useState<GateTest | null>(null)
   const [questions, setQuestions] = useState<GateQuestion[] | null>(null)

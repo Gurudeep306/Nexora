@@ -1932,6 +1932,10 @@ Builder (Sheet 560px desktop / 94dvh sheet on a phone), rebuilt 2026-12-22 (rese
   years" and Start disabled with that reason.
 - **Motion:** M0; sheet `--d-sheet --ease-sheet`.
 - **Accessibility:** A0; the builder steps are tabs; the summary line is a polite live region.
+- **Built 2026-12-22** (`polish/research/gate-mock-screens.md`; this replaces the rows above): "Carry on"
+  (open tests and papers) · "Start a test" (three cards) · predicted mocks (three best, then twenty
+  numbered tiles at a time) · a card per subject with its picture · past papers, the last eight years
+  first · "Your tests", built tests and whole papers together, each row opening its report.
 - **Data and API:** `GET /api/gate/meta` (papers), `GET /api/gate/paper/:paperId`,
   `POST /api/gate/tests` (create), `GET /api/gate/tests/:id`, `GET /api/gate/me/tests`. Test: extend
   `tests/gate-tests*.test.js` for the "mistakes" and "weak" sources if the server builds them (check
@@ -1991,6 +1995,10 @@ and the GATE 2027 brochure (https://gate2027.iitm.ac.in/static/doc/IB/GATE2027-I
    for review (`QuestionStatus` in `cbtCore.ts`).
 
 #### 3.5.2 Layout
+
+> On a phone (2026-12-22) the top bar holds leave, mic, calculator, paper, the clock and the question
+> list; the list opens as a side drawer that also holds Instructions and Submit. In dark mode only,
+> Classic's "Not visited" tiles are dark instead of white.
 
 ```
 Desktop 1440×900, full screen, no app chrome (no sidebar, top bar, tab bar, ⌘K search, Guru)
@@ -2224,6 +2232,11 @@ Mirrors the real two-page flow, as **one reading column** (max 760px), not three
 ---
 
 ### 3.6 The result page (after a test or paper) — four views
+
+> **Built 2026-12-22 as one report** (`client/src/gate/report/`, address `/gate/tests/<id>` for a built
+> test `t_…` and a whole paper `pa_…`): score, what to do next, marks by subject and topic, time on each
+> question, and every question with its solution. It replaces the four views, `GateAiReport.tsx` and the
+> client's use of `/api/gate/ai-analysis`. The honesty rules below still hold.
 
 - **Job:** tell the student exactly how the attempt went, honestly, and turn mistakes into the next
   practice.

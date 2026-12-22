@@ -170,10 +170,6 @@ test('builder rules: choosing, naming and timing', async () => {
   assert.equal(r.marksPace(100), 180);
   assert.equal(r.marksPace(25), 45);
   assert.ok(r.matchesSearch('oper sync', 'Operating Systems', 'Synchronization'));
-
-  const byId = new Map([['a', { subject: 'os', topic: 'x' }], ['b', { subject: 'os', topic: 'y' }], ['c', { subject: 'os', topic: 'y' }]]);
-  const rows = r.topicRows([{ questionId: 'a', outcome: 'correct', marks: 2 }, { questionId: 'b', outcome: 'wrong', marks: -0.33 }, { questionId: 'c', outcome: 'skipped', marks: 0 }], byId);
-  assert.deepEqual(rows.map((x) => [x.topic, x.questions, x.attempted, x.correct]), [['y', 2, 1, 0], ['x', 1, 1, 1]]);
 });
 
 test('over the API: live counts, a mock from chosen topics, and its result', async (t) => {
