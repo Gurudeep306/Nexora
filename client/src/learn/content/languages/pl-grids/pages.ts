@@ -1,0 +1,192 @@
+import type { Page } from '@/learn/types'
+
+/*
+ * Grids and matrices, in the seven-beat format (../AUTHORING.md): the shared
+ * words. Everything written in a language is in in/<language>.ts.
+ */
+
+const cells: Page = {
+  id: 'cells',
+  title: 'Rows and columns',
+  summary: 'A board, a table, a picture: two positions find one item.',
+  minutes: 9,
+  blocks: [
+    { t: 'viz', algo: 'pl-grid-cell', caption: 'The row first, then the column.' },
+    { t: 'syntax', id: 'cells', title: 'A row of rows' },
+    {
+      t: 'bridge',
+      id: 'cells',
+      title: 'The same grid in another language',
+      rows: [
+        { id: 'read', name: 'Row 1, column 2' },
+        { id: 'zeros', name: '3 rows of 4 zeros' },
+        { id: 'rows', name: 'How many rows' },
+        { id: 'cols', name: 'How many columns' },
+      ],
+    },
+    {
+      t: 'lab',
+      id: 'table',
+      title: 'A small times table',
+      ask: {
+        q: 'Each place holds (r + 1) × (c + 1). What is in g[2][1]?',
+        options: ['2', '3', '6', '12'],
+        answer: 2,
+        why: 'r is 2 and c is 1, so 3 × 2. It is the third row, second column.',
+      },
+    },
+    { t: 'breakit', id: 'first-grid', title: 'The first-grid mistake', say: 'It looks like a grid. Then one item changes.' },
+    { t: 'arrange', id: 'row-sums', title: 'A total for each row', goal: 'The rows are 1, 2, 3 and 4, 5, 6. Print each row’s total: 6, then 15.' },
+    {
+      t: 'make',
+      id: 'col-sums',
+      title: 'A total for each column',
+      task: 'The program has read a grid `g` with `rows` rows and `cols` columns. Print the total of each column, one on each line.',
+      tests: [
+        { input: '2 3\n1 2 3\n4 5 6\n', output: '5\n7\n9\n' },
+        { input: '3 2\n1 10\n2 20\n3 30\n', output: '6\n60\n' },
+        { input: '1 1\n8\n', output: '8\n' },
+      ],
+      hints: ['One line of output for each column, so the outer loop goes over the columns.', 'For each column, start a total at 0 and go down all the rows.', 'Add `g[r][c]`, row first, although c is the outer loop.'],
+    },
+    { t: 'check', ids: ['gr-cell-read', 'gr-cell-count', 'gr-cell-last', 'gr-cell-swap'] },
+    {
+      t: 'deeper',
+      title: 'Rows of different lengths',
+      blocks: [
+        {
+          t: 'lab',
+          id: 'jagged',
+          title: 'A staircase',
+          ask: { q: 'Row r has r + 1 places. There are 4 rows. How many places in all?', options: ['4', '10', '16'], answer: 1, why: '1 + 2 + 3 + 4. Half a grid, and no wasted places.' },
+        },
+      ],
+    },
+  ],
+}
+
+const memory: Page = {
+  id: 'memory',
+  title: 'A grid in one line',
+  summary: 'Memory is a single line. How does a grid fit in it?',
+  minutes: 9,
+  blocks: [
+    { t: 'viz', algo: 'pl-grid-line', caption: 'Rows and columns are your idea. Memory only knows positions.' },
+    { t: 'syntax', id: 'flat', title: 'One sum: row and column to position' },
+    {
+      t: 'bridge',
+      id: 'flat',
+      title: 'How another language keeps it',
+      rows: [
+        { id: 'block', name: 'All in one line' },
+        { id: 'apart', name: 'Each row on its own' },
+        { id: 'back', name: 'Back to the row' },
+      ],
+    },
+    {
+      t: 'lab',
+      id: 'flat',
+      title: 'A grid without a grid',
+      ask: {
+        q: 'Twelve numbers in one list stand for 3 rows of 4. Which position is row 2, column 1?',
+        options: ['3', '7', '9', '21'],
+        answer: 2,
+        why: 'Skip two full rows of 4, then one more: 2 × 4 + 1 = 9.',
+      },
+    },
+    { t: 'breakit', id: 'wrong-width', title: 'Rows or columns?', say: 'Row 2, column 1 should be 10. The sum multiplies by the wrong number.' },
+    { t: 'arrange', id: 'back', title: 'And back again', goal: 'For positions 0 to 5 in rows of 3, print the row and the column.' },
+    {
+      t: 'make',
+      id: 'reshape',
+      title: 'Into rows',
+      task: 'The program has read a width and a list of numbers. Print them as rows of that width, with spaces between the numbers.',
+      tests: [
+        { input: '3 1 2 3 4 5 6\n', output: '1 2 3\n4 5 6\n' },
+        { input: '2 9 8 7 6 5 4\n', output: '9 8\n7 6\n5 4\n' },
+        { input: '1 5 6\n', output: '5\n6\n' },
+        { input: '4 1 2 3 4\n', output: '1 2 3 4\n' },
+      ],
+      hints: ['Walk the list by position, i from 0. A space at the end of a line is fine.', 'Print each number without starting a new line.', 'A row is full when `i + 1` can be divided by the width: the remainder is 0. Start a new line then.'],
+    },
+    { t: 'check', ids: ['gr-mem-pos', 'gr-mem-back', 'gr-mem-kinds', 'gr-mem-col'] },
+    {
+      t: 'deeper',
+      title: 'When one line is worth it',
+      blocks: [
+        {
+          t: 'md',
+          md: `Pictures, game boards and matrices are often kept in a single list with \`row × width + column\`, even in languages with nice grids. One block is made once, copied in one go, and read in order. NumPy, image files and graphics cards all work this way.
+
+Storing row after row is called **row-major** order. C, C++, Go, Rust and NumPy use it. Fortran, MATLAB, R and Julia store column after column.`,
+        },
+      ],
+    },
+  ],
+}
+
+const walks: Page = {
+  id: 'walks',
+  title: 'Which way to walk?',
+  summary: 'Row by row or column by column: the same answer, not the same speed.',
+  minutes: 9,
+  blocks: [
+    { t: 'viz', algo: 'pl-grid-walk', caption: 'Watch “row changes” in the second walk.' },
+    { t: 'syntax', id: 'walk', title: 'Two loops, one inside the other' },
+    {
+      t: 'bridge',
+      id: 'walk',
+      title: 'Walking in another language',
+      rows: [
+        { id: 'each', name: 'Each row' },
+        { id: 'item', name: 'Each item in it' },
+        { id: 'down', name: 'Down column 0' },
+        { id: 'diagonal', name: 'The diagonal' },
+      ],
+    },
+    {
+      t: 'lab',
+      id: 'diagonal',
+      title: 'Corner to corner',
+      ask: {
+        q: 'The rows are 1 2 3, 4 5 6 and 7 8 9. The loop adds g[i][i]. What is the sum?',
+        options: ['6', '15', '45', '12'],
+        answer: 1,
+        why: 'Row and column are the same number: 1 + 5 + 9. One loop is enough.',
+      },
+    },
+    { t: 'breakit', id: 'wrong-end', title: 'A column goes missing', say: '1 + 2 + 3 + 4 + 5 + 6 is 21.' },
+    { t: 'arrange', id: 'turned', title: 'Down, then across', goal: 'The rows are 1, 2, 3 and 4, 5, 6. Print them column by column: 1, 4, 2, 5, 3, 6.' },
+    {
+      t: 'make',
+      id: 'peak',
+      title: 'The highest point',
+      task: 'The program has read a grid of heights. Print the row and the column of the highest one, with a space between. If there is a tie, take the first one, row by row.',
+      tests: [
+        { input: '2 3\n1 2 9\n4 5 6\n', output: '0 2\n' },
+        { input: '3 2\n1 2\n3 4\n8 8\n', output: '2 0\n' },
+        { input: '2 2\n-5 -2\n-3 -4\n', output: '0 1\n' },
+        { input: '1 1\n0\n', output: '0 0\n' },
+      ],
+      hints: ['Remember where the best is: a row and a column, both 0 at the start.', 'Go over every place. Compare it with the item at the best row and column.', 'Use `>` and not `>=`, so that a tie keeps the first one.'],
+    },
+    { t: 'check', ids: ['gr-walk-order', 'gr-walk-fast', 'gr-walk-diag', 'gr-walk-count'] },
+    {
+      t: 'deeper',
+      title: 'Why the order changes the speed',
+      blocks: [
+        {
+          t: 'md',
+          md: `Memory is far away, so a processor never fetches one number. It fetches a whole neighbourhood, usually 64 bytes, and keeps it close by in its **cache**. That is sixteen 4-byte numbers.
+
+- **Along a row**, the next fifteen numbers are already there.
+- **Down a column**, each step lands in another neighbourhood, and most of what was fetched is never used.
+
+So put the row loop outside and the column loop inside, unless the problem needs the other order. A small grid fits in the cache whole, and then you will see no difference.`,
+        },
+      ],
+    },
+  ],
+}
+
+export const pages: Page[] = [cells, memory, walks]
