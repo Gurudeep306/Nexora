@@ -125,7 +125,7 @@ export function GateFocusDeck({ questions, subjectName, topicName, index, onInde
                   <span className="flex items-center gap-1.5 text-[12px]">
                     <span className="font-mono font-semibold text-text-primary">{qLabel(x)}</span>
                     <span className="truncate text-text-muted">
-                      {x.exam} {x.year}
+                      {x.mock ? 'Nexora mock' : `${x.exam} ${x.year}`}
                       {x.set ? `·${x.set}` : ''}
                     </span>
                     <span className="ml-auto flex shrink-0 items-center gap-1.5">

@@ -92,3 +92,38 @@ test('a stop\'s line is read whole: short, and never cut inside a thought', asyn
         assert.match(short, /[^.…]\.$|\?$/, `${f}: ${short}`)
       }
 })
+
+test('a language on one page: every syntax card once, under the page that teaches it, on two sides', async () => {
+  const { sheetRows, sheetSize, sheetHeight } = await load('sheetData.ts')
+  const pages = [
+    { id: 'a', title: 'While', blocks: [{ t: 'syntax', id: 'w' }, { t: 'h', text: 'x' }] },
+    { id: 'b', title: 'Not here', blocks: [{ t: 'syntax', id: 'none' }] },
+    { id: 'c', title: 'Again', blocks: [{ t: 'syntax', id: 'same' }, { t: 'syntax', id: 'f' }] },
+  ]
+  const syntax = { w: [['while', 'go round'], ' x:'], none: { none: true, instead: 'use a flag' }, same: ['while x:'], f: ['for i in r:\n', ['    f(i)', 'the body']] }
+  const rows = sheetRows(pages, syntax)
+  assert.deepEqual(rows, [
+    { page: 'a', title: 'While', code: ['while x:'] },
+    { page: 'c', title: 'Again', code: ['for i in r:\n    f(i)'] },
+  ])
+  const many = (n) => Array.from({ length: n }, (_, i) => ({ id: `s${i}`, title: 'Stop', rows: Array(5).fill(rows[1]) }))
+  assert.equal(sheetSize(many(3)), 8.5)
+  assert.ok(sheetSize(many(29)) < 8.5, 'a full sheet is set smaller')
+  assert.ok(sheetHeight(many(29), sheetSize(many(29))) <= 6 * 255)
+  assert.equal(sheetSize(many(200)), null)
+})
+
+test('a page is listed by the name it gave itself; a lesson by its stop', async () => {
+  const { listName } = await import(pathToFileURL(path.join(ROOT, 'client/src/components/shell/pageNames.ts')).href)
+  assert.equal(listName('/learn/languages/pl-functions/call', [{ label: 'Defining and calling functions' }, { label: 'Calling' }]), 'Defining and calling functions')
+  assert.equal(listName('/courses/dsa/arrays/two', [{ label: 'Arrays' }, { label: 'Two pointers' }]), 'Two pointers')
+  assert.equal(listName('/x', []), undefined)
+})
+
+test('Continue goes to the first page not read yet', async () => {
+  const { firstUnread } = await import(pathToFileURL(path.join(ROOT, 'client/src/pages/learn-ink/topicProgress.ts')).href)
+  const pages = ['a', 'b', 'c'].map((id) => ({ id }))
+  assert.equal(firstUnread(['page:t/a', 'page:t/c', 'page:other/b'], 't', pages), 'b')
+  assert.equal(firstUnread(['page:t/old'], 't', pages), 'a')
+  assert.equal(firstUnread(pages.map((p) => `page:t/${p.id}`), 't', pages), 'a')
+})
