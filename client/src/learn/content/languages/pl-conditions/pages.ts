@@ -59,8 +59,8 @@ const comparison: Page = {
   summary: 'Six ways to compare, the edges of a range, and the difference between storing and asking.',
   minutes: 6,
   blocks: [
-    { t: 'viz', algo: 'pl-cond-range', caption: 'A range has two ends, so it takes two questions. Try 2, 3, 9 and 10.' },
-    { t: 'syntax', id: 'range', title: 'From 3 to 9' },
+    { t: 'viz', algo: 'pl-cond-range', caption: 'A range has two ends, so it takes two questions. Try 2, 3 and 8.' },
+    { t: 'syntax', id: 'range', title: 'From 3 to 7' },
     { t: 'bridge', id: 'range', rows: [{ id: 'both', name: 'Both questions' }, { id: 'chain', name: 'Written as in maths' }, { id: 'equal', name: 'Are they equal?' }] },
     {
       t: 'lab',
@@ -126,7 +126,7 @@ const logic: Page = {
         { t: 'viz', algo: 'pl-cond-demorgan', caption: 'Moving a not inside brackets swaps and with or. Try or as well.' },
         {
           t: 'md',
-          md: `These are **De Morgan's laws**. "Not (from 3 to 9)" becomes "below 3 or above 9".
+          md: `These are **De Morgan's laws**. "Not (from 3 to 7)" becomes "below 3 or above 7".
 
 **What binds first:** and always goes before or, and both wait for the comparisons. Only not differs. In Python it waits for the comparison, so \`not x > 5\` flips the answer. In the other languages it goes first, so \`!x > 5\` flips x: write \`!(x > 5)\`. When and and or meet on one line, write the brackets anyway.
 

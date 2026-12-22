@@ -11,7 +11,7 @@ passed = marks >= 40            # @ask,answer,store
 `,
     'pl-cond-range': prog`
 ok = (3 <= x                    # @start,low
-      and x <= 9)               # @high,both
+      and x <= 7)               # @high,both
 `,
     'pl-cond-leap': prog`
 leap = ((y % 4 == 0             # @start,d4
@@ -32,7 +32,7 @@ truth = bool(value)             # @start,test,done
   },
   syntax: {
     store: [['passed', 'the name for the answer'], ' ', ['=', 'stores what is on its right'], ' ', ['marks >= 40', 'a question; its answer is True or False']],
-    range: [['3 <=', 'first question: is x at least 3?'], ' ', ['x', 'written once, used in both questions'], ' ', ['<= 9', 'second question: is x at most 9?']],
+    range: [['3 <=', 'first question: is x at least 3?'], ' ', ['x', 'written once, used in both questions'], ' ', ['<= 7', 'second question: is x at most 7?']],
     logic: ['(', ['sat or sun', 'true when at least one is'], ') ', ['and', 'true when both sides are'], ' ', ['not exam', 'turns True into False, False into True']],
     guard: [['x != 0', 'the guard, always checked first'], ' ', ['and', 'stops here when the guard is false'], ' ', ['10 / x >= 2', 'runs only when dividing is safe']],
     empty: ['typed = ', ['name', 'the text to test'], ' ', ['!=', 'is different from'], ' ', ['""', 'text with nothing in it']],
@@ -48,10 +48,10 @@ print(passed)`,
       },
     },
     range: {
-      code: 'ok = 3 <= x and x <= 9',
+      code: 'ok = 3 <= x and x <= 7',
       rows: {
-        both: { code: '3 <= x and x <= 9', look: 'and' },
-        chain: { code: '3 <= x <= 9', look: 'chain', means: 'range', note: 'Works as in maths.' },
+        both: { code: '3 <= x and x <= 7', look: 'and' },
+        chain: { code: '3 <= x <= 7', look: 'chain', means: 'range', note: 'Works as in maths.' },
         equal: { code: 'x == 9', look: '==' },
       },
     },

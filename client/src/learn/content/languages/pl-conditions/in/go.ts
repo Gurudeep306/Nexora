@@ -11,7 +11,7 @@ passed := marks >= 40           // @ask,answer,store
 `,
     'pl-cond-range': prog`
 ok := 3 <= x &&                 // @start,low
-	x <= 9                      // @high,both
+	x <= 7                      // @high,both
 `,
     'pl-cond-leap': prog`
 leap := (y%4 == 0 &&            // @start,d4
@@ -32,7 +32,7 @@ var truth bool = value          // @start,test,done
   },
   syntax: {
     store: [['passed', 'a new name; Go works out its type, bool'], ' ', [':=', 'makes the name and stores the answer'], ' ', ['marks >= 40', 'a question; its answer is true or false']],
-    range: [['3 <= x', 'first question: is x at least 3?'], ' ', ['&&', 'and: both answers must be true'], ' ', ['x <= 9', 'second question: is x at most 9?']],
+    range: [['3 <= x', 'first question: is x at least 3?'], ' ', ['&&', 'and: both answers must be true'], ' ', ['x <= 7', 'second question: is x at most 7?']],
     logic: ['(', ['sat || sun', 'or: true when at least one is'], ') ', ['&&', 'and: true when both sides are'], ' ', ['!exam', 'not: turns true into false, false into true']],
     guard: [['x != 0', 'the guard, always checked first'], ' ', ['&&', 'stops here when the guard is false'], ' ', ['10/x >= 2', 'runs only when dividing is safe']],
     empty: ['typed := ', ['name', 'the text to test'], ' ', ['!=', 'is different from'], ' ', ['""', 'text with nothing in it']],
@@ -48,9 +48,9 @@ fmt.Println(passed)`,
       },
     },
     range: {
-      code: 'ok := 3 <= x && x <= 9',
+      code: 'ok := 3 <= x && x <= 7',
       rows: {
-        both: { code: '3 <= x && x <= 9', look: '&&' },
+        both: { code: '3 <= x && x <= 7', look: '&&' },
         chain: { none: true, instead: 'Does not compile. Write both questions, joined with &&.' },
         equal: { code: 'x == 9', look: '==' },
       },

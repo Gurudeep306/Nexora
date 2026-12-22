@@ -74,10 +74,10 @@ export const questions: Question[] = [
     kind: 'mcq',
     difficulty: 'medium',
     title: 'Outside the range',
-    prompt: 'Which one asks whether x is **outside** 3 to 9?',
-    options: ['x < 3 **and** x > 9', 'x < 3 **or** x > 9', 'x <= 3 **or** x >= 9', 'x > 3 **or** x < 9'],
+    prompt: 'Which one asks whether x is **outside** 3 to 7?',
+    options: ['x < 3 **and** x > 7', 'x < 3 **or** x > 7', 'x <= 3 **or** x >= 7', 'x > 3 **or** x < 7'],
     answer: 1,
-    explain: 'No number is below 3 and above 9 at once, so "and" is never true. One of the two is enough: "or".',
+    explain: 'No number is below 3 and above 7 at once, so "and" is never true. One of the two is enough: "or".',
   },
 
   /* ── And, or, not ── */

@@ -28,7 +28,7 @@ export const question: Algorithm = {
   id: 'pl-cond-question',
   title: 'A question becomes a value',
   blurb: 'A comparison is a question. Its answer is a value, stored like any other.',
-  legend: { active: 'being worked out', found: 'true', removed: 'false' },
+  legend: { active: 'this step', done: 'worked out' },
   inputs: [{ name: 'marks', label: 'marks', type: 'number', default: '72', min: 0, max: 100 }],
   random: () => ({ marks: String(pick([72, 40, 39, 12, 95])) }),
   code: {},
@@ -37,31 +37,20 @@ export const question: Algorithm = {
     const marks = num(inp.marks, 72, 0, 100)
     const passed = marks >= 40
     return trace((t) => {
-      const g = t.graph(
-        'q',
-        [
-          { id: 'marks', label: String(marks), x: 50, y: 12 },
-          { id: 'ask', label: 'marks >= 40', x: 50, y: 50 },
-          { id: 'passed', label: '?', x: 50, y: 88 },
-        ],
-        [
-          { from: 'marks', to: 'ask' },
-          { from: 'ask', to: 'passed' },
-        ],
-        { label: 'marks, the question, and its answer', directed: true },
-      )
-      g.role('marks', 'active')
-      t.step('start', `marks is ${marks}.`, { marks })
+      const g = t.grid('q', [['marks >= 40'], [''], ['']], { label: 'How the question shrinks to an answer', rowLabels: ['asked', 'filled in', 'answer'] })
+      g.role(0, 0, 'active')
+      t.step('start', `marks is ${marks}. The question asks about marks.`, { marks })
       g.clear()
-      g.role('ask', 'active')
-      t.step('ask', `The question: is ${marks} at least 40?`, { marks })
+      g.role(0, 0, 'done')
+      g.set(1, 0, `${marks} >= 40`)
+      g.role(1, 0, 'active')
+      t.step('ask', `Put the value in: is ${marks} at least 40?`, { marks })
       g.clear()
-      g.role('ask', passed ? 'found' : 'removed')
-      t.step('answer', `${passed ? 'Yes' : 'No'}. The whole question turns into one value: ${w.bool(passed)}.`, { marks })
-      g.clear()
-      const box = g.nodes.find((n) => n.id === 'passed')
-      if (box) box.label = w.bool(passed)
-      g.role('passed', passed ? 'found' : 'removed')
+      g.role(0, 0, 'done')
+      g.role(1, 0, 'done')
+      g.set(2, 0, w.bool(passed))
+      g.role(2, 0, 'active')
+      t.step('answer', `${passed ? 'Yes' : 'No'}. The whole question is now one value: ${w.bool(passed)}.`, { marks })
       t.step('store', `passed keeps the answer, ${w.bool(passed)}, not the question. If marks changes later, passed does not.`, { marks, passed: w.bool(passed) })
     })
   },
@@ -71,35 +60,35 @@ export const question: Algorithm = {
 
 export const range: Algorithm = {
   id: 'pl-cond-range',
-  title: 'Is x from 3 to 9?',
+  title: 'Is x from 3 to 7?',
   blurb: 'A range needs two questions, one for each end. Only numbers that pass both are inside.',
-  legend: { found: 'inside so far', dim: 'ruled out', active: 'x' },
-  inputs: [{ name: 'x', label: 'x', type: 'number', default: '9', min: 0, max: 12 }],
-  random: () => ({ x: String(pick([2, 3, 6, 9, 10])) }),
+  legend: { active: 'x', dim: 'ruled out' },
+  inputs: [{ name: 'x', label: 'x', type: 'number', default: '7', min: 0, max: 9 }],
+  random: () => ({ x: String(pick([2, 3, 5, 7, 8])) }),
   code: {},
   run: (inp, lang) => {
     const w = words(lang)
-    const x = num(inp.x, 9, 0, 12)
+    const x = num(inp.x, 7, 0, 9)
     return trace((t) => {
-      const a = t.array('line', Array.from({ length: 13 }, (_, i) => i), { label: 'The numbers 0 to 12', dense: true })
+      const a = t.array('line', Array.from({ length: 10 }, (_, i) => i), { label: 'The numbers 0 to 9', dense: true })
       a.ptr('x', x)
       const paint = (inside: (i: number) => boolean) => {
         a.clear()
-        for (let i = 0; i <= 12; i++) a.role(i, inside(i) ? 'found' : 'dim')
+        for (let i = 0; i <= 9; i++) a.role(i, i === x ? 'active' : inside(i) ? null : 'dim')
       }
-      t.step('start', `x is ${x}. Is it from 3 to 9, both ends included?`, { x })
+      t.step('start', `x is ${x}. Is it from 3 to 7, both ends included?`, { x })
       const low = 3 <= x
       paint((i) => i >= 3)
       t.step('low', `First question, 3 <= x: everything from 3 up passes. x is ${low ? 'in' : 'out'}.`, { x, '3 <= x': w.bool(low) })
-      const high = x <= 9
+      const high = x <= 7
       if (!low) {
         t.step('high', `The first answer is ${w.bool(false)}, so x is outside already. The second question can't change that.`, { x, '3 <= x': w.bool(false), ok: w.bool(false) })
         return
       }
-      paint((i) => i <= 9)
-      t.step('high', `Second question, x <= 9: everything up to 9 passes. x is ${high ? 'in' : 'out'}.`, { x, '3 <= x': w.bool(low), 'x <= 9': w.bool(high) })
-      paint((i) => i >= 3 && i <= 9)
-      t.step('both', `${w.and} keeps what passed both: 3 to 9. So the answer for ${x} is ${w.bool(high)}.`, { x, ok: w.bool(high) })
+      paint((i) => i <= 7)
+      t.step('high', `Second question, x <= 7: everything up to 7 passes. x is ${high ? 'in' : 'out'}.`, { x, '3 <= x': w.bool(low), 'x <= 7': w.bool(high) })
+      paint((i) => i >= 3 && i <= 7)
+      t.step('both', `${w.and} keeps what passed both: 3 to 7. So the answer for ${x} is ${w.bool(high)}.`, { x, ok: w.bool(high) })
     })
   },
 }
@@ -110,7 +99,7 @@ export const leap: Algorithm = {
   id: 'pl-cond-leap',
   title: 'A leap year, worked out piece by piece',
   blurb: 'Small questions are answered first; and, or join their answers until one is left.',
-  legend: { active: 'being worked out', found: 'true', removed: 'false', dim: 'not needed' },
+  legend: { active: 'this step', done: 'worked out', dim: 'not needed' },
   inputs: [{ name: 'y', label: 'year', type: 'number', default: '1900', min: 1, max: 9999 }],
   random: () => ({ y: String(pick([1900, 2000, 2024, 2023, 2100])) }),
   code: {},
@@ -121,20 +110,21 @@ export const leap: Algorithm = {
       const T = t.tree('expr', { label: `Is ${y} a leap year?` })
       const or = T.node(w.or)
       const and = T.node(w.and)
-      const d4 = T.node('÷ 4')
-      const d100 = T.node('not ÷ 100')
-      const d400 = T.node('÷ 400')
+      const d4 = T.node('%4 = 0')
+      const d100 = T.node('%100 ≠ 0')
+      const d400 = T.node('%400 = 0')
       T.setRoot(or)
       T.setChild(or, 0, and)
       T.setChild(or, 1, d400)
       T.setChild(and, 0, d4)
       T.setChild(and, 1, d100)
       const settle = (id: string, v: boolean) => {
-        T.role(id, v ? 'found' : 'removed')
+        for (const k of Object.keys(T.roles)) if (T.roles[k] === 'active') T.role(k, 'done')
+        T.role(id, 'active')
         T.note(id, w.bool(v))
       }
       T.role(d4, 'active')
-      t.step('start', `Three small questions, joined by ${w.and} and ${w.or}. ÷ 4 asks whether 4 divides ${y} with nothing left over.`, { y })
+      t.step('start', `Three small questions, joined by ${w.and} and ${w.or}. %4 = 0 asks whether ${y} divides by 4 with nothing left over.`, { y })
       const a = y % 4 === 0
       settle(d4, a)
       t.step('d4', `${y} ${a ? 'divides' : 'does not divide'} by 4: ${w.bool(a)}.`, { y })
@@ -172,7 +162,7 @@ export const shortCircuit: Algorithm = {
   id: 'pl-cond-short',
   title: 'The side that never runs',
   blurb: 'When the left side settles the answer, the right side is skipped. A guard on the left keeps the right side safe.',
-  legend: { active: 'being worked out', found: 'true', removed: 'false', dim: 'never runs' },
+  legend: { active: 'this step', done: 'worked out', dim: 'never runs' },
   inputs: [{ name: 'x', label: 'x', type: 'number', default: '0', min: -20, max: 20 }],
   random: () => ({ x: String(pick([0, 0, 2, 4, 5, -3])) }),
   code: {},
@@ -190,7 +180,8 @@ export const shortCircuit: Algorithm = {
       T.setChild(and, 0, l)
       T.setChild(and, 1, r)
       const settle = (id: string, v: boolean) => {
-        T.role(id, v ? 'found' : 'removed')
+        for (const k of Object.keys(T.roles)) if (T.roles[k] === 'active') T.role(k, 'done')
+        T.role(id, 'active')
         T.note(id, w.bool(v))
       }
       T.role(l, 'active')
@@ -205,6 +196,7 @@ export const shortCircuit: Algorithm = {
         t.step('done', `The whole condition is ${w.bool(false)}, and the program carries on.`, { x, big: w.bool(false) })
         return
       }
+      T.role(l, 'done')
       T.role(r, 'active')
       const q = whole ? Math.trunc(10 / x) : 10 / x
       const right = q >= 2
@@ -222,7 +214,7 @@ export const deMorgan: Algorithm = {
   id: 'pl-cond-demorgan',
   title: 'Moving a not inside brackets',
   blurb: 'Two yes-or-no values have only four combinations, so trying all four proves the rule.',
-  legend: { active: 'the row being worked out', found: 'the two sides agree' },
+  legend: { compare: 'the two sides', done: 'they agree' },
   inputs: [{ name: 'law', label: 'Which: and / or', type: 'string', default: 'and' }],
   random: () => ({ law: pick(['and', 'or']) }),
   code: {},
@@ -246,14 +238,14 @@ export const deMorgan: Algorithm = {
         const right = isOr ? !a && !b : !a || !b
         g.clear()
         ;[tf(a), tf(b), tf(left), tf(right)].forEach((v, c) => g.set(i, c, v))
-        g.role(i, 2, 'found')
-        g.role(i, 3, 'found')
+        g.role(i, 2, 'compare')
+        g.role(i, 3, 'compare')
         t.step('row', `a is ${w.bool(a)}, b is ${w.bool(b)}: both sides give ${w.bool(left)}.`, { a: w.bool(a), b: w.bool(b) })
       })
       g.clear()
       for (let i = 0; i < 4; i++) {
-        g.role(i, 2, 'found')
-        g.role(i, 3, 'found')
+        g.role(i, 2, 'done')
+        g.role(i, 3, 'done')
       }
       t.step('same', `They agree in all four rows, so they are the same condition. ${isOr ? '"Not either" means "neither".' : '"Not both" means "at least one is not".'}`)
     })
@@ -298,7 +290,7 @@ const VALUES: Record<'c' | 'cpp' | 'python' | 'js' | 'java' | 'go' | 'rust', Ver
   java: [
     { v: 'true', is: true, why: 'A boolean is the only thing Java accepts.' },
     { v: '3', is: null, ask: 'count != 0', why: 'A number is refused. Ask a question about it: count != 0.' },
-    { v: '""', is: null, ask: '!name.isEmpty()', why: 'Text is refused. Ask: !name.isEmpty().' },
+    { v: '""', is: null, ask: '!s.isEmpty()', why: 'Text is refused. Ask: !s.isEmpty().' },
     { v: 'null', is: null, ask: 'name != null', why: 'null is refused. Ask: name != null.' },
   ],
   go: [
@@ -310,7 +302,7 @@ const VALUES: Record<'c' | 'cpp' | 'python' | 'js' | 'java' | 'go' | 'rust', Ver
   rust: [
     { v: 'true', is: true, why: 'A bool is the only thing Rust accepts.' },
     { v: '3', is: null, ask: 'count != 0', why: 'A number is refused. Ask a question about it: count != 0.' },
-    { v: '""', is: null, ask: '!name.is_empty()', why: 'Text is refused. Ask: !name.is_empty().' },
+    { v: '""', is: null, ask: '!s.is_empty()', why: 'Text is refused. Ask: !s.is_empty().' },
     { v: 'None', is: null, ask: 'found.is_some()', why: 'None is refused. Ask: found.is_some().' },
   ],
 }
@@ -319,7 +311,7 @@ export const truthy: Algorithm = {
   id: 'pl-cond-truthy',
   title: 'What counts as true?',
   blurb: 'Some languages turn any value into true or false. Others accept only a real true or false.',
-  legend: { found: 'true', removed: 'false', compare: 'refused by the compiler', active: 'being tried' },
+  legend: { active: 'this step', done: 'tried' },
   inputs: [],
   code: {},
   run: (_, lang = 'python') => {
@@ -331,15 +323,14 @@ export const truthy: Algorithm = {
       t.step('start', strict ? 'Can these values be used as a condition?' : 'Every value here can be used as a condition. Which count as true?')
       list.forEach((x, i) => {
         g.clear()
-        for (let j = 0; j < i; j++) if (list[j].is !== null) g.role(j, 1, list[j].is ? 'found' : 'removed')
+        for (let j = 0; j < i; j++) g.role(j, 1, 'done')
         g.set(i, 1, x.is === null ? 'refused' : w.bool(x.is))
-        g.role(i, 1, x.is === null ? 'compare' : x.is ? 'found' : 'removed')
+        g.role(i, 1, 'active')
         t.step('test', x.why, { value: x.v })
       })
       g.clear()
       list.forEach((x, i) => {
         if (x.ask) g.set(i, 1, x.ask)
-        else g.role(i, 1, x.is ? 'found' : 'removed')
       })
       t.step('done', strict ? 'So write the question out. The reader sees what you meant, and the compiler checks it.' : 'Zero and "nothing" are false, the rest is true. When in doubt, write the question out.')
     })

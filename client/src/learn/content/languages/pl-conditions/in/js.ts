@@ -11,7 +11,7 @@ const passed = marks >= 40;     // @ask,answer,store
 `,
     'pl-cond-range': prog`
 const ok = 3 <= x               // @start,low
-        && x <= 9;              // @high,both
+        && x <= 7;              // @high,both
 `,
     'pl-cond-leap': prog`
 const leap = (y % 4 === 0       // @start,d4
@@ -32,7 +32,7 @@ const truth = Boolean(value);   // @start,test,done
   },
   syntax: {
     store: [['const', 'makes a name that stays as it is'], ' ', ['passed', 'the name for the answer'], ' ', ['=', 'stores what is on its right'], ' ', ['marks >= 40', 'a question; its answer is true or false'], ';'],
-    range: [['3 <= x', 'first question: is x at least 3?'], ' ', ['&&', 'and: both answers must be true'], ' ', ['x <= 9', 'second question: is x at most 9?']],
+    range: [['3 <= x', 'first question: is x at least 3?'], ' ', ['&&', 'and: both answers must be true'], ' ', ['x <= 7', 'second question: is x at most 7?']],
     logic: ['(', ['sat || sun', 'or: true when at least one is'], ') ', ['&&', 'and: true when both sides are'], ' ', ['!exam', 'not: turns true into false, false into true']],
     guard: [['x !== 0', 'the guard, always checked first'], ' ', ['&&', 'stops here when the guard is false'], ' ', ['10 / x >= 2', 'runs only when the guard is true']],
     empty: ['const typed = ', ['name', 'the text to test'], ' ', ['!==', 'is different from, types not converted'], ' ', ['""', 'text with nothing in it'], ';'],
@@ -48,10 +48,10 @@ console.log(passed);`,
       },
     },
     range: {
-      code: 'const ok = 3 <= x && x <= 9;',
+      code: 'const ok = 3 <= x && x <= 7;',
       rows: {
-        both: { code: '3 <= x && x <= 9', look: '&&' },
-        chain: { code: '3 <= x <= 9', look: 'chain', means: 'always', note: 'Runs, but is always true: it compares true or false with 9.' },
+        both: { code: '3 <= x && x <= 7', look: '&&' },
+        chain: { code: '3 <= x <= 7', look: 'chain', means: 'always', note: 'Runs, but is always true: it compares true or false with 7.' },
         equal: { code: 'x === 9', look: '===', note: '== converts first, so "9" == 9 is true.' },
       },
     },
