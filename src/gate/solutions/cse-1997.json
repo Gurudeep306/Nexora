@@ -3963,6 +3963,7 @@
         "value": "For $L^P$: in the DFA for $L$, make final every state from which some final state is reachable. For $L^R$: reverse all transitions, make the old start state the only final state, and add a new start state with ε-moves to the old final states (an NFA, hence convertible to a DFA).",
         "matchesKey": true
       },
+      "shortcut": "Write two edits of the DFA. $L^P$: accept in every state from which an accepting state can be reached. $L^R$: turn all arrows round, accept in the old start, and begin with ε moves into the old accepting states.\n\n- **Works when:** you start from a complete DFA of $L$.\n- **Fails when:** you make **all** states accepting for $L^P$. The dead state must stay out: for $L = \\{ab\\}$ you would get $\\Sigma^*$ in place of $\\{\\varepsilon, a, ab\\}$.",
       "pitfalls": [
         "Making every state final for $L^P$ — dead states must stay non-final.",
         "Reversing edges of a DFA gives an NFA in general; you must invoke subset construction (or NFA acceptance) to finish."

@@ -1567,6 +1567,7 @@
           "reason": "$\\{\\varepsilon\\}$ and $\\{wa\\}$ split strings by last symbol, but $a$ and $aa$ (both ending in $a$) are distinguishable."
         }
       ],
+      "shortcut": "Two variables, and one rule for each letter: at most 2 classes, so D is out. ε and b both lead to $S$, so they share a class: B is out. ε is accepted and ab is not, so C is out. **A**.\n\n- **Works when:** each variable has exactly one rule for each letter. Then the grammar is a DFA.\n- **Fails when:** a variable has two rules for one letter. $S \\to aS \\mid bS \\mid aA$ is an NFA, and there can be more classes than variables.",
       "verification": "$\\varepsilon, b, aa \\in L$; $a, ab, ba \\notin L$, consistent with even parity of $a$."
     },
     "it-2006-cs-30": {
@@ -1615,6 +1616,7 @@
           "reason": "True: every finite language is regular."
         }
       ],
+      "shortcut": "Answer “has a” claims with the extreme sets. $\\Sigma^*$ is a regular superset and $\\varnothing$ a regular subset of everything, so A and B are true. D is about finite sets, true. That leaves **C**.\n\n- **Works when:** the claim only asks that some subset or superset exists.\n- **Fails when:** it asks for an **infinite** regular subset. $\\{a^{n^2}\\}$ has none: in every infinite subset the gaps still grow for ever.",
       "verification": "Regularity is not closed under taking subsets; it is closed under complement, union and intersection."
     },
     "it-2006-cs-31": {
@@ -5213,6 +5215,7 @@
           "reason": "prefix and suffix are always regular."
         }
       ],
+      "shortcut": "Mark who must **remember** and who only **guesses**. II, III and IV guess a missing beginning or end. Only I must check a second copy of $w$: **B**.\n\n- **Works when:** the missing part is at the beginning or at the end.\n- **Fails when:** the middle is missing and the lengths are linked: $\\{uw : \\exists v,\\ |u| = |v| = |w|,\\ uvw \\in L\\}$. From $L = a^*bc^*$ you get $a^nc^n$ among the strings over $a^*c^*$: not regular.",
       "pitfalls": [
         "half(L) \"looks\" like it needs counting, but the set $S_k$ evolves deterministically over a finite set of subsets."
       ],
@@ -5263,6 +5266,7 @@
           "reason": "$\\{a^nb^n\\}$ is not regular, so it is not a valid choice of a regular L."
         }
       ],
+      "shortcut": "Strike what cannot need memory. D is not regular, so it may not be used. B is finite, so its repetitions are finite. C gives $(abab)^*$. Only **A** is left.\n\n- **Works when:** you need a regular $L$ for which $\\{ww\\}$ is hard.\n- **Fails when:** you think that every simple expression is harmless like $(ab)^*$. $a^*b$ is just as short, but $\\{a^nba^nb\\}$ is not regular.",
       "pitfalls": [
         "$repeat(L) \\neq L\\cdot L$: both halves must be the same string."
       ],

@@ -3424,6 +3424,7 @@
           "reason": "Misses I, which is $a^*(bb)^*$."
         }
       ],
+      "shortcut": "Underline what is linked. I: $n$ and $m$ are separate. II and III: a condition joins $n$ and $m$. IV: nothing is counted. So **A**, I and IV.\n\n- **Works when:** the condition compares the counts themselves, by $=$, $\\ne$ or $<$.\n- **Fails when:** it links only remainders. $a^nb^m$ with $n \\equiv m \\pmod 2$ is regular, although $n$ and $m$ stand in one condition.",
       "pitfalls": [
         "Assuming \"$n\\ne m$\" is easy because it is a negation — non-regularity follows by closure."
       ],

@@ -550,7 +550,7 @@ class Compiler {
       const row = attrs.view === "row";
       if (row && (!attrs.title || !attrs.level || !attrs.adds || !steps.length)) this.err(n, ':::example view="row" needs title, level, adds="what is new here" and steps');
       // A folded example may end with the figure that shows its answer.
-      const FIGURES = ["machine", "viz"];
+      const FIGURES = ["machine", "pattern", "viz"];
       const ending = answers.length ? c.slice(c.indexOf(answers[0]) + 1) : [];
       if (ending.length && !(row && ending.length === 1 && FIGURES.includes(ending[0].name))) this.err(n, row ? "after its :::answer, a folded :::example takes one figure and nothing else" : ":::answer must be the last thing in its :::example");
       const firstStep = c.findIndex((x) => x.t === "block" && x.name === "step");

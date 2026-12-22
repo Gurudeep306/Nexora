@@ -867,6 +867,7 @@
           "reason": "Suffix closure of a regular language is regular."
         }
       ],
+      "shortcut": "Look for the option that uses **the same** string twice. In B, $w$ comes back as $w^R$. In A, $x$ and $y$ are chosen separately, so nothing must match. C and D only cut something off. So **B**.\n\n- **Works when:** the alphabet has two symbols and $L$ can be infinite.\n- **Fails when:** the alphabet is only $\\{a\\}$. Then $ww^R$ just doubles a length, and the result is regular for every regular $L$.",
       "pitfalls": [
         "Confusing $L\\cdot L^R$ (independent $x$, $y$) with $\\{ww^R\\}$ (same $w$ mirrored)."
       ],
@@ -1276,6 +1277,7 @@
           "reason": "Every string of length $\\ge 24$ can be pumped with $y = a^3$ or $y = b^{12}$."
         }
       ],
+      "shortcut": "If $p$ works, every larger number works too. So a single answer must be the largest option: **D**, 24. Check: the b’s need $\\max(11, 12) = 12$, and $24 \\ge 12$.\n\n- **Works when:** the question asks which one **can** be a pumping length.\n- **Fails when:** it asks for the **minimum** pumping length. That is 12, not the largest option.",
       "pitfalls": [
         "Picking the smallest number that works for the a-part (3) and forgetting that b^10 must also be pumpable when p ≤ 10."
       ],

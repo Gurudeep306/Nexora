@@ -482,6 +482,7 @@
           "reason": "Correct: equals $aa^*bb^*$."
         }
       ],
+      "shortcut": "Three options compare the two counts: “equal”, the same $n$, “more than”. D has two separate letters $m$ and $n$. So **D**.\n\n- **Works when:** neither count has a limit.\n- **Fails when:** one count is limited. “At most 5 b’s, and more a’s than b’s” compares too, but the machine counts only up to 6: regular.",
       "verification": "A 3-state DFA (read a+, then b+) accepts D.",
       "answer": {
         "value": "D",

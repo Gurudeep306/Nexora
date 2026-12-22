@@ -42,6 +42,11 @@ symbols; the reader can also type one. Then either a `scene` or a `task`:
 | `survive` | | a language that passes the lemma and is not regular |
 | `bins` | `language`: even-a, ends-ab, length-3 | Myhill–Nerode classes, one string at a time |
 | `grid` | `language`: anbn, a-at-least-b, same-mod-3 | strings against endings |
+| `endless` | `loop`: useful, lost, unreachable | finite or infinite: is there a loop an accepted string can use? |
+| `sieve` | `hard`: equal, unequal, double | a mixed-up language cut with a regular one |
+| `mix` | `op`: union, intersection, product, star | non-regular parts, a regular result |
+| `tiles` | `lengths`: "3,5", "4,7", "4,6", "6,9", "6,10,15" | which lengths the star of a one-letter language reaches |
+| `letters` | `op`: image, preimage, quotient | the machine edits for h(L), h⁻¹(L) and L / R |
 
 | `task` | Fields | The reader |
 |---|---|---|

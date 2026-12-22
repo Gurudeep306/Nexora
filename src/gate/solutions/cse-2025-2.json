@@ -5368,7 +5368,7 @@
           "reason": "The condition $\\#_a = \\#_b$ is unbounded; the mod-7 restriction does not make it finite-state."
         }
       ],
-      "shortcut": "Bounded counting (mod $k$) is regular; comparing two unbounded counts ($\\#_a = \\#_b$, $a^nb^n$) is not — even when intersected with a regular condition.",
+      "shortcut": "Search each option for two **free** counts that must agree. A: none. C: only remainders. B: no c is allowed, so $m = n$. D: $\\#_a = \\#_b$. So **A and C**.\n\n- **Works when:** the counts that are compared have no limit.\n- **Fails when:** an equality comes together with a limit. “$\\#_a(w) = \\#_b(w)$ and $\\#_a(w) \\le 7$” is a finite set, so it is regular.",
       "pitfalls": [
         "Thinking the regular intersection in (B) or the mod condition in (D) \"tames\" the language.",
         "Confusing (C) with (D): (C) never compares $a$ with $b$."

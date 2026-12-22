@@ -22,7 +22,7 @@ problem category. `content/gate-notes/_checks/toc/outline_pyq_assignment.py` fai
 | 2 | Deterministic finite automata | `02-finite-automata` | Benchmark | 2 | 17 | 33 | 10 |
 | 3 | Nondeterminism and the smallest DFA | `03-nfa-and-minimisation` | Part A | 6 | 26 | 34 | 8 |
 | 4 | Regular expressions | `04-regular-expressions` | Part B | 4 | 14 | 40 | 10 |
-| 5 | Regular or not? | `05-regular-or-not` | Part C | 4 | 15 | 35 | 9 |
+| 5 | Regular or not? | `05-regular-or-not` | Part C | 5 | 20 | 35 | 9 |
 | 6 | Context-free grammars | `06-context-free-grammars` | Part D | 4 | 15 | 36 | 10 |
 | 7 | Pushdown automata | `07-pushdown-automata` | Part E | 4 | 17 | 29 | 5 |
 | 8 | Context-free or not? | `08-context-free-or-not` | Part F | 3 | 11 | 33 | 14 |
@@ -322,6 +322,7 @@ lesson 5; `cse-2001-b-59-a`, `cse-2002-a-30`, `cse-2005-cs-63`, `cse-2009-cs-27`
 | Prove a language is not regular | You pick the string, the opponent cuts x y z, y repeats and the counts break; every legal cut is tried | — |
 | Smallest value that works as a pumping length | For a union of two unary loops, a candidate length is tested with the longest string that cannot be pumped | **`cse-2019-cs-15`** |
 | What satisfying the lemma does not prove | A non-regular language survives every round of the game | `it-2005-cs-40` |
+| Empty, finite or infinite? | Useless states are crossed out; a loop that is left means infinite, so a length from n to 2n − 1 is accepted | — |
 
 ### toc-05-04-myhill-nerode · Myhill–Nerode: states are classes of strings
 
@@ -336,6 +337,22 @@ lesson 5; `cse-2001-b-59-a`, `cse-2002-a-30`, `cse-2005-cs-63`, `cse-2009-cs-27`
 |---|---|---|
 | Name the equivalence classes | Strings drop into bins; a test ending separates two strings, and a new bin opens | `it-2006-cs-29` |
 | Prove non-regularity with infinitely many classes | ε, a, aa, aaa… each get their own bin because bⁿ separates them | — |
+
+### toc-05-05-regular-shortcuts · Shortcuts: simplify, combine, rename
+
+- Scope: GATE
+- Goal: Turn a language that looks new into a known one with a single extra step.
+- Needs first: closure-regular, is-it-regular
+- `pyq_topics`: toc/regular
+- Traps: A regular result proves nothing about the parts; never reason backwards from h(L).
+- PYQs: 0
+
+| Category | The animation | PYQs |
+|---|---|---|
+| Make it simpler first | A regular sieve lets one shape through; what falls through is aⁿbⁿ | — |
+| Two non-regular languages can give a regular one | Two hard languages side by side; their union, intersection, product or star fills up to an easy one | — |
+| The star of one letter | Sums of block lengths light up on a line until no gap is left; the tail and loop of the DFA are read off | — |
+| Replace letters, cut off endings | The machine is edited: arrows become paths, arrows are redrawn, accepting states change | — |
 
 ## Chapter 6: Context-free grammars
 

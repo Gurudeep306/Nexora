@@ -1,0 +1,91 @@
+{
+  "title": "The prefixes of abb",
+  "hint": "Each state is named after the shortest string that leads to it.",
+  "tabs": [
+    "run"
+  ],
+  "tries": [
+    "ab",
+    "abb",
+    "ba",
+    "abba"
+  ],
+  "machine": {
+    "alphabet": [
+      "a",
+      "b"
+    ],
+    "start": "e",
+    "accept": [
+      "e",
+      "a",
+      "ab",
+      "abb"
+    ],
+    "states": [
+      {
+        "id": "e",
+        "label": "ε",
+        "at": [
+          0,
+          0
+        ]
+      },
+      {
+        "id": "a",
+        "label": "a",
+        "at": [
+          0,
+          1.4
+        ]
+      },
+      {
+        "id": "b",
+        "label": "dead",
+        "dead": true,
+        "at": [
+          1.5,
+          0
+        ]
+      },
+      {
+        "id": "ab",
+        "label": "ab",
+        "at": [
+          1.5,
+          1.4
+        ]
+      },
+      {
+        "id": "abb",
+        "label": "abb",
+        "at": [
+          3,
+          0
+        ]
+      }
+    ],
+    "delta": {
+      "e": {
+        "a": "a",
+        "b": "b"
+      },
+      "a": {
+        "a": "b",
+        "b": "ab"
+      },
+      "b": {
+        "a": "b",
+        "b": "b"
+      },
+      "ab": {
+        "a": "b",
+        "b": "abb"
+      },
+      "abb": {
+        "a": "b",
+        "b": "b"
+      }
+    }
+  }
+}

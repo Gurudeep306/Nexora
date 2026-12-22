@@ -470,6 +470,7 @@
           "reason": "Regular languages are closed only under **finite** union; $\\bigcup_n\\{a^nb^n\\}$ is non-regular."
         }
       ],
+      "shortcut": "Find the option in which “finite” describes the **result**. In B the subset itself is finite, and a finite set is always regular: **B**.\n\n- **Works when:** the set you judge is the finite one.\n- **Fails when:** “finite” describes only the pieces, as in D. $\\{a^nb^n\\}$ is an infinite union of finite sets and is not regular.",
       "pitfalls": [
         "Closure under union is for finitely many sets only."
       ],
@@ -1714,6 +1715,7 @@
           "reason": "Reverse of B's language, so also not regular."
         }
       ],
+      "shortcut": "See where $x$ stands. Only in C is it **between** $w$ and $w^R$, where it can swallow all but one letter at each end. **C**. In B and D the pair must match in full, and A has no $x$.\n\n- **Works when:** the second copy is reversed, so that one letter at each end is enough.\n- **Fails when:** it is not reversed. In $\\{wxw\\}$ the $x$ is also in the middle, but the language is not regular.",
       "pitfalls": [
         "Assuming B is regular by taking only $|w|=1$ — that gives a subset, not the whole language; longer $w$ adds strings like $0110\\,1$ that do not start with $00$ or $11$."
       ],

@@ -1230,6 +1230,7 @@
           "reason": "Correct: both statements have counterexamples."
         }
       ],
+      "shortcut": "Two plug-ins finish it. $L_1 = \\Sigma^*$, $L_2 = \\{a^nb^n\\}$ breaks I. The single strings $\\{ab\\}, \\{aabb\\}, \\ldots$ break II. So **D**.\n\n- **Works when:** the statement says “must” or “closed”, so that one counterexample is enough.\n- **Fails when:** $L_1$ is known to be **finite**. Then $L_1 \\cup L_2$ differs from $L_2$ in finitely many strings, and a regular union does make $L_2$ regular.",
       "verification": "Every language is an infinite union of regular singletons, so if II were true, every language would be regular."
     },
     "cse-2020-cs-9": {
