@@ -8,7 +8,7 @@
  "view": "stack",
  "picks": [
   {
-   "says": "the half that guessed i ≠ j",
+   "says": "aⁱbʲcᵏ with i ≠ j, one half of the task",
    "tries": [
     "abbc",
     "aabc",
