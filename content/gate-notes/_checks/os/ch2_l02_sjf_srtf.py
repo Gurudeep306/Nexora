@@ -188,7 +188,8 @@ for qid, key in expected.items():
     if isinstance(key, str):
         assert got == key, (qid, got, key)
     else:
-        assert abs(float(got) - key) < 1e-9, (qid, got, key)
+        lo, hi = (got.split(" to ") * 2)[:2] if isinstance(got, str) else (got, got)  # official keys may be a range
+        assert float(lo) - 1e-9 <= key <= float(hi) + 1e-9, (qid, got, key)
 assert "x ≤ 3" in bank["cse-1998-b-76-a"]["answer"] and "x > 6" in bank["cse-1998-b-76-a"]["answer"]
 lesson = (CONTENT / "02-cpu-scheduling" / "02-sjf-srtf.md").read_text()
 assert all(f':::pyq{{id="{qid}"' in lesson for qid in list(expected) + ["cse-1998-b-76-a"])

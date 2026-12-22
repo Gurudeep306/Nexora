@@ -10,12 +10,20 @@
       ],
       "steps": [
         {
-          "title": "Noun type",
-          "body": "\"Paper\" in the sense of writing material is **uncountable**, so \"a few\" (countable plural only) is ruled out."
+          "title": "What kind of noun?",
+          "body": "\"Paper\" to write on cannot be counted. So \"a few\" is wrong."
         },
         {
-          "title": "Question form",
-          "body": "In questions and negatives the standard determiner is **any**: \"Didn't you buy *any paper*…?\" \"Much\" is grammatical but awkward in this affirmative-expectation question, and \"no\" creates a double negative with \"didn't\"."
+          "title": "Questions with not",
+          "body": "\"Didn't you buy ...?\" takes **any**."
+        },
+        {
+          "title": "The others",
+          "body": "\"no paper\" would be a second negative. \"much paper\" does not fit this simple question."
+        },
+        {
+          "title": "Answer",
+          "body": "any paper: option (A)."
         }
       ],
       "answer": {
@@ -61,11 +69,15 @@
       "steps": [
         {
           "title": "Meaning of the sentence",
-          "body": "\"Enjoyed herself immensely\" = had a *very good* time."
+          "body": "\"Enjoyed herself immensely\" means she had a very good time."
         },
         {
-          "title": "Match the adjective",
-          "body": "*Terrific* means excellent/wonderful. *Terrible*, *horrible* and *terrifying* are all negative."
+          "title": "Compare the look-alike words",
+          "body": "*Terrific* means excellent. *Terrible* and *horrible* mean very bad, and *terrifying* means causing great fear."
+        },
+        {
+          "title": "Answer",
+          "body": "Only \"a terrific time\" is positive: option (C)."
         }
       ],
       "answer": {
@@ -163,12 +175,20 @@
       ],
       "steps": [
         {
+          "title": "What is needed",
+          "body": "The stairs must rise $9$ feet, so we need the **height** of each step."
+        },
+        {
           "title": "Statement I",
-          "body": "Steps $= \\dfrac{9}{3/4} = 9 \\times \\dfrac{4}{3} = 12$. Sufficient on its own."
+          "body": "Steps of $\\frac34$ foot give $9 \\div \\frac34 = 12$ steps. This is enough alone."
         },
         {
           "title": "Statement II",
-          "body": "The width (tread) of a step says nothing about how many steps cover a 9-foot rise. Not sufficient."
+          "body": "The width of a step tells how far the stairs go forward, not how high. It does not help."
+        },
+        {
+          "title": "Answer",
+          "body": "Statement I alone is sufficient: option (A)."
         }
       ],
       "answer": {
@@ -213,12 +233,16 @@
       ],
       "steps": [
         {
-          "title": "Meanings",
-          "body": "- *Acquiescence* = reluctant acceptance → submission ✓\n- *Wheedle* = coax/persuade by flattery; *roundabout* = indirect ✗\n- *Flippancy* = lack of seriousness → lightness ✓\n- *Profligate* = recklessly wasteful → extravagant ✓"
+          "title": "Check the pairs",
+          "body": "*Acquiescence* means giving in: submission fits. *Flippancy* means not being serious: lightness fits. *Profligate* means wasting money: extravagant fits."
         },
         {
-          "title": "Conclusion",
-          "body": "Only \"Wheedle – Roundabout\" is not a synonym pair."
+          "title": "The wrong pair",
+          "body": "To *wheedle* is to get something by flattery. *Roundabout* means not direct. They are not the same."
+        },
+        {
+          "title": "Answer",
+          "body": "Option (B)."
         }
       ],
       "answer": {
@@ -317,12 +341,16 @@
       ],
       "steps": [
         {
-          "title": "Idiom meaning",
-          "body": "To *take to one's heels* is to run away as fast as possible."
+          "title": "Meaning of the idiom",
+          "body": "\"To take to one's heels\" means to run away fast."
         },
         {
-          "title": "Match the option",
-          "body": "Running away from the police = fleeing = **took to flight**. The context (snatchers, police arriving) confirms it."
+          "title": "Use the context",
+          "body": "Chain snatchers run when the police arrive, so the meaning fits."
+        },
+        {
+          "title": "Match",
+          "body": "\"Took to flight\" also means ran away: option (C). Here *flight* comes from *flee*, not from *fly*."
         }
       ],
       "answer": {
@@ -364,12 +392,24 @@
       ],
       "steps": [
         {
-          "title": "Problem to solve",
-          "body": "The lakes hold less water, so the available supply must be stretched: a valid action should reduce consumption in a practical and fair way."
+          "title": "What a good action does",
+          "body": "It fits the problem (less water) and is reasonable."
         },
         {
-          "title": "Evaluate each",
-          "body": "- **I** Partial cut in supply: practical rationing of a reduced resource → follows.\n- **II** Appeal for minimal use: reasonable demand-side measure → follows.\n- **III** Banning supply to lower areas only: extreme and discriminatory; does not fairly address the shortage → does not follow."
+          "title": "Action I",
+          "body": "Giving out a little less water saves some. It follows."
+        },
+        {
+          "title": "Action II",
+          "body": "Asking everybody to save water. It follows."
+        },
+        {
+          "title": "III",
+          "body": "Cutting off only the lower areas completely is unfair and too hard. It does not follow."
+        },
+        {
+          "title": "Answer",
+          "body": "I and II: option (A)."
         }
       ],
       "answer": {
@@ -501,12 +541,24 @@
       ],
       "steps": [
         {
-          "title": "Classify",
-          "body": "- P Condition coverage → code-structure criterion → **(iii) white-box**\n- Q Equivalence class partitioning → based on input specification → **(i) black-box**\n- R Volume testing → behaviour under large data volumes → **(iv) performance**\n- S Alpha testing → whole system tested by users at developer's site → **(ii) system testing**"
+          "title": "P. Condition coverage",
+          "body": "We look at the conditions **in the code**: white-box testing, iii."
         },
         {
-          "title": "Match",
-          "body": "P-iii, Q-i, R-iv, S-ii."
+          "title": "Q. Equivalence class partitioning",
+          "body": "We divide the **inputs** into groups and do not look at the code: black-box testing, i."
+        },
+        {
+          "title": "R. Volume testing",
+          "body": "A great amount of data: performance testing, iv."
+        },
+        {
+          "title": "S. Alpha testing",
+          "body": "The finished system is tested at the developer's place: system testing, ii."
+        },
+        {
+          "title": "Answer",
+          "body": "Option (C)."
         }
       ],
       "answer": {
@@ -548,12 +600,20 @@
       ],
       "steps": [
         {
-          "title": "Worst-case split",
-          "body": "When the pivot is the smallest or largest element (e.g. sorted input with first-element pivot), the partition yields subproblems of size $n-1$ and $1$, after $cn$ partitioning work."
+          "title": "Worst case",
+          "body": "The pivot is always the smallest or the largest element, for example in a sorted list with the first element as pivot."
         },
         {
-          "title": "Recurrence",
-          "body": "$$T(n) = T(n-1) + T(1) + cn \\Rightarrow T(n) = \\Theta(n^2)$$"
+          "title": "Sizes",
+          "body": "One side has about $n - 1$ elements and the other almost nothing: $T(n - 1) + T(1)$."
+        },
+        {
+          "title": "Partitioning",
+          "body": "Every element is compared with the pivot: $cn$."
+        },
+        {
+          "title": "Answer",
+          "body": "$T(n) = T(n - 1) + T(1) + cn$, option (B). It gives $\\Theta(n^2)$. Option (A) is the best case."
         }
       ],
       "answer": {
@@ -759,12 +819,24 @@
       ],
       "steps": [
         {
-          "title": "Classify",
-          "body": "- P Prim's MST → **greedy** (ii)\n- Q Floyd–Warshall → **dynamic programming** over intermediate vertices (iii)\n- R Mergesort → **divide and conquer** (iv)\n- S Hamiltonian circuit → **backtracking** search (i)"
+          "title": "Prim",
+          "body": "It always takes the cheapest edge now: greedy, P–ii."
         },
         {
-          "title": "Match",
-          "body": "P-ii, Q-iii, R-iv, S-i — each paradigm used exactly once, which is option C."
+          "title": "Floyd-Warshall",
+          "body": "It builds the answer from smaller tables: dynamic programming, Q–iii."
+        },
+        {
+          "title": "Mergesort",
+          "body": "It splits the list and joins the sorted halves: divide and conquer, R–iv."
+        },
+        {
+          "title": "Hamiltonian circuit",
+          "body": "It tries a way and goes back if it fails: backtracking, S–i."
+        },
+        {
+          "title": "Answer",
+          "body": "Option (C)."
         }
       ],
       "answer": {
@@ -807,12 +879,20 @@
       ],
       "steps": [
         {
-          "title": "What SELECT does",
-          "body": "`SELECT a, b FROM r` picks attributes — relational-algebra **projection** $\\pi_{a,b}(r)$. Row filtering (selection $\\sigma$) is done by `WHERE`."
+          "title": "What SELECT chooses",
+          "body": "In `SELECT a, b FROM r` it names **columns**. That is projection."
+        },
+        {
+          "title": "What about rows?",
+          "body": "They are chosen by WHERE. That is the selection of relational algebra. The names are easy to mix up."
         },
         {
           "title": "Duplicates",
-          "body": "Relational algebra works on sets and removes duplicates; SQL works on bags and retains them unless `SELECT DISTINCT` is written."
+          "body": "Relational algebra works with sets, so equal rows appear once. SQL keeps them, unless we write DISTINCT."
+        },
+        {
+          "title": "Answer",
+          "body": "Option (D)."
         }
       ],
       "answer": {
@@ -847,54 +927,62 @@
       "verification": "`SELECT DISTINCT` is the exact equivalent of $\\pi$, confirming plain SELECT keeps duplicates."
     },
     "cse-2015-1-cs-8": {
-      "approach": "In a three-address format each address field is a general operand specifier: it may name a memory location or a register, and an accumulator is just one register that can be designated.",
+      "approach": "An address field exists to **name** an operand. So ask which of S1, S2, S3 is something that has to be named; an *implied* operand, by definition, is not.",
       "concepts": [
         "Instruction formats",
         "Addressing modes"
       ],
       "steps": [
         {
-          "title": "Memory and register",
-          "body": "Three-address instructions like `ADD R1, A, B` or `ADD X, Y, Z` use fields that point to memory operands (S1) or processor registers (S2)."
+          "title": "What a three-address instruction holds",
+          "body": "It has an opcode and three address fields: two sources and one destination. Example: `ADD R1, R2, X` means $R1 \\leftarrow R2 + M[X]$."
         },
         {
-          "title": "Accumulator",
-          "body": "An accumulator is a processor register; a field can designate it as the source/destination, so S3 is also possible. GATE's official key accepts all three."
+          "title": "S1 and S2 can be named",
+          "body": "A field can hold a memory address (`X` above), so it can specify a **memory operand** (S1). It can hold a register number (`R1`, `R2`), so it can specify a **processor register** (S2)."
+        },
+        {
+          "title": "S3 cannot",
+          "body": "An **implied** accumulator is used without being written in the instruction. That is how one-address machines work: `ADD X` means $AC \\leftarrow AC + M[X]$, and AC appears in no field. A three-address instruction names all three operands, so nothing is implied."
+        },
+        {
+          "title": "Conclusion",
+          "body": "Each field specifies either S1 or S2: option **(A)**."
         }
       ],
       "answer": {
-        "value": "All of S1, S2 and S3",
+        "value": "Either S1 or S2 — option **(A)**",
         "choice": [
-          "D"
+          "A"
         ],
         "matchesKey": true
       },
       "optionAnalysis": [
         {
           "option": "A",
-          "correct": false,
-          "reason": "Omits the accumulator possibility accepted by the official key."
+          "correct": true,
+          "reason": "A field holds a memory address or a register number."
         },
         {
           "option": "B",
           "correct": false,
-          "reason": "Omits memory operands, which three-address formats certainly allow."
+          "reason": "Leaves out memory operands and includes the implied accumulator, which no field names."
         },
         {
           "option": "C",
           "correct": false,
-          "reason": "Excludes memory operands."
+          "reason": "Leaves out memory operands and includes the implied accumulator."
         },
         {
           "option": "D",
-          "correct": true,
-          "reason": "Correct (official key): a field can specify a memory operand, a register, or the accumulator register."
+          "correct": false,
+          "reason": "S3 is wrong: an operand that is *implied* does not need an address field."
         }
       ],
       "pitfalls": [
-        "Over-reading \"implied\" — the official answer treats the accumulator as one more register a field may refer to."
+        "Treating \"implied accumulator\" as one more register you can name. The word *implied* means the opcode already fixes it, as in one-address machines."
       ],
-      "verification": "Matches the official GATE 2015 Set 1 answer key (D)."
+      "verification": "Compare formats: zero-address (stack, all operands implied), one-address (accumulator implied), two- and three-address (every operand named by a field, in memory or a register)."
     },
     "cse-2015-1-cs-9": {
       "approach": "Enumerate the interleavings of the two read–write pairs; only the order of the reads and writes of B matters.",
@@ -934,12 +1022,16 @@
       ],
       "steps": [
         {
-          "title": "Key property",
-          "body": "Inorder visits left subtree, root, right subtree; in a BST this lists the keys in increasing order. So a sequence of distinct keys is a BST inorder exactly when it is sorted."
+          "title": "Rule",
+          "body": "The inorder traversal of a binary search tree lists the keys in increasing order. And every increasing list belongs to some search tree."
         },
         {
-          "title": "Check each",
-          "body": "- I: 3, 5, 7, 8, 15, 19, 25 — increasing ✓\n- II: …12, **10**… — 10 < 12 ✗\n- III: …10, **8**… — 8 < 10 ✗\n- IV: 4, 6, 7, 9, 18, 20, 25 — increasing ✓"
+          "title": "Test",
+          "body": "I is increasing. In II, $12$ comes before $10$. In III, $10$ comes before $8$. IV is increasing."
+        },
+        {
+          "title": "Answer",
+          "body": "I and IV only: option (A)."
         }
       ],
       "answer": {
@@ -1012,11 +1104,15 @@
       "steps": [
         {
           "title": "Number of pages",
-          "body": "$\\dfrac{2^{32}}{4\\,\\text{KB}} = \\dfrac{2^{32}}{2^{12}} = 2^{20}$ entries."
+          "body": "The logical address space has $2^{32}$ bytes and a page has $4$ KB $= 2^{12}$ bytes, so there are $2^{32} / 2^{12} = 2^{20}$ pages."
         },
         {
-          "title": "Table size",
-          "body": "$2^{20} \\times 4\\,\\text{B} = 2^{22}\\,\\text{B} = 4\\,\\text{MB}$."
+          "title": "Number of entries",
+          "body": "A page table has one entry for every page: $2^{20}$ entries."
+        },
+        {
+          "title": "Size",
+          "body": "Each entry takes $4 = 2^2$ bytes: $2^{20} \\times 2^2 = 2^{22}$ bytes $= 4$ MB."
         }
       ],
       "answer": {
@@ -1313,12 +1409,24 @@
       ],
       "steps": [
         {
-          "title": "Set up the product",
-          "body": "$$\\begin{bmatrix} l_{11} & 0 \\\\ l_{21} & l_{22} \\end{bmatrix}\\begin{bmatrix} 1 & u_{12} \\\\ 0 & 1 \\end{bmatrix} = \\begin{bmatrix} l_{11} & l_{11}u_{12} \\\\ l_{21} & l_{21}u_{12} + l_{22} \\end{bmatrix} = \\begin{bmatrix} 2 & 2 \\\\ 4 & 9 \\end{bmatrix}$$"
+          "title": "Set it up",
+          "body": "$L = \\begin{bmatrix}l_{11} & 0\\\\ l_{21} & l_{22}\\end{bmatrix}$ and $U = \\begin{bmatrix}1 & u_{12}\\\\ 0 & 1\\end{bmatrix}$."
         },
         {
-          "title": "Match entries",
-          "body": "$l_{11} = 2$; $\\;l_{11}u_{12} = 2 \\Rightarrow u_{12} = 1$; $\\;l_{21} = 4$; $\\;l_{21}u_{12} + l_{22} = 9 \\Rightarrow 4 \\cdot 1 + l_{22} = 9 \\Rightarrow l_{22} = 5$."
+          "title": "First column",
+          "body": "$l_{11} = 2$ and $l_{21} = 4$."
+        },
+        {
+          "title": "Second column",
+          "body": "$l_{11} u_{12} = 2$, so $u_{12} = 1$. Then $l_{21} u_{12} + l_{22} = 9$, so $l_{22} = 9 - 4 = 5$."
+        },
+        {
+          "title": "Answer",
+          "body": "$5$."
+        },
+        {
+          "title": "Check",
+          "body": "$\\det = 2 \\cdot 9 - 2 \\cdot 4 = 10 = l_{11} \\cdot l_{22} = 2 \\cdot 5$. Correct."
         }
       ],
       "answer": {
@@ -1508,12 +1616,16 @@
       ],
       "steps": [
         {
-          "title": "One key per pair",
-          "body": "A key shared by persons $i$ and $j$ must be unknown to everyone else, so no two pairs can share a key. The same key serves both directions."
+          "title": "One pair of people",
+          "body": "Two people who talk secretly need one shared key. With symmetric cryptography the same key works in both directions."
         },
         {
-          "title": "Count pairs",
-          "body": "$\\binom{N}{2} = \\dfrac{N(N-1)}{2}$."
+          "title": "Can a key be reused?",
+          "body": "No. If two pairs shared a key, a person from one pair could read the messages of the other."
+        },
+        {
+          "title": "Count the pairs",
+          "body": "$\\binom N2 = \\dfrac{N(N-1)}{2}$ keys, option (C). $N(N-1)$ would count each pair twice."
         }
       ],
       "answer": {
@@ -1555,12 +1667,24 @@
       ],
       "steps": [
         {
-          "title": "Fields a router changes",
-          "body": "**TTL** is decremented at every hop. The header **checksum** is recomputed because the TTL changed. **Total length** (and the fragment offset/flags) change if the router fragments the datagram."
+          "title": "TTL",
+          "body": "Every router lowers it by $1$."
         },
         {
-          "title": "Field it leaves alone",
-          "body": "The **source address** identifies the original sender and is carried unchanged end to end. Answer (B)."
+          "title": "Checksum",
+          "body": "It covers the header. The TTL has changed, so it must be computed again."
+        },
+        {
+          "title": "Length",
+          "body": "It changes if the router must cut the packet into fragments."
+        },
+        {
+          "title": "Source address",
+          "body": "It names the original sender and stays the same."
+        },
+        {
+          "title": "Answer",
+          "body": "Option (B). (A router that does NAT does change it, but the question asks about a typical router.)"
         }
       ],
       "answer": {
@@ -1602,12 +1726,20 @@
       ],
       "steps": [
         {
-          "title": "Worst-case height",
-          "body": "Inserting $1, 2, \\dots, n$ in order gives a right-skewed chain of height $n - 1$."
+          "title": "What the cost depends on",
+          "body": "Both operations walk down from the root. The cost is the height of the tree."
         },
         {
-          "title": "Cost of both operations",
-          "body": "Insertion must reach a leaf position, which takes $\\Theta(n)$. Deletion must first find the key, possibly at depth $n-1$, which also takes $\\Theta(n)$. Answer (B)."
+          "title": "Worst tree",
+          "body": "Insert $1, 2, 3, \\dots, n$ in this order. Every key goes to the right, and the tree becomes a chain of height $n - 1$."
+        },
+        {
+          "title": "Answer",
+          "body": "Both take $\\Theta(n)$ in the worst case: option (B)."
+        },
+        {
+          "title": "Compare",
+          "body": "$\\Theta(\\log n)$ holds for balanced trees such as AVL trees."
         }
       ],
       "answer": {
@@ -1649,12 +1781,16 @@
       ],
       "steps": [
         {
-          "title": "Definition",
-          "body": "An index is **clustered** if the data records are stored in the same, or close to the same, order as the index entries. Otherwise it is **unclustered**."
+          "title": "Order of the records",
+          "body": "If the records in the file stand in the same order as the entries of the index, records with near keys are near each other. Such an index is called **clustered**."
         },
         {
-          "title": "Why not dense or sparse",
-          "body": "Dense and sparse describe **how many** index entries there are (one per record, or one per block). They say nothing about record ordering. Answer (C)."
+          "title": "Answer",
+          "body": "Option (C)."
+        },
+        {
+          "title": "Do not confuse",
+          "body": "Dense and sparse tell how many entries the index has: one for each record or one for each block. They do not speak of the order."
         }
       ],
       "answer": {
@@ -1696,12 +1832,20 @@
       ],
       "steps": [
         {
-          "title": "Maximum",
-          "body": "Levels $0$ to $5$ all full: $2^0 + 2^1 + \\dots + 2^5 = 2^6 - 1 = 63$."
+          "title": "What height 5 means",
+          "body": "The longest path has $5$ edges, so the tree has levels $0$ to $5$, which are $6$ levels."
         },
         {
-          "title": "Minimum",
-          "body": "A height-5 tree needs one root-to-leaf path of 5 edges, which has $5 + 1 = 6$ nodes. Answer (A)."
+          "title": "Most nodes",
+          "body": "Fill every level: $1 + 2 + 4 + 8 + 16 + 32 = 63$."
+        },
+        {
+          "title": "Fewest nodes",
+          "body": "Put one node on each level: $6$."
+        },
+        {
+          "title": "Answer",
+          "body": "$63$ and $6$: option (A)."
         }
       ],
       "answer": {
@@ -1746,12 +1890,16 @@
       ],
       "steps": [
         {
-          "title": "Partial fractions",
-          "body": "$\\dfrac{1}{x(x+1)} = \\dfrac{1}{x} - \\dfrac{1}{x+1}$."
+          "title": "Split each term",
+          "body": "$\\dfrac{1}{x(x+1)} = \\dfrac1x - \\dfrac{1}{x+1}$."
         },
         {
-          "title": "Telescope",
-          "body": "$\\left(1 - \\tfrac12\\right) + \\left(\\tfrac12 - \\tfrac13\\right) + \\dots + \\left(\\tfrac{1}{99} - \\tfrac{1}{100}\\right) = 1 - \\dfrac{1}{100} = 0.99$."
+          "title": "Write the sum",
+          "body": "$\\left(1 - \\frac12\\right) + \\left(\\frac12 - \\frac13\\right) + \\dots + \\left(\\frac{1}{99} - \\frac{1}{100}\\right)$."
+        },
+        {
+          "title": "Cancel",
+          "body": "Every fraction in the middle appears once with minus and once with plus. Only the first and the last remain: $1 - \\frac{1}{100} = 0.99$."
         }
       ],
       "answer": {
@@ -1771,11 +1919,19 @@
       "steps": [
         {
           "title": "Join",
-          "body": "Every Performance row matches a student. Roll 1 → Raj (80, 70), roll 2 → Rohit (75, 65), roll 3 → Raj (80, 80). That gives 6 joined rows."
+          "body": "Rolls $1$ and $3$ are both called Raj, roll $2$ is Rohit. All $6$ rows of Performance find a partner."
         },
         {
           "title": "Group by name",
-          "body": "Two different students are both named Raj, so they merge into one group.\n\n| Student_Name | sum(Marks) |\n|---|---|\n| Raj | $80+70+80+80 = 310$ |\n| Rohit | $75+65 = 140$ |\n\nSo **2** rows are returned."
+          "body": "The groups are made by **name**, not by roll number. So the two students called Raj fall into one group."
+        },
+        {
+          "title": "Result",
+          "body": "Raj: $80 + 70 + 80 + 80 = 310$. Rohit: $75 + 65 = 140$."
+        },
+        {
+          "title": "Answer",
+          "body": "$2$ rows. Grouping by the roll number would give $3$."
         }
       ],
       "answer": {
@@ -1853,12 +2009,16 @@
       "given": "| Station | $p_i$ | $1-p_i$ |\n|---|---|---|\n| $S_1$ | 0.1 | 0.9 |\n| $S_2$ | 0.2 | 0.8 |\n| $S_3$ | 0.3 | 0.7 |\n| $S_4$ | 0.4 | 0.6 |",
       "steps": [
         {
-          "title": "Each station alone",
-          "body": "$S_1$: $0.1 \\times 0.8 \\times 0.7 \\times 0.6 = 0.0336$\n\n$S_2$: $0.9 \\times 0.2 \\times 0.7 \\times 0.6 = 0.0756$\n\n$S_3$: $0.9 \\times 0.8 \\times 0.3 \\times 0.6 = 0.1296$\n\n$S_4$: $0.9 \\times 0.8 \\times 0.7 \\times 0.4 = 0.2016$"
+          "title": "Success in one slot",
+          "body": "**Exactly one** station sends and the other three are silent."
+        },
+        {
+          "title": "Work out the four cases",
+          "body": "$S_1$: $0.1 \\times 0.8 \\times 0.7 \\times 0.6 = 0.0336$. $S_2$: $0.9 \\times 0.2 \\times 0.7 \\times 0.6 = 0.0756$. $S_3$: $0.9 \\times 0.8 \\times 0.3 \\times 0.6 = 0.1296$. $S_4$: $0.9 \\times 0.8 \\times 0.7 \\times 0.4 = 0.2016$."
         },
         {
           "title": "Add",
-          "body": "$0.0336 + 0.0756 + 0.1296 + 0.2016 = 0.4404$."
+          "body": "The cases exclude each other: $0.0336 + 0.0756 + 0.1296 + 0.2016 = 0.4404$."
         }
       ],
       "answer": {
@@ -2391,12 +2551,24 @@
       ],
       "steps": [
         {
-          "title": "Invariant",
-          "body": "Initially $q = 0$ and $r = x$, so $x = qy + r$. Each iteration does $r \\leftarrow r - y$ and $q \\leftarrow q + 1$, so $(q+1)y + (r - y) = qy + r = x$. The invariant $x = qy + r$ holds throughout."
+          "title": "What does the program do?",
+          "body": "It takes $y$ away from $x$ again and again and counts in $q$. That is a division: $q$ is the quotient and $r$ the rest."
         },
         {
-          "title": "Exit",
-          "body": "The loop stops when the guard $r \\ge y$ fails, i.e. $r < y$. Postcondition: $x = qy + r \\wedge r < y$, which is option (B). It is the quotient-remainder relation."
+          "title": "What stays true",
+          "body": "At the start $x = 0 \\cdot y + x$. In each round $r$ falls by $y$ and $q$ grows by $1$, so $qy + r$ stays equal to $x$."
+        },
+        {
+          "title": "At the end",
+          "body": "The loop stops when $r \\ge y$ is false: $r < y$."
+        },
+        {
+          "title": "Answer",
+          "body": "$x = qy + r$ and $r < y$: option (B)."
+        },
+        {
+          "title": "Example",
+          "body": "$x = 7$, $y = 3$: $q = 2$, $r = 1$, and $7 = 2 \\cdot 3 + 1$."
         }
       ],
       "answer": {
@@ -2623,12 +2795,20 @@
       ],
       "steps": [
         {
+          "title": "Two facts to use",
+          "body": "For any square matrix, the sum of the eigenvalues is the trace (sum of the diagonal) and their product is the determinant."
+        },
+        {
           "title": "Trace gives a",
-          "body": "$$1 + a = (-1) + 7 = 6 \\;\\Rightarrow\\; a = 5$$"
+          "body": "$1 + a = -1 + 7 = 6$, so $a = 5$."
         },
         {
           "title": "Determinant gives b",
-          "body": "$$\\det A = 1\\cdot a - 4b = (-1)(7) = -7$$\n$$5 - 4b = -7 \\;\\Rightarrow\\; 4b = 12 \\;\\Rightarrow\\; b = 3$$"
+          "body": "$1 \\cdot a - 4b = (-1)(7)$, so $5 - 4b = -7$ and $b = 3$."
+        },
+        {
+          "title": "Answer",
+          "body": "$a = 5$, $b = 3$: option (D)."
         }
       ],
       "answer": {
@@ -2943,12 +3123,16 @@
       ],
       "steps": [
         {
-          "title": "Count the predicates",
-          "body": "1. `while (first <= last)`\n2. `if (array[middle] < search)`\n3. `else if (array[middle] == search)`\n4. `if (first > last)`\n\nThat is $P = 4$ binary decisions."
+          "title": "Formula",
+          "body": "Cyclomatic complexity $=$ number of decisions $+ 1$."
         },
         {
-          "title": "Apply the formula",
-          "body": "$$V(G) = P + 1 = 4 + 1 = 5$$"
+          "title": "Count the decisions",
+          "body": "`while (first <= last)`, `if (array[middle] < search)`, `else if (array[middle] == search)` and the last `if (first > last)`: $4$ decisions. A plain `else` is not a decision."
+        },
+        {
+          "title": "Answer",
+          "body": "$4 + 1 = 5$."
         }
       ],
       "answer": {
@@ -3136,11 +3320,19 @@
       "steps": [
         {
           "title": "Substitute",
-          "body": "$u = 1/x \\Rightarrow du = -\\dfrac{dx}{x^2}$. Limits: $x = 1/\\pi \\to u = \\pi$, $x = 2/\\pi \\to u = \\pi/2$.\n$$I = \\int_{\\pi}^{\\pi/2} -\\cos u\\,du = \\int_{\\pi/2}^{\\pi} \\cos u\\,du$$"
+          "body": "Let $u = \\frac1x$. Then $du = -\\frac{dx}{x^2}$, which is just what the integral contains."
+        },
+        {
+          "title": "Change the limits",
+          "body": "$x = \\frac1\\pi$ gives $u = \\pi$, and $x = \\frac2\\pi$ gives $u = \\frac\\pi2$."
+        },
+        {
+          "title": "New integral",
+          "body": "$$\\int_\\pi^{\\pi/2} -\\cos u\\,du = \\int_{\\pi/2}^{\\pi} \\cos u\\,du$$ Swapping the limits removes the minus sign."
         },
         {
           "title": "Evaluate",
-          "body": "$$I = \\sin\\pi - \\sin\\tfrac{\\pi}{2} = 0 - 1 = -1$$"
+          "body": "$\\sin\\pi - \\sin\\frac\\pi2 = 0 - 1 = -1$."
         }
       ],
       "answer": {
@@ -3161,12 +3353,20 @@
       ],
       "steps": [
         {
-          "title": "Edge property",
-          "body": "For any edge $(u,v)$: $d(v) \\le d(u) + 1$ and $d(u) \\le d(v) + 1$, so $|d(u) - d(v)| \\le 1$."
+          "title": "What an edge tells us",
+          "body": "If $u$ and $v$ are joined, we can go to one through the other with one more step. So $d(u) \\le d(v) + 1$ and $d(v) \\le d(u) + 1$."
         },
         {
-          "title": "Non-tree edges",
-          "body": "A non-tree edge can join two vertices on the same level ($0$) or adjacent levels ($\\pm1$). A difference of $2$ is impossible for any edge, tree or not. Option (D)."
+          "title": "Result",
+          "body": "The difference is $-1$, $0$ or $1$."
+        },
+        {
+          "title": "Are these possible outside the tree?",
+          "body": "Yes. Two vertices on the same level give $0$. An edge to a vertex that was already found from another parent gives $\\pm 1$."
+        },
+        {
+          "title": "Answer",
+          "body": "$2$ cannot occur: option (D)."
         }
       ],
       "answer": {
@@ -3645,12 +3845,20 @@
       ],
       "steps": [
         {
-          "title": "L(M) and L(N)",
-          "body": "In M every a leads to the accepting state and every b to the start state, so $L(M) = \\{x : x \\text{ ends in } a\\}$. Symmetrically $L(N) = \\{x : x \\text{ ends in } b\\}$. Neither contains $\\varepsilon$."
+          "title": "Read the machines",
+          "body": "M accepts the words that end in $a$. N accepts the words that end in $b$."
         },
         {
-          "title": "Intersection",
-          "body": "A string cannot end in both a and b, so $L(M) \\cap L(N) = \\varnothing$. The minimal DFA for $\\varnothing$ is a single non-accepting state looping on a, b: **1** state."
+          "title": "Both together",
+          "body": "No word ends in $a$ **and** in $b$. The intersection is empty."
+        },
+        {
+          "title": "Smallest DFA",
+          "body": "One state that does not accept, with loops for $a$ and $b$."
+        },
+        {
+          "title": "Answer",
+          "body": "$1$. The product of the two machines has more states, but it is not minimal."
         }
       ],
       "answer": {
@@ -3673,12 +3881,20 @@
       ],
       "steps": [
         {
-          "title": "Condition",
-          "body": "$$\\frac{T_t}{T_t + 2T_p} \\ge \\frac12 \\;\\Rightarrow\\; T_t \\ge 2T_p = 2 \\times 20 = 40 \\text{ ms}$$"
+          "title": "Utilization of stop-and-wait",
+          "body": "$\\dfrac{T_t}{T_t + 2T_p}$, where $T_t$ is the time to send a frame."
         },
         {
-          "title": "Frame size",
-          "body": "$$L = T_t \\times B = 0.04 \\times 64000 = 2560 \\text{ bits} = \\frac{2560}{8} = 320 \\text{ bytes}$$"
+          "title": "Condition",
+          "body": "For at least $\\frac12$, the sending time must be at least the waiting time: $T_t \\ge 2T_p = 40$ ms."
+        },
+        {
+          "title": "Frame size in bits",
+          "body": "$64000 \\times 0.04 = 2560$ bits."
+        },
+        {
+          "title": "In bytes",
+          "body": "$2560 / 8 = 320$ bytes."
         }
       ],
       "answer": {
@@ -3701,12 +3917,20 @@
       ],
       "steps": [
         {
-          "title": "Face count",
-          "body": "Each edge borders 2 faces and each face has 3 edges: $3F = 2E \\Rightarrow F = \\tfrac{2E}{3}$."
+          "title": "Relate faces and edges",
+          "body": "Each face has $3$ edges and each edge lies on $2$ faces, so $3F = 2E$ and $F = \\frac{2E}{3}$."
         },
         {
-          "title": "Euler",
-          "body": "$$10 - E + \\frac{2E}{3} = 2 \\;\\Rightarrow\\; \\frac{E}{3} = 8 \\;\\Rightarrow\\; E = 24$$"
+          "title": "Euler's formula",
+          "body": "$V - E + F = 2$, so $10 - E + \\frac{2E}{3} = 2$."
+        },
+        {
+          "title": "Solve",
+          "body": "$\\frac E3 = 8$, so $E = 24$."
+        },
+        {
+          "title": "Check",
+          "body": "This is the most edges a simple planar graph with $10$ vertices can have: $3V - 6 = 24$."
         }
       ],
       "answer": {
@@ -3728,12 +3952,20 @@
       ],
       "steps": [
         {
-          "title": "Order of evaluation",
-          "body": "With precedence and left-to-right associativity:\n$$((((q + r/3) + s) - t*5) + (u*v)/w)$$\nThere are 8 operators: /, +, +, *, −, *, /, +."
+          "title": "Rule",
+          "body": "Three-address code has one operator in each instruction. In single assignment form each result needs a **new** name."
         },
         {
-          "title": "Three-address code",
-          "body": "```\nt1 = r / 3\nt2 = q + t1\nt3 = t2 + s\nt4 = t * 5\nt5 = t3 - t4\nt6 = u * v\nt7 = t6 / w\nt8 = t5 + t7\n```\nEach instruction defines a fresh name (SSA forbids reusing one), so **8** temporaries."
+          "title": "Count the operators",
+          "body": "$+$, $/$, $+$, $-$, $*$, $+$, $*$, $/$: that is $8$."
+        },
+        {
+          "title": "The code",
+          "body": "`t1 = r / 3`, `t2 = q + t1`, `t3 = t2 + s`, `t4 = t * 5`, `t5 = t3 - t4`, `t6 = u * v`, `t7 = t6 / w`, `t8 = t5 + t7`."
+        },
+        {
+          "title": "Answer",
+          "body": "$8$."
         }
       ],
       "answer": {

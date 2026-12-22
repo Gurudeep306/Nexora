@@ -10,12 +10,16 @@
       ],
       "steps": [
         {
-          "title": "Check the synonym pairs",
-          "body": "aversion ≈ dislike (distaste); luminous ≈ radiant (shining); plunder ≈ loot (steal by force)."
+          "title": "Check each pair",
+          "body": "*Aversion* and *dislike* both mean not liking. *Luminous* and *radiant* both mean shining. *Plunder* and *loot* both mean stealing by force."
         },
         {
-          "title": "Spot the odd pair",
-          "body": "**Yielding** means giving way, **resistant** means withstanding — they are opposites, so D is the pair that is not synonymous."
+          "title": "The last pair",
+          "body": "*Yielding* means giving way. *Resistant* means not giving way. They are opposites."
+        },
+        {
+          "title": "Answer",
+          "body": "Option (D)."
         }
       ],
       "answer": {
@@ -56,12 +60,16 @@
       ],
       "steps": [
         {
-          "title": "Rule",
-          "body": "\"Enough\" goes **before** a noun (enough light) but **after** an adjective or adverb (bright enough), followed by a to-infinitive."
+          "title": "The rule for enough",
+          "body": "It stands **before** a noun (enough light) but **after** an adjective (bright enough)."
         },
         {
-          "title": "Apply",
-          "body": "\"Bright\" is an adjective, so: \"Saturn is **bright enough** to be seen on a clear night with the naked eye.\""
+          "title": "Apply it",
+          "body": "\"Bright\" is an adjective: Saturn is **bright enough** to be seen."
+        },
+        {
+          "title": "Answer",
+          "body": "Option (B). \"As ... as\" is for comparing two things, so (C) and (D) do not fit."
         }
       ],
       "answer": {
@@ -102,12 +110,16 @@
       ],
       "steps": [
         {
-          "title": "Build the order (West → East)",
-          "body": "Z is East of X and West of V: X < Z < V. V is West of W: V < W. W is West of Y: W < Y.\nSo the row is **X, Z, V, W, Y**."
+          "title": "Turn the clues into an order",
+          "body": "Read west to east. Z is east of X and west of V: X, Z, V. V is west of W: X, Z, V, W. W is west of Y: X, Z, V, W, Y."
+        },
+        {
+          "title": "Check",
+          "body": "All five buildings are placed and only one order is possible."
         },
         {
           "title": "Middle",
-          "body": "The 3rd of 5 buildings is **V**."
+          "body": "The third building is **V**, option (A)."
         }
       ],
       "answer": {
@@ -148,12 +160,16 @@
       ],
       "steps": [
         {
-          "title": "Equations",
-          "body": "Let $m$ = MCQs, $e$ = essays: $m + e = 20$, $3m + 11e = 100$."
+          "title": "Write two equations",
+          "body": "With $m$ multiple choice and $e$ essay questions: $m + e = 20$ and $3m + 11e = 100$."
         },
         {
-          "title": "Solve",
-          "body": "$3m + 11(20 - m) = 100 \\Rightarrow 220 - 8m = 100 \\Rightarrow 8m = 120 \\Rightarrow m = 15$ (and $e = 5$)."
+          "title": "Substitute",
+          "body": "$e = 20 - m$, so $3m + 220 - 11m = 100$, which gives $8m = 120$ and $m = 15$."
+        },
+        {
+          "title": "Check",
+          "body": "$15 \\times 3 + 5 \\times 11 = 45 + 55 = 100$. Option (B)."
         }
       ],
       "answer": {
@@ -246,12 +262,20 @@
       ],
       "steps": [
         {
-          "title": "What the question asks",
-          "body": "We need the word showing the **author's own** view that ideology is less important than literature — not words that merely describe the society."
+          "title": "What we look for",
+          "body": "A word that shows what the **author** thinks, not what the society thought."
         },
         {
-          "title": "Find the signal word",
-          "body": "Literature was valued only as a handmaiden to \"something **seemingly** more urgent – namely ideology\". \"Seemingly\" means ideology only *appeared* more urgent — the author does not accept that it really is."
+          "title": "\"Seemingly\"",
+          "body": "It means \"it only looks so\". Ideology seemed more urgent, but the author does not believe that it was."
+        },
+        {
+          "title": "The others",
+          "body": "\"Culture\", \"urgent\" and \"political\" only describe that country."
+        },
+        {
+          "title": "Answer",
+          "body": "Option (B)."
         }
       ],
       "answer": {
@@ -292,12 +316,24 @@
       ],
       "steps": [
         {
-          "title": "Open the mixed-label box",
-          "body": "The box labelled \"Apples and Oranges\" is wrong, so it holds only apples or only oranges. Draw one fruit; say it is an apple → this box is Apples."
+          "title": "Which box tells us most?",
+          "body": "The label \"Apples and Oranges\" is wrong. So this box has **only one** kind of fruit, and one fruit shows which."
         },
         {
-          "title": "Deduce the others",
-          "body": "The box labelled \"Oranges\" cannot be oranges (wrong label) or apples (taken), so it is Mixed. The box labelled \"Apples\" is then Oranges. (Symmetric if the fruit is an orange.)"
+          "title": "Say it is an apple",
+          "body": "This box has apples. The box labelled \"Oranges\" is not oranges and not apples, so it is the mixed one. The box labelled \"Apples\" then has oranges."
+        },
+        {
+          "title": "If it is an orange",
+          "body": "The same works the other way round."
+        },
+        {
+          "title": "Why not another box",
+          "body": "From the box labelled \"Apples\" we may draw an orange. It could be the orange box or the mixed one."
+        },
+        {
+          "title": "Answer",
+          "body": "Option (B)."
         }
       ],
       "answer": {
@@ -390,12 +426,20 @@
       ],
       "steps": [
         {
-          "title": "Signs",
-          "body": "Let $f(x) = e^x + 0.5x^2 - 2$. $f(0) = 1 + 0 - 2 = -1 < 0$; $f(5) = e^5 + 12.5 - 2 > 0$; $f(-5) = e^{-5} + 12.5 - 2 \\approx 10.5 > 0$. So there is a root in $(-5, 0)$ and one in $(0, 5)$."
+          "title": "Look at the signs",
+          "body": "$f(-5) \\approx 10.5$ is positive, $f(0) = 1 - 2 = -1$ is negative, and $f(5)$ is positive."
         },
         {
-          "title": "At most two",
-          "body": "$f''(x) = e^x + 1 > 0$, so $f$ is strictly convex and can cross zero at most twice. Hence exactly **2** roots."
+          "title": "At least two roots",
+          "body": "The curve crosses zero once between $-5$ and $0$ and once between $0$ and $5$."
+        },
+        {
+          "title": "Not more",
+          "body": "$f''(x) = e^x + 1$ is always positive, so the curve is shaped like a bowl. It can cross a line at most twice."
+        },
+        {
+          "title": "Answer",
+          "body": "$2$, option (C)."
         }
       ],
       "answer": {
@@ -437,12 +481,16 @@
       ],
       "steps": [
         {
-          "title": "Gradient from spacing",
-          "body": "Each line is 0.05 bar apart, so closely spaced lines mean a large pressure change over a short distance."
+          "title": "What the lines show",
+          "body": "From one line to the next the pressure changes by $0.05$ bar. Where the lines are close together, the pressure changes quickly."
         },
         {
-          "title": "Compare regions",
-          "body": "At **R**, the 0.65 and 0.7 lines (and the next one) are squeezed together within the circle — steepest gradient. P and S sit at the top of pressure highs (flat), and Q lies between widely spaced 0.8/0.75 lines."
+          "title": "Look at the regions",
+          "body": "In R several lines lie close together. P and S are at places with little change, and around Q the lines are far apart."
+        },
+        {
+          "title": "Answer",
+          "body": "R: option (C)."
         }
       ],
       "answer": {
@@ -595,12 +643,24 @@
       ],
       "steps": [
         {
-          "title": "Towers of Hanoi and binary search",
-          "body": "Hanoi: $T(n) = 2T(n-1)+1$, so $T(n) = 2^n - 1 = \\Theta(2^n)$, giving (iii). Binary search halves the range each probe: $\\Theta(\\log n)$, giving (iv)."
+          "title": "P. Towers of Hanoi",
+          "body": "$T(n) = 2T(n-1) + 1 = 2^n - 1$: iii."
         },
         {
-          "title": "Heap sort and matrix addition",
-          "body": "Heap sort: build-heap $O(n)$ plus $n$ delete-max operations at $O(\\log n)$ each, so $\\Theta(n\\log n)$ in the worst case, giving (ii). Adding two $n\\times n$ matrices touches $n^2$ entries once each: $\\Theta(n^2)$, giving (i)."
+          "title": "Q. Binary search",
+          "body": "The range is halved at each step: iv."
+        },
+        {
+          "title": "R. Heap sort",
+          "body": "$n$ times taking out the largest, each $\\log n$: ii."
+        },
+        {
+          "title": "S. Adding matrices",
+          "body": "$n^2$ entries, each once: i."
+        },
+        {
+          "title": "Answer",
+          "body": "Option (C)."
         }
       ],
       "answer": {
@@ -642,12 +702,24 @@
       ],
       "steps": [
         {
-          "title": "I and III hold",
-          "body": "I: union of two CFGs is a CFG ($S \\to S_1 \\mid S_2$). III: $L_1 - R = L_1 \\cap \\overline{R}$, and $\\overline{R}$ is regular, so this is a CFL intersected with a regular language, which is context-free (product of a PDA with a DFA)."
+          "title": "Statement I",
+          "body": "$S \\to S_1 \\mid S_2$. Context-free."
         },
         {
-          "title": "II and IV fail in general",
-          "body": "IV: $\\{a^nb^nc^m\\} \\cap \\{a^mb^nc^n\\} = \\{a^nb^nc^n\\}$, which is not context-free. II: if CFLs were closed under complement, then $L_1 \\cap L_2 = \\overline{\\overline{L_1} \\cup \\overline{L_2}}$ would always be context-free, contradicting IV."
+          "title": "III",
+          "body": "$L_1 - R = L_1 \\cap \\overline{R}$, and $\\overline{R}$ is regular. Context-free with regular stays context-free."
+        },
+        {
+          "title": "Statement IV",
+          "body": "$\\{a^n b^n c^m\\} \\cap \\{a^m b^n c^n\\} = \\{a^n b^n c^n\\}$, which is not context-free. False."
+        },
+        {
+          "title": "Statement II",
+          "body": "If the complement were always context-free, then with the union so would be the intersection. But this fails in IV. False."
+        },
+        {
+          "title": "Answer",
+          "body": "I and III: option (B)."
         }
       ],
       "answer": {
@@ -692,12 +764,16 @@
       ],
       "steps": [
         {
-          "title": "Pipeline",
-          "body": "Character stream → **lexical analyzer** → token stream → **syntax analyzer** → syntax tree → **semantic analyzer** → (annotated tree, then intermediate representation) → **code generator**."
+          "title": "The way through a compiler",
+          "body": "Characters $\\to$ lexical analyzer $\\to$ tokens $\\to$ syntax analyzer $\\to$ syntax tree $\\to$ semantic analyzer $\\to$ intermediate representation $\\to$ code generator."
         },
         {
-          "title": "Match inputs",
-          "body": "P syntax tree → (iii) semantic analyzer; Q character stream → (iv) lexical analyzer; R intermediate representation → (i) code generator; S token stream → (ii) syntax analyzer."
+          "title": "Read off the inputs",
+          "body": "- Character stream: lexical analyzer (iv)\n- Token stream: syntax analyzer (ii)\n- Syntax tree: semantic analyzer (iii)\n- Intermediate representation: code generator (i)"
+        },
+        {
+          "title": "Answer",
+          "body": "P–iii, Q–iv, R–i, S–ii: option (C)."
         }
       ],
       "answer": {
@@ -738,12 +814,20 @@
       ],
       "steps": [
         {
-          "title": "Hierarchy",
-          "body": "Every SLR(1) grammar is LALR(1), and every LALR(1) grammar is LR(1), each inclusion proper: $\\text{SLR} \\subset \\text{LALR} \\subset \\text{CLR}$."
+          "title": "Order of the parsers",
+          "body": "SLR is the weakest, then LALR, then canonical LR."
         },
         {
-          "title": "Check statements",
-          "body": "I (CLR more powerful than SLR) is true. II (SLR more powerful than LALR) is false, since LALR uses more precise lookaheads than FOLLOW sets. III (SLR more powerful than CLR) is false."
+          "title": "Statement I",
+          "body": "Canonical LR is more powerful than SLR. True."
+        },
+        {
+          "title": "II and III",
+          "body": "Both turn the order round. False."
+        },
+        {
+          "title": "Answer",
+          "body": "I only: option (A). The stronger ones use more exact lookaheads."
         }
       ],
       "answer": {
@@ -785,12 +869,20 @@
       ],
       "steps": [
         {
-          "title": "Per-thread items",
-          "body": "Each thread runs independently, so it has its own program counter, register set and stack (for its own call chain and local variables). I, II and IV are private."
+          "title": "Think of what a thread does",
+          "body": "Each thread runs its own part of the program at its own place."
         },
         {
-          "title": "Shared items",
-          "body": "All threads use the same address space (code, global data, heap). Only III is shared."
+          "title": "Private",
+          "body": "Its place in the code (program counter), its working values (registers) and its own calls and local variables (stack). So I, II and IV are not shared."
+        },
+        {
+          "title": "Shared",
+          "body": "Code, global data and heap are the same for all, because all threads live in one address space."
+        },
+        {
+          "title": "Answer",
+          "body": "III only: option (B)."
         }
       ],
       "answer": {
@@ -835,12 +927,20 @@
       ],
       "steps": [
         {
+          "title": "External fragmentation",
+          "body": "There is enough free space in total, but it lies in pieces that are too small."
+        },
+        {
           "title": "Contiguous",
-          "body": "A file needs a run of consecutive free blocks, so free space breaks into holes that may be too small: external fragmentation. Not allowed."
+          "body": "A file needs neighbouring blocks, so this problem appears."
         },
         {
           "title": "Linked and indexed",
-          "body": "Linked allocation chains blocks anywhere on disk, and indexed allocation lists arbitrary block numbers in an index block. Any free block can be used, so neither has external fragmentation. II and III qualify."
+          "body": "The blocks may lie anywhere. Every free block can be used."
+        },
+        {
+          "title": "Answer",
+          "body": "II and III: option (D)."
         }
       ],
       "answer": {
@@ -884,11 +984,15 @@
       "steps": [
         {
           "title": "RIP",
-          "body": "RIP is a distance-vector protocol (I true) and its messages go in UDP datagrams on port 520 (II true)."
+          "body": "Each router tells its neighbours its distances: distance vector, so I is true. The messages travel in UDP, port $520$: II is true."
         },
         {
           "title": "OSPF",
-          "body": "OSPF floods link-state advertisements and runs Dijkstra (IV true). Its packets go directly inside IP with protocol number 89, not over TCP (III false)."
+          "body": "Each router tells everybody about its links: link state, so IV is true. Its packets go directly inside IP (protocol number $89$), not in TCP: III is false."
+        },
+        {
+          "title": "Answer",
+          "body": "I, II and IV: option (C)."
         }
       ],
       "answer": {
@@ -933,12 +1037,16 @@
       ],
       "steps": [
         {
-          "title": "Derivative condition gives R",
-          "body": "$f'(x) = \\frac{R\\pi}{2}\\cos\\frac{\\pi x}{2}$. At $x=\\frac12$: $\\frac{R\\pi}{2}\\cos\\frac{\\pi}{4} = \\frac{R\\pi}{2}\\cdot\\frac{\\sqrt2}{2} = \\frac{R\\pi\\sqrt2}{4} = \\sqrt2$, so $R = \\frac{4}{\\pi}$."
+          "title": "First condition",
+          "body": "$f'(x) = \\frac{R\\pi}{2} \\cos \\frac{\\pi x}{2}$. At $x = \\frac12$: $\\frac{R\\pi}{2} \\cdot \\frac{1}{\\sqrt2} = \\sqrt2$. So $R\\pi = 4$ and $R = \\frac4\\pi$."
         },
         {
-          "title": "Integral condition gives S",
-          "body": "$\\int_0^1 R\\sin\\frac{\\pi x}{2}\\,dx = R\\left[-\\frac{2}{\\pi}\\cos\\frac{\\pi x}{2}\\right]_0^1 = R\\cdot\\frac{2}{\\pi}(1-0) = \\frac{2R}{\\pi}$, and $\\int_0^1 S\\,dx = S$. So $\\frac{2R}{\\pi} + S = \\frac{2R}{\\pi}$, giving $S = 0$."
+          "title": "Second condition",
+          "body": "$\\int_0^1 R \\sin\\frac{\\pi x}{2}\\,dx = \\frac{2R}{\\pi}$, and $\\int_0^1 S\\,dx = S$. The sum should be $\\frac{2R}{\\pi}$, so $S = 0$."
+        },
+        {
+          "title": "Answer",
+          "body": "Option (C)."
         }
       ],
       "answer": {
@@ -1103,12 +1211,20 @@
       ],
       "steps": [
         {
-          "title": "Normal links",
-          "body": "Nodes link front to rear: FRONT → … → REAR. Dequeue moves FRONT to FRONT->next in O(1). Enqueue writes REAR->next = new node and moves REAR, also O(1)."
+          "title": "Taking out at the front",
+          "body": "FRONT must move to the second node. For this the front node must point to the **second** one."
         },
         {
-          "title": "Making it circular",
-          "body": "For the list to be circular, the rear node’s next pointer must point back to the front node (II). Statement I would make the front node point to the rear, which breaks the chain FRONT → second node, so dequeue could not find the new front in O(1)."
+          "title": "Statement I",
+          "body": "It lets the front node point to the rear. Then the second node would be lost. Wrong."
+        },
+        {
+          "title": "Statement II",
+          "body": "The rear node points to the front: this closes the circle. A new node is put in behind REAR in constant time. Right."
+        },
+        {
+          "title": "Answer",
+          "body": "II only: option (B)."
         }
       ],
       "answer": {
@@ -1150,12 +1266,16 @@
       ],
       "steps": [
         {
-          "title": "Trace",
-          "body": "`x = 0` makes x = 0. `ptr = &x` makes ptr point to x. `y = *ptr` copies x into y, so y = 0. `*ptr = 1` sets x = 1; y is a separate variable and stays 0."
+          "title": "Follow the lines",
+          "body": "`x = 0`. Then `ptr` points to `x`. `y = *ptr` copies the value $0$ into `y`. `*ptr = 1` changes `x` to $1$."
         },
         {
-          "title": "Output",
-          "body": "`printf` prints x, y = `1,0`. (The arguments 1, 1 are copied into the parameters and overwritten, so they do not matter.)"
+          "title": "What about y?",
+          "body": "It got a copy, so it stays $0$."
+        },
+        {
+          "title": "Answer",
+          "body": "`1,0`, option (C). The arguments $1, 1$ were overwritten and play no role."
         }
       ],
       "answer": {
@@ -1372,12 +1492,20 @@
       ],
       "steps": [
         {
-          "title": "X and Y",
-          "body": "$X \\to aX \\mid a$ generates $a^k$ with $k \\ge 1$. $Y \\to aYb \\mid \\epsilon$ generates $a^n b^n$ with $n \\ge 0$."
+          "title": "What X gives",
+          "body": "One or more $a$'s: $a^k$ with $k \\ge 1$."
         },
         {
-          "title": "Concatenate",
-          "body": "$S \\to XY$ gives $a^k a^n b^n = a^{k+n} b^n$. With $m = k+n$ and $k \\ge 1$: $m > n$, and $n \\ge 0$. So $L = \\{a^m b^n \\mid m > n,\\ n \\ge 0\\}$."
+          "title": "What Y gives",
+          "body": "$a^n b^n$ with $n \\ge 0$."
+        },
+        {
+          "title": "Join",
+          "body": "$a^{k+n} b^n$. The number of $a$'s is $m = k + n$, which is greater than $n$. And $n$ may be $0$."
+        },
+        {
+          "title": "Answer",
+          "body": "$\\{a^m b^n \\mid m > n,\\ n \\ge 0\\}$, option (C). Check: the shortest string is $a$, which (D) leaves out."
         }
       ],
       "answer": {
@@ -1420,12 +1548,20 @@
       ],
       "steps": [
         {
-          "title": "Cardinality",
-          "body": "If R is many-to-one from A to B, each A row relates to at most one B row, so B’s key can be stored as one column (foreign key) in A’s table. If R were one-to-many, an A entity could relate to many B’s and one column could not hold them all; the merge would have to go into B instead."
+          "title": "When can one column be enough?",
+          "body": "If each A belongs to at most **one** B, we can write the key of B into the row of A. This is \"many-to-one\" from A to B."
         },
         {
-          "title": "Participation",
-          "body": "With total participation of A, every A row has a B partner, so the foreign key column has no NULLs and the merge is clean. This is the condition the question expects: many-to-one with total participation of A."
+          "title": "One-to-many",
+          "body": "One A could have many Bs. They do not fit into one column. So (A) and (B) are out."
+        },
+        {
+          "title": "Total or partial?",
+          "body": "If every A takes part (total), the column is never empty. This is the clean case that the question means."
+        },
+        {
+          "title": "Answer",
+          "body": "Option (C)."
         }
       ],
       "answer": {
@@ -1470,12 +1606,20 @@
       ],
       "steps": [
         {
+          "title": "What connect does for UDP",
+          "body": "It sends nothing. The system only remembers one partner address."
+        },
+        {
           "title": "Statement I",
-          "body": "After `connect`, the kernel records one peer address: `send` goes only to it and datagrams from any other address are discarded. So the socket cannot talk to multiple peers at the same time. I is false."
+          "body": "The socket now works only with this partner. Packets from others are thrown away. False."
         },
         {
           "title": "Statement II",
-          "body": "Unlike TCP, a UDP socket may call `connect` again, either to set a new peer or (with family `AF_UNSPEC`) to disconnect. II is true."
+          "body": "The address may be changed later with another `connect`. (For TCP this is not allowed.) True."
+        },
+        {
+          "title": "Answer",
+          "body": "II only: option (B)."
         }
       ],
       "answer": {
@@ -1521,12 +1665,20 @@
       ],
       "steps": [
         {
-          "title": "Who references ⟨3, 8⟩?",
-          "body": "The row has $P = 3$. In T2, $S$ references $T1.P$; the only row with $S = 3$ is $\\langle 8, 3\\rangle$. Its rule is ON DELETE SET NULL, so it becomes $\\langle 8, \\text{NULL}\\rangle$. It is not deleted."
+          "title": "Which rows point to (3, 8)?",
+          "body": "S in T2 points to P in T1. The only row with S $= 3$ is $(8, 3)$ in T2."
         },
         {
-          "title": "Any chain back to T1?",
-          "body": "T1 rows are deleted only when a referenced T2 row (via $Q \\to R$, ON DELETE CASCADE) is deleted. No T2 row is deleted, so no further T1 row is deleted. Answer: **0**."
+          "title": "What happens to it?",
+          "body": "The rule there is \"on delete **set null**\". It becomes $(8, NULL)$ and stays in the table."
+        },
+        {
+          "title": "Does it go on?",
+          "body": "T1 loses more rows only if a row of T2 is deleted. None is."
+        },
+        {
+          "title": "Answer",
+          "body": "$0$ more rows are deleted."
         }
       ],
       "answer": {
@@ -1547,12 +1699,16 @@
       ],
       "steps": [
         {
-          "title": "Space available",
-          "body": "Max header 60 bytes minus fixed 20 bytes leaves 40 bytes for options. RR overhead: type (1) + length (1) + pointer (1) = 3 bytes, leaving $40 - 3 = 37$ bytes."
+          "title": "Room for options",
+          "body": "An IPv4 header has at most $60$ bytes ($15$ words). The fixed part takes $20$, so $40$ bytes are left."
         },
         {
-          "title": "Number of addresses",
-          "body": "$\\lfloor 37/4 \\rfloor = 9$ addresses (using 36 bytes; 1 byte is left over)."
+          "title": "Room for addresses",
+          "body": "The record route option needs $3$ bytes for its type, length and pointer. That leaves $37$ bytes."
+        },
+        {
+          "title": "Count",
+          "body": "Each address takes $4$ bytes: $\\lfloor 37 / 4 \\rfloor = 9$."
         }
       ],
       "answer": {
@@ -2217,12 +2373,20 @@
       ],
       "steps": [
         {
-          "title": "Mean from the PGF",
-          "body": "$g_Y'(z) = \\sum_j j\\,p_j z^{j-1}$, so $g_Y'(1) = \\sum_j j\\,p_j = E[Y]$."
+          "title": "Find the mean from g",
+          "body": "Differentiating, $g_Y'(z) = \\sum j\\,p_j z^{j-1}$. At $z = 1$ this is $\\sum j\\,p_j = E[Y]$."
         },
         {
-          "title": "Differentiate",
-          "body": "$g_Y'(z) = N\\beta\\,(1 - \\beta + \\beta z)^{N-1}$, so $g_Y'(1) = N\\beta\\,(1 - \\beta + \\beta)^{N-1} = N\\beta$."
+          "title": "Differentiate the given form",
+          "body": "$g_Y'(z) = N\\beta(1 - \\beta + \\beta z)^{N-1}$."
+        },
+        {
+          "title": "Put z = 1",
+          "body": "The bracket becomes $1$, so $E[Y] = N\\beta$: option (B)."
+        },
+        {
+          "title": "Remark",
+          "body": "This $g_Y$ belongs to the binomial distribution with $N$ trials and success probability $\\beta$, whose mean is $N\\beta$."
         }
       ],
       "answer": {
@@ -2452,12 +2616,20 @@
       ],
       "steps": [
         {
-          "title": "Pairwise distances",
-          "body": "| Pair | XOR | Distance |\n|---|---|---|\n| 00000, 01011 | 01011 | 3 |\n| 00000, 10101 | 10101 | 3 |\n| 00000, 11110 | 11110 | 4 |\n| 01011, 10101 | 11110 | 4 |\n| 01011, 11110 | 10101 | 3 |\n| 10101, 11110 | 01011 | 3 |"
+          "title": "Compare the pairs",
+          "body": "Count the places where two codewords differ:\n- 00000 and 01011: 3\n- 00000 and 10101: 3\n- 00000 and 11110: 4\n- 01011 and 10101: 4\n- 01011 and 11110: 3\n- 10101 and 11110: 3"
         },
         {
-          "title": "p and q",
-          "body": "$p = \\min = 3$. Correctable errors $q = \\left\\lfloor \\frac{p - 1}{2} \\right\\rfloor = \\left\\lfloor \\frac{2}{2} \\right\\rfloor = 1$."
+          "title": "Minimum distance",
+          "body": "$p = 3$."
+        },
+        {
+          "title": "Correctable errors",
+          "body": "$q = \\left\\lfloor \\frac{p - 1}{2} \\right\\rfloor = 1$."
+        },
+        {
+          "title": "Answer",
+          "body": "Option (A). With one wrong bit the received word is still nearer to the right codeword than to any other."
         }
       ],
       "answer": {
@@ -2502,12 +2674,20 @@
       ],
       "steps": [
         {
-          "title": "Transmission delay",
-          "body": "$p = \\frac{50{,}000 \\times 8 \\text{ bits}}{10^6 \\text{ bits/s}} = \\frac{4 \\times 10^5}{10^6} = 0.4 \\text{ s} = 400 \\text{ ms}$."
+          "title": "Transmission delay p",
+          "body": "Time to push all bits onto the link: $\\dfrac{50000 \\times 8}{10^6} = 0.4$ s $= 400$ ms."
         },
         {
-          "title": "Propagation delay",
-          "body": "$q = \\frac{10{,}000 \\times 10^3 \\text{ m}}{2 \\times 10^8 \\text{ m/s}} = \\frac{10^7}{2 \\times 10^8} = 0.05 \\text{ s} = 50 \\text{ ms}$."
+          "title": "Propagation delay q",
+          "body": "Time for one bit to travel: $\\dfrac{10^7 \\text{ m}}{2 \\times 10^8 \\text{ m/s}} = 0.05$ s $= 50$ ms."
+        },
+        {
+          "title": "Answer",
+          "body": "$p = 400$, $q = 50$: option (D)."
+        },
+        {
+          "title": "Common mistake",
+          "body": "Forgetting to change bytes into bits gives $p = 50$, as in (A) and (B)."
         }
       ],
       "answer": {
@@ -2730,12 +2910,16 @@
       ],
       "steps": [
         {
-          "title": "Inner loop count",
-          "body": "$j$ takes values $1, 1 + i, 1 + 2i, \\dots < n$, i.e. $\\left\\lceil \\frac{n-1}{i} \\right\\rceil \\approx \\frac{n}{i}$ iterations."
+          "title": "Inner loop",
+          "body": "$j$ starts at $1$ and grows by $i$ until $n$. That is about $\\dfrac ni$ rounds, so it gets shorter as $i$ grows."
         },
         {
-          "title": "Sum over i",
-          "body": "$\\sum_{i=1}^{n} \\frac{n}{i} = n\\left(1 + \\frac12 + \\dots + \\frac1n\\right) = n H_n = \\Theta(n \\log n)$."
+          "title": "Add over all i",
+          "body": "$$\\sum_{i=1}^{n} \\frac ni = n\\left(1 + \\frac12 + \\frac13 + \\dots + \\frac1n\\right)$$"
+        },
+        {
+          "title": "Use the harmonic sum",
+          "body": "The bracket is about $\\ln n$, so the total is $\\Theta(n \\log n)$: option (C)."
         }
       ],
       "answer": {
@@ -3036,12 +3220,24 @@
       ],
       "steps": [
         {
-          "title": "Decidable ones",
-          "body": "I: convert $R$ to a DFA and run it on $w$ — decidable. II: mark generating variables and check whether $S$ is generating — decidable."
+          "title": "Statement I",
+          "body": "Turn the regular expression into a finite automaton and run it on $w$. Decidable."
         },
         {
-          "title": "Undecidable ones",
-          "body": "III: universality of CFGs is undecidable (reduction from PCP / TM computation histories). IV: $A_{TM}$ is undecidable. Answer: III and IV only."
+          "title": "Statement II",
+          "body": "Mark all variables that can produce a string of terminals. The language is empty if $S$ is not marked. Decidable."
+        },
+        {
+          "title": "III",
+          "body": "Does the grammar generate **all** strings? This is a known undecidable problem."
+        },
+        {
+          "title": "Statement IV",
+          "body": "Does a Turing machine accept $w$? Undecidable as well."
+        },
+        {
+          "title": "Answer",
+          "body": "III and IV only: option (D)."
         }
       ],
       "answer": {
@@ -3511,12 +3707,20 @@
       ],
       "steps": [
         {
-          "title": "Second moment",
-          "body": "$E[X^2] = \\operatorname{Var}(X) + (E[X])^2 = 5 + 5^2 = 30$."
+          "title": "Expand the square",
+          "body": "$(X + 2)^2 = X^2 + 4X + 4$, and expectation can be taken term by term: $E[(X+2)^2] = E[X^2] + 4E[X] + 4$."
         },
         {
-          "title": "Expand",
-          "body": "$$E[(X+2)^2] = E[X^2] + 4E[X] + 4 = 30 + 4\\times 5 + 4 = 30 + 20 + 4 = 54$$"
+          "title": "Use the Poisson facts",
+          "body": "For a Poisson variable the variance equals the mean, so $E[X] = 5$ and $\\operatorname{Var}(X) = 5$."
+        },
+        {
+          "title": "Find E[X²]",
+          "body": "$\\operatorname{Var}(X) = E[X^2] - (E[X])^2$, so $E[X^2] = 5 + 25 = 30$."
+        },
+        {
+          "title": "Combine",
+          "body": "$30 + 4 \\times 5 + 4 = 54$."
         }
       ],
       "answer": {
@@ -3537,12 +3741,20 @@
       ],
       "steps": [
         {
-          "title": "Capacity inequality",
-          "body": "$$p\\cdot 2 + (p-1)\\cdot 8 \\le 512$$"
+          "title": "What fits in a node",
+          "body": "A node of order $p$ holds at most $p$ block pointers and $p - 1$ keys, and all of it must fit in one block."
+        },
+        {
+          "title": "Write the condition",
+          "body": "$$p \\times 2 + (p - 1) \\times 8 \\le 512$$"
         },
         {
           "title": "Solve",
-          "body": "$$10p - 8 \\le 512 \\;\\Rightarrow\\; 10p \\le 520 \\;\\Rightarrow\\; p \\le 52$$ So the maximum order is $p = 52$."
+          "body": "$10p - 8 \\le 512$, so $10p \\le 520$ and $p \\le 52$."
+        },
+        {
+          "title": "Answer",
+          "body": "The maximum order is $52$. Then $52 \\times 2 + 51 \\times 8 = 104 + 408 = 512$ bytes, which fills the block exactly."
         }
       ],
       "answer": {
@@ -3855,12 +4067,16 @@
       ],
       "steps": [
         {
-          "title": "Offset and index",
-          "body": "Block size $32 = 2^5$ → offset = 5 bits. Lines $512 = 2^9$ → index = 9 bits."
+          "title": "Byte offset",
+          "body": "A block has $32 = 2^5$ bytes, so $5$ bits pick the byte."
+        },
+        {
+          "title": "Line number",
+          "body": "The cache has $512 = 2^9$ lines and is direct mapped, so $9$ bits pick the line."
         },
         {
           "title": "Tag",
-          "body": "$$\\text{tag} = 32 - 9 - 5 = 18\\text{ bits}$$"
+          "body": "The address has $32$ bits, because memory has $2^{32}$ bytes. What is left is the tag: $32 - 9 - 5 = 18$ bits."
         }
       ],
       "answer": {

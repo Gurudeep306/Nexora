@@ -11,12 +11,16 @@
       ],
       "steps": [
         {
-          "title": "What the frame needs",
-          "body": "The pattern **as + positive-degree word + as** compares two equal things. The word modifies the verb *play*, so it must be an adverb in the positive degree: *well*."
+          "title": "The pattern",
+          "body": "\"as ... as\" compares two equal things. Between them stands the simple form of the word, not the comparative or the superlative."
         },
         {
-          "title": "Pick the option",
-          "body": "\"Gauri said that she can play the keyboard **as well as** her sister.\" Only (A) uses a positive-degree adverb."
+          "title": "Test the options",
+          "body": "\"better\" and \"worse\" are comparatives and \"nicest\" is a superlative. Only \"well\" is a simple form."
+        },
+        {
+          "title": "Answer",
+          "body": "as well as: option (A)."
         }
       ],
       "answer": {
@@ -117,12 +121,20 @@
       ],
       "steps": [
         {
-          "title": "Vectors",
-          "body": "Unit cube with a corner at the origin: diagonal $\\vec d = (1,1,1)$, $|\\vec d| = \\sqrt{1+1+1} = \\sqrt3$; edge $\\vec e = (1,0,0)$, $|\\vec e| = 1$."
+          "title": "Put the cube into coordinates",
+          "body": "Side $1$, one corner at the origin. The diagonal is $(1, 1, 1)$ with the length $\\sqrt3$. An edge is $(1, 0, 0)$ with the length $1$."
         },
         {
           "title": "Cosine",
-          "body": "$$\\cos\\theta = \\frac{\\vec d\\cdot\\vec e}{|\\vec d|\\,|\\vec e|} = \\frac{1\\cdot1 + 1\\cdot0 + 1\\cdot0}{\\sqrt3 \\cdot 1} = \\frac{1}{\\sqrt3}$$ By symmetry the same holds for every edge at that corner."
+          "body": "The dot product divided by the lengths: $\\dfrac{1}{\\sqrt3 \\times 1}$."
+        },
+        {
+          "title": "Answer",
+          "body": "$\\frac{1}{\\sqrt3}$, option (B)."
+        },
+        {
+          "title": "Check with a triangle",
+          "body": "Edge $1$, diagonal of a face $\\sqrt2$, diagonal of the cube $\\sqrt3$. These form a right triangle, and the cosine is $\\frac{1}{\\sqrt3}$."
         }
       ],
       "answer": {
@@ -167,12 +179,20 @@
       ],
       "steps": [
         {
-          "title": "Factor",
-          "body": "With $a = x - \\tfrac12$ and $b = x - \\tfrac32$: $a - b = 1$ and $a + b = 2x - 2$, so $$a^2 - b^2 = 1\\cdot(2x - 2) = 2x - 2.$$"
+          "title": "Use a² − b²",
+          "body": "With $a = x - \\frac12$ and $b = x - \\frac32$, the left side is $(a - b)(a + b)$."
+        },
+        {
+          "title": "Find the factors",
+          "body": "$a - b = 1$ and $a + b = 2x - 2$, so the left side is $2x - 2$."
         },
         {
           "title": "Solve",
-          "body": "$2x - 2 = x + 2 \\Rightarrow x = 4$."
+          "body": "$2x - 2 = x + 2$, so $x = 4$: option (B)."
+        },
+        {
+          "title": "Check",
+          "body": "$(3.5)^2 - (2.5)^2 = 12.25 - 6.25 = 6 = 4 + 2$."
         }
       ],
       "answer": {
@@ -214,12 +234,16 @@
       ],
       "steps": [
         {
-          "title": "Identify the relation",
-          "body": "*Pen : Write* — object : its primary function (a verb)."
+          "title": "Name the relation",
+          "body": "A pen is a tool, and *write* is the action done with it. The second word is a verb."
         },
         {
-          "title": "Apply it",
-          "body": "The primary function of a knife is to **cut**."
+          "title": "Test the options",
+          "body": "*Vegetables* are things a knife is used on. *Sharp* and *blunt* describe a knife. Only *cut* is the action done with it."
+        },
+        {
+          "title": "Choose",
+          "body": "Knife : **Cut**, option (C)."
         }
       ],
       "answer": {
@@ -261,12 +285,20 @@
       ],
       "steps": [
         {
-          "title": "Facts in the passage",
-          "body": "1. Music during exercise **improves performance** — a clear positive effect.\n2. For studying, results were **inconclusive**: students needing external stimulation did worse, those not needing it **benefited**."
+          "title": "Music and exercise",
+          "body": "The passage says clearly that music improves performance."
         },
         {
-          "title": "Match",
-          "body": "So music clearly helps exercise and helps learning **only for some students** — option (C)."
+          "title": "Music and studying",
+          "body": "The results were mixed: some students did better and others worse."
+        },
+        {
+          "title": "Answer",
+          "body": "A clear positive effect on exercise, and on learning only for some students: option (C)."
+        },
+        {
+          "title": "The others",
+          "body": "(A) and (D) turn it round, and (B) claims a clear effect on learning for all."
         }
       ],
       "answer": {
@@ -364,11 +396,19 @@
       "steps": [
         {
           "title": "Set up",
-          "body": "$$\\frac{3k+18}{13k+18} = \\frac{15}{35} = \\frac{3}{7}$$ $7(3k+18) = 3(13k+18) \\Rightarrow 21k + 126 = 39k + 54 \\Rightarrow 18k = 72 \\Rightarrow k = 4.$"
+          "body": "Let the classes have $3k$, $13k$ and $6k$ students."
         },
         {
-          "title": "Total",
-          "body": "Classes: $12, 52, 24$; total $= 3k+13k+6k = 22k = 22\\times4 = 88$."
+          "title": "Use the new ratio",
+          "body": "$\\dfrac{3k + 18}{13k + 18} = \\dfrac{15}{35} = \\dfrac37$, so $21k + 126 = 39k + 54$ and $k = 4$."
+        },
+        {
+          "title": "Total at the start",
+          "body": "$22k = 88$, option (C)."
+        },
+        {
+          "title": "Check",
+          "body": "The classes are $12, 52, 24$. With $18$ more: $30, 70, 42$, which is $15 : 35 : 21$."
         }
       ],
       "answer": {
@@ -519,8 +559,8 @@
       ],
       "steps": [
         {
-          "title": "S1 is false",
-          "body": "Take a triangle $A, B, C$ with all three edges of weight $1$. Every edge is a minimum-weight edge. The MSTs are $\\{AB, BC\\}$, $\\{AB, AC\\}$, $\\{AC, BC\\}$ — each edge is **missing** from one of them, so no minimum-weight edge is in every MST.",
+          "title": "Statement S1",
+          "body": "A triangle with three edges of weight $1$. Each minimum spanning tree leaves one of them out, and it can be any. So no edge is in **every** one. False.",
           "scene": {
             "kind": "graph",
             "nodes": [
@@ -566,8 +606,12 @@
           }
         },
         {
-          "title": "S2 is true",
-          "body": "If two different MSTs $T_1 \\ne T_2$ existed, let $e$ be the lightest edge in their symmetric difference, say $e \\in T_1$. Adding $e$ to $T_2$ forms a cycle containing an edge $f \\notin T_1$, with $w(f) > w(e)$ (weights distinct). Then $T_2 + e - f$ is lighter than $T_2$ — contradiction. So the MST is unique."
+          "title": "Statement S2",
+          "body": "Suppose there were two different trees. Take the lightest edge that is in only one of them and put it into the other. A circle appears, with a heavier edge that can be taken out. That tree was not minimal. True."
+        },
+        {
+          "title": "Answer",
+          "body": "Option (C)."
         }
       ],
       "answer": {
@@ -613,12 +657,20 @@
       ],
       "steps": [
         {
-          "title": "Max is a leaf",
-          "body": "Every internal node is smaller than its children, so an internal node can never be the maximum. In an array heap the leaves are indices $\\lfloor n/2 \\rfloor + 1, \\ldots, n$ — about $n/2$ elements."
+          "title": "Where can the maximum be?",
+          "body": "A parent is smaller than its children. So the maximum has no children: it is a leaf."
         },
         {
-          "title": "All leaves must be checked",
-          "body": "The heap property says nothing about the order of leaves, so any one of them could be the maximum. Scanning $\\lceil n/2 \\rceil$ leaves costs $\\Theta(n)$, and no algorithm can skip one (an adversary makes the skipped leaf the largest). So the optimal worst case is $\\Theta(n)$."
+          "title": "How many leaves?",
+          "body": "About $\\frac n2$. The heap says nothing about their order."
+        },
+        {
+          "title": "Can we leave one out?",
+          "body": "No. The one we did not look at could be the largest."
+        },
+        {
+          "title": "Answer",
+          "body": "$\\Theta(n)$, option (C). A heap helps only for the end that stands at the root."
         }
       ],
       "answer": {
@@ -912,12 +964,16 @@
       ],
       "steps": [
         {
-          "title": "S1 is false",
-          "body": "A relation can reference several relations, e.g. `Enrolment(student_id → Student, course_id → Course)` has **two** foreign keys."
+          "title": "Test S1",
+          "body": "A table may refer to several others. `Enrolment(student_id, course_id)` has one foreign key to Student and another to Course. So S1 is false."
         },
         {
-          "title": "S2 is false",
-          "body": "A foreign key can refer to its own relation: `Employee(emp_id, manager_id → Employee.emp_id)`."
+          "title": "Test S2",
+          "body": "A foreign key may refer to its own table. In `Employee(emp_id, manager_id)`, `manager_id` refers to `emp_id` of the same table. So S2 is false."
+        },
+        {
+          "title": "Answer",
+          "body": "Both are false: option (D)."
         }
       ],
       "answer": {
@@ -960,12 +1016,24 @@
       ],
       "steps": [
         {
-          "title": "Fields of the reply",
-          "body": "- SYN = 1: Q synchronises its own sequence number.\n- SEQ = $Y$: Q's initial sequence number.\n- ACK bit = 1 and ACK number $= X+1$: the SYN flag occupies one sequence number, so Q expects byte $X+1$ next.\n- FIN = 0: nobody is closing."
+          "title": "Q accepts",
+          "body": "Q must do two things at once: confirm P's number and announce its own."
         },
         {
-          "title": "Match",
-          "body": "SYN = 1, SEQ = $Y$, ACK = 1, ACK no. = $X+1$, FIN = 0 — option (C)."
+          "title": "Confirm",
+          "body": "ACK bit $= 1$ and ACK number $= X + 1$, because the SYN itself counts as one."
+        },
+        {
+          "title": "Announce",
+          "body": "SYN bit $= 1$ and SEQ number $= Y$."
+        },
+        {
+          "title": "FIN",
+          "body": "$0$, because nobody wants to close."
+        },
+        {
+          "title": "Answer",
+          "body": "Option (C)."
         }
       ],
       "answer": {
@@ -1008,12 +1076,16 @@
       ],
       "steps": [
         {
-          "title": "Recurrence",
-          "body": "One call: compute $\\text{mid} = \\lfloor(\\text{lo}+\\text{hi})/2\\rfloor$ and $\\text{mid}\\pm1$ — $O(1)$ operations — then recurse on half the array: $T(n) = T(n/2) + c$."
+          "title": "One call",
+          "body": "A fixed number of operations: find the middle, compare, and move one limit."
         },
         {
-          "title": "Solve",
-          "body": "Unrolling: $T(n) = c\\log_2 n + T(1) = \\Theta(\\log_2 n)$. The worst case (key absent or found last) reaches depth $\\lfloor\\log_2 n\\rfloor + 1$."
+          "title": "Number of calls",
+          "body": "Each call halves the part that is left: about $\\log_2 n$ calls until nothing is left."
+        },
+        {
+          "title": "Answer",
+          "body": "$\\Theta(\\log_2 n)$, option (B). The recursion does not change this; it only needs stack space."
         }
       ],
       "answer": {
@@ -1056,12 +1128,24 @@
       ],
       "steps": [
         {
-          "title": "Complement keeps k states",
-          "body": "Swap final/non-final states of the minimal (complete) DFA for $L$. Two strings are equivalent for $L$ iff they are equivalent for $\\overline L$ (an extension is in $L$ exactly when it is not in $\\overline L$), so the number of Myhill–Nerode classes is the same: exactly $k$."
+          "title": "Complement (C)",
+          "body": "Exchange the final and the other states of the DFA. The number stays the same, and it cannot become smaller, because otherwise we could exchange back. Always $k$."
         },
         {
-          "title": "Others can change",
-          "body": "Take $L = \\emptyset$ ($k = 1$): $L \\cup \\{01\\} = \\{01\\}$ needs 4 states. Take $L = \\Sigma^*$ ($k=1$): $L - \\{01\\}$ needs more than 1 state. Concatenation $L\\cdot L$ can also change the count."
+          "title": "(A)",
+          "body": "Take $L$ = all words, $k = 1$. Without $01$ one state is no longer enough."
+        },
+        {
+          "title": "(B)",
+          "body": "Take the empty language, $k = 1$. With $01$ added we need $4$ states."
+        },
+        {
+          "title": "(D)",
+          "body": "Joining $L$ with itself can also change the number."
+        },
+        {
+          "title": "Answer",
+          "body": "Option (C)."
         }
       ],
       "answer": {
@@ -1247,12 +1331,20 @@
       ],
       "steps": [
         {
-          "title": "Count",
-          "body": "$|S_1|$: $n^2$ entries, 3 choices each $\\Rightarrow 3^{n^2}$.\n\n$|S_2|$: domain has $n^2$ elements, each mapped to one of 3 values $\\Rightarrow 3^{n^2}$."
+          "title": "Size of S1",
+          "body": "$n^2$ places with $3$ choices each: $3^{n^2}$ matrices."
         },
         {
-          "title": "Conclude",
-          "body": "Equal finite cardinalities ⇒ a bijection exists (e.g. read the matrix row-major as $f(0), \\ldots, f(n^2-1)$ with $a,b,c \\mapsto 0,1,2$). A bijection is both injective and surjective. So (B) and (C) are true; (A) and (D) are false."
+          "title": "Size of S2",
+          "body": "$n^2$ inputs with $3$ possible values each: $3^{n^2}$ functions."
+        },
+        {
+          "title": "What follows",
+          "body": "Two finite sets of the same size have a bijection between them. A bijection is also an injection and a surjection."
+        },
+        {
+          "title": "Answer",
+          "body": "(B) and (C). For example, read the matrix row by row and write $0, 1, 2$ for $a, b, c$."
         }
       ],
       "answer": {
@@ -1296,12 +1388,24 @@
       ],
       "steps": [
         {
-          "title": "Simplify",
-          "body": "- (A) $L_1 \\cap \\overline{L_2}$: $\\overline{L_2}$ need not be CFL; with $L_1 = \\Sigma^*$ this is just $\\overline{L_2}$ — not necessarily CFL.\n- (B) De Morgan: $\\overline{\\overline{L_1}\\cup\\overline{L_2}} = L_1 \\cap L_2$ — regular ∩ CFL is CFL.\n- (C) $L_2 \\cup \\overline{L_2} = \\Sigma^*$, so the whole set is $\\Sigma^*$ — regular, hence CFL.\n- (D) $(L_1 \\cap L_2) \\cup (\\overline{L_1} \\cap L_2) = (L_1 \\cup \\overline{L_1}) \\cap L_2 = L_2$ — CFL."
+          "title": "(A)",
+          "body": "With $L_1$ = all words this is the complement of $L_2$, which need not be context-free. Out."
         },
         {
-          "title": "Counterexample for (A)",
-          "body": "$L_2 = \\{ w \\mid w \\text{ is not of the form } xx\\}$ is a CFL whose complement $\\{xx\\}$ is not CFL; with $L_1 = \\Sigma^*$, option (A) gives $\\{xx\\}$."
+          "title": "(B)",
+          "body": "By De Morgan's law this is $L_1 \\cap L_2$. Regular and context-free together: context-free."
+        },
+        {
+          "title": "(C)",
+          "body": "$L_2$ and its complement together are all words. So the result is $\\Sigma^*$: context-free."
+        },
+        {
+          "title": "(D)",
+          "body": "The words of $L_2$ inside $L_1$ and those outside: together $L_2$ itself. Context-free."
+        },
+        {
+          "title": "Answer",
+          "body": "(B), (C) and (D)."
         }
       ],
       "answer": {
@@ -1939,12 +2043,20 @@
       ],
       "steps": [
         {
-          "title": "Cycles used for DMA",
-          "body": "$2\\times10^6 \\text{ cycles/s} \\times 0.005 = 10^4$ cycles/s."
+          "title": "Cycles per second",
+          "body": "A $2$ MHz processor has $2 \\times 10^6$ cycles each second."
         },
         {
-          "title": "Rate",
-          "body": "Each stolen cycle moves 8 bits: $10^4 \\times 8 = $ **80000 bits/s**."
+          "title": "Cycles taken by DMA",
+          "body": "$0.5\\% = 0.005$ of them: $2 \\times 10^6 \\times 0.005 = 10^4$ cycles per second."
+        },
+        {
+          "title": "Data moved",
+          "body": "Each of these cycles carries one $8$-bit character: $10^4 \\times 8 = 80000$ bits per second."
+        },
+        {
+          "title": "Unit check",
+          "body": "The question asks for bits per second. $10^4$ would be characters per second."
         }
       ],
       "answer": {
@@ -1997,12 +2109,20 @@
       ],
       "steps": [
         {
+          "title": "Identify the distribution",
+          "body": "The number of heads in $1000$ independent tosses is binomial with $n = 1000$ and $p = 0.4$."
+        },
+        {
           "title": "Variance",
-          "body": "$np(1-p) = 1000 \\times 0.4 \\times 0.6 = 240$."
+          "body": "$\\sigma^2 = np(1 - p) = 1000 \\times 0.4 \\times 0.6 = 240$."
         },
         {
           "title": "Standard deviation",
-          "body": "$\\sigma = \\sqrt{240} \\approx 15.49$ (since $15.49^2 = 239.94$ and $15.5^2 = 240.25$)."
+          "body": "$\\sigma = \\sqrt{240} \\approx 15.49$."
+        },
+        {
+          "title": "Common slip",
+          "body": "$240$ is the variance. The question asks for its square root."
         }
       ],
       "answer": {
@@ -2023,12 +2143,12 @@
       ],
       "steps": [
         {
-          "title": "Recognise the pattern",
-          "body": "Replacing the larger argument by the difference keeps the gcd unchanged; it stops when $x = y$ (the gcd) or when one becomes 1 (gcd 1)."
+          "title": "What the function does",
+          "body": "It takes the smaller number away from the larger one until both are equal. That finds the greatest common divisor."
         },
         {
           "title": "Trace",
-          "body": "$y > x$ each time: $(15,255) \\to (15,240) \\to (15,225) \\to \\dots \\to (15,30) \\to (15,15)$, i.e. 16 subtractions of 15 until $y = 15$. Then $x == y$ returns **15**.",
+          "body": "$(15, 255) \\to (15, 240) \\to (15, 225) \\to \\dots \\to (15, 30) \\to (15, 15)$. Now $x = y$, and $15$ is returned.",
           "scene": {
             "line": 4,
             "vars": {
@@ -2037,6 +2157,10 @@
             },
             "output": "15"
           }
+        },
+        {
+          "title": "Check",
+          "body": "$255 = 15 \\times 17$, so the greatest common divisor is $15$."
         }
       ],
       "answer": {
@@ -2065,11 +2189,15 @@
       "steps": [
         {
           "title": "Nullity",
-          "body": "All solutions of $P\\mathbf{x}=0$ are multiples of one non-zero vector → $\\dim N(P) = 1$."
+          "body": "Every solution of $Px = 0$ is a multiple of one non-zero vector, so the solution space has dimension $1$."
         },
         {
-          "title": "Rank–nullity",
-          "body": "$\\text{rank}(P) = n - \\text{nullity} = 5 - 1 = $ **4**."
+          "title": "Rank–nullity theorem",
+          "body": "rank + nullity = number of columns, and $P$ has $5$ columns."
+        },
+        {
+          "title": "Answer",
+          "body": "rank $= 5 - 1 = 4$. This is possible, since $P$ has $4$ rows."
         }
       ],
       "answer": {
@@ -2089,12 +2217,20 @@
       ],
       "steps": [
         {
-          "title": "Apply MVT",
-          "body": "For some $c \\in (-3,3)$: $\\dfrac{f(3) - f(-3)}{3 - (-3)} = f'(c) \\le 2$."
+          "title": "Choose the tool",
+          "body": "We know a limit on the slope and one value of $f$, and want a limit on another value. The Mean Value Theorem links them, and $f$ is continuous on $[-3,3]$ and differentiable inside, so it applies."
         },
         {
-          "title": "Bound",
-          "body": "$f(3) \\le f(-3) + 2 \\times 6 = 7 + 12 = $ **19**."
+          "title": "Apply it",
+          "body": "For some $c$ in $(-3, 3)$: $$\\frac{f(3) - f(-3)}{3 - (-3)} = f'(c) \\le 2$$"
+        },
+        {
+          "title": "Solve for f(3)",
+          "body": "$f(3) \\le f(-3) + 2 \\times 6 = 7 + 12 = 19$."
+        },
+        {
+          "title": "Can 19 be reached?",
+          "body": "Yes: the line $f(x) = 2x + 13$ has slope $2$, $f(-3) = 7$ and $f(3) = 19$. So the maximum is **19**."
         }
       ],
       "answer": {
@@ -2294,11 +2430,15 @@
       "steps": [
         {
           "title": "Statement S1",
-          "body": "In write-through, every write updates L2 immediately, so L1 lines are always clean. Evicting a line on a read miss therefore needs **no writeback** → S1 **true**."
+          "body": "With write through every write goes to L2 at once. So no line in L1 is newer than its copy in L2, and nothing has to be written back. True."
         },
         {
           "title": "Statement S2",
-          "body": "Allocation policy is independent of the write policy; no combination is mandatory. The common pairings are write-back + write-allocate and write-through + no-write-allocate — the opposite of S2. → S2 **false**."
+          "body": "\"Must\" is wrong: the two decisions are independent. The usual pairs are also the other way round: write back with write allocate, write through without. False."
+        },
+        {
+          "title": "Answer",
+          "body": "Option (A)."
         }
       ],
       "answer": {
@@ -2552,12 +2692,20 @@
       ],
       "steps": [
         {
-          "title": "Subquery",
-          "body": "`select avg(salary) from emp` has no reference to the outer row and no filter → a single value: average salary of **all employees in the company**."
+          "title": "The inner query",
+          "body": "`select avg(salary) from emp` has no condition and does not mention the department. It gives one number: the average salary of the whole company."
         },
         {
-          "title": "Outer query",
-          "body": "Keeps female employees earning more than that value, then counts them per `deptId` → option **(B)**."
+          "title": "The outer query",
+          "body": "It keeps women who earn more than this number, and counts them for each department."
+        },
+        {
+          "title": "Answer",
+          "body": "The average is over the employees in the company: option (B)."
+        },
+        {
+          "title": "What (A) would need",
+          "body": "A condition in the inner query that compares its `deptId` with that of the outer row."
         }
       ],
       "answer": {
@@ -2904,12 +3052,20 @@
       ],
       "steps": [
         {
-          "title": "S1 by counting",
-          "body": "If $L$ is infinite, its power set $2^L$ is **uncountable**. Decidable languages correspond to Turing machines, which are **countable**. So some subset of $L$ is not decidable — $S_1$ is true (regularity of $L$ is not even needed)."
+          "title": "Statement S1",
+          "body": "An infinite language has **uncountably** many subsets. But there are only countably many Turing machines, so only countably many decidable languages. Some subset must be undecidable. True."
         },
         {
-          "title": "S2 by construction",
-          "body": "A finite language $\\{w_1, \\dots, w_k\\}$ is the regular expression $w_1 + w_2 + \\dots + w_k$ (or $\\varnothing$ when empty), so it is regular — $S_2$ is true."
+          "title": "Statement S2",
+          "body": "Write the words with a plus between them: $w_1 + w_2 + \\dots + w_k$. This is a regular expression. True."
+        },
+        {
+          "title": "Answer",
+          "body": "Both: option (C)."
+        },
+        {
+          "title": "Remark",
+          "body": "A subset of a regular language need not be regular at all. This surprises many people."
         }
       ],
       "answer": {
@@ -2957,12 +3113,20 @@
       ],
       "steps": [
         {
-          "title": "Orthogonal ⇒ independent",
-          "body": "Suppose $\\sum_j c_j v_j = 0$ for distinct $v_j \\in \\mathcal{L}$. Take the dot product with $v_k$: all cross terms vanish, leaving $c_k\\, s(v_k, v_k) = c_k \\lVert v_k \\rVert^2 = 0$. Since $v_k \\ne 0$, $c_k = 0$. So $\\mathcal{L}$ is linearly independent."
+          "title": "What s = 0 means",
+          "body": "$s$ is the dot product. So all vectors stand at right angles to each other."
         },
         {
-          "title": "Bound and attain",
-          "body": "In $\\mathbb{R}^{10}$ at most $10$ vectors are linearly independent, so $|\\mathcal{L}| \\le 10$. The standard basis $e_1, \\dots, e_{10}$ are pairwise orthogonal and non-zero, so $10$ is achieved."
+          "title": "Such vectors are independent",
+          "body": "Suppose a sum $c_1 v_1 + c_2 v_2 + \\dots$ is $0$. Take the dot product with $v_1$: only $c_1 \\lVert v_1 \\rVert^2 = 0$ is left. So $c_1 = 0$, and the same holds for all others."
+        },
+        {
+          "title": "How many can there be?",
+          "body": "In $10$ dimensions at most $10$ independent vectors. The unit vectors $e_1, \\dots, e_{10}$ show that $10$ is possible."
+        },
+        {
+          "title": "Answer",
+          "body": "$10$, option (B)."
         }
       ],
       "answer": {
@@ -3008,12 +3172,20 @@
       ],
       "steps": [
         {
-          "title": "Liveness equations",
-          "body": "$$IN(S) = USE(S) \\cup \\big(OUT(S) - DEF(S)\\big), \\qquad OUT(S) = \\bigcup_{T \\in succ(S)} IN(T)$$"
+          "title": "Meaning of OUT",
+          "body": "A variable is live at the exit of $S$ if some statement that can run next still needs it. So $OUT(S)$ is the union of the $IN$ sets of all statements that can follow $S$."
         },
         {
-          "title": "Apply to S1",
-          "body": "In a basic block control flows straight from $S_1$ to $S_2$, so $succ(S_1) = \\{S_2\\}$ and $OUT(S_1) = IN(S_2)$."
+          "title": "What follows S₁",
+          "body": "In a basic block there are no jumps in between, so only $S_2$ follows $S_1$."
+        },
+        {
+          "title": "Answer",
+          "body": "$OUT(S_1) = IN(S_2)$, option (A)."
+        },
+        {
+          "title": "Why not more",
+          "body": "Adding $OUT(S_2)$ would be wrong: a variable that $S_2$ gives a new value may be live after $S_2$ but not before it."
         }
       ],
       "answer": {
@@ -3059,12 +3231,28 @@
       ],
       "steps": [
         {
-          "title": "Option C is Case 1",
-          "body": "If $f(n) = O(n^{\\log_b a - \\epsilon})$ for some $\\epsilon > 0$, the leaves dominate and $T(n) = \\Theta(n^{\\log_b a})$. This holds for **all** $a \\ge 1$, $b > 1$."
+          "title": "What decides",
+          "body": "Compare $f(n)$ with $n^{\\log_b a}$."
         },
         {
-          "title": "Counterexamples for the rest",
-          "body": "- **A:** with $a = b = 2$, $f(n) = n\\log_2 n = \\Theta(n^{\\log_b a}\\log n)$ gives $T(n) = \\Theta(n \\log^2 n)$, not $\\Theta(n\\log n)$.\n- **B:** $T(n) \\ge f(n) = n/\\log_2 n$, which grows faster than $\\log_2 n$, so $T(n) \\ne \\Theta(\\log_2 n)$.\n- **D:** $f(n) = \\Theta(n^{\\log_b a})$ is Case 2, giving $T(n) = \\Theta(n^{\\log_b a}\\log n)$, not $\\Theta(n^{\\log_b a})$."
+          "title": "(C)",
+          "body": "$f$ is clearly smaller. Then the leaves decide: $T(n) = \\Theta(n^{\\log_b a})$. This is case 1 of the master theorem. True."
+        },
+        {
+          "title": "(D)",
+          "body": "Both are equal. Then a factor $\\log n$ is added. False."
+        },
+        {
+          "title": "(A)",
+          "body": "With $a = b = 2$ and $f = n \\log n$ we get $n \\log^2 n$. False."
+        },
+        {
+          "title": "(B)",
+          "body": "$T(n)$ is at least $f(n) = \\frac{n}{\\log n}$, which is much more than the claim says. False."
+        },
+        {
+          "title": "Answer",
+          "body": "Option (C)."
         }
       ],
       "answer": {
@@ -3111,12 +3299,24 @@
       ],
       "steps": [
         {
-          "title": "Closures",
-          "body": "- $P^+$: $P \\to QR$ gives $\\{P, Q, R\\}$; $RS \\to T$ needs $S$ — stop. $P^+ = PQR$.\n- $(PS)^+$: $\\{P,S\\} \\to$ add $Q, R$ $\\to$ now $RS \\subseteq$ set, add $T$. $(PS)^+ = PQRST$.\n- $R^+ = R$ (no FD has left side $\\subseteq \\{R\\}$)."
+          "title": "From PS",
+          "body": "$P \\to QR$ gives $P, Q, R, S$. Now $R$ and $S$ are there, so $T$ comes too. All attributes."
         },
         {
-          "title": "Check each FD",
-          "body": "| FD | Test | Inferred? |\n|---|---|---|\n| $PS \\to T$ | $T \\in (PS)^+$ | yes |\n| $R \\to T$ | $T \\notin R^+ = R$ | no |\n| $P \\to R$ | $R \\in P^+$ | yes |\n| $PS \\to Q$ | $Q \\in (PS)^+$ | yes |"
+          "title": "(A) and (D)",
+          "body": "$T$ and $Q$ are reached from $PS$. Both follow."
+        },
+        {
+          "title": "(C)",
+          "body": "$P \\to QR$ contains $P \\to R$. It follows."
+        },
+        {
+          "title": "(B)",
+          "body": "From $R$ alone nothing can be reached. $S$ is missing. It does not follow."
+        },
+        {
+          "title": "Answer",
+          "body": "(A), (C) and (D)."
         }
       ],
       "answer": {
@@ -3165,12 +3365,24 @@
       ],
       "steps": [
         {
-          "title": "Languages B, C, D",
-          "body": "- **B** $= L_{pal}\\cdot L_{pal}$ with $L_{pal} = \\{u u^R\\}$ (even palindromes, CFL); CFLs are closed under concatenation ⇒ CFL.\n- **C**: taking $w = \\epsilon$ gives every $x$, so $C = \\{0,1\\}^*$ — regular, hence CFL.\n- **D**: $w x x^R w^R = (wx)(wx)^R$, and every $u u^R$ arises with $w = u$, $x = \\epsilon$. So $D = L_{pal}$ ⇒ CFL ($S \\to 0S0 \\mid 1S1 \\mid \\epsilon$)."
+          "title": "(B)",
+          "body": "A palindrome and then another one. Two context-free languages one after the other: context-free."
         },
         {
-          "title": "Language A is not context-free",
-          "body": "Intersect $A$ with the regular set $0^+1^+0^+1^+$: the four blocks force $w = 0^i$ and $x = 1^j$, leaving $\\{0^i 1^j 0^i 1^j \\mid i,j \\ge 1\\}$. This crossing-count language is a classic non-CFL (pumping touches at most two adjacent blocks, breaking one of the two equalities). CFLs are closed under intersection with regular sets, so $A$ is **not** context-free."
+          "title": "(C)",
+          "body": "Let $w$ be empty. Then $x$ can be anything. So these are all words: regular, and context-free too."
+        },
+        {
+          "title": "(D)",
+          "body": "$w x x^R w^R$ is $(wx)$ and then its reverse. These are the palindromes of even length: context-free."
+        },
+        {
+          "title": "(A)",
+          "body": "In $w x w^R x^R$ the comparisons **cross** each other: $w$ with the third part, $x$ with the fourth. A stack gives back $x$ first, although $w^R$ comes first. The word $0^p 1^p 0^p 1^p$ belongs to it and cannot be pumped. Not context-free."
+        },
+        {
+          "title": "Answer",
+          "body": "(B), (C) and (D)."
         }
       ],
       "answer": {
@@ -3220,12 +3432,20 @@
       ],
       "steps": [
         {
-          "title": "x per process",
-          "body": "P1 and P2 are separate processes with separate address spaces, so each has its own \\`x\\` (initially 0). Inside one process, T1 and T2 both increment that process's \\`x\\` under lock \\`L1\\`, so no update is lost: $x = 0 + 1 + 1 = 2$. \\`main\\` waits for both threads, so **each process prints 2**."
+          "title": "What belongs to whom?",
+          "body": "Each **process** has its own memory, so its own `x`. The two threads of a process share this `x`. But `y` is a local variable, so each **thread** has its own."
         },
         {
-          "title": "y per thread",
-          "body": "\\`y\\` is a local of \\`foo\\`, so each thread has its own copy starting at 0; it is incremented once and printed: **every thread prints 1**."
+          "title": "The value of x",
+          "body": "In each process it is raised by two threads. The lock takes care that no step gets lost: $2$. (A) is true, (B) is false."
+        },
+        {
+          "title": "The value of y",
+          "body": "Each thread begins with $0$ and adds $1$ once: $1$. (D) is true, (C) is false."
+        },
+        {
+          "title": "Answer",
+          "body": "(A) and (D)."
         }
       ],
       "answer": {
@@ -3274,12 +3494,28 @@
       ],
       "steps": [
         {
-          "title": "Deadlock",
-          "body": "A process requesting a held resource never waits: it terminates the owner, takes the resource, and restarts the owner. Since nobody waits holding resources, the circular-wait/no-preemption conditions cannot both hold — **deadlock cannot occur** (A true). Everything happens under the global lock \\`L\\`, and an instance still has a single owner at any time — **mutual exclusion is preserved** (D false)."
+          "title": "What the scheme does",
+          "body": "If a resource is taken, the process does not wait. It ends the owner, takes the resource and starts the owner again."
         },
         {
-          "title": "Livelock and starvation",
-          "body": "P1 holds $R_1$, P2 holds $R_2$. P1 requests $R_2$ → kills/restarts P2. P2 restarts, grabs $R_2$ back, requests $R_1$ → kills/restarts P1, and so on. Both keep running but neither finishes — **livelock** (B true). Likewise one unlucky process can be terminated every time it gets going while others finish — **starvation** (C true)."
+          "title": "(A) Deadlock",
+          "body": "Nobody ever waits for another process while holding something. So no circle of waiting can form. True."
+        },
+        {
+          "title": "(B) Livelock",
+          "body": "P1 has $R_1$ and P2 has $R_2$. P1 wants $R_2$ and restarts P2. P2 then wants $R_1$ and restarts P1. Both always work, and nobody gets finished. True."
+        },
+        {
+          "title": "(C) Starvation",
+          "body": "One process can be restarted again and again while others finish. True."
+        },
+        {
+          "title": "(D) Mutual exclusion",
+          "body": "Everything happens under the lock, and each resource always has only one owner. It is kept, so (D) is false."
+        },
+        {
+          "title": "Answer",
+          "body": "(A), (B) and (C)."
         }
       ],
       "answer": {
@@ -3327,12 +3563,20 @@
       ],
       "steps": [
         {
-          "title": "Difference formula",
-          "body": "Little-endian value $V_{LE} = 256H + L$; byte-swapped big-endian reading $V_{BE} = 256L + H$.\n$$V_{LE} - V_{BE} = 255H - 255L = 255(H - L) = 255 \\Rightarrow H - L = 1$$"
+          "title": "Two ways to read two bytes",
+          "body": "Write the number on the little endian machine as $256H + L$. The big endian machine reads the same two bytes in the other order: $256L + H$."
         },
         {
-          "title": "Check options",
-          "body": "| Option | $H$ | $L$ | $H - L$ |\n|---|---|---|---|\n| 0x6665 | 0x66 | 0x65 | 1 ✓ |\n| 0x0001 | 0x00 | 0x01 | −1 |\n| 0x4243 | 0x42 | 0x43 | −1 |\n| 0x0100 | 0x01 | 0x00 | 1 ✓ |"
+          "title": "Difference",
+          "body": "$(256H + L) - (256L + H) = 255(H - L)$. This must be $255$, so $H - L = 1$."
+        },
+        {
+          "title": "Check the options",
+          "body": "(A) $66$ and $65$: difference $1$, yes. (B) $00$ and $01$: $-1$, no. (C) $42$ and $43$: $-1$, no. (D) $01$ and $00$: $1$, yes."
+        },
+        {
+          "title": "Answer",
+          "body": "(A) and (D)."
         }
       ],
       "answer": {
@@ -3984,12 +4228,16 @@
       ],
       "steps": [
         {
-          "title": "Three choices per element",
-          "body": "For each element: $\\in A$ and $\\in B$; $\\notin A$, $\\in B$; $\\notin B$ (then $\\notin A$). The 4th pattern ($\\in A$, $\\notin B$) is forbidden by $A \\subseteq B$."
+          "title": "Look at one element",
+          "body": "It can be in both sets, only in $B$, or in neither. It cannot be only in $A$, because $A \\subseteq B$. So there are $3$ choices."
         },
         {
-          "title": "Count",
-          "body": "The 10 choices are independent (multiplication principle):\n$$\\underbrace{3 \\times 3 \\times \\cdots \\times 3}_{10} = 3^{10} = 3^5 \\cdot 3^5 = 243 \\times 243 = 59049$$"
+          "title": "All ten elements",
+          "body": "The choices do not depend on each other: $3^{10}$."
+        },
+        {
+          "title": "Compute",
+          "body": "$3^5 = 243$ and $243 \\times 243 = 59049$."
         }
       ],
       "answer": {
@@ -4011,12 +4259,20 @@
       ],
       "steps": [
         {
-          "title": "GOTO(I0, <)",
-          "body": "In $I_0$ the only item with $<$ after the dot is $S \\to \\bullet < S >$. Advancing gives $S \\to <\\bullet S>$; closure adds all $S$-productions with the dot first:\n$$\\begin{aligned}&S \\to <\\bullet S>,\\ S \\to \\bullet S\\#cS,\\ S \\to \\bullet SS,\\ S \\to \\bullet S@,\\\\ &S \\to \\bullet <S>,\\ S \\to \\bullet a,\\ S \\to \\bullet b,\\ S \\to \\bullet c\\end{aligned}$$\nThat is $1 + 7 = 8$ items."
+          "title": "First step with <",
+          "body": "In $I_0$ only $S \\to \\bullet < S >$ has `<` after the dot. It becomes $S \\to < \\bullet S >$."
         },
         {
-          "title": "GOTO again on <",
-          "body": "The only item with $<$ after the dot is again $S \\to \\bullet <S>$, so the result is the same set of $8$ items."
+          "title": "Closure",
+          "body": "Now the dot stands before $S$. So all $7$ productions of $S$ are added with the dot at the beginning. Together $1 + 7 = 8$."
+        },
+        {
+          "title": "Second step with <",
+          "body": "Again only $S \\to \\bullet < S >$ has `<` after the dot. We get the same set."
+        },
+        {
+          "title": "Answer",
+          "body": "$8$ items."
         }
       ],
       "answer": {
@@ -4515,12 +4771,20 @@
       ],
       "steps": [
         {
-          "title": "Offered load",
-          "body": "Frame time $T = \\frac{1000}{10^6} = 1$ ms. $G = 1000 \\text{ frames/s} \\times 10^{-3}\\text{ s} = 1$ frame per frame-time."
+          "title": "Time of one frame",
+          "body": "$\\dfrac{1000}{10^6}$ s $= 1$ ms."
         },
         {
-          "title": "Throughput",
-          "body": "$$S = G e^{-2G} = 1 \\cdot e^{-2} \\approx 0.1353 \\text{ frames per frame-time}$$\n$$0.1353 \\times 1000 \\text{ frame-times/s} \\approx 135 \\text{ frames/s}$$"
+          "title": "Offered load",
+          "body": "$1000$ frames per second are $G = 1$ frame per frame time."
+        },
+        {
+          "title": "Throughput of pure ALOHA",
+          "body": "$S = G e^{-2G} = e^{-2} = 0.1353$ frames per frame time."
+        },
+        {
+          "title": "Per second",
+          "body": "There are $1000$ frame times in a second: about $135$ frames. The $2$ in the exponent is there because a frame can be hit by those just before and just after it."
         }
       ],
       "answer": {

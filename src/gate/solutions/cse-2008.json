@@ -10,12 +10,16 @@
       ],
       "steps": [
         {
-          "title": "Divide by x",
-          "body": "$$\\frac{x-\\sin x}{x+\\cos x}=\\frac{1-\\frac{\\sin x}{x}}{1+\\frac{\\cos x}{x}}$$"
+          "title": "Divide top and bottom by x",
+          "body": "$$\\frac{x - \\sin x}{x + \\cos x} = \\frac{1 - \\frac{\\sin x}{x}}{1 + \\frac{\\cos x}{x}}$$"
         },
         {
-          "title": "Bounded over unbounded",
-          "body": "$|\\sin x|\\le 1,\\ |\\cos x|\\le 1$, so $\\frac{\\sin x}{x}\\to 0$ and $\\frac{\\cos x}{x}\\to 0$ (squeeze). Limit $=\\frac{1-0}{1+0}=1$."
+          "title": "Look at the small parts",
+          "body": "$\\sin x$ and $\\cos x$ stay between $-1$ and $1$ while $x$ grows without limit. So both fractions go to $0$."
+        },
+        {
+          "title": "Limit",
+          "body": "$\\dfrac{1 - 0}{1 + 0} = 1$, option (A). L'Hôpital's rule does not help here, because $\\frac{1 - \\cos x}{1 - \\sin x}$ has no limit."
         }
       ],
       "answer": {
@@ -60,12 +64,16 @@
       ],
       "steps": [
         {
-          "title": "Merge first two terms",
-          "body": "$(P\\cap Q\\cap R)\\cup(P^c\\cap Q\\cap R)=(P\\cup P^c)\\cap(Q\\cap R)=Q\\cap R$."
+          "title": "Join the first two terms",
+          "body": "Both contain $Q \\cap R$, one with $P$ and one with $P^c$. An element is always in $P$ or in $P^c$, so together they give $Q \\cap R$."
         },
         {
-          "title": "De Morgan",
-          "body": "$Q^c\\cup R^c=(Q\\cap R)^c$, so the expression is $(Q\\cap R)\\cup(Q\\cap R)^c=U$."
+          "title": "Rewrite the last two terms",
+          "body": "By De Morgan's law, $Q^c \\cup R^c = (Q \\cap R)^c$."
+        },
+        {
+          "title": "Combine",
+          "body": "$(Q \\cap R) \\cup (Q \\cap R)^c = U$: a set together with its complement is everything. Option (D)."
         }
       ],
       "answer": {
@@ -385,12 +393,20 @@
       ],
       "steps": [
         {
-          "title": "Algorithm",
-          "body": "For each vertex not yet visited, increment the counter and DFS from it. The counter ends at the number of components."
+          "title": "Method",
+          "body": "Go through the vertices. At each one that has not been visited, count one component and visit everything that can be reached from it."
         },
         {
           "title": "Cost",
-          "body": "With adjacency lists every vertex is initialised/visited once ($n$) and every edge scanned twice ($2m$): $\\Theta(m+n)$. It cannot be less — every vertex (isolated ones too) and every edge may matter."
+          "body": "Each vertex is handled once and each edge is looked at twice: $\\Theta(m + n)$."
+        },
+        {
+          "title": "Why both?",
+          "body": "A graph without edges still has $n$ vertices to count, so $\\Theta(m)$ is not enough. And there may be far more edges than vertices."
+        },
+        {
+          "title": "Answer",
+          "body": "Option (C)."
         }
       ],
       "answer": {
@@ -488,12 +504,20 @@
       ],
       "steps": [
         {
-          "title": "Not context-free",
-          "body": "Unary CFLs are regular (Parikh), and the gaps between primes are unbounded, so no DFA works. Directly: pump $a^p$ ($p$ prime $>n$) to $a^{p+i k}$ with $1\\le k\\le n$; taking $i=p$ gives length $p(1+k)$, composite."
+          "title": "Not regular",
+          "body": "The gaps between primes get larger and larger, without a repeating pattern. With only one symbol a finite automaton can accept only patterns that repeat."
         },
         {
-          "title": "Accepted by a TM",
-          "body": "A TM can check primality of the input length by trial division and always halts, so the language is recursive."
+          "title": "Not context-free",
+          "body": "Over a single symbol every context-free language is regular. So it is not context-free either."
+        },
+        {
+          "title": "Turing machine",
+          "body": "It can count the length and test all possible divisors. So it accepts the language."
+        },
+        {
+          "title": "Answer",
+          "body": "Option (D)."
         }
       ],
       "answer": {
@@ -593,12 +617,20 @@
       ],
       "steps": [
         {
-          "title": "Definition",
-          "body": "Handle of a right-sentential form $\\gamma$: a production $A\\to\\beta$ **and** a position in $\\gamma$ where $\\beta$ occurs, such that replacing $\\beta$ by $A$ gives the previous right-sentential form in a rightmost derivation."
+          "title": "What a bottom-up parser looks for",
+          "body": "In each step it replaces the right side of a production by its left side. It must choose the right one at the right place."
         },
         {
-          "title": "Match",
-          "body": "Option D states exactly this: the production used for reduction in the **next** step plus where its RHS is found."
+          "title": "The handle",
+          "body": "It is this production for the **next** step, together with the place where its right side stands in the sentential form."
+        },
+        {
+          "title": "Answer",
+          "body": "Option (D)."
+        },
+        {
+          "title": "The others",
+          "body": "(A) speaks of shifting, (B) names only a non-terminal, and (C) speaks of some later step."
         }
       ],
       "answer": {
@@ -641,12 +673,20 @@
       ],
       "steps": [
         {
-          "title": "Why IR",
-          "body": "The IR is independent of the target machine. Optimisations done there (constant folding, CSE, loop-invariant motion) stay valid for every target."
+          "title": "What intermediate code is",
+          "body": "A form between the source language and the machine code. It does not depend on the target machine."
         },
         {
-          "title": "Consequence",
-          "body": "Porting the compiler needs only a new code generator; the optimiser carries over. That is portability (A). The other claims are false."
+          "title": "What this gives",
+          "body": "An optimization made there works for every machine. For a new machine only the code generator must be written again."
+        },
+        {
+          "title": "Answer",
+          "body": "Portability: option (A)."
+        },
+        {
+          "title": "The others",
+          "body": "Dataflow and front end information can also be used later, and analysis is not more exact on intermediate code."
         }
       ],
       "answer": {
@@ -689,12 +729,16 @@
       ],
       "steps": [
         {
-          "title": "Construction",
-          "body": "Given $w$, simulate $M_L$ and $M_{\\overline{L}}$ alternately one step each. Exactly one accepts $w$ eventually; answer yes if $M_L$ accepts, no if $M_{\\overline{L}}$ accepts."
+          "title": "Two machines",
+          "body": "One accepts the strings of $L$. The other accepts the strings of $\\overline L$. Each may run for ever on the other strings."
+        },
+        {
+          "title": "Run them together",
+          "body": "Give each one step in turn. Every string is in $L$ or in $\\overline L$, so one of the two accepts after some time. Then we know the answer."
         },
         {
           "title": "Conclusion",
-          "body": "The combined machine always halts, so $L$ is recursive (decidable). Nothing forces it to be CSL, CFL or regular."
+          "body": "The combined machine always stops. So $L$ is **recursive**: option (D). Nothing says that $L$ is as simple as (A), (B) or (C)."
         }
       ],
       "answer": {
@@ -738,12 +782,20 @@
       ],
       "steps": [
         {
-          "title": "Byte stream",
-          "body": "The application writes bytes into the socket send buffer; TCP cuts the stream into segments of at most MSS bytes and numbers them with sequence numbers."
+          "title": "What TCP takes from the application",
+          "body": "A stream of bytes. The application writes as much as it likes."
         },
         {
-          "title": "No limit",
-          "body": "Since TCP itself segments, there is no upper bound on the data the application passes down: any size."
+          "title": "Who cuts it",
+          "body": "TCP itself divides the stream into segments that fit the network and numbers the bytes."
+        },
+        {
+          "title": "Answer",
+          "body": "Any size: option (A)."
+        },
+        {
+          "title": "Do not confuse",
+          "body": "$1500$ bytes is the limit of an Ethernet frame, and the $2^{16}$ limit is that of one IP packet. Neither limits the application."
         }
       ],
       "answer": {
@@ -785,12 +837,20 @@
       ],
       "steps": [
         {
-          "title": "Duality",
-          "body": "$\\forall t\\in r\\,(P(t))\\equiv\\neg\\exists t\\in r\\,(\\neg P(t))$ — no tuple of $r$ violates $P$. This is III."
+          "title": "Say it in words",
+          "body": "$\\forall t \\in r\\,(P(t))$: every tuple of $r$ satisfies $P$. This is the same as: no tuple of $r$ fails $P$."
         },
         {
-          "title": "Check the rest",
-          "body": "I says no tuple of $r$ satisfies $P$ (opposite). II and IV quantify over tuples **not** in $r$, which says nothing about $r$."
+          "title": "Write that",
+          "body": "$\\neg\\exists t \\in r\\,(\\neg P(t))$, which is III."
+        },
+        {
+          "title": "Test the others",
+          "body": "I says that no tuple satisfies $P$. II and IV speak of tuples that are not in $r$. None of them means the same."
+        },
+        {
+          "title": "Answer",
+          "body": "III only: option (C)."
         }
       ],
       "answer": {
@@ -833,12 +893,20 @@
       ],
       "steps": [
         {
-          "title": "Index types",
-          "body": "Ordering **key** field → primary index. Ordering **non-key** field → clustering index (one entry per distinct value). Non-ordering field → secondary index."
+          "title": "Two questions decide the type",
+          "body": "Is the file sorted on this field (ordering)? Are its values unique (key)?"
+        },
+        {
+          "title": "Name the types",
+          "body": "Sorted and key: primary index. Sorted and not a key: **clustering** index. Not sorted: secondary index."
+        },
+        {
+          "title": "Why \"clustering\"",
+          "body": "Rows with the same value lie next to each other in the file, so one index entry leads to the whole group."
         },
         {
           "title": "Answer",
-          "body": "Clustering index: non-key and ordering."
+          "body": "Non-key and ordering: option (A)."
         }
       ],
       "answer": {
@@ -880,12 +948,20 @@
       ],
       "steps": [
         {
-          "title": "Roles of calls",
-          "body": "`socket` creates a descriptor; `bind` attaches a local address; `listen` marks the socket passive; none of these sends a packet."
+          "title": "What a SYN packet is",
+          "body": "It is the first packet of the TCP handshake. The side that **starts** a connection sends it."
         },
         {
-          "title": "connect",
-          "body": "`connect()` does the active open: it sends SYN and waits for SYN-ACK."
+          "title": "Calls that send nothing",
+          "body": "`socket` creates the endpoint, `bind` gives it a local address and `listen` makes it ready to accept connections. All are local."
+        },
+        {
+          "title": "The call that sends SYN",
+          "body": "`connect` starts the connection: it sends SYN and waits for SYN-ACK."
+        },
+        {
+          "title": "Answer",
+          "body": "Option (D)."
         }
       ],
       "answer": {
@@ -927,12 +1003,16 @@
       ],
       "steps": [
         {
-          "title": "Meaning",
-          "body": "If $x>y$ it returns $\\max(x,z)$, else $\\max(y,z)$ — overall the maximum of the three."
+          "title": "Read the expression",
+          "body": "If $x > y$, take the larger of $x$ and $z$; otherwise take the larger of $y$ and $z$. So `a` is the largest of the three."
         },
         {
-          "title": "Trace",
-          "body": "A: $3>4$ false → $4>2$ true → $a=4$ ✓. B: $6>5$, $6>3$ → 6. C: $6>3$, $6>5$ → 6. D: $5>4$, $5>5$ false → $z=5$."
+          "title": "Test the options",
+          "body": "(A) $3, 4, 2$: largest $4$. (B) $6, 5, 3$: $6$. (C) $6, 3, 5$: $6$. (D) $5, 4, 5$: $5$."
+        },
+        {
+          "title": "Answer",
+          "body": "Option (A)."
         }
       ],
       "answer": {
@@ -1158,12 +1238,16 @@
       ],
       "steps": [
         {
-          "title": "Inode layout",
-          "body": "An inode has 10–12 direct pointers, then a single-indirect, a double-indirect and a triple-indirect pointer."
+          "title": "What an inode holds",
+          "body": "A few direct pointers to data blocks, and then pointers to index blocks: single, double and triple indirect."
         },
         {
-          "title": "Large files",
-          "body": "A very large file uses the indirect levels: index blocks pointing to index blocks — an extension of indexed allocation."
+          "title": "A very large file",
+          "body": "The direct pointers are not enough, so the file uses index blocks that point to other index blocks."
+        },
+        {
+          "title": "Answer",
+          "body": "This is indexed allocation with several levels, an **extension of indexed allocation**: option (D)."
         }
       ],
       "answer": {
@@ -1259,12 +1343,16 @@
       ],
       "steps": [
         {
-          "title": "Derive",
-          "body": "For $f(x)=x^2-R$, $f'(x)=2x$: $x_{n+1}=x_n-\\dfrac{x_n^2-R}{2x_n}=\\dfrac{x_n^2+R}{2x_n}=\\dfrac12\\left(x_n+\\dfrac{R}{x_n}\\right)$."
+          "title": "Where it settles",
+          "body": "When the iteration has converged, $x_{n+1} = x_n = x$."
         },
         {
-          "title": "Fixed point",
-          "body": "At convergence $x=\\frac12(x+R/x)\\Rightarrow x^2=R\\Rightarrow x=\\sqrt R$."
+          "title": "Solve",
+          "body": "$x = \\frac12\\left(x + \\frac Rx\\right)$ gives $2x = x + \\frac Rx$, so $x^2 = R$ and $x = \\sqrt R$: option (C)."
+        },
+        {
+          "title": "Where it comes from",
+          "body": "Newton–Raphson for $f(x) = x^2 - R$ gives $x - \\dfrac{x^2 - R}{2x} = \\frac12\\left(x + \\frac Rx\\right)$, the same formula."
         }
       ],
       "answer": {
@@ -1531,12 +1619,16 @@
       "given": "| From → To | CS | M |\n|---|---|---|\n| CS | 0.4 | 0.6 |\n| M | 0.4 | 0.6 |",
       "steps": [
         {
+          "title": "Chances from one day to the next",
+          "body": "From computer science: mathematics $0.6$, so computer science again $0.4$. From mathematics: computer science $0.4$."
+        },
+        {
           "title": "Tuesday",
-          "body": "Monday is CS, so $P(\\text{CS}_{Tue}) = 1-0.6 = 0.4$ and $P(\\text{M}_{Tue}) = 0.6$."
+          "body": "Monday is computer science, so Tuesday is CS with $0.4$ and mathematics with $0.6$."
         },
         {
           "title": "Wednesday",
-          "body": "$P(\\text{CS}_{Wed}) = 0.4\\times0.4 + 0.6\\times0.4 = 0.16 + 0.24 = 0.40$."
+          "body": "Add both routes to CS: $0.4 \\times 0.4 + 0.6 \\times 0.4 = 0.16 + 0.24 = 0.4$, option (C)."
         }
       ],
       "answer": {
@@ -1838,12 +1930,20 @@
       ],
       "steps": [
         {
-          "title": "Physics of a seek",
-          "body": "The head arm has mass: it accelerates, (for long seeks) coasts, decelerates and settles on the track. Under constant acceleration, short-seek time grows like $\\sqrt{d}$, plus a fixed settle overhead, so seek time $\\ne c\\cdot d$."
+          "title": "How the arm moves",
+          "body": "It has mass. It must first speed up, then slow down, and at last settle on the track."
         },
         {
-          "title": "Pick the cause",
-          "body": "This is exactly the arm's starting and stopping inertia — option (B). The other options affect *which* requests are served or track capacity, not the time–distance relation of one seek."
+          "title": "What follows",
+          "body": "Twice the distance does not take twice the time. On short ways it hardly reaches its full speed."
+        },
+        {
+          "title": "The others",
+          "body": "(A) and (D) decide **which** request comes next, and (C) is about how much a track can hold. None of them is about the time of one movement."
+        },
+        {
+          "title": "Answer",
+          "body": "Option (B)."
         }
       ],
       "answer": {
@@ -2153,12 +2253,20 @@
       ],
       "steps": [
         {
-          "title": "What the D-TLB needs",
-          "body": "The TLB is looked up with the virtual page number of the data address. That page number is part of the effective address computed as base + offset."
+          "title": "What the TLB is asked for",
+          "body": "The **page number** of the data address."
         },
         {
-          "title": "Earliest access",
-          "body": "Until the addition completes (carries propagate into the page-number bits) the page number is unknown. So the earliest D-TLB access is **after** effective-address calculation has completed. It need not wait for the cache — in a VIPT cache the TLB and cache are accessed in parallel."
+          "title": "When is it known?",
+          "body": "The address is made by adding a register and a number. The addition may still change the upper bits, where the page number is. So we must wait until it is finished."
+        },
+        {
+          "title": "Answer",
+          "body": "After the address calculation: option (C)."
+        },
+        {
+          "title": "Not (D)",
+          "body": "The cache lookup need not be finished. Both can even go on at the same time."
         }
       ],
       "answer": {
@@ -2567,12 +2675,20 @@
       ],
       "steps": [
         {
-          "title": "Write the recurrence",
-          "body": "$T(n) \\le T(\\alpha n) + T((1-\\alpha)n) + n$ with $\\frac15 \\le \\alpha \\le \\frac45$; partitioning compares each element with the pivot ($\\le n$ comparisons)."
+          "title": "What the pivot promises",
+          "body": "Each part has at least $\\frac n5$ elements. So the most uneven split is $\\frac n5$ and $\\frac{4n}{5}$."
+        },
+        {
+          "title": "Cost",
+          "body": "Partitioning needs at most $n$ comparisons. Then both parts are sorted."
         },
         {
           "title": "Worst case",
-          "body": "The most unbalanced permitted split, $\\alpha = 1/5$, gives the largest cost: $T(n) \\le T(n/5) + T(4n/5) + n$, which solves to $O(n\\log n)$."
+          "body": "The uneven split costs the most: $T(n) \\le T(n/5) + T(4n/5) + n$."
+        },
+        {
+          "title": "Answer",
+          "body": "Option (B). In (A) and (D) the split is better than promised, and in (C) the two parts together have more than $n$ elements."
         }
       ],
       "answer": {
@@ -2615,12 +2731,24 @@
       ],
       "steps": [
         {
-          "title": "Unary vs binary",
-          "body": "In unary, $W$ takes $W$ symbols, so $O(nW)$ is polynomial in the input length — (A) true. In binary, $W$ takes $b = \\log_2 W$ bits, and $O(nW) = O(n\\cdot2^{b})$ is exponential in the input length — (B) false."
+          "title": "What polynomial time means",
+          "body": "It is measured by the **length** of the input, not by the size of the numbers in it."
         },
         {
-          "title": "Complexity class",
-          "body": "A subset is a certificate checkable in polynomial time ⇒ subset-sum $\\in$ NP (C true). It is a classic NP-complete problem, hence NP-hard (D true)."
+          "title": "W in unary",
+          "body": "The number $W$ is written with $W$ signs. $O(nW)$ is polynomial in this length. (A) is true."
+        },
+        {
+          "title": "W in binary",
+          "body": "It needs only $b = \\log_2 W$ bits. $O(nW) = O(n \\cdot 2^b)$ is exponential in this length. (B) is false."
+        },
+        {
+          "title": "(C) and (D)",
+          "body": "A given subset is checked quickly by adding, so the problem is in NP. It is NP-complete, so also NP-hard. Both true."
+        },
+        {
+          "title": "Answer",
+          "body": "Option (B). Such an algorithm is called pseudo-polynomial."
         }
       ],
       "answer": {
@@ -3015,12 +3143,20 @@
       ],
       "steps": [
         {
-          "title": "Batch the insertions",
-          "body": "Place the $n$ new elements after the existing $n$ in the heap array, giving $2n$ elements."
+          "title": "The slow way",
+          "body": "Inserting one by one can cost $O(\\log n)$ each: $O(n \\log n)$ in total. But the question lets us insert them together."
         },
         {
-          "title": "Build-heap",
-          "body": "Bottom-up heapify costs $\\sum_h \\frac{N}{2^{h+1}}\\,O(h)=O(N)$. With $N=2n$ this is $O(2n)=\\Theta(n)$ (and at least $n$ elements must be written, so $\\Omega(n)$)."
+          "title": "The fast way",
+          "body": "Put the $n$ new elements at the end of the array. Then build a heap from all $2n$ elements, from the bottom up."
+        },
+        {
+          "title": "Cost",
+          "body": "Building a heap of $N$ elements takes $O(N)$, here $O(2n) = O(n)$. The new elements must at least be written, so it cannot be less than $n$."
+        },
+        {
+          "title": "Answer",
+          "body": "$\\Theta(n)$, option (B)."
         }
       ],
       "answer": {
@@ -3067,12 +3203,16 @@
       ],
       "steps": [
         {
-          "title": "True statements",
-          "body": "(A) subset construction converts any NFA to a DFA. (B) a deterministic TM simulates an NTM by breadth-first search of its computation tree. (C) every regular language is context-free (right-linear grammar)."
+          "title": "(A), (B), (C)",
+          "body": "NFA to DFA by subsets, nondeterministic to deterministic Turing machine by trying all choices, regular inside context-free. All true."
         },
         {
-          "title": "The false one",
-          "body": "$\\Sigma^*$ is r.e. (even regular). Its subset $L_u=\\{\\langle M,w\\rangle : M \\text{ accepts } w\\}$ (or the halting set) is **not** recursive. So \"every subset of an r.e. set is recursive\" is false."
+          "title": "(D)",
+          "body": "$\\Sigma^*$ is recursively enumerable, and **every** language is a subset of it, also the halting problem, which is not recursive. False."
+        },
+        {
+          "title": "Answer",
+          "body": "Option (D). A property of a set does not pass on to its subsets."
         }
       ],
       "answer": {
@@ -3284,12 +3424,24 @@
       ],
       "steps": [
         {
-          "title": "E and F",
-          "body": "E: a declaration string $w$ must reappear later as a use — $\\{wcw\\}$ ⇒ **R**. F: number of formal parameters ($n$) and of actual parameters must agree, with interleaved counts — $\\{a^nb^mc^nd^m\\}$ ⇒ **P**."
+          "title": "E. Declared before use",
+          "body": "The same name must appear twice, with something between: $wcw$, R."
         },
         {
-          "title": "G and H",
-          "body": "G: $X\\to XbX\\mid XcX\\mid dXf\\mid g$ — binary operators $b,c$, matched brackets $d\\dots f$, operand $g$ ⇒ **Q**. H: $X\\to bXb\\mid cXc\\mid\\epsilon$ generates even palindromes ⇒ **S**."
+          "title": "F. Number of parameters",
+          "body": "Two numbers at the declaration must agree with two numbers later at the use: $a^n b^m c^n d^m$, P."
+        },
+        {
+          "title": "G. Arithmetic expressions",
+          "body": "$d$ and $f$ are the brackets, $b$ and $c$ the operators, $g$ an operand: Q."
+        },
+        {
+          "title": "H. Palindromes",
+          "body": "$X \\to bXb \\mid cXc \\mid \\varepsilon$ grows equally at both ends: S."
+        },
+        {
+          "title": "Answer",
+          "body": "Option (C)."
         }
       ],
       "answer": {
@@ -3393,12 +3545,24 @@
       ],
       "steps": [
         {
-          "title": "Regular ones",
-          "body": "I: $a^*(bb)^*$ — regular. IV: $(a+b)^*c(a+b)^*$ — regular."
+          "title": "Language I",
+          "body": "Any number of $a$'s and then an even number of $b$'s: $a^*(bb)^*$. Regular."
         },
         {
-          "title": "Non-regular ones",
-          "body": "II: $\\{a^{2m}b^m\\}$ requires matching counts — pumping the $a$-block breaks $n=2m$. III: if $\\{a^nb^m: n\\ne m\\}$ were regular, its complement intersected with $a^*b^*$, i.e. $\\{a^nb^n\\}$, would be regular — contradiction."
+          "title": "Language II",
+          "body": "The number of $a$'s must be twice the number of $b$'s. That needs counting: not regular."
+        },
+        {
+          "title": "III",
+          "body": "If it were regular, then \"equal numbers\" would be regular too (by complement). But $a^n b^n$ is not regular. So III is not regular."
+        },
+        {
+          "title": "Language IV",
+          "body": "Any string, then a $c$, then any string: $(a + b)^* c (a + b)^*$. Regular."
+        },
+        {
+          "title": "Answer",
+          "body": "I and IV only: option (A)."
         }
       ],
       "answer": {
@@ -3445,12 +3609,28 @@
       ],
       "steps": [
         {
-          "title": "I, III, IV",
-          "body": "I false: recursion needs a fresh activation record per call, impossible with static allocation. III false: dynamic (stack/heap) allocation is exactly how recursion is implemented. IV false: Pascal-style languages implement nesting + recursion with a stack and access links."
+          "title": "Statement I",
+          "body": "Recursion needs a new set of variables for each call. Fixed places are not enough. False."
         },
         {
-          "title": "II and V",
-          "body": "II true: access links / displays are needed only to reach non-local variables of enclosing procedures, i.e. only with nesting. V true: a returned function may refer to locals of a frame that has been popped, so frames must live on the heap."
+          "title": "Statement II",
+          "body": "Access links lead to variables of the **surrounding** functions. Without nesting there are none. True."
+        },
+        {
+          "title": "III",
+          "body": "Dynamic storage is exactly what recursion uses. False."
+        },
+        {
+          "title": "Statement IV",
+          "body": "Pascal has nesting and recursion and works with a stack. False."
+        },
+        {
+          "title": "Statement V",
+          "body": "A returned function may still need variables of a call that has ended. On the stack they would be gone. So the heap is needed. True."
+        },
+        {
+          "title": "Answer",
+          "body": "II and V: option (A)."
         }
       ],
       "answer": {
@@ -3496,12 +3676,24 @@
       ],
       "steps": [
         {
-          "title": "Why merging adds no S-R conflict",
-          "body": "Suppose a merged LALR state has $[A\\to\\alpha\\cdot,\\ a]$ and $[B\\to\\beta\\cdot a\\gamma,\\ b]$. The shift item's core is in every LR(1) state being merged, so the LR(1) state that contributed $[A\\to\\alpha\\cdot, a]$ also contains a $B\\to\\beta\\cdot a\\gamma$ item ⇒ that LR(1) state already had the S-R conflict."
+          "title": "How LALR(1) comes from LR(1)",
+          "body": "States with the same items but different lookaheads are put together."
         },
         {
-          "title": "Conclude",
-          "body": "Conversely LR(1) S-R conflicts survive merging. Hence LALR(1) has S-R conflicts **iff** LR(1) does."
+          "title": "Can this make a new S-R conflict?",
+          "body": "A shift does not depend on the lookahead. If a shift and a reduce fight in the merged state, look at the old state from which this reduce came. It had the same items, so the same shift too. The conflict was already there."
+        },
+        {
+          "title": "The other way",
+          "body": "A conflict in LR(1) does not vanish by merging."
+        },
+        {
+          "title": "Answer",
+          "body": "Exactly when LR(1) has one: option (B)."
+        },
+        {
+          "title": "Remark",
+          "body": "New **reduce-reduce** conflicts can appear by merging."
         }
       ],
       "answer": {
@@ -3546,12 +3738,20 @@
       ],
       "steps": [
         {
-          "title": "Per-ACK growth",
-          "body": "Each ACK increases cwnd by 1 MSS. In one RTT, cwnd segments are ACKed, so cwnd $\\to 2\\cdot$cwnd: $1,2,4,8,\\dots$ MSS."
+          "title": "What each acknowledgement does",
+          "body": "In slow start the window grows by one segment for every acknowledgement."
         },
         {
-          "title": "Conclude",
-          "body": "Doubling per RTT is exponential growth (until ssthresh, after which congestion avoidance grows linearly)."
+          "title": "In one round trip",
+          "body": "A window of $w$ segments brings $w$ acknowledgements, so the window becomes $2w$."
+        },
+        {
+          "title": "Growth",
+          "body": "$1, 2, 4, 8, \\dots$: it doubles in every round trip, which is **exponential**. Option (D)."
+        },
+        {
+          "title": "Remark",
+          "body": "It grows linearly only later, in congestion avoidance. \"Slow\" refers to the small start."
         }
       ],
       "answer": {
@@ -3596,12 +3796,16 @@
       ],
       "steps": [
         {
-          "title": "Host bits",
-          "body": "$248 = 11111000_2$, so the mask has $8+8+5=21$ ones and $32-21=11$ host bits."
+          "title": "Write the mask in binary",
+          "body": "$255.255$ gives $16$ ones, and $248 = 11111000_2$ gives $5$ more: $21$ ones."
         },
         {
-          "title": "Usable hosts",
-          "body": "$2^{11}-2=2048-2=2046$ (network and broadcast addresses excluded)."
+          "title": "Host bits",
+          "body": "The remaining $32 - 21 = 11$ bits number the hosts."
+        },
+        {
+          "title": "Remove two addresses",
+          "body": "All zeros is the subnet itself and all ones is the broadcast address: $2^{11} - 2 = 2046$ hosts, option (C)."
         }
       ],
       "answer": {
@@ -3647,12 +3851,16 @@
       "given": "| Quantity | Value |\n|---|---|\n| Line rate $M$ | 10 Mbps |\n| Token rate $\\rho$ | 2 Mbps |\n| Bucket capacity $C$ | 16 Mb |",
       "steps": [
         {
-          "title": "Balance tokens",
-          "body": "$C+\\rho t = M t \\Rightarrow 16+2t=10t$."
+          "title": "What the bucket gives in t seconds",
+          "body": "The bucket starts with $16$ megabits of tokens and gains $2$ megabits every second. In $t$ seconds it can pay for $16 + 2t$ megabits."
         },
         {
-          "title": "Solve",
-          "body": "$8t=16 \\Rightarrow t=2$ seconds."
+          "title": "What sending at full speed needs",
+          "body": "At $10$ Mbps the computer sends $10t$ megabits in $t$ seconds."
+        },
+        {
+          "title": "Find when the tokens run out",
+          "body": "$$16 + 2t = 10t \\Rightarrow 8t = 16 \\Rightarrow t = 2 \\text{ seconds}$$ This is option (B)."
         }
       ],
       "answer": {
@@ -3698,12 +3906,16 @@
       ],
       "steps": [
         {
-          "title": "What listen() does",
-          "body": "`listen()` marks the socket passive and creates the pending-connection queue. Incoming SYNs are answered with SYN-ACK by the kernel, independent of whether the process is scheduled."
+          "title": "What listen does",
+          "body": "From now on the operating system itself accepts connection requests for this port and puts them in a queue."
         },
         {
-          "title": "Client side",
-          "body": "The client's `connect()` sends SYN, receives SYN-ACK, sends ACK and returns 0 — the connection sits in the server's accept queue until `accept()` is called."
+          "title": "What the client does",
+          "body": "`connect` runs the three-way handshake with the operating system of the server. The process S need not do anything."
+        },
+        {
+          "title": "Answer",
+          "body": "`connect` returns successfully: option (A). `accept` later only takes the finished connection from the queue."
         }
       ],
       "answer": {
@@ -3804,12 +4016,20 @@
       ],
       "steps": [
         {
-          "title": "Read before recursing",
-          "body": "?1 = `((c = getchar()) != '\\n')` stores the character in the frame's local `c` and recurses only for non-newline characters."
+          "title": "Reverse with recursion",
+          "body": "Read a character, let the recursion do the rest, and only **then** print the character."
         },
         {
-          "title": "Print while unwinding",
-          "body": "?2 = `putchar(c);` runs after the deeper calls return, so characters come out last-read-first. For input `ab\\n`: frames hold `a`, `b`, `\\n`; output is `\\n`, `b`, `a` — the reversed string."
+          "title": "Blank ?1",
+          "body": "It must read a character, store it in `c` and test for the end of the line: `((c = getchar()) != '\\n')`. In (A) the character is not stored, and in (C) nothing is read."
+        },
+        {
+          "title": "Blank ?2",
+          "body": "Print: `putchar(c)`. `getchar(c)` in (A) and (B) would be wrong."
+        },
+        {
+          "title": "Answer",
+          "body": "Option (D)."
         }
       ],
       "answer": {
@@ -4011,12 +4231,16 @@
       ],
       "steps": [
         {
-          "title": "Mutex xb",
-          "body": "Every access to `s` is bracketed by `Pb(xb) … Vb(xb)` — a critical section. If $x_b=0$ initially, the first `Pb(xb)` deadlocks. So $x_b=1$."
+          "title": "The job of xb",
+          "body": "It protects `s`, so that only one process changes it at a time. The first process must be able to go in: $x_b = 1$. With $0$ everybody would wait for ever."
         },
         {
-          "title": "Wait semaphore yb",
-          "body": "A process that drives $s<0$ must block on `Pb(yb)`; it continues only after a `V(s)` does `Vb(yb)`. If $y_b=1$, the first blocking process would pass straight through. So $y_b=0$."
+          "title": "The job of yb",
+          "body": "A process that must wait stops here until a V wakes it up. So it must be closed at the beginning: $y_b = 0$. With $1$ the first process would not wait."
+        },
+        {
+          "title": "Answer",
+          "body": "$1$ and $0$: option (C)."
         }
       ],
       "answer": {
@@ -4062,12 +4286,20 @@
       ],
       "steps": [
         {
-          "title": "Role of the ISR",
-          "body": "The device raises an interrupt when the transfer finishes; the ISR runs in both modes (B true). In synchronous I/O it wakes the blocked process (D true)."
+          "title": "What an ISR is for",
+          "body": "The device sends an interrupt when it has finished. The service routine is run then. This is so in **both** kinds of I/O, so (B) is true."
         },
         {
-          "title": "Process behaviour",
-          "body": "Synchronous: caller blocks until completion; asynchronous: caller continues and is notified later (C true). Statement A says no ISR in asynchronous I/O — false."
+          "title": "Synchronous",
+          "body": "The process waits, and the service routine wakes it up. (C) and (D) are true."
+        },
+        {
+          "title": "Statement (A)",
+          "body": "It says that the routine is not used in asynchronous I/O. That is not true."
+        },
+        {
+          "title": "Answer",
+          "body": "Option (A)."
         }
       ],
       "answer": {
@@ -4113,12 +4345,20 @@
       ],
       "steps": [
         {
-          "title": "Prevention vs avoidance",
-          "body": "Prevention denies one necessary condition (e.g. ordering resources, no hold-and-wait) and never computes safe states. Avoidance grants a request only if the resulting state is safe, which needs each process's maximum demand in advance."
+          "title": "Prevention",
+          "body": "Fixed rules make one of the four conditions impossible. Requests that break a rule are refused, even if the state would be safe."
         },
         {
-          "title": "Check the statements",
-          "body": "A attributes safe-state granting to prevention — not true. B, C, D are true: avoidance grants safe requests, is less restrictive, and needs a-priori maximum claims."
+          "title": "Avoidance",
+          "body": "At each request it is tested whether the state stays safe. For this the maximum need must be known."
+        },
+        {
+          "title": "Compare",
+          "body": "(A) says that prevention always grants a request when the state is safe. This is **not true**. (B), (C) and (D) are right."
+        },
+        {
+          "title": "Answer",
+          "body": "Option (A)."
         }
       ],
       "answer": {
@@ -4163,12 +4403,20 @@
       ],
       "steps": [
         {
-          "title": "Doubling",
-          "body": "Before the loop: 1 process. Every existing process executes each remaining `fork()`, so after iteration $k$ there are $2^k$ processes; after $n$ iterations, $2^n$."
+          "title": "One fork",
+          "body": "Every process that runs `fork()` becomes two."
         },
         {
-          "title": "Children only",
-          "body": "Child processes created $=2^n-1$ (all except the original). E.g. $n=2$: $2^2-1=3$."
+          "title": "After n rounds",
+          "body": "All processes go on with the loop, so the number doubles each time: $1, 2, 4, \\dots, 2^n$."
+        },
+        {
+          "title": "Only the children",
+          "body": "One of these is the original process: $2^n - 1$, option (B)."
+        },
+        {
+          "title": "Check",
+          "body": "$n = 2$: the parent makes a child, and then both make one more. That is $3$ children, and $2^2 - 1 = 3$."
         }
       ],
       "answer": {
@@ -4774,12 +5022,20 @@
       ],
       "steps": [
         {
-          "title": "Definition",
-          "body": "With delayed branching, the instruction in the slot (the next sequential instruction in memory after the branch) is always executed, whether or not the branch is taken; only then does the branch take effect."
+          "title": "The problem",
+          "body": "When a branch is executed, the next instruction in memory has already been fetched."
         },
         {
-          "title": "Result",
-          "body": "Only the next sequential instruction in memory is guaranteed to run on both outcomes — option (A)."
+          "title": "The idea",
+          "body": "Do not throw it away. The rule says that this instruction is **always** executed, whether the branch is taken or not."
+        },
+        {
+          "title": "Answer",
+          "body": "The instruction that follows the branch in memory: option (A)."
+        },
+        {
+          "title": "What the compiler does",
+          "body": "It puts something useful there, or an empty instruction (NOP)."
         }
       ],
       "answer": {
@@ -5040,11 +5296,15 @@
       "steps": [
         {
           "title": "Read the definition",
-          "body": "$X[i,j]$ is TRUE iff some subset of $\\{a_1,\\ldots,a_i\\}$ sums to $j$."
+          "body": "$X[i,j]$ is TRUE when some subset of the **first $i$** elements has sum exactly $j$."
         },
         {
-          "title": "Plug in",
-          "body": "Whole set: $i=n$; target: $j=W$. So $X[n,W]$ — option (C)."
+          "title": "Read the question",
+          "body": "We may use any of the $n$ elements, so $i = n$. The sum must be $W$, so $j = W$."
+        },
+        {
+          "title": "Answer",
+          "body": "The entry is $X[n, W]$, option (C). $X[1,W]$ would allow only the first element, and $X[n,0]$ is always TRUE (the empty subset)."
         }
       ],
       "answer": {
@@ -5144,12 +5404,20 @@
       ],
       "steps": [
         {
-          "title": "Tables from Q82",
-          "body": "M(M1, M2, M3, P1), P(P1, P2), N(P1, N1, N2)."
+          "title": "Turn each entity set into a table",
+          "body": "From the diagram, M has attributes M1, M2, M3; P has P1, P2; N is a weak entity set with N1, N2."
         },
         {
-          "title": "Match",
-          "body": "{M1, M2, M3, P1} is exactly table M with R1 absorbed — option (A)."
+          "title": "Place the relationships",
+          "body": "R1 is many-to-one from M to P, so the key P1 goes into M as a foreign key and R1 needs no table. N is weak and depends on P, so P1 joins its key and R2 needs no table either."
+        },
+        {
+          "title": "Write the final tables",
+          "body": "M(M1, M2, M3, P1), P(P1, P2), N(P1, N1, N2): three tables."
+        },
+        {
+          "title": "Match the options",
+          "body": "Only {M1, M2, M3, P1} is one of these tables: option (A). The set {M1, P1} in (D) would be a separate table for R1, which is not needed."
         }
       ],
       "answer": {
