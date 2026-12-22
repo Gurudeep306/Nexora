@@ -11,7 +11,7 @@ const idea: Page = {
   summary: 'Give a value a name, read it, change it. A copy does not follow.',
   minutes: 8,
   blocks: [
-    { t: 'viz', algo: 'pl-var-copy', caption: 'A **variable** is a name for a value. The value can change while the program runs.' },
+    { t: 'viz', algo: 'pl-var-copy', caption: 'A variable is a name for a value. The value can change while the program runs.' },
     { t: 'syntax', id: 'make', title: 'Make a variable' },
     { t: 'bridge', id: 'idea', title: 'Variables in another language', rows: [{ id: 'make', name: 'Make it' }, { id: 'change', name: 'Change it' }, { id: 'show', name: 'Print it' }] },
     {
@@ -65,8 +65,8 @@ const declare: Page = {
       title: 'Follow x',
       ask: {
         q: 'What does it print?',
-        options: ['14', '11', '3', '10'],
-        answer: 0,
+        options: ['11', '3', '14', '10'],
+        answer: 2,
         why: '3 + 4 is 7, stored in x. Then 7 * 2 is 14. Each line starts from what the line above left behind.',
       },
     },
@@ -103,7 +103,7 @@ const types: Page = {
   summary: 'Whole numbers, decimals, text, and true or false.',
   minutes: 9,
   blocks: [
-    { t: 'viz', algo: 'pl-var-types', caption: 'A **type** says what kind of value it is, and so what you can do with it.' },
+    { t: 'viz', algo: 'pl-var-types', caption: 'A type says what kind of value it is, and so what you can do with it.' },
     { t: 'syntax', id: 'typed', title: 'A decimal number' },
     {
       t: 'bridge',
@@ -123,8 +123,8 @@ const types: Page = {
       title: 'With and without quotes',
       ask: {
         q: 'What is printed?',
-        options: ['2, then 1 + 1', '2, then 2', '1 + 1, twice', 'An error'],
-        answer: 0,
+        options: ['2, then 2', '2, then 1 + 1', '1 + 1, twice', 'An error'],
+        answer: 1,
         why: 'Without quotes it is a sum, so it is worked out. With quotes it is text, printed as it stands.',
       },
     },
@@ -161,7 +161,7 @@ const constants: Page = {
   summary: 'Name a fixed fact once, and use the name everywhere.',
   minutes: 7,
   blocks: [
-    { t: 'viz', algo: 'pl-var-locked', caption: 'A **constant** keeps its first value. Most languages guard it for you.' },
+    { t: 'viz', algo: 'pl-var-locked', caption: 'A constant keeps its first value. Most languages guard it for you.' },
     { t: 'syntax', id: 'constant', title: 'Make a constant' },
     { t: 'bridge', id: 'constants', title: 'Constants in another language', rows: [{ id: 'make', name: 'Make it' }, { id: 'change', name: 'Try to change it' }] },
     {
@@ -216,8 +216,8 @@ const names: Page = {
       title: 'max and MAX',
       ask: {
         q: 'What is printed first?',
-        options: ['64', '100', 'Both on one line', 'An error: the name is used twice'],
-        answer: 0,
+        options: ['100', 'Both on one line', 'An error: the name is used twice', '64'],
+        answer: 3,
         why: 'Capitals count, so `max` and `MAX` are two different names. The first print uses `max`.',
       },
     },

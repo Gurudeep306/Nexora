@@ -25,9 +25,9 @@ console.log("Pune");   // @s1
 console.log("Mumbai");  // last stop @s3,note
 `,
     'pl-three-gates': prog`
-console.log("Hello);   // program 1 @quote
-console.log(n.length);   // program 2: n is null @crash
-console.log(6 + 7);   // program 3 @sum
+console.log("Hello);   // @quote
+console.log(n.length);   // @crash
+console.log(6 + 7);   // @sum
 `,
   },
   syntax: {

@@ -115,8 +115,8 @@ export const questions: Question[] = [
     difficulty: 'medium',
     title: 'A comment mark in quotes',
     prompt: 'What does this print?',
-    options: ['All of the text', 'Only the part before the mark', 'Only the part after the mark', 'Nothing: it is an error'],
-    answer: 0,
+    options: ['Only the part before the mark', 'Only the part after the mark', 'Nothing: it is an error', 'All of the text'],
+    answer: 3,
     explain: 'Inside quotes a comment mark is just text.',
   },
 

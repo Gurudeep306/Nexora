@@ -32,9 +32,9 @@ fn main() {   // @start
 }
 `,
     'pl-three-gates': prog`
-println!("Hello);   // program 1 @quote
-println!("{}", 6 / n);   // program 2: n is 0 @crash
-println!("{}", 6 + 7);   // program 3 @sum
+println!("Hello);   // @quote
+println!("{}", 6 / n);   // @crash
+println!("{}", 6 + 7);   // @sum
 `,
   },
   syntax: {

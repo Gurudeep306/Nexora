@@ -46,8 +46,8 @@ export const questions: Question[] = [
     difficulty: 'medium',
     title: 'Not like maths',
     prompt: 'In maths, x = x + 1 is impossible. Why does it work in a program?',
-    options: ['`=` means "store this here", not "is equal to"', 'The computer ignores the second x', 'x stands for two different variables', 'It works only when x is 0'],
-    answer: 0,
+    options: ['The computer ignores the second x', 'x stands for two different variables', 'It works only when x is 0', '`=` means "store this here", not "is equal to"'],
+    answer: 3,
     explain: 'It is an instruction: work out the right side with the old value, then store the result.',
   },
   {
@@ -82,8 +82,8 @@ export const questions: Question[] = [
     difficulty: 'easy',
     title: 'Why name it?',
     prompt: 'A program uses the number 72 in six places, always for the seats on a bus. What does a constant give you?',
-    options: ['One place to change it, and a name that explains it', 'A program that always runs faster', 'A number that takes no memory', 'Nothing, if you remember what 72 means'],
-    answer: 0,
+    options: ['A program that always runs faster', 'One place to change it, and a name that explains it', 'A number that takes no memory', 'Nothing, if you remember what 72 means'],
+    answer: 1,
     explain: 'You change one line, not six, and the reader sees "seats", not a bare 72.',
   },
   {
@@ -94,8 +94,8 @@ export const questions: Question[] = [
     difficulty: 'easy',
     title: 'Which one is a constant?',
     prompt: 'Which of these should be a constant?',
-    options: ['Days in a week', 'A player\'s score', 'The time now', 'The number of people online'],
-    answer: 0,
+    options: ['A player\'s score', 'The time now', 'Days in a week', 'The number of people online'],
+    answer: 2,
     explain: 'It has one value that stays true for the whole program. The others change while it runs.',
   },
   {

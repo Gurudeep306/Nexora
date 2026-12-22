@@ -25,9 +25,9 @@ print("Pune")   # @s1
 print("Mumbai")  # last stop @s3,note
 `,
     'pl-three-gates': prog`
-print("Hello)   # program 1 @quote
-print(6 / n)   # program 2: n is 0 @crash
-print(6 + 7)   # program 3 @sum
+print("Hello)   # @quote
+print(6 / n)   # @crash
+print(6 + 7)   # @sum
 `,
   },
   syntax: {

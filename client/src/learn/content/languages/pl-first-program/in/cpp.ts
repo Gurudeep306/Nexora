@@ -38,9 +38,9 @@ int main() {   // @start
 }
 `,
     'pl-three-gates': prog`
-std::cout << "Hello\n;   // program 1 @quote
-std::cout << 6 / n << "\n";   // program 2: n is 0 @crash
-std::cout << 6 + 7 << "\n";   // program 3 @sum
+std::cout << "Hello\n;   // @quote
+std::cout << 6 / n << "\n";   // @crash
+std::cout << 6 + 7 << "\n";   // @sum
 `,
   },
   syntax: {

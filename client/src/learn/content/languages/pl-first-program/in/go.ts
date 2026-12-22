@@ -44,9 +44,9 @@ func main() {   // @start
 }
 `,
     'pl-three-gates': prog`
-fmt.Println("Hello)   // program 1 @quote
-fmt.Println(6 / n)   // program 2: n is 0 @crash
-fmt.Println(6 + 7)   // program 3 @sum
+fmt.Println("Hello)   // @quote
+fmt.Println(6 / n)   // @crash
+fmt.Println(6 + 7)   // @sum
 `,
   },
   syntax: {

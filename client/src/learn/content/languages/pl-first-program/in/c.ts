@@ -41,9 +41,9 @@ int main(void) {   // @start
 }
 `,
     'pl-three-gates': prog`
-printf("Hello\n);   // program 1 @quote
-printf("%d\n", 6 / n);   // program 2: n is 0 @crash
-printf("%d\n", 6 + 7);   // program 3 @sum
+printf("Hello\n);   // @quote
+printf("%d\n", 6 / n);   // @crash
+printf("%d\n", 6 + 7);   // @sum
 `,
   },
   syntax: {

@@ -1,5 +1,5 @@
 import { trace } from '../../../engine/tracer'
-import type { Algorithm, GraphNode } from '../../../engine/types'
+import type { Algorithm } from '../../../engine/types'
 import type { PlLang } from '../langs'
 
 /*
@@ -9,8 +9,6 @@ import type { PlLang } from '../langs'
  */
 
 const COMPILED: PlLang[] = ['c', 'cpp', 'java', 'go', 'rust']
-const row = (nodes: [string, string][]): GraphNode[] => nodes.map(([id, label], i) => ({ id, label, x: 8 + (84 * i) / (nodes.length - 1), y: 50 }))
-
 /* ── Page 1: your text travels to the CPU ── */
 
 const TOOL: Partial<Record<PlLang, { file: string; tool: string; made: string; vm?: string }>> = {
@@ -32,26 +30,27 @@ export const pipeline: Algorithm = {
   run: (_, lang = 'python') => {
     const { file, tool, made, vm } = TOOL[lang] ?? TOOL.python!
     const checksNames = COMPILED.includes(lang)
-    const nodes: [string, string][] = [['src', file], ['tool', tool], ['made', made], ...(vm ? [['vm', vm] as [string, string]] : []), ['cpu', 'CPU']]
+    const the = vm === 'JVM' ? 'The JVM' : vm
+    const stops: [string, string][] = [['your text', file], ['translate', tool], ['the result', made], ...(vm ? [['carry it out', vm] as [string, string]] : []), ['do the work', 'CPU']]
     return trace((t) => {
-      const g = t.graph('path', row(nodes), nodes.slice(1).map((n, i) => ({ from: nodes[i][0], to: n[0] })), { label: 'The route', directed: true })
-      let last = 'src'
-      const go = (to: string, step: string, note: string) => {
+      const g = t.grid('path', stops.map((s) => [s[1]]), { rowLabels: stops.map((s) => s[0]) })
+      let at = -1
+      const next = (step: string, note: string) => {
+        at++
         g.clear()
-        for (const [id] of nodes.slice(0, nodes.findIndex((n) => n[0] === to))) g.role(id, 'done')
-        g.role(to, 'active')
-        if (to !== last) g.edgeRole(last, to, 'active')
-        last = to
+        for (let i = 0; i < at; i++) {
+          g.role(i, 0, 'done')
+          g.arrow([i, 0], [i + 1, 0])
+        }
+        g.role(at, 0, 'active')
         t.step(step, note)
       }
-      go('src', 'write', `${file} is plain text. The CPU cannot read it.`)
-      go('tool', 'compile', checksNames ? `${tool} checks every line first. One mistake and nothing runs.` : `The whole file is translated first. Only its grammar is checked.`)
-      go('made', 'emit', vm ? `The result is bytecode: simple steps for a pretend computer.` : `The result is machine code, saved as ${made}. This is done once.`)
-      if (vm) go('vm', 'load', `${vm} is that pretend computer. It carries out the steps one by one.`)
-      go('cpu', 'run', vm ? `The CPU does the real work, through ${vm}.` : `The CPU runs ${made} directly. No translator is needed now.`)
-      g.clear()
-      for (const [id] of nodes) g.role(id, 'done')
-      g.role('cpu', 'found')
+      next('write', `${file} is plain text. The CPU cannot read it.`)
+      next('compile', checksNames ? `${tool} checks every line first. One mistake and nothing runs.` : 'The whole file is translated first. Only its grammar is checked.')
+      next('emit', vm ? 'The result is bytecode: simple steps for a pretend computer.' : `The result is machine code, saved as ${made}. This is done once.`)
+      if (vm) next('load', `${the} is that pretend computer. It carries out the steps one by one.`)
+      next('run', vm ? `The CPU does the real work, through ${vm === 'JVM' ? 'the JVM' : vm}.` : `The CPU runs ${made} directly. No translator is needed now.`)
+      g.role(at, 0, 'found')
       t.print('Hello, world!')
       t.step('output', 'Your text appears on the screen.')
     })
@@ -159,30 +158,29 @@ export const skipping: Algorithm = {
 export const gates: Algorithm = {
   id: 'pl-three-gates',
   title: 'Three mistakes, three moments',
-  legend: { active: 'here now', done: 'passed', removed: 'stopped here', found: 'you must notice' },
+  legend: { active: 'here now', done: 'passed', removed: 'stopped here', pivot: 'wrong, and silent', dim: 'stopped earlier' },
   inputs: [],
   code: {},
   run: (_, lang = 'python') =>
     trace((t) => {
-      const nodes: [string, string][] = [['src', 'your file'], ['check', 'check'], ['run', 'run'], ['out', 'answer']]
-      const g = t.graph('gates', row(nodes), [{ from: 'src', to: 'check' }, { from: 'check', to: 'run' }, { from: 'run', to: 'out' }], { label: 'Every program passes these', directed: true })
-      const at = (id: string, role: 'active' | 'removed' | 'found', step: string, note: string) => {
-        g.clear()
-        const i = nodes.findIndex((n) => n[0] === id)
-        for (const [d] of nodes.slice(0, i)) g.role(d, 'done')
-        if (i > 0) g.edgeRole(nodes[i - 1][0], id, role === 'active' ? 'active' : role)
-        g.role(id, role)
+      const g = t.grid('gates', [0, 1, 2].map(() => ['', '', '']), { rowLabels: ['program 1', 'program 2', 'program 3'], colLabels: ['check', 'run', 'answer'] })
+      const at = (r: number, c: number, text: string, role: 'active' | 'removed' | 'pivot', step: string, note: string) => {
+        // One fault at a time: an earlier program's stop goes quiet.
+        for (const k of Object.keys(g.roles)) if (g.roles[k] === 'removed') g.roles[k] = 'dim'
+        g.set(r, c, text)
+        g.role(r, c, role)
         t.step(step, note)
+        if (role !== 'active') return
+        g.set(r, c, 'ok')
+        g.role(r, c, 'done')
       }
-      at('src', 'active', 'quote', 'Program 1 has a missing quote.')
-      at('check', 'removed', 'quote', 'The check finds it. Nothing runs at all.')
-      at('src', 'active', 'crash', lang === 'js' ? 'Program 2 asks for the length of nothing.' : 'Program 2 divides by zero.')
-      at('check', 'active', 'crash', 'Its grammar is fine, so the check lets it through.')
-      at('run', 'removed', 'crash', 'It stops while running, on that line.')
-      at('src', 'active', 'sum', 'Program 3 adds where it should multiply.')
-      at('check', 'active', 'sum', 'The check has no complaint.')
-      at('run', 'active', 'sum', 'It runs to the end.')
-      at('out', 'found', 'sum', 'The answer is wrong, and nobody says so. Only you can notice.')
+      t.step('quote', 'Three programs, each with one mistake.')
+      at(0, 0, 'stop', 'removed', 'quote', 'Program 1 has no closing quote. The check finds it, and nothing runs.')
+      at(1, 0, 'ok', 'active', 'crash', lang === 'js' ? 'Program 2 asks for the length of n, but n is null. Its grammar is fine.' : 'Program 2 divides by n, and n is 0. Its grammar is fine.')
+      at(1, 1, 'stop', 'removed', 'crash', 'It starts, and stops on that line.')
+      at(2, 0, 'ok', 'active', 'sum', 'Program 3 should multiply 6 by 7, but it adds. The check sees nothing wrong.')
+      at(2, 1, 'ok', 'active', 'sum', 'It runs to the end.')
+      at(2, 2, '13', 'pivot', 'sum', '13, not 42. Nobody tells you. Only you can notice.')
     }),
 }
 

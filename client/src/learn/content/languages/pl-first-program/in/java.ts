@@ -38,9 +38,9 @@ public class Main {
 }
 `,
     'pl-three-gates': prog`
-System.out.println("Hello);   // program 1 @quote
-System.out.println(6 / n);   // program 2: n is 0 @crash
-System.out.println(6 + 7);   // program 3 @sum
+System.out.println("Hello);   // @quote
+System.out.println(6 / n);   // @crash
+System.out.println(6 + 7);   // @sum
 `,
   },
   syntax: {

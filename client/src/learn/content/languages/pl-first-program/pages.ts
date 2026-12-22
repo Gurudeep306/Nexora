@@ -21,8 +21,8 @@ const runs: Page = {
       title: 'Hello, world',
       ask: {
         q: 'What appears on the screen?',
-        options: ['Hello, world!', '"Hello, world!"', 'Hello, world! and the rest of the code', 'Nothing'],
-        answer: 0,
+        options: ['"Hello, world!"', 'Hello, world! and the rest of the code', 'Nothing', 'Hello, world!'],
+        answer: 3,
         why: 'The quotes tell the computer where the text begins and ends. They are not printed.',
       },
     },
@@ -80,8 +80,8 @@ const anatomy: Page = {
       title: 'Order matters',
       ask: {
         q: 'Which line is printed first?',
-        options: ['To: Mumbai', 'From: Pune', 'NexoraGuru Express', 'All three at once'],
-        answer: 0,
+        options: ['From: Pune', 'To: Mumbai', 'NexoraGuru Express', 'All three at once'],
+        answer: 1,
         why: 'The computer follows the order you wrote. It does not know that a ticket starts with its title.',
       },
     },
@@ -143,8 +143,8 @@ const printing: Page = {
       title: 'Three prints',
       ask: {
         q: 'How many lines appear?',
-        options: ['One', 'Two', 'Three', 'None'],
-        answer: 0,
+        options: ['Two', 'Three', 'One', 'None'],
+        answer: 2,
         why: 'Only the last print ends its line, so all three pieces land next to each other.',
       },
     },
@@ -262,8 +262,8 @@ const errors: Page = {
       title: 'No message at all',
       ask: {
         q: 'It should print the average of 70 and 90. What does it print?',
-        options: ['Average: 115', 'Average: 80', 'Average: 160', 'An error'],
-        answer: 0,
+        options: ['Average: 80', 'Average: 160', 'Average: 115', 'An error'],
+        answer: 2,
         why: 'Division happens before addition: half of 90 is 45, and 70 + 45 is 115. The computer did exactly what was written.',
       },
     },
