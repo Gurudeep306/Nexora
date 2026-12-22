@@ -20,8 +20,8 @@ test('both tables are the ones the chapter scripts check', () => {
 
 test('every step has a title and a reason that fit', async () => {
   const { tableFrames, pathFrames } = await load('frames.ts');
-  const { CASES, TABLES } = await load('rules.ts');
-  const all = [...Object.keys(TABLES).map(tableFrames), ...Object.keys(CASES).map(pathFrames)];
+  const { CASES, TABLES, tableOf } = await load('rules.ts');
+  const all = [...Object.values(TABLES).map(tableFrames), ...Object.keys(TABLES).flatMap((n) => TABLES[n].rows.map((r) => tableFrames(tableOf(n, [r.id])))), ...Object.keys(CASES).map(pathFrames)];
   for (const frames of all) {
     assert.ok(frames.length >= 2 && frames.length <= 9);
     for (const f of frames) {
@@ -43,8 +43,8 @@ test('the figure files are good, and bad ones are refused', async () => {
   const { figureProblems } = await import(pathToFileURL(path.join(root, 'client/src/motion/figures.ts')).href);
   const dir = path.join(root, 'content/gate-notes/toc/machines');
   const files = fs.readdirSync(dir).filter((f) => f.startsWith('toc-11-'));
-  assert.equal(files.length, 3);
+  assert.ok(files.length >= 3);
   for (const f of files) assert.deepEqual(figureProblems(JSON.parse(fs.readFileSync(path.join(dir, f), 'utf8'))), [], f);
   const base = { kind: 'revision', title: 'T' };
-  for (const bad of [base, { ...base, show: 'table', table: 'x' }, { ...base, show: 'path', cases: ['equal'] }, { ...base, show: 'path', cases: ['equal', 'toString'] }, { ...base, show: 'table', table: 'closure', extra: 1 }]) assert.ok(figureProblems(bad).length, JSON.stringify(bad));
+  for (const bad of [base, { ...base, show: 'table', table: 'x' }, { ...base, show: 'path', cases: ['equal'] }, { ...base, show: 'path', cases: ['equal', 'toString'] }, { ...base, show: 'table', table: 'closure', extra: 1 }, { ...base, show: 'table', table: 'closure', rows: ['nope'] }]) assert.ok(figureProblems(bad).length, JSON.stringify(bad));
 });

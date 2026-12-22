@@ -3,7 +3,7 @@
   watches, each with a title and a reason.
 */
 import type { Lesson } from '../model.ts'
-import { CASES, GATES, NONE, TABLES, exceptions, type CaseId, type Row, type TableName } from './rules.ts'
+import { CASES, GATES, NONE, exceptions, type BigTable, type CaseId, type Row } from './rules.ts'
 
 export interface TableFrame {
   title: string
@@ -22,8 +22,7 @@ export interface PathFrame {
 
 const list = (rows: Row[]) => rows.map((r) => r.name).join(', ')
 
-export function tableFrames(name: TableName): TableFrame[] {
-  const t = TABLES[name]
+export function tableFrames(t: BigTable): TableFrame[] {
   return t.columns.map((c, i) => {
     const e = exceptions(t, c.id)
     const few = e.yes.length < e.no.length

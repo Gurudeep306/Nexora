@@ -7,7 +7,7 @@ The two big tables of the Theory of Computation, and the path from a language to
 
 | `show` | Fields | The student can |
 |---|---|---|
-| `table` | `table`: `closure` or `decidable` | read it class by class, press a cell for its reason, or fill it in from memory |
+| `table` | `table`: `closure` or `decidable`; `rows`: only these rows, for one example | read it class by class, press a cell for its reason, or fill it in from memory |
 | `path` | `cases`: two or more ids from `CASES` in `rules.ts` | watch a language meet the six questions, or answer them |
 
 Every file also has a `title` and an optional `hint`. A bad file stops the notes build (`revisionProblems` in `spec.ts`).

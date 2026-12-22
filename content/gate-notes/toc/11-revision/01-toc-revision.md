@@ -65,6 +65,115 @@ $\overline{L_2}$ is context-sensitive, so it is recursive too.
 :::
 ::::
 
+:::trick{#keep-class title="Meet a regular language, keep the class" depth="quick"}
+$L \cap R$ and $L - R$ stay in the class of $L$ when $R$ is regular. No climbing is needed.
+
+- **Works when:** the regular language is the second one, after ∩ or −.
+- **Fails when:** it comes first. $\Sigma^* - L$ is the complement of $L$, and CFLs are not closed under it.
+- **Example:** a CFL minus a regular language is context-free.
+:::
+
+:::trick{#all-or-nothing title="Put in ∅ and Σ*" depth="quick"}
+To break “if the result is regular, so is $L$”, let the other language be $\varnothing$ or $\Sigma^*$. They swallow $L$.
+
+- **Works when:** the claim holds for every choice of the other language.
+- **Fails when:** the claim fixes both results. If $L_1 \cup L_2$ and $L_1 \cap L_2$ are regular, use $a^nb^n$ and its complement.
+- **Example:** $\varnothing \cap L = \varnothing$ is regular for every $L$.
+:::
+
+::::example{#ex-cl-meet view="row" level="easy" title="One regular language in the pair" adds="meeting a regular language keeps the class" depth="quick"}
+$L_1$ is context-free. Is $L_1 \cap L_2$ always context-free when $L_2$ is regular? And when $L_2$ is context-free?
+
+:::step{why="A DFA has no stack of its own, so it can run beside the PDA."}
+Regular: yes.
+:::
+
+:::step{why="Two PDAs would need two stacks."}
+Context-free: no. $a^nb^nc^m$ and $a^mb^nc^n$ meet in $a^nb^nc^n$.
+:::
+
+:::answer
+**Yes**, then **no**.
+:::
+
+:::machine{#fig-ex-cl-meet spec="toc-11-ex-meet" depth="quick"}
+:::
+::::
+
+::::example{#ex-cl-finite view="row" level="medium" title="One string more" adds="a finite change never changes the class" depth="quick"}
+$L \cup \{ab\}$ is regular. Must $L$ be regular?
+
+:::step{why="Get L back from the union."}
+$L$ is $L \cup \{ab\}$, or the same without `ab`.
+:::
+
+:::step{why="A regular language minus a finite one is regular."}
+Both choices are regular.
+:::
+
+:::answer
+**Yes.** The same holds for each class in the table.
+:::
+::::
+
+::::example{#ex-cl-join view="row" level="medium" title="A union that is safe" adds="a no in the table can turn into a yes when one side is regular" depth="quick"}
+$D$ is deterministic context-free and $R$ is regular. Is $D \cup R$ deterministic context-free?
+
+:::step{why="The row for union says no, but it speaks about two DCFLs."}
+Use De Morgan: $D \cup R = \overline{\overline{D} \cap \overline{R}}$.
+:::
+
+:::step{why="Follow the rows for complement and ∩ regular."}
+Each step stays deterministic context-free.
+:::
+
+:::answer
+**Yes.**
+:::
+
+:::machine{#fig-ex-cl-join spec="toc-11-ex-join" depth="quick"}
+:::
+::::
+
+::::example{#ex-cl-back view="row" level="gate" title="Read a rule backwards" adds="closure says nothing about the operands" depth="quick"}
+$L_1$ and $L_1 \cap L_2$ are both regular. Must $L_2$ be regular?
+
+:::step{why="Closure goes from the operands to the result, not back."}
+Look for an $L_1$ that hides $L_2$.
+:::
+
+:::step{why="∅ hides everything."}
+$\varnothing \cap L_2 = \varnothing$ for every $L_2$, even $a^nb^n$.
+:::
+
+:::answer
+**No.** $L_2$ need not even be RE.
+:::
+::::
+
+::::example{#ex-cl-differ view="row" level="gate" title="Two differences of one pair" adds="the order inside a difference decides the class" depth="quick"}
+$L_1$ is recursive and $L_2$ is RE. Which of $L_2 - L_1$ and $L_1 - L_2$ is always RE?
+
+:::step{why="Write each one with a complement."}
+$L_2 \cap \overline{L_1}$ and $L_1 \cap \overline{L_2}$
+:::
+
+:::step{why="Only the complement of a recursive language is safe."}
+The first is an intersection of two RE languages.
+:::
+
+:::step{why="Take Σ* for L₁ in the second."}
+$\Sigma^* - L_2 = \overline{L_2}$ may not be RE.
+:::
+
+:::answer
+Only $L_2 - L_1$.
+:::
+
+:::machine{#fig-ex-cl-differ spec="toc-11-ex-differ" depth="quick"}
+:::
+::::
+
 :::practice{id="nx-toc-11-01-q01" view="row" title="Which are always RE?" depth="quick"}
 :::
 
@@ -91,6 +200,136 @@ The second set is $a^nb^nc^n$. The input's own cells are enough.
 
 :::answer
 Deterministic context-free, then context-sensitive.
+:::
+::::
+
+:::trick{#count-comparisons title="Count the comparisons" depth="quick"}
+Count the blocks that must be compared without a limit. None: regular. One: one stack. Two that cross or share a block: context-sensitive.
+
+- **Works when:** the language is made of blocks with conditions on their lengths.
+- **Fails when:** the pairs are nested. $a^mb^nc^nd^m$ has two comparisons, and one stack does both.
+- **Example:** $a^nb^nc^n$ needs $a = b$ and $b = c$: not context-free.
+:::
+
+:::trick{#one-letter title="One letter: regular or not context-free" depth="quick"}
+Over one letter, context-free and regular are the same. So look at the lengths: if they repeat from some point on, regular. If not, not even context-free.
+
+- **Works when:** the alphabet has one letter.
+- **Fails when:** it has two. $a^nb^n$ is context-free and not regular.
+- **Example:** $a^{n^2}$ is not context-free, and $a^{2n+1}$ is regular.
+:::
+
+::::example{#ex-pa-mod view="row" level="easy" title="Equal, or equal remainders?" adds="a remainder needs a fixed amount of memory" depth="quick"}
+Find the class of $\{a^ib^j \mid i \equiv j \pmod 3\}$ and of $\{a^ib^j \mid i = j\}$.
+
+:::step{why="How much must be remembered after the a’s?"}
+First set: one of 3 remainders. Second set: the whole number $i$.
+:::
+
+:::answer
+**Regular**, then **deterministic context-free**.
+:::
+
+:::machine{#fig-ex-pa-mod spec="toc-11-ex-mod" depth="quick"}
+:::
+::::
+
+::::example{#ex-pa-marker view="row" level="medium" title="A marker in the middle" adds="a marker takes the guess away" depth="quick"}
+Find the class of $\{wcw^R\}$ and of $\{ww^R\}$ for $w \in \{a, b\}^*$.
+
+:::step{why="When must the machine stop pushing?"}
+With c: when c comes. Without it: nobody says.
+:::
+
+:::step{why="Only a guess can find a middle that is not marked."}
+The second needs a machine that guesses.
+:::
+
+:::answer
+**Deterministic context-free**, then **context-free only**.
+:::
+
+:::machine{#fig-ex-pa-marker spec="toc-11-ex-marker" depth="quick"}
+:::
+::::
+
+::::example{#ex-pa-arcs view="row" level="medium" title="Two pairs of blocks" adds="nested arcs fit one stack, crossing arcs do not" depth="quick"}
+Find the class of $a^mb^nc^nd^m$ and of $a^mb^nc^md^n$.
+
+:::step{why="Draw an arc from each block to its partner."}
+First: b–c lies inside a–d. Second: a–c crosses b–d.
+:::
+
+:::step{why="A stack gives back the newest block first."}
+That is right for nested arcs only.
+:::
+
+:::answer
+**Deterministic context-free**, then **context-sensitive**.
+:::
+
+:::machine{#fig-ex-pa-arcs spec="toc-11-ex-arcs" depth="quick"}
+:::
+::::
+
+::::example{#ex-pa-copy view="row" level="gate" title="The complement is easier" adds="a language and its complement can sit in different classes" depth="quick"}
+$C = \{ww \mid w \in \{a, b\}^*\}$ is not context-free. What about $\overline{C}$?
+
+:::step{why="To be outside C, one fault is enough. A guess can find it."}
+An odd length, or a place where the two halves differ.
+:::
+
+:::step{why="Such a string of even length is x y, both of odd length, with different middle letters."}
+Two counts, one after the other: one stack.
+:::
+
+:::answer
+$\overline{C}$ is **context-free**. It is not deterministic, or $C$ would be too.
+:::
+
+:::machine{#fig-ex-pa-copy spec="toc-11-ex-copy" depth="quick"}
+:::
+::::
+
+::::example{#ex-pa-prime view="row" level="gate" title="Prime lengths" adds="over one letter there is nothing between regular and context-sensitive" depth="quick"}
+Find the class of $\{a^p \mid p \text{ is prime}\}$.
+
+:::step{why="One letter: context-free would mean regular."}
+A regular set of lengths repeats from some point on.
+:::
+
+:::step{why="Between two primes there are gaps of any size."}
+The lengths never repeat: not regular, not context-free.
+:::
+
+:::step{why="Divisions can be tried inside the input."}
+No extra cells are needed.
+:::
+
+:::answer
+**Context-sensitive.**
+:::
+
+:::machine{#fig-ex-pa-prime spec="toc-11-ex-prime" depth="quick"}
+:::
+::::
+
+::::example{#ex-pa-empty view="row" level="gate" title="Some word, or no word" adds="finding one word can end, checking that there is none cannot" depth="quick"}
+Which is RE: the machines $M$ with $L(M) \ne \varnothing$, or those with $L(M) = \varnothing$?
+
+:::step{why="One accepted word is a proof. Search for it."}
+Run $M$ on all words in turns: RE.
+:::
+
+:::step{why="If both were RE, both would be recursive."}
+Rice’s theorem says they are not.
+:::
+
+:::answer
+Only $L(M) \ne \varnothing$.
+:::
+
+:::machine{#fig-ex-pa-empty spec="toc-11-ex-empty" depth="quick"}
 :::
 ::::
 
@@ -127,6 +366,115 @@ Decidable, decidable, undecidable.
 “Halts on $w$ within 1000 steps” is decidable for every machine. Run it for 1000 steps and look.
 :::
 
+:::trick{#run-on-one title="One given word? Run it" depth="quick"}
+If the question gives you the word and the machine always halts, run it and look. That is a decision.
+
+- **Works when:** the machine always halts, or can only be in finitely many configurations, as an LBA.
+- **Fails when:** it may run for ever. For any Turing machine, “is $w$ in $L$” is undecidable.
+- **Example:** “Does this LBA accept `abba`?” is decidable, but “does it accept anything?” is not.
+:::
+
+:::trick{#flip-to-empty title="“Every string” is “the complement is empty”" depth="quick"}
+Swap the machine’s answers, then ask if anything is left.
+
+- **Works when:** the class has complements **and** its emptiness is decidable: DFA and deterministic PDA.
+- **Fails when:** one of the two is missing. A CFG has no complement, and emptiness of an LBA is undecidable.
+- **Example:** “Does this DPDA accept $\Sigma^*$?” is decidable.
+:::
+
+::::example{#ex-de-equal view="row" level="easy" title="Do two expressions agree?" adds="equality of regular languages is emptiness of the strings where they differ" depth="quick"}
+Is it decidable whether two regular expressions describe the same language?
+
+:::step{why="Turn both into DFAs and run them side by side."}
+Accept when exactly one of them accepts.
+:::
+
+:::step{why="Equal means that this machine accepts nothing."}
+Emptiness of a DFA is a search in a graph.
+:::
+
+:::answer
+**Decidable.**
+:::
+
+:::machine{#fig-ex-de-equal spec="toc-11-ex-equal" depth="quick"}
+:::
+::::
+
+::::example{#ex-de-loops view="row" level="medium" title="Three questions about one grammar" adds="“finite” can be read from the grammar, “everything” cannot" depth="quick"}
+$G$ is a CFG. Which are decidable: $L(G) = \varnothing$, $L(G)$ is finite, $L(G) = \Sigma^*$?
+
+:::step{why="Mark the variables that can produce a string."}
+Emptiness: decidable.
+:::
+
+:::step{why="Clean the grammar, then look for a variable that produces itself with something around it."}
+Finiteness: decidable.
+:::
+
+:::step{why="A missing string can be the history of a halting Turing machine."}
+$\Sigma^*$: undecidable.
+:::
+
+:::answer
+The **first two**.
+:::
+
+:::machine{#fig-ex-de-loops spec="toc-11-ex-loops" depth="quick"}
+:::
+::::
+
+::::example{#ex-de-subset view="row" level="gate" title="Which side is the grammar?" adds="the two directions of ⊆ are different questions" depth="quick"}
+$G$ is a CFG and $R$ is regular. Which are decidable: $L(G) \subseteq R$, $R \subseteq L(G)$?
+
+:::step{why="A subset question is an emptiness question."}
+$L(G) \subseteq R$ means $L(G) \cap \overline{R} = \varnothing$. This is a CFL again.
+:::
+
+:::step{why="In the other direction the complement falls on the grammar."}
+With $R = \Sigma^*$ it asks $L(G) = \Sigma^*$.
+:::
+
+:::answer
+Only $L(G) \subseteq R$.
+:::
+::::
+
+::::example{#ex-de-lba view="row" level="gate" title="A bounded tape" adds="a limit on the space decides one word, not all words" depth="quick"}
+$M$ is a linear bounded automaton. Which are decidable: “$M$ accepts $w$”, “$M$ accepts some word”?
+
+:::step{why="With |w| cells there are finitely many configurations."}
+Run $M$. If a configuration comes back, it loops. Decidable.
+:::
+
+:::step{why="Words can be as long as needed to hold a whole halting history."}
+Asking for any such word is the halting problem.
+:::
+
+:::answer
+Only “$M$ accepts $w$”.
+:::
+
+:::machine{#fig-ex-de-lba spec="toc-11-ex-lba" depth="quick"}
+:::
+::::
+
+::::example{#ex-de-left view="row" level="gate" title="Does the head ever move left?" adds="a machine that never goes back is only a finite automaton" depth="quick"}
+Is it decidable whether a Turing machine $M$ ever moves its head left on input $w$? Each step moves left or right.
+
+:::step{why="Until its first left move, M never sees a cell again."}
+After the input it reads only blanks, so only its state matters.
+:::
+
+:::step{why="With q states, some state must repeat soon."}
+Run $\lvert w\rvert + q + 1$ steps. No left move so far means none later.
+:::
+
+:::answer
+**Decidable**, although it is a question about a Turing machine.
+:::
+::::
+
 :::practice{id="nx-toc-11-01-q03" view="row" title="Count the decidable problems" depth="quick"}
 :::
 
@@ -151,6 +499,84 @@ regular expression generate the same language.
 
 :::answer
 Ambiguity, recursive against RE, and the decidability table.
+:::
+::::
+
+:::trick{#short-first title="Let short strings choose" depth="quick"}
+Write $\varepsilon$ and the two shortest strings of the language. Cross out each option that gets one of them wrong.
+
+- **Works when:** the options are languages, expressions, grammars or machines.
+- **Fails when:** the options part only at long strings. “$a^nb^n$ with $n \le 100$” and “$a^nb^n$” agree up to length 200, and have different classes.
+- **Example:** $\varepsilon$ alone tells $a^*b$ from $a^*b^*$.
+:::
+
+::::example{#ex-mx-four view="row" level="easy" title="Divisible by 4" adds="a power of 2 needs only the last bits" depth="quick"}
+How many states has the smallest DFA for binary numbers divisible by 4 (with $\varepsilon$ as 0)?
+
+:::step{why="Name the chapter: a DFA, counted by what must be remembered."}
+4 remainders, but remainders 1 and 3 behave the same.
+:::
+
+:::step{why="Only the number of 0s at the end counts, up to two."}
+States: “ends in 00 or nothing yet”, “ends in one 0”, “ends in 1”.
+:::
+
+:::answer
+**3**, not 4.
+:::
+
+:::machine{#fig-ex-mx-four spec="toc-11-ex-four" depth="quick"}
+:::
+::::
+
+::::example{#ex-mx-between view="row" level="medium" title="What does it generate?" adds="two rules with one variable give a range, not one number" depth="quick"}
+$S \to aSb \mid aSbb \mid \varepsilon$. Which language is this, and is `aabbb` in it?
+
+:::step{why="Each step adds one a, and one or two b’s."}
+With $n$ steps: $n$ a’s and between $n$ and $2n$ b’s.
+:::
+
+:::step{why="Every number between can be reached."}
+`aabbb`: one step of each kind.
+:::
+
+:::answer
+$\{a^nb^m \mid n \le m \le 2n\}$, and **yes**.
+:::
+
+:::machine{#fig-ex-mx-between spec="toc-11-ex-between" depth="quick"}
+:::
+::::
+
+::::example{#ex-mx-complement view="row" level="gate" title="Swap the answers of an NFA" adds="go through the DFA before you complement" depth="quick"}
+$N$ is an NFA with 5 states for $L$. How many states are always enough for a DFA of $\overline{L}$? Is it enough to swap the accepting states of $N$?
+
+:::step{why="An NFA accepts if one run accepts, so swapped answers can accept the same string."}
+No swap in the NFA.
+:::
+
+:::step{why="The subset construction gives a complete DFA. Swap there."}
+$2^5$ states.
+:::
+
+:::answer
+**32**, and **no**.
+:::
+::::
+
+::::example{#ex-mx-forms view="row" level="gate" title="Steps in Chomsky normal form" adds="count rules by what they do to the length" depth="quick"}
+$G$ is in Chomsky normal form. How many steps does a derivation of a string of length 8 have? How many leaves with letters has its tree?
+
+:::step{why="Each A → BC makes the string one variable longer."}
+From 1 variable to 8: 7 steps.
+:::
+
+:::step{why="Each A → a turns one variable into a letter."}
+8 steps, one for each leaf.
+:::
+
+:::answer
+**15** steps and **8** leaves.
 :::
 ::::
 

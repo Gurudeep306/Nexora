@@ -6,7 +6,7 @@
 */
 import { useEffect, useLayoutEffect, useRef, useState, type CSSProperties } from 'react'
 import { usePrefersReduced } from '../MotionStage.tsx'
-import { GATES, NONE, TABLES, type TableName } from './rules.ts'
+import { GATES, NONE, type BigTable } from './rules.ts'
 import './revision.css'
 
 const CHANGE = 600
@@ -30,8 +30,7 @@ export function useChange(index: number, run: unknown, speed: number, still: boo
 export type Mark = 'right' | 'wrong'
 
 /** One of the two tables. `marks`: the reader's answers, from memory; cells without one stay hidden. */
-export function TableGrid({ table, shown, moving = false, picked, marks, onPick }: { table: TableName; shown: number; moving?: boolean; picked: string | null; marks?: Record<string, Mark>; onPick: (cell: string) => void }) {
-  const t = TABLES[table]
+export function TableGrid({ table: t, shown, moving = false, picked, marks, onPick }: { table: BigTable; shown: number; moving?: boolean; picked: string | null; marks?: Record<string, Mark>; onPick: (cell: string) => void }) {
   return (
     <table className="rv-table" data-moving={moving || undefined}>
       <thead>
