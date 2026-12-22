@@ -246,7 +246,7 @@ const packing: Page = {
           md: `**Sources** for this topic, explained in our own words:
 
 - Bryant & O'Hallaron, *Computer Systems* (3e), ch. 2.1. Kernighan & Ritchie, *The C Programming Language* (2e), ch. 2.9. Warren, *Hacker's Delight* (2e), ch. 2. Bloch, *Effective Java* (3e), item 36. Donovan & Kernighan, *The Go Programming Language*, ch. 3.1.
-- Official: the C17 standard (6.5.3.3, 6.5.7, 6.5.10–6.5.12), the Java Language Specification (§15.19, §15.22), the Python Language Reference (§6.8, §6.9), ECMAScript (bitwise operators), the Go specification (arithmetic operators) and the Rust Reference (operator expressions).`,
+- Official: the C17 standard (6.5.3, 6.5.7, 6.5.10–6.5.12), the Java Language Specification (§15.19, §15.22), the Python Language Reference (§6.8, §6.9), ECMAScript (bitwise operators), the Go specification (arithmetic operators) and the Rust Reference (operator expressions).`,
         },
       ],
     },
