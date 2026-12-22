@@ -1,4 +1,5 @@
 /* Home's loading picture: the header, the four stat cards, Continue beside Today, and the tiles, at their real sizes. */
+import { PageWait } from '@/components/page/Loading'
 import { PageHeaderSkeleton } from '@/components/page/PageHeader'
 import { Skeleton } from '@/components/sc/skeleton'
 import './home.css'
@@ -6,6 +7,7 @@ import './home.css'
 export function HomeSkeleton() {
   return (
     <div role="status" aria-label="Loading your home" aria-busy="true" className="tpl tpl-index home">
+      <PageWait label="Loading your home" />
       <PageHeaderSkeleton />
       <div className="tpl-body">
         <div className="home-stats-row">

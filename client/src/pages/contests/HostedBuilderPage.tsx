@@ -1,11 +1,13 @@
 /** The contest builder (/contests/:id/edit) and /contests/new: one look (Nexora Ink, lane P-B): ./BuilderInk.tsx. */
-import { lazy, Suspense, useEffect, useRef, useState } from 'react'
+import { pageLazy } from '@/lib/pageLazy'
+import { PageLoading } from '@/components/page/Loading'
+import { Suspense, useEffect, useRef, useState } from 'react'
 import { useNavigate } from 'react-router-dom'
 import { api, ApiError } from '@/lib/api'
 import { ErrorRow } from '@/components/page/ErrorRow'
 import { IndexTemplate } from '@/components/page/templates'
 
-const Ink = lazy(() => import('./BuilderInk'))
+const Ink = pageLazy(() => import('./BuilderInk'), { withParent: true })
 
 /** /contests/new: makes a draft and opens it in the builder. */
 export function NewContestPage() {
@@ -31,7 +33,7 @@ export function NewContestPage() {
 
 export default function HostedBuilderPage() {
   return (
-    <Suspense fallback={null}>
+    <Suspense fallback={<PageLoading />}>
       <Ink />
     </Suspense>
   )
