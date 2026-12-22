@@ -175,6 +175,12 @@ Let every node remember **who found it** (its parent). Walking parents back from
 
 **Counting shortest paths.** Keep \`ways[s] = 1\`. When an edge $u \\to v$ has $\\text{dist}(v) = \\text{dist}(u) + 1$, add \`ways[u]\` to \`ways[v]\`. This counts every shortest path once, in the same $O(V + E)$.`,
         },
+        { t: 'viz', algo: 'gb-count-paths', caption: 'Badges show distance and number of shortest routes. A node adds in every neighbour from the ring before it.' },
+        {
+          t: 'md',
+          md: `**Graphs you never build.** A chessboard, a lock's 10,000 combinations, a word list: the nodes are states and the edges are moves worked out on the fly. BFS needs only "what are the neighbours of this state?", never a stored list.`,
+        },
+        { t: 'viz', algo: 'gb-knight', caption: 'Each square shows the fewest knight moves from the start. No edge is ever stored.' },
       ],
     },
   ],

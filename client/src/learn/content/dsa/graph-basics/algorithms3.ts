@@ -425,7 +425,7 @@ export const gbMaze: Algorithm = {
   random: () => {
     const R = rint(3, 5)
     const C = rint(5, 7)
-    const rows = Array.from({ length: R }, () => Array.from({ length: C }, () => (Math.random() < 0.25 ? '#' : '.')))
+    const rows = Array.from({ length: R }, () => Array.from({ length: C }, (): string => (Math.random() < 0.25 ? '#' : '.')))
     rows[0][0] = 'S'
     rows[R - 1][C - 1] = 'E'
     return { grid: rows.map((r) => r.join('')).join(' ') }
@@ -781,7 +781,7 @@ export const gbRotting: Algorithm = {
   inputs: [{ name: 'grid', label: 'Grid (2 rotten, 1 fresh, 0 empty)', type: 'string', default: '2110 1101 0111 0012', hint: 'Rows separated by spaces' }],
   random: () => {
     const C = rint(4, 5)
-    const rows = Array.from({ length: rint(3, 4) }, () => Array.from({ length: C }, () => (Math.random() < 0.65 ? '1' : '0')))
+    const rows = Array.from({ length: rint(3, 4) }, () => Array.from({ length: C }, (): string => (Math.random() < 0.65 ? '1' : '0')))
     rows[0][0] = '2'
     return { grid: rows.map((r) => r.join('')).join(' ') }
   },

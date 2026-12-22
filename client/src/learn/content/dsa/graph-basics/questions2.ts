@@ -134,7 +134,7 @@ export const questions2: Question[] = [
   {
     id: 'gb-q-border-ask', topic, page: 'grids-as-graphs', kind: 'numeric', difficulty: 'medium',
     title: 'How many are captured?',
-    prompt: 'Before the floods start: how many O cells will be captured (turned into X)?',
+    prompt: 'The first flood has finished and the second is starting. When both are done, how many O cells will be captured (turned into X)?',
     answer: 4,
     explain: 'The O cells joined to the border, (1, 4), (2, 4), (2, 5) and (4, 2), (4, 3), are safe. The other four, (1, 1), (1, 2), (2, 2) and (3, 1), have no O path to the edge.',
   },

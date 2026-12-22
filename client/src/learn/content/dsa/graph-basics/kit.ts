@@ -1,5 +1,5 @@
 import { parseCode } from '../../../engine/code'
-import type { Algorithm, GraphEdge, Lang } from '../../../engine/types'
+import type { Algorithm, Frame, GraphEdge, Lang, Role } from '../../../engine/types'
 import { rint } from '../../../algorithms/util'
 
 /*
@@ -135,4 +135,50 @@ export function codeOf(a: Algorithm, langs: Lang[] = ['cpp', 'java', 'python', '
     if (src) out[l] = parseCode(src).lines.join('\n')
   }
   return out
+}
+
+/*
+ * The Ink figure grammar allows, per frame, one current item (active, swap,
+ * write, new), two compared (compare, window) and one fault (pivot, removed)
+ * — see client/src/motion/grammar.ts. Graph searches naturally light many
+ * nodes at once (a popped node and all its fresh neighbours, a whole DFS
+ * path), so every graph animation passes its frames through `tame`:
+ *   • the one current item is the first `active` (else swap, write, new);
+ *   • the other current items and the windows become compared, in this order:
+ *     real compares, demoted current items, then the deepest windows;
+ *   • whatever does not fit settles as found (a demoted pivot too), and a
+ *     second removed item fades to dim.
+ * Edge roles are lines, not blocks, so they keep their colours.
+ */
+type Slot = { s: number; k: string; r: Role }
+const CURRENT: Role[] = ['active', 'swap', 'write', 'new']
+
+export function tame(frames: Frame[]): Frame[] {
+  return frames.map((f) => {
+    const structures = f.structures.map((s) => ('roles' in s && s.roles ? { ...s, roles: { ...(s.roles as Record<string, Role>) } } : s))
+    const slots: Slot[] = []
+    structures.forEach((s, i) => {
+      const roles = (s as { roles?: Record<string, Role> }).roles
+      if (roles) for (const [k, r] of Object.entries(roles)) slots.push({ s: i, k, r })
+    })
+    const set = (x: Slot, r: Role) => {
+      ;((structures[x.s] as { roles: Record<string, Role> }).roles)[x.k] = r
+    }
+    const cur = slots.filter((x) => CURRENT.includes(x.r)).sort((a, b) => CURRENT.indexOf(a.r) - CURRENT.indexOf(b.r))
+    const keep = cur[0]
+    const extraCur = cur.slice(1)
+    const compared = [
+      ...slots.filter((x) => x.r === 'compare'),
+      ...extraCur,
+      ...slots.filter((x) => x.r === 'window').reverse(),
+    ]
+    compared.forEach((x, i) => {
+      if (i < 2) set(x, x.r === 'window' ? 'window' : 'compare')
+      else set(x, 'found')
+    })
+    if (keep) set(keep, keep.r)
+    const faults = [...slots.filter((x) => x.r === 'pivot'), ...slots.filter((x) => x.r === 'removed')]
+    faults.slice(1).forEach((x) => set(x, x.r === 'pivot' ? 'found' : 'dim'))
+    return { ...f, structures }
+  })
 }

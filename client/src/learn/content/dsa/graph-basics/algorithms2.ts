@@ -714,7 +714,7 @@ function hasCycle(u, parent)
         for (const n of Object.keys(par)) if (par[n]) G.edgeRole(par[n]!, n, 'done')
         if (path.length) G.role(path[path.length - 1], 'active')
       }
-      let found: [string, string] | null = null
+      let found = null as [string, string] | null
       const go = (u: string, p: string | null): boolean => {
         par[u] = p
         path.push(u)
@@ -860,7 +860,7 @@ boolean dfs(int u) {
         if (path.length) G.role(path[path.length - 1], 'active')
       }
       const name = ['white', 'grey', 'black']
-      let found: [string, string] | null = null
+      let found = null as [string, string] | null
       const dfs = (u: string): boolean => {
         colour[u] = 1
         path.push(u)

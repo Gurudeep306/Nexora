@@ -176,12 +176,12 @@ export const gbKnight: Algorithm = {
   blurb: 'Squares are nodes and knight jumps are edges, but no list is stored: the 8 moves are worked out when a square is popped. BFS rings become move counts.',
   legend: { pivot: 'start', active: 'popped', new: 'reached this move', found: 'already reached' },
   inputs: [
-    { name: 'size', label: 'Board size (3 to 8)', type: 'number', default: 5 },
+    { name: 'size', label: 'Board size (3 to 8)', type: 'number', default: '5', min: 3, max: 8 },
     { name: 'start', label: 'Start square (row,col from 0)', type: 'string', default: '0,0' },
   ],
   random: () => {
     const n = rint(4, 6)
-    return { size: n, start: `${rint(0, n - 1)},${rint(0, n - 1)}` }
+    return { size: String(n), start: `${rint(0, n - 1)},${rint(0, n - 1)}` }
   },
   code: {
     pseudo: `
@@ -313,9 +313,9 @@ void knightMoves(int N, int sr, int sc) {
         }
         for (const [y, x] of fresh) B.role(y, x, 'new')
         const ring = dist[r][c] + 1
-        const head = ring !== lastRing ? `Move ${ring} begins. ` : ''
+        const head = ring !== lastRing ? `Every square ${dist[r][c]} move${dist[r][c] === 1 ? '' : 's'} away is now being expanded. ` : ''
         lastRing = ring
-        t.step('pop', `${head}Pop (${r}, ${c}) at ${dist[r][c]} move${dist[r][c] === 1 ? '' : 's'}.`, { square: `${r},${c}`, moves: dist[r][c] })
+        t.step('pop', `${head}Pop (${r}, ${c}), reached in ${dist[r][c]} move${dist[r][c] === 1 ? '' : 's'}.`, { square: `${r},${c}`, moves: dist[r][c] })
         t.step('jump', `Its L-shaped jumps reach ${fresh.length} new square${fresh.length === 1 ? '' : 's'}: ${fresh.map(([y, x]) => `(${y}, ${x})`).join(', ')}. Each needs ${ring} move${ring === 1 ? '' : 's'}.`, { square: `${r},${c}`, moves: ring })
       }
       paint()

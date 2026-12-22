@@ -46,6 +46,16 @@ A→B, A→C, C→B: B is seen twice, yet there is no loop. What matters is whet
 
 **Printing the cycle.** Keep \`parent[]\`. When the closing edge $u \\to v$ is found, walk parents from $u$ back to $v$ and reverse. That is exactly what the animations do.`,
         },
+        {
+          t: 'md',
+          md: `**Which nodes are on the cycle?** When the graph is a tree plus one edge, peel leaves: a node with one edge cannot be on a cycle, and removing it may expose a new leaf. Whatever survives is the cycle ("The extra wire" practice problem).`,
+        },
+        { t: 'viz', algo: 'gb-leaf-peel', caption: 'Badges count the edges a node has left. Peel every leaf until none remain.' },
+        {
+          t: 'md',
+          md: `**Safe nodes in a directed graph.** Run the same peeling backwards: dead ends are safe, and a node whose every arrow leads to safe nodes is safe too. Nodes never peeled can reach a cycle. This is Kahn's algorithm, the heart of the next chapter.`,
+        },
+        { t: 'viz', algo: 'gb-safe-nodes', caption: 'Badges count the arrows not yet proven safe. A node is safe when its badge reaches 0.' },
       ],
     },
   ],
@@ -125,7 +135,7 @@ In a maze each move costs one step, so BFS gives the fewest moves and writes the
 
 "Which O cells are surrounded?" is slow cell by cell. Instead, flood from the **border**: everything reached is safe, the rest is enclosed.`,
     },
-    { t: 'viz', algo: 'gb-border-fill', caption: 'Floods start only on the edge of the board. Whatever stays dark is captured.', ask: [{ at: 'border', q: 'gb-q-border-ask' }] },
+    { t: 'viz', algo: 'gb-border-fill', caption: 'Floods start only on the edge of the board. Whatever stays dark is captured.', ask: [{ at: 'safe', nth: 4, q: 'gb-q-border-ask' }] },
     { t: 'check', title: 'Check yourself', ids: ['gb-q-grid-edges', 'gb-q-grid-recursion', 'gb-q-dirs', 'gb-q-diagonal'] },
     {
       t: 'deeper',
@@ -141,6 +151,11 @@ In a maze each move costs one step, so BFS gives the fewest moves and writes the
 
 **More than position.** When the state also needs "keys collected" or "walls broken so far", the node becomes (r, c, extra). BFS still works on the bigger graph of states; the Shortest paths chapter covers this.`,
         },
+        {
+          t: 'md',
+          md: `**Search backwards from the goal.** "Which cells can drain to the sea?" asked cell by cell is one search per cell. Asked from the sea, it is one flood: climb uphill from every coast cell at once ("Water to both seas").`,
+        },
+        { t: 'viz', algo: 'gb-two-coasts', caption: 'Two floods, one from each coast, each only stepping to equal or higher cells. Cells reached by both drain to both seas.' },
       ],
     },
   ],
