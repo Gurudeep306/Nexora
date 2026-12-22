@@ -274,7 +274,8 @@
           "head": 0
         },
         "caption": "u = abbaba"
-      }
+      },
+      "shortcut": "`aa` and `bb` bring every state back to itself, so strike them out. `abbaba` becomes `ba`: s, t, t, accepted. `aabb` becomes the empty string: rejected. `bab` has nothing to strike: s, t, t, s, rejected. So D.\n\n- **Works when:** the pair returns **all three** states, which you check once.\n- **Fails when:** only the start state comes back. Then the pair may be cut only at the very start of the string."
     },
     "it-2006-cs-4": {
       "approach": "Every production wraps the string symmetrically (aSa, bSb) around a centre of a, b or ε, so the grammar generates exactly the palindromes over {a,b}. Pick the non-palindrome.",
