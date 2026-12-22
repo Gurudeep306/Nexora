@@ -305,6 +305,40 @@ function loop(c: Ctx, s: Extract<TStructure, { kind: 'loop' }>): MStructure {
   return { id: s.id, kind: 'loop', textMode: 'wrap', title: s.label, order, centre, gates, jobs: Object.fromEntries(s.parts.filter((p) => p.job).map((p) => [id(p.id), p.job!])) }
 }
 
+/** The call stack: a box per variable, a row of cells per object; references and values on their way are arrows. */
+function frames(c: Ctx, s: Extract<TStructure, { kind: 'frames' }>): MStructure {
+  const id = (k: string) => bid(s.id, k)
+  const first = new Map(s.objects.map((o) => [o.id, o.cells.length ? id(o.cells[0].id) : id(`${o.id}-empty`)]))
+  const calls = s.calls.map((call, level) => {
+    const put = (x: (typeof call.vars)[number], group: string) => {
+      const to = x.ref ? first.get(x.ref) : undefined
+      c.blocks[id(x.id)] = {
+        id: id(x.id),
+        of: s.id,
+        shape: 'cell',
+        caption: x.name,
+        // Each name keeps its own width for the whole run, call by call.
+        group,
+        fields: [to ? { key: 'ref', value: to, ref: true } : { key: 'v', value: fmt(x.v) }],
+        tone: tone(x.role),
+      }
+      return id(x.id)
+    }
+    return { id: call.id, name: call.name, vars: call.vars.map((x) => put(x, `${level}:${x.name}`)), ...(call.gives ? { gives: put(call.gives, `${level}:=`) } : {}) }
+  })
+  const objects = s.objects.map((o) => {
+    const group = `o:${o.id}`
+    if (!o.cells.length) c.blocks[id(`${o.id}-empty`)] = { id: id(`${o.id}-empty`), of: s.id, shape: 'cell', group, fields: [{ key: 'v', value: 'empty' }], tone: 'muted' }
+    for (const x of o.cells) c.blocks[id(x.id)] = { id: id(x.id), of: s.id, shape: 'cell', group, caption: x.name, fields: [{ key: 'v', value: fmt(x.v) }], tone: tone(x.role) }
+    return { id: o.id, label: o.label, cells: o.cells.length ? o.cells.map((x) => id(x.id)) : [id(`${o.id}-empty`)] }
+  })
+  for (const x of s.copies) {
+    const key = `${s.id}~${x.from}>${x.to}`
+    c.links[key] = { id: key, from: id(x.from), to: id(x.to), directed: true, label: x.label, tone: 'active' }
+  }
+  return { id: s.id, kind: 'frames', title: s.label, calls, objects }
+}
+
 /**
  * The running function's variables as a Motion scope: a box per name, in
  * the order they were made. A box made or changed on this step is lit (with
@@ -372,6 +406,9 @@ export function traceFrame(f: TFrame, maxOf: Map<string, number>, spaced = new S
         break
       case 'loop':
         structures.push(loop(c, s))
+        break
+      case 'frames':
+        structures.push(frames(c, s))
         break
     }
   }

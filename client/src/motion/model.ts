@@ -122,7 +122,15 @@ export interface Pointer {
  * what runs before and after the loop hangs above the ring (`gates`). The
  * arrows are the frame's links.
  */
-export type StructureKind = 'list' | 'array' | 'tree' | 'graph' | 'stack' | 'queue' | 'hash' | 'table' | 'grid' | 'timeline' | 'circuit' | 'axis' | 'venn' | 'sequence' | 'note' | 'free' | 'scope' | 'wire' | 'pipeline' | 'filemap' | 'classes' | 'loop'
+/*
+ * frames: the call stack. `calls` lists the running functions, the first call
+ * first; each is a card with its name and a box per variable, the newest on
+ * top. The card keeps its place for the whole run, so a call never pushes
+ * another one. `objects` are values that live outside the calls (a list, a
+ * function with what it captured): a variable that refers to one holds a
+ * reference field to its first cell.
+ */
+export type StructureKind = 'list' | 'array' | 'tree' | 'graph' | 'stack' | 'queue' | 'hash' | 'table' | 'grid' | 'timeline' | 'circuit' | 'axis' | 'venn' | 'sequence' | 'note' | 'free' | 'scope' | 'wire' | 'pipeline' | 'filemap' | 'classes' | 'loop' | 'frames'
 
 /** A shaded region over cells of a grid (a K-map group, a DP range). */
 export interface Region {
@@ -234,6 +242,10 @@ export interface Structure {
   gates?: [before: string, after: string]
   /** loop: what each station does ("test", "body"), written inside the ring beside it. */
   jobs?: Record<string, string>
+  /** frames: the calls, the first one first; `gives` is the box of the value being handed back. */
+  calls?: { id: string; name: string; vars: string[]; gives?: string }[]
+  /** frames: what lives outside the calls, each a row of cells. */
+  objects?: { id: string; label: string; cells: string[] }[]
   /** list: records without a slot, shown floating under the row, beside the record they join. */
   float?: Record<string, string | null>
 }

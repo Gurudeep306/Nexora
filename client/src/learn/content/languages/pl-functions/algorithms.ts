@@ -1,5 +1,5 @@
 import { trace } from '../../../engine/tracer'
-import type { Algorithm, Role } from '../../../engine/types'
+import type { Algorithm } from '../../../engine/types'
 import { rint } from '../../../algorithms/util'
 import type { PlLang } from '../langs'
 
@@ -21,7 +21,7 @@ const home = (lang: PlLang) => (lang === 'python' || lang === 'js' ? 'program' :
 export const call: Algorithm = {
   id: 'pl-fn-call',
   title: 'A call becomes its result',
-  legend: { active: 'working now', found: 'a value handed back' },
+  legend: { active: 'new', found: 'handed back' },
   inputs: [
     { name: 'a', label: 'a', type: 'number', default: '3', min: -20, max: 20 },
     { name: 'b', label: 'b', type: 'number', default: '4', min: -20, max: 20 },
@@ -33,36 +33,24 @@ export const call: Algorithm = {
     const b = num(inp.b, 4, -20, 20)
     const base = home(lang)
     return trace((t) => {
-      const E = t.array('expr', [`square(${a})`, '+', `square(${b})`], { label: 'y =' })
-      const S = t.stack('frames', 'Call stack')
-      S.push(base)
-      t.step('start', 'To add, the program first needs a value from each call.', { a, b })
-      const one = (slot: number, arg: number) => {
-        E.clear()
-        S.clear()
-        S.push(`square: x = ${arg}`)
-        S.role(S.length - 1, 'active')
-        t.step('call', `square(${arg}) gets a frame of its own, with x = ${arg}. The caller waits.`, { a, b })
-        const r = arg * arg
-        S.set(S.length - 1, `square: x = ${arg}, gives ${r}`)
-        t.step('run', `Inside: ${arg} × ${arg} = ${r}. That value is handed back.`, { a, b })
-        S.pop()
-        S.clear()
-        E.set(slot, r)
-        E.role(slot, 'found')
-        t.step('ret', `The frame is gone, and x with it. ${r} stands where the call was.`, { a, b })
-        return r
+      const S = t.calls('calls', 'Call stack')
+      S.push(base, { a, b })
+      t.step('start', 'To add, the program first needs a value from each call.')
+      const one = (from: 'a' | 'b', arg: number) => {
+        S.clear().push('square', { x: arg }).copy(from, 'x').role('x', 'active')
+        t.step('call', `square gets a frame of its own, with x = ${arg}. The caller waits.`)
+        S.clear().gives(arg * arg)
+        t.step('run', `Inside: ${arg} × ${arg} = ${arg * arg}. That value is handed back.`)
+        S.pop(`square(${from})`)
+        t.step('ret', `The frame is gone, and x with it. ${arg * arg} stands where the call was.`)
+        return arg * arg
       }
-      const sum = one(0, a) + one(2, b)
-      E.clear()
-      E.remove(2)
-      E.remove(1)
-      E.set(0, sum)
-      E.role(0, 'found')
-      t.step('add', `Only plain numbers are left, so the sum is ${sum}.`, { a, b, y: sum })
-      E.clear()
+      const sum = one('a', a) + one('b', b)
+      S.clear().set('y', sum).role('y', 'active')
+      t.step('add', `Only plain numbers are left to add: y is ${sum}.`)
+      S.clear().forget('square(a)').forget('square(b)')
       t.print(String(sum))
-      t.step('done', `y is ${sum}. A finished call is just its value.`, { a, b, y: sum })
+      t.step('done', 'A finished call is just its value.')
     })
   },
 }
@@ -130,7 +118,7 @@ export const args: Algorithm = {
 export const stack: Algorithm = {
   id: 'pl-fn-stack',
   title: 'The call stack, frame by frame',
-  legend: { active: 'running now', dim: 'waiting', found: 'handing a value back' },
+  legend: { found: 'handed back' },
   inputs: [{ name: 'abc', label: 'three numbers', type: 'array', default: '4 9 2', maxLen: 3 }],
   random: () => ({ abc: [rint(1, 20), rint(1, 20), rint(1, 20)].join(' ') }),
   code: {},
@@ -139,39 +127,27 @@ export const stack: Algorithm = {
     const [a, b, c] = [raw[0] ?? 4, raw[1] ?? 9, raw[2] ?? 2]
     const base = home(lang)
     return trace((t) => {
-      const S = t.stack('frames', 'Call stack')
-      const top = (role: Role) => {
-        S.clear()
-        for (let i = 0; i < S.length - 1; i++) S.role(i, 'dim')
-        S.role(S.length - 1, role)
-      }
-      S.push(base)
-      top('active')
+      const S = t.calls('calls', 'Call stack')
+      S.push(base, { a, b, c })
       t.step('start', 'One frame: the program itself is running.')
-      S.push(`max3: ${a}, ${b}, ${c}`)
-      top('active')
+      S.push('max3', { a, b, c })
       t.step('m3', `max3 is called. Its frame goes on top; ${base} waits below.`)
-      const m2 = (x: number, y: number) => {
-        S.push(`max2: a = ${x}, b = ${y}`)
-        top('active')
-        t.step('m2', `max2(${x}, ${y}) goes on top. This a and b are its own.`)
+      const m2 = (x: number, y: number, into: string) => {
+        S.clear().push('max2', { a: x, b: y })
+        t.step('m2', `max2 goes on top with ${x} and ${y}. This a and b are its own.`)
         const r = x > y ? x : y
-        S.set(S.length - 1, `max2: gives ${r}`)
-        top('found')
+        S.gives(r)
         t.step('ret2', `The larger of ${x} and ${y} is ${r}. max2 hands it back.`)
-        S.pop()
+        S.pop(into)
         return r
       }
-      const first = m2(a, b)
-      S.set(1, `max3: first = ${first}`)
-      top('active')
+      const first = m2(a, b, 'first')
       t.step('got1', `max2 is gone. max3 wakes up with first = ${first}.`)
-      const best = m2(first, c)
-      S.set(1, `max3: gives ${best}`)
-      top('found')
+      const best = m2(first, c, 'result')
+      t.step('got2', `Again max2 is gone, and max3 holds ${best}.`)
+      S.clear().gives(best)
       t.step('ret3', `max3 hands ${best} back.`)
-      S.pop()
-      top('active')
+      S.pop('answer')
       t.print(String(best))
       t.step('done', 'Last in, first out: the newest call always finishes first.')
     })
@@ -225,7 +201,7 @@ function choose(lang: PlLang, parts: string[], said: string) {
     const alive: number[] = []
     VERSIONS.forEach((o, i) => {
       const ok = o.params.length === parts.length
-      g.set(i, 1, ok ? 'right number' : `needs ${o.params.length}`)
+      g.set(i, 1, ok ? 'count fits' : `needs ${o.params.length}`)
       if (ok) alive.push(i)
       else g.role(i, 0, 'dim').role(i, 1, 'dim')
     })
@@ -238,7 +214,7 @@ function choose(lang: PlLang, parts: string[], said: string) {
         g.set(i, 1, 'wrong type')
         g.role(i, 0, 'dim').role(i, 1, 'dim')
       } else {
-        g.set(i, 1, c.every((x) => x === 0) ? 'exact' : 'after converting')
+        g.set(i, 1, c.every((x) => x === 0) ? 'exact' : 'converts')
         fits.push(i)
       }
     }

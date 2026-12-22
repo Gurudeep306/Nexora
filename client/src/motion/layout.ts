@@ -238,6 +238,8 @@ export function rowLift(dx: number, w: number, h: number) {
 
 /** Sizes per structure, the widest any frame of the lesson needs. */
 export interface Metrics {
+  /** Call stacks: the name column, every row of box widths each level has over the run, and each object's room. */
+  stacks?: Record<string, { name: number; levels: number[][][]; objects: { id: string; w: number; h: number }[] }>
   /** record: width of the data compartment; cell/circle: the block's width. */
   data: Record<string, number>
   /** Most slots a stack or queue ever holds in the lesson (its tray keeps that size). */
@@ -419,7 +421,7 @@ export function measureFrames(frames: Frame[], opts: { wrap?: boolean } = {}): M
       else if (s?.dense) need = Math.max(26, textWidth(text, 15) + 12)
       else need = Math.max(s?.kind === 'stack' ? 96 : s?.kind === 'hash' ? 46 : b.group === 'io' ? 44 : CELL, tw + 24)
       // A variable's box is at least as wide as its name (the caption above it).
-      if ((s?.kind === 'scope' || s?.kind === 'loop') && b.caption) need = Math.max(need, textWidth(b.caption, FONT.small, true, 500) + 14)
+      if ((s?.kind === 'scope' || s?.kind === 'loop' || s?.kind === 'frames') && b.caption) need = Math.max(need, textWidth(b.caption, FONT.small, true, 500) + 14)
       data[key] = Math.max(data[key] ?? 0, Math.min(need, 220))
     }
   // Pipelines: a lane per request token, given when it first appears and kept
@@ -457,8 +459,32 @@ export function measureFrames(frames: Frame[], opts: { wrap?: boolean } = {}): M
         g.rows[r] = Math.max(g.rows[r] ?? 0, z.h)
       }
     }
-  return { data, cap, tmax, reach, tall, heads, notes, gaps, edgeLabels, wrapAll: !!opts.wrap, lines, lanes, laneCount, cards, cardGrid }
+  // The call stack: every row of boxes each level ever has, and the room each object ever needs.
+  const stacks: NonNullable<Metrics['stacks']> = {}
+  for (const f of lesson.frames)
+    for (const s of f.structures) {
+      if (s.kind !== 'frames') continue
+      const g = (stacks[s.id] ??= { name: 0, levels: [], objects: [] })
+      const w = (id: string) => data[`${s.id}:${f.blocks[id]?.group}`] ?? CELL
+      ;(s.calls ?? []).forEach((c, k) => {
+        g.name = Math.max(g.name, textWidth(c.name, CALL.name), k ? textWidth(CALL.waits, FONT.small, false, 500) : 0)
+        const row = [...c.vars, ...(c.gives ? [c.gives] : [])].map(w)
+        const rows = (g.levels[k] ??= [])
+        if (!rows.some((r) => String(r) === String(row))) rows.push(row)
+      })
+      for (const o of s.objects ?? []) {
+        let had = g.objects.find((x) => x.id === o.id)
+        if (!had) g.objects.push((had = { id: o.id, w: 0, h: 0 }))
+        const cell = w(o.cells[0])
+        had.w = Math.max(had.w, o.cells.length * (cell + CALL.join) - CALL.join, textWidth(o.label, 12, false))
+        had.h = Math.max(had.h, 24 + (o.cells.some((x) => f.blocks[x]?.caption) ? CALL.cap : 0) + CALL.box)
+      }
+    }
+  return { stacks, data, cap, tmax, reach, tall, heads, notes, gaps, edgeLabels, wrapAll: !!opts.wrap, lines, lanes, laneCount, cards, cardGrid }
 }
+
+/** The call stack's sizes: a card's name, the caption over a box, the box, the padding, and the gaps between boxes, cards and object cells. */
+const CALL = { name: 14, waits: 'waiting', cap: 17, box: 42, pad: 10, gap: 12, between: 10, join: 4 }
 
 export function blockSize(b: Block, m: Metrics, s?: Structure): { w: number; h: number } {
   const base = baseSize(b, m, s)
@@ -490,6 +516,7 @@ function baseSize(b: Block, m: Metrics, s?: Structure): { w: number; h: number }
   if (s?.kind === 'stack') return { w: d, h: 44 }
   if (s?.kind === 'hash') return { w: d, h: 46 }
   if (s?.dense) return { w: d, h: 34 }
+  if (s?.kind === 'frames') return { w: d, h: CALL.box }
   if (s?.kind === 'loop' && b.group !== 'counter') return { w: d, h: 42 }
   return { w: d, h: CELL }
 }
@@ -1414,6 +1441,73 @@ const loop: Builder = (s, f, m, width) => {
   return { blocks: out, trays: [], marks, w, h: low + st.h + TAG_BAND }
 }
 
+/**
+ * The call stack: a card per call, its name on the left and a box per
+ * variable, the newest card on top. Every level has its own place for the
+ * whole run (the deepest call decides), so a call or a return moves nothing
+ * else. Objects sit to the right, or under the stack on a narrow stage.
+ */
+const frames: Builder = (s, f, m, width) => {
+  const g = m.stacks?.[s.id]
+  if (!g) return { blocks: [], trays: [], w: 0, h: 0 }
+  const { pad, gap, cap, box, between, join } = CALL
+  const left = pad + g.name + 16
+  const objW = Math.max(0, ...g.objects.map((o) => o.w))
+  const full = (rows: number[][]) => Math.max(0, ...rows.map((r) => r.reduce((a, x) => a + x + gap, -gap)))
+  const natural = left + Math.max(CELL, ...g.levels.map(full)) + pad
+  const beside = !!objW && natural + 72 + objW <= width
+  const w = Math.min(natural, Math.max(left + CELL + pad, width))
+  // Boxes flow and wrap inside the card.
+  const flow = (row: number[]) => {
+    let x = left
+    let line = 0
+    return row.map((bw) => {
+      if (x > left && x + bw + pad > w) {
+        x = left
+        line++
+      }
+      const at: [number, number] = [x, line]
+      x += bw + gap
+      return at
+    })
+  }
+  const rowH = cap + box
+  const tallOf = g.levels.map((rows) => (Math.max(0, ...rows.flatMap((r) => flow(r).map((p) => p[1]))) + 1) * (rowH + 6) - 6 + 2 * pad - 4)
+  const H = tallOf.reduce((a, h) => a + h + between, -between)
+  const out: Placed[] = []
+  const trays: Tray[] = []
+  const marks: Mark[] = []
+  let y = H
+  ;(s.calls ?? []).forEach((c, k, all) => {
+    y -= tallOf[k]
+    const ids = [...c.vars, ...(c.gives ? [c.gives] : [])].filter((id) => f.blocks[id])
+    const sizes = ids.map((id) => size(f, m, s, id))
+    flow(sizes.map((z) => z.w)).forEach(([x, line], i) => out.push({ id: ids[i], x, y: y + pad - 4 + cap + line * (rowH + 6), w: sizes[i].w, h: box, tagSide: 'top', enter: [0, -10] }))
+    trays.push({ id: `${s.id}-call${k}`, x: 0, y, w, h: tallOf[k], named: true })
+    const waiting = k < all.length - 1
+    const mid = y + pad - 4 + cap + box / 2 + 5
+    marks.push({ id: `${s.id}-name${k}`, text: c.name, x: pad, y: waiting ? mid - 8 : mid, anchor: 'start', clear: true })
+    if (waiting) marks.push({ id: `${s.id}-wait${k}`, text: CALL.waits, x: pad, y: mid + 9, anchor: 'start', sans: true, tone: 'muted' })
+    y -= between
+  })
+  let oy = beside ? 0 : H + 34
+  const ox = beside ? w + 72 : 24
+  for (const slot of g.objects) {
+    const o = s.objects?.find((q) => q.id === slot.id)
+    if (o) {
+      const top = oy + slot.h - box
+      marks.push({ id: `${s.id}-obj-${o.id}`, text: o.label, x: ox, y: oy + 12, anchor: 'start', sans: true })
+      o.cells.forEach((id, i) => {
+        const z = size(f, m, s, id)
+        out.push({ id, x: ox + i * (z.w + join), y: top, w: z.w, h: box, tagSide: 'bottom', enter: [0, 10] })
+      })
+    }
+    oy += slot.h + 22
+  }
+  const objH = g.objects.length ? oy - 22 : 0
+  return { blocks: out, trays, marks, w: beside ? ox + objW : Math.max(w, objW ? ox + objW : 0), h: Math.max(H, objH) }
+}
+
 /** Text between structures: an operator between matrices. */
 const note: Builder = (s) => {
   const t = s.text ?? ''
@@ -1421,7 +1515,7 @@ const note: Builder = (s) => {
   return { blocks: [], trays: [], w, h: 40, marks: [{ id: `${s.id}-t`, text: t, x: w / 2, y: 28, anchor: 'middle', big: true }], centre: true }
 }
 
-const BUILDERS: Record<Structure['kind'], Builder> = { list, array, tree, graph, stack, queue, hash, table, grid, timeline, circuit, axis, venn, sequence, note, free: graph, scope, wire, pipeline, filemap, classes, loop }
+const BUILDERS: Record<Structure['kind'], Builder> = { list, array, tree, graph, stack, queue, hash, table, grid, timeline, circuit, axis, venn, sequence, note, free: graph, scope, wire, pipeline, filemap, classes, loop, frames }
 
 /** Where each structure sits for a whole run (foresighted layout): its corner and the height of its row. */
 export type Slots = Map<string, { x: number; y: number; rowH: number }>

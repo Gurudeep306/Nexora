@@ -286,6 +286,30 @@ export interface LoopState {
   yes?: string
 }
 
+/**
+ * The call stack as pictures: a card per call with a box per variable, the
+ * newest on top, and beside it the objects that live outside the calls.
+ */
+export interface FramesState {
+  kind: 'frames'
+  id: string
+  label?: string
+  /** The first call first. */
+  calls: { id: string; name: string; vars: FrameVar[]; gives?: FrameVar }[]
+  objects: { id: string; label: string; cells: { id: string; name?: string; v: Scalar; role?: Role }[] }[]
+  /** Values on their way from a caller's box to a parameter, by box id. */
+  copies: { from: string; to: string; label?: string }[]
+}
+export interface FrameVar {
+  /** Stable: a value handed back keeps its id when it lands in the caller's box, so it glides there. */
+  id: string
+  name: string
+  v: Scalar
+  /** The object this box refers to (its value is then an arrow). */
+  ref?: string
+  role?: Role
+}
+
 export interface OutputState {
   kind: 'output'
   id: string
@@ -308,6 +332,7 @@ export type Structure =
   | MapState
   | CallsState
   | LoopState
+  | FramesState
 
 export interface Frame {
   /** Step id; code lines tagged `@step` light up. */
