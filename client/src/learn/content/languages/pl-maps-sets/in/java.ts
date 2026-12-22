@@ -366,7 +366,7 @@ if (m.containsKey(key)) {
     },
     most: {
       before: open(['Map'], "        Map<Character, Integer> count = Map.of('b', 1, 'a', 3, 'n', 2);\n"),
-      lines: ["        char best = 'b';", '        for (char c : count.keySet()) {', '            if (count.get(c) {{>|<}} count.get(best)) {', '                best = c;'],
+      lines: ["        char best = 'b';", '        for (char c : new char[] {\'b\', \'a\', \'n\'}) {', '            if (count.get(c) {{>|<}} count.get(best)) {', '                best = c;'],
       after: '            }\n        }\n        System.out.println(best);\n    }\n}',
       out: 'a\n',
     },

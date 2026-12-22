@@ -173,7 +173,7 @@ printf(p != NULL ? "yes\n"
   labs: {
     marks: {
       code: main(prog`
-    char names[10][20];
+    const char *names[10];               // the keys; marks holds the values
     int marks[10];
     int n = 0;
     const char *put[] = {"asha", "ravi", "ravi"};
@@ -182,7 +182,7 @@ printf(p != NULL ? "yes\n"
         int i = find(n, names, put[k]);
         if (i == -1) {                   // a new key goes at the end
             i = n++;
-            strcpy(names[i], put[k]);
+            names[i] = put[k];
         }
         marks[i] = value[k];             // new or not: this is its value now
     }
@@ -190,12 +190,10 @@ printf(p != NULL ? "yes\n"
     printf("ravi %d\n", marks[find(n, names, "ravi")]);
     int gone = find(n, names, "asha");
     n--;                                 // the last pair moves into its place
-    if (gone < n) {
-        strcpy(names[gone], names[n]);
-        marks[gone] = marks[n];
-    }
+    names[gone] = names[n];
+    marks[gone] = marks[n];
     printf("asha %s\n", find(n, names, "asha") != -1 ? "yes" : "no");
-`, STR, FIND),
+`, STR, FIND.replace('char names[][20]', 'const char *names[]')),
       out: 'keys 2\nravi 80\nasha no\n',
     },
     different: {

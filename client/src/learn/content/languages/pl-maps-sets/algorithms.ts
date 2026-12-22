@@ -149,7 +149,7 @@ export const ordered: Algorithm = {
   id: 'pl-map-tree',
   title: 'Keys in order',
   blurb: 'The names arrive in any order and come out sorted.',
-  legend: { active: 'compared last', new: 'the new key', done: 'already printed', compare: 'the smallest left' },
+  legend: { active: 'printed now', new: 'the new key', done: 'already printed', compare: 'the smallest left' },
   inputs: [{ name: 'ws', label: 'keys (up to 6)', type: 'string', default: 'meena asha ravi divya' }],
   random: () => ({ ws: pick(['meena asha ravi divya', 'mango apple pear kiwi', 'dog cat emu ant fox', 'd b f a c e']) }),
   code: {},

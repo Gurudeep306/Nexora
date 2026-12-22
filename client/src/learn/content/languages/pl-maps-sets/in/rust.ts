@@ -360,7 +360,7 @@ fn main() {
     },
     most: {
       before: open("    let count = HashMap::from([('b', 1), ('a', 3), ('n', 2)]);\n", MAP),
-      lines: ["    let mut best = 'b';", '    for (&c, &n) in &count {', '        if n {{>|<}} count[&best] {', '            best = c;'],
+      lines: ["    let mut best = 'b';", '    for c in [\'b\', \'a\', \'n\'] {', '        if count[&c] {{>|<}} count[&best] {', '            best = c;'],
       after: '        }\n    }\n    println!("{best}");\n}',
       out: 'a\n',
     },
