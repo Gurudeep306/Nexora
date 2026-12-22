@@ -492,6 +492,83 @@
   "source": "nexora"
  },
  {
+  "id": "nx-toc-03-02-q07",
+  "type": "MCQ",
+  "marks": 1,
+  "text": "An ε-NFA has the arrows p →(ε) q, q →(a) r and r →(ε) p. The start is p, and only r accepts. You remove the ε-arrows and keep the three states. Where does p go on a?",
+  "options": [
+   {
+    "l": "A",
+    "t": "$\\{r\\}$"
+   },
+   {
+    "l": "B",
+    "t": "$\\{p, r\\}$"
+   },
+   {
+    "l": "C",
+    "t": "$\\{p, q\\}$"
+   },
+   {
+    "l": "D",
+    "t": "$\\{p, q, r\\}$"
+   }
+  ],
+  "answer": "D",
+  "solution": [
+   "Slide first: from p the machine may stand on p or q.",
+   "Read a: q goes to r.",
+   "Slide again: r leads to p for free, and p leads to q. So the targets are $\\{p, q, r\\}$."
+  ],
+  "concept": "One new arrow means: slide, read, slide.",
+  "common_wrong": [
+   {
+    "answer": "A",
+    "why": "The slide after the symbol is missing."
+   },
+   {
+    "answer": "B",
+    "why": "Stop only when nothing new appears: p leads on to q."
+   },
+   {
+    "answer": "C",
+    "why": "r is the state the symbol itself enters. It stays in the set."
+   }
+  ],
+  "blocks": [
+   "ex-remove",
+   "fig-remove"
+  ],
+  "source": "nexora"
+ },
+ {
+  "id": "nx-toc-03-02-q08",
+  "type": "NAT",
+  "marks": 1,
+  "text": "An ε-NFA has 5 states: 1, 2, 3, 4 and 5. Its ε-arrows are 1 to 2, 2 to 3 and 4 to 2. Only 3 accepts. You remove the ε-arrows and keep all states. How many states accept now?",
+  "answer": 4,
+  "solution": [
+   "A state accepts when its ε-closure holds state 3.",
+   "3 itself, 2 (one slide), 1 and 4 (two slides).",
+   "5 has no ε-arrow. So 4 states accept."
+  ],
+  "concept": "New rings come from closures that hold an old ring.",
+  "common_wrong": [
+   {
+    "answer": 1,
+    "why": "This keeps the old ring only, and loses every string that ends with a slide."
+   },
+   {
+    "answer": 2,
+    "why": "Follow more than one ε-arrow: 1 and 4 reach 3 through 2."
+   }
+  ],
+  "blocks": [
+   "ex-remove"
+  ],
+  "source": "nexora"
+ },
+ {
   "id": "nx-toc-03-03-q01",
   "type": "NAT",
   "marks": 2,
@@ -744,6 +821,83 @@
   "source": "nexora"
  },
  {
+  "id": "nx-toc-03-03-q07",
+  "type": "NAT",
+  "marks": 2,
+  "text": "L is the set of strings over $\\{0, 1\\}$ whose **third** symbol from the start is 1. How many states does the minimal DFA for $L^R$, the reverse of L, have?",
+  "answer": 8,
+  "solution": [
+   "Read backwards, “third from the start” becomes “third from the end”.",
+   "So $L^R$ is the set of strings whose third symbol from the end is 1.",
+   "A DFA has to remember the last three symbols: $2^3 = 8$ states."
+  ],
+  "concept": "Name the reversed language in words, then count.",
+  "common_wrong": [
+   {
+    "answer": 5,
+    "why": "That is the minimal DFA for L: a chain of 3, a yes state and a dead state."
+   },
+   {
+    "answer": 4,
+    "why": "That is the size of an NFA for $L^R$. The question asks for a DFA."
+   }
+  ],
+  "blocks": [
+   "fig-reverse",
+   "fig-window"
+  ],
+  "source": "nexora"
+ },
+ {
+  "id": "nx-toc-03-03-q08",
+  "type": "MCQ",
+  "marks": 1,
+  "text": "M is a DFA with several accepting states. You turn all its arrows round and make the old start the only accepting state. What else is needed to get an NFA, with one start state, for $L(M)^R$?",
+  "options": [
+   {
+    "l": "A",
+    "t": "Pick any one of the old accepting states as the start"
+   },
+   {
+    "l": "B",
+    "t": "Add a new start state with ε-arrows to all the old accepting states"
+   },
+   {
+    "l": "C",
+    "t": "Swap accepting and non-accepting states"
+   },
+   {
+    "l": "D",
+    "t": "Nothing: the machine is finished"
+   }
+  ],
+  "answer": "B",
+  "solution": [
+   "A string of L(M) ends in **any** of the accepting states. Read backwards, it may begin in any of them.",
+   "An NFA here has one start state. A new start with ε-arrows to all old accepting states gives this choice.",
+   "No symbol is read by the new arrows, so no string changes."
+  ],
+  "concept": "Several old rings mean several possible starts.",
+  "common_wrong": [
+   {
+    "answer": "A",
+    "why": "Then the strings that end in the other accepting states are lost."
+   },
+   {
+    "answer": "C",
+    "why": "Swapping is for the complement, not for the reverse."
+   },
+   {
+    "answer": "D",
+    "why": "With several possible starts the machine does not know where to begin."
+   }
+  ],
+  "blocks": [
+   "fig-reverse"
+  ],
+  "source": "nexora"
+ },
+ {
   "id": "nx-toc-03-04-q01",
   "type": "NAT",
   "marks": 1,
@@ -974,6 +1128,92 @@
   "blocks": [
    "fig-inside",
    "ex-inside"
+  ],
+  "source": "nexora"
+ },
+ {
+  "id": "nx-toc-03-04-q07",
+  "type": "NAT",
+  "marks": 2,
+  "text": "Two DFAs over $\\{a\\}$ start in state 0. M is a ring of 2 states and accepts in state 0. N is a ring of 3 states and accepts in state 0. What is the length of the shortest string that exactly one of them accepts?",
+  "answer": 2,
+  "solution": [
+   "Walk the pairs: (0, 0) both accept. After `a`: (1, 1), both reject.",
+   "After `aa`: (0, 2). M accepts and N rejects.",
+   "So the shortest witness is `aa`, with length 2."
+  ],
+  "concept": "Stop at the first pair with different answers.",
+  "common_wrong": [
+   {
+    "answer": 3,
+    "why": "`aaa` also tells them apart, but `aa` is shorter."
+   },
+   {
+    "answer": 6,
+    "why": "6 is where both return to the start together, not the first difference."
+   }
+  ],
+  "blocks": [
+   "fig-equal",
+   "ex-equal"
+  ],
+  "source": "nexora"
+ },
+ {
+  "id": "nx-toc-03-04-q08",
+  "type": "MSQ",
+  "marks": 2,
+  "text": "$M_1$ and $M_2$ are complete DFAs. Which of these facts, each on its own, **proves** that $L(M_1) = L(M_2)$?",
+  "options": [
+   {
+    "l": "A",
+    "t": "Their minimal DFAs have the same number of states"
+   },
+   {
+    "l": "B",
+    "t": "$(L(M_1) - L(M_2)) \\cup (L(M_2) - L(M_1)) = \\varnothing$"
+   },
+   {
+    "l": "C",
+    "t": "In every reachable pair of the product, both parts accept or both reject"
+   },
+   {
+    "l": "D",
+    "t": "$L(M_1) \\cap \\overline{L(M_2)} = \\varnothing$"
+   }
+  ],
+  "answer": [
+   "B",
+   "C"
+  ],
+  "solution": [
+   "A: two different languages can have minimal DFAs of the same size, for example an even and an odd number of a's. No proof.",
+   "B: if no string is in exactly one of the languages, they are equal. A proof.",
+   "C: every string ends in a reachable pair, and the answers agree there. A proof.",
+   "D: this shows only $L(M_1) \\subseteq L(M_2)$. The other direction is open."
+  ],
+  "concept": "Equal means both directions, for every reachable pair.",
+  "common_wrong": [
+   {
+    "answer": [
+     "A",
+     "B",
+     "C"
+    ],
+    "why": "Equal sizes do not make equal languages."
+   },
+   {
+    "answer": [
+     "B",
+     "C",
+     "D"
+    ],
+    "why": "D is containment in one direction only."
+   }
+  ],
+  "blocks": [
+   "fig-equal",
+   "trick-sizes"
   ],
   "source": "nexora"
  },
@@ -1223,6 +1463,119 @@
   "source": "nexora"
  },
  {
+  "id": "nx-toc-03-05-q08",
+  "type": "NAT",
+  "marks": 1,
+  "text": "A DFA has 7 states, all reachable, and exactly 2 of them accept. How many pairs of states does the table-filling method mark in round 0?",
+  "answer": 10,
+  "solution": [
+   "Round 0 marks the pairs in which exactly one state accepts.",
+   "Choose one of the 2 accepting states and one of the other 5.",
+   "$2 \\times 5 = 10$ pairs."
+  ],
+  "concept": "Round 0: accepting against not accepting.",
+  "common_wrong": [
+   {
+    "answer": 21,
+    "why": "$7 \\times 6 / 2 = 21$ is the number of all boxes."
+   },
+   {
+    "answer": 11,
+    "why": "That is the number of boxes left empty after round 0."
+   }
+  ],
+  "blocks": [
+   "fig-pairs",
+   "ex-pairs"
+  ],
+  "source": "nexora"
+ },
+ {
+  "id": "nx-toc-03-05-q09",
+  "type": "NAT",
+  "marks": 2,
+  "text": "The table-filling method on a DFA with 8 reachable states ends with exactly these boxes empty: AB, AC, BC and DE. How many states has the minimal DFA?",
+  "answer": 5,
+  "solution": [
+   "A, B and C are equal to each other: one group of 3. D and E form a group of 2.",
+   "The other 3 states stay alone.",
+   "$1 + 1 + 3 = 5$ states."
+  ],
+  "concept": "Count groups, not empty boxes.",
+  "common_wrong": [
+   {
+    "answer": 4,
+    "why": "$8 - 4$ subtracts one state for every empty box. A group of 3 has 3 empty boxes and saves only 2 states."
+   },
+   {
+    "answer": 6,
+    "why": "This merges only one pair of A, B and C."
+   }
+  ],
+  "blocks": [
+   "trick-groups",
+   "fig-pairs"
+  ],
+  "source": "nexora"
+ },
+ {
+  "id": "nx-toc-03-05-q10",
+  "type": "MSQ",
+  "marks": 2,
+  "text": "A Mealy machine has 6 reachable states. Its rows show 4 different **output rows**, and no two full rows (next states and outputs) are equal. Which can be the number of states of the minimal machine?",
+  "options": [
+   {
+    "l": "A",
+    "t": "4"
+   },
+   {
+    "l": "B",
+    "t": "5"
+   },
+   {
+    "l": "C",
+    "t": "6"
+   },
+   {
+    "l": "D",
+    "t": "3"
+   }
+  ],
+  "answer": [
+   "A",
+   "B",
+   "C"
+  ],
+  "solution": [
+   "States with different output rows can never merge, so at least 4 states remain.",
+   "No equal rows does not mean minimal. Two states can lead to each other and still behave alike.",
+   "So 4, 5 and 6 are all possible, and 3 is not."
+  ],
+  "concept": "Output rows give the lower limit. Unequal rows do not stop a merge.",
+  "common_wrong": [
+   {
+    "answer": [
+     "C"
+    ],
+    "why": "“No equal rows” is not enough to say minimal. Equivalent states may point at each other."
+   },
+   {
+    "answer": [
+     "A",
+     "B",
+     "C",
+     "D"
+    ],
+    "why": "4 different output rows need at least 4 states."
+   }
+  ],
+  "blocks": [
+   "trick-bounds",
+   "fig-writer"
+  ],
+  "source": "nexora"
+ },
+ {
   "id": "nx-toc-03-06-q01",
   "type": "NAT",
   "marks": 1,
@@ -1381,6 +1734,83 @@
   "blocks": [
    "ex-convert",
    "fig-convert"
+  ],
+  "source": "nexora"
+ },
+ {
+  "id": "nx-toc-03-06-q06",
+  "type": "MCQ",
+  "marks": 1,
+  "text": "A Mealy machine starts in P. P: 0 → P/0, 1 → Q/0. Q: 0 → P/1, 1 → Q/0. What does it do?",
+  "options": [
+   {
+    "l": "A",
+    "t": "Writes 1 when the last two bits are 11"
+   },
+   {
+    "l": "B",
+    "t": "Writes 1 when the last two bits are 01"
+   },
+   {
+    "l": "C",
+    "t": "Writes 1 when the last two bits are 10"
+   },
+   {
+    "l": "D",
+    "t": "Writes 1 for every 0"
+   }
+  ],
+  "answer": "C",
+  "solution": [
+   "A 1 always leads to Q, and a 0 always leads to P. So the state is the last bit read.",
+   "The only output 1 is on the arrow Q, 0 → P.",
+   "It writes 1 when a 0 comes right after a 1: each time `10` ends."
+  ],
+  "concept": "Name the memory of each state, then read the arrows that write 1.",
+  "common_wrong": [
+   {
+    "answer": "A",
+    "why": "On `11` it writes 00, not 01."
+   },
+   {
+    "answer": "B",
+    "why": "`01` gives 00. The order of the two symbols matters."
+   },
+   {
+    "answer": "D",
+    "why": "`00` gives 00. A 0 alone is not enough."
+   }
+  ],
+  "blocks": [
+   "ex-writes",
+   "fig-writes"
+  ],
+  "source": "nexora"
+ },
+ {
+  "id": "nx-toc-03-06-q07",
+  "type": "NAT",
+  "marks": 2,
+  "text": "A Mealy machine reads bits and writes 1 each time the last four bits are `1011`, overlaps allowed. What is the minimum number of states?",
+  "answer": 4,
+  "solution": [
+   "Remember the longest useful end: nothing, 1, 10 or 101.",
+   "On 1 after 101 the pattern is complete. The arrow writes 1 and goes to “1”, because that last 1 can start a new match.",
+   "No fifth state is needed, since the output is on the arrow. The four are all different, so the minimum is 4."
+  ],
+  "concept": "A pattern of length n: n states for Mealy, n + 1 for Moore.",
+  "common_wrong": [
+   {
+    "answer": 5,
+    "why": "That is the Moore machine. It needs one more state to show the output 1."
+   },
+   {
+    "answer": 16,
+    "why": "It is not necessary to keep all of the last four bits, only the useful end."
+   }
+  ],
+  "blocks": [
+   "fig-writes"
   ],
   "source": "nexora"
  }

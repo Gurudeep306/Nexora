@@ -6,7 +6,7 @@ title: "NFA: many moves at once"
 order: 1
 prerequisites: [dfa]
 pyq_topics: [toc/regular]
-est_minutes: 35
+est_minutes: 40
 difficulty: core
 status: published
 needs_review: false
@@ -63,6 +63,14 @@ Rejected. After `aab` the machine stood on the accepting state s, but the last `
 :::
 ::::
 
+:::trick{#trick-last-symbol title="Look at the last symbol only" depth="quick"}
+A state that no arrow enters on the last symbol cannot be live at the end. Strike out every option that names it.
+
+- **Works when:** the string is not empty and there are no ε-arrows.
+- **Fails when:** an ε-arrow enters the state. Then it can be live without reading that symbol.
+- **Example:** in the figure only b enters p, so p is never live after a string that ends with a.
+:::
+
 :::pyq{id="cse-2014-1-cs-16" view="row" title="Reachable states for 0011" tests="ex-sets" depth="quick"}
 :::
 :::practice{id="nx-toc-03-01-q01" view="row" title="The live set after four symbols" depth="quick"}
@@ -96,6 +104,14 @@ Chain one checks `010` and then loops for ever. Chain two checks `11` and allows
 $1 + 3 + 2 = 6$ states.
 :::
 ::::
+
+:::trick{#trick-shortest title="Shortest string plus one" depth="quick"}
+Take the shortest accepted string and add 1 to its length. No NFA can have fewer states. If you can draw one with that many, stop.
+
+- **Works when:** you have drawn a machine that reaches the number.
+- **Fails when:** you use the bound alone. For lengths divisible by 3 the shortest string is ε, which gives 1, but 3 states are needed.
+- **Example:** ends with `011`: shortest string 3, so at least 4 states, and the figure has 4.
+:::
 
 :::pyq{id="cse-2002-b-69-a" view="row" title="An NFA for strings ending in abb" tests="fig-guess" depth="quick"}
 :::
@@ -132,6 +148,14 @@ All strings with at least one a.
 :::
 ::::
 
+:::trick{#trick-middle title="Read the path between the loops" depth="quick"}
+A start that loops on every symbol says “anything first”. An accepting state that loops on every symbol says “anything after”. The path between them is the pattern.
+
+- **Works when:** both loops carry the **whole** alphabet and one plain path joins them.
+- **Fails when:** a loop misses a symbol. A start that loops only on a, then a b-arrow, gives $a^*b$, not “ends with b”.
+- **Example:** loop, `1`, `1`, loop means “contains `11`”.
+:::
+
 :::pyq{id="it-2008-it-36" view="row" title="Two automata, one claim is true" tests="fig-same" depth="quick"}
 :::
 :::pyq{id="it-2006-cs-5" view="row" title="The expression for a four-state NFA" tests="ex-last" depth="quick"}
@@ -147,8 +171,7 @@ All strings with at least one a.
 
 **Spot it:** “accepting and non-accepting states are interchanged”, or “all states are accepting”.
 
-In an NFA one string can have a run that ends well **and** a run that ends badly. Swap the rings and it
-still has one of each.
+In an NFA one string can have a run that ends well **and** one that ends badly. Swap the rings: still one of each.
 
 :::machine{#fig-swap spec="toc-03-swap" depth="quick"}
 :::
@@ -174,6 +197,14 @@ No. The witness is `b`. The same machine shows that making **all** states accept
 $\Sigma^*$.
 :::
 ::::
+
+:::trick{#trick-no-arrow title="Find a symbol the start cannot read" depth="quick"}
+That one symbol, as a string, is rejected whatever the rings are. It breaks “all states accept, so $\Sigma^*$” and “swap, so complement” at once.
+
+- **Works when:** the start has no arrow for it, and no ε-arrow.
+- **Fails when:** every symbol has an arrow from the start. A later state may still have a gap, so follow a path to it.
+- **Example:** p →(a) q rejects `b` with any choice of rings.
+:::
 
 :::pyq{id="cse-2016-2-cs-42" view="row" title="All states accepting: two statements" tests="ex-swap" depth="quick"}
 :::
@@ -213,6 +244,14 @@ A chain of 4 accepting states, with a and b on every arrow, does it.
 4 states. A complete DFA needs 5, because it must also draw the dead state.
 :::
 ::::
+
+:::trick{#trick-cuts title="Cut strings into pairs" depth="quick"}
+Collect pairs (x, y) with xy accepted. If mixing any two pairs gives at least one rejected string, no two pairs can share a state. So count the pairs.
+
+- **Works when:** for every two pairs, $x_1y_2$ or $x_2y_1$ is rejected.
+- **Fails when:** both mixed strings are accepted. For $a^*$ the pairs (ε, a) and (a, ε) do not prove 2 states. One is enough.
+- **Example:** `01` with all its substrings: (ε, 01), (0, 1), (01, ε) force 3 states.
+:::
 
 :::pyq{id="cse-2010-cs-41" view="row" title="All substrings of w" tests="fig-sub" depth="quick"}
 :::

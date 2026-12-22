@@ -6,7 +6,7 @@ title: Minimise a DFA
 order: 5
 prerequisites: [subset-construction]
 pyq_topics: [toc/regular]
-est_minutes: 35
+est_minutes: 45
 difficulty: core
 status: published
 needs_review: false
@@ -75,6 +75,14 @@ Nothing changes in the next round. Stop.
 :::
 ::::
 
+:::trick{#trick-twins title="Merge twin rows first" depth="quick"}
+Two rows that are equal, with the same answer, are one state. Merge them, rename, and look for new twins. Often the table is finished.
+
+- **Works when:** both states accept or both reject.
+- **Fails when:** you stop when no twins are left. In a ring of 4 where 0 and 2 accept, no rows are equal, yet 2 states are enough.
+- **Example:** in the example above, P and R are twins: 3 states at once.
+:::
+
 :::pyq{id="cse-2013-cs-33" view="row" title="Four statements about one DFA" tests="fig-min,trap-first" depth="quick"}
 :::
 :::pyq{id="cse-2011-cs-45" view="row" title="Pick the minimal machine" tests="ex-min" depth="quick"}
@@ -84,6 +92,48 @@ Nothing changes in the next round. Stop.
 :::practice{id="nx-toc-03-05-q01" view="row" title="Six states, one table" depth="quick"}
 :::
 :::practice{id="nx-toc-03-05-q02" view="row" title="Which states merge?" depth="quick"}
+:::
+
+## The table of pairs
+
+**Spot it:** “table-filling method”, “mark the distinguishable pairs”, or a triangle of boxes.
+
+This is the same idea, kept pair by pair. Mark a box when some string tells the two states apart. Work in
+rounds, and stop when a round adds no mark.
+
+:::machine{#fig-pairs spec="toc-03-pair-table" depth="quick"}
+:::
+
+**Rule:** $n$ states give $n(n-1)/2$ boxes. A box marked in round $r$ has a shortest separating string of
+length $r$.
+
+::::example{#ex-pairs level="medium" title="Three states, three boxes" depth="quick"}
+Over $\{a\}$: A → B → C → C, start A, and only C accepts. Fill the table.
+
+:::step{why="Exactly one of the two accepts."}
+Round 0 marks AC and BC.
+:::
+
+:::step{why="On a, A and B go to B and C, and BC is marked."}
+Round 1 marks AB. Its shortest string is `a`.
+:::
+
+:::answer
+No box is empty, so the 3-state DFA is already minimal.
+:::
+::::
+
+:::trick{#trick-groups title="Count groups, not empty boxes" depth="quick"}
+Collect the states of the empty boxes into groups. A group of $g$ states leaves $g(g-1)/2$ boxes empty and saves $g - 1$ states.
+
+- **Works when:** the table is finished, with no new mark in the last round.
+- **Fails when:** you subtract one state per empty box. Three equal states leave 3 empty boxes but save only 2 states.
+- **Example:** 6 states and empty boxes AB, AC, BC: one group of 3, so $6 - 2 = 4$ states.
+:::
+
+:::practice{id="nx-toc-03-05-q08" view="row" title="How many boxes, how many marks?" depth="quick"}
+:::
+:::practice{id="nx-toc-03-05-q09" view="row" title="From empty boxes to states" depth="quick"}
 :::
 
 ## Are these two states distinguishable?
@@ -111,6 +161,14 @@ From 1 and 2, reading `a` gives 2 and 3. Only 3 accepts.
 1 and 4 are equivalent. 1 and 2 are distinguishable, by `a`.
 :::
 ::::
+
+:::trick{#trick-count title="Give every state a number" depth="quick"}
+Ask what the machine counts, and write the remainder on each state. If only the remainder decides acceptance, states with equal remainders are equivalent.
+
+- **Works when:** every arrow for a symbol adds the **same** amount, in every state.
+- **Fails when:** one arrow breaks the pattern, or the accepting remainders repeat. Then follow the pair.
+- **Example:** the ring of six has the remainders 0, 1, 2, 0, 1, 2. So 1 and 4 are equal.
+:::
 
 :::pyq{id="cse-2024-1-cs-40" view="row" title="Five states, which claims are false?" tests="fig-tokens,ex-pair" depth="quick"}
 :::
@@ -146,6 +204,14 @@ A new start that rejects, then the old ring of 2.
 :::
 ::::
 
+:::trick{#trick-tiny title="Try the empty language and one string" depth="quick"}
+For “must have $k$ states”, test $\varnothing$ (1 state) and $\{ab\}$ (4 states). A claim that fails on one of them is dead.
+
+- **Works when:** the claim is about **every** regular language.
+- **Fails when:** the claim says *can*. Then one language where it holds is enough.
+- **Example:** remove `ab` from $\{ab\}$: 4 becomes 1. Add `ab` to $\varnothing$: 1 becomes 4.
+:::
+
 :::pyq{id="cse-2021-2-cs-9" view="row" title="Which language keeps k states?" tests="fig-change" depth="quick"}
 :::
 :::pyq{id="cse-2000-a-2-8" view="row" title="Two states over one letter" tests="ex-size" depth="quick"}
@@ -161,7 +227,8 @@ have 2-state minimal DFAs, so “either odd or even” is not the full list.
 
 ## Minimise a machine that writes output
 
-**Spot it:** a state table with a next state **and an output** in each cell. Older papers.
+**Spot it:** a state table with a next state **and an output** in each cell. In recent papers this
+comes under Digital Logic.
 
 There are no accepting states, so the first split is by the **output row**. After that, refine as before.
 
@@ -191,11 +258,25 @@ $\{A, B\}$, $\{D\}$, $\{C\}$.
 :::
 ::::
 
+:::trick{#trick-bounds title="Two quick limits" depth="quick"}
+Count the different **output rows**: at least that many states. Merge equal full rows until none are left: at most that many. If the two meet, stop.
+
+- **Works when:** the two numbers are the same.
+- **Fails when:** they differ. In the example above the limits are 2 and 4, and the answer is 3. Refine.
+- **Example:** 4 states that write 00, 01, 10 and 11 can never merge.
+:::
+
+:::pyq{id="cse-2025-1-cs-49" view="row" title="Eight states, one input, one output" tests="fig-writer,trick-bounds" depth="quick"}
+:::
 :::pyq{id="cse-1997-b-70-b" view="row" title="The minimal state table" tests="ex-writer" depth="quick"}
 :::
 :::pyq{id="cse-1997-b-70-a" view="row" title="The equivalence partition" tests="ex-writer" depth="quick"}
 :::
+:::pyq{id="cse-1996-a-48" view="row" title="The minimised sequential machine" tests="ex-writer" depth="quick"}
+:::
 :::practice{id="nx-toc-03-05-q07" view="row" title="States left after merging" depth="quick"}
+:::
+:::practice{id="nx-toc-03-05-q10" view="row" title="Limits from the output rows" depth="quick"}
 :::
 
 ## Now build one
@@ -214,6 +295,7 @@ But exactly one of them is in the language. So no smaller DFA exists.
 :::summary{#summary title="On one screen" depth="quick"}
 - First remove unreachable states. Then split accepting from the rest.
 - A group splits when one symbol sends its states to **different groups**.
+- Table of pairs: mark in rounds. Empty boxes merge, group by group.
 - One pair: follow both tokens until exactly one accepts, or the pairs repeat.
 - Complement keeps the size. Adding or removing one string may change it.
 - Machine with outputs: the first split is by output row.

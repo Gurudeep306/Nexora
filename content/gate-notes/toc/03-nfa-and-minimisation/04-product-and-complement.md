@@ -6,7 +6,7 @@ title: Product, complement and containment
 order: 4
 prerequisites: [dfa-design]
 pyq_topics: [toc/regular]
-est_minutes: 30
+est_minutes: 40
 difficulty: core
 status: published
 needs_review: false
@@ -32,49 +32,53 @@ and where the second is.
 
 **Spot it:** two DFAs, and “the automaton for $L(M) \cap L(N)$”, or “the product automaton”.
 
-Start from the pair of start states. For each symbol move both parts. Add a pair only when it
-**appears**.
+Start both together. Add a pair only when it **appears**.
 
 :::machine{#fig-product spec="toc-03-product" depth="quick"}
 :::
 
-**Rule:** at most $m \cdot n$ pairs. The arrows are the same for all three languages. Only the rings change.
+**Rule:** at most $m \cdot n$ pairs. For all three languages the arrows are the same.
 
 | Language | A pair accepts when |
 |---|---|
 | $L(M) \cap L(N)$ | both parts accept |
 | $L(M) \cup L(N)$ | at least one part accepts |
-| $L(M) - L(N)$ | the first accepts and the second does not |
+| $L(M) - L(N)$ | the first accepts, the second does not |
 
 :::trap{#trap-pairs title="Reached pairs only, then minimise" depth="quick"}
-$m \cdot n$ is a limit, not the answer. Drop the pairs no string reaches. If the question says
-**minimal**, merge the equivalent ones too.
+$m \cdot n$ is a limit, not the answer. Drop pairs no string reaches. For the **minimal** DFA, merge too.
 :::
 
 ::::example{#ex-union level="medium" title="From four pairs to two states" depth="quick"}
-M accepts strings that end in a. N accepts strings that end in b. Each has 2 states. How many states has
-the minimal DFA for the union?
+M: ends in a. N: ends in b. Each has 2 states. How many has the minimal DFA for the union?
 
 :::step{why="After any symbol, exactly one of the two accepts."}
-Reached pairs: the start (no, no), then (yes, no) after an a, and (no, yes) after a b.
+Reached pairs: (no, no) at the start, (yes, no) after a, (no, yes) after b.
 :::
 
-:::step{why="Both later pairs accept, and both always lead to an accepting pair."}
-They are equivalent, so they merge.
+:::step{why="Both later pairs accept, and lead only to accepting pairs."}
+They are equivalent. Merge them.
 :::
 
 :::answer
-2 states. The union is every string except $\varepsilon$.
+2 states: every string except $\varepsilon$.
 :::
 ::::
+
+:::trick{#trick-words title="Say both conditions in words first" depth="quick"}
+Read each small DFA as a sentence. If both cannot be true together, the intersection is empty: 1 state.
+
+- **Works when:** each machine is small enough to name.
+- **Fails when:** they only sound opposite. “Starts with a” and “ends with b” both hold for `ab`.
+- **Example:** “even length” and “odd length” never meet.
+:::
 
 :::pyq{id="cse-2015-1-cs-52" view="row" title="Minimal DFA for an intersection" tests="trap-pairs,ex-union" depth="quick"}
 :::
 :::pyq{id="cse-2008-cs-49" view="row" title="Pick the product Z × Y" tests="fig-product" depth="quick"}
 :::
 :::note{#note-08-49 title="About GATE 2008" depth="quick"}
-As printed here, no option is exactly the product. In the published answer, A, the two targets in row S are
-swapped: they should read a → P, b → Q. Learn the method from the question, not the table.
+A misprint in the paper: row S of the accepted option, A, should read a → P, b → Q.
 :::
 :::pyq{id="it-2007-cs-50" view="row" title="The machine for L(P) ∩ L(Q)" tests="fig-product" depth="quick"}
 :::
@@ -116,6 +120,14 @@ The 4-state minimal DFA for “does not start with `01`”.
 :::
 ::::
 
+:::trick{#trick-flip-one title="One string must change its answer" depth="quick"}
+Take the shortest string the old DFA accepts. The complement must reject it. Strike out every option that keeps it.
+
+- **Works when:** the machine is a **complete** DFA.
+- **Fails when:** an arrow is missing or the machine is an NFA. A string can then be rejected before and after the swap.
+- **Example:** “starts with `01`”: `01` itself must be rejected by the right option.
+:::
+
 :::pyq{id="it-2008-it-32" view="row" title="Interchange final and non-final" tests="fig-complement" depth="quick"}
 :::
 :::practice{id="nx-toc-03-04-q03" view="row" title="Everything except one string" depth="quick"}
@@ -153,11 +165,62 @@ Yes, strictly. The witness is `aa`.
 :::
 ::::
 
+:::trick{#trick-short-first title="Try the shortest strings first" depth="quick"}
+Run the few shortest strings of $L_1$ on $M_2$. One that is rejected ends the question: not contained.
+
+- **Works when:** the answer turns out to be **no**.
+- **Fails when:** all of them pass. That proves nothing yet: check the pairs.
+- **Example:** ends with `b` inside contains `ab`? The shortest string is `b`, and it fails at once.
+:::
+
 :::pyq{id="cse-1999-b-54-b" view="row" title="An algorithm for strict subset" tests="ex-inside" depth="quick"}
 :::
 :::practice{id="nx-toc-03-04-q05" view="row" title="Which test decides it?" depth="quick"}
 :::
 :::practice{id="nx-toc-03-04-q06" view="row" title="The shortest counterexample" depth="quick"}
+:::
+
+## Do two DFAs accept the same language?
+
+**Spot it:** “are $M_1$ and $M_2$ equivalent?”, or options that say $L_1 = L_2$.
+
+Start both machines together and walk through the pairs. Both must accept or both must reject, in **every**
+pair you reach.
+
+:::machine{#fig-equal spec="toc-03-equal" depth="quick"}
+:::
+
+**Rule:** there are at most $m \cdot n$ pairs. If the languages differ, some string shorter than $m \cdot n$
+shows it.
+
+::::example{#ex-equal level="medium" title="Rings of 2 and 4" depth="quick"}
+Over $\{a\}$, M is a ring of 2 states, accepting in state 0. N is a ring of 4, accepting in states 0 and 2. Same
+language?
+
+:::step{why="Both tokens move one place at a time."}
+Pairs: (0, 0), (1, 1), (0, 2), (1, 3), and then (0, 0) again.
+:::
+
+:::step{why="Compare the answers in each pair."}
+Both accept, both reject, both accept, both reject.
+:::
+
+:::answer
+Yes, the same language: even lengths. N was only drawn larger than it needs to be.
+:::
+::::
+
+:::trick{#trick-sizes title="Compare the minimal sizes" depth="quick"}
+Minimise both. Different sizes mean different languages, with no string to look for.
+
+- **Works when:** both are complete DFAs and **both** are minimised.
+- **Fails when:** the sizes are equal. “Even number of a’s” and “odd number of a’s” both need 2 states.
+- **Example:** a minimal DFA with 3 states can never equal one with 4.
+:::
+
+:::practice{id="nx-toc-03-04-q07" view="row" title="The witness between two machines" depth="quick"}
+:::
+:::practice{id="nx-toc-03-04-q08" view="row" title="What proves that they are equal?" depth="quick"}
 :::
 
 ## Now build one
@@ -170,6 +233,7 @@ Yes, strictly. The witness is `aa`.
 - And, or, minus: same arrows, different rings.
 - $m \cdot n$ is the limit. The minimal DFA can be much smaller, even 1 state.
 - Complement: complete the DFA, then swap. The size stays the same.
+- Equal: both parts give the same answer in every pair you reach.
 - $L_1 \subseteq L_2$: no reachable pair where $M_1$ accepts and $M_2$ does not.
 :::
 

@@ -6,7 +6,7 @@ title: ε-moves and ε-closure
 order: 2
 prerequisites: [nfa]
 pyq_topics: [toc/regular]
-est_minutes: 25
+est_minutes: 35
 difficulty: core
 status: published
 needs_review: false
@@ -78,6 +78,14 @@ $\hat\delta(p, ab) = \{q, s\}$
 :::
 ::::
 
+:::trick{#trick-ring title="States on an ε-ring are one state" depth="quick"}
+If ε-arrows lead from p to q **and back**, the two are always live together. Write them as one name.
+
+- **Works when:** you can go round the ring by ε-arrows alone.
+- **Fails when:** the ε-arrow goes one way. With p to q only, q can be live without p.
+- **Example:** p →(ε) q →(ε) p, and q →(a) r. Then p has the same moves as q, so $\hat\delta(p, a) = \{r\}$.
+:::
+
 :::pyq{id="cse-2017-2-cs-39" view="row" title="After aba, starting from q₂" tests="ex-hat,trap-close" depth="quick"}
 :::
 :::practice{id="nx-toc-03-02-q01" view="row" title="The size of one closure" depth="quick"}
@@ -111,6 +119,14 @@ The complement: every string that starts with b, ends with a, or has two equal s
 :::
 ::::
 
+:::trick{#trick-lengths title="One letter: write only the lengths" depth="quick"}
+Over $\{a\}$ a string **is** its length. List the accepted lengths, look for the step, and write the missing lengths for the complement.
+
+- **Works when:** the alphabet has one letter.
+- **Fails when:** there are two letters. `ab` and `ba` have the same length, and a machine can accept only one of them.
+- **Example:** in the first tab of the figure the lengths are 1, 3, 5, so the complement is the even lengths.
+:::
+
 :::pyq{id="cse-2012-cs-12" view="row" title="The complement, over one letter" tests="fig-list" depth="quick"}
 :::
 :::practice{id="nx-toc-03-02-q03" view="row" title="Two rings behind one start" depth="quick"}
@@ -118,20 +134,61 @@ The complement: every string that starts with b, ends with a, or has two equal s
 :::practice{id="nx-toc-03-02-q04" view="row" title="What is left out?" depth="quick"}
 :::
 
+## Remove the ε-arrows
+
+**Spot it:** “an equivalent NFA **without** ε-transitions”, or a table to complete.
+
+Keep every state. For each state and symbol ask: where can I be if I may slide, read this one symbol, and
+slide again?
+
+:::machine{#fig-remove spec="toc-03-remove-eps" depth="quick"}
+:::
+
+**Rule:** the number of states does not change. A state gets a ring when its closure holds a ring.
+
+::::example{#ex-remove level="medium" title="Two states, one slide" depth="quick"}
+p loops on b, and has an ε-arrow to q. q →(a) p. Only q accepts. Remove the ε-arrow.
+
+:::step{why="Slide first: from p you may already stand on q."}
+p on a: $\{p, q\}$, by sliding to q, reading a into p, and sliding again. p on b: $\{p, q\}$.
+:::
+
+:::step{why="q has no free move and no b-arrow."}
+q on a: p, then slide, so $\{p, q\}$. q on b: $\varnothing$.
+:::
+
+:::answer
+p accepts too, because its closure holds q. The start accepts, so $\varepsilon$ is still accepted.
+:::
+::::
+
+:::trick{#trick-once title="Slide before, not after" depth="quick"}
+For fewer arrows, slide only **before** the symbol. Then drop every state that no symbol enters.
+
+- **Works when:** the rings are set by closure as well, and you keep the start state.
+- **Fails when:** you skip the closure for the rings too. Then strings that end with a slide are lost.
+- **Example:** $S$ →(ε) p and $S$ →(ε) q are two old starts. If no symbol enters p or q, both can go.
+:::
+
+:::practice{id="nx-toc-03-02-q07" view="row" title="The first row without ε" depth="quick"}
+:::
+:::practice{id="nx-toc-03-02-q08" view="row" title="Which states get a ring?" depth="quick"}
+:::
+
 ## Join machines with ε-arrows
 
 **Spot it:** “a machine for $L_1 \cup L_2$, $L_1L_2$ or $L^*$ by adding only ε-transitions”.
 
-Never change the old arrows. Add ε-arrows, and move the double rings.
+Keep the old arrows. Add ε-arrows and move the rings.
 
 :::machine{#fig-join spec="toc-03-join" depth="quick"}
 :::
 
-**Rule:** what each join adds.
+**Rule:** each join adds this.
 
 - **Union:** a new start with ε to both old starts. All rings stay.
-- **Concatenation:** no new state. ε from each ring of the first machine to the start of the second. Only
-  the second machine keeps its rings.
+- **Concatenation:** no new state. ε from each ring of the first machine to the start of the second. Only the
+  second keeps rings.
 - **Star:** a new accepting start with ε to the old start, and ε from each ring back to the old start.
 
 ::::example{#ex-join level="medium" title="When the first part may be empty" depth="quick"}
@@ -142,7 +199,7 @@ machine for $L(M)\,L(N)$.
 Add ε from p to q, and take the ring off p.
 :::
 
-:::step{why="Check the strings that use only one part."}
+:::step{why="Check strings that use one part."}
 $\varepsilon$ and `aa` are still accepted: the machine slides to q for free at the end.
 :::
 
@@ -150,6 +207,14 @@ $\varepsilon$ and `aa` are still accepted: the machine slides to q for free at t
 Two states, one ε-arrow, and only q accepts. The language is $a^*b^*$.
 :::
 ::::
+
+:::trick{#trick-first-part title="Test the first part alone" depth="quick"}
+Run the shortest string of $L_1$ on the machine for $L_1L_2$. If it is accepted, a ring was left on the first machine.
+
+- **Works when:** $\varepsilon \notin L_2$.
+- **Fails when:** $L_2$ contains ε. Then the first part alone **should** be accepted.
+- **Example:** $b^*a$ then $ab^*$: `a` must be rejected, and `aa` accepted.
+:::
 
 :::pyq{id="cse-1996-b-60" view="row" title="L₁L₂, then its star" tests="ex-join,fig-join" depth="quick"}
 :::
@@ -166,6 +231,7 @@ Two states, one ε-arrow, and only q accepts. The language is $a^*b^*$.
 :::summary{#summary title="On one screen" depth="quick"}
 - The ε-closure of q always contains q.
 - $\hat\delta$: **close, move, close**, up to and including the last symbol.
+- No ε: slide, read, slide. Same states, and new rings by closure.
 - Small machine: list the shortest strings, then name the pattern or its complement.
 - Union and star need a new start. Concatenation needs no new state.
 - In a concatenation the first machine **loses** its rings.
