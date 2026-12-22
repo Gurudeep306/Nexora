@@ -607,3 +607,433 @@ add('co-c-pangram', 'Every letter at least once?', T, 'service-arrays-strings', 
     '<p><code>YES</code> or <code>NO</code>.</p>', sol_pangram,
     samples=[one('The quick brown fox jumps over the lazy dog'), one('Hello world')], edge=[one('abcdefghijklmnopqrstuvwxy'), one('ABCDEFGHIJKLMNOPQRSTUVWXYZ'), one('a')],
     rand=lambda: gen_pangram(random.randint(20, 400)), n_rand=8, large=lambda: gen_pangram(10**5))
+
+
+# ─────────────────────────── Product-company online assessments ───────────────────────────
+
+NK_SPEC = '<p>The first line holds n and k. The second line holds n integers.</p>'
+
+
+def sol_div_k(s):
+    v = ints(s)
+    n, k = v[0], v[1]
+    seen = Counter({0: 1})
+    p = ans = 0
+    for x in v[2:2 + n]:
+        p = (p + x) % k
+        ans += seen[p]
+        seen[p] += 1
+    return str(ans)
+
+
+add('co-c-div-by-k', 'Sums that divide evenly', T, 'product-oa', 1500, ['prefix sums', 'hashing', 'modular arithmetic'],
+    '<p>Count the subarrays (contiguous, non-empty) whose sum is divisible by k.</p>',
+    '<p>The first line holds n (1 ≤ n ≤ 2·10<sup>5</sup>) and k (1 ≤ k ≤ 2·10<sup>5</sup>). The second line holds n integers with |a<sub>i</sub>| ≤ 10<sup>9</sup>.</p>',
+    '<p>The number of subarrays.</p>', sol_div_k,
+    samples=[arr_input([4, 5, 0, -2, -3, 1], 5), arr_input([5], 9)],
+    edge=[arr_input([7], 1), arr_input([0, 0, 0], 3), arr_input([-1, -1, -1], 3), arr_input([10**9, -10**9], 200000)],
+    rand=lambda: arr_input([random.randint(-random.choice([9, 10**9]), 10**9) for _ in range(random.randint(1, SIZE))], random.randint(1, random.choice([7, 200000]))),
+    n_rand=8, large=lambda: arr_input([random.randint(-10**9, 10**9) for _ in range(BIG)], random.randint(2, 50)),
+    viz='co-mod-prefix', viz_input={'arr': '4 5 0 -2 -3 1', 'k': '5'})
+
+
+def sol_balanced01(s):
+    v = ints(s)
+    first, p, best = {0: -1}, 0, 0
+    for i, x in enumerate(v[1:1 + v[0]]):
+        p += 1 if x == 1 else -1
+        if p in first:
+            best = max(best, i - first[p])
+        else:
+            first[p] = i
+    return str(best)
+
+
+add('co-c-balanced-01', 'Equal 0s and 1s', T, 'product-oa', 1400, ['prefix sums', 'hashing'],
+    '<p>The array holds only 0s and 1s. Print the length of the longest subarray with as many 0s as 1s (0 if there is none).</p>',
+    N_SPEC + '<p>Each a<sub>i</sub> is 0 or 1.</p>', '<p>The length.</p>', sol_balanced01,
+    samples=[arr_input([0, 1, 1, 0, 1, 1, 1, 0]), arr_input([1, 1])], edge=[arr_input([0]), arr_input([0, 1]), arr_input([1, 0, 1, 0])],
+    rand=lambda: arr_input([1 if random.random() < random.choice([0.5, 0.7]) else 0 for _ in range(random.randint(1, SIZE))]), n_rand=8,
+    large=lambda: arr_input([random.randint(0, 1) for _ in range(BIG * 3)]))
+
+
+def sol_max_k(s):
+    v = ints(s)
+    n, k = v[0], v[1]
+    a = v[2:2 + n]
+    cur = sum(a[:k])
+    best = cur
+    for i in range(k, n):
+        cur += a[i] - a[i - k]
+        best = max(best, cur)
+    return str(best)
+
+
+def gen_max_k(n):
+    return arr_input([random.randint(-10**9, 10**9) for _ in range(n)], random.randint(1, n))
+
+
+add('co-c-max-sum-k', 'Best k in a row', T, 'product-oa', 1100, ['sliding window'],
+    '<p>Print the largest sum of k consecutive values.</p>',
+    '<p>The first line holds n (1 ≤ n ≤ 2·10<sup>5</sup>) and k (1 ≤ k ≤ n). The second line holds n integers with |a<sub>i</sub>| ≤ 10<sup>9</sup>.</p>',
+    '<p>The largest sum.</p>', sol_max_k,
+    samples=[arr_input([2, 1, 5, 1, 3, 2], 3)], edge=[arr_input([-5], 1), arr_input([-3, -1, -2], 2), arr_input([10**9] * 4, 4)],
+    rand=lambda: gen_max_k(random.randint(1, SIZE)), n_rand=8, large=lambda: gen_max_k(BIG))
+
+
+def sol_k_distinct(s):
+    t, k = s.split()[0], int(s.split()[1])
+    cnt, left, best = Counter(), 0, 0
+    for r, ch in enumerate(t):
+        cnt[ch] += 1
+        while len(cnt) > k:
+            cnt[t[left]] -= 1
+            if cnt[t[left]] == 0:
+                del cnt[t[left]]
+            left += 1
+        best = max(best, r - left + 1)
+    return str(best)
+
+
+def gen_kd(n):
+    alpha = 'abcdefghijklmnopqrstuvwxyz'[:random.randint(1, 26)]
+    return f"{rword(n, alpha)}\n{random.randint(1, 26)}\n"
+
+
+add('co-c-longest-k-distinct', 'At most k different letters', T, 'product-oa', 1400, ['sliding window', 'hashing'],
+    '<p>Print the length of the longest substring that uses at most k different letters.</p>',
+    '<p>The first line holds a string of 1 to 2·10<sup>5</sup> lowercase letters. The second line holds k (1 ≤ k ≤ 26).</p>',
+    '<p>The length.</p>', sol_k_distinct,
+    samples=['eceba\n2\n', 'aaabbcc\n1\n'], edge=['a\n1\n', 'abc\n26\n', 'abcabc\n2\n'],
+    rand=lambda: gen_kd(random.randint(1, SIZE)), n_rand=8, large=lambda: gen_kd(2 * 10**5))
+
+
+def sol_pairs_diff(s):
+    v = ints(s)
+    n, d = v[0], v[1]
+    c = Counter(v[2:2 + n])
+    if d == 0:
+        return str(sum(k * (k - 1) // 2 for k in c.values()))
+    return str(sum(k * c.get(x + d, 0) for x, k in c.items()))
+
+
+def nd_input(a, d):
+    return f"{len(a)} {d}\n{fmt(a)}\n"
+
+
+add('co-c-count-pairs-diff', 'Pairs that differ by d', T, 'product-oa', 1300, ['hashing', 'sorting', 'two pointers'],
+    '<p>Count the pairs of positions i &lt; j with |a<sub>i</sub> − a<sub>j</sub>| = d.</p>',
+    '<p>The first line holds n (1 ≤ n ≤ 2·10<sup>5</sup>) and d (0 ≤ d ≤ 10<sup>9</sup>). The second line holds n integers between 0 and 10<sup>9</sup>.</p>',
+    '<p>The number of pairs.</p>', sol_pairs_diff,
+    samples=[nd_input([1, 5, 3, 4, 2], 2), nd_input([1, 1, 1], 0)], edge=[nd_input([7], 0), nd_input([0, 10**9], 10**9), nd_input([2, 2, 4, 4], 2)],
+    rand=lambda: nd_input([random.randint(0, random.choice([20, 10**9])) for _ in range(random.randint(1, SIZE))], random.randint(0, 6)), n_rand=8,
+    large=lambda: nd_input([random.randint(0, 1000) for _ in range(BIG)], random.choice([0, 3])))
+
+
+def sol_prod_less(s):
+    v = ints(s)
+    n, k = v[0], v[1]
+    a = v[2:2 + n]
+    prod, left, ans = 1, 0, 0
+    for r, x in enumerate(a):
+        prod *= x
+        while left <= r and prod >= k:
+            prod //= a[left]
+            left += 1
+        ans += r - left + 1
+    return str(ans)
+
+
+add('co-c-subarray-product-less', 'Products under k', T, 'product-oa', 1500, ['sliding window'],
+    '<p>All values are positive. Count the subarrays whose product is strictly less than k.</p>',
+    '<p>The first line holds n (1 ≤ n ≤ 2·10<sup>5</sup>) and k (1 ≤ k ≤ 10<sup>6</sup>). The second line holds n integers between 1 and 1000.</p>',
+    '<p>The number of subarrays.</p>', sol_prod_less,
+    samples=[arr_input([10, 5, 2, 6], 100), arr_input([1, 2, 3], 1)], edge=[arr_input([1], 2), arr_input([1000], 1000), arr_input([1, 1, 1, 1], 2)],
+    rand=lambda: arr_input([random.randint(1, random.choice([3, 1000])) for _ in range(random.randint(1, SIZE))], random.randint(1, 10**6)), n_rand=8,
+    large=lambda: arr_input([random.choice([1, 1, 1, 2, 3]) for _ in range(BIG * 2)], 10**6))
+
+
+def sol_ship(s):
+    v = ints(s)
+    n, d = v[0], v[1]
+    w = v[2:2 + n]
+
+    def days(cap):
+        used, load = 1, 0
+        for x in w:
+            if load + x > cap:
+                used += 1
+                load = 0
+            load += x
+        return used
+    lo, hi = max(w), sum(w)
+    while lo < hi:
+        mid = (lo + hi) // 2
+        if days(mid) <= d:
+            hi = mid
+        else:
+            lo = mid + 1
+    return str(lo)
+
+
+def gen_ship(n):
+    return arr_input([random.randint(1, random.choice([10, 10**4])) for _ in range(n)], random.randint(1, n))
+
+
+add('co-c-ship-capacity', 'Smallest truck that makes it', T, 'product-oa', 1600, ['binary search on the answer', 'greedy'],
+    '<p>Parcels must be sent in the given order. Each day the truck takes the next parcels while their total weight stays within its capacity. Print the smallest capacity that sends everything within d days.</p>',
+    '<p>The first line holds n (1 ≤ n ≤ 2·10<sup>5</sup>) and d (1 ≤ d ≤ n). The second line holds n weights between 1 and 10<sup>4</sup>.</p>',
+    '<p>The smallest capacity.</p>', sol_ship,
+    samples=[arr_input([1, 2, 3, 4, 5, 6, 7, 8, 9, 10], 5), arr_input([3, 2, 2, 4, 1, 4], 3)], edge=[arr_input([7], 1), arr_input([5, 5, 5], 3), arr_input([10**4] * 3, 1)],
+    rand=lambda: gen_ship(random.randint(1, SIZE)), n_rand=8, large=lambda: gen_ship(BIG * 2))
+
+
+def sol_ropes(s):
+    v = ints(s)
+    h = v[1:1 + v[0]]
+    heapq.heapify(h)
+    cost = 0
+    while len(h) > 1:
+        a = heapq.heappop(h)
+        b = heapq.heappop(h)
+        cost += a + b
+        heapq.heappush(h, a + b)
+    return str(cost)
+
+
+add('co-c-min-cost-ropes', 'Join the ropes cheaply', T, 'product-oa', 1400, ['heap', 'greedy'],
+    '<p>Joining two ropes of lengths x and y costs x + y and makes one rope of length x + y. Print the smallest total cost to join all ropes into one (0 if there is only one).</p>',
+    N_SPEC + '<p>Each length is between 1 and 10<sup>6</sup>.</p>', '<p>The smallest total cost.</p>', sol_ropes,
+    samples=[arr_input([4, 3, 2, 6]), arr_input([5])], edge=[arr_input([1, 1]), arr_input([10**6] * 5)],
+    rand=lambda: arr_input([random.randint(1, random.choice([10, 10**6])) for _ in range(random.randint(1, SIZE))]), n_rand=8,
+    large=lambda: arr_input([random.randint(1, 10**6) for _ in range(BIG * 2)]))
+
+
+def sol_meetings(s):
+    v = ints(s)
+    n = v[0]
+    m = sorted(zip(v[1:2 * n + 1:2], v[2:2 * n + 1:2]), key=lambda p: p[1])
+    end, cnt = -1, 0
+    for a, b in m:
+        if a >= end:
+            cnt += 1
+            end = b
+    return str(cnt)
+
+
+def gen_meet(n, span):
+    rows = []
+    for _ in range(n):
+        a = random.randint(0, span - 1)
+        rows.append(f"{a} {random.randint(a + 1, min(span, a + random.choice([3, 50, span])))}")
+    return f"{n}\n" + '\n'.join(rows) + '\n'
+
+
+add('co-c-meeting-max', 'Most meetings in one room', T, 'product-oa', 1300, ['greedy', 'sorting', 'intervals'],
+    '<p>Each meeting has a start and an end (start &lt; end). One room holds one meeting at a time; a meeting may start exactly when the previous one ends. Print the largest number of meetings the room can hold.</p>',
+    '<p>The first line holds n (1 ≤ n ≤ 2·10<sup>5</sup>). Each of the next n lines holds a start and an end, between 0 and 10<sup>9</sup>.</p>',
+    '<p>The largest number of meetings.</p>', sol_meetings,
+    samples=['6\n1 2\n3 4\n0 6\n5 7\n8 9\n5 9\n', '3\n1 5\n2 3\n4 6\n'], edge=['1\n0 1\n', '3\n1 2\n2 3\n3 4\n', '3\n0 10\n0 10\n0 10\n'],
+    rand=lambda: gen_meet(random.randint(1, SIZE), random.choice([30, 10**9])), n_rand=8, large=lambda: gen_meet(BIG, 10**9))
+
+
+def sol_gas(s):
+    v = ints(s)
+    n = v[0]
+    g, c = v[1:1 + n], v[1 + n:1 + 2 * n]
+    if sum(g) < sum(c):
+        return '-1'
+    start, tank = 0, 0
+    for i in range(n):
+        tank += g[i] - c[i]
+        if tank < 0:
+            start, tank = i + 1, 0
+    return str(start)
+
+
+def gen_gas(n):
+    g = [random.randint(0, 10**4) for _ in range(n)]
+    c = [random.randint(0, 10**4) for _ in range(n)]
+    if random.random() < 0.6:
+        diff = sum(c) - sum(g)
+        if diff > 0:
+            g[random.randrange(n)] += diff
+    return f"{n}\n{fmt(g)}\n{fmt(c)}\n"
+
+
+add('co-c-gas-station', 'Round trip on a ring road', T, 'product-oa', 1500, ['greedy'],
+    '<p>n fuel stops stand on a ring road. Stop i gives g<sub>i</sub> litres, and driving from stop i to stop i + 1 (from the last to stop 0) uses c<sub>i</sub> litres. You start with an empty tank. Print the stop (from 0) from which you can drive once around the ring, or <code>-1</code> if none works. If several stops work, print the smallest.</p>',
+    '<p>The first line holds n (1 ≤ n ≤ 2·10<sup>5</sup>). The second line holds g<sub>0</sub> … g<sub>n−1</sub>, the third c<sub>0</sub> … c<sub>n−1</sub>, each between 0 and 10<sup>4</sup>.</p>',
+    '<p>The smallest starting stop, or −1.</p>', sol_gas,
+    samples=['5\n1 2 3 4 5\n3 4 5 1 2\n', '3\n2 3 4\n3 4 3\n'], edge=['1\n0\n0\n', '1\n1\n2\n', '2\n0 5\n4 1\n'],
+    rand=lambda: gen_gas(random.randint(1, SIZE)), n_rand=8, large=lambda: gen_gas(BIG))
+
+
+def sol_long_pal(s):
+    t = s.split()[0]
+    n = len(t)
+    bs, bl = 0, 1
+    for c in range(2 * n - 1):
+        lo, hi = c // 2, c // 2 + c % 2
+        while lo >= 0 and hi < n and t[lo] == t[hi]:
+            lo -= 1
+            hi += 1
+        ln = hi - lo - 1
+        st = lo + 1
+        if ln > bl or (ln == bl and st < bs):
+            bs, bl = st, ln
+    return t[bs:bs + bl]
+
+
+def gen_pal(n):
+    alpha = random.choice(['ab', 'abc', 'abcdefghijklmnopqrstuvwxyz'])
+    t = list(rword(n, alpha))
+    if n >= 4 and random.random() < 0.5:
+        L = random.randint(2, n)
+        st = random.randint(0, n - L)
+        half = rword((L + 1) // 2, alpha)
+        p = half + half[:L // 2][::-1]
+        t[st:st + L] = list(p)
+    return one(''.join(t))
+
+
+add('co-c-longest-palindrome', 'Longest mirror inside a word', T, 'product-oa', 1500, ['strings', 'expand around centre', 'dynamic programming'],
+    '<p>Print the longest substring that reads the same backwards. If several have that length, print the one that starts first.</p>',
+    '<p>One line: a string of 1 to 2000 lowercase letters.</p>', '<p>The substring.</p>', sol_long_pal,
+    samples=[one('babad'), one('cbbd')], edge=[one('a'), one('ab'), one('aaaa'), one('abcba' * 3)],
+    rand=lambda: gen_pal(random.randint(1, 300)), n_rand=8, large=lambda: gen_pal(2000))
+
+
+def sol_decode(s):
+    t = s.split()[0]
+    prev2, prev1 = 1, 1 if t[0] != '0' else 0
+    for i in range(1, len(t)):
+        cur = 0
+        if t[i] != '0':
+            cur += prev1
+        if t[i - 1] == '1' or (t[i - 1] == '2' and t[i] <= '6'):
+            cur += prev2
+        prev2, prev1 = prev1, cur % MOD
+    return str(prev1)
+
+
+def gen_dec(n):
+    alpha = random.choice(['12', '1226', '0123456789', '1111112'])
+    return one(rword(n, alpha))
+
+
+add('co-c-num-decodings', 'Ways to read a code', T, 'product-oa', 1500, ['dynamic programming', 'strings'],
+    '<p>Letters were written as numbers: A = 1, B = 2, …, Z = 26, with no separators. Count the ways to read a digit string back into letters (a part may not start with 0). Print the count modulo 10<sup>9</sup> + 7.</p>',
+    '<p>One line: 1 to 10<sup>5</sup> digits.</p>', '<p>The count modulo 10<sup>9</sup> + 7.</p>', sol_decode,
+    samples=[one('226'), one('06'), one('11106')], edge=[one('0'), one('10'), one('27'), one('1' * 100000)],
+    rand=lambda: gen_dec(random.randint(1, SIZE)), n_rand=8, large=lambda: gen_dec(10**5))
+
+
+def sol_paths(s):
+    ls = s.split()
+    r, c = int(ls[0]), int(ls[1])
+    g = ls[2:2 + r]
+    dp = [0] * c
+    dp[0] = 1 if g[0][0] == '.' else 0
+    for i in range(r):
+        row = g[i]
+        for j in range(c):
+            if row[j] == '#':
+                dp[j] = 0
+            elif j:
+                dp[j] = (dp[j] + dp[j - 1]) % MOD
+    return str(dp[c - 1])
+
+
+def gen_grid(r, c, p):
+    rows = [''.join('#' if random.random() < p else '.' for _ in range(c)) for _ in range(r)]
+    return f"{r} {c}\n" + '\n'.join(rows) + '\n'
+
+
+add('co-c-unique-paths-obstacles', 'Paths around the blocks', T, 'product-oa', 1400, ['dynamic programming', 'grid'],
+    '<p>A grid has free cells <code>.</code> and blocked cells <code>#</code>. Moving only right or down, count the paths from the top-left cell to the bottom-right cell that use only free cells. Print the count modulo 10<sup>9</sup> + 7.</p>',
+    '<p>The first line holds r and c (1 ≤ r, c ≤ 500). Then r lines of c characters.</p>', '<p>The count modulo 10<sup>9</sup> + 7.</p>', sol_paths,
+    samples=['3 3\n...\n.#.\n...\n', '2 2\n.#\n#.\n'], edge=['1 1\n.\n', '1 1\n#\n', '1 5\n.....\n', '2 2\n..\n.#\n'],
+    rand=lambda: gen_grid(random.randint(1, 40), random.randint(1, 40), random.choice([0, 0.1, 0.3])), n_rand=8,
+    large=lambda: gen_grid(500, 500, 0.02))
+
+
+def sol_coin_ways(s):
+    v = ints(s)
+    n, amt = v[0], v[1]
+    dp = [0] * (amt + 1)
+    dp[0] = 1
+    for c in v[2:2 + n]:
+        for x in range(c, amt + 1):
+            dp[x] = (dp[x] + dp[x - c]) % MOD
+    return str(dp[amt])
+
+
+def gen_coins(n, amt):
+    coins = random.sample(range(1, max(n, min(amt, 500)) + 1), n)
+    return f"{n} {amt}\n{fmt(coins)}\n"
+
+
+add('co-c-coin-ways', 'Ways to pay an amount', T, 'product-oa', 1400, ['dynamic programming', 'knapsack'],
+    '<p>You have unlimited coins of n different values. Count the ways to pay exactly the amount, where the order of coins does not matter (1 + 2 and 2 + 1 are the same way). Print the count modulo 10<sup>9</sup> + 7.</p>',
+    '<p>The first line holds n (1 ≤ n ≤ 100) and the amount (0 ≤ amount ≤ 2·10<sup>4</sup>). The second line holds n different coin values between 1 and 2·10<sup>4</sup>.</p>',
+    '<p>The count modulo 10<sup>9</sup> + 7.</p>', sol_coin_ways,
+    samples=['3 5\n1 2 5\n', '1 3\n2\n'], edge=['1 0\n7\n', '1 20000\n1\n', '2 7\n5 10\n'],
+    rand=lambda: gen_coins(random.randint(1, 10), random.randint(0, 300)), n_rand=8, large=lambda: gen_coins(100, 20000))
+
+
+def sol_lcs(s):
+    a, b = s.split()[:2]
+    prev = [0] * (len(b) + 1)
+    for ch in a:
+        cur = [0]
+        for j, d in enumerate(b):
+            cur.append(prev[j] + 1 if ch == d else max(prev[j + 1], cur[j]))
+        prev = cur
+    return str(prev[-1])
+
+
+def gen_lcs(n, m):
+    alpha = random.choice(['ab', 'acgt', 'abcdefghijklmnopqrstuvwxyz'])
+    return f"{rword(n, alpha)}\n{rword(m, alpha)}\n"
+
+
+add('co-c-lcs', 'Longest common subsequence', T, 'product-oa', 1500, ['dynamic programming', 'strings'],
+    '<p>Print the length of the longest sequence of letters that appears, in order but not necessarily together, in both strings.</p>',
+    '<p>Two lines, each a string of 1 to 1500 lowercase letters.</p>', '<p>The length.</p>', sol_lcs,
+    samples=['abcde\nace\n', 'abc\ndef\n'], edge=['a\na\n', 'a\nb\n', 'aaaa\naa\n'],
+    rand=lambda: gen_lcs(random.randint(1, 200), random.randint(1, 200)), n_rand=8, large=lambda: gen_lcs(1500, 1500))
+
+
+def sol_island(s):
+    ls = s.split()
+    r, c = int(ls[0]), int(ls[1])
+    g = [list(row) for row in ls[2:2 + r]]
+    best = 0
+    for i in range(r):
+        for j in range(c):
+            if g[i][j] == '1':
+                g[i][j] = '0'
+                st, size = [(i, j)], 0
+                while st:
+                    x, y = st.pop()
+                    size += 1
+                    for nx, ny in ((x + 1, y), (x - 1, y), (x, y + 1), (x, y - 1)):
+                        if 0 <= nx < r and 0 <= ny < c and g[nx][ny] == '1':
+                            g[nx][ny] = '0'
+                            st.append((nx, ny))
+                best = max(best, size)
+    return str(best)
+
+
+def gen_island(r, c, p):
+    rows = [''.join('1' if random.random() < p else '0' for _ in range(c)) for _ in range(r)]
+    return f"{r} {c}\n" + '\n'.join(rows) + '\n'
+
+
+add('co-c-max-area-island', 'Biggest island', T, 'product-oa', 1300, ['grid', 'BFS', 'DFS'],
+    '<p>A map has land <code>1</code> and water <code>0</code>. Land cells that share a side belong to one island. Print the number of cells in the biggest island (0 if there is no land).</p>',
+    '<p>The first line holds r and c (1 ≤ r, c ≤ 500). Then r lines of c characters, each 0 or 1.</p>', '<p>The size of the biggest island.</p>', sol_island,
+    samples=['4 5\n11000\n11011\n00010\n10111\n', '2 2\n00\n00\n'], edge=['1 1\n1\n', '1 1\n0\n', '3 3\n101\n010\n101\n'],
+    rand=lambda: gen_island(random.randint(1, 40), random.randint(1, 40), random.choice([0.3, 0.5, 0.6])), n_rand=8,
+    large=lambda: gen_island(500, 500, 0.62))
