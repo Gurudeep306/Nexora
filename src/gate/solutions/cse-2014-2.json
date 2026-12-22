@@ -1339,12 +1339,20 @@
       ],
       "steps": [
         {
-          "title": "BFS levels",
-          "body": "BFS from $W$ discovers all vertices at distance 1, then distance 2, and so on. A vertex $v$ is first discovered from a vertex at level $d(v)-1$, and that discovery edge becomes a tree arc."
+          "title": "How BFS goes",
+          "body": "First all neighbours of $W$, then everything at the distance $2$, and so on."
         },
         {
-          "title": "Tree paths are shortest",
-          "body": "Following tree arcs back from $v$ decreases the level by exactly 1 each step, so the tree path has $d(v)$ edges, the shortest distance from $W$. This holds for **every** vertex, not just leaves."
+          "title": "What a tree arc means",
+          "body": "A vertex is found from one that is exactly one step nearer to $W$. So the way in the tree has as few edges as possible."
+        },
+        {
+          "title": "For whom does it hold?",
+          "body": "For **every** vertex, not only for the leaves (C). But it holds only for ways that begin at $W$, so (A) is wrong."
+        },
+        {
+          "title": "Answer",
+          "body": "Option (B)."
         }
       ],
       "answer": {
@@ -1557,12 +1565,16 @@
       ],
       "steps": [
         {
-          "title": "Compile-time tasks",
-          "body": "Type checking (semantic analysis), symbol table management (all phases) and inline expansion (an optimisation that substitutes a function body at the call site) are done by the compiler."
+          "title": "What the compiler does",
+          "body": "It checks types, keeps the symbol table, and may copy a short function to the place of its call (inline expansion)."
         },
         {
-          "title": "Run-time task",
-          "body": "Dynamic memory allocation depends on run-time values (e.g. `malloc(n)`) and is performed by the run-time system while the program executes."
+          "title": "What must wait",
+          "body": "Dynamic memory, for example `malloc(n)`. The value of `n` is known only when the program runs."
+        },
+        {
+          "title": "Answer",
+          "body": "Dynamic memory allocation: option (A)."
         }
       ],
       "answer": {
@@ -1800,12 +1812,20 @@
       ],
       "steps": [
         {
-          "title": "Socket states",
-          "body": "A newly created TCP socket is *active* (it could `connect()`). `listen()` converts it into a *passive* socket that the kernel uses to queue incoming connection requests."
+          "title": "Active and passive",
+          "body": "An active socket can start a connection. A passive one waits for connections from others."
         },
         {
-          "title": "Other calls",
-          "body": "`bind()` only assigns a local address; `accept()` operates on an already passive socket and returns a new connected socket; `connect()` performs an active open."
+          "title": "listen",
+          "body": "It makes the socket passive and sets up a queue for connection requests."
+        },
+        {
+          "title": "The others",
+          "body": "`bind` only gives the socket an address. `connect` starts a connection. `accept` takes a connection from a socket that is already passive."
+        },
+        {
+          "title": "Answer",
+          "body": "listen: option (C)."
         }
       ],
       "answer": {
@@ -3708,11 +3728,19 @@
       "steps": [
         {
           "title": "Miss penalty",
-          "body": "On a miss the whole block is transferred from memory; a smaller block means fewer words to transfer, so the **miss penalty is lower**."
+          "body": "At a miss a whole block is loaded. A smaller block is loaded faster: (D) is correct."
         },
         {
-          "title": "Tags and locality",
-          "body": "For a fixed capacity, smaller blocks mean **more** lines, hence more tags to store (higher tag overhead), and less of the neighbouring data is brought in, so spatial locality is exploited **less**."
+          "title": "Spatial locality",
+          "body": "A smaller block brings fewer neighbours, so it uses this locality less. (A) is wrong."
+        },
+        {
+          "title": "Tags",
+          "body": "With smaller blocks the cache has more blocks, and each needs a tag. So the cost for tags goes **up**. (B) and (C) are wrong."
+        },
+        {
+          "title": "Answer",
+          "body": "Option (D)."
         }
       ],
       "answer": {

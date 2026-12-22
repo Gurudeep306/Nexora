@@ -537,12 +537,16 @@
       ],
       "steps": [
         {
-          "title": "What the scanner does",
-          "body": "The lexical analyser reads the character stream and groups it into **tokens** (identifiers, keywords, literals, operators) using regular-expression patterns."
+          "title": "What the lexical analysis does",
+          "body": "It reads characters and builds tokens: names, numbers, operators and keywords."
         },
         {
-          "title": "Keywords vs identifiers",
-          "body": "A keyword such as `while` matches the same pattern as an identifier; the scanner distinguishes it by looking it up in a reserved-word table (or by a dedicated pattern) and emits a keyword token. The parser only ever sees the token class."
+          "title": "Keywords",
+          "body": "`while` looks like a name at first. The lexical analyzer finds it in a table of keywords and reports it as one."
+        },
+        {
+          "title": "Answer",
+          "body": "Option (C). The parser already receives the finished token."
         }
       ],
       "answer": {
@@ -804,12 +808,16 @@
       ],
       "steps": [
         {
-          "title": "Mode switch ($t_1$)",
-          "body": "A trap/interrupt flips the privilege bit and saves a few registers to the kernel stack — the same process keeps running."
+          "title": "Change of mode",
+          "body": "The same process goes on, only with more rights. A few registers are saved."
         },
         {
-          "title": "Process switch ($t_2$)",
-          "body": "Requires entering kernel mode (at least one mode switch), saving the full register state into the PCB, running the scheduler, loading the next PCB, switching page tables / flushing the TLB, and returning to user mode. Hence $t_2 > t_1$."
+          "title": "Change of process",
+          "body": "First the kernel must be entered, which is already a change of mode. Then all registers are saved, the next process is chosen and loaded, and the memory tables are changed."
+        },
+        {
+          "title": "Answer",
+          "body": "$t_1 < t_2$, option (C). The first is only a part of the second."
         }
       ],
       "answer": {
@@ -909,12 +917,20 @@
       ],
       "steps": [
         {
-          "title": "Equivalent pairs",
-          "body": "- DFA = NFA (subset construction).\n- Deterministic TM = nondeterministic TM (breadth-first simulation of the computation tree).\n- Single-tape TM = multi-tape TM (encode the $k$ tapes on one tape)."
+          "title": "(A)",
+          "body": "Every NFA can be changed into a DFA. Equal."
         },
         {
-          "title": "The odd one out",
-          "body": "DPDAs accept only deterministic CFLs. $L = \\{ww^R \\mid w \\in \\{a,b\\}^*\\}$ is accepted by an NPDA (guess the middle) but by no DPDA. So DPDA $\\subsetneq$ NPDA."
+          "title": "(C) and (D)",
+          "body": "A Turing machine with one tape can imitate several tapes, and it can try all choices of a nondeterministic one. Equal."
+        },
+        {
+          "title": "(B)",
+          "body": "$ww^R$ needs a guess for the middle. The nondeterministic pushdown automaton can do this, the deterministic one cannot. Different."
+        },
+        {
+          "title": "Answer",
+          "body": "Option (B)."
         }
       ],
       "answer": {
@@ -1068,12 +1084,16 @@
       ],
       "steps": [
         {
-          "title": "Rank by urgency",
-          "body": "- CPU temperature: a critical machine-check-type event; delay could damage hardware or crash the system.\n- Hard disk: fast device, completion should be served soon to keep the disk busy.\n- Keyboard and mouse: slow human-input devices; a few milliseconds of delay is unnoticeable."
+          "title": "Ask what happens if we wait",
+          "body": "Mouse, keyboard: a few milliseconds are not noticed. Hard disk: the work gets a little slower."
         },
         {
-          "title": "Highest priority",
-          "body": "The temperature sensor interrupt must pre-empt the others."
+          "title": "CPU temperature",
+          "body": "If it is ignored, the processor may be damaged or the system may crash."
+        },
+        {
+          "title": "Answer",
+          "body": "The temperature sensor gets the highest priority: option (D)."
         }
       ],
       "answer": {
@@ -1549,12 +1569,20 @@
       ],
       "steps": [
         {
-          "title": "Sufficient",
-          "body": "Each token class is a regular language (e.g. identifiers $[A{-}Za{-}z\\_][A{-}Za{-}z0{-}9\\_]^*$), and a finite union of regular languages is regular. Scanner generators (lex) build a DFA."
+          "title": "What the lexical analysis does",
+          "body": "It cuts the text into tokens: names, numbers, keywords, operators."
         },
         {
-          "title": "Necessary",
-          "body": "Something weaker than an FA cannot recognise even these simple patterns, while stack/tape power (PDA, TM) is not needed — matching nested structure is the parser's job."
+          "title": "What they look like",
+          "body": "Each kind of token can be described by a regular expression. A name, for example, is a letter followed by letters and digits."
+        },
+        {
+          "title": "The right machine",
+          "body": "Regular expressions and finite automata are equally strong. More is not needed: brackets that must fit together are the work of the parser."
+        },
+        {
+          "title": "Answer",
+          "body": "Option (A)."
         }
       ],
       "answer": {
@@ -1944,12 +1972,24 @@
       ],
       "steps": [
         {
-          "title": "Recognise the recurrence",
-          "body": "$L_i$ depends only on $L_{i+1}$, which is stored and reused. Solving subproblems from $i=n-1$ down to $0$ and reusing them is **dynamic programming**."
+          "title": "What the algorithm does",
+          "body": "It works out $L_i$ from $L_{i+1}$, which was stored before. Then it takes the largest one."
         },
         {
-          "title": "Complexity",
-          "body": "One pass computing $L_i$ plus one pass for the max: $O(n)$ — linear. There is no bounding/pruning (branch and bound) and no splitting into independent halves (divide and conquer)."
+          "title": "What this is",
+          "body": "Results of smaller problems are stored and used again: dynamic programming."
+        },
+        {
+          "title": "Time",
+          "body": "One pass to compute and one to find the maximum: $O(n)$. So (C) is wrong."
+        },
+        {
+          "title": "The others",
+          "body": "Nothing is cut off as in branch and bound, and the array is not divided into halves."
+        },
+        {
+          "title": "Answer",
+          "body": "Option (A)."
         }
       ],
       "answer": {
@@ -3205,12 +3245,20 @@
       ],
       "steps": [
         {
-          "title": "Construction",
-          "body": "States $q_0$ (start, length 0) and $r_1,\\ldots,r_n$ where $r_j$ means length $\\equiv j \\pmod n$ with length $\\ge1$ ($r_n$ accepting). $q_0\\to r_1\\to\\cdots\\to r_n\\to r_1$. Total $n+1$ states."
+          "title": "The language",
+          "body": "$n$ is fixed and $k$ varies: the words $a^n, a^{2n}, a^{3n}, \\dots$ The empty word does **not** belong to it, since $k > 0$."
         },
         {
-          "title": "Minimality",
-          "body": "$a^0,a^1,\\ldots,a^{n-1}$ are pairwise distinguishable (different residues), and $\\varepsilon$ vs $a^n$ is distinguished by suffix $\\varepsilon$ (only $a^n$ accepted). So $n+1$ classes are needed."
+          "title": "Counting modulo n",
+          "body": "This needs $n$ states in a circle."
+        },
+        {
+          "title": "One more",
+          "body": "The state after $n$ letters accepts, but the start state must not. So the start needs its own state."
+        },
+        {
+          "title": "Answer",
+          "body": "$n + 1$, option (B). With $k \\ge 0$ it would be $n$."
         }
       ],
       "answer": {
@@ -3888,15 +3936,15 @@
       "given": "| Vector | N1 | N2 | N3 | N4 | N5 |\n|---|---|---|---|---|---|\n| N2 (after link change) | 1 | 0 | 2 | 7 | 3 |\n| N4 | 8 | 7 | 2 | 0 | 4 |",
       "steps": [
         {
-          "title": "Vectors N3 receives",
-          "body": "Before the round, only the N3 entry of N2 changed (6 → 2), so N2 sends $(1,0,2,7,3)$ and N4 sends $(8,7,2,0,4)$. Both links cost 2.",
+          "title": "What N3 receives",
+          "body": "Its neighbours are N2 and N4, both now at the distance $2$. N2 sends $(1, 0, 2, 7, 3)$ and N4 sends $(8, 7, 2, 0, 4)$.",
           "scene": {
             "reveal": 10
           }
         },
         {
-          "title": "Bellman–Ford at N3",
-          "body": "| dest | via N2: $2+D_{N2}$ | via N4: $2+D_{N4}$ | min |\n|---|---|---|---|\n| N1 | $2+1=3$ | $2+8=10$ | 3 |\n| N2 | $2+0=2$ | $2+7=9$ | 2 |\n| N4 | $2+7=9$ | $2+0=2$ | 2 |\n| N5 | $2+3=5$ | $2+4=6$ | 5 |\n\nThe new vector at N3 is $(3,2,0,2,5)$.",
+          "title": "Take the better way",
+          "body": "- to N1: $2 + 1 = 3$ or $2 + 8 = 10$, so $3$\\n- to N2: $2 + 0 = 2$\\n- to N4: $2 + 0 = 2$\\n- to N5: $2 + 3 = 5$ or $2 + 4 = 6$, so $5$",
           "scene": {
             "reveal": 15,
             "hl": [
@@ -3906,6 +3954,10 @@
               }
             ]
           }
+        },
+        {
+          "title": "Answer",
+          "body": "$(3, 2, 0, 2, 5)$, option (A)."
         }
       ],
       "answer": {
@@ -4237,8 +4289,8 @@
       ],
       "steps": [
         {
-          "title": "MST for n = 10",
-          "body": "MST edges: $v_1v_2$ (3) and $v_iv_{i+2}$ for $i=1..8$, with weights $4,6,8,10,12,14,16,18$.\n\nOdd chain: $v_1-v_3-v_5-v_7-v_9$. Even chain: $v_2-v_4-v_6-v_8-v_{10}$. The only link between the chains is $v_1v_2$.",
+          "title": "The spanning tree for n = 10",
+          "body": "From question 54: the edge $v_1 v_2$ and all edges $v_i v_{i+2}$. The odd vertices form one chain, the even ones another, and only $v_1 v_2$ joins them.",
           "scene": {
             "edgeTones": {
               "v1>v3": "muted",
@@ -4255,8 +4307,8 @@
           }
         },
         {
-          "title": "Path v5 → v6",
-          "body": "The unique tree path is $v_5\\to v_3\\to v_1\\to v_2\\to v_4\\to v_6$:\n\n$$(5+3)+(3+1)+(1+2)+(2+4)+(4+6)=8+4+3+6+10=31.$$",
+          "title": "The path",
+          "body": "From $v_5$ down to $v_1$, over to $v_2$ and up to $v_6$: $v_5 - v_3 - v_1 - v_2 - v_4 - v_6$.",
           "scene": {
             "edgeTones": {
               "v1>v3": "warning",
@@ -4275,6 +4327,14 @@
             },
             "caption": "Path length 31"
           }
+        },
+        {
+          "title": "Add the weights",
+          "body": "$8 + 4 + 3 + 6 + 10 = 31$."
+        },
+        {
+          "title": "Answer",
+          "body": "Option (C). The edge $v_5 v_6$ with weight $11$ exists in the graph but not in the tree."
         }
       ],
       "answer": {

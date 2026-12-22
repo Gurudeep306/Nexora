@@ -103,11 +103,19 @@
       "steps": [
         {
           "title": "Low-order interleaving",
-          "body": "With $2^m$ modules, module $=$ address $\\bmod 2^m$ (the lowest $m$ bits). Words $0,1,2,3,\\dots$ go to modules $0,1,2,3,\\dots$ — consecutive words in **consecutive modules**, enabling pipelined/parallel access."
+          "body": "The **last** bits of the address choose the module. They change from each word to the next, so neighbouring words lie in different modules."
         },
         {
           "title": "High-order interleaving",
-          "body": "Module $=$ the top $m$ address bits. Module 0 holds addresses $0 \\dots N-1$, module 1 the next block, so consecutive words stay **within the same module**."
+          "body": "The **first** bits choose the module. They stay the same for a long time, so neighbouring words lie in the same module."
+        },
+        {
+          "title": "Answer",
+          "body": "**Low-order**, then **high-order**."
+        },
+        {
+          "title": "Use",
+          "body": "Low-order makes reading a block fast, because the modules work at the same time."
         }
       ],
       "answer": {
@@ -161,11 +169,15 @@
       "steps": [
         {
           "title": "What the 8087 needs",
-          "body": "The 8087 tracks the 8086 instruction queue via **QS0, QS1** and requests the bus via **$\\overline{RQ}/\\overline{GT}$**. It also relies on the 8288 bus controller for bus commands."
+          "body": "It must see what the 8086 has in its instruction queue (pins QS0, QS1), and it must be able to ask for the bus ($\\overline{RQ}/\\overline{GT}$)."
         },
         {
-          "title": "Which mode supplies them",
-          "body": "Those pins exist only when $MN/\\overline{MX} = 0$, i.e. **maximum mode** (multiprocessor configuration). In minimum mode the same pins carry ALE, $\\overline{INTA}$, HOLD/HLDA instead."
+          "title": "When are these pins there?",
+          "body": "Only in **maximum mode**, which is made for several processors. In minimum mode the same pins have other jobs."
+        },
+        {
+          "title": "Answer",
+          "body": "**... in maximum mode.**"
         }
       ],
       "answer": {
@@ -864,12 +876,20 @@
       ],
       "steps": [
         {
-          "title": "What the construct builds",
-          "body": "`begin S1; S2 end` composes in **series**; `parbegin S1; S2 parend` composes in **parallel**. Nesting these gives only series–parallel structures."
+          "title": "What the two constructs can do",
+          "body": "One after the other (begin/end), or side by side (parbegin/parend). They can be put into each other."
         },
         {
-          "title": "Consequence",
-          "body": "A precedence graph is implementable with parbegin/parend alone iff it is **properly nested (series–parallel)**. Graphs like $S_1\\to S_3$, $S_1\\to S_4$, $S_2\\to S_4$ (an \"N\" shape) are not, and need fork/join or semaphores."
+          "title": "What comes out",
+          "body": "Only graphs that are made of \"one after the other\" and \"side by side\", with proper nesting."
+        },
+        {
+          "title": "Answer",
+          "body": "**A series-parallel (properly nested) graph.**"
+        },
+        {
+          "title": "A graph that does not work",
+          "body": "$S_1 \\to S_3$, $S_1 \\to S_4$, $S_2 \\to S_4$. Here $S_4$ waits for both, but $S_3$ only for $S_1$. This needs semaphores or fork and join."
         }
       ],
       "answer": {
@@ -924,12 +944,16 @@
       ],
       "steps": [
         {
-          "title": "Construction",
-          "body": "For each $x$, let $h(x)$ = number of elements in the longest chain whose maximum is $x$; $1 \\le h(x) \\le n$. Put $A_t = \\{x : h(x) = t\\}$."
+          "title": "Give each element a level",
+          "body": "The level of $x$ is the length of the longest chain that ends at $x$. It is between $1$ and $n$."
         },
         {
-          "title": "Each level is an antichain",
-          "body": "If $x < y$ then any chain ending at $x$ extends by $y$, so $h(y) > h(x)$. Hence two comparable elements never share a level: each $A_t$ is an antichain, and $A_1, \\dots, A_n$ form a **disjoint union (partition)** of the poset."
+          "title": "Elements of the same level",
+          "body": "If $x < y$, the chain up to $x$ can be made longer by $y$. So $y$ has a higher level. Two elements of the same level are therefore never comparable: each level is an antichain."
+        },
+        {
+          "title": "Answer",
+          "body": "**Disjoint union (partition)** of $n$ antichains."
         }
       ],
       "answer": {
@@ -989,12 +1013,24 @@
       ],
       "steps": [
         {
-          "title": "Identify each",
-          "body": "| Standard | What it is | Match |\n|---|---|---|\n| IEEE 488 | General Purpose Interface Bus for test instruments | R |\n| IEEE 796 | Intel **Multibus** backplane | S |\n| IEEE 696 | S-100 system bus linking CPU and other boards | Q |\n| RS-232-C | serial link to a single device (terminal, modem) | P |"
+          "title": "A. IEEE 488",
+          "body": "The bus for measuring instruments (also called GPIB): R."
         },
         {
-          "title": "Result",
-          "body": "Reading the match column top to bottom: A–R, B–S, C–Q, D–P (each List II item used once)."
+          "title": "B. IEEE 796",
+          "body": "The Multibus: S."
+        },
+        {
+          "title": "C. IEEE 696",
+          "body": "The S-100 bus, which connects a computer with other devices and CPUs: Q."
+        },
+        {
+          "title": "D. RS232-C",
+          "body": "A serial line to one single device, such as a modem: P."
+        },
+        {
+          "title": "Answer",
+          "body": "**A–R, B–S, C–Q, D–P.**"
         }
       ],
       "answer": {
@@ -2780,12 +2816,20 @@
       ],
       "steps": [
         {
+          "title": "Which a and b does P change?",
+          "body": "P has no variables of its own with these names. So we must look outside."
+        },
+        {
           "title": "Static scope",
-          "body": "P is declared at the outer level, so its free names $a, b$ are the globals. Main sets $a=1, b=2$, Q calls P, P sets the globals to $a=5, b=10$. Output: **a = 5, b = 10**."
+          "body": "\"Outside\" means where P is **written**: the main program. The global variables become $5$ and $10$."
         },
         {
           "title": "Dynamic scope",
-          "body": "When P runs, the call chain is main → Q → P; the nearest declarations of $a, b$ on that chain are Q's locals. P assigns $5, 10$ to Q's locals, which vanish when Q returns. The globals keep $a=1, b=2$. Output: **a = 1, b = 2**."
+          "body": "\"Outside\" means who has **called** P: that is Q, with its own $a$ and $b$. These are changed and vanish when Q ends. The global ones stay $1$ and $2$."
+        },
+        {
+          "title": "Answer",
+          "body": "**(i) a = 5, b = 10. (ii) a = 1, b = 2.**"
         }
       ],
       "answer": {
@@ -2948,12 +2992,20 @@
       ],
       "steps": [
         {
-          "title": "(i) Parts from a Delhi supplier to a Delhi project",
-          "body": "```sql\nSELECT DISTINCT X.PCODE\nFROM   SPPR X, SUPPLIER S, PROJECTS P\nWHERE  X.SCODE = S.SCODE\n  AND  X.PRCODE = P.PRCODE\n  AND  S.CITY = 'DELHI'\n  AND  P.CITY = 'DELHI';\n```"
+          "title": "Which tables?",
+          "body": "SPPR joins the three things. The city of the supplier is in SUPPLIER and that of the project in PROJECTS."
         },
         {
-          "title": "(ii) <supplier city, part, project city>, cities different",
-          "body": "```sql\nSELECT DISTINCT S.CITY, X.PCODE, P.CITY\nFROM   SPPR X, SUPPLIER S, PROJECTS P\nWHERE  X.SCODE = S.SCODE\n  AND  X.PRCODE = P.PRCODE\n  AND  S.CITY <> P.CITY;\n```"
+          "title": "(i) Both in Delhi",
+          "body": "```sql\\nSELECT DISTINCT X.PCODE\\nFROM   SPPR X, SUPPLIER S, PROJECTS P\\nWHERE  X.SCODE = S.SCODE\\nAND    X.PRCODE = P.PRCODE\\nAND    S.CITY = 'DELHI'\\nAND    P.CITY = 'DELHI';\\n```"
+        },
+        {
+          "title": "(ii) Two different cities",
+          "body": "```sql\\nSELECT DISTINCT S.CITY, X.PCODE, P.CITY\\nFROM   SPPR X, SUPPLIER S, PROJECTS P\\nWHERE  X.SCODE = S.SCODE\\nAND    X.PRCODE = P.PRCODE\\nAND    S.CITY <> P.CITY;\\n```"
+        },
+        {
+          "title": "Remark",
+          "body": "PART also has a city, but the question does not ask about it. DISTINCT prints each result once."
         }
       ],
       "answer": {
@@ -3421,12 +3473,20 @@
       ],
       "steps": [
         {
-          "title": "Possible degrees",
-          "body": "In a simple graph with $n \\ge 2$ vertices each degree lies in $\\{0, 1, \\ldots, n-1\\}$ — $n$ values."
+          "title": "Which degrees are possible?",
+          "body": "In a simple graph with $n$ vertices a degree is one of $0, 1, \\dots, n - 1$. That is $n$ values."
         },
         {
-          "title": "0 and n − 1 exclude each other",
-          "body": "A vertex of degree $n-1$ is adjacent to every other vertex, so no vertex can have degree 0. Hence the degrees fit into $\\{0,\\ldots,n-2\\}$ or $\\{1,\\ldots,n-1\\}$ — only $n-1$ values for $n$ vertices. By pigeonhole two vertices share a degree."
+          "title": "Two of them exclude each other",
+          "body": "A vertex with degree $n - 1$ is joined to all others. Then nobody has degree $0$."
+        },
+        {
+          "title": "Count again",
+          "body": "So at most $n - 1$ different degrees appear in one graph."
+        },
+        {
+          "title": "Pigeonhole",
+          "body": "$n$ vertices share at most $n - 1$ values. At least two vertices have the same degree."
         }
       ],
       "answer": {

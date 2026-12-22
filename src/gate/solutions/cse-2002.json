@@ -65,12 +65,20 @@
       ],
       "steps": [
         {
-          "title": "Check degree 0 and 1",
-          "body": "For $f(x)=a+bx$ on $[p,q]$: rule gives $\\frac{q-p}{2}\\big(2a+b(p+q)\\big)=a(q-p)+\\frac{b}{2}(q^2-p^2)$, which equals $\\int_p^q (a+bx)\\,dx$. Exact for constants ($b=0$) and for lines."
+          "title": "What the rule does",
+          "body": "It replaces the curve by a straight line between the end points."
         },
         {
-          "title": "Fails at degree 2",
-          "body": "For $f(x)=x^2$ on $[0,1]$: rule gives $\\frac{1}{2}(0+1)=\\frac12$, but $\\int_0^1x^2\\,dx=\\frac13$. The error term $-\\frac{(q-p)^3}{12}f''(\\xi)$ vanishes only when $f''=0$."
+          "title": "Degree 0 and 1",
+          "body": "The curve is itself a straight line, so there is no error."
+        },
+        {
+          "title": "Degree 2",
+          "body": "For $x^2$ from $0$ to $1$ the rule gives $\\frac12$, but the integral is $\\frac13$. Not exact."
+        },
+        {
+          "title": "Answer",
+          "body": "$0$ or $1$, option (C). (A) and (B) are wrong because each leaves one of them out."
         }
       ],
       "answer": {
@@ -320,12 +328,16 @@
       ],
       "steps": [
         {
-          "title": "Count configurations",
-          "body": "With stack alphabet $\\Gamma$, the number of stack contents of height $\\le 10$ is $\\sum_{i=0}^{10}|\\Gamma|^i$, which is finite."
+          "title": "How much can the stack hold?",
+          "body": "At most $10$ symbols, from a finite alphabet. So there are only finitely many possible stack contents."
         },
         {
-          "title": "Simulate with a finite automaton",
-          "body": "New state = (old state, stack contents): finitely many states, so the language is regular. Every regular language is accepted by such a PDA (just ignore the stack), so 'regular' is the exact description."
+          "title": "Put them into the state",
+          "body": "A finite automaton can use the pair (state, stack content) as its state. There are finitely many pairs, so this works."
+        },
+        {
+          "title": "Answer",
+          "body": "The language is regular: option (B). What makes a PDA stronger is a stack **without** a limit."
         }
       ],
       "answer": {
@@ -429,12 +441,20 @@
       ],
       "steps": [
         {
-          "title": "INTR handshake",
-          "body": "The device raises INTR; the 8085 finishes the current instruction and, if interrupts are enabled, asserts $\\overline{\\text{INTA}}$ (active low) instead of $\\overline{\\text{RD}}$ in the next opcode fetch."
+          "title": "What happens at INTR",
+          "body": "The device asks. The 8085 finishes its instruction and answers with the signal $\\overline{INTA}$."
         },
         {
-          "title": "Opcode supply",
-          "body": "While $\\overline{\\text{INTA}}$ is low the device puts the CALL opcode on the data bus; for a 3-byte CALL, two more $\\overline{\\text{INTA}}$ pulses read the two address bytes."
+          "title": "What this signal means",
+          "body": "\"Now tell me what to do.\" While it is active, the device puts the instruction, here CALL, on the data bus."
+        },
+        {
+          "title": "The others",
+          "body": "HOLD is for DMA. READY is for slow memories."
+        },
+        {
+          "title": "Answer",
+          "body": "Option (A)."
         }
       ],
       "answer": {
@@ -2497,12 +2517,20 @@
       ],
       "steps": [
         {
-          "title": "Grammar vs. language",
-          "body": "The C grammar is context-free, but it accepts programs that use undeclared identifiers or mismatch function argument counts."
+          "title": "What a context-free grammar can do",
+          "body": "It describes the form of statements, blocks and expressions."
         },
         {
-          "title": "Context conditions",
-          "body": "Checking \"every identifier is declared before use\" resembles $\\{wcw\\}$, which is not context-free but is context-sensitive (an LBA can check it). So the set of valid C programs is context-sensitive."
+          "title": "What it cannot do",
+          "body": "Check that every variable is declared before it is used, with exactly the same name. This is like the language $wcw$, which is not context-free."
+        },
+        {
+          "title": "Answer",
+          "body": "The set of correct C programs is context sensitive: option (B)."
+        },
+        {
+          "title": "Remark",
+          "body": "Compilers still use a context-free grammar and check the declarations with a symbol table."
         }
       ],
       "answer": {
@@ -3954,12 +3982,16 @@
       ],
       "steps": [
         {
-          "title": "Construction",
-          "body": "$M$ has $M'$ and $x$ built into its states. On input $w$, it first **erases $w$, writes $x$ on the tape and simulates $M'$ on $x$**."
+          "title": "What we want",
+          "body": "A machine $M$ that shows by its behaviour whether $M'$ halts on $x$."
+        },
+        {
+          "title": "This step",
+          "body": "$M$ gets some input $w$. It takes no notice of $w$, writes $x$ on the tape (it has $x$ built in) and runs $M'$ on $x$."
         },
         {
           "title": "Why ignore w",
-          "body": "The target language demands \"halts and outputs 1 **irrespective of the input**\"; making $M$’s behaviour independent of $w$ turns that \"for all inputs\" condition into a single question: does $M'$ halt on $x$?"
+          "body": "The language asks for the same behaviour on **every** input. Now all inputs lead to the same question: does $M'$ halt on $x$?"
         }
       ],
       "answer": {
@@ -3977,12 +4009,20 @@
       ],
       "steps": [
         {
-          "title": "Second step",
-          "body": "If the simulation of $M'$ on $x$ halts (whatever $M'$ outputs), $M$ **writes 1 on its tape and halts**. If $M'$ runs forever on $x$, the simulation never ends and $M$ never halts."
+          "title": "Where we are",
+          "body": "In part (a) the machine $M$ forgot its input and ran $M'$ on $x$."
         },
         {
-          "title": "Resulting property",
-          "body": "So $M$ halts with output 1 on every $w$ $\\iff$ $M'$ halts on $x$. A decider for the target language would decide HALT, which is impossible — hence the language is undecidable."
+          "title": "Second step",
+          "body": "If this run comes to an end, $M$ **writes a 1 and halts**."
+        },
+        {
+          "title": "If the run never ends",
+          "body": "Then $M$ never halts either."
+        },
+        {
+          "title": "What we have reached",
+          "body": "$M$ halts with output $1$ on every input exactly when $M'$ halts on $x$. A test for the first would also be a test for the second, which cannot exist."
         }
       ],
       "answer": {
@@ -4488,12 +4528,20 @@
       ],
       "steps": [
         {
-          "title": "Entry",
-          "body": "If mutex was 0, TEST-AND-SET returns 0 and atomically sets mutex = 1: the loop exits and the caller owns the lock. If mutex was 1 it returns 1 and the caller keeps spinning.\n\\n```c\nint mutex = 0;\nvoid enter_cs() { while (TEST-AND-SET(&mutex)); }\nvoid leave_cs() { mutex = 0; }\n```"
+          "title": "Entering",
+          "body": "We must wait as long as somebody is inside, that is, as long as TEST-AND-SET returns $1$. If it returns $0$, it has already set mutex to $1$ for us."
         },
         {
-          "title": "Exit",
-          "body": "Setting `mutex = 0` lets exactly one spinning process see 0 on its next TEST-AND-SET."
+          "title": "Leaving",
+          "body": "Make the lock free again: mutex $= 0$."
+        },
+        {
+          "title": "Solution",
+          "body": "```c\\nint mutex = 0;\\nvoid enter-cs() { while (TEST-AND-SET(&mutex)); }\\nvoid leave-cs() { mutex = 0; }\\n```"
+        },
+        {
+          "title": "Why only one gets in",
+          "body": "Reading and setting happen in one step. So only one process can see the $0$."
         }
       ],
       "answer": {
@@ -4515,11 +4563,15 @@
       "steps": [
         {
           "title": "Deadlock-free: yes",
-          "body": "When the CS is free, mutex = 0, so the first TEST-AND-SET executed by any waiting process returns 0 and that process enters. Processes can never all wait forever with the lock free."
+          "body": "If nobody is inside, mutex is $0$. The first process that runs TEST-AND-SET gets the $0$ and enters. They can never all wait for each other."
         },
         {
           "title": "Starvation-free: no",
-          "body": "There is no ordering among spinners. When P1 leaves and sets mutex = 0, P2 may grab it before P3 every single time; P3 can lose the race indefinitely. No bounded-waiting guarantee."
+          "body": "There is no queue. When the lock becomes free, anyone may be the first. One process can have bad luck again and again."
+        },
+        {
+          "title": "Answer",
+          "body": "**Deadlock-free, but not starvation-free.**"
         }
       ],
       "answer": {
@@ -4540,12 +4592,16 @@
       ],
       "steps": [
         {
-          "title": "Interleaving",
-          "body": "Initially mutex = 0.\n\n| Time | P1 | P2 | mutex |\n|---|---|---|---|\n| 1 | A1: y = 0 |  | 0 |\n| 2 |  | A1: y = 0 | 0 |\n| 3 | A2: *x = 1 |  | 1 |\n| 4 |  | A2: *x = 1 | 1 |\n| 5 | A3: return 0 |  | 1 |\n| 6 |  | A3: return 0 | 1 |"
+          "title": "What can go wrong",
+          "body": "Without atomicity a process may be stopped between reading (A1) and writing (A2)."
+        },
+        {
+          "title": "Example, mutex = 0 at the start",
+          "body": "- P1 runs A1 and reads $0$\\n- P2 runs A1 and also reads $0$\\n- P1 runs A2 and A3: mutex $= 1$, returns $0$\\n- P2 runs A2 and A3: mutex $= 1$, returns $0$"
         },
         {
           "title": "Result",
-          "body": "Both calls return 0, so both `while` loops exit and P1 and P2 are inside the critical section together — mutual exclusion is violated."
+          "body": "Both got $0$, so both leave the loop and are in the critical section **at the same time**."
         }
       ],
       "answer": {
@@ -5132,12 +5188,20 @@
       ],
       "steps": [
         {
-          "title": "Same level",
-          "body": "Both $E\\to E+E$ and $E\\to E*E$ have the same left side and the same shape, so the grammar does not force $*$ below $+$ (or vice versa) in a parse tree."
+          "title": "What gives precedence?",
+          "body": "In a grammar the stronger operator is made on a lower level, with its own variable."
         },
         {
-          "title": "Consequence",
-          "body": "As part (a) shows, $i+j*k$ can be grouped as $i+(j*k)$ or $(i+j)*k$: **no precedence is defined** — effectively both operators have equal precedence, and associativity is also unspecified."
+          "title": "Here",
+          "body": "Both rules start from the same $E$ and look alike. Nothing puts `*` below `+` or the other way round."
+        },
+        {
+          "title": "Answer",
+          "body": "**No precedence is defined**; the two stand on the same level."
+        },
+        {
+          "title": "Example",
+          "body": "`id + id * id` can be read as `(id + id) * id` or as `id + (id * id)`. The grammar is ambiguous."
         }
       ],
       "answer": {

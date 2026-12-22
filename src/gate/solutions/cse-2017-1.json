@@ -1142,12 +1142,20 @@
       ],
       "steps": [
         {
-          "title": "Correct SSA shape",
-          "body": "Rename each definition: $p_a = a-b$, $q_a = p_a * c$, $p_b = u*v$, $q_b = p_b + q_a$. Two distinct names each for $p$ and $q$, uses pointing to the latest version."
+          "title": "Rule",
+          "body": "Each variable gets a value only once, and each use must take the newest version."
         },
         {
-          "title": "Match with B",
-          "body": "B: $p_3=a-b$, $q_4=p_3*c$, $p_4=u*v$, $q_5=p_4+q_4$ — four distinct targets, each use is the latest definition. The subscript numbers themselves are arbitrary."
+          "title": "Test (B)",
+          "body": "`p3 = a - b`, `q4 = p3 * c`, `p4 = u * v`, `q5 = p4 + q4`. All four targets are different, and the uses are right. The numbers themselves do not matter."
+        },
+        {
+          "title": "The others",
+          "body": "(A) gives values to `p1` and `q1` twice. (C) uses `p2`, `p4` and `q3`, which never got a value. (D) uses `p` and `q` without a version."
+        },
+        {
+          "title": "Answer",
+          "body": "Option (B)."
         }
       ],
       "answer": {
@@ -1945,12 +1953,16 @@
       ],
       "steps": [
         {
-          "title": "(I) is true",
-          "body": "With distinct weights, every cut has a unique lightest crossing edge, and every MST must contain it; this pins the MST down uniquely (equivalently, Kruskal never faces a tie)."
+          "title": "(I)",
+          "body": "With distinct weights the algorithm never has to choose between two equal edges. So there is only one minimum spanning tree. True."
         },
         {
-          "title": "(II) is false",
-          "body": "Triangle $a\\!-\\!b=1,\\ b\\!-\\!c=2,\\ a\\!-\\!c=3$: paths $a\\to c$ are $a\\!-\\!c$ (weight 3) and $a\\!-\\!b\\!-\\!c$ ($1+2=3$). Two shortest paths, all weights distinct."
+          "title": "(II)",
+          "body": "Different sets of edges can still have the same sum. Triangle with $ab = 1$, $bc = 2$, $ac = 3$: from $a$ to $c$ both ways cost $3$. False."
+        },
+        {
+          "title": "Answer",
+          "body": "(I) only: option (A)."
         }
       ],
       "answer": {
@@ -2719,11 +2731,15 @@
       "steps": [
         {
           "title": "foo(3)",
-          "body": "`foo(val--)` passes the *old* value 3, so foo(3) calls foo(3) again before val is ever tested again. The recursion never bottoms out → stack overflow → abnormal termination."
+          "body": "`val--` hands over the **old** value and makes the variable smaller only afterwards. So foo(3) calls foo(3), which calls foo(3), and so on. The stack becomes full: abnormal termination."
         },
         {
           "title": "bar(3)",
-          "body": "bar(3) → bar(2) → bar(1) → bar(0), which returns 0. Back in bar(1), `val` is still 1 (bar(val-1) does not change val), so `while(val > 0)` calls bar(0) forever → infinite loop (no stack growth)."
+          "body": "It calls bar(2), bar(1), bar(0). bar(0) returns. But `val - 1` does not change `val`, so in bar(1) the condition `val > 0` stays true. It calls bar(0) again and again: an infinite loop."
+        },
+        {
+          "title": "Answer",
+          "body": "Option (C). In the second case the stack does not grow, because each bar(0) returns."
         }
       ],
       "answer": {
@@ -2936,12 +2952,16 @@
       ],
       "steps": [
         {
-          "title": "S2 (LRU)",
-          "body": "LRU is a stack algorithm: the pages in memory with k frames are always a subset of those with k+1 frames, so faults never increase with more frames. S2 is false."
+          "title": "S2",
+          "body": "With LRU a larger memory always contains all the pages of the smaller one. So more frames never give more faults. S2 is false."
         },
         {
-          "title": "S1 (random)",
-          "body": "Random replacement can pick exactly the victims FIFO would pick, so on the classic FIFO anomaly string it can fault more with 4 frames than with 3. S1 is true."
+          "title": "S1",
+          "body": "A random choice can by chance be the same as the choice of FIFO. And FIFO shows the anomaly. So it can happen: S1 is true."
+        },
+        {
+          "title": "Answer",
+          "body": "Option (B)."
         }
       ],
       "answer": {
@@ -3034,12 +3054,20 @@
       ],
       "steps": [
         {
-          "title": "Deadlock-free",
-          "body": "A transaction only ever waits for an *older* one (T2 waits only when TS(T2) > TS(T1)). Waits follow strictly decreasing timestamps, so no wait-for cycle can form."
+          "title": "The rule",
+          "body": "If T2 is older than T1, T1 is killed. Otherwise T2 waits. So a transaction waits only for an **older** one."
         },
         {
-          "title": "Starvation-free",
-          "body": "A killed transaction restarts with its original timestamp, so it keeps aging; eventually it is the oldest, is never killed again, and only waits for transactions that terminate."
+          "title": "Deadlock",
+          "body": "In a circle of waiting everyone would have to wait for an older one, and the oldest has nobody older. So there is no circle."
+        },
+        {
+          "title": "Starvation",
+          "body": "A killed transaction starts again with its **old** time stamp. It gets older and older compared with the others, and one day nobody can kill it."
+        },
+        {
+          "title": "Answer",
+          "body": "Free from both: option (A)."
         }
       ],
       "answer": {

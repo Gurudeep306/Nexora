@@ -338,12 +338,16 @@
       ],
       "steps": [
         {
-          "title": "Intersection is an equivalence",
-          "body": "Both contain all $(a,a)$, so $R_1\\cap R_2$ is reflexive. If $(a,b)$ is in both, so is $(b,a)$. If $(a,b),(b,c)$ are in both, transitivity of each gives $(a,c)$ in both."
+          "title": "Intersection",
+          "body": "A pair in both relations has its mirror in both. Two pairs that follow each other are in both, so the joined pair is too. And all $(a, a)$ are in both. (ii) is true."
         },
         {
-          "title": "Union can fail",
-          "body": "On $\\{1,2,3\\}$ take $R_1$ with classes $\\{1,2\\},\\{3\\}$ and $R_2$ with classes $\\{1\\},\\{2,3\\}$. Then $(1,2),(2,3)\\in R_1\\cup R_2$ but $(1,3)\\notin R_1\\cup R_2$, so the union is not transitive."
+          "title": "Union",
+          "body": "On $\\{1, 2, 3\\}$ let $R_1$ connect $1$ and $2$, and $R_2$ connect $2$ and $3$. The union has $(1, 2)$ and $(2, 3)$, but not $(1, 3)$. Not transitive. (i) is false."
+        },
+        {
+          "title": "Answer",
+          "body": "Option (C)."
         }
       ],
       "answer": {
@@ -553,12 +557,20 @@
       ],
       "steps": [
         {
-          "title": "Known equivalences",
-          "body": "- NFA = DFA (subset construction).\n- NTM = DTM (breadth-first simulation of the computation tree).\n- Multi-tape TM = single-tape TM (track encoding, quadratic slowdown)."
+          "title": "Where guessing does not help",
+          "body": "Finite automata: an NFA can be changed into a DFA. Turing machines: a normal machine can try all choices one after the other. (A) and (C) are true."
         },
         {
-          "title": "The exception",
-          "body": "DPDAs accept only deterministic CFLs. $\\{ww^R\\mid w\\in\\{a,b\\}^*\\}$ is accepted by an NPDA (guess the middle) but by no DPDA. So statement (b) is false."
+          "title": "More tapes",
+          "body": "They make a Turing machine faster but not more powerful. (D) is true."
+        },
+        {
+          "title": "Pushdown automata",
+          "body": "For the language $ww^R$ the machine must guess where the middle is. A deterministic one cannot do that. So the two kinds are **not** equivalent."
+        },
+        {
+          "title": "Answer",
+          "body": "(B) is the false statement."
         }
       ],
       "answer": {
@@ -1023,12 +1035,20 @@
       ],
       "steps": [
         {
-          "title": "PC-relative",
-          "body": "Effective address $=\\text{PC}+\\text{offset}$. Moving the whole program shifts PC and the target by the same amount, so the offset, and hence the code, stays identical."
+          "title": "PC relative",
+          "body": "The address is given as a distance from the present instruction. If the whole program moves, the distance stays the same. Nothing has to be changed."
         },
         {
-          "title": "Other modes",
-          "body": "Indirect and indexed addressing hold absolute addresses that must be patched. Base-register addressing also relocates, but needs the base register to be loaded with the new start address, i.e. some setup change."
+          "title": "Base register",
+          "body": "The code stays the same too, but somebody must put the new start address in the register."
+        },
+        {
+          "title": "Indirect and indexed",
+          "body": "They use full addresses, which become wrong after moving."
+        },
+        {
+          "title": "Answer",
+          "body": "Option (D)."
         }
       ],
       "answer": {
@@ -1839,12 +1859,20 @@
       ],
       "steps": [
         {
-          "title": "Why 3NF",
-          "body": "3NF removes most update anomalies, and every schema has a lossless-join, dependency-preserving 3NF decomposition (BCNF cannot always preserve dependencies; 4NF/5NF address rare multivalued/join dependencies)."
+          "title": "What we want",
+          "body": "Little redundancy, no loss of information in joins, and dependencies that are easy to check."
+        },
+        {
+          "title": "3NF gives all of it",
+          "body": "Every relation can be split into 3NF so that joins are lossless **and** all dependencies are kept."
+        },
+        {
+          "title": "The others",
+          "body": "2NF still has too much redundancy. Higher forms help only in special cases, and already BCNF may lose dependencies."
         },
         {
           "title": "Answer",
-          "body": "Because 3NF balances anomaly removal with dependency preservation, it is the form considered adequate — option (D)."
+          "body": "3NF: option (D)."
         }
       ],
       "answer": {
@@ -1886,12 +1914,16 @@
       ],
       "steps": [
         {
-          "title": "Sort by each field",
-          "body": "Records numbered 1 Rama, 2 Abdul, 3 Jeniffer, 4 Maya, 5 Dev.\n\n| Field | Sorted values | Record order |\n|---|---|---|\n| Age | 22, 24, 27, 28, 32 | 2, 5, 1, 3, 4 |\n| Name | Abdul, Dev, Jeniffer, Maya, Rama | 2, 5, 3, 4, 1 |\n| Occupation | CON, DOC, ENG, MUS, SER | **1, 3, 2, 5, 4** |\n| Category | A, A, B, C, D | 1, 2, 3, 5, 4 |"
+          "title": "Idea",
+          "body": "The index lists the record numbers in the order of the sorted field. Records: 1 Rama, 2 Abdul, 3 Jeniffer, 4 Maya, 5 Dev."
         },
         {
-          "title": "Match",
-          "body": "Only Occupation gives 1, 3, 2, 5, 4 — option (C)."
+          "title": "Sort by each field",
+          "body": "- Age: 2, 5, 1, 3, 4\\n- Name: 2, 5, 3, 4, 1\\n- Occupation (CON, DOC, ENG, MUS, SER): **1, 3, 2, 5, 4**\\n- Category: 1, 2, 3, 5, 4"
+        },
+        {
+          "title": "Answer",
+          "body": "Occupation: option (C)."
         }
       ],
       "answer": {
@@ -2510,12 +2542,20 @@
       ],
       "steps": [
         {
-          "title": "What formatting does",
-          "body": "Formatting writes the identification information (track number, sector number, sync/address marks, CRC) for every sector on every track so the controller can locate sectors later."
+          "title": "A new disk",
+          "body": "It is only a magnetic surface. The controller could not find any sector on it."
         },
         {
-          "title": "Eliminate the rest",
-          "body": "Arranging data contiguously is defragmentation; writing the directory/erasing the system area are at most side-effects of high-level formatting, not its definition."
+          "title": "Formatting",
+          "body": "It writes marks and numbers for all tracks and sectors. With them the controller finds its way later."
+        },
+        {
+          "title": "The others",
+          "body": "(A) describes defragmentation. The directory (B) is part of the file system, which is set up on top of it."
+        },
+        {
+          "title": "Answer",
+          "body": "Option (D)."
         }
       ],
       "answer": {
@@ -3850,8 +3890,12 @@
       ],
       "steps": [
         {
-          "title": "Arcs from the 10 pairs",
-          "body": "Loops at $a, b, c, d$ (4 arcs). Opposite arcs $a \\leftrightarrow b$, $a \\leftrightarrow c$, $b \\leftrightarrow c$ (6 arcs). Nothing joins $d$ to the others.",
+          "title": "From a partition to a relation",
+          "body": "Two elements are related when they are in the same block. So $a, b, c$ are all related to each other, and $d$ only to itself."
+        },
+        {
+          "title": "Count the arrows",
+          "body": "A loop at each of the $4$ vertices. Between $a$ and $b$, $a$ and $c$, $b$ and $c$ there are arrows both ways: $6$. Together $10$, which is $3^2 + 1^2$.",
           "scene": {
             "edgeTones": {
               "a>b": "accent",
@@ -3865,8 +3909,8 @@
           }
         },
         {
-          "title": "Shape",
-          "body": "The graph has two components, one per block: a complete symmetric cluster on $\\{a,b,c\\}$ with loops, and the single looped vertex $d$ — the picture of the partition $\\Pi_1$.",
+          "title": "What the graph looks like",
+          "body": "It has two separate pieces, one for each block: the three vertices $a, b, c$ joined in all ways, and $d$ alone with its loop.",
           "scene": {
             "tones": {
               "a": "cat1",

@@ -182,12 +182,28 @@
       ],
       "steps": [
         {
-          "title": "Remove the blanks",
-          "body": "(a) `DO13I=1` (b) `A=DIM***7` (c) `READ=15.0` (d) `GOTO3=10`."
+          "title": "The key to it",
+          "body": "FORTRAN 77 takes no notice of blanks, and it has no reserved words."
         },
         {
-          "title": "Classify each",
-          "body": "(a) No comma after `1`, so it is not a DO loop but an assignment to variable `DO13I` (5 characters) — valid.\n\n(b) `DIM***7` = `DIM ** *7`: two operators in a row (unary `*` does not exist) — invalid.\n\n(c) `READ` is not reserved, so `READ=15.0` assigns to the variable `READ` — valid.\n\n(d) Assignment to variable `GOTO3` — valid."
+          "title": "(A)",
+          "body": "Without blanks: `DO13I=1`. There is no comma, so it is no loop but a variable called DO13I. Valid."
+        },
+        {
+          "title": "(B)",
+          "body": "`DIM***7` has two operators next to each other. Not valid."
+        },
+        {
+          "title": "(C)",
+          "body": "READ may be used as the name of a variable. Valid."
+        },
+        {
+          "title": "(D)",
+          "body": "`GOTO3=10`: a variable called GOTO3. Valid."
+        },
+        {
+          "title": "Answer",
+          "body": "(A), (C) and (D)."
         }
       ],
       "answer": {
@@ -2196,12 +2212,24 @@
       ],
       "steps": [
         {
-          "title": "Contrapositive",
-          "body": "If every $S_i$ were finite, $|S| \\le |S_1| + \\dots + |S_n|$ would be finite — contradiction. So at least one $S_i$ is infinite."
+          "title": "(C)",
+          "body": "If all the sets were finite, their union would be finite too. But $S$ is infinite. So at least one is infinite: true."
         },
         {
-          "title": "Other options",
-          "body": "Take $S = \\mathbb N$, $n = 2$, $S_1 = S_2 = \\mathbb N$: no $S_i$ is finite and two are infinite, refuting (a) and (d). Take $S_1 = \\{1\\}, S_2 = \\{2\\}, S_3 = \\mathbb N$: two finite sets, refuting (b)."
+          "title": "(A)",
+          "body": "All sets may be infinite, for example $S_1 = S_2 = \\mathbb N$. False."
+        },
+        {
+          "title": "(B)",
+          "body": "$\\{1\\}, \\{2\\}, \\mathbb N$: two of them are finite. False."
+        },
+        {
+          "title": "(D)",
+          "body": "$S_1 = S_2 = \\mathbb N$ again: two are infinite. False."
+        },
+        {
+          "title": "Answer",
+          "body": "(C)."
         }
       ],
       "answer": {
@@ -3523,12 +3551,20 @@
       ],
       "steps": [
         {
-          "title": "What is pushed",
-          "body": "For **var x** the caller pushes the **address (l-value) of a**; for **y** it pushes a **copy of the value (r-value) of b**."
+          "title": "(a) var means: may be changed",
+          "body": "P must be able to reach the variable $a$ itself. So **the address of a** is pushed. For $b$ a copy is enough: **the value of b** is pushed."
         },
         {
-          "title": "Addressing inside P",
-          "body": "Both live at fixed offsets in P's activation record. **y** is accessed **directly**: its stack slot holds the value, e.g. `M[fp + off_y]`. **x** is accessed **indirectly**: its slot holds a pointer, so every use is `M[M[fp + off_x]]` — and assignments to x change a in the caller."
+          "title": "(b) y",
+          "body": "The value lies on the stack. It is read directly: the frame pointer plus a fixed distance."
+        },
+        {
+          "title": "(b) x",
+          "body": "On the stack there is only the address. So it takes two steps: first read the address, then go there (indirect addressing)."
+        },
+        {
+          "title": "What follows",
+          "body": "If P changes $x$, then $a$ changes too. If P changes $y$, then $b$ stays as it was."
         }
       ],
       "answer": {

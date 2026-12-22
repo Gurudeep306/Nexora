@@ -866,12 +866,24 @@
       ],
       "steps": [
         {
-          "title": "Closed operations",
-          "body": "(A) $L^R$ is regular, and $L \\cdot L^R$ is a concatenation of regular languages ⇒ regular. (C) Prefix$(L)$: make every state that can reach a final state accepting ⇒ regular. (D) Suffix$(L)$ = reverse of Prefix$(L^R)$ ⇒ regular."
+          "title": "(A)",
+          "body": "The reverse of a regular language is regular, and joining two regular languages is too."
         },
         {
-          "title": "Counter-example for (B)",
-          "body": "Take $L = \\{a, b\\}^*$ (regular). Then $\\{ww^R \\mid w \\in L\\}$ is the set of all **even-length palindromes**, which is not regular (pump $a^p b b a^p$)."
+          "title": "(C)",
+          "body": "Make every state accepting from which a final state can be reached. Regular."
+        },
+        {
+          "title": "(D)",
+          "body": "Reverse, take the prefixes, reverse again. Regular."
+        },
+        {
+          "title": "(B)",
+          "body": "Here both halves must come from the **same** $w$. For $L = \\{a, b\\}^*$ these are all palindromes of even length. An automaton cannot remember the first half. Not regular."
+        },
+        {
+          "title": "Answer",
+          "body": "Option (B)."
         }
       ],
       "answer": {
@@ -1022,12 +1034,24 @@
       ],
       "steps": [
         {
-          "title": "R1 is an equivalence",
-          "body": "- **Reflexive:** $a = e^{-1} a e$.\n- **Symmetric:** $a = g^{-1}bg \\Rightarrow b = gag^{-1} = (g^{-1})^{-1} a (g^{-1})$.\n- **Transitive:** $a = g^{-1}bg,\\ b = h^{-1}ch \\Rightarrow a = (hg)^{-1} c (hg)$."
+          "title": "R1, reflexive",
+          "body": "Take $g = e$: $a = e^{-1} a e$."
         },
         {
-          "title": "R2 is not",
-          "body": "$a R_2 a$ needs $a = a^{-1}$, i.e. $a^2 = e$. In $(\\mathbb{Z}_3, +)$, $1 \\ne -1 = 2$, so $R_2$ is **not reflexive** (it is symmetric but that is not enough)."
+          "title": "R1, symmetric",
+          "body": "From $a = g^{-1} b g$ follows $b = g a g^{-1}$, which has the same form with $g^{-1}$."
+        },
+        {
+          "title": "R1, transitive",
+          "body": "$a = g^{-1} b g$ and $b = h^{-1} c h$ give $a = (hg)^{-1} c (hg)$. So $R_1$ is an equivalence relation."
+        },
+        {
+          "title": "R2",
+          "body": "Reflexive would mean $a = a^{-1}$ for every $a$. In the integers modulo $3$ the inverse of $1$ is $2$. So it fails."
+        },
+        {
+          "title": "Answer",
+          "body": "$R_1$ only: option (B)."
         }
       ],
       "answer": {

@@ -166,12 +166,12 @@
       ],
       "steps": [
         {
-          "title": "Jumps between letters",
-          "body": "| Option | Letters (positions) | Jumps |\n|---|---|---|\n| A | C A D B E (3, 1, 4, 2, 5) | −2, +3, −2, +3 |\n| B | J H K I L (10, 8, 11, 9, 12) | −2, +3, −2, +3 |\n| C | X V Y W Z (24, 22, 25, 23, 26) | −2, +3, −2, +3 |\n| D | O N P M Q (15, 14, 16, 13, 17) | −1, +2, −3, +4 |"
+          "title": "Look at the steps between the letters",
+          "body": "- CADBE: $-2, +3, -2, +3$\\n- JHKIL: $-2, +3, -2, +3$\\n- XVYWZ: $-2, +3, -2, +3$\\n- ONPMQ: $-1, +2, -3, +4$"
         },
         {
-          "title": "Odd one",
-          "body": "A, B and C all follow $-2, +3, -2, +3$; **ONPMQ** follows $-1, +2, -3, +4$. The answer is **D**."
+          "title": "Answer",
+          "body": "Only the last one has a different pattern: option (D)."
         }
       ],
       "answer": {
@@ -371,12 +371,20 @@
       ],
       "steps": [
         {
-          "title": "What the premise says",
-          "body": "*All hill-stations have a lake* means every hill-station has **at least one** lake. It sets no upper limit."
+          "title": "What the sentence says",
+          "body": "Every hill-station has a lake, so **at least one**. It does not say \"exactly one\"."
         },
         {
-          "title": "Check (i) and (ii)",
-          "body": "- (i) Ooty having two lakes is consistent with being a hill-station (two ≥ one), so 'Ooty is not a hill-station' does not follow.\n- (ii) 'No hill-station can have more than one lake' would need an upper limit the premise never states.\n\nNeither follows: answer **D**."
+          "title": "(i)",
+          "body": "Two lakes are allowed. So Ooty may be a hill-station. It does not follow."
+        },
+        {
+          "title": "(ii)",
+          "body": "An upper limit is never mentioned. It does not follow."
+        },
+        {
+          "title": "Answer",
+          "body": "Neither: option (D)."
         }
       ],
       "answer": {
@@ -473,12 +481,20 @@
       ],
       "steps": [
         {
-          "title": "Read the graph",
-          "body": "The line rises from $(-3,-2)$ to the peak $(1, 2)$ (slope $\\frac{2-(-2)}{1-(-3)} = 1$), then falls to $(3, 0)$ (slope $\\frac{0-2}{3-1} = -1$). An inverted V with vertex $(h,k) = (1,2)$ and slopes $\\pm1$ is $k - |x-h|$."
+          "title": "Shape",
+          "body": "The graph rises and then falls: a roof. So the absolute value has a minus sign, and (B) and (D) are out."
         },
         {
-          "title": "Check option C at plotted points",
-          "body": "$f(x) = 2-|x-1|$: $f(1) = 2$, $f(3) = 2-2 = 0$, $f(-1) = 2-2 = 0$, $f(0) = 2-1 = 1$, $f(-3) = 2-4 = -2$. All match the graph, so the answer is **C**."
+          "title": "Peak",
+          "body": "It is at $x = 1$ with the height $2$. (A) has the height $1$ there, (C) has $2$."
+        },
+        {
+          "title": "Check",
+          "body": "(C) at $x = 3$: $2 - 2 = 0$. At $x = -3$: $2 - 4 = -2$. Both fit the graph."
+        },
+        {
+          "title": "Answer",
+          "body": "Option (C)."
         }
       ],
       "answer": {
@@ -1081,12 +1097,20 @@
       ],
       "steps": [
         {
-          "title": "The recurrence",
-          "body": "$d^{(k)}_{ij}=\\min\\left(d^{(k-1)}_{ij},\\ d^{(k-1)}_{ik}+d^{(k-1)}_{kj}\\right)$: the best path using intermediates $\\{1,\\dots,k\\}$ is built from best paths using $\\{1,\\dots,k-1\\}$."
+          "title": "The idea",
+          "body": "Allow one more vertex as a stop in each round: $d_{ij} = \\min(d_{ij},\\ d_{ik} + d_{kj})$."
         },
         {
-          "title": "Classify it",
-          "body": "Subproblem answers are stored and reused $\\Theta(n)$ times each, filled bottom-up in $\\Theta(n^3)$ — this is **dynamic programming**, option **(C)**."
+          "title": "What this is",
+          "body": "The best results for fewer stops are stored and used to build the next ones. That is dynamic programming."
+        },
+        {
+          "title": "Answer",
+          "body": "Option (C)."
+        },
+        {
+          "title": "Compare",
+          "body": "Dijkstra is greedy, and merge sort is divide and conquer."
         }
       ],
       "answer": {
@@ -1181,12 +1205,20 @@
       ],
       "steps": [
         {
-          "title": "Simplify",
-          "body": "$(0+1)^*(0+1)(0+1)^*$ requires one symbol in the middle with anything around it, so it is $(0+1)^+$: all **non-empty** strings over $\\{0,1\\}$."
+          "title": "Read the expression",
+          "body": "Something, then **one letter**, then something. So: every word with at least one letter."
         },
         {
-          "title": "Build and minimise the DFA",
-          "body": "State $q_0$ (start, non-accepting, \"nothing read\") goes to $q_1$ on 0 or 1; $q_1$ (accepting) loops on 0,1. $\\varepsilon$ is rejected and every other string accepted, so $q_0\\not\\equiv q_1$ — they cannot merge, and one state cannot do it. Minimum = **2**."
+          "title": "How many states?",
+          "body": "One for \"nothing read yet\" (does not accept) and one for \"something read\" (accepts and stays)."
+        },
+        {
+          "title": "Can it be one state?",
+          "body": "No. A single state would accept either everything or nothing."
+        },
+        {
+          "title": "Answer",
+          "body": "$2$."
         }
       ],
       "answer": {
@@ -1209,12 +1241,20 @@
       ],
       "steps": [
         {
-          "title": "Identify the languages",
-          "body": "$S_1\\to aS_1b\\mid\\varepsilon$ gives $L_1=\\{a^nb^n: n\\ge 0\\}$. $S_2\\to abS_2\\mid\\varepsilon$ gives $L_2=\\{(ab)^n: n\\ge0\\}=(ab)^*$."
+          "title": "L1",
+          "body": "Each step puts one $a$ in front and one $b$ behind: $a^n b^n$. An automaton would have to count. Not regular, so $P$ is false."
         },
         {
-          "title": "Decide regularity",
-          "body": "$L_1$: pump $a^pb^p$ — any $y$ inside the first $p$ symbols is all $a$'s, so $xy^2z$ has more $a$'s than $b$'s. Not regular, **P false**. $L_2=(ab)^*$ is a regular expression (also a right-linear grammar), **Q true**. Option **(C)**."
+          "title": "L2",
+          "body": "Each step puts an $ab$ in front: $(ab)^*$. This is a regular expression, so $Q$ is true."
+        },
+        {
+          "title": "Answer",
+          "body": "Option (C)."
+        },
+        {
+          "title": "What makes the difference",
+          "body": "In $L_1$ the variable stands in the **middle**, in $L_2$ at the end."
         }
       ],
       "answer": {
@@ -1802,12 +1842,24 @@
       ],
       "steps": [
         {
-          "title": "Degree sum",
-          "body": "Sum of all degrees $=2|E|$ is even. Vertices in $S$ contribute $9\\times 3=27$ (odd)."
+          "title": "Make a graph",
+          "body": "The compounds are vertices, and an edge means that two react. The sum of all degrees is even."
         },
         {
-          "title": "Parity of the rest",
-          "body": "So $\\sum_{v\\in U\\setminus S}\\deg v=\\text{even}-27=\\text{odd}$. An odd sum needs at least one odd term ⇒ **II always true**. I and III are not forced (the 14 vertices may have a mix of parities, e.g. one odd and the rest even, or three odd). Option **(B)**."
+          "title": "The part from S",
+          "body": "$9 \\times 3 = 27$, which is odd."
+        },
+        {
+          "title": "The rest",
+          "body": "So the degrees outside $S$ must have an odd sum. That needs at least one odd number: II is always true."
+        },
+        {
+          "title": "I and III",
+          "body": "Not all must be odd: one odd and the others even is possible. And not all can be even. Neither is always true."
+        },
+        {
+          "title": "Answer",
+          "body": "Only II: option (B)."
         }
       ],
       "answer": {
@@ -2152,18 +2204,22 @@
       ],
       "steps": [
         {
-          "title": "Upper bound",
-          "body": "Heap order: every ancestor of 9 holds a smaller key. Only $1,\\dots,8$ are smaller, so 9 has at most 8 ancestors ⇒ depth $\\le 8$.",
+          "title": "What limits the depth?",
+          "body": "All nodes above $9$ hold smaller numbers. There are only $8$ of them, so $9$ can be at depth $8$ at most.",
           "scene": {
             "caption": "Ancestors of 9 must come from {1,…,8}"
           }
         },
         {
-          "title": "It is achievable",
-          "body": "$1023=2^{10}-1$ nodes ⇒ a perfect tree with depths $0..9$. Place $1,2,\\dots,8$ down one path and 9 as the child of 8 (depth 8); fill every other slot with $10,\\dots,1023$ in heap order. All heap conditions hold. Maximum depth = **8**.",
+          "title": "Is it possible?",
+          "body": "$1023 = 2^{10} - 1$, so the heap has the depths $0$ to $9$. Put $1, 2, \\dots, 8$ one below the other, then $9$. All larger numbers fill the other places.",
           "scene": {
             "caption": "1→2→…→8→9: 9 sits at depth 8"
           }
+        },
+        {
+          "title": "Answer",
+          "body": "$8$."
         }
       ],
       "answer": {
@@ -2681,12 +2737,20 @@
       ],
       "steps": [
         {
-          "title": "Shape of the tree",
-          "body": "A tree with 7 nodes and height 6 has one node per level — a chain. The root (first inserted) must have all other keys on one side of it at each level, so each inserted key is the smallest or largest of the keys not yet inserted."
+          "title": "What height 6 means",
+          "body": "$7$ nodes and $7$ levels: one node on each level. The tree is a chain."
         },
         {
-          "title": "Count the sequences",
-          "body": "For the first 6 insertions there are 2 choices each (current min or max); the last key is forced.\n\n$$2^{6} = 64$$"
+          "title": "What this means for the insertions",
+          "body": "All later keys must lie on **one** side of the key just inserted. So each key must be the smallest or the largest of those that are left."
+        },
+        {
+          "title": "Count",
+          "body": "$2$ choices for each of the first six keys, and $1$ for the last: $2^6 = 64$."
+        },
+        {
+          "title": "Check with 3 keys",
+          "body": "The rule gives $4$: $123$, $132$, $312$, $321$. The orders $213$ and $231$ give height $1$. Correct."
         }
       ],
       "answer": {
@@ -2757,12 +2821,20 @@
       ],
       "steps": [
         {
-          "title": "Statement I is false",
-          "body": "An NFA can have missing transitions. Take one state $q_0$ (start and accepting) with only the transition $q_0 \\xrightarrow{a} q_0$ over $\\Sigma = \\{a, b\\}$. Every state accepts, but $b$ is rejected (the run dies), so $L = a^* \\ne \\Sigma^*$."
+          "title": "Statement I",
+          "body": "An NFA may have no arrow for a letter. Take one accepting state with a loop only for $a$. Every state accepts, but the word $b$ is not accepted. False."
         },
         {
-          "title": "Statement II is true",
-          "body": "Take $A = \\emptyset$ (regular). For every language $B$, $A \\cap B = \\emptyset$, which is regular. So such an $A$ exists."
+          "title": "Statement II",
+          "body": "We only have to find **one** such $A$. Take the empty language: $\\emptyset \\cap B = \\emptyset$ is always regular. True."
+        },
+        {
+          "title": "Answer",
+          "body": "Only II: option (B)."
+        },
+        {
+          "title": "Remark",
+          "body": "For a DFA statement I would be true, because there every letter has an arrow."
         }
       ],
       "answer": {
@@ -3172,12 +3244,20 @@
       ],
       "steps": [
         {
-          "title": "Condition for blocking",
-          "body": "With initial value $S_0$, at most $S_0 + 12$ P operations can complete (each V supplies one). At least one P remains blocked iff\n\n$$20 > S_0 + 12 \\iff S_0 < 8$$"
+          "title": "How many P can get through?",
+          "body": "The start value $S_0$ and one more for each of the $12$ V operations: $S_0 + 12$."
         },
         {
-          "title": "Largest value",
-          "body": "$S_0 = 7$: $7 + 12 = 19 < 20$, so one P stays blocked. $S_0 = 8$: $8 + 12 = 20$, so each of the 20 P operations is eventually matched by an initial unit or a V, and none remains blocked. Answer: **7**."
+          "title": "When does one stay blocked?",
+          "body": "When this is less than $20$: $S_0 + 12 < 20$, so $S_0 < 8$."
+        },
+        {
+          "title": "Answer",
+          "body": "The largest value is $7$."
+        },
+        {
+          "title": "Check",
+          "body": "With $7$: $19$ of the $20$ get through, one stays. With $8$: all $20$ get through."
         }
       ],
       "answer": {
@@ -3352,12 +3432,20 @@
       ],
       "steps": [
         {
-          "title": "Statement I",
-          "body": "True — in the 2.4 GHz band, channels 1, 6 and 11 do not overlap (5 GHz has many more)."
+          "title": "I",
+          "body": "In the $2.4$ GHz band the channels $1$, $6$ and $11$ do not overlap. True."
         },
         {
-          "title": "Statements II and III",
-          "body": "- II: False — wireless stations cannot detect collisions; RTS/CTS reserves the medium (collision **avoidance**, also handles hidden terminals).\n- III: True — every unicast frame is acknowledged (stop-and-wait ACK); broadcast frames are not."
+          "title": "II",
+          "body": "A wireless station cannot hear a collision while it is sending. RTS and CTS reserve the channel to **avoid** collisions, not to detect them. False."
+        },
+        {
+          "title": "III",
+          "body": "The receiver confirms each unicast frame. True."
+        },
+        {
+          "title": "Answer",
+          "body": "I and III only: option (B)."
         }
       ],
       "answer": {

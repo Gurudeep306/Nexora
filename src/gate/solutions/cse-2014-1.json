@@ -64,12 +64,16 @@
       ],
       "steps": [
         {
-          "title": "Read the clue",
-          "body": "He **could not understand** the first prize *because* he thought her performance was ___. The blank must describe an unimpressive performance."
+          "title": "Read the reason",
+          "body": "He did not understand why she won. So he did not think much of her performance."
         },
         {
-          "title": "Choose the word",
-          "body": "*Mediocre* = of only average, unremarkable quality — it explains his doubt. *Superb* and *exhilarating* are praise; *medium* describes size or degree, not the quality of a performance."
+          "title": "The words",
+          "body": "*Superb* and *exhilarating* are praise. *Medium* is used for size. *Mediocre* means not very good."
+        },
+        {
+          "title": "Answer",
+          "body": "mediocre: option (C)."
         }
       ],
       "answer": {
@@ -250,12 +254,16 @@
       ],
       "steps": [
         {
-          "title": "Key facts",
-          "body": "1. The gap is **lower** than the terrain to its north and south.\n2. The reasons for its formation are **not clear**.\n3. It **results in** more SW-monsoon rain in neighbouring Tamil Nadu and higher summer temperatures in neighbouring Kerala."
+          "title": "What we are told",
+          "body": "The gap is lower than the land around it. It **results in** more rain in nearby Tamil Nadu and higher summer temperatures in nearby Kerala."
         },
         {
-          "title": "Inference",
-          "body": "Fact 3 says the low terrain influences the weather of the neighbouring regions → option C."
+          "title": "What follows",
+          "body": "The low land has a clear effect on the weather around it: option (C)."
+        },
+        {
+          "title": "The others",
+          "body": "(A) turns cause and result round, and the passage says that the cause is not clear. (B) and (D) claim things the passage does not say."
         }
       ],
       "answer": {
@@ -300,12 +308,20 @@
       ],
       "steps": [
         {
-          "title": "Argument structure",
-          "body": "Claim: the genetic roots of depression and schizophrenia will soon be confirmed → doctors will be able to eradicate them through early identification and **gene therapy**."
+          "title": "What is claimed",
+          "body": "The genetic roots will soon be confirmed, and then doctors can remove these illnesses with gene therapy."
         },
         {
-          "title": "Necessary premise",
-          "body": "If these illnesses had no genetic basis, gene therapy could not eradicate them. So the statement relies on: **certain psychiatric illnesses have a genetic basis** (B)."
+          "title": "What must be true for this",
+          "body": "The illnesses must have a genetic basis. Otherwise gene therapy could not help."
+        },
+        {
+          "title": "Answer",
+          "body": "Option (B)."
+        },
+        {
+          "title": "The others",
+          "body": "(A) says that the methods exist **now**. (C) speaks of **all** diseases. (D) speaks of the **only** field. The statement needs none of these."
         }
       ],
       "answer": {
@@ -1532,12 +1548,24 @@
       ],
       "steps": [
         {
-          "title": "Match each model",
-          "body": "| Model | Trait |\n|---|---|\n| 1 Waterfall | d) inflexible partitioning into stages |\n| 2 Evolutionary | a) specifications developed incrementally |\n| 3 CBSE | b) requirements compromises are inevitable (components must be reused as they are) |\n| 4 Spiral | c) explicit recognition of risk (each loop has a risk-analysis sector) |"
+          "title": "1. Waterfall",
+          "body": "The stages come one after the other, without going back: d."
         },
         {
-          "title": "Pick the option",
-          "body": "1-d, 2-a, 3-b, 4-c is option (B)."
+          "title": "2. Evolutionary",
+          "body": "The specification grows step by step: a."
+        },
+        {
+          "title": "3. Component-based",
+          "body": "Finished parts are used as they are. So one must give way in the requirements: b."
+        },
+        {
+          "title": "4. Spiral",
+          "body": "In each round the risks are examined: c."
+        },
+        {
+          "title": "Answer",
+          "body": "1–d, 2–a, 3–b, 4–c: option (B)."
         }
       ],
       "answer": {
@@ -2929,12 +2957,20 @@
       ],
       "steps": [
         {
-          "title": "Pairwise method",
-          "body": "For even $n$: compare the first pair (1 comparison) to initialise min and max. Each of the remaining $\\frac{n-2}{2}$ pairs costs 3 comparisons. Total $= 1 + 3\\cdot\\frac{n-2}{2} = \\frac{3n}{2} - 2$."
+          "title": "Work in pairs",
+          "body": "Compare the two numbers of a pair with each other. Only the smaller can be the new minimum, and only the larger the new maximum. That is $3$ comparisons for two numbers."
         },
         {
-          "title": "Plug in n = 100",
-          "body": "$1 + 3 \\cdot \\frac{98}{2} = 1 + 147 = 148$, which matches $\\lceil 3n/2 \\rceil - 2 = 150 - 2 = 148$ and is also a proven lower bound."
+          "title": "First pair",
+          "body": "One comparison gives the first minimum and maximum."
+        },
+        {
+          "title": "Count",
+          "body": "$49$ pairs are left: $1 + 49 \\times 3 = 148$."
+        },
+        {
+          "title": "Rule",
+          "body": "$\\frac{3n}{2} - 2$ for even $n$: $150 - 2 = 148$. Looking for both separately would take $99 + 98 = 197$."
         }
       ],
       "answer": {

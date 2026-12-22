@@ -645,12 +645,24 @@
       ],
       "steps": [
         {
-          "title": "Definitions",
-          "body": "For every non-trivial FD $X \\rightarrow A$:\n- **BCNF:** $X$ is a superkey.\n- **3NF:** $X$ is a superkey **or** $A$ is a prime attribute.\n\nThe BCNF condition is the first disjunct of the 3NF condition, so every BCNF relation satisfies 3NF."
+          "title": "The two conditions",
+          "body": "For each nontrivial $X \\to A$. BCNF: $X$ is a superkey. 3NF: $X$ is a superkey **or** $A$ is prime."
         },
         {
-          "title": "Converse fails",
-          "body": "$R(A,B,C)$ with $AB \\rightarrow C$, $C \\rightarrow B$: keys $AB$, $AC$; all attributes prime, so it is in 3NF, but $C$ is not a superkey, so it is **not** in BCNF."
+          "title": "(C)",
+          "body": "Who fulfils the first condition also fulfils the second. True."
+        },
+        {
+          "title": "(A)",
+          "body": "$AB \\to C$ and $C \\to B$: in 3NF but not in BCNF. False."
+        },
+        {
+          "title": "(B)",
+          "body": "\"Fully dependent on every key\" is only 2NF. False. (D) goes against (C)."
+        },
+        {
+          "title": "Answer",
+          "body": "Option (C)."
         }
       ],
       "answer": {
@@ -2940,11 +2952,19 @@
       "steps": [
         {
           "title": "Empty",
-          "body": "Initially REAR = FRONT = 0 and the queue is empty; deletions that catch FRONT up to REAR restore this ⇒ empty ⇔ `REAR == FRONT`."
+          "body": "At the start `REAR == FRONT == 0`, and the queue is empty. When all elements are taken out, FRONT reaches REAR again. So empty means `REAR == FRONT`."
         },
         {
           "title": "Full",
-          "body": "Only $n - 1$ elements may be stored, so the queue is full when the next insertion position equals FRONT ⇒ full ⇔ `(REAR + 1) mod n == FRONT`. Keeping one slot unused is exactly what lets the two conditions differ."
+          "body": "One place always stays free. The queue is full when REAR would reach FRONT with the next step: `(REAR+1) mod n == FRONT`."
+        },
+        {
+          "title": "Why leave a place free?",
+          "body": "Otherwise full and empty would both look like `REAR == FRONT`."
+        },
+        {
+          "title": "Answer",
+          "body": "Option (A)."
         }
       ],
       "answer": {
@@ -4510,12 +4530,20 @@
       ],
       "steps": [
         {
-          "title": "Box B1: only a right child",
-          "body": "Here `n->left == NULL` and `n->right != NULL`. The longest path goes through the edge to the right child, so\n$$\\text{height}(n)=1+\\text{height}(n\\to\\text{right}).$$"
+          "title": "Box 1: when do we get there?",
+          "body": "There is no left child, but there is a right one. The longest path goes through the right child: one edge plus its height, `1 + height(n->right)`."
         },
         {
-          "title": "Box B2: both children exist",
-          "body": "`h1` and `h2` are the heights of the two subtrees; one more edge reaches each, so\n$$\\text{height}(n)=1+\\max(h_1,h_2).$$ This matches the existing line `return (1+h1)` for the left-only case."
+          "title": "Box 2: when do we get there?",
+          "body": "Both children exist. Take the higher one and add one edge: `1 + max(h1, h2)`."
+        },
+        {
+          "title": "Compare",
+          "body": "The line `return (1+h1)` for \"only a left child\" has the same form."
+        },
+        {
+          "title": "Answer",
+          "body": "Option (A). The other options forget the edge to the child in at least one box."
         }
       ],
       "answer": {

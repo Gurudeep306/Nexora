@@ -10,12 +10,20 @@
       ],
       "steps": [
         {
-          "title": "Noun type",
-          "body": "\"Paper\" in the sense of writing material is **uncountable**, so \"a few\" (countable plural only) is ruled out."
+          "title": "What kind of noun?",
+          "body": "\"Paper\" to write on cannot be counted. So \"a few\" is wrong."
         },
         {
-          "title": "Question form",
-          "body": "In questions and negatives the standard determiner is **any**: \"Didn't you buy *any paper*…?\" \"Much\" is grammatical but awkward in this affirmative-expectation question, and \"no\" creates a double negative with \"didn't\"."
+          "title": "Questions with not",
+          "body": "\"Didn't you buy ...?\" takes **any**."
+        },
+        {
+          "title": "The others",
+          "body": "\"no paper\" would be a second negative. \"much paper\" does not fit this simple question."
+        },
+        {
+          "title": "Answer",
+          "body": "any paper: option (A)."
         }
       ],
       "answer": {
@@ -521,12 +529,24 @@
       ],
       "steps": [
         {
-          "title": "Classify",
-          "body": "- P Condition coverage → code-structure criterion → **(iii) white-box**\n- Q Equivalence class partitioning → based on input specification → **(i) black-box**\n- R Volume testing → behaviour under large data volumes → **(iv) performance**\n- S Alpha testing → whole system tested by users at developer's site → **(ii) system testing**"
+          "title": "P. Condition coverage",
+          "body": "We look at the conditions **in the code**: white-box testing, iii."
         },
         {
-          "title": "Match",
-          "body": "P-iii, Q-i, R-iv, S-ii."
+          "title": "Q. Equivalence class partitioning",
+          "body": "We divide the **inputs** into groups and do not look at the code: black-box testing, i."
+        },
+        {
+          "title": "R. Volume testing",
+          "body": "A great amount of data: performance testing, iv."
+        },
+        {
+          "title": "S. Alpha testing",
+          "body": "The finished system is tested at the developer's place: system testing, ii."
+        },
+        {
+          "title": "Answer",
+          "body": "Option (C)."
         }
       ],
       "answer": {
@@ -989,12 +1009,16 @@
       ],
       "steps": [
         {
-          "title": "Key property",
-          "body": "Inorder visits left subtree, root, right subtree; in a BST this lists the keys in increasing order. So a sequence of distinct keys is a BST inorder exactly when it is sorted."
+          "title": "Rule",
+          "body": "The inorder traversal of a binary search tree lists the keys in increasing order. And every increasing list belongs to some search tree."
         },
         {
-          "title": "Check each",
-          "body": "- I: 3, 5, 7, 8, 15, 19, 25 — increasing ✓\n- II: …12, **10**… — 10 < 12 ✗\n- III: …10, **8**… — 8 < 10 ✗\n- IV: 4, 6, 7, 9, 18, 20, 25 — increasing ✓"
+          "title": "Test",
+          "body": "I is increasing. In II, $12$ comes before $10$. In III, $10$ comes before $8$. IV is increasing."
+        },
+        {
+          "title": "Answer",
+          "body": "I and IV only: option (A)."
         }
       ],
       "answer": {
@@ -1870,11 +1894,19 @@
       "steps": [
         {
           "title": "Join",
-          "body": "Every Performance row matches a student. Roll 1 → Raj (80, 70), roll 2 → Rohit (75, 65), roll 3 → Raj (80, 80). That gives 6 joined rows."
+          "body": "Rolls $1$ and $3$ are both called Raj, roll $2$ is Rohit. All $6$ rows of Performance find a partner."
         },
         {
           "title": "Group by name",
-          "body": "Two different students are both named Raj, so they merge into one group.\n\n| Student_Name | sum(Marks) |\n|---|---|\n| Raj | $80+70+80+80 = 310$ |\n| Rohit | $75+65 = 140$ |\n\nSo **2** rows are returned."
+          "body": "The groups are made by **name**, not by roll number. So the two students called Raj fall into one group."
+        },
+        {
+          "title": "Result",
+          "body": "Raj: $80 + 70 + 80 + 80 = 310$. Rohit: $75 + 65 = 140$."
+        },
+        {
+          "title": "Answer",
+          "body": "$2$ rows. Grouping by the roll number would give $3$."
         }
       ],
       "answer": {
@@ -2494,12 +2526,24 @@
       ],
       "steps": [
         {
-          "title": "Invariant",
-          "body": "Initially $q = 0$ and $r = x$, so $x = qy + r$. Each iteration does $r \\leftarrow r - y$ and $q \\leftarrow q + 1$, so $(q+1)y + (r - y) = qy + r = x$. The invariant $x = qy + r$ holds throughout."
+          "title": "What does the program do?",
+          "body": "It takes $y$ away from $x$ again and again and counts in $q$. That is a division: $q$ is the quotient and $r$ the rest."
         },
         {
-          "title": "Exit",
-          "body": "The loop stops when the guard $r \\ge y$ fails, i.e. $r < y$. Postcondition: $x = qy + r \\wedge r < y$, which is option (B). It is the quotient-remainder relation."
+          "title": "What stays true",
+          "body": "At the start $x = 0 \\cdot y + x$. In each round $r$ falls by $y$ and $q$ grows by $1$, so $qy + r$ stays equal to $x$."
+        },
+        {
+          "title": "At the end",
+          "body": "The loop stops when $r \\ge y$ is false: $r < y$."
+        },
+        {
+          "title": "Answer",
+          "body": "$x = qy + r$ and $r < y$: option (B)."
+        },
+        {
+          "title": "Example",
+          "body": "$x = 7$, $y = 3$: $q = 2$, $r = 1$, and $7 = 2 \\cdot 3 + 1$."
         }
       ],
       "answer": {
@@ -3774,12 +3818,20 @@
       ],
       "steps": [
         {
-          "title": "L(M) and L(N)",
-          "body": "In M every a leads to the accepting state and every b to the start state, so $L(M) = \\{x : x \\text{ ends in } a\\}$. Symmetrically $L(N) = \\{x : x \\text{ ends in } b\\}$. Neither contains $\\varepsilon$."
+          "title": "Read the machines",
+          "body": "M accepts the words that end in $a$. N accepts the words that end in $b$."
         },
         {
-          "title": "Intersection",
-          "body": "A string cannot end in both a and b, so $L(M) \\cap L(N) = \\varnothing$. The minimal DFA for $\\varnothing$ is a single non-accepting state looping on a, b: **1** state."
+          "title": "Both together",
+          "body": "No word ends in $a$ **and** in $b$. The intersection is empty."
+        },
+        {
+          "title": "Smallest DFA",
+          "body": "One state that does not accept, with loops for $a$ and $b$."
+        },
+        {
+          "title": "Answer",
+          "body": "$1$. The product of the two machines has more states, but it is not minimal."
         }
       ],
       "answer": {
@@ -3872,12 +3924,20 @@
       ],
       "steps": [
         {
-          "title": "Order of evaluation",
-          "body": "With precedence and left-to-right associativity:\n$$((((q + r/3) + s) - t*5) + (u*v)/w)$$\nThere are 8 operators: /, +, +, *, −, *, /, +."
+          "title": "Rule",
+          "body": "Three-address code has one operator in each instruction. In single assignment form each result needs a **new** name."
         },
         {
-          "title": "Three-address code",
-          "body": "```\nt1 = r / 3\nt2 = q + t1\nt3 = t2 + s\nt4 = t * 5\nt5 = t3 - t4\nt6 = u * v\nt7 = t6 / w\nt8 = t5 + t7\n```\nEach instruction defines a fresh name (SSA forbids reusing one), so **8** temporaries."
+          "title": "Count the operators",
+          "body": "$+$, $/$, $+$, $-$, $*$, $+$, $*$, $/$: that is $8$."
+        },
+        {
+          "title": "The code",
+          "body": "`t1 = r / 3`, `t2 = q + t1`, `t3 = t2 + s`, `t4 = t * 5`, `t5 = t3 - t4`, `t6 = u * v`, `t7 = t6 / w`, `t8 = t5 + t7`."
+        },
+        {
+          "title": "Answer",
+          "body": "$8$."
         }
       ],
       "answer": {

@@ -121,12 +121,20 @@
       ],
       "steps": [
         {
-          "title": "Vectors",
-          "body": "Unit cube with a corner at the origin: diagonal $\\vec d = (1,1,1)$, $|\\vec d| = \\sqrt{1+1+1} = \\sqrt3$; edge $\\vec e = (1,0,0)$, $|\\vec e| = 1$."
+          "title": "Put the cube into coordinates",
+          "body": "Side $1$, one corner at the origin. The diagonal is $(1, 1, 1)$ with the length $\\sqrt3$. An edge is $(1, 0, 0)$ with the length $1$."
         },
         {
           "title": "Cosine",
-          "body": "$$\\cos\\theta = \\frac{\\vec d\\cdot\\vec e}{|\\vec d|\\,|\\vec e|} = \\frac{1\\cdot1 + 1\\cdot0 + 1\\cdot0}{\\sqrt3 \\cdot 1} = \\frac{1}{\\sqrt3}$$ By symmetry the same holds for every edge at that corner."
+          "body": "The dot product divided by the lengths: $\\dfrac{1}{\\sqrt3 \\times 1}$."
+        },
+        {
+          "title": "Answer",
+          "body": "$\\frac{1}{\\sqrt3}$, option (B)."
+        },
+        {
+          "title": "Check with a triangle",
+          "body": "Edge $1$, diagonal of a face $\\sqrt2$, diagonal of the cube $\\sqrt3$. These form a right triangle, and the cosine is $\\frac{1}{\\sqrt3}$."
         }
       ],
       "answer": {
@@ -1298,12 +1306,20 @@
       ],
       "steps": [
         {
-          "title": "Count",
-          "body": "$|S_1|$: $n^2$ entries, 3 choices each $\\Rightarrow 3^{n^2}$.\n\n$|S_2|$: domain has $n^2$ elements, each mapped to one of 3 values $\\Rightarrow 3^{n^2}$."
+          "title": "Size of S1",
+          "body": "$n^2$ places with $3$ choices each: $3^{n^2}$ matrices."
         },
         {
-          "title": "Conclude",
-          "body": "Equal finite cardinalities ⇒ a bijection exists (e.g. read the matrix row-major as $f(0), \\ldots, f(n^2-1)$ with $a,b,c \\mapsto 0,1,2$). A bijection is both injective and surjective. So (B) and (C) are true; (A) and (D) are false."
+          "title": "Size of S2",
+          "body": "$n^2$ inputs with $3$ possible values each: $3^{n^2}$ functions."
+        },
+        {
+          "title": "What follows",
+          "body": "Two finite sets of the same size have a bijection between them. A bijection is also an injection and a surjection."
+        },
+        {
+          "title": "Answer",
+          "body": "(B) and (C). For example, read the matrix row by row and write $0, 1, 2$ for $a, b, c$."
         }
       ],
       "answer": {
@@ -2374,12 +2390,16 @@
       ],
       "steps": [
         {
-          "title": "Statement S1",
-          "body": "In write-through, every write updates L2 immediately, so L1 lines are always clean. Evicting a line on a read miss therefore needs **no writeback** → S1 **true**."
+          "title": "S1",
+          "body": "With write through every write goes to L2 at once. So no line in L1 is newer than its copy in L2, and nothing has to be written back. True."
         },
         {
-          "title": "Statement S2",
-          "body": "Allocation policy is independent of the write policy; no combination is mandatory. The common pairings are write-back + write-allocate and write-through + no-write-allocate — the opposite of S2. → S2 **false**."
+          "title": "S2",
+          "body": "\"Must\" is wrong: the two decisions are independent. The usual pairs are also the other way round: write back with write allocate, write through without. False."
+        },
+        {
+          "title": "Answer",
+          "body": "Option (A)."
         }
       ],
       "answer": {
@@ -2993,12 +3013,20 @@
       ],
       "steps": [
         {
-          "title": "S1 by counting",
-          "body": "If $L$ is infinite, its power set $2^L$ is **uncountable**. Decidable languages correspond to Turing machines, which are **countable**. So some subset of $L$ is not decidable — $S_1$ is true (regularity of $L$ is not even needed)."
+          "title": "S1",
+          "body": "An infinite language has **uncountably** many subsets. But there are only countably many Turing machines, so only countably many decidable languages. Some subset must be undecidable. True."
         },
         {
-          "title": "S2 by construction",
-          "body": "A finite language $\\{w_1, \\dots, w_k\\}$ is the regular expression $w_1 + w_2 + \\dots + w_k$ (or $\\varnothing$ when empty), so it is regular — $S_2$ is true."
+          "title": "S2",
+          "body": "Write the words with a plus between them: $w_1 + w_2 + \\dots + w_k$. This is a regular expression. True."
+        },
+        {
+          "title": "Answer",
+          "body": "Both: option (C)."
+        },
+        {
+          "title": "Remark",
+          "body": "A subset of a regular language need not be regular at all. This surprises many people."
         }
       ],
       "answer": {
@@ -3422,12 +3450,20 @@
       ],
       "steps": [
         {
-          "title": "Difference formula",
-          "body": "Little-endian value $V_{LE} = 256H + L$; byte-swapped big-endian reading $V_{BE} = 256L + H$.\n$$V_{LE} - V_{BE} = 255H - 255L = 255(H - L) = 255 \\Rightarrow H - L = 1$$"
+          "title": "Two ways to read two bytes",
+          "body": "Write the number on the little endian machine as $256H + L$. The big endian machine reads the same two bytes in the other order: $256L + H$."
         },
         {
-          "title": "Check options",
-          "body": "| Option | $H$ | $L$ | $H - L$ |\n|---|---|---|---|\n| 0x6665 | 0x66 | 0x65 | 1 ✓ |\n| 0x0001 | 0x00 | 0x01 | −1 |\n| 0x4243 | 0x42 | 0x43 | −1 |\n| 0x0100 | 0x01 | 0x00 | 1 ✓ |"
+          "title": "Difference",
+          "body": "$(256H + L) - (256L + H) = 255(H - L)$. This must be $255$, so $H - L = 1$."
+        },
+        {
+          "title": "Check the options",
+          "body": "(A) $66$ and $65$: difference $1$, yes. (B) $00$ and $01$: $-1$, no. (C) $42$ and $43$: $-1$, no. (D) $01$ and $00$: $1$, yes."
+        },
+        {
+          "title": "Answer",
+          "body": "(A) and (D)."
         }
       ],
       "answer": {
@@ -4078,12 +4114,16 @@
       ],
       "steps": [
         {
-          "title": "Three choices per element",
-          "body": "For each element: $\\in A$ and $\\in B$; $\\notin A$, $\\in B$; $\\notin B$ (then $\\notin A$). The 4th pattern ($\\in A$, $\\notin B$) is forbidden by $A \\subseteq B$."
+          "title": "Look at one element",
+          "body": "It can be in both sets, only in $B$, or in neither. It cannot be only in $A$, because $A \\subseteq B$. So there are $3$ choices."
         },
         {
-          "title": "Count",
-          "body": "The 10 choices are independent (multiplication principle):\n$$\\underbrace{3 \\times 3 \\times \\cdots \\times 3}_{10} = 3^{10} = 3^5 \\cdot 3^5 = 243 \\times 243 = 59049$$"
+          "title": "All ten elements",
+          "body": "The choices do not depend on each other: $3^{10}$."
+        },
+        {
+          "title": "Compute",
+          "body": "$3^5 = 243$ and $243 \\times 243 = 59049$."
         }
       ],
       "answer": {

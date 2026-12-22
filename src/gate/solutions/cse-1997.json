@@ -224,12 +224,24 @@
       ],
       "steps": [
         {
-          "title": "Match each item",
-          "body": "| Problem | Algorithm | Paradigm |\n|---|---|---|\n| A. All pairs shortest paths | Floyd–Warshall | 3. Dynamic Programming |\n| B. Quick sort | partition + recurse | 4. Divide and Conquer |\n| C. Minimum spanning tree | Prim / Kruskal | 1. Greedy |\n| D. Connected components | graph traversal | 2. Depth-First Search |"
+          "title": "A. All pairs shortest paths",
+          "body": "Floyd and Warshall use the results of smaller problems: dynamic programming, 3."
         },
         {
-          "title": "Code",
-          "body": "A–3, B–4, C–1, D–2 → code **3 4 1 2**, option B."
+          "title": "B. Quick sort",
+          "body": "Divide the array and sort the parts: divide and conquer, 4."
+        },
+        {
+          "title": "C. Minimum weight spanning tree",
+          "body": "Always take the best edge: greedy, 1."
+        },
+        {
+          "title": "D. Connected components",
+          "body": "Start at a vertex and visit all that can be reached: depth-first search, 2."
+        },
+        {
+          "title": "Answer",
+          "body": "3 4 1 2, option (B)."
         }
       ],
       "answer": {
@@ -383,12 +395,16 @@
       ],
       "steps": [
         {
-          "title": "Static allocation fails",
-          "body": "Static allocation fixes every object's size and address at compile time; an array of unknown size cannot be laid out, and over-allocating wastes memory."
+          "title": "Static allocation",
+          "body": "All sizes must be known when the program is compiled. Here they are not, so (A) is wrong. Taking a very large size would waste memory."
         },
         {
-          "title": "Dynamic allocation works",
-          "body": "The compiler emits code that computes the size at run time and allocates the array on the stack (activation record + dope vector) or heap — as for Algol/Ada arrays or C99 VLAs."
+          "title": "Dynamic allocation",
+          "body": "The compiler writes code that finds the size at run time and then takes just enough memory."
+        },
+        {
+          "title": "Answer",
+          "body": "Option (C). (B) is wrong: no interpreter is needed."
         }
       ],
       "answer": {
@@ -704,12 +720,24 @@
       ],
       "steps": [
         {
-          "title": "Pairings",
-          "body": "| List I | List II | Why |\n|---|---|---|\n| A. DMA I/O | 2. Disk | high-speed block transfers |\n| B. Cache | 1. High speed RAM | cache is fast SRAM |\n| C. Interrupt I/O | 3. Printer | slow, character-at-a-time device |\n| D. Condition code register | 4. ALU | flags are set by ALU results |"
+          "title": "DMA",
+          "body": "Large blocks at high speed: disk, A–2."
         },
         {
-          "title": "Code",
-          "body": "A–2, B–1, C–3, D–4 → **2 1 3 4**, option B."
+          "title": "Cache",
+          "body": "It is made of fast RAM: B–1."
+        },
+        {
+          "title": "Interrupt I/O",
+          "body": "Good for slow devices that ask for attention now and then: printer, C–3."
+        },
+        {
+          "title": "Condition code register",
+          "body": "It stores the flags that the ALU sets: D–4."
+        },
+        {
+          "title": "Answer",
+          "body": "2 1 3 4, option (B)."
         }
       ],
       "answer": {
@@ -1089,12 +1117,24 @@
       ],
       "steps": [
         {
-          "title": "Pairings",
-          "body": "| List I | List II | Why |\n|---|---|---|\n| A. Disk scheduling | 2. SCAN | elevator algorithm for the disk arm |\n| B. Batch processing | 4. FIFO | jobs run in arrival order |\n| C. Time sharing | 1. Round robin | time quantum per user |\n| D. Interrupt processing | 3. LIFO | nested interrupts are serviced last-in first-out (stack) |"
+          "title": "A. Disk scheduling",
+          "body": "SCAN moves the head from one end to the other: 2."
         },
         {
-          "title": "Code",
-          "body": "A–2, B–4, C–1, D–3 → **2 4 1 3**, option C."
+          "title": "B. Batch processing",
+          "body": "The jobs are done in the order in which they came: FIFO, 4."
+        },
+        {
+          "title": "C. Time sharing",
+          "body": "Each user gets a short time in turn: round robin, 1."
+        },
+        {
+          "title": "D. Interrupt processing",
+          "body": "The interrupt that came last is finished first, as on a stack: LIFO, 3."
+        },
+        {
+          "title": "Answer",
+          "body": "2 4 1 3, option (C)."
         }
       ],
       "answer": {
@@ -1196,12 +1236,16 @@
       ],
       "steps": [
         {
-          "title": "Handler runs first",
-          "body": "On an interrupt the CPU saves the context of the running process and executes the interrupt service routine; the interrupt is never simply ignored."
+          "title": "What happens first",
+          "body": "The state of the running process is saved, and the interrupt routine runs. So (A) is wrong."
         },
         {
-          "title": "After the handler",
-          "body": "Depending on the cause (I/O request, timer expiry, a waiting process becoming ready) the OS may resume the interrupted process or block/preempt it and schedule another. Hence \"may change state … and schedule another process\" — (D)."
+          "title": "What happens then",
+          "body": "It depends. The old process may go on, or another one is chosen, for example when its time slice is over."
+        },
+        {
+          "title": "Answer",
+          "body": "\"**May**\" is right: option (D). The word \"always\" makes (B) and (C) wrong."
         }
       ],
       "answer": {
@@ -1247,12 +1291,20 @@
       ],
       "steps": [
         {
-          "title": "Definition",
-          "body": "When the total working-set demand exceeds physical frames, every process keeps faulting; pages are swapped in and out continuously — **excessive page I/O** — while CPU utilisation collapses."
+          "title": "What happens",
+          "body": "There are too many processes for the memory. Each has too few frames, so pages are thrown out and needed again at once."
         },
         {
-          "title": "Pick the option",
-          "body": "Thrashing implies excessive page I/O: (C). It is *caused by* too high a degree of multiprogramming; reducing that degree is the cure, not a consequence."
+          "title": "What we see",
+          "body": "The system is busy with moving pages, and the CPU has little to do."
+        },
+        {
+          "title": "Answer",
+          "body": "Excessive page I/O: option (C)."
+        },
+        {
+          "title": "The trap in (B)",
+          "body": "Fewer processes at the same time is the **cure** for thrashing, not what it does."
         }
       ],
       "answer": {
@@ -2526,12 +2578,24 @@
       ],
       "steps": [
         {
-          "title": "Option A is deterministic",
-          "body": "Push each $a/b$ until $c$ is read; after $c$ pop and match each symbol; accept when the stack is back to the bottom marker at the end of input. Every move is forced, so a DPDA accepts $\\{wcw^R\\}$."
+          "title": "What a deterministic machine needs",
+          "body": "It must know at each moment what to do, without guessing."
         },
         {
-          "title": "Why the rest fail",
-          "body": "- B ($ww^R$) and D (all palindromes) need a guess of the middle: they are CFLs that no DPDA accepts.\n- C ($a^nb^nc^n$) is not even context-free (pumping lemma)."
+          "title": "(A)",
+          "body": "The $c$ shows where the middle is. Push until $c$, then compare and pop. Fine."
+        },
+        {
+          "title": "(B) and (D)",
+          "body": "There is no sign for the middle, so the machine would have to guess."
+        },
+        {
+          "title": "(C)",
+          "body": "$a^n b^n c^n$ is not context-free. No pushdown automaton accepts it."
+        },
+        {
+          "title": "Answer",
+          "body": "Option (A)."
         }
       ],
       "answer": {
@@ -3517,12 +3581,20 @@
       ],
       "steps": [
         {
-          "title": "Bijection with subsets",
-          "body": "If $f(1)<f(2)<\\dots<f(n)$, the image is an $n$-subset of $\\{1,\\dots,m\\}$. Conversely each $n$-subset, sorted, defines exactly one increasing $f$."
+          "title": "What the condition means",
+          "body": "The values must grow: $f(1) < f(2) < \\dots < f(n)$."
         },
         {
-          "title": "Count subsets",
-          "body": "$$\\binom{m}{n}=\\frac{m!}{n!\\,(m-n)!}$$\n(Equivalently: each image set appears in $n!$ injective functions, and exactly one of those orders is increasing: $\\frac{m!/(m-n)!}{n!}$.)"
+          "title": "Choose the values",
+          "body": "Pick any $n$ of the $m$ numbers. There is only one way to put them in increasing order."
+        },
+        {
+          "title": "Answer",
+          "body": "$\\binom mn$."
+        },
+        {
+          "title": "Check",
+          "body": "$n = 2$, $m = 3$: $(1,2), (1,3), (2,3)$ are $3$ functions, and $\\binom32 = 3$."
         }
       ],
       "answer": {
@@ -3730,12 +3802,20 @@
       ],
       "steps": [
         {
-          "title": "Levels above the last are full",
-          "body": "By induction: the subtrees of the root have sizes $k$ and $k$ or $k+1$. If their heights differ, the shorter one (height $h-2$, < $2^{h-1}$ nodes) and taller one (≥ $2^{h-1}$ nodes, part (a)) differ in size by 1, which forces sizes $2^{h-1}-1$ and $2^{h-1}$ — the shorter is perfect. So in every case all levels $0..h-1$ are full."
+          "title": "Idea",
+          "body": "In such a tree both sides are almost equally large at every node. So a new level begins only when the one above is full."
         },
         {
-          "title": "Count level h − 1",
-          "body": "A full level at distance $h-1$ in a binary tree has $2^{h-1}$ nodes."
+          "title": "Reason",
+          "body": "A tree of height $h$ has at least $2^h$ nodes, as part (a) shows. If one subtree of the root ended a level earlier than the other, their sizes could differ by at most $1$, and this is only possible if the shorter one is completely full."
+        },
+        {
+          "title": "So",
+          "body": "All levels from $0$ to $h - 1$ are full. Only the last one may have gaps."
+        },
+        {
+          "title": "Answer",
+          "body": "$2^{h-1}$ nodes at the distance $h - 1$."
         }
       ],
       "answer": {
@@ -4810,8 +4890,12 @@
       "given": "| Quantity | Value |\n|---|---|\n| Records | 1000 × 3200 B |\n| Access time | 10 ms |\n| Transfer of one record | $3200/(800\\times10^3)$ s $=4$ ms |\n| CPU per record | 3 ms |",
       "steps": [
         {
-          "title": "Overlap pattern",
-          "body": "When R1 arrives at 14 ms it is moved to P's variable (negligible time) and the read of R2 starts at once, while the CPU processes R1 (14–17 ms). The CPU then idles until R2 arrives at 28 ms.",
+          "title": "Time to read one record",
+          "body": "Access $10$ ms, and transfer $\\frac{3200}{800000}$ s $= 4$ ms. Together $14$ ms."
+        },
+        {
+          "title": "Work at the same time",
+          "body": "With one buffer the next record can be read while the CPU works on the last one. The CPU needs only $3$ ms, so it always waits for the disk.",
           "scene": {
             "upto": 45,
             "cursor": 45
@@ -4819,7 +4903,11 @@
         },
         {
           "title": "Total",
-          "body": "Disk busy continuously: $1000\\times14=14000$ ms. The last record is processed after its read: $+3$ ms.\n\n$$14000+3=14003\\text{ ms}=14.003\\text{ s}\\approx14\\text{ s}$$"
+          "body": "The disk reads for $1000 \\times 14 = 14000$ ms. The last record still has to be processed: $+3$ ms."
+        },
+        {
+          "title": "Answer",
+          "body": "$14003$ ms, or **about 14 seconds**. Without the overlap it would be $17$ seconds."
         }
       ],
       "answer": {
@@ -5029,12 +5117,24 @@
       ],
       "steps": [
         {
-          "title": "Map each clause",
-          "body": "FROM EMP, INVOLVED $\\to EMP\\times INVOLVED$; WHERE $\\to\\sigma_{EMP.eno=INVOLVED.eno\\,\\wedge\\,INVOLVED.pno=3}$; SELECT eno $\\to\\pi_{eno}$."
+          "title": "FROM",
+          "body": "Two tables without a join: the product $EMP \\times INVOLVED$."
         },
         {
-          "title": "Expression",
-          "body": "$$\\pi_{eno}\\big(\\sigma_{EMP.eno=INVOLVED.eno\\ \\wedge\\ INVOLVED.pno=3}(EMP\\times INVOLVED)\\big)$$\n(Equivalently $\\pi_{eno}(\\sigma_{pno=3}(INVOLVED))$, since every eno in INVOLVED is also in EMP.)"
+          "title": "WHERE",
+          "body": "Two conditions together: the same eno, and pno $= 3$."
+        },
+        {
+          "title": "SELECT",
+          "body": "Only eno: a projection."
+        },
+        {
+          "title": "Answer",
+          "body": "$$\\pi_{eno}\\big(\\sigma_{EMP.eno = INVOLVED.eno\\ \\wedge\\ INVOLVED.pno = 3}(EMP \\times INVOLVED)\\big)$$"
+        },
+        {
+          "title": "Remark",
+          "body": "EMP is not really needed: $\\pi_{eno}(\\sigma_{pno = 3}(INVOLVED))$ gives the same, if every eno in INVOLVED is in EMP."
         }
       ],
       "answer": {
@@ -5054,12 +5154,24 @@
       ],
       "steps": [
         {
-          "title": "Inner part",
-          "body": "$\\pi_{eno}(INVOLVED)\\times\\pi_{pno}(PROJ)$ = every (employee, project) combination. Subtracting INVOLVED leaves the pairs where the employee is **not** in that project. $\\pi_{eno}$ of that = employees missing at least one project."
+          "title": "The product",
+          "body": "All pairs of an employee and a project."
         },
         {
-          "title": "Outer difference",
-          "body": "$\\pi_{eno}(INVOLVED)$ minus those = employees involved in **every** project, i.e. $INVOLVED\\div\\pi_{pno}(PROJ)$."
+          "title": "Minus INVOLVED",
+          "body": "The pairs where the employee is **not** in this project."
+        },
+        {
+          "title": "Project on eno",
+          "body": "Employees who miss at least one project."
+        },
+        {
+          "title": "The outer minus",
+          "body": "Take these away. Those who miss no project are left."
+        },
+        {
+          "title": "Answer",
+          "body": "**Employees (eno) who are involved in every project.** This is the division $INVOLVED \\div \\pi_{pno}(PROJ)$."
         }
       ],
       "answer": {

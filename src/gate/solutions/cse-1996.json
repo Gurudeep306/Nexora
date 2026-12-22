@@ -175,12 +175,24 @@
       ],
       "steps": [
         {
-          "title": "Additive groups",
-          "body": "$(\\mathbb{Q},+)$ and $(\\mathbb{Z},+)$: closed, associative, identity 0, inverse $-a$, commutative — both abelian groups."
+          "title": "What a group needs",
+          "body": "The result stays in the set, there is a neutral element, and **every** element has an inverse. Abelian means that the order does not matter."
         },
         {
-          "title": "Multiplicative structures",
-          "body": "$(\\mathbb{Q},\\times)$: identity 1, but $0\\in\\mathbb{Q}$ has no $b$ with $0\\cdot b=1$ — **not a group**.\n\n$(\\mathbb{R}\\setminus\\{0\\},\\times)$: every $a\\neq0$ has inverse $1/a$, product of non-zeros is non-zero — abelian group."
+          "title": "(A) and (B)",
+          "body": "The neutral element is $0$ and the inverse of $a$ is $-a$. Both are fine."
+        },
+        {
+          "title": "(C)",
+          "body": "The neutral element is $1$. But $0$ has no inverse: nothing times $0$ gives $1$. Not a group."
+        },
+        {
+          "title": "(D)",
+          "body": "Here $0$ is left out, and every $a$ has the inverse $\\frac1a$. Fine."
+        },
+        {
+          "title": "Answer",
+          "body": "Statement (C) is false."
         }
       ],
       "optionAnalysis": [
@@ -332,12 +344,28 @@
       ],
       "steps": [
         {
-          "title": "A, B, D are true",
-          "body": "- A: Rouché–Capelli: consistent iff $\\text{rank}(A)=\\text{rank}([A\\,b])$.\n- B: homogeneous with $m<n$ ⇒ $\\text{rank}\\le m<n$ ⇒ free variables ⇒ infinitely many solutions.\n- D: $\\text{rank}(A)=n$ ⇒ only $x=0$ solves $Ax=0$."
+          "title": "(C) with an example",
+          "body": "$x_1 + x_2 = 1$ and $x_1 + x_2 = 2$. Here $m = n = 2$ and $b \\ne 0$, but there is no solution at all. So (C) is false."
         },
         {
-          "title": "Counter-example to C",
-          "body": "$A=\\begin{pmatrix}1&1\\\\1&1\\end{pmatrix}$, $b=\\begin{pmatrix}1\\\\2\\end{pmatrix}$: $m=n=2$, $b\\neq0$, but $x_1+x_2$ cannot be both 1 and 2 — no solution. So C is false."
+          "title": "What is missing",
+          "body": "A unique solution also needs that $A$ has full rank."
+        },
+        {
+          "title": "(A)",
+          "body": "This is the general test for a solution. True."
+        },
+        {
+          "title": "(B)",
+          "body": "More unknowns than equations: some can be chosen freely. True."
+        },
+        {
+          "title": "(D)",
+          "body": "Full rank and $b = 0$: only $x = 0$. True."
+        },
+        {
+          "title": "Answer",
+          "body": "Option (C)."
         }
       ],
       "optionAnalysis": [
@@ -538,12 +566,24 @@
       ],
       "steps": [
         {
-          "title": "Check B",
-          "body": "Put $m=\\log n$: $\\sqrt{\\log n}=m^{1/2}$ and $\\log\\log n=\\log m$. Since $\\frac{\\log m}{m^{1/2}}\\to0$, $\\sqrt{\\log n}$ grows **faster**, so $\\sqrt{\\log n}\\neq O(\\log\\log n)$ — B is false."
+          "title": "(A)",
+          "body": "The two sides differ only by a constant factor. True."
         },
         {
-          "title": "Others are true",
-          "body": "A: $100n\\log n=10^4\\cdot\\frac{n\\log n}{100}$ — constant factor. C: $n^x\\le n^y$ for $n\\ge1$ when $x<y$. D: $2^n/n^k\\to\\infty$, so $2^n\\notin O(n^k)$."
+          "title": "(B)",
+          "body": "Let $m = \\log n$. We compare $\\sqrt m$ with $\\log m$. A root grows **faster** than a logarithm, so $\\sqrt{\\log n}$ is not $O(\\log\\log n)$. False."
+        },
+        {
+          "title": "(C)",
+          "body": "A smaller power is always bounded by a larger one. True."
+        },
+        {
+          "title": "(D)",
+          "body": "$2^n$ grows faster than every power of $n$. True."
+        },
+        {
+          "title": "Answer",
+          "body": "Option (B)."
         }
       ],
       "optionAnalysis": [
@@ -1179,12 +1219,16 @@
       ],
       "steps": [
         {
-          "title": "Pass 1",
-          "body": "Scans source, maintains the location counter, enters labels into the symbol table (resolving the addresses of local symbols) and enters literals into the literal table → activities **ii** and **iv**."
+          "title": "First pass",
+          "body": "The source is read once. Labels get their addresses (iv), and constants go into the literal table (ii)."
         },
         {
-          "title": "Pass 2",
-          "body": "With all addresses known, it generates object code and prints the listing (with addresses and code) → activities **i** and **iii**.\n\nSequence (i, ii, iii, iv) = 2, 1, 2, 1."
+          "title": "Second pass",
+          "body": "Now all addresses are known. The code is made (i) and the listing is printed (iii)."
+        },
+        {
+          "title": "Answer",
+          "body": "In the order i, ii, iii, iv: $2, 1, 2, 1$. Option (B)."
         }
       ],
       "optionAnalysis": [
@@ -3009,12 +3053,16 @@
       ],
       "steps": [
         {
-          "title": "Same order deadlocks",
-          "body": "If everyone picks the left fork first (or everyone the right first), all can hold one fork and wait for the next — a cycle, so A and B can deadlock."
+          "title": "All the same way",
+          "body": "If everybody takes the left fork first, each may hold one fork and wait for the next. The waiting forms a circle: deadlock. The same with the right fork. So (A) and (B) fail."
         },
         {
-          "title": "Break the cycle",
-          "body": "If one philosopher picks left-then-right while the others pick right-then-left, two neighbours compete for the same first fork; the circular chain cannot close, so deadlock is impossible."
+          "title": "One is different",
+          "body": "If one philosopher starts with the other fork, two neighbours want the **same** fork first. One of them holds nothing while waiting, and the circle cannot close."
+        },
+        {
+          "title": "Answer",
+          "body": "Option (C)."
         }
       ],
       "answer": {
@@ -4621,11 +4669,19 @@
       "steps": [
         {
           "title": "Parse tree",
-          "body": "Root $E\\to E*E$. Left child $E\\to(E)$ with inside $E\\to E+E$ over $E\\to id(a)$, $E\\to id(b)$; right child $E\\to(E)$ with inside $E\\to E+E$ over $id(c)$, $id(d)$."
+          "body": "The root is $E \\to E * E$. Its left child is $E \\to (E)$ with $a + b$ inside, and its right child is $E \\to (E)$ with $c + d$ inside."
         },
         {
-          "title": "Reductions in order",
-          "body": "1. $a\\to E$: print **a**\n2. $b\\to E$: print **b**\n3. $E+E\\to E$: print **+**\n4. $(E)\\to E$: nothing\n5. $c\\to E$: **c**; 6. $d\\to E$: **d**; 7. $E+E$: **+**; 8. $(E)$: nothing\n9. $E*E\\to E$: print \\*"
+          "title": "When something is printed",
+          "body": "At each reduction, so from the bottom to the top and from left to right."
+        },
+        {
+          "title": "Follow the reductions",
+          "body": "`a`, `b`, then `+` for the left bracket. `c`, `d`, then `+` for the right one. At last `*`. The production with the brackets prints nothing."
+        },
+        {
+          "title": "Answer",
+          "body": "**a b + c d + \\***. This is the postfix form."
         }
       ],
       "answer": {
@@ -4922,12 +4978,20 @@
       ],
       "steps": [
         {
-          "title": "Query (a)",
-          "body": "$(USERS\\bowtie ISSUED)\\bowtie BOOKS$ pairs every issue record with its user and book. Projecting User#, BookTitle and then selecting User# = 6 leaves the titles of books issued to user 6."
+          "title": "How to read such a query",
+          "body": "From the inside to the outside: join, then select, then project."
         },
         {
-          "title": "Query (b)",
-          "body": "$\\sigma_{HomeTown=Delhi}(USERS\\bowtie ISSUED)$ keeps issues made to users from Delhi; joining with BOOKS gives those books, and $\\pi_{AuthorName}$ lists their authors."
+          "title": "(a)",
+          "body": "The joins put each issue together with its user and its book. We keep the user number and the title, and only user $6$. So: **the titles of the books issued to the user with number 6.**"
+        },
+        {
+          "title": "(b)",
+          "body": "First only issues to users from Delhi, then the join with the books, then only the author. So: **the authors of the books issued to users whose home town is Delhi.**"
+        },
+        {
+          "title": "Remark",
+          "body": "The result of (a) also shows the number $6$ next to each title."
         }
       ],
       "answer": {

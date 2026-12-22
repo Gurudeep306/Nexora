@@ -11,12 +11,16 @@
       ],
       "steps": [
         {
-          "title": "Continuity",
-          "body": "For $x\\ne 0$, $|x|$ equals $x$ or $-x$, both continuous. At $0$: $\\lim_{x\\to0^-}(-x)=0=\\lim_{x\\to0^+}x=f(0)$. So $f$ is continuous everywhere — **P is true**."
+          "title": "P",
+          "body": "Left of $0$ the function is $-x$, right of it $x$. At $0$ both meet at the value $0$. So it is continuous: true."
         },
         {
-          "title": "Differentiability at 0",
-          "body": "Left derivative: $\\lim_{h\\to0^-}\\frac{|h|-0}{h}=\\frac{-h}{h}=-1$.\n\nRight derivative: $\\lim_{h\\to0^+}\\frac{|h|}{h}=1$.\n\n$-1\\ne 1$, so $f'(0)$ does not exist — **Q is false**."
+          "title": "Q",
+          "body": "Left of $0$ the slope is $-1$, right of it $+1$. At $0$ there is a corner and no slope. False."
+        },
+        {
+          "title": "Answer",
+          "body": "Option (A). Continuous does not mean differentiable."
         }
       ],
       "answer": {
@@ -390,12 +394,24 @@
       ],
       "steps": [
         {
-          "title": "Decidable ones",
-          "body": "CFG membership: CYK algorithm decides $w\\in L(G)$ in $O(n^3)$. FSA finiteness: $L$ is infinite iff the trimmed DFA has a cycle reachable from start and co-reachable to a final state. FSA equivalence: minimise both DFAs and compare (or test emptiness of the symmetric difference)."
+          "title": "(A)",
+          "body": "The CYK algorithm tests whether a word belongs to a context-free grammar. Decidable."
         },
         {
-          "title": "Undecidable one",
-          "body": "Whether a CFG is ambiguous is undecidable — it reduces from Post's Correspondence Problem."
+          "title": "(C)",
+          "body": "Look for a loop on a way from the start to a final state. Decidable."
+        },
+        {
+          "title": "(D)",
+          "body": "Make both automata minimal and compare them. Decidable."
+        },
+        {
+          "title": "(B)",
+          "body": "No algorithm can tell for **every** grammar whether it is ambiguous. This is proved with Post's correspondence problem."
+        },
+        {
+          "title": "Answer",
+          "body": "Option (B)."
         }
       ],
       "answer": {
@@ -441,12 +457,24 @@
       ],
       "steps": [
         {
-          "title": "Counterexamples",
-          "body": "(A) $\\Sigma^*$ is regular but its subset $\\{a^nb^n\\}$ is not.\n\n(C) $L$ non-regular and $\\bar L$ non-regular, yet $L\\cup\\bar L=\\Sigma^*$ is regular.\n\n(D) $\\{a^nb^n\\}=\\bigcup_{n\\ge0}\\{a^nb^n\\}$ is an infinite union of finite (one-string) sets but is not regular."
+          "title": "(A)",
+          "body": "$\\Sigma^*$ is regular, but its subset $\\{a^n b^n\\}$ is not. False."
         },
         {
-          "title": "Why B holds",
-          "body": "A finite subset of any set is a finite language; a finite language is a finite union of single strings, each regular, so it is regular."
+          "title": "(C)",
+          "body": "A non-regular language and its complement together give $\\Sigma^*$, which is regular. False."
+        },
+        {
+          "title": "(D)",
+          "body": "$\\{ab\\}, \\{aabb\\}, \\{aaabbb\\}, \\dots$ are all finite, but their union is not regular. False."
+        },
+        {
+          "title": "(B)",
+          "body": "Every finite language is regular, wherever its words come from. True."
+        },
+        {
+          "title": "Answer",
+          "body": "Option (B)."
         }
       ],
       "answer": {
@@ -988,12 +1016,20 @@
       ],
       "steps": [
         {
-          "title": "Matches",
-          "body": "**Gang scheduling** runs all threads of a parallel job simultaneously on different CPUs → thread scheduling (3).\n\n**Rate monotonic** gives static priorities by period for periodic tasks → real-time scheduling (2).\n\n**Fair share** guarantees each user/group a fixed CPU fraction → guaranteed scheduling (1)."
+          "title": "P. Gang scheduling",
+          "body": "Threads that work together run at the same time on several processors: thread scheduling, 3."
         },
         {
-          "title": "Result",
-          "body": "Collecting the pairs: P-3, Q-2, R-1, which is option A."
+          "title": "Q. Rate monotonic",
+          "body": "Tasks that come more often have higher priority: real-time scheduling, 2."
+        },
+        {
+          "title": "R. Fair share",
+          "body": "Each user gets a promised part of the CPU: guaranteed scheduling, 1."
+        },
+        {
+          "title": "Answer",
+          "body": "P–3, Q–2, R–1: option (A)."
         }
       ],
       "answer": {
@@ -1453,12 +1489,24 @@
       ],
       "steps": [
         {
-          "title": "Eigenvectors of the block matrix",
-          "body": "If $Av=\\lambda v$:\n$$M\\begin{bmatrix}v\\\\v\\end{bmatrix}=\\begin{bmatrix}Av+v\\\\v+Av\\end{bmatrix}=(\\lambda+1)\\begin{bmatrix}v\\\\v\\end{bmatrix},\\quad M\\begin{bmatrix}v\\\\-v\\end{bmatrix}=(\\lambda-1)\\begin{bmatrix}v\\\\-v\\end{bmatrix}.$$"
+          "title": "Idea",
+          "body": "Build the eigenvectors of the big matrix from an eigenvector $v$ of $A$ with $Av = \\lambda v$."
         },
         {
-          "title": "All 8 eigenvalues",
-          "body": "$\\lambda\\in\\{-5,-2,1,4\\}$ gives $\\lambda+1\\in\\{-4,-1,2,5\\}$ and $\\lambda-1\\in\\{-6,-3,0,3\\}$.\n\nOnly $2$ appears among the options."
+          "title": "Two copies",
+          "body": "For $\\begin{bmatrix}v\\\\v\\end{bmatrix}$ each half becomes $Av + v = (\\lambda + 1)v$. So $\\lambda + 1$ is an eigenvalue."
+        },
+        {
+          "title": "With a minus sign",
+          "body": "For $\\begin{bmatrix}v\\\\-v\\end{bmatrix}$ we get $\\lambda - 1$ in the same way."
+        },
+        {
+          "title": "All eight",
+          "body": "$\\lambda + 1$: $-4, -1, 2, 5$. $\\lambda - 1$: $-6, -3, 0, 3$."
+        },
+        {
+          "title": "Answer",
+          "body": "Only $2$ is among the options: option (C)."
         }
       ],
       "answer": {
@@ -1716,11 +1764,19 @@
       "steps": [
         {
           "title": "Not regular",
-          "body": "Pumping lemma on $0^p21^p$: pumping a block of 0s changes their count but not the number of 1s, so the string leaves L."
+          "body": "The number of $1$s must be the same as the number of $0$s, which can be as large as we like. A finite automaton cannot count that."
         },
         {
-          "title": "Deterministic CFL",
-          "body": "DPDA: push for each 0; on reading 2 switch to pop mode; pop one 0 per 1; accept when the stack is back to the bottom marker at end of input. Every move is deterministic. Every DCFL is a CFL, hence decidable (recursive)."
+          "title": "Deterministic pushdown automaton",
+          "body": "Push for every $0$. The symbol $2$ marks the middle. Then pop for every $1$. No guessing is needed."
+        },
+        {
+          "title": "Recursive",
+          "body": "Every context-free language is."
+        },
+        {
+          "title": "Answer",
+          "body": "Option (B)."
         }
       ],
       "answer": {
@@ -2873,12 +2929,20 @@
       ],
       "steps": [
         {
-          "title": "Halving argument",
-          "body": "For $n\\ge m$: $n\\bmod m<n/2$ (if $m\\le n/2$ the remainder is $<m\\le n/2$; otherwise it is $n-m<n/2$). Over two calls the first argument at least halves, so there are $O(\\log_2 n)$ calls."
+          "title": "How fast do the numbers shrink?",
+          "body": "The remainder of $n$ divided by $m$ is always less than $\\frac n2$. So after two calls the first number is at most half as large."
         },
         {
-          "title": "Tight worst case",
-          "body": "For consecutive Fibonacci numbers $(F_{k+1},F_k)$ each step only drops one index, giving $k-1=\\Theta(\\log_\\phi n)=\\Theta(\\log_2 n)$ calls. Hence $\\Theta(\\log_2 n)$."
+          "title": "Upper bound",
+          "body": "The numbers can be halved only about $\\log_2 n$ times: $O(\\log n)$ calls."
+        },
+        {
+          "title": "Worst case",
+          "body": "Two neighbouring Fibonacci numbers go down by only one index at each call. They need about $\\log n$ calls."
+        },
+        {
+          "title": "Answer",
+          "body": "$\\Theta(\\log_2 n)$, option (A)."
         }
       ],
       "answer": {
@@ -3328,12 +3392,20 @@
       ],
       "steps": [
         {
-          "title": "Worst case",
-          "body": "If $n$ is prime, no $i$ divides $n$, so $i$ runs from $2$ to $\\lfloor\\sqrt n\\rfloor$: $T(n)=\\lfloor\\sqrt n\\rfloor-1$. So $T(n)=O(\\sqrt n)$ for all $n$."
+          "title": "Upper bound",
+          "body": "The loop ends at $\\sqrt n$ at the latest. If $n$ is prime, it really goes that far. So $T(n) = O(\\sqrt n)$."
         },
         {
-          "title": "Best case",
-          "body": "If $n$ is even (e.g. $n=1000$), $n\\,\\%\\,2=0$ at $i=2$ and the function returns after **1** iteration. So $T(n)$ is not $\\Omega(\\sqrt n)$; the only lower bound valid for all $n$ is $\\Omega(1)$."
+          "title": "Lower bound",
+          "body": "It must hold for **all** $n$. If $n$ is even, the loop stops in the first round. So only $\\Omega(1)$ is possible."
+        },
+        {
+          "title": "Answer",
+          "body": "Option (B)."
+        },
+        {
+          "title": "Common mistake",
+          "body": "$\\Omega$ is not the worst case. (A) and (C) would need about $\\sqrt n$ rounds for every large $n$."
         }
       ],
       "answer": {
@@ -4046,12 +4118,16 @@
       ],
       "steps": [
         {
-          "title": "Convert to implication",
-          "body": "$\\neg A\\vee\\neg B\\vee C\\equiv (A\\wedge B)\\Rightarrow C$, so the condition is\n$$\\forall x\\,[\\,(employee(x)\\wedge x.supervisorName=e.name)\\Rightarrow x.sex=\\text{\"male\"}\\,].$$"
+          "title": "Read the \"or\" as \"if ... then\"",
+          "body": "\"Not an employee, or the supervisor is not e, or male\" means: **if** $x$ is an employee and $e$ is the supervisor of $x$, **then** $x$ is male."
         },
         {
-          "title": "Interpret",
-          "body": "Every immediate subordinate of $e$ is male, i.e. $e$ has **no immediate female subordinate**. (Employees with no subordinates at all also qualify, vacuously.)"
+          "title": "For all x",
+          "body": "Every direct subordinate of $e$ is male. So $e$ has no female one."
+        },
+        {
+          "title": "Answer",
+          "body": "No immediate female subordinates: option (C). Employees without any subordinates are included too."
         }
       ],
       "answer": {
@@ -4094,12 +4170,20 @@
       ],
       "steps": [
         {
-          "title": "What Q1 computes",
-          "body": "`NOT EXISTS (… s.department = \"5\" and s.salary >= e.salary)` ⇔ for every dept-5 employee $s$, $s.salary<e.salary$ ⇔ $e.salary>\\max(\\text{dept 5})$. Exactly the requirement."
+          "title": "What we want",
+          "body": "The salary must be higher than **all** salaries in department 5."
         },
         {
-          "title": "What Q2 computes",
-          "body": "`e.salary > ANY (dept-5 salaries)` ⇔ $e.salary>\\min(\\text{dept 5})$. With dept-5 salaries $\\{10,20\\}$, an employee earning $15$ is returned by Q2 although $15<20$. So Q2 is wrong (it would need `> ALL`)."
+          "title": "Q1",
+          "body": "\"There is no employee of department 5 who earns as much or more.\" This is exactly what we want."
+        },
+        {
+          "title": "Q2",
+          "body": "`> ANY` means higher than **at least one** of them. Suppose department 5 has the salaries $10$ and $20$. Then somebody with $15$ is found, but should not be. It would need `> ALL`."
+        },
+        {
+          "title": "Answer",
+          "body": "Option (A). The word \"anyone\" in the question means \"everyone\" here."
         }
       ],
       "answer": {

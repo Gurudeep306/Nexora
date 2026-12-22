@@ -527,11 +527,19 @@
       "steps": [
         {
           "title": "Commutative",
-          "body": "$x \\oplus y = x^2 + y^2 = y^2 + x^2 = y \\oplus x$ for all integers, so $\\oplus$ is commutative."
+          "body": "$x^2 + y^2 = y^2 + x^2$. Yes."
         },
         {
-          "title": "Associative?",
-          "body": "$(x \\oplus y) \\oplus z = (x^2+y^2)^2 + z^2$ while $x \\oplus (y \\oplus z) = x^2 + (y^2+z^2)^2$.\n\nTake $x=1, y=0, z=0$: left $= (1+0)^2 + 0 = 1$; right $= 1 + (0+0)^2 = 1$ — equal, so try $x=1,y=1,z=0$: left $= (1+1)^2 + 0 = 4$; right $= 1 + (1+0)^2 = 2$. Since $4 \\ne 2$, $\\oplus$ is not associative."
+          "title": "Associative: test it",
+          "body": "Take $x = 1$, $y = 1$, $z = 0$. $(1 \\oplus 1) \\oplus 0 = 2 \\oplus 0 = 4$. $1 \\oplus (1 \\oplus 0) = 1 \\oplus 1 = 2$. Different, so no."
+        },
+        {
+          "title": "Answer",
+          "body": "Option (A)."
+        },
+        {
+          "title": "Remark",
+          "body": "One test that agrees proves nothing: $x = 1$, $y = z = 0$ gives $1$ on both sides."
         }
       ],
       "answer": {
@@ -1151,12 +1159,24 @@
       ],
       "steps": [
         {
-          "title": "Match",
-          "body": "| Domain | Technology |\n|---|---|\n| P Service oriented computing | 3 Publish-find-bind (service registry model) |\n| Q Heterogeneous communicating systems | 1 Interoperability |\n| R Information representation | 4 XML |\n| S Process description | 2 BPMN (Business Process Model and Notation) |"
+          "title": "Service oriented computing",
+          "body": "A service is published, found and then used (bound): P–3."
         },
         {
-          "title": "Option",
-          "body": "P-3, Q-1, R-4, S-2 is option C."
+          "title": "Heterogeneous communicating systems",
+          "body": "Different systems must understand each other: interoperability, Q–1."
+        },
+        {
+          "title": "Information representation",
+          "body": "XML describes data as text: R–4."
+        },
+        {
+          "title": "Process description",
+          "body": "BPMN is a notation for business processes: S–2."
+        },
+        {
+          "title": "Answer",
+          "body": "Option (C)."
         }
       ],
       "answer": {
@@ -1487,12 +1507,24 @@
       ],
       "steps": [
         {
-          "title": "Check each",
-          "body": "1. True — every NTM can be simulated by a DTM (breadth-first over computation branches).\n2. **False** — RE languages are not closed under complement (e.g. $L_{TM}$ is RE, its complement is not).\n3. True — decidable languages are closed under intersection and complement.\n4. True — RE languages are closed under union (dovetail) and intersection (run both)."
+          "title": "1",
+          "body": "A deterministic machine can try all choices of the other one step by step. True."
+        },
+        {
+          "title": "2",
+          "body": "Recognizable languages are closed under union, but **not** under complement. The complement of the halting problem is an example. False."
+        },
+        {
+          "title": "3",
+          "body": "For decidable languages we always get an answer, so we can exchange yes and no, or ask two machines. True."
+        },
+        {
+          "title": "4",
+          "body": "Run both machines side by side (union) or one after the other (intersection). True."
         },
         {
           "title": "Answer",
-          "body": "Only statement 2 is false."
+          "body": "Only 2 is false: option (C)."
         }
       ],
       "answer": {
@@ -2109,12 +2141,20 @@
       ],
       "steps": [
         {
-          "title": "Read the micro-ops",
-          "body": "- $MBR\\leftarrow PC$: copy the return address into the buffer.\n- $MAR\\leftarrow X$: X is a save location (e.g. stack top).\n- $PC\\leftarrow Y$: Y is the service-routine address.\n- $Memory\\leftarrow MBR$: store the old PC at X."
+          "title": "Follow the steps",
+          "body": "The PC is put into MBR. MAR gets an address X. The PC gets a new address Y. The old PC is written to memory at X."
         },
         {
-          "title": "Match",
-          "body": "Saving the return address and jumping to a fixed handler address is the interrupt cycle, i.e. initiation of interrupt service."
+          "title": "In words",
+          "body": "The return address is saved, and the program goes on at a fixed other place."
+        },
+        {
+          "title": "Compare",
+          "body": "This is how an interrupt begins. A fetch would **read** memory, and a branch would not save the old PC."
+        },
+        {
+          "title": "Answer",
+          "body": "Option (D)."
         }
       ],
       "answer": {
@@ -2326,12 +2366,24 @@
       ],
       "steps": [
         {
-          "title": "L1 is regular",
-          "body": "$L_1=L(0^*1^*0^*)$, so $\\overline{L_1}$ is regular (closure under complement). D says \"not regular\" — FALSE."
+          "title": "L1",
+          "body": "$0^* 1^* 0^*$ is a regular expression. So $L_1$ is regular, and its complement is too. (D) says \"not regular\" and is **false**."
         },
         {
-          "title": "Check A, B, C",
-          "body": "- A: $L_2$ is CFL — a PDA pushes the leading 0s and compares with the trailing 0s, accepting when the counts differ.\n- B: $L_1\\cap L_2=L_2$ (since $L_2\\subseteq L_1$), CFL.\n- C: $L_2$ is CFL hence decidable, and recursive languages are closed under complement."
+          "title": "(A)",
+          "body": "Push the first zeros, pass over the ones, compare with the last zeros. Context-free: true."
+        },
+        {
+          "title": "(B)",
+          "body": "$L_2$ is a part of $L_1$, so the intersection is $L_2$ itself: true."
+        },
+        {
+          "title": "(C)",
+          "body": "A context-free language is recursive, and so is its complement: true."
+        },
+        {
+          "title": "Answer",
+          "body": "Option (D)."
         }
       ],
       "answer": {
@@ -2956,12 +3008,24 @@
       ],
       "steps": [
         {
-          "title": "1 and 4 decidable",
-          "body": "1: mark generating variables; $L(G)=\\emptyset$ iff S is not generating. 4: convert the NFA to a DFA (subset construction) and compare minimal DFAs."
+          "title": "1. Is the language of a grammar empty?",
+          "body": "Mark all variables that can produce a word. If the start symbol is not marked, the language is empty. Decidable."
         },
         {
-          "title": "2 and 3 undecidable",
-          "body": "2: \"Is $L(G)=\\Sigma^*$?\" for CFGs is a classic undecidable problem (reduction from PCP / TM computation histories). 3: regularity is a non-trivial property of r.e. languages, undecidable by Rice's theorem."
+          "title": "2. Does a grammar make all words?",
+          "body": "A well-known undecidable question."
+        },
+        {
+          "title": "3. Is the language of a Turing machine regular?",
+          "body": "This is a property of the **language**, and some languages have it and others do not. By Rice's theorem it is undecidable."
+        },
+        {
+          "title": "4. DFA and NFA equal?",
+          "body": "Change the NFA into a DFA and compare the smallest DFAs. Decidable."
+        },
+        {
+          "title": "Answer",
+          "body": "2 and 3: option (D)."
         }
       ],
       "answer": {

@@ -132,12 +132,20 @@
       ],
       "steps": [
         {
-          "title": "Definition",
-          "body": "In a **vectored** interrupt the interrupting device supplies an interrupt vector (an address, or an index into a vector table), so the CPU knows which service routine to run without polling."
+          "title": "The question for the processor",
+          "body": "An interrupt has come. Where is the right service routine?"
         },
         {
-          "title": "Compare",
-          "body": "A branch to one fixed memory location for every source is a **non-vectored** interrupt — the CPU then has to poll to find the source."
+          "title": "Vectored",
+          "body": "The **device** itself gives the information, an address or a number for a table. So the processor knows at once where to go."
+        },
+        {
+          "title": "Non-vectored",
+          "body": "The processor always goes to the same fixed place and must then find out which device it was. That is (A)."
+        },
+        {
+          "title": "Answer",
+          "body": "Option (B)."
         }
       ],
       "answer": {
@@ -346,12 +354,20 @@
       ],
       "steps": [
         {
-          "title": "Why page any table",
-          "body": "A table must sit in memory. If it is larger than one page/frame, it cannot be placed contiguously in a single frame, so it is split over pages — and then a page table is needed to find those pages."
+          "title": "Why does anything get a page table?",
+          "body": "Because it is larger than one page. Then it lies in several frames, and a table must say where the parts are."
         },
         {
-          "title": "Apply",
-          "body": "So the segment table needs its own page table exactly when it is too large to fit in one page (as in MULTICS, where segment tables can be huge)."
+          "title": "The segment table",
+          "body": "It has one entry for each segment. With many segments it does not fit in one page, so it is paged itself."
+        },
+        {
+          "title": "The others",
+          "body": "(B) and (C) are true for the scheme, but they explain the page tables of the **segments**, not one for the segment table."
+        },
+        {
+          "title": "Answer",
+          "body": "Option (A)."
         }
       ],
       "answer": {
@@ -724,12 +740,20 @@
       ],
       "steps": [
         {
-          "title": "What a linker needs",
-          "body": "The object code itself, relocation information (which address fields to adjust), and the symbol table of externally visible definitions and external references, so modules can be joined."
+          "title": "What the linker does",
+          "body": "It puts several modules together and gives them their final places."
+        },
+        {
+          "title": "What it needs",
+          "body": "The code (A), the marks which places must be adjusted (B), and the names that other modules use (C)."
         },
         {
           "title": "What it does not need",
-          "body": "Internal symbols are addressed relative to the module start; absolute addresses are only fixed after the linker/loader places the module, so they are not part of the object module."
+          "body": "The final addresses inside the module. They are not even known before linking. The compiler can only count from the beginning of the module."
+        },
+        {
+          "title": "Answer",
+          "body": "Option (D)."
         }
       ],
       "answer": {
@@ -2337,12 +2361,24 @@
       ],
       "steps": [
         {
-          "title": "Group axioms",
-          "body": "Closure: $\\det(AB) = \\det A \\det B \\ne 0$. Associativity: matrix multiplication is associative. Identity: $I$ is nonsingular. Inverse: $A^{-1}$ exists and is nonsingular. So $\\langle A, *\\rangle$ is a group."
+          "title": "Closed",
+          "body": "$\\det(AB) = \\det A \\cdot \\det B$ is not $0$. So the product is nonsingular too."
         },
         {
-          "title": "Not abelian",
-          "body": "$\\begin{bmatrix}1&1\\\\0&1\\end{bmatrix}\\begin{bmatrix}1&0\\\\1&1\\end{bmatrix} = \\begin{bmatrix}2&1\\\\1&1\\end{bmatrix}$ but the reverse product is $\\begin{bmatrix}1&1\\\\1&2\\end{bmatrix}$."
+          "title": "Associative, identity",
+          "body": "Matrix multiplication is associative, and $I$ is nonsingular."
+        },
+        {
+          "title": "Inverse",
+          "body": "Every nonsingular matrix has one. So it is a group."
+        },
+        {
+          "title": "Abelian?",
+          "body": "$\\begin{bmatrix}1&1\\\\0&1\\end{bmatrix}\\begin{bmatrix}1&0\\\\1&1\\end{bmatrix} = \\begin{bmatrix}2&1\\\\1&1\\end{bmatrix}$, but the other way round it is $\\begin{bmatrix}1&1\\\\1&2\\end{bmatrix}$. No."
+        },
+        {
+          "title": "Answer",
+          "body": "Option (D)."
         }
       ],
       "answer": {
@@ -3063,12 +3099,16 @@
       ],
       "steps": [
         {
-          "title": "Outcomes from part (a)",
-          "body": "**First Fit** places J4, J5 and J6; memory ends 100% used.\n\n**Best Fit** places J4 and J5 but J6 (80k) fails, although 80k is free in total — it is split into 50k + 30k holes."
+          "title": "Result of part (a)",
+          "body": "First Fit can place all jobs. Best Fit places job 4 and job 5, but not job 6."
         },
         {
-          "title": "Verdict",
-          "body": "For this sequence **First Fit** performs better. Best Fit's tight placement of J4 into the 150k hole left the 200k hole for J5, which created two unusable fragments."
+          "title": "Why Best Fit fails",
+          "body": "It put job 4 in the $150$k hole and left $30$k there. Job 5 then went into the $200$k hole and left $50$k. Together $80$k are free, but in two pieces."
+        },
+        {
+          "title": "Answer",
+          "body": "**First Fit** performs better for this sequence. (With other sequences it can be the other way round.)"
         }
       ],
       "answer": {

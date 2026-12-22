@@ -504,12 +504,20 @@
       ],
       "steps": [
         {
-          "title": "Not context-free",
-          "body": "Unary CFLs are regular (Parikh), and the gaps between primes are unbounded, so no DFA works. Directly: pump $a^p$ ($p$ prime $>n$) to $a^{p+i k}$ with $1\\le k\\le n$; taking $i=p$ gives length $p(1+k)$, composite."
+          "title": "Not regular",
+          "body": "The gaps between primes get larger and larger, without a repeating pattern. With only one symbol a finite automaton can accept only patterns that repeat."
         },
         {
-          "title": "Accepted by a TM",
-          "body": "A TM can check primality of the input length by trial division and always halts, so the language is recursive."
+          "title": "Not context-free",
+          "body": "Over a single symbol every context-free language is regular. So it is not context-free either."
+        },
+        {
+          "title": "Turing machine",
+          "body": "It can count the length and test all possible divisors. So it accepts the language."
+        },
+        {
+          "title": "Answer",
+          "body": "Option (D)."
         }
       ],
       "answer": {
@@ -607,12 +615,20 @@
       ],
       "steps": [
         {
-          "title": "Definition",
-          "body": "Handle of a right-sentential form $\\gamma$: a production $A\\to\\beta$ **and** a position in $\\gamma$ where $\\beta$ occurs, such that replacing $\\beta$ by $A$ gives the previous right-sentential form in a rightmost derivation."
+          "title": "What a bottom-up parser looks for",
+          "body": "In each step it replaces the right side of a production by its left side. It must choose the right one at the right place."
         },
         {
-          "title": "Match",
-          "body": "Option D states exactly this: the production used for reduction in the **next** step plus where its RHS is found."
+          "title": "The handle",
+          "body": "It is this production for the **next** step, together with the place where its right side stands in the sentential form."
+        },
+        {
+          "title": "Answer",
+          "body": "Option (D)."
+        },
+        {
+          "title": "The others",
+          "body": "(A) speaks of shifting, (B) names only a non-terminal, and (C) speaks of some later step."
         }
       ],
       "answer": {
@@ -2696,12 +2712,24 @@
       ],
       "steps": [
         {
-          "title": "Unary vs binary",
-          "body": "In unary, $W$ takes $W$ symbols, so $O(nW)$ is polynomial in the input length — (A) true. In binary, $W$ takes $b = \\log_2 W$ bits, and $O(nW) = O(n\\cdot2^{b})$ is exponential in the input length — (B) false."
+          "title": "What polynomial time means",
+          "body": "It is measured by the **length** of the input, not by the size of the numbers in it."
         },
         {
-          "title": "Complexity class",
-          "body": "A subset is a certificate checkable in polynomial time ⇒ subset-sum $\\in$ NP (C true). It is a classic NP-complete problem, hence NP-hard (D true)."
+          "title": "W in unary",
+          "body": "The number $W$ is written with $W$ signs. $O(nW)$ is polynomial in this length. (A) is true."
+        },
+        {
+          "title": "W in binary",
+          "body": "It needs only $b = \\log_2 W$ bits. $O(nW) = O(n \\cdot 2^b)$ is exponential in this length. (B) is false."
+        },
+        {
+          "title": "(C) and (D)",
+          "body": "A given subset is checked quickly by adding, so the problem is in NP. It is NP-complete, so also NP-hard. Both true."
+        },
+        {
+          "title": "Answer",
+          "body": "Option (B). Such an algorithm is called pseudo-polynomial."
         }
       ],
       "answer": {
@@ -3156,12 +3184,16 @@
       ],
       "steps": [
         {
-          "title": "True statements",
-          "body": "(A) subset construction converts any NFA to a DFA. (B) a deterministic TM simulates an NTM by breadth-first search of its computation tree. (C) every regular language is context-free (right-linear grammar)."
+          "title": "(A), (B), (C)",
+          "body": "NFA to DFA by subsets, nondeterministic to deterministic Turing machine by trying all choices, regular inside context-free. All true."
         },
         {
-          "title": "The false one",
-          "body": "$\\Sigma^*$ is r.e. (even regular). Its subset $L_u=\\{\\langle M,w\\rangle : M \\text{ accepts } w\\}$ (or the halting set) is **not** recursive. So \"every subset of an r.e. set is recursive\" is false."
+          "title": "(D)",
+          "body": "$\\Sigma^*$ is recursively enumerable, and **every** language is a subset of it, also the halting problem, which is not recursive. False."
+        },
+        {
+          "title": "Answer",
+          "body": "Option (D). A property of a set does not pass on to its subsets."
         }
       ],
       "answer": {
@@ -3370,12 +3402,24 @@
       ],
       "steps": [
         {
-          "title": "E and F",
-          "body": "E: a declaration string $w$ must reappear later as a use — $\\{wcw\\}$ ⇒ **R**. F: number of formal parameters ($n$) and of actual parameters must agree, with interleaved counts — $\\{a^nb^mc^nd^m\\}$ ⇒ **P**."
+          "title": "E. Declared before use",
+          "body": "The same name must appear twice, with something between: $wcw$, R."
         },
         {
-          "title": "G and H",
-          "body": "G: $X\\to XbX\\mid XcX\\mid dXf\\mid g$ — binary operators $b,c$, matched brackets $d\\dots f$, operand $g$ ⇒ **Q**. H: $X\\to bXb\\mid cXc\\mid\\epsilon$ generates even palindromes ⇒ **S**."
+          "title": "F. Number of parameters",
+          "body": "Two numbers at the declaration must agree with two numbers later at the use: $a^n b^m c^n d^m$, P."
+        },
+        {
+          "title": "G. Arithmetic expressions",
+          "body": "$d$ and $f$ are the brackets, $b$ and $c$ the operators, $g$ an operand: Q."
+        },
+        {
+          "title": "H. Palindromes",
+          "body": "$X \\to bXb \\mid cXc \\mid \\varepsilon$ grows equally at both ends: S."
+        },
+        {
+          "title": "Answer",
+          "body": "Option (C)."
         }
       ],
       "answer": {
@@ -3809,12 +3853,16 @@
       ],
       "steps": [
         {
-          "title": "What listen() does",
-          "body": "`listen()` marks the socket passive and creates the pending-connection queue. Incoming SYNs are answered with SYN-ACK by the kernel, independent of whether the process is scheduled."
+          "title": "What listen does",
+          "body": "From now on the operating system itself accepts connection requests for this port and puts them in a queue."
         },
         {
-          "title": "Client side",
-          "body": "The client's `connect()` sends SYN, receives SYN-ACK, sends ACK and returns 0 — the connection sits in the server's accept queue until `accept()` is called."
+          "title": "What the client does",
+          "body": "`connect` runs the three-way handshake with the operating system of the server. The process S need not do anything."
+        },
+        {
+          "title": "Answer",
+          "body": "`connect` returns successfully: option (A). `accept` later only takes the finished connection from the queue."
         }
       ],
       "answer": {
@@ -4244,12 +4292,20 @@
       ],
       "steps": [
         {
-          "title": "Prevention vs avoidance",
-          "body": "Prevention denies one necessary condition (e.g. ordering resources, no hold-and-wait) and never computes safe states. Avoidance grants a request only if the resulting state is safe, which needs each process's maximum demand in advance."
+          "title": "Prevention",
+          "body": "Fixed rules make one of the four conditions impossible. Requests that break a rule are refused, even if the state would be safe."
         },
         {
-          "title": "Check the statements",
-          "body": "A attributes safe-state granting to prevention — not true. B, C, D are true: avoidance grants safe requests, is less restrictive, and needs a-priori maximum claims."
+          "title": "Avoidance",
+          "body": "At each request it is tested whether the state stays safe. For this the maximum need must be known."
+        },
+        {
+          "title": "Compare",
+          "body": "(A) says that prevention always grants a request when the state is safe. This is **not true**. (B), (C) and (D) are right."
+        },
+        {
+          "title": "Answer",
+          "body": "Option (A)."
         }
       ],
       "answer": {

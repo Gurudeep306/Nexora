@@ -122,12 +122,20 @@
       ],
       "steps": [
         {
-          "title": "Classify each paradigm",
-          "body": "Logic languages (Prolog) are based on first-order logic and Horn clauses; functional languages (Haskell, ML, Lisp) are based on $\\lambda$-calculus. Both avoid explicit control flow and mutable state."
+          "title": "Functional languages",
+          "body": "They build on the $\\lambda$-calculus. So (B) fits only them."
         },
         {
-          "title": "Common property",
-          "body": "Specifying the result rather than the step-by-step procedure is exactly the definition of **declarative** programming, so this is what they share."
+          "title": "Logic languages",
+          "body": "They build on Horn clauses, as in Prolog. So (D) fits only them."
+        },
+        {
+          "title": "What both share",
+          "body": "The program says **what** is wanted, not step by step how to get it. This is called declarative."
+        },
+        {
+          "title": "Answer",
+          "body": "Option (C). (A) is the opposite."
         }
       ],
       "answer": {
@@ -1087,12 +1095,16 @@
       ],
       "steps": [
         {
-          "title": "Multiple devices",
-          "body": "All devices wire-OR onto the one INTR line. The INTA (grant) line is daisy-chained: the highest-priority requesting device keeps the grant, others pass it on. So multiple interrupting devices are possible."
+          "title": "Several devices with one line",
+          "body": "All devices use the same request line. The grant line goes from one device to the next (daisy chain). The first one that has asked keeps the grant."
         },
         {
-          "title": "Vectored",
-          "body": "The device that captures the grant places its interrupt vector (or ID) on the data bus, so the CPU can jump to the right handler: vectored interrupts are possible too."
+          "title": "Vectored interrupts",
+          "body": "The device that has the grant puts its number on the data bus. The CPU uses it to find the right routine."
+        },
+        {
+          "title": "Answer",
+          "body": "Both are possible: option (C)."
         }
       ],
       "answer": {
@@ -1138,12 +1150,20 @@
       ],
       "steps": [
         {
-          "title": "No privileged instruction",
-          "body": "There is no special I/O instruction to mark as privileged; I/O is done with loads/stores to device addresses."
+          "title": "The usual protection",
+          "body": "I/O instructions are privileged. With memory mapped I/O there are none: a device is used with a normal load or store."
         },
         {
-          "title": "How protection happens",
-          "body": "The OS sets up page tables / segment limits so that user processes have no mapping for the I/O address range; only kernel routines can access it. Thus protection is ensured by operating-system routines (using the memory-management hardware)."
+          "title": "What now?",
+          "body": "The addresses of the devices must be kept away from user programs. The operating system does this: it sets up the memory protection so that only its own routines reach them."
+        },
+        {
+          "title": "Answer",
+          "body": "Option (A)."
+        },
+        {
+          "title": "Remark",
+          "body": "The hardware checks each address, but the operating system decides what is allowed."
         }
       ],
       "answer": {
@@ -1240,12 +1260,20 @@
       ],
       "steps": [
         {
-          "title": "What limits performance",
-          "body": "In a virtual-memory system, a page fault costs a disk access (milliseconds), versus nanoseconds for a RAM access, so the fault rate dominates effective access time."
+          "title": "What is slow",
+          "body": "A page fault. The page must be read from the disk, which takes milliseconds."
         },
         {
-          "title": "Effect of more frames",
-          "body": "Physical frames increase, so more pages stay resident and the page-fault rate falls. Each avoided fault saves milliseconds of disk I/O — this is the main performance gain."
+          "title": "What more RAM does",
+          "body": "More pages fit in memory at the same time, so there are fewer page faults."
+        },
+        {
+          "title": "The others",
+          "body": "Virtual memory does not depend on the RAM. Larger RAMs are not faster. Segmentation faults are errors in a program."
+        },
+        {
+          "title": "Answer",
+          "body": "Option (C)."
         }
       ],
       "answer": {
@@ -1451,12 +1479,20 @@
       ],
       "steps": [
         {
-          "title": "Problem with cycles",
-          "body": "A broadcast or unknown-destination frame is forwarded on every port; in a cyclic topology copies come back and are forwarded again (broadcast storm), and address-learning tables oscillate."
+          "title": "The danger",
+          "body": "Several paths between two LANs form a circle. A frame that is sent out on all ports comes back and is sent out again, without end."
         },
         {
-          "title": "What the spanning tree does",
-          "body": "Bridges elect a root and keep only the ports on a spanning tree of the LAN graph active. A tree has exactly one path between any two LANs, so loops are impossible."
+          "title": "What the tree does",
+          "body": "The bridges switch off some ports until exactly one path is left between any two LANs. There are no circles any more."
+        },
+        {
+          "title": "The others",
+          "body": "The paths are not always the shortest ones. A second bridge helps with failures, but this is not the reason for the **tree**."
+        },
+        {
+          "title": "Answer",
+          "body": "Option (B)."
         }
       ],
       "answer": {
@@ -1611,12 +1647,24 @@
       ],
       "steps": [
         {
-          "title": "Counter-example for BCNF",
-          "body": "$R(A,B,C)$ with $AB \\to C$, $C \\to B$. Key $AB$ (also $AC$). $C \\to B$ violates BCNF ($C$ not a superkey). Any BCNF decomposition splits off $(C,B)$ and $(A,C)$, which loses $AB \\to C$. So (C) is false."
+          "title": "(A)",
+          "body": "BCNF allows less than 3NF. True."
         },
         {
-          "title": "Check the rest",
-          "body": "BCNF $\\subset$ 3NF (stricter) — true. 3NF synthesis is lossless and dependency-preserving — true. Any two-attribute relation is in BCNF (every non-trivial FD has a key on the left) — true."
+          "title": "(B)",
+          "body": "The synthesis algorithm for 3NF always gives both. True."
+        },
+        {
+          "title": "(D)",
+          "body": "With only two attributes the left side of each nontrivial dependency is a key. True."
+        },
+        {
+          "title": "(C)",
+          "body": "$R(A, B, C)$ with $AB \\to C$ and $C \\to B$: every BCNF decomposition loses $AB \\to C$. So \"always\" is **false**."
+        },
+        {
+          "title": "Answer",
+          "body": "Option (C)."
         }
       ],
       "answer": {
@@ -1852,12 +1900,20 @@
       ],
       "steps": [
         {
-          "title": "Effect of deleting Line 1",
-          "body": "At `db = foo(da);` no declaration of foo is visible, so the compiler assumes `int foo();` (implicit declaration)."
+          "title": "What Line 1 does",
+          "body": "It tells the compiler that `foo` takes and returns a `double`."
         },
         {
-          "title": "Conflict at the definition",
-          "body": "Later `double foo(double a)` is defined in the same file. Its return type `double` differs from the implicitly declared `int`, so the compiler reports **conflicting types for foo** — an error, not just a warning."
+          "title": "Without it",
+          "body": "When the compiler sees `foo(da)`, it knows nothing about `foo`. In older C it then assumes that `foo` returns an `int`."
+        },
+        {
+          "title": "The conflict",
+          "body": "Later it finds `double foo(double a)`. This does not agree with `int`, so it reports conflicting types: an **error**."
+        },
+        {
+          "title": "Answer",
+          "body": "Option (D). (In modern C a call without a declaration is an error by itself.)"
         }
       ],
       "answer": {
@@ -1903,12 +1959,16 @@
       ],
       "steps": [
         {
-          "title": "Inorder = sorted",
-          "body": "In a BST, left subtree < root < right subtree at every node, so inorder visits keys in ascending order. Sorting the 12 keys: 9, 10, 15, 22, 23, 25, 27, 29, 40, 50, 60, 95."
+          "title": "The short way",
+          "body": "In a binary search tree inorder always gives the keys in rising order. So we only have to sort them."
         },
         {
-          "title": "Tree from the postorder (check)",
-          "body": "Last key 29 is the root; keys < 29 (10,9,23,22,27,25,15) form the left subtree with root 15, keys > 29 (50,95,60,40) the right with root 40. Recursing gives the tree shown, whose inorder is the sorted list.",
+          "title": "Answer",
+          "body": "$9, 10, 15, 22, 23, 25, 27, 29, 40, 50, 60, 95$: option (A). The postorder is not needed at all."
+        },
+        {
+          "title": "The tree, as a check",
+          "body": "The last key of the postorder is the root: $29$. The smaller keys are on the left with the root $15$, the larger ones on the right with the root $40$.",
           "scene": {
             "caption": "Reconstructed BST; inorder reads 9, 10, 15, 22, 23, 25, 27, 29, 40, 50, 60, 95."
           }
@@ -3632,12 +3692,20 @@
       ],
       "steps": [
         {
-          "title": "L2 is DCFL",
-          "body": "DPDA: push each symbol until # is read, then pop and match each remaining symbol; accept on empty stack at the end. Every move is forced, so $L_2$ is a DCFL."
+          "title": "L2",
+          "body": "The `#` shows the middle. Push until `#`, then compare and pop. No guessing: a deterministic context-free language."
         },
         {
-          "title": "L1 and L3",
-          "body": "$L_1=\\{ww^R\\}$ is a CFL but not a DCFL — the machine cannot know where the middle is. $L_3=\\{ww\\}$ is not context-free at all (pumping $0^p1^p0^p1^p$ breaks it), so (C) and (D) are false."
+          "title": "L1",
+          "body": "$ww^R$ has no mark. The machine must guess where the middle is. Context-free, but not deterministic."
+        },
+        {
+          "title": "L3",
+          "body": "$ww$ needs the first letter first, but a stack gives the last one first. It is not context-free."
+        },
+        {
+          "title": "Answer",
+          "body": "Option (B)."
         }
       ],
       "answer": {
@@ -5530,12 +5598,20 @@
       ],
       "steps": [
         {
-          "title": "Cut property",
-          "body": "[X, Y] is a cut and $e$ is its unique minimum crossing edge. If an MST $T$ omitted $e$, adding $e$ makes a cycle that crosses the cut again through another edge $f$ with $w(f) > w(e)$; swapping $f$ for $e$ gives a lighter spanning tree — contradiction."
+          "title": "Which rule is this?",
+          "body": "The cut property: the lightest edge between two parts of the graph belongs to every minimum spanning tree."
         },
         {
-          "title": "Other options fail",
-          "body": "Shortest and longest s–t paths, or every s–t path, need not use $e$ — e.g. a direct heavy-but-short route s–t may beat a route through $e$."
+          "title": "Why",
+          "body": "Suppose a tree does not have $e$. Put it in, and a circle appears. This circle crosses between $X$ and $Y$ a second time, with a heavier edge. Take that one out, and the tree has become lighter."
+        },
+        {
+          "title": "The others",
+          "body": "A path from $s$ to $t$ may cross at another place, and the shortest path may do so too."
+        },
+        {
+          "title": "Answer",
+          "body": "Option (A)."
         }
       ],
       "answer": {
@@ -5580,12 +5656,24 @@
       ],
       "steps": [
         {
-          "title": "Suppose a better path exists",
-          "body": "Let $P$ be the s–t path in the MST with heaviest edge $f$, and $Q$ an s–t path whose every edge is lighter than $f$."
+          "title": "What is asked",
+          "body": "A path whose **heaviest** edge is as light as possible."
         },
         {
-          "title": "Contradiction",
-          "body": "Removing $f$ splits the MST into two parts with $s$, $t$ on opposite sides; $Q$ must cross this cut with some edge $g$, $w(g) < w(f)$. Replacing $f$ by $g$ gives a lighter spanning tree — contradiction. So the MST path has minimum congestion."
+          "title": "Claim",
+          "body": "The path in the minimum spanning tree is such a path."
+        },
+        {
+          "title": "Why",
+          "body": "Let $f$ be its heaviest edge. Suppose another path has only lighter edges. Take $f$ out of the tree: it falls into two parts, with $s$ and $t$ on different sides. The other path must cross somewhere with a lighter edge. Putting it in place of $f$ gives a lighter tree, which is impossible."
+        },
+        {
+          "title": "Answer",
+          "body": "Option (A)."
+        },
+        {
+          "title": "Not (B)",
+          "body": "A shortest path has the smallest **sum**, but it may contain one heavy edge."
         }
       ],
       "answer": {
@@ -5628,12 +5716,20 @@
       ],
       "steps": [
         {
-          "title": "Where the conflict arises",
-          "body": "After reading $E + E$ with lookahead + or ×, the parser can reduce by $E \\to E + E$ or shift the operator — a shift-reduce conflict (same for $E × E$). No two productions share a right-hand side, so there is no reduce-reduce conflict."
+          "title": "A doubtful moment",
+          "body": "After reading `E + E` the next sign is `×`. The parser can reduce to `E`, or shift the `×`. Both are allowed: a shift-reduce conflict."
         },
         {
-          "title": "yacc default",
-          "body": "Without `%left`/`%right`/precedence declarations, yacc reports the S/R conflicts and resolves each in favour of **shift**."
+          "title": "Is there a reduce-reduce conflict?",
+          "body": "No. There is never a choice between two productions to reduce by."
+        },
+        {
+          "title": "What yacc does",
+          "body": "Without any precedence rules it reports the conflict and always chooses **shift**."
+        },
+        {
+          "title": "Answer",
+          "body": "Option (C). As a result `+` and `×` are both grouped from the right."
         }
       ],
       "answer": {

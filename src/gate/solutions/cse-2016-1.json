@@ -1243,12 +1243,20 @@
       ],
       "steps": [
         {
-          "title": "Derive any string",
-          "body": "For any $w=c_1c_2\\cdots c_k$ with $c_i\\in\\{a,b\\}$: apply $S\\to c_1S$, then $S\\to c_2S$, …, then $S\\to c_kS$, and finally $S\\to\\varepsilon$. So every string over $\\{a,b\\}$ (including $\\varepsilon$) is derived."
+          "title": "What each production does",
+          "body": "One writes an $a$, one writes a $b$, and one ends the word. After each letter we are free again."
         },
         {
-          "title": "Nothing else",
-          "body": "Every production emits only $a$ or $b$, so no other strings can appear. Hence $L(G)=\\{a,b\\}^*$ (it is the right-linear grammar of the regex $(a+b)^*$)."
+          "title": "So every word is possible",
+          "body": "For $aba$: $S \\Rightarrow aS \\Rightarrow abS \\Rightarrow abaS \\Rightarrow aba$."
+        },
+        {
+          "title": "Answer",
+          "body": "$\\{a, b\\}^*$, option (D)."
+        },
+        {
+          "title": "The others",
+          "body": "They all miss some words. $ba$, for example, is not in (A)."
         }
       ],
       "answer": {
@@ -1530,12 +1538,16 @@
       ],
       "steps": [
         {
-          "title": "Expand ACID",
-          "body": "**A**tomicity (all or nothing), **C**onsistency (valid state to valid state), **I**solation (concurrent transactions do not interfere), **D**urability (committed changes survive failures)."
+          "title": "What the letters mean",
+          "body": "- **A**tomicity: all or nothing\\n- **C**onsistency: from one correct state to another\\n- **I**solation: transactions do not disturb each other\\n- **D**urability: what is finished stays, also after a crash"
         },
         {
-          "title": "Spot the odd one",
-          "body": "Deadlock-freedom is a property of a concurrency-control protocol (e.g. timestamp ordering), not an ACID property — 2PL, for instance, guarantees isolation but can deadlock."
+          "title": "The odd one",
+          "body": "The D stands for durability, not for deadlock-freedom. Two-phase locking, for example, gives isolation but can end in a deadlock."
+        },
+        {
+          "title": "Answer",
+          "body": "Option (D)."
         }
       ],
       "answer": {
@@ -1634,12 +1646,24 @@
       ],
       "steps": [
         {
-          "title": "What each protocol maps",
-          "body": "| Protocol | Maps |\n|---|---|\n| DNS | host name → IP address |\n| ARP | IP address → MAC address |\n| RARP | MAC address → IP address |\n| DHCP | allocates an IP address (plus mask, gateway, DNS) from a pool |"
+          "title": "DNS",
+          "body": "From a name to an IP address."
         },
         {
-          "title": "Conclude",
-          "body": "DHCP does not resolve an existing address of one form to another; it assigns configuration. So DHCP is the odd one out."
+          "title": "ARP",
+          "body": "From an IP address to a MAC address."
+        },
+        {
+          "title": "RARP",
+          "body": "From a MAC address to an IP address."
+        },
+        {
+          "title": "DHCP",
+          "body": "It **gives** a host an IP address and other settings from a pool. It does not turn one form of address into another."
+        },
+        {
+          "title": "Answer",
+          "body": "DHCP: option (C)."
         }
       ],
       "answer": {
@@ -2864,12 +2888,20 @@
       ],
       "steps": [
         {
-          "title": "Classifying W",
-          "body": "$Y$ is RE but not recursive, so $\\overline{Y}$ is **not RE** (if both $Y$ and $\\overline{Y}$ were RE, $Y$ would be recursive). Since $\\overline{Y} \\le_m W$, $W$ RE would make $\\overline{Y}$ RE. Hence $W$ is not RE."
+          "title": "Reading a reduction",
+          "body": "If $A$ reduces to $B$, then $B$ is at least as hard as $A$."
         },
         {
-          "title": "Classifying Z",
-          "body": "$X$ is recursive, so $\\overline{X}$ is recursive. Since $Z \\le_m \\overline{X}$, deciding $Z$ reduces to deciding $\\overline{X}$, so $Z$ is recursive. → **(C)**."
+          "title": "W",
+          "body": "$Y$ is r.e. but not recursive, so $\\overline{Y}$ is **not r.e.** $W$ is at least as hard, so it is not r.e. either."
+        },
+        {
+          "title": "Z",
+          "body": "$X$ is recursive, and so is $\\overline{X}$. $Z$ is at most as hard, so it is recursive."
+        },
+        {
+          "title": "Answer",
+          "body": "Option (C)."
         }
       ],
       "answer": {

@@ -10,12 +10,20 @@
       ],
       "steps": [
         {
+          "title": "Two words with the same sound",
+          "body": "*Fare* is the money for a journey. *Fair* means just or reasonable."
+        },
+        {
           "title": "First blank",
-          "body": "Something that 'is too high' must be an amount — the **fare** (price paid for travel). 'Fair' as a noun means an exhibition, which cannot be 'too high'."
+          "body": "What can be too high? The price: fare."
         },
         {
           "title": "Second blank",
-          "body": "'Considered ___' needs an adjective describing the fare: **fair** (reasonable). 'Fare' is not an adjective.\n\nSentence: *The **fare** is too high for it to be considered **fair**.*"
+          "body": "It must describe the price: fair."
+        },
+        {
+          "title": "Answer",
+          "body": "fare / fair, option (D)."
         }
       ],
       "answer": {
@@ -173,12 +181,24 @@
       ],
       "steps": [
         {
-          "title": "Statements 1 and 3",
-          "body": "'All students are inquisitive' and 'No student is inquisitive' are **contraries**: with at least one student, that student would have to be both inquisitive and not inquisitive. They cannot both be true."
+          "title": "1 and 3",
+          "body": "\"All\" and \"none\": a student would have to be inquisitive and not inquisitive at once. Not possible together."
         },
         {
-          "title": "Check the other pairs",
-          "body": "- 1 & 2: if all are inquisitive (and a student exists), some are — both true.\n- 2 & 4: some are, some are not — both can hold in a mixed class.\n- 3 & 4: if none is, then some are not — both true."
+          "title": "1 and 2",
+          "body": "If all are, then some are too. Possible."
+        },
+        {
+          "title": "2 and 4",
+          "body": "Some are and some are not. Possible."
+        },
+        {
+          "title": "3 and 4",
+          "body": "If none is, then some are not. Possible."
+        },
+        {
+          "title": "Answer",
+          "body": "Option (A). If there were no students at all, even 1 and 3 could both be true. This is why the question says that there is one."
         }
       ],
       "answer": {
@@ -848,12 +868,20 @@
       ],
       "steps": [
         {
-          "title": "Compare modes",
-          "body": "- Programmed / polling I/O: CPU busy-waits and moves every word itself.\n- Interrupt-driven: CPU still moves each word, with interrupt overhead per word/unit.\n- DMA: controller transfers the block directly to memory; CPU is interrupted once at the end."
+          "title": "Programmed I/O and polling",
+          "body": "The processor waits and moves every word itself. Slow."
         },
         {
-          "title": "Conclusion",
-          "body": "For bulk disk → memory transfers, **DMA** has the highest throughput."
+          "title": "Interrupt driven",
+          "body": "No waiting, but there is an interrupt for each small piece of data. For large amounts this costs much time."
+        },
+        {
+          "title": "DMA",
+          "body": "A special controller moves the whole block directly to memory. The processor is told only at the end."
+        },
+        {
+          "title": "Answer",
+          "body": "DMA: option (A)."
         }
       ],
       "answer": {
@@ -1093,12 +1121,24 @@
       ],
       "steps": [
         {
+          "title": "What the trace is",
+          "body": "The sum of the diagonal elements."
+        },
+        {
           "title": "Statement 1",
-          "body": "$AB$ is $m\\times m$, $BA$ is $n\\times n$ — both square, so both traces exist.\n$$\\operatorname{tr}(AB)=\\sum_{i=1}^{m}\\sum_{j=1}^{n}a_{ij}b_{ji}=\\sum_{j=1}^{n}\\sum_{i=1}^{m}b_{ji}a_{ij}=\\operatorname{tr}(BA)$$"
+          "body": "The trace of $AB$ is the sum of $a_{ij} b_{ji}$ over all $i$ and $j$. The trace of $BA$ is the sum of $b_{ji} a_{ij}$. These are the same products in another order."
+        },
+        {
+          "title": "Does the size matter?",
+          "body": "$AB$ is $m \\times m$ and $BA$ is $n \\times n$. Both are square, so both have a trace. That is enough."
         },
         {
           "title": "Statement 2",
-          "body": "Special case $m=n$ of the same identity: $\\operatorname{tr}(CD)=\\operatorname{tr}(DC)$. Both statements are correct."
+          "body": "The same rule with $m = n$."
+        },
+        {
+          "title": "Answer",
+          "body": "Both are correct: option (C)."
         }
       ],
       "answer": {
@@ -1227,12 +1267,16 @@
       ],
       "steps": [
         {
-          "title": "List the links",
-          "body": "1. Firewall – top router\n2. Firewall – left router\n3. Top router – web server\n4. Top router – right router\n5. Left router – left Ethernet segment\n6. Right router – right Ethernet segment"
+          "title": "What a subnet is",
+          "body": "Every link or segment between routers (or a router and hosts) is its own subnet."
         },
         {
-          "title": "Count",
-          "body": "Each is a separate IP subnet (a router port terminates it). The Internet-side link of the firewall is outside the enterprise. Total = **6**."
+          "title": "Count inside the enterprise",
+          "body": "Firewall to top router, firewall to left router, top router to web server, top router to right router, left router to its Ethernet segment, right router to its Ethernet segment."
+        },
+        {
+          "title": "Answer",
+          "body": "$6$, option (C). The link from the firewall to the Internet lies outside."
         }
       ],
       "answer": {
@@ -3337,12 +3381,20 @@
       ],
       "steps": [
         {
-          "title": "D01 courses",
-          "body": "Course rows with dNo = D01: $\\{C11, C12\\}$."
+          "title": "What the query asks",
+          "body": "\"The courses of D01 that this student has **not** registered for.\" If there are none, the student is returned."
         },
         {
-          "title": "Check each student",
-          "body": "| sNo | Registered | $\\{C11, C12\\}$ EXCEPT registered | Returned? |\n|---|---|---|---|\n| S01 | C11, C12 | ∅ | yes |\n| S02 | C11 | {C12} | no |\n| S03 | C21, C22, C23 | {C11, C12} | no |\n| S04 | C11, C12 | ∅ | yes |\n| S05 | C11, C21 | {C12} | no |\n\nRows returned: **2** (S01, S04)."
+          "title": "Courses of D01",
+          "body": "C11 and C12."
+        },
+        {
+          "title": "Check the students",
+          "body": "S01: both. S02: C12 is missing. S03: both are missing. S04: both. S05: C12 is missing."
+        },
+        {
+          "title": "Answer",
+          "body": "$2$ rows, S01 and S04. This is the usual way to write \"for all\" in SQL."
         }
       ],
       "answer": {

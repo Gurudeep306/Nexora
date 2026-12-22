@@ -62,11 +62,19 @@
       "steps": [
         {
           "title": "Transpose of a product",
-          "body": "$$(AB)^t = B^tA^t = BA \\quad (\\text{since } A^t=A,\\ B^t=B)$$"
+          "body": "The order turns round: $(AB)^t = B^t A^t$."
         },
         {
-          "title": "Reject the rest",
-          "body": "Take $A=\\begin{bmatrix}1&0\\\\0&0\\end{bmatrix}$ (symmetric): $AA^t=A\\neq I$ and $A$ is not invertible, so (a), (b) fail. With $B=\\begin{bmatrix}0&1\\\\1&0\\end{bmatrix}$: $AB=\\begin{bmatrix}0&1\\\\0&0\\end{bmatrix}$, $BA=\\begin{bmatrix}0&0\\\\1&0\\end{bmatrix}$, so $AB\\neq BA$ and (c) fails."
+          "title": "Use the symmetry",
+          "body": "$A^t = A$ and $B^t = B$, so $(AB)^t = BA$. Option (D) is always true."
+        },
+        {
+          "title": "(A) and (B) fail",
+          "body": "$A = \\begin{bmatrix}1&0\\\\0&0\\end{bmatrix}$ is symmetric, but $AA^t = A \\neq I$, and it has no inverse."
+        },
+        {
+          "title": "(C) fails",
+          "body": "With $B = \\begin{bmatrix}0&1\\\\1&0\\end{bmatrix}$ we get $AB = \\begin{bmatrix}0&1\\\\0&0\\end{bmatrix}$ and $BA = \\begin{bmatrix}0&0\\\\1&0\\end{bmatrix}$. They are different."
         }
       ],
       "answer": {
@@ -423,12 +431,20 @@
       ],
       "steps": [
         {
-          "title": "Integrate over one step",
-          "body": "$y_{n+1}=y_n+\\int_{x_n}^{x_{n+1}} f(x,y)\\,dx$. Approximating the integral by $h$ times the integrand at the **right** end gives $$y_{n+1}=y_n+h\\,f(x_{n+1},y_{n+1}),$$ the backward Euler formula (implicit, since $y_{n+1}$ appears on both sides)."
+          "title": "Idea of Euler's methods",
+          "body": "From one point to the next: new value $=$ old value $+\\ h \\times$ slope. The question is at which point the slope is taken."
         },
         {
-          "title": "Identify the others",
-          "body": "Left end-point $\\Rightarrow$ forward Euler (a); slope at the centre over $2h$ $\\Rightarrow$ midpoint/leapfrog (c)."
+          "title": "Backward",
+          "body": "It is taken at the **new** point: $y_{n+1} = y_n + h f(x_{n+1}, y_{n+1})$."
+        },
+        {
+          "title": "Answer",
+          "body": "Option (B). The unknown $y_{n+1}$ is on both sides, so an equation must be solved in each step."
+        },
+        {
+          "title": "The others",
+          "body": "(A) uses the old point: forward Euler. (C) is the midpoint rule over two steps. (D) has no $y_n$ at all."
         }
       ],
       "answer": {
@@ -792,12 +808,24 @@
       ],
       "steps": [
         {
-          "title": "Equation-solving methods",
-          "body": "- Newton–Raphson: $x_{k+1}=x_k-f(x_k)/f^\\prime(x_k)$ finds a root of $f(x)=0$ → (b)\n- Gauss–Seidel: iterates $x_i \\leftarrow (b_i-\\sum_{j\\ne i}a_{ij}x_j)/a_{ii}$ for $Ax=b$ → linear systems (d)"
+          "title": "(i) Newton-Raphson",
+          "body": "It finds a root of $f(x) = 0$ with the help of the tangent: (b)."
         },
         {
-          "title": "Calculus methods",
-          "body": "- Runge–Kutta: steps the solution of $y^\\prime=f(x,y)$ → ordinary differential equations (c)\n- Simpson’s rule: $\\int_{x_0}^{x_2} f\\,dx \\approx \\frac{h}{3}(f_0+4f_1+f_2)$ → integration (a)"
+          "title": "(ii) Runge-Kutta",
+          "body": "It follows the solution of $y' = f(x, y)$ step by step: (c)."
+        },
+        {
+          "title": "(iii) Gauss-Seidel",
+          "body": "It improves the unknowns of $Ax = b$ one after the other: (d)."
+        },
+        {
+          "title": "(iv) Simpson's rule",
+          "body": "It finds an area with small parabolas: (a)."
+        },
+        {
+          "title": "Answer",
+          "body": "**(i)–(b), (ii)–(c), (iii)–(d), (iv)–(a).**"
         }
       ],
       "answer": {
@@ -853,12 +881,20 @@
       ],
       "steps": [
         {
-          "title": "Counterexample",
-          "body": "$R(A,B,C)$ with $AB \\to C$ and $C \\to B$. Keys: $AB$, $AC$. $C \\to B$ violates BCNF ($C$ is not a superkey)."
+          "title": "What to show",
+          "body": "One example is enough where BCNF and the keeping of all dependencies do not go together."
         },
         {
-          "title": "Any BCNF split loses AB → C",
-          "body": "Decompose to $R_1(C,B)$, $R_2(A,C)$ — lossless since $R_1\\cap R_2 = C \\to B$. But $AB\\to C$ spans all three attributes and is in neither table, so it is not preserved. Hence the statement is **False** (3NF, not BCNF, always gets both)."
+          "title": "The example",
+          "body": "$R(A, B, C)$ with $AB \\to C$ and $C \\to B$. The keys are $AB$ and $AC$. $C$ alone is no key, so $C \\to B$ breaks BCNF."
+        },
+        {
+          "title": "Split it",
+          "body": "We must separate into $(C, B)$ and $(A, C)$. This is lossless. But $AB \\to C$ needs all three attributes and is in neither table."
+        },
+        {
+          "title": "Answer",
+          "body": "**False.** For 3NF the statement would be true."
         }
       ],
       "answer": {
@@ -1020,12 +1056,20 @@
       ],
       "steps": [
         {
-          "title": "Why goto hurts",
-          "body": "With unrestricted jumps, a point in the code can be reached from anywhere, so no simple invariant describes the state there. Correctness proofs (and human understanding) rely on single-entry/single-exit structures."
+          "title": "What goto does",
+          "body": "We can jump to a place from anywhere. So at that place we do not know which conditions hold."
         },
         {
-          "title": "Efficiency is not the issue",
-          "body": "A jump is a single machine instruction; it does not slow execution, enlarge memory use or lengthen generated code."
+          "title": "Why this is harmful",
+          "body": "It is hard to show that the program is right, and also hard to read it."
+        },
+        {
+          "title": "The others",
+          "body": "A jump is one simple machine instruction. It costs neither time nor memory."
+        },
+        {
+          "title": "Answer",
+          "body": "Option (A)."
         }
       ],
       "answer": {
@@ -1648,12 +1692,24 @@
       ],
       "steps": [
         {
-          "title": "Possible conversions",
-          "body": "Regular grammar → CFG: every regular grammar already is a CFG. NFA → DFA: subset construction. NTM → DTM: breadth-first simulation of the computation tree."
+          "title": "(A)",
+          "body": "Every regular grammar is already a context-free grammar."
         },
         {
-          "title": "Impossible one",
-          "body": "Deterministic CFLs are a proper subset of CFLs; e.g. $\\{ww^R\\}$ (even palindromes) is accepted by an NPDA but by no DPDA. So no algorithm can convert every NPDA into an equivalent DPDA."
+          "title": "(B)",
+          "body": "Sets of states become the new states."
+        },
+        {
+          "title": "(D)",
+          "body": "A normal Turing machine can try all choices one after the other."
+        },
+        {
+          "title": "(C)",
+          "body": "For some languages, such as $ww^R$, no deterministic pushdown automaton exists. So there cannot be a general method."
+        },
+        {
+          "title": "Answer",
+          "body": "Option (C)."
         }
       ],
       "answer": {
@@ -1746,12 +1802,16 @@
       ],
       "steps": [
         {
-          "title": "Why not a CFG",
-          "body": "Abstractly, 'declare $w$ … use $w$' resembles $\\{wcw\\}$, which is not context-free (pumping lemma). Compilers therefore check it with a symbol table during semantic analysis."
+          "title": "Declared before use",
+          "body": "The same name must appear twice, with anything in between. That is like the language $wcw$, which no context-free grammar can describe. The compiler checks it with a symbol table."
         },
         {
-          "title": "The others are context-free",
-          "body": "If-then-else and recursive procedure syntax have standard CFG rules; identifiers of arbitrary length are even regular (letter followed by letters/digits)."
+          "title": "The others",
+          "body": "The forms of if-then-else and of procedures have simple grammar rules. Names of any length are even regular."
+        },
+        {
+          "title": "Answer",
+          "body": "Option (C)."
         }
       ],
       "answer": {
@@ -1848,12 +1908,20 @@
       ],
       "steps": [
         {
-          "title": "Counterexample",
-          "body": "```\nprocedure p(x); begin i := i + 1; x := 0 end;\n...  i := 1;  p(a[i])\n```\nBy reference: `x` is bound to `a[1]` at call time, so `a[1] := 0`. By name: `x` means `a[i]` re-evaluated *now* with `i = 2`, so `a[2] := 0`. Results differ."
+          "title": "The two methods",
+          "body": "By reference: the place is found **once**, at the call. By name: the expression is worked out **again** each time it is used."
         },
         {
-          "title": "Other cases",
-          "body": "A constant, an array or an array's address denotes a fixed value/location whose evaluation cannot change during the call, so both methods behave identically."
+          "title": "When is there a difference?",
+          "body": "When the expression can mean something else later. For $a[i]$ this happens if $i$ changes inside the procedure."
+        },
+        {
+          "title": "Example",
+          "body": "$i = 1$, call with $a[i]$. Inside, $i$ becomes $2$, and then the parameter is set to $0$. By reference $a[1]$ is changed, by name $a[2]$."
+        },
+        {
+          "title": "Answer",
+          "body": "Option (D). A constant or a whole array always means the same."
         }
       ],
       "answer": {

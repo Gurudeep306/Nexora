@@ -10,12 +10,20 @@
       ],
       "steps": [
         {
-          "title": "Contrapositive",
-          "body": "Suppose $X(\\omega)<5$ at every sample point. Then $E[X]=\\sum_\\omega X(\\omega)P(\\omega)<\\sum_\\omega 5\\,P(\\omega)=5$, contradicting $E[X]=5$."
+          "title": "Think of the opposite",
+          "body": "Suppose $X$ were below $5$ at every point. Then the average would be below $5$ too. So some point has $X \\ge 5$."
         },
         {
-          "title": "Conclusion",
-          "body": "So at least one sample point has $X\\ge 5$. Equality alone or strict excess alone is not forced: $X\\equiv5$ has no point $>5$; $X\\in\\{0,10\\}$ with probability $\\tfrac12$ each has no point $=5$."
+          "title": "(A)",
+          "body": "Let $X$ be $0$ or $10$, each with probability $\\frac12$. The mean is $5$, but $X$ is never $5$. False."
+        },
+        {
+          "title": "(B)",
+          "body": "Let $X$ always be $5$. It is never greater than $5$. False."
+        },
+        {
+          "title": "Answer",
+          "body": "Greater than or equal to $5$: option (C)."
         }
       ],
       "answer": {
@@ -550,12 +558,20 @@
       ],
       "steps": [
         {
-          "title": "Compare",
-          "body": "Nearest cylinder next (SSTF) always picks the request with the smallest seek, so the average seek per request is lowest and requests served per second highest. FCFS ignores head position, farthest-next maximises seeks, and the elevator algorithm trades some seek time for fairness."
+          "title": "What costs time",
+          "body": "The movement of the head. The less it moves for one request, the more requests are served per second."
+        },
+        {
+          "title": "Nearest cylinder next",
+          "body": "It always takes the shortest movement. So it is likely to give the best throughput."
+        },
+        {
+          "title": "The others",
+          "body": "(A) makes the movements as long as possible. (C) takes no notice of the position. (D) is fairer, but often moves a little more."
         },
         {
           "title": "Answer",
-          "body": "SSTF gives the best throughput (at the cost of possible starvation)."
+          "body": "Option (B). Its weakness: far requests may wait very long."
         }
       ],
       "answer": {
@@ -2948,12 +2964,20 @@
       ],
       "steps": [
         {
-          "title": "Instruction set and modes",
-          "body": "RISC keeps a small set of simple instructions (A) with only a few addressing modes (B). Only loads and stores touch memory."
+          "title": "(A) and (B)",
+          "body": "RISC means a small set of simple instructions with few addressing modes. Both right."
         },
         {
-          "title": "Registers and control",
-          "body": "Because operands stay in registers, RISC machines have many general-purpose registers (C). Simple fixed-length instructions make hard-wired control practical, whereas CISC usually needs microprogramming (D).\n\nAll four statements hold."
+          "title": "(C)",
+          "body": "Only load and store use the memory. All other operands are in registers, so many are needed. Right."
+        },
+        {
+          "title": "(D)",
+          "body": "Simple instructions of equal length can be controlled by fixed circuits. CISC usually uses a microprogram. Right."
+        },
+        {
+          "title": "Answer",
+          "body": "All four: (A), (B), (C) and (D)."
         }
       ],
       "answer": {
@@ -3231,12 +3255,20 @@
       ],
       "steps": [
         {
-          "title": "What reflexivity requires",
-          "body": "Reflexive means $\\forall x\\in A,\\ xRx$. The proof has to work for **every** element of $A$."
+          "title": "What must be shown",
+          "body": "$xRx$ for **every** element $x$ of the set."
         },
         {
-          "title": "The gap",
-          "body": "The proof starts from \"$xRy$\". This is only possible if $x$ is related to at least one $y$. An element $x$ that is related to nothing gives no $y$, and so no way to derive $xRx$.\n\nThe argument only shows: if $x$ is related to some $y$, then $xRx$."
+          "title": "Where the proof begins",
+          "body": "With \"$xRy$\". So it already assumes that $x$ is related to some $y$."
+        },
+        {
+          "title": "The flaw",
+          "body": "An element that is related to nothing has no such $y$. For it the proof says nothing, and $xRx$ need not hold."
+        },
+        {
+          "title": "What is really proved",
+          "body": "Only this: if $x$ is related to something, then $xRx$."
         }
       ],
       "answer": {
@@ -4508,15 +4540,19 @@
       ],
       "steps": [
         {
-          "title": "What one iteration does",
-          "body": "R2 := R1; R1 := (R1 >> 1) << 1 (LSB cleared). If R2 ≠ R1 the LSB was 1 → R3++. Then at Y, R1 := R1 >> 1, i.e. the original R1 shifted right by one.",
+          "title": "What one round does",
+          "body": "R1 is shifted right and left again, which clears its last bit. If it changed, the last bit was $1$, and R3 grows by $1$. Then R1 moves right by one place.",
           "scene": {
             "reveal": 5
           }
         },
         {
-          "title": "Trace",
-          "body": "- R1 = 5: R2 = 5, R1 → 4, $5 \\ne 4$ → R3 = 1, R1 → 2\n- R1 = 2: R2 = 2, R1 → 2, equal → skip INC, R1 → 1\n- R1 = 1: R2 = 1, R1 → 0, $1 \\ne 0$ → R3 = 2, R1 → 0\n- R1 = 0: JZ Z\n\nFinal: **R1 = 0, R3 = 2**.",
+          "title": "In words",
+          "body": "The program counts the $1$s in R1."
+        },
+        {
+          "title": "Run it with 5",
+          "body": "$5 = 101$: last bit $1$, R3 $= 1$. Then $10$: last bit $0$. Then $1$: last bit $1$, R3 $= 2$. Now R1 is $0$ and the loop ends.",
           "scene": {
             "reveal": 20,
             "hl": [
@@ -4526,6 +4562,10 @@
               }
             ]
           }
+        },
+        {
+          "title": "Answer",
+          "body": "**R1 = 0, R3 = 2.**"
         }
       ],
       "answer": {
@@ -4589,12 +4629,20 @@
       ],
       "steps": [
         {
-          "title": "One iteration",
-          "body": "With $R1 = r$: $R2 = r$, $R1 = 2\\lfloor r/2 \\rfloor$. $R2 \\ne R1$ iff $r$ is odd (LSB = 1), and then R3 increases by 1. At Y, $R1 = \\lfloor r/2 \\rfloor$."
+          "title": "What one round does",
+          "body": "The last bit of R1 is tested by shifting right and then left. If it was $1$, R3 grows by $1$. Then R1 loses this bit."
         },
         {
-          "title": "Invariant",
-          "body": "$R3 + (\\text{number of 1s in } R1) = \\text{number of 1s in } n$ holds initially ($R3=0, R1=n$) and is preserved by every iteration. When the loop ends $R1 = 0$, so R3 = number of 1s in the binary representation of $n$."
+          "title": "What stays true",
+          "body": "R3 $+$ the number of $1$s still in R1 $=$ the number of $1$s in $n$."
+        },
+        {
+          "title": "At the end",
+          "body": "R1 is $0$ and has no $1$s left. So R3 is the whole number."
+        },
+        {
+          "title": "Answer",
+          "body": "**The number of 1s in the binary form of n.** For $n = 5 = 101$ this is $2$, as in part (a)."
         }
       ],
       "answer": {
@@ -4741,12 +4789,20 @@
       ],
       "steps": [
         {
-          "title": "Entry code",
-          "body": "```\nENTRY: TSET R, flag     ; R := flag, flag := 1 (atomic)\n       CMP  R, 0\n       JNZ  ENTRY       ; flag was 1 -> someone inside, retry\n       ; critical region\n```"
+          "title": "Idea",
+          "body": "`flag` is $1$ when somebody is inside, and $0$ when nobody is."
         },
         {
-          "title": "Exit code",
-          "body": "```\nEXIT:  MOV  flag, 0      ; release the lock\n```\nflag starts at 0. Because TSET reads and sets in one atomic step, only one process can see R = 0 while flag goes 0 → 1."
+          "title": "Entry",
+          "body": "```\\nENTRY: TSET R, flag    ; R := flag, flag := 1, in one step\\n       CMP  R, 0\\n       JNZ  ENTRY      ; somebody is inside, try again\\n```"
+        },
+        {
+          "title": "Exit",
+          "body": "```\\nEXIT:  MOV  flag, 0    ; free again\\n```"
+        },
+        {
+          "title": "Why only one gets in",
+          "body": "Reading and setting happen in one step. So only one process can read the $0$. All others read $1$ and go on trying. (`flag` starts with $0$.)"
         }
       ],
       "answer": {
@@ -4824,12 +4880,20 @@
       ],
       "steps": [
         {
-          "title": "Query",
-          "body": "```sql\nSELECT E.\"Employee-name\"\nFROM   EMP E, DEPT D\nWHERE  E.\"Dept-no\" = D.\"Dept-no\"\n  AND  D.Location = 'Calcutta'\n  AND  E.Salary > 50000;\n```\n(Hyphenated column names are quoted so they are not parsed as subtraction.)"
+          "title": "Which tables?",
+          "body": "The name and the salary are in EMP, the location is in DEPT. They are joined by the department number."
         },
         {
-          "title": "Why it works",
-          "body": "The join pairs each employee with their department; the two conditions keep only Calcutta departments and salaries above 50,000."
+          "title": "The conditions",
+          "body": "Location Calcutta, and salary above $50000$."
+        },
+        {
+          "title": "Query",
+          "body": "```sql\\nSELECT E.Employee-name\\nFROM   EMP E, DEPT D\\nWHERE  E.Dept-no = D.Dept-no\\nAND    D.Location = 'Calcutta'\\nAND    E.Salary > 50000;\\n```"
+        },
+        {
+          "title": "Remark",
+          "body": "In a real database system names with a hyphen must be put in double quotes, as in `E.\"Employee-name\"`. Otherwise the hyphen is read as a minus."
         }
       ],
       "answer": {

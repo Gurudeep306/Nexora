@@ -262,12 +262,20 @@
       ],
       "steps": [
         {
-          "title": "What the question asks",
-          "body": "We need the word showing the **author's own** view that ideology is less important than literature — not words that merely describe the society."
+          "title": "What we look for",
+          "body": "A word that shows what the **author** thinks, not what the society thought."
         },
         {
-          "title": "Find the signal word",
-          "body": "Literature was valued only as a handmaiden to \"something **seemingly** more urgent – namely ideology\". \"Seemingly\" means ideology only *appeared* more urgent — the author does not accept that it really is."
+          "title": "\"Seemingly\"",
+          "body": "It means \"it only looks so\". Ideology seemed more urgent, but the author does not believe that it was."
+        },
+        {
+          "title": "The others",
+          "body": "\"Culture\", \"urgent\" and \"political\" only describe that country."
+        },
+        {
+          "title": "Answer",
+          "body": "Option (B)."
         }
       ],
       "answer": {
@@ -308,12 +316,24 @@
       ],
       "steps": [
         {
-          "title": "Open the mixed-label box",
-          "body": "The box labelled \"Apples and Oranges\" is wrong, so it holds only apples or only oranges. Draw one fruit; say it is an apple → this box is Apples."
+          "title": "Which box tells us most?",
+          "body": "The label \"Apples and Oranges\" is wrong. So this box has **only one** kind of fruit, and one fruit shows which."
         },
         {
-          "title": "Deduce the others",
-          "body": "The box labelled \"Oranges\" cannot be oranges (wrong label) or apples (taken), so it is Mixed. The box labelled \"Apples\" is then Oranges. (Symmetric if the fruit is an orange.)"
+          "title": "Say it is an apple",
+          "body": "This box has apples. The box labelled \"Oranges\" is not oranges and not apples, so it is the mixed one. The box labelled \"Apples\" then has oranges."
+        },
+        {
+          "title": "If it is an orange",
+          "body": "The same works the other way round."
+        },
+        {
+          "title": "Why not another box",
+          "body": "From the box labelled \"Apples\" we may draw an orange. It could be the orange box or the mixed one."
+        },
+        {
+          "title": "Answer",
+          "body": "Option (B)."
         }
       ],
       "answer": {
@@ -623,12 +643,24 @@
       ],
       "steps": [
         {
-          "title": "Towers of Hanoi and binary search",
-          "body": "Hanoi: $T(n) = 2T(n-1)+1$, so $T(n) = 2^n - 1 = \\Theta(2^n)$, giving (iii). Binary search halves the range each probe: $\\Theta(\\log n)$, giving (iv)."
+          "title": "P. Towers of Hanoi",
+          "body": "$T(n) = 2T(n-1) + 1 = 2^n - 1$: iii."
         },
         {
-          "title": "Heap sort and matrix addition",
-          "body": "Heap sort: build-heap $O(n)$ plus $n$ delete-max operations at $O(\\log n)$ each, so $\\Theta(n\\log n)$ in the worst case, giving (ii). Adding two $n\\times n$ matrices touches $n^2$ entries once each: $\\Theta(n^2)$, giving (i)."
+          "title": "Q. Binary search",
+          "body": "The range is halved at each step: iv."
+        },
+        {
+          "title": "R. Heap sort",
+          "body": "$n$ times taking out the largest, each $\\log n$: ii."
+        },
+        {
+          "title": "S. Adding matrices",
+          "body": "$n^2$ entries, each once: i."
+        },
+        {
+          "title": "Answer",
+          "body": "Option (C)."
         }
       ],
       "answer": {
@@ -719,12 +751,16 @@
       ],
       "steps": [
         {
-          "title": "Pipeline",
-          "body": "Character stream → **lexical analyzer** → token stream → **syntax analyzer** → syntax tree → **semantic analyzer** → (annotated tree, then intermediate representation) → **code generator**."
+          "title": "The way through a compiler",
+          "body": "Characters $\\to$ lexical analyzer $\\to$ tokens $\\to$ syntax analyzer $\\to$ syntax tree $\\to$ semantic analyzer $\\to$ intermediate representation $\\to$ code generator."
         },
         {
-          "title": "Match inputs",
-          "body": "P syntax tree → (iii) semantic analyzer; Q character stream → (iv) lexical analyzer; R intermediate representation → (i) code generator; S token stream → (ii) syntax analyzer."
+          "title": "Read off the inputs",
+          "body": "- Character stream: lexical analyzer (iv)\\n- Token stream: syntax analyzer (ii)\\n- Syntax tree: semantic analyzer (iii)\\n- Intermediate representation: code generator (i)"
+        },
+        {
+          "title": "Answer",
+          "body": "P–iii, Q–iv, R–i, S–ii: option (C)."
         }
       ],
       "answer": {
@@ -765,12 +801,20 @@
       ],
       "steps": [
         {
-          "title": "Hierarchy",
-          "body": "Every SLR(1) grammar is LALR(1), and every LALR(1) grammar is LR(1), each inclusion proper: $\\text{SLR} \\subset \\text{LALR} \\subset \\text{CLR}$."
+          "title": "Order of the parsers",
+          "body": "SLR is the weakest, then LALR, then canonical LR."
         },
         {
-          "title": "Check statements",
-          "body": "I (CLR more powerful than SLR) is true. II (SLR more powerful than LALR) is false, since LALR uses more precise lookaheads than FOLLOW sets. III (SLR more powerful than CLR) is false."
+          "title": "I",
+          "body": "Canonical LR is more powerful than SLR. True."
+        },
+        {
+          "title": "II and III",
+          "body": "Both turn the order round. False."
+        },
+        {
+          "title": "Answer",
+          "body": "I only: option (A). The stronger ones use more exact lookaheads."
         }
       ],
       "answer": {
@@ -870,12 +914,20 @@
       ],
       "steps": [
         {
+          "title": "External fragmentation",
+          "body": "There is enough free space in total, but it lies in pieces that are too small."
+        },
+        {
           "title": "Contiguous",
-          "body": "A file needs a run of consecutive free blocks, so free space breaks into holes that may be too small: external fragmentation. Not allowed."
+          "body": "A file needs neighbouring blocks, so this problem appears."
         },
         {
           "title": "Linked and indexed",
-          "body": "Linked allocation chains blocks anywhere on disk, and indexed allocation lists arbitrary block numbers in an index block. Any free block can be used, so neither has external fragmentation. II and III qualify."
+          "body": "The blocks may lie anywhere. Every free block can be used."
+        },
+        {
+          "title": "Answer",
+          "body": "II and III: option (D)."
         }
       ],
       "answer": {
@@ -1142,12 +1194,20 @@
       ],
       "steps": [
         {
-          "title": "Normal links",
-          "body": "Nodes link front to rear: FRONT → … → REAR. Dequeue moves FRONT to FRONT->next in O(1). Enqueue writes REAR->next = new node and moves REAR, also O(1)."
+          "title": "Taking out at the front",
+          "body": "FRONT must move to the second node. For this the front node must point to the **second** one."
         },
         {
-          "title": "Making it circular",
-          "body": "For the list to be circular, the rear node’s next pointer must point back to the front node (II). Statement I would make the front node point to the rear, which breaks the chain FRONT → second node, so dequeue could not find the new front in O(1)."
+          "title": "Statement I",
+          "body": "It lets the front node point to the rear. Then the second node would be lost. Wrong."
+        },
+        {
+          "title": "Statement II",
+          "body": "The rear node points to the front: this closes the circle. A new node is put in behind REAR in constant time. Right."
+        },
+        {
+          "title": "Answer",
+          "body": "II only: option (B)."
         }
       ],
       "answer": {
@@ -1520,12 +1580,20 @@
       ],
       "steps": [
         {
-          "title": "Statement I",
-          "body": "After `connect`, the kernel records one peer address: `send` goes only to it and datagrams from any other address are discarded. So the socket cannot talk to multiple peers at the same time. I is false."
+          "title": "What connect does for UDP",
+          "body": "It sends nothing. The system only remembers one partner address."
         },
         {
-          "title": "Statement II",
-          "body": "Unlike TCP, a UDP socket may call `connect` again, either to set a new peer or (with family `AF_UNSPEC`) to disconnect. II is true."
+          "title": "I",
+          "body": "The socket now works only with this partner. Packets from others are thrown away. False."
+        },
+        {
+          "title": "II",
+          "body": "The address may be changed later with another `connect`. (For TCP this is not allowed.) True."
+        },
+        {
+          "title": "Answer",
+          "body": "II only: option (B)."
         }
       ],
       "answer": {
@@ -1571,12 +1639,20 @@
       ],
       "steps": [
         {
-          "title": "Who references ⟨3, 8⟩?",
-          "body": "The row has $P = 3$. In T2, $S$ references $T1.P$; the only row with $S = 3$ is $\\langle 8, 3\\rangle$. Its rule is ON DELETE SET NULL, so it becomes $\\langle 8, \\text{NULL}\\rangle$. It is not deleted."
+          "title": "Which rows point to (3, 8)?",
+          "body": "S in T2 points to P in T1. The only row with S $= 3$ is $(8, 3)$ in T2."
         },
         {
-          "title": "Any chain back to T1?",
-          "body": "T1 rows are deleted only when a referenced T2 row (via $Q \\to R$, ON DELETE CASCADE) is deleted. No T2 row is deleted, so no further T1 row is deleted. Answer: **0**."
+          "title": "What happens to it?",
+          "body": "The rule there is \"on delete **set null**\". It becomes $(8, NULL)$ and stays in the table."
+        },
+        {
+          "title": "Does it go on?",
+          "body": "T1 loses more rows only if a row of T2 is deleted. None is."
+        },
+        {
+          "title": "Answer",
+          "body": "$0$ more rows are deleted."
         }
       ],
       "answer": {
@@ -2513,12 +2589,20 @@
       ],
       "steps": [
         {
-          "title": "Pairwise distances",
-          "body": "| Pair | XOR | Distance |\n|---|---|---|\n| 00000, 01011 | 01011 | 3 |\n| 00000, 10101 | 10101 | 3 |\n| 00000, 11110 | 11110 | 4 |\n| 01011, 10101 | 11110 | 4 |\n| 01011, 11110 | 10101 | 3 |\n| 10101, 11110 | 01011 | 3 |"
+          "title": "Compare the pairs",
+          "body": "Count the places where two codewords differ:\\n- 00000 and 01011: 3\\n- 00000 and 10101: 3\\n- 00000 and 11110: 4\\n- 01011 and 10101: 4\\n- 01011 and 11110: 3\\n- 10101 and 11110: 3"
         },
         {
-          "title": "p and q",
-          "body": "$p = \\min = 3$. Correctable errors $q = \\left\\lfloor \\frac{p - 1}{2} \\right\\rfloor = \\left\\lfloor \\frac{2}{2} \\right\\rfloor = 1$."
+          "title": "Minimum distance",
+          "body": "$p = 3$."
+        },
+        {
+          "title": "Correctable errors",
+          "body": "$q = \\left\\lfloor \\frac{p - 1}{2} \\right\\rfloor = 1$."
+        },
+        {
+          "title": "Answer",
+          "body": "Option (A). With one wrong bit the received word is still nearer to the right codeword than to any other."
         }
       ],
       "answer": {

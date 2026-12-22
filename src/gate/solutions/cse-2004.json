@@ -406,12 +406,20 @@
       ],
       "steps": [
         {
-          "title": "BFS from the root",
-          "body": "Enqueue the root. Repeatedly dequeue a node, visit it, and enqueue its children left to right. All depth-$d$ nodes are dequeued before any depth-$(d+1)$ node."
+          "title": "What level order means",
+          "body": "First the root, then all its children from left to right, then all nodes of the next level."
         },
         {
-          "title": "Compare with DFS-type traversals",
-          "body": "Preorder, inorder and DFS go deep along one branch before returning, so they mix levels: for root A with children B, C and grandchild D under B, preorder is A B D C, while level order is A B C D."
+          "title": "Breadth first search",
+          "body": "It uses a queue. Nodes that were found first are visited first, so it finishes one level before the next begins. This is level order."
+        },
+        {
+          "title": "The others",
+          "body": "They go deep into one branch first. For A with the children B, C, and D below B: preorder gives A B D C, level order gives A B C D."
+        },
+        {
+          "title": "Answer",
+          "body": "Option (D)."
         }
       ],
       "answer": {
@@ -510,12 +518,16 @@
       ],
       "steps": [
         {
-          "title": "The two conditions",
-          "body": "A grammar is an operator grammar if no production has (a) an $\\varepsilon$ right-hand side, or (b) two **adjacent non-terminals** on the right-hand side."
+          "title": "The two rules",
+          "body": "In an operator grammar no right side is empty, and no two variables stand directly next to each other."
         },
         {
-          "title": "Check each rule",
-          "body": "(i) $P\\to QR$: Q and R adjacent → **violates**.\n(ii) $P\\to QsR$: terminal s separates them → fine.\n(iii) $P\\to\\varepsilon$: ε-production → **violates**.\n(iv) $P\\to QtRr$: Q, t, R, r — no two non-terminals adjacent → fine."
+          "title": "Check",
+          "body": "- (i) $QR$: two variables together, not allowed\\n- (ii) $QsR$: $s$ stands between them, fine\\n- (iii) $\\varepsilon$: empty, not allowed\\n- (iv) $QtRr$: fine"
+        },
+        {
+          "title": "Answer",
+          "body": "(i) and (iii): option (B)."
         }
       ],
       "answer": {
@@ -561,12 +573,16 @@
       ],
       "steps": [
         {
-          "title": "Compile-time",
-          "body": "Compiling $M_1$ alone, the compiler only knows the function's declaration. It emits a call with an **unresolved external reference** in $M_1$'s symbol/relocation table."
+          "title": "While compiling M1",
+          "body": "The compiler sees only M1. It does not know where the function is, and leaves a mark: \"still open\"."
         },
         {
-          "title": "Link-time",
-          "body": "The linker combines the object files of $M_1$ and $M_2$, finds the definition exported by $M_2$, and patches the reference. Hence **link-time**. (Load-time fixes only relocation of addresses; dynamic linking is not implied here.)"
+          "title": "While linking",
+          "body": "The linker has both files. It finds the function in M2 and puts in its address."
+        },
+        {
+          "title": "Answer",
+          "body": "Link-time: option (C). At load time the addresses are at most moved together."
         }
       ],
       "answer": {
@@ -709,12 +725,16 @@
       ],
       "steps": [
         {
-          "title": "Queue length",
-          "body": "A single sequential process issues an I/O request and waits for it to complete before issuing the next. The disk queue therefore never holds more than **one** request."
+          "title": "How many requests wait?",
+          "body": "Only one process runs. It asks, waits for the answer, and asks again. So never more than **one** request is waiting."
         },
         {
-          "title": "Effect of SSTF",
-          "body": "SSTF only helps by choosing the closest among several pending requests. With one request, FCFS and SSTF pick the same one, so the seek sequence is identical: improvement **0%**. (The vendor's 50% came from a multi-request benchmark.)"
+          "title": "What can SSTF choose?",
+          "body": "Nothing: with one request both methods take the same one."
+        },
+        {
+          "title": "Answer",
+          "body": "$0\\%$, option (D). The test of the vendor had many requests at the same time."
         }
       ],
       "answer": {
@@ -859,12 +879,20 @@
       ],
       "steps": [
         {
-          "title": "Match",
-          "body": "| Layer | Function |\n|---|---|\n| P. Data link | 1. reliable transport over a point-to-point link (framing, error control) |\n| Q. Network | 4. routes data node to node |\n| R. Transport | 3. end-to-end communication between processes |"
+          "title": "P. Data link layer",
+          "body": "It works between two neighbours on one physical link and makes this link reliable: 1."
         },
         {
-          "title": "The left-over item",
-          "body": "Item 2 (encode/decode for physical transmission) belongs to the **physical** layer, which is not in Group 1."
+          "title": "Q. Network layer",
+          "body": "It finds the way from node to node: 4."
+        },
+        {
+          "title": "R. Transport layer",
+          "body": "It connects two **processes**, end to end: 3."
+        },
+        {
+          "title": "Answer",
+          "body": "P–1, Q–4, R–3: option (A). Item 2, turning data into signals, belongs to the physical layer."
         }
       ],
       "answer": {
@@ -2091,12 +2119,16 @@
       ],
       "steps": [
         {
-          "title": "Counterexample",
-          "body": "Tree 1: root A with left child B. Tree 2: root A with right child B. Preorder AB, postorder BA, level order AB for **both** trees — so (i) and (iv) fail."
+          "title": "A small test",
+          "body": "Tree 1: root A with B as the **left** child. Tree 2: root A with B as the **right** child. Both have preorder AB, postorder BA and level order AB. So the pairs (i) and (iv) cannot tell them apart."
         },
         {
-          "title": "Pairs with inorder",
-          "body": "Preorder (or postorder) gives the root; its position in inorder splits the remaining labels into left and right subtrees; recurse. So (ii) and (iii) identify the tree."
+          "title": "Why inorder helps",
+          "body": "Preorder or postorder gives the root. In the inorder sequence everything before the root is in the left part and everything after it is in the right part. Repeat this for each part."
+        },
+        {
+          "title": "Answer",
+          "body": "(ii) and (iii): option (B)."
         }
       ],
       "answer": {
@@ -4922,12 +4954,20 @@
       ],
       "steps": [
         {
-          "title": "Read off the generator",
-          "body": "From row $a$: $a^2 = b$, $a^3 = a\\cdot b = c$, $a^4 = a\\cdot c = e$. So $G = \\langle a \\rangle \\cong \\mathbb{Z}_4$ with $e,a,b,c = a^0,a^1,a^2,a^3$."
+          "title": "Use the row of a",
+          "body": "$a \\cdot a = b$, $a \\cdot b = c$, $a \\cdot c = e$. So $a^2 = b$, $a^3 = c$, $a^4 = e$: everything is a power of $a$."
         },
         {
-          "title": "Compute row c",
-          "body": "| $c\\cdot x$ | exponent | result |\n|---|---|---|\n| $c\\cdot e$ | $3+0=3$ | $c$ |\n| $c\\cdot a$ | $3+1=4\\equiv0$ | $e$ |\n| $c\\cdot b$ | $3+2=5\\equiv1$ | $a$ |\n| $c\\cdot c$ | $3+3=6\\equiv2$ | $b$ |\n\nLast row: **c e a b**."
+          "title": "Row of c",
+          "body": "$c = a^3$. Add the exponents and take the rest modulo $4$:\\n- $c \\cdot e = a^3 = c$\\n- $c \\cdot a = a^4 = e$\\n- $c \\cdot b = a^5 = a$\\n- $c \\cdot c = a^6 = b$"
+        },
+        {
+          "title": "Answer",
+          "body": "c e a b, option (D)."
+        },
+        {
+          "title": "Check",
+          "body": "Each element appears exactly once in the row, as it must in a group."
         }
       ],
       "answer": {
@@ -6262,12 +6302,24 @@
       ],
       "steps": [
         {
-          "title": "Match",
-          "body": "| Style | Characteristic |\n|---|---|\n| P. Functional | 3. side-effect free, declarative, expression evaluation |\n| Q. Logic | 4. declarative, clausal representation, theorem proving |\n| R. Object-oriented | 2. imperative, abstract data types |\n| S. Imperative | 1. command-based, procedural |"
+          "title": "Functional",
+          "body": "A program is an expression that is evaluated, without side effects: P–3."
         },
         {
-          "title": "Pick the option",
-          "body": "P-3, Q-4, R-2, S-1 is option D."
+          "title": "Logic",
+          "body": "A program is a set of clauses, and running it is like proving a theorem: Q–4."
+        },
+        {
+          "title": "Object-oriented",
+          "body": "Data types together with their operations: R–2."
+        },
+        {
+          "title": "Imperative",
+          "body": "A list of commands: S–1."
+        },
+        {
+          "title": "Answer",
+          "body": "Option (D)."
         }
       ],
       "answer": {

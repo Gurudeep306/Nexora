@@ -229,12 +229,24 @@
       ],
       "steps": [
         {
-          "title": "Union is closed",
-          "body": "For grammars $G_1,G_2$ with start symbols $S_1,S_2$ (disjoint variables), add $S\\to S_1\\mid S_2$. So the union of two CFLs is context-free."
+          "title": "(B)",
+          "body": "Put the two grammars together with a new start symbol: $S \\to S_1 \\mid S_2$. True."
         },
         {
-          "title": "The others fail",
-          "body": "$\\{a^nb^nc^m\\}\\cap\\{a^mb^nc^n\\}=\\{a^nb^nc^n\\}$ is not context-free, so intersection is not closed; by De Morgan complement is not closed either. $\\{ww^R\\}$ is a CFL that no DPDA accepts."
+          "title": "(A)",
+          "body": "A deterministic pushdown automaton cannot accept every context-free language, for example not $ww^R$. False."
+        },
+        {
+          "title": "(C)",
+          "body": "$\\{a^n b^n c^m\\} \\cap \\{a^m b^n c^n\\} = \\{a^n b^n c^n\\}$ is not context-free. False."
+        },
+        {
+          "title": "(D)",
+          "body": "With union and complement we could build the intersection. So the complement fails too. False."
+        },
+        {
+          "title": "Answer",
+          "body": "Option (B)."
         }
       ],
       "answer": {
@@ -276,12 +288,20 @@
       ],
       "steps": [
         {
-          "title": "Upper bound",
-          "body": "Each DFA state of the subset construction is a subset of the $N$ NFA states, so there are at most $2^N$ of them."
+          "title": "From NFA to DFA",
+          "body": "Each state of the DFA is a set of states of the NFA. $N$ states have $2^N$ subsets. So more than $2^N$ are never needed."
         },
         {
-          "title": "Bound is reached",
-          "body": "There are NFAs with $N$ states whose minimal DFA has exactly $2^N$ states (e.g. the classic Moore/Meyer–Fischer families; \"the $k$-th symbol from the end is $a$\" already needs $2^k$ states from a $(k+1)$-state NFA). So in the worst case the minimal DFA has $2^N$ states."
+          "title": "Is this number really reached?",
+          "body": "Yes, for every $N$ there are NFAs whose smallest DFA has all $2^N$ states."
+        },
+        {
+          "title": "Answer",
+          "body": "$2^N$, option (B)."
+        },
+        {
+          "title": "A feeling for it",
+          "body": "\"The $k$-th letter from the end is $a$\" needs $k + 1$ states as an NFA, but $2^k$ as a DFA, because the DFA must remember the last $k$ letters."
         }
       ],
       "answer": {
@@ -703,12 +723,16 @@
       ],
       "steps": [
         {
-          "title": "Direction matters",
-          "body": "Entering privileged mode must be controlled (trap/interrupt to a fixed OS entry), otherwise user code could seize the machine. Leaving privileged mode only gives up power, so it cannot be abused."
+          "title": "From non-privileged to privileged",
+          "body": "This must be guarded, because otherwise any program could take over the machine. It needs an interrupt or a trap."
         },
         {
-          "title": "What is needed",
-          "body": "Hence no interrupt (A, B) is required, and the instruction that drops to user mode need not itself be restricted: a non-privileged instruction that does not cause an interrupt suffices (D)."
+          "title": "From privileged to non-privileged",
+          "body": "Here rights are only **given up**. This is harmless and needs no guard."
+        },
+        {
+          "title": "Answer",
+          "body": "An instruction that is not privileged and makes no interrupt is enough: option (D)."
         }
       ],
       "answer": {
@@ -966,12 +990,20 @@
       ],
       "steps": [
         {
-          "title": "Check A",
-          "body": "For $S\\to AB,\\ A\\to a,\\ B\\to b$ (unambiguous): leftmost $S\\Rightarrow AB\\Rightarrow aB\\Rightarrow ab$; rightmost $S\\Rightarrow AB\\Rightarrow Ab\\Rightarrow ab$. The derivations differ, so **A is false**."
+          "title": "(A)",
+          "body": "Take $S \\to AB$, $A \\to a$, $B \\to b$. It is unambiguous. Leftmost: $S, AB, aB, ab$. Rightmost: $S, AB, Ab, ab$. They are different, so (A) is false."
         },
         {
-          "title": "Check B, C, D",
-          "body": "LL(1) is top-down (true). LALR uses lookaheads and handles strictly more grammars than SLR (true). LR(k) grammars are always unambiguous (true)."
+          "title": "What is true instead",
+          "body": "Each word has only one leftmost derivation, one rightmost derivation and one **parse tree**."
+        },
+        {
+          "title": "The others",
+          "body": "LL(1) works top-down. LALR uses better lookaheads than SLR. An LR(k) grammar is never ambiguous."
+        },
+        {
+          "title": "Answer",
+          "body": "Option (A)."
         }
       ],
       "answer": {
@@ -1276,12 +1308,20 @@
       ],
       "steps": [
         {
-          "title": "Expressible ones",
-          "body": "A: $\\pi_Y(\\sigma_{X=v}(Adj))$. B: $\\pi_X(\\sigma_{X=Y}(Adj))$. C: self-loops plus 2-cycles via one self-join of $Adj$ with $X,Y$ swapped — constant length."
+          "title": "Constant length",
+          "body": "The expression may not grow with the graph. So it can use only a fixed number of joins."
         },
         {
-          "title": "Reachability",
-          "body": "Reaching a vertex may need paths of any length up to $|V|-1$; an expression with $k$ joins captures only paths of length $\\le k+1$. Transitive closure is not expressible in relational algebra."
+          "title": "(A), (B), (C)",
+          "body": "A selection for the neighbours, a selection $X = Y$ for loops, and one join of Adj with itself for cycles of length two."
+        },
+        {
+          "title": "(D)",
+          "body": "A path can have any length. With $k$ joins we only find paths up to length $k + 1$, and a longer one is always possible."
+        },
+        {
+          "title": "Answer",
+          "body": "Option (D). Reachability needs recursion."
         }
       ],
       "answer": {
@@ -1882,12 +1922,20 @@
       ],
       "steps": [
         {
-          "title": "Indirect and indexed",
-          "body": "- Indirect: the parameter holds the address of the array, and the callee reaches the data through it → **passing array as parameter (III)**.\n- Indexed: base address of the array + index register → **array implementation (I)**."
+          "title": "X. Indirect addressing",
+          "body": "The operand is found through a stored address. When an array is passed, only its address is passed: III."
         },
         {
-          "title": "Base register",
-          "body": "Addresses are offsets from a base register that the loader sets, so the program runs wherever it is loaded → **writing relocatable code (II)**."
+          "title": "Y. Indexed addressing",
+          "body": "Start address plus index: exactly how `A[i]` is found: I."
+        },
+        {
+          "title": "Z. Base register addressing",
+          "body": "If the program is moved, only the base register changes: relocatable code, II."
+        },
+        {
+          "title": "Answer",
+          "body": "Option (A)."
         }
       ],
       "answer": {
@@ -2609,12 +2657,20 @@
       ],
       "steps": [
         {
-          "title": "Hardware sources",
-          "body": "Devices raise I/O-completion interrupts; the timer raises the time-slice interrupt; power failure raises a high-priority (non-maskable) interrupt. All three are asynchronous signals to the CPU."
+          "title": "Device and timer",
+          "body": "A device reports that it has finished. The timer reports that the time slice is over. Both are interrupts."
         },
         {
-          "title": "The scheduler",
-          "body": "The scheduler is kernel code that runs only after an interrupt or system call has already stopped the process. It is a consequence of an interrupt, not a source of one."
+          "title": "Power failure",
+          "body": "An urgent interrupt that cannot be switched off."
+        },
+        {
+          "title": "Scheduler",
+          "body": "It is a part of the operating system and only runs **after** an interrupt has already stopped the process. It then chooses the next one."
+        },
+        {
+          "title": "Answer",
+          "body": "Option (C)."
         }
       ],
       "answer": {
@@ -2771,12 +2827,24 @@
       ],
       "steps": [
         {
-          "title": "Option (C)",
-          "body": "$AB \\to C$, $C \\to AD$. Keys: $AB$ and $BC$. $C \\to AD$ violates BCNF (C is not a superkey). Any BCNF decomposition must separate $C$ from $AB$ (as $CAD$ and $CB$), losing $AB \\to C$ — no lossless, dependency-preserving BCNF decomposition."
+          "title": "Look at (C)",
+          "body": "$AB \\to C$ and $C \\to AD$. The keys are $AB$ and $BC$. $C$ alone is no key, so $C \\to AD$ breaks BCNF."
         },
         {
-          "title": "Others work",
-          "body": "(A) $AB$, $BCD$. (B) $AB$, $BC$, $CD$. (D) $A$ is a key; R is already BCNF. All lossless and preserving."
+          "title": "Try to split",
+          "body": "We get $(C, A, D)$ and $(C, B)$. Now $A$, $B$ and $C$ are in no table together, and $AB \\to C$ is lost."
+        },
+        {
+          "title": "(A) and (B)",
+          "body": "They are chains. $(A, B), (B, C, D)$ and $(A, B), (B, C), (C, D)$ keep everything."
+        },
+        {
+          "title": "(D)",
+          "body": "$A$ is the key, and the table is in BCNF already."
+        },
+        {
+          "title": "Answer",
+          "body": "Option (C)."
         }
       ],
       "answer": {
@@ -2821,12 +2889,24 @@
       ],
       "steps": [
         {
-          "title": "Option (C)",
-          "body": "$\\{t \\mid \\neg(t \\in R_1)\\}$ returns every tuple not in $R_1$ — infinitely many. Unsafe."
+          "title": "What safe means",
+          "body": "The result is always finite and uses only values from the database."
         },
         {
-          "title": "Others",
-          "body": "(A) and (D) bind $t[A]$ to a value of $R_1$ (and of $R_2$ in D), so their results are finite. In (B), whenever $R_1$ has a tuple with $A = \\text{\"x\"}$, $t[A]$ is forced to equal a value of $R_2$. (C) is unbounded for **every** database state — the intended unsafe expression."
+          "title": "(C)",
+          "body": "It asks for all tuples that are **not** in $R_1$. There are infinitely many. Not safe."
+        },
+        {
+          "title": "(A) and (D)",
+          "body": "The value of $t$ must appear in $R_1$. So the result is finite."
+        },
+        {
+          "title": "(B)",
+          "body": "Here $t$ is tied to values of $R_2$ whenever $R_1$ has a tuple with $A = $ \"x\". (Strictly it can be unsafe if there is none, but (C) is unsafe for **every** database.)"
+        },
+        {
+          "title": "Answer",
+          "body": "Option (C)."
         }
       ],
       "answer": {

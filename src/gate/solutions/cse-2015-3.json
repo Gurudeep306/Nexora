@@ -272,12 +272,16 @@
       ],
       "steps": [
         {
-          "title": "Read the claim",
-          "body": "\"Alexander turned towards India **since** he had conquered Persia\" states that conquering Persia was the cause/precondition of turning to India."
+          "title": "What \"since\" says here",
+          "body": "Conquering Persia was the reason why he turned to India."
         },
         {
-          "title": "Infer only what is stated",
-          "body": "If Persia was the reason, then had he not conquered Persia he would not have turned to India: option **A**. B, C and D add facts (ambition, army control, kingdom borders) that the sentence never mentions."
+          "title": "What follows",
+          "body": "Without this reason he would not have turned to India: option (A)."
+        },
+        {
+          "title": "The others",
+          "body": "His ambition (B), his control of the army (C) and the borders (D) are not mentioned in the sentence."
         }
       ],
       "answer": {
@@ -2665,12 +2669,20 @@
       ],
       "steps": [
         {
-          "title": "Check S1",
-          "body": "Segment 1: $Y[i] = X[0][i] = 0 + i = i$. Segment 2: $Y[i] = X[i][0] = i + 0 = i$. Same ⇒ S1 true."
+          "title": "S1",
+          "body": "$X[0][i] = 0 + i = i$ and $X[i][0] = i + 0 = i$. Both segments put the same values into Y. True."
         },
         {
-          "title": "Check S2 and S3",
-          "body": "Row-major: address of $X[i][j] = \\text{base} + (i n + j)\\,s$.\n\nSegment 1 walks row 0: offsets $0,1,\\dots,n-1$ ⇒ contiguous (S2 true).\n\nSegment 2 walks column 0: offsets $0, n, 2n, \\dots$ ⇒ gaps of $n-1 \\ge 1$ elements (S3 false)."
+          "title": "S2",
+          "body": "C stores a matrix row by row. Segment 1 reads row $0$, whose elements lie side by side. True."
+        },
+        {
+          "title": "S3",
+          "body": "Segment 2 reads column $0$. From one element to the next we jump over a whole row. Not contiguous: false."
+        },
+        {
+          "title": "Answer",
+          "body": "Only S1 and S2: option (C)."
         }
       ],
       "answer": {
@@ -3303,12 +3315,24 @@
       ],
       "steps": [
         {
-          "title": "Mask the last octet",
-          "body": "Host bits $=32-27=5$, so the mask's last octet is $11100000_2=224$.\n$$144=10010000_2,\\quad 10010000_2\\wedge11100000_2=10000000_2=128$$\nSo 200.10.11.144 lies in the /27 block that starts at **.128** (144 is not a multiple of 32)."
+          "title": "How big is a block?",
+          "body": "/27 leaves $32 - 27 = 5$ bits for hosts: $2^5 = 32$ addresses in each block. The blocks begin at $0, 32, 64, 96, 128, 160, \\dots$"
         },
         {
-          "title": "Broadcast and last host",
-          "body": "Block $=128\\ldots128+31=159$. Broadcast $=200.10.11.159$, so the last assignable host is $200.10.11.158$.\n\nFourth octet $=\\mathbf{158}$."
+          "title": "Which block?",
+          "body": "$144$ lies between $128$ and $160$. So the block goes from $128$ to $159$."
+        },
+        {
+          "title": "The last host",
+          "body": "$159$ is the broadcast address (all host bits $1$). The one before it is the last for a host."
+        },
+        {
+          "title": "Answer",
+          "body": "$158$."
+        },
+        {
+          "title": "Common mistake",
+          "body": "Beginning to count at $144$. The network starts at a multiple of $32$, and $144$ is none."
         }
       ],
       "answer": {
@@ -3576,12 +3600,20 @@
       ],
       "steps": [
         {
-          "title": "Range of g",
-          "body": "$\\sin n$ for integers is dense in $[-1,1]$, so for infinitely many $n$, $g(n)=n^{1+\\sin n}$ is close to $n^0$ and for infinitely many it is close to $n^2$."
+          "title": "Look at the exponent",
+          "body": "$\\sin n$ moves between $-1$ and $1$. So $g(n)$ is sometimes near $n^0 = 1$ and sometimes near $n^2$, again and again for larger $n$."
         },
         {
-          "title": "Check both statements",
-          "body": "- I. $f=O(g)$ fails: when $\\sin n\\approx-1$, $g(n)\\approx1$ while $f(n)=n$.\n- II. $f=\\Omega(g)$ fails: when $\\sin n\\approx1$, $g(n)\\approx n^2\\gg n$.\n\nNeither holds."
+          "title": "I",
+          "body": "It needs $n \\le c \\cdot g(n)$ from some point on. It fails whenever $g(n)$ is near $1$."
+        },
+        {
+          "title": "II",
+          "body": "It needs $n \\ge c \\cdot g(n)$ from some point on. It fails whenever $g(n)$ is near $n^2$."
+        },
+        {
+          "title": "Answer",
+          "body": "Neither: option (D). Some functions cannot be compared."
         }
       ],
       "answer": {
@@ -4185,12 +4217,28 @@
       ],
       "steps": [
         {
-          "title": "Reductions",
-          "body": "$L_1\\le_pL_2$, $L_3\\le_pL_2$, $L_2\\le_pL_4$, so also $L_1,L_3\\le_pL_4$ by transitivity."
+          "title": "Reading a reduction",
+          "body": "\"$X$ is reducible to $Y$\" means: $Y$ is at least as hard as $X$. If $Y$ is easy, so is $X$."
         },
         {
-          "title": "Statements",
-          "body": "- I. $L_4\\in P\\Rightarrow L_2\\in P$. **True.**\n- II. $L_1$ or $L_3\\in P$ says nothing about the harder $L_2$. **False.**\n- III. $L_1$ and $L_3$ are unrelated to each other. **False.**\n- IV. $L_4\\in P\\Rightarrow L_2\\in P\\Rightarrow L_1,L_3\\in P$. **True.**"
+          "title": "The order",
+          "body": "$L_1$ and $L_3$ reduce to $L_2$, and $L_2$ to $L_4$."
+        },
+        {
+          "title": "I and IV",
+          "body": "If $L_4$ is in P, everything below it is too: $L_2$, and then $L_1$ and $L_3$. Both true."
+        },
+        {
+          "title": "II",
+          "body": "$L_1$ or $L_3$ being easy says nothing about the harder $L_2$. False."
+        },
+        {
+          "title": "III",
+          "body": "$L_1$ and $L_3$ have nothing to do with each other. False."
+        },
+        {
+          "title": "Answer",
+          "body": "Option (C)."
         }
       ],
       "answer": {

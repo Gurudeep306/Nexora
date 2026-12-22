@@ -292,12 +292,28 @@
       ],
       "steps": [
         {
-          "title": "Rule",
-          "body": "A tree is a leaf/NULL or `(X Y Z)` with **exactly three** components."
+          "title": "The rule",
+          "body": "Every bracket has exactly **three** parts: node, left, right."
         },
         {
-          "title": "Check each option",
-          "body": "- (A) inner group `(4 5 6 7)` has four items → invalid.\n- (B) `(1 (2 3 4) 5 6) 7)` has 2 opening and 3 closing brackets, and the outer group has four items → invalid.\n- (C) `(1 (2 3 4) (5 6 7))`: root 1, left `(2 3 4)`, right `(5 6 7)`, each with three items → valid.\n- (D) `(4 5)` has only two items → invalid."
+          "title": "(A)",
+          "body": "`(4 5 6 7)` has four parts."
+        },
+        {
+          "title": "(B)",
+          "body": "More brackets are closed than opened."
+        },
+        {
+          "title": "(D)",
+          "body": "`(4 5)` has only two parts."
+        },
+        {
+          "title": "(C)",
+          "body": "`(2 3 4)`, `(5 6 7)` and the outer bracket have three each."
+        },
+        {
+          "title": "Answer",
+          "body": "Option (C)."
         }
       ],
       "answer": {
@@ -501,12 +517,20 @@
       ],
       "steps": [
         {
-          "title": "List the tokens",
-          "body": "| # | Token | Kind |\n|---|---|---|\n| 1 | `printf` | identifier |\n| 2 | `(` | punctuator |\n| 3 | `\"i=%d, &i=%x\"` | string literal |\n| 4 | `,` | punctuator |\n| 5 | `i` | identifier |\n| 6 | `,` | punctuator |\n| 7 | `&` | operator |\n| 8 | `i` | identifier |\n| 9 | `)` | punctuator |\n| 10 | `;` | punctuator |"
+          "title": "What a token is",
+          "body": "The smallest unit for the compiler: a name, a constant, a string, an operator or a sign."
+        },
+        {
+          "title": "A string is one token",
+          "body": "`\"i=%d, &i=%x\"` counts as one, whatever is inside."
         },
         {
           "title": "Count",
-          "body": "There are 10 tokens."
+          "body": "`printf`, `(`, the string, `,`, `i`, `,`, `&`, `i`, `)`, `;` make $10$."
+        },
+        {
+          "title": "Answer",
+          "body": "Option (C). $26$ would be close to counting characters."
         }
       ],
       "answer": {
@@ -658,12 +682,16 @@
       ],
       "steps": [
         {
-          "title": "Must be saved",
-          "body": "General-purpose registers and the program counter are part of the process's execution state; losing them corrupts the process, so they are saved in the PCB."
+          "title": "What must not be lost",
+          "body": "The registers and the program counter exist only in the processor. Without them the process could not go on. They must be saved."
         },
         {
-          "title": "Need not be saved",
-          "body": "The TLB only caches translations that are already in the page table. On a switch it is flushed or its entries are ASID-tagged; it is rebuilt from the page table on later misses."
+          "title": "The translation look-aside buffer",
+          "body": "It is only a fast copy of parts of the page table. It can be emptied, and it fills again by itself."
+        },
+        {
+          "title": "Answer",
+          "body": "Option (B)."
         }
       ],
       "answer": {
@@ -889,12 +917,20 @@
       ],
       "steps": [
         {
-          "title": "Expressible queries",
-          "body": "- (A) $\\pi_{name,address}(employee \\bowtie department)$.\n- (B) $\\pi_{name}(\\sigma_{name = deptname}(employee \\bowtie department))$.\n- (D) $\\pi_{name}(\\sigma_{deptno = d}(employee))$."
+          "title": "What the basic operations can do",
+          "body": "They choose, combine and compare rows. They never calculate a new value from several rows."
         },
         {
-          "title": "Not expressible",
-          "body": "(C) needs $\\text{SUM}(salary)$, an aggregate function. The basic operators $\\sigma, \\pi, \\times, \\bowtie, \\cup, \\cap, -$ only produce tuples built from existing values, so they cannot compute a sum."
+          "title": "(A), (B), (D)",
+          "body": "A join and a projection, a join with a comparison, a selection. All possible."
+        },
+        {
+          "title": "(C)",
+          "body": "A sum needs all salaries together. This is an aggregate function and does not belong to the basic operations."
+        },
+        {
+          "title": "Answer",
+          "body": "Option (C)."
         }
       ],
       "answer": {
@@ -1213,12 +1249,20 @@
       ],
       "steps": [
         {
-          "title": "Latency on a pipeline",
-          "body": "With $k$ stages and clock period $t_p = \\max(\\text{stage delay}) + \\text{latch delay}$, one instruction takes $T_1 = k \\cdot t_p$."
+          "title": "Non-pipelined",
+          "body": "One instruction needs the sum of the times of all stages."
         },
         {
-          "title": "Compare",
-          "body": "The non-pipelined CPU takes $T_2 = \\sum \\text{stage delays} \\le k\\cdot\\max(\\text{stage delay}) \\le k\\cdot t_p = T_1$. Hence $T_1 \\ge T_2$, with equality only for perfectly balanced stages and zero latch delay."
+          "title": "Pipelined",
+          "body": "Every stage gets the same time, that of the slowest one, plus the delay of the registers between the stages. So one instruction needs at least as long."
+        },
+        {
+          "title": "Answer",
+          "body": "$T_1 \\ge T_2$, option (B)."
+        },
+        {
+          "title": "Then why use a pipeline?",
+          "body": "It finishes **more** instructions in the same time, because several are worked on at once. A single one does not get faster."
         }
       ],
       "answer": {
@@ -1263,12 +1307,16 @@
       ],
       "steps": [
         {
-          "title": "When interrupts are recognised",
-          "body": "The 8085 checks the interrupt inputs during the last clock cycle of each instruction (and in HALT/HOLD states). If one is pending, it acknowledges it after finishing the current instruction."
+          "title": "When does the 8085 look?",
+          "body": "At the end of every instruction. An instruction is never stopped in the middle."
         },
         {
-          "title": "Apply to TRAP",
-          "body": "TRAP is non-maskable but follows the same rule: it is checked at the end of the execution of each instruction, not instantly and not on a timer."
+          "title": "Is TRAP special?",
+          "body": "It cannot be switched off, but it is looked at in the same moment as the others."
+        },
+        {
+          "title": "Answer",
+          "body": "At the end of the execution of each instruction: option (C)."
         }
       ],
       "answer": {
@@ -1637,12 +1685,20 @@
       ],
       "steps": [
         {
-          "title": "Bytes per pixel",
-          "body": "$256=2^8$ ⇒ 8 bits = 1 byte. $16\\text{ million}\\approx2^{24}$ ⇒ 24 bits = 3 bytes."
+          "title": "Bytes for one pixel",
+          "body": "$256$ colours need $8$ bits, or $1$ byte. $16$ million colours need $24$ bits, or $3$ bytes."
         },
         {
-          "title": "Memory per mode",
-          "body": "| Mode | Pixels | Bytes |\n|---|---|---|\n| A: 1600×400, 256 col | 640,000 | 640,000 |\n| B: 1600×400, 16M col | 640,000 | 1,920,000 |\n| C: 800×400, 16M col | 320,000 | 960,000 |\n| D: 800×800, 256 col | 640,000 | 640,000 |\n\nOnly B exceeds $1{,}048{,}576$ bytes."
+          "title": "Memory needed",
+          "body": "(A) $1600 \\times 400 \\times 1 = 640000$. (B) $1600 \\times 400 \\times 3 = 1920000$. (C) $800 \\times 400 \\times 3 = 960000$. (D) $800 \\times 800 \\times 1 = 640000$."
+        },
+        {
+          "title": "Compare",
+          "body": "$1$ MB is $1048576$ bytes. Only (B) needs more."
+        },
+        {
+          "title": "Answer",
+          "body": "Option (B). The size of the monitor plays no role."
         }
       ],
       "answer": {
@@ -2372,12 +2428,24 @@
       ],
       "steps": [
         {
-          "title": "Valid schemes",
-          "body": "**(A)** Hold nothing while requesting ⇒ no hold-and-wait.\n\n**(B)** Requests in increasing resource order ⇒ no circular wait.\n\n**(D)** Get everything before starting ⇒ no hold-and-wait."
+          "title": "What prevention means",
+          "body": "One of the four conditions for a deadlock is made impossible."
         },
         {
-          "title": "Invalid scheme",
-          "body": "**(C)** is a growing/shrinking (two-phase) rule: a process may still hold $R_1$ and request $R_2$ while another holds $R_2$ and requests $R_1$ — deadlock is possible."
+          "title": "(A) and (D)",
+          "body": "A process never holds something while it asks for more. Hold and wait is impossible."
+        },
+        {
+          "title": "(B)",
+          "body": "Everyone asks in rising order, so no circle can form."
+        },
+        {
+          "title": "(C)",
+          "body": "A process may still hold $R_1$ and ask for $R_2$, while another holds $R_2$ and asks for $R_1$. Neither has released anything yet, so the rule is kept, and they are in a deadlock."
+        },
+        {
+          "title": "Answer",
+          "body": "Option (C)."
         }
       ],
       "answer": {
@@ -2920,12 +2988,16 @@
       ],
       "steps": [
         {
-          "title": "Problem P1",
-          "body": "Simulate the finite automaton on the given string (for an NFA, track the state set). It halts after $|w|$ moves and answers yes/no — **decidable**."
+          "title": "P1",
+          "body": "Follow the string through the automaton. After the last symbol we know the answer. Decidable."
         },
         {
-          "title": "Problem P2",
-          "body": "Remove useless symbols, ε- and unit productions (CNF). Build a graph with an edge $A\\to B$ if $A\\to BC$ or $A\\to CB$. $L(G)$ is infinite iff this graph has a cycle — **decidable**."
+          "title": "P2",
+          "body": "Clean up the grammar and draw an arrow from each variable to the variables that it uses. There are infinitely many strings exactly when a useful variable can come back to itself, that is, when there is a cycle. This can be tested. Decidable."
+        },
+        {
+          "title": "Answer",
+          "body": "Both: option (A)."
         }
       ],
       "answer": {
@@ -3937,12 +4009,20 @@
       "given": "| Address | Byte |\n|---|---|\n| 3050H | DAH (opcode of IN) |\n| 3051H | 09H (port address) |",
       "steps": [
         {
-          "title": "Required condition",
-          "body": "The peripheral may drive the data bus only in an I/O read cycle: $IO/\\overline{M} = 1$ **and** $\\overline{RD} = 0$."
+          "title": "When may the device answer?",
+          "body": "Only when the processor reads, and only when it reads from a device, not from memory."
         },
         {
-          "title": "Logic",
-          "body": "$\\overline{IOR} = \\overline{RD} + \\overline{IO/\\overline{M}}$, i.e. $\\overline{IOR}$ is low exactly when $\\overline{RD} = 0$ and $IO/\\overline{M} = 1$ (an OR gate with $IO/\\overline{M}$ inverted, or a 3-to-8 decoder)."
+          "title": "The two signals",
+          "body": "$\\overline{RD} = 0$ means read. $IO/\\overline M = 1$ means a device."
+        },
+        {
+          "title": "Combine",
+          "body": "$\\overline{IOR} = \\overline{RD} + \\overline{(IO/\\overline M)}$. It is $0$ (active) only when both conditions hold."
+        },
+        {
+          "title": "Answer",
+          "body": "By combining the signals $IO/\\overline M$ and $\\overline{RD}$."
         }
       ],
       "answer": {
@@ -4655,12 +4735,20 @@
       ],
       "steps": [
         {
-          "title": "Each value computed once",
-          "body": "The first call fib(k) computes and stores f[k]; any later call fib(k) hits box (1) and returns f[k] in O(1)."
+          "title": "What the array changes",
+          "body": "Each value is calculated only once. After that it is read from the array."
         },
         {
           "title": "Count the calls",
-          "body": "The first evaluation of fib(n) calls fib(n−1) (which fills f[2..n−1]) and then fib(n−2), which is already stored. So each k from 2 to n does one full evaluation making 2 calls: total calls $\\le 2(n-1) + 1 = O(n)$, each O(1) work.\n\nTime $= \\Theta(n)$ (versus exponential without memoisation)."
+          "body": "For each $k$ from $2$ to $n$ there is one real calculation, and it makes two calls. Together about $2n$ calls."
+        },
+        {
+          "title": "Each call",
+          "body": "Constant time."
+        },
+        {
+          "title": "Answer",
+          "body": "$O(n)$. Without the array the time would be exponential, because the same values are calculated again and again."
         }
       ],
       "answer": {
@@ -4951,12 +5039,20 @@
       ],
       "steps": [
         {
-          "title": "Reader boxes",
-          "body": "- (1) After R = R + 1 the reader is admitted; release the lock: `signal(mutex)`.\n- (2) A writer is active (W = 1); release the lock before retrying, else nobody (including the writer finishing) can ever get mutex: `signal(mutex)`."
+          "title": "Box (1)",
+          "body": "The reader has counted itself. The lock can be given back: `signal(mutex)`."
         },
         {
-          "title": "Writer box",
-          "body": "A writer must wait while any reader reads or another writer writes:\n\n- (3) `R != 0 || W != 0` (equivalently `R > 0 || W == 1`) — then signal and retry."
+          "title": "Box (2)",
+          "body": "A writer is at work. The reader must give the lock back **before** it tries again. Otherwise the writer could never report that it has finished: `signal(mutex)`."
+        },
+        {
+          "title": "Box (3)",
+          "body": "When must a writer wait? If somebody is reading or writing: `R != 0 || W != 0`."
+        },
+        {
+          "title": "Answer",
+          "body": "**(1) signal(mutex), (2) signal(mutex), (3) R != 0 or W != 0.**"
         }
       ],
       "answer": {
@@ -4977,12 +5073,16 @@
       ],
       "steps": [
         {
-          "title": "Readers never check for waiting writers",
-          "body": "A reader only tests W == 0. A waiting writer does not set W (it only sets W = 1 after succeeding), so new readers keep entering."
+          "title": "What a reader checks",
+          "body": "Only whether W is $0$. It does not see that a writer is waiting, because a waiting writer does not change W."
         },
         {
-          "title": "Starvation scenario",
-          "body": "Reader r1 is reading (R = 1). Before r1 finishes, r2 enters (R = 2); r1 leaves (R = 1); r3 enters before r2 leaves, and so on. R never reaches 0, so the writer's test (3) always fails and it loops forever.\n\nSo **yes**, writers can starve."
+          "title": "How a writer can starve",
+          "body": "Reader 1 is reading. Before it ends, reader 2 comes in. Before that one ends, reader 3 comes in, and so on. R never becomes $0$."
+        },
+        {
+          "title": "Answer",
+          "body": "**Yes.** The writer can go round its loop forever."
         }
       ],
       "answer": {
@@ -5476,12 +5576,20 @@
       ],
       "steps": [
         {
-          "title": "View V: balance after each transaction",
-          "body": "```sql\nCREATE VIEW V (acctno, date, balance) AS\n  SELECT acctno, date, SUM(amount)\n  FROM TP\n  GROUP BY acctno, date;\n```\nWith at most one transaction per day, each (acctno, date) group is the balance after exactly one transaction."
+          "title": "What TP gives",
+          "body": "For each day the transactions up to this day. If we add their amounts, we have the balance on this day."
         },
         {
-          "title": "Minimum balance per account",
-          "body": "```sql\nSELECT acctno, MIN(balance)\nFROM V\nGROUP BY acctno;\n```\nThe initial 0 balance never appears in V (every row includes at least one transaction), as required."
+          "title": "A view for the balances",
+          "body": "```sql\\nCREATE VIEW V (acctno, date, balance) AS\\nSELECT acctno, date, SUM(amount)\\nFROM   TP\\nGROUP BY acctno, date;\\n```"
+        },
+        {
+          "title": "The smallest for each account",
+          "body": "```sql\\nSELECT acctno, MIN(balance)\\nFROM   V\\nGROUP BY acctno;\\n```"
+        },
+        {
+          "title": "Why the 0 at the start does not count",
+          "body": "Each row of V contains at least one transaction. The empty account never appears."
         }
       ],
       "answer": {

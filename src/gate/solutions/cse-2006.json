@@ -843,12 +843,24 @@
       ],
       "steps": [
         {
-          "title": "Trace",
-          "body": "Start $i=n,\\ j=0$. Each iteration (body empty) runs the update: $i\\leftarrow\\lfloor i/2\\rfloor$, then $j\\leftarrow j+i$. Loop stops when $i=0$.\n\nExample $n=16$: $i=8,j=8$; $i=4,j=12$; $i=2,j=14$; $i=1,j=15$; $i=0,j=15$."
+          "title": "Order in the loop",
+          "body": "First $i$ is halved, then the new $i$ is added to $j$."
         },
         {
-          "title": "Sum",
-          "body": "$$val(j)=\\sum_{k\\ge1}\\left\\lfloor\\frac{n}{2^k}\\right\\rfloor\\le n\\left(\\tfrac12+\\tfrac14+\\dots\\right)<n,$$ and $val(j)\\ge\\lfloor n/2\\rfloor$. Hence $val(j)=\\Theta(n)$."
+          "title": "Example n = 16",
+          "body": "$j = 8 + 4 + 2 + 1 = 15$."
+        },
+        {
+          "title": "In general",
+          "body": "$j \\approx \\frac n2 + \\frac n4 + \\frac n8 + \\dots$, which is less than $n$. The first term alone is already about $\\frac n2$."
+        },
+        {
+          "title": "Answer",
+          "body": "$\\Theta(n)$, option (C)."
+        },
+        {
+          "title": "Common mistake",
+          "body": "The number of **rounds** is $\\log n$, but the question asks for the **value** of $j$."
         }
       ],
       "answer": {
@@ -1899,12 +1911,20 @@
       ],
       "steps": [
         {
-          "title": "Check (A), (C), (D)",
-          "body": "- (A) DCFL $\\cap$ regular is a DCFL (product of DPDA with DFA) — true.\n- (C) $L_1 \\cup L_2$: both are CFLs and CFLs are closed under union — true.\n- (D) $L_1 \\cap L_2$ is recursive; recursive $\\cap$ RE is RE — true."
+          "title": "(A) and (C)",
+          "body": "A deterministic pushdown automaton and a finite automaton can run side by side, so (A) is true. The union of two context-free languages is context-free, so (C) is true."
         },
         {
-          "title": "Refute (B)",
-          "body": "Take $L_1 = \\Sigma^*$ (regular). Then $L_3 \\cap L_1 = L_3$, which is RE but **not** recursive. So (B) is false."
+          "title": "(D)",
+          "body": "$L_1 \\cap L_2$ can be decided. Then run the machine for $L_3$: the result is recursively enumerable. True."
+        },
+        {
+          "title": "(B)",
+          "body": "Let $L_1$ be all strings. Then $L_3 \\cap L_1 = L_3$, which is not recursive. False."
+        },
+        {
+          "title": "Answer",
+          "body": "Option (B)."
         }
       ],
       "answer": {
@@ -3763,12 +3783,24 @@
       ],
       "steps": [
         {
-          "title": "Reduce to equal prefix values",
-          "body": "Let $D_0 = 0$, $D_t = D_{t-1} + a_t - b_t$. Then $\\sum_{s=i}^{j} a_s = \\sum_{s=i}^{j} b_s \\iff D_j = D_{i-1}$."
+          "title": "Turn it into one sequence",
+          "body": "Let $D_t$ be the sum of $a_1 - b_1, \\dots, a_t - b_t$, with $D_0 = 0$. The two sums from $i$ to $j$ are equal exactly when $D_j = D_{i-1}$."
         },
         {
-          "title": "Longest span",
-          "body": "For each value $v \\in [-n, n]$ store the first $t$ with $D_t = v$ in an array of size $2n+1$. Scanning $t = 0..n$, the best span ending at $t$ is $t - \\text{first}[D_t]$; keep the maximum. One pass: $\\Theta(n)$ time, $\\Theta(n)$ space."
+          "title": "New question",
+          "body": "Which two equal values of $D$ are farthest apart?"
+        },
+        {
+          "title": "One pass",
+          "body": "$D$ is always between $-n$ and $n$. Keep an array with the **first** place of each value. When a value comes again, compare the distance with the best so far."
+        },
+        {
+          "title": "Cost",
+          "body": "One pass over $n$ elements and an array of $2n + 1$ places: $\\Theta(n)$ time and space."
+        },
+        {
+          "title": "Answer",
+          "body": "Option (C)."
         }
       ],
       "answer": {
@@ -4019,12 +4051,20 @@
       ],
       "steps": [
         {
-          "title": "Parse",
-          "body": "S → E R. The first E derives just F → 2 (next token is `*`). R → * E {print *} R, and this E → F + E derives 3 + 4, then the last R → ε."
+          "title": "How the grammar groups the input",
+          "body": "$R \\to * E$: everything after the `*` is one $E$, and $E$ contains `3 + 4`. So the input is read as $2 * (3 + 4)$."
         },
         {
-          "title": "Run the actions in order",
-          "body": "1. F → id(2): print **2**\n2. Inside R, E → F + E: F → id(3) prints **3**, inner E → F → id(4) prints **4**, then the action after `F + E` prints **+**\n3. Back in R, after E: print **\\***\n\nOutput: `2 3 4 + *`."
+          "title": "When things are printed",
+          "body": "A number is printed when it is read. An operator is printed **after** its right side is finished."
+        },
+        {
+          "title": "Run it",
+          "body": "`2`, then inside $E$: `3`, `4`, `+`, and at last `*`."
+        },
+        {
+          "title": "Answer",
+          "body": "`2 3 4 + *`, option (D). Here `+` binds more tightly than `*`, unlike in normal arithmetic."
         }
       ],
       "answer": {
@@ -4891,12 +4931,20 @@
       ],
       "steps": [
         {
-          "title": "Degree formula",
-          "body": "Choose the 2 common elements: $\\binom k2$ ways; the other $n-k$ elements may be in $T$ or not: $2^{n-k}$. So $f(k)=\\binom k2 2^{n-k}$."
+          "title": "Degree of a set with k elements",
+          "body": "Choose the two common elements: $\\binom k2$ ways. The $n - k$ elements outside may be there or not: $2^{n-k}$ ways. Together $\\binom k2 2^{n-k}$."
         },
         {
-          "title": "Compare $k$",
-          "body": "$f(2)=2^{n-2}$ (less 1), $f(3)=3\\cdot2^{n-3}$, $f(4)=6\\cdot2^{n-4}=3\\cdot2^{n-3}$, $f(5)=10\\cdot2^{n-5}=2.5\\cdot2^{n-3}$.\n\nRatio $\\dfrac{f(k+1)}{f(k)}=\\dfrac{k+1}{2(k-1)}$, which is $\\ge1$ only for $k\\le3$, so the maximum is $f(3)=f(4)=3\\cdot2^{n-3}$."
+          "title": "Try different k",
+          "body": "- $k = 2$: $1 \\cdot 2^{n-2} = 2 \\cdot 2^{n-3}$\\n- $k = 3$: $3 \\cdot 2^{n-3}$\\n- $k = 4$: $6 \\cdot 2^{n-4} = 3 \\cdot 2^{n-3}$\\n- $k = 5$: $10 \\cdot 2^{n-5} = 2.5 \\cdot 2^{n-3}$"
+        },
+        {
+          "title": "And then?",
+          "body": "From here on it gets smaller and smaller, because the power of two is halved each time and $\\binom k2$ grows more slowly."
+        },
+        {
+          "title": "Answer",
+          "body": "$3 \\times 2^{n-3}$, option (C)."
         }
       ],
       "answer": {
@@ -5948,12 +5996,24 @@
       ],
       "steps": [
         {
-          "title": "Hosts toward the root",
-          "body": "H1, H2 (LAN on B1 port 1) and H3, H4 (LAN on B1 port 2) are reached through B1, i.e. via B3's root port **3**. Port 4 is blocked, so H1, H2 are not on port 4."
+          "title": "What the table says",
+          "body": "For every host: through which port of B3 it is reached in the spanning tree."
         },
         {
-          "title": "Hosts below",
-          "body": "Port 1 → LAN(H5,H6) and, through B4, LAN(H9,H10).\n\nPort 2 → LAN(H7,H8) and, through B2, LAN(H11,H12).\n\nTable: {H1–H4} → 3, {H5, H6, H9, H10} → 1, {H7, H8, H11, H12} → 2 — option **A**."
+          "title": "Towards the root",
+          "body": "H1, H2, H3 and H4 lie on the other side of the root bridge B1. They are reached through port $3$. Port $4$ is blocked."
+        },
+        {
+          "title": "Port 1",
+          "body": "The LAN with H5, H6, and behind it, through B4, the one with H9, H10."
+        },
+        {
+          "title": "Port 2",
+          "body": "The LAN with H7, H8, and behind it, through B2, the one with H11, H12."
+        },
+        {
+          "title": "Answer",
+          "body": "Option (A)."
         }
       ],
       "answer": {
@@ -5995,12 +6055,28 @@
       ],
       "steps": [
         {
-          "title": "Grammar D",
-          "body": "$C\\Rightarrow^* a^kb^k$, $A\\Rightarrow^* a^p$ ($p\\ge1$), $B\\Rightarrow^* b^q$ ($q\\ge1$). $AC=a^{p+k}b^k$ (more $a$'s), $CB=a^kb^{k+q}$ (more $b$'s). Together exactly $\\{a^ib^j: i\\ne j\\}$."
+          "title": "What must not happen",
+          "body": "The grammar must never make a word with as many $a$ as $b$. And it must make all the others."
         },
         {
-          "title": "Counter-examples for the rest",
-          "body": "A: $A\\Rightarrow a$, $C\\Rightarrow b$ gives $AC=ab$ ($i=j$).\n\nB: $S\\Rightarrow aS\\Rightarrow ab$ ($i=j$).\n\nC: $A,C\\Rightarrow\\varepsilon$ gives $\\varepsilon$ ($i=j=0$)."
+          "title": "(A)",
+          "body": "$A \\to a$ and $C \\to b$ give $ab$. Out."
+        },
+        {
+          "title": "(B)",
+          "body": "$S \\to aS \\to ab$. Out."
+        },
+        {
+          "title": "(C)",
+          "body": "$A$ and $C$ both vanish: the empty word, with $0 = 0$. Out."
+        },
+        {
+          "title": "(D)",
+          "body": "$C$ makes equally many. $A$ adds at least one $a$, or $B$ adds at least one $b$. So exactly the words with $i \\ne j$."
+        },
+        {
+          "title": "Answer",
+          "body": "Option (D)."
         }
       ],
       "answer": {
@@ -6042,12 +6118,24 @@
       ],
       "steps": [
         {
-          "title": "Case $l>m$",
-          "body": "$S\\to AC$: 1 step. $C\\to aCb$ $m$ times then $C\\to\\varepsilon$: $m+1$ steps. $A$ must give $a^{l-m}$: $(l-m-1)$ times $A\\to aA$ then $A\\to a$: $l-m$ steps.\n\nTotal $=1+(m+1)+(l-m)=l+2$."
+          "title": "Case l > m",
+          "body": "- $S \\to AC$: $1$ step\\n- $C$ makes $a^m b^m$ and then vanishes: $m + 1$ steps\\n- $A$ makes the other $l - m$ letters $a$: $l - m$ steps"
         },
         {
-          "title": "Case $l<m$ and result",
-          "body": "Symmetric with $S\\to CB$: total $m+2$. Hence the length is $\\max(l,m)+2$.\n\nCheck $a^2b$: $S\\Rightarrow AC\\Rightarrow AaCb\\Rightarrow Aab\\Rightarrow aab$ — 4 steps $=2+2$."
+          "title": "Add",
+          "body": "$1 + (m + 1) + (l - m) = l + 2$."
+        },
+        {
+          "title": "Case l < m",
+          "body": "The same with $B$ in place of $A$: $m + 2$."
+        },
+        {
+          "title": "Answer",
+          "body": "$\\max(l, m) + 2$, option (A)."
+        },
+        {
+          "title": "Check",
+          "body": "$aab$: $S \\Rightarrow AC \\Rightarrow AaCb \\Rightarrow Aab \\Rightarrow aab$ has $4$ steps, and $2 + 2 = 4$."
         }
       ],
       "answer": {

@@ -936,12 +936,20 @@
       ],
       "steps": [
         {
-          "title": "Type checking",
-          "body": "Type checking is part of semantic analysis, which works on the parse tree / AST — so it happens **after** parsing. Statement (B) is false."
+          "title": "Order of the phases",
+          "body": "Lexical analysis, parsing (syntax), then semantic analysis."
         },
         {
-          "title": "Others are true",
-          "body": "Regular (lexical) languages are a subset of CFLs, so a CFG can describe tokens too. Programs can be lowered to many IRs (3-address code, SSA, AST, DAG). Arguments are commonly passed on the run-time stack."
+          "title": "Type checking",
+          "body": "It belongs to semantic analysis and works on the tree which the parser has built. So it comes **after** parsing."
+        },
+        {
+          "title": "The others are true",
+          "body": "Regular languages are also context-free (A). There are many kinds of intermediate code (C). The stack is the usual place for arguments (D)."
+        },
+        {
+          "title": "Answer",
+          "body": "Statement (B) is false."
         }
       ],
       "answer": {
@@ -1089,12 +1097,20 @@
       ],
       "steps": [
         {
-          "title": "E1 side",
-          "body": "Many-to-one E1 → E2: each E1 entity is linked to **at most one** E2 entity. Total participation of E1: **at least one**. Hence exactly one."
+          "title": "Many-to-one from E1 to E2",
+          "body": "Every entity of E1 has **at most one** partner in E2."
+        },
+        {
+          "title": "Total participation",
+          "body": "Every entity of E1 has **at least one** partner."
+        },
+        {
+          "title": "Together",
+          "body": "Exactly one: option (A) is true, and (B) is false."
         },
         {
           "title": "E2 side",
-          "body": "Each E2 entity relates to at least one E1 entity (total participation). Since $|E1| > |E2|$ and every E1 entity maps to one E2 entity, by pigeonhole some E2 entity has $\\ge 2$ E1 partners."
+          "body": "E1 has more entities than E2, so some entity of E2 must have two or more partners. (C) and (D) are false."
         }
       ],
       "answer": {
@@ -1197,12 +1213,24 @@
       ],
       "steps": [
         {
-          "title": "Field widths",
-          "body": "| Field | Width |\n|---|---|\n| UDP source/destination port | 16 bits (port range $0$ to $65535$) |\n| Ethernet MAC address | 48 bits (6 bytes) |\n| IPv6 Next Header | 8 bits (same role as the IPv4 Protocol field) |\n| TCP sequence number | 32 bits |"
+          "title": "P. UDP port",
+          "body": "Ports go from $0$ to $65535$: $16$ bits, IV."
         },
         {
-          "title": "Map to the list",
-          "body": "P → 16 = IV, Q → 48 = I, R → 8 = II, S → 32 = III. So the mapping is **P-IV, Q-I, R-II, S-III**, which is option C."
+          "title": "Q. MAC address",
+          "body": "$6$ bytes: $48$ bits, I."
+        },
+        {
+          "title": "R. IPv6 Next Header",
+          "body": "It is like the protocol field of IPv4: $8$ bits, II."
+        },
+        {
+          "title": "S. TCP sequence number",
+          "body": "It counts bytes: $32$ bits, III."
+        },
+        {
+          "title": "Answer",
+          "body": "Option (C)."
         }
       ],
       "answer": {
@@ -1745,8 +1773,12 @@
       ],
       "steps": [
         {
-          "title": "Call chain",
-          "body": "| Call | b | Action |\n|---|---|---|\n| 1 | 81 | counter = 1, recurse with 81/3 = 27 |\n| 2 | 27 | counter = 2, recurse with 9 |\n| 3 | 9 | counter = 3, recurse with 3 |\n| 4 | 3 | counter = 4, base case returns $4^3$ |",
+          "title": "What is printed?",
+          "body": "Only `counter`. It grows by $1$ at every call of `calc`. So we count the calls."
+        },
+        {
+          "title": "The chain of calls",
+          "body": "$b$ is divided by $3$ each time: $81 \\to 27 \\to 9 \\to 3$. At $b = 3$ the function returns without another call.",
           "scene": {
             "items": [
               "calc(4,81)",
@@ -1758,8 +1790,12 @@
           }
         },
         {
-          "title": "Output",
-          "body": "The return values ($4^3$, then cubed again, and so on) overflow `int` but are never printed. Only `counter` is printed: **4**."
+          "title": "Count",
+          "body": "$4$ calls, so `counter` is $4$."
+        },
+        {
+          "title": "Do not be misled",
+          "body": "The returned cubes become far too large for an `int`, but they are never printed. The answer asked for is **4**."
         }
       ],
       "answer": {

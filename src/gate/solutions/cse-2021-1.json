@@ -553,12 +553,20 @@
       ],
       "steps": [
         {
-          "title": "Closed cases",
-          "body": "$L_1\\cap L_2$: CFL ∩ regular is CFL (product of PDA and DFA). $L_1\\cdot L_2$ and $L_1\\cup L_2$: every regular language is CFL, and CFLs are closed under concatenation and union."
+          "title": "(A)",
+          "body": "A context-free and a regular language together: the pushdown automaton and the DFA can run side by side. Context-free."
         },
         {
-          "title": "Difference",
-          "body": "$L_1-L_2=L_1\\cap\\overline{L_2}$. With $L_1=\\Sigma^*$ this is $\\overline{L_2}$, and the complement of a CFL need not be context-free (e.g. $\\overline{\\{ww\\}}$ is CFL but $\\{ww\\}$ is not). So $L_1-L_2$ is not necessarily CFL."
+          "title": "(B) and (D)",
+          "body": "Every regular language is also context-free, and joining or uniting two such languages is allowed."
+        },
+        {
+          "title": "(C)",
+          "body": "$L_1 - L_2 = L_1 \\cap \\overline{L_2}$. For $L_1 = \\Sigma^*$ this is the complement of $L_2$, and it need not be context-free."
+        },
+        {
+          "title": "Answer",
+          "body": "Option (C). The other order, $L_2 - L_1$, would be context-free."
         }
       ],
       "answer": {
@@ -603,12 +611,20 @@
       ],
       "steps": [
         {
-          "title": "Pairing algorithm",
-          "body": "Compare the two elements of each pair (1 comparison), then the smaller with the current min and the larger with the current max (2 comparisons): 3 per pair, so $t=\\lceil 3n/2\\rceil-2$ (adversary argument shows this is also a lower bound)."
+          "title": "The best method",
+          "body": "Take the numbers in pairs. One comparison inside the pair, then the smaller with the minimum and the larger with the maximum: $3$ for each two numbers."
         },
         {
-          "title": "Place it",
-          "body": "For $n\\ge 5$: $\\lceil 3n/2\\rceil-2>n$, and $\\lceil 3n/2\\rceil-2\\le 3\\lceil n/2\\rceil$. Hence $n<t\\le 3\\lceil n/2\\rceil$."
+          "title": "Number of comparisons",
+          "body": "$t = \\left\\lceil \\frac{3n}{2} \\right\\rceil - 2$. It is known that fewer are not enough."
+        },
+        {
+          "title": "Compare with the options",
+          "body": "This is about $1.5n$. So it is more than $n$ (for $n \\ge 5$) and at most $3\\left\\lceil \\frac n2 \\right\\rceil$."
+        },
+        {
+          "title": "Answer",
+          "body": "Option (C). With $n = 10$: $t = 13$, and $10 < 13 \\le 15$."
         }
       ],
       "answer": {
@@ -766,12 +782,20 @@
       ],
       "steps": [
         {
-          "title": "$S_1$",
-          "body": "An SLR(1) table has no conflicts, so each string has exactly one rightmost derivation: SLR(1) ⇒ unambiguous. The converse fails: e.g. $S\\to L=R\\mid R,\\ L\\to *R\\mid id,\\ R\\to L$ is unambiguous (it is LALR(1)) but has an SLR(1) shift/reduce conflict. True."
+          "title": "S1, first part",
+          "body": "An SLR(1) table has at most one action in each entry. So each word has one parse only, and the grammar is unambiguous."
         },
         {
-          "title": "$S_2$",
-          "body": "Convert the grammar to CNF and run CYK: $O(n^3)$ for a fixed grammar (Earley is also $O(n^3)$). True."
+          "title": "S1, second part",
+          "body": "$S \\to L = R \\mid R$, $L \\to {*}R \\mid id$, $R \\to L$ is unambiguous, but its SLR(1) table has a conflict. So $S_1$ is true."
+        },
+        {
+          "title": "S2",
+          "body": "Every context-free grammar can be brought into Chomsky normal form. The CYK algorithm then needs $O(n^3)$. True."
+        },
+        {
+          "title": "Answer",
+          "body": "Both true: option (C)."
         }
       ],
       "answer": {
@@ -1178,12 +1202,24 @@
       ],
       "steps": [
         {
-          "title": "DFA problems",
-          "body": "Emptiness: check reachability of a final state. Universality: complement the DFA and test emptiness. Both decidable (A, B recursive)."
+          "title": "What the four languages ask",
+          "body": "For DFAs and for PDAs: is the language empty, and does it contain all words?"
         },
         {
-          "title": "PDA problems",
-          "body": "Emptiness: convert to CFG and mark generating variables — decidable (C recursive). Universality $L(M)=\\Sigma^*$ for PDAs (CFGs) is undecidable (reduction from PCP / computation histories), so D is not recursive."
+          "title": "DFA",
+          "body": "Empty: can a final state be reached? All words: exchange final and non-final states and test for empty. Both can be decided."
+        },
+        {
+          "title": "PDA, empty",
+          "body": "Change it into a grammar and mark the variables that can produce a word. Decidable."
+        },
+        {
+          "title": "PDA, all words",
+          "body": "Undecidable. The trick with the complement fails, because context-free languages are not closed under it."
+        },
+        {
+          "title": "Answer",
+          "body": "Only (D) is not recursive."
         }
       ],
       "answer": {
@@ -1342,12 +1378,20 @@
       ],
       "steps": [
         {
-          "title": "Operations that must prove absence",
-          "body": "**Create**: the new name must not already be in `foo`, so every entry must be examined before appending. **Rename**: the new name must not clash with any existing file, so again every entry must be checked. Both need a full scan."
+          "title": "Creating",
+          "body": "The new name must not be there yet. To be sure we must look at **all** entries."
         },
         {
-          "title": "Operations that look up one existing name",
-          "body": "**Delete** and **open** only need to locate the given file; the scan stops as soon as the name is found, which can be the first node. So a full scan is not necessary."
+          "title": "Renaming",
+          "body": "The same holds for the new name: all entries."
+        },
+        {
+          "title": "Deleting and opening",
+          "body": "We look for a name that is there. We can stop when it is found, perhaps at the very first entry."
+        },
+        {
+          "title": "Answer",
+          "body": "(A) and (C)."
         }
       ],
       "answer": {
@@ -2379,8 +2423,12 @@
       ],
       "steps": [
         {
-          "title": "S1 conflicts",
-          "body": "$r_1(y)$ before $w_2(y)$ → $T_1 \\to T_2$. $r_2(x)$ before $w_1(x)$ → $T_2 \\to T_1$. Cycle, so $S_1$ is **not** conflict serializable.",
+          "title": "What to do",
+          "body": "Two operations conflict when they come from different transactions, use the same item, and at least one writes. Draw an arrow from the earlier to the later transaction. No circle means conflict serializable."
+        },
+        {
+          "title": "S1",
+          "body": "$r_1(y)$ before $w_2(y)$: $T_1 \\to T_2$. And $r_2(x)$ before $w_1(x)$: $T_2 \\to T_1$. This is a circle, so $S_1$ is not conflict serializable.",
           "scene": {
             "edgeTones": {
               "T1>T2": "error",
@@ -2390,8 +2438,8 @@
           }
         },
         {
-          "title": "S2 conflicts",
-          "body": "$w_2(y)$ before $r_1(y)$ → $T_2 \\to T_1$. $r_2(x)$ before $w_1(x)$ → $T_2 \\to T_1$. (No $T_1 \\to T_2$ edge: $r_1(x)$ precedes only a read $r_2(x)$.) Acyclic, so $S_2$ is conflict serializable, equivalent to $T_2\\,T_1$.",
+          "title": "S2",
+          "body": "$w_2(y)$ before $r_1(y)$: $T_2 \\to T_1$. And $r_2(x)$ before $w_1(x)$: $T_2 \\to T_1$ again. No circle. The order is $T_2$, then $T_1$.",
           "scene": {
             "kind": "graph",
             "directed": true,
@@ -2418,6 +2466,10 @@
             },
             "caption": "S2: only T2 → T1 (acyclic)"
           }
+        },
+        {
+          "title": "Answer",
+          "body": "Option (B). Two reads, such as $r_1(x)$ and $r_2(x)$, never conflict."
         }
       ],
       "animation": {
@@ -3540,12 +3592,16 @@
       "given": "| Quantity | Value |\n|---|---|\n| Data frame $T_t$ | 2000 / 10⁶ = 2 ms |\n| ACK $T_{ack}$ | 10 / 10⁶ = 0.01 ms |\n| $T_p$ | 100 ms |",
       "steps": [
         {
-          "title": "Cycle time",
-          "body": "Time from the start of a frame until its ACK is fully received: $T_t + 2T_p + T_{ack} = 2 + 200 + 0.01 = 202.01$ ms."
+          "title": "One cycle",
+          "body": "Send a frame, wait until it arrives, and get the acknowledgement back: $T_t + 2 T_p + T_{ack} = 2 + 200 + 0.01 = 202.01$ ms."
         },
         {
-          "title": "Solve for W",
-          "body": "$\\dfrac{W \\times 2}{202.01} = 0.5 \\Rightarrow W = \\dfrac{0.5 \\times 202.01}{2} = 50.5025$. Rounded to the nearest integer: $W = 51$ (50 frames give only $100/202.01 \\approx 49.5\\%$, so at least 51 are needed)."
+          "title": "Use of the link",
+          "body": "In this time $W$ frames are sent, which takes $2W$ ms. Half of the cycle must be used: $\\dfrac{2W}{202.01} = 0.5$."
+        },
+        {
+          "title": "Solve",
+          "body": "$W = 50.5$, so $51$ frames are needed. With $50$ the use is only $49.5\\%$."
         }
       ],
       "answer": {
@@ -3606,12 +3662,20 @@
       ],
       "steps": [
         {
-          "title": "Language",
-          "body": "$q_0 \\to q_1$ pushes #. In $q_1$ each $a$ pushes A ($n$ times). In $q_2$ each $b$ pops an A ($m \\le n$). The move to accepting $q_3$ needs A on top, i.e. $m < n$. Input must be fully read, so $L = \\{a^n b^m \\mid 0 \\le m < n\\}$."
+          "title": "What the automaton does",
+          "body": "It puts an $A$ on the stack for each $a$ and takes one away for each $b$. At the end at least one $A$ must be left."
         },
         {
-          "title": "Count length 100",
-          "body": "$n + m = 100$ with $m < n \\Rightarrow m < 50$, so $m \\in \\{0, 1, \\dots, 49\\}$: **50** strings."
+          "title": "Language",
+          "body": "$a^n b^m$ with $n > m$ (and $m$ may be $0$)."
+        },
+        {
+          "title": "Length 100",
+          "body": "$n + m = 100$ and $m < n$ means $m < 50$. So $m = 0, 1, \\dots, 49$."
+        },
+        {
+          "title": "Answer",
+          "body": "$50$ strings, one for each $m$."
         }
       ],
       "answer": {

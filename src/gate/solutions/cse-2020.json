@@ -1439,12 +1439,24 @@
       ],
       "steps": [
         {
-          "title": "Transitions out of running and ready",
-          "body": "- I. Running → ready: preemption (time slice ends or a higher-priority process arrives). **True**.\n- II. Ready → running: the dispatcher picks it. **True**."
+          "title": "I",
+          "body": "The scheduler may take the CPU away. The process goes back to ready. True."
         },
         {
-          "title": "Transitions out of blocked",
-          "body": "- III. Blocked → running: not allowed, because the process must wait in the ready queue first. **False**.\n- IV. Blocked → ready: the I/O or event completes. **True**."
+          "title": "II",
+          "body": "The scheduler gives the CPU to a ready process. True."
+        },
+        {
+          "title": "III",
+          "body": "When the waiting is over, a process must first join the ready ones. It cannot run directly. False."
+        },
+        {
+          "title": "IV",
+          "body": "That is what happens when the event comes. True."
+        },
+        {
+          "title": "Answer",
+          "body": "I, II and IV: option (C)."
         }
       ],
       "answer": {
@@ -1636,12 +1648,20 @@
       ],
       "steps": [
         {
-          "title": "What is being drawn",
-          "body": "The 'supporting many-one relationship' of a weak entity set is its identifying relationship to the owner (strong) entity set."
+          "title": "What is a weak entity set?",
+          "body": "It has no key of its own. It needs a relationship to a strong entity set, its owner, to be identified."
         },
         {
-          "title": "Notation",
-          "body": "Identifying relationship: diamond with double/bold border. Weak entity set: rectangle with double border. Multivalued attribute: double oval. Key attribute: underlined name in an oval. So the answer is **diamonds with double/bold border**."
+          "title": "How this relationship is drawn",
+          "body": "A relationship is a diamond. The identifying one gets a double border."
+        },
+        {
+          "title": "The others",
+          "body": "A rectangle with a double border is the weak **entity set** itself. An oval with a double border is an attribute with several values. An underlined name is a key."
+        },
+        {
+          "title": "Answer",
+          "body": "Option (A)."
         }
       ],
       "answer": {
@@ -2657,12 +2677,20 @@
       ],
       "steps": [
         {
-          "title": "Criterion",
-          "body": "Adding (u, v) to T creates exactly one cycle: the u–v tree path plus the new edge. T remains an MST iff w(u, v) ≥ the maximum weight on that path."
+          "title": "What the new edge does",
+          "body": "Together with the path from $u$ to $v$ in $T$ it makes one cycle."
+        },
+        {
+          "title": "Test",
+          "body": "If the new edge is lighter than the heaviest edge on this path, we could exchange them, and $T$ is no longer minimum. Otherwise it still is."
         },
         {
           "title": "Cost",
-          "body": "DFS/BFS from $u$ in $T$ (adjacency lists, $|V|-1$ edges) finds the path and its maximum edge in $O(|V|)$; in the worst case the path has $\\Theta(|V|)$ edges, so the time is $\\Theta(|V|)$."
+          "body": "Search the path in $T$. The tree has only $|V| - 1$ edges, so this takes $\\Theta(|V|)$."
+        },
+        {
+          "title": "Answer",
+          "body": "Option (D). The other edges of $G$ need not be looked at."
         }
       ],
       "answer": {
@@ -3018,12 +3046,24 @@
       ],
       "steps": [
         {
-          "title": "Not BCNF",
-          "body": "Some nontrivial FD $X \\rightarrow A$ has $X$ **not** a superkey."
+          "title": "BCNF is broken",
+          "body": "So there is a dependency $X \\to A$ (nontrivial) in which $X$ is **not** a superkey."
         },
         {
-          "title": "Yet in 3NF",
-          "body": "3NF allows $X \\rightarrow A$ with $X$ not a superkey only when $A$ is a **prime** attribute (part of some candidate key). So that violating FD must have $A$ prime — statement (A).\n\nExample: $R(A,B,C)$ with $AB \\rightarrow C$, $C \\rightarrow B$: keys $AB$, $AC$; $C \\rightarrow B$ has $C$ not a superkey but $B$ prime."
+          "title": "3NF still holds",
+          "body": "3NF allows such a dependency only when $A$ is a prime attribute, that is, part of some candidate key."
+        },
+        {
+          "title": "Put together",
+          "body": "$X$ is not a superkey, and $A$ is prime. This is statement (A)."
+        },
+        {
+          "title": "Example",
+          "body": "$R(A, B, C)$ with $AB \\to C$ and $C \\to B$. The keys are $AB$ and $AC$. $C$ is no superkey, but $B$ is prime."
+        },
+        {
+          "title": "Not (D)",
+          "body": "A cell with a set would already break 1NF."
         }
       ],
       "answer": {

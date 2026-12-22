@@ -10,12 +10,20 @@
       ],
       "steps": [
         {
-          "title": "Group axioms",
-          "body": "A set $G$ with operation $*$ is a group if it is **closed**, $*$ is **associative**, there is an **identity** $e$, and every element has an **inverse**."
+          "title": "What a group needs",
+          "body": "Closure, associativity, an identity and an inverse for every element."
         },
         {
-          "title": "Commutativity is optional",
-          "body": "$a*b=b*a$ for all $a,b$ is only required for an **abelian** group. Counter-example: the group of invertible $2\\times 2$ real matrices under multiplication is not commutative."
+          "title": "What it does not need",
+          "body": "$a * b = b * a$. Groups in which this holds are called abelian."
+        },
+        {
+          "title": "Example",
+          "body": "Invertible $2 \\times 2$ matrices form a group, but $AB$ and $BA$ are often different."
+        },
+        {
+          "title": "Answer",
+          "body": "Commutativity: option (A)."
         }
       ],
       "answer": {
@@ -451,12 +459,20 @@
       ],
       "steps": [
         {
-          "title": "When the CPU checks",
-          "body": "At the end of each instruction cycle (fetch–decode–execute) the CPU checks the interrupt request line/register. If an enabled interrupt is pending it saves the PC and state and jumps to the ISR."
+          "title": "Why not at once?",
+          "body": "An instruction that is stopped in the middle would leave half a result."
         },
         {
-          "title": "Why there",
-          "body": "Stopping mid-instruction would leave partial results; at an instruction boundary the saved PC points exactly to the next instruction, so resumption is clean."
+          "title": "When it looks",
+          "body": "After each finished instruction the CPU checks whether an interrupt is waiting. If so, it saves the PC and jumps to the service routine."
+        },
+        {
+          "title": "Answer",
+          "body": "After the execution of the current instruction: option (C)."
+        },
+        {
+          "title": "The others",
+          "body": "(B) would stop between fetch and execution, and (D) speaks of fixed times."
         }
       ],
       "answer": {
@@ -667,12 +683,20 @@
       ],
       "steps": [
         {
-          "title": "What is generated",
-          "body": "Each $aSa$ / $bSb$ step adds the **same** symbol on both ends (length $+2$); derivation ends with $S \\to a$ or $S \\to b$ (length 1). So every string is a palindrome of length $2k+1$."
+          "title": "What each step does",
+          "body": "$aSa$ and $bSb$ add the **same** letter at both ends. So the word is always a palindrome."
         },
         {
-          "title": "Everything odd is generated",
-          "body": "Any odd palindrome $w = c\\,w'\\,c$ with $w'$ an odd palindrome (or $w$ a single symbol) — induction gives a derivation. Even palindromes such as $aa$ or $\\varepsilon$ are not generated (no $S \\to \\varepsilon$)."
+          "title": "How it ends",
+          "body": "Only with one letter in the middle, $a$ or $b$. So the length is odd."
+        },
+        {
+          "title": "Do we get all of them?",
+          "body": "Yes: take away equal letters from both ends until one is left, and read it backwards."
+        },
+        {
+          "title": "Answer",
+          "body": "Option (B). For even lengths the rule $S \\to \\varepsilon$ is missing."
         }
       ],
       "answer": {
@@ -714,12 +738,20 @@
       ],
       "steps": [
         {
-          "title": "Detection test",
-          "body": "After $|V|-1$ relaxation rounds, if some edge $(u,v)$ can still be relaxed ($d[u] + w < d[v]$), a negative cycle is reachable from the source."
+          "title": "How the test works",
+          "body": "After $|V| - 1$ rounds all shortest paths are found. If some distance can still get smaller, there is a negative cycle."
         },
         {
-          "title": "Unreachable cycles",
-          "body": "Vertices not reachable from $s$ keep $d = \\infty$, and $\\infty + w$ never improves anything, so a negative cycle in an unreachable component is **not** found. Hence P is false, Q is true."
+          "title": "Statement Q",
+          "body": "The test finds every negative cycle that can be reached from the source. True."
+        },
+        {
+          "title": "Statement P",
+          "body": "A cycle that cannot be reached keeps the distance $\\infty$ and is never noticed. So \"always\" is false."
+        },
+        {
+          "title": "Answer",
+          "body": "Q only: option (B)."
         }
       ],
       "answer": {
@@ -2691,12 +2723,24 @@
       ],
       "steps": [
         {
-          "title": "Mutual exclusion and progress",
-          "body": "test-and-set atomically returns the old X and sets X = 1. Exactly one process sees 0 and enters, so IV is false. Whenever the CS is free, some spinning process will succeed, so there is no deadlock: I is true."
+          "title": "I. Deadlock-free",
+          "body": "If nobody is inside, X is $0$. The next one who tries gets in. True."
         },
         {
-          "title": "Fairness",
-          "body": "When leave_CS sets X = 0, any spinner (or the same process again) may win the race. A process can lose forever, so the solution is not starvation-free (II false) and not FIFO (III false)."
+          "title": "II. Starvation-free",
+          "body": "There is no order. One process can always come too late. False."
+        },
+        {
+          "title": "III. FIFO",
+          "body": "Who tries at the right moment gets in, not who came first. False."
+        },
+        {
+          "title": "IV. More than one inside",
+          "body": "Test-and-set runs in one step, so only one process can see the $0$. False."
+        },
+        {
+          "title": "Answer",
+          "body": "I only: option (A)."
         }
       ],
       "answer": {
@@ -3314,12 +3358,20 @@
       ],
       "steps": [
         {
+          "title": "Sizes",
+          "body": "The pivot leaves $\\frac n4$ elements on one side and $\\frac{3n}{4}$ on the other. This is so for every input."
+        },
+        {
           "title": "Recurrence",
-          "body": "Pivot selection $O(n)$ + partition $O(n)$, then recursion on sizes $\\frac{n}{4}$ and $\\frac{3n}{4}$: $T(n) = T(\\frac n4) + T(\\frac{3n}{4}) + cn$."
+          "body": "$T(n) = T(n/4) + T(3n/4) + cn$. The $cn$ is for finding the pivot and for partitioning."
         },
         {
           "title": "Solve",
-          "body": "Each level of the recursion tree does at most $cn$ work; depth is between $\\log_4 n$ and $\\log_{4/3} n$, both $\\Theta(\\log n)$. So $T(n) = \\Theta(n \\log n)$, even in the worst case."
+          "body": "Each level costs at most $cn$. The largest part shrinks by the factor $\\frac34$, so there are $\\Theta(\\log n)$ levels."
+        },
+        {
+          "title": "Answer",
+          "body": "$\\Theta(n \\log n)$, option (B). A fixed fraction is always good enough."
         }
       ],
       "answer": {
@@ -3365,12 +3417,24 @@
       ],
       "steps": [
         {
-          "title": "Intersect",
-          "body": "A string of $L_1$ is $a^m b^m c\\, a^n b^n$. To be in $a^*b^*c^*$, nothing but $c$'s may follow the $c$, so $n = 0$. Hence $L = \\{a^m b^m c \\mid m \\ge 0\\}$."
+          "title": "Which words are in both?",
+          "body": "$L_2$ allows only the order $a$, then $b$, then $c$. In $a^m b^m c\\, a^n b^n$ nothing but $c$ may follow the $c$. So $n = 0$."
         },
         {
-          "title": "Classify",
-          "body": "$L$ is generated by $S \\to Tc$, $T \\to aTb \\mid \\varepsilon$, so it is context-free. It is not regular: pumping $a^p b^p c$ inside the first $p$ symbols changes only the number of $a$'s."
+          "title": "The language",
+          "body": "$L = \\{a^m b^m c \\mid m \\ge 0\\}$."
+        },
+        {
+          "title": "Context-free",
+          "body": "$S \\to Tc$, $T \\to aTb \\mid \\varepsilon$."
+        },
+        {
+          "title": "Not regular",
+          "body": "An automaton would have to compare the number of $a$s with the number of $b$s."
+        },
+        {
+          "title": "Answer",
+          "body": "Option (C)."
         }
       ],
       "answer": {
@@ -4129,12 +4193,24 @@
       ],
       "steps": [
         {
-          "title": "Key relation",
-          "body": "Choose $e$ coprime to $\\phi(n)=(p-1)(q-1)$ and $d$ with $ed \\equiv 1 \\pmod{\\phi(n)}$, i.e. $ed = 1 + k\\phi(n)$. So III is correct and II ($\\bmod\\, n$) is not."
+          "title": "The keys",
+          "body": "$e$ and $d$ must fit together with $ed \\equiv 1 \\pmod{\\phi(n)}$. So III is right and II is wrong."
         },
         {
-          "title": "Encryption/decryption",
-          "body": "$M' = M^e \\bmod n$ and $(M')^d = M^{ed} = M \\cdot (M^{\\phi(n)})^k \\equiv M \\pmod n$. So I is correct; IV (working $\\bmod\\,\\phi(n)$) does not recover $M$ since $M$ may exceed $\\phi(n)$ and Euler's theorem is mod $n$."
+          "title": "Encryption and decryption",
+          "body": "$M' = M^e \\bmod n$ and $M = (M')^d \\bmod n$. So I is right."
+        },
+        {
+          "title": "IV",
+          "body": "It calculates modulo $\\phi(n)$ and does not give $M$ back."
+        },
+        {
+          "title": "Answer",
+          "body": "I and III: option (B)."
+        },
+        {
+          "title": "How to remember it",
+          "body": "The **message** lives modulo $n$, the **exponents** modulo $\\phi(n)$."
         }
       ],
       "answer": {
@@ -4696,12 +4772,24 @@
       ],
       "steps": [
         {
-          "title": "Suppliers",
-          "body": "Keys: $\\text{sid}$ and $(\\text{sname},\\text{city})$. FDs: $\\text{sid} \\to$ all, $(\\text{sname},\\text{city}) \\to$ all; nothing else is given. Each determinant is a superkey ⇒ BCNF."
+          "title": "Test for BCNF",
+          "body": "The left side of every dependency must contain a key."
         },
         {
-          "title": "Parts and Catalog",
-          "body": "Parts: only $\\text{pid} \\to \\text{pname}, \\text{color}$. Catalog: only $(\\text{sid},\\text{pid}) \\to \\text{cost}$. Both determinants are keys ⇒ BCNF. The whole schema is in BCNF."
+          "title": "Suppliers",
+          "body": "The keys are sid and (sname, city). Only these two determine something. Fine."
+        },
+        {
+          "title": "Parts",
+          "body": "pid $\\to$ pname, color. pid is the key. Fine."
+        },
+        {
+          "title": "Catalog",
+          "body": "(sid, pid) $\\to$ cost. The left side is the key. Fine."
+        },
+        {
+          "title": "Answer",
+          "body": "The schema is in BCNF: option (A)."
         }
       ],
       "answer": {
