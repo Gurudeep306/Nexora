@@ -28,6 +28,8 @@ import { PracticeEmbed } from './PracticeEmbed'
 import { RelatedQuestions } from '../RelatedQuestions'
 import { LABS, type LabName } from '../labs'
 import './question-row.css'
+import '../../trick.css'
+import { isTrick } from '../../trick'
 import { domId } from './ids'
 
 const PyqEmbed = lazy(() => import('./PyqEmbed'))
@@ -412,7 +414,7 @@ const BLOCK_RENDERERS: Record<BlockName, (p: BlockProps) => ReactNode> = {
     </Frame>
   ),
   trick: ({ node, children }) => (
-    <Frame node={node} as="aside" icon="sparkles" kicker="Trick" title={label(node, 'title')}>
+    <Frame node={node} as="aside" icon="sparkles" kicker="Trick" title={label(node, 'title')} className={isTrick(JSON.stringify(node.c)) ? 'is-trick' : undefined}>
       {children}
     </Frame>
   ),

@@ -69,6 +69,14 @@ The run ends in **odd**, which has no double ring. Rejected.
 :::
 ::::
 
+:::trick{#trick-no-op title="Delete what does nothing" depth="quick"}
+If a block of symbols brings **every** state back to itself, strike it out of the string.
+
+- **Works when:** you have checked the block from every state, not only from the start.
+- **Fails when:** one state does not come back. Then the block matters.
+- **Example:** in the even or odd machine `0` and `11` do nothing, so `11010` becomes `1`: odd.
+:::
+
 :::pyq{id="it-2006-cs-3" view="row" title="Three strings, one machine" tests="ex-run" depth="quick"}
 :::
 :::practice{id="nx-toc-02-01-q01" view="row" title="Four strings on a ring" depth="quick"}
