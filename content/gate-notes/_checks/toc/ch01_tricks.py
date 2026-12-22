@@ -1,11 +1,11 @@
-"""Chapter 1: every trick works where it says, and fails where it says."""
+"""Chapter 1: every trick works where it says and fails where it says, and every folded example has its answer worked out."""
 import os
 import sys
 from itertools import combinations, product
 from math import comb
 
 sys.path.insert(0, os.path.dirname(__file__))
-from _lib01 import all_strings, concat, order, power, prefixes, star, subsequences, substrings, tilings
+from _lib01 import all_strings, concat, order, plus, power, prefixes, star, subsequences, substrings, tilings
 from _tricks import finish, proves
 
 N = 8
@@ -237,6 +237,140 @@ def one_and_one():
             assert good(n, k) == comb(n - k + 1, k)
             if n + k <= 10:
                 assert good(n + k, k) == comb(n + 1, k)
+
+
+# ── The folded examples ─────────────────────────────────────────────────────
+rev = lambda A: {w[::-1] for w in A}
+
+
+@proves("ex-sub-eps")
+def gate_parts():
+    """gate has 11 substrings and 10 without ε."""
+    assert len(substrings("gate")) == 11 and len(substrings("gate") - {""}) == 10
+
+
+@proves("ex-sub-gap")
+def three_candidates():
+    """aab and bab are substrings of aabab; abb only a subsequence."""
+    assert [w in substrings("aabab") for w in ("aab", "abb", "bab")] == [True, False, True]
+    assert "abb" in subsequences("aabab")
+
+
+@proves("ex-sub-period")
+def periodic():
+    """abab has 8 different substrings, (ab)^10 has 40."""
+    assert len(substrings("abab")) == 8 and len(substrings("ab" * 10)) == 40
+
+
+@proves("ex-sub-back")
+def length_from_count():
+    """Only n = 10 gives 56 substrings with ε."""
+    assert [n for n in range(1, 27) if len(substrings("abcdefghijklmnopqrstuvwxyz"[:n])) == 56] == [10]
+
+
+@proves("ex-empty-three", "ex-empty-keep", "ex-empty-undo", "ex-empty-plus")
+def empty_examples():
+    """Union, join and star with ∅ and {ε}, and undoing a join with one letter."""
+    assert (len(set() | {""}), len(concat(set(), {"", "a"})), len(star(set(), N))) == (1, 0, 1)
+    assert concat({"a", "b"}, {"", "a"}) == {"a", "b", "aa", "ba"}
+    found = [set(c) for k in range(4) for c in combinations(all_strings("ab", 2), k) if concat({"a"}, set(c)) == {"a", "ab"}]
+    assert found == [{"", "b"}]
+    assert plus(star(set(), N) | set(), N) == {""} and concat(plus(set(), N), star({"a"}, N)) == set()
+
+
+@proves("ex-dial-pick", "ex-dial-one", "ex-dial-same", "ex-dial-three")
+def free_counts():
+    """Each set chooses its own number."""
+    A, B = {"a" * n for n in range(N)}, {"b" * n for n in range(N)}
+    assert "abbbb" in concat(A, B)
+    P = concat(A - {""}, B - {""})
+    assert [w for w in ("", "a", "ab", "abb") if w in P] == ["ab", "abb"]
+    lengths = {2 * i + 3 * j for i in range(20) for j in range(20)}
+    assert [n for n in range(40) if n not in lengths] == [1]
+    Q = concat(A, {"b" * n + "c" * n for n in range(N)})
+    assert "a" in Q and "a" not in {"a" * n + "b" * n + "c" * n for n in range(N)}
+
+
+@proves("ex-cut-zero", "ex-cut-words", "ex-cut-spare", "ex-cut-many")
+def cutting():
+    """Membership in a star, a spare piece, and the number of cuts."""
+    assert [w for w in ("", "ab", "aab", "abab") if w in star({"ab"}, N)] == ["", "ab", "abab"]
+    assert star({"aa", "ab", "ba", "bb"}, N) == {w for w in all_strings("ab", N) if len(w) % 2 == 0}
+    L = ("a", "aa", "ab")
+    same = [set(c) for k in range(4) for c in combinations(L, k) if star(set(c), N) == star(set(L), N)]
+    assert same[0] == {"a", "ab"} and all({"a", "ab"} <= c for c in same)
+    assert len(tilings("abab", ["a", "b", "ab"])) == 4
+
+
+@proves("ex-pow-single", "ex-pow-closed", "ex-pow-size", "ex-pow-two")
+def power_examples():
+    """Powers of one string, of the even lengths, and of finite sets with ε."""
+    assert power({"00"}, 3) == {"0" * 6} and order({"00"}, 60, limit=20) is None
+    even = zeros(range(0, 41, 2))
+    assert order(even, 40) == 1 and star(even, 40) == even
+    assert len(power({"", "0"}, 10)) == 11
+    assert len(power({"", "a", "b"}, 4)) == 31 and order({"", "a", "b"}, 11, limit=9) is None
+
+
+@proves("ex-rev-sets", "ex-rev-same", "ex-rev-pal", "ex-rev-long")
+def reversals():
+    """The reversal of two sets, of three languages and of a join with three parts."""
+    assert rev(concat({"ab", "b"}, {"a"})) == concat({"a"}, {"ba", "b"}) == {"aba", "ab"}
+    W = set(all_strings("ab", N))
+    keep = [{w for w in W if "ba" not in w}, {w for w in W if w.count("a") == w.count("b")}, {w for w in W if w.startswith("a")}]
+    assert [rev(L) == L for L in keep] == [False, True, False]
+    assert rev({"ab", "ba"}) == {"ab", "ba"} and not any(w == w[::-1] for w in ("ab", "ba"))
+    a, b, ab = star({"a"}, N), {"b"}, star({"ab"}, N)
+    back = concat(concat(star({"ba"}, N), b, N), a, N)
+    assert rev(concat(concat(a, b, N), ab, N)) == back
+    assert min((w for w in back if w.count("b") == 2), key=len) == "bab"
+
+
+@proves("ex-law-luck", "ex-law-square", "ex-law-cancel", "ex-law-tail")
+def law_examples():
+    """One lucky case, the square of a union, no cancelling, and the repaired star."""
+    assert concat({"a"}, {"aa"}) == concat({"aa"}, {"a"}) and concat({"a"}, {"b"}) != concat({"b"}, {"a"})
+    small = [set(c) for k in range(3) for c in combinations(["", "a", "b", "ab"], k)]
+    S, J = (lambda X: star(X, 6)), (lambda X, Y: concat(X, Y, 6))
+    for A in small:
+        for B in small:
+            assert power(A | B, 2) == power(A, 2) | concat(A, B) | concat(B, A) | power(B, 2)
+            assert J(S(J(S(A), B)), S(A)) == S(A | B)
+    assert "ba" not in power({"a"}, 2) | concat({"a"}, {"b"}) | power({"b"}, 2)
+    assert concat({"", "a"}, {"", "a", "aa"}) == concat({"", "a"}, {"", "aa"}) == {"a" * n for n in range(4)}
+    A, B = {"a"}, {"b"}
+    assert S(A | B) - S(J(S(A), B)) == {w for w in all_strings("ab", 6) if w.endswith("a")}
+
+
+@proves("ex-ch-both", "ex-ch-block", "ex-ch-forced", "ex-ch-exact", "ex-ch-greedy")
+def choosing():
+    """Subsequences and languages counted one by one."""
+    assert subsequences("abc") - substrings("abc") == {"ac"} and (len(subsequences("abc")), len(substrings("abc"))) == (8, 7)
+    assert len(subsequences("aab")) == 6 and len(subsequences("aaabb")) == 12
+    W = all_strings("01", 2)
+    assert sum("" in c for k in range(8) for c in combinations(W, k)) == 64
+    assert len(list(combinations([w for w in all_strings("01", 3) if len(w) == 3], 2))) == 28
+    assert "abba" in subsequences("aabbab") and "babb" not in subsequences("aabbab")
+
+
+@proves("ex-gr-sorted", "ex-gr-fib", "ex-gr-minus")
+def growing():
+    """No 01, no 00, and no ab over three letters."""
+    assert all(count("01", n, ["01"]) == n + 1 for n in range(9))
+    assert count("01", 10, ["00"]) == 144
+    x = [count("abc", n, ["ab"]) for n in range(8)]
+    assert x[:5] == [1, 3, 8, 21, 55] and all(x[n] == 3 * x[n - 1] - x[n - 2] for n in range(2, 8))
+
+
+@proves("ex-tw-two", "ex-tw-one", "ex-tw-least", "ex-tw-full")
+def neighbours():
+    """Alternating strings, exactly one equal pair, at least one 11, and full gaps."""
+    assert all(count("ab", n, ["aa", "bb"]) == 2 for n in range(1, 12))
+    bits = lambda n: map("".join, product("01", repeat=n))
+    assert sum(sum(x == y for x, y in zip(w, w[1:])) == 1 for w in bits(5)) == 8
+    assert sum("11" in w for w in bits(4)) == 8
+    fits = lambda z, o: [w for w in bits(z + o) if w.count("1") == o and "11" not in w]
+    assert fits(5, 7) == [] and fits(5, 6) == ["10101010101"]
 
 
 finish("01-foundations")

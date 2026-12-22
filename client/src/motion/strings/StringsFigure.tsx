@@ -244,7 +244,7 @@ const setsOf = (id: LawId): Sets => ({ L: [], M: [], N: [], ...(LAWS[id] as Law)
 function LawsFigure({ spec }: { spec: Of<'laws'> }) {
   const [id, setId] = useState<LawId>(spec.laws[0])
   // `deal` makes the fields show the sets again after "Break it".
-  const [own, setOwn] = useState({ sets: setsOf(spec.laws[0]), deal: 0 })
+  const [own, setOwn] = useState({ sets: { ...setsOf(spec.laws[0]), ...spec.sets }, deal: 0 })
   const law: Law = LAWS[id]
   const names = [...new Set([...usedNames(law.left as Expr), ...usedNames(law.right as Expr)])].sort()
   const frames = useMemo(() => lawFrames(id, own.sets), [id, own.sets])
@@ -255,13 +255,15 @@ function LawsFigure({ spec }: { spec: Of<'laws'> }) {
   }
   return (
     <div className="am nm">
-      <div className="am-run st-run" role="group" aria-label="Choose a claim">
-        {spec.laws.map((l) => (
-          <button key={l} type="button" className="am-try" aria-pressed={l === id} onClick={() => pick(l)}>
-            {claim(l)}
-          </button>
-        ))}
-      </div>
+      {spec.laws.length > 1 && (
+        <div className="am-run st-run" role="group" aria-label="Choose a claim">
+          {spec.laws.map((l) => (
+            <button key={l} type="button" className="am-try" aria-pressed={l === id} onClick={() => pick(l)}>
+              {claim(l)}
+            </button>
+          ))}
+        </div>
+      )}
       <div className="st-own st-sets">
         {names.map((n) => (
           <SetField key={`${n}${own.deal}`} label={n} value={own.sets[n]} most={LIMITS.lawSet} longest={LIMITS.lawWord} special onChange={(v) => setOwn((o) => ({ ...o, sets: { ...o.sets, [n]: v } }))} />
@@ -306,18 +308,23 @@ function Choose({ spec }: { spec: Of<'choose'> }) {
   )
 }
 
+/** The rules offered beside each other; any other rule belongs to one example and stands alone. */
+const CHOICES: Grow[] = ['no11', 'no111', 'noTwin']
+
 function GrowFigure({ spec }: { spec: Of<'grow'> }) {
   const [id, setId] = useState<Grow>(spec.start)
   const frames = useMemo(() => growFrames(id), [id])
   return (
     <div className="am nm">
-      <div className="am-run st-run" role="group" aria-label="Choose a rule">
-        {(Object.keys(GROWS) as Grow[]).map((k) => (
-          <button key={k} type="button" className="am-try" aria-pressed={k === id} onClick={() => setId(k)}>
-            {GROWS[k].name}
-          </button>
-        ))}
-      </div>
+      {CHOICES.includes(spec.start) && (
+        <div className="am-run st-run" role="group" aria-label="Choose a rule">
+          {CHOICES.map((k) => (
+            <button key={k} type="button" className="am-try" aria-pressed={k === id} onClick={() => setId(k)}>
+              {GROWS[k].name}
+            </button>
+          ))}
+        </div>
+      )}
       <Shown spec={spec} frames={frames} built />
     </div>
   )

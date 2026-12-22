@@ -30,6 +30,7 @@ export const LAWS = {
   starSplit: { left: ['star', ['cup', 'L', 'M']], right: ['cup', ['star', 'L'], ['star', 'M']], why: null, try: { L: ['a'], M: ['b'] } },
   shift: { left: ['cat', ['star', ['cat', 'L', 'M']], 'L'], right: ['cat', 'L', ['star', ['cat', 'M', 'L']]], why: 'Both sides are L, M, L, M, … L. Only the brackets sit in another place.', try: { L: ['a'], M: ['b'] } },
   starProduct: { left: ['star', ['cat', 'L', 'M']], right: ['cat', ['star', 'L'], ['star', 'M']], why: null, try: { L: ['a'], M: ['b'] } },
+  tail: { left: ['star', ['cup', 'L', 'M']], right: ['cat', ['star', ['cat', ['star', 'L'], 'M']], ['star', 'L']], why: 'Cut after every piece of M. What is left at the end is pieces of L only, and the last star takes them.', try: { L: ['a'], M: ['b'] } },
 } satisfies Record<string, Law>
 export type LawId = keyof typeof LAWS
 

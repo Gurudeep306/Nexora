@@ -1,0 +1,13 @@
+{
+  "title": "ε lets a string through unchanged",
+  "hint": "The column of ε copies the first set.",
+  "kind": "join",
+  "a": [
+    "a",
+    "b"
+  ],
+  "b": [
+    "",
+    "a"
+  ]
+}

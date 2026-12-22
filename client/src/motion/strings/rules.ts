@@ -128,6 +128,9 @@ export const GROWS = {
   no11: { name: 'no 11', letters: '01', bad: ['11'], upTo: 5, how: 'A 0 may follow every string. A 1 may follow only a string that does not end in 1.', rule: 'xₙ = xₙ₋₁ + xₙ₋₂' },
   no111: { name: 'no 111', letters: '01', bad: ['111'], upTo: 4, how: 'A 0 may follow every string. A 1 may follow unless the string already ends in 11.', rule: 'xₙ = xₙ₋₁ + xₙ₋₂ + xₙ₋₃' },
   noTwin: { name: 'no equal neighbours, a b c', letters: 'abc', bad: ['aa', 'bb', 'cc'], upTo: 3, how: 'Any symbol may follow except the last one, so every string grows in two ways.', rule: 'xₙ = 2xₙ₋₁' },
+  no01: { name: 'no 01', letters: '01', bad: ['01'], upTo: 5, how: 'After a 0 only 0 can follow. So every good string is some 1s, then some 0s.', rule: 'xₙ = n + 1' },
+  noAB: { name: 'no ab, over a, b, c', letters: 'abc', bad: ['ab'], upTo: 3, how: 'Three symbols may follow. Then take away the strings that now end in ab: a good string, then ab.', rule: 'xₙ = 3xₙ₋₁ − xₙ₋₂' },
+  alternate: { name: 'no equal neighbours, over a, b', letters: 'ab', bad: ['aa', 'bb'], upTo: 5, how: 'Only the other symbol may follow, so the first symbol decides the whole string.', rule: 'xₙ = 2' },
 } as const
 export type Grow = keyof typeof GROWS
 export function growRows(id: Grow): { s: string; ok: boolean }[][] {
