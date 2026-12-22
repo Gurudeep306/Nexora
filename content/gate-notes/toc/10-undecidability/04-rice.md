@@ -6,7 +6,7 @@ title: "Rice’s theorem and the step-limit trap"
 order: 4
 prerequisites: [reductions]
 pyq_topics: [toc/tm, toc/turing]
-est_minutes: 35
+est_minutes: 45
 difficulty: advanced
 status: published
 needs_review: false
@@ -32,8 +32,8 @@ about $L(M)$. If they can differ, it is about the machine: its steps, states or 
 
 **Spot it:** $L(M)$ is empty, is finite, is regular, contains a given string, has at least 21 members.
 
-**Rice’s theorem:** if a property depends only on $L(M)$, and some Turing machines have it while
-others do not, then it is undecidable.
+**Rice’s theorem:** every **nontrivial** property of $L(M)$ is undecidable. Nontrivial means that some Turing
+machines have it and others do not.
 
 :::machine{#fig-sort spec="toc-10-rice-sort" depth="quick"}
 :::
@@ -54,6 +54,85 @@ The first two are about $L(M)$, and some machines have them while others do not.
 
 :::answer
 **RE only**, **not RE**, and **decidable**.
+:::
+::::
+
+:::trick{#trick-empty title="Test the empty language" depth="quick"}
+Ask whether $\emptyset$ has the property. If it does, and some other RE language does not, the set of machines is **not RE**. No further work.
+
+- **Works when:** the condition is about $L(M)$ only.
+- **Fails when:** you turn it round. $\emptyset$ does not have “$L(M)$ is infinite”, and that set is not RE either.
+- **Example:** “$L(M)$ is finite”, “is regular”, “has at most 3 strings”: $\emptyset$ has each, so none is RE.
+:::
+:::trick{#trick-spare-state title="Add a useless state" depth="quick"}
+Add states that are never used, or a few wasted steps. If the answer can change, the condition is about the **machine**, and Rice says nothing.
+
+- **Works when:** you use it only to rule Rice out.
+- **Fails when:** you conclude “decidable” from it. “$M$ halts on $\varepsilon$” is not about the language, and it is undecidable all the same.
+- **Example:** “$M$ has at least 5 states” changes. Rice is out, and here you just count.
+:::
+::::example{#ex-nontrivial level="easy" title="Which are nontrivial?" view="row" depth="quick"}
+(a) $L(M)$ is RE. (b) $L(M)$ has a string of even length. (c) $L(M)$ is a subset of $\Sigma^*$. To which does Rice apply?
+
+:::step{why="Look for one machine that has it and one that does not."}
+(b) A machine that accepts everything has it. One that accepts nothing does not.
+:::
+
+:::step{why="Is there a machine without (a) or (c)?"}
+No. Both hold for every Turing machine.
+:::
+
+:::answer
+Only **(b)**: undecidable. (a) and (c) are decidable, because the answer is always yes.
+:::
+::::
+::::example{#ex-exactly level="medium" title="Exactly this language" view="row" depth="quick"}
+Is $\{\langle M\rangle : L(M) = \{01\}\}$ RE? Is its complement RE?
+
+:::step{why="The set itself: grow the language."}
+A machine that accepts `01` may accept one more string later. No finite run rules that out. Not RE.
+:::
+
+:::step{why="The complement: test the empty language."}
+$\emptyset$ is different from $\{01\}$, but another RE language, $\{01\}$, is not. Not RE.
+:::
+
+:::answer
+**Neither** is RE. “Exactly” is two questions in one: contains `01`, and nothing else.
+:::
+::::
+::::example{#ex-common-string level="medium" title="Two machines" view="row" depth="quick"}
+“$L(M_1) \cap L(M_2) \ne \emptyset$”: recursive, RE only, or not RE?
+
+:::step{why="Is it decidable?"}
+Let $M_2$ accept everything. Then it asks whether $L(M_1)$ is non-empty: undecidable by Rice.
+:::
+
+:::step{why="Can a yes be seen?"}
+Run both machines on all strings in turns. A common string is found if there is one.
+:::
+
+:::answer
+**RE only.**
+:::
+::::
+::::example{#ex-at-most level="gate" title="At most, at least" view="row" depth="quick"}
+Place “$L(M)$ has at most 3 strings” and “$L(M)$ has at least 4 strings”.
+
+:::step{why="They are complements of each other, and nontrivial."}
+Both are undecidable, by Rice.
+:::
+
+:::step{why="Find the side that can be seen."}
+At least 4: run $M$ on all strings in turns until four are accepted. RE.
+:::
+
+:::step{why="The other side cannot be RE as well."}
+Otherwise both would be decidable. Or use $\emptyset$: it has at most 3 strings.
+:::
+
+:::answer
+At most 3: **not RE**. At least 4: **RE only**.
 :::
 ::::
 
@@ -96,9 +175,63 @@ $1 + 2 + 4 + 8 = 15$ runs, each stopped after 3 steps.
 :::
 ::::
 
-:::trick{#trick-limit title="Is there a limit in the question?" depth="quick"}
-“Reaches $q$ in exactly 100 steps”, “more than 2021 steps”, “uses at most 50 cells”: a limit, so decidable. “Ever halts”, “accepts $\varepsilon$”, “accepts all strings”: no limit, so undecidable.
+:::trick{#trick-limit title="Look for a limit on steps or cells" depth="quick"}
+Find a number that stops the clock or fences the tape. If there is one, answer **decidable** and go on.
+
+- **Works when:** the number limits the steps of $M$ or the cells it uses.
+- **Fails when:** the number counts something else. “$L(M)$ has at least 21 members” has a number, but no limit on the run: undecidable.
+- **Example:** “Reaches $q$ in exactly 100 steps” and “uses at most 50 cells” are decidable. “Accepts $\varepsilon$” is not.
 :::
+::::example{#ex-cube-steps level="easy" title="A limit that grows" view="row" depth="quick"}
+Is “$M$ halts on $w$ within $|w|^3$ steps” decidable?
+
+:::step{why="Is the limit known before the run?"}
+Yes: compute $|w|^3$ first.
+:::
+
+:::step{why="Then run and count."}
+Stop at that number, and look.
+:::
+
+:::answer
+**Decidable.** The limit need not be a constant, but you must know it in advance.
+:::
+::::
+::::example{#ex-three-cells level="medium" title="A fence on the tape" view="row" depth="quick"}
+$M$ has 4 states and 2 tape symbols. Is “started on the blank tape, $M$ stays inside 3 given cells” decidable?
+
+:::step{why="Count configurations inside the fence."}
+$4 \cdot 3 \cdot 2^3 = 96$.
+:::
+
+:::step{why="Run at most 96 steps."}
+Either $M$ leaves the cells, or it stops, or a configuration has come twice and it stays inside for ever.
+:::
+
+:::answer
+**Decidable.** A limit on cells works like a limit on steps.
+:::
+::::
+::::example{#ex-some-k level="gate" title="Ten steps, or some number of steps" view="row" depth="quick"}
+(a) $M$ halts on every input within 10 steps. (b) There is a number $k$ such that $M$ halts on every input within $k$ steps. Decidable?
+
+:::step{why="(a) has a fixed limit."}
+Run every input of length up to 11 for 10 steps. Longer ones look the same to $M$ for that long.
+:::
+
+:::step{why="(b): can a yes be seen?"}
+Try $k = 1, 2, 3, \dots$ Each is decidable, as in (a). If some $k$ works, we find it. So (b) is RE.
+:::
+
+:::step{why="(b): is there halting inside?"}
+Let $N$ leave its input alone and run $M$ on $w$ beside it. $N$ takes the same time on every input: some $k$, or for ever.
+:::
+
+:::answer
+(a) is **decidable**. (b) is **undecidable but RE**: nobody told you the limit.
+:::
+::::
+
 :::trap{#trap-length title="Length 50 is not 50 steps" depth="quick"}
 “Accepts some string **of length 50**” has no limit on steps: undecidable. “Accepts some string **within 50 steps**” has one: decidable.
 :::
@@ -131,7 +264,7 @@ does not. So a decider for $P$ would decide halting.
 
 :::summary{#summary title="On one screen" depth="quick"}
 - Same language, different answers possible: it is about the machine, and Rice says nothing.
-- About $L(M)$, true for some and false for others: undecidable.
+- About $L(M)$ and nontrivial (true for some, false for others): undecidable.
 - Then RE only if a finite run can prove yes: “contains”, “at least”.
 - Empty, finite, infinite, regular, equal, all strings: not RE.
 - A fixed number of steps: decidable, for some input and for all inputs.

@@ -35,6 +35,11 @@ lists = {"A": [6, 4], "B": [4, 0, 8], "C": [16, 36], "D": [32, 4]}
 got["01-q04"] = one({l: all(e in codes for e in es) for l, es in lists.items()})
 assert [codes[e] for e in lists["C"]] == ["z", "xx"]
 got["01-q05"] = sum(n < 1000 for n in codes)
+got["01-q06"] = many({"A": True, "B": False, "C": True, "D": True})  # a free choice at endlessly many places: only B
+pairs_by_sum = sorted(itertools.product(range(12), repeat=2), key=lambda p: (sum(p), p[0]))
+assert pairs_by_sum[:4] == [(0, 0), (0, 1), (1, 0), (0, 2)]
+a, b = pairs_by_sum[50]
+got["01-q07"] = a * b
 
 # ── 2 ───────────────────────────────────────────────────────────────────────
 # D halts on its own code exactly when H never answers yes about it, and H says yes exactly when D halts:
@@ -78,6 +83,13 @@ for m in tiny_machines(["s"], ["1", "_"]):
 got["03-q04"] = "B"
 got["03-q05"] = many({"A": True, "B": False, "C": True, "D": False})
 
+# N does the same on every input: "blank", "some" and "every" are all halting. Only "every" also needs all inputs.
+got["03-q06"] = many({"A": True, "B": False, "C": True, "D": False})
+for m in tiny_machines(["s", "t"], ["_"]):  # D: a machine that never writes, on a blank tape, k = 2 states
+    assert m.halts_within("", 2) is not None or m.halts_within("", 50) is None
+some, every = "re-only", complement("re-only")  # co-HALT <= every, by the stopwatch of 03-q04
+got["03-q07"] = one({"A": False, "B": IS_RE[some] and IS_RE[every], "C": IS_RE[some] and not IS_RE[every], "D": not IS_RE[some]})
+
 # ── 4: (about the language, not the same for all, a yes can be seen) ────────
 rice = lambda language, varies: language and varies
 got["04-q01"] = many({"A": rice(True, True), "B": rice(True, False), "C": rice(True, True), "D": rice(False, True)})
@@ -91,6 +103,8 @@ got["05-q01"] = many({"A": dec("membership", "CFL"), "B": dec("equality", "CFL")
 got["05-q02"] = sum((dec("finiteness", "REG"), dec("universality", "CFL"), dec("membership", "RE"), dec("finiteness", "CFL"), dec("equality", "REG"), AMBIGUITY["CFL"][0] == D))
 got["05-q03"] = many({"A": WITH_REGEX["L(G) subset of L(R)"][0], "B": WITH_REGEX["L(R) subset of L(G)"][0], "C": WITH_REGEX["L(G) and L(R) disjoint"][0], "D": dec("finiteness", "CFL")})
 got["05-q04"] = one({"A": dec("emptiness", "CSL"), "B": dec("universality", "DCFL"), "C": dec("disjoint", "DCFL"), "D": dec("finiteness", "REC")})
+# A: a DPDA against a regular set needs closure under complement on both sides, then emptiness of a CFL.
+got["05-q06"] = many({"A": dec("universality", "DCFL") and dec("emptiness", "CFL"), "B": WITH_REGEX["L(G) = L(R)"][0], "C": dec("membership", "CSL"), "D": dec("emptiness", "CSL")})
 closed = {1: True, 2: False, 3: True, 4: dec("regular", "CFL")}
 yes = {n for n, v in closed.items() if v}
 got["05-q05"] = one({"A": yes == {1, 3}, "B": yes == {1, 2, 3}, "C": yes == {3, 4}, "D": yes == {1, 3, 4}})

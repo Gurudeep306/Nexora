@@ -4,9 +4,9 @@ subject: toc
 chapter: undecidability
 title: "Decidable or not: the full table"
 order: 5
-prerequisites: [rice]
+prerequisites: [rice, cyk]
 pyq_topics: [toc/tm]
-est_minutes: 40
+est_minutes: 55
 difficulty: advanced
 status: published
 needs_review: false
@@ -54,6 +54,73 @@ Which are decidable? (1) A CFG is ambiguous. (2) $L(G)$ is infinite. (3) Two NFA
 :::
 ::::
 
+:::trick{#always-yes title="Is the answer the same every time?" depth="quick"}
+“$L$ is regular. Is $\overline{L}$ regular?” The answer is **always yes**. A program that prints yes decides it.
+
+- **Works when:** the class is closed under the operation, or the answer can be read off the rules.
+- **Fails when:** you use it backwards. “$L$ is finite. Is $\overline{L}$ finite?” The class is not closed, but the answer is always no: decidable.
+- **Example:** “Is the union of two CFLs a CFL?” Always yes: decidable.
+:::
+:::trick{#trick-split title="One language or two?" depth="quick"}
+For grammars, ask how many languages must be **compared**. One grammar, one simple test: decidable. Two against each other: undecidable.
+
+- **Works when:** the question cannot be split into tests on one grammar at a time.
+- **Fails when:** it can. “Is $L(G_1) \cup L(G_2)$ empty?” names two grammars, but it is two emptiness tests: decidable.
+- **Example:** $L(G_1) = L(G_2)$, $L(G_1) \subseteq L(G_2)$ and $L(G_1) \cap L(G_2) = \emptyset$ compare: all undecidable.
+:::
+:::trap{#trap-one-instance title="Hard in general, easy for you" depth="quick"}
+“Undecidable” means that no single program answers for **every** input. You may still settle one given grammar by hand.
+:::
+::::example{#ex-regular-grammars level="easy" title="Two regular grammars" view="row" depth="quick"}
+“Do two right-linear grammars generate the same language?” Decidable?
+
+:::step{why="Name the column."}
+A right-linear grammar is an NFA in another form. So it is the DFA column.
+:::
+
+:::step{why="Name the row."}
+Equality: build the DFA of the difference and test emptiness.
+:::
+
+:::answer
+**Decidable.** The word grammar alone does not put a question in the CFG column.
+:::
+::::
+::::example{#ex-longer-than level="medium" title="A string longer than 100" view="row" depth="quick"}
+“Does the CFG $G$ generate a string longer than 100?” Decidable?
+
+:::step{why="Say it as a cut."}
+The strings longer than 100 are a regular language $R$. The question is whether $L(G) \cap R$ is non-empty.
+:::
+
+:::step{why="Which class is the cut in?"}
+A CFL cut with a regular language is a CFL. Emptiness of a CFL is decidable.
+:::
+
+:::answer
+**Decidable.** So is any test “does $L(G)$ have a string with this regular property?”
+:::
+::::
+::::example{#ex-hidden-rows level="gate" title="Three rows in disguise" view="row" depth="quick"}
+$G$ is a CFG. (a) Is $\overline{L(G)}$ empty? (b) Is $L(G) \cup L(G)^R$ empty? (c) Does $G$ miss at least one string? Which are decidable?
+
+:::step{why="Translate (a)."}
+The complement is empty exactly when $L(G) = \Sigma^*$: undecidable.
+:::
+
+:::step{why="Translate (b)."}
+A union is empty when both parts are, and $L^R$ is empty when $L$ is. So it asks whether $L(G)$ is empty: decidable.
+:::
+
+:::step{why="Translate (c)."}
+Missing a string is the opposite of generating all of them: undecidable, like (a).
+:::
+
+:::answer
+Only **(b)**. Put the question into the words of the table before you answer.
+:::
+::::
+
 :::pyq{id="cse-2025-2-cs-15" view="row" title="Two grammars and a regex" tests="ex-table,regex-side" depth="quick"}
 :::
 :::pyq{id="cse-2021-1-cs-12" view="row" title="Two DFAs, two PDAs" tests="fig-table" depth="quick"}
@@ -84,29 +151,105 @@ Which are decidable? (1) A CFG is ambiguous. (2) $L(G)$ is infinite. (3) Two NFA
 :::
 :::practice{id="nx-toc-10-05-q02" view="row" title="Count the decidable ones" depth="quick"}
 :::
+:::practice{id="nx-toc-10-05-q05" view="row" title="A question that answers itself" depth="quick"}
+:::
+
+## A regex beside the grammar, and the machines in between
+
+**Spot it:** one CFG with a regular expression, a linear bounded automaton, a **deterministic** PDA, “a machine that always halts”.
+
+:::machine{#fig-more spec="toc-10-more" depth="quick"}
+:::
+
+**Rule:** deterministic PDA: all but intersection. LBA or decider: membership only.
+
+::::example{#ex-mixed level="gate" title="Four mixed questions" depth="quick"}
+Which are decidable? (1) $L(G) \subseteq L(R)$. (2) $L(R) \subseteq L(G)$. (3) An LBA accepts $w$. (4) An LBA accepts nothing.
+
+:::step{why="Turn (1) into emptiness."}
+Is there a string of $L(G)$ outside $L(R)$? That is a CFL cut with a regular language. Decidable.
+:::
+
+:::step{why="Try the same with (2)."}
+It needs the complement of $L(G)$, which need not be a CFL. With $R = \Sigma^*$ it asks for all strings. Undecidable.
+:::
+
+:::step{why="LBA: only membership."}
+(3) yes, (4) no.
+:::
+
+:::answer
+**(1) and (3).**
+:::
+::::
+
+:::trick{#regex-side title="Can it become emptiness?" depth="quick"}
+With a grammar $G$ and a regex $R$, ask whether the question says “some cut of $L(G)$ with a **regular** language is empty”. If so, it is decidable.
+
+- **Works when:** only $L(R)$ has to be complemented: $L(G) \subseteq L(R)$, or $L(G) \cap L(R) = \emptyset$.
+- **Fails when:** $L(G)$ would have to be complemented: $L(G) = L(R)$ and $L(R) \subseteq L(G)$. With $R = \Sigma^*$ they ask for all strings: undecidable.
+- **Example:** “Does every string of $L(G)$ end in `b`?” is $L(G) \subseteq (a+b)^*b$: decidable.
+:::
+
+:::trick{#other-classes title="Does it always answer? Is it closed?" depth="quick"}
+A machine that always answers gives you **membership**. To get more, it must also have a decidable emptiness test.
+
+- **Works when:** the machine is an LBA or a decider (membership only), or a deterministic PDA (everything but intersection).
+- **Fails when:** you let “always halts” do more. Whether a decider accepts **anything** is undecidable, although every single string can be tested.
+- **Example:** “Does this LBA accept `0011`?” Decidable. “Does it accept any string?” Undecidable.
+:::
+
+::::example{#ex-dpda-dfa level="easy" title="A deterministic PDA and a DFA" view="row" depth="quick"}
+“Do the deterministic PDA $P$ and the DFA $A$ accept the same language?” Decidable?
+
+:::step{why="Which strings would show a difference?"}
+Those in $L(P)$ but not in $L(A)$, and those in $L(A)$ but not in $L(P)$.
+:::
+
+:::step{why="Can both be tested?"}
+A deterministic CFL has a complement of the same kind. So each part is a CFL cut with a regular language: test emptiness.
+:::
+
+:::answer
+**Decidable.** With an ordinary PDA the second part fails, and it is undecidable.
+:::
+::::
+::::example{#ex-lba-count level="medium" title="How long can an LBA run?" view="row" depth="quick"}
+An LBA has 3 states, 2 tape symbols and an input of length 4. It may use only these 4 cells. After how many steps are you sure that it loops?
+
+:::step{why="Count its configurations."}
+State, head place, contents: $3 \cdot 4 \cdot 2^4 = 192$.
+:::
+
+:::step{why="Use the repeat."}
+Still running after 192 steps: a configuration came twice.
+:::
+
+:::answer
+After **192** steps. This is why membership is decidable for an LBA.
+:::
+::::
+::::example{#ex-finite-regex level="gate" title="When the regex is finite" view="row" depth="quick"}
+$L(G) = L(R)$ is undecidable. What if you are told that $L(R)$ is **finite**?
+
+:::step{why="Test the size of L(G) first."}
+Finiteness of a CFL is decidable. If $L(G)$ is infinite, the answer is no.
+:::
+
+:::step{why="Both are finite now."}
+List the strings of both and compare.
+:::
+
+:::answer
+**Decidable.** The hard case needs an $R$ with infinitely many strings, such as $\Sigma^*$.
+:::
+::::
+
 :::practice{id="nx-toc-10-05-q03" view="row" title="One grammar, one regex" depth="quick"}
 :::
 :::practice{id="nx-toc-10-05-q04" view="row" title="Beyond the three columns" depth="quick"}
 :::
-:::practice{id="nx-toc-10-05-q05" view="row" title="A question that answers itself" depth="quick"}
-:::
-
-## The four places where marks are lost
-
-:::trick{#always-yes title="The answer is always yes" depth="quick"}
-“$L$ is regular. Is $\overline{L}$ regular?” The class is closed under complement, so the answer is yes for every input: decidable. “$L$ is a CFL. Is $\overline{L}$ a CFL?” Sometimes yes, sometimes no, and it is undecidable.
-:::
-
-:::trick{#regex-side title="A grammar against a regex R" depth="quick"}
-Ask whether the question turns into **emptiness**. $L(G) \subseteq L(R)$ does, and so does $L(G) \cap L(R) = \emptyset$: both decidable. $L(G) = L(R)$ and $L(R) \subseteq L(G)$ do not: with $R$ for all strings they ask whether $L(G) = \Sigma^*$.
-:::
-
-:::trick{#other-classes title="LBAs, deciders and deterministic PDAs" depth="quick"}
-**LBA, or a machine that always halts:** membership is decidable, and the other rows are not. **Deterministic PDA:** as for a CFG, but all strings, equality and regular become decidable too.
-:::
-
-:::trap{#trap-one-instance title="Hard in general, easy for you" depth="quick"}
-“Undecidable” means that no single program answers for **every** input. You may still settle one given grammar by hand.
+:::practice{id="nx-toc-10-05-q06" view="row" title="One of each" depth="quick"}
 :::
 
 ## Fill it in from memory

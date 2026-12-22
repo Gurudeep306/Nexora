@@ -6,7 +6,7 @@ title: "Post’s correspondence problem"
 order: 6
 prerequisites: [reductions]
 pyq_topics: []
-est_minutes: 25
+est_minutes: 35
 difficulty: advanced
 scope: beyond
 status: published
@@ -57,9 +57,74 @@ After tile 1 the bottom needs a `b`. Tile 2 gives it `bb` and gives the top `b`.
 :::
 ::::
 
-:::trick{#one-letter title="One letter only: easy" depth="quick"}
-If every string is made of a’s, only lengths matter. There is a match exactly when some tile is balanced, or one tile has a longer top and another a longer bottom. So this case is **decidable**.
+:::trick{#trick-ends title="Check the two ends and the lengths" depth="quick"}
+Some tile must be able to come **first** (one string begins the other). Some tile must be able to come **last** (one ends the other). The lengths must be able to **balance**.
+
+- **Works when:** one check fails. Then there is no match.
+- **Fails when:** all three pass and you answer “match”. (`a`, `ab`), (`ab`, `b`) passes them all, and has no match.
+- **Example:** (`ab`, `b`), (`ba`, `a`): neither tile can come first, so no match.
 :::
+:::trick{#one-letter title="One letter: only lengths" depth="quick"}
+If every string is made of a’s, write top minus bottom for each tile. There is a match when some value is 0, or when one is positive and another negative.
+
+- **Works when:** all tiles use one and the same letter.
+- **Fails when:** there are two letters. (`a`, `ab`), (`ab`, `b`) has $-1$ and $+1$, and no match.
+- **Example:** lengths (3, 1) and (2, 5): $+2$ and $-3$. Three of the first and two of the second balance.
+:::
+::::example{#ex-no-start level="easy" title="No way to begin" view="row" depth="quick"}
+Tiles: 1 = (`ab`, `ba`), 2 = (`b`, `ab`), 3 = (`ba`, `a`). Is there a match?
+
+:::step{why="Which tile can come first?"}
+In 1, a stands over b. In 2, b over a. In 3, b over a.
+:::
+
+:::step{why="So the first letters always differ."}
+No row of tiles can even start.
+:::
+
+:::answer
+**No match**, and you need not look further.
+:::
+::::
+::::example{#ex-longer-match level="medium" title="Follow the debt" view="row" depth="quick"}
+Tiles: 1 = (`a`, `ab`), 2 = (`b`, `ca`), 3 = (`ca`, `a`), 4 = (`abc`, `c`). Find a match.
+
+:::step{why="Start with the only tile that can come first."}
+In tiles 2, 3 and 4 the first letters differ. So tile 1: the bottom is ahead by `b`.
+:::
+
+:::step{why="The next top must begin with the debt."}
+Tile 2 leaves the bottom ahead by `ca`. Tile 3 leaves `a`. Tile 1 leaves `ab`.
+:::
+
+:::step{why="Close it."}
+Tile 4 adds `abc` on top and `c` below. The bottom was ahead by `ab`, so both rows end together.
+:::
+
+:::answer
+**1, 2, 3, 1, 4**: both rows spell `abcaaabc`.
+:::
+::::
+::::example{#ex-never-ends level="gate" title="All checks pass, still no match" view="row" depth="quick"}
+Tiles: 1 = (`a`, `ab`), 2 = (`ab`, `b`). Show that there is no match.
+
+:::step{why="The quick checks say nothing."}
+Tile 1 can come first, tile 2 can come last, and the lengths differ by $-1$ and $+1$.
+:::
+
+:::step{why="Follow the debt."}
+Only tile 1 can come first. The bottom is ahead by `b`, so the next top must begin with b.
+:::
+
+:::step{why="Is there such a tile?"}
+Both tops begin with a.
+:::
+
+:::answer
+**No match.** The debt decides, not the quick checks.
+:::
+::::
+
 :::practice{id="nx-toc-10-06-q01" view="row" title="Which set has a match?" depth="quick"}
 :::
 :::practice{id="nx-toc-10-06-q02" view="row" title="The shortest match" depth="quick"}
@@ -90,6 +155,59 @@ A string made in both ways has two parse trees. Each grammar alone gives only on
 
 :::answer
 A decider for **either** question would decide the domino game.
+:::
+::::
+
+:::trick{#trick-read-back title="Read the numbers backwards" depth="quick"}
+A string of $G_1$ is letters, then numbers. The numbers from **right to left** are the tiles in the order in which they were laid.
+
+- **Works when:** the rules write the number at the right end: $S \to t_i\, S\, i$.
+- **Fails when:** the rules write it on the left: $S \to i\, S\, t_i$. Then the numbers are in order, and it is the tiles’ strings that come out backwards.
+- **Example:** numbers `231` at the end mean tile 1, then 3, then 2.
+:::
+::::example{#ex-write-string level="easy" title="Write the string" view="row" depth="quick"}
+Tiles: 1 = (`ab`, `a`), 2 = (`b`, `bb`). Which strings do $G_1$ and $G_2$ give for the order 1, 2?
+
+:::step{why="Tops in order, then the numbers backwards."}
+$G_1$: `ab` and `b`, then 2 and 1: `abb21`.
+:::
+
+:::step{why="The same with the bottoms."}
+$G_2$: `a` and `bb`, then 2 and 1: `abb21`.
+:::
+
+:::answer
+Both give `abb21`. A common string is a match.
+:::
+::::
+::::example{#ex-one-tree level="medium" title="One grammar alone" view="row" depth="quick"}
+$G_1$ has the rules $S \to t_i S i$ and $S \to t_i i$. Can $G_1$ on its own be ambiguous?
+
+:::step{why="Read the last symbol of the string."}
+It is the number of the first rule used. There is no choice.
+:::
+
+:::step{why="Take that rule away and repeat."}
+The next number from the right gives the next rule, and so on to the last.
+:::
+
+:::answer
+**No**, even if two tiles have the same top. So two trees in the joined grammar mean one from $G_1$ and one from $G_2$.
+:::
+::::
+::::example{#ex-finite-common level="gate" title="Finite, or infinite?" view="row" depth="quick"}
+Is “$L(G_1) \cap L(G_2)$ is infinite” decidable for two CFGs?
+
+:::step{why="One match gives many."}
+Lay a match twice: it is a match again. So with one match there are infinitely many.
+:::
+
+:::step{why="Read it in the grammars."}
+For the grammars of the tiles, the intersection is either empty or infinite. It is infinite exactly when there is a match.
+:::
+
+:::answer
+**Undecidable**: it would decide the domino game.
 :::
 ::::
 
