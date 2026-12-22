@@ -150,7 +150,7 @@ long long get(int l, int r) {                            /* s[l..r] */
       for (let k = L; k <= R; k++) direct = mod(direct * Bs + val(S[k]), m)
       A.clear().range([{ from: L, to: R, role: 'window', label: `s[${L}..${R}]` }])
       h.clear().role(R + 1, 'compare').role(L, 'compare')
-      p.clear().role(len, 'compare')
+      p.clear().role(len, 'active')
       t.step('query', `hash("${S.slice(L, R + 1)}") = h[${R + 1}] − h[${L}]·p[${len}] = ${hr} − ${hl}·${pl} ≡ ${q} (mod ${m}). Hashing the piece directly also gives ${direct}.`, { l: L, r: R, hash: q })
       // Show an equal piece elsewhere, if one exists, to make the point of the O(1) comparison.
       for (let a = 0; a + len <= n; a++) {
@@ -309,6 +309,7 @@ int rabin_karp(const char* T, const char* P, int* out) {
       const A = t.array('T', T.split(''), { label: 'text' })
       t.array('P', P.split(''), { label: 'pattern' })
       const meter = t.meter('cmp', 'letter comparisons', [{ label: 'n + m', value: n + m }])
+      meter.role = 'done' // a quiet tally: the frame's one current stays on the letters
       let hits = 0
       let alarms = 0
       const win = (s: number, role: 'window' | 'found' | 'removed' = 'window') => A.range([{ from: s, to: s + m - 1, role, label: 'window' }])
@@ -445,6 +446,7 @@ void longest_palindrome(const char* s, int n, int* bl, int* br) {
         { label: 'n', value: n },
         { label: 'n²/2', value: Math.round((n * n) / 2) },
       ])
+      meter.role = 'done' // a quiet tally: the frame's one current stays on the letters
       let bl = 0
       let br = 0
       let cmps = 0
@@ -458,7 +460,7 @@ void longest_palindrome(const char* s, int n, int* bl, int* br) {
           cmps++
           meter.add()
           if (S[l] !== S[r]) {
-            A.clear().role(l, 'removed').role(r, 'removed')
+            A.clear().role(l, 'removed').role(r, 'compare')
             t.step('grow', `s[${l}] = ${S[l]} ≠ s[${r}] = ${S[r]}: stop growing.`, { l, r, comparisons: cmps })
             break
           }
@@ -584,6 +586,7 @@ void manacher(const char* s, int n, char* t, int* d) {
       const A = t.array('t', T.split(''), { label: 't = s with # between letters', dense: true })
       const d = t.array('d', Array(m).fill(null) as (number | null)[], { label: 'd: palindrome radius in t = its length in s', dense: true })
       const meter = t.meter('cmp', 'letter comparisons', [{ label: '2·|t|', value: 2 * m }])
+      meter.role = 'done' // a quiet tally: the frame's one current stays on the letters
       let l = 0
       let r = -1
       let cmps = 0
@@ -612,7 +615,7 @@ void manacher(const char* s, int n, char* t, int* d) {
           const a = i - k - 1
           const b = i + k + 1
           if (T[a] !== T[b]) {
-            A.clear().role(a, 'removed').role(b, 'removed')
+            A.clear().role(a, 'removed').role(b, 'compare')
             d.clear()
             box()
             t.step('expand', `t[${a}] = ${T[a]} ≠ t[${b}] = ${T[b]}: the radius stays ${k}.`, { i, l, r, k })

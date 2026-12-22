@@ -842,7 +842,8 @@
       {
        "id": "string-algorithms",
        "title": "String algorithms",
-       "href": "/courses/dsa/string-algorithms"
+       "href": "/courses/dsa/string-algorithms",
+       "pages": 9
       },
       {
        "id": "advanced-ds",

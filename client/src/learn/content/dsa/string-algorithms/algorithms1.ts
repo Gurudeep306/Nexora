@@ -117,6 +117,7 @@ int naive(const char* T, const char* P, int* out) {
         { label: 'n + m', value: n + m },
         { label: '(n−m+1)·m', value: (n - m + 1) * m },
       ])
+      meter.role = 'done' // a quiet tally: the frame's one current stays on the letters
       let cmps = 0
       let hits = 0
       for (let s = 0; s + m <= n; s++) {
@@ -128,7 +129,7 @@ int naive(const char* T, const char* P, int* out) {
           cmps++
           meter.add()
           const ok = T[s + j] === P[j]
-          g.role(0, s + j, ok ? 'found' : 'removed').role(1, s + j, ok ? 'found' : 'removed')
+          g.role(0, s + j, ok ? 'found' : 'removed').role(1, s + j, ok ? 'found' : 'compare')
           if (!ok) {
             t.step('mismatch', `T[${s + j}] = ${T[s + j]} but P[${j}] = ${P[j]}: this shift fails. Everything we just learned is thrown away.`, { s, j, comparisons: cmps })
             break
@@ -247,7 +248,7 @@ void prefix_function(const char* s, int n, int* pi) {
         borders(j, i)
         t.step('start', `i = ${i}. The best border of s[0..${i - 1}] has length π[${i - 1}] = ${j}; try to extend it by s[${i}] = ${S[i]}.`, { i, j })
         while (j > 0 && S[i] !== S[j]) {
-          A.clear().role(i, 'removed').role(j, 'removed').ptr('j', j)
+          A.clear().role(i, 'removed').role(j, 'compare').ptr('j', j)
           t.step('cmp', `s[${i}] = ${S[i]} differs from s[${j}] = ${S[j]}, so the border of length ${j} cannot grow.`, { i, j })
           const oj = j
           const nj = pi.get(j - 1) as number
@@ -263,7 +264,7 @@ void prefix_function(const char* s, int n, int* pi) {
           j++
           t.step('extend', `s[${i}] = s[${j - 1}] = ${S[i]}: the border grows to length ${j}.`, { i, j })
         } else {
-          A.clear().role(i, 'removed').role(0, 'removed')
+          A.clear().role(i, 'removed').role(0, 'compare')
           t.step('cmp', `j = 0 and s[${i}] = ${S[i]} differs from s[0] = ${S[0]}: no border at all.`, { i, j })
         }
         pi.set(i, j)
@@ -294,7 +295,7 @@ export const salKmp: Algorithm = {
   id: 'sal-kmp',
   title: 'KMP: slide the pattern by what you already know',
   blurb: 'The text pointer i never moves back. On a mismatch the pattern jumps so its longest matched border lines up, using π.',
-  legend: { found: 'matched', removed: 'mismatch', window: 'kept by π' },
+  legend: { found: 'matched', compare: 'comparing', removed: 'mismatch' },
   inputs: [
     { name: 'text', label: 'Text', type: 'string', default: 'abcabcabd' },
     { name: 'pat', label: 'Pattern', type: 'string', default: 'abcabd' },
@@ -395,12 +396,13 @@ int kmp(const char* T, const char* P, int* pi, int* out) {
         { label: 'n + m', value: n + m },
         { label: '(n−m+1)·m', value: (n - m + 1) * m },
       ])
+      meter.role = 'done' // a quiet tally: the frame's one current stays on the letters
       let cmps = 0
       let j = 0
       let hits = 0
       const keep = (s: number, k: number) => {
         g.clear()
-        for (let c = 0; c < k; c++) g.role(0, s + c, 'window').role(1, s + c, 'window')
+        for (let c = 0; c < k; c++) g.role(0, s + c, 'found').role(1, s + c, 'found')
       }
       t.step('init', `π of "${P}" is [${pv.join(', ')}]. j counts how many pattern letters currently match; it starts at 0.`, { i: 0, j })
       for (let i = 0; i < n; i++) {
@@ -409,7 +411,7 @@ int kmp(const char* T, const char* P, int* pi, int* out) {
           meter.add()
           g.rows = slideRows(T, P, i - j)
           keep(i - j, j)
-          g.role(0, i, 'removed').role(1, i, 'removed')
+          g.role(0, i, 'removed').role(1, i, 'compare')
           pi.clear().role(j - 1, 'compare')
           t.step('fall', `T[${i}] = ${T[i]} but P[${j}] = ${P[j]}. The last ${j} letters "${P.slice(0, j)}" matched, and their longest border is π[${j - 1}] = ${pv[j - 1]}.`, { i, j, comparisons: cmps })
           j = pv[j - 1]
@@ -428,7 +430,7 @@ int kmp(const char* T, const char* P, int* pi, int* out) {
           j++
           t.step('match', `T[${i}] = P[${j - 1}] = ${T[i]}: now ${j} letter${j > 1 ? 's' : ''} match.`, { i, j, comparisons: cmps })
         } else {
-          g.role(0, i, 'removed').role(1, i, 'removed')
+          g.role(0, i, 'removed').role(1, i, 'compare')
           t.step('match', `T[${i}] = ${T[i]} differs from P[0] = ${P[0]}: nothing matches; move to the next text letter.`, { i, j, comparisons: cmps })
         }
         if (j === m) {
@@ -629,6 +631,7 @@ void z_function(const char* s, int n, int* z) {
       const A = t.array('s', S.split(''), { label: 's' })
       const z = t.array('z', Array(n).fill(null) as (number | null)[], { label: 'z' })
       const meter = t.meter('cmp', 'letter comparisons', [{ label: '2n', value: 2 * n }])
+      meter.role = 'done' // a quiet tally: the frame's one current stays on the letters
       let cmps = 0
       let l = 0
       let r = 0
@@ -661,7 +664,7 @@ void z_function(const char* s, int n, int* z) {
         if (i + zi < n) {
           cmps++
           meter.add()
-          A.clear().role(zi, 'removed').role(i + zi, 'removed')
+          A.clear().role(zi, 'removed').role(i + zi, 'compare')
           z.clear().role(i, 'write')
           t.step('extend', `s[${zi}] = ${S[zi]} but s[${i + zi}] = ${S[i + zi]}: the match stops. z[${i}] = ${zi}.`, { i, l, r, 'z[i]': zi })
         }

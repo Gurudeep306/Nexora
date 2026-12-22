@@ -14,7 +14,7 @@ export const salSuffixArray: Algorithm = {
   id: 'sal-suffix-array',
   title: 'Suffix array by prefix doubling',
   blurb: 'Sort the suffixes by their first 1, 2, 4, 8 … letters. Each round sorts by a pair of ranks from the round before, so no long string is ever compared.',
-  legend: { write: 'rank changed', found: 'rank is final (unique)', compare: 'tied, needs another round' },
+  legend: { found: 'rank is final (unique)' },
   inputs: [{ name: 's', label: 'String', type: 'string', default: 'banana' }],
   random: () => ({ s: rstr(rint(5, 8), 'ab') }),
   code: {
@@ -140,7 +140,7 @@ void suffix_array(const char* s, int n, int* sa, int* rk, int* tmp) {
         G.clear()
         sa.forEach((i, q) => {
           const tied = (q > 0 && rank[sa[q - 1]] === rank[i]) || (q < n - 1 && rank[sa[q + 1]] === rank[i])
-          G.role(q, 2, tied ? 'compare' : 'found')
+          if (!tied) G.role(q, 2, 'found')
         })
       }
       ties()
@@ -148,7 +148,6 @@ void suffix_array(const char* s, int n, int* sa, int* rk, int* tmp) {
       for (let k = 1; ; k *= 2) {
         G.rows = rows(k)
         G.clear()
-        sa.forEach((_, q) => G.role(q, 3, 'write'))
         t.step('pair', `Each suffix's first ${2 * k} letters = its first ${k} letters (rank) followed by the ${k} letters starting at i + ${k} (that suffix's rank). So the pair (rank, rank of i+${k}) orders them by ${2 * k} letters. "−" means the suffix ends first, which sorts earlier.`, { k })
         const key = (i: number): [number, number] => [rank[i], i + k < n ? rank[i + k] : -1]
         const before = sa.join(',')
@@ -160,7 +159,9 @@ void suffix_array(const char* s, int n, int* sa, int* rk, int* tmp) {
         const nr = dense(sa, (a, b) => key(a)[0] === key(b)[0] && key(a)[1] === key(b)[1])
         G.rows = rows(k, nr)
         G.clear()
-        sa.forEach((i, q) => G.role(q, 4, nr[i] !== rank[i] ? 'write' : 'found'))
+        sa.forEach((i, q) => {
+          if (nr.filter((x) => x === nr[i]).length === 1) G.role(q, 4, 'found')
+        })
         t.step('rank', `Equal pairs get equal new ranks; the ranks now order the suffixes by their first ${2 * k} letters.`, { k })
         rank = nr
         if (rank[sa[n - 1]] === n - 1 || 2 * k >= n) {
@@ -187,7 +188,7 @@ export const salKasai: Algorithm = {
   id: 'sal-kasai',
   title: 'The LCP array by Kasai',
   blurb: 'lcp[r] is how many letters the r-th suffix shares with the one before it in sorted order. Walk the suffixes in text order: the shared length drops by at most 1 each time.',
-  legend: { active: 'suffix i', compare: 'its sorted neighbour', found: 'letters agree', removed: 'letters differ', write: 'lcp just set' },
+  legend: { compare: 'suffix i and the one above it', found: 'letters agree', removed: 'letters differ', write: 'lcp just set' },
   inputs: [{ name: 's', label: 'String', type: 'string', default: 'banana' }],
   random: () => ({ s: rstr(rint(5, 8), 'ab') }),
   code: {
@@ -283,6 +284,7 @@ void kasai(const char* s, int n, const int* sa, int* rank, int* lcp) {
         { label: 'sorted suffixes', colLabels: ['start', 'suffix', 'lcp'], rowLabels: sa.map((_, r) => `${r}`) },
       )
       const meter = t.meter('cmp', 'letter comparisons', [{ label: '2n', value: 2 * n }])
+      meter.role = 'done' // a quiet tally: the frame's one current stays on the letters
       let h = 0
       let cmps = 0
       t.step('init', `The suffix array is [${sa.join(', ')}]. lcp[0] has no neighbour above it. h, the letters known to match, starts at 0.`, { h })
@@ -291,19 +293,19 @@ void kasai(const char* s, int n, const int* sa, int* rank, int* lcp) {
         if (rank[i] === 0) {
           h = 0
           A.clear().ptr('i', i).ptr('j', null).range([])
-          G.role(0, 1, 'active')
+          G.role(0, 1, 'compare')
           t.step('pick', `Suffix ${i} is first in sorted order, so it has no neighbour above: skip it, h = 0.`, { i, h })
           continue
         }
         const j = sa[rank[i] - 1]
         A.clear().ptr('i', i).ptr('j', j).range(h ? [{ from: i, to: i + h - 1, role: 'found', label: 'known' }] : [])
-        G.role(rank[i], 1, 'active').role(rank[i] - 1, 1, 'compare')
+        G.role(rank[i], 1, 'compare').role(rank[i] - 1, 1, 'compare')
         t.step('pick', `Suffix ${i} ("${S.slice(i)}") sits at row ${rank[i]}; the one above is suffix ${j} ("${S.slice(j)}").${h ? ` The first ${h} letters are already known to match.` : ''}`, { i, j, h })
         while (i + h < n && j + h < n) {
           cmps++
           meter.add()
           if (S[i + h] !== S[j + h]) {
-            A.clear().role(i + h, 'removed').role(j + h, 'removed')
+            A.clear().role(i + h, 'removed').ptr('j+h', j + h)
             t.step('cmp', `s[${i + h}] = ${S[i + h]} ≠ s[${j + h}] = ${S[j + h]}: they share exactly ${h} letters.`, { i, j, h })
             break
           }
@@ -812,7 +814,7 @@ void search(const char* text) {
       t.step('init', 'Start at the root. The text pointer only moves forwards.', { state: 0 })
       for (let i = 0; i < X.length; i++) {
         const c = X[i]
-        A.clear().ptr('i', i).role(i, 'active')
+        A.clear().ptr('i', i)
         T.clear().role(a.ids[u], 'active')
         t.step('read', `Read text[${i}] = "${c}" in state ${u}.`, { i, state: u })
         while (u && !a.kids[u].has(c)) {
