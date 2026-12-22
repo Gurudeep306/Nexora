@@ -2483,15 +2483,16 @@
     1452,
     689
    ],
-   "lessons": 23,
-   "written": 0,
+   "lessons": 21,
+   "pyqs": 33,
+   "written": 1,
    "size": {
     "w": 1622,
     "h": 130
    },
    "links": [
     [
-     "z1",
+     "02-finite-automata",
      "z2"
     ],
     [
@@ -2513,29 +2514,29 @@
    ],
    "chapters": [
     {
-     "id": "z1",
+     "id": "02-finite-automata",
      "title": "Finite automata",
-     "written": false,
+     "written": true,
      "lessons": [
       {
-       "id": "finite-automata",
-       "title": "Finite automata",
-       "href": "/courses/toc/skill/finite-automata"
+       "id": "dfa",
+       "title": "Read and run a DFA",
+       "href": "/courses/toc/dfa",
+       "minutes": 35,
+       "pyq": [
+        "toc/regular"
+       ],
+       "pyqs": 9
       },
       {
-       "id": "nfa",
-       "title": "NFAs",
-       "href": "/courses/toc/skill/nfa"
-      },
-      {
-       "id": "dfa-minimization",
-       "title": "DFA minimisation",
-       "href": "/courses/toc/skill/dfa-minimization"
-      },
-      {
-       "id": "product-automata",
-       "title": "Product automata",
-       "href": "/courses/toc/skill/product-automata"
+       "id": "dfa-design",
+       "title": "Design a minimal DFA: every category",
+       "href": "/courses/toc/dfa-design",
+       "minutes": 75,
+       "pyq": [
+        "toc/regular"
+       ],
+       "pyqs": 24
       }
      ],
      "zone": 1,

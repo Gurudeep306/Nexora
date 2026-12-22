@@ -1,0 +1,23 @@
+{
+ "title": "Ends with",
+ "hint": "A state’s name is the longest end of the string that still helps.",
+ "tabs": [
+  "build",
+  "run"
+ ],
+ "vary": true,
+ "tries": [
+  "1101",
+  "0010",
+  "01",
+  "0110"
+ ],
+ "family": {
+  "kind": "ends",
+  "w": "01",
+  "alphabet": [
+   "0",
+   "1"
+  ]
+ }
+}

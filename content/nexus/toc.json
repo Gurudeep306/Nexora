@@ -12,7 +12,7 @@
   "rankTitle": "Automata Tamer",
   "gate": {
     "pyqSubject": "toc",
-    "notesSubject": null
+    "notesSubject": "toc"
   },
   "zones": [
     {
@@ -67,6 +67,10 @@
         "dfa",
         "DFA",
         "finite"
+      ],
+      "lessons": [
+        "dfa",
+        "dfa-design"
       ],
       "xpReward": 50
     },

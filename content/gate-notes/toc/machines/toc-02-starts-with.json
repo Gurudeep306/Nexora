@@ -1,0 +1,23 @@
+{
+ "title": "Starts with",
+ "hint": "A state’s name is the part of the pattern matched so far.",
+ "tabs": [
+  "build",
+  "run"
+ ],
+ "vary": true,
+ "tries": [
+  "abba",
+  "ab",
+  "ba",
+  "aab"
+ ],
+ "family": {
+  "kind": "starts",
+  "w": "ab",
+  "alphabet": [
+   "a",
+   "b"
+  ]
+ }
+}
