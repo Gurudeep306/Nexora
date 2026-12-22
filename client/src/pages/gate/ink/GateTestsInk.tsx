@@ -5,6 +5,7 @@
   that used to be /gate/cbt lives here (#papers). Keys: b builds, f starts
   a full paper.
 */
+import { PageLoading } from '@/components/page/Loading'
 import { useEffect, useMemo, useState } from 'react'
 import { Link, useNavigate, useSearchParams } from 'react-router-dom'
 import { tinykeys } from 'tinykeys'
@@ -180,6 +181,8 @@ export default function GateTestsInk() {
           <p className="tsi-quiet">The official mock on gate2027.iitm.ac.in shows the real exam's screens; it does not grade answers. Ours do.</p>
           {meta.error && !meta.data ? (
             <ErrorRow message="The papers couldn't load." onRetry={meta.refetch} />
+          ) : !meta.data ? (
+            <PageLoading label="Loading the papers" />
           ) : (
             // One card per year (the sweep, 2026-12-19: a card per paper made 5,700 px of near-identical rows):
             // the year, the question count, and a button per set; a paper you started shows Resume instead.

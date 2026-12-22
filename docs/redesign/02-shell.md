@@ -1819,11 +1819,9 @@ Dashboard (1280, 12 columns, gutter 24)
     test 14 of 40") (NN/g — https://www.nngroup.com/articles/skeleton-screens/).
   - **ErrorRow**: inline, where the content would be: alert glyph `--err` 16, a specific sentence
     ("Couldn't load your submissions."), "Try again" button; never a toast; with `aria-live`.
-  - **Page loader**: the full-page `MarkLoader` (the mark writing itself) is used **only** as the
-    boot loader (D20). Route changes inside the app show the previous page until the next is ready
-    (transitions), then the template skeleton if it takes > 200ms.
-  - **Route progress**: `RouteProgress.tsx` stays as a 2px hairline but in `--text` (not accent),
-    shown only when a navigation takes > 150ms.
+  - **Page loader, loading screen and top line**: `docs/ui/loading.md` (owner, 2026-12-22: a wait
+    must never look stuck). It replaces the earlier rules here (no page loader inside the app, a
+    `RouteProgress.tsx` hairline that ran for a fixed time).
 - **Compatibility**: `components/ui/EmptyState.tsx` and `ErrorState` render the new parts under the
   switch with mapped props, so the 42 callers keep working.
 - **Done when**: [ ] no page shows a skeleton for warm data; [ ] no spinner flashes under 200ms;

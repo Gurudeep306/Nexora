@@ -112,6 +112,29 @@ test('a saved opening closing soon and a next step are each reminded once', asyn
   assert.equal((await member.step(now + 2 * H)).reminders, 1);
 });
 
+test('the weekly summary: Monday from 9 AM in India, once, only for members who asked', async () => {
+  const monday = Date.parse('2027-01-04T04:00:00Z'); // 9:30 AM in India
+  assert.equal(member.weekOf(monday), '2027-01-04');
+  assert.equal(member.weekOf(monday - H), '2026-12-28', 'before 9 AM it is still last week');
+  await member.setSkills('meera', ['python']);
+  assert.equal(await member.weeklyOf('meera'), false, 'never on by itself');
+  await member.setSkills('meera', ['python', 'java', 'javascript', 'sql', 'react'], true);
+  assert.equal(await member.weeklyOf('meera'), true);
+  await member.setSkills('meera', ['python', 'java', 'javascript', 'sql', 'react']);
+  assert.equal(await member.weeklyOf('meera'), true, 'changing skills alone keeps it');
+  const row = await db.get("SELECT weekly_for FROM jobs_skills WHERE username = 'meera'");
+  assert.equal(row.weekly_for, member.weekOf(Date.now()), 'starts with the next Monday');
+  await db.run('UPDATE jobs_openings SET first_seen = ?', [new Date(monday - 24 * H).toISOString()]);
+  await feed.reload();
+  await db.run("UPDATE jobs_skills SET weekly_for = '2026-12-28' WHERE username = 'meera'");
+  assert.equal((await member.step(monday + 72 * H)).weekly, 0, 'not on a Thursday');
+  assert.equal((await member.step(monday)).weekly, 1);
+  assert.equal((await member.step(monday + 5 * H)).weekly, 0);
+  const n = JSON.parse((await db.get("SELECT ref FROM social_notifications WHERE username = 'meera' ORDER BY id DESC LIMIT 1")).ref);
+  assert.match(n.title, /^This week: \d+ new openings? for the skills you know/);
+  assert.equal(n.link, '/jobs?posted=7&sort=match');
+});
+
 test('"Learn on Nexora" names real skills and published places only', () => {
   const { learn } = require('../content/jobs/skill-learn.json');
   const ids = new Set(require('../content/jobs/skills.json').skills.map((s) => s.id));
