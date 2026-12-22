@@ -36,12 +36,12 @@ test('numbers, marks and the clock as text', async () => {
   assert.deepEqual([27 * 60_000, 29_001, 0, -5].map(clock), ['27:00', '0:30', '0:00', '0:00']);
 });
 
-test('each mixed test of the revision lesson is a GATE part: 10 questions, 15 marks', () => {
+test('each mixed test of the revision chapter is a GATE part: 10 questions, 15 marks', () => {
   const payload = JSON.stringify(require('../src/gate/notes/toc.json'));
   const bank = require('../content/gate-notes/toc/11-revision/practice.json');
   const list = Array.isArray(bank) ? bank : bank.questions;
-  assert.equal(list.length, 33);
-  for (const from of [3, 13, 23]) assert.equal(list.slice(from, from + 10).reduce((s, q) => s + q.marks, 0), 15);
+  assert.equal(list.length, 43);
+  for (const from of [3, 13, 23, 33]) assert.equal(list.slice(from, from + 10).reduce((s, q) => s + q.marks, 0), 15);
   assert.ok(list.every((q) => q.revise), 'every question names the lesson to open');
   assert.ok(payload.includes('toc-revision'));
 });
