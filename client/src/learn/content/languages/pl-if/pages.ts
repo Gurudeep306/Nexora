@@ -224,6 +224,7 @@ const clearBranches: Page = {
         { input: '1 20\n', output: 'come in\n' },
         { input: '1 12\n', output: 'too young\n' },
         { input: '0 30\n', output: 'buy a ticket\n' },
+        { input: '0 12\n', output: 'buy a ticket\n' },
         { input: '1 18\n', output: 'come in\n' },
       ],
       hints: ['The starter tells a child with a ticket to buy one.', 'Ask about the ticket first. Ask about the age only when there is one.', 'Put a whole if and else inside the yes block of the first if.'],
