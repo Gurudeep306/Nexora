@@ -1,223 +1,228 @@
 import { trace } from '../../../engine/tracer'
-import type { Algorithm, Role } from '../../../engine/types'
+import type { Algorithm } from '../../../engine/types'
 import { rint } from '../../../algorithms/util'
+import type { PlLang } from '../langs'
 
 /*
- * Scope and lifetime — scopes opening and closing around a loop body, a
- * fresh local beside a static one, and Python's LEGB lookup.
+ * Scope and lifetime. A scope is a room: names appear when it is entered and
+ * vanish when it is left. The rooms differ by language (Python has none for a
+ * loop, Java keeps its shared names in a class), so the steps do too. The code
+ * is in in/<language>.ts.
  */
 
 const pick = <T,>(xs: T[]): T => xs[rint(0, xs.length - 1)]
 const num = (v: unknown, d: number, lo: number, hi: number) =>
   Math.max(lo, Math.min(hi, Math.trunc(typeof v === 'number' && Number.isFinite(v) ? v : d)))
+/** The outermost room a program's own names live in. */
+const whole = (lang: PlLang) => (lang === 'java' ? 'class' : lang === 'python' ? 'program' : 'file')
+/** Rust writes the names of shared values in capitals, and warns otherwise. */
+const shared = (lang: PlLang, name: string) => (lang === 'rust' ? name.toUpperCase() : name)
 
-/* ───────────── Block scopes open and close ───────────── */
+/* ───────────── Rooms open and close ───────────── */
 
-export const scopeBlocks: Algorithm = {
+export const blocks: Algorithm = {
   id: 'pl-scope-blocks',
-  title: 'Scopes open and close',
-  blurb: 'Each block is a scope stacked on the one around it. Entering the loop body adds a scope with its own square; leaving it wipes that scope.',
-  legend: { new: 'the scope just opened', write: 'a variable being set', removed: 'about to be wiped', dim: 'outer scopes' },
-  inputs: [{ name: 'n', label: 'loop up to n (1 to 4)', type: 'number', default: '3', min: 1, max: 4 }],
+  title: 'Rooms open and close',
+  legend: { active: 'new or changed' },
+  inputs: [{ name: 'n', label: 'loop up to', type: 'number', default: '2', min: 1, max: 4 }],
   random: () => ({ n: String(rint(1, 4)) }),
-  code: {
-    pseudo: `
-total ← 0                       // @start
-for i from 1 to n:              // @loop
-    square ← i * i              // @square
-    total ← total + square      // @add
-// leaving the body wipes square  @close
-print total                     // @done`,
-    c: `
-int total = 0;                  // @start
-for (int i = 1; i <= n; i++) {  // @loop
-    int square = i * i;         // @square
-    total += square;            // @add
-}                               // @close
-printf("%d\\n", total);          // @done`,
-    java: `
-int total = 0;                  // @start
-for (int i = 1; i <= n; i++) {  // @loop
-    int square = i * i;         // @square
-    total += square;            // @add
-}                               // @close
-System.out.println(total);      // @done`,
-    js: `
-let total = 0;                  // @start
-for (let i = 1; i <= n; i++) {  // @loop
-  const square = i * i;         // @square
-  total += square;              // @add
-}                               // @close
-console.log(total);             // @done`,
-  },
-  run: (inp) => {
-    const n = num(inp.n, 3, 1, 4)
+  code: {},
+  run: (inp, lang = 'python') => {
+    const n = num(inp.n, 2, 1, 4)
+    const flat = lang === 'python'
     return trace((t) => {
-      const S = t.stack('scopes', 'scopes, innermost on top')
-      const show = (top: Role) => {
-        S.clear()
-        for (let k = 0; k < S.length - 1; k++) S.role(k, 'dim')
-        S.role(S.length - 1, top)
-      }
+      const R = t.rooms('rooms', 'Names you can use now')
       let total = 0
-      S.push(`main: total = ${total}`)
-      show('new')
-      t.step('start', 'main\'s scope holds total. It is the outermost scope here, and it stays open the whole time.', { total })
-      S.push('for: i')
+      R.push(flat ? 'program' : lang === 'js' ? 'file' : 'main', { total }).role('total', 'active')
+      t.step('start', flat ? 'One room, with total in it.' : 'The outer room holds total.')
       for (let i = 1; i <= n; i++) {
-        S.set(S.length - 1, `for: i = ${i}`)
-        show('new')
-        t.step('loop', i === 1 ? 'The for loop opens a scope for its counter i. i exists only while the loop runs.' : `Next pass: i = ${i}.`, { i, total })
-        const sq = i * i
-        S.push(`body: square = ${sq}`)
-        show('new')
-        t.step('square', `Entering the body opens a new scope, and square = ${i} * ${i} = ${sq} is made in it.`, { i, square: sq, total })
-        total += sq
-        S.set(0, `main: total = ${total}`)
-        S.clear()
-        for (let k = 1; k < S.length - 1; k++) S.role(k, 'dim')
-        S.role(0, 'write')
-        S.role(S.length - 1, 'new')
-        t.step('add', `total += square: the body finds total by looking outwards, through the for scope, to main's scope. total = ${total}.`, { i, square: sq, total })
-        show('removed')
-        t.step('close', `The closing brace ends the body: its scope, and square with it, is wiped.${i < n ? ' The next pass will make a new square.' : ''}`, { i, total })
-        S.pop()
+        R.clear()
+        if (flat || i > 1) R.set('i', i)
+        else R.push('loop', { i })
+        R.role('i', 'active')
+        t.step('loop', flat ? (i === 1 ? 'A Python loop opens no room. i joins total.' : `i is now ${i}.`) : i === 1 ? 'The loop is a room inside. Its counter i lives here.' : `Next round: i is ${i}.`)
+        R.clear()
+        const square = i * i
+        if (flat) R.set('square', square)
+        else R.push('body', { square })
+        R.role('square', 'active')
+        t.step('square', flat ? (i === 1 ? 'square joins them too.' : `The same square now holds ${square}.`) : i === 1 ? 'Each round opens the body, with a new square.' : `The body opens again. This is a new square: ${square}.`)
+        total += square
+        R.clear().set('total', total, flat ? 0 : 2).role('total', 'active', flat ? 0 : 2)
+        t.step('add', flat ? `total becomes ${total}.` : `From inside you can reach outwards: total becomes ${total}.`)
+        if (!flat) {
+          R.clear().pop()
+          t.step('close', 'The body closes. square is gone.')
+        }
       }
-      S.pop()
-      show('new')
+      R.clear()
+      if (!flat) R.pop()
       t.print(String(total))
-      t.step('done', `The loop is over, so its scope (and i) is gone too. Only total is left: ${total}. Using square or i here would be a compile error.`, { total })
+      R.role('total', 'active')
+      t.step('done', flat ? 'The loop is over, but i and square are still here.' : 'The loop closes and takes i with it. Only total is left.')
     })
   },
 }
 
-/* ───────────── Fresh local, kept static ───────────── */
+/* ───────────── One shared value ───────────── */
 
-export const lifeTimes: Algorithm = {
-  id: 'pl-scope-life',
-  title: 'A fresh local and a kept static',
-  blurb: 'tick() has a local fresh in its stack frame and a static kept outside the stack. Three calls: fresh starts at 0 every time; kept goes on counting.',
-  legend: { new: 'the call running now', write: 'being changed', removed: 'about to be wiped', dim: 'waiting' },
-  inputs: [{ name: 'calls', label: 'calls (1 to 4)', type: 'number', default: '3', min: 1, max: 4 }],
-  random: () => ({ calls: String(rint(2, 4)) }),
-  code: {
-    pseudo: `
-function tick():                // @call
-    fresh ← 0                   // new in every call
-    static kept ← 0             // made once, before the first call   @start
-    fresh ← fresh + 1; kept ← kept + 1   // @inc
-    print fresh, kept           // @print
-// return: the frame and fresh are gone  @ret`,
-    c: `
-void tick(void) {               // @call
-    int fresh = 0;
-    static int kept = 0;        // @start
-    fresh++; kept++;            // @inc
-    printf("%d %d\\n", fresh, kept);   // @print
-}                               // @ret`,
-    cpp: `
-void tick() {                   // @call
-    int fresh = 0;
-    static int kept = 0;        // @start
-    fresh++; kept++;            // @inc
-    std::cout << fresh << " " << kept << "\\n";   // @print
-}                               // @ret`,
-  },
-  run: (inp) => {
-    const calls = num(inp.calls, 3, 1, 4)
+export const globals: Algorithm = {
+  id: 'pl-scope-global',
+  title: 'One till, many sales',
+  legend: { active: 'new or changed' },
+  inputs: [
+    { name: 'a', label: 'first sale', type: 'number', default: '30', min: 1, max: 500 },
+    { name: 'b', label: 'second sale', type: 'number', default: '50', min: 1, max: 500 },
+  ],
+  random: () => ({ a: String(rint(1, 20) * 10), b: String(rint(1, 20) * 10) }),
+  code: {},
+  run: (inp, lang = 'python') => {
+    const a = num(inp.a, 30, 1, 500)
+    const b = num(inp.b, 50, 1, 500)
+    const till = shared(lang, 'till')
     return trace((t) => {
-      const K = t.array('static', [0], { label: 'static: kept', dense: true })
-      const S = t.stack('stack', 'call stack')
-      S.push('main')
-      S.role(0, 'new')
-      t.step('start', 'Before main runs, kept is placed in static memory, outside the stack, and set to 0 once.', { kept: 0 })
-      let kept = 0
-      for (let c = 1; c <= calls; c++) {
-        S.push('tick: fresh = 0')
-        S.clear()
-        S.role(0, 'dim')
-        S.role(1, 'new')
-        K.clear()
-        t.step('call', `Call ${c}: a new frame for tick, with a new fresh = 0. ${c > 1 ? 'The fresh of the last call is long gone.' : ''}`, { call: c, fresh: 0, kept })
-        kept++
-        S.set(1, 'tick: fresh = 1')
-        S.role(1, 'write')
-        K.set(0, kept)
-        K.role(0, 'write')
-        t.step('inc', `fresh++ makes fresh 1; kept++ makes kept ${kept}.`, { call: c, fresh: 1, kept })
-        t.print(`fresh 1, kept ${kept}`)
-        S.role(1, 'new')
-        K.clear()
-        t.step('print', `Prints fresh 1, kept ${kept}.`, { call: c, fresh: 1, kept })
-        S.role(1, 'removed')
-        t.step('ret', `tick returns: its frame is popped and fresh is wiped. kept is not in the frame, so it survives with ${kept}.`, { call: c, kept })
-        S.pop()
-        S.clear()
-        S.role(0, 'new')
+      const R = t.rooms('rooms', 'Names you can use now')
+      R.push(whole(lang), { [till]: 0 }).role(till, 'active')
+      t.step('start', `${till} is made outside every function, so all of them share it.`)
+      let sum = 0
+      const sell = (price: number, first: boolean) => {
+        R.clear().push('sell', { price }).role('price', 'active')
+        t.step('call', first ? `sell opens its own room, with price ${price}.` : `A new call, a new room: price is ${price}.`)
+        sum += price
+        R.clear().set(till, sum, 1).role(till, 'active', 1)
+        t.step('add', `sell changes the shared ${till}: ${sum}.`)
+        R.clear().pop()
+        t.step(first ? 'sale1' : 'sale2', `sell is over. price is gone, ${till} keeps ${sum}.`)
       }
-      K.role(0, 'done')
-      t.step('ret', `After ${calls} call${calls === 1 ? '' : 's'}: fresh was 1 every time, and kept counted to ${kept}. Same scope (only tick can use either name), different lifetimes.`, { kept })
+      sell(a, true)
+      sell(b, false)
+      t.print(String(sum))
+      R.role(till, 'active')
+      t.step('done', `Every function saw the same ${till}. Any of them could have changed it.`)
     })
   },
 }
 
-/* ───────────── LEGB lookup in Python ───────────── */
+/* ───────────── Two names spelled the same ───────────── */
 
-const LEVELS: { level: string; names: string[] }[] = [
-  { level: 'Local: inner()', names: ['y'] },
-  { level: 'Enclosing: outer()', names: ['x', 'y'] },
-  { level: 'Global: the module', names: ['x', 'total'] },
-  { level: 'Built-in', names: ['len', 'print', 'range'] },
-]
+export const shadow: Algorithm = {
+  id: 'pl-scope-shadow',
+  title: 'Two variables called x',
+  legend: { active: 'the x that is meant' },
+  inputs: [
+    { name: 'outer', label: 'outer x', type: 'number', default: '10', min: -99, max: 99 },
+    { name: 'inner', label: 'inner x', type: 'number', default: '20', min: -99, max: 99 },
+  ],
+  random: () => ({ outer: String(rint(1, 50)), inner: String(rint(51, 99)) }),
+  code: {},
+  run: (inp, lang = 'python') => {
+    const o = num(inp.outer, 10, -99, 99)
+    const i = num(inp.inner, 20, -99, 99)
+    const call = lang === 'python' || lang === 'java'
+    return trace((t) => {
+      const R = t.rooms('rooms', 'Names you can use now')
+      R.push(call ? whole(lang) : lang === 'js' ? 'file' : 'main', { x: o }).role('x', 'active')
+      t.step('outer', `The outer room has an x: ${o}.`)
+      R.clear().push(call ? 'show' : 'block', { x: i }).role('x', 'active')
+      t.step('inner', `The inner room makes its own x: ${i}. That is a second box.`)
+      R.note('hidden', 1)
+      t.print(String(i))
+      t.step('use', 'In here, x means the nearest one. The outer x is hidden, not changed.')
+      R.clear().note(undefined, 1).pop()
+      t.step('leave', 'The inner room closes and its x is gone.')
+      R.role('x', 'active')
+      t.print(String(o))
+      t.step('after', `Out here x is what it always was: ${o}.`)
+    })
+  },
+}
+
+/* ───────────── Fresh or kept ───────────── */
+
+export const life: Algorithm = {
+  id: 'pl-scope-life',
+  title: 'One is fresh, one is kept',
+  legend: { active: 'changed now' },
+  inputs: [{ name: 'calls', label: 'calls', type: 'number', default: '3', min: 1, max: 4 }],
+  random: () => ({ calls: String(rint(2, 4)) }),
+  code: {},
+  run: (inp, lang = 'python') => {
+    const calls = num(inp.calls, 3, 1, 4)
+    const kept = shared(lang, 'kept')
+    return trace((t) => {
+      const S = t.calls('calls', 'Call stack')
+      S.push(lang === 'python' || lang === 'js' ? 'program' : 'main', {})
+      S.object('kept', 'Lives for the whole run', { [kept]: 0 })
+      t.step('start', `${kept} is made once, away from the stack.`)
+      for (let c = 1; c <= calls; c++) {
+        S.clear().push('tick', { fresh: 0 }).role('fresh', 'active')
+        t.step('call', c === 1 ? 'The call brings a frame, and in it a new fresh at 0.' : `Call ${c}: again a new fresh, again at 0.`)
+        S.clear().set('fresh', 1).put('kept', kept, c, 'active')
+        t.step('inc', `Both go up by 1. fresh is 1, ${kept} is ${c}.`)
+        S.clear().pop()
+        t.print(`1 ${c}`)
+        t.step('ret', `The frame goes, and fresh with it. ${kept} stays at ${c}.`)
+      }
+      t.step('done', calls === 1 ? 'Try more calls to see the difference.' : `fresh never got past 1. ${kept} counted every call.`)
+    })
+  },
+}
+
+/* ───────────── Which x is meant? ───────────── */
+
+/** What a name nobody has leads to. */
+const NOBODY: Partial<Record<PlLang, string>> = {
+  c: 'undeclared',
+  cpp: 'was not declared in this scope',
+  java: 'cannot find symbol',
+  python: 'is not defined',
+  js: 'is not defined',
+  go: 'undefined',
+  rust: 'cannot find value',
+}
 
 export const lookup: Algorithm = {
   id: 'pl-scope-lookup',
-  title: 'Finding a name: LEGB',
-  blurb: 'Inside inner(), Python looks a name up in four places, in order: Local, Enclosing, Global, Built-in. The first scope that has it wins.',
-  legend: { compare: 'being searched', removed: 'not here', found: 'found: this one is used', dim: 'never searched' },
-  inputs: [{ name: 'name', label: 'name to look up: x, y, total, len or z', type: 'string', default: 'x' }],
-  random: () => ({ name: pick(['x', 'y', 'total', 'len', 'z']) }),
-  code: {
-    pseudo: `
-for each scope in Local, Enclosing, Global, Built-in:   // @start,search
-    if the name is there: use it, stop                  // @found
-none had it: NameError                                  // @error`,
-    python: `
-x = "global x"; total = 0        # @start
-def outer():
-    x = "outer x"; y = "outer y"
-    def inner():
-        y = "inner y"
-        print(name)              # @search,found,error
-    inner()`,
-  },
-  run: (inp) => {
-    const name = (typeof inp.name === 'string' ? inp.name.trim() : 'x') || 'x'
+  title: 'From the inside out',
+  legend: { compare: 'looking here', active: 'found' },
+  inputs: [{ name: 'name', label: 'name to find', type: 'string', default: 'total', hint: 'x, y, w, total, or a name nobody has' }],
+  random: () => ({ name: pick(['x', 'y', 'w', 'total', 'z']) }),
+  code: {},
+  run: (inp, lang = 'python') => {
+    const name = (typeof inp.name === 'string' ? inp.name.trim().slice(0, 12) : '') || 'x'
+    const py = lang === 'python'
+    // Rust does not let a local share a name with a shared value, so its file has no second x.
+    const file: Record<string, number> = lang === 'rust' ? { TOTAL: 7 } : { x: 1, total: 7 }
+    const rooms: [string, Record<string, number | string>][] = [
+      ...(py ? [['built in', { len: 'yes', print: 'yes' }] as [string, Record<string, string>]] : []),
+      [whole(lang), file],
+      [py ? 'outer' : 'function', { x: 2, w: 5 }],
+      [py ? 'inner' : 'block', { y: 3 }],
+    ]
     return trace((t) => {
-      const g = t.grid('legb', LEVELS.map((l) => [l.level, l.names.join(', ')]), { label: `inside inner(): which ${name}?`, colLabels: ['scope', 'names in it'] })
-      const paint = (r: number, role: Role) => {
-        g.role(r, 0, role)
-        g.role(r, 1, role)
-      }
-      t.step('start', `The code inside inner() uses the name ${name}. Python searches from the innermost scope outwards.`, { name })
-      for (let r = 0; r < LEVELS.length; r++) {
-        paint(r, 'compare')
-        const has = LEVELS[r].names.includes(name)
-        t.step('search', `Is ${name} in ${LEVELS[r].level}? ${has ? 'Yes.' : 'No.'}`, { name, scope: LEVELS[r].level.split(':')[0] })
-        if (has) {
-          paint(r, 'found')
-          for (let k = r + 1; k < LEVELS.length; k++) paint(k, 'dim')
-          const hidden = LEVELS.slice(r + 1).some((l) => l.names.includes(name))
-          t.print(`${name} → ${LEVELS[r].level.split(':')[0]}`)
-          t.step('found', `Found in ${LEVELS[r].level}. The search stops here${hidden ? `: the ${name} further out is shadowed and never reached` : ''}.`, { name, scope: LEVELS[r].level.split(':')[0] })
+      const R = t.rooms('rooms', `Where is ${name}?`)
+      for (const [room, vars] of rooms) R.push(room, vars)
+      t.step('start', `The innermost room uses ${name}. The search starts right there.`)
+      for (let up = 0; up < rooms.length; up++) {
+        const [room, vars] = rooms[rooms.length - 1 - up]
+        const hit = Object.keys(vars).find((k) => k === name || (lang === 'rust' && k === name.toUpperCase() && k === 'TOTAL'))
+        R.clear()
+        if (hit) {
+          R.role(hit, 'active', up).note('found', up)
+          const hidden = rooms.slice(0, rooms.length - 1 - up).some(([, v]) => hit in v)
+          t.print(`${hit} = ${vars[hit]}`)
+          t.step('found', `Found in ${room}, so the search stops.${hidden ? ` The ${hit} further out is never looked at.` : ''}`)
           return
         }
-        paint(r, 'removed')
+        for (const k of Object.keys(vars)) R.role(k, 'compare', up)
+        R.note('not here', up)
+        t.step('search', `Not in ${room}.${up < rooms.length - 1 ? ' One room further out.' : ''}`)
       }
-      t.print(`NameError: name '${name}' is not defined`)
-      t.step('error', `No scope has ${name}, so Python raises NameError: name '${name}' is not defined. A typo in a name ends up here.`, { name })
+      R.clear()
+      t.print(`error: ${name} ${NOBODY[lang] ?? 'is unknown'}`)
+      t.step('error', `No room has ${name}. ${py || lang === 'js' ? 'The program stops when this line runs.' : 'The program is refused before it runs.'}`)
     })
   },
 }
 
-export const algorithms: Algorithm[] = [scopeBlocks, lifeTimes, lookup]
+export const algorithms: Algorithm[] = [blocks, globals, shadow, life, lookup]

@@ -1,0 +1,255 @@
+import type { Page } from '@/learn/types'
+
+/*
+ * Scope and lifetime: the words every language shares. The code is in
+ * in/<language>.ts.
+ */
+
+export const blocksPage: Page = {
+  id: 'blocks',
+  title: 'Where a name can be used',
+  summary: 'Names live in rooms. Leave the room and the name is gone.',
+  minutes: 7,
+  blocks: [
+    { t: 'viz', algo: 'pl-scope-blocks', caption: 'A **scope** is the part of a program where a name can be used.' },
+    { t: 'syntax', id: 'blocks', title: 'Where each name begins and ends' },
+    {
+      t: 'bridge',
+      id: 'blocks',
+      title: 'Rooms elsewhere',
+      rows: [
+        { id: 'end', name: 'A name made in a loop body' },
+        { id: 'counter', name: 'The counter, after the loop' },
+        { id: 'bare', name: 'A room without a loop' },
+      ],
+    },
+    {
+      t: 'lab',
+      id: 'blocks',
+      title: 'Two loops, one counter name',
+      ask: { q: 'Both loops call their counter i. What does the last line print?', options: ['35', '14', '21', 'Nothing: i is taken'], answer: 0, why: 'The second loop has an i of its own, and total lives outside both: 14 + 10 + 11 = 35.' },
+    },
+    { t: 'breakit', id: 'blocks', title: 'A name used outside its room' },
+    { t: 'arrange', id: 'rows', title: 'Put each name in the right room', goal: 'Add up each row from zero, then add the row to the total. The program prints 18.' },
+    {
+      t: 'deeper',
+      title: 'How small should a room be?',
+      blocks: [
+        { t: 'md', md: 'Make a name where it is first needed, in the smallest room that works. Nothing outside can change it by accident, and a reader can forget it when the room closes.' },
+        { t: 'only', langs: ['python'], blocks: [{ t: 'md', md: 'In Python the room is the whole **function**, or the whole file outside functions. An `if` or a loop makes none. Comprehensions are the exception: in `[n * n for n in row]` the n stays inside the brackets.' }] },
+        { t: 'only', langs: ['js'], blocks: [{ t: 'md', md: 'The old word `var` ignores blocks: `for (var i = 0; i < 3; i++) {}` leaves i = 3 behind. Use `let` and `const`, and treat `var` as something to recognise.' }] },
+        { t: 'only', langs: ['c', 'cpp'], blocks: [{ t: 'md', md: 'A plain local starts with whatever was in its memory. A new `int square;` in each round is a new box, not an empty one, so always give it a value.' }] },
+        { t: 'only', langs: ['go'], blocks: [{ t: 'md', md: '`if v, err := work(); err != nil { … }` makes v and err for the `if` and its `else` only. Since Go 1.22 a `for` loop also makes a new i for every round.' }] },
+        { t: 'only', langs: ['rust'], blocks: [{ t: 'md', md: 'A block is also a value: `let area = { let side = 4; side * side };` works out 16 and forgets side.' }] },
+        { t: 'only', langs: ['java'], blocks: [{ t: 'md', md: 'A local has no starting value in Java. The compiler refuses to read one that might not have been set.' }] },
+        { t: 'md', md: '**Sources.** Bloch, *Effective Java*, item 57; Klabnik & Nichols, *The Rust Programming Language*, ch. 4.1; each language\'s own reference on blocks and scope.' },
+      ],
+    },
+    { t: 'check', ids: ['sc-blk-after', 'sc-blk-python', 'sc-blk-var', 'sc-blk-error'] },
+  ],
+}
+
+export const globalsPage: Page = {
+  id: 'globals',
+  title: 'Shared by the whole program',
+  summary: 'A name made outside every function, and who may change it.',
+  minutes: 7,
+  blocks: [
+    { t: 'viz', algo: 'pl-scope-global', caption: 'A **global** lives in the outermost room. A **local** lives in one call.' },
+    { t: 'syntax', id: 'globals', title: 'Making one and changing it' },
+    {
+      t: 'bridge',
+      id: 'globals',
+      title: 'Shared names elsewhere',
+      rows: [
+        { id: 'make', name: 'Making one' },
+        { id: 'change', name: 'Changing it in a function' },
+        { id: 'fixed', name: 'One that never changes' },
+      ],
+    },
+    {
+      t: 'lab',
+      id: 'globals',
+      title: 'Two functions, one till',
+      ask: { q: 'Two sales and a refund. What is printed?', options: ['80', '50', '30', '0'], answer: 1, why: 'All calls change the same till: 30 + 50 − 30 = 50.' },
+    },
+    { t: 'breakit', id: 'globals', title: 'A shared name that surprises' },
+    {
+      t: 'make',
+      id: 'add',
+      title: 'Fill the shared total',
+      task: 'Finish `add` so that every number it is given lands in the shared total.',
+      tests: [
+        { input: '3 9 4\n', output: '16\n' },
+        { input: '7\n', output: '7\n' },
+        { input: '5 -5 2 1\n', output: '3\n' },
+      ],
+      hints: ['add receives every number, but nothing adds up yet.', 'The total outside the function must change, not a new one inside.', 'Add n to the shared total.'],
+    },
+    {
+      t: 'deeper',
+      title: 'Why programmers avoid them',
+      blocks: [
+        { t: 'md', md: 'When a shared value is wrong, every function is a suspect. Share what never changes, such as a limit or a table. Pass the rest as arguments and hand results back.' },
+        { t: 'only', langs: ['python'], blocks: [{ t: 'md', md: 'Python decides for the **whole function**: one assignment to a name anywhere in it makes the name local everywhere in it. Reading alone needs no `global`. For a name in an outer function, the word is `nonlocal`.' }] },
+        { t: 'only', langs: ['c', 'cpp'], blocks: [{ t: 'md', md: 'A global starts at 0 when no value is given. Written with `static` in front, it stays private to its file.' }] },
+        { t: 'only', langs: ['java'], blocks: [{ t: 'md', md: 'Java has nothing outside a class, so a `static` field does the job. `private` keeps it inside the class; `final` stops it from changing.' }] },
+        { t: 'only', langs: ['js'], blocks: [{ t: 'md', md: 'A module keeps its top-level names to itself; other files see only what it exports. Assigning to a name nobody declared makes a true global in old scripts, and an error in modules.' }] },
+        { t: 'only', langs: ['go'], blocks: [{ t: 'md', md: 'The first letter decides who sees a package-level name: `Total` is visible to other packages, `total` only to its own.' }] },
+        { t: 'only', langs: ['rust'], blocks: [{ t: 'md', md: 'Two threads could change a shared number at the same moment, so Rust refuses plain changing globals. An **atomic** makes each change in one step. Most programs keep the value in main and lend it to functions, which is the next stop.' }] },
+        { t: 'md', md: '**Sources.** Kernighan & Ritchie, *The C Programming Language*, §4.3 and §4.4; the Python FAQ on local and global variables; the Go specification, "Exported identifiers"; the Rust reference on static items.' },
+      ],
+    },
+    { t: 'check', ids: ['sc-glob-shared', 'sc-glob-python', 'sc-glob-read', 'sc-glob-go'] },
+  ],
+}
+
+export const shadowingPage: Page = {
+  id: 'shadowing',
+  title: 'Two variables, one name',
+  summary: 'An inner name can hide an outer one. Sometimes by accident.',
+  minutes: 7,
+  blocks: [
+    { t: 'viz', algo: 'pl-scope-shadow', caption: 'The inner name **shadows** the outer one: hidden for a while, never changed.' },
+    { t: 'syntax', id: 'shadowing', title: 'New variable, or the old one?' },
+    {
+      t: 'bridge',
+      id: 'shadowing',
+      title: 'Hiding a name elsewhere',
+      rows: [
+        { id: 'inner', name: 'The same name in an inner block' },
+        { id: 'same', name: 'Twice in the same block' },
+        { id: 'fresh', name: 'What makes it a new one' },
+      ],
+    },
+    {
+      t: 'lab',
+      id: 'shadowing',
+      title: 'One change, one new x',
+      ask: { q: 'First x is changed to 5, then an inner x is made with 9. What does the last line print?', options: ['1', '5', '9'], answer: 1, why: 'The first inner room changed the outer x. The second made its own, and took it away again.' },
+    },
+    { t: 'breakit', id: 'shadowing', title: 'The best score that never lands' },
+    {
+      t: 'make',
+      id: 'best',
+      title: 'Find the best score',
+      task: 'The program should print the largest number. It keeps printing 0. One line makes a second best.',
+      tests: [
+        { input: '3 9 4\n', output: '9\n' },
+        { input: '12\n', output: '12\n' },
+        { input: '1 2 8 8 5\n', output: '8\n' },
+      ],
+      hints: ['There are two variables called best.', 'The inner best disappears as soon as its room closes.', 'Change the outer best instead of making a new one.'],
+    },
+    {
+      t: 'deeper',
+      title: 'When hiding a name is fine',
+      blocks: [
+        { t: 'md', md: 'A parameter called `n` that hides a shared `n` does no harm when the function only means its own. It hurts when you wanted the outer one. A different name costs nothing.' },
+        { t: 'only', langs: ['c', 'cpp'], blocks: [{ t: 'md', md: 'Build with `-Wshadow` and the compiler points at every name that hides another. `-Wall` does not include it.' }] },
+        { t: 'only', langs: ['java'], blocks: [{ t: 'md', md: 'Java lets a local hide a **field**, but never another local. The hidden field can still be reached: `Main.x` for a static one, `this.x` for one that belongs to an object.' }] },
+        { t: 'only', langs: ['go'], blocks: [{ t: 'md', md: 'The trap is `:=`. In an inner block `v, err := work()` makes a **new** err, and the outer err stays nil. Declare v first and use `=`.' }] },
+        { t: 'only', langs: ['rust'], blocks: [{ t: 'md', md: 'Rust programs use this on purpose. `let n = "42"; let n: i32 = n.parse().unwrap();` gives one thing one name as it changes type. The old n cannot be used by mistake.' }] },
+        { t: 'only', langs: ['python'], blocks: [{ t: 'md', md: 'Built-in names can be hidden too. After `list = [1, 2]` the call `list("ab")` fails, because list is now your own list.' }] },
+        { t: 'only', langs: ['js'], blocks: [{ t: 'md', md: 'Two `let x` in the same block are refused, but in an inner block a second one is quietly allowed. ESLint has the rule `no-shadow` for it.' }] },
+        { t: 'md', md: '**Sources.** Klabnik & Nichols, *The Rust Programming Language*, ch. 3.1 ("Shadowing"); Donovan & Kernighan, *The Go Programming Language*, §2.7; the Java Language Specification, §6.4.' },
+      ],
+    },
+    { t: 'check', ids: ['sc-sh-out', 'sc-sh-java', 'sc-sh-go', 'sc-sh-rust'] },
+  ],
+}
+
+export const lifetimePage: Page = {
+  id: 'lifetime',
+  title: 'How long a value lives',
+  summary: 'Scope is about where. Lifetime is about when.',
+  minutes: 7,
+  blocks: [
+    { t: 'viz', algo: 'pl-scope-life', caption: 'The **lifetime** of a value is the time from when it is made until it is gone.' },
+    { t: 'syntax', id: 'lifetime', title: 'Asking for a value that stays' },
+    {
+      t: 'bridge',
+      id: 'lifetime',
+      title: 'Keeping a value elsewhere',
+      rows: [
+        { id: 'kept', name: 'Kept between calls' },
+        { id: 'who', name: 'Who else can touch it' },
+        { id: 'freed', name: 'Who clears up unused data' },
+      ],
+    },
+    {
+      t: 'lab',
+      id: 'lifetime',
+      title: 'Three calls',
+      ask: { q: 'Each call adds 1 to both and prints fresh, then kept. What does the third call print?', options: ['1 1', '3 3', '1 3', '3 1'], answer: 2, why: 'fresh starts again at 0 in every call. The other one remembers the two calls before.' },
+    },
+    { t: 'breakit', id: 'lifetime', title: 'The counter that forgets' },
+    {
+      t: 'make',
+      id: 'highest',
+      title: 'The highest so far',
+      task: 'Each call of `highest` is given a number. It should hand back the largest one it has ever been given.',
+      tests: [
+        { input: '3 9 4 12\n', output: '3\n9\n9\n12\n' },
+        { input: '8 2 5\n', output: '8\n8\n8\n' },
+        { input: '6\n', output: '6\n' },
+      ],
+      hints: ['One call cannot know what the calls before it were given.', 'Keep the largest number somewhere that outlives the call.', 'If n is larger than the kept number, replace it. Then hand the kept number back.'],
+    },
+    {
+      t: 'deeper',
+      title: 'Three kinds of lifetime',
+      blocks: [
+        { t: 'md', md: '- **One call.** Locals come and go with their frame.\n- **The whole run.** Globals, and anything else kept beside the stack.\n- **As long as needed.** Data made while the program runs, such as a growing list. It outlives the call that made it.' },
+        { t: 'only', langs: ['c', 'cpp'], blocks: [{ t: 'md', md: 'Never hand back the address of a local. `return &value;` points at a frame that is gone, and gcc warns: *function returns address of local variable*. Hand back the value itself.' }] },
+        { t: 'only', langs: ['c'], blocks: [{ t: 'md', md: 'Memory from `malloc` lives until you call `free`. Forgetting is a leak; using it afterwards is a bug. The Memory stop draws both.' }] },
+        { t: 'only', langs: ['cpp'], blocks: [{ t: 'md', md: 'A `std::vector` or `std::string` frees its memory when its own room closes. That is why modern C++ rarely writes `delete`.' }] },
+        { t: 'only', langs: ['java', 'js', 'go'], blocks: [{ t: 'md', md: 'A **garbage collector** looks for data that nothing refers to any more and frees it. You never free by hand, but a list kept in a global is never garbage.' }] },
+        { t: 'only', langs: ['python'], blocks: [{ t: 'md', md: 'Python counts how many names refer to each object and frees it at zero. A second collector finds groups that only refer to each other.' }] },
+        { t: 'only', langs: ['rust'], blocks: [{ t: 'md', md: 'Every value has one owner. When the owner\'s room closes, the value is freed at once, with no collector. The compiler refuses a reference that would outlive its value.' }] },
+        { t: 'md', md: '**Sources.** Bryant & O\'Hallaron, *Computer Systems: A Programmer\'s Perspective*, ch. 9; Klabnik & Nichols, *The Rust Programming Language*, ch. 4.1; cppreference, "Storage duration".' },
+      ],
+    },
+    { t: 'check', ids: ['sc-life-static', 'sc-life-vs', 'sc-life-gc', 'sc-life-dangle'] },
+  ],
+}
+
+export const lookupPage: Page = {
+  id: 'lookup',
+  title: 'Finding a name',
+  summary: 'The nearest room that has the name wins.',
+  minutes: 6,
+  blocks: [
+    { t: 'viz', algo: 'pl-scope-lookup', caption: 'Look in this room, then the one around it, and so on outwards. The first match wins.' },
+    { t: 'syntax', id: 'lookup', title: 'One line, three rooms' },
+    {
+      t: 'bridge',
+      id: 'lookup',
+      title: 'The search elsewhere',
+      rows: [
+        { id: 'last', name: 'The outermost room' },
+        { id: 'early', name: 'Used above its own line' },
+        { id: 'nobody', name: 'A name nobody has' },
+      ],
+    },
+    {
+      t: 'lab',
+      id: 'lookup',
+      title: 'Whose x does f see?',
+      ask: { q: 'g has its own x and calls f, which hands back x. What is printed?', options: ['1 2', '2 2', '1 1', '2 1'], answer: 0, why: 'The rooms are the ones around the place where f is **written**. Who calls f makes no difference.' },
+    },
+    { t: 'breakit', id: 'lookup', title: 'Asked too early' },
+    {
+      t: 'deeper',
+      title: 'Written, not called',
+      blocks: [
+        { t: 'md', md: 'This rule is called **lexical scope**: you can see what a name means by reading the text around it, without running anything. All seven languages here use it.' },
+        { t: 'only', langs: ['python'], blocks: [{ t: 'md', md: 'The four rooms have a nickname, **LEGB**: Local, Enclosing, Global, Built-in.' }] },
+        { t: 'only', langs: ['js'], blocks: [{ t: 'md', md: 'A `let` owns its whole block, even above its own line. Using it there is an error, not a look further out. The stretch before the line is called the *temporal dead zone*.' }] },
+        { t: 'only', langs: ['c', 'cpp', 'java', 'go', 'rust'], blocks: [{ t: 'md', md: 'The search happens while the program is being compiled. Nothing is searched for while it runs, so a name far outside costs no time.' }] },
+        { t: 'md', md: '**Sources.** Nystrom, *Crafting Interpreters*, ch. 11; the Python tutorial, §9.2; MDN, "let".' },
+      ],
+    },
+    { t: 'check', ids: ['sc-look-order', 'sc-look-builtin', 'sc-look-start', 'sc-look-lexical'] },
+  ],
+}
