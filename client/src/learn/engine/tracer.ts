@@ -801,11 +801,18 @@ export class TCalls {
     const gives = this.s.calls.pop()?.gives
     const c = this.call()
     if (into && gives && c) {
-      const landed: FrameVar = { ...gives, name: into, role: 'found' }
+      const landed: FrameVar = { ...gives, name: into, role: 'active' }
       const i = c.vars.findIndex((x) => x.name === into)
       if (i < 0) c.vars.push(landed)
       else c.vars[i] = landed
     }
+    return this
+  }
+  /** The running call ends, and the caller hands the same value on (`return f(x)`). */
+  passOn() {
+    const gives = this.s.calls.pop()?.gives
+    const c = this.call()
+    if (gives && c) c.gives = { ...gives, role: 'active' }
     return this
   }
   /** Give a variable a value (made if it is new). */
@@ -822,7 +829,7 @@ export class TCalls {
     return this
   }
   /** The value the running call hands back. */
-  gives(v: Scalar, role: Role = 'found') {
+  gives(v: Scalar, role: Role = 'active') {
     const c = this.call()
     if (c) c.gives = { id: nextId(), name: 'gives', v, role }
     return this

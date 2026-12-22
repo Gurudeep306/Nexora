@@ -22,7 +22,7 @@ function max2(a, b) {
 }
 function max3(a, b, c) {
   const first = max2(a, b);      // @m3,got1
-  return max2(first, c);         // @got2,ret3
+  return max2(first, c);         // @got2
 }
 console.log(max3(a, b, c));      // @start,done`,
     'pl-fn-overload': prog`

@@ -24,7 +24,7 @@ int max2(int a, int b) {
 }
 int max3(int a, int b, int c) {
     int first = max2(a, b);      // @m3,got1
-    return max2(first, c);       // @got2,ret3
+    return max2(first, c);       // @got2
 }
 printf("%d\n", max3(a, b, c));   // @start,done`,
     'pl-fn-overload': prog`

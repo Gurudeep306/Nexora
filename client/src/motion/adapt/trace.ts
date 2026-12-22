@@ -317,6 +317,7 @@ function frames(c: Ctx, s: Extract<TStructure, { kind: 'frames' }>): MStructure 
         of: s.id,
         shape: 'cell',
         caption: x.name,
+        halo: true,
         // Each name keeps its own width for the whole run, call by call.
         group,
         fields: [to ? { key: 'ref', value: to, ref: true } : { key: 'v', value: fmt(x.v) }],

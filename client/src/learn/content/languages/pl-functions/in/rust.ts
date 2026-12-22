@@ -22,7 +22,7 @@ fn max2(a: i32, b: i32) -> i32 {
 }
 fn max3(a: i32, b: i32, c: i32) -> i32 {
     let first = max2(a, b);      // @m3,got1
-    max2(first, c)               // @got2,ret3
+    max2(first, c)               // @got2
 }
 println!("{}", max3(a, b, c));   // @start,done`,
     'pl-fn-overload': prog`

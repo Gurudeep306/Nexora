@@ -22,7 +22,7 @@ def max2(a, b):
 
 def max3(a, b, c):
     first = max2(a, b)           # @m3,got1
-    return max2(first, c)        # @got2,ret3
+    return max2(first, c)        # @got2
 
 print(max3(a, b, c))             # @start,done`,
     'pl-fn-overload': prog`

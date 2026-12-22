@@ -21,7 +21,7 @@ const home = (lang: PlLang) => (lang === 'python' || lang === 'js' ? 'program' :
 export const call: Algorithm = {
   id: 'pl-fn-call',
   title: 'A call becomes its result',
-  legend: { active: 'new', found: 'handed back' },
+  legend: { active: 'new or handed back' },
   inputs: [
     { name: 'a', label: 'a', type: 'number', default: '3', min: -20, max: 20 },
     { name: 'b', label: 'b', type: 'number', default: '4', min: -20, max: 20 },
@@ -46,9 +46,9 @@ export const call: Algorithm = {
         return arg * arg
       }
       const sum = one('a', a) + one('b', b)
-      S.clear().set('y', sum).role('y', 'active')
-      t.step('add', `Only plain numbers are left to add: y is ${sum}.`)
-      S.clear().forget('square(a)').forget('square(b)')
+      S.clear().forget('square(a)').forget('square(b)').set('y', sum).role('y', 'active')
+      t.step('add', `Two plain numbers are left to add. y is ${sum}.`)
+      S.clear()
       t.print(String(sum))
       t.step('done', 'A finished call is just its value.')
     })
@@ -60,7 +60,7 @@ export const call: Algorithm = {
 export const args: Algorithm = {
   id: 'pl-fn-args',
   title: 'Two values in, two values out',
-  legend: { active: 'moving now', found: 'arrived' },
+  legend: { active: 'filled in now' },
   inputs: [
     { name: 'a', label: 'first argument', type: 'number', default: '17', min: 0, max: 99 },
     { name: 'b', label: 'second argument', type: 'number', default: '5', min: 1, max: 99 },
@@ -80,7 +80,6 @@ export const args: Algorithm = {
       I.role(0, 1, 'active')
       t.step('bind', `First to first: total becomes ${a}.`)
       I.clear()
-      I.role(0, 1, 'found')
       I.arrow([1, 0], [1, 1], undefined, 'active').set(1, 1, `size = ${b}`)
       I.role(1, 1, 'active')
       t.step('bind', `Second to second: size becomes ${b}. Only the order connects them.`)
@@ -100,13 +99,10 @@ export const args: Algorithm = {
       O.role(0, 1, 'active')
       t.step('unpack', `The first result is ${qn}.`)
       O.clear()
-      O.role(0, 1, 'found')
       O.arrow([1, 0], [1, 1], undefined, 'active').set(1, 1, `${rn} = ${r}`)
       O.role(1, 1, 'active')
       t.step('unpack', `The second result is ${rn}.`)
       O.clear()
-      O.role(0, 1, 'found')
-      O.role(1, 1, 'found')
       t.print(`${q} ${r}`)
       t.step('done', `Check: ${b} × ${q} + ${r} = ${a}.`)
     })
@@ -118,7 +114,7 @@ export const args: Algorithm = {
 export const stack: Algorithm = {
   id: 'pl-fn-stack',
   title: 'The call stack, frame by frame',
-  legend: { found: 'handed back' },
+  legend: { active: 'handed back' },
   inputs: [{ name: 'abc', label: 'three numbers', type: 'array', default: '4 9 2', maxLen: 3 }],
   random: () => ({ abc: [rint(1, 20), rint(1, 20), rint(1, 20)].join(' ') }),
   code: {},
@@ -132,21 +128,20 @@ export const stack: Algorithm = {
       t.step('start', 'One frame: the program itself is running.')
       S.push('max3', { a, b, c })
       t.step('m3', `max3 is called. Its frame goes on top; ${base} waits below.`)
-      const m2 = (x: number, y: number, into: string) => {
+      const m2 = (x: number, y: number) => {
         S.clear().push('max2', { a: x, b: y })
         t.step('m2', `max2 goes on top with ${x} and ${y}. This a and b are its own.`)
         const r = x > y ? x : y
         S.gives(r)
         t.step('ret2', `The larger of ${x} and ${y} is ${r}. max2 hands it back.`)
-        S.pop(into)
         return r
       }
-      const first = m2(a, b, 'first')
+      const first = m2(a, b)
+      S.pop('first')
       t.step('got1', `max2 is gone. max3 wakes up with first = ${first}.`)
-      const best = m2(first, c, 'result')
-      t.step('got2', `Again max2 is gone, and max3 holds ${best}.`)
-      S.clear().gives(best)
-      t.step('ret3', `max3 hands ${best} back.`)
+      const best = m2(first, c)
+      S.passOn()
+      t.step('got2', `max2 is gone again. max3 hands the same ${best} on.`)
       S.pop('answer')
       t.print(String(best))
       t.step('done', 'Last in, first out: the newest call always finishes first.')
@@ -176,7 +171,7 @@ const fit = (lang: PlLang, from: Ty, to: Ty): number | null => {
 export const overload: Algorithm = {
   id: 'pl-fn-overload',
   title: 'Two functions, one name',
-  legend: { active: 'being checked', compare: 'still possible', dim: 'out', found: 'runs', removed: 'refused' },
+  legend: { active: 'chosen or new', compare: 'being checked', dim: 'out', removed: 'refused' },
   inputs: [{ name: 'args', label: 'arguments', type: 'string', default: '4', hint: 'One or two numbers, such as 4 or 3, 5' }],
   random: () => ({ args: pick(['4', '3, 5', '6', '2, 8']) }),
   code: {},
@@ -191,7 +186,7 @@ export const overload: Algorithm = {
 /** C++ and Java: the arguments choose. */
 function choose(lang: PlLang, parts: string[], said: string) {
   return trace((t) => {
-    const g = t.grid('ov', VERSIONS.map((o) => [o.sig, '']), { label: said, colLabels: ['version', 'does it fit?'] })
+    const g = t.grid('ov', VERSIONS.map((o) => [`area(${o.params.join(', ')})`, '']), { label: said, colLabels: ['version', 'does it fit?'] })
     const types = parts.map(typeOf)
     if (!parts.length || types.some((x) => x === null)) {
       t.step('start', "Type whole numbers (4), decimals (4.0), 7L or 'x'.")
@@ -228,7 +223,7 @@ function choose(lang: PlLang, parts: string[], said: string) {
       return
     }
     for (const i of fits) if (i !== wins[0]) g.role(i, 0, 'dim').role(i, 1, 'dim')
-    g.role(wins[0], 0, 'found')
+    g.role(wins[0], 0, 'active')
     t.print(`calls ${VERSIONS[wins[0]].sig}`)
     t.step('pick', `${VERSIONS[wins[0]].sig} is the closest match, so it runs.`)
   })
@@ -252,7 +247,7 @@ function replace(lang: PlLang, parts: string[], said: string) {
     t.step('call', `${said} follows the name to area(w, h), which wants 2 values. It gets ${n}.`)
     const v = parts.map(Number)
     if (n === 2 || (js && n > 2)) {
-      F.role(1, 'found')
+      F.role(1, 'active')
       t.print(js || v.slice(0, 2).every(Number.isFinite) ? String(v[0] * v[1]) : '?')
       t.step('stop', n === 2 ? 'Two values for two parameters: it works.' : 'JavaScript ignores the extra value.')
     } else {
@@ -287,7 +282,7 @@ function refuse(lang: PlLang) {
 export const defaults: Algorithm = {
   id: 'pl-fn-default',
   title: 'The value that was left out',
-  legend: { active: 'filled in now', found: 'ready' },
+  legend: { active: 'filled in now' },
   inputs: [
     { name: 'a', label: 'price', type: 'number', default: '100', min: 0, max: 9999 },
     { name: 'b', label: 'percent', type: 'number', default: '5', min: 0, max: 100 },
@@ -307,7 +302,6 @@ export const defaults: Algorithm = {
       const sum = (p: number) => a + Math.trunc((a * p) / 100)
       const work = (p: number, done: string, end: string) => {
         G.clear()
-        G.role(0, 1, 'found').role(1, 1, 'found')
         t.step('work', `Now both are known: ${a} plus ${p}% of it is ${sum(p)}.`)
         G.clear()
         t.print(String(sum(p)))

@@ -56,6 +56,8 @@ export interface Block {
   /** Caption under the block (array index, tree height…). */
   under?: string
   tone: Tone
+  /** The caption keeps a gap in any arrow that passes behind it (the call stack, where values rise between cards). */
+  halo?: boolean
   /** Blocks of a structure share a size per group (a table column, a gate kind). */
   group?: string
   /** State machines: an accepting state (double ring). */

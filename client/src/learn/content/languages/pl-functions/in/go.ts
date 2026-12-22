@@ -23,7 +23,7 @@ func max2(a, b int) int {
 }
 func max3(a, b, c int) int {
 	first := max2(a, b)          // @m3,got1
-	return max2(first, c)        // @got2,ret3
+	return max2(first, c)        // @got2
 }
 fmt.Println(max3(a, b, c))       // @start,done`,
     'pl-fn-overload': prog`

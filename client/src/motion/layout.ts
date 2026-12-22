@@ -1482,7 +1482,7 @@ const frames: Builder = (s, f, m, width) => {
     y -= tallOf[k]
     const ids = [...c.vars, ...(c.gives ? [c.gives] : [])].filter((id) => f.blocks[id])
     const sizes = ids.map((id) => size(f, m, s, id))
-    flow(sizes.map((z) => z.w)).forEach(([x, line], i) => out.push({ id: ids[i], x, y: y + pad - 4 + cap + line * (rowH + 6), w: sizes[i].w, h: box, tagSide: 'top', enter: [0, -10] }))
+    flow(sizes.map((z) => z.w)).forEach(([x, line], i) => out.push({ id: ids[i], x, y: y + pad - 4 + cap + line * (rowH + 6), w: sizes[i].w, h: box, tagSide: 'bottom', enter: [0, -10] }))
     trays.push({ id: `${s.id}-call${k}`, x: 0, y, w, h: tallOf[k], named: true })
     const waiting = k < all.length - 1
     const mid = y + pad - 4 + cap + box / 2 + 5
