@@ -30,7 +30,8 @@ function threeSum(a)
       else if s > 0: hi ← hi − 1
       else
         report (a[i], a[lo], a[hi])                      // @found
-        move lo and hi past equal values`,
+        move lo and hi past equal values
+  return all triples reported                            // @done`,
     cpp: `
 vector<array<int, 3>> threeSum(vector<int> a) {
     sort(a.begin(), a.end());                                    // @init
@@ -51,7 +52,7 @@ vector<array<int, 3>> threeSum(vector<int> a) {
             }
         }
     }
-    return out;
+    return out;                                                  // @done
 }`,
     java: `
 static List<int[]> threeSum(int[] a) {
@@ -73,7 +74,7 @@ static List<int[]> threeSum(int[] a) {
             }
         }
     }
-    return out;
+    return out;                                                  // @done
 }`,
     python: `
 def three_sum(a):
@@ -96,7 +97,7 @@ def three_sum(a):
                 while lo < hi and a[hi] == a[hi - 1]:
                     hi -= 1
                 lo, hi = lo + 1, hi - 1
-    return out`,
+    return out                                      # @done`,
     js: `
 function threeSum(a) {
   a.sort((x, y) => x - y);                                     // @init
@@ -116,7 +117,7 @@ function threeSum(a) {
       }
     }
   }
-  return out;
+  return out;                                                  // @done
 }`,
     c: `
 int three_sum(int *a, int n, int out[][3]) {
@@ -137,7 +138,7 @@ int three_sum(int *a, int n, int out[][3]) {
             }
         }
     }
-    return k;
+    return k;                                                    // @done
 }`,
   },
   run: ({ arr }) =>
