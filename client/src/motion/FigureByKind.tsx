@@ -1,0 +1,15 @@
+/*
+  Nexora Motion: draws an embedded figure (:::machine) by its kind. Each kind
+  is its own chunk, so a lesson loads only the drawings it shows. How to add
+  one: figures.ts.
+*/
+import { lazy, type ComponentType } from 'react'
+import type { FigureSpec } from './figures.ts'
+
+const Automaton = lazy(() => import('./automata/MachineFigure.tsx').then((m) => ({ default: m.MachineFigure })))
+const KINDS: Record<string, ComponentType<{ spec: never }>> = {}
+
+export function FigureByKind({ spec }: { spec: FigureSpec }) {
+  const Kind = (spec.kind ? KINDS[spec.kind] : Automaton) as ComponentType<{ spec: FigureSpec }> | undefined
+  return Kind ? <Kind spec={spec} /> : null
+}
