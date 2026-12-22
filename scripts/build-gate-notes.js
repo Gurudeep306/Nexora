@@ -238,7 +238,7 @@ function checkFences(src, file, report) {
 */
 
 class Compiler {
-  constructor({ file, src, report, katex, parse = null, allowBlocks = true, headingIds = null }) {
+  constructor({ file, src, report, katex, allowBlocks = true, headingIds = null, parse = null }) {
     this.file = file;
     this.parse = parse;
     // A translation takes the English lesson's heading ids, in order, so links and progress work in every language.
@@ -286,18 +286,6 @@ class Compiler {
     } catch (e) {
       this.err(node, `KaTeX cannot parse ${display ? "$$…$$" : "$…$"}: ${String(e.message).replace(/^KaTeX parse error: /, "")}`);
     }
-  }
-
-  /** A step's why="…" with maths, code or bold in it, as inline nodes. Plain words need none: null. */
-  whyOf(why, n) {
-    if (!why || !this.parse) return null;
-    const paras = this.parse(why).children;
-    if (paras.length !== 1 || paras[0].type !== "paragraph") {
-      this.err(n, ':::step why="…" must be one line of text');
-      return null;
-    }
-    const inline = this.inlineOf(paras[0].children);
-    return inline.every((x) => typeof x === "string") ? null : inline;
   }
 
   blocksOf(children) {
@@ -572,8 +560,12 @@ class Compiler {
       if (steps.length && firstStep === 0) this.err(n, ":::example needs the problem statement before its first :::step");
     }
 
-    const why = name === "step" ? this.whyOf(attrs.why, n) : null;
-    const node = { t: "block", name, id, depth, attrs, ...(label ? { label } : {}), ...(why ? { why } : {}), c, line };
+    const node = { t: "block", name, id, depth, attrs, ...(label ? { label } : {}), c, line };
+    // A step's reason is written in an attribute; its maths, code and bold are compiled like any other line.
+    if (name === "step" && attrs.why && this.parse && /[$`*_\\]/.test(attrs.why)) {
+      const [p, ...more] = this.parse(attrs.why).children;
+      if (p?.type === "paragraph" && !more.length) node.why = this.inlineOf(p.children);
+    }
     const blockTitle = label ? this.plain(label) : attrs.term || attrs.name || attrs.title || attrs.of || "";
     this.blocks.push({ id, name, depth, line, title: String(blockTitle).trim() });
     if (name === "pyq" && attrs.id) this.pyqs.push({ id: attrs.id, line, tests: splitList(attrs.tests) });

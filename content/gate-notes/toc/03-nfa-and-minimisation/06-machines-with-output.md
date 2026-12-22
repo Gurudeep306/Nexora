@@ -46,7 +46,7 @@ E: 0 → E/0, 1 → O/1. O: 0 → O/1, 1 → E/0. The start is E. What does it w
 E: an even number of 1's so far. O: an odd number.
 :::
 
-:::step{why="Read the output on each arrow into a state."}
+:::step{why="Every arrow into one state writes the same output here."}
 Arrows into O write 1, and arrows into E write 0.
 :::
 
@@ -70,7 +70,7 @@ A Mealy machine has one state S: 0 → S/1 and 1 → S/0. What does it write for
 Each output depends only on the bit just read.
 :::
 
-:::step{why="Read the two labels."}
+:::step{why="The two labels are 0/1 and 1/0."}
 0 becomes 1, and 1 becomes 0.
 :::
 
@@ -215,7 +215,7 @@ Long division by 3 starts at the **left** end of a binary number. What must be r
 The remainder is 0, 1 or 2: 3 states.
 :::
 
-:::step{why="With remainder $r$ and next bit $b$, divide $2r + b$ by 3. Write the quotient, keep the remainder."}
+:::step{why="With remainder $r$ and next bit $b$ the machine divides $2r + b$ by 3, writes the quotient and keeps the remainder."}
 0 →(1) 1/0, 1 →(0) 2/0, 2 →(0) 1/1, 1 →(1) 0/1
 :::
 
@@ -247,11 +247,11 @@ search for the shortest input that brings them together.
 ::::example{#ex-merge level="medium" title="Force state C" depth="quick"}
 A: 0 → A, 1 → B. B: 0 → C, 1 → B. C: 0 → A, 1 → B. Which shortest input always ends in C?
 
-:::step{why="Try both inputs on the whole set."}
+:::step{why="The set must shrink, so the first input is the one that merges."}
 $\{A, B, C\}$ on 0 gives $\{A, C\}$. On 1 it gives $\{B\}$: all together.
 :::
 
-:::step{why="Now there is one token to lead home."}
+:::step{why="After the merge only one token is left to lead home."}
 B on 0 goes to C.
 :::
 
@@ -271,7 +271,7 @@ Find the arrows that enter the target. If all of them read one symbol, that symb
 ::::example{#ex-reset view="row" level="easy" title="One symbol is a reset" adds="equal targets in one column" depth="quick"}
 A: 0 → B, 1 → A. B: 0 → C, 1 → A. C: 0 → A, 1 → A. The start is unknown. What is the shortest input that surely ends in A?
 
-:::step{why="Look at one column of the table at a time."}
+:::step{why="One column of the table shows where every state goes on that input."}
 In the column of 1 every entry is A.
 :::
 
@@ -309,11 +309,11 @@ On 0 the ring turns: A → B → C → A. On 1 only C moves, to A. What is the l
 First symbol 1: $\{A, B\}$ is left.
 :::
 
-:::step{why="Turn until the two stand on A and C."}
+:::step{why="Only 1 merges, and only A with C. Zeros turn the pair until it stands there."}
 0: $\{B, C\}$. 0: $\{C, A\}$.
 :::
 
-:::step{why="Now merge them."}
+:::step{why="On 1 both A and C go to A."}
 1: $\{A\}$
 :::
 
@@ -354,7 +354,7 @@ read. Ignore that first symbol when you compare.
 Mealy machine: A on 0 → A/0, A on 1 → B/1, B on 0 → A/1, B on 1 → B/1. How many states has the Moore
 machine?
 
-:::step{why="Look only at the arrows coming in."}
+:::step{why="A state splits once for each different output on the arrows coming in."}
 Into A: outputs 0 and 1. Into B: output 1 only.
 :::
 
@@ -393,7 +393,7 @@ Output `100`.
 ::::example{#ex-nothing-splits view="row" level="medium" title="When no state splits" adds="a conversion that adds no state" depth="quick"}
 Z: 0 → Z/0, 1 → O/1. O: 0 → Z/0, 1 → O/1. How many states has the Moore machine?
 
-:::step{why="Look at the arrows **into** each state."}
+:::step{why="Only the arrows **into** a state decide its output."}
 Into Z: always output 0. Into O: always output 1.
 :::
 

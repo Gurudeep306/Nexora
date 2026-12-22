@@ -80,7 +80,7 @@ M: an even number of a’s. N: ends in b. All 4 pairs are reached. How many of t
 Each of the four combinations is one pair.
 :::
 
-:::step{why="Count the pairs for each condition."}
+:::step{why="One pair has both rings, three have at least one, and one has a ring in M only."}
 And: 1. Or: 3. M but not N: 1.
 :::
 
@@ -114,7 +114,7 @@ No pair accepts in both.
 ::::example{#ex-but-not view="row" level="gate" title="Contains an a, but does not end in a" adds="a difference, with a pair that cannot exist" depth="quick"}
 M: contains an a. N: ends in a. How many states has the minimal DFA for $L(M) - L(N)$?
 
-:::step{why="Can a string end in a and contain no a?"}
+:::step{why="A string that ends in a contains an a."}
 No. The pair (no a, ends in a) is not reached.
 :::
 
@@ -192,7 +192,7 @@ Take the shortest string the old DFA accepts. The complement must reject it. Str
 ::::example{#ex-no-ab view="row" level="easy" title="Say the complement in words" adds="read the new language off the same machine" depth="quick"}
 The DFA for “contains `ab`” has the states: nothing, just read a, found. Swap the rings. Which expression describes the new language?
 
-:::step{why="Now “nothing” and “just read a” accept."}
+:::step{why="After the swap “nothing” and “just read a” accept."}
 Every string without `ab`.
 :::
 
@@ -230,7 +230,7 @@ An odd number of a’s, **or** the string does not end in b.
 ::::example{#ex-count-rest view="row" level="gate" title="Count what is left" adds="the complement of a count" depth="quick"}
 How many strings of length 5 over $\{a, b\}$ does the complement of “starts with `ab`” accept?
 
-:::step{why="Count the easy side first. Two symbols are fixed, three are free."}
+:::step{why="The easy side is the complement: two symbols are fixed, three are free."}
 $2^3 = 8$ strings start with `ab`.
 :::
 
@@ -317,7 +317,7 @@ $L_1$: an even number of a’s. $L_2$: even length. Is one inside the other, ove
 `b` is in $L_1$ and not in $L_2$.
 :::
 
-:::step{why="Now the other direction: an even length with one a."}
+:::step{why="In the other direction, an even length with one a is enough."}
 `ab` is in $L_2$ and not in $L_1$.
 :::
 
@@ -340,7 +340,7 @@ The counts are equal exactly when the first and last symbols are equal, or the s
 $L_1 \subseteq L_2$
 :::
 
-:::step{why="Look for a string with equal counts that does not start with a."}
+:::step{why="Both have equal counts, 0 and 0, and neither starts with a."}
 ε, and also `b`.
 :::
 
@@ -380,7 +380,7 @@ language?
 Pairs: (0, 0), (1, 1), (0, 2), (1, 3), and then (0, 0) again.
 :::
 
-:::step{why="Compare the answers in each pair."}
+:::step{why="M accepts in 0, and N accepts in 0 and in 2."}
 Both accept, both reject, both accept, both reject.
 :::
 
@@ -400,7 +400,7 @@ Minimise both. Different sizes mean different languages, with no string to look 
 ::::example{#ex-try-empty view="row" level="easy" title="Try the empty string first" adds="two machines can differ before the first symbol" depth="quick"}
 Over $\{a\}$: M is one accepting state with a loop. N has a rejecting start, then an accepting state with a loop. Same language?
 
-:::step{why="Look at the two start states before you move."}
+:::step{why="The start of M has a ring and the start of N has none."}
 M accepts, N rejects.
 :::
 
@@ -415,11 +415,11 @@ No. The witness is ε. M is $a^*$ and N is $a^+$, and all other strings agree.
 ::::example{#ex-useless-copy view="row" level="medium" title="A copy that changes nothing" adds="equal languages with different pictures" depth="quick"}
 M: 2 states, ends in b. N has 3 states: x →(a) x, x →(b) y, y →(a) x, y →(b) z, z →(a) x, z →(b) y, and y and z accept. Same language?
 
-:::step{why="Walk the pairs. On a both go to their start."}
+:::step{why="On a both go to their start. On b the pairs move on."}
 (x, x), (y, y), (y, z).
 :::
 
-:::step{why="Compare the answers in each pair."}
+:::step{why="x has no ring in either machine. y and z have one."}
 Reject and reject, accept and accept, accept and accept.
 :::
 
@@ -438,7 +438,7 @@ Over $\{a\}$, M accepts lengths of at least 3, with 4 states. N accepts lengths 
 You learn nothing. Agreement on short strings is no proof.
 :::
 
-:::step{why="Walk on: (3, 3)."}
+:::step{why="The next pair is (3, 3). M needs 3 symbols and N needs 4."}
 M accepts and N rejects.
 :::
 

@@ -49,7 +49,7 @@ NFA over $\{a, b\}$: p →(a) p, p →(a) q, q →(b) p. The start p is the only
 Row $\{p\}$: on a $\{p, q\}$, on b $\varnothing$.
 :::
 
-:::step{why="Move p and q together, then collect."}
+:::step{why="A row collects the moves of all its states."}
 Row $\{p, q\}$: on a $\{p, q\}$, on b $\{p\}$.
 :::
 
@@ -120,7 +120,7 @@ p →(a) q, q →(b) p, q →(b) q. Start p, only q accepts. How many states has
 $\{p\}$: a $\{q\}$, b ∅. $\{q\}$: a ∅, b $\{p, q\}$. $\{p, q\}$: a $\{q\}$, b $\{p, q\}$.
 :::
 
-:::step{why="All $2^2 = 4$ sets are there. Can two of them merge?"}
+:::step{why="Two sets merge only when no string tells them apart, and `a` does."}
 p and ∅ reject, but `a` is accepted from p only. q and pq accept, but `a` is accepted from pq only.
 :::
 
@@ -295,7 +295,7 @@ $2 + 1 = 3$ states.
 ::::example{#ex-among-three view="row" level="medium" title="An a among the last three" adds="one changed word: 4 states, not 8" depth="quick"}
 How many states has the minimal DFA for “at least one of the **last three** symbols is a”?
 
-:::step{why="Which a matters? Only the newest one."}
+:::step{why="Only the newest a matters. An older one says nothing more."}
 Remember how long ago the last a was.
 :::
 
@@ -428,7 +428,7 @@ Every state of an NFA with 3 states has at least one arrow on **every** symbol, 
 ∅ never appears: at most $2^3 - 1 = 7$ sets.
 :::
 
-:::step{why="Is 7 reached? Only p has two arrows here: p →(a) p, r and p →(b) q. q →(a) q, q →(b) r. r →(a) r, r →(b) p."}
+:::step{why="Only p has two arrows here: p →(a) p, r and p →(b) q. q →(a) q, q →(b) r. r →(a) r, r →(b) p."}
 Its table has 7 rows, and no two of them merge.
 :::
 
