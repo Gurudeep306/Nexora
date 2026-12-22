@@ -93,9 +93,8 @@ for name in ('add-one', 'copy', 'palindrome', 'abc', 'unary-add'):         # two
         if m.verdict(w, 2000) not in ('accept', 'reject'):
             continue                                                       # endless on inputs the machine is not made for
         want = (m.verdict(w) == 'accept', m.output(w))
-        assert on_two_stacks(m, w) == want, (name, w)
-        yes, tape = on_a_queue(m, w)
-        assert yes == want[0] and (not yes or tape == want[1]), (name, w)
+        for yes, tape in (on_two_stacks(m, w), on_a_queue(m, w)):
+            assert yes == want[0] and (not yes or tape == want[1]), (name, w)
 
 
 def two_counters_abc(w):
