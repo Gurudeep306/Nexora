@@ -11,12 +11,16 @@
       ],
       "steps": [
         {
-          "title": "Continuity",
-          "body": "For $x\\ne 0$, $|x|$ equals $x$ or $-x$, both continuous. At $0$: $\\lim_{x\\to0^-}(-x)=0=\\lim_{x\\to0^+}x=f(0)$. So $f$ is continuous everywhere — **P is true**."
+          "title": "Statement P",
+          "body": "Left of $0$ the function is $-x$, right of it $x$. At $0$ both meet at the value $0$. So it is continuous: true."
         },
         {
-          "title": "Differentiability at 0",
-          "body": "Left derivative: $\\lim_{h\\to0^-}\\frac{|h|-0}{h}=\\frac{-h}{h}=-1$.\n\nRight derivative: $\\lim_{h\\to0^+}\\frac{|h|}{h}=1$.\n\n$-1\\ne 1$, so $f'(0)$ does not exist — **Q is false**."
+          "title": "Statement Q",
+          "body": "Left of $0$ the slope is $-1$, right of it $+1$. At $0$ there is a corner and no slope. False."
+        },
+        {
+          "title": "Answer",
+          "body": "Option (A). Continuous does not mean differentiable."
         }
       ],
       "answer": {
@@ -62,11 +66,15 @@
       "steps": [
         {
           "title": "Largest",
-          "body": "The universal relation $S\\times S$ is reflexive, symmetric and transitive, and nothing can be bigger. It has $n\\cdot n=n^2$ ordered pairs."
+          "body": "Relate everything to everything: all $n \\times n = n^2$ pairs. This is reflexive, symmetric and transitive."
         },
         {
           "title": "Smallest",
-          "body": "Reflexivity forces all $n$ pairs $(a,a)$. The identity relation $\\{(a,a)\\}$ is already symmetric and transitive, so the smallest equivalence relation has exactly $n$ pairs."
+          "body": "Every element must be related to itself, so the $n$ pairs $(a, a)$ are needed. These alone already form an equivalence relation."
+        },
+        {
+          "title": "Answer",
+          "body": "$n^2$ and $n$: option (B). The empty relation, with $0$ pairs, is not reflexive."
         }
       ],
       "answer": {
@@ -167,12 +175,16 @@
       ],
       "steps": [
         {
-          "title": "Candidates",
-          "body": "$K_5$: 5 vertices, $\\binom52=10$ edges. $K_{3,3}$: 6 vertices, $3\\cdot3=9$ edges. Both are non-planar."
+          "title": "Two basic non-planar graphs",
+          "body": "$K_5$ has $5$ vertices and $10$ edges. $K_{3,3}$ has $6$ vertices and $9$ edges."
         },
         {
-          "title": "Nothing smaller",
-          "body": "Every non-planar graph contains a subdivision of one of them, so it has at least $\\min(10,9)=9$ edges. With 9 edges, it must be $K_{3,3}$ itself (a subdivision of $K_5$ needs $\\ge10$), so 6 vertices."
+          "title": "Can there be a smaller one?",
+          "body": "Kuratowski's theorem says that every non-planar graph contains one of these two (perhaps with extra vertices on the edges). So at least $9$ edges are needed."
+        },
+        {
+          "title": "Answer",
+          "body": "$9$ edges and $6$ vertices: option (B). For the fewest **vertices** the answer would be $K_5$."
         }
       ],
       "answer": {
@@ -382,12 +394,24 @@
       ],
       "steps": [
         {
-          "title": "Decidable ones",
-          "body": "CFG membership: CYK algorithm decides $w\\in L(G)$ in $O(n^3)$. FSA finiteness: $L$ is infinite iff the trimmed DFA has a cycle reachable from start and co-reachable to a final state. FSA equivalence: minimise both DFAs and compare (or test emptiness of the symmetric difference)."
+          "title": "(A)",
+          "body": "The CYK algorithm tests whether a word belongs to a context-free grammar. Decidable."
         },
         {
-          "title": "Undecidable one",
-          "body": "Whether a CFG is ambiguous is undecidable — it reduces from Post's Correspondence Problem."
+          "title": "(C)",
+          "body": "Look for a loop on a way from the start to a final state. Decidable."
+        },
+        {
+          "title": "(D)",
+          "body": "Make both automata minimal and compare them. Decidable."
+        },
+        {
+          "title": "(B)",
+          "body": "No algorithm can tell for **every** grammar whether it is ambiguous. This is proved with Post's correspondence problem."
+        },
+        {
+          "title": "Answer",
+          "body": "Option (B)."
         }
       ],
       "answer": {
@@ -433,12 +457,24 @@
       ],
       "steps": [
         {
-          "title": "Counterexamples",
-          "body": "(A) $\\Sigma^*$ is regular but its subset $\\{a^nb^n\\}$ is not.\n\n(C) $L$ non-regular and $\\bar L$ non-regular, yet $L\\cup\\bar L=\\Sigma^*$ is regular.\n\n(D) $\\{a^nb^n\\}=\\bigcup_{n\\ge0}\\{a^nb^n\\}$ is an infinite union of finite (one-string) sets but is not regular."
+          "title": "(A)",
+          "body": "$\\Sigma^*$ is regular, but its subset $\\{a^n b^n\\}$ is not. False."
         },
         {
-          "title": "Why B holds",
-          "body": "A finite subset of any set is a finite language; a finite language is a finite union of single strings, each regular, so it is regular."
+          "title": "(C)",
+          "body": "A non-regular language and its complement together give $\\Sigma^*$, which is regular. False."
+        },
+        {
+          "title": "(D)",
+          "body": "$\\{ab\\}, \\{aabb\\}, \\{aaabbb\\}, \\dots$ are all finite, but their union is not regular. False."
+        },
+        {
+          "title": "(B)",
+          "body": "Every finite language is regular, wherever its words come from. True."
+        },
+        {
+          "title": "Answer",
+          "body": "Option (B)."
         }
       ],
       "answer": {
@@ -640,12 +676,20 @@
       ],
       "steps": [
         {
-          "title": "WORD and LINE (set) bits",
-          "body": "Line size $64=2^6$ words → WORD $=6$ bits.\n\nSets $=128/4=32=2^5$ → set index $=5$ bits."
+          "title": "WORD bits",
+          "body": "The CPU addresses words. A line has $64 = 2^6$ words, so $6$ bits pick the word."
         },
         {
-          "title": "TAG",
-          "body": "TAG $=20-5-6=9$ bits. Fields: 9, 5, 6."
+          "title": "LINE (set) bits",
+          "body": "The $128$ lines are grouped in sets of $4$: $128 / 4 = 32 = 2^5$ sets. So $5$ bits pick the set."
+        },
+        {
+          "title": "TAG bits",
+          "body": "The rest of the $20$-bit address: $20 - 5 - 6 = 9$ bits."
+        },
+        {
+          "title": "Answer",
+          "body": "TAG, LINE, WORD $= 9, 5, 6$: option (D). Using $7$ bits for the $128$ lines would be right only for a direct mapped cache."
         }
       ],
       "answer": {
@@ -690,12 +734,20 @@
       ],
       "steps": [
         {
-          "title": "Capacity",
-          "body": "$16\\times128\\times256\\times512=2^4\\cdot2^7\\cdot2^8\\cdot2^9=2^{28}$ bytes $=256$ MB."
+          "title": "Write everything as powers of 2",
+          "body": "$16 = 2^4$ surfaces, $128 = 2^7$ tracks, $256 = 2^8$ sectors, $512 = 2^9$ bytes."
         },
         {
-          "title": "Sector address",
-          "body": "Total sectors $=2^4\\cdot2^7\\cdot2^8=2^{19}$, so $19$ bits identify one sector."
+          "title": "Capacity",
+          "body": "$2^{4+7+8+9} = 2^{28}$ bytes $= 256$ MB."
+        },
+        {
+          "title": "Bits to name a sector",
+          "body": "There are $2^{4+7+8} = 2^{19}$ sectors, so $19$ bits. The byte inside the sector is not part of it."
+        },
+        {
+          "title": "Answer",
+          "body": "$256$ Mbyte and $19$ bits: option (A)."
         }
       ],
       "answer": {
@@ -740,12 +792,16 @@
       ],
       "steps": [
         {
-          "title": "Per level",
-          "body": "Depth $i$ holds at most $2^i$ nodes, depths $0$ to $h$ (height counted in edges)."
+          "title": "Nodes on each level",
+          "body": "Every node has at most $2$ children, so the count can double at each step down: $1, 2, 4, \\dots$. Depth $i$ holds at most $2^i$ nodes."
         },
         {
-          "title": "Sum",
-          "body": "$\\sum_{i=0}^{h}2^i=2^{h+1}-1$."
+          "title": "How many levels",
+          "body": "Height $h$ is counted in edges, so the depths run from $0$ to $h$. That is $h + 1$ levels."
+        },
+        {
+          "title": "Add the levels",
+          "body": "$$\\sum_{i=0}^{h} 2^i = 2^{h+1} - 1$$ This is option (C). Check: $h = 0$ gives $1$ node and $h = 1$ gives $3$ ✓."
         }
       ],
       "answer": {
@@ -790,12 +846,20 @@
       ],
       "steps": [
         {
-          "title": "Formula",
-          "body": "$C_3=\\frac{1}{4}\\binom63=\\frac{20}{4}=5$."
+          "title": "Place the root",
+          "body": "One node is the root. The other two are shared between the left and right subtrees."
         },
         {
-          "title": "Enumerate",
-          "body": "Root with both subtrees of size 1: 1 shape. Root with all 2 remaining nodes on one side: 2 sides × 2 shapes of a 2-node tree $=4$. Total $1+4=5$."
+          "title": "One on each side",
+          "body": "$1$ shape."
+        },
+        {
+          "title": "Both on the same side",
+          "body": "Two nodes can form $2$ shapes (the child on the left or on the right), and they can hang on either side: $2 \\times 2 = 4$ shapes."
+        },
+        {
+          "title": "Total",
+          "body": "$1 + 4 = 5$, option (B). The Catalan formula agrees: $\\frac14\\binom63 = 5$."
         }
       ],
       "answer": {
@@ -839,12 +903,20 @@
       ],
       "steps": [
         {
-          "title": "Worst cases",
-          "body": "Merge sort: $O(n\\log n)$ always. Bubble sort: $O(n^2)$. Quick sort: $O(n^2)$ (bad pivots). Selection sort: $O(n^2)$."
+          "title": "Write the worst cases",
+          "body": "Merge sort: $O(n \\log n)$. Bubble sort: $O(n^2)$. Quick sort: $O(n^2)$. Selection sort: $O(n^2)$."
         },
         {
-          "title": "Pick",
-          "body": "Only merge sort is $o(n^2)$ in the worst case."
+          "title": "Why merge sort never gets worse",
+          "body": "It always splits the array in two halves, whatever the data is, so there are $\\log n$ levels with $O(n)$ work each."
+        },
+        {
+          "title": "Why quick sort does",
+          "body": "A bad pivot, such as the smallest element, leaves $n - 1$ elements on one side."
+        },
+        {
+          "title": "Answer",
+          "body": "Merge sort, option (A). Quick sort reaches $O(n \\log n)$ only on average."
         }
       ],
       "answer": {
@@ -944,12 +1016,20 @@
       ],
       "steps": [
         {
-          "title": "Matches",
-          "body": "**Gang scheduling** runs all threads of a parallel job simultaneously on different CPUs → thread scheduling (3).\n\n**Rate monotonic** gives static priorities by period for periodic tasks → real-time scheduling (2).\n\n**Fair share** guarantees each user/group a fixed CPU fraction → guaranteed scheduling (1)."
+          "title": "P. Gang scheduling",
+          "body": "Threads that work together run at the same time on several processors: thread scheduling, 3."
         },
         {
-          "title": "Result",
-          "body": "Collecting the pairs: P-3, Q-2, R-1, which is option A."
+          "title": "Q. Rate monotonic",
+          "body": "Tasks that come more often have higher priority: real-time scheduling, 2."
+        },
+        {
+          "title": "R. Fair share",
+          "body": "Each user gets a promised part of the CPU: guaranteed scheduling, 1."
+        },
+        {
+          "title": "Answer",
+          "body": "P–3, Q–2, R–1: option (A)."
         }
       ],
       "answer": {
@@ -991,12 +1071,24 @@
       ],
       "steps": [
         {
-          "title": "True statements",
-          "body": "(A) Kernel-thread switches need a mode switch into the kernel, so they are slower than user-thread switches.\n\n(B) User threads are managed entirely by a library — no hardware support needed.\n\n(C) The kernel can place kernel threads of one process on different CPUs."
+          "title": "(A)",
+          "body": "Kernel threads need a visit to the kernel at each change, which takes longer. True."
         },
         {
-          "title": "False statement",
-          "body": "(D) A kernel thread blocking (e.g. on I/O) blocks only itself; the kernel schedules the other threads. It is **user-level** threads (many-to-one) where one block stalls all."
+          "title": "(B)",
+          "body": "User threads are managed by a library alone. True."
+        },
+        {
+          "title": "(C)",
+          "body": "The kernel knows its threads and can give them different processors. True."
+        },
+        {
+          "title": "(D)",
+          "body": "If one kernel thread waits, the kernel lets the others go on. **False.** This happens only with user threads."
+        },
+        {
+          "title": "Answer",
+          "body": "Option (D)."
         }
       ],
       "answer": {
@@ -1039,11 +1131,15 @@
       "steps": [
         {
           "title": "Top-down",
-          "body": "Recursive descent starts at the start symbol and expands nonterminals by calling one procedure per nonterminal, tracing a leftmost derivation — **top-down**."
+          "body": "The parser begins with the start symbol and works towards the input. A recursive descent parser does so, with one procedure for each non-terminal."
         },
         {
           "title": "Bottom-up",
-          "body": "Operator precedence, LR(k) and LALR(k) are shift-reduce parsers: they reduce handles back to the start symbol (rightmost derivation in reverse) — **bottom-up**."
+          "body": "Operator precedence, LR(k) and LALR(k) parsers begin with the input and reduce it to the start symbol."
+        },
+        {
+          "title": "Answer",
+          "body": "Option (A)."
         }
       ],
       "answer": {
@@ -1085,12 +1181,16 @@
       ],
       "steps": [
         {
-          "title": "Signal elements per bit",
-          "body": "Each bit is sent as two half-bit levels (high→low or low→high), so baud rate $=2\\times$ bit rate."
+          "title": "How Manchester encoding sends a bit",
+          "body": "Each bit is sent as two halves, one high and one low, with a change in the middle. So one bit uses two signal elements."
         },
         {
-          "title": "Invert",
-          "body": "Bit rate $=\\tfrac12$ baud rate. (Classic 10 Mbps Ethernet runs at 20 Mbaud.)"
+          "title": "What baud rate means",
+          "body": "It counts signal elements per second, so baud rate $= 2 \\times$ bit rate."
+        },
+        {
+          "title": "Answer",
+          "body": "Bit rate $=$ half the baud rate: option (A). For example, $10$ Mbps Ethernet runs at $20$ Mbaud."
         }
       ],
       "answer": {
@@ -1132,12 +1232,16 @@
       ],
       "steps": [
         {
-          "title": "TCP users",
-          "body": "HTTP → TCP port 80, Telnet → TCP port 23, SMTP → TCP port 25: all need a reliable byte stream for a session."
+          "title": "Who needs TCP",
+          "body": "HTTP, Telnet and SMTP send streams of data in which nothing may be lost. They use TCP (ports $80$, $23$ and $25$)."
         },
         {
-          "title": "UDP user",
-          "body": "DNS queries are short request/response exchanges sent as UDP datagrams to port 53 (TCP only for zone transfers or oversized replies)."
+          "title": "DNS",
+          "body": "One short question and one short answer. Setting up a connection would cost more than the question itself, so it uses UDP (port $53$)."
+        },
+        {
+          "title": "Answer",
+          "body": "DNS: option (C). It changes to TCP only for large replies and zone transfers."
         }
       ],
       "answer": {
@@ -1179,12 +1283,20 @@
       ],
       "steps": [
         {
-          "title": "Partitions",
-          "body": "$4=2^2$; partitions of 2: $2$ and $1+1$."
+          "title": "Use the structure theorem",
+          "body": "Every finite Abelian group is a product of cyclic groups of prime power order. For order $4 = 2^2$ the possibilities are $4$ itself, or $2 \\times 2$."
         },
         {
-          "title": "Groups",
-          "body": "$2\\Rightarrow\\mathbb Z_4$; $1+1\\Rightarrow\\mathbb Z_2\\times\\mathbb Z_2$ (Klein four-group). They differ: $\\mathbb Z_4$ has an element of order 4, the Klein group does not. So **2** groups."
+          "title": "The groups",
+          "body": "$\\mathbb Z_4$ and $\\mathbb Z_2 \\times \\mathbb Z_2$."
+        },
+        {
+          "title": "Are they different?",
+          "body": "Yes. $\\mathbb Z_4$ has an element of order $4$. In $\\mathbb Z_2 \\times \\mathbb Z_2$ every element added to itself gives $0$."
+        },
+        {
+          "title": "Answer",
+          "body": "$2$ groups, option (A)."
         }
       ],
       "answer": {
@@ -1233,6 +1345,10 @@
         {
           "title": "The odd one out",
           "body": "D: $\\forall x\\, (G \\Rightarrow \\neg C)$ says **no** graph is connected, a much stronger claim."
+        },
+        {
+          "title": "Test with a small case",
+          "body": "Take two graphs, one connected and one not. \"Not every graph is connected\" is true here, and so are A, B and C. D is false, because one graph **is** connected. So D does not represent the statement: option (D)."
         }
       ],
       "answer": {
@@ -1334,12 +1450,20 @@
       ],
       "steps": [
         {
-          "title": "Reduce to the even numbers",
-          "body": "The evens are $2,4,\\dots,20$ — 10 numbers. In a uniformly random permutation, their relative order is uniformly random over $10!$ orders."
+          "title": "Forget the odd numbers",
+          "body": "Only the order of the even numbers among themselves matters. There are $10$ of them: $2, 4, \\dots, 20$."
         },
         {
-          "title": "Probability",
-          "body": "Each of the 10 evens is equally likely to appear first among them, so\n$$P(2\\text{ first among evens})=\\frac{9!}{10!}=\\frac{1}{10}.$$"
+          "title": "Use symmetry",
+          "body": "In a random permutation each of the $10$ is equally likely to come first among them."
+        },
+        {
+          "title": "Answer",
+          "body": "The probability that $2$ comes first is $\\dfrac{1}{10}$, option (B)."
+        },
+        {
+          "title": "Common mistake",
+          "body": "Dividing by $20!$ as in (C) forgets that the odd numbers can be placed in many ways."
         }
       ],
       "answer": {
@@ -1381,12 +1505,24 @@
       ],
       "steps": [
         {
-          "title": "Eigenvectors of the block matrix",
-          "body": "If $Av=\\lambda v$:\n$$M\\begin{bmatrix}v\\\\v\\end{bmatrix}=\\begin{bmatrix}Av+v\\\\v+Av\\end{bmatrix}=(\\lambda+1)\\begin{bmatrix}v\\\\v\\end{bmatrix},\\quad M\\begin{bmatrix}v\\\\-v\\end{bmatrix}=(\\lambda-1)\\begin{bmatrix}v\\\\-v\\end{bmatrix}.$$"
+          "title": "Idea",
+          "body": "Build the eigenvectors of the big matrix from an eigenvector $v$ of $A$ with $Av = \\lambda v$."
         },
         {
-          "title": "All 8 eigenvalues",
-          "body": "$\\lambda\\in\\{-5,-2,1,4\\}$ gives $\\lambda+1\\in\\{-4,-1,2,5\\}$ and $\\lambda-1\\in\\{-6,-3,0,3\\}$.\n\nOnly $2$ appears among the options."
+          "title": "Two copies",
+          "body": "For $\\begin{bmatrix}v\\\\v\\end{bmatrix}$ each half becomes $Av + v = (\\lambda + 1)v$. So $\\lambda + 1$ is an eigenvalue."
+        },
+        {
+          "title": "With a minus sign",
+          "body": "For $\\begin{bmatrix}v\\\\-v\\end{bmatrix}$ we get $\\lambda - 1$ in the same way."
+        },
+        {
+          "title": "All eight",
+          "body": "$\\lambda + 1$: $-4, -1, 2, 5$. $\\lambda - 1$: $-6, -3, 0, 3$."
+        },
+        {
+          "title": "Answer",
+          "body": "Only $2$ is among the options: option (C)."
         }
       ],
       "answer": {
@@ -1429,12 +1565,20 @@
       ],
       "steps": [
         {
-          "title": "Refinement relations",
-          "body": "$\\pi_i$ refines $\\pi_j$ if every block of $\\pi_i$ lies inside a block of $\\pi_j$.\n\n- $\\pi_4$ (all singletons) refines every partition.\n- Every partition refines $\\pi_1=\\{abcd\\}$.\n- $\\pi_2=\\{ab,cd\\}$ vs $\\pi_3=\\{abc,d\\}$: block $cd$ is not inside $abc$ or $d$, and block $abc$ is not inside $ab$ or $cd$ — **incomparable**."
+          "title": "What refining means",
+          "body": "Every block of the finer partition lies completely inside a block of the coarser one."
         },
         {
-          "title": "Hasse diagram",
-          "body": "Bottom $\\pi_4$, top $\\pi_1$, and $\\pi_2,\\pi_3$ incomparable in the middle: a **diamond**."
+          "title": "The two ends",
+          "body": "$\\pi_4$ has only single elements, so it refines all. $\\pi_1$ has one block, so all refine it."
+        },
+        {
+          "title": "π2 and π3",
+          "body": "$cd$ does not fit into $abc$ or $d$, and $abc$ does not fit into $ab$ or $cd$. They cannot be compared."
+        },
+        {
+          "title": "Answer",
+          "body": "$\\pi_4$ at the bottom, $\\pi_1$ at the top, $\\pi_2$ and $\\pi_3$ side by side: the diamond, option (C)."
         }
       ],
       "answer": {
@@ -1477,12 +1621,20 @@
       ],
       "steps": [
         {
-          "title": "X is a subspace of dimension 2",
-          "body": "$X=\\{x: x_1+x_2+x_3=0\\}$ is the null space of the rank-1 matrix $[1\\ 1\\ 1]$, so it is a subspace with $\\dim X=3-1=2$."
+          "title": "Is X a subspace?",
+          "body": "It is the set of solutions of $x_1 + x_2 + x_3 = 0$. Sums and multiples of solutions are solutions. Yes, so (C) is false."
         },
         {
-          "title": "Check the two vectors",
-          "body": "$1+(-1)+0=0$ and $1+0+(-1)=0$, so both lie in X. They are not multiples of each other, hence independent. Two independent vectors in a 2-dimensional space form a basis."
+          "title": "Dimension",
+          "body": "One condition in three dimensions: $3 - 1 = 2$."
+        },
+        {
+          "title": "The two vectors",
+          "body": "$1 - 1 + 0 = 0$ and $1 + 0 - 1 = 0$: both are in $X$. Neither is a multiple of the other, so they are independent."
+        },
+        {
+          "title": "Answer",
+          "body": "Two independent vectors in a space of dimension $2$ form a basis: option (A)."
         }
       ],
       "answer": {
@@ -1524,12 +1676,20 @@
       ],
       "steps": [
         {
-          "title": "Fixed point",
-          "body": "At convergence $x_{n+1}=x_n=x$:\n$$x=\\frac{x}{2}+\\frac{9}{8x}\\ \\Rightarrow\\ \\frac{x}{2}=\\frac{9}{8x}\\ \\Rightarrow\\ x^2=\\frac{9}{4}\\ \\Rightarrow\\ x=\\pm1.5.$$"
+          "title": "At the end nothing changes",
+          "body": "When the series has converged, $x_{n+1} = x_n = x$."
         },
         {
-          "title": "Choose the root",
-          "body": "$x_0=0.5>0$ and every iterate stays positive, so the limit is $1.5$. (This is Newton's method for $f(x)=x^2-\\frac94$.)"
+          "title": "Solve",
+          "body": "$x = \\frac x2 + \\frac{9}{8x}$ gives $\\frac x2 = \\frac{9}{8x}$, so $x^2 = \\frac94$ and $x = \\pm 1.5$."
+        },
+        {
+          "title": "Which sign?",
+          "body": "We start at $0.5$, and all values stay positive."
+        },
+        {
+          "title": "Answer",
+          "body": "$1.5$, option (A)."
         }
       ],
       "answer": {
@@ -1571,12 +1731,20 @@
       ],
       "steps": [
         {
-          "title": "Product DFA",
-          "body": "State = $(a \\bmod 3,\\ b \\bmod 5)$ where $a$ = #0s and $b$ = #1s: $3\\times5=15$ states; accept only $(0,0)$."
+          "title": "What must be remembered",
+          "body": "The number of $0$s modulo $3$ and the number of $1$s modulo $5$."
         },
         {
-          "title": "All states distinct",
-          "body": "For two states $(a,b)\\ne(a',b')$, append $0^{(3-a)\\bmod 3}1^{(5-b)\\bmod 5}$: it leads $(a,b)$ to $(0,0)$ (accept) but $(a',b')$ elsewhere (reject). So no two merge, and the minimum DFA has **15** states."
+          "title": "Count",
+          "body": "$3 \\times 5 = 15$ pairs. Only $(0, 0)$ accepts."
+        },
+        {
+          "title": "Can states be merged?",
+          "body": "No. For any two different pairs there is a string that brings the first to $(0, 0)$ and the other one somewhere else."
+        },
+        {
+          "title": "Answer",
+          "body": "$15$, option (A)."
         }
       ],
       "answer": {
@@ -1621,11 +1789,19 @@
       "steps": [
         {
           "title": "Not regular",
-          "body": "Pumping lemma on $0^p21^p$: pumping a block of 0s changes their count but not the number of 1s, so the string leaves L."
+          "body": "The number of $1$s must be the same as the number of $0$s, which can be as large as we like. A finite automaton cannot count that."
         },
         {
-          "title": "Deterministic CFL",
-          "body": "DPDA: push for each 0; on reading 2 switch to pop mode; pop one 0 per 1; accept when the stack is back to the bottom marker at end of input. Every move is deterministic. Every DCFL is a CFL, hence decidable (recursive)."
+          "title": "Deterministic pushdown automaton",
+          "body": "Push for every $0$. The symbol $2$ marks the middle. Then pop for every $1$. No guessing is needed."
+        },
+        {
+          "title": "Recursive",
+          "body": "Every context-free language is."
+        },
+        {
+          "title": "Answer",
+          "body": "Option (B)."
         }
       ],
       "answer": {
@@ -2622,12 +2798,20 @@
       ],
       "steps": [
         {
-          "title": "BFS gives shortest paths",
-          "body": "BFS explores level by level, so the level of a vertex is its shortest hop distance. Time $O(V+E)$."
+          "title": "What shortest means here",
+          "body": "All edges count the same, so the shortest path is the one with the fewest edges."
+        },
+        {
+          "title": "BFS",
+          "body": "It visits the vertices in order of distance: first all at distance $1$, then all at $2$. Time $O(V + E)$."
         },
         {
           "title": "Compare",
-          "body": "Dijkstra: $O((V+E)\\log V)$ with a heap — correct but slower. Warshall: $O(V^3)$ (transitive closure/all-pairs). DFS does not give shortest paths."
+          "body": "Dijkstra is correct but needs a heap: $O((V + E)\\log V)$. Warshall takes $O(V^3)$. DFS may reach a vertex by a long way first, so it is wrong."
+        },
+        {
+          "title": "Answer",
+          "body": "BFS from $S$: option (D)."
         }
       ],
       "answer": {
@@ -2729,6 +2913,10 @@
         {
           "title": "Solve",
           "body": "$41=(n-1)\\cdot10+1\\Rightarrow 10(n-1)=40\\Rightarrow n=5$."
+        },
+        {
+          "title": "Check",
+          "body": "With $n = 5$ and $I = 10$ there are $5 \\cdot 10 + 1 = 51$ nodes in all, and $51 - 10 = 41$ leaves, as given. The answer is option (C)."
         }
       ],
       "answer": {
@@ -2770,12 +2958,20 @@
       ],
       "steps": [
         {
-          "title": "Halving argument",
-          "body": "For $n\\ge m$: $n\\bmod m<n/2$ (if $m\\le n/2$ the remainder is $<m\\le n/2$; otherwise it is $n-m<n/2$). Over two calls the first argument at least halves, so there are $O(\\log_2 n)$ calls."
+          "title": "How fast do the numbers shrink?",
+          "body": "The remainder of $n$ divided by $m$ is always less than $\\frac n2$. So after two calls the first number is at most half as large."
         },
         {
-          "title": "Tight worst case",
-          "body": "For consecutive Fibonacci numbers $(F_{k+1},F_k)$ each step only drops one index, giving $k-1=\\Theta(\\log_\\phi n)=\\Theta(\\log_2 n)$ calls. Hence $\\Theta(\\log_2 n)$."
+          "title": "Upper bound",
+          "body": "The numbers can be halved only about $\\log_2 n$ times: $O(\\log n)$ calls."
+        },
+        {
+          "title": "Worst case",
+          "body": "Two neighbouring Fibonacci numbers go down by only one index at each call. They need about $\\log n$ calls."
+        },
+        {
+          "title": "Answer",
+          "body": "$\\Theta(\\log_2 n)$, option (A)."
         }
       ],
       "answer": {
@@ -3080,12 +3276,24 @@
       ],
       "steps": [
         {
-          "title": "Check (A), (B), (C)",
-          "body": "- (A) For any MST $T\\not\\ni e$, the cycle in $T+e$ has an edge $f$ with $w(f)\\ge w$; $T+e-f$ weighs $\\le w(T)$, so it is an MST containing $e$. **True.**\n- (B) If $e\\notin T$, every edge $f$ on the cycle of $T+e$ has $w(f)\\le w(e)=w$ (otherwise swapping $f$ out would lower the cost), and $w(f)\\ge w$ because $w$ is the minimum. So all equal $w$. **True.**\n- (C) If an MST $T$ had no edge of weight $w$, then $T+e-f$ for a cycle edge $f$ with $w(f)>w$ would be lighter — contradiction. **True.**"
+          "title": "(A)",
+          "body": "If a tree does not contain $e$, put it in and take out another edge of the circle. The tree does not become heavier. True."
         },
         {
-          "title": "Counter-example to (D)",
-          "body": "Triangle $u,v,x$ with all three edges of weight $1$ and $e=(u,v)$. The spanning tree $\\{(u,x),(x,v)\\}$ has weight $1+1=2$, the minimum possible, so it is an MST that does **not** contain $e$. Hence (D) is false."
+          "title": "(B)",
+          "body": "On this circle no edge can be heavier than $e$, because otherwise we could improve the tree. And none is lighter, since $w$ is the minimum. So all have the weight $w$. True."
+        },
+        {
+          "title": "(C)",
+          "body": "Without any edge of weight $w$ we could improve the tree with $e$. True."
+        },
+        {
+          "title": "(D)",
+          "body": "A triangle with three equal edges: we can leave out any of them, also $e$. False."
+        },
+        {
+          "title": "Answer",
+          "body": "Option (D). \"Every\" would be right only if $e$ were the **only** edge with weight $w$."
         }
       ],
       "animation": {
@@ -3225,12 +3433,20 @@
       ],
       "steps": [
         {
-          "title": "Worst case",
-          "body": "If $n$ is prime, no $i$ divides $n$, so $i$ runs from $2$ to $\\lfloor\\sqrt n\\rfloor$: $T(n)=\\lfloor\\sqrt n\\rfloor-1$. So $T(n)=O(\\sqrt n)$ for all $n$."
+          "title": "Upper bound",
+          "body": "The loop ends at $\\sqrt n$ at the latest. If $n$ is prime, it really goes that far. So $T(n) = O(\\sqrt n)$."
         },
         {
-          "title": "Best case",
-          "body": "If $n$ is even (e.g. $n=1000$), $n\\,\\%\\,2=0$ at $i=2$ and the function returns after **1** iteration. So $T(n)$ is not $\\Omega(\\sqrt n)$; the only lower bound valid for all $n$ is $\\Omega(1)$."
+          "title": "Lower bound",
+          "body": "It must hold for **all** $n$. If $n$ is even, the loop stops in the first round. So only $\\Omega(1)$ is possible."
+        },
+        {
+          "title": "Answer",
+          "body": "Option (B)."
+        },
+        {
+          "title": "Common mistake",
+          "body": "$\\Omega$ is not the worst case. (A) and (C) would need about $\\sqrt n$ rounds for every large $n$."
         }
       ],
       "answer": {
@@ -3330,12 +3546,20 @@
       ],
       "steps": [
         {
-          "title": "P is false",
-          "body": "The right-linear grammar $S\\to aS\\mid a$ generates $a^+$. Both alternatives of $S$ start with $a$, so $\\text{FIRST}(aS)\\cap\\text{FIRST}(a)=\\{a\\}$ and $M[S,a]$ has two entries — not LL(1). (Any ambiguous regular grammar, e.g. $S\\to aS\\mid aS\\mid a$, also fails.)"
+          "title": "Statement P",
+          "body": "Take $S \\to aS \\mid a$. Both begin with $a$, so with one letter of lookahead we cannot choose. It is regular, but not LL(1). False."
         },
         {
-          "title": "Q is true",
-          "body": "Every regular set is accepted by a DFA, hence by a DPDA, so it is a DCFL. Every DCFL has an LR(1) grammar (Knuth). Concretely, the grammar from a DFA with rules $A\\to aB$ and $A\\to\\varepsilon$ for final states is LL(1), hence also LR(1)."
+          "title": "Statement Q",
+          "body": "A regular set has a DFA. Make a grammar from it: $A \\to aB$ for each arrow and $A \\to \\varepsilon$ for each final state. The next letter always decides. So it is LL(1) and also LR(1). True."
+        },
+        {
+          "title": "Answer",
+          "body": "Option (C)."
+        },
+        {
+          "title": "Note the words",
+          "body": "P speaks of every **grammar**, Q only asks that there is **some** grammar for the set."
         }
       ],
       "answer": {
@@ -3632,12 +3856,42 @@
       ],
       "steps": [
         {
-          "title": "P is true",
-          "body": "For the reference string $1,2,3,4,1,2,5,1,2,3,4,5$, FIFO gives $9$ faults with 3 frames but $10$ faults with 4 frames — more frames, more faults (Belady's anomaly)."
+          "title": "Statement P",
+          "body": "With FIFO and the pages $1,2,3,4,1,2,5,1,2,3,4,5$ there are $9$ faults with $3$ frames, but $10$ with $4$. This is Belady's anomaly. True."
         },
         {
-          "title": "Q is true but not the reason",
-          "body": "Some programs (e.g. random or large-stride access) show little locality, so Q is true. But the anomaly occurs because FIFO is **not a stack algorithm**: the set of pages in memory with $k$ frames need not be a subset of the set with $k+1$ frames. LRU/OPT never show it, regardless of locality. So Q does not explain P."
+          "title": "Statement Q",
+          "body": "A program that jumps about in memory has no locality. Such programs exist. True."
+        },
+        {
+          "title": "Is Q the reason for P?",
+          "body": "No. The reason is FIFO itself: it throws out the oldest page, even if it is used all the time. LRU never shows the anomaly, whatever the program does.",
+          "scene": {
+            "kind": "table",
+            "title": "Faults on the same page order",
+            "cols": [
+              "frames",
+              "FIFO",
+              "LRU"
+            ],
+            "rows": [
+              [
+                3,
+                9,
+                10
+              ],
+              [
+                4,
+                10,
+                8
+              ]
+            ],
+            "caption": "More frames made FIFO worse, but not LRU."
+          }
+        },
+        {
+          "title": "Answer",
+          "body": "Option (B)."
         }
       ],
       "animation": {
@@ -3943,12 +4197,16 @@
       ],
       "steps": [
         {
-          "title": "Convert to implication",
-          "body": "$\\neg A\\vee\\neg B\\vee C\\equiv (A\\wedge B)\\Rightarrow C$, so the condition is\n$$\\forall x\\,[\\,(employee(x)\\wedge x.supervisorName=e.name)\\Rightarrow x.sex=\\text{\"male\"}\\,].$$"
+          "title": "Read the \"or\" as \"if ... then\"",
+          "body": "\"Not an employee, or the supervisor is not e, or male\" means: **if** $x$ is an employee and $e$ is the supervisor of $x$, **then** $x$ is male."
         },
         {
-          "title": "Interpret",
-          "body": "Every immediate subordinate of $e$ is male, i.e. $e$ has **no immediate female subordinate**. (Employees with no subordinates at all also qualify, vacuously.)"
+          "title": "For all x",
+          "body": "Every direct subordinate of $e$ is male. So $e$ has no female one."
+        },
+        {
+          "title": "Answer",
+          "body": "No immediate female subordinates: option (C). Employees without any subordinates are included too."
         }
       ],
       "answer": {
@@ -3991,12 +4249,20 @@
       ],
       "steps": [
         {
-          "title": "What Q1 computes",
-          "body": "`NOT EXISTS (… s.department = \"5\" and s.salary >= e.salary)` ⇔ for every dept-5 employee $s$, $s.salary<e.salary$ ⇔ $e.salary>\\max(\\text{dept 5})$. Exactly the requirement."
+          "title": "What we want",
+          "body": "The salary must be higher than **all** salaries in department 5."
         },
         {
-          "title": "What Q2 computes",
-          "body": "`e.salary > ANY (dept-5 salaries)` ⇔ $e.salary>\\min(\\text{dept 5})$. With dept-5 salaries $\\{10,20\\}$, an employee earning $15$ is returned by Q2 although $15<20$. So Q2 is wrong (it would need `> ALL`)."
+          "title": "Query Q1",
+          "body": "\"There is no employee of department 5 who earns as much or more.\" This is exactly what we want."
+        },
+        {
+          "title": "Query Q2",
+          "body": "`> ANY` means higher than **at least one** of them. Suppose department 5 has the salaries $10$ and $20$. Then somebody with $15$ is found, but should not be. It would need `> ALL`."
+        },
+        {
+          "title": "Answer",
+          "body": "Option (A). The word \"anyone\" in the question means \"everyone\" here."
         }
       ],
       "answer": {
@@ -4043,12 +4309,24 @@
       ],
       "steps": [
         {
-          "title": "(A), (B), (C) are true",
-          "body": "- (A) With attributes $\\{A,B\\}$ the only possible non-trivial FDs are $A\\to B$ or $B\\to A$, and then the left side is a key. So BCNF.\n- (B) 2NF forbids a non-prime attribute depending on a *proper part* of a key; single-attribute keys have no proper part, so 2NF holds.\n- (C) 3NF allows $X\\to A$ when $A$ is prime. Example $R(A,B,C)$ with $AB\\to C$, $C\\to B$: keys $AB, AC$; $AB\\to C\\to B$ makes prime $B$ transitively dependent, yet $R$ is in 3NF."
+          "title": "(A)",
+          "body": "With two attributes the left side of each nontrivial dependency is a key. True."
         },
         {
-          "title": "(D) is false",
-          "body": "A transitive dependency key $\\to X\\to A$ with $X\\not\\to$ key needs the FD $X\\to A$ where $X$ is not a superkey — BCNF forbids exactly that. So no attribute can be transitively dependent on a key in a BCNF relation."
+          "title": "(B)",
+          "body": "If each key has one attribute only, nothing can depend on a **part** of it. So 2NF. True."
+        },
+        {
+          "title": "(C)",
+          "body": "$AB \\to C$ and $C \\to B$: the prime attribute $B$ depends on the key $AB$ through $C$. The relation is in 3NF. True."
+        },
+        {
+          "title": "(D)",
+          "body": "For this we need $X \\to A$ where $X$ is no superkey. BCNF forbids exactly that, also for prime attributes. False."
+        },
+        {
+          "title": "Answer",
+          "body": "Option (D)."
         }
       ],
       "answer": {
@@ -4091,12 +4369,20 @@
       ],
       "steps": [
         {
-          "title": "Inequality",
-          "body": "$$n(9+7)+6\\le 1024 \\Rightarrow 16n\\le 1018.$$"
+          "title": "What a leaf holds",
+          "body": "$n$ pairs of (value, data pointer), each $9 + 7 = 16$ bytes, and one block pointer of $6$ bytes to the next leaf."
         },
         {
-          "title": "Solve",
-          "body": "$n\\le \\tfrac{1018}{16}=63.625$, so $n=63$. Check: $63\\times16+6=1008+6=1014\\le1024$; $64\\times16+6=1030>1024$."
+          "title": "Fit it in the block",
+          "body": "$16n + 6 \\le 1024$, so $16n \\le 1018$ and $n \\le 63.6$."
+        },
+        {
+          "title": "Round down",
+          "body": "$n = 63$, option (A)."
+        },
+        {
+          "title": "Check",
+          "body": "$63$ pairs use $1008 + 6 = 1014$ bytes. $64$ pairs would need $1030$, which is too many."
         }
       ],
       "answer": {
@@ -4141,8 +4427,12 @@
       ],
       "steps": [
         {
-          "title": "S1 conflicts",
-          "body": "$S_1: r_1(X)\\,r_1(Y)\\,r_2(X)\\,r_2(Y)\\,w_2(Y)\\,w_1(X)$\n- $r_1(Y)$ before $w_2(Y)$ → $T_1\\to T_2$.\n- $r_2(X)$ before $w_1(X)$ → $T_2\\to T_1$.\n\nCycle $T_1\\to T_2\\to T_1$: **not** conflict serializable.",
+          "title": "What to do",
+          "body": "For two operations on the same item, by different transactions, at least one a write: draw an arrow from the earlier to the later. A circle means \"not conflict serializable\"."
+        },
+        {
+          "title": "Schedule S1",
+          "body": "$r_1(Y)$ before $w_2(Y)$: $T_1 \\to T_2$. And $r_2(X)$ before $w_1(X)$: $T_2 \\to T_1$. A circle, so no.",
           "scene": {
             "edgeTones": {
               "T1>T2": "error",
@@ -4152,8 +4442,8 @@
           }
         },
         {
-          "title": "S2 conflicts",
-          "body": "$S_2: r_1(X)\\,r_2(X)\\,r_2(Y)\\,w_2(Y)\\,r_1(Y)\\,w_1(X)$\n- $r_2(X)$ before $w_1(X)$ → $T_2\\to T_1$.\n- $w_2(Y)$ before $r_1(Y)$ → $T_2\\to T_1$.\n- $r_1(X)$, $r_2(X)$ — read/read, no conflict.\n\nOnly edges $T_2\\to T_1$: acyclic, equivalent to serial $T_2,T_1$.",
+          "title": "Schedule S2",
+          "body": "$r_2(X)$ before $w_1(X)$: $T_2 \\to T_1$. And $w_2(Y)$ before $r_1(Y)$: $T_2 \\to T_1$. No circle, so yes: first $T_2$, then $T_1$.",
           "scene": {
             "kind": "graph",
             "directed": true,
@@ -4182,6 +4472,10 @@
             },
             "caption": "S2: acyclic → serial order T2, T1"
           }
+        },
+        {
+          "title": "Answer",
+          "body": "Option (C)."
         }
       ],
       "animation": {
@@ -4252,12 +4546,16 @@
       ],
       "steps": [
         {
-          "title": "One specific station",
-          "body": "$P(\\text{station } i \\text{ alone})=p(1-p)^{n-1}$."
+          "title": "One chosen station succeeds alone",
+          "body": "It must transmit (probability $p$) and each of the other $n - 1$ must stay silent (probability $1 - p$ each): $p(1-p)^{n-1}$."
         },
         {
-          "title": "Any one station",
-          "body": "These $n$ events are disjoint, so\n$$P=\\binom n1 p(1-p)^{n-1}=np(1-p)^{n-1}.$$"
+          "title": "Any station may be the one",
+          "body": "There are $n$ choices for the station. Two different stations cannot both be the only sender, so the cases do not overlap and the probabilities add."
+        },
+        {
+          "title": "Total",
+          "body": "$$P = n\\,p\\,(1-p)^{n-1}$$ This is option (A). Option (C) is only for one chosen station."
         }
       ],
       "answer": {
@@ -4300,12 +4598,16 @@
       ],
       "steps": [
         {
-          "title": "Bit time",
-          "body": "$$t_{bit}=\\frac{1}{10^7\\ \\text{bps}}=10^{-7}\\ \\text{s}=0.1\\ \\mu\\text{s}.$$"
+          "title": "What a 1-bit delay means",
+          "body": "It is the length of cable that a signal covers in the time taken to send one bit."
         },
         {
-          "title": "Distance",
-          "body": "$$d=200\\ \\tfrac{\\text{m}}{\\mu\\text{s}}\\times0.1\\ \\mu\\text{s}=20\\ \\text{m}.$$"
+          "title": "Time for one bit",
+          "body": "$\\dfrac{1}{10^7}$ s $= 0.1\\ \\mu s$."
+        },
+        {
+          "title": "Distance in that time",
+          "body": "$200$ m/$\\mu s \\times 0.1\\ \\mu s = 20$ m, option (C)."
         }
       ],
       "answer": {
@@ -4520,12 +4822,24 @@
       ],
       "steps": [
         {
-          "title": "Match each protocol",
-          "body": "| Protocol | Role | Layer |\n|---|---|---|\n| P. SMTP | e-mail transfer | 1. Application |\n| Q. BGP | inter-AS routing (builds IP routes) | 4. Network |\n| R. TCP | reliable end-to-end byte stream | 2. Transport |\n| S. PPP | framing over a serial link | 3. Data link |"
+          "title": "SMTP",
+          "body": "It sends e-mail: application layer, P–1."
         },
         {
-          "title": "Pick the option",
-          "body": "P-1, Q-4, R-2, S-3 is option (B)."
+          "title": "BGP",
+          "body": "It finds routes between large networks. The question counts it as network layer, Q–4, although its messages travel over TCP."
+        },
+        {
+          "title": "TCP",
+          "body": "Transport layer, R–2."
+        },
+        {
+          "title": "PPP",
+          "body": "It makes frames for a direct link: data link layer, S–3."
+        },
+        {
+          "title": "Answer",
+          "body": "Option (B)."
         }
       ],
       "answer": {
@@ -4685,12 +4999,20 @@
       ],
       "steps": [
         {
-          "title": "Instruction addresses",
-          "body": "1 word $=32$ bits $=4$ bytes.\n\n| Instruction | Words | Bytes | Address |\n|---|---|---|---|\n| MOV R1,(3000) | 2 | 8 | 1000–1007 |\n| MOV R2,(R3) | 1 | 4 | 1008–1011 |\n| ADD R2,R1 | 1 | 4 | 1012–1015 |\n| MOV (R3),R2 | 1 | 4 | 1016–1019 |\n| INC R3 | 1 | 4 | 1020–1023 |\n| DEC R1 | 1 | 4 | 1024–1027 |"
+          "title": "Size of a word",
+          "body": "$32$ bits, that is $4$ bytes. The memory counts bytes."
         },
         {
-          "title": "Return address",
-          "body": "The CPU finishes `INC R3` before acknowledging the interrupt; PC then points to the next instruction, `DEC R1` at **1024**, which is pushed."
+          "title": "Addresses",
+          "body": "- MOV R1,(3000): $2$ words, $1000$ to $1007$\n- MOV R2,(R3): $1008$\n- ADD R2,R1: $1012$\n- MOV (R3),R2: $1016$\n- INC R3: $1020$\n- DEC R1: $1024$"
+        },
+        {
+          "title": "What is saved",
+          "body": "The instruction INC R3 is finished first. Then the address of the **next** instruction is saved."
+        },
+        {
+          "title": "Answer",
+          "body": "$1024$, option (C)."
         }
       ],
       "answer": {
@@ -5189,12 +5511,16 @@
       ],
       "steps": [
         {
+          "title": "Code lengths from Q.76",
+          "body": "The Huffman codes of $a, b, c, d, e, f$ have lengths $1, 2, 3, 4, 5, 5$. Each probability is half of the one before, so each letter sits one level deeper."
+        },
+        {
           "title": "Weighted sum",
-          "body": "$$\\bar L=\\tfrac12(1)+\\tfrac14(2)+\\tfrac18(3)+\\tfrac1{16}(4)+\\tfrac1{32}(5)+\\tfrac1{32}(5)$$"
+          "body": "$$\\tfrac12(1) + \\tfrac14(2) + \\tfrac18(3) + \\tfrac1{16}(4) + \\tfrac1{32}(5) + \\tfrac1{32}(5)$$"
         },
         {
           "title": "Evaluate",
-          "body": "$=0.5+0.5+0.375+0.25+0.15625+0.15625=1.9375$ bits/symbol."
+          "body": "$0.5 + 0.5 + 0.375 + 0.25 + 0.15625 + 0.15625 = 1.9375$ bits, option (D)."
         }
       ],
       "answer": {
@@ -5884,12 +6210,16 @@
       ],
       "steps": [
         {
-          "title": "Moves needed",
-          "body": "From $(0,0)$ to $(10,10)$: exactly $10$ R and $10$ U, $20$ moves total."
+          "title": "What every path has",
+          "body": "To go from $(0,0)$ to $(10,10)$ the robot must make exactly $10$ moves right and $10$ moves up, in some order: $20$ moves."
         },
         {
-          "title": "Count arrangements",
-          "body": "$\\binom{20}{10}=184756$ distinct sequences, each a distinct path."
+          "title": "Turn paths into choices",
+          "body": "A path is fixed once we say which $10$ of the $20$ moves are \"right\"; the others are \"up\"."
+        },
+        {
+          "title": "Count",
+          "body": "$\\binom{20}{10} = 184756$ paths, option (A). $2^{20}$ would count every sequence of moves, including those that end elsewhere."
         }
       ],
       "answer": {
@@ -5935,12 +6265,20 @@
       ],
       "steps": [
         {
-          "title": "Paths through the segment",
-          "body": "To $(4,4)$: $4$ R + $4$ U → $\\binom84$. Then the step R to $(5,4)$. From $(5,4)$ to $(10,10)$: $5$ R + $6$ U → $\\binom{11}{5}$. Bad paths $=\\binom84\\binom{11}{5}$."
+          "title": "All paths",
+          "body": "$10$ steps to the right and $10$ up, in any order: $\\binom{20}{10}$."
+        },
+        {
+          "title": "Forbidden paths",
+          "body": "They go through $(4,4)$ and then right to $(5,4)$. To $(4,4)$: $\\binom84$ ways. From $(5,4)$ to $(10,10)$: $5$ right and $6$ up, $\\binom{11}{5}$ ways."
         },
         {
           "title": "Subtract",
-          "body": "Allowed $=\\binom{20}{10}-\\binom84\\times\\binom{11}{5}=184756-70\\times462=184756-32340=152416$."
+          "body": "$\\binom{20}{10} - \\binom84 \\times \\binom{11}{5}$, option (D)."
+        },
+        {
+          "title": "In numbers",
+          "body": "$184756 - 70 \\times 462 = 152416$."
         }
       ],
       "answer": {
