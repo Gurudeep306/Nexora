@@ -108,11 +108,11 @@ Add one accepting loop and one dead state.
 ::::example{#ex-starts-ends view="row" level="gate" title="Starts with ab and ends with ba" adds="the front and the back may overlap" depth="quick"}
 Fewest states for strings that start with `ab` and end with `ba`?
 
-:::step{why="Try the shortest strings first."}
+:::step{why="Nothing says that the front and the back must use different symbols."}
 `aba` starts with `ab` and ends with `ba`. The b is used **twice**.
 :::
 
-:::step{why="After ab, remember the useful end: “…b”, “…ba” or “…aa”."}
+:::step{why="After ab only the useful end matters: “…b”, “…ba” or “…aa”."}
 Three states after the front, two before it (ε and `a`), and one dead.
 :::
 
@@ -142,11 +142,11 @@ of the string that is also a start of $w$.
 ::::example{#ex-ends level="medium" title="Falling back from the full match" depth="quick"}
 For strings that end with `0101`, where do the arrows out of state `0101` go?
 
-:::step{why="Add the symbol, then look for the longest end that starts 0101."}
+:::step{why="The next state is the longest end of the new string that starts 0101."}
 Read 0: `01010` ends in `010`. Go to state **010**, not to ε.
 :::
 
-:::step{why="Same test for the other symbol."}
+:::step{why="When no end fits, nothing read so far can help."}
 Read 1: no end of `01011` starts `0101`. Go to **ε**.
 :::
 
@@ -178,7 +178,7 @@ An arrow on 1 can land only on a state whose name **ends in 1**, or on ε. Take 
 ::::example{#ex-ends-overlap view="row" level="easy" title="A pattern that overlaps itself" adds="the full match can stay a full match" depth="quick"}
 For strings that end with `aa`, where does the last state go on another a?
 
-:::step{why="Add the symbol and look at the end again."}
+:::step{why="The state depends on how the string ends now, not on how it ended before."}
 `aaa` still ends with `aa`.
 :::
 
@@ -193,7 +193,7 @@ Back to **itself**. The machine has 3 states, and any longer run of a's stays in
 ::::example{#ex-ends-mixed view="row" level="medium" title="Endings of different length" adds="a short ending and a long one in the same machine" depth="quick"}
 Strings over $\{0, 1\}$ that end with `1` or with `00`.
 
-:::step{why="List every different start of both endings, ε included."}
+:::step{why="Each different start of an ending, ε included, is something the machine may have to remember."}
 ε, `1`, `0`, `00`.
 :::
 
@@ -282,7 +282,7 @@ Fewest states for strings over $\{a, b\}$ whose first and last symbols are diffe
 Accept “a…b” and “b…a”.
 :::
 
-:::step{why="Test the short strings: ε, a, b."}
+:::step{why="ε has no first symbol, and in a string of one symbol the first is also the last."}
 None is accepted, so ε joins no other state: from ε, `ab` is accepted and `b` is not.
 :::
 
@@ -316,7 +316,7 @@ Two states follow the latest symbol: “b…b” and “b…a”.
 ::::example{#ex-comes-back view="row" level="gate" title="The first symbol comes back" adds="“appears again” is not “comes last”, so the branches can join" depth="quick"}
 Strings over $\{a, b\}$ in which the first symbol occurs **at least once more**.
 
-:::step{why="Remember what to wait for."}
+:::step{why="A string that began with a waits for an a, and one that began with b waits for a b."}
 Two branches: wait for a, wait for b.
 :::
 
@@ -457,7 +457,7 @@ Build “contains”, then swap. The full match becomes the dead state, and ever
 ::::example{#ex-avoids level="gate" title="Every a is followed at once by a b" depth="quick"}
 Is this the same as “never contains aa”?
 
-:::step{why="Test the end of the string. A forbidden pattern says nothing about it."}
+:::step{why="A forbidden pattern says nothing about how the string ends."}
 `ba` never contains `aa`, but its last `a` has no `b` after it. So the languages differ.
 :::
 
@@ -488,7 +488,7 @@ dead state: 4, not 3.
 ::::example{#ex-avoids-loop view="row" level="easy" title="Never contains aab" adds="a state in the middle of the path can loop on itself" depth="quick"}
 In the machine for “never contains `aab`”, where does state `aa` go on a?
 
-:::step{why="Look for the longest end of aaa that starts aab."}
+:::step{why="A state’s name is the longest end that starts aab."}
 `aaa` ends in `aa`. The match is neither longer nor lost.
 :::
 
@@ -522,7 +522,7 @@ From “odd”, a b leads to a **dead state**.
 ::::example{#ex-gap view="row" level="gate" title="At least two 0s between any two 1s" adds="one sentence can forbid several patterns at once" depth="quick"}
 Fewest states for binary strings in which any two 1s have at least two 0s between them?
 
-:::step{why="Translate the sentence into what may never appear."}
+:::step{why="Two 1s are too close when they have no 0 or only one 0 between them."}
 Forbidden: `11` and `101`.
 :::
 
@@ -742,7 +742,7 @@ Put a second double ring on that path at 1.
 ::::example{#ex-length-merge view="row" level="gate" title="Remainder 1 or 3 on division by 4" adds="two remainders together can be a simpler rule" depth="quick"}
 Fewest states for strings whose length leaves remainder 1 **or** 3 on division by 4?
 
-:::step{why="Write the verdicts for 0, 1, 2, 3 and look for a shorter repeat."}
+:::step{why="The number of states is the length of the shortest repeat in the row of verdicts."}
 The row is no, yes, no, yes. It already repeats after **two**.
 :::
 
@@ -814,7 +814,7 @@ Write yes or no for 0, 1, 2, … and stop when the row repeats. The shortest rep
 ::::example{#ex-even-or view="row" level="easy" title="Even a’s or even b’s" adds="“or” on the grid leaves a single rejecting state" depth="quick"}
 How many states accept in the grid for “even number of a's **or** even number of b's”?
 
-:::step{why="The arrows are the ones for “and”. Test each cell again."}
+:::step{why="“Or” keeps the arrows of “and”. A cell rejects only if both conditions fail."}
 Only the cell (odd, odd) breaks both conditions.
 :::
 
@@ -848,7 +848,7 @@ Fewest states when (number of a's) + 2 · (number of b's) is divisible by 4?
 The question needs only the **sum** mod 4.
 :::
 
-:::step{why="Let each symbol move by its weight."}
+:::step{why="Reading a adds 1 to the sum, and reading b adds 2."}
 a moves one step, b moves two.
 :::
 
@@ -889,7 +889,7 @@ A limit does not wrap round. Each count walks along a path, and passing an upper
 ::::example{#ex-limits level="gate" title="A limit and a remainder" depth="quick"}
 Strings over $\{a, b\}$ with exactly two a's and a number of b's divisible by 3.
 
-:::step{why="Take each count alone and leave the dead state out."}
+:::step{why="The two counts do not affect each other, so every pair of live values can occur."}
 a's: 0, 1, 2. b's: 0, 1, 2. That is $3 \cdot 3 = 9$ live pairs.
 :::
 
@@ -966,7 +966,7 @@ Fewest states for strings over $\{a, b\}$ with at most one a **or** at most one 
 Each count keeps all three values 0, 1 and 2+.
 :::
 
-:::step{why="Check that no two pairs always agree."}
+:::step{why="Any two of the pairs are told apart by some ending, so none merge."}
 Nine pairs, and only (2+, 2+) rejects for good.
 :::
 
@@ -999,7 +999,7 @@ $(2r + b) \bmod n$.
 ::::example{#ex-binary level="gate" title="Divisible by 4" depth="quick"}
 Fewest states for binary numbers divisible by 4, with $\varepsilon$ counted as 0.
 
-:::step{why="Compare where two remainders go on 0 and on 1."}
+:::step{why="Two remainders with the same moves and the same verdict are one state."}
 From 1: to 2 and 3. From 3: 6 and 7, which are 2 and 3. The same moves, and neither accepts.
 :::
 
@@ -1040,7 +1040,7 @@ Fewest states for binary numbers that leave remainder 2 on division by 4?
 Remainder 2 means: ends with `10`.
 :::
 
-:::step{why="Now use the rule for “ends with”."}
+:::step{why="“Ends with w” needs one state more than the length of w."}
 $\lvert 10 \rvert + 1 = 3$. Remainders 1 and 3 share a state.
 :::
 
@@ -1107,7 +1107,7 @@ $pq - p - q$, so the DFA has $pq - p - q + 2$ states.
 ::::example{#ex-unary level="medium" title="Blocks of 2 and 3" depth="quick"}
 Fewest states for $(aa + aaa)^*$.
 
-:::step{why="Find the last length that fails. Everything after it is one looping state."}
+:::step{why="After the last length that fails, every length works, so one looping state is enough."}
 $2 \cdot 3 - 2 - 3 = 1$. Only length 1 fails.
 :::
 
@@ -1127,7 +1127,7 @@ Blocks $dp$ and $dq$: solve for $p$ and $q$ first. If $F$ is their largest impos
 ::::example{#ex-odd-length view="row" level="easy" title="One a, then pairs" adds="a fixed piece before a star shifts the ring" depth="quick"}
 Fewest states for $a(aa)^*$?
 
-:::step{why="Turn the expression into lengths."}
+:::step{why="With one letter, a string is only its length."}
 $1, 3, 5, \ldots$: the odd lengths.
 :::
 
@@ -1161,11 +1161,11 @@ Verdicts for 0 to 5: yes, no, yes, yes, yes, no. There is no shorter repeat.
 ::::example{#ex-tail-ring view="row" level="gate" title="1, then 4, 6, 8, …" adds="a tail that leads into a ring" depth="quick"}
 Fewest states for $\{a\} \cup \{a^n : n \text{ even}, n \ge 4\}$?
 
-:::step{why="Write the verdicts from length 0."}
+:::step{why="With one letter, the row of verdicts by length describes the whole language."}
 The row is no, yes, no, no, yes, no, yes, no, yes, …
 :::
 
-:::step{why="Find the first length from which the row repeats."}
+:::step{why="Lengths with the same verdicts from there on share a state."}
 From length 3 on it is “no yes” for ever. So the tail is 0, 1, 2 and the ring is 3, 4.
 :::
 
@@ -1260,7 +1260,7 @@ place 1. Fewest states?
 The question never asks where the empty cups are.
 :::
 
-:::step{why="Follow the ball alone."}
+:::step{why="Only the ball’s place decides whether the string is accepted."}
 s moves it between 1 and 2, t between 2 and 3.
 :::
 

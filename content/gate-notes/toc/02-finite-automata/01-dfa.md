@@ -63,7 +63,7 @@ Try `0110`. The first symbol kills it, and nothing after that can help.
 ::::example{#ex-run level="easy" title="Run it in one line" depth="quick"}
 In the even or odd machine above, is `11010` accepted?
 
-:::step{why="Write only the states. One line per string is enough in the exam."}
+:::step{why="The next state depends only on the current state and the symbol, so one line of states is the whole run."}
 even →(1) odd →(1) even →(0) even →(1) odd →(0) odd
 :::
 
@@ -90,7 +90,7 @@ Which of the strings ε, `0` and `10` does this machine accept?
 ε ends in S, which has a double ring.
 :::
 
-:::step{why="Look at the arrows into S. There are none."}
+:::step{why="No arrow leads into S."}
 The first symbol leaves S, and no arrow comes back.
 :::
 
@@ -102,7 +102,7 @@ Only **ε**. The language is $\{\varepsilon\}$, which is not the empty language.
 ::::example{#ex-run-from view="row" level="medium" title="Start from another state" adds="a run can begin at any state, not only at the start" depth="quick"}
 The states are the remainders mod 3 of a binary number. Find $\hat\delta(2, 101)$.
 
-:::step{why="Follow the arrows out of 2, not out of the start."}
+:::step{why="The first argument of δ̂ is the state where the run begins, and here it is 2."}
 2 →(1) 2 →(0) 1 →(1) 0
 :::
 
@@ -120,7 +120,7 @@ Where does this machine stop on $(ab)^{101}$?
 :::machine{#fig-big-arrow spec="toc-02-ex-big-arrow" depth="quick"}
 :::
 
-:::step{why="Run the block once from the start, then from where it lands."}
+:::step{why="A block takes each state to one fixed state, however often it is read."}
 On `ab`: q0 goes to **q2**, and q2 goes back to **q0**.
 :::
 
@@ -218,7 +218,7 @@ Which strings does this machine accept?
 :::machine{#fig-unreachable spec="toc-02-ex-unreachable" depth="quick"}
 :::
 
-:::step{why="Before reading a picture, check that each accepting state can be reached from the start."}
+:::step{why="A state accepts something only if some string leads to it from the start."}
 From A the arrows lead to A and B. From B they lead to A and B. **No arrow enters C from outside.**
 :::
 
@@ -343,7 +343,7 @@ How many strings of length 3 over $\{a, b, c\}$ never contain `aa`?
 With $x$ (does not end in a) and $y$ (ends in one a): new $x = 2(x + y)$, new $y = x$.
 :::
 
-:::step{why="Start with one empty string."}
+:::step{why="Length 0 has one string, ε, and it does not end in a. That gives (1, 0)."}
 $(1,0) \to (2,1) \to (6,2) \to (16,6)$
 :::
 
@@ -459,7 +459,7 @@ $4 \cdot 4 \cdot 2 = 32$ machines.
 States A, B, C. A is the start and only C accepts. The arrow from A on 0 already goes to B. How many complete DFAs
 accept `01`?
 
-:::step{why="Walk the string. Each arrow it uses is fixed, not free."}
+:::step{why="The string 01 uses these two arrows and has to end in C, the only accepting state."}
 A on 0 is given. Then B on 1 **must** go to C.
 :::
 
@@ -494,11 +494,11 @@ of states the two machines can reach together, shortest string first.
 ::::example{#ex-compare level="gate" title="Equal, subset or neither?" depth="quick"}
 $D_1$ accepts strings that end with `01`. $D_2$ accepts strings that contain `01`.
 
-:::step{why="Subset: look for a string in the first language and not in the second."}
+:::step{why="A subset fails only if some string is in the first language and not in the second."}
 Ending with `01` means containing `01`. So no such string exists, and $L(D_1) \subseteq L(D_2)$.
 :::
 
-:::step{why="Equal: look for a string in the second language and not in the first."}
+:::step{why="The languages are equal only if the second has no string that the first lacks."}
 `010` contains `01` but does not end with it.
 :::
 
@@ -534,11 +534,11 @@ Every string ends in the **same place** in both machines, and exactly one of the
 ::::example{#ex-compare-neither view="row" level="medium" title="One witness is not enough" adds="“neither is a subset” needs two witnesses, one for each direction" depth="quick"}
 $D_1$ accepts strings with an even number of a's. $D_2$ accepts strings of even length. Is one a subset of the other?
 
-:::step{why="First direction: in D₁ and not in D₂."}
+:::step{why="One string that D₁ accepts and D₂ rejects shows that the first is not a subset of the second."}
 `b` has no a's, which is even, but its length is 1.
 :::
 
-:::step{why="Second direction: in D₂ and not in D₁."}
+:::step{why="One string that D₂ accepts and D₁ rejects rules out the other direction."}
 `ab` has length 2, but one a.
 :::
 
@@ -554,7 +554,7 @@ $D_1$ accepts strings with an even number of a's. $D_2$ accepts strings of even 
 A ring of four states accepts at 0 and 2. A ring of two accepts at 0. Every symbol moves one step in both. Are the
 languages equal?
 
-:::step{why="Follow both at once until no new pair appears."}
+:::step{why="Both machines read the same string, so only pairs reached together can matter."}
 $(0,0) \to (1,1) \to (2,0) \to (3,1) \to (0,0)$. Only four pairs.
 :::
 
