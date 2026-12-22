@@ -5,7 +5,8 @@ const pack: LangPack = {
   lang: 'rust',
   animations: {
     'pl-fn-value': prog`
-fn twice(f: fn(i32) -> i32, x: i32) -> i32 { // @call
+fn twice(f: fn(i32) -> i32,      // @call
+         x: i32) -> i32 {
     let once = f(x);             // @run1
     f(once)                      // @run2
 }
@@ -18,10 +19,12 @@ for &x in xs {
     if test(x) { count += 1; }   // @test
 }
 // in main
-let odd = count_if(&xs, |k| k % 2 != 0); // @start
+let odd = count_if(&xs,          // @start
+    |k| k % 2 != 0);
 println!("{odd}");               // @done`,
     'pl-fn-closure': prog`
-fn make_counter(mut count: i32) -> impl FnMut() -> i32 { // @make
+fn make_counter(mut count: i32)  // @make
+    -> impl FnMut() -> i32 {
     move || {                    // @back
         count += 1;
         count
@@ -238,6 +241,7 @@ fn main() {
 }
 `,
       kind: 'compile',
+      line: 10,
       shows: 'error[E0308]: mismatched types',
       match: 'mismatched types',
       why: 'The brackets call the function on the spot. What goes over is the number 7, and a number cannot be called.',
@@ -264,6 +268,7 @@ fn main() {
 }
 `,
       kind: 'compile',
+      line: 2,
       shows: 'error[E0308]: mismatched types',
       match: 'mismatched types',
       why: 'The semicolon throws the value away. Without it the last line is what goes back.',
@@ -292,6 +297,7 @@ fn main() {
 }
 `,
       kind: 'compile',
+      line: 3,
       shows: `error[E0373]: closure may outlive the current function, but it borrows ${BT}count${BT}, which is owned by the current function`,
       match: 'closure may outlive the current function',
       why: 'count ends with make_counter, and the closure would only borrow it. move takes it along.',
@@ -315,53 +321,59 @@ fn main() {
     binding: {
       code: prog`
 fn main() {
-    let mut n = 10;
-    let show = || n;
-    n = 20;
-    println!("{}", show());
-    println!("{n}");
+    let mut shows = Vec::new();
+    for k in 0..3 {
+        shows.push(|| k);
+    }
+    for show in &shows {
+        println!("{}", show());
+    }
 }
 `,
       kind: 'compile',
-      shows: `error[E0506]: cannot assign to ${BT}n${BT} because it is borrowed`,
-      match: 'because it is borrowed',
-      why: 'show borrows n, so n must hold still while show is in use. With move it has its own copy.',
+      line: 4,
+      shows: `error[E0597]: ${BT}k${BT} does not live long enough`,
+      match: 'does not live long enough',
+      why: 'Every closure only borrows k, and k is gone after its round. move gives each its own copy.',
       fix: prog`
 fn main() {
-    let mut n = 10;
-    let show = move || n;
-    n = 20;
-    println!("{}", show());
-    println!("{n}");
+    let mut shows = Vec::new();
+    for k in 0..3 {
+        shows.push(move || k);
+    }
+    for show in &shows {
+        println!("{}", show());
+    }
 }
 `,
-      out: '10\n20\n',
+      out: '0\n1\n2\n',
     },
     higher: {
       code: prog`
 fn main() {
-    let xs = [1, 2, 3, 4];
+    let xs = [1, 2, 4, 6, 8];
     println!("{}", xs.iter().filter(|x| x % 2 == 0).count());
 }
 `,
       kind: 'compile',
-      shows: `error[E0369]: cannot calculate the remainder of ${BT}&&i32${BT} divided by ${BT}{integer}${BT}`,
+      line: 3,
+      shows: `error[E0369]: cannot calculate the remainder of ${BT}&&{integer}${BT} divided by ${BT}{integer}${BT}`,
       match: 'cannot calculate the remainder of',
       why: 'iter() lends the items, and filter lends once more. Two & in the pattern give the number.',
       fix: prog`
 fn main() {
-    let xs = [1, 2, 3, 4];
+    let xs = [1, 2, 4, 6, 8];
     println!("{}", xs.iter().filter(|&&x| x % 2 == 0).count());
 }
 `,
-      out: '2\n',
+      out: '4\n',
     },
   },
   arrange: {
     adder: {
       lines: [
         'fn make_adder(n: i32) -> impl Fn(i32) -> i32 {',
-        '    {{move |x|||x||move || x}} x + n',
+        '    move |x| {{x + n|n|x}}',
         '}',
         'fn main() {',
         '    let add5 = make_adder(5);',
@@ -374,18 +386,11 @@ fn main() {
       before: prog`
 fn main() {
 `,
-      lines: [
-        '    let out: Vec<String> = [1, 2, 3, 4].iter()',
-        '        .filter(|x| {{*x % 2 != 0|*x % 2 == 0|**x > 2}})',
-        '        .map(|x| x * 10)',
-        '        .map(|x| x.to_string())',
-        '        .collect();',
-        '    println!("{}", out.join(" "));',
-      ],
+      lines: ['    [1, 2, 3, 4].iter()', '        .filter(|x| {{*x % 2 != 0|*x % 2 == 0|**x > 2}})', '        .map(|x| x * 10)', '        .for_each(|x| println!("{x}"));'],
       after: prog`
 }
 `,
-      out: '10 30\n',
+      out: '10\n30\n',
     },
   },
   makes: {
@@ -409,6 +414,7 @@ fn main() {
     println!("{}", apply_times(add_three, nums[0], nums[1]));
 }
 `,
+      idiom: '`impl Fn(i32) -> i32` as the type would also take closures.',
     },
     big: {
       starter: prog`
@@ -419,6 +425,7 @@ fn main() {
     println!("{}", xs.iter().filter(|&&k| k > 0).count());
 }
 `,
+      idiom: '`filter(…).count()` is the usual way. The `&&k` takes the two borrows off.',
     },
     running: {
       starter: prog`
@@ -436,6 +443,7 @@ fn main() {
     }
 }
 `,
+      idiom: '`move` with `FnMut` is the usual pair for closures that keep a state.',
     },
     table: {
       starter: prog`
@@ -456,6 +464,7 @@ fn main() {
     }
 }
 `,
+      idiom: '`(1..=3).map(|k| move |n| n * k)` builds them without a loop.',
     },
     evens: {
       starter: prog`
@@ -470,6 +479,7 @@ fn main() {
     println!("{total}");
 }
 `,
+      idiom: 'Chains like this one compile to the same machine code as a loop.',
     },
   },
   questions: {

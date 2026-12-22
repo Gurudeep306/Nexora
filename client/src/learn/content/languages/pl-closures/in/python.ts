@@ -18,7 +18,8 @@ def count_if(xs, test):
         if test(x): count += 1   # @test
     return count
 
-odd = count_if(xs, lambda k: k % 2 != 0) # @start
+odd = count_if(xs,               # @start
+    lambda k: k % 2 != 0)
 print(odd)                       # @done`,
     'pl-fn-closure': prog`
 def make_counter(count):         # @make
@@ -40,7 +41,7 @@ def show():                      # @make
 n = later                        # @change
 print(show())                    # @done`,
     'pl-fn-pipeline': prog`
-even = [x for x in xs if x % 2 == 0] # @start,filter
+even = [x for x in xs if x%2 == 0] # @start,filter
 squares = [x * x for x in even]  # @map
 total = sum(squares)             # @reduce
 print(total)                     # @done`,
@@ -223,6 +224,7 @@ def twice(f, x):
 print(twice(add_three(4), 4))
 `,
       kind: 'runtime',
+      line: 9,
       shows: 'TypeError: \'int\' object is not callable',
       match: '\'int\' object is not callable',
       why: 'The brackets call the function on the spot. What goes over is the number 7, and a number cannot be called.',
@@ -245,6 +247,7 @@ twice = lambda k: return k * 2
 print(twice(4))
 `,
       kind: 'compile',
+      line: 1,
       shows: 'SyntaxError: invalid syntax',
       match: 'invalid syntax',
       why: 'A lambda is one expression, and its value goes back by itself. return is not allowed in it.',
@@ -271,6 +274,7 @@ print(a())
 print(a())
 `,
       kind: 'runtime',
+      line: 5,
       shows: 'UnboundLocalError: cannot access local variable \'count\' where it is not associated with a value',
       match: 'cannot access local variable \'count\'',
       why: 'count += 1 makes count a variable of next_value. nonlocal says: the one outside.',
@@ -301,6 +305,7 @@ for show in shows:
     print(show())
 `,
       kind: 'wrong',
+      line: 3,
       shows: '2\n2\n2\n',
       why: 'All three share one k, and after the loop it is 2. k=k keeps the value of this round.',
       fix: prog`
@@ -316,22 +321,21 @@ for show in shows:
       code: prog`
 from functools import reduce
 
-xs = [1, 3, 5]
-even = [x for x in xs if x % 2 == 0]
-print(reduce(lambda a, b: a + b, even))
+words = ["ab", "cd"]
+print(reduce(lambda n, word: n + len(word), words))
 `,
       kind: 'runtime',
-      shows: 'TypeError: reduce() of empty iterable with no initial value',
-      match: 'reduce() of empty iterable',
-      why: 'No number got through, and reduce has nothing to start from. Give it a start value.',
+      line: 4,
+      shows: 'TypeError: can only concatenate str (not "int") to str',
+      match: 'can only concatenate str',
+      why: 'Without a start value reduce starts with the first item, "ab", and tries "ab" + 2. Start from 0.',
       fix: prog`
 from functools import reduce
 
-xs = [1, 3, 5]
-even = [x for x in xs if x % 2 == 0]
-print(reduce(lambda a, b: a + b, even, 0))
+words = ["ab", "cd"]
+print(reduce(lambda n, word: n + len(word), words, 0))
 `,
-      out: '0\n',
+      out: '4\n',
     },
   },
   arrange: {
@@ -345,13 +349,8 @@ print(reduce(lambda a, b: a + b, even, 0))
       out: '15\n',
     },
     pipe: {
-      lines: [
-        'xs = [1, 2, 3, 4]',
-        'odd = [x for x in xs if {{x % 2 != 0|x % 2 == 0|x > 2}}]',
-        'out = [x * 10 for x in odd]',
-        'print(*out)',
-      ],
-      out: '10 30\n',
+      lines: ['xs = [1, 2, 3, 4]', 'odd = [x for x in xs if {{x % 2 != 0|x % 2 == 0|x > 2}}]', 'for x in odd:', '    print(x * 10)'],
+      out: '10\n30\n',
     },
   },
   makes: {
@@ -370,6 +369,7 @@ def apply_times(f, n, x):
 n, x = map(int, input().split())
 print(apply_times(add_three, n, x))
 `,
+      idiom: '`for _ in range(n)`: the underscore says that nobody uses the number.',
     },
     big: {
       starter: prog`
@@ -384,6 +384,7 @@ def count_if(xs, test):
 xs = [int(word) for word in input().split()]
 print(count_if(xs, lambda k: k > 0))
 `,
+      idiom: 'Most would write `sum(k > 10 for k in xs)`: True counts as 1.',
     },
     running: {
       starter: prog`
@@ -400,6 +401,7 @@ add = make_total()
 for word in input().split():
     print(add(int(word)))
 `,
+      idiom: 'The library has it ready: `itertools.accumulate(xs)`.',
     },
     table: {
       starter: prog`
@@ -410,6 +412,7 @@ for k in range(1, 4):
 for times in all_times:
     print(times(x))
 `,
+      idiom: '`functools.partial(operator.mul, k)` does it without the default trick.',
     },
     evens: {
       starter: prog`
@@ -417,6 +420,7 @@ xs = [int(word) for word in input().split()]
 squares = [x * x for x in xs]
 print(sum(squares))
 `,
+      idiom: 'In one line: `sum(x * x for x in xs if x % 2 == 0)`.',
     },
   },
   questions: {

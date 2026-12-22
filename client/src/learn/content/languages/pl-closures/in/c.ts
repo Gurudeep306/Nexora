@@ -13,29 +13,34 @@ int twice(int (*f)(int), int x) { // @call
 int y = twice(add_step, x);      // @start
 printf("%d\n", y);               // @done`,
     'pl-fn-lambda': prog`
-int is_odd(int k) { return k % 2 != 0; }
+int is_odd(int k) {
+    return k % 2 != 0;
+}
 
 for (int i = 0; i < n; i++)
     if (test(xs[i])) count++;    // @test
 
 // in main
-int n_odd = count_if(xs, n, is_odd); // @start
-printf("%d\n", n_odd);           // @done`,
+int odd = count_if(xs, n, is_odd); // @start
+printf("%d\n", odd);             // @done`,
     'pl-fn-closure': prog`
-struct counter { int count; };
-struct counter make_counter(int start) {
-    struct counter c = {start};  // @make
+counter make_counter(int start) {
+    counter c = {start};  // @make
     return c;                    // @back
 }
-int next(struct counter *c) { return ++c->count; }
+int next(counter *c) {
+    return ++c->count;
+}
 // in main
 next(&a);                        // @call1
 next(&a);                        // @call2
-struct counter b = make_counter(start); // @second
+counter b = make_counter(start); // @second
 next(&b);                        // @call3,done`,
     'pl-fn-binding': prog`
 struct note { int n; };
-int show(struct note s) { return s.n; } // @call
+int show(struct note s) {
+    return s.n;                  // @call
+}
 // in main
 int n = first;                   // @start
 struct note s = {n};             // @make
@@ -264,67 +269,63 @@ int main(void) {
       code: prog`
 #include <stdio.h>
 
-int square(int n) { return n * n; }
+int add_three(int n) { return n + 3; }
 
 int main(void) {
-    int *f(int) = square;
-    printf("%d\n", f(4));
+    int *f(int) = add_three;
+    printf("%d\n", f(7));
     return 0;
 }
 `,
       kind: 'compile',
-      shows: 'error: function \'f\' is initialized like a variable',
+      line: 6,
+      shows: 'error: function ‘f’ is initialized like a variable',
       match: 'is initialized like a variable',
       why: 'Without brackets around *f this declares a function that hands back a pointer. int (*f)(int) is a pointer to a function.',
       fix: prog`
 #include <stdio.h>
 
-int square(int n) { return n * n; }
+int add_three(int n) { return n + 3; }
 
 int main(void) {
-    int (*f)(int) = square;
-    printf("%d\n", f(4));
+    int (*f)(int) = add_three;
+    printf("%d\n", f(7));
     return 0;
 }
 `,
-      out: '16\n',
+      out: '10\n',
     },
     lambdas: {
       code: prog`
 #include <stdio.h>
-#include <stdlib.h>
 
-int by_size(const void *a, const void *b) {
-    return *(const int *)a - *(const int *)b;
-}
+int doubled(int k) { return k * 2; }
+
+int apply(int (*f)(int), int x) { return f(x); }
 
 int main(void) {
-    int xs[] = {3, 1, 2};
-    qsort(xs, 3, sizeof xs[0], by_size());
-    printf("%d %d %d\n", xs[0], xs[1], xs[2]);
+    printf("%d\n", apply(doubled(), 4));
     return 0;
 }
 `,
       kind: 'compile',
-      shows: 'error: too few arguments to function \'by_size\'',
+      line: 8,
+      shows: 'error: too few arguments to function ‘doubled’',
       match: 'too few arguments to function',
-      why: 'by_size() calls it here and now, without its two numbers. qsort wants the function itself.',
+      why: 'doubled() calls it here and now, without its number. apply wants the function itself.',
       fix: prog`
 #include <stdio.h>
-#include <stdlib.h>
 
-int by_size(const void *a, const void *b) {
-    return *(const int *)a - *(const int *)b;
-}
+int doubled(int k) { return k * 2; }
+
+int apply(int (*f)(int), int x) { return f(x); }
 
 int main(void) {
-    int xs[] = {3, 1, 2};
-    qsort(xs, 3, sizeof xs[0], by_size);
-    printf("%d %d %d\n", xs[0], xs[1], xs[2]);
+    printf("%d\n", apply(doubled, 4));
     return 0;
 }
 `,
-      out: '1 2 3\n',
+      out: '8\n',
     },
     capture: {
       code: prog`
@@ -344,6 +345,7 @@ int main(void) {
 }
 `,
       kind: 'wrong',
+      line: [5, 6],
       shows: '1\n1\n',
       why: 'next got a copy of the struct and counted in the copy. Hand over its address.',
       fix: prog`
@@ -381,6 +383,7 @@ int main(void) {
 }
 `,
       kind: 'wrong',
+      line: 7,
       shows: '3\n3\n3\n',
       why: 'All three hold the address of one k, and at the end it is 3. Store the number.',
       fix: prog`
@@ -405,9 +408,9 @@ int main(void) {
 #include <stdio.h>
 
 int main(void) {
-    int xs[] = {2, 3, 4};
+    int xs[] = {2, 2};
     int product = 0;
-    for (int i = 0; i < 3; i++) {
+    for (int i = 0; i < 2; i++) {
         product *= xs[i];
     }
     printf("%d\n", product);
@@ -415,22 +418,23 @@ int main(void) {
 }
 `,
       kind: 'wrong',
+      line: 5,
       shows: '0\n',
       why: 'Anything times 0 is 0. A product starts at 1, a sum at 0.',
       fix: prog`
 #include <stdio.h>
 
 int main(void) {
-    int xs[] = {2, 3, 4};
+    int xs[] = {2, 2};
     int product = 1;
-    for (int i = 0; i < 3; i++) {
+    for (int i = 0; i < 2; i++) {
         product *= xs[i];
     }
     printf("%d\n", product);
     return 0;
 }
 `,
-      out: '24\n',
+      out: '4\n',
     },
   },
   arrange: {
@@ -453,6 +457,7 @@ struct adder { int n; };
 }
 `,
       out: '15\n',
+      free: [[3, 4]],
     },
     pipe: {
       before: prog`
@@ -461,19 +466,10 @@ struct adder { int n; };
 int main(void) {
     int xs[] = {1, 2, 3, 4};
 `,
-      lines: [
-        '    for (int i = 0; i < 4; i++) {',
-        '        if (xs[i] {{% 2 == 0|% 2 != 0|> 2}}) continue;',
-        '        int out = xs[i] * 10;',
-        '        printf("%d ", out);',
-        '    }',
-      ],
-      after: prog`
-    printf("\n");
-    return 0;
-}
-`,
-      out: '10 30\n',
+      lines: ['    for (int i = 0; i < 4; i++) {', '        if (xs[i] {{% 2 == 0|% 2 != 0|> 2}}) continue;', '        int out = xs[i] * 10;', '        printf("%d\\n", out);', '    }'],
+      after: '    return 0;\n}',
+      out: '10\n30\n',
+      free: [[1, 2]],
     },
   },
   makes: {
@@ -495,6 +491,7 @@ int main(void) {
     return 0;
 }
 `,
+      idiom: 'A `typedef int step(int);` makes such parameters easier to read: `step *f`.',
     },
     big: {
       starter: prog`
@@ -517,6 +514,7 @@ int main(void) {
     return 0;
 }
 `,
+      idiom: 'A name that says it all: `is_big` reads better than a comment.',
     },
     running: {
       starter: prog`
@@ -538,6 +536,7 @@ int main(void) {
     return 0;
 }
 `,
+      idiom: 'A struct and its functions, passed by address, is how C keeps state without globals.',
     },
     table: {
       starter: prog`
@@ -556,6 +555,7 @@ int main(void) {
     return 0;
 }
 `,
+      idiom: 'A struct literal says the same in one line: `all[k - 1] = (struct times){k};`',
     },
     evens: {
       starter: prog`
@@ -570,6 +570,7 @@ int main(void) {
     return 0;
 }
 `,
+      idiom: 'One loop with an `if` is the C way, and it is fast.',
     },
   },
   questions: {

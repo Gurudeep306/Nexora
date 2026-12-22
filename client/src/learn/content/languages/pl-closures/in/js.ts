@@ -18,7 +18,8 @@ function countIf(xs, test) {
     if (test(x)) count++;        // @test
   return count;
 }
-const odd = countIf(xs, (k) => k % 2 !== 0); // @start
+const odd = countIf(xs,          // @start
+  (k) => k % 2 !== 0);
 console.log(odd);                // @done`,
     'pl-fn-closure': prog`
 function makeCounter(count) {    // @make
@@ -214,6 +215,7 @@ function twice(f, x) {
 console.log(twice(addThree(4), 4));
 `,
       kind: 'runtime',
+      line: 9,
       shows: 'TypeError: f is not a function',
       match: 'f is not a function',
       why: 'The brackets call the function on the spot. What goes over is the number 7, and a number cannot be called.',
@@ -232,17 +234,18 @@ console.log(twice(addThree, 4));
     },
     lambdas: {
       code: prog`
-const out = [1, 2, 3].map((k) => { k * 2; });
-console.log(out);
+const twice = (k) => { k * 2; };
+console.log(twice(4));
 `,
       kind: 'wrong',
-      shows: '[ undefined, undefined, undefined ]\n',
-      why: 'Inside braces a value is only handed back with return. Without it every call gives undefined.',
+      line: 1,
+      shows: 'undefined\n',
+      why: 'Inside braces a value is only handed back with return. Without it the call gives undefined.',
       fix: prog`
-const out = [1, 2, 3].map((k) => k * 2);
-console.log(out);
+const twice = (k) => { return k * 2; };
+console.log(twice(4));
 `,
-      out: '[ 2, 4, 6 ]\n',
+      out: '8\n',
     },
     capture: {
       code: prog`
@@ -255,6 +258,7 @@ console.log(makeCounter()());
 console.log(makeCounter()());
 `,
       kind: 'wrong',
+      line: [6, 7],
       shows: '1\n1\n',
       why: 'makeCounter() makes a new counter, with a new count, every time. Make one, and call that.',
       fix: prog`
@@ -280,6 +284,7 @@ for (const show of shows) {
 }
 `,
       kind: 'wrong',
+      line: 2,
       shows: '3\n3\n3\n',
       why: 'var makes one k for the whole loop, and at the end it is 3. let makes a new one each round.',
       fix: prog`
@@ -295,18 +300,18 @@ for (const show of shows) {
     },
     higher: {
       code: prog`
-const even = [1, 3, 5].filter((x) => x % 2 === 0);
-console.log(even.reduce((a, b) => a + b));
+const words = ["ab", "cd"];
+console.log(words.reduce((n, word) => n + word.length));
 `,
-      kind: 'runtime',
-      shows: 'TypeError: Reduce of empty array with no initial value',
-      match: 'Reduce of empty array',
-      why: 'No number got through, and reduce has nothing to start from. Give it a start value.',
+      kind: 'wrong',
+      line: 2,
+      shows: 'ab2\n',
+      why: 'Without a start value reduce starts with the first item, "ab", and "ab" + 2 is "ab2". Start from 0.',
       fix: prog`
-const even = [1, 3, 5].filter((x) => x % 2 === 0);
-console.log(even.reduce((a, b) => a + b, 0));
+const words = ["ab", "cd"];
+console.log(words.reduce((n, word) => n + word.length, 0));
 `,
-      out: '0\n',
+      out: '4\n',
     },
   },
   arrange: {
@@ -321,14 +326,8 @@ console.log(even.reduce((a, b) => a + b, 0));
       out: '15\n',
     },
     pipe: {
-      lines: [
-        'const out = [1, 2, 3, 4]',
-        '  .filter((x) => {{x % 2 !== 0|x % 2 === 0|x > 2}})',
-        '  .map((x) => x * 10)',
-        '  .join(" ");',
-        'console.log(out);',
-      ],
-      out: '10 30\n',
+      lines: ['[1, 2, 3, 4]', '  .filter((x) => {{x % 2 !== 0|x % 2 === 0|x > 2}})', '  .map((x) => x * 10)', '  .forEach((x) => console.log(x));'],
+      out: '10\n30\n',
     },
   },
   makes: {
@@ -346,12 +345,14 @@ function applyTimes(f, n, x) {
 const [n, x] = require("fs").readFileSync(0, "utf8").trim().split(" ").map(Number);
 console.log(applyTimes(addThree, n, x));
 `,
+      idiom: 'Most would write the small function in place: `applyTimes((n) => n + 3, 2, 4)`.',
     },
     big: {
       starter: prog`
 const xs = require("fs").readFileSync(0, "utf8").trim().split(" ").map(Number);
 console.log(xs.filter((k) => k > 0).length);
 `,
+      idiom: '`filter(…).length` is the usual way to count.',
     },
     running: {
       starter: prog`
@@ -365,6 +366,7 @@ for (const word of require("fs").readFileSync(0, "utf8").trim().split(" ")) {
   console.log(add(Number(word)));
 }
 `,
+      idiom: 'Arrow functions over a `let` are everyday JavaScript. `const add` keeps the name fixed.',
     },
     table: {
       starter: prog`
@@ -378,6 +380,7 @@ for (const times of all) {
   console.log(times(x));
 }
 `,
+      idiom: 'Always `let` in the `for` line. `var` has no place in new code.',
     },
     evens: {
       starter: prog`
@@ -387,6 +390,7 @@ const total = require("fs").readFileSync(0, "utf8").trim().split(" ")
   .reduce((a, b) => a + b, 0);
 console.log(total);
 `,
+      idiom: '`filter`, then `map`, then `reduce`: one step a line, so it reads like a list.',
     },
   },
   questions: {
@@ -408,7 +412,7 @@ function makeAdder(n) {
 const a = makeAdder(7);
 const b = makeAdder(1);
 console.log(a(10) + b(10));` },
-    'cl-lam-js': { answer: 1, explain: 'With braces you must write return. Without it every call gives undefined.' },
+    'cl-lam-js': { answer: 0, explain: 'Yes, as long as there are no braces. With braces you must write return.' },
     'cl-bind-js': { answer: 1 },
     'cl-hof-lazy': { answer: 1, explain: 'map on an array runs at once and builds a new array. Nobody has to ask for it.' },
   },

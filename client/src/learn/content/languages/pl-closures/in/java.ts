@@ -5,7 +5,8 @@ const pack: LangPack = {
   lang: 'java',
   animations: {
     'pl-fn-value': prog`
-static int twice(IntUnaryOperator f, int x) { // @call
+static int twice(                // @call
+    IntUnaryOperator f, int x) {
     int once = f.applyAsInt(x);  // @run1
     return f.applyAsInt(once);   // @run2
 }
@@ -18,17 +19,19 @@ for (int x : xs)
     if (test.test(x)) count++;   // @test
 
 // in main
-int odd = countIf(xs, k -> k % 2 != 0); // @start
+int odd = countIf(xs,            // @start
+    k -> k % 2 != 0);
 System.out.println(odd);         // @done`,
     'pl-fn-closure': prog`
-static IntSupplier makeCounter(int start) {
+static IntSupplier makeCounter(
+        int start) {
     int[] count = {start};       // @make
     return () -> ++count[0];     // @back
 }
 // in main
 a.getAsInt();                    // @call1
 a.getAsInt();                    // @call2
-IntSupplier b = makeCounter(start); // @second
+var b = makeCounter(start); // @second
 b.getAsInt();                    // @call3,done`,
     'pl-fn-binding': prog`
 int n = first;                   // @start
@@ -254,6 +257,7 @@ public class Main {
 }
 `,
       kind: 'compile',
+      line: 11,
       shows: 'error: incompatible types: int cannot be converted to IntUnaryOperator',
       match: 'int cannot be converted to IntUnaryOperator',
       why: 'The brackets call the function on the spot. What goes over is the number 7, and a number cannot be called.',
@@ -286,6 +290,7 @@ public class Main {
 }
 `,
       kind: 'compile',
+      line: 5,
       shows: 'error: incompatible types: bad return type in lambda expression',
       match: 'incompatible types',
       why: 'With braces the body needs return and a semicolon. Without braces the value goes back by itself.',
@@ -319,6 +324,7 @@ public class Main {
 }
 `,
       kind: 'compile',
+      line: [6, 5],
       shows: 'error: local variables referenced from a lambda expression must be final or effectively final',
       match: 'must be final or effectively final',
       why: 'Java copies the number, so it must never change. An array of one can change inside.',
@@ -359,6 +365,7 @@ public class Main {
 }
 `,
       kind: 'compile',
+      line: 9,
       shows: 'error: local variables referenced from a lambda expression must be final or effectively final',
       match: 'must be final or effectively final',
       why: 'k changes every round, and Java copies only what never changes. A new variable per round does it.',
@@ -388,13 +395,15 @@ import java.util.stream.IntStream;
 
 public class Main {
     public static void main(String[] args) {
-        IntStream xs = IntStream.of(2, 3, 4);
-        System.out.println(xs.count());
-        System.out.println(xs.sum());
+        IntStream xs = IntStream.of(1, 3);
+        if (xs.count() > 0) {
+            System.out.println(xs.sum());
+        }
     }
 }
 `,
       kind: 'runtime',
+      line: [7, 5],
       shows: 'java.lang.IllegalStateException: stream has already been operated upon or closed',
       match: 'stream has already been operated upon',
       why: 'A stream runs once. Keep the list, and ask it for a new stream each time.',
@@ -403,13 +412,14 @@ import java.util.stream.IntStream;
 
 public class Main {
     public static void main(String[] args) {
-        int[] xs = {2, 3, 4};
-        System.out.println(IntStream.of(xs).count());
-        System.out.println(IntStream.of(xs).sum());
+        int[] xs = {1, 3};
+        if (IntStream.of(xs).count() > 0) {
+            System.out.println(IntStream.of(xs).sum());
+        }
     }
 }
 `,
-      out: '3\n9\n',
+      out: '4\n',
     },
   },
   arrange: {
@@ -440,18 +450,12 @@ import java.util.stream.IntStream;
 public class Main {
     public static void main(String[] args) {
 `,
-      lines: [
-        '        IntStream.of(1, 2, 3, 4)',
-        '            .filter(x -> {{x % 2 != 0|x % 2 == 0|x > 2}})',
-        '            .map(x -> x * 10)',
-        '            .forEach(x -> System.out.print(x + " "));',
-        '        System.out.println();',
-      ],
+      lines: ['        IntStream.of(1, 2, 3, 4)', '            .filter(x -> {{x % 2 != 0|x % 2 == 0|x > 2}})', '            .map(x -> x * 10)', '            .forEach(x -> System.out.println(x));'],
       after: prog`
     }
 }
 `,
-      out: '10 30\n',
+      out: '10\n30\n',
     },
   },
   makes: {
@@ -474,6 +478,7 @@ public class Main {
     }
 }
 `,
+      idiom: 'Method references like `Main::addThree` are common wherever a method already does the job.',
     },
     big: {
       starter: prog`
@@ -489,6 +494,7 @@ public class Main {
     }
 }
 `,
+      idiom: '`in.tokens().mapToInt(Integer::parseInt)` gives a stream of plain ints.',
     },
     running: {
       starter: prog`
@@ -508,6 +514,7 @@ public class Main {
     }
 }
 `,
+      idiom: 'An array of one works. `AtomicInteger` or a small class says more clearly what you mean.',
     },
     table: {
       starter: prog`
@@ -529,6 +536,7 @@ public class Main {
     }
 }
 `,
+      idiom: 'A `for (int k : ks)` or a stream gives a new variable every round, with no copy needed.',
     },
     evens: {
       starter: prog`
@@ -544,6 +552,7 @@ public class Main {
     }
 }
 `,
+      idiom: '`mapToInt(Integer::parseInt)` gives an `IntStream`, and that one has `sum()`.',
     },
   },
   questions: {

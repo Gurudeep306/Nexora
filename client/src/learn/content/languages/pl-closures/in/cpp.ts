@@ -19,7 +19,7 @@ for (int x : xs)
 
 // in main
 int odd = count_if(xs,           // @start
-    [](int k) { return k % 2 != 0; });
+    [](int k) { return k % 2; });
 std::cout << odd;                // @done`,
     'pl-fn-closure': prog`
 auto make_counter(int count) {   // @make
@@ -40,11 +40,9 @@ auto show = [n]() {              // @make
 n = later;                       // @change
 std::cout << show();             // @done`,
     'pl-fn-pipeline': prog`
-auto even = [](int x) { return x % 2 == 0; }; // @start
-auto square = [](int x) { return x * x; };
-auto squares = xs
-    | std::views::filter(even)   // @filter
-    | std::views::transform(square); // @map
+auto squares = xs                // @start
+    | views::filter(even)   // @filter
+    | views::transform(square); // @map
 int total = 0;
 for (int x : squares) total += x; // @reduce
 std::cout << total;              // @done`,
@@ -254,8 +252,9 @@ int main() {
 }
 `,
       kind: 'compile',
-      shows: 'error: could not convert',
-      match: '\'int\' to',
+      line: 9,
+      shows: 'error: could not convert ‘add_three(4)’ from ‘int’ to ‘std::function<int(int)>’',
+      match: 'could not convert',
       why: 'The brackets call the function on the spot. What goes over is the number 7, and a number cannot be called.',
       fix: prog`
 #include <functional>
@@ -282,6 +281,7 @@ int main() {
 }
 `,
       kind: 'compile',
+      line: 4,
       shows: 'error: void value not ignored as it ought to be',
       match: 'void value not ignored',
       why: 'Inside braces a value is only handed back with return.',
@@ -311,6 +311,7 @@ int main() {
 }
 `,
       kind: 'compile',
+      line: 4,
       shows: 'error: increment of read-only variable \'count\'',
       match: 'increment of read-only variable',
       why: 'What a lambda copied is read-only, unless you write mutable.',
@@ -331,29 +332,42 @@ int main() {
     },
     binding: {
       code: prog`
+#include <functional>
 #include <iostream>
+#include <vector>
 
 int main() {
-    int rate = 1;
-    auto price = [rate](int amount) { return amount * rate; };
-    rate = 2;
-    std::cout << price(100) << "\n";
+    std::vector<std::function<int()>> shows;
+    int k;
+    for (k = 0; k < 3; k++) {
+        shows.push_back([&k]() { return k; });
+    }
+    for (auto& show : shows) {
+        std::cout << show() << "\n";
+    }
 }
 `,
       kind: 'wrong',
-      shows: '100\n',
-      why: '[rate] kept the 1 from the start. [&rate] uses the variable itself.',
+      line: 9,
+      shows: '3\n3\n3\n',
+      why: 'All three use the one k outside, and at the end it is 3. [k] copies the number of this round.',
       fix: prog`
+#include <functional>
 #include <iostream>
+#include <vector>
 
 int main() {
-    int rate = 1;
-    auto price = [&rate](int amount) { return amount * rate; };
-    rate = 2;
-    std::cout << price(100) << "\n";
+    std::vector<std::function<int()>> shows;
+    int k;
+    for (k = 0; k < 3; k++) {
+        shows.push_back([k]() { return k; });
+    }
+    for (auto& show : shows) {
+        std::cout << show() << "\n";
+    }
 }
 `,
-      out: '200\n',
+      out: '0\n1\n2\n',
     },
     higher: {
       code: prog`
@@ -367,6 +381,7 @@ int main() {
 }
 `,
       kind: 'wrong',
+      line: 7,
       shows: '3\n',
       why: 'The start value 0 is an int, so every sum is cut to a whole number. Start with 0.0.',
       fix: prog`
@@ -397,6 +412,7 @@ int main() {
         '}',
       ],
       out: '15\n',
+      free: [[3, 4]],
     },
     pipe: {
       before: prog`
@@ -407,17 +423,9 @@ int main() {
 int main() {
     std::vector<int> xs = {1, 2, 3, 4};
 `,
-      lines: [
-        '    auto out = xs',
-        '        | std::views::filter([](int x) { return {{x % 2 != 0|x % 2 == 0|x > 2}}; })',
-        '        | std::views::transform([](int x) { return x * 10; });',
-        '    for (int x : out) std::cout << x << " ";',
-      ],
-      after: prog`
-    std::cout << "\n";
-}
-`,
-      out: '10 30\n',
+      lines: ['    auto out = xs', '        | std::views::filter([](int x) { return {{x % 2 != 0|x % 2 == 0|x > 2}}; })', '        | std::views::transform([](int x) { return x * 10; });', '    for (int x : out) std::cout << x << "\\n";'],
+      after: '}',
+      out: '10\n30\n',
     },
   },
   makes: {
@@ -438,6 +446,7 @@ int main() {
     std::cout << apply_times(add_three, n, x) << "\n";
 }
 `,
+      idiom: 'The library writes it as a template: `template <class F>` accepts any function, also a lambda.',
     },
     big: {
       starter: prog`
@@ -452,6 +461,7 @@ int main() {
     std::cout << std::count_if(xs.begin(), xs.end(), [](int k) { return k > 0; }) << "\n";
 }
 `,
+      idiom: '`std::count_if` is the library\'s own loop. Look for one in `<algorithm>` before you write yours.',
     },
     running: {
       starter: prog`
@@ -467,6 +477,7 @@ int main() {
     while (std::cin >> x) std::cout << add(x) << "\n";
 }
 `,
+      idiom: '`[sum = 0]` makes the variable right in the brackets. The library has `std::partial_sum`, too.',
     },
     table: {
       starter: prog`
@@ -482,6 +493,7 @@ int main() {
     for (auto& times : all) std::cout << times(x) << "\n";
 }
 `,
+      idiom: 'Name what you copy: `[k]` is safer than `[=]`, which takes whatever is used.',
     },
     evens: {
       starter: prog`
@@ -500,6 +512,7 @@ int main() {
     std::cout << total << "\n";
 }
 `,
+      idiom: '`std::views` does nothing until the loop asks. No list is built in between.',
     },
   },
   questions: {

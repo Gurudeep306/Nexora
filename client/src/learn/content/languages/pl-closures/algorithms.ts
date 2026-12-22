@@ -38,23 +38,24 @@ export const value: Algorithm = {
     return trace((t) => {
       const S = t.calls('calls', 'Call stack')
       S.push(home(lang), { x }).object('f', 'a function', [add])
-      t.step('start', `${add} is a function. It can be called, and it can be handed over like a number.`)
+      t.step('start', `${add} is a function. It can be handed over like a number.`)
       S.push('twice', { x }).ref('f', 'f').copy('x', 'x')
-      t.step('call', `Without brackets nothing runs. f now leads to ${add}.`)
+      t.step('call', `No brackets, so nothing runs yet. f is now ${add}.`)
       let v = x
       const go = (first: boolean) => {
         S.clear().push(add, { n: v })
         S.gives(v + step)
-        t.step(first ? 'run1' : 'run2', first ? `f(x), with brackets, does call it: ${v} + ${step} = ${v + step}.` : `And once more, with what came back: ${v} + ${step} = ${v + step}.`)
+        t.step(first ? 'run1' : 'run2', first ? `f(x) calls it: ${v} + ${step} = ${v + step}.` : `Once more, with what came back: ${v} + ${step} = ${v + step}.`)
         v += step
       }
       go(true)
       S.pop('once')
+      t.ask({ q: `Now f(${v}). What comes back?`, answer: String(v + step), wrong: [String(v), String(v + step * 2)] })
       go(false)
       S.passOn()
       S.pop()
       t.print(String(v))
-      t.step('done', `${v}. twice never knew what f does. It only called it.`)
+      t.step('done', `${v}. twice never knew what f does.`)
     })
   },
 }
@@ -63,29 +64,29 @@ export const value: Algorithm = {
 
 export const lambda: Algorithm = {
   id: 'pl-fn-lambda',
-  title: 'A small function as a test',
+  title: 'A small test',
   legend: { active: 'asked now', found: 'yes', removed: 'no' },
   inputs: [{ name: 'xs', label: 'the numbers', type: 'array', default: '3, 8, 5, 2', hint: 'One to five numbers' }],
   random: () => ({ xs: rarr(rint(3, 5), 1, 20).join(', ') }),
   code: {},
   run: (inp, lang = 'python') => {
     const xs = nums(inp.xs, [3, 8, 5, 2], 5)
-    const what = lang === 'c' ? 'is_odd' : 'the small function'
     return trace((t) => {
       const A = t.array('xs', xs, { label: 'xs' })
       const C = t.array('count', [0], { label: 'count', index: false })
-      t.step('start', lang === 'c' ? 'count_if gets the numbers and a function, is_odd, that says yes or no.' : 'count_if gets the numbers and a small function without a name. It says yes or no.')
+      t.step('start', lang === 'c' ? 'count_if gets the numbers and a function: is_odd.' : 'It gets the numbers and a small function without a name.')
       let n = 0
       xs.forEach((x, i) => {
         A.clear()
         const yes = Math.abs(x) % 2 === 1
+        if (i === xs.length - 1) t.ask({ q: `${x} is next. What is count then?`, answer: String(yes ? n + 1 : n), wrong: [String(yes ? n : n + 1), String(n + 2)] })
         A.role(i, yes ? 'active' : 'removed')
         if (yes) C.set(0, ++n)
-        t.step('test', yes ? `Is ${x} odd? Yes, says ${what}. count is ${n}.` : `Is ${x} odd? No. count stays ${n}.`)
+        t.step('test', yes ? `Is ${x} odd? Yes. count is ${n}.` : `Is ${x} odd? No. count stays ${n}.`)
       })
       A.clear()
       t.print(String(n))
-      t.step('done', `${n} of ${xs.length}. For another question you change only the small function.`)
+      t.step('done', `${n} of ${xs.length}. Another question needs only another small function.`)
     })
   },
 }
@@ -94,7 +95,7 @@ export const lambda: Algorithm = {
 
 export const closure: Algorithm = {
   id: 'pl-fn-closure',
-  title: 'A function with a backpack',
+  title: 'Two counters',
   legend: { active: 'changed now' },
   inputs: [{ name: 'start', label: 'count starts at', type: 'number', default: '0', min: 0, max: 90 }],
   random: () => ({ start: String(rint(0, 20)) }),
@@ -107,21 +108,22 @@ export const closure: Algorithm = {
       const S = t.calls('calls', 'Call stack')
       const pack = (name: 'a' | 'b') => (c ? `struct ${name}` : `carried by ${name}`)
       S.push(home(lang)).push(make, { count: from })
-      t.step('make', `${make} has a variable of its own: count is ${from}.`)
+      t.step('make', `${make} has its own variable: count is ${from}.`)
       S.pop().object('one', pack('a'), { count: from }).ref('a', 'one')
-      t.step('back', c ? 'The call is over. C hands back a struct, and count travels in it.' : 'The call is over, but count is not gone. The function that came back carries it along.')
+      t.step('back', c ? 'The call is over. count travels in the struct it gave back.' : 'The call is over, but count is not gone: a carries it.')
       const call = (name: 'a' | 'b', id: string, v: number, note: string, step: string) => {
         S.clear().push(c ? `next(&${name})` : `${name}()`).put(id, 0, v, 'active').gives(v, 'done')
         t.print(String(v))
         t.step(step, note)
         S.clear().pop()
       }
-      call('a', 'one', from + 1, `a adds 1 to the count it carries: ${from + 1}.`, 'call1')
-      call('a', 'one', from + 2, `The next call finds what the last one left: ${from + 2}.`, 'call2')
+      call('a', 'one', from + 1, `a adds 1 to its count: ${from + 1}.`, 'call1')
+      call('a', 'one', from + 2, `It finds what the last call left: ${from + 2}.`, 'call2')
       S.object('two', pack('b'), { count: from }).ref('b', 'two')
-      t.step('second', `A second counter comes with a count of its own: ${from}.`)
+      t.step('second', `A second counter has a count of its own: ${from}.`)
+      t.ask({ q: 'Now b runs. What does it give?', answer: String(from + 1), wrong: [String(from + 3), String(from)] })
       call('b', 'two', from + 1, `b counts for itself: ${from + 1}. a still has ${from + 2}.`, 'call3')
-      t.step('done', 'Two functions made by the same code, each with its own memory.')
+      t.step('done', 'Same code, two functions, two memories.')
     })
   },
 }
@@ -145,22 +147,23 @@ export const binding: Algorithm = {
     return trace((t) => {
       const S = t.calls('calls', 'Call stack')
       S.push(home(lang), { n })
-      t.step('start', `n is ${n}. show will be a function that hands back n.`)
+      t.step('start', `n is ${n}. show will be a function that gives n.`)
       if (shares) {
         S.refTo('show', 'n', 0)
-        t.step('make', 'show does not note the number. It remembers the variable n itself.')
+        t.step('make', 'show does not note the number. It keeps the variable n.')
       } else {
         S.object('pack', 'carried by show', { n }).ref('show', 'pack')
-        t.step('make', { c: 'C has no closures. The struct takes a copy of the number along.', cpp: '[n] puts a copy of the number into the backpack.', java: 'Java puts a copy into the backpack. So it only takes variables that never change.', rust: 'move puts a copy of the number into the backpack.' }[lang as string] ?? 'A copy goes into the backpack.')
+        t.step('make', { c: 'C has no closures. A struct takes a copy along.', cpp: '[n] puts a copy of the number into the backpack.', java: 'Java copies the value of a variable that never changes.', rust: 'move puts a copy of the number into the backpack.' }[lang as string] ?? 'A copy goes into the backpack.')
       }
       S.clear().set('n', m).role('n', 'active')
       t.step('change', `Now n becomes ${m}. ${shares ? 'There is only one n.' : 'The copy knows nothing of it.'}`)
       const out = shares ? m : n
+      t.ask({ q: 'show runs now. What does it give?', answer: String(out), wrong: [String(shares ? n : m), 'nothing'] })
       S.clear().push(lang === 'c' ? 'show(s)' : 'show()').gives(out)
       t.print(String(out))
       t.step('call', shares ? `show looks now, not then: ${out}.` : `show looks into its backpack: ${out}.`)
       S.pop().clear()
-      t.step('done', shares ? 'It remembers the variable, so later changes count.' : lang === 'cpp' ? 'Write [&n] instead, and it uses the variable itself.' : lang === 'rust' ? 'Without move it would borrow n, and n could not change while show is in use.' : 'It remembers the value from the moment it was made.')
+      t.step('done', shares ? 'It keeps the variable, so later changes count.' : lang === 'cpp' ? 'With [&n] it would use the variable itself.' : lang === 'rust' ? 'Without move it borrows n, and n could not change.' : 'It keeps the value from when it was made.')
     })
   },
 }
@@ -195,6 +198,7 @@ export const pipeline: Algorithm = {
       })
       A.clear()
       K.clear()
+      t.ask({ q: 'Which numbers go on from here?', answer: kept.join(', ') || 'none', wrong: [xs.join(', '), xs.filter((x) => x % 2 !== 0).join(', ') || 'none'] })
       const Q = t.array('squares', [], { label: 'map: squared' })
       const squares: number[] = []
       kept.forEach((x) => {
@@ -207,7 +211,7 @@ export const pipeline: Algorithm = {
       Q.clear()
       const T = t.array('total', [0], { label: 'reduce: the sum', index: false })
       let sum = 0
-      if (!squares.length) t.step('reduce', 'Nothing got through. The sum of nothing is the start value, 0.')
+      if (!squares.length) t.step('reduce', 'Nothing got through, so the start value stays: 0.')
       squares.forEach((x) => {
         T.clear()
         const was = sum
@@ -218,7 +222,7 @@ export const pipeline: Algorithm = {
       })
       T.clear()
       t.print(String(sum))
-      t.step('done', 'Three small functions, and each says only what it is about.')
+      t.step('done', 'Three small steps, each with one job.')
     })
   },
 }

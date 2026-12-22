@@ -5,7 +5,8 @@ const pack: LangPack = {
   lang: 'go',
   animations: {
     'pl-fn-value': prog`
-func twice(f func(int) int, x int) int { // @call
+func twice(f func(int) int,      // @call
+	x int) int {
 	once := f(x)                 // @run1
 	return f(once)               // @run2
 }
@@ -18,12 +19,14 @@ for _, x := range xs {
 	if test(x) { count++ }       // @test
 }
 // in main
-odd := countIf(xs, func(k int) bool { // @start
-	return k%2 != 0
-})
+odd := countIf(xs,               // @start
+	func(k int) bool {
+		return k%2 != 0
+	})
 fmt.Println(odd)                 // @done`,
     'pl-fn-closure': prog`
-func makeCounter(count int) func() int { // @make
+func makeCounter(                // @make
+	count int) func() int {
 	return func() int {          // @back
 		count++
 		return count
@@ -272,6 +275,7 @@ func main() {
 }
 `,
       kind: 'compile',
+      line: 10,
       shows: 'cannot use addThree(4) (value of type int) as func(int) int value in argument to twice',
       match: 'as func(int) int value in argument',
       why: 'The brackets call the function on the spot. What goes over is the number 7, and a number cannot be called.',
@@ -302,6 +306,7 @@ func main() {
 }
 `,
       kind: 'compile',
+      line: 6,
       shows: 'too many return values',
       match: 'too many return values',
       why: 'A function that hands something back must say its type, also when it has no name.',
@@ -337,6 +342,7 @@ func main() {
 }
 `,
       kind: 'wrong',
+      line: [14, 15],
       shows: '1\n1\n',
       why: 'makeCounter() makes a new counter, with a new count, every time. Make one, and call that.',
       fix: prog`
@@ -378,6 +384,7 @@ func main() {
 }
 `,
       kind: 'wrong',
+      line: [7, 8],
       shows: '3\n3\n3\n',
       why: 'This k lives outside the loop, so all three share it. Declared in the for line, each round has its own.',
       fix: prog`
@@ -405,14 +412,15 @@ import "fmt"
 
 func main() {
 	total := 0
-	for x := range []int{5, 6, 7} {
+	for x := range []int{1, 3} {
 		total += x
 	}
 	fmt.Println(total)
 }
 `,
       kind: 'wrong',
-      shows: '3\n',
+      line: 7,
+      shows: '1\n',
       why: 'range hands out the position first, then the item. This adds the positions.',
       fix: prog`
 package main
@@ -421,13 +429,13 @@ import "fmt"
 
 func main() {
 	total := 0
-	for _, x := range []int{5, 6, 7} {
+	for _, x := range []int{1, 3} {
 		total += x
 	}
 	fmt.Println(total)
 }
 `,
-      out: '18\n',
+      out: '4\n',
     },
   },
   arrange: {
@@ -456,18 +464,10 @@ import "fmt"
 
 func main() {
 `,
-      lines: [
-        '\tfor _, x := range []int{1, 2, 3, 4} {',
-        '\t\tif {{x%2 == 0|x%2 != 0|x > 2}} { continue }',
-        '\t\tout := x * 10',
-        '\t\tfmt.Print(out, " ")',
-        '\t}',
-      ],
-      after: prog`
-	fmt.Println()
-}
-`,
-      out: '10 30\n',
+      lines: ['\tfor _, x := range []int{1, 2, 3, 4} {', '\t\tif {{x%2 == 0|x%2 != 0|x > 2}} { continue }', '\t\tout := x * 10', '\t\tfmt.Println(out)', '\t}'],
+      after: '}',
+      out: '10\n30\n',
+      free: [[1, 2]],
     },
   },
   makes: {
@@ -492,6 +492,7 @@ func main() {
 	fmt.Println(applyTimes(addThree, n, x))
 }
 `,
+      idiom: 'A name for the type helps when it comes up often: `type step func(int) int`.',
     },
     big: {
       starter: prog`
@@ -521,6 +522,7 @@ func main() {
 	fmt.Println(countIf(xs, func(k int) bool { return k > 0 }))
 }
 `,
+      idiom: 'A plain loop with an `if` is what most Go programmers would write here.',
     },
     running: {
       starter: prog`
@@ -546,6 +548,7 @@ func main() {
 	}
 }
 `,
+      idiom: 'Such functions are often called generators: `func makeTotal() func(int) int`.',
     },
     table: {
       starter: prog`
@@ -565,6 +568,7 @@ func main() {
 	}
 }
 `,
+      idiom: 'From Go 1.22 on, declaring k in the `for` line is all it takes.',
     },
     evens: {
       starter: prog`
@@ -583,6 +587,7 @@ func main() {
 	fmt.Println(total)
 }
 `,
+      idiom: 'One loop. Go programmers rarely chain functions over a slice.',
     },
   },
   questions: {
