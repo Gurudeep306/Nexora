@@ -111,11 +111,20 @@
 :root[data-ui='ink'] .am .fig .fig-step { margin: 12px 0 0; }
 :root[data-ui='ink'] .am .am-side .am-side-name { margin: 0 0 8px; align-items: baseline; font: 600 14px/20px var(--fig-sans); }
 :root[data-ui='ink'] .am :is(.am-ask, .am-language, .am-error, .am-result) { margin-block: 0; }
+/* and every table: its cell padding made this one wider than a phone */
+:root[data-ui='ink'] .am .am-table { margin: 0; border-collapse: separate; border-spacing: 4px; }
+:root[data-ui='ink'] .am .am-table :is(th, td) { padding: 0; border: 0; box-shadow: none; text-align: center; }
+:root[data-ui='ink'] .am .am-table th { padding: 4px 6px; }
 
 @media (pointer: coarse) {
   .am-seg button, .am-btn, .am-try, .am-input, .am-step button { min-height: 44px; }
   .am-try { min-width: 44px; }
   .am-cellbtn { width: 56px; height: 44px; }
+}
+/* narrow: the table shares out the width there is, whatever the alphabet */
+@container (max-width: 560px) {
+  .am-table { width: 100%; }
+  .am-cellbtn { width: 100%; min-width: 40px; }
 }
 @media (prefers-reduced-motion: reduce) {
   .am *, .am-stage * { transition: none !important; }
