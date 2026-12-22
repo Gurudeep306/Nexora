@@ -411,6 +411,7 @@ export function FramePlayer({ id, title, blurb, frames, error, header, code, cod
       onFocus={() => setHold(true)}
       onBlur={(e) => !e.currentTarget.contains(e.relatedTarget as Node | null) && setHold(false)}
       className={cn('viz-player vzi outline-none', focus && 'viz-focus', className)}
+      data-compact={compact || undefined}
       data-voice-hit={voiceHit % 2 ? 'a' : voiceHit ? 'b' : undefined}
       aria-label={`Animation: ${title}`}
     >
