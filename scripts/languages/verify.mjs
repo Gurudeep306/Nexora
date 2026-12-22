@@ -169,7 +169,10 @@ function build(lang, code) {
         const b = await exec(t.build, dir)
         if (b.error || b.ended) return { dir, error: b.error ?? 'the compiler never finished' }
         const said = quiet(b.stderr || b.stdout)
-        return b.status === 0 ? { dir, noise: said } : { dir, error: said || `exited with ${b.status}` }
+        if (b.status !== 0) return { dir, error: said || `exited with ${b.status}` }
+        // Go has one layout, the one gofmt writes; a program that differs is reported in the second format.
+        const layout = lang === 'go' ? (await exec(['gofmt', ['-d', t.file]], dir)).stdout : ''
+        return { dir, noise: said, layout }
       }),
     )
   return builds.get(key)
@@ -180,7 +183,7 @@ async function runProgram(lang, code, stdin, timeout) {
   const b = await build(lang, code)
   if (b.error) return { refused: b.error, stdout: '', said: b.error }
   const r = await slot(() => exec(TOOLS[lang].run, b.dir, { input: stdin ?? '', timeout }))
-  return { ...r, noise: b.noise, said: quiet(r.stderr) }
+  return { ...r, noise: b.noise, layout: b.layout, said: quiet(r.stderr) }
 }
 /** A project (pack.ts, PackProject): its files in a fresh folder, then its commands in order. No network. */
 async function runProject({ files, run }) {
@@ -203,12 +206,13 @@ async function runProject({ files, run }) {
   return said
 }
 /** What is wrong with a program that should print `out`, or null. */
-function faultOf(r, out, { clean = true } = {}) {
+function faultOf(r, out, { clean = true, tidy = false } = {}) {
   if (r.refused) return `does not compile:\n${r.refused}`
   if (clean && r.noise) return `compiles with warnings (it must build cleanly):\n${r.noise}`
   if (r.ended) return 'never stops'
   if (r.status !== 0) return `exited with ${r.status}:\n${r.said}`
   if (r.stdout !== out) return `prints something else\n      expected ${JSON.stringify(out)}\n      got      ${JSON.stringify(r.stdout.slice(0, 2000))}`
+  if (tidy && r.layout) return `is not laid out as gofmt leaves it:\n${r.layout.split('\n').slice(3).join('\n')}`
   return null
 }
 

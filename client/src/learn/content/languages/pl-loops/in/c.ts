@@ -7,7 +7,7 @@ const pack: LangPack = {
   animations: {
     'pl-loop-ring': {
       code: prog`
-int n = 3;              // @start
+int n = {=n};              // @start
 while (n > 0) {         // @test,stop
     printf("%d\n", n);  // @body
     n--;                // @step
@@ -60,14 +60,14 @@ printf("%d\n", total);          // @after
       words: { before: 'int total = 0;', next: 'v = values[i]', look: 'if (v …)', add: 'total += v;', after: 'printf(…, total)' },
     },
     'pl-loop-grid': prog`
-for (int r = 0; r < 3; r++) {       // @start,row
-    for (int c = 0; c < 3; c++) {   // @look
-        if (grid[r][c] == x) {
-            printf("%d %d\n", r, c); // @hit
-            break;
-        }
+for (int r = 0; r < 3; r++) {     // @start,row
+  for (int c = 0; c < 3; c++) {   // @look
+    if (grid[r][c] == x) {
+      printf("%d\n", r);          // @hit
+      break;
     }
-}                                   // @after
+  }
+}                                 // @after
 `,
     'pl-loop-max': prog`
 int best = a[0];                // @start
@@ -105,6 +105,15 @@ printf("%d\n", best);           // @done
       ['printf("%d\\n", i);', 'the body: runs five times, for 0 to 4'],
       '\n}',
     ],
+    list: [
+      ['int marks[] = {72, 35, 90};', 'three numbers in a row, under one name'],
+      '\n',
+      ['marks[0]', 'the first one, 72: places count from 0'],
+      '\n',
+      ['marks[1]', 'the second one, 35'],
+      '\n',
+      ['int n = 3;', 'how many: the array does not know, so you write it'],
+    ],
     each: [
       'for (int i = 0; ',
       ['i < n', 'C can’t ask the array: you bring its length'],
@@ -117,12 +126,13 @@ printf("%d\n", best);           // @done
       '\n}',
     ],
     jumps: [
-      'if (v == 0) ',
+      'for (int i = 0; i < n; i++) {\n    int v = values[i];\n    if (v == 0) ',
       ['continue;', 'skip the rest of this pass; the step still runs'],
-      '\nif (v < 0) ',
+      '\n    if (v < 0) ',
       ['break;', 'leave the loop now'],
-      '\n',
+      '\n    ',
       ['total += v;', 'reached only when neither happened'],
+      '\n}',
     ],
     largest: [
       ['int best = a[0];', 'true at the start: one item, and it is the largest'],
@@ -247,25 +257,6 @@ int main(void) {
 `,
       out: 'passed 3 of 4\n',
     },
-    keep: {
-      code: prog`
-#include <stdio.h>
-
-int main(void) {
-    int xs[] = {1, 2, 2, 3};
-    int kept[4];
-    int n = 0;
-    for (int i = 0; i < 4; i++) {
-        if (xs[i] != 2) kept[n++] = xs[i];
-    }
-    for (int i = 0; i < n; i++) {
-        printf(i ? " %d" : "%d", kept[i]);
-    }
-    printf("\n");
-}
-`,
-      out: '1 3\n',
-    },
     'skip-stop': {
       code: prog`
 #include <stdio.h>
@@ -285,22 +276,21 @@ int main(void) {
     },
     grid: {
       code: prog`
+#include <stdbool.h>
 #include <stdio.h>
-
-void find(int grid[3][3], int x) {
-    for (int r = 0; r < 3; r++) {
-        for (int c = 0; c < 3; c++) {
-            if (grid[r][c] == x) {
-                printf("row %d, column %d\n", r, c);
-                return;          // leaves both loops
-            }
-        }
-    }
-}
 
 int main(void) {
     int grid[3][3] = {{1, 2, 3}, {4, 8, 6}, {7, 8, 9}};
-    find(grid, 8);
+    bool found = false;
+    for (int r = 0; r < 3 && !found; r++) {   // the outer loop asks too
+        for (int c = 0; c < 3; c++) {
+            if (grid[r][c] == 8) {
+                printf("row %d, column %d\n", r, c);
+                found = true;
+                break;                        // leaves the inner loop
+            }
+        }
+    }
 }
 `,
       out: 'row 1, column 1\n',
@@ -401,39 +391,34 @@ int main(void) {
 `,
       out: '15\n',
     },
-    remove: {
+    position: {
       code: prog`
 #include <stdio.h>
 
 int main(void) {
-    int xs[] = {1, 2, 2, 3};
-    int n = 4;
+    int marks[] = {72, 35, 90};
+    int n = 3;
     for (int i = 0; i < n; i++) {
-        if (xs[i] == 2) {
-            for (int k = i; k < n - 1; k++) xs[k] = xs[k + 1];
-            n--;
-        }
+        printf("%d\n", i);
     }
-    for (int i = 0; i < n; i++) printf("%d ", xs[i]);
 }
 `,
-      line: [9, 6, 8],
+      line: 7,
       kind: 'wrong',
-      shows: '1 2 3 ',
-      why: 'When the first 2 goes, the second one moves into its place. Then i++ steps past it.',
+      shows: '0\n1\n2\n',
+      why: 'Those are the positions, 0 to 2. The loop counts places; the item is what stands there.',
       fix: prog`
 #include <stdio.h>
 
 int main(void) {
-    int xs[] = {1, 2, 2, 3};
-    int n = 0;
-    for (int i = 0; i < 4; i++) {
-        if (xs[i] != 2) xs[n++] = xs[i];
+    int marks[] = {72, 35, 90};
+    int n = 3;
+    for (int i = 0; i < n; i++) {
+        printf("%d\n", marks[i]);
     }
-    for (int i = 0; i < n; i++) printf("%d ", xs[i]);
 }
 `,
-      out: '1 3 ',
+      out: '72\n35\n90\n',
     },
     'skipped-update': {
       code: prog`
@@ -529,11 +514,11 @@ int main(void) {
     },
   },
   makes: {
-    doubling: { starter: '#include <stdio.h>\n\nint main(void) {\n    int goal;\n    scanf("%d", &goal);\n\n    // your code here\n}\n' },
-    table: { starter: '#include <stdio.h>\n\nint main(void) {\n    int n;\n    scanf("%d", &n);\n\n    // your code here\n}\n' },
-    above: { starter: '#include <stdio.h>\n\nint main(void) {\n    int temps[100];\n    int n = 0;\n    while (n < 100 && scanf("%d", &temps[n]) == 1) n++;\n\n    // temps holds n numbers: your code here\n}\n' },
-    'first-negative': { starter: '#include <stdio.h>\n\nint main(void) {\n    int xs[100];\n    int n = 0;\n    while (n < 100 && scanf("%d", &xs[n]) == 1) n++;\n\n    // xs holds n numbers: your code here\n}\n' },
-    streak: { starter: '#include <stdio.h>\n\nint main(void) {\n    int days[100];\n    int n = 0;\n    while (n < 100 && scanf("%d", &days[n]) == 1) n++;\n\n    // days holds n numbers: your code here\n}\n' },
+    doubling: { starter: '#include <stdio.h>\n\nint main(void) {\n    int goal;\n    scanf("%d", &goal);\n\n    // your code here\n}\n', idiom: '`money *= 2` and `days++`: the short forms are what everyone writes.' },
+    table: { starter: '#include <stdio.h>\n\nint main(void) {\n    int n;\n    scanf("%d", &n);\n\n    // your code here\n}\n', idiom: '`i <= 5` when the end counts, `i < n` when you count from 0.' },
+    above: { starter: '#include <stdio.h>\n\nint main(void) {\n    int temps[100];\n    int n = 0;\n    while (n < 100 && scanf("%d", &temps[n]) == 1) n++;\n\n    // temps holds n numbers: your code here\n}\n', idiom: 'The count `n` always travels beside the array; `temps[i]` is the item.' },
+    'first-negative': { starter: '#include <stdio.h>\n\nint main(void) {\n    int xs[100];\n    int n = 0;\n    while (n < 100 && scanf("%d", &xs[n]) == 1) n++;\n\n    // xs holds n numbers: your code here\n}\n', idiom: '`int at = -1` is the usual “not found”: no position is negative.' },
+    streak: { starter: '#include <stdio.h>\n\nint main(void) {\n    int days[100];\n    int n = 0;\n    while (n < 100 && scanf("%d", &days[n]) == 1) n++;\n\n    // days holds n numbers: your code here\n}\n', idiom: '`if (now > best) best = now;` on one line. C has no ready `max`.' },
   },
   questions: {
     'lp-while-count': { code: 'int n = 50;\nwhile (n > 1) {\n    n = n / 2;\n}' },
@@ -541,7 +526,7 @@ int main(void) {
     'lp-for-range': { code: 'for (int i = 2; i < 10; i += 3) {\n    printf("%d ", i);\n}' },
     'lp-each-index': {
       prompt: 'You need each mark and its position. Which do you write?',
-      options: ['for (int i = 0; i < n; i++)', 'for (int m : marks)'],
+      options: ['for (int i = 0; i < n; i++)', 'for (int m : marks)', 'while (marks)'], miss: ['', 'C has no such loop. It is C++.', 'That asks whether the array exists, and it always does.'],
       explain: 'C has no loop that hands you items. Count i, and the item is marks[i].',
     },
     'lp-each-js': { code: 'int xs[] = {10, 20};\nfor (int i = 0; i < 2; i++) {\n    printf("%d\\n", xs[i]);\n}' },
