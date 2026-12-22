@@ -213,6 +213,7 @@
           "reason": "Each of (A)–(C) has a counterexample."
         }
       ],
+      "shortcut": "Try the two extremes for $L$. With $L = \\varnothing$ the union is $\\Sigma^*$, regular: C is out. With $L = \\Sigma^*$ only $M^C$ is left, not always context-free: A and B are out. D.\n\n- **Works when:** $M$ is any context-free language.\n- **Fails when:** $M$ is deterministic. Then $M^C$ is deterministic too, and B would be right.",
       "pitfalls": [
         "Assuming CFLs are closed under complement."
       ],

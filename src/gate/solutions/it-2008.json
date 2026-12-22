@@ -1902,6 +1902,7 @@
           "reason": "$L_2$ is accepted by a DPDA."
         }
       ],
+      "shortcut": "Every string of $L_1$ has a c, because $k \\ge 1$. No string of $L_2$ has one. So nothing is in both, and $i = j$ makes $L_1$ non-regular: B.\n\n- **Works when:** one language forces a letter that the other never uses.\n- **Fails when:** the letter is only allowed. With $k \\ge 0$ the empty string is in both languages, and B is false.",
       "pitfalls": [
         "Overlooking that $k\\ge1$ forces a $c$ in every $L_1$ word."
       ],

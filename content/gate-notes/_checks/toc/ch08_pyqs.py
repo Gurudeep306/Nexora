@@ -147,6 +147,11 @@ beaten(blocks("abc", lambda i, j, k: i == j and i and k > i), lambda p: "a" * p 
 got["cse-2025-1-cs-35"] = "C"
 
 # ── Lesson 1: copies ────────────────────────────────────────────────────────
+# A name declared and used again is w c w. Names of any length are regular, and nested statements are brackets
+beaten(lambda s: s.count("c") == 1 and s.split("c")[0] == s.split("c")[1], lambda p: "0" * p + "1" * p + "c" + "0" * p + "1" * p)
+smallest("x1", lambda w: w[:1] == "x")
+got["cse-1994-a-18"] = "C"
+
 
 
 def inner(s):  # w x y x with all four parts non-empty
@@ -276,7 +281,7 @@ assert {w for w in init if len(w) <= 6} == set(words(B, 6))
 got["cse-1996-a-34"] = "B"
 
 rows = bank(got)
-assert len(got) == 33, len(got)
+assert len(got) == 34, len(got)  # the 33 of the outline and one from Compiler Design
 for i, key in got.items():
     if key is None:
         assert rows[i]["type"] == "DESC" and "0^p1^pc0^p1^p" in rows[i]["answer"], i

@@ -2712,6 +2712,7 @@
           "reason": "$L_1$ has a simple PDA/grammar."
         }
       ],
+      "shortcut": "Count the letters in the exponents. $L_1$ has two, $n$ and $m$, and $c^{n+m}$ adds them: one balance. $L_2$ has one letter for three growing blocks: not context-free. B.\n\n- **Works when:** every block grows with the letter.\n- **Fails when:** a block has a fixed length. $a^nb^5c^n$ has one letter and three blocks, but it is context-free.",
       "pitfalls": [
         "Thinking the extra $c$s make $L_1$ non-CFL; the $c$s match $a$s and $b$s in nested (LIFO) order."
       ],

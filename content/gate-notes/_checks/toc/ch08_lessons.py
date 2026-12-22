@@ -100,4 +100,33 @@ for w in words(AB, 10):
     both = not dead and height == 0 and not odd
     n = len(w) // 2
     assert both == (w == "a" * n + "b" * n and n % 2 == 0)
+# ── Added in the second pass ────────────────────────────────────────────────
+line = lambda ok: blocks(AB, ok)
+assert len(smallest(AB, lambda w: line(lambda i, j: i * j % 2 == 0)(w), look=5).delta) >= 4  # ex-product: regular
+assert all((m * n % 2 == 0) == (m % 2 == 0 or n % 2 == 0) for m in range(20) for n in range(20))
+beaten(line(lambda i, j: j == i * i), lambda p: "a" * p + "b" * p * p, repeats=(0, 2, 3), upto=5)  # table and why-curve
+for x in range(6):  # a line through (i, i^2) with step (x, y) meets the curve at most twice
+    for y in range(40):
+        if x + y:
+            assert all(sum((i + t * x) ** 2 == i * i + t * y for t in range(60)) <= 2 for i in range(12))
+for n in filter(prime, range(2, 60)):  # why-primes: i = n + 1 always gives a product
+    assert all(not prime(n + n * k) and n + n * k == n * (1 + k) for k in range(1, n + 1))
+loose = lambda w: (lambda e: w == "".join(c * n for c, n in zip("abcd", e)) and (e[0] == 0 or e[1] == e[2] == e[3]))([w.count(c) for c in "abcd"])
+for w in words("abcd", 7, 1):  # fig-passes: the first symbol as v survives, and p = 1 is enough
+    if loose(w):
+        assert all(loose(w[0] * i + w[1:]) for i in (0, 2, 3, 4))
+beaten(lambda w: w[:1] == "a" and w.count("a") == 1 and loose(w), lambda p: "a" + "b" * p + "c" * p + "d" * p)
+differ = made(abc, 3, 9, lambda i, j, k: i != j or j != k)  # ex-not-dcfl
+assert made(abc, 3, 9) - differ == made(lambda n: abc(n, n, n), 1, 9)
+context_free(differ, {"S": "XC|YC|AZ|AW", "X": "aXb|aX|a", "Y": "aYb|Yb|b", "Z": "bZc|bZ|b", "W": "bWc|Wc|c", "A": "aA|", "C": "cC|"}, 9)
+anbn = made(lambda n: "a" * n + "b" * n, 1, 24)  # ex-quotient
+cutoff = {w[:len(w) - k] for w in anbn for k in range(len(w) + 1) if set(w[len(w) - k:]) <= {"b"}}
+assert {w for w in cutoff if len(w) <= 10} == made(lambda n, k: "a" * n + "b" * k, 2, 10, lambda n, k: k <= n)
+context_free(made(lambda n, k: "a" * n + "b" * k, 2, 10, lambda n, k: k <= n), {"S": "aSb|aS|"}, 10)
+not_regular(line(lambda n, k: k <= n), lambda i: "a" * i, lambda i: "b" * i)
+# homomorphism inside a grammar: the new grammar gives exactly the renamed strings; inverse of a -> 01, b -> 1 on 0^n 1^2n
+for x in ("0", "1", "01", ""):
+    for y in ("0", "1", "01", ""):
+        assert Cfg({"S": f"{x}S{y}|"}).words(8) == {w for n in range(9) for w in [x * n + y * n] if len(w) <= 8}
+
 print("chapter 8 lessons: rules, examples and proofs hold")

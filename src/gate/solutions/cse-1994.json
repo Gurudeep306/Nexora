@@ -1639,6 +1639,7 @@
           "reason": "Arbitrary-length names form a regular language."
         }
       ],
+      "shortcut": "Look for a **copy**. “Declared before use” means that the same name must appear again: $wcw$. A stack returns it backwards, so no grammar checks it: C.\n\n- **Works when:** two places must hold the same word, and the word can be any length.\n- **Fails when:** they must only open and close. `begin` and `end`, or if and else, are brackets, which a grammar handles well.",
       "verification": "The standard compiler-text argument uses $\\{wcw\\}$ to show declaration-before-use is not context-free."
     },
     "cse-1994-a-19": {

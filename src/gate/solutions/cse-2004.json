@@ -5876,6 +5876,7 @@
           "reason": "Every CFL is context-sensitive."
         }
       ],
+      "shortcut": "$m + n$ in the exponent is one balance: push for every a and b, pop for every c. So it is context-free. The c's must match without limit, so it is not regular: B.\n\n- **Works when:** the last exponent is the **sum** of the earlier ones.\n- **Fails when:** it is their product. $a^mb^nc^{mn}$ looks the same but is not context-free.",
       "verification": "Derivation for $m=1,n=2$: $S \\Rightarrow aXc \\Rightarrow abXcc \\Rightarrow abbccc$ = $a^1b^2c^3$ ✓."
     },
     "cse-2004-cs-88": {

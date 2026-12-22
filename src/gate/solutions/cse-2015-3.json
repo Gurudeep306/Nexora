@@ -2707,6 +2707,7 @@
           "reason": "Misses $L_1$, which is context-free."
         }
       ],
+      "shortcut": "Look for the crossing pair. $L_2$ has a, b, a, b with $m, n, m, n$: `( [ ) ]`, so it is out. $L_1$ is `( [ ] )` and $L_3$ has only one pair. B.\n\n- **Works when:** the blocks can be told apart, as here where a and b take turns.\n- **Fails when:** all blocks use one letter. $a^ma^na^ma^n$ shows the same pattern, but it is every even length from 4: regular.",
       "pitfalls": [
         "Treating $L_2$ like $L_1$ — the order of matched blocks matters."
       ],

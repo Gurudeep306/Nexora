@@ -249,6 +249,8 @@ When a free $x$ stands inside, give it all symbols of $w$ except the outermost o
 :::
 :::pyq{id="cse-2020-cs-32" view="row" title="wxyx, and halves that differ" tests="fig-copy,why-not-copy" depth="quick"}
 :::
+:::pyq{id="cse-1994-a-18" view="row" title="What can a grammar not check?" tests="fig-copy" depth="quick"}
+:::
 :::practice{id="nx-toc-08-01-q06" view="row" title="With a marker in the middle" depth="quick"}
 :::
 :::practice{id="nx-toc-08-01-q07" view="row" title="wxwᴿ against wwᴿx" depth="quick"}

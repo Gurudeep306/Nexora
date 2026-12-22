@@ -2101,6 +2101,7 @@
           "reason": "A finite union of the CFLs $\\{a^n b^n\\}$, $\\{a^n b^{3n}\\}$, $\\{a^n b^{5n}\\}$ is a CFL."
         }
       ],
+      "shortcut": "Write each pair as brackets. A is `( )`, B is `( [ ] )`, and D is a choice of three single pairs. C is `( [ ) ]`: it crosses, so C is the answer.\n\n- **Works when:** $w$ uses two letters, so its order matters.\n- **Fails when:** $w$ uses one letter. With $w \\in a^*$, C becomes $a^{2k+n}b^n$, which is context-free although the picture crosses.",
       "pitfalls": [
         "Assuming D is not context-free because of the \"set of choices\" for i; a finite union keeps it context-free."
       ],

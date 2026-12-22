@@ -1943,6 +1943,7 @@
           "reason": "True: all three are decidable."
         }
       ],
+      "shortcut": "C says “**all** three”, so one bad language makes it false. $L_3$ ties three counts with $p = q = r$: not context-free. Stop there: C.\n\n- **Works when:** a statement says “all” and you know one that fails.\n- **Fails when:** $L_3$ only asks for a sum. With $q = p + r$ it is context-free, and then C is true.",
       "pitfalls": [
         "Thinking a PDA can match three equal counts."
       ],

@@ -3209,7 +3209,7 @@
           "reason": "Every language compares just two counts linearly — a one-stack PDA suffices."
         }
       ],
-      "shortcut": "For 0^i1^j, any condition of the form i (=, ≠, <, >) a·j + b is context-free: a PDA pushes per 0 and pops a per 1.",
+      "shortcut": "Look at the conditions only. Each language has **one** condition on $i$ and $j$ with fixed factors, and $=$ or $\\ne$ makes no difference. So all four are context-free: D, without building a PDA.\n\n- **Works when:** there is one condition, and the counts are only added or multiplied by fixed numbers.\n- **Fails when:** a count is squared. $\\{0^i1^j : i = j^2\\}$ also has one condition, but it is not context-free.",
       "verification": "PDA for L4: push each 0; for each 1 pop two; accept unless the stack empties exactly at the end of input with no extra 1s."
     },
     "cse-2010-cs-41": {

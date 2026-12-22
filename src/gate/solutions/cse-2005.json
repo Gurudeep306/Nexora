@@ -3382,6 +3382,7 @@
           "reason": "True: $a^nb^nc^n$ is context-sensitive."
         }
       ],
+      "shortcut": "$L_1$ and $L_2$ have one pair each, so C is true, and a union is always safe, so B is true. The intersection needs both pairs: $a^nb^nc^n$. Not context-free: A is false.\n\n- **Works when:** both pairs can hold together for longer and longer strings.\n- **Fails when:** they rule each other out. $\\{a^nb^n\\} \\cap \\{a^nb^{2n}\\}$ with $n > 0$ is empty, so it is context-free.",
       "pitfalls": [
         "Assuming CFLs are closed under intersection — they are not; this pair is the standard counterexample."
       ],

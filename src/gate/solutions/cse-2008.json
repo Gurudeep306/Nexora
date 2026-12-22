@@ -525,6 +525,7 @@
           "reason": "Not CFL (hence not regular) yet decidable."
         }
       ],
+      "shortcut": "One letter: context-free and regular mean the same. So “one but not the other” in B and C is impossible. A program can test for primes, so A is false too: D.\n\n- **Works when:** the language itself is asked, over one letter.\n- **Fails when:** a star is added. $\\{a^p\\}^*$ has every length except 1 and is regular, so D would be wrong.",
       "verification": "Standard textbook example of a non-CFL unary language."
     },
     "cse-2008-cs-10": {
