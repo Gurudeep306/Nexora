@@ -3,6 +3,7 @@
 // (Settings → Privacy) are never ranked.
 const test = require('node:test');
 const assert = require('node:assert/strict');
+const { dayOf, addDays } = require('../src/day');
 const { startServer } = require('./helpers/spawn-server');
 const { periodStart } = require('../src/leaderboard');
 
@@ -10,8 +11,8 @@ const stamp = Date.now().toString(36).slice(-5);
 const [A, B, C, D] = ['la', 'lb', 'lc', 'ld'].map((p) => `${p}${stamp}`);
 let s;
 const jar = {};
-const today = new Date().toISOString().slice(0, 10);
-const longAgo = new Date(Date.now() - 70 * 864e5).toISOString().slice(0, 10);
+const today = dayOf();
+const longAgo = addDays(dayOf(), -70);
 const board = async (q, who = A) => {
   const r = await s.call('GET', `/api/leaderboard?${q}`, who ? jar[who] : null);
   assert.equal(r.status, 200, JSON.stringify(r.body));
@@ -36,10 +37,11 @@ test.before(async () => {
 });
 test.after(() => s && s.stop());
 
-test('weeks start on Monday and months on the 1st (UTC)', () => {
+test('weeks start on Monday and months on the 1st (in India)', () => {
   assert.equal(periodStart('week', Date.parse('2026-12-17T10:00:00Z')), '2026-12-14'); // a Thursday
   assert.equal(periodStart('week', Date.parse('2026-12-14T00:00:00Z')), '2026-12-14');
-  assert.equal(periodStart('week', Date.parse('2026-12-20T23:00:00Z')), '2026-12-14'); // Sunday
+  assert.equal(periodStart('week', Date.parse('2026-12-20T18:29:00Z')), '2026-12-14'); // Sunday, a minute to midnight
+  assert.equal(periodStart('week', Date.parse('2026-12-20T18:30:00Z')), '2026-12-21'); // Monday, midnight
   assert.equal(periodStart('month', Date.parse('2026-12-17T10:00:00Z')), '2026-12-01');
   assert.equal(periodStart('all'), null);
 });

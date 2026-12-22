@@ -13,6 +13,7 @@
   work, too early to tell). Numbers come from the question bank (counts) and
   the student's own summary and progress; nothing is guessed.
 */
+import { indiaToday } from '@/gate/examSchedule'
 import { SubjectArt } from '@/components/ink/SubjectArt'
 import { useMemo, useState, type FormEvent, type ReactNode } from 'react'
 import { Link, useNavigate, useSearchParams } from 'react-router-dom'
@@ -191,7 +192,7 @@ function InkViews({ total }: { total: number | undefined }) {
   const progress = useGateProgress()
   const [exam] = useGateExam()
   const meta = useGateMeta()
-  const [today] = useState(() => new Date().toISOString().slice(0, 10))
+  const [today] = useState(() => indiaToday())
   const c = useMemo(() => {
     const exams = bankExams(exam)
     const paperIds = (meta.data?.papers ?? []).filter((p) => exams.includes(p.exam)).map((p) => p.id)

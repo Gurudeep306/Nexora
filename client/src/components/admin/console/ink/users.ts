@@ -5,7 +5,7 @@
   "last seen" wording and the summary after acting on several members.
 */
 
-export type FilterField = 'role' | 'status' | 'joined' | 'seen'
+export type FilterField = 'role' | 'status' | 'joined' | 'seen' | 'away'
 export type Sort = 'joined' | 'seen' | 'name'
 
 export interface UserFilters {
@@ -14,6 +14,8 @@ export interface UserFilters {
   status: string
   joined: string
   seen: string
+  /** Not seen for this many days: people who stopped coming. */
+  away: string
   sort: Sort
 }
 
@@ -22,6 +24,7 @@ export const FILTER_FIELDS: { id: FilterField; label: string; options: { value: 
     id: 'role',
     label: 'Role',
     options: [
+      { value: 'staff', label: 'Any staff' },
       { value: 'owner', label: 'Owner' },
       { value: 'admin', label: 'Admin' },
       { value: 'moderator', label: 'Moderator' },
@@ -57,9 +60,19 @@ export const FILTER_FIELDS: { id: FilterField; label: string; options: { value: 
       { value: '30', label: 'in the last 30 days' },
     ],
   },
+  {
+    id: 'away',
+    label: 'Not seen',
+    options: [
+      { value: '30', label: 'for 30 days or more' },
+      { value: '90', label: 'for 90 days or more' },
+    ],
+  },
 ]
 
 const SORTS: Sort[] = ['joined', 'seen', 'name']
+
+const FILTER_IDS: FilterField[] = ['role', 'status', 'joined', 'seen', 'away']
 
 /** The filters an address holds; anything unknown is dropped. */
 export function filtersFrom(params: URLSearchParams): UserFilters {
@@ -68,7 +81,7 @@ export function filtersFrom(params: URLSearchParams): UserFilters {
     return FILTER_FIELDS.find((f) => f.id === id)?.options.some((o) => o.value === v) ? v : ''
   }
   const sort = params.get('sort') as Sort
-  return { q: (params.get('q') ?? '').slice(0, 60), role: pick('role'), status: pick('status'), joined: pick('joined'), seen: pick('seen'), sort: SORTS.includes(sort) ? sort : 'joined' }
+  return { q: (params.get('q') ?? '').slice(0, 60), role: pick('role'), status: pick('status'), joined: pick('joined'), seen: pick('seen'), away: pick('away'), sort: SORTS.includes(sort) ? sort : 'joined' }
 }
 
 /** "Role is Admin", "Joined in the last 7 days". */
@@ -85,12 +98,47 @@ export const activeFilters = (f: UserFilters) => FILTER_FIELDS.filter((x) => f[x
 export function toQuery(f: UserFilters, extra: Record<string, string | number> = {}): Record<string, string | number> {
   const out: Record<string, string | number> = {}
   if (f.q) out.q = f.q
-  for (const k of ['role', 'status', 'joined', 'seen'] as const) if (f[k]) out[k] = f[k]
+  for (const k of FILTER_IDS) if (f[k]) out[k] = f[k]
   if (f.sort !== 'joined') out.sort = f.sort
   return { ...out, ...extra }
 }
 
 export const queryString = (q: Record<string, string | number>) => new URLSearchParams(Object.entries(q).map(([k, v]) => [k, String(v)])).toString()
+
+/* ---- Views: a set of filters with a name, as tabs above the table ---- */
+export interface UserView {
+  name: string
+  /** The address's query, e.g. "role=staff". */
+  query: string
+}
+export const VIEWS: UserView[] = [
+  { name: 'Everyone', query: '' },
+  { name: 'New this week', query: 'joined=7' },
+  { name: 'Active this week', query: 'seen=7' },
+  { name: 'Away 30+ days', query: 'away=30' },
+  { name: 'Staff', query: 'role=staff' },
+  { name: 'Suspended', query: 'status=banned' },
+]
+export const VIEWS_KEY = 'nexora:admin:user-views'
+export const MAX_VIEWS = 8
+
+/** What makes two views the same: search and filters, not the order. */
+export const viewQuery = (f: UserFilters) => queryString(toQuery({ ...f, sort: 'joined' }))
+
+/** The views saved on this device; anything broken or unknown is dropped. */
+export function readViews(raw: string | null): UserView[] {
+  try {
+    const list: unknown = JSON.parse(raw ?? '[]')
+    if (!Array.isArray(list)) return []
+    return list
+      .filter((v): v is UserView => typeof v?.name === 'string' && typeof v?.query === 'string' && !!v.name.trim())
+      .map((v) => ({ name: v.name.trim().slice(0, 40), query: viewQuery(filtersFrom(new URLSearchParams(v.query))) }))
+      .filter((v) => v.query)
+      .slice(0, MAX_VIEWS)
+  } catch {
+    return []
+  }
+}
 
 export interface StatusLine {
   tone: 'ok' | 'off' | 'warn' | 'err'

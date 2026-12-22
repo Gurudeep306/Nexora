@@ -31,12 +31,6 @@
  "client/src/components/admin/SourceTopics.tsx": {
   "icons": 1
  },
- "client/src/components/admin/UserDrawer.tsx": {
-  "blur": 2,
-  "gradient": 3,
-  "radius": 6,
-  "raw-colour": 1
- },
  "client/src/components/admin/ai.css": {
   "dashed": 1,
   "radius": 1,
@@ -53,8 +47,6 @@
   "texture": 30
  },
  "client/src/components/admin/kit.tsx": {
-  "blur": 2,
-  "icons": 1,
   "radius": 1
  },
  "client/src/components/admin/sitemap.css": {

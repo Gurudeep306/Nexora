@@ -2,6 +2,7 @@ import { Suspense } from 'react'
 import { pageLazy } from '@/lib/pageLazy'
 import { Link, Navigate, useParams } from 'react-router-dom'
 import { useAgentPageContext } from '@/context/AgentContext'
+import { useCrumbs } from '@/components/shell/crumbsStore'
 import { topicBase } from '../content/courses'
 import { useTopic } from './useTopic'
 import { PageHeader } from '@/components/page/PageHeader'
@@ -30,6 +31,9 @@ export default function TopicPage() {
   )
 
   const base = topicBase(topicId ?? '')
+  // The trail names the topic and the page ("Your first Python… › Python as a calculator"), not the
+  // address ("F python › Values").
+  useCrumbs(topic && page ? [{ label: topic.title, to: base }, { label: page.title }] : null)
   if (!entry) return <Navigate to="/courses" replace />
   if (!entry.load) return <BeingWritten title={entry.title} blurb={entry.blurb} back={base} />
   if (error) return <ErrorRow message={`Couldn't open this chapter: ${error}`} onRetry={() => window.location.reload()} className="lbi-page" />

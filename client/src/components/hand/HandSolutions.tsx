@@ -447,7 +447,7 @@ function LinkStep({ mode, link, colors, onSent, onRenew }: { mode: HandMode; lin
           </div>
           <div className="hs-url">
             <input readOnly value={link.url} aria-label="The link, to open on another device" onFocus={(e) => e.currentTarget.select()} />
-            <button type="button" className="hs-copy" onClick={() => void navigator.clipboard?.writeText(link.url).then(() => toast.success('Link copied', `Open it on your ${device}.`))}>
+            <button type="button" className="hs-copy" onClick={() => void navigator.clipboard?.writeText(link.url).then(() => toast.done('Link copied', `Open it on your ${device}.`))}>
               Copy
             </button>
           </div>

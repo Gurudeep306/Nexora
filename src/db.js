@@ -1265,6 +1265,8 @@ async function initUsageIndexes() {
     ["CREATE INDEX IF NOT EXISTS idx_submissions_user_time ON submissions(username, submitted_at)"],
     // Staff/verified badge directory, owner fix-up at boot.
     ["CREATE INDEX IF NOT EXISTS idx_users_role ON users(role)"],
+    // Admin reads the newest members first (src/admin-insights.js).
+    ["CREATE INDEX IF NOT EXISTS idx_users_created ON users(created_at)"],
     ["CREATE INDEX IF NOT EXISTS idx_users_verified ON users(verified) WHERE verified = 1"],
     // Case-insensitive username checks (sign-up, availability, owner).
     ["CREATE INDEX IF NOT EXISTS idx_users_nocase ON users(username COLLATE NOCASE)"],

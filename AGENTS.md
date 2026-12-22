@@ -237,6 +237,18 @@ from a range, since test files run in parallel and a clash fails the run.
   wrappers over it. Never write a plain `<select>` or a hand-built menu;
   `tests/dropdown-pack.test.js` lists the few places a native list stays
   (full-screen players and the live call's stage).
+- **No button may seem dead (2026-12-21).** `useToast().success/info` are silent, so an
+  action whose result shows nowhere on the page (a link copied, a report sent, added to a
+  set) answers with `toast.done(…)`; if the page shows the result, say nothing. Lay a page
+  out by its own width (`@container`, `ResizeObserver`), not the window's: a docked Inbox or
+  Ask panel leaves ~520 px in a 1280 px window. Check both with the panel open
+  (`tests/quiet-buttons.test.js`).
+- **A day is India's (2026-12-21).** Every YYYY-MM-DD the site stores or compares
+  (activity, streaks, review due, the daily question, leaderboard weeks) runs from midnight
+  to midnight IST. Use `src/day.js` on the server (`dayOf`, `addDays`, `dayStart`, and
+  `IST_SQL` inside SQL's `date()`) and `indiaToday()` (`gate/examSchedule.ts`) in the
+  browser, never `new Date().toISOString().slice(0, 10)`: that is the UTC day, which turns
+  at 5:30 am in India (`tests/india-day.test.js`).
 - Grids that hold one column on phones need `grid-template-columns:
   minmax(0, 1fr)`; an auto column grows to its widest child and makes the
   page scroll sideways.
@@ -673,15 +685,26 @@ from a range, since test files run in parallel and a clash fails the run.
   share per student.
   The only voice file allowed to reach paid-capable hosts, behind free caps
   (`tests/voice-zero-spend.test.js`). Design: `docs/voice/STEP1_EARS_DESIGN.md`.
-- **Admin console** (`/admin`, `pages/AdminPage.tsx`, `components/admin/console/`):
-  laid out after Shadcn Admin (MIT): a grouped sidebar that folds to icons
-  (`[`), a top bar with breadcrumbs and a ⌘K jump to any section, a Dashboard
-  of stat cards and charts, Users as a table with row selection and bulk
+- **Admin console** (`/admin`, `pages/AdminPage.tsx`, `components/admin/console/ink/`;
+  research `docs/redesign/polish/research/admin-premium.md`): a grouped sidebar
+  that folds to icons (`[`), ⌘K (sections, members, settings, an `NG-…`
+  reference), a bell of what needs someone (`GET /api/admin/attention`,
+  `attentionRules.ts`), `?` for the keys. Sections are listed once in `SECTIONS`
+  and **each loads on its own** (the `load` map): never import a section
+  directly into the page. One width for every section; a part of a page is a
+  card (`cards-ink.css`: `aci-card`, `aci-tablecard`, `aci-strip`, one search
+  field), so a section's own CSS says only what is its own, under its own
+  class prefix. **Dashboard** (`src/admin-insights.js`): 7, 30 or 90 days
+  against the same time before, weekly retention, new members, subjects;
+  answers are cached (1 and 10 minutes) and hold no names. **Device errors**
+  (`/admin/errors`, `src/device-errors.js`): crashes on members' devices grouped
+  into issues; Mark as fixed, Ignore; a fixed one that is reported again comes
+  back by itself; also at the top of Server health. **Users**: views as tabs
+  (`VIEWS` in `users.ts`, own ones saved on the device), row selection and bulk
   actions (each calls the same per-user endpoint, so guards and the audit log
-  still apply) and CSV export (`GET /api/admin/export/users`, formulas
-  defused, audited), and Server health (`GET /api/admin/system`; the owner
-  can sign everyone out with a typed confirmation). Sections are listed once
-  in `SECTIONS` in `AdminPage.tsx`.
+  still apply), CSV export (audited, formulas defused); a member opens in
+  `MemberSheet.tsx`. The owner can sign everyone out in Server health with a
+  typed confirmation.
 - **AI models** are chosen in Admin → AI models (`src/ai/settings.js`): any
   OpenAI-compatible provider, keys sealed at rest, a model per slot and per
   feature. The GROQ_* environment applies when nothing is chosen.

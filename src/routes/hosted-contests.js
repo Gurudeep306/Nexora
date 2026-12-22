@@ -12,6 +12,8 @@ const { run, get, all } = require("../db");
 const { me } = require("../context");
 const { can } = require("../authz/permissions");
 
+const UNTITLED = "Untitled contest";
+
 function createHostedContestsRouter({ gate, hashPassword, verifyPassword }) {
   const router = express.Router();
   const gateBank = () => gate.loadGateBank();
@@ -156,11 +158,25 @@ function createHostedContestsRouter({ gate, hashPassword, verifyPassword }) {
 
   router.post("/api/hosted", writeLimiter, h(async (req, res) => {
     const u = me();
-    const drafts = await get("SELECT COUNT(*) AS n FROM custom_contests WHERE creator=? AND status='draft'", [u]);
-    if (Number(drafts?.n) >= C.MAX_DRAFTS) throw C.fail(400, `You can keep up to ${C.MAX_DRAFTS} drafts. Publish or delete one first.`);
-    const title = String(req.body?.title || "").trim().slice(0, 120) || "Untitled contest";
+    const title = String(req.body?.title || "").trim().slice(0, 120) || UNTITLED;
     // The next whole hour, at least 30 minutes away.
     const start = new Date(Math.ceil((Date.now() + 30 * 60000) / 3600000) * 3600000).toISOString();
+    // "New contest" pressed again with nothing filled in yet: the same empty draft, not one more.
+    if (title === UNTITLED && !req.body?.item) {
+      const empty = await get(
+        `SELECT c.id, c.contest_code FROM custom_contests c
+         WHERE c.creator=? AND c.status='draft' AND c.title=? AND c.description='' AND c.settings=?
+           AND NOT EXISTS (SELECT 1 FROM contest_items i WHERE i.contest_id=c.id)
+         ORDER BY c.id DESC LIMIT 1`,
+        [u, UNTITLED, JSON.stringify(C.SETTINGS_DEFAULT)],
+      );
+      if (empty) {
+        await run("UPDATE custom_contests SET start_time=?, updated_at=? WHERE id=? AND start_time < ?", [start, new Date().toISOString(), empty.id, new Date().toISOString()]);
+        return res.json({ ok: true, id: empty.id, code: empty.contest_code });
+      }
+    }
+    const drafts = await get("SELECT COUNT(*) AS n FROM custom_contests WHERE creator=? AND status='draft'", [u]);
+    if (Number(drafts?.n) >= C.MAX_DRAFTS) throw C.fail(400, `You can keep up to ${C.MAX_DRAFTS} drafts. Publish or delete one first.`);
     let code = C.genCode();
     for (let i = 0; i < 10 && (await get("SELECT 1 AS x FROM custom_contests WHERE contest_code=?", [code])); i++) code = C.genCode();
     const r = await run(

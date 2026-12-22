@@ -3,6 +3,7 @@ require("dotenv").config({
 });
 const crypto = require("crypto");
 const { errMessage } = require("./http-error");
+const { IST_SQL, dayOf, addDays, mondayOf, hourOf } = require("./day");
 const fs = require("fs");
 const express = require("express");
 const compression = require("compression");
@@ -1048,7 +1049,7 @@ app.get("/api/problems/summary", async (req, res) => {
       } else if (pr.status === "attempted" || pr.status === "examples") attempted++;
     }
     // Problem of the day: a fixed hash of the date (Asia/Kolkata) into the pool.
-    const day = new Date(Date.now() + 5.5 * 3600e3).toISOString().slice(0, 10);
+    const day = dayOf();
     let h = 2166136261;
     for (const ch of day) h = Math.imul(h ^ ch.charCodeAt(0), 16777619) >>> 0;
     const pickRow = pool.length ? catalog.rows[pool[h % pool.length]] : null;
@@ -1608,7 +1609,7 @@ app.get("/api/activity/:date", async (req, res) => {
       `SELECT s.id, s.verdict, s.exec_time_ms, s.language, s.submitted_at,
       p.title, p.rating, p.platform, p.problem_id
       FROM submissions s JOIN problems p ON s.problem_rowid=p.id
-      WHERE s.username=? AND date(s.submitted_at)=? ORDER BY s.submitted_at DESC`,
+      WHERE s.username=? AND date(s.submitted_at, ${IST_SQL})=? ORDER BY s.submitted_at DESC`,
       [me(), date],
     );
     res.json({ ok: true, date, stats: dayStats, submissions });
@@ -2054,7 +2055,7 @@ app.post("/api/judge", judgeLimiter, async (req, res) => {
       }
 
       // Update daily activity
-      const today = new Date().toISOString().slice(0, 10);
+      const today = dayOf();
       await run(
         `INSERT INTO daily_activity(username,date,problems_solved,problems_attempted,xp_earned)
         VALUES(?,?,?,1,?) ON CONFLICT(username,date) DO UPDATE SET
@@ -2208,7 +2209,7 @@ app.get("/api/stats", async (req, res) => {
       // Every read below is independent, so they are all started at once
       // (one round trip of latency instead of four sequential stages).
       const username = me();
-      const today = new Date().toISOString().slice(0, 10);
+      const today = dayOf();
       const userP = username
         ? get("SELECT xp_override, solved_override, role FROM users WHERE username=?", [username])
         : Promise.resolve(null);
@@ -2235,7 +2236,7 @@ app.get("/api/stats", async (req, res) => {
         GROUP BY p.platform`),
         calcStreak(),
         all(`SELECT date, problems_solved, xp_earned FROM daily_activity
-        WHERE username=${meSql()} AND date >= date('now','-365 days') ORDER BY date`),
+        WHERE username=${meSql()} AND date >= date('now',${IST_SQL},'-365 days') ORDER BY date`),
         all(`SELECT s.id, s.verdict, s.exec_time_ms, s.submitted_at, p.title, p.problem_id, p.platform, p.rating
         FROM submissions s JOIN problems p ON s.problem_rowid=p.id WHERE s.username=${meSql()} ORDER BY s.submitted_at DESC LIMIT 15`),
         all(`${achievementsSql()} ORDER BY a.category, a.target`),
@@ -2870,12 +2871,10 @@ function calcLevel(xp, solvedCount = 0) {
 }
 
 function _buildLastWeek(sevenDayRows) {
-  const today = new Date();
+  const today = dayOf();
   const lastWeek = [];
   for (let i = 6; i >= 0; i--) {
-    const d = new Date(today);
-    d.setDate(d.getDate() - i);
-    const ds = d.toISOString().slice(0, 10);
+    const ds = addDays(today, -i);
     const found = sevenDayRows.find((r) => r.date === ds);
     lastWeek.push({ date: ds, solved: found ? found.problems_solved : 0 });
   }
@@ -2887,11 +2886,11 @@ async function calcStreak(username = me()) {
   // last 400 (more than enough for any reasonable streak) — fetched together.
   const [sevenDayRows, rows] = await Promise.all([
     all(
-      "SELECT date, problems_solved FROM daily_activity WHERE username=? AND date >= date('now','-6 days') ORDER BY date ASC",
+      `SELECT date, problems_solved FROM daily_activity WHERE username=? AND date >= date('now',${IST_SQL},'-6 days') ORDER BY date ASC`,
       [username],
     ),
     all(
-      "SELECT date FROM daily_activity WHERE username=? AND (problems_solved > 0 OR COALESCE(gate_attempts,0) > 0) AND date >= date('now','-400 days') ORDER BY date DESC",
+      `SELECT date FROM daily_activity WHERE username=? AND (problems_solved > 0 OR COALESCE(gate_attempts,0) > 0) AND date >= date('now',${IST_SQL},'-400 days') ORDER BY date DESC`,
       [username],
     ),
   ]);
@@ -2904,8 +2903,8 @@ async function calcStreak(username = me()) {
  * newest first. Current only counts if the newest day is today or yesterday.
  */
 function streakFromDates(rows, now = Date.now()) {
-  const today = new Date(now).toISOString().slice(0, 10);
-  const yesterday = new Date(now - 86400000).toISOString().slice(0, 10);
+  const today = dayOf(now);
+  const yesterday = addDays(today, -1);
   if (!rows.length) return { current: 0, best: 0 };
 
   let current = 0;
@@ -2952,7 +2951,7 @@ async function streaksFor(usernames) {
     const rows = await all(
       `SELECT username, date FROM daily_activity
        WHERE username IN (${chunk.map(() => "?").join(",")})
-         AND (problems_solved > 0 OR COALESCE(gate_attempts,0) > 0) AND date >= date('now','-400 days')
+         AND (problems_solved > 0 OR COALESCE(gate_attempts,0) > 0) AND date >= date('now',${IST_SQL},'-400 days')
        ORDER BY username, date DESC`,
       chunk,
     );
@@ -2970,8 +2969,8 @@ async function checkAchievements(problemId, verdict, { backfill = false, firstSo
   const u = me();
   if (!u) return;
   const now = new Date().toISOString();
-  const hour = new Date().getHours();
-  const today = now.slice(0, 10);
+  const hour = hourOf();
+  const today = dayOf();
 
   // Achievement definitions (static, cached) and this user's current rows,
   // read once instead of once per award.
@@ -3127,7 +3126,7 @@ function getPlayerTitle(xp, solvedCount = 0) {
 }
 
 async function getDailyChallenges() {
-  const today = new Date().toISOString().slice(0, 10);
+  const today = dayOf();
 
   // Check if today's challenges exist
   const existing = await all(
@@ -3335,22 +3334,16 @@ app.get("/api/code-replay/:submissionId", async (req, res) => {
 });
 
 /**
- * Twelve weeks of verdicts, oldest first, each week named by its Monday:
+ * Twelve weeks of verdicts, oldest first, each week named by its Monday
+ * in India:
  * [{ week, AC, WA, TLE, RE, CE, other, total }]. Weeks with no submission
  * are kept (as zeros), so the chart's spacing stays true to time.
  */
 function buildVerdictTrend(rows, now) {
-  const monday = (d) => {
-    const x = new Date(Date.UTC(d.getUTCFullYear(), d.getUTCMonth(), d.getUTCDate()));
-    x.setUTCDate(x.getUTCDate() - ((x.getUTCDay() + 6) % 7));
-    return x;
-  };
-  const start = monday(now);
+  const start = mondayOf(dayOf(now));
   const weeks = [];
   for (let i = 11; i >= 0; i--) {
-    const w = new Date(start);
-    w.setUTCDate(w.getUTCDate() - 7 * i);
-    weeks.push({ week: w.toISOString().slice(0, 10), AC: 0, WA: 0, TLE: 0, RE: 0, CE: 0, other: 0, total: 0 });
+    weeks.push({ week: addDays(start, -7 * i), AC: 0, WA: 0, TLE: 0, RE: 0, CE: 0, other: 0, total: 0 });
   }
   const byWeek = new Map(weeks.map((w) => [w.week, w]));
   for (const r of rows || []) {
@@ -3386,11 +3379,11 @@ app.get("/api/performance", async (req, res) => {
         submissions > 0 ? Math.round((acCount / submissions) * 100) : 0;
 
       /* ── Parallel independent queries (all at once) ── */
-      const today = new Date().toISOString().slice(0, 10);
+      const today = dayOf();
       // Verdicts week by week (12 weeks), each week named by its Monday.
       const verdictTrendP = all(
-        `SELECT date(substr(submitted_at,1,10),'weekday 0','-6 days') as week, verdict, COUNT(*) as count
-         FROM submissions WHERE username=${meSql()} AND submitted_at >= date('now','-84 days')
+        `SELECT date(submitted_at,${IST_SQL},'weekday 0','-6 days') as week, verdict, COUNT(*) as count
+         FROM submissions WHERE username=${meSql()} AND submitted_at >= date('now','-85 days')
          GROUP BY week, verdict ORDER BY week`,
       );
       verdictTrendP.catch(() => {});
@@ -3426,7 +3419,7 @@ app.get("/api/performance", async (req, res) => {
         all(
           `SELECT verdict, COUNT(*) as count FROM submissions WHERE username=${meSql()} GROUP BY verdict`,
         ),
-        all(`SELECT date, problems_solved, xp_earned FROM daily_activity WHERE username=${meSql()} AND date >= date('now','-365 days') ORDER BY date`),
+        all(`SELECT date, problems_solved, xp_earned FROM daily_activity WHERE username=${meSql()} AND date >= date('now',${IST_SQL},'-365 days') ORDER BY date`),
         all(`SELECT s.id, s.verdict, s.exec_time_ms, s.memory_kb, s.submitted_at, s.language,
         p.title, p.problem_id, p.platform, p.rating, p.tags
         FROM submissions s JOIN problems p ON s.problem_rowid=p.id AND s.username=${meSql()} ORDER BY s.submitted_at DESC LIMIT 20`),
@@ -3454,7 +3447,7 @@ app.get("/api/performance", async (req, res) => {
         SUM(problems_solved) as solved,
         SUM(xp_earned) as xp,
         COUNT(*) as activeDays
-        FROM daily_activity WHERE username=${meSql()} AND date >= date('now','-84 days')
+        FROM daily_activity WHERE username=${meSql()} AND date >= date('now',${IST_SQL},'-84 days')
         GROUP BY week ORDER BY week`),
         all(
           `SELECT p.tags, p.rating FROM progress pr JOIN problems p ON pr.problem_rowid=p.id AND pr.username=${meSql()} WHERE pr.status='solved' AND p.tags!='[]'`,
@@ -3463,7 +3456,7 @@ app.get("/api/performance", async (req, res) => {
           `SELECT p.tags FROM progress pr JOIN problems p ON pr.problem_rowid=p.id AND pr.username=${meSql()} WHERE pr.status='attempted' AND p.tags!='[]'`,
         ),
         all(`SELECT
-        CAST(strftime('%H', submitted_at) AS INTEGER) as hour,
+        CAST(strftime('%H', submitted_at, ${IST_SQL}) AS INTEGER) as hour,
         COUNT(*) as total,
         SUM(CASE WHEN verdict='AC' THEN 1 ELSE 0 END) as ac
         FROM submissions WHERE username=${meSql()} AND submitted_at IS NOT NULL
@@ -4425,7 +4418,7 @@ app.get("/api/nexus/testout/:subject/:node", (req, res) => {
   const reg = nexusSubjects.loadRegistry(NEXUS_NODES);
   const bank = loadGateBank();
   const ids = nexusSubjects.nodePools(reg, bank, loadGateNotes()).get(`${req.params.subject}:${req.params.node}`) || [];
-  const day = new Date().toISOString().slice(0, 10);
+  const day = dayOf();
   const qs = nexusInsight.pickQuick(ids, bank.byId, `${me() || "-"}|${req.params.node}|${day}`);
   res.json({
     ok: true,
@@ -4526,7 +4519,7 @@ app.post("/api/nexus/review/:subject/:node", async (req, res) => {
     if (!username) return res.status(401).json({ ok: false, error: "Sign in" });
     const reg = nexusSubjects.loadRegistry(NEXUS_NODES);
     const ids = (nexusSubjects.nodePools(reg, loadGateBank(), loadGateNotes()).get(`${req.params.subject}:${req.params.node}`) || []).slice(0, 30);
-    const today = new Date().toISOString().slice(0, 10);
+    const today = dayOf();
     for (const id of ids) {
       await run(
         `INSERT INTO gate_qstate(username, question_id, due) VALUES(?,?,?)

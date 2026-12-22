@@ -2,6 +2,7 @@ import { useCallback, useEffect, useMemo, useState } from 'react'
 import { useNavigate, useParams } from 'react-router-dom'
 import { api } from '@/lib/api'
 import { useApi } from '@/hooks/useApi'
+import { useCrumbs } from '@/components/shell/crumbsStore'
 import { ErrorState, LoadingBlock } from '@/components/ui'
 import { GateShell } from '@/gate/shell/GateShell'
 import { GATE_ROUTES, type GateTest } from '@/gate/api'
@@ -40,6 +41,7 @@ export default function GateTestPage() {
     [meta.data],
   )
 
+  useCrumbs(test ? [{ label: 'Tests', to: GATE_ROUTES.tests }, { label: test.title }] : null)
   const exam = test?.config.exam
   /* Sections: GA + core like the real paper, else one per subject (≤ 6), else one. */
   const { sections, sectionOf } = useMemo(() => {

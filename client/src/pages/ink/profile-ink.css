@@ -2,13 +2,14 @@
    smaller than before). After GitHub's profile: the member in a side column (a still picture,
    name, bio, people, facts, the level as one thin bar), the sections under underline tabs on the
    right. Neutral cards with --card-pad inside, hairline dividers, colour only for state and
-   links. One column below 1024 px, where the member's picture sits beside the name. */
-:root[data-ui='ink'] .pfx { max-inline-size: 1240px; }
+   links. One column where the page has under 760 px (the page's own width, so a docked panel
+   counts too), where the member's picture sits beside the name. */
+:root[data-ui='ink'] .pfx { max-inline-size: 1240px; container: pfx / inline-size; }
 :root[data-ui='ink'] .pfx-pad { padding: var(--s5); }
 
 :root[data-ui='ink'] .pfx-layout { display: grid; grid-template-columns: minmax(0, 1fr); gap: var(--s5); }
-:root[data-ui='ink'] .pfx-main { display: grid; grid-template-columns: minmax(0, 1fr); align-content: start; gap: var(--s4); min-inline-size: 0; }
-@media (min-width: 1024px) {
+:root[data-ui='ink'] .pfx-main { display: grid; grid-template-columns: minmax(0, 1fr); align-content: start; gap: var(--s4); min-inline-size: 0; container: pfx-main / inline-size; }
+@container pfx (min-width: 760px) {
   :root[data-ui='ink'] .pfx-layout { grid-template-columns: 272px minmax(0, 1fr); gap: var(--s6); align-items: start; }
   :root[data-ui='ink'] .pfx-side { position: sticky; inset-block-start: calc(var(--topbar, 56px) + var(--s4)); }
 }
@@ -70,7 +71,7 @@
 :root[data-ui='ink'] .pfx-card { padding: var(--card-pad, 20px); border-radius: var(--r-md); background-color: var(--surface-1); box-shadow: var(--shadow-1); min-inline-size: 0; }
 :root[data-ui='ink'] .pfx-stack { display: grid; grid-template-columns: minmax(0, 1fr); gap: var(--s4); align-content: start; min-inline-size: 0; }
 :root[data-ui='ink'] .pfx-pair { display: grid; grid-template-columns: minmax(0, 1fr); gap: var(--s4); align-items: start; }
-@media (min-width: 1180px) { :root[data-ui='ink'] .pfx-pair { grid-template-columns: minmax(0, 1.4fr) minmax(0, 1fr); } }
+@container pfx-main (min-width: 520px) { :root[data-ui='ink'] .pfx-pair { grid-template-columns: minmax(0, 1.4fr) minmax(0, 1fr); } }
 :root[data-ui='ink'] .pfx-h { margin: 0 0 var(--s3); color: var(--text); font: 600 var(--t-ui) / 1.3 var(--font-ui); }
 :root[data-ui='ink'] .pfx-h3 { margin: var(--s4) 0 var(--s2); color: var(--text-2); font: var(--w-label) var(--t-sm) / var(--lh-sm) var(--font-ui); }
 :root[data-ui='ink'] .pfx-section-head { display: flex; align-items: baseline; justify-content: space-between; gap: var(--s3); margin-block-end: var(--s3); }
@@ -88,7 +89,7 @@
 
 /* Set up your profile: a short list, each row one tap. */
 :root[data-ui='ink'] .pfx-steps { display: grid; grid-template-columns: minmax(0, 1fr); gap: 2px; margin: 0; padding: 0; list-style: none; }
-@media (min-width: 768px) { :root[data-ui='ink'] .pfx-steps { grid-template-columns: repeat(2, minmax(0, 1fr)); column-gap: var(--s4); } }
+@container pfx-main (min-width: 480px) { :root[data-ui='ink'] .pfx-steps { grid-template-columns: repeat(2, minmax(0, 1fr)); column-gap: var(--s4); } }
 :root[data-ui='ink'] .pfx-step { display: flex; align-items: center; gap: var(--s3); inline-size: 100%; min-block-size: 40px; padding: 0 var(--s2); margin-inline: calc(-1 * var(--s2)); border: 0; border-radius: var(--r-sm); background: none; color: var(--text); text-align: start; text-decoration: none; cursor: pointer; font: var(--w-ui) var(--t-sm) / var(--lh-sm) var(--font-ui); box-sizing: content-box; }
 :root[data-ui='ink'] a.pfx-step:hover, :root[data-ui='ink'] button.pfx-step:hover { background-color: var(--hover, var(--surface-2)); }
 :root[data-ui='ink'] span.pfx-step { cursor: default; color: var(--text-2); }
@@ -101,7 +102,8 @@
 
 /* Key numbers: one card, four cells split by hairlines. */
 :root[data-ui='ink'] .pfx-stats { display: grid; grid-template-columns: repeat(2, minmax(0, 1fr)); gap: var(--hair-w); padding: 0; overflow: hidden; background-color: var(--hair); }
-@media (min-width: 900px) { :root[data-ui='ink'] .pfx-stats { grid-template-columns: repeat(4, minmax(0, 1fr)); } }
+/* By the card's own width: a docked panel or an open sidebar leaves it narrow in a wide window. */
+@container pfx-main (min-width: 560px) { :root[data-ui='ink'] .pfx-stats { grid-template-columns: repeat(4, minmax(0, 1fr)); } }
 :root[data-ui='ink'] .pfx-stat { display: grid; align-content: start; gap: 2px; padding: var(--s4) var(--card-pad, 20px); min-inline-size: 0; background-color: var(--surface-1); }
 :root[data-ui='ink'] .pfx-stat-label { margin: 0; color: var(--text-2); font: var(--w-label) var(--t-sm) / var(--lh-sm) var(--font-ui); }
 :root[data-ui='ink'] .pfx-stat-value { margin: 2px 0 0; color: var(--text); font: 650 24px / 1.2 var(--font-ui); letter-spacing: -0.015em; overflow-wrap: anywhere; }
@@ -153,7 +155,7 @@
 /* Pinned: GitHub's grid of small cards. */
 :root[data-ui='ink'] .pfx-section-head:has(+ .pfx-pins) { margin-block-end: var(--s2); }
 :root[data-ui='ink'] .pfx-pins { display: grid; grid-template-columns: minmax(0, 1fr); gap: var(--s3); margin: 0; padding: 0; list-style: none; }
-@media (min-width: 640px) { :root[data-ui='ink'] .pfx-pins { grid-template-columns: repeat(2, minmax(0, 1fr)); } }
+@container pfx-main (min-width: 480px) { :root[data-ui='ink'] .pfx-pins { grid-template-columns: repeat(2, minmax(0, 1fr)); } }
 :root[data-ui='ink'] .pfx-pin { display: grid; gap: 2px; align-content: start; padding: var(--s3) var(--s4); }
 :root[data-ui='ink'] .pfx-pin-kind { color: var(--text-2); font: var(--w-ui) 12px / 18px var(--font-ui); }
 :root[data-ui='ink'] .pfx-pin-link { color: var(--link); font: 600 var(--t-sm) / var(--lh-sm) var(--font-ui); text-decoration: none; overflow-wrap: anywhere; }
@@ -161,7 +163,7 @@
 
 /* Badges */
 :root[data-ui='ink'] .pfx-badges { display: grid; grid-template-columns: minmax(0, 1fr); gap: var(--s2); margin: 0; padding: 0; list-style: none; }
-@media (min-width: 768px) { :root[data-ui='ink'] .pfx-badges-wide { grid-template-columns: repeat(2, minmax(0, 1fr)); } }
+@container pfx-main (min-width: 480px) { :root[data-ui='ink'] .pfx-badges-wide { grid-template-columns: repeat(2, minmax(0, 1fr)); } }
 :root[data-ui='ink'] .pfx-badge { display: flex; align-items: center; gap: var(--s3); min-block-size: 40px; }
 :root[data-ui='ink'] .pfx-badge-mark { flex: none; display: grid; place-items: center; inline-size: 32px; block-size: 32px; border-radius: var(--r-full); background-color: var(--surface-2); color: var(--text-2); }
 :root[data-ui='ink'] .pfx-badge-text { display: grid; min-inline-size: 0; }
@@ -192,7 +194,7 @@
 :root[data-ui='ink'] .pfx-pin-title { flex: 1; min-inline-size: 0; overflow-wrap: anywhere; }
 
 /* Below 1024 px: the picture beside the name, then everything in one column. */
-@media (max-width: 1023.98px) {
+@container pfx (max-width: 759.98px) {
   :root[data-ui='ink'] .pfx-who { grid-template-columns: auto minmax(0, 1fr); align-items: center; gap: var(--s4); }
   :root[data-ui='ink'] .pfx-pic { inline-size: 88px; }
   :root[data-ui='ink'] .pfx-pic-edit { inline-size: 28px; block-size: 28px; inset: auto -2px -2px auto; }

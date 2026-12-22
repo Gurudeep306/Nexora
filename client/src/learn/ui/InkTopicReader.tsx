@@ -78,7 +78,7 @@ export default function InkTopicReader({ topic, pageIndex }: { topic: Topic; pag
 
   const copyLink = () => {
     const url = `${location.origin}${location.pathname}${active ? `#${active}` : ''}`
-    void navigator.clipboard?.writeText(url).then(() => toast.success('Link copied'), () => toast.error("Couldn't copy the link"))
+    void navigator.clipboard?.writeText(url).then(() => toast.done('Link copied'), () => toast.error("Couldn't copy the link"))
   }
 
   const rows = topic.pages.map((p, i) => {

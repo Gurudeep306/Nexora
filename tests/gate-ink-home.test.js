@@ -39,3 +39,11 @@ test('suggested starts: the heaviest subjects not practised yet first', async ()
   assert.deepEqual(suggestedSubjects(weight, { ga: 20 }), ['toc', 'os', 'dbms']);
   assert.deepEqual(suggestedSubjects(weight, { ga: 1, toc: 1, os: 1, dbms: 1 }), ['ga', 'toc', 'os'], 'all practised: by weight');
 });
+
+test('an open paper is called by its name, not its id', async () => {
+  const { paperName } = await load();
+  assert.equal(paperName('cse-2018'), 'GATE CSE 2018');
+  assert.equal(paperName('cse-2014-1'), 'GATE CSE 2014 Set 1');
+  assert.equal(paperName('it-2008'), 'GATE IT 2008');
+  assert.equal(paperName('something else'), 'something else');
+});

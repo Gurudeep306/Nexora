@@ -315,7 +315,7 @@ test('web score: concept XP plus lessons, PYQs and a quarter of DSA problem XP',
 test('weekly summary: XP since the week baseline, concepts mastered since Monday', () => {
   const now = Date.UTC(2026, 9, 22, 12); // a Thursday
   const monday = ranks.weekStart(now);
-  assert.equal(new Date(monday).getUTCDay(), 1);
+  assert.equal(new Date(monday).toISOString(), '2026-10-18T18:30:00.000Z'); // Monday 19 October, 00:00 in India
   const row = { week: ranks.weekKey(now), week_base_xp: 400 };
   const nodes = [
     { completed: true, touchedAt: monday + 3600e3 },

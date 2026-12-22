@@ -4,6 +4,7 @@
   rows of one shape, so the page can filter, search, open and export them
   the same way. Pure: tested in tests/gate-ink-notebook.test.js.
 */
+import { indiaToday } from '../../examSchedule.ts'
 
 export type NoteKind = 'saved' | 'note' | 'highlight' | 'hand' | 'mistake'
 export const KIND_LABEL: Record<NoteKind, string> = { saved: 'Saved', note: 'Notes', highlight: 'Highlights', hand: 'Handwritten', mistake: 'Mistakes' }
@@ -81,7 +82,7 @@ export function filterRows(rows: NoteRow[], o: { kind?: NoteKind | null; q?: str
   )
 }
 
-const day = (t: number) => (t ? new Date(t).toISOString().slice(0, 10) : '')
+const day = (t: number) => (t ? indiaToday(t) : '')
 /** Markdown that reads well anywhere (Readwise-style): a heading per kind, a quote per highlight. */
 export function exportMarkdown(rows: NoteRow[], o: { title?: string; origin?: string } = {}): string {
   const out: string[] = [`# ${o.title ?? 'GATE notebook'}`, '']

@@ -81,12 +81,12 @@ const TODAY_LOOK: Record<TodayRow['id'], { area: AreaHue; icon: LucideIcon }> = 
 
 /** Staff only: the admin console's main places, one tap each (owner, 2026-12-19: "give me proper options for admin"). */
 const ADMIN_LINKS: { to: string; title: string; line: string; icon: LucideIcon; owner?: boolean }[] = [
-  { to: '/admin', title: 'Dashboard', line: 'Members and what needs you', icon: LayoutDashboard },
+  { to: '/admin', title: 'Dashboard', line: 'Members and to-dos', icon: LayoutDashboard },
   { to: '/admin/users', title: 'Users', line: 'Roles, bans, reset links', icon: Users },
   { to: '/admin/moderation', title: 'Moderation', line: 'Reports to review', icon: Flag },
   { to: '/admin/announcements', title: 'Announcements', line: 'A note to everyone', icon: Megaphone },
   { to: '/admin/site', title: 'Site settings', line: 'Features, email, access', icon: Settings, owner: true },
-  { to: '/admin/sitemap', title: 'Site map', line: 'Pages and who sees them', icon: MapIcon, owner: true },
+  { to: '/admin/sitemap', title: 'Site map', line: 'Who sees each page', icon: MapIcon, owner: true },
   { to: '/admin/system', title: 'Server health', line: 'Uptime and errors', icon: Activity },
   { to: '/admin/audit', title: 'Audit log', line: 'Every staff action', icon: ScrollText },
 ]
@@ -277,9 +277,10 @@ export default function InkHome() {
                 {cont ? 'Continue learning' : 'Start here'}
               </h2>
               {target && (
-                <kbd className="home-kbd" aria-label="Press c to continue">
-                  c
-                </kbd>
+                <span className="home-kbd" aria-label="Press C to continue">
+                  <kbd>C</kbd>
+                  <span aria-hidden="true">to continue</span>
+                </span>
               )}
             </div>
             {cont ? (

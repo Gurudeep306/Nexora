@@ -1,6 +1,6 @@
-import { useState } from 'react'
+import { Suspense, lazy, useState, type ComponentType } from 'react'
 import { Navigate, useLocation, useNavigate, useParams } from 'react-router-dom'
-import { Activity, Bell, Bot, Briefcase, Code2, Database, Flag, Globe, KeyRound, LayoutDashboard, ListChecks, Map as MapIcon, Mic, Radio, Server, Users } from '@/components/icon/lucide'
+import { Activity, Bell, Bug, Bot, Briefcase, Code2, Database, Flag, Globe, KeyRound, LayoutDashboard, ListChecks, Map as MapIcon, Mic, Radio, Server, Users } from '@/components/icon/lucide'
 import '@/components/site/brand.css'
 import '@/components/admin/desk.css'
 import { MarkLoader } from '@/components/brand/Logo'
@@ -10,30 +10,56 @@ import { refreshBadges } from '@/lib/badges'
 import { useSite } from '@/context/SiteContext'
 import { Failed } from '@/components/admin/kit'
 import { adminPath, legacyTarget, sectionOf } from '@/components/admin/console/addresses'
-import { UserDrawer } from '@/components/admin/UserDrawer'
-import { AnnouncementsInk } from '@/components/admin/console/ink/AnnouncementsInk'
-import { AuditInk } from '@/components/admin/console/ink/AuditInk'
-import { SourcesInk } from '@/components/admin/console/ink/SourcesInk'
-import { AuthoredInk } from '@/components/admin/console/ink/AuthoredInk'
-import { RunnersInk } from '@/components/admin/console/ink/RunnersInk'
-import { StaffInk } from '@/components/admin/console/ink/StaffInk'
-import { SiteMapInk } from '@/components/admin/console/ink/SiteMapInk'
-import { SystemInk } from '@/components/admin/console/ink/SystemInk'
 import '@/components/admin/ai.css'
 import NotFoundPage from '@/pages/NotFoundPage'
 import { InkConsole, type InkGroup, type SiteState } from '@/components/admin/console/ink/InkConsole'
 import { NoAccess, ReadOnlyNote } from '@/components/admin/console/ink/states'
-import { DashboardInk } from '@/components/admin/console/ink/DashboardInk'
-import { AiInk } from '@/components/admin/console/ink/AiInk'
-import { ModerationInk } from '@/components/admin/console/ink/ModerationInk'
-import { LiveInk } from '@/components/admin/console/ink/LiveInk'
-import { UsersInk } from '@/components/admin/console/ink/UsersInk'
-import { SettingsInk } from '@/components/admin/console/ink/SettingsInk'
-import { VoiceInk } from '@/components/admin/console/ink/VoiceInk'
-import { JobsInk } from '@/components/admin/console/ink/JobsInk'
+import { useAttention } from '@/components/admin/console/ink/attention'
 import type { AdminMe } from '@/components/admin/types'
 
-type SectionId = 'overview' | 'users' | 'staff' | 'moderation' | 'site' | 'sitemap' | 'ai' | 'voice' | 'live' | 'runners' | 'sources' | 'authored' | 'announcements' | 'jobs' | 'system' | 'audit'
+/* Each section is its own file, fetched when it is opened (or when the pointer
+   reaches its link), so opening Admin never waits for the sections you don't use. */
+const load = {
+  overview: () => import('@/components/admin/console/ink/DashboardInk'),
+  users: () => import('@/components/admin/console/ink/UsersInk'),
+  drawer: () => import('@/components/admin/console/ink/MemberSheet'),
+  staff: () => import('@/components/admin/console/ink/StaffInk'),
+  moderation: () => import('@/components/admin/console/ink/ModerationInk'),
+  sources: () => import('@/components/admin/console/ink/SourcesInk'),
+  authored: () => import('@/components/admin/console/ink/AuthoredInk'),
+  jobs: () => import('@/components/admin/console/ink/JobsInk'),
+  announcements: () => import('@/components/admin/console/ink/AnnouncementsInk'),
+  site: () => import('@/components/admin/console/ink/SettingsInk'),
+  sitemap: () => import('@/components/admin/console/ink/SiteMapInk'),
+  live: () => import('@/components/admin/console/ink/LiveInk'),
+  runners: () => import('@/components/admin/console/ink/RunnersInk'),
+  ai: () => import('@/components/admin/console/ink/AiInk'),
+  voice: () => import('@/components/admin/console/ink/VoiceInk'),
+  errors: () => import('@/components/admin/console/ink/ErrorsInk'),
+  system: () => import('@/components/admin/console/ink/SystemInk'),
+  audit: () => import('@/components/admin/console/ink/AuditInk'),
+}
+const part = <M, P>(get: () => Promise<M>, pick: (m: M) => ComponentType<P>) => lazy(() => get().then((m) => ({ default: pick(m) })))
+const DashboardInk = part(load.overview, (m) => m.DashboardInk)
+const UsersInk = part(load.users, (m) => m.UsersInk)
+const MemberSheet = part(load.drawer, (m) => m.MemberSheet)
+const StaffInk = part(load.staff, (m) => m.StaffInk)
+const ModerationInk = part(load.moderation, (m) => m.ModerationInk)
+const SourcesInk = part(load.sources, (m) => m.SourcesInk)
+const AuthoredInk = part(load.authored, (m) => m.AuthoredInk)
+const JobsInk = part(load.jobs, (m) => m.JobsInk)
+const AnnouncementsInk = part(load.announcements, (m) => m.AnnouncementsInk)
+const SettingsInk = part(load.site, (m) => m.SettingsInk)
+const SiteMapInk = part(load.sitemap, (m) => m.SiteMapInk)
+const LiveInk = part(load.live, (m) => m.LiveInk)
+const RunnersInk = part(load.runners, (m) => m.RunnersInk)
+const AiInk = part(load.ai, (m) => m.AiInk)
+const VoiceInk = part(load.voice, (m) => m.VoiceInk)
+const ErrorsInk = part(load.errors, (m) => m.ErrorsInk)
+const SystemInk = part(load.system, (m) => m.SystemInk)
+const AuditInk = part(load.audit, (m) => m.AuditInk)
+
+type SectionId = 'overview' | 'users' | 'staff' | 'moderation' | 'site' | 'sitemap' | 'ai' | 'voice' | 'live' | 'runners' | 'sources' | 'authored' | 'announcements' | 'jobs' | 'errors' | 'system' | 'audit'
 
 /* The console's sections, grouped as in Shadcn Admin's sidebar (MIT). Each has
    the permission that opens it; the server decides the final level per person. */
@@ -58,8 +84,8 @@ const SECTIONS: { id: string; group: string; items: SectionDef[] }[] = [
     id: 'people',
     group: 'People',
     items: [
-      { id: 'users', label: 'Users', icon: Users, perm: 'users.view', blurb: 'Search accounts; change roles and permissions; verify, warn, suspend or ban; act on many at once; export as CSV.', sentence: 'Every account: find a member, change a role, act on many at once.', width: 'full' },
-      { id: 'staff', label: 'Staff access', icon: KeyRound, perm: 'staff.access', blurb: 'Who on the team can see or change each part of Admin.', sentence: 'The server checks every request; a hidden section stays shut even by address.', width: 'small' },
+      { id: 'users', label: 'Users', icon: Users, perm: 'users.view', blurb: 'Search accounts; change roles and permissions; verify, warn, suspend or ban; act on many at once; export as CSV.', sentence: 'Every account: find a member, change a role, act on many at once.', width: 'default' },
+      { id: 'staff', label: 'Staff access', icon: KeyRound, perm: 'staff.access', blurb: 'Who on the team can see or change each part of Admin.', sentence: 'The server checks every request; a hidden section stays shut even by address.', width: 'default' },
       { id: 'moderation', label: 'Moderation', icon: Flag, perm: 'content.moderate', blurb: 'Reports from the community: remove, restore, resolve.', sentence: 'Reports from the community: look, then remove, restore or resolve.', width: 'default' },
     ],
   },
@@ -69,7 +95,7 @@ const SECTIONS: { id: string; group: string; items: SectionDef[] }[] = [
     items: [
       { id: 'sources', label: 'Problem sources', icon: Database, perm: 'problems.manage', blurb: 'Which judges problems come from, kept in sync and tested live.', sentence: 'The judges problems come from, kept in sync and tested live.', width: 'default' },
       { id: 'authored', label: 'Authored problems', icon: Code2, perm: 'problems.author', blurb: 'Coding problems we write ourselves: statement, tests, checker, editorial and solutions in five languages.', sentence: 'Problems we write ourselves, with tests, a checker and five solutions.', width: 'default' },
-      { id: 'jobs', label: 'Jobs', icon: Briefcase, perm: 'jobs.manage', blurb: 'Where openings come from, each company feed’s health, the review queue, board companies and reports.', sentence: 'Where openings come from, feed health, the review queue and reports.', width: 'full' },
+      { id: 'jobs', label: 'Jobs', icon: Briefcase, perm: 'jobs.manage', blurb: 'Where openings come from, each company feed’s health, the review queue, board companies and reports.', sentence: 'Where openings come from, feed health, the review queue and reports.', width: 'default' },
       { id: 'announcements', label: 'Announcements', icon: Bell, perm: 'announcements.post', blurb: 'The bar above every page, and notifications to everyone.', sentence: 'The bar above every page, and notifications to everyone.', width: 'default' },
     ],
   },
@@ -77,8 +103,8 @@ const SECTIONS: { id: string; group: string; items: SectionDef[] }[] = [
     id: 'site',
     group: 'Site',
     items: [
-      { id: 'site', label: 'Settings', icon: Globe, perm: 'site.settings', blurb: 'Private mode, early access, sign-ups, feature flags, maintenance, email and the default look.', sentence: 'Private mode, sign-ups, features, maintenance, email and the default look.', width: 'small' },
-      { id: 'sitemap', label: 'Site map', icon: MapIcon, perm: 'site.settings', blurb: 'Every part of the site: who sees it, and where its code lives.', sentence: 'Every part of the site: who sees it, and where its code lives.', width: 'full' },
+      { id: 'site', label: 'Settings', icon: Globe, perm: 'site.settings', blurb: 'Private mode, early access, sign-ups, feature flags, maintenance, email and the default look.', sentence: 'Private mode, sign-ups, features, maintenance, email and the default look.', width: 'default' },
+      { id: 'sitemap', label: 'Site map', icon: MapIcon, perm: 'site.settings', blurb: 'Every part of the site: who sees it, and where its code lives.', sentence: 'Every part of the site: who sees it, and where its code lives.', width: 'default' },
       { id: 'live', label: 'Live', icon: Radio, perm: 'site.settings', blurb: 'Study rooms and calls: how they connect, the video server keys, room size and the monthly limit.', sentence: 'How study rooms and calls connect, and the monthly video limit.', width: 'default' },
       { id: 'runners', label: 'Code runners', icon: Server, perm: 'runners.manage', blurb: 'Our own servers that run code first, each backing up the others, with the free public runners behind them.', sentence: 'Our own servers run code first; the free public runners stand behind them.', width: 'default' },
     ],
@@ -87,16 +113,17 @@ const SECTIONS: { id: string; group: string; items: SectionDef[] }[] = [
     id: 'ai',
     group: 'AI',
     items: [
-      { id: 'ai', label: 'AI models', icon: Bot, perm: 'ai.manage', blurb: 'Which AI the site uses: providers, keys, a model for each feature, and the daily budget.', sentence: 'Providers, keys, a model for each feature, and the daily budget.', width: 'small' },
-      { id: 'voice', label: 'Voice recognition', icon: Mic, perm: 'ai.manage', blurb: 'Speech-to-text services for Indian speech, switching by themselves before any free limit runs out.', sentence: 'Speech-to-text for Indian speech, moving on before any free limit runs out.', width: 'small' },
+      { id: 'ai', label: 'AI models', icon: Bot, perm: 'ai.manage', blurb: 'Which AI the site uses: providers, keys, a model for each feature, and the daily budget.', sentence: 'Providers, keys, a model for each feature, and the daily budget.', width: 'default' },
+      { id: 'voice', label: 'Voice recognition', icon: Mic, perm: 'ai.manage', blurb: 'Speech-to-text services for Indian speech, switching by themselves before any free limit runs out.', sentence: 'Speech-to-text for Indian speech, moving on before any free limit runs out.', width: 'default' },
     ],
   },
   {
     id: 'system',
     group: 'System',
     items: [
-      { id: 'system', label: 'Server health', icon: Activity, perm: 'analytics.view', blurb: 'The server’s health right now, the database, and owner-only upkeep.', sentence: 'The server and database right now, and owner-only upkeep.', width: 'small' },
-      { id: 'audit', label: 'Audit log', icon: ListChecks, perm: 'audit.view', blurb: 'Every admin action: who, what, when, from where.', sentence: 'Every admin action: who, what, when and from where.', width: 'full' },
+      { id: 'errors', label: 'Device errors', icon: Bug, perm: 'analytics.view', blurb: 'Pages that broke on members’ devices: find one reference, then mark each failure fixed or ignored.', sentence: 'Pages that broke on members’ devices: find one, fix it, mark it done.', width: 'default' },
+      { id: 'system', label: 'Server health', icon: Activity, perm: 'analytics.view', blurb: 'The server’s health right now, the database, and owner-only upkeep.', sentence: 'The server and database right now, and owner-only upkeep.', width: 'default' },
+      { id: 'audit', label: 'Audit log', icon: ListChecks, perm: 'audit.view', blurb: 'Every admin action: who, what, when, from where.', sentence: 'Every admin action: who, what, when and from where.', width: 'default' },
     ],
   },
 ]
@@ -108,6 +135,7 @@ export default function AdminPage() {
   const location = useLocation()
   const [revision, setRevision] = useState(0)
   const { status } = useSite()
+  const { data: attention, refresh: refreshAttention } = useAttention()
   const navigate = useNavigate()
 
   // Old links (/admin?section=x&user=y) move to the section's own address.
@@ -128,7 +156,7 @@ export default function AdminPage() {
   const can = (p: string) => me.isOwner || me.permissions.includes(p)
   // Each section's level comes from the server (role, permissions and Staff access).
   const levelOf = (id: SectionId) =>
-    id === 'staff' ? (me.canStaff ? 'edit' : 'none') : id === 'system' ? (can('analytics.view') ? 'edit' : 'none') : (me.sections?.[id] ?? (can(ALL.find((s) => s.id === id)!.perm) ? 'edit' : 'none'))
+    id === 'staff' ? (me.canStaff ? 'edit' : 'none') : id === 'system' || id === 'errors' ? (can('analytics.view') ? 'edit' : 'none') : (me.sections?.[id] ?? (can(ALL.find((s) => s.id === id)!.perm) ? 'edit' : 'none'))
   const shown = (s: { id: SectionId }) => levelOf(s.id) !== 'none'
   const visible = ALL.filter(shown)
   const requested = sectionOf(slug) as SectionId
@@ -151,12 +179,13 @@ export default function AdminPage() {
   const changed = () => {
     setRevision((r) => r + 1)
     refreshBadges()
+    refreshAttention()
   }
   if (visible.length === 0) return <Failed message="Your permissions don't include any admin sections yet." />
 
   const sections = (
-    <>
-      {current?.id === 'overview' && <DashboardInk key={revision} onOpenUser={setUser} onGo={go} can={(id) => levelOf(id as SectionId) !== 'none'} />}
+    <Suspense fallback={<div className="aci-loading" aria-busy="true"><span /><span /></div>}>
+      {current?.id === 'overview' && <DashboardInk key={revision} onOpenUser={setUser} onGo={go} can={(id) => levelOf(id as SectionId) !== 'none'} attention={attention} />}
       {current?.id === 'users' && <UsersInk onOpenUser={setUser} revision={revision} me={me} onChanged={changed} />}
       {current?.id === 'staff' && <StaffInk />}
       {current?.id === 'site' && <SettingsInk />}
@@ -169,17 +198,22 @@ export default function AdminPage() {
       {current?.id === 'sources' && <SourcesInk />}
       {current?.id === 'authored' && <AuthoredInk />}
       {current?.id === 'announcements' && <AnnouncementsInk me={me} />}
-      {current?.id === 'moderation' && <ModerationInk me={me} onOpenUser={setUser} onChanged={refetch} />}
+      {current?.id === 'moderation' && <ModerationInk me={me} onOpenUser={setUser} onChanged={() => { refetch(); refreshAttention() }} />}
+      {current?.id === 'errors' && <ErrorsInk onChanged={refreshAttention} />}
       {current?.id === 'system' && <SystemInk me={me} />}
       {current?.id === 'audit' && <AuditInk />}
-      {levelOf('users') !== 'none' && <UserDrawer username={openUser} me={me} onClose={() => setUser(null)} onChanged={changed} />}
-    </>
+      {levelOf('users') !== 'none' && (
+        <Suspense fallback={null}>
+          <MemberSheet username={openUser} me={me} onClose={() => setUser(null)} onChanged={changed} />
+        </Suspense>
+      )}
+    </Suspense>
   )
 
   const inkGroups: InkGroup[] = SECTIONS.map((g) => ({
     id: g.id,
     label: g.group,
-    items: g.items.filter(shown).map((s) => ({ id: s.id, label: s.label, icon: s.icon, sentence: s.sentence, width: s.width, badge: s.id === 'moderation' ? me.counts.openReports : null })),
+    items: g.items.filter(shown).map((s) => ({ id: s.id, label: s.label, icon: s.icon, sentence: s.sentence, width: s.width, badge: s.id === 'moderation' ? (attention?.reports ?? me.counts.openReports) : s.id === 'errors' ? (attention?.deviceErrors ?? null) : null })),
   })).filter((g) => g.items.length)
   const site: SiteState = status?.maintenance ? 'maintenance' : status?.private ? 'private' : 'public'
   const inkCurrent = denied ? null : (inkGroups.flatMap((g) => g.items).find((i) => i.id === current?.id) ?? null)
@@ -191,7 +225,8 @@ export default function AdminPage() {
       onGo={go}
       me={me}
       site={site}
-      reports={me.counts.openReports ?? 0}
+      attention={attention}
+      onPeek={(id) => void load[id as SectionId]?.().catch(() => {})}
       canExport={levelOf('users') !== 'none'}
       note={!denied && current && levelOf(current.id) === 'view' ? <ReadOnlyNote /> : null}
     >

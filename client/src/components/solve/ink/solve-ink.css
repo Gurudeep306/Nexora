@@ -41,9 +41,9 @@
 :root[data-ui='ink'] .sv-body { flex: 1 1 auto; min-block-size: 0; overflow: auto; }
 :root[data-ui='ink'] .sv-statement { overscroll-behavior: contain; }
 :root[data-ui='ink'] .sv-editor-body { overflow: hidden; }
-:root[data-ui='ink'] .sv-editor-zoom { position: absolute; inset-block-start: var(--s1); inset-inline-end: var(--s1); z-index: 2; opacity: 0; transition: opacity var(--d-hover) var(--ease-hover); }
-:root[data-ui='ink'] .sv-editor:is(:hover, :focus-within) .sv-editor-zoom { opacity: 1; }
-:root[data-ui='ink'] .sv-editor-zoom:focus-visible { opacity: 1; }
+:root[data-ui='ink'] .sv-editor-zoom { position: absolute; inset-block-start: 9px; inset-inline-end: var(--s1); z-index: 2; }
+/* The editor's own bar leaves the zoom button its place; it used to lie over Editor settings. */
+:root[data-ui='ink'] .sv-editor:has(> .sv-editor-zoom) [data-editor-bar] { padding-inline-end: calc(28px + 2 * var(--s1)); }
 
 /* separators: 1px hairline, 8px hit area, a 2px link line on hover or drag */
 :root[data-ui='ink'] .sv-group [data-slot='resizable-handle'] { background-color: var(--hair); }

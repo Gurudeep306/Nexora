@@ -1,0 +1,59 @@
+/* Admin → a member's sheet (MemberSheet.tsx). Prefix amb-: plain words and
+   hairline rows, status as a dot and words, one danger colour. */
+:root[data-ui='ink'] .amb { display: grid; grid-template-columns: minmax(0, 1fr); align-content: start; gap: var(--s4); }
+:root[data-ui='ink'] .amb-who { display: flex; align-items: center; gap: var(--s3); min-inline-size: 0; }
+:root[data-ui='ink'] .amb-who-text { display: grid; min-inline-size: 0; }
+:root[data-ui='ink'] .amb-title { display: flex; align-items: center; gap: 6px; min-inline-size: 0; overflow-wrap: anywhere; }
+:root[data-ui='ink'] .amb-handle { overflow-wrap: anywhere; }
+:root[data-ui='ink'] .amb-facts { display: flex; flex-wrap: wrap; gap: 2px var(--s4); margin: 0; color: var(--text-2); font: var(--w-ui) var(--t-sm) / var(--lh-sm) var(--font-ui); }
+:root[data-ui='ink'] .amb-status { display: inline-flex; align-items: center; gap: 6px; color: var(--text); }
+:root[data-ui='ink'] .amb-dot { flex: none; inline-size: 6px; block-size: 6px; border-radius: var(--r-full); background-color: var(--text-3); }
+:root[data-ui='ink'] .amb-status[data-tone='ok'] .amb-dot { background-color: var(--ok); }
+:root[data-ui='ink'] .amb-status[data-tone='err'] .amb-dot { background-color: var(--err); }
+:root[data-ui='ink'] :is(.amb-acts, .amb-inline) { display: flex; flex-wrap: wrap; align-items: center; gap: var(--s2); }
+:root[data-ui='ink'] form.amb-inline > .amb-input, :root[data-ui='ink'] .amb-box .amb-inline > .amb-input { flex: 1 1 200px; inline-size: auto; }
+
+:root[data-ui='ink'] .amb-pane { display: grid; grid-template-columns: minmax(0, 1fr); gap: var(--s5); padding-block: var(--s4) var(--s6); }
+:root[data-ui='ink'] .amb-part { display: grid; grid-template-columns: minmax(0, 1fr); justify-items: start; gap: var(--s2); }
+:root[data-ui='ink'] .amb-part > :is(ul, form, .amb-box, .amb-days) { inline-size: 100%; }
+:root[data-ui='ink'] .amb-h { margin: 0; color: var(--text); font: var(--w-label) var(--t-ui) / var(--lh-sm) var(--font-ui); }
+:root[data-ui='ink'] .amb-hint { margin: 0; color: var(--text-2); font: var(--w-ui) var(--t-sm) / var(--lh-sm) var(--font-ui); overflow-wrap: anywhere; }
+:root[data-ui='ink'] .amb-h + .amb-hint { margin-block-start: calc(-1 * var(--s1)); }
+:root[data-ui='ink'] .amb-name { color: var(--text); font: var(--w-label) var(--t-sm) / var(--lh-sm) var(--font-ui); }
+:root[data-ui='ink'] .amb-own { color: var(--text-2); font-weight: var(--w-ui); }
+:root[data-ui='ink'] .amb-box { padding: var(--s3) var(--s4); border-radius: var(--r-sm); background-color: var(--surface-2); }
+:root[data-ui='ink'] .amb-box > .amb-inline { margin-block-start: var(--s2); }
+:root[data-ui='ink'] .amb-skel { block-size: 360px; border-radius: var(--r-md); background-color: var(--surface-2); }
+
+/* Eight numbers, four to a row, hairlines between the rows only. */
+:root[data-ui='ink'] .amb-stats { display: grid; grid-template-columns: repeat(auto-fit, minmax(112px, 1fr)); gap: var(--s4) var(--s3); margin: 0; padding: var(--s4); border-radius: var(--r-md); background-color: var(--surface-2); }
+:root[data-ui='ink'] .amb-stats dt { color: var(--text-2); font: var(--w-ui) var(--t-sm) / var(--lh-sm) var(--font-ui); }
+:root[data-ui='ink'] .amb-stats dd { margin: 0; color: var(--text); font: var(--w-label) var(--t-h4) / var(--lh-h4) var(--font-ui); }
+:root[data-ui='ink'] .amb-days { display: flex; gap: 3px; }
+:root[data-ui='ink'] .amb-days > span { flex: 1; block-size: 24px; border-radius: 3px; background-color: var(--surface-2); }
+:root[data-ui='ink'] .amb-days > span[data-on] { background-color: var(--hue-jade-9); }
+
+:root[data-ui='ink'] :is(.amb-list, .amb-log) { margin: 0; padding: 0; list-style: none; }
+:root[data-ui='ink'] .amb-row { display: flex; align-items: center; justify-content: space-between; gap: var(--s4); }
+:root[data-ui='ink'] .amb-list > .amb-row { padding-block: 10px; }
+:root[data-ui='ink'] :is(.amb-list, .amb-log) > li + li { border-block-start: 1px solid var(--hair); }
+:root[data-ui='ink'] .amb-row-text { display: grid; min-inline-size: 0; }
+:root[data-ui='ink'] .amb-row > :last-child { flex: none; }
+:root[data-ui='ink'] .amb-link { padding: 0; border: 0; background: none; color: var(--link); cursor: pointer; font: var(--w-ui) var(--t-sm) / var(--lh-sm) var(--font-ui); text-decoration: underline; text-underline-offset: 3px; }
+:root[data-ui='ink'] .amb-link:focus-visible { outline: 2px solid var(--link); outline-offset: 2px; border-radius: var(--r-xs); }
+:root[data-ui='ink'] .amb-log > li { display: flex; align-items: center; gap: var(--s3); padding-block: var(--s2); color: var(--text-2); font: var(--w-ui) var(--t-sm) / var(--lh-sm) var(--font-ui); }
+:root[data-ui='ink'] .amb-log > li > :last-child { flex: none; }
+:root[data-ui='ink'] .amb-log-main { flex: 1; min-inline-size: 0; color: var(--text); overflow-wrap: anywhere; }
+:root[data-ui='ink'] .amb-verdict { flex: none; min-inline-size: 56px; }
+:root[data-ui='ink'] code.amb-log-main { font: var(--w-ui) var(--t-cap) / var(--lh-sm) var(--font-code); }
+
+:root[data-ui='ink'] .amb-form { display: grid; justify-items: start; gap: var(--s3); }
+:root[data-ui='ink'] .amb-input { inline-size: 100%; min-inline-size: 0; min-block-size: 36px; padding: var(--s2) var(--s3); border: 0; border-radius: var(--r-sm); background-color: var(--surface-2); color: var(--text); font: var(--w-regular) var(--t-sm) / var(--lh-sm) var(--font-ui); resize: vertical; }
+:root[data-ui='ink'] .amb-box .amb-input { background-color: var(--surface-1); }
+:root[data-ui='ink'] .amb-input:focus-visible { outline: 2px solid var(--link); outline-offset: 0; }
+:root[data-ui='ink'] .amb-role { inline-size: min(240px, 100%); }
+:root[data-ui='ink'] .amb-length { inline-size: 160px; }
+@media (max-width: 639.98px) {
+  :root[data-ui='ink'] .amb-row:has(> .amb-inline) { flex-wrap: wrap; gap: var(--s2) var(--s4); }
+  :root[data-ui='ink'] .amb-log > li { flex-wrap: wrap; gap: 0 var(--s3); }
+}

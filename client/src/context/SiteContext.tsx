@@ -129,7 +129,7 @@ export function SiteProvider({ children }: { children: ReactNode }) {
     if (!socket) return
     const onUpdate = () => void refresh()
     const onBroadcast = (a: Announcement) => {
-      toast.info(a.title || 'Announcement', a.body)
+      toast.done(a.title || 'Announcement', a.body)
       void refresh()
     }
     socket.on('site:update', onUpdate)
