@@ -5,7 +5,7 @@ Part 27 of [PARTS.md](../PARTS.md). Whoever writes here wrote none of the lesson
 | File | Covers | Read at |
 |---|---|---|
 | [01.md](01.md) | the shared format, then `pl-loops` | launch branch, `b609671` |
-| [02.md](02.md) | the course home and Your next language | PR 697, `8887538` |
+| [02.md](02.md) | the course home and Your next language | PR 697, `8887538`; again at `872e7e4`: its findings are fixed |
 | [03.md](03.md) | the six stops of Start and Values | PR 715, `b6780cf` |
 | [04.md](04.md) | conditions, if and patterns | PR 699, `05eee7a` |
 
