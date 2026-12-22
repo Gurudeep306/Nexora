@@ -2484,7 +2484,7 @@
     689
    ],
    "lessons": 20,
-   "pyqs": 73,
+   "pyqs": 74,
    "written": 2,
    "size": {
     "w": 1622,
@@ -2568,7 +2568,7 @@
        "pyq": [
         "toc/regular"
        ],
-       "pyqs": 2
+       "pyqs": 3
       },
       {
        "id": "automaton-to-regex",
