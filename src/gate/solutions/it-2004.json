@@ -525,6 +525,7 @@
           "reason": "True: finite languages are regular."
         }
       ],
+      "shortcut": "Read C first: “deterministic and nondeterministic pushdown automata … the same” is false because of $ww^R$. The other three need no reading.\n\n- **Works when:** the statement is about all languages a PDA can accept.\n- **Fails when:** it is limited to regular languages. Both kinds of PDA accept every one of them, so it would be true.",
       "verification": "{ww^R} needs a guess for the middle of the string, so no DPDA accepts it, while an NPDA does."
     },
     "it-2004-it-10": {
@@ -2271,6 +2272,7 @@
           "reason": "bab: middle symbol a ⇒ accepted."
         }
       ],
+      "shortcut": "Both letters push the **same** symbol, so the stack holds only a length. A string is accepted when its length is odd and its middle letter is a. The middle of `aabab` is b. Mark B.\n\n- **Works when:** every push stores the same symbol, and every pop accepts either letter.\n- **Fails when:** b pushes its own symbol. Then the second half must mirror the first, and `aab` is rejected although its middle is a.",
       "pitfalls": [
         "Thinking only palindromes are accepted — the PDA pushes $a$ for any symbol, so only lengths and the middle symbol matter."
       ],

@@ -3631,6 +3631,7 @@
           "reason": "01001 is the complement without reversal; the first 0 meets top 0 → stuck."
         }
       ],
+      "shortcut": "6 letters are given and 5 follow, so one middle letter is skipped: the sixth. Take the first five, `10110`, write them backwards, `01101`, and flip each bit: `10010`. Mark B.\n\n- **Works when:** exactly one letter more is given than follows.\n- **Fails when:** the option has 6 letters. Then nothing is skipped, and all six are turned round: `110010`.",
       "verification": "Stack after pushing 10110 (top last): 1,0,1,1,0. Reading 1,0,0,1,0 pops 0,1,1,0,1 — each a complement match — leaving ⊥, then ε-move to $q_2$."
     },
     "cse-2015-1-cs-52": {

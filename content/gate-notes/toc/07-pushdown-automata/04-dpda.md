@@ -3,10 +3,10 @@ id: dpda
 subject: toc
 chapter: pushdown-automata
 title: Deterministic PDA and guessing
-order: 3
+order: 4
 prerequisites: [pda, cfg-and-pda]
 pyq_topics: [toc/cfg, toc/tm]
-est_minutes: 30
+est_minutes: 40
 difficulty: core
 status: published
 needs_review: false
@@ -36,11 +36,6 @@ no letter may be read with the same state and top.
 
 A language is a **DCFL** (deterministic context-free language) when some DPDA accepts it by **final
 state**.
-:::
-
-:::note{#note-prefix title="Why by final state?" depth="deep"}
-Once a DPDA has emptied its stack, it cannot move. So if it accepts `a` by empty stack, it can never
-accept `ab`. By empty stack, a DPDA cannot even accept the regular language $a^*$.
 :::
 
 ## Does guessing add power?
@@ -77,6 +72,14 @@ A DFA is a DPDA that ignores its stack. So **every regular language is a DCFL**.
 only “languages that need a stack”.
 :::
 
+:::trick{#trick-pda-row title="Only the PDA row has a gap" depth="quick"}
+Cross out the finite and the Turing pairs. The pair with “pushdown” is the odd one.
+
+- **Works when:** the question compares **languages**, and the two machines differ only in guessing.
+- **Fails when:** it compares size or speed, or two different kinds of machine.
+- **Example:** an NFA with 4 states finds “third letter from the end is a”. A DFA needs 8. The same languages, not the same size.
+:::
+
 :::pyq{id="cse-2025-2-cs-14" view="row" title="What can a DPDA always accept?" tests="trap-regular" depth="quick"}
 :::
 :::pyq{id="cse-2011-cs-8" view="row" title="Which pair differs?" tests="fig-power" depth="quick"}
@@ -93,9 +96,9 @@ only “languages that need a stack”.
 :::
 :::pyq{id="cse-1992-a-2-xx" view="row" title="When can guessing be removed?" tests="fig-power" depth="quick"}
 :::
-:::practice{id="nx-toc-07-03-q01" view="row" title="Four statements about power" depth="quick"}
+:::practice{id="nx-toc-07-04-q01" view="row" title="Four statements about power" depth="quick"}
 :::
-:::practice{id="nx-toc-07-03-q02" view="row" title="Which two are equal?" depth="quick"}
+:::practice{id="nx-toc-07-04-q02" view="row" title="Which two are equal?" depth="quick"}
 :::
 
 ## Which language is deterministic?
@@ -124,6 +127,14 @@ Yes. With $a^nb^{2n}$ in place of $a^nc^{2n}$ there is no signal, and the answer
 :::
 ::::
 
+:::trick{#trick-two-futures title="Try two futures" depth="quick"}
+Take one prefix that can go on in two ways: once the next letter must be stored, once it must be matched. The machine needs a guess.
+
+- **Works when:** the **same** next letter needs both.
+- **Fails when:** a different letter decides, or the state can keep both answers open.
+- **Example:** after `aa` in $ww^R$, the next a may be stored or matched. After `aa` in $a^nb^n$ or $a^nc^{2n}$, the letter b or c decides.
+:::
+
 :::trap{#trap-closure title="Complement yes, union no" depth="quick"}
 DCFLs are closed under **complement**, but not under union or intersection. For general CFLs only union
 holds. The three closures are easy to mix up.
@@ -140,8 +151,6 @@ The strings with a, b and c that it accepts are $a^nb^nc^n$ and nothing else. Th
 context-free, so $D$ cannot exist.
 :::
 
-:::pyq{id="cse-2020-cs-10" view="row" title="Three statements about one language" tests="fig-no-guess" depth="quick"}
-:::
 :::pyq{id="cse-2014-3-cs-36" view="row" title="Three languages over 0, 1 and c" tests="fig-signal" depth="quick"}
 :::
 :::pyq{id="cse-2007-cs-30" view="row" title="A 2 in the middle" tests="fig-signal" depth="quick"}
@@ -152,11 +161,99 @@ context-free, so $D$ cannot exist.
 :::
 :::pyq{id="cse-1997-a-46" view="row" title="Four languages over a, b and c" tests="fig-signal" depth="quick"}
 :::
-:::practice{id="nx-toc-07-03-q03" view="row" title="Pick every deterministic one" depth="quick"}
+:::practice{id="nx-toc-07-04-q03" view="row" title="Pick every deterministic one" depth="quick"}
 :::
-:::practice{id="nx-toc-07-03-q04" view="row" title="Which moves can live together?" depth="quick"}
+:::practice{id="nx-toc-07-04-q04" view="row" title="Which moves can live together?" depth="quick"}
 :::
-:::practice{id="nx-toc-07-03-q05" view="row" title="The signal at the front, or at the end" depth="quick"}
+:::practice{id="nx-toc-07-04-q05" view="row" title="The signal at the front, or at the end" depth="quick"}
+:::
+
+## Between regular and context-free
+
+**Spot it:** “LL($k$)”, “LR”, “unambiguous grammar” or “inherently ambiguous” next to “deterministic”.
+
+The less a machine must guess, the simpler the grammar. That gives five classes, one inside the other.
+
+:::machine{#fig-rings spec="toc-07-rings" depth="quick"}
+:::
+
+**Rule:** every DCFL has an unambiguous grammar. The reverse is false: $ww^R$ has one too.
+
+::::example{#ex-brackets level="gate" title="A bad grammar for a good language" depth="quick"}
+$S \to SS \mid (S) \mid \varepsilon$ is ambiguous. Is its language deterministic?
+
+:::step{why="The class belongs to the language, so look for a better grammar."}
+$S \to (S)S \mid \varepsilon$ gives the same strings, and one letter picks the rule.
+:::
+
+:::step{why="LL lies inside deterministic."}
+It is LL(1), so a DPDA accepts the language.
+:::
+
+:::answer
+Yes. The grammar is ambiguous, the language is not.
+:::
+::::
+
+:::trick{#trick-first-letter title="LL decides first, LR decides last" depth="quick"}
+Ask when the evidence comes. LL must pick a rule at the first letter. A DPDA (LR) may read first and decide later.
+
+- **Works when:** the question is about a **language**.
+- **Fails when:** only one grammar is given.
+- **Example:** S → Sa | a is not LL, because both rules start with a. But its language $a^+$ is regular, so another grammar is LL(1).
+:::
+
+:::proof{#proof-unambiguous of="the rule that a DCFL has an unambiguous grammar" depth="deep"}
+Put an end mark $\#$ after every string. A DPDA can then accept by empty stack: it empties its stack only
+after $\#$.
+
+It has one accepting run on each string. The rules with names $[p\,X\,q]$ copy that run move by move, so
+each string has exactly one parse tree. Now erase $\#$ from the rules. Every string had exactly one, at its
+end, so the trees stay different.
+:::
+
+:::pyq{id="cse-2020-cs-10" view="row" title="Three statements about one language" tests="fig-no-guess,fig-rings" depth="quick"}
+:::
+:::practice{id="nx-toc-07-04-q06" view="row" title="Four statements about grammars" depth="quick"}
+:::
+:::practice{id="nx-toc-07-04-q07" view="row" title="Which class is it in?" depth="quick"}
+:::
+
+## Empty stack without guessing
+
+**Spot it:** “deterministic” and “by empty stack” in the same sentence.
+
+A machine that has emptied its stack **cannot move**. So if a DPDA accepts `a` that way, it can never
+accept `aa`.
+
+:::machine{#fig-empty spec="toc-07-empty" depth="quick"}
+:::
+
+**Rule:** a DPDA accepts $L$ by empty stack exactly when $L$ is a DCFL in which no string is the
+beginning of another.
+
+::::example{#ex-prefix level="medium" title="One string too many" depth="quick"}
+Can a DPDA accept $\{a^nb^n \mid n \ge 0\}$ by empty stack?
+
+:::step{why="Look for a string that begins another one."}
+$n = 0$ gives $\varepsilon$, and $\varepsilon$ is the beginning of `ab`.
+:::
+
+:::answer
+No, although $n \ge 1$ would be fine. By final state both are easy. An end mark also helps:
+$\{a^nb^n\#\}$ works.
+:::
+::::
+
+:::trick{#trick-prefix title="Find one string inside another" depth="quick"}
+If one accepted string begins another, no DPDA accepts the language by empty stack.
+
+- **Works when:** the machine is deterministic **and** accepts by empty stack.
+- **Fails when:** it may guess, or it accepts by final state.
+- **Example:** `a` begins `aa`, so no DPDA accepts $a^+$ by empty stack. A PDA that may guess does: it pops Z only when it bets that the string is over.
+:::
+
+:::practice{id="nx-toc-07-04-q08" view="row" title="Which can it accept by empty stack?" depth="quick"}
 :::
 
 ## Now build one
@@ -171,7 +268,8 @@ pass.
 - Deterministic: never two open moves for the same state, letter and top. An open ε-move counts too.
 - DFA = NFA. DTM = NTM. **DPDA < NPDA**, and $ww^R$ is the witness.
 - Every regular language is a DCFL, and every DCFL is a CFL.
-- To decide: does a letter tell the machine when to change from push to pop?
-- $wcw^R$, $a^nb^n$, equal a's and b's: yes. $ww^R$, and “$i = j$ or $j = k$”: no.
+- Does a letter say when to pop? $wcw^R$, equal a's and b's: yes. $ww^R$, “$i = j$ or $j = k$”: no.
 - DCFLs: closed under complement, not under union or intersection.
+- Regular, LL, DCFL = LR, unambiguous, CFL: each class is inside the next.
+- A DPDA with empty stack: no accepted string may begin another.
 :::

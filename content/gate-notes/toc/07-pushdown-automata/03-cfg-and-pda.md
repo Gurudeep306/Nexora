@@ -3,7 +3,7 @@ id: cfg-and-pda
 subject: toc
 chapter: pushdown-automata
 title: From grammar to machine, and back
-order: 2
+order: 3
 prerequisites: [pda]
 pyq_topics: []
 est_minutes: 25
@@ -78,6 +78,14 @@ The **first** symbol of the right side goes on top, because it must be matched f
 pushes one symbol at a time, push the right side backwards.
 :::
 
+:::trick{#trick-steps title="Count a run without running it" depth="quick"}
+Moves in the run = steps of the leftmost derivation + letters of the string.
+
+- **Works when:** the machine has one state and accepts by empty stack.
+- **Fails when:** the machine has extra states, as in many books. Add the moves that put S on the stack and that accept at the end.
+- **Example:** `aabb` from S → aSb | ab needs 2 steps and has 4 letters: 6 moves. The three-state machine needs 8.
+:::
+
 :::proof{#proof-expand of="the machine built from a grammar" depth="deep"}
 At every moment, the letters read so far followed by the stack form one line of a leftmost derivation.
 At the start this line is $S$.
@@ -90,11 +98,11 @@ derives $w$. In the other direction, every leftmost derivation of $w$ tells the 
 use at each expansion.
 :::
 
-:::practice{id="nx-toc-07-02-q01" view="row" title="Count the moves" depth="quick"}
+:::practice{id="nx-toc-07-03-q01" view="row" title="Count the moves" depth="quick"}
 :::
-:::practice{id="nx-toc-07-02-q02" view="row" title="What is on the stack now?" depth="quick"}
+:::practice{id="nx-toc-07-03-q02" view="row" title="What is on the stack now?" depth="quick"}
 :::
-:::practice{id="nx-toc-07-02-q03" view="row" title="How long is the run?" depth="quick"}
+:::practice{id="nx-toc-07-03-q03" view="row" title="How long is the run?" depth="quick"}
 :::
 
 ## Machine to grammar
@@ -128,11 +136,19 @@ other three never produce a string.
 :::
 ::::
 
-:::practice{id="nx-toc-07-02-q04" view="row" title="How many names can there be?" depth="quick"}
+:::trick{#trick-useful title="Look where symbols disappear" depth="quick"}
+$[p\,X\,q]$ can produce a string only if some move enters $q$ and pushes nothing.
+
+- **Works when:** you want the rules that matter.
+- **Fails when:** you are asked how many rules the construction **writes**. Then the useless ones count too.
+- **Example:** in the figure only q is entered by a pop. So of 5 rules for p and X, 2 matter, but the answer to “how many rules?” is 5.
 :::
-:::practice{id="nx-toc-07-02-q05" view="row" title="Rules from one move" depth="quick"}
+
+:::practice{id="nx-toc-07-03-q04" view="row" title="How many names can there be?" depth="quick"}
 :::
-:::practice{id="nx-toc-07-02-q06" view="row" title="What does one variable generate?" depth="quick"}
+:::practice{id="nx-toc-07-03-q05" view="row" title="Rules from one move" depth="quick"}
+:::
+:::practice{id="nx-toc-07-03-q06" view="row" title="What does one variable generate?" depth="quick"}
 :::
 
 ## Now build one

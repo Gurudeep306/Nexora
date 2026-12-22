@@ -3479,6 +3479,7 @@
         "number": 50,
         "matchesKey": true
       },
+      "shortcut": "The machine needs $m < n$ with $n + m = 100$. So $m$ stays below half: 0, 1, …, 49. That is **50** strings.\n\n- **Works when:** one length gives one string for each $m$.\n- **Fails when:** equality is allowed too. For $m \\le n$ the string $a^{50}b^{50}$ joins, and the answer is 51.",
       "pitfalls": [
         "Allowing $m = n$ (then the top is #, not A) and getting 51."
       ],

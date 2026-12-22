@@ -2355,7 +2355,7 @@
           "reason": "Decidable languages include non-CFLs such as $a^n b^n c^n$."
         }
       ],
-      "shortcut": "DPDA = DCFL; the only option that is a subset of DCFL is \"regular\".",
+      "shortcut": "“Any” means the **whole** class must fit inside the DCFLs. B, C and D all contain $ww^R$, which no DPDA accepts. Only A is left.\n\n- **Works when:** the option speaks about every language of a class.\n- **Fails when:** the option names one language. $a^nb^n$ is not regular, and a DPDA still accepts it.",
       "pitfalls": [
         "Assuming determinism does not matter for PDAs as it does not for finite automata — for PDAs nondeterminism is strictly more powerful."
       ],

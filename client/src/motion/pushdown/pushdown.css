@@ -104,6 +104,19 @@
 .pd-power-row[data-gap] .pd-bar-n { position: relative; width: 72%; overflow: visible; }
 .pd-power-row[data-gap] .pd-bar-n i { position: absolute; left: calc(100% + 3px); top: 0; width: calc(38.9% - 3px); height: 100%; display: grid; place-items: center; border-radius: 5px; box-shadow: inset 0 0 0 2px var(--fig-accent); font: 700 13px var(--fig-mono); font-style: normal; color: var(--fig-accent); }
 
+/* classes inside classes */
+.pd-rings { width: min(100%, 560px); }
+.pd-ring { padding: 0 10px 10px; border-radius: 10px; background: var(--surface-1); box-shadow: inset 0 0 0 1px var(--fig-line); transition: opacity 240ms, box-shadow 200ms; }
+.pd-ring:not([data-shown]) { box-shadow: none; background: none; }
+.pd-ring:not([data-shown]) > .pd-ring-band { opacity: 0; }
+.pd-ring[data-now] { box-shadow: inset 0 0 0 2px var(--fig-accent); }
+.pd-ring-band { display: flex; flex-wrap: wrap; align-items: center; justify-content: space-between; gap: 2px 10px; min-height: 46px; padding: 6px 4px; }
+.pd-ring-name { font: 600 14px/20px var(--fig-sans); color: var(--text); }
+.pd-ring-name i { display: block; font: 500 13px/18px var(--fig-sans); font-style: normal; color: var(--text-3); }
+.pd-lang { padding: 3px 9px; border-radius: 6px; background: var(--surface-3); font: 600 13px/20px var(--fig-mono); color: var(--fig-ink); }
+.pd-lang[data-pick] { background: var(--fig-ink); color: var(--fig-on-ink); }
+.pd-lang[data-home] { background: var(--fig-accent); }
+
 /* finish it yourself */
 .pd-make { grid-template-columns: auto minmax(0, 1fr); }
 .pd-cellbtn { width: auto; min-width: 132px; padding: 0 12px; font-family: var(--fig-sans); font-weight: 500; font-size: 14px; }

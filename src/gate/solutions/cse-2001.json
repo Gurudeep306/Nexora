@@ -3141,6 +3141,7 @@
         "value": "$\\delta(q_0,a,Z_0)=(q_0,XXZ_0)$; $\\delta(q_0,a,X)=(q_0,XXX)$; $\\delta(q_0,c,X)=(q_1,X)$; $\\delta(q_1,b,X)=(q_1,\\varepsilon)$; $\\delta(q_1,\\varepsilon,Z_0)=(q_f,Z_0)$; accept by final state $q_f$.",
         "matchesKey": true
       },
+      "shortcut": "Put the ratio into the push: two X’s for each a, one X off for each b. The c is the signal to change state, so nothing is guessed.\n\n- **Works when:** each a is worth a whole number of b’s.\n- **Fails when:** the ratio is a fraction, such as $a^{2n}cb^{3n}$. Two X’s per a would then accept `aacbbbb` and reject `aacbbb`.",
       "pitfalls": [
         "Defining $\\delta(q_0,c,Z_0)$ would wrongly accept $c$ ($n=0$).",
         "Extra $b$'s: in $q_f$ there are no moves, so $acbbb$ is rejected."

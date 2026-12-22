@@ -3335,6 +3335,7 @@
           "reason": "Subset construction gives $D_f=N_f$; $ww^R$ shows $D_p\\subsetneq N_p$."
         }
       ],
+      "shortcut": "Settle the finite pair first. $D_f = N_f$ leaves C and D. Then $ww^R$ separates $D_p$ from $N_p$, so C goes. Mark D.\n\n- **Works when:** $\\subset$ means a proper subset, as it does here.\n- **Fails when:** the options use $\\subseteq$. Then $D_f \\subseteq N_f$ is true as well, and the first step removes nothing.",
       "verification": "Standard results: regular = NFA = DFA; DCFL ⊊ CFL."
     },
     "cse-2005-cs-55": {
@@ -3482,6 +3483,7 @@
           "reason": "$ww$ is not a CFL, so not a DCFL either."
         }
       ],
+      "shortcut": "Two questions for each language: reversed or repeated, marked or not? Marked and reversed is a DCFL: $L_2$, so B. Reversed without a mark needs a guess. Repeated is not even context-free.\n\n- **Works when:** $w$ can be any string over two letters.\n- **Fails when:** you let the mark rescue the copy. $w\\#w$ has a mark too, but the stack returns $w$ backwards, and it is not context-free.",
       "verification": "Pumping $0^p1^p0^p1^p\\in L_3$ with $|vxy|\\le p$ always destroys the copy structure, so $L_3$ is not CFL."
     },
     "cse-2005-cs-58": {

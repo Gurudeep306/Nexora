@@ -2737,6 +2737,7 @@
           "reason": "Correct: the language is aⁿ ∪ aⁿbⁿ and the given PDA is deterministic."
         }
       ],
+      "shortcut": "Try one a. It is accepted, so A is false. Every PDA language is decidable, so C is false. B and D name the same language, so look for two moves that compete. There are none: D.\n\n- **Works when:** the drawn machine has no competing moves.\n- **Fails when:** it has some. That proves nothing about the language: $a^nb^n$ also has a machine that guesses.",
       "pitfalls": [
         "Overlooking the double circle on the start state.",
         "Thinking an $\\varepsilon$-move makes a PDA non-deterministic; it is fine when it cannot compete with an input move on the same top symbol."

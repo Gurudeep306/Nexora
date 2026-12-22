@@ -5605,7 +5605,7 @@
           "reason": "Contains $\\epsilon$ and $b^n$ (rejected) and misses accepted strings with both letters such as $aab$."
         }
       ],
-      "shortcut": "Test $\\epsilon$: the PDA starts in $s$ with $\\bot$ and has no $\\epsilon$-move on $\\bot$ there, so $\\epsilon$ is rejected. Options B, C and D all contain $\\epsilon$ ($m = n = 0$), so only A survives.",
+      "shortcut": "Test $\\varepsilon$. In $s$ with $\\bot$ on top there is no $\\varepsilon$-move, so $\\varepsilon$ is rejected. B, C and D all contain $\\varepsilon$. Only A is left.\n\n- **Works when:** the options disagree about $\\varepsilon$.\n- **Fails when:** an $\\varepsilon$-move could pop $\\bot$ at the start. Then $\\varepsilon$ is accepted and three options remain: test `b` and `aab` next.",
       "pitfalls": [
         "Assuming acceptance by final state: there are no final states; the stack must be emptied, and only $q$ can pop $\\bot$.",
         "Treating it like the textbook $a^n b^n$ PDA: here the move into $q$ itself consumes an $A$, so one extra $a$ is required.",

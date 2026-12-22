@@ -6,10 +6,10 @@ import { useId, useMemo, useState, type ReactNode } from 'react'
 import { Figure } from '../Figure.tsx'
 import type { Lesson } from '../model.ts'
 import { COUNT_RULES, describeRange, type CountRule, type Range } from './families.ts'
-import { asLesson, branchFrames, buildFrames, runFrames, type PdaFrame } from './frames.ts'
+import { asLesson, branchFrames, buildFrames, ringFrames, runFrames, type PdaFrame } from './frames.ts'
 import { terminalsOf, parseGrammar } from './pda.ts'
 import { BranchStage, PdaStage } from './stage.tsx'
-import { BrickView, CountView, GrammarView, LimitView, PowerView, SignalView } from './views.tsx'
+import { BrickView, CountView, GrammarView, LimitView, PowerView, RingsView, SignalView } from './views.tsx'
 import { Fill } from './Fill.tsx'
 import { COUNT_MAX, LONGEST, machineOfPick, PLACES, RANGE_MAX, type PdaTab, type PushdownSpec } from './spec.ts'
 import '../automata/automata.css'
@@ -33,6 +33,8 @@ export function PushdownFigure({ spec }: { spec: PushdownSpec }) {
       return <Bricks spec={spec} />
     case 'power':
       return <Power spec={spec} />
+    case 'rings':
+      return <Rings spec={spec} />
     case 'fill':
       return <Fill spec={spec} />
   }
@@ -286,6 +288,25 @@ function Power({ spec }: { spec: Of<'power'> }) {
   return (
     <div className="am nm pd">
       <Shell title={spec.title} hint={spec.hint} lesson={lesson} last draw={(s) => <PowerView rows={spec.rows} step={s.step} onSettled={s.onSettled} label={s.label} />} />
+    </div>
+  )
+}
+
+function Rings({ spec }: { spec: Of<'rings'> }) {
+  const [at, setAt] = useState(-1)
+  const pick = at < 0 ? undefined : spec.picks[at]
+  const frames = useMemo(() => ringFrames(spec.rings, pick), [spec, pick])
+  const lesson = useMemo(() => asLesson(spec.title, frames), [spec, frames])
+  return (
+    <div className="am nm pd">
+      <div className="am-run" role="group" aria-label="Language to place">
+        {[{ name: 'The classes' }, ...spec.picks].map((p, i) => (
+          <button key={p.name} type="button" className="am-try" aria-pressed={i - 1 === at} onClick={() => setAt(i - 1)}>
+            {p.name}
+          </button>
+        ))}
+      </div>
+      <Shell key={at} title={spec.title} hint={spec.hint} lesson={lesson} last={!pick} asked={!!pick} draw={(s) => <RingsView rings={spec.rings} pick={pick?.name} frames={frames} step={s.step} onSettled={s.onSettled} label={s.label} />} />
     </div>
   )
 }

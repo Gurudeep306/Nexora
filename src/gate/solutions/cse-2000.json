@@ -3328,6 +3328,7 @@
         "value": "Add a self-loop on $q_0$ labelled 0, s/0.s and a self-loop on $q_1$ labelled 0, 0.s/s.",
         "matchesKey": true
       },
+      "shortcut": "Copy the two edges that are drawn for 1 and write 0 in place of 1. The language treats 0 and 1 alike, so the machine must too.\n\n- **Works when:** 0 and 1 play the same part in the language.\n- **Fails when:** they change roles in the second half, for example each 0 answered by a 1. Then the pop edges need the **other** letter.",
       "pitfalls": [
         "Making the 0-loop on $q_1$ a push — after the marker every move must pop."
       ],
@@ -3438,6 +3439,7 @@
         "value": "Three states $q_0,q_1,q_2$: $q_0\\xrightarrow{0,\\,s/1.s}q_0$; $q_0\\xrightarrow{0,\\,s/1.s}q_2\\xrightarrow{\\varepsilon,\\,s/1.s}q_0$ (push two); $q_0\\xrightarrow{1,\\,1.s/s}q_1$; $q_1\\xrightarrow{1,\\,1.s/s}q_1$. Accept by empty stack.",
         "matchesKey": true
       },
+      "shortcut": "Put $n = 1$: one 0 allows one 1 or two 1s. So draw two push loops, for one and for two symbols, and one pop loop for 1.\n\n- **Works when:** the range is a multiple of $n$ at both ends.\n- **Fails when:** a constant is added. For $n \\le m \\le 2n + 1$, $n = 1$ allows three values, but a third push loop would also accept `00111111`.",
       "pitfalls": [
         "Letting 1s pop in $q_0$ and then allowing more 0s — that accepts strings not of the form $0^n1^m$."
       ],
