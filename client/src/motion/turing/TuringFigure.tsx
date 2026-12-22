@@ -9,10 +9,10 @@ import { Figure, type FigureStage } from '../Figure.tsx'
 import { asLesson } from '../automata/frames.ts'
 import { Make } from './Make.tsx'
 import { CLASS_NAME, CLASSES, type Cls } from './classes.ts'
-import { boxFrames, changeFrames, climbFrames, dropFrames, gateFrames, graphFrames, moveFrames, printerFrames, snapFrames, subsetFrames, switchFrames, tracksFrames, treeFrames, trioFrames, type BoxOp, type Chip, type ClimbAsk, type Said } from './frames.ts'
-import { parseGrammar } from './grammar.ts'
+import { boxFrames, changeFrames, climbFrames, deriveFrames, dropFrames, gateFrames, graphFrames, moveFrames, printerFrames, snapFrames, stacksFrames, subsetFrames, switchFrames, tracksFrames, treeFrames, trioFrames, type BoxOp, type Chip, type ClimbAsk, type Said } from './frames.ts'
+import { parseGrammar, terminals } from './grammar.ts'
 import { INPUT_MAX, type RunTab, type TuringSpec } from './spec.ts'
-import { BoxStage, GateStage, ListStage, Rings, RingStage, SnapStage, SwitchStage, TapeStage, TracksStage, TreeStage, TrioStage } from './stages.tsx'
+import { BoxStage, DeriveStage, GateStage, ListStage, Rings, RingStage, SnapStage, StacksStage, SwitchStage, TapeStage, TracksStage, TreeStage, TrioStage } from './stages.tsx'
 import { Dropdown } from '@/components/sc/dropdown'
 import { usePrefersReduced } from '../MotionStage.tsx'
 import '../automata/automata.css'
@@ -36,6 +36,8 @@ export function TuringFigure({ spec }: { spec: TuringSpec }) {
     case 'climb': return <ClimbFigure spec={spec} />
     case 'rings': return <RingsFigure spec={spec} />
     case 'gates': return <Gates spec={spec} />
+    case 'stacks': return <Stacks spec={spec} />
+    case 'derive': return <Derive spec={spec} />
   }
 }
 
@@ -465,6 +467,31 @@ function Gates({ spec }: { spec: Of<'gates'> }) {
         )}
       </form>
       <Shown spec={spec} frames={frames} asked={asked} start={frames.length - 1} draw={(s) => <GateStage s={s} frames={frames} />} />
+    </div>
+  )
+}
+
+function Stacks({ spec }: { spec: Of<'stacks'> }) {
+  const [word, setWord] = useState(spec.tries[0])
+  const [asked, setAsked] = useState(false)
+  const frames = useMemo(() => stacksFrames(spec.machine, word), [spec, word])
+  return (
+    <div className="am tm nm">
+      <Words alphabet={spec.machine.input} max={INPUT_MAX.stacks} tries={spec.tries} word={word} onRun={(w) => (setAsked(true), setWord(w))} />
+      <Shown spec={spec} frames={frames} asked={asked} dwell={1400} draw={(s) => <StacksStage s={s} frames={frames} />} />
+    </div>
+  )
+}
+
+function Derive({ spec }: { spec: Of<'derive'> }) {
+  const [goal, setGoal] = useState(spec.tries[0])
+  const [asked, setAsked] = useState(false)
+  const rules = useMemo(() => parseGrammar(spec.grammar), [spec])
+  const frames = useMemo(() => deriveFrames(rules, spec.says, goal), [rules, spec, goal])
+  return (
+    <div className="am tm nm">
+      <Words alphabet={terminals(rules)} max={INPUT_MAX.derive} tries={spec.tries} word={goal} empty={false} onRun={(w) => (setAsked(true), setGoal(w))} />
+      <Shown spec={spec} frames={frames} asked={asked} dwell={1300} draw={(s) => <DeriveStage s={s} frames={frames} rules={rules} />} />
     </div>
   )
 }

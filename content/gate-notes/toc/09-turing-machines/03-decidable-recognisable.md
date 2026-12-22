@@ -32,6 +32,10 @@ may run for ever.
 Every recursive language is RE. Not every RE language is recursive: “M halts on w” is the standard example,
 because you can run M and wait, but you never know when to stop waiting.
 
+:::trap{#trap-not title="“Not recursive” is not “not RE”" depth="quick"}
+Undecidable means not recursive. Such a language may still be RE. Read which of the two words the option uses.
+:::
+
 ## L and its complement
 
 **Spot it:** L and $\overline{L}$ in one question, or “which pair is impossible?”
@@ -94,6 +98,9 @@ Wire the old machines into a new box. If you can always light its lamps from the
 **Rule:** recursive: closed under union, intersection, complement, difference, concatenation, star. RE: all of
 these **except complement and difference**.
 
+One surprise: replace letters by strings, and allow erasing (a **homomorphism**). RE stays closed. **Recursive does
+not**: erasing can delete the step count that made the question decidable. Going backwards ($h^{-1}$) is safe for both.
+
 ::::example{#ex-closure level="medium" title="A difference is a hidden complement" depth="quick"}
 $R$ is recursive, $E$ is RE and not recursive. Which of $E - R$ and $R - E$ must be RE?
 
@@ -119,6 +126,10 @@ Only $E - R$ must be RE.
 :::practice{id="nx-toc-09-03-q03" view="row" title="What must stay RE?" depth="quick"}
 :::
 :::practice{id="nx-toc-09-03-q04" view="row" title="Cutting an RE set out of a recursive one" depth="quick"}
+:::
+:::practice{id="nx-toc-09-03-q12" view="row" title="Union and intersection are recursive" depth="quick"}
+:::
+:::practice{id="nx-toc-09-03-q13" view="row" title="After erasing letters" depth="quick"}
 :::
 
 ## Mixing regular, CFL, recursive and RE
@@ -171,6 +182,8 @@ It is recursive. “Context-free” is not certain.
 :::machine{#fig-print spec="toc-09-printers" depth="quick"}
 :::
 
+A machine that prints L is called an **enumerator** for L.
+
 **Rule:** a list in any order means **RE**. A list in length order means **recursive**.
 
 ::::example{#ex-print level="medium" title="When may you stop looking?" depth="quick"}
@@ -199,6 +212,8 @@ Read “lexicographic” as length order: shorter strings first. In plain dictio
 (a, aa, aaa, …) can stand before b, and the wait need not end.
 :::
 :::practice{id="nx-toc-09-03-q07" view="row" title="Which lists let you say no?" depth="quick"}
+:::
+:::practice{id="nx-toc-09-03-q14" view="row" title="Print only what is longer" depth="quick"}
 :::
 
 ## Computable functions and their graphs
@@ -310,7 +325,7 @@ Both answers are needed. A machine that only says yes is not enough here.
 
 :::summary{#summary title="On one screen" depth="quick"}
 - L and $\overline{L}$ both RE: both recursive. RE but not recursive: $\overline{L}$ is **not RE**.
-- RE is not closed under complement and difference. Recursive is closed under all the usual operations.
+- RE is not closed under complement and difference. Recursive fails only when letters are erased.
 - Mixing: complement first, then climb to the smallest class that is closed.
 - Listed in any order: RE. Listed in length order: recursive.
 - $f$ defined everywhere: computable ⟺ its graph is recursive.

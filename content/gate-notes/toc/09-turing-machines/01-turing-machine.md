@@ -55,7 +55,12 @@ run the shortest strings: one symbol, then two.
 :::
 
 State, head position and tape together are one **configuration**. If the same configuration comes back,
-the machine repeats itself for ever.
+the machine repeats itself for ever. Books write one as `0 p 1`: the state stands just before the cell it reads.
+
+:::trap{#trap-grow title="Endless without repeating" depth="quick"}
+The reverse is false. A machine that walks right over blanks for ever never repeats a configuration, and it never
+halts either.
+:::
 
 ::::example{#ex-trace level="medium" title="Five moves, written in one line each" depth="quick"}
 M starts in p on the input `10`. Does it halt, and with what on the tape?
@@ -159,10 +164,42 @@ On 8 zeros: 8, 4, 2, 1, yes. On 6 zeros: 6, 3, no.
 :::
 :::practice{id="nx-toc-09-01-q06" view="row" title="Count every move on six a's" depth="quick"}
 :::
+:::practice{id="nx-toc-09-01-q09" view="row" title="How long does copying take?" depth="quick"}
+:::
+
+## What does this machine compute?
+
+**Spot it:** a table, and “what is on the tape when M halts?”
+
+Do not guess from the table. **Run two short inputs, then say in words what each state is for.**
+
+:::machine{#fig-unary spec="toc-09-unary-add" depth="quick"}
+:::
+
+::::example{#ex-compute level="medium" title="From three states to one sentence" depth="quick"}
+The input is $1^m{+}1^n$. What does the machine above leave on the tape?
+
+:::step{why="Name each state by the only thing it changes."}
+*join* turns + into 1. *end* changes nothing. *trim* erases one 1.
+:::
+
+:::step{why="Count the ones: that is all a number in strokes is."}
+$m + n$, then $m + n + 1$, then $m + n$.
+:::
+
+:::answer
+$1^{m+n}$: it adds two numbers.
+:::
+::::
+
 :::practice{id="nx-toc-09-01-q07" view="row" title="What does this machine compute?" depth="quick"}
+:::
+:::practice{id="nx-toc-09-01-q08" view="row" title="Two inputs, one rule" depth="quick"}
 :::
 
 ## Now build one
+
+**Spot it:** “how many different Turing machines have …?”, or an empty table to fill.
 
 Each row needs three choices. Press Check: a wrong table gets the shortest input it gets wrong, and you
 can watch your own machine fail.
@@ -175,11 +212,30 @@ This one needs two states, like “add one”.
 :::machine{#try-minus spec="toc-09-try-minus" depth="quick"}
 :::
 
+::::example{#ex-count level="gate" title="How many tables are there?" depth="quick"}
+2 working states and 1 halting state, 3 tape symbols, moves L and R. Every box is filled. How many machines?
+
+:::step{why="A box is what to write, where to move and the next state. The next state may be the halting one."}
+One box: $3 \times 2 \times 3 = 18$ choices.
+:::
+
+:::step{why="There is a box for each working state and symbol, and the boxes are independent."}
+$2 \times 3 = 6$ boxes, so $18^6$.
+:::
+
+:::answer
+$18^6 = 34012224$ machines.
+:::
+::::
+
+:::practice{id="nx-toc-09-01-q10" view="row" title="Count the tables" depth="quick"}
+:::
+
 :::summary{#summary title="On one screen" depth="quick"}
 - One move: read, write, step left or right, change state.
 - The machine stops only at a halting state or a missing move, never because the input ended.
 - Tracing: find the halt boxes, then ask what must be on the tape to reach them.
-- The same **configuration** twice means it runs for ever.
+- The same **configuration** twice means it runs for ever. An endless run need not repeat.
 - **Recognises:** yes on L, and no or silence outside. **Decides:** yes on L, no outside, always halts.
 - Designing: mark, carry, come back. Say what stays true after every round.
 :::

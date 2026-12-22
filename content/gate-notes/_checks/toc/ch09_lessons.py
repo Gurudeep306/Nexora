@@ -32,6 +32,16 @@ assert all(steps(figure('copy'), '1' * n + '0') == 2 * (n + 1) ** 2 for n in ran
 two = [two_tape_palindrome_steps('a' * n) for n in range(30)]
 assert two == [(3 * n + 3, True) for n in range(30)]                       # about 3n
 
+add = figure('unary-add')
+for a in range(12):
+    for b in range(12):
+        if a + b:
+            assert add.output('1' * a + '+' + '1' * b) == '1' * (a + b)
+boxes = list(product(range(2), range(3)))
+assert len(boxes) == 6 and len(list(product(range(3), 'LR', range(3)))) == 18 and 18 ** 6 == 34012224
+walker = TM('walks right', 'go', ['halt'], f'go {B} go = R', '')
+assert walker.verdict('', 5000) == 'open'                                  # endless, and no configuration comes twice
+
 # ── Lesson 2 ────────────────────────────────────────────────────────────────
 marked = [(a, b) for a in ('a', 'b', B) for b in (0, 1)]
 assert len(list(product(marked, marked))) == 36
@@ -77,6 +87,35 @@ for group in tables.values():
     for z in words('ab', 3):
         assert len({back.verdict(w + z) for w in group}) == 1
 
+for name in ('add-one', 'copy', 'palindrome', 'abc', 'unary-add'):         # two stacks, or a queue, do what the tape does
+    m = figure(name)
+    for w in words(m.sigma, 7 if len(m.sigma) == 2 else 5):
+        if m.verdict(w, 2000) not in ('accept', 'reject'):
+            continue                                                       # endless on inputs the machine is not made for
+        want = (m.verdict(w) == 'accept', m.output(w))
+        assert on_two_stacks(m, w) == want, (name, w)
+        yes, tape = on_a_queue(m, w)
+        assert yes == want[0] and (not yes or tape == want[1]), (name, w)
+
+
+def two_counters_abc(w):
+    x = y = 0
+    if w != ''.join(sorted(w)):
+        return False
+    for c in w:
+        if c == 'a':
+            x += 1
+        elif c == 'b':
+            x, y = x - 1, y + 1
+        else:
+            y -= 1
+        if x < 0 or y < 0:
+            return False
+    return x == y == 0
+
+
+assert all(two_counters_abc(w) == is_abc(w) for w in words('abc', 9))
+
 # ── Lesson 3 ────────────────────────────────────────────────────────────────
 pairs = {(p, FLIP[p]) for p in PLACES}
 assert all(p == 'REC' for p in PLACES if is_re(p) and is_re(FLIP[p]))      # both RE: recursive
@@ -88,6 +127,9 @@ assert smallest('difference', 'RE', 'REC') == 'RE' and smallest('difference', 'R
 assert smallest('intersection', smallest('complement', 'CFL'), 'REC') == 'REC' and not closed('CFL', 'complement')
 for c in CLASSES:                                                          # a regular partner changes nothing
     assert smallest('intersection', 'REG', c) == smallest('union', 'REG', c) == smallest('difference', c, 'REG') == c
+assert [op for op in ('homomorphism', 'inverse_homomorphism') if closed('RE', op)] == ['homomorphism', 'inverse_homomorphism']
+assert not closed('REC', 'homomorphism') and closed('REC', 'inverse_homomorphism')
+assert all(closed('CSL', op) for op in usual) and not closed('CSL', 'homomorphism')
 for w in words('01', 9):
     assert of(spec('try-decider')['machine']).verdict(w) == ('accept' if w.count('1') % 2 == 0 else 'reject')
 
@@ -95,6 +137,7 @@ for w in words('01', 9):
 abc = grammar('S -> aSBc | abc, cB -> Bc, bB -> bb')
 assert grammar_type(abc) == 1
 assert generated(abc, 12) == {'a' * n + 'b' * n + 'c' * n for n in range(1, 5)}
+assert [derivation_length(abc, 'a' * n + 'b' * n + 'c' * n) for n in (1, 2, 3)] == [1, 4, 8]
 mixed = grammar('S -> aA | ε, A -> Sb')
 assert grammar_type(mixed) == 2 and generated(mixed, 10, slack=2) == {'a' * n + 'b' * n for n in range(6)}
 assert [(k + 1) ** 2 - k ** 2 for k in (1, 2, 3)] == [3, 5, 7]

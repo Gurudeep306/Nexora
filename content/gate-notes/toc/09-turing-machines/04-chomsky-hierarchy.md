@@ -36,8 +36,10 @@ A nondeterministic Turing machine that never leaves the cells of its input. It m
 new ones.
 :::
 
-An LBA has finitely many configurations, so a decider can count its moves and notice when it loops. That is why
-**every context-sensitive language is recursive**.
+With $q$ states, $g$ tape symbols and $n$ cells an LBA has at most $q \cdot n \cdot g^n$ configurations. A longer
+branch repeats itself, so a decider can stop there. That is why **every context-sensitive language is recursive**.
+
+Context-sensitive languages are closed under union, intersection, **complement**, concatenation and star.
 
 ## Which type is this grammar?
 
@@ -81,6 +83,39 @@ key is C, because the grammar has rules with a context on the left.
 :::practice{id="nx-toc-09-04-q01" view="row" title="Two linear rules together" depth="quick"}
 :::
 :::practice{id="nx-toc-09-04-q02" view="row" title="Which rules may a type 1 grammar have?" depth="quick"}
+:::
+
+## What does a type 1 grammar make?
+
+**Spot it:** rules such as $cB \to Bc$, and “which language is generated?”
+
+A rule may look at the neighbours of a variable. So letters can **pass each other**, and a letter can wait until it
+stands in the right place.
+
+:::machine{#fig-derive spec="toc-09-derive-abc" depth="quick"}
+:::
+
+Try `aabbc`: the search ends without it. Rules that never shrink leave finitely many forms to try.
+
+::::example{#ex-derive level="medium" title="Ask what each rule is for" depth="quick"}
+How many steps does $a^3b^3c^3$ take in this grammar?
+
+:::step{why="The first rule adds one a, one B and one c. The second ends the growing."}
+$S \to aSBc$ twice, $S \to abc$ once: 3 steps.
+:::
+
+:::step{why="Each B must pass every c that stands before it."}
+One B passes 1 c, the other passes 2: 3 swaps. Then both B become b: 2 steps.
+:::
+
+:::answer
+$3 + 3 + 2 = 8$ steps.
+:::
+::::
+
+:::practice{id="nx-toc-09-04-q07" view="row" title="Count the steps of a derivation" depth="quick"}
+:::
+:::practice{id="nx-toc-09-04-q08" view="row" title="Letters that swap freely" depth="quick"}
 :::
 
 ## Programming-language features and their class
@@ -155,6 +190,8 @@ than the input has.
 :::
 :::practice{id="nx-toc-09-04-q05" view="row" title="Which statements about the map are true?" depth="quick"}
 :::
+:::practice{id="nx-toc-09-04-q09" view="row" title="What stays context-sensitive?" depth="quick"}
+:::
 :::practice{id="nx-toc-09-04-q06" view="row" title="How long can an LBA run without looping?" depth="quick"}
 :::
 
@@ -174,6 +211,6 @@ impossible.
 - Two symbols on the left: not context-free. A right side that shrinks: type 0.
 - Left linear and right linear rules together: only type 2.
 - Nested pairs are context-free. **Copies and crossing matches** are context-sensitive.
-- An LBA uses only the input cells. All its languages are recursive.
+- An LBA uses only the input cells. Its languages are recursive, and closed under complement.
 - Regular ⊂ DCFL ⊂ CFL ⊂ CSL ⊂ recursive ⊂ RE ⊂ all languages. Every step is strict.
 :::
