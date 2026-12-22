@@ -1,3 +1,4 @@
+import { PageLoading } from '@/components/page/Loading'
 import { useCallback, useEffect, useRef, useState } from 'react'
 import { api } from '@/lib/api'
 import { useInk } from '@/lib/ink'
@@ -158,10 +159,7 @@ export function GateCbtExam({ paperId, onExit }: { paperId: string; onExit: () =
 
   if (loading || server === undefined) {
     return (
-      <div className="flex min-h-[60vh] flex-col items-center justify-center gap-3">
-        <div className="size-8 animate-spin rounded-full border-2 border-accent-brand border-t-transparent" />
-        <p className="text-[14px] text-text-muted">Loading the paper…</p>
-      </div>
+      <PageLoading label="Loading the paper" />
     )
   }
 

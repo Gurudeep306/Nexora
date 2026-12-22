@@ -15,7 +15,7 @@ const track: PlUnit = {
     { id: 'pl-rust-results', group: 'Library', title: 'Option, Result and ?', blurb: 'Missing values and errors as ordinary values.', langs: ['rust'] },
     { id: 'pl-rust-structs', group: 'Types and OOP', title: 'Structs and impl', blurb: 'Fields, methods and associated functions.', langs: ['rust'] },
     { id: 'pl-rust-enums', group: 'Types and OOP', title: 'Enums and match', blurb: 'Variants that carry data, and handling every case.', langs: ['rust'] },
-    { id: 'pl-rust-traits', group: 'Types and OOP', title: 'Traits', blurb: 'Shared behaviour, default methods and derive.', langs: ['c', 'cpp'] },
+    { id: 'pl-rust-traits', group: 'Types and OOP', title: 'Traits', blurb: 'Shared behaviour, default methods and derive.', langs: ['rust'] },
     { id: 'pl-rust-generics', group: 'Types and OOP', title: 'Generics', blurb: 'One function for many types, with trait bounds.', langs: ['rust'] },
     { id: 'pl-rust-dyn', group: 'Types and OOP', title: 'Trait objects', blurb: 'Choosing the method while the program runs.', langs: ['rust'] },
     { id: 'pl-rust-ownership', group: 'Only in Rust', title: 'Ownership', blurb: 'One owner per value, moves, and drop.', langs: ['rust'] },
