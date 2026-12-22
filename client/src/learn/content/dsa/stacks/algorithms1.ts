@@ -1,6 +1,6 @@
 import { trace } from '../../../engine/tracer'
 import type { Algorithm } from '../../../engine/types'
-import { list, rarr, rint } from '../../../algorithms/util'
+import { list, rint } from '../../../algorithms/util'
 
 /* Stacks — animations, part 1: the stack itself and brackets. */
 
@@ -509,7 +509,7 @@ int balanced(const char *s, char *st) {
         }
         const k = st.pop()!
         paint(i)
-        A.role(i, 'compare').role(k, 'compare')
+        A.role(i, 'active').role(k, 'compare')
         S.role(S.length - 1, 'compare')
         t.step('match', `${c} matches the top ${str[k]}. Pop: that group is closed.`, { i, open: st.length })
         S.pop()
