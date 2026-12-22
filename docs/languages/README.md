@@ -1,5 +1,9 @@
 # The Programming Languages course
 
+> **Read [PLAN.md](PLAN.md) first (2026-12-22).** It rules the course's order, the shape of a page and the file
+> layout; [PARTS.md](PARTS.md) splits the work. From this file, the rules on labs, sources, truth and
+> plain writing stay binding. Where the two differ, PLAN.md wins.
+
 Owner's brief (2026-12-03): complete courses for every major language, with
 syntax explained properly, a real code editor in every part, the code
 visualizer, as many animations as understanding needs, and one shared course
