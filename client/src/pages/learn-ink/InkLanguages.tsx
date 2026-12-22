@@ -21,6 +21,7 @@ import { PL_LANGS, PL_NEXT, isPlLang, plInfo, setPlLang, usePlLang, type PlLang 
 import { matchesAll } from './topicProgress'
 import { ATLAS_IDS } from './languages/atlas'
 import { written } from './languages/course'
+import { KeepSlot } from './languages/KeepSlot'
 import { NextLanguage } from './languages/NextLanguage'
 import { NextStopCard } from './languages/NextStopCard'
 import { PathLine, StopList } from './languages/PathLine'
@@ -74,6 +75,7 @@ export default function InkLanguages() {
         </div>
 
         <NextStopCard lang={lang} next={next} done={done} total={total} started={started} />
+        <KeepSlot lang={lang} />
 
         <Section
           id="path"
@@ -122,6 +124,13 @@ export default function InkLanguages() {
             </div>
           </Section>
         )}
+
+        <Section id="sheet" title={`${info.label} on one page`} line="Every piece of syntax so far, on one sheet of paper.">
+          <Link to={`${languageHref(lang)}?view=sheet`} className="pm-card lh-all-tile">
+            Open the sheet
+            <Icon icon={ChevronRight} size={16} className="lh-track-go" />
+          </Link>
+        </Section>
 
         <Section id="switch" title="Know a language already?" line="See only what changes in the next one.">
           <NextLanguage key={lang} lang={lang} />

@@ -390,7 +390,7 @@ const LEVELS: Level[] = [
   [/^\/courses\/([^/]+)\/?$/, (m) => [{ label: humanize(m[1]) }]],
   [/^\/learn\/ai-courses\/([^/]+)(?:\/([^/]+))?(?:\/([^/]+))?/, (m) => [{ label: 'AI courses', to: '/learn/ai-courses' }, ...[m[1], m[2], m[3]].filter(Boolean).map((s) => ({ label: humanize(s) }))]],
   [/^\/learn\/ai-courses\/?$/, () => [{ label: 'AI courses' }]],
-  [/^\/learn\/languages\/([^/]+)(?:\/([^/]+))?/, (m) => [{ label: 'Languages', to: '/learn/languages' }, ...[m[1], m[2]].filter(Boolean).map((s) => ({ label: languageName(s) ?? humanize(s) }))]],
+  [/^\/learn\/languages\/([^/]+)(?:\/([^/]+))?/, (m) => [{ label: 'Languages', to: '/learn/languages' }, ...[m[1], m[2]].filter(Boolean).map((s) => ({ label: languageName(s) ?? humanize(s.replace(/^pl-/, '')) }))]],
   [/^\/learn\/languages\/?$/, () => [{ label: 'Languages' }]],
   [/^\/learn\/(.+)$/, (m) => [{ label: humanize(m[1].split('/').pop() ?? m[1]) }]],
   [/^\/engineering\/labs\/?$/, () => [{ label: 'How Software Works', to: '/engineering' }, { label: 'Labs' }]],

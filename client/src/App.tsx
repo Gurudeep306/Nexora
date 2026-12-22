@@ -70,6 +70,7 @@ const AchievementsPage = pageLazy(pageLoaders.AchievementsPage)
 const LearnTopicPage = pageLazy(pageLoaders.LearnTopicPage)
 const AiCoursesPage = pageLazy(pageLoaders.AiCoursesPage)
 const LanguagesCoursePage = pageLazy(pageLoaders.LanguagesCoursePage)
+const LanguageCheckpointPage = pageLazy(pageLoaders.LanguageCheckpointPage)
 const LanguagePage = pageLazy(pageLoaders.LanguagePage)
 const LearnPracticePage = pageLazy(pageLoaders.LearnPracticePage)
 const GatePage = pageLazy(pageLoaders.GatePage)
@@ -385,6 +386,7 @@ const router = createBrowserRouter(
         {LANGUAGE_SLUGS.map((s) => (
           <Route key={s} path={`/learn/languages/${s}`} element={<LanguagePage />} />
         ))}
+        <Route path="/learn/languages/checkpoint/:stage" element={<LanguageCheckpointPage />} />
         <Route path="/learn/languages/:topic/practice" element={<LearnPracticePage />} />
         <Route path="/learn/languages/:topic/:page?" element={<LearnTopicPage />} />
         <Route path="/learn/dsa" element={<Navigate to="/courses/dsa" replace />} />
