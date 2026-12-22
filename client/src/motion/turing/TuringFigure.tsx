@@ -146,7 +146,7 @@ function Run({ spec }: { spec: Of<'run'> }) {
   const frames = useMemo(() => (tab === 'moves' ? moveFrames : changeFrames)(spec.machine, word, spec), [tab, spec, word])
   const many = spec.tabs.length > 1
   return (
-    <div className="am nm">
+    <div className="am tm nm">
       {many && (
         <div className="am-bar">
           <Tabs label={spec.title} value={tab} options={spec.tabs.map((t) => [t, TAB[t]])} panel={id} onChange={(t) => (setAsked(false), setTab(t))} />
@@ -166,7 +166,7 @@ function Trio({ spec }: { spec: Of<'trio'> }) {
   const frames = useMemo(() => trioFrames(spec.machines, word), [spec, word])
   const names = useMemo(() => spec.machines.map((m) => m.name), [spec])
   return (
-    <div className="am nm">
+    <div className="am tm nm">
       <Words alphabet={spec.machines[0].machine.input} max={INPUT_MAX.trio} tries={spec.tries} word={word} onRun={(w) => (setAsked(true), setWord(w))} />
       <Shown spec={spec} frames={frames} asked={asked} dwell={900} draw={(s) => <TrioStage s={s} names={names} frames={frames} />} />
     </div>
@@ -179,7 +179,7 @@ function Tracks({ spec }: { spec: Of<'tracks'> }) {
   const [asked, setAsked] = useState(false)
   const frames = useMemo(() => tracksFrames(word, k), [word, k])
   return (
-    <div className="am nm">
+    <div className="am tm nm">
       <Words
         alphabet={['a', 'b']}
         max={INPUT_MAX.tracks}
@@ -206,13 +206,13 @@ function Tree({ spec }: { spec: Of<'tree'> }) {
   const id = useId()
   const frames = useMemo(() => treeFrames(word, how), [word, how])
   return (
-    <div className="am nm">
+    <div className="am tm nm">
       <div className="am-bar">
         <Tabs label={spec.title} value={how} options={[['levels', 'Level by level'], ['deep', 'One branch first']]} panel={id} onChange={(h) => (setAsked(false), setHow(h))} />
       </div>
       <div id={id} role="tabpanel" aria-label={how === 'levels' ? 'Level by level' : 'One branch first'}>
         <Words alphabet={['a', 'b']} max={INPUT_MAX.tree} tries={spec.tries} word={word} onRun={(w) => (setAsked(true), setWord(w))} />
-        <Shown spec={spec} frames={frames} asked={asked} draw={(s) => <TreeStage s={s} frames={frames} word={word} />} />
+        <Shown spec={spec} frames={frames} asked={asked} start={frames.length - 1} draw={(s) => <TreeStage s={s} frames={frames} word={word} />} />
       </div>
     </div>
   )
@@ -224,7 +224,7 @@ function Snapshots({ spec }: { spec: Of<'snapshots'> }) {
   const [asked, setAsked] = useState(false)
   const frames = useMemo(() => snapFrames(cells, word), [cells, word])
   return (
-    <div className="am nm">
+    <div className="am tm nm">
       <Words alphabet={['a', 'b']} max={INPUT_MAX.snapshots} tries={spec.tries} word={word} onRun={(w) => (setAsked(true), setWord(w))}>
         <Stepper label="Work cells" value={cells} min={1} max={3} onChange={(v) => (setAsked(false), setCells(v))} />
       </Words>
@@ -247,7 +247,7 @@ function Boxes({ spec }: { spec: Of<'boxes'> }) {
   }
   const where = (name: string, v: boolean, set: (b: boolean) => void) => <Choice label={`The string and ${name}`} value={v ? 'in' : 'out'} options={[['in', `in ${name}`], ['out', `not in ${name}`]]} onChange={(x) => ask(() => set(x === 'in'))} />
   return (
-    <div className="am nm">
+    <div className="am tm nm">
       <div className="tm-controls">
         {spec.ops.length > 1 && <Choice label="Operation" value={op} options={spec.ops.map((o) => [o, OP_NAME[o]])} onChange={(o) => ask(() => setOp(o))} />}
         {op !== 'decide' && <Choice label="Class" value={cls} options={[['REC', 'Recursive'], ['RE', 'RE']]} onChange={(c) => ask(() => setCls(c))} />}
@@ -267,7 +267,7 @@ function Switch({ spec }: { spec: Of<'switch'> }) {
   const [asked, setAsked] = useState(false)
   const frames = useMemo(() => switchFrames(fact), [fact])
   return (
-    <div className="am nm">
+    <div className="am tm nm">
       <div className="tm-controls">
         <span className="tm-where">
           <span>Suppose P = NP is</span>
@@ -284,9 +284,9 @@ function Printers({ spec }: { spec: Of<'printers'> }) {
   const [asked, setAsked] = useState(false)
   const frames = useMemo(() => printerFrames(word), [word])
   return (
-    <div className="am nm">
+    <div className="am tm nm">
       <Words alphabet={['a', 'b']} max={INPUT_MAX.printers} tries={spec.tries} word={word} onRun={(w) => (setAsked(true), setWord(w))} />
-      <Shown spec={spec} frames={frames} asked={asked} dwell={1500} draw={(s) => <ListStage s={s} frames={frames} />} />
+      <Shown spec={spec} frames={frames} asked={asked} dwell={1500} start={frames.length - 1} draw={(s) => <ListStage s={s} frames={frames} />} />
     </div>
   )
 }
@@ -300,7 +300,7 @@ function Graph({ spec }: { spec: Of<'graph'> }) {
   const y = match ? [...x].map((c) => (c === '0' ? '1' : '0')).join('') : x
   const frames = useMemo(() => graphFrames(way, x, y), [way, x, y])
   return (
-    <div className="am nm">
+    <div className="am tm nm">
       <div className="am-bar">
         <Tabs label={spec.title} value={way} options={[['compute', 'From the test to f'], ['test', 'From f to the test']]} panel={id} onChange={(w) => (setAsked(false), setWay(w))} />
       </div>
@@ -308,7 +308,7 @@ function Graph({ spec }: { spec: Of<'graph'> }) {
         <Words alphabet={['0', '1']} max={INPUT_MAX.graph} tries={spec.tries} word={x} empty={false} onRun={(w) => (setAsked(true), setX(w))}>
           {way === 'test' && <Choice label="The pair" value={match ? 'right' : 'wrong'} options={[['right', 'right y'], ['wrong', 'wrong y']]} onChange={(v) => (setAsked(true), setMatch(v === 'right'))} />}
         </Words>
-        <Shown spec={spec} frames={frames} asked={asked} dwell={way === 'compute' ? 1300 : undefined} draw={(s) => <ListStage s={s} frames={frames} />} />
+        <Shown spec={spec} frames={frames} asked={asked} dwell={way === 'compute' ? 1300 : undefined} start={frames.length - 1} draw={(s) => <ListStage s={s} frames={frames} />} />
       </div>
     </div>
   )
@@ -318,11 +318,11 @@ function Subsets({ spec }: { spec: Of<'subsets'> }) {
   const [goal, setGoal] = useState(spec.goal)
   const frames = useMemo(() => subsetFrames(goal), [goal])
   return (
-    <div className="am nm">
+    <div className="am tm nm">
       <div className="tm-controls">
         <Stepper label="Wanted sum" value={goal} min={0} max={14} onChange={setGoal} />
       </div>
-      <Shown spec={spec} frames={frames} asked={false} dwell={1200} draw={(s) => <ListStage s={s} frames={frames} />} />
+      <Shown spec={spec} frames={frames} asked={false} dwell={1200} start={frames.length - 1} draw={(s) => <ListStage s={s} frames={frames} />} />
     </div>
   )
 }
@@ -340,13 +340,13 @@ function ClimbFigure({ spec }: { spec: Of<'climb'> }) {
     <span className="am-field tm-side">
       <span>{k.toUpperCase()} is</span>
       <Dropdown aria-label={`Class of ${k.toUpperCase()}`} value={ask[k]} onChange={(e) => set({ [k]: e.target.value as Cls })} options={CLASSES.map((c) => ({ value: c, label: CLASS_NAME[c] }))} />
-      <button type="button" className="am-try" aria-pressed={!!ask[n]} aria-label={`Use the complement of ${k.toUpperCase()}`} onClick={() => set({ [n]: !ask[n] })}>
+      <button type="button" className="am-try" aria-pressed={!!ask[n]} title={`Use the complement of ${k.toUpperCase()}`} onClick={() => set({ [n]: !ask[n] })}>
         use {k.toUpperCase()}{'\u0304'}
       </button>
     </span>
   )
   return (
-    <div className="am nm">
+    <div className="am tm nm">
       <div className="tm-controls">
         <Choice label="Operation" value={ask.op} options={OPS} onChange={(op) => set({ op })} />
         {side('a', 'notA')}
@@ -362,7 +362,7 @@ function RingsFigure({ spec }: { spec: Of<'rings'> }) {
   const id = useId()
   const frames = useMemo(() => dropFrames(spec.drops), [spec])
   return (
-    <div className="am nm">
+    <div className="am tm nm">
       {spec.quiz && (
         <div className="am-bar">
           <Tabs label={spec.title} value={tab} options={[['watch', 'Watch'], ['place', 'Place them yourself']]} panel={id} onChange={setTab} />
@@ -441,7 +441,7 @@ function Gates({ spec }: { spec: Of<'gates'> }) {
     setText(t)
   }
   return (
-    <div className="am nm">
+    <div className="am tm nm">
       <form
         className="am-run tm-grammar"
         onSubmit={(e) => {

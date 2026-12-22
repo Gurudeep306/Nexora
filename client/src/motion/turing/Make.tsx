@@ -14,18 +14,22 @@ import { TapeStage } from './stages.tsx'
 type Cell = { to: string; write: string; move: Move }
 type Verdict = { kind: 'gaps'; n: number } | { kind: 'wrong'; word: string; got: string; want: string } | { kind: 'right'; tried: number }
 
-/** The first input, shortest first, on which `mine` does not halt with the same tape as `goal`. */
-export function firstWrong(mine: Tm, goal: Tm, upTo: number): { word: string; got: string; want: string } | number {
+/** What a reader sees at the end of a run: the tape it leaves, or its answer when the machine decides. */
+function result(m: Tm, w: string, decides?: boolean): string | null {
+  const { confs, end } = runTm(m, w)
+  if (end === 'loop' || end === 'open') return null
+  return decides ? (end === 'accept' ? 'yes' : 'no') : output(confs[confs.length - 1]) || 'a blank tape'
+}
+
+/** The first input, shortest first, on which `mine` does not halt with the same result as `goal`. */
+export function firstWrong(mine: Tm, goal: Tm, upTo: number, decides?: boolean): { word: string; got: string; want: string } | number {
   let tried = 0
   for (const w of inputs(goal, upTo)) {
-    if (!w) continue
+    if (!w && !decides) continue
     tried++
-    const a = runTm(mine, w)
-    const b = runTm(goal, w)
-    const want = output(b.confs[b.confs.length - 1])
-    const halts = a.end === 'accept' || a.end === 'reject'
-    const got = halts ? output(a.confs[a.confs.length - 1]) || 'a blank tape' : 'no answer, it never halts'
-    if (!halts || got !== want) return { word: w, got, want }
+    const want = result(goal, w, decides) ?? ''
+    const got = result(mine, w, decides)
+    if (got !== want) return { word: w, got: got ?? 'no answer, it never halts', want }
   }
   return tried
 }
@@ -33,7 +37,7 @@ export function firstWrong(mine: Tm, goal: Tm, upTo: number): { word: string; go
 export function Make({ spec }: { spec: Extract<TuringSpec, { show: 'make' }> }) {
   const goal = spec.machine
   const states = goal.states.map((s) => s.id)
-  const halt = goal.accept[0]
+  const ends = [...goal.accept, ...(spec.decides ? (goal.reject ?? []) : [])]
   const [cells, setCells] = useState<Record<string, Partial<Cell>>>({})
   const [verdict, setVerdict] = useState<Verdict | null>(null)
   const [watch, setWatch] = useState<string | null>(null)
@@ -43,10 +47,11 @@ export function Make({ spec }: { spec: Extract<TuringSpec, { show: 'make' }> }) 
     const rules: Tm['rules'] = {}
     for (const [k, c] of Object.entries(cells)) {
       const [q, a] = k.split('|')
-      if (c.to && c.write && c.move) (rules[q] ??= {})[a] = [c.to, c.write, c.move] as Rule
+      const write = spec.readOnly ? '=' : c.write
+      if (c.to && write && c.move) (rules[q] ??= {})[a] = [c.to, write, c.move] as Rule
     }
     return { ...goal, states: goal.states.map((s) => ({ id: s.id })), rules }
-  }, [cells, goal])
+  }, [cells, goal, spec.readOnly])
   const keys = states.flatMap((q) => goal.symbols.map((a) => `${q}|${a}`))
   const turn = <K extends keyof Cell>(key: string, part: K, options: Cell[K][]) => {
     const at = options.indexOf(cells[key]?.[part] as Cell[K])
@@ -58,13 +63,17 @@ export function Make({ spec }: { spec: Extract<TuringSpec, { show: 'make' }> }) 
     setWatch(null)
     setAnswer(false)
     // An empty row is a real choice: the machine halts there. Only a half-filled row cannot run.
-    const gaps = keys.filter((k) => [1, 2].includes([cells[k]?.to, cells[k]?.write, cells[k]?.move].filter(Boolean).length)).length
+    const parts = spec.readOnly ? (['move', 'to'] as const) : (['write', 'move', 'to'] as const)
+    const gaps = keys.filter((k) => {
+      const set = parts.filter((p) => cells[k]?.[p]).length
+      return set > 0 && set < parts.length
+    }).length
     if (gaps) return setVerdict({ kind: 'gaps', n: gaps })
-    const r = firstWrong(mine, goal, spec.upTo)
+    const r = firstWrong(mine, goal, spec.upTo, spec.decides)
     setVerdict(typeof r === 'number' ? { kind: 'right', tried: r } : { kind: 'wrong', ...r })
   }
   const shown = answer ? goal : mine
-  const frames = useMemo(() => (watch === null ? [] : moveFrames(shown, watch, { computes: true })), [shown, watch])
+  const frames = useMemo(() => (watch === null ? [] : moveFrames(shown, watch, { computes: !spec.decides })), [shown, watch])
   const lesson = useMemo(() => asLesson('Your machine', frames.length ? frames : [{ title: '' }]), [frames])
   const word = (k: string, part: keyof Cell) => {
     if (!answer) return cells[k]?.[part]
@@ -82,15 +91,15 @@ export function Make({ spec }: { spec: Extract<TuringSpec, { show: 'make' }> }) 
     )
   }
   return (
-    <div className="am nm">
+    <div className="am tm nm">
       <p className="am-ask">{spec.ask}</p>
       <table className="am-table tm-make">
         <caption className="sr-only">Your table of moves. Press a box to change it.</caption>
         <thead>
           <tr>
-            <th scope="col">In state</th>
+            <th scope="col">state</th>
             <th scope="col">reads</th>
-            <th scope="col">write</th>
+            {!spec.readOnly && <th scope="col">write</th>}
             <th scope="col">move</th>
             <th scope="col">next state</th>
           </tr>
@@ -102,9 +111,9 @@ export function Make({ spec }: { spec: Extract<TuringSpec, { show: 'make' }> }) 
               <tr key={k} data-first={a === goal.symbols[0] || undefined}>
                 <th scope="row">{q}</th>
                 <th scope="row">{a}</th>
-                <td>{button(k, 'write', goal.symbols, 'write')}</td>
+                {!spec.readOnly && <td>{button(k, 'write', goal.symbols, 'write')}</td>}
                 <td>{button(k, 'move', ['L', 'R', 'S'], 'move')}</td>
-                <td>{button(k, 'to', [...states, halt], 'next state')}</td>
+                <td>{button(k, 'to', [...states, ...ends], 'next state')}</td>
               </tr>
             )
           })}
@@ -125,13 +134,13 @@ export function Make({ spec }: { spec: Extract<TuringSpec, { show: 'make' }> }) 
           <div className="am-result" data-ok={verdict.kind === 'right' ? 'true' : verdict.kind === 'wrong' ? 'false' : undefined}>
             {verdict.kind === 'gaps' && (
               <span>
-                <b>{verdict.n === 1 ? 'One row is half filled.' : `${verdict.n} rows are half filled.`}</b> A move needs all three: what to write, where to go, and the next state.
+                <b>{verdict.n === 1 ? 'One row is half filled.' : `${verdict.n} rows are half filled.`}</b> {spec.readOnly ? 'A move needs both: where to go, and the next state.' : 'A move needs all three: what to write, where to go, and the next state.'}
               </span>
             )}
             {verdict.kind === 'wrong' && (
               <>
                 <span>
-                  <b>Not yet.</b> The shortest input it gets wrong is <code>{verdict.word}</code>: it should leave <code>{verdict.want}</code> and yours gives <code>{verdict.got}</code>.
+                  <b>Not yet.</b> The shortest input it gets wrong is <code>{verdict.word || 'ε'}</code>: it should {spec.decides ? 'say' : 'leave'} <code>{verdict.want}</code> and yours gives <code>{verdict.got}</code>.
                 </span>
                 <button type="button" className="am-btn" onClick={() => setWatch(verdict.word)}>
                   Watch it
@@ -140,14 +149,14 @@ export function Make({ spec }: { spec: Extract<TuringSpec, { show: 'make' }> }) 
             )}
             {verdict.kind === 'right' && (
               <span>
-                <b>Correct.</b> It gave the right tape for all {verdict.tried} inputs up to length {spec.upTo}.
+                <b>Correct.</b> It gave the right {spec.decides ? 'answer' : 'tape'} for all {verdict.tried} inputs up to length {spec.upTo}.
               </span>
             )}
           </div>
         )}
         {!verdict && <p className="am-language">Hint: {spec.clue}</p>}
       </div>
-      {watch !== null && !answer && <Figure lesson={lesson} caption={`Your machine on ${watch}`} width="wide" dwell={700} draw={(s) => <TapeStage s={s} machine={mine} frames={frames} table={false} />} />}
+      {watch !== null && !answer && <Figure lesson={lesson} caption={`Your machine on ${watch || 'the empty string'}`} width="wide" dwell={700} draw={(s) => <TapeStage s={s} machine={mine} frames={frames} table={false} />} />}
     </div>
   )
 }

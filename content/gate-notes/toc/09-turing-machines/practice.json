@@ -1,0 +1,1247 @@
+[
+ {
+  "id": "nx-toc-09-01-q01",
+  "type": "MCQ",
+  "marks": 2,
+  "text": "M starts in p on a string over $\\{0, 1\\}$. An entry such as (q, 1, R) means: go to q, write 1, move right.\n\n| | 0 | 1 | ⊔ |\n|:-:|:-:|:-:|:-:|\n| → p | (p, 0, R) | (q, 1, R) | halt |\n| q | (p, 0, R) | (q, 1, R) | (q, ⊔, R) |\n\nOn which inputs does M halt?",
+  "options": [
+   {
+    "l": "A",
+    "t": "On every input"
+   },
+   {
+    "l": "B",
+    "t": "Exactly on the inputs that do not end in 1"
+   },
+   {
+    "l": "C",
+    "t": "Exactly on the inputs that contain no 1"
+   },
+   {
+    "l": "D",
+    "t": "Exactly on the inputs that contain at least one 0"
+   }
+  ],
+  "answer": "B",
+  "solution": [
+   "The only halt box is state p reading a blank. The head only moves right, so the first blank it meets is the one after the input.",
+   "After a 0 the machine is in p. After a 1 it is in q. So it meets that blank in p exactly when the last symbol is not 1.",
+   "In q on a blank it moves right in q for ever.",
+   "The empty string and every string that ends in 0 halt. That is option B."
+  ],
+  "concept": "Find the halt box, then ask what must have been read to arrive there.",
+  "common_wrong": [
+   {
+    "answer": "C",
+    "why": "`10` contains a 1 and still halts: the last 0 brings M back to p."
+   },
+   {
+    "answer": "D",
+    "why": "`01` contains a 0, but M is in q when the input ends."
+   }
+  ],
+  "blocks": [
+   "ex-trace",
+   "fig-trace"
+  ],
+  "source": "nexora"
+ },
+ {
+  "id": "nx-toc-09-01-q02",
+  "type": "MSQ",
+  "marks": 2,
+  "text": "M starts in p on a string over $\\{0, 1\\}$. An entry such as (q, 0, R) means: go to q, write 0, move right.\n\n| | 0 | 1 | ⊔ |\n|:-:|:-:|:-:|:-:|\n| → p | (q, 0, R) | (p, 1, R) | halt |\n| q | (p, 0, L) | (p, 1, R) | halt |\n\nOn which of these inputs does M run for ever?",
+  "options": [
+   {
+    "l": "A",
+    "t": "`0100`"
+   },
+   {
+    "l": "B",
+    "t": "`1010`"
+   },
+   {
+    "l": "C",
+    "t": "`1001`"
+   },
+   {
+    "l": "D",
+    "t": "`0110`"
+   }
+  ],
+  "answer": [
+   "A",
+   "C"
+  ],
+  "solution": [
+   "State q means: the cell just read holds 0. If the next cell holds 0 too, M steps back to the first of the two and returns to state p.",
+   "Nothing on the tape has changed, so state, head and tape are the same as two moves before. The configuration repeats and M never halts.",
+   "So M loops exactly when the input contains `00`. That is true of `0100` and `1001`."
+  ],
+  "concept": "The same configuration twice means the machine never halts.",
+  "common_wrong": [
+   {
+    "answer": "B",
+    "why": "In `1010` every 0 is followed by a 1 or by the blank, so M reaches the end and halts."
+   },
+   {
+    "answer": "D",
+    "why": "`0110` has two 0s, but they are not next to each other."
+   }
+  ],
+  "blocks": [
+   "fig-trace"
+  ],
+  "source": "nexora"
+ },
+ {
+  "id": "nx-toc-09-01-q03",
+  "type": "MSQ",
+  "marks": 1,
+  "text": "Machine M accepts every string in L. On every string outside L it runs for ever. Which statements must be true?",
+  "options": [
+   {
+    "l": "A",
+    "t": "M recognises L."
+   },
+   {
+    "l": "B",
+    "t": "M decides L."
+   },
+   {
+    "l": "C",
+    "t": "L is undecidable."
+   },
+   {
+    "l": "D",
+    "t": "Some other machine may still decide L."
+   }
+  ],
+  "answer": [
+   "A",
+   "D"
+  ],
+  "solution": [
+   "M says yes on L and on nothing else. That is exactly what recognising means, so A is true.",
+   "Deciding needs a halt with no outside L. M never does that, so B is false.",
+   "A poor machine says nothing about the language. For L = strings with a 1, one machine loops outside L and another one decides L. So C is false and D is true."
+  ],
+  "concept": "Loops belong to a machine, decidable belongs to a language.",
+  "common_wrong": [
+   {
+    "answer": "C",
+    "why": "One machine that loops does not stop a better machine from existing."
+   }
+  ],
+  "blocks": [
+   "ex-words",
+   "fig-three"
+  ],
+  "source": "nexora"
+ },
+ {
+  "id": "nx-toc-09-01-q04",
+  "type": "MCQ",
+  "marks": 2,
+  "text": "N recognises K. On some strings outside K it halts and says no, and on others it runs for ever. N′ is N with its accepting and rejecting states swapped. Which language does N′ recognise?",
+  "options": [
+   {
+    "l": "A",
+    "t": "$\\overline{K}$"
+   },
+   {
+    "l": "B",
+    "t": "$K$"
+   },
+   {
+    "l": "C",
+    "t": "A proper subset of $\\overline{K}$"
+   },
+   {
+    "l": "D",
+    "t": "$\\Sigma^*$"
+   }
+  ],
+  "answer": "C",
+  "solution": [
+   "N′ says yes exactly where N halts with no.",
+   "All of those strings are outside K, so L(N′) is inside $\\overline{K}$.",
+   "The strings on which N runs for ever are outside K too, and N′ also runs for ever on them. So some strings of $\\overline{K}$ are missing."
+  ],
+  "concept": "Swapping the answers gives the complement only when the machine always halts.",
+  "common_wrong": [
+   {
+    "answer": "A",
+    "why": "This is right only for a machine that decides K. Here some strings outside K never get an answer."
+   }
+  ],
+  "blocks": [
+   "ex-words"
+  ],
+  "source": "nexora"
+ },
+ {
+  "id": "nx-toc-09-01-q05",
+  "type": "NAT",
+  "marks": 1,
+  "text": "The machine for $\\{0^{2^k}\\}$ crosses off every second remaining 0 in each pass. It stops with yes when one 0 is left, and with no when an odd number above 1 is left. How many 0s are left when it stops on $0^{40}$?",
+  "answer": 5,
+  "solution": [
+   "Every pass halves the number: 40, 20, 10, 5.",
+   "5 is odd and larger than 1, so the machine stops there and says no."
+  ],
+  "concept": "Halving finds the odd part of a number.",
+  "common_wrong": [
+   {
+    "answer": "1",
+    "why": "It would have to halve 5. The machine notices the odd number first."
+   },
+   {
+    "answer": "0",
+    "why": "The last 0 is never crossed off, and here the run ends earlier."
+   }
+  ],
+  "blocks": [
+   "ex-halve"
+  ],
+  "source": "nexora"
+ },
+ {
+  "id": "nx-toc-09-01-q06",
+  "type": "NAT",
+  "marks": 2,
+  "text": "The palindrome machine of this lesson erases the first symbol, walks to the first blank, steps back, erases the last symbol, walks back to the blank on the left and steps right. With nothing left it halts at once, which costs one move. How many moves does it make on `aaaaaa`?",
+  "answer": 28,
+  "solution": [
+   "Take a round with $k$ symbols on the tape. Erasing the first costs 1 move, walking over the other $k - 1$ costs $k - 1$, and stepping back from the blank costs 1.",
+   "Erasing the last symbol costs 1. Walking left over the remaining $k - 2$ costs $k - 2$, and stepping right from the blank costs 1. Together that is $2k + 1$.",
+   "The rounds start with 6, 4 and 2 symbols: $13 + 9 + 5 = 27$.",
+   "The last move sees an empty tape and halts: $27 + 1 = 28$."
+  ],
+  "concept": "Count one round as a formula in what is left, then add the rounds.",
+  "common_wrong": [
+   {
+    "answer": "27",
+    "why": "The final move, which finds the tape empty and halts, is missing."
+   },
+   {
+    "answer": "13",
+    "why": "That is only the first round."
+   }
+  ],
+  "blocks": [
+   "fig-pal"
+  ],
+  "source": "nexora"
+ },
+ {
+  "id": "nx-toc-09-01-q07",
+  "type": "MCQ",
+  "marks": 2,
+  "text": "M starts in state right on the first digit of a binary number that contains at least one 1.\n\n| | 0 | 1 | ⊔ |\n|:-:|:-:|:-:|:-:|\n| → right | (right, 0, R) | (right, 1, R) | (cut, ⊔, L) |\n| cut | (cut, ⊔, L) | halt | halt |\n\nWhat number is on the tape when it halts?",
+  "options": [
+   {
+    "l": "A",
+    "t": "The number divided by 2, rounded down"
+   },
+   {
+    "l": "B",
+    "t": "The number divided by 2 until it is odd"
+   },
+   {
+    "l": "C",
+    "t": "The number minus 1"
+   },
+   {
+    "l": "D",
+    "t": "The number with all its 0s removed"
+   }
+  ],
+  "answer": "B",
+  "solution": [
+   "State right walks to the first blank and steps back to the last digit.",
+   "State cut erases a 0 and steps left, again and again. It halts on the first 1.",
+   "So all 0s at the right end are erased. Each erased 0 is one division by 2, and the machine stops when the number is odd."
+  ],
+  "concept": "Say what stays true: only 0s at the right end are ever erased.",
+  "common_wrong": [
+   {
+    "answer": "A",
+    "why": "`1100` becomes `11`, not `110`. The machine keeps cutting while the last digit is 0."
+   },
+   {
+    "answer": "D",
+    "why": "The 0s between two 1s are never reached, because M halts on the last 1."
+   }
+  ],
+  "blocks": [
+   "fig-add",
+   "fig-copy"
+  ],
+  "source": "nexora"
+ },
+ {
+  "id": "nx-toc-09-02-q01",
+  "type": "NAT",
+  "marks": 1,
+  "text": "Three tapes, each over the tape alphabet $\\{0, 1, \\#, ⊔\\}$, are kept as three tracks of one tape. Every track also marks whether its own head stands on the cell. How many symbols does the alphabet of the one tape have?",
+  "answer": 512,
+  "solution": [
+   "One track shows one of 4 symbols, and it has the mark or not: $4 \\times 2 = 8$.",
+   "The three tracks are independent: $8^3 = 512$."
+  ],
+  "concept": "Tracks multiply, and the head mark doubles each track.",
+  "common_wrong": [
+   {
+    "answer": "64",
+    "why": "$4^3$ leaves out the head marks. Without them the machine cannot find its three heads."
+   },
+   {
+    "answer": "24",
+    "why": "The tracks were added. A cell holds all three at the same time, so multiply."
+   }
+  ],
+  "blocks": [
+   "ex-tracks"
+  ],
+  "source": "nexora"
+ },
+ {
+  "id": "nx-toc-09-02-q02",
+  "type": "MSQ",
+  "marks": 1,
+  "text": "Which of these accept exactly the recursively enumerable languages?",
+  "options": [
+   {
+    "l": "A",
+    "t": "Turing machines whose tape is endless in both directions"
+   },
+   {
+    "l": "B",
+    "t": "Nondeterministic finite automata with one stack"
+   },
+   {
+    "l": "C",
+    "t": "Finite automata with two stacks"
+   },
+   {
+    "l": "D",
+    "t": "One-tape Turing machines whose head never moves left"
+   }
+  ],
+  "answer": [
+   "A",
+   "C"
+  ],
+  "solution": [
+   "A two-way endless tape can be folded into two tracks of a one-way tape. Same power.",
+   "One stack gives the context-free languages only, with or without guessing.",
+   "Two stacks hold the tape to the left and to the right of the head. Same power as a Turing machine.",
+   "A head that never goes back can never read what it wrote, so only finite memory is left: regular."
+  ],
+  "concept": "Ask whether the machine can come back to what it wrote.",
+  "common_wrong": [
+   {
+    "answer": "B",
+    "why": "One stack must destroy its top to look deeper. A second stack is what saves it."
+   },
+   {
+    "answer": "D",
+    "why": "The tape is endless, but the head can never read it again."
+   }
+  ],
+  "blocks": [
+   "changes"
+  ],
+  "source": "nexora"
+ },
+ {
+  "id": "nx-toc-09-02-q03",
+  "type": "MSQ",
+  "marks": 2,
+  "text": "A two-tape machine decides the palindromes with about $3n$ moves on inputs of length $n$. Which statements follow?",
+  "options": [
+   {
+    "l": "A",
+    "t": "Some one-tape machine decides the palindromes too."
+   },
+   {
+    "l": "B",
+    "t": "Some one-tape machine needs at most about $n^2$ moves."
+   },
+   {
+    "l": "C",
+    "t": "Every one-tape machine can do it in about $3n$ moves."
+   },
+   {
+    "l": "D",
+    "t": "Two-tape machines accept a language that no one-tape machine accepts."
+   }
+  ],
+  "answer": [
+   "A",
+   "B"
+  ],
+  "solution": [
+   "Tracks turn any two-tape machine into a one-tape machine for the same language. So A is true and D is false.",
+   "Imitating $t$ moves costs at most about $t^2$ moves. With $t = 3n$ this is about $9n^2$, a constant times $n^2$. So B is true.",
+   "C is not promised. A one-tape head must carry symbols across the whole string again and again."
+  ],
+  "concept": "Equal languages, unequal time.",
+  "common_wrong": [
+   {
+    "answer": "C",
+    "why": "The imitation walks over all used cells for each single move, so the time can be squared."
+   }
+  ],
+  "blocks": [
+   "trap-speed",
+   "fig-tracks"
+  ],
+  "source": "nexora"
+ },
+ {
+  "id": "nx-toc-09-02-q04",
+  "type": "NAT",
+  "marks": 1,
+  "text": "A nondeterministic machine has at most 3 choices for each move, and its shortest accepting branch has 4 moves. Counting the start, at most how many configurations are in the levels that a level by level search must visit?",
+  "answer": 121,
+  "solution": [
+   "The levels 0 to 4 hold at most 1, 3, 9, 27 and 81 configurations.",
+   "$1 + 3 + 9 + 27 + 81 = 121$"
+  ],
+  "concept": "Add the levels, up to the level of the first accepting branch.",
+  "common_wrong": [
+   {
+    "answer": "81",
+    "why": "That is only the last level. The levels above it are visited first."
+   },
+   {
+    "answer": "40",
+    "why": "The level with the accepting configuration is missing."
+   }
+  ],
+  "blocks": [
+   "ex-tree",
+   "fig-tree"
+  ],
+  "source": "nexora"
+ },
+ {
+  "id": "nx-toc-09-02-q05",
+  "type": "MCQ",
+  "marks": 1,
+  "text": "On the string w, a nondeterministic Turing machine has one branch that accepts, one that halts and rejects, and one that runs for ever. What is true?",
+  "options": [
+   {
+    "l": "A",
+    "t": "The machine rejects w, because one branch rejects."
+   },
+   {
+    "l": "B",
+    "t": "The result is undefined, because one branch never ends."
+   },
+   {
+    "l": "C",
+    "t": "The machine accepts w, and the level by level search halts and accepts."
+   },
+   {
+    "l": "D",
+    "t": "The machine accepts w, but the level by level search never ends."
+   }
+  ],
+  "answer": "C",
+  "solution": [
+   "One accepting branch is enough. The other branches do not matter, so w is accepted.",
+   "The search visits all configurations with 0 moves, then with 1 move, and so on. The accepting one sits at some finite level.",
+   "Every level is finite, so the search reaches it and halts."
+  ],
+  "concept": "One accepting branch decides, and level by level search always finds it.",
+  "common_wrong": [
+   {
+    "answer": "D",
+    "why": "That happens when one branch is followed to its end first. Level by level, the endless branch only gets one more move per level."
+   }
+  ],
+  "blocks": [
+   "fig-tree"
+  ],
+  "source": "nexora"
+ },
+ {
+  "id": "nx-toc-09-02-q06",
+  "type": "NAT",
+  "marks": 2,
+  "text": "A Turing machine has a read-only input tape, 5 states and a work tape of exactly 2 cells over $\\{0, 1, ⊔\\}$. How many different combinations of state, work head position and work tape content are there?",
+  "answer": 90,
+  "solution": [
+   "The work tape holds one of $3^2 = 9$ contents.",
+   "The work head stands on one of 2 cells.",
+   "$5 \\times 2 \\times 9 = 90$"
+  ],
+  "concept": "States times head places times contents.",
+  "common_wrong": [
+   {
+    "answer": "45",
+    "why": "The place of the work head is missing. The same content with the head elsewhere goes on differently."
+   },
+   {
+    "answer": "30",
+    "why": "$3 \\times 2 = 6$ counts the cells, not the contents. Two cells over 3 symbols have $3^2$ contents."
+   }
+  ],
+  "blocks": [
+   "ex-space"
+  ],
+  "source": "nexora"
+ },
+ {
+  "id": "nx-toc-09-02-q07",
+  "type": "MSQ",
+  "marks": 2,
+  "text": "Which of these machines recognise only regular languages?",
+  "options": [
+   {
+    "l": "A",
+    "t": "A one-tape machine that may move both ways but never writes"
+   },
+   {
+    "l": "B",
+    "t": "A one-tape machine whose head never moves left"
+   },
+   {
+    "l": "C",
+    "t": "A machine with a read-only input tape and a work tape of 100 cells"
+   },
+   {
+    "l": "D",
+    "t": "A one-tape machine that may write, but only on the cells of the input"
+   }
+  ],
+  "answer": [
+   "A",
+   "B",
+   "C"
+  ],
+  "solution": [
+   "A: without writing, all memory is the state. Walking back adds nothing, because the visits to each part of the input fit into a finite table.",
+   "B: what is written is never read again, so it may as well not be written.",
+   "C: 100 cells have finitely many contents, so they are states.",
+   "D: here the memory grows with the input. This machine accepts $a^n b^n c^n$, for example."
+  ],
+  "concept": "Regular means: the memory does not grow with the input.",
+  "common_wrong": [
+   {
+    "answer": "D",
+    "why": "The number of cells is limited, but the limit grows with the input. That is a linear bounded automaton."
+   }
+  ],
+  "blocks": [
+   "changes",
+   "ex-space"
+  ],
+  "source": "nexora"
+ },
+ {
+  "id": "nx-toc-09-03-q01",
+  "type": "NAT",
+  "marks": 1,
+  "text": "$M_1$ recognises L and $M_2$ recognises $\\overline{L}$. A decider for L runs them in turns, one move each, and $M_1$ moves first. On the string w, $M_1$ accepts with its 900th move and $M_2$ never halts. How many moves are made in total before the decider answers?",
+  "answer": 1799,
+  "solution": [
+   "When $M_1$ makes its 900th move, it has made 900 moves and $M_2$ has made one fewer.",
+   "$900 + 899 = 1799$"
+  ],
+  "concept": "Turns cost about twice the time of the faster answer, never an endless wait.",
+  "common_wrong": [
+   {
+    "answer": "1800",
+    "why": "$M_1$ moves first, so the decider stops before the 900th move of $M_2$."
+   },
+   {
+    "answer": "900",
+    "why": "The moves of $M_2$ are made too. The decider cannot know in advance which machine will answer."
+   }
+  ],
+  "blocks": [
+   "fig-both"
+  ],
+  "source": "nexora"
+ },
+ {
+  "id": "nx-toc-09-03-q02",
+  "type": "MSQ",
+  "marks": 2,
+  "text": "L is **not** recursively enumerable. Which of these can be true of $\\overline{L}$?",
+  "options": [
+   {
+    "l": "A",
+    "t": "$\\overline{L}$ is recursive."
+   },
+   {
+    "l": "B",
+    "t": "$\\overline{L}$ is recursively enumerable but not recursive."
+   },
+   {
+    "l": "C",
+    "t": "$\\overline{L}$ is not recursively enumerable."
+   },
+   {
+    "l": "D",
+    "t": "$\\overline{L}$ is context-free."
+   }
+  ],
+  "answer": [
+   "B",
+   "C"
+  ],
+  "solution": [
+   "If $\\overline{L}$ were recursive, L would be recursive too, and then RE. So A is impossible.",
+   "Every context-free language is recursive, so D is impossible for the same reason.",
+   "B happens for L = “M never halts on w”. C happens too: some languages are outside RE together with their complements."
+  ],
+  "concept": "Recursive is the only class here that always pulls the complement in with it.",
+  "common_wrong": [
+   {
+    "answer": "D",
+    "why": "A complement may leave the context-free class, but it never leaves the recursive class."
+   }
+  ],
+  "blocks": [
+   "pairs"
+  ],
+  "source": "nexora"
+ },
+ {
+  "id": "nx-toc-09-03-q03",
+  "type": "MSQ",
+  "marks": 1,
+  "text": "A and B are recursively enumerable and not recursive. Which languages must be recursively enumerable?",
+  "options": [
+   {
+    "l": "A",
+    "t": "$A \\cup B$"
+   },
+   {
+    "l": "B",
+    "t": "$A \\cdot B$ (concatenation)"
+   },
+   {
+    "l": "C",
+    "t": "$\\overline{A}$"
+   },
+   {
+    "l": "D",
+    "t": "$A - B$"
+   }
+  ],
+  "answer": [
+   "A",
+   "B"
+  ],
+  "solution": [
+   "Union: run both machines in turns and say yes when one of them does.",
+   "Concatenation: try every way to cut the string, all in turns. Say yes when both parts are accepted.",
+   "$\\overline{A}$ is never RE here, because A would then be recursive.",
+   "$A - B = A \\cap \\overline{B}$ needs the no side of B, and no machine gives that. With $A$ large and B inside it, the result is not RE."
+  ],
+  "concept": "RE languages may be combined by anything that needs only yes answers.",
+  "common_wrong": [
+   {
+    "answer": "D",
+    "why": "Being outside B is something no machine can confirm in general."
+   }
+  ],
+  "blocks": [
+   "fig-closure"
+  ],
+  "source": "nexora"
+ },
+ {
+  "id": "nx-toc-09-03-q04",
+  "type": "MCQ",
+  "marks": 2,
+  "text": "$R$ is recursive, $E$ is recursively enumerable and not recursive, and $E \\subseteq R$. The language $R - E$ is",
+  "options": [
+   {
+    "l": "A",
+    "t": "always recursive"
+   },
+   {
+    "l": "B",
+    "t": "always recursively enumerable, but not recursive"
+   },
+   {
+    "l": "C",
+    "t": "never recursively enumerable"
+   },
+   {
+    "l": "D",
+    "t": "recursively enumerable for some choices of R and E, and not for others"
+   }
+  ],
+  "answer": "C",
+  "solution": [
+   "$\\overline{E}$ is made of two parts: the strings outside R, and the strings in $R - E$. So $\\overline{E} = \\overline{R} \\cup (R - E)$.",
+   "$\\overline{R}$ is recursive. If $R - E$ were RE, then $\\overline{E}$ would be RE, as a union of two RE languages.",
+   "Then E and $\\overline{E}$ would both be RE, and E would be recursive. That is false, so $R - E$ is never RE."
+  ],
+  "concept": "Rebuild the complement from the piece you are asked about.",
+  "common_wrong": [
+   {
+    "answer": "D",
+    "why": "For any E the general rule only says “not guaranteed”. The extra condition $E \\subseteq R$ makes it impossible."
+   }
+  ],
+  "blocks": [
+   "ex-closure",
+   "pairs"
+  ],
+  "source": "nexora"
+ },
+ {
+  "id": "nx-toc-09-03-q05",
+  "type": "MCQ",
+  "marks": 1,
+  "text": "$L_1$ is context-free and $L_2$ is recursively enumerable. What is the smallest class that is certain to contain $\\overline{L_1} \\cap L_2$?",
+  "options": [
+   {
+    "l": "A",
+    "t": "Context-free"
+   },
+   {
+    "l": "B",
+    "t": "Context-sensitive"
+   },
+   {
+    "l": "C",
+    "t": "Recursive"
+   },
+   {
+    "l": "D",
+    "t": "Recursively enumerable"
+   }
+  ],
+  "answer": "D",
+  "solution": [
+   "$\\overline{L_1}$ need not be context-free, but it is recursive.",
+   "$L_2$ may be RE and not recursive, so climb to RE. RE is closed under intersection.",
+   "It can really happen: for $L_1 = \\varnothing$ the result is $L_2$ itself."
+  ],
+  "concept": "Complement first, then climb to the class that holds both.",
+  "common_wrong": [
+   {
+    "answer": "C",
+    "why": "That would need $L_2$ to be recursive. Test with $L_1 = \\varnothing$."
+   }
+  ],
+  "blocks": [
+   "ex-mix",
+   "fig-mix"
+  ],
+  "source": "nexora"
+ },
+ {
+  "id": "nx-toc-09-03-q06",
+  "type": "MSQ",
+  "marks": 2,
+  "text": "$L_1$ is regular, $L_2$ is deterministic context-free, $L_3$ is context-free and $L_4$ is recursive. Which statements are always true?",
+  "options": [
+   {
+    "l": "A",
+    "t": "$\\overline{L_2} \\cap L_1$ is deterministic context-free."
+   },
+   {
+    "l": "B",
+    "t": "$\\overline{L_3}$ is recursive."
+   },
+   {
+    "l": "C",
+    "t": "$L_2 \\cap L_3$ is context-free."
+   },
+   {
+    "l": "D",
+    "t": "$L_4 \\cup \\overline{L_3}$ is recursive."
+   }
+  ],
+  "answer": [
+   "A",
+   "B",
+   "D"
+  ],
+  "solution": [
+   "A: DCFLs are closed under complement, and under intersection with a regular language.",
+   "B: every context-free language is recursive, and recursive languages are closed under complement.",
+   "C: $\\{a^n b^n c^m\\}$ and $\\{a^m b^n c^n\\}$ are both deterministic context-free. Their intersection is $\\{a^n b^n c^n\\}$.",
+   "D: by B this is recursive ∪ recursive."
+  ],
+  "concept": "A regular partner is harmless. Two context-free partners are not.",
+  "common_wrong": [
+   {
+    "answer": "C",
+    "why": "The safe case is a **regular** partner. Here both languages need the stack."
+   }
+  ],
+  "blocks": [
+   "fig-mix"
+  ],
+  "source": "nexora"
+ },
+ {
+  "id": "nx-toc-09-03-q07",
+  "type": "MSQ",
+  "marks": 2,
+  "text": "A machine prints strings of an **infinite** language L and never stops. Every string of L is printed sooner or later. Which facts guarantee that L is recursive?",
+  "options": [
+   {
+    "l": "A",
+    "t": "The strings are printed in order of length."
+   },
+   {
+    "l": "B",
+    "t": "No string is printed twice."
+   },
+   {
+    "l": "C",
+    "t": "A second machine prints $\\overline{L}$ in the same way, in any order."
+   },
+   {
+    "l": "D",
+    "t": "For every $i$, the $i$-th printed string has length at least $i$."
+   }
+  ],
+  "answer": [
+   "A",
+   "C",
+   "D"
+  ],
+  "solution": [
+   "A: wait until a longer string appears. L is infinite, so it will.",
+   "C: w is printed by one of the two machines sooner or later. Watch both.",
+   "D: a string of length $n$ can only be among the first $n$ printed. Look at those and stop.",
+   "B gives no moment to stop. Any list can be cleaned of repeats, so this holds for every infinite RE language."
+  ],
+  "concept": "Ask for the moment when you may stop waiting and say no.",
+  "common_wrong": [
+   {
+    "answer": "B",
+    "why": "Removing repeats is always possible, and it never tells you that a string will not come."
+   }
+  ],
+  "blocks": [
+   "fig-print",
+   "ex-print"
+  ],
+  "source": "nexora"
+ },
+ {
+  "id": "nx-toc-09-03-q08",
+  "type": "MCQ",
+  "marks": 1,
+  "text": "$f$ is computable and defined on every string. The set of all its outputs, $\\{f(w) \\mid w \\in \\Sigma^*\\}$, is",
+  "options": [
+   {
+    "l": "A",
+    "t": "always recursive"
+   },
+   {
+    "l": "B",
+    "t": "always recursively enumerable, but not always recursive"
+   },
+   {
+    "l": "C",
+    "t": "always regular"
+   },
+   {
+    "l": "D",
+    "t": "not always recursively enumerable"
+   }
+  ],
+  "answer": "B",
+  "solution": [
+   "Compute $f$ on the 1st string, the 2nd, the 3rd and so on, and print each output. This lists the set, so it is RE.",
+   "Every nonempty RE language is such a set: let $f(i)$ be the $i$-th string printed by its machine.",
+   "Some RE languages are not recursive, so “always recursive” is false."
+  ],
+  "concept": "Outputs of a computable function are a list in any order.",
+  "common_wrong": [
+   {
+    "answer": "A",
+    "why": "The outputs come in no useful order. You never know whether y is still to come."
+   }
+  ],
+  "blocks": [
+   "fig-graph",
+   "fig-print"
+  ],
+  "source": "nexora"
+ },
+ {
+  "id": "nx-toc-09-03-q09",
+  "type": "MSQ",
+  "marks": 2,
+  "text": "$f$ may be undefined on some inputs. Its graph is $G = \\{x\\#f(x) \\mid f(x)$ is defined$\\}$. A machine computes $f$ if it halts with $f(x)$ when $f(x)$ is defined, and runs for ever when it is not. Which statements are true?",
+  "options": [
+   {
+    "l": "A",
+    "t": "If some machine computes $f$, then G is recursively enumerable."
+   },
+   {
+    "l": "B",
+    "t": "If G is recursively enumerable, then some machine computes $f$."
+   },
+   {
+    "l": "C",
+    "t": "If some machine computes $f$, then G is recursive."
+   },
+   {
+    "l": "D",
+    "t": "If some machine computes $f$, then the set of inputs where $f$ is defined is recursive."
+   }
+  ],
+  "answer": [
+   "A",
+   "B"
+  ],
+  "solution": [
+   "A: on $x\\#y$, run the machine for $f$ on x. If it halts with y, say yes.",
+   "B: try all candidates y in turns until $x\\#y$ gets a yes. If there is none, the search never ends, which is what is asked.",
+   "C and D fail together. Let $f(x) = 0$ if x describes a run that halts, and undefined otherwise. Deciding G, or the defined inputs, would decide halting."
+  ],
+  "concept": "The recursive graph needs a function that is defined everywhere.",
+  "common_wrong": [
+   {
+    "answer": "C",
+    "why": "That is the rule for a function defined on every input. With gaps, the machine may stay silent on x."
+   }
+  ],
+  "blocks": [
+   "ex-graph",
+   "fig-graph"
+  ],
+  "source": "nexora"
+ },
+ {
+  "id": "nx-toc-09-03-q10",
+  "type": "MCQ",
+  "marks": 1,
+  "text": "Let $L = \\{1\\}$ if there is life on Mars, and $L = \\{0\\}$ if there is not. The language L is",
+  "options": [
+   {
+    "l": "A",
+    "t": "regular"
+   },
+   {
+    "l": "B",
+    "t": "recursive but not regular"
+   },
+   {
+    "l": "C",
+    "t": "recursively enumerable but not recursive"
+   },
+   {
+    "l": "D",
+    "t": "undecidable until someone finds out"
+   }
+  ],
+  "answer": "A",
+  "solution": [
+   "In both cases L holds one string.",
+   "Every finite language is regular. So L is regular, whichever case is true."
+  ],
+  "concept": "Check each possible case. If every case is regular, the language is regular.",
+  "common_wrong": [
+   {
+    "answer": "D",
+    "why": "A language does not change when we learn something. One of two very small automata is right today."
+   }
+  ],
+  "blocks": [
+   "fig-switch"
+  ],
+  "source": "nexora"
+ },
+ {
+  "id": "nx-toc-09-03-q11",
+  "type": "MSQ",
+  "marks": 1,
+  "text": "Which statements are true?",
+  "options": [
+   {
+    "l": "A",
+    "t": "Every subset of a recursive language is recursive."
+   },
+   {
+    "l": "B",
+    "t": "Every finite subset of a recursively enumerable language is regular."
+   },
+   {
+    "l": "C",
+    "t": "Every language in NP is recursive."
+   },
+   {
+    "l": "D",
+    "t": "The complement of a language in NP is recursive."
+   }
+  ],
+  "answer": [
+   "B",
+   "C",
+   "D"
+  ],
+  "solution": [
+   "A is false: $\\Sigma^*$ is recursive, and every language is a subset of it.",
+   "B: every finite language is regular, wherever it was taken from.",
+   "C: there are finitely many certificates of bounded length. Try them all, then answer yes or no.",
+   "D: by C the language is recursive, and recursive languages are closed under complement."
+  ],
+  "concept": "A subset inherits nothing, except when it is finite.",
+  "common_wrong": [
+   {
+    "answer": "A",
+    "why": "The machine for the large set says yes too often, and nothing tells you which yes to take back."
+   }
+  ],
+  "blocks": [
+   "ex-subset",
+   "fig-cert"
+  ],
+  "source": "nexora"
+ },
+ {
+  "id": "nx-toc-09-04-q01",
+  "type": "NAT",
+  "marks": 1,
+  "text": "The grammar is $S \\to aA \\mid \\varepsilon$, $\\;A \\to Sb$. In the Chomsky hierarchy, what is the largest type number (0, 1, 2 or 3) that this grammar has?",
+  "answer": 2,
+  "solution": [
+   "Every left side is one variable, so the grammar is type 2.",
+   "$S \\to aA$ has its variable at the right end and $A \\to Sb$ at the left end. Type 3 allows only one of the two directions in a grammar.",
+   "It cannot be repaired either: the language is $\\{a^n b^n \\mid n \\ge 0\\}$, which is not regular."
+  ],
+  "concept": "All rules must be right linear, or all left linear.",
+  "common_wrong": [
+   {
+    "answer": "3",
+    "why": "Each rule alone is linear, but the two directions are mixed."
+   }
+  ],
+  "blocks": [
+   "trap-mixed"
+  ],
+  "source": "nexora"
+ },
+ {
+  "id": "nx-toc-09-04-q02",
+  "type": "MSQ",
+  "marks": 1,
+  "text": "A, B are variables and a, b are terminals. Which rules may stand in a type 1 grammar, where no rule makes the string shorter?",
+  "options": [
+   {
+    "l": "A",
+    "t": "$AB \\to BA$"
+   },
+   {
+    "l": "B",
+    "t": "$aAb \\to ab$"
+   },
+   {
+    "l": "C",
+    "t": "$A \\to aBa$"
+   },
+   {
+    "l": "D",
+    "t": "$bB \\to bbb$"
+   }
+  ],
+  "answer": [
+   "A",
+   "C",
+   "D"
+  ],
+  "solution": [
+   "Compare the lengths of the two sides: 2 to 2, 3 to 2, 1 to 3 and 2 to 3.",
+   "Only the second rule gets shorter."
+  ],
+  "concept": "Type 1 is a test of length: right side at least as long as left side.",
+  "common_wrong": [
+   {
+    "answer": "B",
+    "why": "It erases A between a and b. That is a shrinking rule, so it needs type 0."
+   }
+  ],
+  "blocks": [
+   "types",
+   "ex-gates"
+  ],
+  "source": "nexora"
+ },
+ {
+  "id": "nx-toc-09-04-q03",
+  "type": "MCQ",
+  "marks": 2,
+  "text": "Match each check with the smallest class that describes it.\n\n| | Check | | Class |\n|:-:|:--|:-:|:--|\n| P | begin and end are properly nested | 1 | regular |\n| Q | a name starts with a letter and holds only letters and digits | 2 | context-free |\n| R | every name that is used was declared before | 3 | context-sensitive |\n| S | the program halts on its input | 4 | RE, not recursive |",
+  "options": [
+   {
+    "l": "A",
+    "t": "P-2, Q-1, R-3, S-4"
+   },
+   {
+    "l": "B",
+    "t": "P-1, Q-2, R-3, S-4"
+   },
+   {
+    "l": "C",
+    "t": "P-2, Q-1, R-2, S-3"
+   },
+   {
+    "l": "D",
+    "t": "P-3, Q-1, R-2, S-4"
+   }
+  ],
+  "answer": "A",
+  "solution": [
+   "P needs a stack: the block opened last is closed first. That is 2.",
+   "Q needs one fact, the kind of the first symbol. That is 1.",
+   "R compares two copies of a name, the pattern $wcw$. That is 3.",
+   "S can only be confirmed by running the program. That is 4."
+  ],
+  "concept": "Nested pairs use a stack. Two equal copies need the whole input.",
+  "common_wrong": [
+   {
+    "answer": "C",
+    "why": "A stack gives the declared name back in reverse, so it cannot compare two copies."
+   },
+   {
+    "answer": "D",
+    "why": "P and R are exchanged: nesting is the easy one."
+   }
+  ],
+  "blocks": [
+   "fig-features",
+   "ex-features"
+  ],
+  "source": "nexora"
+ },
+ {
+  "id": "nx-toc-09-04-q04",
+  "type": "MSQ",
+  "marks": 2,
+  "text": "Which languages are context-sensitive but **not** context-free?",
+  "options": [
+   {
+    "l": "A",
+    "t": "$\\{a^n b^n c^n \\mid n \\ge 1\\}$"
+   },
+   {
+    "l": "B",
+    "t": "$\\{ww \\mid w \\in \\{a, b\\}^+\\}$"
+   },
+   {
+    "l": "C",
+    "t": "$\\{ww^R \\mid w \\in \\{a, b\\}^+\\}$"
+   },
+   {
+    "l": "D",
+    "t": "$\\{a^{2^n} \\mid n \\ge 0\\}$"
+   }
+  ],
+  "answer": [
+   "A",
+   "B",
+   "D"
+  ],
+  "solution": [
+   "A needs two equal counts after the first one. One stack can check only one of them.",
+   "B needs a copy in the same order, and a stack gives it back in reverse.",
+   "C is the reverse copy. A pushdown automaton guesses the middle, so it is context-free.",
+   "D has gaps that keep growing, so it is not regular. Over one letter that also means not context-free. An LBA halves the string again and again on the input cells."
+  ],
+  "concept": "Copies, crossing counts and growing gaps leave the context-free class.",
+  "common_wrong": [
+   {
+    "answer": "C",
+    "why": "$ww^R$ fits the stack exactly. Do not confuse it with $ww$."
+   }
+  ],
+  "blocks": [
+   "fig-map",
+   "ex-map"
+  ],
+  "source": "nexora"
+ },
+ {
+  "id": "nx-toc-09-04-q05",
+  "type": "MSQ",
+  "marks": 1,
+  "text": "Which statements are true?",
+  "options": [
+   {
+    "l": "A",
+    "t": "Every context-sensitive language is recursive."
+   },
+   {
+    "l": "B",
+    "t": "Every recursive language is context-sensitive."
+   },
+   {
+    "l": "C",
+    "t": "Every recursively enumerable language has a type 0 grammar."
+   },
+   {
+    "l": "D",
+    "t": "Every regular language is context-sensitive."
+   }
+  ],
+  "answer": [
+   "A",
+   "C",
+   "D"
+  ],
+  "solution": [
+   "A: an LBA has finitely many configurations, so a decider can search all of them.",
+   "B is false: some decidable problems need far more cells than the input has.",
+   "C: type 0 grammars and Turing machines describe the same languages.",
+   "D: regular ⊂ context-free ⊂ context-sensitive. A missing ε is allowed through the rule $S \\to \\varepsilon$."
+  ],
+  "concept": "Read the rings from the inside to the outside.",
+  "common_wrong": [
+   {
+    "answer": "B",
+    "why": "This is the trap of the map: there is a gap between context-sensitive and recursive."
+   }
+  ],
+  "blocks": [
+   "trap-csl",
+   "types"
+  ],
+  "source": "nexora"
+ },
+ {
+  "id": "nx-toc-09-04-q06",
+  "type": "NAT",
+  "marks": 2,
+  "text": "A deterministic linear bounded automaton has 5 states and 3 tape symbols. Its head stays on the 4 cells of the input. How many configurations can it have? (If it makes that many moves without halting, it is in a loop.)",
+  "answer": 1620,
+  "solution": [
+   "The tape has $3^4 = 81$ contents.",
+   "The head has 4 places and there are 5 states.",
+   "$5 \\times 4 \\times 81 = 1620$"
+  ],
+  "concept": "Finitely many configurations: that is why an LBA can always be decided.",
+  "common_wrong": [
+   {
+    "answer": "405",
+    "why": "The head position is missing: $5 \\times 81$ counts only state and content."
+   },
+   {
+    "answer": "60",
+    "why": "$5 \\times 4 \\times 3$ counts one cell. All 4 cells vary, so use $3^4$."
+   }
+  ],
+  "blocks": [
+   "lba-def"
+  ],
+  "source": "nexora"
+ }
+]

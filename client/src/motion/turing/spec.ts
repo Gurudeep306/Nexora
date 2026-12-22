@@ -21,7 +21,7 @@ export type TuringSpec = Base &
   (
     | ({ show: 'run'; machine: Tm; tabs: RunTab[]; tries: string[]; table?: boolean } & RunWords)
     | { show: 'trio'; machines: { name: string; machine: Tm; forever?: string }[]; tries: string[] }
-    | { show: 'make'; machine: Tm; ask: string; clue: string; upTo: number }
+    | { show: 'make'; machine: Tm; ask: string; clue: string; upTo: number; /** Check the answer yes or no, not the tape. */ decides?: boolean; /** No write column: the tape never changes. */ readOnly?: boolean }
     | { show: 'tracks'; tries: string[] }
     | { show: 'tree'; tries: string[] }
     | { show: 'snapshots'; tries: string[]; cells: number }
@@ -41,7 +41,7 @@ export const INPUT_MAX = { run: 10, trio: 6, tracks: 6, tree: 4, snapshots: 9, p
 const FIELDS: Record<TuringSpec['show'], string[]> = {
   run: ['machine', 'tabs', 'tries', 'table', 'computes', 'rounds', 'forever'],
   trio: ['machines', 'tries'],
-  make: ['machine', 'ask', 'clue', 'upTo'],
+  make: ['machine', 'ask', 'clue', 'upTo', 'decides', 'readOnly'],
   tracks: ['tries'],
   tree: ['tries'],
   snapshots: ['tries', 'cells'],
@@ -79,6 +79,7 @@ export function turingSpecProblems(v: unknown): string[] {
   } else if (s.show === 'make') {
     out.push(...tmProblems(s.machine))
     if (!str(s.ask, 200) || !str(s.clue, 200)) out.push('ask and clue are required (at most 200 characters)')
+    if (s.decides && !s.machine.reject?.length) out.push('a machine that decides needs a reject state')
     if (!(s.upTo >= 1 && s.upTo <= 8)) out.push('upTo must be from 1 to 8')
   } else if (s.show === 'tracks' || s.show === 'tree' || s.show === 'snapshots') tries(['a', 'b'], INPUT_MAX[s.show])
   else if (s.show === 'printers') tries(['a', 'b'], INPUT_MAX.printers)

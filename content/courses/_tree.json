@@ -2483,9 +2483,9 @@
     1452,
     689
    ],
-   "lessons": 21,
-   "pyqs": 33,
-   "written": 1,
+   "lessons": 22,
+   "pyqs": 60,
+   "written": 2,
    "size": {
     "w": 1622,
     "h": 130
@@ -2494,6 +2494,10 @@
     [
      "02-finite-automata",
      "z2"
+    ],
+    [
+     "09-turing-machines",
+     "z6"
     ],
     [
      "z2",
@@ -2505,11 +2509,7 @@
     ],
     [
      "z4",
-     "z5"
-    ],
-    [
-     "z5",
-     "z6"
+     "09-turing-machines"
     ]
    ],
    "chapters": [
@@ -2647,24 +2647,51 @@
      ]
     },
     {
-     "id": "z5",
-     "title": "Turing machines",
-     "written": false,
+     "id": "09-turing-machines",
+     "title": "Turing machines and language classes",
+     "written": true,
      "lessons": [
       {
-       "id": "turing-machines",
-       "title": "Turing machines",
-       "href": "/courses/toc/skill/turing-machines"
+       "id": "turing-machine",
+       "title": "Run and design a Turing machine",
+       "href": "/courses/toc/turing-machine",
+       "minutes": 45,
+       "pyq": [
+        "toc/tm",
+        "toc/turing"
+       ],
+       "pyqs": 2
       },
       {
-       "id": "recursive-re",
-       "title": "Recursive & RE sets",
-       "href": "/courses/toc/skill/recursive-re"
+       "id": "tm-variants",
+       "title": "Variants that add no power, and limits that remove it",
+       "href": "/courses/toc/tm-variants",
+       "minutes": 35,
+       "pyq": [
+        "toc/tm"
+       ],
+       "pyqs": 1
+      },
+      {
+       "id": "decidable-recognisable",
+       "title": "Recursive and recursively enumerable languages",
+       "href": "/courses/toc/decidable-recognisable",
+       "minutes": 80,
+       "pyq": [
+        "toc/pumping",
+        "toc/tm"
+       ],
+       "pyqs": 21
       },
       {
        "id": "chomsky-hierarchy",
-       "title": "Chomsky hierarchy",
-       "href": "/courses/toc/skill/chomsky-hierarchy"
+       "title": "The Chomsky hierarchy",
+       "href": "/courses/toc/chomsky-hierarchy",
+       "minutes": 40,
+       "pyq": [
+        "toc/cfg"
+       ],
+       "pyqs": 3
       }
      ],
      "zone": 5,

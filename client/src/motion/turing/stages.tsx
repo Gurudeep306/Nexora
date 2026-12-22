@@ -111,7 +111,7 @@ function Table({ m, lit }: { m: Tm; lit?: [string, string] }) {
                     {rule ? (
                       <>
                         <span>
-                          {rule[1] === '=' ? a : rule[1]}, {MOVES[rule[2]]}
+                          {rule[2] === 'S' && (rule[1] === '=' || rule[1] === a) ? 'stay' : `${rule[1] === '=' ? a : rule[1]}, ${MOVES[rule[2]]}`}
                         </span>
                         <span className="tm-next" data-halt={halts || undefined}>
                           {rule[0]}

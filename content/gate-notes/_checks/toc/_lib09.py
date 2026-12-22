@@ -151,3 +151,41 @@ def ntm_levels(rules, start, accept, word, depth):
             break
         levels.append(nxt)
     return levels
+
+
+# ---- Where a language and its complement can stand: the four places of lesson 3 ------------------
+PLACES = ('REC', 'RE', 'CO', 'NONE')    # recursive; RE only; only the complement is RE; neither is RE
+FLIP = {'REC': 'REC', 'RE': 'CO', 'CO': 'RE', 'NONE': 'NONE'}
+is_re = lambda place: place in ('REC', 'RE')
+
+
+# ---- Grammars of any type: rules on strings, capitals are variables ------------------------------
+def grammar(text):
+    return [(l.strip(), r.strip().replace('ε', '')) for part in text.split(',') for l, rs in [part.split('->')] for r in rs.split('|')]
+
+
+def generated(rules, n, start='S', slack=0):
+    """Every terminal string up to length n. For rules that never shrink (slack 0), or by at most `slack`."""
+    seen, todo = {start}, [start]
+    for form in todo:
+        for l, r in rules:
+            i = form.find(l)
+            while i >= 0:
+                new = form[:i] + r + form[i + len(l):]
+                if len(new) <= n + slack and new not in seen:
+                    seen.add(new)
+                    todo.append(new)
+                i = form.find(l, i + 1)
+    return {w for w in seen if len(w) <= n and not any(c.isupper() for c in w)}
+
+
+def grammar_type(rules, start='S'):
+    """The largest type whose definition every rule meets, from the definitions alone."""
+    var = str.isupper
+    rhs_start = any(start in r for _, r in rules)
+    shrinks = [(l, r) for l, r in rules if len(r) < len(l) and not (l == start and not r and not rhs_start)]
+    if all(len(l) == 1 and var(l) for l, _ in rules):
+        right = all(not any(map(var, r[:-1])) for _, r in rules)
+        left = all(not any(map(var, r[1:])) for _, r in rules)
+        return 3 if right or left else 2
+    return 0 if shrinks else 1

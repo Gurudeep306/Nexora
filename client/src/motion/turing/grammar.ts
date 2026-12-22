@@ -71,6 +71,12 @@ export function classify(rules: GRule[]): { checks: RuleCheck[]; type: GType; wh
     type = 2
     why = 'Some rules keep the variable at the right end and some at the left. Mixed like that, the grammar is only type 2.'
   }
+  // A rule with one variable on the left may shrink in type 2, but not beside a rule that needs type 1.
+  const shrinks = checks.find((c) => !c.gates[2].ok)
+  if (type === 1 && shrinks) {
+    type = 0
+    why = `${ruleText(shrinks.rule)} makes the string shorter. A context-free grammar may do that, but type 1 may not, so the grammar is type 0.`
+  }
   return { checks, type, why }
 }
 export const TYPE_NAME: Record<GType, string> = { 3: 'Regular', 2: 'Context-free', 1: 'Context-sensitive', 0: 'Unrestricted' }

@@ -361,7 +361,7 @@ export function palindromes(n: number): string[] {
   return out.slice(0, n)
 }
 /** Every palindrome turns up sooner or later, but in no useful order. */
-const JUMBLE = [5, 1, 9, 0, 7, 3, 10, 2, 8, 6, 4, 11]
+const JUMBLE = [5, 1, 9, 0, 7, 6, 10, 2, 8, 3, 4, 11]
 export function printerFrames(w: string): ListFrame[] {
   const inOrder = palindromes(12)
   const any = JUMBLE.map((i) => inOrder[i])
@@ -377,9 +377,9 @@ export function printerFrames(w: string): ListFrame[] {
     const no = decided >= 0 && inOrder[decided] !== w
     const cols: ListFrame['cols'] = [
       { name: 'In length order', rows: rows(inOrder, decided), now: decided >= 0 ? undefined : i, verdict: decided < 0 ? undefined : no ? 'no' : 'yes' },
-      { name: 'In any order', rows: rows(any, found), now: found >= 0 ? undefined : i, verdict: found >= 0 ? 'yes' : decided >= 0 && i > decided ? 'wait' : undefined },
+      { name: 'In any order', rows: rows(any, found), now: found >= 0 ? undefined : i, verdict: found >= 0 ? 'yes' : no && i > decided ? 'wait' : undefined },
     ]
-    const stopHere = decided >= 0 && (found >= 0 || i >= decided + 2)
+    const stopHere = decided >= 0 && (no ? i >= decided + 2 : found >= 0)
     if (stopHere) {
       out.push({ cols, title: no ? 'One can say no, the other cannot' : 'Both say yes', text: no ? `The ordered printer has passed the place of ${show(w)}, so it will never come. The other one might print it next, or never.` : 'A string of the language is printed after a finite wait by either printer.', result: no ? 'Listing in order gives a decider. Listing in any order gives only RE.' : 'Try a string that is not a palindrome.' })
       return out
@@ -414,7 +414,7 @@ export function graphFrames(way: 'test' | 'compute', x: string, y: string): List
   const rows: TryRow[] = []
   for (const g of binary()) {
     const hit = g === flip(x)
-    rows.push({ text: `${s(x)}#${s(g)}`, note: hit ? 'in the graph' : 'not in it', mark: hit ? 'yes' : 'no' })
+    rows.push({ text: `${s(x)}#${s(g)}`, note: hit ? 'yes' : 'no', mark: hit ? 'yes' : 'no' })
     out.push({ cols: [{ name, rows: [...rows], now: rows.length - 1, verdict: hit ? 'yes' : undefined }], title: `Try y = ${s(g)}`, text: hit ? `The decider says yes, so f(${s(x)}) = ${s(g)}.` : 'The decider says no. Take the next y in length order.', result: hit ? 'f is total, so some y works and the search always ends.' : undefined })
     if (hit) return out
   }
@@ -429,7 +429,7 @@ export function subsetFrames(goal: number): ListFrame[] {
   for (let k = 0; k < 2 ** NUMBERS.length; k++) {
     const pick = NUMBERS.filter((_, i) => k & (1 << i))
     const sum = pick.reduce((a, b) => a + b, 0)
-    rows.push({ text: pick.length ? `{${pick.join(', ')}}` : '∅', note: `sum ${sum}`, mark: sum === goal ? 'yes' : 'no' })
+    rows.push({ text: pick.length ? `{${pick.join(',')}}` : '∅', note: `sum ${sum}`, mark: sum === goal ? 'yes' : 'no' })
     if (sum === goal) {
       out.push({ cols: [{ name, rows: [...rows], now: k, verdict: 'yes' }], title: `Certificate ${k + 1}: the sum is ${sum}`, text: 'Found. The answer is yes.', result: 'It halted.' })
       return out
