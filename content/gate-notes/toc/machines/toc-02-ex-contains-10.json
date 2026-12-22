@@ -1,6 +1,6 @@
 {
  "title": "Contains 10",
- "hint": "The two states on the left hold every string without 10.",
+ "hint": "The states ε and 1 hold every string without 10.",
  "tabs": [
   "build",
   "run"
