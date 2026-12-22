@@ -11,7 +11,7 @@ export const record: Page = {
   summary: 'A record keeps values together that belong together.',
   minutes: 7,
   blocks: [
-    { t: 'viz', algo: 'pl-rec-snap', caption: 'A record has fields. Each field has a name, and the dot reaches it.' },
+    { t: 'viz', algo: 'pl-rec-snap', caption: 'A record has **fields**. Each field has a name, and the dot reaches it.' },
     { t: 'syntax', id: 'record', title: 'Describe it, then make one' },
     {
       t: 'bridge',
@@ -31,7 +31,7 @@ export const record: Page = {
       ask: { q: 'Asha gets 5 more marks. What does the second line print?', options: ['Ravi 79', 'Asha 87', 'Ravi 74', 'Asha 82'], answer: 2, why: 'Each record has a mark of its own. Changing the one of Asha leaves the one of Ravi alone.' },
     },
     { t: 'breakit', id: 'record', title: 'A field that does not exist' },
-    { t: 'arrange', id: 'box', title: 'Build a box', goal: 'Describe a box, make one of 4 by 3, make it one wider and print 5 x 3.' },
+    { t: 'arrange', id: 'box', title: 'Build a box', goal: 'Make a box of 4 by 3, make it one wider and print 5 x 3.' },
     {
       t: 'make',
       id: 'bigger',
@@ -174,7 +174,7 @@ export const enums: Page = {
   summary: 'When a value can only be one of a few things, name them all.',
   minutes: 7,
   blocks: [
-    { t: 'viz', algo: 'pl-enum-light', caption: 'An enum lists every value there is. The arrows say which one follows.' },
+    { t: 'viz', algo: 'pl-enum-light', caption: 'An **enum** lists every value there is. The arrows say which one follows.' },
     { t: 'syntax', id: 'enums', title: 'Naming the choices' },
     {
       t: 'bridge',
@@ -195,17 +195,17 @@ export const enums: Page = {
     { t: 'breakit', id: 'enums', title: 'A value nobody planned for' },
     {
       t: 'make',
-      id: 'next',
-      title: 'What comes next?',
-      task: 'Finish `next` so that red goes to green, green to yellow and yellow to red. The input says how often the light changes.',
+      id: 'seconds',
+      title: 'How long does it last?',
+      task: 'Finish `seconds`: red lasts 30 seconds, green 25 and yellow 5. The program starts at red and adds up as many lights as the input says.',
       tests: [
-        { input: '1\n', output: 'green\n' },
-        { input: '0\n', output: 'red\n' },
-        { input: '2\n', output: 'yellow\n' },
-        { input: '3\n', output: 'red\n' },
-        { input: '7\n', output: 'green\n' },
+        { input: '1\n', output: '30\n' },
+        { input: '0\n', output: '0\n' },
+        { input: '2\n', output: '55\n' },
+        { input: '3\n', output: '60\n' },
+        { input: '7\n', output: '150\n' },
       ],
-      hints: ['There are three cases, one for each colour.', 'Hand back the colour that follows; do not print it.', 'If it is red hand back green, if it is green hand back yellow, otherwise red.'],
+      hints: ['There are three cases, one for each colour.', 'Compare with the names of the enum, not with text or numbers.', 'Hand back 30 for red, 25 for green and 5 for yellow. The loop already does the adding.'],
     },
     {
       t: 'deeper',
