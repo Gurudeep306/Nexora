@@ -2,7 +2,7 @@ import { trace } from '../../../engine/tracer'
 import type { TTree } from '../../../engine/tracer'
 import type { Algorithm } from '../../../engine/types'
 import { list, rint } from '../../../algorithms/util'
-import { depths, inorderIds, levelTree, randomDistinctLevel, randomLevel } from './shared'
+import { inorderIds, levelTree, randomDistinctLevel, randomLevel, traced } from './shared'
 
 /* Binary trees — animations, part 3: views, path sums, LCA, building, serialising, Morris. */
 
@@ -15,7 +15,7 @@ export const btRightView: Algorithm = {
   id: 'bt-right-view',
   title: 'Right side view: the last node of every level',
   blurb: 'Stand to the right of the tree: you see one node per level, the rightmost. BFS gives it for free: it is the last node popped on each level.',
-  legend: { active: 'popped now', compare: 'in the queue', found: 'seen from the right', done: 'hidden behind' },
+  legend: { active: 'popped now', found: 'seen from the right', done: 'hidden behind' },
   inputs: [TREE('1 2 3 null 5 null 4 6')],
   random: () => ({ tree: randomLevel(9) }),
   code: {
@@ -96,7 +96,7 @@ int rightView(struct Node* root, int* view) {
 }`,
   },
   run: ({ tree }) =>
-    trace((t) => {
+    traced((t) => {
       const T = levelTree(t, tree, { max: 14 })
       const V = t.array('view', [], { label: 'right view' })
       const seen: string[] = []
@@ -109,7 +109,6 @@ int rightView(struct Node* root, int* view) {
           T.clear()
           for (const h of hidden) T.role(h, 'done')
           for (const s of seen) T.role(s, 'found')
-          for (const y of q.slice(k + 1)) T.role(y, 'compare')
           T.role(x, 'active')
           V.clear()
           const last = k === q.length - 1
@@ -140,7 +139,7 @@ export const btVertical: Algorithm = {
   id: 'bt-vertical',
   title: 'Columns: vertical order, top view and bottom view',
   blurb: 'Give the root column 0; a left child is one column left (−1), a right child one column right (+1). BFS visits columns top to bottom: the first node a column sees is its top view, the last its bottom view.',
-  legend: { active: 'popped now', compare: 'in the queue', found: 'top of its column', best: 'bottom so far' },
+  legend: { active: 'popped now', found: 'top of its column', best: 'bottom so far' },
   inputs: [TREE('1 2 3 4 5 6 7 null 8 null null 9')],
   random: () => ({ tree: randomLevel(9) }),
   code: {
@@ -212,7 +211,7 @@ void views(struct Node* root, int n, int* top, int* bottom, int* has) {
 }`,
   },
   run: ({ tree }) =>
-    trace((t) => {
+    traced((t) => {
       const T = levelTree(t, tree, { max: 14 })
       const col = new Map<string, number>()
       const go = (id: string | null, c: number) => {
@@ -237,7 +236,6 @@ void views(struct Node* root, int n, int* top, int* bottom, int* has) {
         T.clear()
         for (const id of topSet) T.role(id, 'found')
         for (const id of bottomOf.values()) if (!topSet.has(id)) T.role(id, 'best')
-        for (const id of q.slice(h)) T.role(id, 'compare')
         T.role(cur, 'active')
       }
       for (const id of col.keys()) T.note(id, `c=${col.get(id)}`)
@@ -279,7 +277,7 @@ export const btPathSum: Algorithm = {
   id: 'bt-path-sum',
   title: 'Root-to-leaf paths that add up to a target',
   blurb: 'Carry the path on the way down: push the node, subtract its value, and at a leaf check whether nothing is left. On the way back up, pop it (backtracking).',
-  legend: { active: 'current node', window: 'on the current path', found: 'path found' },
+  legend: { active: 'current node (lit edges: the current path)', found: 'path found' },
   inputs: [TREE('5 4 8 11 null 13 4 7 2 null null 5 1'), { name: 'target', label: 'Target sum', type: 'number', default: '22', min: -999, max: 9999 }],
   random: () => ({ tree: randomLevel(9, 1, 9), target: String(rint(8, 25)) }),
   code: {
@@ -333,7 +331,7 @@ void walk(struct Node* node, long long rest) {
 }`,
   },
   run: ({ tree, target }) =>
-    trace((t) => {
+    traced((t) => {
       const T = levelTree(t, tree, { max: 14 })
       const P = t.array('path', [], { label: 'path' })
       const path: string[] = []
@@ -342,7 +340,8 @@ void walk(struct Node* node, long long rest) {
       const paint = (cur?: string) => {
         T.clear()
         for (const id of found) T.role(id, 'found')
-        for (const id of path) T.role(id, 'window')
+        // the root path is drawn as lit edges: lines, so it never crowds the one current node
+        for (let k = 1; k < path.length; k++) T.edgeRole(path[k - 1], path[k], 'active')
         if (cur) T.role(cur, 'active')
       }
       const go = (id: string | null, rest: number) => {
@@ -383,7 +382,7 @@ export const btPathPrefix: Algorithm = {
   id: 'bt-path-prefix',
   title: 'Paths that start anywhere: prefix sums on the root path',
   blurb: 'Keep the running sum from the root and a count of the running sums above you. A downward path ending here sums to k exactly when some ancestor’s running sum was (current − k).',
-  legend: { active: 'current node', window: 'on the root path', found: 'a path ends here' },
+  legend: { active: 'current node (lit edges: the root path)', found: 'a path ends here' },
   inputs: [TREE('10 5 -3 3 2 null 11 3 -2 null 1'), { name: 'k', label: 'k', type: 'number', default: '8', min: -999, max: 999 }],
   random: () => ({ tree: randomLevel(9, -3, 9), k: String(rint(3, 12)) }),
   code: {
@@ -457,7 +456,7 @@ void walk(struct Node* node, long long run, long long k) {
 }   /* call with runs[0] = 0, depth = 1 */`,
   },
   run: ({ tree, k }) =>
-    trace((t) => {
+    traced((t) => {
       const K = Number(k)
       const T = levelTree(t, tree, { max: 12 })
       const M = t.map('seen', { label: 'running sums above → count' })
@@ -477,7 +476,7 @@ void walk(struct Node* node, long long run, long long k) {
       const paint = (cur: string) => {
         T.clear()
         for (const e of ends) T.role(e, 'found')
-        for (const p of path) T.role(p, 'window')
+        for (let k = 1; k < path.length; k++) T.edgeRole(path[k - 1], path[k], 'active')
         T.role(cur, 'active')
       }
       const go = (id: string | null, run: number) => {
@@ -573,7 +572,7 @@ struct Node* lca(struct Node* node, struct Node* p, struct Node* q) {
 }`,
   },
   run: ({ tree, p, q }) =>
-    trace((t) => {
+    traced((t) => {
       const T = levelTree(t, tree, { max: 15 })
       const all = [...T.nodes.keys()]
       const P = all.find((id) => T.v(id) === Number(p))
@@ -731,7 +730,7 @@ struct Node* build(int* pre, int lo, int hi) {
 }`,
   },
   run: ({ pre, ino }) =>
-    trace((t) => {
+    traced((t) => {
       const P = (pre as number[]).map(Number)
       const I = (ino as number[]).map(Number)
       if (P.length !== I.length || !P.length) throw new Error('Both orders must list the same number of values.')
@@ -871,7 +870,7 @@ struct Node* des(void) {
 }`,
   },
   run: ({ tree }) =>
-    trace((t) => {
+    traced((t) => {
       const T = levelTree(t, tree, { max: 9, label: 'original' })
       const S = t.array('s', [], { label: 'serialised' })
       const done: string[] = []
@@ -1013,7 +1012,7 @@ int morris(struct Node* root, int* out) {
 }`,
   },
   run: ({ tree }) =>
-    trace((t) => {
+    traced((t) => {
       // a tidy position for every node: x by inorder rank, y by depth
       const T0 = levelTreeLocal(tree)
       const ino = T0.ino
@@ -1037,7 +1036,13 @@ int morris(struct Node* root, int* out) {
       const paint = (cur: string | null, extra: string[] = []) => {
         G.clear()
         for (const p of printed) G.role(p, 'done')
-        for (const e of extra) G.role(e, 'compare')
+        // the predecessor search: its walk is drawn as lit edges, the node it ends on as compared
+        if (extra.length) G.role(extra[extra.length - 1], 'compare')
+        let from = cur
+        for (const e of extra) {
+          if (from) G.edgeRole(from, e, 'compare')
+          from = e
+        }
         if (cur) G.role(cur, 'active')
         for (const th of threads) {
           const [a, b] = th.split('>')
@@ -1127,7 +1132,7 @@ export const btWidth: Algorithm = {
   id: 'bt-width',
   title: 'Maximum width: number the positions like a heap',
   blurb: 'Give the root position 0, a left child 2i and a right child 2i+1 (relative to the first position of its level). The width of a level is last − first + 1, gaps included.',
-  legend: { active: 'popped now', compare: 'in the queue', best: 'widest level so far' },
+  legend: { active: 'popped now', best: 'widest level so far' },
   inputs: [TREE('1 3 2 5 null null 9 6 null null 7')],
   random: () => ({ tree: randomLevel(9) }),
   code: {
@@ -1214,7 +1219,7 @@ long long width(struct Node* root) {
 }`,
   },
   run: ({ tree }) =>
-    trace((t) => {
+    traced((t) => {
       const T = levelTree(t, tree, { max: 14 })
       let q: [string, number][] = [[T.root!, 0]]
       let best = 0
@@ -1224,7 +1229,6 @@ long long width(struct Node* root) {
       const paint = (cur?: string) => {
         T.clear()
         for (const id of bestIds) T.role(id, 'best')
-        for (const [id] of q) T.role(id, 'compare')
         if (cur) T.role(cur, 'active')
       }
       while (q.length) {
@@ -1245,8 +1249,14 @@ long long width(struct Node* root) {
           const i = i0 - first
           doneIds.push(x)
           const kids: string[] = []
-          if (T.left(x)) next.push([T.left(x)!, 2 * i]), kids.push(`${T.v(T.left(x))} at ${2 * i}`)
-          if (T.right(x)) next.push([T.right(x)!, 2 * i + 1]), kids.push(`${T.v(T.right(x))} at ${2 * i + 1}`)
+          if (T.left(x)) {
+            next.push([T.left(x)!, 2 * i])
+            kids.push(`${T.v(T.left(x))} at ${2 * i}`)
+          }
+          if (T.right(x)) {
+            next.push([T.right(x)!, 2 * i + 1])
+            kids.push(`${T.v(T.right(x))} at ${2 * i + 1}`)
+          }
           if (kids.length) {
             paint(x)
             t.step('pop', `${T.v(x)} has position ${i0}${first ? `, ${i} after subtracting the level's first (${first}) so numbers stay small` : ''}. Children: ${kids.join(', ')}.`, { first, last, best })

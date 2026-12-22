@@ -144,7 +144,7 @@ export const diameter: Page = {
     {
       t: 'viz',
       algo: 'bt-diameter',
-      caption: 'At each node: left height + right height is the longest path bending there. The yellow path is the best seen so far.',
+      caption: 'At each node: left height + right height is the longest path bending there. The marked path is the best seen so far.',
       ask: [{ at: 'bend', nth: 5, q: 'bt-q-diam-bend' }],
     },
     {
@@ -422,7 +422,7 @@ export const pathSums: Page = {
     {
       t: 'viz',
       algo: 'bt-path-sum',
-      caption: 'Blue nodes are the current path. When the walk turns back, the node is popped: the same path array serves every branch.',
+      caption: 'The lit edges are the current path. When the walk turns back, the node is popped: the same path array serves every branch.',
       ask: [{ at: 'leaf', nth: 2, q: 'bt-q-path-leaf' }],
     },
     {

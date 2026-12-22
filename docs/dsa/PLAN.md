@@ -230,7 +230,7 @@ lessons keep their old page id where the lesson still exists.
 | 18 | Stacks | planned |
 | 19 | Queues and deques | planned |
 | 20 | Design problems | planned |
-| 21 | Binary trees | planned |
+| 21 | Binary trees | done: 14 lessons, 21 animations, 96 checks, 48 judged problems (5 languages each) |
 | 22 | Binary search trees | planned |
 | 23 | Heaps | planned |
 | 24 | Tries | planned |

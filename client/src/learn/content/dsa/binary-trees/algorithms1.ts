@@ -1,6 +1,5 @@
-import { trace } from '../../../engine/tracer'
 import type { Algorithm } from '../../../engine/types'
-import { levelTree, parseLevel, randomLevel } from './shared'
+import { levelTree, parseLevel, randomLevel, traced } from './shared'
 
 /* Binary trees — animations, part 1: building a tree, DFS orders, the explicit stack, BFS. */
 
@@ -95,7 +94,7 @@ struct Node* build(int* v, int* has, int n) {
 }`,
   },
   run: ({ tree }) =>
-    trace((t) => {
+    traced((t) => {
       const v = parseLevel(tree)
       const T = t.tree('T', { binary: true, label: 'tree' })
       const A = t.array('vals', v.map((x) => (x === null ? 'null' : x)), { label: 'level order' })
@@ -150,7 +149,7 @@ export const btDfs: Algorithm = {
   id: 'bt-dfs',
   title: 'Depth-first traversal: preorder, inorder, postorder',
   blurb: 'One walk, three moments to print. The call stack shows where the walk is. Change "order" to pre, in or post and watch the same walk print a different list.',
-  legend: { active: 'current call', compare: 'waiting on the stack', done: 'printed' },
+  legend: { active: 'current call', done: 'printed' },
   inputs: [TREE('1 2 3 4 5 null 6'), { name: 'order', label: 'Order (pre, in or post)', type: 'string', default: 'in' }],
   random: () => ({ tree: randomLevel(7), order: ['pre', 'in', 'post'][Math.floor(Math.random() * 3)] }),
   code: {
@@ -209,7 +208,7 @@ void dfs(struct Node* node, int* out, int* k) {
 }   /* keep exactly one of the three lines */`,
   },
   run: ({ tree, order }) =>
-    trace((t) => {
+    traced((t) => {
       const ord = String(order ?? 'in').trim().toLowerCase().replace(/order$/, '')
       if (!(ord in ORDER_NAMES)) throw new Error('Order must be pre, in or post.')
       const T = levelTree(t, tree, { max: 10 })
@@ -264,7 +263,7 @@ export const btIterInorder: Algorithm = {
   id: 'bt-iter-inorder',
   title: 'Inorder without recursion: your own stack',
   blurb: 'Go left as far as you can, pushing every node. When you hit null, pop one, print it, and step right. The stack holds exactly the nodes whose left side is in progress.',
-  legend: { active: 'cur', compare: 'on the stack', done: 'printed' },
+  legend: { active: 'cur', done: 'printed' },
   inputs: [TREE('4 2 6 1 3 5 7')],
   random: () => ({ tree: randomLevel(7) }),
   code: {
@@ -327,7 +326,7 @@ int inorder(struct Node* root, int* out) {
 }`,
   },
   run: ({ tree }) =>
-    trace((t) => {
+    traced((t) => {
       const T = levelTree(t, tree, { max: 12 })
       const S = t.stack('st', 'stack')
       const out = t.array('out', [], { label: 'inorder so far' })
@@ -336,7 +335,6 @@ int inorder(struct Node* root, int* out) {
       const paint = (cur: string | null) => {
         T.clear()
         for (const id of printed) T.role(id, 'done')
-        for (const id of onStack) T.role(id, 'compare')
         if (cur) T.role(cur, 'active')
         T.ptr('cur', cur)
       }
@@ -372,7 +370,7 @@ export const btBfs: Algorithm = {
   id: 'bt-bfs',
   title: 'Level order: a queue, one level at a time',
   blurb: 'Freeze the queue size at the start of each level: exactly that many pops belong to this level, and their children form the next one.',
-  legend: { active: 'popped now', compare: 'in the queue', done: 'printed', new: 'just queued' },
+  legend: { active: 'popped now', done: 'printed', new: 'just queued' },
   inputs: [TREE('3 9 20 null null 15 7 null 8')],
   random: () => ({ tree: randomLevel(8) }),
   code: {
@@ -451,7 +449,7 @@ void levels(struct Node* root) {
 }`,
   },
   run: ({ tree }) =>
-    trace((t) => {
+    traced((t) => {
       const T = levelTree(t, tree, { max: 14 })
       const Q = t.queue('q', 'queue')
       const out = t.array('row', [], { label: 'this level' })
@@ -461,7 +459,6 @@ void levels(struct Node* root) {
       const paint = (cur?: string) => {
         T.clear()
         for (const id of printed) T.role(id, 'done')
-        for (const id of qIds) T.role(id, 'compare')
         if (cur) T.role(cur, 'active')
       }
       let level = 0
@@ -504,7 +501,7 @@ export const btZigzag: Algorithm = {
   id: 'bt-zigzag',
   title: 'Zigzag level order',
   blurb: 'Plain BFS, but every odd level is written right to left. The queue never changes direction; only the row is reversed before it is saved.',
-  legend: { active: 'popped now', compare: 'in the queue', done: 'written' },
+  legend: { active: 'popped now', done: 'written' },
   inputs: [TREE('1 2 3 4 5 6 7 null null 8 9')],
   random: () => ({ tree: randomLevel(9) }),
   code: {
@@ -590,7 +587,7 @@ void zigzag(struct Node* root) {
 }`,
   },
   run: ({ tree }) =>
-    trace((t) => {
+    traced((t) => {
       const T = levelTree(t, tree, { max: 14 })
       let q: string[] = [T.root!]
       const done: string[] = []
@@ -605,7 +602,6 @@ void zigzag(struct Node* root) {
           R.role(R.length - 1, 'new')
           T.clear()
           for (const d of done) T.role(d, 'done')
-          for (const y of q) T.role(y, 'compare')
           T.role(x, 'active')
           done.push(x)
           t.step('collect', `Level ${level}: pop ${T.v(x)} in queue order (always left to right).`, { level, leftToRight: ltr })

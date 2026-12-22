@@ -734,7 +734,8 @@
       {
        "id": "binary-trees",
        "title": "Binary trees",
-       "href": "/courses/dsa/binary-trees"
+       "href": "/courses/dsa/binary-trees",
+       "pages": 14
       },
       {
        "id": "bst",

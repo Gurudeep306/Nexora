@@ -1,7 +1,6 @@
-import { trace } from '../../../engine/tracer'
 import type { TTree } from '../../../engine/tracer'
 import type { Algorithm } from '../../../engine/types'
-import { depths, levelTree, randomLevel } from './shared'
+import { depths, levelTree, randomLevel, traced } from './shared'
 
 /* Binary trees — animations, part 2: height, balance, diameter, max path sum, mirror, symmetry. */
 
@@ -66,7 +65,7 @@ int height(struct Node* node) {
 }`,
   },
   run: ({ tree }) =>
-    trace((t) => {
+    traced((t) => {
       const T = levelTree(t, tree, { max: 14 })
       const S = t.stack('calls', 'call stack')
       const fin: string[] = []
@@ -152,7 +151,7 @@ int check(struct Node* node) {
 }`,
   },
   run: ({ tree }) =>
-    trace((t) => {
+    traced((t) => {
       const T = levelTree(t, tree, { max: 14 })
       const fin: string[] = []
       const bad: string[] = []
@@ -252,7 +251,7 @@ int h(struct Node* node) {
 }`,
   },
   run: ({ tree }) =>
-    trace((t) => {
+    traced((t) => {
       const T = levelTree(t, tree, { max: 14 })
       const fin: string[] = []
       const hOf = new Map<string, number>()
@@ -370,7 +369,7 @@ long long gain(struct Node* node) {
 }`,
   },
   run: ({ tree }) =>
-    trace((t) => {
+    traced((t) => {
       const T = levelTree(t, tree, { max: 14, lo: -99, hi: 99 })
       const fin: string[] = []
       const g = new Map<string, number>()
@@ -474,7 +473,7 @@ struct Node* invert(struct Node* node) {
 }`,
   },
   run: ({ tree }) =>
-    trace((t) => {
+    traced((t) => {
       const T = levelTree(t, tree, { max: 14 })
       const fin: string[] = []
       const go = (id: string | null) => {
@@ -547,7 +546,7 @@ int mirror(struct Node* a, struct Node* b) {
 }`,
   },
   run: ({ tree }) =>
-    trace((t) => {
+    traced((t) => {
       const T = levelTree(t, tree, { max: 15 })
       const ok: string[] = []
       const paint = (a: string | null, b: string | null, bad = false) => {
@@ -643,7 +642,7 @@ void walk(struct Node* node, int d) {
 }`,
   },
   run: ({ tree }) =>
-    trace((t) => {
+    traced((t) => {
       const T = levelTree(t, tree, { max: 15 })
       const D = depths(T)
       const seen: string[] = []
