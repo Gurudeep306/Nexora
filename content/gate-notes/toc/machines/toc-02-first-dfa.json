@@ -1,0 +1,53 @@
+{
+ "title": "An even number of 1s",
+ "hint": "The filled state is where the machine is now. A double ring means accept.",
+ "tabs": [
+  "run"
+ ],
+ "tries": [
+  "1011",
+  "110",
+  "0000",
+  ""
+ ],
+ "machine": {
+  "alphabet": [
+   "0",
+   "1"
+  ],
+  "start": "E",
+  "accept": [
+   "E"
+  ],
+  "states": [
+   {
+    "id": "E",
+    "label": "even",
+    "at": [
+     0,
+     0
+    ],
+    "means": "the number of 1s so far is even"
+   },
+   {
+    "id": "O",
+    "label": "odd",
+    "at": [
+     1.5,
+     0
+    ],
+    "means": "the number of 1s so far is odd"
+   }
+  ],
+  "delta": {
+   "E": {
+    "0": "E",
+    "1": "O"
+   },
+   "O": {
+    "0": "O",
+    "1": "E"
+   }
+  }
+ }
+}

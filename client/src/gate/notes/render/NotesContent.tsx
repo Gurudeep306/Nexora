@@ -13,24 +13,32 @@ import { Link } from 'react-router-dom'
 import katex from 'katex'
 import 'katex/dist/katex.min.css'
 import { Icon, type IconName } from '@/components/icon/Icon'
+import { ChevronDown } from '@/components/icon/lucide'
 import { cn } from '@/lib/utils'
 import { VizBlock } from '@/viz/VizBlock'
 import type { VizSpec } from '@/viz/schema'
+import type { MachineSpec } from '@/motion/automata/spec'
 import { mathLabelled } from '@/learn/mathLabelled'
-import type { BlockName, DirectiveNode, Inline, Node, NotesSubject, PracticeQuestion } from '../types'
+import type { BlockName, DirectiveNode, Inline, Node, NotesSubject, PracticeQuestion, PyqLink } from '../types'
 import { PracticeEmbed } from './PracticeEmbed'
 import { RelatedQuestions } from '../RelatedQuestions'
 import { LABS, type LabName } from '../labs'
+import './question-row.css'
 import { domId } from './ids'
 
 const PyqEmbed = lazy(() => import('./PyqEmbed'))
+const MachineFigure = lazy(() => import('@/motion/automata/MachineFigure').then((m) => ({ default: m.MachineFigure })))
 
 export interface NotesContext {
   subject: NotesSubject
   lessonId: string
   practice: Record<string, PracticeQuestion>
   viz: Record<string, VizSpec>
+  /** Automata figures by name (:::machine). */
+  machines?: Record<string, MachineSpec>
   pyqTopics: string[]
+  /** Year, marks and type of each past question, for the folded rows. */
+  pyqLinks?: PyqLink[]
   /** Prefix for DOM ids when one page shows a lesson more than once (the font samples). */
   idPrefix?: string
   /** Start worked examples with every step shown (the font samples). */
@@ -401,7 +409,7 @@ const BLOCK_RENDERERS: Record<BlockName, (p: BlockProps) => ReactNode> = {
       {children}
     </Frame>
   ),
-  pyq: ({ node }) => (
+  pyq: ({ node }) => node.attrs.view === 'row' ? <PyqRow node={node} /> : (
     <Frame node={node} as="div" icon="gate" kicker="Previous-year question" className="nb-bare">
       <ConceptChips tests={node.attrs.tests} />
       <Suspense fallback={<div className="nb-loading" aria-busy="true" />}>
@@ -411,6 +419,7 @@ const BLOCK_RENDERERS: Record<BlockName, (p: BlockProps) => ReactNode> = {
   ),
   practice: ({ node }) => <PracticeSlot node={node} />,
   viz: ({ node }) => <VizSlot node={node} />,
+  machine: ({ node }) => <MachineSlot node={node} />,
   lab: ({ node }) => <LabSlot node={node} />,
   table: ({ node, children }) => (
     <Frame node={node} as="figure" icon="grid" kicker="Table" title={label(node, 'title')}>
@@ -608,10 +617,68 @@ function PyqEmbedSlot({ id }: { id: string }) {
   return <PyqEmbed id={id} topics={ctx?.pyqTopics ?? []} />
 }
 
+/** A question folded to one line; the full card (answer checking and solution) opens in place. */
+function QuestionRow({ node, tag, facts, children }: { node: DirectiveNode; tag: string; facts: string; children: ReactNode }) {
+  const did = useDomId()
+  const [open, setOpen] = useState(false)
+  const panel = `${did(node.id)}-q`
+  return (
+    <div id={did(node.id)} data-block={node.name} data-block-id={node.id} data-depth={node.depth} className="nb-qrow" data-open={open || undefined}>
+      <button type="button" className="nb-qrow-btn" aria-expanded={open} aria-controls={panel} onClick={() => setOpen((o) => !o)}>
+        <span className="nb-qrow-tag">{tag}</span>
+        <span className="nb-qrow-title">{node.attrs.title}</span>
+        <span className="nb-qrow-facts">{facts}</span>
+        <ChevronDown size={16} className="nb-qrow-icon" aria-hidden="true" />
+      </button>
+      <div id={panel} className="nb-qrow-body" hidden={!open}>
+        {open && children}
+      </div>
+    </div>
+  )
+}
+
+const factsOf = (marks: number | null | undefined, type: string) => [marks ? `${marks} mark${marks === 1 ? '' : 's'}` : null, TYPE_WORD[type] ?? type].filter(Boolean).join(' · ')
+
+function PyqRow({ node }: { node: DirectiveNode }) {
+  const link = useNotes()?.pyqLinks?.find((l) => l.id === node.attrs.id)
+  return (
+    <QuestionRow node={node} tag={`GATE ${link?.year ?? ''}`} facts={link ? factsOf(link.marks, link.type) : ''}>
+      <Suspense fallback={<div className="nb-loading" aria-busy="true" />}>
+        <PyqEmbed id={node.attrs.id!} />
+      </Suspense>
+    </QuestionRow>
+  )
+}
+const TYPE_WORD: Record<string, string> = { DESC: 'written answer', TF: 'true or false', FILL: 'fill in' }
+
+function MachineSlot({ node }: { node: DirectiveNode }) {
+  const ctx = useNotes()
+  const did = useDomId()
+  const spec = ctx?.machines?.[node.attrs.spec!]
+  if (!spec) return null
+  return (
+    <div id={did(node.id)} data-block="machine" data-block-id={node.id} data-depth={node.depth} className="nb nb-viz nr-figure nb-machine">
+      <p className="nr-figure-label">
+        <span className="nr-fig-no" />
+        {spec.title}
+      </p>
+      <Suspense fallback={<div className="nb-machine-wait" aria-busy="true" />}>
+        <MachineFigure spec={spec} />
+      </Suspense>
+    </div>
+  )
+}
+
 function PracticeSlot({ node }: { node: DirectiveNode }) {
   const ctx = useNotes()
   const q = ctx?.practice[node.attrs.id!]
   const did = useDomId()
+  if (q && node.attrs.view === 'row')
+    return (
+      <QuestionRow node={node} tag="Practice" facts={factsOf(q.marks, q.type)}>
+        <PracticeEmbed q={q} />
+      </QuestionRow>
+    )
   // The shared question card brings its own masthead, so no frame header here.
   return (
     <div id={did(node.id)} data-block={node.name} data-block-id={node.id} data-depth={node.depth} className="nb nb-practice nb-bare">
