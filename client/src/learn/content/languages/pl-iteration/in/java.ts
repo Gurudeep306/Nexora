@@ -254,6 +254,7 @@ LongSupplier next = () -> {
         }
         System.out.println(xs);
 `),
+      line: [8, 7],
       kind: 'runtime',
       shows: 'Exception in thread "main" java.util.ConcurrentModificationException\n\tat java.base/java.util.ArrayList$Itr.checkForComodification(ArrayList.java)\n\tat java.base/java.util.ArrayList$Itr.next(ArrayList.java)\n\tat Main.main(Main.java:7)\n',
       match: 'java.util.ConcurrentModificationException',
@@ -272,6 +273,7 @@ LongSupplier next = () -> {
         marks.sort(Comparator.reverseOrder());
         System.out.println(names.get(0) + " " + marks.get(0));
 `),
+      line: 9,
       kind: 'wrong',
       shows: 'ravi 91\n',
       why: 'Only the marks moved. The names stayed, so ravi now stands beside a mark that belongs to asha.',
@@ -290,6 +292,7 @@ LongSupplier next = () -> {
                 .sum();
         System.out.println(total);
 `),
+      line: [6, 7],
       kind: 'wrong',
       shows: '0\n',
       why: 'After doubling, every number is even. The filter asks its question too late.',
@@ -308,6 +311,7 @@ LongSupplier next = () -> {
         xs.stream().peek(x -> System.out.println(x));
         System.out.println("done");
 `),
+      line: 6,
       kind: 'wrong',
       shows: 'done\n',
       why: 'A stream is lazy: it runs only when the last step asks for a result. `peek` only looks on, so nothing ever starts.',
@@ -320,6 +324,7 @@ LongSupplier next = () -> {
     },
     'ask-twice': {
       code: main(['util.function.LongSupplier'], '        System.out.println(fib().getAsLong());\n        System.out.println(fib().getAsLong());\n', FIB),
+      line: [16, 15],
       kind: 'wrong',
       shows: '0\n0\n',
       why: 'Each `fib()` starts a new sequence at the beginning. Start one, keep it in a variable, and ask that one twice.',
@@ -360,11 +365,11 @@ LongSupplier next = () -> {
     },
   },
   makes: {
-    groups: { starter: main(['util.ArrayList', 'util.List', 'util.Scanner'], `${NUMS}        var it = xs.iterator();\n\n        // your code here: it.next() is the next number\n        System.out.println(it.next());\n`) },
-    winners: { starter: main(['util.ArrayList', 'util.List', 'util.Scanner'], '        Scanner in = new Scanner(System.in);\n        int n = in.nextInt();\n        List<String> names = new ArrayList<>();\n        List<Integer> marks = new ArrayList<>();\n        for (int i = 0; i < n; i++) names.add(in.next());\n        for (int i = 0; i < n; i++) marks.add(in.nextInt());\n\n        // your code here\n        System.out.println(names);\n', '    record Row(String name, int mark) {}\n\n') },
-    sale: { starter: main(['util.ArrayList', 'util.List', 'util.Scanner'], `${NUMS}\n        // your code here\n        System.out.println(xs);\n`) },
-    mirror: { starter: main(['util.Scanner'], '        Scanner in = new Scanner(System.in);\n        int n = in.nextInt();\n        int k = in.nextInt();\n\n        // your code here: new StringBuilder(s).reverse().toString() turns a text round\n        System.out.println(n);\n') },
-    turns: { starter: main(['util.Scanner', 'util.function.IntSupplier'], '        Scanner in = new Scanner(System.in);\n        int a = in.nextInt();\n        int b = in.nextInt();\n        IntSupplier first = steps(a);\n\n        // your code here\n        System.out.println(first.getAsInt());\n', '    // Each call hands out one number. 0 can mean: it is over.\n    static IntSupplier steps(int start) {\n        int[] x = {start};\n        return () -> x[0];\n    }\n\n') },
+    groups: { idiom: 'A `Scanner` is an iterator too: here you could even do without the list.', starter: main(['util.ArrayList', 'util.List', 'util.Scanner'], `${NUMS}        var it = xs.iterator();\n\n        // your code here: it.next() is the next number\n        System.out.println(it.next());\n`) },
+    winners: { idiom: '`Comparator.comparing(Row::mark).reversed()` reads like the sentence. Java’s list sort is stable.', starter: main(['util.ArrayList', 'util.List', 'util.Scanner'], '        Scanner in = new Scanner(System.in);\n        int n = in.nextInt();\n        List<String> names = new ArrayList<>();\n        List<Integer> marks = new ArrayList<>();\n        for (int i = 0; i < n; i++) names.add(in.next());\n        for (int i = 0; i < n; i++) marks.add(in.nextInt());\n\n        // your code here\n        System.out.println(names);\n', '    record Row(String name, int mark) {}\n\n') },
+    sale: { idiom: '`mapToInt(p -> p).sum()` is the usual way to add up a stream of numbers.', starter: main(['util.ArrayList', 'util.List', 'util.Scanner'], `${NUMS}\n        // your code here\n        System.out.println(xs);\n`) },
+    mirror: { idiom: '`IntStream.iterate(n + 1, x -> x + 1)` never ends by itself. `limit` makes it safe.', starter: main(['util.Scanner'], '        Scanner in = new Scanner(System.in);\n        int n = in.nextInt();\n        int k = in.nextInt();\n\n        // your code here: new StringBuilder(s).reverse().toString() turns a text round\n        System.out.println(n);\n') },
+    turns: { idiom: 'An `Iterator` with `hasNext` and `next` is the full form. A supplier is the short one.', starter: main(['util.Scanner', 'util.function.IntSupplier'], '        Scanner in = new Scanner(System.in);\n        int a = in.nextInt();\n        int b = in.nextInt();\n        IntSupplier first = steps(a);\n\n        // your code here\n        System.out.println(first.getAsInt());\n', '    // Each call hands out one number. 0 can mean: it is over.\n    static IntSupplier steps(int start) {\n        int[] x = {start};\n        return () -> x[0];\n    }\n\n') },
   },
 }
 export default pack

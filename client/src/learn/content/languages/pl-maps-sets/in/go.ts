@@ -273,6 +273,7 @@ if _, ok := m[key]; ok {
 	marks := map[string]int{"asha": 91}
 	fmt.Println("john", marks["john"])
 `),
+      line: 7,
       kind: 'wrong',
       shows: 'john 0\n',
       why: 'A missing key gives 0, without a word. It looks as if John was there and scored nothing.',
@@ -293,6 +294,7 @@ if _, ok := m[key]; ok {
 	seen[3] = true
 	fmt.Println(len(seen))
 `),
+      line: 6,
       kind: 'runtime',
       shows: 'panic: assignment to entry in nil map\n\ngoroutine 1 [running]:\nmain.main()\n\tmain.go:7\n',
       match: 'assignment to entry in nil map',
@@ -313,6 +315,7 @@ if _, ok := m[key]; ok {
 	}
 	fmt.Println("a", count['a'])
 `),
+      line: 7,
       kind: 'compile',
       shows: './main.go:8:9: cannot use c (variable of type int) as rune value in map index\n',
       match: 'cannot use c (variable of type int) as rune value',
@@ -334,6 +337,7 @@ if _, ok := m[key]; ok {
 		fmt.Println(f)
 	}
 `, 'slices'),
+      line: 9,
       kind: 'wrong',
       shows: '10\n9\n',
       why: 'The keys are texts, and texts are compared letter by letter. “1” comes before “9”.',
@@ -353,6 +357,7 @@ if _, ok := m[key]; ok {
 	seen[[]int{1, 2}] = true
 	fmt.Println(len(seen))
 `),
+      line: 6,
       kind: 'compile',
       shows: './main.go:6:14: invalid map key type []int\n',
       match: 'invalid map key type []int',
@@ -399,11 +404,11 @@ if _, ok := m[key]; ok {
     },
   },
   makes: {
-    'phone-book': { starter: main('\tvar n int\n\tfmt.Scan(&n)\n\n\t// your code here: fmt.Scan(&name, &number) reads one line\n') },
-    'no-repeats': { starter: main('\tvar x int\n\tfor {\n\t\tif _, err := fmt.Scan(&x); err != nil {\n\t\t\tbreak\n\t\t}\n\t\t// your code here\n\t}\n') },
-    anagram: { starter: main('\tvar a, b string\n\tfmt.Scan(&a, &b)\n\n\t// your code here\n') },
-    'word-count': { starter: main('\tvar w string\n\tfor {\n\t\tif _, err := fmt.Scan(&w); err != nil {\n\t\t\tbreak\n\t\t}\n\t\t// your code here\n\t}\n') },
-    walk: { starter: main('\tvar moves string\n\tfmt.Scan(&moves)\n\n\t// your code here\n') },
+    'phone-book': { idiom: '`number, ok := book[name]`: the “comma ok” form is Go’s usual question to a map.', starter: main('\tvar n int\n\tfmt.Scan(&n)\n\n\t// your code here: fmt.Scan(&name, &number) reads one line\n') },
+    'no-repeats': { idiom: '`map[int]struct{}` is the other common set. Its values take no space at all.', starter: main('\tvar x int\n\tfor {\n\t\tif _, err := fmt.Scan(&x); err != nil {\n\t\t\tbreak\n\t\t}\n\t\t// your code here\n\t}\n') },
+    anagram: { idiom: 'With one map for each word, `maps.Equal` compares them in one call.', starter: main('\tvar a, b string\n\tfmt.Scan(&a, &b)\n\n\t// your code here\n') },
+    'word-count': { idiom: '`slices.Sorted(maps.Keys(count))` gives the sorted keys in one line.', starter: main('\tvar w string\n\tfor {\n\t\tif _, err := fmt.Scan(&w); err != nil {\n\t\t\tbreak\n\t\t}\n\t\t// your code here\n\t}\n') },
+    walk: { idiom: 'An array like `[2]int` can be a key. A slice can’t.', starter: main('\tvar moves string\n\tfmt.Scan(&moves)\n\n\t// your code here\n') },
   },
 }
 export default pack

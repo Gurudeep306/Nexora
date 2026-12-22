@@ -257,6 +257,7 @@ if (m.containsKey(key)) {
         int john = marks.get("john");
         System.out.println("john " + john);
 `, ['HashMap', 'Map']),
+      line: 8,
       kind: 'runtime',
       shows: 'Exception in thread "main" java.lang.NullPointerException: Cannot invoke "java.lang.Integer.intValue()" because the return value of "java.util.Map.get(Object)" is null\n\tat Main.main(Main.java:8)\n',
       match: 'NullPointerException',
@@ -277,6 +278,7 @@ if (m.containsKey(key)) {
         Set<Integer> seen = Set.of(3, 3);
         System.out.println(seen.size());
 `, ['Set']),
+      line: 5,
       kind: 'runtime',
       shows: 'Exception in thread "main" java.lang.IllegalArgumentException: duplicate element: 3\n\tat Main.main(Main.java:5)\n',
       match: 'IllegalArgumentException: duplicate element: 3',
@@ -297,6 +299,7 @@ if (m.containsKey(key)) {
         }
         System.out.println("a " + count.get('a'));
 `, ['HashMap', 'Map']),
+      line: 8,
       kind: 'runtime',
       shows: 'Exception in thread "main" java.lang.NullPointerException: Cannot invoke "java.lang.Integer.intValue()" because the return value of "java.util.Map.get(Object)" is null\n\tat Main.main(Main.java:8)\n',
       match: 'NullPointerException',
@@ -319,6 +322,7 @@ if (m.containsKey(key)) {
             System.out.println(f);
         }
 `, ['Map', 'TreeMap']),
+      line: [6, 7, 8],
       kind: 'wrong',
       shows: '10\n9\n',
       why: 'The keys are texts, and texts are compared letter by letter. “1” comes before “9”.',
@@ -339,6 +343,7 @@ if (m.containsKey(key)) {
         seen.add(new int[] {1, 2});
         System.out.println(seen.size());
 `, ['HashSet', 'Set']),
+      line: [6, 7, 8],
       kind: 'wrong',
       shows: '2\n',
       why: 'These are two arrays that look alike. An array is equal only to itself. A record compares what is inside.',
@@ -385,11 +390,11 @@ if (m.containsKey(key)) {
     },
   },
   makes: {
-    'phone-book': { starter: main(`${IN}        int n = in.nextInt();\n\n        // your code here: in.next() reads a name, in.nextInt() a number\n`, ['HashMap', 'Map', 'Scanner']) },
-    'no-repeats': { starter: main(`${IN}        Set<Integer> seen = new HashSet<>();\n        while (in.hasNextInt()) {\n            int x = in.nextInt();\n            // your code here\n        }\n`, ['HashSet', 'Scanner', 'Set']) },
-    anagram: { starter: main(`${IN}        String a = in.next(), b = in.next();\n\n        // your code here\n`, ['HashMap', 'Map', 'Scanner']) },
-    'word-count': { starter: main(`${IN}        while (in.hasNext()) {\n            String w = in.next();\n            // your code here\n        }\n`, ['Map', 'Scanner', 'TreeMap']) },
-    walk: { starter: main(`${IN}        String moves = in.next();\n\n        // your code here: new Point(x, y) is one place\n`, ['HashSet', 'Scanner', 'Set'], POINT) },
+    'phone-book': { idiom: '`getOrDefault` has an answer ready for a missing key, when it is of the same type.', starter: main(`${IN}        int n = in.nextInt();\n\n        // your code here: in.next() reads a name, in.nextInt() a number\n`, ['HashMap', 'Map', 'Scanner']) },
+    'no-repeats': { idiom: '`add` says whether it was new, so nobody asks `contains` first.', starter: main(`${IN}        Set<Integer> seen = new HashSet<>();\n        while (in.hasNextInt()) {\n            int x = in.nextInt();\n            // your code here\n        }\n`, ['HashSet', 'Scanner', 'Set']) },
+    anagram: { idiom: '`count.merge(c, 1, Integer::sum)` is the usual line for counting.', starter: main(`${IN}        String a = in.next(), b = in.next();\n\n        // your code here\n`, ['HashMap', 'Map', 'Scanner']) },
+    'word-count': { idiom: '`TreeMap` keeps its keys sorted. `HashMap` is faster, without an order to rely on.', starter: main(`${IN}        while (in.hasNext()) {\n            String w = in.next();\n            // your code here\n        }\n`, ['Map', 'Scanner', 'TreeMap']) },
+    walk: { idiom: 'A `record` brings its own `equals` and `hashCode`. An array would not.', starter: main(`${IN}        String moves = in.next();\n\n        // your code here: new Point(x, y) is one place\n`, ['HashSet', 'Scanner', 'Set'], POINT) },
   },
 }
 export default pack

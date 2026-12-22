@@ -32,6 +32,10 @@ const protocol: Page = {
         { input: '3 1 2 3 0 1 9\n', output: '6\n0\n9\n' },
       ],
       hints: ['One walk over the list, but two places in the code that take the next number.', 'The outer loop takes a “how many”. The inner loop takes that many numbers and adds them.', 'Both must move the **same** iterator or position. Then the outer loop goes on where the inner one stopped.'],
+      slips: [
+        { id: 'counts-itself', out: ['13\n6\n', '8\n', '0\n10\n', '9\n0\n10\n'], say: 'Each sum is too large by the “how many”. That number doesn’t belong to the group.' },
+        { id: 'one-group', out: ['11\n', '7\n', '0\n', '6\n'], say: 'The first group is right. What starts where it ends?' },
+      ],
     },
     {
       t: 'bridge',
@@ -87,6 +91,10 @@ const combine: Page = {
         { input: '4\na b c d\n1 1 1 1\n', output: '1 a\n2 b\n3 c\n4 d\n' },
       ],
       hints: ['Make pairs of name and mark first.', 'Sort the pairs by mark, largest first. Use a sort that is **stable**: it leaves equal ones in their old order.', 'Count the places while you print. They start at 1.'],
+      slips: [
+        { id: 'worst-first', out: ['1 ravi\n2 meena\n3 asha\n', '1 tom\n2 bob\n3 ann\n', '1 solo\n', '1 a\n2 b\n3 c\n4 d\n'], say: 'The lowest mark stands on top. Turn the comparison around.' },
+        { id: 'from-zero', out: ['0 asha\n1 meena\n2 ravi\n', '0 ann\n1 tom\n2 bob\n', '0 solo\n', '0 a\n1 b\n2 c\n3 d\n'], say: 'The order is right. But nobody wins place 0.' },
+      ],
     },
     {
       t: 'bridge',
@@ -116,7 +124,7 @@ const comprehensions: Page = {
       title: 'The odd ones, squared',
       ask: { q: 'The numbers are 1 to 5. Keep the odd ones, square them, add them up. What comes out?', options: ['9', '35', '55', '81'], answer: 1, why: '1, 3 and 5 pass. Their squares are 1, 9 and 25, together 35.' },
     },
-    { t: 'breakit', id: 'wrong-order', title: 'Nothing comes through', say: 'From 1 to 5, keep the odd numbers, double them and add them up. It should print 18.' },
+    { t: 'breakit', id: 'wrong-order', title: 'Odd ones, doubled', say: 'From 1 to 5, keep the odd numbers, double them and add them up. It should print 18.' },
     { t: 'arrange', id: 'letters', title: 'Only the long words', goal: 'The words are go, rust, c and java. Count the letters of those longer than 2. Print 8.' },
     {
       t: 'make',
@@ -130,6 +138,11 @@ const comprehensions: Page = {
         { input: '99 101 105\n', output: '91\n95\ntotal 186\n' },
       ],
       hints: ['Three stations: filter, map, reduce. Which is which here?', 'Filter first. A price of 105 stays, even though it is 95 afterwards.', 'Keep the new prices in a list. You need it twice: to print and to add.'],
+      slips: [
+        { id: 'old-sum', out: ['240\n90\ntotal 350\n', 'total 0\n', '90\ntotal 100\n', '91\n95\ntotal 206\n'], say: 'The total adds the old prices. Which prices did you print?' },
+        { id: 'sale-first', out: ['240\ntotal 240\n', 'total 0\n', 'total 0\n', 'total 0\n'], say: '101 is gone. Do you compare with 100 before or after taking off 10?' },
+        { id: 'above-only', out: ['240\ntotal 240\n', 'total 0\n', 'total 0\n', '91\n95\ntotal 186\n'], say: 'A price of exactly 100 is missing. Is 100 below 100?' },
+      ],
     },
     {
       t: 'bridge',
@@ -171,7 +184,7 @@ const pipelines: Page = {
       title: 'The first odd square above 50',
       ask: { q: 'The numbers 1, 2, 3, … never end. How many of them does the program look at?', options: ['All of them: it never ends', '50', '9', '5'], answer: 2, why: '9 × 9 = 81 is the first odd square above 50. Nobody asks for the 10.' },
     },
-    { t: 'breakit', id: 'never-runs', title: 'So quiet', say: 'It should print 1, 2, 3 and then done.' },
+    { t: 'breakit', id: 'never-runs', title: 'One, two, three, done', say: 'It should print 1, 2, 3 and then done.' },
     { t: 'arrange', id: 'sevens', title: 'The first three', goal: 'Start with all numbers from 1. Print the first three that 7 divides: 7, 14, 21.' },
     {
       t: 'make',
@@ -185,6 +198,10 @@ const pipelines: Page = {
         { input: '8 4\n', output: '9\n11\n22\n33\n' },
       ],
       hints: ['You can’t know how far you must go. So start at `n + 1` with no end.', 'Is a number a mirror? Turn it round and compare the two.', 'Count the ones you have printed. Stop when it is `k`.'],
+      slips: [
+        { id: 'n-too', out: ['11\n22\n33\n', '99\n101\n', '5\n', '8\n9\n11\n22\n'], say: 'The numbers should be above n. Yours may be n itself.' },
+        { id: 'k-tries', out: ['11\n', '101\n', '6\n', '9\n11\n'], say: 'You look at k numbers and keep the mirrors. Keep k mirrors instead.' },
+      ],
     },
     {
       t: 'bridge',
@@ -240,6 +257,10 @@ const generators: Page = {
         { input: '1 4\n', output: '1\n4\n2\n1\n' },
       ],
       hints: ['Write one sequence that hands out one number each time. Then start it **twice**, from a and from b.', 'Each of the two remembers its own x. Taking from one does not move the other.', 'Go round while at least one of them still has a number. Ask each, and print only if something came.'],
+      slips: [
+        { id: 'one-by-one', out: ['3\n10\n5\n16\n8\n4\n2\n1\n2\n1\n', '1\n1\n', '2\n1\n5\n16\n8\n4\n2\n1\n', '1\n4\n2\n1\n'], say: 'The first sequence runs to its end before the second begins. Ask them in turn.' },
+        { id: 'stop-together', out: ['3\n2\n10\n1\n', '1\n1\n', '2\n5\n1\n16\n', '1\n4\n'], say: 'When one is over, everything stops. The other one should go on.' },
+      ],
     },
     {
       t: 'bridge',

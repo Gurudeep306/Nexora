@@ -230,6 +230,7 @@ for (const x of xs) {
 }
 console.log(xs.join(" "));
 `,
+      line: [3, 2],
       kind: 'wrong',
       shows: '1 4 5\n',
       why: 'When 2 leaves, 4 moves into its place. The loop goes on to the next place, so it never sees the 4.',
@@ -247,6 +248,7 @@ const marks = [78, 91];
 marks.sort((a, b) => b - a);
 console.log(names[0], marks[0]);
 `,
+      line: 3,
       kind: 'wrong',
       shows: 'ravi 91\n',
       why: 'Only the marks moved. The names stayed, so ravi now stands beside a mark that belongs to asha.',
@@ -268,6 +270,7 @@ const total = xs
   .reduce((t, x) => t + x, 0);
 console.log(total);
 `,
+      line: [4, 3],
       kind: 'wrong',
       shows: '0\n',
       why: 'After doubling, every number is even. The filter asks its question too late.',
@@ -287,6 +290,7 @@ const xs = [1, 2, 3];
 xs.values().map((x) => console.log(x));
 console.log("done");
 `,
+      line: 2,
       kind: 'wrong',
       shows: 'done\n',
       why: 'On an iterator, `map` is lazy: it only makes something that could print. Nobody asks it for a value, so it never does.',
@@ -299,6 +303,7 @@ console.log("done");
     },
     'ask-twice': {
       code: `${FIB}console.log(fib().next().value);\nconsole.log(fib().next().value);\n`,
+      line: [10, 9],
       kind: 'wrong',
       shows: '0\n0\n',
       why: 'Each `fib()` starts a new sequence at the beginning. Start one, keep it in a variable, and ask that one twice.',
@@ -337,11 +342,11 @@ console.log("done");
     },
   },
   makes: {
-    groups: { starter: `${READ}const xs = words.map(Number);\nconst it = xs.values();\n\n// your code here: it.next().value is the next number\nconsole.log(xs.join(" "));\n` },
-    winners: { starter: `${READ}const n = Number(words[0]);\nconst names = words.slice(1, n + 1);\nconst marks = words.slice(n + 1).map(Number);\n\n// your code here\nconsole.log(names.join(" "));\n` },
-    sale: { starter: `${READ}const prices = words.map(Number);\n\n// your code here\nconsole.log(prices.join(" "));\n` },
-    mirror: { starter: `${READ}const [n, k] = words.map(Number);\n\n// your code here: [...String(x)].reverse().join("") turns a number round\nconsole.log(n);\n` },
-    turns: { starter: `${READ}const [a, b] = words.map(Number);\n\n// Start one sequence at a and one at b.\nfunction* steps(x) {\n  yield x;\n}\n\n// your code here\nconsole.log(steps(a).next().value);\n` },
+    groups: { idiom: 'A `for` loop and `next()` can share one iterator, because an iterator hands out itself.', starter: `${READ}const xs = words.map(Number);\nconst it = xs.values();\n\n// your code here: it.next().value is the next number\nconsole.log(xs.join(" "));\n` },
+    winners: { idiom: '`sort` changes the list itself. `toSorted` gives a new one and leaves the old alone.', starter: `${READ}const n = Number(words[0]);\nconst names = words.slice(1, n + 1);\nconst marks = words.slice(n + 1).map(Number);\n\n// your code here\nconsole.log(names.join(" "));\n` },
+    sale: { idiom: '`filter`, `map` and `reduce` in a row are everyday JavaScript, each on its own line.', starter: `${READ}const prices = words.map(Number);\n\n// your code here\nconsole.log(prices.join(" "));\n` },
+    mirror: { idiom: '`filter` and `take` on iterators are new. For older browsers, write the loop.', starter: `${READ}const [n, k] = words.map(Number);\n\n// your code here: [...String(x)].reverse().join("") turns a number round\nconsole.log(n);\n` },
+    turns: { idiom: '`function*` is both: a generator and something `for…of` can walk.', starter: `${READ}const [a, b] = words.map(Number);\n\n// Start one sequence at a and one at b.\nfunction* steps(x) {\n  yield x;\n}\n\n// your code here\nconsole.log(steps(a).next().value);\n` },
   },
 }
 export default pack

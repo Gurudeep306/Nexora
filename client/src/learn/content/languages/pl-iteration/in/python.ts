@@ -224,6 +224,7 @@ for x in xs:
         xs.remove(x)
 print(*xs)
 `,
+      line: [4, 2],
       kind: 'wrong',
       shows: '1 4 5\n',
       why: 'When 2 leaves, 4 moves into its place. The loop goes on to the next place, so it never sees the 4.',
@@ -241,6 +242,7 @@ marks = [78, 91]
 marks.sort(reverse=True)
 print(names[0], marks[0])
 `,
+      line: 3,
       kind: 'wrong',
       shows: 'ravi 91\n',
       why: 'Only the marks moved. The names stayed, so ravi now stands beside a mark that belongs to asha.',
@@ -259,6 +261,7 @@ doubled = [x * 2 for x in xs]
 odd = [x for x in doubled if x % 2 == 1]
 print(sum(odd))
 `,
+      line: [3, 2],
       kind: 'wrong',
       shows: '0\n',
       why: 'After doubling, every number is even. The filter asks its question too late.',
@@ -276,6 +279,7 @@ xs = [1, 2, 3]
 map(print, xs)
 print("done")
 `,
+      line: 2,
       kind: 'wrong',
       shows: 'done\n',
       why: '`map` is lazy: it only makes something that could print. Nobody asks it for a value, so it never does.',
@@ -298,6 +302,7 @@ def fib():
 print(next(fib()))
 print(next(fib()))
 `,
+      line: [8, 7],
       kind: 'wrong',
       shows: '0\n0\n',
       why: 'Each `fib()` starts a new sequence at the beginning. Start one, keep it in a variable, and ask that one twice.',
@@ -344,11 +349,11 @@ print(next(it))
     },
   },
   makes: {
-    groups: { starter: 'xs = [int(w) for w in input().split()]\nit = iter(xs)\n\n# your code here: next(it) is the next number\nprint(xs)\n' },
-    winners: { starter: 'n = int(input())\nnames = input().split()\nmarks = [int(w) for w in input().split()]\n\n# your code here\nprint(names)\n' },
-    sale: { starter: 'prices = [int(w) for w in input().split()]\n\n# your code here\nprint(prices)\n' },
-    mirror: { starter: 'n, k = map(int, input().split())\n\n# your code here: str(x)[::-1] turns a number round\nprint(n)\n' },
-    turns: { starter: 'a, b = map(int, input().split())\n\n# Start one sequence at a and one at b.\ndef steps(x):\n    yield x\n\n# your code here\nprint(next(steps(a)))\n' },
+    groups: { idiom: 'A `for` loop and `next` can share one iterator. Handy, but say so in a comment.', starter: 'xs = [int(w) for w in input().split()]\nit = iter(xs)\n\n# your code here: next(it) is the next number\nprint(xs)\n' },
+    winners: { idiom: '`enumerate(rows, start=1)` counts for people. `reverse=True` still keeps equal rows in order.', starter: 'n = int(input())\nnames = input().split()\nmarks = [int(w) for w in input().split()]\n\n# your code here\nprint(names)\n' },
+    sale: { idiom: 'A list is right here, because it is walked twice. A generator would be empty after once.', starter: 'prices = [int(w) for w in input().split()]\n\n# your code here\nprint(prices)\n' },
+    mirror: { idiom: '`itertools.count` and `islice` are the usual pair: endless, then just enough.', starter: 'n, k = map(int, input().split())\n\n# your code here: str(x)[::-1] turns a number round\nprint(n)\n' },
+    turns: { idiom: '`zip_longest` goes on until the longer one is over. Plain `zip` stops with the shorter.', starter: 'a, b = map(int, input().split())\n\n# Start one sequence at a and one at b.\ndef steps(x):\n    yield x\n\n# your code here\nprint(next(steps(a)))\n' },
   },
 }
 export default pack

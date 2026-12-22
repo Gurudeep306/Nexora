@@ -42,6 +42,10 @@ export const put: Algorithm = {
         H.clear()
         H.role(b, null, 'active')
         t.step('hash', `${why(w)}. Go straight to bucket ${b}.`, { key: w, bucket: b })
+        if (k === ws.length - 1) {
+          const keys = new Set(ws).size
+          t.ask({ q: `"${w}" goes in. How many keys does the map have then?`, answer: String(keys), wrong: [String(keys === seen.size ? keys + 1 : keys - 1), String(keys + 2)] })
+        }
         const at = H.buckets[b].findIndex((c) => String(c.v).startsWith(`${w}:`))
         H.clear()
         if (at >= 0) {
@@ -81,10 +85,16 @@ export const setAdd: Algorithm = {
       const S = t.array('seen', [], { label: 'the set', index: false })
       t.step('start', 'Numbers on top. Below, an empty set.', { size: 0 })
       const seen: number[] = []
+      const repeat = xs.findIndex((x, i) => xs.indexOf(x) < i)
+      const askAt = repeat < 0 ? xs.length - 1 : repeat
       xs.forEach((x, i) => {
         X.clear()
         S.clear()
         const at = seen.indexOf(x)
+        if (i === askAt) {
+          const say = [`Nothing, ${x} is in there`, `It holds ${x} one more time`, 'It grows by one']
+          t.ask({ q: `${x} goes in next. What happens to the set?`, answer: at >= 0 ? say[0] : say[2], wrong: at >= 0 ? [say[1], say[2]] : [say[0], 'Nothing, a set stays as it is'] })
+        }
         X.role(i, 'active')
         if (at >= 0) {
           S.role(at, 'compare')
@@ -126,6 +136,7 @@ export const count: Algorithm = {
         W.role(i, 'active')
         const old = n.get(c)
         n.set(c, (old ?? 0) + 1)
+        if (i === word.length - 1) t.ask({ q: `The last letter is '${c}'. What will its count be?`, answer: String((old ?? 0) + 1), wrong: [String(old ?? 0), String((old ?? 0) + 2)] })
         if (old === undefined) {
           K.push(`${c}: 1`)
           t.step('count', `'${c}' has no count yet. It starts at 0, and one more makes 1.`, { c, count: 1 })
@@ -157,10 +168,15 @@ export const ordered: Algorithm = {
     const ws = [...new Set(words(inp.ws, ['meena', 'asha', 'ravi', 'divya'], 6, 6))]
     const tree = lang === 'java' || lang === 'cpp' || lang === 'rust'
     return trace((t) => {
+      const first = () => {
+        const low = [...ws].sort((a, b) => (a < b ? -1 : 1))[0]
+        t.ask({ q: 'Which key will come out first?', answer: low, wrong: [...ws.filter((w) => w !== low).slice(0, 2), ...(ws.length === 1 ? ['None of them'] : [])] })
+      }
       if (!tree) {
         const A = t.array('keys', ws, { label: 'the keys, as they came', index: false })
         const S = t.array('sorted', [], { label: 'sorted', index: false })
         t.step('start', lang === 'c' || lang === 'go' ? 'The map gives no order you can use. So take its keys and sort them.' : 'The map keeps the order in which keys came. For another order, sort the keys.')
+        first()
         const left = ws.map((w, i) => ({ w, i })).sort((a, b) => (a.w < b.w ? -1 : 1))
         left.forEach(({ w, i }, k) => {
           if (k) A.role(left[k - 1].i, 'done')
@@ -210,6 +226,7 @@ export const ordered: Algorithm = {
         T.role(id, 'done')
         visit(T.right(id))
       }
+      first()
       visit(T.root)
       t.print(order.join(' '))
       t.step('after', lang === 'rust' ? 'Left to right, the keys are sorted. A BTreeMap keeps several keys in each place, but the idea is this one.' : 'Left to right, the keys are sorted. The library also keeps the tree flat, so no path gets long.')
@@ -245,6 +262,9 @@ export const get: Algorithm = {
       const b = bucketOf(q)
       H.role(b, null, 'active')
       t.step('hash', `First question: which bucket? ${why(q)}. The other four are never opened.`, { bucket: b })
+      const here = H.buckets[b].map((c) => String(c.v))
+      const asked = here.includes(q) ? here.indexOf(q) + 1 : here.length
+      t.ask({ q: `With how many keys will "${q}" be compared?`, answer: String(asked), wrong: [...new Set([ws.length, asked + 1, 0])].filter((x) => x !== asked).slice(0, 2).map(String) })
       for (let i = 0; i < H.buckets[b].length; i++) {
         H.clear()
         const k = String(H.buckets[b][i].v)

@@ -279,6 +279,7 @@ func fib(yield func(int) bool) {
 	}
 	fmt.Println(xs)
 `),
+      line: [12, 10],
       kind: 'runtime',
       shows: 'panic: runtime error: index out of range [3] with length 3\n\ngoroutine 1 [running]:\nmain.main()\n\tmain.go:11\nexit status 2\n',
       match: 'index out of range [3] with length 3',
@@ -297,6 +298,7 @@ func fib(yield func(int) bool) {
 	slices.SortFunc(marks, func(a, b int) int { return b - a })
 	fmt.Println(names[0], marks[0])
 `),
+      line: 11,
       kind: 'wrong',
       shows: 'ravi 91\n',
       why: 'Only the marks moved. The names stayed, so ravi now stands beside a mark that belongs to asha.',
@@ -318,6 +320,7 @@ func fib(yield func(int) bool) {
 	}
 	fmt.Println(total)
 `),
+      line: [9, 8],
       kind: 'wrong',
       shows: '0\n',
       why: 'After doubling, every number is even. The `if` asks its question too late.',
@@ -345,6 +348,7 @@ func fib(yield func(int) bool) {
 	}
 	fmt.Println("done")
 `),
+      line: 7,
       kind: 'compile',
       shows: 'main.go:7:2: declared and not used: shown\n',
       match: 'declared and not used: shown',
@@ -367,6 +371,7 @@ func fib(yield func(int) bool) {
 		}
 	}
 `, FIB),
+      line: [22, 21],
       kind: 'wrong',
       shows: '0\n0\n',
       why: 'Each `range fib()` starts a new sequence at the beginning. `iter.Pull` starts one that you can ask twice.',
@@ -415,11 +420,11 @@ func fib(yield func(int) bool) {
     },
   },
   makes: {
-    groups: { starter: main([], `${NUMS}\n\t// your code here: one position for both loops\n\tfmt.Println(xs)\n`) },
-    winners: { starter: main([], '\tvar n int\n\tfmt.Scan(&n)\n\trows := make([]row, n)\n\tfor i := range rows {\n\t\tfmt.Scan(&rows[i].name)\n\t}\n\tfor i := range rows {\n\t\tfmt.Scan(&rows[i].mark)\n\t}\n\n\t// your code here: slices.SortStableFunc keeps equal ones in order\n\tfmt.Println(rows)\n', 'type row struct {\n\tname string\n\tmark int\n}\n\n') },
-    sale: { starter: main([], `${NUMS}\n\t// your code here\n\tfmt.Println(xs)\n`) },
-    mirror: { starter: main([], '\tvar n, k int\n\tfmt.Scan(&n, &k)\n\n\t// your code here\n\tfmt.Println(n)\n') },
-    turns: { starter: main(['iter'], '\tvar a, b int\n\tfmt.Scan(&a, &b)\n\n\t// your code here\n\tfor x := range steps(a) {\n\t\tfmt.Println(x)\n\t}\n', '// Start one sequence at a and one at b.\nfunc steps(x int) iter.Seq[int] {\n\treturn func(yield func(int) bool) {\n\t\tyield(x)\n\t}\n}\n\n') },
+    groups: { idiom: 'A position and a slice are the usual way. `iter.Pull` is for rare cases.', starter: main([], `${NUMS}\n\t// your code here: one position for both loops\n\tfmt.Println(xs)\n`) },
+    winners: { idiom: '`cmp.Compare(b.mark, a.mark)` is the safe way: a minus can overflow.', starter: main([], '\tvar n int\n\tfmt.Scan(&n)\n\trows := make([]row, n)\n\tfor i := range rows {\n\t\tfmt.Scan(&rows[i].name)\n\t}\n\tfor i := range rows {\n\t\tfmt.Scan(&rows[i].mark)\n\t}\n\n\t// your code here: slices.SortStableFunc keeps equal ones in order\n\tfmt.Println(rows)\n', 'type row struct {\n\tname string\n\tmark int\n}\n\n') },
+    sale: { idiom: 'Go programmers write the loop. It is longer, and everybody can read it.', starter: main([], `${NUMS}\n\t// your code here\n\tfmt.Println(xs)\n`) },
+    mirror: { idiom: '`for x := n + 1; found < k; x++` stops by the count, not by x. Perfectly normal.', starter: main([], '\tvar n, k int\n\tfmt.Scan(&n, &k)\n\n\t// your code here\n\tfmt.Println(n)\n') },
+    turns: { idiom: '`iter.Pull` turns a sequence into a function you call. Always `defer` its stop.', starter: main(['iter'], '\tvar a, b int\n\tfmt.Scan(&a, &b)\n\n\t// your code here\n\tfor x := range steps(a) {\n\t\tfmt.Println(x)\n\t}\n', '// Start one sequence at a and one at b.\nfunc steps(x int) iter.Seq[int] {\n\treturn func(yield func(int) bool) {\n\t\tyield(x)\n\t}\n}\n\n') },
   },
 }
 export default pack

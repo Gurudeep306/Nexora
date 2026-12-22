@@ -245,6 +245,7 @@ if m.contains_key(key) {
     let marks = HashMap::from([("asha", 91)]);
     println!("john {}", marks["john"]);
 `, MAP),
+      line: 5,
       kind: 'runtime',
       shows: 'thread \'main\' panicked at main.rs:5:30:\nno entry found for key\n',
       match: 'panicked at',
@@ -265,6 +266,7 @@ if m.contains_key(key) {
     seen.insert(3);
     println!("{}", seen.len());
 `, SET),
+      line: 4,
       kind: 'compile',
       shows: 'error[E0596]: cannot borrow `seen` as mutable, as it is not declared as mutable\n --> main.rs:4:9\n  |\n4 |     let seen = HashSet::new();\n  |         ^^^^ not mutable\n5 |     seen.insert(3);\n  |     ---- cannot borrow as mutable\n  |\nhelp: consider changing this to be mutable\n  |\n4 |     let mut seen = HashSet::new();\n  |         +++\n',
       match: 'cannot borrow `seen` as mutable',
@@ -285,6 +287,7 @@ if m.contains_key(key) {
     }
     println!("a {}", count[&'a']);
 `, MAP),
+      line: 6,
       kind: 'compile',
       shows: 'error[E0594]: cannot assign to data in an index of `HashMap<char, i32>`\n --> main.rs:6:9\n  |\n6 |         count[&c] += 1;\n  |         ^^^^^^^^^^^^^^ cannot assign\n  |\n  = help: to modify a `HashMap<char, i32>`, use `.get_mut()`, `.insert()` or the entry API\n',
       match: 'cannot assign to data in an index of `HashMap<char, i32>`',
@@ -305,6 +308,7 @@ if m.contains_key(key) {
         println!("{f}");
     }
 `, TREE),
+      line: 4,
       kind: 'wrong',
       shows: '10\n9\n',
       why: 'The keys are texts, and texts are compared letter by letter. “1” comes before “9”.',
@@ -332,6 +336,7 @@ fn main() {
     println!("{}", seen.len());
 }
 `,
+      line: [3, 10],
       kind: 'compile',
       shows: 'error[E0277]: the trait bound `Point: Hash` is not satisfied\n  --> main.rs:10:10\n   |\n10 |     seen.insert(Point { x: 1, y: 2 });\n   |          ^^^^^^ the trait `Hash` is not implemented for `Point`\n   |\nhelp: consider annotating `Point` with `#[derive(Hash)]`\n',
       match: 'Point: Hash',
@@ -379,11 +384,11 @@ fn main() {
     },
   },
   makes: {
-    'phone-book': { starter: main(`${READ}    let mut words = text.split_whitespace();\n    let n: usize = words.next().unwrap().parse().unwrap();\n\n    // your code here: words.next().unwrap() is the next name or number\n    println!("{n}");\n`) },
-    'no-repeats': { starter: main(`${READ}    for x in text.split_whitespace() {\n        // your code here\n        println!("{x}");\n    }\n`) },
-    anagram: { starter: main(`${READ}    let words: Vec<&str> = text.split_whitespace().collect();\n    let (a, b) = (words[0], words[1]);\n\n    // your code here\n    println!("{a} {b}");\n`) },
-    'word-count': { starter: main(`${READ}    for w in text.split_whitespace() {\n        // your code here\n        println!("{w}");\n    }\n`) },
-    walk: { starter: main(`${READ}    let moves = text.trim();\n\n    // your code here\n    println!("{moves}");\n`) },
+    'phone-book': { idiom: '`if let Some(number) = book.get(name)` is usual when there is more to do with it.', starter: main(`${READ}    let mut words = text.split_whitespace();\n    let n: usize = words.next().unwrap().parse().unwrap();\n\n    // your code here: words.next().unwrap() is the next name or number\n    println!("{n}");\n`) },
+    'no-repeats': { idiom: '`insert` says whether it was new, so nobody asks `contains` first.', starter: main(`${READ}    for x in text.split_whitespace() {\n        // your code here\n        println!("{x}");\n    }\n`) },
+    anagram: { idiom: '`*count.entry(c).or_insert(0) += 1` is the usual line for counting.', starter: main(`${READ}    let words: Vec<&str> = text.split_whitespace().collect();\n    let (a, b) = (words[0], words[1]);\n\n    // your code here\n    println!("{a} {b}");\n`) },
+    'word-count': { idiom: '`BTreeMap` keeps its keys sorted. `HashMap` is faster, without an order to rely on.', starter: main(`${READ}    for w in text.split_whitespace() {\n        // your code here\n        println!("{w}");\n    }\n`) },
+    walk: { idiom: 'A tuple of numbers can be a key at once: it has `Eq` and `Hash`.', starter: main(`${READ}    let moves = text.trim();\n\n    // your code here\n    println!("{moves}");\n`) },
   },
 }
 export default pack

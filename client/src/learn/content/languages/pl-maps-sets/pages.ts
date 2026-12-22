@@ -23,7 +23,7 @@ const maps: Page = {
         why: 'A key is kept only once. The second ravi replaces 78 with 80.',
       },
     },
-    { t: 'breakit', id: 'missing', title: 'Nobody called John', say: 'It asks for a key that isn’t there.' },
+    { t: 'breakit', id: 'missing', title: 'Looking up John', say: 'asha is in the map and john is not. It should say so.' },
     { t: 'arrange', id: 'stock', title: 'Three more apples', goal: 'There are 5 apples. Add 3 more, using the old number. Print 8.' },
     {
       t: 'make',
@@ -37,6 +37,10 @@ const maps: Page = {
         { input: '0\nravi\n', output: 'none\n' },
       ],
       hints: ['For each line, put the number under its name. A second put replaces the first by itself.', 'Read the last name only after the loop.', 'Ask first whether the key is there. Reading a missing key does something different in every language.'],
+      slips: [
+        { id: 'first-stays', out: ['78\n', '1\n', 'none\n', 'none\n'], say: 'asha came twice, and the old number is still there. The later one counts.' },
+        { id: 'prints-key', out: ['ravi\n', 'asha\n', 'none\n', 'none\n'], say: 'You found the right place, but printed the key. The value was asked for.' },
+      ],
     },
     {
       t: 'bridge',
@@ -92,7 +96,7 @@ const sets: Page = {
       title: 'How many are different?',
       ask: { q: 'The numbers are 3, 1, 3, 2, 1. How many go into the set and stay?', options: ['5', '4', '3', '2'], answer: 2, why: '1, 2 and 3. The second 3 and the second 1 change nothing.' },
     },
-    { t: 'breakit', id: 'first-set', title: 'The first try', say: 'The same thing goes in twice. The size should be 1.' },
+    { t: 'breakit', id: 'first-set', title: '3 and 3 again', say: 'It puts 3 in twice. The size should be 1.' },
     { t: 'arrange', id: 'first-repeat', title: 'Seen it before', goal: 'In 3, 1, 2, 1, 3, find the first number that has come before: 1.' },
     {
       t: 'make',
@@ -106,6 +110,10 @@ const sets: Page = {
         { input: '0 99 0\n', output: '0\n99\n' },
       ],
       hints: ['Keep a set of the numbers you have printed.', 'For each number, ask the set. If it is not in there, print it and add it.', 'Don’t print the set at the end: a set promises no order. Print while you walk.'],
+      slips: [
+        { id: 'neighbours', out: ['3\n1\n3\n2\n1\n', '5\n', '1\n2\n3\n', '0\n99\n0\n'], say: 'You only compare with the number just before. What about one that came long ago?' },
+        { id: 'sorted', out: ['1\n2\n3\n', '5\n', '1\n2\n3\n', '0\n99\n'], say: 'Each comes once, but sorted. Print a number at the moment you first meet it.' },
+      ],
     },
     {
       t: 'bridge',
@@ -148,7 +156,7 @@ const counting: Page = {
       title: 'Letters of a word',
       ask: { q: 'The word is mississippi. How often does s come?', options: ['2', '3', '4', '5'], answer: 2, why: 'Two in “miss” and two in “issi”. The map counts 4 for s, 4 for i, 2 for p and 1 for m.' },
     },
-    { t: 'breakit', id: 'first-time', title: 'The first time', say: 'It counts the letters of banana. There are three a’s.' },
+    { t: 'breakit', id: 'first-time', title: 'Counting banana', say: 'It should count three a’s.' },
     { t: 'arrange', id: 'most', title: 'Which one leads?', goal: 'The counts of a, b and n in banana are ready. Find the letter with the biggest count: a.' },
     {
       t: 'make',
@@ -162,6 +170,10 @@ const counting: Page = {
         { input: 'a aa\n', output: 'no\n' },
       ],
       hints: ['Count the letters of the first word.', 'Go over the second word and count **down**.', 'If the lengths are equal and no count goes below 0, the words match.'],
+      slips: [
+        { id: 'only-looks', out: ['yes\n', 'no\n', 'yes\n', 'yes\n'], say: 'aab and abb have the same letters, but not equally often. Count them.' },
+        { id: 'one-way', out: ['yes\n', 'no\n', 'no\n', 'yes\n'], say: 'In “a aa” the second word has one too many. Is a count below 0 fine?' },
+      ],
     },
     {
       t: 'bridge',
@@ -203,7 +215,7 @@ const orderedPage: Page = {
       title: 'In order of name',
       ask: { q: 'It stores ravi 2, asha 5 and meena 1, then prints them in order of name. Which is first?', options: ['ravi, the first one stored', 'asha, the first in the alphabet', 'meena, the lowest value'], answer: 1, why: 'The order goes by key: asha, meena, ravi. The values play no part.' },
     },
-    { t: 'breakit', id: 'ten-nine', title: '10 comes before 9?', say: 'It should print 9, then 10.' },
+    { t: 'breakit', id: 'ten-nine', title: 'Floors in order', say: 'It should print 9, then 10.' },
     { t: 'arrange', id: 'in-order', title: 'From a to z', goal: 'Store pear 3, apple 7 and fig 5. Print the names in order: apple, fig, pear.' },
     {
       t: 'make',
@@ -216,6 +228,11 @@ const orderedPage: Page = {
         { input: 'one\n', output: 'one 1\n' },
       ],
       hints: ['Two jobs, one after the other: count first, then print in order.', 'Count as on the page before.', 'Then walk the keys in order: with a sorted map if you have one, or by sorting the keys.'],
+      slips: [
+        { id: 'as-they-came', out: ['the 2\ncat 1\nand 1\ndog 1\n', 'b 3\na 2\n', 'one 1\n'], say: 'The counts are right. Now bring the words into the order of the alphabet.', langs: ['java', 'python', 'js', 'go'] },
+        { id: 'words-only', out: ['and\ncat\ndog\nthe\n', 'a\nb\n', 'one\n'], say: 'The words are right. How often each came is still missing.' },
+        { id: 'one-short', out: ['and 0\ncat 0\ndog 0\nthe 1\n', 'a 1\nb 2\n', 'one 0\n'], say: 'Every count is one short. What is the count after a word has come once?' },
+      ],
     },
     {
       t: 'bridge',
@@ -273,6 +290,10 @@ const keys: Page = {
         { input: 'LLUURRDD\n', output: '8\n' },
       ],
       hints: ['Keep x and y. Each letter changes one of them by 1.', 'Put the pair (x, y) into a set after every step.', 'The start counts too: put (0, 0) in before the first move.'],
+      slips: [
+        { id: 'no-start', out: ['4\n', '2\n', '4\n', '8\n'], say: 'The robot also stands somewhere before its first move. That place counts too.' },
+        { id: 'counts-moves', out: ['5\n', '3\n', '5\n', '9\n'], say: 'R then L leads back to the start. Is that a new place?' },
+      ],
     },
     {
       t: 'bridge',

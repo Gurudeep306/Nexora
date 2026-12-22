@@ -257,6 +257,7 @@ if (m.contains(key)) {
     std::cout << "john " << marks["john"] << "\n";
     std::cout << "keys " << marks.size() << "\n";
 `, 'string', 'unordered_map'),
+      line: 7,
       kind: 'wrong',
       shows: 'john 0\nkeys 2\n',
       why: 'Only looking has **added** John, with the value 0. The brackets make a key that is missing.',
@@ -277,6 +278,7 @@ if (m.contains(key)) {
     seen.push_back(3);
     std::cout << seen.size() << "\n";
 `, 'unordered_set'),
+      line: 7,
       kind: 'compile',
       shows: 'main.cpp:6:10: error: ‘class std::unordered_set<int>’ has no member named ‘push_back’\n    6 |     seen.push_back(3);\n      |          ^~~~~~~~~\n',
       match: 'has no member named ‘push_back’',
@@ -298,6 +300,7 @@ if (m.contains(key)) {
     }
     std::cout << "a " << count['a'] << "\n";
 `, 'string', 'unordered_map'),
+      line: 9,
       kind: 'wrong',
       shows: 'a 0\n',
       why: '`insert` never replaces. `count[c]` has just made the key with 0, so the insert after it does nothing.',
@@ -318,6 +321,7 @@ if (m.contains(key)) {
         std::cout << f << "\n";
     }
 `, 'map', 'string'),
+      line: 6,
       kind: 'wrong',
       shows: '10\n9\n',
       why: 'The keys are texts, and texts are compared letter by letter. “1” comes before “9”.',
@@ -338,6 +342,7 @@ if (m.contains(key)) {
     seen.insert(second);
     std::cout << seen.size() << "\n";
 `, 'set'),
+      line: 7,
       kind: 'wrong',
       shows: '2\n',
       why: 'The set holds **addresses**, and the two arrays live in two places. A pair is compared by its numbers.',
@@ -384,11 +389,11 @@ if (m.contains(key)) {
     },
   },
   makes: {
-    'phone-book': { starter: main('    int n;\n    std::cin >> n;\n\n    // your code here: std::cin >> name >> number; reads one line\n', 'string', 'unordered_map') },
-    'no-repeats': { starter: main('    std::unordered_set<int> seen;\n    int x;\n    while (std::cin >> x) {\n        // your code here\n    }\n', 'unordered_set') },
-    anagram: { starter: main('    std::string a, b;\n    std::cin >> a >> b;\n\n    // your code here\n', 'string', 'unordered_map') },
-    'word-count': { starter: main('    std::string w;\n    while (std::cin >> w) {\n        // your code here\n    }\n', 'map', 'string') },
-    walk: { starter: main('    std::string moves;\n    std::cin >> moves;\n\n    // your code here\n', 'set', 'string', 'utility') },
+    'phone-book': { idiom: '`book.find(name)` gives the place and the value with one search instead of two.', starter: main('    int n;\n    std::cin >> n;\n\n    // your code here: std::cin >> name >> number; reads one line\n', 'string', 'unordered_map') },
+    'no-repeats': { idiom: '`if (seen.insert(x).second)` asks and puts in with one call.', starter: main('    std::unordered_set<int> seen;\n    int x;\n    while (std::cin >> x) {\n        // your code here\n    }\n', 'unordered_set') },
+    anagram: { idiom: 'Sorting both words and comparing them with `==` is shorter, and slower for long words.', starter: main('    std::string a, b;\n    std::cin >> a >> b;\n\n    // your code here\n', 'string', 'unordered_map') },
+    'word-count': { idiom: '`std::map` keeps its keys sorted. `std::unordered_map` is faster, without any order.', starter: main('    std::string w;\n    while (std::cin >> w) {\n        // your code here\n    }\n', 'map', 'string') },
+    walk: { idiom: '`std::set` takes a pair at once. `std::unordered_set` needs a hash for it first.', starter: main('    std::string moves;\n    std::cin >> moves;\n\n    // your code here\n', 'set', 'string', 'utility') },
   },
 }
 export default pack

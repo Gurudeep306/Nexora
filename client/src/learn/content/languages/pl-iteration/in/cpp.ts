@@ -262,6 +262,7 @@ auto next = [a = 0L,
     }
     for (int x : xs) std::cout << x << "\n";
 `),
+      line: [7, 6],
       kind: 'wrong',
       shows: '1\n4\n5\n',
       why: 'When 2 leaves, 4 moves into its place. Then `i++` goes on to the next place, so nobody looks at the 4.',
@@ -279,6 +280,7 @@ auto next = [a = 0L,
     std::ranges::sort(marks, std::greater{});
     std::cout << names[0] << " " << marks[0] << "\n";
 `),
+      line: 9,
       kind: 'wrong',
       shows: 'ravi 91\n',
       why: 'Only the marks moved. The names stayed, so ravi now stands beside a mark that belongs to asha.',
@@ -298,6 +300,7 @@ auto next = [a = 0L,
     for (int x : line) total += x;
     std::cout << total << "\n";
 `),
+      line: [7, 6],
       kind: 'wrong',
       shows: '0\n',
       why: 'After doubling, every number is even. The filter asks its question too late.',
@@ -320,6 +323,7 @@ auto next = [a = 0L,
     });
     std::cout << "done\n";
 `),
+      line: 7,
       kind: 'wrong',
       shows: 'done\n',
       why: 'A view is lazy: it only makes something that could print. Nobody walks over `shown`, so it never does.',
@@ -332,6 +336,7 @@ auto next = [a = 0L,
     },
     'ask-twice': {
       code: main([], '    std::cout << fib()() << "\\n";\n    std::cout << fib()() << "\\n";\n', FIB),
+      line: [14, 13],
       kind: 'wrong',
       shows: '0\n0\n',
       why: 'Each `fib()` starts a new sequence at the beginning. Start one, keep it in a variable, and ask that one twice.',
@@ -372,11 +377,11 @@ auto next = [a = 0L,
     },
   },
   makes: {
-    groups: { starter: main(['vector'], `${NUMS}    auto it = xs.begin();\n\n    // your code here: *it++ is the next number\n    std::cout << *it << "\\n";\n`) },
-    winners: { starter: main(['algorithm', 'string', 'vector'], '    int n;\n    std::cin >> n;\n    std::vector<std::string> names(n);\n    std::vector<int> marks(n);\n    for (auto &name : names) std::cin >> name;\n    for (int &mark : marks) std::cin >> mark;\n\n    // your code here: std::ranges::stable_sort keeps equal ones in order\n    std::cout << names[0] << "\\n";\n') },
-    sale: { starter: main(['vector'], `${NUMS}\n    // your code here\n    std::cout << xs.size() << "\\n";\n`) },
-    mirror: { starter: main(['string'], '    int n, k;\n    std::cin >> n >> k;\n\n    // your code here: std::string(s.rbegin(), s.rend()) turns a text round\n    std::cout << n << "\\n";\n') },
-    turns: { starter: main([], '    int a, b;\n    std::cin >> a >> b;\n    auto first = steps(a);\n\n    // your code here\n    std::cout << first() << "\\n";\n', '// Each call hands out one number. 0 can mean: it is over.\nauto steps(int start) {\n    return [x = start]() mutable {\n        return x;\n    };\n}\n\n') },
+    groups: { idiom: '`*it++` means: take this one and move on. You will see it in old and new code.', starter: main(['vector'], `${NUMS}    auto it = xs.begin();\n\n    // your code here: *it++ is the next number\n    std::cout << *it << "\\n";\n`) },
+    winners: { idiom: '`std::ranges::stable_sort(rows, std::greater{}, &row::mark)` sorts by one field of a struct.', starter: main(['algorithm', 'string', 'vector'], '    int n;\n    std::cin >> n;\n    std::vector<std::string> names(n);\n    std::vector<int> marks(n);\n    for (auto &name : names) std::cin >> name;\n    for (int &mark : marks) std::cin >> mark;\n\n    // your code here: std::ranges::stable_sort keeps equal ones in order\n    std::cout << names[0] << "\\n";\n') },
+    sale: { idiom: 'For two results from one walk, a plain loop beats a view.', starter: main(['vector'], `${NUMS}\n    // your code here\n    std::cout << xs.size() << "\\n";\n`) },
+    mirror: { idiom: '`std::views::iota` without an end never stops by itself. `take` makes it safe.', starter: main(['string'], '    int n, k;\n    std::cin >> n >> k;\n\n    // your code here: std::string(s.rbegin(), s.rend()) turns a text round\n    std::cout << n << "\\n";\n') },
+    turns: { idiom: 'C++23 has `std::generator` with `co_yield`. Until your compiler knows it, a lambda will do.', starter: main([], '    int a, b;\n    std::cin >> a >> b;\n    auto first = steps(a);\n\n    // your code here\n    std::cout << first() << "\\n";\n', '// Each call hands out one number. 0 can mean: it is over.\nauto steps(int start) {\n    return [x = start]() mutable {\n        return x;\n    };\n}\n\n') },
   },
 }
 export default pack

@@ -242,6 +242,7 @@ console.log("1 0", board.get("1,0") ?? "empty");
 const marks = new Map([["asha", 91]]);
 console.log("john", marks.get("john") + 5);
 `,
+      line: 2,
       kind: 'wrong',
       shows: 'john NaN\n',
       why: 'A missing key gives `undefined`, without an error. `undefined + 5` is NaN, “not a number”.',
@@ -260,6 +261,7 @@ if (marks.has("john")) {
 const seen = new Set(3, 3);
 console.log(seen.size);
 `,
+      line: 1,
       kind: 'runtime',
       shows: 'const seen = new Set(3, 3);\n             ^\n\nTypeError: number 3 is not iterable (cannot read property Symbol(Symbol.iterator))\n',
       match: 'number 3 is not iterable',
@@ -278,6 +280,7 @@ for (const c of "banana") {
 }
 console.log("a", count.get("a"));
 `,
+      line: 3,
       kind: 'wrong',
       shows: 'a NaN\n',
       why: 'The first time, `count.get(c)` is `undefined`. `undefined + 1` is NaN, and NaN + 1 stays NaN.',
@@ -297,6 +300,7 @@ for (const f of [...floors.keys()].sort()) {
   console.log(f);
 }
 `,
+      line: 2,
       kind: 'wrong',
       shows: '10\n9\n',
       why: 'The keys are numbers, but `sort()` turns them into text first. “1” comes before “9”.',
@@ -315,6 +319,7 @@ seen.add([1, 2]);
 seen.add([1, 2]);
 console.log(seen.size);
 `,
+      line: [3, 2],
       kind: 'wrong',
       shows: '2\n',
       why: 'These are two arrays that look alike. For objects, a Set only asks: is it the very same one?',
@@ -353,11 +358,11 @@ console.log(seen.size);
     },
   },
   makes: {
-    'phone-book': { starter: `const lines = ${READ}.split("\\n");\nconst n = Number(lines[0]);\n\n// your code here: lines[1] to lines[n] are "name number", lines[n + 1] is the name\n` },
-    'no-repeats': { starter: `const xs = ${READ}.split(" ").map(Number);\n\n// your code here\n` },
-    anagram: { starter: `const [a, b] = ${READ}.split(" ");\n\n// your code here\n` },
-    'word-count': { starter: `const words = ${READ}.split(" ");\n\n// your code here\n` },
-    walk: { starter: `const moves = ${READ};\n\n// your code here\n` },
+    'phone-book': { idiom: '`??` steps in only when nothing is there. `||` would also throw away a 0.', starter: `const lines = ${READ}.split("\\n");\nconst n = Number(lines[0]);\n\n// your code here: lines[1] to lines[n] are "name number", lines[n + 1] is the name\n` },
+    'no-repeats': { idiom: '`[...new Set(xs)]` does it in one line: a Set keeps the order.', starter: `const xs = ${READ}.split(" ").map(Number);\n\n// your code here\n` },
+    anagram: { idiom: 'Sorting the letters of both words and comparing is shorter, and slower for long words.', starter: `const [a, b] = ${READ}.split(" ");\n\n// your code here\n` },
+    'word-count': { idiom: 'A `Map` keeps the order of arrival, so the keys are sorted before printing.', starter: `const words = ${READ}.split(" ");\n\n// your code here\n` },
+    walk: { idiom: 'An object is only equal to itself, so the place is written as a text.', starter: `const moves = ${READ};\n\n// your code here\n` },
   },
 }
 export default pack

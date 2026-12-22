@@ -246,6 +246,7 @@ let fib = from_fn(move || {
     }
     println!("{xs:?}");
 `),
+      line: [5, 3],
       kind: 'compile',
       shows: 'error[E0502]: cannot borrow `xs` as mutable because it is also borrowed as immutable\n --> main.rs:5:13\n  |\n3 |     for (i, x) in xs.iter().enumerate() {\n  |                   ---------------------\n  |                   |\n  |                   immutable borrow occurs here\n  |                   immutable borrow later used here\n4 |         if x % 2 == 0 {\n5 |             xs.remove(i);\n  |             ^^^^^^^^^^^^ mutable borrow occurs here\n',
       match: 'cannot borrow `xs` as mutable because it is also borrowed as immutable',
@@ -264,6 +265,7 @@ let fib = from_fn(move || {
     marks.sort_by(|a, b| b.cmp(a));
     println!("{} {}", names[0], marks[0]);
 `),
+      line: 4,
       kind: 'wrong',
       shows: 'ravi 91\n',
       why: 'Only the marks moved. The names stayed, so ravi now stands beside a mark that belongs to asha.',
@@ -282,6 +284,7 @@ let fib = from_fn(move || {
         .sum();
     println!("{total}");
 `),
+      line: [3, 4],
       kind: 'wrong',
       shows: '0\n',
       why: 'After doubling, every number is even. The filter asks its question too late.',
@@ -300,6 +303,7 @@ let fib = from_fn(move || {
     xs.iter().map(|x| println!("{x}"));
     println!("done");
 `),
+      line: 3,
       kind: 'wrong',
       shows: 'done\n',
       why: '`map` is lazy: it only makes something that could print. Nobody asks it for a value. The compiler warns: “iterators are lazy”.',
@@ -314,6 +318,7 @@ let fib = from_fn(move || {
     },
     'ask-twice': {
       code: main('    println!("{}", fib().next().unwrap());\n    println!("{}", fib().next().unwrap());\n', FIB),
+      line: [13, 12],
       kind: 'wrong',
       shows: '0\n0\n',
       why: 'Each `fib()` starts a new sequence at the beginning. Start one, keep it in a variable, and ask that one twice.',
@@ -354,11 +359,11 @@ let fib = from_fn(move || {
     },
   },
   makes: {
-    groups: { starter: main(`${READ}    let xs: Vec<i32> = text.split_whitespace().map(|w| w.parse().unwrap()).collect();\n    let mut it = xs.iter();\n\n    // your code here: it.next() is Some(the next number), or None\n    println!("{:?}", it.next());\n`) },
-    winners: { starter: main(`${READ}    let mut words = text.split_whitespace();\n    let n: usize = words.next().unwrap().parse().unwrap();\n    let names: Vec<&str> = words.by_ref().take(n).collect();\n    let marks: Vec<i32> = words.map(|w| w.parse().unwrap()).collect();\n\n    // your code here\n    println!("{names:?} {marks:?}");\n`) },
-    sale: { starter: main(`${READ}    let prices: Vec<i32> = text.split_whitespace().map(|w| w.parse().unwrap()).collect();\n\n    // your code here\n    println!("{prices:?}");\n`) },
-    mirror: { starter: main(`${READ}    let mut words = text.split_whitespace();\n    let n: u32 = words.next().unwrap().parse().unwrap();\n    let k: usize = words.next().unwrap().parse().unwrap();\n\n    // your code here: s.chars().rev().collect::<String>() turns a text round\n    println!("{n} {k}");\n`) },
-    turns: { starter: main(`${READ}    let mut words = text.split_whitespace();\n    let a: u32 = words.next().unwrap().parse().unwrap();\n    let b: u32 = words.next().unwrap().parse().unwrap();\n\n    // your code here\n    println!("{:?} {b}", steps(a).next());\n`, '// Start one sequence at a and one at b.\nfn steps(x: u32) -> impl Iterator<Item = u32> {\n    std::iter::from_fn(move || Some(x))\n}\n\n') },
+    groups: { idiom: '`it.by_ref().take(many).sum()` takes a group without giving the iterator away.', starter: main(`${READ}    let xs: Vec<i32> = text.split_whitespace().map(|w| w.parse().unwrap()).collect();\n    let mut it = xs.iter();\n\n    // your code here: it.next() is Some(the next number), or None\n    println!("{:?}", it.next());\n`) },
+    winners: { idiom: '`sort_by_key(|row| Reverse(row.1))` says “largest first”. Both sorts keep equal rows in order.', starter: main(`${READ}    let mut words = text.split_whitespace();\n    let n: usize = words.next().unwrap().parse().unwrap();\n    let names: Vec<&str> = words.by_ref().take(n).collect();\n    let marks: Vec<i32> = words.map(|w| w.parse().unwrap()).collect();\n\n    // your code here\n    println!("{names:?} {marks:?}");\n`) },
+    sale: { idiom: '`filter` hands you a reference, so `|&&p| p >= 100` is common instead of the stars.', starter: main(`${READ}    let prices: Vec<i32> = text.split_whitespace().map(|w| w.parse().unwrap()).collect();\n\n    // your code here\n    println!("{prices:?}");\n`) },
+    mirror: { idiom: '`(n + 1..)` is a range without an end. `take(k)` makes it safe.', starter: main(`${READ}    let mut words = text.split_whitespace();\n    let n: u32 = words.next().unwrap().parse().unwrap();\n    let k: usize = words.next().unwrap().parse().unwrap();\n\n    // your code here: s.chars().rev().collect::<String>() turns a text round\n    println!("{n} {k}");\n`) },
+    turns: { idiom: '`std::iter::from_fn` builds an iterator from a closure. `successors` fits here as well.', starter: main(`${READ}    let mut words = text.split_whitespace();\n    let a: u32 = words.next().unwrap().parse().unwrap();\n    let b: u32 = words.next().unwrap().parse().unwrap();\n\n    // your code here\n    println!("{:?} {b}", steps(a).next());\n`, '// Start one sequence at a and one at b.\nfn steps(x: u32) -> impl Iterator<Item = u32> {\n    std::iter::from_fn(move || Some(x))\n}\n\n') },
   },
 }
 export default pack

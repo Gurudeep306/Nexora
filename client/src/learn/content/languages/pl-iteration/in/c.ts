@@ -279,6 +279,7 @@ int best_first(const void *a, const void *b) {
     }
     for (int i = 0; i < n; i++) printf("%d\n", xs[i]);
 `),
+      line: [8, 6, 9],
       kind: 'wrong',
       shows: '1\n4\n5\n',
       why: 'When 2 leaves, 4 moves into its place. Then `i++` goes on to the next place, so nobody looks at the 4.',
@@ -303,6 +304,7 @@ int best_first(const void *a, const void *b) {
     }
     printf("%s %d\n", names[0], marks[0]);
 `),
+      line: [6, 8, 9],
       kind: 'wrong',
       shows: 'ravi 91\n',
       why: 'Only the marks changed places. The names stayed, so ravi now stands beside a mark that belongs to asha.',
@@ -330,6 +332,7 @@ int best_first(const void *a, const void *b) {
     }
     printf("%d\n", total);
 `),
+      line: [7, 6],
       kind: 'wrong',
       shows: '0\n',
       why: 'After doubling, every number is even. The `if` asks its question too late.',
@@ -363,6 +366,7 @@ long fib_next(struct fib f) {
 
 `,
       ),
+      line: [5, 14, 15],
       kind: 'wrong',
       shows: '0\n0\n',
       why: 'The function gets a copy of f and moves the copy on. Your own f stays at the start. Pass its address.',
@@ -412,11 +416,11 @@ long fib_next(struct fib f) {
     },
   },
   makes: {
-    groups: { starter: main(`${NUMS}\n    // your code here: one position for both loops\n    printf("%d\\n", n);\n`) },
-    winners: { starter: main('    int n;\n    if (scanf("%d", &n) != 1) return 1;\n    struct row rows[50];             // n is at most 50\n    for (int i = 0; i < n; i++) scanf("%19s", rows[i].name);\n    for (int i = 0; i < n; i++) scanf("%d", &rows[i].mark);\n\n    // your code here: rows[i] = rows[j] copies a whole row\n    printf("%s\\n", rows[0].name);\n', '', 'struct row { char name[20]; int mark; };\n\n') },
-    sale: { starter: main(`${NUMS}\n    // your code here\n    printf("%d\\n", n);\n`) },
-    mirror: { starter: main('    int n, k;\n    if (scanf("%d %d", &n, &k) != 2) return 1;\n\n    // your code here\n    printf("%d\\n", n);\n') },
-    turns: { starter: main('    int a, b;\n    if (scanf("%d %d", &a, &b) != 2) return 1;\n\n    // your code here\n    printf("%d\\n", next(&a));\n', '', '// Hands out *x and moves it on. 0 can mean: it is over.\nint next(int *x) {\n    return *x;\n}\n\n') },
+    groups: { idiom: '`xs[i++]` means: take this one and move on. That is an iterator in one line.', starter: main(`${NUMS}\n    // your code here: one position for both loops\n    printf("%d\\n", n);\n`) },
+    winners: { idiom: '`qsort` may swap equal rows. If their order matters, compare the old position too.', starter: main('    int n;\n    if (scanf("%d", &n) != 1) return 1;\n    struct row rows[50];             // n is at most 50\n    for (int i = 0; i < n; i++) scanf("%19s", rows[i].name);\n    for (int i = 0; i < n; i++) scanf("%d", &rows[i].mark);\n\n    // your code here: rows[i] = rows[j] copies a whole row\n    printf("%s\\n", rows[0].name);\n', '', 'struct row { char name[20]; int mark; };\n\n') },
+    sale: { idiom: 'One loop with `continue` is the clear way in C. No second array is needed.', starter: main(`${NUMS}\n    // your code here\n    printf("%d\\n", n);\n`) },
+    mirror: { idiom: '`for (…; found < k; x++)` stops by the count, not by x. That is quite normal.', starter: main('    int n, k;\n    if (scanf("%d %d", &n, &k) != 2) return 1;\n\n    // your code here\n    printf("%d\\n", n);\n') },
+    turns: { idiom: 'State behind a pointer, one function to move it on: `strtok_r` and many others work so.', starter: main('    int a, b;\n    if (scanf("%d %d", &a, &b) != 2) return 1;\n\n    // your code here\n    printf("%d\\n", next(&a));\n', '', '// Hands out *x and moves it on. 0 can mean: it is over.\nint next(int *x) {\n    return *x;\n}\n\n') },
   },
 }
 export default pack

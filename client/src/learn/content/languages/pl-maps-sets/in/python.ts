@@ -221,6 +221,7 @@ print("1 0", board.get((1, 0), "empty"))
 marks = {"asha": 91}
 print("john", marks["john"])
 `,
+      line: 2,
       kind: 'runtime',
       shows: `Traceback (most recent call last):\n  File "main.py", line 2, in <module>\n    print("john", marks["john"])\n                  ~~~~~^^^^^^^^\nKeyError: 'john'\n`,
       match: "KeyError: 'john'",
@@ -241,6 +242,7 @@ seen.add(3)
 seen.add(3)
 print(len(seen))
 `,
+      line: 1,
       kind: 'runtime',
       shows: `Traceback (most recent call last):\n  File "main.py", line 2, in <module>\n    seen.add(3)\n    ^^^^^^^^\nAttributeError: 'dict' object has no attribute 'add'\n`,
       match: "'dict' object has no attribute 'add'",
@@ -260,6 +262,7 @@ for c in "banana":
     count[c] += 1
 print("a", count["a"])
 `,
+      line: 3,
       kind: 'runtime',
       shows: `Traceback (most recent call last):\n  File "main.py", line 3, in <module>\n    count[c] += 1\n    ~~~~~^^^\nKeyError: 'b'\n`,
       match: "KeyError: 'b'",
@@ -278,6 +281,7 @@ floors = {"9": "roof", "10": "sky"}
 for f in sorted(floors):
     print(f)
 `,
+      line: 1,
       kind: 'wrong',
       shows: '10\n9\n',
       why: 'The keys are texts, and texts are compared letter by letter. “1” comes before “9”.',
@@ -295,6 +299,7 @@ seen.add([1, 2])
 seen.add([1, 2])
 print(len(seen))
 `,
+      line: 2,
       kind: 'runtime',
       shows: `Traceback (most recent call last):\n  File "main.py", line 2, in <module>\n    seen.add([1, 2])\n    ~~~~~~~~^^^^^^^^\nTypeError: unhashable type: 'list'\n`,
       match: "unhashable type: 'list'",
@@ -331,11 +336,11 @@ print(len(seen))
     },
   },
   makes: {
-    'phone-book': { starter: 'n = int(input())\n\n# your code here: name, number = input().split() reads one line\n' },
-    'no-repeats': { starter: 'xs = [int(w) for w in input().split()]\n\n# your code here\n' },
-    anagram: { starter: 'a, b = input().split()\n\n# your code here\n' },
-    'word-count': { starter: 'words = input().split()\n\n# your code here\n' },
-    walk: { starter: 'moves = input()\n\n# your code here\n' },
+    'phone-book': { idiom: '`book.get(name, "none")` says it all in one call.', starter: 'n = int(input())\n\n# your code here: name, number = input().split() reads one line\n' },
+    'no-repeats': { idiom: '`list(dict.fromkeys(xs))` does it in one line: a dict keeps the order.', starter: 'xs = [int(w) for w in input().split()]\n\n# your code here\n' },
+    anagram: { idiom: '`Counter(a) == Counter(b)`, from `collections`, is the whole answer.', starter: 'a, b = input().split()\n\n# your code here\n' },
+    'word-count': { idiom: '`Counter(words)` counts, and `sorted(count.items())` gives the pairs in order.', starter: 'words = input().split()\n\n# your code here\n' },
+    walk: { idiom: 'A tuple can be a key. A list can’t, because it might change later.', starter: 'moves = input()\n\n# your code here\n' },
   },
 }
 export default pack

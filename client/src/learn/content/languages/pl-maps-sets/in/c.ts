@@ -342,6 +342,7 @@ int main(void) {
     }
     printf("john %d\n", marks[i]);
 `, STR),
+      line: 12,
       kind: 'wrong',
       shows: 'john 0\n',
       why: 'The loop ran to the end, so `i` is 2 and points behind the last pair. Test `i < n` before you use it.',
@@ -372,6 +373,7 @@ int main(void) {
     }
     printf("%d %s\n", size, seen[3] ? "in" : "out");
 `, '#include <stdbool.h>\n'),
+      line: 9,
       kind: 'wrong',
       shows: '2 in\n',
       why: 'The size went up for both, although the second 3 is not new. Ask `seen` first, then count.',
@@ -396,6 +398,7 @@ int main(void) {
     }
     printf("a %d\n", count['a' - 'a']);
 `),
+      line: 7,
       kind: 'wrong',
       shows: 'a 1\n',
       why: '`count[i]` counts **positions**: every position comes once. The place has to come from the letter.',
@@ -415,6 +418,7 @@ int main(void) {
     qsort(floors, 2, sizeof floors[0], by_text);
     printf("%s\n%s\n", floors[0], floors[1]);
 `, '#include <stdlib.h>\n#include <string.h>\n', 'int by_text(const void *a, const void *b) {\n    return strcmp(a, b);\n}\n\n'),
+      line: [11, 6],
       kind: 'wrong',
       shows: '10\n9\n',
       why: 'These are texts, and `strcmp` compares letter by letter. “1” comes before “9”.',
@@ -434,6 +438,7 @@ int main(void) {
     }
     printf("%d\n", size);
 `, '', 'struct point { int x, y; };\n\n'),
+      line: 8,
       kind: 'compile',
       shows: 'main.c:8:15: error: invalid operands to binary != (have ‘struct point’ and ‘struct point’)\n    8 |     if (first != second) {\n      |               ^~\n',
       match: 'invalid operands to binary !=',
@@ -483,11 +488,11 @@ int main(void) {
     },
   },
   makes: {
-    'phone-book': { starter: main('    int n;\n    if (scanf("%d", &n) != 1) return 1;\n\n    // your code here: scanf("%19s %d", name, &number) reads one line\n    // keep them in char names[100][20] and int numbers[100]\n    printf("%d\\n", n);\n') },
-    'no-repeats': { starter: main('    bool seen[100] = {false};\n    int x;\n    while (scanf("%d", &x) == 1) {\n        // your code here\n        seen[x] = true;\n    }\n', '#include <stdbool.h>\n') },
-    anagram: { starter: main('    char a[50], b[50];\n    if (scanf("%49s %49s", a, b) != 2) return 1;\n\n    // your code here\n') },
-    'word-count': { starter: main('    char words[100][20];\n    int n = 0;\n    while (n < 100 && scanf("%19s", words[n]) == 1) n++;\n    qsort(words, (size_t)n, sizeof words[0], by_text);\n\n    // equal words now stand side by side: your code here\n', '#include <stdlib.h>\n#include <string.h>\n', 'int by_text(const void *a, const void *b) {\n    return strcmp(a, b);\n}\n\n') },
-    walk: { starter: main('    char moves[51];\n    if (scanf("%50s", moves) != 1) return 1;\n\n    // your code here: with 50 moves, x and y stay between -50 and 50\n') },
+    'phone-book': { idiom: 'For many keys, sort the names once and look them up with `bsearch`.', starter: main('    int n;\n    if (scanf("%d", &n) != 1) return 1;\n\n    // your code here: scanf("%19s %d", name, &number) reads one line\n    // keep them in char names[100][20] and int numbers[100]\n    printf("%d\\n", n);\n') },
+    'no-repeats': { idiom: 'For small numbers, an array of `bool` is the fastest set there is.', starter: main('    bool seen[100] = {false};\n    int x;\n    while (scanf("%d", &x) == 1) {\n        // your code here\n        seen[x] = true;\n    }\n', '#include <stdbool.h>\n') },
+    anagram: { idiom: '`c - \'a\'` turns a letter into a position from 0 to 25. The array is the map.', starter: main('    char a[50], b[50];\n    if (scanf("%49s %49s", a, b) != 2) return 1;\n\n    // your code here\n') },
+    'word-count': { idiom: 'After `qsort`, equal words stand side by side. That saves the whole map.', starter: main('    char words[100][20];\n    int n = 0;\n    while (n < 100 && scanf("%19s", words[n]) == 1) n++;\n    qsort(words, (size_t)n, sizeof words[0], by_text);\n\n    // equal words now stand side by side: your code here\n', '#include <stdlib.h>\n#include <string.h>\n', 'int by_text(const void *a, const void *b) {\n    return strcmp(a, b);\n}\n\n') },
+    walk: { idiom: 'Adding 50 keeps every index at 0 or above. Check that no walk can leave the grid.', starter: main('    char moves[51];\n    if (scanf("%50s", moves) != 1) return 1;\n\n    // your code here: with 50 moves, x and y stay between -50 and 50\n') },
   },
 }
 export default pack
