@@ -7,6 +7,13 @@
 const PAGE_WORDS = 150
 const GAP_WORDS = 45
 const JOB_WORDS = 12
+/* The second format (meta.ts: `format: 2`; PLAN.md §5). */
+const SAY_WORDS = 25
+const IDIOM_WORDS = 20
+const ASK_Q_WORDS = 16
+const ASK_OPTION_CHARS = 32
+/** Words that tell the reader what the mistake is before they have looked. */
+const GIVEAWAY = /\b(missing|forgot\w*|never (ends|stops)|forever|too (few|many|early|late|far|short)|off by one|endless|infinite|skipp(ed|ing)|swapped)\b/i
 
 /** Things to look at or do: they break up the words. */
 const BEATS = new Set(['viz', 'syntax', 'bridge', 'lab', 'breakit', 'arrange', 'make', 'check', 'compare'])
@@ -65,7 +72,28 @@ const tidy = (s, exact) =>
         .join('\n')
         .trim()
 
-export function checkStop({ T, topic, covered, packs, solutions, format, err, warn, runs, checks, record, runProgram, faultOf, defaultsOf, FOREVER }) {
+/** The lines of `a` (from 1) that `b` changes, or that sit next to something it adds. */
+function changedLines(a, b) {
+  const n = a.length
+  const m = b.length
+  const best = Array.from({ length: n + 1 }, () => new Array(m + 1).fill(0))
+  for (let i = n - 1; i >= 0; i--) for (let j = m - 1; j >= 0; j--) best[i][j] = a[i] === b[j] ? best[i + 1][j + 1] + 1 : Math.max(best[i + 1][j], best[i][j + 1])
+  const out = new Set()
+  let i = 0
+  let j = 0
+  while (i < n || j < m) {
+    if (i < n && j < m && a[i] === b[j]) (i++, j++)
+    else if (j < m && (i >= n || best[i][j + 1] >= best[i + 1][j])) {
+      // Added here: it belongs to the line before or the line after.
+      if (i > 0) out.add(i)
+      if (i < n) out.add(i + 1)
+      j++
+    } else out.add(++i)
+  }
+  return new Set([...out].sort((x, y) => x - y))
+}
+
+export function checkStop({ T, topic, second, covered, packs, solutions, slips, format, err, warn, runs, checks, record, runProgram, faultOf, defaultsOf, FOREVER }) {
   const { isNotHere, animationOf, arrangeLine, arrangePieces, arrangeProgram, arrangeWrong, questionIn } = format
   let labs = 0
   for (const l of covered) if (!packs[l]) err(T, `no in/${l}.ts`)
@@ -79,9 +107,28 @@ export function checkStop({ T, topic, covered, packs, solutions, format, err, wa
   /** "labs/hello" → the languages that need it. */
   const named = new Map()
   const seen = { make: 0, arrange: 0 }
+  const algo = new Map((topic.algorithms ?? []).map((a) => [a.id, a]))
+  if (!second) warn(T, 'is still in the first lesson format: bring it up to the second, then say format: 2 in meta.ts')
+  /** Every run of an animation the reader can meet: its own input, and some random ones. */
+  const asksOf = (a, l) => {
+    const own = packs[l].animations[a.id]
+    if (!own) return []
+    const inputs = [defaultsOf(a), ...(a.random ? Array.from({ length: 25 }, () => defaultsOf({ inputs: a.inputs.map((f) => ({ ...f, default: a.random()[f.name] ?? f.default })) })) : [])]
+    return inputs.map((i) => a.run(i, l, animationOf(own).words).flatMap((f, at) => (f.ask ? [{ ...f.ask, at }] : [])))
+  }
   for (const p of topic.pages) {
     const where = `${T}/${p.id}`
     if (p.blocks[0]?.t !== 'viz') err(where, 'the first block must be a viz: show it before saying it')
+    if (second) {
+      const open = [...walk(p.blocks, langs)].filter((x) => !x.fold).map((x) => x.b)
+      if (p.minutes !== undefined) err(where, 'gives its own minutes: leave them out, they are worked out from the blocks')
+      for (const t of ['lab', 'make']) if (!open.some((b) => b.t === t)) err(where, `no ${t} outside the folds`)
+      const at = (t) => open.flatMap((b, i) => (b.t === t ? [i] : []))
+      for (const i of at('bridge')) if (at('make').some((m) => m > i)) err(where, `bridge "${open[i].id}" comes before a make: it goes after the last one (node scripts/languages/second-format.mjs ${T} moves it)`)
+      for (const i of at('check')) if (at('bridge').some((m) => m > i)) err(where, 'the check comes after the bridge')
+      const first = algo.get(p.blocks[0]?.algo)
+      if (first) for (const l of langs) if (asksOf(first, l)[0]?.length === 0) err(where, `the first animation, ${first.id}, asks nothing in ${l}: call t.ask(…) before the step to predict`)
+    }
     for (const l of langs) {
       let page = 0
       let gap = 0
@@ -107,6 +154,20 @@ export function checkStop({ T, topic, covered, packs, solutions, format, err, wa
         if (b.hints?.length !== 3) err(where, `make "${b.id}" needs three hints`)
         if (!b.tests?.length) err(where, `make "${b.id}" has no tests`)
       }
+      if (second && b.t === 'breakit') for (const k of ['title', 'say']) if (GIVEAWAY.test(b[k] ?? '')) err(where, `breakit "${b.id}": its ${k} gives the mistake away ("${b[k].match(GIVEAWAY)[0]}"). Say what it should print instead`)
+      if (second && b.t === 'make') {
+        const list = b.slips ?? []
+        if (list.length < 2) err(where, `make "${b.id}" needs two slips or more; it has ${list.length}`)
+        for (const s of list) {
+          const name = `make "${b.id}" slip "${s.id}"`
+          if (s.out?.length !== b.tests.length) err(where, `${name}: ${s.out?.length ?? 0} outputs for ${b.tests.length} tests`)
+          else if (s.out.every((o, i) => o !== null && tidy(o, b.exact) === tidy(b.tests[i].output, b.exact))) err(where, `${name} passes every test: it is not a mistake`)
+          if (!s.say?.trim() || words(s.say) > SAY_WORDS) err(where, `${name}: its reply has ${words(s.say)} words; from 1 to ${SAY_WORDS}`)
+          for (const o of list) if (o !== s && o.id === s.id) err(where, `${name} is there twice`)
+          const twin = list.find((o) => o !== s && JSON.stringify(o.out) === JSON.stringify(s.out) && mine.some((l) => (!o.langs || o.langs.includes(l)) && (!s.langs || s.langs.includes(l))))
+          if (twin) err(where, `${name} prints the same as slip "${twin.id}": the student would get the wrong reply`)
+        }
+      }
       const part = PART[b.t]
       if (!part) continue
       if (!b.id) {
@@ -120,6 +181,7 @@ export function checkStop({ T, topic, covered, packs, solutions, format, err, wa
     }
   }
   for (const k of ['make', 'arrange']) if (!seen[k]) err(T, `no ${k} in the whole stop`)
+  if (second && seen.arrange < 2) err(T, `${seen.arrange} arrange in the whole stop; the second format needs two`)
   for (const l of langs) {
     for (const part of Object.values(PART))
       for (const id of Object.keys(packs[l][part] ?? {})) if (!named.has(`${part}/${id}`)) err(`${T}/in/${l}`, `${part} "${id}" is on no page`)
@@ -146,6 +208,30 @@ export function checkStop({ T, topic, covered, packs, solutions, format, err, wa
       } catch (e) {
         err(where, `throws: ${e.message}`)
       }
+    }
+  }
+  for (const a of topic.algorithms ?? []) {
+    for (const l of langs) {
+      const where = `${T}/in/${l} ${a.id}`
+      let runs
+      try {
+        runs = asksOf(a, l)
+      } catch (e) {
+        err(where, `throws on a random input: ${e.message}`)
+        continue
+      }
+      const bad = new Set()
+      for (const asks of runs) {
+        if (asks.length > 1) bad.add(`asks ${asks.length} times in one run; once is enough`)
+        for (const q of asks) {
+          if (q.at === 0) bad.add('asks before the first step, when there is nothing to look at yet')
+          if (q.options.length < 2) bad.add(`"${q.q}" has no wrong option for some input`)
+          if (words(q.q) > ASK_Q_WORDS) bad.add(`"${q.q}": ${words(q.q)} words; a question has at most ${ASK_Q_WORDS}`)
+          for (const o of q.options) if (o.length > ASK_OPTION_CHARS) bad.add(`option "${o}" is longer than ${ASK_OPTION_CHARS} characters`)
+          for (const o of [q.q, ...q.options]) if (/undefined|NaN/.test(o)) bad.add(`"${o}" says undefined or NaN`)
+        }
+      }
+      for (const b of bad) err(where, b)
     }
   }
   for (const l of langs) for (const id of Object.keys(packs[l].animations)) if (!(topic.algorithms ?? []).some((a) => a.id === id)) err(`${T}/in/${l}`, `code for animation "${id}", which does not exist`)
@@ -202,6 +288,14 @@ export function checkStop({ T, topic, covered, packs, solutions, format, err, wa
       }
 
       if (part === 'breaks') {
+        if (second || it.line !== undefined) {
+          const lines = [it.line].flat().filter((n) => n !== undefined)
+          const code = it.code.trimEnd().split('\n')
+          if (!lines.length) err(where, `${l} does not say which \`line\` is wrong`)
+          for (const n of lines) if (!code[n - 1]?.trim()) err(where, `${l} line ${n} is empty or not there`)
+          const near = changedLines(code, it.fix.trimEnd().split('\n'))
+          if (lines.length && !lines.some((n) => near.has(n))) err(where, `${l} says line ${lines.join(' or ')} is wrong, but the fix changes ${[...near].join(', ')}`)
+        }
         const refusable = it.kind === 'compile' || it.kind === 'runtime'
         if (refusable && !it.match) err(where, `${l} needs \`match\`: words the real message must have`)
         if (refusable && it.match && !it.shows.includes(it.match)) err(where, `${l} \`shows\` does not have "${it.match}" in it`)
@@ -257,6 +351,30 @@ export function checkStop({ T, topic, covered, packs, solutions, format, err, wa
         if (!solution) {
           err(where, `no solution in solutions/${l}.ts`)
           continue
+        }
+        if (second) {
+          if (!it.idiom?.trim() || words(it.idiom) > IDIOM_WORDS) err(where, `${l} \`idiom\`: from 1 to ${IDIOM_WORDS} words on how this language's programmers write it`)
+          const mine = slips[l]?.[id] ?? {}
+          for (const s of b.slips ?? []) {
+            if (s.langs && !s.langs.includes(l)) continue
+            if (!mine[s.id]) {
+              err(where, `no program for slip "${s.id}" in slips/${l}.ts`)
+              continue
+            }
+            b.tests.forEach((t, n) => {
+              const want = s.out[n]
+              if (want === undefined) return
+              later(l, `${where} slip "${s.id}"`, async () => {
+                const r = await runProgram(l, mine[s.id], t.input, want === null ? FOREVER : undefined)
+                if (r.refused) return `does not compile:\n${r.refused}`
+                if (want === null) return r.ended ? null : `test ${n + 1}: should never stop, but it ends`
+                if (r.ended) return `test ${n + 1}: never stops (say null for that test)`
+                if (r.status !== 0) return `test ${n + 1}: exited with ${r.status}:\n${r.said}`
+                return tidy(r.stdout, b.exact) === tidy(want, b.exact) ? null : `test ${n + 1}: prints ${JSON.stringify(r.stdout.slice(0, 300))}, not ${JSON.stringify(want)}`
+              })
+            })
+          }
+          for (const s of Object.keys(mine)) if (!b.slips?.some((x) => x.id === s && (!x.langs || x.langs.includes(l)))) err(where, `slips/${l}.ts has "${s}", which the page does not name`)
         }
         const passes = (r, t) => !r.refused && !r.ended && r.status === 0 && tidy(r.stdout, b.exact) === tidy(t.output, b.exact)
         b.tests.forEach((t, n) =>

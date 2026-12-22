@@ -60,6 +60,8 @@ export interface Ask {
 export interface PackBreak {
   code: string
   kind: 'compile' | 'runtime' | 'wrong' | 'forever'
+  /** The wrong line of `code`, counted from 1 (several, when each is a fair answer). The reader taps it before running. */
+  line?: number | number[]
   /** What the reader sees: the real message (paths trimmed) or the output. */
   shows: string
   /** Words the real message must contain, on any compiler version (compile and runtime). */
@@ -89,6 +91,8 @@ export interface PackArrange {
 export interface PackMake {
   /** What the editor opens with: it runs, reads the input if that is not the point, and fails the tests. */
   starter: string
+  /** Shown once the tests pass: how this language's programmers write it, in at most 20 words. */
+  idiom?: string
 }
 
 /**
@@ -132,6 +136,9 @@ export interface QuestionIn {
 
 /** <topic>/solutions/<language>.ts: make id → a solution that passes its tests. */
 export type PackSolutions = Record<string, string>
+
+/** <topic>/slips/<language>.ts: make id → slip id → the wrong program. Read only by the checker, never downloaded. */
+export type PackSlips = Record<string, Record<string, string>>
 
 /** A question as this language asks it. */
 export function questionIn(q: Question, pack: LangPack | null, fence: string): Question {
