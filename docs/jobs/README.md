@@ -1286,6 +1286,19 @@ Phase 1 (the feed) is being built on the branch of pull request 660. Not merged.
 
 ### Done (server)
 
+- **Suggestions, jobs in ⌘K and the weekly summary (2026-12-22, second pass)**:
+  `GET /api/jobs/suggest?q=` (`src/jobs/suggest.js`, open to visitors) offers
+  roles, skills, companies and cities while typing on `/jobs`
+  (`client/src/pages/jobs/JobSearch.tsx`); with `openings=5` it also gives the
+  closest openings, used by ⌘K. The lists are made from the feed's index in
+  slices and kept ten minutes, so a keystroke never scans the openings; the
+  ⌘K part reads from the newest row and stops at 200 matches (2 ms on 40,000
+  rows locally). Recent searches stay on the device. **Weekly summary**
+  (`weeklySummary` in `src/jobs/member.js`): on Monday from 9 AM in India, how
+  many openings first seen in the last seven days ask mostly for skills the
+  member knows (at least half of those named). Off until the member turns it
+  on in Skills you know; a quiet week sends nothing. Tests:
+  `tests/jobs-suggest.test.js`, `tests/jobs-member.test.js`.
 - **Telegram channel (2026-12-21, owner's ask; `src/jobs/telegram.js`,
   Admin → Jobs → Telegram)**: new openings are posted to the owner's own
   channel by the owner's own bot through Telegram's free Bot API, every 10

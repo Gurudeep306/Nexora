@@ -16,7 +16,6 @@ import { Bell, BellRing, SlidersHorizontal, X } from '@/components/icon/lucide'
 import { PageHeader, type PageTab } from '@/components/page/PageHeader'
 import { ErrorRow } from '@/components/page/ErrorRow'
 import { Illustrated } from '@/components/page/Illustrated'
-import { SearchInput } from '@/components/ui'
 import { Skeleton } from '@/components/sc/skeleton'
 import { Drawer, DrawerContent, DrawerFooter, DrawerHeader, DrawerTitle } from '@/components/sc/drawer'
 import { Segmented } from '@/components/sc/segmented'
@@ -26,6 +25,7 @@ import { useViewport } from '@/components/shell/useViewport'
 import { getShell } from '@/components/shell/shellStore'
 import { isTyping } from '@/components/shell/keys/keymap'
 import { prefetchApi, useApi } from '@/hooks/useApi'
+import { JobSearch } from './JobSearch'
 import { FilterBar } from './FilterBar'
 import { FilterRail, hoverIntent } from './FilterRail'
 import { JobRow } from './parts'
@@ -302,14 +302,12 @@ export default function JobsFeedPage() {
 
       <div className="jb-top">
         <div className="jb-find">
-          <SearchInput
-            ref={searchRef}
-            containerClassName="jb-search"
+          <JobSearch
+            inputRef={searchRef}
             value={query}
-            onChange={(e) => setQuery(e.target.value)}
-            onClear={() => setQuery('')}
-            placeholder="Search roles, companies or skills"
-            aria-label="Search openings"
+            onValue={setQuery}
+            onSkill={(id) => (setQuery(''), apply({ ...f, q: '', skills: f.skills.includes(id) ? f.skills : [...f.skills, id] }))}
+            onCity={(id) => (setQuery(''), apply({ ...f, q: '', where: f.where === 'abroad' ? 'india' : f.where, city: f.city.includes(id) ? f.city : [...f.city, id] }))}
             shortcut={phone ? undefined : '/'}
           />
           {!phone && whereSelect}

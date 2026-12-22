@@ -816,6 +816,7 @@ the model farm.
   What a member keeps (saved searches and followed companies with alerts, the
   skills they know, next steps and reminders) is `src/jobs/member.js`; seen and
   hidden openings stay on the device (`pages/jobs/device.ts`).
+  Suggestions while typing, on `/jobs` and in ⌘K, come from `src/jobs/suggest.js`.
   A statement may not join a jobs table with a core one (trackers, reports,
   hand-added rows live in core): match rows with `src/jobs/keys.js`.
   Progress and what is left: `docs/jobs/README.md` §19. Its
