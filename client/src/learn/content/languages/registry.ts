@@ -55,9 +55,10 @@ export const loadSolutions = (id: string, lang: PlLang): Promise<PackSolutions> 
   return load ? load().then((m) => m.default) : Promise.reject(new Error(`${id} has no ${lang} solutions`))
 }
 
-/** The next written stop for a reader of `lang`: along the path, then their own track. */
+/** The next written stop for a reader of `lang`: along the path, their own track, then the chapters of other tracks written for them too (pointers, for C++). */
 export const nextPlTopic = (id: string, lang: PlLang): SyllabusEntry | undefined => {
-  const walk = PL_CURRICULUM.filter((u) => !u.lang || u.lang === lang).flatMap((u) => u.topics)
+  const shared = PL_CURRICULUM.filter((u) => u.lang && u.lang !== lang).flatMap((u) => u.topics.filter((t) => t.langs?.includes(lang)))
+  const walk = [...PL_CURRICULUM.filter((u) => !u.lang || u.lang === lang).flatMap((u) => u.topics), ...shared]
   const at = walk.findIndex((t) => t.id === id)
   return walk
     .slice(at + 1)
