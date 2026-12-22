@@ -167,6 +167,7 @@ export const llFloyd: Algorithm = {
 export const algorithms = [llFloyd, …]
 ```
 
+Set `t.varsOnStage = true` to draw the variables as boxes on the stage (a dry run).
 Structures (`t.array`, `t.list`, `t.tree`, `t.graph`, `t.hash`, `t.map`
 (a key → value table: `set`, `add`, `get`, `has`, `delete`, `mark`), `t.grid`,
 `t.stack`, `t.queue`, `t.meter`, `t.print`) are snapshotted at every
