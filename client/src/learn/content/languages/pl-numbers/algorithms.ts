@@ -127,7 +127,7 @@ export const stored: Algorithm = {
       put(3, '0.29999999999999998890', 'want', 'And 0.3, written directly, is stored just below.')
       g.clear().role(2, 0, 'compare').role(3, 0, 'compare')
       t.print({ python: 'False', c: '0', cpp: '0' }[lang as string] ?? 'false')
-      t.step('compare', 'Different from the 17th digit on. So they are not equal.')
+      t.step('compare', 'Almost the same, but not the same. So they are not equal.')
     }),
 }
 

@@ -34,7 +34,7 @@ const idea: Page = {
       tests: [{ input: '', output: '7\n12\n' }],
       hints: ['You need two new lines: one to change, one to print.', 'The new value is the old one plus 5: `apples + 5`.', 'Store it back under the same name: `apples = apples + 5`.'],
     },
-    { t: 'check', ids: ['pv-idea-copy', 'pv-idea-order'] },
+    { t: 'check', ids: ['pv-idea-copy', 'pv-idea-order', 'pv-idea-later'] },
     {
       t: 'deeper',
       title: 'What the computer really keeps',
@@ -80,7 +80,7 @@ const declare: Page = {
       tests: [{ input: '', output: '2 3 1\n' }],
       hints: ['It is a swap with one more step. Which value would be lost first?', 'Save a in a new variable, `temp`.', 'Then a takes b, b takes c, and c takes temp.'],
     },
-    { t: 'check', ids: ['pv-dec-trace', 'pv-dec-equal'] },
+    { t: 'check', ids: ['pv-dec-trace', 'pv-dec-equal', 'pv-dec-first'] },
     {
       t: 'deeper',
       title: 'Swapping without temp, and variables with no value',
@@ -137,7 +137,7 @@ const types: Page = {
       tests: [{ input: '', output: '99.5\n' }],
       hints: ['Change the value first.', 'If your language names the type, a whole-number type won\'t do.', 'Look at the syntax card above for the decimal type.'],
     },
-    { t: 'check', ids: ['pv-types-kind', 'pv-types-static'] },
+    { t: 'check', ids: ['pv-types-kind', 'pv-types-static', 'pv-types-phone'] },
     {
       t: 'deeper',
       title: 'Fixed types and free types',
@@ -184,7 +184,7 @@ const constants: Page = {
       tests: [{ input: '', output: '50\n100\n350\n' }],
       hints: ['Leave the three print lines alone.', 'They all use the constant.', 'Change the value where the constant is made.'],
     },
-    { t: 'check', ids: ['pv-const-why', 'pv-const-which'] },
+    { t: 'check', ids: ['pv-const-why', 'pv-const-which', 'pv-const-error'] },
     {
       t: 'deeper',
       title: 'How deep the lock goes',
@@ -230,7 +230,7 @@ const names: Page = {
       tests: [{ input: '', output: '60\n34\n' }],
       hints: ['You already have `length` and `width`.', 'Add them first, then double: brackets decide the order.', 'Print `2 * (length + width)`.'],
     },
-    { t: 'check', ids: ['pv-names-valid', 'pv-names-best'] },
+    { t: 'check', ids: ['pv-names-valid', 'pv-names-best', 'pv-names-case'] },
     {
       t: 'deeper',
       title: 'House styles, and our sources',

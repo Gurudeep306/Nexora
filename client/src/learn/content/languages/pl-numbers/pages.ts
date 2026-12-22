@@ -34,7 +34,7 @@ const integers: Page = {
       tests: [{ input: '', output: '3153600000\n' }],
       hints: ['Change the number of days first and run it. Is the answer right?', 'The answer is more than 2.1 billion. Does it fit in the type?', 'Use the wider type from the syntax card, and make sure the sum itself is worked out in it.'],
     },
-    { t: 'check', ids: ['pn-int-size', 'pn-int-why'] },
+    { t: 'check', ids: ['pn-int-size', 'pn-int-why', 'pn-int-next'] },
     {
       t: 'deeper',
       title: 'Where the limits come from',
@@ -82,7 +82,7 @@ const division: Page = {
       tests: [{ input: '', output: '8 20\n' }],
       hints: ['How many times does 60 fit into 500?', 'That is the whole division by 60. The rest is the remainder.', 'Print both on one line, with a space between.'],
     },
-    { t: 'check', ids: ['pn-div-clock', 'pn-div-even'] },
+    { t: 'check', ids: ['pn-div-clock', 'pn-div-even', 'pn-div-range'] },
     {
       t: 'deeper',
       title: 'Negative numbers and zero',
@@ -128,7 +128,7 @@ const floats: Page = {
       tests: [{ input: '', output: '82.3\n' }],
       hints: ['Add the three marks, then divide by 3. Brackets first.', 'The full answer is 82.333…, so the digits must be limited.', 'Use the syntax card above, with 1 where it has 2.'],
     },
-    { t: 'check', ids: ['pn-fl-money', 'pn-fl-exact'] },
+    { t: 'check', ids: ['pn-fl-money', 'pn-fl-exact', 'pn-fl-near'] },
     {
       t: 'deeper',
       title: 'How a decimal is stored',
@@ -173,7 +173,7 @@ const operators: Page = {
       tests: [{ input: '', output: '290\n' }],
       hints: ['What does one order cost? 40 * 3 + 25.', 'The whole order must be doubled, not only the delivery.', 'Put brackets around the order.'],
     },
-    { t: 'check', ids: ['pn-op-trace', 'pn-op-brackets'] },
+    { t: 'check', ids: ['pn-op-trace', 'pn-op-brackets', 'pn-op-left'] },
     {
       t: 'deeper',
       title: 'When in doubt, use brackets',
@@ -228,7 +228,7 @@ const conversions: Page = {
       tests: [{ input: '', output: '75\n' }],
       hints: ['Percent means "out of 100", so multiply by 100.', 'In which order? 45 divided by 60 is less than 1.', 'Multiply by 100 first, then divide. In Python use `//` for a whole number.'],
     },
-    { t: 'check', ids: ['pn-conv-order', 'pn-conv-cut'] },
+    { t: 'check', ids: ['pn-conv-order', 'pn-conv-cut', 'pn-conv-text'] },
     {
       t: 'deeper',
       title: 'Quiet conversions, and our sources',

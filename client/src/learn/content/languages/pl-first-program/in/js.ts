@@ -10,17 +10,17 @@ edit main.js   # @write
 node main.js   # @compile,emit,load,run,output
 `,
     'pl-line-by-line': prog`
-console.log("NexoraGuru Express");   // @s1
+console.log("NexoraGuru Express");   // @start,s1
 console.log("From: Pune");   // @s2
-console.log("To: Mumbai");   // @s3
+console.log("To: Mumbai");   // @s3,end
 `,
     'pl-print-cursor': prog`
-process.stdout.write("Go");   // @a
+process.stdout.write("Go");   // @start,a
 console.log("al");   // @b,nl
 console.log("2-1");   // @c,end
 `,
     'pl-skip-comments': prog`
-console.log("Pune");   // @s1
+console.log("Pune");   // @start,s1
 // console.log("Lonavala"); @s2
 console.log("Mumbai");  // last stop @s3,note
 `,
