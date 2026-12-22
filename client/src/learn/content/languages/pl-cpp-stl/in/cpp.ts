@@ -186,6 +186,7 @@ int main() {
     if (v.find(9) != v.end()) std::cout << "found\n";
 }
 `,
+      line: 6,
       kind: 'compile',
       shows: 'main.cpp:6:11: error: ‘class std::vector<int>’ has no member named ‘find’',
       match: 'has no member named ‘find’',
@@ -215,6 +216,7 @@ int main() {
     std::cout << "\n";
 }
 `,
+      line: 7,
       kind: 'compile',
       shows: 'error: no match for ‘operator-’ (operand types are ‘std::_List_iterator<int>’ and ‘std::_List_iterator<int>’)',
       match: 'no match for ‘operator-’',
@@ -245,6 +247,7 @@ int main() {
     std::cout << std::count_if(v.begin(), v.end(), above) << "\n";
 }
 `,
+      line: 8,
       kind: 'compile',
       shows: 'main.cpp:8:41: error: ‘limit’ is not captured',
       match: '‘limit’ is not captured',
@@ -276,6 +279,7 @@ int main() {
     std::cout << v[0] << "\n";
 }
 `,
+      line: 7,
       kind: 'wrong',
       shows: '1\n',
       why: 'push_back moved the items. first still means the old block, so the 99 went into memory that was given back. Here it printed 1; it may do anything.',
@@ -336,10 +340,10 @@ int main() {
     },
   },
   makes: {
-    where: { starter: '#include <algorithm>\n#include <iostream>\n#include <vector>\n\nint main() {\n    int x;\n    std::cin >> x;\n    std::vector<int> v;\n    for (int n; std::cin >> n; ) v.push_back(n);\n\n    // your code here\n}\n' },
-    backwards: { starter: '#include <iostream>\n#include <string>\n#include <vector>\n\nint main() {\n    std::vector<std::string> words;\n    for (std::string w; std::cin >> w; ) words.push_back(w);\n\n    // your code here\n}\n' },
-    'long-words': { starter: '#include <algorithm>\n#include <iostream>\n#include <string>\n#include <vector>\n\nint main() {\n    std::vector<std::string> words;\n    for (std::string w; std::cin >> w; ) words.push_back(w);\n\n    // your code here\n}\n' },
-    'no-doubles': { starter: '#include <iostream>\n#include <iterator>\n#include <list>\n\nint main() {\n    std::list<int> xs;\n    for (int n; std::cin >> n; ) xs.push_back(n);\n\n    // your code here\n\n    for (int x : xs) std::cout << x << " ";\n    std::cout << "\\n";\n}\n' },
+    where: { starter: '#include <algorithm>\n#include <iostream>\n#include <vector>\n\nint main() {\n    int x;\n    std::cin >> x;\n    std::vector<int> v;\n    for (int n; std::cin >> n; ) v.push_back(n);\n\n    // your code here\n}\n', idiom: '`auto it` keeps the type short, and the test against `end()` comes before any use of `*it`.' },
+    backwards: { starter: '#include <iostream>\n#include <string>\n#include <vector>\n\nint main() {\n    std::vector<std::string> words;\n    for (std::string w; std::cin >> w; ) words.push_back(w);\n\n    // your code here\n}\n', idiom: 'In C++20 many would write `for (auto& w : words | std::views::reverse)`.' },
+    'long-words': { starter: '#include <algorithm>\n#include <iostream>\n#include <string>\n#include <vector>\n\nint main() {\n    std::vector<std::string> words;\n    for (std::string w; std::cin >> w; ) words.push_back(w);\n\n    // your code here\n}\n', idiom: 'The lambda takes `const std::string&`, so no word is copied just to look at its length.' },
+    'no-doubles': { starter: '#include <iostream>\n#include <iterator>\n#include <list>\n\nint main() {\n    std::list<int> xs;\n    for (int n; std::cin >> n; ) xs.push_back(n);\n\n    // your code here\n\n    for (int x : xs) std::cout << x << " ";\n    std::cout << "\\n";\n}\n', idiom: 'The library has this ready: `xs.unique();` does the same in one call.' },
   },
 }
 export default pack

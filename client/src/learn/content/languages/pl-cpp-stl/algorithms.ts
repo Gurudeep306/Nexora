@@ -48,6 +48,12 @@ export const find: Algorithm = {
       }
       paint(i)
       A.ptr('it', i)
+      t.ask({
+        q: `What does find hand back for ${x}?`,
+        answer: i < a.length ? `the place of the ${x}` : 'the place end',
+        wrong: [i < a.length ? 'the place end' : 'the place of the last item', `the number ${x}`, i < a.length ? 'true' : '-1'],
+        why: 'find always answers with a place. end is its way to say "not here".',
+      })
       if (i < a.length) {
         A.role(i, 'found')
         t.step('look', `${x} is here. find stops and hands back this place.`)
@@ -94,6 +100,7 @@ export const walk: Algorithm = {
         sum += x
         t.step('body', `*it is the item at this place: ${x}. The sum is ${sum}.`, { sum })
       })
+      t.ask({ q: 'Every item is added. Where does one more ++it go?', answer: 'To end, just after the last item', wrong: ['It stays on the last item', 'Back to begin'], why: 'end is a real place to stand on, but there is no item to read there.' })
       V.clear()
       L.clear()
       V.ptr('it', null)
@@ -141,6 +148,7 @@ export const countIf: Algorithm = {
         t.step('ask', yes ? `Yes. The count goes up to ${n}.` : `No. The count stays ${n}.`, { count: n })
       })
       A.clear()
+      t.ask({ q: 'What will count_if hand back?', answer: String(n), wrong: [String(a.length), String(a.filter((m) => m >= p).reduce((s, m) => s + m, 0)), 'the marks that passed'], why: 'It counts how often your function said yes.' })
       t.print(String(n))
       t.step('after', `${n} yes. You wrote the question, and no loop.`, { count: n })
     })
@@ -167,6 +175,7 @@ export const stale: Algorithm = {
       t.step('it', 'it is a place inside that block: the first item.')
       S.clear().object('new', 'Heap: room for 6', [10, 20, 30, x]).put('new', 3, x, 'active').ref('v', 'new')
       t.step('push', `No room for ${x}. The vector takes a bigger block, moves the items and adds ${x}.`)
+      t.ask({ q: 'v points at the new block now. Where does it point?', answer: 'Still at the old block', wrong: ['At the first item of the new block', 'At end'], why: 'Nobody told it. An iterator is only a place, and does not follow the vector.' })
       S.clear().drop('old').set('it', 'old place').role('it', 'removed')
       t.step('push', 'Then it gives the old block back. it still names a place in it: it is not valid any more.')
       S.clear().ref('it', 'new').role('it', 'active')

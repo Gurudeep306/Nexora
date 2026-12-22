@@ -6,7 +6,6 @@ const parts: Page = {
   id: 'parts',
   title: 'Three parts that fit',
   summary: 'Containers hold. Algorithms work. Iterators join the two.',
-  minutes: 9,
   blocks: [
     { t: 'viz', algo: 'pl-cpp-stl-find', caption: 'The vector holds the items. find does the looking. begin and end are all it is told.' },
     { t: 'syntax', id: 'find', title: 'One line, three parts' },
@@ -21,7 +20,7 @@ const parts: Page = {
         why: 'find only steps from place to place, and every container can do that.',
       },
     },
-    { t: 'breakit', id: 'member-find', title: 'Asking the vector', say: 'In many languages a list can search itself. Here is that habit in C++.' },
+    { t: 'breakit', id: 'member-find', title: 'Is 9 in there?', say: 'It should print found.' },
     {
       t: 'make',
       id: 'where',
@@ -31,6 +30,10 @@ const parts: Page = {
         { input: '9\n7 3 9 4 9\n', output: '2\n' },
         { input: '7\n7 3\n', output: '0\n' },
         { input: '5\n7 3 9\n', output: 'none\n' },
+      ],
+      slips: [
+        { id: 'no-check', out: ['2\n', '0\n', '3\n'], say: 'Look at the number that is not in v. find handed back end there, and you printed its position. Compare with `v.end()` first.' },
+        { id: 'one-more', out: ['3\n', '1\n', 'none\n'], say: 'Each position is one too high. The first item is at position 0, and `it - v.begin()` already gives that.' },
       ],
       hints: ['`std::find` hands back a place. Keep it: `auto it = …`.', 'If `it == v.end()`, the number is not there.', 'The position is how far the place is from the start: `it - v.begin()`.'],
     },
@@ -56,7 +59,6 @@ const iterators: Page = {
   id: 'iterators',
   title: 'An iterator is a place',
   summary: 'Step with ++, read with *, stop at end.',
-  minutes: 10,
   blocks: [
     { t: 'viz', algo: 'pl-cpp-stl-walk', caption: 'Three moves are enough for every container: compare, read, step.' },
     { t: 'syntax', id: 'loop', title: 'The loop behind range-for' },
@@ -71,7 +73,7 @@ const iterators: Page = {
         why: 'Places 1, 2 and 3 get sorted. Place 4 is where it stops, so the 2 is not touched.',
       },
     },
-    { t: 'breakit', id: 'sort-list', title: 'A sort that will not compile', say: 'find works on a list. Does sort?' },
+    { t: 'breakit', id: 'sort-list', title: 'A list in order', say: 'It should print 1 2 3.' },
     { t: 'arrange', id: 'by-hand', title: 'Walk it by hand', goal: 'Print the items of a list, each on its own line.' },
     {
       t: 'make',
@@ -82,6 +84,10 @@ const iterators: Page = {
         { input: 'red green blue\n', output: 'blue\ngreen\nred\n' },
         { input: 'one\n', output: 'one\n' },
         { input: '\n', output: '' },
+      ],
+      slips: [
+        { id: 'front', out: ['red\ngreen\nblue\n', 'one\n', ''], say: 'These are the words from first to last. `rbegin()` and `rend()` walk the other way.' },
+        { id: 'skip-first', out: ['blue\ngreen\n', '', ''], say: 'The first word is missing. A loop with `it != words.begin()` stops before it reads that one.' },
       ],
       hints: ['Every container has a second pair of places, for walking backwards.', 'They are `rbegin()` and `rend()`. `++it` then steps towards the front.', '`for (auto it = words.rbegin(); it != words.rend(); ++it)`, and print `*it`.'],
     },
@@ -114,7 +120,6 @@ const algorithms: Page = {
   id: 'algorithms',
   title: 'Bring your own question',
   summary: 'Hand an algorithm a small function, and it does the loop.',
-  minutes: 9,
   blocks: [
     { t: 'viz', algo: 'pl-cpp-stl-count', caption: 'The lambda sees one mark at a time. It knows nothing about the loop.' },
     { t: 'syntax', id: 'count-if', title: 'An algorithm and a lambda' },
@@ -129,7 +134,7 @@ const algorithms: Page = {
         why: 'The lambda took its own copy of limit, 50, on the day it was made.',
       },
     },
-    { t: 'breakit', id: 'no-capture', title: 'It cannot see limit', say: 'The square brackets are empty here.' },
+    { t: 'breakit', id: 'no-capture', title: 'Above the limit', say: 'It should count the numbers above 50.' },
     { t: 'arrange', id: 'three-lines', title: 'Sort, then ask', goal: 'Print the smallest number and how many are even: 2, then 3.' },
     {
       t: 'make',
@@ -140,6 +145,10 @@ const algorithms: Page = {
         { input: 'I like small programs\n', output: '2\n' },
         { input: 'four five\n', output: '0\n' },
         { input: 'apple mango\n', output: '2\n' },
+      ],
+      slips: [
+        { id: 'at-least', out: ['3\n', '2\n', '2\n'], say: 'Words with exactly 4 letters are counted too. More than 4 means `> 4`.' },
+        { id: 'all-words', out: ['4\n', '2\n', '2\n'], say: 'That is the number of words. The lambda has to say yes only for the long ones.' },
       ],
       hints: ['The range is `words.begin(), words.end()`.', 'The question takes one word: `[](const std::string& w) { … }`.', 'Inside: `return w.size() > 4;`. Print what count_if returns.'],
     },
@@ -164,7 +173,6 @@ const valid: Page = {
   id: 'valid',
   title: 'When a place goes stale',
   summary: 'Change the container, and old iterators may point nowhere.',
-  minutes: 11,
   blocks: [
     { t: 'viz', algo: 'pl-cpp-stl-stale', caption: 'Nothing warns you. The old iterator looks as good as before.' },
     { t: 'syntax', id: 'erase', title: 'erase hands you a fresh place' },
@@ -179,7 +187,7 @@ const valid: Page = {
         why: 'Each list item has its own box, and a box never moves. In a vector this would be a bug.',
       },
     },
-    { t: 'breakit', id: 'moved', title: 'Writing into the old block', say: 'first is a reference to v[0]. It should change v[0] to 99.' },
+    { t: 'breakit', id: 'moved', title: 'A new first item', say: 'It should print 99.' },
     { t: 'arrange', id: 'erase-odd', title: 'Remove while walking', goal: 'Remove every odd number from 1, 3, 4, 7, 8.' },
     {
       t: 'make',
@@ -190,6 +198,10 @@ const valid: Page = {
         { input: '4 4 7 7 7 4\n', output: '4 7 4 \n' },
         { input: '1 2 3\n', output: '1 2 3 \n' },
         { input: '5 5 5 5\n', output: '5 \n' },
+      ],
+      slips: [
+        { id: 'once', out: ['4 7 7 4 \n', '1 2 3 \n', '5 5 \n'], say: 'Runs of three or more are not cleaned up. After an erase, the new item at this place has to be compared too, so do not step.' },
+        { id: 'anywhere', out: ['4 7 \n', '1 2 3 \n', '5 \n'], say: 'A number may come back later. Only compare it with the one just before it, not with all of them.' },
       ],
       hints: ['Keep two places: the item you are at, and the one before it. `std::prev(it)` gives the one before.', 'Start at the second item. An empty list has none, so check that first.', 'If the two are equal, `it = xs.erase(it)`. Otherwise `++it`.'],
     },

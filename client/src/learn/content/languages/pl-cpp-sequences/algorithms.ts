@@ -19,7 +19,7 @@ export const grow: Algorithm = {
   id: 'pl-cpp-seq-grow',
   title: 'A full vector moves house',
   blurb: 'One block, and some free room at its end. When the room is used up, everything moves to a block twice as big.',
-  legend: { active: 'just added', done: 'moved here', dim: 'given back next' },
+  legend: { active: 'just added', done: 'moved', dim: 'given back next' },
   inputs: [{ name: 'n', label: 'How many push_backs', type: 'number', default: '5', min: 1, max: 9 }],
   random: () => ({ n: String(rint(3, 9)) }),
   code: {},
@@ -28,10 +28,12 @@ export const grow: Algorithm = {
     return trace((t) => {
       const block = (id: string, values: number[], cap: number) => t.array(id, values, { label: `block with room for ${cap}`, capacity: cap, index: false })
       let id = 'a'
+      let asked = false
       let cap = 1
       let moved = 0
       let A = block(id, [], cap)
       const M = t.meter('moved', 'Items moved so far', [{ label: 'pushes', value: n }])
+      M.role = 'done'
       const v: number[] = []
       const vars = () => ({ size: v.length, capacity: cap })
       t.step('start', 'size counts the items. capacity counts the places.', vars())
@@ -39,6 +41,10 @@ export const grow: Algorithm = {
         const x = (i + 1) * 10
         A.clear()
         if (v.length === cap) {
+          if (cap > 1 && !asked) {
+            asked = true
+            t.ask({ q: `The block is full. How many items move for this one push?`, answer: String(v.length), wrong: ['0', '1', String(v.length * 2)], why: 'Everything has to go to the new block before the new item can join.' })
+          }
           for (let k = 0; k < cap; k++) A.role(k, 'dim')
           cap *= 2
           id = id === 'a' ? 'b' : 'a'
@@ -70,7 +76,7 @@ export const shift: Algorithm = {
   id: 'pl-cpp-seq-shift',
   title: 'Making room in the middle',
   blurb: 'A vector has no gaps, so an insert pushes every later item one place along.',
-  legend: { active: 'moving, or new', done: 'in its new place' },
+  legend: { active: 'moving, or new', done: 'moved' },
   inputs: [
     { name: 'a', label: 'v', type: 'array', default: '10 20 30 40 50', maxLen: 6 },
     { name: 'k', label: 'Insert at', type: 'number', default: '1', min: 0, max: 6 },
@@ -83,7 +89,9 @@ export const shift: Algorithm = {
     return trace((t) => {
       const A = t.array('v', a, { label: 'v', capacity: a.length + 1 })
       const M = t.meter('m', 'Items moved', [{ label: 'all', value: a.length }])
+      M.role = 'done'
       t.step('start', `Put 99 at position ${k}. ${k === a.length ? 'That is the end.' : 'The place is taken.'}`)
+      t.ask({ q: 'How many items have to move?', answer: String(a.length - k), wrong: ['1', String(k), String(a.length)], why: 'Every item from this position to the end goes one place along.' })
       if (k < a.length) A.push(null)
       for (let i = a.length - 1; i >= k; i--) {
         A.move(i + 1, i)
@@ -126,6 +134,7 @@ export const blocks: Algorithm = {
       t.step('start', 'Three items sit in one small block.')
       put(1, 3, 40, '40 goes at the back. The block is full now.', 'back')
       put(2, 0, 50, 'No room for 50, so a new block starts. Nobody moves.', 'back')
+      t.ask({ q: 'The block has no place before the 10. What does push_front do?', answer: 'It starts a new block in front', wrong: ['It shifts every item', 'It refuses'], why: 'Blocks can be added on both sides, so nobody has to move.' })
       put(0, 3, 5, 'At the front there is no room either. A new block, filled from its end.', 'front')
       put(0, 2, 1, '1 goes before it. Still nobody has moved.', 'front')
       D.clear()
@@ -169,6 +178,7 @@ export const link: Algorithm = {
         L.clear().role(ids[at], 'active').ptr('it', ids[at])
         t.step('walk', `Follow the arrow to ${a[at]}.`)
       }
+      t.ask({ q: `How many items change their place in memory when ${x} goes in?`, answer: '0', wrong: ['1', String(a.length)], why: 'Only the arrows of the neighbours change.' })
       const n = L.add(x, at)
       if (at) L.link(ids[at - 1], n)
       L.link(n, ids[at])
@@ -203,6 +213,7 @@ export const cost: Algorithm = {
       const G = t.grid('g', rows.map(() => [null, null, null]), { label: `Items touched, with ${n} in the container`, rowLabels: rows.map((r) => r.name), colLabels: ['vector', 'deque', 'list'] })
       t.step('start', 'Four jobs. Count the items each container has to touch.')
       rows.forEach((r, i) => {
+        if (r.step === 'front') t.ask({ q: 'Next: add at the front. Who has to touch every item?', answer: 'vector', wrong: ['deque', 'list', 'nobody'], why: 'The vector has no room before its first item, so everyone shifts.' })
         G.clear()
         r.cells.forEach((v, c) => {
           G.set(i, c, v)

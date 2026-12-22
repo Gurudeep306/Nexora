@@ -217,6 +217,7 @@ int main() {
     std::cout << "items: " << v.size() << "\n";
 }
 `,
+      line: [6, 7],
       kind: 'wrong',
       shows: 'items: 0\n',
       why: 'There is room, but no item was ever made, so size is still 0. Writing to v[0] was a bug that nothing reported.',
@@ -245,6 +246,7 @@ int main() {
     std::cout << "\n";
 }
 `,
+      line: 6,
       kind: 'compile',
       shows: 'main.cpp:6:13: error: no matching function for call to ‘std::vector<int>::insert(int, int)’',
       match: 'no matching function for call to ‘std::vector<int>::insert(int, int)’',
@@ -273,6 +275,7 @@ int main() {
     std::cout << v[0] << "\n";
 }
 `,
+      line: 6,
       kind: 'compile',
       shows: 'main.cpp:6:7: error: ‘class std::vector<int>’ has no member named ‘push_front’; did you mean ‘push_back’?',
       match: 'has no member named ‘push_front’',
@@ -299,6 +302,7 @@ int main() {
     std::cout << l[1] << "\n";
 }
 `,
+      line: 6,
       kind: 'compile',
       shows: 'main.cpp:6:19: error: no match for ‘operator[]’ (operand types are ‘std::__cxx11::list<int>’ and ‘int’)',
       match: 'no match for ‘operator[]’',
@@ -327,6 +331,7 @@ int main() {
     std::cout << sum << "\n";
 }
 `,
+      line: 7,
       kind: 'runtime',
       shows: "terminate called after throwing an instance of 'std::out_of_range'\n  what():  array::at: __n (which is 3) >= _Nm (which is 3)",
       match: 'array::at: __n (which is 3) >= _Nm (which is 3)',
@@ -348,9 +353,10 @@ int main() {
   arrange: {
     rotate: {
       before: '#include <iostream>\n#include <vector>\n\nint main() {\n    std::vector<int> v = {1, 2, 3, 4};',
-      lines: ['    int last = v.{{back()|front()}};', '    v.{{pop_back()|clear()}};', '    v.insert(v.{{begin()|end()}}, last);', '    for (int x : v) std::cout << x << " ";'],
+      lines: ['    int last = v.{{back()|front()}};', '    v.insert(v.{{begin()|end()}}, last);', '    v.{{pop_back()|clear()}};', '    for (int x : v) std::cout << x << " ";'],
       after: '    std::cout << "\\n";\n}',
       out: '4 1 2 3 \n',
+      free: [[1, 2]],
     },
     'count-days': {
       before: '#include <array>\n#include <iostream>\n#include <vector>\n\nint main() {\n    std::vector<int> visits = {2, 0, 6, 2, 2, 5};',
@@ -360,11 +366,11 @@ int main() {
     },
   },
   makes: {
-    undo: { starter: '#include <iostream>\n#include <vector>\n\nint main() {\n    std::vector<int> v;\n    for (int x; std::cin >> x; ) {\n        // your code here\n    }\n    for (int x : v) std::cout << x << " ";\n    std::cout << "\\n";\n}\n' },
-    'sorted-insert': { starter: '#include <iostream>\n#include <vector>\n\nint main() {\n    int x;\n    std::cin >> x;\n    std::vector<int> v;\n    for (int n; std::cin >> n; ) v.push_back(n);\n\n    // your code here\n\n    for (int n : v) std::cout << n << " ";\n    std::cout << "\\n";\n}\n' },
-    'last-k': { starter: '#include <deque>\n#include <iostream>\n\nint main() {\n    size_t k;\n    std::cin >> k;\n    std::deque<int> d;\n\n    // your code here\n\n    for (int x : d) std::cout << x << " ";\n    std::cout << "\\n";\n}\n' },
-    pads: { starter: '#include <iostream>\n#include <iterator>\n#include <list>\n\nint main() {\n    std::list<int> xs;\n    for (int n; std::cin >> n; ) xs.push_back(n);\n\n    // your code here\n\n    for (int x : xs) std::cout << x << " ";\n    std::cout << "\\n";\n}\n' },
-    dice: { starter: '#include <array>\n#include <iostream>\n\nint main() {\n    // your code here\n}\n' },
+    undo: { starter: '#include <iostream>\n#include <vector>\n\nint main() {\n    std::vector<int> v;\n    for (int x; std::cin >> x; ) {\n        // your code here\n    }\n    for (int x : v) std::cout << x << " ";\n    std::cout << "\\n";\n}\n', idiom: 'A vector used only at its back is a stack. The library has `std::stack` for it.' },
+    'sorted-insert': { starter: '#include <iostream>\n#include <vector>\n\nint main() {\n    int x;\n    std::cin >> x;\n    std::vector<int> v;\n    for (int n; std::cin >> n; ) v.push_back(n);\n\n    // your code here\n\n    for (int n : v) std::cout << n << " ";\n    std::cout << "\\n";\n}\n', idiom: '`v.insert(std::upper_bound(v.begin(), v.end(), x), x);` finds the place by halving.' },
+    'last-k': { starter: '#include <deque>\n#include <iostream>\n\nint main() {\n    size_t k;\n    std::cin >> k;\n    std::deque<int> d;\n\n    // your code here\n\n    for (int x : d) std::cout << x << " ";\n    std::cout << "\\n";\n}\n', idiom: 'Compare `d.size()` with a `size_t`, so that no signed number meets an unsigned one.' },
+    pads: { starter: '#include <iostream>\n#include <iterator>\n#include <list>\n\nint main() {\n    std::list<int> xs;\n    for (int n; std::cin >> n; ) xs.push_back(n);\n\n    // your code here\n\n    for (int x : xs) std::cout << x << " ";\n    std::cout << "\\n";\n}\n', idiom: 'insert returns the place of the new item, so `it = xs.insert(std::next(it), 0);` is common too.' },
+    dice: { starter: '#include <array>\n#include <iostream>\n\nint main() {\n    // your code here\n}\n', idiom: '`count{}` with braces sets every counter to 0. Without them the counters would start with rubbish.' },
   },
 }
 export default pack
