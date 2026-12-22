@@ -407,7 +407,7 @@ def q2001_66():
     even = lambda w: diff(w) == 0
     partners = lambda w: [k for k in range(1, len(w)) if w[k] == "b" and even(w[1:k]) and even(w[k + 1:])]
     assert len(partners("abab")) == T(PAIR, "abab") == 2
-    assert (len(partners("ababab")), T(PAIR, "ababab")) == (2, 3)
+    assert (len(partners("ababab")), T(PAIR, "ababab")) == (3, 5)
 
 
 @proves("trick-meet")
