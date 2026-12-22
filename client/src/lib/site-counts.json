@@ -34,8 +34,8 @@
       "dm",
       "engineering"
     ],
-    "chapters": 27,
-    "lessons": 122,
+    "chapters": 35,
+    "lessons": 153,
     "scope": "written lessons on the Courses map (src/routes/courses.js serves the same)"
   },
   "judge": {
