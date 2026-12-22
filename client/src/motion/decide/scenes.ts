@@ -475,7 +475,7 @@ export function sortFrames(id: string): BoardFrame[] {
 
 export type LimitCase = 'one' | 'never' | 'once'
 export const LIMITED: Record<LimitCase, { label: string; machine: TuringMachine }> = {
-  one: { label: 'Stops at a 1', machine: { start: 's', states: ['s'], delta: { 's 0': ['s', '0', 'R'] } } },
+  one: { label: 'Reads only 0s', machine: { start: 's', states: ['s'], delta: { 's 0': ['s', '0', 'R'] } } },
   never: { label: 'Never stops', machine: { start: 's', states: ['s'], delta: { 's 0': ['s', '0', 'R'], 's 1': ['s', '1', 'R'], [`s ${BLANK}`]: ['s', BLANK, 'R'] } } },
   once: { label: 'Stops at once', machine: { start: 's', states: ['s'], delta: {} } },
 }

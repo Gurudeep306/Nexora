@@ -55,6 +55,7 @@ with it off, the solid look below draws and moves exactly as before.
 
 Finite automata have their own drawing inside the library: `client/src/motion/automata/`, guide
 [`automata.md`](automata.md). It uses the same `Figure` shell through its `draw` prop.
+The undecidability boards work the same way: `client/src/motion/decide/`, guide [`decide.md`](decide.md).
 
 ## The four ways an animation reaches the screen
 
