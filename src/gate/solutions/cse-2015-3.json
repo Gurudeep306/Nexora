@@ -1622,6 +1622,7 @@
           }
         }
       ],
+      "shortcut": "A complement costs nothing. “Contains 0011” takes $4 + 1 = 5$ states. Swap the accepting states and the count stays 5.\n\n- **Works when:** the machine is a **complete** DFA, dead state included.\n- **Fails when:** a dead state was left out. “Starts with 01” looks like 3 states, but its complement needs 4, because the dead state now accepts.",
       "animation": {
         "kind": "automaton",
         "layout": "row",

@@ -3815,6 +3815,7 @@
           }
         }
       ],
+      "shortcut": "Draw 2 rows and 3 columns: a swaps the rows, b moves one column on and wraps round. Then check your drawing: `aa` and `bbb` must bring **every** state back to itself. $2 \\cdot 3 = 6$.\n\n- **Works when:** both conditions are remainders, so nothing is ever lost and there is no dead state.\n- **Fails when:** it says “exactly two a's”. Then the a's form a path with a dead state: $3 \\cdot 3 + 1 = 10$ states.",
       "animation": {
         "kind": "automaton",
         "states": [

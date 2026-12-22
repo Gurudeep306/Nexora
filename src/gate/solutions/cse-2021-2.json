@@ -1749,6 +1749,7 @@
         "number": 256,
         "matchesKey": true
       },
+      "shortcut": "Follow any three arrows: you are always in the accepting state, and it loops on 0 and 1. So every string of length 3 or more is accepted: $2^8 = 256$. No counting.\n\n- **Works when:** **all** paths of some length $k \\le 8$ have reached an accepting state that never lets go.\n- **Fails when:** even one path is somewhere else after $k$ symbols. Then count the strings that escape and subtract them from $2^8$.",
       "animation": {
         "kind": "automaton",
         "states": [
