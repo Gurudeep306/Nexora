@@ -1,0 +1,92 @@
+{
+ "title": "Four states against two",
+ "hint": "Press Find a difference: there is none, after only four pairs.",
+ "tabs": [
+  "run"
+ ],
+ "tries": [
+  "aba",
+  "abab"
+ ],
+ "compare": {
+  "left": {
+   "name": "A ring of four",
+   "machine": {
+    "alphabet": [
+     "a",
+     "b"
+    ],
+    "start": "0",
+    "accept": [
+     "0",
+     "2"
+    ],
+    "states": [
+     {
+      "id": "0",
+      "at": [
+       0,
+       0
+      ],
+      "means": "length 0, 4, 8, …"
+     },
+     {
+      "id": "1",
+      "at": [
+       1.4,
+       0
+      ],
+      "means": "length 1, 5, 9, …"
+     },
+     {
+      "id": "2",
+      "at": [
+       1.4,
+       1.4
+      ],
+      "means": "length 2, 6, 10, …"
+     },
+     {
+      "id": "3",
+      "at": [
+       0,
+       1.4
+      ],
+      "means": "length 3, 7, 11, …"
+     }
+    ],
+    "delta": {
+     "0": {
+      "a": "1",
+      "b": "1"
+     },
+     "1": {
+      "a": "2",
+      "b": "2"
+     },
+     "2": {
+      "a": "3",
+      "b": "3"
+     },
+     "3": {
+      "a": "0",
+      "b": "0"
+     }
+    }
+   }
+  },
+  "right": {
+   "name": "A ring of two",
+   "family": {
+    "kind": "count",
+    "op": "mod",
+    "n": 2,
+    "r": 0,
+    "alphabet": [
+     "a",
+     "b"
+    ]
+   }
+  }
+ }
+}

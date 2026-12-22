@@ -37,6 +37,67 @@ A piece of length 3 has two cuts: 1 + 2 and 2 + 1. Stopping at the first cut tha
 another variable, and that variable may be the one a higher cell needs.
 :::
 
+::::example{#ex-count-cells view="row" level="easy" title="How many cells, how many cuts?" adds="counting cells and cuts" depth="quick"}
+How many cells has the table for a string of length 5? How many cuts are tried for the top cell?
+
+:::step{why="One row for each length: 5 pieces of length 1, 4 of length 2, …"}
+$5 + 4 + 3 + 2 + 1 = 15$
+:::
+
+:::step{why="The whole string can be cut after 1, 2, 3 or 4 symbols."}
+4 cuts.
+:::
+
+:::answer
+15 cells and 4 cuts. In general $n(n+1)/2$ cells and $n - 1$ cuts at the top.
+:::
+
+:::machine{#mv-count-cells spec="toc-06-ex-count-cells" depth="quick"}
+:::
+::::
+
+::::example{#ex-other-pieces view="row" level="medium" title="The table answers more questions" adds="reading the answer for every piece" depth="quick"}
+`S → AB |⁠ AX`, `X → SB`, `A → a`, `B → b`, string `aabb`. The table is filled. Which **pieces** of the string are in the language too?
+
+:::step{why="Every cell belongs to one piece."}
+A piece is in the language when S is in its cell.
+:::
+
+:::step{why="Look for S."}
+In the cell of `ab` in the middle, and at the top.
+:::
+
+:::answer
+`ab` and `aabb`. One table answers the question for all 10 pieces.
+:::
+
+:::machine{#mv-other-pieces spec="toc-06-ex-other-pieces" depth="quick"}
+:::
+::::
+
+::::example{#ex-not-start view="row" level="gate" title="The top cell is full, and still no" adds="a full top cell without S" depth="quick"}
+`S → AB`, `A → BA |⁠ a`, `B → b`. Is `bba` generated?
+
+:::step{why="Bottom row."}
+B, B, A
+:::
+
+:::step{why="Length 2."}
+`bb`: nothing. `ba`: A by `A → BA`.
+:::
+
+:::step{why="Top cell: cut b·ba."}
+B and A give **A**.
+:::
+
+:::answer
+**No.** The top cell holds A, not S. Only the start symbol counts there.
+:::
+
+:::machine{#mv-not-start spec="toc-06-ex-not-start" depth="quick"}
+:::
+::::
+
 ## Fill the table
 
 **Spot it:** a grammar in CNF, a string, and “which variables are in this cell?”
@@ -77,6 +138,75 @@ Look at the bottom rows first. If a piece has no variable, **skip** every cut th
 - **Fails when:** you call the longer cell empty too. In the example `bc` is empty, but `ab` with `c` still makes `abc`.
 - **Example:** for `abc` above, `bc` is empty, so the cut a·bc needs no work. Only ab·c is left.
 :::
+
+::::example{#ex-two-in-one view="row" level="easy" title="Two variables in one cell" adds="cells with more than one variable" depth="quick"}
+`S → AB |⁠ a`, `A → a`, `B → AS |⁠ b`. What is in the table for `aa`?
+
+:::step{why="Both S and A write an a."}
+Bottom cells: {S, A} and {S, A}.
+:::
+
+:::step{why="Try **every** pair, left from the first cell, right from the second."}
+SS, SA, AS, AA. Only AS is a right side.
+:::
+
+:::answer
+Top cell: {B}. So `aa` is not generated, but `B` could use it in a longer string.
+:::
+
+:::machine{#mv-two-in-one spec="toc-06-ex-two-in-one" depth="quick"}
+:::
+::::
+
+::::example{#ex-try view="row" level="medium" title="Fill it yourself" adds="a table to fill yourself" depth="quick"}
+`S → AB |⁠ SS`, `A → a`, `B → SB |⁠ b`. Fill the table for `aabb`.
+
+:::machine{#mv-try spec="toc-06-ex-try" depth="quick"}
+:::
+
+:::step{why="Bottom row."}
+A, A, B, B
+:::
+
+:::step{why="Length 2."}
+`aa`: nothing. `ab`: S. `bb`: nothing.
+:::
+
+:::step{why="Length 3."}
+`aab`: nothing. `abb`: S·b gives B.
+:::
+
+:::step{why="Top: a·abb."}
+A and B give S.
+:::
+
+:::answer
+S is at the top: `aabb` is generated.
+:::
+::::
+
+::::example{#ex-two-cuts view="row" level="gate" title="The same variable by two cuts" adds="what the table says about ambiguity" depth="quick"}
+`S → SS |⁠ a`. What does the table for `aaa` say about ambiguity?
+
+:::step{why="Length 2."}
+S by a·a, in both cells.
+:::
+
+:::step{why="Top cell, cut a·aa."}
+S and S give S.
+:::
+
+:::step{why="Top cell, cut aa·a."}
+S and S give S again.
+:::
+
+:::answer
+S comes from **two cuts**, so `aaa` has two parse trees. The cell itself shows S only once.
+:::
+
+:::machine{#mv-two-cuts spec="toc-06-ex-two-cuts" depth="quick"}
+:::
+::::
 
 :::practice{id="nx-toc-06-04-q01" view="row" title="Which variable makes abb?" depth="quick"}
 :::

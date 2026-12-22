@@ -8,6 +8,7 @@ sys.path.insert(0, os.path.dirname(__file__))
 from _lib06 import (Grammar, ambiguous_within, equivalent, grammar, height, is_cnf, is_infinite, language, leftmost, remove_epsilon, remove_unit, remove_useless,
                     same_as, steps_of, to_cnf, trees, value, words)
 from _tricks import finish, proves
+import ch06_examples  # noqa: F401  (proves the folded examples)
 from toclib import ROOT, smallest
 
 AB, ABC = "ab", "abc"

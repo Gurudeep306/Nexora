@@ -80,6 +80,59 @@ If a block of symbols brings **every** state back to itself, strike it out of th
 - **Example:** in the even or odd machine `0` and `11` do nothing, so `11010` becomes `1`: odd.
 :::
 
+::::example{#ex-run-empty view="row" level="easy" title="It accepts nothing but ε" adds="a start state can accept once and never again" depth="quick"}
+Which of the strings ε, `0` and `10` does this machine accept?
+
+:::machine{#fig-only-empty spec="toc-02-ex-only-empty" depth="quick"}
+:::
+
+:::step{why="With ε nothing is read, so you stop where you start."}
+ε ends in S, which has a double ring.
+:::
+
+:::step{why="Look at the arrows into S. There are none."}
+The first symbol leaves S, and no arrow comes back.
+:::
+
+:::answer
+Only **ε**. The language is $\{\varepsilon\}$, which is not the empty language.
+:::
+::::
+
+::::example{#ex-run-from view="row" level="medium" title="Start from another state" adds="a run can begin at any state, not only at the start" depth="quick"}
+The states are the remainders mod 3 of a binary number. Find $\hat\delta(2, 101)$.
+
+:::step{why="Follow the arrows out of 2, not out of the start."}
+2 →(1) 2 →(0) 1 →(1) 0
+:::
+
+:::answer
+$\hat\delta(2, 101) = 0$. The same string from the start ends in 2, because 101 is five.
+:::
+
+:::machine{#fig-from-two spec="toc-02-ex-from-two" depth="quick"}
+:::
+::::
+
+::::example{#ex-run-block view="row" level="gate" title="A string of 202 symbols" adds="a repeated block becomes one big arrow" depth="quick"}
+Where does this machine stop on $(ab)^{101}$?
+
+:::machine{#fig-big-arrow spec="toc-02-ex-big-arrow" depth="quick"}
+:::
+
+:::step{why="Run the block once from the start, then from where it lands."}
+On `ab`: q0 goes to **q2**, and q2 goes back to **q0**.
+:::
+
+:::step{why="Two blocks bring you home, so only odd or even matters."}
+101 is odd, so the string acts like one block.
+:::
+
+:::answer
+In **q2**: accepted. $(ab)^{100}$ would stop in q0 and be rejected.
+:::
+::::
+
 :::pyq{id="it-2006-cs-3" view="row" title="Three strings, one machine" tests="ex-run" depth="quick"}
 :::
 :::practice{id="nx-toc-02-01-q01" view="row" title="Four strings on a ring" depth="quick"}
