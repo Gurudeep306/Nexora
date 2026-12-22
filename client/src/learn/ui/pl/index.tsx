@@ -48,7 +48,7 @@ export default function PlBlockView({ b, render }: { b: PlBlock; render: (b: Blo
           {(lab, pack) => (
             <Beat title={b.title} kind="lab">
               <div className="plb-card">
-                <InkLabBlock key={pack.lang} code={{ [pack.lang]: lab.code }} out={{ [pack.lang]: lab.out }} stdin={b.stdin} ask={{ ...b.ask, ...lab.ask }} />
+                <InkLabBlock key={pack.lang} code={{ [pack.lang]: lab.code.trimEnd() }} out={{ [pack.lang]: lab.out }} stdin={b.stdin} ask={{ ...b.ask, ...lab.ask }} />
               </div>
             </Beat>
           )}

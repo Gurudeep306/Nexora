@@ -96,8 +96,20 @@ export interface Link {
   traffic?: 1 | 2 | 3
   /** UML ends (class diagrams): a hollow triangle at `to` (extends, implements) in place of the arrowhead, a hollow diamond at `from` (the whole that has the part). */
   ends?: { head?: 'triangle'; tail?: 'diamond' }
-  /** Curve the line by this many pixels (negative: to the left of its direction), kept while it clears the blocks. A loop's ring sets it. */
-  bow?: number
+  /** One smooth curve between two named places on the blocks (a loop's ring sets it). */
+  arc?: Arc
+}
+
+/**
+ * Where a curve leaves and lands, as fractions of each block's box ([1, 0.5]
+ * is the middle of its right side), and how it turns: 'h' sets off sideways
+ * and lands vertically, 'v' the other way round, a number bulges that many
+ * pixels to the right (negative: left; 0: straight).
+ */
+export interface Arc {
+  from: [number, number]
+  to: [number, number]
+  turn: 'h' | 'v' | number
 }
 
 /** A named variable (head, prev, i, lo, mid…) shown as a tag on the block it points at. */
