@@ -3,29 +3,29 @@
   "version": 2,
   "solutions": {
     "cse-2020-ga-1": {
-      "approach": "Pair each blank with the time expression after it: a future target (\"___ six months\") and a period that runs up to now (\"___ the last three weeks\"). Pick the preposition pair the examiners accepted.",
+      "approach": "Look at the time phrase after each blank: the first is a limit for reaching a goal, the second is a length of time that runs up to now.",
       "concepts": [
         "Prepositions of time",
         "for vs since"
       ],
       "steps": [
         {
-          "title": "First blank",
-          "body": "The first blank introduces a length of time: \"speaking English **for** / **within** six months\". \"During six months\" sounds wrong here."
+          "title": "First blank: a time limit",
+          "body": "Raman is confident of *being able to* speak English before six months are over. A limit of this kind takes **within**: \"within six months\". *During six months* does not work, because *during* needs a named period (during the summer)."
         },
         {
-          "title": "Second blank",
-          "body": "The second blank sits in a present perfect continuous clause (\"has been practising\"). Strictly, a **period** like \"the last three weeks\" takes *for*, and *since* takes a starting point. GATE's accepted key, however, is **(B) for, since**."
+          "title": "Second blank: a length of time",
+          "body": "\"He **has been practising** … the last three weeks\" is present perfect continuous. With a length of time it takes **for**; *since* needs a starting point (since Monday, since 2019)."
         },
         {
-          "title": "Conclusion",
-          "body": "Take the accepted key: **for, since**. Of the other pairs, *within, for* (D) also reads naturally, which is why this record is flagged for review."
+          "title": "Combine",
+          "body": "\"Raman is confident of speaking English **within** six months as he has been practising regularly **for** the last three weeks.\" This is option (D)."
         }
       ],
       "answer": {
-        "value": "for, since",
+        "value": "within, for — option **(D)**",
         "choice": [
-          "B"
+          "D"
         ],
         "matchesKey": true
       },
@@ -33,28 +33,28 @@
         {
           "option": "A",
           "correct": false,
-          "reason": "\"During six months\" does not fit the sense of a goal to be reached by a time."
+          "reason": "*for* is right in the second blank, but \"during six months\" is not used for a time limit."
         },
         {
           "option": "B",
-          "correct": true,
-          "reason": "The accepted key: \"for six months\" with \"since\" for the practice period."
+          "correct": false,
+          "reason": "\"The last three weeks\" is a length of time, not a starting point, so *since* is wrong."
         },
         {
           "option": "C",
           "correct": false,
-          "reason": "\"In the last three weeks\" points to separate events, not to practice that is still going on, so it fits the continuous tense poorly."
+          "reason": "\"For six months\" would mean he will speak English for only that long, and *in* is weaker than *for* with \"has been practising\"."
         },
         {
           "option": "D",
-          "correct": false,
-          "reason": "Reads naturally (\"within six months … for the last three weeks\"), but it is not the accepted key."
+          "correct": true,
+          "reason": "*within* + a time limit, *for* + a length of time. Correct (official key)."
         }
       ],
       "pitfalls": [
-        "Textbook usage is *for* + a period and *since* + a point in time. This item is debated, so keep the accepted key in mind but don't over-learn from it."
+        "*for* + a length of time (three weeks); *since* + a starting point (1 June)."
       ],
-      "verification": "Checked each pair against present-perfect-continuous usage and compared with the stored (commonly accepted) key B."
+      "verification": "Reading the full sentence with each pair: only \"within … for\" is correct in both places."
     },
     "cse-2020-ga-2": {
       "approach": "The word \"but\" signals a contrast with \"excellent\", so the blank needs a clearly negative phrase.",

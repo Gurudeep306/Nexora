@@ -10,12 +10,16 @@
       "given": "| Event | Probability |\n|---|---|\n| $P(A)$ rain today | 0.5 |\n| $P(B)$ rain tomorrow | 0.6 |\n| $P(A\\cup B)$ | 0.7 |",
       "steps": [
         {
+          "title": "Name the events",
+          "body": "Let $A$ be rain today and $B$ rain tomorrow. Given: $P(A) = 0.5$, $P(B) = 0.6$ and $P(A \\cup B) = 0.7$. We want $P(A \\cap B)$."
+        },
+        {
           "title": "Addition rule",
-          "body": "$$P(A\\cup B)=P(A)+P(B)-P(A\\cap B)$$"
+          "body": "$P(A) + P(B)$ counts the case \"both days\" twice, so $$P(A \\cup B) = P(A) + P(B) - P(A \\cap B)$$"
         },
         {
           "title": "Solve",
-          "body": "$$P(A\\cap B)=0.5+0.6-0.7=1.1-0.7=0.4$$"
+          "body": "$$P(A \\cap B) = 0.5 + 0.6 - 0.7 = 0.4$$ Do not multiply $0.5 \\times 0.6 = 0.3$: nothing says the two days are independent."
         }
       ],
       "answer": {
@@ -3221,12 +3225,16 @@
       "given": "| Item | Value |\n|---|---|\n| Buckets | $n$, each with probability $1/n$ |\n| Insertions | $K$ distinct keys, independent |",
       "steps": [
         {
-          "title": "One insertion",
-          "body": "$P(\\text{key avoids bucket 1}) = 1-\\frac1n = \\frac{n-1}{n}$."
+          "title": "One key",
+          "body": "A key goes to bucket 1 with probability $\\frac{1}{n}$, so it goes somewhere else with probability $1 - \\frac{1}{n} = \\frac{n-1}{n}$."
         },
         {
-          "title": "All K insertions",
-          "body": "$$P = \\left(\\frac{n-1}{n}\\right)^K$$"
+          "title": "All K keys",
+          "body": "With chaining a bucket never becomes full, so every key hashes independently of the others. Bucket 1 is empty only if all $K$ keys miss it, and the probabilities multiply: $$P = \\left(\\frac{n-1}{n}\\right)^K$$"
+        },
+        {
+          "title": "Check",
+          "body": "With $n = 1$ and $K \\ge 1$ the formula gives $0$: the only bucket cannot stay empty."
         }
       ],
       "answer": {

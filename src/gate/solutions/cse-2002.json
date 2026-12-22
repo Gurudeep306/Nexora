@@ -1265,12 +1265,16 @@
       ],
       "steps": [
         {
-          "title": "Count pairs",
-          "body": "Max edges $=\\binom{n}{2}=\\frac{n(n-1)}{2}$, attained by $K_n$."
+          "title": "What an edge is",
+          "body": "Without self loops an edge joins two **different** nodes. In an undirected graph the pair $\\{u, v\\}$ is the same as $\\{v, u\\}$."
+        },
+        {
+          "title": "Count the pairs",
+          "body": "Choose $2$ nodes out of $n$: $$\\binom{n}{2} = \\frac{n(n-1)}{2}$$ This is option (B)."
         },
         {
           "title": "Check",
-          "body": "$n=3$: the triangle has 3 edges $=\\frac{3\\cdot2}{2}$ ✓."
+          "body": "$n = 3$ gives a triangle with $3$ edges, and $\\frac{3 \\times 2}{2} = 3$ ✓. The question assumes at most one edge between two nodes."
         }
       ],
       "answer": {
@@ -1851,12 +1855,16 @@
       ],
       "steps": [
         {
-          "title": "Formula",
-          "body": "$\\text{addr}(a[i][j]) = 0 + (i\\cdot 100 + j)\\cdot 1$ (char = 1 byte)."
+          "title": "Skip the full rows",
+          "body": "C stores a 2-D array row by row and counts from $0$. Before row $40$ there are $40$ full rows of $100$ elements: $40 \\times 100 = 4000$."
         },
         {
-          "title": "Substitute",
-          "body": "$40\\cdot 100 + 50 = 4000 + 50 = 4050$."
+          "title": "Skip inside the row",
+          "body": "Before column $50$ there are $50$ elements."
+        },
+        {
+          "title": "Address",
+          "body": "A `char` takes $1$ byte and the array starts at $0$: $0 + (4000 + 50) \\times 1 = 4050$, option (B)."
         }
       ],
       "answer": {
@@ -2233,12 +2241,16 @@
       ],
       "steps": [
         {
-          "title": "Bad outcomes",
-          "body": "HHHH and TTTT: $2$ of $2^4 = 16$ outcomes."
+          "title": "Use the complement",
+          "body": "\"At least one head and at least one tail\" fails only when all four coins agree."
         },
         {
-          "title": "Probability",
-          "body": "$1 - \\dfrac{2}{16} = \\dfrac{14}{16} = \\dfrac{7}{8}$."
+          "title": "Count the failures",
+          "body": "There are $2^4 = 16$ equally likely outcomes. Only HHHH and TTTT fail, so $P(\\text{fail}) = \\frac{2}{16} = \\frac{1}{8}$."
+        },
+        {
+          "title": "Subtract",
+          "body": "$1 - \\frac{1}{8} = \\frac{7}{8}$, option (C)."
         }
       ],
       "answer": {
@@ -3444,8 +3456,7 @@
       ],
       "answer": {
         "value": "None — the 8 KB array fits exactly in the 8 KB cache (blocks 0–511 map to distinct lines); $A[1..3]$ share $A[0]$’s block, so they do not conflict",
-        "matchesKey": false,
-        "keyNote": "The stored key (\"Base address + 4 * 2048 = 8192 bytes = 2 pages of 4 KB each\") does not name any conflicting element and talks about pages, which are irrelevant to cache mapping. The first element that would map to line 0 from a different block is at byte 8192, i.e. $A[2048]$, outside the array; so no element of the array conflicts with $A[0]$."
+        "matchesKey": true
       },
       "pitfalls": [
         "Calling $A[1..3]$ conflicts — same block means same tag, so they hit together.",

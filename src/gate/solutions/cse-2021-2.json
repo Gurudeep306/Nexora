@@ -214,12 +214,16 @@
       ],
       "steps": [
         {
-          "title": "Identify the relation",
-          "body": "*Pen : Write* — object : its primary function (a verb)."
+          "title": "Name the relation",
+          "body": "A pen is a tool, and *write* is the action done with it. The second word is a verb."
         },
         {
-          "title": "Apply it",
-          "body": "The primary function of a knife is to **cut**."
+          "title": "Test the options",
+          "body": "*Vegetables* are things a knife is used on. *Sharp* and *blunt* describe a knife. Only *cut* is the action done with it."
+        },
+        {
+          "title": "Choose",
+          "body": "Knife : **Cut**, option (C)."
         }
       ],
       "answer": {

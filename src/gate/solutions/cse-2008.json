@@ -3638,12 +3638,16 @@
       "given": "| Quantity | Value |\n|---|---|\n| Line rate $M$ | 10 Mbps |\n| Token rate $\\rho$ | 2 Mbps |\n| Bucket capacity $C$ | 16 Mb |",
       "steps": [
         {
-          "title": "Balance tokens",
-          "body": "$C+\\rho t = M t \\Rightarrow 16+2t=10t$."
+          "title": "What the bucket gives in t seconds",
+          "body": "The bucket starts with $16$ megabits of tokens and gains $2$ megabits every second. In $t$ seconds it can pay for $16 + 2t$ megabits."
         },
         {
-          "title": "Solve",
-          "body": "$8t=16 \\Rightarrow t=2$ seconds."
+          "title": "What sending at full speed needs",
+          "body": "At $10$ Mbps the computer sends $10t$ megabits in $t$ seconds."
+        },
+        {
+          "title": "Find when the tokens run out",
+          "body": "$$16 + 2t = 10t \\Rightarrow 8t = 16 \\Rightarrow t = 2 \\text{ seconds}$$ This is option (B)."
         }
       ],
       "answer": {
@@ -5031,11 +5035,15 @@
       "steps": [
         {
           "title": "Read the definition",
-          "body": "$X[i,j]$ is TRUE iff some subset of $\\{a_1,\\ldots,a_i\\}$ sums to $j$."
+          "body": "$X[i,j]$ is TRUE when some subset of the **first $i$** elements has sum exactly $j$."
         },
         {
-          "title": "Plug in",
-          "body": "Whole set: $i=n$; target: $j=W$. So $X[n,W]$ — option (C)."
+          "title": "Read the question",
+          "body": "We may use any of the $n$ elements, so $i = n$. The sum must be $W$, so $j = W$."
+        },
+        {
+          "title": "Answer",
+          "body": "The entry is $X[n, W]$, option (C). $X[1,W]$ would allow only the first element, and $X[n,0]$ is always TRUE (the empty subset)."
         }
       ],
       "answer": {

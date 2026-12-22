@@ -970,12 +970,16 @@
       ],
       "steps": [
         {
-          "title": "Weighted average",
-          "body": "$X = (1 - p)M + pD$."
+          "title": "Two kinds of access",
+          "body": "Let $p$ be the page fault rate. A fraction $p$ of the accesses takes $D$ units. The other fraction $1 - p$ takes $M$ units."
+        },
+        {
+          "title": "Write the average",
+          "body": "$$X = (1 - p)M + pD = M + p(D - M)$$"
         },
         {
           "title": "Solve for p",
-          "body": "$X = M + p(D - M) \\Rightarrow p = \\dfrac{X - M}{D - M}$."
+          "body": "$$X - M = p(D - M) \\Rightarrow p = \\frac{X - M}{D - M}$$ This is option (B). Check: $X = M$ gives $p = 0$ and $X = D$ gives $p = 1$, as it should."
         }
       ],
       "answer": {

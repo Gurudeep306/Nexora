@@ -3903,11 +3903,15 @@
       "steps": [
         {
           "title": "Factorise",
-          "body": "$2014=2\\times1007=2\\times19\\times53$ (19 and 53 are prime)."
+          "body": "$2014 = 2 \\times 1007$ and $1007 = 19 \\times 53$. So $2014 = 2^1 \\times 19^1 \\times 53^1$; all three are prime."
         },
         {
-          "title": "Count divisors",
-          "body": "$(1+1)(1+1)(1+1)=8$: $1,2,19,38,53,106,1007,2014$."
+          "title": "Build a divisor",
+          "body": "A divisor takes each prime $0$ or $1$ times, which is $2$ choices for each prime."
+        },
+        {
+          "title": "Count",
+          "body": "$2 \\times 2 \\times 2 = 8$. They are $1, 2, 19, 38, 53, 106, 1007, 2014$."
         }
       ],
       "answer": {

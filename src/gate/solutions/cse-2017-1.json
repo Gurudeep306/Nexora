@@ -203,11 +203,15 @@
       "steps": [
         {
           "title": "One digit",
-          "body": "Allowed digits: $\\{1, 2, 3, 4, 6, 7, 8\\}$ — 7 out of 10, probability $0.7$."
+          "body": "Of the ten digits, $0$, $5$ and $9$ are not allowed. The other $7$ are, so one digit is fine with probability $\\frac{7}{10} = 0.7$."
         },
         {
           "title": "k digits",
-          "body": "Independent positions multiply: $P = 0.7^k$."
+          "body": "Each position is chosen independently, so multiply $k$ times: $0.7^k$, option (C)."
+        },
+        {
+          "title": "About the first digit",
+          "body": "If a $k$-digit number may not start with $0$, the first factor would be $\\frac{7}{9}$. No option has that form, so every digit is taken as free to be $0$–$9$."
         }
       ],
       "answer": {
@@ -1464,12 +1468,16 @@
       ],
       "steps": [
         {
-          "title": "Edges",
-          "body": "$|E| = n-1 = 10-1 = 9$."
+          "title": "Number of edges",
+          "body": "A tree is connected and has no cycle, so it has exactly one edge fewer than vertices: $|E| = 10 - 1 = 9$."
         },
         {
-          "title": "Degree sum",
-          "body": "$\\sum \\deg(v) = 2|E| = 2\\times 9 = 18$."
+          "title": "What a degree sum counts",
+          "body": "Every edge touches two vertices, so it adds $1$ to the degree of each. The sum of all degrees is therefore $2|E|$ (the handshake lemma)."
+        },
+        {
+          "title": "Compute",
+          "body": "$\\sum \\deg(v) = 2 \\times 9 = 18$. The shape of the tree does not matter."
         }
       ],
       "answer": {

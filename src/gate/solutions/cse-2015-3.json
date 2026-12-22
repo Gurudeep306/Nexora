@@ -10,12 +10,16 @@
       ],
       "steps": [
         {
-          "title": "Find the rule",
-          "body": "R→U, O→R, A→D, D→G: every letter moves **+3** places in the alphabet."
+          "title": "Compare the letters",
+          "body": "R → U, O → R, A → D, D → G. Every letter moves $3$ places forward."
         },
         {
-          "title": "Apply it to SWAN",
-          "body": "S+3 = V, W+3 = Z, A+3 = D, N+3 = Q, so SWAN → **VZDQ**."
+          "title": "Apply the same shift",
+          "body": "S → V, W → Z, A → D, N → Q."
+        },
+        {
+          "title": "Answer",
+          "body": "SWAN becomes **VZDQ**, option (B)."
         }
       ],
       "answer": {
@@ -213,12 +217,16 @@
       ],
       "steps": [
         {
-          "title": "Slope",
-          "body": "$$m=\\frac{39-29}{3-(-2)}=\\frac{10}{5}=2$$"
+          "title": "Find the slope",
+          "body": "A linear function changes by the same amount for every unit of $x$: $$m = \\frac{39 - 29}{3 - (-2)} = \\frac{10}{5} = 2$$"
         },
         {
-          "title": "Extend to x = 5",
-          "body": "$$f(5)=f(3)+m(5-3)=39+2\\times 2=43$$"
+          "title": "Move from x = 3 to x = 5",
+          "body": "That is $2$ units, so $f$ grows by $2 \\times 2 = 4$: $$f(5) = 39 + 4 = 43$$"
+        },
+        {
+          "title": "Check with the equation of the line",
+          "body": "$f(x) = 2x + 33$ gives $f(-2) = 29$, $f(3) = 39$ and $f(5) = 43$, option (C)."
         }
       ],
       "answer": {
@@ -1555,12 +1563,16 @@
       ],
       "steps": [
         {
-          "title": "Apply the formula",
-          "body": "$\\alpha = \\dfrac{n}{m} = \\dfrac{2000}{25} = 80$."
+          "title": "Definition",
+          "body": "The load factor is the average number of elements per slot: $\\alpha = \\frac{n}{m}$, with $n$ elements and $m$ slots."
         },
         {
-          "title": "Interpretation",
-          "body": "With chaining, each slot holds 80 elements on average."
+          "title": "Compute",
+          "body": "$$\\alpha = \\frac{2000}{25} = 80$$"
+        },
+        {
+          "title": "What it tells you",
+          "body": "Since $\\alpha > 1$, the table must use chaining: each slot holds a list of $80$ elements on average."
         }
       ],
       "answer": {
@@ -2365,12 +2377,20 @@
       ],
       "steps": [
         {
-          "title": "Derivation",
-          "body": "Nodes $n = n_0 + n_1 + n_2$; edges $n - 1 = n_1 + 2n_2$. Subtracting: $n_0 = n_2 + 1$."
+          "title": "Name the node types",
+          "body": "Let $n_0$, $n_1$, $n_2$ be the numbers of nodes with $0$, $1$ and $2$ children. The total is $n = n_0 + n_1 + n_2$."
+        },
+        {
+          "title": "Count the edges in two ways",
+          "body": "Every node except the root has one edge to its parent: $n - 1$ edges. Every node also has one edge to each child: $n_1 + 2n_2$ edges."
+        },
+        {
+          "title": "Put them together",
+          "body": "$$n_0 + n_1 + n_2 - 1 = n_1 + 2n_2 \\Rightarrow n_0 = n_2 + 1$$"
         },
         {
           "title": "Apply",
-          "body": "$n_2 = 200 - 1 = 199$."
+          "body": "$200 = n_2 + 1$, so $n_2 = 199$."
         }
       ],
       "answer": {

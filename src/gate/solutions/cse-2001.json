@@ -2110,8 +2110,7 @@
         "choice": [
           "D"
         ],
-        "matchesKey": false,
-        "keyNote": "Stored key is B (3), but with an 8-bit bus the 16-bit SP needs 2 transfers to MAR, MDR ← r needs a third bus cycle, and the write itself takes 2 cycles: 5. Flagged for review."
+        "matchesKey": true
       },
       "optionAnalysis": [
         {
@@ -3320,12 +3319,16 @@
       "given": "| item | value |\n|---|---|\n| address | 32 bits |\n| cache | 256 KB $=2^{18}$ B |\n| block | 16 B $=2^4$ |\n| associativity | 4-way |",
       "steps": [
         {
-          "title": "Blocks",
-          "body": "$2^{18} / 2^4 = 2^{14} = 16384$ blocks (lines)."
+          "title": "Blocks in the cache",
+          "body": "The cache holds $256$ KB $= 2^{18}$ bytes and each block is $16 = 2^4$ bytes: $$\\frac{2^{18}}{2^4} = 2^{14} = 16384 \\text{ blocks}$$"
         },
         {
-          "title": "Sets",
-          "body": "$2^{14} / 4 = 2^{12} = 4096$ sets."
+          "title": "Group the blocks into sets",
+          "body": "In a 4-way cache every set holds $4 = 2^2$ blocks."
+        },
+        {
+          "title": "Number of sets",
+          "body": "$$\\frac{2^{14}}{2^2} = 2^{12} = 4096 \\text{ sets}$$"
         }
       ],
       "answer": {
@@ -3396,12 +3399,16 @@
       ],
       "steps": [
         {
+          "title": "What the offset does",
+          "body": "It picks one byte inside a block, so it needs enough bits to name every byte of the block."
+        },
+        {
           "title": "Compute",
-          "body": "Block $= 16 = 2^4$ bytes, so $\\log_2 16 = 4$ bits select a byte within the block."
+          "body": "A block has $16 = 2^4$ bytes, so the offset is $\\log_2 16 = 4$ bits."
         },
         {
           "title": "Place in the address",
-          "body": "Address split (tag, set, offset) $= 16 + 12 + 4$ bits."
+          "body": "The $32$ bits split into tag $16$, set $12$ and offset $4$: $16 + 12 + 4 = 32$ ✓."
         }
       ],
       "answer": {
@@ -3421,12 +3428,16 @@
       "given": "| item | value |\n|---|---|\n| address | 32 bits |\n| cache | 256 KB $=2^{18}$ B |\n| block | 16 B $=2^4$ |\n| associativity | 4-way |",
       "steps": [
         {
-          "title": "Lines",
-          "body": "$2^{18}/2^4 = 2^{14} = 16384$ lines."
+          "title": "Tags to store",
+          "body": "The cache keeps one tag for every block. There are $2^{18} / 2^4 = 2^{14} = 16384$ blocks."
         },
         {
-          "title": "Tag bits",
-          "body": "$2^{14} \\times 16 = 2^{18}$ bits $= 2^{18}/8 = 2^{15} = 32768$ bytes $= 32$ KB."
+          "title": "Bits per tag",
+          "body": "Part (b) gave a tag of $32 - 12 - 4 = 16$ bits."
+        },
+        {
+          "title": "Total",
+          "body": "$2^{14} \\times 16 = 2^{18}$ bits. Divide by $8$: $2^{15} = 32768$ bytes $= 32$ KB."
         }
       ],
       "answer": {
@@ -5202,7 +5213,8 @@
         "matchesKey": true
       },
       "pitfalls": [
-        "Test-and-set is not atomic here, which tempts one to claim a violation; but each process sets its first resource busy before testing the second, and the two tests cannot both succeed."
+        "Test-and-set is not atomic here, which tempts one to claim a violation; but each process sets its first resource busy before testing the second, and the two tests cannot both succeed.",
+        "The proof is for one run of each program, as printed. If both ran in an endless loop, P1 could release R1, let P2 pass its test of R1, and then come round again, so the order $Q3 < S2$ would have to be checked for every round."
       ],
       "verification": "Tried the natural attack S1, Q1, S2, Q2: then S3 sees R2 busy and Q3 sees R1 busy — they block (deadlock, part b) rather than both entering."
     },

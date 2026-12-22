@@ -350,58 +350,63 @@
       "verification": "D is the only option that adds no information beyond the passage."
     },
     "cse-2016-1-ga-8": {
-      "approach": "Chain the \"always beats\" relations to rank the players; then check whether each conclusion is supported or overreaches.",
+      "approach": "Write down only what each statement guarantees. \"Can be logically inferred\" is strict: a conclusion that needs an extra assumption (for example, that beating is transitive) does not count.",
       "concepts": [
         "Logical deduction",
         "Ordering"
       ],
       "steps": [
         {
-          "title": "Chain",
-          "body": "I: P > Q (always); IV: Q > R (always); II: R > S (always). So the strength order is $P > Q > R > S$, with III adding that P beats S most of the time."
+          "title": "List the facts",
+          "body": "| Pair | What we know |\n|---|---|\n| P and Q | P always wins |\n| Q and R | Q always wins (R always loses to Q) |\n| R and S | R always wins |\n| P and S | S loses to P **only sometimes** |\n| P and R, Q and S | nothing is stated |"
         },
         {
-          "title": "Statement (i)",
-          "body": "P always beats Q, and is above R and S in the chain (beats S at least usually), so P is **likely** to beat all three — inferable."
+          "title": "Test (i): P is likely to beat all three",
+          "body": "Against Q, P always wins. Against R nothing is given; winning is not automatically transitive in a game. Against S, statement III says S loses to P only sometimes, so P does **not** usually beat S. So \"P is likely to beat all three\" does not follow."
         },
         {
-          "title": "Statement (ii)",
-          "body": "S loses only *sometimes* to P (so S sometimes beats P, the strongest player), and S's record against Q is never given. Calling S the **absolute** worst cannot be inferred."
+          "title": "Test (ii): S is the absolute worst player",
+          "body": "S always loses to R, but S loses to P, the player who always beats Q, only sometimes. The result of S against Q is not given. So S cannot be called the absolute worst."
+        },
+        {
+          "title": "Conclusion",
+          "body": "Neither statement can be inferred: option **(D)**."
         }
       ],
       "answer": {
-        "value": "(i) only",
+        "value": "Neither (i) nor (ii) — option **(D)**",
         "choice": [
-          "A"
+          "D"
         ],
         "matchesKey": true
       },
       "optionAnalysis": [
         {
           "option": "A",
-          "correct": true,
-          "reason": "(i) follows from the chain P > Q > R > S; (ii) does not."
+          "correct": false,
+          "reason": "(i) fails at S: \"S loses to P only sometimes\" means P does not usually beat S."
         },
         {
           "option": "B",
           "correct": false,
-          "reason": "(ii) cannot be inferred: S sometimes beats P and S vs Q is not stated."
+          "reason": "(ii) fails: S often does well against P, and S against Q is not given."
         },
         {
           "option": "C",
           "correct": false,
-          "reason": "Includes (ii), which is not supported."
+          "reason": "Neither statement is supported, so both together are not either."
         },
         {
           "option": "D",
-          "correct": false,
-          "reason": "(i) is supported by the hedged word \"likely\"."
+          "correct": true,
+          "reason": "Correct (official key): each conclusion needs something the statements do not say."
         }
       ],
       "pitfalls": [
-        "Treating \"likely\" in (i) and \"absolute\" in (ii) as equally strong claims."
+        "Reading \"S loses to P only sometimes\" as \"P usually beats S\". It says the opposite.",
+        "Chaining P > Q > R > S as if beating were always transitive; statement III shows it is not."
       ],
-      "verification": "Re-checked each statement against the four premises: (i) is backed by the chain and the hedge \"likely\"; (ii) needs S vs Q, which is never given."
+      "verification": "A case that fits all four statements and breaks both conclusions: P beats Q always, Q beats R always, R beats S always, and S beats P in 7 games out of 10. P is then not likely to beat S, and S beats a strong player often."
     },
     "cse-2016-1-ga-9": {
       "approach": "Factor theorem: $(x-a)$ is a factor iff $f(a)=0$. Test each root quickly.",

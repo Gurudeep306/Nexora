@@ -384,7 +384,7 @@
         {
           "option": "A",
           "correct": true,
-          "reason": "Gain on A $= 2 \\times (55-50) = +10$; loss on B $= 1 \\times (80-70) = -10$; net $0$."
+          "reason": "Gain on A $= 2 \\times (55-50) = +10$; loss on B $= -1 \\times (80-70) = -10$; net $0$."
         },
         {
           "option": "B",

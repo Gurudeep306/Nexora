@@ -1741,12 +1741,16 @@
       ],
       "steps": [
         {
-          "title": "Inner calls",
-          "body": "head(s) = a. tail(s) = cbc, tail(tail(s)) = bc, head(bc) = b."
+          "title": "First argument",
+          "body": "$head(acbc) = a$."
         },
         {
-          "title": "Concatenate",
-          "body": "concat(a, b) = **ab**."
+          "title": "Second argument, from the inside",
+          "body": "$tail(acbc) = cbc$. Then $tail(cbc) = bc$. Then $head(bc) = b$."
+        },
+        {
+          "title": "Join them",
+          "body": "$concat(a, b) = ab$, option (C)."
         }
       ],
       "answer": {
@@ -2211,12 +2215,16 @@
       ],
       "steps": [
         {
-          "title": "Roots",
-          "body": "$r^2 + 3r + 2 = (r+1)(r+2) = 0 \\Rightarrow r = -1, -2$."
+          "title": "Try an exponential",
+          "body": "Put $y = e^{rx}$. Then $y' = re^{rx}$ and $y'' = r^2e^{rx}$. The equation becomes $(r^2 + 3r + 2)e^{rx} = 0$, and $e^{rx}$ is never $0$."
         },
         {
-          "title": "Solution",
-          "body": "$y = c_1e^{-x} + c_2e^{-2x}$."
+          "title": "Solve for r",
+          "body": "$r^2 + 3r + 2 = (r + 1)(r + 2) = 0$, so $r = -1$ or $r = -2$."
+        },
+        {
+          "title": "General solution",
+          "body": "Two different real roots give $y = c_1e^{-x} + c_2e^{-2x}$, option (C)."
         }
       ],
       "answer": {
@@ -2643,11 +2651,15 @@
       "steps": [
         {
           "title": "WORD field",
-          "body": "64 words per block → $\\log_2 64 = 6$ bits."
+          "body": "A block has $64 = 2^6$ words, so $6$ bits pick the word."
+        },
+        {
+          "title": "Number of sets",
+          "body": "The cache has $4096 / 64 = 64$ blocks. With $4$ blocks per set there are $64 / 4 = 16$ sets."
         },
         {
           "title": "SET field",
-          "body": "Blocks in cache $= 4096/64 = 64$. Sets $= 64/4 = 16$ → $\\log_2 16 = 4$ bits."
+          "body": "$16 = 2^4$, so $4$ bits. SET and WORD are $4$ and $6$: option (D)."
         }
       ],
       "answer": {
@@ -3041,11 +3053,15 @@
       "steps": [
         {
           "title": "Factorise",
-          "body": "$600 = 6 \\times 100 = (2\\cdot3)(2^2\\cdot5^2) = 2^3\\cdot3^1\\cdot5^2$."
+          "body": "$600 = 6 \\times 100 = (2 \\cdot 3)(2^2 \\cdot 5^2) = 2^3 \\cdot 3^1 \\cdot 5^2$."
+        },
+        {
+          "title": "Build a divisor",
+          "body": "A divisor has the form $2^a 3^b 5^c$ with $a \\in \\{0,1,2,3\\}$, $b \\in \\{0,1\\}$ and $c \\in \\{0,1,2\\}$."
         },
         {
           "title": "Count",
-          "body": "$d(600) = (3+1)(1+1)(2+1) = 4\\cdot2\\cdot3 = 24$."
+          "body": "$4 \\times 2 \\times 3 = 24$ divisors."
         }
       ],
       "answer": {
@@ -4046,12 +4062,16 @@
       ],
       "steps": [
         {
-          "title": "Bits per string",
-          "body": "$1 + 7 + 1 + 1 = 10$ bits."
+          "title": "Bits sent for one string",
+          "body": "One start bit + $7$ data bits + $1$ parity bit + $1$ stop bit: $1 + 7 + 1 + 1 = 10$ bits."
         },
         {
-          "title": "Strings per second",
-          "body": "$$\\frac{1200\\ \\text{bits/s}}{10\\ \\text{bits/string}} = 120\\ \\text{strings/s}$$"
+          "title": "Strings in one second",
+          "body": "The line sends $1200$ bits every second: $$\\frac{1200}{10} = 120 \\text{ strings per second}$$"
+        },
+        {
+          "title": "Do not forget the start bit",
+          "body": "The question lists only parity and stop, but a start-stop scheme always sends one start bit as well."
         }
       ],
       "answer": {
@@ -4691,12 +4711,16 @@
       ],
       "steps": [
         {
-          "title": "Project",
-          "body": "$$\\pi_{\\text{PNAME}}(\\text{PUBLISHER})$$"
+          "title": "Find the table",
+          "body": "Every publisher has a row in PUBLISHER(PNAME, PCITY), and PNAME is the name."
         },
         {
-          "title": "Why PUBLISHER",
-          "body": "Projecting BOOK would miss publishers that have not published any book yet."
+          "title": "Keep one column",
+          "body": "We want all rows but only the name, so no SELECT is needed, only PROJECT: $$\\pi_{\\text{PNAME}}(\\text{PUBLISHER})$$"
+        },
+        {
+          "title": "Why not BOOK",
+          "body": "BOOK also has PNAME, but it would miss publishers that have no book in the table."
         }
       ],
       "answer": {

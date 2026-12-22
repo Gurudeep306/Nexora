@@ -203,12 +203,16 @@
       ],
       "steps": [
         {
-          "title": "Relation in the first pair",
-          "body": "**Court : judge** = *workplace : person who works there*."
+          "title": "Name the relation",
+          "body": "A **court** is the place where a **judge** works."
         },
         {
-          "title": "Apply it",
-          "body": "**? : teacher** — the workplace of a teacher is **a school**."
+          "title": "Apply it to a teacher",
+          "body": "The place where a teacher works is a **school**."
+        },
+        {
+          "title": "Check the others",
+          "body": "A student is a person the teacher works with, a syllabus is what is taught, and punishment is an action. None is a workplace. Option (D)."
         }
       ],
       "answer": {
@@ -1119,7 +1123,10 @@
           "reason": "Removes both rotations and reversal. Correct."
         }
       ],
-      "verification": "$K_3$: $2!/2 = 1$ triangle ✓; $K_4$: 3 cycles ✓."
+      "verification": "$K_3$: $2!/2 = 1$ triangle ✓; $K_4$: 3 cycles ✓.",
+      "pitfalls": [
+        "The official key accepts **C or D**: if the vertices are not told apart, all Hamiltonian cycles of $K_n$ look the same and the count is 1. For labelled vertices, the usual reading, the count is $(n-1)!/2$."
+      ]
     },
     "cse-2019-cs-13": {
       "approach": "Direct substitution gives $\\frac{0}{0}$, so factor out the common $(x-3)$ from numerator and denominator and then substitute $x=3$.",
@@ -1543,11 +1550,15 @@
       "steps": [
         {
           "title": "Where ip points",
-          "body": "$ip = arr + 4 \\Rightarrow ip$ points to $arr[4] = 5$."
+          "body": "`ip = arr + 4` moves $4$ elements ahead from `arr[0]`, so `ip` points to `arr[4]`, which holds $5$."
         },
         {
-          "title": "Index from ip",
-          "body": "$ip[1] = *(ip+1) = arr[5] = 6$."
+          "title": "What ip[1] means",
+          "body": "`ip[1]` is the same as `*(ip + 1)`: one element after the one `ip` points to. That is `arr[5]`."
+        },
+        {
+          "title": "Read the value",
+          "body": "`arr` is `{1, 2, 3, 4, 5, 6, …}`, so `arr[5]` $= 6$. The program prints **6**."
         }
       ],
       "answer": {
@@ -2720,7 +2731,8 @@
         "matchesKey": true
       },
       "pitfalls": [
-        "Using 32-bit addresses as a 4 GB cap on *disk* rather than counting blocks — the answer is still ≈ 4.0 GB here."
+        "Using 32-bit addresses as a 4 GB cap on *disk* rather than counting blocks — the answer is still ≈ 4.0 GB here.",
+        "The official key accepts **3.7 to 3.8** as well as **4.0 to 4.1**. The first comes from 1 kB $= 1000$ B: $(12 + 1000 + 1000^2) \\times 4000 \\approx 4.05 \\times 10^9$ B, and dividing by $2^{30}$ gives $3.77$."
       ],
       "verification": "Dominant term $2^{20} \\times 2^{12} = 2^{32}$ B = 4 GB; the rest adds only ≈ 4 MB."
     },

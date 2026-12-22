@@ -814,12 +814,16 @@
       ],
       "steps": [
         {
-          "title": "Net change",
-          "body": "$S=7-20+15=2$."
+          "title": "What each operation does",
+          "body": "A completed P (wait) lowers the count by $1$. A V (signal) raises it by $1$. The order does not change the final value."
         },
         {
-          "title": "Interpretation",
-          "body": "The value is positive, so 2 more P operations can proceed without blocking."
+          "title": "Net effect",
+          "body": "$$7 - 20 + 15 = 2$$ This is option (B)."
+        },
+        {
+          "title": "What 2 means",
+          "body": "Two more P operations can finish now without blocking."
         }
       ],
       "answer": {
@@ -1237,7 +1241,7 @@
       "verification": "Truth tables over $a, b, c$: (b) is T on all 8 rows; (a), (c), (d) each have a false row."
     },
     "cse-1992-a-2-xvii": {
-      "approach": "Read (a) and (b) as the standard identities $(r^*)^* = r^*$ and $(r^*s^*)^* = (r+s)^*$ (the scan lost the outer star), then test each with small strings.",
+      "approach": "Test each identity with small strings, taking $r = a$ and $s = b$. One string that is on one side only is enough to reject it.",
       "concepts": [
         "Regular expression identities",
         "Kleene star"

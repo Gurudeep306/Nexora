@@ -467,7 +467,8 @@
         }
       ],
       "pitfalls": [
-        "Inferring overlap just because both sets lie inside the same larger set."
+        "Inferring overlap just because both sets lie inside the same larger set.",
+        "The official key accepts **C or D**. C comes from reading II as \"no more than some\": then one of I and II always holds. Strict logic gives D."
       ],
       "verification": "Counter-diagrams: disjoint circles kill I; overlapping circles kill II."
     },
@@ -1164,7 +1165,7 @@
       "verification": "Standard results (Sipser Thm 4.4, 4.8, 5.13)."
     },
     "cse-2021-1-cs-13": {
-      "approach": "Without checkpoints, the log is the only record of what to undo/redo, and log-based undo/redo operations are idempotent; so a second recovery simply rebuilds its lists from the same log and runs again.",
+      "approach": "Without checkpoints the log is the only record, and a restarted recovery reads it from the beginning again. Undo and redo only write fixed old or new values, so repeating them does no harm.",
       "concepts": [
         "Log-based recovery",
         "Undo/redo lists",
@@ -1173,23 +1174,26 @@
       ],
       "steps": [
         {
-          "title": "Where the lists come from",
-          "body": "After a crash the recovery manager scans the log: transactions with `<T start>` and `<T commit>` go to the **redo list**, those with `<T start>` but no commit go to the **undo list**. With no checkpoint written (neither during normal work nor during recovery), the second recovery scans the same log from the beginning and builds the **same undo and redo lists** — (A)."
+          "title": "First crash: how the lists are made",
+          "body": "The recovery manager scans the log. A transaction with both `start` and `commit` goes to the **redo list**; one with `start` but no `commit` goes to the **undo list**."
         },
         {
-          "title": "Why recovery still succeeds",
-          "body": "Redo writes the new value and undo writes the old value logged for each update. Doing this twice gives the same result as doing it once (idempotent), so a crash in the middle of recovery is harmless: the system just recovers again. So (B) and (D) are false."
+          "title": "Second crash, during recovery",
+          "body": "No checkpoint was written, so nothing in the log says how far the first recovery got. The second recovery scans the same log from the beginning and finds the same commits, so it builds the **same undo and redo lists**. Statement (A) is true."
         },
         {
-          "title": "Statement C",
-          "body": "The stored key also includes (C), read as: work that the interrupted recovery has already completed does not need to be recovered as a separate, extra step — the restarted recovery just reapplies the same lists, which leaves those items unchanged. (Read literally, the restarted recovery does re-run idempotent operations over them, which is why this statement is debated.)"
+          "title": "Is any finished work skipped?",
+          "body": "Because the lists are the same, the second recovery undoes and redoes **every** transaction in them again, including those the first recovery had already finished. So \"will not be recovered again\" is false: (C) is wrong."
+        },
+        {
+          "title": "Is it safe to repeat?",
+          "body": "Undo writes the logged old value and redo writes the logged new value. Writing the same value twice gives the same result as writing it once (these operations are *idempotent*). So the system can recover, and the database ends consistent: (B) and (D) are false."
         }
       ],
       "answer": {
-        "value": "A, C",
+        "value": "Only **(A)**",
         "choice": [
-          "A",
-          "C"
+          "A"
         ],
         "matchesKey": true
       },
@@ -1197,28 +1201,29 @@
         {
           "option": "A",
           "correct": true,
-          "reason": "No checkpoint means the same log scan produces the same undo and redo lists."
+          "reason": "The same log is scanned from the start, so the same two lists come out."
         },
         {
           "option": "B",
           "correct": false,
-          "reason": "Undo/redo are idempotent, so recovery can simply be restarted."
+          "reason": "Recovery can be restarted any number of times, because undo and redo are idempotent."
         },
         {
           "option": "C",
-          "correct": true,
-          "reason": "Included in the stored key: already undone/redone work needs no separate recovery; reapplying idempotent operations changes nothing."
+          "correct": false,
+          "reason": "With no checkpoint the system cannot know what was already done, so it undoes and redoes those transactions again."
         },
         {
           "option": "D",
           "correct": false,
-          "reason": "Once recovery completes the database is consistent; a repeated crash does not corrupt it."
+          "reason": "Repeating idempotent writes leaves the same final values, so the database is consistent after recovery."
         }
       ],
       "pitfalls": [
-        "Thinking a crash during recovery is unrecoverable — idempotent redo/undo make restarting safe."
+        "Thinking the first recovery leaves a record of its progress. That is what a checkpoint would do, and the question rules it out.",
+        "Mixing up \"it is harmless to repeat\" (true) with \"it is not repeated\" (false)."
       ],
-      "verification": "The log is unchanged except for appended records, and with no checkpoint the restart scans it from the start, giving identical lists; idempotence makes repeated application safe."
+      "verification": "Example: T1 committed with x: 5 → 8, T2 not committed with y: 3 → 9. Every recovery run sets x = 8 and y = 3, however many times it is interrupted and restarted."
     },
     "cse-2021-1-cs-14": {
       "approach": "A library call always enters the kernel only if its job inherently needs a kernel service every time; check each function for a path that stays in user space.",
@@ -1332,12 +1337,16 @@
       ],
       "steps": [
         {
-          "title": "Euler's formula",
-          "body": "For a connected planar graph, $V - E + F = 2$."
+          "title": "Choose the formula",
+          "body": "For a connected planar graph Euler's formula says $V - E + F = 2$, where $F$ counts every face, including the outer one."
         },
         {
           "title": "Substitute",
-          "body": "$8 - E + 5 = 2 \\Rightarrow E = 8 + 5 - 2 = 11$."
+          "body": "$V = 8$ and $F = 5$: $8 - E + 5 = 2$."
+        },
+        {
+          "title": "Solve",
+          "body": "$E = 8 + 5 - 2 = 11$. It is possible for a simple graph, because $11 \\le 3V - 6 = 18$."
         }
       ],
       "answer": {

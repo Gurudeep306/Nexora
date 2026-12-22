@@ -755,12 +755,16 @@
       ],
       "steps": [
         {
-          "title": "det A",
-          "body": "$\\det A = 1 \\times 2 \\times 4 = 8$."
+          "title": "Determinant of A",
+          "body": "It is the product of the eigenvalues: $\\det A = 1 \\times 2 \\times 4 = 8$."
         },
         {
-          "title": "det of (A⁻¹)ᵀ",
-          "body": "$\\det\\big((A^{-1})^T\\big) = \\det(A^{-1}) = \\frac{1}{\\det A} = \\frac{1}{8} = 0.125$."
+          "title": "Invert",
+          "body": "$\\det(A^{-1}) = \\frac{1}{\\det A} = \\frac{1}{8}$, because $\\det A \\cdot \\det A^{-1} = \\det I = 1$."
+        },
+        {
+          "title": "Transpose",
+          "body": "Transposing does not change a determinant. So $\\det\\big((A^{-1})^T\\big) = \\frac{1}{8} = 0.125$."
         }
       ],
       "answer": {

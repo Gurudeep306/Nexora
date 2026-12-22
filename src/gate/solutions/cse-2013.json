@@ -11,11 +11,15 @@
       "steps": [
         {
           "title": "Meaning",
-          "body": "*Nadir* = the lowest point, e.g. \"the nadir of his career\". Its antonym is *zenith*."
+          "body": "*Nadir* is the lowest point of something: \"the nadir of his career\". In astronomy it is the point straight below you."
         },
         {
-          "title": "Pick",
-          "body": "Closest meaning: **Lowest**."
+          "title": "Its opposite",
+          "body": "The opposite is *zenith*, the highest point. That makes *Highest* (A) a trap."
+        },
+        {
+          "title": "Choose",
+          "body": "The closest meaning is **Lowest**, option (B)."
         }
       ],
       "answer": {
@@ -1938,12 +1942,20 @@
       "given": "'None of my friends are perfect.' F(x): friend, P(x): perfect.",
       "steps": [
         {
-          "title": "Form",
-          "body": "There is no friend who is perfect: $\\neg\\exists x\\, (F(x) \\wedge P(x))$."
+          "title": "Read the predicates",
+          "body": "$F(x)$: $x$ is my friend. $P(x)$: $x$ is perfect."
         },
         {
-          "title": "Match",
-          "body": "Option D is exactly this formula."
+          "title": "Translate \"none\"",
+          "body": "\"None of my friends are perfect\" says: there is **no** $x$ who is both my friend and perfect. That is $\\neg\\exists x\\,(F(x) \\wedge P(x))$, option (D)."
+        },
+        {
+          "title": "See why the others fail",
+          "body": "(A) says some friend is not perfect. (B) says someone who is not my friend is perfect. (C) says someone is neither. None of these rules out a perfect friend."
+        },
+        {
+          "title": "An equal form",
+          "body": "$\\forall x\\,(F(x) \\to \\neg P(x))$: every friend is not perfect."
         }
       ],
       "answer": {
@@ -2900,11 +2912,12 @@
         }
       ],
       "answer": {
-        "value": "6561",
+        "value": "**6561** — option (B), when `x` is read after the call returns",
         "choice": [
           "B"
         ],
-        "matchesKey": true
+        "matchesKey": false,
+        "keyNote": "The official key gave **marks to all** for this question. C++ does not fix whether `x` is read before or after the recursive call returns, so the result can differ between compilers. If `x` is read at the end, as in most explanations, the value is 6561."
       },
       "optionAnalysis": [
         {
@@ -3561,22 +3574,23 @@
           "body": "B and C are equivalent to it. A and D are not."
         },
         {
-          "title": "Key",
-          "body": "The question asks for the one NOT equivalent; as printed both A and D qualify. The published key is D (the bank keeps D)."
+          "title": "Which one to choose",
+          "body": "The question asks for the one that is NOT equivalent. As printed both A and D qualify, so the official key gave marks to all."
         }
       ],
       "answer": {
-        "value": "D (published key; A is also not equivalent as printed)",
+        "value": "**(D)** as intended; as printed, (A) is also not equivalent",
         "choice": [
           "D"
         ],
-        "matchesKey": true
+        "matchesKey": false,
+        "keyNote": "The official key gave **marks to all** for this question. As printed, both A and D are not equivalent to the formula, so there are two right options."
       },
       "optionAnalysis": [
         {
           "option": "A",
           "correct": false,
-          "reason": "As printed it is also NOT equivalent (it says ∀x(P ∨ Q)), but the published key is D; the question was flawed in having two such options."
+          "reason": "As printed it is also NOT equivalent: it says ∀x(P ∨ Q). The question was flawed in having two such options."
         },
         {
           "option": "B",
@@ -3591,13 +3605,13 @@
         {
           "option": "D",
           "correct": true,
-          "reason": "NOT equivalent: ¬P → ¬Q is P ∨ ¬Q (published key)."
+          "reason": "NOT equivalent: ¬P → ¬Q is P ∨ ¬Q. This is the intended answer."
         }
       ],
       "shortcut": "Reduce every option to a disjunction of ±P, ±Q and compare with ¬P ∨ ¬Q.",
       "pitfalls": [
         "Forgetting that ∃y¬α is ¬∀y α.",
-        "Missing that two options are non-equivalent; in the exam, mark the published key D."
+        "Missing that two options are non-equivalent, which is why everyone got the marks."
       ],
       "verification": "With P, Q as 0-ary stand-ins under ∀x, truth tables confirm B ≡ C ≡ target and A, D ≢ target. Recorded in _errata/dm.md (B-notes)."
     },

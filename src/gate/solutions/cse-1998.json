@@ -2712,12 +2712,16 @@
       ],
       "steps": [
         {
-          "title": "Formula",
-          "body": "$\\text{addr}(A[i][j])=100+[(i-1)\\times15+(j-1)]\\times1$"
+          "title": "Skip the full rows",
+          "body": "In row-major order the rows are stored one after another, $15$ elements each. Before row $i$ there are $i - 1$ full rows, which is $15(i - 1)$ elements."
         },
         {
-          "title": "Simplify",
-          "body": "$=100+15i-15+j-1=15i+j+84$."
+          "title": "Skip inside the row",
+          "body": "Before column $j$ there are $j - 1$ elements of row $i$."
+        },
+        {
+          "title": "Add to the start address",
+          "body": "Each element takes one location: $$100 + 15(i - 1) + (j - 1) = 100 + 15i - 15 + j - 1 = 15i + j + 84$$ Check: $i = j = 1$ gives $15 + 1 + 84 = 100$ ✓. Option (A)."
         }
       ],
       "answer": {
@@ -2910,12 +2914,16 @@
       ],
       "steps": [
         {
-          "title": "Fault rate",
-          "body": "Fault probability per instruction $=1/k$."
+          "title": "Look at k instructions together",
+          "body": "On average exactly one of them causes a page fault. Without the fault they would take $k \\cdot i$ microseconds, and the fault adds $j$."
         },
         {
-          "title": "Effective time",
-          "body": "$T=i+\\dfrac{1}{k}\\,j=i+\\dfrac{j}{k}$ microseconds."
+          "title": "Divide by k",
+          "body": "$$\\frac{k \\cdot i + j}{k} = i + \\frac{j}{k}$$ This is option (A)."
+        },
+        {
+          "title": "Check the size",
+          "body": "If faults are very rare ($k$ large) the time goes to $i$. If every instruction faults ($k = 1$) it is $i + j$. Both make sense."
         }
       ],
       "answer": {

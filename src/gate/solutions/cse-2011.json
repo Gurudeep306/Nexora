@@ -188,24 +188,28 @@
       "verification": "Only (B) shares the \"holding back\" sense of the other two words."
     },
     "cse-2011-ga-60": {
-      "approach": "Amalgamate means to combine several things into one. Its opposite is to divide one whole into parts.",
+      "approach": "Fix the meaning of the word first, remove the options that mean the same, then choose the closest opposite among what is left.",
       "concepts": [
         "Antonyms"
       ],
       "steps": [
         {
           "title": "Meaning",
-          "body": "*Amalgamate* means to merge or unite into a single whole (for example, two companies amalgamate)."
+          "body": "*Amalgamate* means to combine or unite different things into one: \"the two companies were amalgamated\"."
         },
         {
-          "title": "Opposite",
-          "body": "Breaking one whole into parts is to **split** it. A split is the direct reversal of an amalgamation."
+          "title": "Remove the similar words",
+          "body": "*Merge* is a synonym. *Collect* (bring together) also points the same way."
+        },
+        {
+          "title": "Split or separate",
+          "body": "Both remaining words point the other way. *Split* means breaking one thing, often suddenly, into pieces. *Separate* means moving apart things that were joined or mixed, which directly undoes \"combine different things\". The official key is **separate**."
         }
       ],
       "answer": {
-        "value": "split",
+        "value": "separate — option **(D)**",
         "choice": [
-          "B"
+          "D"
         ],
         "matchesKey": true
       },
@@ -213,28 +217,28 @@
         {
           "option": "A",
           "correct": false,
-          "reason": "Merge is a synonym."
+          "reason": "A synonym of *amalgamate*."
         },
         {
           "option": "B",
-          "correct": true,
-          "reason": "Split reverses the action: one whole is divided into parts."
+          "correct": false,
+          "reason": "Close, but *split* is about breaking a single thing into pieces; the official key does not take it."
         },
         {
           "option": "C",
           "correct": false,
-          "reason": "Collect is close to a synonym (bring together)."
+          "reason": "Bringing things together: near in meaning, not opposite."
         },
         {
           "option": "D",
-          "correct": false,
-          "reason": "Separate is close, but it mainly means keeping apart things that were together. Split is the exact counter-action to merging into one, and it is the accepted key."
+          "correct": true,
+          "reason": "Correct (official key): *amalgamate* joins different things, *separate* takes them apart again."
         }
       ],
       "pitfalls": [
-        "Choosing \"separate\": both B and D are near-opposites, but GATE's key is \"split\"."
+        "*Split* is a near-opposite too. When two options fit, prefer the word used for the same kind of object: different things joined, different things separated."
       ],
-      "verification": "Pairing check: the opposite of a company amalgamating is the company splitting."
+      "verification": "Swap test: \"The two units were amalgamated in 2005 and separated again in 2010\" reads as a clean reversal."
     },
     "cse-2011-ga-61": {
       "approach": "A unit on bereavement teaches students how to cope with grief and loss. Pick the topic that is about something other than coping.",
@@ -2117,12 +2121,16 @@
       "given": "$P(x) = \\neg(x = 1) \\wedge \\forall y\\, (\\exists z\\, (x = y * z) \\Rightarrow (y = x) \\vee (y = 1))$ over positive integers.",
       "steps": [
         {
-          "title": "Translate",
-          "body": "$x \\ne 1$, and every divisor $y$ of $x$ is $x$ or 1: the definition of a prime."
+          "title": "Read the inner part",
+          "body": "$\\exists z\\,(x = y * z)$ says that $y$ divides $x$."
         },
         {
-          "title": "Test",
-          "body": "$P(1)$ = F; $P(7)$ = T; $P(6)$ = F (divisor 2)."
+          "title": "Read the whole predicate",
+          "body": "$x$ is not $1$, and every $y$ that divides $x$ is either $x$ or $1$. That is the definition of a **prime number**, option (A)."
+        },
+        {
+          "title": "Test it",
+          "body": "$P(1)$ is false because of the first part. $P(7)$ is true: only $1$ and $7$ divide it. $P(6)$ is false, since $2$ divides $6$ but is neither $6$ nor $1$. So (B) and (C) are wrong."
         }
       ],
       "answer": {

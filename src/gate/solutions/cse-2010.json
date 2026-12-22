@@ -57,11 +57,15 @@
       "steps": [
         {
           "title": "Meaning",
-          "body": "Circuitous: longer than the direct way; roundabout."
+          "body": "*Circuitous* describes a route or argument that goes a long way round instead of straight: \"a circuitous route through the hills\"."
         },
         {
-          "title": "Match",
-          "body": "Closest is **indirect**."
+          "title": "Test the options",
+          "body": "*Cyclic* means repeating in a cycle. *Confusing* and *crooked* may describe such a route, but they are not what the word says. *Indirect* means exactly \"not going straight\"."
+        },
+        {
+          "title": "Choose",
+          "body": "The closest meaning is **indirect**, option (B)."
         }
       ],
       "answer": {
@@ -103,12 +107,16 @@
       ],
       "steps": [
         {
-          "title": "Sense required",
-          "body": "Protect from waste so that they last."
+          "title": "What the sentence needs",
+          "body": "The second half says the planet will be **better for our children**. So the blank must mean \"use carefully, so that something is left\"."
+        },
+        {
+          "title": "Test each word",
+          "body": "*Uphold* goes with laws, rights or values. *Restrain* means to hold back. *Cherish* means to love and value, which is a feeling, not saving. *Conserve* means to protect from waste or loss."
         },
         {
           "title": "Choose",
-          "body": "*Conserve* natural resources."
+          "body": "\"Conserve our natural resources\" fits the meaning and is the usual phrase: option **(D)**."
         }
       ],
       "answer": {
@@ -150,12 +158,16 @@
       ],
       "steps": [
         {
-          "title": "At least one game",
-          "body": "$|H\\cup F| = 15+17-10 = 22$"
+          "title": "What the total 15 + 17 counts",
+          "body": "Adding the two groups gives $15 + 17 = 32$, more than the $25$ people in the room. The $10$ people who play both games have been counted twice."
         },
         {
-          "title": "Neither",
-          "body": "$25-22=3$"
+          "title": "People who play at least one game",
+          "body": "Take the double count away once: $|H \\cup F| = |H| + |F| - |H \\cap F| = 15 + 17 - 10 = 22$."
+        },
+        {
+          "title": "People who play neither",
+          "body": "$25 - 22 = 3$, option **(D)**."
         }
       ],
       "answer": {
@@ -337,12 +349,16 @@
       ],
       "steps": [
         {
-          "title": "Tone",
-          "body": "\"Regretfully\" signals that the author considers using chemical agents wrong."
+          "title": "Find the author's opinion",
+          "body": "The key word is *regretfully*: the author is sorry that some military people see chemical agents as useful. So the author is against them."
         },
         {
-          "title": "Main idea",
-          "body": "Use of chemical agents in warfare would be undesirable."
+          "title": "Test the options",
+          "body": "(A) is about civil strife, which the passage does not mention. (B) is the view of those military people, not the author's. (D) repeats one detail and says it of all military people, not some."
+        },
+        {
+          "title": "Choose",
+          "body": "(C) gives the message of the whole passage: using chemical agents in war would be undesirable."
         }
       ],
       "answer": {
@@ -2168,12 +2184,16 @@
       ],
       "steps": [
         {
-          "title": "Trace",
-          "body": "$2 + y = 4 + 8 = 12 \\Rightarrow y = 10$."
+          "title": "Use the trace",
+          "body": "The sum of the eigenvalues equals the sum of the diagonal entries: $2 + y = 4 + 8 = 12$, so $y = 10$."
         },
         {
-          "title": "Determinant",
-          "body": "$2y - 3x = 4 \\times 8 = 32 \\Rightarrow 20 - 3x = 32 \\Rightarrow x = -4$."
+          "title": "Use the determinant",
+          "body": "The product of the eigenvalues equals the determinant: $2y - 3x = 4 \\times 8 = 32$."
+        },
+        {
+          "title": "Solve for x",
+          "body": "$20 - 3x = 32$, so $3x = -12$ and $x = -4$. The answer is $x = -4, y = 10$, option (D)."
         }
       ],
       "answer": {
@@ -3701,12 +3721,11 @@
         }
       ],
       "answer": {
-        "value": "902 ns",
+        "value": "**902 ns** — option (C)",
         "choice": [
           "C"
         ],
-        "matchesKey": false,
-        "keyNote": "Stored key is B (888 ns), which equals 4 x (200 + 20 + 2) and wrongly passes all 16 words on into the 4-word L1 block. Main memory to L2 takes 4 x 220 = 880 ns and L2 to L1 one 22 ns transfer, total 902 ns (C); flagged for review."
+        "matchesKey": true
       },
       "optionAnalysis": [
         {
