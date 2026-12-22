@@ -236,7 +236,7 @@ export const queRecent: Algorithm = {
   title: 'Recent requests: old times leave from the front',
   blurb: 'Times only grow, so a request that is too old now stays too old. It can leave the queue for good.',
   legend: { new: 'just arrived', removed: 'older than t − 3000', window: 'still counted' },
-  inputs: [{ name: 'times', label: 'Request times (ms, increasing)', type: 'array', default: '1 100 2500 3001 3002 5600 7000', maxLen: 10 }],
+  inputs: [{ name: 'times', label: 'Request times (ms, increasing)', type: 'array', default: '1 1200 2900 3500 4600 7000 9000', maxLen: 10 }],
   random: () => {
     let x = 0
     return { times: list(Array.from({ length: rint(6, 9) }, () => (x += rint(200, 1800)))) }

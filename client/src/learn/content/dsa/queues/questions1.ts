@@ -177,10 +177,10 @@ export const questions1: Question[] = [
   {
     id: 'que-q-ask-dequemin', topic: T, page: 'deque', kind: 'mcq', difficulty: 'medium',
     title: 'The final order',
-    prompt: 'The deque holds 1 3 (1 at the front). Still to come: 2, 4, 0, 5. Each goes to the front if smaller than the front, else to the back. What does the deque hold at the end?',
-    options: ['0 1 3 2 4 5', '0 1 2 3 4 5', '1 3 2 4 0 5', '0 2 1 3 4 5'],
+    prompt: 'The deque holds 1 3 (1 at the front). Still to come: 4, 0, 2. Each goes to the front if smaller than the front, else to the back. What does the deque hold at the end?',
+    options: ['0 1 3 4 2', '0 1 2 3 4', '1 3 4 0 2', '0 2 1 3 4'],
     answer: 0,
-    explain: '2 > 1: back → 1 3 2. 4 > 1: back → 1 3 2 4. 0 < 1: front → 0 1 3 2 4. 5 > 0: back → 0 1 3 2 4 5. The middle is not sorted; only the choices of start matter.',
+    explain: '4 > 1: back → 1 3 4. 0 < 1: front → 0 1 3 4. 2 > 0: back → 0 1 3 4 2. The end is not sorted; only the start of the sequence decides, so only the front is compared.',
   },
   {
     id: 'que-q-deque-ops', topic: T, page: 'deque', kind: 'array', difficulty: 'easy',

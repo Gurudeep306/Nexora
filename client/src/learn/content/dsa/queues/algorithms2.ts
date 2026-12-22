@@ -232,8 +232,8 @@ export const queReverseK: Algorithm = {
   blurb: 'The stack reverses the first k. They come back at the end, so rotate the other n − k behind them.',
   legend: { new: 'just moved', swap: 'rotated to the back' },
   inputs: [
-    { name: 'arr', label: 'Queue (front first)', type: 'array', default: '1 2 3 4 5 6', maxLen: 8 },
-    { name: 'k', label: 'k', type: 'number', default: '4', min: 1, max: 8 },
+    { name: 'arr', label: 'Queue (front first)', type: 'array', default: '1 2 3 4 5', maxLen: 8 },
+    { name: 'k', label: 'k', type: 'number', default: '3', min: 1, max: 8 },
   ],
   random: () => {
     const n = rint(5, 8)
@@ -480,7 +480,7 @@ export const queDequeMin: Algorithm = {
   title: 'Smallest order through a deque: front only if smaller',
   blurb: 'A number put at the front now stays in front of everything already there. So it goes to the front exactly when it beats the current front.',
   legend: { compare: 'the current front', new: 'just added' },
-  inputs: [{ name: 'arr', label: 'Numbers (distinct)', type: 'array', default: '3 1 2 4 0 5', maxLen: 9 }],
+  inputs: [{ name: 'arr', label: 'Numbers (distinct)', type: 'array', default: '3 1 4 0 2', maxLen: 9 }],
   random: () => {
     const s = new Set<number>()
     const n = rint(5, 8)
