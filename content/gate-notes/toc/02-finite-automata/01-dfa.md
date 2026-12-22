@@ -1,0 +1,222 @@
+---
+id: dfa
+subject: toc
+chapter: finite-automata
+title: Read and run a DFA
+order: 1
+prerequisites: []
+pyq_topics: [toc/regular]
+est_minutes: 35
+difficulty: basic
+status: published
+needs_review: false
+sources:
+  - "Nexora's own text, examples and figures. Every machine and count is worked out by _checks/toc/ch02_lessons.py and ch02_practice.py."
+  - "PYQs: src/gate/questions.json (toc/regular); every key derived again in _checks/toc/ch02_pyqs.py."
+  - "Facts checked against Sipser, Introduction to the Theory of Computation, chapter 1."
+updated: "2026-12-22"
+---
+
+A machine with only two circles can check a string of a million symbols. It does not store the
+string. It stores one small fact about it. By the end of this lesson you can look at any DFA and
+say what it accepts, how many strings, and how it differs from another one.
+
+## One finger, one string
+
+Put a finger on the start state. Read the string left to right. For each symbol, follow the one
+arrow with that symbol. When the string ends, look under your finger.
+
+:::machine{#fig-first spec="toc-02-first-dfa" depth="quick"}
+:::
+
+The number of 1s could be anything, yet two states are enough, because only **even or odd** matters.
+That is the whole subject in one line: **a state is what the machine remembers.**
+
+:::definition{#dfa-def term="DFA (deterministic finite automaton)" depth="quick"}
+Five things: $(Q, \Sigma, \delta, q_0, F)$. The states $Q$, the alphabet $\Sigma$, the arrows
+$\delta : Q \times \Sigma \to Q$, one start state $q_0$, and the accepting states $F$.
+
+**Deterministic** means exactly one arrow for every state and every symbol. The strings it accepts
+form its **language**, $L(M)$.
+:::
+
+:::trap{#trap-empty title="The empty string" depth="quick"}
+With $\varepsilon$ you read nothing, so you end where you began. A DFA accepts $\varepsilon$ exactly
+when its **start state is accepting**. Check this first: it often removes two options.
+:::
+
+## Run a given string
+
+**Spot it:** a figure, a few short strings, and “which are accepted?”
+
+GATE figures often leave arrows out. A missing arrow means the string is rejected, whatever comes
+later. To make the DFA complete, send every missing arrow to one **dead state**.
+
+:::machine{#fig-dead spec="toc-02-dead-state" depth="quick"}
+:::
+
+Try `0110`. The first symbol kills it, and nothing after that can help.
+
+::::example{#ex-run level="easy" title="Run it in one line" depth="quick"}
+In the even or odd machine above, is `11010` accepted?
+
+:::step{why="Write only the states. One line per string is enough in the exam."}
+even →(1) odd →(1) even →(0) even →(1) odd →(0) odd
+:::
+
+:::answer
+The run ends in **odd**, which has no double ring. Rejected.
+:::
+::::
+
+:::pyq{id="it-2006-cs-3" view="row" title="Three strings, one machine" tests="ex-run" depth="quick"}
+:::
+:::practice{id="nx-toc-02-01-q01" view="row" title="Four strings on a ring" depth="quick"}
+:::
+
+## Say in words what it accepts
+
+**Spot it:** “the language recognised by M is…” with four sentences to choose from.
+
+Do not guess from the picture. Ask of each state: **what is true of every string that lands here?**
+
+:::machine{#fig-read spec="toc-02-read-a-machine" depth="quick"}
+:::
+
+The accepting state remembers “ends in two or more 0s”, so the language is *all strings that end
+with 00*.
+
+:::trick{#kill-options title="Fast way: kill options with short strings" depth="quick"}
+1. Try $\varepsilon$, then every string of length 1 and 2.
+2. Then take the shortest accepted string and add one more symbol. This separates “ends with” from
+   “contains”.
+
+Stop as soon as one option is left.
+:::
+
+::::example{#ex-words level="medium" title="Ends with, or contains?" depth="quick"}
+The machine above accepts `100`. Does it accept strings that *contain* `00`, or that *end with* `00`?
+
+:::step{why="The two sentences differ only when something follows 00."}
+Run `1001`: q0, q0, q1, q2, then 1 takes q2 back to **q0**.
+:::
+
+:::answer
+`1001` contains `00` but is rejected. So the language is “ends with 00”.
+:::
+::::
+
+:::pyq{id="cse-2009-cs-41" view="row" title="Three states, two loops" tests="fig-read,ex-words" depth="quick"}
+:::
+:::pyq{id="cse-2004-cs-86" view="row" title="Six states in two rows" tests="kill-options" depth="quick"}
+:::
+:::pyq{id="it-2007-cs-47" view="row" title="Four states in a diamond" tests="kill-options" depth="quick"}
+:::
+:::pyq{id="cse-2005-cs-53" view="row" title="What must follow every a?" tests="kill-options,trap-empty" depth="quick"}
+:::
+:::pyq{id="cse-2025-1-cs-40" view="row" title="Which patterns does it accept?" tests="ex-words,kill-options" depth="quick"}
+:::
+
+:::note{#note-05-53 title="About GATE 2005" depth="quick"}
+Option B is the accepted key, but as printed the start state does not accept. So $\varepsilon$ and `bb`
+satisfy option B and are still rejected. The other three options are plainly wrong, so mark B.
+:::
+:::practice{id="nx-toc-02-01-q02" view="row" title="One sentence for two states" depth="quick"}
+:::
+:::practice{id="nx-toc-02-01-q03" view="row" title="Which statements are true?" depth="quick"}
+:::
+
+## Count accepted strings of a fixed length
+
+**Spot it:** “how many strings of length 8 are accepted?”
+
+Do not list strings. Keep one number per state: **how many strings of this length end here.** Each
+new symbol pushes the numbers along the arrows.
+
+:::machine{#fig-count spec="toc-02-count-strings" depth="quick"}
+:::
+
+::::example{#ex-count level="medium" title="Strings of length 4 with no 11" depth="quick"}
+Call the numbers in the two accepting states $x$ (ends in 0, or empty) and $y$ (ends in 1).
+
+:::step{why="A 0 can follow anything alive. A 1 can follow only x."}
+New $x = x + y$ and new $y = x$, starting from $(1, 0)$.
+:::
+
+:::step{why="One pair per length. No list of strings is needed."}
+$(1,0) \to (1,1) \to (2,1) \to (3,2) \to (5,3)$
+:::
+
+:::answer
+$5 + 3 = 8$ strings of length 4.
+:::
+::::
+
+:::trick{#count-free title="Before you count" depth="quick"}
+If every path of length $k$ already sits in an accepting trap, all $|\Sigma|^n$ strings with
+$n \ge k$ are accepted. If some positions are fixed, push the numbers along only the allowed arrow
+at those positions.
+:::
+:::pyq{id="cse-2003-cs-50" view="row" title="Seven bits, three of them fixed" tests="ex-count,count-free" depth="quick"}
+:::
+:::pyq{id="cse-2021-2-cs-17" view="row" title="Strings of length 8" tests="count-free" depth="quick"}
+:::
+:::practice{id="nx-toc-02-01-q04" view="row" title="Length 8 with no 11" depth="quick"}
+:::
+:::practice{id="nx-toc-02-01-q05" view="row" title="Read it first, then count" depth="quick"}
+:::
+
+## Compare two machines
+
+**Spot it:** two figures, and options such as $L(D_1) = L(D_2)$ or $L(D_1) \subseteq L(D_2)$.
+
+Run both on the same string. **One string with two different answers settles it.** That string is
+called a witness.
+
+:::machine{#fig-compare spec="toc-02-compare" depth="quick"}
+:::
+
+The first strings agree, and that proves nothing. Press *Find a difference*: it searches every pair
+of states the two machines can reach together, shortest string first.
+
+::::example{#ex-compare level="gate" title="Equal, subset or neither?" depth="quick"}
+$D_1$ accepts strings that end with `01`. $D_2$ accepts strings that contain `01`.
+
+:::step{why="Subset: look for a string in the first language and not in the second."}
+Ending with `01` means containing `01`. So no such string exists, and $L(D_1) \subseteq L(D_2)$.
+:::
+
+:::step{why="Equal: look for a string in the second language and not in the first."}
+`010` contains `01` but does not end with it.
+:::
+
+:::answer
+$L(D_1)$ is a **proper subset** of $L(D_2)$. The witness is `010`.
+:::
+::::
+
+:::pyq{id="cse-2026-2-cs-37" view="row" title="Two machines, four claims" tests="ex-compare,fig-compare" depth="quick"}
+:::
+:::practice{id="nx-toc-02-01-q06" view="row" title="The shortest witness" depth="quick"}
+:::
+:::practice{id="nx-toc-02-01-q07" view="row" title="Even against divisible by 4" depth="quick"}
+:::
+
+## Now build one
+
+Fill the table and press Check. The answer is exact: if your machine is wrong, you get the shortest
+string it gets wrong.
+
+:::machine{#try-odd spec="toc-02-try-odd-a" depth="quick"}
+:::
+
+:::summary{#summary title="On one screen" depth="quick"}
+- A state is a **memory**. Name each state by what is true of every string that lands there.
+- $\varepsilon$ is accepted exactly when the start state accepts.
+- A missing arrow is a dead state. Count it when the question asks for a complete DFA.
+- Words: kill options with $\varepsilon$, short strings, and one symbol past an accepted string.
+- Counting: one number per state, pushed along the arrows.
+- Comparing: one witness proves “different”. Agreeing on a few strings proves nothing.
+:::
+
+Next: [design a minimal DFA for every kind of question](lesson:dfa-design).

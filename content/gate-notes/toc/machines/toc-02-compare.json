@@ -1,0 +1,36 @@
+{
+ "title": "Two machines, one string",
+ "hint": "Both read the same symbol at the same time. Only the last state counts.",
+ "tabs": [
+  "run"
+ ],
+ "tries": [
+  "1101",
+  "110",
+  "0011"
+ ],
+ "compare": {
+  "left": {
+   "name": "Ends with 01",
+   "family": {
+    "kind": "ends",
+    "w": "01",
+    "alphabet": [
+     "0",
+     "1"
+    ]
+   }
+  },
+  "right": {
+   "name": "Contains 01",
+   "family": {
+    "kind": "contains",
+    "w": "01",
+    "alphabet": [
+     "0",
+     "1"
+    ]
+   }
+  }
+ }
+}
