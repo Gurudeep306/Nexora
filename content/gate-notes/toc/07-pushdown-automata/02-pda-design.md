@@ -88,11 +88,11 @@ Only the push changes from $a^nb^n$.
 ::::example{#ex-plus-two view="row" level="medium" title="Two b’s more than a’s" adds="a constant is one debt at the start, not one for each letter" depth="quick"}
 Design a PDA for $\{a^nb^{n+2} \mid n \ge 0\}$.
 
-:::step{why="A constant does not belong on the stack for each a."}
+:::step{why="The two extra b’s are needed once, not for each a."}
 Put XX on the stack **once**, before the first letter.
 :::
 
-:::step{why="Then work as for equal numbers."}
+:::step{why="The rest are equal numbers."}
 Push X for each a, pop X for each b.
 :::
 
@@ -107,7 +107,7 @@ Start with two debts. A constant is paid once, a ratio for every letter.
 ::::example{#ex-at-most view="row" level="medium" title="At most needs no guess" adds="a range that starts at 0 needs no guess" depth="quick"}
 Design a **deterministic** PDA for $\{a^nb^m \mid n \ge 1, \; m \le 3n\}$.
 
-:::step{why="Nobody asks for a lower limit."}
+:::step{why="There is no lower limit, so nothing has to be guessed."}
 Always push the most: XXX.
 :::
 
@@ -126,11 +126,11 @@ The b’s get stuck only when all X’s are used up. A range from 0 is a limit, 
 ::::example{#ex-once view="row" level="gate" title="Choose once, not for every letter" adds="a choice made once, against a choice made for every letter" depth="quick"}
 Design a PDA for $\{a^nb^m \mid m = n \text{ or } m = 2n, \; n \ge 1\}$.
 
-:::step{why="If each a may choose, $m$ can be anything between."}
-`aabbb` would get in, and 3 is neither 2 nor 4.
+:::step{why="One a owes 1 and the other owes 2, but 3 is neither 2 nor 4."}
+A free choice for each a is wrong: `aabbb` would get in.
 :::
 
-:::step{why="So the choice must be made once and remembered."}
+:::step{why="The choice is made once, and the state remembers it."}
 Use one state that pushes X and one that pushes XX.
 :::
 
@@ -190,8 +190,8 @@ Design a PDA for $\{wcx \mid w, x \in \{a, b\}^*, \; |w| = |x|\}$.
 Push the same X for a and for b.
 :::
 
-:::step{why="c says when to change."}
-Then pop one X for every letter.
+:::step{why="c shows that the second half begins."}
+After c, pop one X for every letter.
 :::
 
 :::answer
@@ -205,12 +205,12 @@ One stack symbol is enough. A second symbol is needed only when the **letters** 
 ::::example{#ex-mirror-tail view="row" level="medium" title="The mirror, and then anything" adds="Z on top can mean that the rest is free" depth="quick"}
 Design a PDA for $\{wcx \mid x \text{ begins with } w^R\}$ with $w, x \in \{a, b\}^*$.
 
-:::step{why="Match as usual after c."}
-Each letter must equal the top.
+:::step{why="$x$ starts with the mirror of $w$."}
+After c, each letter must equal the top.
 :::
 
-:::step{why="When Z shows, the condition is met."}
-Go to an accepting state that reads any letter.
+:::step{why="The condition is met, and the rest of $x$ is free."}
+When Z shows, go to an accepting state that reads any letter.
 :::
 
 :::answer
@@ -224,11 +224,11 @@ Z on top means the job is done, not that the string is over.
 ::::example{#ex-free-middle view="row" level="medium" title="A free block in the middle" adds="a whole block can be the mark" depth="quick"}
 Design a PDA for $\{a^nb^ma^n \mid n, m \ge 1\}$. Must it guess?
 
-:::step{why="The outer blocks are a mirror."}
-Push X for each a and pop X for each a after the b’s.
+:::step{why="The two outer blocks have the same length."}
+Push X for each a. After the b’s, pop X for each a.
 :::
 
-:::step{why="The first b shows that the first half is over."}
+:::step{why="They only show that the first block is over."}
 The b’s leave the stack alone.
 :::
 
@@ -243,16 +243,16 @@ No guess. The b’s are a **mark**, however many there are.
 ::::example{#ex-not-mirror view="row" level="gate" title="Every string that is not a palindrome" adds="to show that two things differ, guess one place" depth="quick"}
 Design a PDA for all strings over {a, b} with $w \ne w^R$.
 
-:::step{why="One bad pair is enough."}
-Two places at the same distance from the two ends must differ.
+:::step{why="One mistake is enough to break the mirror."}
+Look for one bad pair: two places equally far from the two ends, with different letters.
 :::
 
-:::step{why="Guess the first place, and count its distance."}
-Push X for each letter before it. Remember the letter in the state.
+:::step{why="The X’s store the distance from the start."}
+Push X for each letter before the first place. There, keep the letter in the state.
 :::
 
-:::step{why="Skip some letters, then guess the partner."}
-It must be the other letter. After it, one letter for each X must follow.
+:::step{why="That makes both distances equal."}
+Skip some letters and guess the partner. It must be the other letter, and then one letter for each X must follow.
 :::
 
 :::answer
@@ -315,12 +315,12 @@ Never test $n \ne m$ directly. Write it as $n > m$ **or** $n < m$, and keep both
 ::::example{#ex-one-more view="row" level="easy" title="Exactly one a too many" adds="test an exact difference by looking under the top" depth="quick"}
 Accept $\{a^{m+1}b^m \mid m \ge 0\}$.
 
-:::step{why="After matching, exactly one X must be left."}
-Pop one X without reading.
+:::step{why="Exactly one X must be left."}
+After matching, pop one X without reading.
 :::
 
-:::step{why="Now Z must show."}
-If X shows, there were more a’s left.
+:::step{why="If X shows, there were more a’s left."}
+Accept only if Z shows now.
 :::
 
 :::answer
@@ -334,12 +334,12 @@ To test “exactly one”, take it away and look **under** it.
 ::::example{#ex-near view="row" level="medium" title="Nearly equal" adds="a small tolerance is a few more endings" depth="quick"}
 Accept $\{a^nb^m \mid |n - m| \le 1\}$.
 
-:::step{why="Split it into three cases."}
-$n = m$, $n = m + 1$ and $m = n + 1$.
+:::step{why="A difference of at most 1 allows nothing else."}
+Write three cases: $n = m$, $n = m + 1$ and $m = n + 1$.
 :::
 
-:::step{why="Give each case its own way out."}
-Z on top; one X above Z; one b more with Z on top.
+:::step{why="Each case ends with its own picture of the stack."}
+Accept with Z on top, with one X above Z, or after one more b with Z on top.
 :::
 
 :::answer
@@ -353,11 +353,11 @@ Three endings after the same matching.
 ::::example{#ex-state-helps view="row" level="medium" title="Equal, and an even number" adds="a remainder goes into the state, the comparison into the stack" depth="quick"}
 Accept $\{a^nb^n \mid n \ge 2 \text{ is even}\}$.
 
-:::step{why="“Even” needs one bit."}
+:::step{why="“Even” needs one bit, and a state can keep it."}
 Let two states take turns while the a’s are read.
 :::
 
-:::step{why="Equality needs the stack."}
+:::step{why="Then the number of a’s is even when matching begins."}
 Only the second a of a pair may lead on to the b’s.
 :::
 
@@ -372,12 +372,12 @@ Conditions about remainders go into the **state**. The stack stays free for the 
 ::::example{#ex-not-double view="row" level="gate" title="Not twice as many" adds="different endings work for a ratio too" depth="quick"}
 Accept $\{a^nb^m \mid m \ne 2n\}$.
 
-:::step{why="First build the machine for $m = 2n$."}
+:::step{why="This is the machine for $m = 2n$."}
 Push XX for each a, pop X for each b.
 :::
 
-:::step{why="Then keep the two unequal endings."}
-X left over means $m < 2n$. A b with Z on top means $m > 2n$.
+:::step{why="These are the two ways to be unequal: $m < 2n$ and $m > 2n$."}
+Accept if an X is left, or if a b comes with Z on top.
 :::
 
 :::answer
@@ -428,10 +428,10 @@ Choose weights so that a good string adds up to 0. A push adds, a pop subtracts.
 Accept all strings with $\#a = \#b + 1$.
 
 :::step{why="The stack holds the lead."}
-At the end the lead must be one A.
+At the end the stack must hold one A above Z.
 :::
 
-:::step{why="Look under it."}
+:::step{why="A second A below it would mean a lead of two."}
 Pop A without reading, and check for Z.
 :::
 
@@ -450,8 +450,8 @@ Change the lead machine so that it accepts balanced brackets.
 Delete the moves that push a lead for “)”.
 :::
 
-:::step{why="Then “)” with Z on top gets stuck."}
-Only “(” can lead.
+:::step{why="Z means that no bracket is open."}
+Now “)” with Z on top gets stuck.
 :::
 
 :::answer
@@ -465,11 +465,11 @@ Balanced = equal numbers **and** no beginning with more “)”. Two deleted mov
 ::::example{#ex-two-kinds view="row" level="gate" title="Two kinds of brackets" adds="the stack must know which symbol is open, not only how many" depth="quick"}
 Accept balanced strings over ( ) [ ]. Is one counter for each kind enough?
 
-:::step{why="Test a string with equal numbers."}
-`([)]` has one pair of each kind, but the pairs cross.
+:::step{why="Two counters would accept it."}
+Test `([)]`. It has one pair of each kind, but the pairs cross.
 :::
 
-:::step{why="So the order of the open brackets matters."}
+:::step{why="The bracket opened last must close first."}
 Push the bracket itself. A closing bracket must meet its own kind on top.
 :::
 
@@ -540,11 +540,11 @@ Join the blocks that must match. Arcs side by side or nested: one stack is enoug
 Accept $\{a^ib^ic^k \mid i, k \ge 1\}$.
 
 :::step{why="Only the first two blocks are linked."}
-Match them as always.
+Match a with b as always.
 :::
 
-:::step{why="With Z on top, the c’s come."}
-Read them and leave the stack alone.
+:::step{why="Their number is free."}
+With Z on top, read the c’s and leave the stack alone.
 :::
 
 :::answer
@@ -559,7 +559,7 @@ A free block needs a loop, not a counter.
 Accept $\{a^ib^jc^k \mid k = 2i + j, \; i, j \ge 1\}$.
 
 :::step{why="Each a owes two c’s, each b owes one."}
-Push XX for a, X for b.
+Push XX for each a, X for each b.
 :::
 
 :::step{why="Every c pays one debt."}
@@ -577,11 +577,11 @@ The c’s do not care who made the debt.
 ::::example{#ex-four view="row" level="gate" title="Four blocks, one equation" adds="crossing arcs are harmless when only a sum counts" depth="quick"}
 Accept $\{a^ib^jc^kd^l \mid i + j = k + l\}$.
 
-:::step{why="Write all on one side."}
-$i + j - k - l = 0$: two blocks push, two blocks pop.
+:::step{why="With all terms on one side, the sign is the job."}
+Write $i + j - k - l = 0$: two blocks push, two blocks pop.
 :::
 
-:::step{why="All debts are alike."}
+:::step{why="Only the sum counts, so all debts are alike."}
 One symbol X is enough.
 :::
 
@@ -647,12 +647,12 @@ For “or”, build one machine per rule and guess. For “and” of two rules a
 ::::example{#ex-first-letter view="row" level="easy" title="An “or” without a guess" adds="an “or” that the first letter decides" depth="quick"}
 Accept $\{a^nb^n\} \cup \{b^na^n\}$ with $n \ge 1$.
 
-:::step{why="Look at the first letter."}
-a means the first language, b the second.
+:::step{why="The first letter tells which language it is."}
+Push A for a first a, B for a first b.
 :::
 
-:::step{why="So nothing has to be guessed."}
-A stack of A’s means the a’s came first, a stack of B’s means the b’s did.
+:::step{why="The symbol on the stack remembers the choice, so nothing is guessed."}
+Pop A for each b, and B for each a.
 :::
 
 :::answer
@@ -670,8 +670,8 @@ Accept $\{a^ib^jc^kd^l \mid i = j \text{ and } k = l\}$ with all at least 1.
 Match a with b until Z shows.
 :::
 
-:::step{why="The stack is empty again."}
-Use it a second time for c and d.
+:::step{why="It is empty again."}
+Use the stack a second time for c and d.
 :::
 
 :::answer
@@ -685,12 +685,12 @@ Use it a second time for c and d.
 ::::example{#ex-unequal-pair view="row" level="gate" title="One of two differences" adds="a PDA for almost everything except aⁿbⁿcⁿ" depth="quick"}
 Accept $\{a^ib^jc^k \mid i \ne j \text{ or } j \ne k\}$ with $i, j, k \ge 1$. Which strings are left out?
 
-:::step{why="Guess which pair is different."}
-Then use the two unequal endings for that pair, and let the other block pass. The figure shows the half for a and b.
+:::step{why="One different pair is enough. The figure shows the half for a and b."}
+Guess which pair is different. Use the two unequal endings for it, and let the other block pass.
 :::
 
-:::step{why="Left out are the strings where neither pair differs."}
-$i = j$ and $j = k$.
+:::step{why="Then neither pair differs."}
+Left out: $i = j$ and $j = k$.
 :::
 
 :::answer

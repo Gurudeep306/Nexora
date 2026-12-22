@@ -90,12 +90,12 @@ But a string is accepted only when every letter has been read.
 ::::example{#ex-leftover view="row" level="easy" title="The string ends too early" adds="reading the whole string is not yet accepting it" depth="quick"}
 A machine stores X for each a and pops X for each b. It accepts when Z shows. What happens on `aab`?
 
-:::step{why="Follow the stack, top first."}
-Z, XZ, XXZ, XZ.
+:::step{why="Two a’s push two X’s, and one b pops one."}
+The stack runs Z, XZ, XXZ, XZ.
 :::
 
 :::step{why="The string has ended, but the last move needs Z on top."}
-X is on top, so no move is left.
+X is on top, so the run stops here.
 :::
 
 :::answer
@@ -128,12 +128,12 @@ Yes. Two moves, no letter read, and f accepts.
 ::::example{#ex-all-a view="row" level="medium" title="Many branches, one winner" adds="many guesses, and still only one good run" depth="quick"}
 The machine for palindromes of any length reads `aaa`. How many branches accept?
 
-:::step{why="A branch is fixed by its guess of the middle."}
-The first half and the second half must have the same length.
+:::step{why="Every stored letter is matched by one letter."}
+The part before the middle and the part after it must have the same length.
 :::
 
 :::step{why="The length is 3, so one letter must be the middle."}
-Only the branch that skips the second a has one letter on each side.
+Only the branch that skips the second a does this.
 :::
 
 :::answer
@@ -151,8 +151,8 @@ From p, the machine may push X again and again **without reading**. Then it goes
 For $a^n$, guess: push exactly n X’s first.
 :::
 
-:::step{why="Then every a finds its X."}
-After the last a, Z shows.
+:::step{why="There are as many X’s as a’s."}
+Pop one X for each a. After the last a, Z shows.
 :::
 
 :::answer
@@ -213,8 +213,8 @@ What is on top when the machine enters its accepting state? Z: **equal**. X: **m
 ::::example{#ex-two-pushers view="row" level="easy" title="Two letters push the same symbol" adds="one symbol for two letters stores a length, not the letters" depth="quick"}
 Both a and b push X. Each c pops X. The order is first a’s and b’s mixed, then c’s. What is the language?
 
-:::step{why="The stack holds one X for each letter before the c’s."}
-It knows how many letters there were, not which ones.
+:::step{why="a and b push the same symbol, so it knows how many there were, not which ones."}
+Before the c’s, the stack holds one X for each letter.
 :::
 
 :::step{why="Z must show at the end."}
@@ -232,12 +232,12 @@ $\{wc^n \mid w \in \{a, b\}^*, \; |w| = n\}$
 ::::example{#ex-double-pop view="row" level="medium" title="One b takes two" adds="an ε-move belongs to the slope of the letter before it" depth="quick"}
 Each a pushes X. Each b pops X and goes to h. From h, a move without a letter pops one more X. What is the language?
 
-:::step{why="Give each letter its slope."}
+:::step{why="After each b, the machine must pop once more before it can go on."}
 a is $+1$. A b together with the ε-move is $-2$.
 :::
 
-:::step{why="The line ends at zero."}
-$n - 2m = 0$.
+:::step{why="The height must be back at zero at the end."}
+$n - 2m = 0$
 :::
 
 :::answer
@@ -251,11 +251,11 @@ $\{a^{2m}b^m \mid m \ge 1\}$. An ε-move is part of the letter before it.
 ::::example{#ex-unchecked view="row" level="gate" title="A stack nobody looks at" adds="a stack that is never tested adds nothing" depth="quick"}
 Each a pushes X on p. A move without a letter goes from p to q, and q reads b’s and leaves the stack alone. q accepts. Is the language regular?
 
-:::step{why="Find the move that needs a special top."}
-There is none. Every move works with any top.
+:::step{why="Every move has ε in the place of the top."}
+Look for a move that needs a special top. There is none.
 :::
 
-:::step{why="So the stack never stops a run."}
+:::step{why="A stack that no move asks for never stops a run."}
 Only the order counts: a’s, then b’s.
 :::
 
@@ -270,12 +270,12 @@ Yes: $a^*b^*$. A stack that is never **tested** adds nothing.
 ::::example{#ex-wrong-symbol view="row" level="gate" title="The symbols do not meet" adds="check that everything popped is also pushed" depth="quick"}
 Each a pushes X. Each b pops **Y**. The machine starts matching at the first b and accepts when Z shows at the end. What is the language?
 
-:::step{why="A b needs Y on top."}
-No move ever pushes Y, so no b can be read.
+:::step{why="A b needs Y on top, and no move ever pushes Y."}
+No b can be read.
 :::
 
-:::step{why="Without b’s, Z must still be on top."}
-That happens only when no a was read either.
+:::step{why="Without b’s nothing is popped, so one a would keep Z covered."}
+No a may be read either.
 :::
 
 :::answer
@@ -351,7 +351,7 @@ No move removes Z? Then $N(P) = \varnothing$, whatever else the machine does.
 p reads a’s with Z on top and keeps Z. A move `ε, Z/ε` leads from p to q, and q accepts. Find $L(P)$ and $N(P)$.
 
 :::step{why="State q is reached only by the move that removes Z."}
-So “in q” and “stack empty” happen together.
+“In q” and “stack empty” happen together.
 :::
 
 :::answer
@@ -365,12 +365,12 @@ $L(P) = N(P) = a^*$. The two can agree for one machine, but only by design.
 ::::example{#ex-both-ends view="row" level="medium" title="One machine, a range and an equation" adds="final state gives a range where empty stack gives an equation" depth="quick"}
 p pushes X for each a, then goes to q without reading. q pops X for each b and has the move `ε, Z/ε`. q accepts. Find $L(P)$ and $N(P)$.
 
-:::step{why="By final state, being in q after the last letter is enough."}
-Leftover X’s do not matter: $m \le n$.
+:::step{why="Being in q after the last letter is enough, so leftover X’s do not matter."}
+By final state: $m \le n$.
 :::
 
-:::step{why="By empty stack, Z must go too, and Z is under all X’s."}
-So every X was popped: $m = n$.
+:::step{why="Z must go too, and Z is under all the X’s."}
+By empty stack: $m = n$.
 :::
 
 :::answer
@@ -384,7 +384,7 @@ $L(P) = \{a^nb^m \mid m \le n\}$ and $N(P) = \{a^nb^n \mid n \ge 0\}$.
 ::::example{#ex-why-dollar view="row" level="gate" title="Why a new bottom is needed" adds="what the new bottom marker protects from" depth="quick"}
 An old machine rejects `a`: it pops Z and stops in p, which does not accept. Someone turns it into an empty-stack machine and forgets the new bottom. What goes wrong?
 
-:::step{why="The old machine has emptied its stack on `a`."}
+:::step{why="The old machine pops Z on `a`, so its stack is empty."}
 By empty stack, `a` is now accepted.
 :::
 
@@ -438,12 +438,12 @@ For $a^nb^m$ of length $\ell$: $m \le n$ gives $\lfloor \ell/2 \rfloor + 1$ stri
 ::::example{#ex-both-letters view="row" level="easy" title="Both letters are required" adds="a block that may not be empty changes the first value of m" depth="quick"}
 How many strings $a^nb^m$ of length 8 have $1 \le m < n$?
 
-:::step{why="Put $n = 8 - m$."}
-$m < 8 - m$ gives $m < 4$.
+:::step{why="The length ties n to m, so one unknown is left."}
+Put $n = 8 - m$. Then $m < 8 - m$, so $m < 4$.
 :::
 
-:::step{why="m starts at 1."}
-$m = 1, 2, 3$.
+:::step{why="At least one b is required."}
+$m = 1, 2, 3$
 :::
 
 :::answer
@@ -457,12 +457,12 @@ $m = 1, 2, 3$.
 ::::example{#ex-between view="row" level="medium" title="A lower and an upper limit" adds="two limits on m, solved one at a time" depth="quick"}
 How many strings $a^nb^m$ of length 12 have $n \le m \le 2n$?
 
-:::step{why="Put $n = 12 - m$ in the left part."}
-$12 - m \le m$ gives $m \ge 6$.
+:::step{why="The length leaves only one unknown."}
+Put $n = 12 - m$ in the left part: $12 - m \le m$, so $m \ge 6$.
 :::
 
-:::step{why="And in the right part."}
-$m \le 24 - 2m$ gives $m \le 8$.
+:::step{why="Both limits must hold."}
+The right part: $m \le 24 - 2m$, so $m \le 8$.
 :::
 
 :::answer
@@ -495,12 +495,12 @@ $2^5 = 32$. Count the letters that can still be **chosen**.
 ::::example{#ex-free-tail view="row" level="gate" title="A block that is free" adds="a free block takes whatever length is left" depth="quick"}
 How many strings of length 10 are in $\{a^nb^nc^k \mid n, k \ge 0\}$?
 
-:::step{why="One unknown fixes the string."}
+:::step{why="n fixes the whole string."}
 $2n + k = 10$, so $k = 10 - 2n$.
 :::
 
 :::step{why="k may not be negative."}
-$n = 0, 1, 2, 3, 4, 5$.
+$n = 0, 1, 2, 3, 4, 5$
 :::
 
 :::answer
@@ -553,11 +553,11 @@ A limit such as 10, 100 or $k$ makes the machine finite. Mark **regular**.
 ::::example{#ex-small-mirror view="row" level="easy" title="A mirror in three places" adds="a limit on the stack counted as a number of strings" depth="quick"}
 The machine for $ww^R$ over {a, b} gets a stack with 3 places, and Z takes one. How many strings can it still accept?
 
-:::step{why="Every letter of $w$ needs a place."}
+:::step{why="Every letter of $w$ needs a place, and two are free."}
 So $|w| \le 2$.
 :::
 
-:::step{why="Count the choices for $w$."}
+:::step{why="$w$ has length 0, 1 or 2, with two choices for each letter."}
 $1 + 2 + 4 = 7$
 :::
 
@@ -591,12 +591,12 @@ An even number of a’s. Replacing the top is **memory of fixed size**.
 ::::example{#ex-no-need view="row" level="gate" title="Unlimited, and never used" adds="a machine can limit its own stack" depth="quick"}
 Moves of p: `a, Z/XZ` and `b, X/ε`. p accepts when Z shows. No limit is given. Is the language regular?
 
-:::step{why="After one a, X is on top."}
-No move reads a with X on top, so a second a gets stuck.
+:::step{why="After one a, X is on top, and no move reads a with X on top."}
+A second a in a row gets stuck.
 :::
 
 :::step{why="The stack never holds more than X and Z."}
-It has a limit by itself.
+The machine has a limit by itself.
 :::
 
 :::answer
@@ -610,12 +610,12 @@ Yes: $(ab)^*$. Look at what the moves **allow**, not at the word “stack”.
 ::::example{#ex-depth view="row" level="gate" title="Brackets with a limited depth" adds="a limit on the depth of nesting makes brackets regular" depth="quick"}
 Brackets are balanced and never nested deeper than 3. Is that language regular?
 
-:::step{why="The stack is needed only for the depth."}
-The depth is 0, 1, 2 or 3.
+:::step{why="There is one kind of bracket, so the stack holds nothing else."}
+Keep only the depth: 0, 1, 2 or 3.
 :::
 
-:::step{why="Four values fit in four states."}
-A fifth, dead state catches the mistakes.
+:::step{why="A fixed number of values fits in states."}
+Four states are enough, and a dead state for mistakes.
 :::
 
 :::answer

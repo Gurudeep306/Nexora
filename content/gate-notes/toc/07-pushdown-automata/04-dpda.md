@@ -83,12 +83,12 @@ Cross out the finite and the Turing pairs. The pair with “pushdown” is the o
 ::::example{#ex-dfa-inside view="row" level="easy" title="A DFA in disguise" adds="how a DFA is written as a DPDA" depth="quick"}
 Turn the DFA for “an odd number of a’s” into a DPDA.
 
-:::step{why="Keep the states and arrows."}
-Let every move see Z and put Z back.
+:::step{why="A DPDA move must name the top symbol."}
+Keep the states and arrows. Every move sees Z and puts Z back.
 :::
 
-:::step{why="Nothing else may move."}
-No ε-moves, so there is never a choice.
+:::step{why="A DFA has one arrow for each letter, so there is never a choice."}
+Add nothing else.
 :::
 
 :::answer
@@ -102,12 +102,12 @@ Every DFA becomes a DPDA in this way, so every regular language is a DCFL.
 ::::example{#ex-unneeded-guess view="row" level="medium" title="A guess that was not needed" adds="removing a guess that the letters make unnecessary" depth="quick"}
 A PDA pushes X for each a and may go to the matching state at any time without reading. Does its language $a^nb^n$, $n \ge 1$, need a guess?
 
-:::step{why="The machine guesses when the a’s end."}
-But the first b shows it.
+:::step{why="The move to the matching state reads nothing."}
+Find what is guessed: the end of the a’s.
 :::
 
-:::step{why="Go to the matching state **on** the first b."}
-`b, X/ε` from p to q. No choice is left.
+:::step{why="The first b already shows that the a’s are over."}
+Move to the matching state **on** the first b: `b, X/ε`.
 :::
 
 :::answer
@@ -121,12 +121,12 @@ No. A machine that guesses proves nothing about the language. In the figure you 
 ::::example{#ex-complement view="row" level="gate" title="Turn yes into no" adds="exchange yes and no, and why a guess would break it" depth="quick"}
 A DPDA accepts $\{a^nb^m \mid n \ge m\}$: it stores the a’s, pops for the b’s, and both states accept. Build one for **all other** strings over {a, b}.
 
-:::step{why="First let every string be read to its end."}
-A b with Z on top, or an a after a b, has no move. Send it to a dead state that reads everything.
+:::step{why="The new machine must read each string to its end."}
+Send every missing move to a dead state that reads everything: a b with Z on top, or an a after a b.
 :::
 
-:::step{why="Then exchange accepting and other states."}
-Only “dead” accepts now.
+:::step{why="Each string has one run, so it ends in exactly one of the two groups."}
+Exchange accepting and other states. Only “dead” accepts now.
 :::
 
 :::answer
@@ -211,12 +211,12 @@ context-free, so $D$ cannot exist.
 ::::example{#ex-zero-one view="row" level="easy" title="The first 1 is the signal" adds="two different letters are their own signal" depth="quick"}
 Is $\{0^n1^n \mid n \ge 1\}$ a DCFL?
 
-:::step{why="While 0s come, store."}
-There is nothing else to do.
+:::step{why="While 0s come, there is nothing else to do."}
+Store X for each 0.
 :::
 
-:::step{why="The first 1 says: match now."}
-A 0 after it is an error.
+:::step{why="The new letter says: match now."}
+From the first 1 on, pop X for each 1.
 :::
 
 :::answer
@@ -230,12 +230,12 @@ Yes. Two blocks of different letters always carry their own signal.
 ::::example{#ex-more-b view="row" level="medium" title="More is allowed" adds="a deterministic machine with a free end" depth="quick"}
 Is $\{a^nb^m \mid m \ge n \ge 1\}$ a DCFL?
 
-:::step{why="Match b’s until Z shows."}
-Then the condition is met.
+:::step{why="Then $m \ge n$ already holds."}
+Match b’s until Z shows.
 :::
 
-:::step{why="More b’s may follow."}
-A loop `b, Z/Z` reads them.
+:::step{why="More b’s are allowed."}
+Read the other b’s with the loop `b, Z/Z`.
 :::
 
 :::answer
@@ -269,11 +269,11 @@ Yes. The signal may come late, as long as it comes **before** the first differen
 Is $\{a^nb^nc\} \cup \{a^nb^{2n}d\}$, $n \ge 1$, a DCFL?
 
 :::step{why="The mark is the **last** letter."}
-While the b’s are read, the machine does not know whether one or two b’s belong to each a.
+While the b’s are read, the machine does not know whether to match one or two b’s with each a.
 :::
 
-:::step{why="Can the state keep both possibilities open?"}
-No. After n b’s one possibility needs an empty stack, the other needs n more.
+:::step{why="After n b’s, one needs an empty stack and the other needs n more."}
+The state cannot keep both possibilities open.
 :::
 
 :::answer
@@ -348,8 +348,8 @@ end, so the trees stay different.
 ::::example{#ex-ab-star view="row" level="easy" title="It looks like matching" adds="equal numbers can still be regular" depth="quick"}
 Where does $\{(ab)^n \mid n \ge 0\}$ stand?
 
-:::step{why="Each a is answered at once."}
-No count has to be kept: two states are enough.
+:::step{why="Each a is answered at once, so no count has to be kept."}
+Two states are enough.
 :::
 
 :::answer
@@ -363,12 +363,12 @@ It is **regular**. Equal numbers alone do not make a language hard; the distance
 ::::example{#ex-plus-tail view="row" level="medium" title="Matching, then a free block" adds="joining two LL parts" depth="quick"}
 Where does $\{a^nb^nc^m \mid n, m \ge 0\}$ stand?
 
-:::step{why="It counts, so it is not regular."}
-Look for an LL grammar next.
+:::step{why="The a’s must be counted."}
+It is not regular.
 :::
 
-:::step{why="Write one part after the other."}
-S → AC, A → aAb | ε, C → cC | ε. One letter always picks the rule.
+:::step{why="One part follows the other, and one letter always picks the rule."}
+Write an LL grammar: S → AC, A → aAb | ε, C → cC | ε.
 :::
 
 :::answer
@@ -382,12 +382,12 @@ It has an **LL(1)** grammar, so it is deterministic and unambiguous too.
 ::::example{#ex-dangling view="row" level="gate" title="More a’s than b’s" adds="the “else” of programs: deterministic, but not LL" depth="quick"}
 Where does $\{a^nb^m \mid n \ge m \ge 0\}$ stand? It is the pattern of “if … else” in programs.
 
-:::step{why="A DPDA is easy."}
-Push the a’s, pop for the b’s, accept with anything left.
+:::step{why="No move needs a guess."}
+A DPDA is easy: push the a’s, pop for the b’s, accept with anything left.
 :::
 
-:::step{why="An LL parser must decide at each a whether a b will answer it."}
-The answer may come after any number of letters, so no fixed $k$ is enough.
+:::step{why="At each a it must decide whether a b will answer it, and that b can be any distance away."}
+An LL parser fails for every fixed $k$.
 :::
 
 :::answer
@@ -402,10 +402,10 @@ It is a **DCFL** with no LL($k$) grammar. That is why parsers treat “else” w
 Where do all palindromes over {a, b} stand?
 
 :::step{why="No letter marks the middle."}
-So no DPDA accepts them.
+No DPDA accepts them.
 :::
 
-:::step{why="But each palindrome is built in one way only: from outside to inside."}
+:::step{why="The outer letters fix the rule, from outside to inside."}
 S → aSa | bSb | a | b | ε gives one tree for each string.
 :::
 
@@ -461,12 +461,12 @@ If one accepted string begins another, no DPDA accepts the language by empty sta
 ::::example{#ex-last-letter view="row" level="easy" title="A last letter saves it" adds="a last letter works as an end mark" depth="quick"}
 Can a DPDA accept $\{a^nc \mid n \ge 0\}$ by empty stack?
 
-:::step{why="Does one string begin another?"}
-No: c comes only at the end.
+:::step{why="An empty stack cannot go on reading."}
+Check whether one string begins another. No: c comes only at the end.
 :::
 
-:::step{why="So the machine knows when to stop."}
-`a, Z/Z` and `c, Z/ε`
+:::step{why="The c tells the machine when to empty the stack."}
+Use `a, Z/Z` and `c, Z/ε`.
 :::
 
 :::answer
@@ -480,12 +480,12 @@ Yes. The c works as an end mark.
 ::::example{#ex-finite view="row" level="medium" title="Even two strings can be too many" adds="even a finite language can fail" depth="quick"}
 Which can a DPDA accept by empty stack: {a, ab} or {aa, ab}?
 
-:::step{why="`a` begins `ab`."}
-After `a` the stack must be empty, and then b cannot be read.
+:::step{why="`a` begins `ab`: after a the stack must be empty, and then b cannot be read."}
+{a, ab} is impossible.
 :::
 
-:::step{why="`aa` and `ab` have the same length."}
-Neither begins the other. Empty the stack after the second letter.
+:::step{why="Both strings have length 2, so neither begins the other."}
+For {aa, ab}, empty the stack after the second letter.
 :::
 
 :::answer
@@ -499,12 +499,12 @@ Only {aa, ab}. So a DPDA with empty stack fails even on some **finite** language
 ::::example{#ex-closed-last view="row" level="gate" title="Closed at the last letter" adds="two bracket languages, one possible and one not" depth="quick"}
 Accept by empty stack, without guessing: (a) all balanced strings except ε, (b) those where the first bracket closes at the very end.
 
-:::step{why="(a) `()` begins `()()`, and both are balanced."}
-So (a) is impossible.
+:::step{why="`()` begins `()()`, and both are balanced."}
+(a) is impossible.
 :::
 
-:::step{why="(b) The depth is 0 only after the last letter."}
-So no string begins another. Pop the last symbol together with the last bracket.
+:::step{why="The depth is 0 only at the end, so no string begins another."}
+(b) is possible. Pop the last symbol together with the last bracket.
 :::
 
 :::answer

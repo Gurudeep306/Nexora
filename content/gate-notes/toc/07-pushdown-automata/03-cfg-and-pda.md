@@ -101,12 +101,12 @@ use at each expansion.
 ::::example{#ex-regular view="row" level="easy" title="A regular grammar works too" adds="the method also covers regular grammars" depth="quick"}
 Build the machine for S → aS | b and run `aab`.
 
-:::step{why="Two rules and two letters."}
-`ε, S/aS`, `ε, S/b`, `a, a/ε`, `b, b/ε`
+:::step{why="One expand move for each rule, one match move for each letter."}
+Write the moves: `ε, S/aS`, `ε, S/b`, `a, a/ε`, `b, b/ε`.
 :::
 
-:::step{why="Write the stack, top first."}
-S, aS, S, aS, S, b, empty
+:::step{why="Expand S, then match the letter on top."}
+The stack, top first: S, aS, S, aS, S, b, empty.
 :::
 
 :::answer
@@ -120,12 +120,12 @@ Accepted after 6 moves. The stack never holds more than two symbols, as you expe
 ::::example{#ex-two-trees view="row" level="medium" title="Two trees, two runs" adds="the number of parse trees is the number of accepting runs" depth="quick"}
 S → SS | () generates `()()()`. How many accepting runs has the machine?
 
-:::step{why="A run is a leftmost derivation."}
-And each parse tree has exactly one leftmost derivation.
+:::step{why="Each accepting run is one leftmost derivation."}
+Count leftmost derivations instead of runs.
 :::
 
-:::step{why="Count the trees."}
-The first S splits off one pair or two pairs: 2 trees.
+:::step{why="Each parse tree has exactly one leftmost derivation."}
+Count parse trees: the first S makes one pair or two pairs, so 2 trees.
 :::
 
 :::answer
@@ -139,12 +139,12 @@ The first S splits off one pair or two pairs: 2 trees.
 ::::example{#ex-left-recursion view="row" level="medium" title="A rule that starts with itself" adds="a branch that never ends does no harm" depth="quick"}
 E → E+a | a. On input `a+a`, can the machine expand forever?
 
-:::step{why="The rule puts E on top again and reads nothing."}
-So one branch grows the stack without end.
+:::step{why="E → E+a puts E on top again and reads nothing."}
+One branch expands E again and again, and its stack grows without end.
 :::
 
-:::step{why="Another branch stops in time."}
-E, E+a, a+a, and then three matches.
+:::step{why="It uses E → a in time."}
+Another branch has E, E+a, a+a, and then three matches.
 :::
 
 :::answer
@@ -158,12 +158,12 @@ Yes, and it still **accepts**. Endless branches do no harm to a PDA. A real pars
 ::::example{#ex-greibach view="row" level="gate" title="One move for each letter" adds="expand and match in one move" depth="quick"}
 In S → aSB | aB, B → b every right side starts with a letter. Can expand and match be done in one move?
 
-:::step{why="The new top is a letter that must be read next anyway."}
-Read it at once and push only the rest.
+:::step{why="That letter would be on top, and it must be read next anyway."}
+Read the first letter at once and push only the rest.
 :::
 
-:::step{why="Write the three moves."}
-`a, S/SB`, `a, S/B` and `b, B/ε`
+:::step{why="One move for each rule."}
+The three moves: `a, S/SB`, `a, S/B` and `b, B/ε`.
 :::
 
 :::answer
@@ -261,8 +261,8 @@ Two rules. With the two rules for X they give $a^nb^n$, and $[p\,Z\,q]$ is the s
 ::::example{#ex-three-symbols view="row" level="gate" title="A push of three" adds="how fast the number of rules grows with the push" depth="quick"}
 A machine has 2 states and the move `a, Z/XXZ`. How many rules does this one move give? And with 3 states?
 
-:::step{why="Three symbols must be removed, one after another."}
-Choose the state after each: three free choices.
+:::step{why="X, X and Z must be removed, one after another."}
+Choose the state after each symbol: three free choices.
 :::
 
 :::step{why="Each choice has as many values as there are states."}
