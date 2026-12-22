@@ -1,4 +1,4 @@
-"""Chapter 3: every trick is proved, where it works and where it is said to fail."""
+"""Chapter 3: every trick is proved, where it works and where it is said to fail. The folded examples are in _ch03_examples.py."""
 from itertools import combinations, product as cross
 import os
 import random
@@ -8,6 +8,7 @@ import sys
 sys.path.insert(0, os.path.dirname(__file__))
 from _lib03 import *  # noqa: F403,E402
 from _tricks import finish, proves  # noqa: E402
+import _ch03_examples  # noqa: E402,F401
 from ch03_pyqs import recovered_2007  # noqa: E402
 
 random.seed(33)

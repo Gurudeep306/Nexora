@@ -63,6 +63,63 @@ Run `000` and then `001`, and work out what each option would write. Most option
 - **Example:** the number machine in the figure turns 000 into 111, so it does not add 1.
 :::
 
+::::example{#ex-flip view="row" level="easy" title="One state can be enough" adds="a machine with no memory at all" depth="quick"}
+A Mealy machine has one state S: 0 → S/1 and 1 → S/0. What does it write for `0110`, and what is its job?
+
+:::step{why="There is one state, so the machine remembers nothing."}
+Each output depends only on the bit just read.
+:::
+
+:::step{why="Read the two labels."}
+0 becomes 1, and 1 becomes 0.
+:::
+
+:::answer
+`1001`. It writes the 1’s complement, bit by bit.
+:::
+
+:::machine{#fig-ex-flip spec="toc-03-ex-flip" depth="quick"}
+:::
+::::
+
+::::example{#ex-share-or-not view="row" level="medium" title="May two matches share a 1?" adds="overlapping and separate matches" depth="quick"}
+Two machines write 1 when they find `11`. In Z both read 1 → O/0. In O the first has 1 → O/1, the second 1 → Z/1. What do they write for `1111`?
+
+:::step{why="The first stays in O: the 1 just read can start the next match."}
+Output `0111`: three matches.
+:::
+
+:::step{why="The second goes back to Z: it forgets the 1 it has used."}
+Output `0101`: two matches.
+:::
+
+:::answer
+`0111` with overlaps, `0101` without. One arrow makes the difference.
+:::
+
+:::machine{#fig-ex-share-or-not spec="toc-03-ex-share-or-not" depth="quick"}
+:::
+::::
+
+::::example{#ex-every-second view="row" level="gate" title="Half of the ones" adds="from the diagram to a count for every input" depth="quick"}
+E: 0 → E/0, 1 → O/0. O: 0 → O/0, 1 → E/1. The input has 17 ones, at any places. How many ones does the output have?
+
+:::step{why="0-arrows are loops that write 0."}
+Only the ones of the input matter.
+:::
+
+:::step{why="The ones go in turn E → O and O → E."}
+Only the second of each two writes 1.
+:::
+
+:::answer
+$\lfloor 17 / 2 \rfloor = 8$. The machine writes 1 at every second 1.
+:::
+
+:::machine{#fig-ex-every-second spec="toc-03-ex-every-second" depth="quick"}
+:::
+::::
+
 :::pyq{id="cse-2021-2-cs-28" view="row" title="Replace the first 1 of every run" tests="ex-writes" depth="quick"}
 :::
 :::pyq{id="cse-2005-cs-63" view="row" title="A number, least significant bit first" tests="fig-writes" depth="quick"}
@@ -113,6 +170,63 @@ Adding $k$ numbers, the carry is one of 0 to $k - 1$. So $k$ states are enough, 
 - **Example:** five binary numbers: carries 0 to 4, so 5 states.
 :::
 
+::::example{#ex-last-carry view="row" level="easy" title="Where does the last carry go?" adds="the input needs one more pair of zeros" depth="quick"}
+The adder reads `11` and `01` from the right. After two pairs, what has it written, and is the sum complete?
+
+:::step{why="$1 + 1 = 10$: write 0, carry 1."}
+Then $1 + 0 + 1 = 10$: write 0, carry 1.
+:::
+
+:::step{why="The machine writes one bit for each pair. The carry is still in the state."}
+Feed one more pair, 0 and 0. It writes 1.
+:::
+
+:::answer
+It has written `00`. With the extra zeros the sum is `100`: $3 + 1 = 4$.
+:::
+
+:::machine{#fig-ex-last-carry spec="toc-03-ex-last-carry" depth="quick"}
+:::
+::::
+
+::::example{#ex-times-three view="row" level="medium" title="Multiply by 3" adds="a fixed factor is a finite job" depth="quick"}
+Can a finite machine multiply a binary number of any length by 3, reading from the right? How many states?
+
+:::step{why="$3x$ is a sum of a fixed number of terms. For each bit $b$ with carry $c$, compute $3b + c$."}
+Write the last bit of it, and carry the rest.
+:::
+
+:::step{why="With $c \le 2$ the largest value is $3 + 2 = 5$, and its carry is 2."}
+The carries are 0, 1 and 2.
+:::
+
+:::answer
+Yes, with 3 states. Multiplying two **inputs** of any length is not possible.
+:::
+
+:::machine{#fig-ex-times-three spec="toc-03-ex-times-three" depth="quick"}
+:::
+::::
+
+::::example{#ex-divide-three view="row" level="gate" title="Divide by 3 from the left" adds="the state is the remainder, not the carry" depth="quick"}
+Long division by 3 starts at the **left** end of a binary number. What must be remembered, and what does the machine write for `1001`?
+
+:::step{why="In long division you carry the remainder to the next digit."}
+The remainder is 0, 1 or 2: 3 states.
+:::
+
+:::step{why="With remainder $r$ and next bit $b$, divide $2r + b$ by 3. Write the quotient, keep the remainder."}
+0 →(1) 1/0, 1 →(0) 2/0, 2 →(0) 1/1, 1 →(1) 0/1
+:::
+
+:::answer
+`0011`, and the last state is 0: $9 / 3 = 3$, remainder 0.
+:::
+
+:::machine{#fig-ex-divide-three spec="toc-03-ex-divide-three" depth="quick"}
+:::
+::::
+
 :::pyq{id="cse-1994-a-3-3" view="row" title="Add numbers of any length" tests="fig-adder" depth="quick"}
 :::
 :::practice{id="nx-toc-03-06-q01" view="row" title="Three numbers at once" depth="quick"}
@@ -153,6 +267,63 @@ Find the arrows that enter the target. If all of them read one symbol, that symb
 - **Fails when:** the start is unknown and you follow one path only. The input must bring **every** start home.
 - **Example:** in the example only B on 0 enters C, so the input ends in 0, and before it all must be in B.
 :::
+
+::::example{#ex-reset view="row" level="easy" title="One symbol is a reset" adds="equal targets in one column" depth="quick"}
+A: 0 → B, 1 → A. B: 0 → C, 1 → A. C: 0 → A, 1 → A. The start is unknown. What is the shortest input that surely ends in A?
+
+:::step{why="Look at one column of the table at a time."}
+In the column of 1 every entry is A.
+:::
+
+:::answer
+`1`. A column with one single state is a reset, and one symbol is enough.
+:::
+
+:::machine{#fig-ex-reset spec="toc-03-ex-reset" depth="quick"}
+:::
+::::
+
+::::example{#ex-no-merge view="row" level="medium" title="Tokens that can never meet" adds="when no input can help" depth="quick"}
+A: 0 → B, 1 → A. B: 0 → C, 1 → C. C: 0 → A, 1 → B. Is there an input that brings every start to one state?
+
+:::step{why="Tokens meet only if two states go to the same target on one symbol."}
+On 0 the targets are B, C, A: all different. On 1 they are A, C, B: all different.
+:::
+
+:::step{why="So three tokens stay on three different states."}
+This holds after any input.
+:::
+
+:::answer
+No. If every column only **rearranges** the states, the start can never be found out by force.
+:::
+
+:::machine{#fig-ex-no-merge spec="toc-03-ex-no-merge" depth="quick"}
+:::
+::::
+
+::::example{#ex-slow-merge view="row" level="gate" title="The slow ring" adds="three states can need four symbols" depth="quick"}
+On 0 the ring turns: A → B → C → A. On 1 only C moves, to A. What is the length of the shortest input that brings all starts together?
+
+:::step{why="Only 1 can make tokens meet, and only the tokens on C and A."}
+First symbol 1: $\{A, B\}$ is left.
+:::
+
+:::step{why="Turn until the two stand on A and C."}
+0: $\{B, C\}$. 0: $\{C, A\}$.
+:::
+
+:::step{why="Now merge them."}
+1: $\{A\}$
+:::
+
+:::answer
+4, with the input `1001`. With $n$ states this kind of ring needs $(n - 1)^2$ symbols.
+:::
+
+:::machine{#fig-ex-slow-merge spec="toc-03-ex-slow-merge" depth="quick"}
+:::
+::::
 
 :::pyq{id="cse-2009-cs-27" view="row" title="Reach a state with output 1" tests="trick-backwards" depth="quick"}
 :::
@@ -199,6 +370,67 @@ Write every Mealy cell as next state / output. The **different** entries are the
 - **Fails when:** no arrow enters the start. Then add one more state for it.
 - **Example:** the entries A/0, B/1, A/1, B/1 hold three different ones: 3 states.
 :::
+
+::::example{#ex-same-length view="row" level="easy" title="Compare the two outputs" adds="the first Moore symbol is ignored" depth="quick"}
+A Moore machine has a state E that writes 0 and a state O that writes 1. Each 1 changes the state, and the start is E. What does it write for `110`? And the equal Mealy machine?
+
+:::step{why="The Moore machine writes in E before anything is read."}
+E, O, E, E: output `0100`.
+:::
+
+:::step{why="The Mealy machine writes the output of the state it enters."}
+Output `100`.
+:::
+
+:::answer
+`0100` and `100`. They are equivalent: leave out the first Moore symbol.
+:::
+
+:::machine{#fig-ex-same-length spec="toc-03-ex-same-length" depth="quick"}
+:::
+::::
+
+::::example{#ex-nothing-splits view="row" level="medium" title="When no state splits" adds="a conversion that adds no state" depth="quick"}
+Z: 0 → Z/0, 1 → O/1. O: 0 → Z/0, 1 → O/1. How many states has the Moore machine?
+
+:::step{why="Look at the arrows **into** each state."}
+Into Z: always output 0. Into O: always output 1.
+:::
+
+:::step{why="Every state is entered with one output only."}
+Write 0 in Z and 1 in O. No copy is needed.
+:::
+
+:::answer
+2 states, the same as before.
+:::
+
+:::machine{#fig-ex-nothing-splits spec="toc-03-ex-nothing-splits" depth="quick"}
+:::
+::::
+
+::::example{#ex-full-split view="row" level="gate" title="Every state splits" adds="the limit n × outputs is reached" depth="quick"}
+P: 0 → P/0, 1 → Q/1. Q: 0 → P/1, 1 → Q/0. How many states has the Moore machine?
+
+:::step{why="Into P come the outputs 0 and 1."}
+Two copies: P/0 and P/1.
+:::
+
+:::step{why="Into Q come 1 and 0."}
+Two copies: Q/1 and Q/0.
+:::
+
+:::step{why="The start P can be either copy, since its first output is ignored."}
+No new start is needed.
+:::
+
+:::answer
+4 states: $2 \times 2$, the largest number possible here.
+:::
+
+:::machine{#fig-ex-full-split spec="toc-03-ex-full-split" depth="quick"}
+:::
+::::
 
 :::practice{id="nx-toc-03-06-q04" view="row" title="Length of the output" depth="quick"}
 :::

@@ -71,6 +71,67 @@ If a state accepts and loops on every symbol, all sets that hold it behave alike
 - **Example:** contains `ab`: the sets p, pq, pr and pqr give 4 rows. The last two hold the trap, so the minimal DFA has 3 states.
 :::
 
+::::example{#ex-no-gap view="row" level="easy" title="No gap, no dead row" adds="when ∅ cannot appear" depth="quick"}
+p loops on a and b, p →(a) q, and q has no arrows. Only q accepts. How many rows has the table?
+
+:::step{why="p is in every set, because it loops on both symbols."}
+∅ never appears.
+:::
+
+:::step{why="Row $\{p\}$: on a $\{p, q\}$, on b $\{p\}$. Row $\{p, q\}$: the same targets."}
+Nothing new.
+:::
+
+:::answer
+2 rows. The DFA has as many states as the NFA.
+:::
+
+:::machine{#fig-ex-no-gap spec="toc-03-ex-no-gap" depth="quick"}
+:::
+::::
+
+::::example{#ex-first-row view="row" level="medium" title="The first row is a closure" adds="ε-arrows change the first row and every later one" depth="quick"}
+p loops on a, p →(ε) q, q loops on b. Only q accepts. Convert it.
+
+:::step{why="Before the first symbol the machine may slide."}
+The first row is $\{p, q\}$, not $\{p\}$. It accepts.
+:::
+
+:::step{why="On a only p moves, then slide. On b only q moves."}
+a: $\{p, q\}$. b: $\{q\}$.
+:::
+
+:::step{why="Row $\{q\}$ cannot read a."}
+On a ∅, on b $\{q\}$. ∅ goes to ∅.
+:::
+
+:::answer
+3 rows: pq, q and ∅. The set $\{p\}$ alone never appears.
+:::
+
+:::machine{#fig-ex-first-row spec="toc-03-ex-first-row" depth="quick"}
+:::
+::::
+
+::::example{#ex-all-four view="row" level="gate" title="Two states, all four sets" adds="the limit 2ⁿ is really reached" depth="quick"}
+p →(a) q, q →(b) p, q →(b) q. Start p, only q accepts. How many states has the minimal DFA?
+
+:::step{why="Build the rows as they appear."}
+$\{p\}$: a $\{q\}$, b ∅. $\{q\}$: a ∅, b $\{p, q\}$. $\{p, q\}$: a $\{q\}$, b $\{p, q\}$.
+:::
+
+:::step{why="All $2^2 = 4$ sets are there. Can two of them merge?"}
+p and ∅ reject, but `a` is accepted from p only. q and pq accept, but `a` is accepted from pq only.
+:::
+
+:::answer
+4 states: the largest number that 2 NFA states allow.
+:::
+
+:::machine{#fig-ex-all-four spec="toc-03-ex-all-four" depth="quick"}
+:::
+::::
+
 :::pyq{id="cse-2002-b-69-b" view="row" title="A DFA for strings ending in abb" tests="fig-subset" depth="quick"}
 :::
 :::practice{id="nx-toc-03-03-q01" view="row" title="Count the rows" depth="quick"}
@@ -114,6 +175,63 @@ An NFA with one accepting state turns round without a new state. So design it fr
 - **Example:** “second from the end is a” is “second is a” backwards. The chain of 3 states serves both.
 :::
 
+::::example{#ex-front-to-end view="row" level="easy" title="The first symbol becomes the last" adds="the reverse can be smaller" depth="quick"}
+L: strings over $\{a, b\}$ that start with a. How many states has the minimal DFA of L, and of $L^R$?
+
+:::step{why="For L the first symbol decides for ever."}
+Start, yes, dead: 3 states.
+:::
+
+:::step{why="$L^R$: strings that **end** with a. Nothing is ever lost."}
+Last symbol a, or not: 2 states.
+:::
+
+:::answer
+3 and 2.
+:::
+
+:::machine{#fig-ex-front-to-end spec="toc-03-ex-front-to-end" depth="quick"}
+:::
+::::
+
+::::example{#ex-own-reverse view="row" level="medium" title="A language that is its own reverse" adds="when turning round changes nothing" depth="quick"}
+L: an even number of a’s, over $\{a, b\}$. What is $L^R$, and what does the turned machine look like?
+
+:::step{why="Reading backwards does not change how many a’s there are."}
+$L^R = L$
+:::
+
+:::step{why="The a-arrows e → o and o → e change places. The loops stay."}
+The turned machine is the same DFA.
+:::
+
+:::answer
+The same 2-state DFA. A condition that only **counts** is not changed by the reversal.
+:::
+
+:::machine{#fig-ex-own-reverse spec="toc-03-ex-own-reverse" depth="quick"}
+:::
+::::
+
+::::example{#ex-three-backwards view="row" level="gate" title="Divisible by 3, read from the right" adds="a number fact proved by turning arrows" depth="quick"}
+L: binary strings whose value is divisible by 3, most significant bit first. How many states has the minimal DFA of $L^R$?
+
+:::step{why="In the remainder DFA, 0-arrows go 0→0, 1→2, 2→1, and 1-arrows go 0→1, 1→0, 2→2."}
+Each arrow has a partner that goes the other way with the **same** symbol, or is a loop.
+:::
+
+:::step{why="So turning all arrows gives the same machine. Start and ring are both 0."}
+$L^R = L$
+:::
+
+:::answer
+3 states. A binary number is divisible by 3 exactly when its reversed bits are.
+:::
+
+:::machine{#fig-ex-three-backwards spec="toc-03-ex-three-backwards" depth="quick"}
+:::
+::::
+
 :::practice{id="nx-toc-03-03-q07" view="row" title="Three symbols from the start" depth="quick"}
 :::
 :::practice{id="nx-toc-03-03-q08" view="row" title="One ring or several" depth="quick"}
@@ -154,6 +272,67 @@ In an expression, find the fixed symbol and count the single symbols from it to 
 - **Fails when:** a star follows the marked symbol. $(a+b)^*b(a+b)^*$ is just “contains b”: 2 states.
 - **Example:** $(a+b)^*a(a+b)(a+b)$: a and two more, so $k = 3$ and 8 states.
 :::
+
+::::example{#ex-rest-fixed view="row" level="easy" title="When the rest is fixed too" adds="a pattern is cheaper than a free window" depth="quick"}
+Compare “the second symbol from the end is a” with “ends with `ab`”. How many DFA states does each need?
+
+:::step{why="In the first one the last symbol is free, so both last symbols matter."}
+$2^2 = 4$ states.
+:::
+
+:::step{why="In the second one all symbols are fixed. Only the longest useful end matters: nothing, a, ab."}
+$2 + 1 = 3$ states.
+:::
+
+:::answer
+4 and 3. $2^k$ needs **free** symbols after the marked one.
+:::
+
+:::machine{#fig-ex-rest-fixed spec="toc-03-ex-rest-fixed" depth="quick"}
+:::
+::::
+
+::::example{#ex-among-three view="row" level="medium" title="An a among the last three" adds="one changed word: 4 states, not 8" depth="quick"}
+How many states has the minimal DFA for “at least one of the **last three** symbols is a”?
+
+:::step{why="Which a matters? Only the newest one."}
+Remember how long ago the last a was.
+:::
+
+:::step{why="Just now, one ago, two ago, or three or more ago."}
+4 cases. The first three accept.
+:::
+
+:::answer
+4 states, not $2^3$. “The third from the end” needs the whole window, “one of the last three” only a distance.
+:::
+
+:::machine{#fig-ex-among-three spec="toc-03-ex-among-three" depth="quick"}
+:::
+::::
+
+::::example{#ex-both-ends view="row" level="gate" title="One condition at each end" adds="a front condition adds states, it does not multiply them" depth="quick"}
+L: strings over $\{a, b\}$ that start with a and whose second symbol from the end is a. How many states has the minimal DFA?
+
+:::step{why="The first symbol decides at once, and is then forgotten."}
+A start state, and a dead state for a first b.
+:::
+
+:::step{why="After a first a, remember the last two symbols."}
+The window: aa, ab, ba, bb, that is 4 states.
+:::
+
+:::step{why="After the single symbol `a`, the missing symbol before it counts as “not a”."}
+This is the window ba, so no state is added.
+:::
+
+:::answer
+$1 + 1 + 4 = 6$ states.
+:::
+
+:::machine{#fig-ex-both-ends spec="toc-03-ex-both-ends" depth="quick"}
+:::
+::::
 
 :::pyq{id="cse-2017-1-cs-22" view="row" title="The DFA for (a+b)*b(a+b)" tests="fig-window" depth="quick"}
 :::
@@ -203,6 +382,63 @@ For “necessarily true”, try a wasteful NFA for $\Sigma^*$, where $m = 1$, an
 - **Fails when:** the claim says *may* or *can*. Then one example proves it instead of breaking it.
 - **Example:** $m \le n^2$ survives small cases, but $k = 6$ gives $n = 7$ and $m = 64 > 49$.
 :::
+
+::::example{#ex-wasteful view="row" level="easy" title="Three states that do nothing" adds="the DFA can be smaller than the NFA" depth="quick"}
+An NFA has 3 states. p loops on a and b and accepts. It also goes to q on a, and q goes to r on b. How many states has the minimal DFA?
+
+:::step{why="p is live after every string, and p accepts."}
+Every string is accepted.
+:::
+
+:::step{why="$\Sigma^*$ needs one state."}
+q and r can never change an answer.
+:::
+
+:::answer
+1. So $k \ge n$ is not always true.
+:::
+
+:::machine{#fig-ex-wasteful spec="toc-03-ex-wasteful" depth="quick"}
+:::
+::::
+
+::::example{#ex-dfa-is-nfa view="row" level="medium" title="Convert a DFA" adds="k = n is always possible" depth="quick"}
+You run the subset construction on a DFA with 3 states, all reachable. How many rows do you get?
+
+:::step{why="A DFA has exactly one arrow for each symbol."}
+Every live set has exactly one state.
+:::
+
+:::step{why="So the rows are the states themselves."}
+3 rows, and the same machine.
+:::
+
+:::answer
+3. Every DFA is already an NFA, so no claim can say that the DFA **must** be larger.
+:::
+
+:::machine{#fig-ex-dfa-is-nfa spec="toc-03-ex-dfa-is-nfa" depth="quick"}
+:::
+::::
+
+::::example{#ex-no-gaps view="row" level="gate" title="An arrow for every symbol" adds="without gaps the limit is 2ⁿ − 1" depth="quick"}
+Every state of an NFA with 3 states has at least one arrow on **every** symbol, and there are no ε-arrows. What is the largest possible size of its minimal DFA?
+
+:::step{why="From a non-empty set you always reach a non-empty set."}
+∅ never appears: at most $2^3 - 1 = 7$ sets.
+:::
+
+:::step{why="Is 7 reached? Only p has two arrows here: p →(a) p, r and p →(b) q. q →(a) q, q →(b) r. r →(a) r, r →(b) p."}
+Its table has 7 rows, and no two of them merge.
+:::
+
+:::answer
+7. The eighth set, ∅, needs a missing arrow.
+:::
+
+:::machine{#fig-ex-no-gaps spec="toc-03-ex-no-gaps" depth="quick"}
+:::
+::::
 
 :::pyq{id="cse-2026-1-cs-16" view="row" title="Six states: which sizes cannot happen?" tests="ex-sizes" depth="quick"}
 :::

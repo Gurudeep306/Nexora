@@ -1,0 +1,83 @@
+{
+ "kind": "tree",
+ "title": "Guess the last symbol",
+ "hint": "A wrong guess stands in F too early and dies.",
+ "tries": [
+  "aba",
+  "ab",
+  "bb",
+  "a"
+ ],
+ "machines": [
+  {
+   "name": "First = last",
+   "machine": {
+    "alphabet": [
+     "a",
+     "b"
+    ],
+    "start": "s",
+    "accept": [
+     "F"
+    ],
+    "states": [
+     {
+      "id": "s",
+      "at": [
+       0,
+       0
+      ]
+     },
+     {
+      "id": "A",
+      "at": [
+       1.3,
+       0
+      ]
+     },
+     {
+      "id": "B",
+      "at": [
+       0,
+       1.3
+      ]
+     },
+     {
+      "id": "F",
+      "at": [
+       1.3,
+       1.3
+      ]
+     }
+    ],
+    "delta": {
+     "s": {
+      "a": [
+       "A",
+       "F"
+      ],
+      "b": [
+       "B",
+       "F"
+      ]
+     },
+     "A": {
+      "a": [
+       "A",
+       "F"
+      ],
+      "b": "A"
+     },
+     "B": {
+      "a": "B",
+      "b": [
+       "B",
+       "F"
+      ]
+     },
+     "F": {}
+    }
+   }
+  }
+ ]
+}

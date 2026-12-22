@@ -152,9 +152,10 @@ test('the adder adds, Moore and Mealy agree, and a merged writer writes the same
     }
     assert.equal(writersDiffer(w, smallestWriter(w)), null);
   }
-  const { machine } = specs.find(([, s]) => s.kind === 'merge')[1].machines[0];
-  const ends = (w) => new Set(machine.states.map((s) => [...w].reduce((q, c) => machine.delta[q][c], s.id))).size;
-  assert.equal(merging(machine), [...strings(['0', '1'], 8)].find((w) => ends(w) === 1));
+  for (const [name, { machines: [{ machine }] }] of specs.filter(([, s]) => s.kind === 'merge')) {
+    const ends = (w) => new Set(machine.states.map((s) => [...w].reduce((q, c) => machine.delta[q][c], s.id))).size;
+    assert.equal(merging(machine), [...strings(['0', '1'], 8)].find((w) => ends(w) === 1) ?? null, name);
+  }
 });
 
 test('every setting of every figure tells a story with matching panes, in 3 to 9 steps where it is ours', async () => {
@@ -199,7 +200,7 @@ test('every picture a student can reach is clean at 254 px (the reader on a 360 
 
 test('a construction file that cannot be drawn is refused', async () => {
   const { constructProblems } = await load('nfa/spec.ts');
-  const ok = specs.find(([, s]) => s.kind === 'product')[1];
+  const ok = specs.find(([f]) => f === 'toc-03-product.json')[1];
   const broken = (f) => { const s = structuredClone(ok); f(s); return constructProblems(s).join('\n'); };
   assert.match(broken((s) => { s.kind = 'magic'; }), /kind must be one of/);
   assert.match(broken((s) => { delete s.machines[0].machine.delta.e.a; }), /needs a complete DFA/);

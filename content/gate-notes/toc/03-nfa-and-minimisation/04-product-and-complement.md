@@ -73,6 +73,67 @@ Read each small DFA as a sentence. If both cannot be true together, the intersec
 - **Example:** “even length” and “odd length” never meet.
 :::
 
+::::example{#ex-one-table-three view="row" level="easy" title="One table, three languages" adds="only the rings change" depth="quick"}
+M: an even number of a’s. N: ends in b. All 4 pairs are reached. How many of them accept for “and”, for “or” and for “M but not N”?
+
+:::step{why="The pairs are (even or odd) with (ends in b or not)."}
+Each of the four combinations is one pair.
+:::
+
+:::step{why="Count the pairs for each condition."}
+And: 1. Or: 3. M but not N: 1.
+:::
+
+:::answer
+1, 3 and 1. The arrows are drawn once.
+:::
+
+:::machine{#fig-ex-one-table-three spec="toc-03-ex-one-table-three" depth="quick"}
+:::
+::::
+
+::::example{#ex-never-meet view="row" level="medium" title="Two rings that never agree" adds="fewer pairs than m · n, and none of them accepts" depth="quick"}
+Over $\{a\}$, M is a ring of 2 that accepts in 0. N is a ring of 4 that accepts in 3. How many pairs are reached, and what is $L(M) \cap L(N)$?
+
+:::step{why="Both move one place at a time."}
+(0, 0), (1, 1), (0, 2), (1, 3), then the start again: 4 pairs, not 8.
+:::
+
+:::step{why="M accepts in the pairs (0, 0) and (0, 2), N in (1, 3)."}
+No pair accepts in both.
+:::
+
+:::answer
+4 pairs, and the intersection is ∅. Its minimal DFA has 1 state.
+:::
+
+:::machine{#fig-ex-never-meet spec="toc-03-ex-never-meet" depth="quick"}
+:::
+::::
+
+::::example{#ex-but-not view="row" level="gate" title="Contains an a, but does not end in a" adds="a difference, with a pair that cannot exist" depth="quick"}
+M: contains an a. N: ends in a. How many states has the minimal DFA for $L(M) - L(N)$?
+
+:::step{why="Can a string end in a and contain no a?"}
+No. The pair (no a, ends in a) is not reached.
+:::
+
+:::step{why="Three pairs are left. The difference accepts where M says yes and N says no."}
+Only (has a, does not end in a) accepts.
+:::
+
+:::step{why="The two rejecting pairs differ on `b`."}
+From (has a, ends in a) the string `b` is accepted. From the start it is not.
+:::
+
+:::answer
+3 states.
+:::
+
+:::machine{#fig-ex-but-not spec="toc-03-ex-but-not" depth="quick"}
+:::
+::::
+
 :::pyq{id="cse-2015-1-cs-52" view="row" title="Minimal DFA for an intersection" tests="trap-pairs,ex-union" depth="quick"}
 :::
 :::pyq{id="cse-2008-cs-49" view="row" title="Pick the product Z × Y" tests="fig-product" depth="quick"}
@@ -128,6 +189,63 @@ Take the shortest string the old DFA accepts. The complement must reject it. Str
 - **Example:** “starts with `01`”: `01` itself must be rejected by the right option.
 :::
 
+::::example{#ex-no-ab view="row" level="easy" title="Say the complement in words" adds="read the new language off the same machine" depth="quick"}
+The DFA for “contains `ab`” has the states: nothing, just read a, found. Swap the rings. Which expression describes the new language?
+
+:::step{why="Now “nothing” and “just read a” accept."}
+Every string without `ab`.
+:::
+
+:::step{why="Without `ab`, no b can come after an a."}
+First all the b’s, then all the a’s.
+:::
+
+:::answer
+$b^*a^*$. The DFA was complete, so the swap was enough.
+:::
+
+:::machine{#fig-ex-no-ab spec="toc-03-ex-no-ab" depth="quick"}
+:::
+::::
+
+::::example{#ex-not-both view="row" level="medium" title="Not (A and B)" adds="one product gives the complement of an intersection" depth="quick"}
+A: an even number of a’s. B: ends in b. Describe the complement of $A \cap B$, and say how many of its 4 pairs accept.
+
+:::step{why="In the product for “and”, one pair accepts: (even, ends in b)."}
+Swap: the other three accept.
+:::
+
+:::step{why="“Not both” means at least one of them fails."}
+An odd number of a’s, **or** the string does not end in b.
+:::
+
+:::answer
+3 of 4 pairs. This is $\overline{A} \cup \overline{B}$, so no second product is needed.
+:::
+
+:::machine{#fig-ex-not-both spec="toc-03-ex-not-both" depth="quick"}
+:::
+::::
+
+::::example{#ex-count-rest view="row" level="gate" title="Count what is left" adds="the complement of a count" depth="quick"}
+How many strings of length 5 over $\{a, b\}$ does the complement of “starts with `ab`” accept?
+
+:::step{why="Count the easy side first. Two symbols are fixed, three are free."}
+$2^3 = 8$ strings start with `ab`.
+:::
+
+:::step{why="Every other string of length 5 is in the complement."}
+$2^5 - 8 = 24$
+:::
+
+:::answer
+24. The drawing needs a dead state, the count does not.
+:::
+
+:::machine{#fig-ex-count-rest spec="toc-03-ex-count-rest" depth="quick"}
+:::
+::::
+
 :::pyq{id="it-2008-it-32" view="row" title="Interchange final and non-final" tests="fig-complement" depth="quick"}
 :::
 :::practice{id="nx-toc-03-04-q03" view="row" title="Everything except one string" depth="quick"}
@@ -173,6 +291,67 @@ Run the few shortest strings of $L_1$ on $M_2$. One that is rejected ends the qu
 - **Example:** ends with `b` inside contains `ab`? The shortest string is `b`, and it fails at once.
 :::
 
+::::example{#ex-longer-pattern view="row" level="easy" title="The longer pattern is inside" adds="a containment you can say in words first" depth="quick"}
+$L_1$: contains `aab`. $L_2$: contains `ab`. Is $L_1 \subseteq L_2$?
+
+:::step{why="Every `aab` has an `ab` inside it."}
+So the answer should be yes.
+:::
+
+:::step{why="The product confirms it: when the first machine has found `aab`, the second has already found `ab`."}
+No pair (yes, no) is reached.
+:::
+
+:::answer
+Yes, and strictly: `ab` itself is only in $L_2$.
+:::
+
+:::machine{#fig-ex-longer-pattern spec="toc-03-ex-longer-pattern" depth="quick"}
+:::
+::::
+
+::::example{#ex-even-trap view="row" level="medium" title="Even a’s, even length" adds="two conditions that sound alike" depth="quick"}
+$L_1$: an even number of a’s. $L_2$: even length. Is one inside the other, over $\{a, b\}$?
+
+:::step{why="Zero a’s is even. So look for an odd length without a’s."}
+`b` is in $L_1$ and not in $L_2$.
+:::
+
+:::step{why="Now the other direction: an even length with one a."}
+`ab` is in $L_2$ and not in $L_1$.
+:::
+
+:::answer
+Neither. Over $\{a\}$ alone the two languages would be equal.
+:::
+
+:::machine{#fig-ex-even-trap spec="toc-03-ex-even-trap" depth="quick"}
+:::
+::::
+
+::::example{#ex-changes view="row" level="gate" title="Changes from a to b and back" adds="a hidden count that two states can follow" depth="quick"}
+$L_1$: strings that start **and** end with a. $L_2$: strings with as many `ab` as `ba` inside. Is $L_1 \subseteq L_2$? Are they equal?
+
+:::step{why="`ab` and `ba` take turns: after a change to b, the next change is back to a."}
+The counts are equal exactly when the first and last symbols are equal, or the string is empty.
+:::
+
+:::step{why="A string that starts and ends with a has equal counts."}
+$L_1 \subseteq L_2$
+:::
+
+:::step{why="Look for a string with equal counts that does not start with a."}
+ε, and also `b`.
+:::
+
+:::answer
+Yes, but not equal. $L_2$ is regular, although it seems to count.
+:::
+
+:::machine{#fig-ex-changes spec="toc-03-ex-changes" depth="quick"}
+:::
+::::
+
 :::pyq{id="cse-1999-b-54-b" view="row" title="An algorithm for strict subset" tests="ex-inside" depth="quick"}
 :::
 :::practice{id="nx-toc-03-04-q05" view="row" title="Which test decides it?" depth="quick"}
@@ -217,6 +396,59 @@ Minimise both. Different sizes mean different languages, with no string to look 
 - **Fails when:** the sizes are equal. “Even number of a’s” and “odd number of a’s” both need 2 states.
 - **Example:** a minimal DFA with 3 states can never equal one with 4.
 :::
+
+::::example{#ex-try-empty view="row" level="easy" title="Try the empty string first" adds="two machines can differ before the first symbol" depth="quick"}
+Over $\{a\}$: M is one accepting state with a loop. N has a rejecting start, then an accepting state with a loop. Same language?
+
+:::step{why="Look at the two start states before you move."}
+M accepts, N rejects.
+:::
+
+:::answer
+No. The witness is ε. M is $a^*$ and N is $a^+$, and all other strings agree.
+:::
+
+:::machine{#fig-ex-try-empty spec="toc-03-ex-try-empty" depth="quick"}
+:::
+::::
+
+::::example{#ex-useless-copy view="row" level="medium" title="A copy that changes nothing" adds="equal languages with different pictures" depth="quick"}
+M: 2 states, ends in b. N has 3 states: x →(a) x, x →(b) y, y →(a) x, y →(b) z, z →(a) x, z →(b) y, and y and z accept. Same language?
+
+:::step{why="Walk the pairs. On a both go to their start."}
+(x, x), (y, y), (y, z).
+:::
+
+:::step{why="Compare the answers in each pair."}
+Reject and reject, accept and accept, accept and accept.
+:::
+
+:::answer
+Yes. In N, y and z mean the same: “the last symbol was b”.
+:::
+
+:::machine{#fig-ex-useless-copy spec="toc-03-ex-useless-copy" depth="quick"}
+:::
+::::
+
+::::example{#ex-late-witness view="row" level="gate" title="A difference that comes late" adds="short tests prove nothing" depth="quick"}
+Over $\{a\}$, M accepts lengths of at least 3, with 4 states. N accepts lengths of at least 4, with 5 states. You test ε, `a` and `aa`. What do you learn, and what is the shortest witness?
+
+:::step{why="Both reject all three strings."}
+You learn nothing. Agreement on short strings is no proof.
+:::
+
+:::step{why="Walk on: (3, 3)."}
+M accepts and N rejects.
+:::
+
+:::answer
+The witness is `aaa`. It is only sure to be shorter than $m \cdot n = 20$.
+:::
+
+:::machine{#fig-ex-late-witness spec="toc-03-ex-late-witness" depth="quick"}
+:::
+::::
 
 :::practice{id="nx-toc-03-04-q07" view="row" title="The witness between two machines" depth="quick"}
 :::

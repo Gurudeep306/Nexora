@@ -1,0 +1,51 @@
+{
+ "kind": "swap",
+ "title": "Accepted twice",
+ "hint": "Each string that ends with 1 has a run in p and a run in q.",
+ "tries": [
+  "01",
+  "10",
+  "11"
+ ],
+ "machines": [
+  {
+   "name": "Ends with 1",
+   "machine": {
+    "alphabet": [
+     "0",
+     "1"
+    ],
+    "start": "p",
+    "accept": [
+     "q"
+    ],
+    "states": [
+     {
+      "id": "p",
+      "at": [
+       0.0,
+       0
+      ]
+     },
+     {
+      "id": "q",
+      "at": [
+       1.6,
+       0
+      ]
+     }
+    ],
+    "delta": {
+     "p": {
+      "0": "p",
+      "1": [
+       "p",
+       "q"
+      ]
+     },
+     "q": {}
+    }
+   }
+  }
+ ]
+}
