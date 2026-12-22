@@ -467,7 +467,7 @@ export function measureFrames(frames: Frame[], opts: { wrap?: boolean } = {}): M
       const g = (stacks[s.id] ??= { name: 0, levels: [], objects: [] })
       const w = (id: string) => data[`${s.id}:${f.blocks[id]?.group}`] ?? CELL
       ;(s.calls ?? []).forEach((c, k) => {
-        g.name = Math.max(g.name, textWidth(c.name, CALL.name), k ? textWidth(CALL.waits, FONT.small, false, 500) : 0)
+        g.name = Math.max(g.name, textWidth(c.name, CALL.name), s.rooms ? textWidth(c.note ?? '', FONT.small, false, 500) : k ? textWidth(CALL.waits, FONT.small, false, 500) : 0)
         const row = [...c.vars, ...(c.gives ? [c.gives] : [])].map(w)
         const rows = (g.levels[k] ??= [])
         if (!rows.some((r) => String(r) === String(row))) rows.push(row)
@@ -1445,7 +1445,8 @@ const loop: Builder = (s, f, m, width) => {
  * The call stack: a card per call, its name on the left and a box per
  * variable, the newest card on top. Every level has its own place for the
  * whole run (the deepest call decides), so a call or a return moves nothing
- * else. Objects sit to the right, or under the stack on a narrow stage.
+ * else. Objects sit to the right, or under the stack on a narrow stage. With
+ * `rooms` the cards are scopes: each lies inside the one that opened it.
  */
 const frames: Builder = (s, f, m, width) => {
   const g = m.stacks?.[s.id]
@@ -1454,15 +1455,18 @@ const frames: Builder = (s, f, m, width) => {
   const left = pad + g.name + 16
   const objW = Math.max(0, ...g.objects.map((o) => o.w))
   const full = (rows: number[][]) => Math.max(0, ...rows.map((r) => r.reduce((a, x) => a + x + gap, -gap)))
-  const natural = left + Math.max(CELL, ...g.levels.map(full)) + pad
+  // Rooms sit inside each other: every level gives up the padding on both sides.
+  const inset = (k: number) => (s.rooms ? k * pad : 0)
+  const natural = Math.max(left + CELL + pad, ...g.levels.map((rows, k) => left + full(rows) + pad + 2 * inset(k)))
   const beside = !!objW && natural + 72 + objW <= width
   const w = Math.min(natural, Math.max(left + CELL + pad, width))
   // Boxes flow and wrap inside the card.
-  const flow = (row: number[]) => {
+  const flow = (row: number[], level: number) => {
+    const right = w - 2 * inset(level)
     let x = left
     let line = 0
     return row.map((bw) => {
-      if (x > left && x + bw + pad > w) {
+      if (x > left && x + bw + pad > right) {
         x = left
         line++
       }
@@ -1472,22 +1476,24 @@ const frames: Builder = (s, f, m, width) => {
     })
   }
   const rowH = cap + box
-  const tallOf = g.levels.map((rows) => (Math.max(0, ...rows.flatMap((r) => flow(r).map((p) => p[1]))) + 1) * (rowH + 6) - 6 + 2 * pad - 4)
-  const H = tallOf.reduce((a, h) => a + h + between, -between)
+  const tallOf = g.levels.map((rows, k) => (Math.max(0, ...rows.flatMap((r) => flow(r, k).map((p) => p[1]))) + 1) * (rowH + 6) - 6 + 2 * pad - 4)
+  const H = tallOf.reduce((a, h) => a + h + between, s.rooms ? 0 : -between)
   const out: Placed[] = []
   const trays: Tray[] = []
   const marks: Mark[] = []
   let y = H
   ;(s.calls ?? []).forEach((c, k, all) => {
-    y -= tallOf[k]
+    if (s.rooms) y = tallOf.slice(0, k).reduce((a, h) => a + h, 0)
+    else y -= tallOf[k]
+    const dx = inset(k)
     const ids = [...c.vars, ...(c.gives ? [c.gives] : [])].filter((id) => f.blocks[id])
     const sizes = ids.map((id) => size(f, m, s, id))
-    flow(sizes.map((z) => z.w)).forEach(([x, line], i) => out.push({ id: ids[i], x, y: y + pad - 4 + cap + line * (rowH + 6), w: sizes[i].w, h: box, tagSide: 'bottom', enter: [0, -10] }))
-    trays.push({ id: `${s.id}-call${k}`, x: 0, y, w, h: tallOf[k], named: true })
-    const waiting = k < all.length - 1
+    flow(sizes.map((z) => z.w), k).forEach(([x, line], i) => out.push({ id: ids[i], x: x + dx, y: y + pad - 4 + cap + line * (rowH + 6), w: sizes[i].w, h: box, tagSide: 'bottom', enter: [0, -10] }))
+    trays.push({ id: `${s.id}-call${k}`, x: dx, y, w: w - 2 * dx, h: s.rooms ? H - y - k * between : tallOf[k], named: true })
+    const under = s.rooms ? c.note : k < all.length - 1 ? CALL.waits : undefined
     const mid = y + pad - 4 + cap + box / 2 + 5
-    marks.push({ id: `${s.id}-name${k}`, text: c.name, x: pad, y: waiting ? mid - 8 : mid, anchor: 'start', clear: true })
-    if (waiting) marks.push({ id: `${s.id}-wait${k}`, text: CALL.waits, x: pad, y: mid + 9, anchor: 'start', sans: true, tone: 'muted' })
+    marks.push({ id: `${s.id}-name${k}`, text: c.name, x: pad + dx, y: under ? mid - 8 : mid, anchor: 'start', clear: true })
+    if (under) marks.push({ id: `${s.id}-wait${k}`, text: under, x: pad + dx, y: mid + 9, anchor: 'start', sans: true, tone: 'muted' })
     y -= between
   })
   let oy = beside ? 0 : H + 34

@@ -780,8 +780,8 @@ export class TLoop {
  */
 export class TCalls {
   private s: FramesState
-  constructor(id: string, label?: string) {
-    this.s = { kind: 'frames', id, label, calls: [], objects: [], copies: [] }
+  constructor(id: string, label?: string, rooms?: boolean) {
+    this.s = { kind: 'frames', id, label, calls: [], objects: [], copies: [], rooms }
   }
   get depth() {
     return this.s.calls.length
@@ -794,6 +794,12 @@ export class TCalls {
   }
   push(name: string, vars: Record<string, Scalar> = {}) {
     this.s.calls.push({ id: nextId(), name, vars: Object.entries(vars).map(([n, v]) => ({ id: nextId(), name: n, v })) })
+    return this
+  }
+  /** Rooms: a word under a room's name ("not here"), 0 being the innermost room. */
+  note(text: string | undefined, up = 0) {
+    const c = this.call(up)
+    if (c) c.note = text
     return this
   }
   /** The running call ends. With `into`, what it gives lands in that box of the caller. */
@@ -959,6 +965,12 @@ export class Tracer {
   /** The call stack: a card per call with its variables (TCalls). */
   calls(id: string, label?: string) {
     const s = new TCalls(id, label)
+    this.live.push(s)
+    return s
+  }
+  /** Scopes, drawn as rooms inside each other: `push` opens one, `pop` closes it. */
+  rooms(id: string, label?: string) {
+    const s = new TCalls(id, label, true)
     this.live.push(s)
     return s
   }

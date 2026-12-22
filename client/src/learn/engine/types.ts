@@ -295,7 +295,9 @@ export interface FramesState {
   id: string
   label?: string
   /** The first call first. */
-  calls: { id: string; name: string; vars: FrameVar[]; gives?: FrameVar }[]
+  calls: { id: string; name: string; vars: FrameVar[]; gives?: FrameVar; note?: string }[]
+  /** Scopes instead of calls: each is a room inside the one before it. */
+  rooms?: boolean
   objects: { id: string; label: string; cells: { id: string; name?: string; v: Scalar; role?: Role }[] }[]
   /** Values on their way from a caller's box to a parameter, by box id. */
   copies: { from: string; to: string; label?: string }[]
