@@ -2484,7 +2484,7 @@
     1452,
     689
    ],
-   "lessons": 45,
+   "lessons": 46,
    "pyqs": 343,
    "written": 11,
    "size": {
@@ -3101,6 +3101,12 @@
        "title": "The whole subject on one page",
        "href": "/courses/toc/toc-revision",
        "minutes": 110
+      },
+      {
+       "id": "toc-tricks",
+       "title": "Every trick on one page",
+       "href": "/courses/toc/toc-tricks",
+       "minutes": 20
       }
      ],
      "at": [

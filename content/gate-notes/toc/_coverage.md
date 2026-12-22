@@ -360,10 +360,11 @@ _None._
 
 _None._
 
-## Lessons with no PYQs (5)
+## Lessons with no PYQs (6)
 
 - regular-shortcuts
 - cyk
 - cfg-and-pda
 - post-correspondence
 - toc-revision
+- toc-tricks
