@@ -1037,3 +1037,291 @@ add('co-c-max-area-island', 'Biggest island', T, 'product-oa', 1300, ['grid', 'B
     samples=['4 5\n11000\n11011\n00010\n10111\n', '2 2\n00\n00\n'], edge=['1 1\n1\n', '1 1\n0\n', '3 3\n101\n010\n101\n'],
     rand=lambda: gen_island(random.randint(1, 40), random.randint(1, 40), random.choice([0.3, 0.5, 0.6])), n_rand=8,
     large=lambda: gen_island(500, 500, 0.62))
+
+
+# ─────────────────────────── Onsite rounds: follow-ups ───────────────────────────
+
+
+def sol_pair_sorted(s):
+    v = ints(s)
+    n, t = v[0], v[1]
+    a = v[2:2 + n]
+    pos = {x: i for i, x in enumerate(a)}
+    for i, x in enumerate(a):
+        j = pos.get(t - x)
+        if j is not None and j > i:
+            return f"{i} {j}"
+    return '-1'
+
+
+def gen_pair_sorted(n, hit):
+    a = sorted(random.sample(range(-10**9, 10**9), n))
+    if hit and n >= 2:
+        i, j = sorted(random.sample(range(n), 2))
+        t = a[i] + a[j]
+    else:
+        t = random.randint(-2 * 10**9, 2 * 10**9)
+    return f"{n} {t}\n{fmt(a)}\n"
+
+
+add('co-c-pair-sum-sorted', 'Pair with the target sum', T, 'onsite-rounds', 1100, ['two pointers', 'sorted array'],
+    '<p>The values are different and sorted in increasing order. Find positions i &lt; j (from 0) with a<sub>i</sub> + a<sub>j</sub> = target. If several pairs exist, print the one with the smallest i. Print <code>-1</code> if there is none. Use O(1) extra memory.</p>',
+    '<p>The first line holds n (1 ≤ n ≤ 2·10<sup>5</sup>) and the target (|target| ≤ 2·10<sup>9</sup>). The second line holds n different integers in increasing order, |a<sub>i</sub>| ≤ 10<sup>9</sup>.</p>',
+    '<p>Two positions i j, or −1.</p>', sol_pair_sorted,
+    samples=['7 14\n1 3 4 6 8 11 14\n', '3 100\n1 2 3\n'], edge=['1 2\n1\n', '2 3\n1 2\n', '4 0\n-5 -1 1 5\n'],
+    rand=lambda: gen_pair_sorted(random.randint(1, SIZE), random.random() < 0.7), n_rand=8, large=lambda: gen_pair_sorted(BIG, True),
+    viz='co-two-pointer-sorted', viz_input={'arr': '1 3 4 6 8 11 14', 'target': '14'})
+
+
+def sol_kth_stream(s):
+    v = ints(s)
+    n, k = v[0], v[1]
+    h, out = [], []
+    for x in v[2:2 + n]:
+        heapq.heappush(h, x)
+        if len(h) > k:
+            heapq.heappop(h)
+        out.append(h[0] if len(h) == k else -1)
+    return '\n'.join(map(str, out))
+
+
+add('co-c-kth-largest-stream', 'k-th largest so far', T, 'onsite-rounds', 1400, ['heap', 'streams'],
+    '<p>Scores arrive one at a time. After each one, print the k-th largest score seen so far (counting repeats), or <code>-1</code> while fewer than k have arrived.</p>',
+    '<p>The first line holds n (1 ≤ n ≤ 2·10<sup>5</sup>) and k (1 ≤ k ≤ n). The second line holds n integers with |a<sub>i</sub>| ≤ 10<sup>9</sup>.</p>',
+    '<p>n lines.</p>', sol_kth_stream,
+    samples=['6 3\n4 5 8 2 3 9\n'], edge=['1 1\n7\n', '3 3\n1 1 1\n', '4 1\n5 3 9 1\n'],
+    rand=lambda: (lambda n: f"{n} {random.randint(1, n)}\n{fmt([random.randint(-10**9, 10**9) for _ in range(n)])}\n")(random.randint(1, SIZE)), n_rand=8,
+    large=lambda: f"{BIG} 50\n{fmt([random.randint(-10**9, 10**9) for _ in range(BIG)])}\n")
+
+
+def sol_merge_k(s):
+    ls = lines_of(s)
+    k = int(ls[0])
+    out = []
+    for i in range(k):
+        out.extend(list(map(int, ls[1 + i].split()))[1:])
+    return fmt(sorted(out))
+
+
+def gen_merge_k(k, total):
+    sizes = [1] * k
+    for _ in range(total - k):
+        sizes[random.randrange(k)] += 1
+    rows = [f"{m} " + fmt(sorted(random.randint(-10**9, 10**9) for _ in range(m))) for m in sizes]
+    return f"{k}\n" + '\n'.join(rows) + '\n'
+
+
+add('co-c-merge-k-sorted', 'Merge k sorted lists', T, 'onsite-rounds', 1500, ['heap', 'merging'],
+    '<p>Merge k sorted lists into one sorted list.</p>',
+    '<p>The first line holds k (1 ≤ k ≤ 10<sup>4</sup>). Each of the next k lines starts with m (m ≥ 1), followed by m integers in non-decreasing order. The m values add up to at most 2·10<sup>5</sup>; |values| ≤ 10<sup>9</sup>.</p>',
+    '<p>All values in one sorted line.</p>', sol_merge_k,
+    samples=['3\n3 1 4 5\n3 1 3 4\n2 2 6\n'], edge=['1\n1 7\n', '2\n2 5 5\n2 5 5\n', '3\n1 3\n1 2\n1 1\n'],
+    rand=lambda: (lambda k: gen_merge_k(k, random.randint(k, k + SIZE)))(random.randint(1, 50)), n_rand=8,
+    large=lambda: gen_merge_k(2000, BIG))
+
+
+def sol_dup(s):
+    v = ints(s)
+    return str(Counter(v[1:]).most_common(1)[0][0])
+
+
+def gen_dup(n):
+    d = random.randint(1, n)
+    extra = random.choice([1, 1, random.randint(1, n)])        # extra copies of d beyond the first
+    others = random.sample([x for x in range(1, n + 1) if x != d], n - extra)
+    a = others + [d] * (extra + 1)
+    random.shuffle(a)
+    return f"{n}\n{fmt(a)}\n"
+
+
+add('co-c-find-duplicate', 'The number that repeats', T, 'onsite-rounds', 1600, ['Floyd cycle detection', 'binary search'],
+    '<p>An array holds n + 1 integers, each between 1 and n. Exactly one value appears more than once (it may appear many times). Print it. The follow-up asked in onsite rounds: do not change the array and use O(1) extra memory.</p>',
+    '<p>The first line holds n (1 ≤ n ≤ 2·10<sup>5</sup>). The second line holds n + 1 integers between 1 and n.</p>',
+    '<p>The repeated value.</p>', sol_dup,
+    samples=['4\n1 3 4 2 2\n', '4\n3 1 3 4 2\n'], edge=['1\n1 1\n', '3\n3 3 3 3\n', '2\n2 1 2\n'],
+    rand=lambda: gen_dup(random.randint(1, SIZE)), n_rand=8, large=lambda: gen_dup(BIG * 2))
+
+
+def sol_squares(s):
+    v = ints(s)
+    return fmt(sorted(x * x for x in v[1:1 + v[0]]))
+
+
+add('co-c-squares-sorted', 'Squares of a sorted array', T, 'onsite-rounds', 1100, ['two pointers'],
+    '<p>The array is sorted in non-decreasing order and may hold negative values. Print the squares of its values in non-decreasing order, in O(n).</p>',
+    N_SPEC + '<p>The values are sorted, with |a<sub>i</sub>| ≤ 10<sup>7</sup>.</p>', '<p>The sorted squares.</p>', sol_squares,
+    samples=[arr_input([-4, -1, 0, 3, 10]), arr_input([-7, -3, 2, 3, 11])], edge=[arr_input([0]), arr_input([-5, -3, -1]), arr_input([-10**7, 10**7])],
+    rand=lambda: arr_input(sorted(random.randint(-random.choice([10, 10**7]), 10**7) for _ in range(random.randint(1, SIZE)))), n_rand=8,
+    large=lambda: arr_input(sorted(random.randint(-10**7, 10**7) for _ in range(BIG))))
+
+
+def sol_inter(s):
+    ls = lines_of(s)
+    a = list(map(int, ls[1].split()))
+    b = list(map(int, ls[3].split()))
+    ca, cb = Counter(a), Counter(b)
+    out = []
+    for x in sorted(ca):
+        out += [x] * min(ca[x], cb.get(x, 0))
+    return fmt(out) if out else 'NONE'
+
+
+def gen_inter(n, m, span):
+    a = sorted(random.randint(0, span) for _ in range(n))
+    b = sorted(random.randint(0, span) for _ in range(m))
+    return f"{n}\n{fmt(a)}\n{m}\n{fmt(b)}\n"
+
+
+add('co-c-intersection-sorted', 'Common values of two sorted lists', T, 'onsite-rounds', 1100, ['two pointers', 'merging'],
+    '<p>Two lists are sorted in non-decreasing order. Print the values they have in common, in order, each as many times as it appears in both (the smaller count). Print <code>NONE</code> if they share nothing.</p>',
+    '<p>Line 1: n. Line 2: n sorted integers. Line 3: m. Line 4: m sorted integers. 1 ≤ n, m ≤ 2·10<sup>5</sup>; values between 0 and 10<sup>9</sup>.</p>',
+    '<p>The common values, or <code>NONE</code>.</p>', sol_inter,
+    samples=['5\n1 2 2 3 5\n4\n2 2 2 5\n', '2\n1 3\n2\n2 4\n'], edge=['1\n7\n1\n7\n', '3\n1 1 1\n2\n1 1\n'],
+    rand=lambda: gen_inter(random.randint(1, SIZE), random.randint(1, SIZE), random.choice([20, 2000, 10**9])), n_rand=8,
+    large=lambda: gen_inter(BIG, BIG, 50000))
+
+
+def sol_search_matrix(s):
+    v = ints(s)
+    r, c = v[0], v[1]
+    vals = set(v[2:2 + r * c])
+    q = v[2 + r * c]
+    return '\n'.join('YES' if x in vals else 'NO' for x in v[3 + r * c:3 + r * c + q])
+
+
+def gen_matrix(r, c, q):
+    m = [[0] * c for _ in range(r)]
+    for i in range(r):
+        for j in range(c):
+            base = max(m[i - 1][j] if i else 0, m[i][j - 1] if j else 0)
+            m[i][j] = base + random.randint(0, 3)
+    pool = [x for row in m for x in row]
+    qs = [random.choice(pool) if random.random() < 0.5 else random.randint(-1, pool[-1] + 2) for _ in range(q)]
+    return f"{r} {c}\n" + '\n'.join(fmt(row) for row in m) + f"\n{q}\n" + fmt(qs) + '\n'
+
+
+add('co-c-search-matrix', 'Search a sorted grid', T, 'onsite-rounds', 1400, ['matrix', 'staircase search'],
+    '<p>Every row of the grid is sorted left to right and every column top to bottom (non-decreasing). For each query value print <code>YES</code> if it is in the grid, else <code>NO</code>. Start at the top-right corner: each comparison rules out a row or a column.</p>',
+    '<p>The first line holds r and c (1 ≤ r, c ≤ 300). Then r lines of c integers. Then q (1 ≤ q ≤ 2000) and a line of q query values. All values are between −10<sup>9</sup> and 10<sup>9</sup>.</p>',
+    '<p>q lines: YES or NO.</p>', sol_search_matrix,
+    samples=['3 4\n1 4 7 11\n2 5 8 12\n3 6 9 16\n3\n5 10 16\n'], edge=['1 1\n5\n2\n5 6\n', '2 2\n1 1\n1 1\n2\n1 0\n'],
+    rand=lambda: gen_matrix(random.randint(1, 30), random.randint(1, 30), random.randint(1, 50)), n_rand=8,
+    large=lambda: gen_matrix(300, 300, 2000))
+
+
+def sol_major3(s):
+    v = ints(s)
+    n = v[0]
+    c = Counter(v[1:1 + n])
+    out = sorted(x for x, k in c.items() if 3 * k > n)
+    return fmt(out) if out else '-1'
+
+
+def gen_major3(n):
+    a = [random.randint(1, random.choice([3, 5, 10**9])) for _ in range(n)]
+    if random.random() < 0.6:
+        x = random.randint(1, 10**9)
+        for i in random.sample(range(n), n // 3 + 1):
+            a[i] = x
+    return arr_input(a)
+
+
+add('co-c-majority-third', 'Values above a third', T, 'onsite-rounds', 1500, ['Boyer–Moore voting', 'counting'],
+    '<p>Print every value that appears more than n/3 times, in increasing order, or <code>-1</code> if there is none. The follow-up: O(1) extra memory (at most two such values can exist).</p>',
+    N_SPEC + '<p>1 ≤ a<sub>i</sub> ≤ 10<sup>9</sup>.</p>', '<p>The values, or −1.</p>', sol_major3,
+    samples=[arr_input([3, 2, 3]), arr_input([1, 2, 3, 4])], edge=[arr_input([5]), arr_input([1, 2]), arr_input([2, 2, 1, 1, 3, 3])],
+    rand=lambda: gen_major3(random.randint(1, SIZE)), n_rand=8, large=lambda: gen_major3(BIG * 2))
+
+
+def sol_zeroes(s):
+    v = ints(s)
+    r, c = v[0], v[1]
+    g = [v[2 + i * c:2 + (i + 1) * c] for i in range(r)]
+    rows = {i for i in range(r) if 0 in g[i]}
+    cols = {j for j in range(c) if any(g[i][j] == 0 for i in range(r))}
+    return '\n'.join(fmt(0 if i in rows or j in cols else g[i][j] for j in range(c)) for i in range(r))
+
+
+def gen_zero(r, c, p):
+    return f"{r} {c}\n" + '\n'.join(fmt(0 if random.random() < p else random.randint(1, 99) for _ in range(c)) for _ in range(r)) + '\n'
+
+
+add('co-c-set-matrix-zeroes', 'Spread the zeros', T, 'onsite-rounds', 1300, ['matrix', 'in-place'],
+    '<p>Wherever the grid has a 0, set that whole row and that whole column to 0. Only zeros that were there at the start spread. Print the new grid. The follow-up: O(1) extra memory, using the first row and column as markers.</p>',
+    '<p>The first line holds r and c (1 ≤ r, c ≤ 200). Then r lines of c integers between 0 and 99.</p>', '<p>The new grid.</p>', sol_zeroes,
+    samples=['3 3\n1 1 1\n1 0 1\n1 1 1\n', '3 4\n0 1 2 0\n3 4 5 2\n1 3 1 5\n'], edge=['1 1\n0\n', '1 3\n5 0 7\n', '2 2\n1 2\n3 4\n'],
+    rand=lambda: gen_zero(random.randint(1, 25), random.randint(1, 25), random.choice([0, 0.02, 0.1])), n_rand=8,
+    large=lambda: gen_zero(200, 200, 0.002))
+
+
+def sol_kth_missing(s):
+    v = ints(s)
+    n, k = v[0], v[1]
+    a = v[2:2 + n]
+    lo, hi = 0, n
+    while lo < hi:
+        mid = (lo + hi) // 2
+        if a[mid] - (mid + 1) < k:
+            lo = mid + 1
+        else:
+            hi = mid
+    return str(lo + k)
+
+
+def gen_kmiss(n):
+    a = sorted(random.sample(range(1, random.choice([n + 5, 3 * n, 10**9]) + 1), n))
+    return f"{n} {random.randint(1, random.choice([5, 10**9]))}\n{fmt(a)}\n"
+
+
+add('co-c-kth-missing', 'The k-th missing number', T, 'onsite-rounds', 1500, ['binary search'],
+    '<p>A strictly increasing list of positive integers is given. Print the k-th positive integer that is <b>not</b> in the list. Aim for O(log n): before position i, a<sub>i</sub> − (i + 1) numbers are missing.</p>',
+    '<p>The first line holds n (1 ≤ n ≤ 2·10<sup>5</sup>) and k (1 ≤ k ≤ 10<sup>9</sup>). The second line holds n strictly increasing integers between 1 and 10<sup>9</sup>.</p>',
+    '<p>The k-th missing positive integer.</p>', sol_kth_missing,
+    samples=['5 5\n2 3 4 7 11\n', '4 2\n1 2 3 4\n'], edge=['1 1\n1\n', '1 1\n2\n', '3 1000000000\n1 2 1000000000\n'],
+    rand=lambda: gen_kmiss(random.randint(1, SIZE)), n_rand=8, large=lambda: gen_kmiss(BIG))
+
+
+def sol_topk(s):
+    ls = s.split()
+    n, k = int(ls[0]), int(ls[1])
+    c = Counter(ls[2:2 + n])
+    top = sorted(c.items(), key=lambda p: (-p[1], p[0]))[:k]
+    return '\n'.join(f"{w} {m}" for w, m in top)
+
+
+def gen_topk(n, vocab):
+    words = list({rword(random.randint(1, 6), 'abcde') for _ in range(vocab)})
+    ws = [random.choice(words[:random.randint(1, len(words))]) for _ in range(n)]
+    d = len(set(ws))
+    return f"{n} {random.randint(1, d)}\n{' '.join(ws)}\n"
+
+
+add('co-c-top-k-words', 'Top k frequent words', T, 'onsite-rounds', 1400, ['hashing', 'heap', 'sorting'],
+    '<p>Print the k most frequent words with their counts, most frequent first. Words with the same count come in alphabetical order.</p>',
+    '<p>The first line holds n (1 ≤ n ≤ 2·10<sup>5</sup>) and k (k is at least 1 and at most the number of different words). The second line holds n words of 1 to 10 lowercase letters.</p>',
+    '<p>k lines: word and count.</p>', sol_topk,
+    samples=['6 2\ni love code i love tea\n', '10 3\nthe day is sunny the the the sunny is is\n'], edge=['1 1\na\n', '3 3\nc b a\n'],
+    rand=lambda: gen_topk(random.randint(1, SIZE), random.randint(1, 60)), n_rand=8, large=lambda: gen_topk(BIG, 5000))
+
+
+def sol_nextperm(s):
+    v = ints(s)
+    a = v[1:1 + v[0]]
+    i = len(a) - 2
+    while i >= 0 and a[i] >= a[i + 1]:
+        i -= 1
+    if i >= 0:
+        j = len(a) - 1
+        while a[j] <= a[i]:
+            j -= 1
+        a[i], a[j] = a[j], a[i]
+    a[i + 1:] = reversed(a[i + 1:])
+    return fmt(a)
+
+
+add('co-c-next-permutation', 'Next arrangement', T, 'onsite-rounds', 1500, ['arrays', 'permutations'],
+    '<p>Print the next arrangement of the values in dictionary order (the smallest arrangement that is larger). If this is already the largest, print the smallest (sorted increasing). Values may repeat.</p>',
+    N_SPEC + '<p>0 ≤ a<sub>i</sub> ≤ 10<sup>9</sup>.</p>', '<p>The next arrangement.</p>', sol_nextperm,
+    samples=[arr_input([1, 2, 3]), arr_input([3, 2, 1]), arr_input([1, 3, 2])], edge=[arr_input([5]), arr_input([1, 1, 5]), arr_input([5, 1, 1]), arr_input([2, 2])],
+    rand=lambda: arr_input([random.randint(0, random.choice([3, 10**9])) for _ in range(random.randint(1, SIZE))]), n_rand=8,
+    large=lambda: arr_input([random.randint(0, 10**9) for _ in range(BIG)]))
