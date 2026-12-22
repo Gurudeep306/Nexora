@@ -1,0 +1,8 @@
+{
+ "kind": "matching",
+ "figure": "cutoff",
+ "title": "Cut one b or more",
+ "hint": "Change R to b* and see which string is added.",
+ "n": 3,
+ "least": 1
+}

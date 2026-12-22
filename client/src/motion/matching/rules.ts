@@ -294,10 +294,17 @@ export const renamedRegular = (x: Image, y: Image) => !x || !y || x === y
 
 /* ── Prefixes ───────────────────────────────────────────────────────────── */
 
-export type PrefixLanguage = 'equal' | 'blocks'
+export type PrefixLanguage = 'equal' | 'blocks' | 'marker'
 
 /** The shortest ending that carries `u` into the language, or null when nothing can. */
 export function ending(lang: PrefixLanguage, u: string): string | null {
+  if (lang === 'marker') {
+    // w c wᴿ: before the c everything can be saved, after it only the start of wᴿ.
+    const [w, x, more] = u.split('c')
+    const back = [...w].reverse().join('')
+    if (x === undefined) return `c${back}`
+    return more === undefined && back.startsWith(x) ? back.slice(x.length) : null
+  }
   const d = [...u].reduce((s, c) => s + (c === 'a' ? 1 : -1), 0)
   if (lang === 'blocks') return /^a*b*$/.test(u) && d >= 0 ? (u ? 'b'.repeat(d) : 'ab') : null
   return u ? (d >= 0 ? 'b'.repeat(d) : 'a'.repeat(-d)) : 'ab'

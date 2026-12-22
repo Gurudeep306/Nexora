@@ -4,6 +4,7 @@ import sys
 from itertools import product
 
 sys.path.insert(0, os.path.dirname(__file__))
+import ch08_examples  # noqa: F401  the proofs of the folded examples
 from _lib08 import Cfg, beaten, blocks, context_free, made, not_regular, survivor
 from _tricks import finish, proves
 from toclib import bank, smallest, words

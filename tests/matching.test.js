@@ -257,6 +257,27 @@ test('renaming the letters of aⁿbⁿ: the class it names is right', async () =
   }
 });
 
+test('prefixes of w c wᴿ, a rule used again and again, a filter and a cut-off ending', async () => {
+  const { ending } = await load('rules.ts');
+  const { prefixFrames, growFrames, siftFrames, cutFrames } = await load('frames.ts');
+  const back = (w) => [...w].reverse().join('');
+  const inL = (s) => s.split('c').length === 2 && s.split('c')[1] === back(s.split('c')[0]);
+  const starts = new Set([...strings('01', 5)].flatMap((w) => { const s = `${w}c${back(w)}`; return Array.from({ length: s.length + 1 }, (_, i) => s.slice(0, i)); }));
+  for (const u of strings('01c', 5)) {
+    const v = ending('marker', u);
+    assert.equal(v !== null, starts.has(u), u);
+    if (v !== null) assert.ok(inL(u + v), u + v);
+    assert.equal(last(prefixFrames('marker', u)).stamp.ok, v !== null);
+  }
+  for (let n = 1; n <= 4; n++) assert.equal(last(growFrames('a', '', 'b', n)).pic.cells.map((c) => c.ch).join(''), `${'a'.repeat(n)}b`);
+  assert.equal(last(growFrames('0', '11', '2', 3)).pic.cells.map((c) => c.ch).join(''), '0002111111');
+  assert.match(last(siftFrames('L', ['abc', 'acb', 'aabbcc', 'cab'], 'a*b*c*', 'aⁿbⁿcⁿ')).text, /abc and aabbcc/);
+  for (let n = 1; n <= 4; n++) for (const least of [0, 1]) {
+    const said = last(cutFrames(n, least)).text;
+    for (let k = 0; k <= n; k++) assert.equal(new RegExp(`(: |, | and )${'a'.repeat(n)}${'b'.repeat(k)}(,|\\.| and )`).test(said), k <= n - least, `${n} ${k} ${said}`);
+  }
+});
+
 /** Every run a figure can show, for a spread of what a student can set. */
 async function runs() {
   const f = await load('frames.ts');
@@ -282,6 +303,9 @@ async function runs() {
   }
   for (let i = 0; i <= 4; i++) for (const letters of ['pacbq', '[(x)]']) add(`tree ${letters} ${i}`, f.treeFrames(i, letters));
   for (const o of ['union', 'concat', 'star', 'meet', 'complement']) add(`closure ${o}`, f.closureFrames(o));
+  for (const w of ['', '0', '01', 'c', '01c', '01c1', '01c10', '01c0', '01c100', 'c0', '0c0c', '011010110101']) add(`marker ${w}`, f.prefixFrames('marker', w));
+  for (let n = 1; n <= 4; n++) { for (const [v, y, x] of [['a', '', 'b'], ['', 'b', 'a'], ['0', '11', '2'], ['ab', 'cd', 'ef']]) add(`grow ${v}${y}${n}`, f.growFrames(v, y, x, n)); for (const k of [0, 1]) if (n > 1) add(`cutoff ${n} ${k}`, f.cutFrames(n, k)); }
+  add('sift', f.siftFrames('strings with equal counts', ['abc', 'acb', 'cab', 'aabbcc', 'abcabc', 'ccbbaa', '', 'bbccaa', 'aabcbc'], 'a*b*c*', 'aⁿbⁿcⁿ'));
   for (const s of CURVE_SETS) for (let di = 0; di <= 4; di++) for (let dj = 0; dj <= 4; dj++) if (di + dj) add(`curve ${s} ${di} ${dj}`, f.curveFrames(s, [di, dj]));
   for (const w of ['', 'a', 'd', 'abbccdd', 'aabcd', 'bbccccd', 'abcdd', 'ba', 'aaabbbcccddd', 'bbbbbbbbbbbb', 'aaaaaaaaaaaa']) add(`loose ${w}`, f.looseFrames(w));
   for (const o of ['swap', 'guess', 'union', 'reverse']) add(`deterministic ${o}`, f.deterministicFrames(o));

@@ -81,6 +81,60 @@ $L_1 \cap L_2$ **can** be context-free, or even empty. “Not closed” only say
 question twice: *necessarily*, *always* and *can be* have different answers.
 :::
 
+::::example{#ex-three-in-one view="row" level="easy" title="Several safe steps in a row" adds="check a long expression from the inside out" depth="quick"}
+$L_1, L_2, L_3$ are context-free. Is $(L_1 \cup L_2)\,L_3^*$ always context-free?
+
+:::step{why="Take it from the inside out."}
+The union is safe, the star is safe, and joining the two is safe.
+:::
+
+:::step{why="You can also write the rules."}
+$S \to XY$, $X \to S_1 \mid S_2$, $Y \to S_3 Y \mid \varepsilon$.
+:::
+
+:::answer
+**Yes**, always.
+:::
+
+:::machine{#fig-ex-three-in-one spec="toc-08-ex-three-in-one" depth="quick"}
+:::
+::::
+
+::::example{#ex-hidden-intersection view="row" level="medium" title="An intersection in disguise" adds="De Morgan can hide an intersection" depth="quick"}
+Is $\overline{\overline{L_1} \cup \overline{L_2}}$ always context-free, for context-free $L_1$ and $L_2$?
+
+:::step{why="Remove the long bar with De Morgan."}
+The expression is $L_1 \cap L_2$.
+:::
+
+:::step{why="Now use the table."}
+Two context-free languages may meet in $a^n b^n c^n$.
+:::
+
+:::answer
+**No**, not always.
+:::
+
+:::machine{#fig-ex-hidden-intersection spec="toc-08-ex-hidden-intersection" depth="quick"}
+:::
+::::
+
+::::example{#ex-symmetric-difference view="row" level="gate" title="In exactly one of the two" adds="test each half of “exactly one” on its own" depth="quick"}
+$L$ is context-free and $R$ is regular. Is $(L - R) \cup (R - L)$ always context-free?
+
+:::step{why="Check each half."}
+$L - R$ is safe. $R - L$ needs the complement of $L$.
+:::
+
+:::step{why="Try the extreme $R = \Sigma^*$."}
+Then $L - R$ is empty and $R - L$ is $\overline{L}$.
+:::
+
+:::answer
+**No.** For $R = \Sigma^*$ it is just the complement of $L$.
+:::
+::::
+
 :::pyq{id="cse-2021-1-cs-1" view="row" title="Regular and context-free, combined" tests="closure-table,ex-safe" depth="quick"}
 :::
 :::pyq{id="cse-2017-2-cs-4" view="row" title="Two CFLs and one regular language" tests="closure-table" depth="quick"}
@@ -132,6 +186,56 @@ To show that a context-free language is **not deterministic**, show that its com
 - **Example:** “not of the form $ww$” is context-free, its complement $ww$ is not. So no DPDA accepts it.
 :::
 
+::::example{#ex-swap-by-hand view="row" level="easy" title="Complement by swapping" adds="the complement also holds all strings in a wrong order" depth="quick"}
+A DPDA accepts $\{a^n b^n\}$. Which strings does it accept after yes and no are swapped?
+
+:::step{why="Every string has exactly one run."}
+A string that got “no” now gets “yes”, and the other way round.
+:::
+
+:::answer
+All strings that are not $a^n b^n$: a wrong order such as `ba`, and unequal counts such as `aab`.
+:::
+
+:::machine{#fig-ex-swap-by-hand spec="toc-08-ex-swap-by-hand" depth="quick"}
+:::
+::::
+
+::::example{#ex-union-with-regular view="row" level="medium" title="A union that stays deterministic" adds="a regular partner never forces a guess" depth="quick"}
+$L$ is deterministic and $R$ is regular. Is $L \cup R$ deterministic?
+
+:::step{why="Run both at the same time."}
+The DFA for $R$ needs no stack, so it runs beside the DPDA without a guess.
+:::
+
+:::step{why="Or use only safe steps."}
+$L \cup R = \overline{\overline{L} \cap \overline{R}}$: complement and “with a regular language” are both safe.
+:::
+
+:::answer
+**Yes.** Only a union of two DCFLs is a problem.
+:::
+::::
+
+::::example{#ex-mark-first view="row" level="gate" title="Where does the mark stand?" adds="a mark helps only when it is read before the counting" depth="quick"}
+Which is deterministic: $\{1a^nb^n\} \cup \{2a^nb^{2n}\}$, or $\{a^nb^n1\} \cup \{a^nb^{2n}2\}$?
+
+:::step{why="With the mark first, the job is known before the counting starts."}
+After `1` pop one a for each b, after `2` pop one a for each two b's.
+:::
+
+:::step{why="With the mark last, the b's must be counted before the job is known."}
+Without the marks this is $a^nb^n$ together with $a^nb^{2n}$, a standard example that needs a guess.
+:::
+
+:::answer
+Only the **first** one. Both are context-free.
+:::
+
+:::machine{#fig-ex-mark-first spec="toc-08-ex-mark-first" depth="quick"}
+:::
+::::
+
 :::practice{id="nx-toc-08-03-q02" view="row" title="The same question for DCFLs" depth="quick"}
 :::
 :::practice{id="nx-toc-08-03-q09" view="row" title="Its complement is not context-free" depth="quick"}
@@ -182,6 +286,56 @@ the DFA's run on the same symbols. So exactly the strings in both languages are 
 
 For $L - R$, use the DFA of the complement of $R$. If the PDA is deterministic, so is the new one.
 :::
+
+::::example{#ex-even-number view="row" level="easy" title="aⁿbⁿ with an even n" adds="a DFA can add a condition on remainders" depth="quick"}
+What is $\{a^n b^n\} \cap (aa)^* b^*$, and what is its class?
+
+:::step{why="Both conditions speak about the same string."}
+The DFA asks for an even number of a's, the PDA for equal counts.
+:::
+
+:::answer
+$\{a^{2n} b^{2n}\}$: context-free, not regular.
+:::
+
+:::machine{#fig-ex-even-number spec="toc-08-ex-even-number" depth="quick"}
+:::
+::::
+
+::::example{#ex-remove-a-few view="row" level="medium" title="Take away a few strings" adds="finitely many strings never change the class" depth="quick"}
+$L = \{a^nb^n : n \ge 0\}$. Is $L - \{ab, aabb\}$ context-free? Can it become regular when you remove more strings?
+
+:::step{why="A finite set is regular."}
+So $L - F$ is context-free for every finite $F$.
+:::
+
+:::step{why="Put the strings back."}
+If $L - F$ were regular, then $L = (L - F) \cup (L \cap F)$ would be regular too.
+:::
+
+:::answer
+Context-free, and **never regular** as long as only finitely many strings are removed.
+:::
+::::
+
+::::example{#ex-filter-any-order view="row" level="gate" title="Equal counts of three letters" adds="a filter puts the letters in order for you" depth="quick"}
+Is $\{w \in \{a,b,c\}^* : \#a = \#b = \#c\}$ context-free?
+
+:::step{why="Letters in any order are hard to draw. Sort them with a filter."}
+Take $R = a^*b^*c^*$.
+:::
+
+:::step{why="The filter keeps a context-free language context-free."}
+But $L \cap R = \{a^n b^n c^n\}$ is not context-free.
+:::
+
+:::answer
+**No.** With only two letters, $\#a = \#b$ is context-free.
+:::
+
+:::machine{#fig-ex-filter-any-order spec="toc-08-ex-filter-any-order" depth="quick"}
+:::
+::::
 
 :::pyq{id="cse-2021-2-cs-12" view="row" title="Four mixed expressions" tests="fig-beside,closure-table" depth="quick"}
 :::
@@ -236,6 +390,51 @@ Each new equation between the counts removes one free count. None left: finite, 
 
 :::machine{#try-two spec="toc-08-try-two-languages" depth="quick"}
 :::
+::::example{#ex-two-inequalities view="row" level="easy" title="At most, and at least" adds="≤ and ≥ together give =" depth="quick"}
+$L_1 = \{a^i b^j : i \le j\}$ and $L_2 = \{a^i b^j : i \ge j\}$. What is $L_1 \cap L_2$?
+
+:::step{why="Both conditions hold for the same i and j."}
+$i \le j$ and $i \ge j$ together mean $i = j$.
+:::
+
+:::answer
+$\{a^n b^n\}$: context-free, not regular.
+:::
+
+:::machine{#fig-ex-two-inequalities spec="toc-08-ex-two-inequalities" depth="quick"}
+:::
+::::
+
+::::example{#ex-union-fills-all view="row" level="medium" title="A union that becomes regular" adds="two non-regular languages can add up to a regular one" depth="quick"}
+$L_1 = \{a^i b^j : i = j\}$ and $L_2 = \{a^i b^j : i \ne j\}$. What is the class of $L_1 \cup L_2$?
+
+:::step{why="Every pair is in one of the two."}
+So the union is $a^*b^*$.
+:::
+
+:::answer
+**Regular**, although neither $L_1$ nor $L_2$ is.
+:::
+
+:::machine{#fig-ex-union-fills-all spec="toc-08-ex-union-fills-all" depth="quick"}
+:::
+::::
+
+::::example{#ex-limit-on-one view="row" level="gate" title="One condition puts a limit on the other" adds="a limit on one block passes to its partner" depth="quick"}
+$L_1 = \{a^n b^n c^m\}$ and $L_2 = \{a^i b^j c^k : j \le 2\}$. What is the class of $L_1 \cap L_2$?
+
+:::step{why="The limit on j is a limit on n."}
+Only $n = 0, 1, 2$ are left, and $m$ is free.
+:::
+
+:::answer
+$c^* \cup abc^* \cup aabbc^*$: **regular**.
+:::
+
+:::machine{#fig-ex-limit-on-one spec="toc-08-ex-limit-on-one" depth="quick"}
+:::
+::::
+
 :::pyq{id="cse-2017-1-cs-38" view="row" title="Union and intersection of aⁿbⁿcᵐ, aᵐbⁿcⁿ" tests="fig-overlap" depth="quick"}
 :::
 :::pyq{id="cse-2017-1-cs-37" view="row" title="Intersect the languages of two grammars" tests="ex-overlap" depth="quick"}
@@ -281,6 +480,56 @@ If each symbol can be made up for later, **every** string is a prefix: $\text{in
 - **Example:** for $\#a = \#b$ the start `aab` needs one more `b`: `aabb`. Every other start works the same way.
 :::
 
+::::example{#ex-prefix-of-blocks view="row" level="easy" title="Prefixes of aⁿbⁿ" adds="too few can be repaired, too many cannot" depth="quick"}
+What is $\text{init}(L)$ for $L = \{a^n b^n\}$?
+
+:::step{why="After some a's and fewer b's, the missing b's can still come."}
+So $a^i b^j$ with $j \le i$ is fine.
+:::
+
+:::step{why="Too many b's can never be repaired."}
+No a may follow a b.
+:::
+
+:::answer
+$\{a^i b^j : j \le i\}$: context-free, not regular.
+:::
+
+:::machine{#fig-ex-prefix-of-blocks spec="toc-08-ex-prefix-of-blocks" depth="quick"}
+:::
+::::
+
+::::example{#ex-prefix-finite view="row" level="medium" title="Write all prefixes of a small language" adds="ε and the whole string count as prefixes" depth="quick"}
+What is $\text{init}(\{ab, ba\})$?
+
+:::step{why="Cut each string after every symbol, and also before the first one."}
+`ab` gives $\varepsilon$, `a`, `ab`. `ba` gives $\varepsilon$, `b`, `ba`.
+:::
+
+:::answer
+$\{\varepsilon, a, b, ab, ba\}$: five strings. $\varepsilon$ is a prefix of every string.
+:::
+::::
+
+::::example{#ex-prefix-with-marker view="row" level="gate" title="A marker that fixes the ending" adds="the prefixes can stay non-regular" depth="quick"}
+What is $\text{init}(L)$ for $L = \{w c w^R : w \in \{0,1\}^*\}$? Is it regular?
+
+:::step{why="Before the c everything is still open."}
+Every string over 0 and 1 is a prefix.
+:::
+
+:::step{why="After the c the rest is decided."}
+$wcx$ is a prefix exactly when $x$ is a prefix of $w^R$.
+:::
+
+:::answer
+$\{0,1\}^* \cup \{wcx : x \text{ is a prefix of } w^R\}$. Context-free, and **not regular**: the marker must still be matched.
+:::
+
+:::machine{#fig-ex-prefix-with-marker spec="toc-08-ex-prefix-with-marker" depth="quick"}
+:::
+::::
+
 :::pyq{id="cse-1996-a-34" view="row" title="Prefixes when 0s and 1s are equal" tests="fig-prefix" depth="quick"}
 :::
 :::practice{id="nx-toc-08-03-q07" view="row" title="Prefixes of aⁿb²ⁿ" depth="quick"}
@@ -317,6 +566,52 @@ Rename every other letter to $\varepsilon$. If the lengths that remain have grow
 - **Fails when:** the lengths look fine. $a^n b^n c^n$ leaves $a^*$, which is regular. That proves nothing: it is still not context-free.
 - **Example:** $a^n b^{n^2}$ without its a's is $b^{n^2}$, the squares. Not context-free.
 :::
+
+::::example{#ex-write-the-image view="row" level="easy" title="Write the image of a language" adds="one letter may turn into a whole string" depth="quick"}
+$h(a) = 01$, $h(b) = 1$. What is $h(\{a^n b^n\})$?
+
+:::step{why="Replace every letter, one at a time."}
+`aabb` becomes `01 01 1 1`.
+:::
+
+:::answer
+$\{(01)^n 1^n\}$: context-free, not regular.
+:::
+
+:::machine{#fig-ex-write-the-image spec="toc-08-ex-write-the-image" depth="quick"}
+:::
+::::
+
+::::example{#ex-inverse-image view="row" level="medium" title="Read the homomorphism backwards" adds="put h into the condition and solve it" depth="quick"}
+$h(0) = aa$, $h(1) = b$. Which strings $w$ have $h(w)$ in $\{a^n b^n\}$?
+
+:::step{why="h(w) must have all a's first."}
+So $w = 0^i 1^j$, and $h(w) = a^{2i} b^j$.
+:::
+
+:::step{why="Now use the condition of the language."}
+$j = 2i$.
+:::
+
+:::answer
+$\{0^n 1^{2n}\}$. The **inverse** image of a context-free language is always context-free.
+:::
+::::
+
+::::example{#ex-quotient-at-least-one view="row" level="gate" title="Cut off at least one b" adds="one star more or less changes the border case" depth="quick"}
+What is $L / R$ for $L = \{a^n b^n\}$ and $R = bb^*$?
+
+:::step{why="Now the ending has at least one b."}
+From $a^n b^n$ we cut $1, 2, \ldots, n$ b's. So $n \ge 1$, and fewer than $n$ b's are left.
+:::
+
+:::answer
+$\{a^n b^k : k < n\}$. The string $a^n b^n$ itself is **not** in it, and $\varepsilon$ is not either.
+:::
+
+:::machine{#fig-ex-quotient-at-least-one spec="toc-08-ex-quotient-at-least-one" depth="quick"}
+:::
+::::
 
 :::practice{id="nx-toc-08-03-q10" view="row" title="When does the image become regular?" depth="quick"}
 :::

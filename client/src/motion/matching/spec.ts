@@ -36,6 +36,12 @@ export type Match =
   | { figure: 'deterministic'; ops: Deterministic[] }
   /** What a and b of aⁿbⁿ are replaced by. */
   | { figure: 'rename'; a: Image; b: Image }
+  /** S → vSy | x with the first rule used again and again. */
+  | { figure: 'grow'; v: string; y: string; x: string; times: number }
+  /** Strings of a language and a regular filter (letters, * and |). */
+  | { figure: 'sift'; from: string; words: string[]; filter: string; left: string }
+  /** aⁿbⁿ with an ending of b’s cut off. */
+  | { figure: 'cutoff'; n: number; least: 0 | 1 }
   /** Build it yourself: a stack job for each block. */
   | { figure: 'jobs'; ask: string; hint?: string; syms: string[]; answer: number[] }
   /** Build it yourself: two context-free languages with a given intersection. */
@@ -62,6 +68,9 @@ const FIELDS: Record<Match['figure'], string[]> = {
   loose: ['tries'],
   deterministic: ['ops'],
   rename: ['a', 'b'],
+  grow: ['v', 'y', 'x', 'times'],
+  sift: ['from', 'words', 'filter', 'left'],
+  cutoff: ['n', 'least'],
   jobs: ['ask', 'syms', 'answer'],
   meet: ['ask', 'syms', 'answer'],
 }
@@ -122,8 +131,8 @@ export function matchProblems(v: unknown): string[] {
       if (!SET_OPS.includes(s.op)) out.push(`op must be ${SET_OPS.join(' | ')}`)
       break
     case 'prefix':
-      if (!['equal', 'blocks'].includes(s.language)) out.push('language must be equal | blocks')
-      words(s.tries, ['a', 'b'])
+      if (!['equal', 'blocks', 'marker'].includes(s.language)) out.push('language must be equal | blocks | marker')
+      words(s.tries, s.language === 'marker' ? ['0', '1', 'c'] : ['a', 'b'])
       break
     case 'curve':
       if (!CURVE_SETS.includes(s.set)) out.push(`set must be ${CURVE_SETS.join(' | ')}`)
@@ -137,6 +146,17 @@ export function matchProblems(v: unknown): string[] {
       break
     case 'rename':
       if (!IMAGES.includes(s.a) || !IMAGES.includes(s.b)) out.push('a and b must be 0, 1, 01 or empty')
+      break
+    case 'grow':
+      if (![s.v, s.y].every((w) => typeof w === 'string' && w.length <= 2) || !(s.v + s.y) || !str(s.x, 2)) out.push('v and y have at most 2 symbols and are not both empty; x has 1 or 2')
+      if (!whole(s.times, 1, MAX_REPEAT)) out.push(`times must be 1 to ${MAX_REPEAT}`)
+      break
+    case 'sift':
+      if (!str(s.from, 40) || !str(s.left, 30) || !str(s.filter, 20) || !/^[a-z0-9*|]+$/.test(s.filter)) out.push('from, left and a filter of letters, * and | are required')
+      if (!Array.isArray(s.words) || s.words.length < 3 || s.words.length > 9 || s.words.some((w) => typeof w !== 'string' || w.length > 6)) out.push('words: 3 to 9 strings of at most 6 symbols')
+      break
+    case 'cutoff':
+      if (!whole(s.n, 2, 4) || !whole(s.least, 0, 1)) out.push('n must be 2 to 4, least 0 or 1')
       break
     case 'jobs':
       if (!str(s.ask, 200)) out.push('ask is required (at most 200 characters)')

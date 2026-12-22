@@ -11,7 +11,7 @@ import { MachineStage, Tape } from '../automata/MachineStage.tsx'
 import type { Machine } from '../automata/machine.ts'
 import type { MachineFrame } from '../automata/frames.ts'
 import {
-  closureFrames, countFrames, curveFrames, deterministicFrames, jobFrames, lengthFrames, looseFrames, mirrorFrames, overlapFrames, pairFrames, prefixFrames, renameFrames, splitFrames, stepFrames, threeFrames, tourFrames, treeFrames,
+  closureFrames, countFrames, curveFrames, cutFrames, deterministicFrames, growFrames, jobFrames, lengthFrames, looseFrames, mirrorFrames, overlapFrames, pairFrames, prefixFrames, renameFrames, siftFrames, splitFrames, stepFrames, threeFrames, tourFrames, treeFrames,
   type Check, type Closure, type Deterministic, type Mirror,
 } from './frames.ts'
 import {
@@ -372,8 +372,14 @@ function Prefix({ spec }: { spec: Of<'prefix'> }) {
   const frames = useMemo(() => prefixFrames(lang, w.word), [lang, w.word])
   return (
     <>
-      <Tabs label="Language" value={lang} options={[['equal', 'Equal a’s and b’s'], ['blocks', 'aⁿbⁿ']]} onChange={setLang} />
-      <RunRow machine={reads(['a', 'b'])} tries={spec.tries} word={w.word} onRun={w.run} />
+      {lang === 'marker' ? (
+        <Language>
+          L: all strings <b>w c wᴿ</b> with w over 0 and 1
+        </Language>
+      ) : (
+        <Tabs label="Language" value={lang} options={[['equal', 'Equal a’s and b’s'], ['blocks', 'aⁿbⁿ']]} onChange={setLang} />
+      )}
+      <RunRow machine={reads(lang === 'marker' ? ['0', '1', 'c'] : ['a', 'b'])} tries={spec.tries} word={w.word} onRun={w.run} />
       <Show title={spec.title} hint={spec.hint} frames={frames} asked={w.asked} />
     </>
   )
@@ -441,6 +447,39 @@ function Rename({ spec }: { spec: Of<'rename'> }) {
         {pick('b', b, setB)}
       </div>
       <Show title={spec.title} hint={spec.hint} frames={frames} end />
+    </>
+  )
+}
+
+function Grow({ spec }: { spec: Of<'grow'> }) {
+  const [times, setTimes] = useState(spec.times)
+  const frames = useMemo(() => growFrames(spec.v, spec.y, spec.x, times), [spec, times])
+  return (
+    <>
+      <div className="am-vary">
+        <Stepper label="Uses of the rule" value={times} min={1} max={MAX_REPEAT} onChange={setTimes} />
+      </div>
+      <Show title={spec.title} hint={spec.hint} frames={frames} />
+    </>
+  )
+}
+
+function Sift({ spec }: { spec: Of<'sift'> }) {
+  const frames = useMemo(() => siftFrames(spec.from, spec.words, spec.filter, spec.left), [spec])
+  return <Show title={spec.title} hint={spec.hint} frames={frames} />
+}
+
+function Cutoff({ spec }: { spec: Of<'cutoff'> }) {
+  const [n, setN] = useState(spec.n)
+  const [least, setLeast] = useState(spec.least)
+  const frames = useMemo(() => cutFrames(n, least), [n, least])
+  return (
+    <>
+      <div className="am-vary">
+        <Stepper label="n" value={n} min={2} max={4} onChange={setN} />
+        <Tabs label="R" value={String(least)} options={[['1', 'R = bb*'], ['0', 'R = b*']]} onChange={(v) => setLeast(v === '1' ? 1 : 0)} />
+      </div>
+      <Show title={spec.title} hint={spec.hint} frames={frames} />
     </>
   )
 }
@@ -565,7 +604,7 @@ const Wrong = ({ word, children }: { word: string; children: ReactNode }) => (
 
 const FIGURES: { [F in MatchSpec['figure']]: (p: { spec: Of<F> }) => ReactNode } = {
   count: Count, pairs: Pairs, three: Three, mirror: MirrorFig, lengths: Lengths, pump: Pump, tree: Tree, closure: ClosureFig, step: InStep, overlap: Overlap, prefix: Prefix,
-  curve: Curve, loose: Loose, deterministic: DeterministicFig, rename: Rename, jobs: Jobs, meet: Meet,
+  curve: Curve, loose: Loose, deterministic: DeterministicFig, rename: Rename, grow: Grow, sift: Sift, cutoff: Cutoff, jobs: Jobs, meet: Meet,
 }
 
 export function MatchingFigure({ spec }: { spec: MatchSpec }) {

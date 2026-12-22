@@ -602,7 +602,29 @@ export function renameFrames(x: Image, y: Image): MatchFrame[] {
 
 /* ── Prefixes ───────────────────────────────────────────────────────────── */
 
+/** Prefixes of w c wᴿ: the marker decides how much of the ending is still open. */
+function markerFrames(u: string): MatchFrame[] {
+  const v = ending('marker', u)
+  const at = u.indexOf('c')
+  const pairs = (full: string, upto: number): Arc[] => {
+    const c = full.indexOf('c')
+    return c < 0 ? [] : Array.from({ length: Math.max(0, upto - c - 1) }, (_, k) => ({ from: c - 1 - k, to: c + 1 + k, tone: 'ink' as const })).filter((a) => a.from >= 0)
+  }
+  const good = at < 0 ? u.length : [...u.slice(at + 1)].findIndex((ch, k) => ch !== u[at - 1 - k])
+  const wrongAt = at >= 0 && good >= 0 ? at + 1 + good : -1
+  const out: MatchFrame[] = [
+    { title: u ? `Take u = ${u}` : 'Take the empty string', text: 'Is u the start of some string w c wᴿ?', pic: { cells: cellsOf(u) } },
+    at < 0
+      ? { title: 'There is no c yet', text: 'So u is a part of w, and the rest is still ours to choose.', pic: { cells: cellsOf(u, () => 'now') } }
+      : { title: 'The c has been read', text: v === null ? 'Now every symbol must mirror one before the c. Here one does not.' : 'Now every symbol must mirror one before the c. So far all of them do.', pic: { cells: cellsOf(u, (i) => (i === wrongAt ? 'bad' : i === at ? 'now' : 'read')), over: pairs(u, wrongAt < 0 ? u.length : wrongAt) } },
+  ]
+  if (v === null) return [...out, { title: 'No ending helps', text: 'What stands after the c cannot be changed any more.', result: 'Not in init(L).', pic: { cells: cellsOf(u, (i) => (i === wrongAt ? 'bad' : 'read')), over: pairs(u, wrongAt) }, stamp: { ok: false, text: 'Not a prefix' } }]
+  const full = u + v
+  return [...out, { title: v ? `Add ${v}` : 'Add nothing', text: `${full} is w c wᴿ with w = ${full.slice(0, full.indexOf('c')) || 'ε'}.`, result: at < 0 ? 'u is in init(L), like every string without a c.' : 'u is in init(L).', pic: { cells: [...cellsOf(u), ...[...v].map((ch, i): Cell => ({ id: `v${i}`, ch, tone: 'extra' }))], over: pairs(full, full.length) }, stamp: { ok: true, text: 'A prefix' } }]
+}
+
 export function prefixFrames(lang: PrefixLanguage, u: string): MatchFrame[] {
+  if (lang === 'marker') return markerFrames(u)
   const heights = [0]
   for (const c of u) heights.push(heights[heights.length - 1] + (c === 'a' ? 1 : -1))
   const d = heights[u.length]
@@ -626,6 +648,57 @@ export function prefixFrames(lang: PrefixLanguage, u: string): MatchFrame[] {
     })
   }
   return out
+}
+
+/* ── One rule used again and again ──────────────────────────────────────── */
+
+/** S → vSy | x, with the rule S → vSy used `times` times. */
+export function growFrames(v: string, y: string, x: string, times: number): MatchFrame[] {
+  const row = (k: number, mid: string, tone: Cell['tone'], fresh = false): Cell[] => [
+    ...Array.from({ length: k }, (_, t) => [...v].map((ch, j): Cell => ({ id: `v${t}-${j}`, ch, tone: fresh && t === k - 1 ? 'now' : undefined }))).flat(),
+    ...[...mid].map((ch, j): Cell => ({ id: `m${j}`, ch, tone })),
+    ...Array.from({ length: k }, (_, t) => [...y].map((ch, j): Cell => ({ id: `y${k - 1 - t}-${j}`, ch, tone: fresh && t === 0 ? 'now' : undefined }))).flat(),
+  ]
+  const word = v.repeat(times) + x + y.repeat(times)
+  const [a, b] = [v.length * times, y.length * times]
+  const sup = ['⁰', '', '²', '³', '⁴'][times]
+  const parts: Part[] = [...(a ? [{ from: 0, to: a - 1, text: `v${sup}`, tone: 'now' as const }] : []), { from: a, to: a + x.length - 1, text: 'x' }, ...(b ? [{ from: a + x.length, to: a + x.length + b - 1, text: `y${sup}`, tone: 'now' as const }] : [])]
+  return [
+    { title: 'Start with S', text: `The rules are S → ${v}S${y} and S → ${x}.`, pic: { cells: row(0, 'S', 'ink') } },
+    ...Array.from({ length: times }, (_, k): MatchFrame => ({ title: `Use S → ${v}S${y}`, text: `${v ? `One more ${v} on the left` : 'Nothing on the left'}, ${y ? `one more ${y} on the right` : 'nothing on the right'}. S is still there.`, pic: { cells: row(k + 1, 'S', 'ink', true) } })),
+    { title: `End with S → ${x}`, text: `v = ${v || 'ε'} and y = ${y || 'ε'}. The string is ${word}.`, result: 'Every number of copies gives a string of the language.', pic: { cells: row(times, x, undefined), parts } },
+  ]
+}
+
+/* ── Sift: which strings pass a regular filter ──────────────────────────── */
+
+export function siftFrames(from: string, words: string[], filter: string, left: string): MatchFrame[] {
+  const passes = new RegExp(`^(?:${filter})$`)
+  const cards = (tone: (w: string) => Tone | undefined, lines: (w: string) => string): Card[] => words.map((w, i) => ({ id: `w${i}`, lines: [w || 'ε', lines(w)], row: Math.floor(i / 3), tone: tone(w) }))
+  const kept = words.filter((w) => passes.test(w))
+  return [
+    { title: `Some strings of ${from}`, text: 'They belong to the language in this form, before any filter.', pic: { cards: cards(() => undefined, () => ' ') } },
+    { title: `Filter with ${filter}`, text: `Keep a string only when it also fits ${filter}. A DFA can check that.`, pic: { cards: cards((w) => (passes.test(w) ? 'now' : undefined), (w) => (passes.test(w) ? 'stays' : 'out')) } },
+    { title: `Left: ${left}`, text: `Here ${list(kept.map((w) => w || 'ε'))}.`, result: 'If this is not context-free, the language before the filter was not either.', pic: { cards: cards((w) => (passes.test(w) ? 'ok' : undefined), (w) => (passes.test(w) ? 'stays' : 'out')) }, stamp: { ok: true, text: left } },
+  ]
+}
+
+/* ── Quotient: cut an ending off ────────────────────────────────────────── */
+
+/** aⁿbⁿ with endings of `least` or more b's cut off. */
+export function cutFrames(n: number, least: 0 | 1): MatchFrame[] {
+  const word = 'a'.repeat(n) + 'b'.repeat(n)
+  const left = (k: number) => word.slice(0, word.length - k) || 'ε'
+  const cuts = Array.from({ length: n + 1 - least }, (_, i) => i + least)
+  return [
+    { title: `Take ${word} from L`, text: `Cut off any ending that is in R = ${least ? 'bb*' : 'b*'}. What stays in front is in L / R.`, pic: { cells: cellsOf(word) } },
+    ...cuts.map((k): MatchFrame => ({
+      title: k ? `Cut ${many(k, 'b')}: ${left(k)} is left` : `Cut nothing: ${left(0)} is left`,
+      text: k ? `The ending ${'b'.repeat(k)} is in R.` : 'The empty ending is in b*, so the whole string stays.',
+      pic: { cells: cellsOf(word, (i) => (i >= word.length - k ? 'extra' : undefined)), parts: [{ from: 0, to: word.length - k - 1, text: 'in L / R', tone: 'now' }, ...(k ? [{ from: word.length - k, to: word.length - 1, text: 'cut' }] : [])] },
+    })),
+    { title: least ? 'Always fewer b’s than a’s' : 'At most as many b’s as a’s', text: `From this string: ${list(cuts.map(left))}. Every n gives such a list.`, result: `L / R is all aⁿbᵏ with k ${least ? '<' : '≤'} n: context-free.`, pic: { cells: cellsOf(word) }, stamp: { ok: true, text: least ? 'k < n' : 'k ≤ n' } },
+  ]
 }
 
 /* ── Program the stack (build it yourself) ──────────────────────────────── */

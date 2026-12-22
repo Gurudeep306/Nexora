@@ -29,6 +29,9 @@ content/gate-notes/<subject>/machines/<name>.json   →   :::machine{#fig-x spec
 | `loose` | A language that passes the pumping lemma and is still not context-free |
 | `deterministic` | Complement, guesses, union and reversal for deterministic PDAs |
 | `rename` | The letters of aⁿbⁿ replaced inside its grammar (homomorphism) |
+| `grow` | S → vSy \| x, the first rule used again and again |
+| `sift` | Strings of a language, and a regular filter that keeps some |
+| `cutoff` | A quotient: endings of b’s cut off aⁿbⁿ |
 | `jobs` | Build it yourself: a push or pop job for each symbol |
 | `meet` | Build it yourself: two context-free languages with a given intersection |
 

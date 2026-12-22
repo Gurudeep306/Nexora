@@ -103,6 +103,90 @@ Take $i = n + 1$. The length is $n + nk = n(1 + k)$, a product of two numbers th
 so every cut loses.
 :::
 
+::::example{#ex-first-game view="row" level="easy" title="The first game: aⁿbⁿcⁿ" adds="a short window always misses one of three blocks" depth="quick"}
+Show that $\{a^n b^n c^n\}$ is not context-free.
+
+:::step{why="All blocks have p symbols, so the window meets at most two of them."}
+Choose $s = a^p b^p c^p$.
+:::
+
+:::step{why="Some letter is missing in v and y."}
+Take $i = 2$. The letters in the window grow, the missing one stays at $p$.
+:::
+
+:::answer
+The three counts are no longer equal, for every cut. **Not context-free.**
+:::
+
+:::machine{#fig-ex-first-game spec="toc-08-ex-first-game" depth="quick"}
+:::
+::::
+
+::::example{#ex-at-most-game view="row" level="medium" title="When twice is not enough" adds="when i = 2 fails, try i = 0" depth="quick"}
+In the proof for $\{a^n b^n c^m : m \le n\}$ with $s = a^p b^p c^p$, which cut survives $i = 2$?
+
+:::step{why="Look for a cut where the condition stays true."}
+$v = a$ and $y = b$: twice gives $a^{p+1} b^{p+1} c^p$, and $p \le p + 1$.
+:::
+
+:::step{why="The same cut must still fall for another i."}
+With $i = 0$ it gives $a^{p-1} b^{p-1} c^p$: too many c's.
+:::
+
+:::answer
+A cut with equally many a's and b's. Use $i = 0$ there.
+:::
+
+:::machine{#fig-ex-at-most-game spec="toc-08-ex-at-most-game" depth="quick"}
+:::
+::::
+
+::::example{#ex-climbing-game view="row" level="gate" title="Three counts that climb" adds="two cases, each with its own i" depth="quick"}
+Show that $\{a^i b^j c^k : i < j < k\}$ is not context-free.
+
+:::step{why="Stand on the edge of both conditions."}
+Choose $s = a^p b^{p+1} c^{p+2}$.
+:::
+
+:::step{why="With an a in v or y, there is no c in them."}
+Take $i = 2$. The a's reach at least $p + 1$, so the b's need $p + 2$ and the c's $p + 3$. But the c's did not grow.
+:::
+
+:::step{why="Without an a, the a's stay at p."}
+Take $i = 0$. The b's or c's shrink, and there is no room below: $p < j < k$ needs $j \ge p+1$ and $k \ge p + 2$.
+:::
+
+:::answer
+Every cut loses. **Not context-free.**
+:::
+
+:::machine{#fig-ex-climbing-game spec="toc-08-ex-climbing-game" depth="quick"}
+:::
+::::
+
+::::example{#ex-square-game view="row" level="gate" title="A curve beaten by the lemma" adds="pump against the distance to the next square" depth="quick"}
+Show with the lemma that $\{a^n b^{n^2}\}$ is not context-free.
+
+:::step{why="The next square is far away."}
+Choose $s = a^p b^{p^2}$ and $i = 2$.
+:::
+
+:::step{why="If v and y hold at least one a, the b's must grow a lot."}
+$p + 1$ a's need $(p+1)^2 = p^2 + 2p + 1$ b's. The window adds fewer than $p$.
+:::
+
+:::step{why="If they hold only b's, the a's stay."}
+Then $p$ a's stand next to more than $p^2$ b's.
+:::
+
+:::answer
+Every cut loses. **Not context-free.**
+:::
+
+:::machine{#fig-ex-square-game spec="toc-08-ex-square-game" depth="quick"}
+:::
+::::
+
 :::pyq{id="cse-1999-b-55" view="row" title="Prove it: xcx is not context-free" tests="fig-game,ex-game,trap-window" depth="quick"}
 :::
 :::practice{id="nx-toc-08-02-q01" view="row" title="Who chooses what?" depth="quick"}
@@ -159,6 +243,52 @@ at least one symbol, so $\lvert vy\rvert \ge 1$. The upper $R$ is within the low
 $\lvert vxy\rvert \le 2^k = p$.
 :::
 
+::::example{#ex-brackets-tree view="row" level="easy" title="Brackets grow in pairs" adds="v and y are what one round of the loop writes" depth="quick"}
+In $S \to [R]$, $R \to (R) \mid x$, what are $v$ and $y$?
+
+:::step{why="R comes back inside itself."}
+$R \Rightarrow (R)$ writes `(` on the left and `)` on the right.
+:::
+
+:::answer
+$v = $ `(` and $y = $ `)`. They always come in pairs, so the brackets stay balanced.
+:::
+
+:::machine{#fig-ex-brackets-tree spec="toc-08-ex-brackets-tree" depth="quick"}
+:::
+::::
+
+::::example{#ex-one-side-empty view="row" level="medium" title="When y is empty" adds="v or y may be empty, but never both" depth="quick"}
+In $S \to aS \mid b$, which $v$ and $y$ does the repeated $S$ give?
+
+:::step{why="Note what stands on each side of the new S."}
+$S \Rightarrow aS$ writes `a` on the left and nothing on the right.
+:::
+
+:::answer
+$v = $ `a`, $y = \varepsilon$. One of them may be empty. In a regular grammar like this one, it always is.
+:::
+
+:::machine{#fig-ex-one-side-empty spec="toc-08-ex-one-side-empty" depth="quick"}
+:::
+::::
+
+::::example{#ex-finite-or-not view="row" level="gate" title="Finite or infinite?" adds="no loop among the variables means a finite language" depth="quick"}
+Is the language of this grammar finite? $S \to AB \mid a$, $A \to BC \mid b$, $B \to CC \mid c$, $C \to a$
+
+:::step{why="Draw an arrow from each variable to the variables on its right side."}
+S to A and B, A to B and C, B to C. C has none.
+:::
+
+:::step{why="Pumping needs a variable that comes back to itself."}
+All arrows go forward in the order S, A, B, C. None comes back.
+:::
+
+:::answer
+**Finite.** Add $C \to AB$ and it becomes infinite, because then $A$ leads to $C$ and back to $A$.
+:::
+::::
+
 :::practice{id="nx-toc-08-02-q05" view="row" title="How long before a variable repeats?" depth="quick"}
 :::
 :::practice{id="nx-toc-08-02-q06" view="row" title="Read v and y off a grammar" depth="quick"}
@@ -195,6 +325,56 @@ If one letter can always be repeated without harm, fix how often it appears with
 - **Fails when:** the filter leaves something easy. $L \cap b^*c^*d^*$ is all of $b^*c^*d^*$, which is regular and proves nothing about $L$.
 - **Example:** $\{a^i b^j c^k d^\ell : i = 0 \text{ or } j = k = \ell\}$ passes the lemma and is not context-free.
 :::
+
+::::example{#ex-one-letter-a-star view="row" level="easy" title="The simplest language that passes" adds="the lemma is a promise that every CFL keeps" depth="quick"}
+With which $p$ does $a^*$ satisfy the pumping lemma?
+
+:::step{why="One symbol is enough to repeat."}
+Cut $a^n = a \cdot a^{n-1}$ with $v = a$ and everything else in $z$.
+:::
+
+:::answer
+$p = 1$. Every context-free language must pass for some $p$.
+:::
+::::
+
+::::example{#ex-always-a-good-cut view="row" level="medium" title="Look for the harmless piece" adds="one harmless letter saves the opponent" depth="quick"}
+Why does $\{a^i b^j c^k d^\ell : i = 0 \text{ or } j = k = \ell\}$ pass for $p = 1$?
+
+:::step{why="With an a in the string, the condition does not count the a's."}
+Take $v = a$. More a's change nothing. With no a left, every string is allowed.
+:::
+
+:::step{why="Without an a, there is no condition."}
+Take the first symbol as $v$.
+:::
+
+:::answer
+The opponent always has a cut that survives. The lemma cannot catch this language.
+:::
+
+:::machine{#fig-ex-always-a-good-cut spec="toc-08-ex-always-a-good-cut" depth="quick"}
+:::
+::::
+
+::::example{#ex-prime-behind-a view="row" level="gate" title="Primes that hide behind an a" adds="hide any hard set of lengths behind one letter" depth="quick"}
+$L = \{a^i b^q : i = 0 \text{ or } q \text{ is prime}\}$. Does it pass the lemma? Is it context-free?
+
+:::step{why="Use the same harmless piece."}
+With an a, take $v = a$. Without one, any $b^q$ is allowed, so take $v = b$. It passes with $p = 1$.
+:::
+
+:::step{why="Pin the a with a regular filter."}
+$L \cap ab^* = \{ab^q : q \text{ prime}\}$. Erase the a, and the prime lengths are left.
+:::
+
+:::answer
+It passes the lemma, and it is **not context-free**.
+:::
+
+:::machine{#fig-ex-prime-behind-a spec="toc-08-ex-prime-behind-a" depth="quick"}
+:::
+::::
 
 :::practice{id="nx-toc-08-02-q07" view="row" title="It passes the lemma. So what?" depth="quick"}
 :::
