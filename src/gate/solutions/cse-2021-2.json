@@ -1177,7 +1177,8 @@
           "reason": "E.g. $L = \\{0\\}$ (3 states) gives $L\\cdot L = \\{00\\}$, which needs 4 states."
         }
       ],
-      "verification": "Myhill–Nerode: $x \\equiv_L y \\iff x \\equiv_{\\overline L} y$, so the index is the same."
+      "verification": "Myhill–Nerode: $x \\equiv_L y \\iff x \\equiv_{\\overline L} y$, so the index is the same.",
+      "shortcut": "Test two tiny languages. $L = \\varnothing$ has $k = 1$, but $L \\cup \\{01\\}$ needs 4: B is out. $L = \\{01\\}$ has $k = 4$, but A gives 1 and D gives 6. C is left.\n\n- **Works when:** the claim says *must necessarily*.\n- **Fails when:** you test only one language. $\\varnothing$ alone leaves A, C and D standing."
     },
     "cse-2021-2-cs-10": {
       "approach": "`arr[1]` decays to a pointer to `arr[1][0]`; adding 9 moves 9 `int`s along the row-major layout, i.e. to flat index $5 + 9 = 14$, which is `arr[2][4]`.",
@@ -2528,7 +2529,7 @@
           "reason": "Both equations are wrong: 00011100111100011."
         }
       ],
-      "shortcut": "'First 1 of a run' = 'a 1 whose previous bit is 0'. So remember the previous bit ($t = b$) and output previous AND present ($y = sb$). This is also the overlapping 11 detector.",
+      "shortcut": "The first 1 of a run is a 1 with a 0 before it. So remember the last bit, $t = b$, and write 1 only when it and this bit are both 1, $y = sb$: B.\n\n- **Works when:** the output depends on bits already **read**.\n- **Fails when:** the **last** 1 of a run is to be replaced. The machine must write before it sees the next bit, so no Mealy machine can do it.",
       "pitfalls": [
         "Choosing $t = s + b$ ('a 1 has been seen'): that is the 2's complementer's memory, not the previous bit.",
         "Using $\\bar b$ in the output: the output must be 0 whenever the input is 0."

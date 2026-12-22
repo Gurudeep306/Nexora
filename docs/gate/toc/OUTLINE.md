@@ -20,7 +20,7 @@ problem category. `content/gate-notes/_checks/toc/outline_pyq_assignment.py` fai
 |---|---|---|---|---|---|---|---|
 | 1 | Strings and languages | `01-foundations` | Part I | 2 | 10 | 5 | 1 |
 | 2 | Deterministic finite automata | `02-finite-automata` | Benchmark | 2 | 17 | 33 | 10 |
-| 3 | Nondeterminism and the smallest DFA | `03-nfa-and-minimisation` | Part A | 6 | 21 | 34 | 8 |
+| 3 | Nondeterminism and the smallest DFA | `03-nfa-and-minimisation` | Part A | 6 | 26 | 34 | 8 |
 | 4 | Regular expressions | `04-regular-expressions` | Part B | 4 | 14 | 40 | 10 |
 | 5 | Regular or not? | `05-regular-or-not` | Part C | 4 | 15 | 35 | 9 |
 | 6 | Context-free grammars | `06-context-free-grammars` | Part D | 4 | 15 | 36 | 10 |
@@ -29,7 +29,7 @@ problem category. `content/gate-notes/_checks/toc/outline_pyq_assignment.py` fai
 | 9 | Turing machines and language classes | `09-turing-machines` | Part G | 4 | 15 | 27 | 7 |
 | 10 | Undecidability | `10-undecidability` | Part H | 6 | 13 | 34 | 11 |
 | 11 | Revision | `11-revision` | Part I | 2 | 5 | 0 | 0 |
-| | **Total** | | | **40** | **146** | **306** | **85** |
+| | **Total** | | | **40** | **151** | **306** | **85** |
 
 ## Chapter 1: Strings and languages
 
@@ -152,6 +152,7 @@ cse-2016-1-cs-2, cse-2015-1-cs-49, cse-2025-1-cs-20, cse-1999-a-3.
 | ε-closure and δ̂ on a string | The set floods along ε-arrows, then moves on a symbol, then floods again | **`cse-2017-2-cs-39`** |
 | The language (or complement) of a small ε-NFA | Every ε-loop is walked once to show it reads nothing; the accepted strings are listed as they appear | `cse-2012-cs-12` |
 | Union, concatenation and star by adding ε-arrows | Two machines slide together; the new ε-arrows are drawn one by one and tested with a string | `cse-1996-b-60` |
+| Remove the ε-arrows | For each state and symbol: slide, read, slide; the new arrow is drawn beside the old machine | — |
 
 ### toc-03-03-subset-construction · NFA to DFA, and how many states it can cost
 
@@ -167,6 +168,7 @@ cse-2016-1-cs-2, cse-2015-1-cs-49, cse-2025-1-cs-20, cse-1999-a-3.
 |---|---|---|
 | Do the conversion | The table of subsets grows row by row while the new DFA draws itself beside it; unreachable subsets never appear | `cse-2002-b-69-b` |
 | k-th symbol from the end | A window of the last k symbols slides: 2ᵏ different windows, so 2ᵏ states, against k + 1 for the NFA | `cse-1991-b-17-b` **`cse-2017-1-cs-22`** |
+| Read a machine backwards | Every arrow turns round, start and ring change over, and the reverse is determinised | — |
 | What must be true of the sizes n and m | A slider for m from 1 to 2ⁿ; each claim in the options is shown true, or beaten by a real pair of machines | `cse-2001-a-6` `it-2008-it-6` **`cse-2018-cs-6`** **`cse-2025-1-cs-18`** **`cse-2026-1-cs-16`** |
 
 ### toc-03-04-product-and-complement · Product, complement and comparing two DFAs
@@ -184,6 +186,7 @@ cse-2016-1-cs-2, cse-2015-1-cs-49, cse-2025-1-cs-20, cse-1999-a-3.
 | Build the product machine | Two machines run together; the pair of states moves on a grid, and shading the accepting cells changes ∩ into ∪ into − | `it-2007-cs-50` `cse-2008-cs-49` `cse-2015-1-cs-52` |
 | Complement by swapping states | The accepting rings move to the other states; the same string flips its verdict | `it-2008-it-32` |
 | Is L(M₁) inside L(M₂)? | The product is searched for one bad pair (accepts in M₁, not in M₂); the path to it is the counterexample | `cse-1999-b-54-b` |
+| Do two DFAs accept the same language? | Pairs are walked, shortest string first, until one pair gives different answers or none are left | — |
 
 ### toc-03-05-minimise-dfa · Minimise a DFA
 
@@ -199,13 +202,14 @@ cse-2016-1-cs-2, cse-2015-1-cs-49, cse-2025-1-cs-20, cse-1999-a-3.
 |---|---|---|
 | Minimise a given DFA | Unreachable states fade; the groups split round by round with the symbol that splits them; then the states merge | `cse-2007-cs-75` `cse-2011-cs-45` `cse-2013-cs-33` |
 | Are these two states distinguishable? | Two tokens start at the two states and read the same string until exactly one of them accepts | **`cse-2024-1-cs-40`** |
+| The table of pairs | The triangle of boxes is marked round by round; the boxes left empty merge | — |
 | What the minimal size tells you about L | Languages with a 2-state machine are laid out; complementing keeps the size, removing one string can change it | `cse-2000-a-2-8` **`cse-2021-2-cs-9`** |
-| Minimise a machine with outputs (older papers) | The first split is by output row, then refinement as usual | `cse-1997-b-70-a` `cse-1997-b-70-b` |
+| Minimise a machine that writes output | The first split is by output row, then refinement as usual | `cse-1997-b-70-a` `cse-1997-b-70-b` |
 
 ### toc-03-06-machines-with-output · Moore and Mealy machines
 
 - Scope: GATE, low priority
-- Goal: Read a machine that writes output, and convert between the two kinds. Short lesson: not named in the syllabus and not asked under TOC since 1997.
+- Goal: Read a machine that writes output, and convert between the two kinds. Not named in the TOC syllabus; asked under Digital Logic, last in 2025.
 - Needs first: dfa
 - `pyq_topics`: toc/regular
 - Traps: A Moore machine writes one more symbol than a Mealy machine (the start state’s output).
@@ -214,8 +218,12 @@ cse-2016-1-cs-2, cse-2015-1-cs-49, cse-2025-1-cs-20, cse-1999-a-3.
 | Category | The animation | PYQs |
 |---|---|---|
 | Add two numbers of any length | Two bit strings feed in from the right; the only memory is the carry, shown as the state | `cse-1994-a-3-3` |
+| What does this machine do? | One string is followed while each state is named by what it remembers | — |
 | Shortest input that forces a state | Every possible start state gets a token; the inputs merge the tokens into one | `cse-1995-a-48` |
 | Moore to Mealy and back | Output labels slide from states to arrows, and a state splits when two outputs meet on it | — |
+
+Asked under Digital Logic and embedded here as well, not counted above: `cse-1996-a-48` and `cse-2025-1-cs-49` in
+lesson 5; `cse-2001-b-59-a`, `cse-2002-a-30`, `cse-2005-cs-63`, `cse-2009-cs-27` and `cse-2021-2-cs-28` in lesson 6.
 
 ## Chapter 4: Regular expressions
 

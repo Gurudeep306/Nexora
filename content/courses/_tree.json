@@ -2479,16 +2479,15 @@
    "short": "TOC",
    "stream": "core-cs",
    "color": "#eab308",
-   "gate": true,
    "at": [
     1452,
     689
    ],
-   "lessons": 43,
-   "pyqs": 312,
-   "written": 11,
+   "lessons": 40,
+   "pyqs": 313,
+   "written": 10,
    "size": {
-    "w": 3266,
+    "w": 2992,
     "h": 130
    },
    "links": [
@@ -2531,10 +2530,6 @@
     [
      "10-undecidability",
      "z6"
-    ],
-    [
-     "z6",
-     "11-revision"
     ]
    ],
    "chapters": [
@@ -2579,21 +2574,11 @@
        "id": "strings-languages",
        "title": "Strings, languages and the operations on them",
        "href": "/courses/toc/strings-languages",
-       "minutes": 30,
-       "pyq": [
-        "toc/regular"
-       ],
-       "pyqs": 5
-      },
-      {
-       "id": "language-laws",
-       "title": "Powers, laws and counting",
-       "href": "/courses/toc/language-laws",
        "minutes": 35,
        "pyq": [
         "toc/regular"
        ],
-       "pyqs": 6
+       "pyqs": 5
       }
      ],
      "zone": 2,
@@ -2718,7 +2703,7 @@
        "id": "nfa",
        "title": "NFA: many moves at once",
        "href": "/courses/toc/nfa",
-       "minutes": 35,
+       "minutes": 40,
        "pyq": [
         "toc/regular"
        ],
@@ -2728,7 +2713,7 @@
        "id": "epsilon-nfa",
        "title": "ε-moves and ε-closure",
        "href": "/courses/toc/epsilon-nfa",
-       "minutes": 25,
+       "minutes": 35,
        "pyq": [
         "toc/regular"
        ],
@@ -2738,7 +2723,7 @@
        "id": "subset-construction",
        "title": "NFA to DFA, and what it costs",
        "href": "/courses/toc/subset-construction",
-       "minutes": 30,
+       "minutes": 40,
        "pyq": [
         "toc/regular"
        ],
@@ -2748,7 +2733,7 @@
        "id": "product-and-complement",
        "title": "Product, complement and containment",
        "href": "/courses/toc/product-and-complement",
-       "minutes": 30,
+       "minutes": 40,
        "pyq": [
         "toc/regular"
        ],
@@ -2758,21 +2743,21 @@
        "id": "minimise-dfa",
        "title": "Minimise a DFA",
        "href": "/courses/toc/minimise-dfa",
-       "minutes": 35,
+       "minutes": 45,
        "pyq": [
         "toc/regular"
        ],
-       "pyqs": 8
+       "pyqs": 10
       },
       {
        "id": "machines-with-output",
        "title": "Moore and Mealy machines",
        "href": "/courses/toc/machines-with-output",
-       "minutes": 20,
+       "minutes": 35,
        "pyq": [
         "toc/regular"
        ],
-       "pyqs": 2
+       "pyqs": 7
       }
      ],
      "zone": 3,
@@ -3059,33 +3044,11 @@
        "id": "countability",
        "title": "Countability",
        "href": "/courses/toc/skill/countability"
-      },
-      {
-       "id": "toc-revision",
-       "title": "Revision and mixed tests",
-       "href": "/courses/toc/skill/toc-revision"
       }
      ],
      "zone": 6,
      "at": [
       2866,
-      65
-     ]
-    },
-    {
-     "id": "11-revision",
-     "title": "Revision",
-     "written": true,
-     "lessons": [
-      {
-       "id": "toc-revision",
-       "title": "The whole subject on one page",
-       "href": "/courses/toc/toc-revision",
-       "minutes": 110
-      }
-     ],
-     "at": [
-      3140,
       65
      ]
     }

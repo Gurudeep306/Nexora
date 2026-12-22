@@ -369,7 +369,8 @@
           "reason": "Accepts everything, including $\\varepsilon$, which the NFA rejects."
         }
       ],
-      "verification": "$aab$: loop 0 times, $a$, $a$, $b$ ✓; $ab$ cannot reach the final state ✓."
+      "verification": "$aab$: loop 0 times, $a$, $a$, $b$ ✓; $ab$ cannot reach the final state ✓.",
+      "shortcut": "Test the shortest strings. The machine needs three symbols, so it rejects $\\varepsilon$ and `ab`. B and D accept $\\varepsilon$, and C accepts `ab`. Only A is left.\n\n- **Works when:** the wrong options accept something that is too short.\n- **Fails when:** all options pass. $(a+b)^*a(a+b)b(a+b)^*$ also rejects both strings, and you need a longer test such as `abba`."
     },
     "it-2006-cs-6": {
       "approach": "Concept tested: **Shannon expansion** $f = x_i' f|_{x_i=0} + x_i f|_{x_i=1}$. Check each option against it; the one that drops the selecting literals is not an identity.",

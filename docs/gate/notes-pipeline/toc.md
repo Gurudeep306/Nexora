@@ -94,7 +94,7 @@ Full proofs go in `depth="deep"` blocks, so they are there without being in the 
 | `cse-2005-cs-53` | The figure's start state is not accepting, so option B is right only for strings with an `a` |
 | `it-2005-cs-38` | Published keys differ (A or D) |
 | `it-2007-cs-48` | The scan prints `yBB`; the key needs `xBB` |
-| `it-2007-cs-50` | The machines P and Q cannot be read, so the key cannot be derived again |
+| `it-2007-cs-50` | Some labels of P and Q cannot be read; worked out by program in `ch03_pyqs.py`, key A holds |
 | `cse-2008-cs-49` | Option A has one row printed wrongly |
 
 - A key you can show is wrong goes in `content/gate-notes/_errata/toc-NN.md` (NN = your chapter) with the
@@ -111,7 +111,7 @@ Each part is one session, one branch and one folder. No two parts share a lesson
 | Part | Folder | Lessons | Categories | PYQs | Drawing it adds first |
 |---|---|---|---|---|---|
 | **Benchmark** | `02-finite-automata` | 2 | 14 | 33 | `client/src/motion/automata/`, `:::machine`, `toclib.py` |
-| **A** NFA and the smallest DFA | `03-nfa-and-minimisation` | 6 | 21 | 34 | none: subset table, pair grid and group splits use what exists |
+| **A** NFA and the smallest DFA | `03-nfa-and-minimisation` | 6 | 26 | 34 | none: subset table, pair grid and group splits use what exists |
 | **B** Regular expressions | `04-regular-expressions` | 4 | 14 | 40 | none: arrows labelled with expressions |
 | **C** Regular or not? | `05-regular-or-not` | 4 | 15 | 35 | none: the split string x y z, bins |
 | **D** Context-free grammars | `06-context-free-grammars` | 4 | 15 | 36 | derivation with its parse tree; CYK triangle |

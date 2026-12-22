@@ -1500,7 +1500,8 @@
       "pitfalls": [
         "Treating the ε-loop back to the start as making the start state accepting."
       ],
-      "verification": "Equivalent DFA: $\\{q_0\\} \\xrightarrow{a} \\{q_0,q_1,q_2\\}$ (accepting) with an $a$ self-loop — exactly $a^+$."
+      "verification": "Equivalent DFA: $\\{q_0\\} \\xrightarrow{a} \\{q_0,q_1,q_2\\}$ (accepting) with an $a$ self-loop — exactly $a^+$.",
+      "shortcut": "With one letter, list lengths. One $a$ reaches the accepting state, and ε-arrows lead back to the start, so 1, 2, 3, … are accepted. Only length 0 is missing: the complement is $\\{\\varepsilon\\}$, B.\n\n- **Works when:** the alphabet has one letter.\n- **Fails when:** $\\Sigma = \\{a, b\\}$. Then the complement also holds every string with a $b$."
     },
     "cse-2012-cs-13": {
       "approach": "Concept tested: **'some A are B' = ∃x (A(x) ∧ B(x))**.",

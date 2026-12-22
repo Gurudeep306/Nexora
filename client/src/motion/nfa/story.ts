@@ -6,7 +6,7 @@
 */
 import { labelOf, type Machine } from '../automata/machine.ts'
 import type { MachineFrame } from '../automata/frames.ts'
-import { braces, closure, completed, drawWriter, EPS, keeps, merging, move, pairName, productOf, rounds, separate, setName, smallest, smallestSize, step, strings, subsets, swapped, targets, tellApart, toMoore, trace, write, type Op, type Writer } from './rules.ts'
+import { braces, closure, completed, drawWriter, EPS, keeps, marks, merging, move, pairName, productOf, reachable, reversed, rounds, separate, setName, smallest, smallestSize, step, strings, subsets, swapped, targets, tellApart, toMoore, trace, withoutEps, write, type Op, type Writer } from './rules.ts'
 import { place } from './place.ts'
 
 export interface StoryStep {
@@ -34,7 +34,7 @@ export interface TreeNode {
 }
 export type Pane =
   | { kind: 'machine'; name?: string; note?: string[]; machine: Machine; frames: MachineFrame[]; wide?: boolean }
-  | { kind: 'table'; name: string; head: string[]; frames: Row[][]; mono?: boolean; wide?: boolean }
+  | { kind: 'table'; name: string; head: string[]; frames: Row[][]; mono?: boolean; wide?: boolean; /** Short cells in a square, not a list of facts. */ grid?: boolean }
   | { kind: 'tree'; nodes: TreeNode[]; lanes: number; depth: number; upto: number[]; done: number }
 export interface Story {
   steps: StoryStep[]
@@ -324,6 +324,36 @@ export function joinStory(op: Join, a: Machine, b: Machine, names: { a: string; 
   return { steps, rest: 'last', panes: [{ kind: 'machine', machine: m, frames, wide: true }, { kind: 'table', name: 'Test it', head: ['String', 'Accepted'], frames: steps.map((_, i) => (i === steps.length - 1 ? rows : [])), mono: true, wide: true }] }
 }
 
+/** The same states without ε: close, read and close again becomes one arrow. */
+export function removeStory(m: Machine): Story {
+  const plain = withoutEps(m)
+  const ids = all(m)
+  const steps: StoryStep[] = [{ title: 'Keep the states, lose the ε-arrows', text: 'For each state ask: where can I be after reading one symbol, with free moves before it and after it?' }]
+  const left: MachineFrame[] = [{ title: '', lit: ids.flatMap((q) => arrows(m, [q], EPS)) }]
+  const right: MachineFrame[] = [{ title: '', states: ids, arcs: [], accept: [] }]
+  const rows: Row[][] = [[]]
+  const done: Row[] = []
+  let arcs: string[] = []
+  for (const q of ids) {
+    const near = closure(m, [q])
+    const to = m.alphabet.map((c) => step(m, near, c))
+    const text = m.alphabet.map((c, i) => `On ${c}: ${to[i].length ? list(to[i]) : 'nowhere'}.`).join(' ')
+    arcs = [...arcs, ...m.alphabet.flatMap((c) => arrows(plain, [q], c))]
+    const row = { cells: [q, setName(near), ...to.map((t) => setName(t))] }
+    steps.push({ title: near.length > 1 ? `From ${q}, for free: ${braces(near)}` : `${q} has no free move`, text: `${text} These become the arrows of ${q}.` })
+    left.push({ title: '', active: near, lit: [...near.flatMap((x) => arrows(m, [x], EPS)), ...m.alphabet.flatMap((c) => arrows(m, near, c))] })
+    right.push({ title: '', states: ids, arcs: [...arcs], accept: [], named: [q] })
+    rows.push([...done, { ...row, tone: 'now' }])
+    done.push(row)
+  }
+  const fresh = plain.accept.filter((q) => !m.accept.includes(q))
+  steps.push({ title: `Ring every state that reaches ${list(m.accept)} for free`, text: fresh.length ? `${list(fresh)} ${fresh.length > 1 ? 'get rings' : 'gets a ring'} too. Without it, strings that ended with a free move would be lost.` : 'No new ring is needed here.', result: `Same language, same ${ids.length} states, no ε.` })
+  left.push({ title: '' })
+  right.push({ title: '', states: ids, arcs, accept: plain.accept, named: fresh })
+  rows.push([...done])
+  return { steps, rest: 'last', panes: [{ kind: 'machine', name: 'With ε', machine: m, frames: left }, { kind: 'table', name: 'Close, read, close', head: ['State', 'Closure', ...m.alphabet.map((c) => `on ${c}`)], frames: rows, mono: true }, { kind: 'machine', name: 'Without ε', machine: plain, frames: right, wide: true }] }
+}
+
 /* ── NFA to DFA ──────────────────────────────────────────────────────── */
 
 export function subsetStory(m: Machine): Story {
@@ -358,6 +388,33 @@ export function subsetStory(m: Machine): Story {
   const n = m.states.length
   say({ title: `Ring every set that holds ${list(m.accept)}`, text: 'A set accepts when at least one state in it does.', result: `${plural(sets.length, 'state')}, out of ${2 ** n} possible subsets of ${n} states.` }, {}, d.accept, d.accept)
   return { steps, rest: 'last', panes: [{ kind: 'machine', name: 'NFA', machine: m, frames: left, wide: true }, { kind: 'table', name: 'Table', head: ['Set', ...m.alphabet.map((c) => `on ${c}`)], frames: rows, mono: true }, { kind: 'machine', name: 'DFA', machine: d, frames: right }] }
+}
+
+/** Read a machine backwards, and count both smallest DFAs. */
+export function reverseStory(m: Machine, name: string, tries: string[]): Story {
+  const back = reversed(m)
+  const one = m.accept.length === 1
+  const old = all(m)
+  const every = old.flatMap((q) => m.alphabet.flatMap((c) => arrows(back, [q], c)))
+  const [x, y] = [smallestSize(m), smallestSize(back)]
+  const yes = (mm: Machine, w: string) => (verdictOf(mm, trace(mm, w).pop()!) === 'accept' ? 'yes' : 'no')
+  const turn = (w: string) => [...w].reverse().join('')
+  const rows = tries.map((w): Row => ({ cells: [show(w), yes(m, w), show(turn(w)), yes(back, turn(w))] }))
+  const steps: StoryStep[] = [
+    { title: `L: ${name}`, text: 'An accepted string is a path from the start to a ring. Read the same path from the other end.' },
+    { title: 'Turn every arrow round', text: 'An arrow from p to q becomes an arrow from q to p, with the same symbol.' },
+    one
+      ? { title: 'Change over start and ring', text: `${m.accept[0]} is the new start, and ${m.start} gets the only ring.` }
+      : { title: 'Several rings: add one new start', text: `S reaches ${list(m.accept)} by ε, because a path may begin at any old ring. ${m.start} gets the only ring.` },
+    { title: 'Now it is an NFA', text: 'Two arrows may leave a state on one symbol, so count its DFA with the subset construction.', result: `Smallest DFA: ${x} for L, ${y} for its reverse.` },
+  ]
+  const frames: MachineFrame[] = [
+    { title: '', states: [], arcs: [], accept: [] },
+    { title: '', states: old, arcs: every, accept: [] },
+    { title: '', accept: back.accept, named: [back.start, m.start] },
+    { title: '' },
+  ]
+  return { steps, rest: 'last', panes: [{ kind: 'machine', name: 'L', machine: m, frames: steps.map(() => ({ title: '' })) }, { kind: 'machine', name: 'L read backwards', machine: back, frames }, { kind: 'table', name: 'Test it', head: ['String', 'In L', 'Backwards', 'Accepted'], frames: [[], [], [], rows], mono: true, wide: true }] }
 }
 
 /** k-th from the end: the NFA with one guess against the DFA that remembers a whole window. */
@@ -507,6 +564,32 @@ export function insideStory(a: { name: string; machine: Machine }, b: { name: st
   return { steps, rest: 'first', panes: [{ kind: 'machine', name: a.name, machine: a.machine, frames: frames[0] }, { kind: 'machine', name: b.name, machine: b.machine, frames: frames[1] }, { kind: 'table', name: 'Pairs', head: ['String', 'Pair', 'First', 'Second'], frames: rows, wide: true, mono: true }] }
 }
 
+/** Do two DFAs accept the same strings? Walk the pairs; one pair with different answers is enough. */
+export function equalStory(a: { name: string; machine: Machine }, b: { name: string; machine: Machine }): Story {
+  const { pairs } = productOf(a.machine, b.machine, 'or')
+  const steps: StoryStep[] = [{ title: 'Start both machines together', text: 'Walk through the pairs, shortest string first. Stop at the first pair with different answers.' }]
+  const frames: MachineFrame[][] = [[{ title: '' }], [{ title: '' }]]
+  const rows: Row[][] = [[]]
+  const done: Row[] = []
+  let found: string | null = null
+  for (const t of pairs) {
+    const [x, y] = [a.machine.accept.includes(t.p), b.machine.accept.includes(t.q)]
+    done.push({ cells: [show(t.word), pairName(t.p, t.q), x === y ? 'same' : 'different'], tone: x === y ? undefined : 'bad' })
+    steps.push({ title: `${show(t.word)} reaches (${pairName(t.p, t.q)})`, text: x === y ? (x ? 'Both accept.' : 'Neither accepts.') : `${x ? a.name : b.name} accepts and ${x ? b.name : a.name} does not.` })
+    frames[0].push({ title: '', active: [t.p], verdict: x ? 'accept' : 'reject' })
+    frames[1].push({ title: '', active: [t.q], verdict: y ? 'accept' : 'reject' })
+    rows.push([...done])
+    if (x !== y) {
+      found = t.word
+      break
+    }
+  }
+  steps.push(found === null ? { title: 'No new pair can be reached', text: `Every string ends in one of these ${pairs.length} pairs, and the answers agree in all of them.`, result: 'The two machines accept the same language.' } : { title: 'One different pair is enough', text: `The string ${show(found)} is the witness, and no shorter string shows it.`, result: 'The languages are not equal.' })
+  frames.forEach((f) => f.push({ title: '' }))
+  rows.push([...done])
+  return { steps, rest: 'first', panes: [{ kind: 'machine', name: a.name, machine: a.machine, frames: frames[0] }, { kind: 'machine', name: b.name, machine: b.machine, frames: frames[1] }, { kind: 'table', name: 'Pairs', head: ['String', 'Pair', 'Answers'], frames: rows, wide: true, mono: true }] }
+}
+
 /* ── The smallest DFA ────────────────────────────────────────────────── */
 
 /** The rounds of splitting, told on a machine; `drawn` is what the stage shows (a machine with outputs draws its own arrows). */
@@ -558,6 +641,43 @@ export function smallestWriter(w: Writer): Writer {
 export function minimiseWriterStory(w: Writer): Story {
   const plain: Machine = { alphabet: w.alphabet, states: w.states, start: w.start, accept: [], delta: w.next }
   return splitting(plain, (q) => w.alphabet.map((c) => w.out[q][c]).join(), { title: 'First split: by what they write', text: `Compare the outputs on ${list(w.alphabet)}. Different outputs mean different states.` }, drawWriter(w), (n) => ({ title: 'No symbol splits a group any more', text: 'States in one group write the same output for every input. Merge them.', result: `The smallest machine has ${plural(n, 'state')}.` }), place(drawWriter(smallestWriter(w))))
+}
+
+/** The table of pairs: one box for every two states, marked round by round. */
+export function pairTableStory(m: Machine): Story {
+  const names = reachable(m)
+  const list2 = marks(m)
+  const last = Math.max(...list2.map((x) => x.round ?? 0))
+  const rows = (round: number, end = false): Row[] =>
+    names.slice(1).map((q, i) => ({
+      cells: [q, ...names.slice(0, -1).map((p, j) => {
+        if (j > i) return ' '
+        const r = list2.find((x) => x.p === p && x.q === q)!.round
+        if (r === null) return end ? '[=]' : '·'
+        return r > round ? '·' : r === round && !end ? `[${r}]` : String(r)
+      })],
+    }))
+  const steps: StoryStep[] = [{ title: 'One box for every pair of states', text: `${names.length} states give ${list2.length} pairs. A mark in a box means: some string tells these two apart.` }]
+  const frames: MachineFrame[] = [{ title: '' }]
+  const table: Row[][] = [rows(-1)]
+  for (let r = 0; r <= last; r++) {
+    const now = list2.filter((x) => x.round === r)
+    const why = (x: { p: string; q: string }) => {
+      const c = m.alphabet.find((s) => {
+        const [u, v] = [targets(m, x.p, s)[0], targets(m, x.q, s)[0]]
+        return list2.some((y) => y.round === r - 1 && ((y.p === u && y.q === v) || (y.p === v && y.q === u)))
+      })!
+      return `${x.p} and ${x.q} go to ${targets(m, x.p, c)[0]} and ${targets(m, x.q, c)[0]} on ${c}`
+    }
+    steps.push(r ? { title: `Round ${r}: does a symbol lead to a marked box?`, text: `${now.slice(0, 2).map(why).join('. ')}. ${now.length > 2 ? 'The other new marks work the same way.' : now.length > 1 ? 'Those boxes are marked, so mark both.' : 'That box is marked, so mark this one.'}` } : { title: 'Mark 0: exactly one of the two accepts', text: 'The empty string already tells such a pair apart.' })
+    frames.push(r ? { title: '', named: [...new Set(now.flatMap((x) => [x.p, x.q]))] } : { title: '', named: m.accept })
+    table.push(rows(r))
+  }
+  const same = list2.filter((x) => x.round === null)
+  steps.push({ title: 'A round with no new mark: stop', text: same.length ? `Empty ${same.length > 1 ? 'boxes' : 'box'}: ${list(same.map((x) => `${x.p}${x.q}`))}. Nothing tells them apart, so merge them.` : 'No box is empty, so nothing merges.', result: `The smallest DFA has ${plural(smallest(m).states.length, 'state')}.` })
+  frames.push({ title: '', named: [...new Set(same.flatMap((x) => [x.p, x.q]))] })
+  table.push(rows(last, true))
+  return { steps, rest: 'last', panes: [{ kind: 'machine', machine: m, frames }, { kind: 'table', name: 'Pairs', head: ['', ...names.slice(0, -1)], frames: table, mono: true, grid: true }] }
 }
 
 /** Two tokens on two states read the same string until exactly one accepts. */
@@ -654,6 +774,32 @@ export function adderStory(a: string, b: string): Story {
   frames.push({ title: '', active: [`c${c}`] })
   table.push(rows(n, true))
   return { steps, rest: 'first', panes: [{ kind: 'machine', name: 'State: the carry', machine: ADDER, frames }, { kind: 'table', name: 'The sum', head: [], frames: table, mono: true }] }
+}
+
+/** Run a machine that writes, then say what its job is. */
+export function writesStory(w: Writer, says: string, number: boolean, word: string): Story {
+  const m = drawWriter(w)
+  const run = write(w, word)
+  const cells = [...word]
+  const n = cells.length
+  const rows = (k: number, end = false): Row[] => [
+    { cells: ['read', ...cells.map((c, i) => (i === k && !end ? `[${c}]` : c))] },
+    { cells: ['write', ...cells.map((_, i) => (i <= k ? run.out[i] : ' '))], tone: end ? 'good' : 'now' },
+  ]
+  const steps: StoryStep[] = [{ title: `Start in ${w.start}`, text: 'Watch what each state does with the next bit. That tells you what the state remembers.' }]
+  const frames: MachineFrame[] = [{ title: '', active: [w.start] }]
+  const table = [rows(-1)]
+  cells.forEach((c, i) => {
+    const [p, q] = [run.states[i], run.states[i + 1]]
+    steps.push({ title: `In ${p}, read ${c}: write ${run.out[i]}`, text: p === q ? `Stay in ${p}.` : `Go to ${q}.` })
+    frames.push({ title: '', active: [q], lit: [`${p}|${c}/${run.out[i]}|${q}`] })
+    table.push(rows(i))
+  })
+  const turn = (x: string) => [...x].reverse().join('')
+  steps.push({ title: 'Now name the job', text: says, result: number ? `Written the usual way round, ${turn(word)} became ${turn(run.out)}.` : `${word} became ${run.out}.` })
+  frames.push({ title: '', active: [run.states[n]] })
+  table.push(rows(n, true))
+  return { steps, rest: 'first', panes: [{ kind: 'machine', machine: m, frames }, { kind: 'table', name: number ? 'Last bit first' : 'In and out', head: [], frames: table, mono: true }] }
 }
 
 /** Moore and Mealy, both ways, with both outputs on one string. */

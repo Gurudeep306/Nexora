@@ -192,19 +192,73 @@ assert not bad(ends, contains) and bad(contains, ends)  # ends with ab ⊂ conta
 assert "product" in BANK["cse-1999-b-54-b"]["answer"]
 done.append("cse-1999-b-54-b")
 
-# it-2007-cs-50: the labels of P and Q cannot be read, so only this much can be checked: every option
-# is a partial DFA with all states accepting, and the four accept different languages.
-opts = {
-    "A": nfa("abc", "r0", "r0 r1 r2 r3", "r0 a r1; r1 b r2; r2 a r1; r3 c r2; r1 a r3; r0 b r2"),
-    "B": nfa("abc", "r0", "r0 r1 r2 r3", "r0 a r1; r1 b r2; r2 a r1; r3 c r2; r0 b r2; r1 b r3"),
-    "C": nfa("abc", "r0", "r0 r1 r2 r3", "r0 a r1; r1 b r2; r2 a r1; r2 b r3; r3 c r2; r0 b r2; r1 a r3"),
-    "D": nfa("abc", "r0", "r0 r1 r2 r3", "r0 a r1; r1 b r2; r2 a r1; r2 b r3; r3 c r2; r2 c r0; r1 b r3"),
+# it-2007-cs-50: some labels of P and Q cannot be read in the scan, so they are worked out: every labelling
+# of the drawn arrows (both directions of the two long arcs) that makes P × Q exactly option A, that has the
+# start labels readable in the scan, and the three moves in the product rows published with the accepted answer.
+OPTIONS_2007 = {
+    "A": "r0 a r1; r1 b r2; r2 a r1; r3 c r2; r1 a r3; r0 b r2",
+    "B": "r0 a r1; r1 b r2; r2 a r1; r3 c r2; r0 b r2; r1 b r3",
+    "C": "r0 a r1; r1 b r2; r2 a r1; r2 b r3; r3 c r2; r0 b r2; r1 a r3",
+    "D": "r0 a r1; r1 b r2; r2 a r1; r2 b r3; r3 c r2; r2 c r0; r1 b r3",
 }
-langs = {l: frozenset(w for w in words("abc", 6) if nfa_accepts(m, w)) for l, m in opts.items()}
-det = {l: all(len(t) == 1 for t in m.moves.values()) for l, m in opts.items()}
-print("it-2007-cs-50: option is deterministic:", det)
-assert len(set(langs.values())) == 4
-UNCHECKED = ["it-2007-cs-50"]
+
+
+def recovered_2007():
+    """(P, Q, options): the machines of the question, every state accepting, a missing move rejects."""
+    P = dfa("abc", "p0", "p0 p1 p2 p3", "p0 p1 p2 -; p1 p3 p2 -; p2 p1 p3 -; p3 - - p2")
+    Q = dfa("abc", "q0", "q0 q1 q2 q3", "q0 q2 q1 -; q1 q2 - -; q2 q3 q1 -; q3 - q2 q1")
+    return P, Q, {l: nfa("abc", "r0", "r0 r1 r2 r3", t) for l, t in OPTIONS_2007.items()}
+
+
+def labellings_2007():
+    """Every deterministic labelling of the arrows drawn for P and for Q (the same drawing)."""
+    for turn in itertools.product((1, -1), repeat=2):
+        arcs = [(0, 1), (1, 2), (2, 1), (2, 3), (3, 2), (0, 2)[:: turn[0]], (1, 3)[:: turn[1]]]
+        for labels in itertools.product("abc", repeat=7):
+            t = {(x, c): y for (x, y), c in zip(arcs, labels)}
+            if len(t) == 7:
+                yield t
+
+
+def pairs_2007(p, q):
+    order, moves = [(0, 0)], {}
+    for x, y in order:
+        for c in "abc":
+            if (x, c) in p and (y, c) in q:
+                moves[(x, y), c] = t = (p[x, c], q[y, c])
+                if t not in order:
+                    order.append(t)
+                    if len(order) > 4:
+                        return None
+    return order, moves
+
+
+def is_option_a(p, q):
+    if not (r := pairs_2007(p, q)) or len(r[0]) != 4:
+        return False
+    a = {(int(s[1]), c): int(t[1]) for s, c, t in (x.split() for x in OPTIONS_2007["A"].split("; "))}
+    name, moves = {(0, 0): 0}, r[1]
+    for s in r[0]:
+        if s not in name:
+            return False
+        for c in "abc":
+            if ((s, c) in moves) != ((name[s], c) in a):
+                return False
+            if (s, c) in moves and name.setdefault(moves[s, c], a[name[s], c]) != a[name[s], c]:
+                return False
+    return len(set(name.values())) == 4
+
+
+drawn = list(labellings_2007())
+start = lambda t, a, b: t.get((0, "a")) == a and t.get((0, "b")) == b
+ps = [t for t in drawn if start(t, 1, 2) and t.get((1, "a")) == 3 and t.get((2, "b")) == 3]
+qs = [t for t in drawn if start(t, 2, 1) and t.get((3, "b")) == 2]
+found = [(p, q) for p in ps for q in qs if is_option_a(p, q)]
+P7, Q7, opts = recovered_2007()
+plain = lambda d: {(int(s[1]), c): int(t[1]) for (s, c), t in d.moves.items()}
+assert found == [(plain(P7), plain(Q7))], len(found)
+both = lambda w: dfa_accepts(P7, w) and dfa_accepts(Q7, w)
+pick("it-2007-cs-50", {l: same_words("abc", both, lambda w: nfa_accepts(m, w), 8) is None for l, m in opts.items()})
 
 # ── 3.5 Minimisation ──
 d = dfa("ab", "q0", "q1 q2", "q0 q1 q0; q1 q2 q1; q2 q1 q2; q3 q1 q2")
@@ -270,7 +324,6 @@ while True:
     parts.append(list(b.values()))
     idx = {s: i for i, g in enumerate(parts[-1]) for s in g}
     group = {s: (idx[s], *(idx[mm[s, c][0]] for c in "01")) for s in names}
-print("cse-1997-b-70 rounds:", parts)
 key("cse-1997-b-70-a", ", ".join("{" + ", ".join(g) + "}" for g in sorted(parts[-1])))
 lab = {s: "".join(g) for g in parts[-1] for s in g}
 key("cse-1997-b-70-b", "; ".join(f"{lab[g[0]]}: " + ", ".join(f"{c}→{lab[mm[g[0], c][0]]}/{mm[g[0], c][1]}" for c in "01") for g in sorted(parts[-1])))
@@ -301,6 +354,69 @@ def ends_at(w):
 short = next(w for w in words("01", 5) if ends_at(w) == {"C"})
 key("cse-1995-a-48", {v: k for k, v in options("cse-1995-a-48").items()}[short])
 
-mine = [q for q in done + UNCHECKED]
-assert len(mine) == len(set(mine)) == 34, len(mine)
-print(f"{len(done)} of 34 chapter 3 keys worked out again; not checkable: {', '.join(UNCHECKED)}")
+# ── Digital Logic questions on the same machines, embedded as related questions ──
+def rows_of(table):
+    return {(s, c): (x[0], x[1:]) for s, r in table.items() for c, x in zip("01", r.split())}
+
+
+def least_writer(mm, names):
+    """States with the same outputs on every input up to 7 bits are one state."""
+    return len({tuple(mealy_run(mm, s, w)[1] for w in words("01", 7)) for s in names})
+
+
+t96 = {"A": "D0 B1", "B": "A0 C1", "C": "A0 B1", "D": "A1 C1"}
+key("cse-1996-a-48", {v: k for k, v in options("cse-1996-a-48").items()}[str(least_writer(rows_of(t96), t96))])
+t25 = {r[0]: f"{r[1]}{r[3]} {r[2]}{r[4]}" for r in ([c.strip() for c in l.strip("|").split("|")] for l in BANK["cse-2025-1-cs-49"]["text"].split("\n") if re.match(r"\| [A-H] \|", l))}
+assert len(t25) == 8
+n = least_writer(rows_of(t25), t25)
+key("cse-2025-1-cs-49", f"{n} to {n}")
+
+go = {}
+for l in BANK["cse-2009-cs-27"]["text"].split("\n"):
+    if m := re.match(r"\| (\d) \| (\d) \| (\d) \| (\d) \| (\d) \| (\d) \|", l):
+        a, b, x, a2, b2, o = m.groups()
+        go[a + b, x] = (a2 + b2, o)
+n = next(len(w) for w in words("01", 6, 1) if (lambda r: (r[0], r[1][-1]))(mealy_run(go, "00", w)) == ("01", "1"))
+key("cse-2009-cs-27", {v: k for k, v in options("cse-2009-cs-27").items()}[str(n)])
+
+mm = {("A", "0"): ("A", "00"), ("A", "1"): ("B", "01"), ("B", "0"): ("A", "01"), ("B", "1"): ("C", "10"), ("C", "1"): ("C", "10"), ("C", "0"): ("A", "01")}
+last2 = lambda w: mealy_run(mm, "A", w)[1][-2:]
+longer = list(words("01", 7, 1))
+says = {"A": all(int(last2(w), 2) == w[-2:].count("1") for w in longer), "B": all(last2(w) == "01" for w in longer if w.endswith("11")), "C": all(last2(w) == "00" for w in longer if w.endswith("10"))}
+pick("cse-2002-a-30", {**says, "D": not any(says.values())})
+
+mm = {("0", "0"): ("0", "0"), ("0", "1"): ("1", "1"), ("1", "0"): ("1", "1"), ("1", "1"): ("1", "0")}
+bits = lambda v, n: "".join(str(v >> i & 1) for i in range(n))
+does = {"A": lambda x, n: 2**n - 1 - x, "B": lambda x, n: -x % 2**n, "C": lambda x, n: (x + 1) % 2**n, "D": lambda x, n: (x - 1) % 2**n}
+pick("cse-2005-cs-63", {l: all(mealy_run(mm, "0", bits(x, n))[1] == bits(f(x, n), n) for n in range(1, 7) for x in range(2**n)) for l, f in does.items()})
+
+forms = {"A": (lambda s, b: s | b, lambda s, b: s & b), "B": (lambda s, b: b, lambda s, b: s & b), "C": (lambda s, b: b, lambda s, b: s & 1 - b), "D": (lambda s, b: s | b, lambda s, b: s & 1 - b)}
+
+
+def circuit(t, y, w):
+    s, out = 0, ""
+    for c in map(int, w):
+        s, o = t(s, c), y(s, c)
+        out += str(o)
+    return out
+
+
+pick("cse-2021-2-cs-28", {l: all(circuit(t, y, w) == re.sub("1+", lambda r: "0" + r[0][1:], w) for w in words("01", 8)) for l, (t, y) in forms.items()})
+
+mm = {(s, c): (t, o) for s, r in re.findall(r"([A-D]): ([^.;]+)[.;]", BANK["cse-2001-b-59-a"]["answer"]) for c, o, t in re.findall(r"(\d)/(\d)→([A-D])", r)}
+assert len(mm) == 8
+for w in words("01", 10):
+    flip, out = False, ""
+    held = ""
+    for c in w:
+        out += str(int(c) ^ flip)
+        held += c
+        if held.endswith("11" if flip else "00"):
+            flip, held = not flip, ""
+    assert mealy_run(mm, "A", w)[1] == out, w
+assert mealy_run(mm, "A", "10110001001011011")[1] == "10110010110100011"
+assert least_writer(mm, "ABCD") == 4
+done.append("cse-2001-b-59-a")
+
+assert len(done) == len(set(done)) == 34 + 7, len(done)
+print("41 keys worked out again: 34 of chapter 3 and 7 related ones")

@@ -807,7 +807,8 @@
       "pitfalls": [
         "Thinking the machine must store the whole numbers — it need not if digits arrive LSB-first in pairs."
       ],
-      "verification": "$011 + 011$ (3+3) LSB-first: sums $0$ (c=1), $1$ (c=1), $1$ (c=0) → $110 = 6$ ✔"
+      "verification": "$011 + 011$ (3+3) LSB-first: sums $0$ (c=1), $1$ (c=1), $1$ (c=0) → $110 = 6$ ✔",
+      "shortcut": "Ask what must be carried from one digit to the next. In a sum of two numbers the carry is 0 or 1, so 2 states are enough for any length: True.\n\n- **Works when:** what is carried has a fixed limit.\n- **Fails when:** the two numbers are to be **multiplied**. What is carried grows with the length, so no finite machine can do it."
     },
     "cse-1994-a-3-4": {
       "approach": "Recall what each classical numerical method computes.",

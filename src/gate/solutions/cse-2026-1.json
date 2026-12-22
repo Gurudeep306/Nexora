@@ -3124,7 +3124,7 @@
           "reason": "$128 = 2^7 > 2^6$ — would need a 7-state NFA."
         }
       ],
-      "shortcut": "Minimal DFA states $\\le 2^{\\#\\text{NFA states}} = 64$. Pick the options above 64.",
+      "shortcut": "Compute one number: $2^6 = 64$. Everything above it is impossible, so B (65) and D (128).\n\n- **Works when:** the question asks about the **minimal** DFA.\n- **Fails when:** it says only “an equivalent DFA”. Then 65 and 128 are possible too, because useless states can always be added.",
       "pitfalls": [
         "Using $2^n - 1$ (excluding the dead state) or $2^{n+1}$ as the bound; the bound is $2^n$ including the empty set.",
         "Thinking a small DFA (1 state) is impossible for a 6-state NFA — the NFA need not be minimal."

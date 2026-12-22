@@ -3569,7 +3569,8 @@
           "reason": "False: same counterexample $\\varepsilon$."
         }
       ],
-      "verification": "Checked short strings: $\\varepsilon$ (stays in $p$), $0$, $1$, $00$, $10$ all end in $q$ in some run, so all are in $L_1$."
+      "verification": "Checked short strings: $\\varepsilon$ (stays in $p$), $0$, $1$, $00$, $10$ all end in $q$ in some run, so all are in $L_1$.",
+      "shortcut": "After the swap the start accepts, and every first symbol leads to the middle state, which accepts and loops on 0 and 1. Nothing can be rejected, so $L_1 = \\{0, 1\\}^*$: B.\n\n- **Works when:** the loop carries **both** symbols.\n- **Fails when:** one symbol is missing from the loop. If it were only on 0, the string `01` would be rejected after the swap."
     },
     "cse-2003-cs-56": {
       "approach": "Place $S\\to\\alpha$ under FIRST($\\alpha$), and $S'\\to\\varepsilon$ under FOLLOW($S'$). Because $e\\in$ FOLLOW($S'$) (dangling else), $M[S',e]$ gets both productions.",

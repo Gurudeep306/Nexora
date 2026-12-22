@@ -1442,7 +1442,7 @@
           "reason": "$q_0$ always stays reachable through its 0,1 self-loop, so the set can never be just $\\{q_3\\}$."
         }
       ],
-      "shortcut": "$q_0$ is always present (self-loop on 0 and 1). $q_1$ needs the last symbol to be 1; $q_2$ needs a 1, then any one symbol, then only 1s; $q_3$ needs a 1 followed by at least **two** more symbols. In $0011$ the first 1 is the third symbol, so $q_3$ is out and the set is $\\{q_0,q_1,q_2\\}$.",
+      "shortcut": "Count arrows instead of tracing. Going from $q_0$ to $q_3$ needs a 1 and then at least **two** more symbols. In $0011$ the first 1 is third, with one symbol after it, so $q_3$ is out. That kills C and D. `11` leads to $q_2$, which kills B. The answer is A.\n\n- **Works when:** there are no ε-arrows, so every step costs a symbol.\n- **Fails when:** a free move shortens the way. With an ε-arrow from $q_2$ to $q_3$, $q_3$ would be live too.",
       "pitfalls": [
         "Following just one path (like a DFA) — an NFA is in **all** branches at once.",
         "Forgetting the self-loop on $q_0$, which keeps $q_0$ in every set."

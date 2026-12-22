@@ -147,6 +147,41 @@ export function separate(m: Machine, p: string, q: string): { word: string | nul
   return { word: null, pairs }
 }
 
+/** The same machine with no ε-arrows and no new states: close, move, close becomes one arrow. */
+export function withoutEps(m: Machine): Machine {
+  const homes = m.states.map((s) => ({ q: s.id, near: closure(m, [s.id]) }))
+  return {
+    ...m,
+    accept: homes.filter((h) => h.near.some((q) => m.accept.includes(q))).map((h) => h.q),
+    delta: Object.fromEntries(homes.map((h) => [h.q, Object.fromEntries(m.alphabet.map((c): [string, string[]] => [c, step(m, h.near, c)]).filter(([, to]) => to.length))])),
+  }
+}
+
+/** The machine read backwards: arrows turned round, start and rings changed over. Several rings need a new start S. */
+export function reversed(m: Machine): Machine {
+  const one = m.accept.length === 1
+  const wide = Math.max(...m.states.map((s) => s.at[0]))
+  const shift = one ? 0 : 1.2
+  const states: MachineState[] = m.states.map((s) => ({ ...s, at: [wide - s.at[0] + shift, s.at[1]] }))
+  const low = Math.max(...m.states.map((s) => s.at[1]))
+  const delta: Record<string, Record<string, string[]>> = Object.fromEntries(states.map((s) => [s.id, {}]))
+  for (const { id } of m.states) for (const c of [EPS, ...m.alphabet]) for (const t of targets(m, id, c)) delta[t][c] = [...(delta[t][c] ?? []), id]
+  if (!one) delta.S = { [EPS]: [...m.accept] }
+  return { alphabet: m.alphabet, start: one ? m.accept[0] : 'S', accept: [m.start], states: one ? states : [{ id: 'S', at: [0, low / 2] }, ...states], delta }
+}
+
+/** For every pair of reachable states, the round that marks it (0: one accepts and the other does not), or null when nothing ever does. */
+export function marks(m: Machine): { p: string; q: string; round: number | null }[] {
+  const rs = rounds(m)
+  const names = reachable(m)
+  return names.flatMap((p, i) =>
+    names.slice(i + 1).map((q) => {
+      const at = rs.findIndex((r) => !r.groups.some((g) => g.includes(p) && g.includes(q)))
+      return { p, q, round: at < 0 ? null : at }
+    }),
+  )
+}
+
 export function* strings(alphabet: string[], max: number) {
   let layer = ['']
   for (let n = 0; n <= max; n++) {

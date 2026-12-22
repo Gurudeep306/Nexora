@@ -98,6 +98,10 @@ star = Fsm(AB, "S", {"S", "q"}, {"S": {EPS: ["p"]}, **quick.delta})
 agree(star, lambda w: re.fullmatch(r"(b*a)*", w) is not None)
 got["02-q05"] = "".join(l for l, w in code("02-q05").items() if quick.accepts(w) and not star.accepts(w))
 got["02-q06"] = 3 * 1  # one arrow for each accepting state of the first machine, checked on machines in ch03_lessons.py
+m = Fsm(AB, "p", {"r"}, {"p": {EPS: ["q"]}, "q": {"a": ["r"]}, "r": {EPS: ["p"]}})
+got["02-q07"] = only("02-q07", as_set(m.step(m.closure({"p"}), "a")))
+m = Fsm(AB, 1, {3}, {1: {EPS: [2]}, 2: {EPS: [3]}, 4: {EPS: [2]}})
+got["02-q08"] = sum(3 in m.closure({q}) for q in range(1, 6))
 
 # ── Lesson 3 ──
 got["03-q01"] = len(machine("03-q01").determinised().delta)
@@ -116,6 +120,15 @@ assert needs([("a" * i, "a" * (4 - i)) for i in range(5)], short) == 5 and size(
 last = lambda w: len(w) >= 4 and w[-4] == "a"  # smallest NFA 5, minimal DFA 16
 assert needs([("abbb"[:i], "abbb"[i:]) for i in range(5)], last) == 5 and size(AB, last) == 16
 got["03-q06"] = "B"  # 6 beats C and 16 beats D; a DFA with fewer than 5 states would be a smaller NFA, so A is weaker than B
+got["03-q07"] = size(B, lambda w: w[::-1][2:3] == "1")
+assert size(B, lambda w: w[2:3] == "1") == 5
+for _ in range(100):  # a new start with ε-arrows to all old rings gives the reverse
+    d = {q: {c: random.randrange(4) for c in AB} for q in range(4)}
+    acc = {q for q in range(4) if random.random() < 0.5}
+    back = {q: {c: [p for p in d if d[p][c] == q] for c in AB} for q in d}
+    m, r = Fsm(AB, 0, acc, {q: {c: [t] for c, t in row.items()} for q, row in d.items()}), Fsm(AB, "S", {0}, {"S": {EPS: list(acc)}, **back})
+    assert all(m.accepts(w) == r.accepts(w[::-1]) for w in words(AB, 5))
+got["03-q08"] = "B"
 
 # ── Lesson 4 ──
 even, some = smallest(AB, lambda w: w.count("a") % 2 == 0), smallest(AB, lambda w: "a" in w)
@@ -129,6 +142,11 @@ sets = [frozenset(x) for n in range(4) for x in combinations(range(3), n)]
 tests = {"A": lambda x, y: not x & y, "B": lambda x, y: not x - y, "C": lambda x, y: not y - x, "D": lambda x, y: not x | y}
 got["04-q05"] = "".join(l for l, t in tests.items() if all(t(x, y) == (x <= y) for x in sets for y in sets))
 got["04-q06"] = len(witness(smallest(AB, lambda w: "aa" in w), smallest(AB, lambda w: w.count("a") % 2 == 0 or w[-1:] == "b"), lambda x, y: x and not y))
+ring = lambda n: Fsm("a", 0, {0}, {i: {"a": [(i + 1) % n]} for i in range(n)})
+got["04-q07"] = len(witness(ring(2), ring(3)))
+tests = {"B": lambda x, y: not (x - y) | (y - x), "D": lambda x, y: not x - y}
+assert not equal(ring(2), smallest("a", lambda w: len(w) % 2 == 1)) and smallest("a", lambda w: len(w) % 2 == 1).size() == 2  # A
+got["04-q08"] = sorted([l for l, t in tests.items() if all(t(x, y) == (x == y) for x in sets for y in sets)] + ["C"])  # C: no difference in any reachable pair
 
 # ── Lesson 5 ──
 got["05-q01"] = machine("05-q01").size()
@@ -172,6 +190,30 @@ def smallest_writer(k):
 
 
 got["05-q07"] = smallest_writer("05-q07")
+got["05-q08"] = sum((p < 2) != (q < 2) for p, q in combinations(range(7), 2))
+group = {q: q for q in "ABCDEFGH"}
+for p, q in ("AB", "AC", "BC", "DE"):
+    group = {s: group[p] if g == group[q] else g for s, g in group.items()}
+got["05-q09"] = len(set(group.values()))
+possible = set()  # minimal sizes of random 6-state writers with 4 output rows, no equal rows, all reachable
+for _ in range(200000):
+    outs = random.sample(["00", "01", "10", "11"] + random.choices(["00", "01", "10", "11"], k=2), 6)
+    rows = [((random.randrange(6), o[0]), (random.randrange(6), o[1])) for o in outs]
+    reach = [0]
+    for q in reach:
+        reach += [t for t, _ in rows[q] if t not in reach]
+    if len(set(rows)) < 6 or len(reach) < 6:
+        continue
+    g = outs
+    while True:
+        new = [(g[q], *(g[t] for t, _ in rows[q])) for q in range(6)]
+        if len(set(new)) == len(set(g)):
+            break
+        g = new
+    possible.add(len(set(g)))
+    if possible == {4, 5, 6}:
+        break
+got["05-q10"] = [l for l, t in opts("05-q10").items() if int(t) in possible]
 
 # ── Lesson 6 ──
 carries, todo = set(), {0}
@@ -203,6 +245,24 @@ for s in queue:
 got["06-q03"] = min(n for s, n in at.items() if len(s) == 1)
 got["06-q04"] = 1 + 7
 got["06-q05"] = len({t[0] for r in table("06-q05")[0].values() for t in r.values()})  # "Q/1": state and output
+arrow = {("P", "0"): ("P", "0"), ("P", "1"): ("Q", "0"), ("Q", "0"): ("P", "1"), ("Q", "1"): ("Q", "0")}
+
+
+def writes(m, s, w):
+    out = ""
+    for c in w:
+        s, o = m[s, c]
+        out += o
+    return out
+
+
+job = {"A": lambda w: w[-2:] == "11", "B": lambda w: w[-2:] == "01", "C": lambda w: w[-2:] == "10", "D": lambda w: w[-1:] == "0"}
+got["06-q06"] = "".join(l for l, f in job.items() if all(writes(arrow, "P", w)[-1] == str(int(f(w))) for w in words(B, 7, 1)))
+# Mealy states = different futures of outputs; Moore states count the lamp as well.
+future = lambda w, pat: tuple((w + t).endswith(pat) for t in words(B, 5, 1))
+for pat in words(B, 5, 1):
+    assert len({future(w, pat) for w in words(B, 6)}) == len(pat) and len({(w.endswith(pat), future(w, pat)) for w in words(B, 6)}) == len(pat) + 1
+got["06-q07"] = len({future(w, "1011") for w in words(B, 6)})
 
 assert set(got) == set(P), set(got) ^ set(P)
 for k, v in got.items():

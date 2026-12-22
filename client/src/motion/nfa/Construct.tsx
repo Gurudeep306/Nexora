@@ -10,7 +10,7 @@ import { MachineStage, Tape, useBox } from '../automata/MachineStage.tsx'
 import { RunRow } from '../automata/RunRow.tsx'
 import { asLesson } from '../automata/frames.ts'
 import { MakeNfa, MakeWriter } from './Make.tsx'
-import { alphabetOf, finder, firstKnobs, MODES, MOST, READS, tell, type ConstructSpec, type Knobs } from './spec.ts'
+import { alphabetOf, choices, finder, firstKnobs, MODES, MOST, READS, tell, type ConstructSpec, type Knobs } from './spec.ts'
 import type { Pane, Story, TreeNode } from './story.ts'
 import '../automata/automata.css'
 import './nfa.css'
@@ -92,14 +92,15 @@ function Told({ spec }: { spec: ConstructSpec }) {
     set({ word })
   }
   const modes = MODES[spec.kind]
-  const many = 'machines' in spec && spec.machines.length > 1 && !['versus', 'inside', 'product', 'together', 'join'].includes(spec.kind)
+  const names = choices(spec)
+  const many = names.length > 1
 
   return (
     <div className="am nm nf" data-kind={spec.kind}>
       {(modes || many || ['guess', 'substrings', 'window', 'pair', 'adder'].includes(spec.kind)) && (
         <div className="am-bar nf-bar">
-          {many && spec.kind === 'sizes' && <Stepper label="States of the smallest DFA, m" value={knobs.pick + 1} min={1} max={spec.machines.length} onChange={(m) => set({ pick: m - 1 })} />}
-          {many && spec.kind !== 'sizes' && 'machines' in spec && <Choice label="Which machine" value={String(knobs.pick)} options={spec.machines.map((m, i) => [String(i), m.name])} onChange={(v) => set({ pick: Number(v) })} />}
+          {many && spec.kind === 'sizes' && <Stepper label="States of the smallest DFA, m" value={knobs.pick + 1} min={1} max={names.length} onChange={(m) => set({ pick: m - 1 })} />}
+          {many && spec.kind !== 'sizes' && <Choice label={spec.kind === 'equal' ? 'Compare with' : 'Which machine'} value={String(knobs.pick)} options={names.map((n, i) => [String(i), n])} onChange={(v) => set({ pick: Number(v) })} />}
           {modes && <Choice label="What to do" value={knobs.mode} options={modes} onChange={(mode) => set({ mode })} />}
           {spec.kind === 'guess' && (
             <>
@@ -216,7 +217,7 @@ function Filling({ pane, step }: { pane: Extract<Pane, { kind: 'table' }>; step:
   const most = Math.max(...pane.frames.map((f) => f.length))
   const cols = Math.max(pane.head.length, ...pane.frames.flatMap((f) => f.map((r) => r.cells.length)))
   return (
-    <table className="nf-table" data-mono={pane.mono || undefined} data-sum={!pane.head.length || undefined}>
+    <table className="nf-table" data-mono={pane.mono || undefined} data-sum={!pane.head.length || pane.grid || undefined}>
       <caption>{pane.name}</caption>
       {pane.head.length > 0 && (
         <thead>

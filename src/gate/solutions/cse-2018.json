@@ -878,7 +878,8 @@
           "reason": "Correct: guaranteed by the subset construction."
         }
       ],
-      "verification": "Classic example: \"the $n$-th symbol from the end is 1\" has an $(n+1)$-state NFA but needs $2^n$ DFA states, ruling out (C)."
+      "verification": "Classic example: \"the $n$-th symbol from the end is 1\" has an $(n+1)$-state NFA but needs $2^n$ DFA states, ruling out (C).",
+      "shortcut": "Test two machines. $\\Sigma^*$ drawn with 2 states has $k = 1$, which kills A and B. “6th from the end” has $n = 7$ and $k = 64 > 49$, which kills C. D is left.\n\n- **Works when:** the claim says *necessarily*.\n- **Fails when:** your example is too small. For “k-th from the end” with $n \\le 6$, option C still holds, and you might keep it."
     },
     "cse-2018-cs-7": {
       "approach": "Recall closure properties of RE languages: closed under union, intersection, concatenation and Kleene star, but not complement; and there are only countably many TMs.",

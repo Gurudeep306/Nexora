@@ -1,0 +1,53 @@
+{
+ "kind": "convert",
+ "title": "Two states become four",
+ "hint": "Every state is entered with both outputs.",
+ "tries": [
+  "0110",
+  "11",
+  "010"
+ ],
+ "writer": {
+  "alphabet": [
+   "0",
+   "1"
+  ],
+  "start": "P",
+  "states": [
+   {
+    "id": "P",
+    "at": [
+     0.0,
+     0
+    ]
+   },
+   {
+    "id": "Q",
+    "at": [
+     1.6,
+     0
+    ]
+   }
+  ],
+  "next": {
+   "P": {
+    "0": "P",
+    "1": "Q"
+   },
+   "Q": {
+    "0": "P",
+    "1": "Q"
+   }
+  },
+  "out": {
+   "P": {
+    "0": "0",
+    "1": "1"
+   },
+   "Q": {
+    "0": "1",
+    "1": "0"
+   }
+  }
+ }
+}

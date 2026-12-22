@@ -1769,7 +1769,7 @@
           "head": 0
         }
       },
-      "shortcut": "For \"the $k$-th symbol from the end is $b$\", the minimal DFA has $2^k$ states.",
+      "shortcut": "Count single symbols from the fixed $b$ to the end: $b$ and $(a+b)$, so $k = 2$. The minimal DFA has $2^k = 4$ states.\n\n- **Works when:** a full loop stands in front, and what follows $b$ has a **fixed** length.\n- **Fails when:** a star follows. $(a+b)^*b(a+b)^*$ is only “contains $b$”, with 2 states.",
       "verification": "Myhill–Nerode: four pairwise-distinguishable classes and a 4-state DFA exists, so 4 is exact."
     },
     "cse-2017-1-cs-23": {

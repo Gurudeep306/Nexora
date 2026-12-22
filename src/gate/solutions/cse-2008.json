@@ -3351,7 +3351,8 @@
           ]
         ],
         "reveal": 0
-      }
+      },
+      "shortcut": "Test one move. From the start pair (1, 1), $b$ leads to (2, 2), and this is the only accepting pair. So row P must have the state marked F, which is R, under $b$. Only A has it. Its row S is misprinted in the paper.\n\n- **Works when:** only one pair accepts, as in an intersection.\n- **Fails when:** the rings are for the union. Then (2, 1) and (1, 2) accept too, and this one move does not decide."
     },
     "cse-2008-cs-50": {
       "approach": "Judge each statement against standard grammar transformations; only II fails, because a language containing $\\epsilon$ needs at least one $\\epsilon$-production.",

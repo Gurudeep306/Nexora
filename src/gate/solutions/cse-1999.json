@@ -3831,7 +3831,8 @@
       "pitfalls": [
         "A DFA must be complete before its final states are swapped, otherwise the complement is wrong."
       ],
-      "verification": "Equivalent formulation: $L_1\\subsetneq L_2$ iff $L_1\\subseteq L_2$ and $L_1\\neq L_2$. The second condition is exactly the non-emptiness of $L_2\\setminus L_1$."
+      "verification": "Equivalent formulation: $L_1\\subsetneq L_2$ iff $L_1\\subseteq L_2$ and $L_1\\neq L_2$. The second condition is exactly the non-emptiness of $L_2\\setminus L_1$.",
+      "shortcut": "Build **one** product and read both answers from it. No reachable pair may be (accept, reject). At least one must be (reject, accept). Together they say: contained, and strictly.\n\n- **Works when:** both machines are complete DFAs.\n- **Fails when:** $M_2$ has a missing arrow. The pair then disappears instead of showing (accept, reject). Add the dead state first."
     },
     "cse-1999-b-55": {
       "approach": "Use the CFL pumping lemma with $s=0^p1^pc0^p1^p$. A pumped window $vwx$ has length at most $p$, so it cannot change both copies consistently.",
