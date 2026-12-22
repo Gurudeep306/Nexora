@@ -7,7 +7,7 @@
 import { useState } from 'react'
 import { AnswerField, CheckButton, Masthead, OptionList, OptionRow, QuestionActions, QuestionCard, QuestionHint, QuestionText, SolutionBlock, SolutionSteps, TextAction, Verdict, type OptionState } from '@/components/question/Question'
 import type { PracticeQuestion } from '../types'
-import { Nodes, useNotesContext } from './NotesContent'
+import { Inlines, Nodes, useNotesContext } from './NotesContent'
 import { markChecked } from '../progress'
 import { useTest } from './testContext'
 import { hasPick as isPick, isCorrect, type Pick } from './testRules'
@@ -152,7 +152,7 @@ export function PracticeEmbed({ q }: { q: PracticeQuestion }) {
         <SolutionBlock open={showSolution} onToggle={setShowSolution}>
           <p className="m-0">
             <span className="qc-kicker mr-2">Idea</span>
-            {q.concept}
+            {q.idea ? <Inlines nodes={q.idea} /> : q.concept}
           </p>
           <div className="mt-4">
             <SolutionSteps

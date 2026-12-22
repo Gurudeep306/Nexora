@@ -93,7 +93,7 @@ $\{p, r\}$. An option without p is wrong at first sight.
 ::::example{#ex-count-live view="row" level="medium" title="Count the strings that wake a state" adds="a set question turned into a counting question" depth="quick"}
 p loops on a and b, p →(a) q, and q goes to r on a and on b. After how many strings of length 4 is r live?
 
-:::step{why="Walk back from r: one symbol of any kind, and before it an a."}
+:::step{why="r is one symbol of any kind after q, and only an a leads into q."}
 r is live exactly when the second symbol from the end is a.
 :::
 
@@ -120,7 +120,7 @@ $\{q, r\}$ is impossible.
 q and r are never live together, so $\{p, q, r\}$ is impossible.
 :::
 
-:::step{why="Find a string for each set that is left."}
+:::step{why="One string that reaches a set proves the set can appear."}
 `a` gives $\{p, q\}$ and `ab` gives $\{p, r\}$.
 :::
 
@@ -220,7 +220,7 @@ From the start, a leads to A and to F, and b leads to B and to F.
 ::::example{#ex-gap view="row" level="gate" title="An a, and two places later a b" adds="a gap in the pattern costs one state, not a case split" depth="quick"}
 Give an NFA over $\{a, b\}$ for strings with an a and, exactly two places later, a b.
 
-:::step{why="Wait, guess the a, let one symbol pass, check the b."}
+:::step{why="p waits, the a is the guess, q lets one symbol pass, and r checks the b."}
 p loops, p →(a) q, q →(a, b) r, r →(b) s.
 :::
 
@@ -262,7 +262,7 @@ language?
 The guess is “after this a, only b's follow”.
 :::
 
-:::step{why="Now ask which strings have such an a."}
+:::step{why="After the last a there are only b’s, and t loops on b."}
 The **last** a of the string always fits. A string with no a has nothing to guess.
 :::
 
@@ -301,11 +301,11 @@ $a^*b^+$: some a’s, then at least one b.
 ::::example{#ex-two-rings view="row" level="medium" title="Two rings are an “or”" adds="read the language ring by ring" depth="quick"}
 s →(a) p and s →(b) q. p loops on a, q loops on b. Both p and q accept. What is the language?
 
-:::step{why="Take one ring at a time. Which strings end in p?"}
+:::step{why="p is entered on an a and then loops on a."}
 $a^+$
 :::
 
-:::step{why="Which strings end in q?"}
+:::step{why="q is entered on a b and then loops on b."}
 $b^+$
 :::
 
@@ -324,7 +324,7 @@ $a^+ + b^+$. It is not $(a + b)^+$: `ab` is rejected.
 ::::example{#ex-next-or-later view="row" level="gate" title="Side by side, or just later?" adds="the alphabet decides whether two machines agree" depth="quick"}
 M accepts strings that contain `ab`. N waits for an a, then for a b at **any** later place. Is $L(M) = L(N)$ over $\{a, b\}$? And over $\{a, b, c\}$?
 
-:::step{why="Take a string with an a and a later b. Over two letters, somewhere between them an a changes to a b."}
+:::step{why="Over two letters, somewhere between an a and a later b an a changes to a b."}
 At that place stands `ab`, so M accepts too. The languages are equal.
 :::
 
@@ -435,7 +435,7 @@ p loops on a, p →(ε) q, q loops on b, and only q accepts. Swap the rings. Whi
 ε: live $\{p, q\}$. One of them accepts each time.
 :::
 
-:::step{why="Read a from p, and slide."}
+:::step{why="p loops on a, and from p the machine slides to q."}
 `a`: live $\{p, q\}$ again. Accepted both times.
 :::
 
@@ -539,7 +539,7 @@ The one with a **single** string: 4 states against 3.
 ::::example{#ex-aa-or-bb view="row" level="gate" title="Prove that 4 is the minimum" adds="a full lower-bound proof with four cuts" depth="quick"}
 L is the set of strings over $\{a, b\}$ that contain `aa` or `bb`. An NFA with 4 states exists: wait, saw a, saw b, done. Can 3 be enough?
 
-:::step{why="Cut accepted strings into two parts, one cut for each state."}
+:::step{why="Each pair is an accepted string cut in two: `aa`, `aa`, `bb`, `aa`."}
 (ε, aa), (a, a), (b, b), (aa, ε)
 :::
 

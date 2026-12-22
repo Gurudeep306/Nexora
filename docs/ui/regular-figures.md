@@ -47,7 +47,7 @@ symbols; the reader can also type one. Then either a `scene` or a `task`:
 | `mix` | `op`: union, intersection, cover, product, star | non-regular parts, a regular result |
 | `tiles` | `lengths`: "2,3", "3,5", "4,7", "5,8", "4,6", "6,9", "3,6", "3,5,7", "6,10,15" | which lengths the star of a one-letter language reaches |
 | `letters` | `op`: image, preimage, quotient | the machine edits for h(L), h⁻¹(L) and L / R |
-| `rows` | `set`: double-b, marker, never-below, pairs, divides, sum, copy, more-a, shield | starts against endings: every row is new, so no finite number of states is enough |
+| `rows` | `rows`: double-b, marker, never-below, pairs, divides, sum, copy, more-a, shield | starts against endings: every row is new, so no finite number of states is enough |
 | `line` | `set`: powers, oblong, fibonacci, coprime, either | the lengths of a one-letter language and their gaps |
 | `follows` | `given`: 1 to 3 expressions in A and B; `want`: one; `link`: none, apart, inside | does knowing the given sets fix the wanted one? |
 

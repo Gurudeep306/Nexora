@@ -220,8 +220,9 @@ test('a start state with a neighbour before it takes its start arrow from the ot
 
 test('worked steps and answers stay hidden until asked for, wherever the lesson is shown', () => {
   const css = fs.readFileSync(path.join(ROOT, 'client/src/gate/notes/notes.css'), 'utf8');
-  const rule = css.match(/([^{}]+)\{\s*display: none;\s*\}/g).find((r) => r.includes('.nb-ex-step[data-concealed]'));
-  for (const part of ['.nb-answer', '.nb-ex-step', '.nb-ex-answer']) assert.ok(rule?.includes(`\n${part}[data-concealed]`), `${part} does not depend on a wrapper`);
+  // tied to no wrapper, so the reader, the Questions tab and the older pages all hide them
+  const rule = css.match(/([^{}]+)\{\s*display: none;\s*\}/g).find((r) => r.includes('[data-concealed]'));
+  assert.match(rule ?? '', /\n:root \[data-concealed\] \{/);
 });
 
 test('the reason of a step is built as maths and code, never raw', () => {
