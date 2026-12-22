@@ -244,6 +244,8 @@ html:not(.dark) .tok-fn { color: oklch(0.45 0.15 240); } /* passes 4.5:1 on the 
 /* Lines away from the current one are quieter in colour, not faded:
    transparency drops them under 4.5:1 contrast. */
 .viz-code-cold { transition: color 200ms; }
+/* A line this step jumps over. */
+.viz-code-off > :last-child { text-decoration: line-through; text-decoration-thickness: 1.5px; }
 :root .viz-code .viz-code-cold,
 :root .viz-code .viz-code-cold * { color: var(--color-text-secondary); }
 

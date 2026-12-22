@@ -7,7 +7,7 @@ const pack: LangPack = {
   animations: {
     'pl-loop-ring': {
       code: prog`
-n = 3                # @start
+n = {=n}                # @start
 while n > 0:         # @test,stop
     print(n)         # @body
     n -= 1           # @step
@@ -58,13 +58,13 @@ print(total)         # @after
 for r in range(3):              # @start,row
     for c in range(3):          # @look
         if grid[r][c] == x:
-            print(r, c)         # @hit
+            print(r)            # @hit
             break
 # both loops are done             @after
 `,
     'pl-loop-max': prog`
 best = a[0]          # @start
-for x in a[1:]:
+for x in a:
     if x > best:     # @cmp,hold
         best = x     # @new
 print(best)          # @done
@@ -95,6 +95,15 @@ print(best)          # @done
       '):\n    ',
       ['print(i)', 'the body: runs five times, for 0 to 4'],
     ],
+    list: [
+      ['marks = [72, 35, 90]', 'three numbers in a row, under one name'],
+      '\n',
+      ['marks[0]', 'the first one, 72: places count from 0'],
+      '\n',
+      ['marks[1]', 'the second one, 35'],
+      '\n',
+      ['len(marks)', 'how many there are: 3'],
+    ],
     each: [
       ['for', 'once for every item'],
       ' ',
@@ -117,7 +126,7 @@ print(best)          # @done
     largest: [
       ['best = a[0]', 'true at the start: one item, and it is the largest'],
       '\n',
-      ['for x in a[1:]:', 'look at one more item each pass'],
+      ['for x in a:', 'look at one more item each pass'],
       '\n    ',
       ['if x > best:', 'would the sentence be false now?'],
       '\n        ',
@@ -217,17 +226,6 @@ print("passed", passed, "of", len(marks))
 `,
       out: 'passed 3 of 4\n',
     },
-    keep: {
-      code: prog`
-xs = [1, 2, 2, 3]
-kept = []
-for x in xs:
-    if x != 2:
-        kept.append(x)
-print(*kept)
-`,
-      out: '1 3\n',
-    },
     'skip-stop': {
       code: prog`
 total = 0
@@ -243,14 +241,16 @@ print("sum", total)
     },
     grid: {
       code: prog`
-def find(grid, x):
-    for r in range(3):
-        for c in range(3):
-            if grid[r][c] == x:
-                print(f"row {r}, column {c}")
-                return          # leaves both loops
-
-find([[1, 2, 3], [4, 8, 6], [7, 8, 9]], 8)
+grid = [[1, 2, 3], [4, 8, 6], [7, 8, 9]]
+found = False
+for r in range(3):
+    for c in range(3):
+        if grid[r][c] == 8:
+            print(f"row {r}, column {c}")
+            found = True
+            break              # leaves the inner loop
+    if found:
+        break                  # leaves the outer one
 `,
       out: 'row 1, column 1\n',
     },
@@ -323,24 +323,23 @@ print(total)
 `,
       out: '15\n',
     },
-    remove: {
+    position: {
       code: prog`
-xs = [1, 2, 2, 3]
-for x in xs:
-    if x == 2:
-        xs.remove(x)
-print(*xs)
+marks = [72, 35, 90]
+for m in marks:
+    print(marks[m])
 `,
-      line: [4, 2],
-      kind: 'wrong',
-      shows: '1 2 3\n',
-      why: 'When the first 2 goes, the second one moves into its place. The loop has already passed that place.',
+      line: 3,
+      kind: 'runtime',
+      shows: 'Traceback (most recent call last):\n  File "main.py", line 3, in <module>\n    print(marks[m])\n          ~~~~~^^^\nIndexError: list index out of range\n',
+      match: 'IndexError: list index out of range',
+      why: 'm is already the item, 72. `marks[72]` asks for a place that does not exist.',
       fix: prog`
-xs = [1, 2, 2, 3]
-xs = [x for x in xs if x != 2]
-print(*xs)
+marks = [72, 35, 90]
+for m in marks:
+    print(m)
 `,
-      out: '1 3\n',
+      out: '72\n35\n90\n',
     },
     'skipped-update': {
       code: prog`
@@ -395,11 +394,11 @@ print(best)
     smallest: { before: 'a = [31, 12, 74, 55]', lines: ['best = {{a[0]|0}}', 'for x in a:', '    if x {{<|>}} best:', '        best = x', 'print(best)'], out: '12\n' },
   },
   makes: {
-    doubling: { starter: 'goal = int(input())\n\n# your code here\n' },
-    table: { starter: 'n = int(input())\n\n# your code here\n' },
-    above: { starter: 'temps = [int(w) for w in input().split()]\n\n# your code here\n' },
-    'first-negative': { starter: 'xs = [int(w) for w in input().split()]\n\n# your code here\n' },
-    streak: { starter: 'days = [int(w) for w in input().split()]\n\n# your code here\n' },
+    doubling: { starter: 'goal = int(input())\n\n# your code here\n', idiom: '`money *= 2` and `days += 1`: the short forms are what everyone writes.' },
+    table: { starter: 'n = int(input())\n\n# your code here\n', idiom: '`range(1, 6)`: the end is left out, so you name the number after 5.' },
+    above: { starter: 'temps = [int(w) for w in input().split()]\n\n# your code here\n', idiom: '`for t in temps`: no positions when you only need the items.' },
+    'first-negative': { starter: 'xs = [int(w) for w in input().split()]\n\n# your code here\n', idiom: '`for i, x in enumerate(xs)`: nobody counts `i` by hand.' },
+    streak: { starter: 'days = [int(w) for w in input().split()]\n\n# your code here\n', idiom: '`best = max(best, now)` says it in one line.' },
   },
   questions: {
     'lp-while-count': { code: 'n = 50\nwhile n > 1:\n    n = n // 2' },

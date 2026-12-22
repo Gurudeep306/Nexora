@@ -21,7 +21,7 @@ const whileLoop: Page = {
         q: 'The input is 4721. How many times does the body run?',
         options: ['3', '4', '5', 'It never stops'],
         answer: 1,
-        why: 'n goes 4721, 472, 47, 4, then 0. Four passes, one for each digit.',
+        why: 'n goes 4721, 472, 47, 4, then 0. Four passes, one for each digit.', miss: ['n is 4 after three passes, and 4 is still above 0.', '', 'That counts the last test too, but it says no: the body does not run.', 'Each pass drops a digit, so n does reach 0.'],
       },
     },
     { t: 'breakit', id: 'no-update', title: 'Count down from 3', say: 'It should print 3, 2, 1, then `go!`.' },
@@ -38,6 +38,10 @@ const whileLoop: Page = {
         { input: '1000\n', output: '10\n' },
       ],
       hints: ['You need two variables: the money you have, and the days that passed.', 'Go round while the money is less than the goal.', 'In the body: double the money, then add 1 to the days. Print the days after the loop.'],
+      slips: [
+        { id: 'one-more', out: ['4\n', '4\n', '1\n', '10\n'], say: 'Right, except when the money lands exactly on the goal: then it is one day too many. Look at your test.' },
+        { id: 'prints-money', out: ['16\n', '8\n', '1\n', '1024\n'], say: 'That is the money at the end. The task asks how many days it took.' },
+      ],
     },
     {
       t: 'bridge',
@@ -51,7 +55,7 @@ const whileLoop: Page = {
         { id: 'forever', name: 'Loop forever' },
       ],
     },
-    { t: 'check', ids: ['lp-while-count', 'lp-while-zero', 'lp-while-forever', 'lp-while-do'] },
+    { t: 'check', ids: ['lp-while-count', 'lp-while-zero', 'lp-while-forever', 'lp-while-once'] },
     {
       t: 'deeper',
       title: 'Test at the end',
@@ -66,7 +70,7 @@ const whileLoop: Page = {
             q: 'The input is 0. What does it print?',
             options: ['digits: 0', 'digits: 1', 'nothing'],
             answer: 1,
-            why: 'The body runs once before the first test. A `while` loop would have said 0.',
+            why: 'The body runs once before the first test. A `while` loop would have said 0.', miss: ['The body runs before anyone asks, so count is already 1.', '', 'The program always prints once, after the loop.'],
           },
         },
       ],
@@ -79,7 +83,7 @@ const forLoop: Page = {
   title: 'Counting with for',
   summary: 'Start, test and step, together on one line.',
   blocks: [
-    { t: 'viz', algo: 'pl-loop-for', caption: 'The body runs 3 times. The question is asked 4 times.' },
+    { t: 'viz', algo: 'pl-loop-for', caption: 'Always one question more than passes. Try 0.' },
     { t: 'syntax', id: 'for', title: 'The parts of a for loop' },
     {
       t: 'lab',
@@ -89,7 +93,7 @@ const forLoop: Page = {
         q: 'Which numbers does it print?',
         options: ['0 2 4 6 8', '0 2 4 6 8 10', '2 4 6 8 10', '0 1 2 3 4'],
         answer: 0,
-        why: 'It starts at 0 and stops before 10. The end is not included.',
+        why: 'It starts at 0 and stops before 10. The end is not included.', miss: ['', '10 is the end, and the end is left out.', 'The start is 0, and 0 is printed.', 'That goes up by one; this loop goes up by two.'],
       },
     },
     { t: 'breakit', id: 'off-by-one', title: 'Add 1 to 5', say: 'It should print 15.' },
@@ -105,6 +109,10 @@ const forLoop: Page = {
         { input: '0\n', output: '0\n0\n0\n0\n0\n' },
       ],
       hints: ['Five lines of output means five passes.', 'Let `i` go from 1 to 5, with 5 included.', 'On each pass, print the number times `i`.'],
+      slips: [
+        { id: 'stops-early', out: ['3\n6\n9\n12\n', '7\n14\n21\n28\n', '0\n0\n0\n0\n'], say: 'Four lines, not five. What is the last number `i` gets?' },
+        { id: 'from-zero', out: ['0\n3\n6\n9\n12\n', '0\n7\n14\n21\n28\n', '0\n0\n0\n0\n0\n'], say: 'Your table begins at 0 times the number. Where should `i` begin?' },
+      ],
     },
     {
       t: 'bridge',
@@ -131,7 +139,7 @@ const forLoop: Page = {
 - Two halves fit together. 0 to 3, then 3 to 5, touches every number once.
 - The places in a list of n items are 0 to n − 1, exactly what the loop gives.
 
-Edsger Dijkstra argued for this in a one-page note in 1982, *Why numbering should start at zero*.`,
+Edsger Dijkstra argued for this in a short note in 1982, *Why numbering should start at zero*.`,
         },
         {
           t: 'only',
@@ -156,6 +164,7 @@ const forEach: Page = {
   summary: 'When you want the items, not the counting.',
   blocks: [
     { t: 'viz', algo: 'pl-loop-each', caption: 'Each pass hands you the next item.' },
+    { t: 'syntax', id: 'list', title: 'A list, in one breath' },
     { t: 'syntax', id: 'each', title: 'The parts of the loop' },
     {
       t: 'lab',
@@ -165,10 +174,10 @@ const forEach: Page = {
         q: 'The pass mark is 40. What does it print?',
         options: ['passed 2 of 4', 'passed 3 of 4', 'passed 4 of 4'],
         answer: 1,
-        why: '72, 90 and 58 pass. The loop looks at 35 too, but does not count it.',
+        why: '72, 90 and 58 pass. The loop looks at 35 too, but does not count it.', miss: ['58 is above 40 too.', '', '35 is below 40, so it is looked at but not counted.'],
       },
     },
-    { t: 'breakit', id: 'remove', title: 'Take out every 2', say: 'The list is 1, 2, 2, 3. Only 1 and 3 should stay.' },
+    { t: 'breakit', id: 'position', title: 'Show the marks', say: 'It should print 72, 35 and 90.' },
     { t: 'arrange', id: 'total', title: 'Add them all', goal: 'Print the total of 72, 35, 90 and 58.' },
     {
       t: 'make',
@@ -181,6 +190,11 @@ const forEach: Page = {
         { input: '45\n', output: '45\n' },
       ],
       hints: ['Walk the list, one item each pass.', 'Inside the loop, an `if` decides whether to print.', '30 is not above 30, so use `>` and not `>=`.'],
+      slips: [
+        { id: 'with-30', out: ['31\n35\n30\n33\n', '30\n30\n30\n', '45\n'], say: '30 is printed too. Is 30 above 30?' },
+        { id: 'first-only', out: ['31\n', '', '45\n'], say: 'Only the first hot day is printed. What ends your loop there?' },
+        { id: 'positions', out: ['1\n2\n4\n', '', '0\n'], say: 'Those are positions in the list. Print the temperature that stands there.' },
+      ],
     },
     {
       t: 'bridge',
@@ -193,25 +207,9 @@ const forEach: Page = {
         { id: 'change', name: 'Put 0 in it' },
       ],
     },
-    { t: 'check', ids: ['lp-each-python', 'lp-each-index', 'lp-each-js', 'lp-each-remove'] },
-    {
-      t: 'deeper',
-      title: 'Removing safely',
-      blocks: [
-        {
-          t: 'lab',
-          id: 'keep',
-          title: 'Keep, instead of remove',
-          ask: {
-            q: 'It copies the items to keep. What is left of 1, 2, 2, 3?',
-            options: ['1 3', '1 2 3', '2 2'],
-            answer: 0,
-            why: 'The list being walked never changes, so nothing is skipped.',
-          },
-        },
-        { t: 'door', topic: 'pl-iteration', say: 'How a loop asks a list for its next item:' },
-      ],
-    },
+    { t: 'check', ids: ['lp-each-python', 'lp-each-index', 'lp-each-empty'] },
+    { t: 'only', langs: ['js', 'go'], blocks: [{ t: 'check', ids: ['lp-each-js'], title: 'One more, for this language' }] },
+    { t: 'door', topic: 'pl-iteration', say: 'Changing a list while you walk it, and how a loop asks for the next item:' },
   ],
 }
 
@@ -230,7 +228,7 @@ const breakContinue: Page = {
         q: 'The values are 4, 0, 7, −2, 5. What sum does it print?',
         options: ['16', '14', '11', '9'],
         answer: 2,
-        why: '4 + 7. The 0 is skipped, and −2 ends the loop before 5 is seen.',
+        why: '4 + 7. The 0 is skipped, and −2 ends the loop before 5 is seen.', miss: ['That adds the 5, but the loop has ended by then.', 'That is the sum of all five: nothing skipped, nothing ended.', '', '−2 is never added: break comes before the add.'],
       },
     },
     { t: 'breakit', id: 'skipped-update', title: 'All but 2', say: 'It should print 0, 1, 3 and 4.' },
@@ -247,6 +245,11 @@ const breakContinue: Page = {
         { input: '1 2 3\n', output: 'none\n' },
       ],
       hints: ['You need the position, so count: `i` from 0.', 'Before the loop, remember that nothing is found yet: a variable set to −1.', 'When a number is below 0, keep `i` in that variable and `break`. After the loop, look at the variable.'],
+      slips: [
+        { id: 'value', out: ['-2\n', '-1\n', 'none\n'], say: 'That is the number itself. The task asks for its position.' },
+        { id: 'last', out: ['3\n', '1\n', 'none\n'], say: 'With two negative numbers you print the later one. What should happen as soon as you find the first?' },
+        { id: 'from-one', out: ['4\n', '1\n', 'none\n'], say: 'One too many every time. The first position is 0.' },
+      ],
     },
     {
       t: 'bridge',
@@ -260,7 +263,7 @@ const breakContinue: Page = {
         { id: 'value', name: 'Leave with a value' },
       ],
     },
-    { t: 'check', ids: ['lp-brk-trace', 'lp-brk-continue', 'lp-brk-inner', 'lp-brk-label'] },
+    { t: 'check', ids: ['lp-brk-trace', 'lp-brk-continue', 'lp-brk-inner', 'lp-brk-seen'] },
     {
       t: 'deeper',
       title: 'Out of two loops at once',
@@ -273,7 +276,7 @@ const breakContinue: Page = {
             q: 'There is an 8 in the middle and another below it. What does it print?',
             options: ['row 1, column 1', 'row 2, column 1', 'both of them'],
             answer: 0,
-            why: 'Both loops end at the first 8, so the third row is never looked at.',
+            why: 'Both loops end at the first 8, so the third row is never looked at.', miss: ['', 'That is the lower 8. The search meets the upper one first.', 'The first find ends both loops.'],
           },
         },
       ],
@@ -296,7 +299,7 @@ const invariants: Page = {
         q: 'The list is 5, 9, 2, 9. Which positions does it print?',
         options: ['first 1, last 3', 'first 3, last 1', 'first 1, last 1'],
         answer: 0,
-        why: 'With `>` a tie changes nothing, so the first 9 stays. With `>=` a tie moves on to the later 9.',
+        why: 'With `>` a tie changes nothing, so the first 9 stays. With `>=` a tie moves on to the later 9.', miss: ['', 'It is the other way round: `>` is the one that ignores a tie.', '`>=` also moves when the two are equal.'],
       },
     },
     { t: 'breakit', id: 'from-zero', title: 'The warmest night', say: 'The nights were −8, −3 and −5 degrees. It should print −3.' },
@@ -313,6 +316,10 @@ const invariants: Page = {
         { input: '1 0 1 1\n', output: '2\n' },
       ],
       hints: ['Keep two numbers: the streak that ends today, and the best so far.', 'On a 1 the streak grows by 1. On a 0 it goes back to 0.', 'After every day, if the streak is longer than the best, it is the new best.'],
+      slips: [
+        { id: 'all-days', out: ['5\n', '0\n', '4\n', '3\n'], say: 'That counts every day you practised. What should happen to the count on a 0?' },
+        { id: 'last-one', out: ['0\n', '0\n', '4\n', '2\n'], say: 'That is the streak on the last day. The longest one may have ended earlier.' },
+      ],
     },
     {
       t: 'bridge',
@@ -339,11 +346,26 @@ Sometimes nobody knows one. This loop has stopped for every number anyone has tr
           id: 'collatz',
           title: 'Even: halve it. Odd: 3n + 1.',
           stdin: '6\n',
-          ask: { q: 'How many passes does it take from 6 down to 1?', options: ['3', '6', '8', 'It never gets there'], answer: 2, why: '6, 3, 10, 5, 16, 8, 4, 2, 1. Try 27: it takes 111.' },
+          ask: { q: 'How many passes does it take from 6 down to 1?', options: ['3', '6', '8', 'It never gets there'], answer: 2, why: '6, 3, 10, 5, 16, 8, 4, 2, 1. Try 27: it takes 111.', miss: ['3 is odd, so the number goes up again.', 'There are eight arrows between the nine numbers.', '', 'It does: 16, 8, 4, 2, 1.'] },
         },
         {
           t: 'md',
           md: `A sentence like this is called a **loop invariant**. It is how hard loops get written. In *Programming Pearls*, Jon Bentley asked professional programmers for a binary search; most of them had a bug.`,
+        },
+      ],
+    },
+    {
+      t: 'deeper',
+      title: 'Our sources for loops',
+      blocks: [
+        {
+          t: 'md',
+          md: `Explained in our own words, from:
+
+- Jon Bentley, *Programming Pearls*, 2nd edition, column 4: writing correct programs.
+- Brian Kernighan and Dennis Ritchie, *The C Programming Language*, 2nd edition, chapter 3: control flow.
+- Edsger Dijkstra, *Why numbering should start at zero*, EWD 831, 1982.
+- The official pages on loops: [Python](https://docs.python.org/3/tutorial/controlflow.html), [Java](https://docs.oracle.com/javase/tutorial/java/nutsandbolts/for.html), [JavaScript](https://developer.mozilla.org/en-US/docs/Web/JavaScript/Guide/Loops_and_iteration), [C and C++](https://en.cppreference.com/w/cpp/language/for), [Go](https://go.dev/ref/spec#For_statements), [Rust](https://doc.rust-lang.org/book/ch03-05-control-flow.html).`,
         },
       ],
     },
