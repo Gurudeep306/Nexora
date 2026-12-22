@@ -3859,7 +3859,7 @@
           "body": "$A\\to\\varepsilon$ and $B\\to\\varepsilon$, so A and B are nullable. C and S are not (C must derive d)."
         },
         {
-          "title": "Expand $S\to ABAC$",
+          "title": "Expand $S\\to ABAC$",
           "body": "Drop any subset of the three nullable positions $A_1,B,A_2$:\n- none: $ABAC$\n- $A_1$: $BAC$; $B$: $AAC$; $A_2$: $ABC$\n- $A_1,B$ or $B,A_2$: $AC$; $A_1,A_2$: $BC$\n- all three: $C$\n\nThen $A\\to aA\\mid a$, $B\\to bB\\mid b$."
         },
         {
