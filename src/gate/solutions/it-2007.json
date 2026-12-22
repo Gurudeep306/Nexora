@@ -3415,6 +3415,7 @@
           "reason": "The G1 part fails as in C, and G2 generates $y$ alone, where the y is not followed by any x."
         }
       ],
+      "shortcut": "Ask who can write x. In G1 only S can, and after a y the variable is B and stays B. So no y comes before an x. In G2 each x leads to B, and B must write a y next. That is A.\n\n- **Works when:** no rule leads back from B to S.\n- **Fails when:** one does. With $B \\to xS$ added, G1 makes `yxx`, and the first claim is false.",
       "pitfalls": [
         "'No y before any x' and 'no y after any x' are different conditions. G1 forbids x after y, which is the first one."
       ],
@@ -3681,6 +3682,7 @@
           "reason": "Neither language needs matching of unbounded nesting, so both are regular."
         }
       ],
+      "shortcut": "Do not judge the rules, write the languages. An expr is ID, then any number of an operator and ID. A stmnt is any number of WHILE (expr), then OTHER. Both are plain stars, so both are regular.\n\n- **Works when:** no variable can stand between two brackets of its own making.\n- **Fails when:** expr gets the rule $expr \\to (expr)$. Then brackets nest and must match, and G2 is not regular.",
       "pitfalls": [
         "A grammar that is not right-linear can still generate a regular language. Classify by the language, not by the rule shape.",
         "The '(' ')' around expr are never nested inside one another, because expr cannot contain a WHILE."
@@ -5153,6 +5155,7 @@
           "reason": "s1 is final, so the single symbol a is accepted."
         }
       ],
+      "shortcut": "R begins and ends with a free part. In an NFA drawn from it, the start state and the accepting state both loop on a and b. Only A has both loops.\n\n- **Works when:** the options are NFAs that follow the expression piece by piece.\n- **Fails when:** the options are DFAs. The right DFA of R in the next question of that paper has no free loop at its start, and this test would drop it.",
       "pitfalls": [
         "Overlooking a self-loop on an intermediate state, which breaks the \"two equal symbols in a row\" requirement."
       ],
@@ -5328,6 +5331,7 @@
           "reason": "s1 –b→ s3 accepts ab."
         }
       ],
+      "shortcut": "Two strings do it. `ab` has no double symbol, but B and D accept it. `abb` has one, but C returns to the start on `ab` and rejects it. A is left.\n\n- **Works when:** you choose one string that nearly belongs and one that only just belongs.\n- **Fails when:** you test only the obvious strings. C gets `aa`, `bb` and `ab` right, and you would take it for the answer.",
       "pitfalls": [
         "Resetting to the start state after a mismatch — the last symbol must be remembered."
       ],
@@ -5381,6 +5385,7 @@
           "reason": "Printed identically to C (line-wrapped); C is the intended key."
         }
       ],
+      "shortcut": "Let every star vanish and look at the shortest strings. R starts with `aa` and `bb`. A shrinks to `a`, and B shrinks to $\\varepsilon$. Neither holds a double symbol, so both are out.\n\n- **Works when:** you use it to drop options.\n- **Fails when:** you use it to accept one. $(aa+bb)(a+b)^*$ also shrinks to `aa` and `bb`, but it loses `baa`.",
       "pitfalls": [
         "Forgetting that a(ba)\\* may be followed by bb, giving the term a(ba)\\*bb."
       ],

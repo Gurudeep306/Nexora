@@ -7607,7 +7607,7 @@
         "number": 44,
         "matchesKey": true
       },
-      "shortcut": "Total strings of length ≤ 5: $2^6 - 1 = 63$. $\\lvert r \\cup s \\rvert = 11 + 10 - 2 = 19$ (11 in $r$, 10 in $s$, overlap $\\{0, 1\\}$). $63 - 19 = 44$.",
+      "shortcut": "Count by shape. r has $\\varepsilon$ and two strings for each length: 11. s has two for each length from 1, but `0` and `1` are already in r, so only 8 are new. $63 - 11 - 8 = 44$.\n\n- **Works when:** you know exactly which strings the two shapes share.\n- **Fails when:** one set lies inside the other. With $s = 0^*1^* + 1^*0^*$ all of r is shared, not only `0` and `1`, and you must subtract s alone.",
       "pitfalls": [
         "Forgetting ε (it is in $r$ via $0^*$) — gives 63 − 18 = 45.",
         "Double-subtracting the strings \"0\" and \"1\", which lie in both $r$ and $s$ — gives 42.",

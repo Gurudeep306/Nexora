@@ -957,6 +957,7 @@
           "reason": "They share every string (e.g. $\\varepsilon$), so the intersection is not empty."
         }
       ],
+      "shortcut": "Under an outer star, a side that is itself a star may drop its star. So $(a+b^*)^*$ is $(a+b)^*$ at once: $S = T$.\n\n- **Works when:** the inner star covers a whole side of the union.\n- **Fails when:** it covers only a part of a block. $(ab^*)^*$ is not $(ab)^*$: the second one loses `a`.",
       "pitfalls": [
         "Thinking $b^*$ only adds blocks of b; it also allows single $b$, so nothing is lost."
       ],

@@ -608,6 +608,7 @@
           "reason": "Exactly the loop-then-exit structure derived above."
         }
       ],
+      "shortcut": "Use $\\varepsilon$, `a` and `abbaa`. The start does not accept, but C makes $\\varepsilon$. The machine accepts `a`, which A cannot make. `abbaa` is a trip over the left, a trip over the right, and then a, and B cannot mix the two trips. D is left.\n\n- **Works when:** three options can be dropped by strings you have run on the machine.\n- **Fails when:** you trust what is left without an option list. $(ab^*b+ba^*a)^*(a+b)$ passes all three tests, but it loses `ab`.",
       "pitfalls": [
         "Forgetting that the start state is non-final — expressions ending in $(a^*+b^*)$ accept $\\varepsilon$."
       ],

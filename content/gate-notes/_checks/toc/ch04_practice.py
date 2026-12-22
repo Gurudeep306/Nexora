@@ -4,7 +4,7 @@ import re
 import sys
 
 sys.path.insert(0, os.path.dirname(__file__))
-from _lib04 import accepts, equal, grammar_words, left_linear_nfa, min_dfa, right_linear_nfa, thompson, parse, to_nfa, words
+from _lib04 import accepts, equal, grammar_words, language, left_linear_nfa, min_dfa, right_linear_nfa, thompson, parse, to_nfa, words
 from toclib import practice
 
 B, AB = "01", "ab"
@@ -66,6 +66,7 @@ got["01-q07"] = f[6]
 
 got["01-q08"] = one([l for l, e in options("01-q08").items() if equal(e.replace("\\varnothing", "∅"), "a*", AB)])
 assert equal("∅*(ε+a)*+∅b", "a*", AB)
+got["01-q10"] = len(language("a*b*", AB, 4) & language("b*a*", AB, 4))
 got["01-q09"] = sum("11" not in w for w in words(B, 7, 7))
 assert sum("11" not in w for w in words(B, 8, 8)) == 55 and rule("(0+10)*(ε+1)", lambda w: "11" not in w, B)
 assert [sum(accepts(to_nfa("(0+10)*"), w) for w in words(B, n, n)) for n in (6, 7)] == [13, 21]

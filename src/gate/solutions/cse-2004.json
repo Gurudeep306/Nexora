@@ -5991,6 +5991,7 @@
           "reason": "$b \\in L(G)$ has $N_b = 1$."
         }
       ],
+      "shortcut": "b never changes the variable, and a moves S, A, B in a ring of three. So only the number of a's counts, modulo 3. S stops with a b, and B stops with the third a, so the remainder is 0: C.\n\n- **Works when:** one symbol loops at every variable and the other walks the ring.\n- **Fails when:** you forget to look where it stops. With $A \\to \\varepsilon$ as the only stop, the same ring means remainder 1.",
       "verification": "Derived $b$, $aaa$, $abaa$ (3 a’s); $a$, $ab$ cannot terminate."
     },
     "cse-2004-cs-89": {

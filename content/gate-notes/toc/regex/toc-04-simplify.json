@@ -4,7 +4,7 @@
   "expr": "(a+∅b)*(ε+a*)",
   "more": [
     "∅*+aa*",
-    "(a*b*)*a",
+    "(a*b*)*(a+∅b)",
     "(a+aa+b*)*"
   ],
   "hint": "Each line makes exactly the same strings as the line above it."

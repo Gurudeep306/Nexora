@@ -359,6 +359,34 @@
     "source": "nexora"
   },
   {
+    "id": "nx-toc-04-01-q10",
+    "type": "NAT",
+    "marks": 1,
+    "text": "How many strings over $\\{a,b\\}$ of length at most 4 are made by both $a^*b^*$ and $b^*a^*$?",
+    "answer": 9,
+    "solution": [
+      "$a^*b^*$ puts every a in front, and $b^*a^*$ puts every b in front.",
+      "A string with both symbols cannot do both. So the common strings use one symbol only, or none.",
+      "$\\varepsilon$, four strings of a's and four strings of b's: $1 + 4 + 4 = 9$."
+    ],
+    "concept": "The overlap of two ordered stars is the empty string and the strings of one symbol.",
+    "common_wrong": [
+      {
+        "answer": 8,
+        "why": "$\\varepsilon$ is made by both too."
+      },
+      {
+        "answer": 10,
+        "why": "$\\varepsilon$ was counted twice, once for each symbol."
+      }
+    ],
+    "blocks": [
+      "fig-count",
+      "ex-count"
+    ],
+    "source": "nexora"
+  },
+  {
     "id": "nx-toc-04-02-q01",
     "type": "NAT",
     "marks": 1,

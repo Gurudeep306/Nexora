@@ -2345,6 +2345,7 @@
           "reason": "After the leading 0s, only the blocks $1$ and $10$, so $00$ never follows a 1."
         }
       ],
+      "shortcut": "Three strings are enough: `100` must be out, $\\varepsilon$ and `1` must be in. A makes `100`. B cannot make $\\varepsilon$. C cannot make `1`. D is left.\n\n- **Works when:** exactly one option is right, so that dropping three is a proof.\n- **Fails when:** you trust an expression because it passes. $0^*1^*$ passes all three tests and still loses `101`.",
       "pitfalls": [
         "Checking only that an option avoids $100$ — it must also generate every valid string."
       ],

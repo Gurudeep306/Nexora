@@ -1282,6 +1282,7 @@
           "reason": "$ab \\in a^*b^*$ but $ab \\notin a^* + b^*$."
         }
       ],
+      "shortcut": "Put r = a and s = b, and try `ab` and `ba`. $r^*+s^*$ makes neither, so C and D fail. The outer star in B gives both orders, and A is a star of a star.\n\n- **Works when:** r and s are replaced by two **different** symbols.\n- **Fails when:** you choose r = s = a. Then D says $a^*a^* = a^*+a^*$, which is true, and you would tick a false identity.",
       "pitfalls": [
         "Taking (b) literally: $r^*s^* \\ne (r+s)^*$ because $ba$ is missing."
       ],

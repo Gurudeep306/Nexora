@@ -1341,6 +1341,7 @@
           "reason": "Forces the string to start with $00$/$11$ and end with $11$/$00$; misses $10011$."
         }
       ],
+      "shortcut": "Use one string with something before, between and behind: `1001011`. A needs `0011` or `1100` in one piece, and D must begin with one of the pairs, so both are out. C makes `00` alone. B is left.\n\n- **Works when:** the two words cannot share a symbol, as with `00` and `11`.\n- **Fails when:** they can. “Contains `01` and `10`” holds for `010`, but the two-case pattern of B would lose it.",
       "verification": "001011 has both pairs: B accepts (00 · 10 · 11), A rejects (no 0011/1100 block)."
     },
     "cse-2016-1-cs-19": {

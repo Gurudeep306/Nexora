@@ -1175,6 +1175,7 @@
           "reason": "Even block · 1 · 0*: the official answer."
         }
       ],
+      "shortcut": "Look at the end. Behind the last 1 only 0s may stand, so the expression should end in $10^*$. That leaves A and D. A has free parts, which can hide more 1s: it makes `1111`. So D.\n\n- **Works when:** you count 1s and want to drop options.\n- **Fails when:** you read it as a proof. D ends correctly and still cannot make `01`, as printed. An exact answer is $0^*1(0^*10^*1)^*0^*$.",
       "pitfalls": [
         "Strictly, (D) misses strings like $01$ or $001$ (zeros before the only 1 cannot come from the empty star). A fully correct expression is $0^*(10^*10^*)^*10^*$ or $0^*1(0+10^*1)^*$. Of the given options, D is the one GATE accepted."
       ],

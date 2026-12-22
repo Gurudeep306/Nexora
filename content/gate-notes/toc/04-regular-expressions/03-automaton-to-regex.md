@@ -56,6 +56,14 @@ $(10^*1)^*10^*0$
 :::
 ::::
 
+:::trick{#trick-two-states title="One formula for two states" depth="quick"}
+Start A has loop r and goes to B on s. B has loop t and goes back on u. If B accepts: $(r+st^*u)^*st^*$. If A accepts: $(r+st^*u)^*$.
+
+- **Works when:** two states are left and one accepts.
+- **Fails when:** both accept. Then the answer is $(r+st^*u)^*(\varepsilon+st^*)$.
+- **Example:** an odd number of 1s: $(0+10^*1)^*10^*$.
+:::
+
 :::pyq{id="cse-2024-2-cs-31" view="row" title="Five states and ε-arrows" tests="fig-remove" depth="quick"}
 :::
 :::pyq{id="cse-2024-2-cs-12" view="row" title="One loop inside another" tests="ex-remove" depth="quick"}
@@ -102,6 +110,14 @@ $b^*(a+ab)^*$. Test: `ab`, `bba` and `aba` are in, `abb` is out.
 :::
 ::::
 
+:::trick{#trick-short-runs title="Forbid a run of one symbol" depth="quick"}
+If k a's in a row are forbidden, let each b close a run of at most $k-1$ a's. Put a last run without a b at the end.
+
+- **Works when:** the forbidden word is one symbol repeated.
+- **Fails when:** the word is mixed. “No `ab`” is not about runs: the answer is $b^*a^*$, and `aa` is allowed.
+- **Example:** no `aaa`: $(b+ab+aab)^*(\varepsilon+a+aa)$.
+:::
+
 :::practice{id="nx-toc-04-03-q06" view="row" title="No aa and no bb" depth="quick"}
 :::
 
@@ -136,6 +152,14 @@ $X = aX + ba^*$, so $P = a$ and $Q = ba^*$.
 $X = a^*ba^*$: exactly one b.
 :::
 ::::
+
+:::trick{#trick-put-in title="Put the option into the equation" depth="quick"}
+For $X = PX+Q$, a right option contains the strings of Q. Put a string of P in front of one of its strings, and it must still be inside.
+
+- **Works when:** you use it to drop options.
+- **Fails when:** the option is too large. For $X = aX+b$, $(a+b)^*$ passes both tests, but the answer is $a^*b$.
+- **Example:** for $X = 0X+11$ drop $0^*1$: it does not make `11`.
+:::
 
 :::proof{#proof-arden of="Arden's rule" depth="deep"}
 $P^*Q$ is a solution, because $P(P^*Q) + Q = (PP^*+\varepsilon)Q = P^*Q$. Now let $X$ be any solution
@@ -174,6 +198,22 @@ Can $(0 + 1(01^*0)^*1)^*$ make 9 and 21, which are divisible by 3?
 Yes. To reject an option, find one multiple of 3 that it cannot make, or one other number that it makes.
 :::
 ::::
+
+:::trick{#trick-last-bits title="Powers of 2: only the last bits count" depth="quick"}
+A binary number is divisible by $2^k$ when its last k bits are 0. No remainder machine is needed.
+
+- **Works when:** the divisor is 2, 4, 8, and so on.
+- **Fails when:** it is not a power of 2. `110` is divisible by 6 and `10` is not, but both end in `10`.
+- **Example:** divisible by 8: $(0+1)^*000+00+0$.
+:::
+
+:::trick{#trick-odd-even title="Divisible by 3 without dividing" depth="quick"}
+Count the 1s at the odd places and at the even places. The number is divisible by 3 when the two counts differ by 0, 3, 6, and so on.
+
+- **Works when:** the number is binary and the divisor is 3.
+- **Fails when:** the divisor changes. 5 is `101` with counts 2 and 0, and 2 is not divisible by 5.
+- **Example:** `10101` has counts 3 and 0, so it is divisible: 21.
+:::
 
 :::pyq{id="cse-2021-2-cs-47" view="row" title="Which ones are divisible by 3?" tests="fig-divisible,ex-divisible" depth="quick"}
 :::

@@ -1981,7 +1981,7 @@
           "reason": "Too small: after the first $1$ every block must begin with $11$, so $10$ and $100$ (both accepted by $\\mathcal{A}$) are missing. It is a subset of $1(0+11)^*$, not equal to it."
         }
       ],
-      "shortcut": "Ignore the dead state $r$, note the entry symbol $1$ into $p$, and list the loops at $p$: $0$ and $11$. Answer $1(0+11)^*$. If unsure, test $10$: only (C) contains it.",
+      "shortcut": "Cross out the dead state r. The machine enters p on 1, and at p there are only two round trips: 0, and `11` through q. So $1(0+11)^*$.\n\n- **Works when:** every trip comes back to the only accepting state.\n- **Fails when:** a state on the trip accepts too. If q accepted, `11` would be in the language, and $1(0+11)^*$ loses it. You would add $(\\varepsilon+1)$ at the end.",
       "pitfalls": [
         "Forgetting that $q \\xrightarrow{0} r$ is fatal and writing something like $1(0+1)^*$ — after a single $1$ from $p$, the next symbol **must** be $1$.",
         "Picking (A) or (D) because they contain $0$ and $11$ — they fix the order of $0$s relative to $11$, while the DFA lets them interleave freely.",
@@ -3036,7 +3036,7 @@
           "reason": "Accepts letter (letter digit)$^*$ only — rejects \"ab\" and \"a1\"."
         }
       ],
-      "shortcut": "Probe with \"1\" and \"a1b\": \"1\" kills (A); \"a1b\" kills (B) and (D). Only (C) is left.",
+      "shortcut": "Probe with a digit alone and with letter, digit, letter. A accepts the digit alone. B and D cannot read a letter after a letter and a digit. Only C is left.\n\n- **Works when:** names may mix letters and digits in any order after the first letter.\n- **Fails when:** the digits must come last, as in $\\text{letter}\\,\\text{letter}^*\\text{digit}^*$. Then letter, digit, letter must be **rejected**, and the probe would drop the right machine.",
       "pitfalls": [
         "Reading (B) as (letter $\\mid$ digit)$^*$: two separate loops give letter$^*$ $\\cup$ digit$^*$, not their interleaving.",
         "Forgetting that an $\\epsilon$-edge into a final state makes the source's $\\epsilon$-closure accepting — that is why (A) accepts $\\epsilon$."

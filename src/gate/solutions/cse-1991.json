@@ -1924,6 +1924,7 @@
           "reason": "(A) and (C) are correct."
         }
       ],
+      "shortcut": "One string for each direction. `1` is in r but not in s. `0` is in t but not in s. So B and D are out. Every string of s starts with 1 and has the shape $1^*0$: A and C.\n\n- **Works when:** you want to show that one set is **not** inside another.\n- **Fails when:** the test string is in both sets. With $11^*0^*$ in place of s, `1` is in both, but r is still not inside it: take `101`.",
       "verification": "Witnesses 11 and 0 refute B and D."
     },
     "cse-1991-a-3-xiv": {

@@ -63,6 +63,14 @@ All strings that contain a 1 and end with 0.
 :::
 ::::
 
+:::trick{#trick-shortest title="Shortest string first" depth="quick"}
+Let every star run zero times. The string that is left must fit the sentence. If it does not, drop the sentence.
+
+- **Works when:** the sentences differ on short strings.
+- **Fails when:** two sentences agree there. `00` fits “exactly two 0s” and “at least two 0s”. Then a longer string, `000`, decides.
+- **Example:** $(0+1)^*1(0+1)^*0$ leaves `10`, so “at least two 1s” is wrong at once.
+:::
+
 :::pyq{id="cse-2009-cs-15" view="row" title="Two fixed 0s" tests="ex-read,fig-read" depth="quick"}
 :::
 :::pyq{id="it-2008-it-5" view="row" title="Exactly two 1s" tests="ex-read" depth="quick"}
@@ -103,12 +111,26 @@ $(b+abb)^*$. It makes $\varepsilon$, `b` and `abb`, and it cannot make `ab`.
 :::
 ::::
 
+:::trick{#trick-glue title="Glue the demand to its symbol" depth="quick"}
+If every a needs something beside it, make one block of both. Then star the union of that block and the free symbols.
+
+- **Works when:** every a has the same demand, and it is met on one side.
+- **Fails when:** the last a is excused. For “no two a's together”, $(b+ab)^*$ loses `a`. Add $(\varepsilon+a)$ at the end.
+- **Example:** every 1 has a 0 directly before it: $(0+01)^*$.
+:::
+
+:::trick{#trick-how-many title="Exactly, at least, at most" depth="quick"}
+Start from “exactly two a's”: $b^*ab^*ab^*$. For “at least”, make the gaps $(a+b)^*$. For “at most”, write each a as $(\varepsilon+a)$.
+
+- **Works when:** the condition counts one symbol up to a fixed number.
+- **Fails when:** it asks for a remainder. An even number of a's needs a star over pairs: $(b+ab^*a)^*$.
+- **Example:** at most one a is $b^*(\varepsilon+a)b^*$.
+:::
+
 :::table{#patterns title="Patterns to know on sight" depth="quick"}
 | Strings over $\{0,1\}$ that… | Expression |
 |:--|:--|
-| start with 01 | $01(0+1)^*$ |
 | end with 01 | $(0+1)^*01$ |
-| contain 01 | $(0+1)^*01(0+1)^*$ |
 | do not contain 01 | $1^*0^*$ |
 | have no two 1s together | $(0+10)^*(\varepsilon+1)$ |
 | have exactly two 1s | $0^*10^*10^*$ |
@@ -170,6 +192,14 @@ $a^*a$, which is one or more a's.
 :::
 ::::
 
+:::trick{#trick-swallow title="Drop what the others can build" depth="quick"}
+Under a star, remove every piece of the union that the other pieces can build together.
+
+- **Works when:** the star covers the whole union.
+- **Fails when:** you remove a short piece because a longer one contains it. $(a+ab)^*$ is not $(ab)^*$, which loses `a`.
+- **Example:** $(0+1+01+110)^* = (0+1)^*$.
+:::
+
 :::practice{id="nx-toc-04-01-q08" view="row" title="What is left of it?" depth="quick"}
 :::
 
@@ -204,6 +234,22 @@ Left: `ab`, then `a`. Right: after `ab` only more `ab` may follow, so no.
 Different. $a^*(ab)^*$ is a proper subset, with witness `aba`.
 :::
 ::::
+
+:::trick{#trick-singles title="One big star: test single symbols" depth="quick"}
+If the whole expression is a star, ask only whether it makes each symbol alone. If it does, it makes every string.
+
+- **Works when:** the star covers the whole expression.
+- **Fails when:** it does not. $a^*b^*$ makes `a` and `b`, but not `ba`.
+- **Example:** $(a^*+ba^*)^*$ makes `a` and `b`, so it is $(a+b)^*$.
+:::
+
+:::trick{#trick-backwards title="Write the order backwards" depth="quick"}
+One side fixes an order of blocks, the other is free. Put the blocks in the opposite order, and you have a witness.
+
+- **Works when:** the fixed order cannot make that string in another way.
+- **Fails when:** a star in the middle makes it. $a^*(ba)^*b^*$ does make `ba`. Its witness is `baa`.
+- **Example:** $(0+11)^*$ against $0^*(11)^*$: take `110`.
+:::
 
 :::pyq{id="it-2007-cs-73" view="row" title="Another way to write R" tests="fig-same" depth="quick"}
 :::
@@ -255,6 +301,14 @@ Length 3, for example `baa`.
 :::
 ::::
 
+:::trick{#trick-runs title="Count the runs" depth="quick"}
+With k stars over single symbols that take turns, the first gap has length k. It alternates and begins with the symbol of the second star.
+
+- **Works when:** each star covers one symbol, and neighbours differ.
+- **Fails when:** a star covers a block. $a^*(ba)^*b^*$ makes every alternating string, and its first gap is `baa`.
+- **Example:** $a^*b^*a^*$ has three stars. It first misses `bab`.
+:::
+
 :::pyq{id="cse-2014-3-cs-15" view="row" title="Length of the shortest gap" tests="fig-miss,ex-miss" depth="quick"}
 :::
 :::pyq{id="cse-1998-a-12" view="row" title="Where does 1101 not fit?" tests="fig-miss" depth="quick"}
@@ -294,11 +348,21 @@ $4 + 4 - 1 = 7$.
 :::
 ::::
 
+:::trick{#trick-per-length title="Know the count per length" depth="quick"}
+For length n: one star and fixed symbols give 1 string, $a^*b^*$ gives $n+1$, and $(a+b)^*$ gives $2^n$.
+
+- **Works when:** each string can be made in only one way.
+- **Fails when:** both stars hold the same symbol. $a^*a^*$ has 1 string of each length, not $n+1$.
+- **Example:** $a^*b^*$ up to length 3 makes $1+2+3+4 = 10$ strings.
+:::
+
 :::pyq{id="cse-2024-1-cs-51" view="row" title="In neither r nor s" tests="fig-count,ex-count" depth="quick"}
 :::
 :::pyq{id="cse-2024-2-cs-52" view="row" title="Length 4 or less" tests="ex-count,ex-read" depth="quick"}
 :::
 :::practice{id="nx-toc-04-01-q06" view="row" title="What a three-part star misses" depth="quick"}
+:::
+:::practice{id="nx-toc-04-01-q10" view="row" title="In both expressions" depth="quick"}
 :::
 
 ## Count strings of one length
@@ -328,6 +392,14 @@ $f(3) = 1$, $f(4) = 1$, $f(5) = 2$, $f(6) = 2$
 $f(7) = f(5) + f(4) = 3$.
 :::
 ::::
+
+:::trick{#trick-same-length title="Blocks of one size: use a power" depth="quick"}
+If all m blocks have length k, a string of length n has $n/k$ blocks. So there are $m^{n/k}$ strings, or none if k does not divide n.
+
+- **Works when:** the blocks are different and equally long.
+- **Fails when:** their lengths differ. $(a+ab)^*$ makes 5 strings of length 4. Look back from the last block instead.
+- **Example:** $(aa+ab+ba)^*$ makes $3^3 = 27$ strings of length 6, and none of length 7.
+:::
 
 :::practice{id="nx-toc-04-01-q07" view="row" title="Blocks of length 1 and 2" depth="quick"}
 :::

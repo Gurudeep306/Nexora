@@ -131,6 +131,62 @@ test("a grammar, its machine and its derivations agree; the ring is the smallest
   for (const bad of ["", "S", "S -> AB", "S -> aSb", "S -> aS\nS -> Sb", "S -> aT"]) assert.throws(() => G.readGrammar(bad), /\w/);
 });
 
+test("shortening keeps the language at every step and never makes it longer", async () => {
+  const { shorten } = await load("regex/simplify.ts");
+  const { shortenFrames } = await load("regex/frames.ts");
+  const R = await load("regex/regex.ts");
+  for (const e of [...EXPRESSIONS, "∅*", "∅b+a", "(ε+a)*(a+∅b)", "((a*)*+b)*", "ε+aa*", "ε+a⁺", "(a⁺)*", "(a+a)b", "(a+aa+b)*", "a*a*b"]) {
+    const steps = shorten(R.parse(e));
+    let before = e;
+    for (const s of steps) {
+      const now = R.print(s.re);
+      assert.ok(now.length <= before.length && now !== before, `${before} becomes ${now}`);
+      for (const w of R.words(["a", "b"], 6)) assert.equal(R.matches(s.re, w), native(e).test(w), `${e}, ${s.rule}, on "${w}"`);
+      before = now;
+    }
+    assert.equal(shortenFrames(R.parse(e)).length, steps.length + 1);
+  }
+});
+
+test("the DFA built from what may still come is right and the smallest", async () => {
+  const { direct, after } = await load("regex/direct.ts");
+  const { directFrames } = await load("regex/frames.ts");
+  const R = await load("regex/regex.ts");
+  const { accepts, minimalSize } = await load("automata/machine.ts");
+  const ab = ["a", "b"];
+  let seen = 0;
+  for (const e of [...EXPRESSIONS, "(a+b)*ab", "(ab+ba)*", "b*a(a+b)", "(a+b)*aba"]) {
+    const re = R.parse(e);
+    for (const c of ab) for (const w of R.words(ab, 4)) assert.equal(R.matches(R.renumber(after(re, c)), w), native(e).test(c + w), `${e} after ${c}, on "${w}"`);
+    const size = minimalSize(R.dfaOf(re, ab));
+    if (size > 6) { assert.throws(() => direct(re, ab), /too many to draw/); continue; }
+    const { machine, futures } = direct(re, ab);
+    assert.equal(futures.length, size, e);
+    for (const w of R.words(ab, 6)) assert.equal(accepts(machine, w), native(e).test(w), `${e} on "${w}"`);
+    assert.match(directFrames(re, ab).frames.at(-1).result, new RegExp(`^${size} state`));
+    seen++;
+  }
+  assert.ok(seen > 15);
+});
+
+test("counting by the last block is right, and says so when a string is cut in two ways", async () => {
+  const { blockFrames, blockTable } = await load("regex/frames.ts");
+  const R = await load("regex/regex.ts");
+  const blocks = [...R.words(["0", "1"], 3, 1)];
+  for (const a of blocks) for (const b of blocks) {
+    if (a === b) continue;
+    const { ways, strings } = blockTable([a, b], 7);
+    const re = new RegExp(`^(?:${a}|${b})*$`);
+    const count = Array(8).fill(0);
+    for (const w of R.words(["0", "1"], 7)) if (re.test(w)) count[w.length]++;
+    assert.deepEqual(strings.map((l) => l.length), count, `${a} ${b}`);
+    const wrong = ways.findIndex((n, i) => n !== count[i]);
+    const frames = blockFrames([a, b], 7);
+    if (wrong < 0) assert.match(frames.at(-1).result, new RegExp(`length 7 has ${count[7]} `), `${a} ${b}`);
+    else assert.equal(frames.at(-1).title, `Length ${wrong}: careful`, `${a} ${b}`);
+  }
+});
+
 test("the 'owed' rules are named rightly and every authored figure is sound", async () => {
   const { regexSpecProblems, storiesOf } = await load("regex/spec.ts");
   for (const [file, s] of specs) {
@@ -165,6 +221,8 @@ test("every picture is clean on a phone and on a wide screen", async () => {
     for (const g of s.grammars ?? (s.answer === "grammar" ? [{ rules: s.target }] : [])) look(`${file} ${g.rules}`, G.grammarMachine(G.readGrammar(g.rules), lettersOf(g.rules), S.placeGrammar(g.rules)).machine);
   }
   for (const e of ["(a+b)*a", "a*b*", "(ab+a)*", "a(a+b)*b", "(a*+b)*", "a*+b*", "ab+ba", "(a+b)(a+b)"]) look(`Thompson ${e}`, thompson(R.parse(e), ["a", "b"]).machine);
+  const { direct } = await load("regex/direct.ts");
+  for (const e of [...specs.filter(([, s]) => s.kind === "direct").flatMap(([, s]) => [s.expr, ...s.more]), "(a+b)*aba", "b*a(a+b)", "ab(a+b)*", "a(a+b)*b", "(b+ab*a)*"]) look(`direct ${e}`, direct(R.parse(e), ["a", "b"]).machine);
   for (let k = 1; k <= 5; k++) for (let r = 0; r <= 5; r++) look(`ring ${k} ${r}`, S.ringFrames(k, r).machine);
   assert.deepEqual(bad, []);
 });

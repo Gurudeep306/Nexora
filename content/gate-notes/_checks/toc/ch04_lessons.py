@@ -38,9 +38,7 @@ assert rule(SPEC["try-different-ends"]["target"], lambda w: w and w[0] != w[-1],
 LESSON = (pathlib.Path(__file__).parents[2] / "toc" / "04-regular-expressions" / "01-regex.md").read_text()
 row = lambda says: LESSON.split(f"| {says} | $")[1].split("$")[0].replace("^*", "*").replace("\\varepsilon", "ε")
 for says, test in {
-    "start with 01": lambda w: w.startswith("01"),
     "end with 01": lambda w: w.endswith("01"),
-    "contain 01": lambda w: "01" in w,
     "do not contain 01": lambda w: "01" not in w,
     "have no two 1s together": lambda w: "11" not in w,
     "have exactly two 1s": lambda w: w.count("1") == 2,

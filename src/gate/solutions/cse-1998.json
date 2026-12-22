@@ -460,7 +460,7 @@
           "reason": "Mutual inclusion proves equality."
         }
       ],
-      "shortcut": "$(r^*s^*)^*=(r+s)^*$ for any $r,s$; here $r=01,\\ s=1$.",
+      "shortcut": "Both sides are one big star, so compare only the blocks. A has the blocks `01` and 1. B makes `01` and 1, and every round of B is built from `01` and 1. The blocks are the same, so $A = B$.\n\n- **Works when:** both expressions are a star as a whole.\n- **Fails when:** the outer star is missing. $(01)^*1^*$ makes both blocks, but it loses `101`.",
       "pitfalls": [
         "Thinking the extra nesting in $B$ restricts the order of blocks; the outer star removes any ordering constraint."
       ],
@@ -616,6 +616,7 @@
           "reason": "As printed, every non-empty string here ends in 0, so 1101 is not generated either; the question has two correct options."
         }
       ],
+      "shortcut": "Take the first two symbols, `11`. In C only the last bracket can make them, and behind it nothing but `00` and `11` may follow. The string goes on with `01`, so C fails.\n\n- **Works when:** the starred parts stand in a fixed order, one behind the other.\n- **Fails when:** one more star covers them all. $((10)^*(01)^*(00+11)^*)^*$ starts again after `11` and makes `1101`.",
       "pitfalls": [
         "Forgetting that the order of the factors in (c) is fixed: $(01)^*$ cannot appear after $(00+11)^*$."
       ],
@@ -3105,6 +3106,7 @@
         "value": "$1^* + 1^k1^*\\,01^k\\,(01^k)^*$",
         "matchesKey": true
       },
+      "shortcut": "Make $01^k$ one block, so every 0 carries its 1s along. Only the front is loose: some 1s and then at least k. The answer is $1^* + 1^*1^k\\,01^k(01^k)^*$, with $1^*$ for strings without a 0.\n\n- **Works when:** exactly k 1s follow each 0. They also serve as the 1s before the next 0.\n- **Fails when:** “exactly” becomes “at least” behind the 0. The block is then $01^k1^*$. With $01^k$ you would lose `1011` for k = 1.",
       "pitfalls": [
         "Allowing $1^*$ after the last $01^k$, which would let a 0 be followed by more than $k$ ones."
       ],
@@ -4639,6 +4641,7 @@
         "value": "$L(L+D+\\epsilon)^5$ where L = letter, D = digit",
         "matchesKey": true
       },
+      "shortcut": "“Up to six” means five optional places after the first letter. Write one place as $(L+D+\\varepsilon)$ and repeat it five times, instead of adding six cases.\n\n- **Works when:** every optional place allows the same symbols.\n- **Fails when:** a later place depends on an earlier one. For a letter, then maybe a digit with maybe a letter behind it, $L(D+\\varepsilon)(L+\\varepsilon)$ is wrong: it also makes `LL`.",
       "pitfalls": [
         "Writing L(L+D)* — that allows identifiers longer than six characters."
       ],
