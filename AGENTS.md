@@ -770,7 +770,11 @@ the model farm.
   lessons. The blueprint, defaults and phases are in `docs/voice/BLUEPRINT.md`,
   with the research in `docs/voice/research/`. Training data must not come
   from closed models' outputs (their terms forbid it).
-- **Programming languages course (being written):** `/learn/languages`, one
+- **Programming languages course (being rebuilt; plan 2026-12-22):** the plan is
+  `docs/languages/PLAN.md` (one shared path without OOP, then library, OOP and
+  language-only tracks per language, animation first, little text) and
+  `docs/languages/PARTS.md` splits it, one part per thread; take a part from
+  there, not the next old topic. What is live today: `/learn/languages`, one
   course for C, C++, Java, Python, JavaScript, Go and Rust (spec
   `docs/languages/README.md`, order and status `docs/languages/CURRICULUM.md`,
   41 topics in `curriculum.ts`). Every lab is compiled, run and compared byte
