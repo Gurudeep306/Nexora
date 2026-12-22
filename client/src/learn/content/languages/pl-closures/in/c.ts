@@ -1,0 +1,596 @@
+import { prog } from '../../prog'
+import type { LangPack } from '../../pack'
+
+const pack: LangPack = {
+  lang: 'c',
+  animations: {
+    'pl-fn-value': prog`
+int twice(int (*f)(int), int x) { // @call
+    int once = f(x);             // @run1
+    return f(once);              // @run2
+}
+// in main
+int y = twice(add_step, x);      // @start
+printf("%d\n", y);               // @done`,
+    'pl-fn-lambda': prog`
+int is_odd(int k) { return k % 2 != 0; }
+
+for (int i = 0; i < n; i++)
+    if (test(xs[i])) count++;    // @test
+
+// in main
+int n_odd = count_if(xs, n, is_odd); // @start
+printf("%d\n", n_odd);           // @done`,
+    'pl-fn-closure': prog`
+struct counter { int count; };
+struct counter make_counter(int start) {
+    struct counter c = {start};  // @make
+    return c;                    // @back
+}
+int next(struct counter *c) { return ++c->count; }
+// in main
+next(&a);                        // @call1
+next(&a);                        // @call2
+struct counter b = make_counter(start); // @second
+next(&b);                        // @call3,done`,
+    'pl-fn-binding': prog`
+struct note { int n; };
+int show(struct note s) { return s.n; } // @call
+// in main
+int n = first;                   // @start
+struct note s = {n};             // @make
+n = later;                       // @change
+printf("%d\n", show(s));         // @done`,
+    'pl-fn-pipeline': prog`
+int total = 0;                   // @start
+for (int i = 0; i < n; i++) {
+    if (xs[i] % 2 != 0) continue; // @filter
+    int square = xs[i] * xs[i];  // @map
+    total += square;             // @reduce
+}
+printf("%d\n", total);           // @done`,
+  },
+  syntax: {
+    values: [
+      'int twice(',
+      ['int (*f)(int)', 'a function that takes and gives an int'],
+      ', int x) {\n    return ',
+      ['f(f(x))', 'brackets: now it is called'],
+      ';\n}\n\ntwice(',
+      ['add_three', 'no brackets: the function itself'],
+      ', 4);',
+    ],
+    lambdas: [
+      'int ',
+      ['is_odd', 'C always wants a name'],
+      '(',
+      ['int k', 'what it gets'],
+      ') { return ',
+      ['k % 2 != 0', 'what it hands back'],
+      '; }\n\ncount_if(xs, n, ',
+      ['is_odd', 'handed over by that name'],
+      ');',
+    ],
+    capture: [
+      'struct counter { ',
+      ['int count;', 'what travels along'],
+      ' };\n\nint next(',
+      ['struct counter *c', 'the way to one counter'],
+      ') {\n    return ',
+      ['++c->count', 'changes the count in it'],
+      ';\n}',
+    ],
+    binding: [
+      'struct note a = ',
+      ['{n}', 'a copy of the number, now'],
+      ';\nint *b = ',
+      ['&n', 'the way to n itself'],
+      ';',
+    ],
+    higher: [
+      'for (int i = 0; i < n; i++)\n    if (',
+      ['xs[i] % 2 == 0', 'filter: who may pass'],
+      ')\n        ',
+      ['total +=', 'reduce: many become one'],
+      ' ',
+      ['xs[i] * xs[i]', 'map: what each one becomes'],
+      ';',
+    ],
+  },
+  bridge: {
+    values: {
+      code: prog`
+int twice(int (*f)(int), int x) {
+    return f(f(x));
+}
+
+twice(add_three, 4);`,
+      rows: {
+        type: { code: 'int (*f)(int)', look: 'int (*f)(int)' },
+        hand: { code: 'twice(add_three, 4)', look: 'add_three' },
+        run: { code: 'f(x)', look: 'f(x)' },
+      },
+    },
+    lambdas: {
+      code: prog`
+int is_odd(int k) {
+    return k % 2 != 0;
+}
+
+count_if(xs, n, is_odd);`,
+      rows: {
+        short: { none: true, instead: 'Write a named function above, and hand over the name.' },
+        long: { none: true, instead: 'The same: a named function.' },
+      },
+    },
+    capture: {
+      code: prog`
+struct counter { int count; };
+
+int next(struct counter *c) {
+    return ++c->count;
+}`,
+      rows: {
+        carry: { none: true, instead: 'Put the variables in a struct and hand it over with every call.' },
+        change: { code: '++c->count', look: 'c->count' },
+      },
+    },
+    binding: {
+      code: prog`
+struct note s = {n};
+n = 20;
+printf("%d\n", show(s));`,
+      rows: {
+        what: { code: 'struct note s = {n};', look: '{n}', means: 'copies', note: 'The number from before.' },
+        other: { code: 'struct note { int *n; };', look: 'int *n', note: 'Hold a pointer instead.' },
+      },
+    },
+    higher: {
+      code: prog`
+int total = 0;
+for (int i = 0; i < n; i++) {
+    if (xs[i] % 2 == 0) {
+        total += xs[i] * xs[i];
+    }
+}`,
+      rows: {
+        keep: { none: true, instead: 'An if in the loop.' },
+        turn: { none: true, instead: 'Work it out in the loop.' },
+        fold: { code: 'total += …', look: 'total +=' },
+      },
+    },
+  },
+  labs: {
+    values: {
+      code: prog`
+#include <stdio.h>
+
+int doubled(int n) { return n * 2; }
+int squared(int n) { return n * n; }
+
+int main(void) {
+    int (*todo[])(int) = {doubled, squared};
+    for (int i = 0; i < 2; i++) {
+        printf("%d\n", todo[i](5));
+    }
+    return 0;
+}
+`,
+      out: '10\n25\n',
+    },
+    lambdas: {
+      code: prog`
+#include <stdio.h>
+#include <stdlib.h>
+#include <string.h>
+
+int by_length(const void *a, const void *b) {
+    const char *s = *(const char *const *)a;
+    const char *t = *(const char *const *)b;
+    return (int)strlen(s) - (int)strlen(t);
+}
+
+int main(void) {
+    const char *words[] = {"pear", "fig", "banana"};
+    qsort(words, 3, sizeof words[0], by_length);
+    printf("%s %s %s\n", words[0], words[1], words[2]);
+    return 0;
+}
+`,
+      out: 'fig pear banana\n',
+    },
+    capture: {
+      code: prog`
+#include <stdio.h>
+
+struct counter { int count; };
+
+int next(struct counter *c) {
+    return ++c->count;
+}
+
+int main(void) {
+    struct counter a = {0}, b = {0};
+    printf("%d\n", next(&a));
+    printf("%d\n", next(&a));
+    printf("%d\n", next(&b));
+    return 0;
+}
+`,
+      out: '1\n2\n1\n',
+    },
+    binding: {
+      code: prog`
+#include <stdio.h>
+
+struct note { int k; };
+
+int show(struct note s) { return s.k; }
+
+int main(void) {
+    struct note notes[3];
+    for (int k = 0; k < 3; k++) {
+        notes[k] = (struct note){k};
+    }
+    for (int i = 0; i < 3; i++) {
+        printf("%d\n", show(notes[i]));
+    }
+    return 0;
+}
+`,
+      out: '0\n1\n2\n',
+    },
+    higher: {
+      code: prog`
+#include <stdio.h>
+
+int main(void) {
+    int xs[] = {1, 2, 3, 4};
+    int total = 0;
+    for (int i = 0; i < 4; i++) {
+        if (xs[i] % 2 == 0) {
+            total += xs[i] * xs[i];
+        }
+    }
+    printf("%d\n", total);
+    return 0;
+}
+`,
+      out: '20\n',
+    },
+  },
+  breaks: {
+    values: {
+      code: prog`
+#include <stdio.h>
+
+int square(int n) { return n * n; }
+
+int main(void) {
+    int *f(int) = square;
+    printf("%d\n", f(4));
+    return 0;
+}
+`,
+      kind: 'compile',
+      shows: 'error: function \'f\' is initialized like a variable',
+      match: 'is initialized like a variable',
+      why: 'Without brackets around *f this declares a function that hands back a pointer. int (*f)(int) is a pointer to a function.',
+      fix: prog`
+#include <stdio.h>
+
+int square(int n) { return n * n; }
+
+int main(void) {
+    int (*f)(int) = square;
+    printf("%d\n", f(4));
+    return 0;
+}
+`,
+      out: '16\n',
+    },
+    lambdas: {
+      code: prog`
+#include <stdio.h>
+#include <stdlib.h>
+
+int by_size(const void *a, const void *b) {
+    return *(const int *)a - *(const int *)b;
+}
+
+int main(void) {
+    int xs[] = {3, 1, 2};
+    qsort(xs, 3, sizeof xs[0], by_size());
+    printf("%d %d %d\n", xs[0], xs[1], xs[2]);
+    return 0;
+}
+`,
+      kind: 'compile',
+      shows: 'error: too few arguments to function \'by_size\'',
+      match: 'too few arguments to function',
+      why: 'by_size() calls it here and now, without its two numbers. qsort wants the function itself.',
+      fix: prog`
+#include <stdio.h>
+#include <stdlib.h>
+
+int by_size(const void *a, const void *b) {
+    return *(const int *)a - *(const int *)b;
+}
+
+int main(void) {
+    int xs[] = {3, 1, 2};
+    qsort(xs, 3, sizeof xs[0], by_size);
+    printf("%d %d %d\n", xs[0], xs[1], xs[2]);
+    return 0;
+}
+`,
+      out: '1 2 3\n',
+    },
+    capture: {
+      code: prog`
+#include <stdio.h>
+
+struct counter { int count; };
+
+int next(struct counter c) {
+    return ++c.count;
+}
+
+int main(void) {
+    struct counter a = {0};
+    printf("%d\n", next(a));
+    printf("%d\n", next(a));
+    return 0;
+}
+`,
+      kind: 'wrong',
+      shows: '1\n1\n',
+      why: 'next got a copy of the struct and counted in the copy. Hand over its address.',
+      fix: prog`
+#include <stdio.h>
+
+struct counter { int count; };
+
+int next(struct counter *c) {
+    return ++c->count;
+}
+
+int main(void) {
+    struct counter a = {0};
+    printf("%d\n", next(&a));
+    printf("%d\n", next(&a));
+    return 0;
+}
+`,
+      out: '1\n2\n',
+    },
+    binding: {
+      code: prog`
+#include <stdio.h>
+
+int main(void) {
+    int *notes[3];
+    int k;
+    for (k = 0; k < 3; k++) {
+        notes[k] = &k;
+    }
+    for (int i = 0; i < 3; i++) {
+        printf("%d\n", *notes[i]);
+    }
+    return 0;
+}
+`,
+      kind: 'wrong',
+      shows: '3\n3\n3\n',
+      why: 'All three hold the address of one k, and at the end it is 3. Store the number.',
+      fix: prog`
+#include <stdio.h>
+
+int main(void) {
+    int notes[3];
+    int k;
+    for (k = 0; k < 3; k++) {
+        notes[k] = k;
+    }
+    for (int i = 0; i < 3; i++) {
+        printf("%d\n", notes[i]);
+    }
+    return 0;
+}
+`,
+      out: '0\n1\n2\n',
+    },
+    higher: {
+      code: prog`
+#include <stdio.h>
+
+int main(void) {
+    int xs[] = {2, 3, 4};
+    int product = 0;
+    for (int i = 0; i < 3; i++) {
+        product *= xs[i];
+    }
+    printf("%d\n", product);
+    return 0;
+}
+`,
+      kind: 'wrong',
+      shows: '0\n',
+      why: 'Anything times 0 is 0. A product starts at 1, a sum at 0.',
+      fix: prog`
+#include <stdio.h>
+
+int main(void) {
+    int xs[] = {2, 3, 4};
+    int product = 1;
+    for (int i = 0; i < 3; i++) {
+        product *= xs[i];
+    }
+    printf("%d\n", product);
+    return 0;
+}
+`,
+      out: '24\n',
+    },
+  },
+  arrange: {
+    adder: {
+      before: prog`
+#include <stdio.h>
+
+struct adder { int n; };
+`,
+      lines: [
+        'int add(struct adder a, int x) {',
+        '    return x + {{a.n|a|n}};',
+        '}',
+        'int main(void) {',
+        '    struct adder add5 = {5};',
+        '    printf("%d\\n", add(add5, 10));',
+      ],
+      after: prog`
+    return 0;
+}
+`,
+      out: '15\n',
+    },
+    pipe: {
+      before: prog`
+#include <stdio.h>
+
+int main(void) {
+    int xs[] = {1, 2, 3, 4};
+`,
+      lines: [
+        '    for (int i = 0; i < 4; i++) {',
+        '        if (xs[i] {{% 2 == 0|% 2 != 0|> 2}}) continue;',
+        '        int out = xs[i] * 10;',
+        '        printf("%d ", out);',
+        '    }',
+      ],
+      after: prog`
+    printf("\n");
+    return 0;
+}
+`,
+      out: '10 30\n',
+    },
+  },
+  makes: {
+    times: {
+      starter: prog`
+#include <stdio.h>
+
+int add_three(int n) { return n + 3; }
+
+int apply_times(int (*f)(int), int n, int x) {
+    if (n > 0) x = f(x);
+    return x;
+}
+
+int main(void) {
+    int n, x;
+    if (scanf("%d %d", &n, &x) != 2) return 1;
+    printf("%d\n", apply_times(add_three, n, x));
+    return 0;
+}
+`,
+    },
+    big: {
+      starter: prog`
+#include <stdio.h>
+
+int is_big(int k) { return k > 0; }
+
+int count_if(const int *xs, int n, int (*test)(int)) {
+    int count = 0;
+    for (int i = 0; i < n; i++) {
+        if (test(xs[i])) count++;
+    }
+    return count;
+}
+
+int main(void) {
+    int xs[100], n = 0;
+    while (n < 100 && scanf("%d", &xs[n]) == 1) n++;
+    printf("%d\n", count_if(xs, n, is_big));
+    return 0;
+}
+`,
+    },
+    running: {
+      starter: prog`
+#include <stdio.h>
+
+struct total { int sum; };
+
+int add(struct total t, int x) {
+    t.sum += x;
+    return t.sum;
+}
+
+int main(void) {
+    struct total t = {0};
+    int x;
+    while (scanf("%d", &x) == 1) {
+        printf("%d\n", add(t, x));
+    }
+    return 0;
+}
+`,
+    },
+    table: {
+      starter: prog`
+#include <stdio.h>
+
+struct times { const int *k; };
+
+int apply(struct times t, int x) { return x * *t.k; }
+
+int main(void) {
+    int x, k;
+    if (scanf("%d", &x) != 1) return 1;
+    struct times all[3];
+    for (k = 1; k <= 3; k++) all[k - 1].k = &k;
+    for (int i = 0; i < 3; i++) printf("%d\n", apply(all[i], x));
+    return 0;
+}
+`,
+    },
+    evens: {
+      starter: prog`
+#include <stdio.h>
+
+int main(void) {
+    int x, total = 0;
+    while (scanf("%d", &x) == 1) {
+        total += x * x;
+    }
+    printf("%d\n", total);
+    return 0;
+}
+`,
+    },
+  },
+  questions: {
+    'cl-val-out': { code: prog`
+int doubled(int n) { return n * 2; }
+
+int apply(int (*f)(int), int x) {
+    return f(x) + 1;
+}
+
+printf("%d\n", apply(doubled, 6));` },
+    'cl-cap-out': { code: prog`
+struct adder { int n; };
+
+int add(struct adder a, int x) { return x + a.n; }
+
+struct adder a = {7}, b = {1};
+printf("%d\n", add(a, 10) + add(b, 10));` },
+    'cl-lam-js': { answer: 2, explain: 'C has no functions without a name. You write a named one and hand that over.' },
+    'cl-bind-js': { answer: 0, explain: 'The struct holds a copy of the number from before.' },
+    'cl-hof-lazy': { answer: 1, explain: 'There is nothing lazy in C: a loop runs where it stands.' },
+  },
+}
+export default pack
