@@ -55,7 +55,7 @@ export function Sheet({ lang, path }: { lang: PlLang; path: Stage[] }) {
   const total = stages.reduce((n, s) => n + s.stops.length, 0)
   const size = sheetSize(got.stops)
   return (
-    <div className="lh-sheet" style={{ '--sheet-pt': `${size ?? 6}pt` } as CSSProperties}>
+    <div className="lh-sheet" style={{ '--sheet-pt': `${size ?? 5.5}pt` } as CSSProperties}>
       <div className="lh-sheet-bar" data-print="hide">
         <p className="lh-count">
           {got.stops.length < total ? `${got.stops.length} of ${total} stops so far.` : 'The whole path.'} Choose a line to open its lesson.
@@ -72,7 +72,7 @@ export function Sheet({ lang, path }: { lang: PlLang; path: Stage[] }) {
             </h2>
             <ul className="lh-sheet-rows">
               {s.rows.map((r) => (
-                <li key={r.page} className="lh-sheet-row">
+                <li key={r.page} className="lh-sheet-row" data-long={r.code.length > 1 || r.code[0].includes('\n') || undefined}>
                   <Link to={`/learn/languages/${s.id}/${r.page}`} className="lh-sheet-link">
                     {r.title}
                   </Link>

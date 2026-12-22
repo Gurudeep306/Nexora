@@ -44,29 +44,33 @@ export function sheetRows(pages: readonly Pick<Page, 'id' | 'title' | 'blocks'>[
 
 const PT = 0.3528 // mm
 const COLUMNS = 3
-const COLUMN = { wide: 60, high: 262 } // mm, inside the margins and under the heading
-const LARGEST = 9
-const SMALLEST = 6
+const COLUMN = { wide: 60, high: 255 } // mm, inside the margins and under the heading
+const LARGEST = 8.5
+const SMALLEST = 5.5
+const LINE = 1.35
 
 /** The height of the sheet in mm, set in `size` points as one column. */
 export function sheetHeight(stops: readonly SheetStop[], size: number): number {
-  const chars = Math.floor(COLUMN.wide / (size * PT * 0.6))
-  const line = size * PT * 1.35
-  let lines = 0
+  const em = size * PT
+  const chars = Math.floor(COLUMN.wide / (em * 0.6))
+  let height = 0
   for (const s of stops) {
-    lines += 2.4
+    height += 2.9 * em
     for (const r of s.rows) {
-      lines += 1.6
-      for (const c of r.code) for (const l of c.split('\n')) lines += Math.max(1, Math.ceil(l.length / chars))
+      const lines = r.code.flatMap((c) => c.split('\n'))
+      const code = lines.reduce((n, l) => n + Math.max(1, Math.ceil(l.length / chars)), 0) * LINE
+      // A name and one short line of code share a line.
+      const beside = lines.length === 1 && r.title.length * 0.5 * 0.92 + 1 + lines[0].length * 0.6 <= COLUMN.wide / em
+      height += ((beside ? 0 : 1.25) + code + 0.4) * em
     }
   }
-  return lines * line
+  return height
 }
 
 /** The largest type, in points, that keeps the sheet on two sides; null when even the smallest doesn't. */
 export function sheetSize(stops: readonly SheetStop[]): number | null {
   // A row is never split, so the columns don't fill to the last line.
-  const room = 2 * COLUMNS * COLUMN.high * 0.92
+  const room = 2 * COLUMNS * COLUMN.high * 0.95
   for (let size = LARGEST; size >= SMALLEST; size -= 0.25) if (sheetHeight(stops, size) <= room) return size
   return null
 }
