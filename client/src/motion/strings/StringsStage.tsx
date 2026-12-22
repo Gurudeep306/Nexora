@@ -53,6 +53,8 @@ export function StringsStage({ frames, index, speed = 1, still = false, label, o
       {pic.kind === 'dials' && <Dials p={pic} />}
       {pic.kind === 'cut' && <Cut p={pic} />}
       {pic.kind === 'powers' && <Powers p={pic} />}
+      {pic.kind === 'laws' && <Laws p={pic} />}
+      {pic.kind === 'choose' && <Choose p={pic} />}
     </div>
   )
 }
@@ -296,6 +298,53 @@ function Powers({ p }: { p: Pic<'powers'> }) {
           </div>
         )
       })}
+    </div>
+  )
+}
+
+function Laws({ p }: { p: Pic<'laws'> }) {
+  const side = (s: 'left' | 'right') => p.rows.map((r, i) => ({ r, i })).filter(({ r }) => r.side === s)
+  return (
+    <div className="st-laws">
+      {(['left', 'right'] as const).map((s) => (
+        <div key={s} className="st-law-side">
+          <p className="st-row-name">{s === 'left' ? 'Left side' : 'Right side'}</p>
+          {side(s).map(({ r, i }) => {
+            const extra = r.whole && p.witness && p.witness.left === (s === 'left') ? p.witness.word : null
+            const words = extra !== null && !r.words.includes(extra) ? [...r.words, extra] : r.words
+            return (
+              <div key={i} className="st-law" data-on={i < p.on || undefined} data-whole={r.whole || undefined}>
+                <span className="st-law-name">{r.name}</span>
+                <span className="st-tiles">
+                  {words.length === 0 && <span className="st-none">∅</span>}
+                  {words.map((w, j) => (
+                    <Tile key={w} s={w} state={w === extra ? 'new' : p.verdict && r.whole ? 'in' : i === p.on - 1 && !p.verdict ? 'new' : undefined} wait={j / words.length} />
+                  ))}
+                  {r.more && <span className="st-none">…</span>}
+                </span>
+              </div>
+            )
+          })}
+        </div>
+      ))}
+    </div>
+  )
+}
+
+function Choose({ p }: { p: Pic<'choose'> }) {
+  return (
+    <div className="st-rows">
+      <div className="st-head">
+        <span>Keep</span>
+        <span className="st-row-end">New choices</span>
+      </div>
+      {p.rows.map(({ chips }, k) => (
+        <Row key={k} name={k ? p.word[k - 1] : '–'} on={k <= p.on} end={chips.length}>
+          {chips.map((c, i) => (
+            <Tile key={i} s={c.s} state={c.again ? 'again' : k === p.on ? 'new' : undefined} wait={i / chips.length} />
+          ))}
+        </Row>
+      ))}
     </div>
   )
 }
