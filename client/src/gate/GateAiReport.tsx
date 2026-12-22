@@ -123,9 +123,11 @@ export function GateAiReport({
           <div className="mt-2 h-1.5 overflow-hidden rounded-full bg-bg-surface-3">
             <div className="h-full rounded-full bg-accent-brand" style={{ width: `${pct}%` }} />
           </div>
-          <div className="mt-2 text-[12px] text-text-muted" title="A rough band from past cut-offs, not an official prediction">
-            Rough rank band: <span className="text-text-secondary">{evalResult.predictedAir}</span>
-          </div>
+          {evalResult.predictedAir && (
+            <div className="mt-2 text-[12px] text-text-muted" title="A rough band from past cut-offs, not an official prediction">
+              Rough rank band: <span className="text-text-secondary">{evalResult.predictedAir}</span>
+            </div>
+          )}
         </div>
         {stat('Accuracy', `${evalResult.accuracy}%`, `${evalResult.correctCount} correct · ${evalResult.incorrectCount} wrong`)}
         {stat('Attempted', `${evalResult.attemptedCount}/${details.length}`, `GA ${evalResult.sectionStats.ga.score}/${evalResult.sectionStats.ga.max} · Technical ${evalResult.sectionStats.subject.score}/${evalResult.sectionStats.subject.max}`)}

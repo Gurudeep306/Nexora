@@ -4,17 +4,17 @@
 <line x1="241.5" y1="53.8" x2="356.5" y2="191.2"/>
 <text x="305.6" y="155.6" text-anchor="middle" fill="currentColor" stroke="none" font-size="15">2</text>
 <line x1="246.7" y1="46.7" x2="351.3" y2="88.3"/>
-<text x="310.7" y="91.2" text-anchor="middle" fill="currentColor" stroke="none" font-size="15">3</text>
+<text x="303.4" y="61.4" text-anchor="middle" fill="currentColor" stroke="none" font-size="15">3</text>
 <line x1="213.3" y1="253.3" x2="108.7" y2="211.7"/>
 <text x="149.3" y="218.8" text-anchor="middle" fill="currentColor" stroke="none" font-size="15">5</text>
 <line x1="218.5" y1="53.8" x2="103.5" y2="191.2"/>
 <text x="134.5" y="139" text-anchor="middle" fill="currentColor" stroke="none" font-size="15">8</text>
 <line x1="350" y1="95" x2="110" y2="95"/>
-<text x="196.9" y="87" text-anchor="middle" fill="currentColor" stroke="none" font-size="15">9</text>
+<text x="230" y="88" text-anchor="middle" fill="currentColor" stroke="none" font-size="15">9</text>
 <line x1="92" y1="187" x2="92" y2="113"/>
-<text x="105" y="141.8" text-anchor="middle" fill="currentColor" stroke="none" font-size="15">10</text>
+<text x="104" y="155" text-anchor="middle" fill="currentColor" stroke="none" font-size="15">10</text>
 <line x1="368" y1="113" x2="368" y2="187"/>
-<text x="355" y="168.2" text-anchor="middle" fill="currentColor" stroke="none" font-size="15">12</text>
+<text x="356" y="155" text-anchor="middle" fill="currentColor" stroke="none" font-size="15">12</text>
 <line x1="351.3" y1="211.7" x2="246.7" y2="253.3"/>
 <text x="277.6" y="232" text-anchor="middle" fill="currentColor" stroke="none" font-size="15">13</text>
 <line x1="213.3" y1="46.7" x2="108.7" y2="88.3"/>

@@ -1,26 +1,7 @@
-<svg xmlns="http://www.w3.org/2000/svg" viewBox="0 0 460 300" role="img" aria-label="Directed graph with edges K→L, K→P, M→K, M→N, M→P, N→O, N→P, O→K, P→L, P→O" fill="none" stroke="currentColor" stroke-width="1.6" font-family="Arial, Helvetica, sans-serif" font-size="16">
-<title>Directed graph with edges K→L, K→P, M→K, M→N, M→P, N→O, N→P, O→K, P→L, P→O</title>
+<svg xmlns="http://www.w3.org/2000/svg" viewBox="0 0 350 104" role="img" aria-label="Path from A to B with 2 links and 1 router" fill="none" stroke="currentColor" stroke-width="1.6" font-family="Arial, Helvetica, sans-serif" font-size="16">
+<title>Path from A to B with 2 links and 1 router</title>
 <defs><marker id="ah" viewBox="0 0 10 10" refX="9" refY="5" markerWidth="7" markerHeight="7" orient="auto"><path d="M0,0.8 L10,5 L0,9.2 z" fill="currentColor" stroke="none"/></marker></defs>
-<line x1="107" y1="94" x2="353" y2="94" marker-end="url(#ah)"/>
-<line x1="89" y1="112" x2="89" y2="188" marker-end="url(#ah)"/>
-<line x1="359.4" y1="192.2" x2="241.6" y2="51.8" marker-end="url(#ah)"/>
-<line x1="246.7" y1="44.6" x2="354.3" y2="87.4" marker-end="url(#ah)"/>
-<line x1="354.3" y1="199.4" x2="105.7" y2="100.6" marker-end="url(#ah)"/>
-<line x1="213.3" y1="255.4" x2="105.7" y2="212.6" marker-end="url(#ah)"/>
-<line x1="213.3" y1="44.6" x2="105.7" y2="87.4" marker-end="url(#ah)"/>
-<line x1="218.4" y1="248.2" x2="100.6" y2="107.8" marker-end="url(#ah)"/>
-<line x1="354.3" y1="212.6" x2="246.7" y2="255.4" marker-end="url(#ah)"/>
-<line x1="100.6" y1="192.2" x2="218.4" y2="51.8" marker-end="url(#ah)"/>
-<circle cx="230" cy="38" r="18"/>
-<text x="230" y="43" fill="currentColor" stroke="none" text-anchor="middle" >K</text>
-<circle cx="371" cy="94" r="18"/>
-<text x="371" y="99" fill="currentColor" stroke="none" text-anchor="middle" >L</text>
-<circle cx="371" cy="206" r="18"/>
-<text x="371" y="211" fill="currentColor" stroke="none" text-anchor="middle" >M</text>
-<circle cx="230" cy="262" r="18"/>
-<text x="230" y="267" fill="currentColor" stroke="none" text-anchor="middle" >N</text>
-<circle cx="89" cy="206" r="18"/>
-<text x="89" y="211" fill="currentColor" stroke="none" text-anchor="middle" >O</text>
-<circle cx="89" cy="94" r="18"/>
-<text x="89" y="99" fill="currentColor" stroke="none" text-anchor="middle" >P</text>
+<rect x="21" y="33" width="48" height="44"/><text x="45" y="60" fill="currentColor" stroke="none" text-anchor="middle" >A</text>
+<circle cx="175" cy="55" r="22"/><text x="175" y="60" fill="currentColor" stroke="none" text-anchor="middle" >R1</text><line x1="69" y1="55" x2="153" y2="55"/><text x="110" y="24" fill="currentColor" stroke="none" text-anchor="middle" font-size="13">1 Mbps</text><text x="110" y="88" fill="currentColor" stroke="none" text-anchor="middle" font-size="13">8 ms</text>
+<rect x="281" y="33" width="48" height="44"/><text x="305" y="60" fill="currentColor" stroke="none" text-anchor="middle" >B</text><line x1="197" y1="55" x2="281" y2="55"/><text x="240" y="24" fill="currentColor" stroke="none" text-anchor="middle" font-size="13">4 Mbps</text><text x="240" y="88" fill="currentColor" stroke="none" text-anchor="middle" font-size="13">9 ms</text>
 </svg>

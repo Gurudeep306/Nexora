@@ -90,3 +90,16 @@
 :root[data-ui='ink'] .tsi-ycard-line, :root[data-ui='ink'] .tsi-ycard-best { margin: 0; color: var(--text-2); font: var(--w-ui) var(--t-sm) / var(--lh-sm) var(--font-ui); }
 :root[data-ui='ink'] .tsi-ycard-best { color: var(--ok); }
 :root[data-ui='ink'] .tsi-ycard-acts { display: flex; flex-wrap: wrap; gap: var(--s2); margin-block-start: var(--s3); }
+/* Predicted mocks: three cards, then a grid of numbered tiles. */
+:root[data-ui='ink'] #predicted { scroll-margin-block-start: calc(var(--topbar) + var(--s4)); }
+:root[data-ui='ink'] .tsi-sub { margin: var(--s5) 0 0; color: var(--text); font: var(--w-label) var(--t-ui) / var(--lh-sm) var(--font-ui); }
+:root[data-ui='ink'] .tsi-best { display: grid; grid-template-columns: repeat(auto-fit, minmax(min(100%, 230px), 1fr)); gap: var(--s3); margin: var(--s3) 0 0; padding: 0; list-style: none; }
+:root[data-ui='ink'] .tsi-best-card { align-content: start; grid-template-rows: auto 1fr; gap: var(--s2); }
+:root[data-ui='ink'] .tsi-best-name { margin: 0; color: var(--text); font: var(--w-title) var(--t-h4, 1.125rem) / 1.25 var(--font-ui); }
+:root[data-ui='ink'] .tsi-best-card > .tsi-line { margin: 0; }
+:root[data-ui='ink'] .tsi-best-go { justify-self: start; margin-block-start: var(--s2); }
+:root[data-ui='ink'] .tsi-mocks { display: grid; grid-template-columns: repeat(auto-fill, minmax(92px, 1fr)); gap: var(--s2); margin: var(--s3) 0; padding: 0; list-style: none; }
+:root[data-ui='ink'] .tsi-mock { display: grid; gap: 2px; padding: var(--s3); border-radius: var(--r-md); background-color: var(--surface-1); box-shadow: var(--shadow-1); text-decoration: none; transition: background-color var(--d-hover) var(--ease-hover); }
+:root[data-ui='ink'] .tsi-mock:hover { background-color: color-mix(in oklab, var(--surface-1) 92%, var(--text)); }
+:root[data-ui='ink'] .tsi-mock:focus-visible { outline: var(--focus-w) solid var(--link); outline-offset: 2px; }
+:root[data-ui='ink'] .tsi-mock[data-done] .tsi-line { color: var(--ok); }

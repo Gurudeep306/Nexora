@@ -32,6 +32,8 @@ export interface GateQuestion {
   paper: string
   /** Written by us for a mock, not from a past paper. */
   mock?: boolean
+  /** Why we expect it (our own questions only; sent once it can be shown). */
+  basis?: { why: string }
   exam: 'CSE' | 'IT' | 'DA'
   year: number
   set: number | null
@@ -67,6 +69,20 @@ export interface GatePaper {
   set: number | null
   count: number
   notes: string
+  /** Set on a paper we wrote. */
+  mock?: boolean
+  title?: string
+}
+
+/** A whole paper we wrote: one of the three best predictions, or a numbered mock. */
+export interface GateMockPaper {
+  id: string
+  exam: 'CSE' | 'IT' | 'DA'
+  year: number
+  title: string
+  kind?: 'best' | 'mock'
+  number?: number
+  count: number
 }
 
 export interface GateSubject {
@@ -79,6 +95,7 @@ export interface GateMeta {
   generated: string
   total: number
   papers: GatePaper[]
+  mocks?: GateMockPaper[]
   subjects: Record<'CSE' | 'DA', Record<string, GateSubject>>
   counts: {
     bySubject: Record<string, number>
@@ -116,8 +133,13 @@ export interface GateDetail {
 }
 
 /** Paper label used everywhere: "GATE CSE 2014 Set 1"; a question we wrote never reads as a past one. */
-export function paperLabel(p: { exam: string; year: number; set: number | null; mock?: boolean }) {
-  if (p.mock) return 'Nexora mock'
+export function paperLabel(p: { exam: string; year: number; set: number | null; mock?: boolean; title?: string; paper?: string }) {
+  if (p.mock) {
+    if (p.title) return p.title
+    const m = /^pred-2027-(m?)0*(\d+)$/.exec(p.paper ?? '')
+    if (!m) return 'Nexora mock'
+    return m[1] ? `Predicted mock ${m[2]}` : `Best prediction ${m[2]}`
+  }
   return `GATE ${p.exam} ${p.year}${p.set ? ` Set ${p.set}` : ''}`
 }
 

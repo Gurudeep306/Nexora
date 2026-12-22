@@ -1,34 +1,36 @@
-<svg xmlns="http://www.w3.org/2000/svg" viewBox="0 0 412 294" role="img" aria-label="Transition diagram of a DFA with start state p, accepting state s and transitions p to t on 0; p to s on 1; q to q on 0; q to r on 1; r to r on 0; r to r on 1; s to q on 0; s to t on 1; t to t on 0; t to p on 1" fill="none" stroke="currentColor" stroke-width="1.6" font-family="Arial, Helvetica, sans-serif" font-size="16">
-<title>Transition diagram of a DFA with start state p, accepting state s and transitions p to t on 0; p to s on 1; q to q on 0; q to r on 1; r to r on 0; r to r on 1; s to q on 0; s to t on 1; t to t on 0; t to p on 1</title>
+<svg xmlns="http://www.w3.org/2000/svg" viewBox="0 0 460 300" role="img" aria-label="Weighted directed graph with edges D→E (5), A→C (7), E→A (3), B→D (3), B→A (5), S→E (1), E→C (12), S→B (8), E→B (1), S→A (9)" fill="none" stroke="currentColor" stroke-width="1.6" font-family="Arial, Helvetica, sans-serif" font-size="16">
+<title>Weighted directed graph with edges D→E (5), A→C (7), E→A (3), B→D (3), B→A (5), S→E (1), E→C (12), S→B (8), E→B (1), S→A (9)</title>
 <defs><marker id="ah" viewBox="0 0 10 10" refX="9" refY="5" markerWidth="7" markerHeight="7" orient="auto"><path d="M0,0.8 L10,5 L0,9.2 z" fill="currentColor" stroke="none"/></marker></defs>
-<path d="M224.3,74 Q286,99 347.7,74" marker-end="url(#ah)"/>
-<text x="286" y="113" text-anchor="middle" fill="currentColor" stroke="none" font-size="15">0</text>
-<line x1="218.6" y1="83.2" x2="353.4" y2="234.8" marker-end="url(#ah)"/>
-<text x="295.5" y="194.2" text-anchor="middle" fill="currentColor" stroke="none" font-size="15">1</text>
-<path d="M197,232 C180,196 232,196 215,231" marker-end="url(#ah)"/>
-<text x="206" y="200" fill="currentColor" stroke="none" text-anchor="middle" >0</text>
-<line x1="190" y1="238.7" x2="82" y2="169.3" marker-end="url(#ah)"/>
-<text x="126.2" y="187.3" text-anchor="middle" fill="currentColor" stroke="none" font-size="15">1</text>
-<path d="M57,142 C40,106 92,106 75,141" marker-end="url(#ah)"/>
-<text x="66" y="110" fill="currentColor" stroke="none" text-anchor="middle" >0, 1</text>
-<line x1="347" y1="249" x2="225" y2="249" marker-end="url(#ah)"/>
-<text x="266.8" y="241" text-anchor="middle" fill="currentColor" stroke="none" font-size="15">0</text>
-<line x1="366" y1="230" x2="366" y2="88" marker-end="url(#ah)"/>
-<text x="379" y="142.4" text-anchor="middle" fill="currentColor" stroke="none" font-size="15">1</text>
-<path d="M357,52 C340,16 392,16 375,51" marker-end="url(#ah)"/>
-<text x="366" y="20" fill="currentColor" stroke="none" text-anchor="middle" >0</text>
-<path d="M347.7,64 Q286,39 224.3,64" marker-end="url(#ah)"/>
-<text x="286" y="35" text-anchor="middle" fill="currentColor" stroke="none" font-size="15">1</text>
-<circle cx="206" cy="69" r="19"/>
-<line x1="157" y1="69" x2="186" y2="69" marker-end="url(#ah)"/>
-<text x="206" y="74" fill="currentColor" stroke="none" text-anchor="middle" >p</text>
-<circle cx="206" cy="249" r="19"/>
-<text x="206" y="254" fill="currentColor" stroke="none" text-anchor="middle" >q</text>
-<circle cx="66" cy="159" r="19"/>
-<text x="66" y="164" fill="currentColor" stroke="none" text-anchor="middle" >r</text>
-<circle cx="366" cy="249" r="19"/>
-<circle cx="366" cy="249" r="15"/>
-<text x="366" y="254" fill="currentColor" stroke="none" text-anchor="middle" >s</text>
-<circle cx="366" cy="69" r="19"/>
-<text x="366" y="74" fill="currentColor" stroke="none" text-anchor="middle" >t</text>
+<line x1="92" y1="187" x2="92" y2="113" marker-end="url(#ah)"/>
+<text x="104" y="155" text-anchor="middle" fill="currentColor" stroke="none" font-size="15">5</text>
+<line x1="356.5" y1="108.8" x2="241.5" y2="246.2" marker-end="url(#ah)"/>
+<text x="269.6" y="236.4" text-anchor="middle" fill="currentColor" stroke="none" font-size="15">7</text>
+<line x1="110" y1="95" x2="350" y2="95" marker-end="url(#ah)"/>
+<text x="230" y="112" text-anchor="middle" fill="currentColor" stroke="none" font-size="15">3</text>
+<line x1="350" y1="205" x2="110" y2="205" marker-end="url(#ah)"/>
+<text x="230" y="198" text-anchor="middle" fill="currentColor" stroke="none" font-size="15">3</text>
+<line x1="368" y1="187" x2="368" y2="113" marker-end="url(#ah)"/>
+<text x="381" y="141.8" text-anchor="middle" fill="currentColor" stroke="none" font-size="15">5</text>
+<line x1="213.3" y1="46.7" x2="108.7" y2="88.3" marker-end="url(#ah)"/>
+<text x="139.6" y="67" text-anchor="middle" fill="currentColor" stroke="none" font-size="15">1</text>
+<line x1="103.5" y1="108.8" x2="218.5" y2="246.2" marker-end="url(#ah)"/>
+<text x="170.2" y="174.8" text-anchor="middle" fill="currentColor" stroke="none" font-size="15">12</text>
+<line x1="241.5" y1="53.8" x2="356.5" y2="191.2" marker-end="url(#ah)"/>
+<text x="289.8" y="135.2" text-anchor="middle" fill="currentColor" stroke="none" font-size="15">8</text>
+<line x1="108.7" y1="101.7" x2="351.3" y2="198.3" marker-end="url(#ah)"/>
+<text x="258.3" y="180.3" text-anchor="middle" fill="currentColor" stroke="none" font-size="15">1</text>
+<line x1="246.7" y1="46.7" x2="351.3" y2="88.3" marker-end="url(#ah)"/>
+<text x="303.4" y="61.4" text-anchor="middle" fill="currentColor" stroke="none" font-size="15">9</text>
+<circle cx="230" cy="40" r="18"/>
+<text x="230" y="45" fill="currentColor" stroke="none" text-anchor="middle" >S</text>
+<circle cx="368" cy="95" r="18"/>
+<text x="368" y="100" fill="currentColor" stroke="none" text-anchor="middle" >A</text>
+<circle cx="368" cy="205" r="18"/>
+<text x="368" y="210" fill="currentColor" stroke="none" text-anchor="middle" >B</text>
+<circle cx="230" cy="260" r="18"/>
+<text x="230" y="265" fill="currentColor" stroke="none" text-anchor="middle" >C</text>
+<circle cx="92" cy="205" r="18"/>
+<text x="92" y="210" fill="currentColor" stroke="none" text-anchor="middle" >D</text>
+<circle cx="92" cy="95" r="18"/>
+<text x="92" y="100" fill="currentColor" stroke="none" text-anchor="middle" >E</text>
 </svg>

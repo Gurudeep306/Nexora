@@ -1,25 +1,21 @@
-<svg xmlns="http://www.w3.org/2000/svg" viewBox="0 0 480 270" role="img" aria-label="An adder with input A, input Y chosen by a 4 to 1 multiplexer with select lines S1 and S0, carry input C0 and output F" fill="none" stroke="currentColor" stroke-width="1.6" font-family="Arial, Helvetica, sans-serif" font-size="16">
-<title>An adder with input A, input Y chosen by a 4 to 1 multiplexer with select lines S1 and S0, carry input C0 and output F</title>
+<svg xmlns="http://www.w3.org/2000/svg" viewBox="0 0 402 114" role="img" aria-label="Transition diagram of a DFA with start state p, accepting states p, q and transitions p to q on a; p to p on b; q to r on a; q to r on b; r to q on a; r to q on b" fill="none" stroke="currentColor" stroke-width="1.6" font-family="Arial, Helvetica, sans-serif" font-size="16">
+<title>Transition diagram of a DFA with start state p, accepting states p, q and transitions p to q on a; p to p on b; q to r on a; q to r on b; r to q on a; r to q on b</title>
 <defs><marker id="ah" viewBox="0 0 10 10" refX="9" refY="5" markerWidth="7" markerHeight="7" orient="auto"><path d="M0,0.8 L10,5 L0,9.2 z" fill="currentColor" stroke="none"/></marker></defs>
-<path d="M60,30 L170,60 L170,170 L60,200 z"/>
-<text x="115" y="112" fill="currentColor" stroke="none" text-anchor="middle" >4 : 1</text>
-<text x="115" y="132" fill="currentColor" stroke="none" text-anchor="middle" >MUX</text>
-<line x1="42" y1="62" x2="60" y2="62"/><text x="20" y="67" fill="currentColor" stroke="none" text-anchor="middle" font-size="14">B'</text><text x="72" y="67" fill="currentColor" stroke="none" text-anchor="middle" font-size="13">0</text>
-<line x1="42" y1="98" x2="60" y2="98"/><text x="20" y="103" fill="currentColor" stroke="none" text-anchor="middle" font-size="14">0…0</text><text x="72" y="103" fill="currentColor" stroke="none" text-anchor="middle" font-size="13">1</text>
-<line x1="42" y1="134" x2="60" y2="134"/><text x="20" y="139" fill="currentColor" stroke="none" text-anchor="middle" font-size="14">B</text><text x="72" y="139" fill="currentColor" stroke="none" text-anchor="middle" font-size="13">2</text>
-<line x1="42" y1="170" x2="60" y2="170"/><text x="20" y="175" fill="currentColor" stroke="none" text-anchor="middle" font-size="14">1…1</text><text x="72" y="175" fill="currentColor" stroke="none" text-anchor="middle" font-size="13">3</text>
-<line x1="100" y1="235" x2="100" y2="190" marker-end="url(#ah)"/><line x1="132" y1="235" x2="132" y2="181" marker-end="url(#ah)"/>
-<text x="98" y="253" fill="currentColor" stroke="none" text-anchor="middle" >S1</text>
-<text x="134" y="253" fill="currentColor" stroke="none" text-anchor="middle" >S0</text>
-<line x1="170" y1="115" x2="268" y2="115" marker-end="url(#ah)"/>
-<text x="215" y="105" fill="currentColor" stroke="none" text-anchor="middle" >Y</text>
-<rect x="270" y="50" width="120" height="100"/>
-<text x="330" y="96" fill="currentColor" stroke="none" text-anchor="middle" >8-bit</text>
-<text x="330" y="116" fill="currentColor" stroke="none" text-anchor="middle" >adder</text>
-<line x1="215" y1="72" x2="268" y2="72" marker-end="url(#ah)"/>
-<text x="203" y="77" fill="currentColor" stroke="none" text-anchor="middle" >A</text>
-<line x1="330" y1="195" x2="330" y2="152" marker-end="url(#ah)"/>
-<text x="330" y="213" fill="currentColor" stroke="none" text-anchor="middle" >C0</text>
-<line x1="390" y1="100" x2="442" y2="100" marker-end="url(#ah)"/>
-<text x="456" y="105" fill="currentColor" stroke="none" text-anchor="middle" >F</text>
+<line x1="85" y1="69" x2="192" y2="69" marker-end="url(#ah)"/>
+<text x="155.9" y="87" text-anchor="middle" fill="currentColor" stroke="none" font-size="15">a</text>
+<path d="M57,52 C40,16 92,16 75,51" marker-end="url(#ah)"/>
+<text x="66" y="20" fill="currentColor" stroke="none" text-anchor="middle" >b</text>
+<path d="M229.2,74.5 Q283.5,99 337.8,74.5" marker-end="url(#ah)"/>
+<text x="283.5" y="113" text-anchor="middle" fill="currentColor" stroke="none" font-size="15">a, b</text>
+<path d="M337.8,63.5 Q283.5,39 229.2,63.5" marker-end="url(#ah)"/>
+<text x="283.5" y="35" text-anchor="middle" fill="currentColor" stroke="none" font-size="15">a, b</text>
+<circle cx="66" cy="69" r="19"/>
+<circle cx="66" cy="69" r="15"/>
+<line x1="17" y1="69" x2="46" y2="69" marker-end="url(#ah)"/>
+<text x="66" y="74" fill="currentColor" stroke="none" text-anchor="middle" >p</text>
+<circle cx="211" cy="69" r="19"/>
+<circle cx="211" cy="69" r="15"/>
+<text x="211" y="74" fill="currentColor" stroke="none" text-anchor="middle" >q</text>
+<circle cx="356" cy="69" r="19"/>
+<text x="356" y="74" fill="currentColor" stroke="none" text-anchor="middle" >r</text>
 </svg>

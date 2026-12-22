@@ -645,7 +645,7 @@ G({ id: 'ga-map-routes', tp: 'analytical', m: 2, w: 1.5, tpl: 'ga.map', tags: ['
   (r) => {
     // Cheapest route in a small one-way network.
     const N = { 1: [30, 110], 2: [150, 35], 3: [150, 185], 4: [290, 35], 5: [290, 185], 6: [410, 110] }
-    const es = [[1, 2], [1, 3], [2, 4], [3, 5], [4, 6], [5, 6], ...r.sample([[2, 3], [4, 5], [2, 5], [1, 4]], 3)].map((e) => [...e, r.int(1, 12)])
+    const es = [[1, 2], [1, 3], [2, 4], [3, 5], [4, 6], [5, 6], [2, 3], [4, 5], r.pick([[2, 5], [3, 4]])].map((e) => [...e, r.int(1, 12)])
     const paths = []
     const go = (v, path, c) => { if (v === 6) { paths.push([path, c]); return } for (const e of es) if (e[0] === v) go(e[1], [...path, e[1]], c + e[2]) }
     go(1, [1], 0)

@@ -91,6 +91,21 @@ export function graphFig(nodes, edges, { directed = false, title, w = 460, h = 3
   const at = Object.fromEntries(nodes.map((n) => [n.id, n]))
   const has = new Set(edges.map((e) => `${e[0]}>${e[1]}`))
   const out = []
+  // Labels keep clear of the other lines, the circles and each other, so that
+  // each one can belong to one line only.
+  const lines = edges.filter(([a, b]) => a !== b).map(([a, b]) => [at[a], at[b]])
+  const labels = []
+  const far = (x, y, A, B) => {
+    const l2 = (B.x - A.x) ** 2 + (B.y - A.y) ** 2
+    const t = Math.max(0, Math.min(1, ((x - A.x) * (B.x - A.x) + (y - A.y) * (B.y - A.y)) / l2))
+    return Math.hypot(x - A.x - t * (B.x - A.x), y - A.y - t * (B.y - A.y))
+  }
+  const room = (x, y, A, B) => Math.min(
+    ...lines.filter(([C, D]) => !(C === A && D === B) && !(C === B && D === A)).map(([C, D]) => far(x, y, C, D)),
+    ...labels.map((l) => Math.hypot(l[0] - x, l[1] - y) - 8),
+    ...nodes.map((n) => Math.hypot(n.x - x, n.y - y) - r + 3),
+    60,
+  )
   for (const [a, b, lab] of edges) {
     const A = at[a]
     const B = at[b]
@@ -116,8 +131,18 @@ export function graphFig(nodes, edges, { directed = false, title, w = 460, h = 3
       const off = bend ? 17 : 13
       // Off-centre along the line, so labels of crossing diagonals stay apart.
       const sh = bend ? 0 : d * 0.12
-      const lx = mx - uy * off + ux * sh
-      const ly = my + ux * off + uy * sh
+      let [lx, ly] = [mx - uy * off + ux * sh, my + ux * off + uy * sh]
+      if (!bend && !(room(lx, ly, A, B) >= 24)) {
+        let top = -1
+        for (const t of [0.5, 0.42, 0.58, 0.34, 0.66, 0.27, 0.73, 0.22, 0.78]) for (const side of [1, -1]) {
+          const [x, y] = [A.x + dx * t - uy * 12 * side, A.y + dy * t + ux * 12 * side]
+          const score = Math.min(24, room(x, y, A, B)) - Math.abs(t - 0.5) * 2
+          if (score > top) [top, lx, ly] = [score, x, y]
+        }
+      }
+      // A weight that could be read as another line's: draw another graph.
+      if (!bend && room(lx, ly, A, B) < 16) throw new Error('redraw')
+      labels.push([lx, ly])
       out.push(`<text x="${P(lx)}" y="${P(ly + 5)}" text-anchor="middle" fill="currentColor" stroke="none" font-size="15">${esc(lab)}</text>`)
     }
   }

@@ -1,36 +1,23 @@
-<svg xmlns="http://www.w3.org/2000/svg" viewBox="0 0 460 300" role="img" aria-label="Weighted undirected graph with edges A–B 2, A–C 3, A–D 13, B–C 9, B–D 14, C–D 4, C–F 12, D–E 7, D–F 8, E–F 1" fill="none" stroke="currentColor" stroke-width="1.6" font-family="Arial, Helvetica, sans-serif" font-size="16">
-<title>Weighted undirected graph with edges A–B 2, A–C 3, A–D 13, B–C 9, B–D 14, C–D 4, C–F 12, D–E 7, D–F 8, E–F 1</title>
+<svg xmlns="http://www.w3.org/2000/svg" viewBox="0 0 480 278" role="img" aria-label="Control flow graph with 4 basic blocks" fill="none" stroke="currentColor" stroke-width="1.6" font-family="Arial, Helvetica, sans-serif" font-size="16">
+<title>Control flow graph with 4 basic blocks</title>
 <defs><marker id="ah" viewBox="0 0 10 10" refX="9" refY="5" markerWidth="7" markerHeight="7" orient="auto"><path d="M0,0.8 L10,5 L0,9.2 z" fill="currentColor" stroke="none"/></marker></defs>
-<line x1="400" y1="83" x2="400" y2="217"/>
-<text x="387" y="175.4" text-anchor="middle" fill="currentColor" stroke="none" font-size="15">1</text>
-<line x1="60" y1="83" x2="60" y2="217"/>
-<text x="47" y="175.4" text-anchor="middle" fill="currentColor" stroke="none" font-size="15">2</text>
-<line x1="78" y1="65" x2="212" y2="65"/>
-<text x="165.4" y="83" text-anchor="middle" fill="currentColor" stroke="none" font-size="15">3</text>
-<line x1="230" y1="83" x2="230" y2="217"/>
-<text x="217" y="175.4" text-anchor="middle" fill="currentColor" stroke="none" font-size="15">4</text>
-<line x1="242.7" y1="222.3" x2="387.3" y2="77.7"/>
-<text x="344.6" y="143.8" text-anchor="middle" fill="currentColor" stroke="none" font-size="15">7</text>
-<line x1="248" y1="235" x2="382" y2="235"/>
-<text x="335.4" y="253" text-anchor="middle" fill="currentColor" stroke="none" font-size="15">8</text>
-<line x1="72.7" y1="222.3" x2="217.3" y2="77.7"/>
-<text x="174.6" y="143.8" text-anchor="middle" fill="currentColor" stroke="none" font-size="15">9</text>
-<line x1="242.7" y1="77.7" x2="387.3" y2="222.3"/>
-<text x="326.2" y="184.6" text-anchor="middle" fill="currentColor" stroke="none" font-size="15">12</text>
-<line x1="72.7" y1="77.7" x2="217.3" y2="222.3"/>
-<text x="156.2" y="184.6" text-anchor="middle" fill="currentColor" stroke="none" font-size="15">13</text>
-<line x1="78" y1="235" x2="212" y2="235"/>
-<text x="165.4" y="253" text-anchor="middle" fill="currentColor" stroke="none" font-size="15">14</text>
-<circle cx="60" cy="65" r="18"/>
-<text x="60" y="70" fill="currentColor" stroke="none" text-anchor="middle" >A</text>
-<circle cx="60" cy="235" r="18"/>
-<text x="60" y="240" fill="currentColor" stroke="none" text-anchor="middle" >B</text>
-<circle cx="230" cy="65" r="18"/>
-<text x="230" y="70" fill="currentColor" stroke="none" text-anchor="middle" >C</text>
-<circle cx="230" cy="235" r="18"/>
-<text x="230" y="240" fill="currentColor" stroke="none" text-anchor="middle" >D</text>
-<circle cx="400" cy="65" r="18"/>
-<text x="400" y="70" fill="currentColor" stroke="none" text-anchor="middle" >E</text>
-<circle cx="400" cy="235" r="18"/>
-<text x="400" y="240" fill="currentColor" stroke="none" text-anchor="middle" >F</text>
+<line x1="223" y1="88" x2="147" y2="131" marker-end="url(#ah)"/>
+<line x1="247" y1="88" x2="323" y2="131" marker-end="url(#ah)"/>
+<line x1="147" y1="186" x2="223" y2="229" marker-end="url(#ah)"/>
+<line x1="323" y1="166" x2="247" y2="229" marker-end="url(#ah)"/>
+<rect x="165" y="14" width="140" height="74"/>
+<text x="149" y="31" fill="currentColor" stroke="none" text-anchor="middle" font-size="14">B1</text>
+<text x="235" y="36" fill="currentColor" stroke="none" text-anchor="middle" font-size="15">a = 2</text>
+<text x="235" y="56" fill="currentColor" stroke="none" text-anchor="middle" font-size="15">b = read()</text>
+<text x="235" y="76" fill="currentColor" stroke="none" text-anchor="middle" font-size="15">c = 4</text>
+<rect x="65" y="132" width="140" height="54"/>
+<text x="49" y="149" fill="currentColor" stroke="none" text-anchor="middle" font-size="14">B2</text>
+<text x="135" y="154" fill="currentColor" stroke="none" text-anchor="middle" font-size="15">c = b + 3</text>
+<text x="135" y="174" fill="currentColor" stroke="none" text-anchor="middle" font-size="15">c = 4</text>
+<rect x="265" y="132" width="140" height="34"/>
+<text x="249" y="149" fill="currentColor" stroke="none" text-anchor="middle" font-size="14">B3</text>
+<text x="335" y="154" fill="currentColor" stroke="none" text-anchor="middle" font-size="15">b = c * 3</text>
+<rect x="165" y="230" width="140" height="34"/>
+<text x="149" y="247" fill="currentColor" stroke="none" text-anchor="middle" font-size="14">B4</text>
+<text x="235" y="252" fill="currentColor" stroke="none" text-anchor="middle" font-size="15">c = a + 1</text>
 </svg>

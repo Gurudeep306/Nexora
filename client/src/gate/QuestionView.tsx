@@ -512,6 +512,7 @@ export function QuestionView({
                   <Suspense fallback={<div className={ink ? 'qc-skel' : 'h-40 animate-pulse rounded-2xl bg-bg-surface-2'} />}>
                     <GateSolution q={q} state={solution} />
                   </Suspense>
+                  {q.basis?.why && <p className="qc-quiet mt-4 mb-0">Why this question: {q.basis.why}</p>}
                   {mode !== 'test' && <LearnThis pyq={q.id} wrong={outcome === 'wrong'} />}
                   {mode !== 'test' && <RelatedQuestions pyq={q.id} />}
                   {insights && mode !== 'test' && (

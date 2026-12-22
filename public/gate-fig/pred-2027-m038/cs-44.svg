@@ -1,26 +1,28 @@
-<svg xmlns="http://www.w3.org/2000/svg" viewBox="0 0 402 284" role="img" aria-label="Transition diagram of an NFA with start state q0, accepting state q2 and transitions q0 to q1 on a; q1 to q2 on b; q1 to q3 on a; q3 to q3 on b; q0 to q0 on b; q3 to q0 on a" fill="none" stroke="currentColor" stroke-width="1.6" font-family="Arial, Helvetica, sans-serif" font-size="16">
-<title>Transition diagram of an NFA with start state q0, accepting state q2 and transitions q0 to q1 on a; q1 to q2 on b; q1 to q3 on a; q3 to q3 on b; q0 to q0 on b; q3 to q0 on a</title>
+<svg xmlns="http://www.w3.org/2000/svg" viewBox="0 0 440 340" role="img" aria-label="State diagram of a Mealy machine, edges labelled input/output" fill="none" stroke="currentColor" stroke-width="1.6" font-family="Arial, Helvetica, sans-serif" font-size="16">
+<title>State diagram of a Mealy machine, edges labelled input/output</title>
 <defs><marker id="ah" viewBox="0 0 10 10" refX="9" refY="5" markerWidth="7" markerHeight="7" orient="auto"><path d="M0,0.8 L10,5 L0,9.2 z" fill="currentColor" stroke="none"/></marker></defs>
-<line x1="82.4" y1="163.6" x2="194.6" y2="229.4" marker-end="url(#ah)"/>
-<text x="149.3" y="222.9" text-anchor="middle" fill="currentColor" stroke="none" font-size="15">a</text>
-<line x1="227.4" y1="229.4" x2="339.6" y2="163.6" marker-end="url(#ah)"/>
-<text x="307.5" y="202.5" text-anchor="middle" fill="currentColor" stroke="none" font-size="15">b</text>
-<line x1="211" y1="220" x2="211" y2="88" marker-end="url(#ah)"/>
-<text x="224" y="138.6" text-anchor="middle" fill="currentColor" stroke="none" font-size="15">a</text>
-<path d="M202,52 C185,16 237,16 220,51" marker-end="url(#ah)"/>
-<text x="211" y="20" fill="currentColor" stroke="none" text-anchor="middle" >b</text>
-<path d="M57,137 C40,101 92,101 75,136" marker-end="url(#ah)"/>
-<text x="66" y="105" fill="currentColor" stroke="none" text-anchor="middle" >b</text>
-<line x1="194.6" y1="78.6" x2="82.4" y2="144.4" marker-end="url(#ah)"/>
-<text x="114.5" y="115.5" text-anchor="middle" fill="currentColor" stroke="none" font-size="15">a</text>
-<circle cx="66" cy="154" r="19"/>
-<line x1="17" y1="154" x2="46" y2="154" marker-end="url(#ah)"/>
-<text x="66" y="159" fill="currentColor" stroke="none" text-anchor="middle" >q0</text>
-<circle cx="211" cy="239" r="19"/>
-<text x="211" y="244" fill="currentColor" stroke="none" text-anchor="middle" >q1</text>
-<circle cx="356" cy="154" r="19"/>
-<circle cx="356" cy="154" r="15"/>
-<text x="356" y="159" fill="currentColor" stroke="none" text-anchor="middle" >q2</text>
-<circle cx="211" cy="69" r="19"/>
-<text x="211" y="74" fill="currentColor" stroke="none" text-anchor="middle" >q3</text>
+<path d="M130.6,97.8 Q220,131.6 309.4,97.8" marker-end="url(#ah)"/>
+<text x="184.8" y="131" fill="currentColor" stroke="none" text-anchor="middle" font-size="15">0/0</text>
+<path d="M88.8,86.9 C45.4,80.1 80.7,31.6 99.7,70.1" marker-end="url(#ah)"/>
+<text x="56.6" y="58.5" fill="currentColor" stroke="none" text-anchor="middle" font-size="15">1/0</text>
+<path d="M330,112 Q330,170 330,228" marker-end="url(#ah)"/>
+<text x="316" y="149.4" fill="currentColor" stroke="none" text-anchor="middle" font-size="15">0/0</text>
+<path d="M309.4,82.2 Q220,48.4 130.6,82.2" marker-end="url(#ah)"/>
+<text x="255.2" y="59" fill="currentColor" stroke="none" text-anchor="middle" font-size="15">1/0</text>
+<path d="M308,250 Q220,250 132,250" marker-end="url(#ah)"/>
+<text x="255.2" y="241" fill="currentColor" stroke="none" text-anchor="middle" font-size="15">0/0</text>
+<path d="M312.2,237.1 Q220,170 127.8,102.9" marker-end="url(#ah)"/>
+<text x="263.4" y="189.3" fill="currentColor" stroke="none" text-anchor="middle" font-size="15">1/0</text>
+<path d="M100.5,269.3 C80.7,308.4 45.4,259.9 87.9,253.7" marker-end="url(#ah)"/>
+<text x="56.6" y="291.5" fill="currentColor" stroke="none" text-anchor="middle" font-size="15">0/0</text>
+<path d="M110,228 Q110,170 110,112" marker-end="url(#ah)"/>
+<text x="124" y="200.6" fill="currentColor" stroke="none" text-anchor="middle" font-size="15">1/1</text>
+<circle cx="110" cy="90" r="22"/>
+<text x="110" y="95" fill="currentColor" stroke="none" text-anchor="middle" >S0</text>
+<circle cx="330" cy="90" r="22"/>
+<text x="330" y="95" fill="currentColor" stroke="none" text-anchor="middle" >S1</text>
+<circle cx="330" cy="250" r="22"/>
+<text x="330" y="255" fill="currentColor" stroke="none" text-anchor="middle" >S2</text>
+<circle cx="110" cy="250" r="22"/>
+<text x="110" y="255" fill="currentColor" stroke="none" text-anchor="middle" >S3</text>
 </svg>
