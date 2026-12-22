@@ -6,7 +6,7 @@ title: Closure of context-free and deterministic languages
 order: 3
 prerequisites: [is-it-context-free]
 pyq_topics: [toc/cfg, toc/pumping, toc/regular]
-est_minutes: 50
+est_minutes: 65
 difficulty: core
 status: published
 needs_review: false
@@ -34,7 +34,11 @@ DCFL, and every DCFL is a CFL.
 | intersection | no | **no** |
 | complement | **yes** | **no** |
 | $\cap$ with a regular language | **yes** | **yes** |
+| $\cup$ with a regular language | **yes** | **yes** |
 | $-$ a regular language | **yes** | **yes** |
+| renaming letters (homomorphism) | no | **yes** |
+| inverse homomorphism | **yes** | **yes** |
+| quotient $L / R$, with $R$ regular | **yes** | **yes** |
 :::
 
 Regular languages are closed under all of these. The two classes above are almost opposites. A CFL may **guess**, so union is easy. A DCFL never guesses, so its yes and
@@ -64,6 +68,14 @@ Take $L_1 = \Sigma^*$. Then $L_1 - L_2$ is the complement of $L_2$.
 :::
 ::::
 
+:::trick{#trick-extreme title="Put Σ* or ∅ in place of one language" depth="quick"}
+To test “always context-free”, replace one language by $\Sigma^*$ or by $\varnothing$. If a bare complement appears, the claim is false.
+
+- **Works when:** you want to **kill** a claim. One bad case is enough.
+- **Fails when:** you want to prove “always”. $L_1 \cap L_2$ with $L_1 = \Sigma^*$ is just $L_2$, which looks safe. Intersection is still not safe.
+- **Example:** $L_1 - L_2$ with $L_1 = \Sigma^*$ is $\overline{L_2}$: not always context-free.
+:::
+
 :::trap{#trap-always title="“Not closed” means “not always”" depth="quick"}
 $L_1 \cap L_2$ **can** be context-free, or even empty. “Not closed” only says that some pair fails. Read the
 question twice: *necessarily*, *always* and *can be* have different answers.
@@ -81,7 +93,48 @@ question twice: *necessarily*, *always* and *can be* have different answers.
 :::
 :::practice{id="nx-toc-08-03-q01" view="row" title="One of four is not safe" depth="quick"}
 :::
+:::practice{id="nx-toc-08-03-q08" view="row" title="Subsets, finite and infinite unions" depth="quick"}
+:::
+
+## Deterministic languages
+
+**Spot it:** “deterministic context-free”, “DPDA”, “accepted without guessing”.
+
+A deterministic PDA has exactly one run for each string. So its yes and no can be swapped. But it cannot guess, and
+union, reversal, concatenation and star all need a guess.
+
+:::machine{#fig-deterministic spec="toc-08-deterministic" depth="quick"}
+:::
+
+**Rule:** DCFL: safe for complement and with a regular partner. Two DCFLs together are not safe.
+
+::::example{#ex-not-dcfl level="gate" title="Context-free, but not deterministic" depth="quick"}
+Show that $L = \{a^i b^j c^k : i \ne j \text{ or } j \ne k\}$ is not deterministic.
+
+:::step{why="If L were deterministic, its complement would be deterministic too."}
+Take the complement of $L$ and keep only the strings in $a^*b^*c^*$.
+:::
+
+:::step{why="The complement of “one pair differs” is “all pairs are equal”."}
+What is left is $\{a^n b^n c^n\}$, which is not even context-free.
+:::
+
+:::answer
+**Not deterministic.** $L$ itself is context-free: guess the pair that differs.
+:::
+::::
+
+:::trick{#trick-complement-test title="Look at the complement" depth="quick"}
+To show that a context-free language is **not deterministic**, show that its complement is not context-free.
+
+- **Works when:** the complement is a known bad language, such as $ww$.
+- **Fails when:** the complement is context-free. For the palindromes $ww^R$ it is, and still they are not deterministic. The test then says nothing.
+- **Example:** “not of the form $ww$” is context-free, its complement $ww$ is not. So no DPDA accepts it.
+:::
+
 :::practice{id="nx-toc-08-03-q02" view="row" title="The same question for DCFLs" depth="quick"}
+:::
+:::practice{id="nx-toc-08-03-q09" view="row" title="Its complement is not context-free" depth="quick"}
 :::
 
 ## With a regular language
@@ -111,6 +164,14 @@ $a^m b^n c^m d^n$ is not context-free, so $L$ cannot be context-free.
 **Not context-free.** One filter replaces a full pumping proof.
 :::
 ::::
+
+:::trick{#trick-sort title="Sort the letters so that the arcs cross" depth="quick"}
+If a language counts letters in **any order**, filter it with $a^*b^*c^*d^*$. Then draw the arcs.
+
+- **Works when:** the order you choose makes the arcs cross. You may pick any order of the letters.
+- **Fails when:** your order hides the cross. With $a^*c^*b^*d^*$ the pairs of $L$ stand side by side: context-free, and nothing is proved.
+- **Example:** $\#a = \#c$ and $\#b = \#d$: the order $a, b, c, d$ gives $a^m b^n c^m d^n$. Not context-free.
+:::
 
 :::proof{#why-beside of="L ∩ R is context-free" depth="deep"}
 Let the PDA for $L$ have states $Q$ and the DFA for $R$ states $D$. Build a PDA with states $Q \times D$ and the same
@@ -165,6 +226,14 @@ Only $\varepsilon$. The intersection is **finite**, so it is regular.
 :::
 ::::
 
+:::trick{#trick-free-counts title="Count what is still free" depth="quick"}
+Each new equation between the counts removes one free count. None left: finite, so **regular**.
+
+- **Works when:** the equations are linear and really different.
+- **Fails when:** one equation repeats another. $i = j$ and $2i = 2j$ is one condition, so $a^n b^n$ is left: not regular.
+- **Example:** two counts with $j = 2i$ and $i = 2j$: nothing is free. Only $\varepsilon$ is left.
+:::
+
 :::machine{#try-two spec="toc-08-try-two-languages" depth="quick"}
 :::
 :::pyq{id="cse-2017-1-cs-38" view="row" title="Union and intersection of aⁿbⁿcᵐ, aᵐbⁿcⁿ" tests="fig-overlap" depth="quick"}
@@ -204,17 +273,62 @@ Take any $u$ and add $u^R$. The string $uu^R$ is in $L$.
 :::
 ::::
 
+:::trick{#trick-repair title="Can every start be repaired?" depth="quick"}
+If each symbol can be made up for later, **every** string is a prefix: $\text{init}(L) = \Sigma^*$.
+
+- **Works when:** the letters may come in any order, as in “equally many a's and b's”.
+- **Fails when:** the blocks have a fixed order. For $a^n b^n$ the start `ba` can never be repaired.
+- **Example:** for $\#a = \#b$ the start `aab` needs one more `b`: `aabb`. Every other start works the same way.
+:::
+
 :::pyq{id="cse-1996-a-34" view="row" title="Prefixes when 0s and 1s are equal" tests="fig-prefix" depth="quick"}
 :::
 :::practice{id="nx-toc-08-03-q07" view="row" title="Prefixes of aⁿb²ⁿ" depth="quick"}
 :::
 
+## Rename letters, or cut off an end
+
+**Spot it:** a homomorphism such as $h(a) = 0$, $h(b) = 01$, or a quotient $L / R$.
+
+A homomorphism writes a fixed word for each letter. Do it inside the grammar rules and you have a grammar again. The
+quotient $L / R$ cuts an ending that is in $R$ off the strings of $L$.
+
+:::machine{#fig-rename spec="toc-08-rename" depth="quick"}
+:::
+
+**Rule:** both keep a language context-free, for regular $R$. The result can be simpler than $L$.
+
+::::example{#ex-quotient level="gate" title="Cut the b’s off aⁿbⁿ" depth="quick"}
+What is $L / R$ for $L = \{a^n b^n\}$ and $R = b^*$?
+
+:::step{why="x is in L / R when some y in R completes it to a string of L."}
+From $a^n b^n$ we may cut off any number of b's.
+:::
+
+:::answer
+$\{a^n b^k : k \le n\}$: context-free, and not regular.
+:::
+::::
+
+:::trick{#trick-erase title="Erase all letters but one" depth="quick"}
+Rename every other letter to $\varepsilon$. If the lengths that remain have growing gaps, the language was **not context-free**.
+
+- **Works when:** one block alone already has bad lengths.
+- **Fails when:** the lengths look fine. $a^n b^n c^n$ leaves $a^*$, which is regular. That proves nothing: it is still not context-free.
+- **Example:** $a^n b^{n^2}$ without its a's is $b^{n^2}$, the squares. Not context-free.
+:::
+
+:::practice{id="nx-toc-08-03-q10" view="row" title="When does the image become regular?" depth="quick"}
+:::
+:::practice{id="nx-toc-08-03-q11" view="row" title="Cut the c’s off aⁿbⁿcⁿ" depth="quick"}
+:::
+
 :::summary{#summary title="On one screen" depth="quick"}
 - CFL: safe for $\cup$, concatenation, star, reversal. Not for $\cap$, complement, $-$.
-- DCFL: safe for complement. Not for $\cup$, $\cap$, concatenation, star, reversal.
+- DCFL: safe for complement. Not for $\cup$, $\cap$, concatenation, star, reversal, renaming.
 - With a regular $R$: $L \cap R$ and $L - R$ are safe for both. $R - L$ is not safe for CFLs.
 - “Not closed” means “not always”. Watch the word *necessarily*.
 - Languages written out: find the set first, then its class.
-- Filter with a regular language to reach a known bad pattern.
+- Filter with a regular language, or erase letters, to reach a known bad pattern.
 - Prefixes: ask whether the string can still be saved.
 :::

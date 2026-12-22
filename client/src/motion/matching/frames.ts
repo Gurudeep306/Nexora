@@ -6,7 +6,7 @@
 import type { Arc, Card, Cell, MatchFrame, Part, Picture, Tone } from './picture.ts'
 import {
   balanced, blocksOf, brokenStep, classes, combine, condition, cut, ending, firstDifference, inSet, isContextFree, killer, pumped, relHas, relText,
-  shapeOf, total, verdictOf, type Balance, type LengthSet, type Pair, type PrefixLanguage, type PumpLanguage, type Rel, type SetOp, type Split,
+  shapeOf, total, verdictOf, CURVE, leavesAfter, looseHas, renamedRegular, type Balance, type LengthSet, type Pair, type PrefixLanguage, type PumpLanguage, type Rel, type SetOp, type Split, type CurveSet, type Image,
 } from './rules.ts'
 
 const cellsOf = (word: string, tone: (i: number) => Cell['tone'] = () => undefined): Cell[] => [...word].map((ch, i) => ({ id: `s${i}`, ch, tone: tone(i) }))
@@ -470,6 +470,128 @@ export function overlapFrames(l: Rel, r: Rel, op: SetOp): MatchFrame[] {
       result: `${words}.`,
       pic: { grid: { size: GRID, at: (i, j) => (R(i, j) ? 'result' : A(i, j) || B(i, j) ? 'gone' : 'none') } },
       stamp: { ok: true, text: words },
+    },
+  ]
+}
+
+/* ── Straight or curved ─────────────────────────────────────────────────── */
+
+export const CURVE_GRID = 10
+
+const jump = ([di, dj]: [number, number]) => list([...(di ? [many(di, 'a')] : []), ...(dj ? [many(dj, 'b')] : [])])
+
+export function curveFrames(set: CurveSet, step: [number, number]): MatchFrame[] {
+  const { name, has, first, works } = CURVE[set]
+  const out = leavesAfter(set, step)
+  const spot = (t: number) => `${first[0] + t * step[0]}, ${first[1] + t * step[1]}`
+  const grid = (hops: number): Picture => {
+    const hopped = new Set(Array.from({ length: hops + 1 }, (_, t) => spot(t)))
+    return { grid: { size: CURVE_GRID, at: (i, j) => (hops >= 0 && hopped.has(`${i}, ${j}`) ? (has(i, j) ? 'hop' : 'miss') : has(i, j) ? 'result' : 'none') } }
+  }
+  const frames: MatchFrame[] = [{ title: `All strings aⁱbʲ with ${name}`, text: 'One square is one string. Its column is i and its row is j. The filled squares are in the language.', pic: grid(-1) }]
+  const last = out ?? 3
+  for (let t = 1; t <= last; t++) {
+    const gone = t === out
+    frames.push({ title: `Add ${jump(step)}: now (${spot(t)})`, text: gone ? 'This pair is not in the language.' : 'Still in the language. Pumping adds the same piece again.', pic: grid(t) })
+  }
+  if (works)
+    frames.push(
+      out === null
+        ? { title: 'This jump stays inside for ever', text: 'The set is built from equal steps, so one stack can follow it.', result: 'Context-free.', pic: grid(last), stamp: { ok: true, text: 'Context-free' } }
+        : { title: 'This jump leaves the set', text: `But another one stays inside: add ${jump(works)}. The opponent would choose that one.`, result: 'Context-free. One jump that works is enough.', pic: grid(last), stamp: { ok: true, text: 'Context-free' } },
+    )
+  else frames.push({ title: 'No jump stays on a curve', text: 'Equal jumps run along a straight line. A line meets this curve in at most two squares, so every jump leaves it.', result: 'Not context-free.', pic: grid(last), stamp: { ok: false, text: 'Not context-free' } })
+  return frames
+}
+
+/* ── What the pumping lemma cannot see ──────────────────────────────────── */
+
+export function looseFrames(word: string): MatchFrame[] {
+  if (!word || !looseHas(word))
+    return [
+      { title: word ? `You choose ${word}` : 'You choose the empty string', text: 'The string must be in L and at least p symbols long.', pic: { cells: cellsOf(word) } },
+      { title: 'This string is not allowed', text: word ? 'It is not in L. After an a, the blocks of b, c and d must be equal.' : 'It is too short for any p.', result: 'Choose another one.', pic: { cells: cellsOf(word) }, stamp: { ok: false, text: 'Not a legal choice' } },
+    ]
+  const v = word[0]
+  const s: Split = { at: 0, v: 1, x: 0, y: 0 }
+  const a = v === 'a'
+  return [
+    { title: `You choose ${word}`, text: 'It is in L. Now the opponent cuts it.', pic: { cells: cellsOf(word) } },
+    { title: `The opponent takes v = ${v}, and y is empty`, text: a ? 'The rest, with its equal blocks, is not touched.' : 'There is no a, so the other blocks may have any length.', pic: { cells: pumpCells(word, s, 1), parts: splitParts(word, s) } },
+    { title: 'Write v twice', text: a ? `One more a. b, c and d are still equal, so ${pumped(word, s, 2)} is in L.` : `One more ${v}. Without an a, no block has to equal another.`, pic: { cells: pumpCells(word, s, 2), parts: splitParts(word, s, 2) } },
+    { title: 'Remove v', text: a ? 'One a fewer. If none is left, any lengths are allowed.' : `One ${v} fewer. Still no condition to break.`, pic: { cells: pumpCells(word, s, 0), parts: splitParts(word, s, 0) } },
+    { title: 'You never win this game', text: 'The same cut works for every string of L. So L passes the lemma, and the lemma says nothing about it.', pic: { cells: cellsOf(word) } },
+    { title: 'A filter finds the truth', text: 'Keep only the strings with exactly one a: L ∩ ab*c*d* is abⁿcⁿdⁿ. That is three counts for one stack.', result: 'L is not context-free, although it passes the lemma.', pic: { cells: cellsOf('abbccdd', (i) => (i ? 'ink' : undefined)), over: [[2, 3], [1, 4]].map(([from, to]) => ({ from, to, tone: 'bad' as const })), under: [[4, 5], [3, 6]].map(([from, to]) => ({ from, to, tone: 'bad' as const })) }, stamp: { ok: false, text: 'Not context-free' } },
+  ]
+}
+
+/* ── Deterministic languages ────────────────────────────────────────────── */
+
+export type Deterministic = 'swap' | 'guess' | 'union' | 'reverse'
+
+export function deterministicFrames(op: Deterministic): MatchFrame[] {
+  if (op === 'swap') {
+    const walk = (w: string) => [...w].reduce((h, c) => [...h, h[h.length - 1] + (c === 'a' ? 1 : -1)], [0])
+    const pic = (w: string, tone: Tone): Picture => ({ cells: cellsOf(w), walk: { heights: walk(w), tone } })
+    return [
+      { title: 'No guessing: one run for each string', text: 'A deterministic PDA for aⁿbⁿ reads aabb. The counter ends at 0, so it says yes.', pic: pic('aabb', 'ok') },
+      { title: 'On aab it says no', text: 'The counter ends at +1. This is its only run.', pic: pic('aab', 'bad') },
+      { title: 'Swap yes and no', text: 'The same run on aab now says yes, and aabb gets no. That is exactly the complement.', result: 'DCFLs are closed under complement.', pic: pic('aab', 'ok'), stamp: { ok: true, text: 'Closed under complement' } },
+    ]
+  }
+  if (op === 'guess') {
+    const word: Card = { id: 'w', title: 'the string', lines: ['abbcc'], row: 1 }
+    const one: Card = { id: 'one', title: 'guess: a = b?', lines: ['no'], row: 0, uses: ['w'] }
+    const two: Card = { id: 'two', title: 'guess: b = c?', lines: ['yes'], row: 0, uses: ['w'] }
+    return [
+      { title: 'A PDA with guesses has many runs', text: 'This one accepts aⁱbʲcᵏ with i = j or j = k, by guessing which pair to check. abbcc is accepted: one guess says yes.', pic: { cards: [word, one, { ...two, tone: 'ok' }] } },
+      { title: 'After the swap abbcc is still accepted', text: 'Now the other guess says yes. But no string is in a language and in its complement.', result: 'The swap needs a machine without guesses.', pic: { cards: [word, { ...one, lines: ['yes'], tone: 'bad' }, { ...two, lines: ['no'] }] }, stamp: { ok: false, text: 'Only for deterministic machines' } },
+    ]
+  }
+  if (op === 'union') {
+    const a: Card = { id: 'a', title: 'two DCFLs on aⁱbʲcᵏ', lines: ['i ≠ j', 'j ≠ k'], row: 2 }
+    const b: Card = { id: 'b', title: 'their union', lines: ['i ≠ j or j ≠ k'], row: 1, uses: ['a'] }
+    const c: Card = { id: 'c', title: 'complement, blocks in order', lines: ['i = j = k'], row: 0, uses: ['b'] }
+    return [
+      { title: 'Two deterministic languages', text: 'Each one compares a single pair of blocks. No guess is needed.', pic: { cards: [a] } },
+      { title: 'Suppose their union were deterministic', text: 'It is context-free: guess the pair that differs. But can it be done without a guess?', pic: { cards: [a, { ...b, tone: 'now' }] } },
+      { title: 'Then its complement would be too', text: 'Complement is safe for DCFLs, and so is the filter a*b*c*. What is left is aⁿbⁿcⁿ.', pic: { cards: [a, b, { ...c, tone: 'now' }] } },
+      { title: 'aⁿbⁿcⁿ is not even context-free', text: 'So the union is not deterministic.', result: 'DCFLs are not closed under union.', pic: { cards: [a, b, { ...c, tone: 'bad' }] }, stamp: { ok: false, text: 'Not closed' } },
+    ]
+  }
+  const nested = (n: number, from: number): Arc[] => Array.from({ length: n }, (_, k) => ({ from: from + n - 1 - k, to: from + n + k, tone: 'ink' as const }))
+  const twice: Arc[] = [{ from: 2, to: 3 }, { from: 2, to: 4 }, { from: 1, to: 5 }, { from: 1, to: 6 }].map((a) => ({ ...a, tone: 'ink' as const }))
+  const mark = (w: string, at: number) => cellsOf(w, (i) => (i === at ? 'now' : undefined))
+  return [
+    { title: 'The mark comes first: 1', text: '1 means “as many b’s as a’s”. The PDA reads the mark and knows its job: pop one a for each b.', pic: { cells: mark('1aabb', 0), over: nested(2, 1) } },
+    { title: 'The mark comes first: 2', text: '2 means “twice as many b’s”. Again it knows the job before it starts.', pic: { cells: mark('2aabbbb', 0), over: twice } },
+    { title: 'Reverse the string', text: 'Now the b’s come first and the mark comes last.', pic: { cells: mark('bbbbaa2', 6) } },
+    { title: 'After the b’s the job is still unknown', text: 'Should an a pop one b, or two? The mark would tell, but it has not been read.', pic: { cells: cellsOf('bbbbaa2', (i) => (i < 4 ? 'read' : i === 6 ? 'extra' : 'now')), parts: [{ from: 0, to: 3, text: 'pushed' }, { from: 4, to: 5, text: 'pop 1 or 2?' , tone: 'now' }] } },
+    { title: 'A guess solves it, but a DCFL has none', text: 'With a guess the reversed language is still context-free.', result: 'DCFLs are not closed under reversal.', pic: { cells: cellsOf('bbbbaa2') }, stamp: { ok: false, text: 'Not closed' } },
+  ]
+}
+
+/* ── Renaming ───────────────────────────────────────────────────────────── */
+
+export function renameFrames(x: Image, y: Image): MatchFrame[] {
+  const show = (w: string) => w || 'ε'
+  const rule = (p: string, q: string) => [`S → ${p}S${q}`, 'S → ε']
+  const before: Card = { id: 'g', title: 'L = aⁿbⁿ', lines: rule('a', 'b'), row: 0 }
+  const after: Card = { id: 'h', title: 'h(L)', lines: rule(x, y), row: 0 }
+  const word = x + x + y + y
+  const parts: Part[] = [...(x ? [{ from: 0, to: 2 * x.length - 1, text: 'from aa' }] : []), ...(y ? [{ from: 2 * x.length, to: word.length - 1, text: 'from bb' }] : [])]
+  const pow = (w: string) => (w.length > 1 ? `(${w})ⁿ` : w ? `${w}ⁿ` : '')
+  const regular = renamedRegular(x, y)
+  const name = !x && !y ? '{ε}' : `${pow(x)}${pow(y)}`
+  return [
+    { title: 'Start with a grammar for L', text: 'It writes one a and one b together.', pic: { cards: [before] } },
+    { title: `Write ${show(x)} for every a and ${show(y)} for every b`, text: 'Change the letters inside the rules. The variables stay, so the result is a grammar again.', pic: { cards: [before, { ...after, tone: 'now' }] } },
+    {
+      title: `aabb becomes ${show(word)}`,
+      text: `h(L) is ${name}. ${!regular ? 'The two sides still have to match.' : !x && !y ? 'Every letter is erased.' : !x || !y ? 'One side is erased, so nothing is left to compare.' : 'Both sides use the same word, so only an even number of copies is asked for.'}`,
+      result: regular ? 'Context-free, and even regular.' : 'Context-free.',
+      pic: { cards: [before, after], cells: cellsOf(word), parts },
+      stamp: { ok: true, text: regular ? 'Regular' : 'Context-free' },
     },
   ]
 }

@@ -254,6 +254,40 @@ export function verdictOf(has: (i: number, j: number) => boolean): Verdict {
   return { kind: rows.size > 8 ? 'cfl' : 'regular' }
 }
 
+/* ── Straight or curved: aⁱbʲ with a square or a power ──────────────────── */
+
+export type CurveSet = 'double' | 'between' | 'square' | 'power'
+export const CURVE_SETS: CurveSet[] = ['double', 'between', 'square', 'power']
+export const CURVE: Record<CurveSet, { name: string; has: (i: number, j: number) => boolean; first: [number, number]; works?: [number, number] }> = {
+  double: { name: 'j = 2i', has: (i, j) => j === 2 * i, first: [0, 0], works: [1, 2] },
+  between: { name: 'i ≤ j ≤ 2i', has: (i, j) => i <= j && j <= 2 * i, first: [0, 0], works: [1, 1] },
+  square: { name: 'j = i²', has: (i, j) => j === i * i, first: [0, 0] },
+  power: { name: 'j = 2ⁱ', has: (i, j) => j === 2 ** i, first: [0, 1] },
+}
+
+/** The first number of jumps by `step` from the first pair of the set that leaves it, or null when none does. */
+export function leavesAfter(set: CurveSet, [di, dj]: [number, number], max = 40): number | null {
+  const { has, first } = CURVE[set]
+  for (let t = 1; t <= max; t++) if (!has(first[0] + t * di, first[1] + t * dj)) return t
+  return null
+}
+
+/* ── A language the pumping lemma cannot catch ──────────────────────────── */
+
+/** aⁱbʲcᵏdˡ where one a or more forces j = k = ℓ. */
+export function looseHas(w: string): boolean {
+  const e = shape(w, /^(a*)(b*)(c*)(d*)$/)
+  return !!e && (e[0] === 0 || (e[1] === e[2] && e[2] === e[3]))
+}
+
+/* ── Renaming the letters of aⁿbⁿ ───────────────────────────────────────── */
+
+export const IMAGES = ['0', '1', '01', ''] as const
+export type Image = (typeof IMAGES)[number]
+
+/** xⁿyⁿ is regular exactly when a side disappears or both sides are the same word (of these four). */
+export const renamedRegular = (x: Image, y: Image) => !x || !y || x === y
+
 /* ── Prefixes ───────────────────────────────────────────────────────────── */
 
 export type PrefixLanguage = 'equal' | 'blocks'

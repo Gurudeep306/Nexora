@@ -25,6 +25,10 @@ content/gate-notes/<subject>/machines/<name>.json   →   :::machine{#fig-x spec
 | `step` | A PDA and a DFA run in step: ∩ R and − R |
 | `overlap` | Two conditions on aⁱbʲ, an operation, and the name of the result |
 | `prefix` | Can this string still be saved? |
+| `curve` | aⁱbʲ with a straight or curved condition on a grid, and one jump repeated |
+| `loose` | A language that passes the pumping lemma and is still not context-free |
+| `deterministic` | Complement, guesses, union and reversal for deterministic PDAs |
+| `rename` | The letters of aⁿbⁿ replaced inside its grammar (homomorphism) |
 | `jobs` | Build it yourself: a push or pop job for each symbol |
 | `meet` | Build it yourself: two context-free languages with a given intersection |
 
