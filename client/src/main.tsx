@@ -12,6 +12,7 @@ import '@fontsource-variable/newsreader/opsz.css'
 // Nexora Ink faces (docs/redesign/01 §5): declared for everyone, downloaded only
 // where used — under <html data-ui="ink">, and Devanagari only when Hindi is on screen.
 import '@fontsource-variable/inter/opsz.css'
+import './styles/ink-rupee.css' // the rupee sign alone, not the 130 kB file that holds it (after Inter)
 import '@fontsource-variable/newsreader/opsz-italic.css'
 import './styles/ink-devanagari.css' // the Devanagari faces with their unicode-range
 import './index.css'
@@ -42,11 +43,15 @@ import { ThemeProvider } from './context/ThemeContext'
 import { InkMotionConfig } from './theme/InkMotionConfig'
 import { DefaultStyleSync } from './components/look/DefaultStyleSync'
 import { initFaviconFx } from './lib/faviconFx'
+import { apiUrl } from './lib/api'
+import { startBoot } from './lib/boot'
 import { initSentry } from './lib/sentry'
 import { initVitals } from './lib/vitals'
 
 initSentry()
 initVitals()
+// Who is here and what the site allows: asked before the first render (index.html usually has already).
+startBoot([apiUrl('/api/auth/status'), apiUrl('/api/site/status')])
 // The first-paint script has already put the chosen fonts on <html>; start
 // fetching them now, before React renders, so the swap is as early as it can be.
 void loadUiFont(document.documentElement.dataset.font ?? '')

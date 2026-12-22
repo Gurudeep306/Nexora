@@ -1,5 +1,6 @@
-import { createContext, useCallback, useContext, useEffect, useState, type ReactNode } from 'react'
+import { createContext, useCallback, useContext, useEffect, useRef, useState, type ReactNode } from 'react'
 import { api, SITE_ACCESS_EVENT } from '@/lib/api'
+import { partsLoaded } from '@/lib/pageLazy'
 import { setApiCacheScope } from '@/hooks/useApi'
 
 export interface User {
@@ -77,6 +78,8 @@ export function AuthProvider({ children }: { children: ReactNode }) {
   // changes (set during render so no child ever reads another user's cache).
   if (!loading) setApiCacheScope(user?.username ?? null)
 
+  const first = useRef(true)
+
   const refresh = useCallback(async () => {
     try {
       const res = await api.get<{
@@ -89,6 +92,9 @@ export function AuthProvider({ children }: { children: ReactNode }) {
       if (res.banned) {
         window.dispatchEvent(new CustomEvent(SITE_ACCESS_EVENT, { detail: { code: 'account_banned', ban: res.banned } }))
       }
+      // The opening screen gives way to the whole page, not to its frame and then its parts.
+      if (first.current && res.authenticated) await partsLoaded()
+      first.current = false
       setUser(res.authenticated && res.user ? res.user : null)
       setOauthPending(res.authenticated ? null : (res.oauthPending ?? null))
       setRevision((value) => value + 1)

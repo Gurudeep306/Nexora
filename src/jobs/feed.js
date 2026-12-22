@@ -1,10 +1,10 @@
 // Jobs: the feed's in-memory index (docs/jobs/README.md §13.2, §14).
 //
 // Every open, published opening is kept in memory in a light form (no
-// description), rebuilt a minute after any change and at most every two
-// minutes. Filtering, counting the filter options and sorting all happen on
-// this index, so every filter combination answers in a few milliseconds and
-// each filter's counts are "disjunctive": the counts of one filter ignore that
+// description), rebuilt at most every 90 seconds after a change. The rows are
+// sorted once for each index and what the filters read (early career, last
+// date, cities) is worked out as they load, so a search is one pass over the
+// rows with only the chosen filters. Each filter's counts are "disjunctive": the counts of one filter ignore that
 // filter's own choices, so ticking Bengaluru still shows how many are in Pune.
 'use strict';
 
@@ -14,7 +14,7 @@ const { FIELD_LABELS } = require('./cse');
 const { FAMILY_LABELS, TECH_FAMILIES } = require('./families');
 
 const REFRESH_MS = 120e3;
-let cache = null; // { at, rows, companies }
+let cache = null; // the index: see load()
 let loading = null;
 
 const LEVEL_LABELS = { internship: 'Internship', entry: 'Entry level / fresher', junior: 'Junior', mid: 'Mid level', senior: 'Senior', lead: 'Lead / staff / principal', manager: 'Manager', director: 'Director and above' };
@@ -33,13 +33,62 @@ const citiesFor = (r, f) => (f.where === 'india' ? r.citiesIn : f.where === 'abr
 const SLICE = 800;
 const tick = () => new Promise((r) => setImmediate(r));
 
+/** One value kept once: rows that share a list of skills or places share one object. */
+function shared(read) {
+  const seen = new Map();
+  return (json) => {
+    const key = json || '[]';
+    let v = seen.get(key);
+    if (v === undefined) {
+      let list = [];
+      try { list = JSON.parse(key); } catch { /* stored by us; empty on damage */ }
+      v = read(Array.isArray(list) ? list : []);
+      seen.set(key, v);
+    }
+    return v;
+  };
+}
+
 async function load() {
   await ensureJobsSchema();
   const now = new Date().toISOString();
   const companies = new Map(
     (await all("SELECT id, name, domain, kind, logo_url, state FROM jobs_companies WHERE state <> 'hidden'")).map((c) => [c.id, c]),
   );
-  const out = [];
+  const idx = {
+    at: 0,
+    rows: [],
+    companies,
+    byCompany: new Map(), // company id → its rows, newest first
+    cityName: new Map(),
+    skillName: new Map(),
+    orders: {}, // sort name → every row in that order
+    lists: new Map(), // recent filters → the matching rows, in order (paging reads slices)
+    facets: new Map(), // recent filters → their counts
+    answers: new Map(), // recent whole answers
+  };
+  const readers = {
+    // A company's card fields, one object for all its rows.
+    company: new Map([...companies.values()].map((c) => [c.id, { id: c.id, name: c.name, domain: c.domain, kind: c.kind }])),
+    lower: new Map([...companies.values()].map((c) => [c.id, c.name.toLowerCase()])),
+    skills: shared((list) => {
+      const skills = list.slice(0, 12).map((s) => ({ id: s.id, name: s.name }));
+      for (const s of skills) idx.skillName.set(s.id, s.name);
+      return skills;
+    }),
+    places: shared((places) => {
+      const inIndia = new Set();
+      const abroad = new Set();
+      for (const p of places) {
+        if (!p.city) continue;
+        const k = cityKey(p.city);
+        idx.cityName.set(k, p.city);
+        (p.country === 'IN' ? inIndia : abroad).add(k);
+      }
+      return { places, citiesIn: [...inIndia], citiesOut: [...abroad] };
+    }),
+    csv: new Map(),
+  };
   let after = 0;
   for (;;) {
     const rows = await all(
@@ -53,43 +102,86 @@ async function load() {
     );
     if (!rows.length) break;
     after = rows[rows.length - 1].id;
-    addRows(rows, companies, out);
+    addRows(rows, readers, idx.rows);
     if (rows.length < SLICE) break;
     await tick();
   }
-  cache = { at: Date.now(), rows: out, companies };
+  await tick();
+  // The two orders every visitor uses, ready before anyone asks.
+  for (const r of ordered(idx, 'new')) {
+    const mine = idx.byCompany.get(r.company_id);
+    if (mine) mine.push(r);
+    else idx.byCompany.set(r.company_id, [r]);
+  }
+  await tick();
+  ordered(idx, 'early');
+  await tick();
+  idx.at = Date.now();
+  cache = idx;
   dirty = false;
-  answers.clear();
   return cache;
 }
 
-function addRows(rows, companies, out) {
+function addRows(rows, readers, out) {
+  const csv = (v) => {
+    const key = v || '';
+    let list = readers.csv.get(key);
+    if (!list) readers.csv.set(key, (list = splitCsv(key)));
+    return list;
+  };
   for (const r of rows) {
-    const c = companies.get(r.company_id);
-    if (!c) continue;
-    let skills = [];
-    let places = [];
-    try { skills = JSON.parse(r.skills || '[]').slice(0, 12).map((s) => ({ id: s.id, name: s.name })); } catch { /* stored by us; empty on damage */ }
-    try { places = JSON.parse(r.places || '[]'); } catch { /* ditto */ }
-    out.push({
-      ...r,
-      skills,
+    const company = readers.company.get(r.company_id);
+    if (!company) continue;
+    const { places, citiesIn, citiesOut } = readers.places(r.places);
+    const row = {
+      id: r.id,
+      company_id: company.id,
+      title: r.title,
+      field: r.field,
+      family: r.family || 'other',
+      tech: r.tech,
+      level: r.level,
+      type: r.type,
+      workplace: r.workplace,
       places,
-      countries: splitCsv(r.countries),
-      cities: splitCsv(r.city_keys),
+      countries: csv(r.countries),
+      in_india: r.in_india,
+      remote: r.remote,
+      cities: csv(r.city_keys),
       // City keys by country, so the India view lists only Indian cities (a job in
       // Mexico City and Bengaluru counts under Bengaluru only).
-      citiesIn: [...new Set(places.filter((p) => p.city && p.country === 'IN').map((p) => cityKey(p.city)))],
-      citiesOut: [...new Set(places.filter((p) => p.city && p.country !== 'IN').map((p) => cityKey(p.city)))],
-      company: { id: c.id, name: c.name, domain: c.domain, kind: c.kind },
+      citiesIn,
+      citiesOut,
+      pay_min: r.pay_min,
+      pay_max: r.pay_max,
+      pay_currency: r.pay_currency,
+      pay_period: r.pay_period,
+      pay_inr_min: r.pay_inr_min,
+      pay_inr_max: r.pay_inr_max,
+      exp_min: r.exp_min,
+      exp_max: r.exp_max,
+      posted_at: r.posted_at,
+      first_seen: r.first_seen,
+      last_checked: r.last_checked,
+      closes_at: r.closes_at,
+      version: r.version,
+      source_id: r.source_id,
+      tier: r.tier,
+      trust: r.trust,
+      skills: readers.skills(r.skills),
+      company,
       when: Date.parse(r.posted_at || r.first_seen) || 0,
       seen: Date.parse(r.first_seen) || 0,
+      closes: Date.parse(r.closes_at || '') || 0, // 0: no last date
+      early: false,
+      step: 0,
       // Kept small: with every role there are tens of thousands of rows in a
       // 1 GB server's memory (docs/jobs/research/fetching.md §3).
-      search: `${String(r.search_text || '').slice(0, 360)} ${c.name.toLowerCase()}`,
-      search_text: undefined,
-      family: r.family || 'other',
-    });
+      search: `${String(r.search_text || '')} ${readers.lower.get(company.id)}`,
+    };
+    row.early = isEarly(row);
+    row.step = earlyStep(row);
+    out.push(row);
   }
 }
 
@@ -166,6 +258,7 @@ function parseFilters(q = {}) {
 const inBand = (min, from, to, max = null) => (from <= 0 ? min <= to && (max == null || max <= to + 2) : min > from && min <= to);
 
 // One test per filter, so a facet can be counted with every filter except its own.
+// A filter nobody chose passes every row: activeTests() leaves it out.
 const TESTS = {
   where: (r, f) => {
     if (f.where === 'world') return true;
@@ -200,14 +293,45 @@ const TESTS = {
     return true;
   },
   posted: (r, f) => f.posted == null || r.when >= Date.now() - f.posted * 86400e3,
-  closing: (r, f) => {
-    if (f.closing == null) return true;
-    const c = Date.parse(r.closes_at || '');
-    return Number.isFinite(c) && c >= Date.now() && c <= Date.now() + f.closing * 86400e3;
-  },
+  closing: (r, f) => f.closing == null || closesWithin(r, f.closing, Date.now()),
   source: (r, f) => f.source === 'all' || r.tier <= 2,
-  early: (r, f) => !f.early || isEarly(r),
+  early: (r, f) => !f.early || r.early,
 };
+const closesWithin = (r, days, now) => r.closes >= now && r.closes > 0 && r.closes <= now + days * 86400e3;
+
+const CHOSEN = {
+  where: (f) => f.where !== 'world',
+  q: (f) => !!f.q,
+  city: (f) => f.city.length > 0,
+  country: (f) => f.country.length > 0,
+  workplace: (f) => f.workplace.length > 0,
+  type: (f) => f.type.length > 0,
+  level: (f) => f.level.length > 0,
+  field: (f) => f.field.length > 0,
+  family: (f) => f.family.length > 0,
+  company: (f) => f.company.length > 0,
+  kind: (f) => f.kind.length > 0,
+  skills: (f) => f.skills.length > 0,
+  exp: (f) => f.expFrom != null || f.expTo != null || f.expStated,
+  pay: (f) => f.ctcMin != null || f.ctcMax != null || f.payStated,
+  posted: (f) => f.posted != null,
+  closing: (f) => f.closing != null,
+  source: (f) => f.source !== 'all',
+  early: (f) => f.early,
+};
+/** The filters that can reject a row, as [name, test]. The text search runs last: it is the dearest. */
+function activeTests(f) {
+  const names = Object.keys(TESTS).filter((k) => k !== 'q' && CHOSEN[k](f));
+  if (CHOSEN.q(f)) names.push('q');
+  return names.map((k) => [k, k === 'q' ? wordTest(f) : TESTS[k]]);
+}
+function wordTest(f) {
+  const words = f.q.split(/\s+/);
+  return (r) => {
+    for (const w of words) if (!r.search.includes(w)) return false;
+    return true;
+  };
+}
 
 function matches(r, f, except = null) {
   for (const [k, t] of Object.entries(TESTS)) if (k !== except && !t(r, f)) return false;
@@ -224,13 +348,21 @@ function earlyStep(r) {
   if (r.exp_min != null) return r.exp_min <= 1 ? 1 : r.exp_min <= 3 ? 2 : r.exp_min <= 5 ? 4 : 5;
   return 3;
 }
+const newest = (a, b) => b.when - a.when || b.id - a.id;
 const SORTS = {
-  early: (a, b) => earlyStep(a) - earlyStep(b) || b.when - a.when || b.id - a.id,
-  new: (a, b) => b.when - a.when || b.id - a.id,
-  pay: (a, b) => (b.pay_inr_max ?? b.pay_inr_min ?? -1) - (a.pay_inr_max ?? a.pay_inr_min ?? -1) || b.when - a.when,
-  closing: (a, b) => (Date.parse(a.closes_at || '') || 9e15) - (Date.parse(b.closes_at || '') || 9e15) || b.when - a.when,
-  exp: (a, b) => (a.exp_min ?? 99) - (b.exp_min ?? 99) || b.when - a.when,
+  early: (a, b) => a.step - b.step || newest(a, b),
+  new: newest,
+  pay: (a, b) => (b.pay_inr_max ?? b.pay_inr_min ?? -1) - (a.pay_inr_max ?? a.pay_inr_min ?? -1) || newest(a, b),
+  closing: (a, b) => (a.closes || 9e15) - (b.closes || 9e15) || newest(a, b),
+  exp: (a, b) => (a.exp_min ?? 99) - (b.exp_min ?? 99) || newest(a, b),
 };
+// These two are worked out per search, on top of an order that is ready.
+const BASE_ORDER = { relevance: 'new', match: 'early' };
+/** Every row in one order, sorted once for each index: a search filters it and never sorts. */
+function ordered(idx, sort) {
+  if (!idx.orders[sort]) idx.orders[sort] = idx.rows.slice().sort(SORTS[sort]);
+  return idx.orders[sort];
+}
 
 function relevance(r, f) {
   if (!f.q) return 0;
@@ -247,8 +379,8 @@ function relevance(r, f) {
 /**
  * Best match for the skills a member says they know: the share of the asked
  * skills they have, counted over at least four so a posting that names one
- * skill does not beat one that names six and matches five. Early career
- * first between equals.
+ * skill does not beat one that names six and matches five. The rows come in
+ * the "early" order, which stays between equals (the sort is stable).
  */
 function byMatch(rows, f) {
   const have = new Set(f.have);
@@ -257,22 +389,29 @@ function byMatch(rows, f) {
     for (const s of r.skills) if (have.has(s.id)) n++;
     return n / Math.max(4, r.skills.length);
   };
-  return rows.map((r) => [score(r), r]).sort((a, b) => b[0] - a[0] || SORTS.early(a[1], b[1])).map((x) => x[1]);
+  return rows.map((r) => [score(r), r]).sort((a, b) => b[0] - a[0]).map((x) => x[1]);
 }
 
-const tally = (rows, keyFn) => {
+/** Counts of each value `keysOf` gives (one value, or a list of them) over several lists of rows. */
+function tally(lists, keysOf) {
   const m = new Map();
-  for (const r of rows) for (const k of [].concat(keyFn(r) || [])) if (k) m.set(k, (m.get(k) || 0) + 1);
+  const add = (k) => { if (k) m.set(k, (m.get(k) || 0) + 1); };
+  for (const rows of lists) {
+    for (const r of rows) {
+      const keys = keysOf(r);
+      if (Array.isArray(keys)) for (const k of keys) add(k);
+      else add(keys);
+    }
+  }
   return m;
-};
+}
+/** How many rows pass `test` over several lists. */
+function tallyIf(lists, test) {
+  let n = 0;
+  for (const rows of lists) for (const r of rows) if (test(r)) n++;
+  return n;
+}
 
-/**
- * Which filters reject each row, in one pass: a row that fails none counts
- * everywhere; one that fails exactly one filter still counts in that filter's
- * own options (disjunctive counts); the rest count nowhere. Replaces one full
- * scan per filter (about 14) with one.
- */
-/** An early-career opening: what freshers and students can apply to. */
 // Early career: internships and apprenticeships, and roles a fresher can
 // apply to. Years stated by the employer decide (at most 1 to start, and a
 // range that ends by 3); a senior, lead or manager title never counts, even
@@ -285,53 +424,61 @@ function isEarly(r) {
   return r.level === 'entry' || r.level === 'junior';
 }
 
+/**
+ * Which filters reject each row, in one pass: a row that fails none counts
+ * everywhere; one that fails exactly one filter still counts in that filter's
+ * own options (disjunctive counts); the rest count nowhere. Rows keep the
+ * order they came in.
+ */
 function sortByFailure(rows, f) {
   const pass = [];
   const onlyFails = new Map(); // filter → rows failing only it
-  const keys = Object.keys(TESTS);
+  const tests = activeTests(f);
+  const n = tests.length;
   for (const r of rows) {
-    let failed = null;
-    let two = false;
-    for (const k of keys) {
-      if (!TESTS[k](r, f)) {
-        if (failed) { two = true; break; }
-        failed = k;
+    let failed = -1;
+    let i = 0;
+    for (; i < n; i++) {
+      if (!tests[i][1](r, f)) {
+        if (failed >= 0) break;
+        failed = i;
       }
     }
-    if (two) continue;
-    if (!failed) pass.push(r);
+    if (i < n) continue; // two filters reject it
+    if (failed < 0) pass.push(r);
     else {
-      if (!onlyFails.has(failed)) onlyFails.set(failed, []);
-      onlyFails.get(failed).push(r);
+      const name = tests[failed][0];
+      const list = onlyFails.get(name);
+      if (list) list.push(r);
+      else onlyFails.set(name, [r]);
     }
   }
   return { pass, onlyFails };
 }
 
-function facets(rows, f, companies, split = sortByFailure(rows, f)) {
-  const sub = (except) => {
-    const extra = split.onlyFails.get(except);
-    return extra ? split.pass.concat(extra) : split.pass;
-  };
+function facets(idx, f, split) {
+  const { companies, cityName, skillName } = idx;
+  // The rows one filter's options are counted over: every match, plus those only that filter rejects.
+  const sub = (name) => (split.onlyFails.has(name) ? [split.pass, split.onlyFails.get(name)] : [split.pass]);
+  const now = Date.now();
   const out = {};
   const byCount = (m, label, top = 40) => [...m.entries()].sort((a, b) => b[1] - a[1]).slice(0, top).map(([value, count]) => ({ value, label: label(value), count }));
-  const cityName = new Map();
-  for (const r of rows) for (const p of r.places) if (p.city) cityName.set(cityKey(p.city), p.city);
-  out.city = byCount(tally(sub('city'), (r) => [...citiesFor(r, f), r.remote ? 'remote' : null]), (v) => (v === 'remote' ? 'Remote' : cityName.get(v) || v), 60);
+  const cities = tally(sub('city'), (r) => citiesFor(r, f));
+  const remote = tallyIf(sub('city'), (r) => r.remote);
+  if (remote) cities.set('remote', remote);
+  out.city = byCount(cities, (v) => (v === 'remote' ? 'Remote' : cityName.get(v) || v), 60);
   out.workplace = byCount(tally(sub('workplace'), (r) => r.workplace || (r.remote ? 'remote' : null)), (v) => WORKPLACE_LABELS[v] || v);
   out.type = byCount(tally(sub('type'), (r) => r.type), (v) => TYPE_LABELS[v] || v);
-  out.level = Object.keys(LEVEL_LABELS).map((v) => ({ value: v, label: LEVEL_LABELS[v], count: 0 }));
   const lv = tally(sub('level'), (r) => r.level);
-  for (const x of out.level) x.count = lv.get(x.value) || 0;
+  out.level = Object.keys(LEVEL_LABELS).map((v) => ({ value: v, label: LEVEL_LABELS[v], count: lv.get(v) || 0 }));
   out.field = byCount(tally(sub('field'), (r) => r.field), (v) => FIELD_LABELS[v] || v);
-  const famRows = sub('family');
-  out.family = byCount(tally(famRows, (r) => r.family), (v) => FAMILY_LABELS[v] || v);
-  out.tech = famRows.filter((r) => r.tech === 1).length;
+  out.family = byCount(tally(sub('family'), (r) => r.family), (v) => FAMILY_LABELS[v] || v);
+  out.tech = tallyIf(sub('family'), (r) => r.tech === 1);
   out.kind = byCount(tally(sub('kind'), (r) => r.company.kind), (v) => KIND_LABELS[v] || v);
   out.company = byCount(tally(sub('company'), (r) => r.company_id), (v) => companies.get(v)?.name || v, 400);
-  const skillName = new Map();
-  for (const r of rows) for (const s of r.skills) skillName.set(s.id, s.name);
-  out.skills = byCount(tally(sub('skills'), (r) => r.skills.map((s) => s.id)), (v) => skillName.get(v) || v, 80);
+  const skillCounts = new Map();
+  for (const rows of sub('skills')) for (const r of rows) for (const s of r.skills) skillCounts.set(s.id, (skillCounts.get(s.id) || 0) + 1);
+  out.skills = byCount(skillCounts, (v) => skillName.get(v) || v, 80);
   out.country = byCount(tally(sub('country'), (r) => r.countries), (v) => v, 60);
   const expRows = sub('exp');
   out.exp = [
@@ -340,18 +487,16 @@ function facets(rows, f, companies, split = sortByFailure(rows, f)) {
     { value: '3-5', label: '4–5 years', from: 3, to: 5 },
     { value: '5-8', label: '6–8 years', from: 5, to: 8 },
     { value: '8-99', label: '9+ years', from: 8, to: 99 },
-  ].map((b) => ({ ...b, count: expRows.filter((r) => r.exp_min != null && inBand(r.exp_min, b.from, b.to, r.exp_max)).length }));
-  out.expStated = expRows.filter((r) => r.exp_min != null).length;
+  ].map((b) => ({ ...b, count: tallyIf(expRows, (r) => r.exp_min != null && inBand(r.exp_min, b.from, b.to, r.exp_max)) }));
+  out.expStated = tallyIf(expRows, (r) => r.exp_min != null);
   const payRows = sub('pay');
-  out.payStated = payRows.filter((r) => r.pay_min != null || r.pay_max != null).length;
-  out.ctc = [3, 6, 10, 15, 20, 30, 50].map((l) => ({ value: l, label: `${l}+ LPA`, count: payRows.filter((r) => (r.pay_inr_max ?? r.pay_inr_min ?? -1) >= l * 1e5).length }));
-  const postedRows = sub('posted');
-  out.posted = [1, 3, 7, 14, 30].map((d) => ({ value: d, label: d === 1 ? 'Last 24 hours' : `Last ${d} days`, count: postedRows.filter((r) => r.when >= Date.now() - d * 86400e3).length }));
-  const closingRows = sub('closing');
-  out.closing = [3, 7, 14, 30].map((d) => ({ value: d, label: `Closing in ${d} days`, count: closingRows.filter((r) => { const c = Date.parse(r.closes_at || ''); return Number.isFinite(c) && c >= Date.now() && c <= Date.now() + d * 86400e3; }).length }));
+  out.payStated = tallyIf(payRows, (r) => r.pay_min != null || r.pay_max != null);
+  out.ctc = [3, 6, 10, 15, 20, 30, 50].map((l) => ({ value: l, label: `${l}+ LPA`, count: tallyIf(payRows, (r) => (r.pay_inr_max ?? r.pay_inr_min ?? -1) >= l * 1e5) }));
+  out.posted = [1, 3, 7, 14, 30].map((d) => ({ value: d, label: d === 1 ? 'Last 24 hours' : `Last ${d} days`, count: tallyIf(sub('posted'), (r) => r.when >= now - d * 86400e3) }));
+  out.closing = [3, 7, 14, 30].map((d) => ({ value: d, label: `Closing in ${d} days`, count: tallyIf(sub('closing'), (r) => closesWithin(r, d, now)) }));
+  out.early = tallyIf(sub('early'), (r) => r.early);
   const srcRows = sub('source');
-  out.early = sub('early').filter(isEarly).length;
-  out.source = [{ value: 'all', label: 'All sources', count: srcRows.length }, { value: 'own', label: "Company's own site only", count: srcRows.filter((r) => r.tier <= 2).length }];
+  out.source = [{ value: 'all', label: 'All sources', count: tallyIf(srcRows, () => true) }, { value: 'own', label: "Company's own site only", count: tallyIf(srcRows, (r) => r.tier <= 2) }];
   return out;
 }
 
@@ -401,36 +546,87 @@ function card(r) {
   };
 }
 
-// Recent answers, for the same index only (many visitors open the same first page).
-const answers = new Map();
+// Recent work, kept with the index it was done on (a rebuild drops it all):
+// whole answers (many visitors open the same first page), the matching rows
+// (the next page of a list is a slice) and the counts (a new sort or page
+// keeps them). A minute at most, since "last 24 hours" moves with the clock.
+const KEEP_MS = 60e3;
 const ANSWERS_MAX = 200;
+const LISTS_MAX = 24; // each holds up to one pointer per opening
+const FACETS_MAX = 100;
+function kept(map, key, max, make) {
+  const hit = map.get(key);
+  if (hit && Date.now() - hit.at < KEEP_MS) return hit.value;
+  const value = make();
+  map.delete(key);
+  if (map.size >= max) map.delete(map.keys().next().value);
+  map.set(key, { at: Date.now(), value });
+  return value;
+}
 
 async function search(query = {}, { limit = 30, offset = 0, withFacets = true } = {}) {
   const idx = await index();
-  const { rows, companies } = idx;
   const f = parseFilters(query);
-  const key = JSON.stringify([f, limit, offset, withFacets]);
-  const hit = answers.get(key);
-  if (hit && hit.idx === idx && Date.now() - hit.at < 60e3) return hit.value;
-  const split = sortByFailure(rows, f);
-  let hits = split.pass.slice();
-  if (f.sort === 'match') hits = byMatch(hits, f);
-  else if (f.sort === 'relevance') hits = hits.map((r) => [relevance(r, f), r]).sort((a, b) => b[0] - a[0] || b[1].when - a[1].when).map((x) => x[1]);
-  else hits.sort(SORTS[f.sort]);
   const lim = Math.max(1, Math.min(100, Number(limit) || 30));
   const off = Math.max(0, Number(offset) || 0);
-  const value = {
-    total: hits.length,
-    items: hits.slice(off, off + lim).map(card),
-    facets: withFacets ? facets(rows, f, companies, split) : undefined,
-    filters: f,
-  };
-  if (answers.size >= ANSWERS_MAX) answers.delete(answers.keys().next().value);
-  answers.set(key, { idx, at: Date.now(), value });
-  return value;
+  // Everything that changes an answer is in its key; the counts do not depend on the order.
+  const { sort, have, ...choice } = f;
+  const filterKey = JSON.stringify(choice);
+  const listKey = `${sort}|${have.join()}|${filterKey}`;
+  return kept(idx.answers, `${lim}|${off}|${withFacets}|${listKey}`, ANSWERS_MAX, () => {
+    let split = null;
+    const hits = kept(idx.lists, listKey, LISTS_MAX, () => {
+      split = sortByFailure(ordered(idx, BASE_ORDER[sort] || sort), f);
+      if (sort === 'match') return byMatch(split.pass, f);
+      if (sort !== 'relevance' || !f.q) return split.pass;
+      return split.pass.map((r) => [relevance(r, f), r]).sort((a, b) => b[0] - a[0] || b[1].when - a[1].when).map((x) => x[1]);
+    });
+    return {
+      total: hits.length,
+      items: hits.slice(off, off + lim).map(card),
+      facets: withFacets ? kept(idx.facets, filterKey, FACETS_MAX, () => facets(idx, f, split || sortByFailure(idx.rows, f))) : undefined,
+      filters: f,
+    };
+  });
 }
+
+/**
+ * Up to four more at the same company and up to five like it elsewhere (same
+ * field, closest level, most skills in common; one per company), so a big
+ * employer never crowds out the rest. Kept for each opening like any answer.
+ */
+async function similar(o) {
+  const idx = await index();
+  return kept(idx.answers, `similar|${o.id}|${o.version}`, ANSWERS_MAX, () => {
+    let asked = [];
+    try { asked = JSON.parse(o.skills || '[]'); } catch { /* stored by us; empty on damage */ }
+    const skills = new Set(asked.map((s) => s.id));
+    const common = (r) => r.skills.reduce((n, s) => n + (skills.has(s.id) ? 1 : 0), 0);
+    const score = (r, shared) => shared + (r.level === o.level ? 3 : 0) + (r.type === o.type ? 1 : 0);
+    const best = (a, b) => b[0] - a[0] || b[1].when - a[1].when;
+    const same = (idx.byCompany.get(o.company_id) || []).filter((r) => r.id !== o.id).map((r) => [score(r, common(r)), r]);
+    const like = [];
+    for (const r of idx.rows) {
+      if (r.field !== o.field || r.in_india !== o.in_india || r.company_id === o.company_id) continue;
+      const shared = common(r);
+      if (r.level === o.level || shared >= 2) like.push([score(r, shared), r]);
+    }
+    const seen = new Set();
+    const spread = like.sort(best).filter(([, r]) => !seen.has(r.company_id) && seen.add(r.company_id));
+    return [...same.sort(best).slice(0, 4), ...spread.slice(0, 5)].map(([, r]) => card(r));
+  });
+}
+
+/** Work a page needs from the whole index, done once for each index: `make(idx)` under a name. */
+async function once(name, make) {
+  const idx = await index();
+  return kept(idx.answers, `once|${name}`, ANSWERS_MAX, () => make(idx));
+}
+
+/** Build the list before the first visitor asks for it (at boot). */
+const warm = () => search({}).then(() => {});
 
 /** Rebuild the index now and wait for it (tests, and right after staff publish). */
 const reload = () => load();
 
-module.exports = { isEarly, index, invalidate, reload, search, parseFilters, matches, card, payText, LEVEL_LABELS, TYPE_LABELS, WORKPLACE_LABELS };
+module.exports = { isEarly, similar, once, warm, index, invalidate, reload, search, parseFilters, matches, card, payText, LEVEL_LABELS, TYPE_LABELS, WORKPLACE_LABELS };

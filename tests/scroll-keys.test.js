@@ -101,7 +101,7 @@ test('no frame jumps a page to the top: scroll is restored by the router', () =>
   const layout = read('components/layout/AppLayout.tsx');
   assert.match(layout, /<AppErrorBoundary>\s*<Suspense fallback=\{null\}>\{[^}]*\? <AdminFrame \/> : <InkShell \/>\}/);
   // The frame loads on demand, as its own chunk.
-  assert.match(layout, /const InkShell = lazy\(\(\) => import\('@\/components\/shell\/InkShell'\)/);
+  assert.match(layout, /const InkShell = (?:lazy|pageLazy)\(\(\) => import\('@\/components\/shell\/InkShell'\)/);
   for (const f of ['components/layout/AppLayout.tsx', 'components/shell/InkShell.tsx', 'components/admin/console/ink/AdminFrame.tsx'])
     assert.doesNotMatch(read(f), /window\.scrollTo\(\{ top: 0/, `${f} jumps to the top`);
 });

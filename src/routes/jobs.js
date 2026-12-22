@@ -90,29 +90,6 @@ function limiter(max, windowMs, keyOf) {
   };
 }
 
-/**
- * Up to four more at the same company and up to five like it elsewhere (same
- * field, closest level, most skills in common), so a big employer never
- * crowds out the rest.
- */
-function similarTo(rows, o) {
-  const skills = new Set(parseJson(o.skills, []).map((s) => s.id));
-  const same = [];
-  const like = [];
-  for (const r of rows) {
-    if (r.id === o.id) continue;
-    const shared = r.skills.reduce((n, s) => n + (skills.has(s.id) ? 1 : 0), 0);
-    const score = shared + (r.level === o.level ? 3 : 0) + (r.type === o.type ? 1 : 0);
-    if (r.company_id === o.company_id) same.push([score, r]);
-    else if (r.field === o.field && r.in_india === o.in_india && (r.level === o.level || shared >= 2)) like.push([score, r]);
-  }
-  const top = (list, n) => list.sort((a, b) => b[0] - a[0] || b[1].when - a[1].when).slice(0, n).map((x) => feed.card(x[1]));
-  // One per company among the ones like it.
-  const seen = new Set();
-  const spread = like.sort((a, b) => b[0] - a[0] || b[1].when - a[1].when).filter(([, r]) => !seen.has(r.company_id) && seen.add(r.company_id));
-  return [...top(same, 4), ...top(spread, 5)];
-}
-
 function createJobsRouter({ runCompany = (...a) => require('../jobs/run').runCompany(...a) } = {}) {
   const router = express.Router();
   const ready = (req, res, next) => ensureJobsSchema().then(() => next(), next);
@@ -132,19 +109,27 @@ function createJobsRouter({ runCompany = (...a) => require('../jobs/run').runCom
   router.get('/api/jobs/openings', readLimit, async (req, res, next) => {
     try {
       const out = await feed.search(req.query, { limit: req.query.limit, offset: req.query.offset, withFacets: req.query.facets !== '0' });
-      res.set('Cache-Control', 'no-store');
+      // Kept by the browser but always checked: an unchanged list comes back as an empty 304.
+      res.set('Cache-Control', 'private, no-cache');
       res.json(out);
     } catch (e) { next(e); }
   });
 
   router.get('/api/jobs/stats', readLimit, async (req, res, next) => {
     try {
-      const { rows } = await feed.index();
-      const india = rows.filter((r) => feed.matches(r, feed.parseFilters({}))).length;
-      const companies = new Set(rows.map((r) => r.company_id)).size;
+      const counts = await feed.once('stats', ({ rows, byCompany }) => {
+        const inIndia = feed.parseFilters({});
+        const weekAgo = Date.now() - 7 * 86400e3;
+        let india = 0;
+        let week = 0;
+        for (const r of rows) {
+          if (feed.matches(r, inIndia)) india++;
+          if (r.seen >= weekAgo) week++;
+        }
+        return { openings: rows.length, india, companies: byCompany.size, newThisWeek: week };
+      });
       const last = await get("SELECT MAX(last_ok) AS at FROM jobs_companies");
-      const week = rows.filter((r) => r.seen >= Date.now() - 7 * 86400e3).length;
-      res.json({ openings: rows.length, india, companies, newThisWeek: week, lastRun: last?.at || null });
+      res.json({ ...counts, lastRun: last?.at || null });
     } catch (e) { next(e); }
   });
 
@@ -158,21 +143,21 @@ function createJobsRouter({ runCompany = (...a) => require('../jobs/run').runCom
       const me = getSessionUser(req)?.username;
       const isStaff = me && can(req, 'jobs.manage');
       if (!o || (!['none', 'approved'].includes(o.review_state) && !isStaff)) return res.status(404).json({ error: 'Not found' });
-      const company = await get('SELECT id, name, domain, kind, hq, about, careers_url, open_count, india_count FROM jobs_companies WHERE id = ?', [o.company_id]);
-      const sourceRows = await all(
-        `SELECT s.source_id, s.url, s.first_seen, s.last_seen, j.label, j.tier, j.credit_text, j.credit_url
-           FROM jobs_opening_sources s LEFT JOIN jobs_sources j ON j.id = s.source_id WHERE s.opening_id = ? ORDER BY j.tier`,
-        [id],
-      );
-      const versions = await all('SELECT version, changed_at, fields FROM jobs_opening_versions WHERE opening_id = ? ORDER BY version DESC LIMIT 20', [id]);
-      // Similar: same company first, then same field and level in the feed.
-      const { rows } = await feed.index();
-      const similar = similarTo(rows, o);
-      let tracker = null;
-      let applied = null;
-      if (me) tracker = await get('SELECT state, note, applied_at, updated_at FROM jobs_tracker WHERE username = ? AND opening_id = ?', [me, id]);
+      // Side by side: none of these needs another's answer.
+      const [company, sourceRows, versions, similar, tracker, n] = await Promise.all([
+        get('SELECT id, name, domain, kind, hq, about, careers_url, open_count, india_count FROM jobs_companies WHERE id = ?', [o.company_id]),
+        all(
+          `SELECT s.source_id, s.url, s.first_seen, s.last_seen, j.label, j.tier, j.credit_text, j.credit_url
+             FROM jobs_opening_sources s LEFT JOIN jobs_sources j ON j.id = s.source_id WHERE s.opening_id = ? ORDER BY j.tier`,
+          [id],
+        ),
+        all('SELECT version, changed_at, fields FROM jobs_opening_versions WHERE opening_id = ? ORDER BY version DESC LIMIT 20', [id]),
+        feed.similar(o),
+        me ? get('SELECT state, note, applied_at, updated_at FROM jobs_tracker WHERE username = ? AND opening_id = ?', [me, id]) : null,
+        get("SELECT COUNT(*) AS n FROM jobs_tracker WHERE opening_id = ? AND state NOT IN ('saved')", [id]),
+      ]);
       // "Applied through Nexora" count only at 5 or more (§10: no small numbers that identify people).
-      const n = await get("SELECT COUNT(*) AS n FROM jobs_tracker WHERE opening_id = ? AND state NOT IN ('saved')", [id]);
+      let applied = null;
       if ((n?.n || 0) >= 5) applied = n.n;
       res.set('Cache-Control', 'no-store');
       res.json({
@@ -227,17 +212,17 @@ function createJobsRouter({ runCompany = (...a) => require('../jobs/run').runCom
 
   router.get('/api/jobs/companies', readLimit, async (req, res, next) => {
     try {
-      const { rows } = await feed.index();
       const f = feed.parseFilters({ where: req.query.where || 'india' });
-      const counts = new Map();
-      const indiaCounts = new Map();
-      const weekCounts = new Map(); // openings Nexora first saw in the last 7 days
-      const weekAgo = Date.now() - 7 * 86400e3;
-      for (const r of rows) {
-        counts.set(r.company_id, (counts.get(r.company_id) || 0) + 1);
-        if (r.seen >= weekAgo) weekCounts.set(r.company_id, (weekCounts.get(r.company_id) || 0) + 1);
-        if (feed.matches(r, f)) indiaCounts.set(r.company_id, (indiaCounts.get(r.company_id) || 0) + 1);
-      }
+      const { counts, indiaCounts, weekCounts } = await feed.once(`companies|${f.where}`, ({ rows, byCompany }) => {
+        const indiaCounts = new Map();
+        const weekCounts = new Map(); // openings Nexora first saw in the last 7 days
+        const weekAgo = Date.now() - 7 * 86400e3;
+        for (const r of rows) {
+          if (r.seen >= weekAgo) weekCounts.set(r.company_id, (weekCounts.get(r.company_id) || 0) + 1);
+          if (feed.matches(r, f)) indiaCounts.set(r.company_id, (indiaCounts.get(r.company_id) || 0) + 1);
+        }
+        return { counts: new Map([...byCompany].map(([id, list]) => [id, list.length])), indiaCounts, weekCounts };
+      });
       const q = String(req.query.q || '').trim().toLowerCase().slice(0, 80);
       const list = await all("SELECT id, name, domain, kind, ats_kind, state, last_ok FROM jobs_companies WHERE state IN ('live','broken') ORDER BY name");
       const items = list
@@ -252,8 +237,8 @@ function createJobsRouter({ runCompany = (...a) => require('../jobs/run').runCom
       if (!companyIdOk(req.params.id)) return res.status(404).json({ error: 'Not found' });
       const c = await get("SELECT id, name, domain, kind, hq, about, careers_url, ats_kind, state, last_ok, open_count, india_count FROM jobs_companies WHERE id = ? AND state <> 'hidden'", [req.params.id]);
       if (!c) return res.status(404).json({ error: 'Not found' });
-      const { rows } = await feed.index();
-      const mine = rows.filter((r) => r.company_id === c.id).sort((a, b) => b.when - a.when);
+      const { byCompany } = await feed.index();
+      const mine = byCompany.get(c.id) || []; // newest first
       // The page reads its list from /openings?company=…; the first ones come along so it draws at once.
       const openings = mine.slice(0, 30).map(feed.card);
       const inIndia = feed.parseFilters({});
@@ -285,10 +270,11 @@ function createJobsRouter({ runCompany = (...a) => require('../jobs/run').runCom
       if (!companyIdOk(req.params.id)) return res.status(404).end();
       const c = await get('SELECT id, domain FROM jobs_companies WHERE id = ?', [req.params.id]);
       if (!c) return res.status(404).end();
-      const logo = await require('../jobs/logo').logoFor(c);
+      const logo = await require('../jobs/logo').logoFor(c, { wait: false });
       if (!logo) {
         // No logo yet: 204, so the page draws the initials without a failed request in the console.
-        res.set('Cache-Control', 'public, max-age=86400');
+        // An hour, not a day: it may be on its way.
+        res.set('Cache-Control', 'public, max-age=3600');
         return res.status(204).end();
       }
       res.set({
