@@ -236,7 +236,7 @@ export const dp1SubsetSum: Algorithm = {
   legend: { active: 'the total being updated', compare: 'the total it comes from', done: 'reachable' },
   inputs: [
     { name: 'a', label: 'Numbers', type: 'array', default: '3 5 2', maxLen: 5, min: 1, max: 9 },
-    { name: 'target', label: 'Target', type: 'number', default: '9', min: 1, max: 12 },
+    { name: 'target', label: 'Target', type: 'number', default: '10', min: 1, max: 12 },
   ],
   random: () => ({ a: Array.from({ length: rint(3, 4) }, () => rint(1, 6)).join(' '), target: String(rint(6, 12)) }),
   code: {
