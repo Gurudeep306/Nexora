@@ -749,6 +749,10 @@ from a range, since test files run in parallel and a clash fails the run.
   (`README.md`, `animations.md`, one file per subject). Digital Logic is the
   bar. The reference notes PDFs are third-party: they live in a private repo,
   never in this one.
+- **GATE Theory of Computation** (`content/gate-notes/toc/`): short lessons, one animated figure per
+  kind of question. Every chapter meets `docs/gate/toc/BENCHMARK.md`, partly measured by
+  `node scripts/gate-notes/toc-benchmark.mjs` (also a test). Automata are drawn with `:::machine`
+  (`docs/ui/automata.md`); answers and state counts are worked out by `_checks/toc/`, never typed.
 - In TypeScript template strings, escape math backslashes (`\\infty`).
 
 ## Hive (moved out)

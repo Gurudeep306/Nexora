@@ -1,0 +1,23 @@
+{
+ "title": "First and last symbol",
+ "hint": "A state’s name is “first … latest”.",
+ "tabs": [
+  "build",
+  "run"
+ ],
+ "vary": true,
+ "tries": [
+  "abba",
+  "aab",
+  "b",
+  "baab"
+ ],
+ "family": {
+  "kind": "first-last",
+  "same": true,
+  "alphabet": [
+   "a",
+   "b"
+  ]
+ }
+}

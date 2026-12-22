@@ -1,0 +1,19 @@
+{
+ "title": "Build it yourself",
+ "tabs": [],
+ "family": {
+  "kind": "count",
+  "of": "a",
+  "op": "mod",
+  "n": 2,
+  "r": 1,
+  "alphabet": [
+   "a",
+   "b"
+  ]
+ },
+ "challenge": {
+  "ask": "Build a DFA over {a, b} that accepts strings with an odd number of a’s.",
+  "hint": "What are the only two things worth remembering about the a’s?"
+ }
+}
