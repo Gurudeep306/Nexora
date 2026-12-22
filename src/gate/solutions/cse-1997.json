@@ -4860,12 +4860,14 @@
               {
                 "start": 0,
                 "end": 14,
-                "label": "read R1"
+                "label": "read R1",
+                "tone": "cat1"
               },
               {
                 "start": 17,
                 "end": 31,
-                "label": "read R2"
+                "label": "read R2",
+                "tone": "cat1"
               }
             ]
           },
@@ -4875,12 +4877,14 @@
               {
                 "start": 14,
                 "end": 17,
-                "label": "P1"
+                "label": "P1",
+                "tone": "cat2"
               },
               {
                 "start": 31,
                 "end": 34,
-                "label": "P2"
+                "label": "P2",
+                "tone": "cat2"
               }
             ]
           }
@@ -4941,17 +4945,20 @@
               {
                 "start": 0,
                 "end": 14,
-                "label": "read R1"
+                "label": "read R1",
+                "tone": "cat1"
               },
               {
                 "start": 14,
                 "end": 28,
-                "label": "read R2"
+                "label": "read R2",
+                "tone": "cat1"
               },
               {
                 "start": 28,
                 "end": 42,
-                "label": "read R3"
+                "label": "read R3",
+                "tone": "cat1"
               }
             ]
           },
@@ -4961,17 +4968,20 @@
               {
                 "start": 14,
                 "end": 17,
-                "label": "P1"
+                "label": "P1",
+                "tone": "cat2"
               },
               {
                 "start": 28,
                 "end": 31,
-                "label": "P2"
+                "label": "P2",
+                "tone": "cat2"
               },
               {
                 "start": 42,
                 "end": 45,
-                "label": "P3"
+                "label": "P3",
+                "tone": "cat2"
               }
             ]
           }
@@ -5029,17 +5039,20 @@
               {
                 "start": 0,
                 "end": 18,
-                "label": "read B1"
+                "label": "read B1",
+                "tone": "cat1"
               },
               {
                 "start": 18,
                 "end": 36,
-                "label": "read B2"
+                "label": "read B2",
+                "tone": "cat1"
               },
               {
                 "start": 36,
                 "end": 54,
-                "label": "read B3"
+                "label": "read B3",
+                "tone": "cat1"
               }
             ]
           },
@@ -5049,17 +5062,20 @@
               {
                 "start": 18,
                 "end": 24,
-                "label": "B1"
+                "label": "B1",
+                "tone": "cat2"
               },
               {
                 "start": 36,
                 "end": 42,
-                "label": "B2"
+                "label": "B2",
+                "tone": "cat2"
               },
               {
                 "start": 54,
                 "end": 60,
-                "label": "B3"
+                "label": "B3",
+                "tone": "cat2"
               }
             ]
           }

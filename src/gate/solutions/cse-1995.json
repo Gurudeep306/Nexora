@@ -1780,7 +1780,46 @@
         },
         {
           "title": "Count",
-          "body": "$1, 2, 4, 5, 1, 2, 3$: $7$ faults."
+          "body": "$1, 2, 4, 5, 1, 2, 3$: $7$ faults.",
+          "scene": {
+            "kind": "table",
+            "title": "Every page change is a fault",
+            "cols": [
+              "fault",
+              "page brought in"
+            ],
+            "rows": [
+              [
+                1,
+                1
+              ],
+              [
+                2,
+                2
+              ],
+              [
+                3,
+                4
+              ],
+              [
+                4,
+                5
+              ],
+              [
+                5,
+                1
+              ],
+              [
+                6,
+                2
+              ],
+              [
+                7,
+                3
+              ]
+            ],
+            "caption": "7 faults"
+          }
         },
         {
           "title": "Answer",

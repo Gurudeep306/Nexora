@@ -1514,6 +1514,10 @@
           "body": "Some-statement: an object that is real and rational, $\\exists x\\, (\\text{real}(x) \\wedge \\text{rational}(x))$."
         },
         {
+          "title": "Why not the arrow",
+          "body": "In option D, $\\text{rational}(x) \\rightarrow \\text{real}(x)$ is true for any $x$ that is not rational. So $\\exists x$ with $\\rightarrow$ can be true even when no rational number exists. \"Some\" always goes with $\\wedge$."
+        },
+        {
           "title": "Check",
           "body": "It is option C; the others use ∨, ∀ or →."
         }
@@ -2536,6 +2540,10 @@
               }
             ]
           }
+        },
+        {
+          "title": "Write the answer",
+          "body": "The two loops cover all four 1s ($m_0, m_2, m_8, m_9$) and touch no 0. So the minimal form is $\\overline{b}\\,\\overline{d} + \\overline{b}\\,\\overline{c}$: option (B)."
         }
       ],
       "answer": {
@@ -5213,12 +5221,12 @@
               {
                 "bits": "xxxxxxxxxxxxxxxx",
                 "label": "tag (16)",
-                "tone": "accent"
+                "tone": "cat1"
               },
               {
                 "bits": "xxxxxxxxxxx",
                 "label": "set (11)",
-                "tone": "info"
+                "tone": "cat2"
               },
               {
                 "bits": "xxxxx",

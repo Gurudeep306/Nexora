@@ -3397,6 +3397,10 @@
         {
           "title": "One-to-one",
           "body": "If $ah_1=ah_2$, multiply on the left by $a^{-1}$ to get $h_1=h_2$. So $f$ is a bijection and $|aH|=|H|$."
+        },
+        {
+          "title": "Conclude",
+          "body": "A bijection between two finite sets means they have the same number of elements. $H$ is finite because $G$ is finite, so $|aH| = |H|$, as required."
         }
       ],
       "answer": {
@@ -3504,12 +3508,12 @@
               "A>B": "error"
             },
             "tones": {
-              "B": "warning",
-              "C": "warning",
-              "A": "info",
-              "D": "info",
-              "E": "info",
-              "F": "info"
+              "B": "cat1",
+              "C": "cat1",
+              "A": "cat2",
+              "D": "cat2",
+              "E": "cat2",
+              "F": "cat2"
             },
             "caption": "(ii) separates {B, C} from {A, D, E, F}"
           }

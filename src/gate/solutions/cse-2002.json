@@ -4704,6 +4704,10 @@
       "given": "| Item | Value |\n|---|---|\n| Virtual / physical address | 32 bits / 32 bits |\n| Page size | 4 KB |\n| PTE size | 4 bytes |\n| Levels | 2, equal index bits |",
       "steps": [
         {
+          "title": "What one page table holds",
+          "body": "A page table is kept in one page of memory, so its size is the page size, $4$ KB. Each entry takes $4$ bytes. The number of entries is the page size divided by the entry size."
+        },
+        {
           "title": "Divide",
           "body": "$\\dfrac{4\\text{ KB}}{4\\text{ B}} = \\dfrac{4096}{4} = 1024 = 2^{10}$ entries."
         },

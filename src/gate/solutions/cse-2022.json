@@ -1779,6 +1779,10 @@
       ],
       "steps": [
         {
+          "title": "Turn it into a sum",
+          "body": "The balls are identical and the bins are identical. So only the group sizes matter, not which bin holds them. We need the ways to write $6$ as a sum of **at most** $3$ positive numbers (bins may be empty), ignoring order."
+        },
+        {
           "title": "List partitions",
           "body": "- 1 part: 6\n- 2 parts: 5+1, 4+2, 3+3\n- 3 parts: 4+1+1, 3+2+1, 2+2+2"
         },

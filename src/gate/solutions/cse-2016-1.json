@@ -63,6 +63,10 @@
       ],
       "steps": [
         {
+          "title": "What the sentence asks for",
+          "body": "We need the word for saying or writing the same thing again in different words."
+        },
+        {
           "title": "Meaning of the words",
           "body": "A *paraphrase* says the same thing in other words. A *paradox* seems to contradict itself. A *paradigm* is a model. *Paraffin* is a wax or a fuel."
         },

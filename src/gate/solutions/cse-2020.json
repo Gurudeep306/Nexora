@@ -1897,6 +1897,10 @@
         {
           "title": "Select lines",
           "body": "$2^k \\ge 32 \\Rightarrow k = \\log_2 32 = 5$."
+        },
+        {
+          "title": "Check that 4 is not enough",
+          "body": "$4$ select lines can name only $2^4 = 16$ registers, which is less than $32$. So the minimum is $5$."
         }
       ],
       "answer": {

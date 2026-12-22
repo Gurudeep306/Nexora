@@ -3382,7 +3382,7 @@
               {
                 "bits": "100",
                 "label": "subnet",
-                "tone": "accent"
+                "tone": "cat1"
               },
               {
                 "bits": "10000",
@@ -3397,7 +3397,7 @@
               {
                 "bits": "111",
                 "label": "/27 part",
-                "tone": "accent"
+                "tone": "cat1"
               },
               {
                 "bits": "00000",
@@ -3428,7 +3428,7 @@
               },
               {
                 "bits": "11110",
-                "tone": "warning"
+                "tone": "cat2"
               }
             ],
             "value": ".158"

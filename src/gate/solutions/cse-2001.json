@@ -4293,7 +4293,34 @@
         },
         {
           "title": "When are they ready?",
-          "body": "All are results of the ALU, ready at the end of EX. The next instruction needs them at the beginning of its own EX, which comes right after. So forwarding is always in time."
+          "body": "All are results of the ALU, ready at the end of EX. The next instruction needs them at the beginning of its own EX, which comes right after. So forwarding is always in time.",
+          "scene": {
+            "kind": "table",
+            "title": "Ready before it is needed",
+            "cols": [
+              "value",
+              "ready at the end of cycle",
+              "needed in cycle"
+            ],
+            "rows": [
+              [
+                "r2: I1 to I2",
+                3,
+                4
+              ],
+              [
+                "r2: I1 to I3",
+                3,
+                5
+              ],
+              [
+                "r4: I2 to I4",
+                4,
+                6
+              ]
+            ],
+            "caption": "Every value is ready in time, so no instruction waits."
+          }
         },
         {
           "title": "What would be different",

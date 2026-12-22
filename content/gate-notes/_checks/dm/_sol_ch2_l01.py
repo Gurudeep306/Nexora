@@ -111,6 +111,7 @@ SOLUTIONS["cse-2007-cs-22"] = {
     "steps": [
         {"title": "Correct forms", "body": "A: $\\neg\\forall x\\, (G \\Rightarrow C)$ directly. B: push the ¬ in: $\\exists x\\, (G \\wedge \\neg C)$. C: $G \\Rightarrow C \\equiv \\neg G \\vee C$, so C is A rewritten."},
         {"title": "The odd one out", "body": "D: $\\forall x\\, (G \\Rightarrow \\neg C)$ says **no** graph is connected, a much stronger claim."},
+        {"title": "Test with a small case", "body": "Take two graphs, one connected and one not. \"Not every graph is connected\" is true here, and so are A, B and C. D is false, because one graph **is** connected. So D does not represent the statement: option (D)."},
     ],
     "answer": {"value": "D", "choice": ["D"], "matchesKey": True},
     "optionAnalysis": [
@@ -174,6 +175,7 @@ SOLUTIONS["cse-2009-cs-23"] = {
     "steps": [
         {"title": "Split the sentence", "body": "Every gold ornament is precious, and every silver ornament is precious: $\\forall x\\, (G \\to P) \\wedge \\forall x\\, (S \\to P)$."},
         {"title": "Combine", "body": "$\\equiv \\forall x\\, ((G(x) \\vee S(x)) \\to P(x))$: option D."},
+        {"title": "Why not \"and\"", "body": "$G(x) \\wedge S(x)$ in option B means one ornament that is both gold **and** silver. An ornament made only of gold would then be left out, but the sentence covers it too. That is why the formula needs $\\vee$."},
     ],
     "answer": {"value": "D", "choice": ["D"], "matchesKey": True},
     "optionAnalysis": [
@@ -194,6 +196,7 @@ SOLUTIONS["cse-2009-cs-26"] = {
     "steps": [
         {"title": "Normal forms", "body": "I ≡ $\\exists x\\, \\neg P(x)$; II ≡ $\\forall x\\, \\neg P(x)$; III ≡ $\\forall x\\, P(x)$; IV = $\\exists x\\, \\neg P(x)$."},
         {"title": "Compare", "body": "I and IV are the same formula; no other pair matches."},
+        {"title": "Say them in words", "body": "I and IV: \"something is not P\". II: \"nothing is P\". III: \"everything is P\". Only I and IV say the same thing: option (B)."},
     ],
     "answer": {"value": "B (I and IV)", "choice": ["B"], "matchesKey": True},
     "optionAnalysis": [
@@ -214,6 +217,7 @@ SOLUTIONS["cse-2010-cs-30"] = {
     "steps": [
         {"title": "Pull ¬ out", "body": "$\\exists y\\, \\exists t\\, \\neg F \\equiv \\neg\\forall y\\, \\forall t\\, F$: 'x cannot fool every person at every time'."},
         {"title": "Outer ∀x", "body": "For every person x, x cannot fool everyone all the time: 'No one can fool everyone all the time'."},
+        {"title": "Match the option", "body": "This is option (B). Option (D) would need $\\forall y\\, \\forall t$ in place of $\\exists y\\, \\exists t$: it says that nobody can ever fool anybody, which is much stronger."},
     ],
     "answer": {"value": "B", "choice": ["B"], "matchesKey": True},
     "optionAnalysis": [
@@ -254,6 +258,7 @@ SOLUTIONS["cse-2012-cs-13"] = {
     "given": "'Some real numbers are rational.'",
     "steps": [
         {"title": "Form", "body": "Some-statement: an object that is real and rational, $\\exists x\\, (\\text{real}(x) \\wedge \\text{rational}(x))$."},
+        {"title": "Why not the arrow", "body": "In option D, $\\text{rational}(x) \\rightarrow \\text{real}(x)$ is true for any $x$ that is not rational. So $\\exists x$ with $\\rightarrow$ can be true even when no rational number exists. \"Some\" always goes with $\\wedge$."},
         {"title": "Check", "body": "It is option C; the others use ∨, ∀ or →."},
     ],
     "answer": {"value": "C", "choice": ["C"], "matchesKey": True},

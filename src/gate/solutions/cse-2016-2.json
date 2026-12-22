@@ -166,6 +166,10 @@
       ],
       "steps": [
         {
+          "title": "Turn letters into numbers",
+          "body": "Use A = 1, B = 2, and so on. For example, CADBE is 3, 1, 4, 2, 5. Then look at how far each letter is from the one before it."
+        },
+        {
           "title": "Look at the steps between the letters",
           "body": "- CADBE: $-2, +3, -2, +3$\n- JHKIL: $-2, +3, -2, +3$\n- XVYWZ: $-2, +3, -2, +3$\n- ONPMQ: $-1, +2, -3, +4$"
         },

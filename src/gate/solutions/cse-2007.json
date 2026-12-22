@@ -1345,6 +1345,10 @@
         {
           "title": "The odd one out",
           "body": "D: $\\forall x\\, (G \\Rightarrow \\neg C)$ says **no** graph is connected, a much stronger claim."
+        },
+        {
+          "title": "Test with a small case",
+          "body": "Take two graphs, one connected and one not. \"Not every graph is connected\" is true here, and so are A, B and C. D is false, because one graph **is** connected. So D does not represent the statement: option (D)."
         }
       ],
       "answer": {
@@ -2908,6 +2912,10 @@
         {
           "title": "Solve",
           "body": "$41=(n-1)\\cdot10+1\\Rightarrow 10(n-1)=40\\Rightarrow n=5$."
+        },
+        {
+          "title": "Check",
+          "body": "With $n = 5$ and $I = 10$ there are $5 \\cdot 10 + 1 = 51$ nodes in all, and $51 - 10 = 41$ leaves, as given. The answer is option (C)."
         }
       ],
       "answer": {
@@ -3856,7 +3864,29 @@
         },
         {
           "title": "Is Q the reason for P?",
-          "body": "No. The reason is FIFO itself: it throws out the oldest page, even if it is used all the time. LRU never shows the anomaly, whatever the program does."
+          "body": "No. The reason is FIFO itself: it throws out the oldest page, even if it is used all the time. LRU never shows the anomaly, whatever the program does.",
+          "scene": {
+            "kind": "table",
+            "title": "Faults on the same page order",
+            "cols": [
+              "frames",
+              "FIFO",
+              "LRU"
+            ],
+            "rows": [
+              [
+                3,
+                9,
+                10
+              ],
+              [
+                4,
+                10,
+                8
+              ]
+            ],
+            "caption": "More frames made FIFO worse, but not LRU."
+          }
         },
         {
           "title": "Answer",

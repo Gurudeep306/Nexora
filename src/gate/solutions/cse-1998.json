@@ -758,6 +758,10 @@
         {
           "title": "One input per pattern",
           "body": "Each select value connects a different data input to the output, so the MUX has 16 data inputs and one output: a 16:1 MUX."
+        },
+        {
+          "title": "Match the option",
+          "body": "Going the other way, a $16:1$ multiplexer needs $\\log_2 16 = 4$ select bits, which is what the question gives. The answer is option (C)."
         }
       ],
       "answer": {

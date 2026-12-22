@@ -1441,6 +1441,10 @@
         {
           "title": "Combine",
           "body": "$\\equiv \\forall x\\, ((G(x) \\vee S(x)) \\to P(x))$: option D."
+        },
+        {
+          "title": "Why not \"and\"",
+          "body": "$G(x) \\wedge S(x)$ in option B means one ornament that is both gold **and** silver. An ornament made only of gold would then be left out, but the sentence covers it too. That is why the formula needs $\\vee$."
         }
       ],
       "answer": {
@@ -1603,6 +1607,10 @@
         {
           "title": "Compare",
           "body": "I and IV are the same formula; no other pair matches."
+        },
+        {
+          "title": "Say them in words",
+          "body": "I and IV: \"something is not P\". II: \"nothing is P\". III: \"everything is P\". Only I and IV say the same thing: option (B)."
         }
       ],
       "answer": {

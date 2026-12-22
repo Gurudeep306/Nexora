@@ -478,12 +478,20 @@
       ],
       "steps": [
         {
+          "title": "What the cost depends on",
+          "body": "The labour cost is the wage per day times the working time. So multiply the old cost by the change in each one."
+        },
+        {
           "title": "Factors",
           "body": "Wages: $1+\\tfrac15 = \\tfrac65$. Hours: $1-\\tfrac1{24} = \\tfrac{23}{24}$."
         },
         {
           "title": "New cost",
           "body": "$$13200 \\times \\frac65 \\times \\frac{23}{24} = 15840 \\times \\frac{23}{24} = 660 \\times 23 = 15180$$"
+        },
+        {
+          "title": "Answer",
+          "body": "The new cost is Rs. 15,180: option (B)."
         }
       ],
       "answer": {

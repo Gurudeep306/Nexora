@@ -2310,6 +2310,10 @@
         {
           "title": "Simplify",
           "body": "$A + \\bar{A} = 1$ (complement law). Equivalently, XNOR of equal inputs is always 1."
+        },
+        {
+          "title": "Check both values",
+          "body": "$A = 0$: $0 \\cdot 0 + 1 \\cdot 1 = 1$. $A = 1$: $1 \\cdot 1 + 0 \\cdot 0 = 1$. The blank is $1$."
         }
       ],
       "answer": {

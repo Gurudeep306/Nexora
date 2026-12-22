@@ -4406,8 +4406,8 @@
               "v1>v2": "warning"
             },
             "tones": {
-              "v5": "accent",
-              "v6": "accent"
+              "v5": "cat1",
+              "v6": "cat1"
             },
             "caption": "Path length 31"
           }

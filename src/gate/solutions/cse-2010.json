@@ -805,6 +805,10 @@
         {
           "title": "Union",
           "body": "$\\{6, 7\\} \\cup \\{2, 6\\} \\cup \\{4, 6\\} = \\{2, 4, 6, 7\\}$: $f = m_2 + m_4 + m_6 + m_7$."
+        },
+        {
+          "title": "Match the option",
+          "body": "The list $m_2 + m_4 + m_6 + m_7$ is option (A). Quick check: $m_0$ ($000$) makes all three terms $0$, so options B and C, which contain $m_0$, are out. $m_3$ ($011$) also gives $0$, so D is out."
         }
       ],
       "answer": {
@@ -2398,6 +2402,10 @@
         {
           "title": "Outer ∀x",
           "body": "For every person x, x cannot fool everyone all the time: 'No one can fool everyone all the time'."
+        },
+        {
+          "title": "Match the option",
+          "body": "This is option (B). Option (D) would need $\\forall y\\, \\forall t$ in place of $\\exists y\\, \\exists t$: it says that nobody can ever fool anybody, which is much stronger."
         }
       ],
       "answer": {
@@ -3155,11 +3163,11 @@
             "hl": [
               {
                 "r": 2,
-                "tone": "warning"
+                "tone": "cat1"
               },
               {
                 "r": 5,
-                "tone": "warning"
+                "tone": "cat1"
               }
             ]
           }
@@ -4173,8 +4181,8 @@
               "2>4": "success"
             },
             "tones": {
-              "1": "accent",
-              "2": "accent"
+              "1": "cat1",
+              "2": "cat1"
             },
             "caption": "1 → 0 → 4 → 2 = 1 + 4 + 3 = 8"
           }
@@ -4625,6 +4633,10 @@
             },
             "caption": "Only R5–R6 is now unused"
           }
+        },
+        {
+          "title": "Look at R5–R6",
+          "body": "The direct link costs $4$, but R5–R4–R6 costs $1 + 2 = 3$. So no router sends anything over R5–R6. For every other link the direct way is the cheapest, so its two ends use it."
         },
         {
           "title": "Answer",

@@ -848,6 +848,10 @@
               }
             ]
           }
+        },
+        {
+          "title": "Write the answer",
+          "body": "The two groups of four cover every 1 ($m_0, m_{10}$ in the first, $m_5, m_{15}$ in the second). So $F = \\overline{Q}\\,\\overline{S} + QS$: option (B)."
         }
       ],
       "answer": {
@@ -2301,7 +2305,7 @@
                   {
                     "bits": "11111",
                     "label": "five 1s",
-                    "tone": "accent"
+                    "tone": "cat1"
                   },
                   {
                     "bits": "0101",
@@ -2361,7 +2365,7 @@
               {
                 "bits": "11111",
                 "label": "five 1s",
-                "tone": "accent"
+                "tone": "cat1"
               },
               {
                 "bits": "0",

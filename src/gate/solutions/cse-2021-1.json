@@ -1969,17 +1969,20 @@
               {
                 "start": 0,
                 "end": 10,
-                "label": "P3 (10)"
+                "label": "P3 (10)",
+                "tone": "cat1"
               },
               {
                 "start": 10,
                 "end": 26,
-                "label": "P1 (16)"
+                "label": "P1 (16)",
+                "tone": "cat2"
               },
               {
                 "start": 26,
                 "end": 46,
-                "label": "P2 (20)"
+                "label": "P2 (20)",
+                "tone": "cat3"
               }
             ]
           }
