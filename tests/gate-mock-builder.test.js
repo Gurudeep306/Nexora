@@ -32,7 +32,7 @@ fs.writeFileSync(
 fs.writeFileSync(path.join(process.env.GATE_MOCKS_DIR, 'broken.json'), '{ not json');
 
 const { loadGateBank, getGateSolution } = require('../src/routes/gate');
-const { parseTestConfig, pickQuestions, matchingPool } = require('../src/routes/gate-me');
+const { parseTestConfig, pickQuestions, matchingPool, filterCounts } = require('../src/routes/gate-me');
 const { questionMarks } = require('../src/gate/grade');
 const rules = () => import(pathToFileURL(path.join(__dirname, '..', 'client/src/gate/ink/builderRules.ts')).href);
 
@@ -154,7 +154,8 @@ test('builder rules: choosing, naming and timing', async () => {
   s = r.toggleTopic(s, 'db', 'er', all);
   assert.deepEqual(s, { subjects: ['db'], topics: [] }, 'all topics are the whole subject');
   s = r.toggleTopic(s, 'db', 'sql', all);
-  assert.deepEqual(s, { subjects: [], topics: ['db/er'] }, 'one less than the whole');
+  assert.deepEqual(s, { subjects: [], topics: ['db/sql'] }, 'from the whole subject, a tap takes only that topic');
+  assert.deepEqual(r.toggleTopic(s, 'db', 'sql', all), { subjects: [], topics: [] }, 'the last one off leaves the subject out');
   s = r.toggleSubject(s, 'db');
   assert.deepEqual(s, { subjects: ['db'], topics: [] });
   assert.deepEqual(r.toggleSubject(s, 'db'), { subjects: [], topics: [] });
@@ -170,6 +171,42 @@ test('builder rules: choosing, naming and timing', async () => {
   assert.equal(r.marksPace(100), 180);
   assert.equal(r.marksPace(25), 45);
   assert.ok(r.matchesSearch('oper sync', 'Operating Systems', 'Synchronization'));
+
+  assert.deepEqual(r.mixParts({ 'os/sync': 3, 'db/sql': 4, 'db/er': 2 }, subjects, 1), { parts: [{ id: 'db', name: 'Databases', marks: 6 }], more: 1 });
+  assert.deepEqual(r.mixParts({ 'db/sql': 1, 'db/er': 2 }, subjects).parts.map((x) => x.name), ['ER', 'SQL'], 'one subject is shown by its topics');
+  assert.deepEqual(r.subjectGroups([{ id: 'ga' }, { id: 'dm' }, { id: 'os' }]).map((g) => g.subjects), [['os'], ['dm'], ['ga']]);
+});
+
+test('the address keeps every filter, and names the ones that are on', async () => {
+  const o = await import(pathToFileURL(path.join(__dirname, '..', 'client/src/gate/ink/builderOptions.ts')).href);
+  const all = [1991, 2026];
+  const read = (q) => o.readFilters(new URLSearchParams(q), all);
+  assert.deepEqual(o.filtersOn(read(''), all), []);
+  assert.deepEqual(o.filtersOn(read('from=x&types=ESSAY&years=2020,2010'), all), [], 'what it does not know is left out');
+  const f = read('from=mistakes&bank=past&types=NAT&each=2&years=1980,2020&figures=with&right=low&level=harder');
+  assert.deepEqual(f.years, [1991, 2020]);
+  assert.deepEqual(o.filtersOn(f, all).map((x) => x.key).sort(), [...o.FILTER_KEYS].sort());
+});
+
+test('the number beside a choice is what choosing it leaves', () => {
+  const state = new Map([['x', { attempts: 1, correct: 0 }], ...pool({ subjects: ['os'] }).slice(0, 5).map((q, i) => [q.id, { attempts: 1, correct: 0, outcome: 'wrong', saved: i < 2 }])]);
+  const base = { subjects: ['os'], topics: ['db/sql'], bank: 'both', marksEach: 2, years: [2020, 2021, 2022, 2023, 2024], marks: 25 };
+  const n = filterCounts(cfg(base), state, none);
+  const leaves = (c) => pool({ ...base, ...c }, state).length;
+  assert.equal(n.bank.past, leaves({ bank: 'past' }));
+  assert.equal(n.bank.mock, leaves({ bank: 'mock' }));
+  assert.equal(n.marksEach[1], leaves({ marksEach: 1 }));
+  assert.equal(n.marksEach.any, leaves({ marksEach: undefined }));
+  assert.equal(n.types.NAT, leaves({ types: ['NAT'] }));
+  assert.equal(n.figures.with, leaves({ figures: 'with' }));
+  assert.equal(n.level.harder, leaves({ level: 'harder' }));
+  for (const s of ['unseen', 'mistakes', 'weak', 'saved']) assert.equal(n.source[s], leaves({ source: s }), s);
+  assert.equal(n.topic['db/er'] || 0, leaves({ subjects: undefined, topics: ['db/er'] }));
+  assert.equal(n.years[2010], leaves({ years: [2010], bank: 'past' }));
+  // With nothing chosen, your own mistakes keep the ones no longer in the syllabus.
+  const old = bank.questions.find((q) => q.subject === 'legacy' && q.answer != null && q.type !== 'DESC');
+  const mine = new Map([[old.id, { attempts: 1, correct: 0, outcome: 'wrong' }]]);
+  assert.equal(filterCounts(cfg({ count: 10 }), mine, none).source.mistakes, pool({ source: 'mistakes' }, mine).length);
 });
 
 test('over the API: live counts, a mock from chosen topics, and its result', async (t) => {
@@ -209,6 +246,8 @@ test('over the API: live counts, a mock from chosen topics, and its result', asy
   assert.ok(p.bySubject.db > 0, 'other subjects are counted too');
   assert.deepEqual(p.picked, { questions: 5, marks: 10 });
   assert.equal(p.mockQuestions, 6);
+  assert.equal(p.byFilter.marksEach[2], p.matching);
+  assert.deepEqual(p.mix, { 'os/scheduling': 10 });
 
   const made = await call('POST', '/api/gate/tests', { ...ask, bank: 'mock', marksEach: undefined, marks: 9, durationMin: 15 });
   assert.equal(made.status, 200);

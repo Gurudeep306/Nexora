@@ -177,8 +177,12 @@ export interface TestPreview {
   /** How many of our own mock questions there are, and questions with a right share. */
   mockQuestions: number
   rated: number
+  /** Questions each choice of a filter would leave, with the other filters as they are. */
+  byFilter: Record<'bank' | 'years' | 'types' | 'marksEach' | 'figures' | 'level' | 'right' | 'source', Record<string, number>>
   /** What the asked marks or count would give. */
   picked?: { questions: number; marks: number }
+  /** Marks per "subject/topic" in one draw of it; starting draws again. */
+  mix?: Record<string, number>
 }
 
 export interface GateTest {
@@ -525,6 +529,11 @@ export const GATE_ROUTES = {
   daily: '/gate/daily',
   tests: '/gate/tests',
   test: (id: string) => `/gate/tests/${id}`,
+  /** Build a mock, with any of the builder's address keys filled in. */
+  build: (keys: Record<string, string> = {}) => {
+    const q = new URLSearchParams(keys).toString()
+    return `/gate/tests/build${q ? `?${q}` : ''}`
+  },
   cbt: '/gate/cbt',
   analytics: '/gate/analytics',
   syllabus: '/gate/syllabus',

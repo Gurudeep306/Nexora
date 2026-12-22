@@ -24,7 +24,25 @@ and as many marks as the student wants.
 - Each count follows the other filters, and the line above Start says what the mock will be.
 - The report adds "By topic", weakest first, when a mock has one or two subjects.
 
+## The page (the same day, second round)
+
+The owner did not like the builder as a box sliding in from the side: it should be on the page, premium, with
+good filters. So it is its own page, `/gate/tests/build`, with no steps. What we took:
+
+- **Smashing Magazine**, "Frustrating design patterns: broken, frozen filters"
+  (https://smashingmagazine.com/2021/07/frustrating-design-patterns-broken-frozen-filters/): no small scrolling
+  panes, how many results each option leaves, options that lead nowhere are disabled and not hidden, a range
+  slider comes with exact fields, nothing freezes or folds up while the numbers load.
+- **Baymard**, "How to design applied filters" (https://baymard.com/blog/how-to-design-applied-filters): show the
+  filters that are on, by name, each removable there; a number alone performed poorly.
+
+What it does: a card per subject with its topics opening under its row (a tap on a topic of a whole subject takes
+only that topic); every choice of every filter shows the questions it would leave (`filterCounts` in
+`src/routes/gate-me.js`, one pass over the bank); a bar per year over the years slider; "Your mock" stays in view.
+
 ## Parts
+
+Now: RadioGroup and Radio from Base UI, and Slider, Switch, Segmented and Dropdown from `components/sc`. Before:
 
 Sheet, Tabs, Collapsible, Checkbox, Slider, Switch and Segmented from `components/sc` (shadcn/ui on
 Base UI, MIT). No new package.

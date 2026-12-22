@@ -7,7 +7,7 @@
 */
 import { PageLoading } from '@/components/page/Loading'
 import { useEffect, useMemo, useState } from 'react'
-import { Link, useNavigate, useSearchParams } from 'react-router-dom'
+import { Link, Navigate, useNavigate, useSearchParams } from 'react-router-dom'
 import { tinykeys } from 'tinykeys'
 import { Button } from '@/components/sc/button'
 import { ErrorRow } from '@/components/page/ErrorRow'
@@ -22,7 +22,6 @@ import { Icon } from '@/components/icon/Icon'
 import { FileText, SlidersHorizontal, Timer } from '@/components/icon/lucide'
 import { GateFrame } from '@/gate/ink/GateFrame'
 import { PredictedMocks } from './PredictedMocks'
-import { TestBuilderSheet } from '@/gate/ink/TestBuilderSheet'
 import { useGateExam } from '@/gate/shell/examStore'
 import { createTest, listTests } from '@/gate/tests/testsData'
 import type { GateMeta, GatePaper } from '@/gate/types'
@@ -40,9 +39,18 @@ const score = (n: number) => (Math.round(n * 100) / 100).toLocaleString('en-IN')
 const RECENT = 8
 const paperName = (p: GatePaper) => `${p.exam === 'IT' ? 'IT' : p.exam}${p.set ? ` · Set ${p.set}` : ''}`
 
+/** The builder was a sheet here (?build=1&…); its links open its own page now. */
 export default function GateTestsInk() {
+  const [params] = useSearchParams()
+  if (params.get('build') !== '1') return <Tests />
+  const keys = Object.fromEntries(params)
+  delete keys.build
+  delete keys.step
+  return <Navigate to={GATE_ROUTES.build(keys)} replace />
+}
+
+function Tests() {
   const navigate = useNavigate()
-  const [, setParams] = useSearchParams()
   const [exam] = useGateExam()
   const { account } = useShell()
   const meta = useApi<GateMeta>(() => api.get<GateMeta>('/api/gate/meta'), [], { cacheKey: 'gate:meta' })
@@ -86,7 +94,6 @@ export default function GateTestsInk() {
     { key: 'full', icon: FileText, name: 'Full paper', line: '65 questions in 3 hours, in the GATE pattern.', config: () => ({ title: 'Full mock', exam, count: 65, durationMin: 180, negativeMarking: true, focus: 'any' }) },
     { key: 'quick', icon: Timer, name: 'Quick test', line: '15 questions in 30 minutes, ones you haven\'t tried.', config: () => ({ title: 'Quick 30', exam, count: 15, durationMin: 30, negativeMarking: true, focus: 'unseen' }) },
   ]
-  const build = (subject?: string) => setParams((p) => new URLSearchParams([...p, ['build', '1'], ...(subject ? [['subjects', subject]] : [])]), { replace: false })
 
   useEffect(() => {
     if (!account.singleKeys) return
@@ -96,10 +103,10 @@ export default function GateTestsInk() {
       run()
     }
     return tinykeys(window, {
-      b: guard(() => setParams((p) => new URLSearchParams([...p, ['build', '1']]))),
+      b: guard(() => navigate(GATE_ROUTES.build())),
       f: guard(() => document.getElementById('tsi-start-full')?.click()),
     })
-  }, [account.singleKeys, setParams])
+  }, [account.singleKeys, navigate])
 
   const tests = useMemo(() => history.data ?? [], [history.data])
   const pending = tests.filter((t) => !t.result)
@@ -131,7 +138,7 @@ export default function GateTestsInk() {
       title="Tests"
       fact="Timed tests in the exam console, with a full report after."
       primary={
-        <Button onClick={() => build()} aria-keyshortcuts="b">
+        <Button render={<Link to={GATE_ROUTES.build()} />} aria-keyshortcuts="b">
           Build a mock
         </Button>
       }
@@ -188,13 +195,13 @@ export default function GateTestsInk() {
               </li>
             ))}
             <li>
-              <button type="button" className="tsi-start" onClick={() => build()}>
+              <Link to={GATE_ROUTES.build()} className="tsi-start">
                 <span className="tsi-start-i" aria-hidden="true">
                   <Icon icon={SlidersHorizontal} size={20} />
                 </span>
                 <span className="tsi-name">Your own mix</span>
                 <span className="tsi-line">Any topics, marks and time. Or only your mistakes and saved questions.</span>
-              </button>
+              </Link>
             </li>
           </ul>
         </section>
@@ -210,7 +217,7 @@ export default function GateTestsInk() {
             <ul className="tsi-subjects">
               {subjects.map((s) => (
                 <li key={s.id}>
-                  <button type="button" className="tsi-subject" onClick={() => build(s.id)}>
+                  <Link to={GATE_ROUTES.build({ subjects: s.id })} className="tsi-subject">
                     <SubjectArt id={s.id} hue="amber" size={44} />
                     <span className="tsi-subject-text">
                       <span className="tsi-name">{s.name}</span>
@@ -218,7 +225,7 @@ export default function GateTestsInk() {
                         {s.topics} topics{s.questions ? ` · ${s.questions.toLocaleString('en-IN')} questions` : ''}
                       </span>
                     </span>
-                  </button>
+                  </Link>
                 </li>
               ))}
             </ul>
@@ -320,7 +327,6 @@ export default function GateTestsInk() {
           </section>
         )}
       </div>
-      <TestBuilderSheet meta={meta.data ?? null} exam={exam} />
     </GateFrame>
   )
 }
