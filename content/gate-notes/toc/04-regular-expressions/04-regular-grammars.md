@@ -62,7 +62,7 @@ Write a right-linear grammar for $S \to Ab$, $\;A \to Aa \mid a$.
 start to A on a, A to A on a, A to S on b, and S accepts.
 :::
 
-:::step{why="Now read the same arrows forwards: from, symbol, to."}
+:::step{why="A right-linear rule is an arrow read forwards: from, symbol, to."}
 $T \to aA$, $\;A \to aA \mid bS$, $\;S \to \varepsilon$
 :::
 
@@ -179,7 +179,7 @@ state the machine is in.
 ::::example{#ex-language level="medium" title="Give each variable a meaning" depth="quick"}
 $S \to 0S \mid 1A$, $\;A \to 0A \mid 1B$, $\;B \to 0B \mid \varepsilon$. What does it make?
 
-:::step{why="Ask which symbol changes the variable."}
+:::step{why="Every rule with 0 keeps its variable, and every rule with 1 names the next one."}
 0 never changes it. Each 1 moves on: S, then A, then B.
 :::
 
@@ -222,7 +222,7 @@ All strings that end with a.
 ::::example{#ex-lang-even view="row" level="medium" title="Two variables that take turns" adds="two variables that take turns" depth="quick"}
 What does $S \to aA \mid bS \mid \varepsilon$, $\;A \to aS \mid bA$ make?
 
-:::step{why="See which symbol changes the variable."}
+:::step{why="Both rules with a name the other variable, and both rules with b keep it."}
 a changes it. b keeps it.
 :::
 
@@ -260,7 +260,7 @@ $a(a+b)^*b$: starts with a and ends with b.
 ::::example{#ex-lang-remember view="row" level="gate" title="Three variables that remember an ending" adds="a variable that knows how the string ends" depth="quick"}
 What does $S \to aA \mid bS$, $\;A \to aA \mid bB$, $\;B \to aA \mid bS \mid \varepsilon$ make?
 
-:::step{why="Look at the arrows into each variable."}
+:::step{why="The arrows into a variable show which symbols were read last."}
 A is reached only by a. B is reached only by b from A.
 :::
 
@@ -303,7 +303,7 @@ a round add, and what is the shortest string?
 $S \to aP \mid aQ$, $\;P \to aS \mid \varepsilon$, $\;Q \to aR$, $\;R \to aaS$. How many states does the
 smallest DFA need?
 
-:::step{why="Follow each path back to S and count the a's."}
+:::step{why="A round is a path from S back to S, and its length is the number of a's on it."}
 Through P: 2. Through Q and R: $1 + 1 + 2 = 4$. The only exit is $S \to aP \to a$, length 1.
 :::
 
@@ -384,7 +384,7 @@ $\max(2, 4+1) = 5$ states, not 2.
 ::::example{#ex-ring-zero view="row" level="gate" title="The empty string stops it" adds="ε as the exit, through three variables" depth="quick"}
 $S \to aP \mid \varepsilon$, $\;P \to aQ$, $\;Q \to aaS$. How many states does the smallest DFA need?
 
-:::step{why="Follow the only path back to S."}
+:::step{why="There is only one path back to S, and its rules write 1, 1 and 2 a's."}
 $1 + 1 + 2 = 4$ a's in one round.
 :::
 
@@ -421,7 +421,7 @@ language. Always write the language down.
 ::::example{#ex-regular level="gate" title="It looks bad, and it is regular" depth="quick"}
 Is the language of $S \to aSa \mid \varepsilon$ regular?
 
-:::step{why="Write the language before you judge the rule."}
+:::step{why="The shape of a rule does not decide it. The language does."}
 Each use adds one a on each side: $a^na^n = a^{2n}$.
 :::
 
@@ -445,7 +445,7 @@ If a context-free grammar writes only a's, its language is regular, whatever the
 ::::example{#ex-owed-one-side view="row" level="easy" title="Both symbols on one side" adds="the same symbols, on one side or around" depth="quick"}
 Is the language of $S \to abS \mid \varepsilon$ regular? And of $S \to aSb \mid \varepsilon$?
 
-:::step{why="Look only at what stands behind S."}
+:::step{why="Only symbols behind S can pile up and must match those in front."}
 First grammar: nothing. Second: a b for every a.
 :::
 
@@ -468,7 +468,7 @@ Is $S \to aSbb \mid \varepsilon$ regular? And $S \to abbS \mid \varepsilon$?
 The counts are the same, so counts alone do not decide.
 :::
 
-:::step{why="Ask where the b's stand."}
+:::step{why="Behind S the b's wait until the end, and the machine would have to count them."}
 Behind S they pile up. In front they are written at once.
 :::
 
