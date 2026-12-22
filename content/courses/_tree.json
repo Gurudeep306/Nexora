@@ -2483,21 +2483,21 @@
     1452,
     689
    ],
-   "lessons": 21,
-   "pyqs": 33,
-   "written": 1,
+   "lessons": 17,
+   "pyqs": 38,
+   "written": 2,
    "size": {
     "w": 1622,
     "h": 130
    },
    "links": [
     [
-     "02-finite-automata",
-     "z2"
+     "01-foundations",
+     "z3"
     ],
     [
-     "z2",
-     "z3"
+     "02-finite-automata",
+     "01-foundations"
     ],
     [
      "z3",
@@ -2546,34 +2546,19 @@
      ]
     },
     {
-     "id": "z2",
-     "title": "Regular languages",
-     "written": false,
+     "id": "01-foundations",
+     "title": "Strings and languages",
+     "written": true,
      "lessons": [
       {
-       "id": "regular-expressions",
-       "title": "Regular expressions",
-       "href": "/courses/toc/skill/regular-expressions"
-      },
-      {
-       "id": "regular-languages",
-       "title": "Regular languages",
-       "href": "/courses/toc/skill/regular-languages"
-      },
-      {
-       "id": "regular-closure",
-       "title": "Closure properties",
-       "href": "/courses/toc/skill/regular-closure"
-      },
-      {
-       "id": "pumping-lemma-regular",
-       "title": "Pumping lemma",
-       "href": "/courses/toc/skill/pumping-lemma-regular"
-      },
-      {
-       "id": "string-operations",
-       "title": "Language operations",
-       "href": "/courses/toc/skill/string-operations"
+       "id": "strings-languages",
+       "title": "Strings, languages and the operations on them",
+       "href": "/courses/toc/strings-languages",
+       "minutes": 35,
+       "pyq": [
+        "toc/regular"
+       ],
+       "pyqs": 5
       }
      ],
      "zone": 2,

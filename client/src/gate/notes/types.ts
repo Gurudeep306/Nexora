@@ -5,6 +5,7 @@
 */
 import type { VizSpec } from '@/viz/schema'
 import type { MachineSpec } from '@/motion/automata/spec'
+import type { StringsSpec } from '@/motion/strings/spec'
 
 export type NotesColor =
   | 'accent'
@@ -47,6 +48,7 @@ export type BlockName =
   | 'practice'
   | 'viz'
   | 'machine'
+  | 'strings'
   | 'lab'
   | 'table'
   | 'summary'
@@ -165,6 +167,8 @@ export interface Lesson {
   viz: string[]
   /** Automata figures (:::machine). */
   machines?: string[]
+  /** Strings and languages (:::strings). */
+  strings?: string[]
   body: Node[]
 }
 
@@ -175,6 +179,7 @@ export interface LessonPayload {
   practice: Record<string, PracticeQuestion>
   viz: Record<string, VizSpec>
   machines?: Record<string, MachineSpec>
+  strings?: Record<string, StringsSpec>
   prev: { id: string; title: string; chapter: string } | null
   next: { id: string; title: string; chapter: string } | null
   /** The language this payload is in, the languages the lesson can be read in, and those with a lecture (docs/lecture/DESIGN.md). */

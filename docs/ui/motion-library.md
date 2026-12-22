@@ -54,7 +54,8 @@ with it off, the solid look below draws and moves exactly as before.
   contact sheet of every step.
 
 Finite automata have their own drawing inside the library: `client/src/motion/automata/`, guide
-[`automata.md`](automata.md). It uses the same `Figure` shell through its `draw` prop.
+[`automata.md`](automata.md). It uses the same `Figure` shell through its `draw` prop. Strings and languages (cutting,
+joining, powers) are drawn the same way by `client/src/motion/strings/`, guide [`strings-figures.md`](strings-figures.md).
 
 ## The four ways an animation reaches the screen
 
