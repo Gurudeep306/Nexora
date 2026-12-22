@@ -53,7 +53,8 @@ The notes build refuses a bad file (`machineSpecProblems` in `spec.ts`). Gallery
 A machines file with a `kind` is a construction (NFA runs, subset construction, product, minimising, Mealy and
 Moore): see `docs/ui/constructions.md`.
 
-Give states a grid place and nothing else. Never place an arrow or a label.
+Give states a grid place and nothing else. Never place an arrow or a label. On a phone the drawing may turn, so no
+text may say left, right, up or down.
 
 **A new family** needs a case in `make`, `describe`, `familyProblems` and `Vary`, and a rule written from its
 words in `tests/automata.test.js`. The tests then check, for every value a student can set: the language against
