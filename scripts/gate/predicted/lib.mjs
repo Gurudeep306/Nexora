@@ -191,9 +191,21 @@ const numOf = (s) => {
   return /^-?[\d.]+(\s*[a-zA-Zμ%]+)?$/.test(x) ? parseFloat(x) : NaN
 }
 
-export function build(f, seed) {
+export function build(f, seed, item) {
   const r = rng(seed)
+  r.item = item
+  // A draw whose wrong options coincide is drawn again; a failed check is not.
+  for (let i = 0; ; i++) {
+    try {
+      return make(f, r)
+    } catch (e) {
+      if (i > 20 || !/^(redraw|fewer than 3|repeated option)/.test(e.message)) throw e
+    }
+  }
+}
+function make(f, r) {
   const g = f.gen(r)
+  if (!g || g.mcq === null) throw new Error('redraw')
   const q = { family: f.id, subject: f.s, topic: f.tp, marks: f.m, tags: f.tags, figures: [], options: [] }
   const answer = { matchesKey: true }
   let optionAnalysis

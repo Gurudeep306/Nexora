@@ -501,7 +501,7 @@ F({
     if (kind === 1) {
       const c = bad(r.pick(NTAUT))
       const w = r.sample(TAUT, 3).map(good)
-      return { ...base, t: 'Which one of the following propositional formulas is NOT a tautology?', mcq: { c, w }, st: steps(r.shuffle([c, ...w])), chk: () => !!failRow(parse(c[3])) && w.every((x) => !failRow(parse(x[3]))) }
+      return { ...base, t: 'Which one of the following propositional formulas is NOT a tautology?', mcq: { c: [c[0], c[2]], w: w.map((x) => [x[0], x[2]]) }, st: steps(r.shuffle([c, ...w])), chk: () => !!failRow(parse(c[3])) && w.every((x) => !failRow(parse(x[3]))) }
     }
     const [x, y] = [r.bool(), r.bool()]
     const [S1, S2] = r.shuffle([...r.sample(TAUT, 2).map(good).slice(0, +x + +y), ...r.sample(NTAUT, 2).map(bad).slice(0, 2 - x - y)])

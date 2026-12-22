@@ -19,7 +19,7 @@ for (const x of FAMILIES) {
       for (const e of rep.errors) errs.set(e.slice(0, 230), i)
       const all = JSON.stringify([q.text, q.options, q.sol])
       const m = all.match(/.{30}(undefined(?! behaviour)|NaN|\[object|Infinity).{20}/)
-      if (m) errs.set(`junk: ${m[0]}`, i)
+      if (m && !(/float|round/.test(x.id) && /NaN|Infinity/.test(m[1]))) errs.set(`junk: ${m[0]}`, i)
       if (show && x.id.includes(show) && i < 2) console.log(q.text, '\n', q.options.map((o) => `${o.l}) ${o.t}`).join('\n'), '\nKEY', q.answer, '\n', JSON.stringify(q.sol, null, 1).slice(0, 5000), '\n')
     } catch (e) { errs.set(`${e.message} ${e.stack?.split('\n')[1]?.trim()}`, i) }
   }

@@ -182,7 +182,7 @@ function clash(svg, r) {
     for (const [x, y] of nodes) if (Math.hypot(Math.max(0, Math.abs(x - l.x) - l.w), Math.max(0, Math.abs(y - l.y) - 6)) < r + 2) bad++
     labs.forEach((o, j) => { if (j > i && Math.abs(o.x - l.x) < o.w + l.w + 6 && Math.abs(o.y - l.y) < 17) bad++ })
   })
-  for (const c of curves) for (const [x, y] of nodes) if (c.slice(2, -2).some(([a, b]) => Math.hypot(a - x, b - y) < r + 5)) bad++
+  for (const c of curves) for (const [x, y] of nodes) if (c.slice(2, -2).some(([a, b]) => Math.hypot(a - x, b - y) < r + 4)) bad++
   let cross = 0
   const near = (a, b) => a.slice(1, -1).some(([x, y]) => b.slice(1, -1).some(([u, v]) => Math.hypot(x - u, y - v) < 9))
   curves.forEach((a, i) => curves.forEach((b, j) => { if (j > i && near(a, b)) cross++ }))

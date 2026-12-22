@@ -812,7 +812,6 @@ F({
             }
             return true
           })
-          if (!same(fail.map((w) => w.join(' ')), b.map((w) => w.join(' ')))) console.log('DBG', gline(G), fail, b)
           return same(fail.map((w) => w.join(' ')), b.map((w) => w.join(' ')))
         },
       }

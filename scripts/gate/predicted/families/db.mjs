@@ -41,7 +41,8 @@ function randS(r, n, items, lo, hi, pw = 0.42) {
   return mix(r, range(1, n).map((t) => {
     const p = []
     const m = r.int(lo, hi)
-    while (p.length < m) { const o = { t, a: r.bool(pw) ? 'W' : 'R', x: r.pick(items) }; if (!p.some((q) => q.x === o.x && (q.a === o.a || q.a === 'W'))) p.push(o); else if (p.length >= items.length * 2 - 1) break }
+    let tries = 0
+    while (p.length < m && tries++ < 60) { const o = { t, a: r.bool(pw) ? 'W' : 'R', x: r.pick(items) }; if (!p.some((q) => q.x === o.x && (q.a === o.a || q.a === 'W'))) p.push(o); else if (p.length >= items.length * 2 - 1) break }
     return p
   }))
 }
@@ -168,7 +169,7 @@ F({
   id: 'db-serial-interleave', s, tp: 'transactions', m: 2, w: 0.6, lv: 3, tpl: 'db.serial', tags: ['conflict-serializability', 'schedules', 'transactions'], basis: ['cse-2014-1-cs-29', 'cse-2025-2-cs-43', 'cse-2017-2-cs-44'],
   gen(r) {
     for (;;) {
-      const mk = (t, m) => { const p = []; while (p.length < m) { const o = { t, a: r.bool(0.5) ? 'W' : 'R', x: r.pick(['X', 'Y', 'Z']) }; if (!p.some((q) => q.x === o.x && (q.a === 'W' || q.a === o.a))) p.push(o) } return p }
+      const mk = (t, m) => { let p = []; let z = 0; while (p.length < m) { if (++z % 40 === 0) p = []; const o = { t, a: r.bool(0.5) ? 'W' : 'R', x: r.pick(['X', 'Y', 'Z']) }; if (!p.some((q) => q.x === o.x && (q.a === 'W' || q.a === o.a))) p.push(o) } return p }
       const [m, n] = r.pick([[2, 2], [3, 2], [2, 3], [3, 3], [4, 2]])
       const A = mk(1, m)
       const B = mk(2, n)
