@@ -322,6 +322,17 @@ export interface Frame {
    * code, last the result (x = 8 + 12 → x = 20; a[j] > a[j+1] → 5 > 1 → true).
    */
   lens?: { kind: LensKind; parts: string[] }
+  /** A question the player asks before it shows this step (Tracer.ask). */
+  ask?: StepAsk
+}
+
+/** "What happens next?", worked out from the input, so a changed input has its own right answer. */
+export interface StepAsk {
+  q: string
+  options: string[]
+  /** Index of the right option. */
+  answer: number
+  why?: string
 }
 
 /** What a lens works out: an assignment, a condition or a return (not a structure kind). */

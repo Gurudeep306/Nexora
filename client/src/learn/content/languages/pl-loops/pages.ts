@@ -9,22 +9,9 @@ const whileLoop: Page = {
   id: 'while',
   title: 'Again, until it is false',
   summary: 'A loop asks a question. While the answer is yes, it goes round again.',
-  minutes: 9,
   blocks: [
     { t: 'viz', algo: 'pl-loop-ring', caption: 'Test, body, update, and back to the test.' },
     { t: 'syntax', id: 'while', title: 'The parts of a while loop' },
-    {
-      t: 'bridge',
-      id: 'while',
-      title: 'The same loop in another language',
-      rows: [
-        { id: 'test', name: 'Go round while' },
-        { id: 'block', name: 'What repeats' },
-        { id: 'step', name: 'One less' },
-        { id: 'tenth', name: 'A tenth of it' },
-        { id: 'forever', name: 'Loop forever' },
-      ],
-    },
     {
       t: 'lab',
       id: 'digits',
@@ -37,7 +24,7 @@ const whileLoop: Page = {
         why: 'n goes 4721, 472, 47, 4, then 0. Four passes, one for each digit.',
       },
     },
-    { t: 'breakit', id: 'no-update', title: 'The loop that never ends', say: 'The update is missing. What can make the test false now?' },
+    { t: 'breakit', id: 'no-update', title: 'Count down from 3', say: 'It should print 3, 2, 1, then `go!`.' },
     { t: 'arrange', id: 'halves', title: 'Keep halving', goal: 'Start at 100. Print it, halve it, and stop when nothing is left.' },
     {
       t: 'make',
@@ -51,6 +38,18 @@ const whileLoop: Page = {
         { input: '1000\n', output: '10\n' },
       ],
       hints: ['You need two variables: the money you have, and the days that passed.', 'Go round while the money is less than the goal.', 'In the body: double the money, then add 1 to the days. Print the days after the loop.'],
+    },
+    {
+      t: 'bridge',
+      id: 'while',
+      title: 'The same loop in another language',
+      rows: [
+        { id: 'test', name: 'Go round while' },
+        { id: 'block', name: 'What repeats' },
+        { id: 'step', name: 'One less' },
+        { id: 'tenth', name: 'A tenth of it' },
+        { id: 'forever', name: 'Loop forever' },
+      ],
     },
     { t: 'check', ids: ['lp-while-count', 'lp-while-zero', 'lp-while-forever', 'lp-while-do'] },
     {
@@ -79,22 +78,9 @@ const forLoop: Page = {
   id: 'for',
   title: 'Counting with for',
   summary: 'Start, test and step, together on one line.',
-  minutes: 9,
   blocks: [
     { t: 'viz', algo: 'pl-loop-for', caption: 'The body runs 3 times. The question is asked 4 times.' },
     { t: 'syntax', id: 'for', title: 'The parts of a for loop' },
-    {
-      t: 'bridge',
-      id: 'for',
-      title: 'Counting in another language',
-      rows: [
-        { id: 'up', name: '0 to 4' },
-        { id: 'both', name: '1 to 5' },
-        { id: 'down', name: '5 down to 1' },
-        { id: 'twos', name: 'In twos' },
-        { id: 'inside', name: 'Change i in the body' },
-      ],
-    },
     {
       t: 'lab',
       id: 'evens',
@@ -106,7 +92,7 @@ const forLoop: Page = {
         why: 'It starts at 0 and stops before 10. The end is not included.',
       },
     },
-    { t: 'breakit', id: 'off-by-one', title: 'One pass too few', say: '1 + 2 + 3 + 4 + 5 is 15. This loop disagrees.' },
+    { t: 'breakit', id: 'off-by-one', title: 'Add 1 to 5', say: 'It should print 15.' },
     { t: 'arrange', id: 'countdown', title: 'Countdown', goal: 'Print 5, 4, 3, 2, 1, then `go!`.' },
     {
       t: 'make',
@@ -119,6 +105,18 @@ const forLoop: Page = {
         { input: '0\n', output: '0\n0\n0\n0\n0\n' },
       ],
       hints: ['Five lines of output means five passes.', 'Let `i` go from 1 to 5, with 5 included.', 'On each pass, print the number times `i`.'],
+    },
+    {
+      t: 'bridge',
+      id: 'for',
+      title: 'Counting in another language',
+      rows: [
+        { id: 'up', name: '0 to 4' },
+        { id: 'both', name: '1 to 5' },
+        { id: 'down', name: '5 down to 1' },
+        { id: 'twos', name: 'In twos' },
+        { id: 'inside', name: 'Change i in the body' },
+      ],
     },
     { t: 'check', ids: ['lp-for-order', 'lp-for-range', 'lp-for-count', 'lp-for-rust'] },
     {
@@ -156,21 +154,9 @@ const forEach: Page = {
   id: 'for-each',
   title: 'One item at a time',
   summary: 'When you want the items, not the counting.',
-  minutes: 9,
   blocks: [
     { t: 'viz', algo: 'pl-loop-each', caption: 'Each pass hands you the next item.' },
     { t: 'syntax', id: 'each', title: 'The parts of the loop' },
-    {
-      t: 'bridge',
-      id: 'each',
-      title: 'Walking a list in another language',
-      rows: [
-        { id: 'item', name: 'Each item' },
-        { id: 'index', name: 'Item and position' },
-        { id: 'letters', name: 'Each letter' },
-        { id: 'change', name: 'Put 0 in it' },
-      ],
-    },
     {
       t: 'lab',
       id: 'passed',
@@ -182,7 +168,7 @@ const forEach: Page = {
         why: '72, 90 and 58 pass. The loop looks at 35 too, but does not count it.',
       },
     },
-    { t: 'breakit', id: 'remove', title: 'Removing while walking', say: 'Remove every 2 from 1, 2, 2, 3.' },
+    { t: 'breakit', id: 'remove', title: 'Take out every 2', say: 'The list is 1, 2, 2, 3. Only 1 and 3 should stay.' },
     { t: 'arrange', id: 'total', title: 'Add them all', goal: 'Print the total of 72, 35, 90 and 58.' },
     {
       t: 'make',
@@ -195,6 +181,17 @@ const forEach: Page = {
         { input: '45\n', output: '45\n' },
       ],
       hints: ['Walk the list, one item each pass.', 'Inside the loop, an `if` decides whether to print.', '30 is not above 30, so use `>` and not `>=`.'],
+    },
+    {
+      t: 'bridge',
+      id: 'each',
+      title: 'Walking a list in another language',
+      rows: [
+        { id: 'item', name: 'Each item' },
+        { id: 'index', name: 'Item and position' },
+        { id: 'letters', name: 'Each letter' },
+        { id: 'change', name: 'Put 0 in it' },
+      ],
     },
     { t: 'check', ids: ['lp-each-python', 'lp-each-index', 'lp-each-js', 'lp-each-remove'] },
     {
@@ -222,22 +219,9 @@ const breakContinue: Page = {
   id: 'break-continue',
   title: 'Leaving early, skipping one',
   summary: 'break leaves the loop. continue leaves only this pass.',
-  minutes: 11,
   blocks: [
     { t: 'viz', algo: 'pl-loop-jump', caption: 'A 0 is skipped. A negative number ends the loop.' },
     { t: 'syntax', id: 'jumps', title: 'Two small words' },
-    {
-      t: 'bridge',
-      id: 'jumps',
-      title: 'Leaving a loop in another language',
-      rows: [
-        { id: 'break', name: 'Leave the loop' },
-        { id: 'continue', name: 'Skip this pass' },
-        { id: 'label', name: 'Leave two loops' },
-        { id: 'else', name: 'If it never broke' },
-        { id: 'value', name: 'Leave with a value' },
-      ],
-    },
     {
       t: 'lab',
       id: 'skip-stop',
@@ -249,7 +233,7 @@ const breakContinue: Page = {
         why: '4 + 7. The 0 is skipped, and −2 ends the loop before 5 is seen.',
       },
     },
-    { t: 'breakit', id: 'skipped-update', title: 'Skipping the update too', say: 'Print 0 to 4, but not 2.' },
+    { t: 'breakit', id: 'skipped-update', title: 'All but 2', say: 'It should print 0, 1, 3 and 4.' },
     { t: 'viz', algo: 'pl-loop-grid', caption: 'A loop inside a loop. break ends only the inner one.' },
     { t: 'arrange', id: 'search', title: 'Stop when you find it', goal: 'Find the first number above 5 in 3, 8, 5, 9. Print it, then look no further.' },
     {
@@ -263,6 +247,18 @@ const breakContinue: Page = {
         { input: '1 2 3\n', output: 'none\n' },
       ],
       hints: ['You need the position, so count: `i` from 0.', 'Before the loop, remember that nothing is found yet: a variable set to −1.', 'When a number is below 0, keep `i` in that variable and `break`. After the loop, look at the variable.'],
+    },
+    {
+      t: 'bridge',
+      id: 'jumps',
+      title: 'Leaving a loop in another language',
+      rows: [
+        { id: 'break', name: 'Leave the loop' },
+        { id: 'continue', name: 'Skip this pass' },
+        { id: 'label', name: 'Leave two loops' },
+        { id: 'else', name: 'If it never broke' },
+        { id: 'value', name: 'Leave with a value' },
+      ],
     },
     { t: 'check', ids: ['lp-brk-trace', 'lp-brk-continue', 'lp-brk-inner', 'lp-brk-label'] },
     {
@@ -289,19 +285,9 @@ const invariants: Page = {
   id: 'invariants',
   title: 'Is the loop right?',
   summary: 'Find one sentence that is true after every pass.',
-  minutes: 10,
   blocks: [
     { t: 'viz', algo: 'pl-loop-max', caption: 'After every pass: **best is the largest so far**. At the end, "so far" is everything.' },
     { t: 'syntax', id: 'largest', title: 'Where the sentence becomes true' },
-    {
-      t: 'bridge',
-      id: 'largest',
-      title: 'The largest in another language',
-      rows: [
-        { id: 'built', name: 'Ready-made' },
-        { id: 'lowest', name: 'The lowest number' },
-      ],
-    },
     {
       t: 'lab',
       id: 'tie',
@@ -313,7 +299,7 @@ const invariants: Page = {
         why: 'With `>` a tie changes nothing, so the first 9 stays. With `>=` a tie moves on to the later 9.',
       },
     },
-    { t: 'breakit', id: 'from-zero', title: 'A best nobody scored', say: 'The numbers are −8, −3 and −5.' },
+    { t: 'breakit', id: 'from-zero', title: 'The warmest night', say: 'The nights were −8, −3 and −5 degrees. It should print −3.' },
     { t: 'arrange', id: 'smallest', title: 'The smallest', goal: 'Print the smallest of 31, 12, 74 and 55.' },
     {
       t: 'make',
@@ -327,6 +313,15 @@ const invariants: Page = {
         { input: '1 0 1 1\n', output: '2\n' },
       ],
       hints: ['Keep two numbers: the streak that ends today, and the best so far.', 'On a 1 the streak grows by 1. On a 0 it goes back to 0.', 'After every day, if the streak is longer than the best, it is the new best.'],
+    },
+    {
+      t: 'bridge',
+      id: 'largest',
+      title: 'The largest in another language',
+      rows: [
+        { id: 'built', name: 'Ready-made' },
+        { id: 'lowest', name: 'The lowest number' },
+      ],
     },
     { t: 'check', ids: ['lp-inv-start', 'lp-inv-max', 'lp-inv-tie', 'lp-inv-stop'] },
     {

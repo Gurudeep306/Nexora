@@ -32,6 +32,7 @@ export function LessonHead({
   before,
   tools,
   notes,
+  compact,
 }: {
   crumb: ReactNode
   stepper?: ReactNode
@@ -44,10 +45,12 @@ export function LessonHead({
   tools?: ReactNode
   /** Quiet one-line notes under the head (language fallback, staleness). */
   notes?: ReactNode
+  /** The figure under the head belongs on the first screen: the tools share the meta line and there is no rule under it. */
+  compact?: boolean
 }) {
   const parts = metaParts(meta)
   return (
-    <header className="rf-head">
+    <header className="rf-head" data-compact={compact || undefined}>
       <div className="rf-head-top">
         <p className="rf-crumb">{crumb}</p>
         {stepper}

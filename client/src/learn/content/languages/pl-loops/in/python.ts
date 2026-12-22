@@ -291,6 +291,7 @@ while n > 0:
     print(n)
 print("go!")
 `,
+      line: [2, 3],
       kind: 'forever',
       shows: '3\n3\n3\n3\n3\n3\n3\n3\n',
       why: 'n is 3 for ever, so the test is always true. Something in the body has to change n.',
@@ -310,6 +311,7 @@ for i in range(1, 5):
     total += i
 print(total)
 `,
+      line: 2,
       kind: 'wrong',
       shows: '10\n',
       why: 'range(1, 5) stops before 5, so the 5 was never added.',
@@ -329,6 +331,7 @@ for x in xs:
         xs.remove(x)
 print(*xs)
 `,
+      line: [4, 2],
       kind: 'wrong',
       shows: '1 2 3\n',
       why: 'When the first 2 goes, the second one moves into its place. The loop has already passed that place.',
@@ -348,6 +351,7 @@ while i < 5:
     print(i)
     i += 1
 `,
+      line: [4, 6],
       kind: 'forever',
       shows: '0\n1\n',
       why: 'At 2, `continue` jumps over the update too. i stays 2, and the loop goes round in silence.',
@@ -368,6 +372,7 @@ for x in a:
         best = x
 print(best)
 `,
+      line: 2,
       kind: 'wrong',
       shows: '0\n',
       why: '0 is not in the list. "best is the largest so far" was false from the start, and nothing ever beat it.',
