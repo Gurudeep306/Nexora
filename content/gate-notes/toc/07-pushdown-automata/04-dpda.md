@@ -223,7 +223,7 @@ end, so the trees stay different.
 
 **Spot it:** “deterministic” and “by empty stack” in the same sentence.
 
-A machine that has emptied its stack **cannot move**. So if a DPDA accepts `a` that way, it can never
+Every move of a DPDA needs a symbol on top. With an empty stack it **cannot move**. So if a DPDA accepts `a` that way, it can never
 accept `aa`.
 
 :::machine{#fig-empty spec="toc-07-empty" depth="quick"}

@@ -1,0 +1,115 @@
+{
+ "kind": "pushdown",
+ "title": "Two marks, two jobs",
+ "show": "machine",
+ "tabs": [
+  "run"
+ ],
+ "view": "stack",
+ "picks": [
+  {
+   "says": "aⁿcbⁿ or aⁿdb²ⁿ",
+   "tries": [
+    "aacbb",
+    "adbb",
+    "adb"
+   ],
+   "machine": {
+    "alphabet": [
+     "a",
+     "b",
+     "c",
+     "d"
+    ],
+    "states": [
+     {
+      "id": "p"
+     },
+     {
+      "id": "o"
+     },
+     {
+      "id": "t"
+     },
+     {
+      "id": "f"
+     },
+     {
+      "id": "u"
+     }
+    ],
+    "start": "p",
+    "bottom": "Z",
+    "accept": [
+     "f"
+    ],
+    "by": "final",
+    "moves": [
+     [
+      "p",
+      "a",
+      "Z",
+      "p",
+      "XZ"
+     ],
+     [
+      "p",
+      "a",
+      "X",
+      "p",
+      "XX"
+     ],
+     [
+      "p",
+      "c",
+      "X",
+      "o",
+      "X"
+     ],
+     [
+      "p",
+      "d",
+      "X",
+      "t",
+      "X"
+     ],
+     [
+      "o",
+      "b",
+      "X",
+      "o",
+      ""
+     ],
+     [
+      "o",
+      "",
+      "Z",
+      "f",
+      "Z"
+     ],
+     [
+      "t",
+      "b",
+      "X",
+      "u",
+      "X"
+     ],
+     [
+      "u",
+      "b",
+      "X",
+      "t",
+      ""
+     ],
+     [
+      "t",
+      "",
+      "Z",
+      "f",
+      "Z"
+     ]
+    ]
+   }
+  }
+ ]
+}

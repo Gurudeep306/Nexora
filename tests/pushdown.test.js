@@ -38,7 +38,7 @@ async function ranges() {
 
 test('there are figures to check, and every one is valid', async () => {
   const { pushdownProblems } = await load('spec.ts');
-  assert.ok(figures.length >= 24);
+  assert.ok(figures.length >= 87);
   for (const [name, s] of figures) assert.deepEqual(pushdownProblems(s), [], name);
 });
 

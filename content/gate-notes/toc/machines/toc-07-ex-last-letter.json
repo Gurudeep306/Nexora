@@ -1,0 +1,50 @@
+{
+ "kind": "pushdown",
+ "title": "A last letter saves it",
+ "show": "machine",
+ "tabs": [
+  "run"
+ ],
+ "view": "stack",
+ "picks": [
+  {
+   "says": "aⁿc",
+   "tries": [
+    "aac",
+    "c",
+    "aaca"
+   ],
+   "machine": {
+    "alphabet": [
+     "a",
+     "c"
+    ],
+    "states": [
+     {
+      "id": "p"
+     }
+    ],
+    "start": "p",
+    "bottom": "Z",
+    "accept": [],
+    "by": "empty",
+    "moves": [
+     [
+      "p",
+      "a",
+      "Z",
+      "p",
+      "Z"
+     ],
+     [
+      "p",
+      "c",
+      "Z",
+      "p",
+      ""
+     ]
+    ]
+   }
+  }
+ ]
+}

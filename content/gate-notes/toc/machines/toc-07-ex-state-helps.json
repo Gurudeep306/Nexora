@@ -1,0 +1,82 @@
+{
+ "kind": "pushdown",
+ "title": "Equal, and an even number",
+ "show": "machine",
+ "tabs": [
+  "run"
+ ],
+ "view": "stack",
+ "picks": [
+  {
+   "says": "aⁿbⁿ with n even",
+   "tries": [
+    "aabb",
+    "ab",
+    ""
+   ],
+   "machine": {
+    "alphabet": [
+     "a",
+     "b"
+    ],
+    "states": [
+     {
+      "id": "e"
+     },
+     {
+      "id": "o"
+     },
+     {
+      "id": "q"
+     },
+     {
+      "id": "f"
+     }
+    ],
+    "start": "e",
+    "bottom": "Z",
+    "accept": [
+     "f"
+    ],
+    "by": "final",
+    "moves": [
+     [
+      "e",
+      "a",
+      "",
+      "o",
+      "X"
+     ],
+     [
+      "o",
+      "a",
+      "",
+      "e",
+      "X"
+     ],
+     [
+      "e",
+      "",
+      "",
+      "q",
+      ""
+     ],
+     [
+      "q",
+      "b",
+      "X",
+      "q",
+      ""
+     ],
+     [
+      "q",
+      "",
+      "Z",
+      "f",
+      "Z"
+     ]
+    ]
+   }
+  }
+ ]
+}
