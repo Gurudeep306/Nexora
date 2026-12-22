@@ -1325,3 +1325,631 @@ add('co-c-next-permutation', 'Next arrangement', T, 'onsite-rounds', 1500, ['arr
     samples=[arr_input([1, 2, 3]), arr_input([3, 2, 1]), arr_input([1, 3, 2])], edge=[arr_input([5]), arr_input([1, 1, 5]), arr_input([5, 1, 1]), arr_input([2, 2])],
     rand=lambda: arr_input([random.randint(0, random.choice([3, 10**9])) for _ in range(random.randint(1, SIZE))]), n_rand=8,
     large=lambda: arr_input([random.randint(0, 10**9) for _ in range(BIG)]))
+
+
+# ─────────────────────────── Revision plan: one problem per pattern ───────────────────────────
+
+
+def sol_lower_bound(s):
+    from bisect import bisect_left
+    v = ints(s)
+    n = v[0]
+    a = v[1:1 + n]
+    q = v[1 + n]
+    return '\n'.join(str(bisect_left(a, x)) for x in v[2 + n:2 + n + q])
+
+
+def gen_lb(n, q):
+    a = sorted(random.randint(-random.choice([20, 10**9]), 10**9) for _ in range(n))
+    qs = [random.choice(a) if random.random() < 0.5 else random.randint(-10**9 - 1, 10**9 + 1) for _ in range(q)]
+    return f"{n}\n{fmt(a)}\n{q}\n{fmt(qs)}\n"
+
+
+add('co-c-lower-bound', 'First place for each value', T, 'revision-plan', 1100, ['binary search'],
+    '<p>The list is sorted in non-decreasing order. For each query x, print the first position i (from 0) with a<sub>i</sub> ≥ x, or n if every value is smaller.</p>',
+    '<p>Line 1: n (1 ≤ n ≤ 2·10<sup>5</sup>). Line 2: n sorted integers. Line 3: q (1 ≤ q ≤ 2·10<sup>5</sup>). Line 4: q query values. All values have |x| ≤ 10<sup>9</sup> + 1.</p>',
+    '<p>q lines.</p>', sol_lower_bound,
+    samples=['6\n1 2 2 4 7 9\n4\n2 3 10 0\n'], edge=['1\n5\n3\n4 5 6\n', '3\n2 2 2\n2\n2 3\n'],
+    rand=lambda: gen_lb(random.randint(1, SIZE), random.randint(1, SIZE)), n_rand=8, large=lambda: gen_lb(20000, 20000))
+
+
+def sol_brackets(s):
+    t = s.split()[0]
+    open_, add_ = 0, 0
+    for ch in t:
+        if ch == '(':
+            open_ += 1
+        elif open_:
+            open_ -= 1
+        else:
+            add_ += 1
+    return str(add_ + open_)
+
+
+add('co-c-min-add-brackets', 'Fewest brackets to fix', T, 'revision-plan', 1100, ['stack', 'greedy', 'strings'],
+    '<p>A string has only <code>(</code> and <code>)</code>. Print the fewest brackets you must insert (anywhere) to make it balanced.</p>',
+    '<p>One line: 1 to 2·10<sup>5</sup> brackets.</p>', '<p>The fewest insertions.</p>', sol_brackets,
+    samples=[one('())'), one('(((')], edge=[one('('), one(')'), one('()'), one(')(')],
+    rand=lambda: one(rword(random.randint(1, SIZE), '()')), n_rand=8, large=lambda: one(rword(2 * 10**5, '(()')))
+
+
+def sol_minstack(s):
+    ls = lines_of(s)
+    st, mins, out = [], [], []
+    for line in ls[1:]:
+        p = line.split()
+        if p[0] == 'push':
+            x = int(p[1])
+            st.append(x)
+            mins.append(x if not mins else min(x, mins[-1]))
+        elif p[0] == 'pop':
+            st.pop()
+            mins.pop()
+        else:
+            out.append(str(mins[-1]))
+    return '\n'.join(out)
+
+
+def gen_minstack(q):
+    ops, size = [], 0
+    for _ in range(q):
+        r = random.random()
+        if size == 0 or r < 0.45:
+            ops.append(f"push {random.randint(-10**9, 10**9)}")
+            size += 1
+        elif r < 0.7:
+            ops.append('pop')
+            size -= 1
+        else:
+            ops.append('min')
+    if not any(o == 'min' for o in ops):
+        if size == 0:
+            ops.append('push 1')
+        ops.append('min')
+    return f"{len(ops)}\n" + '\n'.join(ops) + '\n'
+
+
+add('co-c-min-stack', 'Stack that knows its minimum', T, 'revision-plan', 1200, ['stack', 'design'],
+    '<p>Run q operations on a stack: <code>push x</code>, <code>pop</code> (remove the top) and <code>min</code> (print the smallest value in the stack). Each operation should take O(1). <code>pop</code> and <code>min</code> are only given when the stack is not empty.</p>',
+    '<p>The first line holds q (1 ≤ q ≤ 2·10<sup>5</sup>). Each of the next q lines holds one operation; |x| ≤ 10<sup>9</sup>. At least one <code>min</code> is given.</p>',
+    '<p>One line per <code>min</code>.</p>', sol_minstack,
+    samples=['7\npush 5\npush 3\nmin\npush 7\nmin\npop\nmin\n', '5\npush 2\npush 2\npop\nmin\nmin\n'], edge=['2\npush -4\nmin\n'],
+    rand=lambda: gen_minstack(random.randint(1, SIZE)), n_rand=8, large=lambda: gen_minstack(BIG))
+
+
+def sol_height(s):
+    v = ints(s)
+    n = v[0]
+    par = v[1:1 + n]
+    ch = [[] for _ in range(n)]
+    root = 0
+    for i, p in enumerate(par):
+        if p == -1:
+            root = i
+        else:
+            ch[p].append(i)
+    depth, best, q = [0] * n, 0, deque([root])
+    while q:
+        u = q.popleft()
+        best = max(best, depth[u])
+        for w in ch[u]:
+            depth[w] = depth[u] + 1
+            q.append(w)
+    return str(best)
+
+
+def gen_tree(n, shape):
+    order = list(range(n))
+    random.shuffle(order)
+    par = [0] * n
+    par[order[0]] = -1
+    for k in range(1, n):
+        if shape == 'chain':
+            j = k - 1
+        elif shape == 'star':
+            j = 0
+        else:
+            j = random.randint(max(0, k - 5), k - 1) if random.random() < 0.5 else random.randint(0, k - 1)
+        par[order[k]] = order[j]
+    return arr_input(par)
+
+
+add('co-c-tree-height', 'Height from a parent list', T, 'revision-plan', 1200, ['trees', 'BFS'],
+    '<p>A rooted tree has nodes 0 to n − 1. You are given each node\'s parent (−1 for the root). Print the height: the number of edges on the longest path from the root down to a leaf.</p>',
+    '<p>The first line holds n (1 ≤ n ≤ 2·10<sup>5</sup>). The second line holds n parents.</p>', '<p>The height.</p>', sol_height,
+    samples=[arr_input([-1, 0, 0, 1, 1, 3]), arr_input([1, -1, 1])], edge=[arr_input([-1]), arr_input([-1, 0, 1, 2, 3])],
+    rand=lambda: gen_tree(random.randint(1, SIZE), random.choice(['chain', 'star', 'random', 'random'])), n_rand=8,
+    large=lambda: gen_tree(BIG * 2, 'chain'))
+
+
+def sol_grid_path(s):
+    ls = s.split()
+    r, c = int(ls[0]), int(ls[1])
+    g = ls[2:2 + r]
+    for i in range(r):
+        for j in range(c):
+            if g[i][j] == 'S':
+                si, sj = i, j
+    dist = [[-1] * c for _ in range(r)]
+    dist[si][sj] = 0
+    q = deque([(si, sj)])
+    while q:
+        x, y = q.popleft()
+        if g[x][y] == 'T':
+            return str(dist[x][y])
+        for nx, ny in ((x + 1, y), (x - 1, y), (x, y + 1), (x, y - 1)):
+            if 0 <= nx < r and 0 <= ny < c and g[nx][ny] != '#' and dist[nx][ny] < 0:
+                dist[nx][ny] = dist[x][y] + 1
+                q.append((nx, ny))
+    return '-1'
+
+
+def gen_maze(r, c, p):
+    g = [['#' if random.random() < p else '.' for _ in range(c)] for _ in range(r)]
+    cells = random.sample([(i, j) for i in range(r) for j in range(c)], 2)
+    g[cells[0][0]][cells[0][1]] = 'S'
+    g[cells[1][0]][cells[1][1]] = 'T'
+    return f"{r} {c}\n" + '\n'.join(''.join(row) for row in g) + '\n'
+
+
+add('co-c-grid-shortest-path', 'Fewest steps through the maze', T, 'revision-plan', 1300, ['BFS', 'grid'],
+    '<p>A maze has free cells <code>.</code>, walls <code>#</code>, one start <code>S</code> and one target <code>T</code>. Each step moves up, down, left or right to a cell that is not a wall. Print the fewest steps from S to T, or <code>-1</code> if T cannot be reached.</p>',
+    '<p>The first line holds r and c (1 ≤ r, c ≤ 500, r·c ≥ 2). Then r lines of c characters.</p>', '<p>The fewest steps, or −1.</p>', sol_grid_path,
+    samples=['3 4\nS..#\n.#..\n...T\n', '2 2\nS#\n#T\n'], edge=['1 2\nST\n', '1 3\nS#T\n'],
+    rand=lambda: gen_maze(random.randint(1, 40), random.randint(2, 40), random.choice([0, 0.2, 0.35])), n_rand=8,
+    large=lambda: gen_maze(500, 500, 0.25))
+
+
+def sol_climb(s):
+    n, k = map(int, s.split()[:2])
+    ways = [0] * (n + 1)
+    ways[0] = 1
+    window = 1
+    for i in range(1, n + 1):
+        ways[i] = window % MOD
+        window += ways[i]
+        if i - k >= 0:
+            window -= ways[i - k]
+        window %= MOD
+    return str(ways[n])
+
+
+add('co-c-climb-k', 'Stairs with up to k steps', T, 'revision-plan', 1300, ['dynamic programming', 'sliding window'],
+    '<p>You climb n stairs, taking 1, 2, …, or k stairs at a time. Count the different orders of moves that reach the top exactly, modulo 10<sup>9</sup> + 7.</p>',
+    '<p>One line: n and k (1 ≤ k ≤ n ≤ 2·10<sup>5</sup>).</p>', '<p>The count modulo 10<sup>9</sup> + 7.</p>', sol_climb,
+    samples=[two(4, 2), two(4, 3)], edge=[two(1, 1), two(5, 1), two(200000, 200000), two(200000, 2)],
+    rand=lambda: (lambda n: two(n, random.randint(1, min(n, random.choice([3, n])))))(random.randint(1, SIZE)), n_rand=8,
+    large=lambda: two(200000, 777))
+
+
+def sol_queens(s):
+    n = int(s.split()[0])
+    full = (1 << n) - 1
+
+    def go(cols, d1, d2):
+        if cols == full:
+            return 1
+        cnt, free = 0, full & ~(cols | d1 | d2)
+        while free:
+            bit = free & -free
+            free ^= bit
+            cnt += go(cols | bit, ((d1 | bit) << 1) & full, (d2 | bit) >> 1)
+        return cnt
+    return str(go(0, 0, 0))
+
+
+add('co-c-n-queens', 'Count the queen layouts', T, 'revision-plan', 1500, ['backtracking', 'bitmasks'],
+    '<p>Count the ways to place n queens on an n × n board so that no two share a row, a column or a diagonal.</p>',
+    '<p>One integer n (1 ≤ n ≤ 11).</p>', '<p>The number of layouts.</p>', sol_queens,
+    samples=[one(4), one(1)], edge=[one(2), one(3), one(8), one(11)],
+    rand=lambda: one(random.randint(1, 10)), n_rand=6)
+
+
+def sol_jumps(s):
+    v = ints(s)
+    n = v[0]
+    a = v[1:1 + n]
+    if n == 1:
+        return '0'
+    jumps, end, far = 0, 0, 0
+    for i in range(n - 1):
+        if i > far:
+            return '-1'
+        far = max(far, i + a[i])
+        if i == end:
+            if far <= i:
+                return '-1'
+            jumps += 1
+            end = far
+            if end >= n - 1:
+                return str(jumps)
+    return str(jumps) if end >= n - 1 else '-1'
+
+
+def gen_jumps(n):
+    a = [random.randint(0, random.choice([2, 3, 10])) for _ in range(n)]
+    if random.random() < 0.6:
+        a = [max(1, x) for x in a]
+    return arr_input(a)
+
+
+add('co-c-min-jumps', 'Fewest jumps to the end', T, 'revision-plan', 1500, ['greedy', 'BFS'],
+    '<p>Standing at position 0, from position i you may jump forward by any distance from 1 to a<sub>i</sub>. Print the fewest jumps to reach position n − 1, or <code>-1</code> if it cannot be reached.</p>',
+    N_SPEC + '<p>0 ≤ a<sub>i</sub> ≤ 10<sup>5</sup>.</p>', '<p>The fewest jumps, or −1.</p>', sol_jumps,
+    samples=[arr_input([2, 3, 1, 1, 4]), arr_input([3, 2, 1, 0, 4])], edge=[arr_input([0]), arr_input([0, 1]), arr_input([1, 1, 1]), arr_input([10, 0, 0])],
+    rand=lambda: gen_jumps(random.randint(1, SIZE)), n_rand=8, large=lambda: gen_jumps(BIG * 2))
+
+
+# ─────────────────────────── Full mock sets ───────────────────────────
+
+
+def sol_anagram_pos(s):
+    t, p = s.split()[:2]
+    m = len(p)
+    if m > len(t):
+        return '-1'
+    need, win = Counter(p), Counter(t[:m])
+    out = [0] if win == need else []
+    for i in range(m, len(t)):
+        win[t[i]] += 1
+        win[t[i - m]] -= 1
+        if win[t[i - m]] == 0:
+            del win[t[i - m]]
+        if win == need:
+            out.append(i - m + 1)
+    return fmt(out) if out else '-1'
+
+
+def gen_anapos(n, m, alpha):
+    return f"{rword(n, alpha)}\n{rword(m, alpha)}\n"
+
+
+add('co-c-anagram-positions', 'Where the anagrams start', T, 'full-mocks', 1400, ['sliding window', 'counting'],
+    '<p>Print every position (from 0) in s where a substring starts that is an anagram of p (the same letters, any order), in increasing order. Print <code>-1</code> if there is none.</p>',
+    '<p>Line 1: s. Line 2: p. Both are 1 to 2·10<sup>5</sup> lowercase letters.</p>', '<p>The positions, or −1.</p>', sol_anagram_pos,
+    samples=['cbaebabacd\nabc\n', 'abab\nab\n'], edge=['a\na\n', 'a\nab\n', 'aaaa\naa\n', 'abc\nd\n'],
+    rand=lambda: gen_anapos(random.randint(1, SIZE), random.randint(1, 6), random.choice(['ab', 'abc', 'abcdefghijklmnopqrstuvwxyz'])), n_rand=8,
+    large=lambda: gen_anapos(2 * 10**5, 3, 'abc'),
+    viz='co-anagram-window', viz_input={'s': 'cbaebabacd', 'p': 'abc'})
+
+
+def sol_long_sum_k(s):
+    v = ints(s)
+    n, k = v[0], v[1]
+    first, p, best = {0: -1}, 0, 0
+    for i, x in enumerate(v[2:2 + n]):
+        p += x
+        if p - k in first:
+            best = max(best, i - first[p - k])
+        if p not in first:
+            first[p] = i
+    return str(best)
+
+
+def nk_input(a, k):
+    return f"{len(a)} {k}\n{fmt(a)}\n"
+
+
+add('co-c-longest-sum-k', 'Longest stretch that sums to k', T, 'full-mocks', 1500, ['prefix sums', 'hashing'],
+    '<p>Values may be negative. Print the length of the longest subarray whose sum is exactly k, or 0 if there is none.</p>',
+    '<p>The first line holds n (1 ≤ n ≤ 2·10<sup>5</sup>) and k (|k| ≤ 10<sup>9</sup>). The second line holds n integers with |a<sub>i</sub>| ≤ 10<sup>4</sup>.</p>',
+    '<p>The length.</p>', sol_long_sum_k,
+    samples=[nk_input([1, -1, 5, -2, 3], 3), nk_input([-2, -1, 2, 1], 1)], edge=[nk_input([0], 0), nk_input([5], 3), nk_input([0, 0, 0], 0), nk_input([1, 2, 3], 6)],
+    rand=lambda: nk_input([random.randint(-random.choice([3, 10**4]), 10**4) for _ in range(random.randint(1, SIZE))], random.randint(-10, 10)), n_rand=8,
+    large=lambda: nk_input([random.randint(-3, 3) for _ in range(BIG * 3)], 7))
+
+
+def sol_regions(s):
+    ls = s.split()
+    r, c = int(ls[0]), int(ls[1])
+    g = ls[2:2 + r]
+    seen = [[False] * c for _ in range(r)]
+    cnt = 0
+    for i in range(r):
+        for j in range(c):
+            if seen[i][j]:
+                continue
+            cnt += 1
+            seen[i][j] = True
+            st = [(i, j)]
+            while st:
+                x, y = st.pop()
+                for nx, ny in ((x + 1, y), (x - 1, y), (x, y + 1), (x, y - 1)):
+                    if 0 <= nx < r and 0 <= ny < c and not seen[nx][ny] and g[nx][ny] == g[x][y]:
+                        seen[nx][ny] = True
+                        st.append((nx, ny))
+    return str(cnt)
+
+
+def gen_regions(r, c, alpha):
+    return f"{r} {c}\n" + '\n'.join(rword(c, alpha) for _ in range(r)) + '\n'
+
+
+add('co-c-count-regions', 'Count the coloured regions', T, 'full-mocks', 1300, ['grid', 'DFS', 'flood fill'],
+    '<p>Each cell of a grid holds a lowercase letter (its colour). Cells of the same letter that share a side belong to one region. Print the number of regions.</p>',
+    '<p>The first line holds r and c (1 ≤ r, c ≤ 500). Then r lines of c lowercase letters.</p>', '<p>The number of regions.</p>', sol_regions,
+    samples=['3 4\naabb\nabbb\nccbb\n', '2 2\nab\nba\n'], edge=['1 1\nz\n', '2 3\naaa\naaa\n'],
+    rand=lambda: gen_regions(random.randint(1, 40), random.randint(1, 40), random.choice(['ab', 'abc', 'a'])), n_rand=8,
+    large=lambda: gen_regions(500, 500, 'aab'))
+
+
+def sol_kth_matrix(s):
+    v = ints(s)
+    n, k = v[0], v[1]
+    return str(sorted(v[2:2 + n * n])[k - 1])
+
+
+def gen_kmat(n):
+    m = [[0] * n for _ in range(n)]
+    for i in range(n):
+        for j in range(n):
+            base = max(m[i - 1][j] if i else -10**6, m[i][j - 1] if j else -10**6)
+            m[i][j] = base + random.randint(0, random.choice([2, 5000]))
+    return f"{n} {random.randint(1, n * n)}\n" + '\n'.join(fmt(row) for row in m) + '\n'
+
+
+add('co-c-kth-smallest-matrix', 'k-th smallest in a sorted grid', T, 'full-mocks', 1700, ['binary search on the answer', 'matrix'],
+    '<p>Every row and every column of an n × n grid is sorted in non-decreasing order. Print the k-th smallest value (counting repeats). Copying all n² values and sorting works; the expected answer binary searches on the value and counts with a staircase walk.</p>',
+    '<p>The first line holds n (1 ≤ n ≤ 300) and k (1 ≤ k ≤ n²). Then n lines of n integers, each with |value| ≤ 10<sup>9</sup>.</p>',
+    '<p>The k-th smallest value.</p>', sol_kth_matrix,
+    samples=['3 8\n1 5 9\n10 11 13\n12 13 15\n', '2 2\n-5 -4\n-5 -4\n'], edge=['1 1\n7\n', '2 4\n1 2\n3 4\n'],
+    rand=lambda: gen_kmat(random.randint(1, 40)), n_rand=8, large=lambda: gen_kmat(300))
+
+
+def sol_consec(s):
+    v = ints(s)
+    st = set(v[1:1 + v[0]])
+    best = 0
+    for x in st:
+        if x - 1 not in st:
+            y = x
+            while y + 1 in st:
+                y += 1
+            best = max(best, y - x + 1)
+    return str(best)
+
+
+add('co-c-longest-consecutive', 'Longest run of consecutive numbers', T, 'full-mocks', 1500, ['hashing', 'sorting'],
+    '<p>Print the length of the longest set of values that form consecutive integers x, x + 1, …, x + L − 1 (they may sit anywhere in the array; repeats count once). Aim for O(n).</p>',
+    N_SPEC + '<p>|a<sub>i</sub>| ≤ 10<sup>9</sup>.</p>', '<p>The length.</p>', sol_consec,
+    samples=[arr_input([100, 4, 200, 1, 3, 2]), arr_input([0, 3, 7, 2, 5, 8, 4, 6, 0, 1])], edge=[arr_input([5]), arr_input([2, 2, 2]), arr_input([-1, 0, 1])],
+    rand=lambda: arr_input([random.randint(-random.choice([30, 10**9]), random.choice([30, 10**9])) for _ in range(random.randint(1, SIZE))]), n_rand=8,
+    large=lambda: arr_input(random.sample(range(-10**5, 10**5), BIG)))
+
+
+def sol_exact_k(s):
+    v = ints(s)
+    n, k = v[0], v[1]
+    a = v[2:2 + n]
+
+    def at_most(m):
+        cnt, left, distinct, tot = Counter(), 0, 0, 0
+        for r, x in enumerate(a):
+            if cnt[x] == 0:
+                distinct += 1
+            cnt[x] += 1
+            while distinct > m:
+                cnt[a[left]] -= 1
+                if cnt[a[left]] == 0:
+                    distinct -= 1
+                left += 1
+            tot += r - left + 1
+        return tot
+    return str(at_most(k) - at_most(k - 1))
+
+
+def gen_exk(n):
+    vals = random.choice([2, 3, 10, n])
+    return nk_input([random.randint(1, min(vals, n)) for _ in range(n)], random.randint(1, min(n, random.choice([2, 3, 5]))))
+
+
+add('co-c-exactly-k-distinct', 'Subarrays with exactly k different values', T, 'full-mocks', 1800, ['sliding window', 'counting'],
+    '<p>Count the subarrays that contain exactly k different values. Hint: (at most k) − (at most k − 1).</p>',
+    '<p>The first line holds n (1 ≤ n ≤ 2·10<sup>5</sup>) and k (1 ≤ k ≤ n). The second line holds n integers between 1 and n.</p>',
+    '<p>The number of subarrays.</p>', sol_exact_k,
+    samples=[nk_input([1, 2, 1, 2, 3], 2), nk_input([1, 2, 1, 3, 4], 3)], edge=[nk_input([1], 1), nk_input([1, 1, 1], 2), nk_input([1, 1, 1], 1)],
+    rand=lambda: gen_exk(random.randint(1, SIZE)), n_rand=8, large=lambda: gen_exk(BIG * 2))
+
+
+def edges_input(n, edges, weighted=False):
+    rows = [f"{u} {v} {w}" if weighted else f"{u} {v}" for (u, v, *rest) in edges for w in (rest[0] if rest else 0,)]
+    return f"{n} {len(edges)}\n" + ('\n'.join(rows) + '\n' if rows else '')
+
+
+def sol_bipartite(s):
+    v = ints(s)
+    n, m = v[0], v[1]
+    adj = [[] for _ in range(n + 1)]
+    for i in range(m):
+        a, b = v[2 + 2 * i], v[3 + 2 * i]
+        adj[a].append(b)
+        adj[b].append(a)
+    col = [-1] * (n + 1)
+    for s0 in range(1, n + 1):
+        if col[s0] >= 0:
+            continue
+        col[s0] = 0
+        q = deque([s0])
+        while q:
+            u = q.popleft()
+            for w in adj[u]:
+                if col[w] < 0:
+                    col[w] = col[u] ^ 1
+                    q.append(w)
+                elif col[w] == col[u]:
+                    return 'NO'
+    return 'YES'
+
+
+def gen_bip(n, m, bip):
+    side = [random.randint(0, 1) for _ in range(n + 1)]
+    edges = []
+    while len(edges) < m:
+        a, b = random.randint(1, n), random.randint(1, n)
+        if a == b or (bip and side[a] == side[b]):
+            if n < 2 or (bip and len(set(side[1:])) < 2):
+                break
+            continue
+        edges.append((a, b))
+    return edges_input(n, edges)
+
+
+add('co-c-bipartite', 'Split into two teams', T, 'full-mocks', 1400, ['graphs', 'BFS', 'bipartite'],
+    '<p>An undirected graph has n people and m "must be on different teams" pairs. Print <code>YES</code> if everyone can be put into two teams so that every pair is split, else <code>NO</code>.</p>',
+    '<p>The first line holds n (1 ≤ n ≤ 10<sup>5</sup>) and m (0 ≤ m ≤ 10<sup>5</sup>). Each of the next m lines holds two different people u v (1-based). Pairs may repeat.</p>',
+    '<p>YES or NO.</p>', sol_bipartite,
+    samples=['4 4\n1 2\n2 3\n3 4\n4 1\n', '3 3\n1 2\n2 3\n3 1\n'], edge=['1 0\n', '2 1\n1 2\n', '5 2\n1 2\n4 5\n'],
+    rand=lambda: (lambda n: gen_bip(n, random.randint(0, 2 * n), random.random() < 0.5))(random.randint(2, 300)), n_rand=8,
+    large=lambda: gen_bip(BIG, BIG, True))
+
+
+def sol_dcycle(s):
+    v = ints(s)
+    n, m = v[0], v[1]
+    adj = [[] for _ in range(n + 1)]
+    indeg = [0] * (n + 1)
+    for i in range(m):
+        a, b = v[2 + 2 * i], v[3 + 2 * i]
+        adj[a].append(b)
+        indeg[b] += 1
+    q = deque(u for u in range(1, n + 1) if indeg[u] == 0)
+    seen = 0
+    while q:
+        u = q.popleft()
+        seen += 1
+        for w in adj[u]:
+            indeg[w] -= 1
+            if indeg[w] == 0:
+                q.append(w)
+    return 'YES' if seen < n else 'NO'
+
+
+def gen_dag(n, m, cyc):
+    order = list(range(1, n + 1))
+    random.shuffle(order)
+    rank = {u: i for i, u in enumerate(order)}
+    edges = []
+    for _ in range(m):
+        a, b = random.sample(range(1, n + 1), 2)
+        if rank[a] > rank[b]:
+            a, b = b, a
+        edges.append((a, b))
+    if cyc and n >= 2:
+        i = random.randint(1, n - 1)
+        j = random.randint(0, i - 1)
+        edges.append((order[i], order[j]))
+        for t in range(j, i):
+            edges.append((order[t], order[t + 1]))
+    random.shuffle(edges)
+    return edges_input(n, edges)
+
+
+add('co-c-directed-cycle', 'Can the tasks be ordered?', T, 'full-mocks', 1400, ['graphs', 'topological sort'],
+    '<p>n tasks have m rules "u must come before v". Print <code>YES</code> if the rules contain a cycle (so no valid order exists), else <code>NO</code>.</p>',
+    '<p>The first line holds n (2 ≤ n ≤ 10<sup>5</sup>) and m (0 ≤ m ≤ 1.2·10<sup>5</sup>). Each of the next m lines holds u v (1-based, u ≠ v).</p>',
+    '<p>YES if there is a cycle, else NO.</p>', sol_dcycle,
+    samples=['4 4\n1 2\n2 3\n3 4\n4 2\n', '3 2\n1 2\n1 3\n'], edge=['2 0\n', '2 2\n1 2\n2 1\n'],
+    rand=lambda: (lambda n: gen_dag(n, random.randint(0, 2 * n), random.random() < 0.5))(random.randint(2, 300)), n_rand=8,
+    large=lambda: gen_dag(BIG, BIG, True))
+
+
+def sol_dijkstra(s):
+    v = ints(s)
+    n, m = v[0], v[1]
+    adj = [[] for _ in range(n + 1)]
+    for i in range(m):
+        a, b, w = v[2 + 3 * i], v[3 + 3 * i], v[4 + 3 * i]
+        adj[a].append((b, w))
+        adj[b].append((a, w))
+    dist = [None] * (n + 1)
+    dist[1] = 0
+    h = [(0, 1)]
+    while h:
+        d, u = heapq.heappop(h)
+        if d > dist[u]:
+            continue
+        for w, c in adj[u]:
+            nd = d + c
+            if dist[w] is None or nd < dist[w]:
+                dist[w] = nd
+                heapq.heappush(h, (nd, w))
+    return str(dist[n] if dist[n] is not None else -1)
+
+
+def gen_wgraph(n, m, wmax):
+    edges = []
+    for _ in range(m):
+        a, b = random.randint(1, n), random.randint(1, n)
+        if a != b:
+            edges.append((a, b, random.randint(1, wmax)))
+    return edges_input(n, edges, True)
+
+
+add('co-c-dijkstra', 'Cheapest route across the city', T, 'full-mocks', 1600, ['graphs', 'Dijkstra', 'heap'],
+    '<p>A city has n junctions and m two-way roads, each with a travel time. Print the least total time from junction 1 to junction n, or <code>-1</code> if n cannot be reached.</p>',
+    '<p>The first line holds n (1 ≤ n ≤ 10<sup>5</sup>) and m (0 ≤ m ≤ 10<sup>5</sup>). Each of the next m lines holds u v w: a road between u and v (u ≠ v) taking w (1 ≤ w ≤ 10<sup>9</sup>).</p>',
+    '<p>The least time, or −1.</p>', sol_dijkstra,
+    samples=['4 5\n1 2 4\n1 3 1\n3 2 2\n2 4 5\n3 4 9\n', '3 1\n1 2 5\n'], edge=['1 0\n', '2 1\n1 2 1000000000\n', '3 3\n1 2 1\n2 3 1\n1 3 3\n'],
+    rand=lambda: (lambda n: gen_wgraph(n, random.randint(0, 3 * n), random.choice([10, 10**9])))(random.randint(1, 300)), n_rand=8,
+    large=lambda: gen_wgraph(BIG, BIG, 10**9))
+
+
+def sol_knap(s):
+    v = ints(s)
+    n, W = v[0], v[1]
+    best = [0] * (W + 1)
+    for i in range(n):
+        w, val = v[2 + 2 * i], v[3 + 2 * i]
+        for c in range(W, w - 1, -1):
+            if best[c - w] + val > best[c]:
+                best[c] = best[c - w] + val
+    return str(best[W])
+
+
+def gen_knap(n, W):
+    rows = [f"{random.randint(1, max(1, W // random.choice([1, 3, 10])))} {random.randint(1, 10**9)}" for _ in range(n)]
+    return f"{n} {W}\n" + '\n'.join(rows) + '\n'
+
+
+add('co-c-knapsack', 'Fill the bag (0/1 knapsack)', T, 'full-mocks', 1500, ['dynamic programming', 'knapsack'],
+    '<p>Each of n items has a weight and a value and can be taken at most once. Print the largest total value whose total weight is at most W.</p>',
+    '<p>The first line holds n (1 ≤ n ≤ 100) and W (1 ≤ W ≤ 2·10<sup>4</sup>). Each of the next n lines holds a weight (1 to 2·10<sup>4</sup>) and a value (1 to 10<sup>9</sup>).</p>',
+    '<p>The largest total value.</p>', sol_knap,
+    samples=['3 4\n1 15\n3 20\n4 30\n', '2 1\n2 5\n3 9\n'], edge=['1 5\n5 7\n', '2 10\n5 3\n5 4\n'],
+    rand=lambda: gen_knap(random.randint(1, 20), random.randint(1, 300)), n_rand=8, large=lambda: gen_knap(100, 20000))
+
+
+def sol_partition(s):
+    v = ints(s)
+    a = v[1:1 + v[0]]
+    tot = sum(a)
+    if tot % 2:
+        return 'NO'
+    bits = 1
+    for x in a:
+        bits |= bits << x
+    return 'YES' if (bits >> (tot // 2)) & 1 else 'NO'
+
+
+add('co-c-partition-equal', 'Two bags of equal weight', T, 'full-mocks', 1500, ['dynamic programming', 'subset sum'],
+    '<p>Can the values be split into two groups with equal sums? Print <code>YES</code> or <code>NO</code>.</p>',
+    '<p>The first line holds n (1 ≤ n ≤ 200). The second line holds n integers between 1 and 100.</p>', '<p>YES or NO.</p>', sol_partition,
+    samples=[arr_input([1, 5, 11, 5]), arr_input([1, 2, 3, 5])], edge=[arr_input([7]), arr_input([4, 4]), arr_input([100] * 199 + [2])],
+    rand=lambda: arr_input([random.randint(1, random.choice([5, 100])) for _ in range(random.randint(1, 200))]), n_rand=8)
+
+
+def sol_cooldown(s):
+    v = ints(s)
+    p = v[1:1 + v[0]]
+    hold, sold, rest = -10**18, 0, 0
+    for x in p:
+        hold, sold, rest = max(hold, rest - x), hold + x, max(rest, sold)
+    return str(max(sold, rest))
+
+
+add('co-c-stock-cooldown', 'Trade with a rest day', T, 'full-mocks', 1700, ['dynamic programming', 'state machine'],
+    '<p>Prices of one share are given for n days. You may buy and sell many times, holding at most one share; after selling you must rest one day before buying again. Print the largest profit.</p>',
+    N_SPEC + '<p>1 ≤ price ≤ 10<sup>9</sup>.</p>', '<p>The largest profit.</p>', sol_cooldown,
+    samples=[arr_input([1, 2, 3, 0, 2]), arr_input([5, 4, 3])], edge=[arr_input([7]), arr_input([1, 10**9]), arr_input([1, 3, 1, 3, 1, 3])],
+    rand=lambda: arr_input([random.randint(1, random.choice([10, 10**9])) for _ in range(random.randint(1, SIZE))]), n_rand=8,
+    large=lambda: arr_input([random.randint(1, 10**9) for _ in range(BIG)]))
