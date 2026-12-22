@@ -63,8 +63,8 @@ export function PredictedMocks({
                       {going ? 'Resume' : s ? 'Sit again' : 'Start'}
                     </Button>
                     {s && (
-                      <Link to={GATE_ROUTES.test(s.best.attemptId)} className="tsi-plain tnum" aria-label={`Report for ${p.title}, best score ${score(s.best.score)} of 100`}>
-                        {score(s.best.score)} / 100 · Report
+                      <Link to={GATE_ROUTES.test(s.best.attemptId)} className="tsi-plain tnum">
+                        {score(s.best.score)} / 100 · Report<span className="sr-only"> for {p.title}</span>
                       </Link>
                     )}
                   </div>
@@ -114,10 +114,17 @@ export function PredictedMocks({
                     to={s && !going ? GATE_ROUTES.test(s.best.attemptId) : sit(p)}
                     className="tsi-mock tnum"
                     data-state={state}
-                    aria-label={going ? `Mock ${p.number}, resume` : s ? `Mock ${p.number}, report, best score ${score(s.best.score)} of 100` : `Mock ${p.number}, start`}
                   >
-                    <span className="tsi-mock-no">{p.number}</span>
-                    {state && <span className="tsi-mock-s">{going ? 'Resume' : s ? score(s.best.score) : 'Next'}</span>}
+                    <span className="tsi-mock-no">
+                      <span className="sr-only">Mock </span>
+                      {p.number}
+                    </span>{' '}
+                    {state && (
+                      <span className="tsi-mock-s">
+                        {going ? 'Resume' : s ? score(s.best.score) : 'Next'}
+                        {s && !going && <span className="sr-only"> of 100, open the report</span>}
+                      </span>
+                    )}
                   </Link>
                 </li>
               )

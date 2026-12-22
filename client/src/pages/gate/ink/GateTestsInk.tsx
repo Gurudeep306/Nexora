@@ -301,11 +301,12 @@ export default function GateTestsInk() {
             <ul className="pm-card tsi-rows">
               {done.slice(0, all ? undefined : 10).map((t) => (
                 <li key={t.id}>
-                  <Link to={GATE_ROUTES.test(t.id)} className="tsi-row tsi-done" aria-label={`Report for ${t.title}, ${day(t.at)}, ${score(t.score)} of ${score(t.max)}`}>
+                  <Link to={GATE_ROUTES.test(t.id)} className="tsi-row tsi-done">
                     <span className="tsi-name">{t.title}</span>
                     <span className="tsi-line tnum">{day(t.at)}</span>
                     <span className="tsi-done-n tnum">
                       <strong>{score(t.score)}</strong> / {score(t.max)}
+                      <span className="sr-only">, open the report</span>
                     </span>
                   </Link>
                 </li>
