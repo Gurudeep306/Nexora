@@ -21,6 +21,8 @@ which stops belong together, or what a second language would cost.
 | **Exercism**, tracks | One track per language | A language has one page with its own chapters. Its docs say nothing on layout |
 | **Glasgow thesis on learning a second language** ([record](https://theses.gla.ac.uk/82984/)) | What you know carries over when both syntax and meaning match, misleads when the syntax matches and the meaning does not, and does little when only the meaning matches and it goes unnoticed | The labels: same, same idea in new words, trap, not here. Traps can be shown alone |
 
+| **Rust cheat sheet** ([cheats.rs](https://cheats.rs/)) | One page grouped by topic; each example beside its meaning | "On one page": code beside the name of the lesson that teaches it, grouped by stop, each line a link |
+
 ## Published code used
 
 | Piece | From | Licence |
@@ -40,6 +42,9 @@ which stops belong together, or what a second language would cost.
 - **Rows that are the same fold into one line.** What differs is what the reader
   came for.
 - **No percentages** such as "you know 80 % of Go". Nothing measures that.
+
+- **The sheet for paper sets its own type size.** `sheetData.ts` works out how much is on it and picks the
+  largest size that fits two sides of A4, using a named page ([MDN, `page`](https://developer.mozilla.org/en-US/docs/Web/CSS/page)).
 
 ## How the facts are checked
 

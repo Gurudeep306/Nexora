@@ -7,28 +7,28 @@ const pack: LangPack = {
   animations: {
     'pl-loop-ring': {
       code: prog`
-let mut n = 3;          // @start
+let mut n = {=n};          // @start
 while n > 0 {           // @test,stop
     println!("{n}");    // @body
     n -= 1;             // @step
 }
 println!("go!");    // @after
 `,
-      words: { before: 'let mut n = {n};', test: 'n > 0', body: 'println!("{n}")', step: 'n -= 1;', after: 'println!("go!")' },
+      words: { before: 'let mut n = {n};', test: 'n > 0', body: 'println!(…, n)', step: 'n -= 1;', after: 'println!("go!")' },
     },
     'pl-loop-do': {
       code: prog`
 let mut count = 0;      // @start
 loop {
     count += 1;         // @body
-    n = n / 10;         // @step
+    n /= 10;            // @step
     if n == 0 {         // @test
         break;
     }
 }
 println!("{count}");    // @after
 `,
-      words: { before: 'let mut count = 0;', body: 'count += 1;', step: 'n = n / 10;', test: 'n > 0', after: 'println!("{count}")' },
+      words: { before: 'let mut count = 0;', body: 'count += 1;', step: 'n /= 10;', test: 'n > 0', after: 'println!("{count}")' },
     },
     'pl-loop-for': {
       code: prog`
@@ -60,13 +60,13 @@ for v in values {       // @next
 }
 println!("{total}");    // @after
 `,
-      words: { before: 'let mut total = 0;', next: 'v in values', look: 'if v …', add: 'total += v;', after: 'println!("{total}")' },
+      words: { before: 'total = 0', next: 'v in values', look: 'if v …', add: 'total += v;', after: 'println!(…)' },
     },
     'pl-loop-grid': prog`
 for r in 0..3 {                    // @start,row
     for c in 0..3 {                // @look
         if grid[r][c] == x {
-            println!("{r} {c}");   // @hit
+            println!("{r}");       // @hit
             break;
         }
     }
@@ -108,6 +108,15 @@ println!("{best}");     // @done
       ['println!("{i}");', 'the body: runs five times, for 0 to 4'],
       '\n}',
     ],
+    list: [
+      ['let marks = [72, 35, 90];', 'three numbers in a row, under one name'],
+      '\n',
+      ['marks[0]', 'the first one, 72: places count from 0'],
+      '\n',
+      ['marks[1]', 'the second one, 35'],
+      '\n',
+      ['marks.len()', 'how many there are: 3'],
+    ],
     each: [
       ['for', 'once for every item'],
       ' ',
@@ -121,12 +130,13 @@ println!("{best}");     // @done
       '\n}',
     ],
     jumps: [
-      'if v == 0 {\n    ',
+      'for v in values {\n    if v == 0 {\n        ',
       ['continue;', 'skip the rest of this pass; take the next item'],
-      '\n}\nif v < 0 {\n    ',
+      '\n    }\n    if v < 0 {\n        ',
       ['break;', 'leave the loop now'],
-      '\n}\n',
+      '\n    }\n    ',
       ['total += v;', 'reached only when neither happened'],
+      '\n}',
     ],
     largest: [
       ['let mut best = a[0];', 'true at the start: one item, and it is the largest'],
@@ -200,7 +210,7 @@ fn main() {
     let mut digits = 0;
     while n > 0 {
         digits += 1;
-        n = n / 10;
+        n /= 10;
     }
     println!("digits: {digits}");
 }
@@ -218,7 +228,7 @@ fn main() {
     let mut digits = 0;
     loop {
         digits += 1;
-        n = n / 10;
+        n /= 10;
         if n == 0 {
             break;
         }
@@ -253,21 +263,6 @@ fn main() {
 `,
       out: 'passed 3 of 4\n',
     },
-    keep: {
-      code: prog`
-fn main() {
-    let xs = [1, 2, 2, 3];
-    let mut kept = Vec::new();
-    for x in xs {
-        if x != 2 {
-            kept.push(x.to_string());
-        }
-    }
-    println!("{}", kept.join(" "));
-}
-`,
-      out: '1 3\n',
-    },
     'skip-stop': {
       code: prog`
 fn main() {
@@ -291,11 +286,12 @@ fn main() {
       code: prog`
 fn main() {
     let grid = [[1, 2, 3], [4, 8, 6], [7, 8, 9]];
-    'rows: for r in 0..3 {           // a name for the outer loop
-        for c in 0..3 {
-            if grid[r][c] == 8 {
+    // 'rows is a name for the outer loop
+    'rows: for (r, row) in grid.iter().enumerate() {
+        for (c, x) in row.iter().enumerate() {
+            if *x == 8 {
                 println!("row {r}, column {c}");
-                break 'rows;         // leaves both loops
+                break 'rows; // leaves both loops
             }
         }
     }
@@ -333,7 +329,7 @@ fn main() {
     let mut passes = 0;
     while n != 1 {
         if n % 2 == 0 {
-            n = n / 2;
+            n /= 2;
         } else {
             n = 3 * n + 1;
         }
@@ -397,31 +393,29 @@ fn main() {
 `,
       out: '15\n',
     },
-    remove: {
+    position: {
       code: prog`
 fn main() {
-    let mut xs = vec![1, 2, 2, 3];
-    for (i, x) in xs.iter().enumerate() {
-        if *x == 2 {
-            xs.remove(i);
-        }
+    let marks = [72, 35, 90];
+    for m in marks {
+        println!("{}", marks[m]);
     }
-    println!("{xs:?}");
 }
 `,
-      line: [5, 3],
-      kind: 'compile',
-      shows: 'error[E0502]: cannot borrow `xs` as mutable because it is also borrowed as immutable\n --> main.rs:5:13\n  |\n3 |     for (i, x) in xs.iter().enumerate() {\n  |                   ---------------------\n  |                   |\n  |                   immutable borrow occurs here\n  |                   immutable borrow later used here\n4 |         if *x == 2 {\n5 |             xs.remove(i);\n  |             ^^^^^^^^^^^^ mutable borrow occurs here\n',
-      match: 'cannot borrow `xs` as mutable',
-      why: 'The loop is still reading xs, so nothing else may change it. The mistake is caught before the program can run.',
+      line: 4,
+      kind: 'runtime',
+      shows: 'thread \'main\' panicked at main.rs:4:24:\nindex out of bounds: the len is 3 but the index is 72\nnote: run with `RUST_BACKTRACE=1` environment variable to display a backtrace\n',
+      match: 'index out of bounds: the len is 3 but the index is 72',
+      why: 'm is already the item, 72. `marks[72]` asks for a place that does not exist.',
       fix: prog`
 fn main() {
-    let mut xs = vec![1, 2, 2, 3];
-    xs.retain(|x| *x != 2);
-    println!("{xs:?}");
+    let marks = [72, 35, 90];
+    for m in marks {
+        println!("{m}");
+    }
 }
 `,
-      out: '[1, 3]\n',
+      out: '72\n35\n90\n',
     },
     'skipped-update': {
       code: prog`
@@ -517,17 +511,17 @@ fn main() {
     },
   },
   makes: {
-    doubling: { starter: 'use std::io;\n\nfn main() {\n    let mut line = String::new();\n    io::stdin().read_line(&mut line).unwrap();\n    let goal: i32 = line.trim().parse().unwrap();\n\n    // your code here\n}\n' },
-    table: { starter: 'use std::io;\n\nfn main() {\n    let mut line = String::new();\n    io::stdin().read_line(&mut line).unwrap();\n    let n: i32 = line.trim().parse().unwrap();\n\n    // your code here\n}\n' },
-    above: { starter: 'use std::io::{self, Read};\n\nfn main() {\n    let mut text = String::new();\n    io::stdin().read_to_string(&mut text).unwrap();\n    let temps: Vec<i32> = text.split_whitespace().map(|w| w.parse().unwrap()).collect();\n\n    // your code here\n}\n' },
-    'first-negative': { starter: 'use std::io::{self, Read};\n\nfn main() {\n    let mut text = String::new();\n    io::stdin().read_to_string(&mut text).unwrap();\n    let xs: Vec<i32> = text.split_whitespace().map(|w| w.parse().unwrap()).collect();\n\n    // your code here\n}\n' },
-    streak: { starter: 'use std::io::{self, Read};\n\nfn main() {\n    let mut text = String::new();\n    io::stdin().read_to_string(&mut text).unwrap();\n    let days: Vec<i32> = text.split_whitespace().map(|w| w.parse().unwrap()).collect();\n\n    // your code here\n}\n' },
+    doubling: { starter: 'use std::io;\n\nfn main() {\n    let mut line = String::new();\n    io::stdin().read_line(&mut line).unwrap();\n    let goal: i32 = line.trim().parse().unwrap();\n\n    // your code here\n}\n', idiom: '`days += 1`: Rust has no `++`, and what changes needs `let mut`.' },
+    table: { starter: 'use std::io;\n\nfn main() {\n    let mut line = String::new();\n    io::stdin().read_line(&mut line).unwrap();\n    let n: i32 = line.trim().parse().unwrap();\n\n    // your code here\n}\n', idiom: '`1..=5`: the `=` says that the end counts.' },
+    above: { starter: 'use std::io::{self, Read};\n\nfn main() {\n    let mut text = String::new();\n    io::stdin().read_to_string(&mut text).unwrap();\n    let temps: Vec<i32> = text.split_whitespace().map(|w| w.parse().unwrap()).collect();\n\n    // your code here\n}\n', idiom: '`for &t in &temps` only looks at the list; `for t in temps` uses it up.' },
+    'first-negative': { starter: 'use std::io::{self, Read};\n\nfn main() {\n    let mut text = String::new();\n    io::stdin().read_to_string(&mut text).unwrap();\n    let xs: Vec<i32> = text.split_whitespace().map(|w| w.parse().unwrap()).collect();\n\n    // your code here\n}\n', idiom: '`xs.iter().position(|&x| x < 0)` does this search, and gives `None` when nothing fits.' },
+    streak: { starter: 'use std::io::{self, Read};\n\nfn main() {\n    let mut text = String::new();\n    io::stdin().read_to_string(&mut text).unwrap();\n    let days: Vec<i32> = text.split_whitespace().map(|w| w.parse().unwrap()).collect();\n\n    // your code here\n}\n', idiom: '`best = best.max(now);` says it in one line.' },
   },
   questions: {
     'lp-while-count': { code: 'let mut n = 50;\nwhile n > 1 {\n    n = n / 2;\n}' },
     'lp-while-forever': { code: 'let mut i = 1;\nwhile i != 10 {\n    i += 2;\n}' },
     'lp-for-range': { code: 'for i in (2..10).step_by(3) {\n    println!("{i}");\n}' },
-    'lp-each-index': { options: ['for (i, m) in marks.iter().enumerate()', 'for m in marks'], explain: 'enumerate() gives a pair, the position and the item, on every pass.' },
+    'lp-each-index': { options: ['for (i, m) in marks.iter().enumerate()', 'for m in marks', 'for i in marks'], miss: ['', 'This gives the items and never says where they are.', 'Naming it i does not help: it still gets the item.'], explain: 'enumerate() gives a pair, the position and the item, on every pass.' },
     'lp-each-js': { code: 'for x in [10, 20] {\n    println!("{x}");\n}' },
     'lp-brk-trace': { code: 'let mut s = 0;\nfor v in [3, -1, 4, 0, 6, 2] {\n    if v < 0 {\n        continue;\n    }\n    if v == 0 {\n        break;\n    }\n    s += v;\n}\nprintln!("{s}");' },
     'lp-brk-inner': { code: 'for r in 0..3 {\n    for c in 0..3 {\n        if c == 1 {\n            break;\n        }\n        println!("{r} {c}");\n    }\n}' },

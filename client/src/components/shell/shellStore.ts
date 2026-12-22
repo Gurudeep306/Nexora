@@ -12,6 +12,7 @@
 */
 import { useSyncExternalStore } from 'react'
 import { HIDEABLE_AREAS, PLACES, STAFF_ITEMS, areaOf, type AreaId } from './nav.ts'
+import { forgetNames } from './pageNames.ts'
 
 export type SidebarMode = 'expanded' | 'rail' | 'hidden'
 export type RightPanel = 'ask' | 'inbox' | 'chat'
@@ -308,5 +309,6 @@ export function noteRecent(pathname: string, search: string): void {
 }
 
 export function clearRecent() {
+  forgetNames()
   writeRecent([])
 }

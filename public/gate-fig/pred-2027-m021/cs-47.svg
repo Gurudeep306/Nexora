@@ -1,0 +1,25 @@
+<svg xmlns="http://www.w3.org/2000/svg" viewBox="0 0 480 396" role="img" aria-label="Control flow graph with 4 basic blocks" fill="none" stroke="currentColor" stroke-width="1.6" font-family="Arial, Helvetica, sans-serif" font-size="16">
+<title>Control flow graph with 4 basic blocks</title>
+<defs><marker id="ah" viewBox="0 0 10 10" refX="9" refY="5" markerWidth="7" markerHeight="7" orient="auto"><path d="M0,0.8 L10,5 L0,9.2 z" fill="currentColor" stroke="none"/></marker></defs>
+<line x1="235" y1="48" x2="235" y2="91" marker-end="url(#ah)"/>
+<line x1="235" y1="166" x2="235" y2="209" marker-end="url(#ah)"/>
+<line x1="235" y1="284" x2="235" y2="327" marker-end="url(#ah)"/>
+<path d="M305,247 H455 V129 H306" marker-end="url(#ah)"/>
+<rect x="165" y="14" width="140" height="34"/>
+<text x="149" y="31" fill="currentColor" stroke="none" text-anchor="middle" font-size="14">B1</text>
+<text x="235" y="36" fill="currentColor" stroke="none" text-anchor="middle" font-size="15">s = s - 2</text>
+<rect x="165" y="92" width="140" height="74"/>
+<text x="149" y="109" fill="currentColor" stroke="none" text-anchor="middle" font-size="14">B2</text>
+<text x="235" y="114" fill="currentColor" stroke="none" text-anchor="middle" font-size="15">s = r - 3</text>
+<text x="235" y="134" fill="currentColor" stroke="none" text-anchor="middle" font-size="15">t = p + r</text>
+<text x="235" y="154" fill="currentColor" stroke="none" text-anchor="middle" font-size="15">r = r + 2</text>
+<rect x="165" y="210" width="140" height="74"/>
+<text x="149" y="227" fill="currentColor" stroke="none" text-anchor="middle" font-size="14">B3</text>
+<text x="235" y="232" fill="currentColor" stroke="none" text-anchor="middle" font-size="15">p = s + t</text>
+<text x="235" y="252" fill="currentColor" stroke="none" text-anchor="middle" font-size="15">t = s + p</text>
+<text x="235" y="272" fill="currentColor" stroke="none" text-anchor="middle" font-size="15">t = q - t</text>
+<rect x="165" y="328" width="140" height="54"/>
+<text x="149" y="345" fill="currentColor" stroke="none" text-anchor="middle" font-size="14">B4</text>
+<text x="235" y="350" fill="currentColor" stroke="none" text-anchor="middle" font-size="15">q = p * s</text>
+<text x="235" y="370" fill="currentColor" stroke="none" text-anchor="middle" font-size="15">r = p + 3</text>
+</svg>

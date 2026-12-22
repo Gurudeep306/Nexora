@@ -132,7 +132,7 @@ export default function GateSyllabusInk() {
       title="Syllabus"
       fact={fact}
       secondary={
-        <Button variant="outline" render={<Link to="/gate/tests?build=1&from=unseen" />}>
+        <Button variant="outline" render={<Link to="/gate/tests/build?from=unseen" />}>
           Test me on unseen questions
         </Button>
       }

@@ -555,6 +555,22 @@ from a range, since test files run in parallel and a clash fails the run.
   Lessons (`/gate/lessons`), Leaderboard. Pages inside a section light its tab instead of
   having one (`also` in `gate/shell/nav.ts`): practice → Past questions, the
   full mock → Tests, analytics → Report, the daily question → Home.
+- **Mocks by subject and topic** (owner, 2026-12-22; GATE → Tests → Build a mock,
+  the page `/gate/tests/build`, `pages/gate/ink/GateBuildInk.tsx`, never a side sheet: owner, rules in `builderRules.ts`, picking in `src/routes/gate-me.js`):
+  every question has a subject and a topic of it, ids from `subjects.CSE` in
+  `src/gate/questions.json`. Our own mock questions are one file per mock in `src/gate/mocks/`
+  (its README has the shape), never in `questions.json`: `bank.questions` and `bank.papers` are past
+  papers only, mocks are `bank.mockQuestions` / `bank.mockPapers` (`mock: true`), and `byId` finds both.
+  A label for a question uses `paperLabel`, which never calls a mock question a past one.
+- **Predicted GATE 2027 mocks** (owner, 2026-12-22; GATE → Tests → Predicted mocks, `pages/gate/ink/PredictedMocks.tsx`,
+  guide `docs/gate/PREDICTED.md`): three best predictions (`pred-2027-1..3`, `kind: "best"`, copied in by `best.mjs`)
+  and 100 full mocks (`pred-2027-m001…`, `kind: "mock"`). Never edit a mock file by hand: correct its question pattern in
+  `scripts/gate/predicted/families/` and run `node --no-warnings scripts/gate/predicted/build.mjs 100 --c`. A whole paper
+  is found with `findPaper` (`src/routes/gate.js`), past or mock. Always called predicted: never promise questions or a score.
+- **One report for every mock** (owner, 2026-12-22; `client/src/gate/report/`, research
+  `docs/redesign/polish/research/gate-mock-screens.md`): built tests (`t_…`) and whole papers (`pa_…`) both open
+  `/gate/tests/<id>`; add to `MockReport.tsx`, never a second report. The exam console (`gate/cbt/CbtConsole.tsx`,
+  `cbt-*` classes) is shared with hosted contests. Screenshot it at 360 px after any change to its top bar or footer.
 - **Question bank and related questions** (`src/gate/notes-bank.js`,
   `gate/notes/QuestionBank.tsx`, `RelatedQuestions.tsx`): a notes subject's
   page has a Questions tab (`?view=questions`, `&q=` searches, ids too) with
@@ -737,6 +753,8 @@ from a range, since test files run in parallel and a clash fails the run.
   literal dollar (the parser end marker) as `\$`, blanks as `\_\_\_`. A key of
   `MTA` means marks to all (dropped, or no option is correct): everyone gets the
   marks. Correct a question through `src/gate/fixes/<paper>.json`, one entry per field.
+  Official keys from 2011 on (not 2015) are in `src/gate/official-keys/`; after changing an
+  answer run `node scripts/gate/official-keys.mjs check`, then `sync`.
 - **Knowledge base** (`docs/kb/README.md`): every subject is one store with two
   views, the complete course and the GATE course. GATE means the official
   syllabus (`content/syllabus/<exam>.json`); a Nexus concept that teaches an
@@ -800,6 +818,8 @@ the model farm.
   (`pages/learn-ink/languages/compare-data.ts`): never type a result there
   unless it ran; `node --experimental-strip-types scripts/languages/compare/verify.mjs`
   runs them all and writes the fixture its test reads.
+  A language's cheat sheet (`?view=sheet`) is made from the lessons' syntax cards; never write one by hand.
+  Checkpoints and the Keep it card show on the home when their files exist (`languages/parts.ts`).
 - **Jobs (phase 1 being built, pull request 660):** `/jobs` (one centred
   column, filter pills with counts, rows with highlights), each opening on
   its own page (the description in reading order, Apply in a side panel),

@@ -10,9 +10,11 @@ import { plInfo, type PlLang } from '@/learn/content/languages/langs'
 import { peek } from './compare'
 import type { Stop } from './course'
 import { Tokens } from './Tokens'
+import { useResume } from './useResume'
 
 export function NextStopCard({ lang, next, done, total, started }: { lang: PlLang; next?: Stop; done: number; total: number; started: boolean }) {
   const label = plInfo(lang).label
+  const go = useResume(next)
   if (!next)
     return (
       <section className="pm-card lh-next" aria-labelledby="lh-next-h">
@@ -21,7 +23,7 @@ export function NextStopCard({ lang, next, done, total, started }: { lang: PlLan
             You have read everything written so far
           </h2>
           <p className="lh-next-line">
-            All {total} stops in {label}. New ones appear here as they are finished.
+            {done} of {total} stops in {label}. New ones appear here as they are finished.
           </p>
         </div>
       </section>
@@ -35,7 +37,7 @@ export function NextStopCard({ lang, next, done, total, started }: { lang: PlLan
           {next.title}
         </h2>
         <div className="lh-next-acts">
-          <Button variant="primary" nativeButton={false} render={<Link to={next.to} />}>
+          <Button variant="primary" nativeButton={false} render={<Link {...go} />}>
             {started ? 'Continue' : 'Start'}
             <span className="sr-only">: {next.title}</span>
           </Button>
