@@ -1,0 +1,29 @@
+{
+  "kind": "turing",
+  "show": "rings",
+  "title": "Small changes, three classes",
+  "hint": "The words look alike. What must be remembered does not.",
+  "drops": [
+    {
+      "title": "aⁿbᵐ: the numbers are free",
+      "text": "Only the order counts. A DFA is enough.",
+      "items": [
+        { "label": "aⁿbᵐ", "ring": "REG" }
+      ]
+    },
+    {
+      "title": "aⁿbⁿ: the numbers are equal",
+      "text": "Push the a’s, pop one for each b. Every move is forced.",
+      "items": [
+        { "label": "aⁿbⁿ", "ring": "DCFL" }
+      ]
+    },
+    {
+      "title": "aⁿbⁿ or aⁿb²ⁿ: two rules",
+      "text": "Pop one or two for each a? The machine must guess before it has seen how many b’s come.",
+      "items": [
+        { "label": "aⁿbⁿ or aⁿb²ⁿ", "ring": "CFL" }
+      ]
+    }
+  ]
+}

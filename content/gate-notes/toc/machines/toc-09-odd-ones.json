@@ -1,0 +1,31 @@
+{
+  "kind": "turing",
+  "show": "run",
+  "title": "Halts when the number of 1s is odd",
+  "hint": "On the blanks after the input, state p walks on for ever.",
+  "tabs": ["moves"],
+  "tries": ["1011", "0110"],
+  "forever": "State p on a blank goes right and stays p. There are only blanks ahead, so nothing will ever change.",
+  "machine": {
+    "input": ["0", "1"],
+    "symbols": ["0", "1", "⊔"],
+    "states": [
+      { "id": "p", "means": "an even number of 1s so far" },
+      { "id": "q", "means": "an odd number of 1s so far" }
+    ],
+    "start": "p",
+    "accept": ["halt"],
+    "rules": {
+      "p": {
+        "0": ["p", "=", "R"],
+        "1": ["q", "=", "R"],
+        "⊔": ["p", "=", "R", "Still in p, so walk on over the blanks."]
+      },
+      "q": {
+        "0": ["q", "=", "R"],
+        "1": ["p", "=", "R"],
+        "⊔": ["halt", "=", "S", "q reads a blank: this box halts."]
+      }
+    }
+  }
+}

@@ -1,0 +1,47 @@
+{
+  "kind": "turing",
+  "show": "run",
+  "title": "Is the last symbol the same as the first?",
+  "hint": "The state carries one letter to the far end.",
+  "tabs": ["moves"],
+  "tries": ["abba", "aab"],
+  "machine": {
+    "input": ["a", "b"],
+    "symbols": ["a", "b", "⊔"],
+    "states": [
+      { "id": "start", "means": "look at the first symbol" },
+      { "id": "had a", "means": "the first symbol was a" },
+      { "id": "had b", "means": "the first symbol was b" },
+      { "id": "want a", "means": "the last symbol must be a" },
+      { "id": "want b", "means": "the last symbol must be b" }
+    ],
+    "start": "start",
+    "accept": ["yes"],
+    "reject": ["no"],
+    "rules": {
+      "start": {
+        "a": ["had a", "=", "R"],
+        "b": ["had b", "=", "R"],
+        "⊔": ["no", "=", "S"]
+      },
+      "had a": {
+        "a": ["had a", "=", "R"],
+        "b": ["had a", "=", "R"],
+        "⊔": ["want a", "=", "L", "The end. Step back onto the last symbol."]
+      },
+      "had b": {
+        "a": ["had b", "=", "R"],
+        "b": ["had b", "=", "R"],
+        "⊔": ["want b", "=", "L", "The end. Step back onto the last symbol."]
+      },
+      "want a": {
+        "a": ["yes", "=", "S"],
+        "b": ["no", "=", "S"]
+      },
+      "want b": {
+        "b": ["yes", "=", "S"],
+        "a": ["no", "=", "S"]
+      }
+    }
+  }
+}

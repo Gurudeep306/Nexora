@@ -81,6 +81,63 @@ Look down the left sides. Two symbols somewhere: not context-free. Then look for
 - **Example:** $S \to aB,\ aB \to ab$ is type 1, but its language is only {ab}.
 :::
 
+::::example{#ex-gates-regular view="row" level="easy" title="Variable at the end" adds="mixing single letters and right-linear rules" depth="quick"}
+What type is $S \to aS \mid bA$, $\;A \to b$? What does it generate?
+
+:::step{why="Every rule has one variable on the left and at most one on the right, at the right end."}
+Type 3.
+:::
+
+:::step{why="Follow the only way through."}
+Some a’s, then b, then b.
+:::
+
+:::answer
+Type 3, and the language is $a^*bb$.
+:::
+
+:::machine{#fig-ex-gates-regular spec="toc-09-gates-regular" depth="quick"}
+:::
+::::
+
+::::example{#ex-gates-empty view="row" level="medium" title="A rule with ε" adds="context-free grammars may shrink a variable" depth="quick"}
+$S \to aSb \mid \varepsilon$ shrinks S to nothing. Is this grammar type 2, type 1 or type 0?
+
+:::step{why="One variable on every left side is all that type 2 asks."}
+So it is type 2.
+:::
+
+:::step{why="Type 1 allows S → ε only if S is on no right side."}
+As written, it is not type 1. An equal grammar is: $S \to A \mid \varepsilon$, $A \to aAb \mid ab$.
+:::
+
+:::answer
+Type 2. The **languages** still sit inside each other.
+:::
+
+:::machine{#fig-ex-gates-empty spec="toc-09-gates-empty" depth="quick"}
+:::
+::::
+
+::::example{#ex-gates-shrink view="row" level="gate" title="One rule out of four" adds="one shrinking rule outweighs all the others" depth="quick"}
+What type is $S \to aSB \mid ab$, $\;aB \to Ba$, $\;bB \to b$?
+
+:::step{why="Two symbols stand on a left side."}
+Not type 2 or 3.
+:::
+
+:::step{why="Compare lengths rule by rule."}
+bB → b goes from 2 symbols to 1.
+:::
+
+:::answer
+Type 0. With $bB \to bb$ instead it would be type 1.
+:::
+
+:::machine{#fig-ex-gates-shrink spec="toc-09-gates-shrink" depth="quick"}
+:::
+::::
+
 :::pyq{id="cse-1995-a-10" view="row" title="Productions with two symbols on the left" tests="ex-gates" depth="quick"}
 :::
 
@@ -129,6 +186,56 @@ Write down what each rule adds: so many a, b and c. Options with other numbers a
 - **Example:** $S \to aSBc$ adds one a, one b, one c. So $a^nb^nc^{2n}$ is impossible.
 :::
 
+::::example{#ex-derive-regular view="row" level="easy" title="Big rules, small language" adds="the type of the grammar is not the type of the language" depth="quick"}
+$S \to aB$, $\;aB \to aaB \mid ab$. The grammar is type 1. What does it generate?
+
+:::step{why="The second rule adds one a in front of B. The third ends it."}
+a, aa, aaa, … and then one b.
+:::
+
+:::answer
+$a^nb$ with $n \ge 1$. The language is **regular**.
+:::
+
+:::machine{#fig-ex-derive-regular spec="toc-09-derive-regular" depth="quick"}
+:::
+::::
+
+::::example{#ex-derive-loose view="row" level="medium" title="A rule without its context" adds="what a missing context lets through" depth="quick"}
+In the grammar for $a^nb^nc^n$ the last rule $bB \to bb$ is replaced by $B \to b$. The first rules are $S \to aSBc \mid aBc$, with $cB \to Bc$. Which strings of length 6 come out?
+
+:::step{why="B may now turn into b before it has passed the c."}
+From aaBcBc, turn both at once: `aabcbc`.
+:::
+
+:::step{why="Or let the second B pass the c first."}
+`aabbcc`
+:::
+
+:::answer
+Both. The context b was there to force the order.
+:::
+
+:::machine{#fig-ex-derive-loose spec="toc-09-derive-loose" depth="quick"}
+:::
+::::
+
+::::example{#ex-derive-count view="row" level="gate" title="How many orders are possible?" adds="count the strings of a loose grammar" depth="quick"}
+The grammar $S \to aSBc \mid aBc$, $\;cB \to Bc$, $\;B \to b$ makes strings with 3 a’s. How many different ones?
+
+:::step{why="It starts as aaa BcBcBc, and a B only ever moves left past a c."}
+Read from the left, there are never more c’s than b’s.
+:::
+
+:::step{why="So b and c behave like opening and closing brackets."}
+3 pairs of brackets: 5 ways.
+:::
+
+:::answer
+**5** strings, from `aaabbbccc` to `aaabcbcbc`.
+:::
+::::
+
 :::practice{id="nx-toc-09-04-q07" view="row" title="Count the steps of a derivation" depth="quick"}
 :::
 :::practice{id="nx-toc-09-04-q08" view="row" title="Letters that swap freely" depth="quick"}
@@ -164,6 +271,63 @@ Join the letters that must match. Arcs that nest: context-free. Arcs that cross:
 - **Fails when:** a letter has two partners. In $a^nb^nc^n$ each b must match an a **and** a c: not context-free.
 - **Example:** $ww^R$ nests. $ww$ and $a^nb^mc^nd^m$ cross.
 :::
+
+::::example{#ex-scanner view="row" level="easy" title="Comments, flat and nested" adds="nesting is where regular ends" depth="quick"}
+A comment runs from `/*` to the first `*/`. Which class finds it? What changes if comments may stand inside comments?
+
+:::step{why="Flat: only “inside or outside” must be remembered."}
+Regular.
+:::
+
+:::step{why="Nested: the depth must be counted, without a limit."}
+Not regular. One counter is enough.
+:::
+
+:::answer
+Flat: regular. Nested: deterministic context-free.
+:::
+
+:::machine{#fig-ex-scanner spec="toc-09-scanner" depth="quick"}
+:::
+::::
+
+::::example{#ex-nested view="row" level="medium" title="One counter for the depth" adds="the counter may never go below zero" depth="quick"}
+Write ( for `/*` and ) for `*/`. Two tests decide whether the nesting is right. Which?
+
+:::step{why="A closing sign needs an open comment."}
+The counter never falls below 0.
+:::
+
+:::step{why="Every comment must be closed."}
+At the end it is 0.
+:::
+
+:::answer
+Both are needed: `)(` ends at 0 but fails the first test, `(()` fails the second.
+:::
+
+:::machine{#fig-ex-nested spec="toc-09-nested" depth="quick"}
+:::
+::::
+
+::::example{#ex-crossing view="row" level="gate" title="Two procedures, two calls" adds="crossing pairs can be split into two context-free checks" depth="quick"}
+f has n parameters and g has m. Later f is called with n arguments and g with m: $a^nb^mc^nd^m$. Which class is it, and is it an intersection of two CFLs?
+
+:::step{why="The arcs a to c and b to d cross."}
+Not context-free. An LBA can cross off pairs, so it is context-sensitive.
+:::
+
+:::step{why="One stack can do either check alone."}
+$\{a^nb^mc^nd^k\} \cap \{a^kb^mc^nd^m\}$
+:::
+
+:::answer
+Context-sensitive, and yes: two CFLs whose intersection is no CFL.
+:::
+
+:::machine{#fig-ex-crossing spec="toc-09-crossing" depth="quick"}
+:::
+::::
 
 :::pyq{id="cse-2008-cs-51" view="row" title="Match features with languages" tests="fig-features" depth="quick"}
 :::
@@ -214,6 +378,63 @@ List the lengths. Gaps that repeat: regular. Gaps that keep growing: not context
 - **Fails when:** there are two letters. $a^nb^n$ has lengths 0, 2, 4, … and is not regular.
 - **Example:** lengths 1, 4, 9, 16: gaps 3, 5, 7. Lengths 2, 5, 8: regular.
 :::
+
+::::example{#ex-three-small view="row" level="easy" title="Three languages that look alike" adds="a small word in the condition changes the class" depth="quick"}
+Place $\{a^nb^m\}$, $\{a^nb^n\}$ and $\{a^nb^n\} \cup \{a^nb^{2n}\}$ in their smallest classes.
+
+:::step{why="Free numbers need no counting."}
+Regular.
+:::
+
+:::step{why="Equal numbers need one stack, and no choice."}
+Deterministic context-free.
+:::
+
+:::step{why="With two rules the machine must guess which one holds."}
+Context-free, not deterministic.
+:::
+
+:::answer
+Regular, DCFL, CFL.
+:::
+
+:::machine{#fig-ex-three-small spec="toc-09-three-small" depth="quick"}
+:::
+::::
+
+::::example{#ex-complements view="row" level="medium" title="When the complement is easier" adds="a mistake is easier to find than a proof" depth="quick"}
+$ww$ is not context-free. What about its complement over $\{a, b\}$?
+
+:::step{why="A string outside has odd length, or two letters that should agree and differ."}
+Guess the two places. One stack checks that their distance is right.
+:::
+
+:::answer
+The complement is **context-free**. So the CFLs are not closed under complement, and this is an example.
+:::
+
+:::machine{#fig-ex-complements spec="toc-09-complements" depth="quick"}
+:::
+::::
+
+::::example{#ex-prime-length view="row" level="gate" title="Prime lengths" adds="try divisors without extra cells" depth="quick"}
+Which is the smallest class for $\{a^p \mid p$ is prime$\}$?
+
+:::step{why="Over one letter, context-free means regular. Regular lengths repeat with a fixed gap."}
+The primes have gaps of any size. Not context-free.
+:::
+
+:::step{why="Mark off blocks of d cells on the input itself, for d = 2, 3, …"}
+An LBA can do this.
+:::
+
+:::answer
+Context-sensitive.
+:::
+
+:::machine{#fig-ex-prime-length spec="toc-09-prime-length" depth="quick"}
+:::
+::::
 
 :::practice{id="nx-toc-09-04-q04" view="row" title="Context-sensitive but not context-free" depth="quick"}
 :::

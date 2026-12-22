@@ -176,8 +176,10 @@ export function guessTree(w: string): TreeNode[] {
   }
   return out.filter((n) => n.level <= TREE_LEVELS)
 }
-export function treeFrames(w: string, how: 'levels' | 'deep'): TreeFrame[] {
+export function treeFrames(w: string, how: 'levels' | 'deep' | 'swap'): TreeFrame[] {
+  const swap = how === 'swap'
   const tree = guessTree(w)
+  const [good, bad] = swap ? (['dead', 'yes'] as const) : (['yes', 'dead'] as const)
   const out: TreeFrame[] = [{ nodes: ['g0'], hot: ['g0'], title: 'Start with one configuration', text: 'In “guess” on an a there are two choices: walk on, or go and check that the next symbol is an a too.' }]
   if (how === 'deep') {
     const last = Math.min(TREE_LEVELS, w.length + 2)
@@ -190,19 +192,19 @@ export function treeFrames(w: string, how: 'levels' | 'deep'): TreeFrame[] {
   for (let k = 1; k <= TREE_LEVELS; k++) {
     const now = tree.filter((n) => n.level === k)
     seen.push(...now.map((n) => n.id))
-    const yes = now.some((n) => n.kind === 'yes')
-    const dead = now.some((n) => n.kind === 'dead')
+    const yes = now.some((n) => n.kind === good)
+    const dead = now.some((n) => n.kind === bad)
     const past = k > w.length
     const count = now.length === 1 ? 'One configuration' : `${now.length} configurations`
     if (yes) {
-      out.push({ nodes: [...seen], hot: now.filter((n) => n.kind === 'yes').map((n) => n.id), title: `Level ${k}: one branch says yes`, text: 'A yes at depth d is found after finitely many configurations, however long the other branches are.', result: 'Accepted.', verdict: 'accept' })
+      out.push({ nodes: [...seen], hot: now.filter((n) => n.kind === good).map((n) => n.id), title: `Level ${k}: one branch says yes`, text: swap ? 'Its check met the wrong symbol. That was a no, and now it is a yes. One yes is enough.' : 'A yes at depth d is found after finitely many configurations, however long the other branches are.', result: swap ? (w.includes('aa') ? 'Accepted, and the old machine accepts it too.' : 'Accepted.') : 'Accepted.', verdict: 'accept' })
       return out
     }
     if (past && now.length === 1) {
       out.push({ nodes: [...seen], hot: now.map((n) => n.id), title: `Level ${k}: only the walk is left`, text: 'No branch said yes, and the walk goes on over blanks. The search runs for ever too. That is allowed: the string is not in the language.', result: 'Never accepted.', verdict: 'open' })
       return out
     }
-    out.push({ nodes: [...seen], hot: now.map((n) => n.id), title: `Level ${k}: ${count.toLowerCase()}`, text: dead ? 'A check met the wrong symbol, so that branch is dead. The others go on.' : 'Every branch makes one move before any branch makes its next.' })
+    out.push({ nodes: [...seen], hot: now.map((n) => n.id), title: `Level ${k}: ${count.toLowerCase()}`, text: dead ? (swap ? 'A check found aa. Its yes is now a no, so that branch is dead. The others go on.' : 'A check met the wrong symbol, so that branch is dead. The others go on.') : 'Every branch makes one move before any branch makes its next.' })
   }
   return out
 }

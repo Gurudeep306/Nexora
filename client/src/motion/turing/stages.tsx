@@ -28,7 +28,7 @@ function useSettle(s: FigureStage) {
   }, [step, speed, cut, onSettled])
   return { cut, style: { ['--ms' as string]: `${cut ? 0 : MOVE_MS / speed}ms` } as CSSProperties }
 }
-function Stage({ s, children, className }: { s: FigureStage; children: ReactNode; className?: string }) {
+export function Stage({ s, children, className }: { s: FigureStage; children: ReactNode; className?: string }) {
   const { style } = useSettle(s)
   return (
     <div className={`tm-stage ${className ?? ''}`} role="img" aria-label={s.label} style={style}>
@@ -213,7 +213,7 @@ export function TracksStage({ s, frames }: { s: FigureStage; frames: TracksFrame
 /* ── the tree of choices ──────────────────────────────────────────────── */
 
 const ROW = 62
-export function TreeStage({ s, frames, word }: { s: FigureStage; frames: TreeFrame[]; word: string }) {
+export function TreeStage({ s, frames, word, swap }: { s: FigureStage; frames: TreeFrame[]; word: string; /** Yes and no have changed places. */ swap?: boolean }) {
   const [ref, width] = useBox<HTMLDivElement>()
   const f = frames[Math.min(s.step, frames.length - 1)]
   const tree = useMemo(() => guessTree(word), [word])
@@ -239,9 +239,9 @@ export function TreeStage({ s, frames, word }: { s: FigureStage; frames: TreeFra
               const cs = chars(n.head)
               const cw = Math.min(13, (w / 3 - 10) / cs.length)
               return (
-                <g key={n.id} className="tm-node" data-hot={f.hot.includes(n.id) || undefined} data-kind={n.kind} transform={`translate(${x(n.col)} ${y(n.level)})`}>
+                <g key={n.id} className="tm-node" data-hot={f.hot.includes(n.id) || undefined} data-kind={swap && n.kind !== 'open' ? (n.kind === 'yes' ? 'dead' : 'yes') : n.kind} transform={`translate(${x(n.col)} ${y(n.level)})`}>
                   <text className="tm-node-state" y={-10}>
-                    {n.kind === 'dead' ? 'no' : n.state}
+                    {n.kind === 'open' ? n.state : (n.kind === 'yes') !== !!swap ? 'yes' : 'no'}
                   </text>
                   {cs.map((c, i) => (
                     <g key={i} transform={`translate(${(i - cs.length / 2) * cw} -2)`}>
