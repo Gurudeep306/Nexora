@@ -1,223 +1,194 @@
 import { trace } from '../../../engine/tracer'
-import type { Algorithm } from '../../../engine/types'
+import type { Algorithm, Inputs } from '../../../engine/types'
+import type { PlLang } from '../langs'
 import { rint } from '../../../algorithms/util'
 
 /*
- * Variables, values and types — what the machine does when a program stores,
- * reads, copies and swaps values. Each animation runs the real steps on the
- * learner's numbers.
+ * Variables, values and types: five pictures. In Python and JavaScript a
+ * variable is a name on a value, elsewhere it is a box, so the steps follow
+ * the reader's language. The code beside them is in in/<language>.ts.
  */
 
-const num = (v: unknown, d: number) => (typeof v === 'number' && Number.isFinite(v) ? Math.trunc(v) : d)
+const num = (inp: Inputs, k: string, d: number) => (typeof inp[k] === 'number' && Number.isFinite(inp[k]) ? Math.trunc(inp[k]) : d)
+/** Names point at values here; elsewhere a variable is a box of its own. */
+const NAMES: PlLang[] = ['python', 'js']
 
-/* ───────────── A variable is a named box (C, C++, Java, Go, Rust) ───────────── */
+/* ── Page 1: a copy does not follow ── */
 
-export const varBoxes: Algorithm = {
-  id: 'pl-var-boxes',
-  title: 'A variable is a named box in memory',
-  blurb: 'Each declaration takes a box at an address; assignment writes a value into a box; copying puts the same value in a second box.',
-  legend: { new: 'box just made', active: 'box being read', write: 'value just written', found: 'still holds its own value' },
-  inputs: [{ name: 'age', label: 'Starting age', type: 'number', default: '19', min: 0, max: 120 }],
-  random: () => ({ age: String(rint(10, 60)) }),
-  code: {
-    pseudo: `
-age ← 19                 // @declare
-year ← 2                 // @declare2
-age ← age + 1            // @read,write
-copy ← age               // @copy
-age ← 30                 // @overwrite
-print age, copy          // @print`,
-    c: `
-int age = 19;            // @declare
-int year = 2;            // @declare2
-age = age + 1;           // @read,write
-int copy = age;          // @copy
-age = 30;                // @overwrite
-printf("%d %d\\n", age, copy);   // @print`,
-    cpp: `
-int age = 19;            // @declare
-int year = 2;            // @declare2
-age = age + 1;           // @read,write
-int copy = age;          // @copy
-age = 30;                // @overwrite
-std::cout << age << " " << copy << "\\n";   // @print`,
-    java: `
-int age = 19;            // @declare
-int year = 2;            // @declare2
-age = age + 1;           // @read,write
-int copy = age;          // @copy
-age = 30;                // @overwrite
-System.out.println(age + " " + copy);   // @print`,
-  },
-  run: (inp) => {
-    const start = num(inp.age, 19)
-    return trace((t) => {
-      const mem = t.array('mem', [], { label: 'Memory (4 bytes per int)', capacity: 4, address: { base: 1000, size: 4 } })
-      mem.set(0, start)
-      mem.ptr('age', 0).role(0, 'new')
-      t.step('declare', `int age = ${start}: the program takes a 4-byte box at address 1000, names it age and writes ${start} into it.`)
-      mem.clear()
-      mem.set(1, 2)
-      mem.ptr('year', 1).role(1, 'new')
-      t.step('declare2', 'int year = 2: a second box, at the next free address 1004. Each variable has its own box.')
-      mem.clear().role(0, 'active')
-      t.step('read', `age + 1: to work this out the machine first reads the box named age. It holds ${start}, so the right side is ${start} + 1 = ${start + 1}.`)
-      mem.clear()
-      mem.set(0, start + 1)
-      mem.role(0, 'write')
-      t.step('write', `age = ${start + 1}: = means "store". The new value replaces the old one in the same box; ${start} is gone.`)
-      mem.clear()
-      mem.set(2, start + 1)
-      mem.ptr('copy', 2).role(0, 'active').role(2, 'new')
-      t.step('copy', `int copy = age: a third box is made and the value ${start + 1} is copied into it. Now two boxes hold ${start + 1}, but they are separate boxes.`)
-      mem.clear()
-      mem.set(0, 30)
-      mem.role(0, 'write').role(2, 'found')
-      t.step('overwrite', `age = 30 writes only into age's box. copy still holds ${start + 1}: changing one box never changes another.`)
-      mem.clear()
-      t.print(`30 ${start + 1}`)
-      t.step('print', `Prints 30 and ${start + 1}. Assignment copies a value at that moment; it does not link the two names.`)
-    })
-  },
+export const copy: Algorithm = {
+  id: 'pl-var-copy',
+  title: 'Copy a value, then change the first one',
+  legend: { new: 'just made', write: 'just changed', done: 'not touched' },
+  inputs: [],
+  code: {},
+  run: (_, lang = 'python') =>
+    trace((t) => {
+      if (NAMES.includes(lang)) {
+        const v = t.array('values', [19], { label: 'Values', capacity: 2 })
+        v.ptr('age', 0).role(0, 'new')
+        t.step('make', 'The value 19 is made, and the name age is tied to it.')
+        v.clear().ptr('copy', 0)
+        t.step('copy', 'copy is tied to the same value. Nothing is duplicated.')
+        v.push(30)
+        v.clear().ptr('age', 1).role(1, 'new').role(0, 'done')
+        t.step('change', 'A new value, 30. Only the name age moves to it.')
+      } else {
+        const m = t.array('memory', [19], { label: 'Memory', capacity: 2 })
+        m.ptr('age', 0).role(0, 'new')
+        t.step('make', 'A box is set aside, named age, and 19 goes in.')
+        m.push(19)
+        m.clear().ptr('copy', 1).role(1, 'new')
+        t.step('copy', 'A second box, copy. The value 19 is copied into it.')
+        m.set(0, 30)
+        m.clear().role(0, 'write').role(1, 'done')
+        t.step('change', '30 replaces 19 in the box age. The other box is not touched.')
+      }
+      t.print('30 19')
+      t.step('print', 'copy still says 19. It never followed age.')
+    }),
 }
 
-/* ───────────── In Python a variable is a name on an object ───────────── */
+/* ── Page 2: the swap ── */
 
-export const varNames: Algorithm = {
-  id: 'pl-var-names',
-  title: 'In Python a variable is a name tag on an object',
-  blurb: 'Assignment ties a name to an object. Two names can share one object; a new value means a new object, and only that name moves.',
-  legend: { new: 'object just made', active: 'object being read', found: 'still tied to copy' },
-  inputs: [{ name: 'age', label: 'Starting age', type: 'number', default: '19', min: 0, max: 120 }],
-  random: () => ({ age: String(rint(10, 60)) }),
-  code: {
-    pseudo: `
-age ← 19            // @bind
-copy ← age          // @share
-age ← age + 1       // @read,rebind
-print age, copy     // @print`,
-    python: `
-age = 19            # @bind
-copy = age          # @share
-age = age + 1       # @read,rebind
-print(age, copy)    # @print`,
-  },
-  run: (inp) => {
-    const start = num(inp.age, 19)
-    return trace((t) => {
-      const objs = t.array('objs', [], { label: 'Objects in memory', capacity: 3 })
-      objs.push(start)
-      objs.ptr('age', 0).role(0, 'new')
-      t.step('bind', `age = ${start}: Python makes an int object holding ${start} and ties the name age to it. The name has no box of its own.`)
-      objs.clear()
-      objs.ptr('copy', 0).role(0, 'active')
-      t.step('share', `copy = age: no new object. copy is tied to the very same object as age; both names point at one ${start}.`)
-      objs.clear().role(0, 'active')
-      t.step('read', `age + 1 reads the object age is tied to (${start}) and works out ${start + 1}.`)
-      objs.clear()
-      objs.push(start + 1)
-      objs.ptr('age', 1).role(1, 'new').role(0, 'found')
-      t.step('rebind', `An int object can never change, so Python makes a new object ${start + 1} and moves only the name age to it. copy stays on ${start}.`)
-      objs.clear()
-      t.print(`${start + 1} ${start}`)
-      t.step('print', `Prints ${start + 1} ${start}. The result matches the boxes picture, but for a different reason: names move, objects of numbers never change.`)
-    })
-  },
-}
-
-/* ───────────── Swapping two variables ───────────── */
-
-export const varSwap: Algorithm = {
+export const swap: Algorithm = {
   id: 'pl-var-swap',
-  title: 'Swapping two variables',
-  blurb: 'Two boxes, one value each: to swap them you need somewhere to keep one value while the other is moved. Try the way without a temporary box too.',
-  legend: { active: 'box being read', write: 'value just written', removed: 'value lost', found: 'swapped' },
+  title: 'Swapping two values',
+  legend: { active: 'being read', write: 'just written', found: 'swapped' },
   inputs: [
     { name: 'a', label: 'a', type: 'number', default: '5', min: -99, max: 99 },
     { name: 'b', label: 'b', type: 'number', default: '9', min: -99, max: 99 },
-    { name: 'way', label: 'Way (temp / no-temp)', type: 'string', default: 'temp' },
   ],
-  random: () => ({ a: String(rint(1, 20)), b: String(rint(21, 40)), way: Math.random() < 0.5 ? 'temp' : 'no-temp' }),
-  code: {
-    pseudo: `
-temp ← a        // @save
-a ← b           // @move
-b ← temp        // @restore
-print a, b      // @print
-// without temp: a ← b    @lose
-// without temp: b ← a    @lose2`,
-    c: `
-int temp = a;   // @save
-a = b;          // @move
-b = temp;       // @restore
-printf("%d %d\\n", a, b);   // @print
-// without temp: a = b;   @lose
-// without temp: b = a;   @lose2`,
-    cpp: `
-int temp = a;   // @save
-a = b;          // @move
-b = temp;       // @restore
-std::cout << a << " " << b << "\\n";   // @print
-// without temp: a = b;   @lose
-// without temp: b = a;   @lose2`,
-    java: `
-int temp = a;   // @save
-a = b;          // @move
-b = temp;       // @restore
-System.out.println(a + " " + b);   // @print
-// without temp: a = b;   @lose
-// without temp: b = a;   @lose2`,
-    python: `
-temp = a        # @save
-a = b           # @move
-b = temp        # @restore
-print(a, b)     # @print
-# without temp: a = b   @lose
-# without temp: b = a   @lose2`,
-    js: `
-let temp = a;   // @save
-a = b;          // @move
-b = temp;       // @restore
-console.log(a, b);   // @print
-// without temp: a = b;   @lose
-// without temp: b = a;   @lose2`,
-  },
+  random: () => ({ a: String(rint(1, 20)), b: String(rint(21, 40)) }),
+  code: {},
   run: (inp) => {
-    const A = num(inp.a, 5)
-    const B = num(inp.b, 9)
-    const withTemp = String(inp.way ?? 'temp').trim().toLowerCase() !== 'no-temp'
+    const a = num(inp, 'a', 5)
+    const b = num(inp, 'b', 9)
     return trace((t) => {
-      const mem = t.array('mem', [A, B], { label: 'Memory', address: { base: 2000, size: 4 } })
-      mem.ptr('a', 0).ptr('b', 1)
-      if (withTemp) {
-        mem.push(A)
-        mem.ptr('temp', 2).role(0, 'active').role(2, 'write')
-        t.step('save', `temp = a: before a is overwritten, its value ${A} is copied into a third box, temp.`)
-        mem.clear()
-        mem.set(0, B)
-        mem.role(1, 'active').role(0, 'write')
-        t.step('move', `a = b: a now holds ${B}. Its old value ${A} is gone from a, but temp still keeps it.`)
-        mem.clear()
-        mem.set(1, A)
-        mem.role(2, 'active').role(1, 'write')
-        t.step('restore', `b = temp: b gets the saved ${A}. The two values have changed places.`)
-        mem.clear().role(0, 'found').role(1, 'found')
-        t.print(`${B} ${A}`)
-        t.step('print', `Prints ${B} ${A}. Three assignments and one extra box.`)
-      } else {
-        mem.set(0, B)
-        mem.role(1, 'active').role(0, 'write')
-        t.step('lose', `Without temp, a = b first: a now holds ${B}, and ${A} has been overwritten. Nothing remembers it.`)
-        mem.clear()
-        mem.set(1, B)
-        mem.role(0, 'active').role(1, 'removed')
-        t.step('lose2', `b = a copies a's new value, ${B}, back into b. Both boxes now hold ${B}.`)
-        mem.clear()
-        t.print(`${B} ${B}`)
-        t.step('print', `Prints ${B} ${B}: the value ${A} was lost at the first step. That is why the swap needs a temporary box (or a language feature that does it for you).`)
-      }
+      const m = t.array('memory', [a, b], { label: 'Variables', capacity: 3 })
+      m.ptr('a', 0).ptr('b', 1)
+      t.step('start', `a is ${a} and b is ${b}. They should change places.`)
+      m.push(a)
+      m.ptr('temp', 2).role(2, 'write')
+      t.step('save', `First keep a's value safe in temp.`)
+      m.clear().set(0, b)
+      m.role(0, 'write')
+      t.step('move', `a takes b's value. The old ${a} is gone from a, but temp has it.`)
+      m.clear().set(1, a)
+      m.role(1, 'write')
+      t.step('back', `b takes the saved ${a} from temp.`)
+      m.clear().role(0, 'found').role(1, 'found')
+      t.print(`${b} ${a}`)
+      t.step('print', 'Swapped. Without temp, one value would have been lost.')
     })
   },
 }
 
-export const algorithms: Algorithm[] = [varBoxes, varNames, varSwap]
+/* ── Page 3: four kinds of value ── */
+
+const KINDS: Partial<Record<PlLang, string[]>> = {
+  c: ['int', 'double', 'text', 'bool'],
+  cpp: ['int', 'double', 'string', 'bool'],
+  java: ['int', 'double', 'String', 'boolean'],
+  python: ['int', 'float', 'str', 'bool'],
+  js: ['number', 'number', 'string', 'boolean'],
+  go: ['int', 'float64', 'string', 'bool'],
+  rust: ['i32', 'f64', '&str', 'bool'],
+}
+
+export const types: Algorithm = {
+  id: 'pl-var-types',
+  title: 'Every value has a type',
+  legend: { new: 'just made', done: 'stored' },
+  inputs: [],
+  code: {},
+  run: (_, lang = 'python') =>
+    trace((t) => {
+      const kinds = KINDS[lang] ?? KINDS.python!
+      const yes = lang === 'python' ? 'True' : 'true'
+      const rows = [
+        ['age', '19', kinds[0], 'No point and no quotes: a whole number.'],
+        ['price', '99.5', kinds[1], lang === 'js' ? 'A decimal number. Here it has the same type as 19.' : 'A decimal point: a different type, stored differently.'],
+        ['name', '"Asha"', kinds[2], 'Quotes: text, called a string.'],
+        ['passed', yes, kinds[3], `Only two values exist for this type: yes or no.`],
+      ]
+      const g = t.grid('table', rows.map((r) => [r[0], '', '']), { colLabels: ['name', 'value', 'type'] })
+      rows.forEach((r, i) => {
+        g.clear()
+        for (let k = 0; k < i; k++) g.role(k, 1, 'done').role(k, 2, 'done')
+        g.set(i, 1, r[1])
+        g.set(i, 2, r[2])
+        g.role(i, 2, 'new')
+        t.step(r[0], r[3])
+      })
+    }),
+}
+
+/* ── Page 4: a value that is locked ── */
+
+export const locked: Algorithm = {
+  id: 'pl-var-locked',
+  title: 'Trying to change a constant',
+  legend: { new: 'just made', active: 'being read', removed: 'refused', write: 'changed' },
+  inputs: [],
+  code: {},
+  run: (_, lang = 'python') =>
+    trace((t) => {
+      const name = lang === 'go' ? 'seats' : 'SEATS'
+      const m = t.array('memory', [], { label: 'Memory', capacity: 1 })
+      if (lang !== 'python' && lang !== 'js') {
+        // Refused by the check, so the program never runs: the picture is the compiler reading it.
+        m.push(72)
+        m.ptr(name, 0).role(0, 'new')
+        t.step('make', `The compiler reads your file: ${name} is a constant, 72.`)
+        m.clear().role(0, 'active')
+        t.step('read', 'Reading it is fine, as often as you like.')
+        m.clear().role(0, 'removed')
+        t.step('change', 'This line tries to change it. The compiler refuses the program.')
+        return
+      }
+      m.push(72)
+      m.ptr(name, 0).role(0, 'new')
+      t.step('make', lang === 'js' ? `const ties ${name} to 72 for good.` : `${name} is 72. The capitals say: please leave it alone.`)
+      m.clear().role(0, 'active')
+      t.print('72')
+      t.step('read', 'Reading it is fine, as often as you like.')
+      m.clear()
+      if (lang === 'js') {
+        m.role(0, 'removed')
+        t.step('change', 'This line tries to change it. The program stops here with a TypeError.')
+        return
+      }
+      m.set(0, 80)
+      m.role(0, 'write')
+      t.step('change', 'Python lets the change happen. Capitals are only a promise.')
+      m.clear()
+      t.print('80')
+      t.step('end', 'Nothing warned you. That is why the promise matters.')
+    }),
+}
+
+/* ── Page 5: is this name allowed? ── */
+
+export const names: Algorithm = {
+  id: 'pl-var-names',
+  title: 'Is this name allowed?',
+  legend: { found: 'allowed', removed: 'not allowed here', done: 'fine' },
+  inputs: [],
+  code: {},
+  run: (_, lang = 'python') =>
+    trace((t) => {
+      const good = ['java', 'js', 'go'].includes(lang) ? 'bestScore' : 'best_score'
+      const show = (step: string, text: string, bad: number, note: string) => {
+        const a = t.array(step, [...text].map((c) => (c === ' ' ? '␣' : c)), { label: 'The name, letter by letter', dense: true })
+        ;[...text].forEach((_c, i) => (bad < 0 ? a.role(i, 'found') : i < bad ? a.role(i, 'done') : null))
+        if (bad >= 0) a.role(bad, 'removed')
+        t.step(step, note)
+        t.drop(a)
+      }
+      show('good', good, -1, 'Letters, digits and _ are allowed. This one is fine.')
+      show('digit', '2nd_score', 0, 'A name can\'t start with a digit: it looks like a number.')
+      show('space', 'best score', 4, 'A space ends the name. The computer sees two words.')
+    }),
+}
+
+export const algorithms: Algorithm[] = [copy, swap, types, locked, names]
