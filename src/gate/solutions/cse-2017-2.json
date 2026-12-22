@@ -1742,6 +1742,7 @@
           }
         }
       ],
+      "shortcut": "Length first. $|w_1| = 2$ and $|w_2| \\ge 3$ means length at least 6: 7 states. The test “3rd symbol is a” only adds a place to fail: one dead state. $7 + 1 = 8$.\n\n- **Works when:** the length condition is “at least”, so it had no dead state of its own.\n- **Fails when:** the length is fixed. “Length exactly 6” already has a dead state among its 8, so the test adds nothing: still 8, not 9.",
       "animation": {
         "kind": "automaton",
         "title": "Minimal DFA (third symbol is a, at least 3 symbols after it)",

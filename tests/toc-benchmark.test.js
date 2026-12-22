@@ -32,11 +32,15 @@ No reason given.
 ::::
 :::pyq{id="cse-2023-cs-53"}
 :::
+:::trick{title="No id" depth="quick"}
+- **Works when:** it is easy.
+- **Fails when:** never.
+:::
 
 :::proof{#p depth="standard"}
 Shown to everyone.
 :::
 `;
-  const said = lessonProblems(bad, { practice: [{ id: 'q', common_wrong: [] }], years: { 'cse-2023-cs-53': 2023 } }).join('\n');
-  for (const part of ['depth="deep"', '—', 'clearly', 'the limit is 200', 'the limit is 45', 'must be folded', 'Spot it', 'animated figure', 'two practice questions', 'no why', 'no :::summary', 'at least 5', 'common_wrong']) assert.ok(said.includes(part), `not caught: ${part}`);
+  const said = lessonProblems(bad, { practice: [{ id: 'q', common_wrong: [] }], years: { 'cse-2023-cs-53': 2023 }, shortcuts: {} }).join('\n');
+  for (const part of ['depth="deep"', '—', 'clearly', 'the limit is 200', 'the limit is 45', 'must be folded', 'Spot it', 'animated figure', 'two practice questions', 'no why', 'no :::summary', 'at least 5', 'common_wrong', 'needs a #id', '“Example:”', 'starts with the move', 'look-alike', 'has no trick']) assert.ok(said.includes(part), `not caught: ${part}`);
 });

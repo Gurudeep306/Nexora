@@ -267,6 +267,81 @@
   "source": "nexora"
  },
  {
+  "id": "nx-toc-02-01-q08",
+  "type": "NAT",
+  "marks": 2,
+  "text": "How many DFAs have the states P, Q and R, the start state P and the alphabet $\\{a, b\\}$, with exactly one accepting state?",
+  "answer": 2187,
+  "solution": [
+   "There are $3 \\cdot 2 = 6$ arrows, and each can go to any of 3 states: $3^6 = 729$ ways.",
+   "Exactly one of the 3 states accepts: 3 ways.",
+   "$729 \\cdot 3 = 2187$."
+  ],
+  "concept": "One factor for every free choice.",
+  "common_wrong": [
+   {
+    "answer": 5832,
+    "why": "This is $729 \\cdot 2^3$: it allows any set of accepting states."
+   },
+   {
+    "answer": 6561,
+    "why": "This multiplies by 3 again for the start state, but the start is fixed at P."
+   }
+  ],
+  "blocks": [
+   "trick-same-machine",
+   "ex-how-many"
+  ],
+  "source": "nexora"
+ },
+ {
+  "id": "nx-toc-02-01-q09",
+  "type": "MCQ",
+  "marks": 1,
+  "text": "A DFA over $\\{0, 1\\}$ is given by this table. P is the start state and R is the only accepting state.\n\n| | 0 | 1 |\n|---|---|---|\n| **P** | Q | P |\n| **Q** | Q | R |\n| **R** | Q | P |\n\nWhich strings does it accept?",
+  "options": [
+   {
+    "l": "A",
+    "t": "Strings that contain `01`"
+   },
+   {
+    "l": "B",
+    "t": "Strings that end with `01`"
+   },
+   {
+    "l": "C",
+    "t": "Strings that end with 1"
+   },
+   {
+    "l": "D",
+    "t": "Strings with an odd number of 1s"
+   }
+  ],
+  "answer": "B",
+  "solution": [
+   "Say what each state remembers. Q: the string ends in 0. R: a 1 has just followed a 0, so it ends in `01`.",
+   "P is everything else: empty, or a 1 that did not follow a 0.",
+   "R accepts, so the language is “ends with `01`”.",
+   "`010` ends in Q and is rejected, which rules out “contains `01`”."
+  ],
+  "concept": "Name each state by what is true of every string that lands there.",
+  "common_wrong": [
+   {
+    "answer": "A",
+    "why": "`010` contains `01`, but it ends in state Q and is rejected."
+   },
+   {
+    "answer": "C",
+    "why": "`11` ends with 1, but it stays in P and is rejected."
+   }
+  ],
+  "blocks": [
+   "fig-read",
+   "kill-options"
+  ],
+  "source": "nexora"
+ },
+ {
   "id": "nx-toc-02-02-q01",
   "type": "NAT",
   "marks": 1,
@@ -720,6 +795,160 @@
   ],
   "blocks": [
    "fig-running"
+  ],
+  "source": "nexora"
+ },
+ {
+  "id": "nx-toc-02-02-q18",
+  "type": "NAT",
+  "marks": 2,
+  "text": "What is the smallest number of states in a DFA over $\\{a, b\\}$ for the strings with exactly two a's and at least two b's?",
+  "answer": 10,
+  "solution": [
+   "a's: 0, 1 and 2 are live, a third a is final. b's: 0, 1 and “2 or more”, never final.",
+   "Live pairs: $3 \\cdot 3 = 9$.",
+   "Add one dead state for the third a: $9 + 1 = 10$."
+  ],
+  "concept": "Multiply the live parts, then add one dead state.",
+  "common_wrong": [
+   {
+    "answer": 12,
+    "why": "This is $4 \\cdot 3$: it keeps three copies of the dead state. They all reject for ever, so they are one state."
+   },
+   {
+    "answer": 9,
+    "why": "The dead state is missing. A complete DFA must send the third a somewhere."
+   }
+  ],
+  "blocks": [
+   "trick-live-parts",
+   "fig-limits"
+  ],
+  "source": "nexora"
+ },
+ {
+  "id": "nx-toc-02-02-q19",
+  "type": "NAT",
+  "marks": 2,
+  "text": "What is the smallest number of states in a DFA over $\\{a, b\\}$ for the strings with at most one a **and** at most two b's?",
+  "answer": 7,
+  "solution": [
+   "a's: 0 or 1 is live. b's: 0, 1 or 2 is live.",
+   "Live pairs: $2 \\cdot 3 = 6$, and all of them accept.",
+   "Passing either limit is final, so both share one dead state: $6 + 1 = 7$."
+  ],
+  "concept": "All upper limits share one dead state.",
+  "common_wrong": [
+   {
+    "answer": 12,
+    "why": "This is $3 \\cdot 4$, the product with both dead states kept apart."
+   },
+   {
+    "answer": 8,
+    "why": "One dead state is enough. It does not matter which limit was broken."
+   }
+  ],
+  "blocks": [
+   "trick-live-parts"
+  ],
+  "source": "nexora"
+ },
+ {
+  "id": "nx-toc-02-02-q20",
+  "type": "NAT",
+  "marks": 2,
+  "text": "In how few states can a DFA over $\\{0, 1\\}$ accept the strings in which `01` occurs exactly as often as `10`? The empty string is accepted.",
+  "answer": 5,
+  "solution": [
+   "`01` and `10` are switches between the two symbols, and they take turns.",
+   "So they occur equally often exactly when the string ends on the symbol it started with, or is empty.",
+   "States: start, then for each first symbol “last is the same” and “last is the other”: $1 + 2 \\cdot 2 = 5$."
+  ],
+  "concept": "Equal switches mean equal first and last symbol.",
+  "common_wrong": [
+   {
+    "answer": 3,
+    "why": "One needs the first symbol as well as the last one: `0…1` and `1…0` are different memories."
+   }
+  ],
+  "blocks": [
+   "trick-01-10",
+   "fig-first-last"
+  ],
+  "source": "nexora"
+ },
+ {
+  "id": "nx-toc-02-02-q21",
+  "type": "NAT",
+  "marks": 1,
+  "text": "What is the smallest number of states in a DFA over $\\{0, 1\\}$ for the strings that end with `01` or with `10`?",
+  "answer": 5,
+  "solution": [
+   "Write every different start of the two endings: ε, `0`, `1`, `01`, `10`.",
+   "From `01`, a 0 gives `10` and a 1 leaves only `1`. From `10`, a 1 gives `01` and a 0 leaves only `0`.",
+   "No two of the five can be merged, so the answer is 5."
+  ],
+  "concept": "Count the different starts of all the endings.",
+  "common_wrong": [
+   {
+    "answer": 6,
+    "why": "This adds $3 + 3$ for the two endings, but ε is shared."
+   },
+   {
+    "answer": 3,
+    "why": "This keeps only the last symbol. `1` and `01` both end in 1, yet only one of them is accepted."
+   }
+  ],
+  "blocks": [
+   "trick-several-endings"
+  ],
+  "source": "nexora"
+ },
+ {
+  "id": "nx-toc-02-02-q22",
+  "type": "NAT",
+  "marks": 2,
+  "text": "A string over $\\{0, 1, 2\\}$ is read as a number in base 3, first digit first, and $\\varepsilon$ counts as 0. What is the smallest number of states in a DFA that accepts the numbers divisible by 4?",
+  "answer": 4,
+  "solution": [
+   "A new digit $d$ turns the remainder $r$ into $(3r + d) \\bmod 4$.",
+   "Fill the table by counting, three in each row: 0 1 2, 3 0 1, 2 3 0, 1 2 3.",
+   "All four rows differ, and 3 and 4 have no common factor, so nothing merges: 4 states."
+  ],
+  "concept": "In base $b$ the remainder $r$ becomes $br + d$.",
+  "common_wrong": [
+   {
+    "answer": 3,
+    "why": "This is the answer for **binary** numbers divisible by 4, where remainders 1 and 3 merge. In base 3 they do not."
+   }
+  ],
+  "blocks": [
+   "trick-count-table",
+   "fig-divisible"
+  ],
+  "source": "nexora"
+ },
+ {
+  "id": "nx-toc-02-02-q23",
+  "type": "NAT",
+  "marks": 1,
+  "text": "What is the smallest number of states in a DFA over $\\{0, 1\\}$ for the strings in which every odd place (1st, 3rd, 5th, …) holds a 1?",
+  "answer": 3,
+  "solution": [
+   "Remember only whether the next place is odd or even: 2 states, both accepting.",
+   "A 0 at an odd place can never be repaired: 1 dead state.",
+   "$2 + 1 = 3$."
+  ],
+  "concept": "A repeated test needs the place only mod 2, plus a dead state.",
+  "common_wrong": [
+   {
+    "answer": 2,
+    "why": "The dead state is missing. A 0 in the 1st place must go somewhere."
+   }
+  ],
+  "blocks": [
+   "fig-from-start",
+   "trick-free-test"
   ],
   "source": "nexora"
  }

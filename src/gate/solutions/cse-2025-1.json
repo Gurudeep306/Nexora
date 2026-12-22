@@ -5760,7 +5760,7 @@
           "reason": "$b$ has no $aba$ yet is rejected; $abab$ contains $aba$ yet is accepted."
         }
       ],
-      "shortcut": "A \"contains pattern\" DFA has a final state that loops to itself on both symbols. Here the final state has outgoing edges to $q_2$ and $q_1$, so it is an \"ends with\" DFA — for the spelled path $bab$.",
+      "shortcut": "Arrows leave the accepting state, so it cannot mean “contains” (B). The shortest accepted string is `bab`, so look at C. $\\varepsilon$ is rejected although it has zero b's and no aba, so A and D are out. Only C.\n\n- **Works when:** there is one accepting state and you can see whether it loops on every symbol.\n- **Fails when:** the accepting state does loop on every symbol. Then the pattern, once found, stays found: “contains”, not “ends with”.",
       "pitfalls": [
         "Choosing (B) because the forward path spells $bab$: \"contains\" would need the final state to be a trap that never leaves."
       ],

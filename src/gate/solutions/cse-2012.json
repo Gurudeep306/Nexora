@@ -4235,7 +4235,7 @@
           "reason": "Correct: every arc goes to the new two-symbol suffix, and only 00 on 0 goes to the dead state."
         }
       ],
-      "shortcut": "The destination of an arc labelled $c$ must be a state ending in $c$ (or q). Option D is the only one whose 0-labelled arcs land on 00/10/q and 1-labelled arcs on 01/11.",
+      "shortcut": "A state is the last two symbols, so an arrow on 0 must land on a name ending in 0, and an arrow on 1 on a name ending in 1 (or on q). A sends 00 to 00 on 1. B sends 00 to 01 on 0. C sends 11 to 01 on 0. Only D passes.\n\n- **Works when:** a state's name is the last symbols read.\n- **Fails when:** names are counts or remainders. In “number of 1s mod 2”, the arrow on 0 stays at state 1, and that is right.",
       "pitfalls": [
         "Treating 10 on 0 as a violation — the window 100 has only two zeros.",
         "Reading the tables as column-to-row instead of row-to-column."
