@@ -2483,37 +2483,33 @@
     1452,
     689
    ],
-   "lessons": 21,
-   "pyqs": 129,
-   "written": 5,
+   "lessons": 24,
+   "pyqs": 67,
+   "written": 2,
    "size": {
-    "w": 1896,
+    "w": 1622,
     "h": 130
    },
    "links": [
     [
-     "01-foundations",
-     "05-regular-or-not"
-    ],
-    [
      "02-finite-automata",
-     "01-foundations"
+     "z2"
     ],
     [
-     "05-regular-or-not",
-     "z3"
-    ],
-    [
-     "07-pushdown-automata",
-     "09-turing-machines"
-    ],
-    [
-     "09-turing-machines",
+     "10-undecidability",
      "z6"
     ],
     [
+     "z2",
+     "z3"
+    ],
+    [
      "z3",
-     "07-pushdown-automata"
+     "z4"
+    ],
+    [
+     "z4",
+     "10-undecidability"
     ]
    ],
    "chapters": [
@@ -2550,78 +2546,39 @@
      ]
     },
     {
-     "id": "01-foundations",
-     "title": "Strings and languages",
-     "written": true,
+     "id": "z2",
+     "title": "Regular languages",
+     "written": false,
      "lessons": [
       {
-       "id": "strings-languages",
-       "title": "Strings, languages and the operations on them",
-       "href": "/courses/toc/strings-languages",
-       "minutes": 35,
-       "pyq": [
-        "toc/regular"
-       ],
-       "pyqs": 5
+       "id": "regular-expressions",
+       "title": "Regular expressions",
+       "href": "/courses/toc/skill/regular-expressions"
+      },
+      {
+       "id": "regular-languages",
+       "title": "Regular languages",
+       "href": "/courses/toc/skill/regular-languages"
+      },
+      {
+       "id": "regular-closure",
+       "title": "Closure properties",
+       "href": "/courses/toc/skill/regular-closure"
+      },
+      {
+       "id": "pumping-lemma-regular",
+       "title": "Pumping lemma",
+       "href": "/courses/toc/skill/pumping-lemma-regular"
+      },
+      {
+       "id": "string-operations",
+       "title": "Language operations",
+       "href": "/courses/toc/skill/string-operations"
       }
      ],
      "zone": 2,
      "at": [
       400,
-      65
-     ]
-    },
-    {
-     "id": "05-regular-or-not",
-     "title": "Regular or not?",
-     "written": true,
-     "lessons": [
-      {
-       "id": "closure-regular",
-       "title": "Closure of regular languages",
-       "href": "/courses/toc/closure-regular",
-       "minutes": 50,
-       "pyq": [
-        "toc/pumping",
-        "toc/regular"
-       ],
-       "pyqs": 15
-      },
-      {
-       "id": "is-it-regular",
-       "title": "Is it regular? The patterns",
-       "href": "/courses/toc/is-it-regular",
-       "minutes": 60,
-       "pyq": [
-        "toc/pumping",
-        "toc/regular"
-       ],
-       "pyqs": 17
-      },
-      {
-       "id": "pumping-lemma",
-       "title": "The pumping lemma as a game",
-       "href": "/courses/toc/pumping-lemma",
-       "minutes": 40,
-       "pyq": [
-        "toc/pumping"
-       ],
-       "pyqs": 2
-      },
-      {
-       "id": "myhill-nerode",
-       "title": "Myhill–Nerode: states are classes of strings",
-       "href": "/courses/toc/myhill-nerode",
-       "minutes": 35,
-       "pyq": [
-        "toc/regular"
-       ],
-       "pyqs": 1
-      }
-     ],
-     "zone": 2,
-     "at": [
-      674,
       65
      ]
     },
@@ -2653,101 +2610,108 @@
      ],
      "zone": 3,
      "at": [
+      674,
+      65
+     ]
+    },
+    {
+     "id": "z4",
+     "title": "Pushdown automata",
+     "written": false,
+     "lessons": [
+      {
+       "id": "pushdown-automata",
+       "title": "Pushdown automata",
+       "href": "/courses/toc/skill/pushdown-automata"
+      },
+      {
+       "id": "dpda-dcfl",
+       "title": "DPDAs & DCFLs",
+       "href": "/courses/toc/skill/dpda-dcfl"
+      },
+      {
+       "id": "cfl-closure",
+       "title": "CFL closure",
+       "href": "/courses/toc/skill/cfl-closure"
+      },
+      {
+       "id": "pumping-lemma-cfl",
+       "title": "Pumping for CFLs",
+       "href": "/courses/toc/skill/pumping-lemma-cfl"
+      }
+     ],
+     "zone": 4,
+     "at": [
       948,
       65
      ]
     },
     {
-     "id": "07-pushdown-automata",
-     "title": "Pushdown automata",
+     "id": "10-undecidability",
+     "title": "Undecidability",
      "written": true,
      "lessons": [
       {
-       "id": "pda",
-       "title": "Read, run and design a PDA",
-       "href": "/courses/toc/pda",
-       "minutes": 45,
+       "id": "countability",
+       "title": "Countable and uncountable",
+       "href": "/courses/toc/countability",
+       "minutes": 25,
        "pyq": [
-        "toc/cfg",
-        "toc/regular"
-       ],
-       "pyqs": 15
-      },
-      {
-       "id": "cfg-and-pda",
-       "title": "From grammar to machine, and back",
-       "href": "/courses/toc/cfg-and-pda",
-       "minutes": 25
-      },
-      {
-       "id": "dpda",
-       "title": "Deterministic PDA and guessing",
-       "href": "/courses/toc/dpda",
-       "minutes": 30,
-       "pyq": [
-        "toc/cfg",
         "toc/tm"
        ],
-       "pyqs": 14
-      }
-     ],
-     "zone": 4,
-     "at": [
-      1222,
-      65
-     ]
-    },
-    {
-     "id": "09-turing-machines",
-     "title": "Turing machines and language classes",
-     "written": true,
-     "lessons": [
-      {
-       "id": "turing-machine",
-       "title": "Run and design a Turing machine",
-       "href": "/courses/toc/turing-machine",
-       "minutes": 45,
-       "pyq": [
-        "toc/tm",
-        "toc/turing"
-       ],
-       "pyqs": 2
+       "pyqs": 4
       },
       {
-       "id": "tm-variants",
-       "title": "Variants that add no power, and limits that remove it",
-       "href": "/courses/toc/tm-variants",
+       "id": "halting",
+       "title": "The halting problem",
+       "href": "/courses/toc/halting",
+       "minutes": 30,
+       "pyq": [
+        "toc/tm"
+       ],
+       "pyqs": 5
+      },
+      {
+       "id": "reductions",
+       "title": "Reductions: which way does it go?",
+       "href": "/courses/toc/reductions",
        "minutes": 35,
        "pyq": [
         "toc/tm"
        ],
-       "pyqs": 1
+       "pyqs": 7
       },
       {
-       "id": "decidable-recognisable",
-       "title": "Recursive and recursively enumerable languages",
-       "href": "/courses/toc/decidable-recognisable",
-       "minutes": 80,
+       "id": "rice",
+       "title": "Rice’s theorem and the step-limit trap",
+       "href": "/courses/toc/rice",
+       "minutes": 35,
        "pyq": [
-        "toc/pumping",
-        "toc/tm"
+        "toc/tm",
+        "toc/turing"
        ],
-       "pyqs": 21
+       "pyqs": 5
       },
       {
-       "id": "chomsky-hierarchy",
-       "title": "The Chomsky hierarchy",
-       "href": "/courses/toc/chomsky-hierarchy",
+       "id": "decision-table",
+       "title": "Decidable or not: the full table",
+       "href": "/courses/toc/decision-table",
        "minutes": 40,
        "pyq": [
-        "toc/cfg"
+        "toc/tm"
        ],
-       "pyqs": 3
+       "pyqs": 13
+      },
+      {
+       "id": "post-correspondence",
+       "title": "Post’s correspondence problem",
+       "href": "/courses/toc/post-correspondence",
+       "minutes": 25
       }
      ],
      "zone": 5,
      "at": [
-      1496,
+      1222,
       65
      ]
     },
@@ -2774,7 +2738,7 @@
      ],
      "zone": 6,
      "at": [
-      1770,
+      1496,
       65
      ]
     }

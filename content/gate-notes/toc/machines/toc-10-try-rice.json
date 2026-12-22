@@ -1,0 +1,58 @@
+{
+  "kind": "decide",
+  "title": "Sort six questions about M",
+  "ask": "Press a cell to change its answer. “RE only” means undecidable, but a yes can be confirmed.",
+  "make": "fill",
+  "cols": [
+    "It is"
+  ],
+  "options": [
+    "decidable",
+    "RE only",
+    "not RE"
+  ],
+  "rows": [
+    {
+      "q": "M accepts the string 01",
+      "cells": [
+        1
+      ],
+      "say": "Rice makes it undecidable. Run M on 01: if it accepts, you will see it."
+    },
+    {
+      "q": "L(M) has at least 3 strings",
+      "cells": [
+        1
+      ],
+      "say": "Rice makes it undecidable. Run M on all strings in turns and wait for three to be accepted."
+    },
+    {
+      "q": "L(M) is finite",
+      "cells": [
+        2
+      ],
+      "say": "Rice makes it undecidable. No run can show that no more strings will be accepted."
+    },
+    {
+      "q": "M has an even number of states",
+      "cells": [
+        0
+      ],
+      "say": "This is about the machine, not its language. Count the states."
+    },
+    {
+      "q": "M halts on the empty tape within 50 steps",
+      "cells": [
+        0
+      ],
+      "say": "Run M for 50 steps and look."
+    },
+    {
+      "q": "M halts on the empty tape",
+      "cells": [
+        1
+      ],
+      "say": "No step limit now. Run it and wait: a yes is seen, a no never is."
+    }
+  ]
+}
