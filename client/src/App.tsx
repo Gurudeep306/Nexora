@@ -13,6 +13,7 @@ const JobsGuestFrame = pageLazy(() => import('@/pages/jobs/JobsGuestFrame').then
 import { MarkLoader } from '@/components/brand/Logo'
 import { useAuth } from '@/context/AuthContext'
 import { idlePrefetchCommonRoutes, pageLoaders } from '@/routes'
+import { LANGUAGE_SLUGS } from '@/pages/learn-ink/languages/slugs'
 import { BookmarksRoute, SavedRoute } from '@/pages/saved/SavedRoute'
 import { SiteGate } from '@/components/site/SiteGate'
 import { CallRinger } from '@/components/live/CallRinger'
@@ -66,6 +67,7 @@ const AchievementsPage = pageLazy(pageLoaders.AchievementsPage)
 const LearnTopicPage = pageLazy(pageLoaders.LearnTopicPage)
 const AiCoursesPage = pageLazy(pageLoaders.AiCoursesPage)
 const LanguagesCoursePage = pageLazy(pageLoaders.LanguagesCoursePage)
+const LanguagePage = pageLazy(pageLoaders.LanguagePage)
 const LearnPracticePage = pageLazy(pageLoaders.LearnPracticePage)
 const GatePage = pageLazy(pageLoaders.GatePage)
 const GateCbtPage = pageLazy(pageLoaders.GateCbtPage)
@@ -383,6 +385,10 @@ const router = createBrowserRouter(
         <Route path="/learn/ai-courses/:course/:topic/practice" element={<LearnPracticePage />} />
         <Route path="/learn/ai-courses/:course/:topic/:page?" element={<LearnTopicPage />} />
         <Route path="/learn/languages" element={<LanguagesCoursePage />} />
+        {/* A language's own page; topics (pl-…) keep the same address shape below. */}
+        {LANGUAGE_SLUGS.map((s) => (
+          <Route key={s} path={`/learn/languages/${s}`} element={<LanguagePage />} />
+        ))}
         <Route path="/learn/languages/:topic/practice" element={<LearnPracticePage />} />
         <Route path="/learn/languages/:topic/:page?" element={<LearnTopicPage />} />
         <Route path="/learn/dsa" element={<Navigate to="/courses/dsa" replace />} />
