@@ -33,7 +33,7 @@ export function checkPaper(P, dir) {
       if (new Set(q.options.map((o) => o.t)).size !== 4) err(q.id, 'repeated option text')
       if (!(q.type === 'MCQ' ? /^[A-D]$/ : /^[A-D](; [A-D])*$/).test(q.answer)) err(q.id, `bad key ${q.answer}`)
     }
-    checkMarkdown?.(q.id, q.text, rep, 'text')
+    for (const [md, at] of [[q.text, 'text'], ...q.options.map((o) => [o.t, `option ${o.l}`])]) checkMarkdown(md, at, (a, m) => err(q.id, `${a}: ${m}`), (a, m) => rep.warnings.push(`${q.id} › ${a}: ${m}`))
     for (const f of q.figures) if (!f.alt || !fs.existsSync(path.join(dir, f.svg))) err(q.id, `figure ${f.svg} is missing or has no alt text`)
     const sol = P.solutions[q.id]
     if (!sol) { err(q.id, 'no solution'); continue }
