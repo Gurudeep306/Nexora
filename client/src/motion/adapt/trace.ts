@@ -319,9 +319,11 @@ function loop(c: Ctx, s: Extract<TStructure, { kind: 'loop' }>): MStructure {
 function frames(c: Ctx, s: Extract<TStructure, { kind: 'frames' }>): MStructure {
   const id = (k: string) => bid(s.id, k)
   const first = new Map(s.objects.map((o) => [o.id, o.cells.length ? id(o.cells[0].id) : id(`${o.id}-empty`)]))
+  const boxes = new Set(s.calls.flatMap((call) => call.vars.map((x) => x.id)))
   const calls = s.calls.map((call, level) => {
     const put = (x: (typeof call.vars)[number], group: string) => {
-      const to = x.ref ? first.get(x.ref) : undefined
+      // A reference leads to an object, or to a box of another call (a pointer to a local).
+      const to = x.ref ? (first.get(x.ref) ?? (boxes.has(x.ref) ? id(x.ref) : undefined)) : undefined
       c.blocks[id(x.id)] = {
         id: id(x.id),
         of: s.id,

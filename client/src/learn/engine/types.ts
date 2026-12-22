@@ -309,7 +309,7 @@ export interface FrameVar {
   id: string
   name: string
   v: Scalar
-  /** The object this box refers to (its value is then an arrow). */
+  /** The object, or the box of another call, that this box refers to (its value is then an arrow). */
   ref?: string
   role?: Role
 }

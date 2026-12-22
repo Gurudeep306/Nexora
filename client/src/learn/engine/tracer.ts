@@ -847,6 +847,11 @@ export class TCalls {
     this.box(name, up)!.ref = object
     return this
   }
+  /** Make a variable refer to a box of a call further down (a pointer or reference to a local). */
+  refTo(name: string, target: string, down = 1) {
+    const box = this.box(target, down)
+    return box ? this.ref(name, box.id) : this
+  }
   /** What the running call hands back is a reference to an object. */
   givesRef(object: string) {
     this.gives(null)
