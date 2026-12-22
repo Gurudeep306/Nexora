@@ -7,6 +7,7 @@
   rightShare). Each dot strip puts you (dot) against the members' median
   (tick) when 30 or more members answered that subject.
 */
+import { PageLoading } from '@/components/page/Loading'
 import { indiaToday } from '@/gate/examSchedule'
 import { useMemo, useState, type ReactNode } from 'react'
 import { Link, useSearchParams } from 'react-router-dom'
@@ -172,7 +173,7 @@ export default function GateReportInk() {
   if (!s)
     return (
       <GateFrame {...header}>
-        <p className="rpi-quiet">Loading your report…</p>
+        <PageLoading label="Loading your report" />
       </GateFrame>
     )
   if (!answered)
