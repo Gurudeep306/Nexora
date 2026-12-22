@@ -127,7 +127,7 @@ export const pre2dQuery: Algorithm = {
   legend: { active: 'big box (add)', compare: 'boxes cut off (subtract)', best: 'corner added back', found: 'the rectangle' },
   inputs: [
     { name: 'M', label: 'Matrix (rows separated by ;)', type: 'string', default: '3 0 1 4 2; 5 6 3 2 1; 1 2 0 1 5; 4 1 0 1 7' },
-    { name: 'q', label: 'Rectangles "r1 c1 r2 c2; …"', type: 'string', default: '1 1 2 3; 0 0 1 1; 2 2 3 4' },
+    { name: 'q', label: 'Rectangles "r1 c1 r2 c2; …"', type: 'string', default: '1 1 2 3; 0 0 3 4; 2 0 3 2' },
   ],
   random: () => {
     const R = rint(3, 4)
