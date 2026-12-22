@@ -8,7 +8,7 @@ const pack: LangPack = {
     'pl-if-gate': prog`
 if marks >= 40:   # @start,ask
     print("pass")   # @yes,!no
-else:
+else:   # @!yes
     print("fail")   # @no,!yes
 print("done")   # @after
 `,
@@ -21,16 +21,16 @@ elif marks >= 60:   # @t2,!y0,!y1
     print("C")   # @y2,!y0,!y1
 elif marks >= 40:   # @t3,!y0,!y1,!y2
     print("D")   # @y3,!y0,!y1,!y2
-else:
+else:   # @!y0,!y1,!y2,!y3
     print("F")   # @y4,!y0,!y1,!y2,!y3
 `,
     'pl-if-nested': prog`
 if ticket == 1:   # @start,q1
     if age >= 18:   # @q2,!buy
         print("come in")   # @in,!young,!buy
-    else:
+    else:   # @!in,!buy
         print("too young")   # @young,!in,!buy
-else:
+else:   # @!in,!young
     print("buy a ticket")   # @buy,!in,!young
 `,
     'pl-if-jump': prog`

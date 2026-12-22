@@ -199,7 +199,7 @@ export const shortCircuit: Algorithm = {
         T.role(r, 'dim')
         t.step('skip', 'Settled. The right side never runs: no dividing by 0.', { x })
         settle(and, false)
-        t.step('done', `The whole condition is ${w.bool(false)}, and the program carries on.`, { x, big: w.bool(false) })
+        t.step('off', `The whole condition is ${w.bool(false)}, and the program carries on.`, { x, big: w.bool(false) })
         return
       }
       T.role(l, 'done')

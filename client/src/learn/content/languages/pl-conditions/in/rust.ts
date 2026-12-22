@@ -20,8 +20,8 @@ let leap = (y % 4 == 0          // @start,d4,skip100
     || y % 400 == 0;            // @d400,done,!skip400
 `,
     'pl-cond-short': prog`
-let big = x != 0                // @start,left,skip,done
-    && 10 / x >= 2;             // @right,!skip
+let big = x != 0                // @start,left,skip,off,done
+    && 10 / x >= 2;             // @right,!skip,!off
 `,
     'pl-cond-demorgan': prog`
 let left1 = !(a && b);          // @start1,row1

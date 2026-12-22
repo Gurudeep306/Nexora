@@ -8,7 +8,7 @@ const pack: LangPack = {
     'pl-if-gate': prog`
 if (marks >= 40) {   // @start,ask
   std::cout << "pass\n";   // @yes,!no
-} else {
+} else {   // @!yes
   std::cout << "fail\n";   // @no,!yes
 }
 std::cout << "done\n";   // @after
@@ -22,7 +22,7 @@ if (marks >= 90) {   // @start,t0
   std::cout << "C\n";   // @y2,!y0,!y1
 } else if (marks >= 40) {   // @t3,!y0,!y1,!y2
   std::cout << "D\n";   // @y3,!y0,!y1,!y2
-} else {
+} else {   // @!y0,!y1,!y2,!y3
   std::cout << "F\n";   // @y4,!y0,!y1,!y2,!y3
 }
 `,
@@ -30,10 +30,10 @@ if (marks >= 90) {   // @start,t0
 if (ticket == 1) {   // @start,q1
   if (age >= 18) {   // @q2,!buy
     std::cout << "come in\n";   // @in,!young,!buy
-  } else {
+  } else {   // @!in,!buy
     std::cout << "too young\n";   // @young,!in,!buy
   }
-} else {
+} else {   // @!in,!young
   std::cout << "buy a ticket\n";   // @buy,!in,!young
 }
 `,

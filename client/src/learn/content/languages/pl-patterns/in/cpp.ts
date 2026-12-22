@@ -23,11 +23,11 @@ for (int r = 1; r <= n; r++) {   // @start,row
 `,
     'pl-pat-pyramid': prog`
 for (int r = 1; r <= n; r++) {   // @start,row
-  int gap = n - r;
-  for (int c = 1; c <= gap; c++) {
+  int sp = n - r;
+  for (int c = 1; c <= sp; c++) {
     std::cout << " ";   // @space
   }
-  for (int c = 1; c < 2 * r; c++) {
+  for (int c = 1; c < 2*r; c++) {
     std::cout << "*";   // @star
   }
   std::cout << "\n";   // @line,done

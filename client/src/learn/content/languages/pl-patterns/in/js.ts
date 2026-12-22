@@ -23,11 +23,11 @@ for (let r = 1; r <= n; r++) {   // @start,row
 `,
     'pl-pat-pyramid': prog`
 for (let r = 1; r <= n; r++) {   // @start,row
-  const gap = n - r;
-  for (let c = 1; c <= gap; c++) {
+  const sp = n - r;
+  for (let c = 1; c <= sp; c++) {
     process.stdout.write(" ");   // @space
   }
-  for (let c = 1; c < 2 * r; c++) {
+  for (let c = 1; c < 2*r; c++) {
     process.stdout.write("*");   // @star
   }
   console.log();   // @line,done

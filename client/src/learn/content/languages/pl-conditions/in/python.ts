@@ -19,8 +19,8 @@ leap = ((y % 4 == 0             # @start,d4,skip100
         or y % 400 == 0)        # @d400,done,!skip400
 `,
     'pl-cond-short': prog`
-big = (x != 0                   # @start,left,skip,done
-       and 10 / x >= 2)         # @right,!skip
+big = (x != 0                   # @start,left,skip,off,done
+       and 10 / x >= 2)         # @right,!skip,!off
 `,
     'pl-cond-demorgan': prog`
 left1 = not (a and b)           # @start1,row1

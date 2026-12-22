@@ -8,7 +8,7 @@ const pack: LangPack = {
     'pl-if-gate': prog`
 if marks >= 40 { // @start,ask
   println!("pass"); // @yes,!no
-} else {
+} else { // @!yes
   println!("fail"); // @no,!yes
 }
 println!("done"); // @after
@@ -22,7 +22,7 @@ if marks >= 90 { // @start,t0
   println!("C"); // @y2,!y0,!y1
 } else if marks >= 40 { // @t3,!y0,!y1,!y2
   println!("D"); // @y3,!y0,!y1,!y2
-} else {
+} else { // @!y0,!y1,!y2,!y3
   println!("F"); // @y4,!y0,!y1,!y2,!y3
 }
 `,
@@ -30,10 +30,10 @@ if marks >= 90 { // @start,t0
 if ticket == 1 { // @start,q1
   if age >= 18 { // @q2,!buy
     println!("come in"); // @in,!young,!buy
-  } else {
+  } else { // @!in,!buy
     println!("too young"); // @young,!in,!buy
   }
-} else {
+} else { // @!in,!young
   println!("buy a ticket"); // @buy,!in,!young
 }
 `,

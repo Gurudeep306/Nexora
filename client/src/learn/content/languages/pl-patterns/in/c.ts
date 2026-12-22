@@ -23,11 +23,11 @@ for (int r = 1; r <= n; r++) {   // @start,row
 `,
     'pl-pat-pyramid': prog`
 for (int r = 1; r <= n; r++) {   // @start,row
-  int gap = n - r;
-  for (int c = 1; c <= gap; c++) {
+  int sp = n - r;
+  for (int c = 1; c <= sp; c++) {
     printf(" ");   // @space
   }
-  for (int c = 1; c < 2 * r; c++) {
+  for (int c = 1; c < 2*r; c++) {
     printf("*");   // @star
   }
   printf("\n");   // @line,done
