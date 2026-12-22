@@ -1667,6 +1667,7 @@
           "reason": "Correct: a 35-state remainder DFA accepts it."
         }
       ],
+      "shortcut": "Any condition on the **remainder** of a number is regular: keep the remainder, here mod 35. A machine with 35 states exists, so D, without building it.\n\n- **Works when:** the condition uses only remainders by fixed numbers. Joining several with and, or, not keeps it regular.\n- **Fails when:** two counts are compared without a remainder. “As many 0s as 1s” has no limit to remember and is not regular.",
       "verification": "$32 = 100000_2$: $32 \\bmod 5 = 2$, $32 \\bmod 7 = 4$ ✓."
     },
     "cse-2006-cs-31": {
@@ -1891,6 +1892,7 @@
           "reason": "Correct: 9 pairwise-distinguishable states."
         }
       ],
+      "shortcut": "Blocks 3 and 5: the largest length you cannot make is $3 \\cdot 5 - 3 - 5 = 7$. Add 2: **9** states, for the lengths 0 to 8, with 8 looping.\n\n- **Works when:** the blocks have no common factor.\n- **Fails when:** they have one. For 4 and 6 the formula gives $24 - 10 + 2 = 16$, but the answer is 5.",
       "pitfalls": [
         "Building the product $3\\times5 = 15$ cyclic DFA — that recognises a different language; here the lengths become eventually all accepted."
       ],

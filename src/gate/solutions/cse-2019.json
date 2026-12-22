@@ -2887,6 +2887,7 @@
         "number": 120,
         "matchesKey": true
       },
+      "shortcut": "One state for each bijection you can reach. Every bijection is itself a symbol, so all $5! = 120$ are reached. Each is brought back to $id$ only by its own inverse, so no two are the same state.\n\n- **Works when:** every symbol can be undone, so there is no dead state.\n- **Fails when:** $\\Sigma$ holds **all functions**. One that is not a bijection can never be undone, and all of those share one dead state: 121.",
       "pitfalls": [
         "Adding a dead state — it would never be reached, because any product can be brought back to $id$."
       ],

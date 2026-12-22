@@ -2785,6 +2785,7 @@
           "reason": "Every transition matches the suffix-tracking DFA."
         }
       ],
+      "shortcut": "The options differ only in the arrows out of the accepting state, so go one symbol past `011`. `0111` must be rejected: A and B accept it. C goes back to the third state, so it accepts `01111`. D is left.\n\n- **Works when:** the figures share their first part. Test only the arrows that differ.\n- **Fails when:** you try only `0110`. A, C and D all handle it correctly, so it removes just B.",
       "pitfalls": [
         "Confusing \"ends with 011\" with \"contains 011\" (option B)."
       ],
