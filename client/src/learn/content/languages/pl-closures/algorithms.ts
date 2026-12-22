@@ -65,26 +65,27 @@ export const value: Algorithm = {
 export const lambda: Algorithm = {
   id: 'pl-fn-lambda',
   title: 'A small test',
-  legend: { active: 'asked now', found: 'yes', removed: 'no' },
+  legend: { active: 'yes', removed: 'no' },
   inputs: [{ name: 'xs', label: 'the numbers', type: 'array', default: '3, 8, 5, 2', hint: 'One to five numbers' }],
   random: () => ({ xs: rarr(rint(3, 5), 1, 20).join(', ') }),
   code: {},
   run: (inp, lang = 'python') => {
     const xs = nums(inp.xs, [3, 8, 5, 2], 5)
     return trace((t) => {
-      const A = t.array('xs', xs, { label: 'xs' })
+      const G = t.grid('xs', [[...xs], xs.map(() => '')], { rowLabels: ['xs', 'odd?'] })
       const C = t.array('count', [0], { label: 'count', index: false })
       t.step('start', lang === 'c' ? 'count_if gets the numbers and a function: is_odd.' : 'It gets the numbers and a small function without a name.')
       let n = 0
       xs.forEach((x, i) => {
-        A.clear()
+        G.clear()
         const yes = Math.abs(x) % 2 === 1
         if (i === xs.length - 1) t.ask({ q: `${x} is next. What is count then?`, answer: String(yes ? n + 1 : n), wrong: [String(yes ? n : n + 1), String(n + 2)] })
-        A.role(i, yes ? 'active' : 'removed')
+        G.set(1, i, yes ? 'yes' : 'no')
+        G.role(1, i, yes ? 'active' : 'removed')
         if (yes) C.set(0, ++n)
         t.step('test', yes ? `Is ${x} odd? Yes. count is ${n}.` : `Is ${x} odd? No. count stays ${n}.`)
       })
-      A.clear()
+      G.clear()
       t.print(String(n))
       t.step('done', `${n} of ${xs.length}. Another question needs only another small function.`)
     })
@@ -180,35 +181,31 @@ export const pipeline: Algorithm = {
   run: (inp) => {
     const xs = nums(inp.xs, [1, 2, 3, 4], 5)
     return trace((t) => {
-      const A = t.array('xs', xs, { label: 'xs' })
+      // One column for each number, so it can be followed from step to step.
+      const G = t.grid('steps', [[...xs], xs.map(() => ''), xs.map(() => '')], { rowLabels: ['xs', 'filter', 'map'] })
       t.step('start', 'Wanted: the even numbers, squared and added up.')
-      const K = t.array('kept', [], { label: 'filter: only even' })
       const kept: number[] = []
       xs.forEach((x, i) => {
-        A.clear()
-        K.clear()
-        const yes = x % 2 === 0
-        A.role(i, yes ? null : 'removed')
-        if (yes) {
-          kept.push(x)
-          K.push(x)
-          K.role(kept.length - 1, 'active')
-        }
-        t.step('filter', yes ? `${x} is even: it goes on.` : `${x} is odd: it stays behind.`)
+        G.clear()
+        if (x % 2 === 0) {
+          kept.push(i)
+          G.set(1, i, x)
+          G.role(1, i, 'active')
+        } else G.role(0, i, 'removed')
+        t.step('filter', x % 2 === 0 ? `${x} is even: it goes on.` : `${x} is odd: it stays behind.`)
       })
-      A.clear()
-      K.clear()
-      t.ask({ q: 'Which numbers go on from here?', answer: kept.join(', ') || 'none', wrong: [xs.join(', '), xs.filter((x) => x % 2 !== 0).join(', ') || 'none'] })
-      const Q = t.array('squares', [], { label: 'map: squared' })
+      G.clear()
+      t.ask({ q: 'Which numbers go on from here?', answer: kept.map((i) => xs[i]).join(', ') || 'none', wrong: [xs.join(', '), xs.filter((x) => x % 2 !== 0).join(', ') || 'none'] })
       const squares: number[] = []
-      kept.forEach((x) => {
-        Q.clear()
+      kept.forEach((i) => {
+        G.clear()
+        const x = xs[i]
         squares.push(x * x)
-        Q.push(x * x)
-        Q.role(squares.length - 1, 'active')
+        G.set(2, i, x * x)
+        G.role(2, i, 'active')
         t.step('map', `${x} becomes ${x * x}. One in, one out.`)
       })
-      Q.clear()
+      G.clear()
       const T = t.array('total', [0], { label: 'reduce: the sum', index: false })
       let sum = 0
       if (!squares.length) t.step('reduce', 'Nothing got through, so the start value stays: 0.')
