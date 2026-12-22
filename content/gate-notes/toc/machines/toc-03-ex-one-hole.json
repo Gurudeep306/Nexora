@@ -1,7 +1,7 @@
 {
  "kind": "change",
  "title": "Cut a hole",
- "hint": "Remove `a` and compare the two machines.",
+ "hint": "Remove the string a and compare the two machines.",
  "how": "remove",
  "w": "a",
  "machines": [
