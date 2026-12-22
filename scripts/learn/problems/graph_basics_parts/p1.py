@@ -377,6 +377,7 @@ def sol_ladder(s):
 
 
 def gen_ladder(L, n, alpha):
+    n = min(n, len(alpha) ** L // 2)
     words = set()
     while len(words) < n:
         words.add(''.join(random.choice(alpha) for _ in range(L)))
