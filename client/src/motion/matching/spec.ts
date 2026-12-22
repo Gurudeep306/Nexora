@@ -22,7 +22,8 @@ export type Match =
   | { figure: 'mirror'; tries: Record<Mirror, string[]> }
   | { figure: 'lengths'; set: LengthSet; step: number }
   | { figure: 'pump'; languages: PumpId[] }
-  | { figure: 'tree'; repeat: number }
+  /** `letters` are p, a, c, b, q of S → pRq and R → aRb | c. */
+  | { figure: 'tree'; repeat: number; letters?: string }
   | { figure: 'closure'; ops: Closure[] }
   /** aⁿbⁿ in step with "an even number of a’s". */
   | { figure: 'step'; tries: string[] }
@@ -71,7 +72,7 @@ export function matchProblems(v: unknown): string[] {
   const out: string[] = []
   const fields = FIELDS[s.figure]
   if (!fields) return [`figure must be one of ${Object.keys(FIELDS).join(' | ')}`]
-  for (const k of Object.keys(s)) if (!['kind', 'title', 'hint', 'figure', ...fields].includes(k)) out.push(`unknown field "${k}"`)
+  for (const k of Object.keys(s)) if (!['kind', 'title', 'hint', 'figure', ...(s.figure === 'tree' ? ['letters'] : []), ...fields].includes(k)) out.push(`unknown field "${k}"`)
   for (const k of fields) if (!(k in s)) out.push(`${k} is required`)
   if (!str(s.title, 80)) out.push('title is required (at most 80 characters)')
   if (s.hint !== undefined && !str(s.hint, 160)) out.push('hint must be at most 160 characters')
@@ -108,6 +109,7 @@ export function matchProblems(v: unknown): string[] {
       break
     case 'tree':
       if (!whole(s.repeat, 0, MAX_REPEAT)) out.push(`repeat must be 0 to ${MAX_REPEAT}`)
+      if (s.letters !== undefined && (typeof s.letters !== 'string' || [...s.letters].length !== 5)) out.push('letters must be 5 symbols: p, a, c, b, q')
       break
     case 'closure':
       if (!Array.isArray(s.ops) || !s.ops.length || s.ops.some((o) => !['union', 'concat', 'star', 'meet', 'complement'].includes(o))) out.push('ops must list union | concat | star | meet | complement')

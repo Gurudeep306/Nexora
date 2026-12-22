@@ -159,7 +159,7 @@ export function brokenStep(set: LengthSet, step: number, from = 0, max = 200): n
 
 /* ── The pumping game ───────────────────────────────────────────────────── */
 
-export type PumpId = 'ab' | 'abc' | 'cross' | 'copy'
+export type PumpId = 'ab' | 'abc' | 'cross' | 'copy' | 'atmost' | 'ratio' | 'climb' | 'square'
 
 export interface PumpLanguage {
   id: PumpId
@@ -178,6 +178,10 @@ export const PUMP: Record<PumpId, PumpLanguage> = {
   ab: { id: 'ab', name: 'aⁿbⁿ', p: 4, word: run('a', 4) + run('b', 4), contextFree: true, has: (w) => { const e = shape(w, /^(a*)(b*)$/); return !!e && e[0] === e[1] } },
   abc: { id: 'abc', name: 'aⁿbⁿcⁿ', p: 4, word: run('a', 4) + run('b', 4) + run('c', 4), contextFree: false, has: (w) => { const e = shape(w, /^(a*)(b*)(c*)$/); return !!e && e[0] === e[1] && e[1] === e[2] } },
   cross: { id: 'cross', name: 'aⁱbʲcⁱdʲ', p: 3, word: 'aaabbbcccddd', contextFree: false, has: (w) => { const e = shape(w, /^(a*)(b*)(c*)(d*)$/); return !!e && e[0] === e[2] && e[1] === e[3] } },
+  atmost: { id: 'atmost', name: 'aⁿbⁿcᵐ, m ≤ n', p: 4, word: run('a', 4) + run('b', 4) + run('c', 4), contextFree: false, has: (w) => { const e = shape(w, /^(a*)(b*)(c*)$/); return !!e && e[0] === e[1] && e[2] <= e[0] } },
+  ratio: { id: 'ratio', name: 'aⁿb²ⁿcⁿ', p: 3, word: 'aaabbbbbbccc', contextFree: false, has: (w) => { const e = shape(w, /^(a*)(b*)(c*)$/); return !!e && e[1] === 2 * e[0] && e[0] === e[2] } },
+  climb: { id: 'climb', name: 'aⁱbʲcᵏ, i < j < k', p: 3, word: 'aaabbbbccccc', contextFree: false, has: (w) => { const e = shape(w, /^(a*)(b*)(c*)$/); return !!e && e[0] < e[1] && e[1] < e[2] } },
+  square: { id: 'square', name: 'aⁿbᵐ, m = n²', p: 3, word: 'aaabbbbbbbbb', contextFree: false, has: (w) => { const e = shape(w, /^(a*)(b*)$/); return !!e && e[1] === e[0] ** 2 } },
   copy: { id: 'copy', name: 'ww', p: 3, word: 'aaabbbaaabbb', contextFree: false, has: (w) => w.length % 2 === 0 && firstDifference(w) < 0 },
 }
 

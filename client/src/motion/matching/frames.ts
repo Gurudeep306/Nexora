@@ -288,31 +288,31 @@ const where = (word: string, s: Split) => {
 /** Splits worth watching: the window at each block and each border. */
 export function tour(l: PumpLanguage): Split[] {
   if (l.id === 'ab') return [{ at: 0, v: 1, x: 1, y: 1 }, { at: 5, v: 1, x: 1, y: 1 }, { at: 3, v: 1, x: 0, y: 1 }]
-  const size = l.p === 4 ? 4 : 3
-  const block = l.id === 'abc' ? 4 : 3
-  const out: Split[] = []
-  for (let b = 0; b * block + size <= l.word.length; b++) {
-    out.push({ at: b * block + (block - size) / 2, v: 1, x: size - 2, y: 1 })
-    if ((b + 1) * block < l.word.length && out.length < 6) out.push({ at: (b + 1) * block - Math.ceil(size / 2), v: 1, x: size - 2, y: 1 })
-  }
-  return l.id === 'abc' ? out : out.filter((_, i) => i % 2 === 1)
+  const size = l.p
+  const runs = [...l.word.matchAll(/(.)\1*/g)].map((m) => ({ at: m.index, n: m[0].length }))
+  const window = (at: number): Split => ({ at, v: 1, x: size - 2, y: 1 })
+  const out = runs.flatMap((r, b) => [...(runs.length < 4 ? [window(r.at + Math.floor((r.n - size) / 2))] : []), ...(runs[b + 1] ? [window(runs[b + 1].at - Math.ceil(size / 2))] : [])])
+  return out
 }
 
 export function tourFrames(l: PumpLanguage): MatchFrame[] {
   const out: MatchFrame[] = [{ title: `You choose the string, for p = ${l.p}`, text: `The opponent marks a window of at most ${l.p} symbols and names its pieces v, x and y. You then choose how often v and y repeat.`, pic: { cells: cellsOf(l.word) } }]
+  const halves = l.id === 'copy'
   for (const s of tour(l)) {
     const i = killer(l, s)
-    const w = pumped(l.word, s, 2)
+    // Twice shows the growth best; another number only where twice is not enough.
+    const times = l.has(pumped(l.word, s, 2)) ? (i ?? 2) : 2
+    const w = pumped(l.word, s, times)
     out.push({
       title: `Window on ${where(l.word, s)}`,
-      text: i === null ? `Twice gives ${tally(w)}: still equal. Zero times and three times stay equal too.` : `Repeat v and y twice: ${tally(w)}. ${l.id === 'copy' ? 'The two halves are no longer equal.' : 'A block outside the window did not grow with it.'}`,
-      pic: { cells: pumpCells(l.word, s, 2), parts: splitParts(l.word, s, 2) },
+      text: i === null ? `Twice gives ${tally(w)}: still equal. Zero times and three times stay equal too.` : `${times ? `Repeat v and y ${times === 2 ? 'twice' : 'three times'}` : 'Remove v and y'}: ${tally(w)}. ${halves ? 'The two halves are no longer equal.' : l.id === 'square' ? 'The b’s are no longer the square of the a’s.' : 'A block outside the window did not change with it.'}`,
+      pic: { cells: pumpCells(l.word, s, times), parts: splitParts(l.word, s, times) },
     })
   }
   out.push(
     l.contextFree
       ? { title: 'The opponent has a good split', text: 'v sits in one block and y in its partner, so both grow together. You cannot win.', result: 'No contradiction. The language is context-free.', pic: { cells: cellsOf(l.word), parts: splitParts(l.word, tour(l)[2]) }, stamp: { ok: true, text: 'Context-free' } }
-      : { title: 'Every window fails', text: `A window of ${l.p} symbols reaches at most two neighbouring blocks. A block that must match them is always left behind.`, result: 'You win for every split: not context-free.', pic: { cells: cellsOf(l.word) }, stamp: { ok: false, text: 'Not context-free' } },
+      : { title: 'Every window fails', text: l.id === 'square' ? 'One more a would need many more b’s than a window can add.' : `A window of ${l.p} symbols reaches at most two neighbouring blocks. A block that must fit them is always left behind.`, result: 'You win for every split: not context-free.', pic: { cells: cellsOf(l.word) }, stamp: { ok: false, text: 'Not context-free' } },
   )
   return out
 }
@@ -336,22 +336,26 @@ export function splitFrames(l: PumpLanguage, s: Split): MatchFrame[] {
 
 /* ── Why the lemma holds ────────────────────────────────────────────────── */
 
-export function treeFrames(i: number): MatchFrame[] {
-  const yieldOf = (k: number) => ['p', ...Array(k).fill('a'), 'c', ...Array(k).fill('b'), 'q'] as string[]
+/** The letters of S → pRq and R → aRb | c, in the order p, a, c, b, q. */
+export const TREE_LETTERS = 'pacbq'
+
+export function treeFrames(i: number, letters = TREE_LETTERS): MatchFrame[] {
+  const [p, a, c, b, q] = letters
+  const yieldOf = (k: number) => [p, ...Array(k).fill(a), c, ...Array(k).fill(b), q] as string[]
   const once = yieldOf(1)
   const parts = (k: number): Part[] => {
     const w = [1, k, 1, k, 1]
     let at = 0
     return w.flatMap((n, j) => {
       if (!n) return []
-      const p: Part = { from: at, to: at + n - 1, text: j % 2 && k > 1 ? `${NAMES[j]}${['', '', '²', '³', '⁴'][k]}` : NAMES[j], tone: j % 2 ? 'now' : 'quiet' }
+      const part: Part = { from: at, to: at + n - 1, text: j % 2 && k > 1 ? `${NAMES[j]}${['', '', '²', '³', '⁴'][k]}` : NAMES[j], tone: j % 2 ? 'now' : 'quiet' }
       at += n
-      return [p]
+      return [part]
     })
   }
   const word = yieldOf(i).join('')
   return [
-    { title: 'A parse tree of pacbq', text: 'The rules are S → pRq and R → aRb | c. A long string needs a tall tree.', pic: { tree: { yield: once, depth: 2 } } },
+    { title: `A parse tree of ${letters}`, text: `The rules are S → ${p}R${q} and R → ${a}R${b} | ${c}. A long string needs a tall tree.`, pic: { tree: { yield: once, depth: 2 } } },
     { title: 'A tall tree repeats a variable', text: 'A path longer than the number of variables must use one of them twice. Here it is R.', pic: { tree: { yield: once, depth: 2, tone: 'path' } } },
     { title: 'The two R’s cut the string', text: 'Inside the lower R is x. Between the two R’s are v and y. Outside the upper R are u and z.', pic: { tree: { yield: once, depth: 2, tone: 'cut' }, parts: parts(1) } },
     {

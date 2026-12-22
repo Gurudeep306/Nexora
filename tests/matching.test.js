@@ -119,7 +119,7 @@ test('the pumping game: no split of a non-context-free string survives, and aⁿ
     }
     // Every window shown on the tour is legal, and repeating twice does what its sentence says.
     for (const s of tour(l)) assert.ok(all.some((t) => JSON.stringify(t) === JSON.stringify(s)), `${l.id} ${JSON.stringify(s)}`);
-    if (!l.contextFree) for (const s of tour(l)) assert.equal(l.has(pumped(l.word, s, 2)), false, `${l.id}: twice must already fail`);
+    if (!l.contextFree) for (const s of tour(l)) assert.notEqual(killer(l, s), null, l.id);
     assert.equal(last(tourFrames(l)).stamp.ok, l.contextFree);
   }
 });
@@ -127,6 +127,7 @@ test('the pumping game: no split of a non-context-free string survives, and aⁿ
 test('the pasted tree spells u vⁱ x yⁱ z', async () => {
   const { treeFrames } = await load('frames.ts');
   for (let i = 0; i <= 4; i++) assert.equal(last(treeFrames(i)).pic.tree.yield.join(''), `p${'a'.repeat(i)}c${'b'.repeat(i)}q`);
+  for (let i = 0; i <= 4; i++) assert.equal(last(treeFrames(i, '[(x)]')).pic.tree.yield.join(''), `[${'('.repeat(i)}x${')'.repeat(i)}]`);
 });
 
 test('a PDA and a DFA in step decide the intersection and the difference', async () => {
@@ -279,7 +280,7 @@ async function runs() {
     add(`tour ${l.id}`, f.tourFrames(l));
     for (const s of allSplits(l)) add(`split ${l.id} ${JSON.stringify(s)}`, f.splitFrames(l, s));
   }
-  for (let i = 0; i <= 4; i++) add(`tree ${i}`, f.treeFrames(i));
+  for (let i = 0; i <= 4; i++) for (const letters of ['pacbq', '[(x)]']) add(`tree ${letters} ${i}`, f.treeFrames(i, letters));
   for (const o of ['union', 'concat', 'star', 'meet', 'complement']) add(`closure ${o}`, f.closureFrames(o));
   for (const s of CURVE_SETS) for (let di = 0; di <= 4; di++) for (let dj = 0; dj <= 4; dj++) if (di + dj) add(`curve ${s} ${di} ${dj}`, f.curveFrames(s, [di, dj]));
   for (const w of ['', 'a', 'd', 'abbccdd', 'aabcd', 'bbccccd', 'abcdd', 'ba', 'aaabbbcccddd', 'bbbbbbbbbbbb', 'aaaaaaaaaaaa']) add(`loose ${w}`, f.looseFrames(w));

@@ -276,7 +276,7 @@ function Pump({ spec }: { spec: Of<'pump'> }) {
 
 function Tree({ spec }: { spec: Of<'tree'> }) {
   const [i, setI] = useState(spec.repeat)
-  const frames = useMemo(() => treeFrames(i), [i])
+  const frames = useMemo(() => treeFrames(i, spec.letters), [i, spec.letters])
   return (
     <>
       <div className="am-vary">
