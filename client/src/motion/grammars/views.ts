@@ -12,11 +12,11 @@ import {
 import { frontier, monoW, placeTree, planOf, rowOf, sansW, treePieces, type GrammarFrame, type Line, type Piece, type RuleRow, type Scene, type Tone } from './scene.ts'
 
 const NUM = ['no', 'one', 'two', 'three', 'four', 'five', 'six', 'seven', 'eight', 'nine']
-const num = (n: number) => NUM[n] ?? String(n)
+export const num = (n: number) => NUM[n] ?? String(n)
 export const plural = (n: number, one: string, many = `${one}s`) => `${n} ${n === 1 ? one : many}`
-const cap = (s: string) => s[0].toUpperCase() + s.slice(1)
-const listed = (xs: string[]) => (xs.length < 2 ? xs.join('') : `${xs.slice(0, -1).join(', ')} and ${xs[xs.length - 1]}`)
-const show = (w: string[]) => w.join('') || EPS
+export const cap = (s: string) => s[0].toUpperCase() + s.slice(1)
+export const listed = (xs: string[]) => (xs.length < 2 ? xs.join('') : `${xs.slice(0, -1).join(', ')} and ${xs[xs.length - 1]}`)
+export const show = (w: string[]) => w.join('') || EPS
 
 /** The rules in rows, one alternative marked. */
 export function ruleRows(g: Grammar, hot?: Rule | null, tone: Tone = 'hot'): RuleRow[] {

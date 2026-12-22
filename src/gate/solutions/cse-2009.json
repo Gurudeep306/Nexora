@@ -660,7 +660,8 @@
           "reason": "Even-length palindromes are never produced — all derived lengths are odd."
         }
       ],
-      "verification": "Derivation of $abbba$: $S \\Rightarrow aSa \\Rightarrow abSba \\Rightarrow abbba$."
+      "verification": "Derivation of $abbba$: $S \\Rightarrow aSa \\Rightarrow abSba \\Rightarrow abbba$.",
+      "shortcut": "Look only at the length. Every round adds two symbols, and the end `a` or `b` adds one. So the length is always odd, and it is a palindrome. Mark B.\n\n- **Works when:** every repeating rule adds an even number and every ending rule an odd number.\n- **Fails when:** `S → ε` is also there. Then `aa` appears, and the answer becomes A, all palindromes."
     },
     "cse-2009-cs-13": {
       "approach": "Bellman–Ford relaxes edges reachable from the source; its extra V-th pass detects only negative cycles that the source can reach.",

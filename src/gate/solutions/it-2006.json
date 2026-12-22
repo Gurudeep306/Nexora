@@ -322,7 +322,8 @@
           "reason": "Odd palindrome with centre a: $bab\\,a\\,a\\,a\\,bab$ reads the same both ways."
         }
       ],
-      "verification": "Derivation of babaaabab: $bSb\\to baSab\\to babSbab\\to babaSabab\\to babaaabab$."
+      "verification": "Derivation of babaaabab: $bSb\\to baSab\\to babSbab\\to babaSabab\\to babaaabab$.",
+      "shortcut": "The rules write equal ends and allow every centre: `a`, `b` or nothing. So the grammar makes all palindromes. Read each option backwards: only `baba` changes. Mark B.\n\n- **Works when:** every letter has its rule `xSx`, and both kinds of centre are there.\n- **Fails when:** `S → ε` is missing. Then even palindromes such as `abba` are not generated either."
     },
     "it-2006-cs-5": {
       "approach": "Read the NFA left to right: any prefix (self-loop), then a, then any one symbol, then b at the end.",
@@ -1823,7 +1824,8 @@
           "reason": "Too big: $aab$ has more $a$s than $b$s and cannot be derived."
         }
       ],
-      "verification": "$\\varepsilon$, $ab$, $abb$, $aabb$ derivable; $a$, $aab$ not."
+      "verification": "$\\varepsilon$, $ab$, $abb$, $aabb$ derivable; $a$, $aab$ not.",
+      "shortcut": "Test two strings. `abb` is made, so C is out. `aab` is not made, because every a brings its own b. A and D contain `aab`, so they are out. Mark B.\n\n- **Works when:** each option is wrong on a short string with one a more or one b more.\n- **Fails when:** you test `b`. The grammar does not make it, yet the accepted option B contains it. See the note above."
     },
     "it-2006-cs-35": {
       "approach": "Concept tested: **essential prime implicants on a printed map** (rows $RS$, columns $PQ$). List the PIs, find the 1-cells covered by one PI only, and match against the options.",

@@ -2763,7 +2763,8 @@
       "pitfalls": [
         "Calling it ambiguous because the operators are 'not associative' — associativity here only means $a-(b-c) \\ne (a-b)-c$; the grammar fixes left grouping."
       ],
-      "verification": "$id - id / id$ has the single tree $E - T$ with $T = id / id$."
+      "verification": "$id - id / id$ has the single tree $E - T$ with $T = id / id$.",
+      "shortcut": "Two checks. Each operator has its own variable, and each rule repeats on one side only: so one tree. `/` is written by T, one level below E, so `/` is done before −.\n\n- **Works when:** both checks pass.\n- **Fails when:** one rule repeats on both sides. `E → E - E | T` keeps the levels but gives `id - id - id` two trees."
     },
     "cse-1991-b-10-b": {
       "approach": "List where parentheses are actually needed: a subtraction as the right operand of − or as either operand of /, and a division as the right operand of /. Give each operand position a nonterminal that admits exactly those parenthesised forms.",

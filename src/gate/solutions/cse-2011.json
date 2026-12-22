@@ -2003,7 +2003,8 @@
       "pitfalls": [
         "Mixing up which operator is right associative."
       ],
-      "verification": "Fully parenthesised string of tree (B) reproduces the input order 7↓3↑4↑3↓2."
+      "verification": "Fully parenthesised string of tree (B) reproduces the input order 7↓3↑4↑3↓2.",
+      "shortcut": "Find the root first. The weakest operator is ↓ and it groups from the left, so the last ↓ is the root, with 2 on its right: B or D. Then ↑ groups from the right, so `4 ↑ 3` is lowest. Mark B.\n\n- **Works when:** you know the precedence and the side of the weakest operator.\n- **Fails when:** the weakest operator groups from the right. Then the first ↓ is the root."
     },
     "cse-2011-cs-28": {
       "approach": "Count cycles of the program-driven loop (init + 500 iterations) and divide by the DMA cost (20 + 2 cycles/byte).",

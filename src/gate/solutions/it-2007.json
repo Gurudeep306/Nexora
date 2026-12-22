@@ -536,7 +536,8 @@
           "reason": "An empty language makes no sense for a disambiguated version."
         }
       ],
-      "verification": "E → E+E | E*E | id and its precedence-layered version both generate all expressions over +, *, id."
+      "verification": "E → E+E | E*E | id and its precedence-layered version both generate all expressions over +, *, id.",
+      "shortcut": "“Disambiguated” changes the trees and keeps the strings. So L(D) = L(G). Mark C.\n\n- **Works when:** the fixed grammar is still a grammar for the same language.\n- **Fails when:** someone only deletes a rule. `E → E + T | T`, `T → id` has one tree for each string, but it has lost every `*`."
     },
     "it-2007-cs-10": {
       "approach": "Look for an interleaving of the non-atomic test-and-set; for deadlock check whether anyone can ever wait.",
@@ -3630,7 +3631,8 @@
       "pitfalls": [
         "The scan's 'B → yBB' is a misprint of B → xBB. Taken literally, xxyyxy is not derivable."
       ],
-      "verification": "Gave explicit leftmost derivations for (ii), (iii) and (iv) and checked the counts of every string."
+      "verification": "Gave explicit leftmost derivations for (ii), (iii) and (iv) and checked the counts of every string.",
+      "shortcut": "Read the grammar as “equal numbers of x and y”. (i), (v) and (vi) have unequal counts. (ii), (iii) and (iv) are left. Mark C.\n\n- **Works when:** the rules are A = one x more, B = one y more, so `B → xBB`.\n- **Fails when:** you take the printed `B → yBB`. Then `xxyyxy` has equal counts and is still not generated."
     },
     "it-2007-cs-49": {
       "approach": "Each grammar is regular if its language is regular. Both languages are 'some WHILE ( e ) prefixes followed by OTHER', where e comes from a regular set, so both are regular.",

@@ -6026,7 +6026,7 @@
           "reason": "Holds only when $n_b = 1$; $w = c$ gives $1 \\ne 0$."
         }
       ],
-      "shortcut": "Try the shortest words $c$ and $acbc$: both have $n_c = n_b + 1$ and $n_a = n_b$, which kills (A) and (D) at once; (C) is the S-count invariant and (B) follows from it.",
+      "shortcut": "Let S stand for its shortest string, `c`, and check #c − #b in each rule: `ac` gives 1, `acbc` gives 1, `c` gives 1. So C is always true. `c` itself kills A and D. `S → aSbS` writes an a with every b, so #a ≥ #b = #c − 1: B is true.\n\n- **Works when:** all rules give the same value.\n- **Fails when:** they differ. #a − #b is 1 for `ac` and 0 for `acbc`, so only $\\ge$ holds.",
       "pitfalls": [
         "Assuming every word has an $a$ — $w = c$ uses no $a$-rule.",
         "Reading (B) as $n_a > n_c$; the \"$-2$\" makes it always true."

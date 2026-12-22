@@ -10,7 +10,8 @@ import { asLesson } from '../automata/frames.ts'
 import { FillTable } from './FillTable.tsx'
 import { GrammarStage } from './GrammarStage.tsx'
 import { Write } from './Write.tsx'
-import { symbols } from './grammar.ts'
+import { parseGrammar, ruleText, symbols } from './grammar.ts'
+import { nestRules } from './more.ts'
 import type { GrammarFrame } from './scene.ts'
 import { framesOf, frameProblems, grammarOf, inputOf, lettersOf, LIMITS, maxWord, type GrammarInput, type GrammarSpec } from './spec.ts'
 import { firstAmbiguous } from './views.ts'
@@ -21,7 +22,7 @@ export function GrammarFigure({ spec }: { spec: GrammarSpec }) {
   return <Shown spec={spec} />
 }
 
-const TAKES_WORD = ['derive', 'search', 'plane', 'charge', 'two-trees', 'blocks', 'cyk']
+const TAKES_WORD = ['derive', 'search', 'plane', 'charge', 'two-trees', 'blocks', 'cyk', 'order']
 
 function Shown({ spec }: { spec: GrammarSpec }) {
   const [input, setInput] = useState<GrammarInput>(() => inputOf(spec))
@@ -70,7 +71,29 @@ function Shown({ spec }: { spec: GrammarSpec }) {
           ))}
         </div>
       )}
-      {spec.view === 'simplify' && <Grammars spec={spec} rules={input.rules!} onRules={(rules) => set({ rules })} />}
+      {(spec.view === 'order' || spec.view === 'nests') && (
+        <div className="am-seg" role="group" aria-label={spec.view === 'order' ? 'Grammar' : 'Relation'} style={{ justifySelf: 'start' }}>
+          {spec.grammars!.map((g) => (
+            <button key={g.name} type="button" aria-pressed={g.rules.join() === input.rules!.join()} onClick={() => set({ rules: g.rules })}>
+              {g.name}
+            </button>
+          ))}
+        </div>
+      )}
+      {spec.view === 'nests' && (
+        <div className="am-vary">
+          {nestRules(parseGrammar(input.rules!)).map((r, k) => (
+            <Stepper key={ruleText(r)} label={ruleText(r)} mono value={input.counts[k]} min={0} max={LIMITS.uses} onChange={(v) => setCount(k, v)} />
+          ))}
+        </div>
+      )}
+      {spec.view === 'height' && (
+        <div className="am-bar">
+          <Stepper label="Height" value={input.n} min={LIMITS.height[0]} max={LIMITS.height[1]} onChange={(n) => set({ n })} />
+          <Choice label="Shape" value={input.flag} options={[[false, 'Fullest'], [true, 'Thinnest']]} onChange={(flag) => set({ flag })} />
+        </div>
+      )}
+      {(spec.view === 'simplify' || spec.view === 'loops') && <Grammars spec={spec} rules={input.rules!} onRules={(rules) => set({ rules })} />}
       <Figure
         lesson={lesson}
         caption={spec.hint ?? ''}
@@ -103,7 +126,7 @@ function Word({ spec, word, onWord }: { spec: GrammarSpec; word: string; onWord:
         e.preventDefault()
         const w = draft.replace(/\s|ε/g, '')
         const s = symbols(w, spec.tokens)
-        if (s.some((c) => !letters.includes(c))) return setError(`Use only ${letters.join(', ')}.`)
+        if (s.some((c) => !letters.includes(c))) return setError(spec.view === 'order' ? `Use only digits and ${letters.filter((c) => !/\d/.test(c)).join(', ')}.` : `Use only ${letters.join(', ')}.`)
         if (s.length > max) return setError(`Use at most ${max} symbols.`)
         if (spec.view === 'cyk' && !s.length) return setError('Type at least one symbol. A grammar in CNF never makes ε.')
         run(w)
@@ -115,7 +138,7 @@ function Word({ spec, word, onWord }: { spec: GrammarSpec; word: string; onWord:
         </button>
       ))}
       <span className="gm-type">
-        <input className="am-input" value={draft} onChange={(e) => setDraft(e.target.value)} placeholder="Your own string" aria-label={`Your own string of ${letters.join(', ')}`} aria-describedby={error ? id : undefined} autoComplete="off" autoCapitalize="off" spellCheck={false} />
+        <input className="am-input" value={draft} onChange={(e) => setDraft(e.target.value)} placeholder="Your own string" aria-label={spec.view === 'order' ? 'Your own expression' : `Your own string of ${letters.join(', ')}`} aria-describedby={error ? id : undefined} autoComplete="off" autoCapitalize="off" spellCheck={false} />
         <button type="submit" className="am-btn">
           Run
         </button>

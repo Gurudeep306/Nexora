@@ -34,6 +34,67 @@ In the figure B looks reachable at first, but only through a rule that dies with
 finish” first. In the other order B would survive.
 :::
 
+::::example{#ex-dead-end view="row" level="easy" title="A variable that never ends" adds="a variable that never ends" depth="quick"}
+Remove the useless rules from `S → aA |⁠ b`, `A → aA`.
+
+:::step{why="Which variables can become a string?"}
+S, over `b`. A always keeps an A.
+:::
+
+:::step{why="Drop every rule with A."}
+`S → aA` and `A → aA` go.
+:::
+
+:::answer
+`S → b`. The language is just {b}.
+:::
+
+:::machine{#mv-dead-end spec="toc-06-ex-dead-end" depth="quick"}
+:::
+::::
+
+::::example{#ex-order view="row" level="medium" title="The order of the two tests" adds="why the order of the two tests matters" depth="quick"}
+`S → AB |⁠ a`, `A → b`, `B → bB`. Which rules are left after both tests?
+
+:::step{why="First: who can become a string?"}
+S and A. B never ends, so `S → AB` goes.
+:::
+
+:::step{why="Then: who can be reached from S?"}
+Only S. Now A is out of reach, so `A → b` goes.
+:::
+
+:::step{why="Try the other order."}
+A is reached by `AB` first and stays. Then `AB` goes, and `A → b` is left over.
+:::
+
+:::answer
+`S → a`. Test for **ending first**, then for **reaching**.
+:::
+
+:::machine{#mv-order spec="toc-06-ex-order" depth="quick"}
+:::
+::::
+
+::::example{#ex-count-useful view="row" level="gate" title="How many variables are useful?" adds="both tests on a larger grammar" depth="quick"}
+`S → AC |⁠ bB`, `A → aA |⁠ b`, `B → bB |⁠ CB`, `C → c |⁠ BA`, `D → AS |⁠ d`. How many of the 5 variables are useful?
+
+:::step{why="Who can become a string?"}
+A by `b`, C by `c`, D by `d`, then S by `AC`. B always keeps a B.
+:::
+
+:::step{why="Drop the rules with B, then start from S."}
+S reaches A and C. Nothing leads to D.
+:::
+
+:::answer
+**3**: S, A and C. B never ends, D is never reached.
+:::
+
+:::machine{#mv-count-useful spec="toc-06-ex-count-useful" depth="quick"}
+:::
+::::
+
 ## Remove ε-rules and unit rules
 
 **Spot it:** “an equivalent grammar with no ε-productions and no unit productions”.
@@ -63,9 +124,98 @@ Remove the ε-rule from `S → XbX`, `X → aX |⁠ ε`.
 :::
 ::::
 
+:::trick{#trick-versions title="Equal neighbours: count plus one" depth="quick"}
+When $m$ equal variables stand **side by side** and can vanish, only how many you keep matters: $m + 1$ versions, not $2^m$.
+
+- **Works when:** nothing stands between them.
+- **Fails when:** something does. `XbX` keeps all 4 versions, because `bX` and `Xb` differ.
+- **Example:** `S → AAb` with A vanishing: `AAb`, `Ab`, `b`. Three versions.
+:::
 :::trap{#trap-start title="When S itself can vanish" depth="quick"}
 A grammar with no ε-rule cannot make ε. If ε is in the language, the new grammar makes everything
 except ε. Say so in the answer.
+:::
+::::example{#ex-start-empty view="row" level="easy" title="The empty string is lost" adds="the start symbol itself vanishes" depth="quick"}
+Remove the ε-rule from `S → aSb |⁠ ε`. Is the language the same?
+
+:::step{why="S can vanish, so write the rule with and without S."}
+`S → aSb |⁠ ab`
+:::
+
+:::step{why="Compare the shortest strings."}
+The old grammar makes ε. The new one cannot.
+:::
+
+:::answer
+Everything stays **except ε**. To keep it, add a new start: `T → S |⁠ ε`.
+:::
+
+:::machine{#mv-start-empty spec="toc-06-ex-start-empty" depth="quick"}
+:::
+::::
+
+::::example{#ex-all-vanish view="row" level="medium" title="All three can vanish" adds="a right side where everything can vanish" depth="quick"}
+`S → ABC`, `A → a |⁠ ε`, `B → b |⁠ ε`, `C → c |⁠ ε`. How many right sides has S after the ε-rules are removed?
+
+:::step{why="Each variable stays or goes."}
+$2 \cdot 2 \cdot 2 = 8$ versions.
+:::
+
+:::step{why="The empty version is not allowed."}
+$8 - 1 = 7$
+:::
+
+:::answer
+**7**: `ABC, AB, AC, BC, A, B, C`. Three of them are unit rules, to be removed next.
+:::
+
+:::machine{#mv-all-vanish spec="toc-06-ex-all-vanish" depth="quick"}
+:::
+::::
+
+::::example{#ex-unit-chain view="row" level="medium" title="A chain of unit rules" adds="unit rules that go in a circle" depth="quick"}
+Remove the unit rules from `S → A |⁠ ab`, `A → B |⁠ a`, `B → A |⁠ bb`.
+
+:::step{why="Whom can S reach by unit rules alone?"}
+S, A and B.
+:::
+
+:::step{why="Give S all their right sides that are not single variables."}
+`ab`, `a`, `bb`
+:::
+
+:::step{why="A and B reach each other."}
+Both get `a` and `bb`.
+:::
+
+:::answer
+`S → ab |⁠ a |⁠ bb`. A and B get `a | bb` and are now out of reach.
+:::
+
+:::machine{#mv-unit-chain spec="toc-06-ex-unit-chain" depth="quick"}
+:::
+::::
+
+::::example{#ex-new-units view="row" level="gate" title="Removing ε makes new unit rules" adds="why ε-rules go before unit rules" depth="quick"}
+`S → AB`, `A → aA |⁠ ε`, `B → bB |⁠ b`. What is left after ε-rules, then unit rules?
+
+:::step{why="A can vanish."}
+`S → AB |⁠ B`, `A → aA |⁠ a`
+:::
+
+:::step{why="`S → B` is a new unit rule."}
+S takes over `bB` and `b`.
+:::
+
+:::answer
+`S → AB |⁠ bB |⁠ b`, `A → aA |⁠ a`, `B → bB |⁠ b`. In the other order the unit rule would come back, so do **ε first**.
+:::
+
+:::machine{#mv-new-units spec="toc-06-ex-new-units" depth="quick"}
+:::
+::::
+
+:::pyq{id="cse-2008-cs-50" view="row" title="Four statements about grammars" tests="trap-start,cnf-def" depth="quick"}
 :::
 :::pyq{id="cse-1996-b-59" view="row" title="S → ABAC, with two that vanish" tests="ex-epsilon,fig-simplify" depth="quick"}
 :::
@@ -101,6 +251,75 @@ $n = 15$: 14 splits and 15 terminals.
 :::
 ::::
 
+:::trick{#trick-odd title="An even number is wrong" depth="quick"}
+$2n - 1$ is always **odd**. Strike out every even option before you calculate.
+
+- **Works when:** the grammar is in CNF and the string is not empty.
+- **Fails when:** the grammar is in another form. With `S → aB`, `B → b` the string `ab` takes 2 steps.
+- **Example:** options 38, 39, 40 and 42 for a string of length 20: only 39 is odd.
+:::
+
+::::example{#ex-five view="row" level="easy" title="Count both kinds of rule" adds="splitting the steps into two kinds" depth="quick"}
+In CNF, how many steps make a string of length 5? How many of them use a rule `A → BC`?
+
+:::step{why="Each terminal needs one step `A → a`."}
+5 steps.
+:::
+
+:::step{why="Each step `A → BC` adds one variable. From 1 variable to 5."}
+4 steps.
+:::
+
+:::answer
+9 steps in all, 4 of them `A → BC`.
+:::
+
+:::machine{#mv-five spec="toc-06-ex-five" depth="quick"}
+:::
+::::
+
+::::example{#ex-nodes view="row" level="medium" title="Count the nodes" adds="nodes of the tree instead of steps" depth="quick"}
+How many nodes has the parse tree of a string of length $n$ in CNF?
+
+:::step{why="One node for each step: a variable that is replaced."}
+$2n - 1$ variable nodes.
+:::
+
+:::step{why="One leaf for each symbol."}
+$n$ leaves.
+:::
+
+:::answer
+$3n - 1$ nodes. For $n = 4$ that is 11.
+:::
+
+:::machine{#mv-nodes spec="toc-06-ex-nodes" depth="quick"}
+:::
+::::
+
+::::example{#ex-three-at-once view="row" level="gate" title="Not CNF, the same idea" adds="the same count for a form that is not CNF" depth="quick"}
+`S → SSS |⁠ a`. How many steps make a string of 9 a's?
+
+:::step{why="Each use of `SSS` turns one S into three."}
+2 more S each time.
+:::
+
+:::step{why="From 1 S to 9."}
+4 steps.
+:::
+
+:::step{why="Then 9 steps `S → a`."}
+$4 + 9 = 13$
+:::
+
+:::answer
+**13** steps. An even length is impossible: the number of S's stays odd.
+:::
+
+:::machine{#mv-three-at-once spec="toc-06-ex-three-at-once" depth="quick"}
+:::
+::::
+
 :::pyq{id="cse-2024-1-cs-49" view="row" title="Ninety symbols, ten variables" tests="fig-cnf-tree,cnf-def" depth="quick"}
 :::
 :::pyq{id="cse-1994-b-42" view="row" title="A string of length l" tests="fig-cnf-tree" depth="quick"}
@@ -110,6 +329,103 @@ $n = 15$: 14 splits and 15 terminals.
 :::practice{id="nx-toc-06-03-q03" view="row" title="23 steps" depth="quick"}
 :::
 :::practice{id="nx-toc-06-03-q04" view="row" title="What must be the same?" depth="quick"}
+:::
+
+## How long a string fits in a tree of height h?
+
+**Spot it:** “the parse tree of a CNF grammar has height $h$”, or “the smallest possible height”.
+
+Every level down to the last can double. The last step cannot: it only turns a variable into a
+terminal.
+
+:::machine{#fig-height spec="toc-06-height" depth="quick"}
+:::
+
+**Rule:** a tree of height $h$, counted in steps down, holds from $h$ to $2^{h-1}$ symbols.
+
+::::example{#ex-height level="gate" title="The smallest height for 20 symbols" depth="quick"}
+A CNF grammar generates a string of length 20. What is the smallest possible height of its tree?
+
+:::step{why="Height h holds at most 2^(h − 1) symbols."}
+$2^4 = 16$ is too small. $2^5 = 32$ is enough.
+:::
+
+:::answer
+$h - 1 = 5$, so the height is at least **6**.
+:::
+::::
+
+:::trick{#trick-powers title="Next power of 2, then one more" depth="quick"}
+Go up to the next power of 2. Its exponent, **plus 1** for the last step, is the smallest height.
+
+- **Works when:** height means steps from S down to a terminal.
+- **Fails when:** the question counts levels of nodes, with S as level 1. Then add one more: `S → a` has height 1 and 2 levels.
+- **Example:** length 20: 32 = $2^5$, so height 6. Length 16 is a power itself: height 5.
+:::
+::::example{#ex-longest view="row" level="easy" title="The longest string for a height" adds="the longest and the shortest string for one height" depth="quick"}
+A CNF parse tree has height 4. How long can its string be? How short?
+
+:::step{why="The last step on every path writes a terminal."}
+3 levels are left for doubling.
+:::
+
+:::step{why="Longest: every variable splits on all 3 levels."}
+$2^3 = 8$
+:::
+
+:::step{why="Shortest: only one path is long."}
+One new leaf for each level: 4.
+:::
+
+:::answer
+Between **4** and **8** symbols. In general from $h$ to $2^{h-1}$.
+:::
+
+:::machine{#mv-longest spec="toc-06-ex-longest" depth="quick"}
+:::
+::::
+
+::::example{#ex-nine view="row" level="medium" title="The smallest height for 9 symbols" adds="one symbol more than a power of 2" depth="quick"}
+What is the smallest height of a CNF parse tree for a string of length 9?
+
+:::step{why="Height $h$ carries at most $2^{h-1}$ symbols."}
+$h = 4$ gives 8: one too few.
+:::
+
+:::step{why="Take the next one."}
+$h = 5$ gives 16, so 9 fits.
+:::
+
+:::answer
+**5**. One symbol more than a power of 2 costs a whole level.
+:::
+
+:::machine{#mv-nine spec="toc-06-ex-nine" depth="quick"}
+:::
+::::
+
+::::example{#ex-repeat view="row" level="gate" title="When must a variable repeat?" adds="the link to the pumping lemma" depth="quick"}
+A CNF grammar has 3 variables. From which length on must some path of the parse tree hold a variable twice?
+
+:::step{why="A path of height $h$ holds $h$ variables."}
+With 4 of them one is there twice.
+:::
+
+:::step{why="Height 3 carries at most $2^2 = 4$ symbols."}
+So 5 symbols need height 4 or more.
+:::
+
+:::answer
+From length **5** on. In general $2^{p-1} + 1$ for $p$ variables. This is where the pumping lemma for context-free languages comes from.
+:::
+
+:::machine{#mv-repeat spec="toc-06-ex-repeat" depth="quick"}
+:::
+::::
+
+:::practice{id="nx-toc-06-03-q07" view="row" title="The smallest tree for 100 symbols" depth="quick"}
+:::
+:::practice{id="nx-toc-06-03-q08" view="row" title="Which lengths fit in height 6?" depth="quick"}
 :::
 
 ## Convert to CNF, and know GNF
@@ -140,6 +456,14 @@ Add `A → a`. Now `S → ASA |⁠ b`.
 :::
 ::::
 
+:::trick{#trick-count-rules title="Count the rules without converting" depth="quick"}
+Add $k - 1$ for every right side of $k \ge 2$ symbols, 1 for every single terminal, and 1 for **each different** terminal that stands inside a longer side.
+
+- **Works when:** the grammar is clean, and you add new variables only.
+- **Fails when:** an old variable can do the job. In `S → aA`, `A → a` the count is 3, but `S → AA`, `A → a` has 2 rules.
+- **Example:** `S → aSa |⁠ b`: 2 + 1 + 1 = 4 rules.
+:::
+
 :::machine{#try-cnf spec="toc-06-try-cnf" depth="quick"}
 :::
 
@@ -151,18 +475,176 @@ Add `A → a`. Now `S → ASA |⁠ b`.
 Each step writes one symbol, so a string of length $n$ takes $n$ steps. This form turns directly into
 a pushdown automaton.
 
+::::example{#ex-ab view="row" level="easy" title="Convert the best-known grammar" adds="terminals inside longer rules" depth="quick"}
+Convert `S → aSb |⁠ ab` to CNF. How many rules are there?
+
+:::step{why="Give each terminal a variable."}
+`A → a`, `B → b`, so `S → ASB |⁠ AB`
+:::
+
+:::step{why="Cut the three symbols."}
+`S → AX`, `X → SB`
+:::
+
+:::answer
+5 rules: `S → AX |⁠ AB`, `X → SB`, `A → a`, `B → b`.
+:::
+
+:::machine{#mv-ab spec="toc-06-ex-ab" depth="quick"}
+:::
+::::
+
+::::example{#ex-full view="row" level="medium" title="All the stages in order" adds="all stages in one conversion" depth="quick"}
+Convert `S → aAb`, `A → cA |⁠ ε` to CNF.
+
+:::step{why="ε-rules first."}
+`S → aAb |⁠ ab`, `A → cA |⁠ c`
+:::
+
+:::step{why="No unit rules here. Give the terminals variables inside longer rules only."}
+`A → c` may stay as it is.
+:::
+
+:::step{why="Cut `S → aAb`."}
+`S → XY`, `Y → AZ`
+:::
+
+:::answer
+`S → XY |⁠ XZ`, `Y → AZ`, `A → CA |⁠ c`, `X → a`, `Z → b`, `C → c`: 8 rules.
+:::
+
+:::machine{#mv-full spec="toc-06-ex-full" depth="quick"}
+:::
+::::
+
+::::example{#ex-gnf view="row" level="gate" title="Left recursion to Greibach form" adds="from left recursion to a terminal at the front" depth="quick"}
+Bring `S → Sa |⁠ b` to Greibach normal form.
+
+:::step{why="Greibach form needs a terminal at the **front**. Read the language first."}
+`b` and then any number of a's: $ba^*$.
+:::
+
+:::step{why="Write the b first, then the a's."}
+`S → bA |⁠ b`, `A → aA |⁠ a`
+:::
+
+:::answer
+`S → bA |⁠ b`, `A → aA |⁠ a`. Now every step writes one symbol, so length $n$ takes $n$ steps.
+:::
+
+:::machine{#mv-gnf spec="toc-06-ex-gnf" depth="quick"}
+:::
+::::
+
 :::practice{id="nx-toc-06-03-q05" view="row" title="Count the rules after cutting" depth="quick"}
 :::
 :::practice{id="nx-toc-06-03-q06" view="row" title="Allowed in Greibach form?" depth="quick"}
 :::
 
+## Is the language empty, finite or infinite?
+
+**Spot it:** “L(G) is finite”, “L(G) is empty”, or “how many strings does it generate?”
+
+Remove the useless variables. If S goes, the language is **empty**. Then draw an arrow from each
+variable to the variables in its right sides, and look for a way back.
+
+:::machine{#fig-loops spec="toc-06-loops" depth="quick"}
+:::
+
+**Rule:** a loop that writes something on the way means **infinite**. No such loop means finite.
+
+::::example{#ex-loops level="gate" title="Two rules that call each other" depth="quick"}
+`S → aA |⁠ b`, `A → Sc |⁠ B`, `B → bB`. Finite or infinite?
+
+:::step{why="Useless first. B calls itself and never ends."}
+Remove B. Left: `S → aA |⁠ b`, `A → Sc`.
+:::
+
+:::step{why="S calls A and A calls S."}
+One round writes a and c: S, `aA`, `aSc`.
+:::
+
+:::answer
+Infinite: `b`, `abc`, `aabcc`, …
+:::
+::::
+
+:::trick{#trick-loop title="Look for the loop, not for strings" depth="quick"}
+Do not list strings. Find one variable that comes back to itself with a symbol beside it, and **stop**: infinite.
+
+- **Works when:** that variable is useful.
+- **Fails when:** the loop never ends or is never reached. In `S → a |⁠ A`, `A → bA` the loop is real, but the language is only `a`.
+- **Example:** `S → AB`, `A → aS |⁠ a`, `B → b`: S, `AB`, `aSB`. Infinite.
+:::
+::::example{#ex-self view="row" level="easy" title="A loop that writes nothing" adds="a loop that adds nothing" depth="quick"}
+Is the language of `S → S |⁠ aA`, `A → a |⁠ b` infinite?
+
+:::step{why="S leads back to S."}
+But the rule `S → S` adds no symbol.
+:::
+
+:::step{why="No other way back exists."}
+A only ends.
+:::
+
+:::answer
+**Finite:** `aa` and `ab`. A loop must **add** something.
+:::
+
+:::machine{#mv-self spec="toc-06-ex-self" depth="quick"}
+:::
+::::
+
+::::example{#ex-count-finite view="row" level="medium" title="How many strings?" adds="counting strings that are made twice" depth="quick"}
+`S → AB |⁠ b`, `A → a |⁠ ab`, `B → b |⁠ bb`. How many strings are in the language?
+
+:::step{why="No variable leads back."}
+Finite. Multiply the choices: $2 \cdot 2 = 4$ from `AB`, 1 from `b`.
+:::
+
+:::step{why="Look for equal strings."}
+`a`·`bb` and `ab`·`b` are both `abb`.
+:::
+
+:::answer
+**4** strings: `b, ab, abb, abbb`. The choices give 5, but one string comes twice.
+:::
+
+:::machine{#mv-count-finite spec="toc-06-ex-count-finite" depth="quick"}
+:::
+::::
+
+::::example{#ex-hidden-dead view="row" level="gate" title="A loop that does not count" adds="a loop that useless rules make harmless" depth="quick"}
+`S → aAb |⁠ c`, `A → SB`, `B → bB`. Empty, finite or infinite?
+
+:::step{why="Before looking for loops, drop the useless rules."}
+B never ends, so `A → SB` goes. Then A never ends, so `S → aAb` goes.
+:::
+
+:::step{why="What is left?"}
+`S → c`
+:::
+
+:::answer
+**Finite:** only `c`. The loop S, A, S is real but can never finish.
+:::
+
+:::machine{#mv-hidden-dead spec="toc-06-ex-hidden-dead" depth="quick"}
+:::
+::::
+
+:::practice{id="nx-toc-06-03-q09" view="row" title="Which of these are infinite?" depth="quick"}
+:::
+:::practice{id="nx-toc-06-03-q10" view="row" title="How many different strings?" depth="quick"}
+:::
+
 :::summary{#summary title="On one screen" depth="quick"}
-- Order: ε-rules, unit rules, useless variables, then CNF.
-- Useless: first keep what can finish, then keep what can be reached.
+- Order: ε-rules, unit rules, useless variables (finish first, reach second), then CNF.
 - ε-rules: write every version with and without. The new grammar never makes ε.
 - CNF: `A → BC` or `A → a`. A string of length $n$ takes $2n - 1$ steps.
 - GNF: one terminal, then variables. A string of length $n$ takes $n$ steps.
-- Every CFG has both forms, for its language without ε.
+- Height $h$ in CNF holds from $h$ to $2^{h-1}$ symbols.
+- A useful loop that writes something: infinite. No such loop: finite.
 :::
 
 Next: [CYK, a table that answers “is it generated?”](lesson:cyk).

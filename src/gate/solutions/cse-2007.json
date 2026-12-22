@@ -5290,7 +5290,8 @@
       "pitfalls": [
         "Trying to derive each option blindly instead of using the count invariant."
       ],
-      "verification": "Explicit leftmost derivation of aabbab given above."
+      "verification": "Explicit leftmost derivation of aabbab given above.",
+      "shortcut": "Name the variables: B is worth one b more, A one a more, S equal counts. So count: only `aabbab` has three of each. Mark C.\n\n- **Works when:** every rule agrees with these names.\n- **Fails when:** a rule is missing. With `S → aB` alone, `ba` has equal counts and is not generated."
     },
     "cse-2007-cs-79": {
       "approach": "Any derivation of aabbab must start $S\\to aB$, $B\\to aBB$; the two $B$'s must then split the remainder bbab into two strings each having one more b than a. Count those splits.",
@@ -5512,7 +5513,8 @@
           ],
           "id": "r"
         }
-      }
+      },
+      "shortcut": "The first a and the next a are forced, so `bbab` must be cut into two B's. Each B has one b more than a's. The first can be `b` or `bba`. Two cuts, two trees. Mark B.\n\n- **Works when:** each piece has one tree of its own.\n- **Fails when:** a piece has several trees. `aaabbabb` has 2 cuts and 3 trees, so multiply inside each cut."
     },
     "cse-2007-cs-80": {
       "approach": "Convert the array's address range into memory block numbers, map each block to line = block mod 32, and find the lines that two different array blocks compete for — those blocks miss again in the second pass.",

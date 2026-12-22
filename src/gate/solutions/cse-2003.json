@@ -3067,7 +3067,8 @@
           "reason": "False: $L(G)\\cap a^*b^*=\\{a^nb^n\\}$ is not regular, so $L(G)$ is not regular."
         }
       ],
-      "verification": "The DPDA never needs a guess: each input symbol has exactly one move, and acceptance is by final state when the stack is back to the bottom marker."
+      "verification": "The DPDA never needs a guess: each input symbol has exactly one move, and acceptance is by final state when the stack is back to the bottom marker.",
+      "shortcut": "`S → SS` settles two options: it makes the grammar ambiguous (A is false) and lets you join any two strings (B is false). `S → aSb` nests without limit, so no DFA (D is false). Mark C.\n\n- **Works when:** S can finish as a string.\n- **Fails when:** `SS` is not there. For `S → aSb | ε`, `ab` twice is `abab`, which is not generated, and B would be true."
     },
     "cse-2003-cs-52": {
       "approach": "$f$ is a polynomial-time many-one reduction from $L_1$ to $L_2$, and $f^{-1}$ is one from $L_2$ to $L_1$. Reductions transfer decidability (and P-membership) from the target to the source.",

@@ -1778,7 +1778,8 @@
       "pitfalls": [
         "Reading statement 3 about the grammar rather than its language — a DPDA accepts the language $L(G)$ regardless of ambiguity."
       ],
-      "verification": "Generated strings up to length 4: $\\epsilon, ab, ba, abab, abba, baab, baba$; $aabb$ and $bbaa$ are absent."
+      "verification": "Generated strings up to length 4: $\\epsilon, ab, ba, abab, abba, baab, baba$; $aabb$ and $bbaa$ are absent.",
+      "shortcut": "`S → SS` makes 1 true, so C is out. `aabb` has equal counts but is not made of blocks `ab` and `ba`, so 2 is false and D is out. The language is $(ab + ba)^*$, regular, so 3 is true. Mark B.\n\n- **Works when:** no rule writes on both sides of S.\n- **Fails when:** `S → aSb` is also there. Then `aabb` is generated and the language is not regular."
     },
     "cse-2006-cs-33": {
       "approach": "Use closure properties; to refute a statement, choose the extreme regular language $L_1 = \\Sigma^*$.",
@@ -5851,7 +5852,8 @@
           "reason": "$A$ and $B$ add at least one unmatched symbol."
         }
       ],
-      "verification": "Generated short strings from D: a, b, aa, bb, aab, abb — none with equal counts."
+      "verification": "Generated short strings from D: a, b, aa, bb, aab, abb — none with equal counts.",
+      "shortcut": "Look for one string with equal counts. A makes `ab` (a from A, b from C). B makes `ab` (`aS`, then `b`). C makes ε. D always adds at least one extra letter. Mark D.\n\n- **Works when:** the condition is $i \\ne j$, so one equal string rejects a grammar.\n- **Fails when:** a grammar makes too little. `S → aS | a` has no equal string, but it misses `b`."
     },
     "cse-2006-cs-85": {
       "approach": "Count rule applications in grammar D for $l>m$ (the case $l<m$ is symmetric): one $S$-step, $m$ uses of $C\\to aCb$, one $C\\to\\varepsilon$, and $l-m$ steps for $A$.",
@@ -5898,7 +5900,8 @@
           "reason": "One step too many (the scan prints this option as a duplicate of A; either way it is not the answer)."
         }
       ],
-      "verification": "Derived $ab^3$: $S\\Rightarrow CB\\Rightarrow aCbB\\Rightarrow abB\\Rightarrow abbB\\Rightarrow abbb$ — 5 steps $=3+2$."
+      "verification": "Derived $ab^3$: $S\\Rightarrow CB\\Rightarrow aCbB\\Rightarrow abB\\Rightarrow abbB\\Rightarrow abbb$ — 5 steps $=3+2$.",
+      "shortcut": "Count two tiny strings. `a`: S, AC, C → ε, A → a are 3 steps, so C and D are out. `abb` takes 4 steps: S → CB, C → aCb, C → ε, B → b. A gives 4, B gives 5. Mark A.\n\n- **Works when:** the options are formulas in $l$ and $m$.\n- **Fails when:** you stop at `a`. There $\\max + 2$ and $l + m + 2$ are both 3."
     }
   }
 }

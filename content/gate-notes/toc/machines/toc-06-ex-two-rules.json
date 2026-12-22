@@ -1,0 +1,16 @@
+{
+  "kind": "grammar",
+  "view": "two-trees",
+  "title": "A, or two a’s written at once",
+  "rules": [
+    "S → AB | aaB",
+    "A → a | Aa",
+    "B → b"
+  ],
+  "tries": [
+    "aab",
+    "ab",
+    "aaab"
+  ],
+  "max": 6
+}

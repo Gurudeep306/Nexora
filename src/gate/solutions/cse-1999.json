@@ -2392,7 +2392,8 @@
           "reason": "(C) describes the situation."
         }
       ],
-      "verification": "Built the two parse trees for $aba$ in $S\\to Sa\\mid aS\\mid b$, and checked that $S\\to SaS$ derives no terminal string."
+      "verification": "Built the two parse trees for $aba$ in $S\\to Sa\\mid aS\\mid b$, and checked that $S\\to SaS$ derives no terminal string.",
+      "shortcut": "The sign “comes back on the left and on the right” gives two trees only if the variable is useful. The question does not say so. Mark C.\n\n- **Works when:** nothing is said about useless variables.\n- **Fails when:** it says that every variable is useful. Then the grammar is ambiguous, and A is right."
     },
     "cse-1999-a-41": {
       "approach": "Concept tested: **how many half and full adders an n-bit ripple adder needs**. Without a carry in, the least significant column adds only two bits (a half adder suffices) and every other column adds two bits plus a carry (a full adder).",
