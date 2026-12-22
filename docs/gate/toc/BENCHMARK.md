@@ -14,7 +14,7 @@ longer lessons. What to teach is in `OUTLINE.md`; who builds what is in `docs/ga
 
 1. A promise in two or three sentences. No history, no "in this lesson".
 2. The one idea, with its first figure.
-3. One `##` section per category in the outline. Every category has the same six parts, in this order:
+3. One `##` section per category in the outline. Every category has the same seven parts, in this order:
 
 | Part | How it is written | |
 |---|---|---|
@@ -22,6 +22,7 @@ longer lessons. What to teach is in `OUTLINE.md`; who builds what is in `docs/ga
 | The idea | One or two short paragraphs: what to remember, or what to look for | R |
 | The figure | Its own animation of this category, not a picture used elsewhere | M |
 | The rule | `**Rule:**` one line, when the category has a number (states, length) that GATE asks for | R |
+| The trick | `:::trick`, one or two in every category, written as in §6 | M |
 | One worked example | `:::example`, a twist on the figure, never a copy of a past question. Every step has a `why` | M |
 | The questions | Past questions, newest first, then our own practice. All folded to one line | M |
 
@@ -33,8 +34,10 @@ longer lessons. What to teach is in `OUTLINE.md`; who builds what is in `docs/ga
 
 | Limit | Value | |
 |---|---|---|
-| Words in a lesson, without proofs and folded questions | 1,500 | M |
-| Words in one section | 200 | M |
+| Words in a lesson, without proofs, tricks and folded questions | 1,500 | M |
+| Words in one section, without its tricks | 200 | M |
+| Tricks in a category | 1 or 2 | M |
+| Words in one trick | 75 in a lesson, 90 under a past question | M |
 | Words in one paragraph or list item | 45 | M |
 | Summary | 7 lines | M |
 | Title of a folded question | 48 characters | M |
@@ -59,7 +62,7 @@ A category that does not fit is two categories, or has a sentence too many. Cut 
 
 ## 4. Figures
 
-- Every figure is drawn by the library: `:::machine{spec="…"}`, `:::viz{spec="…"}`, or a new kind (§8). Never
+- Every figure is drawn by the library: `:::machine{spec="…"}`, `:::viz{spec="…"}`, or a new kind (§9). Never
   an image, never hand-placed coordinates for arrows.
 - **At rest it shows the finished picture** when it builds something, and the start when it runs something.
   A student who never presses Play still learns from it.
@@ -83,7 +86,43 @@ A category that does not fit is two categories, or has a sentence too many. Cut 
 - Every practice question has a full solution of 2 to 4 steps, the idea in one line, and `common_wrong`: the wrong
   answers students really give, with the reason (M).
 
-## 6. Truth
+## 6. Tricks
+
+A trick is a faster way to the **same** answer, that a student can use under exam pressure. It looks the same
+everywhere, and it always says where it breaks.
+
+In a lesson, after the rule or the example it speeds up:
+
+```
+:::trick{#trick-no-op title="Delete what does nothing" depth="quick"}
+If a block of symbols brings **every** state back to itself, strike it out of the string.
+
+- **Works when:** you have checked the block from every state, not only from the start.
+- **Fails when:** one state does not come back. Then the block matters.
+- **Example:** in the even or odd machine `0` and `11` do nothing, so `11010` becomes `1`: odd.
+:::
+```
+
+Under a past question, in the `shortcut` field of its solution (`src/gate/solutions/<paper>.json`, your own question
+ids only). The question is the example, so the first paragraph uses the trick **on this question**, down to the answer:
+
+```json
+"shortcut": "`aa` and `bb` bring every state back to itself, so strike them out. `abbaba` becomes `ba`: accepted. …\n\n- **Works when:** …\n- **Fails when:** …"
+```
+
+- The first paragraph is the move: what to do, in one to three sentences. The title says it in a few words.
+- **Works when:** the condition to check first. **Fails when:** the nearest look-alike question where a student would
+  use it and get a **wrong** answer, with the right answer if there is room. Never write "never" or "always works".
+- The three labels, in this order, each once, one line each (M). Under a past question there is no **Example:** line.
+- **Every past question you embed has one** (M). If no real shortcut exists, give the fastest check that kills the
+  wrong options or confirms the answer. Do not repeat the solution's steps with fewer words.
+- Do not call a rule a trick. "$\lvert w\rvert + 1$ states" is the rule; "count the different prefixes when there are
+  several endings" is a trick.
+- **Every trick is proved by program**, both that it works and that it fails where it says. Write one function per trick
+  in `_checks/toc/chNN_tricks.py` with `@proves("trick-id")`, or `@proves("cse-2003-cs-50")` for a past question
+  (`_checks/toc/_tricks.py`). The check fails while a trick or an embedded past question has no proof (M).
+
+## 7. Truth
 
 - **Nothing is typed that a program can work out.** `_checks/toc/chNN_*.py` derives every past-question key, every
   practice answer, every state count and every worked example from the **words** of the question. Chapter 2 has
@@ -96,7 +135,7 @@ A category that does not fit is two categories, or has a sentence too many. Cut 
   (`tests/automata.test.js`).
 - If your answer and the bank's key differ, stop. Prove it, write it in `_errata/toc-NN.md`, and tell the owner.
 
-## 7. Before the pull request
+## 8. Before the pull request
 
 Run, and paste the results:
 
@@ -118,7 +157,7 @@ dark, and once with reduced motion:
 - [ ] Read the lesson aloud once. Cut every sentence you would skip.
 - [ ] Put it beside chapter 2. If yours looks heavier or plainer, it is not finished.
 
-## 8. A drawing the library does not have yet
+## 9. A drawing the library does not have yet
 
 Automata (DFA, NFA, ε-moves) are ready: a machine with several targets or ε-arrows runs as a **set** of states in
 `:::machine` today. See `docs/ui/automata.md`.

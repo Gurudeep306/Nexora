@@ -1,0 +1,172 @@
+{
+ "kind": "pushdown",
+ "title": "Two rules joined by “or”",
+ "hint": "The first move guesses which rule will be true. Each rule then has its own machine.",
+ "show": "machine",
+ "tabs": [
+  "run"
+ ],
+ "view": "branches",
+ "guess": "it bets on one rule",
+ "longest": 8,
+ "picks": [
+  {
+   "says": "aⁱbʲcᵏ with i = j or j = k, all at least 1",
+   "tries": [
+    "aabbc",
+    "abbcc",
+    "abbc",
+    "aabbcc"
+   ],
+   "machine": {
+    "alphabet": [
+     "a",
+     "b",
+     "c"
+    ],
+    "states": [
+     {
+      "id": "start",
+      "means": "choose which rule to check",
+      "label": "start"
+     },
+     {
+      "id": "a1",
+      "means": "store one X for each a",
+      "label": "keep a"
+     },
+     {
+      "id": "b1",
+      "means": "each b pops one X",
+      "label": "pop b"
+     },
+     {
+      "id": "c1",
+      "means": "the c’s are free here",
+      "label": "any c"
+     },
+     {
+      "id": "a2",
+      "means": "the a’s are free here",
+      "label": "any a"
+     },
+     {
+      "id": "b2",
+      "means": "store one X for each b",
+      "label": "keep b"
+     },
+     {
+      "id": "c2",
+      "means": "each c pops one X",
+      "label": "pop c"
+     },
+     {
+      "id": "end",
+      "means": "only Z is left",
+      "label": "end"
+     }
+    ],
+    "start": "start",
+    "bottom": "Z",
+    "accept": [
+     "c1",
+     "end"
+    ],
+    "by": "final",
+    "moves": [
+     [
+      "start",
+      "",
+      "Z",
+      "a1",
+      "Z"
+     ],
+     [
+      "a1",
+      "a",
+      "",
+      "a1",
+      "X"
+     ],
+     [
+      "a1",
+      "b",
+      "X",
+      "b1",
+      ""
+     ],
+     [
+      "b1",
+      "b",
+      "X",
+      "b1",
+      ""
+     ],
+     [
+      "b1",
+      "c",
+      "Z",
+      "c1",
+      "Z"
+     ],
+     [
+      "c1",
+      "c",
+      "Z",
+      "c1",
+      "Z"
+     ],
+     [
+      "start",
+      "",
+      "Z",
+      "a2",
+      "Z"
+     ],
+     [
+      "a2",
+      "a",
+      "Z",
+      "a2",
+      "Z"
+     ],
+     [
+      "a2",
+      "b",
+      "Z",
+      "b2",
+      "XZ"
+     ],
+     [
+      "b2",
+      "b",
+      "X",
+      "b2",
+      "XX"
+     ],
+     [
+      "b2",
+      "c",
+      "X",
+      "c2",
+      ""
+     ],
+     [
+      "c2",
+      "c",
+      "X",
+      "c2",
+      ""
+     ],
+     [
+      "c2",
+      "",
+      "Z",
+      "end",
+      "Z"
+     ]
+    ]
+   }
+  }
+ ]
+}

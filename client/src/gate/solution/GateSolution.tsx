@@ -13,6 +13,8 @@ import { useTheme } from '@/context/ThemeContext'
 import { loadSolutionFont } from '@/theme/fontLoaders'
 import './solution-font.css'
 import './solution-ink.css'
+import '../trick.css'
+import { isTrick } from '../trick'
 
 /*
   The worked-solution panel for one GATE question.
@@ -496,9 +498,9 @@ function Extras({ sol }: { sol: Solution }) {
       {sol.shortcut && (
         <Panel className="!mt-0">
           <Eyebrow icon="bolt" tone="text-accent-brand">
-            Exam shortcut
+            Trick
           </Eyebrow>
-          <Prose md={sol.shortcut} />
+          <Prose md={sol.shortcut} className={isTrick(sol.shortcut) ? 'is-trick' : undefined} />
         </Panel>
       )}
       {sol.verification && (
