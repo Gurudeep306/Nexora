@@ -142,7 +142,7 @@
 :root[data-ui='ink'] .nr-deeper > summary::-webkit-details-marker { display: none; }
 :root[data-ui='ink'] .nr-deeper > summary .nx-aside-label { margin: 0; }
 :root[data-ui='ink'] .nr-deeper-title { flex: 1; min-inline-size: 0; color: var(--text); font: var(--w-label) var(--t-ui) / var(--lh-sm) var(--font-ui); }
-:root[data-ui='ink'] .nr-deeper-chev { inline-size: 16px; block-size: 16px; color: var(--text-3); transition: transform 160ms ease; }
+:root[data-ui='ink'] .nr-deeper-chev { inline-size: 16px; block-size: 16px; color: var(--text-2); transition: transform 160ms ease; }
 :root[data-ui='ink'] .nr-deeper[open] .nr-deeper-chev { transform: rotate(90deg); }
 :root[data-ui='ink'] .nr-deeper > summary:focus-visible { outline: 2px solid var(--link); outline-offset: 2px; }
 :root[data-ui='ink'] .nr-deeper-body { padding: 0 var(--card-pad) var(--card-pad); }
