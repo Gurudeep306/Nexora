@@ -81,7 +81,7 @@ Move all counts to one side and the number to the other. If every count has the 
 ::::example{#ex-more-twice view="row" level="easy" title="Two b’s for every a" adds="one a can be worth two pushes" depth="quick"}
 Is $\{a^i b^j : j = 2i\}$ context-free? Is it regular?
 
-:::step{why="Bring both counts to one side."}
+:::step[Bring both counts to one side]{why="With everything on one side, the stack holds one number: the score."}
 $2i - j = 0$. Each `a` adds 2, each `b` takes 1.
 :::
 
@@ -123,7 +123,7 @@ Is $\{a^i b^j c^k : 2i + k \ne 2j\}$ context-free? Is its complement context-fre
 The score is $2i - 2j + k$. Accept when it does not end at 0.
 :::
 
-:::step{why="The complement has two kinds of strings."}
+:::step[The complement has two kinds of strings]{why="A string fails either by its order or by its counts."}
 Either the blocks are out of order, which is regular, or $2i + k = 2j$, which is one balance.
 :::
 
@@ -232,7 +232,7 @@ Is $\{a^i b^j c^k d^\ell : i = k \text{ and } k = \ell\}$ context-free?
 a to c, and c to d. The c's are needed twice.
 :::
 
-:::step{why="Put the free block to 0."}
+:::step[Put the free block to 0]{why="A regular filter without b keeps a context-free language context-free."}
 With $j = 0$ the rest is $a^n c^n d^n$: three counts tied together.
 :::
 
@@ -333,7 +333,7 @@ Only a and b are tied. $m$ appears once, so the c's are free.
 ::::example{#ex-bounded-n view="row" level="medium" title="aⁿbⁿcⁿ with a limit" adds="a limit on n makes any pattern finite" depth="quick"}
 Is $\{a^n b^n c^n : n \le 1000\}$ context-free?
 
-:::step{why="Look at how many strings there are."}
+:::step[Look at how many strings there are]{why="A limit on n is a limit on the number of strings."}
 One string for each $n$ from 0 to 1000: that is 1001 strings.
 :::
 
@@ -349,7 +349,7 @@ A very large DFA can simply list them.
 ::::example{#ex-double-middle view="row" level="gate" title="A fixed ratio does not help" adds="the same n in two pairs is a third count" depth="quick"}
 Is $\{a^n b^{2n} c^n\}$ context-free? It looks like $a^n b^n$ followed by $b^n c^n$.
 
-:::step{why="Compare with the case that works."}
+:::step[Compare with the case that works]{why="With two different numbers, the first pair is finished before the second one starts."}
 $a^m b^{m+n} c^n$ splits into two independent pairs. Here both parts of the b's must use the **same** $n$.
 :::
 
@@ -393,7 +393,7 @@ a string is *not* a copy, one wrong place is enough, so the PDA guesses that pla
 ::::example{#ex-copy level="gate" title="Copies of a one-letter word" depth="quick"}
 Is $\{ww : w \in a^*\}$ context-free?
 
-:::step{why="Before using a pattern, write the strings out."}
+:::step[Write the strings out]{why="With one letter, only the length of a word is left."}
 $w = a^n$ gives $ww = a^{2n}$: every even length, and nothing else.
 :::
 
@@ -446,7 +446,7 @@ Add $S \to a \mid b \mid \varepsilon$.
 ::::example{#ex-short-copies view="row" level="medium" title="Copies of a word of length 3" adds="a copy of fixed length needs no queue" depth="quick"}
 Is $\{ww : w \in \{a,b\}^*,\ \lvert w\rvert = 3\}$ context-free?
 
-:::step{why="Count the strings before you use a pattern."}
+:::step[Count the strings before you use a pattern]{why="A fixed length leaves only finitely many words."}
 There are $2^3 = 8$ words $w$, so 8 strings $ww$.
 :::
 
@@ -465,7 +465,7 @@ Is $\{w\,w^R\,w : w \in \{0,1\}^*\}$ context-free?
 After $w w^R$ is checked the stack is empty. Nothing is left to compare the last $w$ with.
 :::
 
-:::step{why="Confirm it with one string."}
+:::step[Confirm it with one string]{why="The four blocks have p or 2p symbols, so a window of length p never reaches three of them."}
 Take $w = 0^p1^p$, so $s = 0^p\,1^{2p}\,0^{2p}\,1^p$. A short window changes at most two neighbouring blocks, and the ratio $1 : 2 : 2 : 1$ breaks.
 :::
 
@@ -540,7 +540,7 @@ So $L$ is a finite set together with at most $K$ sequences of equal step $K$. Th
 ::::example{#ex-equal-steps view="row" level="easy" title="Lengths 2, 5, 8, 11, …" adds="a constant gap means a cycle of states" depth="quick"}
 Is $\{a^{3n+2} : n \ge 0\}$ regular?
 
-:::step{why="Look at the gaps between the lengths."}
+:::step[Look at the gaps between the lengths]{why="With one letter, only the length matters."}
 Every gap is 3, so a cycle of 3 states counts the remainder.
 :::
 
@@ -555,7 +555,7 @@ Every gap is 3, so a cycle of 3 states counts the remainder.
 ::::example{#ex-powers-of-two view="row" level="medium" title="Lengths 1, 2, 4, 8, …" adds="growing gaps beat every fixed step" depth="quick"}
 Is $\{a^{2^n} : n \ge 0\}$ context-free?
 
-:::step{why="Look at the gaps."}
+:::step[Look at the gaps]{why="With one letter, only the length matters."}
 They are 1, 2, 4, 8, … and grow without limit.
 :::
 
@@ -574,7 +574,7 @@ From a large power $2^n > p$, one step lands before $2^{n+1}$: in the gap.
 ::::example{#ex-square-plus-free view="row" level="gate" title="A square plus something free" adds="a free summand can hide the square" depth="quick"}
 Is $\{a^{n^2 + m} : n, m \ge 0\}$ context-free?
 
-:::step{why="Before you say “square, so no”, try the smallest n."}
+:::step[Before you say “square, so no”, try the smallest n]{why="You may choose n and m, so the easiest n already gives strings of the language."}
 With $n = 0$ the length is $m$, and $m$ is any number.
 :::
 
@@ -607,7 +607,7 @@ a **straight line**. A curve cannot hold such a line.
 ::::example{#ex-product level="gate" title="A product that is not one" depth="quick"}
 Is $\{a^m b^n : m \cdot n \text{ is even}\}$ context-free?
 
-:::step{why="Say the condition without the multiplication."}
+:::step[Say the condition without the multiplication]{why="One even factor is enough to make a product even."}
 $m \cdot n$ is even exactly when $m$ is even **or** $n$ is even.
 :::
 
@@ -654,7 +654,7 @@ Is $\{a^i b^j : i \le j \le 2i\}$ context-free?
 Each a may be paid with one b or with two b's.
 :::
 
-:::step{why="Write exactly that as rules."}
+:::step[Write exactly that as rules]{why="Every number from i to 2i is a sum of i ones and twos."}
 $S \to aSb \mid aSbb \mid \varepsilon$.
 :::
 

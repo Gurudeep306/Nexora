@@ -665,8 +665,9 @@ h4.notes-h {
   background: var(--color-bg-surface-2);
 }
 
-/* Revealed on demand (answers, worked steps, solutions); see print below. */
-.notes-root [data-concealed] {
+/* Revealed on demand (answers, worked steps, solutions); see print below.
+   .rf-prose is the lesson reader, which has no .notes-root around it. */
+:is(.notes-root, .rf-prose) [data-concealed] {
   display: none;
 }
 
