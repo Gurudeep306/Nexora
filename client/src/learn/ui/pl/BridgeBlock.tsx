@@ -32,7 +32,7 @@ function Bridge({ id, title, rows, mine, pack, topic }: { id: string; title: str
   const others = langs.filter((l) => l !== pack.lang)
   const vp = useViewport()
   const still = useReducedMotion()
-  const [to, setTo] = useState<PlLang>(others[0] ?? pack.lang)
+  const [to, setTo] = useState<PlLang>(others.find((l) => l === (pack.lang === 'python' ? 'c' : 'python')) ?? others[0] ?? pack.lang)
   const [theirs, setTheirs] = useState<{ lang: PlLang; side: BridgeSide } | null>(null)
   const [failed, setFailed] = useState(false)
   // The first change waits until the block is in view, so it is seen.
@@ -111,7 +111,9 @@ function Row({ name, from, to, mineIn, theirsIn }: { name: string; from?: Bridge
   // Missing in both languages: nothing to compare.
   if (!to || ('none' in to && (!from || 'none' in from))) return null
   const label = bridgeLabel(from, to)
-  const note = 'none' in to ? to.instead : to.note
+  // Missing on the reader's own side: say what they write instead, then what is new.
+  const mine = from && 'none' in from ? `In ${plInfo(mineIn).label}: ${from.instead}` : ''
+  const note = [mine, 'none' in to ? to.instead : to.note].filter(Boolean).join(' ')
   return (
     <li className="plb-row" data-label={label}>
       <span className="plb-row-name">{name}</span>

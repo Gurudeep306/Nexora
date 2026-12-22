@@ -43,6 +43,7 @@ function examples(): Example[] {
 
 /** One line per kind from 03 §G9: what the grammar asks of it. */
 const KIND_NOTES: Record<string, string> = {
+  loop: 'Stations clockwise from the top, each with its job inside the ring; the counter in the middle with its old value; what runs before and after above. The marker says which pass.',
   array: 'Cells with radius 2 sharing their edges; indices above in mono 11; a range is a bracket under the cells; swaps arc one over, one under.',
   list: 'Records: a value cell and a next cell; the pointer starts at a 2.5px dot; null is a diagonal slash. New records wait below the row until linked.',
   tree: 'Circles with values, straight 1.25px edges stopping short, a tidy layout. Rotations are staged: edges re-point, then nodes move.',

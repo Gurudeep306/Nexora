@@ -51,6 +51,33 @@ async function loadAlgorithms() {
   return [...byId.values()];
 }
 
+/**
+ * Every animation of the languages course, as each language draws it:
+ * { id, run() }. A topic with an in/ folder runs once per language, with that
+ * language's own words in the drawing.
+ */
+async function loadLanguageRuns() {
+  hook();
+  const root = path.join(LEARN, 'content', 'languages');
+  const { animationOf } = await import(pathToFileURL(path.join(root, 'pack.ts')).href);
+  const out = [];
+  for (const topic of fs.readdirSync(root).filter((d) => d.startsWith('pl-'))) {
+    const dir = path.join(root, topic);
+    if (!fs.existsSync(path.join(dir, 'algorithms.ts'))) continue;
+    const { algorithms } = await import(pathToFileURL(path.join(dir, 'algorithms.ts')).href);
+    const packs = fs.existsSync(path.join(dir, 'in')) ? fs.readdirSync(path.join(dir, 'in')) : [];
+    for (const a of algorithms) {
+      if (!packs.length) out.push({ id: a.id, run: () => a.run(defaults(a)) });
+      for (const f of packs) {
+        const pack = (await import(pathToFileURL(path.join(dir, 'in', f)).href)).default;
+        const own = pack.animations[a.id];
+        if (own) out.push({ id: `${a.id} (${pack.lang})`, run: () => a.run(defaults(a), pack.lang, animationOf(own).words) });
+      }
+    }
+  }
+  return out;
+}
+
 /** The default inputs of an algorithm, typed as the player parses them. */
 function defaults(algo) {
   const out = {};
@@ -63,4 +90,4 @@ function defaults(algo) {
   return out;
 }
 
-module.exports = { loadAlgorithms, defaults };
+module.exports = { loadAlgorithms, loadLanguageRuns, defaults };
