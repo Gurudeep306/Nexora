@@ -264,6 +264,8 @@ export function recentAddress(pathname: string, rawSearch: string, pins: Pin[]):
   if (pins.some((p) => p.to === to)) return null
   // Pages the frame always links to (Explore in the sidebar, Inbox in the top bar, the staff tools) are never repeated as recents.
   if (!search && [...PLACES.filter((p) => p.id === 'explore' || p.id === 'inbox'), ...STAFF_ITEMS].some((p) => p.to === pathname)) return null
+  // The labs open only in development: a visit remembered from before must not come back as a dead link.
+  if (pathname.startsWith('/engineering-') || STAFF_ITEMS.some((p) => p.devOnly && p.owns(pathname))) return null
   return to
 }
 

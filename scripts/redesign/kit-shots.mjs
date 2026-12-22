@@ -95,7 +95,7 @@ const freePort = () =>
   })
 
 async function serve() {
-  if (!existsSync(join(ROOT, 'client/dist/index.html'))) throw new Error('build the client first: cd client && npx vite build')
+  if (!existsSync(join(ROOT, 'client/dist/index.html'))) throw new Error('build the client first: cd client && VITE_LABS=1 npx vite build')
   const port = await freePort()
   const dir = mkdtempSync(join(tmpdir(), 'ink-kit-'))
   const user = 'kitowner'

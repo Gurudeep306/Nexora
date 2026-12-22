@@ -168,7 +168,7 @@ async function startServer(env) {
 }
 
 async function serve() {
-  if (!existsSync(join(ROOT, 'client/dist/index.html'))) throw new Error('build the client first: cd client && npx vite build')
+  if (!existsSync(join(ROOT, 'client/dist/index.html'))) throw new Error('build the client first: cd client && VITE_LABS=1 npx vite build')
   const dir = mkdtempSync(join(tmpdir(), 'eng-e2e-'))
   const user = 'rigowner'
   const password = `rig-${Math.random().toString(36).slice(2)}-${Date.now()}`
