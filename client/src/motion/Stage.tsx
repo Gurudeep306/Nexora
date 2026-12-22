@@ -423,7 +423,7 @@ function WireView({ w }: { w: DrawWire }) {
       {w.junction && w.drawn >= 1 && <circle className="nm-head" data-tone={tone} cx={w.junction[0]} cy={w.junction[1]} r={ink ? 3 : 3.6} />}
       {showLabel && (
         <g className="nm-wire-label" transform={`translate(${w.labelAt![0]} ${w.labelAt![1]})`}>
-          {!ink && <rect x={-lw / 2} y={-10} width={lw} height={20} rx={6} />}
+          <rect className={ink ? 'nm-label-paper' : undefined} x={-lw / 2} y={-10} width={lw} height={20} rx={6} />
           <text x={0} y={0.5} textAnchor="middle" dominantBaseline="central">
             {w.label}
           </text>

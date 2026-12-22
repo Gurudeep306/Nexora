@@ -343,7 +343,7 @@ function Predict({ ask, guess, onGuess }: { ask: Ask; guess: number | null; onGu
       <p className="lab-ask-why" role="status">
         {guess !== null && (
           <>
-            <span className="lab-ask-verdict">{right ? 'Yes.' : 'Not quite.'}</span> <Inline text={ask.why} />
+            <span className="lab-ask-verdict">{right ? 'Yes.' : 'Not quite.'}</span> {!right && ask.miss?.[guess] && <Inline text={ask.miss[guess]} />} <Inline text={ask.why} />
           </>
         )}
       </p>

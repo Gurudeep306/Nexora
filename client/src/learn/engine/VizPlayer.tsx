@@ -5,6 +5,7 @@ import { parsed } from './code'
 import { CodeLines, FramePlayer } from './FramePlayer'
 import { LANGS, type Algorithm, type Frame, type Inputs, type Lang } from './types'
 import type { PlLang } from '../content/languages/langs'
+import { fillInputs } from '../content/languages/pack'
 import { whatIfInputs } from '@/voice/scene/resolve'
 import type { WhatIf } from '@/voice/scene/parse'
 import { MirrorRun } from '@/voice/mirror/MirrorRun'
@@ -49,7 +50,7 @@ function parseInputs(algo: Algorithm, raw: Record<string, string>): { inputs?: I
 export function CodePanel({ algo, lang, step, src = algo.code[lang as Lang] ?? algo.code.pseudo ?? '' }: { algo: Algorithm; lang: Lang | PlLang; step: string; src?: string }) {
   const { lines, steps } = parsed(src)
   // Named after its animation: a lesson with several players must not have several regions all called "Code".
-  return <CodeLines lines={lines} hot={new Set(steps.get(step) ?? [])} lang={lang} layoutKey={algo.id} label={`Code: ${algo.title}`} />
+  return <CodeLines lines={lines} hot={new Set(steps.get(step) ?? [])} off={new Set(steps.get(`!${step}`) ?? [])} lang={lang} layoutKey={algo.id} label={`Code: ${algo.title}`} />
 }
 
 /**
@@ -80,8 +81,11 @@ export function VizPlayer({
   const [lang, setLangState] = useState<Lang>(readLang)
 
   const ownLang = own?.lang
-  const words = own?.words
   const parsedInputs = useMemo(() => parseInputs(algo, applied).inputs ?? null, [algo, applied])
+  // The code and the words beside the picture follow the input too: {=n}.
+  const filled = parsedInputs ?? parseInputs(algo, defaults).inputs ?? {}
+  const wordsKey = own && JSON.stringify(Object.fromEntries(Object.entries(own.words).map(([k, w]) => [k, fillInputs(w, filled)])))
+  const words = useMemo(() => (wordsKey ? (JSON.parse(wordsKey) as Record<string, string>) : undefined), [wordsKey])
   const { frames, error } = useMemo((): { frames: Frame[]; error?: string } => {
     const p = parseInputs(algo, applied)
     if (!p.inputs) return { frames: [], error: p.error }
@@ -172,16 +176,16 @@ export function VizPlayer({
       header={own ? undefined : header}
       compact={!!own}
       codeTabs={codeTabs}
-      code={(frame) => <CodePanel algo={algo} lang={own?.lang ?? codeLang} step={frame?.step ?? ''} src={own?.code} />}
+      code={(frame) => <CodePanel algo={algo} lang={own?.lang ?? codeLang} step={frame?.step ?? ''} src={own && fillInputs(own.code, filled)} />}
       legend={algo.legend}
       resetKey={applied}
       syncTo={syncTo}
       className={className}
       after={
-        frames.length || (own && algo.inputs.length) ? (
+        own ? algo.inputs.length : frames.length ? (
           <>
             {own && algo.inputs.length > 0 && header}
-            {frames.length > 0 && <MirrorRun sceneId={algo.id} title={algo.title} inputs={parsedInputs} frames={frames} />}
+            {frames.length > 0 && (!own || algo.approach) && <MirrorRun sceneId={algo.id} title={algo.title} inputs={parsedInputs} frames={frames} />}
           </>
         ) : undefined
       }

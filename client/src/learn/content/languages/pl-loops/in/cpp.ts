@@ -7,7 +7,7 @@ const pack: LangPack = {
   animations: {
     'pl-loop-ring': {
       code: prog`
-int n = 3;                    // @start
+int n = {=n};                    // @start
 while (n > 0) {               // @test,stop
     std::cout << n << "\n";   // @body
     n--;                      // @step
@@ -58,14 +58,14 @@ std::cout << total << "\n";   // @after
       words: { before: 'int total = 0;', next: 'int v : values', look: 'if (v …)', add: 'total += v;', after: 'cout << total;' },
     },
     'pl-loop-grid': prog`
-for (int r = 0; r < 3; r++) {                     // @start,row
-    for (int c = 0; c < 3; c++) {                 // @look
-        if (grid[r][c] == x) {
-            std::cout << r << " " << c << "\n";   // @hit
-            break;
-        }
+for (int r = 0; r < 3; r++) {     // @start,row
+  for (int c = 0; c < 3; c++) {   // @look
+    if (grid[r][c] == x) {
+      std::cout << r << "\n";     // @hit
+      break;
     }
-}                                                 // @after
+  }
+}                                 // @after
 `,
     'pl-loop-max': prog`
 int best = a[0];             // @start
@@ -103,6 +103,15 @@ std::cout << best << "\n";   // @done
       ['std::cout << i << "\\n";', 'the body: runs five times, for 0 to 4'],
       '\n}',
     ],
+    list: [
+      ['std::vector<int> marks = {72, 35, 90};', 'three numbers in a row, under one name'],
+      '\n',
+      ['marks[0]', 'the first one, 72: places count from 0'],
+      '\n',
+      ['marks[1]', 'the second one, 35'],
+      '\n',
+      ['marks.size()', 'how many there are: 3'],
+    ],
     each: [
       ['for', 'once for every item'],
       ' (',
@@ -116,12 +125,13 @@ std::cout << best << "\n";   // @done
       '\n}',
     ],
     jumps: [
-      'if (v == 0) ',
+      'for (int v : values) {\n    if (v == 0) ',
       ['continue;', 'skip the rest of this pass; take the next item'],
-      '\nif (v < 0) ',
+      '\n    if (v < 0) ',
       ['break;', 'leave the loop now'],
-      '\n',
+      '\n    ',
       ['total += v;', 'reached only when neither happened'],
+      '\n}',
     ],
     largest: [
       ['int best = a[0];', 'true at the start: one item, and it is the largest'],
@@ -246,25 +256,6 @@ int main() {
 `,
       out: 'passed 3 of 4\n',
     },
-    keep: {
-      code: prog`
-#include <iostream>
-#include <vector>
-
-int main() {
-    std::vector<int> xs = {1, 2, 2, 3};
-    std::vector<int> kept;
-    for (int x : xs) {
-        if (x != 2) kept.push_back(x);
-    }
-    for (size_t i = 0; i < kept.size(); i++) {
-        std::cout << (i ? " " : "") << kept[i];
-    }
-    std::cout << "\n";
-}
-`,
-      out: '1 3\n',
-    },
     'skip-stop': {
       code: prog`
 #include <iostream>
@@ -287,20 +278,18 @@ int main() {
       code: prog`
 #include <iostream>
 
-void find(int grid[3][3], int x) {
-    for (int r = 0; r < 3; r++) {
+int main() {
+    int grid[3][3] = {{1, 2, 3}, {4, 8, 6}, {7, 8, 9}};
+    bool found = false;
+    for (int r = 0; r < 3 && !found; r++) {   // the outer loop asks too
         for (int c = 0; c < 3; c++) {
-            if (grid[r][c] == x) {
+            if (grid[r][c] == 8) {
                 std::cout << "row " << r << ", column " << c << "\n";
-                return;          // leaves both loops
+                found = true;
+                break;                        // leaves the inner loop
             }
         }
     }
-}
-
-int main() {
-    int grid[3][3] = {{1, 2, 3}, {4, 8, 6}, {7, 8, 9}};
-    find(grid, 8);
 }
 `,
       out: 'row 1, column 1\n',
@@ -402,34 +391,34 @@ int main() {
 `,
       out: '15\n',
     },
-    remove: {
+    position: {
       code: prog`
 #include <iostream>
 #include <vector>
 
 int main() {
-    std::vector<int> xs = {1, 2, 2, 3};
-    for (size_t i = 0; i < xs.size(); i++) {
-        if (xs[i] == 2) xs.erase(xs.begin() + i);
+    std::vector<int> marks = {72, 35, 90};
+    for (size_t i = 0; i < marks.size(); i++) {
+        std::cout << i << "\n";
     }
-    for (int x : xs) std::cout << x << " ";
 }
 `,
-      line: [7, 6],
+      line: 7,
       kind: 'wrong',
-      shows: '1 2 3 ',
-      why: 'When the first 2 goes, the second one moves into its place. Then i++ steps past it.',
+      shows: '0\n1\n2\n',
+      why: 'Those are the positions, 0 to 2. The loop counts places; the item is what stands there.',
       fix: prog`
 #include <iostream>
 #include <vector>
 
 int main() {
-    std::vector<int> xs = {1, 2, 2, 3};
-    std::erase(xs, 2);           // C++20
-    for (int x : xs) std::cout << x << " ";
+    std::vector<int> marks = {72, 35, 90};
+    for (size_t i = 0; i < marks.size(); i++) {
+        std::cout << marks[i] << "\n";
+    }
 }
 `,
-      out: '1 3 ',
+      out: '72\n35\n90\n',
     },
     'skipped-update': {
       code: prog`
@@ -527,17 +516,17 @@ int main() {
     },
   },
   makes: {
-    doubling: { starter: '#include <iostream>\n\nint main() {\n    int goal;\n    std::cin >> goal;\n\n    // your code here\n}\n' },
-    table: { starter: '#include <iostream>\n\nint main() {\n    int n;\n    std::cin >> n;\n\n    // your code here\n}\n' },
-    above: { starter: '#include <iostream>\n#include <vector>\n\nint main() {\n    std::vector<int> temps;\n    for (int x; std::cin >> x; ) temps.push_back(x);\n\n    // your code here\n}\n' },
-    'first-negative': { starter: '#include <iostream>\n#include <vector>\n\nint main() {\n    std::vector<int> xs;\n    for (int x; std::cin >> x; ) xs.push_back(x);\n\n    // your code here\n}\n' },
-    streak: { starter: '#include <iostream>\n#include <vector>\n\nint main() {\n    std::vector<int> days;\n    for (int x; std::cin >> x; ) days.push_back(x);\n\n    // your code here\n}\n' },
+    doubling: { starter: '#include <iostream>\n\nint main() {\n    int goal;\n    std::cin >> goal;\n\n    // your code here\n}\n', idiom: '`money *= 2` and `++days`: many style guides put the `++` in front.' },
+    table: { starter: '#include <iostream>\n\nint main() {\n    int n;\n    std::cin >> n;\n\n    // your code here\n}\n', idiom: '`i <= 5` when the end counts, `i < n` when you count from 0.' },
+    above: { starter: '#include <iostream>\n#include <vector>\n\nint main() {\n    std::vector<int> temps;\n    for (int x; std::cin >> x; ) temps.push_back(x);\n\n    // your code here\n}\n', idiom: '`for (int t : temps)`: no positions when you only need the items.' },
+    'first-negative': { starter: '#include <iostream>\n#include <vector>\n\nint main() {\n    std::vector<int> xs;\n    for (int x; std::cin >> x; ) xs.push_back(x);\n\n    // your code here\n}\n', idiom: 'The library has this search ready: `std::find_if`. You meet it in the C++ track.' },
+    streak: { starter: '#include <iostream>\n#include <vector>\n\nint main() {\n    std::vector<int> days;\n    for (int x; std::cin >> x; ) days.push_back(x);\n\n    // your code here\n}\n', idiom: '`best = std::max(best, now);` says it in one line.' },
   },
   questions: {
     'lp-while-count': { code: 'int n = 50;\nwhile (n > 1) {\n    n = n / 2;\n}' },
     'lp-while-forever': { code: 'int i = 1;\nwhile (i != 10) {\n    i += 2;\n}' },
     'lp-for-range': { code: 'for (int i = 2; i < 10; i += 3) {\n    std::cout << i << "\\n";\n}' },
-    'lp-each-index': { options: ['for (size_t i = 0; i < marks.size(); i++)', 'for (int m : marks)'], explain: 'Count the positions; the item is marks[i]. The second form gives the items and never says where they are.' },
+    'lp-each-index': { options: ['for (size_t i = 0; i < marks.size(); i++)', 'for (int m : marks)', 'for (int m : marks.size())'], miss: ['', 'This gives the items and never says where they are.', 'size() is one number, not something to walk.'], explain: 'Count the positions; the item is marks[i]. The second form gives the items and never says where they are.' },
     'lp-each-js': { code: 'for (int x : {10, 20}) {\n    std::cout << x << "\\n";\n}' },
     'lp-brk-trace': { code: 'int s = 0;\nfor (int v : {3, -1, 4, 0, 6, 2}) {\n    if (v < 0) continue;\n    if (v == 0) break;\n    s += v;\n}\nstd::cout << s << "\\n";' },
     'lp-brk-inner': { code: 'for (int r = 0; r < 3; r++) {\n    for (int c = 0; c < 3; c++) {\n        if (c == 1) break;\n        std::cout << r << " " << c << "\\n";\n    }\n}' },
