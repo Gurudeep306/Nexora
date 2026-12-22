@@ -2483,8 +2483,8 @@
     1452,
     689
    ],
-   "lessons": 20,
-   "pyqs": 62,
+   "lessons": 22,
+   "pyqs": 60,
    "written": 2,
    "size": {
     "w": 1622,
@@ -2496,8 +2496,8 @@
      "z2"
     ],
     [
-     "07-pushdown-automata",
-     "z5"
+     "09-turing-machines",
+     "z6"
     ],
     [
      "z2",
@@ -2505,11 +2505,11 @@
     ],
     [
      "z3",
-     "07-pushdown-automata"
+     "z4"
     ],
     [
-     "z5",
-     "z6"
+     "z4",
+     "09-turing-machines"
     ]
    ],
    "chapters": [
@@ -2615,37 +2615,29 @@
      ]
     },
     {
-     "id": "07-pushdown-automata",
+     "id": "z4",
      "title": "Pushdown automata",
-     "written": true,
+     "written": false,
      "lessons": [
       {
-       "id": "pda",
-       "title": "Read, run and design a PDA",
-       "href": "/courses/toc/pda",
-       "minutes": 45,
-       "pyq": [
-        "toc/cfg",
-        "toc/regular"
-       ],
-       "pyqs": 15
+       "id": "pushdown-automata",
+       "title": "Pushdown automata",
+       "href": "/courses/toc/skill/pushdown-automata"
       },
       {
-       "id": "cfg-and-pda",
-       "title": "From grammar to machine, and back",
-       "href": "/courses/toc/cfg-and-pda",
-       "minutes": 25
+       "id": "dpda-dcfl",
+       "title": "DPDAs & DCFLs",
+       "href": "/courses/toc/skill/dpda-dcfl"
       },
       {
-       "id": "dpda",
-       "title": "Deterministic PDA and guessing",
-       "href": "/courses/toc/dpda",
-       "minutes": 30,
-       "pyq": [
-        "toc/cfg",
-        "toc/tm"
-       ],
-       "pyqs": 14
+       "id": "cfl-closure",
+       "title": "CFL closure",
+       "href": "/courses/toc/skill/cfl-closure"
+      },
+      {
+       "id": "pumping-lemma-cfl",
+       "title": "Pumping for CFLs",
+       "href": "/courses/toc/skill/pumping-lemma-cfl"
       }
      ],
      "zone": 4,
@@ -2655,24 +2647,51 @@
      ]
     },
     {
-     "id": "z5",
-     "title": "Turing machines",
-     "written": false,
+     "id": "09-turing-machines",
+     "title": "Turing machines and language classes",
+     "written": true,
      "lessons": [
       {
-       "id": "turing-machines",
-       "title": "Turing machines",
-       "href": "/courses/toc/skill/turing-machines"
+       "id": "turing-machine",
+       "title": "Run and design a Turing machine",
+       "href": "/courses/toc/turing-machine",
+       "minutes": 45,
+       "pyq": [
+        "toc/tm",
+        "toc/turing"
+       ],
+       "pyqs": 2
       },
       {
-       "id": "recursive-re",
-       "title": "Recursive & RE sets",
-       "href": "/courses/toc/skill/recursive-re"
+       "id": "tm-variants",
+       "title": "Variants that add no power, and limits that remove it",
+       "href": "/courses/toc/tm-variants",
+       "minutes": 35,
+       "pyq": [
+        "toc/tm"
+       ],
+       "pyqs": 1
+      },
+      {
+       "id": "decidable-recognisable",
+       "title": "Recursive and recursively enumerable languages",
+       "href": "/courses/toc/decidable-recognisable",
+       "minutes": 80,
+       "pyq": [
+        "toc/pumping",
+        "toc/tm"
+       ],
+       "pyqs": 21
       },
       {
        "id": "chomsky-hierarchy",
-       "title": "Chomsky hierarchy",
-       "href": "/courses/toc/skill/chomsky-hierarchy"
+       "title": "The Chomsky hierarchy",
+       "href": "/courses/toc/chomsky-hierarchy",
+       "minutes": 40,
+       "pyq": [
+        "toc/cfg"
+       ],
+       "pyqs": 3
       }
      ],
      "zone": 5,

@@ -9,6 +9,7 @@ import type { FigureSpec } from './figures.ts'
 const Automaton = lazy(() => import('./automata/MachineFigure.tsx').then((m) => ({ default: m.MachineFigure })))
 const KINDS: Record<string, ComponentType<{ spec: never }>> = {
   pushdown: lazy(() => import('./pushdown/PushdownFigure.tsx').then((m) => ({ default: m.PushdownFigure }))),
+  turing: lazy(() => import('./turing/TuringFigure.tsx').then((m) => ({ default: m.TuringFigure }))),
 }
 
 export function FigureByKind({ spec }: { spec: FigureSpec }) {

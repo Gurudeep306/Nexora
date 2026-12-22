@@ -57,6 +57,7 @@ Finite automata have their own drawing inside the library: `client/src/motion/au
 [`automata.md`](automata.md). It uses the same `Figure` shell through its `draw` prop. Strings and languages (cutting,
 joining, powers) are drawn the same way by `client/src/motion/strings/`, guide [`strings-figures.md`](strings-figures.md).
 Stack machines are drawn the same way by `client/src/motion/pushdown/`, guide [`pushdown.md`](pushdown.md).
+Turing machines, language classes and grammars at their gates live in `client/src/motion/turing/`: [`turing.md`](turing.md).
 
 ## The four ways an animation reaches the screen
 

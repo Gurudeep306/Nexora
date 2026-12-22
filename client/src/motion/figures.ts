@@ -10,13 +10,15 @@
 */
 import { machineSpecProblems, type MachineSpec } from './automata/spec.ts'
 import { pushdownProblems, type PushdownSpec } from './pushdown/spec.ts'
+import { turingSpecProblems, type TuringSpec } from './turing/spec.ts'
 
 /** kind → the check that refuses a bad file ([] when it is good). */
 const CHECKS: Record<string, (v: unknown) => string[]> = {
   pushdown: pushdownProblems,
+  turing: turingSpecProblems,
 }
 
-export type FigureSpec = (MachineSpec & { kind?: undefined }) | PushdownSpec
+export type FigureSpec = (MachineSpec & { kind?: undefined }) | PushdownSpec | TuringSpec
 
 export function figureProblems(v: unknown): string[] {
   const kind = v && typeof v === 'object' ? (v as { kind?: unknown }).kind : undefined
