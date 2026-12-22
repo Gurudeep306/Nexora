@@ -6,7 +6,7 @@ const pack: LangPack = {
   lang: 'go',
   animations: {
     'pl-arr-index': prog`
-a := []int{3, 1, 4, 1, 5}      // @start
+// a: the numbers in the picture   @start
 fmt.Println(a[i])              // @where,read
 // the next line                  @after
 `,
@@ -15,7 +15,7 @@ a := []int{3, 1, 4, 1, 5}      // @start
 fmt.Println(a[i])              // @ask,read,stop
 `,
     'pl-arr-insert': prog`
-xs := []int{10, 20, 30, 40}    // @start
+// xs: the list in the picture   @start
 xs = slices.Insert(xs, at, 15) // @shift,put
 fmt.Println(xs)                // @after
 `,

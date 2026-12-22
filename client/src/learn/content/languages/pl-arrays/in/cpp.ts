@@ -6,7 +6,7 @@ const pack: LangPack = {
   lang: 'cpp',
   animations: {
     'pl-arr-index': prog`
-std::vector<int> a = {3, 1, 4, 1, 5};   // @start
+// a: the numbers in the picture   @start
 std::cout << a[i] << "\n";              // @where,read
 // the next line                           @after
 `,
@@ -15,7 +15,7 @@ std::array<int, 5> a = {3, 1, 4, 1, 5}; // @start
 std::cout << a[i] << "\n";              // @where,read
 `,
     'pl-arr-insert': prog`
-std::vector<int> xs = {10, 20, 30, 40}; // @start
+// xs: the list in the picture   @start
 xs.insert(xs.begin() + at, 15);         // @shift,put
 std::cout << xs.size() << "\n";         // @after
 `,

@@ -6,7 +6,7 @@ const pack: LangPack = {
   lang: 'python',
   animations: {
     'pl-arr-index': prog`
-a = [3, 1, 4, 1, 5]    # @start
+# a: the numbers in the picture   @start
 print(a[i])            # @where,read
 # the next line          @after
 `,
@@ -15,7 +15,7 @@ a = [3, 1, 4, 1, 5]    # @start
 print(a[i])            # @ask,read,stop
 `,
     'pl-arr-insert': prog`
-xs = [10, 20, 30, 40]  # @start
+# xs: the list in the picture   @start
 xs.insert(at, 15)      # @shift,put
 print(xs)              # @after
 `,

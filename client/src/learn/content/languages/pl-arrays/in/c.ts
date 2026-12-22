@@ -6,7 +6,7 @@ const pack: LangPack = {
   lang: 'c',
   animations: {
     'pl-arr-index': prog`
-int a[] = {3, 1, 4, 1, 5};   // @start
+// a: the numbers in the picture   @start
 printf("%d\n", a[i]);        // @where,read
 // the next line                @after
 `,
@@ -15,8 +15,7 @@ int a[5] = {3, 1, 4, 1, 5};  // @start
 printf("%d\n", a[i]);        // @where,read
 `,
     'pl-arr-insert': prog`
-int xs[5] = {10, 20, 30, 40};      // @start
-int n = 4;
+// xs: n items and one free place   @start
 for (int j = n; j > at; j--) {
     xs[j] = xs[j - 1];             // @shift
 }

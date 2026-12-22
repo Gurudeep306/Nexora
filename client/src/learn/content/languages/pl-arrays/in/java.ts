@@ -6,7 +6,7 @@ const pack: LangPack = {
   lang: 'java',
   animations: {
     'pl-arr-index': prog`
-int[] a = {3, 1, 4, 1, 5};        // @start
+// a: the numbers in the picture   @start
 System.out.println(a[i]);         // @where,read
 // the next line                     @after
 `,
@@ -15,7 +15,7 @@ int[] a = {3, 1, 4, 1, 5};        // @start
 System.out.println(a[i]);         // @ask,read,stop
 `,
     'pl-arr-insert': prog`
-// xs is 10, 20, 30, 40                @start
+// xs: the list in the picture   @start
 xs.add(at, 15);                   // @shift,put
 System.out.println(xs);           // @after
 `,
