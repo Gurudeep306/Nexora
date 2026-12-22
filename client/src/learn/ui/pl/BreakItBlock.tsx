@@ -5,7 +5,7 @@ import { Icon } from '@/components/icon/Icon'
 import { Button } from '@/components/sc/button'
 import type { PackBreak } from '../../content/languages/pack'
 import type { PlLang } from '../../content/languages/langs'
-import { CodeMorph } from './Code'
+import { CodeMorph, Span, useTokens } from './Code'
 import { Inline } from '../../md'
 import { Beat, FromPack } from './packs'
 
@@ -27,6 +27,8 @@ export function BreakItBlock({ id, title, say, stdin }: { id: string; title: str
 
 function BreakIt({ b, lang, title, say, stdin }: { b: PackBreak; lang: PlLang; title: string; say?: string; stdin?: string }) {
   const [at, setAt] = useState<'code' | 'broken' | 'fixed'>('code')
+  const [tapped, setTapped] = useState<number | null>(null)
+  const wrong = b.line === undefined ? null : [b.line].flat()
   const still = useReducedMotion()
   const lines = (at === 'fixed' ? b.out : b.shows).replace(/\n$/, '').split('\n')
   // A program that never stops prints line after line, as it would in a terminal.
@@ -43,7 +45,21 @@ function BreakIt({ b, lang, title, say, stdin }: { b: PackBreak; lang: PlLang; t
   return (
     <Beat title={title} say={say && <Inline text={say} />} kind="breakit">
       <div className="plb-card">
-        <CodeMorph code={at === 'fixed' ? b.fix : b.code} lang={lang} />
+        {wrong ? (
+          <>
+            {at === 'code' && (
+              <p className="plb-ask">
+                One line is wrong. Tap it, then run the program.
+              </p>
+            )}
+            {at !== 'fixed' && <Lines code={b.code} lang={lang} label={title} tapped={tapped} wrong={at === 'broken' ? wrong : null} onTap={setTapped} />}
+            <div className="plb-gutter" hidden={at !== 'fixed'}>
+              <CodeMorph code={at === 'fixed' ? b.fix : b.code} lang={lang} />
+            </div>
+          </>
+        ) : (
+          <CodeMorph code={at === 'fixed' ? b.fix : b.code} lang={lang} />
+        )}
         {stdin && (
           <p className="plb-quiet">
             Input: <code>{stdin.trim()}</code>
@@ -52,14 +68,14 @@ function BreakIt({ b, lang, title, say, stdin }: { b: PackBreak; lang: PlLang; t
         <div className="plb-actions">
           {at === 'code' ? (
             <Button
-              variant="secondary"
+              variant={wrong && tapped === null ? 'ghost' : 'secondary'}
               size="sm"
               onClick={() => {
                 setN(0)
                 setAt('broken')
               }}
             >
-              Run it
+              {wrong && tapped === null ? 'Not sure? Run it' : 'Run it'}
             </Button>
           ) : (
             <Button variant="secondary" size="sm" onClick={() => setAt(at === 'fixed' ? 'broken' : 'fixed')} disabled={!over}>
@@ -78,11 +94,48 @@ function BreakIt({ b, lang, title, say, stdin }: { b: PackBreak; lang: PlLang; t
               <pre className="plb-out" tabIndex={0} aria-label={at === 'fixed' ? 'Output' : 'What it says'}>
                 {shown.join('\n') || (over ? '(nothing printed)' : ' ')}
               </pre>
-              {over && at === 'broken' && <p className="plb-say"><Inline text={b.why} /></p>}
+              {over && at === 'broken' && (
+                <p className="plb-say">
+                  {wrong && tapped !== null && <span className="plb-strong">{wrong.includes(tapped) ? 'You found the line.' : `Look at line ${wrong[0]}.`}</span>} <Inline text={b.why} />
+                </p>
+              )}
             </>
           )}
         </div>
       </div>
     </Beat>
+  )
+}
+
+/** The program with every line a button: one is tapped, and after the run the wrong one is marked. */
+function Lines({ code: source, lang, label, tapped, wrong, onTap }: { code: string; lang: PlLang; label: string; tapped: number | null; wrong: number[] | null; onTap: (line: number) => void }) {
+  const code = source.trimEnd()
+  const tokens = useTokens(code, lang)
+  return (
+    <div className="plb-taps" role="group" aria-label={`Which line is wrong? ${label}`}>
+      <div>
+        {code.split('\n').map((l, i) => {
+          const n = i + 1
+          const state = wrong ? (wrong.includes(n) && (tapped === n || n === wrong[0]) ? 'wrong' : tapped === n ? 'other' : undefined) : tapped === n ? 'on' : undefined
+          const body = (
+            <>
+              <span className="plb-tap-n">{n}</span>
+              <span>
+                <Span text={l} tokens={tokens?.[i]} lang={lang} />
+              </span>
+            </>
+          )
+          return l.trim() && !wrong ? (
+            <button key={i} type="button" className="plb-tap" data-state={state} aria-pressed={tapped === n} onClick={() => onTap(n)}>
+              {body}
+            </button>
+          ) : (
+            <div key={i} className="plb-tap" data-state={state}>
+              {body}
+            </div>
+          )
+        })}
+      </div>
+    </div>
   )
 }

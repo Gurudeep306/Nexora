@@ -9,7 +9,7 @@ import type { PackMake } from '../../content/languages/pack'
 import { plInfo, type PlLang } from '../../content/languages/langs'
 import { isDone, mark, qKey, useProgress } from '../../progress'
 import { Inline } from '../../md'
-import type { Block } from '../../types'
+import type { Block, Slip } from '../../types'
 import { CodeText } from './Code'
 import { Done } from './ArrangeBlock'
 import { Beat, FromPack } from './packs'
@@ -62,6 +62,21 @@ const tidy = (s: string, exact?: boolean) =>
         .join('\n')
         .trim()
 
+/** The known mistake that prints exactly what this program printed, on every test. */
+function slipOf(b: Make, lang: PlLang, reply: JudgeReply): Slip | undefined {
+  return b.slips?.find(
+    (s) =>
+      (!s.langs || s.langs.includes(lang)) &&
+      b.tests.every((_, i) => {
+        const r = reply.results[i]
+        const out = s.out[i]
+        if (!r) return false
+        const ended = r.verdict === 'AC' || r.verdict === 'WA'
+        return out === null ? r.verdict === 'TLE' : ended && tidy(r.actual, b.exact) === tidy(out, b.exact)
+      }),
+  )
+}
+
 type State = { at: 'idle' } | { at: 'running' } | { at: 'failed'; message: string } | { at: 'done'; reply: JudgeReply; passed: boolean[] }
 
 function MakeTask({ b, m, lang, topic }: { b: Make; m: PackMake; lang: PlLang; topic: string }) {
@@ -110,6 +125,7 @@ function MakeTask({ b, m, lang, topic }: { b: Make; m: PackMake; lang: PlLang; t
   const all = !!done && !done.reply.compileError && done.passed.every(Boolean)
   const compile = done?.reply.compileError
   const lines = code.split('\n').length
+  const slip = done && !compile && !all ? slipOf(b, lang, done.reply) : undefined
   const bad = done && !compile ? done.passed.findIndex((p) => !p) : -1
 
   return (
@@ -179,6 +195,8 @@ function MakeTask({ b, m, lang, topic }: { b: Make; m: PackMake; lang: PlLang; t
               {compile}
             </pre>
           )}
+          {slip && <p className="plb-say"><Inline text={slip.say} /></p>}
+          {all && m.idiom && <p className="plb-say"><span className="plb-strong">The {info.label} way:</span> <Inline text={m.idiom} /></p>}
           {bad >= 0 && <Failed test={b.tests[bad]} n={bad + 1} got={done!.reply.results[bad]} />}
         </div>
         {solution && (

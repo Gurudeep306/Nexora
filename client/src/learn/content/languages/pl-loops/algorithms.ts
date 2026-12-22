@@ -37,6 +37,8 @@ export const ring: Algorithm = {
       let pass = 0
       for (;;) {
         R.pass(pass + 1).go('test')
+        // Before the last test: does the body run again with n at 0?
+        if (n <= 0 && pass) t.ask({ q: `n is now ${n}. Does the body run again?`, answer: 'No', wrong: ['Yes, once', 'Yes, forever'] })
         if (n <= 0) {
           t.step('stop', `Is ${n} above 0? No. Leave the loop.`, { n })
           break
