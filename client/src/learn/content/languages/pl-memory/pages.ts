@@ -106,7 +106,7 @@ export const objects: Page = {
   summary: 'What b = a really copies when a is a list.',
   minutes: 7,
   blocks: [
-    { t: 'viz', algo: 'pl-mem-copy', caption: 'The same line, `b = a`, shares in some languages, copies in C++ and moves in Rust.' },
+    { t: 'viz', algo: 'pl-mem-copy', caption: 'The same line, b = a, shares in some languages, copies in C++ and moves in Rust.' },
     { t: 'syntax', id: 'objects', title: 'The same list, and a new one' },
     {
       t: 'bridge',
