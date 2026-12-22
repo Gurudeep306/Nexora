@@ -9,7 +9,6 @@ import { useEffect, useMemo, useState } from 'react'
 import { Link, useNavigate, useSearchParams } from 'react-router-dom'
 import { tinykeys } from 'tinykeys'
 import { Button } from '@/components/sc/button'
-import { Dropdown } from '@/components/sc/dropdown'
 import { Table, TableBody, TableCell, TableHead, TableHeader, TableRow } from '@/components/sc/table'
 import { ErrorRow } from '@/components/page/ErrorRow'
 import { isTyping } from '@/components/shell/keys/keymap'
@@ -19,7 +18,6 @@ import { api } from '@/lib/api'
 import { GATE_ROUTES, gateApi, type GateTest, type TestConfig } from '@/gate/api'
 import { OFFICIAL_MOCK_URL } from '@/gate/examSchedule'
 import { GateFrame } from '@/gate/ink/GateFrame'
-import { gatePace } from '@/gate/ink/pace'
 import { TestBuilderSheet } from '@/gate/ink/TestBuilderSheet'
 import { useGateExam } from '@/gate/shell/examStore'
 import { createTest, listTests } from '@/gate/tests/testsData'
@@ -50,12 +48,13 @@ export default function GateTestsInk() {
     () =>
       Object.entries(meta.data?.subjects?.[exam] ?? {})
         .filter(([id]) => id !== 'legacy')
-        .map(([id, s]) => ({ value: id, label: s.name })),
+        
+        .map(([id, s]) => {
+          const have = meta.data?.counts.forTests?.[exam]
+          return { id, name: s.name, topics: Object.keys(s.topics).filter((t) => !have || have[`${id}/${t}`]).length, questions: have?.[id] }
+        }),
     [meta.data, exam],
   )
-  const [sectional, setSectional] = useState('')
-  const sectionalId = sectional || subjects[0]?.value || ''
-
   // Papers of the chosen exam (IT papers sit under CSE), newest first, grouped by year.
   const byYear = useMemo(() => {
     const ps = (meta.data?.papers ?? []).filter((p) => (exam === 'DA' ? p.exam === 'DA' : p.exam !== 'DA'))
@@ -79,18 +78,11 @@ export default function GateTestsInk() {
       setBusy(null)
     }
   }
-  const STARTS: { key: string; name: string; line: string; config: () => TestConfig; pick?: boolean }[] = [
+  const STARTS: { key: string; name: string; line: string; config: () => TestConfig }[] = [
     { key: 'full', name: 'Full paper', line: '65 questions · 3 h · GATE pattern', config: () => ({ title: 'Full mock', exam, count: 65, durationMin: 180, negativeMarking: true, focus: 'any' }) },
-    {
-      key: 'sectional',
-      name: 'Sectional',
-      line: `20 questions · ${gatePace(20)} min`,
-      pick: true,
-      config: () => ({ title: `${subjects.find((s) => s.value === sectionalId)?.label ?? 'Sectional'} test`, exam, subjects: sectionalId ? [sectionalId] : undefined, count: 20, durationMin: gatePace(20), negativeMarking: true, focus: 'any' }),
-    },
     { key: 'quick', name: 'Quick', line: '15 questions · 30 min', config: () => ({ title: 'Quick 30', exam, count: 15, durationMin: 30, negativeMarking: true, focus: 'unseen' }) },
   ]
-  const build = () => setParams((p) => new URLSearchParams([...p, ['build', '1']]), { replace: false })
+  const build = (subject?: string) => setParams((p) => new URLSearchParams([...p, ['build', '1'], ...(subject ? [['subjects', subject]] : [])]), { replace: false })
 
   useEffect(() => {
     if (!account.singleKeys) return
@@ -114,8 +106,8 @@ export default function GateTestsInk() {
       title="Tests"
       fact="Timed tests in the exam console, with a full report after."
       primary={
-        <Button onClick={build} aria-keyshortcuts="b">
-          Build a test
+        <Button onClick={() => build()} aria-keyshortcuts="b">
+          Build a mock
         </Button>
       }
     >
@@ -139,18 +131,6 @@ export default function GateTestsInk() {
                 <span className="tsi-name">{s.name}</span>
                 <span className="tsi-line tnum">
                   {s.line}
-                  {s.pick && subjects.length > 0 && (
-                    <>
-                      {' · '}
-                      <Dropdown aria-label="Subject for the sectional test" value={sectionalId} onChange={(e) => setSectional(e.target.value)} className="tsi-select">
-                        {subjects.map((o) => (
-                          <option key={o.value} value={o.value}>
-                            {o.label}
-                          </option>
-                        ))}
-                      </Dropdown>
-                    </>
-                  )}
                 </span>
                 <Button id={`tsi-start-${s.key}`} variant="outline" disabled={busy !== null} onClick={() => void start(s.key, s.config())} aria-keyshortcuts={s.key === 'full' ? 'f' : undefined}>
                   {busy === s.key ? 'Building…' : 'Start'}
@@ -160,13 +140,34 @@ export default function GateTestsInk() {
             ))}
           </ul>
           <p className="tsi-quiet">
-            Mistakes, weak topics and questions you haven't tried are in{' '}
-            <button type="button" className="tsi-link" onClick={build}>
-              Build a test
+            Your mistakes, weak topics, saved questions and questions you haven't tried are in{' '}
+            <button type="button" className="tsi-link" onClick={() => build()}>
+              Build a mock
             </button>{' '}
-            under From.
+            under Filters.
           </p>
         </section>
+
+        {subjects.length > 0 && (
+          <section aria-labelledby="tsi-subjects-h">
+            <h2 id="tsi-subjects-h" className="tsi-h">
+              Mock by subject
+            </h2>
+            <p className="tsi-quiet">Pick a subject, then its topics, the marks and the time.</p>
+            <ul className="tsi-subjects">
+              {subjects.map((s) => (
+                <li key={s.id}>
+                  <button type="button" className="tsi-subject" onClick={() => build(s.id)}>
+                    <span className="tsi-name">{s.name}</span>
+                    <span className="tsi-line tnum">
+                      {s.topics} topics{s.questions ? ` · ${s.questions.toLocaleString('en-IN')} questions` : ''}
+                    </span>
+                  </button>
+                </li>
+              ))}
+            </ul>
+          </section>
+        )}
 
         <section id="papers" aria-labelledby="tsi-papers-h">
           <div className="tsi-head">
@@ -210,7 +211,7 @@ export default function GateTestsInk() {
                       const left = o && mine.data ? o.endsAt - mine.data.now : 0
                       const label = mixed ? paperName(p) : p.set ? `Set ${p.set}` : 'Sit'
                       return o ? (
-                        // A sitting left open is secondary too: the page keeps one primary, "Build a test".
+                        // A sitting left open is secondary too: the page keeps one primary, "Build a mock".
                         <Button key={p.id} size="sm" variant="secondary" data-open render={<Link to={`${GATE_ROUTES.cbt}/${encodeURIComponent(p.id)}`} />}>
                           {o.overdue || left <= 0 ? 'Finish' : `Resume ${label === 'Sit' ? '' : label} · ${clock(left)}`}
                         </Button>

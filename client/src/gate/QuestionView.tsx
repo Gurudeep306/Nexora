@@ -505,7 +505,7 @@ export function QuestionView({
 
         {/* ── Worked solution: open on a wrong answer, folded on a right one ── */}
         {(showSolution || hasChecked) && (
-          <SolutionBlock open={showSolution} onToggle={() => toggleSolution()} credit={`${paperLabel(q)}, ${qLabel(q)}. Answer key from the official paper.`}>
+          <SolutionBlock open={showSolution} onToggle={() => toggleSolution()} credit={`${paperLabel(q)}, ${qLabel(q)}. ${q.mock ? 'Written and checked by Nexora.' : 'Answer key from the official paper.'}`}>
             <AnimatePresence initial={false}>
               {showSolution && (
                 <motion.div initial={{ opacity: 0, y: 8 }} animate={{ opacity: 1, y: 0 }} exit={{ opacity: 0, y: 8 }} transition={{ duration: 0.3, ease: [0.22, 1, 0.36, 1] }}>
@@ -553,7 +553,7 @@ export function QuestionView({
       {insights && mode !== 'test' && (
         <Suspense fallback={null}>
           <HandSolutions kind="gate" target={q.id} revealed={answered} openSignal={handSignal} />
-          <ExplainVideos kind="gate" target={q.id} about={`GATE ${q.year} · Q${q.number ?? ''}`} revealed={answered} />
+          <ExplainVideos kind="gate" target={q.id} about={`${q.mock ? 'Nexora mock' : `GATE ${q.year}`} · Q${q.number ?? ''}`} revealed={answered} />
         </Suspense>
       )}
 
