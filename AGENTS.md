@@ -780,13 +780,15 @@ the model farm.
   lessons. The blueprint, defaults and phases are in `docs/voice/BLUEPRINT.md`,
   with the research in `docs/voice/research/`. Training data must not come
   from closed models' outputs (their terms forbid it).
-- **Programming languages course (being written):** `/learn/languages`, one
+- **Programming languages course (being rebuilt):** the plan and the quality
+  bar are `docs/languages/PLAN.md`, the split into parts `docs/languages/PARTS.md`;
+  take a part from there. `/learn/languages`, one
   course for C, C++, Java, Python, JavaScript, Go and Rust: a shared path, then
   a track per language (OOP and the library live there). **How to write a stop:
   `client/src/learn/content/languages/AUTHORING.md`, with `pl-loops` as the
   example**: shared pages name things by id, `in/<language>.ts` holds
-  everything in one language, and the blocks are watch, syntax, bridge,
-  predict, break it, arrange, make. At most 150 words a page. Folders are
+  everything in one language, and the blocks are watch, syntax,
+  predict, break it, arrange, make, bridge. At most 150 words a page. Folders are
   found by name; the order is in `path/` and `tracks/`. Topics without an
   `in/` folder are in the old format and keep working (old spec
   `docs/languages/README.md`). Every lab is compiled, run and compared byte
