@@ -1,6 +1,6 @@
 {
  "title": "Contains aa, never bb",
- "hint": "Top row: aa not found yet. Bottom row: found.",
+ "hint": "A tick means that aa was found.",
  "tabs": [
   "build",
   "run"

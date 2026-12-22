@@ -4,7 +4,7 @@
 
 A written machine gives each state a place and what it remembers, each row its arrows in the alphabet's order, and each
 build step what appears in it. Nothing is saved unless the build draws every state, arrow and double ring exactly once.
-What the machines accept is proved in ch02_examples.py.
+What the machines accept is proved in _examples02.py.
 """
 import json
 import os
@@ -124,7 +124,7 @@ written("ends-exact", "Exactly two 0s at the end", "The number is how many 0s th
          ("A 1 starts again", "After a 1 the string ends in no 0 at all, so even “too many” is repaired. There is no dead state.", "", "0:1 1:1 2:1 3:1"),
          ("Accept only 2", "“Ends with 00” would also accept 3+, and then 2 and 3+ would be one state. Here they are two: 4 states.", "", "", "2")])
 family("differ", "First and last symbol differ", "A state’s name is “first … latest”.", "ab,aba,b", kind="first-last", same=False, alphabet=AB)
-written("first-or-last", "Starts with a or ends with a", "The upper branch has already won.", "abb,bba,bab", AB, "ε", "ok ba",
+written("first-or-last", "Starts with a or ends with a", "A first a has already won.", "abb,bba,bab", AB, "ε", "ok ba",
         {"ε": (0, 0.7, "nothing read"), "ok": (1.5, 0, "starts with a, final", "a…"), "bb": (1.5, 1.4, "starts with b and ends in b", "b…b"), "ba": (3, 1.4, "starts with b and ends in a", "b…a")},
         {"ε": "ok bb", "ok": "ok ok", "bb": "ba bb", "ba": "ba bb"},
         [("A first a wins at once", "The “or” is already true, so nothing after it matters.", "ε ok", "ε:a ok:ab", "ok"),
@@ -136,7 +136,7 @@ written("comes-back", "The first symbol comes back", "Each branch waits for one 
         [("Remember the first symbol", "One branch for a and one for b, because they wait for different things.", "ε a b", "ε:ab"),
          ("Wait", "The other symbol changes nothing.", "", "a:b b:a"),
          ("It came back", "Once it has, the first symbol may be forgotten. The branches meet in one state. Total: 4, not 5.", "ok", "a:a b:b ok:ab", "ok")])
-family("contains-10", "Contains 10", "The two states on the left hold every string without 10.", "0011,0110", kind="contains", w="10", alphabet=ZO)
+family("contains-10", "Contains 10", "The states ε and 1 hold every string without 10.", "0011,0110", kind="contains", w="10", alphabet=ZO)
 written("both-found", "Contains an a and a b", "A state’s name is the set found so far.", "aab,bbb,ba", AB, "none", "both",
         {"none": (0, 0.8, "found nothing", "∅"), "a": (1.4, 0, "found a only", "{a}"), "b": (1.4, 1.6, "found b only", "{b}"), "both": (2.8, 0.8, "found both, final", "{a,b}")},
         {"none": "a b", "a": "a both", "b": "both b", "both": "both both"},
@@ -149,7 +149,7 @@ written("two-patterns", "Contains 00 or 11", "Only the latest symbol is remember
         [("The latest symbol", "A pair can start at any place, so remember only the last symbol.", "ε 0 1", "ε:01"),
          ("No pair: switch", "01 or 10 breaks one search and starts the other.", "", "0:1 1:0"),
          ("A pair is final", "Both patterns lead to the same loop. Total: 4, though 3 + 3 came from the two patterns alone.", "ok", "0:0 1:1 ok:01", "ok")])
-written("wanted-forbidden", "Contains aa, never bb", "Top row: aa not found yet. Bottom row: found.", "baab,abab,aabb", AB, "ε", "Fa Fb",
+written("wanted-forbidden", "Contains aa, never bb", "A tick means that aa was found.", "baab,abab,aabb", AB, "ε", "Fa Fb",
         {"ε": (0, 0, "nothing read"), "a": (1.3, 0, "ends in one a, no aa yet"), "b": (2.6, 0, "ends in b, no aa yet"), "Fa": (1.3, 1.5, "aa found, ends in a", "✓a"), "Fb": (2.6, 1.5, "aa found, ends in b", "✓b"), "x": (3.9, 0.75, "bb was read")},
         {"ε": "a b", "a": "Fa b", "b": "a x", "Fa": "Fa Fb", "Fb": "Fa x", "x": "x x"},
         [("Before aa", "Only the latest symbol matters. It can be the first half of aa or of bb.", "ε a b", "ε:ab a:b b:a"),
@@ -200,7 +200,7 @@ written("free-letter", "Even a’s and even b’s, c is free", "Name: a’s mod 
         {"00": (0, 0, "even a’s, even b’s", "0,0"), "10": (1.7, 0, "odd a’s, even b’s", "1,0"), "01": (0, 1.7, "even a’s, odd b’s", "0,1"), "11": (1.7, 1.7, "odd a’s, odd b’s", "1,1")},
         {"00": "10 01 00", "10": "00 11 10", "01": "11 00 01", "11": "01 10 11"},
         [("The grid for a and b", "Two remainders mod 2 give 4 pairs.", "00 10 01 11", ""),
-         ("a moves across, b moves down", "Two of the same bring you back.", "", "00:ab 10:ab 01:ab 11:ab"),
+         ("a changes the first number, b the second", "Two of the same bring you back.", "", "00:ab 10:ab 01:ab 11:ab"),
          ("c moves nothing", "The question never asks about c, so it loops on every state.", "", "00:c 10:c 01:c 11:c"),
          ("Accept 0,0", "Both even. Still 4 states: a third letter does not add a third count.", "", "", "00")])
 written("weights", "a counts 1, b counts 2, mod 4", "A state’s name is a’s + 2 · b’s, mod 4.", "aab,bb,ab", AB, "0", "0",
@@ -228,8 +228,8 @@ G = {f"{i}{j}": (i * 1.7, j * 1.5, f"{['no a', 'one a', 'two or more a’s'][i]}
 written("limits-or", "At most one a or at most one b", "Name: a’s, b’s. 2+ means two or more.", "aab,aabb,abbb", AB, "00", " ".join(q for q in G if q != "22"),
         G, {f"{i}{j}": f"{min(2, i + 1)}{j} {i}{min(2, j + 1)}" for i in range(3) for j in range(3)},
         [("Keep both counts", "Each count is 0, 1 or 2+. A broken limit is not fatal here, because the other one may still hold: 3 · 3 = 9 pairs.", " ".join(G), ""),
-         ("a moves right", "It stops at 2+.", "", " ".join(f"{q}:a" for q in G)),
-         ("b moves down", "It stops at 2+.", "", " ".join(f"{q}:b" for q in G)),
+         ("a adds one to the first number", "It stops at 2+.", "", " ".join(f"{q}:a" for q in G)),
+         ("b adds one to the second", "It stops at 2+.", "", " ".join(f"{q}:b" for q in G)),
          ("One corner rejects", "Only with two or more of both are both limits broken. That corner is the dead state, so nothing is added: 9.", "", "", " ".join(q for q in G if q != "22"))])
 family("even-number", "Even binary numbers", "The state is the remainder mod 2, which is the last bit.", "110,101,", kind="divisible", n=2)
 family("rem-2-of-4", "Remainder 2 mod 4", "The last two bits decide.", "110,100,10", kind="divisible", n=4, r=2)

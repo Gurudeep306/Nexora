@@ -202,8 +202,8 @@ function grid(f: Extract<Family, { kind: 'grid' }>): Built {
     machine: { alphabet, states, start: id(0, 0), accept, delta },
     steps: [
       { title: 'Two things to remember', text: `Keep both remainders at once: number of ${a}'s mod ${m}, then number of ${b}'s mod ${n}. That is ${m} × ${n} = ${m * n} pairs.`, states: states.map((s) => s.id) },
-      { title: `${a} moves across`, text: `Reading ${a} changes only the first number. After ${m - 1} it wraps to 0.`, arcs: cells.map(([i, j]) => [id(i, j), a]) },
-      { title: `${b} moves down`, text: `Reading ${b} changes only the second number. After ${n - 1} it wraps to 0.`, arcs: cells.map(([i, j]) => [id(i, j), b]) },
+      { title: `${a} changes the first number`, text: `The second stays. After ${m - 1} it wraps to 0.`, arcs: cells.map(([i, j]) => [id(i, j), a]) },
+      { title: `${b} changes the second number`, text: `The first stays. After ${n - 1} it wraps to 0.`, arcs: cells.map(([i, j]) => [id(i, j), b]) },
       when === 'both'
         ? { title: 'Accept 0,0', text: `“And” means both remainders are 0. Only one state accepts.`, accept }
         : when === 'either'
