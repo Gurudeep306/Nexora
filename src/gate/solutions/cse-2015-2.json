@@ -1773,12 +1773,16 @@
       ],
       "steps": [
         {
-          "title": "Count elements",
-          "body": "$\\{0,1,\\ldots,10\\}$ has $10 - 0 + 1 = 11$ elements."
+          "title": "Count the elements",
+          "body": "The set runs from $0$ to $10$ and includes both ends: $10 - 0 + 1 = 11$ elements. Forgetting $0$ would give $10$."
         },
         {
-          "title": "Power set size",
-          "body": "$|\\mathcal P(S)| = 2^{11} = 2048$."
+          "title": "Subsets of an 11-element set",
+          "body": "Each element is either in or out of a subset, so there are $2$ choices, $11$ times: $2^{11}$."
+        },
+        {
+          "title": "Compute",
+          "body": "$2^{11} = 2048$."
         }
       ],
       "answer": {
@@ -4153,12 +4157,16 @@
       ],
       "steps": [
         {
-          "title": "Counts",
-          "body": "All functions $X \\to Y$: $20^2 = 400$. One-to-one: $20 \\times 19 = 380$."
+          "title": "Count all functions",
+          "body": "Each of the $2$ elements of $X$ can go to any of the $20$ elements of $Y$: $20 \\times 20 = 400$."
         },
         {
-          "title": "Probability",
-          "body": "$$\\frac{380}{400} = 0.95$$"
+          "title": "Count the one-to-one functions",
+          "body": "The first element has $20$ choices. The second must go somewhere else, so it has $19$: $20 \\times 19 = 380$."
+        },
+        {
+          "title": "Divide",
+          "body": "$\\frac{380}{400} = 0.95$. Quick check: the second element misses the first one's image with probability $\\frac{19}{20} = 0.95$."
         }
       ],
       "answer": {

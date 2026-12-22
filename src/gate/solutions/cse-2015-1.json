@@ -846,54 +846,62 @@
       "verification": "`SELECT DISTINCT` is the exact equivalent of $\\pi$, confirming plain SELECT keeps duplicates."
     },
     "cse-2015-1-cs-8": {
-      "approach": "In a three-address format each address field is a general operand specifier: it may name a memory location or a register, and an accumulator is just one register that can be designated.",
+      "approach": "An address field exists to **name** an operand. So ask which of S1, S2, S3 is something that has to be named; an *implied* operand, by definition, is not.",
       "concepts": [
         "Instruction formats",
         "Addressing modes"
       ],
       "steps": [
         {
-          "title": "Memory and register",
-          "body": "Three-address instructions like `ADD R1, A, B` or `ADD X, Y, Z` use fields that point to memory operands (S1) or processor registers (S2)."
+          "title": "What a three-address instruction holds",
+          "body": "It has an opcode and three address fields: two sources and one destination. Example: `ADD R1, R2, X` means $R1 \\leftarrow R2 + M[X]$."
         },
         {
-          "title": "Accumulator",
-          "body": "An accumulator is a processor register; a field can designate it as the source/destination, so S3 is also possible. GATE's official key accepts all three."
+          "title": "S1 and S2 can be named",
+          "body": "A field can hold a memory address (`X` above), so it can specify a **memory operand** (S1). It can hold a register number (`R1`, `R2`), so it can specify a **processor register** (S2)."
+        },
+        {
+          "title": "S3 cannot",
+          "body": "An **implied** accumulator is used without being written in the instruction. That is how one-address machines work: `ADD X` means $AC \\leftarrow AC + M[X]$, and AC appears in no field. A three-address instruction names all three operands, so nothing is implied."
+        },
+        {
+          "title": "Conclusion",
+          "body": "Each field specifies either S1 or S2: option **(A)**."
         }
       ],
       "answer": {
-        "value": "All of S1, S2 and S3",
+        "value": "Either S1 or S2 — option **(A)**",
         "choice": [
-          "D"
+          "A"
         ],
         "matchesKey": true
       },
       "optionAnalysis": [
         {
           "option": "A",
-          "correct": false,
-          "reason": "Omits the accumulator possibility accepted by the official key."
+          "correct": true,
+          "reason": "A field holds a memory address or a register number."
         },
         {
           "option": "B",
           "correct": false,
-          "reason": "Omits memory operands, which three-address formats certainly allow."
+          "reason": "Leaves out memory operands and includes the implied accumulator, which no field names."
         },
         {
           "option": "C",
           "correct": false,
-          "reason": "Excludes memory operands."
+          "reason": "Leaves out memory operands and includes the implied accumulator."
         },
         {
           "option": "D",
-          "correct": true,
-          "reason": "Correct (official key): a field can specify a memory operand, a register, or the accumulator register."
+          "correct": false,
+          "reason": "S3 is wrong: an operand that is *implied* does not need an address field."
         }
       ],
       "pitfalls": [
-        "Over-reading \"implied\" — the official answer treats the accumulator as one more register a field may refer to."
+        "Treating \"implied accumulator\" as one more register you can name. The word *implied* means the opcode already fixes it, as in one-address machines."
       ],
-      "verification": "Matches the official GATE 2015 Set 1 answer key (D)."
+      "verification": "Compare formats: zero-address (stack, all operands implied), one-address (accumulator implied), two- and three-address (every operand named by a field, in memory or a register)."
     },
     "cse-2015-1-cs-9": {
       "approach": "Enumerate the interleavings of the two read–write pairs; only the order of the reads and writes of B matters.",

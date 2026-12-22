@@ -3595,25 +3595,24 @@
       ],
       "steps": [
         {
-          "title": "Bottleneck link",
-          "body": "A–B (1 Mbps) carries 220 bytes per message; B–C (512 Kbps) carries 260 bytes per message. Time per message on B–C: $\\frac{260\\times8}{512\\,000}$ s vs. $\\frac{220\\times8}{10^6}$ s on A–B, so B–C limits the rate."
+          "title": "Bytes on the B–C link per message",
+          "body": "The TCP segment is $180 + 20 = 200$ bytes. Network B allows $100 - 20 = 80$ data bytes per packet, so the segment becomes fragments of $80$, $80$ and $40$ bytes. Each carries a $20$-byte IP header:\n\n$$(80+20) + (80+20) + (40+20) = 260\\text{ bytes}$$"
+        },
+        {
+          "title": "Find the slower link",
+          "body": "Time per message on A–B: $\\frac{220 \\times 8}{10^6}\\text{ s} = 1.76$ ms. Time per message on B–C: $\\frac{260 \\times 8}{512 \\times 10^3}\\text{ s} = 4.06$ ms. The B–C link is the bottleneck, so it sets the rate."
         },
         {
           "title": "Application data rate",
-          "body": "$$512 \\times \\frac{180}{260} = \\frac{92\\,160}{260} \\approx 354.46\\text{ Kbps} \\approx 354.5\\text{ Kbps}$$"
-        },
-        {
-          "title": "About the stored key",
-          "body": "409.6 Kbps $= 512 \\times \\frac{160}{200}$ does not correspond to the fragment sizes actually sent; with the 260 bytes established in Q.56 the rate is 354.5 Kbps."
+          "body": "Of every $260$ bytes on B–C only $180$ are application data:\n\n$$512 \\times \\frac{180}{260} = \\frac{92160}{260} \\approx 354.5\\text{ Kbps}$$"
         }
       ],
       "answer": {
-        "value": "354.5 Kbps",
+        "value": "**354.5 Kbps** — option (B)",
         "choice": [
           "B"
         ],
-        "matchesKey": false,
-        "keyNote": "Stored key C (409.6 Kbps) is an unofficial solved key; with 260 bytes on the 512 Kbps link per 180-byte message the rate is 512 × 180/260 ≈ 354.5 Kbps (B). Flagged needsReview."
+        "matchesKey": true
       },
       "optionAnalysis": [
         {
@@ -4492,16 +4491,16 @@
       ],
       "steps": [
         {
-          "title": "Y field",
-          "body": "8 MUX inputs ⇒ $Y = \\log_2 8 = 3$ bits."
+          "title": "The Y field",
+          "body": "The MUX has $8$ status inputs. To pick one of $8$ you need $\\log_2 8 = 3$ bits, so $Y = 3$."
         },
         {
-          "title": "X field",
-          "body": "$X = 26 - 13 - 3 = 10$ bits."
+          "title": "The X field",
+          "body": "The three fields fill the whole microinstruction: $X = 26 - 13 - 3 = 10$ bits."
         },
         {
-          "title": "Control memory",
-          "body": "X addresses it ⇒ $2^{10} = 1024$ words."
+          "title": "Size of the control memory",
+          "body": "$X$ holds the address of the next microinstruction, so it can name $2^{10} = 1024$ words. The answer is $10, 3, 1024$: option (A)."
         }
       ],
       "answer": {

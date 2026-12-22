@@ -4880,12 +4880,16 @@
       "given": "| | value |\n|---|---|\n| cache | 32 KB, block 32 B |\n| address | 32 bits |\n| 2-to-1 MUX | 0.6 ns |\n| $k$-bit comparator | $k/10$ ns |",
       "steps": [
         {
-          "title": "Address split",
-          "body": "Lines $=32\\text{K}/32=1024=2^{10}$: index 10 bits, offset 5 bits, tag $=32-10-5=17$ bits."
+          "title": "Lines in the cache",
+          "body": "$\\frac{32 \\text{ KB}}{32 \\text{ B}} = \\frac{2^{15}}{2^5} = 2^{10} = 1024$ lines."
         },
         {
-          "title": "Latency",
-          "body": "$h_2=\\dfrac{17}{10}=1.7$ ns."
+          "title": "Split the 32-bit address",
+          "body": "Offset $5$ bits, index $10$ bits, so the tag is $32 - 10 - 5 = 17$ bits."
+        },
+        {
+          "title": "Hit latency",
+          "body": "Only one block can match, so there is one $17$-bit comparison and no multiplexer: $h_2 = \\frac{17}{10} = 1.7$ ns, option (D)."
         }
       ],
       "answer": {

@@ -600,12 +600,16 @@
       ],
       "steps": [
         {
-          "title": "Possible orders",
-          "body": "$|L|$ divides $15$, so $|L| \\in \\{1, 3, 5, 15\\}$."
+          "title": "Which sizes are possible",
+          "body": "By Lagrange's theorem the size of a subgroup divides the size of the group. The divisors of $15$ are $1, 3, 5, 15$."
         },
         {
-          "title": "Apply the conditions",
-          "body": "$|L| \\ge 4$ removes 1 and 3; $L \\ne G$ removes 15. Hence $|L| = 5$."
+          "title": "Use the two conditions",
+          "body": "$L \\ne G$ removes $15$. Size at least $4$ removes $1$ and $3$."
+        },
+        {
+          "title": "Answer",
+          "body": "Only $5$ is left, so $|L| = 5$."
         }
       ],
       "answer": {
@@ -2722,79 +2726,67 @@
       "verification": "Equivalent form: 10 + 80 + 0.4 × 80 = 122."
     },
     "cse-2014-3-cs-34": {
-      "approach": "Build the DAG statement by statement: one leaf for each initial value used and one interior node for each distinct computation. No node can be reused, because no operator is ever applied to the same operands twice.",
+      "approach": "The question asks for the **minimum** DAG, so simplify with algebra first. Two of the five statements only recompute values that already exist, so they add names, not nodes.",
       "concepts": [
         "DAG of a basic block",
         "Common subexpressions"
       ],
       "steps": [
         {
-          "title": "Leaves",
-          "body": "Initial values used: $b_0, c_0, d_0$, giving 3 leaf nodes.",
-          "scene": {
-            "tones": {
-              "b": "info",
-              "c": "info",
-              "d": "info"
-            },
-            "caption": "3 leaves: initial b, c, d"
-          }
+          "title": "Write each value in terms of the initial values",
+          "body": "Let $b_0, c_0, d_0$ be the values at the start.\n\n1. $a = b_0 + c_0$\n2. $c = a + d_0$ (call this $c_1$)\n3. $d = b_0 + c_1$ (call this $d_1$; it is not the same as $a$, because $c$ has changed)\n4. $e = d_1 - b_0$\n5. $a = e + b_0$"
         },
         {
-          "title": "Interior nodes",
-          "body": "1. $a = b_0 + c_0$ → node $n_1$\n2. $c = n_1 + d_0$ → node $n_2$\n3. $d = b_0 + n_2$ → node $n_3$ (uses the new $c$, so it differs from $n_1$)\n4. $e = n_3 - b_0$ → node $n_4$\n5. $a = n_4 + b_0$ → node $n_5$\n\nNo operator–operand combination repeats, so there are 5 interior nodes.",
-          "scene": {
-            "tones": {
-              "b": "info",
-              "c": "info",
-              "d": "info",
-              "a (+)": "accent",
-              "c (+)": "accent",
-              "d (+)": "accent",
-              "e (−)": "accent",
-              "a′ (+)": "accent"
-            },
-            "caption": "5 operator nodes, 2 children each"
-          }
+          "title": "Simplify statement 4",
+          "body": "$e = d_1 - b_0 = (b_0 + c_1) - b_0 = c_1$. So $e$ is just another name for the node of $c$. No new node."
         },
         {
-          "title": "Count",
-          "body": "Nodes $= 3 + 5 = 8$. Each binary operator node has 2 edges, so edges $= 5 \\times 2 = 10$."
+          "title": "Simplify statement 5",
+          "body": "$a = e + b_0 = c_1 + b_0 = d_1$. So the final $a$ is another name for the node of $d$. No new node."
+        },
+        {
+          "title": "Count the nodes",
+          "body": "Leaves: $b_0, c_0, d_0$, which is $3$. Operator nodes: $b_0 + c_0$, then $a + d_0$, then $b_0 + c_1$, which is $3$. Total $3 + 3 = 6$ nodes."
+        },
+        {
+          "title": "Count the edges",
+          "body": "Each of the $3$ operator nodes has $2$ operands, so there are $3 \\times 2 = 6$ edges. The answer is **6 nodes and 6 edges**."
         }
       ],
       "answer": {
-        "value": "8 nodes and 10 edges",
+        "value": "**6 nodes and 6 edges** — option (A)",
         "choice": [
-          "B"
+          "A"
         ],
         "matchesKey": true
       },
       "optionAnalysis": [
         {
           "option": "A",
-          "correct": false,
-          "reason": "Too few: the 5 operations and 3 leaves are all distinct nodes."
+          "correct": true,
+          "reason": "Three leaves and three `+` nodes with two edges each, after noticing $e = c$ and $a = d$."
         },
         {
           "option": "B",
-          "correct": true,
-          "reason": "Correct."
+          "correct": false,
+          "reason": "The DAG without algebra: 5 operator nodes + 3 leaves $= 8$ nodes and $5 \\times 2 = 10$ edges. It is correct for the block, but not the minimum."
         },
         {
           "option": "C",
           "correct": false,
-          "reason": "Adds an extra operator node, e.g. by not noticing a node is shared or by treating a leaf as a computation; only 5 operators exist, so only 10 edges."
+          "reason": "More nodes than even the unsimplified DAG needs."
         },
         {
           "option": "D",
           "correct": false,
-          "reason": "Far too few: the 5 distinct operations alone need 5 nodes."
+          "reason": "Too few: three different sums and three leaves already need 6 nodes."
         }
       ],
       "pitfalls": [
-        "Merging $d = b + c$ with $a = b + c$: $c$ was redefined in between, so the operands differ."
+        "Building the DAG by the plain value-numbering rule (8 and 10) and missing the word **minimum**.",
+        "Merging $d = b + c$ with the first $a = b + c$: $c$ was redefined in between, so they are different values."
       ],
-      "verification": "Each of the 5 statements creates exactly one new node with two children; together with 3 leaves this gives 8 nodes and 10 edges.",
+      "verification": "Try $b_0 = 2, c_0 = 3, d_0 = 4$: $a = 5$, $c = 9$, $d = 11$, $e = 11 - 2 = 9 = c$, $a = 9 + 2 = 11 = d$. The last two statements only repeat existing values.",
       "animation": {
         "kind": "graph",
         "directed": true,
@@ -2820,24 +2812,14 @@
             "y": 3
           },
           {
-            "id": "c (+)",
+            "id": "c, e (+)",
             "x": 3,
-            "y": 2.5
+            "y": 2.2
           },
           {
-            "id": "d (+)",
-            "x": 2,
-            "y": 1.8
-          },
-          {
-            "id": "e (−)",
-            "x": 1,
+            "id": "d, a′ (+)",
+            "x": 1.5,
             "y": 1
-          },
-          {
-            "id": "a′ (+)",
-            "x": 0,
-            "y": 0
           }
         ],
         "edges": [
@@ -2850,39 +2832,23 @@
             "to": "c"
           },
           {
-            "from": "c (+)",
+            "from": "c, e (+)",
             "to": "a (+)"
           },
           {
-            "from": "c (+)",
+            "from": "c, e (+)",
             "to": "d"
           },
           {
-            "from": "d (+)",
+            "from": "d, a′ (+)",
             "to": "b"
           },
           {
-            "from": "d (+)",
-            "to": "c (+)"
-          },
-          {
-            "from": "e (−)",
-            "to": "d (+)"
-          },
-          {
-            "from": "e (−)",
-            "to": "b"
-          },
-          {
-            "from": "a′ (+)",
-            "to": "e (−)"
-          },
-          {
-            "from": "a′ (+)",
-            "to": "b"
+            "from": "d, a′ (+)",
+            "to": "c, e (+)"
           }
         ],
-        "title": "DAG of the basic block"
+        "title": "Minimum DAG of the basic block"
       }
     },
     "cse-2014-3-cs-35": {
@@ -4025,12 +3991,20 @@
       "given": "'Not all rainy days are cold.'",
       "steps": [
         {
-          "title": "Negate 'all rainy days are cold'",
-          "body": "$\\neg\\forall d\\, (R(d) \\to C(d)) \\equiv \\exists d\\, (R(d) \\wedge \\neg C(d))$."
+          "title": "Write \"all rainy days are cold\"",
+          "body": "$\\forall d\\,(Rainy(d) \\to Cold(d))$. A statement about \"all\" uses $\\to$."
+        },
+        {
+          "title": "Put \"not\" in front",
+          "body": "$\\neg\\forall d\\,(R(d) \\to C(d)) \\equiv \\exists d\\,\\neg(R(d) \\to C(d))$, because \"not all\" means \"at least one is not\"."
+        },
+        {
+          "title": "Simplify the inside",
+          "body": "$R \\to C$ is false only when $R$ is true and $C$ is false. So we get $\\exists d\\,(R(d) \\wedge \\neg C(d))$."
         },
         {
           "title": "Match",
-          "body": "Option D (with ∼ for ¬)."
+          "body": "In words: some rainy day is not cold. This is option (D)."
         }
       ],
       "answer": {

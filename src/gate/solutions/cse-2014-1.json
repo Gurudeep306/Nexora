@@ -419,12 +419,20 @@
       "given": "'Not all that glitters is gold.'",
       "steps": [
         {
-          "title": "Negate the universal",
-          "body": "$\\neg\\forall x\\, (\\text{glitters} \\to \\text{gold}) \\equiv \\exists x\\, (\\text{glitters}(x) \\wedge \\neg\\text{gold}(x))$."
+          "title": "Write \"all that glitters is gold\"",
+          "body": "$\\forall x\\,(glitters(x) \\Rightarrow gold(x))$."
+        },
+        {
+          "title": "Negate it",
+          "body": "\"Not all\" means at least one breaks the rule: $\\exists x\\,\\neg(glitters(x) \\Rightarrow gold(x))$."
+        },
+        {
+          "title": "Simplify",
+          "body": "An implication fails only when the first part is true and the second is false: $\\exists x\\,(glitters(x) \\wedge \\neg gold(x))$."
         },
         {
           "title": "Match",
-          "body": "Option D."
+          "body": "In words: something glitters and is not gold. This is option (D). Option (A) says that **nothing** that glitters is gold, which is much stronger."
         }
       ],
       "answer": {
@@ -2754,7 +2762,7 @@
       "verification": "Weight check: $10\\cdot31 + (1+4+8) = 310 + 13 = 323$ gm."
     },
     "cse-2014-1-cs-38": {
-      "approach": "Max-clique is NP-hard (its decision version is NP-complete), so a polynomial algorithm for it gives P = NP. Then every non-trivial language in NP is NP-complete, but ∅ and Σ* cannot be, so NPC is a proper subset of P = NP.",
+      "approach": "Max-clique is NP-hard and its yes/no version is NP-complete. A polynomial-time algorithm for it puts an NP-complete problem inside P, which makes P = NP, and then every non-trivial problem in P is also NP-complete.",
       "concepts": [
         "P vs NP",
         "NP-completeness",
@@ -2762,18 +2770,26 @@
       ],
       "steps": [
         {
-          "title": "Consequence of a poly-time clique algorithm",
-          "body": "CLIQUE (decision form) is NP-complete. Computing the largest clique in polynomial time decides CLIQUE in polynomial time, so an NP-complete problem is in P $\\Rightarrow$ $P = NP$."
+          "title": "An NP-complete problem falls into P",
+          "body": "CLIQUE asks: does the graph have a clique of size at least $k$? It is NP-complete. If the largest clique can be found in polynomial time, compare its size with $k$ and CLIQUE is decided in polynomial time. So CLIQUE $\\in P$."
         },
         {
-          "title": "Where NPC sits",
-          "body": "If $P = NP$, any language $L \\in NP$ with $L \\ne \\emptyset, \\Sigma^*$ is NP-complete (reduce by solving the instance in poly time and outputting a fixed yes/no instance of $L$). But $\\emptyset$ and $\\Sigma^*$ have no yes/no instance to map to, so they are **not** NP-complete. Hence $NPC \\subsetneq P = NP$ — diagram (C)."
+          "title": "So P = NP",
+          "body": "Every problem $L \\in NP$ reduces to CLIQUE in polynomial time. Reduce, then run the fast algorithm: $L$ is solved in polynomial time. Hence $NP \\subseteq P$, and since $P \\subseteq NP$ always, $P = NP$. This rules out diagrams (A) and (B), where P and NP differ."
+        },
+        {
+          "title": "Now NPC fills the whole class too",
+          "body": "Take any $L \\in P$ that has at least one yes-instance $y$ and one no-instance $n$. Any problem $M \\in NP = P$ reduces to $L$: solve $M$ directly in polynomial time, then output $y$ or $n$. So $L$ is NP-complete, and $P = NP = NPC$: diagram (D)."
+        },
+        {
+          "title": "The fine print",
+          "body": "Two languages have no such pair of instances: $\\emptyset$ (no yes-instance) and $\\Sigma^*$ (no no-instance). Strictly, they stay outside NPC, which is what diagram (C) would need. The official key ignores these two trivial languages and gives **(D)**."
         }
       ],
       "answer": {
-        "value": "P = NP with NPC a proper subset",
+        "value": "P = NP = NPC — option **(D)**",
         "choice": [
-          "C"
+          "D"
         ],
         "matchesKey": true
       },
@@ -2781,28 +2797,29 @@
         {
           "option": "A",
           "correct": false,
-          "reason": "Shows P and NPC as different parts of a larger NP; after the discovery P = NP, so P cannot be strictly inside NP."
+          "reason": "After the discovery P = NP, so P cannot be a smaller part of NP."
         },
         {
           "option": "B",
           "correct": false,
-          "reason": "Overlapping but unequal P and NP contradicts P = NP."
+          "reason": "P and NP cannot partly overlap: P is always inside NP, and here they are equal."
         },
         {
           "option": "C",
-          "correct": true,
-          "reason": "P = NP, and NPC is all of it except trivial languages like the empty set and Σ*."
+          "correct": false,
+          "reason": "True only if you count the two trivial languages $\\emptyset$ and $\\Sigma^*$, which can never be NP-complete. The official key ignores them."
         },
         {
           "option": "D",
-          "correct": false,
-          "reason": "NPC cannot equal P: the empty language and Σ* are in P but are not NP-complete."
+          "correct": true,
+          "reason": "Correct (official key): once P = NP, every non-trivial problem in P is NP-complete, so the three classes coincide."
         }
       ],
       "pitfalls": [
-        "Choosing D by assuming every language in P becomes NP-complete — trivial languages are the exception."
+        "Stopping at P = NP and forgetting to ask what happens to NPC.",
+        "Choosing C because of $\\emptyset$ and $\\Sigma^*$: that is a correct technical remark, but not what the official key takes."
       ],
-      "verification": "Checked each diagram against the two facts P = NP and NPC ≠ P (trivial languages ∅, Σ* are in P but not NP-complete); only C satisfies both."
+      "verification": "Checked each diagram against the two results P = NP and \"every non-trivial problem in P is NP-complete\"; D shows both. It is also the option in the official GATE 2014 key."
     },
     "cse-2014-1-cs-39": {
       "approach": "Process the numbers in pairs: one comparison inside the pair, then the smaller against the running min and the larger against the running max — 3 comparisons per 2 numbers. The known optimum is ⌈3n/2⌉ − 2.",
@@ -3413,12 +3430,16 @@
       ],
       "steps": [
         {
-          "title": "Size of S",
-          "body": "$|\\{0,1\\}^4| = 16$, so $|S| = 2^{16}$."
+          "title": "Number of functions in S",
+          "body": "The domain $\\{0,1\\}^4$ has $2^4 = 16$ inputs. Each input can be given $0$ or $1$, so $|S| = 2^{16}$."
         },
         {
-          "title": "N and the logs",
-          "body": "$N = 2^{|S|} = 2^{2^{16}}$. $\\log_2 N = 2^{16}$, $\\log_2 \\log_2 N = 16$."
+          "title": "Number of functions from S",
+          "body": "Now $S$ is the domain. Each of its $2^{16}$ members can be given $0$ or $1$: $N = 2^{|S|} = 2^{2^{16}}$."
+        },
+        {
+          "title": "Take the logs",
+          "body": "$\\log_2 N = 2^{16}$, and then $\\log_2 \\log_2 N = \\log_2 2^{16} = 16$."
         }
       ],
       "answer": {

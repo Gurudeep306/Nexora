@@ -740,12 +740,16 @@
       ],
       "steps": [
         {
-          "title": "Per level",
-          "body": "Depth $i$ holds at most $2^i$ nodes, depths $0$ to $h$ (height counted in edges)."
+          "title": "Nodes on each level",
+          "body": "Every node has at most $2$ children, so the count can double at each step down: $1, 2, 4, \\dots$. Depth $i$ holds at most $2^i$ nodes."
         },
         {
-          "title": "Sum",
-          "body": "$\\sum_{i=0}^{h}2^i=2^{h+1}-1$."
+          "title": "How many levels",
+          "body": "Height $h$ is counted in edges, so the depths run from $0$ to $h$. That is $h + 1$ levels."
+        },
+        {
+          "title": "Add the levels",
+          "body": "$$\\sum_{i=0}^{h} 2^i = 2^{h+1} - 1$$ This is option (C). Check: $h = 0$ gives $1$ node and $h = 1$ gives $3$ ✓."
         }
       ],
       "answer": {

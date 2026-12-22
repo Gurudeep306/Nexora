@@ -60,12 +60,16 @@
       ],
       "steps": [
         {
-          "title": "Size of A×A",
-          "body": "$|A\\times A|=n\\cdot n=n^2$."
+          "title": "What a relation is",
+          "body": "A binary relation on a set $A$ is any set of ordered pairs from $A$, that is, any subset of $A \\times A$."
         },
         {
-          "title": "Count subsets",
-          "body": "Each of the $n^2$ ordered pairs is either in or out of the relation: $2^{n^2}$ relations."
+          "title": "Number of pairs",
+          "body": "$|A \\times A| = n \\times n = n^2$."
+        },
+        {
+          "title": "Number of subsets",
+          "body": "Each pair is either in the relation or not: $2$ choices for each of the $n^2$ pairs, so $2^{n^2}$ relations. Option (C)."
         }
       ],
       "answer": {
@@ -626,12 +630,16 @@
       ],
       "steps": [
         {
-          "title": "Definition",
-          "body": "If $a_i=a_j$ with $i<j$ in the input, a stable sort places $a_i$ before $a_j$ in the output."
+          "title": "What stable means",
+          "body": "Suppose two records have the **same key**. The sort is stable if the one that came first in the input also comes first in the output."
         },
         {
-          "title": "Answer",
-          "body": "Option (b)."
+          "title": "A small example",
+          "body": "Sort $(2,a), (1,b), (2,c)$ by the number. A stable sort gives $(1,b), (2,a), (2,c)$: $a$ stays before $c$. An unstable sort may give $(1,b), (2,c), (2,a)$."
+        },
+        {
+          "title": "Match",
+          "body": "\"Maintains the relative order of non-distinct elements\" is option (B). The others talk about time, method or space, which have nothing to do with stability."
         }
       ],
       "answer": {
@@ -1149,12 +1157,16 @@
       ],
       "steps": [
         {
-          "title": "Translate",
-          "body": "The TRC expression is $\\sigma_{A=10\\wedge B=20}(r)$."
+          "title": "Read the expression",
+          "body": "It keeps the tuples of $r$ in which $A = 10$ **and** $B = 20$. In algebra this is $\\sigma_{A=10 \\wedge B=20}(r)$."
         },
         {
-          "title": "Rewrite",
-          "body": "$\\sigma_{p\\wedge q}(r)=\\sigma_p(r)\\cap\\sigma_q(r)$, which is option (c)."
+          "title": "Split the \"and\"",
+          "body": "A tuple passes both tests exactly when it is in both selections: $$\\sigma_{A=10 \\wedge B=20}(r) = \\sigma_{A=10}(r) \\cap \\sigma_{B=20}(r)$$ This is option (C)."
+        },
+        {
+          "title": "Why the others fail",
+          "body": "(A) and (B) keep tuples that pass only one of the tests (\"or\"). (D) keeps those with $A = 10$ and $B \\ne 20$."
         }
       ],
       "answer": {
@@ -1369,12 +1381,16 @@
       ],
       "steps": [
         {
-          "title": "Sets",
-          "body": "The cache has $2c$ blocks with 2 blocks per set: $2c/2=c$ sets."
+          "title": "Number of sets",
+          "body": "The cache has $2c$ blocks and every set holds $2$ of them: $\\frac{2c}{2} = c$ sets, numbered $0$ to $c - 1$."
         },
         {
-          "title": "Mapping",
-          "body": "Block $k$ goes to set $k\\bmod c$."
+          "title": "Where a block goes",
+          "body": "Memory blocks are dealt to the sets in turn: block $0$ to set $0$, block $1$ to set $1$, …, block $c$ back to set $0$. So block $k$ goes to set $k \\bmod c$, option (B)."
+        },
+        {
+          "title": "Why not k mod 2c",
+          "body": "That would be a direct-mapped cache, where each of the $2c$ blocks is its own set."
         }
       ],
       "answer": {
@@ -4523,12 +4539,16 @@
       ],
       "steps": [
         {
-          "title": "Frame number",
-          "body": "Frames $= 2^{16}/2^9 = 2^7$, so 7 bits."
+          "title": "Bits for the frame number",
+          "body": "Physical memory has $2^{16}$ bytes and a page is $2^9 = 512$ bytes (part (b)), so there are $2^{16} / 2^9 = 2^7$ frames. A frame number needs $7$ bits."
         },
         {
-          "title": "Remaining bits",
-          "body": "$16 - 7 - (1+3+1) = 16 - 7 - 5 = 4$ bits for aging."
+          "title": "Bits for the control fields",
+          "body": "Valid $1$ + protection $3$ + dirty $1$ $= 5$ bits."
+        },
+        {
+          "title": "What is left",
+          "body": "A page table entry is $2$ bytes $= 16$ bits: $16 - 7 - 5 = 4$ bits are free for aging."
         }
       ],
       "answer": {

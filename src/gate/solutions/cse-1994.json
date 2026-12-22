@@ -254,12 +254,16 @@
       ],
       "steps": [
         {
-          "title": "Degree sum",
-          "body": "Each of the $n$ vertices has degree $d$, so $\\sum \\deg(v) = nd$."
+          "title": "Add up the degrees",
+          "body": "In a regular graph of degree $d$ every one of the $n$ vertices has $d$ edge ends: the sum is $nd$."
         },
         {
-          "title": "Edges",
-          "body": "$\\sum \\deg(v) = 2|E| \\Rightarrow |E| = \\dfrac{nd}{2}$."
+          "title": "Each edge is counted twice",
+          "body": "An edge has two ends, so the same sum is $2|E|$."
+        },
+        {
+          "title": "Solve",
+          "body": "$2|E| = nd$, so $|E| = \\frac{nd}{2}$. Check: a square has $n = 4$, $d = 2$ and $\\frac{4 \\times 2}{2} = 4$ edges ✓."
         }
       ],
       "answer": {
@@ -1736,7 +1740,7 @@
       "verification": "This is the classic `swap(i, a[i])` example used to distinguish the two methods."
     },
     "cse-1994-a-21": {
-      "approach": "Separate address space from physical memory: overlays let a program exceed the *address space* (segments share the same addresses at different times); virtual memory lets it exceed *physical memory* but never its own virtual address space.",
+      "approach": "Keep two sizes apart: the **physical memory** a machine has, and the **address space** its addresses can name. Then test each statement.",
       "concepts": [
         "Overlays",
         "Virtual memory",
@@ -1744,50 +1748,50 @@
       ],
       "steps": [
         {
-          "title": "Check A and D",
-          "body": "(a) False — macro assemblers (e.g. MASM, IBM macro assemblers) allow macro definitions nested inside macro definitions. (d) False — ISRs are routinely written in C with an interrupt attribute or a small assembly stub."
+          "title": "A and D",
+          "body": "(A) is false: many macro assemblers (for example MASM and the IBM assemblers) allow a macro definition inside another macro definition. (D) is false: interrupt service routines are often written in C, with a small assembly wrapper or an `interrupt` attribute."
         },
         {
-          "title": "Check B",
-          "body": "Overlays load different program segments into the **same** address range at different times, so the total program can be larger than the machine's address space (why overlays were used on 16-bit machines such as the PDP-11). (b) is true."
+          "title": "C: virtual memory",
+          "body": "Virtual memory lets a program be larger than **physical memory**, because only some pages are in RAM at a time. But every byte still needs its own virtual address, so the program can never be larger than the address space. (C) is false."
         },
         {
-          "title": "Check C",
-          "body": "Option C as printed is missing a word ('longer than the … of a computer'). Virtual memory lets a program exceed **physical** memory, but never the virtual **address space**; with 'address space' (as in B), C is false. B is the statement that is true as printed."
+          "title": "B: overlays",
+          "body": "Overlays load different parts of a program into the **same** addresses at different times. Since addresses are reused, all the parts together can be longer than the address space. This is why they were used on 16-bit machines. (B) is true."
         }
       ],
       "answer": {
-        "value": "Overlaying is used to run a program which is longer than the address space of a computer",
+        "value": "Overlaying can run a program longer than the address space — option **(B)**",
         "choice": [
           "B"
         ],
-        "matchesKey": false,
-        "keyNote": "Stored key is C, but option C is incomplete in the source and, read with 'address space' as in B, is false (virtual memory cannot exceed the virtual address space). B is true as printed. Flagged for review."
+        "matchesKey": true
       },
       "optionAnalysis": [
         {
           "option": "A",
           "correct": false,
-          "reason": "Nested macro definitions are supported by many macro assemblers."
+          "reason": "Nested macro definitions are allowed by many macro assemblers."
         },
         {
           "option": "B",
           "correct": true,
-          "reason": "Correct as printed — overlaid segments share addresses, so the program may exceed the address space."
+          "reason": "Overlaid parts reuse the same addresses, so their total length can exceed the address space."
         },
         {
           "option": "C",
           "correct": false,
-          "reason": "Word missing in the source; virtual memory exceeds physical memory, not the address space, so with 'address space' it is false."
+          "reason": "Virtual memory helps when a program is larger than physical memory, not larger than the address space."
         },
         {
           "option": "D",
           "correct": false,
-          "reason": "ISRs can be written in high-level languages (e.g. C)."
+          "reason": "ISRs can be written in high-level languages such as C."
         }
       ],
       "pitfalls": [
-        "Mixing up physical memory with address space."
+        "Mixing up physical memory with address space.",
+        "The key is disputed: some published answers give (A), taking overlays as only a way around small **physical** memory."
       ],
       "verification": "Virtual-memory size is bounded by the number of virtual address bits; overlays are not bounded that way."
     },

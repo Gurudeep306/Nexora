@@ -3849,12 +3849,16 @@
       ],
       "steps": [
         {
-          "title": "Offset and index",
-          "body": "Block size $32 = 2^5$ → offset = 5 bits. Lines $512 = 2^9$ → index = 9 bits."
+          "title": "Byte offset",
+          "body": "A block has $32 = 2^5$ bytes, so $5$ bits pick the byte."
+        },
+        {
+          "title": "Line number",
+          "body": "The cache has $512 = 2^9$ lines and is direct mapped, so $9$ bits pick the line."
         },
         {
           "title": "Tag",
-          "body": "$$\\text{tag} = 32 - 9 - 5 = 18\\text{ bits}$$"
+          "body": "The address has $32$ bits, because memory has $2^{32}$ bytes. What is left is the tag: $32 - 9 - 5 = 18$ bits."
         }
       ],
       "answer": {

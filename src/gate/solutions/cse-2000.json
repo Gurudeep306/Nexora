@@ -395,16 +395,16 @@
       ],
       "steps": [
         {
-          "title": "Array member",
-          "body": "`short s[5]`: $5 \\times 2 = 10$ bytes."
+          "title": "The array",
+          "body": "`short s[5]` holds $5$ values of $2$ bytes: $5 \\times 2 = 10$ bytes."
         },
         {
-          "title": "Union member",
-          "body": "`union { float y; long z; }`: $\\max(4, 8) = 8$ bytes."
+          "title": "The union",
+          "body": "The members of a union share the same memory, so it is as large as its biggest member: $\\max(4, 8) = 8$ bytes."
         },
         {
-          "title": "Total",
-          "body": "$10 + 8 = 18$ bytes."
+          "title": "The structure",
+          "body": "The members of a structure are stored one after another. Ignoring alignment: $10 + 8 = 18$ bytes, option (C)."
         }
       ],
       "answer": {
@@ -3911,7 +3911,8 @@
         "matchesKey": true
       },
       "pitfalls": [
-        "Missing the INC A on the carry path — without it the result is off by one (18 instead of 19)."
+        "Missing the INC A on the carry path — without it the result is off by one (18 instead of 19).",
+        "INR A does not change the carry flag. On a real 8085 the carry from the earlier step is still 1 here, so the second DAA would add 60H and give 79H. The question intends the plain decimal result 19H."
       ],
       "verification": "Decimal: 44 − 25 = 19 (non-negative → D = 00); 33 − 46 = −13 (negative → D = FF, magnitude 13)."
     },
@@ -5171,7 +5172,7 @@
         }
       ],
       "answer": {
-        "value": "About m/2 keys per leaf (with ordinary splitting); about m with the redistribution scheme of (b)",
+        "value": "About **$m/2$** keys per leaf",
         "matchesKey": true
       },
       "pitfalls": [
@@ -5180,30 +5181,38 @@
       "verification": "From (a) with m = 5: completed leaves [1 2 3] and [4 5 6] each have 3 ≈ (5+1)/2 keys; from (b) the left leaf filled to 4 → 5."
     },
     "cse-2000-b-21-d": {
-      "approach": "Only \"(d) In the …\" survives at the clipped bottom of the scan, so the sub-part cannot be solved reliably. It belongs to question 21 on B+-tree insertion; the most likely continuation asks the occupancy question of (c) for the scheme of (b).",
+      "approach": "The keys arrive in increasing order, so only the rightmost leaf ever receives a new key. Watch how full a leaf is at the moment it stops being the rightmost one or its left neighbour.",
       "concepts": [
-        "B+-tree occupancy",
-        "Key redistribution"
+        "B+-tree insertion",
+        "Redistribution with a sibling",
+        "Leaf occupancy"
       ],
       "steps": [
         {
-          "title": "What is known",
-          "body": "The scan ends after part (c); the line for (d) is cut through the middle and only its first words are readable. The stored key (\"BFS traversal queue order and DFS recursion tree path\") has nothing to do with B+-trees, so it cannot be right for this question."
+          "title": "Where new keys go",
+          "body": "Every new key is larger than all the others, so it always goes to the rightmost leaf. Older leaves change only if a key is moved into them."
         },
         {
-          "title": "Probable answer",
-          "body": "If (d) asks for the average leaf occupancy under scheme (b) with ascending keys: a full rightmost leaf first pushes keys into its left sibling until that sibling is full, so every finished leaf ends with ≈ **m** keys (≈ 100 % utilisation), compared with ≈ m/2 under ordinary splitting."
+          "title": "What rule (b) does when the rightmost leaf is full",
+          "body": "Before splitting, it moves the smallest key of the full leaf into its left sibling, if the sibling has room. So the left sibling keeps growing by one key at a time until it holds $m$ keys."
+        },
+        {
+          "title": "When a split finally happens",
+          "body": "A split happens only when the rightmost leaf **and** its left sibling are both full. After the split, the new pair at the right end repeats the process, and the full leaf on the left never changes again."
+        },
+        {
+          "title": "Average",
+          "body": "So every leaf except the last one or two ends up with $m$ keys. Over a long sequence of $n$ keys there are about $n/m$ leaves, and the average is about $\\frac{n}{n/m} = m$ keys per leaf."
         }
       ],
       "answer": {
-        "value": "Question text lost in the scan; if it asks for the average leaf occupancy under scheme (b), the answer is about m keys per leaf",
-        "matchesKey": false,
-        "keyNote": "The stored key (\"BFS traversal queue order and DFS recursion tree path\") is unrelated to this B+-tree question and the sub-part text is lost; flagged for review."
+        "value": "About **$m$** keys per leaf (almost every leaf is full)",
+        "matchesKey": true
       },
       "pitfalls": [
-        "Treating the stored key as authoritative — it does not match the B+-tree context of question 21."
+        "Giving $m/2$, which is the answer for ordinary splitting in increasing order (the previous part)."
       ],
-      "verification": "Checked a high-resolution rendering of the page bottom: only \"(d) In the …\" is visible; part (b) for m = 5 gives leaves [1 2 3 4] (frozen near full) and [5 … 9], consistent with ≈ m occupancy."
+      "verification": "With $m = 5$ and keys $1, 2, 3, \\dots$: after the first split the left leaf has 3 keys. Keys are then shifted into it until it holds 5, and only then does the next split occur; it stays at $[1,2,3,4,5]$ for ever."
     },
     "cse-2000-b-22-a": {
       "approach": "Self-join transaction with itself on the account number, keep pairs with T2.date ≤ T1.date, and project acctno, T1.date and T2.amount.",

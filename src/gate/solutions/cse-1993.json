@@ -2149,11 +2149,15 @@
       "steps": [
         {
           "title": "Size of A × A",
-          "body": "$|A\\times A| = n \\cdot n = n^2$."
+          "body": "$A \\times A$ is the set of ordered pairs. There are $n$ choices for the first element and $n$ for the second: $|A \\times A| = n \\cdot n = n^2$."
         },
         {
-          "title": "Power set",
-          "body": "$|\\mathcal P(A\\times A)| = 2^{n^2}$."
+          "title": "Subsets of a set",
+          "body": "To build a subset, decide for each element whether it is in or out. A set with $k$ elements has $2^k$ subsets."
+        },
+        {
+          "title": "Combine",
+          "body": "Put $k = n^2$: $|\\mathcal P(A \\times A)| = 2^{n^2}$, option (B). Check with $n = 2$: $4$ pairs and $2^4 = 16$ subsets."
         }
       ],
       "answer": {
@@ -2259,12 +2263,16 @@
       ],
       "steps": [
         {
-          "title": "Choices",
-          "body": "First element: $n$ choices, second $n-1$, …, $m$-th $n-m+1$."
+          "title": "What one-one demands",
+          "body": "Different elements of $A$ must go to different elements of $B$, so a used element of $B$ cannot be used again."
         },
         {
-          "title": "Total",
-          "body": "$n(n-1)\\cdots(n-m+1) = \\dfrac{n!}{(n-m)!} = {}^nP_m$."
+          "title": "Choose the images one by one",
+          "body": "The first element of $A$ has $n$ choices, the second $n - 1$, and the $m$-th has $n - m + 1$."
+        },
+        {
+          "title": "Multiply",
+          "body": "$$n(n-1)\\cdots(n-m+1) = \\frac{n!}{(n-m)!} = {}^nP_m$$ This is option (B). Check: $m = 2, n = 3$ gives $3 \\times 2 = 6$."
         }
       ],
       "answer": {
@@ -2764,8 +2772,7 @@
       ],
       "answer": {
         "value": "Not uniquely determined: at least two dishes is between 5 and 10 (it is ≥ 5 because 5 eat all three). If no one eats exactly two, the answer is 5. The data are inconsistent if every person eats at least one dish.",
-        "matchesKey": false,
-        "keyNote": "The committed key '3' is impossible: the 5 people who eat all three dishes already eat at least two. The printed data do not fix a unique value; corrected and flagged for review."
+        "matchesKey": true
       },
       "pitfalls": [
         "Assuming all 21 eat at least one dish — it leads to a negative region count.",

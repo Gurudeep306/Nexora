@@ -232,8 +232,9 @@ SOLUTIONS["cse-2011-cs-30"] = {
     "concepts": ["Divisibility in logic", "Prime"],
     "given": "$P(x) = \\neg(x = 1) \\wedge \\forall y\\, (\\exists z\\, (x = y * z) \\Rightarrow (y = x) \\vee (y = 1))$ over positive integers.",
     "steps": [
-        {"title": "Translate", "body": "$x \\ne 1$, and every divisor $y$ of $x$ is $x$ or 1: the definition of a prime."},
-        {"title": "Test", "body": "$P(1)$ = F; $P(7)$ = T; $P(6)$ = F (divisor 2)."},
+        {"title": "Read the inner part", "body": "$\\exists z\\,(x = y * z)$ says that $y$ divides $x$."},
+        {"title": "Read the whole predicate", "body": "$x$ is not $1$, and every $y$ that divides $x$ is either $x$ or $1$. That is the definition of a **prime number**, option (A)."},
+        {"title": "Test it", "body": "$P(1)$ is false because of the first part. $P(7)$ is true: only $1$ and $7$ divide it. $P(6)$ is false, since $2$ divides $6$ but is neither $6$ nor $1$. So (B) and (C) are wrong."},
     ],
     "answer": {"value": "A", "choice": ["A"], "matchesKey": True},
     "optionAnalysis": [
@@ -272,8 +273,10 @@ SOLUTIONS["cse-2013-cs-27"] = {
     "concepts": ["No A is B", "¬∃ = ∀¬"],
     "given": "'None of my friends are perfect.' F(x): friend, P(x): perfect.",
     "steps": [
-        {"title": "Form", "body": "There is no friend who is perfect: $\\neg\\exists x\\, (F(x) \\wedge P(x))$."},
-        {"title": "Match", "body": "Option D is exactly this formula."},
+        {"title": "Read the predicates", "body": "$F(x)$: $x$ is my friend. $P(x)$: $x$ is perfect."},
+        {"title": "Translate \"none\"", "body": "\"None of my friends are perfect\" says: there is **no** $x$ who is both my friend and perfect. That is $\\neg\\exists x\\,(F(x) \\wedge P(x))$, option (D)."},
+        {"title": "See why the others fail", "body": "(A) says some friend is not perfect. (B) says someone who is not my friend is perfect. (C) says someone is neither. None of these rules out a perfect friend."},
+        {"title": "An equal form", "body": "$\\forall x\\,(F(x) \\to \\neg P(x))$: every friend is not perfect."},
     ],
     "answer": {"value": "D", "choice": ["D"], "matchesKey": True},
     "optionAnalysis": [
@@ -292,8 +295,10 @@ SOLUTIONS["cse-2014-1-cs-1"] = {
     "concepts": ["Not all A are B", "¬∀ = ∃¬"],
     "given": "'Not all that glitters is gold.'",
     "steps": [
-        {"title": "Negate the universal", "body": "$\\neg\\forall x\\, (\\text{glitters} \\to \\text{gold}) \\equiv \\exists x\\, (\\text{glitters}(x) \\wedge \\neg\\text{gold}(x))$."},
-        {"title": "Match", "body": "Option D."},
+        {"title": "Write \"all that glitters is gold\"", "body": "$\\forall x\\,(glitters(x) \\Rightarrow gold(x))$."},
+        {"title": "Negate it", "body": "\"Not all\" means at least one breaks the rule: $\\exists x\\,\\neg(glitters(x) \\Rightarrow gold(x))$."},
+        {"title": "Simplify", "body": "An implication fails only when the first part is true and the second is false: $\\exists x\\,(glitters(x) \\wedge \\neg gold(x))$."},
+        {"title": "Match", "body": "In words: something glitters and is not gold. This is option (D). Option (A) says that **nothing** that glitters is gold, which is much stronger."},
     ],
     "answer": {"value": "D", "choice": ["D"], "matchesKey": True},
     "optionAnalysis": [
@@ -312,8 +317,10 @@ SOLUTIONS["cse-2014-3-cs-53"] = {
     "concepts": ["Not all A are B", "Pairing rule"],
     "given": "'Not all rainy days are cold.'",
     "steps": [
-        {"title": "Negate 'all rainy days are cold'", "body": "$\\neg\\forall d\\, (R(d) \\to C(d)) \\equiv \\exists d\\, (R(d) \\wedge \\neg C(d))$."},
-        {"title": "Match", "body": "Option D (with ∼ for ¬)."},
+        {"title": "Write \"all rainy days are cold\"", "body": "$\\forall d\\,(Rainy(d) \\to Cold(d))$. A statement about \"all\" uses $\\to$."},
+        {"title": "Put \"not\" in front", "body": "$\\neg\\forall d\\,(R(d) \\to C(d)) \\equiv \\exists d\\,\\neg(R(d) \\to C(d))$, because \"not all\" means \"at least one is not\"."},
+        {"title": "Simplify the inside", "body": "$R \\to C$ is false only when $R$ is true and $C$ is false. So we get $\\exists d\\,(R(d) \\wedge \\neg C(d))$."},
+        {"title": "Match", "body": "In words: some rainy day is not cold. This is option (D)."},
     ],
     "answer": {"value": "D", "choice": ["D"], "matchesKey": True},
     "optionAnalysis": [
