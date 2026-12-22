@@ -16,6 +16,7 @@ const stack: Page = {
       ask: {
         q: 'The letters of "stop" go in, then all come out. What is printed?',
         options: ['stop', 'pots', 'p'],
+        miss: ['That is the order they went in. A stack turns it round.', '', 'The loop goes on until the stack is empty.'],
         answer: 1,
         why: 'The last letter that went in is on top, so it comes out first.',
       },
@@ -72,6 +73,7 @@ const queue: Page = {
       ask: {
         q: 'Asha, Ravi and Zoya wait. One is served, then Meera comes. Who is at the front, and who at the back?',
         options: ['Asha and Meera', 'Ravi and Meera', 'Meera and Zoya'],
+        miss: ['Asha was served, so she is gone.', '', 'New people join at the back, not at the front.'],
         answer: 1,
         why: 'Asha was first and has gone. Ravi moves up. Meera joins behind Zoya.',
       },
@@ -112,6 +114,7 @@ const priority: Page = {
       ask: {
         q: '4, 9, 2, 9 and 7 go in. In which order do they come out?',
         options: ['7 9 2 9 4', '9 9 7 4 2', '9 7 4 2', '2 4 7 9 9'],
+        miss: ['That is a stack: last in, first out. Here the size decides.', '', 'Both nines went in, and both come out.', 'That is smallest first. Without std::greater the largest is on top.'],
         answer: 1,
         why: 'Largest first, and equal ones all stay. This is a way to sort.',
       },
@@ -168,6 +171,7 @@ const order: Page = {
       ask: {
         q: 'Which place is on top?',
         options: ['school, 5', 'lake, 2', 'market, 9'],
+        miss: ['It went in early, but the order of arrival does not count.', '', 'That is the largest. std::greater turns the order round.'],
         answer: 1,
         why: 'Pairs compare their first part first. With std::greater the smallest distance is on top.',
       },

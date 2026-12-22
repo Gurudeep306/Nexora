@@ -16,6 +16,7 @@ const plus: Page = {
       ask: {
         q: 'What does a += b print, and then a + b?',
         options: ['4 6, then 4 6', '4 6, then 7 10', '1 2, then 4 6'],
+        miss: ['+ gives a new object, and it adds b again.', '', '+= has changed a before it is printed.'],
         answer: 1,
         why: '+= changes a to 4 6. Then + adds b once more, to a new object.',
       },
@@ -78,6 +79,7 @@ const print: Page = {
       ask: {
         q: 'The same operator writes into a string stream. What is printed?',
         options: ['The size 6', 'The size 0', 'It does not compile'],
+        miss: ['', 'The stream was written to, just not the screen.', 'A string stream is a stream like cout.'],
         answer: 0,
         why: '(3, 4) has six characters. The operator writes to whatever stream it is given: screen, file or text.',
       },
@@ -118,6 +120,7 @@ const compare: Page = {
       ask: {
         q: 'Card has rank first, then suit. Which card is the largest?',
         options: ['9 of clubs', '9 of spades', '2 of spades'],
+        miss: ['The ranks are equal, so the suits decide.', '', 'The rank counts first, and 2 is less than 9.'],
         answer: 1,
         why: 'The members are compared in the order of the class: first the rank, then the suit.',
       },
@@ -171,6 +174,7 @@ const index: Page = {
       ask: {
         q: 'What is printed?',
         options: ['1 2 3', '1 3 6', '6 6 6'],
+        miss: ['That is what came in. The object adds them up.', '', 'Each sum is stored as it was at that moment.'],
         answer: 1,
         why: 'The object keeps its sum between the calls. A function alone could not do that so simply.',
       },

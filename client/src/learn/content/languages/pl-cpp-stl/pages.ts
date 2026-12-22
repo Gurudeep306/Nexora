@@ -16,6 +16,7 @@ const parts: Page = {
       ask: {
         q: 'The same call to find runs on a vector, a list and a set. What does it print?',
         options: ['vector', 'vector, list and set', 'It does not compile for the list'],
+        miss: ['A list and a set have places too, so find can walk them.', '', "find never asks for list's own member. It only uses ++ and *."],
         answer: 1,
         why: 'find only steps from place to place, and every container can do that.',
       },
@@ -69,6 +70,7 @@ const iterators: Page = {
       ask: {
         q: 'It sorts from begin() + 1 to begin() + 4. What does it print?',
         options: ['1 2 3 5 9', '9 1 3 5 2', '9 1 2 3 5', '9 5 3 2 1'],
+        miss: ['The first and the last item are outside the range.', '', 'The 2 stands at the end place, and that is not sorted.', 'sort goes from small to large unless you tell it otherwise.'],
         answer: 1,
         why: 'Places 1, 2 and 3 get sorted. Place 4 is where it stops, so the 2 is not touched.',
       },
@@ -130,6 +132,7 @@ const algorithms: Page = {
       ask: {
         q: 'limit is captured by value, then changed to 0. How many are above it?',
         options: ['2', '4', '0'],
+        miss: ['', 'That would need a limit of 0, but the copy inside still says 50.', 'The limit inside is 50, and two items are above it.'],
         answer: 0,
         why: 'The lambda took its own copy of limit, 50, on the day it was made.',
       },
@@ -161,7 +164,7 @@ const algorithms: Page = {
           t: 'lab',
           id: 'ranges',
           title: 'No begin, no end',
-          ask: { q: 'What does it print?', options: ['3', '4', 'begin and end are missing, so nothing'], answer: 0, why: 'The algorithms in std::ranges take the whole container and find begin and end themselves.' },
+          ask: { q: 'What does it print?', options: ['3', '4', 'begin and end are missing, so nothing'], answer: 0, miss: ['', '35 is below 40, so it is not counted.', 'The versions in std::ranges take the container itself.'], why: 'The algorithms in std::ranges take the whole container and find begin and end themselves.' },
         },
         { t: 'md', md: 'Both forms are common in real code. The chapter on pair, tuple, optional and ranges has more.' },
       ],
@@ -183,6 +186,7 @@ const valid: Page = {
       ask: {
         q: 'it points at 20 in a list. Then items are added at both ends. What is *it?',
         options: ['10', '20', 'Nobody can say'],
+        miss: ['That is the first item, but it was never on it.', '', 'That is true for a vector that grew. A list never moves its items.'],
         answer: 1,
         why: 'Each list item has its own box, and a box never moves. In a vector this would be a bug.',
       },

@@ -16,6 +16,7 @@ const life: Page = {
       ask: {
         q: 'What does the last line of the output say?',
         options: ['bye a', 'bye b', 'work'],
+        miss: ['', 'They go in reverse: b came last, so it goes first.', 'work comes before the end of the block, and both go after it.'],
         answer: 0,
         why: 'b was made after a, so b goes first and a last.',
       },
@@ -70,6 +71,7 @@ const copy: Page = {
       ask: {
         q: 'What is printed?',
         options: ['tea! tea!', 'tea tea!', 'tea! tea'],
+        miss: ['That would be so if b were a reference to a.', '', 'The change was made to b, not to a.'],
         answer: 1,
         why: 'b is its own string. The change to b leaves a as it was.',
       },
@@ -109,6 +111,7 @@ const move: Page = {
       ask: {
         q: 'Three objects are made after the first. How are they made?',
         options: ['copy, move, move', 'copy, copy, copy', 'move, move, move'],
+        miss: ['', 'std::move was written twice, and it allows taking.', 'The first one is made from a plain name, and a stays whole.'],
         answer: 0,
         why: 'a gave no permission, so it is copied. b and c may be taken from, and they are.',
       },
@@ -164,6 +167,7 @@ const pass: Page = {
       ask: {
         q: 'Three calls. How many copies does each of them make?',
         options: ['1 1 1', '1 0 0', '1 0 1'],
+        miss: ['With `const &`, nothing is copied.', '', 'The local is handed over, not copied.'],
         answer: 1,
         why: 'Only the parameter without & is a new object. The returned one is built right where it is needed.',
       },
@@ -217,6 +221,7 @@ const rules: Page = {
       ask: {
         q: 'Playlist has a vector and none of the five. The copy gets one more song. What is printed?',
         options: ['3 3', '2 3', 'It stops with an error'],
+        miss: ['The song went into the copy. The first one has a vector of its own.', '', 'That is for a plain pointer. A vector copies itself properly.'],
         answer: 1,
         why: 'The compiler copies the vector, and the vector knows how to copy itself. Nothing had to be written.',
       },

@@ -16,6 +16,7 @@ const derive: Page = {
       ask: {
         q: 'What is printed?',
         options: ['Rex 4 1', 'Rex 3 1', 'It does not compile: Dog has no birthday'],
+        miss: ['', 'He had a birthday, so he is 4.', 'It was inherited: a Dog has it too.'],
         answer: 0,
         why: 'birthday comes with the Animal part. learn is the new function of Dog.',
       },
@@ -70,6 +71,7 @@ const order: Page = {
       ask: {
         q: 'Puppy is a Dog, and Dog is an Animal. In which order do the constructors print?',
         options: ['Puppy Dog Animal', 'Animal Dog Puppy', 'Only Puppy'],
+        miss: ['Destructors go that way. Constructors start at the base.', '', 'The Animal and the Dog inside it must be made as well.'],
         answer: 1,
         why: 'Each one waits for its base. Animal has none, so it is the first to finish.',
       },
@@ -109,6 +111,7 @@ const slicing: Page = {
       ask: {
         q: 'An Animal has one int, a Dog has two. An int has 4 bytes. What is printed?',
         options: ['8 8', '8 4', '4 8'],
+        miss: ['A Dog has one int more than an Animal.', '', 'It is the other way round: a Dog has more in it.'],
         answer: 1,
         why: 'The Dog has 8 bytes. The copy is an Animal, whatever it was copied from.',
       },
@@ -160,6 +163,7 @@ const has: Page = {
       ask: {
         q: 'Pile is derived from vector. Someone calls clear(). What is printed?',
         options: ['2', '0', 'It does not compile'],
+        miss: ['It would be 2 if clear were not there for everyone.', '', 'clear is public in vector, so it is public here.'],
         answer: 1,
         why: 'With public inheritance, Pile offers everything a vector can do, wanted or not.',
       },

@@ -16,6 +16,7 @@ const map: Page = {
       ask: {
         q: 'Zoya, Asha and Ravi go in, in this order. How do they come out?',
         options: ['Zoya Asha Ravi', 'Asha Ravi Zoya', 'Ravi Asha Zoya', 'In any order'],
+        miss: ['A map does not remember who came first.', '', 'That is Z to A. A map starts at the smallest.', 'That is unordered_map. A map is always sorted.'],
         answer: 1,
         why: 'A map walks its tree from the smallest key to the largest.',
       },
@@ -70,6 +71,7 @@ const brackets: Page = {
       ask: {
         q: 'Words are grouped by length. How many words are in groups[3]?',
         options: ['1', '2', '3'],
+        miss: ['One is the fig. egg has three letters too.', '', 'The third word has another length, so it sits in another group.'],
         answer: 1,
         why: 'fig and egg. For a new length, the brackets make an empty vector, and push_back fills it.',
       },
@@ -110,6 +112,7 @@ const sets: Page = {
       ask: {
         q: 'What do the two inserts of 5 report, and what is the size?',
         options: ['1 1 2', '1 0 1', '0 1 1'],
+        miss: ['That is a multiset. A set keeps a value once.', '', 'The first 5 finds an empty set, so it goes in.'],
         answer: 1,
         why: 'insert says whether the item went in. The second 5 was there already.',
       },
@@ -141,7 +144,7 @@ const sets: Page = {
           t: 'lab',
           id: 'multi',
           title: 'multiset',
-          ask: { q: 'A multiset keeps repeats. What is left after erase(7)?', options: ['7 7', '9', '7 9'], answer: 1, why: 'erase(value) removes every 7. To remove just one, erase a place: `s.erase(s.find(7))`.' },
+          ask: { q: 'A multiset keeps repeats. What is left after erase(7)?', options: ['7 7', '9', '7 9'], answer: 1, miss: ['The 9 is not touched. Only 7 was asked for.', '', 'That is erase with one place. With a value, all of them go.'], why: 'erase(value) removes every 7. To remove just one, erase a place: `s.erase(s.find(7))`.' },
         },
       ],
     },
@@ -162,6 +165,7 @@ const unordered: Page = {
       ask: {
         q: 'It looks for two numbers that add up to 10. What does it print?',
         options: ['3 + 7', '7 + 3', '4 + 6', 'none'],
+        miss: ['', 'The small one was seen first, and it is printed first.', 'They add up to 10 too, but the loop has ended by then.', 'A pair is found before the vector ends.'],
         answer: 0,
         why: 'At 7 it asks: did I see a 3? Yes. It stops there, before the 6 is looked at.',
       },
@@ -225,6 +229,7 @@ const keys: Page = {
       ask: {
         q: 'The set is given std::greater. What does it print?',
         options: ['1 5 9', '9 5 1', '5 1 9'],
+        miss: ['That is the usual order, std::less.', '', 'That is the order they went in. A set does not keep it.'],
         answer: 1,
         why: 'In this order, larger comes first. begin is the largest item.',
       },
@@ -255,7 +260,7 @@ const keys: Page = {
           t: 'lab',
           id: 'hash',
           title: 'Equal, and a hash',
-          ask: { q: 'Point has == and a hash. What does it print?', options: ['0', '1', '2'], answer: 1, why: 'The second point is equal to the first and lands in the same bucket, so it is found there.' },
+          ask: { q: 'Point has == and a hash. What does it print?', options: ['0', '1', '2'], answer: 1, miss: ['It is another object, but == says they are equal.', '', 'Only one was put in, and a set never keeps two equal ones.'], why: 'The second point is equal to the first and lands in the same bucket, so it is found there.' },
         },
         { t: 'md', md: 'The rule: two keys that are equal must have the same hash. The other way round is not needed; it only makes chains longer.' },
       ],

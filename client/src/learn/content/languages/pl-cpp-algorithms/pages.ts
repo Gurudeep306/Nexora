@@ -16,6 +16,7 @@ const sort: Page = {
       ask: {
         q: 'What is printed?',
         options: ['1 2 5 8 9', '5 8 9 1 2', '5 8 9 2 1'],
+        miss: ['That sorts everything. The range ends after three items.', 'Nothing sorts the last two. They stay as they were.', ''],
         answer: 2,
         why: 'The end is the place after the third item. 2 and 1 are outside the range and stay.',
       },
@@ -71,6 +72,7 @@ const order: Page = {
       ask: {
         q: 'Ravi and Meera both have 80. Who comes first?',
         options: ['Meera: M comes before R', 'Ravi: he was first in the vector', 'Nobody can say'],
+        miss: ['The names are never compared.', '', 'That is plain sort. stable_sort promises more.'],
         answer: 1,
         why: 'stable_sort keeps equal items in their old order. With plain sort, nobody could say.',
       },
@@ -126,6 +128,7 @@ const search: Page = {
       ask: {
         q: 'What is printed for 2?',
         options: ['1 and 4, so 3 of them', '1 and 3, so 2 of them', '2 and 4, so 2 of them'],
+        miss: ['', 'Place 3 still holds a 2. upper_bound goes one further.', 'Place 1 is the first 2, counting from 0.'],
         answer: 0,
         why: 'lower_bound finds the first 2, at place 1. upper_bound finds the first item after them, at place 4.',
       },
@@ -181,6 +184,7 @@ const remove: Page = {
       ask: {
         q: 'The zeros are removed, with no erase. What are the size and the first three items?',
         options: ['3, and 5 8 2', '5, and 5 8 2', '5, and 5 0 8'],
+        miss: ['The size changes only with erase.', '', 'The zeros in front are gone: 8 moved up.'],
         answer: 1,
         why: 'The items to keep are at the front. The vector itself never became shorter.',
       },
@@ -235,6 +239,7 @@ const whole: Page = {
       ask: {
         q: 'The marks are 72, 35, 90 and 58. What is printed?',
         options: ['3 passed, best 90, sum 255', '3 passed, best 3, sum 255', '1 passed, best 90, sum 255'],
+        miss: ['', 'That is a place, not a mark. The code uses the star.', '1 is how many failed.'],
         answer: 0,
         why: 'max_element hands back a place, and the star reads the item there.',
       },

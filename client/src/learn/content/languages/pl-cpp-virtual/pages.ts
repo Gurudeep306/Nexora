@@ -16,6 +16,7 @@ const dispatch: Page = {
       ask: {
         q: 'c is a Cat, and a is an Animal& to it. What is printed?',
         options: ['cat cat', 'animal cat', 'animal animal'],
+        miss: ['plain is not virtual, so it never looks at the object.', '', 'sound is virtual, so it asks the object.'],
         answer: 1,
         why: 'plain goes by the type of the reference, Animal. sound is virtual, so it goes by the object.',
       },
@@ -56,6 +57,7 @@ const table: Page = {
       ask: {
         q: 'Both have one int of 4 bytes. The second also has a virtual function. How large are they?',
         options: ['4 and 4', '4 and 16', '4 and 8'],
+        miss: ['Something must tell the object which functions are its own.', '', '4 and 8 make 12, and that is rounded up to 16.'],
         answer: 1,
         why: 'The pointer takes 8 bytes, the int 4, and 4 more keep the next object in line.',
       },
@@ -111,6 +113,7 @@ const abstract: Page = {
       ask: {
         q: 'A square of 2 and a rectangle of 3 by 4. What is printed?',
         options: ['0', '16', '9'],
+        miss: ['Shape has no area of its own to run.', '', 'Two shapes are added: 4 and 12.'],
         answer: 1,
         why: '4 + 12. The loop knows only Shape, and each object works out its own area.',
       },
@@ -167,6 +170,7 @@ const destructor: Page = {
       ask: {
         q: 'p is a unique_ptr<Base> to a Derived. What is printed at the end?',
         options: ['base', 'derived base', 'base derived'],
+        miss: ['Without virtual, that is what could happen. Here it is virtual.', '', 'It is torn down from the outside in: derived first.'],
         answer: 1,
         why: 'The virtual destructor finds the derived one first. The base part always goes last.',
       },

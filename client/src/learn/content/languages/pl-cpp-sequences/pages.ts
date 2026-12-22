@@ -16,6 +16,7 @@ const vector: Page = {
       ask: {
         q: 'It adds 1000 items and counts how often the capacity changes. What does it print with GCC?',
         options: ['1000', '500', '11'],
+        miss: ['It would, if the room grew by one each time. It doubles instead.', 'That is a growth of two at a time. The room grows by a factor.', ''],
         answer: 2,
         why: 'The room goes 1, 2, 4, 8 and so on up to 1024. That is 11 blocks for 1000 items.',
       },
@@ -71,6 +72,7 @@ const middle: Page = {
       ask: {
         q: 'v is 10 20 30. What is printed after the insert and the erase?',
         options: ['99 20 30', '10 99 30', '99 10 20 30'],
+        miss: ['', 'That overwrites the 20. insert makes room, and nothing is lost.', 'Do not forget the erase: the first item goes.'],
         answer: 0,
         why: 'The insert gives 10 99 20 30. The erase takes away the first item, 10.',
       },
@@ -103,7 +105,7 @@ const middle: Page = {
           t: 'lab',
           id: 'swap-pop',
           title: 'When the order does not matter',
-          ask: { q: 'It removes the item at position 1 without a shift. What is left of 10 20 30 40?', options: ['10 30 40', '10 40 30', '40 10 30'], answer: 1, why: 'The last item, 40, takes the empty place. One step instead of many, and the order is lost.' },
+          ask: { q: 'It removes the item at position 1 without a shift. What is left of 10 20 30 40?', options: ['10 30 40', '10 40 30', '40 10 30'], answer: 1, miss: ['That is what erase leaves, and it costs a shift.', '', 'The 40 goes to position 1, not to the front.'], why: 'The last item, 40, takes the empty place. One step instead of many, and the order is lost.' },
         },
       ],
     },
@@ -124,6 +126,7 @@ const deque: Page = {
       ask: {
         q: 'What is the final order?',
         options: ['2 1 3', '3 1 2', '1 2 3', '2 3 1'],
+        miss: ['push_front puts it at the front, not at the back.', 'push_back puts it at the back, not at the front.', '', 'The 1 went in with push_front.'],
         answer: 2,
         why: 'Follow it: 2, then 2 3, then 1 2 3, then 0 1 2 3. pop_front takes the 0 away again.',
       },
@@ -163,6 +166,7 @@ const listPage: Page = {
       ask: {
         q: 'splice puts the boxes of b into a. What does it print?',
         options: ['1 8 9 2, and b has 2', '1 8 9 2, and b has 0', '1 2 8 9, and b has 0'],
+        miss: ['Nothing is copied: the boxes leave b.', '', 'The boxes go in at the place you name, not in sorted order.'],
         answer: 1,
         why: 'No item is copied. The boxes change owner, so b is empty afterwards.',
       },
@@ -202,6 +206,7 @@ const choose: Page = {
       ask: {
         q: 'b is made from a, then b[0] changes. What is a[0]?',
         options: ['9', '1', 'It does not compile'],
+        miss: ['That would be so if b were another name for a. It is a copy.', '', 'That is a plain C array. `std::array` can be assigned.'],
         answer: 1,
         why: 'A std::array is a value. b = a copies all the items, unlike a plain C array, which cannot be assigned at all.',
       },

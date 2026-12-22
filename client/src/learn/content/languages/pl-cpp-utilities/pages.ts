@@ -16,6 +16,7 @@ const pair: Page = {
       ask: {
         q: 'Which pair is first after sort?',
         options: ['2 a', '1 z', '2 b'],
+        miss: ['2 is more than 1, so the letter does not matter.', '', 'Both the number and the letter are larger than in "1 z".'],
         answer: 1,
         why: 'The first parts are compared first. The letters matter only when the numbers are equal.',
       },
@@ -73,6 +74,7 @@ const tuple: Page = {
       ask: {
         q: 'Version 2.9.1 against version 2.10.0. Which one is newer?',
         options: ['2.9.1, because 9 > 1', '2.10.0, because 10 > 9', 'They count as equal'],
+        miss: ['The 1 is looked at only when the parts before it are equal.', '', 'The middle parts differ: 9 and 10.'],
         answer: 1,
         why: 'These are numbers, not text. The first parts are equal, then 9 is less than 10.',
       },
@@ -112,6 +114,7 @@ const optional: Page = {
       ask: {
         q: 'The box holds 0. What does value_or(5) give?',
         options: ['5: 0 means nothing', '0: there is a value', 'It stops with an error'],
+        miss: ['0 is a value. An empty box is something else.', '', 'value_or never stops. That is `value()` on an empty box.'],
         answer: 1,
         why: '0 is a value like any other. Only an empty box gives the spare one.',
       },
@@ -167,6 +170,7 @@ const ranges: Page = {
       ask: {
         q: 'What is printed first?',
         options: ['"looking at 1"', '"pipe built"', '"got 2"'],
+        miss: ['The pipe does nothing yet when it is built.', '', 'To get 2 it must first look at 1.'],
         answer: 1,
         why: 'Building the pipe looks at nothing. The loop starts the work, and 3 and 4 are never looked at.',
       },

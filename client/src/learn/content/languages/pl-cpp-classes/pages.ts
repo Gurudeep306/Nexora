@@ -16,6 +16,7 @@ const object: Page = {
       ask: {
         q: 'a is clicked twice and b once. What is printed?',
         options: ['3 3', '2 1', '3 0'],
+        miss: ['That needs one n shared by both. Each object has its own.', '', 'b was clicked once as well.'],
         answer: 1,
         why: 'Each object has its own n. A click changes only the object before the dot.',
       },
@@ -70,6 +71,7 @@ const build: Page = {
       ask: {
         q: 'What is printed for the box made with one number?',
         options: ['5 x 0', '5 x 1', '5 x 5'],
+        miss: ['The int is never left at 0: a value is written beside it.', '', 'The one number fills only the first member.'],
         answer: 1,
         why: 'The list fills width. height is not in it, so the value written beside the member is used.',
       },
@@ -127,6 +129,7 @@ const guard: Page = {
       ask: {
         q: 'The wallet holds 50. What is printed?',
         options: ['1 1 -10', '1 0 20', '1 0 50'],
+        miss: ['A balance below zero is what the check prevents.', '', 'The first 30 really were taken.'],
         answer: 1,
         why: 'The first 30 are taken. 20 is left, so the second 30 are refused.',
       },
@@ -181,6 +184,7 @@ const constant: Page = {
       ask: {
         q: 'Two in main, and one more inside the block. What is printed?',
         options: ['3 3', '3 2', '1 1'],
+        miss: ['c did not live to see the second line.', '', 'a and b are still there at the end.'],
         answer: 1,
         why: 'At the end of the block, c is gone, and its destructor counts down.',
       },
