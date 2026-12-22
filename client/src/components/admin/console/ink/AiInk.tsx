@@ -73,7 +73,7 @@ export function AiInk() {
     try {
       const r = await fn()
       setData(r)
-      if (done) toast.success(done)
+      if (done) toast.done(done)
       return r
     } catch (e) {
       toast.error('Could not save that', e instanceof ApiError ? e.message : undefined)
@@ -324,7 +324,7 @@ export function AiInk() {
         onSaved={(r, p) => {
           setData(r)
           setAdding(false)
-          if (p?.test?.ok) toast.success(`${p.name} connected`, `${p.models.length} models found`)
+          if (p?.test?.ok) toast.done(`${p.name} connected`, `${p.models.length} models found`)
           else toast.error(`${p?.name ?? 'Provider'} saved, but it didn't answer`, p?.test?.error ?? undefined)
         }}
       />

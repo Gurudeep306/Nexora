@@ -28,11 +28,19 @@ test('copying a link always says so: never through the silent success()', () => 
   const silent = [];
   for (const f of walk(SRC)) {
     const rel = path.relative(SRC, f);
-    if (/^(components\/admin|pages\/kit)\//.test(rel)) continue; // the console's own pass
+    if (/^pages\/kit\//.test(rel)) continue;
     if (/toast\.success\(['"`](Link )?[Cc]opied/.test(fs.readFileSync(f, 'utf8')) && /useToast\(\)/.test(fs.readFileSync(f, 'utf8'))) silent.push(rel);
   }
   assert.deepEqual(silent, []);
   assert.match(read('components/ui/Toast.tsx'), /done: \(t, d\) => void sonner\(/);
+});
+
+test('the admin console never answers an action with a message nobody sees', () => {
+  const silent = [];
+  for (const f of walk(path.join(SRC, 'components', 'admin'))) {
+    if (/\btoast\.(success|info)\(/.test(fs.readFileSync(f, 'utf8'))) silent.push(path.relative(SRC, f));
+  }
+  assert.deepEqual(silent, []);
 });
 
 test('the editor\'s zoom button has its own place, and Esc closes the editor\'s panels', () => {
