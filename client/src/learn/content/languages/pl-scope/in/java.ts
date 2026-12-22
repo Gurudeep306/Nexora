@@ -525,7 +525,7 @@ public static void main(String[] args) {
     f();
     System.out.println(x);
 }` },
-    'sc-sh-java': { answer: 1, explain: 'Java never lets a local hide another local: *variable x is already defined*. It may only hide a name of the class.' },
+    'sc-sh-java': { answer: 1, explain: 'Java never lets a local hide another local: `variable x is already defined`. It may only hide a name of the class.' },
     'sc-sh-rust': { options: ['`best = 9;`', '`int best = 9;`', '`static int best = 9;`'], answer: 0, explain: 'No type in front, so it is the variable that already exists.' },
     'sc-look-start': { prompt: 'The class has a shared n, which is 1. A method first prints n, and one line later makes its own n = 2. What does the first line do?' },
     'sc-look-lexical': { code: prog`

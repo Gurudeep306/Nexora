@@ -124,7 +124,7 @@ x = 10
 def show():
     x = 20`,
       rows: {
-        inner: { code: 'x = 20', look: 'x = 20', means: 'changes', note: 'An if or a loop is no room: this changes the only x.' },
+        inner: { code: 'x = 20', look: 'x = 20', means: 'changes', note: 'It hides in a function. In an if or a loop it changes the only x.' },
         same: { code: 'x = 1 … x = 2', look: 'x = twice', means: 'changes', note: 'The same x gets a new value.' },
         fresh: { code: 'def', look: 'def', note: 'Only a function makes a new x.' },
       },

@@ -11,7 +11,7 @@ export const blocksPage: Page = {
   summary: 'Names live in rooms. Leave the room and the name is gone.',
   minutes: 7,
   blocks: [
-    { t: 'viz', algo: 'pl-scope-blocks', caption: 'A **scope** is the part of a program where a name can be used.' },
+    { t: 'viz', algo: 'pl-scope-blocks', caption: 'A scope is the part of a program where a name can be used.' },
     { t: 'syntax', id: 'blocks', title: 'Where each name begins and ends' },
     {
       t: 'bridge',
@@ -55,7 +55,7 @@ export const globalsPage: Page = {
   summary: 'A name made outside every function, and who may change it.',
   minutes: 7,
   blocks: [
-    { t: 'viz', algo: 'pl-scope-global', caption: 'A **global** lives in the outermost room. A **local** lives in one call.' },
+    { t: 'viz', algo: 'pl-scope-global', caption: 'A global lives in the outermost room. A local lives in one call.' },
     { t: 'syntax', id: 'globals', title: 'Making one and changing it' },
     {
       t: 'bridge',
@@ -110,7 +110,7 @@ export const shadowingPage: Page = {
   summary: 'An inner name can hide an outer one. Sometimes by accident.',
   minutes: 7,
   blocks: [
-    { t: 'viz', algo: 'pl-scope-shadow', caption: 'The inner name **shadows** the outer one: hidden for a while, never changed.' },
+    { t: 'viz', algo: 'pl-scope-shadow', caption: 'The inner name shadows the outer one: hidden for a while, never changed.' },
     { t: 'syntax', id: 'shadowing', title: 'New variable, or the old one?' },
     {
       t: 'bridge',
@@ -165,7 +165,7 @@ export const lifetimePage: Page = {
   summary: 'Scope is about where. Lifetime is about when.',
   minutes: 7,
   blocks: [
-    { t: 'viz', algo: 'pl-scope-life', caption: 'The **lifetime** of a value is the time from when it is made until it is gone.' },
+    { t: 'viz', algo: 'pl-scope-life', caption: 'The lifetime of a value is the time from when it is made until it is gone.' },
     { t: 'syntax', id: 'lifetime', title: 'Asking for a value that stays' },
     {
       t: 'bridge',
@@ -236,7 +236,7 @@ export const lookupPage: Page = {
       t: 'lab',
       id: 'lookup',
       title: 'Whose x does f see?',
-      ask: { q: 'g has its own x and calls f, which hands back x. What is printed?', options: ['1 2', '2 2', '1 1', '2 1'], answer: 0, why: 'The rooms are the ones around the place where f is **written**. Who calls f makes no difference.' },
+      ask: { q: 'g has its own x and calls f, which hands back x. What is printed?', options: ['1 2', '2 2', '1 1', '2 1'], answer: 0, why: 'The rooms are the ones around the place where f is written. Who calls f makes no difference.' },
     },
     { t: 'breakit', id: 'lookup', title: 'Asked too early' },
     {

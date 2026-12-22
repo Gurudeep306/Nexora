@@ -194,7 +194,7 @@ export const lookup: Algorithm = {
     // Rust does not let a local share a name with a shared value, so its file has no second x.
     const file: Record<string, number> = lang === 'rust' ? { TOTAL: 7 } : { x: 1, total: 7 }
     const rooms: [string, Record<string, number | string>][] = [
-      ...(py ? [['built in', { len: 'yes', print: 'yes' }] as [string, Record<string, string>]] : []),
+      ...(py ? [['built in', { len: 'f()', print: 'f()' }] as [string, Record<string, string>]] : []),
       [whole(lang), file],
       [py ? 'outer' : 'function', { x: 2, w: 5 }],
       [py ? 'inner' : 'block', { y: 3 }],
