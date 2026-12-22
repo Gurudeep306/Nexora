@@ -120,6 +120,12 @@ pass, `code` allowed.
 of an animation's code is cut off. Keep a line of animation code to about 28 characters (two-space steps, short names)
 and the drawing under 300 px high at 330 px wide; `first-screen.cjs` below measures it.
 
+## Words
+
+The first time a page uses a word from `words.ts` (loop, position, capacity), it is underlined, and a tap shows its meaning in
+one simple line, in English and Hindi. You do nothing for it on the page. If your stop uses a term a beginner may not know and
+it is missing from the list, put the word and its line in your status file; part 1 adds it.
+
 ## The bridge's labels are worked out, not written
 
 Each cell gives `look` (a key shared by languages that write it the same way) and `means` (a key shared by
