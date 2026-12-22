@@ -88,10 +88,11 @@ function earlyStep(j: Pick<JobCard, 'type' | 'level' | 'exp'>): number {
   if (j.exp) return j.exp.min <= 1 ? 1 : j.exp.min <= 3 ? 2 : 4
   return 3
 }
-function stepGroups<T extends JobCard>(items: T[]): { label: string; items: { job: T; i: number }[] }[] {
+function stepGroups<T extends JobCard>(items: T[], freshers: boolean): { label: string; items: { job: T; i: number }[] }[] {
   const out: { label: string; items: { job: T; i: number }[] }[] = []
   items.forEach((job, i) => {
-    const label = STEP_LABEL[earlyStep(job)]
+    // Under Freshers every role is a fresher role, whatever its level is called.
+    const label = STEP_LABEL[freshers ? Math.min(1, earlyStep(job)) : earlyStep(job)]
     const last = out[out.length - 1]
     if (last && last.label === label) last.items.push({ job, i })
     else out.push({ label, items: [{ job, i }] })
@@ -293,7 +294,7 @@ export default function JobsFeedPage() {
     </Select>
   )
 
-  const list = shown.length ? (f.sort || f.q ? dayGroups(shown, f.sort === 'new') : stepGroups(shown)) : []
+  const list = shown.length ? (f.sort || f.q ? dayGroups(shown, f.sort === 'new') : stepGroups(shown, f.early === 'fresher')) : []
 
   return (
     <div className="jbx jb-feed">
@@ -318,11 +319,13 @@ export default function JobsFeedPage() {
           <Segmented
             size="sm"
             label="Who the openings are for"
-            value={f.early ? 'early' : 'all'}
-            onValueChange={(v) => apply({ ...f, early: v === 'early' })}
+            value={f.early || 'all'}
+            // Freshers answers the experience question by itself: a chosen range would only empty it.
+            onValueChange={(v) => apply({ ...f, early: v === 'all' ? '' : (v as JobFilters['early']), ...(v === 'fresher' ? { exp: '', expStated: false } : {}) })}
             options={[
               { value: 'all', label: 'All levels' },
-              { value: 'early', label: `Early career${!phone && feed.facets?.early != null ? ` · ${fmtCount(feed.facets.early)}` : ''}` },
+              { value: '1', label: `Early career${!phone && feed.facets?.early != null ? ` · ${fmtCount(feed.facets.early)}` : ''}` },
+              { value: 'fresher', label: `Freshers${!phone && feed.facets?.fresher != null ? ` · ${fmtCount(feed.facets.fresher)}` : ''}` },
             ]}
           />
           {phone ? (
@@ -387,7 +390,7 @@ export default function JobsFeedPage() {
             >
               <div className="jb-none">
                 {(applied.length > 0 || f.early) && (
-                  <button type="button" className="jr-btn" onClick={() => apply({ ...cleared, early: false })}>
+                  <button type="button" className="jr-btn" onClick={() => apply({ ...cleared, early: '' })}>
                     Clear the filters
                   </button>
                 )}
