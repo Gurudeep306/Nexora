@@ -22,8 +22,9 @@ for is worked out on the spot when it could have been ready.
    page whose code is here directly. `React.lazy` always shows its fallback
    first and React keeps each one up for about 0.3 s; four nested ones cost
    more than half a second.
-5. **The next page is fetched quietly.** `routes.ts` loads the common pages only
-   after the open one has settled.
+5. **The next pages are fetched quietly.** `routes.ts` downloads the common pages once
+   the open one has settled. It never runs them: running a page takes up to
+   70 ms on a phone and would land on a key press. Pointing at a link runs it.
 
 ## When you add or change a page
 

@@ -166,7 +166,7 @@ function whenPageSettled(cb: () => void): void {
 
 let idleScheduled = false
 
-/** After first load, quietly download the most-used page chunks one by one. */
+/** After first load, quietly download the most-used pages (never run them). */
 export function idlePrefetchCommonRoutes(): void {
   if (idleScheduled || typeof window === 'undefined') return
   idleScheduled = true
@@ -174,20 +174,33 @@ export function idlePrefetchCommonRoutes(): void {
   const conn = (navigator as Navigator & { connection?: { saveData?: boolean; effectiveType?: string } }).connection
   if (conn?.saveData || /(^|-)2g$/.test(conn?.effectiveType ?? '')) return
 
-  const idle: (cb: () => void) => void =
-    'requestIdleCallback' in window
-      ? (cb) => window.requestIdleCallback(cb, { timeout: 4000 })
-      : (cb) => window.setTimeout(cb, 1500)
-  const queue = [...COMMON_ROUTES]
-  const next = () => {
-    const to = queue.shift()
-    if (!to) return
-    prefetchRoute(to)
-    // The Nexus also warms its data and computes its layout off-thread.
-    if (to === '/nexus') DATA_BY_SEGMENT.nexus?.()
-    idle(next)
+  whenPageSettled(() => void downloadRoutes(COMMON_ROUTES))
+}
+
+/**
+ * Download these pages' files and nothing more. Importing them would also run
+ * them, up to 70 ms at a time on a phone, in the middle of whatever the reader
+ * is doing by then; a page's code runs when its link is pointed at or opened.
+ * The list is the build's own (client/route-preload.ts); without it, nothing.
+ */
+async function downloadRoutes(paths: string[]): Promise<void> {
+  try {
+    const res = await fetch('/route-preload.json', { cache: 'no-cache' })
+    const rows = (await res.json()) as { path: string; member: string[] }[]
+    const files = new Set(paths.flatMap((to) => rows.find((r) => new RegExp(r.path).test(to))?.member ?? []))
+    const links = document.createDocumentFragment()
+    for (const file of files) {
+      const link = document.createElement('link')
+      link.rel = 'prefetch'
+      link.as = file.endsWith('.css') ? 'style' : 'script'
+      link.crossOrigin = ''
+      link.href = `/${file}`
+      links.append(link)
+    }
+    document.head.append(links)
+  } catch {
+    // Dev, or offline for a moment: the next page loads when it is opened.
   }
-  whenPageSettled(() => idle(next))
 }
 
 /** Pages whose API data is also worth fetching on link intent (hover/focus). */
