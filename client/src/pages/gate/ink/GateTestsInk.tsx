@@ -19,6 +19,7 @@ import { api } from '@/lib/api'
 import { GATE_ROUTES, gateApi, type GateTest, type TestConfig } from '@/gate/api'
 import { OFFICIAL_MOCK_URL } from '@/gate/examSchedule'
 import { GateFrame } from '@/gate/ink/GateFrame'
+import { PredictedMocks } from './PredictedMocks'
 import { TestBuilderSheet } from '@/gate/ink/TestBuilderSheet'
 import { useGateExam } from '@/gate/shell/examStore'
 import { createTest, listTests } from '@/gate/tests/testsData'
@@ -49,7 +50,6 @@ export default function GateTestsInk() {
     () =>
       Object.entries(meta.data?.subjects?.[exam] ?? {})
         .filter(([id]) => id !== 'legacy')
-        
         .map(([id, s]) => {
           const have = meta.data?.counts.forTests?.[exam]
           return { id, name: s.name, topics: Object.keys(s.topics).filter((t) => !have || have[`${id}/${t}`]).length, questions: have?.[id] }
@@ -148,6 +148,8 @@ export default function GateTestsInk() {
             under Filters.
           </p>
         </section>
+
+        {exam !== 'DA' && !!meta.data?.mocks?.length && <PredictedMocks papers={meta.data.mocks} stats={stats} open={open} />}
 
         {subjects.length > 0 && (
           <section aria-labelledby="tsi-subjects-h">

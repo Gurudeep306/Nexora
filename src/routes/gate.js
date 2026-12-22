@@ -115,6 +115,16 @@ function terms(q) {
   return out.slice(0, 8);
 }
 
+/** A paper anyone can sit whole: a past paper, or a mock we wrote. */
+function findPaper(b, paperId) {
+  const mock = b.mockPapers.find((p) => p.id === paperId);
+  const paper = mock || b.papers.find((p) => p.id === paperId);
+  if (!paper) return null;
+  const questions = sortPaperQuestions((mock ? b.mockQuestions : b.questions).filter((x) => x.paper === paperId));
+  const title = mock ? mock.title : `GATE ${paper.exam} ${paper.year}${paper.set ? ` Set ${paper.set}` : ""}`;
+  return { paper, questions, title };
+}
+
 /** Public shape of a question: no search haystack, no legacy solution blob. */
 function strip(q) {
   const { _hay, solution, ...rest } = q;
@@ -277,6 +287,8 @@ function createGateRouter() {
       generated: b.generated,
       total: b.questions.length,
       papers: b.papers,
+      // Whole mocks we wrote (GATE → Tests → Predicted mocks), kept apart from past papers.
+      mocks: b.mockPapers.map(({ id, exam, year, title, kind, number, count }) => ({ id, exam, year, title, kind, number, count })),
       subjects,
       counts: { bySubject, byYear, byType, byExam, forTests },
     });
@@ -436,10 +448,10 @@ function createGateRouter() {
      until /api/gate/evaluate returns them after submission. */
   router.get("/api/gate/paper/:paperId", (req, res) => {
     const b = load();
-    const paper = b.papers.find((p) => p.id === req.params.paperId);
-    if (!paper) return res.status(404).json({ ok: false, error: "Paper not found" });
+    const found = findPaper(b, req.params.paperId);
+    if (!found) return res.status(404).json({ ok: false, error: "Paper not found" });
 
-    const questions = sortPaperQuestions(b.questions.filter((x) => x.paper === paper.id));
+    const { paper, questions } = found;
 
     const gaQuestions = questions.filter((q) => q.section === "ga");
     const subQuestions = questions.filter((q) => q.section !== "ga");
@@ -476,10 +488,10 @@ function createGateRouter() {
   router.post("/api/gate/evaluate", async (req, res) => {
     const b = load();
     const { paperId, responses = {}, timeSpent = {} } = req.body || {};
-    const paper = b.papers.find((p) => p.id === paperId);
-    if (!paper) return res.status(404).json({ ok: false, error: "Paper not found" });
+    const found = findPaper(b, paperId);
+    if (!found) return res.status(404).json({ ok: false, error: "Paper not found" });
 
-    const questions = sortPaperQuestions(b.questions.filter((x) => x.paper === paper.id));
+    const { paper, questions } = found;
     const { summary, graded } = evaluatePaper(questions, responses, timeSpent);
     const { totalScore } = summary;
 
@@ -607,4 +619,4 @@ function createGateRouter() {
   return router;
 }
 
-module.exports = { createGateRouter, loadGateBank: load, sortPaperQuestions, strip, stripForExam, findGateQuestion, searchGateQuestions, getGateSolution, solutionText };
+module.exports = { createGateRouter, loadGateBank: load, findPaper, sortPaperQuestions, strip, stripForExam, findGateQuestion, searchGateQuestions, getGateSolution, solutionText };

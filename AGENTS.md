@@ -562,6 +562,11 @@ from a range, since test files run in parallel and a clash fails the run.
   (its README has the shape), never in `questions.json`: `bank.questions` and `bank.papers` are past
   papers only, mocks are `bank.mockQuestions` / `bank.mockPapers` (`mock: true`), and `byId` finds both.
   A label for a question uses `paperLabel`, which never calls a mock question a past one.
+- **Predicted GATE 2027 mocks** (owner, 2026-12-22; GATE → Tests → Predicted mocks, `pages/gate/ink/PredictedMocks.tsx`,
+  guide `docs/gate/PREDICTED.md`): three best predictions (`pred-2027-1..3`, `kind: "best"`, copied in by `best.mjs`)
+  and 100 full mocks (`pred-2027-m001…`, `kind: "mock"`). Never edit a mock file by hand: correct its question pattern in
+  `scripts/gate/predicted/families/` and run `node --no-warnings scripts/gate/predicted/build.mjs 100 --c`. A whole paper
+  is found with `findPaper` (`src/routes/gate.js`), past or mock. Always called predicted: never promise questions or a score.
 - **Question bank and related questions** (`src/gate/notes-bank.js`,
   `gate/notes/QuestionBank.tsx`, `RelatedQuestions.tsx`): a notes subject's
   page has a Questions tab (`?view=questions`, `&q=` searches, ids too) with
