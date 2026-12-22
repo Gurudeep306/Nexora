@@ -270,20 +270,15 @@ def grammar_words(rules, start, upto):
 
 
 def right_linear_nfa(rules, start):
-    """One state per variable and one extra accepting state ■."""
+    """One state per variable, one extra accepting state ■, and a chain for a rule that writes several symbols."""
     edges, accept = [], {"■"}
     for v, rs in rules.items():
-        for r in rs:
-            if r == "":
-                accept.add(v)
-            elif r[-1] in rules:
-                w, end = r[:-1], r[-1]
-                assert len(w) <= 1
-                edges.append((v, w, end))
-            else:
-                assert len(r) == 1
-                edges.append((v, r, "■"))
-    return frozenset({start}), frozenset(accept), edges
+        for i, r in enumerate(rs):
+            w, end = (r[:-1], r[-1]) if r[-1:].isupper() else (r, "■")
+            assert not any(c.isupper() for c in w), r
+            stops = [v, *(f"{v}{i}.{k}" for k in range(1, len(w))), end]
+            edges += zip(stops, w or [""], stops[1:])
+    return frozenset([start]), frozenset(accept), edges
 
 
 def reverse_nfa(nfa):

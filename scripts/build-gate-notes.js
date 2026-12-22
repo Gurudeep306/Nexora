@@ -17,6 +17,7 @@
  *                                                       :::pyq{id tests="a,b"} embeds count too)
  *   content/gate-notes/<subject>/viz/<name>.json        Nexora Viz scene specs
  *   content/gate-notes/<subject>/machines/<name>.json   automata figures (:::machine; docs/ui/automata.md)
+ *   content/gate-notes/<subject>/regex/<name>.json   regular expression figures (:::regex; docs/ui/regex-figures.md)
  *   content/gate-notes/<subject>/[NN-chapter/]_name.md  internal planning notes (_outline.md, _plan.md): skipped
  *
  * Output: src/gate/notes/<subject>.json (lesson tree, pre-parsed AST per
@@ -75,6 +76,8 @@ const BLOCKS = {
   viz: { attrs: { spec: "ref", mode: ["animate", "static"], caption: "text" }, required: ["spec"], leaf: true },
   // Automata figures (client/src/motion/automata): build, run, count or "build it yourself".
   machine: { attrs: { spec: "ref" }, required: ["spec"], leaf: true },
+  // Regular expression and linear grammar figures (client/src/motion/regex).
+  regex: { attrs: { spec: "ref" }, required: ["spec"], leaf: true },
   // Interactive Live Labs (client/src/gate/notes/labs): :::lab{#id lab="gate-bench" tab="bench"}.
   // tab must be one of that lab's tabs (LAB_TABS); the check is in Compiler.directive.
   lab: { attrs: { lab: LABS, tab: "text", title: "text" }, required: ["lab"], leaf: true },
@@ -247,6 +250,7 @@ class Compiler {
     this.practice = [];
     this.viz = [];
     this.machines = [];
+    this.regex = [];
     this.text = [];
   }
 
@@ -548,6 +552,7 @@ class Compiler {
     if (name === "practice" && attrs.id) this.practice.push({ id: attrs.id, line });
     if (name === "viz" && attrs.spec) this.viz.push({ spec: attrs.spec, line, node });
     if (name === "machine" && attrs.spec) this.machines.push({ spec: attrs.spec, line });
+    if (name === "regex" && attrs.spec) this.regex.push({ spec: attrs.spec, line });
     if ((name === "pyq" || name === "practice") && attrs.view === "row" && !attrs.title) this.err(n, `:::${name} view="row" needs title="…" (what the question asks, in a few words)`);
     if (label) this.text.push(this.plain(label));
     return node;
@@ -680,11 +685,12 @@ function compilePractice(file, raw, list, ctx) {
 /* ── The build ───────────────────────────────────────────────────────── */
 
 async function loadTools() {
-  let parse, parseYaml, validateVizSpec, machineSpecProblems, katex, iconNames;
+  let parse, parseYaml, validateVizSpec, machineSpecProblems, regexSpecProblems, katex, iconNames;
   try {
     ({ parseMarkdown: parse, parseYaml } = await import(pathToFileURL(path.join(CLIENT, "scripts", "notes-parse.mjs")).href));
     ({ validateVizSpec } = await import(pathToFileURL(path.join(CLIENT, "src", "viz", "schema.ts")).href));
     ({ machineSpecProblems } = await import(pathToFileURL(path.join(CLIENT, "src", "motion", "automata", "spec.ts")).href));
+    ({ regexSpecProblems } = await import(pathToFileURL(path.join(CLIENT, "src", "motion", "regex", "spec.ts")).href));
     iconNames = new Set((await import(pathToFileURL(path.join(CLIENT, "src", "components", "icon", "names.ts")).href)).ICON_NAMES);
   } catch (e) {
     throw new Error(`cannot load the Markdown tooling (run npm ci --prefix client): ${e.message}`);
@@ -694,7 +700,7 @@ async function loadTools() {
   } catch {
     katex = null;
   }
-  return { parse, parseYaml, validateVizSpec, machineSpecProblems, katex, iconNames };
+  return { parse, parseYaml, validateVizSpec, machineSpecProblems, regexSpecProblems, katex, iconNames };
 }
 
 function loadBank(file) {
@@ -796,6 +802,10 @@ async function build(opts = {}) {
         s.vizUsed.add(v.spec);
         if (!v.node.attrs.mode) v.node.attrs.mode = "animate";
       }
+      for (const v of c.regex) {
+        if (s.regex.has(v.spec)) s.regexUsed.add(v.spec);
+        else report.error(file, v.line, `:::regex spec "${v.spec}" — no file content/gate-notes/${s.id}/regex/${v.spec}.json`);
+      }
       for (const v of c.machines) {
         if (s.machines.has(v.spec)) s.machinesUsed.add(v.spec);
         else report.error(file, v.line, `:::machine spec "${v.spec}" — no file content/gate-notes/${s.id}/machines/${v.spec}.json`);
@@ -811,6 +821,7 @@ async function build(opts = {}) {
       for (const b of q.blocks) if (!lesson.c.ids.has(b)) report.error(q.file, q.line, `${q.id}: block "${b}" is not in ${lesson.fm.id}`);
     }
     for (const name of s.viz.keys()) if (!s.vizUsed.has(name)) report.warn(path.join(s.dir, "viz", `${name}.json`), 1, "viz spec is not used by any lesson");
+    for (const name of s.regex.keys()) if (!s.regexUsed.has(name)) report.warn(path.join(s.dir, "regex", `${name}.json`), 1, "regex figure is not used by any lesson");
     for (const name of s.machines.keys()) if (!s.machinesUsed.has(name)) report.warn(path.join(s.dir, "machines", `${name}.json`), 1, "machine is not used by any lesson");
   }
 
@@ -938,6 +949,7 @@ async function build(opts = {}) {
         pyqs: [...new Set(l.c.pyqs.map((p) => p.id))],
         practice: [...new Set(l.c.practice.map((p) => p.id))],
         viz: [...new Set(l.c.viz.map((v) => v.spec))],
+        ...(l.c.regex.length ? { regex: [...new Set(l.c.regex.map((v) => v.spec))] } : {}),
         ...(l.c.machines.length ? { machines: [...new Set(l.c.machines.map((v) => v.spec))] } : {}),
         body: l.body,
       };
@@ -955,6 +967,8 @@ async function build(opts = {}) {
     for (const q of s.practice) practice[q.id] = q.compiled;
     const viz = {};
     for (const name of [...s.vizUsed].sort()) viz[name] = s.viz.get(name);
+    const regex = {};
+    for (const name of [...s.regexUsed].sort()) regex[name] = s.regex.get(name);
     const machines = {};
     for (const name of [...s.machinesUsed].sort()) machines[name] = s.machines.get(name);
     const doc = {
@@ -970,6 +984,7 @@ async function build(opts = {}) {
       lessons,
       practice,
       viz,
+      ...(Object.keys(regex).length ? { regex } : {}),
       ...(Object.keys(machines).length ? { machines } : {}),
     };
     outputs.set(`${s.id}.json`, `${JSON.stringify(doc)}\n`);
@@ -1053,7 +1068,7 @@ function loadSubject(dir, id, ctx) {
   // Which bank PYQs this subject must teach: explicit, else the bank subject with the same id.
   const pyqScope = Array.isArray(m.pyq_scope) ? m.pyq_scope : ctx.bank.subjects.has(id) ? [id] : [];
 
-  const subject = { id, dir, meta, pyqScope, chapters: [], lessons: [], practice: [], pyqMap: [], viz: new Map(), vizUsed: new Set(), machines: new Map(), machinesUsed: new Set() };
+  const subject = { id, dir, meta, pyqScope, chapters: [], lessons: [], practice: [], pyqMap: [], viz: new Map(), vizUsed: new Set(), machines: new Map(), machinesUsed: new Set(), regex: new Map(), regexUsed: new Set() };
 
   // Viz specs.
   for (const ent of listDir(path.join(dir, "viz"))) {
@@ -1091,8 +1106,23 @@ function loadSubject(dir, id, ctx) {
     if (!problems.length) subject.machines.set(mm[1], j.value);
   }
 
+  // Regular expression figures.
+  for (const ent of listDir(path.join(dir, "regex"))) {
+    const file = path.join(dir, "regex", ent.name);
+    const mm = /^([a-z0-9-]+)\.json$/.exec(ent.name);
+    if (!ent.isFile() || !mm) {
+      report.error(file, 1, "regex/ holds only <name>.json figures (lower-case, dashes)");
+      continue;
+    }
+    const j = readJson(file, report);
+    if (!j) continue;
+    const problems = ctx.regexSpecProblems(j.value);
+    for (const p of problems) report.error(file, 1, `regex: ${p}`);
+    if (!problems.length) subject.regex.set(mm[1], j.value);
+  }
+
   for (const ent of listDir(dir)) {
-    if (ent.name === "_meta.json" || ent.name === "_coverage.md" || ent.name === "viz" || ent.name === "machines" || ent.name.startsWith(".")) continue;
+    if (ent.name === "_meta.json" || ent.name === "_coverage.md" || ent.name === "viz" || ent.name === "machines" || ent.name === "regex" || ent.name.startsWith(".")) continue;
     if (ent.isDirectory() && (ent.name === "_i18n" || ent.name === "_lecture")) continue; // translations and lectures: scripts/gate-notes/locales.js
     if (ent.isFile() && PLANNING_FILE_RE.test(ent.name)) continue; // internal planning notes (_outline.md …): never built
     const cm = /^(\d{2})-([a-z0-9]+(?:-[a-z0-9]+)*)$/.exec(ent.name);
