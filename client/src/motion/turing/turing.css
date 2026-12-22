@@ -161,13 +161,13 @@
 /* two stacks */
 .tm-stacks { display: grid; grid-template-columns: repeat(2, max-content); justify-content: center; gap: 24px 56px; }
 .tm-stack { display: grid; justify-items: center; gap: 8px; }
-.tm-stack-cells { display: flex; flex-direction: column-reverse; gap: 3px; min-height: calc(var(--deep) * 33px + 9px); padding: 6px; border-radius: 4px 4px 10px 10px; background: var(--fig-wash); }
+.tm-stack-cells { box-sizing: border-box; min-width: 68px; display: flex; flex-direction: column-reverse; gap: 3px; min-height: calc(var(--deep) * 33px + 9px); padding: 6px; border-radius: 4px 4px 10px 10px; background: var(--fig-wash); }
 .tm-stack .tm-cell { width: 56px; height: 30px; margin: 0; background: var(--surface-1); }
 .tm-stack .tm-cell[data-top] { box-shadow: inset 0 0 0 2px var(--fig-ink); }
 .tm-stack b { font: 500 13px/18px var(--fig-sans); color: var(--text-2); }
 
 /* a derivation */
-:root[data-ui='ink'] .tm .tm-rules.tm-rules { display: flex; flex-wrap: wrap; gap: 6px; margin: 0; padding: 0; list-style: none; }
+:root[data-ui='ink'] .tm .tm-rules.tm-rules { display: flex; flex-wrap: wrap; justify-content: center; gap: 6px; margin: 0; padding: 0; list-style: none; }
 :root[data-ui='ink'] .tm .tm-rules li { margin: 0; padding: 4px 10px; border-radius: 7px; background: var(--surface-3); font: 600 14px/20px var(--fig-mono); color: var(--text-2); transition: background-color var(--ms, 0ms), color var(--ms, 0ms); }
 .tm-rules li::marker { content: ''; }
 :root[data-ui='ink'] .tm .tm-rules li[data-on] { background: var(--fig-accent); color: var(--fig-on-ink); }

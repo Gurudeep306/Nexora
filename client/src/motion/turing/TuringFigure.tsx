@@ -156,7 +156,7 @@ function Run({ spec }: { spec: Of<'run'> }) {
       )}
       <div id={id} role={many ? 'tabpanel' : undefined} aria-label={many ? TAB[tab] : undefined}>
         <Words alphabet={spec.machine.input} max={INPUT_MAX.run} tries={spec.tries} word={word} onRun={(w) => (setAsked(true), setWord(w))} />
-        <Shown spec={spec} frames={frames} asked={asked} dwell={tab === 'moves' ? 700 : undefined} draw={(s) => <TapeStage s={s} machine={spec.machine} frames={frames} table={tab === 'moves' && spec.table !== false} rounds={spec.rounds} />} />
+        <Shown spec={spec} frames={frames} asked={asked} dwell={tab === 'moves' ? 700 : undefined} draw={(s) => <TapeStage s={s} machine={spec.machine} frames={frames} table={tab === 'moves' && spec.table !== false} rounds={spec.rounds} computes={spec.computes} />} />
       </div>
     </div>
   )

@@ -187,8 +187,6 @@ Always an answer? A yes when it is yes?
 :::machine{#fig-map spec="toc-09-whole-map" depth="quick"}
 :::
 
-*Place them yourself* gives you a language and asks for its ring.
-
 ::::example{#ex-map level="gate" title="The square lengths" depth="quick"}
 Which is the smallest class for $\{a^{n^2} \mid n \ge 1\}$?
 
@@ -206,16 +204,15 @@ Context-sensitive.
 ::::
 
 :::trap{#trap-csl title="Recursive is larger than context-sensitive" depth="quick"}
-Every context-sensitive language is recursive. The converse is false: some decidable problems need far more cells
-than the input has.
+Some decidable problems need far more cells than the input has.
 :::
 
 :::trick{#trick-gaps title="One letter: look at the gaps" depth="quick"}
-List the lengths. Gaps that repeat in the end: regular. Gaps that keep growing: not even context-free.
+List the lengths. Gaps that repeat: regular. Gaps that keep growing: not context-free.
 
 - **Works when:** the alphabet has **one** letter.
 - **Fails when:** there are two letters. $a^nb^n$ has lengths 0, 2, 4, … and is not regular.
-- **Example:** lengths 1, 4, 9, 16: gaps 3, 5, 7. Lengths 2, 5, 8: always 3, so regular.
+- **Example:** lengths 1, 4, 9, 16: gaps 3, 5, 7. Lengths 2, 5, 8: regular.
 :::
 
 :::practice{id="nx-toc-09-04-q04" view="row" title="Context-sensitive but not context-free" depth="quick"}

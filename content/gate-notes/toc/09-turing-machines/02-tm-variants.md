@@ -113,7 +113,7 @@ All RE languages. The smallest second memory without a limit is enough.
 ::::
 
 :::trick{#trick-memories title="Count the memories without a limit" depth="quick"}
-No unlimited memory: regular. One stack: context-free. Two of any kind: everything a Turing machine can do.
+No unlimited memory: regular. One stack: context-free. Two of any kind, or one queue: everything a Turing machine can do.
 
 - **Works when:** the memory can really grow for ever, and it can be read again.
 - **Fails when:** the second memory has a fixed size. It then fits into the states and adds nothing.

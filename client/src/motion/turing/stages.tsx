@@ -131,7 +131,7 @@ function Table({ m, lit }: { m: Tm; lit?: [string, string] }) {
   )
 }
 
-export function TapeStage({ s, machine, frames, table, rounds }: { s: FigureStage; machine: Tm; frames: TapeFrame[]; table: boolean; rounds?: boolean }) {
+export function TapeStage({ s, machine, frames, table, rounds, computes }: { s: FigureStage; machine: Tm; frames: TapeFrame[]; table: boolean; rounds?: boolean; computes?: boolean }) {
   const f = frames[Math.min(s.step, frames.length - 1)]
   const confs = useMemo(() => frames.map((x) => x.conf), [frames])
   return (
@@ -139,7 +139,7 @@ export function TapeStage({ s, machine, frames, table, rounds }: { s: FigureStag
       <div className="tm-over">
         <span className="tm-round">{rounds && f.round ? `Round ${f.round}` : ''}</span>
         <span className="am-verdict" data-verdict={f.end && (f.end === 'accept' ? 'accept' : 'reject')}>
-          {f.end ? WORD[f.end] : ''}
+          {f.end ? (computes && f.end === 'accept' ? 'Halts' : WORD[f.end]) : ''}
         </span>
       </div>
       <Strip confs={confs} conf={f.conf} wrote={f.wrote} end={f.end} />

@@ -55,11 +55,10 @@ run the shortest strings: one symbol, then two.
 :::
 
 State, head position and tape together are one **configuration**. If the same configuration comes back,
-the machine repeats itself for ever. Books write one as `0 p 1`: the state stands just before the cell it reads.
+the machine repeats itself for ever. In books, `0 p 1` means: state p, reading the 1.
 
 :::trap{#trap-grow title="Endless without repeating" depth="quick"}
-The reverse is false. A machine that walks right over blanks for ever never repeats a configuration, and it never
-halts either.
+A machine that walks right over blanks for ever repeats no configuration, and never halts.
 :::
 
 ::::example{#ex-trace level="medium" title="Five moves, written in one line each" depth="quick"}
@@ -84,7 +83,7 @@ It halts after 5 moves with `00` on the tape.
 ::::
 
 :::trick{#trick-ping-pong title="Look for two boxes that play ping-pong" depth="quick"}
-If one box steps right and the next box steps back left into the first, the head swings between two cells for ever. No longer trace is needed.
+If one box steps right and the next box steps back left into the first, the head swings for ever.
 
 - **Works when:** both boxes write back the symbol they read.
 - **Fails when:** one of them changes its symbol. The next visit then uses another box.
@@ -128,7 +127,7 @@ Ask what the option promises for a string that is **not** in L. Nothing: M recog
 
 - **Works when:** the option also promises a yes for every string in L.
 - **Fails when:** it only says “M halts on every input”. M may halt with the wrong answer.
-- **Example:** “M accepts every string in L” promises nothing outside L, so M may even accept everything.
+- **Example:** “M accepts every string in L” promises nothing outside L.
 :::
 
 :::pyq{id="cse-2026-2-cs-3" view="row" title="Which sentence means “decides”?" tests="ex-words,fig-three" depth="quick"}
