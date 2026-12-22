@@ -125,3 +125,7 @@
   :root[data-ui='ink'] .mkr-fold { transition: none; }
 }
 :root[data-ui='ink'][data-reduce-motion='on'] .mkr-ring-fill { animation: none; }
+/* Inside a report the row above already names the question, so its paper and in-section number would only confuse. */
+:root[data-ui='ink'] .mkr .qc-part:nth-of-type(-n + 2) { display: none; }
+:root[data-ui='ink'] .mkr .qc-part:nth-of-type(3)::before { content: none; }
+:root[data-ui='ink'] .mkr .qc-actions:empty { display: none; }
