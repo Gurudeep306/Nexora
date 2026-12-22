@@ -2483,7 +2483,7 @@
     1452,
     689
    ],
-   "lessons": 20,
+   "lessons": 21,
    "pyqs": 68,
    "written": 2,
    "size": {
@@ -2591,6 +2591,15 @@
         "toc/regular"
        ],
        "pyqs": 1
+      },
+      {
+       "id": "regular-shortcuts",
+       "title": "Shortcuts: simplify, combine, rename",
+       "href": "/courses/toc/regular-shortcuts",
+       "minutes": 40,
+       "pyq": [
+        "toc/regular"
+       ]
       }
      ],
      "zone": 2,
