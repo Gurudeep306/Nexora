@@ -808,6 +808,9 @@ the model farm.
   server has read them; one feed per job system per company.
   Freshers come first (owner, 2026-12-21): the feed's Early career switch
   (`early=1`, `isEarly` in `src/jobs/feed.js`) and "Early career first" order.
+  Freshers (`early=fresher`, `isFresher`; owner, 2026-12-22) holds only what
+  someone with no experience can apply to, and "0–1 years" ends by 1: never
+  let 1+, 0–2 or 1–3 years into either band again (`inBand`).
   The feed index is rebuilt in slices, at most every 90 s; never rebuild it
   in one synchronous pass or after every fetch (it blocked the live server
   for seconds). Jobs pages are open to visitors without an

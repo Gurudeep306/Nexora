@@ -52,6 +52,7 @@ export interface Facets {
   source: FacetValue[]
   /** How many openings match with Early career only on. */
   early?: number
+  fresher?: number
 }
 
 export interface FeedResponse {
@@ -228,8 +229,8 @@ export interface JobFilters {
   posted: number | null
   closing: number | null
   source: 'all' | 'own'
-  /** Early career only: internships, apprenticeships, fresher roles, 0–1 years. */
-  early: boolean
+  /** '1': early career (internships, apprenticeships, fresher roles, a year or less); 'fresher': open to no experience at all. */
+  early: '' | '1' | 'fresher'
   sort: Sort | ''
 }
 
@@ -242,6 +243,7 @@ const num = (v: string | null) => (v != null && v !== '' && Number.isFinite(Numb
 export function fromParams(p: URLSearchParams): JobFilters {
   const where = p.get('where')
   const sort = p.get('sort')
+  const early = p.get('early')
   return {
     q: p.get('q') ?? '',
     where: where === 'world' || where === 'abroad' ? where : 'india',
@@ -261,7 +263,7 @@ export function fromParams(p: URLSearchParams): JobFilters {
     posted: num(p.get('posted')),
     closing: num(p.get('closing')),
     source: p.get('source') === 'own' ? 'own' : 'all',
-    early: p.get('early') === '1',
+    early: early === '1' || early === 'fresher' ? early : '',
     sort: sort === 'match' || sort === 'new' || sort === 'early' || sort === 'pay' || sort === 'closing' || sort === 'exp' || sort === 'relevance' ? sort : '',
   }
 }
@@ -280,7 +282,7 @@ export function toParams(f: JobFilters, base?: URLSearchParams): URLSearchParams
   set('posted', f.posted != null ? String(f.posted) : '')
   set('closing', f.closing != null ? String(f.closing) : '')
   set('source', f.source === 'own' ? 'own' : '')
-  set('early', f.early ? '1' : '')
+  set('early', f.early)
   set('sort', f.sort)
   p.delete('offset')
   return p
@@ -325,7 +327,7 @@ export function tokens(f: JobFilters, facets?: Facets): { key: string; label: st
 
 /** A name for a search made from its own filters: "Internship, Pune, React". */
 export function searchName(f: JobFilters, facets?: Facets): string {
-  const parts = [f.q.trim() && `“${f.q.trim()}”`, f.early && 'Early career', ...tokens(f, facets).map((t) => t.label), f.where === 'abroad' && 'Abroad', f.where === 'world' && 'Everywhere'].filter(Boolean) as string[]
+  const parts = [f.q.trim() && `“${f.q.trim()}”`, f.early === 'fresher' ? 'Freshers' : f.early && 'Early career', ...tokens(f, facets).map((t) => t.label), f.where === 'abroad' && 'Abroad', f.where === 'world' && 'Everywhere'].filter(Boolean) as string[]
   return (parts.slice(0, 4).join(', ') || 'All openings in India').slice(0, 60)
 }
 
@@ -344,7 +346,7 @@ export const LEVEL_LABEL: Record<string, string> = { internship: 'Intern', entry
 export function expText(e: { min: number; max: number | null } | null): string | null {
   if (!e) return null
   if (e.max == null) return e.min === 0 ? 'Freshers welcome' : `${e.min}+ yrs`
-  if (e.min === 0 && e.max <= 1) return 'Fresher – 1 yr'
+  if (e.min === 0 && e.max <= 3) return `Fresher – ${e.max || 1} yr${e.max > 1 ? 's' : ''}`
   return `${e.min}–${e.max} yrs`
 }
 
