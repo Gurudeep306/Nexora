@@ -1,14 +1,13 @@
 import { assembleTopic } from '../../assemble.ts'
 import { algorithms } from './algorithms.ts'
-import { maps, sets, counting } from './pages1.ts'
-import { ordered, keys } from './pages2.ts'
+import { pages } from './pages.ts'
 import { questions } from './questions.ts'
 
 export default assembleTopic({
   id: 'pl-maps-sets',
   title: 'Maps and sets',
-  blurb: 'Hash maps and sets, ordered versions, counting and grouping, and what makes a good key.',
-  pages: [maps, sets, counting, ordered, keys],
+  blurb: 'Finding a value by its key in one step, keeping one of each, counting, sorted keys, and what makes a good key.',
+  pages,
   questions,
   algorithms,
 })
