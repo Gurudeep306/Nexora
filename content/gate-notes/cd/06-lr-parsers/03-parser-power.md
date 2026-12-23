@@ -517,3 +517,5 @@ The two lists look alike until their last token.
 - Yacc: shift before reduce, first rule before the second, declared precedence before both.
 - Default Yacc on `E → E op E`: work from the end.
 :::
+
+Next: [attributes on a parse tree](lesson:attributes), where the tree starts to compute.

@@ -358,3 +358,5 @@ x is real, a is int and holds 5. What does `x = a / 2` store?
 - One real operand makes every operator above it real.
 - The target of an assignment does not change the types inside the expression.
 :::
+
+Next: [syntax trees and postfix](lesson:trees-and-postfix), the first forms of the program after the parser.

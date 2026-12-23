@@ -439,3 +439,5 @@ Other grammars do it too. Ours changes right sides only.
 - A body is one statement; a block is a bracket with a list.
 - A pair of brackets is needed when the operator inside is weaker, or equal on the wrong side.
 :::
+
+Next: [FIRST and FOLLOW](lesson:first-follow), the two sets every parser table is made of.

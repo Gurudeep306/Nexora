@@ -556,5 +556,6 @@ After the move, x would be a + b in that case too.
 - Peephole: a small window over finished code, no analysis.
 :::
 
-This chapter stays inside one block. What is true at the borders of blocks is found by data flow analysis,
-such as liveness.
+This chapter stays inside one block. What is true at the borders of blocks is found by data flow analysis.
+
+Next: [live variables](lesson:liveness).

@@ -367,3 +367,5 @@ With branches and loops the bars no longer lie on one line, and the argument bre
 - Fewer registers: write a value just before its first reader.
 - Graph: joined means different. Triangle or odd ring: at least 3.
 :::
+
+Next: [the whole subject on one page](lesson:cd-revision), with the tests.

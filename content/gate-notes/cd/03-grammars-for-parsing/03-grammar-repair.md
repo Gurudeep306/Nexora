@@ -538,7 +538,7 @@ But A can start with a, so on token a both rules of S fit.
 :::
 
 :::answer
-**Yes**, after a substitution. FIRST sets, in the next chapter, find this without trying.
+**Yes**, after a substitution. [FIRST sets](lesson:first-follow) find this without trying.
 :::
 
 :::machine{#mv-factor-hidden spec="cd-03-ex-factor-hidden" depth="quick"}

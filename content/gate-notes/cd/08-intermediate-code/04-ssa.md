@@ -506,4 +506,4 @@ The condition matters. If a part appears twice, one line can serve both places, 
 - A variable needs φ only if two different writes reach that point.
 :::
 
-Next: cutting this code into basic blocks and drawing its flow graph.
+Next: [cut this code into basic blocks and draw its flow graph](lesson:basic-blocks).

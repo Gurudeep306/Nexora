@@ -467,3 +467,5 @@ $3 + 3 + 2 = 8$, one for each inner node of the parse tree.
 - A synthesized attribute comes from the children, an inherited one from the parent or the brothers.
 - To count, add the children and what the rule itself brings. Reductions = inner nodes of the tree.
 :::
+
+Next: [actions that print](lesson:translation-order).

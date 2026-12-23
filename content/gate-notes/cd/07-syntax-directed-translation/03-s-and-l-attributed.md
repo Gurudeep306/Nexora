@@ -554,3 +554,5 @@ R(inh):
 - S on any LR parser. L on LL(1), top-down or bottom-up with markers. L on every LR(1) grammar: false.
 - On the stack an inherited value lies just below the right side.
 :::
+
+Next: [type checking](lesson:type-checking), the best-known use of attributes.

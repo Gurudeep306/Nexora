@@ -23,9 +23,10 @@ import { views as scope } from './views/scope.ts'
 import { views as blocks } from './views/blocks.ts'
 import { views as flow } from './views/flow.ts'
 import { views as registers } from './views/registers.ts'
+import { views as revision } from './views/revision.ts'
 
 /** One file per chapter; CompilerFigure.tsx loads only the one a figure needs. */
-export const MODULES: Record<string, Views> = { pipeline, lexer, repair, ll, lr0, lr, attributes, code, runtime, scope, blocks, flow, registers }
+export const MODULES: Record<string, Views> = { pipeline, lexer, repair, ll, lr0, lr, attributes, code, runtime, scope, blocks, flow, registers, revision }
 export const viewOf = (name: string): View | undefined => {
   const [file, v] = String(name).split('/')
   return Object.hasOwn(MODULES, file) && Object.hasOwn(MODULES[file], v ?? '') ? MODULES[file][v] : undefined

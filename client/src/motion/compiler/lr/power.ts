@@ -65,6 +65,7 @@ interface Ladder {
 function climb(d: Ladder): Lesson {
   const M = motion({ id: 'lr-ladder', eyebrow: 'Power', title: 'Who takes what?' })
   const G = M.grid('who', d.grammars.map(() => d.methods.map(() => '')), { rowHeads: d.grammars.map((x) => x.name), colHeads: d.methods.map((m) => SHORT[m]) })
+  G.s.dense = d.methods.length > 4
   d.grammars.forEach((x, r) => {
     M.calm(false)
     const b = build(x.rules)

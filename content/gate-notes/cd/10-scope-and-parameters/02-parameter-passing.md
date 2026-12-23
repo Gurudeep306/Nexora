@@ -782,4 +782,4 @@ same cell, y − a would be 0, and the output would be 0, 0. That is not an opti
 - Scope and passing: find the argument in the caller, then run the body.
 :::
 
-That is how a program runs. The next chapter makes it run faster, one basic block at a time.
+That is how a program runs. Next: [make it run faster, one basic block at a time](lesson:basic-blocks).

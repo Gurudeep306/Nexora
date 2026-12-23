@@ -298,3 +298,5 @@ Each time the last variable is replaced: rightmost.
 - Bottom-up: leaves first, rightmost derivation in reverse.
 - LL, recursive descent and predictive are top-down. All LR names, shift-reduce and operator precedence are bottom-up.
 :::
+
+Next: [shift, reduce and the handle](lesson:shift-reduce), where the tree grows from the leaves.

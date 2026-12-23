@@ -489,3 +489,5 @@ nothing moves, so it has arrived.
 - Options differ in one name? Test that name.
 - Used for register allocation and dead code elimination.
 :::
+
+Next: [available expressions](lesson:available-expressions), the same method with *every* path in place of *some* path.

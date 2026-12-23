@@ -367,3 +367,5 @@ The other direction is false, as `a + b` with 2 + 3 and 3 + 2 shows.
 - Past: forward. Future: backward. Some path: ∪, empty. Every path: ∩, full.
 - Live, reaching: some. Available, very busy: every.
 :::
+
+Next: [registers for one expression](lesson:expression-registers).

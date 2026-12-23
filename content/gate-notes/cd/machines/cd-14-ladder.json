@@ -1,0 +1,58 @@
+{
+  "kind": "compiler",
+  "view": "lr/ladder",
+  "title": "One grammar for each border",
+  "data": {
+    "methods": [
+      "ll1",
+      "lr0",
+      "slr",
+      "lalr",
+      "lr1"
+    ],
+    "grammars": [
+      {
+        "name": "1",
+        "rules": [
+          "S → a S b | c"
+        ],
+        "why": "The next token always decides, and each finished item stands alone."
+      },
+      {
+        "name": "2",
+        "rules": [
+          "S → A | B",
+          "A → a A | b",
+          "B → a B | c"
+        ],
+        "why": "Both choices of S can start with a. A bottom-up parser waits for the b or the c."
+      },
+      {
+        "name": "3",
+        "rules": [
+          "L → n , L | n"
+        ],
+        "why": "After n the parser needs to look: a comma, or the end."
+      },
+      {
+        "name": "4",
+        "rules": [
+          "S → x A y | x B z | w A z",
+          "A → t",
+          "B → t"
+        ],
+        "why": "z follows both A and B, but after x t it can only follow B."
+      },
+      {
+        "name": "5",
+        "rules": [
+          "S → a A d | b B d | a B e | b A e",
+          "A → c",
+          "B → c"
+        ],
+        "why": "After a c and after b c the same items are finished, with the lookaheads the other way round."
+      }
+    ],
+    "last": "From LR(0) to CLR(1) a yes stays a yes. LL(1) stands beside them."
+  }
+}

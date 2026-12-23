@@ -299,3 +299,5 @@ lost it. Follow that back and you have found a path without e.
 - Nothing before the first block; all other sets start **full** and shrink.
 - Two questions: on every path? operands untouched?
 :::
+
+Next: [reaching definitions and constants](lesson:reaching-and-constants).

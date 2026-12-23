@@ -43,8 +43,8 @@ const BANNED = [/—/, /\bobviously\b/i, /\bclearly\b/i, /\btrivial(ly)?\b/i, /\
 
 const attr = (line, name) => new RegExp(`\\b${name}="([^"]*)"`).exec(line)?.[1]
 const wordsIn = (s) => (s.replace(/\$\$?[^$]*\$\$?/g, ' x ').match(/[A-Za-z][A-Za-z’'-]*/g) ?? []).length
-/** What a student reads: no block heads, and of a link only its text. */
-const prose = (s) => s.replace(/^:{3,}.*$/gm, '').replace(/\]\([^)\s]*\)/g, ']')
+/** What a student reads: no block heads, of a link only its text, and not the way to the next lesson (the last line, “Next: …”). */
+const prose = (s) => s.replace(/\n\nNext: (?:.|\n(?!\n))*\s*$/, '').replace(/^:{3,}.*$/gm, '').replace(/\]\([^)\s]*\)/g, ']')
 
 /** What is wrong with the text of one trick (BENCHMARK.md §6): the move, then its labelled lines, each once and in order. */
 export function trickProblems(text, labels, limit) {

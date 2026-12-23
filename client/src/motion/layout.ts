@@ -421,7 +421,7 @@ export function measureFrames(frames: Frame[], opts: { wrap?: boolean } = {}): M
       else if (s?.kind === 'table') {
         const head = s.columns?.[Number((b.group ?? 'col0').slice(3))] ?? ''
         need = Math.max(s.tight ? 44 : 52, tw + (s.tight ? 18 : 26), textWidth(head, 12, false, 600) + (s.tight ? 14 : 22))
-      } else if (s?.kind === 'grid' && s.dense) need = Math.max(28, tw + 10, ...(s.colHeads ?? []).map((t) => textWidth(t, 12.5) + 6))
+      } else if (s?.kind === 'grid' && s.dense) need = Math.max(28, tw + 10, ...(s.colHeads ?? []).map((t) => textWidth(t, 12.5) + 5))
       else if (s?.kind === 'grid') need = Math.max(44, tw + 18)
       else if (s?.dense) need = Math.max(26, textWidth(text, 15) + 12)
       else need = Math.max(s?.kind === 'stack' ? 96 : s?.kind === 'hash' ? 46 : b.group === 'io' ? 44 : CELL, tw + 24)

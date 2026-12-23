@@ -309,3 +309,5 @@ For `aab`: 1, 1, then 3 for b, then 2, 2.
 - Before, between, after the operands: prefix, infix, postfix.
 - A marker `M → ε { … }` lets a bottom-up parser run an inside action.
 :::
+
+Next: [values that come down the tree](lesson:s-and-l-attributed).
