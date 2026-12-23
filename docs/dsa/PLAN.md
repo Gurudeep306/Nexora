@@ -212,45 +212,45 @@ lessons keep their old page id where the lesson still exists.
 |---|---|---|
 | 1 | Plan, format v2, syllabus | done (pull request 694) |
 | 2 | Start here | done: 11 lessons, 16 animations, 62 checks, 31 judged problems |
-| 3 | Complexity | done: 11 lessons in format 2 (9 lessons, cheatsheet, chapter test), 4 new animations, 177 quiz questions, 46 judged problems with animations on 28 |
-| 4 | Arrays | done: 12 lessons in format 2, 52 problems (Level 2 pattern problems kept on the cheatsheet until their chapters ship) |
-| 5 | Strings | done: 9 lessons in format 2, 21 animations, 76 quiz questions, 40 problems with solutions in 5 languages |
-| 6 | Math for DSA | done: 14 lessons in format 2 (new pigeonhole lesson), 48 animations, 168 quiz questions, 50 problems |
-| 7 | Recursion | done: 10 lessons in format 2, 15 animations, 75 quiz questions, 35 problems with solutions in 5 languages |
-| 8 | Bit manipulation | done: 10 lessons in format 2, 18 animations, 80 quiz questions, 35 problems with solutions in 5 languages |
-| 9 | Hashing | built, in review: 9 lessons, cheatsheet, chapter test; 15 animations, 80 questions, 43 judged problems |
-| 10 | Prefix sums | built, in review: 7 lessons, cheatsheet, chapter test; 14 animations, 69 questions, 36 judged problems |
-| 11 | Two pointers | built, in review: 7 lessons, cheatsheet, chapter test; 15 animations, 71 questions, 39 judged problems |
-| 12 | Sliding window | built, in review: 6 lessons, cheatsheet, chapter test; 14 animations, 62 questions, 40 judged problems |
-| 13 | Elementary sorts | built, in review: 6 lessons, cheatsheet, chapter test; 14 animations, 63 questions, 35 judged problems |
-| 14 | Merge, quick and counting sort | built, in review: 9 lessons, cheatsheet, chapter test; 16 animations, 82 questions, 36 judged problems |
-| 15 | Binary search | built, in review: 8 lessons, cheatsheet, chapter test; 18 animations, 83 questions, 45 judged problems |
-| 16 | Intervals and sweep line | built, in review: 6 lessons, cheatsheet, chapter test; 12 animations, 77 questions, 30 judged problems |
-| 17 | Linked lists | done: 14 lessons (13 + chapter test), 36 animations, 130 quiz questions, 48 judged problems |
-| 18 | Stacks | done: 10 lessons (9 + chapter test), 25 animations, 71 quiz questions, 36 judged problems |
-| 19 | Queues and deques | done: 9 lessons (8 + chapter test), 24 animations, 74 quiz questions, 30 judged problems |
-| 20 | Design problems | done: 9 lessons (8 + chapter test), 23 animations, 71 quiz questions, 30 judged problems |
-| 21 | Binary trees | done: 14 lessons, 21 animations, 96 checks, 48 judged problems (5 languages each) |
-| 22 | Binary search trees | done: 12 lessons, 19 animations, 75 checks, 32 judged problems (5 languages each) |
-| 23 | Heaps | done: 11 lessons, 18 animations, 80 checks, 40 judged problems (5 languages each) |
-| 24 | Tries | done: 7 lessons, 12 animations, 57 checks, 25 judged problems (5 languages each) |
-| 25 | Range queries | done: 8 lessons, 16 animations, 73 checks, 30 judged problems (5 languages each) |
-| 26 | Graphs, BFS and DFS | built: 11 lessons, 22 animations, 83 quiz questions, 51 judged problems |
-| 27 | Topological sort | built: 7 lessons, 13 animations, 58 quiz questions, 25 judged problems |
-| 28 | Shortest paths | built: 9 lessons, 18 animations, 70 quiz questions, 40 judged problems |
-| 29 | Union-find and MST | built: 8 lessons, 15 animations, 66 quiz questions, 30 judged problems |
-| 30 | Advanced graphs | built: 9 lessons, 14 animations, 68 quiz questions, 30 judged problems |
-| 31 | Greedy | done: 9 lessons, 18 animations, 64 quiz questions, 42 judged problems |
-| 32 | Backtracking | done: 8 lessons + cheatsheet + test, 18 animations, 71 quiz questions, 35 judged problems |
-| 33 | DP I | done: 8 lessons + cheatsheet + test, 22 animations, 82 quiz questions, 50 judged problems |
-| 34 | DP II | done: 7 lessons + cheatsheet + test, 20 animations, 75 quiz questions, 46 judged problems |
-| 35 | DP III | done: 9 lessons + cheatsheet + test, 18 animations, 83 quiz questions, 35 judged problems |
-| 36 | String algorithms | done (format 2: 7 lessons, cheatsheet, chapter test; 14 animations; 67 questions; 30 problems) |
-| 37 | Advanced data structures | done (format 2: 7 lessons, cheatsheet, chapter test; 13 animations; 58 questions; 25 problems) |
-| 38 | Geometry | done (format 2: 6 lessons, cheatsheet, chapter test; 12 animations; 52 questions; 20 problems) |
-| 39 | Interview playbook | done: 9 pages, 13 animations, 64 questions, 60 judged problems |
-| 40 | Company rounds | done: 8 pages, 7 animations, 52 questions, 80 judged problems |
-| 41 | Whole-course pass | planned |
+| 3 | Complexity | done: 11 lessons, 30 animations, 177 checks, 46 judged problems |
+| 4 | Arrays | done: 12 lessons, 30 animations, 178 checks, 52 judged problems |
+| 5 | Strings | done: 9 lessons, 21 animations, 76 checks, 40 judged problems |
+| 6 | Math for DSA | done: 14 lessons, 48 animations, 168 checks, 50 judged problems |
+| 7 | Recursion | done: 10 lessons, 15 animations, 75 checks, 35 judged problems |
+| 8 | Bit manipulation | done: 10 lessons, 18 animations, 80 checks, 35 judged problems |
+| 9 | Hashing | done: 11 lessons, 15 animations, 80 checks, 43 judged problems |
+| 10 | Prefix sums | done: 9 lessons, 14 animations, 69 checks, 36 judged problems |
+| 11 | Two pointers | done: 9 lessons, 15 animations, 71 checks, 39 judged problems |
+| 12 | Sliding window | done: 8 lessons, 14 animations, 62 checks, 40 judged problems |
+| 13 | Elementary sorts | done: 8 lessons, 14 animations, 63 checks, 35 judged problems |
+| 14 | Merge, quick and counting sort | done: 11 lessons, 16 animations, 82 checks, 36 judged problems |
+| 15 | Binary search | done: 10 lessons, 18 animations, 83 checks, 45 judged problems |
+| 16 | Intervals and sweep line | done: 8 lessons, 12 animations, 77 checks, 30 judged problems |
+| 17 | Linked lists | done: 14 lessons, 36 animations, 130 checks, 48 judged problems |
+| 18 | Stacks | done: 10 lessons, 25 animations, 71 checks, 36 judged problems |
+| 19 | Queues and deques | done: 9 lessons, 24 animations, 74 checks, 30 judged problems |
+| 20 | Design problems | done: 9 lessons, 23 animations, 71 checks, 30 judged problems |
+| 21 | Binary trees | done: 14 lessons, 21 animations, 96 checks, 48 judged problems |
+| 22 | Binary search trees | done: 12 lessons, 19 animations, 75 checks, 32 judged problems |
+| 23 | Heaps | done: 11 lessons, 18 animations, 80 checks, 40 judged problems |
+| 24 | Tries | done: 7 lessons, 12 animations, 57 checks, 25 judged problems |
+| 25 | Range queries | done: 8 lessons, 16 animations, 73 checks, 30 judged problems |
+| 26 | Graphs, BFS and DFS | done: 11 lessons, 22 animations, 83 checks, 51 judged problems |
+| 27 | Topological sort | done: 7 lessons, 13 animations, 58 checks, 25 judged problems |
+| 28 | Shortest paths | done: 9 lessons, 18 animations, 70 checks, 40 judged problems |
+| 29 | Union-find and MST | done: 8 lessons, 15 animations, 66 checks, 30 judged problems |
+| 30 | Advanced graphs | done: 9 lessons, 14 animations, 68 checks, 30 judged problems |
+| 31 | Greedy | done: 9 lessons, 18 animations, 64 checks, 42 judged problems |
+| 32 | Backtracking | done: 10 lessons, 18 animations, 71 checks, 35 judged problems |
+| 33 | DP I | done: 10 lessons, 22 animations, 82 checks, 50 judged problems |
+| 34 | DP II | done: 9 lessons, 20 animations, 75 checks, 46 judged problems |
+| 35 | DP III | done: 11 lessons, 18 animations, 83 checks, 35 judged problems |
+| 36 | String algorithms | done: 9 lessons, 14 animations, 67 checks, 30 judged problems |
+| 37 | Advanced data structures | done: 9 lessons, 13 animations, 58 checks, 25 judged problems |
+| 38 | Geometry | done: 8 lessons, 12 animations, 52 checks, 20 judged problems |
+| 39 | Interview playbook | done: 9 lessons, 13 animations, 64 checks, 60 judged problems |
+| 40 | Company rounds | done: 8 lessons, 7 animations, 52 checks, 80 judged problems |
+| 41 | Whole-course pass | in progress: all 381 lessons open with no page errors (2026-12-23) |
 
 ## Sources consulted for the structure
 
