@@ -11,11 +11,12 @@ int fact(int n) {
     return n * rest;             // @give
 }
 // in main
-std::cout << fact(n);            // @start,done`,
+std::cout << fact({=n});         // @start,done`,
     'pl-rec-sum': prog`
 int total(std::span<int> xs) {
     if (xs.empty()) return 0;    // @base
-    int rest = total(xs.subspan(1)); // @call,ret
+    int rest = total(            // @call,ret
+        xs.subspan(1));
     return xs[0] + rest;         // @give
 }
 // in main
@@ -23,11 +24,13 @@ int sum = total(xs);             // @start,done`,
     'pl-rec-order': prog`
 void steps(int n) {
     if (n == 0) return;          // @base
-    std::cout << "down " << n << "\n"; // @before
+    std::cout << "down "         // @before
+              << n << "\n";
     steps(n - 1);
-    std::cout << "up " << n << "\n"; // @after
+    std::cout << "up "           // @after
+              << n << "\n";
 }
-steps(n);                        // @start,done`,
+steps({=n});                     // @start,done`,
     'pl-rec-fib': prog`
 int fib(int n) {
     if (n < 2) return n;         // @base
@@ -35,7 +38,7 @@ int fib(int n) {
          + fib(n - 2);           // @ret
 }
 // in main
-std::cout << fib(n);             // @start,done`,
+std::cout << fib({=n});          // @start,done`,
     'pl-rec-depth': prog`
 int up_to(int n) {
     if (n == 0) return 0;        // @base
@@ -43,7 +46,7 @@ int up_to(int n) {
 }
 
 int total = 0;                   // @loop
-for (int k = 1; k <= n; k++)
+for (int k = 1; k <= {=n}; k++)
     total += k;                  // @add
 std::cout << total;              // @done`,
   },
@@ -249,6 +252,7 @@ int main() {
 }
 `,
       kind: 'wrong',
+      line: 4,
       shows: '0\n',
       why: 'The last call answers 0, and every call above it multiplies by that. A base case must be the true answer for the smallest problem.',
       fix: prog`
@@ -280,6 +284,7 @@ int main() {
 }
 `,
       kind: 'wrong',
+      line: [5, 6],
       shows: '8\n',
       why: 'The inner call did hand back an answer, and nobody took it. Its result has to be added.',
       fix: prog`
@@ -311,6 +316,7 @@ int main() {
 }
 `,
       kind: 'wrong',
+      line: [5, 6],
       shows: '1\n2\n3\n',
       why: 'Printing waits until the smaller countdown is over. Print first, then call.',
       fix: prog`
@@ -350,6 +356,7 @@ int main() {
 }
 `,
       kind: 'wrong',
+      line: 7,
       shows: '6765\n21891 calls\n',
       why: 'Every call makes a new, empty memo. To be remembered, answers must live outside the call.',
       fix: prog`
@@ -388,6 +395,7 @@ int main() {
 }
 `,
       kind: 'runtime',
+      line: 4,
       shows: 'Segmentation fault (core dumped)',
       match: 'Segmentation fault',
       why: '7, 5, 3, 1, −1 and on: it jumps over 0. A base case has to catch every way down.',
@@ -459,6 +467,7 @@ int main() {
     std::cout << power(b, e) << "\n";
 }
 `,
+      idiom: '`std::pow` works in floating point. For whole numbers, your own function is exact.',
     },
     digits: {
       starter: prog`
@@ -475,6 +484,7 @@ int main() {
     std::cout << digits(n) << "\n";
 }
 `,
+      idiom: '`std::to_string(n).size()` is the short way.',
     },
     there: {
       starter: prog`
@@ -492,6 +502,7 @@ int main() {
     there_and_back(n);
 }
 `,
+      idiom: 'Two loops do it as well. For lists and trees, the way back is free.',
     },
     climb: {
       starter: prog`
@@ -508,6 +519,7 @@ int main() {
     std::cout << climb(n) << "\n";
 }
 `,
+      idiom: 'For n = 40 this is slow. Two variables in a loop answer at once.',
     },
     loop: {
       starter: prog`
@@ -526,6 +538,7 @@ int main() {
     std::cout << up_to(n) << "\n";
 }
 `,
+      idiom: '`n * (n + 1) / 2` needs no loop at all.',
     },
   },
   questions: {

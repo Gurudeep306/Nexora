@@ -6,10 +6,10 @@ const pack: LangPack = {
   animations: {
     'pl-pass-copy': prog`
 function grow(n) {
-  n += add;                      // @change
+  n += {=add};                   // @change
   return n;                      // @give
 }
-let x = start;                   // @start
+let x = {=x};                    // @start
 grow(x);                         // @call1,ret1
 x = grow(x);                     // @call2,ret2`,
     'pl-pass-swap': prog`
@@ -232,6 +232,7 @@ halfOff(price);
 console.log("to pay:", price);
 `,
       kind: 'wrong',
+      line: [2, 7],
       shows: 'sale: 40\nto pay: 80\n',
       why: 'halfOff changed its own price. The two only share a name.',
       fix: prog`
@@ -257,6 +258,7 @@ swap(a, b);
 console.log("outside:", a, b);
 `,
       kind: 'wrong',
+      line: [1, 7],
       shows: 'inside: 2 1\noutside: 1 2\n',
       why: 'swap got two copies and swapped those.',
       fix: prog`
@@ -270,7 +272,7 @@ console.log("outside:", a, b);
 `,
       out: 'outside: 2 1\n',
     },
-    sharing: {
+    queue: {
       code: prog`
 function smallest(xs) {
   xs.sort((a, b) => a - b);
@@ -282,6 +284,7 @@ console.log("smallest:", smallest(queue));
 console.log("first in line:", queue[0]);
 `,
       kind: 'wrong',
+      line: 2,
       shows: 'smallest: 10\nfirst in line: 10\n',
       why: 'sort works on the shared array. Finding the smallest also shuffled the caller\'s queue.',
       fix: prog`
@@ -308,6 +311,7 @@ const nums = Object.freeze([3, 1, 2]);
 console.log(first(nums));
 `,
       kind: 'runtime',
+      line: 4,
       shows: "TypeError: Cannot assign to read only property '0' of object '[object Array]'",
       match: 'Cannot assign to read only property',
       why: 'The array is frozen. It guards the caller, but only when the line runs.',
@@ -323,13 +327,14 @@ console.log(first(nums));
 `,
       out: '3\n',
     },
-    strings: {
+    upper: {
       code: prog`
 let word = "hi";
 word.toUpperCase();
 console.log(word);
 `,
       kind: 'wrong',
+      line: 2,
       shows: 'hi\n',
       why: 'toUpperCase makes a new text and hands it back. Nobody stored it.',
       fix: prog`
@@ -380,6 +385,7 @@ grow(x);
 grow(x);
 console.log(x);
 `,
+      idiom: '`x = grow(grow(grow(x)));` works too, but three lines read better.',
     },
     swap: {
       starter: prog`
@@ -393,6 +399,7 @@ let [a, b] = require("fs").readFileSync(0, "utf8").trim().split(" ").map(Number)
 [a, b] = swapped(a, b);
 console.log(a, b);
 `,
+      idiom: '`[a, b] = [b, a]` needs no function at all.',
     },
     raise: {
       starter: prog`
@@ -405,6 +412,7 @@ const xs = second.trim().split(" ").map(Number);
 raiseAll(xs, Number(first));
 console.log(...xs);
 `,
+      idiom: 'Many would build a new array instead: `xs.map((x) => x + k)`.',
     },
     middle: {
       starter: prog`
@@ -417,6 +425,7 @@ const xs = require("fs").readFileSync(0, "utf8").trim().split(" ").map(Number);
 console.log(middle(xs));
 console.log(...xs);
 `,
+      idiom: '`xs.toSorted((a, b) => a - b)` makes a sorted copy.',
     },
     cheer: {
       starter: prog`
@@ -428,6 +437,7 @@ let [word, n] = require("fs").readFileSync(0, "utf8").trim().split(" ");
 for (let i = 0; i < Number(n); i++) shout(word);
 console.log(word);
 `,
+      idiom: '`word + "!".repeat(n)` adds them all at once.',
     },
   },
   questions: {

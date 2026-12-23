@@ -11,7 +11,7 @@ def fact(n):
     rest = fact(n - 1)           # @call,ret
     return n * rest              # @give
 
-print(fact(n))                   # @start,done`,
+print(fact({=n}))                # @start,done`,
     'pl-rec-sum': prog`
 def total(xs):
     if not xs:
@@ -28,7 +28,7 @@ def steps(n):
     steps(n - 1)
     print("up", n)               # @after
 
-steps(n)                         # @start,done`,
+steps({=n})                      # @start,done`,
     'pl-rec-fib': prog`
 def fib(n):
     if n < 2:
@@ -36,7 +36,7 @@ def fib(n):
     return (fib(n - 1)           # @call
             + fib(n - 2))        # @ret
 
-print(fib(n))                    # @start,done`,
+print(fib({=n}))                 # @start,done`,
     'pl-rec-depth': prog`
 def up_to(n):
     if n == 0:
@@ -44,7 +44,7 @@ def up_to(n):
     return n + up_to(n - 1)      # @call,full
 
 total = 0                        # @loop
-for k in range(1, n + 1):
+for k in range(1, {=n} + 1):
     total += k                   # @add
 print(total)                     # @done`,
   },
@@ -224,6 +224,7 @@ def fact(n):
 print(fact(4))
 `,
       kind: 'wrong',
+      line: 3,
       shows: '0\n',
       why: 'The last call answers 0, and every call above it multiplies by that. A base case must be the true answer for the smallest problem.',
       fix: prog`
@@ -249,6 +250,7 @@ def digit_sum(n):
 print(digit_sum(508))
 `,
       kind: 'wrong',
+      line: [4, 5],
       shows: '8\n',
       why: 'The inner call did hand back an answer, and nobody took it. Its result has to be added.',
       fix: prog`
@@ -274,6 +276,7 @@ def countdown(n):
 countdown(3)
 `,
       kind: 'wrong',
+      line: [4, 5],
       shows: '1\n2\n3\n',
       why: 'Printing waits until the smaller countdown is over. Print first, then call.',
       fix: prog`
@@ -308,6 +311,7 @@ print(fib(20))
 print(calls, "calls")
 `,
       kind: 'wrong',
+      line: 6,
       shows: '6765\n21891 calls\n',
       why: 'Every call makes a new, empty memo. To be remembered, answers must live outside the call.',
       fix: prog`
@@ -341,6 +345,7 @@ def pairs(n):
 print(pairs(7))
 `,
       kind: 'runtime',
+      line: 2,
       shows: 'RecursionError: maximum recursion depth exceeded',
       match: 'maximum recursion depth exceeded',
       why: '7, 5, 3, 1, −1 and on: it jumps over 0. A base case has to catch every way down.',
@@ -395,6 +400,7 @@ def power(b, e):
 b, e = map(int, input().split())
 print(power(b, e))
 `,
+      idiom: '`b ** e`. The built-in `pow(b, e, m)` even takes the remainder on the way.',
     },
     digits: {
       starter: prog`
@@ -406,6 +412,7 @@ def digits(n):
 
 print(digits(int(input())))
 `,
+      idiom: '`len(str(n))` is the short way.',
     },
     there: {
       starter: prog`
@@ -418,6 +425,7 @@ def there_and_back(n):
 
 there_and_back(int(input()))
 `,
+      idiom: 'Two loops do it as well. For lists and trees, the way back is free.',
     },
     climb: {
       starter: prog`
@@ -429,6 +437,7 @@ def climb(n):
 
 print(climb(int(input())))
 `,
+      idiom: 'Put `@cache` from `functools` above it, and even n = 300 is quick.',
     },
     loop: {
       starter: prog`
@@ -441,6 +450,7 @@ def up_to(n):
 
 print(up_to(int(input())))
 `,
+      idiom: '`sum(range(1, n + 1))` is what everyone writes.',
     },
   },
   questions: {

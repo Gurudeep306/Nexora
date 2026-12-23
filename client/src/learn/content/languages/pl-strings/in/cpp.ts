@@ -32,10 +32,10 @@ std::cout << part;
 std::vector<std::string> fields;
 std::string field;
 std::istringstream in(text + ",");   // @start
-while (std::getline(in, field, ',')) {
+while (getline(in, field, ',')) {
     fields.push_back(field);         // @cut,last
 }
-std::cout << fields.size() << "\n";  // @after
+std::cout << fields.size();          // @after
 `,
     'pl-str-build': prog`
 std::string s;
@@ -52,7 +52,7 @@ std::cout << b << "\n";   // @after
 int n = 0;                         // @start
 for (char c : text) {
     if (c < '0' || c > '9')        // @bad
-        throw std::invalid_argument("not a number");
+        return 1;
     n = n * 10 + (c - '0');        // @digit
 }
 std::cout << n << "\n";            // @after

@@ -18,6 +18,8 @@
 :root[data-ui='ink'] .lab-oline { display: grid; grid-template-columns: 40px minmax(0, 1fr); padding-inline-end: var(--s4); white-space: pre; }
 :root[data-ui='ink'] .lab-ln,
 :root[data-ui='ink'] .lab-sign { padding-inline-end: var(--s3); color: var(--text-3); text-align: end; user-select: none; font-variant-numeric: tabular-nums; }
+/* Numbers a step darker (lighter in dark mode) than the site's amber: on this ground the plain one reads 4.44 to 1. */
+:root[data-ui='ink'] .lab-code .tok-num { color: color-mix(in oklab, var(--color-state-warning) 86%, var(--text)); }
 :root[data-ui='ink'] .lab-line[data-mark] { background-color: color-mix(in oklab, var(--err) 8%, transparent); text-decoration: underline wavy var(--err); text-decoration-thickness: 1px; text-underline-offset: 4px; }
 :root[data-ui='ink'] .lab-editor { border-radius: var(--r-sm); overflow: hidden; background-color: var(--surface-2); }
 

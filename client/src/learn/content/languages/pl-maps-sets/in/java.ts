@@ -17,7 +17,8 @@ const pack: LangPack = {
   lang: 'java',
   animations: {
     'pl-map-put': prog`
-var m = new HashMap<String, Integer>(); // @start
+Map<String, Integer> m =
+    new HashMap<>();         // @start
 for (String key : keys) {
     // key.hashCode() → bucket  @hash
     m.put(key, value);       // @put
@@ -25,24 +26,28 @@ for (String key : keys) {
 System.out.println(m.size()); // @after
 `,
     'pl-set-add': prog`
-var seen = new HashSet<Integer>(); // @start
+Set<Integer> seen =
+    new HashSet<>();            // @start
 for (int x : xs) {
     seen.add(x);                // @add
 }
 System.out.println(seen.size()); // @after
 `,
     'pl-map-count': prog`
-var count = new HashMap<Character, Integer>(); // @start
-for (char c : word.toCharArray()) {
-    count.merge(c, 1, Integer::sum); // @count
+Map<Character, Integer> count =
+    new HashMap<>();             // @start
+for (var c : word.toCharArray()) {
+    count.merge(c, 1,            // @count
+                Integer::sum);
 }
 // count is ready                @after
 `,
     'pl-map-tree': prog`
-var m = new TreeMap<String, Integer>(); // @start
+Map<String, Integer> m =
+    new TreeMap<>();          // @start
 m.put(name, mark);            // @put
-for (var e : m.entrySet())
-    print(e.getKey());        // @walk
+for (String k : m.keySet())
+    System.out.println(k);    // @walk
 // a to z, without a sort       @after
 `,
     'pl-map-get': prog`

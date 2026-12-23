@@ -6,7 +6,7 @@ const pack: LangPack = {
   animations: {
     'pl-scope-blocks': prog`
 int total = 0;                   // @start
-for (int i = 1; i <= n; i++) {   // @loop
+for (int i = 1; i <= {=n}; i++) { // @loop
     int square = i * i;          // @square
     total += square;             // @add
 }                                // @close
@@ -16,13 +16,13 @@ int till = 0;                    // @start
 void sell(int price) {           // @call
     till += price;               // @add
 }
-sell(a);                         // @sale1
-sell(b);                         // @sale2
+sell({=a});                      // @sale1
+sell({=b});                      // @sale2
 printf("%d\n", till);            // @done`,
     'pl-scope-shadow': prog`
-int x = outer;                   // @outer
+int x = {=outer};                // @outer
 {
-    int x = inner;               // @inner
+    int x = {=inner};            // @inner
     printf("%d\n", x);           // @use
 }                                // @leave
 printf("%d\n", x);               // @after`,
@@ -31,16 +31,18 @@ void tick(void) {
     int fresh = 0;               // @call
     static int kept = 0;         // @start
     fresh++; kept++;             // @inc
-    printf("%d %d\n", fresh, kept);
+    printf("%d %d\n",
+           fresh, kept);
 }                                // @ret
-for (int c = 0; c < calls; c++) tick(); // @done`,
+for (int c = 0; c < {=calls}; c++)
+    tick();                      // @done`,
     'pl-scope-lookup': prog`
 int x = 1, total = 7;            // @search
 int main(void) {
     int x = 2, w = 5;            // @search
     {
         int y = 3;               // @search
-        printf("%d\n", name);    // @start,found,error
+        printf("%d", {=name});   // @start,found,error
     }
 }`,
   },
@@ -277,6 +279,7 @@ int main(void) {
 }
 `,
       kind: 'compile',
+      line: [5, 8],
       shows: "error: 'square' undeclared (first use in this function)",
       match: 'undeclared (first use in this function)',
       why: 'square ended at the closing brace. The last line asks for a name that no longer exists.',
@@ -312,8 +315,9 @@ int main(void) {
 }
 `,
       kind: 'wrong',
+      line: [3, 6, 11],
       shows: '***\n',
-      why: 'Three rows were wanted. Both loops count with the same shared i, so row leaves it at 3 and main stops.',
+      why: 'Both loops count with the same shared i, so row leaves it at 3 and main stops.',
       fix: prog`
 #include <stdio.h>
 
@@ -344,6 +348,7 @@ int main(void) {
 }
 `,
       kind: 'wrong',
+      line: 6,
       shows: 'new best 9\nbest 0\n',
       why: 'The word int makes a second best. It gets the 9 and is gone at the brace.',
       fix: prog`
@@ -378,6 +383,7 @@ int main(void) {
 }
 `,
       kind: 'wrong',
+      line: 4,
       shows: '1\n1\n',
       why: 'last is a local, so every call starts it at 0 again.',
       fix: prog`
@@ -408,6 +414,7 @@ int main(void) {
 }
 `,
       kind: 'compile',
+      line: [4, 5],
       shows: "error: 'price' undeclared (first use in this function)",
       match: 'undeclared (first use in this function)',
       why: 'A name begins at the line that makes it. One line higher it is unknown.',
@@ -446,6 +453,26 @@ int main(void) {`,
 `,
       out: '18\n',
     },
+    tickets: {
+      before: prog`
+#include <stdio.h>
+`,
+      lines: [
+        'int next_ticket(void) {',
+        '    static int last = {{0|1}};',
+        '    {{last++|last = 1}};',
+        '    return last;',
+        '}',
+      ],
+      free: [[0, 1]],
+      after: prog`
+int main(void) {
+    for (int i = 0; i < 3; i++) printf("%d\n", next_ticket());
+    return 0;
+}
+`,
+      out: '1\n2\n3\n',
+    },
   },
   makes: {
     add: {
@@ -466,6 +493,7 @@ int main(void) {
     return 0;
 }
 `,
+      idiom: 'Bigger programs would pass the total in and hand it back.',
     },
     best: {
       starter: prog`
@@ -482,6 +510,7 @@ int main(void) {
     return 0;
 }
 `,
+      idiom: 'Build with `-Wshadow` and gcc points at the second `best`.',
     },
     highest: {
       starter: prog`
@@ -498,6 +527,52 @@ int main(void) {
     return 0;
 }
 `,
+      idiom: '`static` in the function: nobody else can touch `top`.',
+    },
+    marks: {
+      starter: prog`
+#include <stdio.h>
+
+int main(void) {
+    int pupils;
+    if (scanf("%d", &pupils) != 1) return 1;
+    int sum = 0;
+    for (int p = 0; p < pupils; p++) {
+        for (int k = 0; k < 3; k++) {
+            int mark;
+            if (scanf("%d", &mark) != 1) return 1;
+            sum += mark;
+        }
+        printf("%d\n", sum);
+    }
+    return 0;
+}
+`,
+      idiom: 'Declaring `sum` in the smallest block that needs it is good C since C99.',
+    },
+    limit: {
+      starter: prog`
+#include <stdio.h>
+
+int limit = 50;
+
+int above(int speed, int allowed) {
+    return speed > allowed ? speed - allowed : 0;
+}
+
+int main(void) {
+    int speed, school;
+    if (scanf("%d %d", &speed, &school) != 2) return 1;
+    if (school == 1) {
+        // in this room the limit is 30
+        printf("%d\n", above(speed, limit));
+    } else {
+        printf("%d\n", above(speed, limit));
+    }
+    return 0;
+}
+`,
+      idiom: 'It works, but `school_limit` would be clearer than a second `limit`.',
     },
   },
   questions: {
@@ -508,7 +583,7 @@ int x = 1;
     x += 10;
 }
 printf("%d\n", x);` },
-    'sc-sh-rust': { options: ['`best = 9;`', '`int best = 9;`', '`static int best = 9;`'], answer: 0, explain: 'No type in front, so it is the variable that already exists.' },
+    'sc-sh-rust': { options: ['`best = 9;`', '`int best = 9;`', '`static int best = 9;`'], answer: 0, miss: ['', 'int makes a new best, which hides the outer one.', 'That makes a new best too. This one only lives longer.'], explain: 'No type in front, so it is the variable that already exists.' },
     'sc-life-dangle': {
       code: prog`
 int *make(void) {
@@ -517,7 +592,7 @@ int *make(void) {
 }`,
       prompt: 'What is wrong with this function?',
       options: ['Nothing', 'It hands back the address of a local that is gone after the return', 'value has no type', 'A pointer cannot be returned'],
-      answer: 1,
+      answer: 1, miss: ['Ask who owns value, and what happens to it at the end.', '', 'It has one: int.', 'It can. The question is what it points at.'],
       explain: 'The frame of make is gone, and value with it. Return 42 itself instead of its address.',
     },
     'sc-look-lexical': { code: prog`

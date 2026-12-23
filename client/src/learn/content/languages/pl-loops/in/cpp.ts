@@ -14,7 +14,7 @@ while (n > 0) {               // @test,stop
 }
 std::cout << "go!\n";         // @after
 `,
-      words: { before: 'int n = {n};', test: 'n > 0', body: 'cout << n;', step: 'n--;', after: 'cout << "go!"' },
+      words: { before: 'int n = {n}', test: 'n > 0', body: 'cout << n;', step: 'n--;', after: 'cout << "go!"' },
     },
     'pl-loop-do': {
       code: prog`
@@ -25,7 +25,7 @@ do {
 } while (n > 0);              // @test
 std::cout << count << "\n";   // @after
 `,
-      words: { before: 'int count = 0;', body: 'count++;', step: 'n /= 10;', test: 'n > 0', after: 'cout << count;' },
+      words: { before: 'int count = 0', body: 'count++;', step: 'n /= 10;', test: 'n > 0', after: 'cout << …' },
     },
     'pl-loop-for': {
       code: prog`
@@ -55,7 +55,7 @@ for (int v : values) {        // @next
 }
 std::cout << total << "\n";   // @after
 `,
-      words: { before: 'int total = 0;', next: 'int v : values', look: 'if (v …)', add: 'total += v;', after: 'cout << total;' },
+      words: { before: 'int total = 0', next: 'int v : values', look: 'if (v …)', add: 'total += v;', after: 'cout << …' },
     },
     'pl-loop-grid': prog`
 for (int r = 0; r < 3; r++) {     // @start,row

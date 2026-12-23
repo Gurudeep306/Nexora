@@ -24,12 +24,13 @@ n++;                               // @after
 `,
     'pl-arr-grow': prog`
 int cap = 4, len = 0;              // @start
-int *xs = malloc(cap * sizeof *xs);
+int *xs = malloc(4 * sizeof *xs);
 for (int x = 1; x <= n; x++) {
     if (len == cap) {              // @full
         cap = cap * 2;             // @bigger
-        // new block, copy, free the old one: realloc does all three
-        xs = realloc(xs, cap * sizeof *xs);   // @copy,free
+        // new block, copy, free:
+        xs = realloc(xs,           // @copy,free
+            cap * sizeof *xs);
     }
     xs[len++] = x;                 // @push
 }

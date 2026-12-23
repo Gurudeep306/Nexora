@@ -1,115 +1,65 @@
 import { trace } from '../../../engine/tracer'
-import type { Algorithm, Role } from '../../../engine/types'
+import type { Algorithm } from '../../../engine/types'
 import { rint } from '../../../algorithms/util'
+import type { PlLang } from '../langs'
 
 /*
- * if, else and switch — nested ifs as a decision tree, an else-if chain
- * tested from the top, and a C-style switch with and without break.
+ * if, else and switch: two roads that meet again, a chain of gates, a switch
+ * that finds its case (and, in C, C++ and JavaScript, runs on), a value chosen in one line, and
+ * one if inside another. The code beside each one is in in/<language>.ts.
  */
 
 const pick = <T,>(xs: T[]): T => xs[rint(0, xs.length - 1)]
-const num = (v: unknown, d: number, lo: number, hi: number) =>
-  Math.max(lo, Math.min(hi, Math.trunc(typeof v === 'number' && Number.isFinite(v) ? v : d)))
+const num = (v: unknown, d: number, lo: number, hi: number) => Math.max(lo, Math.min(hi, Math.trunc(typeof v === 'number' && Number.isFinite(v) ? v : d)))
 
-/* ───────────── Nested ifs: the leap-year decision tree ───────────── */
+/* ───────────── Two roads ───────────── */
 
-export const decisionTree: Algorithm = {
-  id: 'pl-if-tree',
-  title: 'Nested ifs as a decision tree',
-  blurb: 'Each if asks one question and each answer leads down one branch. A year follows a single path to a single answer.',
-  legend: { active: 'the question being asked', done: 'the path taken', found: 'the answer', dim: 'never reached' },
-  inputs: [{ name: 'year', label: 'year', type: 'number', default: '1900', min: 1, max: 9999 }],
-  random: () => ({ year: String(pick([1900, 2000, 2024, 2023, 2100, 1600, 1997])) }),
-  code: {
-    pseudo: `
-if year % 4 == 0:              // @start,test4
-    if year % 100 == 0:        // @test100
-        if year % 400 == 0:    // @test400
-            leap               // @yes400
-        else: not leap         // @no400
-    else: leap                 // @no100
-else: not leap                 // @no4`,
-    c: `
-if (year % 4 == 0) {                 // @start,test4
-    if (year % 100 == 0) {           // @test100
-        if (year % 400 == 0)         // @test400
-            puts("leap");            // @yes400
-        else puts("not leap");       // @no400
-    } else puts("leap");             // @no100
-} else puts("not leap");             // @no4`,
-    python: `
-if year % 4 == 0:                    # @start,test4
-    if year % 100 == 0:              # @test100
-        if year % 400 == 0:          # @test400
-            print("leap")            # @yes400
-        else: print("not leap")      # @no400
-    else: print("leap")              # @no100
-else: print("not leap")              # @no4`,
-    js: `
-if (year % 4 === 0) {                // @start,test4
-  if (year % 100 === 0) {            // @test100
-    if (year % 400 === 0)            // @test400
-      console.log("leap");           // @yes400
-    else console.log("not leap");    // @no400
-  } else console.log("leap");        // @no100
-} else console.log("not leap");      // @no4`,
-  },
+export const gate: Algorithm = {
+  id: 'pl-if-gate',
+  title: 'Two roads, one is taken',
+  blurb: 'An if asks a question. Yes takes one road, no takes the other, and both meet again after it.',
+  legend: { active: 'running now', done: 'already run', dim: 'never runs' },
+  inputs: [{ name: 'marks', label: 'marks', type: 'number', default: '72', min: 0, max: 100 }],
+  random: () => ({ marks: String(pick([72, 40, 39, 12, 95])) }),
+  code: {},
   run: (inp) => {
-    const year = num(inp.year, 1900, 1, 9999)
+    const marks = num(inp.marks, 72, 0, 100)
+    const yes = marks >= 40
     return trace((t) => {
-      const T = t.tree('dt', { label: `Is ${year} a leap year?` })
-      const q4 = T.node('÷ 4?')
-      const q100 = T.node('÷ 100?')
-      const q400 = T.node('÷ 400?')
-      const a400 = T.node('leap')
-      const b400 = T.node('not leap')
-      const a100 = T.node('leap')
-      const a4 = T.node('not leap')
-      T.setRoot(q4)
-      T.setChild(q4, 0, q100, 'yes')
-      T.setChild(q4, 1, a4, 'no')
-      T.setChild(q100, 0, q400, 'yes')
-      T.setChild(q100, 1, a100, 'no')
-      T.setChild(q400, 0, a400, 'yes')
-      T.setChild(q400, 1, b400, 'no')
-      t.step('start', 'Three nested ifs make a tree: each question has a yes branch and a no branch. "÷ 4?" means "is the year divisible by 4", that is, is year % 4 equal to 0.', { year })
-
-      // Walk the tree: ask, then follow one edge.
-      const path: [string, number, string, string][] = [
-        [q4, 4, 'test4', 'no4'],
-        [q100, 100, 'test100', 'no100'],
-        [q400, 400, 'test400', 'no400'],
-      ]
-      const leafYes = [q100, q400, a400]
-      const leafNo = [a4, a100, b400]
-      const all = [q4, q100, q400, a400, b400, a100, a4]
-      let at = q4
-      for (let i = 0; i < path.length; i++) {
-        const [q, d, testId, noId] = path[i]
-        const r = year % d
-        T.role(q, 'active')
-        const yes = r === 0
-        t.step(testId, `${year} % ${d} is ${r}, so ${year} ${yes ? 'is' : 'is not'} divisible by ${d}: take the ${yes ? 'yes' : 'no'} branch.`, { year, [`year % ${d}`]: r })
-        T.role(q, 'done')
-        const next = yes ? leafYes[i] : leafNo[i]
-        T.edgeRole(q, next, 'done')
-        at = next
-        if (!yes) {
-          T.role(next, 'found')
-          for (const id of all) if (!T.roles[id]) T.role(id, 'dim')
-          const leap = i === 1
-          t.step(noId, `${year} is ${leap ? '' : 'not '}a leap year. Only one path through the nested ifs ran; the dimmed questions and answers were never reached.`, { year, leap })
-          return
-        }
-      }
-      T.role(at, 'found')
-      for (const id of all) if (!T.roles[id]) T.role(id, 'dim')
-      t.step('yes400', `${year} is divisible by 400, so it is a leap year after all. All three questions were needed to get here.`, { year, leap: true })
+      const g = t.graph(
+        'roads',
+        [
+          { id: 'ask', label: '>= 40?', x: 50, y: 10 },
+          { id: 'yes', label: 'pass', x: 22, y: 50 },
+          { id: 'no', label: 'fail', x: 78, y: 50 },
+          { id: 'after', label: 'done', x: 50, y: 90 },
+        ],
+        [
+          { from: 'ask', to: 'yes', w: 'yes' },
+          { from: 'ask', to: 'no', w: 'no' },
+          { from: 'yes', to: 'after' },
+          { from: 'no', to: 'after' },
+        ],
+        { label: `marks is ${marks}`, directed: true },
+      )
+      t.step('start', 'Two blocks, and only one of them will run.', { marks })
+      g.role('ask', 'active')
+      t.step('ask', `Is ${marks} at least 40? ${yes ? 'Yes' : 'No'}.`, { marks })
+      t.ask({ q: 'Which words will be printed?', answer: `${yes ? 'pass' : 'fail'}, done`, wrong: [yes ? 'pass' : 'fail', 'all three'] })
+      g.role('ask', 'done')
+      g.role(yes ? 'yes' : 'no', 'active')
+      g.role(yes ? 'no' : 'yes', 'dim')
+      t.print(yes ? 'pass' : 'fail')
+      t.step(yes ? 'yes' : 'no', `So the ${yes ? 'first block runs, and the else block' : 'else block runs, and the first block'} is skipped.`, { marks })
+      g.role(yes ? 'yes' : 'no', 'done')
+      g.role('after', 'active')
+      t.print('done')
+      t.step('after', 'The roads meet. This line runs whatever the answer was.', { marks })
     })
   },
 }
 
-/* ───────────── An else-if chain, tested from the top ───────────── */
+/* ───────────── A chain of gates ───────────── */
 
 const LADDER: [number, string][] = [
   [90, 'A'],
@@ -120,155 +70,213 @@ const LADDER: [number, string][] = [
 
 export const ladder: Algorithm = {
   id: 'pl-if-ladder',
-  title: 'An else-if chain',
-  blurb: 'The tests run from the top. The first one that is true picks the branch, and every test below it is skipped.',
-  legend: { compare: 'being tested', removed: 'false: move down', found: 'true: this branch runs', dim: 'never tested' },
-  inputs: [{ name: 'marks', label: 'marks', type: 'number', default: '82', min: 0, max: 100 }],
-  random: () => ({ marks: String(pick([95, 82, 67, 40, 39, 12, 75])) }),
-  code: {
-    pseudo: `
-if marks >= 90:      grade A     // @start,test
-else if marks >= 75: grade B
-else if marks >= 60: grade C
-else if marks >= 40: grade D
-else:                grade F     // @else
-// the rest are skipped           @found`,
-    c: `
-if (marks >= 90) grade = 'A';        // @start,test
-else if (marks >= 75) grade = 'B';
-else if (marks >= 60) grade = 'C';
-else if (marks >= 40) grade = 'D';
-else grade = 'F';                    // @else
-printf("%c\\n", grade);               // @found`,
-    python: `
-if marks >= 90: grade = "A"          # @start,test
-elif marks >= 75: grade = "B"
-elif marks >= 60: grade = "C"
-elif marks >= 40: grade = "D"
-else: grade = "F"                    # @else
-print(grade)                         # @found`,
-    java: `
-if (marks >= 90) grade = 'A';        // @start,test
-else if (marks >= 75) grade = 'B';
-else if (marks >= 60) grade = 'C';
-else if (marks >= 40) grade = 'D';
-else grade = 'F';                    // @else
-System.out.println(grade);           // @found`,
-  },
+  title: 'The first yes wins',
+  blurb: 'The questions are asked from the top. The first yes gives the answer, and nothing below it is asked.',
+  legend: { active: 'asked now', done: 'answered no', dim: 'never asked' },
+  inputs: [{ name: 'marks', label: 'marks', type: 'number', default: '68', min: 0, max: 100 }],
+  random: () => ({ marks: String(pick([95, 82, 68, 40, 39, 12, 75])) }),
+  code: {},
   run: (inp) => {
-    const marks = num(inp.marks, 82, 0, 100)
+    const marks = num(inp.marks, 68, 0, 100)
     return trace((t) => {
-      const rows = [...LADDER.map(([b, g]) => [`marks >= ${b}`, g]), ['else', 'F']]
-      const g = t.grid('ladder', rows, { label: `marks = ${marks}`, colLabels: ['test', 'grade'] })
-      const paint = (r: number, role: Role) => {
-        g.role(r, 0, role)
-        g.role(r, 1, role)
+      const rows = [...LADDER.map(([b, g]) => [`>= ${b}`, '', g]), ['else', '', 'F']]
+      const g = t.grid('ladder', rows, { label: `marks is ${marks}`, colLabels: ['question', 'answer', 'grade'] })
+      t.step('start', 'Four questions and a last resort, asked from the top.', { marks })
+      const finish = (i: number) => {
+        for (let k = 0; k < i; k++) g.role(k, 0, 'done')
+        for (let k = i + 1; k < rows.length; k++) for (let c = 0; c < 3; c++) g.role(k, c, 'dim')
+        g.role(i, 0, 'done')
+        g.role(i, 2, 'active')
       }
-      t.step('start', 'Four tests and a final else. They are tried in order, top to bottom.', { marks })
       for (let i = 0; i < LADDER.length; i++) {
         const [bound, grade] = LADDER[i]
-        paint(i, 'compare')
         const ok = marks >= bound
-        t.step('test', `Test ${i + 1}: is ${marks} >= ${bound}? ${ok ? 'Yes' : 'No'}.`, { marks, test: `marks >= ${bound}`, result: ok })
-        if (ok) {
-          paint(i, 'found')
-          for (let j = i + 1; j < rows.length; j++) paint(j, 'dim')
-          t.print(`grade ${grade}`)
-          t.step('found', `The first true test wins: the grade is ${grade}. The tests below it are never tried${i < LADDER.length - 1 ? `, even though ${marks} >= 40 is true too` : ''}.`, { marks, grade })
-          return
-        }
-        paint(i, 'removed')
+        g.clear()
+        for (let k = 0; k < i; k++) g.role(k, 0, 'done')
+        g.set(i, 1, ok ? 'yes' : 'no')
+        g.role(i, 0, 'active')
+        t.step(`t${i}`, `Is ${marks} at least ${bound}? ${ok ? 'Yes.' : 'No, so on to the next one.'}`, { marks })
+        if (!ok) continue
+        if (i < LADDER.length - 1) t.ask({ q: `>= ${LADDER[i + 1][0]} would be a yes too. Is it asked?`, answer: 'no', wrong: ['yes', 'yes, and prints'] })
+        else t.ask({ q: 'What is printed?', answer: grade, wrong: ['F', `${grade}, then F`] })
+        g.clear()
+        finish(i)
+        t.print(grade)
+        t.step(`y${i}`, i < LADDER.length - 1 ? `Grade ${grade}, and out. ${marks} is at least ${LADDER[i + 1][0]} too, but nobody asks any more.` : `Grade ${grade}, and out.`, { marks })
+        return
       }
-      paint(rows.length - 1, 'found')
-      t.print('grade F')
-      t.step('else', `No test was true, so the else branch runs: grade F. The else has no test of its own; it catches everything that got past the others.`, { marks, grade: 'F' })
+      t.ask({ q: 'Four times no. What is printed?', answer: 'F', wrong: ['nothing', 'D'] })
+      g.clear()
+      finish(rows.length - 1)
+      t.print('F')
+      t.step('y4', 'Four times no. else asks nothing: it takes whoever is left.', { marks })
     })
   },
 }
 
-/* ───────────── switch: jump to a case, run until break ───────────── */
+/* ───────────── switch: one case ───────────── */
 
-const CASES: [string, string][] = [
-  ['case 1', 'one'],
-  ['case 2', 'two'],
-  ['case 3', 'three'],
-  ['default', 'other'],
-]
+const PLACES = ['gold', 'silver', 'bronze', 'thanks']
+/** In these a case runs on into the next one until a break (Java's arrow form doesn't). */
+const RUNS_ON: PlLang[] = ['c', 'cpp', 'js']
+/** These go straight to the case. The others try the cases from the top (JavaScript's and Go's switch, Python's and Rust's match). */
+const JUMPS: PlLang[] = ['c', 'cpp', 'java']
 
-export const fallthrough: Algorithm = {
-  id: 'pl-if-fallthrough',
-  title: 'switch and fall-through',
-  blurb: 'A C-style switch jumps to the matching case and runs from there until a break. Without break, it carries on into the next case.',
-  legend: { active: 'the case it jumps to', write: 'running', done: 'break: leave the switch', dim: 'not run' },
-  inputs: [
-    { name: 'n', label: 'n (1 to 5)', type: 'number', default: '2', min: 1, max: 5 },
-    { name: 'breaks', label: 'breaks: yes / no', type: 'string', default: 'yes' },
-  ],
-  random: () => ({ n: String(rint(1, 5)), breaks: pick(['yes', 'no']) }),
-  code: {
-    pseudo: `
-jump to case n (else default)     // @start,jump
-run its line                      // @run
-break? leave the switch           // @break
-no break? run the next line too   // @fall
-the switch ends                   // @end`,
-    c: `
-switch (n) {                          // @start,jump
-case 1: puts("one");   break;         // @run,break,fall
-case 2: puts("two");   break;
-case 3: puts("three"); break;
-default: puts("other");
-}                                     // @end`,
-    js: `
-switch (n) {                          // @start,jump
-  case 1: console.log("one");   break;   // @run,break,fall
-  case 2: console.log("two");   break;
-  case 3: console.log("three"); break;
-  default: console.log("other");
-}                                     // @end`,
-    java: `
-switch (n) {                          // @start,jump
-    case 1: System.out.println("one");   break;   // @run,break,fall
-    case 2: System.out.println("two");   break;
-    case 3: System.out.println("three"); break;
-    default: System.out.println("other");
-}                                     // @end`,
-  },
-  run: (inp) => {
-    const n = num(inp.n, 2, 1, 5)
-    const withBreak = !(typeof inp.breaks === 'string' && inp.breaks.trim().toLowerCase().startsWith('n'))
+export const jump: Algorithm = {
+  id: 'pl-if-jump',
+  title: 'One value, several cases',
+  blurb: 'The case that fits is where it starts. Watch where it ends, too.',
+  legend: { active: 'running now', done: 'already run', dim: 'not run' },
+  inputs: [{ name: 'place', label: 'place', type: 'number', default: '2', min: 1, max: 9 }],
+  random: () => ({ place: String(rint(1, 5)) }),
+  code: {},
+  run: (inp, lang = 'python') => {
+    const place = num(inp.place, 2, 1, 9)
+    const runsOn = RUNS_ON.includes(lang)
+    // The second case has lost its break: harmless where a case stops by itself, a bug where it doesn't.
+    const ends = runsOn ? ['break', '', 'break', ''] : ['', '', '', '']
+    const other = lang === 'python' || lang === 'rust' ? '_' : 'default'
     return trace((t) => {
-      const rows = CASES.map(([label, word], i) => [label, word, withBreak && i < CASES.length - 1 ? 'break' : ''])
-      const g = t.grid('sw', rows, { label: `switch (n), n = ${n}${withBreak ? '' : ', breaks left out'}`, colLabels: ['label', 'prints', 'ends with'] })
-      const paint = (r: number, role: Role) => {
-        for (let c = 0; c < 3; c++) g.role(r, c, role)
+      const g = t.grid(
+        'cases',
+        PLACES.map((p, i) => (runsOn ? [i < 3 ? i + 1 : other, p, ends[i]] : [i < 3 ? i + 1 : other, p])),
+        { label: `place is ${place}`, colLabels: runsOn ? ['case', 'prints', 'then'] : ['case', 'prints'] },
+      )
+      t.step('start', runsOn ? 'Four cases. Look at the third column: case 2 has lost its break.' : 'Four cases. The last one takes every other value.', { place })
+      const at = place <= 3 ? place - 1 : 3
+      const paint = (now: number, col: number) => {
+        g.clear()
+        for (let r = 0; r < 4; r++) if (r < at) for (let c = 0; c < g.rows[r].length; c++) g.role(r, c, 'dim')
+        for (let r = at; r < now; r++) g.role(r, 1, 'done')
+        g.role(now, col, 'active')
       }
-      t.step('start', withBreak ? 'Each case ends with break, the usual way to write a switch.' : 'The same switch with every break left out. This compiles: forgetting break is not an error in C, C++, Java or JavaScript.', { n })
-      const at = n <= 3 ? n - 1 : CASES.length - 1
-      paint(at, 'active')
-      t.step('jump', n <= 3 ? `n is ${n}, so the switch jumps straight to case ${n}. The cases above it are not tested one by one: a switch goes directly to its label.` : `No case equals ${n}, so the switch jumps to default.`, { n, to: CASES[at][0] })
-      const printed: string[] = []
-      for (let r = at; r < CASES.length; r++) {
-        paint(r, 'write')
-        t.print(CASES[r][1])
-        printed.push(CASES[r][1])
-        t.step('run', `Run the line under ${CASES[r][0]}: it prints ${CASES[r][1]}.`, { n, printed: printed.join(', ') })
-        if (rows[r][2] === 'break') {
-          paint(r, 'done')
-          for (let j = r + 1; j < CASES.length; j++) paint(j, 'dim')
-          for (let j = 0; j < at; j++) paint(j, 'dim')
-          t.step('break', `break: leave the switch. One line ran.`, { n, printed: printed.join(', ') })
-          return
-        }
-        paint(r, 'done')
-        if (r + 1 < CASES.length) {
-          t.step('fall', `No break, so the program does not stop: it falls through into the next line, ${CASES[r + 1][0]}, without testing anything.`, { n, printed: printed.join(', ') })
+      if (JUMPS.includes(lang)) {
+        paint(at, 0)
+        t.step('jump', place <= 3 ? `place is ${place}, so it jumps straight to case ${place}.` : `No case for ${place}, so it goes to ${other}.`, { place })
+      } else {
+        for (let r = 0; r <= at; r++) {
+          g.clear()
+          for (let k = 0; k < r; k++) for (let c = 0; c < g.rows[k].length; c++) g.role(k, c, 'dim')
+          g.role(r, 0, 'active')
+          t.step(`c${r}`, r === 3 ? `Nothing fitted, so ${other} takes it.` : `Is ${place} the same as ${r + 1}? ${r === at ? 'Yes, this case fits.' : 'No, on to the next case.'}`, { place })
         }
       }
-      for (let j = 0; j < at; j++) paint(j, 'dim')
-      t.step('end', printed.length > 1 ? `The switch ends at its closing brace. ${printed.length} lines ran instead of one: ${printed.join(', ')}. That is fall-through.` : `default is the last case, so the switch ends here. Only one line ran.`, { n, printed: printed.join(', ') })
+      const n = runsOn && at === 1 ? 2 : 1
+      t.ask({
+        q: 'How many lines will it print?',
+        answer: String(n),
+        wrong: ['1', '2', String(4 - at)].filter((x) => x !== String(n)),
+        why: !runsOn ? 'Only the case that fits runs.' : n > 1 ? 'This case has lost its break.' : at === 3 ? 'It is the last case.' : 'Its break ends the switch.',
+      })
+      for (let r = at; r < 4; r++) {
+        paint(r, 1)
+        t.print(PLACES[r])
+        const stops = !runsOn || ends[r] === 'break' || r === 3
+        t.step(`l${r}`, `${r > at ? 'No break, so this case runs too. ' : ''}It prints ${PLACES[r]}.`, { place })
+        if (!stops) continue
+        g.clear()
+        for (let k = 0; k < 4; k++) for (let c = 0; c < g.rows[k].length; c++) g.role(k, c, k >= at && k <= r ? 'done' : 'dim')
+        const n = r - at + 1
+        t.step('end', runsOn ? (n > 1 ? `Two lines for one place. That is what a missing break does.` : r === 3 ? 'It was the last case, so the switch is over.' : 'break leaves the switch.') : 'The case is done. It never runs on into the next one.', { place })
+        return
+      }
     })
   },
 }
 
-export const algorithms: Algorithm[] = [decisionTree, ladder, fallthrough]
+/* ───────────── Choosing a value ───────────── */
+
+export const choose: Algorithm = {
+  id: 'pl-if-choose',
+  title: 'One of two values',
+  blurb: 'Two values stand ready. The answer picks one, and only that one is used.',
+  legend: { active: 'this step', done: 'worked out' },
+  inputs: [
+    { name: 'a', label: 'a', type: 'number', default: '7', min: -99, max: 99 },
+    { name: 'b', label: 'b', type: 'number', default: '12', min: -99, max: 99 },
+  ],
+  random: () => ({ a: String(rint(1, 20)), b: String(rint(1, 20)) }),
+  code: {},
+  run: (inp, lang = 'python') => {
+    const a = num(inp.a, 7, -99, 99)
+    const b = num(inp.b, 12, -99, 99)
+    const yes = a > b
+    const tf = lang === 'python' ? (yes ? 'True' : 'False') : lang === 'c' ? (yes ? '1' : '0') : String(yes)
+    const say = (q: string, x: string | number, y: string | number) => (lang === 'python' ? `${x} if ${q} else ${y}` : lang === 'rust' ? `if ${q} { ${x} } else { ${y} }` : `${q} ? ${x} : ${y}`)
+    const lines = lang === 'go' ? ['bigger is b', `${a} > ${b}`, tf, String(yes ? a : b)] : [say('a > b', 'a', 'b'), say(`${a} > ${b}`, a, b), say(tf, a, b), String(yes ? a : b)]
+    const labels = lang === 'go' ? ['first', 'asked', 'answer', 'bigger'] : ['written', 'filled in', 'answered', 'bigger']
+    const notes =
+      lang === 'go'
+        ? [`Start with one of the two: bigger is b, ${b}.`, `Then ask: is ${a} above ${b}?`, yes ? 'Yes, so bigger changes to a.' : 'No, so nothing changes.', `bigger is ${yes ? a : b}.`]
+        : [`Which is bigger, a or b? One line asks and answers.`, `Put the values in: a is ${a}, b is ${b}.`, `Is ${a} above ${b}? ${tf}, so the ${yes ? 'yes' : 'no'} value is picked.`, `What is left is one value: ${yes ? a : b}.`]
+    return trace((t) => {
+      const g = t.grid('q', lines.map(() => ['']), { label: 'From a question to a value', rowLabels: labels })
+      ;(['start', 'fill', 'answer', 'pick'] as const).forEach((id, i) => {
+        if (id === 'answer') t.ask({ q: 'What will bigger be?', answer: String(yes ? a : b), wrong: [String(yes ? b : a), tf] })
+        g.clear()
+        for (let k = 0; k < i; k++) g.role(k, 0, 'done')
+        g.set(i, 0, lines[i])
+        g.role(i, 0, 'active')
+        t.step(id === 'answer' && lang === 'go' ? (yes ? 'take' : 'leave') : id, notes[i], i === 3 ? { a, b, bigger: yes ? a : b } : { a, b })
+      })
+    })
+  },
+}
+
+/* ───────────── One if inside another ───────────── */
+
+export const nested: Algorithm = {
+  id: 'pl-if-nested',
+  title: 'One if inside another',
+  blurb: 'The inner question is only asked when the outer answer is yes.',
+  legend: { active: 'this step', done: 'already asked', dim: 'never reached' },
+  inputs: [
+    { name: 'ticket', label: 'ticket: 1 yes, 0 no', type: 'number', default: '1', min: 0, max: 1 },
+    { name: 'age', label: 'age', type: 'number', default: '12', min: 0, max: 99 },
+  ],
+  random: () => ({ ticket: String(rint(0, 1)), age: String(pick([12, 17, 18, 30])) }),
+  code: {},
+  run: (inp) => {
+    const ticket = num(inp.ticket, 1, 0, 1)
+    const age = num(inp.age, 12, 0, 99)
+    return trace((t) => {
+      const T = t.tree('door', { label: 'At the door' })
+      const q1 = T.node('ticket?')
+      const q2 = T.node('18?')
+      const enter = T.node('come in')
+      const young = T.node('too young')
+      const buy = T.node('buy one')
+      T.setRoot(q1)
+      T.setChild(q1, 0, q2, 'yes')
+      T.setChild(q1, 1, buy, 'no')
+      T.setChild(q2, 0, enter, 'yes')
+      T.setChild(q2, 1, young, 'no')
+      const all = [q1, q2, enter, young, buy]
+      const end = (at: string, asked: string[]) => {
+        for (const id of all) T.role(id, id === at ? 'active' : asked.includes(id) ? 'done' : 'dim')
+      }
+      t.step('start', 'Two questions, one behind the other, and three ways to end.', { ticket, age })
+      T.role(q1, 'active')
+      const owner = (e: 'inner' | 'outer' | 'no') => ({ inner: 'the inner', outer: 'the outer', no: 'neither' })[e]
+      const askElse = (e: 'inner' | 'outer' | 'no') => t.ask({ q: 'There are two elses. Which one runs?', answer: owner(e), wrong: (['inner', 'outer', 'no'] as const).filter((x) => x !== e).map(owner) })
+      t.step('q1', `Is there a ticket? ${ticket ? 'Yes, so the inner question is reached.' : 'No.'}`, { ticket, age })
+      if (!ticket) {
+        askElse('outer')
+        end(buy, [q1])
+        t.print('buy a ticket')
+        t.step('buy', 'The outer else runs. Nobody asked about the age.', { ticket, age })
+        return
+      }
+      T.role(q1, 'done')
+      T.role(q2, 'active')
+      const ok = age >= 18
+      t.step('q2', `Is ${age} at least 18? ${ok ? 'Yes' : 'No'}.`, { ticket, age })
+      askElse(ok ? 'no' : 'inner')
+      end(ok ? enter : young, [q1, q2])
+      t.print(ok ? 'come in' : 'too young')
+      t.step(ok ? 'in' : 'young', ok ? 'Two times yes: come in.' : 'The inner else runs. The outer one belongs to the other question.', { ticket, age })
+    })
+  },
+}
+
+export const algorithms: Algorithm[] = [gate, ladder, jump, choose, nested]

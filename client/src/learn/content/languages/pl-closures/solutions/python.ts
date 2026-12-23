@@ -8,7 +8,7 @@ def add_three(n):
 
 
 def apply_times(f, n, x):
-    for i in range(n):
+    for _ in range(n):
         x = f(x)
     return x
 
