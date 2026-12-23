@@ -1,9 +1,9 @@
+import { PageLoading } from '@/components/page/Loading'
 import { Suspense, lazy, useState, type ComponentType } from 'react'
 import { Navigate, useLocation, useNavigate, useParams } from 'react-router-dom'
 import { Activity, Bell, Bug, Bot, Briefcase, Code2, Database, Flag, Globe, KeyRound, LayoutDashboard, ListChecks, Map as MapIcon, Mic, Radio, Server, Users } from '@/components/icon/lucide'
 import '@/components/site/brand.css'
 import '@/components/admin/desk.css'
-import { MarkLoader } from '@/components/brand/Logo'
 import { useApi } from '@/hooks/useApi'
 import { api } from '@/lib/api'
 import { refreshBadges } from '@/lib/badges'
@@ -144,9 +144,7 @@ export default function AdminPage() {
 
   if (loading && !me) {
     return (
-      <div className="desk grid min-h-[50vh] place-items-center">
-        <MarkLoader label="Opening the admin console" />
-      </div>
+      <PageLoading label="Opening the admin console" />
     )
   }
   // The API 404s for non-admins: show the ordinary not-found page.
@@ -184,7 +182,7 @@ export default function AdminPage() {
   if (visible.length === 0) return <Failed message="Your permissions don't include any admin sections yet." />
 
   const sections = (
-    <Suspense fallback={<div className="aci-loading" aria-busy="true"><span /><span /></div>}>
+    <Suspense fallback={<PageLoading label="Loading the section" />}>
       {current?.id === 'overview' && <DashboardInk key={revision} onOpenUser={setUser} onGo={go} can={(id) => levelOf(id as SectionId) !== 'none'} attention={attention} />}
       {current?.id === 'users' && <UsersInk onOpenUser={setUser} revision={revision} me={me} onChanged={changed} />}
       {current?.id === 'staff' && <StaffInk />}

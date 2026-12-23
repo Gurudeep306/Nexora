@@ -1,0 +1,167 @@
+{
+ "title": "Two or three a’s",
+ "hint": "A state’s name is the number of a’s.",
+ "tabs": [
+  "build",
+  "run"
+ ],
+ "tries": [
+  "abab",
+  "aaaa",
+  "aba"
+ ],
+ "machine": {
+  "alphabet": [
+   "a",
+   "b"
+  ],
+  "start": "0",
+  "accept": [
+   "2",
+   "3"
+  ],
+  "states": [
+   {
+    "id": "0",
+    "at": [
+     0,
+     0
+    ],
+    "means": "no a"
+   },
+   {
+    "id": "1",
+    "at": [
+     1.2,
+     0
+    ],
+    "means": "one a"
+   },
+   {
+    "id": "2",
+    "at": [
+     2.4,
+     0
+    ],
+    "means": "two a’s"
+   },
+   {
+    "id": "3",
+    "at": [
+     3.6,
+     0
+    ],
+    "means": "three a’s"
+   },
+   {
+    "id": "x",
+    "label": "✕",
+    "at": [
+     4.8,
+     0
+    ],
+    "means": "four or more a’s",
+    "dead": true
+   }
+  ],
+  "delta": {
+   "0": {
+    "a": "1",
+    "b": "0"
+   },
+   "1": {
+    "a": "2",
+    "b": "1"
+   },
+   "2": {
+    "a": "3",
+    "b": "2"
+   },
+   "3": {
+    "a": "x",
+    "b": "3"
+   },
+   "x": {
+    "a": "x",
+    "b": "x"
+   }
+  }
+ },
+ "steps": [
+  {
+   "title": "Walk to the upper limit",
+   "text": "Count a’s from 0 to 3. The lower limit lies on the way.",
+   "states": [
+    "0",
+    "1",
+    "2",
+    "3"
+   ],
+   "arcs": [
+    [
+     "0",
+     "a"
+    ],
+    [
+     "1",
+     "a"
+    ],
+    [
+     "2",
+     "a"
+    ]
+   ]
+  },
+  {
+   "title": "b changes nothing",
+   "text": "Only a’s are counted.",
+   "arcs": [
+    [
+     "0",
+     "b"
+    ],
+    [
+     "1",
+     "b"
+    ],
+    [
+     "2",
+     "b"
+    ],
+    [
+     "3",
+     "b"
+    ]
+   ]
+  },
+  {
+   "title": "Past the limit",
+   "text": "A fourth a is final.",
+   "states": [
+    "x"
+   ],
+   "arcs": [
+    [
+     "3",
+     "a"
+    ],
+    [
+     "x",
+     "a"
+    ],
+    [
+     "x",
+     "b"
+    ]
+   ]
+  },
+  {
+   "title": "Accept from 2 to 3",
+   "text": "The upper limit sets the size: 3 + 2 = 5. The lower limit only decides which states accept.",
+   "accept": [
+    "2",
+    "3"
+   ]
+  }
+ ]
+}

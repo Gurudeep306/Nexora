@@ -1,0 +1,19 @@
+{
+  "kind": "grammar",
+  "view": "plane",
+  "title": "Steps of slope 1 and slope 2",
+  "hint": "No step can go flatter than the dashed line.",
+  "rules": [
+    "S → aSb | aSbb | ε"
+  ],
+  "plane": {
+    "x": "a",
+    "y": "b",
+    "claim": "Every rule adds at least as many b’s as a’s, so the walk never goes below the line."
+  },
+  "tries": [
+    "aaabbbb",
+    "aabbbb",
+    "aab"
+  ]
+}

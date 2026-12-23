@@ -1,0 +1,18 @@
+{
+  "title": "Derive and run together",
+  "kind": "grammar",
+  "grammars": [
+    {
+      "name": "Grammar",
+      "rules": "S -> aS | bA | eps\nA -> aS | eps"
+    }
+  ],
+  "tries": [
+    "abab",
+    "aab",
+    "abba",
+    "b"
+  ],
+  "hint": "The variable at the end of the string is always the state of the machine.",
+  "open": "run"
+}

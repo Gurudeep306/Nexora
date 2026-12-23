@@ -1,0 +1,6 @@
+{
+  "title": "First symbol, then latest symbol",
+  "kind": "direct",
+  "expr": "a+a(a+b)*a",
+  "more": []
+}

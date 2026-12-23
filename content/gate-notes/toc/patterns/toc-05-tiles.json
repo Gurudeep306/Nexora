@@ -1,0 +1,6 @@
+{
+  "title": "Sums of block lengths",
+  "hint": "A square on the line is a length you can build.",
+  "scene": "tiles",
+  "lengths": "3,5"
+}

@@ -16,6 +16,7 @@
   The server checks every request (src/authz/sections.js); this page only
   sets choices. API: /api/admin/staff-access* (unchanged). Words in ./staff.ts.
 */
+import { PageLoading } from '@/components/page/Loading'
 import { personPicture } from '@/lib/avatar'
 import { useEffect, useMemo, useState } from 'react'
 import { Ellipsis, Plus } from '@/components/icon/lucide'
@@ -91,7 +92,7 @@ export function StaffInk() {
         </Button>
       </div>
     )
-  if (!data) return <p className="sti-quiet">Loading staff access…</p>
+  if (!data) return <PageLoading label="Loading staff access" />
 
   const current = people.find((p) => p.username === editing) ?? null
   const others = people.filter((p) => p.username.toLowerCase() !== me)

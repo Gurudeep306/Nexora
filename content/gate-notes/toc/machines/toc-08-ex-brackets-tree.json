@@ -1,0 +1,8 @@
+{
+ "kind": "matching",
+ "figure": "tree",
+ "title": "The rule R → (R) used again and again",
+ "hint": "Set the number of copies to 0, then to 3.",
+ "repeat": 2,
+ "letters": "[(x)]"
+}

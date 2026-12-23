@@ -1,0 +1,7 @@
+{
+  "kind": "turing",
+  "show": "heads",
+  "title": "Two reading heads check aⁿbⁿcⁿ",
+  "hint": "Nothing is written. The distance between the heads is the memory.",
+  "tries": ["aabbcc", "aabbc"]
+}

@@ -1,0 +1,6 @@
+{
+  "title": "Pile up regular pieces",
+  "hint": "Each row is one regular piece. The last step adds all of them.",
+  "scene": "pile",
+  "pieces": "anbn"
+}

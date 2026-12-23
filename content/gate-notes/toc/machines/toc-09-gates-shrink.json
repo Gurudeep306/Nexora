@@ -1,0 +1,7 @@
+{
+  "kind": "turing",
+  "show": "gates",
+  "title": "One rule that shrinks",
+  "hint": "Look for the row that fails gate 1.",
+  "tries": ["S -> aSB | ab, aB -> Ba, bB -> b", "S -> aSB | ab, aB -> Ba, bB -> bb"]
+}

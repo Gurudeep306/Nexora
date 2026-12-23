@@ -1,0 +1,101 @@
+{
+ "kind": "pushdown",
+ "title": "Many branches, one winner",
+ "show": "machine",
+ "tabs": [
+  "run"
+ ],
+ "view": "branches",
+ "longest": 8,
+ "picks": [
+  {
+   "says": "palindromes over a and b",
+   "tries": [
+    "aaa",
+    "aba",
+    "aab"
+   ],
+   "machine": {
+    "alphabet": [
+     "a",
+     "b"
+    ],
+    "states": [
+     {
+      "id": "p"
+     },
+     {
+      "id": "m"
+     },
+     {
+      "id": "f"
+     }
+    ],
+    "start": "p",
+    "bottom": "Z",
+    "accept": [
+     "f"
+    ],
+    "by": "final",
+    "moves": [
+     [
+      "p",
+      "a",
+      "",
+      "p",
+      "a"
+     ],
+     [
+      "p",
+      "b",
+      "",
+      "p",
+      "b"
+     ],
+     [
+      "p",
+      "",
+      "",
+      "m",
+      ""
+     ],
+     [
+      "p",
+      "a",
+      "",
+      "m",
+      ""
+     ],
+     [
+      "p",
+      "b",
+      "",
+      "m",
+      ""
+     ],
+     [
+      "m",
+      "a",
+      "a",
+      "m",
+      ""
+     ],
+     [
+      "m",
+      "b",
+      "b",
+      "m",
+      ""
+     ],
+     [
+      "m",
+      "",
+      "Z",
+      "f",
+      "Z"
+     ]
+    ]
+   }
+  }
+ ]
+}

@@ -1,0 +1,16 @@
+{
+  "title": "The way to stop decides the end",
+  "kind": "grammar",
+  "grammars": [
+    {
+      "name": "Grammar",
+      "rules": "S -> aS | bS | a"
+    }
+  ],
+  "tries": [
+    "ba",
+    "aba",
+    "ab"
+  ],
+  "open": "run"
+}

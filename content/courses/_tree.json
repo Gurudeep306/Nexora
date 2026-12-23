@@ -2558,63 +2558,85 @@
    "short": "TOC",
    "stream": "core-cs",
    "color": "#eab308",
+   "gate": true,
    "at": [
     1452,
     689
    ],
-   "lessons": 23,
-   "written": 0,
+   "lessons": 42,
+   "pyqs": 343,
+   "written": 11,
    "size": {
-    "w": 1622,
+    "w": 2992,
     "h": 130
    },
    "links": [
     [
-     "z1",
-     "z2"
+     "01-foundations",
+     "02-finite-automata"
     ],
     [
-     "z2",
-     "z3"
+     "02-finite-automata",
+     "03-nfa-and-minimisation"
     ],
     [
-     "z3",
-     "z4"
+     "03-nfa-and-minimisation",
+     "04-regular-expressions"
     ],
     [
-     "z4",
-     "z5"
+     "04-regular-expressions",
+     "05-regular-or-not"
     ],
     [
-     "z5",
-     "z6"
+     "05-regular-or-not",
+     "06-context-free-grammars"
+    ],
+    [
+     "06-context-free-grammars",
+     "07-pushdown-automata"
+    ],
+    [
+     "07-pushdown-automata",
+     "08-context-free-or-not"
+    ],
+    [
+     "08-context-free-or-not",
+     "09-turing-machines"
+    ],
+    [
+     "09-turing-machines",
+     "10-undecidability"
+    ],
+    [
+     "10-undecidability",
+     "11-revision"
     ]
    ],
    "chapters": [
     {
-     "id": "z1",
-     "title": "Finite automata",
-     "written": false,
+     "id": "01-foundations",
+     "title": "Strings and languages",
+     "written": true,
      "lessons": [
       {
-       "id": "finite-automata",
-       "title": "Finite automata",
-       "href": "/courses/toc/skill/finite-automata"
+       "id": "strings-languages",
+       "title": "Strings, languages and the operations on them",
+       "href": "/courses/toc/strings-languages",
+       "minutes": 30,
+       "pyq": [
+        "toc/regular"
+       ],
+       "pyqs": 5
       },
       {
-       "id": "nfa",
-       "title": "NFAs",
-       "href": "/courses/toc/skill/nfa"
-      },
-      {
-       "id": "dfa-minimization",
-       "title": "DFA minimisation",
-       "href": "/courses/toc/skill/dfa-minimization"
-      },
-      {
-       "id": "product-automata",
-       "title": "Product automata",
-       "href": "/courses/toc/skill/product-automata"
+       "id": "language-laws",
+       "title": "Powers, laws and counting",
+       "href": "/courses/toc/language-laws",
+       "minutes": 35,
+       "pyq": [
+        "toc/regular"
+       ],
+       "pyqs": 6
       }
      ],
      "zone": 1,
@@ -2624,157 +2646,515 @@
      ]
     },
     {
-     "id": "z2",
-     "title": "Regular languages",
-     "written": false,
+     "id": "02-finite-automata",
+     "title": "Finite automata",
+     "written": true,
      "lessons": [
       {
-       "id": "regular-expressions",
-       "title": "Regular expressions",
-       "href": "/courses/toc/skill/regular-expressions"
+       "id": "dfa",
+       "title": "Read and run a DFA",
+       "href": "/courses/toc/dfa",
+       "minutes": 35,
+       "pyq": [
+        "toc/regular"
+       ],
+       "pyqs": 9
       },
       {
-       "id": "regular-languages",
-       "title": "Regular languages",
-       "href": "/courses/toc/skill/regular-languages"
-      },
-      {
-       "id": "regular-closure",
-       "title": "Closure properties",
-       "href": "/courses/toc/skill/regular-closure"
-      },
-      {
-       "id": "pumping-lemma-regular",
-       "title": "Pumping lemma",
-       "href": "/courses/toc/skill/pumping-lemma-regular"
-      },
-      {
-       "id": "string-operations",
-       "title": "Language operations",
-       "href": "/courses/toc/skill/string-operations"
+       "id": "dfa-design",
+       "title": "Design a minimal DFA: every category",
+       "href": "/courses/toc/dfa-design",
+       "minutes": 75,
+       "pyq": [
+        "toc/regular"
+       ],
+       "pyqs": 24
       }
      ],
-     "zone": 2,
+     "zone": 1,
      "at": [
       400,
       65
      ]
     },
     {
-     "id": "z3",
-     "title": "Context-free grammars",
-     "written": false,
+     "id": "03-nfa-and-minimisation",
+     "title": "NFA and minimisation",
+     "written": true,
      "lessons": [
       {
-       "id": "cfg",
-       "title": "Context-free grammars",
-       "href": "/courses/toc/skill/cfg"
+       "id": "nfa",
+       "title": "NFA: many moves at once",
+       "href": "/courses/toc/nfa",
+       "minutes": 40,
+       "pyq": [
+        "toc/regular"
+       ],
+       "pyqs": 8
       },
       {
-       "id": "regular-grammars",
-       "title": "Regular grammars",
-       "href": "/courses/toc/skill/regular-grammars"
+       "id": "epsilon-nfa",
+       "title": "ε-moves and ε-closure",
+       "href": "/courses/toc/epsilon-nfa",
+       "minutes": 35,
+       "pyq": [
+        "toc/regular"
+       ],
+       "pyqs": 3
       },
       {
-       "id": "ambiguity",
-       "title": "Ambiguity",
-       "href": "/courses/toc/skill/ambiguity"
+       "id": "subset-construction",
+       "title": "NFA to DFA, and what it costs",
+       "href": "/courses/toc/subset-construction",
+       "minutes": 40,
+       "pyq": [
+        "toc/regular"
+       ],
+       "pyqs": 8
       },
       {
-       "id": "normal-forms",
-       "title": "Normal forms",
-       "href": "/courses/toc/skill/normal-forms"
+       "id": "product-and-complement",
+       "title": "Product, complement and containment",
+       "href": "/courses/toc/product-and-complement",
+       "minutes": 40,
+       "pyq": [
+        "toc/regular"
+       ],
+       "pyqs": 5
+      },
+      {
+       "id": "minimise-dfa",
+       "title": "Minimise a DFA",
+       "href": "/courses/toc/minimise-dfa",
+       "minutes": 45,
+       "pyq": [
+        "toc/regular"
+       ],
+       "pyqs": 10
+      },
+      {
+       "id": "machines-with-output",
+       "title": "Moore and Mealy machines",
+       "href": "/courses/toc/machines-with-output",
+       "minutes": 35,
+       "pyq": [
+        "toc/regular"
+       ],
+       "pyqs": 7
       }
      ],
-     "zone": 3,
+     "zone": 1,
      "at": [
       674,
       65
      ]
     },
     {
-     "id": "z4",
-     "title": "Pushdown automata",
-     "written": false,
+     "id": "04-regular-expressions",
+     "title": "Regular expressions",
+     "written": true,
      "lessons": [
       {
-       "id": "pushdown-automata",
-       "title": "Pushdown automata",
-       "href": "/courses/toc/skill/pushdown-automata"
+       "id": "regex",
+       "title": "Read, write and compare expressions",
+       "href": "/courses/toc/regex",
+       "minutes": 45,
+       "pyq": [
+        "toc/regular"
+       ],
+       "pyqs": 22
       },
       {
-       "id": "dpda-dcfl",
-       "title": "DPDAs & DCFLs",
-       "href": "/courses/toc/skill/dpda-dcfl"
+       "id": "regex-to-automaton",
+       "title": "From an expression to a machine",
+       "href": "/courses/toc/regex-to-automaton",
+       "minutes": 20,
+       "pyq": [
+        "toc/regular"
+       ],
+       "pyqs": 3
       },
       {
-       "id": "cfl-closure",
-       "title": "CFL closure",
-       "href": "/courses/toc/skill/cfl-closure"
+       "id": "automaton-to-regex",
+       "title": "From a machine to an expression",
+       "href": "/courses/toc/automaton-to-regex",
+       "minutes": 35,
+       "pyq": [
+        "toc/regular"
+       ],
+       "pyqs": 10
       },
       {
-       "id": "pumping-lemma-cfl",
-       "title": "Pumping for CFLs",
-       "href": "/courses/toc/skill/pumping-lemma-cfl"
+       "id": "regular-grammars",
+       "title": "Regular grammars",
+       "href": "/courses/toc/regular-grammars",
+       "minutes": 30,
+       "pyq": [
+        "toc/cfg",
+        "toc/regular"
+       ],
+       "pyqs": 6
       }
      ],
-     "zone": 4,
+     "zone": 2,
      "at": [
       948,
       65
      ]
     },
     {
-     "id": "z5",
-     "title": "Turing machines",
-     "written": false,
+     "id": "05-regular-or-not",
+     "title": "Regular or not?",
+     "written": true,
      "lessons": [
       {
-       "id": "turing-machines",
-       "title": "Turing machines",
-       "href": "/courses/toc/skill/turing-machines"
+       "id": "closure-regular",
+       "title": "Closure of regular languages",
+       "href": "/courses/toc/closure-regular",
+       "minutes": 50,
+       "pyq": [
+        "toc/pumping",
+        "toc/regular"
+       ],
+       "pyqs": 15
       },
       {
-       "id": "recursive-re",
-       "title": "Recursive & RE sets",
-       "href": "/courses/toc/skill/recursive-re"
+       "id": "is-it-regular",
+       "title": "Is it regular? The patterns",
+       "href": "/courses/toc/is-it-regular",
+       "minutes": 60,
+       "pyq": [
+        "toc/pumping",
+        "toc/regular"
+       ],
+       "pyqs": 17
       },
       {
-       "id": "chomsky-hierarchy",
-       "title": "Chomsky hierarchy",
-       "href": "/courses/toc/skill/chomsky-hierarchy"
+       "id": "pumping-lemma",
+       "title": "The pumping lemma as a game",
+       "href": "/courses/toc/pumping-lemma",
+       "minutes": 40,
+       "pyq": [
+        "toc/pumping"
+       ],
+       "pyqs": 2
+      },
+      {
+       "id": "myhill-nerode",
+       "title": "Myhill–Nerode: states are classes of strings",
+       "href": "/courses/toc/myhill-nerode",
+       "minutes": 35,
+       "pyq": [
+        "toc/regular"
+       ],
+       "pyqs": 1
+      },
+      {
+       "id": "regular-shortcuts",
+       "title": "Shortcuts: simplify, combine, rename",
+       "href": "/courses/toc/regular-shortcuts",
+       "minutes": 40,
+       "pyq": [
+        "toc/regular"
+       ]
       }
      ],
-     "zone": 5,
+     "zone": 2,
      "at": [
       1222,
       65
      ]
     },
     {
-     "id": "z6",
-     "title": "Decidability",
-     "written": false,
+     "id": "06-context-free-grammars",
+     "title": "Context-free grammars",
+     "written": true,
      "lessons": [
       {
-       "id": "decidability",
-       "title": "Decidability",
-       "href": "/courses/toc/skill/decidability"
+       "id": "grammars",
+       "title": "What does this grammar generate?",
+       "href": "/courses/toc/grammars",
+       "minutes": 70,
+       "pyq": [
+        "toc/cfg"
+       ],
+       "pyqs": 25
       },
       {
-       "id": "halting-reductions",
-       "title": "Halting & reductions",
-       "href": "/courses/toc/skill/halting-reductions"
+       "id": "ambiguity",
+       "title": "Parse trees and ambiguity",
+       "href": "/courses/toc/ambiguity",
+       "minutes": 45,
+       "pyq": [
+        "toc/cfg"
+       ],
+       "pyqs": 25
       },
+      {
+       "id": "normal-forms",
+       "title": "Simplify a grammar, CNF and GNF",
+       "href": "/courses/toc/normal-forms",
+       "minutes": 40,
+       "pyq": [
+        "toc/cfg"
+       ],
+       "pyqs": 5
+      },
+      {
+       "id": "cyk",
+       "title": "CYK: does the grammar generate this string?",
+       "href": "/courses/toc/cyk",
+       "minutes": 25,
+       "pyq": [
+        "toc/cfg"
+       ]
+      }
+     ],
+     "zone": 3,
+     "at": [
+      1496,
+      65
+     ]
+    },
+    {
+     "id": "07-pushdown-automata",
+     "title": "Pushdown automata",
+     "written": true,
+     "lessons": [
+      {
+       "id": "pda",
+       "title": "Read and run a PDA",
+       "href": "/courses/toc/pda",
+       "minutes": 35,
+       "pyq": [
+        "toc/cfg",
+        "toc/regular"
+       ],
+       "pyqs": 11
+      },
+      {
+       "id": "pda-design",
+       "title": "Design a PDA, pattern by pattern",
+       "href": "/courses/toc/pda-design",
+       "minutes": 40,
+       "pyq": [
+        "toc/cfg"
+       ],
+       "pyqs": 4
+      },
+      {
+       "id": "cfg-and-pda",
+       "title": "From grammar to machine, and back",
+       "href": "/courses/toc/cfg-and-pda",
+       "minutes": 25
+      },
+      {
+       "id": "dpda",
+       "title": "Deterministic PDA and guessing",
+       "href": "/courses/toc/dpda",
+       "minutes": 40,
+       "pyq": [
+        "toc/cfg",
+        "toc/tm"
+       ],
+       "pyqs": 14
+      }
+     ],
+     "zone": 4,
+     "at": [
+      1770,
+      65
+     ]
+    },
+    {
+     "id": "08-context-free-or-not",
+     "title": "Context-free or not?",
+     "written": true,
+     "lessons": [
+      {
+       "id": "is-it-context-free",
+       "title": "Is it context-free? The patterns",
+       "href": "/courses/toc/is-it-context-free",
+       "minutes": 70,
+       "pyq": [
+        "toc/cfg",
+        "toc/pumping"
+       ],
+       "pyqs": 18
+      },
+      {
+       "id": "cfl-pumping",
+       "title": "Pumping lemma for context-free languages",
+       "href": "/courses/toc/cfl-pumping",
+       "minutes": 45,
+       "pyq": [
+        "toc/pumping"
+       ],
+       "pyqs": 1
+      },
+      {
+       "id": "closure-cfl",
+       "title": "Closure of context-free and deterministic languages",
+       "href": "/courses/toc/closure-cfl",
+       "minutes": 65,
+       "pyq": [
+        "toc/cfg",
+        "toc/pumping",
+        "toc/regular"
+       ],
+       "pyqs": 15
+      }
+     ],
+     "zone": 4,
+     "at": [
+      2044,
+      65
+     ]
+    },
+    {
+     "id": "09-turing-machines",
+     "title": "Turing machines and language classes",
+     "written": true,
+     "lessons": [
+      {
+       "id": "turing-machine",
+       "title": "Run and design a Turing machine",
+       "href": "/courses/toc/turing-machine",
+       "minutes": 45,
+       "pyq": [
+        "toc/tm",
+        "toc/turing"
+       ],
+       "pyqs": 2
+      },
+      {
+       "id": "tm-variants",
+       "title": "Variants that add no power, and limits that remove it",
+       "href": "/courses/toc/tm-variants",
+       "minutes": 35,
+       "pyq": [
+        "toc/tm"
+       ],
+       "pyqs": 1
+      },
+      {
+       "id": "decidable-recognisable",
+       "title": "Recursive and recursively enumerable languages",
+       "href": "/courses/toc/decidable-recognisable",
+       "minutes": 80,
+       "pyq": [
+        "toc/pumping",
+        "toc/tm"
+       ],
+       "pyqs": 21
+      },
+      {
+       "id": "chomsky-hierarchy",
+       "title": "The Chomsky hierarchy",
+       "href": "/courses/toc/chomsky-hierarchy",
+       "minutes": 40,
+       "pyq": [
+        "toc/cfg"
+       ],
+       "pyqs": 3
+      }
+     ],
+     "zone": 5,
+     "at": [
+      2318,
+      65
+     ]
+    },
+    {
+     "id": "10-undecidability",
+     "title": "Undecidability",
+     "written": true,
+     "lessons": [
       {
        "id": "countability",
-       "title": "Countability",
-       "href": "/courses/toc/skill/countability"
+       "title": "Countable and uncountable",
+       "href": "/courses/toc/countability",
+       "minutes": 35,
+       "pyq": [
+        "toc/tm"
+       ],
+       "pyqs": 6
+      },
+      {
+       "id": "halting",
+       "title": "The halting problem",
+       "href": "/courses/toc/halting",
+       "minutes": 40,
+       "pyq": [
+        "toc/tm"
+       ],
+       "pyqs": 5
+      },
+      {
+       "id": "reductions",
+       "title": "Reductions: which way does it go?",
+       "href": "/courses/toc/reductions",
+       "minutes": 50,
+       "pyq": [
+        "toc/tm"
+       ],
+       "pyqs": 8
+      },
+      {
+       "id": "rice",
+       "title": "Rice’s theorem and the step-limit trap",
+       "href": "/courses/toc/rice",
+       "minutes": 45,
+       "pyq": [
+        "toc/tm",
+        "toc/turing"
+       ],
+       "pyqs": 5
+      },
+      {
+       "id": "decision-table",
+       "title": "Decidable or not: the full table",
+       "href": "/courses/toc/decision-table",
+       "minutes": 55,
+       "pyq": [
+        "toc/tm"
+       ],
+       "pyqs": 13
+      },
+      {
+       "id": "post-correspondence",
+       "title": "Post’s correspondence problem",
+       "href": "/courses/toc/post-correspondence",
+       "minutes": 35
       }
      ],
      "zone": 6,
      "at": [
-      1496,
+      2592,
+      65
+     ]
+    },
+    {
+     "id": "11-revision",
+     "title": "Revision",
+     "written": true,
+     "lessons": [
+      {
+       "id": "toc-revision",
+       "title": "The whole subject on one page",
+       "href": "/courses/toc/toc-revision",
+       "minutes": 110
+      },
+      {
+       "id": "toc-tricks",
+       "title": "Every trick on one page",
+       "href": "/courses/toc/toc-tricks",
+       "minutes": 20
+      }
+     ],
+     "zone": 6,
+     "at": [
+      2866,
       65
      ]
     }

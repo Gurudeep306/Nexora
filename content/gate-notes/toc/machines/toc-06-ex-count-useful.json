@@ -1,0 +1,20 @@
+{
+  "kind": "grammar",
+  "view": "simplify",
+  "title": "One fails the first test, one the second",
+  "grammars": [
+    {
+      "name": "Five variables",
+      "rules": [
+        "S → AC | bB",
+        "A → aA | b",
+        "B → bB | CB",
+        "C → c | BA",
+        "D → AS | d"
+      ]
+    }
+  ],
+  "stages": [
+    "useless"
+  ]
+}

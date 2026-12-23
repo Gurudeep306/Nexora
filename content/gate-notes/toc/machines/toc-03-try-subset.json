@@ -1,0 +1,17 @@
+{
+ "title": "Build it yourself",
+ "tabs": [],
+ "family": {
+  "kind": "from-end",
+  "k": 2,
+  "sym": "b",
+  "alphabet": [
+   "a",
+   "b"
+  ]
+ },
+ "challenge": {
+  "ask": "Build the smallest DFA over {a, b} for: the second symbol from the end is b.",
+  "hint": "Keep the last two symbols. Before two are read, treat the missing ones as a."
+ }
+}

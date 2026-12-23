@@ -6,6 +6,7 @@
   phones (SubmissionsInk decides). Another member's code shows only once you
   have solved the problem; the server enforces it.
 */
+import { PageLoading } from '@/components/page/Loading'
 import { useEffect, useMemo, useRef, useState } from 'react'
 import { Link, useNavigate } from 'react-router-dom'
 import { Button } from '@/components/sc/button'
@@ -69,7 +70,7 @@ export function SubmissionDetailInk({ id, now }: { id: number; now: Date }) {
     return () => window.removeEventListener('keydown', onKey, true)
   })
 
-  if (loading && !s) return <p className="isb-quiet">Loading the submission…</p>
+  if (loading && !s) return <PageLoading label="Loading the submission" />
   if (error || !s)
     return (
       <div className="isb-detail-err">

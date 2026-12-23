@@ -1,0 +1,15 @@
+{
+  "kind": "grammar",
+  "view": "two-trees",
+  "title": "aa at once, or a and a",
+  "hint": "Try more a’s and watch the number of trees.",
+  "rules": [
+    "S → aS | aaS | b"
+  ],
+  "tries": [
+    "aab",
+    "aaab",
+    "ab"
+  ],
+  "max": 6
+}

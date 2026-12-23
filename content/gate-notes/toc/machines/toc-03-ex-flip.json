@@ -1,0 +1,44 @@
+{
+ "kind": "writes",
+ "title": "No memory",
+ "hint": "Every bit is turned over on its own.",
+ "tries": [
+  "0110",
+  "111",
+  "0"
+ ],
+ "writers": [
+  {
+   "name": "Turn every bit",
+   "writer": {
+    "alphabet": [
+     "0",
+     "1"
+    ],
+    "start": "S",
+    "states": [
+     {
+      "id": "S",
+      "at": [
+       0.0,
+       0
+      ]
+     }
+    ],
+    "next": {
+     "S": {
+      "0": "S",
+      "1": "S"
+     }
+    },
+    "out": {
+     "S": {
+      "0": "1",
+      "1": "0"
+     }
+    }
+   },
+   "says": "One state remembers nothing, so each bit is changed on its own: 0 becomes 1 and 1 becomes 0. This is the 1’s complement."
+  }
+ ]
+}

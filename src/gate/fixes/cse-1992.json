@@ -302,6 +302,56 @@
       "after": null,
       "reason": "Resolved; see solution.",
       "source": "GATE 1992 PDF (examrace retype) + independent solution"
+    },
+    {
+      "id": "cse-1992-a-2-xvii",
+      "field": "options",
+      "before": [
+        {
+          "l": "A",
+          "t": "$r(^*) = r^*$"
+        },
+        {
+          "l": "B",
+          "t": "$(r^*s^*) = (r+s)^*$"
+        },
+        {
+          "l": "C",
+          "t": "$(r+s)^* = r^* + s^*$"
+        },
+        {
+          "l": "D",
+          "t": "$r^*s^* = r^* + s^*$"
+        }
+      ],
+      "after": [
+        {
+          "l": "A",
+          "t": "$(r^*)^* = r^*$"
+        },
+        {
+          "l": "B",
+          "t": "$(r^*s^*)^* = (r+s)^*$"
+        },
+        {
+          "l": "C",
+          "t": "$(r+s)^* = r^* + s^*$"
+        },
+        {
+          "l": "D",
+          "t": "$r^*s^* = r^* + s^*$"
+        }
+      ],
+      "reason": "The retyped paper lost a star in (a) and (b): it prints r(*) = r* and (r*s*) = (r+s)*. As printed, (b) would be false while the key marks it true",
+      "source": "Standard identities; GATE 1992 paper (PDF), Q2 (xvii)"
+    },
+    {
+      "id": "cse-1992-a-2-xvii",
+      "field": "reviewNote",
+      "before": "Options (a) and (b) appear mis-typed (likely $(r^*)^* = r^*$ and $(r^*s^*)^* = (r+s)^*$); as literally printed (b) is false.",
+      "after": "The retyped paper prints (a) as r(*) = r* and (b) as (r*s*) = (r+s)*, each missing a star; the standard identities are shown. Read exactly as printed, (b) is false because ba is not in r*s*.",
+      "reason": "Options restored",
+      "source": "GATE 1992 paper (PDF), Q2 (xvii)"
     }
   ]
 }

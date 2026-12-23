@@ -1,0 +1,62 @@
+{
+ "kind": "sets",
+ "title": "One ring at a time",
+ "hint": "No arrow leads from p to q, so the letters cannot mix.",
+ "tries": [
+  "aaa",
+  "bb",
+  "ab",
+  ""
+ ],
+ "machines": [
+  {
+   "name": "Two rings",
+   "machine": {
+    "alphabet": [
+     "a",
+     "b"
+    ],
+    "start": "s",
+    "accept": [
+     "p",
+     "q"
+    ],
+    "states": [
+     {
+      "id": "s",
+      "at": [
+       0,
+       0
+      ]
+     },
+     {
+      "id": "p",
+      "at": [
+       1.3,
+       -0.6
+      ]
+     },
+     {
+      "id": "q",
+      "at": [
+       1.3,
+       0.6
+      ]
+     }
+    ],
+    "delta": {
+     "s": {
+      "a": "p",
+      "b": "q"
+     },
+     "p": {
+      "a": "p"
+     },
+     "q": {
+      "b": "q"
+     }
+    }
+   }
+  }
+ ]
+}

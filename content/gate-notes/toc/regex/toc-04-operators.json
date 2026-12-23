@@ -1,0 +1,16 @@
+{
+  "title": "Three operations, one string at a time",
+  "kind": "expression",
+  "expr": "(a+b)c*",
+  "tabs": [
+    "make"
+  ],
+  "samples": [
+    "a",
+    "b",
+    "ac",
+    "bccc"
+  ],
+  "means": "First one a or one b, then any number of c’s. Union chooses, concatenation puts in order, star repeats.",
+  "hint": "The lit symbols are the ones used. Each part stands under the piece it made."
+}
