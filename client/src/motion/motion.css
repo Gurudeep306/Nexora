@@ -774,10 +774,6 @@ path.nm-zone-line { fill: none; }
 :root[data-ui='ink'] .nm-st-state[data-tone='named'] text { fill: var(--fig-accent); }
 :root[data-ui='ink'] .nm-st-state[data-tone='error'] text { fill: var(--fig-error); }
 :root[data-ui='ink'] .nm-st-state[data-tone='base'] text { font-weight: 400; }
-:root[data-ui='ink'] .nm-st-lane rect { fill: var(--fig-paper); stroke: var(--fig-line); stroke-width: var(--fig-stroke); }
-:root[data-ui='ink'] .nm-st-lane text { fill: var(--fig-ink); font: 500 13px var(--fig-sans); }
-:root[data-ui='ink'] .nm-st-lane[data-tone='named'] rect { stroke: var(--fig-accent); stroke-width: var(--fig-stroke-strong); }
-:root[data-ui='ink'] .nm-st-lane[data-tone='error'] rect { stroke: var(--fig-error); }
 :root[data-ui='ink'] .nm-st-now path { fill: none; stroke: var(--fig-ink); stroke-width: 1; }
 :root[data-ui='ink'] .nm-st-now text { fill: var(--fig-ink); font: 600 12px var(--fig-sans); font-variant-numeric: tabular-nums; paint-order: stroke; stroke: var(--fig-paper); stroke-width: 4px; }
 :root[data-ui='ink'] .nm-ring-cable { fill: none; stroke: var(--fig-quiet); stroke-width: 1.5; }

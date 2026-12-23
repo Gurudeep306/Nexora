@@ -21,7 +21,7 @@ function Words({ t, tone, opacity = 1, line }: { t: SpaceText; tone?: string; op
   )
 }
 
-export function Space({ p }: { p: Extract<DrawPlot, { kind: 'space' }> }) {
+function Space({ p }: { p: Extract<DrawPlot, { kind: 'space' }> }) {
   const seen = (id: string) => (p.fresh.has(id) ? p.fade : 1)
   // Marks fade in while the clock line passes them.
   const passed = (y: number) => Math.max(0, Math.min(1, (p.line - y) / 10 + 1))
