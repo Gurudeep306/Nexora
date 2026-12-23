@@ -583,6 +583,7 @@ int g() { int x = 2; x++; return f(); }
 int main() {
     std::cout << g() << "\n";
 }` },
+    'sc-life-gc': { answer: 2, explain: 'A vector frees its memory when its room ends. The compiler puts that in for you.' },
   },
 }
 export default pack

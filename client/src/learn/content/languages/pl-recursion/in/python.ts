@@ -468,6 +468,8 @@ def f(n):
         return 0
     return 2 + f(n - 1)` },
     'rc-lim-python': { answer: 1, explain: 'After about 1,000 calls Python raises a `RecursionError`.' },
+    'rc-lim-match': { code: prog`
+RecursionError: maximum recursion depth exceeded` },
   },
 }
 export default pack

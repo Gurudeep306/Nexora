@@ -47,7 +47,7 @@ export const call: Algorithm = {
       }
       const sum = one('a', a) + one('b', b)
       S.clear().forget('square(a)').forget('square(b)').set('y', sum).role('y', 'active')
-      t.ask({ q: 'Both calls are done. What is y?', answer: String(sum), wrong: [String((a + b) ** 2), String(a + b), String(sum + 1), String(sum + 2)] })
+      t.ask({ q: 'Both calls are done. What is y?', answer: String(sum), wrong: [String((a + b) ** 2), String(a * a), String(b * b), String(a + b)] })
       t.step('add', `Two plain numbers are left to add. y is ${sum}.`)
       S.clear()
       t.print(String(sum))

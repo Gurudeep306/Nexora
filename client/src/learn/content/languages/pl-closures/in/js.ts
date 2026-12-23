@@ -419,6 +419,27 @@ console.log(a(10) + b(10));` },
     'cl-lam-js': { answer: 0, explain: 'Yes, as long as there are no braces. With braces you must write return.' },
     'cl-bind-js': { answer: 1 },
     'cl-hof-lazy': { answer: 1, explain: 'map on an array runs at once and builds a new array. Nobody has to ask for it.' },
+    'cl-val-type': { options: ['`function apply(f(), x) {`', '`function apply(f, x) {`', '`function apply(function f, x) {`'], answer: 1, miss: ['Brackets would make a call. A parameter is only a name.', '', 'function starts a definition. Here you only need a name.'] },
+    'cl-lam-syntax': { options: ['`(k) => k * 2`', '`(k) => { k * 2 }`', '`(k) -> k * 2`'], answer: 0, miss: ['', 'With braces nothing is handed back unless you write return.', 'The arrow in JavaScript is =>.'], explain: 'What it gets stands before the arrow, what it hands back after it.' },
+    'cl-lam-fill': { prompt: '`xs` holds 3, 8, 5 and 10. `countIf` counts the numbers that get a yes from the small function. What comes back?', code: prog`
+countIf(xs, (k) => k > 4);` },
+    'cl-cap-nonlocal': { code: prog`
+function makeCounter() {
+  return () => {
+    let count = 0;
+    return ++count;
+  };
+}` },
+    'cl-bind-py': { explain: 'let gives every round a k of its own, and its function keeps that one.', code: prog`
+const fs = [];
+for (let k = 0; k < 4; k++) fs.push(() => k);
+console.log(fs[0](), fs[3]());` },
+    'cl-bind-cpp': { code: prog`
+let n = 10;
+const a = () => n;
+n = 20;
+const b = () => n;
+console.log(a(), b());` },
   },
 }
 export default pack

@@ -622,6 +622,30 @@ fmt.Println(a(10) + b(10))` },
     'cl-lam-js': { answer: 1, explain: 'Go functions always need return, with or without a name.' },
     'cl-bind-js': { answer: 1 },
     'cl-hof-lazy': { answer: 1, explain: 'A plain loop runs where it stands.' },
+    'cl-val-type': { options: ['`func apply(f func(int) int, x int) int`', '`func apply(f int, x int) int`', '`func apply(func f, x int) int`'], answer: 0, miss: ['', 'Then f is a number, and a number cannot be called.', 'The name comes first, then the type. And the type says what goes in and out.'], explain: 'The name comes first, then the type: a func that takes an int and gives an int.' },
+    'cl-lam-syntax': { options: ['`func(k int) int { return k * 2 }`', '`func(k int) { return k * 2 }`', '`func(k int) int { k * 2 }`'], answer: 0, miss: ['', 'It hands back a number, but its type does not say so.', 'return is missing. Go refuses it.'], explain: 'It looks like any other function. Only the name behind func is missing.' },
+    'cl-lam-fill': { prompt: '`xs` holds 3, 8, 5 and 10. `countIf` counts the numbers that get a yes from the small function. What comes back?', code: prog`
+countIf(xs, func(k int) bool { return k > 4 })` },
+    'cl-cap-nonlocal': { code: prog`
+func makeCounter() func() int {
+	return func() int {
+		count := 0
+		count++
+		return count
+	}
+}` },
+    'cl-bind-py': { explain: 'Since Go 1.22 every round has a k of its own, and its function keeps that one.', code: prog`
+fs := []func() int{}
+for k := 0; k < 4; k++ {
+	fs = append(fs, func() int { return k })
+}
+fmt.Println(fs[0](), fs[3]())` },
+    'cl-bind-cpp': { code: prog`
+n := 10
+a := func() int { return n }
+n = 20
+b := func() int { return n }
+fmt.Println(a(), b())` },
   },
 }
 export default pack

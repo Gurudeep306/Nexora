@@ -560,6 +560,8 @@ static int f(int n) {
     return 2 + f(n - 1);
 }` },
     'rc-lim-python': { answer: 1, explain: 'Java throws a `StackOverflowError`. Catching it is possible, and rarely wise.' },
+    'rc-lim-match': { code: prog`
+Exception in thread "main" java.lang.StackOverflowError` },
   },
 }
 export default pack

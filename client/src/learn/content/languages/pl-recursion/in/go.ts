@@ -663,6 +663,9 @@ func f(n int) int {
 	return 2 + f(n-1)
 }` },
     'rc-lim-python': { answer: 0, explain: 'Go lets the stack grow to 1 GB, then stops the program. That cannot be caught.' },
+    'rc-lim-match': { code: prog`
+runtime: goroutine stack exceeds 1000000000-byte limit
+fatal error: stack overflow` },
   },
 }
 export default pack

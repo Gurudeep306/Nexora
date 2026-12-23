@@ -590,6 +590,7 @@ public static void main(String[] args) {
     'fn-ovl-which': { answer: 0, explain: 'One argument fits only the one-parameter version, so that one runs.' },
     'fn-dflt-how': { answer: 1, explain: 'Java has no default values. The short overload passes the usual value to the full one.' },
     'fn-par-two': { options: ['`int low, high = order(9, 4);`', '`int[] p = order(9, 4);`', '`Pair p = order(9, 4);`'], answer: 2, miss: ['That makes low without a value, and a Pair does not fit into an int.', 'A Pair is not an array.', ''], explain: 'The method hands back one record. p.low() is 4 and p.high() is 9.' },
+    'fn-ovl-langs': { answer: 0, explain: 'The arguments say which one is meant: one number or two. That is overloading.' },
   },
 }
 export default pack

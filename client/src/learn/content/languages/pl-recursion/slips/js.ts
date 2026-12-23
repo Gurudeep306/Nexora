@@ -25,7 +25,6 @@ const [b, e] = require("fs").readFileSync(0, "utf8").trim().split(" ").map(Numbe
 console.log(power(b, e));
 `,
     times: swap(solutions.power, ['b * power(b, e - 1)', 'b * e']),
-    zero: swap(solutions.power, ['return 1;', 'return 0;']),
     'never-smaller': swap(solutions.power, ['b, e - 1', 'b, e']),
   },
   digits: {

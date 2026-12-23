@@ -577,6 +577,8 @@ int f(int n) {
     return 2 + f(n - 1);
 }` },
     'rc-lim-python': { answer: 0, explain: 'C does not check. The system kills the program: `Segmentation fault`.' },
+    'rc-lim-match': { explain: 'Too many waiting calls ran past the end of the stack. C says no more than this. A bad pointer gives the same words.', code: prog`
+Segmentation fault (core dumped)` },
   },
 }
 export default pack

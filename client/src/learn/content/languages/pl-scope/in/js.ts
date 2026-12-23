@@ -495,6 +495,7 @@ function f() { return x; }
 function g() { const x = 2; return f(); }
 
 console.log(g());` },
+    'sc-blk-error': { answer: 1, explain: 'let and const belong to the room of the if. After it the name is unknown: ReferenceError.' },
   },
 }
 export default pack

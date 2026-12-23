@@ -8,7 +8,19 @@ export const questions: Question[] = [
   { id: 'sc-blk-after', topic: T, page: 'blocks', kind: 'mcq', difficulty: 'easy', title: 'After the loop', prompt: '`square` is made inside a loop body. A line after the loop prints it. In your language, what happens?', options: ['It prints the last square', 'The program is refused before it runs', 'The program stops with an error at that line'], answer: 1, miss: ['In your language the name ended with the loop.', 'Your language does not check that before it runs.', 'Your compiler finds it earlier than that.'], explain: 'square ended with the loop body. After it, the name does not exist, and the compiler says so.' },
   { id: 'sc-blk-python', topic: T, page: 'blocks', kind: 'numeric', difficulty: 'easy', title: 'Starting from zero', prompt: 'The first line in a loop body sets `row` to 0. The loop runs 4 times. How many times is row set to 0?', answer: 4, explain: 'Once in every round. That is what you want for the sum of one row, and wrong for a grand total.' },
   { id: 'sc-blk-var', topic: T, page: 'blocks', kind: 'mcq', difficulty: 'easy', title: 'Where to make it', prompt: 'A loop adds up numbers in `total`, and a line after the loop prints it. Where should total be made?', options: ['Before the loop', 'As the first line of the loop body', 'After the loop'], answer: 0, miss: ['', 'Then it starts at 0 again in every round.', 'Then the loop has nothing to add to.'], explain: 'It has to be there before the first round and still be there after the last one.' },
-  { id: 'sc-blk-error', topic: T, page: 'blocks', kind: 'multi', difficulty: 'medium', title: 'Rooms for every block', prompt: 'In which languages is a variable made inside an `if` gone after the `if`? Select all.', options: ['C', 'Java', 'Python', 'JavaScript, with let', 'Go', 'Rust'], answers: [0, 1, 3, 4, 5], explain: 'All but Python, where the room is the whole function.' },
+  {
+    id: 'sc-blk-error',
+    topic: T,
+    page: 'blocks',
+    kind: 'mcq',
+    difficulty: 'medium',
+    title: 'The if that was skipped',
+    prompt: '`bonus` is made inside an `if`. This time the `if` is skipped. The line after it prints bonus. In your language, what happens?',
+    options: ['The program is refused before it runs', 'The program stops with an error at that line', 'It prints 0'],
+    answer: 0,
+    miss: ['Your language only finds out when the line runs.', 'Your compiler finds it earlier than that.', 'Nobody ever made a bonus, so it has no value, not even 0.'],
+    explain: 'bonus belongs to the room of the if, whether it runs or not. The compiler sees that in the text.',
+  },
 
   /* ── Shared by the whole program ── */
   { id: 'sc-glob-shared', topic: T, page: 'globals', kind: 'numeric', difficulty: 'easy', title: 'One box for all', prompt: 'A shared `n` starts at 0. The function `up` adds 2 to it. up is called three times. What is n?', answer: 6, explain: 'There is only one n, and every call changes it: 2, 4, 6.' },
@@ -25,7 +37,19 @@ export const questions: Question[] = [
   /* ── How long a value lives ── */
   { id: 'sc-life-static', topic: T, page: 'lifetime', kind: 'numeric', difficulty: 'medium', title: 'The third call', prompt: 'A number `n` is kept between calls and starts at 10. Each call of `next` hands back n, then adds 1 to it. What does the third call hand back?', answer: 12, explain: 'The calls hand back 10, 11 and 12. After them n is 13.' },
   { id: 'sc-life-vs', topic: T, page: 'lifetime', kind: 'match', difficulty: 'easy', title: 'Scope or lifetime?', prompt: 'Match each question to its word.', left: ['Where in the text can I use this name?', 'When does this value exist?', 'What is made new in every call?', 'What is shared by every call?'], right: ['scope', 'lifetime', 'a local', 'a global'], explain: 'Scope is about places in the text, lifetime about time while the program runs.' },
-  { id: 'sc-life-gc', topic: T, page: 'lifetime', kind: 'multi', difficulty: 'medium', title: 'Who clears up?', prompt: 'In which languages does the running program look for unused data and free it for you? Select all.', options: ['C', 'Java', 'Python', 'JavaScript', 'Go', 'Rust'], answers: [1, 2, 3, 4], explain: 'C frees by hand. Rust frees when the owner\'s room closes, which the compiler works out in advance.' },
+  {
+    id: 'sc-life-gc',
+    topic: T,
+    page: 'lifetime',
+    kind: 'mcq',
+    difficulty: 'medium',
+    title: 'Who clears up?',
+    prompt: 'A long list is no longer needed. Who gives its memory back in your language?',
+    options: ['The language itself, some time while the program runs', 'A line that you write', 'The end of the room that owns it'],
+    answer: 0,
+    miss: ['Nothing in your language looks for unused data.', 'In your language you do not have to say it.', 'In your language no room owns the list. It stays while anybody can still use it.'],
+    explain: 'Your language finds out what nobody can reach any more, and frees it. You write nothing.',
+  },
   { id: 'sc-life-dangle', topic: T, page: 'lifetime', kind: 'mcq', difficulty: 'medium', title: 'After the return', prompt: 'A function works out a number in a local variable and returns it. What happens to the local?', options: ['It is gone with the frame; the caller has a copy of the number', 'It waits for the next call', 'It becomes a global', 'The caller can still use its name'], answer: 0, miss: ['', 'Its frame is gone. The next call gets a new one.', 'A local never moves out of its function.', 'The name belongs to the function. Outside, nobody knows it.'], explain: 'The value is handed over before the frame goes. The name and its box are not.' },
 
   /* ── Finding a name ── */

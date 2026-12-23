@@ -539,6 +539,8 @@ fn f(n: u32) -> u32 {
     2 + f(n - 1)
 }` },
     'rc-lim-python': { answer: 0, explain: 'Rust notices and stops the program at once. That cannot be caught.' },
+    'rc-lim-match': { code: prog`
+fatal runtime error: stack overflow, aborting` },
   },
 }
 export default pack

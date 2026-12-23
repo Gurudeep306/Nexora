@@ -561,6 +561,7 @@ int main() {
     'fn-def-c': { answer: 2, explain: 'The compiler reads top to bottom. Put int square(int x); above the call, or move the definition up.' },
     'fn-ovl-which': { answer: 0, explain: 'One argument fits only the one-parameter version, so that one runs.' },
     'fn-par-two': { options: ['`int low, high = order(9, 4);`', '`auto [low, high] = order(9, 4);`', '`auto (low, high) = order(9, 4);`'], answer: 1, miss: ['That makes low without a value, and a pair does not fit into an int.', '', 'Round brackets are not allowed here.'], explain: 'Square brackets after auto take the pair apart: low is 4, high is 9.' },
+    'fn-ovl-langs': { answer: 0, explain: 'The arguments say which one is meant: one number or two. That is overloading.' },
   },
 }
 export default pack

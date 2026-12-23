@@ -36,7 +36,7 @@ export const basics: Page = {
         { id: 'one-b', out: ['2\n', '-3\n', '1\n'], say: 'That is b itself, used once. Who multiplies the other times?' },
         { id: 'adds', out: ['21\n', '-8\n', '1\n'], say: 'You add b each time. A power multiplies.' },
         { id: 'times', out: ['20\n', '-9\n', '1\n'], say: '2 times 10 is 20. A power uses b as a factor again and again.' },
-        { id: 'zero', out: ['0\n', '0\n', '0\n'], say: 'Every answer is 0. The last call hands back 0, and anything times 0 is 0.' },
+        { id: 'zero', langs: ['c', 'cpp', 'java', 'python', 'go', 'rust'], out: ['0\n', '0\n', '0\n'], say: 'Every answer is 0. The last call hands back 0, and anything times 0 is 0.' },
         { id: 'never-smaller', langs: ['java', 'python', 'js', 'go'], out: [{ stops: TOO_DEEP }, { stops: TOO_DEEP }, '1\n'], say: 'The stack is full: every call asks for the same power again. What has to get smaller?' },
       ],
     },

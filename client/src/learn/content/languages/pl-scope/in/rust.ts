@@ -578,6 +578,7 @@ fn g() -> i32 {
 fn main() {
     println!("{}", g());
 }` },
+    'sc-life-gc': { answer: 2, explain: 'The owner frees its data when its room ends. The compiler puts that in for you.' },
   },
 }
 export default pack

@@ -605,6 +605,7 @@ int g(void) { int x = 2; x++; return f(); }
 int main(void) {
     printf("%d\n", g());
 }` },
+    'sc-life-gc': { answer: 1, miss: ['Nothing in C looks for unused data.', '', 'Only the pointer goes with the room. The list it points to stays.'], explain: 'What was made with malloc stays until you call free.' },
   },
 }
 export default pack

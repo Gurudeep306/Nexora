@@ -559,6 +559,8 @@ def g():
     return f()
 
 print(g())` },
+    'sc-blk-error': { answer: 1, explain: 'An if is no room in Python, so bonus could be used after it. But the line that makes it never ran: NameError.' },
+    'sc-life-gc': { explain: 'Python counts who still uses the list. When nobody does, it is freed. You write nothing.' },
   },
 }
 export default pack

@@ -579,6 +579,33 @@ System.out.println(a.applyAsInt(10) + b.applyAsInt(10));` },
     'cl-lam-js': { answer: 0, explain: 'Without braces the value is handed back by itself.' },
     'cl-bind-js': { answer: 0, explain: 'Java copies the value. It would not even let you change a variable the lambda uses.' },
     'cl-hof-lazy': { answer: 0, explain: 'A stream does nothing until a last step, like sum() or toList(), asks for results.' },
+    'cl-val-brackets': { prompt: '`square` is a method of Main. What is the difference between handing over `Main::square` and handing over `square(4)`?', explain: 'Main::square stands for the method itself. With brackets it runs at once, and its result is handed over.' },
+    'cl-val-type': { options: ['`static int apply(int f, int x)`', '`static int apply(Main::f, int x)`', '`static int apply(IntUnaryOperator f, int x)`'], answer: 2, miss: ['Then f is a number, and a number cannot be called.', ':: hands a method over, in the call. A parameter needs a type.', ''], explain: 'IntUnaryOperator is an interface with one method, which takes an int and gives an int.' },
+    'cl-lam-syntax': { options: ['`k => k * 2`', '`k -> { k * 2; }`', '`k -> k * 2`'], answer: 2, miss: ['The arrow in Java is ->.', 'With braces you must write return.', ''], explain: 'What it gets stands before the arrow, what it hands back after it.' },
+    'cl-lam-fill': { prompt: '`xs` holds 3, 8, 5 and 10. `countIf` counts the numbers that get a yes from the small function. What comes back?', code: prog`
+countIf(xs, k -> k > 4);` },
+    'cl-cap-nonlocal': { code: prog`
+static IntSupplier makeCounter() {
+    return () -> {
+        int count = 0;
+        return ++count;
+    };
+}` },
+    'cl-cap-java': { explain: 'The lambda holds on to the array of one, and the count is in that array.' },
+    'cl-bind-py': { explain: 'kept is a new variable in every round, and the lambda copies its number.', code: prog`
+List<IntSupplier> fs = new ArrayList<>();
+for (int k = 0; k < 4; k++) {
+    int kept = k;
+    fs.add(() -> kept);
+}
+System.out.println(fs.get(0).getAsInt() + " " + fs.get(3).getAsInt());` },
+    'cl-bind-cpp': { accept: ['10 20'], explain: 'kept is a copy from before the change. The array is shared, and 20 is in it by then.', code: prog`
+int[] n = {10};
+int kept = n[0];
+IntSupplier a = () -> kept;
+IntSupplier b = () -> n[0];
+n[0] = 20;
+System.out.println(a.getAsInt() + " " + b.getAsInt());` },
   },
 }
 export default pack
