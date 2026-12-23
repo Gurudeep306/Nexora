@@ -175,7 +175,7 @@ Read more: [dataclasses](https://docs.python.org/3/library/dataclasses.html), [P
 
 const fields: Page = {
   id: 'fields',
-  title: 'Fresh lists and frozen objects',
+  title: 'Fresh and frozen',
   summary: 'Two switches you need every week.',
   blocks: [
     { t: 'viz', algo: 'pl-py-dat-factory', caption: 'Two arrows, two lists.' },

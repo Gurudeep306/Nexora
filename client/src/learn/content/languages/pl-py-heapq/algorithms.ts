@@ -28,17 +28,17 @@ export const push: Algorithm = {
   blurb: 'A heap is a plain list. Item i stands above items 2i + 1 and 2i + 2, and is never larger than they are.',
   legend: { active: 'the newcomer', compare: 'its parent', found: 'the smallest' },
   inputs: [
-    { name: 'a', label: 'In the heap', type: 'array', default: '3 7 5 9', maxLen: 6 },
+    { name: 'a', label: 'In the heap', type: 'array', default: '3 7 5', maxLen: 6 },
     { name: 'x', label: 'Push', type: 'number', default: '2', min: 0, max: 99 },
   ],
   random: () => ({ a: rarr(rint(3, 6), 1, 60).join(' '), x: String(rint(1, 60)) }),
   code: {},
   run: (inp) => {
-    const h = heapOf(list(inp.a, [3, 7, 5, 9], 6))
+    const h = heapOf(list(inp.a, [3, 7, 5], 6))
     const x = num(inp.x, 2, 0, 99)
     return trace((t) => {
       const T = t.tree('t', { binary: true })
-      const id = h.map((v, k) => T.node(v, `[${k}]`))
+      const id = h.map((v, k) => T.node(v))
       id.forEach((n, k) => {
         if (k === 0) T.setRoot(n)
         else T.setChild(id[(k - 1) >> 1], (k - 1) % 2, n)
@@ -46,7 +46,7 @@ export const push: Algorithm = {
       t.step('start', `The list [${h.join(', ')}], drawn as a tree. The smallest, ${h[0]}, is on top.`)
       let i = h.length
       h.push(x)
-      id.push(T.node(x, `[${i}]`))
+      id.push(T.node(x))
       T.setChild(id[(i - 1) >> 1], (i - 1) % 2, id[i])
       T.role(id[i], 'active')
       t.step('push', `${x} is appended: position ${i}, below ${h[(i - 1) >> 1]}.`)
@@ -181,7 +181,7 @@ export const drawers: Algorithm = {
     const cuts = [40, 60, 75, 90]
     const names = ['F', 'D', 'C', 'B', 'A']
     return trace((t) => {
-      const G = t.grid('g', [['', ...cuts], names] as (string | number)[][], { rowLabels: ['from', 'grade'], colLabels: names.map((_, i) => String(i)) })
+      const G = t.grid('g', [['', ...cuts], names] as (string | number)[][], { rowLabels: ['from', 'is'], colLabels: names.map((_, i) => String(i)) })
       t.step('start', 'The limits are sorted. There is one grade more than limits.')
       const edge = Math.max(0, ms.findIndex((m) => cuts.includes(m)))
       ms.forEach((m, k) => {

@@ -77,7 +77,7 @@ export const windowed: Algorithm = {
         for (let j = 0; j <= i - k; j++) A.role(j, 'dim')
         W.clear()
         const full = W.length === k
-        if (i === k) t.ask({ q: `last is full, and ${x} comes. What happens?`, answer: `${a[i - k]} falls out`, wrong: ['An error', `${x} is refused`, `${a[i - 1]} falls out`].filter((w) => w !== `${a[i - k]} falls out`), why: 'The new one goes in on the right, and the left end makes room.' })
+        if (i === k) t.ask({ q: `last is full. ${x} comes?`, answer: `${a[i - k]} falls out`, wrong: [`${x} is refused`, `${a[i - 1]} falls out`].filter((w) => w !== `${a[i - k]} falls out`).slice(0, 2), why: 'The new one goes in on the right, and the left end makes room.' })
         if (full) W.remove(0)
         W.push(x)
         W.role(W.length - 1, 'active')
@@ -150,7 +150,7 @@ export const groups: Algorithm = {
       const S = t.calls('s')
       S.object('g', 'groups', Object.fromEntries(keys.map((k) => [k, '–'])))
       for (const k of keys) S.put('g', k, '–', 'dim')
-      t.step('start', 'groups is empty. It knows one thing: for a missing key, call list.')
+      t.step('start', 'Empty. For a missing key it calls list.')
       const seen = new Set<string>()
       const quiet = () => {
         S.clear()
@@ -169,14 +169,14 @@ export const groups: Algorithm = {
           seen.add(k)
           quiet()
           S.object(`l${k}`, `list for ${k}`, []).far(`l${k}`).aim('g', k, `l${k}`, 'active')
-          t.step('make', `There is no key ${k}. list() makes an empty list, and groups keeps it under ${k}.`)
+          t.step('make', `There is no key ${k}. list() makes an empty one for it.`)
         }
         quiet()
         S.append(`l${k}`, x, 'active')
         t.step('add', `${x} goes into the list for ${k}.`)
       }
       quiet()
-      t.step('after', `${keys.length} key${keys.length === 1 ? '' : 's'}, and not one line that asks "is it there?".`)
+      t.step('after', `${keys.length} key${keys.length === 1 ? '' : 's'}, and no if at all.`)
     })
   },
 }

@@ -24,9 +24,10 @@ class Ignore:            # @start
     # __enter__ does nothing
     def __exit__(self, kind, # @told
                  error, trace):
-        return (kind is not None
-                and issubclass( # @answer
-                kind, self.kind))
+        if kind is None:
+            return False
+        return issubclass( # @answer
+            kind, self.kind)
 
 with Ignore(KeyError):
     work()  # raises {=e} @body

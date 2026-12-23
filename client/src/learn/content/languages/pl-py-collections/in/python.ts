@@ -32,7 +32,8 @@ print(letter, n)         # @top
     'pl-py-col-default': prog`
 groups = defaultdict(list) # @start
 
-for w in "{=w}".split():
+words = "{=w}"
+for w in words.split():
     groups[w[0]]           # @make
         .append(w)         # @add
 

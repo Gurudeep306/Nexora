@@ -75,7 +75,7 @@ export const swallow: Algorithm = {
     const yes = e === 'KeyError'
     return trace((t) => {
       const G = t.grid('g', [['–'], ['–'], ['–']], { rowLabels: ['block', '__exit__ gets', 'it answers'], label: 'with Ignore(KeyError)' })
-      t.step('start', 'Ignore(KeyError) should stop KeyErrors, and nothing else.')
+      t.step('start', 'Ignore(KeyError) stops KeyErrors only.')
       G.set(0, 0, e === 'None' ? 'no error' : e)
       G.role(0, 0, e === 'None' ? 'active' : 'removed')
       t.step('body', e === 'None' ? 'The block runs through without an error.' : `The block raises a ${e}.`)
@@ -83,14 +83,14 @@ export const swallow: Algorithm = {
       G.set(1, 0, e)
       G.role(1, 0, 'active')
       t.step('told', e === 'None' ? '__exit__ is called with three times None: no error.' : `__exit__ is told what went wrong. Here: ${e}.`)
-      t.ask({ q: 'What does the program do after this?', answer: yes || e === 'None' ? 'It goes on below with' : 'It stops with the error', wrong: [yes || e === 'None' ? 'It stops with the error' : 'It goes on below with'], why: e === 'None' ? 'There was no error to begin with.' : yes ? 'It is a KeyError, so the answer is True, and the error ends here.' : 'It is no KeyError. The answer is False, and the error goes on.' })
+      t.ask({ q: 'What happens next?', answer: yes || e === 'None' ? 'It goes on' : 'It stops', wrong: [yes || e === 'None' ? 'It stops' : 'It goes on'], why: e === 'None' ? 'There was no error to begin with.' : yes ? 'It is a KeyError, so the answer is True, and the error ends here.' : 'It is no KeyError. The answer is False, and the error goes on.' })
       G.clear()
       G.set(2, 0, yes ? 'True' : 'False')
       G.role(2, 0, yes ? 'done' : 'active')
-      t.step('answer', yes ? 'It is a KeyError. The answer is True: I have dealt with it.' : e === 'None' ? 'There is nothing to stop. The answer is False.' : `A ${e} is none of its business. The answer is False.`)
+      t.step('answer', yes ? 'It is a KeyError, so the answer is True.' : e === 'None' ? 'There is nothing to stop. The answer is False.' : `A ${e} is not its job. The answer is False.`)
       G.clear()
       t.print(yes || e === 'None' ? 'goes on' : e)
-      t.step('after', yes ? 'The error is gone, and the program goes on below the block.' : e === 'None' ? 'The program goes on.' : 'So the error goes on, as if with were not there.')
+      t.step('after', yes ? 'The error is gone. The program goes on.' : e === 'None' ? 'The program goes on.' : 'So the error goes on, as if with were not there.')
     })
   },
 }

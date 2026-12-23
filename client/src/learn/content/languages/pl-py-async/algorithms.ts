@@ -103,7 +103,7 @@ export const gather: Algorithm = {
         t.step('one', i ? `${'ABC'[i]} starts only now, and waits until second ${at}.` : `A first. Everybody else waits for it.`)
       })
       t.print(`${sum} s`)
-      t.ask({ q: 'And now all three with gather. How long does it take?', answer: `${max} s`, wrong: [...new Set([sum, d[0] === max ? sum - 1 : d[0]])].filter((x) => x !== max).map((x) => `${x} s`), why: 'All of them wait at the same time. The longest one decides.' })
+      t.ask({ q: 'All three with gather. How long?', answer: `${max} s`, wrong: [...new Set([sum, d[0] === max ? sum - 1 : d[0]])].filter((x) => x !== max).map((x) => `${x} s`), why: 'All of them wait at the same time. The longest one decides.' })
       G.clear()
       d.forEach((x, i) => {
         for (let c = 0; c < W; c++) {
@@ -112,8 +112,8 @@ export const gather: Algorithm = {
         }
       })
       t.print(`${max} s`)
-      t.step('all', `gather starts all three at once. After ${max} s everything is there.`)
-      t.step('after', `${sum} s became ${max} s. With a hundred downloads the difference is much larger.`)
+      t.step('all', `gather starts all at once. After ${max} s all is there.`)
+      t.step('after', `${sum} s became ${max} s. With a hundred it matters far more.`)
     })
   },
 }
