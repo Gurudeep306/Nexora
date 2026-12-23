@@ -77,8 +77,8 @@ export const byName: Algorithm = {
     const city = c === 'undefined' ? 'Pune' : c.startsWith('"') ? c.slice(1, -1) : c
     const cell = c === 'undefined' ? '"Pune"' : c
     return trace((t) => {
-      const O = t.grid('o', [['"Om"', a, c]], { colLabels: ['name', 'age', 'city'], label: 'user' })
-      const V = t.grid('v', [['', '', '']], { colLabels: ['name', 'years', 'city'], label: 'new names' })
+      const O = t.grid('o', [['"Om"', a, c]], { colLabels: ['name', 'age', 'city'], label: 'user', dense: true })
+      const V = t.grid('v', [['', '', '']], { colLabels: ['name', 'years', 'city'], label: 'new names', dense: true })
       const take = (from: number, to: number, v: string | number) => {
         O.clear().role(0, from, 'compare')
         V.clear()
@@ -121,36 +121,25 @@ export const merge: Algorithm = {
     const mine: [string, string | number][] = [['size', s], ['font', "'Inter'"]]
     const order = last === 'mine' ? (['base', 'mine'] as const) : (['mine', 'base'] as const)
     const out = new Map<string, string | number>([...(last === 'mine' ? base : mine), ...(last === 'mine' ? mine : base)])
+    const cols = ['size', 'dark', 'font']
+    const put = (a: [string, string | number][]) => cols.map((k) => a.find((x) => x[0] === k)?.[1] ?? '')
     return trace((t) => {
-      const cells = (a: [string, string | number][]) => a.map(([k, v]) => `${k}: ${v}`)
-      const G = { base: t.array('b', cells(base), { label: 'base', index: false }), mine: t.array('m', cells(mine), { label: 'mine', index: false }) }
-      const R = t.array('r', [], { label: 'all', index: false, capacity: 3 })
-      const keys: string[] = []
+      const G = t.grid('g', [put(base), put(mine), ['', '', '']], { rowLabels: ['base', 'mine', 'all'], colLabels: cols, dense: true })
+      const there = new Map<string, string | number>()
       t.step('start', 'The settings everybody gets, and my own. size is in both.')
       order.forEach((who, n) => {
-        ;(who === 'base' ? base : mine).forEach(([k, v], i) => {
-          G.base.clear()
-          G.mine.clear()
-          R.clear()
-          G[who].role(i, 'compare')
-          const at = keys.indexOf(k)
-          if (at >= 0) {
-            const old = who === 'mine' ? 14 : s
-            t.ask({ q: `size is there already: ${old}. Now ${who} pours in ${v}?`, answer: `size becomes ${v}`, wrong: old === v ? ['size is there twice'] : [`size stays ${old}`, 'size is there twice'], why: 'Whoever comes later wins.' })
-            R.set(at, `${k}: ${v}`)
-            R.role(at, 'active')
-            t.step(n ? 'second' : 'first', 'A key can be there only once. The later value replaces the old one, in the old place.')
-          } else {
-            keys.push(k)
-            R.push(`${k}: ${v}`)
-            R.role(R.length - 1, 'active')
-            t.step(n ? 'second' : 'first', `${k} comes from ${who}. It is new in all.`)
-          }
+        ;(who === 'base' ? base : mine).forEach(([k, v]) => {
+          const col = cols.indexOf(k)
+          const old = there.get(k)
+          G.clear().role(who === 'base' ? 0 : 1, col, 'compare')
+          if (old !== undefined) t.ask({ q: `all has size ${old}. Now ${who} pours in ${v}?`, answer: `size becomes ${v}`, wrong: old === v ? ['size is there twice'] : [`size stays ${old}`, 'size is there twice'], why: 'Whoever comes later wins.' })
+          there.set(k, v)
+          G.set(2, col, v)
+          G.role(2, col, 'active')
+          t.step(n ? 'second' : 'first', old !== undefined ? 'A key can be there only once. The later value replaces the old one.' : `${k} comes from ${who}. It is new in all.`)
         })
       })
-      G.base.clear()
-      G.mine.clear()
-      R.clear()
+      G.clear()
       t.print(`{ ${[...out].map(([k, v]) => `${k}: ${v}`).join(', ')} }`)
       t.step('after', `all is a new object. ${last} came last, so its size counts.`)
     })
@@ -178,7 +167,7 @@ export const packed: Algorithm = {
         S.push('bill', { shop: "'Om'" }).role('shop', 'active')
         t.step('shop', `The dots spread xs out: bill gets ${xs.length + 1} arguments. The first one is for shop.`)
         S.clear()
-        t.ask({ q: '...prices is the last parameter. What does it hold?', answer: 'A new array', wrong: [`The number ${xs[0]}`, 'The very same array, xs'], why: 'It gathers all the arguments that are left, in an array made for this call.' })
+        t.ask({ q: 'What does ...prices hold?', answer: 'A new array', wrong: [`Only ${xs[0]}`, 'xs itself'], why: 'It gathers all the arguments that are left, in an array made for this call.' })
         S.object('ps', 'prices', xs).ref('prices', 'ps').role('prices', 'active')
         t.step('gather', `prices gathers the other ${xs.length}. Its array is a new one.`)
         S.clear()
