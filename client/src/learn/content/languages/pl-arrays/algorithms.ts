@@ -64,7 +64,7 @@ export const bounds: Algorithm = {
   id: 'pl-arr-bounds',
   title: 'Asking for an item that is not there',
   blurb: 'Memory goes on after the array. What happens there depends on the language.',
-  legend: { active: 'the item asked for', removed: 'not part of a', window: 'a' },
+  legend: { active: 'the item asked for', removed: 'no such item', dim: 'not part of a' },
   inputs: [{ name: 'i', label: 'i', type: 'number', default: '5', min: -1, max: 5 }],
   random: () => ({ i: String([-1, 0, 4, 5][rint(0, 3)]) }),
   code: {},
@@ -191,15 +191,15 @@ export const grow: Algorithm = {
   code: {},
   run: (inp, lang) => {
     const n = num(inp.n, 6, 1, 10)
-    const size = sizeIn(lang)
     return trace((t) => {
       let cap = 4
       let len = 0
       let copied = 0
       let blocks = 0
-      const block = (label?: string) => {
+      // The label carries the address of the block: a new block has a new one.
+      const block = (name: string) => {
         blocks++
-        return t.array(`block${blocks}`, Array.from({ length: cap }, () => ''), { label, dense: true, index: false, address: { base: 1000 * blocks, size } })
+        return t.array(`block${blocks}`, Array.from({ length: cap }, () => ''), { label: `${name}, at ${1000 * blocks}`, dense: true, index: false })
       }
       let A = block('xs')
       /** The free places are drawn as empty dashed ones. */
@@ -217,7 +217,7 @@ export const grow: Algorithm = {
           t.step('full', `Add ${x}? The block is full, and the memory after it may belong to something else.`, vars())
           const old = A
           cap = nextSize(cap, lang)
-          A = block()
+          A = block('new block')
           for (let k = 0; k < cap; k++) A.role(k, 'dim')
           t.step('bigger', `So get a new block somewhere else, with room for ${cap}.${lang === 'js' ? ' (The engine picks the size. Here it doubles.)' : ''}`, vars())
           if (!copied) t.ask({ q: `How many items are copied over?`, answer: `All ${len}`, wrong: ['Only 1', 'None'] })
@@ -229,8 +229,8 @@ export const grow: Algorithm = {
           copied += len
           t.step('copy', `Copy all ${len} items across. This is the slow part.`, vars())
           t.drop(old)
-          A.opts.label = 'xs'
-          t.step('free', 'Give the old block back. The list has moved: its items live at new addresses.', vars())
+          A.opts.label = `xs, at ${1000 * blocks}`
+          t.step('free', `Give the old block back. The list has moved, from ${1000 * (blocks - 1)} to ${1000 * blocks}.`, vars())
         }
         A.set(len++, x)
         paint(len - 1)

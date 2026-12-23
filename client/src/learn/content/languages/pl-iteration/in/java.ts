@@ -54,7 +54,8 @@ nums.stream()            // @start
     .map(n -> n * n)     // @map
     .filter(s -> s > limit) // @look
     .findFirst()         // @find,none
-    .ifPresent(System.out::println);
+    .ifPresent(s ->
+        System.out.println(s));
 `,
     'pl-it-gen': prog`
 long[] s = {0, 1};       // @start

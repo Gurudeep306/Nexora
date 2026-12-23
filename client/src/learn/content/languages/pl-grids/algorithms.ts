@@ -58,7 +58,7 @@ export const line: Algorithm = {
   id: 'pl-grid-line',
   title: 'Where a grid lives',
   blurb: 'Memory has no rows and columns. It is one long line.',
-  legend: { active: 'the item', compare: 'the same item', dim: 'not filled yet' },
+  legend: { active: 'the item, or where its row is', compare: 'the same item', window: 'a whole row', dim: 'not filled yet' },
   inputs: [
     { name: 'r', label: 'row', type: 'number', default: '1', min: 0, max: 1 },
     { name: 'c', label: 'column', type: 'number', default: '2', min: 0, max: 2 },
@@ -73,8 +73,8 @@ export const line: Algorithm = {
     const r = num(inp.r, 1, 0, 1)
     const c = num(inp.c, 2, 0, 2)
     return trace((t) => {
-      const G = t.grid('g', g, { label: 'g', rowLabels: labels('r', 2), colLabels: labels('c', 3), dense: true })
       if (oneLine(lang)) {
+        const G = t.grid('g', g, { label: 'g', rowLabels: labels('r', 2), colLabels: labels('c', 3), dense: true })
         const M = t.array('memory', Array.from({ length: 6 }, () => ''), { label: 'in memory', dense: true })
         for (let k = 0; k < 6; k++) M.role(k, 'dim')
         t.step('start', 'Two rows, and one line of memory.')
@@ -108,7 +108,6 @@ export const line: Algorithm = {
       L.role(r, 'active')
       t.step('where', `Where is g[${r}][${c}]? g[${r}] holds ${AT[r]}. Go to that address.`, { r, c })
       L.clear()
-      G.role(r, c, 'compare')
       rows[r].role(c, 'active')
       t.print(String(g[r][c]))
       t.step('item', `Then position ${c} of that row: ${g[r][c]}. Two steps, whatever the size.`, { r, c })

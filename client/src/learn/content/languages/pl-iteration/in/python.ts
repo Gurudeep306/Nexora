@@ -31,7 +31,7 @@ total = sum(        # @start,reduce
 print(total)        # @after
 `,
     'pl-it-lazy': prog`
-nums = range(1, 9)      # @start
+nums = range(1, 8)      # @start
 odd = (n for n in nums
        if n % 2 == 1)   # @filter,skip
 sq = (n * n for n in odd)  # @map

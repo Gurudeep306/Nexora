@@ -52,7 +52,7 @@ for (int i = 0; i < n; i++) {
 printf("%d\n", total);  // @after
 `,
     'pl-it-lazy': prog`
-for (int n = 1; n <= 8; n++) { // @start,none
+for (int n = 1; n <= 7; n++) { // @start,none
     if (n % 2 == 0)     // @filter
         continue;       // @skip
     int s = n * n;      // @map

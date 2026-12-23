@@ -57,7 +57,7 @@ export const put: Algorithm = {
   id: 'pl-map-put',
   title: 'Every key has its bucket',
   blurb: 'A sum on the key itself says where it lives. Here: count its letters.',
-  legend: { window: 'the bucket', new: 'a new key', write: 'a new value' },
+  legend: { window: 'the bucket', new: 'a new key', write: 'a new value', dim: 'free' },
   inputs: [{ name: 'ws', label: 'keys (up to 6)', type: 'string', default: 'tom ravi meena asha ravi' }],
   random: () => ({ ws: pick(['tom ravi meena asha ravi', 'red blue green pink', 'a bb ccc dd a', 'tea milk tea cocoa']) }),
   code: {},
@@ -271,7 +271,7 @@ export const get: Algorithm = {
   id: 'pl-map-get',
   title: 'Two questions for every key',
   blurb: 'Which bucket? And then: is it really you?',
-  legend: { window: 'the bucket', compare: 'another key', found: 'equal: this is it' },
+  legend: { window: 'the bucket', compare: 'another key', found: 'equal: this is it', dim: 'free' },
   inputs: [
     { name: 'ws', label: 'keys in the map (up to 6)', type: 'string', default: 'tom ravi meena asha' },
     { name: 'q', label: 'look up', type: 'string', default: 'asha' },

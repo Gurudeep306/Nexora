@@ -35,6 +35,8 @@ const protocol: Page = {
       slips: [
         { id: 'counts-itself', out: ['13\n6\n', '8\n', '0\n10\n', '9\n0\n10\n'], say: 'Each sum is too large by the “how many”. That number doesn’t belong to the group.' },
         { id: 'one-group', out: ['11\n', '7\n', '0\n', '6\n'], say: 'The first group is right. What starts where it ends?' },
+        { id: 'runs-on', out: ['11\n14\n', '7\n', '0\n8\n', '6\n6\n15\n'], say: 'Each sum still holds the groups before it. When should it start at 0 again?' },
+        { id: 'no-empty', out: ['11\n3\n', '7\n', '8\n', '6\n9\n'], say: 'An empty group has no line. It is a group too, and its sum is 0.' },
       ],
     },
     {
@@ -94,6 +96,8 @@ const combine: Page = {
       slips: [
         { id: 'worst-first', out: ['1 ravi\n2 meena\n3 asha\n', '1 tom\n2 bob\n3 ann\n', '1 solo\n', '1 a\n2 b\n3 c\n4 d\n'], say: 'The lowest mark stands on top. Turn the comparison around.' },
         { id: 'from-zero', out: ['0 asha\n1 meena\n2 ravi\n', '0 ann\n1 tom\n2 bob\n', '0 solo\n', '0 a\n1 b\n2 c\n3 d\n'], say: 'The order is right. But nobody wins place 0.' },
+        { id: 'ties-turned', out: ['1 asha\n2 meena\n3 ravi\n', '1 ann\n2 bob\n3 tom\n', '1 solo\n', '1 d\n2 c\n3 b\n4 a\n'], say: 'tom and bob both have 5, and tom came first. Your sort turned equal ones around.' },
+        { id: 'marks-alone', out: ['1 ravi\n2 asha\n3 meena\n', '1 tom\n2 ann\n3 bob\n', '1 solo\n', '1 a\n2 b\n3 c\n4 d\n'], say: 'The names stand as they came in. Sorting the marks alone does not move the names: keep each pair together.' },
       ],
     },
     {
@@ -142,6 +146,7 @@ const comprehensions: Page = {
         { id: 'old-sum', out: ['240\n90\ntotal 350\n', 'total 0\n', '90\ntotal 100\n', '91\n95\ntotal 206\n'], say: 'The total adds the old prices. Which prices did you print?' },
         { id: 'sale-first', out: ['240\ntotal 240\n', 'total 0\n', 'total 0\n', 'total 0\n'], say: '101 is gone. Do you compare with 100 before or after taking off 10?' },
         { id: 'above-only', out: ['240\ntotal 240\n', 'total 0\n', 'total 0\n', '91\n95\ntotal 186\n'], say: 'A price of exactly 100 is missing. Is 100 below 100?' },
+        { id: 'used-up', out: ['240\n90\ntotal 0\n', 'total 0\n', '90\ntotal 0\n', '91\n95\ntotal 0\n'], say: 'The prices are right, but the total is 0. A generator can be walked only once, and printing used it up.', langs: ['python'] },
       ],
     },
     {
@@ -196,11 +201,14 @@ const pipelines: Page = {
         { input: '99 2\n', output: '101\n111\n' },
         { input: '5 1\n', output: '6\n' },
         { input: '8 4\n', output: '9\n11\n22\n33\n' },
+        { input: '1000 2\n', output: '1001\n1111\n' },
       ],
       hints: ['You can’t know how far you must go. So start at `n + 1` with no end.', 'Is a number a mirror? Turn it round and compare the two.', 'Count the ones you have printed. Stop when it is `k`.'],
       slips: [
-        { id: 'n-too', out: ['11\n22\n33\n', '99\n101\n', '5\n', '8\n9\n11\n22\n'], say: 'The numbers should be above n. Yours may be n itself.' },
-        { id: 'k-tries', out: ['11\n', '101\n', '6\n', '9\n11\n'], say: 'You look at k numbers and keep the mirrors. Keep k mirrors instead.' },
+        { id: 'n-too', out: ['11\n22\n33\n', '99\n101\n', '5\n', '8\n9\n11\n22\n', '1001\n1111\n'], say: 'The numbers should be above n. Yours may be n itself.' },
+        { id: 'k-tries', out: ['11\n', '101\n', '6\n', '9\n11\n', '1001\n'], say: 'You look at k numbers and keep the mirrors. Keep k mirrors instead.' },
+        { id: 'one-too-many', out: ['11\n22\n33\n44\n', '101\n111\n121\n', '6\n7\n', '9\n11\n22\n33\n44\n', '1001\n1111\n1221\n'], say: 'One mirror number too many. Do you count before or after you print?' },
+        { id: 'ends-only', out: ['11\n22\n33\n', '101\n111\n', '6\n', '9\n11\n22\n33\n', '1001\n1011\n'], say: '1011 is not a mirror number. Its two ends match. Do you look at what lies between them?' },
       ],
     },
     {
@@ -260,6 +268,8 @@ const generators: Page = {
       slips: [
         { id: 'one-by-one', out: ['3\n10\n5\n16\n8\n4\n2\n1\n2\n1\n', '1\n1\n', '2\n1\n5\n16\n8\n4\n2\n1\n', '1\n4\n2\n1\n'], say: 'The first sequence runs to its end before the second begins. Ask them in turn.' },
         { id: 'stop-together', out: ['3\n2\n10\n1\n', '1\n1\n', '2\n5\n1\n16\n', '1\n4\n'], say: 'When one is over, everything stops. The other one should go on.' },
+        { id: 'prints-None', out: ['3\n2\n10\n1\n5\nNone\n16\nNone\n8\nNone\n4\nNone\n2\nNone\n1\nNone\n', '1\n1\n', '2\n5\n1\n16\nNone\n8\nNone\n4\nNone\n2\nNone\n1\n', '1\n4\nNone\n2\nNone\n1\n'], say: 'None stands where a sequence is already over. Print only when something came.', langs: ['python'] },
+        { id: 'no-last-one', out: ['3\n2\n10\n5\n16\n8\n4\n2\n', '', '2\n5\n16\n8\n4\n2\n', '4\n2\n'], say: 'The 1 at the end of each sequence is missing. It is handed out too, and then the sequence is over.' },
       ],
     },
     {

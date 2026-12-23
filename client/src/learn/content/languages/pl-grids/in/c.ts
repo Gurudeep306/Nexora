@@ -172,7 +172,7 @@ int main(void) {
     },
   },
   breaks: {
-    'first-grid': {
+    corner: {
       code: main(prog`
     int g[2][2] = {{0, 0}, {0, 0}};
     int row = 0, column = 1;

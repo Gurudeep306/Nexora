@@ -23,7 +23,12 @@ const cells: Page = {
         why: 'r is 2 and c is 1, so 3 × 2. It is the third row, second column.',
       },
     },
-    { t: 'breakit', id: 'first-grid', title: 'A grid with one 7', say: 'It should make 2 rows of 3 zeros, and then change one single item to 7.' },
+    {
+      t: 'only',
+      langs: ['cpp', 'java', 'python', 'js', 'go', 'rust'],
+      blocks: [{ t: 'breakit', id: 'first-grid', title: 'A grid with one 7', say: 'It should make 2 rows of 3 zeros, and then change one single item to 7.' }],
+    },
+    { t: 'only', langs: ['c'], blocks: [{ t: 'breakit', id: 'corner', title: 'The top right corner', say: 'The grid has 2 rows of 2 zeros. It should put a 7 in the top right corner, and print the grid.' }] },
     { t: 'arrange', id: 'row-sums', title: 'A total for each row', goal: 'The rows are 1, 2, 3 and 4, 5, 6. Print each row’s total: 6, then 15.' },
     {
       t: 'make',
@@ -39,6 +44,8 @@ const cells: Page = {
       slips: [
         { id: 'rows', out: ['6\n15\n', '11\n22\n33\n', '8\n'], say: 'These are the totals of the rows. Which loop belongs on the outside?' },
         { id: 'runs-on', out: ['5\n12\n21\n', '6\n66\n', '8\n'], say: 'Each total still holds the columns before it. When should it go back to 0?' },
+        { id: 'one-total', out: ['21\n', '66\n', '8\n'], say: 'One number for the whole grid. The task asks for a total of its own for each column.' },
+        { id: 'every-step', out: ['1\n5\n2\n7\n3\n9\n', '1\n3\n6\n10\n30\n60\n', '8\n'], say: 'You print while you are still adding. When is a column finished?' },
       ],
     },
     {
@@ -103,6 +110,7 @@ const memory: Page = {
       slips: [
         { id: 'breaks-early', out: ['1\n2 3 4\n5 6', '9\n8 7\n6 5\n4', '5\n6\n', '1\n2 3 4'], say: 'The first row has only one number. Position 0 passes your test already.' },
         { id: 'one-line', out: ['1 2 3 4 5 6', '9 8 7 6 5 4', '5 6', '1 2 3 4'], say: 'Everything is on one line. After which positions does a row end?' },
+        { id: 'line-first', out: ['1 2\n3 4 5\n6', '9\n8 7\n6 5\n4', '\n5\n6', '1 2 3\n4'], say: 'The first row is one short. Which comes first: the number, or the new line?' },
       ],
     },
     {
@@ -161,11 +169,16 @@ const walks: Page = {
         { input: '3 2\n1 2\n3 4\n8 8\n', output: '2 0\n' },
         { input: '2 2\n-5 -2\n-3 -4\n', output: '0 1\n' },
         { input: '1 1\n0\n', output: '0 0\n' },
+        { input: '2 2\n1 9\n9 1\n', output: '0 1\n' },
       ],
       hints: ['Remember where the best is: a row and a column, both 0 at the start.', 'Go over every place. Compare it with the item at the best row and column.', 'Use `>` and not `>=`, so that a tie keeps the first one.'],
       slips: [
-        { id: 'later-tie', out: ['0 2\n', '2 1\n', '0 1\n', '0 0\n'], say: 'In the last row, 8 and 8 are equal, and you moved on to the second. When is a new one really higher?' },
-        { id: 'from-zero', out: ['0 2\n', '2 0\n', '0 0\n', '0 0\n'], say: 'With only negative heights, nothing ever wins. What does your best start with?' },
+        { id: 'later-tie', out: ['0 2\n', '2 1\n', '0 1\n', '0 0\n', '1 0\n'], say: 'In the last row, 8 and 8 are equal, and you moved on to the second. When is a new one really higher?' },
+        { id: 'from-zero', out: ['0 2\n', '2 0\n', '0 0\n', '0 0\n', '0 1\n'], say: 'With only negative heights, nothing ever wins. What does your best start with?' },
+        { id: 'column-first', out: ['2 0\n', '0 2\n', '1 0\n', '0 0\n', '1 0\n'], say: 'The two numbers are the wrong way round. The row comes first.' },
+        { id: 'from-one', out: ['1 3\n', '3 1\n', '1 2\n', '1 1\n', '1 2\n'], say: 'Both numbers are one too large. The first row and the first column are number 0.' },
+        { id: 'height', out: ['9\n', '8\n', '-2\n', '0\n', '9\n'], say: 'That is how high it is. The task asks where it is.' },
+        { id: 'by-columns', out: ['0 2\n', '2 0\n', '0 1\n', '0 0\n', '1 0\n'], say: 'The last grid has two 9s. Row by row, the one at 0 1 comes first. In which order do you walk?' },
       ],
     },
     {

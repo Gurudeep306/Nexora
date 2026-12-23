@@ -20,13 +20,13 @@ const pack: LangPack = {
   lang: 'js',
   animations: {
     'pl-it-next': prog`
-const it = xs.values();     // @start
+const it = xs.values();  // @start
 while (true) {
-  const r = it.next();      // @next
-  if (r.done) break;        // @done
+  const r = it.next();   // @next
+  if (r.done) break;     // @done
   console.log(r.value);
 }
-// for (const x of xs) does the same
+// so does: for (const x of xs)
 `,
     'pl-it-zip': prog`
 const n = Math.min(a.length,

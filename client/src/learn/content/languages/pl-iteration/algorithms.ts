@@ -69,10 +69,10 @@ export const zip: Algorithm = {
   blurb: 'One position, two lists. The shorter one decides when it is over.',
   legend: { compare: 'the same position', new: 'the new pair', dim: 'nobody to pair with' },
   inputs: [
-    { name: 'a', label: 'names (up to 5)', type: 'string', default: 'asha ravi meena' },
+    { name: 'a', label: 'names (up to 5)', type: 'string', default: 'asha ravi tom' },
     { name: 'b', label: 'marks (up to 5)', type: 'array', default: '91 78 85 60', maxLen: 5, min: -99, max: 999 },
   ],
-  random: () => pick([{ a: 'asha ravi meena', b: '91 78 85 60' }, { a: 'tom ann bob eve', b: '5 9' }, { a: 'x y z', b: '1 2 3' }, { a: 'solo', b: '7 8 9' }]),
+  random: () => pick([{ a: 'asha ravi tom', b: '91 78 85 60' }, { a: 'tom ann bob eve', b: '5 9' }, { a: 'x y z', b: '1 2 3' }, { a: 'solo', b: '7 8 9' }]),
   code: {},
   run: (inp, lang) => {
     const a = String(inp.a ?? '').split(/[\s,]+/).filter(Boolean)
@@ -210,25 +210,26 @@ export const lazy: Algorithm = {
     if (mode !== 'lazy' && mode !== 'eager') throw new Error('Type lazy or eager.')
     const eager = mode === 'eager'
     const limit = num(inp.limit, 5, 0, 64)
-    const xs = Array.from({ length: 8 }, (_, i) => i + 1)
+    const COUNT = 7
+    const xs = Array.from({ length: COUNT }, (_, i) => i + 1)
     return trace((t) => {
-      const G = t.grid('line', [xs, xs.map(() => ''), xs.map(() => '')], { label: eager ? 'eager: station by station' : 'lazy: number by number', rowLabels: ['numbers', 'odd', 'squared'], dense: true })
+      const G = t.grid('line', [xs, xs.map(() => ''), xs.map(() => '')], { label: eager ? 'eager: station by station' : 'lazy: number by number', rowLabels: ['n', 'odd', 'n × n'], dense: true })
       let work = 0
       let seen = 0
       const rest = () => {
-        for (let c = 0; c < 8; c++) for (let r = 0; r < 3; r++) G.role(r, c, r === 0 ? (c < seen ? null : 'dim') : G.rows[r][c] === '' ? 'dim' : null)
+        for (let c = 0; c < COUNT; c++) for (let r = 0; r < 3; r++) G.role(r, c, r === 0 ? (c < seen ? null : 'dim') : G.rows[r][c] === '' ? 'dim' : null)
       }
       rest()
       // Only JavaScript has both ways in its code: the other six show the lazy line, so say that this is a what-if.
       const start = eager && lang !== 'js' ? 'What if each step made its whole list first? The code here never does: it is lazy.' : `Wanted: the first odd square above ${limit}. Count the work.`
       t.step('start', start, { work })
       if (eager) {
-        seen = 8
-        work += 8
+        seen = COUNT
+        work += COUNT
         for (const x of xs) if (x % 2) G.set(1, x - 1, x)
         rest()
         for (const x of xs) if (x % 2) G.role(1, x - 1, 'window')
-        t.step('filter', 'The filter runs over all 8 numbers and builds a new list.', { work })
+        t.step('filter', `The filter runs over all ${COUNT} numbers and builds a new list.`, { work })
         work += 4
         for (const x of xs) if (x % 2) G.set(2, x - 1, x * x)
         rest()
@@ -253,16 +254,16 @@ export const lazy: Algorithm = {
         G.role(2, x - 1, 'active')
         work++
         if (x * x > limit) {
-          const spared = eager ? 0 : 8 - x
-          t.ask({ q: `${x * x} is the answer. How many numbers were never touched?`, answer: spared ? String(spared) : 'None', wrong: [spared ? 'None' : String(8 - x || 4), spared === 4 ? '3' : '4'] })
+          const spared = eager ? 0 : COUNT - x
+          t.ask({ q: `${x * x} is the answer. How many numbers were never touched?`, answer: spared ? String(spared) : 'None', wrong: [spared ? 'None' : String(COUNT - x || 4), spared === 4 ? '3' : '4'] })
           t.print(lang === 'rust' ? `Some(${x * x})` : String(x * x))
-          const never = 8 - x
+          const never = COUNT - x
           t.step('find', eager ? `${x * x} is above ${limit}. Found, after ${work} pieces of work. Most of them were for nothing.` : `${x * x} is above ${limit}. Stop, after ${work} pieces of work.${never ? ` ${never === 1 ? 'One number was' : `${never} numbers were`} never touched.` : ''}`, { work })
           return
         }
         t.step('look', `${x * x} is not above ${limit}. ${eager ? 'Look at the next square.' : 'Only now, take the next number.'}`, { work })
       }
-      t.ask({ q: 'All 8 numbers are through. What is the answer?', answer: 'None', wrong: ['64', '49'] })
+      t.ask({ q: `All ${COUNT} numbers are through. What is the answer?`, answer: 'None', wrong: ['64', '49'] })
       rest()
       if (NOTHING[lang ?? '']) t.print(NOTHING[lang ?? ''])
       t.step('none', `None of these squares is odd and above ${limit}.${NOTHING[lang ?? ''] ? '' : ' So nothing is printed.'}`, { work })

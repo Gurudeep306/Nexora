@@ -40,6 +40,10 @@ const maps: Page = {
       slips: [
         { id: 'first-stays', out: ['78\n', '1\n', 'none\n', 'none\n'], say: 'asha came twice, and the old number is still there. The later one counts.' },
         { id: 'prints-key', out: ['ravi\n', 'asha\n', 'none\n', 'none\n'], say: 'You found the right place, but printed the key. The value was asked for.' },
+        { id: 'says-None', out: ['78\n', '3\n', 'None\n', 'None\n'], say: 'None is what get gives for a missing name. The task wants the word none.', langs: ['python'] },
+        { id: 'says-undefined', out: ['78\n', '3\n', 'undefined\n', 'undefined\n'], say: 'undefined is what get gives for a missing name. Put none in its place.', langs: ['js'] },
+        { id: 'says-null', out: ['78\n', '3\n', 'null\n', 'null\n'], say: 'null is what get gives for a missing name. Ask first whether it is there.', langs: ['java'] },
+        { id: 'says-zero', out: ['78\n', '3\n', '0\n', '0\n'], say: 'A missing name gives 0 here, and nobody complains. Ask whether the key is there.', langs: ['cpp', 'go'] },
       ],
     },
     {
@@ -113,6 +117,8 @@ const sets: Page = {
       slips: [
         { id: 'neighbours', out: ['3\n1\n3\n2\n1\n', '5\n', '1\n2\n3\n', '0\n99\n0\n'], say: 'You only compare with the number just before. What about one that came long ago?' },
         { id: 'sorted', out: ['1\n2\n3\n', '5\n', '1\n2\n3\n', '0\n99\n'], say: 'Each comes once, but sorted. Print a number at the moment you first meet it.' },
+        { id: 'only-single', out: ['2\n', '', '1\n2\n3\n', '99\n'], say: 'Only numbers that come exactly once are left. The others should be there too, once each.' },
+        { id: 'only-repeats', out: ['3\n1\n', '5\n5\n', '', '0\n'], say: 'You print a number when it comes **again**. Turn your question to the set around.' },
       ],
     },
     {
@@ -173,6 +179,7 @@ const counting: Page = {
       slips: [
         { id: 'only-looks', out: ['yes\n', 'no\n', 'yes\n', 'yes\n'], say: 'aab and abb have the same letters, but not equally often. Count them.' },
         { id: 'one-way', out: ['yes\n', 'no\n', 'no\n', 'yes\n'], say: 'In “a aa” the second word has one too many. Is a count below 0 fine?' },
+        { id: 'letters-and-length', out: ['yes\n', 'no\n', 'yes\n', 'no\n'], say: 'aab and abb are equally long and use the same letters. But how often does a come in each?' },
       ],
     },
     {
@@ -205,7 +212,7 @@ const counting: Page = {
 const orderedPage: Page = {
   id: 'ordered',
   title: 'Keys in order',
-  summary: 'A hash map has no order. What if you need it?',
+  summary: 'A hash map does not sort its keys. What if you want them from a to z?',
   blocks: [
     { t: 'viz', algo: 'pl-map-tree', caption: 'In at random, out in order. Now look at another language.' },
     { t: 'syntax', id: 'ordered', title: 'Out in order' },
@@ -232,6 +239,7 @@ const orderedPage: Page = {
         { id: 'as-they-came', out: ['the 2\ncat 1\nand 1\ndog 1\n', 'b 3\na 2\n', 'one 1\n'], say: 'The counts are right. Now bring the words into the order of the alphabet.', langs: ['java', 'python', 'js', 'go'] },
         { id: 'words-only', out: ['and\ncat\ndog\nthe\n', 'a\nb\n', 'one\n'], say: 'The words are right. How often each came is still missing.' },
         { id: 'one-short', out: ['and 0\ncat 0\ndog 0\nthe 1\n', 'a 1\nb 2\n', 'one 0\n'], say: 'Every count is one short. What is the count after a word has come once?' },
+        { id: 'as-often', out: ['and 1\ncat 1\ndog 1\nthe 2\nthe 2\n', 'a 2\na 2\nb 3\nb 3\nb 3\n', 'one 1\n'], say: 'the 2 stands there twice. You walk the words, repeats too. Walk the keys of the map instead.', langs: ['python', 'js', 'go'] },
       ],
     },
     {
@@ -288,11 +296,14 @@ const keys: Page = {
         { input: 'RL\n', output: '2\n' },
         { input: 'RULD\n', output: '4\n' },
         { input: 'LLUURRDD\n', output: '8\n' },
+        { input: 'UDUD\n', output: '2\n' },
       ],
       hints: ['Keep x and y. Each letter changes one of them by 1.', 'Put the pair (x, y) into a set after every step.', 'The start counts too: put (0, 0) in before the first move.'],
       slips: [
-        { id: 'no-start', out: ['4\n', '2\n', '4\n', '8\n'], say: 'The robot also stands somewhere before its first move. That place counts too.' },
-        { id: 'counts-moves', out: ['5\n', '3\n', '5\n', '9\n'], say: 'R then L leads back to the start. Is that a new place?' },
+        { id: 'no-start', out: ['4\n', '2\n', '4\n', '8\n', '2\n'], say: 'The robot also stands somewhere before its first move. That place counts too.' },
+        { id: 'counts-moves', out: ['5\n', '3\n', '5\n', '9\n', '5\n'], say: 'R then L leads back to the start. Is that a new place?' },
+        { id: 'moves-only', out: ['4\n', '2\n', '4\n', '8\n', '4\n'], say: 'That is the number of moves. UDUD moves four times, but between two places only.' },
+        { id: 'sum-as-key', out: ['4\n', '2\n', '3\n', '5\n', '2\n'], say: 'Different places share one key, so some are lost. Do (0, 1) and (1, 0) look different to your set?' },
       ],
     },
     {
