@@ -52,6 +52,29 @@ export function forwardSteps(net: Net, from: string, to: string, d: NetData): Ne
   return s.done(d)
 }
 
+/** A packet follows tables that are given, right or wrong: router → next hop for this destination. */
+export function traceSteps(net: Net, next: Record<string, string>, from: string, to: string, ttl: number, d: NetData): NetLesson {
+  const s = new Stage(`From ${from} to ${to}, as the tables say`, net, d.at)
+  const rows = Object.keys(next)
+  s.tabulate('fwd', `Entry for ${to} in each table`, ['Router', 'Next hop'], rows.map((r) => [r, r, next[r]]))
+  s.node(from, 'now').packets = [{ id: 'p', at: from, name: `TTL ${ttl}` }]
+  s.step('Read one line of each table', `Only the entry for ${to} matters. The packet starts at ${from} and may cross ${some(ttl, 'link')}.`)
+  const path = [from]
+  let left = ttl
+  while (path.at(-1) !== to && left > 0) {
+    const here = path.at(-1)!
+    const n = next[here]
+    left--
+    s.calm().link(here, n, 'seen').node(n, 'now').tone(here, 1, 'now')
+    const back = path.includes(n)
+    path.push(n)
+    s.packets = [{ id: 'p', at: n, via: [here], name: `TTL ${left}`, tone: back ? 'bad' : undefined }]
+    s.step(`${here} sends it to ${n}`, n === to ? `The packet has arrived: ${path.join(' → ')}.` : back ? `The packet has been at ${n} before. The table is the same, so the same thing happens again: a loop.` : `The entry of ${here} names ${n}. Whether ${n} knows a good way is not ${here}'s business.`)
+  }
+  if (path.at(-1) !== to) s.calm().step('The hop count is used up', `After ${some(ttl, 'link')} the packet is thrown away. Without a limit it would circle for ever.`, 'dropped')
+  return s.done(d)
+}
+
 export function idleSteps(net: Net, d: NetData): NetLesson {
   const s = new Stage('Which links carry nothing?', net, d.at)
   const idle = unusedLinks(net)
@@ -122,8 +145,10 @@ export function copiesSteps(net: Net, from: string, d: NetData): NetLesson {
 
 export function mapSteps(net: Net, d: NetData): NetLesson {
   const s = new Stage('Everyone draws the same map', net, d.at)
-  const n = net.nodes
-  const floods = Object.fromEntries(n.map((r) => [r, flood(net, r, { once: true })]))
+  // Only routers write link state packets; the server's network stands in the packet of R2.
+  const n = net.nodes.filter((x) => x !== 'Web')
+  const routers: Net = { nodes: n, links: net.links.filter(([a, b]) => n.includes(a) && n.includes(b)) }
+  const floods = Object.fromEntries(n.map((r) => [r, flood(routers, r, { once: true })]))
   const knows = (r: string, of: string, k: number) => r === of || (k > 0 && floods[of][Math.min(k, floods[of].length) - 1].have.includes(r))
   s.tabulate('lsp', 'Whose links each router knows', ['', ...n], n.map((r) => [r, r, ...n.map((of) => (r === of ? '✓' : ''))]))
   const first = n[0]

@@ -79,3 +79,21 @@ class Net:
                 have.add(b)
             out.append(len(sent))
         return out
+
+    def hop(self, a, t):
+        """Next hops of a towards t that lie on a cheapest way."""
+        d = self.dist()
+        return {n for n in self.adj(a) if self.c(a, n) + d[n, t] == d[a, t] < INF}
+
+
+def walk(table, start, to, links):
+    """The routers a packet meets when it follows next hops for at most so many links."""
+    path = [start]
+    while path[-1] != to and len(path) <= links:
+        path.append(table[path[-1]])
+    return path
+
+
+def practice(qid):
+    """One of our own questions, by the end of its id ("04-q02")."""
+    return next(q for q in json.loads((ROOT / "content/gate-notes/cn/08-routing/practice.json").read_text()) if q["id"] == "nx-cn-08-" + qid)

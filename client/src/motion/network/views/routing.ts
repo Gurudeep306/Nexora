@@ -1,6 +1,6 @@
 /* The figures of chapter 8, Routing (docs/ui/network-figures.md). The work is in ../routing/, the rules in ../rules/routing.ts. */
 import { view, type Views } from '../../compiler/view.ts'
-import { copiesSteps, dijkstraSteps, floodSteps, forwardSteps, idleSteps, mapSteps, pathSteps, raceSteps } from '../routing/paths.ts'
+import { copiesSteps, dijkstraSteps, floodSteps, forwardSteps, idleSteps, mapSteps, pathSteps, raceSteps, traceSteps } from '../routing/paths.ts'
 import { netControls, netOf, type NetData } from '../routing/stage.ts'
 import { changeSteps, equationSteps, firstSteps, INSIDE, insideSteps, lossSteps, roundSteps, updateSteps, type UpdateData } from '../routing/vectors.ts'
 import type { Horizon } from '../rules/routing.ts'
@@ -9,6 +9,7 @@ type Broken = NetData & { lost: [string, string]; /** Fix the rule in place of t
 
 export const views: Views = {
   forward: view<NetData>({ controls: netControls, make: (d, i) => { const { net, from, to } = netOf(d, i.net); return forwardSteps(net, from, to, d) } }),
+  trace: view<NetData & { next: Record<string, string>; ttl: number }>({ make: (d) => { const { net, from, to } = netOf(d, undefined); return traceSteps(net, d.next, from, to, d.ttl, d) } }),
   dijkstra: view<NetData>({ controls: netControls, make: (d, i) => { const { net, from } = netOf(d, i.net); return dijkstraSteps(net, from, d) } }),
   idle: view<NetData>({ controls: netControls, make: (d, i) => { const { net } = netOf(d, i.net); if (net.links.length > 12) throw new Error('Use at most 12 links.'); return idleSteps(net, d) } }),
   flood: view<NetData>({

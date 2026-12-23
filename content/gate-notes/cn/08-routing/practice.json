@@ -1,0 +1,201 @@
+[
+ {
+  "id": "nx-cn-08-01-q01",
+  "type": "MSQ",
+  "marks": 1,
+  "text": "Which of these does a router do as part of **forwarding** a packet?",
+  "options": [
+   {
+    "l": "A",
+    "t": "Look up the destination address in its table"
+   },
+   {
+    "l": "B",
+    "t": "Send its distance vector to a neighbour"
+   },
+   {
+    "l": "C",
+    "t": "Write a new next hop after a cheaper way was found"
+   },
+   {
+    "l": "D",
+    "t": "Lower the TTL by one"
+   }
+  ],
+  "answer": [
+   "A",
+   "D"
+  ],
+  "solution": [
+   "Forwarding is work for the packet in hand: look up its destination, lower its TTL, move it to a link.",
+   "Sending vectors and running a shortest path algorithm change the table for all later packets. That is routing."
+  ],
+  "concept": "Forwarding reads the table, routing writes it.",
+  "common_wrong": [
+   {
+    "answer": "C",
+    "why": "The new entry is used by later packets; the packet in hand did not need it."
+   }
+  ],
+  "blocks": [
+   "fig-forward",
+   "trick-one-packet"
+  ],
+  "source": "nexora"
+ },
+ {
+  "id": "nx-cn-08-01-q02",
+  "type": "MCQ",
+  "marks": 1,
+  "text": "What must every router have to forward packets to a distant network?",
+  "options": [
+   {
+    "l": "A",
+    "t": "A running routing protocol"
+   },
+   {
+    "l": "B",
+    "t": "A matching entry in its forwarding table"
+   },
+   {
+    "l": "C",
+    "t": "A map of the whole network"
+   },
+   {
+    "l": "D",
+    "t": "The list of all routers on the way"
+   }
+  ],
+  "answer": "B",
+  "solution": [
+   "The lookup needs an entry that matches the destination.",
+   "The entry may be typed by hand, so no protocol is needed, and it names only the next hop, so neither the map nor the whole way is needed."
+  ],
+  "concept": "A router needs a table, not a routing protocol.",
+  "common_wrong": [
+   {
+    "answer": "A",
+    "why": "Static entries are enough."
+   },
+   {
+    "answer": "C",
+    "why": "A map helps to work out a table; forwarding does not use it."
+   }
+  ],
+  "blocks": [
+   "ex-who"
+  ],
+  "source": "nexora"
+ },
+ {
+  "id": "nx-cn-08-01-q03",
+  "type": "MSQ",
+  "marks": 2,
+  "text": "For destination Z the next hops are: P → Q, Q → R, R → Z, S → T, T → S, U → P. From which routers does a packet for Z arrive?",
+  "options": [
+   {
+    "l": "A",
+    "t": "P"
+   },
+   {
+    "l": "B",
+    "t": "U"
+   },
+   {
+    "l": "C",
+    "t": "S"
+   },
+   {
+    "l": "D",
+    "t": "T"
+   }
+  ],
+  "answer": [
+   "A",
+   "B"
+  ],
+  "solution": [
+   "Follow the arrows: P → Q → R → Z arrives, and U → P joins that chain.",
+   "S and T point at each other. A packet at either of them circles until its TTL is 0."
+  ],
+  "concept": "A chain that reaches the destination delivers; a ring does not.",
+  "common_wrong": [
+   {
+    "answer": "C",
+    "why": "S sends to T, and T sends back to S."
+   }
+  ],
+  "blocks": [
+   "fig-trace",
+   "trick-arrows"
+  ],
+  "source": "nexora"
+ },
+ {
+  "id": "nx-cn-08-01-q04",
+  "type": "NAT",
+  "marks": 2,
+  "text": "For destination D the next hops are A → B, B → C, C → A. A sends a packet that may cross exactly 8 links before it is thrown away. How many times does it arrive at B?",
+  "answer": 3,
+  "solution": [
+   "The packet visits B, C, A, B, C, A, B, C.",
+   "B stands at places 1, 4 and 7 of these eight arrivals."
+  ],
+  "concept": "A loop repeats with the length of the ring.",
+  "common_wrong": [
+   {
+    "answer": 2,
+    "why": "8 divided by 3 is 2 full rounds, but the third round has begun and passes B first."
+   }
+  ],
+  "blocks": [
+   "ex-trace-loop"
+  ],
+  "source": "nexora"
+ },
+ {
+  "id": "nx-cn-08-01-q05",
+  "type": "MCQ",
+  "marks": 2,
+  "text": "All links A–B, B–C, C–D and A–D work. For destination D the tables say A → B, B → C, C → B. Exactly one entry may be changed. Which change lets packets from A, B **and** C arrive?",
+  "options": [
+   {
+    "l": "A",
+    "t": "A → D"
+   },
+   {
+    "l": "B",
+    "t": "B → A"
+   },
+   {
+    "l": "C",
+    "t": "C → D"
+   },
+   {
+    "l": "D",
+    "t": "None: two entries must change"
+   }
+  ],
+  "answer": "C",
+  "solution": [
+   "B and C point at each other, so one of these two entries must change, and the other must then lead to D.",
+   "With C → D the chain is A → B → C → D, and all three arrive.",
+   "B → A gives A → B → A, a new ring. A → D helps only A."
+  ],
+  "concept": "To break a ring, one of its routers must point out of it, towards the destination.",
+  "common_wrong": [
+   {
+    "answer": "A",
+    "why": "Packets from B and C still circle."
+   },
+   {
+    "answer": "B",
+    "why": "Now A and B form the ring."
+   }
+  ],
+  "blocks": [
+   "trick-arrows"
+  ],
+  "source": "nexora"
+ }
+]
