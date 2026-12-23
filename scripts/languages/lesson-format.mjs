@@ -230,7 +230,8 @@ export function checkStop({ T, topic, second, covered, packs, solutions, slips, 
           const typed = v.replace(/[.*+?^${}()|[\]\\]/g, '\\$&')
           // A number counts only where the input's own name gets it: a 0 elsewhere may be a real 0.
           const fixed = f.type === 'number' ? new RegExp(`\\b${f.name}\\b[^\\n=]*(?<![<>!=])=\\s*${typed}\\b`) : new RegExp(typed)
-          if (fixed.test(code)) owes(where, `the code says ${v}, whatever the reader types: write {=${f.name}}`)
+          // Text that is filled in somewhere may also stand as a name of its own (look up `total`, in code that has a total).
+          if (fixed.test(code) && !(f.type === 'text' && code.includes(`{=${f.name}}`))) owes(where, `the code says ${v}, whatever the reader types: write {=${f.name}}`)
         }
       try {
         const frames = a.run(defaultsOf(a), l, filled(w, defaultsOf(a)))

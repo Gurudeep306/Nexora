@@ -7,6 +7,7 @@
 */
 import { useCallback, useEffect, useState, type RefObject } from 'react'
 import { announce } from '@/lib/announce'
+import { isTyping } from '@/components/shell/keys/keymap'
 
 const KEY = 'nx.reader.focus'
 const read = () => {
@@ -33,8 +34,7 @@ export function useFocusMode(prose: RefObject<HTMLElement | null>, key: string) 
   useEffect(() => {
     const onKey = (e: KeyboardEvent) => {
       if (e.metaKey || e.ctrlKey || e.altKey || e.defaultPrevented) return
-      const t = e.target as HTMLElement | null
-      if (t && (/^(INPUT|TEXTAREA|SELECT)$/.test(t.tagName) || t.isContentEditable || t.closest('.cm-editor'))) return
+      if (isTyping(e.target)) return
       if (e.key === 'f') {
         e.preventDefault()
         set(!on)

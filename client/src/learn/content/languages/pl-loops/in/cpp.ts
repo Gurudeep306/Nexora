@@ -21,11 +21,11 @@ std::cout << "go!\n";         // @after
 int count = 0;                // @start
 do {
     count++;                  // @body
-    n = n / 10;               // @step
+    n /= 10;               // @step
 } while (n > 0);              // @test
 std::cout << count << "\n";   // @after
 `,
-      words: { before: 'int count = 0;', body: 'count++;', step: 'n = n / 10;', test: 'n > 0', after: 'cout << count;' },
+      words: { before: 'int count = 0;', body: 'count++;', step: 'n /= 10;', test: 'n > 0', after: 'cout << count;' },
     },
     'pl-loop-for': {
       code: prog`
@@ -204,7 +204,7 @@ int main() {
     int digits = 0;
     while (n > 0) {
         digits++;
-        n = n / 10;
+        n /= 10;
     }
     std::cout << "digits: " << digits << "\n";
 }
@@ -221,7 +221,7 @@ int main() {
     int digits = 0;
     do {
         digits++;
-        n = n / 10;
+        n /= 10;
     } while (n > 0);
     std::cout << "digits: " << digits << "\n";
 }
@@ -344,7 +344,8 @@ int main() {
     std::cout << "go!\n";
 }
 `,
-      line: [5, 6],
+      line: 6,
+      missing: true,
       kind: 'forever',
       shows: '3\n3\n3\n3\n3\n3\n3\n3\n',
       why: 'n is 3 for ever, so the test is always true. Something in the body has to change n.',

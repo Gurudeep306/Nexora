@@ -109,7 +109,7 @@ function draw(rects: DOMRect[], shape: Shape, speed = 1, delay = 0): void {
 /** The lines of an element's own words (not its buttons or marks), one box per line. */
 function textLines(el: Element): DOMRect[] {
   const walker = document.createTreeWalker(el, NodeFilter.SHOW_TEXT, {
-    acceptNode: (n) => (n.parentElement?.closest('button, [aria-hidden="true"], .sr-only') || !n.textContent?.trim() ? NodeFilter.FILTER_REJECT : NodeFilter.FILTER_ACCEPT),
+    acceptNode: (n) => (n.parentElement?.closest('button:not(.plb-word), [aria-hidden="true"], .sr-only') || !n.textContent?.trim() ? NodeFilter.FILTER_REJECT : NodeFilter.FILTER_ACCEPT),
   })
   const lines: DOMRect[] = []
   for (let n = walker.nextNode(); n; n = walker.nextNode()) {

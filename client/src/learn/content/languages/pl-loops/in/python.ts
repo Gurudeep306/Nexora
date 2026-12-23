@@ -20,12 +20,12 @@ print("go!")     # @after
 count = 0            # @start
 while True:
     count += 1       # @body
-    n = n // 10      # @step
+    n //= 10      # @step
     if not n > 0:    # @test
         break
 print(count)         # @after
 `,
-      words: { before: 'count = 0', body: 'count += 1', step: 'n = n // 10', test: 'n > 0', after: 'print(count)' },
+      words: { before: 'count = 0', body: 'count += 1', step: 'n //= 10', test: 'n > 0', after: 'print(count)' },
     },
     'pl-loop-for': {
       code: prog`
@@ -190,7 +190,7 @@ n = int(input())
 digits = 0
 while n > 0:
     digits += 1
-    n = n // 10
+    n //= 10
 print("digits:", digits)
 `,
       out: 'digits: 4\n',
@@ -201,7 +201,7 @@ n = int(input())
 digits = 0
 while True:
     digits += 1
-    n = n // 10
+    n //= 10
     if n == 0:
         break
 print("digits:", digits)
@@ -291,7 +291,8 @@ while n > 0:
     print(n)
 print("go!")
 `,
-      line: [2, 3],
+      line: 3,
+      missing: true,
       kind: 'forever',
       shows: '3\n3\n3\n3\n3\n3\n3\n3\n',
       why: 'n is 3 for ever, so the test is always true. Something in the body has to change n.',
