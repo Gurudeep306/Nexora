@@ -6,9 +6,9 @@ const pack: LangPack = {
   lang: 'rust',
   animations: {
     'pl-io-streams': prog`
-let mut name = String::new();   // @start
-stdin().read_line(&mut name)   // @read
-  .unwrap();   // @read
+let mut name = String::new();
+stdin().read_line(&mut name)   // @start,read
+  .unwrap();   // @start,read
 let name = name.trim_end();   // @read
 println!("Hello, {}!", name);   // @write
 `,

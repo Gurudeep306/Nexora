@@ -714,3 +714,8 @@ path.nm-zone-line { fill: none; }
 @media (hover: none) {
   :root[data-ui='ink'] .nr-figure .vzi[data-compact] .nm { --fig-paper: var(--color-bg-surface); }
 }
+/* Room.tsx: the tallest step, unseen, in the same place as the one on screen */
+:root[data-ui='ink'] .nm-room { display: grid; grid-template-columns: minmax(0, 1fr); align-items: start; justify-items: center; width: 100%; min-width: 0; }
+:root[data-ui='ink'] .nm-room > * { grid-area: 1 / 1; min-width: 0; max-width: 100%; }
+:root[data-ui='ink'] .nm-room > .nm-room-most { display: grid; grid-template-columns: minmax(0, 1fr); justify-items: center; width: 100%; visibility: hidden; pointer-events: none; }
+@media print { :root[data-ui='ink'] .nm-room > .nm-room-most { display: none; } }

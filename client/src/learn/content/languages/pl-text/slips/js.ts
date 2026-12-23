@@ -1,5 +1,7 @@
 import type { PackSlips } from '../../pack'
 import { BT, prog } from '../../prog'
+import { swap } from '../../swap'
+import solutions from '../solutions/js'
 
 const slips: PackSlips = {
   twice: {
@@ -58,6 +60,8 @@ const name = require("fs").readFileSync(0, "utf8").trim();
 
 console.log(${BT}"C:${'$'}{name}"${BT});
 `,
+    slash: swap(solutions.quoted, ['C:\\\\', 'C:/']),
+    two: swap(solutions.quoted, ['C:\\\\', 'C:\\\\\\\\']),
   },
   report: {
     glued: prog`

@@ -893,11 +893,23 @@ export class TCalls {
   /** Change one cell of an object (by place, or by name). */
   put(id: string, k: number | string, v: Scalar, role: Role = 'write') {
     const c = this.cellOf(id, k)
-    if (c) Object.assign(c, { v, role })
+    if (c) Object.assign(c, { v, ref: undefined, role })
     return this
   }
   append(id: string, v: Scalar, role: Role = 'write') {
     this.s.objects.find((x) => x.id === id)?.cells.push({ id: nextId(), v, role })
+    return this
+  }
+  /** Make a cell of one object point at another object (a pointer kept in memory). */
+  aim(id: string, k: number | string, to: string | undefined, role: Role | null = 'write') {
+    const c = this.cellOf(id, k)
+    if (c) Object.assign(c, { v: null, ref: to, role: role ?? undefined })
+    return this
+  }
+  /** Draw an object in the second column: other objects point at it. */
+  far(id: string) {
+    const o = this.s.objects.find((x) => x.id === id)
+    if (o) o.far = true
     return this
   }
   /** Take an object away (freed, or nothing refers to it any more). */

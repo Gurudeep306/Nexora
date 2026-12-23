@@ -1,5 +1,7 @@
 import type { PackSlips } from '../../pack'
 import { prog } from '../../prog'
+import { swap } from '../../swap'
+import solutions from '../solutions/js'
 
 const slips: PackSlips = {
   chain: {
@@ -15,6 +17,7 @@ const n = Number(require("fs").readFileSync(0, "utf8"));
 
 console.log(3 * n);
 `,
+    cube: swap(solutions.chain, ['String(3n ** BigInt(n))', 'n ** 3']),
   },
   hours: {
     swapped: prog`
@@ -29,6 +32,7 @@ const minutes = Number(require("fs").readFileSync(0, "utf8"));
 
 console.log(Math.trunc(minutes / 60), minutes);
 `,
+    'slash-js': swap(solutions.hours, ['Math.trunc(minutes / 60)', 'minutes / 60']),
   },
   average: {
     part: prog`
@@ -43,6 +47,8 @@ const [a, b, c] = require("fs").readFileSync(0, "utf8").split(" ").map(Number);
 
 console.log(((a + b + c) / 3).toFixed(2));
 `,
+    digits: swap(solutions.average, ['((a + b + c) / 3).toFixed(1)', '(a + b + c) / 3']),
+    whole: swap(solutions.average, ['toFixed(1)', 'toFixed(0)']),
   },
   'two-orders': {
     books: prog`
@@ -71,6 +77,7 @@ const [right, total] = require("fs").readFileSync(0, "utf8").split(" ").map(Numb
 
 console.log(Math.trunc(total * 100 / right));
 `,
+    'decimal-js': swap(solutions.percent, ['Math.trunc(right * 100 / total)', 'right * 100 / total']),
   },
 }
 export default slips

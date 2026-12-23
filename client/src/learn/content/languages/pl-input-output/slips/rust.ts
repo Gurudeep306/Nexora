@@ -1,5 +1,7 @@
 import type { PackSlips } from '../../pack'
 import { prog } from '../../prog'
+import { swap } from '../../swap'
+import solutions from '../solutions/rust'
 
 const slips: PackSlips = {
   welcome: {
@@ -18,6 +20,7 @@ fn main() {
     println!("Welcome to city!");
 }
 `,
+    loose: swap(solutions.welcome, ['{}!', '{} !']),
   },
   surname: {
     order: prog`
@@ -42,6 +45,7 @@ fn main() {
     println!("{} , {}", last, first);
 }
 `,
+    tight: swap(solutions.surname, ['{}, {}', '{},{}']),
   },
   area: {
     sum: prog`
@@ -122,6 +126,7 @@ fn main() {
     writeln!(out, "{}", (a + b + c) / 3).unwrap();
 }
 `,
+    small: swap(solutions.three, ['a + b + c', '(a + b + c) as i32']),
   },
 }
 export default slips

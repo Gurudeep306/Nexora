@@ -1,5 +1,7 @@
 import type { PackSlips } from '../../pack'
 import { prog } from '../../prog'
+import { swap } from '../../swap'
+import solutions from '../solutions/python'
 
 const slips: PackSlips = {
   chain: {
@@ -15,6 +17,7 @@ n = int(input())
 
 print(3 * n)
 `,
+    cube: swap(solutions.chain, ['3 ** n', 'n ** 3']),
   },
   hours: {
     swapped: prog`
@@ -29,6 +32,7 @@ minutes = int(input())
 
 print(minutes // 60, minutes)
 `,
+    slash: swap(solutions.hours, ['minutes // 60', 'minutes / 60']),
   },
   average: {
     part: prog`
@@ -43,6 +47,9 @@ a, b, c = map(float, input().split())
 
 print(f"{(a + b + c) / 3:.2f}")
 `,
+    digits: swap(solutions.average, ['f"{(a + b + c) / 3:.1f}"', '(a + b + c) / 3']),
+    whole: swap(solutions.average, [':.1f', ':.0f']),
+    cut: swap(solutions.average, ['/ 3', '// 3']),
   },
   'two-orders': {
     books: prog`
@@ -71,6 +78,8 @@ right, total = map(int, input().split())
 
 print(total * 100 // right)
 `,
+    decimal: swap(solutions.percent, ['right * 100 // total', 'right * 100 / total']),
+    late: swap(solutions.percent, ['right * 100 // total', 'right / total * 100']),
   },
 }
 export default slips

@@ -1,5 +1,7 @@
 import type { PackSlips } from '../../pack'
 import { prog } from '../../prog'
+import { swap } from '../../swap'
+import solutions from '../solutions/cpp'
 
 const slips: PackSlips = {
   welcome: {
@@ -23,6 +25,7 @@ int main() {
     std::cout << "Welcome to city!\n";
 }
 `,
+    loose: swap(solutions.welcome, ['"!\\n"', '" !\\n"']),
   },
   surname: {
     order: prog`
@@ -49,6 +52,7 @@ int main() {
     std::cout << last << " , " << first << "\n";
 }
 `,
+    tight: swap(solutions.surname, ['", "', '","']),
   },
   area: {
     sum: prog`
@@ -123,6 +127,7 @@ int main() {
     std::cout << (a + b + c) / 3 << "\n";
 }
 `,
+    small: swap(solutions.three, ['    std::cout << a + b + c', '    int sum = static_cast<int>(a + b + c);\n    std::cout << sum']),
   },
 }
 export default slips

@@ -1,5 +1,7 @@
 import type { PackSlips } from '../../pack'
 import { prog } from '../../prog'
+import { swap } from '../../swap'
+import solutions from '../solutions/go'
 
 const slips: PackSlips = {
   century: {
@@ -100,6 +102,8 @@ func main() {
 	fmt.Printf("%.2f\n", (a+b+c)/3)
 }
 `,
+    digits: swap(solutions.average, ['fmt.Printf("%.1f\\n", (a+b+c)/3)', 'fmt.Println((a + b + c) / 3)']),
+    whole: swap(solutions.average, ['%.1f', '%.0f']),
   },
   'two-orders': {
     books: prog`

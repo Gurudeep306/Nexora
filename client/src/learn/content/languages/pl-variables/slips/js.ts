@@ -1,5 +1,7 @@
 import type { PackSlips } from '../../pack'
 import { prog } from '../../prog'
+import { swap } from '../../swap'
+import solutions from '../solutions/js'
 
 const slips: PackSlips = {
   apples: {
@@ -27,6 +29,7 @@ console.log(apples);
 apples + 5;
 console.log(apples);
 `,
+    'one-line': swap(solutions.apples, ['console.log(apples);\napples = ', 'apples = ']),
   },
   rotate: {
     lost: prog`
@@ -48,6 +51,7 @@ b = a;
 a = temp;
 console.log(a, b, c);
 `,
+    ends: swap(solutions.rotate, ['a = b;\nb = c;\n', 'a = c;\n']),
   },
   'half-rupee': {
     half: prog`
