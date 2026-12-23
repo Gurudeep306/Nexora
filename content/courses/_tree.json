@@ -542,16 +542,20 @@
     1452,
     535
    ],
-   "lessons": 30,
-   "written": 7,
+   "lessons": 39,
+   "written": 9,
    "size": {
-    "w": 1896,
+    "w": 2444,
     "h": 130
    },
    "links": [
     [
+     "advanced",
+     "interview"
+    ],
+    [
      "foundations",
-     "searching-sorting"
+     "techniques"
     ],
     [
      "graphs",
@@ -566,7 +570,11 @@
      "advanced"
     ],
     [
-     "searching-sorting",
+     "start",
+     "foundations"
+    ],
+    [
+     "techniques",
      "linear"
     ],
     [
@@ -576,10 +584,32 @@
    ],
    "chapters": [
     {
+     "id": "start",
+     "title": "Start here",
+     "written": true,
+     "lessons": [
+      {
+       "id": "start",
+       "title": "Start here",
+       "href": "/courses/dsa/start"
+      }
+     ],
+     "at": [
+      126,
+      65
+     ]
+    },
+    {
      "id": "foundations",
      "title": "Foundations",
      "written": true,
      "lessons": [
+      {
+       "id": "complexity",
+       "title": "Complexity & Big-O",
+       "href": "/courses/dsa/complexity",
+       "pages": 23
+      },
       {
        "id": "arrays",
        "title": "Arrays",
@@ -587,10 +617,9 @@
        "pages": 24
       },
       {
-       "id": "complexity",
-       "title": "Complexity & Big-O",
-       "href": "/courses/dsa/complexity",
-       "pages": 23
+       "id": "strings",
+       "title": "Strings",
+       "href": "/courses/dsa/strings"
       },
       {
        "id": "math",
@@ -607,27 +636,37 @@
        "id": "bits",
        "title": "Bit manipulation",
        "href": "/courses/dsa/bits"
-      },
-      {
-       "id": "strings",
-       "title": "Strings",
-       "href": "/courses/dsa/strings"
       }
      ],
      "at": [
-      126,
+      400,
       65
      ]
     },
     {
-     "id": "searching-sorting",
-     "title": "Searching & sorting",
+     "id": "techniques",
+     "title": "Core techniques",
      "written": true,
      "lessons": [
       {
-       "id": "binary-search",
-       "title": "Binary search",
-       "href": "/courses/dsa/binary-search"
+       "id": "hashing",
+       "title": "Hashing",
+       "href": "/courses/dsa/hashing"
+      },
+      {
+       "id": "prefix-sums",
+       "title": "Prefix sums",
+       "href": "/courses/dsa/prefix-sums"
+      },
+      {
+       "id": "two-pointers",
+       "title": "Two pointers",
+       "href": "/courses/dsa/two-pointers"
+      },
+      {
+       "id": "sliding-window",
+       "title": "Sliding window",
+       "href": "/courses/dsa/sliding-window"
       },
       {
        "id": "sorting-basic",
@@ -640,13 +679,18 @@
        "href": "/courses/dsa/sorting-advanced"
       },
       {
-       "id": "hashing",
-       "title": "Hashing",
-       "href": "/courses/dsa/hashing"
+       "id": "binary-search",
+       "title": "Binary search",
+       "href": "/courses/dsa/binary-search"
+      },
+      {
+       "id": "intervals",
+       "title": "Intervals & sweep line",
+       "href": "/courses/dsa/intervals"
       }
      ],
      "at": [
-      400,
+      674,
       65
      ]
     },
@@ -670,16 +714,21 @@
        "id": "queues",
        "title": "Queues & deques",
        "href": "/courses/dsa/queues"
+      },
+      {
+       "id": "design",
+       "title": "Design problems",
+       "href": "/courses/dsa/design"
       }
      ],
      "at": [
-      674,
+      948,
       65
      ]
     },
     {
      "id": "trees",
-     "title": "Trees & heaps",
+     "title": "Trees",
      "written": true,
      "lessons": [
       {
@@ -709,7 +758,7 @@
       }
      ],
      "at": [
-      948,
+      1222,
       65
      ]
     },
@@ -724,6 +773,11 @@
        "href": "/courses/dsa/graph-basics"
       },
       {
+       "id": "topo",
+       "title": "Topological sort",
+       "href": "/courses/dsa/topo"
+      },
+      {
        "id": "shortest-paths",
        "title": "Shortest paths",
        "href": "/courses/dsa/shortest-paths"
@@ -734,18 +788,13 @@
        "href": "/courses/dsa/mst-dsu"
       },
       {
-       "id": "topo",
-       "title": "Topological sort",
-       "href": "/courses/dsa/topo"
-      },
-      {
        "id": "advanced-graphs",
        "title": "Advanced graphs",
        "href": "/courses/dsa/advanced-graphs"
       }
      ],
      "at": [
-      1222,
+      1496,
       65
      ]
     },
@@ -781,13 +830,13 @@
       }
      ],
      "at": [
-      1496,
+      1770,
       65
      ]
     },
     {
      "id": "advanced",
-     "title": "Advanced & interviews",
+     "title": "Advanced",
      "written": true,
      "lessons": [
       {
@@ -796,13 +845,39 @@
        "href": "/courses/dsa/string-algorithms"
       },
       {
-       "id": "interview",
-       "title": "Interview playbook",
-       "href": "/courses/dsa/interview"
+       "id": "advanced-ds",
+       "title": "Advanced data structures",
+       "href": "/courses/dsa/advanced-ds"
+      },
+      {
+       "id": "geometry",
+       "title": "Geometry",
+       "href": "/courses/dsa/geometry"
       }
      ],
      "at": [
-      1770,
+      2044,
+      65
+     ]
+    },
+    {
+     "id": "interview",
+     "title": "Interview ready",
+     "written": true,
+     "lessons": [
+      {
+       "id": "interview",
+       "title": "Interview playbook",
+       "href": "/courses/dsa/interview"
+      },
+      {
+       "id": "companies",
+       "title": "Company rounds",
+       "href": "/courses/dsa/companies"
+      }
+     ],
+     "at": [
+      2318,
       65
      ]
     }

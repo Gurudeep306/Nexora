@@ -1,4 +1,4 @@
-import { useMemo, useState } from 'react'
+import { useMemo, useState, type ReactNode } from 'react'
 import { Play, Shuffle } from 'lucide-react'
 import { cn } from '@/lib/utils'
 import { parsed } from './code'
@@ -64,10 +64,13 @@ export function VizPlayer({
   className,
   initial,
   syncTo,
+  ask,
 }: {
   algo: Algorithm
   className?: string
   initial?: Record<string, string>
+  /** Pause and predict: stop on the nth frame with this step id (1-based) and show a question. */
+  ask?: { at: string; nth?: number; render: (resume: () => void) => ReactNode }[]
   /** Scroll-sync: a position 0–1 through the steps, set by the text beside the figure (null: off). */
   syncTo?: number | null
 }) {
@@ -87,6 +90,17 @@ export function VizPlayer({
     }
   }, [algo, applied])
 
+  // Each question's frame: the nth time the run reaches its step (skipped when this input never does).
+  const stops = useMemo(() => {
+    const out: { frame: number; render: (resume: () => void) => ReactNode }[] = []
+    for (const a of ask ?? []) {
+      let seen = 0
+      const i = frames.findIndex((f) => f.step === a.at && ++seen === (a.nth ?? 1))
+      if (i >= 0 && !out.some((o) => o.frame === i)) out.push({ frame: i, render: a.render })
+    }
+    return out
+  }, [ask, frames])
+
   const setLang = (l: Lang) => {
     setLangState(l)
     try {
@@ -105,8 +119,11 @@ export function VizPlayer({
         setApplied({ ...draft })
       }}
     >
-      {algo.inputs.map((f) => (
-        <label key={f.name} className={cn('flex min-w-0 flex-col gap-1', f.type === 'array' && 'flex-1 basis-48')}>
+      {algo.inputs.map((f) => {
+        // Lists and text get the room they need; a single number stays a small box.
+        const wide = f.type === 'array' || f.type === 'string'
+        return (
+        <label key={f.name} className={cn('flex min-w-0 flex-col gap-1', wide && 'flex-1 basis-48')}>
           <span className="vzi-field-label">{f.label}</span>
           <input
             value={draft[f.name] ?? ''}
@@ -114,10 +131,11 @@ export function VizPlayer({
             title={f.hint}
             spellCheck={false}
             inputMode={f.type === 'string' ? 'text' : 'numeric'}
-            className={cn('vzi-input', f.type === 'array' ? 'w-full' : 'w-20')}
+            className={cn('vzi-input', wide ? 'w-full' : 'w-20')}
           />
         </label>
-      ))}
+        )
+      })}
       <div className="flex gap-2">
         {/* Ink: Run is a secondary button; the lesson keeps its one primary (03-learn §G2). */}
         <button type="submit" className="vzi-btn">
@@ -171,6 +189,7 @@ export function VizPlayer({
       resetKey={applied}
       syncTo={syncTo}
       className={className}
+      ask={stops.length ? stops : undefined}
       after={frames.length ? <MirrorRun sceneId={algo.id} title={algo.title} inputs={parsedInputs} frames={frames} /> : undefined}
       onWhatIf={(input: WhatIf) => {
         const r = whatIfInputs(algo.inputs, applied, input)
