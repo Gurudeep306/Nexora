@@ -4186,6 +4186,7 @@
         "number": 7,
         "matchesKey": true
       },
+      "shortcut": "Look at the largest degree first: s is joined to all 7 vertices, so **Δ = 7**. The other degrees are 4 and 5, far below, so the edges of $K_{3,4}$ fit into the same colours: 7.\n\n- **Works when:** one hub has by far the largest degree. A trial colouring confirms Δ.\n- **Fails when:** all degrees are large and n is odd. Count then: more than Δ · ⌊n/2⌋ edges need Δ + 1.",
       "pitfalls": [
         "Vizing only bounds the answer by 7 or 8; a construction is needed to rule out 8."
       ],

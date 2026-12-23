@@ -12,7 +12,7 @@ status: published
 needs_review: false
 sources:
   - "Nexora's own text, examples and figures. Every graph is written once in _checks/dm/_figs14.py, and every number is worked out by _checks/dm/ch14_lessons.py."
-  - "PYQs: src/gate/questions.json (dm/graphs); every key derived again in _checks/dm/ch14_pyqs.py."
+  - "PYQs: src/gate/questions.json (dm/graphs); every key derived again in _checks/dm/_pyqs14.py."
   - "Facts checked against West, Introduction to Graph Theory, chapters 3, 5 and 7, and Rosen, Discrete Mathematics and Its Applications, chapter 10."
 updated: "2026-12-23"
 ---
@@ -55,10 +55,10 @@ Cover **6**, matching **3 to 6**.
 ::::
 
 :::trick{#trick-out-in title="Out means: all neighbours in" depth="quick"}
-Leave a vertex out of the cover, and **all its neighbours must go in**. Try a vertex with many neighbours both ways.
+A vertex stays out of the cover? Then **all its neighbours go in**. Try a busy vertex both ways.
 
 - **Works when:** you look for a smallest cover, or want to show that a vertex is always in it.
-- **Fails when:** you turn it round. A vertex that is in does not push its neighbours out: a triangle needs two neighbours in.
+- **Fails when:** you turn it round. In a triangle two neighbours are both in.
 - **Example:** the path abc: without b you need a and c, with b you need only b.
 :::
 
@@ -122,6 +122,22 @@ The 5 vertices are independent in the complement.
 
 :::answer
 **7**.
+:::
+::::
+
+::::example{#ex-count-independent view="row" level="medium" title="Count the independent sets" adds="the count on a path follows Fibonacci, one step ahead of the matchings" depth="quick"}
+How many independent sets has a path of 5 vertices? The empty one counts.
+
+:::step{why="So I(n) = I(n − 1) + I(n − 2)."}
+Without the last vertex: those of the path before it. With it: its neighbour is out.
+:::
+
+:::step{why="No vertex gives 1, one vertex gives 2."}
+1, 2, 3, 5, 8, 13 for 0 to 5 vertices.
+:::
+
+:::answer
+**13.** Their complements are the covers, so there are 13 covers of any size too.
 :::
 ::::
 

@@ -1,0 +1,1042 @@
+[
+ {
+  "id": "nx-dm-14-01-q01",
+  "type": "NAT",
+  "marks": 2,
+  "text": "The vertices 1 to 7 stand on a circle. Each is joined to the next one and to the one after that, all the way round. So 1 is joined to 2, 3, 6 and 7. What is the chromatic number?",
+  "answer": 4,
+  "solution": [
+   "The vertices 1, 2, 3 form a triangle, so at least 3 colours are needed.",
+   "Which vertices can share a colour? They must be at least 3 steps apart, both ways round. On a circle of 7 only two such vertices fit.",
+   "Three colours therefore cover at most 6 of the 7 vertices, so 4 are needed.",
+   "1, 2, 3, 1, 2, 3, 4 round the circle works."
+  ],
+  "concept": "The largest independent set also bounds χ from below: χ is at least n divided by its size.",
+  "common_wrong": [
+   {
+    "answer": 3,
+    "why": "The triangle gives only a lower bound. The seventh vertex sees all three colours."
+   },
+   {
+    "answer": 5,
+    "why": "Every vertex has degree 4, so 5 are always enough. Here 4 are."
+   }
+  ],
+  "blocks": [
+   "fig-chromatic",
+   "trick-triangles"
+  ],
+  "source": "nexora"
+ },
+ {
+  "id": "nx-dm-14-01-q02",
+  "type": "MSQ",
+  "marks": 2,
+  "text": "Which of these graphs have chromatic number exactly 3?",
+  "options": [
+   {
+    "l": "A",
+    "t": "A wheel with 7 vertices in all"
+   },
+   {
+    "l": "B",
+    "t": "$K_4$ without one edge"
+   },
+   {
+    "l": "C",
+    "t": "The cube with 8 vertices"
+   },
+   {
+    "l": "D",
+    "t": "A wheel with 6 vertices in all"
+   }
+  ],
+  "answer": [
+   "A",
+   "B"
+  ],
+  "solution": [
+   "The rim of a wheel with 7 vertices has 6. It needs 2 colours, and the hub one more: 3.",
+   "$K_4$ without one edge: the two vertices that are not joined share a colour, and a triangle is still there: 3.",
+   "The cube is bipartite: 2.",
+   "A wheel with 6 vertices has a rim of 5. It needs 3, and the hub one more: 4."
+  ],
+  "concept": "For a wheel, count the rim: even gives 3, odd gives 4.",
+  "common_wrong": [
+   {
+    "answer": "D",
+    "why": "The rim has 5 vertices, not 6."
+   },
+   {
+    "answer": "C",
+    "why": "The cube has cycles, but none of odd length."
+   }
+  ],
+  "blocks": [
+   "fig-family",
+   "ex-wheel-six"
+  ],
+  "source": "nexora"
+ },
+ {
+  "id": "nx-dm-14-01-q03",
+  "type": "NAT",
+  "marks": 1,
+  "text": "A simple graph has 20 edges. What is the largest chromatic number it can have?",
+  "answer": 6,
+  "solution": [
+   "If χ = k, each pair of colours has an edge between them, so there are at least k(k − 1)/2 edges.",
+   "6 colours need 15 edges, 7 colours need 21.",
+   "20 edges are not enough for 7. $K_6$ and 5 more edges elsewhere reach 6."
+  ],
+  "concept": "χ = k needs at least k(k − 1)/2 edges.",
+  "common_wrong": [
+   {
+    "answer": 7,
+    "why": "$K_7$ has 21 edges, one too many."
+   },
+   {
+    "answer": 20,
+    "why": "The number of edges does not bound χ in this way. Each pair of colours needs an edge."
+   }
+  ],
+  "blocks": [
+   "trick-pairs-edges",
+   "proof-pairs"
+  ],
+  "source": "nexora"
+ },
+ {
+  "id": "nx-dm-14-01-q04",
+  "type": "MSQ",
+  "marks": 2,
+  "text": "G is a simple graph with chromatic number 4. Which statements are always true?",
+  "options": [
+   {
+    "l": "A",
+    "t": "G contains a triangle."
+   },
+   {
+    "l": "B",
+    "t": "G has a vertex of degree at least 3."
+   },
+   {
+    "l": "C",
+    "t": "G contains a cycle of odd length."
+   },
+   {
+    "l": "D",
+    "t": "G has at least 6 edges."
+   }
+  ],
+  "answer": [
+   "B",
+   "C",
+   "D"
+  ],
+  "solution": [
+   "If every degree were at most 2, greedy would need at most 3 colours. So some degree is at least 3.",
+   "Without an odd cycle 2 colours would be enough.",
+   "Each of the 6 pairs of colours needs an edge.",
+   "A triangle is not certain. There are graphs without any triangle that need 4 colours; the smallest has 11 vertices."
+  ],
+  "concept": "χ = k promises a degree of k − 1, k(k − 1)/2 edges and an odd cycle, but no clique.",
+  "common_wrong": [
+   {
+    "answer": "A",
+    "why": "It is true for small graphs only. A known graph with 11 vertices has no triangle and χ = 4."
+   }
+  ],
+  "blocks": [
+   "ex-certain",
+   "trick-test-graphs"
+  ],
+  "source": "nexora"
+ },
+ {
+  "id": "nx-dm-14-01-q05",
+  "type": "NAT",
+  "marks": 2,
+  "text": "The graph has the vertices $a_1, a_2, a_3, a_4, b_1, b_2, b_3, b_4$. Here $a_i$ is joined to $b_j$ exactly when i ≠ j. Greedy colours them in the order $a_1, b_1, a_2, b_2, a_3, b_3, a_4, b_4$ and always takes the smallest free colour. How many colours does it use?",
+  "answer": 4,
+  "solution": [
+   "$a_1$ and $b_1$ are not joined, so both take 1.",
+   "$a_2$ sees $b_1$ and $b_2$ sees $a_1$. They take 2, both, as they are not joined.",
+   "In the same way the third pair sees 1 and 2 and takes 3, and the fourth pair takes 4."
+  ],
+  "concept": "The order can make greedy use many colours on a graph that needs only 2.",
+  "common_wrong": [
+   {
+    "answer": 2,
+    "why": "That is χ. This order wastes two colours."
+   },
+   {
+    "answer": 8,
+    "why": "Each pair shares a colour, because its two vertices are not joined."
+   }
+  ],
+  "blocks": [
+   "fig-greedy",
+   "ex-greedy-path"
+  ],
+  "source": "nexora"
+ },
+ {
+  "id": "nx-dm-14-01-q06",
+  "type": "NAT",
+  "marks": 1,
+  "text": "Greedy colours a path of 10 vertices, and you may choose the order. What is the largest number of colours it can use?",
+  "answer": 3,
+  "solution": [
+   "A vertex gets colour 4 only if it sees 1, 2 and 3. On a path a vertex has at most 2 neighbours, so 4 never appears.",
+   "Colour 3 does appear: on the part a–c–d–b, take a and b first, then c, then d."
+  ],
+  "concept": "Greedy never uses more than Δ + 1 colours.",
+  "common_wrong": [
+   {
+    "answer": 2,
+    "why": "That is what the order along the path gives. Other orders give 3."
+   },
+   {
+    "answer": 10,
+    "why": "Vertices that are not joined can share a colour."
+   }
+  ],
+  "blocks": [
+   "trick-colour-needs",
+   "ex-greedy-path"
+  ],
+  "source": "nexora"
+ },
+ {
+  "id": "nx-dm-14-01-q07",
+  "type": "NAT",
+  "marks": 1,
+  "text": "What is the largest number k such that every planar graph with 30 vertices has an independent set of at least k vertices?",
+  "answer": 8,
+  "solution": [
+   "Four colours are enough. 30/4 = 7.5, so some colour is on at least 8 vertices.",
+   "More is not certain: seven copies of $K_4$ and one edge have 30 vertices, and each of these 8 pieces gives only one vertex."
+  ],
+  "concept": "A planar graph has an independent set of n/4 vertices, rounded up.",
+  "common_wrong": [
+   {
+    "answer": 7,
+    "why": "Round up: if every colour had at most 7 vertices, there would be only 28."
+   },
+   {
+    "answer": 10,
+    "why": "n/3 is not certain, because of $K_4$."
+   }
+  ],
+  "blocks": [
+   "trick-quarter",
+   "ex-planar-numbers"
+  ],
+  "source": "nexora"
+ },
+ {
+  "id": "nx-dm-14-01-q08",
+  "type": "MSQ",
+  "marks": 2,
+  "text": "Which statements hold for every planar graph with n vertices?",
+  "options": [
+   {
+    "l": "A",
+    "t": "Its chromatic number is at most 4."
+   },
+   {
+    "l": "B",
+    "t": "If its chromatic number is 4, it contains $K_4$."
+   },
+   {
+    "l": "C",
+    "t": "It has a vertex cover of at most 3n/4 vertices."
+   },
+   {
+    "l": "D",
+    "t": "It has an independent set of more than n/4 vertices."
+   }
+  ],
+  "answer": [
+   "A",
+   "C"
+  ],
+  "solution": [
+   "The four colour theorem gives χ ≤ 4.",
+   "The largest of the 4 colours has at least n/4 vertices. The others touch every edge, and they are at most 3n/4.",
+   "A wheel with a rim of 5 is planar and needs 4 colours, but has no $K_4$.",
+   "In $K_4$ no independent set has more than 1 = n/4 vertices."
+  ],
+  "concept": "Four colours give an independent set of n/4 and a cover of 3n/4, and nothing stronger.",
+  "common_wrong": [
+   {
+    "answer": "B",
+    "why": "The wheel with a rim of 5 breaks it."
+   },
+   {
+    "answer": "D",
+    "why": "“At least n/4” is true. “More than n/4” fails on $K_4$."
+   }
+  ],
+  "blocks": [
+   "fig-map",
+   "ex-no-k4"
+  ],
+  "source": "nexora"
+ },
+ {
+  "id": "nx-dm-14-02-q01",
+  "type": "MSQ",
+  "marks": 2,
+  "text": "The vertices are the numbers 1 to 20. For which rules is the graph bipartite? Two different numbers are joined exactly when …",
+  "options": [
+   {
+    "l": "A",
+    "t": "their sum is odd"
+   },
+   {
+    "l": "B",
+    "t": "their difference is 3 or 4"
+   },
+   {
+    "l": "C",
+    "t": "their difference is 1 or 3"
+   },
+   {
+    "l": "D",
+    "t": "their product is even"
+   }
+  ],
+  "answer": [
+   "A",
+   "C"
+  ],
+  "solution": [
+   "An odd sum means one even and one odd number, so every edge runs across.",
+   "A difference of 1 or 3 is odd, so again every edge joins even and odd.",
+   "Differences 3 and 4: 1, 4, 7, 10, 13, 9, 5, 1 is a cycle with 7 edges.",
+   "An even product: 1, 2 and 4 are all joined."
+  ],
+  "concept": "If every edge changes even to odd, the graph is bipartite.",
+  "common_wrong": [
+   {
+    "answer": "B",
+    "why": "Four steps of 3 and three steps of 4 the other way close a cycle of length 7."
+   },
+   {
+    "answer": "D",
+    "why": "Two even numbers are joined, and an odd one with both of them."
+   }
+  ],
+  "blocks": [
+   "trick-label",
+   "ex-two-bits"
+  ],
+  "source": "nexora"
+ },
+ {
+  "id": "nx-dm-14-02-q02",
+  "type": "NAT",
+  "marks": 2,
+  "text": "A connected bipartite graph has sides of 5 and 6 vertices and 14 edges. How many more edges can be added, one after another, so that it stays simple and bipartite?",
+  "answer": 16,
+  "solution": [
+   "The graph is connected, so its two sides are fixed.",
+   "Only edges across are allowed: 5 × 6 = 30 in all.",
+   "14 are there already: 30 − 14 = 16."
+  ],
+  "concept": "In a connected bipartite graph an edge can be added only between the two sides.",
+  "common_wrong": [
+   {
+    "answer": 41,
+    "why": "That is every missing edge of 11 vertices. Those inside a side close an odd cycle."
+   },
+   {
+    "answer": 30,
+    "why": "The 14 edges that exist already are counted too."
+   }
+  ],
+  "blocks": [
+   "trick-same-side",
+   "ex-fixed-sides"
+  ],
+  "source": "nexora"
+ },
+ {
+  "id": "nx-dm-14-02-q03",
+  "type": "MCQ",
+  "marks": 1,
+  "text": "Breadth-first search starts at s. An edge joins two vertices that both have distance 4 from s. What follows?",
+  "options": [
+   {
+    "l": "A",
+    "t": "There is a cycle of length exactly 9."
+   },
+   {
+    "l": "B",
+    "t": "There is a cycle of odd length at most 9."
+   },
+   {
+    "l": "C",
+    "t": "The graph can still be bipartite."
+   },
+   {
+    "l": "D",
+    "t": "There is a cycle of length 8, and none that is odd."
+   }
+  ],
+  "answer": "B",
+  "solution": [
+   "Follow both ends back towards s until the two ways meet.",
+   "Each way has the same length d, and d is at most 4.",
+   "With the edge this is a cycle of length 2d + 1, which is odd and at most 9."
+  ],
+  "concept": "An edge inside layer d closes an odd cycle of length at most 2d + 1.",
+  "common_wrong": [
+   {
+    "answer": "A",
+    "why": "The two ways may meet before s, and then the cycle is shorter."
+   },
+   {
+    "answer": "D",
+    "why": "The edge itself makes the length odd."
+   }
+  ],
+  "blocks": [
+   "fig-layers",
+   "proof-odd"
+  ],
+  "source": "nexora"
+ },
+ {
+  "id": "nx-dm-14-02-q04",
+  "type": "NAT",
+  "marks": 1,
+  "text": "What is the largest number of edges of a simple graph with 11 vertices and no cycle of odd length?",
+  "answer": 30,
+  "solution": [
+   "No odd cycle means bipartite.",
+   "With sides of a and 11 − a there are at most a(11 − a) edges.",
+   "This is largest for 5 and 6: 30."
+  ],
+  "concept": "A bipartite graph has at most n²/4 edges, rounded down.",
+  "common_wrong": [
+   {
+    "answer": 55,
+    "why": "That is the complete graph. It is full of triangles."
+   },
+   {
+    "answer": 10,
+    "why": "That is a tree. Even cycles are allowed here."
+   }
+  ],
+  "blocks": [
+   "fig-sides",
+   "trick-too-many"
+  ],
+  "source": "nexora"
+ },
+ {
+  "id": "nx-dm-14-02-q05",
+  "type": "NAT",
+  "marks": 1,
+  "text": "A graph has three pieces: a tree with 4 vertices, a cycle of 6 and one single vertex. In how many ways can it be coloured with the colours red and blue, so that joined vertices differ?",
+  "answer": 8,
+  "solution": [
+   "In each piece one vertex decides everything else.",
+   "So each piece has exactly 2 colourings, also the single vertex.",
+   "2 · 2 · 2 = 8."
+  ],
+  "concept": "A bipartite graph with c pieces has $2^c$ colourings with 2 colours.",
+  "common_wrong": [
+   {
+    "answer": 4,
+    "why": "The single vertex can be red or blue too."
+   },
+   {
+    "answer": 2,
+    "why": "The pieces are chosen independently of each other."
+   }
+  ],
+  "blocks": [
+   "ex-count-splits"
+  ],
+  "source": "nexora"
+ },
+ {
+  "id": "nx-dm-14-03-q01",
+  "type": "NAT",
+  "marks": 2,
+  "text": "A wheel has a hub and a rim of 7 vertices. How many colours do its **edges** need?",
+  "answer": 7,
+  "solution": [
+   "The hub has degree 7, so at least 7 colours are needed.",
+   "Number the spokes 1 to 7. The rim edge between the ends of spokes i and i + 1 takes the colour of spoke i + 3, counted round.",
+   "At each rim vertex the three colours differ, so 7 are enough."
+  ],
+  "concept": "A hub sets the bound Δ, and the rim can use the colours of far spokes.",
+  "common_wrong": [
+   {
+    "answer": 4,
+    "why": "That is the number for the vertices."
+   },
+   {
+    "answer": 8,
+    "why": "Δ + 1 is only the upper bound. Here Δ is enough."
+   },
+   {
+    "answer": 3,
+    "why": "That is the degree on the rim. The hub has 7 edges."
+   }
+  ],
+  "blocks": [
+   "ex-hub-edges",
+   "trap-edge-vertex"
+  ],
+  "source": "nexora"
+ },
+ {
+  "id": "nx-dm-14-03-q02",
+  "type": "MSQ",
+  "marks": 2,
+  "text": "For which graphs does an edge colouring need Δ + 1 colours?",
+  "options": [
+   {
+    "l": "A",
+    "t": "$K_5$"
+   },
+   {
+    "l": "B",
+    "t": "$K_6$"
+   },
+   {
+    "l": "C",
+    "t": "The cycle with 9 vertices"
+   },
+   {
+    "l": "D",
+    "t": "$K_{3,5}$"
+   }
+  ],
+  "answer": [
+   "A",
+   "C"
+  ],
+  "solution": [
+   "$K_5$: one colour covers 2 edges, 4 colours cover 8, and there are 10.",
+   "$K_6$: six teams can play 5 full rounds, so Δ = 5 is enough.",
+   "The cycle of 9: 2 colours cover 8 edges, and there are 9.",
+   "$K_{3,5}$ is bipartite, so Δ = 5 is enough."
+  ],
+  "concept": "Complete graphs and cycles need Δ + 1 exactly when n is odd.",
+  "common_wrong": [
+   {
+    "answer": "B",
+    "why": "With an even number of teams nobody rests, and n − 1 rounds are enough."
+   },
+   {
+    "answer": "D",
+    "why": "A bipartite graph never needs more than Δ."
+   }
+  ],
+  "blocks": [
+   "trick-capacity",
+   "trick-two-sides-delta"
+  ],
+  "source": "nexora"
+ },
+ {
+  "id": "nx-dm-14-03-q03",
+  "type": "NAT",
+  "marks": 1,
+  "text": "11 teams play everybody against everybody once. A team plays at most one game in a round. What is the smallest number of rounds?",
+  "answer": 11,
+  "solution": [
+   "There are 11 · 10 / 2 = 55 games, and at most 5 fit into a round.",
+   "So at least 11 rounds. With a ghost as 12th team, 11 rounds are enough."
+  ],
+  "concept": "An odd number n of teams needs n rounds.",
+  "common_wrong": [
+   {
+    "answer": 10,
+    "why": "That would need 5.5 games in a round. One team always rests."
+   },
+   {
+    "answer": 55,
+    "why": "Games of different teams can be played at the same time."
+   }
+  ],
+  "blocks": [
+   "trick-ghost",
+   "ex-five-teams"
+  ],
+  "source": "nexora"
+ },
+ {
+  "id": "nx-dm-14-03-q04",
+  "type": "NAT",
+  "marks": 2,
+  "text": "The table shows how many lessons a teacher gives to a class. A lesson takes one period, and nobody can be in two lessons at once.\n\n| | P | Q | R |\n|---|---|---|---|\n| A | 2 | 0 | 1 |\n| B | 1 | 2 | 1 |\n| C | 0 | 2 | 0 |\n\nThere are enough rooms. What is the smallest number of periods?",
+  "answer": 4,
+  "solution": [
+   "The rows add up to 3, 4 and 2, the columns to 3, 4 and 2.",
+   "The busiest have 4 lessons, so at least 4 periods.",
+   "Teachers and classes are two sides, so 4 are enough."
+  ],
+  "concept": "A timetable with two sides needs as many periods as the busiest teacher or class.",
+  "common_wrong": [
+   {
+    "answer": 3,
+    "why": "3 lessons can run at once, but teacher B alone needs 4 periods."
+   },
+   {
+    "answer": 9,
+    "why": "Lessons of different teachers and classes can run at the same time."
+   }
+  ],
+  "blocks": [
+   "ex-busiest"
+  ],
+  "source": "nexora"
+ },
+ {
+  "id": "nx-dm-14-03-q05",
+  "type": "NAT",
+  "marks": 2,
+  "text": "The table shows how many lessons a teacher gives to a class. A lesson takes one period, and nobody can be in two lessons at once.\n\n| | P | Q | R |\n|---|---|---|---|\n| A | 2 | 0 | 1 |\n| B | 1 | 2 | 1 |\n| C | 0 | 2 | 0 |\n\nNow there are only **2 rooms**. What is the smallest number of periods?",
+  "answer": 5,
+  "solution": [
+   "There are 9 lessons, and at most 2 in a period: at least 5 periods.",
+   "The busiest have 4 lessons, so they fit.",
+   "With two sides the larger of the two bounds is always enough: 5."
+  ],
+  "concept": "Periods = the larger of Δ and lessons divided by rooms, rounded up.",
+  "common_wrong": [
+   {
+    "answer": 4,
+    "why": "In 4 periods with 2 rooms only 8 lessons fit."
+   },
+   {
+    "answer": 9,
+    "why": "Two lessons can run at once."
+   }
+  ],
+  "blocks": [
+   "trick-rooms"
+  ],
+  "source": "nexora"
+ },
+ {
+  "id": "nx-dm-14-04-q01",
+  "type": "NAT",
+  "marks": 2,
+  "text": "How many matchings has a cycle of 7 vertices? The empty matching counts.",
+  "answer": 29,
+  "solution": [
+   "Take one edge e. Without it a path of 7 vertices is left: 21 matchings.",
+   "With e its two ends are gone, and a path of 5 is left: 8 matchings.",
+   "21 + 8 = 29."
+  ],
+  "concept": "Matchings of a cycle = those of the path with n vertices + those of the path with n − 2.",
+  "common_wrong": [
+   {
+    "answer": 21,
+    "why": "The matchings that use the edge e are missing."
+   },
+   {
+    "answer": 34,
+    "why": "That is a path of 8 vertices."
+   },
+   {
+    "answer": 28,
+    "why": "The empty matching is missing."
+   }
+  ],
+  "blocks": [
+   "ex-cycle-count",
+   "trick-one-edge"
+  ],
+  "source": "nexora"
+ },
+ {
+  "id": "nx-dm-14-04-q02",
+  "type": "NAT",
+  "marks": 2,
+  "text": "5 people and 5 jobs. Everybody can do every job, except that A cannot do job 1. In how many ways can each person get a job of their own?",
+  "answer": 96,
+  "solution": [
+   "Without the exception there are 5! = 120 ways.",
+   "In 4! = 24 of them A has job 1.",
+   "120 − 24 = 96."
+  ],
+  "concept": "Perfect matchings without an edge = all of them − those that use the edge.",
+  "common_wrong": [
+   {
+    "answer": 120,
+    "why": "This also counts the ways in which A has job 1."
+   },
+   {
+    "answer": 24,
+    "why": "These are the ways to take out, not the ones that are left."
+   }
+  ],
+  "blocks": [
+   "fig-partners",
+   "ex-given-edge"
+  ],
+  "source": "nexora"
+ },
+ {
+  "id": "nx-dm-14-04-q03",
+  "type": "NAT",
+  "marks": 1,
+  "text": "A graph has the edges 12, 13, 14, 45, 46, 67 and 78. How many edges has a largest matching?",
+  "answer": 3,
+  "solution": [
+   "2 and 3 are leaves, and both hang on 1. Only one of them gets a partner: take 12.",
+   "5 is a leaf on 4: take 45. Then 6, 7 and 8 are left, a path with room for one edge.",
+   "So 3. And 1, 4 and 7 touch every edge, so there cannot be more."
+  ],
+  "concept": "Serve the leaves first, and stop when a cover of the same size appears.",
+  "common_wrong": [
+   {
+    "answer": 4,
+    "why": "8 vertices would allow 4, but 2 and 3 need the same partner."
+   }
+  ],
+  "blocks": [
+   "trick-leaf",
+   "trick-cover-stop"
+  ],
+  "source": "nexora"
+ },
+ {
+  "id": "nx-dm-14-04-q04",
+  "type": "MSQ",
+  "marks": 1,
+  "text": "Which statements hold for every graph?",
+  "options": [
+   {
+    "l": "A",
+    "t": "Every largest matching is maximal."
+   },
+   {
+    "l": "B",
+    "t": "Every maximal matching is a largest one."
+   },
+   {
+    "l": "C",
+    "t": "A maximal matching has at least half as many edges as a largest one."
+   },
+   {
+    "l": "D",
+    "t": "A maximal matching touches every vertex."
+   }
+  ],
+  "answer": [
+   "A",
+   "C"
+  ],
+  "solution": [
+   "To a largest matching no edge can be added, so it is maximal.",
+   "The middle edge of a path of 4 vertices is maximal, but not largest, and it leaves two vertices free.",
+   "Each edge of a largest matching touches an edge of a maximal one, and each of these touches at most 2. So the maximal one has at least half as many."
+  ],
+  "concept": "Every largest matching is maximal, but not the other way round.",
+  "common_wrong": [
+   {
+    "answer": "B",
+    "why": "The middle edge of a path of 4 breaks it."
+   },
+   {
+    "answer": "D",
+    "why": "No edge can be added, but a free vertex may remain."
+   }
+  ],
+  "blocks": [
+   "ex-half",
+   "ex-middle-edge"
+  ],
+  "source": "nexora"
+ },
+ {
+  "id": "nx-dm-14-04-q05",
+  "type": "MCQ",
+  "marks": 1,
+  "text": "A can do the jobs 1 and 3, B the jobs 2 and 4, C the jobs 1 and 3, D only 3, and E the jobs 2, 4 and 5. Which group proves that not everybody can get a job of their own?",
+  "options": [
+   {
+    "l": "A",
+    "t": "{A, B}"
+   },
+   {
+    "l": "B",
+    "t": "{B, E}"
+   },
+   {
+    "l": "C",
+    "t": "{A, C, D}"
+   },
+   {
+    "l": "D",
+    "t": "{A, B, C}"
+   }
+  ],
+  "answer": "C",
+  "solution": [
+   "Count for each group the jobs that somebody in it can do.",
+   "A, C and D know only the jobs 1 and 3: three people, two jobs.",
+   "The others know enough jobs: 4 for A and B, 3 for B and E, 4 for A, B and C."
+  ],
+  "concept": "Look for k people who know fewer than k jobs.",
+  "common_wrong": [
+   {
+    "answer": "A",
+    "why": "Together they know the four jobs 1, 2, 3 and 4."
+   },
+   {
+    "answer": "B",
+    "why": "B and E know the three jobs 2, 4 and 5."
+   },
+   {
+    "answer": "D",
+    "why": "Three people, and they know four jobs."
+   }
+  ],
+  "blocks": [
+   "fig-serve",
+   "ex-too-few"
+  ],
+  "source": "nexora"
+ },
+ {
+  "id": "nx-dm-14-04-q06",
+  "type": "MSQ",
+  "marks": 2,
+  "text": "Which of these graphs have a perfect matching?",
+  "options": [
+   {
+    "l": "A",
+    "t": "The cycle with 8 vertices"
+   },
+   {
+    "l": "B",
+    "t": "The star with 7 leaves"
+   },
+   {
+    "l": "C",
+    "t": "The Petersen graph"
+   },
+   {
+    "l": "D",
+    "t": "$K_{3,5}$"
+   }
+  ],
+  "answer": [
+   "A",
+   "C"
+  ],
+  "solution": [
+   "Every second edge of the cycle of 8 is a perfect matching.",
+   "In the star only one leaf gets the hub as partner.",
+   "In the Petersen graph join each outer vertex to its inner partner: 5 edges, 10 vertices.",
+   "$K_{3,5}$ has sides of different size, so 2 vertices stay alone."
+  ],
+  "concept": "An even number of vertices is needed, but not enough: compare sides and hubs.",
+  "common_wrong": [
+   {
+    "answer": "B",
+    "why": "8 vertices, but 7 of them need the same partner."
+   },
+   {
+    "answer": "D",
+    "why": "8 vertices, but the sides are 3 and 5."
+   }
+  ],
+  "blocks": [
+   "trick-hub-out",
+   "trick-unequal"
+  ],
+  "source": "nexora"
+ },
+ {
+  "id": "nx-dm-14-05-q01",
+  "type": "NAT",
+  "marks": 1,
+  "text": "The smallest vertex cover of a graph with 18 vertices has 7 vertices. How many vertices has the largest clique of its **complement**?",
+  "answer": 11,
+  "solution": [
+   "What a smallest cover leaves out is a largest independent set: 18 − 7 = 11.",
+   "No two of these 11 are joined, so in the complement all of them are."
+  ],
+  "concept": "Clique of the complement = independent set = n − cover.",
+  "common_wrong": [
+   {
+    "answer": 7,
+    "why": "That is the cover itself. Its vertices need not be joined in the complement."
+   },
+   {
+    "answer": 18,
+    "why": "All vertices are joined in the complement only if the graph has no edge."
+   }
+  ],
+  "blocks": [
+   "fig-cover",
+   "ex-clique-swap"
+  ],
+  "source": "nexora"
+ },
+ {
+  "id": "nx-dm-14-05-q02",
+  "type": "MSQ",
+  "marks": 2,
+  "text": "G is a graph with n vertices. Its largest independent set has α vertices, its smallest vertex cover has c, and its largest matching has m edges. Which statements hold for every G?",
+  "options": [
+   {
+    "l": "A",
+    "t": "α + c = n"
+   },
+   {
+    "l": "B",
+    "t": "m ≤ c"
+   },
+   {
+    "l": "C",
+    "t": "m = c"
+   },
+   {
+    "l": "D",
+    "t": "c ≤ 2m"
+   }
+  ],
+  "answer": [
+   "A",
+   "B",
+   "D"
+  ],
+  "solution": [
+   "A cover leaves out an independent set, and the other way round: α + c = n.",
+   "Each edge of a matching needs a cover vertex of its own: m ≤ c.",
+   "Both ends of all m edges of a largest matching are a cover: c ≤ 2m.",
+   "In a triangle m = 1 and c = 2, so they need not be equal."
+  ],
+  "concept": "matching ≤ cover ≤ 2 × matching, in every graph.",
+  "common_wrong": [
+   {
+    "answer": "C",
+    "why": "It holds for bipartite graphs. A triangle breaks it."
+   }
+  ],
+  "blocks": [
+   "ex-both-ways",
+   "ex-odd-gap"
+  ],
+  "source": "nexora"
+ },
+ {
+  "id": "nx-dm-14-05-q03",
+  "type": "NAT",
+  "marks": 1,
+  "text": "What is the size of the smallest maximal independent set of a cycle with 20 vertices?",
+  "answer": 7,
+  "solution": [
+   "A chosen vertex settles itself and its two neighbours: 3 vertices.",
+   "Six choices settle at most 18, so at least 7.",
+   "Six blocks of three with the middle chosen and one more for the last two: 7."
+  ],
+  "concept": "On a path or a cycle the smallest maximal independent set has n/3 vertices, rounded up.",
+  "common_wrong": [
+   {
+    "answer": 10,
+    "why": "That is the largest one: every second vertex."
+   },
+   {
+    "answer": 6,
+    "why": "Two vertices would stay free, and one of them could be added."
+   }
+  ],
+  "blocks": [
+   "fig-block",
+   "trick-middle"
+  ],
+  "source": "nexora"
+ },
+ {
+  "id": "nx-dm-14-05-q04",
+  "type": "NAT",
+  "marks": 2,
+  "text": "Choose as many 1s as possible so that no two are in the same row or column. How many can you choose?\n\n```\n0 1 0 1 0\n1 1 1 0 1\n0 1 0 0 0\n1 0 0 1 1\n0 0 0 1 0\n```",
+  "answer": 4,
+  "solution": [
+   "The rows 1, 3 and 5 have 1s only in the columns 2 and 4.",
+   "So column 2, column 4, row 2 and row 4 cover every 1: at most 4.",
+   "Row 1 column 4, row 3 column 2, row 2 column 1 and row 4 column 5 are 4 choices."
+  ],
+  "concept": "In a table the most cells without a common line = the fewest lines that cover everything.",
+  "common_wrong": [
+   {
+    "answer": 5,
+    "why": "Rows 1, 3 and 5 share only two columns."
+   },
+   {
+    "answer": 3,
+    "why": "More is possible: rows 2 and 4 both have free columns."
+   }
+  ],
+  "blocks": [
+   "ex-table-lines",
+   "fig-cells"
+  ],
+  "source": "nexora"
+ },
+ {
+  "id": "nx-dm-14-05-q05",
+  "type": "MSQ",
+  "marks": 2,
+  "text": "Which statements hold for every **bipartite** graph with at least one edge, but **not** for every graph with at least one edge?",
+  "options": [
+   {
+    "l": "A",
+    "t": "The largest matching has as many edges as the smallest vertex cover has vertices."
+   },
+   {
+    "l": "B",
+    "t": "Smallest vertex cover + largest independent set = number of vertices."
+   },
+   {
+    "l": "C",
+    "t": "The edges can be coloured with Δ colours."
+   },
+   {
+    "l": "D",
+    "t": "A matching has at most n/2 edges."
+   }
+  ],
+  "answer": [
+   "A",
+   "C"
+  ],
+  "solution": [
+   "Largest matching = smallest cover holds with two sides, and fails in a triangle.",
+   "Δ colours for the edges are enough with two sides, and a triangle needs Δ + 1.",
+   "Cover + independent set = n holds in every graph, and so does the bound n/2 for a matching."
+  ],
+  "concept": "Two sides give exactly two bonuses here: matching = cover, and χ′ = Δ.",
+  "common_wrong": [
+   {
+    "answer": "B",
+    "why": "It is true, but in every graph."
+   },
+   {
+    "answer": "D",
+    "why": "It is true, but in every graph."
+   }
+  ],
+  "blocks": [
+   "fig-cells",
+   "ex-odd-gap"
+  ],
+  "source": "nexora"
+ }
+]

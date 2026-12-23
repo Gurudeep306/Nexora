@@ -631,6 +631,7 @@
           "reason": "An independent set of size 13 would give a vertex cover of size 7 < 8, contradicting minimality."
         }
       ],
+      "shortcut": "What a smallest cover leaves out is a largest independent set: 20 − 8 = **12**. The 100 edges are not needed.\n\n- **Works when:** both sizes are the best ones: smallest cover, largest independent set. It holds in every graph.\n- **Fails when:** a cover is only minimal, not smallest. Then 20 − 8 is just a lower bound.",
       "pitfalls": [
         "Mixing up minimum cover with maximum independent set; they are complements, not equal."
       ],

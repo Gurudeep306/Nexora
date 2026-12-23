@@ -12,7 +12,7 @@ status: published
 needs_review: false
 sources:
   - "Nexora's own text, examples and figures. Every graph is written once in _checks/dm/_figs14.py, and every number is worked out by _checks/dm/ch14_lessons.py."
-  - "PYQs: src/gate/questions.json (dm/graphs); every key derived again in _checks/dm/ch14_pyqs.py."
+  - "PYQs: src/gate/questions.json (dm/graphs); every key derived again in _checks/dm/_pyqs14.py."
   - "Facts checked against West, Introduction to Graph Theory, chapters 3, 5 and 7, and Rosen, Discrete Mathematics and Its Applications, chapter 10."
 updated: "2026-12-23"
 ---
@@ -61,7 +61,7 @@ Asked whether k colours are enough? Take away a vertex of degree **below k**. Re
 :::
 
 :::trick{#trick-triangles title="Walk over the triangles" depth="quick"}
-With 3 colours, colour one triangle. A vertex joined to both ends of a coloured edge has **one** colour left. Go on to a clash or to the end.
+Colour one triangle with 3 colours. A vertex joined to both ends of a coloured edge has **one** colour left. Go on.
 
 - **Works when:** every next vertex closes a triangle with a coloured edge.
 - **Fails when:** a vertex sees only one colour. Then you chose, and a clash after a choice proves nothing yet.
@@ -181,7 +181,7 @@ But d and g are joined.
 :::pyq{id="cse-2004-cs-77" view="row" title="A ring of triangles" tests="ex-spindle" depth="quick"}
 :::
 
-:::practice{id="nx-dm-14-01-q01" view="row" title="Colour a graph given by its edges" depth="quick"}
+:::practice{id="nx-dm-14-01-q01" view="row" title="Seven vertices on a circle" depth="quick"}
 :::
 
 :::practice{id="nx-dm-14-01-q02" view="row" title="Which graphs need three colours?" depth="quick"}
@@ -261,6 +261,22 @@ The rim needs 3, and the hub one more.
 :::
 ::::
 
+::::example{#ex-bit-strings view="row" level="easy" title="Strings of 4 bits" adds="a cube in any dimension needs only two colours" depth="quick"}
+The vertices are the 16 strings of 4 bits. An edge joins two strings that differ in one bit. What are χ and the diameter?
+
+:::step{why="Each edge changes the number of 1s by one, so its ends get different colours."}
+Colour a string by its number of 1s: even or odd.
+:::
+
+:::step{why="Each step changes only one of the 4 bits."}
+From 0000 to 1111 it takes 4 steps, and no two strings are further apart.
+:::
+
+:::answer
+χ = **2**, and the diameter is **4**.
+:::
+::::
+
 ::::example{#ex-few-edges view="row" level="medium" title="The cheapest graph with χ = 5" adds="the complete graph has the fewest edges for its χ" depth="quick"}
 What is the smallest number of edges of a graph with χ = 5?
 
@@ -273,6 +289,22 @@ At least 5 × 4 / 2 = 10.
 :::
 
 :::machine{#fig-few-edges spec="dm-14-few-edges" depth="quick"}
+:::
+::::
+
+::::example{#ex-one-less view="row" level="medium" title="Take one vertex out" adds="one vertex or one edge changes the number of colours by at most 1" depth="quick"}
+G has χ = 5. What can χ be after one vertex is taken out?
+
+:::step{why="Colours are never added by taking something away."}
+It stays 5 if the vertex was not important, as in $K_5$ with a tail.
+:::
+
+:::step{why="But G needs 5."}
+If 3 were enough, a fourth colour for the vertex would colour G.
+:::
+
+:::answer
+**5 or 4.** The same holds for one edge.
 :::
 ::::
 
@@ -292,6 +324,22 @@ d has 2.
 
 :::answer
 3 · 2 · 1 · 2 = **12**. In the same way a tree with n vertices has $k(k-1)^{n-1}$ colourings.
+:::
+::::
+
+::::example{#ex-largest-degree view="row" level="gate" title="Every degree is 3 or less" adds="the bound Δ + 1 is reached only by complete graphs and odd cycles" depth="quick"}
+G is connected, its largest degree is 3, and it is not $K_4$. Can χ be 4?
+
+:::step{why="Only complete graphs and odd cycles need Δ + 1."}
+A known theorem (Brooks): a connected graph has χ ≤ Δ.
+:::
+
+:::step{why="The only graph with Δ = 3 that needs 4 is $K_4$."}
+Δ = 3 rules out an odd cycle, and $K_4$ is excluded.
+:::
+
+:::answer
+**No: at most 3.** So the Petersen graph needs 3 without any trial: it has cycles of 5.
 :::
 ::::
 
@@ -336,7 +384,7 @@ These 5 are all joined in the complement.
 :::pyq{id="cse-2022-cs-40" view="row" title="Four claims about the Petersen graph" tests="ex-certain" depth="quick"}
 :::
 
-:::pyq{id="it-2006-cs-25" view="row" title="Bit strings, one bit changed" tests="ex-few-edges" depth="quick"}
+:::pyq{id="it-2006-cs-25" view="row" title="Bit strings, one bit changed" tests="ex-bit-strings" depth="quick"}
 :::
 
 :::pyq{id="cse-2002-a-4" view="row" title="One formula for every cycle" tests="ex-wheel-six" depth="quick"}
@@ -478,7 +526,7 @@ a sees d, c and b with 1, 2 and 3.
 
 **Spot it:** “planar graph”, “map” or “regions that share a border”.
 
-A graph is **planar** if it can be drawn without crossings. A map becomes a planar graph: one vertex for each region, one edge
+**Planar** means: it can be drawn without crossings. A map becomes one: a vertex for each region, an edge
 for each shared border. The **four colour theorem** says that 4 colours are always enough.
 
 :::machine{#fig-map spec="dm-14-map" depth="quick"}
@@ -516,7 +564,7 @@ A planar graph without a triangle needs at most **3** colours (a known theorem).
 
 - **Works when:** it is planar and has no cycle of length 3.
 - **Fails when:** it is not planar. There is a graph with 11 vertices and no triangle that needs 4.
-- **Example:** a grid of streets with some long diagonals, planar and without triangles: never 4.
+- **Example:** the dodecahedron is planar, and all its faces have 5 sides. So at most 3, and a face of 5 needs 3.
 :::
 
 ::::example{#ex-corner view="row" level="easy" title="Four fields at one corner" adds="touching at a point is not a border" depth="quick"}

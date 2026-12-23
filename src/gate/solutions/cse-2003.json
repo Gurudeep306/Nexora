@@ -2232,6 +2232,7 @@
           "reason": "60 = 6!/12 over-counts."
         }
       ],
+      "shortcut": "The first vertex has 5 possible partners, the next free one 3, the last 1: 5 · 3 · 1 = **15**.\n\n- **Works when:** all vertices are joined and their number is even.\n- **Fails when:** there are two sides. $K_{3,3}$ has 3! = 6 perfect matchings.",
       "verification": "Both counting methods give 15."
     },
     "cse-2003-cs-37": {

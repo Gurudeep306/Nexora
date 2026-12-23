@@ -12,7 +12,7 @@ status: published
 needs_review: false
 sources:
   - "Nexora's own text, examples and figures. Every graph is written once in _checks/dm/_figs14.py, and every number is worked out by _checks/dm/ch14_lessons.py."
-  - "PYQs: src/gate/questions.json (dm/graphs); every key derived again in _checks/dm/ch14_pyqs.py."
+  - "PYQs: src/gate/questions.json (dm/graphs); every key derived again in _checks/dm/_pyqs14.py."
   - "Facts checked against West, Introduction to Graph Theory, chapters 3, 5 and 7, and Rosen, Discrete Mathematics and Its Applications, chapter 10."
 updated: "2026-12-23"
 ---
@@ -176,7 +176,7 @@ At least 7/2, so **4**. A maximal matching is never smaller than half.
 A vertex with one neighbour? **Take that edge**, remove both ends, and repeat.
 
 - **Works when:** there is a vertex of degree 1. On a tree this goes on to the end and gives a largest matching.
-- **Fails when:** no leaf is left. Then a wrong edge can cost one: in two triangles joined by an edge xy, take an edge that leaves both third vertices alone.
+- **Fails when:** no leaf is left. Then a wrong edge can cost one. Triangles xab and ycd, joined by xy: xa and yc is maximal, but ab, xy, cd is perfect.
 - **Example:** the path abcdef: ab, then cd, then ef.
 :::
 
@@ -268,18 +268,18 @@ Two edges are possible.
 
 **Spot it:** “perfect matching”, or “can everybody get one of their own?”
 
-**Two sides:** everybody on the left can be served exactly when every group of k of them knows at least k on the right (Hall's
-theorem). One group with too few is the whole proof.
+**Two sides:** the left can be served exactly when every group of k of them knows at least k on the right (Hall's
+theorem). One group with too few is the proof.
 
 :::machine{#fig-serve spec="dm-14-serve" depth="quick"}
 :::
 
-**Any graph:** take out s vertices. If more than s **odd** pieces are left, there is no perfect matching.
+**Any graph:** take out s vertices. More than s **odd** pieces left? Then there is no perfect matching.
 
 :::machine{#fig-pieces spec="dm-14-pieces" depth="quick"}
 :::
 
-**Rule:** n must be even, and that is not enough. A bipartite graph in which all degrees are equal and not 0 always has a perfect matching.
+**Rule:** n must be even, but that is not enough. A bipartite graph with all degrees equal (not 0) always has a perfect matching.
 
 ::::example{#ex-too-few level="medium" title="Four people, four jobs" depth="quick"}
 A can do jobs 1 and 2, B only 2, C 1 and 2, D 1, 3 and 4. Can each get a job of their own?
@@ -289,7 +289,7 @@ A, B and C know only the jobs 1 and 2.
 :::
 
 :::answer
-**No.** At most 3 are served, for example A 1, B 2, D 3.
+**No.** At most 3 are served, say A 1, B 2, D 3.
 :::
 ::::
 
@@ -302,7 +302,7 @@ Remove the vertices that hold the graph together, and count the pieces with an *
 :::
 
 :::trick{#trick-unequal title="Compare the two sides" depth="quick"}
-Two sides of different size? **No** perfect matching. Colour the board like a chess board to see the sides.
+Two sides of different size? **No** perfect matching. A chess board pattern shows the sides.
 
 - **Works when:** the graph is bipartite.
 - **Fails when:** the sides are equal. That proves nothing: a and b may both know only 1.
@@ -337,6 +337,22 @@ Each number takes at most 2 of them, so they reach at least k numbers.
 :::
 
 :::machine{#fig-regular-serve spec="dm-14-regular-serve" depth="quick"}
+:::
+::::
+
+::::example{#ex-tree-perfect view="row" level="medium" title="Perfect matchings of a tree" adds="in a tree every step is forced, so there is at most one" depth="quick"}
+How many perfect matchings can a tree with 10 vertices have?
+
+:::step{why="Nobody else can serve it."}
+A leaf must take its only neighbour.
+:::
+
+:::step{why="So the next leaf is forced too, down to the end or to a vertex left alone."}
+Take both out. The rest is again made of trees.
+:::
+
+:::answer
+**0 or 1.** A path of 10 has one, a star has none.
 :::
 ::::
 

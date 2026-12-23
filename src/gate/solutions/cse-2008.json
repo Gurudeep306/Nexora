@@ -1439,6 +1439,7 @@
           "reason": "$K_4$ is planar with $n/3 = 4/3$ but its largest independent set has size 1."
         }
       ],
+      "shortcut": "4 colours for n vertices: one colour has at least **n/4**. These are independent, so the other 3n/4 at most are a cover: **C**. For the others test $K_4$ and two separate vertices.\n\n- **Works when:** the graph is planar, or can be coloured with 4 colours for another reason.\n- **Fails when:** an option asks for more, such as n/3: $K_4$ has independent sets of only 1 vertex.",
       "pitfalls": [
         "Confusing \"independent set ≥ n/4\" (guaranteed) with \"≥ n/3\" (false for $K_4$)."
       ],

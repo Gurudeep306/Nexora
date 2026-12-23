@@ -12,7 +12,7 @@ status: published
 needs_review: false
 sources:
   - "Nexora's own text, examples and figures. Every graph is written once in _checks/dm/_figs14.py, and every number is worked out by _checks/dm/ch14_lessons.py."
-  - "PYQs: src/gate/questions.json (dm/graphs); every key derived again in _checks/dm/ch14_pyqs.py."
+  - "PYQs: src/gate/questions.json (dm/graphs); every key derived again in _checks/dm/_pyqs14.py."
   - "Facts checked against West, Introduction to Graph Theory, chapters 3, 5 and 7, and Rosen, Discrete Mathematics and Its Applications, chapter 10."
 updated: "2026-12-23"
 ---
@@ -278,7 +278,7 @@ Two sides, so 3 periods are enough.
 :::
 
 :::answer
-**3 periods.** a, b, q and r each have one or more free.
+**3 periods.** a, b, q and r each have one free.
 :::
 ::::
 

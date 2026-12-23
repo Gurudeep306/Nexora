@@ -2967,6 +2967,7 @@
           "reason": "False: $\\{o_0, o_2, i_3, i_4\\}$ is independent, so the maximum is 4."
         }
       ],
+      "shortcut": "Take an independent set of **4**: two outer vertices that are not neighbours, and two inner ones. So D is false. An outer cycle of 5 needs 3 colours, and 3 are enough: A is true.\n\n- **Works when:** you know the graph by heart: 10 vertices, degree 3, χ = 3, largest independent set 4, no Hamiltonian cycle.\n- **Fails when:** one edge is changed. Then check each number again.",
       "pitfalls": [
         "Confusing Hamiltonian path (exists) with Hamiltonian cycle (does not)."
       ],

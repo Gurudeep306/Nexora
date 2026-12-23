@@ -1362,6 +1362,7 @@
           "reason": "The hypercube has no odd cycle, so it does not need 3 colours."
         }
       ],
+      "shortcut": "One flipped bit changes the number of 1s by one, so even against odd: **χ = 2**. The farthest strings differ in all n places: diameter n. So **2/n**.\n\n- **Works when:** an edge changes exactly one bit, or any odd number of bits.\n- **Fails when:** an edge changes two bits. Then even stays even, and triangles appear.",
       "pitfalls": [
         "Confusing the diameter ($n$) with the number of vertices ($2^n$)."
       ],

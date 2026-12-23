@@ -216,6 +216,7 @@
           "reason": "Correct: equals 2 for even $n$ and 3 for odd $n$."
         }
       ],
+      "shortcut": "Test two sizes: n = 4 must give 2, and n = 3 must give 3. Only D gives both: 4 − 4 + 2 = 2 and 3 − 2 + 2 = **3**.\n\n- **Works when:** the options are formulas or numbers: put in one even and one odd n.\n- **Fails when:** several options pass. Then try one more value.",
       "verification": "$C_4$: $4-4+2=2$; $C_5$: $5-4+2=3$ ✓."
     },
     "cse-2002-a-5": {

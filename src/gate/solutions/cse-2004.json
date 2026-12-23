@@ -5279,6 +5279,7 @@
           "reason": "Fails for the cross example; it would hold only if the non-zeros sat inside an a×b submatrix."
         }
       ],
+      "shortcut": "Each chosen entry lies on one of the a + b lines, and no line holds two of them. So **at most a + b**.\n\n- **Works when:** some lines cover all non-zero entries, whichever they are.\n- **Fails when:** the exact number is asked. For that you need the **fewest** covering lines.",
       "pitfalls": [
         "Reading \"covered in a rows and b columns\" as \"inside the a×b intersection\" gives min{a,b}; the covering (union) reading is the König setting."
       ],
@@ -5499,6 +5500,7 @@
           "reason": "A proper 4-colouring is exhibited."
         }
       ],
+      "shortcut": "Start in one triangle with 1, 2, 3 and go from triangle to triangle: every next colour is **forced**. At the end two joined vertices are equal, so 3 fail. The answer is **4**.\n\n- **Works when:** each next vertex sees two different colours, so nothing was chosen.\n- **Fails when:** you chose a colour on the way. Then the clash proves nothing until the other choices fail too.",
       "pitfalls": [
         "Stopping at \"there is a triangle, so 3\": a triangle gives only a lower bound."
       ],

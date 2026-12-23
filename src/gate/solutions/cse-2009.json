@@ -110,6 +110,7 @@
           "reason": "$n$ colours are needed only for $K_n$, which has triangles for $n \\ge 3$."
         }
       ],
+      "shortcut": "No odd cycle means two sides, so at most 2 colours. The graph is connected with n ≥ 2, so there is an edge: exactly **2**.\n\n- **Works when:** there is at least one edge.\n- **Fails when:** the graph may have no edge at all. Then 1 colour is enough.",
       "verification": "Example: the path $a-b-c-d$ ($n=4$) is coloured 1,2,1,2 — two colours."
     },
     "cse-2009-cs-3": {

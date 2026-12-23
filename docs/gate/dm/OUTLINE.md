@@ -33,7 +33,7 @@ problem category. `content/gate-notes/_checks/dm/outline_pyq_assignment.py` fail
 | 11 | Graphs and degrees | `11-graphs` | Part I | 4 | 12 | 26 | 4 |
 | 12 | Connectivity and trees | `12-connectivity-and-trees` | Part J | 4 | 14 | 29 | 7 |
 | 13 | Tours and planar graphs | `13-tours-and-planarity` | Part K | 3 | 7 | 15 | 2 |
-| 14 | Colouring, matching and covers | `14-colouring-and-matching` | Part L | 5 | 12 | 20 | 10 |
+| 14 | Colouring, matching and covers | `14-colouring-and-matching` | Part L | 5 | 14 | 20 | 10 |
 | 15 | Revision | `15-revision` | Part M | 3 | 2 | 0 | 0 |
 | | **Total** | | | **57** | **182** | **392** | **83** |
 
@@ -862,6 +862,7 @@ problem category. `content/gate-notes/_checks/dm/outline_pyq_assignment.py` fail
 | Category | The animation | PYQs |
 |---|---|---|
 | Two colours or an odd cycle | Layers from a start vertex take the colours in turn; an edge inside a layer closes an odd cycle | **`cse-2026-1-cs-45`** `cse-2009-cs-2` |
+| What two sides force | Two sides are filled with all edges between them; equal sides give the most, and every piece can be turned round | — |
 
 ### dm-14-03-edge-colouring · Edge colouring
 
@@ -875,6 +876,7 @@ problem category. `content/gate-notes/_checks/dm/outline_pyq_assignment.py` fail
 | Category | The animation | PYQs |
 |---|---|---|
 | Colour the edges | At every vertex the colours must differ; each colour is one matching, taken off in turn | **`cse-2020-cs-52`** |
+| Rounds and timetables | One player stays in place and the others turn round it; each turn is a round, and with an odd number one rests | — |
 
 ### dm-14-04-matching · Matchings
 

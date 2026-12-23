@@ -159,6 +159,7 @@
           "reason": "5 is far more than needed."
         }
       ],
+      "shortcut": "A grid is 2-colourable like a chess board. The extra edge joins two fields of the **same** colour, so an odd cycle appears: **3**.\n\n- **Works when:** only one or two edges disturb a graph with two sides, and one new colour repairs it.\n- **Fails when:** there are many such edges. One new colour may then not be enough.",
       "verification": "Explicit 3-colouring given; the 5-cycle (0,0)-(0,1)-(0,2)-(1,2)-(2,2)-(0,0) rules out 2."
     },
     "it-2008-it-4": {
@@ -207,6 +208,7 @@
           "reason": "Two vertices dominate at most $2\\times 3 = 6 < 9$ nodes."
         }
       ],
+      "shortcut": "A chosen node settles itself and its two neighbours, so at least 9/3 = 3. The nodes 2, 5 and 8 do it: **3**.\n\n- **Works when:** the graph is a chain or a cycle: n/3, rounded up.\n- **Fails when:** the **largest** independent set is asked. For 9 nodes that is 5.",
       "pitfalls": [
         "Confusing maximal (cannot be extended) with maximum (largest possible)."
       ],

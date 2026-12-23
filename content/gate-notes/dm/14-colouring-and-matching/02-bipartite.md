@@ -12,7 +12,7 @@ status: published
 needs_review: false
 sources:
   - "Nexora's own text, examples and figures. Every graph is written once in _checks/dm/_figs14.py, and every number is worked out by _checks/dm/ch14_lessons.py."
-  - "PYQs: src/gate/questions.json (dm/graphs); every key derived again in _checks/dm/ch14_pyqs.py."
+  - "PYQs: src/gate/questions.json (dm/graphs); every key derived again in _checks/dm/_pyqs14.py."
   - "Facts checked against West, Introduction to Graph Theory, chapters 3, 5 and 7, and Rosen, Discrete Mathematics and Its Applications, chapter 10."
 updated: "2026-12-23"
 ---
@@ -24,7 +24,9 @@ the one thing that forbids it: an odd cycle.
 
 **Spot it:** “bipartite”, “2-colourable”, “contains no odd cycle”, or a rule that joins numbers or strings.
 
-A graph is **bipartite** if its vertices split into two sides and every edge runs across. Start anywhere and sort the vertices by
+A graph is **bipartite** if its vertices split into two sides and every edge runs across. 
+
+Start anywhere and sort the vertices by
 their distance: layer 0, 1, 2, … The layers must take the two colours in turn, so the answer is decided by one look: does an
 edge stay **inside a layer**?
 
@@ -54,10 +56,10 @@ No edge joins 2 to 4 or 3 to 5.
 ::::
 
 :::trick{#trick-label title="A label that every edge flips" depth="quick"}
-Look for something that is even or odd and that **every edge changes**: the number itself, the count of 1s, row + column. Then even against odd are the two sides.
+Find something even or odd that **every edge changes**: the number, the count of 1s, row + column. Even against odd are the two sides.
 
 - **Works when:** vertices are numbers, strings or places, and the rule is the same for all edges.
-- **Fails when:** some edge keeps the label. A chess king may step from (1, 1) to (2, 2), and three of its fields form a triangle.
+- **Fails when:** some edge keeps the label. A chess king moves from (1, 1) to (2, 2): row + column stays even.
 - **Example:** a knight changes row + column by 3. So its graph is bipartite.
 :::
 

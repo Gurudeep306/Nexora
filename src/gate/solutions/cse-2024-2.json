@@ -6985,7 +6985,7 @@
         "number": 2,
         "matchesKey": true
       },
-      "shortcut": "A graph is 2-colourable iff it has no odd cycle. Here all edges connect alternate classes around the octagon, so no odd cycle exists.",
+      "shortcut": "Number the octagon 1 to 8. Every edge drawn, chords too, joins an **odd to an even** number. So odd against even are the two colours: 2.\n\n- **Works when:** one label (even or odd, light or dark) changes along **every** edge.\n- **Fails when:** a single edge joins two vertices with the same label. Then there may be an odd cycle: look for it.",
       "pitfalls": [
         "Being misled by the many crossings and the \"star\" look into answering 3 or 4 — crossings are irrelevant to colouring.",
         "Assuming the crossing diagonals create triangles: e.g. $v_0, v_1, v_3$ is not a triangle because $v_1v_3$ is not an edge."

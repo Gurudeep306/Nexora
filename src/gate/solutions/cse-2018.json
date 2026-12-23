@@ -1492,6 +1492,7 @@
         "number": 3,
         "matchesKey": true
       },
+      "shortcut": "Find a triangle: at least 3. Then walk on: each next vertex sees two colours and gets the third. No clash, so **3**.\n\n- **Works when:** a clique gives a number and a colouring reaches the same number.\n- **Fails when:** the two numbers differ. A wheel with a rim of 5 has no clique of 4, and still needs 4.",
       "animation": {
         "kind": "graph",
         "directed": false,

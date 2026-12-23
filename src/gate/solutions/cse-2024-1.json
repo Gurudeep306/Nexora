@@ -6281,7 +6281,7 @@
           "reason": "False: in $K_k$ all degrees are $k - 1$; the correct bound is a vertex of degree at least $k - 1$."
         }
       ],
-      "shortcut": "Test the extreme graphs: $K_k$ (kills D: degrees $k-1$) and an odd cycle $C_5$ (kills A: $\\chi = 3$, no triangle). (B) is pigeonhole, (C) is \"classes can't be merged\".",
+      "shortcut": "Test on $C_5$ (χ = 3, no triangle): A falls. Test on $K_k$ (all degrees k − 1): D falls. B and C are the two known facts: n vertices share k colours, and each pair of colours needs an edge.\n\n- **Works when:** the options say “always”: one small graph strikes an option out.\n- **Fails when:** an option passes both graphs. That is no proof; look for the reason.",
       "pitfalls": [
         "Confusing \"$\\chi \\ge \\omega$\" (clique number is a lower bound) with equality — that is what (A) claims.",
         "Off-by-one in (D): Brooks-type bounds give $\\Delta \\ge k - 1$, not $\\ge k$."

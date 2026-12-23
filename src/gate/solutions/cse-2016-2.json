@@ -711,6 +711,7 @@
         "number": 4,
         "matchesKey": true
       },
+      "shortcut": "Four colour theorem: **4** are enough. And $K_4$ is planar, so 3 are not.\n\n- **Works when:** the question is about **every** planar graph.\n- **Fails when:** one certain graph is given. A planar graph without a triangle needs only 3.",
       "pitfalls": [
         "Answering 5 (the Five Colour Theorem is an easier but weaker bound) or 6 (from the degree ≤ 5 argument)."
       ],

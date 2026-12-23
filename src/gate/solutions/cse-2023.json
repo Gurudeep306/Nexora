@@ -8113,7 +8113,7 @@
           "reason": "Greedy depends on the vertex order; on the path $v_1v_3v_4v_2$ it uses 3 colours while $\\chi=2$. Computing $\\chi$ is NP-hard, so no simple greedy rule can guarantee it."
         }
       ],
-      "shortcut": "Remember: greedy colouring is always **proper** and uses $\\le\\Delta+1$ colours; it is **not** optimal (order-dependent) and can **not** promise $\\le\\Delta$ ($K_n$ needs $n=\\Delta+1$).",
+      "shortcut": "A vertex has at most Δ neighbours, so one of the first **Δ + 1** colours is free: A and B. $K_3$ needs Δ + 1 = 3: C falls. The path a–c–d–b in the order a, b, c, d gets 3 instead of 2: D falls.\n\n- **Works when:** greedy takes the smallest free colour, in any order.\n- **Fails when:** the question says “for some order”. Then greedy can always reach χ.",
       "pitfalls": [
         "Believing greedy is optimal: it is optimal for *some* order, but the question fixes the order $v_1,\\dots,v_n$ arbitrarily.",
         "Mixing up Brooks' theorem ($\\chi\\le\\Delta$ except complete graphs and odd cycles) with what greedy achieves."

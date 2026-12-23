@@ -5845,7 +5845,7 @@
           "reason": "Triangle: $\\{y, z\\}$ is a clique of size $2 = k$, but $z$ is omitted by the cover $\\{x, y\\}$. (A clique of size $k$ needs only $k - 1$ of its vertices.)"
         }
       ],
-      "shortcut": "Only a *local counting* condition can force membership: \"$v$ out ⇒ all neighbours in\" gives the degree bound. Path, cycle and clique conditions are all satisfied by a triangle-sized graph where some vertex is optional.",
+      "shortcut": "Suppose v is **not** in S. Then all its neighbours are, so at most k. A degree of k + 1 is impossible: **A**. A triangle (k = 2) strikes out the other options.\n\n- **Works when:** the degree is **above** the size of the cover.\n- **Fails when:** the degree is only k. In a triangle every vertex can stay out.",
       "pitfalls": [
         "For (D): a $k$-clique needs $k-1$ cover vertices, not $k$, so one of its vertices may be skipped.",
         "Forgetting that \"always\" must hold for **every** minimum cover $S$, not just one."
@@ -7195,7 +7195,7 @@
           "reason": "Θ(|E| log |V|) is the cost of heap-based algorithms (Dijkstra/Prim); 2-colouring needs no priority queue and is linear."
         }
       ],
-      "shortcut": "2-colorable = bipartite = no odd cycle; bipartiteness test = one BFS = linear time.",
+      "shortcut": "2-colourable = bipartite = **no odd cycle**. A single breadth-first search colours layer by layer and reads every edge a fixed number of times: Θ(V + E).\n\n- **Works when:** there are 2 colours and an adjacency list.\n- **Fails when:** there are 3 colours: no fast algorithm is known. With a matrix the search takes Θ(V²).",
       "pitfalls": [
         "Reading (A)/(B) as \"must contain\": they say \"may contain\", so only possibility matters.",
         "Picking (D) because it resembles graph-algorithm complexities like Prim or Dijkstra."
@@ -7543,7 +7543,7 @@
         "number": 34,
         "matchesKey": true
       },
-      "shortcut": "Matchings of a path on n vertices = Fibonacci F(n+1) with F(1)=F(2)=1: F(9) = 34.",
+      "shortcut": "The last vertex is alone, or paired with the one before: M(n) = M(n − 1) + M(n − 2). Write 1, 1, 2, 3, 5, 8, 13, 21, **34** for 0 to 8 vertices.\n\n- **Works when:** the graph is a path and the empty matching counts.\n- **Fails when:** the path is closed to a cycle. Then add M(n − 2) once more: 34 + 13 = 47 for 8 vertices.",
       "pitfalls": [
         "Forgetting the empty matching (gives 33).",
         "Counting only maximum or perfect matchings (P₈ has exactly 1 perfect matching).",
