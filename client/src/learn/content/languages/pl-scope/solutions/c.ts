@@ -46,5 +46,44 @@ int main(void) {
     return 0;
 }
 `,
+  marks: prog`
+#include <stdio.h>
+
+int main(void) {
+    int pupils;
+    if (scanf("%d", &pupils) != 1) return 1;
+    for (int p = 0; p < pupils; p++) {
+        int sum = 0;
+        for (int k = 0; k < 3; k++) {
+            int mark;
+            if (scanf("%d", &mark) != 1) return 1;
+            sum += mark;
+        }
+        printf("%d\n", sum);
+    }
+    return 0;
+}
+`,
+  limit: prog`
+#include <stdio.h>
+
+int limit = 50;
+
+int above(int speed, int allowed) {
+    return speed > allowed ? speed - allowed : 0;
+}
+
+int main(void) {
+    int speed, school;
+    if (scanf("%d %d", &speed, &school) != 2) return 1;
+    if (school == 1) {
+        int limit = 30;
+        printf("%d\n", above(speed, limit));
+    } else {
+        printf("%d\n", above(speed, limit));
+    }
+    return 0;
+}
+`,
 }
 export default solutions

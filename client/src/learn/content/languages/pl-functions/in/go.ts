@@ -11,10 +11,12 @@ func square(x int) int {
 y := square(a) + square(b)       // @start,call,ret,add
 fmt.Println(y)                   // @done`,
     'pl-fn-args': prog`
-func divide(total, size int) (int, int) { // @bind
-	return total / size, total % size // @work,pack
+func divide(total, size int) (   // @bind
+	int, int) {
+	return total / size,         // @work1,pack
+		total % size             // @work2
 }
-q, r := divide(a, b)             // @start,call,unpack
+q, r := divide({=a}, {=b})       // @start,call,unpack
 fmt.Println(q, r)                // @done`,
     'pl-fn-stack': prog`
 func max2(a, b int) int {
@@ -34,14 +36,16 @@ func area(w, h int) int {        // @two,stop
 	return w * h
 }`,
     'pl-fn-default': prog`
-func totalWith(price, percent int) int { // @bind
-	return price + price*percent/100 // @work
+func totalWith(price,            // @bind
+	percent int) int {
+	return price +               // @work
+		price*percent/100
 }
 func total(price int) int {
 	return totalWith(price, 18)  // @fill
 }
-fmt.Println(total(a))            // @call1,done1
-fmt.Println(totalWith(a, b))     // @call2,done2`,
+total({=a})                      // @call1,done1
+totalWith({=a}, {=b})            // @call2,done2`,
   },
   syntax: {
     define: [
@@ -280,7 +284,7 @@ package main
 import "fmt"
 
 func square(x int) int {
-	fmt.Println("squaring", x)
+	x = x * x
 }
 
 func main() {
@@ -288,6 +292,7 @@ func main() {
 }
 `,
       kind: 'compile',
+      line: 6,
       shows: './main.go:7:1: missing return',
       match: 'missing return',
       why: 'The function promises an int but never hands one back.',
@@ -297,7 +302,6 @@ package main
 import "fmt"
 
 func square(x int) int {
-	fmt.Println("squaring", x)
 	return x * x
 }
 
@@ -305,7 +309,7 @@ func main() {
 	fmt.Println(square(7))
 }
 `,
-      out: 'squaring 7\n49\n',
+      out: '49\n',
     },
     params: {
       code: prog`
@@ -322,6 +326,7 @@ func main() {
 }
 `,
       kind: 'compile',
+      line: 10,
       shows: './main.go:10:23: not enough arguments in call to quotient',
       match: 'not enough arguments in call',
       why: 'Two parameters need two arguments. The compiler counts them.',
@@ -359,6 +364,7 @@ func main() {
 }
 `,
       kind: 'compile',
+      line: [5, 9, 14],
       shows: './main.go:9:6: area redeclared in this block',
       match: 'redeclared',
       why: 'In Go a name belongs to one function only.',
@@ -397,6 +403,7 @@ func main() {
 }
 `,
       kind: 'compile',
+      line: [5, 7],
       shows: './main.go:5:41: syntax error: unexpected = in parameter list',
       match: 'syntax error',
       why: 'Go has no default values. A second function fills the value in.',
@@ -446,6 +453,28 @@ func main() {
 `,
       out: '25\n',
     },
+    minutes: {
+      before: prog`
+package main
+
+import "fmt"
+`,
+      lines: [
+        'func split(all int) (int, int) {',
+        '\tminutes := {{all / 60|all % 60}}',
+        '\tseconds := all % 60',
+        '\treturn {{minutes, seconds|seconds, minutes}}',
+        '}',
+      ],
+      free: [[1, 2]],
+      after: prog`
+func main() {
+	m, s := split(130)
+	fmt.Println(m, s)
+}
+`,
+      out: '2 10\n',
+    },
   },
   makes: {
     cube: {
@@ -465,6 +494,7 @@ func main() {
 	fmt.Println(cube(n))
 }
 `,
+      idiom: 'Go has no sign for powers. Multiplying is the usual way.',
     },
     order: {
       starter: prog`
@@ -484,6 +514,7 @@ func main() {
 	fmt.Println(low, high)
 }
 `,
+      idiom: 'Go has `min` and `max` built in: `return min(a, b), max(a, b)`.',
     },
     total: {
       starter: prog`
@@ -511,6 +542,59 @@ func main() {
 	}
 }
 `,
+      idiom: 'The short function calls the full one, so the sum stands in one place.',
+    },
+    four: {
+      starter: prog`
+package main
+
+import "fmt"
+
+func max2(a, b int) int {
+	if a > b {
+		return a
+	}
+	return b
+}
+
+func max4(a, b, c, d int) int {
+	// only call max2 in here
+	return max2(a, b)
+}
+
+func main() {
+	var a, b, c, d int
+	fmt.Scan(&a, &b, &c, &d)
+	fmt.Println(max4(a, b, c, d))
+}
+`,
+      idiom: 'The built-in `max(a, b, c, d)` takes as many as you like.',
+    },
+    area: {
+      starter: prog`
+package main
+
+import "fmt"
+
+func areaRect(w, h int) int {
+	return w * h
+}
+
+func areaSquare(side int) int {
+	return side
+}
+
+func main() {
+	var w, h int
+	count, _ := fmt.Scan(&w, &h)
+	if count == 2 {
+		fmt.Println(areaRect(w, h))
+	} else {
+		fmt.Println(areaSquare(w))
+	}
+}
+`,
+      idiom: 'Two clear names, one calling the other: that is the Go way.',
     },
   },
   questions: {
@@ -526,7 +610,7 @@ func main() {
 	fmt.Println(x + y)
 }` },
     'fn-dflt-how': { answer: 2, explain: 'There are no default values and no overloads, so the short version gets a name of its own.' },
-    'fn-par-two': { options: ['`low := order(9, 4)`', '`(low, high) := order(9, 4)`', '`low, high := order(9, 4)`'], answer: 2, explain: 'Two values need two names on the left: low is 4, high is 9.' },
+    'fn-par-two': { options: ['`low := order(9, 4)`', '`(low, high) := order(9, 4)`', '`low, high := order(9, 4)`'], answer: 2, miss: ['Two values do not fit into one name.', 'No brackets on the left in Go.', ''], explain: 'Two values need two names on the left: low is 4, high is 9.' },
   },
 }
 export default pack
