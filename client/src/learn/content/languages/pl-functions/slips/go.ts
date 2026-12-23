@@ -1,5 +1,7 @@
 import type { PackSlips } from '../../pack'
 import { prog } from '../../prog'
+import { swap } from '../../swap'
+import solutions from '../solutions/go'
 
 /** Wrong programs with a reply of their own (pages.ts, `slips`). Only the checker reads them. */
 const slips: PackSlips = {
@@ -70,6 +72,7 @@ func main() {
 	fmt.Println(low, high)
 }
 `,
+    sign: swap(solutions.order, ['a < b', 'a * a < b * b']),
   },
   four: {
     'first-two': prog`
@@ -117,6 +120,7 @@ func main() {
 	fmt.Println(max4(a, b, c, d))
 }
 `,
+    'last-two': swap(solutions.four, ['max2(max2(a, b), max2(c, d))', 'max2(c, d)']),
   },
   area: {
     side: prog`
@@ -165,6 +169,7 @@ func main() {
 	}
 }
 `,
+    twice: swap(solutions.area, ['areaRect(side, side)', '2 * side']),
   },
   total: {
     rupees: prog`
@@ -213,6 +218,7 @@ func main() {
 	}
 }
 `,
+    early: swap(solutions.total, ['price*percent/100', 'price/100*percent']),
   },
 }
 export default slips

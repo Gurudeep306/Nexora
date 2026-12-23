@@ -40,11 +40,11 @@ for range {=calls} {
 	tick()                       // @done
 }`,
     'pl-scope-lookup': prog`
-var x, total = 1, 7              // @search
+var x, total = 1, 7              // @room2
 func main() {
-	x, w := 2, 5                 // @search
+	x, w := 2, 5                 // @room1
 	{
-		y := 3                   // @search
+		y := 3                   // @room0
 		fmt.Println({=name})     // @start,found,error
 	}
 }`,
@@ -622,6 +622,7 @@ func main() {
 	} else {
 		fmt.Println(above(speed, limit))
 	}
+	fmt.Println(limit)
 }
 `,
       idiom: 'It works, but `schoolLimit` would be clearer than a second `limit`.',

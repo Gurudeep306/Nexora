@@ -34,6 +34,8 @@ export const message: Page = {
       slips: [
         { id: 'stops', out: ['82\n74\n', '82\nunknown\n', 'unknown\n', 'unknown\n'], say: 'It says unknown and then leaves the loop. Someone may still be waiting after that name.' },
         { id: 'silent', out: ['82\n74\n', '82\n91\n', '', ''], say: 'Names that are not in the list leave no trace. What should be printed for them?' },
+        { id: 'both', out: ['82\n74\n', '82\nunknown\nNone\n91\n', 'unknown\nNone\n', 'unknown\nNone\nunknown\nNone\n'], say: 'After “unknown” comes None: the mark is still printed for a missing name. What should happen only when there is one?', langs: ['python'] },
+        { id: 'still-stops', out: ['82\n74\n', { stops: { python: 'NoneType', js: 'TypeError', java: 'NullPointerException', go: 'nil pointer', rust: 'None' } }, { stops: { python: 'NoneType', js: 'TypeError', java: 'NullPointerException', go: 'nil pointer', rust: 'None' } }, { stops: { python: 'NoneType', js: 'TypeError', java: 'NullPointerException', go: 'nil pointer', rust: 'None' } }], say: 'It still stops at a name it doesn’t know. What does find hand back then, and what does the next line do with it?', langs: ['python', 'js', 'java', 'go', 'rust'] },
       ],
     },
     {
@@ -87,11 +89,12 @@ export const repeat: Page = {
         { input: '1\n7\n', output: '7\n' },
         { input: '4\n12 8 30 9\n', output: '8\n' },
         { input: '2\n640 500\n', output: '500\n' },
+        { input: '2\n2000000 1500000\n', output: '1500000\n' },
       ],
       hints: ['Try one number: 7. Then try −7.', 'Look at the value smallest starts with. Is it in your list?', 'Start with the first number of the list instead of 0.'],
       slips: [
-        { id: 'from-zero', out: ['-9\n', '0\n', '0\n', '0\n'], say: 'Right only when a number is below 0. What does best hold before the first number?' },
-        { id: 'from-hundred', out: ['-9\n', '7\n', '8\n', '100\n'], say: 'A list of only large numbers gives 100. No fixed start is safe: where could the first best come from?' },
+        { id: 'from-zero', out: ['-9\n', '0\n', '0\n', '0\n', '0\n'], say: 'Right only when a number is below 0. What does best hold before the first number?' },
+        { id: 'from-hundred', out: ['-9\n', '7\n', '8\n', '100\n', '100\n'], say: 'A list of only large numbers gives 100. No fixed start is safe, however large: where could the first best come from?' },
       ],
     },
     {
@@ -145,6 +148,7 @@ export const look: Page = {
       slips: [
         { id: 'counts-all', out: ['5\n', '0\n', '3\n', '3\n'], say: 'That counts every pass in the list. What should happen to run at a fail?' },
         { id: 'last-row', out: ['3\n', '0\n', '1\n', '1\n'], say: 'With 40, 41, 39, 55 you get 1. Which of the two variables remembers the longest row?' },
+        { id: 'starts-at-one', out: ['4\n', '0\n', '2\n', '2\n'], say: 'Some streaks are one too long. How many passes in a row are there right after a fail?' },
       ],
     },
     {
@@ -198,6 +202,8 @@ export const halve: Page = {
       slips: [
         { id: 'tenth', out: ['80\n', '30\n', '50\n', '41\n'], say: '100 should become 90 before delivery, and here it becomes 10. Which step does that?' },
         { id: 'ten-off', out: ['80\n', '110\n', '290\n', '200\n'], say: 'Right for 100, wrong for 300. Is it 10 off, or 10%?' },
+        { id: 'over-hundred', out: ['80\n', '120\n', '270\n', '209\n'], say: 'Right for 300, wrong for exactly 100. The task says “from 100 on”: is 100 part of that?' },
+        { id: 'with-point', out: ['80\n', '110.0\n', '270.0\n', '209.0\n'], say: 'The value is right, but it has a decimal point now. Which division stays with whole numbers?', langs: ['python'] },
       ],
     },
     {
@@ -254,6 +260,7 @@ export const tests: Page = {
       slips: [
         { id: 'one-left', out: ['0\n', '50\n', '50\n', '100\n', '100\n', '100\n'], say: 'One mistake is gone. The oldest visitor still pays too much: which line can never be reached?' },
         { id: 'other-left', out: ['0\n', '50\n', '100\n', '100\n', '100\n', '70\n'], say: 'One mistake is gone. At 17 it is still wrong: check the edge between 50 and 100.' },
+        { id: 'edge-64', out: ['0\n', '50\n', '50\n', '100\n', '70\n', '70\n'], say: 'At 64 the price is already 70. From which age does it change?' },
       ],
     },
     {

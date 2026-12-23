@@ -2,7 +2,7 @@ import type { Checkpoint } from '../shape'
 
 const A = 'june 4\nAsha 120\nRavi ten\nTara -5\nMeena 90\n'
 const B = 'july 2\nZoya 40\nIsha 60\n'
-const C = 'may 4\nDev 0\nOmar 70\nTara ?\nIsha 200\n'
+const C = 'may 4\nDev 0\nOmar 70\nTara 2o0\nIsha 200\n'
 /** Three outputs, one under the other. */
 const under = (so: string[], more: string[]) => more.map((s, i) => so[i] + s)
 const check = ['Line 2: not a number\nLine 3: not above 0\nGood lines: 2\n', 'Good lines: 2\n', 'Line 1: not above 0\nLine 3: not a number\nGood lines: 2\n']
@@ -32,12 +32,13 @@ const checkpoint: Checkpoint = {
       tests: [
         { input: 'june 3\nAsha 120\nRavi ten\nMeena 90\n', output: 'Line 2: not a number\nGood lines: 2\n' },
         { input: B, output: check[1] },
-        { input: 'may 3\nDev x\nOmar 70\nTara ?\n', output: 'Line 1: not a number\nLine 3: not a number\nGood lines: 1\n' },
+        { input: 'may 3\nDev x\nOmar 70\nTara 1o0\n', output: 'Line 1: not a number\nLine 3: not a number\nGood lines: 1\n' },
       ],
       hints: ['Turning a word into a number can fail. Plan for it at that place.', 'Deal with the failure inside the loop. Then the next line still gets its turn.', 'Count a line as good only after its number has worked. The first line is line 1.'],
       slips: [
         { id: 'stops', out: ['Line 2: not a number\nGood lines: 1\n', check[1], 'Line 1: not a number\nGood lines: 0\n'], say: 'It ends at the first bad line. Meena typed hers correctly, and nobody reads it.' },
         { id: 'from-zero', out: ['Line 1: not a number\nGood lines: 2\n', check[1], 'Line 0: not a number\nLine 2: not a number\nGood lines: 1\n'], say: 'The wrong line is blamed. People count from 1.' },
+        { id: 'begins', out: ['Line 2: not a number\nGood lines: 2\n', check[1], 'Line 1: not a number\nGood lines: 2\n'], say: 'Tara typed `1o0`, with a letter in it. It begins like a number, but the whole text has to be one.', langs: ['c', 'cpp', 'js'] },
       ],
     },
     {
@@ -53,6 +54,7 @@ const checkpoint: Checkpoint = {
       slips: [
         { id: 'zero-ok', out: [check[0], check[1], 'Line 3: not a number\nGood lines: 3\n'], say: 'Dev pays 0, and that line counts as good. Which amounts are above 0?' },
         { id: 'one-reason', out: ['Line 2: not a number\nLine 3: not a number\nGood lines: 2\n', check[1], 'Line 1: not a number\nLine 3: not a number\nGood lines: 2\n'], say: 'Tara typed −5, and that is a number. Someone who gets the wrong reason looks in the wrong place.' },
+        { id: 'begins', out: [check[0], check[1], 'Line 1: not above 0\nGood lines: 3\n'], say: 'Tara typed `2o0`, with a letter in it. It begins like a number, but the whole text has to be one.', langs: ['c', 'cpp', 'js'] },
       ],
     },
     {
@@ -128,13 +130,13 @@ const checkpoint: Checkpoint = {
       ],
     },
     {
-      id: 'largest',
+      id: 'warmer',
       stop: 'pl-debugging',
       kind: 'line',
-      q: 'It should print the largest number, but it prints 0. Tap the line that is wrong.',
+      q: 'It should count the days that were warmer than the day before, but it prints 3. Tap the line that is wrong.',
       forms: [
-        { with: { a: -5, b: -2, c: -9 }, want: '-2' },
-        { with: { a: -8, b: -3, c: -4 }, want: '-3' },
+        { with: { a: 20, b: 23, c: 21, d: 25 }, want: '2' },
+        { with: { a: 20, b: 24, c: 23, d: 22 }, want: '1' },
       ],
     },
     {

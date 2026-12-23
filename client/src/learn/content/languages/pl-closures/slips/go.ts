@@ -1,5 +1,7 @@
 import type { PackSlips } from '../../pack'
 import { prog } from '../../prog'
+import { swap } from '../../swap'
+import solutions from '../solutions/go'
 
 /** Wrong programs with a reply of their own (pages.ts, `slips`). Only the checker reads them. */
 const slips: PackSlips = {
@@ -44,6 +46,7 @@ func main() {
 	fmt.Println(applyTimes(addThree, n, x))
 }
 `,
+    lost: swap(solutions.times, ['		x = f(x)', '		f(x)']),
   },
   big: {
     zero: prog`
@@ -100,6 +103,8 @@ func main() {
 	fmt.Println(countIf(xs, func(k int) bool { return k >= 10 }))
 }
 `,
+    small: swap(solutions.big, ['k > 10', 'k < 10']),
+    sum: swap(solutions.big, ['count++', 'count += x']),
   },
   running: {
     echo: prog`
@@ -186,6 +191,8 @@ func main() {
 	}
 }
 `,
+    'two-only': swap(solutions.table, ['k <= 3', 'k < 3']),
+    plus: swap(solutions.table, ['n * k', 'n + k']),
   },
   evens: {
     all: prog`
@@ -222,6 +229,8 @@ func main() {
 	fmt.Println(total)
 }
 `,
+    odd: swap(solutions.evens, ['x%2 == 0', 'x%2 != 0']),
+    'how-many': swap(solutions.evens, ['total += x * x', 'total++']),
   },
 }
 export default slips

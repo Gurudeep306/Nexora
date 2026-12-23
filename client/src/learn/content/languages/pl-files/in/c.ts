@@ -474,6 +474,7 @@ int main(void) {
       idiom: '`fputs(word, f)` writes a text, and `fputc(\'\\n\', f)` one character.',
       starter: prog`
 #include <stdio.h>
+#include <string.h>
 
 int main(void) {
     int count;
@@ -491,8 +492,7 @@ int main(void) {
     f = fopen("list.txt", "r");
     while (fgets(word, sizeof word, f)) {
         number++;
-        word[sizeof word - 1] = '\0';
-        for (char *p = word; *p; p++) if (*p == '\n') *p = '\0';
+        word[strcspn(word, "\n")] = '\0';
         printf("%d %s\n", number, word);
     }
     fclose(f);

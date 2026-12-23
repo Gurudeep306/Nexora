@@ -52,7 +52,7 @@ export const ends: Algorithm = {
       t.step('unpack', 'The square brackets take the pair apart again: one name for each part.')
       S.clear()
       t.step('after', 'Two plain ints in main, from one call.')
-    })
+    }, { snug: true })
   },
 }
 
@@ -105,7 +105,7 @@ export const parts: Algorithm = {
       }
       t.print(String(less))
       t.step('after', k === 3 ? 'Every part is the same, so a is not earlier.' : `${a[k]} is ${less ? 'less' : 'more'} than ${b[k]}. a < b is ${less}${k < 2 ? ', whatever comes after' : ''}.`)
-    })
+    }, { snug: true })
   },
 }
 
@@ -157,7 +157,7 @@ export const maybe: Algorithm = {
       if (full) S.put('box', 1, a[hit], 'active')
       t.print(full ? String(a[hit]) : 'none')
       t.step(full ? 'use' : 'empty', full ? `Now *r is safe, and gives ${a[hit]}.` : 'So main prints none, and never opens the box.')
-    })
+    }, { snug: true })
   },
 }
 
@@ -211,7 +211,7 @@ export const lazy: Algorithm = {
       O.clear()
       for (let k = 0; k < need; k++) A.role(k, 'dim')
       t.step('after', got === n && need < a.length ? `${n} came out, and the loop breaks off. ${a.length - need} item${a.length - need === 1 ? ' was' : 's were'} never touched.` : `The vector is over. ${got} came out.`)
-    })
+    }, { snug: true })
   },
 }
 

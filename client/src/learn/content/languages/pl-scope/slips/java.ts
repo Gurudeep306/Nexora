@@ -1,5 +1,7 @@
 import type { PackSlips } from '../../pack'
 import { prog } from '../../prog'
+import { swap } from '../../swap'
+import solutions from '../solutions/java'
 
 /** Wrong programs with a reply of their own (pages.ts, `slips`). Only the checker reads them. */
 const slips: PackSlips = {
@@ -40,6 +42,8 @@ public class Main {
     }
 }
 `,
+    grand: swap(solutions.marks, ['        for (int p = 0', '        int sum = 0;\n        for (int p = 0'], ['            int sum = 0;\n', ''], ['            System.out.println(sum);\n        }\n', '        }\n        System.out.println(sum);\n']),
+    'each-mark': swap(solutions.marks, ['                sum += mark;\n            }\n            System.out.println(sum);\n', '                sum += mark;\n                System.out.println(sum);\n            }\n']),
   },
   add: {
     last: prog`
@@ -132,6 +136,7 @@ public class Main {
     }
 }
 `,
+    'each-time': swap(solutions.best, ['best = n;\n', 'best = n;\n        System.out.println(best);\n'], ['look(in.nextInt());\n        System.out.println(best);\n', 'look(in.nextInt());\n']),
   },
   highest: {
     own: prog`
@@ -167,6 +172,8 @@ public class Main {
     }
 }
 `,
+    stuck: swap(solutions.highest, ['n > top', 'n < top']),
+    adds: swap(solutions.highest, ['if (n > top) top = n;', 'top += n;']),
   },
   limit: {
     fifty: prog`
@@ -189,6 +196,7 @@ public class Main {
         } else {
             System.out.println(above(speed, limit));
         }
+        System.out.println(limit);
     }
 }
 `,
@@ -211,9 +219,11 @@ public class Main {
         } else {
             System.out.println(above(speed, limit));
         }
+        System.out.println(limit);
     }
 }
 `,
+    leaks: swap(solutions.limit, ['int limit = 30', 'limit = 30']),
   },
 }
 export default slips

@@ -34,7 +34,7 @@ function area(side) {            // @one
 function area(w, h) {            // @two
   return w * h;
 }
-console.log(area(args));         // @call,stop`,
+console.log(area({=args}));        // @call,stop`,
     'pl-fn-default': prog`
 function total(price,            // @bind
                percent = 18) {   // @fill
@@ -42,8 +42,8 @@ function total(price,            // @bind
   return price
     + Math.trunc(tax / 100);
 }
-total({=a});                     // @call1,done1
-total({=a}, {=b});               // @call2,done2`,
+console.log(total({=a}));        // @call1,done1
+console.log(total({=a}, {=b}));  // @call2,done2`,
   },
   syntax: {
     define: [

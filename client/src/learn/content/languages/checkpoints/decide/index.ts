@@ -4,17 +4,29 @@ import type { Checkpoint } from '../shape'
 const GAMES: [number, number[]][] = [
   [42, [50, 35, 42]],
   [7, [7]],
-  [90, [10, 20, 30, 40, 50, 60, 70]],
+  [90, [10, 20, 30, 40, 50, 60, 70, 80]],
   [90, [50, 75, 88, 94, 91, 89, 90]],
+  // One more line after the correct guess, and the right guess one round too late.
+  [42, [50, 42, 10]],
+  [90, [10, 20, 30, 40, 50, 60, 70, 90]],
 ]
 const input = ([secret, guesses]: [number, number[]]) => [secret, ...guesses].join('\n') + '\n'
 const word = (guess: number, secret: number) => (guess > secret ? 'too high' : guess < secret ? 'too low' : 'correct')
 /** The answers to the guesses, with a bar behind each when `bar` says how long. */
 const answers = ([secret, guesses]: [number, number[]], bar: (away: number) => number = () => 0) =>
   guesses.map((g) => `${g}: ${word(g, secret)} ${'*'.repeat(bar(g - secret))}`.trimEnd() + '\n').join('')
+/** The guesses that are answered: up to the correct one, and at most `most`. */
+const played = ([secret, guesses]: [number, number[]], most = 7): [number, number[]] => {
+  const at = guesses.indexOf(secret)
+  return [secret, guesses.slice(0, Math.min(at < 0 ? guesses.length : at + 1, most))]
+}
 const out = (secret: number) => `Out of tries. It was ${secret}.\n`
-const ends = ['You got it in 3 tries!\n', 'You got it in 1 try!\n', out(90), 'You got it in 7 tries!\n']
-const inSix = ([secret, guesses]: [number, number[]]): [number, number[]] => [secret, guesses.slice(0, 6)]
+const end = ([secret, guesses]: [number, number[]]) => (guesses.at(-1) !== secret ? out(secret) : `You got it in ${guesses.length} ${guesses.length === 1 ? 'try' : 'tries'}!\n`)
+/** The games in which the secret is guessed, with no limit yet. */
+const FOUND = GAMES.filter(([secret, guesses]) => guesses.includes(secret))
+const SEVEN = GAMES.map((g) => played(g))
+const SIX = GAMES.map((g) => played(g, 6))
+const EIGHT = GAMES.map((g) => played(g, 8))
 const bar = (away: number) => Math.min(Math.abs(away), 20)
 
 const checkpoint: Checkpoint = {
@@ -50,34 +62,36 @@ const checkpoint: Checkpoint = {
       id: 'again',
       title: 'Until it is right',
       task: 'Now there are more guesses, one per line. Answer each of them, and stop after the correct one.',
-      tests: GAMES.filter((_, i) => i !== 2).map((g) => ({ input: input(g), output: answers(g) })),
+      tests: FOUND.map((g) => ({ input: input(g), output: answers(played(g, Infinity)) })),
       hints: ['How often it repeats is not known, so this is a job for `while`.', 'Keep a name such as `found`. It starts as false, and the correct guess turns it to true.', 'Read the next guess **inside** the loop, before you answer it.'],
       slips: [
-        { id: 'stuck', out: [null, '7: correct\n', null], say: 'It answers the first guess for ever. Where does your loop read the next one?' },
-        { id: 'silent', out: ['50: too high\n35: too low\n', '', answers(GAMES[3]).replace('90: correct\n', '')], say: 'It stops without a word when the guess is right. The correct one gets an answer too.' },
+        { id: 'stuck', out: FOUND.map((g) => (g[1][0] === g[0] ? answers(g) : null)), say: 'It answers the first guess for ever. Where does your loop read the next one?' },
+        { id: 'silent', out: FOUND.map((g) => answers(played(g, Infinity)).replace(/\d+: correct\n/, '')), say: 'It stops without a word when the guess is right. The correct one gets an answer too.' },
+        { id: 'goes-on', out: FOUND.map((g) => answers(g)), say: 'The guess was right, and the program went on asking. What should end the loop?' },
       ],
     },
     {
       id: 'seven',
       title: 'Seven tries',
       task: 'Allow at most 7 guesses. At the end print `You got it in 3 tries!` with the right number, or `Out of tries. It was 90.` with the secret.',
-      tests: GAMES.map((g, i) => ({ input: input(g), output: answers(g) + ends[i] })),
+      tests: GAMES.map((g, i) => ({ input: input(g), output: answers(SEVEN[i]) + end(SEVEN[i]) })),
       hints: ['Count the guesses. The loop goes on while two things are true.', 'After the loop there are two endings: found, or not found.', 'One try is a `try`, more are `tries`. That is one more small choice.'],
       slips: [
-        { id: 'six', out: GAMES.map((g, i) => answers(inSix(g)) + (i < 2 ? ends[i] : out(90))), say: 'Your friend gets only six guesses. Count what the first and the last round do.' },
-        { id: 'late', out: GAMES.map((g, i) => answers(g) + (i === 3 ? out(90) : ends[i])), say: 'Right on the seventh guess still wins. Ask whether it was found, not how many tries were used.' },
-        { id: 'one-tries', out: GAMES.map((g, i) => answers(g) + ends[i].replace('1 try!', '1 tries!')), say: 'Almost: it says "1 tries".' },
+        { id: 'six', out: SIX.map((g) => answers(g) + end(g)), say: 'Your friend gets only six guesses. Count what the first and the last round do.' },
+        { id: 'eight', out: EIGHT.map((g) => answers(g) + end(g)), say: 'It lets your friend guess an eighth time. What is your count when the eighth round begins?' },
+        { id: 'late', out: SEVEN.map((g) => answers(g) + (g[1].length === 7 ? out(g[0]) : end(g))), say: 'Right on the seventh guess still wins. Ask whether it was found, not how many tries were used.' },
+        { id: 'one-tries', out: SEVEN.map((g) => answers(g) + end(g).replace('1 try!', '1 tries!')), say: 'Almost: it says "1 tries".' },
       ],
     },
     {
       id: 'close',
       title: 'How far off?',
       task: 'After a wrong guess, leave a space and draw a bar: one star for each step between the guess and the secret, but never more than 20.',
-      tests: GAMES.map((g, i) => ({ input: input(g), output: answers(g, bar) + ends[i] })),
+      tests: GAMES.map((g, i) => ({ input: input(g), output: answers(SEVEN[i], bar) + end(SEVEN[i]) })),
       hints: ['50 is 8 steps away from 42, and 35 is 7 steps away. Which subtraction gives each?', 'A second loop, inside the first, can put the stars on the line one by one.', 'The bar ends at the distance or at 20, whichever comes first.'],
       slips: [
-        { id: 'long', out: GAMES.map((g, i) => answers(g, Math.abs) + ends[i]), say: 'A guess that is far off fills the whole screen. Stop the bar at 20 stars.' },
-        { id: 'one-side', out: GAMES.map((g, i) => answers(g, (away) => Math.max(0, Math.min(away, 20))) + ends[i]), say: 'Low guesses have no bar. The guess minus the secret is negative there.' },
+        { id: 'long', out: SEVEN.map((g) => answers(g, Math.abs) + end(g)), say: 'A guess that is far off fills the whole screen. Stop the bar at 20 stars.' },
+        { id: 'one-side', out: SEVEN.map((g) => answers(g, (away) => Math.max(0, Math.min(away, 20))) + end(g)), say: 'Low guesses have no bar. The guess minus the secret is negative there.' },
       ],
     },
   ],

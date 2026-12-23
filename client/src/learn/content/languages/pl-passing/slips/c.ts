@@ -1,5 +1,7 @@
 import type { PackSlips } from '../../pack'
 import { prog } from '../../prog'
+import { swap } from '../../swap'
+import solutions from '../solutions/c'
 
 /** Wrong programs with a reply of their own (pages.ts, `slips`). Only the checker reads them. */
 const slips: PackSlips = {
@@ -38,6 +40,7 @@ int main(void) {
     return 0;
 }
 `,
+    twice: swap(solutions.thrice, ['    x = grow(x);\n    x = grow(x);\n    x = grow(x);', '    x = grow(x);\n    x = grow(x);']),
   },
   swap: {
     'second-twice': prog`
@@ -72,6 +75,7 @@ int main(void) {
     return 0;
 }
 `,
+    unchanged: swap(solutions.swap, ['int *p, int *q', 'int p, int q'], ['int old = *p', 'int old = p'], ['*p = *q', 'p = q'], ['*q = old', 'q = old'], ['swap(&a, &b)', 'swap(a, b)']),
   },
   raise: {
     first: prog`
@@ -109,6 +113,7 @@ int main(void) {
     return 0;
 }
 `,
+    'not-last': swap(solutions.raise, ['i < n; i++) xs[i] += k', 'i < n - 1; i++) xs[i] += k']),
   },
   middle: {
     sorted: prog`
@@ -195,6 +200,7 @@ int main(void) {
     return 0;
 }
 `,
+    'one-more': swap(solutions.cheer, ['i < n', 'i <= n']),
   },
 }
 export default slips

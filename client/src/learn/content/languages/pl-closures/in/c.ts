@@ -5,6 +5,9 @@ const pack: LangPack = {
   lang: 'c',
   animations: {
     'pl-fn-value': prog`
+int add_step(int n) {
+    return n + {=step};
+}
 int twice(int (*f)(int), int x) { // @call
     int once = f(x);             // @run1
     return f(once);              // @run2
@@ -16,10 +19,13 @@ printf("%d\n", y);               // @done`,
 int is_odd(int k) {
     return k % 2 != 0;
 }
-
-for (int i = 0; i < n; i++)
-    if (test(xs[i])) count++;    // @test
-
+int count_if(int *xs, int n,
+             int (*test)(int)) {
+    int count = 0;
+    for (int i = 0; i < n; i++)
+        if (test(xs[i])) count++; // @test
+    return count;
+}
 // in main
 int odd = count_if(xs, n, is_odd); // @start
 printf("%d\n", odd);             // @done`,
@@ -33,17 +39,17 @@ int next(counter *c) {
 }
 // in main
 counter a = make_counter({=start});
-next(&a);                        // @call1
-next(&a);                        // @call2
+printf("%d\n", next(&a));        // @call1
+printf("%d\n", next(&a));        // @call2
 counter b = make_counter({=start}); // @second
-next(&b);                        // @call3,done`,
+printf("%d\n", next(&b));        // @call3,done`,
     'pl-fn-binding': prog`
 struct note { int n; };
 int show(struct note s) {
     return s.n;                  // @call
 }
 // in main
-int n = first;                   // @start
+int n = {=n};                    // @start
 struct note s = {n};             // @make
 n = {=m};                        // @change
 printf("%d\n", show(s));         // @done`,
@@ -593,6 +599,33 @@ printf("%d\n", add(a, 10) + add(b, 10));` },
     'cl-lam-js': { answer: 2, explain: 'C has no functions without a name. You write a named one and hand that over.' },
     'cl-bind-js': { answer: 0, explain: 'The struct holds a copy of the number from before.' },
     'cl-hof-lazy': { answer: 1, explain: 'There is nothing lazy in C: a loop runs where it stands.' },
+    'cl-val-type': { options: ['`int apply(int (*f)(int), int x)`', '`int apply(int f, int x)`', '`int apply(f(int), int x)`'], answer: 0, miss: ['', 'Then f is a number, and a number cannot be called.', 'f needs a type for what it gives back.'], explain: 'Read it from the name outwards: f is a pointer to a function that takes an int and gives an int.' },
+    'cl-lam-syntax': { prompt: 'C has no functions without a name. Which one can you write above main and hand over as `doubled`?', options: ['`int doubled(int k) { k * 2; }`', '`int doubled = k * 2;`', '`int doubled(int k) { return k * 2; }`'], answer: 2, miss: ['It works the number out and throws it away. return is missing.', 'That is a variable, not a function.', ''], explain: 'A named function, handed over by its name.' },
+    'cl-lam-fill': { code: prog`
+int above_four(int k) { return k > 4; }
+
+count_if(xs, 4, above_four);` },
+    'cl-cap-nonlocal': { options: ['The count is never handed back', 'Every call sets the count back to 0', 'next gets a copy of the counter', 'The count starts at 0 instead of 1'], miss: ['It is: that is the 1 you see.', '', 'It gets the address, so it works on the counter itself.', 'Then the numbers would start one higher, and still not grow.'], explain: 'The count goes back to 0 before it goes up. Set it once, where the counter is made.', code: prog`
+struct counter { int count; };
+
+int next(struct counter *c) {
+    c->count = 0;
+    return ++c->count;
+}` },
+    'cl-cap-java': { prompt: '`make_counter` has returned a struct, and its frame is gone. Where is the count now?', options: ['Gone, with the frame', 'In the struct that the caller got', 'In a global variable', 'Inside the function next'], miss: ['The struct was handed back before the frame went.', '', 'Nothing here is global.', 'next keeps nothing. It gets the counter anew in every call.'], explain: 'C has no closures. The caller keeps the struct and hands it over with every call.' },
+    'cl-bind-py': { explain: 'Each struct got a copy of k in its own round.', code: prog`
+struct note { int k; };
+int show(struct note s) { return s.k; }
+
+struct note fs[4];
+for (int k = 0; k < 4; k++) fs[k].k = k;
+printf("%d %d\n", show(fs[0]), show(fs[3]));` },
+    'cl-bind-cpp': { accept: ['10 20'], explain: 'a got a copy of the 10. b has the address of n, and 20 is there by then.', code: prog`
+int n = 10;
+int a = n;
+int *b = &n;
+n = 20;
+printf("%d %d\n", a, *b);` },
   },
 }
 export default pack

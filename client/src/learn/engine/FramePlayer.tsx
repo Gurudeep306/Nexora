@@ -501,7 +501,7 @@ export function FramePlayer({ id, title, blurb, frames, error, header, code, cod
           <input type="range" min={0} max={Math.max(0, last)} value={at} onChange={(e) => go(Number(e.target.value))} className="viz-scrub w-full" aria-label="Step" style={{ ['--pct' as string]: `${pct}%` }} />
         </div>
         <span className="viz-count vzi-count">
-          {compact ? <><span className="sr-only">Step </span>{frames.length ? at + 1 : 0}<span aria-hidden="true"> / </span><span className="sr-only"> of </span>{frames.length}</> : <>Step {frames.length ? at + 1 : 0} of {frames.length}</>}
+          {compact ? <><span className="sr-only">Step </span><span className="vzi-at" style={{ minInlineSize: `${String(frames.length).length}ch` }}>{frames.length ? at + 1 : 0}</span><span aria-hidden="true"> / </span><span className="sr-only"> of </span>{frames.length}</> : <>Step {frames.length ? at + 1 : 0} of {frames.length}</>}
         </span>
         {compact ? (
           <button type="button" className="vzi-speed" onClick={() => setSpeed(SPEEDS[(SPEEDS.indexOf(speed) + 1) % SPEEDS.length])} aria-label={`Speed ${speed}×. Change it`} title="Speed">
@@ -555,7 +555,7 @@ export function FramePlayer({ id, title, blurb, frames, error, header, code, cod
             {error ? (
               typeof error === 'string' ? <p className="text-center text-[13px] text-state-error">{error}</p> : error
             ) : onStage.length ? (
-              <MotionStage frames={motionFrames} index={at} speed={speed} label={`${title}. Step ${at + 1} of ${frames.length}: ${frame?.note ?? ''}`} onSettled={(i) => setSettledAt(i)} />
+              <MotionStage frames={motionFrames} index={at} speed={speed} label={`${title}. Step ${at + 1} of ${frames.length}: ${frame?.note ?? ''}`} onSettled={(i) => setSettledAt(i)} tight={compact} />
             ) : frame ? (
               <p className="vzi-quiet">Nothing made yet on this step.</p>
             ) : null}

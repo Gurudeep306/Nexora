@@ -74,7 +74,7 @@ try:
     with open("best.txt") as f:
         best = int(f.read())
 except FileNotFoundError:
-    best = 0
+    best = -1                   # lower than any score
 if score > best:
     with open("best.txt", "w") as f:
         f.write(str(score) + "\n")

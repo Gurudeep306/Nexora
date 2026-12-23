@@ -12,7 +12,8 @@ func grow(n int) int {
 // in main
 x := {=x}                        // @start
 grow(x)                          // @call1,ret1
-x = grow(x)                      // @call2,ret2`,
+x = grow(x)                      // @call2,ret2
+fmt.Println(x)                   // @done`,
     'pl-pass-swap': prog`
 func swap(p, q *int) {           // @call
 	old := *p                    // @keep

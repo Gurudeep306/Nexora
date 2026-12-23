@@ -48,6 +48,8 @@ export const SIDE_KINDS = new Set<TStructure['kind']>(['vars', 'output', 'calls'
 export const onStageOf = (s: TStructure) => !SIDE_KINDS.has(s.kind) || (s.kind === 'vars' && !!s.onStage)
 
 interface Ctx {
+  /** Tight spacing: each file's boxes are only as wide as that file needs. */
+  snug: boolean
   blocks: Record<string, Block>
   links: Record<string, Link>
   pointers: Pointer[]
@@ -120,7 +122,7 @@ function grid(c: Ctx, s: Extract<TStructure, { kind: 'grid' }>): MStructure {
     // Settled dependencies stay as quiet arrows; only the ones in play keep their words.
     c.links[id] = { id, from, to, directed: true, label: t === 'base' || t === 'muted' ? undefined : a.label, tone: t }
   })
-  return { id: s.id, kind: 'grid', title: s.label, cells, rows: s.rowLabels, colHeads: s.colLabels, dense: s.dense, regions: [], spaced: c.spaced.has(s.id) }
+  return { id: s.id, kind: 'grid', title: s.label, cells, rows: s.rowLabels, colHeads: s.colLabels, dense: s.dense, tight: s.dense, regions: [], spaced: c.spaced.has(s.id) }
 }
 
 function list(c: Ctx, s: Extract<TStructure, { kind: 'list' }>): MStructure {
@@ -181,7 +183,7 @@ function tree(c: Ctx, s: Extract<TStructure, { kind: 'tree' }>): MStructure {
       walk(id)
     }
   }
-  return { id: s.id, kind: 'tree', title: s.label, root: roots[0] ?? null, roots, children, binary: s.binary, edgeStyle }
+  return { id: s.id, kind: 'tree', dense: s.dense, title: s.label, root: roots[0] ?? null, roots, children, binary: s.binary, edgeStyle }
 }
 
 /** Positions in grid units: the trace's 0–100 box, the run's layered layout, or a circle. */
@@ -340,7 +342,7 @@ function frames(c: Ctx, s: Extract<TStructure, { kind: 'frames' }>): MStructure 
       }
       return id(x.id)
     }
-    return { id: call.id, name: call.name, note: call.note, vars: call.vars.map((x) => put(x, `${level}:${x.name}`)), ...(call.gives ? { gives: put(call.gives, `${level}:=`) } : {}) }
+    return { id: call.id, name: call.name, note: call.note, refused: call.refused, vars: call.vars.map((x) => put(x, `${level}:${x.name}`)), ...(call.gives ? { gives: put(call.gives, `${level}:=`) } : {}) }
   })
   const objects = s.objects.map((o) => {
     const group = `o:${o.id}`
@@ -412,7 +414,7 @@ const scopeOf = (f: TFrame) => f.structures.find((s) => s.kind === 'vars' && s.o
 
 /** One trace frame as a Motion frame (stage structures only). */
 export function traceFrame(f: TFrame, maxOf: Map<string, number>, spaced = new Set<string>(), layouts = new Map<string, GraphPositions>()): MFrame {
-  const c: Ctx = { blocks: {}, links: {}, pointers: [], maxOf, spaced, layouts }
+  const c: Ctx = { snug: !!f.snug, blocks: {}, links: {}, pointers: [], maxOf, spaced, layouts }
   const structures: MStructure[] = []
   // The variables come first on the stage (where the line's effect shows), then the data.
   for (const s of f.structures) if (s.kind === 'vars' && s.onStage) structures.push(scope(c, s))
@@ -458,6 +460,7 @@ export function traceFrame(f: TFrame, maxOf: Map<string, number>, spaced = new S
         break
     }
   }
+  if (f.snug) for (const b of Object.values(c.blocks)) if (b.shape === 'record') b.narrow = true
   // A variable box on the stage gives way to the data: when the data already has the
   // frame's current item, a changed variable is outlined instead (one current per frame).
   const lit = Object.values(c.blocks).filter((b) => b.tone === 'active')
@@ -465,7 +468,7 @@ export function traceFrame(f: TFrame, maxOf: Map<string, number>, spaced = new S
     const compared = Object.values(c.blocks).filter((b) => b.tone === 'focus').length
     for (const b of lit) if (b.of && b.of === scopeOf(f)) b.tone = compared < 2 ? 'focus' : 'visited'
   }
-  return { structures, blocks: c.blocks, links: c.links, pointers: c.pointers, vars: {}, note: { title: f.note } }
+  return { structures, blocks: c.blocks, links: c.links, pointers: c.pointers, vars: {}, note: { title: f.note }, ...(f.snug ? { snug: true } : {}) }
 }
 
 /** A whole trace as Motion frames; bars share one scale per array for the whole run. */

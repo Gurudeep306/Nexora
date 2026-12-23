@@ -61,6 +61,8 @@ export interface MotionStageProps {
   replay?: number
   /** Cut to each step without playing the change (Pause all figures, 03 §G2). */
   paused?: boolean
+  /** Rows and tables nobody points at give up the room for a pointer's tag (a languages lesson, whose page is one screen). */
+  tight?: boolean
 }
 
 /** Is the element on screen? Changes off screen cut to their end (no animation frames spent there). */
@@ -76,7 +78,7 @@ function useOnScreen(ref: React.RefObject<HTMLElement | null>) {
   return on
 }
 
-export function MotionStage({ frames, index, speed = 1, label, onSettled, maxWidth, minWidth, className, selected, onPick, replay = 0, paused = false }: MotionStageProps) {
+export function MotionStage({ frames, index, speed = 1, label, onSettled, maxWidth, minWidth, className, selected, onPick, replay = 0, paused = false, tight = false }: MotionStageProps) {
   const ink = useInk()
   const [wrapRef, width] = useWidth<HTMLDivElement>()
   const onScreen = useOnScreen(wrapRef)
@@ -94,7 +96,7 @@ export function MotionStage({ frames, index, speed = 1, label, onSettled, maxWid
     settled.current = onSettled
   })
 
-  const metrics = useMemo(() => measureFrames(frames), [frames])
+  const metrics = useMemo(() => measureFrames(frames, { tight }), [frames, tight])
   const W = Math.max(240, minWidth ?? 0, Math.min(maxWidth ?? Infinity, width) - 4)
   // Foresighted layout: every structure keeps one place for the whole run (VISUALS.md §1.3).
   const layouts = useMemo<FrameLayout[]>(() => (width ? layoutRun(frames, metrics, W, { foresight: true }) : []), [frames, metrics, W, width])

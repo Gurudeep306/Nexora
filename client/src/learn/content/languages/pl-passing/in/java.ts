@@ -12,7 +12,8 @@ static int grow(int n) {
 // in main
 int x = {=x};                    // @start
 grow(x);                         // @call1,ret1
-x = grow(x);                     // @call2,ret2`,
+x = grow(x);                     // @call2,ret2
+System.out.println(x);           // @done`,
     'pl-pass-swap': prog`
 static void swap(int[] xs) {     // @call
     int old = xs[0];             // @keep
@@ -21,14 +22,17 @@ static void swap(int[] xs) {     // @call
 }
 // in main
 int[] pair = {a, b};             // @start
-swap(pair);                      // @done`,
+swap(pair);                      // @call
+System.out.println(pair[0]
+    + " " + pair[1]);            // @done`,
     'pl-pass-share': prog`
 static void change(int[] xs) {   // @call
     xs[0] = 9;                   // @put
     xs = new int[] {0};          // @point
 }
 // in main
-change(nums);                    // @start,done`,
+change(nums);                    // @start
+System.out.println(nums[0]);     // @done`,
     'pl-pass-lend': prog`
 static int total(int[] xs) {     // @call
     int sum = 0;
@@ -36,7 +40,7 @@ static int total(int[] xs) {     // @call
     return sum;                  // @give
 }
 // in main
-int sum = total(nums);           // @start,done`,
+System.out.println(total(nums)); // @start,done`,
     'pl-pass-string': prog`
 static void shout(String s) {    // @call
     s = s + "!";                 // @add
