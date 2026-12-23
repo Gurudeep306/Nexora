@@ -790,12 +790,14 @@
       {
        "id": "mst-dsu",
        "title": "MST & union-find",
-       "href": "/courses/dsa/mst-dsu"
+       "href": "/courses/dsa/mst-dsu",
+       "pages": 8
       },
       {
        "id": "advanced-graphs",
        "title": "Advanced graphs",
-       "href": "/courses/dsa/advanced-graphs"
+       "href": "/courses/dsa/advanced-graphs",
+       "pages": 9
       }
      ],
      "at": [

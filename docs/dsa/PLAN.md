@@ -238,8 +238,8 @@ lessons keep their old page id where the lesson still exists.
 | 26 | Graphs, BFS and DFS | built: 11 lessons, 22 animations, 83 quiz questions, 51 judged problems |
 | 27 | Topological sort | built: 7 lessons, 13 animations, 58 quiz questions, 25 judged problems |
 | 28 | Shortest paths | built: 9 lessons, 18 animations, 70 quiz questions, 40 judged problems |
-| 29 | Union-find and MST | planned |
-| 30 | Advanced graphs | planned |
+| 29 | Union-find and MST | built: 8 lessons, 15 animations, 66 quiz questions, 30 judged problems |
+| 30 | Advanced graphs | built: 9 lessons, 14 animations, 68 quiz questions, 30 judged problems |
 | 31 | Greedy | done: 9 lessons, 18 animations, 64 quiz questions, 42 judged problems |
 | 32 | Backtracking | done: 8 lessons + cheatsheet + test, 18 animations, 71 quiz questions, 35 judged problems |
 | 33 | DP I | done: 8 lessons + cheatsheet + test, 22 animations, 82 quiz questions, 50 judged problems |
