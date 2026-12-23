@@ -174,6 +174,8 @@ export interface TreeState {
   label?: string
   nodes: TreeNode[]
   roots: string[]
+  /** Small nodes on levels close together, so a tree of four levels fits a phone. */
+  dense?: boolean
   /** Binary: keep left/right slots apart even when one child is missing. */
   binary?: boolean
   roles?: Record<string, Role>

@@ -337,7 +337,8 @@ function Bar({ d }: { d: DrawBlock }) {
 
 function captionSpot(d: DrawBlock, side: 'top' | 'bottom' | 'right') {
   // Identifier on the side away from pointer tags.
-  if (side === 'bottom') return { x: d.w / 2, y: -9 }
+  // In the call stack it stays close to its box, inside the card's edge.
+  if (side === 'bottom') return { x: d.w / 2, y: d.block.halo ? -6 : -9 }
   return { x: d.w / 2, y: d.h + 17 }
 }
 

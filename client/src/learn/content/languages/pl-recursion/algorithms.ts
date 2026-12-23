@@ -139,7 +139,7 @@ export const fib: Algorithm = {
   run: (inp) => {
     const n = num(inp.n, 4, 1, 4)
     return trace((t) => {
-      const T = t.tree('calls', { label: 'Calls of fib' })
+      const T = t.tree('calls', { label: 'Calls of fib', dense: true })
       const ns = new Map<string, number>()
       const build = (k: number): string => {
         const id = T.node(k)

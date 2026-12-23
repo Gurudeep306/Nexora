@@ -126,9 +126,11 @@
 :root[data-ui='ink'] .vzi .vzi-fit .nm-svg { max-block-size: max(220px, calc(100svh - 474px)); }
 :root[data-ui='ink'] .vzi[data-compact] .viz-controls { padding: var(--s2) var(--s3); }
 :root[data-ui='ink'] .vzi[data-compact] .viz-note { padding: var(--s3); }
+/* One row of buttons, also beside a wide code column and with ten steps or more. */
+:root[data-ui='ink'] .vzi[data-compact] .viz-controls > .flex { column-gap: var(--s1); }
+:root[data-ui='ink'] .vzi[data-compact] .vzi-scrub-box { min-inline-size: 48px; }
 @media (width < 40rem) {
   /* The slider has its own thin row over the buttons. */
-  :root[data-ui='ink'] .vzi[data-compact] .viz-controls > .flex { column-gap: var(--s1); }
   :root[data-ui='ink'] .vzi[data-compact] .viz-controls { padding-block: var(--s1) var(--s2); }
   :root[data-ui='ink'] .vzi .vzi-scrub-box { order: -1; flex-basis: 100%; block-size: 24px; }
   :root[data-ui='ink'] .vzi .vzi-count { margin-inline-start: auto; }

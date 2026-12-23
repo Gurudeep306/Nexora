@@ -74,8 +74,7 @@ export const args: Algorithm = {
     const field = lang === 'java' || lang === 'c'
     const [qn, rn] = field ? ['p.q', 'p.r'] : ['q', 'r']
     return trace((t) => {
-      const I = t.grid('in', [[a, 'total = ?'], [b, 'size = ?']], { label: 'Going in', rowLabels: ['1st', '2nd'], colLabels: ['argument', 'parameter'] })
-      const O = t.grid('out', [['?', `${qn} = ?`], ['?', `${rn} = ?`]], { label: 'Coming back', rowLabels: ['1st', '2nd'], colLabels: ['result', 'caller'] })
+      const I = t.grid('in', [[a, 'total = ?'], [b, 'size = ?']], { label: 'Going in', colLabels: ['argument', 'parameter'] })
       t.step('start', `The call passes two values: ${a}, then ${b}.`)
       I.arrow([0, 0], [0, 1], undefined, 'active').set(0, 1, `total = ${a}`)
       I.role(0, 1, 'active')
@@ -85,6 +84,8 @@ export const args: Algorithm = {
       I.role(1, 1, 'active')
       t.step('bind', `Second to second: size becomes ${b}.`)
       I.clear()
+      t.drop(I)
+      const O = t.grid('out', [['?', `${qn} = ?`], ['?', `${rn} = ?`]], { label: 'Coming back', colLabels: ['result', 'caller'] })
       const q = Math.trunc(a / b)
       const r = a % b
       O.set(0, 0, q)
@@ -189,7 +190,7 @@ export const overload: Algorithm = {
 /** C++ and Java: the arguments choose. */
 function choose(lang: PlLang, parts: string[], said: string) {
   return trace((t) => {
-    const g = t.grid('ov', VERSIONS.map((o) => [`area(${o.params.join(', ')})`, '']), { label: said, colLabels: ['version', 'does it fit?'] })
+    const g = t.grid('ov', VERSIONS.map((o) => [o.params.join(', '), '']), { label: said, colLabels: ['area takes', 'does it fit?'] })
     const types = parts.map(typeOf)
     if (!parts.length || types.some((x) => x === null)) {
       t.step('start', "Type whole numbers (4), decimals (4.0), 7L or 'x'.")
@@ -304,7 +305,7 @@ export const defaults: Algorithm = {
     const gap = lang === 'rust' ? 'None' : 'left out'
     const given = lang === 'rust' ? `Some(${b})` : String(b)
     return trace((t) => {
-      const G = t.grid('in', [[a, 'price = ?'], [gap, 'percent = ?']], { label: 'The call', rowLabels: ['1st', '2nd'], colLabels: ['argument', 'parameter'] })
+      const G = t.grid('in', [[a, 'price: ?'], [gap, 'percent: ?']], { label: 'The call', colLabels: ['argument', 'parameter'] })
       const sum = (p: number) => a + Math.trunc((a * p) / 100)
       const work = (p: number, done: string, end: string) => {
         G.clear()
@@ -315,7 +316,7 @@ export const defaults: Algorithm = {
       }
       const take = (r: number, name: string, v: number) => {
         G.clear()
-        G.arrow([r, 0], [r, 1], undefined, 'active').set(r, 1, `${name} = ${v}`)
+        G.arrow([r, 0], [r, 1], undefined, 'active').set(r, 1, `${name}: ${v}`)
         G.role(r, 1, 'active')
       }
       const ask = { q: 'No percent came. What will it be?', answer: '18', wrong: ['0', String(a)] }
@@ -328,8 +329,8 @@ export const defaults: Algorithm = {
         t.ask(ask)
         t.step('fill', `The short version runs. It calls ${lang === 'java' ? 'the full one' : full} and passes 18 itself.`)
         G.clear()
-        G.set(0, 1, `price = ${a}`)
-        G.set(1, 1, 'percent = 18')
+        G.set(0, 1, `price: ${a}`)
+        G.set(1, 1, 'percent: 18')
         G.arrow([0, 0], [0, 1]).arrow([1, 0], [1, 1])
         t.step('bind', 'The full version gets two values, as it always does.')
       } else {
@@ -341,12 +342,12 @@ export const defaults: Algorithm = {
       }
       work(18, 'done1', `The first call gives ${sum(18)}.`)
       G.set(1, 0, given)
-      G.set(0, 1, 'price = ?')
-      G.set(1, 1, 'percent = ?')
+      G.set(0, 1, 'price: ?')
+      G.set(1, 1, 'percent: ?')
       G.role(1, 0, 'active')
       t.step('call2', `This time a percent is given: ${b}.`)
       take(1, 'percent', b)
-      G.set(0, 1, `price = ${a}`)
+      G.set(0, 1, `price: ${a}`)
       t.step('bind', b === 0 ? '0 is a real value, not a missing one. The default stays out.' : `percent becomes ${b}. The default is not used.`)
       work(b, 'done2', `The second call gives ${sum(b)}.`)
     })

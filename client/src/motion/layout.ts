@@ -421,6 +421,7 @@ export function measureFrames(frames: Frame[], opts: { wrap?: boolean } = {}): M
         need = Math.max(52, tw + 26, textWidth(head, 12, false, 600) + 22)
       } else if (s?.kind === 'grid') need = Math.max(44, tw + 18)
       else if (s?.dense) need = Math.max(26, textWidth(text, 15) + 12)
+      else if (s?.kind === 'frames') need = Math.max(CALL.cell, tw + 16)
       else need = Math.max(s?.kind === 'stack' ? 96 : s?.kind === 'hash' ? 46 : b.group === 'io' || s?.kind === 'loop' ? 44 : CELL, tw + (s?.kind === 'loop' ? 14 : 24))
       // A variable's box is at least as wide as its name (the caption above it).
       if ((s?.kind === 'scope' || s?.kind === 'frames') && b.caption) need = Math.max(need, textWidth(b.caption, FONT.small, true, 500) + 14)
@@ -486,7 +487,7 @@ export function measureFrames(frames: Frame[], opts: { wrap?: boolean } = {}): M
 }
 
 /** The call stack's sizes: a card's name, the caption over a box, the box, the padding, and the gaps between boxes, cards and object cells. */
-const CALL = { name: 14, waits: 'waiting', cap: 17, box: 42, pad: 10, gap: 12, between: 10, join: 4 }
+const CALL = { name: 14, waits: 'waiting', cap: 14, box: 30, pad: 7, gap: 8, cell: 38, between: 5, bare: 30, join: 4 }
 
 export function blockSize(b: Block, m: Metrics, s?: Structure): { w: number; h: number } {
   const base = baseSize(b, m, s)
@@ -514,6 +515,7 @@ function baseSize(b: Block, m: Metrics, s?: Structure): { w: number; h: number }
   if (s?.kind === 'table') return { w: d, h: 40 }
   if (s?.kind === 'grid') return { w: d, h: Math.max(44, Math.min(d, 52)) }
   if (b.shape === 'record') return { w: d + REF_W * Math.max(1, b.fields.filter((x) => x.ref).length), h: RECORD_H }
+  if (b.shape === 'circle' && s?.kind === 'tree' && s.dense) return { w: Math.max(34, d - 14), h: 34 }
   if (b.shape === 'circle') return { w: d, h: Math.max(CIRCLE, Math.min(d, 64)) }
   if (s?.kind === 'stack') return { w: d, h: 44 }
   if (s?.kind === 'hash') return { w: d, h: 46 }
@@ -773,7 +775,7 @@ const tree: Builder = (s, f, m, width) => {
   const levels = Math.max(...depth.values()) + 1
   const sx = Math.max(w + 6, Math.min(w + 30, (width - w) / Math.max(1, cols - 1)))
   const notes = m.notes?.[s.id] || [...col.keys()].some((id) => f.blocks[id].under)
-  const sy = h + (notes ? 58 : 44)
+  const sy = h + (s.dense ? 28 : notes ? 58 : 44)
   const out: Placed[] = [...col.keys()].map((id) => ({
     id,
     x: col.get(id)! * sx + (w - sizes.get(id)!.w) / 2,
@@ -1514,7 +1516,7 @@ const frames: Builder = (s, f, m, width) => {
   const rowH = cap + box
   // A call that never has a variable (main, waiting) needs only its name's height.
   const bare = (k: number) => !s.rooms && (g.levels[k] ?? []).every((r) => !r.length)
-  const tallOf = g.levels.map((rows, k) => bare(k) ? 48 : (Math.max(0, ...rows.flatMap((r) => flow(r, k).map((p) => p[1]))) + 1) * (rowH + 6) - 6 + 2 * pad - 4)
+  const tallOf = g.levels.map((rows, k) => bare(k) ? CALL.bare : (Math.max(0, ...rows.flatMap((r) => flow(r, k).map((p) => p[1]))) + 1) * (rowH + 6) - 6 + 2 * pad - 4)
   const H = tallOf.reduce((a, h) => a + h + between, s.rooms ? 0 : -between)
   const out: Placed[] = []
   const trays: Tray[] = []
@@ -1529,9 +1531,11 @@ const frames: Builder = (s, f, m, width) => {
     flow(sizes.map((z) => z.w), k).forEach(([x, line], i) => out.push({ id: ids[i], x: x + dx, y: y + pad - 4 + cap + line * (rowH + 6), w: sizes[i].w, h: box, tagSide: 'bottom', enter: [0, -10] }))
     trays.push({ id: `${s.id}-call${k}`, x: dx, y, w: w - 2 * dx, h: s.rooms ? H - y - k * between : tallOf[k], named: true })
     const under = s.rooms ? c.note : k < all.length - 1 ? CALL.waits : undefined
-    const mid = bare(k) ? y + 29 : y + pad - 4 + cap + box / 2 + 5
-    marks.push({ id: `${s.id}-name${k}`, text: c.name, x: pad + dx, y: under ? mid - 8 : mid, anchor: 'start', clear: true })
-    if (under) marks.push({ id: `${s.id}-wait${k}`, text: under, x: pad + dx, y: mid + 9, anchor: 'start', sans: true, tone: 'muted' })
+    const mid = y + (bare(k) ? CALL.bare / 2 : pad - 4 + cap + box / 2) + 5
+    // A card without a variable is one line: `waiting` stands where the boxes would.
+    const line = !bare(k)
+    marks.push({ id: `${s.id}-name${k}`, text: c.name, x: pad + dx, y: under && line ? mid - 8 : mid, anchor: 'start', clear: true })
+    if (under) marks.push({ id: `${s.id}-wait${k}`, text: under, x: line ? pad + dx : left, y: line ? mid + 9 : mid, anchor: 'start', sans: true, tone: 'muted' })
     y -= between
   })
   // Beside the stack the first object stands level with the first call and later

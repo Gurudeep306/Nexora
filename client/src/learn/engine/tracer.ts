@@ -406,15 +406,17 @@ export class TTree {
   id: string
   label?: string
   binary: boolean
+  dense: boolean
   nodes = new Map<string, TreeNode>()
   roots: string[] = []
   roles: Record<string, Role> = {}
   edgeRoles: Record<string, Role> = {}
   pointers: Record<string, string | null> = {}
-  constructor(id: string, opts: { label?: string; binary?: boolean } = {}) {
+  constructor(id: string, opts: { label?: string; binary?: boolean; dense?: boolean } = {}) {
     this.id = id
     this.label = opts.label
     this.binary = !!opts.binary
+    this.dense = !!opts.dense
   }
   /** Create a node (detached until linked as a child or made a root). Returns its id. */
   node(v: Scalar, note?: string) {
@@ -559,6 +561,7 @@ export class TTree {
       id: this.id,
       label: this.label,
       binary: this.binary,
+      ...(this.dense ? { dense: true } : {}),
       nodes: [...this.nodes.values()].map((n) => ({ ...n, children: [...n.children], ...(n.edgeLabels ? { edgeLabels: [...n.edgeLabels] } : {}) })),
       roots: [...this.roots],
       roles: { ...this.roles },
