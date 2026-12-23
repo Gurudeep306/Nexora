@@ -5,7 +5,7 @@ import type { Page } from '@/learn/types'
 const deque: Page = {
   id: 'arraydeque',
   title: 'First come, first served',
-  summary: 'ArrayDeque: a queue that never moves its items.',
+  summary: 'ArrayDeque: nobody has to move up.',
   blocks: [
     { t: 'viz', algo: 'pl-java-q-ring', caption: 'Watch tail come round to the front again.' },
     { t: 'syntax', id: 'queue', title: 'In at the back, out at the front' },
@@ -126,7 +126,7 @@ Read more: Bloch, *Effective Java*, Item 18. The [Deque API](https://docs.oracle
 const heap: Page = {
   id: 'priorityqueue',
   title: 'The smallest first',
-  summary: 'PriorityQueue: not sorted, and yet always right.',
+  summary: 'PriorityQueue: it always knows.',
   blocks: [
     { t: 'viz', algo: 'pl-java-q-heap', caption: 'How many numbers are looked at, out of all?' },
     { t: 'syntax', id: 'pq', title: 'Same calls, another order' },

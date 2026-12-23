@@ -110,37 +110,40 @@ export const notice: Algorithm = {
   run: (inp) => {
     const a = list(inp, [1, 4, 5, 7], 6)
     return trace((t) => {
-      const A = t.array('xs', a, { label: 'xs', index: false })
-      const C = t.grid('c', [[0, 0]], { colLabels: ['list', 'loop'], rowLabels: ['changes'] })
+      const cols = Math.max(4, a.length)
+      const pad = (xs: (number | string)[]) => Array.from({ length: cols }, (_, c) => xs[c] ?? '')
+      const xs = [...a]
+      // One picture: the list, and under it the two counts of its changes.
+      const G = t.grid('xs', [pad(xs), pad(['list', 0, 'loop', 0])], { rowLabels: ['xs', 'count'] })
       let changes = 0
       let at = 0
       let asked = false
       t.step('start', 'The loop starts, and writes down: 0 changes so far.')
       for (;;) {
-        A.clear()
-        C.clear()
-        if (at === A.length) {
+        G.clear()
+        if (at === xs.length) {
           t.step('after', changes ? 'No error, but by luck: the last item was never looked at.' : 'Nothing was removed, so nothing went wrong.')
           return
         }
         if (changes) {
-          C.role(0, 0, 'removed')
+          G.role(1, 1, 'removed')
           t.step('stop', `List ${changes}, loop 0: ConcurrentModificationException.`)
           return
         }
-        A.role(at, 'active')
-        const x = A.get(at) as number
+        G.role(0, at, 'active')
+        const x = xs[at]
         const even = x % 2 === 0
         t.step('look', `x is ${x}. ${even ? 'Even, so it should go.' : 'Odd, so it stays.'}`)
         at++
         if (even) {
-          const lucky = at === A.length - 1
+          const lucky = at === xs.length - 1
           if (!asked) t.ask({ q: `xs.remove(${x}) runs inside the loop. What comes next?`, answer: lucky ? 'The loop just ends' : 'An error', wrong: ['The loop goes on', lucky ? 'An error' : 'The loop just ends'], why: lucky ? 'By chance, the size now equals the number of items it has seen.' : 'The next step of the loop finds that the list was changed.' })
           asked = true
-          A.remove(at - 1)
-          A.clear()
-          C.set(0, 0, ++changes)
-          C.role(0, 0, 'active')
+          xs.splice(at - 1, 1)
+          pad(xs).forEach((v, c) => G.set(0, c, v))
+          G.clear()
+          G.set(1, 1, ++changes)
+          G.role(1, 1, 'active')
           t.step('remove', `${x} is gone. The list counts a change, the loop does not.`)
         }
       }
