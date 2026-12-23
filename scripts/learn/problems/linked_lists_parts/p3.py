@@ -109,7 +109,7 @@ add('ll-c-merge-two', 'Merge two sorted lists', _Q3_T, 'merging-sort', 800,
     ["0 0\n\n\n", "3 3\n2 2 2\n2 2 2\n"],
     _q3_gen_two_lists, n_rand=6,
     large=lambda: (lambda na, nb: f"{na} {nb}\n" + ' '.join(map(str, sorted(_q3_r.randint(0, 999) for _ in range(na)))) +
-                   '\n' + ' '.join(map(str, sorted(_q3_r.randint(0, 999) for _ in range(nb)))) + '\n')(10000, 10000))
+                   '\n' + ' '.join(map(str, sorted(_q3_r.randint(0, 999) for _ in range(nb)))) + '\n')(10000, 10000), viz='ll-merge-sorted')
 
 
 def _q3_sol_merge_sort(s):
@@ -148,7 +148,7 @@ add('ll-c-merge-sort', 'Sort the list in O(n log n), O(1) space', _Q3_T, 'mergin
     ["4\n4 2 1 3\n", "6\n-1 5 3 3 0 -1\n", "0\n\n"],
     ["1\n7\n", "2\n2 1\n", "5\n5 4 3 2 1\n"],
     lambda: _q3_list_input(_q3_r.randint(0, 40), [_q3_r.randint(-10**6, 10**6) for _ in range(40)]), n_rand=6,
-    large=lambda: _q3_list_input(20000, [_q3_r.randint(-9999, 9999) for _ in range(20000)]))
+    large=lambda: _q3_list_input(20000, [_q3_r.randint(-9999, 9999) for _ in range(20000)]), viz='ll-merge-sort')
 
 
 def _q3_sol_insertion_sort(s):
@@ -180,7 +180,7 @@ add('ll-c-insertion-sort', 'Insertion sort on a list', _Q3_T, 'merging-sort', 12
     ["4\n4 2 1 3\n", "5\n-1 5 3 3 0\n", "0\n\n"],
     ["1\n7\n", "3\n3 2 1\n", "4\n1 1 1 1\n"],
     lambda: _q3_list_input(_q3_r.randint(0, 30), [_q3_r.randint(-999, 999) for _ in range(30)]), n_rand=6,
-    large=lambda: _q3_list_input(5000, list(range(5000, 0, -1))))
+    large=lambda: _q3_list_input(5000, list(range(5000, 0, -1))), viz='ll-insertion-sort')
 
 
 def _q3_sol_merge_k(s):
@@ -242,7 +242,7 @@ add('ll-c-merge-k', 'Merge K sorted lists', _Q3_T, 'merging-sort', 1700,
     ["3\n4\n1 4 5 7\n4\n1 2 3 4\n2\n6 8\n", "2\n0\n\n0\n\n"],
     ["1\n3\n2 2 2\n", "4\n1\n5\n1\n3\n1\n4\n1\n1\n"],
     _q3_gen_k_lists, n_rand=6,
-    large=lambda: _q3_gen_k_lists(100, 100))
+    large=lambda: _q3_gen_k_lists(100, 100), viz='ll-merge-sorted')
 
 
 # ═══════════════════════════ two lists ═══════════════════════════
@@ -346,7 +346,7 @@ add('ll-c-intersection', 'Where do two lists become one?', _Q3_T, 'two-lists', 1
     _q3_sol_intersect,
     ["3 2 3\n2 4 1\n1 9\n8 4 5\n", "2 3 0\n1 9\n2 6 4\n\n", "0 2 2\n\n5 6\n7 8\n"],
     ["1 1 1\n1\n1\n2\n", "0 0 0\n\n\n\n"],
-    _q3_gen_intersect, n_rand=7)
+    _q3_gen_intersect, n_rand=7, viz='ll-intersection')
 
 
 def _q3_sol_dedup_sorted(s):
@@ -383,7 +383,7 @@ add('ll-c-dedup-sorted', 'Deduplicate a sorted list', _Q3_T, 'two-lists', 800,
     _q3_sol_dedup_sorted,
     ["5\n1 1 2 3 3\n", "4\n1 1 1 1\n", "0\n\n"],
     ["1\n5\n", "6\n-2 -2 0 0 7 7\n"],
-    lambda: _q3_list_input(_q3_r.randint(0, 40), sorted(_q3_r.randint(-30, 30) for _ in range(40))), n_rand=6)
+    lambda: _q3_list_input(_q3_r.randint(0, 40), sorted(_q3_r.randint(-30, 30) for _ in range(40))), n_rand=6, viz='ll-dedup-sorted')
 
 
 def _q3_sol_dedup_unsorted(s):
@@ -410,7 +410,7 @@ add('ll-c-dedup-unsorted', 'Deduplicate, order preserved', _Q3_T, 'two-lists', 1
     ["5\n4 2 4 3 2\n", "4\n1 1 1 1\n", "0\n\n"],
     ["1\n5\n", "6\n7 7 7 8 8 9\n"],
     lambda: _q3_list_input(_q3_r.randint(0, 40), [_q3_r.randint(-50, 50) for _ in range(40)]), n_rand=6,
-    large=lambda: _q3_list_input(20000, [_q3_r.randint(0, 9999) for _ in range(20000)]))
+    large=lambda: _q3_list_input(20000, [_q3_r.randint(0, 9999) for _ in range(20000)]), viz='ll-union-dedupe')
 
 
 # ═══════════════════════════ regrouping ═══════════════════════════
@@ -449,7 +449,7 @@ add('ll-c-swap-pairs', 'Swap adjacent pairs', _Q3_T, 'regrouping', 1200,
     _q3_sol_swap_pairs,
     ["5\n1 2 3 4 5\n", "4\n1 2 3 4\n", "0\n\n"],
     ["1\n9\n", "2\n1 2\n"],
-    lambda: _q3_list_input(_q3_r.randint(0, 40), [_q3_r.randint(-10**6, 10**6) for _ in range(40)]), n_rand=6)
+    lambda: _q3_list_input(_q3_r.randint(0, 40), [_q3_r.randint(-10**6, 10**6) for _ in range(40)]), n_rand=6, viz='ll-swap-pairs')
 
 
 def _q3_sol_odd_even(s):
@@ -486,7 +486,7 @@ add('ll-c-odd-even', 'Odd positions, then even positions', _Q3_T, 'regrouping', 
     _q3_sol_odd_even,
     ["5\n10 20 30 40 50\n", "4\n2 1 3 5\n", "0\n\n"],
     ["1\n7\n", "2\n1 2\n"],
-    lambda: _q3_list_input(_q3_r.randint(0, 40), [_q3_r.randint(-10**6, 10**6) for _ in range(40)]), n_rand=6)
+    lambda: _q3_list_input(_q3_r.randint(0, 40), [_q3_r.randint(-10**6, 10**6) for _ in range(40)]), n_rand=6, viz='ll-odd-even')
 
 
 def _q3_sol_partition(s):
@@ -531,7 +531,7 @@ add('ll-c-partition', 'Partition around x, stably', _Q3_T, 'regrouping', 1200,
     ["6 3\n1 4 3 2 5 2\n", "0 5\n\n", "3 3\n3 3 3\n"],
     ["4 -1\n-5 0 -1 7\n", "5 100\n1 2 3 4 5\n"],
     lambda: (lambda n, x: _q3_list_input(n, [_q3_r.randint(-10**6, 10**6) for _ in range(n)], x))(
-        _q3_r.randint(0, 40), _q3_r.randint(-10**6, 10**6)), n_rand=6)
+        _q3_r.randint(0, 40), _q3_r.randint(-10**6, 10**6)), n_rand=6, viz='ll-partition')
 
 
 def _q3_sol_rotate(s):
@@ -559,7 +559,7 @@ add('ll-c-rotate', 'Rotate right by k', _Q3_T, 'regrouping', 1200,
     ["5 2\n1 2 3 4 5\n", "5 0\n1 2 3 4 5\n", "3 7\n1 2 3\n"],
     ["1 100\n9\n", "9 12\n1 2 3 4 5 6 7 8 9\n"],
     lambda: (lambda n, k: _q3_list_input(n, [_q3_r.randint(-10**6, 10**6) for _ in range(n)], k))(
-        _q3_r.randint(1, 40), _q3_r.randint(0, 10**9)), n_rand=6)
+        _q3_r.randint(1, 40), _q3_r.randint(0, 10**9)), n_rand=6, viz='ll-rotate')
 
 
 def _q3_sol_reorder(s):
@@ -616,4 +616,4 @@ add('ll-c-reorder', 'L0 → Ln → L1 → Ln−1 → …', _Q3_T, 'regrouping', 
     ["6\n1 2 3 4 5 6\n", "5\n1 2 3 4 5\n", "1\n9\n"],
     ["2\n1 2\n", "3\n1 2 3\n", "4\n1 2 3 4\n"],
     lambda: _q3_list_input(_q3_r.randint(1, 40), [_q3_r.randint(-10**6, 10**6) for _ in range(40)]), n_rand=6,
-    large=lambda: _q3_list_input(20000, [_q3_r.randint(0, 99) for _ in range(20000)]))
+    large=lambda: _q3_list_input(20000, [_q3_r.randint(0, 99) for _ in range(20000)]), viz='ll-reorder')

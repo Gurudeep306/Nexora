@@ -218,7 +218,7 @@ lessons keep their old page id where the lesson still exists.
 | 6 | Math for DSA | done: 14 lessons in format 2 (new pigeonhole lesson), 48 animations, 168 quiz questions, 50 problems |
 | 7 | Recursion | done: 10 lessons in format 2, 15 animations, 75 quiz questions, 35 problems with solutions in 5 languages |
 | 8 | Bit manipulation | done: 10 lessons in format 2, 18 animations, 80 quiz questions, 35 problems with solutions in 5 languages |
-| 9 | Hashing | planned |
+| 9 | Hashing | built, in review: 9 lessons, cheatsheet, chapter test; 15 animations, 80 questions, 43 judged problems |
 | 10 | Prefix sums | planned |
 | 11 | Two pointers | planned |
 | 12 | Sliding window | planned |
@@ -226,26 +226,26 @@ lessons keep their old page id where the lesson still exists.
 | 14 | Merge, quick and counting sort | planned |
 | 15 | Binary search | planned |
 | 16 | Intervals and sweep line | planned |
-| 17 | Linked lists | planned (old version live) |
+| 17 | Linked lists | done: 14 lessons (13 + chapter test), 36 animations, 130 quiz questions, 48 judged problems |
 | 18 | Stacks | planned |
 | 19 | Queues and deques | planned |
 | 20 | Design problems | planned |
-| 21 | Binary trees | planned |
+| 21 | Binary trees | done: 14 lessons, 21 animations, 96 checks, 48 judged problems (5 languages each) |
 | 22 | Binary search trees | planned |
 | 23 | Heaps | planned |
 | 24 | Tries | planned |
 | 25 | Range queries | planned |
 | 26 | Graphs, BFS and DFS | built: 11 lessons, 22 animations, 83 quiz questions, 51 judged problems |
 | 27 | Topological sort | built: 7 lessons, 13 animations, 58 quiz questions, 25 judged problems |
-| 28 | Shortest paths | planned |
+| 28 | Shortest paths | built: 9 lessons, 18 animations, 70 quiz questions, 40 judged problems |
 | 29 | Union-find and MST | planned |
 | 30 | Advanced graphs | planned |
-| 31 | Greedy | planned |
+| 31 | Greedy | done: 9 lessons, 18 animations, 64 quiz questions, 42 judged problems |
 | 32 | Backtracking | planned |
 | 33 | DP I | planned |
 | 34 | DP II | planned |
 | 35 | DP III | planned |
-| 36 | String algorithms | planned |
+| 36 | String algorithms | done (format 2: 7 lessons, cheatsheet, chapter test; 14 animations; 67 questions; 30 problems) |
 | 37 | Advanced data structures | planned |
 | 38 | Geometry | planned |
 | 39 | Interview playbook | planned |
