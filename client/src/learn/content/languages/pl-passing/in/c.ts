@@ -11,7 +11,8 @@ int grow(int n) {
 }
 int x = {=x};                    // @start
 grow(x);                         // @call1,ret1
-x = grow(x);                     // @call2,ret2`,
+x = grow(x);                     // @call2,ret2
+printf("%d\n", x);               // @done`,
     'pl-pass-swap': prog`
 void swap(int *p, int *q) {      // @call
     int old = *p;                // @keep
@@ -23,9 +24,11 @@ printf("%d %d\n", a, b);         // @done`,
     'pl-pass-share': prog`
 void change(int *xs) {           // @call
     xs[0] = 9;                   // @put
+    int other[] = {0};
     xs = other;                  // @point
 }
-change(nums);                    // @start,done`,
+change(nums);                    // @start
+printf("%d\n", nums[0]);         // @done`,
     'pl-pass-lend': prog`
 int total(const int *xs, int n) { // @call
     int sum = 0;
@@ -34,7 +37,7 @@ int total(const int *xs, int n) { // @call
     // xs[0] = 0;  refused       // @write
     return sum;                  // @give
 }
-int sum = total(nums, n);        // @start,done`,
+printf("%d\n", total(nums, n));  // @start,done`,
     'pl-pass-string': prog`
 void shout(char *s) {            // @call
     strcat(s, "!");              // @add

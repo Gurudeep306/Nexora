@@ -11,7 +11,8 @@ for (int i = 0; i < count; i++) {
     if (to_int(words[i], &n))    // @try
         total += n;              // @add
     else
-        puts("skip");            // @fail
+        printf("skip %s\n",      // @fail
+               words[i]);
 }
 printf("%d\n", total);           // @done`,
     'pl-err-way': prog`
@@ -43,9 +44,10 @@ for (int i = 0; i < n; i++) {    // @start
     } else skipped++;            // @bad
 }
 // hide it
-show(total / n, 0);              // @hide
+printf("%d\n", total / n);      // @hide
 // say it
-show(total / count, skipped);    // @say`,
+printf("%d %d\n",               // @say
+       total / count, skipped);`,
   },
   syntax: {
     catch: [

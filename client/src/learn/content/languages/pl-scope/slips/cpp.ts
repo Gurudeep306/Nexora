@@ -1,5 +1,7 @@
 import type { PackSlips } from '../../pack'
 import { prog } from '../../prog'
+import { swap } from '../../swap'
+import solutions from '../solutions/cpp'
 
 /** Wrong programs with a reply of their own (pages.ts, `slips`). Only the checker reads them. */
 const slips: PackSlips = {
@@ -38,6 +40,8 @@ int main() {
     }
 }
 `,
+    grand: swap(solutions.marks, ['    for (int p = 0', '    int sum = 0;\n    for (int p = 0'], ['        int sum = 0;\n', ''], ['        std::cout << sum << "\\n";\n    }\n', '    }\n    std::cout << sum << "\\n";\n']),
+    'each-mark': swap(solutions.marks, ['            sum += mark;\n        }\n        std::cout << sum << "\\n";\n', '            sum += mark;\n            std::cout << sum << "\\n";\n        }\n']),
   },
   add: {
     last: prog`
@@ -114,6 +118,7 @@ int main() {
     std::cout << best << "\n";
 }
 `,
+    'each-time': swap(solutions.best, ['best = n;\n', 'best = n;\n        std::cout << best << "\\n";\n'], ['    }\n    std::cout << best << "\\n";\n', '    }\n']),
   },
   highest: {
     own: prog`
@@ -144,6 +149,8 @@ int main() {
     while (std::cin >> n) std::cout << highest(n) << "\n";
 }
 `,
+    stuck: swap(solutions.highest, ['n > top', 'n < top']),
+    adds: swap(solutions.highest, ['if (n > top) top = n;', 'top += n;']),
   },
   limit: {
     fifty: prog`
@@ -164,6 +171,7 @@ int main() {
     } else {
         std::cout << above(speed, limit) << "\n";
     }
+    std::cout << limit << "\n";
 }
 `,
     everywhere: prog`
@@ -183,8 +191,10 @@ int main() {
     } else {
         std::cout << above(speed, limit) << "\n";
     }
+    std::cout << limit << "\n";
 }
 `,
+    leaks: swap(solutions.limit, ['int limit = 30', 'limit = 30']),
   },
 }
 export default slips

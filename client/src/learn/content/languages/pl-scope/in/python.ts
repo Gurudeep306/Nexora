@@ -40,14 +40,16 @@ tick.kept = 0                    # @start
 for _ in range({=calls}):
     tick()                       # @done`,
     'pl-scope-lookup': prog`
-x, total = 1, 7                  # @search
+x, total = 1, 7                  # @room2
 
 def outer():
-    x, w = 2, 5                  # @search
+    x, w = 2, 5                  # @room1
     def inner():
-        y = 3                    # @search
-        print({=name})           # @start,found,error
-    inner()`,
+        y = 3                    # @room0
+        print({=name})           # @start,found,search,error
+    inner()
+
+outer()`,
   },
   syntax: {
     blocks: [
@@ -526,6 +528,7 @@ if school == 1:
     near_school(speed)
 else:
     on_the_road(speed)
+print(limit)
 `,
       idiom: 'Pylint warns about such a name: `redefined-outer-name`.',
     },
@@ -556,6 +559,8 @@ def g():
     return f()
 
 print(g())` },
+    'sc-blk-error': { answer: 1, explain: 'An if is no room in Python, so bonus could be used after it. But the line that makes it never ran: NameError.' },
+    'sc-life-gc': { explain: 'Python counts who still uses the list. When nobody does, it is freed. You write nothing.' },
   },
 }
 export default pack

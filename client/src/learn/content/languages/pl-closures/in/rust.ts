@@ -5,6 +5,9 @@ const pack: LangPack = {
   lang: 'rust',
   animations: {
     'pl-fn-value': prog`
+fn add_step(n: i32) -> i32 {
+    n + {=step}
+}
 fn twice(f: fn(i32) -> i32,      // @call
          x: i32) -> i32 {
     let once = f(x);             // @run1
@@ -32,12 +35,12 @@ fn make_counter(mut count: i32)  // @make
 }
 // in main
 let mut a = make_counter({=start});
-a();                             // @call1
-a();                             // @call2
+println!("{}", a());             // @call1
+println!("{}", a());             // @call2
 let mut b = make_counter({=start}); // @second
-b();                             // @call3,done`,
+println!("{}", b());             // @call3,done`,
     'pl-fn-binding': prog`
-let mut n = first;               // @start
+let mut n = {=n};                // @start
 let show = move || n;            // @make
 n = {=m};                        // @change
 println!("{}", show());          // @call,done`,
@@ -503,6 +506,31 @@ println!("{}", a(10) + b(10));` },
     'cl-lam-js': { answer: 0, explain: 'The last expression is handed back by itself.' },
     'cl-bind-js': { answer: 0, explain: 'move copied the number when the closure was made.' },
     'cl-hof-lazy': { answer: 0, explain: 'An iterator does nothing until something asks for results, like sum() or collect().' },
+    'cl-val-type': { options: ['`fn apply(f: i32, x: i32) -> i32`', '`fn apply(f: fn(i32) -> i32, x: i32) -> i32`', '`fn apply(fn f, x: i32) -> i32`'], answer: 1, miss: ['Then f is a number, and a number cannot be called.', '', 'The name comes first, then a colon and the type.'], explain: 'The type after the colon says it all: a function that takes an i32 and gives an i32.' },
+    'cl-lam-syntax': { options: ['`|k| { k * 2; }`', '`|k| k * 2`', '`(k) => k * 2`'], answer: 1, miss: ['The semicolon throws the value away, so it hands back ().', '', 'What it gets stands between bars.'], explain: 'What it gets stands between the bars, what it hands back after them.' },
+    'cl-lam-fill': { code: prog`
+count_if(&xs, |k| k > 4);` },
+    'cl-cap-nonlocal': { code: prog`
+fn make_counter() -> impl FnMut() -> i32 {
+    || {
+        let mut count = 0;
+        count += 1;
+        count
+    }
+}` },
+    'cl-cap-java': { explain: 'move put it into the closure itself. Whoever holds the closure holds the count.' },
+    'cl-bind-py': { explain: 'move copies the number of that round into the closure.', code: prog`
+let mut fs = Vec::new();
+for k in 0..4 {
+    fs.push(move || k);
+}
+println!("{} {}", fs[0](), fs[3]());` },
+    'cl-bind-cpp': { accept: ['10 20'], explain: 'Each move copied the number of its own moment: first 10, then 20.', code: prog`
+let mut n = 10;
+let a = move || n;
+n = 20;
+let b = move || n;
+println!("{} {}", a(), b());` },
   },
 }
 export default pack

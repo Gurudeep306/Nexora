@@ -139,7 +139,7 @@ export const fib: Algorithm = {
   run: (inp) => {
     const n = num(inp.n, 4, 1, 4)
     return trace((t) => {
-      const T = t.tree('calls', { label: 'Calls of fib' })
+      const T = t.tree('calls', { label: '', dense: true })
       const ns = new Map<string, number>()
       const build = (k: number): string => {
         const id = T.node(k)
@@ -157,7 +157,7 @@ export const fib: Algorithm = {
       let twins: string[] = []
       let calls = 0
       let repeats = 0
-      t.step('start', ns.size === 1 ? 'Here one call is enough.' : 'These are all the calls to come.')
+      t.step('start', ns.size === 1 ? 'Here one call is enough.' : `All the calls to come. The ${n} at the top is fib(${n}).`)
       const settle = () => {
         for (const id of twins) T.role(id, 'done')
         twins = []
@@ -210,7 +210,7 @@ export const fib: Algorithm = {
 
 /* ───────────── The stack is not endless ───────────── */
 
-const ROOM = 4
+const ROOM = 3
 const FULL: Partial<Record<PlLang, string>> = {
   c: 'the program is killed',
   cpp: 'the program is killed',
@@ -225,7 +225,7 @@ export const depth: Algorithm = {
   id: 'pl-rec-depth',
   title: 'When the stack is full',
   legend: { active: 'changed now', removed: 'no room left' },
-  inputs: [{ name: 'n', label: 'n', type: 'number', default: '6', min: 1, max: 6, hint: 'Our stack holds 4 calls' }],
+  inputs: [{ name: 'n', label: 'n', type: 'number', default: '6', min: 1, max: 6, hint: 'Our stack holds 3 calls' }],
   random: () => ({ n: String(rint(2, 6)) }),
   code: {},
   run: (inp, lang = 'python') => {
@@ -236,11 +236,11 @@ export const depth: Algorithm = {
       let level = 0
       for (let k = n; k >= 0 && level < ROOM; k--, level++) {
         S.push(name, { n: k })
+        if (k > 0) t.step('call', level ? 'One more frame. Nobody has finished yet.' : `Add the numbers up to ${n}, one call per number.`)
         if (level === ROOM - 1 && k > 0) {
-          S.role('n', 'removed')
+          S.refuse(`${name}(${k - 1})`, 'no room')
           t.step('full', `No room for ${name}(${k - 1}). The stack overflows, and ${FULL[lang] ?? 'the program stops'}.`)
-        } else if (k > 0) t.step('call', level ? 'One more frame. Nobody has finished yet.' : `Add the numbers up to ${n}, one call per number.`)
-        else {
+        } else if (k === 0) {
           S.gives(0)
           t.step('base', `The base case is reached in time: ${level + 1} frames fit.`)
         }

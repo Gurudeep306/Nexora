@@ -45,6 +45,8 @@ export interface Tray extends Rect {
   open?: 'top'
   /** A named group (a scope's frame): the Ink grammar keeps its outline and drops every other tray (03 §G6 item 7). */
   named?: boolean
+  /** Something that never came to be (a call without room): a dashed outline in the fault colour. */
+  refused?: boolean
 }
 
 /** Small mono text placed by a structure (table and grid headers, time ticks). */
@@ -440,6 +442,7 @@ export function measureFrames(frames: Frame[], opts: { wrap?: boolean; tight?: b
       else if (s?.listing) need = textWidth(text, 14) + 18
       else if (s?.kind === 'filemap' && s.dense) need = Math.max(44, tw + 12)
       else if (s?.dense) need = Math.max(26, textWidth(text, 15) + 12)
+      else if (s?.kind === 'frames') need = Math.max(CALL.cell, tw + 16)
       else need = Math.max(s?.kind === 'stack' ? 96 : s?.kind === 'hash' ? 46 : b.group === 'io' || s?.kind === 'loop' ? 44 : CELL, tw + (s?.kind === 'loop' ? 14 : 24))
       // A variable's box is at least as wide as its name (the caption above it).
       if ((s?.kind === 'scope' || s?.kind === 'frames') && b.caption) need = Math.max(need, textWidth(b.caption, FONT.small, true, 500) + 14)
@@ -488,7 +491,7 @@ export function measureFrames(frames: Frame[], opts: { wrap?: boolean; tight?: b
       const g = (stacks[s.id] ??= { name: 0, levels: [], objects: [] })
       const w = (id: string) => data[`${s.id}:${f.blocks[id]?.group}`] ?? CELL
       ;(s.calls ?? []).forEach((c, k) => {
-        g.name = Math.max(g.name, textWidth(c.name, CALL.name), s.rooms ? textWidth(c.note ?? '', FONT.small, false, 500) : k ? textWidth(CALL.waits, FONT.small, false, 500) : 0)
+        g.name = Math.max(g.name, textWidth(c.name, CALL.name), textWidth(c.note ?? (!s.rooms && k ? CALL.waits : ''), FONT.small, false, 500))
         const row = [...c.vars, ...(c.gives ? [c.gives] : [])].map(w)
         const rows = (g.levels[k] ??= [])
         if (!rows.some((r) => String(r) === String(row))) rows.push(row)
@@ -527,7 +530,7 @@ export function measureFrames(frames: Frame[], opts: { wrap?: boolean; tight?: b
 }
 
 /** The call stack's sizes: a card's name, the caption over a box, the box, the padding, and the gaps between boxes, cards and object cells. */
-const CALL = { name: 14, waits: 'waiting', cap: 17, box: 42, pad: 10, gap: 12, between: 10, join: 4 }
+const CALL = { name: 14, waits: 'waiting', cap: 14, box: 30, pad: 7, gap: 8, cell: 38, between: 5, bare: 30, join: 4 }
 
 export function blockSize(b: Block, m: Metrics, s?: Structure): { w: number; h: number } {
   const base = baseSize(b, m, s)
@@ -879,7 +882,7 @@ const tree: Builder = (s, f, m, width) => {
   const levels = Math.max(...depth.values()) + 1
   const sx = Math.max(w + (s.tight || s.dense ? 4 : 6), Math.min(w + 30, (width - w) / Math.max(1, cols - 1)))
   const notes = m.notes?.[s.id] || [...col.keys()].some((id) => f.blocks[id].under)
-  const sy = h + (notes ? 58 : 44) - (s.dense ? 14 : 0)
+  const sy = h + (s.dense ? (notes ? 41 : 30) : notes ? 58 : 44)
   // Packed: a subtree is as wide as its leaves or its own root, and a parent stands over the middle of its children.
   const mid = new Map<string, number>()
   if (s.packed && !binary) {
@@ -1654,7 +1657,7 @@ const frames: Builder = (s, f, m, width) => {
   const rowH = cap + box
   // A call that never has a variable (main, waiting) needs only its name's height.
   const bare = (k: number) => !s.rooms && (g.levels[k] ?? []).every((r) => !r.length)
-  const tallOf = g.levels.map((rows, k) => bare(k) ? 48 : (Math.max(0, ...rows.flatMap((r) => flow(r, k).map((p) => p[1]))) + 1) * (rowH + 6) - 6 + 2 * pad - 4)
+  const tallOf = g.levels.map((rows, k) => bare(k) ? CALL.bare : (Math.max(0, ...rows.flatMap((r) => flow(r, k).map((p) => p[1]))) + 1) * (rowH + 6) - 6 + 2 * pad - 4)
   const H = Math.max(0, tallOf.reduce((a, h) => a + h + between, s.rooms ? 0 : -between))
   const out: Placed[] = []
   const trays: Tray[] = []
@@ -1667,11 +1670,13 @@ const frames: Builder = (s, f, m, width) => {
     const ids = [...c.vars, ...(c.gives ? [c.gives] : [])].filter((id) => f.blocks[id])
     const sizes = ids.map((id) => size(f, m, s, id))
     flow(sizes.map((z) => z.w), k).forEach(([x, line], i) => out.push({ id: ids[i], x: x + dx, y: y + pad - 4 + cap + line * (rowH + 6), w: sizes[i].w, h: box, tagSide: 'bottom', enter: [0, -10] }))
-    trays.push({ id: `${s.id}-call${k}`, x: dx, y, w: w - 2 * dx, h: s.rooms ? H - y - k * between : tallOf[k], named: true })
-    const under = s.rooms ? c.note : k < all.length - 1 ? CALL.waits : undefined
-    const mid = bare(k) ? y + 29 : y + pad - 4 + cap + box / 2 + 5
-    marks.push({ id: `${s.id}-name${k}`, text: c.name, x: pad + dx, y: under ? mid - 8 : mid, anchor: 'start', clear: true })
-    if (under) marks.push({ id: `${s.id}-wait${k}`, text: under, x: pad + dx, y: mid + 9, anchor: 'start', sans: true, tone: 'muted' })
+    trays.push({ id: `${s.id}-call${k}`, x: dx, y, w: w - 2 * dx, h: s.rooms ? H - y - k * between : tallOf[k], named: true, refused: c.refused })
+    const under = c.note ?? (!s.rooms && k < all.length - 1 ? CALL.waits : undefined)
+    const mid = y + (bare(k) ? CALL.bare / 2 : pad - 4 + cap + box / 2) + 5
+    // A card without a variable is one line: `waiting` (or why it was refused) stands where the boxes would.
+    const line = !bare(k)
+    marks.push({ id: `${s.id}-name${k}`, text: c.name, x: pad + dx, y: under && line ? mid - 8 : mid, anchor: 'start', clear: true })
+    if (under) marks.push({ id: `${s.id}-wait${k}`, text: under, x: line ? pad + dx : left, y: line ? mid + 9 : mid, anchor: 'start', sans: true, tone: c.refused ? 'error' : 'muted' })
     y -= between
   })
   // Objects that point at objects (or stand alone): two columns when they fit, then the objects they point at.

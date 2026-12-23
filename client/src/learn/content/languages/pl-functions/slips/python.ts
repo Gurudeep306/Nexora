@@ -1,5 +1,7 @@
 import type { PackSlips } from '../../pack'
 import { prog } from '../../prog'
+import { swap } from '../../swap'
+import solutions from '../solutions/python'
 
 /** Wrong programs with a reply of their own (pages.ts, `slips`). Only the checker reads them. */
 const slips: PackSlips = {
@@ -20,6 +22,8 @@ def cube(n):
 n = int(input())
 print(cube(n))
 `,
+    prints: swap(solutions.cube, ['return n * n * n', 'print(n * n * n)']),
+    none: swap(solutions.cube, ['return n * n * n', 'n * n * n']),
   },
   order: {
     'as-given': prog`
@@ -42,6 +46,7 @@ a, b = map(int, input().split())
 low, high = order(a, b)
 print(low, high)
 `,
+    sign: swap(solutions.order, ['a < b', 'a * a < b * b']),
   },
   four: {
     'first-two': prog`
@@ -73,6 +78,7 @@ def max4(a, b, c, d):
 a, b, c, d = map(int, input().split())
 print(max4(a, b, c, d))
 `,
+    'last-two': swap(solutions.four, ['max2(max2(a, b), max2(c, d))', 'max2(c, d)']),
   },
   area: {
     side: prog`
@@ -105,6 +111,7 @@ if len(sizes) == 2:
 else:
     print(area_square(sizes[0]))
 `,
+    twice: swap(solutions.area, ['area_rect(side, side)', '2 * side']),
   },
   total: {
     rupees: prog`
@@ -141,6 +148,8 @@ if len(numbers) == 1:
 else:
     print(total(numbers[0], numbers[1]))
 `,
+    decimal: swap(solutions.total, ['percent // 100', 'percent / 100']),
+    early: swap(solutions.total, ['price * percent // 100', 'price // 100 * percent']),
   },
 }
 export default slips

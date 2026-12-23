@@ -340,7 +340,7 @@ function frames(c: Ctx, s: Extract<TStructure, { kind: 'frames' }>): MStructure 
       }
       return id(x.id)
     }
-    return { id: call.id, name: call.name, note: call.note, vars: call.vars.map((x) => put(x, `${level}:${x.name}`)), ...(call.gives ? { gives: put(call.gives, `${level}:=`) } : {}) }
+    return { id: call.id, name: call.name, note: call.note, refused: call.refused, vars: call.vars.map((x) => put(x, `${level}:${x.name}`)), ...(call.gives ? { gives: put(call.gives, `${level}:=`) } : {}) }
   })
   const objects = s.objects.map((o) => {
     const group = `o:${o.id}`

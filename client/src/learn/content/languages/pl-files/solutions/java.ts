@@ -105,11 +105,11 @@ public class Main {
         if (old.equals("none")) Files.deleteIfExists(path);
         else Files.writeString(path, old + "\n");
 
-        int best = 0;
+        int best;
         try {
             best = Integer.parseInt(Files.readString(path).trim());
         } catch (NoSuchFileException e) {
-            best = 0;
+            best = -1;                      // lower than any score
         }
         if (score > best) Files.writeString(path, score + "\n");
 

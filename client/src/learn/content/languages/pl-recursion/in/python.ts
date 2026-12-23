@@ -298,11 +298,11 @@ calls = 0
 
 def fib(n):
     global calls
-    memo = {}
+    memo = [0] * 21
     calls += 1
     if n < 2:
         return n
-    if n not in memo:
+    if memo[n] == 0:
         memo[n] = fib(n - 1) + fib(n - 2)
     return memo[n]
 
@@ -316,7 +316,7 @@ print(calls, "calls")
       why: 'Every call makes a new, empty memo. To be remembered, answers must live outside the call.',
       fix: prog`
 calls = 0
-memo = {}
+memo = [0] * 21
 
 
 def fib(n):
@@ -324,7 +324,7 @@ def fib(n):
     calls += 1
     if n < 2:
         return n
-    if n not in memo:
+    if memo[n] == 0:
         memo[n] = fib(n - 1) + fib(n - 2)
     return memo[n]
 
@@ -468,6 +468,8 @@ def f(n):
         return 0
     return 2 + f(n - 1)` },
     'rc-lim-python': { answer: 1, explain: 'After about 1,000 calls Python raises a `RecursionError`.' },
+    'rc-lim-match': { code: prog`
+RecursionError: maximum recursion depth exceeded` },
   },
 }
 export default pack

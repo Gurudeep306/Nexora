@@ -6,8 +6,8 @@ import type { PlLang } from '../langs'
 /*
  * Records and enums: loose variables become one record, t = s for a record, a
  * scan down a list of records, and a light that can only be one of three. In
- * C, C++, Go and Rust a record sits in the frame itself (boxes named s.mark);
- * in Java, Python and JavaScript the frame holds an arrow to it. The code is
+ * C, C++, Go and Rust the variable is the record (a card named s around its
+ * fields); in Java, Python and JavaScript the frame holds an arrow to it. The code is
  * in in/<language>.ts.
  */
 
@@ -36,8 +36,7 @@ export const snap: Algorithm = {
       const fields: [string, string | number][] = [['name', 'Asha'], ['mark', mark]]
       S.clear()
       if (val) {
-        for (const [f] of fields) S.forget(f).set(`s.${f}`, '')
-        S.role('s.name', null)
+        S.pop().push('s', { name: '', mark: '' })
       } else {
         for (const [f] of fields) S.forget(f)
         S.object('rec', 'Student', { name: '', mark: '' }).ref('s', 'rec')
@@ -45,7 +44,7 @@ export const snap: Algorithm = {
       t.step('make', val ? 'A record: one variable, s, with two places inside.' : 'A record: one object with two places. s is the arrow to it.')
       for (const [f, v] of fields) {
         S.clear()
-        if (val) S.set(`s.${f}`, v).role(`s.${f}`, 'active')
+        if (val) S.set(f, v).role(f, 'active')
         else S.put('rec', f, v, 'active')
         t.step('make', `${f} gets its value: ${v}.`)
       }
@@ -56,7 +55,7 @@ export const snap: Algorithm = {
         S.object('rec', 'A new Student', { name: 'Asha', mark: mark + 5 }).put('rec', 'mark', mark + 5, 'active')
         t.step('change', 'A Java record never changes. s leads to a new one.')
       } else {
-        if (val) S.set('s.mark', mark + 5).role('s.mark', 'active')
+        if (val) S.set('mark', mark + 5).role('mark', 'active')
         else S.put('rec', 'mark', mark + 5, 'active')
         t.step('change', 'The dot goes into the record. Only mark changes.')
       }
@@ -82,24 +81,23 @@ export const copy: Algorithm = {
     const moves = lang === 'rust'
     return trace((t) => {
       const S = t.calls('calls', 'Variables')
-      S.push(home(lang), {})
-      if (val) S.set('s.name', 'Asha').set('s.mark', 82)
-      else S.object('rec', 'Student', { name: 'Asha', mark: 82 }).ref('s', 'rec')
+      if (val) S.push('s', { name: 'Asha', mark: 82 }).note('')
+      else S.push(home(lang), {}).object('rec', 'Student', { name: 'Asha', mark: 82 }).ref('s', 'rec')
       t.step('start', val ? 's is the record itself, with both fields inside.' : 's is an arrow to a record.')
       S.clear()
       if (val) {
-        S.set('t.name', 'Asha').set('t.mark', 82).role('t.mark', 'active')
-        if (moves) S.set('s.name', 'moved').set('s.mark', 'moved').role('s.name', 'dim').role('s.mark', 'dim')
+        S.push('t', { name: 'Asha', mark: 82 }).copy('name', 'name').copy('mark', 'mark')
+        if (moves) S.set('name', 'moved', 1).set('mark', 'moved', 1).role('name', 'dim', 1).role('mark', 'dim', 1)
       } else S.ref('t', 'rec').role('t', 'active')
       t.ask({ q: 't = s runs. How many students can you use now?', answer: val && !moves ? 'Two' : 'One', wrong: [val && !moves ? 'One' : 'Two', 'None'] })
       t.step('copy', moves ? 'The record moves from s to t. From now on only t may be used.' : val ? 'Every field is copied. t is a second student who looks the same.' : 'Only the arrow is copied. Still one student.')
       S.clear()
-      if (moves) S.role('s.name', 'dim').role('s.mark', 'dim')
-      if (val) S.set('t.mark', m).role('t.mark', 'active')
+      if (moves) S.role('name', 'dim', 1).role('mark', 'dim', 1)
+      if (val) S.set('mark', m).role('mark', 'active')
       else S.put('rec', 'mark', m, 'active')
       t.step('change', val ? `t.mark becomes ${m}.${moves ? '' : ' s is a different box and keeps 82.'}` : `The change goes along the arrow of t, into the one record: ${m}.`)
       S.clear()
-      if (moves) S.role('s.name', 'dim').role('s.mark', 'dim')
+      if (moves) S.role('name', 'dim', 1).role('mark', 'dim', 1)
       t.print(moves ? String(m) : `${val ? 82 : m} ${m}`)
       t.step('read', moves ? 'Two students need a clone, asked for by name.' : val ? 'Two records, two marks.' : 'Two names, one record, one mark.')
     })
@@ -112,7 +110,7 @@ const NAMES = ['Asha', 'Ravi', 'Meena', 'Kabir', 'Tara']
 export const scan: Algorithm = {
   id: 'pl-rec-scan',
   title: 'The highest mark',
-  legend: { active: 'looked at now', best: 'best so far' },
+  legend: { compare: 'looked at now' },
   inputs: [{ name: 'marks', label: 'marks', type: 'array', default: '74 91 82', maxLen: 4, min: 0, max: 100 }],
   random: () => ({ marks: Array.from({ length: 3 }, () => rint(40, 99)).join(' ') }),
   code: {},
@@ -120,25 +118,30 @@ export const scan: Algorithm = {
     const raw = Array.isArray(inp.marks) ? inp.marks.slice(0, 4) : []
     const marks = raw.length ? raw : [74, 91, 82]
     return trace((t) => {
-      const G = t.grid('list', marks.map((m, i) => [NAMES[i], m]), { label: 'students', rowLabels: marks.map((_, i) => String(i)), colLabels: ['name', 'mark'] })
+      const G = t.grid('list', marks.map((m, i) => [NAMES[i], m]), { label: 'students', colLabels: ['name', 'mark'] })
       let best = 0
-      G.role(0, 1, 'best')
+      /** The word best stands at the row it means; lit, that row is one whole record. */
+      const crown = (lit: boolean) => {
+        G.opts.rowLabels = marks.map((_, i) => (i === best ? 'best' : String(i)))
+        if (lit) G.role(best, 0, 'compare').role(best, 1, 'compare')
+      }
+      crown(true)
       t.step('start', `Each row is one record. best starts as the first: ${NAMES[0]}.`)
       for (let i = 1; i < marks.length; i++) {
         G.clear()
-        G.role(best, 1, 'best').role(i, 1, 'active')
+        G.role(best, 1, 'compare').role(i, 1, 'compare')
         const more = marks[i] > marks[best]
         if (i === marks.length - 1) t.ask({ q: `best is ${NAMES[best]}, ${marks[best]}. Next is ${NAMES[i]}, ${marks[i]}. Who is best now?`, answer: NAMES[more ? i : best], wrong: [NAMES[more ? best : i]] })
         t.step('look', `${NAMES[i]} has ${marks[i]}. ${more ? 'More than' : 'Not more than'} ${marks[best]}.`)
         if (more) {
           best = i
           G.clear()
-          G.role(i, 1, 'best')
+          crown(true)
           t.step('better', `best is now the whole record of ${NAMES[i]}, not only the mark.`)
         }
       }
       G.clear()
-      G.role(best, 1, 'best')
+      crown(true)
       t.print(NAMES[best])
       t.step('done', 'Because the mark and the name travel together, the name is right there.')
     })
@@ -158,7 +161,7 @@ export const light: Algorithm = {
   run: (inp) => {
     const n = num(inp.n, 4, 1, 6)
     return trace((t) => {
-      const G = t.graph('g', [{ id: 'red', label: 'red', x: 50, y: 8 }, { id: 'green', label: 'green', x: 88, y: 58 }, { id: 'yellow', label: 'yellow', x: 12, y: 58 }], [{ from: 'red', to: 'green' }, { from: 'green', to: 'yellow' }, { from: 'yellow', to: 'red' }], { directed: true, label: 'light' })
+      const G = t.graph('g', [{ id: 'red', label: 'red', x: 16, y: 0 }, { id: 'green', label: 'green', x: 32, y: 22 }, { id: 'yellow', label: 'yellow', x: 0, y: 22 }], [{ from: 'red', to: 'green' }, { from: 'green', to: 'yellow' }, { from: 'yellow', to: 'red' }], { directed: true, label: 'light' })
       let at = 0
       G.role(LIGHT[at], 'active')
       t.step('start', 'The light has three possible values, and no fourth.')

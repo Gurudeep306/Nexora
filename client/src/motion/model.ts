@@ -273,7 +273,7 @@ export interface Structure {
   /** loop: what each station does ("test", "body"), written inside the ring beside it. */
   jobs?: Record<string, string>
   /** frames: the calls, the first one first; `gives` is the box of the value being handed back. */
-  calls?: { id: string; name: string; vars: string[]; gives?: string; note?: string }[]
+  calls?: { id: string; name: string; vars: string[]; gives?: string; note?: string; refused?: boolean }[]
   /** frames: draw the calls as rooms, each inside the one before it (scopes), with `note` under a room's name. */
   rooms?: boolean
   /** frames: what lives outside the calls, each a row of cells; `far` ones stand in a second column. */
