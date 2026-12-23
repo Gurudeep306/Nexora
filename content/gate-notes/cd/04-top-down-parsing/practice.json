@@ -51,7 +51,6 @@
     "type": "NAT",
     "marks": 2,
     "text": "In this grammar S is the start symbol. How many symbols do `FOLLOW(A)` and `FOLLOW(B)` have **together**? Count a symbol twice if it is in both sets.\n\n```\nS → A B A d\nA → a | ε\nB → b B | ε\n```",
-    "options": [],
     "answer": 5,
     "solution": [
       "After the first A stands `B A d`. It can start with b, with a (B vanishes) or with d (both vanish).",
@@ -322,7 +321,6 @@
     "type": "NAT",
     "marks": 2,
     "text": "How many cells of the LL(1) table of this grammar are **not** empty?\n\n```\nS → A S d | e\nA → a B | ( S )\nB → b B | ε\n```",
-    "options": [],
     "answer": 9,
     "solution": [
       "Rules that start with a token fill one cell each: `S → e`, `A → a B`, `A → ( S )`, `B → b B`. That is 4.",
@@ -547,7 +545,6 @@
     "type": "NAT",
     "marks": 2,
     "text": "How many times does an LL(1) parser replace a variable by a rule while it accepts `id + ( id + id )`? The brackets and `+` are tokens.\n\n```\nE → T R\nR → + T R | ε\nT → id | ( E )\n```",
-    "options": [],
     "answer": 10,
     "solution": [
       "Count the inner nodes of the tree, variable by variable.",
@@ -961,7 +958,6 @@
     "type": "NAT",
     "marks": 2,
     "text": "A recursive-descent parser with one function per variable reads `( id ) + id`. How many function calls are made, with the first `E()`?\n\n```\nE → T R\nR → + T R | ε\nT → id | ( E )\n```",
-    "options": [],
     "answer": 8,
     "solution": [
       "Each call is one inner node of the parse tree.",

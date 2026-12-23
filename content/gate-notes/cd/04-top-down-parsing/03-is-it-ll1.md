@@ -416,7 +416,7 @@ The first **yes**, the second **no**. A left-recursive grammar is not LL(k) for 
 :::
 ::::
 
-:::proof{#proof-one-tree title="An LL(1) grammar is never ambiguous" depth="deep"}
+:::proof{#proof-one-tree of="An LL(1) grammar is never ambiguous" depth="deep"}
 Take a string with two leftmost derivations. Go to the first step where they differ. Up to there the form is
 the same: matched tokens, then a variable A, then the rest. Both derivations go on to the same
 string, so the next token t (or `$`) is the same in both. One uses `A → α`, the other `A → β`.
