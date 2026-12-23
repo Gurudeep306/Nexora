@@ -150,6 +150,8 @@ export interface Structure {
   chains?: (string | null)[]
   /** array: small cells close together (bit strings, an input tape). grid: small cells, for a wide table of single symbols on a phone. tree: small nodes close together (a parse tree with 7 leaves on a phone). */
   dense?: boolean
+  /** array: each cell as wide as its own text (words of a program), rows close together; for a line without pointers. */
+  fitted?: boolean
   /** array: lay the cells top to bottom (memory, registers). */
   vertical?: boolean
   /** table and tree: closer together, for a phone. A tight table keeps no room for pointers beside its rows. */

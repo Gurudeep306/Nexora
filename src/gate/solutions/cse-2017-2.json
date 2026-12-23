@@ -2474,7 +2474,8 @@
       "pitfalls": [
         "Removing left recursion from only one non-terminal (option B)."
       ],
-      "verification": "$id - id + id$: $E \\Rightarrow TX \\Rightarrow FYX \\Rightarrow id\\,X \\Rightarrow id - TX \\Rightarrow id - FY X \\Rightarrow id - id + FYX \\Rightarrow id - id + id$ ✓."
+      "verification": "$id - id + id$: $E \\Rightarrow TX \\Rightarrow FYX \\Rightarrow id\\,X \\Rightarrow id - TX \\Rightarrow id - FY X \\Rightarrow id - id + FYX \\Rightarrow id - id + id$ ✓.",
+      "shortcut": "Two rules of G start with their own variable, those of E and T. So A and B go, because one of the two is still there. D has no `( E )` with nesting: it cannot make `( ( id ) )`. Mark C.\n\n- **Works when:** the options are the given grammar with rules replaced.\n- **Fails when:** two options have no left recursion and all tokens. Then test strings: `X → - T X` without `X → ε` would look right and make no string."
     },
     "cse-2017-2-cs-33": {
       "approach": "Apply the Banker's safety check: compute Need = Max − Allocation and Available = 9 − total allocated, then look for a completion order.",

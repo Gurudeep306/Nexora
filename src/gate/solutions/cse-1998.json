@@ -3617,9 +3617,11 @@
       },
       "pitfalls": [
         "Only removing $A \\to Ac$ and leaving $A \\to Sd$: $A \\Rightarrow Sd \\Rightarrow Aad$ is still left recursive.",
-        "Forgetting the $\\epsilon$ alternative of $A$, which becomes $A \\to A'$."
+        "Forgetting the $\\epsilon$ alternative of $A$, which becomes $A \\to A'$.",
+        "“Minimum number of rules”: the usual method gives 7 rules, and this is the accepted answer. A shorter equivalent grammar exists: $S \\to b \\mid bdT \\mid T$, $T \\to cT \\mid adT \\mid a$ has 6."
       ],
-      "verification": "Both grammars give $A = (bd\\mid\\epsilon)(c\\mid ad)^*$ and $S = Aa \\mid b$."
+      "verification": "Both grammars give $A = (bd\\mid\\epsilon)(c\\mid ad)^*$ and $S = Aa \\mid b$.",
+      "shortcut": "Cut the loop at A only. Put S into `S d`: tails `c` and `a d`, ends `b d` and ε. So `A → b d A' | A'`, `A' → c A' | a d A' | ε`: 7 rules in all.\n\n- **Works when:** you use the usual method, which is what the key does.\n- **Fails when:** “minimum” is taken literally. `S → b | b d T | T`, `T → c T | a d T | a` makes the same strings with 6 rules."
     },
     "cse-1998-a-59-a": {
       "approach": "Join the three relations so that the parlor matches (FREQUENTS–SERVES) and both the student and the ice-cream match (SERVES–LIKES, FREQUENTS–LIKES); project the student with DISTINCT.",

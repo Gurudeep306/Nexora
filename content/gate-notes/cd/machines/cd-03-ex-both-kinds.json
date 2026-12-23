@@ -1,0 +1,17 @@
+{
+  "kind": "compiler",
+  "view": "repair/repair",
+  "title": "Direct and indirect together",
+  "data": {
+    "how": "recursion",
+    "grammars": [
+      {
+        "name": "Grammar",
+        "rules": [
+          "X → Y p | q",
+          "Y → Y r | X s | t"
+        ]
+      }
+    ]
+  }
+}

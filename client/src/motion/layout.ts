@@ -587,11 +587,34 @@ const list: Builder = (s, f, m, width) => {
   return { blocks: out, trays: [], w: maxX, h: Math.max(maxY, y - rowGap - TAG_BAND) }
 }
 
+/** A line of words: each cell fits its own text, so a long word is never cut and a long line wraps late. */
+function fittedRow(s: Structure, f: Frame, width: number) {
+  const [gap, pad, h, rowGap] = [3, 5, 32, 8]
+  const out: Placed[] = []
+  let x = pad
+  let y = pad
+  let right = 0
+  for (const id of s.order ?? []) {
+    const b = id && f.blocks[id]
+    if (!b) continue
+    const w = Math.max(24, Math.ceil(textWidth(show(b.fields.find((v) => !v.ref)?.value ?? ''), 15)) + 12)
+    if (x > pad && x + w + pad > width) {
+      x = pad
+      y += h + rowGap
+    }
+    out.push({ id, x, y, w, h, tagSide: 'bottom', enter: [0, -16] })
+    x += w + gap
+    right = Math.max(right, x - gap)
+  }
+  return { blocks: out, trays: [], w: right + pad, h: y + h + pad }
+}
+
 /** An array: slots in a row (wrapping on a phone), index under each. Pointers sit below. */
 const array: Builder = (s, f, m, width) => {
   const order = s.order ?? []
   const first = order.find((x) => x && f.blocks[x])
   if (!first && !order.length) return { blocks: [], trays: [], w: 0, h: 0 }
+  if (s.fitted) return fittedRow(s, f, width)
   let { w, h } = first ? size(f, m, s, first) : { w: CELL, h: CELL }
   const gap = s.dense ? 3 : 8
   const pad = s.dense ? 5 : 8

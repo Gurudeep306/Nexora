@@ -1,0 +1,27 @@
+{
+  "kind": "compiler",
+  "view": "repair/evaluate",
+  "title": "Division from the right",
+  "data": {
+    "tables": [
+      {
+        "name": "From the right",
+        "table": [
+          "/ right",
+          "- left"
+        ]
+      },
+      {
+        "name": "From the left",
+        "table": [
+          "/ left",
+          "- left"
+        ]
+      }
+    ],
+    "tries": [
+      "24 / 6 / 2 - 1"
+    ],
+    "tree": true
+  }
+}

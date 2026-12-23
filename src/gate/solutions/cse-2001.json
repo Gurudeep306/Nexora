@@ -5284,7 +5284,8 @@
       "pitfalls": [
         "Forgetting S' → ε, which would make the grammar generate no finite strings."
       ],
-      "verification": "Derived `aba` in both: $S \\Rightarrow Sa \\Rightarrow Sba \\Rightarrow aba$ and $S \\Rightarrow aS' \\Rightarrow abS' \\Rightarrow abaS' \\Rightarrow aba$."
+      "verification": "Derived `aba` in both: $S \\Rightarrow Sa \\Rightarrow Sba \\Rightarrow aba$ and $S \\Rightarrow aS' \\Rightarrow abS' \\Rightarrow abaS' \\Rightarrow aba$.",
+      "shortcut": "Say it as a loop: ends a, b and then tails a, b, any number. So `S → a S' | b S'` and `S' → a S' | b S' | ε`.\n\n- **Works when:** no end starts with S.\n- **Fails when:** ε is forgotten in S'. `S' → a S' | b S'` never stops, and the grammar makes no string."
     },
     "cse-2001-b-66-b": {
       "approach": "abab starts with a, so the root must use S → aSbS. Split abab = a·X·b·Y where X and Y are strings of the grammar (equal numbers of a and b) and count the splits.",

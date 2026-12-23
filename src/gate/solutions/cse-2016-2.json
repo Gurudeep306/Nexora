@@ -3093,7 +3093,8 @@
       "pitfalls": [
         "Only checking for direct left recursion $X \\to X\\alpha$ and missing indirect cycles."
       ],
-      "verification": "Built the “leftmost non-terminal” graph for each grammar; only B is acyclic."
+      "verification": "Built the “leftmost non-terminal” graph for each grammar; only B is acyclic.",
+      "shortcut": "Throw out `A → Aa` at once: option A. Then follow only first symbols. C: S, A, S. D: A, B, A. In B every path ends at `B → e`. Mark B.\n\n- **Works when:** you also look behind a variable that can become ε. In B, `A → ε` leaves `S → b`, a token.\n- **Fails when:** that check is skipped. `S → A S b | c`, `A → a | ε` shows no loop in its first symbols and is still left recursive."
     },
     "cse-2016-2-cs-46": {
       "approach": "Derive int a[10][3]; (tokens: int id [ num ] [ num ] ;) in each grammar and check that neither grammar allows zero dimensions or malformed brackets.",
