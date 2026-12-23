@@ -1,0 +1,18 @@
+{
+ "kind": "compiler",
+ "view": "flow/values",
+ "title": "Constants through a join",
+ "hint": "Choose a graph or change a number.",
+ "data": {
+  "graphs": [
+   {
+    "name": "Two branches",
+    "lines": ["B1: x = 2; y = 3 -> B2 B3", "B2: z = x + 1 -> B4", "B3: z = 3; y = 4 -> B4", "B4: w = x * z"]
+   },
+   {
+    "name": "A loop",
+    "lines": ["B1: n = 5; i = 0 -> B2", "B2: k = n * 2; i = i + 1 -> B2 B3", "B3: print k"]
+   }
+  ]
+ }
+}

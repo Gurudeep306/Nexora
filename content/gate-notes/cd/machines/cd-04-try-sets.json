@@ -1,0 +1,16 @@
+{
+  "kind": "compiler",
+  "view": "ll/quiz",
+  "title": "Find the two sets",
+  "data": {
+    "rules": [
+      "S → A B d",
+      "A → a S | ε",
+      "B → b | ε"
+    ],
+    "sets": [
+      "FIRST(S)",
+      "FOLLOW(A)"
+    ]
+  }
+}

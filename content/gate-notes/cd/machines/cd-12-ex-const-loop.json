@@ -1,0 +1,13 @@
+{
+ "kind": "compiler",
+ "view": "flow/values",
+ "title": "A loop that keeps its value",
+ "data": {
+  "graphs": [
+   {
+    "name": "Example",
+    "lines": ["B1: x = 1; i = 0 -> B2", "B2: x = 2 - x; i = i + 1 -> B2 B3", "B3: y = x"]
+   }
+  ]
+ }
+}

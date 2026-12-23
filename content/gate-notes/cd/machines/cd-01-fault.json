@@ -1,0 +1,15 @@
+{
+  "kind": "compiler",
+  "view": "pipeline/fault",
+  "title": "Which phase stops this line?",
+  "hint": "The first phase that refuses the line reports the error. Type your own line of C.",
+  "data": {
+    "tries": [
+      "int = 5;",
+      "int x = \"ab\";",
+      "int a; a = b;",
+      "int x; x = 5 @ 3;",
+      "fro(1, 2);"
+    ]
+  }
+}

@@ -1,0 +1,31 @@
+{
+  "kind": "compiler",
+  "view": "scope/run",
+  "title": "A reference handed on",
+  "data": {
+    "focus": "passing",
+    "scoping": "static",
+    "passing": "reference",
+    "choose": [
+      "scoping",
+      "passing"
+    ],
+    "fixed": true,
+    "program": [
+      "int a = 1;",
+      "void g(x) {",
+      "  x = x + a;",
+      "}",
+      "void f(y) {",
+      "  int a = 10;",
+      "  g(y);",
+      "  g(a);",
+      "  print(a);",
+      "}",
+      "void main() {",
+      "  f(a);",
+      "  print(a);",
+      "}"
+    ]
+  }
+}

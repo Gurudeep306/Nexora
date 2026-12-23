@@ -1,0 +1,33 @@
+{
+  "kind": "compiler",
+  "view": "scope/run",
+  "title": "Three procedures deep",
+  "data": {
+    "focus": "names",
+    "choose": [
+      "scoping"
+    ],
+    "compare": "scoping",
+    "scoping": "dynamic",
+    "fixed": true,
+    "program": [
+      "int x = 1;",
+      "void c() {",
+      "  print(x);",
+      "}",
+      "void b() {",
+      "  c();",
+      "  x = 7;",
+      "}",
+      "void a() {",
+      "  int x = 2;",
+      "  b();",
+      "  c();",
+      "}",
+      "void main() {",
+      "  a();",
+      "  c();",
+      "}"
+    ]
+  }
+}

@@ -1319,7 +1319,8 @@
           "reason": "All three statements are false."
         }
       ],
-      "verification": "Example: C supports recursion with only a run-time stack, and `int f(){return x;}` with x undeclared parses fine but fails semantic checks."
+      "verification": "Example: C supports recursion with only a run-time stack, and `int f(){return x;}` with x undeclared parses fine but fails semantic checks.",
+      "shortcut": "I says “only”: false. II needs a stack, not a heap: false. III asks about names, and that is semantic: false. So D.\n\n- **Works when:** a statement limits the symbol table, or gives a check of names to the grammar.\n- **Fails when:** II speaks about functions that are returned as values. Their variables may outlive the call, and then a heap **is** needed."
     },
     "cse-2020-cs-10": {
       "approach": "Build a DPDA to show L is a DCFL. Then show that a top-down LL(k) parser would have to decide, after seeing only k symbols, whether b's will follow a long run of a's, which it cannot do.",
@@ -2173,9 +2174,6 @@
         "number": 7,
         "matchesKey": true
       },
-      "pitfalls": [
-        "Counting shifts too, or forgetting the B → b reductions."
-      ],
       "verification": "Number of reductions equals the number of internal nodes of the parse tree: 3 (aSB) + 1 (d) + 3 (b) = 7.",
       "animation": {
         "kind": "table",
@@ -2249,7 +2247,11 @@
         ],
         "reveal": 3,
         "mono": true
-      }
+      },
+      "shortcut": "Let each token count its rule. Three a’s: `S → aSB` three times. Three b’s: `B → b` three times. One d: `S → d` once. 3 + 3 + 1 = **7**.\n\n- **Works when:** every rule writes exactly one token that no other rule writes.\n- **Fails when:** a rule writes two tokens or none. With `S → aSb | d` the same string needs only 4 reductions, because the b’s have no rule of their own.",
+      "pitfalls": [
+        "Counting shifts too, or forgetting the B → b reductions."
+      ]
     },
     "cse-2020-cs-25": {
       "approach": "Non-persistent HTTP opens a fresh TCP connection for every object; count the objects.",
@@ -2841,6 +2843,7 @@
           "reason": "Rule 1 satisfies every L-attributed condition."
         }
       ],
+      "shortcut": "Look only at assignments to children. Rule 2: `X.i` needs `Y.s`, and Y comes after X: not L. Rule 1: `Q.i` needs P, which comes before Q: fine. So B.\n\n- **Works when:** every value comes from i of the parent or from a brother.\n- **Fails when:** a child uses A.s. That is not allowed either, although A stands before everything.",
       "verification": "Left-to-right evaluation order: Rule 1 can evaluate P.i, P.s, Q.i, Q.s, A.s in order; Rule 2 would need Y.s before X.i."
     },
     "cse-2020-cs-34": {

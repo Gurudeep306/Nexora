@@ -1,0 +1,17 @@
+{
+  "kind": "compiler",
+  "view": "ll/follow",
+  "title": "One variable at two places",
+  "rest": "last",
+  "data": {
+    "tries": [
+      {
+        "name": "This grammar",
+        "lines": [
+          "S → A a A b",
+          "A → c | ε"
+        ]
+      }
+    ]
+  }
+}

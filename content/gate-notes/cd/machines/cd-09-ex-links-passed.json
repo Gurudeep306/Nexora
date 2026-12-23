@@ -1,0 +1,26 @@
+{
+  "kind": "compiler",
+  "view": "runtime/run",
+  "title": "A procedure brings its own access link",
+  "data": {
+    "focus": "calls",
+    "links": [
+      "control",
+      "access"
+    ],
+    "fixed": true,
+    "program": [
+      "void main() {",
+      "  void none() { }",
+      "  void a(k, f) {",
+      "    void b() {",
+      "      print(k);",
+      "    }",
+      "    if (k == 1) a(2, b);",
+      "    else f();",
+      "  }",
+      "  a(1, none);",
+      "}"
+    ]
+  }
+}

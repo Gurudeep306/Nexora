@@ -140,7 +140,7 @@ function Words({ alphabet, max, tries, word, onRun, empty = true, children }: { 
     </form>
   )
 }
-/** The Figure shell over a list of steps. It plays by itself only after the reader asked for something. */
+/** The Figure shell over a list of steps. `asked` plays it at once, even where figures do not start by themselves (../inView.ts). */
 function Shown({ spec, frames, asked, dwell, start = 0, draw }: { spec: TuringSpec; frames: Said[]; asked: boolean; dwell?: number; start?: number; draw: (s: FigureStage) => ReactNode }) {
   const lesson = useMemo(() => asLesson(spec.title, frames), [spec.title, frames])
   return <Figure lesson={lesson} caption={spec.hint ?? ''} width="wide" start={start} autoplay={asked} dwell={dwell} draw={draw} />

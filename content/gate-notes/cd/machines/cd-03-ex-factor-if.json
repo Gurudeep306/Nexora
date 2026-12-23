@@ -1,0 +1,20 @@
+{
+  "kind": "compiler",
+  "view": "repair/factor",
+  "title": "The if statement",
+  "hint": "Each node is one rule, written by the tokens it adds. Its children are its variables.",
+  "data": {
+    "grammars": [
+      {
+        "name": "Grammar",
+        "rules": [
+          "S → if S | if S else S | x"
+        ]
+      }
+    ],
+    "tries": [
+      "if x else x",
+      "if x"
+    ]
+  }
+}

@@ -1,0 +1,23 @@
+{
+  "kind": "compiler",
+  "view": "repair/two-trees",
+  "title": "Lower in the tree, earlier in time",
+  "hint": "Each node is one rule, written by the tokens it adds. Its children are its variables.",
+  "data": {
+    "grammars": [
+      {
+        "name": "Usual",
+        "rules": [
+          "E → E + T | T",
+          "T → T * F | F",
+          "F → id"
+        ]
+      }
+    ],
+    "tries": [
+      "id + id * id",
+      "id * id + id",
+      "id + id + id"
+    ]
+  }
+}

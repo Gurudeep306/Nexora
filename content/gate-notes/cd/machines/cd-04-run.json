@@ -1,0 +1,10 @@
+{
+  "kind": "compiler",
+  "view": "ll/run",
+  "title": "Stack, input and tree",
+  "hint": "The top of the stack and the next token decide every move.",
+  "data": {
+    "rules": ["E → T E'", "E' → + T E' | ε", "T → id | ( E )"],
+    "tries": ["id + id", "id )", "id id", "+ id"]
+  }
+}

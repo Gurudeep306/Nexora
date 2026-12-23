@@ -1,0 +1,17 @@
+{
+  "kind": "compiler",
+  "view": "lr/count",
+  "title": "Fourteen states become ten",
+  "data": {
+    "grammars": [
+      {
+        "name": "An assignment",
+        "rules": [
+          "S → L = R | R",
+          "L → * R | id",
+          "R → L"
+        ]
+      }
+    ]
+  }
+}

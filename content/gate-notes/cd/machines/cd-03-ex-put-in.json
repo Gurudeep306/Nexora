@@ -1,0 +1,17 @@
+{
+  "kind": "compiler",
+  "view": "repair/repair",
+  "title": "One substitution",
+  "data": {
+    "how": "recursion",
+    "grammars": [
+      {
+        "name": "Grammar",
+        "rules": [
+          "S → A x | y",
+          "A → S z | w"
+        ]
+      }
+    ]
+  }
+}

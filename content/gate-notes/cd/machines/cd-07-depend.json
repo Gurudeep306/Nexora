@@ -1,0 +1,19 @@
+{
+  "kind": "compiler",
+  "view": "attributes/depend",
+  "title": "Which attribute can be first?",
+  "hint": "Each row of the graph is one level of the parse tree.",
+  "rest": "last",
+  "data": {
+    "scheme": [
+      "T → F R { R.inh = F.val; T.val = R.syn }",
+      "R → * F R1 { R1.inh = R.inh * F.val; R.syn = R1.syn }",
+      "R → ε { R.syn = R.inh }",
+      "F → num { F.val = num.val }"
+    ],
+    "tries": [
+      "3 * 5",
+      "3"
+    ]
+  }
+}

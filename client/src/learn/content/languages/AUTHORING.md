@@ -109,7 +109,9 @@ most one box a step has it; when the next one gets it, turn the old one to `done
 slips: [{ id: 'one-more', out: ['5\n', '4\n', '1\n', '11\n'], say: 'Each answer is one day too many. When do you stop?' }]
 ```
 
-`out` has one output per test, in order; `null` for a test it never finishes. When a student's program prints exactly
+`out` has one output per test, in order; `null` for a test it never finishes; `{ stops: 'UnboundLocalError' }` for a test
+it ends with an error, with a word its message holds (`{ stops: { python: 'RecursionError', js: 'call stack' } }` when it
+differs by language). C and C++ often say nothing when they crash, so limit such a slip with `langs`. When a student's program prints exactly
 this, they read `say` (at most 25 words: what the output shows and where to look, never the answer). The wrong program
 is `slips/<language>.ts`, `{ [makeId]: { [slipId]: code } }`, and the checker runs it. `langs` limits a slip to the
 languages where it can be made. No two slips of a make may print the same.

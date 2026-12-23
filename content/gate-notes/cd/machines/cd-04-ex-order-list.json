@@ -1,0 +1,15 @@
+{
+  "kind": "compiler",
+  "view": "ll/order",
+  "title": "A list of rules in some order",
+  "data": {
+    "rules": [
+      "S → A S | b",
+      "A → a"
+    ],
+    "tries": [
+      "a a b",
+      "a b"
+    ]
+  }
+}

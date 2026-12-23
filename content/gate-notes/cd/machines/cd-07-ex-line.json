@@ -1,0 +1,31 @@
+{
+  "kind": "compiler",
+  "view": "attributes/orders",
+  "title": "One chain",
+  "data": {
+    "nodes": {
+      "a": [
+        0,
+        0
+      ],
+      "b": [
+        1,
+        0
+      ],
+      "c": [
+        2,
+        0
+      ]
+    },
+    "arrows": [
+      [
+        "a",
+        "b"
+      ],
+      [
+        "b",
+        "c"
+      ]
+    ]
+  }
+}

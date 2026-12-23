@@ -1,0 +1,15 @@
+{
+  "kind": "compiler",
+  "view": "repair/first-graph",
+  "title": "Recursion at the other end",
+  "data": {
+    "grammars": [
+      {
+        "name": "Grammar",
+        "rules": [
+          "S → a S | b"
+        ]
+      }
+    ]
+  }
+}

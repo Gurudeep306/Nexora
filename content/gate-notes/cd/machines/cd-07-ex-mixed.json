@@ -1,0 +1,36 @@
+{
+  "kind": "compiler",
+  "view": "attributes/run",
+  "title": "One real is enough",
+  "hint": "a and b are int, x is real.",
+  "data": {
+    "scheme": [
+      "E → E1 + T { E.type = E1.type == int and T.type == int ? int : real; E.code = (E1.type == E.type ? E1.code : E1.code || 'itor') || (T.type == E.type ? T.code : T.code || 'itor') || (E.type == int ? '+i' : '+r') }",
+      "E → T { E.type = T.type; E.code = T.code }",
+      "T → T1 * F { T.type = T1.type == int and F.type == int ? int : real; T.code = (T1.type == T.type ? T1.code : T1.code || 'itor') || (F.type == T.type ? F.code : F.code || 'itor') || (T.type == int ? '*i' : '*r') }",
+      "T → F { T.type = F.type; T.code = F.code }",
+      "F → ( E ) { F.type = E.type; F.code = E.code }",
+      "F → num { F.type = int; F.code = num.val }",
+      "F → id { F.type = type(id.name); F.code = id.name }"
+    ],
+    "tries": [
+      "a + b * x",
+      "a * b + x"
+    ],
+    "show": [
+      "type"
+    ],
+    "names": {
+      "i": "real",
+      "r": "real",
+      "p": "real",
+      "x": "real",
+      "y": "real",
+      "a": "int",
+      "b": "int",
+      "c": "int"
+    },
+    "tell": "code",
+    "plain": true
+  }
+}

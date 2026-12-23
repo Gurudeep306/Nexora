@@ -1,0 +1,34 @@
+{
+  "kind": "compiler",
+  "view": "ll/pairs",
+  "title": "The choices, side by side",
+  "hint": "Filled cells come from the start of a choice, outlined cells from FOLLOW.",
+  "rest": "last",
+  "data": {
+    "tries": [
+      {
+        "name": "Sums",
+        "lines": [
+          "E → T E'",
+          "E' → + T E' | ε",
+          "T → id | ( E )"
+        ]
+      },
+      {
+        "name": "Same first symbol",
+        "lines": [
+          "S → A x | B y",
+          "A → a",
+          "B → a | b"
+        ]
+      },
+      {
+        "name": "Clash with FOLLOW",
+        "lines": [
+          "S → A a",
+          "A → a b | ε"
+        ]
+      }
+    ]
+  }
+}

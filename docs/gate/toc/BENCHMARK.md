@@ -35,7 +35,7 @@ longer lessons. What to teach is in `OUTLINE.md`; who builds what is in `docs/ga
 
 | Limit | Value | |
 |---|---|---|
-| Words in a lesson, without proofs, tricks, folded examples and folded questions | 1,500 | M |
+| Words in a lesson, without proofs, tricks, folded examples, folded questions and the last line “Next: …” | 1,500 | M |
 | Words in one section, without its tricks and folded examples | 200 | M |
 | Tricks in a category | 1 or 2 | M |
 | Folded examples in a category | at least 3: easy, medium and GATE level, in that order | M |

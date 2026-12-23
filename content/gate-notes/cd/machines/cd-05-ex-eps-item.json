@@ -1,0 +1,6 @@
+{
+  "kind": "compiler",
+  "view": "lr0/goto",
+  "title": "The item of an ε-rule",
+  "data": {"rules": ["S → A b", "A → a A | ε"], "paths": ["", "a"]}
+}
