@@ -1,0 +1,10 @@
+const data = require('fs').readFileSync(0, 'utf8').split(/\s+/).filter(Boolean);
+let p = 0;
+const next = () => data[p++];
+const [a, b, c] = [Number(next()), Number(next()), Number(next())].sort((x, y) => x - y);
+let ans;
+if (a + b <= c) ans = 'Invalid';
+else if (a === c) ans = 'Equilateral';
+else if (a === b || b === c) ans = 'Isosceles';
+else ans = 'Scalene';
+console.log(ans);

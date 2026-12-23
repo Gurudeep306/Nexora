@@ -4,9 +4,9 @@ const T = 'math'
 
 /** Judged coding problems for the sieve, divisor-function, modular-arithmetic and fast-power pages (scripts/learn/problems/math_parts/p2.py). */
 export const codeQuestions2 = [
-  codeQ(T, 'math-c-count-primes', 'sieve', 'Count primes up to n', 'easy', 'Sieve once up to the maximum n, then answer every query from a prefix count.'),
-  codeQ(T, 'math-c-spf-factorize', 'sieve', 'Factorise many numbers', 'medium', 'Store the smallest prime factor of every value; then keep dividing x by spf[x].'),
-  codeQ(T, 'math-c-segmented-sieve', 'sieve', 'Primes in a far-away window', 'hard', 'Sieve primes up to √R, then cross out their multiples only inside [L, R], starting at max(p², first multiple ≥ L).'),
+  codeQ(T, 'math-c-count-primes', 'primes', 'Count primes up to n', 'easy', 'Sieve once up to the maximum n, then answer every query from a prefix count.'),
+  codeQ(T, 'math-c-spf-factorize', 'primes', 'Factorise many numbers', 'medium', 'Store the smallest prime factor of every value; then keep dividing x by spf[x].'),
+  codeQ(T, 'math-c-segmented-sieve', 'primes', 'Primes in a far-away window', 'hard', 'Sieve primes up to √R, then cross out their multiples only inside [L, R], starting at max(p², first multiple ≥ L).'),
   codeQ(T, 'math-c-divisor-count-sum', 'divisor-functions', 'Number and sum of divisors', 'easy', 'Factor by trial division up to √n; d(n) = ∏(e + 1) and σ(n) = ∏(1 + p + … + p^e).'),
   codeQ(T, 'math-c-coprime-pairs', 'divisor-functions', 'Coprime pairs in a square', 'medium', 'For the larger element b ≥ 2 there are φ(b) choices; the answer is 2·Σφ(k) − 1. Sieve φ.'),
   codeQ(T, 'math-c-sigma-mod', 'divisor-functions', 'Divisors of a giant number', 'medium', 'Multiply (p^(e+1) − 1)/(p − 1) per prime with a modular inverse — and special-case p ≡ 1 (mod 10⁹ + 7).'),

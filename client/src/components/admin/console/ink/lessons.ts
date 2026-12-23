@@ -90,7 +90,7 @@ export function pickWords(topic: Topic | null, pack: LangPack | null, pageId: st
   if (kind === 'move') return (b?.t === 'move' && b.pieces.find((p) => p.id === pick)?.name) || pick
   if (kind === 'lab') {
     const own = pack?.labs[item]
-    const options = (own && 'ask' in own && own.ask?.options) || (b && 'ask' in b ? b.ask.options : [])
+    const options = (own && 'ask' in own && own.ask?.options) || (b?.t === 'lab' && 'ask' in b ? b.ask.options : [])
     return options[Number(pick)] ?? pick
   }
   const q = topic?.questions.find((x) => x.id === item)

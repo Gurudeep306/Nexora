@@ -125,7 +125,7 @@ add('ll-c-add-numbers', 'Add two reversed-digit numbers', _Q4_T, 'extra-pointers
     ["3 3\n2 4 3\n5 6 4\n", "3 1\n9 9 9\n1\n", "1 1\n0\n0\n"],
     ["1 2\n5\n5 5\n", "2 3\n9 9\n1 0 1\n"],
     lambda: _q4_gen_two_lens(0, 20), n_rand=6,
-    large=lambda: f"100 100\n" + ' '.join(['9'] * 100) + '\n' + ' '.join(['9'] * 100) + '\n')
+    large=lambda: f"100 100\n" + ' '.join(['9'] * 100) + '\n' + ' '.join(['9'] * 100) + '\n', viz='ll-add-numbers')
 
 
 def _q4_sol_add_forward(s):
@@ -175,7 +175,7 @@ add('ll-c-add-numbers-forward', 'Add two forward-digit numbers', _Q4_T, 'extra-p
     ["3 3\n3 4 2\n4 6 5\n", "1 3\n5\n9 9 9\n", "3 1\n9 9 9\n1\n"],
     ["1 1\n1\n1\n", "2 2\n9 9\n9 9\n"],
     lambda: _q4_gen_two_lens(1, 20, _q4_gen_digits_fwd), n_rand=6,
-    large=lambda: f"100 100\n" + ' '.join(['9'] * 100) + '\n' + ' '.join(['9'] * 100) + '\n')
+    large=lambda: f"100 100\n" + ' '.join(['9'] * 100) + '\n' + ' '.join(['9'] * 100) + '\n', viz='ll-reverse-iter')
 
 
 def _q4_parse_flatten(s):
@@ -272,7 +272,7 @@ add('ll-c-flatten', 'Flatten a multilevel list', _Q4_T, 'extra-pointers', 1500,
      "6\n1 1 -1\n2 2 3\n3 -1 -1\n4 -1 -1\n5 4 -1\n6 -1 -1\n", "1\n9 -1 -1\n"],
     ["3\n1 -1 1\n2 2 -1\n3 -1 -1\n", "4\n1 1 2\n2 -1 -1\n3 -1 -1\n4 -1 -1\n"],
     _q4_gen_flatten, n_rand=7,
-    large=lambda: _q4_gen_flatten(1000))
+    large=lambda: _q4_gen_flatten(1000), viz='ll-flatten')
 
 
 def _q4_sol_nested(s):
@@ -347,7 +347,7 @@ add('ll-c-nested-flatten', 'Flatten a nested integer structure', _Q4_T, 'extra-p
     ["[1,[4,[6]],2]\n", "[]\n", "[[1],2,[3,[4,5]]]\n"],
     ["[0]\n", "[[],[],[[]]]\n", "[-1,[-2,[-3]]]\n"],
     _q4_gen_nested, n_rand=6,
-    large=lambda: '[' + ','.join(str(_q4_r.randint(0, 999)) for _ in range(10000)) + ']\n')
+    large=lambda: '[' + ','.join(str(_q4_r.randint(0, 999)) for _ in range(10000)) + ']\n', viz='ll-flatten')
 
 
 # ═══════════════════════════ cheatsheet ═══════════════════════════
@@ -377,7 +377,7 @@ def _q4_brute_delete_middle(s):
 _q4_check(_q4_sol_delete_middle, _q4_brute_delete_middle,
           lambda: _q4_list_input(_q4_r.randint(1, 12), [_q4_r.randint(-99, 99) for _ in range(12)]))
 
-add('ll-c-delete-middle', 'Delete the middle node, one pass', _Q4_T, 'cheatsheet', 900,
+add('ll-c-delete-middle', 'Delete the middle node, one pass', _Q4_T, 'fast-slow-pointers', 900,
     ['linked lists', 'fast/slow', 'dummy head'],
     '<p>Delete the MIDDLE node in a single pass and print the survivors. On even length the middle is the SECOND of the two middles ([1,2,3,4] deletes 3); a one-node list becomes empty.</p>'
     '<p>Two templates combine: fast/slow (slow at ⌊n/2⌋ when the loop ends) and the deletion discipline — you need the victim\'s PREDECESSOR, so carry a <code>slowPrev</code> one step behind slow (or start the walkers at a dummy). The dummy also absorbs "the middle is the head"... on a 1-node list the victim IS that node and the answer is <code>dummy.next</code> = null. One pass, O(1) space.</p>',
@@ -386,7 +386,7 @@ add('ll-c-delete-middle', 'Delete the middle node, one pass', _Q4_T, 'cheatsheet
     _q4_sol_delete_middle,
     ["5\n1 2 3 4 5\n", "6\n1 2 3 4 5 6\n", "1\n7\n"],
     ["2\n1 2\n", "3\n9 8 7\n"],
-    lambda: _q4_list_input(_q4_r.randint(1, 40), [_q4_r.randint(-10**6, 10**6) for _ in range(40)]), n_rand=6)
+    lambda: _q4_list_input(_q4_r.randint(1, 40), [_q4_r.randint(-10**6, 10**6) for _ in range(40)]), n_rand=6, viz='ll-middle')
 
 
 def _q4_sol_sort012(s):
@@ -421,7 +421,7 @@ def _q4_brute_sort012(s):
 _q4_check(_q4_sol_sort012, _q4_brute_sort012,
           lambda: _q4_list_input(_q4_r.randint(0, 12), [_q4_r.randint(0, 2) for _ in range(12)]))
 
-add('ll-c-sort-012', 'Sort a list of 0s, 1s and 2s by relinking', _Q4_T, 'cheatsheet', 1100,
+add('ll-c-sort-012', 'Sort a list of 0s, 1s and 2s by relinking', _Q4_T, 'regrouping', 1100,
     ['linked lists', 'threading', 'partition'],
     '<p>The list holds only 0s, 1s and 2s. Sort it BY RELINKING — no counting sort, no rewriting values — in one pass, O(1) space, and print the result.</p>'
     '<p>The threading template at its purest: grow three dummy-headed chains (zeros, ones, twos) as you walk the input — each node routed to its chain\'s tail — then SEAL the last chain (<code>t2.next = null</code>; an unsealed tail re-drags input nodes) and concatenate with two writes. Arrival order inside each chain is preserved automatically (stable), which value-counting would not be if nodes carried satellite data. This is the three-way partition of the regrouping page applied as a sort.</p>',
@@ -430,7 +430,7 @@ add('ll-c-sort-012', 'Sort a list of 0s, 1s and 2s by relinking', _Q4_T, 'cheats
     _q4_sol_sort012,
     ["8\n0 1 2 0 1 2 0 1\n", "5\n2 2 1 0 0\n", "0\n\n"],
     ["1\n1\n", "3\n2 1 0\n"],
-    lambda: _q4_list_input(_q4_r.randint(0, 40), [_q4_r.randint(0, 2) for _ in range(40)]), n_rand=6)
+    lambda: _q4_list_input(_q4_r.randint(0, 40), [_q4_r.randint(0, 2) for _ in range(40)]), n_rand=6, viz='ll-partition')
 
 
 def _q4_sol_split_alternate(s):
@@ -460,7 +460,7 @@ def _q4_brute_split_alternate(s):
 _q4_check(_q4_sol_split_alternate, _q4_brute_split_alternate,
           lambda: _q4_list_input(_q4_r.randint(0, 12), [_q4_r.randint(-99, 99) for _ in range(12)]))
 
-add('ll-c-split-alternate', 'Split into alternating chains', _Q4_T, 'cheatsheet', 1200,
+add('ll-c-split-alternate', 'Split into alternating chains', _Q4_T, 'regrouping', 1200,
     ['linked lists', 'threading'],
     '<p>Split the list into two lists: the first gets positions 1, 3, 5, …; the second gets 2, 4, 6, … — each preserving the original relative order. Print them on two lines. [1,2,3,4,5] → line 1: <code>1 3 5</code>, line 2: <code>2 4</code>.</p>'
     '<p>Odd-even\'s sibling: thread two chains in ONE walk (take a node for chain A, the next for chain B), SEAL both tails (<code>tail.next = null</code> — the last node of each chain still points into the other chain otherwise), done. The seal is the whole bug surface here: forget it and the two "separate" lists stay tangled. O(n)/O(1), no allocations. On a real list the two dummy heads also erase the empty/one-node special cases.</p>',
@@ -469,7 +469,7 @@ add('ll-c-split-alternate', 'Split into alternating chains', _Q4_T, 'cheatsheet'
     _q4_sol_split_alternate,
     ["5\n1 2 3 4 5\n", "4\n1 2 3 4\n", "0\n\n"],
     ["1\n9\n", "2\n1 2\n"],
-    lambda: _q4_list_input(_q4_r.randint(0, 40), [_q4_r.randint(-10**6, 10**6) for _ in range(40)]), n_rand=6)
+    lambda: _q4_list_input(_q4_r.randint(0, 40), [_q4_r.randint(-10**6, 10**6) for _ in range(40)]), n_rand=6, viz='ll-odd-even')
 
 
 def _q4_parse_poly(s):
@@ -527,7 +527,7 @@ def _q4_gen_poly(maxn=8):
 
 _q4_check(_q4_sol_poly, _q4_brute_poly, _q4_gen_poly)
 
-add('ll-c-add-polynomials', 'Add two polynomials', _Q4_T, 'cheatsheet', 1300,
+add('ll-c-add-polynomials', 'Add two polynomials', _Q4_T, 'merging-sort', 1300,
     ['linked lists', 'merge', 'two pointers'],
     '<p>Two polynomials are stored as lists of (coefficient, exponent) terms in DESCENDING exponent order, one node per term, no duplicate exponents, no zero coefficients. Add them and print the sum\'s terms in descending exponent order, dropping terms whose coefficients cancel to zero. <code>(3 2) (2 1)</code> plus <code>(-3 2) (5 0)</code> gives <code>2 1 5 0</code>.</p>'
     '<p>This is the sorted-merge template with a twist: walk both lists comparing EXPONENTS; on a tie, sum the coefficients and — the twist — SKIP the term entirely when the sum is zero (the cancel-and-drop rule; growing the result with a tail pointer makes the skip free: just don\'t append). The dummy-headed tail-pointer result means the empty answer falls out naturally. O(na + nb)/O(1), one pass — the map-based version is fine too but re-sorts what was already sorted.</p>',
@@ -539,7 +539,7 @@ add('ll-c-add-polynomials', 'Add two polynomials', _Q4_T, 'cheatsheet', 1300,
     _q4_gen_poly, n_rand=6,
     large=lambda: (lambda n: (lambda exps: (f"{n} {n}\n" + ' '.join(f"{_q4_r.randint(1, 9)} {e}" for e in exps) +
                      '\n' + ' '.join(f"{_q4_r.randint(-9, -1) if i % 2 else _q4_r.randint(1, 9)} {e}" for i, e in enumerate(exps)) + '\n'))(
-        sorted(_q4_r.sample(range(10**9), n), reverse=True)))(10000))
+        sorted(_q4_r.sample(range(10**9), n), reverse=True)))(10000), viz='ll-merge-sorted')
 
 
 def _q4_sol_union_sorted(s):
@@ -583,7 +583,7 @@ _q4_check(_q4_sol_union_sorted, _q4_brute_union_sorted,
                    '\n' + ' '.join(map(str, sorted(_q4_r.randint(1, 8) for _ in range(nb)))) + '\n')(
               _q4_r.randint(0, 8), _q4_r.randint(0, 8)))
 
-add('ll-c-union-sorted', 'Union of two sorted lists', _Q4_T, 'cheatsheet', 1300,
+add('ll-c-union-sorted', 'Union of two sorted lists', _Q4_T, 'merging-sort', 1300,
     ['linked lists', 'merge', 'dedup'],
     '<p>Both lists are sorted and may contain duplicates. Print their UNION: every distinct value that appears in either list, once each, in increasing order. [1,2,2,4] ∪ [2,4,7] → [1,2,4,7].</p>'
     '<p>A composition of two templates you already own: the stable merge-walk (compare heads, take the smaller) with dedup folded in — append a taken node to the tail-pointer result only when its value differs from the result\'s current tail (and remember the tail can be the dummy: the first node always goes in). One pass over both lists, O(na+nb)/O(1), no set, no sort. The "skip when equal to last appended" rule handles duplicates WITHIN a list, ACROSS lists, and in the leftover remainder with the same single test.</p>',
@@ -594,7 +594,7 @@ add('ll-c-union-sorted', 'Union of two sorted lists', _Q4_T, 'cheatsheet', 1300,
     ["0 3\n\n1 1 1\n", "2 2\n-5 3\n-5 3\n"],
     lambda: (lambda na, nb: f"{na} {nb}\n" + ' '.join(map(str, sorted(_q4_r.randint(-50, 50) for _ in range(na)))) +
              '\n' + ' '.join(map(str, sorted(_q4_r.randint(-50, 50) for _ in range(nb)))) + '\n')(
-        _q4_r.randint(0, 30), _q4_r.randint(0, 30)), n_rand=6)
+        _q4_r.randint(0, 30), _q4_r.randint(0, 30)), n_rand=6, viz='ll-merge-sorted')
 
 
 def _q4_sol_reverse_alternate(s):
@@ -649,7 +649,7 @@ _q4_check(_q4_sol_reverse_alternate, _q4_brute_reverse_alternate,
           lambda: (lambda n, k: _q4_list_input(n, [_q4_r.randint(-99, 99) for _ in range(n)], k))(
               _q4_r.randint(1, 14), _q4_r.randint(1, 4)))
 
-add('ll-c-reverse-alternate', 'Reverse alternate k-groups', _Q4_T, 'cheatsheet', 1800,
+add('ll-c-reverse-alternate', 'Reverse alternate k-groups', _Q4_T, 'reversal', 1800,
     ['linked lists', 'reversal', 'hard'],
     '<p>Reverse the FIRST k nodes, leave the NEXT k as they are, reverse the k after those, and so on, alternating — [1,2,3,4,5,6,7,8] with k = 2 → [2,1,3,4,6,5,7,8]. A partial group at the END is reversed if it lands in a reverse phase and left alone if it lands in a skip phase. Print the result.</p>'
     '<p>K-group reversal\'s harder sibling: same probe-then-flip machinery, plus a SKIP phase that walks the anchor forward without touching nodes. The bookkeeping that breaks the unprepared: after a reverse phase the anchor moves to the group\'s ORIGINAL head (its new tail); after a skip phase it moves to the skipped group\'s LAST node; and the phase flips every group. A partial group needs the probe count (not blind k) so flips never run off the end. O(n)/O(1) — every node is touched at most twice.</p>',
@@ -660,7 +660,7 @@ add('ll-c-reverse-alternate', 'Reverse alternate k-groups', _Q4_T, 'cheatsheet',
     ["1 1\n9\n", "7 2\n1 2 3 4 5 6 7\n", "4 4\n1 2 3 4\n", "6 1\n1 2 3 4 5 6\n"],
     lambda: (lambda n, k: _q4_list_input(n, [_q4_r.randint(-10**6, 10**6) for _ in range(n)], k))(
         _q4_r.randint(1, 40), _q4_r.randint(1, 6)), n_rand=6,
-    large=lambda: _q4_list_input(20000, [_q4_r.randint(0, 99) for _ in range(20000)], 7))
+    large=lambda: _q4_list_input(20000, [_q4_r.randint(0, 99) for _ in range(20000)], 7), viz='ll-reverse-k-group')
 
 
 def _q4_parse_cyclic(s):
@@ -811,7 +811,7 @@ def _q4_gen_cyclic():
 
 _q4_check(_q4_sol_cyclic, _q4_brute_cyclic, _q4_gen_cyclic)
 
-add('ll-c-cyclic-intersection', 'Intersection when cycles may exist', _Q4_T, 'cheatsheet', 1900,
+add('ll-c-cyclic-intersection', 'Intersection when cycles may exist', _Q4_T, 'cycle-detection', 1900,
     ['linked lists', 'Floyd', 'hard', 'case analysis'],
     '<p>Two lists may share a tail AND the shared part may loop back on itself — a cycle. Print the 0-based index along list A of the first node both lists traverse, or −1 if they share nothing. This is the follow-up the intersection page waves off ("what if one list has a cycle?") — here it is the whole problem.</p>'
     '<p>The switch-partners trick infinite-loops on cycles, so the O(1)-space answer is a case analysis on Floyd: (1) neither list cycles — the usual switch trick or length alignment; (2) exactly ONE cycles — they cannot intersect at all (a shared node would drag both chains into the same cycle), answer −1; (3) both cycle — find both cycle ENTRANCES: if the entrances are the SAME node, the Y happens before the cycle, so run the aligned walk bounded by the entrance; if they DIFFER, the lists intersect exactly when B\'s entrance lies on A\'s cycle (walk one lap from A\'s entrance looking for it) — and then the first shared node along A is A\'s entrance itself. Compare NODES throughout.</p>',
@@ -824,4 +824,4 @@ add('ll-c-cyclic-intersection', 'Intersection when cycles may exist', _Q4_T, 'ch
     large=lambda: (lambda na, nb, nc: '\n'.join([f"{na} {nb} {nc} {nc // 2}",
                     ' '.join(str(_q4_r.randint(0, 99)) for _ in range(na)),
                     ' '.join(str(_q4_r.randint(0, 99)) for _ in range(nb)),
-                    ' '.join(str(_q4_r.randint(0, 99)) for _ in range(nc))]) + '\n')(5000, 5000, 8000))
+                    ' '.join(str(_q4_r.randint(0, 99)) for _ in range(nc))]) + '\n')(5000, 5000, 8000), viz='ll-floyd')

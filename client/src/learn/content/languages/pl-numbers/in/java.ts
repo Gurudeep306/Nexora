@@ -22,7 +22,8 @@ System.out.println(   // @print
 double a = 0.1;   // @a
 double b = 0.2;   // @b
 double total = a + b;   // @sum
-System.out.println(total == 0.3);   // @want,compare
+System.out.println(   // @want,compare
+  total == 0.3);   // @want,compare
 `,
     'pl-num-order': prog`
 System.out.println(2 + 3 * 4);   // @plain,times,plus
