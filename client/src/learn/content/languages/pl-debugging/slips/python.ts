@@ -8,6 +8,7 @@ const slips: PackSlips = {
     stops: swap(right.message, ['    print("unknown" if s is None else s.mark)', '    if s is None:\n        print("unknown")\n        break\n    print(s.mark)']),
     silent: swap(right.message, ['    print("unknown" if s is None else s.mark)', '    if s is not None:\n        print(s.mark)']),
     both: swap(right.message, ['    print("unknown" if s is None else s.mark)', '    if s is None:\n        print("unknown")\n    print(s and s.mark)']),
+    'still-stops': swap(right.message, ['"unknown" if s is None else s.mark', 's.mark']),
   },
   repeat: {
     'from-zero': swap(right.repeat, ['best = xs[0]', 'best = 0']),

@@ -7,6 +7,7 @@ const slips: PackSlips = {
   message: {
     stops: swap(right.message, ['fmt.Println("unknown")', 'fmt.Println("unknown")\n\t\t\tbreak']),
     silent: swap(right.message, ['if s == nil {\n\t\t\tfmt.Println("unknown")\n\t\t} else {', 'if s != nil {']),
+    'still-stops': swap(right.message, ['\t\tif s == nil {\n\t\t\tfmt.Println("unknown")\n\t\t} else {\n\t\t\tfmt.Println(s.mark)\n\t\t}', '\t\tfmt.Println(s.mark)']),
   },
   repeat: {
     'from-zero': swap(right.repeat, ['best := xs[0]', 'best := 0']),

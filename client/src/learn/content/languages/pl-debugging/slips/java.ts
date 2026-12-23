@@ -7,6 +7,7 @@ const slips: PackSlips = {
   message: {
     stops: swap(right.message, ['if (s == null) System.out.println("unknown");\n            else System.out.println(s.mark());', 'if (s == null) {\n                System.out.println("unknown");\n                break;\n            }\n            System.out.println(s.mark());']),
     silent: swap(right.message, ['if (s == null) System.out.println("unknown");\n            else System', 'if (s != null) System']),
+    'still-stops': swap(right.message, ['            if (s == null) System.out.println("unknown");\n            else System.out.println(s.mark());', '            System.out.println(s.mark());']),
   },
   repeat: {
     'from-zero': swap(right.repeat, ['best = xs[0]', 'best = 0']),

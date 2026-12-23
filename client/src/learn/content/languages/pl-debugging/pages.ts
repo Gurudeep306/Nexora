@@ -35,6 +35,7 @@ export const message: Page = {
         { id: 'stops', out: ['82\n74\n', '82\nunknown\n', 'unknown\n', 'unknown\n'], say: 'It says unknown and then leaves the loop. Someone may still be waiting after that name.' },
         { id: 'silent', out: ['82\n74\n', '82\n91\n', '', ''], say: 'Names that are not in the list leave no trace. What should be printed for them?' },
         { id: 'both', out: ['82\n74\n', '82\nunknown\nNone\n91\n', 'unknown\nNone\n', 'unknown\nNone\nunknown\nNone\n'], say: 'After “unknown” comes None: the mark is still printed for a missing name. What should happen only when there is one?', langs: ['python'] },
+        { id: 'still-stops', out: ['82\n74\n', { stops: { python: 'NoneType', js: 'TypeError', java: 'NullPointerException', go: 'nil pointer', rust: 'None' } }, { stops: { python: 'NoneType', js: 'TypeError', java: 'NullPointerException', go: 'nil pointer', rust: 'None' } }, { stops: { python: 'NoneType', js: 'TypeError', java: 'NullPointerException', go: 'nil pointer', rust: 'None' } }], say: 'It still stops at a name it doesn’t know. What does find hand back then, and what does the next line do with it?', langs: ['python', 'js', 'java', 'go', 'rust'] },
       ],
     },
     {
