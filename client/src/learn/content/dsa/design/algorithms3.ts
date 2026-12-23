@@ -177,7 +177,7 @@ export const desLinearProbe: Algorithm = {
     { name: 'm', label: 'Slots', type: 'number', default: '7' },
     { name: 'ops', label: 'Operations', type: 'string', default: 'insert 10, insert 3, insert 17, insert 24, find 17, find 31, insert 5' },
   ],
-  random: () => ({ m: '7', ops: Array.from({ length: 7 }, () => `${Math.random() < 0.6 ? 'insert' : 'find'} ${rint(0, 40)}`).join(', ') }),
+  random: () => ({ m: '7', ops: Array.from({ length: 6 }, () => `${Math.random() < 0.6 ? 'insert' : 'find'} ${rint(0, 40)}`).join(', ') }),
   code: {
     pseudo: `
 probe(x): i ← x mod m                            // @home
@@ -431,9 +431,12 @@ export const desHitCounter: Algorithm = {
   random: () => {
     let time = 1
     const ops: string[] = []
+    let hits = 0
     for (let i = 0; i < 8; i++) {
       time += rint(0, 150)
-      ops.push(`${Math.random() < 0.6 ? 'hit' : 'count'} ${time}`)
+      const hit = hits < 6 && Math.random() < 0.6
+      if (hit) hits++
+      ops.push(`${hit ? 'hit' : 'count'} ${time}`)
     }
     return { ops: ops.join(', ') }
   },

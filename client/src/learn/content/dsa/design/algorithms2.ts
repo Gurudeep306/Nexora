@@ -198,9 +198,10 @@ void put(int x, int v) {
           H.role(f2, i2, op.kind === 'get' ? 'active' : 'write')
           V.mark(op.k, 'compare')
           const more = emptied ? ` Bucket ${f} is now empty and it was the smallest, so minf = ${minf}.` : ''
-          t.step(op.kind === 'get' ? 'get' : 'update', `${op.kind === 'get' ? `get ${op.k}` : `put ${op.k} ${op.v}: update the value, and`} the use moves key ${op.k} from bucket ${f} to the back of bucket ${f + 1}.${more}${op.kind === 'get' ? ` Return ${V.get(op.k)}.` : ''}`, { minf, size: freq.size })
+          t.step(op.kind === 'get' ? 'get' : 'update', `${op.kind === 'put' ? `put ${op.k} ${op.v}: update the value, and` : `get ${op.k}`} the use moves key ${op.k} from bucket ${f} to the back of bucket ${f + 1}.${more}${op.kind === 'get' ? ` Return ${V.get(op.k)}.` : ''}`, { minf, size: freq.size })
           continue
         }
+        if (op.kind !== 'put') continue
         if (freq.size === c) {
           t.step('full', `put ${op.k} ${op.v}: a new key, but the cache is full. One key must go: which one?`, { minf, size: freq.size })
           const old = Number(H.buckets[minf][0].v)
@@ -1008,10 +1009,10 @@ function next(n) {
 long long next(long long n) {
     long long ans = -1;
     while (i < m && n > 0) {
-        if (left[i] >= n) { left[i] -= n; ans = val[i]; n = 0; if (!left[i]) i++; }   /* @take */
-        else { n -= left[i]; i++; }                                                /* @eat */
+        if (left[i] >= n) { left[i] -= n; ans = val[i]; n = 0; if (!left[i]) i++; }   // @take
+        else { n -= left[i]; i++; }                                                // @eat
     }
-    return n == 0 ? ans : -1;                                                      /* @take,out */
+    return n == 0 ? ans : -1;                                                      // @take,out
 }`,
   },
   run: ({ enc, ops }) =>

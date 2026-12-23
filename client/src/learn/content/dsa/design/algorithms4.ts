@@ -138,7 +138,7 @@ export const desStock: Algorithm = {
   inputs: [{ name: 'ops', label: 'Operations', type: 'string', default: 'update 1 10, update 2 5, update 3 8, max, update 1 3, max, update 3 2, max, current' }],
   random: () => {
     const ops = ['update 1 10', 'update 2 5']
-    for (let i = 0; i < 6; i++) ops.push(Math.random() < 0.55 ? `update ${rint(1, 3)} ${rint(1, 12)}` : pick(['max', 'max', 'current']))
+    for (let i = 0; i < 5; i++) ops.push(Math.random() < 0.55 ? `update ${rint(1, 3)} ${rint(1, 12)}` : pick(['max', 'max', 'current']))
     return { ops: ops.join(', ') }
   },
   code: {

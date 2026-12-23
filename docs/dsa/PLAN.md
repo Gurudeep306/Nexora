@@ -229,7 +229,7 @@ lessons keep their old page id where the lesson still exists.
 | 17 | Linked lists | planned (old version live) |
 | 18 | Stacks | planned |
 | 19 | Queues and deques | planned |
-| 20 | Design problems | planned |
+| 20 | Design problems | done: 9 lessons (8 + chapter test), 23 animations, 71 quiz questions, 30 judged problems |
 | 21 | Binary trees | planned |
 | 22 | Binary search trees | planned |
 | 23 | Heaps | planned |
