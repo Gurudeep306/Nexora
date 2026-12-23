@@ -1,0 +1,47 @@
+{
+ "kind": "compiler",
+ "view": "blocks/graph",
+ "title": "From blocks to a flow graph",
+ "hint": "Only the last line of a block decides its arrows.",
+ "data": {
+  "tries": [
+   {
+    "name": "Two loops",
+    "lines": [
+     "i = 1",
+     "j = 1",
+     "t1 = 5 * i",
+     "t2 = t1 + j",
+     "a[t2] = 0",
+     "j = j + 1",
+     "if j <= 5 goto 3",
+     "i = i + 1",
+     "if i < 5 goto 2"
+    ]
+   },
+   {
+    "name": "Test first",
+    "lines": [
+     "i = 0",
+     "s = 0",
+     "if i >= n goto 8",
+     "t = a[i]",
+     "s = s + t",
+     "i = i + 1",
+     "goto 3",
+     "return s"
+    ]
+   },
+   {
+    "name": "If and else",
+    "lines": [
+     "if a < b goto 4",
+     "m = a",
+     "goto 5",
+     "m = b",
+     "print m"
+    ]
+   }
+  ]
+ }
+}

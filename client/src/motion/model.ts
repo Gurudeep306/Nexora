@@ -114,7 +114,7 @@ export interface Pointer {
  * `cell`s whose `caption` is the name and whose `under` says what the value
  * was before this step.
  */
-export type StructureKind = 'list' | 'array' | 'tree' | 'graph' | 'stack' | 'queue' | 'hash' | 'table' | 'grid' | 'timeline' | 'circuit' | 'axis' | 'venn' | 'sequence' | 'note' | 'free' | 'scope' | 'wire' | 'pipeline' | 'filemap' | 'classes'
+export type StructureKind = 'list' | 'array' | 'tree' | 'graph' | 'stack' | 'queue' | 'hash' | 'table' | 'grid' | 'timeline' | 'circuit' | 'axis' | 'venn' | 'sequence' | 'note' | 'free' | 'scope' | 'wire' | 'pipeline' | 'filemap' | 'classes' | 'flow' | 'listing'
 
 /** A shaded region over cells of a grid (a K-map group, a DP range). */
 export interface Region {
@@ -221,6 +221,17 @@ export interface Structure {
   layers?: { id: string; label: string }[]
   /** pipeline: the words over the line before the first stage and over the answered requests ("Waiting", "Answered"). */
   ends?: [string, string]
+  /**
+   * flow: every arrow the run will ever draw, [from, to, link id], so its room
+   * is kept from the first step (flow.ts). `at` holds [column, row]; when the
+   * stage is too narrow for the columns, the blocks stand in one column in
+   * the order of `order`.
+   */
+  flow?: [string, string, string][]
+  /** listing: where the code is cut: the line a group starts at, and the group's name. */
+  cuts?: { before: string; name: string }[]
+  /** listing: a few words beside a line (why it is a leader, what changed it). */
+  beside?: Record<string, { text: string; tone?: Tone }>
   /** list: records without a slot, shown floating under the row, beside the record they join. */
   float?: Record<string, string | null>
 }
