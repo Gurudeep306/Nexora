@@ -1,1 +1,4 @@
-export default { ready: true, pages: 13 }
+import type { TopicMeta } from '../../../types'
+
+const meta: TopicMeta = { ready: true, pages: 14, format: 2 }
+export default meta

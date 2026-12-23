@@ -1068,6 +1068,12 @@ the chains are shorter than they could be:
   machine with Lighthouse's BenchmarkIndex and slows it to a mid-tier phone
   (index 440, what Lighthouse's 4× makes of a high-end desktop), never more
   than 4× (`benchmark-index.mjs`); the report prints the index and slowdown.
+  A lesson has a hundred or more step changes, and the slowest of their
+  medians still landed at 33 ms now and then on busy runners (2026-12-20 to
+  22: 02-01 and 15-01 failed on main and on unrelated pull requests, then
+  passed). A scene with a step over the limit is now timed five times more
+  and judged by the median of all ten: a slow step stays over the limit, a
+  busy moment does not.
 - **Three fixes the measurement found.** A step change repainted the whole
   5,700 px lesson page every frame; the stage now has its own layer and
   layout (`views.css`). Steps off screen now skip style, layout and paint

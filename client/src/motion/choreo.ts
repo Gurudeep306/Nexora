@@ -269,15 +269,33 @@ export function routeWires(f: Frame, wires: Wire[], rects: Record<string, Rect>,
       if (path.len < 26) path = routeStraight(ra, rb, ba.shape === 'circle', bb.shape === 'circle', 20, w.directed)
       let best = path
       let bestCost = cost(path.pts)
-      for (const extra of [24, -24, 44, -44, 66, -66, 90, -90, 120, -120, 150, -150]) {
-        if (!bestCost) break
-        const alt = routeStraight(ra, rb, ba.shape === 'circle', bb.shape === 'circle', base + (two ? Math.abs(extra) : extra), w.directed)
-        const c = cost(alt.pts)
-        if (c < bestCost) {
-          best = alt
-          bestCost = c
+      const bow = (extras: number[]) => {
+        for (const extra of extras) {
+          if (!bestCost) break
+          const alt = routeStraight(ra, rb, ba.shape === 'circle', bb.shape === 'circle', base + (two ? Math.abs(extra) : extra), w.directed)
+          const c = cost(alt.pts)
+          if (c < bestCost) {
+            best = alt
+            bestCost = c
+          }
         }
       }
+      // Past a file in between, beside a lesson's code: out of one side and back into it. A wide bow would take the drawing's width.
+      const home = f.structures.find((x) => x.id === ba.of)
+      if (home?.kind === 'filemap' && home.dense) {
+        if (Math.abs(ra.x - rb.x) >= 4) bow([24, -24, 44, -44])
+        for (const turn of [-20, 20, -32, 32]) {
+          if (!bestCost) break
+          const side = turn < 0 ? 0 : 1
+          const alt = routeArc(ra, rb, { from: [side, 0.5], to: [side, 0.5], turn }, w.directed)
+          const c = cost(alt.pts)
+          if (c < bestCost) {
+            best = alt
+            bestCost = c
+          }
+        }
+      }
+      bow([24, -24, 44, -44, 66, -66, 90, -90, 120, -120, 150, -150])
       path = best
       // No curve clears them (a crowded phone layout): go round at right angles.
       if (bestCost) {

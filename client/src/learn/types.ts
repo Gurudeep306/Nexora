@@ -8,7 +8,15 @@ export type CalloutKind = 'note' | 'tip' | 'warn' | 'insight' | 'interview' | 'p
 
 export type Block =
   | { t: 'md'; md: string }
-  | { t: 'viz'; algo: string; initial?: Record<string, string>; caption?: string }
+  /**
+   * An animation. `ask` pauses it on the nth frame with step id `at` (1-based,
+   * default 1) and asks quiz question `q` before it plays on (docs/dsa/LESSON-FORMAT.md §2).
+   */
+  | { t: 'viz'; algo: string; initial?: Record<string, string>; caption?: string; ask?: { at: string; nth?: number; q: string }[] }
+  /** The one thing to remember: a sentence (inline Markdown) and up to three short points. */
+  | { t: 'idea'; md: string; points?: string[] }
+  /** A closed "Go deeper" fold: proofs, derivations, edge cases, variants, details, history, sources. */
+  | { t: 'deeper'; title: string; blocks: Block[] }
   | { t: 'code'; title?: string; code: Partial<Record<Lang, string>>; note?: string }
   | { t: 'callout'; kind: CalloutKind; title?: string; md: string }
   | { t: 'complexity'; title?: string; rows: { op: string; time: string; space?: string; note?: string }[] }
@@ -47,7 +55,7 @@ export type Block =
   /** One piece of code taken apart: tap a part, it says its job. */
   | { t: 'syntax'; id: string; title?: string }
   /** The same code in another language: it changes shape piece by piece, each difference labelled. */
-  | { t: 'bridge'; id: string; title?: string; rows: { id: string; name: string }[] }
+  | { t: 'bridge'; id: string; /** Opens in the language picked for the whole stop, and picks it (the stop about moving on). */ next?: true; title?: string; rows: { id: string; name: string }[] }
   /** A program to predict, then run. */
   | { t: 'lab'; id: string; title: string; ask: Ask; stdin?: string }
   /** A common mistake: tap the line that is wrong, run it, read the real message, see the fix. `title` and `say` never give it away. */
@@ -57,11 +65,13 @@ export type Block =
   /** Shuffled lines to put in order, some with a blank to fill. */
   | { t: 'arrange'; id: string; title: string; goal: string; stdin?: string }
   /** A small program to write, judged on several inputs. */
-  | { t: 'make'; id: string; title: string; task: string; /** `input: ''` for a program that reads nothing. */ tests: { input: string; output: string }[]; /** Spaces at the ends of lines count (star patterns). */ exact?: boolean; /** Reading input is not taught yet at this stop, so the task has none. */ noInput?: true; hints: [string, string, string]; /** Mistakes students make here, each with its own reply. */ slips?: Slip[] }
+  | { t: 'make'; id: string; /** The step before, in a project: the editor opens with the student's own program from there, else with `starter`. */ from?: string; /** Written in the reader's next language, with the finished program in their own beside it. */ translate?: true; title: string; task: string; /** `input: ''` for a program that reads nothing. */ tests: { input: string; output: string }[]; /** Spaces at the ends of lines count (star patterns). */ exact?: boolean; /** Reading input is not taught yet at this stop, so the task has none. */ noInput?: true; hints: [string, string, string]; /** Mistakes students make here, each with its own reply. */ slips?: Slip[] }
+  /** A whole program that turns into another language piece by piece; `ask` where the reader first says whether it does the same there. */
+  | { t: 'move'; id: string; title: string; say?: string; pieces: { id: string; name: string; ask?: true }[] }
+  /** The end of a project: what can be counted in the student's own program (`make`, its last step), then questions a reader would ask, each with a piece of our program before and after. */
+  | { t: 'review'; id: string; title: string; make: string; points: { id: string; ask: string }[] }
   /** A way into another stop or a track's chapter, for readers of these languages; hidden until that topic is written. */
   | { t: 'door'; topic: string; langs?: PlLang[]; say: string }
-  /** A closed fold with the longer story: derivations, details, history, sources. */
-  | { t: 'deeper'; title: string; blocks: Block[] }
   /** Books and chapters to read alongside (ids from docs/ai-courses/sources/books.json). */
   | { t: 'readmore'; items: { book: string; where: string; why: string }[] }
 
@@ -107,7 +117,7 @@ export interface Topic {
 export interface TopicMeta {
   ready: boolean
   pages: number
-  /** Languages course: 2 for the second lesson format, which turns its checks on (content/languages/AUTHORING.md). */
+  /** 2: the second lesson format, which turns its checks on (DSA: docs/dsa/LESSON-FORMAT.md; languages: content/languages/AUTHORING.md). */
   format?: 2
 }
 

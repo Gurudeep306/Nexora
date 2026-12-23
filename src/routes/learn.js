@@ -118,6 +118,7 @@ function createLearnRouter({ get, all, run }) {
           page: p.page,
           editorial: p.editorial || null,
           solutions: p.solutions || {},
+          viz: p.viz || null,
         },
       },
     });
