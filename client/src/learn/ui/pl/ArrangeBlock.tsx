@@ -10,7 +10,7 @@ import { isDone, mark, qKey, useProgress } from '../../progress'
 import { hashShuffle } from '../shuffle'
 import { Inline } from '../../md'
 import { CodeText, Span } from './Code'
-import { Beat, FromPack } from './packs'
+import { Beat, FromPack, useAnswered } from './packs'
 
 /**
  * A finished program with its lines shuffled, some with a blank to fill
@@ -20,13 +20,14 @@ import { Beat, FromPack } from './packs'
 export function ArrangeBlock({ id, title, goal, stdin }: { id: string; title: string; goal: string; stdin?: string }) {
   return (
     <FromPack pick={(p) => p.arrange[id]} title={title} height={320}>
-      {(a, pack, topic) => <Arrange key={pack.lang} a={a} lang={pack.lang} item={qKey(`${topic}/${id}`)} title={title} goal={goal} stdin={stdin} />}
+      {(a, pack, topic) => <Arrange key={pack.lang} id={id} a={a} lang={pack.lang} item={qKey(`${topic}/${id}`)} title={title} goal={goal} stdin={stdin} />}
     </FromPack>
   )
 }
 
-function Arrange({ a, lang, item, title, goal, stdin }: { a: PackArrange; lang: PlLang; item: string; title: string; goal: string; stdin?: string }) {
+function Arrange({ id, a, lang, item, title, goal, stdin }: { id: string; a: PackArrange; lang: PlLang; item: string; title: string; goal: string; stdin?: string }) {
   const { items } = useProgress()
+  const answered = useAnswered()
   const start = useMemo(() => {
     const order = hashShuffle(a.lines.map((_, i) => i), `${item}/${lang}`)
     // Lines with the same text can make a shuffle that is already right.
@@ -57,6 +58,7 @@ function Arrange({ a, lang, item, title, goal, stdin }: { a: PackArrange; lang: 
     setChecked({ lines, blanks: bad })
     const ok = !lines.size && !bad.size
     if (ok || !isDone(items[item])) mark(item, ok ? 'correct' : 'wrong')
+    answered('arrange', id, ok)
   }
   // The space every line shares says nothing, and on a phone it costs a third of the width.
   const shared = Math.min(...a.lines.map((l) => l.length - l.trimStart().length))

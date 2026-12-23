@@ -1,0 +1,45 @@
+/* Admin → Lesson health: one toolbar, a table in a card, a side sheet. */
+:root[data-ui='ink'] .lhi { display: grid; grid-template-columns: minmax(0, 1fr); gap: var(--s4); font: var(--w-ui) var(--t-sm) / var(--lh-sm) var(--font-ui); font-variant-numeric: tabular-nums; }
+:root[data-ui='ink'] .lhi-bar { display: flex; flex-wrap: wrap; align-items: center; gap: var(--s3); }
+:root[data-ui='ink'] .lhi-bar > :last-child { margin-inline-start: auto; }
+:root[data-ui='ink'] .lhi-line { margin: 0; color: var(--text-2); }
+:root[data-ui='ink'] .lhi-link { padding: 0; border: 0; background: none; color: var(--link); cursor: pointer; font: inherit; text-decoration: underline; text-underline-offset: 3px; }
+:root[data-ui='ink'] .lhi-msg { display: grid; justify-items: start; gap: var(--s3); padding: var(--s6) var(--card-pad); color: var(--text-2); }
+:root[data-ui='ink'] .lhi-msg p { max-inline-size: 60ch; margin: 0; }
+:root[data-ui='ink'] .lhi-skel { block-size: 320px; }
+
+:root[data-ui='ink'] .lhi-table { inline-size: 100%; border-collapse: collapse; }
+:root[data-ui='ink'] .lhi-table :is(th, td) { padding: var(--s3); border-block-end: var(--hair-w) solid var(--hair); color: var(--text); font-weight: var(--w-ui); text-align: start; vertical-align: middle; }
+:root[data-ui='ink'] .lhi-table thead th { color: var(--text-2); font-weight: var(--w-label); white-space: nowrap; }
+:root[data-ui='ink'] .lhi-table tbody tr:hover { background-color: var(--hover); }
+:root[data-ui='ink'] .lhi-open { display: block; padding: 0; border: 0; background: none; color: var(--text); cursor: pointer; font: var(--w-label) var(--t-sm) / var(--lh-sm) var(--font-ui); text-align: start; }
+:root[data-ui='ink'] .lhi-open:hover { text-decoration: underline; text-underline-offset: 3px; }
+:root[data-ui='ink'] :is(.lhi-open, .lhi-link, .lhi-go):focus-visible { outline: 2px solid var(--link); outline-offset: 2px; border-radius: var(--r-xs); }
+:root[data-ui='ink'] :is(.lhi-where, .lhi-kind) { color: var(--text-2); }
+:root[data-ui='ink'] .lhi-share { display: inline-flex; align-items: center; gap: var(--s2); white-space: nowrap; }
+:root[data-ui='ink'] .lhi-track { display: inline-block; inline-size: 72px; block-size: 6px; border-radius: var(--r-full); background-color: var(--surface-2); overflow: hidden; }
+:root[data-ui='ink'] .lhi-track > span { display: block; block-size: 100%; border-radius: inherit; background-color: var(--text-2); }
+@media (max-width: 767.98px) {
+  :root[data-ui='ink'] .lhi-bar > :last-child { margin-inline-start: 0; }
+  :root[data-ui='ink'] .lhi-table thead { position: absolute; inline-size: 1px; block-size: 1px; overflow: hidden; clip-path: inset(50%); }
+  :root[data-ui='ink'] .lhi-table :is(tbody, tr, th, td) { display: block; }
+  :root[data-ui='ink'] .lhi-table tbody tr { padding: var(--s3) var(--card-pad); border-block-end: var(--hair-w) solid var(--hair); }
+  :root[data-ui='ink'] .lhi-table tbody tr:last-child { border-block-end: 0; }
+  :root[data-ui='ink'] .aci-tablecard > .lhi-table > tbody > tr > :is(th, td) { padding: 2px 0; border: 0; }
+  :root[data-ui='ink'] .lhi-table td { display: flex; justify-content: space-between; gap: var(--s3); }
+  :root[data-ui='ink'] .lhi-table td::before { content: attr(data-label); color: var(--text-2); }
+}
+
+/* The sheet. */
+:root[data-ui='ink'] .lhi-sheet { display: grid; grid-template-columns: minmax(0, 1fr); align-content: start; gap: var(--s5); font: var(--w-ui) var(--t-sm) / var(--lh-sm) var(--font-ui); font-variant-numeric: tabular-nums; }
+:root[data-ui='ink'] .lhi-go { display: inline-flex; align-items: center; justify-self: start; gap: var(--s1); color: var(--link); text-decoration: underline; text-underline-offset: 3px; }
+:root[data-ui='ink'] .lhi-h { margin: 0 0 var(--s2); color: var(--text); font: var(--w-label) var(--t-ui) / var(--lh-ui) var(--font-ui); }
+:root[data-ui='ink'] :is(.lhi-items, .lhi-picks, .lhi-stops) { display: grid; grid-template-columns: minmax(0, 1fr); margin: 0; padding: 0; list-style: none; }
+:root[data-ui='ink'] .lhi-items > li { padding-block: var(--s3); border-block-end: var(--hair-w) solid var(--hair); }
+:root[data-ui='ink'] .lhi-items > li:last-child { border-block-end: 0; }
+:root[data-ui='ink'] .lhi-item { display: flex; flex-wrap: wrap; align-items: baseline; justify-content: space-between; gap: var(--s1) var(--s4); color: var(--text); }
+:root[data-ui='ink'] .lhi-name { font-weight: var(--w-label); }
+:root[data-ui='ink'] .lhi-picks { margin-block-start: var(--s2); gap: var(--s1); padding-inline-start: var(--s4); color: var(--text-2); }
+:root[data-ui='ink'] .lhi-picks > li { display: grid; grid-template-columns: minmax(0, 1fr) auto; gap: var(--s4); }
+:root[data-ui='ink'] .lhi-stops > li { display: grid; grid-template-columns: minmax(0, 1fr) 72px 3ch; align-items: center; gap: var(--s3); padding-block: var(--s2); color: var(--text); }
+:root[data-ui='ink'] .lhi-stops > li > :last-child { text-align: end; }

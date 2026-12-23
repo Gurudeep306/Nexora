@@ -1,0 +1,35 @@
+/*
+  Keep it (KeepIt.tsx), under Continue on the languages course's home. Closed,
+  it is one quiet card; open, the lesson's own blocks stand on the page, so no
+  card lies inside a card. Laid out by the home's column (container `lh`).
+*/
+:root[data-ui='ink'] .ki { display: flex; flex-wrap: wrap; align-items: center; justify-content: space-between; gap: var(--s4); margin-block-start: calc(var(--s4) * -1); }
+:root[data-ui='ink'] .ki-text { flex: 1 1 260px; min-inline-size: 0; }
+:root[data-ui='ink'] .ki-kicker { margin: 0 0 var(--s1); color: var(--area-text); font: var(--w-label) var(--t-sm) / var(--lh-sm) var(--font-ui); }
+:root[data-ui='ink'] .ki-title { margin: 0; color: var(--text); font: var(--w-title) var(--t-ui) / var(--lh-ui) var(--font-ui); scroll-margin-block-start: calc(var(--topbar) + var(--s6)); outline: none; }
+:root[data-ui='ink'] .ki-line { margin: var(--s1) 0 0; color: var(--text-2); font: var(--w-regular) var(--t-sm) / var(--lh-sm) var(--font-ui); }
+:root[data-ui='ink'] :is(.ki-line, .ki-list) a { color: var(--link); text-decoration: underline; text-underline-offset: 3px; }
+:root[data-ui='ink'] .ki-acts { display: flex; flex-wrap: wrap; align-items: center; justify-content: flex-end; gap: var(--s2); }
+
+:root[data-ui='ink'] .ki-run { display: grid; grid-template-columns: minmax(0, 1fr); gap: var(--s4); min-inline-size: 0; }
+:root[data-ui='ink'] .ki-bar { display: grid; grid-template-columns: minmax(0, 1fr) auto; align-items: center; gap: 0 var(--s4); }
+:root[data-ui='ink'] .ki-bar > .ki-line { grid-column: 1; }
+:root[data-ui='ink'] .ki-count { margin-inline-start: var(--s2); color: var(--text-2); font-weight: var(--w-regular); }
+:root[data-ui='ink'] .ki-steps { grid-area: 1 / 2; display: inline-flex; gap: var(--s1); }
+:root[data-ui='ink'] .ki-steps > span { inline-size: 20px; block-size: 4px; border-radius: var(--r-full); background-color: var(--hair); transition: background-color var(--d-menu) var(--ease-move); }
+:root[data-ui='ink'] .ki-steps > [data-state='now'] { background-color: var(--text-3); }
+:root[data-ui='ink'] .ki-steps > [data-state='done'] { background-color: var(--area-solid); }
+:root[data-ui='ink'] .ki-item { min-inline-size: 0; animation: ki-in var(--d-panel) var(--ease-enter) both; }
+:root[data-ui='ink'] .ki-item .plb { margin-block: 0; }
+/* It was done in the lesson; here it is asked again. */
+:root[data-ui='ink'] .ki-item :is(.plb-done, .qc-done, .qc-num-quiet) { display: none; }
+@keyframes ki-in { from { opacity: 0; transform: translateY(8px); } }
+
+:root[data-ui='ink'] .ki-list { display: grid; margin: var(--s2) 0 0; padding: 0; list-style: none; font: var(--w-regular) var(--t-sm) / var(--lh-sm) var(--font-ui); }
+:root[data-ui='ink'] .ki-list > li { display: grid; grid-template-columns: 16px minmax(0, 1fr) auto; align-items: center; gap: var(--s3); padding-block: var(--s2); }
+:root[data-ui='ink'] .ki-list > li + li { box-shadow: inset 0 var(--hair-w) 0 var(--hair); }
+:root[data-ui='ink'] .ki-mark { display: grid; color: var(--text-2); }
+:root[data-ui='ink'] .ki-mark[data-ok] { color: var(--ok); }
+:root[data-ui='ink'] .ki-back { color: var(--text-2); white-space: nowrap; }
+@media (prefers-reduced-motion: reduce) { :root[data-ui='ink'] .ki-item { animation: none; } }
+:root[data-ui='ink'][data-reduce-motion='on'] .ki-item { animation: none; }
