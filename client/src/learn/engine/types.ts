@@ -300,7 +300,7 @@ export interface FramesState {
   id: string
   label?: string
   /** The first call first. */
-  calls: { id: string; name: string; vars: FrameVar[]; gives?: FrameVar; note?: string }[]
+  calls: { id: string; name: string; vars: FrameVar[]; gives?: FrameVar; note?: string; refused?: boolean }[]
   /** Scopes instead of calls: each is a room inside the one before it. */
   rooms?: boolean
   objects: { id: string; label: string; cells: { id: string; name?: string; v: Scalar; role?: Role }[] }[]

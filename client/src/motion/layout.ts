@@ -44,6 +44,8 @@ export interface Tray extends Rect {
   open?: 'top'
   /** A named group (a scope's frame): the Ink grammar keeps its outline and drops every other tray (03 §G6 item 7). */
   named?: boolean
+  /** Something that never came to be (a call without room): a dashed outline in the fault colour. */
+  refused?: boolean
 }
 
 /** Small mono text placed by a structure (table and grid headers, time ticks). */
@@ -469,7 +471,7 @@ export function measureFrames(frames: Frame[], opts: { wrap?: boolean } = {}): M
       const g = (stacks[s.id] ??= { name: 0, levels: [], objects: [] })
       const w = (id: string) => data[`${s.id}:${f.blocks[id]?.group}`] ?? CELL
       ;(s.calls ?? []).forEach((c, k) => {
-        g.name = Math.max(g.name, textWidth(c.name, CALL.name), s.rooms ? textWidth(c.note ?? '', FONT.small, false, 500) : k ? textWidth(CALL.waits, FONT.small, false, 500) : 0)
+        g.name = Math.max(g.name, textWidth(c.name, CALL.name), textWidth(c.note ?? (!s.rooms && k ? CALL.waits : ''), FONT.small, false, 500))
         const row = [...c.vars, ...(c.gives ? [c.gives] : [])].map(w)
         const rows = (g.levels[k] ??= [])
         if (!rows.some((r) => String(r) === String(row))) rows.push(row)
@@ -1527,11 +1529,11 @@ const frames: Builder = (s, f, m, width) => {
     const ids = [...c.vars, ...(c.gives ? [c.gives] : [])].filter((id) => f.blocks[id])
     const sizes = ids.map((id) => size(f, m, s, id))
     flow(sizes.map((z) => z.w), k).forEach(([x, line], i) => out.push({ id: ids[i], x: x + dx, y: y + pad - 4 + cap + line * (rowH + 6), w: sizes[i].w, h: box, tagSide: 'bottom', enter: [0, -10] }))
-    trays.push({ id: `${s.id}-call${k}`, x: dx, y, w: w - 2 * dx, h: s.rooms ? H - y - k * between : tallOf[k], named: true })
-    const under = s.rooms ? c.note : k < all.length - 1 ? CALL.waits : undefined
+    trays.push({ id: `${s.id}-call${k}`, x: dx, y, w: w - 2 * dx, h: s.rooms ? H - y - k * between : tallOf[k], named: true, refused: c.refused })
+    const under = c.note ?? (!s.rooms && k < all.length - 1 ? CALL.waits : undefined)
     const mid = bare(k) ? y + 29 : y + pad - 4 + cap + box / 2 + 5
     marks.push({ id: `${s.id}-name${k}`, text: c.name, x: pad + dx, y: under ? mid - 8 : mid, anchor: 'start', clear: true })
-    if (under) marks.push({ id: `${s.id}-wait${k}`, text: under, x: pad + dx, y: mid + 9, anchor: 'start', sans: true, tone: 'muted' })
+    if (under) marks.push({ id: `${s.id}-wait${k}`, text: under, x: pad + dx, y: mid + 9, anchor: 'start', sans: true, tone: c.refused ? 'error' : 'muted' })
     y -= between
   })
   // Beside the stack the first object stands level with the first call and later
