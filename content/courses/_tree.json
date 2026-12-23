@@ -635,7 +635,8 @@
       {
        "id": "bits",
        "title": "Bit manipulation",
-       "href": "/courses/dsa/bits"
+       "href": "/courses/dsa/bits",
+       "pages": 10
       }
      ],
      "at": [
