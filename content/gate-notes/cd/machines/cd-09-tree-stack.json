@@ -2,7 +2,7 @@
   "kind": "compiler",
   "view": "runtime/tree",
   "title": "The stack is one path of the tree",
-  "hint": "Shaded calls are on the stack. The blue one is running.",
+  "hint": "Shaded calls are on the stack. The path ends at the running call.",
   "data": {
     "stack": true,
     "tries": [

@@ -287,7 +287,7 @@ void b() { }
 void a() { b(); c(); }
 void main() { a(); }
 """)])
-add("tree-stack", "runtime/tree", "The stack is one path of the tree", "Shaded calls are on the stack. The blue one is running.", stack=True, tries=[one("f(N)", F), one("a, b and c", ABC)], n=N(1, 4, 3))
+add("tree-stack", "runtime/tree", "The stack is one path of the tree", "Shaded calls are on the stack. The path ends at the running call.", stack=True, tries=[one("f(N)", F), one("a, b and c", ABC)], n=N(1, 4, 3))
 add("ex-stack-fact", "runtime/tree", "At the bottom of the recursion", stack=True, tries=[one("This program", FACT)], n=N(0, 4, 2))
 add("ex-stack-mutual", "runtime/tree", "Two procedures take turns", stack=True, tries=[one("This program", """
 int even(n) {
