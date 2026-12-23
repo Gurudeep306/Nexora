@@ -45,9 +45,12 @@ for (const word of words) {      // @start
   } catch { skipped++; }         // @bad
 }
 // hide it
-show(total / words.length);      // @hide
+average = total / words.length;
+console.log(floor(average));     // @hide
 // say it
-show(total / count, skipped);    // @say`,
+average = total / count;
+console.log(                     // @say
+  floor(average), skipped);`,
   },
   syntax: {
     catch: [

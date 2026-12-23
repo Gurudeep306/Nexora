@@ -10,7 +10,8 @@ for (auto& word : words) {
     try {
         total += stoi(word);     // @try,add
     } catch (invalid_argument&) {
-        cout << "skip " << word; // @fail
+        cout << "skip "          // @fail
+             << word << "\n";
     }
 }
 cout << total;                   // @done`,
@@ -45,9 +46,10 @@ for (auto& word : words) {       // @start
     }
 }
 // hide it
-show(total / words.size());      // @hide
+cout << total / words.size();    // @hide
 // say it
-show(total / count, skipped);    // @say`,
+cout << total / count << " "
+     << skipped;                 // @say`,
   },
   syntax: {
     catch: [

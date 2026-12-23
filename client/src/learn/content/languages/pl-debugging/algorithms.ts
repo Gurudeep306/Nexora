@@ -26,9 +26,9 @@ export const crash: Algorithm = {
   inputs: [{ name: 'name', label: 'name to look up', type: 'string', default: 'Zoya', maxLen: 8 }],
   random: () => ({ name: ['Zoya', 'Ravi', 'Kabir', 'Asha'][rint(0, 3)] }),
   code: {},
-  run: (inp, _lang, words = {}) => {
+  run: (inp, lang, words = {}) => {
     const name = String(inp.name ?? '').trim() || 'Zoya'
-    const hit = CLASS.find(([n]) => n.toLowerCase() === name.toLowerCase())
+    const hit = CLASS.find(([n]) => n === name)
     const none = words.none ?? 'nothing'
     return trace((t) => {
       const S = t.calls('calls', 'Calls')
@@ -50,7 +50,7 @@ export const crash: Algorithm = {
       t.step('stop', `The mark of ${none}? The program stops on this line.`)
       S.clear()
       S.role('name', 'active')
-      t.step('cause', 'The line in the message is where it stopped. The reason is earlier: a name nobody checked.')
+      t.step('cause', lang === 'c' || lang === 'cpp' ? 'It stopped at s->mark, but the message names no line. The reason is earlier: a name nobody checked.' : 'The line in the message is where it stopped. The reason is earlier: a name nobody checked.')
     })
   },
 }
@@ -199,18 +199,20 @@ export const table: Algorithm = {
   random: () => ({ year: String(rint(1990, 2040)) }),
   code: {},
   run: (inp) => {
-    const years = [num(inp.year, 2024, 1600, 2400), 2023, 1900, 2000]
+    const extra = num(inp.year, 2024, 1600, 2400)
+    const known = [2023, 1900, 2000]
+    const years = known.includes(extra) ? known : [extra, ...known]
     const right = VERSIONS[2][2]
     const yes = (b: boolean) => (b ? 'yes' : 'no')
     return trace((t) => {
-      const G = t.grid('g', years.map((y) => [yes(right(y)), '']), { label: 'is it a leap year?', rowLabels: years.map(String), colLabels: ['expected', 'answer'] })
-      t.step('start', 'Four tests, with the answers written down before the code.')
+      const G = t.grid('g', years.map((y) => [yes(right(y)), '']), { label: 'is it a leap year?', rowLabels: years.map(String), colLabels: ['want', 'got'] })
+      t.step('start', `${years.length === 4 ? 'Four' : 'Three'} tests, with the answers written down before the code.`)
       VERSIONS.forEach(([id, rule, f]) => {
         G.clear()
         const wrong = years.filter((y) => f(y) !== right(y))
         years.forEach((y, i) => G.set(i, 1, yes(f(y))))
         if (id === 'second') t.ask({ q: 'Now no full hundred counts. Which test breaks?', answer: '2000', wrong: ['1900', '2023'] })
-        if (wrong.length) G.role(years.indexOf(wrong[0]), 1, 'removed')
+        for (const y of wrong) G.role(years.indexOf(y), 1, 'removed')
         t.step(id, wrong.length ? `${id[0].toUpperCase()}${id.slice(1)} version, ${rule}: ${wrong.join(' and ')} ${wrong.length > 1 ? 'are' : 'is'} wrong.${id === 'second' ? ' The change broke a test that passed before.' : ''}` : `${id[0].toUpperCase()}${id.slice(1)} version, ${rule}: all right.`)
       })
       t.step('done', 'Without the old tests, nobody would have noticed 2000.')

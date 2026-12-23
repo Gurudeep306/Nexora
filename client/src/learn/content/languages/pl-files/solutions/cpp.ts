@@ -96,7 +96,7 @@ int main() {
     if (old == "none") std::remove("best.txt");
     else std::ofstream("best.txt") << old << "\n";
 
-    int best = 0;
+    int best = -1;              // lower than any score
     {
         std::ifstream f("best.txt");
         if (f) f >> best;

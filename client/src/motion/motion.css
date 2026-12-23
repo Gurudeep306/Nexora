@@ -524,6 +524,7 @@ path.nm-zone-line { fill: none; }
 :root[data-ui='ink'] .nm-face { fill: var(--fig-paper); stroke: var(--fig-line); stroke-width: var(--fig-stroke); transition: fill 180ms cubic-bezier(0, 0, 0.3, 1), stroke 180ms cubic-bezier(0, 0, 0.3, 1); }
 :root[data-ui='ink'] .nm-cell-field { fill: transparent; }
 :root[data-ui='ink'] .nm-tray { fill: none; stroke: var(--fig-faint); stroke-width: var(--fig-stroke-guide); }
+:root[data-ui='ink'] .nm-tray[data-refused] { stroke: var(--color-state-error); stroke-dasharray: 5 4; }
 :root[data-ui='ink'] .nm-title-text { fill: var(--fig-index); font: 500 12px var(--fig-sans); }
 
 /* labels: values mono 14/450 tabular; indices mono 11; names and captions Inter 12 */
