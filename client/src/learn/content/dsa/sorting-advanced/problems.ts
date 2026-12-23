@@ -7,7 +7,6 @@ export const codeQuestions = [
   codeQ(T, 'sa-c-merge-two', 'merge-sort', 'Merge two sorted lists', 'easy', 'Merge two sorted lists by always taking the smaller front.'),
   codeQ(T, 'sa-c-bottom-up', 'merge-sort', 'Bottom-up merge sort, round by round', 'medium', 'Print the array after every round of bottom-up merge sort.'),
   codeQ(T, 'sa-c-merge-comparisons', 'merge-sort', 'Comparisons made by merge sort', 'medium', 'Count the comparisons a top-down merge sort makes on the input.'),
-  codeQ(T, 'sa-c-sorted-squares', 'merge-sort', 'Squares of a sorted array', 'easy', 'Squares of a sorted array in order, merging from both ends in O(n).'),
   codeQ(T, 'sa-c-common-sorted', 'merge-sort', 'Common values of two sorted lists', 'easy', 'Values two sorted lists share, with repeats, by walking both together.'),
   codeQ(T, 'sa-c-median-two', 'merge-sort', 'Median of two sorted lists', 'easy', 'The median of two sorted lists by merging up to the middle.'),
   codeQ(T, 'sa-c-inversions', 'inversions', 'Count the inversions', 'medium', 'Count pairs out of order in O(n log n) while merge sorting.'),
@@ -37,7 +36,6 @@ export const codeQuestions = [
   codeQ(T, 'sa-c-compress', 'sorting-tool', 'Replace values by their ranks', 'easy', 'Replace values by their ranks among the distinct values.'),
   codeQ(T, 'sa-c-min-max-pair', 'sorting-tool', 'Pairs with the smallest largest sum', 'easy', 'Pair values so the largest pair sum is smallest: sort, pair the ends.'),
   codeQ(T, 'sa-c-boats', 'sorting-tool', 'Boats for everyone', 'medium', 'Fewest two-person boats: the heaviest goes with the lightest if they fit.'),
-  codeQ(T, 'sa-c-largest-number', 'sorting-tool', 'The largest number', 'medium', 'Arrange numbers into the largest number with a concatenation comparator.'),
   codeQ(T, 'sa-c-pairs-at-most', 'sorting-tool', 'Pairs with sum at most K', 'medium', 'Count pairs with sum at most K: sort, then two pointers.'),
   codeQ(T, 'sa-c-sort-indices', 'sorting-tool', 'Sort the positions', 'easy', 'Print positions ordered by their values, ties by position.'),
 ]

@@ -1121,17 +1121,6 @@ def brute_rain(s):
 
 check(sol_rain, brute_rain, lambda: rand_arr(random.randint(1, 10), 0, 6))
 
-add('stk-c-rain', 'Trapping rain water', T, 'histogram', 1500, ['stack', 'monotonic stack', 'two pointers'],
-    '<p>Bars of width 1 and the given heights stand side by side. After rain, water fills every dip that is closed on both sides. How many units of water are trapped?</p>',
-    '<p>The first line contains <code>n</code> (1 ≤ n ≤ 2·10<sup>5</sup>). The second line holds n heights from 0 to 10<sup>9</sup>.</p>',
-    '<p>One integer (it may need 64 bits).</p>',
-    sol_rain,
-    samples=["12\n0 1 0 2 1 0 1 3 2 1 2 1\n", "6\n4 2 0 3 2 5\n"],
-    edge=["1\n5\n", "3\n5 0 5\n", "4\n1 2 3 4\n", "3\n1000000000 0 1000000000\n"],
-    rand=lambda: rand_arr(random.randint(2, 40), 0, 10), n_rand=6,
-    large=lambda: rand_arr(LARGE), viz='stk-rain')
-
-
 def sol_ranges(s):
     a = arr_of(s)
     n = len(a)

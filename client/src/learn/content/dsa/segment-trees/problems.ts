@@ -6,7 +6,6 @@ const T = 'segment-trees'
 export const codeQuestions = [
   codeQ(T, 'rq-c-static-sum', 'prefix-limits', 'Range sums on a fixed array', 'easy', 'Answer many range sums on an array that never changes.'),
   codeQ(T, 'rq-c-matrix-sum', 'prefix-limits', 'Rectangle sums in a grid', 'medium', 'Sums of rectangles in a grid, with prefix sums in two dimensions.'),
-  codeQ(T, 'rq-c-diff-array', 'prefix-limits', 'Many range additions', 'easy', 'Apply many range additions, then print the array once.'),
   codeQ(T, 'rq-c-subarray-k', 'prefix-limits', 'Subarrays with sum k', 'medium', 'Count the subarrays whose sum is exactly k, negatives included.'),
   codeQ(T, 'rq-c-static-min', 'sparse-table', 'Range minimum on a fixed array', 'medium', 'Up to a million range minimums, each in O(1).'),
   codeQ(T, 'rq-c-range-gcd', 'sparse-table', 'Range GCD', 'medium', 'The gcd of a range of a fixed array.'),

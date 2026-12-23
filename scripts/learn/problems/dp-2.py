@@ -678,15 +678,6 @@ for _ in range(200):
     _bl, _bi = min(_c)
     assert sol_longest_pal(_s + '\n') == _s[_bi:_bi - _bl]
 
-add('dp2-c-longest-pal', 'Longest palindromic substring', T, 'palindromes', 1400, ['dp', 'strings'],
-    '<p>Print the longest substring of s that is a palindrome. If several have the greatest length, print the one that starts first.</p>',
-    STR_IN(3000), '<p>The substring.</p>', sol_longest_pal,
-    samples=['babad\n', 'cbbd\n'],
-    edge=['a\n', 'ab\n', 'aaaa\n', 'abcdcbx\n'],
-    rand=lambda: rstr(random.randint(1, 500), 'ab') + '\n', n_rand=8,
-    large=lambda: (lambda x: x + 'z' + x[::-1] + rstr(1000, 'ab'))(rstr(900, 'ab')) + '\n')
-
-
 def lps_len(t):
     n = len(t)
     # dp over i from right, j from i

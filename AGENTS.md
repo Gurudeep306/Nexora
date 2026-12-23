@@ -753,6 +753,10 @@ from a range, since test files run in parallel and a clash fails the run.
   editorial needs the headings `## Intuition`, `## Approach` and
   `## Complexity`; `## Why it works` and `## Pitfalls` are encouraged. Every
   problem has solutions in all five languages. See `client/src/learn/AUTHORING.md`.
+  A judged problem that is dropped because another chapter has the same one is
+  listed in `src/learn/moved.json` (old slug → the copy that stays): its address
+  opens the copy and its stored solves count there (`src/learn/moved.js`, read time
+  only, nothing rewritten; `tests/learn-moved.test.js`). Never reuse a moved slug.
 - **GATE**: see `docs/gate/AUTHORING_QUICK.md` and `docs/gate/SOLUTION_AUTHORING.md`.
   Check every solution against the official paper.
   Questions and solutions must display cleanly: `node scripts/gate/audit-render.mjs --solutions`

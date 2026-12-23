@@ -184,14 +184,6 @@ def gen_range():
     return f"{n} {q}\n{fmt(a)}\n" + '\n'.join(qs) + '\n'
 
 
-add('arr-c-range-sum', 'Range sum queries', 'arrays', 'cheatsheet', 1100, ['arrays', 'prefix sums'],
-    '<p>Answer q queries: each gives l and r (0-based, inclusive) and asks for a<sub>l</sub> + … + a<sub>r</sub>.</p><p>With n, q up to 2·10<sup>5</sup> you need O(1) per query.</p>',
-    '<p>Line 1: n q. Line 2: n integers (|a<sub>i</sub>| ≤ 10<sup>9</sup>). Next q lines: l r (0 ≤ l ≤ r &lt; n).</p>',
-    '<p>q lines, one sum each.</p>', sol_range,
-    ["8 3\n3 1 4 1 5 9 2 6\n2 5\n0 7\n4 4\n"], ["1 1\n-5\n0 0\n", "3 2\n1000000000 1000000000 1000000000\n0 2\n1 2\n"], gen_range,
-    large=lambda: f"{LARGE} {LARGE}\n{fmt([random.randint(-10**9, 10**9) for _ in range(LARGE)])}\n" + '\n'.join(f"0 {LARGE - 1 - random.randint(0, 5)}" for _ in range(LARGE)) + '\n', viz='arr-prefix')
-
-
 def sol_eq(s):
     v = ints(s)
     a = v[1:1 + v[0]]
@@ -212,13 +204,6 @@ def gen_eq():
         diff = sum(a[:i]) - sum(a[i + 1:])
         a[-1] += diff
     return arr_input(a)
-
-
-add('arr-c-equilibrium', 'Equilibrium index', 'arrays', 'cheatsheet', 1100, ['arrays', 'prefix sums'],
-    '<p>An index i is an <b>equilibrium index</b> if the sum of the elements strictly left of i equals the sum strictly right of i (an empty side sums to 0). Print the smallest such index, or <code>-1</code>.</p>',
-    N_SPEC + '<p>|a<sub>i</sub>| ≤ 10<sup>4</sup>.</p>', '<p>One integer.</p>', sol_eq,
-    [arr_input([-7, 1, 5, 2, -4, 3, 0]), arr_input([1, 2, 3])],
-    [arr_input([5]), arr_input([0, 0]), arr_input([1, -1, 1])], gen_eq, viz='arr-prefix')
 
 
 def sol_range_add(s):
@@ -249,13 +234,6 @@ def gen_range_add():
     return f"{n} {m}\n{fmt(a)}\n" + '\n'.join(ups) + '\n'
 
 
-add('arr-c-range-add', 'Many range additions', 'arrays', 'cheatsheet', 1200, ['arrays', 'difference array'],
-    '<p>Apply m updates to the array; each adds v to every element with index in [l, r]. Print the final array.</p><p>Doing each update element by element is O(n·m) — use a difference array.</p>',
-    '<p>Line 1: n m (≤ 2·10<sup>5</sup>). Line 2: n integers. Next m lines: l r v (0 ≤ l ≤ r &lt; n, |v| ≤ 10<sup>6</sup>).</p>',
-    '<p>The final array.</p>', sol_range_add,
-    ["6 2\n0 0 0 0 0 0\n1 3 3\n2 5 2\n"], ["1 1\n5\n0 0 -5\n"], gen_range_add,
-    large=lambda: f"{LARGE} {LARGE}\n{fmt([random.randint(-10**6, 10**6) for _ in range(LARGE)])}\n" + '\n'.join(f"{random.randint(0, 5)} {LARGE - 1 - random.randint(0, 5)} {random.randint(-10**6, 10**6)}" for _ in range(LARGE)) + '\n', viz='arr-diff')
-
 # ─────────────────────────── Two pointers ───────────────────────────
 
 
@@ -280,12 +258,6 @@ def gen_pair():
     a = sorted(random.randint(-10**6, 10**6) for _ in range(n))
     T = a[random.randint(0, n - 1)] + a[random.randint(0, n - 1)] if random.random() < 0.5 else random.randint(-2 * 10**6, 2 * 10**6)
     return f"{n} {T}\n{fmt(a)}\n"
-
-
-add('arr-c-pair-sum', 'Pair with sum in a sorted array', 'arrays', 'cheatsheet', 900, ['arrays', 'two pointers'],
-    '<p>The array is sorted in non-decreasing order. Is there a pair of <b>different positions</b> i &lt; j with a<sub>i</sub> + a<sub>j</sub> = T? Print YES or NO.</p>',
-    '<p>First line n and T. Second line n sorted integers (|a<sub>i</sub>| ≤ 10<sup>6</sup>).</p>', '<p>YES or NO.</p>', sol_pair,
-    ["7 17\n1 3 4 6 8 11 14\n", "4 100\n1 2 3 4\n"], ["1 10\n5\n", "2 10\n5 5\n", "3 10\n5 6 7\n"], gen_pair, viz='arr-two-sum-sorted')
 
 
 def sol_dedupe(s):
@@ -537,14 +509,6 @@ def sol_dutch(s):
     return fmt(sorted(v[1:1 + v[0]]))
 
 
-add('arr-c-dutch', 'Sort 0s, 1s and 2s', 'arrays', 'cheatsheet', 1100, ['arrays', 'two pointers', 'dutch flag'],
-    '<p>The array contains only 0, 1 and 2. Sort it in one pass with O(1) extra space (Dutch national flag) and print it.</p>',
-    N_SPEC + '<p>Each a<sub>i</sub> is 0, 1 or 2.</p>', '<p>The sorted array.</p>', sol_dutch,
-    [arr_input([2, 0, 2, 1, 1, 0]), arr_input([2, 0, 1])],
-    [arr_input([0]), arr_input([2, 2, 2]), arr_input([1, 0]), arr_input([2, 1, 0, 0, 1, 2])],
-    lambda: arr_input([random.randint(0, 2) for _ in range(random.randint(1, SIZE))]), viz='arr-dutch-flag')
-
-
 def sol_merge(s):
     lines = s.strip().split('\n')
     n, m = ints(lines[0])
@@ -558,14 +522,6 @@ def gen_merge():
     A = sorted(random.randint(-10**6, 10**6) for _ in range(n))
     B = sorted(random.randint(-10**6, 10**6) for _ in range(m))
     return f"{n} {m}\n{fmt(A)}\n{fmt(B)}\n"
-
-
-add('arr-c-merge', 'Merge two sorted arrays', 'arrays', 'cheatsheet', 900, ['arrays', 'two pointers', 'merge'],
-    '<p>A and B are sorted in non-decreasing order. Print all n + m values in sorted order, in O(n + m) time.</p>',
-    '<p>First line n and m (1 ≤ n, m ≤ 2·10<sup>5</sup>). Line 2: A. Line 3: B. (|values| ≤ 10<sup>6</sup>.)</p>', '<p>n + m integers.</p>', sol_merge,
-    ["4 5\n1 4 7 9\n2 3 8 10 12\n", "3 3\n1 2 3\n4 5 6\n"],
-    ["1 1\n5\n5\n", "2 3\n-5 -1\n-9 0 0\n", "3 1\n1 1 1\n1\n"], gen_merge, viz='arr-merge-sorted')
-
 
 
 # ─────────────────────────── Round 3: the deeper pages ───────────────────────────
@@ -695,14 +651,6 @@ def gen_sub_k(n=None, lo=-3, hi=3):
 
 
 _check(sol_sub_k, brute_sub_k, lambda: gen_sub_k(random.randint(1, 12)))
-add('arr-c-subarray-sum-k', 'Count subarrays with sum k', 'arrays', 'cheatsheet', 1400, ['arrays', 'prefix sums', 'hashing'],
-    '<p>Count the contiguous subarrays whose sum is exactly k. Values may be negative, so a sliding window does not work.</p><p>Hint: a subarray (i, j] has sum P[j] − P[i]. For each prefix P[j], how many earlier prefixes equal P[j] − k?</p>',
-    '<p>First line n and k (1 ≤ n ≤ 2·10<sup>5</sup>, |k| ≤ 10<sup>9</sup>). Second line n integers (|a<sub>i</sub>| ≤ 10<sup>4</sup>).</p>', '<p>One integer: the number of subarrays (it can exceed 2<sup>31</sup>).</p>', sol_sub_k,
-    [arr_input([1, 1, 1], extra_before='2'), arr_input([1, 2, 3], extra_before='3'), arr_input([3, 4, 7, 2, -3, 1, 4, 2], extra_before='7')],
-    [arr_input([0] * 50, extra_before='0'), arr_input([5], extra_before='5'), arr_input([5], extra_before='4'), arr_input([1, -1] * 30, extra_before='0')],
-    gen_sub_k, large=lambda: arr_input([random.randint(-1, 1) for _ in range(20000)], extra_before='0'), viz='arr-subarray-sum-k')
-
-
 def sol_longest_k(s):
     v = ints(s)
     n, k = v[0], v[1]
@@ -725,14 +673,6 @@ def brute_longest_k(s):
 
 
 _check(sol_longest_k, brute_longest_k, lambda: gen_sub_k(random.randint(1, 12)))
-add('arr-c-longest-sum-k', 'Longest subarray with sum k', 'arrays', 'cheatsheet', 1400, ['arrays', 'prefix sums', 'hashing'],
-    '<p>Print the length of the longest contiguous subarray whose sum is exactly k, or 0 if there is none. Values may be negative.</p><p>Hint: store the <b>first</b> index at which each prefix sum appears.</p>',
-    '<p>First line n and k (1 ≤ n ≤ 2·10<sup>5</sup>, |k| ≤ 10<sup>9</sup>). Second line n integers (|a<sub>i</sub>| ≤ 10<sup>4</sup>).</p>', '<p>One integer.</p>', sol_longest_k,
-    [arr_input([1, -1, 5, -2, 3], extra_before='3'), arr_input([-2, -1, 2, 1], extra_before='1')],
-    [arr_input([7], extra_before='3'), arr_input([3], extra_before='3'), arr_input([0, 0, 0], extra_before='0'), arr_input([1, 2, 3], extra_before='100')],
-    gen_sub_k, large=lambda: arr_input([random.randint(-2, 2) for _ in range(20000)], extra_before='1'), viz='arr-longest-sum-k')
-
-
 MOD = 10**9 + 7
 
 
@@ -767,14 +707,6 @@ def gen_prod(n=None):
 
 
 _check(sol_prod_except, brute_prod_except, lambda: gen_prod(random.randint(1, 8)))
-add('arr-c-product-except', 'Product of array except self', 'arrays', 'cheatsheet', 1300, ['arrays', 'prefix products'],
-    '<p>For every index i print the product of all elements <b>except</b> a<sub>i</sub>, modulo 10<sup>9</sup> + 7.</p><p>Division is not allowed (and does not work with zeros or under a modulus): combine a prefix product and a suffix product.</p>',
-    '<p>First line n (1 ≤ n ≤ 2·10<sup>5</sup>). Second line n integers (0 ≤ a<sub>i</sub> ≤ 10<sup>9</sup>).</p>', '<p>n integers. For n = 1 the empty product is 1.</p>', sol_prod_except,
-    [arr_input([1, 2, 3, 4]), arr_input([0, 5, 2, 0, 3])],
-    [arr_input([7]), arr_input([0]), arr_input([0, 0]), arr_input([10**9, 10**9, 10**9])],
-    gen_prod, large=lambda: gen_prod(20000), viz='arr-product-except-self')
-
-
 def sol_equal01(s):
     n, a = read_arr(s)
     first = {0: 0}
@@ -799,14 +731,6 @@ def gen01(n=None):
 
 
 _check(sol_equal01, brute_equal01, lambda: gen01(random.randint(1, 12)))
-add('arr-c-equal-zero-one', 'Equal zeros and ones', 'arrays', 'cheatsheet', 1300, ['arrays', 'prefix sums', 'hashing'],
-    '<p>The array contains only 0s and 1s. Print the length of the longest contiguous subarray with as many 0s as 1s (0 if there is none).</p><p>Hint: count a 0 as −1 — the question becomes "longest subarray with sum 0".</p>',
-    '<p>First line n (1 ≤ n ≤ 2·10<sup>5</sup>). Second line n values, each 0 or 1.</p>', '<p>One integer.</p>', sol_equal01,
-    [arr_input([0, 1, 0]), arr_input([0, 1, 1, 1, 0, 0, 1])],
-    [arr_input([1]), arr_input([0, 0, 0]), arr_input([1, 0]), arr_input([1, 1, 0, 0, 1, 0])],
-    gen01, large=lambda: gen01(20000), viz='arr-longest-sum-k')
-
-
 # ── 2D ranges ──
 def sol_sum2d(s):
     L = lines_of(s)
@@ -848,14 +772,6 @@ def gen_sum2d(R=None, C=None, q=None, big=10**9):
 
 
 _check(sol_sum2d, brute_sum2d, lambda: gen_sum2d(random.randint(1, 5), random.randint(1, 5), random.randint(1, 6), 9))
-add('arr-c-range-sum-2d', 'Rectangle sum queries', 'arrays', 'cheatsheet', 1300, ['arrays', 'prefix sums', '2d'],
-    '<p>Answer q queries on an R × C matrix: each gives a rectangle by its top-left (r1, c1) and bottom-right (r2, c2) corners (0-based, inclusive) and asks for the sum of the values inside.</p><p>Build a 2D prefix sum once; each query is then four lookups (inclusion–exclusion).</p>',
-    '<p>First line R C q (1 ≤ R, C ≤ 500, 1 ≤ q ≤ 2·10<sup>5</sup>). Next R lines: C integers each (|v| ≤ 10<sup>9</sup>). Next q lines: r1 c1 r2 c2 with r1 ≤ r2, c1 ≤ c2.</p>', '<p>q lines, one sum each.</p>', sol_sum2d,
-    ["3 4 3\n3 0 1 4\n5 6 3 2\n1 2 0 1\n0 0 1 1\n1 1 2 3\n0 0 2 3\n"],
-    ["1 1 1\n-7\n0 0 0 0\n", "2 2 2\n1000000000 1000000000\n1000000000 1000000000\n0 0 1 1\n1 0 1 1\n"],
-    gen_sum2d, n_rand=6, large=lambda: gen_sum2d(80, 80, 3000), viz='arr-prefix-2d')
-
-
 def sol_add2d(s):
     L = lines_of(s)
     R, C, m = map(int, L[0].split())
@@ -899,14 +815,6 @@ def gen_add2d(R=None, C=None, m=None):
 
 
 _check(sol_add2d, brute_add2d, lambda: gen_add2d(random.randint(1, 5), random.randint(1, 5), random.randint(1, 6)))
-add('arr-c-range-add-2d', 'Rectangle updates', 'arrays', 'cheatsheet', 1400, ['arrays', 'difference array', '2d'],
-    '<p>Apply m updates to an R × C matrix; each adds v to every cell of the rectangle (r1, c1)–(r2, c2) (0-based, inclusive). Print the final matrix.</p><p>Each update should cost O(1): write four corners of a 2D difference array, then take its 2D prefix sum once.</p>',
-    '<p>First line R C m (1 ≤ R, C ≤ 500, 1 ≤ m ≤ 2·10<sup>5</sup>). Next R lines: C integers (|v| ≤ 10<sup>6</sup>). Next m lines: r1 c1 r2 c2 v (r1 ≤ r2, c1 ≤ c2, |v| ≤ 10<sup>6</sup>).</p>', '<p>R lines with C integers each.</p>', sol_add2d,
-    ["3 3 2\n0 0 0\n0 0 0\n0 0 0\n0 0 1 1 5\n1 1 2 2 -2\n"],
-    ["1 1 1\n4\n0 0 0 0 -4\n", "2 3 1\n1 2 3\n4 5 6\n0 0 1 2 1000000\n"],
-    gen_add2d, n_rand=6, large=lambda: gen_add2d(60, 60, 4000), viz='arr-diff-2d')
-
-
 # ── k-sum ──
 def sol_three_sum(s):
     n, a = read_arr(s)
@@ -943,14 +851,6 @@ def gen_three(n=None, lo=-6, hi=6):
 
 
 _check(sol_three_sum, brute_three_sum, lambda: gen_three(random.randint(1, 12)))
-add('arr-c-three-sum', '3-sum: count the triplets', 'arrays', 'cheatsheet', 1500, ['arrays', 'two pointers', 'sorting'],
-    '<p>Count the <b>distinct</b> triplets of values {x, y, z} (taken from three different positions) with x + y + z = 0. Two triplets are the same if they contain the same values, e.g. (−1, 0, 1) and (0, 1, −1).</p><p>Sort, fix the first element, and run two pointers on the rest — skipping duplicates — for O(n²).</p>',
-    '<p>First line n (1 ≤ n ≤ 3000). Second line n integers (|a<sub>i</sub>| ≤ 10<sup>5</sup>).</p>', '<p>One integer.</p>', sol_three_sum,
-    [arr_input([-1, 0, 1, 2, -1, -4]), arr_input([0, 0, 0, 0])],
-    [arr_input([0]), arr_input([1, -1]), arr_input([0, 0, 0]), arr_input([1, 2, 3]), arr_input([-2, 1, 1, 1, -2, 4])],
-    gen_three, n_rand=6, large=lambda: arr_input([random.randint(-1500, 1500) for _ in range(3000)]), viz='arr-three-sum')
-
-
 def sol_four_sum(s):
     v = ints(s)
     n, T = v[0], v[1]
@@ -991,14 +891,6 @@ def gen_four(n=None):
 
 
 _check(sol_four_sum, brute_four_sum, lambda: gen_four(random.randint(1, 10)))
-add('arr-c-four-sum', '4-sum: count the quadruplets', 'arrays', 'cheatsheet', 1600, ['arrays', 'two pointers', 'sorting'],
-    '<p>Count the distinct quadruplets of values (from four different positions) whose sum is T. As in 3-sum, quadruplets with the same multiset of values count once.</p><p>Two nested loops plus two pointers: O(n³).</p>',
-    '<p>First line n and T (1 ≤ n ≤ 200, |T| ≤ 10<sup>9</sup>). Second line n integers (|a<sub>i</sub>| ≤ 10<sup>9</sup>).</p>', '<p>One integer.</p>', sol_four_sum,
-    [arr_input([1, 0, -1, 0, -2, 2], extra_before='0'), arr_input([2, 2, 2, 2, 2], extra_before='8')],
-    [arr_input([1, 2, 3], extra_before='6'), arr_input([10**9] * 4, extra_before=str(4 * 10**9 % (10**9 + 1))), arr_input([0, 0, 0, 0], extra_before='0')],
-    gen_four, n_rand=6, large=lambda: arr_input([random.randint(-60, 60) for _ in range(200)], extra_before='3'), viz='arr-three-sum')
-
-
 def sol_three_closest(s):
     v = ints(s)
     n, T = v[0], v[1]
@@ -1032,14 +924,6 @@ def gen_closest(n=None):
 
 
 _check(sol_three_closest, brute_three_closest, lambda: arr_input([random.randint(-9, 9) for _ in range(random.randint(3, 9))], extra_before=str(random.randint(-30, 30))))
-add('arr-c-three-closest', '3-sum closest', 'arrays', 'cheatsheet', 1500, ['arrays', 'two pointers', 'sorting'],
-    '<p>Choose three elements at different positions whose sum is as close as possible to T. Print that sum. If two sums are equally close, print the smaller one.</p>',
-    '<p>First line n and T (3 ≤ n ≤ 3000, |T| ≤ 3·10<sup>4</sup>). Second line n integers (|a<sub>i</sub>| ≤ 10<sup>4</sup>).</p>', '<p>One integer.</p>', sol_three_closest,
-    [arr_input([-1, 2, 1, -4], extra_before='1'), arr_input([0, 0, 0], extra_before='1')],
-    [arr_input([1, 1, 1], extra_before='100'), arr_input([1, 2, 4, 8], extra_before='10'), arr_input([-3, 0, 3, 5], extra_before='1')],
-    gen_closest, n_rand=6, viz='arr-three-sum')
-
-
 # ── water ──
 def sol_container(s):
     n, h = read_arr(s)
@@ -1064,14 +948,6 @@ def gen_heights(n=None, hi=10**4):
 
 
 _check(sol_container, brute_container, lambda: gen_heights(random.randint(2, 12), 9))
-add('arr-c-container', 'Container with most water', 'arrays', 'cheatsheet', 1300, ['arrays', 'two pointers', 'greedy'],
-    '<p>Vertical lines stand at x = 0, 1, …, n − 1 with heights h<sub>i</sub>. Two lines and the x-axis form a container holding (j − i) · min(h<sub>i</sub>, h<sub>j</sub>) water. Print the maximum.</p><p>O(n): start with the widest pair and always move the shorter line inward.</p>',
-    '<p>First line n (2 ≤ n ≤ 2·10<sup>5</sup>). Second line n integers (0 ≤ h<sub>i</sub> ≤ 10<sup>4</sup>).</p>', '<p>One integer.</p>', sol_container,
-    [arr_input([1, 8, 6, 2, 5, 4, 8, 3, 7]), arr_input([1, 1])],
-    [arr_input([0, 0]), arr_input([5, 0, 0, 5]), arr_input([1, 2, 3, 4, 5]), arr_input([10000] * 7)],
-    gen_heights, large=lambda: gen_heights(20000), viz='arr-container')
-
-
 def sol_trap(s):
     n, h = read_arr(s)
     i, j, lmax, rmax, water = 0, n - 1, 0, 0, 0
@@ -1093,14 +969,6 @@ def brute_trap(s):
 
 
 _check(sol_trap, brute_trap, lambda: gen_heights(random.randint(1, 12), 6))
-add('arr-c-trap-rain', 'Trapping rain water', 'arrays', 'cheatsheet', 1500, ['arrays', 'two pointers', 'prefix max'],
-    '<p>Bars of width 1 have heights h<sub>0</sub> … h<sub>n−1</sub>. After it rains, how many units of water are trapped between them?</p><p>The water above bar i is min(highest bar to its left, highest bar to its right) − h<sub>i</sub>. Prefix maxima give O(n) time; two pointers give O(1) space.</p>',
-    '<p>First line n (1 ≤ n ≤ 2·10<sup>5</sup>). Second line n integers (0 ≤ h<sub>i</sub> ≤ 10<sup>4</sup>).</p>', '<p>One integer.</p>', sol_trap,
-    [arr_input([0, 1, 0, 2, 1, 0, 1, 3, 2, 1, 2, 1]), arr_input([4, 2, 0, 3, 2, 5])],
-    [arr_input([5]), arr_input([1, 2, 3, 4]), arr_input([4, 3, 2, 1]), arr_input([3, 0, 3]), arr_input([0, 0, 0])],
-    lambda: gen_heights(random.randint(1, SIZE)), large=lambda: gen_heights(20000), viz='arr-trap-two')
-
-
 # ── window counting ──
 def sol_exact_odd(s):
     v = ints(s)

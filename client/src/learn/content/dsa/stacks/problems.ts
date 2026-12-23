@@ -27,7 +27,6 @@ export const codeQuestions = [
   codeQ(T, 'stk-c-car-fleet', 'nge-variants', 'Car fleets', 'medium', 'Sort by position from the front; a car needing more time than the fleet ahead starts a new fleet.'),
   codeQ(T, 'stk-c-histogram', 'histogram', 'Largest rectangle in a histogram', 'hard', 'Measure each bar when it is popped: the popper is the right wall, the bar under it the left wall.'),
   codeQ(T, 'stk-c-maximal-rect', 'histogram', 'Largest block of ones', 'hard', 'Each row turns the grid into a histogram of ones standing above it.'),
-  codeQ(T, 'stk-c-rain', 'histogram', 'Trapping rain water', 'medium', 'Each pop fills one layer between the nearest taller walls.'),
   codeQ(T, 'stk-c-ranges', 'histogram', 'Sum of subarray ranges', 'hard', 'Sum of maximums minus sum of minimums, both by contribution.'),
   codeQ(T, 'stk-c-min-stack', 'min-stack', 'Min stack', 'medium', 'Store (value, minimum so far) in every cell.'),
   codeQ(T, 'stk-c-max-stack', 'min-stack', 'Max stack with popMax', 'hard', 'A stack and a heap of ids with lazy deletion.'),

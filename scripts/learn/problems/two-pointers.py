@@ -47,13 +47,6 @@ def sol_reverse(s):
     return fmt(a[::-1])
 
 
-add('tp-c-reverse', 'Reverse the array', T, 'opposite-ends', 800, ['two pointers'],
-    '<p>Reverse the array in place with two pointers and print it.</p>', N_SPEC, '<p>The reversed array.</p>', sol_reverse,
-    [arr_input([1, 2, 3, 4, 5]), arr_input([9, 8])], [arr_input([7]), arr_input([1, 1, 2])],
-    lambda: arr_input(rand_arr(random.randint(1, SIZE), -10**6, 10**6)),
-    viz='tp-reverse')
-
-
 def clean(w):
     return [c.lower() for c in w if c.isalnum()]
 
@@ -213,26 +206,10 @@ def sol_dedupe(s):
     return f"{len(out)}\n{fmt(out)}"
 
 
-add('tp-c-dedupe', 'Remove duplicates from a sorted array', T, 'same-direction', 900, ['two pointers'],
-    '<p>The array is sorted. Remove duplicates in place so each value appears once. Print the number of unique values, then the unique values in order.</p>',
-    N_SPEC + '<p>The values are sorted in non-decreasing order.</p>', '<p>Line 1: k. Line 2: the k values.</p>', sol_dedupe,
-    [arr_input([1, 1, 2, 3, 3, 3, 5]), arr_input([4, 4, 4])], [arr_input([9]), arr_input([1, 2, 3])],
-    lambda: arr_input(sorted(random.randint(0, random.choice([5, 50, 10**6])) for _ in range(random.randint(1, SIZE)))),
-    viz='tp-dedupe')
-
-
 def sol_zeroes(s):
     n, a = read_arr(s)
     nz = [x for x in a if x != 0]
     return fmt(nz + [0] * (len(a) - len(nz)))
-
-
-add('tp-c-move-zeroes', 'Move zeroes to the end', T, 'same-direction', 900, ['two pointers'],
-    '<p>Move every 0 to the end of the array while keeping the relative order of the non-zero values. Print the result.</p>',
-    N_SPEC, '<p>The rearranged array.</p>', sol_zeroes,
-    [arr_input([0, 1, 0, 3, 12]), arr_input([0, 0, 1])], [arr_input([0]), arr_input([4, 5]), arr_input([0, 0, 0])],
-    lambda: arr_input([0 if random.random() < 0.4 else random.randint(-100, 100) for _ in range(random.randint(1, SIZE))]),
-    viz='tp-move-zeroes')
 
 
 def sol_remove(s):

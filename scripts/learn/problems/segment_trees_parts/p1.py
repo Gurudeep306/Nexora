@@ -104,22 +104,6 @@ def _diff_case(n, q, lo=-10 ** 9, hi=10 ** 9):
     return nq_text(rvals(n, lo, hi), [(*rlr(n), random.randint(lo, hi)) for _ in range(q)])
 
 
-add('rq-c-diff-array', 'Many range additions', T_RQ, 'prefix-limits', 1000, ['prefix-sums', 'difference-array'],
-    '<p>Apply q updates "add x to every a<sub>i</sub> with l ≤ i ≤ r", then print the final array. You never need an '
-    'answer in the middle.</p>',
-    NQ_IN + '<p>An update is three integers l r x.</p>'
-    '<p>1 ≤ n, q ≤ 2·10<sup>5</sup>; |a<sub>i</sub>|, |x| ≤ 10<sup>9</sup>.</p>',
-    '<p>The n final values, separated by spaces.</p>',
-    _diff,
-    samples=[nq_text([0, 0, 0, 0, 0], [(1, 3, 2), (2, 5, 1), (4, 4, -3)])],
-    edge=[nq_text([4], [(1, 1, 6)]), nq_text([1, 2, 3], [(1, 3, 10 ** 9)] * 3),
-          nq_text([10 ** 9] * 3, [(1, 3, 10 ** 9), (2, 2, -10 ** 9)])],
-    rand=lambda: _diff_case(random.randint(1, 25), random.randint(1, 20), *random.choice([(-9, 9), (-10 ** 9, 10 ** 9)])),
-    n_rand=8,
-    large=lambda: _diff_case(BIG, BIG),
-    viz='rq-prefix-update')
-
-
 def _subk(s):
     t = list(map(int, s.split()))
     n, k = t[0], t[1]
