@@ -49,7 +49,9 @@ and `views.ll.cell` are the examples to copy. A view has:
 A chapter that needs a drawing the recorder does not have adds its own kind, as in `docs/gate/toc/BENCHMARK.md` §9.
 
 **Reuse before you write:** `grammar.ts` (FIRST, FOLLOW, LL(1), items, automata, conflicts, both parser runs), `draw.ts`
-(`parseTree`: always use it for a tree, a plain `m.tree` lays out two-child nodes as a search tree), and the figures of the
+(`parseTree`: always use it for a tree, a plain `m.tree` lays out two-child nodes as a search tree), `flowGraph` (`draw.ts`: basic blocks placed by their arrows, for chapters
+11 to 13), `blocks/program.ts` (reads three-address code; leaders, blocks and arrows), `m.listing` (code that is cut or
+rewritten line by line), and the figures of the
 TOC course, which work in any subject: automata and NFAs (`automata.md`, `constructions.md`), derivations, two trees,
 operator order (`grammars.md`), regular expressions (`regex-figures.md`), stacks (`pushdown.md`).
 

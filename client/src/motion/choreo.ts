@@ -18,6 +18,7 @@
 */
 import type { Block, Field, Frame, Tone } from './model.ts'
 import { FONT, refWidth, rowLift, textWidth, union, type FrameLayout, type Placed, type Rect, type Zone } from './layout.ts'
+import { flowPaths } from './flow.ts'
 import { easeEnter, easeExit, easeExpressive } from './bezier.ts'
 import { INK_BEATS, VALUE_FADE_MS, slideMs } from './grammar.ts'
 import { HEAD_LEN, orthoPath, pointAt, portsOf, routeOrtho, routeStraight, slice, toD, tracksOf, type Exit, type Path, type Pt, type Track } from './route.ts'
@@ -160,6 +161,9 @@ export function routeWires(f: Frame, wires: Wire[], rects: Record<string, Rect>,
     const room = gx - left
     srcs.forEach((s, k) => lanes.set(`${s}>${gx}`, left + (room * (k + 1)) / (srcs.length + 1)))
   }
+  // Flow graphs: every arrow keeps the way worked out for the whole run (flow.ts).
+  const flows = new Map<string, Path>()
+  for (const s of f.structures) if (s.kind === 'flow' && s.flow?.length) for (const [id, p] of flowPaths(Object.fromEntries((s.order ?? []).filter((x): x is string => !!x && !!rects[x]).map((x) => [x, rects[x]])), s.flow)) flows.set(id, p)
   // Arcs over a row stack upward so two never share a height.
   const arcs: { x0: number; x1: number; y: number }[] = []
   // Short, simple references first; long ones then find their way around them.
@@ -170,6 +174,12 @@ export function routeWires(f: Frame, wires: Wire[], rects: Record<string, Rect>,
     if (!ra || !rb) continue
     const ba = f.blocks[w.from]
     const bb = f.blocks[w.to]
+    const way = flows.get(w.id)
+    if (way) {
+      // Its words sit by the start, where the reader chooses between two arrows.
+      out.push({ ...w, path: way, labelAt: w.label ? pointAt(way.pts, Math.min(way.len / 2, 20)).p : undefined })
+      continue
+    }
     if (w.kind === 'ref') {
       const key = w.id.slice(w.from.length + 1)
       const cell = refCell(ba, ra, key)

@@ -1,0 +1,34 @@
+{
+ "kind": "compiler",
+ "view": "blocks/paths",
+ "title": "Count the paths",
+ "hint": "Add at every meeting point.",
+ "data": {
+  "tries": [
+   {
+    "name": "Two ifs",
+    "lines": [
+     "if a < b goto 4",
+     "x = 1",
+     "goto 5",
+     "x = 2",
+     "if c < d goto 8",
+     "y = 1",
+     "goto 9",
+     "y = 2",
+     "print y"
+    ]
+   },
+   {
+    "name": "If and else",
+    "lines": [
+     "if a < b goto 4",
+     "m = a",
+     "goto 5",
+     "m = b",
+     "print m"
+    ]
+   }
+  ]
+ }
+}
