@@ -1,0 +1,4 @@
+{
+  "title": "Inside an IP packet",
+  "summary": "The header field by field, fragmentation, and the helpers: ARP, DHCP, ICMP and NAT."
+}
