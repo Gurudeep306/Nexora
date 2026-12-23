@@ -20,7 +20,7 @@ int main() {
 }
 `,
   idioms: {
-    read: 'Name the error and catch it by reference: `catch (const std::invalid_argument&)`.',
+    read: '`std::stoi(text, &used)` also says how many letters it used. That should be all of them.',
     check: '`throw std::invalid_argument("…")` fails with a reason. `e.what()` has it.',
     save: 'The file closes itself at the brace where its variable ends.',
     find: 'Opening does not throw here. `if (!in)` asks whether it worked.',
@@ -64,7 +64,7 @@ int main() {
     modes: { code: '{ std::ofstream f("list.txt"); f << "{=a}\\n"; }\n{ std::ofstream f("list.txt"); f << "{=b}\\n"; }\n{ std::ofstream f("list.txt", std::ios::app); f << "{=c}\\n"; }\n\nstd::ifstream f("list.txt");\nstd::cout << f.rdbuf();' },
     trace: { code: 'std::vector<int> xs = {{=a}, {=b}, {=c}, {=d}};\nint best = xs[0];\nfor (int x : xs) {\n    if (x > best) best = x;\n    std::cout << best << " ";\n}' },
     menu: { top: 'const std::map<std::string, int> menu = {{"tea", 20}, {"milk", 30}};\n\nint total(const std::vector<std::string>& items) {\n    int result = 0;\n    for (const auto& item : items) result += menu.at(item);\n    return result;\n}', code: 'try {\n    std::cout << total({"tea", "{=x}", "milk"}) << "\\n";\n} catch (const std::out_of_range&) {\n    std::cout << "no bill\\n";\n}' },
-    largest: { code: 'std::vector<int> xs = {{=a}, {=b}, {=c}};\nint best = 0;\nfor (int x : xs) {\n    if (x > best) best = x;\n}\nstd::cout << best << "\\n";', line: 2, fix: 'int best = xs[0];', why: 'All numbers are below 0, so none is larger than the start. Begin with the first number.' },
+    warmer: { code: 'std::vector<int> xs = {{=a}, {=b}, {=c}, {=d}};\nint warmer = 0;\nfor (int i = 1; i < 4; i++) {\n    if (xs[i] > xs[0]) warmer++;\n}\nstd::cout << warmer << "\\n";', line: 4, fix: '    if (xs[i] > xs[i - 1]) warmer++;', why: 'Every day is compared with the first one. The day before it is at place `i - 1`.' },
     blank: { code: '{ std::ofstream f("list.txt"); f << "{=text}"; }\n\nstd::ifstream f("list.txt");\nstd::string line;\nint number = 0;\nwhile (std::getline(f, line)) {\n    number++;\n    if (line.empty()) continue;\n    std::cout << number << " ";\n}' },
     refuse: { top: 'int balance = {=b};\n\nvoid take(int n) {\n    if (n > balance) throw std::invalid_argument("refused");\n    balance -= n;\n}', code: 'try {\n    take(-5);\n} catch (const std::invalid_argument& e) {\n    std::cout << e.what() << " ";\n}\nstd::cout << balance << "\\n";', line: 4, fix: '    if (n <= 0 || n > balance) throw std::invalid_argument("refused");', why: '−5 is not more than the balance, so it gets through. Taking −5 away even adds 5.' },
     missing: { code: '{ std::ofstream f("best.txt"); f << 70; }\n\nint best = 5;\nstd::ifstream f("{=f}");\nif (f) f >> best;\nstd::cout << best << "\\n";' },

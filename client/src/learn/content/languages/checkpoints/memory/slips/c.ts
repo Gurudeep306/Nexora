@@ -14,6 +14,7 @@ const slips: PackSlips = {
   scans: {
     'at-once': swap(s.scans, ['p->status == WAITING ? ON_THE_WAY : DELIVERED', 'DELIVERED']),
     around: swap(s.scans, ['? ON_THE_WAY : DELIVERED', '? ON_THE_WAY : p->status == ON_THE_WAY ? DELIVERED : WAITING']),
+    copy: swap(s.scans, ['void scan(struct parcel *p) {\n    p->status = p->status', 'void scan(struct parcel p) {\n    p.status = p.status'], ['scan(&parcels', 'scan(parcels']),
   },
   tomorrow: {
     everyone: swap(s.tomorrow, ['        if (parcels[i].status == DELIVERED) continue;\n', '']),
