@@ -1353,7 +1353,7 @@ add('des-c-sliding-limiter', 'Rate limiter: a sliding log', T, 'rate-limiters', 
     samples=["2 10 5\nann 1\nann 2\nann 3\nbob 3\nann 11\n"],
     edge=["1 1 3\na 5\na 5\na 6\n", "3 100 1\nx 0\n"],
     rand=lambda: gen_limiter(random.randint(10, 60), 'abc'), n_rand=6,
-    large=lambda: gen_limiter(20000, [word(3, 6, 'abcdefgh') for _ in range(200)], 2, 5, 40), viz='des-sliding-limiter')
+    large=lambda: gen_limiter(20000, [word(3, 6, 'abcdefgh') for _ in range(200)], 2, 5, 40), viz='des-hit-counter')
 
 
 def sol_token_bucket(s):
@@ -1638,7 +1638,7 @@ add('des-c-leaderboard', 'A leaderboard', T, 'feeds-leaderboards', 1400, ['desig
     samples=["8\nadd 1 73\nadd 2 56\nadd 3 39\nadd 4 51\nadd 5 4\ntop 1\nreset 1\ntop 2\n"],
     edge=["1\ntop 3\n", "3\nadd 1 5\nreset 1\ntop 1\n"],
     rand=lambda: gen_leader(random.randint(10, 60)), n_rand=6,
-    large=lambda: gen_leader(20000, 3000), viz='des-leaderboard')
+    large=lambda: gen_leader(20000, 3000), viz='des-top-k')
 
 
 def sol_stock(s):
@@ -1794,4 +1794,4 @@ add('des-c-top-words', 'Trending words', T, 'feeds-leaderboards', 1600, ['design
     samples=["7\nadd the\nadd day\nadd is\nadd the\ntop 2\nadd is\ntop 3\n"],
     edge=["1\ntop 1\n", "2\nadd b\ntop 5\n"],
     rand=lambda: gen_top_words(random.randint(10, 60)), n_rand=6,
-    large=lambda: gen_top_words(20000, [word(2, 8, string.ascii_lowercase) for _ in range(2000)], 10), viz='des-top-words')
+    large=lambda: gen_top_words(20000, [word(2, 8, string.ascii_lowercase) for _ in range(2000)], 10), viz='des-top-k')
