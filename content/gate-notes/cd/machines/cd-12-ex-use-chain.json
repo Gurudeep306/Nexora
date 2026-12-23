@@ -1,0 +1,13 @@
+{
+ "kind": "compiler",
+ "view": "flow/sweep",
+ "title": "One dead line kills the next",
+ "data": {
+  "programs": [
+   {
+    "name": "g",
+    "lines": ["a = x * x", "b = a + 1", "c = b * 2", "d = x + 1", "live: d"]
+   }
+  ]
+ }
+}

@@ -1,0 +1,14 @@
+{
+ "kind": "compiler",
+ "view": "flow/four",
+ "title": "Two choices, four analyses",
+ "hint": "Turn the direction and the join, and watch the same graph again.",
+ "data": {
+  "graphs": [
+   {
+    "name": "g",
+    "lines": ["B1: x = a + b -> B2 B3", "B2: a = 1 -> B4", "B3: y = a + b -> B4", "B4: z = a + b"]
+   }
+  ]
+ }
+}

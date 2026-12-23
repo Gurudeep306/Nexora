@@ -1,0 +1,14 @@
+{
+ "kind": "compiler",
+ "view": "flow/rounds",
+ "title": "Why the start is full",
+ "data": {
+  "kind": "avail",
+  "graphs": [
+   {
+    "name": "g",
+    "lines": ["B1: t = a + b -> B2", "B2: x = t -> B2 B3", "B3: y = a + b"]
+   }
+  ]
+ }
+}

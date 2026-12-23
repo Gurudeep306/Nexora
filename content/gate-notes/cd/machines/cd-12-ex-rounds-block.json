@@ -1,0 +1,14 @@
+{
+ "kind": "compiler",
+ "view": "flow/rounds",
+ "title": "What one block does",
+ "data": {
+  "kind": "live",
+  "graphs": [
+   {
+    "name": "g",
+    "lines": ["B1: a = b + c; d = a * e; b = 2 -> B2", "B2: x = a + b"]
+   }
+  ]
+ }
+}

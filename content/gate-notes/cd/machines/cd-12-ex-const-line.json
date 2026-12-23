@@ -1,0 +1,13 @@
+{
+ "kind": "compiler",
+ "view": "flow/values",
+ "title": "Line by line",
+ "data": {
+  "graphs": [
+   {
+    "name": "g",
+    "lines": ["B1: n = 4; m = n * 2; k = m + u -> B2", "B2: p = m - n"]
+   }
+  ]
+ }
+}

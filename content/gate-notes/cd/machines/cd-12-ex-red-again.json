@@ -1,0 +1,14 @@
+{
+ "kind": "compiler",
+ "view": "flow/follow",
+ "title": "Killed, then computed again",
+ "data": {
+  "asks": ["a*b"],
+  "graphs": [
+   {
+    "name": "g",
+    "lines": ["B1: x = a * b -> B2 B3", "B2: a = 5; y = a * b -> B4", "B3: w = 2 -> B4", "B4: z = a * b"]
+   }
+  ]
+ }
+}

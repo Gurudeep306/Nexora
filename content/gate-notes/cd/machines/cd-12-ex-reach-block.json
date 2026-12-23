@@ -1,0 +1,14 @@
+{
+ "kind": "compiler",
+ "view": "flow/rounds",
+ "title": "Four writes in one block",
+ "data": {
+  "kind": "reach",
+  "graphs": [
+   {
+    "name": "g",
+    "lines": ["B1: a = 1; b = a; a = b + 1; a = a * 2 -> B2", "B2: print a"]
+   }
+  ]
+ }
+}

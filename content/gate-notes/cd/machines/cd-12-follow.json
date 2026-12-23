@@ -1,0 +1,15 @@
+{
+ "kind": "compiler",
+ "view": "flow/follow",
+ "title": "One expression at a time",
+ "hint": "Choose an expression and follow it through the blocks.",
+ "data": {
+  "asks": ["u*v", "u+w", "w-1"],
+  "graphs": [
+   {
+    "name": "g",
+    "lines": ["B1: p = u * v; q = u + w -> B2 B3", "B2: w = u * v; r = w - 1 -> B4", "B3: s = u * v; t = u + w -> B4", "B4: x = u * v; y = u + w; z = w - 1"]
+   }
+  ]
+ }
+}

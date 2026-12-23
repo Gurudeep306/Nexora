@@ -1,0 +1,13 @@
+{
+ "kind": "compiler",
+ "view": "registers/bars",
+ "title": "Who shares with whom?",
+ "data": {
+  "programs": [
+   {
+    "name": "g",
+    "lines": ["a = 1", "b = a + 1", "c = 3", "return b * c"]
+   }
+  ]
+ }
+}

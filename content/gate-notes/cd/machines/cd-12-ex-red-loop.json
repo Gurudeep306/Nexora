@@ -1,0 +1,14 @@
+{
+ "kind": "compiler",
+ "view": "flow/follow",
+ "title": "Before a loop and inside it",
+ "data": {
+  "asks": ["n*4", "i*4"],
+  "graphs": [
+   {
+    "name": "g",
+    "lines": ["B1: t = n * 4; i = 0 -> B2", "B2: x = n * 4; y = i * 4; i = i + 1 -> B2 B3", "B3: z = n * 4; w = i * 4"]
+   }
+  ]
+ }
+}

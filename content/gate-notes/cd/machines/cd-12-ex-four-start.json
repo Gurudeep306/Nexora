@@ -1,0 +1,14 @@
+{
+ "kind": "compiler",
+ "view": "flow/rounds",
+ "title": "Full or empty at the start?",
+ "data": {
+  "kind": "busy",
+  "graphs": [
+   {
+    "name": "g",
+    "lines": ["B1: x = 1 -> B2", "B2: x = x + 1 -> B2 B3", "B3: y = a * b"]
+   }
+  ]
+ }
+}

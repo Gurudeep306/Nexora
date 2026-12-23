@@ -1,0 +1,14 @@
+{
+ "kind": "compiler",
+ "view": "flow/two",
+ "title": "What S1 reads may be dead after it",
+ "data": {
+  "eq": "D",
+  "programs": [
+   {
+    "name": "g",
+    "lines": ["a = b", "c = a", "live: c"]
+   }
+  ]
+ }
+}

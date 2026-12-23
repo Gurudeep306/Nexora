@@ -1,0 +1,14 @@
+{
+ "kind": "compiler",
+ "view": "flow/rounds",
+ "title": "What one block leaves",
+ "data": {
+  "kind": "avail",
+  "graphs": [
+   {
+    "name": "g",
+    "lines": ["B1: p = q * r; q = p - s; r = q * r; t = p - s -> B2", "B2: u = p - s"]
+   }
+  ]
+ }
+}

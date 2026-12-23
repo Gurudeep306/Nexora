@@ -1,0 +1,14 @@
+{
+ "kind": "compiler",
+ "view": "flow/walk",
+ "title": "Read before it has a value",
+ "data": {
+  "asks": ["x before B1"],
+  "graphs": [
+   {
+    "name": "g",
+    "lines": ["B1: a = 1 -> B2 B3", "B2: x = a -> B3", "B3: print x"]
+   }
+  ]
+ }
+}

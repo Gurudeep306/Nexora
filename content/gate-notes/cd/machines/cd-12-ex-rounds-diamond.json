@@ -1,0 +1,14 @@
+{
+ "kind": "compiler",
+ "view": "flow/rounds",
+ "title": "Two branches meet",
+ "data": {
+  "kind": "live",
+  "graphs": [
+   {
+    "name": "g",
+    "lines": ["B1: a = 1; b = 2 -> B2 B3", "B2: c = a -> B4", "B3: c = b; b = 3 -> B4", "B4: d = b + c"]
+   }
+  ]
+ }
+}
