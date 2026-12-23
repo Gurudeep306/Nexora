@@ -37,7 +37,7 @@ export const self: Algorithm = {
       for (const [o, v] of [['a', x], ['b', y]] as const) {
         S.clear()
         S.push('add', { amount: v }).ref('this', o).role('this', 'active')
-        t.step(`call-${o}`, `${o}.add(${v}): the call gets the amount and, hidden, the address of ${o}. Its name is \`this\`.`)
+        t.step(`call-${o}`, `${o}.add(${v}): the call gets the amount and, hidden, the address of ${o}. Its name is this.`)
         if (o === 'a') t.ask({ q: 'Now `balance += amount`. Whose balance grows?', answer: 'Only a’s', wrong: ['Both', 'Only b’s'], why: 'Inside add, balance means this->balance.' })
         S.clear()
         bal[o] += v

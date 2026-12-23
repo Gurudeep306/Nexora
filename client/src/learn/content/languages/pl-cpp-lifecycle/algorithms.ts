@@ -60,7 +60,7 @@ export const copy: Algorithm = {
   id: 'pl-cpp-lif-copy',
   title: 'A copy is a second object',
   blurb: 'b = a copies the items too. After that, the two have nothing in common.',
-  legend: { active: 'copied now', write: 'changed' },
+  legend: { active: 'copied now', write: 'changed', done: 'copied' },
   inputs: [{ name: 'a', label: 'a', type: 'array', default: '10 20 30', maxLen: 4 }],
   random: () => ({ a: rarr(rint(2, 4), 1, 99).join(' ') }),
   code: {},
@@ -99,7 +99,7 @@ export const move: Algorithm = {
   id: 'pl-cpp-lif-move',
   title: 'Moving takes over what the other one had',
   blurb: 'b takes the address, and a lets go. The items themselves never move.',
-  legend: { active: 'takes over', compare: 'gives it up' },
+  legend: { active: 'takes over', compare: 'gives it up', done: 'copied' },
   inputs: [{ name: 'a', label: 'a', type: 'array', default: '10 20 30 40', maxLen: 5 }],
   random: () => ({ a: rarr(rint(3, 5), 1, 99).join(' ') }),
   code: {},
@@ -114,7 +114,7 @@ export const move: Algorithm = {
       M.role = 'done'
       t.step('start', `a owns a block with ${n} items.`)
       S.role('a', 'compare')
-      t.step('allow', '`std::move(a)` moves nothing yet. It only says: you may take what a has.')
+      t.step('allow', 'std::move(a) moves nothing yet. It only says: you may take what a has.')
       S.clear().ref('b', 'h').role('b', 'active')
       t.step('take', 'b takes the address of the block. That is one pointer, however many items there are.')
       t.ask({ q: 'What does a point to now?', answer: 'Nothing', wrong: ['b’s items', 'A copy'], why: 'Two owners would both free the block at the end. So a lets go.' })
@@ -133,7 +133,7 @@ export const pass: Algorithm = {
   id: 'pl-cpp-lif-pass',
   title: 'In by copy, in by reference, out for free',
   blurb: 'How an argument is written decides how many items are copied.',
-  legend: { active: 'on its way', dim: 'copied' },
+  legend: { active: 'on its way', done: 'copied' },
   inputs: [{ name: 'a', label: 'v', type: 'array', default: '5 8 2', maxLen: 4 }],
   random: () => ({ a: rarr(rint(2, 4), 1, 99).join(' ') }),
   code: {},

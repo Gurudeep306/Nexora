@@ -102,7 +102,7 @@ export const slice: Algorithm = {
   id: 'pl-cpp-inh-slice',
   title: 'What does not fit is cut off',
   blurb: 'An Animal has room for a name and an age. Copy a Dog into it, and the rest stays behind.',
-  legend: { active: 'copied now', removed: 'no room for it' },
+  legend: { active: 'copied now', removed: 'no room for it', compare: 'the same part' },
   inputs: [{ name: 'k', label: 'tricks', type: 'number', default: '5', min: 0, max: 99 }],
   random: () => ({ k: String(rint(1, 20)) }),
   code: {},

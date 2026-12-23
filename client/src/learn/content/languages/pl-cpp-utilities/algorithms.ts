@@ -148,7 +148,7 @@ export const maybe: Algorithm = {
       })
       A.clear()
       S.gives(full ? a[hit] : 'nothing')
-      t.step(full ? 'some' : 'none', full ? 'The value is put into the box and handed back.' : 'The loop is over. `std::nullopt` makes an empty box.')
+      t.step(full ? 'some' : 'none', full ? 'The value is put into the box and handed back.' : 'The loop is over. std::nullopt makes an empty box.')
       S.pop()
       S.object('box', 'optional<int>', { 'has value': full, value: full ? a[hit] : '—' }).ref('r', 'box')
       S.put('box', 0, full, 'active')
@@ -156,7 +156,7 @@ export const maybe: Algorithm = {
       S.clear()
       if (full) S.put('box', 1, a[hit], 'active')
       t.print(full ? String(a[hit]) : 'none')
-      t.step(full ? 'use' : 'empty', full ? `Now \`*r\` is safe, and gives ${a[hit]}.` : 'So main prints none, and never opens the box.')
+      t.step(full ? 'use' : 'empty', full ? `Now *r is safe, and gives ${a[hit]}.` : 'So main prints none, and never opens the box.')
     })
   },
 }
@@ -182,7 +182,7 @@ export const lazy: Algorithm = {
       const O = t.array('out', [], { label: 'the loop has seen', capacity: n, index: false })
       const M = t.meter('m', 'items fetched', [{ label: 'all', value: a.length }])
       M.role = 'done'
-      t.step('build', 'The pipe is ready: even ones, squared. Nothing has been worked out yet.')
+      t.step('build', 'The pipe: even ones, squared. Nothing has run yet.')
       const even = a.map((x, i) => (x % 2 === 0 ? i : -1)).filter((i) => i >= 0)
       // The loop breaks right after the n-th result.
       const need = even.length >= n ? even[n - 1] + 1 : a.length

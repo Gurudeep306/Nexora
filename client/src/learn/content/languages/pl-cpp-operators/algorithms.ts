@@ -34,7 +34,7 @@ export const plus: Algorithm = {
       S.object('a', 'a', m(x)).object('b', 'b', m(y)).far('b')
       t.step('start', 'Two amounts of money, each in rupees and paise.')
       S.push('operator+').ref('l', 'a').ref('r', 'b').role('l', 'active')
-      t.step('call', '`a + b` becomes `operator+(a, b)`. The left side is the first argument.')
+      t.step('call', 'a + b becomes operator+(a, b). The left side is the first argument.')
       const p = (x % 100) + (y % 100)
       S.clear().put('a', 'ps', x % 100, 'compare').put('b', 'ps', y % 100, 'compare')
       S.set('sum', p).role('sum', 'write')
@@ -72,7 +72,7 @@ export const chain: Algorithm = {
       const O = t.array('o', [''], { label: 'the screen', index: false })
       t.step('start', 'Two << in one line. They run from left to right.')
       E.role(0, 'compare').role(2, 'compare').role(1, 'active')
-      t.step('first', 'First `cout << p`. p is a Point, so your operator<< is called.')
+      t.step('first', 'First cout << p. p is a Point, so your operator<< is called.')
       E.clear()
       O.set(0, `(${x}, ${y})`)
       O.role(0, 'active')
@@ -82,9 +82,9 @@ export const chain: Algorithm = {
       E.remove(2)
       E.remove(1)
       E.role(0, 'active')
-      t.step('back', '`return out;` puts the stream in the place of the whole first part.')
+      t.step('back', 'return out; puts the stream in the place of the whole first part.')
       E.clear().role(0, 'compare').role(2, 'compare').role(1, 'active')
-      t.step('second', 'Now it reads `cout << "!"`, and that one is in the library.')
+      t.step('second', 'Now it reads cout << "!", and that one is in the library.')
       E.clear()
       E.remove(2)
       E.remove(1)
@@ -102,7 +102,7 @@ export const three: Algorithm = {
   id: 'pl-cpp-ope-three',
   title: 'One comparison answers six',
   blurb: '<=> says less, equal or greater. All the others can be read off from that.',
-  legend: { compare: 'compared', active: 'the answer', done: 'true' },
+  legend: { compare: 'compared', active: 'the answer', done: 'true', dim: 'false' },
   inputs: [
     { name: 'a', label: 'a: major minor', type: 'array', default: '2 9', maxLen: 2 },
     { name: 'b', label: 'b: major minor', type: 'array', default: '2 10', maxLen: 2 },
@@ -182,7 +182,7 @@ export const grid: Algorithm = {
       D.set(r * W + c, 7)
       G.set(r, c, 7)
       D.role(r * W + c, 'active')
-      t.step('write', 'Because it is a reference, `= 7` writes into the grid itself.')
+      t.step('write', 'Because it is a reference, = 7 writes into the grid itself.')
       D.clear()
       t.print('7')
       t.step('after', 'The user of the class writes g(row, col) and never sees the formula.')

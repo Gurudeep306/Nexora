@@ -85,7 +85,7 @@ export const count: Algorithm = {
   id: 'pl-cpp-map-count',
   title: 'Counting with one line',
   blurb: 'freq[w] hands you the number stored for w. If there is none, it makes one first, with 0 in it.',
-  legend: { active: 'changed now', window: 'made just now' },
+  legend: { active: 'changed now', window: 'made just now', dim: 'counted' },
   inputs: [{ name: 's', label: 'Words', type: 'string', default: 'tea milk tea egg tea' }],
   random: () => ({ s: Array.from({ length: 5 }, () => ['tea', 'milk', 'egg', 'rice'][rint(0, 3)]).join(' ') }),
   code: {},

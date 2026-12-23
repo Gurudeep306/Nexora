@@ -216,13 +216,13 @@ export const compact: Algorithm = {
       const A = t.array('v', a, { label: 'v', index: false })
       let to = 0
       A.ptr('to', 0)
-      t.step('start', 'Get rid of the odd numbers. `to` marks where the next one we keep will go.')
+      t.step('start', 'Get rid of the odd numbers. The pointer to marks where the next one we keep will go.')
       a.forEach((x, i) => {
         A.clear().ptr('to', to).ptr('from', i)
         for (let k = 0; k < to; k++) A.role(k, 'done')
         A.role(i, 'active')
         if (odd(x)) {
-          t.step('look', `${x} is odd. Skip it; \`to\` waits.`)
+          t.step('look', `${x} is odd. Skip it. The pointer to stays.`)
           return
         }
         t.step('look', `${x} is even. Keep it.`)
@@ -237,7 +237,7 @@ export const compact: Algorithm = {
       for (let k = 0; k < to; k++) A.role(k, 'done')
       t.ask({ q: 'remove_if has finished. What is v.size() now?', answer: String(a.length), wrong: [String(to), '0'], why: 'An algorithm sees only iterators. It cannot make the vector shorter.' })
       for (let k = to; k < a.length; k++) A.role(k, 'dim')
-      t.step('returned', `The vector still has ${a.length} items. From \`first\` on, there are only leftovers.`)
+      t.step('returned', `The vector still has ${a.length} items. From first on, there are only leftovers.`)
       for (let k = a.length - 1; k >= to; k--) A.remove(k)
       A.clear().ptr('first', null)
       t.step('erase', `erase is a member of the vector, so it can cut them off. ${to} are left.`)

@@ -204,7 +204,7 @@ export const keep: Algorithm = {
   id: 'pl-cpp-ada-keep',
   title: 'The best three of a long line',
   blurb: 'Keep only three marks. To know who has to leave, the smallest must be on top.',
-  legend: { active: 'just came in', removed: 'has to leave' },
+  legend: { active: 'just came in', removed: 'has to leave', dim: 'already seen' },
   inputs: [
     { name: 'a', label: 'Marks', type: 'array', default: '55 40 70 60 35 90', maxLen: 7 },
     { name: 'k', label: 'Keep', type: 'number', default: '3', min: 1, max: 4 },

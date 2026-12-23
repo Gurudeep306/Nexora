@@ -111,7 +111,7 @@ export const fill: Algorithm = {
     return trace((t) => {
       const S = t.calls('s')
       S.object('b', 'table of Shape', { area: 'empty', name: 'Shape::name' }).put('b', 'area', 'empty', 'removed')
-      t.step('base', 'Shape promises an area, but has none itself: `= 0`. Its slot is empty, so there can be no plain Shape.')
+      t.step('base', 'Shape promises an area, but has none itself: = 0. Its slot is empty, so there can be no plain Shape.')
       S.clear()
       S.object('d', 'table of Square', { area: 'empty', name: 'Shape::name' })
       t.step('copy', 'The table of Square starts out just like the one of Shape.')
