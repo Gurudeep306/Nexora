@@ -182,7 +182,8 @@ export const geoLineMeet: Algorithm = {
 den ← cross(B − A, D − C)                       // @den
 if den = 0: the lines are parallel (or the same line)   // @parallel
 num ← cross(C − A, D − C)                       // @num
-t ← num / den;  X ← A + t·(B − A)              // @meet`,
+t ← num / den;  X ← A + t·(B − A)              // @meet
+u ← cross(C − A, B − A) / den;  X is on both segments when 0 ≤ t ≤ 1 and 0 ≤ u ≤ 1   // @both`,
     cpp: `
 long long cr(long long ax, long long ay, long long bx, long long by) { return ax * by - ay * bx; }
 // false when the lines are parallel
@@ -192,6 +193,7 @@ bool meet(Pt A, Pt B, Pt C, Pt D, double& x, double& y) {
     long long num = cr(C.x - A.x, C.y - A.y, D.x - C.x, D.y - C.y);   // @num
     double t = (double)num / den;
     x = A.x + t * (B.x - A.x); y = A.y + t * (B.y - A.y);             // @meet
+    // on both segments when 0 <= t <= 1 and 0 <= u <= 1, u = cross(C - A, B - A) / den   @both
     return true;
 }`,
     java: `
@@ -202,6 +204,7 @@ static double[] meet(Pt A, Pt B, Pt C, Pt D) {
     if (den == 0) return null;                                         // @parallel
     long num = cr(C.x - A.x, C.y - A.y, D.x - C.x, D.y - C.y);        // @num
     double t = (double) num / den;
+    // on both segments when 0 <= t <= 1 and 0 <= u <= 1, u = cross(C - A, B - A) / den   @both
     return new double[] { A.x + t * (B.x - A.x), A.y + t * (B.y - A.y) };   // @meet
 }`,
     python: `
@@ -214,6 +217,7 @@ def meet(A, B, C, D):                       # None when the lines are parallel
         return None                                                # @parallel
     num = cr(C[0] - A[0], C[1] - A[1], D[0] - C[0], D[1] - C[1])   # @num
     t = num / den
+    # on both segments when 0 <= t <= 1 and 0 <= u <= 1, u = cross(C - A, B - A) / den   @both
     return (A[0] + t * (B[0] - A[0]), A[1] + t * (B[1] - A[1]))    # @meet`,
     js: `
 const cr = (ax, ay, bx, by) => ax * by - ay * bx;
@@ -222,6 +226,7 @@ function meet(A, B, C, D) {                     // null when the lines are paral
   if (den === 0) return null;                                       // @parallel
   const num = cr(C.x - A.x, C.y - A.y, D.x - C.x, D.y - C.y);     // @num
   const t = num / den;
+  // on both segments when 0 <= t <= 1 and 0 <= u <= 1, u = cross(C - A, B - A) / den   @both
   return { x: A.x + t * (B.x - A.x), y: A.y + t * (B.y - A.y) };   // @meet
 }`,
     c: `
@@ -233,6 +238,7 @@ int meet(Pt A, Pt B, Pt C, Pt D, double *x, double *y) {
     long long num = cr(C.x - A.x, C.y - A.y, D.x - C.x, D.y - C.y);   // @num
     double t = (double)num / den;
     *x = A.x + t * (B.x - A.x); *y = A.y + t * (B.y - A.y);           // @meet
+    // on both segments when 0 <= t <= 1 and 0 <= u <= 1, u = cross(C - A, B - A) / den   @both
     return 1;
 }`,
   },
@@ -267,6 +273,12 @@ int meet(Pt A, Pt B, Pt C, Pt D, double *x, double *y) {
       else if (Math.abs(x) <= 16 && Math.abs(y) <= 16) G.addNode({ id: 'X', x: x * 22, y: -y * 22, note: `(${dec(x)}, ${dec(y)})` }).role('X', 'found')
       const where = tv >= 0 && tv <= 1 ? 'between A and B' : tv < 0 ? 'behind A' : 'beyond B'
       t.step('meet', `X = A + t·(B − A) = (${A.x} + ${frac(num, den)}·${paren(bx)}, ${A.y} + ${frac(num, den)}·${paren(by)}) = (${dec(x)}, ${dec(y)}). t = ${frac(num, den)} puts X ${where}${twin ? `: X is ${twin.name} itself` : Math.abs(x) > 16 || Math.abs(y) > 16 ? ', far off the picture' : ''}.`, { x: Number(x.toFixed(2)), y: Number(y.toFixed(2)) })
+      const un = cx * by - cy * bx
+      const uv = un / den
+      const onAB = tv >= 0 && tv <= 1
+      const onCD = uv >= 0 && uv <= 1
+      if (twin || Math.abs(x) <= 16 && Math.abs(y) <= 16) G.role(twin ? twin.name : 'X', onAB && onCD ? 'found' : 'removed')
+      t.step('both', `u = cross(C − A, B − A) / den = ${frac(un, den)}, so X is ${onCD ? 'between C and D' : uv < 0 ? 'behind C' : 'beyond D'}. ${onAB && onCD ? 'With 0 ≤ t ≤ 1 and 0 ≤ u ≤ 1, the segments AB and CD meet at X too.' : 'The lines meet at X, but the segments AB and CD do not: X is off ' + (onAB ? 'CD' : onCD ? 'AB' : 'both') + '.'}`, { t: Number(tv.toFixed(2)), u: Number(uv.toFixed(2)) })
     }),
 }
 
