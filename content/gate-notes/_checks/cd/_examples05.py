@@ -172,6 +172,13 @@ def from_a_given_set():
     assert g.goto(g.closure(items(g, "A -> n . = E")), "=") == items(g, "A -> n = . E", "E -> . E + n", "E -> . n")
 
 
+@proves("ex-valid")
+def valid_items():
+    """The set of the stack E + T has two items, and E → T • is not one of them."""
+    g = Grammar(*EXP)
+    assert path(g, w("E + T")) == items(g, "E -> E + T .", "T -> T . * n")
+
+
 @proves("ex-front", "ex-same-symbol", "ex-list-end", "ex-one-rule")
 def pairs():
     """Yes, no, yes, yes; and T is always beside a dot before T."""
@@ -210,7 +217,7 @@ def seven_sets():
 def printed_sets():
     """The verdict on each printed set."""
     assert kinds(printed("S -> ( S ) ."), "()a") == set()
-    assert kinds(printed("E' -> E .", "E -> E . + T"), "+n") == {"SR"}  # read as an ordinary rule …
+    assert kinds(printed("S -> E .", "E -> E . + T"), "+n") == {"SR"}  # read as an ordinary rule …
     assert kinds(printed("S' -> E .", "E -> E . + T"), "+n") == set()  # … and as the added rule, which only accepts
     assert kinds(printed("S -> A . B", "S -> A . C", "B -> . b", "C -> . c"), "bc") == set()
     assert kinds(printed("A -> a .", "S -> a . B"), "ab") == set() and kinds(printed("A -> a .", "S -> a . B", "B -> . b"), "ab") == {"SR"}

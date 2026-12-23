@@ -127,6 +127,8 @@ export function place(n: number, edges: { from: number; to: number }[]): Pt[] {
       for (let k = 0; k < n; k++) if (k !== e.from && k !== e.to && far(at[k], a, b) < 0.42) c += 30
       // The room over a state with a loop belongs to the loop.
       for (const k of loops) if (k !== e.from && k !== e.to && far([at[k][0], at[k][1] - 0.5], a, b) < 0.2) c += 8
+      // An arrow that meets such a state steeply from above would have to bend around its loop.
+      for (const [p, q] of [[a, b], [b, a]]) if (loops.has(p === a ? e.from : e.to) && p[1] - q[1] >= Math.abs(p[0] - q[0]) && p[1] > q[1]) c += 7
       for (let j = i + 1; j < links.length; j++) if (cross(a, b, at[links[j].from], at[links[j].to])) c += 12
     })
     return c
@@ -135,6 +137,17 @@ export function place(n: number, edges: { from: number; to: number }[]): Pt[] {
   const spots: Pt[] = Array.from({ length: Math.ceil((n + 2) / cols) * cols }, (_, i) => [i % cols, Math.floor(i / cols)])
   const dag = layeredLayout([...Array(n).keys()].map(String), links.map((e) => [String(e.from), String(e.to)]), true)
   const starts = [[...Array(n).keys()], [...Array(n).keys()].sort((a, b) => dag[a][1] - dag[b][1] || dag[a][0] - dag[b][0])]
+  // Only swaps follow, so a few more starting orders keep it from stopping at a poor picture. State 0 stays first.
+  let seed = 7
+  for (let k = 0; k < 16; k++) {
+    const order = [...Array(n).keys()]
+    for (let i = n - 1; i > 1; i--) {
+      seed = (seed * 48271) % 2147483647
+      const j = 1 + (seed % i)
+      ;[order[i], order[j]] = [order[j], order[i]]
+    }
+    starts.push(order)
+  }
   let best: { at: Pt[]; c: number } = { at: [], c: Infinity }
   for (const order of starts) {
     // slot[i]: the state in spot i, or an empty spot. State 0 keeps the first spot.

@@ -179,6 +179,25 @@ After the second `[` the same three items come out.
 :::
 ::::
 
+::::example{#ex-valid view="row" level="gate" title="Valid items for a stack" adds="valid items of a viable prefix are one item set" depth="quick"}
+`E → E + T | T`, `T → T * n | n`. Which items are valid for the viable prefix `E + T`?
+
+:::step{why="The items valid for a stack are the set that the automaton reaches with it."}
+From I₀ take the gotos on E, on + and on T.
+:::
+
+:::step{why="After E + the closure of E → E + • T brings T → • T * n."}
+On T both items move: `E → E + T •` and `T → T • * n`.
+:::
+
+:::answer
+These **2** items. `E → T •` is not valid here, although the stack ends with T.
+:::
+
+:::machine{#fig-x-valid spec="cd-05-ex-valid" depth="quick"}
+:::
+::::
+
 :::pyq{id="cse-2024-2-cs-55" view="row" title="GOTO on S" tests="trick-start-again" depth="quick"}
 :::
 :::pyq{id="cse-2022-cs-19" view="row" title="Goto on + from a given set" tests="trick-count-rules" depth="quick"}

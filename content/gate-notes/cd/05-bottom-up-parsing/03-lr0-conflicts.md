@@ -102,7 +102,7 @@ No conflict.
 ::::
 
 ::::example{#ex-accept view="row" level="medium" title="Accept is not a reduction" adds="the item of S′ acts on $ only" depth="quick"}
-A set holds `E' → E •` and `E → E • + T`. Is there a conflict?
+The added rule is `S' → E`. A set holds `S' → E •` and `E → E • + T`. Is there a conflict?
 
 :::step{why="The first item belongs to the added rule."}
 It accepts, and only on `$`.
@@ -113,7 +113,7 @@ It shifts on `+`.
 :::
 
 :::answer
-No. The two cells are different. With `S → E •` in place of `E' → E •` it would be a shift-reduce conflict.
+No. The two cells are different. With an ordinary `S → E •` in its place it would be a shift-reduce conflict.
 :::
 
 :::machine{#fig-x-accept spec="cd-05-ex-accept" depth="quick"}
