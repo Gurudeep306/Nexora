@@ -47,7 +47,9 @@ export const call: Algorithm = {
       }
       const sum = one('a', a) + one('b', b)
       S.clear().forget('square(a)').forget('square(b)').set('y', sum).role('y', 'active')
-      t.ask({ q: 'Both calls are done. What is y?', answer: String(sum), wrong: [String((a + b) ** 2), String(a * a), String(b * b), String(a + b)] })
+      // The square of the sum, the sum, one square alone: real mix-ups. Numbers next to the answer only when those are all the same as it.
+      const mixed = [(a + b) ** 2, a + b, a * a].filter((v) => v !== sum)
+      t.ask({ q: 'Both calls are done. What is y?', answer: String(sum), wrong: (mixed.length ? mixed : [sum + 1, sum + 2]).map(String) })
       t.step('add', `Two plain numbers are left to add. y is ${sum}.`)
       S.clear()
       t.print(String(sum))
