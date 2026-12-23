@@ -1,0 +1,15 @@
+{
+  "kind": "discrete",
+  "view": "posets/test",
+  "title": "Three tests, one witness",
+  "hint": "aa is the loop (a, a), and ab is the pair (a, b).",
+  "data": {
+    "tries": [
+      "aa bb cc ab bc ac",
+      "aa bb ab bc",
+      "aa bb cc ab bc",
+      "aa bb cc ab ba",
+      "aa bb cc dd ab ac bd cd ad"
+    ]
+  }
+}

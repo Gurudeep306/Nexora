@@ -1,0 +1,11 @@
+{
+  "kind": "discrete",
+  "view": "posets/divisors",
+  "title": "6 and 8",
+  "data": {
+    "tries": [
+      "6",
+      "8"
+    ]
+  }
+}

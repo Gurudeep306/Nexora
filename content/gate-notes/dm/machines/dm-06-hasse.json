@@ -4,5 +4,11 @@
   "title": "From every pair to the Hasse diagram",
   "hint": "An edge goes when a path through another number already tells it.",
   "rest": "last",
-  "data": { "tries": ["1 2 3 6", "1 2 3 4 6 12", "2 3 4 6 9 12"] }
+  "data": {
+    "tries": [
+      "1 2 3 6",
+      "1 2 3 4 6 12",
+      "2 4 5 10 12 20 25"
+    ]
+  }
 }

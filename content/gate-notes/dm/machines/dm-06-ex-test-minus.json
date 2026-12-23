@@ -1,0 +1,23 @@
+{
+  "kind": "discrete",
+  "view": "posets/test",
+  "title": "Two numbers that divide each other",
+  "data": {
+    "named": [
+      [
+        "−2, −1, 1, 2",
+        "mm nn pp qq nm nq np pn pm pq mq qm"
+      ],
+      [
+        "Only 1 and 2",
+        "pp qq pq"
+      ]
+    ],
+    "labels": {
+      "m": "−2",
+      "n": "−1",
+      "p": "1",
+      "q": "2"
+    }
+  }
+}

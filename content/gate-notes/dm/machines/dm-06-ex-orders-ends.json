@@ -1,0 +1,11 @@
+{
+  "kind": "discrete",
+  "view": "posets/ways",
+  "title": "The ends are fixed, the middle is free",
+  "data": {
+    "tries": [
+      "sa sb sc at bt ct",
+      "sa ab sc bt ct"
+    ]
+  }
+}

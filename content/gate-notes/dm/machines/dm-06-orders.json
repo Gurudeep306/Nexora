@@ -1,0 +1,13 @@
+{
+  "kind": "discrete",
+  "view": "posets/orders",
+  "title": "Every path down the tree is one total order",
+  "rest": "last",
+  "data": {
+    "tries": [
+      "ab ac cd",
+      "ac bc cd",
+      "ac bc bd"
+    ]
+  }
+}

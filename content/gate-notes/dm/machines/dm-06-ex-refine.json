@@ -1,0 +1,14 @@
+{
+  "kind": "discrete",
+  "view": "posets/hasse",
+  "title": "Finer partitions stand lower",
+  "hint": "ab|c is the partition with the blocks {a, b} and {c}.",
+  "rest": "last",
+  "data": {
+    "kind": "refine",
+    "tries": [
+      "a|b|c ab|c ac|b a|bc abc",
+      "a|b|c|d ab|c|d ab|cd abc|d abcd"
+    ]
+  }
+}

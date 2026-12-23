@@ -1,0 +1,13 @@
+{
+  "kind": "discrete",
+  "view": "posets/ends",
+  "title": "Minimal is a matter of edges, least of everything",
+  "data": {
+    "kind": "divides",
+    "tries": [
+      "2 3 4 6 12 18",
+      "1 2 3 4 6 12",
+      "2 3 6"
+    ]
+  }
+}

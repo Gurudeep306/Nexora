@@ -1,0 +1,11 @@
+{
+  "kind": "discrete",
+  "view": "posets/pairs",
+  "title": "Before and after adding c < d",
+  "data": {
+    "tries": [
+      "0<a<c<1 0<b<d<1 a<d b<c",
+      "0<a<c<d<1 0<b<c"
+    ]
+  }
+}

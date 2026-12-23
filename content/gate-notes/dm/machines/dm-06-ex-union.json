@@ -1,0 +1,25 @@
+{
+  "kind": "discrete",
+  "view": "posets/test",
+  "title": "Each is an order; the two together are not",
+  "data": {
+    "named": [
+      [
+        "R",
+        "aa bb cc ab ac"
+      ],
+      [
+        "S",
+        "aa bb cc ba bc"
+      ],
+      [
+        "R ∪ S",
+        "aa bb cc ab ac ba bc"
+      ],
+      [
+        "R ∩ S",
+        "aa bb cc"
+      ]
+    ]
+  }
+}

@@ -1,0 +1,11 @@
+{
+  "kind": "discrete",
+  "view": "posets/sizes",
+  "title": "5040 divided by 63",
+  "data": {
+    "tries": [
+      "ra rb ac ad be bf",
+      "ab ac cd"
+    ]
+  }
+}

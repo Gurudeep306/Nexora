@@ -1,0 +1,12 @@
+{
+  "kind": "discrete",
+  "view": "posets/cut",
+  "title": "Sets of one size form a level",
+  "hint": "ab stands for {a, b}.",
+  "data": {
+    "kind": "subset",
+    "tries": [
+      "∅ a b c ab ac bc abc"
+    ]
+  }
+}

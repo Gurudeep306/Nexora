@@ -1,0 +1,10 @@
+{
+  "kind": "discrete",
+  "view": "posets/pick",
+  "title": "Find the pair that fails",
+  "data": {
+    "want": "nojoin",
+    "order": "0<a<c<e<1 0<b<c b<d<e a<d",
+    "clue": "Look for a crossed square."
+  }
+}

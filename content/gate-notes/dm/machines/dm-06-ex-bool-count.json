@@ -1,0 +1,11 @@
+{
+  "kind": "discrete",
+  "view": "posets/divisors",
+  "title": "24 and 30: the same number of divisors",
+  "data": {
+    "tries": [
+      "24",
+      "30"
+    ]
+  }
+}

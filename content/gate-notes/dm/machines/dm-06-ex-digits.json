@@ -1,0 +1,13 @@
+{
+  "kind": "discrete",
+  "view": "posets/places",
+  "title": "Digit by digit, from the last place",
+  "data": {
+    "by": "all",
+    "tries": [
+      "145 265",
+      "145 1000",
+      "2413 1999"
+    ]
+  }
+}

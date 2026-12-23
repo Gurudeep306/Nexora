@@ -1,0 +1,14 @@
+{
+  "kind": "discrete",
+  "view": "posets/hasse",
+  "title": "Subsets of a set with 2 and 3 members",
+  "hint": "ab stands for {a, b}.",
+  "rest": "last",
+  "data": {
+    "kind": "subset",
+    "tries": [
+      "∅ a b ab",
+      "∅ a b c ab ac bc abc"
+    ]
+  }
+}

@@ -1,0 +1,16 @@
+{
+  "kind": "discrete",
+  "view": "posets/bounds",
+  "title": "Three elements at once",
+  "data": {
+    "kind": "divides",
+    "tries": [
+      "1 2 3 4 6 9 12 18 36"
+    ],
+    "sets": [
+      "4 6 9",
+      "4 6",
+      "9 12"
+    ]
+  }
+}

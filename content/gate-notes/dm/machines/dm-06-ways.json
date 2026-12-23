@@ -1,0 +1,13 @@
+{
+  "kind": "discrete",
+  "view": "posets/ways",
+  "title": "Count without listing",
+  "hint": "A number counts the ways to get there.",
+  "data": {
+    "tries": [
+      "ac bc bd",
+      "ab cd",
+      "sa sb sc at bt ct"
+    ]
+  }
+}

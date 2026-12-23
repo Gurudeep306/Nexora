@@ -1,0 +1,17 @@
+{
+  "kind": "discrete",
+  "view": "posets/path",
+  "title": "From a and b everything above is reached",
+  "data": {
+    "kind": "pairs",
+    "tries": [
+      "ac bc cd ce"
+    ],
+    "pairs": [
+      "a d",
+      "b e",
+      "d e",
+      "a b"
+    ]
+  }
+}

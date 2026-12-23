@@ -1,0 +1,15 @@
+{
+  "kind": "discrete",
+  "view": "posets/flow",
+  "title": "One true element, one false element",
+  "hint": "T flows to everything above, F to everything below.",
+  "data": {
+    "order": "ac bc bd ce de",
+    "tries": [
+      "a=T b=F",
+      "b=T",
+      "c=F d=T",
+      "e=F"
+    ]
+  }
+}

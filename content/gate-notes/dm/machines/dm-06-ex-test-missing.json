@@ -1,0 +1,17 @@
+{
+  "kind": "discrete",
+  "view": "posets/test",
+  "title": "One shortcut is missing",
+  "data": {
+    "named": [
+      [
+        "As given",
+        "11 22 33 12 23"
+      ],
+      [
+        "With (1, 3)",
+        "11 22 33 12 23 13"
+      ]
+    ]
+  }
+}

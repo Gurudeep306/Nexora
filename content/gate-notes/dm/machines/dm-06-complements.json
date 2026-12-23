@@ -1,0 +1,13 @@
+{
+  "kind": "discrete",
+  "view": "posets/pick",
+  "title": "Find all complements",
+  "data": {
+    "want": "complements",
+    "order": "0<a<c<1 0<b<c 0<d<e<1 0<f<1",
+    "of": [
+      "a"
+    ],
+    "clue": "Drop what compares with a. Then ask for the join and the meet."
+  }
+}

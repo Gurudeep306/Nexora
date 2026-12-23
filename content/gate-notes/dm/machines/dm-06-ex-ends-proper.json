@@ -1,0 +1,13 @@
+{
+  "kind": "discrete",
+  "view": "posets/ends",
+  "title": "Subsets without ∅ and without the whole set",
+  "hint": "ab stands for {a, b}.",
+  "data": {
+    "kind": "subset",
+    "tries": [
+      "a b c ab ac bc",
+      "∅ a b c ab ac bc abc"
+    ]
+  }
+}

@@ -1,0 +1,10 @@
+{
+  "kind": "discrete",
+  "view": "posets/pick",
+  "title": "Find the five",
+  "data": {
+    "want": "five",
+    "order": "0<a<b<e<1 0<c<e 0<d<1",
+    "clue": "Pick an element with two partners that have the same meet and the same join."
+  }
+}

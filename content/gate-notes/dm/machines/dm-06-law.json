@@ -1,0 +1,55 @@
+{
+  "kind": "discrete",
+  "view": "posets/law",
+  "title": "Try a law on a small lattice",
+  "hint": "The small letters show where x, y and z stand.",
+  "data": {
+    "laws": [
+      "x ∨ (x ∧ y) = x",
+      "x ∧ (y ∨ z) = (x ∧ y) ∨ z",
+      "(x ∨ y) ∨ z = x ∨ (y ∨ z)"
+    ],
+    "lattices": [
+      {
+        "name": "The pentagon",
+        "order": "0<a<b<1 0<c<1",
+        "at": {
+          "0": [
+            0,
+            0
+          ],
+          "a": [
+            -0.6,
+            -0.7
+          ],
+          "b": [
+            -0.6,
+            -1.5
+          ],
+          "c": [
+            0.6,
+            -1.1
+          ],
+          "1": [
+            0,
+            -2.2
+          ]
+        }
+      },
+      {
+        "name": "The diamond",
+        "order": "0<a<1 0<b<1 0<c<1"
+      },
+      {
+        "name": "Subsets of three",
+        "kind": "subset",
+        "order": "∅ a b c ab ac bc abc"
+      },
+      {
+        "name": "Divisors of 12",
+        "kind": "divides",
+        "order": "1 2 3 4 6 12"
+      }
+    ]
+  }
+}

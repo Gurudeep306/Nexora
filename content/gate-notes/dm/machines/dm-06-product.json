@@ -1,0 +1,13 @@
+{
+  "kind": "discrete",
+  "view": "posets/product",
+  "title": "Compare in both parts, or the first part first",
+  "hint": "12 stands for the pair (1, 2).",
+  "data": {
+    "tries": [
+      "11",
+      "02",
+      "00"
+    ]
+  }
+}

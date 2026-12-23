@@ -1,0 +1,42 @@
+{
+  "kind": "discrete",
+  "view": "posets/law",
+  "title": "The pentagon fails for two choices",
+  "data": {
+    "laws": [
+      "x ∧ (y ∨ z) = (x ∧ y) ∨ (x ∧ z)"
+    ],
+    "lattices": [
+      {
+        "name": "The pentagon",
+        "order": "0<a<b<1 0<c<1",
+        "at": {
+          "0": [
+            0,
+            0
+          ],
+          "a": [
+            -0.6,
+            -0.7
+          ],
+          "b": [
+            -0.6,
+            -1.5
+          ],
+          "c": [
+            0.6,
+            -1.1
+          ],
+          "1": [
+            0,
+            -2.2
+          ]
+        }
+      },
+      {
+        "name": "The diamond",
+        "order": "0<a<1 0<b<1 0<c<1"
+      }
+    ]
+  }
+}

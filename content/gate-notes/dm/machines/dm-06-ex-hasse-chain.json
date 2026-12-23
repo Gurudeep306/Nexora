@@ -1,0 +1,12 @@
+{
+  "kind": "discrete",
+  "view": "posets/hasse",
+  "title": "Powers of two stand in one line",
+  "rest": "last",
+  "data": {
+    "tries": [
+      "1 2 4 8",
+      "1 2 4 8 16"
+    ]
+  }
+}

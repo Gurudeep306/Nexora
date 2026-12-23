@@ -1,0 +1,11 @@
+{
+  "kind": "discrete",
+  "view": "posets/pick",
+  "title": "Find a largest antichain",
+  "data": {
+    "want": "antichain",
+    "kind": "divides",
+    "order": "1 2 3 4 6 8 9 12",
+    "clue": "Try numbers of one level first, then see if a mixed choice is larger."
+  }
+}

@@ -1,0 +1,17 @@
+{
+  "kind": "discrete",
+  "view": "posets/partners",
+  "title": "Divisors of 12",
+  "data": {
+    "kind": "divides",
+    "tries": [
+      "1 2 3 4 6 12"
+    ],
+    "of": [
+      "4",
+      "2",
+      "3",
+      "6"
+    ]
+  }
+}

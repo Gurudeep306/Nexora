@@ -1,0 +1,16 @@
+{
+  "kind": "discrete",
+  "view": "posets/bounds",
+  "title": "Two lowest bounds, so no join",
+  "data": {
+    "kind": "divides",
+    "tries": [
+      "1 2 3 12 18 36"
+    ],
+    "sets": [
+      "2 3",
+      "12 18",
+      "2 12"
+    ]
+  }
+}

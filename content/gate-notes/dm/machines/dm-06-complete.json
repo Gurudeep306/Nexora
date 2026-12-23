@@ -1,0 +1,14 @@
+{
+  "kind": "discrete",
+  "view": "posets/complete",
+  "title": "A new set only when a pair asks",
+  "hint": "ab stands for {a, b}.",
+  "data": {
+    "kind": "subset",
+    "tries": [
+      "a b abc",
+      "ab bc abd abcd",
+      "a b"
+    ]
+  }
+}

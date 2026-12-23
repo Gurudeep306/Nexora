@@ -1,0 +1,12 @@
+{
+  "kind": "discrete",
+  "view": "posets/complete",
+  "title": "A top, a bottom and a middle",
+  "data": {
+    "kind": "divides",
+    "tries": [
+      "2 3 12 18",
+      "4 6"
+    ]
+  }
+}

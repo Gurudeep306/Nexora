@@ -1,0 +1,12 @@
+{
+  "kind": "discrete",
+  "view": "posets/complete",
+  "title": "∅ is not enough here",
+  "hint": "123 stands for {1, 2, 3}.",
+  "data": {
+    "kind": "subset",
+    "tries": [
+      "1 2 123 124 1234"
+    ]
+  }
+}

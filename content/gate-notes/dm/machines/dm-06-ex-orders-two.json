@@ -1,0 +1,11 @@
+{
+  "kind": "discrete",
+  "view": "posets/orders",
+  "title": "Two chains, six ways to shuffle them",
+  "rest": "last",
+  "data": {
+    "tries": [
+      "ab cd"
+    ]
+  }
+}

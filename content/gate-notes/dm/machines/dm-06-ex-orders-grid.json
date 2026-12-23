@@ -1,0 +1,11 @@
+{
+  "kind": "discrete",
+  "view": "posets/ways",
+  "title": "Five ways from 1 to 12",
+  "hint": "a, b, c, d, e, f stand for 1, 2, 3, 4, 6, 12.",
+  "data": {
+    "tries": [
+      "ab ac bd be ce df ef"
+    ]
+  }
+}

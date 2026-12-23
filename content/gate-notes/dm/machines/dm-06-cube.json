@@ -1,0 +1,7 @@
+{
+  "kind": "discrete",
+  "view": "posets/cube",
+  "title": "One lattice, three names",
+  "hint": "The dots stay; only the names change.",
+  "data": {}
+}

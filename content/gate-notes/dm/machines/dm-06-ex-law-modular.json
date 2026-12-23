@@ -1,0 +1,44 @@
+{
+  "kind": "discrete",
+  "view": "posets/law",
+  "title": "x ∧ z stands for an element below z",
+  "hint": "Writing x ∧ z for x makes sure that it is below z.",
+  "data": {
+    "laws": [
+      "(x ∧ z) ∨ (y ∧ z) = ((x ∧ z) ∨ y) ∧ z"
+    ],
+    "lattices": [
+      {
+        "name": "The pentagon",
+        "order": "0<a<b<1 0<c<1",
+        "at": {
+          "0": [
+            0,
+            0
+          ],
+          "a": [
+            -0.6,
+            -0.7
+          ],
+          "b": [
+            -0.6,
+            -1.5
+          ],
+          "c": [
+            0.6,
+            -1.1
+          ],
+          "1": [
+            0,
+            -2.2
+          ]
+        }
+      },
+      {
+        "name": "The diamond",
+        "order": "0<a<1 0<b<1 0<c<1"
+      }
+    ],
+    "pick": "a c b"
+  }
+}

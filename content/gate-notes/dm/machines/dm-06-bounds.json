@@ -1,0 +1,17 @@
+{
+  "kind": "discrete",
+  "view": "posets/bounds",
+  "title": "Light the bounds, then take the closest",
+  "data": {
+    "kind": "divides",
+    "tries": [
+      "1 2 3 4 6 9 12 18 36"
+    ],
+    "sets": [
+      "4 6",
+      "2 9",
+      "4 12",
+      "12 18"
+    ]
+  }
+}

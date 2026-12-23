@@ -1,0 +1,13 @@
+{
+  "kind": "discrete",
+  "view": "posets/collapse",
+  "title": "Towns that reach each other become one class",
+  "hint": "An arrow is a one-way road.",
+  "data": {
+    "tries": [
+      "ab ba bc cd dc be",
+      "ab bc ca cd",
+      "ab bc ac"
+    ]
+  }
+}

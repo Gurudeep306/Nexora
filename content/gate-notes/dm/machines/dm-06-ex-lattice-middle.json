@@ -1,0 +1,10 @@
+{
+  "kind": "discrete",
+  "view": "posets/pairs",
+  "title": "The middle element is the missing join",
+  "data": {
+    "tries": [
+      "0<a<x<c<1 0<b<x<d<1"
+    ]
+  }
+}

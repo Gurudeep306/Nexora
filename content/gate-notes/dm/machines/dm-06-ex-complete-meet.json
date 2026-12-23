@@ -1,0 +1,12 @@
+{
+  "kind": "discrete",
+  "view": "posets/complete",
+  "title": "One set under both",
+  "data": {
+    "kind": "subset",
+    "tries": [
+      "ab bc abc",
+      "∅ ab bc abc"
+    ]
+  }
+}

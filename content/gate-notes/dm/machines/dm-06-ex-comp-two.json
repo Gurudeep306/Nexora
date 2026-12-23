@@ -1,0 +1,37 @@
+{
+  "kind": "discrete",
+  "view": "posets/partners",
+  "title": "Two complements, one above the other",
+  "data": {
+    "tries": [
+      "0<a<b<1 0<c<1"
+    ],
+    "at": {
+      "0": [
+        0,
+        0
+      ],
+      "a": [
+        -0.6,
+        -0.7
+      ],
+      "b": [
+        -0.6,
+        -1.5
+      ],
+      "c": [
+        0.6,
+        -1.1
+      ],
+      "1": [
+        0,
+        -2.2
+      ]
+    },
+    "of": [
+      "c",
+      "a",
+      "b"
+    ]
+  }
+}

@@ -1,0 +1,16 @@
+{
+  "kind": "discrete",
+  "view": "posets/bounds",
+  "title": "In the divisors of 30",
+  "data": {
+    "kind": "divides",
+    "tries": [
+      "1 2 3 5 6 10 15 30"
+    ],
+    "sets": [
+      "6 10",
+      "5 30",
+      "2 15"
+    ]
+  }
+}

@@ -1,0 +1,933 @@
+[
+ {
+  "id": "nx-dm-06-01-q01",
+  "type": "MSQ",
+  "marks": 2,
+  "text": "Which of these relations are partial orders on the given set?",
+  "options": [
+   {
+    "l": "A",
+    "t": "$a \\le b$ when $b - a$ is a multiple of 3 and $b \\ge a$, on the integers"
+   },
+   {
+    "l": "B",
+    "t": "$A \\preceq B$ when $\\lvert A\\rvert \\le \\lvert B\\rvert$, on the subsets of $\\{1, 2, 3\\}$"
+   },
+   {
+    "l": "C",
+    "t": "$u \\preceq w$ when $u$ is a prefix of $w$, on the strings over $\\{0, 1\\}$"
+   },
+   {
+    "l": "D",
+    "t": "$a \\preceq b$ when $a = b$, on the integers"
+   }
+  ],
+  "answer": [
+   "A",
+   "C",
+   "D"
+  ],
+  "solution": [
+   "A: the difference 0 is allowed, both ways gives $a = b$, and two multiples of 3 add up to one.",
+   "B: $\\{1\\}$ and $\\{2\\}$ have the same size, so each is below the other. Not antisymmetric.",
+   "C: a string is a prefix of itself; two prefixes of each other are equal; a prefix of a prefix is a prefix.",
+   "D: equality has all loops and no other pair, so nothing can go wrong."
+  ],
+  "concept": "Comparing by a size gives two-way pairs as soon as two elements have the same size.",
+  "common_wrong": [
+   {
+    "answer": "B",
+    "why": "Two different sets of the same size stand below each other."
+   },
+   {
+    "answer": "A;C",
+    "why": "Equality is a partial order too: the one in which nothing else can be compared."
+   }
+  ],
+  "blocks": [
+   "fig-test",
+   "trick-loops-first"
+  ],
+  "source": "nexora"
+ },
+ {
+  "id": "nx-dm-06-01-q02",
+  "type": "NAT",
+  "marks": 2,
+  "text": "How many partial orders on the set $\\{a, b, c\\}$ contain the pair $(a, b)$?",
+  "answer": 6,
+  "solution": [
+   "Besides $(a, b)$ and the loops, c may be unrelated: 1 order.",
+   "c may be related to one of the two only. $(a, c)$ gives one below two, and $(c, b)$ gives one above two: 2 orders. $(b, c)$ or $(c, a)$ alone would force a shortcut.",
+   "c may join a chain: $a<b<c$, $a<c<b$ or $c<a<b$: 3 orders.",
+   "$1 + 2 + 3 =$ **6**."
+  ],
+  "concept": "Place the last element in every possible way, and keep the shortcuts in mind.",
+  "common_wrong": [
+   {
+    "answer": "3",
+    "why": "Only the chains were counted."
+   },
+   {
+    "answer": "19",
+    "why": "That is the number of all partial orders on three elements."
+   }
+  ],
+  "blocks": [
+   "ex-test-count"
+  ],
+  "source": "nexora"
+ },
+ {
+  "id": "nx-dm-06-01-q03",
+  "type": "NAT",
+  "marks": 2,
+  "text": "The Hasse diagram of all positive divisors of 60 under “divides” has how many edges?",
+  "answer": 20,
+  "solution": [
+   "$60 = 2^2 \\cdot 3 \\cdot 5$. An edge multiplies by one prime.",
+   "By 2: the exponent of 2 goes from 0 to 1 or from 1 to 2, with $2 \\cdot 2$ choices for the rest: 8.",
+   "By 3: $3 \\cdot 2 = 6$ choices for the rest. By 5: 6 again.",
+   "$8 + 6 + 6 =$ **20**."
+  ],
+  "concept": "Count the edges prime by prime.",
+  "common_wrong": [
+   {
+    "answer": "12",
+    "why": "That is the number of divisors, not of edges."
+   },
+   {
+    "answer": "42",
+    "why": "These are all pairs of different divisors, shortcuts included."
+   }
+  ],
+  "blocks": [
+   "trick-prime-step"
+  ],
+  "source": "nexora"
+ },
+ {
+  "id": "nx-dm-06-01-q04",
+  "type": "MSQ",
+  "marks": 2,
+  "text": "In the Hasse diagram of a finite poset there is **no** edge between $x$ and $y$, where $x \\ne y$. Which statements are possible?",
+  "options": [
+   {
+    "l": "A",
+    "t": "$x$ and $y$ cannot be compared."
+   },
+   {
+    "l": "B",
+    "t": "$x \\le y$, and some $z$ stands between them."
+   },
+   {
+    "l": "C",
+    "t": "$x \\le y$, and nothing stands between them."
+   },
+   {
+    "l": "D",
+    "t": "$y \\le x$."
+   }
+  ],
+  "answer": [
+   "A",
+   "B",
+   "D"
+  ],
+  "solution": [
+   "Without an edge the two may be unrelated: A is possible.",
+   "The edge is also missing when a path tells the pair. That covers B, and D in the other direction.",
+   "If $x \\le y$ and nothing is between, the edge must be drawn. So C is impossible."
+  ],
+  "concept": "A missing edge does not mean that two elements cannot be compared. A missing rising path does.",
+  "common_wrong": [
+   {
+    "answer": "A",
+    "why": "A longer rising path may still join them."
+   },
+   {
+    "answer": "C",
+    "why": "This is exactly the case in which the edge is drawn."
+   }
+  ],
+  "blocks": [
+   "fig-hasse",
+   "fig-path"
+  ],
+  "source": "nexora"
+ },
+ {
+  "id": "nx-dm-06-01-q05",
+  "type": "NAT",
+  "marks": 2,
+  "text": "On pairs of integers let $(x, y) \\le (u, v)$ when $x \\le u$ and $y \\le v$. How many pairs $p$ satisfy $(1, 2) \\le p \\le (4, 6)$?",
+  "answer": 20,
+  "solution": [
+   "The first part runs from 1 to 4: 4 values.",
+   "The second part runs from 2 to 6: 5 values.",
+   "They are chosen freely: $4 \\cdot 5 =$ **20**."
+  ],
+  "concept": "In a product order the elements between two others form a rectangle.",
+  "common_wrong": [
+   {
+    "answer": "12",
+    "why": "The two ends of each range were not counted together: $3 \\cdot 4$."
+   },
+   {
+    "answer": "8",
+    "why": "These are the elements of one chain from $(1, 2)$ to $(4, 6)$, not all elements between."
+   }
+  ],
+  "blocks": [
+   "fig-product",
+   "ex-digits"
+  ],
+  "source": "nexora"
+ },
+ {
+  "id": "nx-dm-06-01-q06",
+  "type": "MCQ",
+  "marks": 1,
+  "text": "For functions $f, g$ from $\\{1, 2, 3\\}$ to the integers let $f \\preceq g$ when $f(x) \\le g(x)$ for **at least two** values of $x$. Which property fails?",
+  "options": [
+   {
+    "l": "A",
+    "t": "Reflexivity only"
+   },
+   {
+    "l": "B",
+    "t": "Antisymmetry only"
+   },
+   {
+    "l": "C",
+    "t": "Transitivity only"
+   },
+   {
+    "l": "D",
+    "t": "Antisymmetry and transitivity"
+   }
+  ],
+  "answer": "D",
+  "solution": [
+   "$f(x) \\le f(x)$ at all three places: reflexive.",
+   "$f = (0, 0, 0)$ and $g = (0, 0, 1)$: $f \\preceq g$ at three places and $g \\preceq f$ at two. They differ, so antisymmetry fails.",
+   "$(1, 2, 3) \\preceq (2, 3, 1) \\preceq (3, 1, 2)$, but $(1, 2, 3) \\preceq (3, 1, 2)$ holds at one place only. Transitivity fails."
+  ],
+  "concept": "“At every place” gives an order. “At most places” does not.",
+  "common_wrong": [
+   {
+    "answer": "B",
+    "why": "A circle of votes breaks transitivity as well."
+   },
+   {
+    "answer": "C",
+    "why": "Two functions may also agree in two places and differ in the third."
+   }
+  ],
+  "blocks": [
+   "fig-product",
+   "trick-one-bad-place"
+  ],
+  "source": "nexora"
+ },
+ {
+  "id": "nx-dm-06-02-q01",
+  "type": "MSQ",
+  "marks": 2,
+  "text": "Which statements are true for **every** finite non-empty poset?",
+  "options": [
+   {
+    "l": "A",
+    "t": "It has at least one minimal element."
+   },
+   {
+    "l": "B",
+    "t": "It has a least element."
+   },
+   {
+    "l": "C",
+    "t": "If it has exactly one maximal element, that element is the greatest."
+   },
+   {
+    "l": "D",
+    "t": "An element can be minimal and maximal at once."
+   }
+  ],
+  "answer": [
+   "A",
+   "C"
+  ],
+  "solution": [
+   "A: start anywhere and go down. In a finite poset this ends, at a minimal element.",
+   "B: $\\{2, 3\\}$ under “divides” has no least element.",
+   "C: go up from any element x. The walk ends at a maximal element, and there is only one. So x is below it.",
+   "D: this happens in some posets, such as $\\{2, 3\\}$, but not in a chain of two."
+  ],
+  "concept": "In a finite poset every walk up or down ends at an extreme element.",
+  "common_wrong": [
+   {
+    "answer": "B",
+    "why": "Two minimal elements leave no least one."
+   },
+   {
+    "answer": "D",
+    "why": "It is possible in some posets, not in every one."
+   }
+  ],
+  "blocks": [
+   "trick-one-minimal",
+   "fig-ends"
+  ],
+  "source": "nexora"
+ },
+ {
+  "id": "nx-dm-06-02-q02",
+  "type": "MCQ",
+  "marks": 2,
+  "text": "In a poset the relations are $a \\le c$, $b \\le c$, $b \\le d$, $c \\le e$, $d \\le e$, and those that follow. A predicate $P$ satisfies $P(x) \\Rightarrow P(y)$ whenever $x \\le y$. It is known that $P(c)$ is false and $P(d)$ is true. Which value is **not** determined?",
+  "options": [
+   {
+    "l": "A",
+    "t": "$P(a)$"
+   },
+   {
+    "l": "B",
+    "t": "$P(b)$"
+   },
+   {
+    "l": "C",
+    "t": "$P(e)$"
+   },
+   {
+    "l": "D",
+    "t": "None: all are determined"
+   }
+  ],
+  "answer": "D",
+  "solution": [
+   "c is false, and falsehood flows down: a and b are false.",
+   "d is true, and truth flows up: e is true.",
+   "So every value is fixed. b is below d, but truth does not flow down, so there is no clash."
+  ],
+  "concept": "False goes down, true goes up; fill in before you look at the options.",
+  "common_wrong": [
+   {
+    "answer": "B",
+    "why": "b is also below c, and c is false. That settles it."
+   },
+   {
+    "answer": "A",
+    "why": "a is below c, so a true a would make c true."
+   }
+  ],
+  "blocks": [
+   "fig-flow",
+   "trick-flow"
+  ],
+  "source": "nexora"
+ },
+ {
+  "id": "nx-dm-06-02-q03",
+  "type": "NAT",
+  "marks": 1,
+  "text": "What is the number of elements in a longest chain of the set of all positive divisors of 360 under “divides”?",
+  "answer": 7,
+  "solution": [
+   "$360 = 2^3 \\cdot 3^2 \\cdot 5$: that is $3 + 2 + 1 = 6$ prime factors.",
+   "Each step of a longest chain multiplies by one prime, from 1 up to 360.",
+   "6 steps join **7** elements."
+  ],
+  "concept": "One element more than prime factors, counted with repeats.",
+  "common_wrong": [
+   {
+    "answer": "6",
+    "why": "These are the steps, not the elements."
+   },
+   {
+    "answer": "24",
+    "why": "This is the number of all divisors."
+   }
+  ],
+  "blocks": [
+   "trick-chain-primes"
+  ],
+  "source": "nexora"
+ },
+ {
+  "id": "nx-dm-06-02-q04",
+  "type": "MCQ",
+  "marks": 2,
+  "text": "Eight courses have prerequisites. The longest line of courses, each needed for the next, has 3 courses. Any number of courses can be taken in one term. What is the least number of terms, and what is certain about some term of such a plan?",
+  "options": [
+   {
+    "l": "A",
+    "t": "3 terms, and some term has at least 3 courses"
+   },
+   {
+    "l": "B",
+    "t": "3 terms, and every term has at least 2 courses"
+   },
+   {
+    "l": "C",
+    "t": "8 terms, one course each"
+   },
+   {
+    "l": "D",
+    "t": "4 terms, and some term has at least 2 courses"
+   }
+  ],
+  "answer": "A",
+  "solution": [
+   "The longest chain has 3 courses, so 3 antichains hold all courses: 3 terms are enough, and fewer are not.",
+   "8 courses in 3 terms: $8 = 3 + 3 + 2$, so some term has at least 3.",
+   "Nothing is said about every term: $1 + 6 + 1$ is possible too."
+  ],
+  "concept": "Longest chain = fewest antichains; then share out by counting.",
+  "common_wrong": [
+   {
+    "answer": "B",
+    "why": "A term may hold a single course, for example the first one."
+   },
+   {
+    "answer": "D",
+    "why": "The longest chain sets the number of terms, and that is 3."
+   }
+  ],
+  "blocks": [
+   "fig-cut",
+   "ex-chain-pigeon"
+  ],
+  "source": "nexora"
+ },
+ {
+  "id": "nx-dm-06-02-q05",
+  "type": "NAT",
+  "marks": 2,
+  "text": "On $\\{1, 2, 3, 4, 5\\}$ a partial order has, besides the loops, only $(1, 2)$, $(2, 3)$, $(1, 3)$ and $(4, 5)$. How many total orders contain it?",
+  "answer": 10,
+  "solution": [
+   "There are two separate pieces: the chain 1, 2, 3 and the chain 4, 5.",
+   "Choose the places of 4 and 5 among five: $\\binom{5}{2} = 10$.",
+   "Inside each chain the order is fixed. So **10**."
+  ],
+  "concept": "Separate chains are shuffled together.",
+  "common_wrong": [
+   {
+    "answer": "12",
+    "why": "The two chains were treated as blocks that also change inside: $2 \\cdot 3!$."
+   },
+   {
+    "answer": "60",
+    "why": "Only one of the two chains was used: $5!/2$."
+   }
+  ],
+  "blocks": [
+   "trick-pieces",
+   "ex-orders-two"
+  ],
+  "source": "nexora"
+ },
+ {
+  "id": "nx-dm-06-02-q06",
+  "type": "NAT",
+  "marks": 2,
+  "text": "Task p must come before q and r. Tasks q and r must both come before s. Task t must come after p. In how many orders can the five tasks be done?",
+  "answer": 8,
+  "solution": [
+   "p is needed by all others, so it is first.",
+   "Of the rest, q and r come before s in 2 ways: q r s or r q s.",
+   "t is free: 4 places in a row of three. $2 \\cdot 4 =$ **8**."
+  ],
+  "concept": "Fix what is forced, then insert the free elements one by one.",
+  "common_wrong": [
+   {
+    "answer": "10",
+    "why": "t was put before p as well, where it is not allowed."
+   },
+   {
+    "answer": "2",
+    "why": "t was forgotten."
+   }
+  ],
+  "blocks": [
+   "fig-ways",
+   "fig-orders"
+  ],
+  "source": "nexora"
+ },
+ {
+  "id": "nx-dm-06-03-q01",
+  "type": "NAT",
+  "marks": 2,
+  "text": "In the poset $\\{1, 2, 3, 4, 9, 36, 72\\}$ under “divides”, what is the least upper bound of 2 and 3?",
+  "answer": 36,
+  "solution": [
+   "Numbers of the set that both 2 and 3 divide: 36 and 72.",
+   "36 divides 72, so 36 is the lowest.",
+   "The least upper bound is **36**. The lcm 6 is not in the set."
+  ],
+  "concept": "Bounds are taken from the set in the question, nowhere else.",
+  "common_wrong": [
+   {
+    "answer": "6",
+    "why": "6 is not an element of this poset."
+   },
+   {
+    "answer": "72",
+    "why": "72 is an upper bound, but 36 is below it."
+   }
+  ],
+  "blocks": [
+   "trick-lcm",
+   "ex-bounds"
+  ],
+  "source": "nexora"
+ },
+ {
+  "id": "nx-dm-06-03-q02",
+  "type": "MSQ",
+  "marks": 2,
+  "text": "Which of these sets are lattices under “divides”?",
+  "options": [
+   {
+    "l": "A",
+    "t": "$\\{1, 2, 3, 6, 12\\}$"
+   },
+   {
+    "l": "B",
+    "t": "$\\{1, 2, 3, 4, 6\\}$"
+   },
+   {
+    "l": "C",
+    "t": "$\\{1, 2, 3, 12, 18, 36\\}$"
+   },
+   {
+    "l": "D",
+    "t": "$\\{2, 6, 12, 24\\}$"
+   }
+  ],
+  "answer": [
+   "A",
+   "D"
+  ],
+  "solution": [
+   "A: only 2 and 3 need a test. Join 6, meet 1.",
+   "B: 4 and 6 have no upper bound in the set.",
+   "C: 2 and 3 have the lowest upper bounds 12 and 18, which cannot be compared. No join.",
+   "D: each divides the next, so it is a total order."
+  ],
+  "concept": "First look for one top and one bottom, then for a crossed square.",
+  "common_wrong": [
+   {
+    "answer": "C",
+    "why": "It has a top and a bottom, but the crossed square of 2, 3, 12, 18 is inside."
+   },
+   {
+    "answer": "B",
+    "why": "4 and 6 are both maximal, so there is no top."
+   }
+  ],
+  "blocks": [
+   "fig-pairs",
+   "trick-crossed"
+  ],
+  "source": "nexora"
+ },
+ {
+  "id": "nx-dm-06-03-q03",
+  "type": "MSQ",
+  "marks": 2,
+  "text": "Which statements hold for **every** finite lattice with at least two elements?",
+  "options": [
+   {
+    "l": "A",
+    "t": "It has a greatest element."
+   },
+   {
+    "l": "B",
+    "t": "It has an element that is neither above nor below some other element."
+   },
+   {
+    "l": "C",
+    "t": "Every non-empty subset has a least upper bound."
+   },
+   {
+    "l": "D",
+    "t": "Every subset, with the same order, is a lattice."
+   }
+  ],
+  "answer": [
+   "A",
+   "C"
+  ],
+  "solution": [
+   "Join all elements one after another: the result is above all of them. So A holds.",
+   "The same with the elements of any subset gives C.",
+   "A total order has no two elements that cannot be compared, so B fails.",
+   "Take $\\{2, 3\\}$ inside the divisors of 6: no join there. D fails."
+  ],
+  "concept": "In a finite lattice joins of pairs build the join of any subset.",
+  "common_wrong": [
+   {
+    "answer": "B",
+    "why": "A line is a lattice too."
+   },
+   {
+    "answer": "D",
+    "why": "A subset can lose the join it needs."
+   }
+  ],
+  "blocks": [
+   "trick-top-meets",
+   "ex-lattice-sub"
+  ],
+  "source": "nexora"
+ },
+ {
+  "id": "nx-dm-06-03-q04",
+  "type": "NAT",
+  "marks": 2,
+  "text": "$S = \\{\\{1\\}, \\{2\\}, \\{3\\}, \\{1, 2, 3\\}\\}$ is ordered by $\\subseteq$. What is the least number of sets that must be added to make $S$ a lattice?",
+  "answer": 1,
+  "solution": [
+   "$\\{1, 2, 3\\}$ is the top, so test the meets.",
+   "Any two of $\\{1\\}, \\{2\\}, \\{3\\}$ have no common lower bound. One bottom, ∅, serves all three pairs.",
+   "Now each pair has the join $\\{1, 2, 3\\}$ and the meet ∅. **1** set is enough."
+  ],
+  "concept": "Joins may be larger than unions, so unions need not be added.",
+  "common_wrong": [
+   {
+    "answer": "4",
+    "why": "The three unions were added as well. They are not needed for a lattice."
+   },
+   {
+    "answer": "3",
+    "why": "The unions were added, but the bottom was forgotten."
+   }
+  ],
+  "blocks": [
+   "fig-complete",
+   "trap-union"
+  ],
+  "source": "nexora"
+ },
+ {
+  "id": "nx-dm-06-03-q05",
+  "type": "MSQ",
+  "marks": 2,
+  "text": "Which of these hold for all elements of **every** lattice?",
+  "options": [
+   {
+    "l": "A",
+    "t": "$x \\vee (x \\wedge y) = x$"
+   },
+   {
+    "l": "B",
+    "t": "$x \\wedge (y \\vee z) = (x \\wedge y) \\vee (x \\wedge z)$"
+   },
+   {
+    "l": "C",
+    "t": "If $x \\le y$ then $x \\wedge z \\le y \\wedge z$"
+   },
+   {
+    "l": "D",
+    "t": "$x \\vee (y \\wedge z) \\le (x \\vee y) \\wedge (x \\vee z)$"
+   }
+  ],
+  "answer": [
+   "A",
+   "C",
+   "D"
+  ],
+  "solution": [
+   "A: $x \\wedge y$ is below x, so joining it changes nothing.",
+   "B fails in the diamond: $a \\wedge (b \\vee c) = a$, but the other side is 0.",
+   "C: $x \\wedge z$ is below x, so below y, and below z. So it is below $y \\wedge z$.",
+   "D: x and $y \\wedge z$ are both below each of $x \\vee y$ and $x \\vee z$."
+  ],
+  "concept": "One half of the distributive law is free; the other half is a special property.",
+  "common_wrong": [
+   {
+    "answer": "B",
+    "why": "This is the distributive law, and the pentagon and the diamond break it."
+   }
+  ],
+  "blocks": [
+   "fig-law",
+   "ex-law-half"
+  ],
+  "source": "nexora"
+ },
+ {
+  "id": "nx-dm-06-03-q06",
+  "type": "MCQ",
+  "marks": 1,
+  "text": "In a lattice two elements satisfy $x \\vee y = x \\wedge y$. What follows?",
+  "options": [
+   {
+    "l": "A",
+    "t": "$x = y$"
+   },
+   {
+    "l": "B",
+    "t": "$x$ and $y$ are complements"
+   },
+   {
+    "l": "C",
+    "t": "$x$ or $y$ is the top"
+   },
+   {
+    "l": "D",
+    "t": "Nothing: it can happen for any two elements"
+   }
+  ],
+  "answer": "A",
+  "solution": [
+   "$x \\wedge y \\le x \\le x \\vee y$ always holds.",
+   "If the two ends are equal, x is squeezed between them and equals both.",
+   "The same is true for y, so $x = y$."
+  ],
+  "concept": "Meet and join close in on the elements between them.",
+  "common_wrong": [
+   {
+    "answer": "B",
+    "why": "Complements have the join at the top and the meet at the bottom, which are different."
+   },
+   {
+    "answer": "C",
+    "why": "Any element with itself has this property."
+   }
+  ],
+  "blocks": [
+   "ex-law"
+  ],
+  "source": "nexora"
+ },
+ {
+  "id": "nx-dm-06-04-q01",
+  "type": "MSQ",
+  "marks": 2,
+  "text": "Which of these lattices are distributive? The order is “divides” in A, B and C.",
+  "options": [
+   {
+    "l": "A",
+    "t": "All divisors of 100"
+   },
+   {
+    "l": "B",
+    "t": "$\\{1, 2, 3, 5, 30\\}$"
+   },
+   {
+    "l": "C",
+    "t": "$\\{1, 2, 4, 5, 20\\}$"
+   },
+   {
+    "l": "D",
+    "t": "The integers with $\\le$"
+   }
+  ],
+  "answer": [
+   "A",
+   "D"
+  ],
+  "solution": [
+   "A: all divisors, with lcm and gcd. Distributive.",
+   "B: 2, 3 and 5 stand side by side between 1 and 30: the diamond.",
+   "C: 5 has the partners 2 and 4, both with meet 1 and join 20, as 10 is missing: the pentagon.",
+   "D: a total order."
+  ],
+  "concept": "Leaving out elements can move a join and break the law.",
+  "common_wrong": [
+   {
+    "answer": "C",
+    "why": "5 ∨ 2 would be 10, but 10 is not in the set."
+   },
+   {
+    "answer": "B",
+    "why": "These are divisors of 30, but not all of them."
+   }
+  ],
+  "blocks": [
+   "trick-same-results",
+   "trick-dist-sight"
+  ],
+  "source": "nexora"
+ },
+ {
+  "id": "nx-dm-06-04-q02",
+  "type": "NAT",
+  "marks": 2,
+  "text": "A lattice has a bottom 0, a top 1 and four elements a, b, c, d between them, no two of which can be compared. For how many ordered triples $(x, y, z)$ does $x \\wedge (y \\vee z) = (x \\wedge y) \\vee (x \\wedge z)$ **fail**?",
+  "answer": 24,
+  "solution": [
+   "If x, y, z are three different middle elements, then $y \\vee z = 1$ and the left side is x. The right side is $0 \\vee 0 = 0$. It fails.",
+   "If two of them are equal, or one is 0 or 1, both sides agree.",
+   "$4 \\cdot 3 \\cdot 2 =$ **24** triples."
+  ],
+  "concept": "Only three different middle elements break the law here.",
+  "common_wrong": [
+   {
+    "answer": "4",
+    "why": "The order of x, y and z was forgotten."
+   },
+   {
+    "answer": "6",
+    "why": "This is the number for the diamond, with three middle elements."
+   }
+  ],
+  "blocks": [
+   "ex-dist-count"
+  ],
+  "source": "nexora"
+ },
+ {
+  "id": "nx-dm-06-04-q03",
+  "type": "NAT",
+  "marks": 2,
+  "text": "In the lattice of all positive divisors of 720 under “divides”, how many elements have a complement?",
+  "answer": 8,
+  "solution": [
+   "$720 = 2^4 \\cdot 3^2 \\cdot 5$.",
+   "d and $720/d$ must have gcd 1, so d takes each of 16, 9 and 5 as a whole or not at all.",
+   "$2 \\cdot 2 \\cdot 2 =$ **8**."
+  ],
+  "concept": "One yes or no for each different prime.",
+  "common_wrong": [
+   {
+    "answer": "30",
+    "why": "This is the number of all divisors: $5 \\cdot 3 \\cdot 2$."
+   },
+   {
+    "answer": "4",
+    "why": "Each complementary pair was counted once instead of twice."
+   }
+  ],
+  "blocks": [
+   "trick-gcd-one",
+   "ex-comp-count"
+  ],
+  "source": "nexora"
+ },
+ {
+  "id": "nx-dm-06-04-q04",
+  "type": "MSQ",
+  "marks": 2,
+  "text": "For which $n$ is the lattice of all positive divisors of $n$ a Boolean algebra?",
+  "options": [
+   {
+    "l": "A",
+    "t": "$n = 66$"
+   },
+   {
+    "l": "B",
+    "t": "$n = 60$"
+   },
+   {
+    "l": "C",
+    "t": "$n = 105$"
+   },
+   {
+    "l": "D",
+    "t": "$n = 27$"
+   }
+  ],
+  "answer": [
+   "A",
+   "C"
+  ],
+  "solution": [
+   "$66 = 2 \\cdot 3 \\cdot 11$: no prime twice, so yes.",
+   "$60 = 2^2 \\cdot 3 \\cdot 5$: 4 divides it. 2 has no complement.",
+   "$105 = 3 \\cdot 5 \\cdot 7$: yes.",
+   "27 gives the line 1, 3, 9, 27. 3 has no complement."
+  ],
+  "concept": "No square larger than 1 may divide n.",
+  "common_wrong": [
+   {
+    "answer": "D",
+    "why": "It has 4 elements, but they form a line."
+   },
+   {
+    "answer": "B",
+    "why": "It has three different primes, but 2 comes twice."
+   }
+  ],
+  "blocks": [
+   "trick-square",
+   "fig-divisors"
+  ],
+  "source": "nexora"
+ },
+ {
+  "id": "nx-dm-06-04-q05",
+  "type": "NAT",
+  "marks": 2,
+  "text": "For how many integers $n$ with $2 \\le n \\le 30$ is the lattice of all divisors of $n$ a Boolean algebra with exactly 4 elements?",
+  "answer": 7,
+  "solution": [
+   "4 elements means $n = pq$ with two different primes.",
+   "With the smaller prime 2: 6, 10, 14, 22, 26. With 3: 15 and 21. With 5 the smallest is 35, too large.",
+   "$5 + 2 =$ **7**."
+  ],
+  "concept": "Four elements: two atoms, two different primes.",
+  "common_wrong": [
+   {
+    "answer": "9",
+    "why": "8 and 27 also have 4 divisors, but these form a line."
+   },
+   {
+    "answer": "18",
+    "why": "All n without a square factor were counted, also primes and 30, which have 2 and 8 divisors."
+   }
+  ],
+  "blocks": [
+   "trick-square",
+   "ex-bool-six"
+  ],
+  "source": "nexora"
+ },
+ {
+  "id": "nx-dm-06-04-q06",
+  "type": "MCQ",
+  "marks": 1,
+  "text": "Which of these numbers can be the number of elements of a finite Boolean algebra?",
+  "options": [
+   {
+    "l": "A",
+    "t": "12"
+   },
+   {
+    "l": "B",
+    "t": "24"
+   },
+   {
+    "l": "C",
+    "t": "48"
+   },
+   {
+    "l": "D",
+    "t": "64"
+   }
+  ],
+  "answer": "D",
+  "solution": [
+   "A finite Boolean algebra looks like the subsets of a k-element set, so it has $2^k$ elements.",
+   "$64 = 2^6$. The other three have the factor 3."
+  ],
+  "concept": "The size is a power of 2.",
+  "common_wrong": [
+   {
+    "answer": "B",
+    "why": "24 is a multiple of 8, but not a power of 2."
+   },
+   {
+    "answer": "C",
+    "why": "48 = 16 · 3 is not a power of 2."
+   }
+  ],
+  "blocks": [
+   "trick-power-two"
+  ],
+  "source": "nexora"
+ }
+]

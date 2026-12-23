@@ -1,0 +1,12 @@
+{
+  "kind": "discrete",
+  "view": "posets/pairs",
+  "title": "Without 6, the join of 2 and 3 moves up",
+  "data": {
+    "kind": "divides",
+    "tries": [
+      "1 2 3 12",
+      "1 2 3 4 6 12"
+    ]
+  }
+}

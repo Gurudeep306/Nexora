@@ -1,0 +1,19 @@
+{
+  "kind": "discrete",
+  "view": "posets/places",
+  "title": "The first difference decides",
+  "hint": "The places stand for 3, 2 and 1.",
+  "data": {
+    "by": "first",
+    "tries": [
+      "011 100",
+      "110 101",
+      "010 011"
+    ],
+    "heads": [
+      "U",
+      "V"
+    ],
+    "why": "A 1 means: this number is in the set. The largest number in only one of the two sets is the first place where the rows differ."
+  }
+}

@@ -1,0 +1,11 @@
+{
+  "kind": "discrete",
+  "view": "posets/twins",
+  "title": "No two partners look the same",
+  "data": {
+    "tries": [
+      "0<a<b<1",
+      "0<a<1 0<b<1"
+    ]
+  }
+}

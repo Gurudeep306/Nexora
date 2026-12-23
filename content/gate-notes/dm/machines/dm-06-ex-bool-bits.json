@@ -1,0 +1,6 @@
+{
+  "kind": "discrete",
+  "view": "posets/cube",
+  "title": "Bit strings are subsets",
+  "data": {}
+}

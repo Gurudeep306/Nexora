@@ -1,0 +1,13 @@
+{
+  "kind": "discrete",
+  "view": "posets/flow",
+  "title": "What does one value force?",
+  "data": {
+    "order": "ac bc bd",
+    "tries": [
+      "b=T",
+      "b=F a=T",
+      "b=F a=F"
+    ]
+  }
+}

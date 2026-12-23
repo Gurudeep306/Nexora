@@ -1,0 +1,14 @@
+{
+  "kind": "discrete",
+  "view": "posets/pairs",
+  "title": "Five elements, five lattices",
+  "data": {
+    "tries": [
+      "0<a<b<c<1",
+      "0<a<b<1 0<c<1",
+      "0<a<b<1 a<c<1",
+      "0<a<c<1 0<b<c",
+      "0<a<1 0<b<1 0<c<1"
+    ]
+  }
+}

@@ -1,0 +1,13 @@
+{
+  "kind": "discrete",
+  "view": "posets/hasse",
+  "title": "Three below three: nine edges",
+  "rest": "last",
+  "data": {
+    "kind": "pairs",
+    "tries": [
+      "ad ae af bd be bf cd ce cf",
+      "ab bc ac"
+    ]
+  }
+}

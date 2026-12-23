@@ -1,0 +1,12 @@
+{
+  "kind": "discrete",
+  "view": "posets/product",
+  "title": "The dictionary order is one line",
+  "data": {
+    "tries": [
+      "11",
+      "20"
+    ],
+    "by": "first"
+  }
+}

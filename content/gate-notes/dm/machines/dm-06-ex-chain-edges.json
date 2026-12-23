@@ -1,0 +1,11 @@
+{
+  "kind": "discrete",
+  "view": "posets/cut",
+  "title": "Five levels for 36",
+  "data": {
+    "kind": "divides",
+    "tries": [
+      "1 2 3 4 6 9 12 18 36"
+    ]
+  }
+}

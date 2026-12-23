@@ -1,0 +1,16 @@
+{
+  "kind": "discrete",
+  "view": "posets/bounds",
+  "title": "Blocks that touch are merged",
+  "hint": "ab|c|d has the blocks {a, b}, {c} and {d}.",
+  "data": {
+    "kind": "refine",
+    "tries": [
+      "a|b|c|d ab|c|d a|bc|d abc|d ab|cd abcd"
+    ],
+    "sets": [
+      "ab|c|d a|bc|d",
+      "ab|cd abc|d"
+    ]
+  }
+}

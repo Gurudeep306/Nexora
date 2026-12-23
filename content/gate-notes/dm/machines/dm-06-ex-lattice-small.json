@@ -1,0 +1,13 @@
+{
+  "kind": "discrete",
+  "view": "posets/pairs",
+  "title": "Three small sets of numbers",
+  "data": {
+    "kind": "divides",
+    "tries": [
+      "1 2 3 6",
+      "1 2 3",
+      "2 4 8"
+    ]
+  }
+}

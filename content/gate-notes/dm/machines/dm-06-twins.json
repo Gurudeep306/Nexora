@@ -1,0 +1,13 @@
+{
+  "kind": "discrete",
+  "view": "posets/twins",
+  "title": "Do two partners look the same?",
+  "data": {
+    "tries": [
+      "0<a<b<d<1 0<c<d",
+      "0<a<1 0<b<1 0<c<1",
+      "0<a<c<1 0<b<c",
+      "0<a<c<1 0<b<d<1 a<d"
+    ]
+  }
+}

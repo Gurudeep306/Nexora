@@ -1,0 +1,15 @@
+{
+  "kind": "discrete",
+  "view": "posets/partners",
+  "title": "A line of four",
+  "data": {
+    "kind": "divides",
+    "tries": [
+      "1 2 4 8"
+    ],
+    "of": [
+      "2",
+      "1"
+    ]
+  }
+}

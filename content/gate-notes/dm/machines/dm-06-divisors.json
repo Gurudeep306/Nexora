@@ -1,0 +1,13 @@
+{
+  "kind": "discrete",
+  "view": "posets/divisors",
+  "title": "Is a prime there twice?",
+  "data": {
+    "tries": [
+      "30",
+      "12",
+      "42",
+      "36"
+    ]
+  }
+}

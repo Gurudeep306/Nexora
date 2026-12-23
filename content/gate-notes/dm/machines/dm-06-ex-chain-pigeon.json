@@ -1,0 +1,11 @@
+{
+  "kind": "discrete",
+  "view": "posets/cut",
+  "title": "Ten tasks on three levels",
+  "data": {
+    "tries": [
+      "ae af bg ch eh fi gi gj hj d"
+    ],
+    "by": "slices"
+  }
+}
