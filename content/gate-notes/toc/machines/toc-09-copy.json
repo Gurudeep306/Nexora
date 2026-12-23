@@ -1,0 +1,43 @@
+{
+  "kind": "turing",
+  "show": "run",
+  "title": "Copy a block of 1s to the other side of the 0",
+  "hint": "Mark, carry, return: the same three moves copy any string.",
+  "tabs": ["changes", "moves"],
+  "tries": ["110", "1110", "10"],
+  "computes": true,
+  "rounds": true,
+  "table": false,
+  "machine": {
+    "input": ["1", "0"],
+    "symbols": ["1", "X", "0", "⊔"],
+    "states": [
+      { "id": "take", "means": "take the next 1 that is not copied" },
+      { "id": "carry", "means": "walk to the end with one 1" },
+      { "id": "return", "means": "walk back to the mark" },
+      { "id": "clean", "means": "turn every mark back into 1" }
+    ],
+    "start": "take",
+    "accept": ["halt"],
+    "rules": {
+      "take": {
+        "1": ["carry", "X", "R", "Mark this 1, so that it is not copied twice."],
+        "0": ["clean", "=", "L", "Every 1 is marked. Turn the marks back."]
+      },
+      "carry": {
+        "1": ["carry", "=", "R"],
+        "0": ["carry", "=", "R"],
+        "⊔": ["return", "1", "L", "Write one 1 at the far end."]
+      },
+      "return": {
+        "1": ["return", "=", "L"],
+        "0": ["return", "=", "L"],
+        "X": ["take", "=", "R"]
+      },
+      "clean": {
+        "X": ["clean", "1", "L", "A mark becomes a 1 again."],
+        "⊔": ["halt", "=", "R"]
+      }
+    }
+  }
+}

@@ -1,0 +1,169 @@
+{
+ "kind": "writes",
+ "title": "What is this machine for?",
+ "hint": "An arrow 1/0 means: read 1, write 0. Follow one string and name the memory of each state.",
+ "tries": [
+  "0011",
+  "10101",
+  "0110"
+ ],
+ "writers": [
+  {
+   "name": "A number, last bit first",
+   "writer": {
+    "alphabet": [
+     "0",
+     "1"
+    ],
+    "start": "B",
+    "states": [
+     {
+      "id": "B",
+      "at": [
+       0.0,
+       0
+      ]
+     },
+     {
+      "id": "D",
+      "at": [
+       1.7,
+       0
+      ]
+     }
+    ],
+    "next": {
+     "B": {
+      "0": "B",
+      "1": "D"
+     },
+     "D": {
+      "0": "D",
+      "1": "D"
+     }
+    },
+    "out": {
+     "B": {
+      "0": "1",
+      "1": "0"
+     },
+     "D": {
+      "0": "0",
+      "1": "1"
+     }
+    }
+   },
+   "says": "B turns 0 into 1 until it meets the first 1, which becomes 0. From then on D copies. That is how you subtract 1: B means “still borrowing”.",
+   "number": true
+  },
+  {
+   "name": "A pattern",
+   "writer": {
+    "alphabet": [
+     "0",
+     "1"
+    ],
+    "start": "S",
+    "states": [
+     {
+      "id": "S",
+      "at": [
+       0,
+       0
+      ]
+     },
+     {
+      "id": "A",
+      "at": [
+       1.5,
+       0
+      ]
+     },
+     {
+      "id": "B",
+      "at": [
+       0.75,
+       1.25
+      ]
+     }
+    ],
+    "next": {
+     "S": {
+      "0": "S",
+      "1": "A"
+     },
+     "A": {
+      "0": "B",
+      "1": "A"
+     },
+     "B": {
+      "0": "S",
+      "1": "A"
+     }
+    },
+    "out": {
+     "S": {
+      "0": "0",
+      "1": "0"
+     },
+     "A": {
+      "0": "0",
+      "1": "0"
+     },
+     "B": {
+      "0": "0",
+      "1": "1"
+     }
+    }
+   },
+   "says": "It writes 1 exactly when the last three bits are 101. A means “seen 1” and B “seen 10”. After a match it goes to A, so two matches may share a 1."
+  },
+  {
+   "name": "A memory",
+   "writer": {
+    "alphabet": [
+     "0",
+     "1"
+    ],
+    "start": "Z",
+    "states": [
+     {
+      "id": "Z",
+      "at": [
+       0.0,
+       0
+      ]
+     },
+     {
+      "id": "O",
+      "at": [
+       1.7,
+       0
+      ]
+     }
+    ],
+    "next": {
+     "Z": {
+      "0": "Z",
+      "1": "O"
+     },
+     "O": {
+      "0": "Z",
+      "1": "O"
+     }
+    },
+    "out": {
+     "Z": {
+      "0": "0",
+      "1": "0"
+     },
+     "O": {
+      "0": "1",
+      "1": "1"
+     }
+    }
+   },
+   "says": "The state is the last bit read, and every arrow writes that bit. So the machine repeats its input one step late."
+  }
+ ]
+}

@@ -1,0 +1,6 @@
+{
+  "title": "∅ kills one part and frees the other",
+  "kind": "simplify",
+  "expr": "∅a+b∅*",
+  "more": []
+}

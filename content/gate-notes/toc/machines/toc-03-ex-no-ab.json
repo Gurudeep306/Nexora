@@ -1,0 +1,63 @@
+{
+ "kind": "swap",
+ "title": "Every string changes its answer",
+ "hint": "Press the button: no string gets the same answer twice.",
+ "tries": [
+  "bba",
+  "ab",
+  "",
+  "aab"
+ ],
+ "machines": [
+  {
+   "name": "Contains ab",
+   "machine": {
+    "alphabet": [
+     "a",
+     "b"
+    ],
+    "start": "0",
+    "accept": [
+     "2"
+    ],
+    "states": [
+     {
+      "id": "0",
+      "at": [
+       0,
+       0
+      ]
+     },
+     {
+      "id": "1",
+      "at": [
+       1.3,
+       -0.6
+      ]
+     },
+     {
+      "id": "2",
+      "at": [
+       1.3,
+       0.6
+      ]
+     }
+    ],
+    "delta": {
+     "0": {
+      "a": "1",
+      "b": "0"
+     },
+     "1": {
+      "a": "1",
+      "b": "2"
+     },
+     "2": {
+      "a": "2",
+      "b": "2"
+     }
+    }
+   }
+  }
+ ]
+}

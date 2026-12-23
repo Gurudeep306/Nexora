@@ -1,0 +1,23 @@
+{
+ "title": "Contains",
+ "hint": "The same path as “ends with”, but the last state never lets go.",
+ "tabs": [
+  "build",
+  "run"
+ ],
+ "vary": true,
+ "tries": [
+  "10011",
+  "0101",
+  "00001",
+  "110"
+ ],
+ "family": {
+  "kind": "contains",
+  "w": "001",
+  "alphabet": [
+   "0",
+   "1"
+  ]
+ }
+}

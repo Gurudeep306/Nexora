@@ -1,0 +1,19 @@
+{
+  "kind": "grammar",
+  "view": "plane",
+  "title": "Two counts as a walk",
+  "hint": "A point above the dashed line has more b’s than a’s.",
+  "rules": [
+    "S → aS | aSb | ε"
+  ],
+  "plane": {
+    "x": "a",
+    "y": "b",
+    "claim": "No rule adds a b without an a, so the walk never goes above the line."
+  },
+  "tries": [
+    "aaabb",
+    "abb",
+    "ba"
+  ]
+}

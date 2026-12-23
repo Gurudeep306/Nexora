@@ -1,0 +1,159 @@
+{
+ "kind": "pushdown",
+ "title": "A signal, or a guess",
+ "hint": "Both read the same w. Count the branches on each side.",
+ "show": "signal",
+ "mark": "c",
+ "left": {
+  "name": "w c wᴿ",
+  "machine": {
+   "alphabet": [
+    "a",
+    "b",
+    "c"
+   ],
+   "states": [
+    {
+     "id": "push",
+     "means": "store the first half"
+    },
+    {
+     "id": "pop",
+     "means": "match the second half against the stack"
+    },
+    {
+     "id": "end",
+     "means": "only Z is left"
+    }
+   ],
+   "start": "push",
+   "bottom": "Z",
+   "accept": [
+    "end"
+   ],
+   "by": "final",
+   "moves": [
+    [
+     "push",
+     "a",
+     "",
+     "push",
+     "a"
+    ],
+    [
+     "push",
+     "b",
+     "",
+     "push",
+     "b"
+    ],
+    [
+     "push",
+     "c",
+     "",
+     "pop",
+     ""
+    ],
+    [
+     "pop",
+     "a",
+     "a",
+     "pop",
+     ""
+    ],
+    [
+     "pop",
+     "b",
+     "b",
+     "pop",
+     ""
+    ],
+    [
+     "pop",
+     "",
+     "Z",
+     "end",
+     "Z"
+    ]
+   ]
+  }
+ },
+ "right": {
+  "name": "w wᴿ",
+  "machine": {
+   "alphabet": [
+    "a",
+    "b"
+   ],
+   "states": [
+    {
+     "id": "push",
+     "means": "store the first half"
+    },
+    {
+     "id": "pop",
+     "means": "match the second half against the stack"
+    },
+    {
+     "id": "end",
+     "means": "only Z is left"
+    }
+   ],
+   "start": "push",
+   "bottom": "Z",
+   "accept": [
+    "end"
+   ],
+   "by": "final",
+   "moves": [
+    [
+     "push",
+     "a",
+     "",
+     "push",
+     "a"
+    ],
+    [
+     "push",
+     "b",
+     "",
+     "push",
+     "b"
+    ],
+    [
+     "push",
+     "",
+     "",
+     "pop",
+     ""
+    ],
+    [
+     "pop",
+     "a",
+     "a",
+     "pop",
+     ""
+    ],
+    [
+     "pop",
+     "b",
+     "b",
+     "pop",
+     ""
+    ],
+    [
+     "pop",
+     "",
+     "Z",
+     "end",
+     "Z"
+    ]
+   ]
+  }
+ },
+ "tries": [
+  "aba",
+  "bb",
+  "abab"
+ ]
+}

@@ -1,0 +1,21 @@
+{
+  "title": "Equal, contained or different?",
+  "kind": "compare",
+  "left": "a*b*",
+  "right": "(a+b)*",
+  "pairs": [
+    [
+      "(ab)*a",
+      "a(ba)*"
+    ],
+    [
+      "(a+b)*",
+      "(a*b)*"
+    ],
+    [
+      "(ab)*",
+      "(a+b)*b"
+    ]
+  ],
+  "hint": "Solid: only the first makes it. Outlined: only the second."
+}

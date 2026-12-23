@@ -1,0 +1,80 @@
+{
+ "kind": "pushdown",
+ "title": "Two letters push the same symbol",
+ "show": "machine",
+ "tabs": [
+  "run"
+ ],
+ "view": "stack",
+ "picks": [
+  {
+   "says": "w cⁿ where w has n letters",
+   "tries": [
+    "abcc",
+    "bbacc",
+    "abacccc"
+   ],
+   "machine": {
+    "alphabet": [
+     "a",
+     "b",
+     "c"
+    ],
+    "states": [
+     {
+      "id": "p"
+     },
+     {
+      "id": "q"
+     },
+     {
+      "id": "f"
+     }
+    ],
+    "start": "p",
+    "bottom": "Z",
+    "accept": [
+     "f"
+    ],
+    "by": "final",
+    "moves": [
+     [
+      "p",
+      "a",
+      "",
+      "p",
+      "X"
+     ],
+     [
+      "p",
+      "b",
+      "",
+      "p",
+      "X"
+     ],
+     [
+      "p",
+      "",
+      "",
+      "q",
+      ""
+     ],
+     [
+      "q",
+      "c",
+      "X",
+      "q",
+      ""
+     ],
+     [
+      "q",
+      "",
+      "Z",
+      "f",
+      "Z"
+     ]
+    ]
+   }
+  }
+ ]
+}

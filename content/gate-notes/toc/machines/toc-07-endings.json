@@ -1,0 +1,417 @@
+{
+ "kind": "pushdown",
+ "title": "One machine, four endings",
+ "hint": "Only the last arrow changes from one language to the next.",
+ "show": "machine",
+ "tabs": [
+  "build",
+  "run"
+ ],
+ "view": "stack",
+ "picks": [
+  {
+   "name": "n = m",
+   "says": "aⁿbᵐ with as many b’s as a’s",
+   "tries": [
+    "aabb",
+    "aab",
+    "abb"
+   ],
+   "machine": {
+    "alphabet": [
+     "a",
+     "b"
+    ],
+    "states": [
+     {
+      "id": "as",
+      "means": "store one X for each a",
+      "label": "a’s"
+     },
+     {
+      "id": "bs",
+      "means": "each b takes one X away",
+      "label": "b’s"
+     },
+     {
+      "id": "end",
+      "label": "end"
+     }
+    ],
+    "start": "as",
+    "bottom": "Z",
+    "accept": [
+     "end"
+    ],
+    "by": "final",
+    "moves": [
+     [
+      "as",
+      "a",
+      "",
+      "as",
+      "X"
+     ],
+     [
+      "as",
+      "",
+      "",
+      "bs",
+      ""
+     ],
+     [
+      "bs",
+      "b",
+      "X",
+      "bs",
+      ""
+     ],
+     [
+      "bs",
+      "",
+      "Z",
+      "end",
+      "Z"
+     ]
+    ]
+   },
+   "steps": [
+    {
+     "title": "Store the a’s, then match the b’s",
+     "text": "Every b takes one X away. This part is the same for all four languages.",
+     "states": [
+      "as",
+      "bs"
+     ],
+     "moves": [
+      0,
+      1,
+      2
+     ]
+    },
+    {
+     "title": "Look for Z",
+     "text": "Z on top at the end means nothing is left over on either side.",
+     "states": [
+      "end"
+     ],
+     "moves": [
+      3
+     ],
+     "accept": [
+      "end"
+     ]
+    }
+   ]
+  },
+  {
+   "name": "n > m",
+   "says": "aⁿbᵐ with more a’s than b’s",
+   "tries": [
+    "aab",
+    "aaa",
+    "aabb"
+   ],
+   "machine": {
+    "alphabet": [
+     "a",
+     "b"
+    ],
+    "states": [
+     {
+      "id": "as",
+      "means": "store one X for each a",
+      "label": "a’s"
+     },
+     {
+      "id": "bs",
+      "means": "each b takes one X away",
+      "label": "b’s"
+     },
+     {
+      "id": "end",
+      "label": "end"
+     }
+    ],
+    "start": "as",
+    "bottom": "Z",
+    "accept": [
+     "end"
+    ],
+    "by": "final",
+    "moves": [
+     [
+      "as",
+      "a",
+      "",
+      "as",
+      "X"
+     ],
+     [
+      "as",
+      "",
+      "",
+      "bs",
+      ""
+     ],
+     [
+      "bs",
+      "b",
+      "X",
+      "bs",
+      ""
+     ],
+     [
+      "bs",
+      "",
+      "X",
+      "end",
+      "X"
+     ]
+    ]
+   },
+   "steps": [
+    {
+     "title": "Store the a’s, then match the b’s",
+     "text": "Every b takes one X away. This part is the same for all four languages.",
+     "states": [
+      "as",
+      "bs"
+     ],
+     "moves": [
+      0,
+      1,
+      2
+     ]
+    },
+    {
+     "title": "Look for X",
+     "text": "X on top at the end means some a found no b.",
+     "states": [
+      "end"
+     ],
+     "moves": [
+      3
+     ],
+     "accept": [
+      "end"
+     ]
+    }
+   ]
+  },
+  {
+   "name": "n < m",
+   "says": "aⁿbᵐ with more b’s than a’s",
+   "tries": [
+    "abb",
+    "bb",
+    "aabb"
+   ],
+   "machine": {
+    "alphabet": [
+     "a",
+     "b"
+    ],
+    "states": [
+     {
+      "id": "as",
+      "means": "store one X for each a",
+      "label": "a’s"
+     },
+     {
+      "id": "bs",
+      "means": "each b takes one X away",
+      "label": "b’s"
+     },
+     {
+      "id": "end",
+      "label": "end"
+     }
+    ],
+    "start": "as",
+    "bottom": "Z",
+    "accept": [
+     "end"
+    ],
+    "by": "final",
+    "moves": [
+     [
+      "as",
+      "a",
+      "",
+      "as",
+      "X"
+     ],
+     [
+      "as",
+      "",
+      "",
+      "bs",
+      ""
+     ],
+     [
+      "bs",
+      "b",
+      "X",
+      "bs",
+      ""
+     ],
+     [
+      "bs",
+      "b",
+      "Z",
+      "end",
+      "Z"
+     ],
+     [
+      "end",
+      "b",
+      "Z",
+      "end",
+      "Z"
+     ]
+    ]
+   },
+   "steps": [
+    {
+     "title": "Store the a’s, then match the b’s",
+     "text": "Every b takes one X away. This part is the same for all four languages.",
+     "states": [
+      "as",
+      "bs"
+     ],
+     "moves": [
+      0,
+      1,
+      2
+     ]
+    },
+    {
+     "title": "Read a b with Z on top",
+     "text": "This b found no X, so there is one b too many. After it, any number of b’s may follow.",
+     "states": [
+      "end"
+     ],
+     "moves": [
+      3,
+      4
+     ],
+     "accept": [
+      "end"
+     ]
+    }
+   ]
+  },
+  {
+   "name": "n ≠ m",
+   "says": "aⁿbᵐ with different numbers",
+   "tries": [
+    "abb",
+    "aab",
+    "aabb"
+   ],
+   "machine": {
+    "alphabet": [
+     "a",
+     "b"
+    ],
+    "states": [
+     {
+      "id": "as",
+      "means": "store one X for each a",
+      "label": "a’s"
+     },
+     {
+      "id": "bs",
+      "means": "each b takes one X away",
+      "label": "b’s"
+     },
+     {
+      "id": "end",
+      "label": "end"
+     }
+    ],
+    "start": "as",
+    "bottom": "Z",
+    "accept": [
+     "end"
+    ],
+    "by": "final",
+    "moves": [
+     [
+      "as",
+      "a",
+      "",
+      "as",
+      "X"
+     ],
+     [
+      "as",
+      "",
+      "",
+      "bs",
+      ""
+     ],
+     [
+      "bs",
+      "b",
+      "X",
+      "bs",
+      ""
+     ],
+     [
+      "bs",
+      "",
+      "X",
+      "end",
+      "X"
+     ],
+     [
+      "bs",
+      "b",
+      "Z",
+      "end",
+      "Z"
+     ],
+     [
+      "end",
+      "b",
+      "Z",
+      "end",
+      "Z"
+     ]
+    ]
+   },
+   "steps": [
+    {
+     "title": "Store the a’s, then match the b’s",
+     "text": "Every b takes one X away. This part is the same for all four languages.",
+     "states": [
+      "as",
+      "bs"
+     ],
+     "moves": [
+      0,
+      1,
+      2
+     ]
+    },
+    {
+     "title": "Keep both unequal endings",
+     "text": "Either an a is left over, or a b is. The equal strings reach neither ending.",
+     "states": [
+      "end"
+     ],
+     "moves": [
+      3,
+      4,
+      5
+     ],
+     "accept": [
+      "end"
+     ]
+    }
+   ]
+  }
+ ]
+}

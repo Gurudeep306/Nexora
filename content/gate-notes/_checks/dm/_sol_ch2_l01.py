@@ -111,6 +111,7 @@ SOLUTIONS["cse-2007-cs-22"] = {
     "steps": [
         {"title": "Correct forms", "body": "A: $\\neg\\forall x\\, (G \\Rightarrow C)$ directly. B: push the ¬ in: $\\exists x\\, (G \\wedge \\neg C)$. C: $G \\Rightarrow C \\equiv \\neg G \\vee C$, so C is A rewritten."},
         {"title": "The odd one out", "body": "D: $\\forall x\\, (G \\Rightarrow \\neg C)$ says **no** graph is connected, a much stronger claim."},
+        {"title": "Test with a small case", "body": "Take two graphs, one connected and one not. \"Not every graph is connected\" is true here, and so are A, B and C. D is false, because one graph **is** connected. So D does not represent the statement: option (D)."},
     ],
     "answer": {"value": "D", "choice": ["D"], "matchesKey": True},
     "optionAnalysis": [
@@ -174,6 +175,7 @@ SOLUTIONS["cse-2009-cs-23"] = {
     "steps": [
         {"title": "Split the sentence", "body": "Every gold ornament is precious, and every silver ornament is precious: $\\forall x\\, (G \\to P) \\wedge \\forall x\\, (S \\to P)$."},
         {"title": "Combine", "body": "$\\equiv \\forall x\\, ((G(x) \\vee S(x)) \\to P(x))$: option D."},
+        {"title": "Why not \"and\"", "body": "$G(x) \\wedge S(x)$ in option B means one ornament that is both gold **and** silver. An ornament made only of gold would then be left out, but the sentence covers it too. That is why the formula needs $\\vee$."},
     ],
     "answer": {"value": "D", "choice": ["D"], "matchesKey": True},
     "optionAnalysis": [
@@ -194,6 +196,7 @@ SOLUTIONS["cse-2009-cs-26"] = {
     "steps": [
         {"title": "Normal forms", "body": "I ≡ $\\exists x\\, \\neg P(x)$; II ≡ $\\forall x\\, \\neg P(x)$; III ≡ $\\forall x\\, P(x)$; IV = $\\exists x\\, \\neg P(x)$."},
         {"title": "Compare", "body": "I and IV are the same formula; no other pair matches."},
+        {"title": "Say them in words", "body": "I and IV: \"something is not P\". II: \"nothing is P\". III: \"everything is P\". Only I and IV say the same thing: option (B)."},
     ],
     "answer": {"value": "B (I and IV)", "choice": ["B"], "matchesKey": True},
     "optionAnalysis": [
@@ -214,6 +217,7 @@ SOLUTIONS["cse-2010-cs-30"] = {
     "steps": [
         {"title": "Pull ¬ out", "body": "$\\exists y\\, \\exists t\\, \\neg F \\equiv \\neg\\forall y\\, \\forall t\\, F$: 'x cannot fool every person at every time'."},
         {"title": "Outer ∀x", "body": "For every person x, x cannot fool everyone all the time: 'No one can fool everyone all the time'."},
+        {"title": "Match the option", "body": "This is option (B). Option (D) would need $\\forall y\\, \\forall t$ in place of $\\exists y\\, \\exists t$: it says that nobody can ever fool anybody, which is much stronger."},
     ],
     "answer": {"value": "B", "choice": ["B"], "matchesKey": True},
     "optionAnalysis": [
@@ -232,8 +236,9 @@ SOLUTIONS["cse-2011-cs-30"] = {
     "concepts": ["Divisibility in logic", "Prime"],
     "given": "$P(x) = \\neg(x = 1) \\wedge \\forall y\\, (\\exists z\\, (x = y * z) \\Rightarrow (y = x) \\vee (y = 1))$ over positive integers.",
     "steps": [
-        {"title": "Translate", "body": "$x \\ne 1$, and every divisor $y$ of $x$ is $x$ or 1: the definition of a prime."},
-        {"title": "Test", "body": "$P(1)$ = F; $P(7)$ = T; $P(6)$ = F (divisor 2)."},
+        {"title": "Read the inner part", "body": "$\\exists z\\,(x = y * z)$ says that $y$ divides $x$."},
+        {"title": "Read the whole predicate", "body": "$x$ is not $1$, and every $y$ that divides $x$ is either $x$ or $1$. That is the definition of a **prime number**, option (A)."},
+        {"title": "Test it", "body": "$P(1)$ is false because of the first part. $P(7)$ is true: only $1$ and $7$ divide it. $P(6)$ is false, since $2$ divides $6$ but is neither $6$ nor $1$. So (B) and (C) are wrong."},
     ],
     "answer": {"value": "A", "choice": ["A"], "matchesKey": True},
     "optionAnalysis": [
@@ -253,6 +258,7 @@ SOLUTIONS["cse-2012-cs-13"] = {
     "given": "'Some real numbers are rational.'",
     "steps": [
         {"title": "Form", "body": "Some-statement: an object that is real and rational, $\\exists x\\, (\\text{real}(x) \\wedge \\text{rational}(x))$."},
+        {"title": "Why not the arrow", "body": "In option D, $\\text{rational}(x) \\rightarrow \\text{real}(x)$ is true for any $x$ that is not rational. So $\\exists x$ with $\\rightarrow$ can be true even when no rational number exists. \"Some\" always goes with $\\wedge$."},
         {"title": "Check", "body": "It is option C; the others use ∨, ∀ or →."},
     ],
     "answer": {"value": "C", "choice": ["C"], "matchesKey": True},
@@ -272,8 +278,10 @@ SOLUTIONS["cse-2013-cs-27"] = {
     "concepts": ["No A is B", "¬∃ = ∀¬"],
     "given": "'None of my friends are perfect.' F(x): friend, P(x): perfect.",
     "steps": [
-        {"title": "Form", "body": "There is no friend who is perfect: $\\neg\\exists x\\, (F(x) \\wedge P(x))$."},
-        {"title": "Match", "body": "Option D is exactly this formula."},
+        {"title": "Read the predicates", "body": "$F(x)$: $x$ is my friend. $P(x)$: $x$ is perfect."},
+        {"title": "Translate \"none\"", "body": "\"None of my friends are perfect\" says: there is **no** $x$ who is both my friend and perfect. That is $\\neg\\exists x\\,(F(x) \\wedge P(x))$, option (D)."},
+        {"title": "See why the others fail", "body": "(A) says some friend is not perfect. (B) says someone who is not my friend is perfect. (C) says someone is neither. None of these rules out a perfect friend."},
+        {"title": "An equal form", "body": "$\\forall x\\,(F(x) \\to \\neg P(x))$: every friend is not perfect."},
     ],
     "answer": {"value": "D", "choice": ["D"], "matchesKey": True},
     "optionAnalysis": [
@@ -292,8 +300,10 @@ SOLUTIONS["cse-2014-1-cs-1"] = {
     "concepts": ["Not all A are B", "¬∀ = ∃¬"],
     "given": "'Not all that glitters is gold.'",
     "steps": [
-        {"title": "Negate the universal", "body": "$\\neg\\forall x\\, (\\text{glitters} \\to \\text{gold}) \\equiv \\exists x\\, (\\text{glitters}(x) \\wedge \\neg\\text{gold}(x))$."},
-        {"title": "Match", "body": "Option D."},
+        {"title": "Write \"all that glitters is gold\"", "body": "$\\forall x\\,(glitters(x) \\Rightarrow gold(x))$."},
+        {"title": "Negate it", "body": "\"Not all\" means at least one breaks the rule: $\\exists x\\,\\neg(glitters(x) \\Rightarrow gold(x))$."},
+        {"title": "Simplify", "body": "An implication fails only when the first part is true and the second is false: $\\exists x\\,(glitters(x) \\wedge \\neg gold(x))$."},
+        {"title": "Match", "body": "In words: something glitters and is not gold. This is option (D). Option (A) says that **nothing** that glitters is gold, which is much stronger."},
     ],
     "answer": {"value": "D", "choice": ["D"], "matchesKey": True},
     "optionAnalysis": [
@@ -312,8 +322,10 @@ SOLUTIONS["cse-2014-3-cs-53"] = {
     "concepts": ["Not all A are B", "Pairing rule"],
     "given": "'Not all rainy days are cold.'",
     "steps": [
-        {"title": "Negate 'all rainy days are cold'", "body": "$\\neg\\forall d\\, (R(d) \\to C(d)) \\equiv \\exists d\\, (R(d) \\wedge \\neg C(d))$."},
-        {"title": "Match", "body": "Option D (with ∼ for ¬)."},
+        {"title": "Write \"all rainy days are cold\"", "body": "$\\forall d\\,(Rainy(d) \\to Cold(d))$. A statement about \"all\" uses $\\to$."},
+        {"title": "Put \"not\" in front", "body": "$\\neg\\forall d\\,(R(d) \\to C(d)) \\equiv \\exists d\\,\\neg(R(d) \\to C(d))$, because \"not all\" means \"at least one is not\"."},
+        {"title": "Simplify the inside", "body": "$R \\to C$ is false only when $R$ is true and $C$ is false. So we get $\\exists d\\,(R(d) \\wedge \\neg C(d))$."},
+        {"title": "Match", "body": "In words: some rainy day is not cold. This is option (D)."},
     ],
     "answer": {"value": "D", "choice": ["D"], "matchesKey": True},
     "optionAnalysis": [

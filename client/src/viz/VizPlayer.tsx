@@ -17,6 +17,7 @@ import { TWEEN_MS, interpolateFrames } from './tween'
 import { useVizLayout } from './useVizLayout'
 import { VizScene } from './VizScene'
 import { useLectureCue } from './lectureBus'
+import { useInView } from '@/motion/inView'
 import { SPEEDS, speedLabel, useVizSpeed } from './speed'
 import './viz.css'
 
@@ -144,21 +145,13 @@ export function VizPlayer({ spec, mode = 'animate', caption }: VizPlayerProps) {
   }, [frame, isStatic])
 
   // Playing stops by itself on the last frame.
-  const running = playing && i < last && !isStatic && !(hold && !touched)
+  const { seen: inView, on: onScreen } = useInView(figRef)
+  const running = playing && onScreen && i < last && !isStatic && !(hold && !touched)
   useEffect(() => {
-    const el = figRef.current
-    if (!el || isStatic || touched || typeof IntersectionObserver === 'undefined') return
-    const io = new IntersectionObserver(
-      ([e]) => {
-        const inView = e.isIntersecting && e.intersectionRatio >= 0.35
-        if (inView) setI((n) => (n >= last ? 0 : n))
-        setPlaying(inView)
-      },
-      { threshold: [0, 0.35, 0.7] },
-    )
-    io.observe(el)
-    return () => io.disconnect()
-  }, [isStatic, touched, last])
+    if (isStatic || touched) return
+    if (inView) setI((n) => (n >= last ? 0 : n))
+    setPlaying(inView)
+  }, [inView, isStatic, touched, last])
   useEffect(() => {
     if (!running) return
     const t = window.setTimeout(() => setI((n) => Math.min(last, n + 1)), STEP_MS / speed)

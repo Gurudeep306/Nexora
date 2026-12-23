@@ -1,0 +1,53 @@
+{
+ "kind": "convert",
+ "title": "Move the output",
+ "hint": "Mealy writes on the arrow. Moore writes in the state, so it also writes at the start.",
+ "tries": [
+  "0110",
+  "1111",
+  "10"
+ ],
+ "writer": {
+  "alphabet": [
+   "0",
+   "1"
+  ],
+  "start": "p",
+  "states": [
+   {
+    "id": "p",
+    "at": [
+     0.0,
+     0
+    ]
+   },
+   {
+    "id": "q",
+    "at": [
+     1.7,
+     0
+    ]
+   }
+  ],
+  "next": {
+   "p": {
+    "0": "p",
+    "1": "q"
+   },
+   "q": {
+    "0": "p",
+    "1": "q"
+   }
+  },
+  "out": {
+   "p": {
+    "0": "0",
+    "1": "0"
+   },
+   "q": {
+    "0": "0",
+    "1": "1"
+   }
+  }
+ }
+}

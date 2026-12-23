@@ -1,0 +1,24 @@
+{
+ "title": "Two counts at once",
+ "hint": "Name of a state: a’s mod the first number, b’s mod the second.",
+ "tabs": [
+  "build",
+  "run"
+ ],
+ "vary": true,
+ "tries": [
+  "ababb",
+  "aabb",
+  "aa"
+ ],
+ "family": {
+  "kind": "grid",
+  "m": 2,
+  "n": 3,
+  "when": "both",
+  "alphabet": [
+   "a",
+   "b"
+  ]
+ }
+}

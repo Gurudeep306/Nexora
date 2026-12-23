@@ -1,0 +1,7 @@
+{
+  "kind": "revision",
+  "show": "table",
+  "table": "decidable",
+  "title": "Seven questions, six kinds of machine",
+  "hint": "Dark cells are undecidable. Press a cell for its reason."
+}

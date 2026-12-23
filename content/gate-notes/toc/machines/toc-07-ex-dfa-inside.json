@@ -1,0 +1,69 @@
+{
+ "kind": "pushdown",
+ "title": "A DFA in disguise",
+ "show": "machine",
+ "tabs": [
+  "run"
+ ],
+ "view": "stack",
+ "picks": [
+  {
+   "says": "an odd number of a’s",
+   "tries": [
+    "ab",
+    "aab",
+    "bab"
+   ],
+   "machine": {
+    "alphabet": [
+     "a",
+     "b"
+    ],
+    "states": [
+     {
+      "id": "even"
+     },
+     {
+      "id": "odd"
+     }
+    ],
+    "start": "even",
+    "bottom": "Z",
+    "accept": [
+     "odd"
+    ],
+    "by": "final",
+    "moves": [
+     [
+      "even",
+      "a",
+      "Z",
+      "odd",
+      "Z"
+     ],
+     [
+      "even",
+      "b",
+      "Z",
+      "even",
+      "Z"
+     ],
+     [
+      "odd",
+      "a",
+      "Z",
+      "even",
+      "Z"
+     ],
+     [
+      "odd",
+      "b",
+      "Z",
+      "odd",
+      "Z"
+     ]
+    ]
+   }
+  }
+ ]
+}

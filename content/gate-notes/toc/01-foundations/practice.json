@@ -1,0 +1,852 @@
+[
+  {
+    "id": "nx-toc-01-01-q01",
+    "type": "NAT",
+    "marks": 1,
+    "text": "A string $w$ has 8 letters, all different. How many of its substrings have length 3 or more?",
+    "answer": 21,
+    "solution": [
+      "A string of length 8 has $8-k+1$ windows of length $k$. All letters differ, so no two windows give the same substring.",
+      "Add the lengths 3 to 8: $6+5+4+3+2+1=21$.",
+      "Check from the other side: all 36 non-empty substrings, minus 8 of length 1 and 7 of length 2, leaves $36-8-7=21$."
+    ],
+    "concept": "Count windows length by length",
+    "common_wrong": [
+      {
+        "answer": 36,
+        "why": "This counts every non-empty substring, including lengths 1 and 2."
+      },
+      {
+        "answer": 15,
+        "why": "The sum was started at length 4 (five windows). Length 3 has six."
+      }
+    ],
+    "blocks": [
+      "fig-substrings",
+      "trap-places"
+    ],
+    "source": "nexora"
+  },
+  {
+    "id": "nx-toc-01-01-q02",
+    "type": "NAT",
+    "marks": 2,
+    "text": "A string $w$ has 10 letters, all different. How many strings are a prefix of $w$, a suffix of $w$, or both? Count $\\varepsilon$.",
+    "answer": 20,
+    "solution": [
+      "There are 11 prefixes (lengths 0 to 10) and 11 suffixes.",
+      "A string that is both must start at the first letter and end at the last one, or be empty. The letters are all different, so only $\\varepsilon$ and $w$ qualify.",
+      "$11+11-2=20$."
+    ],
+    "concept": "Prefixes and suffixes overlap only in ε and w when the letters differ",
+    "common_wrong": [
+      {
+        "answer": 22,
+        "why": "ε and w were counted twice."
+      },
+      {
+        "answer": 18,
+        "why": "Each shared string should be removed once, not twice."
+      }
+    ],
+    "blocks": [
+      "fig-substrings",
+      "trap-places"
+    ],
+    "source": "nexora"
+  },
+  {
+    "id": "nx-toc-01-01-q03",
+    "type": "NAT",
+    "marks": 2,
+    "text": "How many **different** substrings does $aaabb$ have, counting $\\varepsilon$?",
+    "answer": 12,
+    "solution": [
+      "Letters repeat, so counting windows would count some strings more than once. Describe the substrings instead.",
+      "Every substring of $aaabb$ has the form $a^ib^j$ with $0\\le i\\le 3$ and $0\\le j\\le 2$, and every such pair occurs: take the last $i$ letters $a$ and the first $j$ letters $b$.",
+      "That gives $4\\times 3=12$ strings. The pair $i=j=0$ is $\\varepsilon$."
+    ],
+    "concept": "With repeated letters, count strings, not positions",
+    "common_wrong": [
+      {
+        "answer": 16,
+        "why": "$\\frac{5\\cdot 6}{2}+1$ counts positions. The string $a$ alone is counted three times."
+      },
+      {
+        "answer": 11,
+        "why": "ε was left out."
+      }
+    ],
+    "blocks": [
+      "fig-substrings",
+      "trap-places"
+    ],
+    "source": "nexora"
+  },
+  {
+    "id": "nx-toc-01-01-q04",
+    "type": "MCQ",
+    "marks": 1,
+    "text": "Let $A=\\varnothing$, $B=\\{\\varepsilon\\}$ and $C=\\{a\\}$. Which set equals $CA^*\\cup BA$?",
+    "options": [
+      {
+        "l": "A",
+        "t": "$\\varnothing$"
+      },
+      {
+        "l": "B",
+        "t": "$\\{\\varepsilon\\}$"
+      },
+      {
+        "l": "C",
+        "t": "$\\{a\\}$"
+      },
+      {
+        "l": "D",
+        "t": "$\\{\\varepsilon,a\\}$"
+      }
+    ],
+    "answer": "C",
+    "solution": [
+      "$A^*=\\varnothing^*=\\{\\varepsilon\\}$, so $CA^*=\\{a\\}\\{\\varepsilon\\}=\\{a\\}$.",
+      "$BA=\\{\\varepsilon\\}\\varnothing=\\varnothing$: there is no string to take from the second set.",
+      "$\\{a\\}\\cup\\varnothing=\\{a\\}$."
+    ],
+    "concept": "∅ destroys a concatenation; ∅* is {ε}",
+    "common_wrong": [
+      {
+        "answer": "A",
+        "why": "This takes $\\varnothing^*$ to be $\\varnothing$, which wipes out the first term too."
+      },
+      {
+        "answer": "D",
+        "why": "This takes $BA$ to be $\\{\\varepsilon\\}$. Joining with $\\varnothing$ leaves nothing."
+      }
+    ],
+    "blocks": [
+      "fig-empty",
+      "trap-empty-star"
+    ],
+    "source": "nexora"
+  },
+  {
+    "id": "nx-toc-01-01-q05",
+    "type": "MSQ",
+    "marks": 1,
+    "text": "Which statements are true for **every** language $L$?",
+    "options": [
+      {
+        "l": "A",
+        "t": "$L\\varnothing=\\varnothing$"
+      },
+      {
+        "l": "B",
+        "t": "$L\\{\\varepsilon\\}=L$"
+      },
+      {
+        "l": "C",
+        "t": "$L\\cup\\varnothing=\\varnothing$"
+      },
+      {
+        "l": "D",
+        "t": "$(L\\cup\\{\\varepsilon\\})^*=L^*$"
+      }
+    ],
+    "answer": [
+      "A",
+      "B",
+      "D"
+    ],
+    "solution": [
+      "A is true: a string of $L\\varnothing$ needs a second half from $\\varnothing$, and there is none.",
+      "B is true: adding $\\varepsilon$ to the end of a string changes nothing.",
+      "C is false: a union with nothing keeps $L$. Take $L=\\{a\\}$.",
+      "D is true: extra pieces equal to $\\varepsilon$ add nothing, and $\\varepsilon$ is already in $L^*$."
+    ],
+    "concept": "∅ is the zero of concatenation, {ε} is its one",
+    "common_wrong": [
+      {
+        "answer": [
+          "A",
+          "B"
+        ],
+        "why": "D was missed. Star already allows zero pieces, so putting ε into $L$ first changes nothing."
+      },
+      {
+        "answer": [
+          "B",
+          "C",
+          "D"
+        ],
+        "why": "Union and concatenation were mixed up: $\\varnothing$ wipes out a concatenation, not a union."
+      }
+    ],
+    "blocks": [
+      "fig-empty",
+      "trap-empty-star"
+    ],
+    "source": "nexora"
+  },
+  {
+    "id": "nx-toc-01-01-q06",
+    "type": "NAT",
+    "marks": 1,
+    "text": "Let $L_1=\\{a,ab\\}$ and $L_2=\\{\\varepsilon,b,bb\\}$. How many strings are in $L_1L_2$?",
+    "answer": 4,
+    "solution": [
+      "From $a$: $a,\\ ab,\\ abb$. From $ab$: $ab,\\ abb,\\ abbb$.",
+      "$ab$ and $abb$ each appear twice, and a set keeps one copy.",
+      "$L_1L_2=\\{a,ab,abb,abbb\\}$, so 4 strings."
+    ],
+    "concept": "|L₁L₂| can be smaller than |L₁|·|L₂|",
+    "common_wrong": [
+      {
+        "answer": 6,
+        "why": "$2\\times 3$ counts pairs, not strings. Two pairs repeat a string."
+      }
+    ],
+    "blocks": [
+      "fig-join",
+      "fig-dials"
+    ],
+    "source": "nexora"
+  },
+  {
+    "id": "nx-toc-01-01-q07",
+    "type": "MCQ",
+    "marks": 2,
+    "text": "Let $L_1=\\{a^nb^n\\mid n\\ge 0\\}$ and $L_2=\\{b^na^n\\mid n\\ge 0\\}$. Which set equals $L_1L_2$?",
+    "options": [
+      {
+        "l": "A",
+        "t": "$\\{a^nb^{2n}a^n\\mid n\\ge 0\\}$"
+      },
+      {
+        "l": "B",
+        "t": "$\\{a^ib^ja^k\\mid j=i+k\\}$"
+      },
+      {
+        "l": "C",
+        "t": "$\\{a^ib^ja^k\\mid i=k\\}$"
+      },
+      {
+        "l": "D",
+        "t": "$\\{a^ib^ja^k\\mid i,j,k\\ge 0\\}$"
+      }
+    ],
+    "answer": "B",
+    "solution": [
+      "Give the two counts different names: take $a^ib^i$ from $L_1$ and $b^ka^k$ from $L_2$.",
+      "Joined, they are $a^i\\,b^{i+k}\\,a^k$. The only condition is $j=i+k$.",
+      "Test with $i=1,k=0$: $ab$ is in $L_1L_2$. Option A has no string $ab$, option C needs $i=k$, and option D also allows $a$, which is not in $L_1L_2$."
+    ],
+    "concept": "Rename the counts before joining two languages",
+    "common_wrong": [
+      {
+        "answer": "A",
+        "why": "The same $n$ was used for both halves. The two choices are independent."
+      },
+      {
+        "answer": "D",
+        "why": "The matching inside each half still holds, so $j$ is not free."
+      }
+    ],
+    "blocks": [
+      "fig-join",
+      "fig-dials"
+    ],
+    "source": "nexora"
+  },
+  {
+    "id": "nx-toc-01-01-q08",
+    "type": "MSQ",
+    "marks": 2,
+    "text": "Let $L=\\{a,ab,ba\\}$. Which of these strings are in $L^*$?",
+    "options": [
+      {
+        "l": "A",
+        "t": "$aabba$"
+      },
+      {
+        "l": "B",
+        "t": "$bab$"
+      },
+      {
+        "l": "C",
+        "t": "$baabab$"
+      },
+      {
+        "l": "D",
+        "t": "$abbba$"
+      }
+    ],
+    "answer": [
+      "A",
+      "C"
+    ],
+    "solution": [
+      "$aabba=a\\cdot ab\\cdot ba$, so A is in.",
+      "$bab$: the first $b$ must start $ba$, which leaves a single $b$. No piece is $b$, so B is out.",
+      "$baabab=ba\\cdot ab\\cdot ab$, so C is in.",
+      "$abbba$: every $b$ needs its own $a$ beside it, inside $ab$ or $ba$. There are three letters $b$ and only two letters $a$, so D is out."
+    ],
+    "concept": "Cut into pieces; use a count to rule a string out",
+    "common_wrong": [
+      {
+        "answer": [
+          "A"
+        ],
+        "why": "In $baabab$, cutting $ba\\cdot a\\cdot ba$ first leaves a lone $b$. Back up and cut $ba\\cdot ab$ instead."
+      },
+      {
+        "answer": [
+          "A",
+          "B",
+          "C"
+        ],
+        "why": "$bab$ cannot be cut: both pieces would need the same $a$."
+      }
+    ],
+    "blocks": [
+      "fig-cut",
+      "forced-cut"
+    ],
+    "source": "nexora"
+  },
+  {
+    "id": "nx-toc-01-01-q09",
+    "type": "NAT",
+    "marks": 2,
+    "text": "Let $L=\\{aa,b\\}$. How many strings of length 6 are in $L^*$?",
+    "answer": 13,
+    "solution": [
+      "No piece is the beginning of the other, so each string can be cut in only one way. Counting strings is the same as counting cuts.",
+      "Let $c_n$ be the number for length $n$. The first piece is $b$ (leaving $n-1$) or $aa$ (leaving $n-2$), so $c_n=c_{n-1}+c_{n-2}$.",
+      "$c_0=1,\\ c_1=1,\\ c_2=2,\\ c_3=3,\\ c_4=5,\\ c_5=8,\\ c_6=13$."
+    ],
+    "concept": "Count strings of L* by the first piece",
+    "common_wrong": [
+      {
+        "answer": 8,
+        "why": "The count stopped at length 5, or started with $c_1=0$. The string $b$ has length 1."
+      },
+      {
+        "answer": 64,
+        "why": "$2^6$ counts all strings over $\\{a,b\\}$, including those with an odd run of $a$."
+      }
+    ],
+    "blocks": [
+      "fig-cut",
+      "forced-cut"
+    ],
+    "source": "nexora"
+  },
+  {
+    "id": "nx-toc-01-02-q01",
+    "type": "NAT",
+    "marks": 2,
+    "text": "Let $L=\\{\\varepsilon\\}\\cup\\{0^n\\mid n\\bmod 5\\in\\{1,2\\}\\}$. Take $L^0=\\{\\varepsilon\\}$ and $L^i=L^{i-1}L$ for $i>0$. What is the smallest $k$ with $L^k=L^{k+1}$?",
+    "answer": 3,
+    "solution": [
+      "Work with lengths. $L$ has 0 and $1,2,6,7,11,12,\\dots$",
+      "$L^2$ adds sums of two: the remainders 3 and 4 appear ($3=1+2$, $4=2+2$). Length 5 is still missing, because no two lengths of $L$ add up to 5.",
+      "$L^3$ has $5=1+2+2$, and then $10,15,\\dots$ by using a longer piece. Now every length is there, so $L^3=0^*$.",
+      "$L^4=0^*$ too, and $L^2\\ne L^3$. So $k=3$."
+    ],
+    "concept": "Track lengths power by power until nothing is new",
+    "common_wrong": [
+      {
+        "answer": 2,
+        "why": "$L^2$ still misses $0^5$. Remainder 0 needs three pieces: $1+2+2$."
+      },
+      {
+        "answer": 5,
+        "why": "The pieces with remainder 2 make it faster than one step per remainder."
+      }
+    ],
+    "blocks": [
+      "fig-powers",
+      "ex-powers"
+    ],
+    "source": "nexora"
+  },
+  {
+    "id": "nx-toc-01-02-q02",
+    "type": "MSQ",
+    "marks": 1,
+    "text": "For which languages is $L^+=L^*$?",
+    "options": [
+      {
+        "l": "A",
+        "t": "$\\{\\varepsilon,a\\}$"
+      },
+      {
+        "l": "B",
+        "t": "$\\{a,b\\}$"
+      },
+      {
+        "l": "C",
+        "t": "$\\varnothing$"
+      },
+      {
+        "l": "D",
+        "t": "$\\{a^n\\mid n\\ge 0\\}$"
+      }
+    ],
+    "answer": [
+      "A",
+      "D"
+    ],
+    "solution": [
+      "$L^*=L^+\\cup\\{\\varepsilon\\}$, so the two are equal exactly when $\\varepsilon\\in L^+$.",
+      "$\\varepsilon$ is in $L^+$ only when $\\varepsilon\\in L$: joining pieces gives $\\varepsilon$ only if every piece is $\\varepsilon$.",
+      "A and D contain $\\varepsilon$ (in D take $n=0$). B does not. For C, $\\varnothing^+=\\varnothing$ but $\\varnothing^*=\\{\\varepsilon\\}$."
+    ],
+    "concept": "L⁺ contains ε exactly when L does",
+    "common_wrong": [
+      {
+        "answer": [
+          "A",
+          "C",
+          "D"
+        ],
+        "why": "$\\varnothing^*$ is $\\{\\varepsilon\\}$, not $\\varnothing$, so C fails."
+      },
+      {
+        "answer": [
+          "A"
+        ],
+        "why": "D was missed: $n=0$ puts $\\varepsilon$ in the language."
+      }
+    ],
+    "blocks": [
+      "fig-powers",
+      "ex-powers"
+    ],
+    "source": "nexora"
+  },
+  {
+    "id": "nx-toc-01-02-q03",
+    "type": "MCQ",
+    "marks": 2,
+    "text": "For most languages below, some $k\\ge 0$ gives $L^k=L^{k+1}$. For which language is there **no** such $k$?",
+    "options": [
+      {
+        "l": "A",
+        "t": "$\\{\\varepsilon\\}$"
+      },
+      {
+        "l": "B",
+        "t": "$\\varnothing$"
+      },
+      {
+        "l": "C",
+        "t": "$\\{\\varepsilon,0\\}$"
+      },
+      {
+        "l": "D",
+        "t": "$\\{0^n\\mid n\\ge 0\\}$"
+      }
+    ],
+    "answer": "C",
+    "solution": [
+      "$\\{\\varepsilon\\}$: $L^0=L^1=\\{\\varepsilon\\}$, so $k=0$ works.",
+      "$\\varnothing$: $L^0=\\{\\varepsilon\\}$, $L^1=\\varnothing$, $L^2=\\varnothing$, so $k=1$ works.",
+      "$\\{\\varepsilon,0\\}$: $L^k$ holds the lengths 0 to $k$. Each power adds the string $0^{k+1}$, so no two powers in a row are equal.",
+      "$0^*$: $L^1=L^2=0^*$, so $k=1$ works. The answer is C."
+    ],
+    "concept": "A finite language with a non-empty string never stops growing",
+    "common_wrong": [
+      {
+        "answer": "B",
+        "why": "$\\varnothing^0$ is $\\{\\varepsilon\\}$, but from the first power on everything is $\\varnothing$, so the powers do settle."
+      },
+      {
+        "answer": "D",
+        "why": "An infinite language can settle at once: $0^*0^*=0^*$."
+      }
+    ],
+    "blocks": [
+      "fig-powers",
+      "ex-powers"
+    ],
+    "source": "nexora"
+  },
+  {
+    "id": "nx-toc-01-02-q04",
+    "type": "MCQ",
+    "marks": 1,
+    "text": "For all languages $L_1$ and $L_2$, which one equals $(L_1L_2^*)^R$?",
+    "options": [
+      {
+        "l": "A",
+        "t": "$L_1^R(L_2^R)^*$"
+      },
+      {
+        "l": "B",
+        "t": "$(L_2^R)^*L_1^R$"
+      },
+      {
+        "l": "C",
+        "t": "$(L_2^RL_1^R)^*$"
+      },
+      {
+        "l": "D",
+        "t": "$L_2^*L_1$"
+      }
+    ],
+    "answer": "B",
+    "solution": [
+      "It is a join of $L_1$ and $L_2^*$. Reversal turns the join round: $(L_2^*)^R\\,L_1^R$.",
+      "The star stays outside: $(L_2^*)^R=(L_2^R)^*$. So the answer is $(L_2^R)^*L_1^R$.",
+      "Check with $L_1=\\{a\\}$ and $L_2=\\{b\\}$: `abb` backwards is `bba`, which is in $b^*a$. Options A and C would put the a first or star it."
+    ],
+    "concept": "Reversal turns a join round and passes through a star",
+    "common_wrong": [
+      {
+        "answer": "A",
+        "why": "The two parts must change places."
+      },
+      {
+        "answer": "D",
+        "why": "The strings of each part must be read backwards too. Take $L_1=\\{ab\\}$."
+      }
+    ],
+    "blocks": [
+      "fig-reverse",
+      "read-back"
+    ],
+    "source": "nexora"
+  },
+  {
+    "id": "nx-toc-01-02-q05",
+    "type": "NAT",
+    "marks": 1,
+    "text": "How many strings $w$ of length 7 over $\\{a,b\\}$ satisfy $w=w^R$?",
+    "answer": 16,
+    "solution": [
+      "$w=w^R$ says that symbol 1 equals symbol 7, symbol 2 equals symbol 6, and symbol 3 equals symbol 5.",
+      "So the first 4 symbols are free, the middle one included, and the last 3 are forced.",
+      "$2^4=16$."
+    ],
+    "concept": "In a palindrome the first half decides the rest",
+    "common_wrong": [
+      {
+        "answer": 8,
+        "why": "The middle symbol was forgotten. It has no partner, so it is free."
+      },
+      {
+        "answer": 128,
+        "why": "This counts every string of length 7."
+      }
+    ],
+    "blocks": [
+      "fig-reverse",
+      "ex-reverse"
+    ],
+    "source": "nexora"
+  },
+  {
+    "id": "nx-toc-01-02-q06",
+    "type": "MSQ",
+    "marks": 2,
+    "text": "Which statements are true for **all** languages $L_1$ and $L_2$?",
+    "options": [
+      {
+        "l": "A",
+        "t": "$(L_1^*L_2^*)^*=(L_1\\cup L_2)^*$"
+      },
+      {
+        "l": "B",
+        "t": "$(L_1^*L_2)^*=(L_1\\cup L_2)^*$"
+      },
+      {
+        "l": "C",
+        "t": "$(L_1L_2)^*L_1=L_1(L_2L_1)^*$"
+      },
+      {
+        "l": "D",
+        "t": "$(L_1L_2)^*=L_1^*L_2^*$"
+      }
+    ],
+    "answer": [
+      "A",
+      "C"
+    ],
+    "solution": [
+      "A is true: the inside $L_1^*L_2^*$ holds every piece of $L_1$ and of $L_2$ and is built only from them, so its star is $(L_1\\cup L_2)^*$.",
+      "B is false: with $L_1=\\{a\\}$ and $L_2=\\{b\\}$, the string $a$ is on the right only. On the left every string except $\\varepsilon$ ends in $b$.",
+      "C is true: both sides read $L_1$, then any number of times $L_2L_1$.",
+      "D is false: with $\\{a\\}$ and $\\{b\\}$, $abab$ is on the left only."
+    ],
+    "concept": "Break a claim with tiny sets, prove it by reading the pieces",
+    "common_wrong": [
+      {
+        "answer": [
+          "A",
+          "B",
+          "C"
+        ],
+        "why": "In B the inside does not hold $L_1$ alone."
+      },
+      {
+        "answer": [
+          "A",
+          "C",
+          "D"
+        ],
+        "why": "In D the right side needs all pieces of $L_1$ first."
+      }
+    ],
+    "blocks": [
+      "fig-laws",
+      "test-small",
+      "sandwich"
+    ],
+    "source": "nexora"
+  },
+  {
+    "id": "nx-toc-01-02-q07",
+    "type": "MSQ",
+    "marks": 1,
+    "text": "Which statements are true for **every** language $L$?",
+    "options": [
+      {
+        "l": "A",
+        "t": "$L^*L^*=L^*$"
+      },
+      {
+        "l": "B",
+        "t": "$(L^*)^*=L^*$"
+      },
+      {
+        "l": "C",
+        "t": "$L^+L^+=L^+$"
+      },
+      {
+        "l": "D",
+        "t": "$L^+L^*=L^+$"
+      }
+    ],
+    "answer": [
+      "A",
+      "B",
+      "D"
+    ],
+    "solution": [
+      "A is true: any number of pieces, then any number again, is any number.",
+      "B is true: a piece of $L^*$ is itself made of pieces of $L$.",
+      "C is false: $L^+L^+$ needs at least two pieces. With $L=\\{a\\}$ it has no $a$.",
+      "D is true: at least one piece, then any number, is at least one."
+    ],
+    "concept": "Read star as “any number” and plus as “at least one”",
+    "common_wrong": [
+      {
+        "answer": [
+          "A",
+          "B"
+        ],
+        "why": "D was missed: one or more, then zero or more, is one or more."
+      },
+      {
+        "answer": [
+          "A",
+          "B",
+          "C",
+          "D"
+        ],
+        "why": "$L^+L^+$ has at least two pieces, so it can lose the single ones."
+      }
+    ],
+    "blocks": [
+      "fig-laws",
+      "test-small"
+    ],
+    "source": "nexora"
+  },
+  {
+    "id": "nx-toc-01-02-q08",
+    "type": "NAT",
+    "marks": 2,
+    "text": "How many **different** subsequences does the string $abac$ have, counting $\\varepsilon$?",
+    "answer": 14,
+    "solution": [
+      "Double for each letter: $1$, then $2$ after a, $4$ after b.",
+      "The next a came before. Double to 8 and take back the 1 you had before the first a: 7.",
+      "c is new: $2\\cdot 7=14$."
+    ],
+    "concept": "A repeated letter gives some subsequences twice",
+    "common_wrong": [
+      {
+        "answer": 16,
+        "why": "$2^4$ counts $a$, $ac$ twice: once with each a."
+      },
+      {
+        "answer": 10,
+        "why": "This counts substrings with $\\varepsilon$, which may not skip a symbol."
+      }
+    ],
+    "blocks": [
+      "fig-choose",
+      "double-take-back"
+    ],
+    "source": "nexora"
+  },
+  {
+    "id": "nx-toc-01-02-q09",
+    "type": "NAT",
+    "marks": 1,
+    "text": "How many languages over $\\{a,b\\}$ contain only strings of length 2 or less?",
+    "answer": 128,
+    "solution": [
+      "The strings to choose from: $\\varepsilon$, 2 of length 1 and 4 of length 2. That is $2^3-1=7$.",
+      "Each one is in the language or not: $2^7=128$. The empty language is one of them."
+    ],
+    "concept": "Count the strings first, then the sets of strings",
+    "common_wrong": [
+      {
+        "answer": 64,
+        "why": "$\\varepsilon$ was left out. Its length is 0, so it may be chosen."
+      },
+      {
+        "answer": 16,
+        "why": "Only the four strings of length 2 were used."
+      }
+    ],
+    "blocks": [
+      "fig-choose",
+      "ex-choose",
+      "one-less"
+    ],
+    "source": "nexora"
+  },
+  {
+    "id": "nx-toc-01-02-q10",
+    "type": "NAT",
+    "marks": 2,
+    "text": "How many binary strings of length 6 do **not** contain $111$?",
+    "answer": 44,
+    "solution": [
+      "A good string is ε, 1, 11, or ends in $0$, $01$ or $011$ after a good string. So $x_n=x_{n-1}+x_{n-2}+x_{n-3}$.",
+      "Start with $x_0,x_1,x_2=1,2,4$.",
+      "Then $7,13,24,44$. So $x_6=44$."
+    ],
+    "concept": "Grow only the good strings",
+    "common_wrong": [
+      {
+        "answer": 21,
+        "why": "This is the count for no $11$."
+      },
+      {
+        "answer": 24,
+        "why": "This is length 5. Start counting at $x_0$."
+      }
+    ],
+    "blocks": [
+      "fig-grow",
+      "ex-grow"
+    ],
+    "source": "nexora"
+  },
+  {
+    "id": "nx-toc-01-02-q11",
+    "type": "NAT",
+    "marks": 2,
+    "text": "How many binary strings of length 6 contain $00$ at least once?",
+    "answer": 43,
+    "solution": [
+      "At least one is everything minus none. There are $2^6=64$ strings.",
+      "With no $00$ the counts are $x_1=2$, $x_2=3$, then $5,8,13,21$. So $x_6=21$.",
+      "$64-21=43$."
+    ],
+    "concept": "At least one: count the strings with none",
+    "common_wrong": [
+      {
+        "answer": 21,
+        "why": "These are the strings without $00$."
+      },
+      {
+        "answer": 80,
+        "why": "5 places times $2^4$ counts a string once for each $00$ in it."
+      }
+    ],
+    "blocks": [
+      "fig-twins",
+      "fig-grow"
+    ],
+    "source": "nexora"
+  },
+  {
+    "id": "nx-toc-01-02-q12",
+    "type": "MCQ",
+    "marks": 2,
+    "text": "Let $x_n$ be the number of strings of length $n$ over $\\{a,b,c\\}$ that do not contain $aa$. Which recurrence holds for all $n\\ge 2$, with $x_0=1$?",
+    "options": [
+      {
+        "l": "A",
+        "t": "$x_n=2x_{n-1}+x_{n-2}$"
+      },
+      {
+        "l": "B",
+        "t": "$x_n=2x_{n-1}+2x_{n-2}$"
+      },
+      {
+        "l": "C",
+        "t": "$x_n=3x_{n-1}-x_{n-2}$"
+      },
+      {
+        "l": "D",
+        "t": "$x_n=x_{n-1}+x_{n-2}$"
+      }
+    ],
+    "answer": "B",
+    "solution": [
+      "A good string ends in b or c after any good string: $2x_{n-1}$ ways.",
+      "Or it ends in a. The symbol before is b or c, after any good string: $2x_{n-2}$ ways.",
+      "So $x_n=2x_{n-1}+2x_{n-2}$. Check: $x_1=3$, $x_2=2\\cdot 3+2\\cdot 1=8=9-1$."
+    ],
+    "concept": "Split by the last symbol",
+    "common_wrong": [
+      {
+        "answer": "C",
+        "why": "It fits $x_2=8$ and then gives 21. The real $x_3$ is 22, so test one length more."
+      },
+      {
+        "answer": "A",
+        "why": "The symbol before the last a has two choices, b or c."
+      }
+    ],
+    "blocks": [
+      "fig-grow",
+      "test-recurrence"
+    ],
+    "source": "nexora"
+  },
+  {
+    "id": "nx-toc-01-02-q13",
+    "type": "NAT",
+    "marks": 2,
+    "text": "How many binary strings have six 0s and three 1s, with no two 1s next to each other?",
+    "answer": 35,
+    "solution": [
+      "Put down the six 0s. They leave 7 gaps, the two ends included.",
+      "Each gap takes at most one 1, so choose 3 of the 7 gaps: $\\binom{7}{3}=35$."
+    ],
+    "concept": "Place the free symbols first, then fill the gaps",
+    "common_wrong": [
+      {
+        "answer": 20,
+        "why": "$\\binom{6}{3}$ forgets one end. Six 0s leave 7 gaps, not 6."
+      },
+      {
+        "answer": 84,
+        "why": "$\\binom{9}{3}$ places the 1s anywhere, so they may touch."
+      }
+    ],
+    "blocks": [
+      "fig-twins",
+      "ex-gaps"
+    ],
+    "source": "nexora"
+  }
+]

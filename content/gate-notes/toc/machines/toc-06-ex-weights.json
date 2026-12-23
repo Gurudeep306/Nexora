@@ -1,0 +1,21 @@
+{
+  "kind": "grammar",
+  "view": "plane",
+  "title": "Back to the line after every pair",
+  "hint": "The point is never more than one step from the line.",
+  "rules": [
+    "S → aB | bA",
+    "A → a | aS",
+    "B → b | bS"
+  ],
+  "plane": {
+    "x": "a",
+    "y": "b",
+    "claim": "Every string from S has as many a’s as b’s, so the walk ends on the line."
+  },
+  "tries": [
+    "abba",
+    "baab",
+    "aabb"
+  ]
+}

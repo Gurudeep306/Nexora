@@ -1,0 +1,117 @@
+{
+ "title": "One ball, three cups",
+ "hint": "s swaps cups 1 and 2, t swaps cups 2 and 3. The state is the cup with the ball.",
+ "tabs": [
+  "build",
+  "run"
+ ],
+ "tries": [
+  "stts",
+  "sts",
+  "st"
+ ],
+ "machine": {
+  "alphabet": [
+   "s",
+   "t"
+  ],
+  "start": "1",
+  "accept": [
+   "1"
+  ],
+  "states": [
+   {
+    "id": "1",
+    "at": [
+     0,
+     0
+    ],
+    "means": "the ball is under cup 1"
+   },
+   {
+    "id": "2",
+    "at": [
+     1.5,
+     0
+    ],
+    "means": "the ball is under cup 2"
+   },
+   {
+    "id": "3",
+    "at": [
+     3,
+     0
+    ],
+    "means": "the ball is under cup 3"
+   }
+  ],
+  "delta": {
+   "1": {
+    "s": "2",
+    "t": "1"
+   },
+   "2": {
+    "s": "1",
+    "t": "3"
+   },
+   "3": {
+    "s": "3",
+    "t": "2"
+   }
+  }
+ },
+ "steps": [
+  {
+   "title": "Follow the ball",
+   "text": "The question asks where the ball is, not where every cup is.",
+   "states": [
+    "1",
+    "2",
+    "3"
+   ]
+  },
+  {
+   "title": "s swaps 1 and 2",
+   "text": "A ball under cup 3 does not move.",
+   "arcs": [
+    [
+     "1",
+     "s"
+    ],
+    [
+     "2",
+     "s"
+    ],
+    [
+     "3",
+     "s"
+    ]
+   ]
+  },
+  {
+   "title": "t swaps 2 and 3",
+   "text": "A ball under cup 1 does not move.",
+   "arcs": [
+    [
+     "1",
+     "t"
+    ],
+    [
+     "2",
+     "t"
+    ],
+    [
+     "3",
+     "t"
+    ]
+   ]
+  },
+  {
+   "title": "Accept cup 1",
+   "text": "Three states. Following the whole arrangement would give 3! = 6.",
+   "accept": [
+    "1"
+   ]
+  }
+ ]
+}

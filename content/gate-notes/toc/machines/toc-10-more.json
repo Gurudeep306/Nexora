@@ -1,0 +1,76 @@
+{
+  "kind": "decide",
+  "title": "Three machines between a PDA and a Turing machine",
+  "hint": "An LBA may only use the cells of its input. A decider is a Turing machine that always halts.",
+  "scene": "table",
+  "cols": [
+    "DPDA",
+    "LBA",
+    "Decider"
+  ],
+  "rows": [
+    {
+      "q": "Is w in L?",
+      "cells": [
+        true,
+        true,
+        true
+      ],
+      "say": "Run it. The first and the last always stop. An LBA has finitely many configurations on w, so if one repeats, it loops."
+    },
+    {
+      "q": "Is L empty?",
+      "cells": [
+        true,
+        false,
+        false
+      ],
+      "say": "Deterministic PDA: as for a CFG. An LBA or a decider can check a written run of any Turing machine, so “is anything accepted?” is that machine’s halting."
+    },
+    {
+      "q": "Is L finite?",
+      "cells": [
+        true,
+        false,
+        false
+      ],
+      "say": "Deterministic PDA: as for a CFG. The other two are undecidable: L can be all inputs that are too short for M to have halted."
+    },
+    {
+      "q": "Is L = Σ*?",
+      "cells": [
+        true,
+        false,
+        false
+      ],
+      "say": "Deterministic PDAs are closed under complement. So swap, then test emptiness. The other two are closed as well, but their emptiness is undecidable."
+    },
+    {
+      "q": "Is L₁ = L₂?",
+      "cells": [
+        true,
+        false,
+        false
+      ],
+      "say": "For deterministic PDAs it is decidable, a famous result of 1997. For the other two, let the second machine accept nothing. Then it is emptiness."
+    },
+    {
+      "q": "Is L₁ ∩ L₂ = ∅?",
+      "cells": [
+        false,
+        false,
+        false
+      ],
+      "say": "This one fails for deterministic PDAs too. Each of the two checks one half of a written run, and a common string is a whole run."
+    },
+    {
+      "q": "Is L regular?",
+      "cells": [
+        true,
+        false,
+        false
+      ],
+      "say": "Decidable for a deterministic PDA. For the other two it is undecidable, as it already was for a CFG."
+    }
+  ]
+}

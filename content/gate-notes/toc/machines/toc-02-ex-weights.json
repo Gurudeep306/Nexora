@@ -1,0 +1,138 @@
+{
+ "title": "a counts 1, b counts 2, mod 4",
+ "hint": "A state’s name is a’s + 2 · b’s, mod 4.",
+ "tabs": [
+  "build",
+  "run"
+ ],
+ "tries": [
+  "aab",
+  "bb",
+  "ab"
+ ],
+ "machine": {
+  "alphabet": [
+   "a",
+   "b"
+  ],
+  "start": "0",
+  "accept": [
+   "0"
+  ],
+  "states": [
+   {
+    "id": "0",
+    "at": [
+     0,
+     0
+    ],
+    "means": "the value is 0 mod 4"
+   },
+   {
+    "id": "1",
+    "at": [
+     1.7,
+     0
+    ],
+    "means": "the value is 1 mod 4"
+   },
+   {
+    "id": "2",
+    "at": [
+     1.7,
+     1.7
+    ],
+    "means": "the value is 2 mod 4"
+   },
+   {
+    "id": "3",
+    "at": [
+     0,
+     1.7
+    ],
+    "means": "the value is 3 mod 4"
+   }
+  ],
+  "delta": {
+   "0": {
+    "a": "1",
+    "b": "2"
+   },
+   "1": {
+    "a": "2",
+    "b": "3"
+   },
+   "2": {
+    "a": "3",
+    "b": "0"
+   },
+   "3": {
+    "a": "0",
+    "b": "1"
+   }
+  }
+ },
+ "steps": [
+  {
+   "title": "One value, not two counts",
+   "text": "The question asks about a’s + 2 · b’s only. Keep that number mod 4.",
+   "states": [
+    "0",
+    "1",
+    "2",
+    "3"
+   ]
+  },
+  {
+   "title": "a goes one step",
+   "text": "It adds 1.",
+   "arcs": [
+    [
+     "0",
+     "a"
+    ],
+    [
+     "1",
+     "a"
+    ],
+    [
+     "2",
+     "a"
+    ],
+    [
+     "3",
+     "a"
+    ]
+   ]
+  },
+  {
+   "title": "b goes two steps",
+   "text": "It adds 2, so it jumps across the ring.",
+   "arcs": [
+    [
+     "0",
+     "b"
+    ],
+    [
+     "1",
+     "b"
+    ],
+    [
+     "2",
+     "b"
+    ],
+    [
+     "3",
+     "b"
+    ]
+   ]
+  },
+  {
+   "title": "Accept 0",
+   "text": "Four states. A grid of a’s mod 4 and b’s mod 2 would have had 8.",
+   "accept": [
+    "0"
+   ]
+  }
+ ]
+}

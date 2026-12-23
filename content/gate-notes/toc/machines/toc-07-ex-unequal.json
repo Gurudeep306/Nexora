@@ -1,0 +1,97 @@
+{
+ "kind": "pushdown",
+ "title": "Different numbers, any order",
+ "show": "machine",
+ "tabs": [
+  "run"
+ ],
+ "view": "stack",
+ "picks": [
+  {
+   "says": "different numbers of a’s and b’s",
+   "tries": [
+    "aab",
+    "b",
+    "abba"
+   ],
+   "machine": {
+    "alphabet": [
+     "a",
+     "b"
+    ],
+    "states": [
+     {
+      "id": "p"
+     },
+     {
+      "id": "f"
+     }
+    ],
+    "start": "p",
+    "bottom": "Z",
+    "accept": [
+     "f"
+    ],
+    "by": "final",
+    "moves": [
+     [
+      "p",
+      "a",
+      "Z",
+      "p",
+      "AZ"
+     ],
+     [
+      "p",
+      "a",
+      "A",
+      "p",
+      "AA"
+     ],
+     [
+      "p",
+      "a",
+      "B",
+      "p",
+      ""
+     ],
+     [
+      "p",
+      "b",
+      "Z",
+      "p",
+      "BZ"
+     ],
+     [
+      "p",
+      "b",
+      "B",
+      "p",
+      "BB"
+     ],
+     [
+      "p",
+      "b",
+      "A",
+      "p",
+      ""
+     ],
+     [
+      "p",
+      "",
+      "A",
+      "f",
+      "A"
+     ],
+     [
+      "p",
+      "",
+      "B",
+      "f",
+      "B"
+     ]
+    ]
+   }
+  }
+ ]
+}

@@ -1,14 +1,14 @@
 /*
   The frame around every /admin page under Nexora Ink (docs/redesign/06 F0):
   nothing from the member app (no member top bar, Dock, Ask or mic), only the
-  look, the page title and the route progress. The console itself
+  look and the page title. The console itself
   (InkConsole) is drawn by AdminPage; the problem editor gets a slim bar back
   to Authored problems.
 */
 import { useLayoutEffect } from 'react'
 import { Outlet, useLocation } from 'react-router-dom'
 import { LookSync } from '@/components/look/LookSync'
-import { RouteProgress } from '@/components/layout/RouteProgress'
+import { InPage } from '@/lib/inPage'
 import { PageTitle } from '@/components/shell/PageTitle'
 import { PageErrorBoundary } from '@/components/shell/feedback/PageError'
 import { BackLink } from './BackLink'
@@ -26,10 +26,9 @@ export function AdminFrame() {
     }
   }, [])
   return (
-    <>
+    <InPage value={true}>
       <LookSync />
       <PageTitle />
-      <RouteProgress />
       {editor ? (
         <div className="aci-editor">
           <header className="aci-editor-top">
@@ -46,6 +45,6 @@ export function AdminFrame() {
           <Outlet />
         </PageErrorBoundary>
       )}
-    </>
+    </InPage>
   )
 }

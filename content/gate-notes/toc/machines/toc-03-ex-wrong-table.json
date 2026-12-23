@@ -1,0 +1,68 @@
+{
+ "kind": "pair-table",
+ "title": "A full group of three",
+ "hint": "AB, AC and BC are empty together.",
+ "machines": [
+  {
+   "name": "Three equal states",
+   "machine": {
+    "alphabet": [
+     "a",
+     "b"
+    ],
+    "start": "A",
+    "accept": [
+     "D"
+    ],
+    "states": [
+     {
+      "id": "A",
+      "at": [
+       0,
+       0
+      ]
+     },
+     {
+      "id": "B",
+      "at": [
+       1.3,
+       0
+      ]
+     },
+     {
+      "id": "C",
+      "at": [
+       0,
+       1.3
+      ]
+     },
+     {
+      "id": "D",
+      "at": [
+       1.3,
+       1.3
+      ]
+     }
+    ],
+    "delta": {
+     "A": {
+      "a": "B",
+      "b": "D"
+     },
+     "B": {
+      "a": "C",
+      "b": "D"
+     },
+     "C": {
+      "a": "A",
+      "b": "D"
+     },
+     "D": {
+      "a": "D",
+      "b": "D"
+     }
+    }
+   }
+  }
+ ]
+}
