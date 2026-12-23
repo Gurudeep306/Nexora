@@ -183,7 +183,11 @@ export function dvRun(s: Dv, max = 40): Dv[] {
   const out = [s]
   while (out.length <= max) {
     const next = dvSend(out.at(-1)!)
-    if (costs(next) === costs(out.at(-1)!)) break
+    if (costs(next) === costs(out.at(-1)!)) {
+      // Same tables, but by now everybody has also heard the last vectors: that is what a router remembers when a link breaks.
+      out[out.length - 1] = next
+      break
+    }
     out.push(next)
   }
   return out
