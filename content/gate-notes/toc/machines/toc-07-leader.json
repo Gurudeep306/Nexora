@@ -1,0 +1,141 @@
+{
+ "kind": "pushdown",
+ "title": "The stack keeps only the lead",
+ "hint": "The stack never holds A and B together. One letter cancels the other.",
+ "show": "machine",
+ "tabs": [
+  "build",
+  "run"
+ ],
+ "view": "stack",
+ "picks": [
+  {
+   "says": "as many a’s as b’s, in any order",
+   "tries": [
+    "abba",
+    "baab",
+    "aabba",
+    "bbaa"
+   ],
+   "machine": {
+    "alphabet": [
+     "a",
+     "b"
+    ],
+    "states": [
+     {
+      "id": "level",
+      "means": "nobody is ahead"
+     },
+     {
+      "id": "ahead",
+      "means": "the stack holds the letters that are ahead"
+     }
+    ],
+    "start": "level",
+    "bottom": "Z",
+    "accept": [
+     "level"
+    ],
+    "by": "final",
+    "moves": [
+     [
+      "level",
+      "a",
+      "Z",
+      "ahead",
+      "AZ"
+     ],
+     [
+      "level",
+      "b",
+      "Z",
+      "ahead",
+      "BZ"
+     ],
+     [
+      "ahead",
+      "a",
+      "A",
+      "ahead",
+      "AA"
+     ],
+     [
+      "ahead",
+      "b",
+      "B",
+      "ahead",
+      "BB"
+     ],
+     [
+      "ahead",
+      "a",
+      "B",
+      "ahead",
+      ""
+     ],
+     [
+      "ahead",
+      "b",
+      "A",
+      "ahead",
+      ""
+     ],
+     [
+      "ahead",
+      "",
+      "Z",
+      "level",
+      "Z"
+     ]
+    ]
+   },
+   "steps": [
+    {
+     "title": "Nobody is ahead at the start",
+     "text": "Zero a’s and zero b’s are equal, so the start state accepts.",
+     "states": [
+      "level"
+     ],
+     "accept": [
+      "level"
+     ]
+    },
+    {
+     "title": "The first letter takes the lead",
+     "text": "Store it. A on the stack means: one a more than b’s. B means the opposite.",
+     "states": [
+      "ahead"
+     ],
+     "moves": [
+      0,
+      1
+     ]
+    },
+    {
+     "title": "The leader’s letter adds to the lead",
+     "text": "The same letter as on top is pushed. The lead grows by one.",
+     "moves": [
+      2,
+      3
+     ]
+    },
+    {
+     "title": "The other letter cancels one",
+     "text": "It pops one symbol. Nothing new is stored, because the lead got smaller.",
+     "moves": [
+      4,
+      5
+     ]
+    },
+    {
+     "title": "Z shows: level again",
+     "text": "No lead is left. Go back to the accepting state without reading.",
+     "moves": [
+      6
+     ]
+    }
+   ]
+  }
+ ]
+}

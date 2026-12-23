@@ -1,0 +1,29 @@
+{
+  "kind": "turing",
+  "show": "rings",
+  "title": "Three ways to write a comment or a token",
+  "hint": "The filled chip is the new one in each step.",
+  "drops": [
+    {
+      "title": "A number like 42 or 3.14",
+      "text": "Digits, at most one point, digits. A few states are enough.",
+      "items": [
+        { "label": "3.14", "ring": "REG" }
+      ]
+    },
+    {
+      "title": "A comment without nesting",
+      "text": "After /* wait for the first */. One state for “inside” and one for “just read *”.",
+      "items": [
+        { "label": "/* … */ flat", "ring": "REG" }
+      ]
+    },
+    {
+      "title": "A comment inside a comment",
+      "text": "Now the depth must be counted, and the depth has no limit.",
+      "items": [
+        { "label": "/* … */ nested", "ring": "DCFL" }
+      ]
+    }
+  ]
+}

@@ -1,0 +1,20 @@
+{
+ "kind": "compiler",
+ "view": "blocks/name",
+ "title": "Name the change",
+ "data": {
+  "before": [
+   "k = 8",
+   "t = k * x",
+   "u = t + y"
+  ],
+  "after": [
+   "k = 8",
+   "t = 8 * x",
+   "u = t + y"
+  ],
+  "need": [
+   "u"
+  ]
+ }
+}

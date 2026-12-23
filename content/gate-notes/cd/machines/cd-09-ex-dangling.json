@@ -1,0 +1,19 @@
+{
+  "kind": "compiler",
+  "view": "runtime/run",
+  "title": "The address of a local variable",
+  "data": {
+    "focus": "memory",
+    "fixed": true,
+    "program": [
+      "int *make(v) {",
+      "  int x = v + 1;",
+      "  return &x;",
+      "}",
+      "void main() {",
+      "  int *p = make(4);",
+      "  print(*p);",
+      "}"
+    ]
+  }
+}

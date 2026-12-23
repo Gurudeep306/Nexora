@@ -1,0 +1,23 @@
+{
+  "kind": "compiler",
+  "view": "repair/both",
+  "title": "A list grows at one end",
+  "data": {
+    "left": {
+      "name": "Left",
+      "rules": [
+        "L → L , id | id"
+      ]
+    },
+    "right": {
+      "name": "Right",
+      "rules": [
+        "L → id , L | id"
+      ]
+    },
+    "tries": [
+      "id , id , id",
+      "id"
+    ]
+  }
+}

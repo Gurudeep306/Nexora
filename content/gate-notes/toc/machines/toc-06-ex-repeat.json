@@ -1,0 +1,7 @@
+{
+  "kind": "grammar",
+  "view": "height",
+  "title": "Height 3: at most four symbols",
+  "hint": "Go from 3 to 4 and watch the longest path.",
+  "n": 3
+}

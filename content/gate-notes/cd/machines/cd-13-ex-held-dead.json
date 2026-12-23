@@ -1,0 +1,18 @@
+{
+  "kind": "compiler",
+  "view": "registers/bars",
+  "title": "A dead result takes a register",
+  "data": {
+    "programs": [
+      {
+        "name": "Code",
+        "lines": [
+          "a = 1",
+          "b = 2",
+          "c = a * b",
+          "return a + b"
+        ]
+      }
+    ]
+  }
+}

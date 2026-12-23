@@ -1,0 +1,24 @@
+/*
+  Nexora Motion: draws an embedded figure (:::machine) by its kind. Each kind
+  is its own chunk, so a lesson loads only the drawings it shows. How to add
+  one: figures.ts.
+*/
+import { lazy, type ComponentType } from 'react'
+import type { FigureSpec } from './figures.ts'
+
+const Automaton = lazy(() => import('./automata/MachineFigure.tsx').then((m) => ({ default: m.MachineFigure })))
+const KINDS: Record<string, ComponentType<{ spec: never }>> = {
+  pushdown: lazy(() => import('./pushdown/PushdownFigure.tsx').then((m) => ({ default: m.PushdownFigure }))),
+  turing: lazy(() => import('./turing/TuringFigure.tsx').then((m) => ({ default: m.TuringFigure }))),
+  decide: lazy(() => import('./decide/DecideFigure.tsx').then((m) => ({ default: m.DecideFigure }))),
+  matching: lazy(() => import('./matching/MatchingFigure.tsx').then((m) => ({ default: m.MatchingFigure }))),
+  revision: lazy(() => import('./revision/RevisionFigure.tsx').then((m) => ({ default: m.RevisionFigure }))),
+  compiler: lazy(() => import('./compiler/CompilerFigure.tsx').then((m) => ({ default: m.CompilerFigure }))),
+  grammar: lazy(() => import('./grammars/GrammarFigure.tsx').then((m) => ({ default: m.GrammarFigure }))),
+}
+
+export function FigureByKind({ spec }: { spec: FigureSpec }) {
+  // MachineFigure draws automata and the constructions on them (motion/nfa); the build has refused any other kind.
+  const Kind = ((spec.kind && KINDS[spec.kind]) || Automaton) as ComponentType<{ spec: FigureSpec }>
+  return <Kind spec={spec} />
+}

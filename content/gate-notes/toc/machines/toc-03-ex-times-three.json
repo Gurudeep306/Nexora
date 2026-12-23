@@ -1,0 +1,75 @@
+{
+ "kind": "writes",
+ "title": "The carry is the state",
+ "hint": "Give the number two extra zeros on the left, so that the carry can come out.",
+ "tries": [
+  "10100",
+  "11000",
+  "0100"
+ ],
+ "writers": [
+  {
+   "name": "Times 3",
+   "writer": {
+    "alphabet": [
+     "0",
+     "1"
+    ],
+    "start": "0",
+    "states": [
+     {
+      "id": "0",
+      "at": [
+       0.0,
+       0
+      ]
+     },
+     {
+      "id": "1",
+      "at": [
+       1.3,
+       0
+      ]
+     },
+     {
+      "id": "2",
+      "at": [
+       2.6,
+       0
+      ]
+     }
+    ],
+    "next": {
+     "0": {
+      "0": "0",
+      "1": "1"
+     },
+     "1": {
+      "0": "0",
+      "1": "2"
+     },
+     "2": {
+      "0": "1",
+      "1": "2"
+     }
+    },
+    "out": {
+     "0": {
+      "0": "0",
+      "1": "1"
+     },
+     "1": {
+      "0": "1",
+      "1": "0"
+     },
+     "2": {
+      "0": "0",
+      "1": "1"
+     }
+    }
+   },
+   "says": "The state is the carry: 0, 1 or 2. For a bit b the machine works out 3b + carry, writes its last bit and keeps the rest.",
+   "number": true
+  }
+ ]
+}

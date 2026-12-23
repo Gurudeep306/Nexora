@@ -1,0 +1,22 @@
+{
+ "title": "Length at most 2",
+ "hint": "Everything short is accepted.",
+ "tabs": [
+  "build",
+  "run"
+ ],
+ "tries": [
+  "ab",
+  "aba",
+  ""
+ ],
+ "family": {
+  "kind": "count",
+  "op": "at-most",
+  "n": 2,
+  "alphabet": [
+   "a",
+   "b"
+  ]
+ }
+}

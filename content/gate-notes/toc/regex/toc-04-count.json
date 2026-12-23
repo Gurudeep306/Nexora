@@ -1,0 +1,11 @@
+{
+  "title": "Count by length, and count nothing twice",
+  "kind": "count",
+  "parts": [
+    "0*1*",
+    "1*0*"
+  ],
+  "length": 4,
+  "goal": "out",
+  "hint": "Struck strings were already taken by the first expression."
+}

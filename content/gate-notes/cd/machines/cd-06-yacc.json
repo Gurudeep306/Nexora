@@ -1,0 +1,13 @@
+{
+  "kind": "compiler",
+  "view": "lr/yacc",
+  "title": "Settle the clash, change the value",
+  "hint": "Change what is declared and watch the tree turn.",
+  "data": {
+    "tries": [
+      "2×3+4",
+      "2+3×4",
+      "1+2+3"
+    ]
+  }
+}

@@ -4,6 +4,7 @@
   that comes back here. No Dock and no menus; nothing asks for an account
   until the visitor saves or reports a job.
 */
+import { InPage } from '@/lib/inPage'
 import { Link, NavLink, Outlet, useLocation } from 'react-router-dom'
 import { LogoMark } from '@/components/brand/Logo'
 import { Button } from '@/components/sc/button'
@@ -27,7 +28,9 @@ export function JobsGuestFrame() {
         </Button>
       </header>
       <main id="main" className="jgf-main">
-        <Outlet />
+        <InPage value={true}>
+          <Outlet />
+        </InPage>
       </main>
       <footer className="jgf-foot">
         <span>Every opening comes from the company's own job page. Apply goes straight to it.</span>

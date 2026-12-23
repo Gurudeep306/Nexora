@@ -1,0 +1,10 @@
+{
+  "kind": "grammar",
+  "view": "write",
+  "title": "Write it yourself: equal counts",
+  "rules": [
+    "S → aSb | bSa | SS | ε"
+  ],
+  "ask": "Write a grammar for all strings over {a, b} with as many a’s as b’s: ε, ab, ba, abba, baab, …",
+  "clue": "Handle strings with different ends, and strings such as abba with equal ends."
+}

@@ -1,0 +1,17 @@
+{
+  "kind": "grammar",
+  "view": "derive",
+  "title": "A nest, then a free run",
+  "hint": "X and Y never meet.",
+  "rules": [
+    "S → XY",
+    "X → aXb | ε",
+    "Y → cY | ε"
+  ],
+  "tries": [
+    "aabbccc",
+    "ab",
+    "ccc",
+    "abbc"
+  ]
+}

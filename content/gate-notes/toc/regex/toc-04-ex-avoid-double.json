@@ -1,0 +1,62 @@
+{
+  "title": "A b needs an a, or the end",
+  "kind": "remove",
+  "cases": [
+    {
+      "name": "No bb",
+      "machine": {
+        "alphabet": [
+          "a",
+          "b"
+        ],
+        "states": [
+          {
+            "id": "free",
+            "at": [
+              0,
+              0
+            ]
+          },
+          {
+            "id": "b",
+            "at": [
+              1.5,
+              0
+            ]
+          },
+          {
+            "id": "bb",
+            "at": [
+              3,
+              0
+            ],
+            "dead": true
+          }
+        ],
+        "start": "free",
+        "accept": [
+          "free",
+          "b"
+        ],
+        "delta": {
+          "free": {
+            "a": "free",
+            "b": "b"
+          },
+          "b": {
+            "a": "free",
+            "b": "bb"
+          },
+          "bb": {
+            "a": "bb",
+            "b": "bb"
+          }
+        }
+      },
+      "order": [
+        "b",
+        "free"
+      ]
+    }
+  ]
+}

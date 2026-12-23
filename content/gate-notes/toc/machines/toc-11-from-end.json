@@ -1,0 +1,24 @@
+{
+  "title": "The k-th symbol from the end is a",
+  "hint": "Change the place and count the states: 2, 4, 8.",
+  "tabs": [
+    "build",
+    "run"
+  ],
+  "vary": true,
+  "tries": [
+    "aab",
+    "bab",
+    "ba",
+    "aa"
+  ],
+  "family": {
+    "kind": "from-end",
+    "k": 2,
+    "sym": "a",
+    "alphabet": [
+      "a",
+      "b"
+    ]
+  }
+}

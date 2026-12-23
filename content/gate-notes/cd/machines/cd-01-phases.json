@@ -1,0 +1,13 @@
+{
+  "kind": "compiler",
+  "view": "pipeline/phases",
+  "title": "One statement through every phase",
+  "hint": "Watch what each phase gets and what it hands on. Then type your own assignment.",
+  "data": {
+    "tries": [
+      "position = initial + rate * 60",
+      "a = b * 1",
+      "x = (a + b) * c"
+    ]
+  }
+}

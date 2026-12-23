@@ -1,0 +1,19 @@
+{
+  "kind": "compiler",
+  "view": "revision/block",
+  "title": "The last lines need two results",
+  "data": {
+    "programs": [
+      {
+        "name": "This block",
+        "lines": [
+          "d = b * c",
+          "e = a + b",
+          "b = b * c",
+          "a = e - d",
+          "return a + b"
+        ]
+      }
+    ]
+  }
+}

@@ -1,0 +1,23 @@
+{
+ "kind": "matching",
+ "figure": "count",
+ "title": "One counter, up and down",
+ "hint": "The line is the counter. Below 0 the stack holds marks of the other sign.",
+ "syms": [
+  "a",
+  "b",
+  "c"
+ ],
+ "weights": [
+  1,
+  -1,
+  1
+ ],
+ "op": "=",
+ "tries": [
+  "aabbbc",
+  "abbbcc",
+  "aabc",
+  "aabbbbb"
+ ]
+}

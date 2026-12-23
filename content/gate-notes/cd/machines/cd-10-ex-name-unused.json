@@ -1,0 +1,20 @@
+{
+  "kind": "compiler",
+  "view": "scope/run",
+  "title": "An argument that is never worked out",
+  "data": {
+    "focus": "passing",
+    "passing": "name",
+    "fixed": true,
+    "program": [
+      "int n = 0;",
+      "void pick(c, x) {",
+      "  if (c > 0) print(x);",
+      "  else print(100);",
+      "}",
+      "void main() {",
+      "  pick(n, 8 / n);",
+      "}"
+    ]
+  }
+}

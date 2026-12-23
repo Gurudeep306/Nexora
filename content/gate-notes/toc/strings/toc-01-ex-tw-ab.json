@@ -1,0 +1,6 @@
+{
+  "title": "Only two letters",
+  "hint": "Every good string has one good follower.",
+  "kind": "grow",
+  "start": "alternate"
+}

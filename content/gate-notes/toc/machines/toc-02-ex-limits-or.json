@@ -1,0 +1,266 @@
+{
+ "title": "At most one a or at most one b",
+ "hint": "Name: a’s, b’s. 2+ means two or more.",
+ "tabs": [
+  "build",
+  "run"
+ ],
+ "tries": [
+  "aab",
+  "aabb",
+  "abbb"
+ ],
+ "machine": {
+  "alphabet": [
+   "a",
+   "b"
+  ],
+  "start": "00",
+  "accept": [
+   "00",
+   "01",
+   "02",
+   "10",
+   "11",
+   "12",
+   "20",
+   "21"
+  ],
+  "states": [
+   {
+    "id": "00",
+    "label": "0,0",
+    "at": [
+     0.0,
+     0.0
+    ],
+    "means": "no a, no b"
+   },
+   {
+    "id": "01",
+    "label": "0,1",
+    "at": [
+     0.0,
+     1.5
+    ],
+    "means": "no a, one b"
+   },
+   {
+    "id": "02",
+    "label": "0,2+",
+    "at": [
+     0.0,
+     3.0
+    ],
+    "means": "no a, two or more b’s"
+   },
+   {
+    "id": "10",
+    "label": "1,0",
+    "at": [
+     1.7,
+     0.0
+    ],
+    "means": "one a, no b"
+   },
+   {
+    "id": "11",
+    "label": "1,1",
+    "at": [
+     1.7,
+     1.5
+    ],
+    "means": "one a, one b"
+   },
+   {
+    "id": "12",
+    "label": "1,2+",
+    "at": [
+     1.7,
+     3.0
+    ],
+    "means": "one a, two or more b’s"
+   },
+   {
+    "id": "20",
+    "label": "2+,0",
+    "at": [
+     3.4,
+     0.0
+    ],
+    "means": "two or more a’s, no b"
+   },
+   {
+    "id": "21",
+    "label": "2+,1",
+    "at": [
+     3.4,
+     1.5
+    ],
+    "means": "two or more a’s, one b"
+   },
+   {
+    "id": "22",
+    "label": "2+,2+",
+    "at": [
+     3.4,
+     3.0
+    ],
+    "means": "two or more a’s, two or more b’s"
+   }
+  ],
+  "delta": {
+   "00": {
+    "a": "10",
+    "b": "01"
+   },
+   "01": {
+    "a": "11",
+    "b": "02"
+   },
+   "02": {
+    "a": "12",
+    "b": "02"
+   },
+   "10": {
+    "a": "20",
+    "b": "11"
+   },
+   "11": {
+    "a": "21",
+    "b": "12"
+   },
+   "12": {
+    "a": "22",
+    "b": "12"
+   },
+   "20": {
+    "a": "20",
+    "b": "21"
+   },
+   "21": {
+    "a": "21",
+    "b": "22"
+   },
+   "22": {
+    "a": "22",
+    "b": "22"
+   }
+  }
+ },
+ "steps": [
+  {
+   "title": "Keep both counts",
+   "text": "Each count is 0, 1 or 2+. A broken limit is not fatal here, because the other one may still hold: 3 · 3 = 9 pairs.",
+   "states": [
+    "00",
+    "01",
+    "02",
+    "10",
+    "11",
+    "12",
+    "20",
+    "21",
+    "22"
+   ]
+  },
+  {
+   "title": "a adds one to the first number",
+   "text": "It stops at 2+.",
+   "arcs": [
+    [
+     "00",
+     "a"
+    ],
+    [
+     "01",
+     "a"
+    ],
+    [
+     "02",
+     "a"
+    ],
+    [
+     "10",
+     "a"
+    ],
+    [
+     "11",
+     "a"
+    ],
+    [
+     "12",
+     "a"
+    ],
+    [
+     "20",
+     "a"
+    ],
+    [
+     "21",
+     "a"
+    ],
+    [
+     "22",
+     "a"
+    ]
+   ]
+  },
+  {
+   "title": "b adds one to the second",
+   "text": "It stops at 2+.",
+   "arcs": [
+    [
+     "00",
+     "b"
+    ],
+    [
+     "01",
+     "b"
+    ],
+    [
+     "02",
+     "b"
+    ],
+    [
+     "10",
+     "b"
+    ],
+    [
+     "11",
+     "b"
+    ],
+    [
+     "12",
+     "b"
+    ],
+    [
+     "20",
+     "b"
+    ],
+    [
+     "21",
+     "b"
+    ],
+    [
+     "22",
+     "b"
+    ]
+   ]
+  },
+  {
+   "title": "One corner rejects",
+   "text": "Only with two or more of both are both limits broken. That corner is the dead state, so nothing is added: 9.",
+   "accept": [
+    "00",
+    "01",
+    "02",
+    "10",
+    "11",
+    "12",
+    "20",
+    "21"
+   ]
+  }
+ ]
+}

@@ -1,0 +1,27 @@
+{
+  "kind": "grammar",
+  "view": "simplify",
+  "title": "Remove the ε-rules, then the unit rules",
+  "hint": "A ringed variable can vanish.",
+  "grammars": [
+    {
+      "name": "First",
+      "rules": [
+        "S → aSb | A",
+        "A → bA | ε"
+      ]
+    },
+    {
+      "name": "Second",
+      "rules": [
+        "S → AcB",
+        "A → aA | ε",
+        "B → A | b"
+      ]
+    }
+  ],
+  "stages": [
+    "epsilon",
+    "unit"
+  ]
+}

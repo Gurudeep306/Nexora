@@ -1,0 +1,16 @@
+{
+ "kind": "compiler",
+ "view": "code/postfix",
+ "title": "Infix to postfix with one stack",
+ "hint": "Operands go straight out. Operators wait for a weaker one.",
+ "rest": "last",
+ "data": {
+  "tries": [
+   "a + b * c",
+   "a * b + c",
+   "a - b - c",
+   "a ^ b ^ c",
+   "(a + b) * c"
+  ]
+ }
+}

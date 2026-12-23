@@ -1,0 +1,13 @@
+{
+  "kind": "compiler",
+  "view": "repair/find",
+  "title": "Find a string with two trees",
+  "data": {
+    "rules": [
+      "S → S a | b S | c"
+    ],
+    "ask": "S → S a | b S | c. Type a string with two parse trees.",
+    "clue": "One rule adds an a at the end, the other a b at the start. Use both once.",
+    "answer": "b c a"
+  }
+}

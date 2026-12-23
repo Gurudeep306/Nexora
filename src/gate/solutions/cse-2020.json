@@ -3,29 +3,29 @@
   "version": 2,
   "solutions": {
     "cse-2020-ga-1": {
-      "approach": "Pair each blank with the time expression after it: a future target (\"___ six months\") and a period that runs up to now (\"___ the last three weeks\"). Pick the preposition pair the examiners accepted.",
+      "approach": "Look at the time phrase after each blank: the first is a limit for reaching a goal, the second is a length of time that runs up to now.",
       "concepts": [
         "Prepositions of time",
         "for vs since"
       ],
       "steps": [
         {
-          "title": "First blank",
-          "body": "The first blank introduces a length of time: \"speaking English **for** / **within** six months\". \"During six months\" sounds wrong here."
+          "title": "First blank: a time limit",
+          "body": "Raman is confident of *being able to* speak English before six months are over. A limit of this kind takes **within**: \"within six months\". *During six months* does not work, because *during* needs a named period (during the summer)."
         },
         {
-          "title": "Second blank",
-          "body": "The second blank sits in a present perfect continuous clause (\"has been practising\"). Strictly, a **period** like \"the last three weeks\" takes *for*, and *since* takes a starting point. GATE's accepted key, however, is **(B) for, since**."
+          "title": "Second blank: a length of time",
+          "body": "\"He **has been practising** … the last three weeks\" is present perfect continuous. With a length of time it takes **for**; *since* needs a starting point (since Monday, since 2019)."
         },
         {
-          "title": "Conclusion",
-          "body": "Take the accepted key: **for, since**. Of the other pairs, *within, for* (D) also reads naturally, which is why this record is flagged for review."
+          "title": "Combine",
+          "body": "\"Raman is confident of speaking English **within** six months as he has been practising regularly **for** the last three weeks.\" This is option (D)."
         }
       ],
       "answer": {
-        "value": "for, since",
+        "value": "within, for — option **(D)**",
         "choice": [
-          "B"
+          "D"
         ],
         "matchesKey": true
       },
@@ -33,28 +33,28 @@
         {
           "option": "A",
           "correct": false,
-          "reason": "\"During six months\" does not fit the sense of a goal to be reached by a time."
+          "reason": "*for* is right in the second blank, but \"during six months\" is not used for a time limit."
         },
         {
           "option": "B",
-          "correct": true,
-          "reason": "The accepted key: \"for six months\" with \"since\" for the practice period."
+          "correct": false,
+          "reason": "\"The last three weeks\" is a length of time, not a starting point, so *since* is wrong."
         },
         {
           "option": "C",
           "correct": false,
-          "reason": "\"In the last three weeks\" points to separate events, not to practice that is still going on, so it fits the continuous tense poorly."
+          "reason": "\"For six months\" would mean he will speak English for only that long, and *in* is weaker than *for* with \"has been practising\"."
         },
         {
           "option": "D",
-          "correct": false,
-          "reason": "Reads naturally (\"within six months … for the last three weeks\"), but it is not the accepted key."
+          "correct": true,
+          "reason": "*within* + a time limit, *for* + a length of time. Correct (official key)."
         }
       ],
       "pitfalls": [
-        "Textbook usage is *for* + a period and *since* + a point in time. This item is debated, so keep the accepted key in mind but don't over-learn from it."
+        "*for* + a length of time (three weeks); *since* + a starting point (1 June)."
       ],
-      "verification": "Checked each pair against present-perfect-continuous usage and compared with the stored (commonly accepted) key B."
+      "verification": "Reading the full sentence with each pair: only \"within … for\" is correct in both places."
     },
     "cse-2020-ga-2": {
       "approach": "The word \"but\" signals a contrast with \"excellent\", so the blank needs a clearly negative phrase.",
@@ -63,12 +63,16 @@
       ],
       "steps": [
         {
-          "title": "Spot the connector",
-          "body": "\"His knowledge … was excellent **but** his classroom performance was ___.\" The word *but* calls for the opposite of *excellent*."
+          "title": "Look at the joining word",
+          "body": "\"but\" tells us that the second part is the opposite of the first."
         },
         {
-          "title": "Choose",
-          "body": "Only **extremely poor** is negative. *Good*, *desirable* and *praiseworthy* are all positive, so they don't contrast."
+          "title": "Find the opposite",
+          "body": "His knowledge was *excellent*, so his performance must be bad."
+        },
+        {
+          "title": "Answer",
+          "body": "Only \"extremely poor\" is negative: option (A)."
         }
       ],
       "answer": {
@@ -110,12 +114,16 @@
       ],
       "steps": [
         {
-          "title": "Decode the pair",
-          "body": "*Cook* (the action) : *cook* (the person who cooks). The relationship is **action → doer**."
+          "title": "Find the relation",
+          "body": "*Cook* is an action, and *cook* is also the person who does it. So the relation is action : doer."
         },
         {
-          "title": "Apply to Fly",
-          "body": "The person who flies is a **flyer**. The other options are verb forms (*flying*, *flew*) or not a real word (*flighter*)."
+          "title": "Apply it to fly",
+          "body": "The one who flies is a *flyer*."
+        },
+        {
+          "title": "Rule out the others",
+          "body": "*Flying* and *flew* are forms of the verb, and *flighter* is not a word. Option (A)."
         }
       ],
       "answer": {
@@ -157,12 +165,16 @@
       ],
       "steps": [
         {
-          "title": "Key facts",
-          "body": "Melting glaciers swing between giving too much and too little to **billions of people who depend on them for fresh water**. Rising seas threaten an exodus of billions."
+          "title": "What the passage says",
+          "body": "Glaciers are melting. Billions of people depend on them for water and may have to leave their homes."
         },
         {
-          "title": "Match",
-          "body": "If billions depend on glaciers and the glaciers are melting, then **billions of people are affected by melting glaciers** (D)."
+          "title": "Test the options",
+          "body": "(A) and (B) speak of nation-states in a way the passage does not support. (C) blames the billions for the emissions, which is not said either."
+        },
+        {
+          "title": "Answer",
+          "body": "Billions of people are affected by melting glaciers: option (D)."
         }
       ],
       "answer": {
@@ -260,12 +272,16 @@
       ],
       "steps": [
         {
-          "title": "Key sentence",
-          "body": "GST is \"a destination-based tax imposed on goods and services **used**, and it is not imposed at the point of origin\"."
+          "title": "Find the sentence that decides",
+          "body": "GST is \"a destination-based tax imposed on goods and services **used**\" and \"not imposed at the point of origin\"."
         },
         {
-          "title": "Inference",
-          "body": "So GST is levied where the goods and services are used, which is the **point of usage** (D)."
+          "title": "Test the options",
+          "body": "(A) production is the point of origin: wrong. (B) the passage says \"except few\": wrong. (C) it says there are components for UTs: wrong."
+        },
+        {
+          "title": "Answer",
+          "body": "It is imposed where goods and services are used: option (D)."
         }
       ],
       "answer": {
@@ -308,11 +324,15 @@
       "steps": [
         {
           "title": "Find the pattern",
-          "body": "$P = 3 = 3^1$, $R = 27 = 3^3$, $T = 243 = 3^5$. Each next letter raises the exponent by 1."
+          "body": "$P = 3 = 3^1$, $R = 27 = 3^3$, $T = 243 = 3^5$. P, R and T are two letters apart and the power grows by $2$, so each letter raises the power by $1$."
         },
         {
           "title": "Fill the gaps",
-          "body": "$Q = 3^2 = 9$, $S = 3^4 = 81$, so $Q + S = 9 + 81 = 90$."
+          "body": "$Q = 3^2 = 9$ and $S = 3^4 = 81$."
+        },
+        {
+          "title": "Add",
+          "body": "$Q + S = 9 + 81 = 90$, option (C)."
         }
       ],
       "answer": {
@@ -408,12 +428,16 @@
       ],
       "steps": [
         {
-          "title": "Angles of the two lines",
-          "body": "Line 1 is inclined at $\\alpha$ (acute). Line 2, perpendicular to it, is inclined at $\\alpha + 90^\\circ$, an obtuse angle."
+          "title": "Draw a triangle",
+          "body": "The two lines and the X-axis form a triangle. The lines are perpendicular, so it has a right angle where they meet."
         },
         {
-          "title": "Acute angle of line 2",
-          "body": "The acute angle it makes with the X-axis is $\\beta = 180^\\circ - (\\alpha + 90^\\circ) = 90^\\circ - \\alpha$. So $\\alpha + \\beta = 90^\\circ$."
+          "title": "The other two angles",
+          "body": "They lie at the X-axis and are $\\alpha$ and $\\beta$."
+        },
+        {
+          "title": "Add",
+          "body": "The three angles make $180°$: $\\alpha + \\beta = 180° - 90° = 90°$, option (B)."
         }
       ],
       "answer": {
@@ -456,12 +480,20 @@
       "given": "| Year | 2014 | 2015 | 2016 | 2017 | 2018 |\n|---|---|---|---|---|---|\n| Revenue (Rs. million) | 500 | 700 | 800 | 600 | 400 |",
       "steps": [
         {
-          "title": "Totals",
-          "body": "Revenue $= 500 + 700 + 800 + 600 + 400 = 3000$. Expenditure $= 5 \\times 500 = 2500$."
+          "title": "Total revenue",
+          "body": "Read the bars: $500 + 700 + 800 + 600 + 400 = 3000$ million."
         },
         {
-          "title": "Profit %",
-          "body": "Profit $= 3000 - 2500 = 500$, and $\\frac{500}{2500}\\times100 = 20\\%$ **profit**."
+          "title": "Total expenditure",
+          "body": "$5$ years $\\times\\ 500 = 2500$ million."
+        },
+        {
+          "title": "Profit",
+          "body": "$3000 - 2500 = 500$ million."
+        },
+        {
+          "title": "Percentage on expenditure",
+          "body": "$\\dfrac{500}{2500} \\times 100 = 20\\%$ profit, option (C). Dividing by the revenue instead gives the wrong $16.67\\%$."
         }
       ],
       "answer": {
@@ -1086,12 +1118,16 @@
       ],
       "steps": [
         {
-          "title": "Cost per insertion",
-          "body": "The height of an AVL tree with $m$ nodes is $\\Theta(\\log m)$. Here $m \\le n + n^2$, so $\\log m \\le \\log(2n^2) = O(\\log n)$."
+          "title": "One insertion",
+          "body": "The height of an AVL tree with $m$ nodes is $\\Theta(\\log m)$."
         },
         {
-          "title": "Total",
-          "body": "$n^2$ insertions $\\times\\ \\Theta(\\log n) = \\Theta(n^2 \\log n)$. The worst case reaches this bound: once the tree has more than $n$ nodes, its height is at least $\\log_2 n$."
+          "title": "How large does the tree get?",
+          "body": "Up to $n + n^2$ nodes. $\\log(n^2) = 2 \\log n$, so each insertion costs $\\Theta(\\log n)$."
+        },
+        {
+          "title": "All insertions",
+          "body": "$n^2 \\times \\Theta(\\log n) = \\Theta(n^2 \\log n)$, option (C)."
         }
       ],
       "answer": {
@@ -1175,6 +1211,7 @@
           "reason": "Even block · 1 · 0*: the official answer."
         }
       ],
+      "shortcut": "Look at the end. Behind the last 1 only 0s may stand, so the expression should end in $10^*$. That leaves A and D. A has free parts, which can hide more 1s: it makes `1111`. So D.\n\n- **Works when:** you count 1s and want to drop options.\n- **Fails when:** you read it as a proof. D ends correctly and still cannot make `01`, as printed. An exact answer is $0^*1(0^*10^*1)^*0^*$.",
       "pitfalls": [
         "Strictly, (D) misses strings like $01$ or $001$ (zeros before the only 1 cannot come from the empty star). A fully correct expression is $0^*(10^*10^*)^*10^*$ or $0^*1(0+10^*1)^*$. Of the given options, D is the one GATE accepted."
       ],
@@ -1229,6 +1266,7 @@
           "reason": "Correct: both statements have counterexamples."
         }
       ],
+      "shortcut": "Two plug-ins finish it. $L_1 = \\Sigma^*$, $L_2 = \\{a^nb^n\\}$ breaks I. The single strings $\\{ab\\}, \\{aabb\\}, \\ldots$ break II. So **D**.\n\n- **Works when:** the statement says “must” or “closed”, so that one counterexample is enough.\n- **Fails when:** $L_1$ is known to be **finite**. Then $L_1 \\cup L_2$ differs from $L_2$ in finitely many strings, and a regular union does make $L_2$ regular.",
       "verification": "Every language is an infinite union of regular singletons, so if II were true, every language would be regular."
     },
     "cse-2020-cs-9": {
@@ -1281,7 +1319,8 @@
           "reason": "All three statements are false."
         }
       ],
-      "verification": "Example: C supports recursion with only a run-time stack, and `int f(){return x;}` with x undeclared parses fine but fails semantic checks."
+      "verification": "Example: C supports recursion with only a run-time stack, and `int f(){return x;}` with x undeclared parses fine but fails semantic checks.",
+      "shortcut": "I says “only”: false. II needs a stack, not a heap: false. III asks about names, and that is semantic: false. So D.\n\n- **Works when:** a statement limits the symbol table, or gives a check of names to the grammar.\n- **Fails when:** II speaks about functions that are returned as values. Their variables may outlive the call, and then a heap **is** needed."
     },
     "cse-2020-cs-10": {
       "approach": "Build a DPDA to show L is a DCFL. Then show that a top-down LL(k) parser would have to decide, after seeing only k symbols, whether b's will follow a long run of a's, which it cannot do.",
@@ -1332,6 +1371,7 @@
           "reason": "Leaves out I."
         }
       ],
+      "shortcut": "I and II contradict each other, so B or one with I. Accepting while still pushing covers $a^n$: I is true. For III: at the first a, nobody knows whether b’s will come, so no $k$ helps. Mark C.\n\n- **Works when:** both choices look the same for as long as you like.\n- **Fails when:** one rule fits every string. $a^nb^n$ alone has S → aSb | ε, where the next letter decides: it is LL(1).",
       "pitfalls": [
         "A union of two DCFLs is not always a DCFL, but this one is because the first b settles which part you are in."
       ],
@@ -1345,12 +1385,20 @@
       ],
       "steps": [
         {
-          "title": "Leftover hole",
-          "body": "Allocating a process of size $p$ in a hole of size $h$ leaves a hole of $h - p$. Best fit minimises $h$ over the holes that fit, so it minimises $h - p$."
+          "title": "What is left over",
+          "body": "A hole of size $h$ minus the size of the process."
+        },
+        {
+          "title": "Best fit",
+          "body": "It chooses the **smallest** hole that is large enough. So it leaves the smallest rest."
         },
         {
           "title": "Compare",
-          "body": "Whatever hole first fit (or next fit, or worst fit) chooses, best fit's hole is no larger. So \"best fit is **never larger** than first fit\" always holds."
+          "body": "Any other method chooses a hole of the same size or larger. So the rest of best fit is never larger than that of first fit."
+        },
+        {
+          "title": "Answer",
+          "body": "Option (C). \"Always larger\", as in (A) and (B), is wrong, because two methods may choose the same hole."
         }
       ],
       "answer": {
@@ -1395,12 +1443,24 @@
       ],
       "steps": [
         {
-          "title": "Transitions out of running and ready",
-          "body": "- I. Running → ready: preemption (time slice ends or a higher-priority process arrives). **True**.\n- II. Ready → running: the dispatcher picks it. **True**."
+          "title": "Statement I",
+          "body": "The scheduler may take the CPU away. The process goes back to ready. True."
         },
         {
-          "title": "Transitions out of blocked",
-          "body": "- III. Blocked → running: not allowed, because the process must wait in the ready queue first. **False**.\n- IV. Blocked → ready: the I/O or event completes. **True**."
+          "title": "Statement II",
+          "body": "The scheduler gives the CPU to a ready process. True."
+        },
+        {
+          "title": "III",
+          "body": "When the waiting is over, a process must first join the ready ones. It cannot run directly. False."
+        },
+        {
+          "title": "Statement IV",
+          "body": "That is what happens when the event comes. True."
+        },
+        {
+          "title": "Answer",
+          "body": "I, II and IV: option (C)."
         }
       ],
       "answer": {
@@ -1592,12 +1652,20 @@
       ],
       "steps": [
         {
-          "title": "What is being drawn",
-          "body": "The 'supporting many-one relationship' of a weak entity set is its identifying relationship to the owner (strong) entity set."
+          "title": "What is a weak entity set?",
+          "body": "It has no key of its own. It needs a relationship to a strong entity set, its owner, to be identified."
         },
         {
-          "title": "Notation",
-          "body": "Identifying relationship: diamond with double/bold border. Weak entity set: rectangle with double border. Multivalued attribute: double oval. Key attribute: underlined name in an oval. So the answer is **diamonds with double/bold border**."
+          "title": "How this relationship is drawn",
+          "body": "A relationship is a diamond. The identifying one gets a double border."
+        },
+        {
+          "title": "The others",
+          "body": "A rectangle with a double border is the weak **entity set** itself. An oval with a double border is an attribute with several values. An underlined name is a key."
+        },
+        {
+          "title": "Answer",
+          "body": "Option (A)."
         }
       ],
       "answer": {
@@ -1704,11 +1772,19 @@
       "steps": [
         {
           "title": "Cost of one insertion",
-          "body": "Inserting into a sorted list of $i$ nodes needs up to $i$ comparisons (e.g. when elements arrive in increasing order, each goes to the end); linking is $O(1)$."
+          "body": "To find the right place we walk along the list. With $i$ nodes in it this can take $i$ comparisons."
         },
         {
-          "title": "Total",
-          "body": "$$\\sum_{i=0}^{n-1} i = \\frac{n(n-1)}{2} = \\Theta(n^2)$$"
+          "title": "Worst case",
+          "body": "If the elements come in increasing order, each one goes to the end, so every walk is a full one."
+        },
+        {
+          "title": "Add",
+          "body": "$0 + 1 + 2 + \\dots + (n - 1) = \\dfrac{n(n-1)}{2} = \\Theta(n^2)$, option (C)."
+        },
+        {
+          "title": "Remark",
+          "body": "Sorting first would take $\\Theta(n \\log n)$, but the question keeps the list sorted after each insertion."
         }
       ],
       "answer": {
@@ -1785,12 +1861,20 @@
       ],
       "steps": [
         {
-          "title": "Possible orders",
-          "body": "Divisors of $35 = 5\\times 7$: $1, 5, 7, 35$. A proper subgroup has order $1$, $5$ or $7$."
+          "title": "Lagrange's theorem",
+          "body": "The size of a subgroup divides $35$: $1, 5, 7$ or $35$."
         },
         {
-          "title": "Existence",
-          "body": "Since $7$ is a prime dividing $35$, Cauchy's theorem gives an element of order 7, hence a subgroup of order 7. (In fact every group of order 35 is cyclic, $\\mathbb{Z}_{35}$.) Largest proper subgroup: **7**."
+          "title": "Leave out G itself",
+          "body": "The largest is $7$."
+        },
+        {
+          "title": "Does it exist?",
+          "body": "Yes. $7$ is a prime that divides $35$, so $G$ has an element of order $7$ (Cauchy's theorem). It generates a subgroup of size $7$."
+        },
+        {
+          "title": "Answer",
+          "body": "$7$."
         }
       ],
       "answer": {
@@ -1817,6 +1901,10 @@
         {
           "title": "Select lines",
           "body": "$2^k \\ge 32 \\Rightarrow k = \\log_2 32 = 5$."
+        },
+        {
+          "title": "Check that 4 is not enough",
+          "body": "$4$ select lines can name only $2^4 = 16$ registers, which is less than $32$. So the minimum is $5$."
         }
       ],
       "answer": {
@@ -2086,9 +2174,6 @@
         "number": 7,
         "matchesKey": true
       },
-      "pitfalls": [
-        "Counting shifts too, or forgetting the B → b reductions."
-      ],
       "verification": "Number of reductions equals the number of internal nodes of the parse tree: 3 (aSB) + 1 (d) + 3 (b) = 7.",
       "animation": {
         "kind": "table",
@@ -2162,7 +2247,11 @@
         ],
         "reveal": 3,
         "mono": true
-      }
+      },
+      "shortcut": "Let each token count its rule. Three a’s: `S → aSB` three times. Three b’s: `B → b` three times. One d: `S → d` once. 3 + 3 + 1 = **7**.\n\n- **Works when:** every rule writes exactly one token that no other rule writes.\n- **Fails when:** a rule writes two tokens or none. With `S → aSb | d` the same string needs only 4 reductions, because the b’s have no rule of their own.",
+      "pitfalls": [
+        "Counting shifts too, or forgetting the B → b reductions."
+      ]
     },
     "cse-2020-cs-25": {
       "approach": "Non-persistent HTTP opens a fresh TCP connection for every object; count the objects.",
@@ -2172,12 +2261,16 @@
       ],
       "steps": [
         {
-          "title": "Objects",
-          "body": "1 base HTML file (the text) + 5 images = 6 objects; the cache is empty so all must be fetched."
+          "title": "Count the objects",
+          "body": "The page needs one HTML file (with the text) and $5$ images: $6$ objects. The cache is empty, so all must be fetched."
         },
         {
-          "title": "Connections",
-          "body": "Each object needs its own TCP connection in non-persistent mode: **6** connections."
+          "title": "Non-persistent mode",
+          "body": "The server closes the connection after sending one object, so each object needs its own TCP connection."
+        },
+        {
+          "title": "Answer",
+          "body": "$6$ connections. The size of the images does not matter."
         }
       ],
       "answer": {
@@ -2243,7 +2336,8 @@
       "pitfalls": [
         "Thinking L4 is decidable because it is semi-decidable."
       ],
-      "verification": "Each of L1, L3, L4 depends only on L(M) and has a yes and a no instance; L2 has a finite-time decider."
+      "verification": "Each of L1, L3, L4 depends only on L(M) and has a yes and a no instance; L2 has a finite-time decider.",
+      "shortcut": "$L_2$ has a fixed 100 steps: decidable, so C and D fall. A and B differ only in $L_4$. It is about $L(M)$ and true for some machines only: undecidable. So A.\n\n- **Works when:** the question asks what is **undecidable**.\n- **Fails when:** it asks what is not RE. At least 21 members can be seen in a run, so $L_4$ would drop out, and $L_1$ and $L_3$ remain."
     },
     "cse-2020-cs-27": {
       "approach": "Test each identity with standard theorems or a 2×2 counterexample.",
@@ -2593,12 +2687,20 @@
       ],
       "steps": [
         {
-          "title": "Criterion",
-          "body": "Adding (u, v) to T creates exactly one cycle: the u–v tree path plus the new edge. T remains an MST iff w(u, v) ≥ the maximum weight on that path."
+          "title": "What the new edge does",
+          "body": "Together with the path from $u$ to $v$ in $T$ it makes one cycle."
+        },
+        {
+          "title": "Test",
+          "body": "If the new edge is lighter than the heaviest edge on this path, we could exchange them, and $T$ is no longer minimum. Otherwise it still is."
         },
         {
           "title": "Cost",
-          "body": "DFS/BFS from $u$ in $T$ (adjacency lists, $|V|-1$ edges) finds the path and its maximum edge in $O(|V|)$; in the worst case the path has $\\Theta(|V|)$ edges, so the time is $\\Theta(|V|)$."
+          "body": "Search the path in $T$. The tree has only $|V| - 1$ edges, so this takes $\\Theta(|V|)$."
+        },
+        {
+          "title": "Answer",
+          "body": "Option (D). The other edges of $G$ need not be looked at."
         }
       ],
       "answer": {
@@ -2685,6 +2787,7 @@
           "reason": "L2 is context-free, unlike {ww}."
         }
       ],
+      "shortcut": "Let $x$ be **one symbol**: $w$ and $y$ swallow the rest. So $L_1$ only says “the last symbol has appeared before, with a gap on each side”: regular. $L_2$ is “the halves differ”: context-free. A.\n\n- **Works when:** a free non-empty word stands in front of each $x$.\n- **Fails when:** the first $x$ has no free word in front of it. For $\\{xyx\\}$ the same move gives “regular”, but `01101` needs a longer $x$: not regular.",
       "pitfalls": [
         "Assuming the repeated x forces a copy language; only its last symbol matters.",
         "Confusing L2 with {ww}, which is not CFL."
@@ -2740,6 +2843,7 @@
           "reason": "Rule 1 satisfies every L-attributed condition."
         }
       ],
+      "shortcut": "Look only at assignments to children. Rule 2: `X.i` needs `Y.s`, and Y comes after X: not L. Rule 1: `Q.i` needs P, which comes before Q: fine. So B.\n\n- **Works when:** every value comes from i of the parent or from a brother.\n- **Fails when:** a child uses A.s. That is not allowed either, although A stands before everything.",
       "verification": "Left-to-right evaluation order: Rule 1 can evaluate P.i, P.s, Q.i, Q.s, A.s in order; Rule 2 would need Y.s before X.i."
     },
     "cse-2020-cs-34": {
@@ -2954,12 +3058,24 @@
       ],
       "steps": [
         {
-          "title": "Not BCNF",
-          "body": "Some nontrivial FD $X \\rightarrow A$ has $X$ **not** a superkey."
+          "title": "BCNF is broken",
+          "body": "So there is a dependency $X \\to A$ (nontrivial) in which $X$ is **not** a superkey."
         },
         {
-          "title": "Yet in 3NF",
-          "body": "3NF allows $X \\rightarrow A$ with $X$ not a superkey only when $A$ is a **prime** attribute (part of some candidate key). So that violating FD must have $A$ prime — statement (A).\n\nExample: $R(A,B,C)$ with $AB \\rightarrow C$, $C \\rightarrow B$: keys $AB$, $AC$; $C \\rightarrow B$ has $C$ not a superkey but $B$ prime."
+          "title": "3NF still holds",
+          "body": "3NF allows such a dependency only when $A$ is a prime attribute, that is, part of some candidate key."
+        },
+        {
+          "title": "Put together",
+          "body": "$X$ is not a superkey, and $A$ is prime. This is statement (A)."
+        },
+        {
+          "title": "Example",
+          "body": "$R(A, B, C)$ with $AB \\to C$ and $C \\to B$. The keys are $AB$ and $AC$. $C$ is no superkey, but $B$ is prime."
+        },
+        {
+          "title": "Not (D)",
+          "body": "A cell with a set would already break 1NF."
         }
       ],
       "answer": {
@@ -3005,8 +3121,8 @@
       "given": "Given order: $R_1A,\\ R_2B,\\ W_2B,\\ R_1C,\\ R_2D,\\ W_1D,\\ W_2C,\\ W_1B$, then both commit.",
       "steps": [
         {
-          "title": "Conflicting pairs",
-          "body": "- On $B$: $R_2B$ and $W_2B$ come before $W_1B$ ⇒ $T_2$ before $T_1$ on $B$.\n- On $C$: $R_1C$ before $W_2C$ ⇒ $T_1$ before $T_2$ on $C$.\n- On $D$: $R_2D$ before $W_1D$ ⇒ $T_2$ before $T_1$ on $D$.\n- $A$ is touched only by $T_1$: no conflict.\n\n(The precedence graph has a cycle, so no **serial** schedule can be equivalent — options B and D are serial.)",
+          "title": "Which orders must be kept?",
+          "body": "- on B: $T_2$ reads and writes **before** $T_1$ writes\n- on C: $T_1$ reads **before** $T_2$ writes\n- on D: $T_2$ reads **before** $T_1$ writes\nA is used only by $T_1$.",
           "scene": {
             "reveal": 4,
             "hl": [
@@ -3019,8 +3135,8 @@
           }
         },
         {
-          "title": "Test each option",
-          "body": "- (A) $R_2B, W_2B, R_2D$ first, then $R_1A, R_1C, W_1D, W_1B$, then $W_2C$: $B$ ✓, $D$ ✓, and $R_1C$ precedes $W_2C$ ✓.\n- (B) $W_1B$ before $R_2B$ and $W_1D$ before $R_2D$ ✗.\n- (C) $W_1D$ (3rd) before $R_2D$ ✗.\n- (D) $W_2C$ before $R_1C$ ✗.",
+          "title": "Test the options",
+          "body": "- (A): all three orders are kept\n- (B): $T_1$ writes B before $T_2$ reads it, wrong\n- (C): $T_1$ writes D before $T_2$ reads it, wrong\n- (D): $T_2$ writes C before $T_1$ reads it, wrong",
           "scene": {
             "reveal": 20,
             "hl": [
@@ -3031,6 +3147,14 @@
             ],
             "caption": "Only A matches"
           }
+        },
+        {
+          "title": "Answer",
+          "body": "Option (A)."
+        },
+        {
+          "title": "Quick way",
+          "body": "$T_2$ must come first on B and $T_1$ on C. So no serial schedule can be right, and (B) and (D) are out at once."
         }
       ],
       "animation": {
@@ -3229,12 +3353,20 @@
       ],
       "steps": [
         {
-          "title": "Telescope",
-          "body": "For a path $v_0 \\to v_1 \\to \\dots \\to v_k$:\n$$w'(P)=\\sum_{i=1}^{k}\\big(w(v_{i-1},v_i)+f(v_{i-1})-f(v_i)\\big)=w(P)+f(v_0)-f(v_k).$$"
+          "title": "Add up along a path",
+          "body": "On a path $v_0, v_1, \\dots, v_k$ each $f$ in the middle appears once with plus and once with minus. Only the ends stay: $w'(P) = w(P) + f(v_0) - f(v_k)$."
         },
         {
-          "title": "Same shift for all u–v paths",
-          "body": "For fixed endpoints $u,v$, every path gets the same added constant $f(u)-f(v)$. The order of path lengths is unchanged, so a shortest path under $w$ is a shortest path under $w'$ — **for every** $f$ (cycle weights are unchanged too, so negative cycles neither appear nor vanish)."
+          "title": "Compare paths",
+          "body": "All paths from $u$ to $v$ get the **same** extra amount $f(u) - f(v)$. So the shortest stays the shortest."
+        },
+        {
+          "title": "Answer",
+          "body": "This holds for every $f$: option (A)."
+        },
+        {
+          "title": "Where it is used",
+          "body": "Johnson's algorithm uses it to get rid of negative weights."
         }
       ],
       "answer": {
@@ -3280,12 +3412,20 @@
       ],
       "steps": [
         {
-          "title": "Locate the boundaries",
-          "body": "Descending from the root to where $a$ (and $b$) would be costs the tree height, $\\Theta(\\log n)$ — needed even when $k=0$."
+          "title": "Find the start",
+          "body": "Go down from the root to the place of $a$. The tree is balanced, so this takes $\\Theta(\\log n)$, even if nothing is reported."
         },
         {
-          "title": "Report the range",
-          "body": "All nodes off the two boundary paths that are visited lie inside $[a,b]$, so the in-order traversal between them costs $O(k)$. Total worst case: $\\Theta(\\log n + k)$."
+          "title": "Report",
+          "body": "From there visit the elements in order until $b$ is passed. This costs $\\Theta(k)$ for $k$ elements."
+        },
+        {
+          "title": "Add",
+          "body": "$\\Theta(\\log n + k)$, option (B)."
+        },
+        {
+          "title": "Why not (C)",
+          "body": "We do not search from the root again for each element, so the two costs are added and not multiplied."
         }
       ],
       "answer": {
@@ -3435,12 +3575,24 @@
       ],
       "steps": [
         {
-          "title": "Operand fields",
-          "body": "64 registers ⇒ 6-bit register field.\n- I-type: $6 + 4 = 10$ operand bits ⇒ opcode bits $= 16-10 = 6$.\n- R-type: $6+6 = 12$ operand bits ⇒ opcode bits $= 16-12 = 4$."
+          "title": "Bits for the opcode",
+          "body": "$64$ registers need $6$ bits each. R-type: $16 - 12 = 4$ bits are left. I-type: $16 - 6 - 4 = 6$ bits are left."
         },
         {
-          "title": "Share the space",
-          "body": "Total encodings $2^{16}$. Each R-type opcode occupies $2^{12}$ encodings, so the 4-bit opcode field has $2^4=16$ slots. 8 I-type opcodes need $8 \\times 2^{10} = 2^{13} = 2 \\times 2^{12}$ encodings, i.e. 2 of those slots.\n\nMaximum R-type opcodes $= 16 - 2 = \\mathbf{14}$."
+          "title": "Share the codes",
+          "body": "With the first $4$ bits there are $16$ groups. In one group there is room for $1$ R-type opcode, or for $2^2 = 4$ I-type opcodes."
+        },
+        {
+          "title": "Count",
+          "body": "$8$ I-type opcodes need $2$ groups. $16 - 2 = 14$ are left."
+        },
+        {
+          "title": "Answer",
+          "body": "$14$."
+        },
+        {
+          "title": "Check",
+          "body": "$14 \\cdot 2^{12} + 8 \\cdot 2^{10} = 57344 + 8192 = 65536 = 2^{16}$. Everything is used."
         }
       ],
       "answer": {
@@ -3461,12 +3613,16 @@
       ],
       "steps": [
         {
-          "title": "Pair the vectors",
-          "body": "Let $a_j=1$. Pair each $x$ with $x'$ that differs only in bit $j$. Then $\\sum a_i x'_i = \\sum a_i x_i \\pm 1$, so exactly one of the pair has an odd sum."
+          "title": "Take one place where a is 1",
+          "body": "$a$ is not zero, so some $a_j = 1$. The other bits of $x$ give some sum."
         },
         {
-          "title": "Probability",
-          "body": "The $2^n$ vectors split into $2^{n-1}$ pairs, each contributing one odd sum: $P = \\dfrac{2^{n-1}}{2^n} = \\mathbf{0.5}$."
+          "title": "The last bit decides",
+          "body": "If $x_j = 0$ the sum stays as it is, and if $x_j = 1$ it grows by $1$. Exactly one of the two choices makes the sum odd."
+        },
+        {
+          "title": "Answer",
+          "body": "$x_j$ is $0$ or $1$ with equal probability, so the answer is $0.5$, for every $a$ that is not zero."
         }
       ],
       "answer": {
@@ -3596,12 +3752,16 @@
       ],
       "steps": [
         {
-          "title": "Count leaves",
-          "body": "With $n=1023$ nodes, internal nodes are indices $1..\\lfloor n/2\\rfloor = 1..511$; leaves are $512..1023$: $1023-511 = 512$ leaves."
+          "title": "Where is the maximum?",
+          "body": "In a min-heap every parent is smaller than its children. So the maximum has no children: it is a leaf."
         },
         {
-          "title": "Max of 512 items",
-          "body": "The leaves are unordered among themselves, and finding the max of $m$ unordered elements needs $m-1$ comparisons: $512 - 1 = \\mathbf{511}$."
+          "title": "Number of leaves",
+          "body": "$1023$ nodes make a full tree. The last level has $512$ leaves, and they are in no order."
+        },
+        {
+          "title": "Comparisons",
+          "body": "The largest of $m$ numbers without order needs $m - 1$ comparisons: $512 - 1 = 511$."
         }
       ],
       "answer": {
@@ -3696,12 +3856,16 @@
       ],
       "steps": [
         {
-          "title": "Lower bound",
-          "body": "Any spanning tree has $100-1 = 99$ edges, each of weight $|i-j| \\ge 1$, so weight $\\ge 99$."
+          "title": "How many edges",
+          "body": "A spanning tree on $100$ vertices has $99$ edges."
         },
         {
-          "title": "Achieve it",
-          "body": "Edges $(v_i, v_{i+1})$ for $i=1..99$ all have weight 1 and form a path through all vertices — a spanning tree of weight $99 \\times 1 = \\mathbf{99}$."
+          "title": "Smallest possible weight",
+          "body": "Every edge joins different numbers, so its weight is at least $1$. The tree weighs at least $99$."
+        },
+        {
+          "title": "Reach it",
+          "body": "The path $v_1 - v_2 - \\dots - v_{100}$ uses only edges of weight $1$. Its weight is $99$."
         }
       ],
       "answer": {
@@ -3885,6 +4049,7 @@
           }
         }
       ],
+      "shortcut": "Write the verdict for 0, 1, 2, … a's: `0 0 1 0 1 0`, then it starts again. The row repeats after 6 and no sooner, so 6 states. The b's only loop.\n\n- **Works when:** all conditions are remainders of **one** count.\n- **Fails when:** you take the lcm without looking at the row. “Divisible by 2 or by 4” gives `1 0 1 0`, which repeats after 2: 2 states, not 4.",
       "animation": {
         "kind": "automaton",
         "layout": "circle",

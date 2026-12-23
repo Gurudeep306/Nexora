@@ -1,0 +1,29 @@
+{
+  "kind": "turing",
+  "show": "run",
+  "title": "The empty box says no",
+  "hint": "The dot in the table is the missing move.",
+  "tabs": ["moves"],
+  "tries": ["0101", "0110"],
+  "machine": {
+    "input": ["0", "1"],
+    "symbols": ["0", "1", "⊔"],
+    "states": [
+      { "id": "fine", "means": "the last symbol was not 1" },
+      { "id": "one", "means": "the last symbol was 1" }
+    ],
+    "start": "fine",
+    "accept": ["yes"],
+    "rules": {
+      "fine": {
+        "0": ["fine", "=", "R"],
+        "1": ["one", "=", "R"],
+        "⊔": ["yes", "=", "S", "The input is over and nothing went wrong."]
+      },
+      "one": {
+        "0": ["fine", "=", "R"],
+        "⊔": ["yes", "=", "S", "The input is over and nothing went wrong."]
+      }
+    }
+  }
+}

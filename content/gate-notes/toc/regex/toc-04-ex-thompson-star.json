@@ -1,0 +1,10 @@
+{
+  "title": "In, out, back and past",
+  "kind": "thompson",
+  "expr": "a*",
+  "tries": [
+    "",
+    "a",
+    "aaa"
+  ]
+}

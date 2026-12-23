@@ -1,0 +1,16 @@
+{
+  "kind": "compiler",
+  "view": "repair/signs",
+  "title": "The sign spread over two variables",
+  "data": {
+    "grammars": [
+      {
+        "name": "Grammar",
+        "rules": [
+          "E → T + E | T",
+          "T → T * E | id"
+        ]
+      }
+    ]
+  }
+}

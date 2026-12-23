@@ -1,0 +1,17 @@
+{
+  "kind": "compiler",
+  "view": "ll/table",
+  "title": "No ε, so no FOLLOW",
+  "rest": "last",
+  "data": {
+    "tries": [
+      {
+        "name": "This grammar",
+        "lines": [
+          "S → a S | b A",
+          "A → c | d A"
+        ]
+      }
+    ]
+  }
+}

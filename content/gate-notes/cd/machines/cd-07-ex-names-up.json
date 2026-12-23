@@ -1,0 +1,21 @@
+{
+  "kind": "compiler",
+  "view": "attributes/run",
+  "title": "The names wait for the type",
+  "hint": "Under L: its list. Under T: its type.",
+  "data": {
+    "scheme": [
+      "D → L : T { add(L.list, T.type) }",
+      "L → L1 , id { L.list = L1.list || id.name }",
+      "L → id { L.list = id.name }",
+      "T → int { T.type = int }"
+    ],
+    "tries": [
+      "a, b : int"
+    ],
+    "show": [
+      "list",
+      "type"
+    ]
+  }
+}

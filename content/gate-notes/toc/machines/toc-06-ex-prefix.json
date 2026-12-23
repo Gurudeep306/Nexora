@@ -1,0 +1,14 @@
+{
+  "kind": "grammar",
+  "view": "derive",
+  "title": "Brackets in disguise",
+  "hint": "Type abba: the third symbol has no partner.",
+  "rules": [
+    "S → aSb | SS | ε"
+  ],
+  "tries": [
+    "aababb",
+    "abab",
+    "abba"
+  ]
+}

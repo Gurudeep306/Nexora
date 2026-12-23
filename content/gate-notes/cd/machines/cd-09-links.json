@@ -1,0 +1,55 @@
+{
+  "kind": "compiler",
+  "view": "runtime/run",
+  "title": "Two links from every record",
+  "hint": "Full line: control link, to the caller. Broken line: access link, to the text around.",
+  "data": {
+    "focus": "calls",
+    "links": [
+      "control",
+      "access"
+    ],
+    "tries": [
+      {
+        "name": "sort",
+        "lines": [
+          "void main() {",
+          "  int a = 9;",
+          "  void swap() {",
+          "    print(a);",
+          "  }",
+          "  void sort(n) {",
+          "    void part() {",
+          "      print(n);",
+          "      swap();",
+          "    }",
+          "    part();",
+          "    if (n > 1) sort(n - 1);",
+          "  }",
+          "  sort(1);",
+          "}"
+        ]
+      },
+      {
+        "name": "Four procedures",
+        "lines": [
+          "void main() {",
+          "  void p() {",
+          "    q();",
+          "  }",
+          "  void q() {",
+          "    void r() {",
+          "      s();",
+          "    }",
+          "    r();",
+          "  }",
+          "  void s() {",
+          "    print(1);",
+          "  }",
+          "  p();",
+          "}"
+        ]
+      }
+    ]
+  }
+}

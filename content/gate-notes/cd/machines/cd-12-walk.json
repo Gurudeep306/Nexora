@@ -1,0 +1,15 @@
+{
+ "kind": "compiler",
+ "view": "flow/walk",
+ "title": "Is it live here?",
+ "hint": "Choose a question or write your own, such as s before B4.",
+ "data": {
+  "asks": ["s after B1", "t after B3", "t after B2", "n after B1"],
+  "graphs": [
+   {
+    "name": "A loop that adds",
+    "lines": ["B1: s = 0; i = n -> B2", "B2: t = i * 2; if t > 9 -> B3 B4", "B3: s = s + t; i = i - 1 -> B2", "B4: t = s; print t"]
+   }
+  ]
+ }
+}

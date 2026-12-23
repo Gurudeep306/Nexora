@@ -1,0 +1,13 @@
+{
+ "kind": "compiler",
+ "view": "code/walk",
+ "title": "The nodes in the order they are made",
+ "hint": "Children first, so the root is the last one.",
+ "rest": "last",
+ "data": {
+  "tries": [
+   "a + b + c"
+  ],
+  "order": "postfix"
+ }
+}

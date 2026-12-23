@@ -1,0 +1,188 @@
+{
+ "title": "Contains aa, never bb",
+ "hint": "A tick means that aa was found.",
+ "tabs": [
+  "build",
+  "run"
+ ],
+ "tries": [
+  "baab",
+  "abab",
+  "aabb"
+ ],
+ "machine": {
+  "alphabet": [
+   "a",
+   "b"
+  ],
+  "start": "ε",
+  "accept": [
+   "Fa",
+   "Fb"
+  ],
+  "states": [
+   {
+    "id": "ε",
+    "at": [
+     0,
+     0
+    ],
+    "means": "nothing read"
+   },
+   {
+    "id": "a",
+    "at": [
+     1.3,
+     0
+    ],
+    "means": "ends in one a, no aa yet"
+   },
+   {
+    "id": "b",
+    "at": [
+     2.6,
+     0
+    ],
+    "means": "ends in b, no aa yet"
+   },
+   {
+    "id": "Fa",
+    "label": "✓a",
+    "at": [
+     1.3,
+     1.5
+    ],
+    "means": "aa found, ends in a"
+   },
+   {
+    "id": "Fb",
+    "label": "✓b",
+    "at": [
+     2.6,
+     1.5
+    ],
+    "means": "aa found, ends in b"
+   },
+   {
+    "id": "x",
+    "label": "✕",
+    "at": [
+     3.9,
+     0.75
+    ],
+    "means": "bb was read",
+    "dead": true
+   }
+  ],
+  "delta": {
+   "ε": {
+    "a": "a",
+    "b": "b"
+   },
+   "a": {
+    "a": "Fa",
+    "b": "b"
+   },
+   "b": {
+    "a": "a",
+    "b": "x"
+   },
+   "Fa": {
+    "a": "Fa",
+    "b": "Fb"
+   },
+   "Fb": {
+    "a": "Fa",
+    "b": "x"
+   },
+   "x": {
+    "a": "x",
+    "b": "x"
+   }
+  }
+ },
+ "steps": [
+  {
+   "title": "Before aa",
+   "text": "Only the latest symbol matters. It can be the first half of aa or of bb.",
+   "states": [
+    "ε",
+    "a",
+    "b"
+   ],
+   "arcs": [
+    [
+     "ε",
+     "a"
+    ],
+    [
+     "ε",
+     "b"
+    ],
+    [
+     "a",
+     "b"
+    ],
+    [
+     "b",
+     "a"
+    ]
+   ]
+  },
+  {
+   "title": "aa is found",
+   "text": "It stays found, but the latest symbol still matters, because bb is still forbidden.",
+   "states": [
+    "Fa",
+    "Fb"
+   ],
+   "arcs": [
+    [
+     "a",
+     "a"
+    ],
+    [
+     "Fa",
+     "a"
+    ],
+    [
+     "Fa",
+     "b"
+    ],
+    [
+     "Fb",
+     "a"
+    ]
+   ],
+   "accept": [
+    "Fa",
+    "Fb"
+   ]
+  },
+  {
+   "title": "bb is final",
+   "text": "From both rows bb leads to one shared dead state. Total: 6.",
+   "states": [
+    "x"
+   ],
+   "arcs": [
+    [
+     "b",
+     "b"
+    ],
+    [
+     "Fb",
+     "b"
+    ],
+    [
+     "x",
+     "a"
+    ],
+    [
+     "x",
+     "b"
+    ]
+   ]
+  }
+ ]
+}

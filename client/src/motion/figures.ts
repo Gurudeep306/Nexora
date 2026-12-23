@@ -1,0 +1,43 @@
+/*
+  Nexora Motion: the figures a lesson can embed with :::machine{spec="name"}.
+  A file in content/gate-notes/<subject>/machines/ is an automaton unless it
+  says "kind": "…"; each kind is a folder of its own beside automata/.
+
+  To add a kind: one line in CHECKS and one in FigureSpec here, and one line in
+  FigureByKind.tsx. Nothing else on the way from the file to the page (the notes
+  build, the API, the reader, /viz-lab) has to change. Keep this file free of
+  React: the build loads it in Node.
+*/
+import { machineSpecProblems, type MachineSpec } from './automata/spec.ts'
+import { pushdownProblems, type PushdownSpec } from './pushdown/spec.ts'
+import { revisionProblems, type RevisionSpec } from './revision/spec.ts'
+import { turingSpecProblems, type TuringSpec } from './turing/spec.ts'
+import { decideProblems, type DecideSpec } from './decide/spec.ts'
+import { matchProblems, type MatchSpec } from './matching/spec.ts'
+import { grammarSpecProblems, type GrammarSpec } from './grammars/spec.ts'
+import { compilerProblems } from './compiler/spec.ts'
+import type { CompilerSpec } from './compiler/view.ts'
+import { CONSTRUCT_KINDS, constructProblems, type ConstructSpec } from './nfa/spec.ts'
+
+/** kind → the check that refuses a bad file ([] when it is good). */
+const CHECKS: Record<string, (v: unknown) => string[]> = {
+  pushdown: pushdownProblems,
+  turing: turingSpecProblems,
+  decide: decideProblems,
+  matching: matchProblems,
+  revision: revisionProblems,
+  grammar: grammarSpecProblems,
+  // Compiler Design: one shell, a file of views per chapter (docs/ui/compiler-figures.md).
+  compiler: compilerProblems,
+  // NFAs, products and minimising: many kinds, one folder (docs/ui/constructions.md).
+  ...Object.fromEntries(CONSTRUCT_KINDS.map((k) => [k, constructProblems])),
+}
+
+export type FigureSpec = (MachineSpec & { kind?: undefined }) | PushdownSpec | TuringSpec | DecideSpec | MatchSpec | RevisionSpec | GrammarSpec | CompilerSpec | ConstructSpec
+
+export function figureProblems(v: unknown): string[] {
+  const kind = v && typeof v === 'object' ? (v as { kind?: unknown }).kind : undefined
+  if (kind === undefined) return machineSpecProblems(v)
+  const check = typeof kind === 'string' && Object.hasOwn(CHECKS, kind) ? CHECKS[kind] : undefined
+  return check ? check(v) : [`kind must be one of ${Object.keys(CHECKS).join(' | ') || '(none yet)'}, or left out for an automaton`]
+}
