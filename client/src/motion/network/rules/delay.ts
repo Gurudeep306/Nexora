@@ -1,11 +1,16 @@
 /*
-  Computer Networks, layers, switching and delay: the rules its figures run on.
-  Pure functions, no drawing: what a store-and-forward path does with packets,
-  where every bit is at any moment, what each machine on the way unwraps, and
-  how circuits, virtual circuits and queues behave. Times are in ms and sizes in
-  bits, so a rate is in bits per ms (1 Mbps = 1000). The Python twin that the
-  lessons are proved with is content/gate-notes/_checks/cn/_lib_delay.py;
-  tests/network-basics.test.js compares the two.
+  Computer Networks, chapter 1: layers, switching and delay, as plain functions.
+
+    run, arrivals, parts      packets over a store-and-forward path, and what each one's time is made of
+    onWire, bitsOnWire        where a packet lies on a link, and how many bits the link holds
+    waiting                   who stands in the queue of a link
+    cut, circuit              a message in packets; the same message over a circuit
+    walk, visits              what every machine on a path unwraps and wraps, and how often a layer is used
+    followVc                  a virtual circuit followed by its numbers
+    backlog, moreThan         a queue tick by tick; the chance that too many talk at once
+
+  Times are in ms and sizes in bits, so a rate is in bits per ms (1 Mbps = 1000). The Python twin that the lessons are proved
+  with is content/gate-notes/_checks/cn/_lib_delay.py; tests/network-delay.test.js compares the two.
 */
 
 export interface Link {

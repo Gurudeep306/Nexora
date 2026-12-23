@@ -7,7 +7,7 @@ const path = require('node:path');
 const { spawnSync } = require('node:child_process');
 const { pathToFileURL } = require('node:url');
 const root = path.join(__dirname, '..');
-const load = (f) => import(pathToFileURL(path.join(root, 'client/src/motion/network/basics', f)).href);
+const load = (f) => import(pathToFileURL(path.join(root, 'client/src/motion/network', f)).href);
 const near = (a, b, at) => assert.ok(Math.abs(a - b) < 1e-6, `${at}: ${a} and ${b}`);
 
 /** The same invented cases on every run. */
@@ -18,7 +18,7 @@ function dice(seed) {
 const many = (n, f) => Array.from({ length: n }, (_, i) => f(i));
 
 test('packets land when the Python simulator says, on 400 invented networks', async () => {
-  const E = await load('engine.ts');
+  const E = await load('rules/delay.ts');
   const d = dice(27);
   const cases = many(400, () => {
     const h = d(1, 5);
@@ -52,8 +52,8 @@ print(json.dumps([dict(land=[float(x) for x in simulate(c["sizes"], c["rates"], 
 });
 
 test('every bit is somewhere: sent, on the wire or landed', async () => {
-  const E = await load('engine.ts');
-  const { LINKS, PACKETS } = await load('scene.ts');
+  const E = await load('rules/delay.ts');
+  const { LINKS, PACKETS } = await load('basics/scene.ts');
   const hops = E.run(PACKETS, LINKS);
   for (let t = 0; t <= 31; t += 0.25)
     LINKS.forEach(({ rate, prop }, i) => {
@@ -70,7 +70,7 @@ test('every bit is somewhere: sent, on the wire or landed', async () => {
 });
 
 test('headers go on and come off in opposite order; a router renews the frame and a switch does not', async () => {
-  const E = await load('engine.ts');
+  const E = await load('rules/delay.ts');
   const v = E.walk([{ name: 'A', kind: 'host' }, { name: 'S', kind: 'switch' }, { name: 'R', kind: 'router' }, { name: 'B', kind: 'host' }]);
   const frames = v.filter((x) => x.layer === 'physical' && x.way === 'down').map((x) => `${x.frame.from}>${x.frame.to}`);
   assert.deepEqual(frames, ['A>R', 'A>R', 'R>B']);
@@ -81,7 +81,7 @@ test('headers go on and come off in opposite order; a router renews the frame an
 });
 
 test('a virtual circuit is followed by its numbers, and a missing row or a circle is said plainly', async () => {
-  const E = await load('engine.ts');
+  const E = await load('rules/delay.ts');
   const net = [
     { name: 'S1', rows: [{ inPort: 1, inVc: 12, outPort: 2, outVc: 22 }], ports: { 1: { to: 'A' }, 2: { to: 'S2', port: 1 } } },
     { name: 'S2', rows: [{ inPort: 1, inVc: 22, outPort: 3, outVc: 5 }], ports: { 1: { to: 'S1', port: 2 }, 3: { to: 'B' } } },
@@ -95,7 +95,7 @@ test('a virtual circuit is followed by its numbers, and a missing row or a circl
 });
 
 test('the big scene: every act has its beats, in order, with the numbers of the plan', async () => {
-  const S = await load('scene.ts');
+  const S = await load('basics/scene.ts');
   const b = S.beats();
   assert.deepEqual([...new Set(b.map((x) => x.act))], S.ACTS.map((a) => a.id));
   for (const x of b) {

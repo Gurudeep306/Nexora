@@ -4,7 +4,7 @@
   data: the moment, what to look at, a title and the reason. Every number in a
   sentence is worked out by engine.ts, so the words cannot drift from the picture.
 */
-import { arrivals, bitsOnWire, circuit, parts, run, visits, waiting, walk, type Link, type Machine, type Packet } from './engine.ts'
+import { arrivals, bitsOnWire, circuit, parts, run, visits, waiting, walk, type Link, type Machine, type Packet } from '../rules/delay.ts'
 
 export const PATH: { name: string; kind: Machine }[] = [
   { name: 'Laptop', kind: 'host' },
