@@ -76,6 +76,7 @@ const checkpoint: Checkpoint = {
       slips: [
         { id: 'smallest', out: under(items, ['1. pen 20\n2. tea 50\n3. samosa 90\n', '1. egg 72\n2. jam 85\n3. milk 90\n', '1. cap 15\n2. pen 40\n3. ink 40\n']), say: 'The weakest item has the first place. Turn the order around.' },
         { id: 'all', out: under(items, ['1. samosa 90\n2. tea 50\n3. pen 20\n', '1. bread 120\n2. milk 90\n3. jam 85\n4. egg 72\n', '1. pen 40\n2. ink 40\n3. cap 15\n']), say: 'The second shop sold four items. Only three get a place.' },
+        { id: 'turned', out: under(items, ['1. samosa 90\n2. tea 50\n3. pen 20\n', '1. bread 120\n2. milk 90\n3. jam 85\n', '1. ink 40\n2. pen 40\n3. cap 15\n']), say: 'Pen and ink both made 40, and pen was sold first. Something swaps equal ones, such as a reverse at the end.' },
       ],
     },
   ],
@@ -206,10 +207,11 @@ const checkpoint: Checkpoint = {
         { input: 'rice tea milk rice\nmilk sugar rice rice\n', output: 'milk\nrice\n' },
         { input: 'tea milk\nmilk\n', output: 'milk\n' },
         { input: 'onion apple bread\nbread apple onion apple\n', output: 'apple\nbread\nonion\n' },
+        { input: 'pen rice\npencil rice\n', output: 'rice\n' },
       ],
       slips: [
-        { id: 'repeated', out: ['milk\nrice\nrice\n', 'milk\n', 'apple\nbread\nonion\n'], say: 'Rice is on the first list twice, and you print it twice.' },
-        { id: 'unsorted', out: ['rice\nmilk\n', 'milk\n', 'onion\napple\nbread\n'], say: 'The right things, in the order of the list. The alphabet should decide.' },
+        { id: 'repeated', out: ['milk\nrice\nrice\n', 'milk\n', 'apple\nbread\nonion\n', 'rice\n'], say: 'Rice is on the first list twice, and you print it twice.' },
+        { id: 'unsorted', out: ['rice\nmilk\n', 'milk\n', 'onion\napple\nbread\n', 'rice\n'], say: 'The right things, in the order of the list. The alphabet should decide.' },
       ],
       stops: ['pl-maps-sets', 'pl-iteration'],
     },

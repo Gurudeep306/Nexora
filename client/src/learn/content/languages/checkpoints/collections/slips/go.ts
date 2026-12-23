@@ -19,6 +19,7 @@ const slips: PackSlips = {
   top: {
     smallest: swap(s.top, ['sold[b] - sold[a]', 'sold[a] - sold[b]']),
     all: swap(s.top, [' && i < 3', '']),
+    turned: swap(s.top, ['return sold[b] - sold[a] })\n', 'return sold[a] - sold[b] })\n	slices.Reverse(names)\n']),
   },
   seats: {
     apart: swap(s.seats, ['strings.Contains(row, strings.Repeat(".", k))', 'strings.Count(row, ".") >= k']),
