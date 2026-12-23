@@ -115,7 +115,6 @@ void main() {
 }
 """
 add("ex-scope-main", "scope/run", "main has an x of its own", focus="names", choose=["scoping"], compare="scoping", fixed=True, program=program(FIRST))
-add("ex-scope-set", "scope/run", "A store looks for its name too", focus="names", choose=["scoping"], compare="scoping", fixed=True, program=program(SETS))
 KEEPS = """
 int b;
 void next() {

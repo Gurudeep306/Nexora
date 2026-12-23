@@ -7,11 +7,11 @@ order: 2
 prerequisites: [scoping]
 pyq_topics: [cd/runtime]
 est_minutes: 50
-difficulty: intermediate
+difficulty: core
 status: published
 needs_review: false
 sources:
-  - "Nexora's own text, programs and figures. Every output is worked out by _checks/cd/ch10_lessons.py and ch10_examples.py with a second interpreter, _lib09.py."
+  - "Nexora's own text, programs and figures. Every output is worked out by _checks/cd/ch10_lessons.py and ch10_tricks.py with a second interpreter, _lib09.py."
   - "PYQs: src/gate/questions.json (cd/runtime, and seven from C programming and recursion); every key derived again in _checks/cd/ch10_pyqs.py."
   - "Facts checked against Aho, Lam, Sethi, Ullman, Compilers: Principles, Techniques, and Tools (2nd ed.), section 1.6."
 updated: "2026-12-23"

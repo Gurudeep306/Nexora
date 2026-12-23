@@ -11,7 +11,7 @@ difficulty: basic
 status: published
 needs_review: false
 sources:
-  - "Nexora's own text, programs and figures. Every tree and count is worked out by _checks/cd/ch09_lessons.py and ch09_examples.py."
+  - "Nexora's own text, programs and figures. Every tree and count is worked out by _checks/cd/ch09_lessons.py and ch09_tricks.py."
   - "PYQs: src/gate/questions.json (cd/runtime); every key derived again in _checks/cd/ch09_pyqs.py."
   - "Facts checked against Aho, Lam, Sethi, Ullman, Compilers: Principles, Techniques, and Tools (2nd ed.), section 7.2."
 updated: "2026-12-23"
