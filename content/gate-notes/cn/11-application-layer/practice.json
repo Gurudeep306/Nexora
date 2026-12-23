@@ -1,0 +1,449 @@
+[
+ {
+  "id": "nx-cn-11-02-q01",
+  "type": "MCQ",
+  "marks": 1,
+  "text": "A resolver works iteratively. Its cache is empty and it needs the address of `lib.example.org`. What does the root server send back?",
+  "options": [
+   {
+    "l": "A",
+    "t": "The address of `lib.example.org`"
+   },
+   {
+    "l": "B",
+    "t": "The name server of `org`"
+   },
+   {
+    "l": "C",
+    "t": "The name server of `example.org`"
+   },
+   {
+    "l": "D",
+    "t": "The address of the resolver"
+   }
+  ],
+  "answer": "B",
+  "solution": [
+   "In iterative mode a server gives the best it knows and asks nobody.",
+   "The root knows who runs `org`, so it names that server."
+  ],
+  "concept": "Iterative: a signpost. Recursive: the final answer.",
+  "common_wrong": [
+   {
+    "answer": "A",
+    "why": "That is the recursive answer. The root would have to ask others first."
+   },
+   {
+    "answer": "C",
+    "why": "The root knows only the servers of the top level."
+   }
+  ],
+  "blocks": [
+   "fig-walk",
+   "trick-signpost"
+  ],
+  "source": "nexora"
+ },
+ {
+  "id": "nx-cn-11-02-q02",
+  "type": "NAT",
+  "marks": 2,
+  "text": "A browser needs the address of `www.shop.example`. The RTT to its resolver is 4 ms. From the resolver, the RTT is 50 ms to the root server, 30 ms to the server of `example` and 16 ms to the server of `shop.example`. The resolver works iteratively and already knows the server of `example`. After how many ms does the browser have the address?",
+  "answer": 50,
+  "solution": [
+   "The root is skipped, because the server of `example` is known.",
+   "Two servers are left: 30 + 16 = 46 ms.",
+   "The way from the browser to the resolver and back adds 4 ms: **50 ms**."
+  ],
+  "concept": "Start at the longest known ending, then add the RTTs one after the other.",
+  "common_wrong": [
+   {
+    "answer": 100,
+    "why": "This asks the root as well."
+   },
+   {
+    "answer": 46,
+    "why": "The browser's own question to the resolver is missing."
+   }
+  ],
+  "blocks": [
+   "fig-count",
+   "trick-longest-ending"
+  ],
+  "source": "nexora"
+ },
+ {
+  "id": "nx-cn-11-02-q03",
+  "type": "NAT",
+  "marks": 1,
+  "text": "Every part of `a.b.example.co.in` to the right of `a` is a zone of its own. Nothing is cached, and the resolver works iteratively. How many query-response pairs does the **resolver** need?",
+  "answer": 5,
+  "solution": [
+   "Zones from the right: root, `in`, `co.in`, `example.co.in`, `b.example.co.in`.",
+   "`a` is a host in the last zone, so **5**."
+  ],
+  "concept": "One pair for each zone, root included.",
+  "common_wrong": [
+   {
+    "answer": 4,
+    "why": "The root server was forgotten."
+   },
+   {
+    "answer": 6,
+    "why": "This counts the question of the host, or gives the host part a server."
+   }
+  ],
+  "blocks": [
+   "fig-count",
+   "trick-count-parts"
+  ],
+  "source": "nexora"
+ },
+ {
+  "id": "nx-cn-11-02-q04",
+  "type": "NAT",
+  "marks": 2,
+  "text": "A resolver starts with an empty cache at 0 s. Server entries live for one day, addresses for 100 s. It is asked for `www.example.com` at 0 s, `www.example.org` at 30 s, `www.example.com` at 90 s and `ftp.example.com` at 95 s. How many query-response pairs does it make in all?",
+  "answer": 7,
+  "solution": [
+   "0 s: root, `com`, `example.com`: 3.",
+   "30 s: nothing of `org` is known: root, `org`, `example.org`: 3.",
+   "90 s: the address is still there: 0.",
+   "95 s: another host, but the server of `example.com` is known: 1. Together **7**."
+  ],
+  "concept": "Look for the longest known ending each time.",
+  "common_wrong": [
+   {
+    "answer": 12,
+    "why": "This is the count without a cache."
+   },
+   {
+    "answer": 6,
+    "why": "The address of `www` does not answer for `ftp`; one question is left."
+   }
+  ],
+  "blocks": [
+   "fig-remember",
+   "trick-longest-ending"
+  ],
+  "source": "nexora"
+ },
+ {
+  "id": "nx-cn-11-02-q05",
+  "type": "MSQ",
+  "marks": 2,
+  "text": "Which statements about DNS records are correct?",
+  "options": [
+   {
+    "l": "A",
+    "t": "The value of a CNAME record is a name"
+   },
+   {
+    "l": "B",
+    "t": "The value of an MX record is an IP address"
+   },
+   {
+    "l": "C",
+    "t": "A PTR record gives the address of a host name"
+   },
+   {
+    "l": "D",
+    "t": "An NS record names a server that is responsible for a zone"
+   }
+  ],
+  "answer": [
+   "A",
+   "D"
+  ],
+  "solution": [
+   "A: right. CNAME gives the real name of an alias.",
+   "B: wrong. MX gives a **name**; an A question follows.",
+   "C: wrong. PTR goes from address to name. A goes from name to address.",
+   "D: right. NS names the server that is responsible for a zone."
+  ],
+  "concept": "Only A and AAAA give an address.",
+  "common_wrong": [
+   {
+    "answer": "B",
+    "why": "Mail does go to the machine in the MX record, but the record holds its name."
+   }
+  ],
+  "blocks": [
+   "fig-records",
+   "trick-right-side"
+  ],
+  "source": "nexora"
+ },
+ {
+  "id": "nx-cn-11-02-q06",
+  "type": "MCQ",
+  "marks": 1,
+  "text": "Which question finds the host name of 203.0.113.9?",
+  "options": [
+   {
+    "l": "A",
+    "t": "PTR of `203.0.113.9.in-addr.arpa`"
+   },
+   {
+    "l": "B",
+    "t": "PTR of `9.113.0.203.com`"
+   },
+   {
+    "l": "C",
+    "t": "PTR of `9.113.0.203.in-addr.arpa`"
+   },
+   {
+    "l": "D",
+    "t": "A of `9.113.0.203.in-addr.arpa`"
+   }
+  ],
+  "answer": "C",
+  "solution": [
+   "Turn the numbers round: 9, 113, 0, 203.",
+   "Put them before `in-addr.arpa` and ask for PTR."
+  ],
+  "concept": "The part that says most stands last in a name.",
+  "common_wrong": [
+   {
+    "answer": "A",
+    "why": "The numbers must be turned round, or the walk would start with 9."
+   },
+   {
+    "answer": "D",
+    "why": "A asks for an address, and that is known already."
+   }
+  ],
+  "blocks": [
+   "fig-reverse",
+   "ex-reverse"
+  ],
+  "source": "nexora"
+ },
+ {
+  "id": "nx-cn-11-03-q01",
+  "type": "NAT",
+  "marks": 2,
+  "text": "A page is on server S1. It names 4 pictures on S1, 3 pictures on S2 and 1 script on S3. Let x be the number of TCP connections with non-persistent HTTP, and y the smallest number with persistent HTTP. What is x + y?",
+  "answer": 12,
+  "solution": [
+   "Files: 1 + 4 + 3 + 1 = 9, so x = 9.",
+   "Servers: S1, S2, S3, so y = 3.",
+   "x + y = **12**."
+  ],
+  "concept": "Non-persistent: count files. Persistent: count servers.",
+  "common_wrong": [
+   {
+    "answer": 10,
+    "why": "One persistent connection cannot lead to three servers."
+   },
+   {
+    "answer": 11,
+    "why": "The HTML file was forgotten: x is 9, not 8."
+   }
+  ],
+  "blocks": [
+   "fig-count",
+   "ex-count-servers"
+  ],
+  "source": "nexora"
+ },
+ {
+  "id": "nx-cn-11-03-q02",
+  "type": "NAT",
+  "marks": 1,
+  "text": "A page shows the same logo `logo.png` in its head and in its foot, and two other pictures. The cache is empty at first, and the browser keeps every file it has received or asked for. How many HTTP requests does it send?",
+  "answer": 4,
+  "solution": [
+   "Different files: the HTML, `logo.png` and two pictures.",
+   "The second logo is taken from the cache: **4**."
+  ],
+  "concept": "Count different files, not places on the page.",
+  "common_wrong": [
+   {
+    "answer": 5,
+    "why": "This asks for the logo twice."
+   },
+   {
+    "answer": 3,
+    "why": "The HTML file itself was forgotten."
+   }
+  ],
+  "blocks": [
+   "trick-files",
+   "fig-count"
+  ],
+  "source": "nexora"
+ },
+ {
+  "id": "nx-cn-11-03-q03",
+  "type": "NAT",
+  "marks": 2,
+  "text": "A page has 12 small objects on one server. A browser uses non-persistent HTTP with k connections at a time for the objects. What is the smallest k for which the page loads **faster** than over one persistent connection without pipelining?",
+  "answer": 3,
+  "solution": [
+   "Both begin with 2 RTT, so compare the objects: $2\\lceil 12/k\\rceil < 12$.",
+   "k = 2 gives 12: a tie.",
+   "k = 3 gives 8: **3**."
+  ],
+  "concept": "Compare 2 RTT for each batch with 1 RTT for each object.",
+  "common_wrong": [
+   {
+    "answer": 2,
+    "why": "Two at a time only makes up for the handshakes. It is a tie."
+   }
+  ],
+  "blocks": [
+   "fig-time",
+   "trick-compare"
+  ],
+  "source": "nexora"
+ },
+ {
+  "id": "nx-cn-11-03-q04",
+  "type": "NAT",
+  "marks": 2,
+  "text": "The RTT is 60 ms. A page consists of an HTML file and 5 small objects on the same server; sending times are negligible and the address is known. How many ms does one persistent connection without pipelining save, compared with non-persistent HTTP that fetches one file at a time?",
+  "answer": 300,
+  "solution": [
+   "Non-persistent: 2 · 6 = 12 RTT.",
+   "Persistent: 2 + 5 = 7 RTT.",
+   "Saved: 5 RTT = **300 ms**, one handshake for each object."
+  ],
+  "concept": "An open connection saves one handshake for each object.",
+  "common_wrong": [
+   {
+    "answer": 360,
+    "why": "The first file needs a handshake in both modes."
+   },
+   {
+    "answer": 540,
+    "why": "This is what pipelining saves: 12 − 3 = 9 RTT."
+   }
+  ],
+  "blocks": [
+   "fig-time",
+   "trick-two-plus"
+  ],
+  "source": "nexora"
+ },
+ {
+  "id": "nx-cn-11-03-q05",
+  "type": "MSQ",
+  "marks": 2,
+  "text": "Which statements about HTTP/1.1 are correct?",
+  "options": [
+   {
+    "l": "A",
+    "t": "The server closes the connection after each answer unless it is asked not to"
+   },
+   {
+    "l": "B",
+    "t": "HEAD can show that a file exists without sending it"
+   },
+   {
+    "l": "C",
+    "t": "Because of cookies, HTTP is a stateful protocol"
+   },
+   {
+    "l": "D",
+    "t": "An answer 304 does not carry the file"
+   }
+  ],
+  "answer": [
+   "B",
+   "D"
+  ],
+  "solution": [
+   "A: wrong. The connection stays open unless one side says `close`.",
+   "B: right. HEAD gives the header of the answer without the file.",
+   "C: wrong. A cookie is stored by the browser and sent back; HTTP itself remembers nothing.",
+   "D: right. A 304 has no file in it."
+  ],
+  "concept": "HTTP carries files and remembers nothing.",
+  "common_wrong": [
+   {
+    "answer": "C",
+    "why": "Cookies are header lines. The memory is outside the protocol."
+   }
+  ],
+  "blocks": [
+   "fig-read",
+   "ex-true-cookie",
+   "ex-true-codes"
+  ],
+  "source": "nexora"
+ },
+ {
+  "id": "nx-cn-11-03-q06",
+  "type": "MCQ",
+  "marks": 1,
+  "text": "A browser has one open HTTP/1.1 connection to a server and wants three pictures from it. It sends the three requests one after the other without waiting. What must hold?",
+  "options": [
+   {
+    "l": "A",
+    "t": "The answers arrive in the order of the requests"
+   },
+   {
+    "l": "B",
+    "t": "Each picture arrives over its own connection"
+   },
+   {
+    "l": "C",
+    "t": "The server closes the connection after the first picture"
+   },
+   {
+    "l": "D",
+    "t": "The shortest picture arrives first"
+   }
+  ],
+  "answer": "A",
+  "solution": [
+   "This is pipelining: one connection, several requests on the way.",
+   "The server may prepare the answers in any order, but it sends them in the order of the requests."
+  ],
+  "concept": "Pipelined answers keep the order of the requests.",
+  "common_wrong": [
+   {
+    "answer": "B",
+    "why": "Pipelining needs no second connection. Parallel connections are another method."
+   },
+   {
+    "answer": "C",
+    "why": "A connection carries any number of files."
+   }
+  ],
+  "blocks": [
+   "fig-read",
+   "ex-true-order"
+  ],
+  "source": "nexora"
+ },
+ {
+  "id": "nx-cn-11-03-q07",
+  "type": "NAT",
+  "marks": 2,
+  "text": "A request that is answered by the cache takes 20 ms. A request that must go to the server takes 320 ms in all. What is the smallest hit ratio, in percent, for a mean time of at most 80 ms?",
+  "answer": 80,
+  "solution": [
+   "Mean time: 20 + (1 − h) · 300.",
+   "20 + (1 − h) · 300 ≤ 80, so 1 − h ≤ 0.2.",
+   "h ≥ 0.8: **80 percent**."
+  ],
+  "concept": "Every request pays the hit time; misses pay the difference.",
+  "common_wrong": [
+   {
+    "answer": 20,
+    "why": "This is the share of misses."
+   },
+   {
+    "answer": 75,
+    "why": "This divides 240 by 320; the 20 ms are paid by every request."
+   }
+  ],
+  "blocks": [
+   "trick-miss-share",
+   "fig-cache"
+  ],
+  "source": "nexora"
+ }
+]

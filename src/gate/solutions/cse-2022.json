@@ -1894,7 +1894,8 @@
       "pitfalls": [
         "Counting the client-to-local-resolver exchange; the question counts the pairs the resolver uses to resolve the name."
       ],
-      "verification": "Labels below the root: in, org, gate (www is a host inside gate.org.in) → 1 + 3 = 4 servers."
+      "verification": "Labels below the root: in, org, gate (www is a host inside gate.org.in) → 1 + 3 = 4 servers.",
+      "shortcut": "The name has 4 parts: `www`, `gate`, `org`, `in`. `www` has no server of its own, but the root has one, so 4 parts give 4 pairs.\n\n- **Works when:** nothing is cached and every part right of the host is a zone.\n- **Fails when:** the question fixes the levels itself, as in 2023 (“3-tier”). There a name with three parts gives 3."
     },
     "cse-2022-cs-26": {
       "approach": "Split $a_n = 1 + [n \\text{ odd}]\\,n$. The \"1\" part gives $\\frac{1}{1-x}$; the odd part is $x\\frac{d}{dx}$ of $\\frac{x}{1-x^2}$.",

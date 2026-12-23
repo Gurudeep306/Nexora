@@ -2,15 +2,15 @@
   The pictures of the application layer: DNS and HTTP. Each is a View of the
   compiler figures' shell (docs/ui/compiler-figures.md): it takes what the reader
   set and returns the steps, written with the recorder. Who asks whom, and when,
-  comes from dns.ts, web.ts and cache.ts.
+  comes from rules/dns.ts, http.ts and webcache.ts.
 */
 import type { Lesson, Tone } from '../../model.ts'
 import { motion } from '../../record.ts'
 import { plural, sheet } from '../../compiler/lexer/stage.ts'
 import { view, type Control, type Input, type Views } from '../../compiler/view.ts'
-import { follow, lookup, pairs, readName, reverseName, visits, zonesOf, type Mode, type Record_ } from './dns.ts'
-import { fetchPage, type Fetch } from './web.ts'
-import { serve, type Outcome, type Want } from './cache.ts'
+import { follow, lookup, pairs, readName, reverseName, visits, zonesOf, type Mode, type Record_ } from '../rules/dns.ts'
+import { fetchPage, type Fetch } from '../rules/http.ts'
+import { serve, type Outcome, type Want } from '../rules/webcache.ts'
 
 const num = (key: string, label: string, min: number, max: number, value: number): Control => ({ kind: 'number', key, label, min, max, value })
 /** A number the reader may have typed: whole, and inside its range. */
@@ -112,7 +112,7 @@ function zoneSteps(d: ZoneData, k: number): Lesson {
   const m = motion({ id: 'dns-records', eyebrow: 'DNS', title: 'Records' })
   const t = sheet(m, 'zone', ['Name', 'Type', 'Value'], 'Zone file')
   t.s.textMode = 'wrap'
-  t.s.wrapMax = 72
+  t.s.wrapMax = 66
   const rows = d.zone.map((r) => t.add([r.name, r.type, r.value]))
   const { hits, answer } = follow(d.zone, name, type)
   const MEANS: Record<string, string> = { A: 'an IPv4 address', AAAA: 'an IPv6 address', CNAME: 'the real name of an alias', MX: 'the mail server of a domain', NS: 'the server responsible for a zone', PTR: 'the name of an address' }

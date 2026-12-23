@@ -1,4 +1,5 @@
-/* The figures of chapter 11, Application layer (docs/ui/network-figures.md). */
-import type { Views } from '../../compiler/view.ts'
-
-export const views: Views = {}
+/*
+  Nexora Motion, network: the pictures of chapter 11 (applications). The work is in
+  ../app/. How to write one: docs/ui/network-figures.md.
+*/
+export { views } from '../app/pictures.ts'

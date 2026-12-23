@@ -3,6 +3,7 @@
   and what a resolver's cache saves. Pure rules, no drawing. The number of pairs
   and RTTs is compared with content/gate-notes/_checks/cn/_libapp.py in
   tests/network-app.test.js.
+  Exports: zonesOf, readName, lookup, pairs, visits, follow, reverseName.
 */
 
 /** "www.example.com" → [".", "com", "example.com"]: with every label to the right of the host a zone of its own. */
@@ -14,7 +15,7 @@ export function zonesOf(name: string): string[] {
 export function readName(text: string): string {
   const name = text.trim().toLowerCase().replace(/\.$/, '')
   const labels = name.split('.')
-  if (labels.length < 2 || labels.length > 5) throw new Error('Write a name with 2 to 5 parts, such as www.example.com.')
+  if (labels.length < 3 || labels.length > 5) throw new Error('Write a name with 3 to 5 parts, such as www.example.com.')
   if (!labels.every((l) => /^[a-z0-9]([a-z0-9-]*[a-z0-9])?$/.test(l))) throw new Error('Each part has letters, digits and hyphens, and does not start or end with a hyphen.')
   if (name.length > 28) throw new Error('Use a name of at most 28 characters.')
   return name

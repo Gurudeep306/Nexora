@@ -3,43 +3,38 @@
 // on the engine's answer; the DNS engine agrees with content/gate-notes/_checks/cn/_libapp.py.
 const test = require('node:test');
 const assert = require('node:assert/strict');
+const fs = require('node:fs');
 const path = require('node:path');
 const { spawnSync } = require('node:child_process');
 const { pathToFileURL } = require('node:url');
 const root = path.join(__dirname, '..');
 const load = (f) => import(pathToFileURL(path.join(root, 'client/src/motion', f)).href);
 
-const DATA = {
-  walk: { names: ['www.example.com', 'www.gate.org.in', 'mail.cs.example.edu'], zones: { 'mail.cs.example.edu': ['.', 'edu', 'example.edu'] }, modes: ['iterative', 'recursive'], known: [0, 1, 2, 3] },
-  remember: { visits: [{ at: 0, name: 'www.example.com' }, { at: 20, name: 'mail.example.com' }, { at: 40, name: 'www.example.com' }, { at: 90, name: 'www.example.com' }, { at: 95, name: 'www.example.org' }], ttl: { ns: 1000, a: 60 }, ttls: [60, 300] },
-  records: { zone: [{ name: 'example.com', type: 'NS', value: 'ns1.example.com' }, { name: 'example.com', type: 'MX', value: 'mail.example.com' }, { name: 'mail.example.com', type: 'A', value: '198.51.100.25' }, { name: 'www.example.com', type: 'CNAME', value: 'web.example.com' }, { name: 'web.example.com', type: 'A', value: '198.51.100.80' }], asks: [['www.example.com', 'A'], ['example.com', 'MX'], ['web.example.com', 'AAAA']] },
-  reverse: { tries: ['198.51.100.80', '145.128.16.8'] },
-  time: {},
-  count: { page: 'S1', pages: [{ name: 'One server', objects: [{ name: 'a.png', server: 'S1' }, { name: 'b.png', server: 'S1' }] }, { name: 'Two servers', objects: [{ name: 'a.png', server: 'S1' }, { name: 'ad.js', server: 'S2' }, { name: 'b.png', server: 'S1' }] }] },
-  read: { talks: [{ name: 'A request', from: 'The browser', lines: [['GET /index.html HTTP/1.1', 'The request line', 'What to do, with which file, in which version.'], ['Host: www.example.com', 'Which site', 'One server may hold many sites.'], ['', 'An empty line', 'Here the header ends.']] }] },
-  cache: { wants: [{ at: 0, file: 'logo' }, { at: 5, file: 'logo' }, { at: 30, file: 'logo' }, { at: 32, file: 'news' }, { at: 70, file: 'news' }], edits: [{ at: 50, file: 'news' }], fresh: 10 },
-};
+const dir = path.join(root, 'content/gate-notes/cn/machines');
+const files = () => fs.readdirSync(dir).filter((f) => f.startsWith('cn-11-')).map((f) => [f, JSON.parse(fs.readFileSync(path.join(dir, f), 'utf8'))]);
 
-test('every picture fits a phone, explains each step and moves cleanly, for all it offers', async () => {
+test('every figure of the chapter fits a phone, explains each step and moves cleanly, for all it offers', async () => {
   const { views } = await load('network/app/pictures.ts');
   const [S, V, L, C, R] = await Promise.all(['compiler/spec.ts', 'compiler/view.ts', 'layout.ts', 'choreo.ts', 'route.ts'].map(load));
   const { rest, midframes } = await import('./helpers/motion-check.js');
-  assert.deepEqual(Object.keys(views).sort(), Object.keys(DATA).sort());
-  for (const [name, data] of Object.entries(DATA)) {
-    for (const input of V.offered(views[name].controls(data))) {
-      const l = views[name].make(data, input);
-      assert.deepEqual(S.lessonProblems(l), [], `${name} ${JSON.stringify(input)}`);
-      for (const w of [S.PHONE, 640]) {
-        const bad = [...rest({ L, C, R }, l.frames, w, name, { foresight: true }), ...midframes({ L, C, R }, l.frames, w, name, { foresight: true, ink: true })];
-        assert.deepEqual(bad.slice(0, 3), [], `${name} ${JSON.stringify(input)}`);
-      }
+  const bad = [];
+  for (const [name, spec] of files()) {
+    const view = views[spec.view.replace(/^apps\//, '')];
+    assert.ok(view && spec.kind === 'network' && spec.title.length <= 80 && (spec.hint ?? '').length <= 160, name);
+    for (const input of V.offered(view.controls?.(spec.data) ?? [])) {
+      const l = view.make(spec.data, input);
+      const say = (x) => bad.push(`${name} ${JSON.stringify(input)}: ${JSON.stringify(x)}`);
+      S.lessonProblems(l).forEach(say);
+      if (l.frames.length > 14) say(`${l.frames.length} steps`);
+      for (const w of [S.PHONE, 640]) [...rest({ L, C, R }, l.frames, w, name, { foresight: true }), ...midframes({ L, C, R }, l.frames, w, name, { foresight: true, ink: true })].slice(0, 2).forEach(say);
     }
   }
+  assert.deepEqual(bad.slice(0, 20), []);
 });
 
 test('the time picture ends on the engine\'s time, for every setting a reader can make', async () => {
   const { views } = await load('network/app/pictures.ts');
-  const { fetchPage } = await load('network/app/web.ts');
+  const { fetchPage } = await load('network/rules/http.ts');
   const { lessonProblems } = await load('compiler/spec.ts');
   for (const mode of ['close', 'open', 'pipe']) for (let objects = 0; objects <= 8; objects++) for (let k = 1; k <= 4; k++) for (const dns of [0, 3]) {
     const l = views.time.make({}, { mode, objects: String(objects), connections: String(k), dns: String(dns) });
@@ -53,7 +48,7 @@ test('the time picture ends on the engine\'s time, for every setting a reader ca
 });
 
 test('DNS: pairs and time as the check scripts have them, and recursion saves no message', async () => {
-  const D = await load('network/app/dns.ts');
+  const D = await load('network/rules/dns.ts');
   const cases = [];
   for (let d = 1; d <= 6; d++) for (let c = 0; c <= d; c++) cases.push([d, c]);
   const r = spawnSync('python3', ['-B', '-c', `import json, sys\nsys.path.insert(0, "content/gate-notes/_checks/cn")\nfrom _libapp import resolve\nprint(json.dumps([resolve([str(i) for i in range(d)], c)[1] for d, c in json.loads(sys.argv[1])]))`, JSON.stringify(cases)], { cwd: root, encoding: 'utf8' });
@@ -72,8 +67,8 @@ test('DNS: pairs and time as the check scripts have them, and recursion saves no
 });
 
 test('the caches never serve what has run out, and never ask while something fresh is there', async () => {
-  const D = await load('network/app/dns.ts');
-  const { serve } = await load('network/app/cache.ts');
+  const D = await load('network/rules/dns.ts');
+  const { serve } = await load('network/rules/webcache.ts');
   let seed = 5;
   const rnd = (n) => (seed = (seed * 48271) % 2147483647) % n;
   for (let round = 0; round < 300; round++) {

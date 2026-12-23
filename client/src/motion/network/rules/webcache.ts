@@ -3,6 +3,7 @@
   fresh for `fresh` seconds; after that the cache asks the server whether it has
   changed (a conditional GET). Compared with a plain recount in
   tests/network-app.test.js.
+  Exports: serve.
 */
 export interface Want {
   at: number

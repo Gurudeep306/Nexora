@@ -4,6 +4,7 @@
   run, never from a formula; `formula` stands beside it and
   tests/network-journey.test.js holds the two together, and compares the run
   with content/gate-notes/_checks/cn/_libapp.py. One unit of time is one RTT.
+  Exports: check, fetchPage, formula.
 */
 export interface Fetch {
   /** Objects named in the HTML file. */

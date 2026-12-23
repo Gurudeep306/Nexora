@@ -1,0 +1,89 @@
+"""The figure files of chapter 11, written to cn/machines/cn-11-*.json. Never edit those by hand.
+
+    python3 content/gate-notes/_checks/cn/_figs11.py --write
+"""
+import json
+import os
+import sys
+
+from cnlib import ROOT
+
+FIGS = {}
+
+
+def fig(name, view, title, hint=None, rest=None, **data):
+    FIGS[f"cn-11-{name}"] = {"kind": "network", "view": f"apps/{view}", "title": title, **({"hint": hint} if hint else {}), **({"rest": rest} if rest else {}), "data": data}
+
+
+r = lambda name, type, value: {"name": name, "type": type, "value": value}
+at = lambda t, name: {"at": t, "name": name}
+
+# DNS
+fig("dns-walk", "walk", "One name, two ways to ask", "Switch the mode and watch who sends the questions.", names=["www.example.com"], modes=["iterative", "recursive"])
+fig("ex-who-mixed", "walk", "One question from the host, many from the resolver", names=["mail.example.org"])
+fig("ex-who-wait", "walk", "Everybody waits for the next one", names=["www.example.com"], modes=["recursive"])
+fig("dns-count", "walk", "One pair for each zone", "Type a name. Every part before the host is taken as a zone of its own.", names=["www.example.com", "www.cse.example.edu"], known=[0, 1, 2, 3])
+fig("ex-count-host", "walk", "Four pairs in all", names=["www.example.com"])
+fig("ex-count-shared", "walk", "Four parts, three zones", names=["mail.cs.example.edu"], zones={"mail.cs.example.edu": [".", "edu", "example.edu"]})
+fig("dns-remember", "remember", "What the resolver remembers", "A longer TTL saves questions, but a changed address is noticed later.",
+    visits=[at(0, "www.example.com"), at(20, "mail.example.com"), at(40, "www.example.com"), at(90, "www.example.com"), at(95, "www.example.org")], ttl={"ns": 1000, "a": 60}, ttls=[60, 300])
+fig("ex-cache-top", "remember", "Two domains under com", visits=[at(0, "www.example.com"), at(5, "www.sample.com")], ttl={"ns": 1000, "a": 60})
+fig("ex-cache-ttl", "remember", "Asked at 0, 50 and 70 seconds", visits=[at(0, "www.example.com"), at(50, "www.example.com"), at(70, "www.example.com")], ttl={"ns": 1000, "a": 60})
+ZONE = [r("example.com", "NS", "ns1.example.com"), r("example.com", "MX", "mail.example.com"), r("mail.example.com", "A", "198.51.100.25"), r("www.example.com", "CNAME", "web.example.com"), r("web.example.com", "A", "198.51.100.80")]
+SHOP = [r("www.shop.example", "CNAME", "web.shop.example"), r("web.shop.example", "A", "192.0.2.8"), r("shop.example", "MX", "mx.shop.example")]
+fig("dns-records", "records", "A zone file answers", "Name and type must both fit.", zone=ZONE, asks=[["example.com", "MX"], ["mail.example.com", "A"], ["www.example.com", "A"], ["example.com", "NS"]])
+fig("ex-rec-alias", "records", "From the alias to the address", zone=SHOP, asks=[["www.shop.example", "A"]])
+fig("ex-rec-none", "records", "Right name, wrong type", zone=SHOP, asks=[["web.shop.example", "AAAA"]])
+fig("dns-reverse", "reverse", "An address becomes a name", "The part that says most must stand last.", tries=["198.51.100.80", "192.0.2.44"])
+fig("ex-rev-back", "reverse", "203.0.113.7 and its name", tries=["203.0.113.7"])
+fig("ex-rev-zone", "reverse", "Two numbers fixed, two free", tries=["172.20.4.9"])
+
+# HTTP
+o = lambda name, server="S1": {"name": name, "server": server}
+page = lambda name, *objects: {"name": name, "objects": list(objects)}
+fig("http-count", "count", "One request for each file", "Switch the connections to persistent and count again.", page="S1",
+    pages=[page("One server", o("a.png"), o("b.png"), o("c.js")), page("Two servers", o("a.png"), o("ad.js", "S2"), o("b.png"))])
+fig("ex-count-text", "count", "A text and three pictures", page="S1", pages=[page("Page", o("1.png"), o("2.png"), o("3.png"))])
+fig("ex-count-servers", "count", "Two pictures and an advertisement", page="S1", pages=[page("Page", o("a.png"), o("ad.js", "S2"), o("b.png"))])
+fig("http-time", "time", "The time of a page, block by block", "Empty block: a connection is opened. P: the page. A number: an object.", objects=4, connections=2, fixed=["dns"])
+fig("ex-count-parallel", "time", "Six objects, three at a time", objects=6, connections=3, modes=["close"], fixed=["objects", "connections", "dns"])
+fig("ex-time-batch", "time", "Five objects, two at a time", objects=5, connections=2, modes=["close"], fixed=["objects", "connections", "dns"])
+fig("ex-time-both", "time", "Three open connections", objects=5, connections=3, modes=["open"], fixed=["objects", "connections", "dns"])
+GET = ["GET /a.html HTTP/1.1", "The request line", "What to do (GET: bring it), which file, and which version of HTTP."]
+HOST = ["Host: www.example.com", "Which site", "One machine may serve many sites, so the name goes along. HTTP/1.1 demands this line."]
+EMPTY = ["", "An empty line", "Here the header ends. A GET has nothing after it."]
+OK = ["HTTP/1.1 200 OK", "The status line", "200: the file is there and follows below."]
+TYPE = ["Content-Type: text/html", "What kind of file", "HTTP names the kind so that the browser can choose what to do. What the page looks like stands in the file itself."]
+END = ["", "An empty line", "Here the header ends and the file begins."]
+fig("http-read", "read", "A request and its answer, line by line", talks=[
+    {"name": "The request", "from": "The browser", "lines": [GET, HOST, ["Connection: keep-alive", "What to do afterwards", "Leave the connection open. In HTTP/1.1 this is the normal case; close would end it after the answer."], EMPTY]},
+    {"name": "The answer", "from": "The server", "lines": [OK, TYPE, ["Content-Length: 512", "How long the file is", "On an open connection nothing else shows where this file ends and the next answer begins."], END, ["<html> … </html>", "The file", "512 bytes that HTTP only carries. If they name pictures, the browser now sends a GET for each."]]}])
+code = lambda n, text, title, why, *more: {"name": n, "from": "The server", "lines": [[text, title, why], *more, ["", "An empty line", "The header ends."]]}
+fig("ex-true-codes", "read", "Four answers", talks=[
+    code("200", "HTTP/1.1 200 OK", "Success", "The first digit is 2: it worked. The file follows."),
+    code("301", "HTTP/1.1 301 Moved", "Look elsewhere", "The first digit is 3: the browser has something more to do.", ["Location: /new.html", "The new place", "The browser sends a second GET, for this address. That costs one more RTT."]),
+    code("304", "HTTP/1.1 304 Not Modified", "Your copy is right", "The answer to a conditional GET. No file follows."),
+    code("404", "HTTP/1.1 404 Not Found", "No such file", "The first digit is 4: the request was wrong. A 5 would mean that the server failed.")])
+fig("ex-true-cookie", "read", "A number goes there and back", talks=[
+    {"name": "First answer", "from": "The server", "lines": [OK, ["Set-Cookie: id=718", "A number for this visitor", "The server has just made it up and written it in its own database."], END]},
+    {"name": "Next request", "from": "The browser", "lines": [["GET /basket HTTP/1.1", "A new request", "HTTP connects it with nothing before it."], HOST, ["Cookie: id=718", "The number comes back", "The browser adds it by itself. The server looks up 718 and finds the basket."], EMPTY]}])
+w = lambda t, file: {"at": t, "file": file}
+fig("http-cache", "cache", "Hit, miss, or “has it changed?”", "Make the time longer: fewer questions, but older copies.", wants=[w(0, "logo"), w(5, "logo"), w(30, "logo"), w(32, "news"), w(70, "news")], edits=[w(50, "news")], fresh=10)
+fig("ex-cache-fresh", "cache", "One file, three times", wants=[w(0, "logo"), w(15, "logo"), w(25, "logo")], fresh=20)
+fig("ex-cache-edit", "cache", "Edited in between", wants=[w(0, "news"), w(12, "news"), w(30, "news")], edits=[w(5, "news")], fresh=20)
+
+
+def text(v):
+    return json.dumps(v, ensure_ascii=False, indent=1) + "\n"
+
+
+if __name__ == "__main__":
+    folder = os.path.join(ROOT, "content/gate-notes/cn/machines")
+    if "--write" in sys.argv:
+        os.makedirs(folder, exist_ok=True)
+        for name, v in FIGS.items():
+            open(os.path.join(folder, f"{name}.json"), "w", encoding="utf-8").write(text(v))
+    on_disk = {f[:-5] for f in os.listdir(folder) if f.startswith("cn-11-")}
+    assert on_disk == set(FIGS), sorted(on_disk ^ set(FIGS))
+    assert all(open(os.path.join(folder, f"{n}.json"), encoding="utf-8").read() == text(v) for n, v in FIGS.items()), "run _figs11.py --write"
+    print(f"{len(FIGS)} figure files")

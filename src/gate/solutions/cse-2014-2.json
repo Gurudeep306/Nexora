@@ -2326,7 +2326,8 @@
           "reason": "HTTP runs over TCP, and one request is not enough anyway."
         }
       ],
-      "verification": "HTTP/1.1 persistent connections (RFC 2616 §8.1) allow multiple requests per TCP connection."
+      "verification": "HTTP/1.1 persistent connections (RFC 2616 §8.1) allow multiple requests per TCP connection.",
+      "shortcut": "One request brings one file, so two files need 2 requests: strike C and D. A says “necessarily separate”: one persistent connection disproves it. B is left.\n\n- **Works when:** you test the strong words “necessarily” and “sufficient” with one example.\n- **Fails when:** the question fixes non-persistent HTTP. Then two connections are needed."
     },
     "cse-2014-2-cs-29": {
       "approach": "Build the precedence graph from conflicting pairs; acyclic ⇒ conflict serializable. For recoverability, check that every transaction that reads from another commits after the writer commits.",

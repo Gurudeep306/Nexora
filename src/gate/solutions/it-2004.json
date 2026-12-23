@@ -1324,7 +1324,8 @@
       "pitfalls": [
         "Confusing HTTP (transfer protocol) with HTML (markup language)."
       ],
-      "verification": "Each of A, C, D describes a real HTTP feature (TCP transport, query strings, HEAD/status codes); only B attributes HTML's role to HTTP."
+      "verification": "Each of A, C, D describes a real HTTP feature (TCP transport, query strings, HEAD/status codes); only B attributes HTML's role to HTTP.",
+      "shortcut": "Ask whether each statement is about carrying a page or about what is in it. The structure of a page is HTML, so B is the false one.\n\n- **Works when:** one option describes the content of the file.\n- **Fails when:** the option speaks of length or type of the file. Those are lines of the HTTP header."
     },
     "it-2004-it-25": {
       "approach": "For confidentiality in public-key cryptography the message must be encrypted with a key only the receiver can undo: the receiver's public key.",

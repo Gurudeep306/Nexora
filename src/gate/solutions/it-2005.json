@@ -5192,7 +5192,8 @@
       "pitfalls": [
         "Writing the octets in forward order (145.128…) instead of reversed."
       ],
-      "verification": "Matches the standard in-addr.arpa delegation used by PTR queries."
+      "verification": "Matches the standard in-addr.arpa delegation used by PTR queries.",
+      "shortcut": "The search starts from an address, so nobody knows the domain yet: strike A and B, which ask servers of `dom`. D begins at `145.in-addr.arpa`, which nobody has named yet. C is left.\n\n- **Works when:** nothing is cached.\n- **Fails when:** the resolver already knows the server of `145.in-addr.arpa`. Then it may start there, as in D."
     },
     "it-2005-cs-78": {
       "approach": "Generator 110101 has degree 5: append five 0s to M and do modulo-2 (XOR) long division; the 5-bit remainder is the CRC.",

@@ -29,11 +29,11 @@ Every one of the 262 `cn` questions in `src/gate/questions.json` is under exactl
 | 8 | Routing | `08-routing` | Topic 5 | 5 | 12 | 16 | 5 |
 | 9 | TCP and UDP | `09-tcp-and-udp` | Topic 6 | 7 | 25 | 28 | 10 |
 | 10 | Congestion control | `10-congestion-control` | Topic 6 | 3 | 11 | 12 | 6 |
-| 11 | Application layer | `11-application-layer` | Topic 7 | 4 | 8 | 16 | 5 |
+| 11 | Application layer | `11-application-layer` | Topic 7 | 4 | 13 | 16 | 5 |
 | 12 | Network security | `12-network-security` | Topic 7 | 2 | 7 | 18 | 5 |
 | 13 | The whole journey | `13-whole-journey` | Topic 7 | 2 | 2 | 4 | 3 |
 | 14 | Revision | `14-revision` | Base | 3 | 0 | 0 | 0 |
-| | **Total** | | | **62** | **178** | **262** | **88** |
+| | **Total** | | | **62** | **183** | **262** | **88** |
 
 ## Chapter 1: Layers, switching and delay
 
@@ -855,7 +855,10 @@ Every one of the 262 `cn` questions in `src/gate/questions.json` is under exactl
 
 | Category | The animation | PYQs |
 |---|---|---|
-| How many queries? | The resolver walks from the root down the name; caches cut the walk; the reader types a name | **`cse-2022-cs-25`** |
+| Who asks whom? | The resolver runs to every server, or every server passes the question on; one switch | — |
+| How many queries? | The resolver walks from the root down the name; the reader types a name | **`cse-2022-cs-25`** |
+| What does the cache save? | A cache with TTLs running down; each new name starts at its longest known ending | — |
+| Which record answers? | A zone file; name and type must fit, an alias sends the search on | — |
 | From address to name | The address is turned round and walked down under in-addr.arpa | `it-2005-cs-77` |
 
 ### cn-11-03-http · HTTP
@@ -869,8 +872,10 @@ Every one of the 262 `cn` questions in `src/gate/questions.json` is under exactl
 
 | Category | The animation | PYQs |
 |---|---|---|
-| How many connections and round trips? | A page with objects, over one connection each, over several at once, over one kept open, and piped | `cse-2014-2-cs-28` **`cse-2020-cs-25`** |
+| How many requests, how many connections? | The page and its objects as files; each gets a request, and an open connection to its server or a new one | `cse-2014-2-cs-28` **`cse-2020-cs-25`** |
+| How many round trips? | One lane for each connection, one block for each RTT: a connection each, several at once, one kept open, and piped | — |
 | True or false about HTTP | Request and answer opened line by line | `it-2004-it-24` **`cse-2026-1-cs-9`** |
+| What does a cache save? | A cache between browser and server: hit, miss, and the question “changed since then?” | — |
 
 ### cn-11-04-email-and-ftp · Email and FTP
 

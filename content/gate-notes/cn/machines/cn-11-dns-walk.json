@@ -1,0 +1,15 @@
+{
+ "kind": "network",
+ "view": "apps/walk",
+ "title": "One name, two ways to ask",
+ "hint": "Switch the mode and watch who sends the questions.",
+ "data": {
+  "names": [
+   "www.example.com"
+  ],
+  "modes": [
+   "iterative",
+   "recursive"
+  ]
+ }
+}

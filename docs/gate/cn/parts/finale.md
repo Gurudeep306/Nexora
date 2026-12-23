@@ -88,8 +88,8 @@ Checked on the bytes by `content/gate-notes/_checks/cn/journey_headers.py`.
 
 ## The order of work
 
-The journey's rules are ready: `client/src/motion/network/journey/engine.ts` (`journey()` gives every frame as bytes with
-its headers read back, `changed()` what a hop rewrote, `nat` the table at that moment). `app/web.ts` beside it runs the
+The journey's rules are ready: `client/src/motion/network/rules/journey.ts` (`journey()` gives every frame as bytes with
+its headers read back, `changed()` what a hop rewrote, `nat` the table at that moment). `rules/http.ts` beside it runs the
 fetching of a page message by message for `http-timing`.
 
 1. Scenes 1, 6, 9 and 14 need only the journey model, so they come first.

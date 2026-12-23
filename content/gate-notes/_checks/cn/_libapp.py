@@ -114,3 +114,55 @@ def ftp_connections(transfers):
 
 def port_command(ip, port):
     return "PORT " + ",".join(ip.split(".") + [str(port // 256), str(port % 256)])
+
+
+def zones_of(name):
+    """Every part right of the host as a zone of its own, root first."""
+    parts = name.split(".")
+    return ["."] + [".".join(parts[-i:]) for i in range(1, len(parts))]
+
+
+class Resolver:
+    """Remembers every referral and every answer for its TTL. ask() returns the zones it had to ask."""
+
+    def __init__(self, ns=10**9, a=10**9, zones=zones_of):
+        self.ns, self.a, self.zones, self.known = ns, a, zones, {}
+
+    def ask(self, name, at=0, type="A"):
+        live = {k for k, until in self.known.items() if until > at}
+        if (type, name) in live:
+            return []
+        zones = self.zones(name)
+        start = max([i for i, z in enumerate(zones) if ("NS", z) in live], default=0)
+        for z in zones[start + 1:]:
+            self.known["NS", z] = at + self.ns
+        self.known[type, name] = at + self.a
+        return zones[start:]
+
+
+class Practice:
+    """The practice questions of a lesson; every one must be worked out."""
+
+    def __init__(self, folder, lesson):
+        import json
+        import os
+        from cnlib import ROOT
+        path = os.path.join(ROOT, "content/gate-notes/cn", folder, "practice.json")
+        self.all = {q["id"][-6:]: q for q in json.load(open(path, encoding="utf-8")) if q["id"][-6:].startswith(lesson)}
+        self.left = set(self.all)
+
+    def is_(self, k, answer):
+        """answer: a number, or {letter: holds} for every option."""
+        q = self.all[k]
+        if isinstance(answer, dict):
+            assert set(answer) == {o["l"] for o in q["options"]}, k
+            got = [x for x, ok in answer.items() if ok]
+            answer = got if q["type"] == "MSQ" else got[0] if len(got) == 1 else got
+        assert q["answer"] == answer, f"{k}: the file says {q['answer']}, worked out {answer}"
+        for w in q["common_wrong"]:
+            assert str(w["answer"]) != str(answer) and w["why"], f"{k}: a wrong answer that is right"
+        self.left.discard(k)
+
+    def done(self):
+        assert not self.left, f"not worked out: {sorted(self.left)}"
+        print(f"{len(self.all)} practice questions worked out")

@@ -16,7 +16,7 @@ const python = (body) => {
 };
 
 test('every frame of the journey is the same, byte for byte, for pages of several sizes', async () => {
-  const { journey, hex } = await load('journey/engine.ts');
+  const { journey, hex } = await load('rules/journey.ts');
   const sizes = [1, 500, 1365, 1366, 3000, 9000];
   const want = python(`
 import _libjourney as j
@@ -36,7 +36,7 @@ print(json.dumps(out))`);
 });
 
 test('a router changes the MAC addresses, the TTL and the header checksum; only NAT touches addresses and ports', async () => {
-  const { journey, changed } = await load('journey/engine.ts');
+  const { journey, changed } = await load('rules/journey.ts');
   const all = journey();
   let hops = 0;
   all.forEach((now, i) => {
@@ -51,7 +51,7 @@ test('a router changes the MAC addresses, the TTL and the header checksum; only 
 });
 
 test('damage is noticed, a packet without a NAT line is dropped, and so is one whose TTL has run out', async () => {
-  const { journey, openFrame, natIn, routed } = await load('journey/engine.ts');
+  const { journey, openFrame, natIn, routed } = await load('rules/journey.ts');
   const syn = journey().find((s) => s.says === 'SYN').raw;
   for (let at = 0; at < syn.length; at++) assert.throws(() => openFrame(syn.map((b, i) => (i === at ? b ^ 4 : b))), /frame check/);
   let p = syn.slice(14, 14 + 44);
@@ -60,7 +60,7 @@ test('damage is noticed, a packet without a NAT line is dropped, and so is one w
 });
 
 test('the time of a page: the run, the formula and the second engine agree', async () => {
-  const { fetchPage, formula } = await load('app/web.ts');
+  const { fetchPage, formula } = await load('rules/http.ts');
   const cases = [];
   for (let n = 0; n <= 14; n++) for (let k = 1; k <= 6; k++) for (const [p, pipe] of [[false, false], [true, false], ...(k === 1 ? [[true, true]] : [])]) cases.push([n, p, k, pipe]);
   const want = python(`
@@ -82,7 +82,7 @@ print(json.dumps(out))`);
 });
 
 test('GATE 2023: 9 RTT with five parallel connections, 6 with pipelining', async () => {
-  const { fetchPage } = await load('app/web.ts');
+  const { fetchPage } = await load('rules/http.ts');
   assert.equal(fetchPage({ objects: 10, persistent: false, connections: 5, pipelining: false, dns: 3 }).time, 9);
   assert.equal(fetchPage({ objects: 10, persistent: true, connections: 1, pipelining: true, dns: 3 }).time, 6);
 });

@@ -4,6 +4,7 @@
   machine to machine; no header value in a figure is typed. Pure rules, no
   drawing. tests/network-journey.test.js compares every byte with the second
   implementation, content/gate-notes/_checks/cn/_libjourney.py.
+  Exports: journey, changed, openFrame, openPacket, natOut, natIn, routed, checksum, crc32, and the machines (IP, TO_SERVER, TO_RESOLVER).
 */
 export type Bytes = number[]
 
