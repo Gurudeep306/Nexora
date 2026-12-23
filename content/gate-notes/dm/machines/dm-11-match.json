@@ -1,0 +1,16 @@
+{
+  "kind": "discrete",
+  "view": "graphs/match",
+  "title": "The same graph in two drawings?",
+  "hint": "Beside a vertex: its degree, then its partner.",
+  "data": {
+    "g": [
+      "ab bc cd de ea",
+      "ab bc cd da be"
+    ],
+    "h": [
+      "13 35 52 24 41",
+      "12 23 34 45 51"
+    ]
+  }
+}

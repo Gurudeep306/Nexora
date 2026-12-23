@@ -1,0 +1,10 @@
+{
+  "kind": "discrete",
+  "view": "graphs/distinct",
+  "title": "Six vertices, five different degrees",
+  "hint": "Beside a vertex stands its degree.",
+  "rest": "last",
+  "data": {
+    "n": 6
+  }
+}

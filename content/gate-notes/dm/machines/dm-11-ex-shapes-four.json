@@ -1,0 +1,9 @@
+{
+  "kind": "discrete",
+  "view": "graphs/shapes",
+  "title": "Every shape on four vertices",
+  "hint": "Row by row: 0 edges, 1 edge, 2 edges and so on.",
+  "data": {
+    "n": 4
+  }
+}

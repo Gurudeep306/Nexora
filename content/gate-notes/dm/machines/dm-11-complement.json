@@ -1,0 +1,13 @@
+{
+  "kind": "discrete",
+  "view": "graphs/complement",
+  "title": "What is missing becomes the graph",
+  "hint": "Beside a vertex stands its degree.",
+  "data": {
+    "tries": [
+      "ab bc cd de ea",
+      "ab bc cd",
+      "ab bc cd da"
+    ]
+  }
+}

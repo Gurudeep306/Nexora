@@ -1,0 +1,16 @@
+{
+  "kind": "discrete",
+  "view": "graphs/draw",
+  "title": "Draw a graph with these degrees",
+  "data": {
+    "degrees": [
+      3,
+      3,
+      2,
+      2,
+      2
+    ],
+    "answer": "a>b,a>c,a>d,b>c,b>e,d>e",
+    "clue": "Begin with a: it needs three partners. Prefer those that need the most."
+  }
+}

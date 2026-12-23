@@ -1,0 +1,9 @@
+{
+  "kind": "discrete",
+  "view": "graphs/distinct",
+  "title": "Can all degrees be different?",
+  "hint": "Beside a vertex stands its degree.",
+  "data": {
+    "n": 5
+  }
+}

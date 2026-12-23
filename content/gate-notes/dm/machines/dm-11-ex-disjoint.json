@@ -1,0 +1,22 @@
+{
+  "kind": "discrete",
+  "view": "graphs/subsets",
+  "title": "Nothing in common",
+  "hint": "The filled circles are the neighbours.",
+  "data": {
+    "n": 4,
+    "tries": [
+      "a",
+      "ab",
+      "abcd"
+    ],
+    "rules": [
+      {
+        "name": "have nothing in common",
+        "rule": {
+          "share": 0
+        }
+      }
+    ]
+  }
+}

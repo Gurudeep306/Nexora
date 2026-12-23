@@ -1,0 +1,11 @@
+{
+  "kind": "discrete",
+  "view": "graphs/regular",
+  "title": "Can everybody have the same degree?",
+  "hint": "Try 5 vertices of degree 3, then 8 of degree 3.",
+  "rest": "last",
+  "data": {
+    "n": 6,
+    "d": 3
+  }
+}

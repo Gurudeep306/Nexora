@@ -1,0 +1,13 @@
+{
+  "kind": "discrete",
+  "view": "graphs/line",
+  "title": "Edges become vertices",
+  "hint": "A new vertex carries the names of the two ends.",
+  "data": {
+    "tries": [
+      "ab bc ca cd",
+      "ab bc cd de ea",
+      "oa ob oc"
+    ]
+  }
+}

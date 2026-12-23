@@ -1,0 +1,35 @@
+{
+  "kind": "discrete",
+  "view": "graphs/walks",
+  "title": "Walks may turn round",
+  "hint": "The numbers beside the vertices give the order of the walk.",
+  "data": {
+    "tries": [
+      "ab bc cd"
+    ],
+    "ends": [
+      "a b",
+      "a c",
+      "a d"
+    ],
+    "k": 3,
+    "at": {
+      "a": [
+        0,
+        0
+      ],
+      "b": [
+        0.75,
+        0
+      ],
+      "c": [
+        1.5,
+        0
+      ],
+      "d": [
+        2.25,
+        0
+      ]
+    }
+  }
+}

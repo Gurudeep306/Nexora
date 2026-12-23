@@ -1,0 +1,12 @@
+{
+  "kind": "discrete",
+  "view": "graphs/matrix",
+  "title": "The same graph, other names",
+  "hint": "Compare the two buttons: one path, two matrices.",
+  "data": {
+    "tries": [
+      "ac cb bd",
+      "ab bc cd"
+    ]
+  }
+}

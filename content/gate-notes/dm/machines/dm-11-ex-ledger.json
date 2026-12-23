@@ -1,0 +1,20 @@
+{
+  "kind": "discrete",
+  "view": "graphs/ledger",
+  "title": "What is left goes to the unknown vertices",
+  "rest": "last",
+  "data": {
+    "m": 15,
+    "known": [
+      [
+        4,
+        2
+      ],
+      [
+        2,
+        5
+      ]
+    ],
+    "rest": 3
+  }
+}

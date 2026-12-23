@@ -1,0 +1,14 @@
+{
+  "kind": "discrete",
+  "view": "graphs/match",
+  "title": "Two graphs with every degree 3",
+  "hint": "Beside a vertex stands its degree.",
+  "data": {
+    "g": [
+      "ab bc ca de ef fd ad be cf"
+    ],
+    "h": [
+      "14 15 16 24 25 26 34 35 36"
+    ]
+  }
+}

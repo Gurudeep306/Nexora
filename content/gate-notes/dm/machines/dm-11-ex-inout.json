@@ -1,0 +1,13 @@
+{
+  "kind": "discrete",
+  "view": "graphs/inout",
+  "title": "Every arrow leaves once and enters once",
+  "hint": "Beside a vertex: in-degree | out-degree.",
+  "rest": "last",
+  "data": {
+    "tries": [
+      "ab bc ca ad dc",
+      "ab bc cd da ac bd"
+    ]
+  }
+}

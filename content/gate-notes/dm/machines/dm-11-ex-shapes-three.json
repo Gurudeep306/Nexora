@@ -1,0 +1,9 @@
+{
+  "kind": "discrete",
+  "view": "graphs/shapes",
+  "title": "Every shape on three vertices",
+  "hint": "0, 1, 2 and 3 edges.",
+  "data": {
+    "n": 3
+  }
+}

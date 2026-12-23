@@ -1,0 +1,13 @@
+{
+  "kind": "discrete",
+  "view": "graphs/friends",
+  "title": "Tap the neighbours",
+  "data": {
+    "n": 3,
+    "of": "ab",
+    "rule": {
+      "share": 1
+    },
+    "clue": "Choose the shared element first. Then c may be in or out."
+  }
+}

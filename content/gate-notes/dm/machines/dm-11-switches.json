@@ -1,0 +1,7 @@
+{
+  "kind": "discrete",
+  "view": "graphs/gallery",
+  "title": "Every pair is a switch",
+  "hint": "Eight drawings of the same three vertices.",
+  "data": {}
+}

@@ -1,0 +1,11 @@
+{
+  "kind": "discrete",
+  "view": "graphs/board",
+  "title": "Count by direction, check by degree",
+  "hint": "The number in a cell is its number of neighbours.",
+  "rest": "last",
+  "data": {
+    "rows": 4,
+    "cols": 4
+  }
+}

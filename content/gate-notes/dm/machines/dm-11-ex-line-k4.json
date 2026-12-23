@@ -1,0 +1,11 @@
+{
+  "kind": "discrete",
+  "view": "graphs/line",
+  "title": "The line graph of K4",
+  "hint": "A new vertex carries the names of the two ends.",
+  "data": {
+    "tries": [
+      "ab ac ad bc bd cd"
+    ]
+  }
+}

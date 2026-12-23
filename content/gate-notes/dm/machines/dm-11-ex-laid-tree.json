@@ -1,0 +1,12 @@
+{
+  "kind": "discrete",
+  "view": "graphs/laid",
+  "title": "Four ones and a three",
+  "hint": "Beside a vertex: how many edges it still needs.",
+  "data": {
+    "tries": [
+      "3 2 1 1 1",
+      "2 1 1 1 1"
+    ]
+  }
+}

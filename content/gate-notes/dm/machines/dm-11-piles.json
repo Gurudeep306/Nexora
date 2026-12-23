@@ -1,0 +1,7 @@
+{
+  "kind": "discrete",
+  "view": "graphs/piles",
+  "title": "From 8 drawings to 4 shapes",
+  "hint": "Eight drawings with names, and what is left without them.",
+  "data": {}
+}

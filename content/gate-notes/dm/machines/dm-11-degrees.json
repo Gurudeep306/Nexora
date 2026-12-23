@@ -4,5 +4,11 @@
   "title": "Every edge adds two to the sum of degrees",
   "hint": "The number beside a vertex is its degree so far.",
   "rest": "last",
-  "data": { "tries": ["ab bc ca cd", "ab bc cd de ea", "ab ac ad ae af ag ah"] }
+  "data": {
+    "tries": [
+      "ab bc ca cd",
+      "ab bc cd de ea",
+      "ab ac ad ae af ag ah"
+    ]
+  }
 }

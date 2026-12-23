@@ -1,0 +1,12 @@
+{
+  "kind": "discrete",
+  "view": "graphs/complement",
+  "title": "The complement of a star",
+  "hint": "Beside a vertex stands its degree.",
+  "data": {
+    "tries": [
+      "oa ob oc od",
+      "ab cd"
+    ]
+  }
+}

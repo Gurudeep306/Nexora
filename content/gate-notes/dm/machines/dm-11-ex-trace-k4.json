@@ -1,0 +1,12 @@
+{
+  "kind": "discrete",
+  "view": "graphs/closed",
+  "title": "The triangles of K4",
+  "hint": "The numbers beside the vertices give the order of the walk.",
+  "data": {
+    "tries": [
+      "ab ac ad bc bd cd",
+      "ab bc ca cd de ec"
+    ]
+  }
+}

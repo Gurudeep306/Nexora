@@ -1,0 +1,10 @@
+{
+  "kind": "discrete",
+  "view": "graphs/party",
+  "title": "Who came with whom?",
+  "hint": "A circle shows how many hands that person shook. H is the host.",
+  "rest": "last",
+  "data": {
+    "couples": 4
+  }
+}

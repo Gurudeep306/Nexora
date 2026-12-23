@@ -1,0 +1,15 @@
+{
+  "kind": "discrete",
+  "view": "graphs/entries",
+  "title": "Fill in A² without multiplying",
+  "data": {
+    "graph": "ab bc cd da ae",
+    "ask": [
+      "aa",
+      "bd",
+      "ac",
+      "ce"
+    ],
+    "clue": "Same letter: count the neighbours. Two letters: count the common neighbours."
+  }
+}

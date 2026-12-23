@@ -1,0 +1,10 @@
+{
+  "kind": "discrete",
+  "view": "graphs/split",
+  "title": "The best split is in the middle",
+  "hint": "Two sides; an edge always crosses.",
+  "rest": "last",
+  "data": {
+    "n": 8
+  }
+}

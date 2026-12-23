@@ -1,0 +1,10 @@
+{
+  "kind": "discrete",
+  "view": "graphs/wheels",
+  "title": "A wheel is a rim and its spokes",
+  "hint": "The hub is o.",
+  "rest": "last",
+  "data": {
+    "rim": 5
+  }
+}

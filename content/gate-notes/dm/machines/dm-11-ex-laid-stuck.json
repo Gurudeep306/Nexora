@@ -1,0 +1,12 @@
+{
+  "kind": "discrete",
+  "view": "graphs/laid",
+  "title": "An even sum is not enough",
+  "hint": "Beside a vertex: how many edges it still needs.",
+  "data": {
+    "tries": [
+      "4 4 4 2 2",
+      "3 3 1 1"
+    ]
+  }
+}

@@ -1,0 +1,12 @@
+{
+  "kind": "discrete",
+  "view": "graphs/parity",
+  "title": "A star with four arms",
+  "hint": "A filled vertex has odd degree.",
+  "data": {
+    "tries": [
+      "oa ob oc od",
+      "oa ob oc"
+    ]
+  }
+}

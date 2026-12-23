@@ -1,0 +1,14 @@
+{
+  "kind": "discrete",
+  "view": "graphs/degrees",
+  "title": "A loop puts both ends on one vertex",
+  "hint": "The number beside a vertex is its degree so far.",
+  "rest": "last",
+  "data": {
+    "tries": [
+      "ab bb bc bc",
+      "aa ab"
+    ],
+    "loops": true
+  }
+}

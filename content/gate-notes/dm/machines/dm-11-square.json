@@ -1,0 +1,17 @@
+{
+  "kind": "discrete",
+  "view": "graphs/square",
+  "title": "One entry of A²",
+  "hint": "Lit in A: the two factors of this step.",
+  "data": {
+    "tries": [
+      "ab bc cd da ac",
+      "ab bc ca cd"
+    ],
+    "ends": [
+      "b d",
+      "a a",
+      "a b"
+    ]
+  }
+}

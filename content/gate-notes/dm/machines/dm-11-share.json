@@ -1,0 +1,11 @@
+{
+  "kind": "discrete",
+  "view": "graphs/share",
+  "title": "How many vertices can 25 edges serve?",
+  "hint": "The number in a circle is the degree of that vertex.",
+  "rest": "last",
+  "data": {
+    "m": 25,
+    "d": 3
+  }
+}

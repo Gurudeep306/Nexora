@@ -1,0 +1,13 @@
+{
+  "kind": "discrete",
+  "view": "graphs/parity",
+  "title": "Odd vertices come and go in pairs",
+  "hint": "A filled vertex has odd degree.",
+  "data": {
+    "tries": [
+      "ab bc cd de ea be",
+      "ab cd ac bd",
+      "oa ob oc"
+    ]
+  }
+}

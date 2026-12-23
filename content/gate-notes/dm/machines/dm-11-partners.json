@@ -1,0 +1,10 @@
+{
+  "kind": "discrete",
+  "view": "graphs/partners",
+  "title": "Pair the vertices yourself",
+  "data": {
+    "g": "ab bc cd db",
+    "h": "12 13 14 34",
+    "clue": "Which vertex has degree 3? Which has degree 1?"
+  }
+}

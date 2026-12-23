@@ -1,0 +1,14 @@
+{
+  "kind": "discrete",
+  "view": "graphs/degrees",
+  "title": "With a loop the rule breaks",
+  "hint": "The number beside a vertex is its degree.",
+  "rest": "last",
+  "data": {
+    "tries": [
+      "aa ab",
+      "ab ab bc"
+    ],
+    "loops": true
+  }
+}

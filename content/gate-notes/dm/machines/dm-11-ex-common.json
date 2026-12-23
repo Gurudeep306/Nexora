@@ -1,0 +1,16 @@
+{
+  "kind": "discrete",
+  "view": "graphs/square",
+  "title": "Common neighbours",
+  "hint": "Lit in A: the two factors of this step.",
+  "data": {
+    "tries": [
+      "ac ad ae bc bd be"
+    ],
+    "ends": [
+      "a b",
+      "c d",
+      "a c"
+    ]
+  }
+}

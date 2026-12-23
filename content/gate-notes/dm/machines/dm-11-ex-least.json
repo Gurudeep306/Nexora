@@ -1,0 +1,10 @@
+{
+  "kind": "discrete",
+  "view": "graphs/gallery",
+  "title": "At least two edges: at most one missing",
+  "hint": "The filled drawings are the ones that count.",
+  "rest": "last",
+  "data": {
+    "least": 2
+  }
+}

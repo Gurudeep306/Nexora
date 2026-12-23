@@ -1,0 +1,12 @@
+{
+  "kind": "discrete",
+  "view": "graphs/matrix",
+  "title": "Every edge writes two 1s",
+  "hint": "Row and column meet at the pair of vertices.",
+  "data": {
+    "tries": [
+      "ab bc ca cd",
+      "ab bc cd de ea"
+    ]
+  }
+}

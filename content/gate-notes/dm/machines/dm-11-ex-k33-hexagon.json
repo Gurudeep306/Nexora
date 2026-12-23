@@ -1,0 +1,14 @@
+{
+  "kind": "discrete",
+  "view": "graphs/match",
+  "title": "A hexagon with its long diagonals",
+  "hint": "Beside a vertex: its degree, then its partner.",
+  "data": {
+    "g": [
+      "ab bc cd de ef fa ad be cf"
+    ],
+    "h": [
+      "14 15 16 24 25 26 34 35 36"
+    ]
+  }
+}

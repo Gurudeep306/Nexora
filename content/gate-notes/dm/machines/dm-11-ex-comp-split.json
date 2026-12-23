@@ -1,0 +1,12 @@
+{
+  "kind": "discrete",
+  "view": "graphs/complement",
+  "title": "Not connected, so its complement is",
+  "hint": "Beside a vertex stands its degree.",
+  "data": {
+    "tries": [
+      "ab bc ca de",
+      "ab c d"
+    ]
+  }
+}

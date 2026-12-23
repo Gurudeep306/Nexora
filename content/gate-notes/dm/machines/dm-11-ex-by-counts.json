@@ -1,0 +1,14 @@
+{
+  "kind": "discrete",
+  "view": "graphs/match",
+  "title": "A square with a tail, a triangle with a tail",
+  "hint": "Beside a vertex stands its degree.",
+  "data": {
+    "g": [
+      "ab bc cd da de"
+    ],
+    "h": [
+      "12 23 31 34 45"
+    ]
+  }
+}

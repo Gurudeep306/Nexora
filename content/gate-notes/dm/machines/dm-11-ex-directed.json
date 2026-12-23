@@ -1,0 +1,12 @@
+{
+  "kind": "discrete",
+  "view": "graphs/matrix",
+  "title": "An arrow writes one 1",
+  "hint": "The row is where the arrow starts.",
+  "data": {
+    "tries": [
+      "ab bc ca ad"
+    ],
+    "directed": true
+  }
+}

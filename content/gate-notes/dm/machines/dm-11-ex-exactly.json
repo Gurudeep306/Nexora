@@ -1,0 +1,10 @@
+{
+  "kind": "discrete",
+  "view": "graphs/gallery",
+  "title": "Exactly one edge",
+  "hint": "The filled drawings are the ones that count.",
+  "rest": "last",
+  "data": {
+    "exactly": 1
+  }
+}

@@ -1,0 +1,10 @@
+{
+  "kind": "discrete",
+  "view": "graphs/gallery",
+  "title": "When is it a triangle?",
+  "hint": "The filled drawing is the triangle.",
+  "rest": "last",
+  "data": {
+    "cycle": true
+  }
+}

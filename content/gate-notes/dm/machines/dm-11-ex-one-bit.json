@@ -1,0 +1,21 @@
+{
+  "kind": "discrete",
+  "view": "graphs/subsets",
+  "title": "Change one element",
+  "hint": "The filled circles are the neighbours.",
+  "data": {
+    "n": 4,
+    "tries": [
+      "ab",
+      "∅"
+    ],
+    "rules": [
+      {
+        "name": "differ in exactly 1 element",
+        "rule": {
+          "differ": 1
+        }
+      }
+    ]
+  }
+}

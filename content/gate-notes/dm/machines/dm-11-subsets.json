@@ -1,0 +1,41 @@
+{
+  "kind": "discrete",
+  "view": "graphs/subsets",
+  "title": "Who is joined to this set?",
+  "hint": "Every circle is a subset; the filled ones are the neighbours.",
+  "data": {
+    "n": 4,
+    "tries": [
+      "abc",
+      "ab",
+      "abcd",
+      "a"
+    ],
+    "rules": [
+      {
+        "name": "share exactly 2 elements",
+        "rule": {
+          "share": 2
+        }
+      },
+      {
+        "name": "differ in exactly 2 elements",
+        "rule": {
+          "differ": 2
+        }
+      },
+      {
+        "name": "have nothing in common",
+        "rule": {
+          "share": 0
+        }
+      },
+      {
+        "name": "share exactly 1 element",
+        "rule": {
+          "share": 1
+        }
+      }
+    ]
+  }
+}

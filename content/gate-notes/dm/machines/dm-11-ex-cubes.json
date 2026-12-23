@@ -1,0 +1,7 @@
+{
+  "kind": "discrete",
+  "view": "graphs/cubes",
+  "title": "A cube is two copies of the one before",
+  "hint": "Two bit strings are joined when they differ in one bit.",
+  "data": {}
+}

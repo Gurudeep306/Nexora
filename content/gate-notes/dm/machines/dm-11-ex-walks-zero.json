@@ -1,0 +1,16 @@
+{
+  "kind": "discrete",
+  "view": "graphs/walks",
+  "title": "Connected, and still a zero",
+  "hint": "The numbers beside the vertices give the order of the walk.",
+  "data": {
+    "tries": [
+      "ab bc"
+    ],
+    "ends": [
+      "a b",
+      "a c"
+    ],
+    "k": 2
+  }
+}

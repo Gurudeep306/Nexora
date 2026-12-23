@@ -1,0 +1,9 @@
+{
+  "kind": "discrete",
+  "view": "graphs/rounds",
+  "title": "Every cycle once",
+  "hint": "The lit edges are the cycle of this step.",
+  "data": {
+    "first": "4 4"
+  }
+}

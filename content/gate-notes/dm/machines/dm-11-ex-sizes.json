@@ -1,0 +1,11 @@
+{
+  "kind": "discrete",
+  "view": "graphs/sizes",
+  "title": "Which size has the most neighbours?",
+  "hint": "One row for each size of a set.",
+  "rest": "last",
+  "data": {
+    "n": 6,
+    "share": 2
+  }
+}

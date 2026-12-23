@@ -1,0 +1,9 @@
+{
+  "kind": "discrete",
+  "view": "graphs/complete",
+  "title": "Every newcomer greets all who are there",
+  "rest": "last",
+  "data": {
+    "n": 5
+  }
+}

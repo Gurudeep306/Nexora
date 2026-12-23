@@ -1,0 +1,12 @@
+{
+  "kind": "discrete",
+  "view": "graphs/line",
+  "title": "The line graph of a star",
+  "hint": "A new vertex carries the names of the two ends.",
+  "data": {
+    "tries": [
+      "oa ob oc od",
+      "oa ob oc"
+    ]
+  }
+}

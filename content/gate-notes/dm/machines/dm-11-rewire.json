@@ -1,0 +1,9 @@
+{
+  "kind": "discrete",
+  "view": "graphs/rewire",
+  "title": "The same vertices, other edges",
+  "hint": "The number in a circle is the degree of that vertex.",
+  "data": {
+    "n": 6
+  }
+}

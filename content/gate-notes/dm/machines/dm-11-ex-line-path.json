@@ -1,0 +1,12 @@
+{
+  "kind": "discrete",
+  "view": "graphs/line",
+  "title": "The line graph of a path",
+  "hint": "A new vertex carries the names of the two ends.",
+  "data": {
+    "tries": [
+      "ab bc cd de",
+      "ab bc"
+    ]
+  }
+}

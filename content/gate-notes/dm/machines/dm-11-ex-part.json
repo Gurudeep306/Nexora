@@ -1,0 +1,16 @@
+{
+  "kind": "discrete",
+  "view": "graphs/part",
+  "title": "Only edges that leave S can make the sum odd",
+  "hint": "The soft surface holds the vertices of S.",
+  "rest": "last",
+  "data": {
+    "tries": [
+      "ab bc ca ad be cf"
+    ],
+    "s": [
+      "abc",
+      "ab"
+    ]
+  }
+}

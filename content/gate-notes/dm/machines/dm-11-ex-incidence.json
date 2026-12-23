@@ -1,0 +1,12 @@
+{
+  "kind": "discrete",
+  "view": "graphs/incidence",
+  "title": "Vertices against edges",
+  "hint": "A 1 says: this vertex is an end of this edge.",
+  "data": {
+    "tries": [
+      "ab bc ca cd",
+      "ab bc cd"
+    ]
+  }
+}

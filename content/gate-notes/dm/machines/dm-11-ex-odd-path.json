@@ -1,0 +1,12 @@
+{
+  "kind": "discrete",
+  "view": "graphs/parity",
+  "title": "Where can a walk from an odd vertex end?",
+  "hint": "A filled vertex has odd degree.",
+  "data": {
+    "tries": [
+      "ab bc de ef fd",
+      "ab bc cd"
+    ]
+  }
+}
