@@ -4,39 +4,59 @@ Part 27 of [PARTS.md](../PARTS.md). Whoever writes here wrote none of the lesson
 
 | File | Covers | Read at |
 |---|---|---|
-| [01.md](01.md) | the shared format, then `pl-loops` | launch branch, `b609671`; again at `d215b94e` and `c5d0c10c` |
+| [01.md](01.md) | the shared format, then `pl-loops` | launch branch, `b609671`; again at `d215b94e`, `c5d0c10c` and `75afb82d` |
 | [02.md](02.md) | the course home and Your next language | PR 697, `8887538`; again at `872e7e4`: its findings are fixed |
-| [03.md](03.md) | the six stops of Start and Values | PR 715, `b6780cf`; again at PR 736, `12a09a3d` |
+| [03.md](03.md) | the six stops of Start and Values | PR 715, `b6780cf`; again at PR 736, `12a09a3d`, and PR 771, `fcabd7b8` |
 | [04.md](04.md) | conditions, if and patterns | PR 699, `05eee7a`; again at `0b1cecbc` and `bd7de09b` |
-| [07.md](07.md) | memory, records, debugging, errors and files | PR 714, `a13c7ce8` |
+| [05.md](05.md) | functions, scope, passing, recursion and closures | `75afb82d` |
+| [06.md](06.md) | arrays, grids, strings, maps and iteration | `fcabd7b8` |
+| [07.md](07.md) | memory, records, debugging, errors and files | PR 714, `a13c7ce8`; again at PR 774, `15848455` |
+| [08.md](08.md) | modules and testing: **not finished**, no verdict yet | launch branch, `c0242293` |
+
+**Paused by the owner on 2026-12-23.** What comes next, in this order:
+
+1. Finish [08.md](08.md) and send it to the part 8 thread.
+2. First look at the checkpoints (part 23, on the launch branch) and the practice sets (part 24, PR 769).
+3. Part 4 again, line 11 only, when its pictures reach the text floor. Parts 5 and 6 again when their fixes are in.
+4. `first-screen.cjs` once more on part 3 (PR 771) and part 7 (PR 774) after they are merged, because the player's layout changed in `f28ff06b`.
 
 ## Where it stands (2026-12-23)
 
-**No stop has twelve yeses yet, so none can launch.** All fifteen stops that were read are in the
-second format now, with nine to eleven of twelve. **Line 11 is open for every stop, because of shared faults** ([01.md](01.md)): pictures whose
-words are too small (E10) and the code box (E12). The Loops thread reports E1 to E12 as fixed on the launch branch. They get another look there, and line 11 is judged after it. Numbers in the tables are the lines of the quality bar, PLAN §9.
+**Twelve stops have twelve yeses: Loops, the six of Start and Values** once PR 771 is in the launch branch, **and memory, records, debugging, errors and files** once PR 774 is. Twenty-five stops have been read. The shared faults
+E1 to E10 and E12 ([01.md](01.md)) are fixed in the format, so line 11 is now each stop's own: some pictures still have words that are too small, and `first-screen.cjs`
+measures them. Stops marked * were read before that fix, and their line 11 is judged at the next look. Numbers in the tables are the lines of the quality bar, PLAN §9.
 
 | Stop | Yes | Not yet | Not judged |
 |---|---|---|---|
-| `pl-loops` (second look) | 1, 2, 3, 4, 6, 7, 8, 9, 10, 12 | 5, 11 | |
-| `pl-first-program` (second look) | 1 to 10, 12 | 11 | |
-| `pl-variables` (second look) | 1, 3 to 10, 12 | 2, 11 | |
-| `pl-numbers` (second look) | 1 to 4, 6 to 10, 12 | 5, 11 | |
-| `pl-bits` (second look) | 1, 3 to 10, 12 | 2, 11 | |
-| `pl-text` (second look) | 1 to 10, 12 | 11 | |
-| `pl-input-output` (second look) | 1, 3 to 10, 12 | 2, 11 | |
-| `pl-conditions` (third look) | 1 to 10, 12 | 11 | |
-| `pl-if` (third look) | 1 to 10, 12 | 11 | |
-| `pl-patterns` (third look) | 1 to 10, 12 | 11 | |
-| `pl-memory` | 1, 3 to 6, 8 to 10, 12 | 2, 7, 11 | |
-| `pl-structs` | 1, 3 to 10, 12 | 2, 11 | |
-| `pl-debugging` | 1, 2, 4 to 10, 12 | 3, 11 | |
-| `pl-errors` | 1, 3 to 5, 7 to 10, 12 | 2, 6, 11 | |
-| `pl-files` | 1, 4 to 10, 12 | 2, 3, 11 | |
+| `pl-loops` (third look) | 1 to 12 | | |
+| `pl-first-program` (third look) | 1 to 12 | | |
+| `pl-variables` (third look) | 1 to 12 | | |
+| `pl-numbers` (third look) | 1 to 12 | | |
+| `pl-bits` (third look) | 1 to 12 | | |
+| `pl-text` (third look) | 1 to 12 | | |
+| `pl-input-output` (third look) | 1 to 12 | | |
+| `pl-conditions` (third look) * | 1 to 10, 12 | 11 | |
+| `pl-if` (third look) * | 1 to 10, 12 | 11 | |
+| `pl-patterns` (third look) * | 1 to 10, 12 | 11 | |
+| `pl-functions` | 1, 3 to 5, 8, 9, 12 | 2, 6, 7, 10, 11 | |
+| `pl-scope` | 1, 4, 5, 7 to 9, 12 | 2, 3, 6, 10, 11 | |
+| `pl-passing` | 1 to 5, 8, 9, 12 | 6, 7, 10, 11 | |
+| `pl-recursion` | 1, 3, 5, 7 to 9, 12 | 2, 4, 6, 10, 11 | |
+| `pl-closures` | 1, 3, 5, 7 to 9, 12 | 2, 4, 6, 10, 11 | |
+| `pl-arrays` | 1, 4 to 9, 12 | 2, 3, 10, 11 | |
+| `pl-grids` | 1, 2, 5 to 9, 12 | 3, 4, 10, 11 | |
+| `pl-strings` | 1, 3 to 9, 12 | 2, 10, 11 | |
+| `pl-maps-sets` | 1, 3, 7 to 9, 12 | 2, 4, 5, 6, 10, 11 | |
+| `pl-iteration` | 1, 5, 7 to 9, 12 | 2, 3, 4, 6, 10, 11 | |
+| `pl-memory` (second look) | 1 to 12 | | |
+| `pl-structs` (second look) | 1 to 12 | | |
+| `pl-debugging` (second look) | 1 to 12 | | |
+| `pl-errors` (second look) | 1 to 12 | | |
+| `pl-files` (second look) | 1 to 12 | | |
 
 ## What was done, and what was not
 
-This is the first look at the first ten stops. [07.md](07.md) says what was done for its five. What the later looks did is in [01.md](01.md), [03.md](03.md) and [04.md](04.md).
+This is the first look at the first ten stops. [05.md](05.md), [06.md](06.md) and [07.md](07.md) say what was done for theirs. What the later looks did is in [01.md](01.md), [03.md](03.md), [04.md](04.md) and [07.md](07.md).
 
 Done:
 

@@ -15,16 +15,17 @@ export const codes: Algorithm = {
   id: 'pl-text-codes',
   title: 'A text is a row of numbers',
   legend: { active: 'stored now', done: 'stored', dim: 'the end mark' },
-  inputs: [{ name: 'word', label: 'A short text', type: 'string', default: 'Cab 7' }],
+  inputs: [{ name: 'word', label: 'A short text', type: 'string', default: 'A 7' }],
   code: {},
   run: (inp, lang = 'python') => {
     if (inp.word === '') throw new Error('Type a short text first.')
-    const word = [...str(inp, 'word', 'Cab 7')]
+    const word = [...str(inp, 'word', 'A 7')]
     // The code beside the picture shows the same text, so nothing is cut or left out here.
-    if (!/^[A-Za-z0-9 .,!?+-]{1,5}$/.test(word.join(''))) throw new Error('Type 1 to 5 plain characters: English letters, digits, spaces or simple signs.')
     const end = lang === 'c'
+    const most = end ? 3 : 4
+    if (word.length > most || !/^[A-Za-z0-9 .,!?+-]+$/.test(word.join(''))) throw new Error(`Type 1 to ${most} plain characters: English letters, digits, spaces or simple signs.`)
     return trace((t) => {
-      const g = t.grid('text', [[...word.map((c) => (c === ' ' ? 'space' : c)), ...(end ? [''] : [])], [...word.map(() => ''), ...(end ? [''] : [])]], { rowLabels: ['you see', 'stored'] })
+      const g = t.grid('text', [[...word.map((c) => (c === ' ' ? '␣' : c)), ...(end ? [''] : [])], [...word.map(() => ''), ...(end ? [''] : [])]], { rowLabels: ['you see', 'stored'] })
       t.step('start', 'Memory holds only numbers. So every character has a number of its own.')
       word.forEach((c, i) => {
         g.clear()
@@ -64,11 +65,11 @@ export const codes: Algorithm = {
 
 /* ── Page 2: one to four bytes ── */
 
-const CHARS: [string, string, string[], string][] = [
-  ['a', '97', ['61'], 'A plain English letter takes one byte.'],
-  ['é', '233', ['C3', 'A9'], 'A letter with an accent: two bytes.'],
-  ['न', '2344', ['E0', 'A4', 'A8'], 'A letter of Hindi: three bytes.'],
-  ['🙂', '128578', ['F0', '9F', '99', '82'], 'An emoji: four bytes.'],
+const CHARS: [string, string[], string][] = [
+  ['a', ['61'], 'The English a, number 97: one byte.'],
+  ['é', ['C3', 'A9'], 'The é with its accent, number 233: two bytes.'],
+  ['न', ['E0', 'A4', 'A8'], 'The Hindi न, number 2344: three bytes.'],
+  ['🙂', ['F0', '9F', '99', '82'], 'The emoji, number 128578: four bytes.'],
 ]
 
 export const utf8: Algorithm = {
@@ -79,14 +80,13 @@ export const utf8: Algorithm = {
   code: {},
   run: (_, lang = 'python') =>
     trace((t) => {
-      const g = t.grid('bytes', CHARS.map(([c]) => [c, '', '', '', '', '']), { colLabels: ['', 'code', 'byte', 'byte', 'byte', 'byte'] })
-      t.step('start', 'Unicode gives every character in the world a number. UTF-8 writes that number in bytes.')
-      CHARS.forEach(([, code, bytes, note], r) => {
+      const g = t.grid('bytes', CHARS.map(([c]) => [c, '', '', '', '']))
+      t.step('start', 'Every character has a number. UTF-8 writes it in bytes.')
+      CHARS.forEach(([, bytes, note], r) => {
         g.clear().role(r, 0, 'active')
-        g.set(r, 1, code)
         bytes.forEach((b, k) => {
-          g.set(r, 2 + k, b)
-          g.role(r, 2 + k, 'done')
+          g.set(r, 1 + k, b)
+          g.role(r, 1 + k, 'done')
         })
         t.step('char', note)
       })
@@ -95,7 +95,7 @@ export const utf8: Algorithm = {
       const n = lang === 'python' ? 4 : units ? 5 : 10
       t.ask({ q: 'What length does it print?', answer: String(n), wrong: ['4', '5', '10'].filter((x) => x !== String(n)) })
       t.print(String(n))
-      t.step('count', lang === 'python' ? 'Python counts characters: 4.' : units ? 'Your language counts pieces of 2 bytes, and the emoji needs two of them: 5.' : 'Your language counts bytes: 1 + 2 + 3 + 4 is 10.')
+      t.step('count', lang === 'python' ? 'Python counts characters: 4.' : units ? 'It counts pieces of 2 bytes. The emoji needs two: 5.' : 'It counts bytes: 1 + 2 + 3 + 4 is 10.')
     }),
 }
 
@@ -109,9 +109,9 @@ export const escapes: Algorithm = {
   code: {},
   run: () =>
     trace((t) => {
-      const typed = ['a', '\\', 't', '\\', '"', 'b']
-      const g = t.grid('text', [typed, ['', '', '', '', '', '']], { rowLabels: ['typed', 'kept'] })
-      t.step('start', 'Between the quotes you typed six characters.')
+      const typed = ['a', '\\', 't', '\\', '"']
+      const g = t.grid('text', [typed, ['', '', '', '', '']], { rowLabels: ['in', 'out'] })
+      t.step('start', 'Between the quotes you typed five characters.')
       const kept: number[] = []
       const go = (c: number, v: string, step: string, note: string) => {
         g.clear()
@@ -125,11 +125,10 @@ export const escapes: Algorithm = {
       t.ask({ q: 'How many characters is \\t?', answer: '1', wrong: ['2', '0'] })
       go(2, 'tab', 'pair', 'A backslash changes the meaning of the next character. Together they are one tab.')
       go(4, '"', 'pair', 'Alone, this quote would end the text. With a backslash it is just a quote.')
-      go(5, 'b', 'plain', 'Another ordinary letter.')
       g.clear()
       for (const k of kept) g.role(1, k, 'done')
-      t.print('a\t"b')
-      t.step('print', 'Six typed, four kept.')
+      t.print('a\t"')
+      t.step('print', 'Five typed, three kept.')
     }),
 }
 
@@ -153,7 +152,7 @@ export const joining: Algorithm = {
       const glues = lang === 'java' || lang === 'js'
       t.ask({ q: 'Can a text be joined to 92?', answer: glues ? 'Yes' : 'Not yet', wrong: [glues ? 'Not yet' : 'Yes', 'Never'] })
       g.clear().set(2, 0, q('92'))
-      g.role(2, 0, 'active').arrow([1, 0], [2, 0])
+      g.role(1, 0, 'done').role(2, 0, 'active')
       t.step('convert', lang === 'java' || lang === 'js' ? '+ next to a text turns the number into the characters 9 and 2 for you.' : 'First the number becomes two characters, 9 and 2.')
       g.clear().set(3, 0, q('Asha: 92'))
       g.role(0, 0, 'done').role(2, 0, 'done').role(3, 0, 'active')

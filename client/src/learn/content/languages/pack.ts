@@ -114,11 +114,36 @@ export interface PackCommand {
 }
 
 export interface PackMake {
-  /** What the editor opens with: it runs, reads the input if that is not the point, and fails the tests. */
+  /**
+   * What the editor opens with: it runs, reads the input if that is not the point, and fails the tests. In a
+   * project's later steps, the finished step before (`done.total` from ../solutions), for those who skipped it.
+   */
   starter: string
   /** Shown once the tests pass: how this language's programmers write it, in at most 20 words. */
   idiom?: string
 }
+
+/**
+ * A whole program in pieces that change language one by one. Written word for word, not made to agree: where the
+ * same words do something else, that is the point. Joined in the page's order, the pieces are a program that prints `out`.
+ */
+export interface PackMove {
+  pieces: Record<string, MovePiece>
+  out: string
+}
+export interface MovePiece {
+  code: string
+  /** As in a bridge: a key for how it looks, and one for what it does where languages differ. */
+  look: string
+  means?: string
+  /** The line this piece prints, from the real run. */
+  says?: string
+  /** One short sentence for someone who arrives from another language. */
+  note?: string
+}
+
+/** Point id → a piece of the project's finished program (`after`, word for word) and a worse way to write it that works just as well. */
+export type PackReview = Record<string, { before: string; after: string }>
 
 /**
  * This language has nothing to show here (no closures in C, no reference
@@ -149,6 +174,8 @@ export interface LangPack {
   arrange: Record<string, PackArrange | NotHere>
   makes: Record<string, PackMake | NotHere>
   projects?: Record<string, PackProject | NotHere>
+  moves?: Record<string, PackMove | NotHere>
+  reviews?: Record<string, PackReview | NotHere>
   /** Question id → what it says in this language, over the shared question. `code` is shown under the prompt. */
   questions?: Record<string, QuestionIn>
 }
@@ -227,4 +254,10 @@ export function arrangeWrong(a: PackArrange, order: number[]): number[] {
     if (line === place || a.lines[line] === a.lines[place]) return []
     return group(line) >= 0 && group(line) === group(place) ? [] : [place]
   })
+}
+
+/** What one piece of a moving program is worth. A different result is a trap, however the piece is written. */
+export function moveLabel(from: MovePiece, to: MovePiece): BridgeLabel {
+  if ((from.means ?? '') !== (to.means ?? '') || from.says !== to.says) return 'trap'
+  return from.look === to.look ? 'same' : 'words'
 }

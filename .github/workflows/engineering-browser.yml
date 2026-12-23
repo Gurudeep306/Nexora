@@ -69,8 +69,10 @@ jobs:
           languages='^(client/src/learn/|scripts/languages/|docs/languages/)'
           # Client folders that only their own pages load (no shared code, the site frame or an
           # Engineering page imports them; checked 2026-12-17, Jobs and the Admin console 2026-12-21):
-          # a change only there can't reach a lesson.
-          pageonly='^client/src/(dryrun/|pages/(gate|hand|jobs)/|components/admin/console/|pages/(Gate|GateCbt|Landing|Auth|ResetPassword|Contests|Workshop|Achievements|Analytics|Submissions)Page\.tsx|components/(hand|landing|auth|contests|workshop|solve|submissions|achievements|analytics|profile)/)'
+          # a change only there can't reach a lesson. The same holds for one languages topic's own
+          # folder (its pages, programs and animations load only on its page; its meta.ts holds a page
+          # count), checked 2026-12-23. What the topics share stays in.
+          pageonly='^client/src/(dryrun/|learn/content/languages/(pl-[a-z0-9-]+|checkpoints/[a-z-]+)/|pages/(gate|hand|jobs)/|components/admin/console/|pages/(Gate|GateCbt|Landing|Auth|ResetPassword|Contests|Workshop|Achievements|Analytics|Submissions)Page\.tsx|components/(hand|landing|auth|contests|workshop|solve|submissions|achievements|analytics|profile)/)'
           hit() { printf '%s\n' "$files" | grep -Ev "$2" | grep -Eq "$1|$shared" && echo true || echo false; }
           for a in engineering notes languages; do
             skip='^$'; [ "$a" = engineering ] && skip="$pageonly"

@@ -15,7 +15,7 @@ String s = "aéन🙂";   // @start,char
 System.out.println(s.length());   // @count
 `,
     'pl-text-escape': prog`
-String s = "a\t\"b";   // @start,plain,pair
+String s = "a\t\"";   // @start,plain,pair
 System.out.println(s);   // @print
 `,
     'pl-text-join': prog`

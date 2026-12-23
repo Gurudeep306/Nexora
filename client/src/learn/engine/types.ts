@@ -111,6 +111,8 @@ export interface GridState {
   roles?: Record<string, Role> // "r,c"
   rowLabels?: string[]
   colLabels?: string[]
+  /** Small cells, close together: a wide grid keeps its text readable on a phone, or shares the picture with another one. */
+  dense?: boolean
   /** Dependency arrows between cells — "dp[i][j] comes from these". */
   arrows?: GridArrow[]
 }
@@ -174,6 +176,8 @@ export interface TreeState {
   label?: string
   nodes: TreeNode[]
   roots: string[]
+  /** Small nodes on levels close together, so a tree of four levels fits a phone. */
+  dense?: boolean
   /** Binary: keep left/right slots apart even when one child is missing. */
   binary?: boolean
   roles?: Record<string, Role>

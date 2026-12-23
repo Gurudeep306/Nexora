@@ -54,9 +54,9 @@ export const sorted = (pages: PageHealth[], by: Sort) => [...pages].sort((a, b) 
 export const percent = (share: number) => `${Math.round(share * 100)}%`
 export const pageKeyOf = (p: Pick<PageHealth, 'topic' | 'page' | 'lang'>) => `${p.topic}/${p.page}/${p.lang}`
 
-export const KIND_WORD: Record<AnswerKind, string> = { page: 'The page', ask: 'Animation', lab: 'Prediction', break: 'Find the mistake', arrange: 'Arrange', make: 'Program', q: 'Question' }
+export const KIND_WORD: Record<AnswerKind, string> = { page: 'The page', ask: 'Animation', lab: 'Prediction', break: 'Find the mistake', arrange: 'Arrange', make: 'Program', move: 'Moved program', q: 'Question' }
 
-const T_OF: Partial<Record<AnswerKind, string>> = { lab: 'lab', break: 'breakit', arrange: 'arrange', make: 'make' }
+const T_OF: Partial<Record<AnswerKind, string>> = { lab: 'lab', break: 'breakit', arrange: 'arrange', make: 'make', move: 'move' }
 
 /** The block an answer belongs to. */
 function blockOf(page: Page | undefined, kind: AnswerKind, item: string) {
@@ -87,6 +87,7 @@ export function pickWords(topic: Topic | null, pack: LangPack | null, pageId: st
   if (kind === 'make' && pick === 'compile') return 'Did not compile'
   const b = blockOf(topic?.pages.find((p) => p.id === pageId), kind, item)
   if (kind === 'make') return (b?.t === 'make' && b.slips?.find((s) => s.id === pick)?.say) || pick
+  if (kind === 'move') return (b?.t === 'move' && b.pieces.find((p) => p.id === pick)?.name) || pick
   if (kind === 'lab') {
     const own = pack?.labs[item]
     const options = (own && 'ask' in own && own.ask?.options) || (b?.t === 'lab' && 'ask' in b ? b.ask.options : [])
