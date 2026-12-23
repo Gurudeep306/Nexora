@@ -26,7 +26,7 @@ const TAKES_WORD = ['derive', 'search', 'plane', 'charge', 'two-trees', 'blocks'
 
 function Shown({ spec }: { spec: GrammarSpec }) {
   const [input, setInput] = useState<GrammarInput>(() => inputOf(spec))
-  // The figure plays by itself only after the reader has asked for something.
+  // The reader asked for this run: it plays at once, even where figures do not start by themselves (../inView.ts).
   const [asked, setAsked] = useState(false)
   const frames = useMemo(() => framesOf(spec, input), [spec, input])
   const lesson = useMemo(() => asLesson(spec.title, frames), [spec.title, frames])
