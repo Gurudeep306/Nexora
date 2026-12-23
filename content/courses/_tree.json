@@ -817,22 +817,26 @@
       {
        "id": "backtracking",
        "title": "Backtracking",
-       "href": "/courses/dsa/backtracking"
+       "href": "/courses/dsa/backtracking",
+       "pages": 10
       },
       {
        "id": "dp-1",
        "title": "Dynamic programming I",
-       "href": "/courses/dsa/dp-1"
+       "href": "/courses/dsa/dp-1",
+       "pages": 10
       },
       {
        "id": "dp-2",
        "title": "Dynamic programming II",
-       "href": "/courses/dsa/dp-2"
+       "href": "/courses/dsa/dp-2",
+       "pages": 9
       },
       {
        "id": "dp-3",
        "title": "Dynamic programming III",
-       "href": "/courses/dsa/dp-3"
+       "href": "/courses/dsa/dp-3",
+       "pages": 11
       }
      ],
      "at": [
