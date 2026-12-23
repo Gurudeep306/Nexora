@@ -46,6 +46,8 @@ export type Shape = 'record' | 'cell' | 'circle' | 'bar' | 'gate' | 'keys' | 'do
 export type GateKind = 'and' | 'or' | 'not' | 'nand' | 'nor' | 'xor' | 'xnor' | 'buf'
 
 export interface Block {
+  /** record: narrow reference compartments, for a drawing with tight spacing. */
+  narrow?: boolean
   id: string
   /** The structure this block belongs to (layout and grouping). */
   of: string
@@ -311,6 +313,8 @@ export interface Frame {
   pointers: Pointer[]
   vars: Record<string, string>
   note: Note
+  /** Tight spacing (a drawing that must stay readable on a phone): no room is kept for tags or captions the run never has. */
+  snug?: boolean
 }
 
 /** One adjustable input of a lesson (the inputs panel). */

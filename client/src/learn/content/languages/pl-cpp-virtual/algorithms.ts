@@ -45,7 +45,7 @@ export const which: Algorithm = {
         S.gives(k, 'done')
       })
       t.step('after', 'The same line of code did something different for each object. That is polymorphism.')
-    })
+    }, { snug: true })
   },
 }
 
@@ -69,10 +69,10 @@ export const table: Algorithm = {
     return trace((t) => {
       const S = t.calls('s')
       S.push('main')
-      S.object('c', 'a Circle', { vptr: '?', r }).object('q', 'a Square', { vptr: '?', side })
-      S.object('tc', 'table of Circle', { area: 'Circle::area', name: 'Shape::name' }).far('tc')
-      S.object('tq', 'table of Square', { area: 'Square::area', name: 'Shape::name' }).far('tq')
-      t.step('tables', 'One table per class lists its virtual functions.')
+      S.object('c', 'Circle', { vptr: '?', r }).object('q', 'Square', { vptr: '?', side })
+      S.object('tc', 'table of Circle', { area: 'Circle’s' }).far('tc')
+      S.object('tq', 'table of Square', { area: 'Square’s' }).far('tq')
+      t.step('tables', 'One table per class says where its virtual functions are.')
       S.aim('c', 'vptr', 'tc', null).aim('q', 'vptr', 'tq', null)
       t.step('make', 'Each object gets a hidden pointer to the table of its class. The constructor sets it.')
       for (const [o, tb, k, label] of [['c', 'tc', val.c, 'Circle'], ['q', 'tq', val.q, 'Square']] as const) {
@@ -81,8 +81,8 @@ export const table: Algorithm = {
         S.clear().aim(o, 'vptr', tb, 'active')
         t.step('vptr', 'Second hop: read the hidden pointer, and go to the table.')
         if (o === 'c') t.ask({ q: 'What is in that slot?', answer: 'An address', wrong: ['The area', 'The radius'], why: 'The table holds addresses of functions. The function then works out the area.' })
-        S.clear().aim(o, 'vptr', tb, null).put(tb, 'area', `${label}::area`, 'active')
-        t.step('slot', `Third: area is always the first slot. Here it says ${label}::area.`)
+        S.clear().aim(o, 'vptr', tb, null).put(tb, 'area', `${label}’s`, 'active')
+        t.step('slot', `Third: read the slot of area. It holds the address of ${label}::area.`)
         S.clear().gives(k)
         t.print(String(k))
         t.step('jump', `${label}::area runs, and gives ${k}.`)
@@ -90,7 +90,7 @@ export const table: Algorithm = {
         S.gives(k, 'done')
       }
       t.step('after', 'Two reads from memory, then the call. That is the whole price of virtual.')
-    })
+    }, { snug: true })
   },
 }
 
@@ -125,7 +125,7 @@ export const fill: Algorithm = {
       S.clear()
       if (!area) S.put('d', 'area', 'empty', 'removed')
       t.step('after', area ? 'Every slot is filled. Square is a complete class.' : 'One slot is empty. The compiler refuses to make a Square.')
-    })
+    }, { snug: true })
   },
 }
 
@@ -178,7 +178,7 @@ export const destroy: Algorithm = {
       const first = round(false, 's')
       t.drop(first)
       round(true, 'v')
-    })
+    }, { snug: true })
   },
 }
 

@@ -41,13 +41,13 @@ export const plus: Algorithm = {
       t.step('sum', `Your code decides what plus means. First the paise: ${x % 100} + ${y % 100} = ${p}.`)
       const c = m(x + y)
       t.ask({ q: 'Rupees and paise of a + b?', answer: `${c.rs} and ${c.ps}`, wrong: [`${m(x).rs + m(y).rs} and ${p}`, `${c.rs + 1} and ${c.ps}`, `${c.rs} and ${p}`].filter((w, i, l) => w !== `${c.rs} and ${c.ps}` && l.indexOf(w) === i).slice(0, 2), why: '100 paise make one rupee, and your operator can take care of that.' })
-      S.clear().gives(`${c.rs} rs ${c.ps} ps`)
+      S.clear().forget('sum').gives(`${c.rs}.${String(c.ps).padStart(2, '0')}`)
       t.step('return', p > 99 ? `${p} paise are 1 rupee and ${c.ps} paise. A new Money goes back.` : 'Then the rupees. A new Money goes back.')
       S.pop()
       S.object('c', 'c', c).far('c').put('c', 0, c.rs, 'active')
       t.print(`${c.rs} rs ${c.ps} ps`)
       t.step('after', 'c holds the sum. a and b are as they were, just as with ints.')
-    })
+    }, { snug: true })
   },
 }
 
@@ -92,7 +92,7 @@ export const chain: Algorithm = {
       O.role(0, 'active')
       t.print(`(${x}, ${y})!`)
       t.step('after', 'All is printed. A stream is left over, and nobody uses it.')
-    })
+    }, { snug: true })
   },
 }
 
@@ -144,7 +144,7 @@ export const three: Algorithm = {
       yes.forEach((y, i) => Q.role(i, y ? 'done' : 'dim'))
       t.print(`${s < 0}`)
       t.step('after', `Six operators from one line of code. Here ${names.filter((_, i) => yes[i]).join(', ')} are true.`)
-    })
+    }, { snug: true })
   },
 }
 
@@ -168,7 +168,7 @@ export const grid: Algorithm = {
     return trace((t) => {
       const zero = Array.from({ length: 3 }, () => Array.from({ length: W }, () => 0))
       const G = t.grid('g', zero, { label: 'how you think of it' })
-      const D = t.array('d', zero.flat(), { label: 'how it lies in memory' })
+      const D = t.array('d', zero.flat(), { label: 'how it lies in memory', dense: true })
       t.step('start', 'A grid with 3 rows of 4. Inside is one vector with 12 items.')
       G.role(r, c, 'active')
       t.step('ask', `g(${r}, ${c}) asks for row ${r}, column ${c}.`)
@@ -186,7 +186,7 @@ export const grid: Algorithm = {
       D.clear()
       t.print('7')
       t.step('after', 'The user of the class writes g(row, col) and never sees the formula.')
-    })
+    }, { snug: true })
   },
 }
 
