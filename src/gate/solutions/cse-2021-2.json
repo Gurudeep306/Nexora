@@ -1378,7 +1378,8 @@
           "reason": "False: the bijection is an injection."
         }
       ],
-      "verification": "For $n=2$: both sets have $3^4 = 81$ elements."
+      "verification": "For $n=2$: both sets have $3^4 = 81$ elements.",
+      "shortcut": "Count both sets. Matrices: $n^2$ cells with 3 choices each. Functions: $n^2$ inputs with 3 targets. Both $3^{n^2}$, so a bijection exists. A bijection is also onto and one-one: B and C hold, A and D fail.\n\n- **Works when:** both sets are finite: equal size is all you need.\n- **Fails when:** one side is read as $n$ inputs. $\\{0, \\dots, n^2 - 1\\}$ has $n^2$ elements; with $\\{0, \\dots, n - 1\\}$ only $3^n$ functions exist, and A, B and D would hold."
     },
     "cse-2021-2-cs-12": {
       "approach": "Simplify each expression with set laws and use the closure facts: CFLs are closed under union and intersection with a regular set, but not under complement.",
@@ -4252,7 +4253,8 @@
       "pitfalls": [
         "Answering $2^{10}\\cdot 2^{10}$ (all pairs) or forgetting that A may equal B."
       ],
-      "verification": "Alternative: $\\sum_{k} \\binom{10}{k} 2^k = (1+2)^{10} = 3^{10}$ (choose $B$ of size $k$, then any subset $A$ of $B$)."
+      "verification": "Alternative: $\\sum_{k} \\binom{10}{k} 2^k = (1+2)^{10} = 3^{10}$ (choose $B$ of size $k$, then any subset $A$ of $B$).",
+      "shortcut": "Ask one element where it may stand: in both, only in B, or in neither. Three places, ten elements: $3^{10} = 59049$.\n\n- **Works when:** the condition can be checked for each element alone.\n- **Fails when:** the question says $A \\subset B$ with $A \\ne B$. Then take away the pairs with $A = B$: $3^{10} - 2^{10} = 58025$."
     },
     "cse-2021-2-cs-51": {
       "approach": "Compute GOTO(I0, <): it contains S → <•S> plus the closure over S (all 7 S-items with the dot at the start). GOTO of that on < gives the same shape again.",

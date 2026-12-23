@@ -1782,7 +1782,8 @@
           "reason": "Fails because $f$ need not be onto."
         }
       ],
-      "verification": "Proof for C plus explicit counterexamples for the rest."
+      "verification": "Proof for C plus explicit counterexamples for the rest.",
+      "shortcut": "$h(a) = g(f(a))$: g goes **last**. If h is onto, the last function is onto: C. D and B also demand it of f, and a spare element in B refutes that. A turns the direction round: f may skip what g needs.\n\n- **Works when:** onto is known of the whole trip.\n- **Fails when:** only g is known to be onto. $A = \\{1\\}$, $B = C = \\{x, y\\}$, g the identity: h misses a target."
     },
     "it-2005-cs-32": {
       "approach": "C must be a chain under strict inclusion; along a chain the sizes strictly increase, so at most one subset of each size $0,1,\\dots,n$.",

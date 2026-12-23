@@ -3500,7 +3500,7 @@
         "number": 2,
         "matchesKey": true
       },
-      "shortcut": "$n^2 = |A \\cup B| \\le 2n$ forces $n \\le 2$; $n = 1$ ($A = B$) and $n = 2$ ($A \\cap B = \\varnothing$) both work ⇒ 2.",
+      "shortcut": "Only sizes count. (i) gives $|A| = |B| = n$. (ii) gives $n^2 = |A \\cup B|$, and that is between n and 2n. So $n \\le n^2 \\le 2n$: $n = 1$ or $n = 2$. Both happen: $A = B$, and A, B disjoint. **2** values.\n\n- **Works when:** the sets are finite and not empty.\n- **Fails when:** A and B are given as disjoint. Then $n^2 = 2n$ and only $n = 2$ is left.",
       "pitfalls": [
         "Answering the values themselves (1 or 2) instead of how many values there are.",
         "Missing $n = 1$ by assuming $A$ and $B$ must be different or disjoint.",

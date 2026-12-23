@@ -105,7 +105,8 @@
           "reason": "A set union its complement is the universal set."
         }
       ],
-      "verification": "Any element either lies in $Q\\cap R$ (covered by term 1 or 2 depending on $P$) or not (covered by $Q^c\\cup R^c$)."
+      "verification": "Any element either lies in $Q\\cap R$ (covered by term 1 or 2 depending on $P$) or not (covered by $Q^c\\cup R^c$).",
+      "shortcut": "$Q^c \\cup R^c$ holds everything outside $Q \\cap R$. The first two parts are $Q \\cap R$ with P and without P, so all of $Q \\cap R$. Together: U, D.\n\n- **Works when:** two parts differ only in P and $P^c$. Then P drops out.\n- **Fails when:** one of the two is missing: $(P \\cap Q \\cap R) \\cup Q^c \\cup R^c$ is only option B, $P \\cup Q^c \\cup R^c$."
     },
     "cse-2008-cs-3": {
       "approach": "A square system has a unique solution iff its coefficient determinant is non-zero; compute it as a function of $\\alpha$.",

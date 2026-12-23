@@ -2267,7 +2267,8 @@
           "reason": "(c) is correct."
         }
       ],
-      "verification": "Counter-examples given for every other option."
+      "verification": "Counter-examples given for every other option.",
+      "shortcut": "Suppose all the sets were finite. Then the union of these n sets would be finite, but S is infinite. So at least one is infinite: C. $S_1 = S_2 = S$ refutes A and D, and $S, \\varnothing, \\varnothing$ refutes B.\n\n- **Works when:** n is a finite number.\n- **Fails when:** there are endlessly many sets: $\\{0\\} \\cup \\{1\\} \\cup \\{2\\} \\cup \\dots$ is infinite, and every single one is finite."
     },
     "cse-1993-ii-a-8-4": {
       "approach": "|A × A| = n², and a set of size k has 2^k subsets.",
@@ -2323,7 +2324,8 @@
           "reason": "(b) is correct."
         }
       ],
-      "verification": "n = 3: $2^9 = 512$, while (c), (d) give $2^6 = 64$ and (a) gives $2^8 = 256$."
+      "verification": "n = 3: $2^9 = 512$, while (c), (d) give $2^6 = 64$ and (a) gives $2^8 = 256$.",
+      "shortcut": "First the size of the inner set: $|A \\times A| = n \\cdot n = n^2$. Then it goes into the exponent: $2^{n^2}$, B. Check with $n = 1$: 2 subsets; A gives 4 and is out.\n\n- **Works when:** you replace each set by its size, from the inside out.\n- **Fails when:** you test only $n = 2$: there $2^{n^2}$, $2^{2^n}$ and $(2^n)^2$ are all 16."
     },
     "cse-1993-ii-a-8-5": {
       "approach": "A partial order must be reflexive, antisymmetric and transitive; < is irreflexive, so it fails — then check each option's stated reason.",
@@ -2438,7 +2440,8 @@
           "reason": "${}^mP_n = 0$ when m < n."
         }
       ],
-      "verification": "m = 2, n = 3: 3·2 = 6 injections = ${}^3P_2$."
+      "verification": "m = 2, n = 3: 3·2 = 6 injections = ${}^3P_2$.",
+      "shortcut": "m inputs choose from n targets, one fewer each time: $n(n-1)\\cdots$, m factors. That is ${}^nP_m$, B. Test $m = 1$: n functions, but ${}^mP_n$ and ${}^mC_n$ give 0 for $m < n$.\n\n- **Works when:** the larger number stands first in P.\n- **Fails when:** you stop the test at $m = 1$: ${}^nC_m$ gives n there too. With $m = 2$ it gives half of ${}^nP_m$."
     },
     "cse-1993-ii-a-8-7": {
       "approach": "n terms, each at most c·n, sum to at most c·n²; constant factors inside O do not matter.",

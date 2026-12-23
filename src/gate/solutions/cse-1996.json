@@ -48,7 +48,7 @@
           "reason": "$A^c\\cap B^c$ is the region outside both sets, disjoint from the given set."
         }
       ],
-      "shortcut": "$(A\\triangle B)\\cup(A\\cap B)=A\\cup B$.",
+      "shortcut": "Put $B = \\varnothing$: the expression becomes $A \\cup \\varnothing \\cup \\varnothing = A$. The options give $A$, $U$, $\\varnothing$, $A^c$. Only A is left.\n\n- **Works when:** the options differ for the set you empty.\n- **Fails when:** two options agree there: with $B = \\varnothing$, both $A \\cup B$ and $A - B$ would give A. Then put $B = U$ as well.",
       "verification": "Take $A=\\{1,2\\}, B=\\{2,3\\}$: $\\{1\\}\\cup\\{3\\}\\cup\\{2\\}=\\{1,2,3\\}=A\\cup B$.",
       "answer": {
         "value": "$A\\cup B$",
@@ -165,7 +165,8 @@
           "A"
         ],
         "matchesKey": true
-      }
+      },
+      "shortcut": "The number is $|Y|^{|X|}$. 97 is prime, so it is a power in one way only: $97^1$. So $|X| = 1$, $|Y| = 97$: A. In B there is one target, so 1 function.\n\n- **Works when:** the number of functions is a prime.\n- **Fails when:** it is a power such as 64: then $(1, 64)$, $(2, 8)$, $(3, 4)$ and $(6, 2)$ all fit, and nothing can be concluded."
     },
     "cse-1996-a-4": {
       "approach": "Check the group axioms for each structure; the weak point is always the identity/inverse. Under multiplication, 0 has no inverse.",
@@ -1827,7 +1828,8 @@
           "reason": "$f(2(x-y),3(x+y))=(5x+y,\\,-x-5y)\\neq(x,y)$."
         }
       ],
-      "verification": "$f\\left(\\frac{x+y}{2},\\frac{x-y}{2}\\right)=\\left(\\frac{x+y+x-y}{2},\\frac{x+y-x+y}{2}\\right)=(x,y)$."
+      "verification": "$f\\left(\\frac{x+y}{2},\\frac{x-y}{2}\\right)=\\left(\\frac{x+y+x-y}{2},\\frac{x+y-x+y}{2}\\right)=(x,y)$.",
+      "shortcut": "Send one pair: $f(3, 1) = (4, 2)$. The right option must turn $(4, 2)$ back into $(3, 1)$. A: $(\\frac16, \\frac12)$. B: $(2, 6)$. C: $(3, 1)$. D: $(4, 18)$. So C.\n\n- **Works when:** the test pair has two different numbers, not 0.\n- **Fails when:** you test $(0, 0)$: B, C and D all send it back to $(0, 0)$."
     },
     "cse-1996-a-27": {
       "approach": "Test each property directly on the rule \"A R B iff A and B are disjoint\"; one counterexample kills reflexivity and transitivity.",

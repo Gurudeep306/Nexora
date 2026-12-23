@@ -2369,7 +2369,8 @@
       "pitfalls": [
         "Reading C as a conditional; it is a conjunction under ∀."
       ],
-      "verification": "$X = \\{1,2\\}$, $Y = \\{2,3\\}$: $X\\setminus Y = \\{1\\}$; $Y' = \\{1,4,5,6\\}$, $X' = \\{3,4,5,6\\}$, $Y'\\setminus X' = \\{1\\}$ ✓."
+      "verification": "$X = \\{1,2\\}$, $Y = \\{2,3\\}$: $X\\setminus Y = \\{1\\}$; $Y' = \\{1,4,5,6\\}$, $X' = \\{3,4,5,6\\}$, $Y'\\setminus X' = \\{1\\}$ ✓.",
+      "shortcut": "A: $X = \\varnothing$ gives 0 and 6. B: two sets of size 5 in 6 elements share at least $5 + 5 - 6 = 4$. C: a “for all” that demands $|X| = 2$ falls with $X = \\varnothing$. D is left, and both sides are $X \\cap Y'$.\n\n- **Works when:** each false option breaks on an extreme set.\n- **Fails when:** the claim says “there exists”. Then ∅ failing proves nothing: $\\exists X\\,(|X| = |X'|)$ is true with $|X| = 3$."
     },
     "cse-2015-3-cs-24": {
       "approach": "Concept tested: **truth-teller/liar reasoning as a biconditional**. A speaker's statement $S$ is true exactly when the speaker is truthful: $t \\leftrightarrow S$. Here $S = (h \\leftrightarrow t)$, so the constraint is $t \\leftrightarrow (h \\leftrightarrow t)$.",

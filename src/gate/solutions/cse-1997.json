@@ -3568,7 +3568,8 @@
         "$m^n$ counts all functions, not just one-to-one ones.",
         "$\\binom{m}{n}$ ignores which domain element gets which image (that is part (c))."
       ],
-      "verification": "Check $m=3,n=2$: injective maps $\\{1,2\\}\\to\\{1,2,3\\}$ are the 6 ordered pairs of distinct values, and $3!/1!=6$."
+      "verification": "Check $m=3,n=2$: injective maps $\\{1,2\\}\\to\\{1,2,3\\}$ are the 6 ordered pairs of distinct values, and $3!/1!=6$.",
+      "shortcut": "The first input has m targets, the next $m - 1$, and so on, n factors: $m(m-1)\\cdots(m-n+1) = \\frac{m!}{(m-n)!}$. Check $n = 1$: m.\n\n- **Works when:** the inputs are different and no target may be used twice.\n- **Fails when:** the letters are read the usual way round. Here n is the **input** size, so $\\frac{n!}{(n-m)!}$ would be wrong."
     },
     "cse-1997-b-57-b": {
       "approach": "Since $f$ is one-to-one, at most one $i$ maps to 1. Choose that $i$, then map the remaining $n-1$ elements injectively into the remaining $m-1$ values.",
@@ -3597,7 +3598,8 @@
       "pitfalls": [
         "Do not multiply by more than $n$ — no two elements can both map to 1."
       ],
-      "verification": "$m=3,n=2$: maps hitting 1 are (1,2),(1,3),(2,1),(3,1) = 4, and $2\\cdot 2!/1! = 4$."
+      "verification": "$m=3,n=2$: maps hitting 1 are (1,2),(1,3),(2,1),(3,1) = 4, and $2\\cdot 2!/1! = 4$.",
+      "shortcut": "Give the special target away first: n inputs can go to 1. The other $n - 1$ inputs choose from $m - 1$ targets: $n \\cdot \\frac{(m-1)!}{(m-n)!}$. Check: this is the share $\\frac nm$ of all.\n\n- **Works when:** f is one-one, so exactly **one** input goes to 1.\n- **Fails when:** f is any function: several inputs may go to 1. Then use all − never: $m^n - (m-1)^n$."
     },
     "cse-1997-b-57-c": {
       "approach": "A strictly increasing function is determined completely by its image set: any $n$-element subset of $\\{1..m\\}$, listed in increasing order, gives exactly one such $f$.",
@@ -3630,7 +3632,8 @@
       "pitfalls": [
         "Answering $m!/(m-n)!$ counts all orders of the chosen images, not only the increasing one."
       ],
-      "verification": "$m=3,n=2$: increasing maps are (1,2),(1,3),(2,3) = 3 = $\\binom32$."
+      "verification": "$m=3,n=2$: increasing maps are (1,2),(1,3),(2,3) = 3 = $\\binom32$.",
+      "shortcut": "Choose the n values. Their order is then fixed, because they must rise: $\\binom mn$. It is the one-one count divided by $n!$.\n\n- **Works when:** the inequality is strict.\n- **Fails when:** it is $f(i) \\le f(j)$. Then values may repeat, and the count is $\\binom{m + n - 1}{n}$."
     },
     "cse-1997-b-58-a": {
       "approach": "Check reflexivity, symmetry and transitivity of $E$ directly, each one inherited from a property of $R$ (reflexive, the symmetric definition of $E$, transitive).",

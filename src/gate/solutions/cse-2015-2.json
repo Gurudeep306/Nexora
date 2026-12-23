@@ -1930,7 +1930,8 @@
       "pitfalls": [
         "Counting 10 elements (forgetting 0) and answering 1024."
       ],
-      "verification": "$2^{10} = 1024$, doubled = 2048."
+      "verification": "$2^{10} = 1024$, doubled = 2048.",
+      "shortcut": "From 0 to 10 there are $10 - 0 + 1 = 11$ numbers. $2^{11} = 2048$.\n\n- **Works when:** you count last − first + 1.\n- **Fails when:** you read off the largest number: $2^{10} = 1024$ is the answer for $\\{1, \\dots, 10\\}$."
     },
     "cse-2015-2-cs-19": {
       "approach": "Map each compiler task to the algorithm/structure it uses; only one option is consistent.",

@@ -1531,7 +1531,8 @@
       "pitfalls": [
         "Assuming infinite sets must have an infinite intersection."
       ],
-      "verification": "Another S2 witness: $2-\\sqrt2$ and $\\sqrt2$ sum to 2."
+      "verification": "Another S2 witness: $2-\\sqrt2$ and $\\sqrt2$ sum to 2.",
+      "shortcut": "Both statements say “there exist”, so one example each is enough. S1: $A$ = even numbers, $B = C$ = odd numbers, intersection ∅. S2: $\\sqrt 2 + (-\\sqrt 2) = 0$. Both correct, C.\n\n- **Works when:** the quantifier is “there exist”.\n- **Fails when:** it is “for every”. “The sum of two irrational numbers is rational” is false in general: $\\sqrt 2 + \\sqrt 2 = 2\\sqrt 2$."
     },
     "cse-2001-a-28": {
       "approach": "Images preserve unions exactly, but for intersections only $f(E\\cap F) \\subseteq f(E)\\cap f(F)$ holds; a non-injective $f$ breaks equality.",
@@ -1589,7 +1590,8 @@
       "pitfalls": [
         "S2 is true only when $f$ is injective — the question does not assume that."
       ],
-      "verification": "The counterexample gives $\\varnothing \\ne \\{0\\}$."
+      "verification": "The counterexample gives $\\varnothing \\ne \\{0\\}$.",
+      "shortcut": "Take $f(1) = f(2) = a$, $E = \\{1\\}$, $F = \\{2\\}$. S2: $f(\\varnothing) = \\varnothing$, but $\\{a\\} \\cap \\{a\\} = \\{a\\}$. False. S1: “hit from E or from F” is the same on both sides. True. A.\n\n- **Works when:** f may be any function.\n- **Fails when:** f is one-one: then S2 holds too, and C would be right."
     },
     "cse-2001-a-29": {
       "approach": "Each accident independently falls on one of 7 days; count favourable assignments over all assignments.",
@@ -3043,7 +3045,8 @@
       "pitfalls": [
         "The analogous statement for union is false: $\\mathcal{P}(A\\cup B) \\supseteq \\mathcal{P}(A)\\cup\\mathcal{P}(B)$ only (e.g. $A=\\{1\\}, B=\\{2\\}$: $\\{1,2\\}$ is in the left side only)."
       ],
-      "verification": "Example $A=\\{1,2\\}, B=\\{2,3\\}$: $\\mathcal{P}(A\\cap B)=\\{\\emptyset,\\{2\\}\\}$ and $\\mathcal{P}(A)\\cap\\mathcal{P}(B)=\\{\\emptyset,\\{2\\}\\}$."
+      "verification": "Example $A=\\{1,2\\}, B=\\{2,3\\}$: $\\mathcal{P}(A\\cap B)=\\{\\emptyset,\\{2\\}\\}$ and $\\mathcal{P}(A)\\cap\\mathcal{P}(B)=\\{\\emptyset,\\{2\\}\\}$.",
+      "shortcut": "Translate and let the words do the work: $X \\in P(A \\cap B)$ means $X \\subseteq A \\cap B$, that means $X \\subseteq A$ **and** $X \\subseteq B$, and that means $X \\in P(A) \\cap P(B)$. Every step can be read backwards, so the sets are equal.\n\n- **Works when:** each step is an “if and only if”.\n- **Fails when:** you try it with ∪: $\\{1, 2\\} \\subseteq \\{1\\} \\cup \\{2\\}$, but it lies in neither. $P(A \\cup B)$ is larger than $P(A) \\cup P(B)$."
     },
     "cse-2001-b-51-b": {
       "approach": "Fix $m$ and induct on $n$. The only fact needed is the recursive definition $\\text{sum}(k+1) = \\text{sum}(k) + (k+1)$.",
@@ -3072,7 +3075,8 @@
       "pitfalls": [
         "Regroup $mn + m + n + 1$ as $(n+1) + m(n+1)$ — the $(n+1)$ completes $\\text{sum}(n+1)$, the rest is $m(n+1)$."
       ],
-      "verification": "Closed form check: $\\frac{(m+n)(m+n+1)}{2} - \\frac{m(m+1)}{2} - \\frac{n(n+1)}{2} = \\frac{2mn}{2} = mn$. Numerically $m=2,n=3$: $\\text{sum}(5)=15 = 3+6+6$."
+      "verification": "Closed form check: $\\frac{(m+n)(m+n+1)}{2} - \\frac{m(m+1)}{2} - \\frac{n(n+1)}{2} = \\frac{2mn}{2} = mn$. Numerically $m=2,n=3$: $\\text{sum}(5)=15 = 3+6+6$.",
+      "shortcut": "Fix m and add **one** to n. Left: $sum(m + n + 1)$ is $m + n + 1$ larger. Right: $sum(n + 1)$ brings $n + 1$ and $m(n + 1)$ brings m. The same amount, so the step holds. Base $n = 0$: $sum(m) = sum(m) + 0 + 0$.\n\n- **Works when:** both sides are 0 terms apart at the base and grow equally in each step.\n- **Fails when:** you change m and n at the same time. Then the step has two new numbers, and case $(m, n)$ no longer leads to every pair."
     },
     "cse-2001-b-52-a": {
       "approach": "Use unique factorisation of a positive integer into (power of 2) × (odd number): equal outputs force equal powers of 2 and then equal odd parts.",
@@ -3101,7 +3105,8 @@
       "pitfalls": [
         "Do not divide without justifying $b=d$ first; the argument rests on the odd factor having no factor 2."
       ],
-      "verification": "Small values are all distinct: $h(0,0)=0, h(1,0)=2, h(0,1)=1, h(1,1)=5, h(0,2)=3, h(2,0)=4$."
+      "verification": "Small values are all distinct: $h(0,0)=0, h(1,0)=2, h(0,1)=1, h(1,1)=5, h(0,2)=3, h(2,0)=4$.",
+      "shortcut": "Look at $h + 1 = (2a + 1) \\cdot 2^b$: an odd number times a power of 2. Halve until the result is odd. The number of halvings is b, the odd rest gives a. No choice anywhere, so two different pairs never share a value.\n\n- **Works when:** the first factor is always **odd**.\n- **Fails when:** it can be even: with $(a + 1) \\cdot 2^b - 1$ the pairs (1, 0) and (0, 1) both give 1."
     },
     "cse-2001-b-52-b": {
       "approach": "Given any $n$, factor $n+1 \\ge 1$ as $2^b \\times$ odd; the odd part is $2a+1$ for a unique $a \\ge 0$, which gives the preimage.",
@@ -3130,7 +3135,8 @@
       "pitfalls": [
         "The \"$-1$\" in $h$ is what makes $0$ reachable: $h(0,0)=0$. Without it, $0$ would have no preimage."
       ],
-      "verification": "$n=11$: $n+1=12=2^2\\cdot 3$, so $b=2, a=1$: $h(1,2)=3\\cdot4-1=11$. $n=6$: $7=2^0\\cdot 7$, $a=3,b=0$: $h=7-1=6$."
+      "verification": "$n=11$: $n+1=12=2^2\\cdot 3$, so $b=2, a=1$: $h(1,2)=3\\cdot4-1=11$. $n=6$: $7=2^0\\cdot 7$, $a=3,b=0$: $h=7-1=6$.",
+      "shortcut": "Take any n and halve $n + 1$ until it is odd. This stops, because $n + 1 \\ge 1$. b is the number of halvings, and the odd rest is $2a + 1$. Then $h(a, b) = n$. Example: $23 + 1 = 24 = 3 \\cdot 2^3$, so $h(1, 3) = 23$.\n\n- **Works when:** 0 belongs to N, for a and for b.\n- **Fails when:** N starts at 1: then $b \\ge 1$ makes $h + 1$ even, and no even n is reached."
     },
     "cse-2001-b-53-a": {
       "approach": "Pattern-matching (KMP-style) DFA: state $q_i$ = length of the longest prefix of $baab$ that is a suffix of the input read so far; $q_4$ is a trap-accept state.",

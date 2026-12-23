@@ -42,3 +42,39 @@ class Figures(dict):
         text = "".join(open(os.path.join(lessons, f), encoding="utf-8").read() for f in os.listdir(lessons) if f.endswith(".md"))
         unused = [n for n in self if f'spec="dm-{self.chapter}-{n}"' not in text]
         assert not unused, f"no lesson shows {unused}"
+
+
+# ── Sets, worked out by trying everything ───────────────────────────────────
+
+def fs(*xs):
+    return frozenset(xs)
+
+
+E = frozenset()
+
+
+def powerset(S):
+    """All subsets as frozensets, so that they can be elements again."""
+    out = [E]
+    for x in S:
+        out += [s | {x} for s in out]
+    return frozenset(out)
+
+
+def fillings(n):
+    """n subsets of a universe that fill every one of the 2^n regions or leave it empty: all 2^(2^n) ways. A law that holds here holds for all sets."""
+    regions = range(1 << n)
+    for full in range(1 << (1 << n)):
+        U = frozenset(r for r in regions if full >> r & 1)
+        yield (U, *(frozenset(r for r in U if r >> i & 1) for i in range(n)))
+
+
+def law(f, n=3):
+    """f(U, A, B, C) is true for all sets."""
+    return all(f(*sets) for sets in fillings(n))
+
+
+def pairs_with(n, ok):
+    """How many ordered pairs of subsets of an n-element set are ok, by listing them."""
+    subsets = powerset(range(n))
+    return sum(1 for A in subsets for B in subsets if ok(A, B))

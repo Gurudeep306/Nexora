@@ -3470,7 +3470,8 @@
       "pitfalls": [
         "Forgetting primes that divide only one of a, b — give them exponent 0 in the other."
       ],
-      "verification": "Checked on 12 and 18: 6 × 36 = 216 = 12 × 18."
+      "verification": "Checked on 12 and 18: 6 × 36 = 216 = 12 × 18.",
+      "shortcut": "Look at one prime p with exponents $\\alpha$ in a and $\\beta$ in b. The gcd takes $\\min(\\alpha, \\beta)$, the lcm $\\max(\\alpha, \\beta)$. Their sum is $\\alpha + \\beta$, the exponent in $a \\cdot b$. True for every prime, so the products are equal.\n\n- **Works when:** there are exactly two numbers: min + max is the sum of both.\n- **Fails when:** there are three. For 2, 4, 8 gcd · lcm is 16, but the product is 64, because the middle exponent is lost."
     },
     "cse-1991-b-15-b": {
       "approach": "Concept tested: **a sentence whose models are all infinite**. Follow successors: transitivity plus irreflexivity forbid returning to an old element, so the chain never ends.",

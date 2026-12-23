@@ -1346,7 +1346,8 @@
       "pitfalls": [
         "Treating $\\in$ and $\\subseteq$ the same when the elements are themselves sets."
       ],
-      "verification": "List the elements: $2^A$ has $2^3 = 8$ elements, $\\{\\emptyset, \\{5\\}, \\{\\{6\\}\\}, \\{\\{7\\}\\}, \\{5,\\{6\\}\\}, \\{5,\\{7\\}\\}, \\{\\{6\\},\\{7\\}\\}, A\\}$. Both $\\emptyset$ and $\\{5,\\{6\\}\\}$ appear, but neither 5 nor $\\{6\\}$ does."
+      "verification": "List the elements: $2^A$ has $2^3 = 8$ elements, $\\{\\emptyset, \\{5\\}, \\{\\{6\\}\\}, \\{\\{7\\}\\}, \\{5,\\{6\\}\\}, \\{5,\\{7\\}\\}, \\{\\{6\\},\\{7\\}\\}, A\\}$. Both $\\emptyset$ and $\\{5,\\{6\\}\\}$ appear, but neither 5 nor $\\{6\\}$ does.",
+      "shortcut": "Turn “$\\in 2^A$” into “$\\subseteq A$” and take the braces off. I: $\\varnothing \\subseteq A$, true. III: 5 and $\\{6\\}$ are in A, true. II: ∅ is a subset of everything, true. IV would need $5 \\in 2^A$, but 5 is not a set. So C.\n\n- **Works when:** the right side is a power set.\n- **Fails when:** the statement has $\\subseteq 2^A$. Then each **element** of the left side must be a subset of A: $\\{\\{6\\}\\} \\subseteq 2^A$ is false, because 6 is not in A."
     },
     "cse-2015-1-cs-17": {
       "approach": "Ask which protocols open more than one TCP connection between the same client and server. FTP keeps a control connection plus separate data connections, and an HTTP client can open several parallel connections.",

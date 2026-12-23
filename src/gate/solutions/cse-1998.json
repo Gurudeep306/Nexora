@@ -456,7 +456,8 @@
       "pitfalls": [
         "Swapping base and exponent: the exponent is the size of the **domain**."
       ],
-      "verification": "Small case $m=1,n=3$ confirms $n^m$."
+      "verification": "Small case $m=1,n=3$ confirms $n^m$.",
+      "shortcut": "Put $n = 1$: with one target there is exactly 1 function. $m + n$, $m^n$ and $mn$ give $m + 1$, $m$, $m$. Only $n^m$ gives 1. C.\n\n- **Works when:** m is at least 2 in the test.\n- **Fails when:** you test $m = n = 2$: $m + n$, $m^n$, $n^m$ and $mn$ are all 4."
     },
     "cse-1998-a-9": {
       "approach": "Show $B\\subseteq A$ (each piece of $B$ is built from 01 and 1) and $A\\subseteq B$ (01 and 1 are themselves in $(01)^*1^*$).",
@@ -3894,7 +3895,8 @@
       "pitfalls": [
         "Forgetting that the old side $uw$ becomes a diagonal (gives $n-2$ instead of $n-1$)."
       ],
-      "verification": "Square: $4\\cdot1/2 = 2$; pentagon: $5\\cdot 2/2 = 5$; hexagon: $6\\cdot 3/2 = 9$ — all correct."
+      "verification": "Square: $4\\cdot1/2 = 2$; pentagon: $5\\cdot 2/2 = 5$; hexagon: $6\\cdot 3/2 = 9$ — all correct.",
+      "shortcut": "Count only what a new corner brings: $n - 2$ diagonals from the corner, plus the old side that is now inside. That is $n - 1$. Then $\\frac{n(n-3)}{2} + (n - 1) = \\frac{(n+1)(n-2)}{2}$. Base: a triangle has 0.\n\n- **Works when:** the polygon is convex, or a diagonal only means “two corners that are not neighbours”.\n- **Fails when:** you forget the old side. With $n - 2$ new ones a square would have 1 diagonal instead of 2."
     },
     "cse-1998-b-62-b": {
       "approach": "In a functional digraph made of disjoint cycles, $R^k$ moves each element $k$ steps along its cycle, so the powers repeat with period $\\operatorname{lcm}$ of the cycle lengths.",

@@ -2288,7 +2288,8 @@
           "reason": "$g(h(D))\\subseteq D$, so its intersection with $B-D$ is always empty."
         }
       ],
-      "verification": "Injectivity is not even needed for (A); the counterexamples use an injective f."
+      "verification": "Injectivity is not even needed for (A); the counterexamples use an injective f.",
+      "shortcut": "$h(D)$ collects the inputs that land **in D**, and g sends them forward again. So they land in D: $g(h(D)) \\subseteq D$, A. A target in D that nobody hits is lost, which refutes B.\n\n- **Works when:** you go back first, then forward. This holds for every function.\n- **Fails when:** the order is turned round. $h(g(C))$ starts with inputs: $C \\subseteq h(g(C))$, and it is equal here only because f is one-one."
     },
     "cse-2003-cs-38": {
       "approach": "Note a × y = y (row a of × is the identity), so the first equation is x + y = c. List its solutions from the + table and test each in the second equation.",

@@ -27,10 +27,10 @@ export const KINDS: Record<string, Kind> = {
 }
 const words = (m: number, n: number): number[][] => (m === 0 ? [[]] : words(m - 1, n).flatMap((w) => Array.from({ length: n }, (_, i) => [...w, i + 1])))
 
-/** Every function written as the word of its values; the ones that break the condition go. */
 /** "3 2" is 3 inputs and 2 targets. */
 const shapesOf = (shapes: string[]) => (shapes.length > 1 ? [{ kind: 'choice' as const, key: 's', label: 'Inputs and targets', options: shapes.map((s): [string, string] => [s, s.replace(' ', ' → ')]) }] : [])
 
+/** Every function written as the word of its values; the ones that break the condition go. */
 export const every = view<{ kinds: string[]; shapes: string[] }>({
   problems: (d) => d.kinds.filter((k) => !KINDS[k]).map((k) => `there is no kind “${k}”`),
   controls: (d) => [

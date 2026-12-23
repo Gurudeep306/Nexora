@@ -1254,7 +1254,8 @@
       "pitfalls": [
         "$\\Delta$ does not distribute over $\\cup$ in the way statement 1 claims; check a region in only one of $Q,R$."
       ],
-      "verification": "Concrete check: $P=\\varnothing$, $Q=\\{1\\}$, $R=\\varnothing$ gives LHS $=\\{1\\}$, RHS $=\\{1\\}\\cap\\varnothing=\\varnothing$."
+      "verification": "Concrete check: $P=\\varnothing$, $Q=\\{1\\}$, $R=\\varnothing$ gives LHS $=\\{1\\}$, RHS $=\\{1\\}\\cap\\varnothing=\\varnothing$.",
+      "shortcut": "Statement 1: put $P = \\varnothing$. It becomes $Q \\cup R = Q \\cap R$: false. Statement 2: ∩ is “times” and Δ is “plus without carry”, and times spreads over plus. So 2 only, B.\n\n- **Works when:** you want to refute a law: one extreme set is enough.\n- **Fails when:** the test is passed and you call it a proof. $P \\cup (Q \\Delta R) = (P \\cup Q) \\Delta (P \\cup R)$ also holds for $P = \\varnothing$, but not for $P = U$."
     },
     "it-2006-cs-24": {
       "approach": "Count the integers in $1..123$ divisible by 2, 3 or 5 with inclusion–exclusion, then subtract from 123.",

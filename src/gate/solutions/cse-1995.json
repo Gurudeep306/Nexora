@@ -1110,7 +1110,8 @@
       "pitfalls": [
         "Unpacking $\\{2,3\\}$ into two elements (giving $|S| = 4$ and 16) or treating $\\{\\phi\\}$ as empty."
       ],
-      "verification": "List: {}, {{φ}}, {1}, {{2,3}}, {{φ},1}, {{φ},{2,3}}, {1,{2,3}}, S — 8 subsets."
+      "verification": "List: {}, {{φ}}, {1}, {{2,3}}, {{φ},1}, {{φ},{2,3}}, {1,{2,3}}, S — 8 subsets.",
+      "shortcut": "Count the outer commas of S: two, so 3 elements. The inside of $\\{2, 3\\}$ does not matter. $2^3 = 8$, C.\n\n- **Works when:** the elements on the first level are all different.\n- **Fails when:** one of them is repeated: $\\{1, \\{2\\}, \\{2\\}\\}$ has only 2 elements, so 4 subsets."
     },
     "cse-1995-a-21": {
       "approach": "Let $f(x) = x - \\cos x$. It changes sign on $[0,\\pi]$ and is increasing, so it has exactly one root.",
@@ -4883,7 +4884,8 @@
       "pitfalls": [
         "The claim fails for n = 2, 3, 4 (4 = 4, 8 < 9, 16 = 16), so the base case must be 5."
       ],
-      "verification": "n = 6: 64 > 36; n = 7: 128 > 49."
+      "verification": "n = 6: 64 > 36; n = 7: 128 > 49.",
+      "shortcut": "Double both sides: $2^{n+1} > 2n^2$. So it is enough that $2n^2 \\ge (n + 1)^2$, that is $n^2 \\ge 2n + 1$, and this holds from $n = 3$ on. Base $n = 5$: $32 > 25$.\n\n- **Works when:** the step holds from some n on **and** a base case is true there.\n- **Fails when:** you start at 3 because the step works there: $2^3 = 8 < 9$, and $2^4 = 16$ is not larger than 16."
     },
     "cse-1995-b-72": {
       "approach": "Use the handshaking lemma: the degree sum is 2|E|, an even number. Split it into even-degree and odd-degree vertices; the odd part must be even, which needs an even number of odd terms.",

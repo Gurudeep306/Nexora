@@ -3694,7 +3694,8 @@
       "pitfalls": [
         "Taking |S| = 2^4 (confusing the domain size with the number of functions)."
       ],
-      "verification": "Structure $N = 2^{2^{2^4}}$; two logs remove two exponent levels, leaving $2^4 = 16$."
+      "verification": "Structure $N = 2^{2^{2^4}}$; two logs remove two exponent levels, leaving $2^4 = 16$.",
+      "shortcut": "Each $\\log_2$ removes one “functions to $\\{0, 1\\}$”. $\\log_2 N = |S|$, and $\\log_2 |S| = |\\{0,1\\}^4| = 2^4 = 16$.\n\n- **Works when:** the target set has exactly 2 elements both times.\n- **Fails when:** one of them is larger. For functions from S to $\\{0, 1, 2, 3\\}$, $\\log_2 N = 2|S|$ and the answer would be 17."
     },
     "cse-2014-1-cs-51": {
       "approach": "The graph is the 12 × 12 king’s graph. Count horizontal, vertical and the two diagonal edge families separately.",

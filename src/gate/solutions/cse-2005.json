@@ -465,7 +465,8 @@
       "pitfalls": [
         "Forgetting that $(B-C)' = B'\\cup C$ (De Morgan), not $B'\\cap C'$."
       ],
-      "verification": "Venn check: an element of $A$ only (not in $B$, not in $C$) is in both; an element of $A\\cap B$ not in $C$ is removed from both; anything in $C$ is removed from both."
+      "verification": "Venn check: an element of $A$ only (not in $B$, not in $C$) is in both; an element of $A\\cap B$ not in $C$ is removed from both; anything in $C$ is removed from both.",
+      "shortcut": "X: in A, not in B, not in C. Y: in A, not in C, and not in $B - C$. An element outside C is in $B - C$ exactly when it is in B. So the conditions are the same: $X = Y$, A.\n\n- **Works when:** C has already been removed from the first set.\n- **Fails when:** it has not: $A - (B - C)$ keeps the elements of $A \\cap C$, so it is not $A - B$."
     },
     "cse-2005-cs-9": {
       "approach": "Every pair has a join and meet ($a$ is top, $e$ is bottom), so it is a lattice; but it is the diamond $M_3$, the standard non-distributive lattice.",
@@ -2777,7 +2778,8 @@
           "reason": "f must be onto, as shown."
         }
       ],
-      "verification": "Proof for f plus explicit counter-example for g."
+      "verification": "Proof for f plus explicit counter-example for g.",
+      "shortcut": "$h(x) = f(g(x))$: g goes first, f goes **last**. The last function makes the final hits, so f must be onto. g may miss elements that f does not need. B.\n\n- **Works when:** you go by the position, not by the letter.\n- **Fails when:** the question writes $h(x) = g(f(x))$. Then g goes last and “g is onto” is the answer."
     },
     "cse-2005-cs-44": {
       "approach": "Classify a pair $(a,b)$ by $(a \\bmod 3,\\; b \\bmod 5)$ — there are $3\\times5 = 15$ classes (pigeonholes). Two pairs satisfy the condition iff they share a class.",

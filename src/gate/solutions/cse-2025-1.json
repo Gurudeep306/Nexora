@@ -1712,7 +1712,7 @@
           "reason": "True: the counterexample satisfies the hypotheses with $g$ neither injective nor surjective."
         }
       ],
-      "shortcut": "Remember the true facts: $f \\circ g$ onto $\\Rightarrow$ $f$ onto; $f \\circ g$ one-to-one $\\Rightarrow$ $g$ one-to-one. Nothing is forced on $g$ by ontoness.",
+      "shortcut": "g goes first, f goes last. “Onto” of the trip is the job of the **last** function, so nothing follows for g. Example: $g(1) = p$, $g(2) = p$, $g(3) = q$, r is missed; $f(p) = x$, $f(q) = f(r) = y$. The trip is onto, g is neither. D.\n\n- **Works when:** B may be larger than C.\n- **Fails when:** B and C are finite with equal size. Then f is a bijection, and g must be onto.",
       "pitfalls": [
         "Swapping the roles of $f$ and $g$: the outer function inherits ontoness, the inner one inherits injectivity."
       ],

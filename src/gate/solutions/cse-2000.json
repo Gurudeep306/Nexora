@@ -2879,7 +2879,8 @@
       "pitfalls": [
         "Confusing $\\in$ with $\\subseteq$: $\\phi\\in P(X)$ for every $X$."
       ],
-      "verification": "$S=\\{1\\}$: $P(S)=\\{\\phi,\\{1\\}\\}$, $P(P(S))=\\{\\phi,\\{\\phi\\},\\{\\{1\\}\\},P(S)\\}$; common element only $\\phi$."
+      "verification": "$S=\\{1\\}$: $P(S)=\\{\\phi,\\{1\\}\\}$, $P(P(S))=\\{\\phi,\\{\\phi\\},\\{\\{1\\}\\},P(S)\\}$; common element only $\\phi$.",
+      "shortcut": "Test the options on $S = \\{1\\}$. $P(S) = \\{\\varnothing, \\{1\\}\\}$ has 2 elements and $P(P(S))$ has 4: A falls. $P(S) \\cap S = \\varnothing$: C falls. $S \\in P(S)$ always: D falls. B is left.\n\n- **Works when:** exactly one option is keyed right.\n- **Fails when:** you take the survivor for a law. For $S = \\{\\varnothing\\}$ even B is false: the intersection is $\\{\\varnothing, \\{\\varnothing\\}\\}$."
     },
     "cse-2000-a-2-7": {
       "approach": "Concept tested: **replacement of equivalents under given facts**. Use $a \\leftrightarrow (b \\vee \\neg b)$ to replace $a$ by T and $b \\leftrightarrow c$ to replace $c$ by $b$; the formula collapses to a tautology.",

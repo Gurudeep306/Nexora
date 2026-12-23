@@ -3025,7 +3025,8 @@
       "pitfalls": [
         "Counting only bijections ($n!$) — functions need not be one-one or onto."
       ],
-      "verification": "$n=2$, $A=\\{1,2\\}$: the maps $(1\\mapsto1,2\\mapsto1),(1\\mapsto1,2\\mapsto2),(1\\mapsto2,2\\mapsto1),(1\\mapsto2,2\\mapsto2)$ are $4 = 2^2$."
+      "verification": "$n=2$, $A=\\{1,2\\}$: the maps $(1\\mapsto1,2\\mapsto1),(1\\mapsto1,2\\mapsto2),(1\\mapsto2,2\\mapsto1),(1\\mapsto2,2\\mapsto2)$ are $4 = 2^2$.",
+      "shortcut": "Each of the n inputs chooses one of n targets: $n \\cdot n \\cdots n = n^n$. Check $n = 2$: 4 functions.\n\n- **Works when:** every input must get exactly one value.\n- **Fails when:** inputs may stay without a value: partial functions have one choice more, $(n + 1)^n$."
     },
     "cse-2002-b-51-c": {
       "approach": "Every function is itself a relation (its graph), and for $n\\ge1$ there are relations that are not functions, so $N_r > N_f$; algebraically $2^{n^2} = (2^n)^n > n^n$.",
@@ -3055,7 +3056,8 @@
         "value": "$N_r$ is larger for every $n \\ge 1$",
         "matchesKey": true
       },
-      "verification": "$n=1$: $2 > 1$; $n=2$: $16 > 4$; $n=3$: $512 > 27$."
+      "verification": "$n=1$: $2 > 1$; $n=2$: $16 > 4$; $n=3$: $512 > 27$.",
+      "shortcut": "$N_r = 2^{n^2} = (2^n)^n$ and $N_f = n^n$. Same exponent, so compare the bases: $2^n > n$ for every n. So $N_r$ is larger. A function is a special relation, which says the same.\n\n- **Works when:** you write both numbers with the same exponent.\n- **Fails when:** you test the sizes the wrong way: $2^{2n}$ instead of $2^{n^2}$ gives 256 against $4^4 = 256$ at $n = 4$, a false tie."
     },
     "cse-2002-b-52-a": {
       "approach": "Check the diagonal for irreflexivity, then add the fewest pairs needed for reflexivity, symmetry and transitivity.",

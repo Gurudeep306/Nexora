@@ -3127,7 +3127,8 @@
       "pitfalls": [
         "Forgetting there are two constant functions, one per codomain element."
       ],
-      "verification": "n = 2: functions from {1,2} onto {a,b} are (a,b) and (b,a) = 2 = $2^2 - 2$ ✓."
+      "verification": "n = 2: functions from {1,2} onto {a,b} are (a,b) and (b,a) = 2 = $2^2 - 2$ ✓.",
+      "shortcut": "All functions: $2^n$. Not onto means that everything goes to one target: 2 constant functions. So $2^n - 2$, C. Check $n = 2$: 2.\n\n- **Works when:** the target set has exactly 2 elements.\n- **Fails when:** it has 3. Then $3^n - 3$ is too large: functions that use only two of the targets must go too, $3^n - 3 \\cdot 2^n + 3$."
     },
     "cse-2012-cs-38": {
       "approach": "Choose the 4 vertices, then count distinct Hamiltonian cycles on them: $(4-1)!/2 = 3$. That gives 45 undirected 4-cycles — not an option; counting each cycle in both directions gives 90, the option matching the key.",
