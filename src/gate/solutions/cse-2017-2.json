@@ -1749,6 +1749,7 @@
         "number": 0,
         "matchesKey": true
       },
+      "shortcut": "Test only pairs that cannot be compared: $b, d$ and $c, d$. Each has the join $e$ and the meet $a$. Nothing is missing: **0**.\n\n- **Works when:** there is one bottom, one top, and no crossed square in the drawing.\n- **Fails when:** two elements are both below the same two others, and none of these pairs compares. Then at least one pair must be added.",
       "pitfalls": [
         "Confusing “lattice” with “distributive lattice”; $N_5$ is not distributive, but it is a lattice."
       ],

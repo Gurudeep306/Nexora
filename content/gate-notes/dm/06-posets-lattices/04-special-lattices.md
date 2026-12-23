@@ -377,6 +377,26 @@ $2^5 = 32$ elements, and $5 \cdot 2^4 = 80$ edges.
 :::
 ::::
 
+::::example{#ex-bool-order view="row" level="medium" title="The order hidden in the operations" adds="a ≤ b can be written as an equation" depth="quick"}
+In a Boolean algebra write $\bar{b}$ for the complement of b. Which of these say the same as $a \le b$: $a \wedge \bar{b} = 0$, $\bar{a} \vee b = 1$, $a \vee \bar{b} = 1$?
+
+:::step{why="Read a and b as sets. a ∧ b̄ holds what is in a and not in b."}
+It is empty exactly when a lies inside b.
+:::
+
+:::step{why="Take the complement of both sides of the first equation."}
+$\bar{a} \vee b = 1$ is the same statement.
+:::
+
+:::step{why="The third one swaps the roles of a and b."}
+It says $b \le a$.
+:::
+
+:::answer
+The **first two**. For logic this is $a \rightarrow b$ written as $\neg a \vee b$.
+:::
+::::
+
 ::::example{#ex-bool-count view="row" level="gate" title="Eight divisors, three shapes" adds="the number of divisors does not settle it" depth="quick"}
 24, 30 and 128 have 8 divisors each. Which of them give a Boolean algebra?
 

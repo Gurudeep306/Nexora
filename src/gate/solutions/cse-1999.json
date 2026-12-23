@@ -1821,6 +1821,7 @@
           "reason": "(A) and (C) hold."
         }
       ],
+      "shortcut": "Read the text as two definitions. Reflexive, antisymmetric and transitive: a poset (A). A lub and a glb for any two: a lattice (C). Nothing is said about complements, so B is not forced: **A, C**.\n\n- **Works when:** the question asks what **must** hold.\n- **Fails when:** $L$ is given as a drawing. Then B has to be tested: the line $1 < 2 < 3$ is no Boolean algebra, a square is one.",
       "verification": "Checked the 3-chain: lattice, but no element $x$ with $2\\wedge x=1$ and $2\\vee x=3$."
     },
     "cse-1999-a-29": {

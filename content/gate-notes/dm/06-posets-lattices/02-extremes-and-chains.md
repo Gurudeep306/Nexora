@@ -134,6 +134,22 @@ The subsets stand in the order 000, 001, …, 111.
 :::
 ::::
 
+::::example{#ex-ends-well view="row" level="medium" title="Well-ordered or only total?" adds="every non-empty subset must have a least element" depth="quick"}
+A total order is a **well-order** when every non-empty subset has a least element. Which are well-orders under ≤: the natural numbers, the integers, the real numbers from 0 to 1?
+
+:::step{why="Take any member n of a subset of ℕ. Only finitely many numbers are below it."}
+Go down as far as you can: you stop at a least element.
+:::
+
+:::step{why="Below every integer there is another. Below every real x > 0 there is x/2."}
+ℤ itself has no least element, and in [0, 1] the subset of all x > 0 has none.
+:::
+
+:::answer
+Only **ℕ**. A least element of the whole set, such as 0 in [0, 1], is not enough. Every finite total order is a well-order.
+:::
+::::
+
 ::::example{#ex-flow-count view="row" level="gate" title="How many predicates obey the rule?" adds="truth that flows up is an up-closed set" depth="quick"}
 In a poset, a is below c, b is below c, and b is below d. How many predicates $P$ satisfy $P(x) \Rightarrow P(y)$ for all $x \le y$?
 

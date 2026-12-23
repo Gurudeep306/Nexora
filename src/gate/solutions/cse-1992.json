@@ -2982,6 +2982,7 @@
         "value": "(iv) lattice",
         "matchesKey": true
       },
+      "shortcut": "LCM and GCD are the join and the meet of “divides”: **lattice**. For the others look for inverses: GCD never makes a number larger, so 1 cannot be turned back into 24.\n\n- **Works when:** both results stay in the set, as in all divisors of 24.\n- **Fails when:** a number is missing. Without 12 the LCM of 4 and 6 leaves the set, and LCM and GCD are no longer operations on it.",
       "pitfalls": [
         "Calling it a Boolean algebra: 2 has no complement in $D_{24}$ (24 is not square-free)."
       ],

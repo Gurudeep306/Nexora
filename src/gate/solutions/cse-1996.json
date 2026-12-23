@@ -101,6 +101,7 @@
           "reason": "An option matches, so \"none\" is wrong."
         }
       ],
+      "shortcut": "Go through the numbers, smallest first, and keep a multiple only if it is not a multiple of a kept one: 2 to 6, 3 to 6, 6 to 12, 12 to 24. That is 4 edges: **B**.\n\n- **Works when:** you want edges, for any set of numbers.\n- **Fails when:** the question asks for pairs. 2 also divides 12 and 24, and counting all such pairs gives 9, the trap in option C.",
       "pitfalls": [
         "Counting transitive pairs such as 2–12 as Hasse edges."
       ],

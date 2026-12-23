@@ -4146,6 +4146,7 @@
         ],
         "caption": "Hasse diagram of the refinement order"
       },
+      "shortcut": "Draw the ends at once: $\\Pi_2$ (single elements) at the bottom, $\\Pi_3$ (one block) at the top. One pair is left. $\\{c, d\\}$ fits into no block of $\\Pi_1$, and $\\{a, b, c\\}$ into none of $\\Pi_4$: side by side.\n\n- **Works when:** these two extreme partitions are in the list.\n- **Fails when:** they are missing. $\\Pi_1$ and $\\Pi_4$ alone give two separate points, with no bottom and no top.",
       "verification": "No transitive edge $\\Pi_2 - \\Pi_3$ is drawn, as a Hasse diagram requires."
     },
     "cse-1998-b-64-a": {

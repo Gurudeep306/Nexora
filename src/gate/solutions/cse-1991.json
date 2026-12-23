@@ -965,6 +965,7 @@
         "value": "disjoint union (partition) of $n$ antichains",
         "matchesKey": true
       },
+      "shortcut": "Give each element the length of the longest chain that ends at it. That makes $n$ levels, and two elements of one level never compare. So the order is a **disjoint union** of $n$ antichains.\n\n- **Works when:** $n$ counts the elements of the longest chain.\n- **Fails when:** the parts have to be **chains**. Then the number is the size of the largest antichain, not $n$.",
       "pitfalls": [
         "Confusing with Dilworth (width ⇒ partition into chains)."
       ],

@@ -5110,6 +5110,7 @@
           "reason": "Adds three unnecessary sets."
         }
       ],
+      "shortcut": "The top $\\{1,2,3,4,5\\}$ is there, so test only meets. $\\{1, 2\\}$ and $\\{1, 3, 5\\}$ have no common lower bound in $S$. $\\{1\\}$ is one, and now every pair has a meet: **A**. (∅ would do as well, but no option offers it.)\n\n- **Works when:** the family is finite and has a top. All meets then give all joins.\n- **Fails when:** ∩ itself must stay inside the family. Then $\\{1,2,3\\} \\cap \\{1,3,5\\} = \\{1,3\\}$ would be needed too.",
       "pitfalls": [
         "Confusing the meet with set intersection: in a sub-poset the meet is the greatest common lower bound that is present, which need not be $A\\cap B$."
       ],

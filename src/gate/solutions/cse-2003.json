@@ -1953,6 +1953,7 @@
           "reason": "Impossible: c satisfies a ≤ c and b ≤ c yet P(c) must be True."
         }
       ],
+      "shortcut": "Write True on everything above $a$. $c$ is the maximum, so $P(c)$ is True. $c$ is also above $b$, so it is one of the $x$ in D, and D wants it False: **D**.\n\n- **Works when:** $c$ is above **every** element.\n- **Fails when:** $c$ is only maximal. If nothing is above both $a$ and $b$, D speaks about no element at all and is true.",
       "verification": "The 3-element model satisfies all hypotheses and A, B, C simultaneously; D fails in every model because P(c) is forced True."
     },
     "cse-2003-cs-32": {

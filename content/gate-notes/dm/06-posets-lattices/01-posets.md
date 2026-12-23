@@ -308,6 +308,25 @@ All $3 \cdot 3$ edges stay, because nothing stands between.
 :::
 ::::
 
+::::example{#ex-hasse-shapes view="row" level="gate" title="Shapes with three elements" adds="count drawings, not named orders" depth="quick"}
+How many different Hasse diagrams are there for posets with 3 elements, if the names do not matter?
+
+:::step{why="Sort by the number of pairs in the relation, loops left out."}
+0 pairs: three separate points. 1 pair: one edge and a point.
+:::
+
+:::step{why="Two pairs may share the lower or the upper element. If one ends where the other starts, a third pair follows."}
+2 pairs: one below two, or two below one. 3 pairs: a line.
+:::
+
+:::answer
+**5** drawings. With names they stand for $1 + 6 + 3 + 3 + 6 = 19$ orders.
+:::
+
+:::machine{#mv-hasse-shapes spec="dm-06-ex-hasse-shapes" depth="quick"}
+:::
+::::
+
 :::machine{#try-keep spec="dm-06-keep" depth="quick"}
 :::
 

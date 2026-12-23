@@ -1613,6 +1613,7 @@
           "reason": "It misses that $\\pi_2$ and $\\pi_3$ both refine $\\pi_1$."
         }
       ],
+      "shortcut": "Find the ends first. $\\pi_4$ refines all, $\\pi_1$ is refined by all. In between, $cd$ fits into no block of $\\pi_3$ and $abc$ into none of $\\pi_2$, so these two stand side by side: **C**.\n\n- **Works when:** the finest and the coarsest partition are both there.\n- **Fails when:** one middle partition fits into the other. $ab|c|d$ and $abc|d$ would give one line, as in A.",
       "verification": "Checked all 6 pairs: 5 comparable, only $(\\pi_2,\\pi_3)$ incomparable."
     },
     "cse-2007-cs-27": {

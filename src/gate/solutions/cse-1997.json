@@ -997,6 +997,7 @@
           "reason": "Counting only the middle element $g$ misses $c$ and $d$."
         }
       ],
+      "shortcut": "Strike out what compares with $e$: $f$, $b$ and $a$. Left are $g$, $c$ and $d$. Each lies on another line from $f$ to $a$, so it meets $e$ only in $f$ and joins it only in $a$: **3**, option B.\n\n- **Works when:** the lines touch only at the bottom and at the top.\n- **Fails when:** an edge links two lines. With $e$ below $c$, the join of $e$ and $d$ is $c$, and only $g$ is left.",
       "pitfalls": [
         "$d$ is below $c$, yet both are complements of $e$ — complements need not be unique in a non-distributive lattice."
       ],
@@ -2353,6 +2354,7 @@
           "reason": "Only for $n=1$ is there a single extension."
         }
       ],
+      "shortcut": "$x$ must be first and $y$ last. The $n$ elements between them are free: $n!$, option **A**.\n\n- **Works when:** nothing is known about any two of the $a_i$.\n- **Fails when:** one more pair such as $a_1 \\le a_2$ is given. Then only half of the orders stay: $n!/2$.",
       "pitfalls": [
         "Forgetting that the $a_i$ are pairwise incomparable and can appear in any order."
       ],
@@ -3698,6 +3700,7 @@
         "value": "Proof: $\\le$ is well defined independent of representatives; reflexive from $R$ reflexive, transitive from $R$ transitive, and antisymmetric because mutual $R$-relation puts elements in the same $E$-class.",
         "matchesKey": true
       },
+      "shortcut": "Two facts carry the proof. Members of one class reach each other by $R$, so it does not matter which $a$ and $b$ you take. And $E_1 \\le E_2 \\le E_1$ gives a pair of $R$ both ways, so the two classes are one.\n\n- **Works when:** $R$ is reflexive **and** transitive.\n- **Fails when:** $R$ is not transitive. With the loops, $1\\,R\\,2$ and $2\\,R\\,3$ alone, each class is a single element, and $\\le$ misses $(1, 3)$.",
       "pitfalls": [
         "Without the representative-independence step, transitivity fails: the witnesses $b$ for $E_1\\le E_2$ and $E_2\\le E_3$ may differ.",
         "Antisymmetry needs $E_1=E_2$ as classes, not $a=b$ as elements."

@@ -2379,6 +2379,7 @@
           "reason": "No option gives both a correct verdict and a correct reason."
         }
       ],
+      "shortcut": "Test $a < a$: false, so $<$ is not reflexive. That removes A and B. Then test the reasons: $<$ **is** asymmetric (against C) and antisymmetric (against D). **E**.\n\n- **Works when:** the options give a verdict together with a reason. Test both.\n- **Fails when:** you stop at “not a partial order”. C and D say that too, but with a false reason.",
       "pitfalls": [
         "Asymmetric implies antisymmetric; < has both."
       ],

@@ -2720,6 +2720,7 @@
           "reason": "Correct: $p_r = 119/125$."
         }
       ],
+      "shortcut": "Count the failures. If two of $x, y, z$ can be compared or are equal, both sides agree here. Only $q, r, s$ in any order fail: $3! = 6$ of $5^3 = 125$. So $p_r = 119/125$: **D**.\n\n- **Works when:** the lattice is the diamond.\n- **Fails when:** it is the pentagon. There only 2 of the 125 choices fail, not 6.",
       "pitfalls": [
         "Concluding $p_r = 0$ because the lattice is \"not distributive\". Non-distributive only means that at least one triple fails."
       ],

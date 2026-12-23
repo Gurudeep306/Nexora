@@ -1640,6 +1640,7 @@
           "reason": "(ii) is not a lattice — its two middle elements have no greatest lower bound."
         }
       ],
+      "shortcut": "Hunt for a crossed square or a second bottom. (ii) has two lowest elements. (iii) has two elements below the same two others. Both are out, so **A** is the only option left.\n\n- **Works when:** the drawing is finite and one bad pair is enough to refuse it.\n- **Fails when:** a middle element stands between the two pairs of a crossed square. It is the missing join and meet, and the drawing can be a lattice.",
       "pitfalls": [
         "Rejecting $N_5$ because it is non-distributive — it is still a lattice.",
         "In (ii) the bottom point is not below the inner point, so there is no least element."

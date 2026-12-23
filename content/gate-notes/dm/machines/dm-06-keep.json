@@ -3,7 +3,7 @@
   "view": "posets/keep",
   "title": "Keep only what is needed",
   "data": {
-    "order": "1 2 3 4 6 12",
-    "clue": "Smallest first: which multiples of 1 are not multiples of a kept one?"
+    "order": "1 2 3 6 12",
+    "clue": "Start at 1: which numbers above it are not reached over another one?"
   }
 }

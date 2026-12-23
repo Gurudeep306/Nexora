@@ -223,6 +223,7 @@
           "reason": "Not reflexive and not symmetric, so not an equivalence."
         }
       ],
+      "shortcut": "Put the same pair on both sides. $x < x$ is false, so no pair is related to itself. A partial order, a total order and an equivalence relation all need that: **A**.\n\n- **Works when:** every option names a reflexive kind of relation.\n- **Fails when:** the signs are $\\le$ and $\\ge$. Then each pair is related to itself, and $R$ is a partial order.",
       "pitfalls": [
         "Confusing a strict order (irreflexive) with a partial order (reflexive)."
       ],

@@ -4170,6 +4170,7 @@
           "reason": "Both extremes exist."
         }
       ],
+      "shortcut": "Try the two extreme sets. $S$ and $U$ differ only in elements of $S$, so $S$ is smaller than every other $U$. ∅ and $U$ differ only in elements of $U$, so ∅ is larger than every other. Both hold: **A**.\n\n- **Works when:** one element of the difference decides, smallest or largest.\n- **Fails when:** a difference can have no minimum. For subsets of all integers the rule does not even compare every two sets.",
       "pitfalls": [
         "Assuming \"larger\" means more elements: under this order the full set is the smallest."
       ],

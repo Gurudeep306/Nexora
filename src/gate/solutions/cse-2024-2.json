@@ -3343,7 +3343,7 @@
         "number": 5,
         "matchesKey": true
       },
-      "shortcut": "First fix the relative order of $\\{2,3,4\\}$ ($3$ first, then $2,4$ either way: 2 ways), then insert $1$ before $2$: in $3\\,2\\,4$ there are 2 slots before $2$, in $3\\,4\\,2$ there are 3 — total $2+3=5$.",
+      "shortcut": "Split by the first element; only 1 and 3 have nothing below. 1 first: then 3, then 2 and 4 in either order, 2 ways. 3 first: 1, 2, 4 with 1 before 2, 3 ways. $2 + 3 =$ **5**.\n\n- **Works when:** few elements are free at the start.\n- **Fails when:** you use the tree formula $n!$ divided by sizes. 2 stands right above both 1 and 3, so this is no tree, and $24/(2 \\cdot 3) = 4$ is wrong.",
       "pitfalls": [
         "Counting all $4! = 24$ permutations or forgetting a constraint (e.g. dropping $3<4$ gives 8).",
         "Treating $1$ and $3$ as comparable — they are not, so both can come first."

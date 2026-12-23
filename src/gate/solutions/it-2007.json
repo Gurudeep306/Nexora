@@ -1459,6 +1459,7 @@
           "reason": "Correct: (145, 265) and (0, 153) satisfy digit ≤ digit in every position."
         }
       ],
+      "shortcut": "Write the two numbers one under the other and hunt for one bad digit. (i): 101 over 022 has $1 > 0$ in front. (ii): 022 over 101 has $2 > 1$ at the end. Both are out, and only **D** is left.\n\n- **Works when:** the rule asks for $\\le$ at **every** digit.\n- **Fails when:** you forget the zeros in front. The last two digits of 101 and 22 look fine; only the filled place shows $1 > 0$.",
       "pitfalls": [
         "Comparing the numbers as wholes (101 > 22) instead of digit by digit.",
         "Forgetting that a shorter number is padded with leading zeros, which is why (101, 22) fails at the hundreds place."

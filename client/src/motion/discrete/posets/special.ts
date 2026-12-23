@@ -6,6 +6,9 @@ import { tapped, type NetTap } from '../net/picture.ts'
 import { drawn, few, orderControl, orderOf, start, type Source } from './draw.ts'
 import { above, below, comparable, complements, covers, join, list, longest, maximal, meet, minimal, noLattice, read, twins, widest, type Kind, type Order } from './order.ts'
 
+/** A small number written as a power: 3 becomes ³. */
+const sup = (n: number) => [...String(n)].map((d) => '⁰¹²³⁴⁵⁶⁷⁸⁹'[Number(d)]).join('')
+
 const lattice = (o: Order) => {
   const bad = noLattice(o)
   if (bad) throw new Error(`${list(bad)} have no ${join(o, ...bad) === undefined ? 'join' : 'meet'}, so this is not a lattice.`)
@@ -92,7 +95,7 @@ export const special: Views = {
       const twice = primes.find((p) => N % (p * p) === 0)
       n.step(`${ds.length} divisors`, 'The join is the lcm, the meet is the gcd. This lattice is always distributive, so only complements are in question.')
       n.mark(primes.map(String), 'on')
-      n.step(`${primes.length} ${primes.length === 1 ? 'element' : 'elements'} right above 1: ${list(primes.map(String))}`, `These are the primes. A Boolean algebra with ${primes.length} of them has 2^${primes.length} = ${2 ** primes.length} elements${2 ** primes.length === ds.length ? ', and so many there are.' : `, but here are ${ds.length}.`}`)
+      n.step(`${primes.length} ${primes.length === 1 ? 'element' : 'elements'} right above 1: ${list(primes.map(String))}`, `These are the primes. A Boolean algebra with ${primes.length} of them has 2${sup(primes.length)} = ${2 ** primes.length} elements${2 ** primes.length === ds.length ? ', and so many there are.' : `, but here are ${ds.length}.`}`)
       n.calm(true)
       if (twice) {
         const [d, e] = [`${twice}`, `${N / twice}`]
@@ -122,7 +125,7 @@ export const special: Views = {
       const n = new Net(start('cube', 'Special lattices', 'One lattice, three names'), levels(codes, cov), cov)
       const name = (f: (c: string) => string) => codes.forEach((c) => n.label(c, f(c)))
       name((c) => [...c].map((b, i) => (b === '1' ? 'abc'[i] : '')).join('') || '∅')
-      n.step(`Subsets of {${'abc'.slice(0, k).split('').join(', ')}}, by ⊆`, `${2 ** k} sets. An edge adds one member, so ${k} ${k === 1 ? 'edge leads' : 'edges lead'} up from ∅, and there are ${k} × 2^${k - 1} = ${cov.length} edges.`)
+      n.step(`Subsets of {${'abc'.slice(0, k).split('').join(', ')}}, by ⊆`, `${2 ** k} sets. An edge adds one member, so ${k} ${k === 1 ? 'edge leads' : 'edges lead'} up from ∅, and there are ${k} × 2${sup(k - 1)} = ${cov.length} edges.`)
       name((c) => c)
       n.step('Functions to {0, 1}, by ≤ at every place', 'Write 1 where a member is in the set and 0 where it is not. A smaller set has a 1 in fewer places. No dot moves.')
       const [one, two] = [codes[1], codes[codes.length - 2]]

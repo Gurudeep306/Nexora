@@ -428,6 +428,7 @@
         "value": "Chains of 1, 2, 3 and 4 elements, and the 4-element diamond ($0 < a, b < 1$, $a \\parallel b$)",
         "matchesKey": true
       },
+      "shortcut": "Fix a bottom and a top, then arrange the rest. With 1, 2 or 3 elements only a line is possible. With 4, two are left in between: in a line or side by side. That makes $1 + 1 + 1 + 2 = 5$ drawings.\n\n- **Works when:** there are at most five elements: every arrangement between the ends is a lattice.\n- **Fails when:** there are six. The crossed square has a bottom and a top and is no lattice.",
       "pitfalls": [
         "Including a 'V' or 'Λ' shape — it misses a top or a bottom, so some pair has no join/meet."
       ],

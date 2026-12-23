@@ -1,0 +1,16 @@
+{
+  "kind": "discrete",
+  "view": "posets/hasse",
+  "title": "Three elements, five drawings",
+  "rest": "last",
+  "data": {
+    "kind": "pairs",
+    "tries": [
+      "a b c",
+      "ab c",
+      "ab ac",
+      "ac bc",
+      "ab bc"
+    ]
+  }
+}

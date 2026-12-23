@@ -4184,7 +4184,7 @@
           "reason": "An equivalence relation must be symmetric, which fails."
         }
       ],
-      "shortcut": "Functions $\\{1..n\\}\\to\\{0,1\\}$ = subsets of $\\{1..n\\}$, and $\\preccurlyeq$ = $\\subseteq$. Subset inclusion is the classic lattice and is never symmetric.",
+      "shortcut": "A function to $\\{0, 1\\}$ is a subset: collect the $x$ with value 1. Then $\\preccurlyeq$ is $\\subseteq$, a partial order and a lattice with ∪ and ∩, and not symmetric: **B, C**.\n\n- **Works when:** the functions are compared at **every** $x$.\n- **Fails when:** the rule says “at some $x$”. Then $(1,1) \\preccurlyeq (1,0) \\preccurlyeq (0,0)$ holds, but $(1,1) \\preccurlyeq (0,0)$ does not: not even transitive.",
       "pitfalls": [
         "Confusing antisymmetric with \"not symmetric\" — the relation is antisymmetric, which is exactly why it is a partial order.",
         "Thinking a partial order that is not total cannot be a lattice."

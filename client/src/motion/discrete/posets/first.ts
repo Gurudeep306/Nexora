@@ -107,7 +107,7 @@ export const first: Views = {
       for (const c of big) {
         n.groups = [...n.groups, { id: c.join(''), nodes: c }]
         n.calm(true).mark(c, 'now')
-        n.step(`${list(c)} reach each other`, `They are in one class of E. Whatever is above one of them is above all of them, so the choice of a member does not matter.`)
+        n.step(`${list(c)} reach each other`, `They go into one class. Whatever is above one of them is above all of them, so the choice of a member does not matter.`)
       }
       if (!big.length) n.step('No two elements reach each other', 'Every class has one member only.')
       const name = (c: string[]) => c.join('')

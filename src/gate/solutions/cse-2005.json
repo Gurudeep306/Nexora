@@ -518,6 +518,7 @@
           "reason": "A Boolean algebra must be distributive (and have unique complements); this poset is neither."
         }
       ],
+      "shortcut": "Compare two partners of $b$. With $c$: join $a$, meet $e$. With $d$: the same two. So the lattice is not distributive: **B**.\n\n- **Works when:** two partners agree in the join **and** in the meet.\n- **Fails when:** only two elements stand between top and bottom. That square is distributive, and a Boolean algebra too.",
       "pitfalls": [
         "Remember the two forbidden sublattices: $M_3$ (this diamond) and $N_5$ (pentagon) — a lattice is distributive iff it contains neither."
       ],

@@ -3179,6 +3179,7 @@
         "value": "A diamond: $\\emptyset$ at the bottom, $\\{a\\}$ and $\\{b\\}$ in the middle, $\\{a,b\\}$ at the top, with edges $\\emptyset$–$\\{a\\}$, $\\emptyset$–$\\{b\\}$, $\\{a\\}$–$\\{a,b\\}$, $\\{b\\}$–$\\{a,b\\}$",
         "matchesKey": true
       },
+      "shortcut": "Know the size before you draw: all subsets of $n$ elements give $2^n$ points and $n \\cdot 2^{n-1}$ edges. For $n = 2$: 4 points and 4 edges, so a square standing on ∅. An extra edge from ∅ to $\\{a, b\\}$ is a mistake.\n\n- **Works when:** **all** subsets are there.\n- **Fails when:** some are left out. Without $\\{a\\}$ the other three form a line with 2 edges.",
       "pitfalls": [
         "Drawing the edge $\\emptyset$–$\\{a,b\\}$ (implied by transitivity) or self-loops."
       ],

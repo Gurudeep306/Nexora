@@ -250,7 +250,7 @@
    },
    {
     "l": "D",
-    "t": "An element can be minimal and maximal at once."
+    "t": "Some element is both minimal and maximal."
    }
   ],
   "answer": [
@@ -261,7 +261,7 @@
    "A: start anywhere and go down. In a finite poset this ends, at a minimal element.",
    "B: $\\{2, 3\\}$ under “divides” has no least element.",
    "C: go up from any element x. The walk ends at a maximal element, and there is only one. So x is below it.",
-   "D: this happens in some posets, such as $\\{2, 3\\}$, but not in a chain of two."
+   "D: it happens in $\\{2, 3\\}$ under “divides”, but not in a chain of two."
   ],
   "concept": "In a finite poset every walk up or down ends at an extreme element.",
   "common_wrong": [
