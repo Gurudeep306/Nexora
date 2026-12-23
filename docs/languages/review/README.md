@@ -23,9 +23,9 @@ What comes next, in this order:
 
 ## Where it stands (2026-12-23)
 
-**Twelve stops have twelve yeses: Loops, the six of Start and Values** once PR 771 is in the launch branch, **and memory, records, debugging, errors and files** once PR 774 is. Twenty-five stops have been read. The shared faults
+**Fifteen stops have twelve yeses: Loops, the six of Start and Values, conditions, if and patterns** once PR 787 is in the launch branch, **and memory, records, debugging, errors and files** once PR 774 is. All twenty-nine stops of the shared path have been read. The shared faults
 E1 to E10 and E12 ([01.md](01.md)) are fixed in the format, so line 11 is now each stop's own: some pictures still have words that are too small, and `first-screen.cjs`
-measures them. Stops marked * were read before that fix, and their line 11 is judged at the next look. Numbers in the tables are the lines of the quality bar, PLAN §9.
+measures them.  Numbers in the tables are the lines of the quality bar, PLAN §9.
 
 | Stop | Yes | Not yet | Not judged |
 |---|---|---|---|
@@ -36,9 +36,9 @@ measures them. Stops marked * were read before that fix, and their line 11 is ju
 | `pl-bits` (third look) | 1 to 12 | | |
 | `pl-text` (third look) | 1 to 12 | | |
 | `pl-input-output` (third look) | 1 to 12 | | |
-| `pl-conditions` (third look) * | 1 to 10, 12 | 11 | |
-| `pl-if` (third look) * | 1 to 10, 12 | 11 | |
-| `pl-patterns` (third look) * | 1 to 10, 12 | 11 | |
+| `pl-conditions` (fourth look) | 1 to 12 | | |
+| `pl-if` (fourth look) | 1 to 12 | | |
+| `pl-patterns` (fourth look) | 1 to 12 | | |
 | `pl-functions` | 1, 3 to 5, 8, 9, 12 | 2, 6, 7, 10, 11 | |
 | `pl-scope` | 1, 4, 5, 7 to 9, 12 | 2, 3, 6, 10, 11 | |
 | `pl-passing` | 1 to 5, 8, 9, 12 | 6, 7, 10, 11 | |
