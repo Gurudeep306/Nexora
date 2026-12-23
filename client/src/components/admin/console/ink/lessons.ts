@@ -1,6 +1,7 @@
 import type { Page, Topic } from '@/learn/types'
 import type { LangPack } from '@/learn/content/languages/pack'
 import type { AnswerKind } from '@/learn/answers'
+import { PRACTICE_ANCHOR, PRACTICE_PAGE, type PracticeSet } from '../../../../learn/content/languages/practice/shape.ts'
 import { allBlocks } from '../../../../learn/content/languages/keep/keep.ts'
 
 /*
@@ -57,6 +58,13 @@ export const pageKeyOf = (p: Pick<PageHealth, 'topic' | 'page' | 'lang'>) => `${
 export const KIND_WORD: Record<AnswerKind, string> = { page: 'The page', ask: 'Animation', lab: 'Prediction', break: 'Find the mistake', arrange: 'Arrange', make: 'Program', q: 'Question' }
 
 const T_OF: Partial<Record<AnswerKind, string>> = { lab: 'lab', break: 'breakit', arrange: 'arrange', make: 'make' }
+
+/** A stop with its practice set as one more page, so its programs are named and counted like the lesson's. */
+export const withPractice = (topic: Topic, set: PracticeSet | null): Topic =>
+  set ? { ...topic, pages: [...topic.pages, { id: PRACTICE_PAGE, title: 'Practice set', summary: '', blocks: set.problems.map((p) => ({ t: 'make' as const, ...p })) }] } : topic
+/** Where staff can look at it: the set is on the stop's last page. */
+export const pageHref = (topic: Topic | null, p: Pick<PageHealth, 'topic' | 'page'>) =>
+  `/learn/languages/${p.topic}/${p.page === PRACTICE_PAGE ? `${topic?.pages.findLast((x) => x.id !== PRACTICE_PAGE)?.id ?? ''}#${PRACTICE_ANCHOR}` : p.page}`
 
 /** The block an answer belongs to. */
 function blockOf(page: Page | undefined, kind: AnswerKind, item: string) {
