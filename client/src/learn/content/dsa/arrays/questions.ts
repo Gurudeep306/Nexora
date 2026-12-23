@@ -257,7 +257,7 @@ const concept: Question[] = [
 
   // ── Prefix sums
   {
-    id: 'arr-q-prefix-formula', topic: T, page: 'prefix-sums', kind: 'mcq', difficulty: 'easy',
+    id: 'arr-q-prefix-formula', topic: T, page: 'cheatsheet', kind: 'mcq', difficulty: 'easy',
     title: 'The range-sum formula',
     prompt: 'With P[0] = 0 and P[i + 1] = P[i] + a[i], the sum of a[l..r] (inclusive) is…',
     options: ['P[r] − P[l]', 'P[r + 1] − P[l]', 'P[r] − P[l − 1]', 'P[r + 1] − P[l + 1]'],
@@ -265,21 +265,21 @@ const concept: Question[] = [
     explain: 'P[r + 1] is the sum of the first r + 1 elements (indexes 0…r); subtracting P[l] removes indexes 0…l − 1.',
   },
   {
-    id: 'arr-q-prefix-build', topic: T, page: 'prefix-sums', kind: 'array', difficulty: 'easy',
+    id: 'arr-q-prefix-build', topic: T, page: 'cheatsheet', kind: 'array', difficulty: 'easy',
     title: 'Build the prefix array',
     prompt: 'Write the prefix array P (with P[0] = 0) for `a = [2, 5, 1, 4]`.',
     answer: [0, 2, 7, 8, 12],
     explain: '0, 0+2, 2+5, 7+1, 8+4.',
   },
   {
-    id: 'arr-q-prefix-query', topic: T, page: 'prefix-sums', kind: 'numeric', difficulty: 'easy',
+    id: 'arr-q-prefix-query', topic: T, page: 'cheatsheet', kind: 'numeric', difficulty: 'easy',
     title: 'Answer a query',
     prompt: 'P = `[0, 3, 4, 8, 9, 14, 23]`. What is the sum of a[2..4]?',
     answer: 10,
     explain: 'P[5] − P[2] = 14 − 4 = 10.',
   },
   {
-    id: 'arr-q-prefix-queries-cost', topic: T, page: 'prefix-sums', kind: 'mcq', difficulty: 'medium',
+    id: 'arr-q-prefix-queries-cost', topic: T, page: 'cheatsheet', kind: 'mcq', difficulty: 'medium',
     title: 'Total cost',
     prompt: 'n = 10⁵ values and q = 10⁵ range-sum queries. Total work with prefix sums?',
     options: ['O(n·q) ≈ 10¹⁰', 'O(n + q) ≈ 2 × 10⁵', 'O(q log n)', 'O(n²)'],
@@ -287,7 +287,7 @@ const concept: Question[] = [
     explain: 'O(n) to build plus O(1) per query.',
   },
   {
-    id: 'arr-q-diff', topic: T, page: 'prefix-sums', kind: 'array', difficulty: 'medium',
+    id: 'arr-q-diff', topic: T, page: 'cheatsheet', kind: 'array', difficulty: 'medium',
     title: 'Difference array in action',
     prompt: 'An array of 6 zeros receives two updates: add 3 to indexes 1…3, then add 2 to indexes 2…5. What is the final array?',
     answer: [0, 3, 5, 5, 2, 2],
@@ -296,7 +296,7 @@ const concept: Question[] = [
 
   // ── Two pointers
   {
-    id: 'arr-q-2p-why', topic: T, page: 'two-pointers', kind: 'mcq', difficulty: 'medium',
+    id: 'arr-q-2p-why', topic: T, page: 'cheatsheet', kind: 'mcq', difficulty: 'medium',
     title: 'Why lo++ is safe',
     prompt: 'In pair-sum on a sorted array, a[lo] + a[hi] < T. Why may we discard a[lo]?',
     options: [
@@ -309,28 +309,28 @@ const concept: Question[] = [
     explain: 'Every other remaining partner is ≤ a[hi], so every pair using a[lo] sums to less than T.',
   },
   {
-    id: 'arr-q-2p-trace', topic: T, page: 'two-pointers', kind: 'text', difficulty: 'medium',
+    id: 'arr-q-2p-trace', topic: T, page: 'cheatsheet', kind: 'text', difficulty: 'medium',
     title: 'Which pair is found?',
     prompt: 'Run pair-sum on `[1, 2, 4, 7, 11, 15]` with T = 15. Which **indices** (lo hi) are reported? Answer like `1 4`.',
     accept: ['2 4', '2,4', '2, 4'],
     explain: '1+15=16>15 → hi=4; 1+11=12<15 → lo=1; 2+11=13<15 → lo=2; 4+11=15 ✓ → indices 2 and 4.',
   },
   {
-    id: 'arr-q-dedupe-result', topic: T, page: 'two-pointers', kind: 'numeric', difficulty: 'easy',
+    id: 'arr-q-dedupe-result', topic: T, page: 'index-as-hash', kind: 'numeric', difficulty: 'easy',
     title: 'How many unique?',
     prompt: 'What length does in-place dedupe return for `[0, 0, 1, 1, 1, 2, 2, 3, 3, 4]`?',
     answer: 5,
     explain: 'Unique values 0, 1, 2, 3, 4.',
   },
   {
-    id: 'arr-q-2p-order', topic: T, page: 'two-pointers', kind: 'array', difficulty: 'easy',
+    id: 'arr-q-2p-order', topic: T, page: 'index-as-hash', kind: 'array', difficulty: 'easy',
     title: 'Move the zeroes',
     prompt: 'Apply the stable move-zeroes algorithm to `[0, 1, 0, 3, 12]`.',
     answer: [1, 3, 12, 0, 0],
     explain: 'Non-zeros keep their order (1, 3, 12); zeroes go to the end.',
   },
   {
-    id: 'arr-q-2p-sorted-needed', topic: T, page: 'two-pointers', kind: 'mcq', difficulty: 'medium',
+    id: 'arr-q-2p-sorted-needed', topic: T, page: 'cheatsheet', kind: 'mcq', difficulty: 'medium',
     title: 'Unsorted input',
     prompt: 'The array is **not** sorted and you need a pair with sum T in O(n) time. What do you use?',
     options: ['Opposite-end two pointers as is', 'A hash set of values seen so far', 'Kadane’s algorithm', 'A sliding window'],
@@ -340,7 +340,7 @@ const concept: Question[] = [
 
   // ── Sliding window
   {
-    id: 'arr-q-window-update', topic: T, page: 'sliding-window', kind: 'mcq', difficulty: 'easy',
+    id: 'arr-q-window-update', topic: T, page: 'cheatsheet', kind: 'mcq', difficulty: 'easy',
     title: 'Sliding the sum',
     prompt: 'The window a[i−k..i−1] has sum s. After sliding one step right, the new sum is…',
     options: ['s + a[i]', 's + a[i] − a[i − k]', 's − a[i] + a[i − k]', 's + a[i] − a[i − 1]'],
@@ -348,14 +348,14 @@ const concept: Question[] = [
     explain: 'a[i] enters and a[i − k] leaves.',
   },
   {
-    id: 'arr-q-window-trace', topic: T, page: 'sliding-window', kind: 'numeric', difficulty: 'easy',
+    id: 'arr-q-window-trace', topic: T, page: 'cheatsheet', kind: 'numeric', difficulty: 'easy',
     title: 'Best window of 3',
     prompt: 'Maximum sum of 3 consecutive elements in `[4, 2, 1, 7, 8, 1, 2, 8, 1, 0]`?',
     answer: 16,
     explain: 'Windows: 7, 10, 16, 16, 11, 11, 11, 9 → maximum 16 (1+7+8 or 7+8+1).',
   },
   {
-    id: 'arr-q-window-on', topic: T, page: 'sliding-window', kind: 'mcq', difficulty: 'medium',
+    id: 'arr-q-window-on', topic: T, page: 'cheatsheet', kind: 'mcq', difficulty: 'medium',
     title: 'Why O(n)?',
     prompt: 'The variable window has a `while` loop inside a `for` loop. Why is it still O(n)?',
     options: [
@@ -368,7 +368,7 @@ const concept: Question[] = [
     explain: 'Count pointer moves rather than loop nesting: each index enters once and leaves once.',
   },
   {
-    id: 'arr-q-window-negative', topic: T, page: 'sliding-window', kind: 'mcq', difficulty: 'hard',
+    id: 'arr-q-window-negative', topic: T, page: 'cheatsheet', kind: 'mcq', difficulty: 'hard',
     title: 'Negative numbers',
     prompt: 'Why can the shrink-from-the-left window fail for "shortest subarray with sum ≥ S" when the array has negative numbers?',
     options: [
@@ -381,7 +381,7 @@ const concept: Question[] = [
     explain: 'With negatives, dropping a negative element from the left increases the sum, breaking the reasoning that lets the window only move forward.',
   },
   {
-    id: 'arr-q-window-count', topic: T, page: 'sliding-window', kind: 'numeric', difficulty: 'easy',
+    id: 'arr-q-window-count', topic: T, page: 'cheatsheet', kind: 'numeric', difficulty: 'easy',
     title: 'How many windows?',
     prompt: 'How many windows of size k = 4 are there in an array of n = 10 elements?',
     answer: 7,
@@ -480,7 +480,7 @@ return best`,
     explain: 'From the right: 2 (max −∞) → leader; 5 > 2 → leader; 6 > 5 → leader; 10 > 6 → leader; 4 < 10; 10 is **not** > 10; 7 < 10. Left to right: 10, 6, 5, 2 — the second 10.',
   },
   {
-    id: 'arr-q-majority-trace', topic: T, page: 'traversal', kind: 'numeric', difficulty: 'medium',
+    id: 'arr-q-majority-trace', topic: T, page: 'majority-vote', kind: 'numeric', difficulty: 'medium',
     title: 'Trace the vote',
     prompt: 'Run Boyer–Moore voting on `[3, 3, 4, 2, 4, 4, 2, 4, 4]`. What is `count` at the end of the pass?',
     answer: 3,
@@ -488,7 +488,7 @@ return best`,
     explain: '3(c=1) 3(2) 4(1) 2(0) 4 adopted (1) 4(2) 2(1) 4(2) 4(3). Candidate 4, count 3. The count is not the number of 4s (there are 5) — it is the votes left after cancelling.',
   },
   {
-    id: 'arr-q-majority-verify', topic: T, page: 'traversal', kind: 'mcq', difficulty: 'medium',
+    id: 'arr-q-majority-verify', topic: T, page: 'majority-vote', kind: 'mcq', difficulty: 'medium',
     title: 'Why the second pass?',
     prompt: 'After the voting pass on `[1, 2, 3]`, the candidate is…',
     options: ['1', '2', '3, even though it is not a majority', 'None — the pass detects that there is no majority'],
@@ -530,7 +530,7 @@ while lo [[0]] hi:
     explain: 'Swap while `lo < hi`, moving both pointers inward. With `<=` the middle element would be swapped with itself (harmless); `!=` breaks for even lengths when the pointers cross — so `<` is the safe choice.',
   },
   {
-    id: 'arr-q-diff-trace', topic: T, page: 'prefix-sums', kind: 'array', difficulty: 'medium',
+    id: 'arr-q-diff-trace', topic: T, page: 'cheatsheet', kind: 'array', difficulty: 'medium',
     title: 'Build the difference array',
     prompt: 'n = 5 and D starts as six zeros. Apply "add 3 to [0, 2]" and then "add 2 to [1, 4]". What is D (all 6 entries)?',
     answer: [3, 2, 0, -3, 0, -2],
@@ -538,7 +538,7 @@ while lo [[0]] hi:
     explain: 'First update: D[0] += 3, D[3] −= 3. Second: D[1] += 2, D[5] −= 2. So D = [3, 2, 0, −3, 0, −2]; its running sum [3, 5, 5, 2, 2] is what each index received.',
   },
   {
-    id: 'arr-q-fill-prefix', topic: T, page: 'prefix-sums', kind: 'fill', difficulty: 'medium',
+    id: 'arr-q-fill-prefix', topic: T, page: 'cheatsheet', kind: 'fill', difficulty: 'medium',
     title: 'Complete the prefix sums',
     prompt: 'Fill in the build step and the O(1) range query.',
     code: `
@@ -551,14 +551,14 @@ long long s = [[1]];`,
     explain: 'Each prefix extends the previous one by one element. The range l…r is "first r + 1 elements" minus "first l elements": `P[r + 1] − P[l]`.',
   },
   {
-    id: 'arr-q-dutch-trace', topic: T, page: 'two-pointers', kind: 'array', difficulty: 'medium',
+    id: 'arr-q-dutch-trace', topic: T, page: 'cheatsheet', kind: 'array', difficulty: 'medium',
     title: 'One step of the flag',
     prompt: 'Run **one** iteration of the Dutch national flag loop on `[2, 0, 1, 2, 0]` (lo = mid = 0, hi = 4). What does the array look like?',
     answer: [0, 0, 1, 2, 2],
     explain: 'a[mid] = 2, so it is swapped with a[hi]: positions 0 and 4 trade places → [0, 0, 1, 2, 2], and hi becomes 3. mid stays at 0 because the 0 that arrived still has to be looked at.',
   },
   {
-    id: 'arr-q-dutch-mid', topic: T, page: 'two-pointers', kind: 'mcq', difficulty: 'medium',
+    id: 'arr-q-dutch-mid', topic: T, page: 'cheatsheet', kind: 'mcq', difficulty: 'medium',
     title: 'Why mid stays put',
     prompt: 'In the Dutch flag algorithm, after swapping a 2 with `a[hi]`, why is `mid` **not** incremented?',
     options: [
@@ -571,7 +571,7 @@ long long s = [[1]];`,
     explain: 'Everything in (hi, n) is 2 and everything below mid is 0 or 1 — but a[hi] itself was in the unknown zone. After the swap it sits at mid, still unknown, so the next iteration must inspect it. After swapping with lo, by contrast, the value that comes back is a known 1 (or the same 0), so mid can advance.',
   },
   {
-    id: 'arr-q-merge-cmp', topic: T, page: 'two-pointers', kind: 'numeric', difficulty: 'medium',
+    id: 'arr-q-merge-cmp', topic: T, page: 'cheatsheet', kind: 'numeric', difficulty: 'medium',
     title: 'Comparisons in a merge',
     prompt: 'How many comparisons `A[i] <= B[j]` does the merge make on A = `[1, 2, 3]` and B = `[4, 5, 6]`?',
     answer: 3,
@@ -579,7 +579,7 @@ long long s = [[1]];`,
     explain: '1≤4, 2≤4, 3≤4 — then A is used up and B is copied without comparing. The worst case is n + m − 1 comparisons (for interleaved values), the best is min(n, m).',
   },
   {
-    id: 'arr-q-fill-merge', topic: T, page: 'two-pointers', kind: 'fill', difficulty: 'medium',
+    id: 'arr-q-fill-merge', topic: T, page: 'cheatsheet', kind: 'fill', difficulty: 'medium',
     title: 'Complete the merge',
     prompt: 'Complete the merge of sorted A (size n) and B (size m) into C.',
     code: `
@@ -594,7 +594,7 @@ while (j < m) C[k++] = B[j++];`,
     explain: 'Take the smaller front, advancing that pointer. `<=` takes from A on ties, which keeps the merge **stable** (equal values keep their original order) — that is why merge sort uses it. `<` still merges correctly, but is not stable.',
   },
   {
-    id: 'arr-q-match-technique', topic: T, page: 'sliding-window', kind: 'match', difficulty: 'medium',
+    id: 'arr-q-match-technique', topic: T, page: 'cheatsheet', kind: 'match', difficulty: 'medium',
     title: 'Pick the technique',
     prompt: 'Match each problem with the technique that solves it in linear time (or O(1) per query).',
     left: [

@@ -176,7 +176,7 @@ const load = (f) => import(pathToFileURL(f).href);
 test('everything a lesson asks can be saved, found again and named for staff, in every language', async () => {
   const { findKept, allBlocks } = await load(path.join(COURSE, 'keep/keep.ts'));
   const { titleOf, placeOf } = await load(path.join(CLIENT, 'components/admin/console/ink/lessons.ts'));
-  const KIND = { lab: 'lab', breakit: 'break', arrange: 'arrange', make: 'make' };
+  const KIND = { lab: 'lab', breakit: 'break', arrange: 'arrange', make: 'make', move: 'move' };
   let seen = 0;
   for (const id of fs.readdirSync(COURSE).filter((d) => d.startsWith('pl-') && fs.existsSync(path.join(COURSE, d, 'in')))) {
     const topic = (await load(path.join(COURSE, id, 'index.ts'))).default;

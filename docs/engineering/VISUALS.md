@@ -130,7 +130,8 @@ fixed in `views/grammar.ts`, and a test fails if a view uses another.
 5. **Smoothness:** on the mid-range phone profile, no frame takes longer than
    32 ms during a transition (measured with the browser's performance
    timeline in the lesson run: the longest main-thread task of each step
-   change, five runs in fresh tabs, judged by the median; frames that only
+   change, five runs in fresh tabs, judged by the median, and five more
+   for a scene with a step over the limit; frames that only
    wait on drawing are not counted, since CI has no graphics chip; `RISKS.md`
    R51).
 6. **The view gallery:** a staff page in the lesson studio shows every view

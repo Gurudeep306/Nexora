@@ -432,7 +432,7 @@ def _q4_gen_mul(big=False):
     return f"{_q4_rand_num(la, random)}\n{_q4_rand_num(lb, random)}\n"
 
 
-add('math-c-big-multiply', 'Multiply huge numbers', 'math', 'number-patterns', 1000, ['math', 'big integers', 'strings'],
+add('math-c-big-multiply', 'Multiply huge numbers', 'math', 'divisibility', 1000, ['math', 'big integers', 'strings'],
     '<p>Given two non-negative integers a and b as decimal strings, print a · b.</p>'
     '<p>Each number can have 2000 digits — far beyond 64 bits. Do what you learned at school: multiply digit by digit into an array of column sums, then propagate carries once at the end. Strip leading zeros from the result (but print <code>0</code> for zero).</p>',
     '<p>Two lines: a and b (each 1 to 2000 digits, no leading zeros unless the number is exactly <code>0</code>).</p>',
@@ -500,7 +500,7 @@ def _q4_gen_base(L=None):
     return f"{a} {b}\n{_q4_rand_base_str(a, L, random)}\n"
 
 
-add('math-c-base-convert', 'Convert between bases', 'math', 'number-patterns', 1200, ['math', 'big integers', 'number bases'],
+add('math-c-base-convert', 'Convert between bases', 'math', 'divisibility', 1200, ['math', 'big integers', 'number bases'],
     '<p>A number t is written in base a. Print it in base b.</p>'
     '<p>Digits are <code>0</code>–<code>9</code> followed by uppercase <code>A</code>–<code>Z</code> (A = 10, …, Z = 35). t has up to 1000 digits, so it does not fit in any built-in integer type. Keep the number as an array of digits and do long division by b repeatedly — each remainder is the next digit of the answer, from least significant to most.</p>',
     '<p>First line a b (2 ≤ a, b ≤ 36). Second line t: 1 to 1000 base-a digits, no leading zeros unless t is <code>0</code>.</p>',
@@ -572,7 +572,7 @@ def _q4_gen_pp(t=None):
     return _q4_qlines([min(q, 10**18) for q in qs])
 
 
-add('math-c-perfect-power', 'Largest perfect power', 'math', 'number-patterns', 1700, ['math', 'binary search', 'number theory', 'precision'],
+add('math-c-perfect-power', 'Largest perfect power', 'math', 'divisibility', 1700, ['math', 'binary search', 'number theory', 'precision'],
     '<p>For each n, write it as n = a<sup>k</sup> with integers a ≥ 2 and k ≥ 1, choosing the <b>largest possible k</b>. Print a and k. (Every n ≥ 2 has the trivial form n<sup>1</sup>.)</p>'
     '<p>Only k ≤ 59 can work since 2<sup>60</sup> &gt; 10<sup>18</sup>. For each k you need the exact integer k-th root ⌊n<sup>1/k</sup>⌋. Floating-point <code>pow(n, 1.0/k)</code> is only an estimate — near 10<sup>18</sup>, doubles cannot even represent n exactly — so correct the estimate with exact integer arithmetic, and check r<sup>k</sup> without overflowing.</p>',
     '<p>First line T (1 ≤ T ≤ 1000). Next T lines: n (2 ≤ n ≤ 10<sup>18</sup>).</p>',
@@ -602,7 +602,7 @@ def _q4_brute_sigma(s):
 
 _q4_check(_q4_sol_sigma, _q4_brute_sigma, lambda: f"{_q4_vr.randint(1, 400)}\n", rounds=60)
 
-add('math-c-divisor-sum-prefix', 'Sum of divisor sums', 'math', 'number-patterns', 1800, ['math', 'divisors', 'sqrt decomposition', 'modular'],
+add('math-c-divisor-sum-prefix', 'Sum of divisor sums', 'math', 'divisibility', 1800, ['math', 'divisors', 'sqrt decomposition', 'modular'],
     '<p>Let σ(i) be the sum of all positive divisors of i (σ(6) = 1 + 2 + 3 + 6 = 12). Print σ(1) + σ(2) + … + σ(n) modulo 10<sup>9</sup> + 7.</p>'
     '<p>n goes up to 10<sup>11</sup>, so even an O(n) loop is too slow. Swap the order of summation: each d is a divisor of exactly ⌊n/d⌋ numbers up to n, so the sum is Σ<sub>d</sub> d·⌊n/d⌋. The quotient ⌊n/d⌋ takes only O(√n) distinct values; handle each run of equal quotients with an arithmetic-series formula.</p>',
     '<p>One integer n (1 ≤ n ≤ 10<sup>11</sup>).</p>',

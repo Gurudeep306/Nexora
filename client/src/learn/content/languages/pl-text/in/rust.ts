@@ -15,7 +15,7 @@ let s = "aéन🙂";   // @start,char
 println!("{}", s.len());   // @count
 `,
     'pl-text-escape': prog`
-let s = "a\t\"b";   // @start,plain,pair
+let s = "a\t\"";   // @start,plain,pair
 println!("{}", s);   // @print
 `,
     'pl-text-join': prog`
