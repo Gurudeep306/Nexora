@@ -1,0 +1,12 @@
+{
+  "kind": "compiler",
+  "view": "pipeline/fault",
+  "title": "Good shape, bad meaning",
+  "data": {
+    "tries": [
+      "int a; a = b + 1;",
+      "int a; int a;",
+      "int a; a();"
+    ]
+  }
+}

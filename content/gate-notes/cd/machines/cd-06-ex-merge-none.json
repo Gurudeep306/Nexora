@@ -1,0 +1,17 @@
+{
+  "kind": "compiler",
+  "view": "lr/merge",
+  "title": "No twins",
+  "data": {
+    "grammars": [
+      {
+        "name": "Three endings",
+        "rules": [
+          "S → aAd | aBe | bAe",
+          "A → c",
+          "B → c"
+        ]
+      }
+    ]
+  }
+}

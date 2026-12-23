@@ -1,0 +1,13 @@
+{
+ "kind": "compiler",
+ "view": "code/translate",
+ "title": "One plus, one temporary, one copy",
+ "hint": "The = writes a line of its own.",
+ "rest": "last",
+ "data": {
+  "tries": [
+   "X = Y + Z",
+   "X = Y"
+  ]
+ }
+}

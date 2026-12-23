@@ -1,0 +1,22 @@
+{
+  "kind": "compiler",
+  "view": "repair/two-trees",
+  "title": "The bracket is an operand",
+  "hint": "Each node is one rule, written by the tokens it adds. Its children are its variables.",
+  "data": {
+    "grammars": [
+      {
+        "name": "Grammar",
+        "rules": [
+          "E → E + T | T",
+          "T → T * F | F",
+          "F → ( E ) | id"
+        ]
+      }
+    ],
+    "tries": [
+      "( id + id ) * id",
+      "id + id * id"
+    ]
+  }
+}

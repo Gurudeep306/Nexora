@@ -1,0 +1,23 @@
+{
+  "kind": "compiler",
+  "view": "lr/count",
+  "title": "Twins slide together",
+  "hint": "Each row is one CLR(1) state, shown by the items it starts from.",
+  "data": {
+    "grammars": [
+      {
+        "name": "Two blocks",
+        "rules": [
+          "S → CC",
+          "C → cC | d"
+        ]
+      },
+      {
+        "name": "Matched pairs",
+        "rules": [
+          "S → aSb | ε"
+        ]
+      }
+    ]
+  }
+}

@@ -1,0 +1,19 @@
+{
+ "kind": "compiler",
+ "view": "blocks/graph",
+ "title": "Two ways out of the program",
+ "data": {
+  "ends": true,
+  "tries": [
+   {
+    "name": "Two returns",
+    "lines": [
+     "if x < 0 goto 3",
+     "return x",
+     "y = 0 - x",
+     "return y"
+    ]
+   }
+  ]
+ }
+}

@@ -1,0 +1,15 @@
+{
+  "kind": "compiler",
+  "view": "registers/race",
+  "title": "E1 first against E2 first",
+  "hint": "The machine has one register and OP R, m: the first operand must be in the register.",
+  "data": {
+    "tries": [
+      "(a + b) - (c + d)",
+      "a / (b + c)"
+    ],
+    "machines": [
+      "right"
+    ]
+  }
+}

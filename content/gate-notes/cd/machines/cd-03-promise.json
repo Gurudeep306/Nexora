@@ -1,0 +1,36 @@
+{
+  "kind": "compiler",
+  "view": "repair/promise",
+  "title": "What does a repair promise?",
+  "hint": "Choose a repair and a grammar, or write your own.",
+  "data": {
+    "grammars": [
+      {
+        "name": "E → E + E",
+        "rules": [
+          "E → E + E | id"
+        ]
+      },
+      {
+        "name": "List",
+        "rules": [
+          "L → L , id | id"
+        ]
+      },
+      {
+        "name": "With ε",
+        "rules": [
+          "S → a S b | ε"
+        ]
+      },
+      {
+        "name": "Unit",
+        "rules": [
+          "S → A | b",
+          "A → a A | c"
+        ]
+      }
+    ],
+    "how": "recursion"
+  }
+}

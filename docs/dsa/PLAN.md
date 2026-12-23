@@ -235,8 +235,8 @@ lessons keep their old page id where the lesson still exists.
 | 23 | Heaps | done: 11 lessons, 18 animations, 80 checks, 40 judged problems (5 languages each) |
 | 24 | Tries | done: 7 lessons, 12 animations, 57 checks, 25 judged problems (5 languages each) |
 | 25 | Range queries | done: 8 lessons, 16 animations, 73 checks, 30 judged problems (5 languages each) |
-| 26 | Graphs, BFS and DFS | planned |
-| 27 | Topological sort | planned |
+| 26 | Graphs, BFS and DFS | built: 11 lessons, 22 animations, 83 quiz questions, 51 judged problems |
+| 27 | Topological sort | built: 7 lessons, 13 animations, 58 quiz questions, 25 judged problems |
 | 28 | Shortest paths | planned |
 | 29 | Union-find and MST | planned |
 | 30 | Advanced graphs | planned |

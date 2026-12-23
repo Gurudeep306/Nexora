@@ -1,0 +1,21 @@
+{
+  "kind": "compiler",
+  "view": "repair/two-trees",
+  "title": "Both trees of ab",
+  "hint": "Each node is one rule, written by the tokens it adds. Its children are its variables.",
+  "data": {
+    "grammars": [
+      {
+        "name": "Grammar",
+        "rules": [
+          "S → a S | S b | ε"
+        ]
+      }
+    ],
+    "tries": [
+      "a b",
+      "a",
+      "a a b"
+    ]
+  }
+}

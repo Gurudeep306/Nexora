@@ -1,0 +1,19 @@
+{
+  "kind": "compiler",
+  "view": "repair/from-tree",
+  "title": "What this tree cannot say",
+  "data": {
+    "tables": [
+      {
+        "name": "Table",
+        "table": [
+          "@ left",
+          "# right"
+        ]
+      }
+    ],
+    "tries": [
+      "a # b @ c # d"
+    ]
+  }
+}

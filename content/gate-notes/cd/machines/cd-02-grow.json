@@ -1,0 +1,14 @@
+{
+  "kind": "compiler",
+  "view": "lexer/grow",
+  "title": "Could this token still grow?",
+  "hint": "A lit character is one the scanner had to look at. Type your own Pascal line.",
+  "data": {
+    "lang": "pascal",
+    "tries": [
+      "begin x := 1 end",
+      "a <> b",
+      "(a<b);"
+    ]
+  }
+}

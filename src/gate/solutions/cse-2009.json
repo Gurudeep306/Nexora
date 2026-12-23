@@ -1016,7 +1016,8 @@
           "reason": "Regular expressions do not drive code generation."
         }
       ],
-      "verification": "Each item has exactly one natural phase; only B has all four."
+      "verification": "Each item has exactly one natural phase; only B has all four.",
+      "shortcut": "Pushdown automata go with syntax analysis, Q–1. That drops C. Register allocation goes with code generation, S–2, and only B has both.\n\n- **Works when:** you begin with the pairs that are true by definition.\n- **Fails when:** optimization is split into two items. Register allocation may then stand under machine dependent optimization."
     },
     "cse-2009-cs-18": {
       "approach": "Trace the recursion bottom-up: each call returns f(n) and leaves the previous value in *f_p — this is a Fibonacci iteration.",
@@ -3699,6 +3700,7 @@
           "reason": "Includes the false statement III."
         }
       ],
+      "shortcut": "One example kills III: any S-attributed definition is L-attributed, and LR parsers evaluate it. That removes C and D. II falls because recursion needs many copies of the locals. So B.\n\n- **Works when:** a statement says “no … can”: one example is enough.\n- **Fails when:** it says “every … can”. For bottom-up parsing and L-attributed definitions that is false too.",
       "pitfalls": [
         "Treating \"L-attributed\" as \"has inherited attributes\" — S-attributed definitions are a subset of L-attributed ones."
       ],
