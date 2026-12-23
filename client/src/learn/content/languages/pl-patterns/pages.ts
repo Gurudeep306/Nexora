@@ -35,6 +35,7 @@ const rowsColumns: Page = {
       slips: [
         { id: 'swapped', out: ['**\n**\n**\n**\n**\n', '***\n***\n***\n', '*\n*\n*\n*\n*\n*\n*\n', '****\n'], say: 'Rows and columns have changed places. Which loop makes the rows?' },
         { id: 'each', out: ['*\n*\n*\n*\n*\n*\n*\n*\n*\n*\n', '*\n*\n*\n*\n*\n*\n*\n*\n*\n', '*\n*\n*\n*\n*\n*\n*\n', '*\n*\n*\n*\n'], say: 'The line ends after every star. Which loop should be over before it ends?' },
+        { id: 'short', out: ['****\n', '**\n**\n', '', '\n\n\n'], say: 'One row and one star too few. Does each loop still run for its last number?' },
       ],
     },
     { t: 'bridge', id: 'nest', rows: [{ id: 'stay', name: 'Stay on the line' }, { id: 'end', name: 'End the line' }] },
@@ -140,6 +141,7 @@ const spaces: Page = {
       slips: [
         { id: 'even', out: ['  **\n ****\n******\n', '**\n', '    **\n   ****\n  ******\n ********\n**********\n'], say: 'One star too many in every row, so the top is not a single star. What does your formula give for row 1?' },
         { id: 'slope', out: [' *\n  ***\n   *****\n', ' *\n', ' *\n  ***\n   *****\n    *******\n     *********\n'], say: 'The stars are right, but the spaces grow from row to row. They have to shrink.' },
+        { id: 'narrow', out: ['  *\n **\n***\n', '*\n', '    *\n   **\n  ***\n ****\n*****\n'], say: 'The rows have 1, 2, 3 stars, so only the left side slopes. How many should row 2 have?' },
       ],
     },
     { t: 'bridge', id: 'repeat', rows: [{ id: 'many', name: 'One star, r times, with no loop' }] },
@@ -190,6 +192,7 @@ const numbers: Page = {
       slips: [
         { id: 'plus', out: ['   2   3   4\n   3   4   5\n   4   5   6\n', '   2\n', '   2   3   4   5   6\n   3   4   5   6   7\n   4   5   6   7   8\n   5   6   7   8   9\n   6   7   8   9  10\n'], say: 'These are sums. In a times table, row 2, column 3 is 6.' },
         { id: 'width', out: ['1 2 3 \n2 4 6 \n3 6 9 \n', '1 \n', '1 2 3 4 5 \n2 4 6 8 10 \n3 6 9 12 15 \n4 8 12 16 20 \n5 10 15 20 25 \n'], say: 'The numbers are right, but they do not all take 4 places.' },
+        { id: 'row', out: ['   1   1   1\n   2   2   2\n   3   3   3\n', '   1\n', '   1   1   1   1   1\n   2   2   2   2   2\n   3   3   3   3   3\n   4   4   4   4   4\n   5   5   5   5   5\n'], say: 'Each row repeats its own number. Row 2, column 3 should be 6. Where does the column come in?' },
       ],
     },
     { t: 'bridge', id: 'width', rows: [{ id: 'four', name: 'At least 4 places' }] },

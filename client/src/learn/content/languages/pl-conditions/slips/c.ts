@@ -132,6 +132,18 @@ int main(void) {
     return 0;
 }
 `,
+    minus: prog`
+#include <stdbool.h>
+#include <stdio.h>
+
+int main(void) {
+    int left;
+    if (scanf("%d", &left) != 1) return 1;
+    bool some = left != 0;
+    puts(some ? "yes" : "no");
+    return 0;
+}
+`,
   },
 }
 export default slips

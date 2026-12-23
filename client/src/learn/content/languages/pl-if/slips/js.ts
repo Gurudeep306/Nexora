@@ -20,6 +20,13 @@ if (marks >= 40) {
   console.log(${BT}needs ${'$'}{marks - 40} more${BT});
 }
 `,
+    both: prog`
+const marks = Number(require("fs").readFileSync(0, "utf8"));
+if (marks >= 40) {
+  console.log("pass");
+}
+console.log(${BT}needs ${'$'}{40 - marks} more${BT});
+`,
   },
   fare: {
     order: prog`
@@ -89,6 +96,11 @@ console.log(bigger);
 const [a, b] = require("fs").readFileSync(0, "utf8").split(" ").map(Number);
 const bigger = a > 0 ? a : b;
 console.log(bigger);
+`,
+    tie: prog`
+const [a, b] = require("fs").readFileSync(0, "utf8").split(" ").map(Number);
+if (a > b) console.log(a);
+if (b > a) console.log(b);
 `,
   },
   door: {

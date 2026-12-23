@@ -32,6 +32,19 @@ public class Main {
     }
 }
 `,
+    both: prog`
+import java.util.Scanner;
+
+public class Main {
+    public static void main(String[] args) {
+        int marks = new Scanner(System.in).nextInt();
+        if (marks >= 40) {
+            System.out.println("pass");
+        }
+        System.out.println("needs " + (40 - marks) + " more");
+    }
+}
+`,
   },
   fare: {
     order: prog`
@@ -129,6 +142,19 @@ public class Main {
         int b = in.nextInt();
         int bigger = a > 0 ? a : b;
         System.out.println(bigger);
+    }
+}
+`,
+    tie: prog`
+import java.util.Scanner;
+
+public class Main {
+    public static void main(String[] args) {
+        Scanner in = new Scanner(System.in);
+        int a = in.nextInt();
+        int b = in.nextInt();
+        if (a > b) System.out.println(a);
+        if (b > a) System.out.println(b);
     }
 }
 `,

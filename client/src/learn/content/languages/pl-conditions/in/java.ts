@@ -24,9 +24,9 @@ boolean big = x != 0            // @start,left,skip,off,done
 `,
     'pl-cond-demorgan': prog`
 boolean left1 = !(a && b);      // @start1,row1
-boolean right1 = !a || !b;      // @same1
+boolean right1 = !a || !b;      // @row1,same1
 boolean left2 = !(a || b);      // @start2,row2
-boolean right2 = !a && !b;      // @same2
+boolean right2 = !a && !b;      // @row2,same2
 `,
     'pl-cond-truthy': prog`
 boolean truth = value;          // @start,test,done

@@ -36,6 +36,22 @@ func main() {
 	}
 }
 `,
+    short: prog`
+package main
+
+import "fmt"
+
+func main() {
+	var rows, cols int
+	fmt.Scan(&rows, &cols)
+	for r := 1; r < rows; r++ {
+		for c := 1; c < cols; c++ {
+			fmt.Print("*")
+		}
+		fmt.Println()
+	}
+}
+`,
   },
   down: {
     less: prog`
@@ -110,6 +126,25 @@ func main() {
 	}
 }
 `,
+    narrow: prog`
+package main
+
+import "fmt"
+
+func main() {
+	var n int
+	fmt.Scan(&n)
+	for r := 1; r <= n; r++ {
+		for c := 1; c <= n-r; c++ {
+			fmt.Print(" ")
+		}
+		for c := 1; c <= r; c++ {
+			fmt.Print("*")
+		}
+		fmt.Println()
+	}
+}
+`,
   },
   table: {
     plus: prog`
@@ -139,6 +174,22 @@ func main() {
 	for r := 1; r <= n; r++ {
 		for c := 1; c <= n; c++ {
 			fmt.Printf("%d ", r*c)
+		}
+		fmt.Println()
+	}
+}
+`,
+    row: prog`
+package main
+
+import "fmt"
+
+func main() {
+	var n int
+	fmt.Scan(&n)
+	for r := 1; r <= n; r++ {
+		for c := 1; c <= n; c++ {
+			fmt.Printf("%4d", r)
 		}
 		fmt.Println()
 	}

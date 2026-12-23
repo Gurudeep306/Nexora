@@ -92,7 +92,7 @@ export const range: Algorithm = {
       t.step('high', `Second question, x <= 7: everything up to 7 passes. x is ${high ? 'in' : 'out'}.`, { x, '3 <= x': w.bool(low), 'x <= 7': w.bool(high) })
       t.ask({ q: `Which numbers are left once ${w.and} joins the two questions?`, answer: '3 to 7', wrong: ['All from 3 up', 'All from 0 to 9'], why: 'Only a number that passes both questions stays.' })
       paint((i) => i >= 3 && i <= 7)
-      t.step('both', `${w.and} keeps what passed both: 3 to 7. So the answer for ${x} is ${w.bool(high)}.`, { x, ok: w.bool(high) })
+      t.step('both', `With ${w.and}, only what passed both stays: 3 to 7. So the answer for ${x} is ${w.bool(high)}.`, { x, ok: w.bool(high) })
     })
   },
 }

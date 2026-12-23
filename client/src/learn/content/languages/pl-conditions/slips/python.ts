@@ -62,6 +62,11 @@ left = int(input())
 some = left > 1
 print("yes" if some else "no")
 `,
+    minus: prog`
+left = int(input())
+some = left != 0
+print("yes" if some else "no")
+`,
   },
 }
 export default slips

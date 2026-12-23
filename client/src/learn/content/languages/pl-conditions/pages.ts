@@ -242,6 +242,7 @@ const truthiness: Page = {
       slips: [
         { id: 'none', out: ['yes\n', 'yes\n', 'yes\n', 'no\n'], say: '0 tickets left is not "at least one", but your question lets 0 through.' },
         { id: 'two', out: ['yes\n', 'no\n', 'no\n', 'no\n'], say: '1 ticket left is enough. Which number does your question start from?' },
+        { id: 'minus', out: ['yes\n', 'yes\n', 'no\n', 'yes\n'], say: '-2 gets a yes. It is not 0, but is there a ticket to buy?' },
       ],
     },
     { t: 'bridge', id: 'empty', rows: [{ id: 'number', name: 'A number as a condition' }, { id: 'text', name: 'Is there any text?' }, { id: 'list', name: 'An empty list' }] },

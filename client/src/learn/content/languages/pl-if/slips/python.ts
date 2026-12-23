@@ -18,6 +18,12 @@ if marks >= 40:
 else:
     print(f"needs {marks - 40} more")
 `,
+    both: prog`
+marks = int(input())
+if marks >= 40:
+    print("pass")
+print(f"needs {40 - marks} more")
+`,
   },
   fare: {
     order: prog`
@@ -74,6 +80,13 @@ print(bigger)
 a, b = map(int, input().split())
 bigger = a if a > 0 else b
 print(bigger)
+`,
+    tie: prog`
+a, b = map(int, input().split())
+if a > b:
+    print(a)
+if b > a:
+    print(b)
 `,
   },
   door: {

@@ -126,6 +126,17 @@ public class Main {
     }
 }
 `,
+    minus: prog`
+import java.util.Scanner;
+
+public class Main {
+    public static void main(String[] args) {
+        int left = new Scanner(System.in).nextInt();
+        boolean some = left != 0;
+        System.out.println(some ? "yes" : "no");
+    }
+}
+`,
   },
 }
 export default slips

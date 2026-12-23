@@ -25,9 +25,9 @@ let big = x != 0                // @start,left,skip,off,done
 `,
     'pl-cond-demorgan': prog`
 let left1 = !(a && b);          // @start1,row1
-let right1 = !a || !b;          // @same1
+let right1 = !a || !b;          // @row1,same1
 let left2 = !(a || b);          // @start2,row2
-let right2 = !a && !b;          // @same2
+let right2 = !a && !b;          // @row2,same2
 `,
     'pl-cond-truthy': prog`
 let truth: bool = value;        // @start,test,done

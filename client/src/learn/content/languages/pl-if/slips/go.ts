@@ -34,6 +34,20 @@ func main() {
 	}
 }
 `,
+    both: prog`
+package main
+
+import "fmt"
+
+func main() {
+	var marks int
+	fmt.Scan(&marks)
+	if marks >= 40 {
+		fmt.Println("pass")
+	}
+	fmt.Printf("needs %d more\n", 40-marks)
+}
+`,
   },
   fare: {
     order: prog`
@@ -143,6 +157,22 @@ func main() {
 		bigger = a
 	}
 	fmt.Println(bigger)
+}
+`,
+    tie: prog`
+package main
+
+import "fmt"
+
+func main() {
+	var a, b int
+	fmt.Scan(&a, &b)
+	if a > b {
+		fmt.Println(a)
+	}
+	if b > a {
+		fmt.Println(b)
+	}
 }
 `,
   },

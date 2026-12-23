@@ -34,6 +34,7 @@ const ifElse: Page = {
       slips: [
         { id: 'edge', out: ['pass\n', 'needs 5 more\n', 'needs 0 more\n', 'needs 40 more\n'], say: 'With 40 marks it says "needs 0 more". 40 is a pass already. Look at the question.' },
         { id: 'minus', out: ['pass\n', 'needs -5 more\n', 'pass\n', 'needs -40 more\n'], say: 'The number comes out below 0. Look at the order of the subtraction.' },
+        { id: 'both', out: ['pass\nneeds -32 more\n', 'needs 5 more\n', 'pass\nneeds 0 more\n', 'needs 40 more\n'], say: 'It says "needs ... more" after a pass too. Which word makes a line run only on a no?' },
       ],
     },
     { t: 'bridge', id: 'if', rows: [{ id: 'question', name: 'The question' }, { id: 'block', name: 'The block' }, { id: 'what', name: 'A number as the question' }] },
@@ -152,7 +153,7 @@ const switchMatch: Page = {
 
 **Jump or ask?** C, C++ and Java go straight to the case. JavaScript, Go, Python and Rust try the cases from the top, and the first that fits wins. With plain numbers you never notice.
 
-Newer designs dropped the running on: Java's arrow cases, Python's match (3.10) and Rust's match never run on. Python and Rust can also match shapes, not only values.
+Newer designs dropped the running on: Java's arrow cases, Python's match (3.10) and Rust's match never run on. Java's older form, \`case 1:\` with a colon, still does. Python and Rust can also match shapes, not only values.
 
 **Sources.** Van der Linden, *Expert C Programming*, ch. 2. Java Language Specification, §14.11. PEP 636, "Structural Pattern Matching: Tutorial". The Go specification, "Switch statements".`,
         },
@@ -190,6 +191,7 @@ const ternary: Page = {
       slips: [
         { id: 'smaller', out: ['7\n', '7\n', '5\n', '-8\n'], say: 'That is the smaller one. When your question says yes, which of the two do you take?' },
         { id: 'zero', out: ['7\n', '12\n', '5\n', '-8\n'], say: 'You get a whenever a is above 0. Which two numbers should be compared?' },
+        { id: 'tie', out: ['12\n', '12\n', '', '-3\n'], say: '5 and 5 print nothing: neither is above the other. What should happen when the answer is no?' },
       ],
     },
     { t: 'bridge', id: 'choose', rows: [{ id: 'pick', name: 'Pick a value' }] },

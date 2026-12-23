@@ -126,6 +126,17 @@ fn main() {
     println!("{}", if some { "yes" } else { "no" });
 }
 `,
+    minus: prog`
+use std::io;
+
+fn main() {
+    let mut line = String::new();
+    io::stdin().read_line(&mut line).unwrap();
+    let left: i32 = line.trim().parse().unwrap();
+    let some = left != 0;
+    println!("{}", if some { "yes" } else { "no" });
+}
+`,
   },
 }
 export default slips

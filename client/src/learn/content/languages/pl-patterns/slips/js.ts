@@ -22,6 +22,15 @@ for (let r = 1; r <= rows; r++) {
   }
 }
 `,
+    short: prog`
+const [rows, cols] = require("fs").readFileSync(0, "utf8").split(" ").map(Number);
+for (let r = 1; r < rows; r++) {
+  for (let c = 1; c < cols; c++) {
+    process.stdout.write("*");
+  }
+  console.log();
+}
+`,
   },
   down: {
     less: prog`
@@ -68,6 +77,18 @@ for (let r = 1; r <= n; r++) {
   console.log();
 }
 `,
+    narrow: prog`
+const n = Number(require("fs").readFileSync(0, "utf8"));
+for (let r = 1; r <= n; r++) {
+  for (let c = 1; c <= n - r; c++) {
+    process.stdout.write(" ");
+  }
+  for (let c = 1; c <= r; c++) {
+    process.stdout.write("*");
+  }
+  console.log();
+}
+`,
   },
   table: {
     plus: prog`
@@ -84,6 +105,15 @@ const n = Number(require("fs").readFileSync(0, "utf8"));
 for (let r = 1; r <= n; r++) {
   for (let c = 1; c <= n; c++) {
     process.stdout.write(${BT}${'$'}{r * c} ${BT});
+  }
+  console.log();
+}
+`,
+    row: prog`
+const n = Number(require("fs").readFileSync(0, "utf8"));
+for (let r = 1; r <= n; r++) {
+  for (let c = 1; c <= n; c++) {
+    process.stdout.write(${BT}${'$'}{String(r).padStart(4)}${BT});
   }
   console.log();
 }

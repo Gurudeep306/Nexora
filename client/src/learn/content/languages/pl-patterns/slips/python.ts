@@ -18,6 +18,13 @@ for r in range(1, rows + 1):
         print("*", end="")
         print()
 `,
+    short: prog`
+rows, cols = map(int, input().split())
+for r in range(1, rows):
+    for c in range(1, cols):
+        print("*", end="")
+    print()
+`,
   },
   down: {
     less: prog`
@@ -54,6 +61,15 @@ for r in range(1, n + 1):
         print("*", end="")
     print()
 `,
+    narrow: prog`
+n = int(input())
+for r in range(1, n + 1):
+    for c in range(1, n - r + 1):
+        print(" ", end="")
+    for c in range(1, r + 1):
+        print("*", end="")
+    print()
+`,
   },
   table: {
     plus: prog`
@@ -68,6 +84,13 @@ n = int(input())
 for r in range(1, n + 1):
     for c in range(1, n + 1):
         print(f"{r * c} ", end="")
+    print()
+`,
+    row: prog`
+n = int(input())
+for r in range(1, n + 1):
+    for c in range(1, n + 1):
+        print(f"{r:4}", end="")
     print()
 `,
   },

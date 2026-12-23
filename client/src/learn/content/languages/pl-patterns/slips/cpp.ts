@@ -32,6 +32,20 @@ int main() {
     }
 }
 `,
+    short: prog`
+#include <iostream>
+
+int main() {
+    int rows, cols;
+    std::cin >> rows >> cols;
+    for (int r = 1; r < rows; r++) {
+        for (int c = 1; c < cols; c++) {
+            std::cout << "*";
+        }
+        std::cout << "\n";
+    }
+}
+`,
   },
   down: {
     less: prog`
@@ -98,6 +112,23 @@ int main() {
     }
 }
 `,
+    narrow: prog`
+#include <iostream>
+
+int main() {
+    int n;
+    std::cin >> n;
+    for (int r = 1; r <= n; r++) {
+        for (int c = 1; c <= n - r; c++) {
+            std::cout << " ";
+        }
+        for (int c = 1; c <= r; c++) {
+            std::cout << "*";
+        }
+        std::cout << "\n";
+    }
+}
+`,
   },
   table: {
     plus: prog`
@@ -124,6 +155,21 @@ int main() {
     for (int r = 1; r <= n; r++) {
         for (int c = 1; c <= n; c++) {
             std::cout << r * c << " ";
+        }
+        std::cout << "\n";
+    }
+}
+`,
+    row: prog`
+#include <iomanip>
+#include <iostream>
+
+int main() {
+    int n;
+    std::cin >> n;
+    for (int r = 1; r <= n; r++) {
+        for (int c = 1; c <= n; c++) {
+            std::cout << std::setw(4) << r;
         }
         std::cout << "\n";
     }

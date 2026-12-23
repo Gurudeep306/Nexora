@@ -32,6 +32,19 @@ fn main() {
     }
 }
 `,
+    both: prog`
+use std::io;
+
+fn main() {
+    let mut line = String::new();
+    io::stdin().read_line(&mut line).unwrap();
+    let marks: i32 = line.trim().parse().unwrap();
+    if marks >= 40 {
+        println!("pass");
+    }
+    println!("needs {} more", 40 - marks);
+}
+`,
   },
   fare: {
     order: prog`
@@ -130,6 +143,23 @@ fn main() {
     let b = numbers.next().unwrap();
     let bigger = if a > 0 { a } else { b };
     println!("{bigger}");
+}
+`,
+    tie: prog`
+use std::io;
+
+fn main() {
+    let mut line = String::new();
+    io::stdin().read_line(&mut line).unwrap();
+    let mut numbers = line.split_whitespace().map(|n| n.parse::<i32>().unwrap());
+    let a = numbers.next().unwrap();
+    let b = numbers.next().unwrap();
+    if a > b {
+        println!("{a}");
+    }
+    if b > a {
+        println!("{b}");
+    }
 }
 `,
   },

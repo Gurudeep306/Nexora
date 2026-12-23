@@ -172,6 +172,22 @@ func main() {
 	}
 }
 `,
+    minus: prog`
+package main
+
+import "fmt"
+
+func main() {
+	var left int
+	fmt.Scan(&left)
+	some := left != 0
+	if some {
+		fmt.Println("yes")
+	} else {
+		fmt.Println("no")
+	}
+}
+`,
   },
 }
 export default slips

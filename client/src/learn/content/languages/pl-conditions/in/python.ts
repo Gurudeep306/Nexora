@@ -24,9 +24,9 @@ big = (x != 0                   # @start,left,skip,off,done
 `,
     'pl-cond-demorgan': prog`
 left1 = not (a and b)           # @start1,row1
-right1 = (not a) or (not b)     # @same1
+right1 = (not a) or (not b)     # @row1,same1
 left2 = not (a or b)            # @start2,row2
-right2 = (not a) and (not b)    # @same2
+right2 = (not a) and (not b)    # @row2,same2
 `,
     'pl-cond-truthy': prog`
 truth = bool(value)             # @start,test,done

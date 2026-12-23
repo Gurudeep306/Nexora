@@ -24,9 +24,9 @@ big := x != 0 &&                // @start,left,skip,off,done
 `,
     'pl-cond-demorgan': prog`
 left1 := !(a && b)              // @start1,row1
-right1 := !a || !b              // @same1
+right1 := !a || !b              // @row1,same1
 left2 := !(a || b)              // @start2,row2
-right2 := !a && !b              // @same2
+right2 := !a && !b              // @row2,same2
 `,
     'pl-cond-truthy': prog`
 var truth bool = value          // @start,test,done

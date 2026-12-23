@@ -62,6 +62,11 @@ const left = Number(require("fs").readFileSync(0, "utf8"));
 const some = left > 1;
 console.log(some ? "yes" : "no");
 `,
+    minus: prog`
+const left = Number(require("fs").readFileSync(0, "utf8"));
+const some = left !== 0;
+console.log(some ? "yes" : "no");
+`,
   },
 }
 export default slips

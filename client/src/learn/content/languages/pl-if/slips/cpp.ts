@@ -30,6 +30,18 @@ int main() {
     }
 }
 `,
+    both: prog`
+#include <iostream>
+
+int main() {
+    int marks;
+    std::cin >> marks;
+    if (marks >= 40) {
+        std::cout << "pass\n";
+    }
+    std::cout << "needs " << 40 - marks << " more\n";
+}
+`,
   },
   fare: {
     order: prog`
@@ -128,6 +140,16 @@ int main() {
     std::cin >> a >> b;
     int bigger = a > 0 ? a : b;
     std::cout << bigger << "\n";
+}
+`,
+    tie: prog`
+#include <iostream>
+
+int main() {
+    int a, b;
+    std::cin >> a >> b;
+    if (a > b) std::cout << a << "\n";
+    if (b > a) std::cout << b << "\n";
 }
 `,
   },

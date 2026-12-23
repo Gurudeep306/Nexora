@@ -32,6 +32,19 @@ int main(void) {
     return 0;
 }
 `,
+    both: prog`
+#include <stdio.h>
+
+int main(void) {
+    int marks;
+    if (scanf("%d", &marks) != 1) return 1;
+    if (marks >= 40) {
+        printf("pass\n");
+    }
+    printf("needs %d more\n", 40 - marks);
+    return 0;
+}
+`,
   },
   fare: {
     order: prog`
@@ -135,6 +148,17 @@ int main(void) {
     if (scanf("%d %d", &a, &b) != 2) return 1;
     int bigger = a > 0 ? a : b;
     printf("%d\n", bigger);
+    return 0;
+}
+`,
+    tie: prog`
+#include <stdio.h>
+
+int main(void) {
+    int a, b;
+    if (scanf("%d %d", &a, &b) != 2) return 1;
+    if (a > b) printf("%d\n", a);
+    if (b > a) printf("%d\n", b);
     return 0;
 }
 `,

@@ -38,6 +38,23 @@ fn main() {
     }
 }
 `,
+    short: prog`
+use std::io;
+
+fn main() {
+    let mut line = String::new();
+    io::stdin().read_line(&mut line).unwrap();
+    let mut numbers = line.split_whitespace().map(|n| n.parse::<i32>().unwrap());
+    let rows = numbers.next().unwrap();
+    let cols = numbers.next().unwrap();
+    for _ in 1..rows {
+        for _ in 1..cols {
+            print!("*");
+        }
+        println!();
+    }
+}
+`,
   },
   down: {
     less: prog`
@@ -108,6 +125,24 @@ fn main() {
     }
 }
 `,
+    narrow: prog`
+use std::io;
+
+fn main() {
+    let mut line = String::new();
+    io::stdin().read_line(&mut line).unwrap();
+    let n: i32 = line.trim().parse().unwrap();
+    for r in 1..=n {
+        for _ in 1..=n - r {
+            print!(" ");
+        }
+        for _ in 1..=r {
+            print!("*");
+        }
+        println!();
+    }
+}
+`,
   },
   table: {
     plus: prog`
@@ -135,6 +170,21 @@ fn main() {
     for r in 1..=n {
         for c in 1..=n {
             print!("{} ", r * c);
+        }
+        println!();
+    }
+}
+`,
+    row: prog`
+use std::io;
+
+fn main() {
+    let mut line = String::new();
+    io::stdin().read_line(&mut line).unwrap();
+    let n: i32 = line.trim().parse().unwrap();
+    for r in 1..=n {
+        for _ in 1..=n {
+            print!("{:4}", r);
         }
         println!();
     }

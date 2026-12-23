@@ -37,6 +37,13 @@ function press(t: Tracer, rows: number, cols: number, inner = 'column c', outer 
       hands.clear().set(0, 1, 1)
       hands.role(0, 1, 'active')
     },
+    /** The inner counter is at `c`, and that cell is looked at before anything is printed in it. */
+    look(r: number, c: number) {
+      hands.clear().set(0, 1, c)
+      hands.role(0, 1, 'active')
+      paper.keep('dim')
+      paper.role(r - 1, c - 1, 'active')
+    },
     /** One print. `at` is where it lands on the paper; `c` is what the inner counter shows. */
     put(r: number, at: number, c: number, text: string, shown = text) {
       hands.clear().set(0, 1, c)
@@ -299,11 +306,12 @@ export const frame: Algorithm = {
           // The question is shown on its own twice: once for a yes, once for a no.
           if (c === 1 && r === 1) {
             if (n < 3) guess(r, c)
-            p.again()
+            p.look(r, c)
             t.step('ask', `On an edge? Yes, ${e[0]}.`, { n, r, c })
           }
           if (c === 2 && r === 2 && !e.length) {
             guess(r, c)
+            p.look(r, c)
             t.step('ask', 'On an edge? Not one of the four.', { n, r, c })
           }
           if (r === 1 && c === 2) {

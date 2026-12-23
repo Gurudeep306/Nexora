@@ -112,6 +112,16 @@ int main() {
     std::cout << (some ? "yes" : "no") << "\n";
 }
 `,
+    minus: prog`
+#include <iostream>
+
+int main() {
+    int left;
+    std::cin >> left;
+    bool some = left != 0;
+    std::cout << (some ? "yes" : "no") << "\n";
+}
+`,
   },
 }
 export default slips
