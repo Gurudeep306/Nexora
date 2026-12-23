@@ -34,6 +34,7 @@ export const write: Page = {
       slips: [
         { id: 'overwrites', out: ['1 milk\n', '1 rice\n', '1 tea\n'], say: 'Only the last word is left. Every opening for writing empties the file: how often do you open it?' },
         { id: 'one-line', out: ['1 teamilk\n', '1 rice\n', '1 salteggstea\n'], say: 'All words ended up on one line. What ends a line in a file?' },
+        { id: 'spaces', out: ['1 tea milk\n', '1 rice\n', '1 salt eggs tea\n'], say: 'There are spaces between the words now, but they still share one line. What ends a line in a file?' },
       ],
     },
     {
@@ -155,6 +156,7 @@ export const close: Page = {
       slips: [
         { id: 'not-closed', out: ['30\nclosed\n', 'bad line\n', '7\nclosed\n', 'bad line\n'], say: 'After a bad line the file stays open. Which way out goes past your close?' },
         { id: 'partial', out: ['30\nclosed\n', '10\nclosed\n', '7\nclosed\n', '0\nclosed\n'], say: 'It is closed, good. But 10 is not the sum of this file, and nobody is told.' },
+        { id: 'too-early', out: ['closed\n30\n', 'closed\nbad line\n', 'closed\n7\n', 'closed\nbad line\n'], say: '“closed” is there, but it comes first. The task wants it last: what has to be printed before you close?' },
       ],
     },
     {
@@ -191,7 +193,7 @@ export const missing: Page = {
   title: 'It may not be there',
   summary: 'Every open can fail. Have a plan.',
   blocks: [
-    { t: 'viz', algo: 'pl-file-missing', caption: 'One wrong letter, and there is no such file.' },
+    { t: 'viz', algo: 'pl-file-missing', caption: 'On the first run there is no file yet. That is normal, so have a plan for it.' },
     { t: 'syntax', id: 'missing', title: 'Open it, or do something else' },
     {
       t: 'lab',
@@ -210,11 +212,16 @@ export const missing: Page = {
         { input: '70\n50\n', output: '70\n' },
         { input: '70\n90\n', output: '90\n' },
         { input: 'none\n5\n', output: '5\n' },
+        { input: 'none\n0\n', output: '0\n' },
+        { input: '90\n100\n', output: '100\n' },
       ],
-      hints: ['First find the old best score. If there is no file, let it be 0.', 'Compare. Only a higher score is written.', 'Open the file for writing, not for adding: the old score has to go.'],
+      hints: ['First find the old best score. If there is no file, start below every score there can be, such as −1.', 'Compare. Only a higher score is written.', 'Open the file for writing, not for adding: the old score has to go.'],
       slips: [
-        { id: 'always', out: ['50\n', '50\n', '90\n', '5\n'], say: '70 was better than 50, and now it is gone. When should you write?' },
-        { id: 'appends', out: ['50\n', '70\n', '70\n90\n', '5\n'], say: 'Now the file holds two scores. Should the new one be added, or take the old one’s place?' },
+        { id: 'always', out: ['50\n', '50\n', '90\n', '5\n', '0\n', '100\n'], say: '70 was better than 50, and now it is gone. When should you write?' },
+        { id: 'appends', out: ['50\n', '70\n', '70\n90\n', '5\n', '0\n', '90\n100\n'], say: 'Now the file holds two scores. Should the new one be added, or take the old one’s place?' },
+        { id: 'nothing-saved', out: ['no file\n', '70\n', '90\n', 'no file\n', 'no file\n', '100\n'], say: 'With no file yet, nothing was saved. The first score has nothing to beat, so what should happen to it?' },
+        { id: 'zero-lost', out: ['50\n', '70\n', '90\n', '5\n', 'no file\n', '100\n'], say: 'A first score of 0 was not saved. What could the best be before there is any, so that even 0 beats it?' },
+        { id: 'as-text', out: ['50\n', '70\n', '90\n', '5\n', '0\n', '90\n'], say: '100 did not beat 90. As texts, 1 comes before 9: what should the two scores be before you compare them?', langs: ['python', 'js'] },
       ],
     },
     {

@@ -66,7 +66,7 @@ const score = Number(line);
 if (old === "none") fs.rmSync("best.txt", { force: true });
 else fs.writeFileSync("best.txt", old + "\n");
 
-let best = 0;
+let best = -1;                  // lower than any score
 try {
   best = Number(fs.readFileSync("best.txt", "utf8"));
 } catch (e) {

@@ -45,6 +45,8 @@ export interface Tray extends Rect {
   open?: 'top'
   /** A named group (a scope's frame): the Ink grammar keeps its outline and drops every other tray (03 §G6 item 7). */
   named?: boolean
+  /** Something that never came to be (a call without room): a dashed outline in the fault colour. */
+  refused?: boolean
 }
 
 /** Small mono text placed by a structure (table and grid headers, time ticks). */
@@ -394,7 +396,6 @@ export function measureFrames(frames: Frame[], opts: { wrap?: boolean; tight?: b
       for (const t of f.pointers) if (t.to && f.blocks[t.to]) snug.tagged.add(f.blocks[t.to].of)
       for (const b of Object.values(f.blocks)) if (b.under) snug.under.add(b.of)
     }
-  const CALL = callSizes(snug)
   const gaps: Record<string, number> = {}
   for (const f of lesson.frames) for (const s of f.structures) if (s.kind === 'grid') gaps[s.id] = Math.max(gaps[s.id] ?? 0, gridGap(s, f))
   const edgeLabels: Record<string, number> = {}
@@ -445,12 +446,13 @@ export function measureFrames(frames: Frame[], opts: { wrap?: boolean; tight?: b
       else if (s?.kind === 'table') {
         const head = s.columns?.[Number((b.group ?? 'col0').slice(3))] ?? ''
         need = Math.max(s.tight ? 44 : 52, tw + (s.tight ? 18 : 26), textWidth(head, 12, false, 600) + (s.tight ? 14 : 22))
-      } else if (s?.kind === 'grid' && s.dense) need = Math.max(28, Math.ceil(textWidth(text, 14)) + 12, ...(s.colHeads ?? []).map((t) => textWidth(t, 12.5) + 5))
+      } else if (s?.kind === 'grid' && s.dense) need = Math.max(28, s.tight ? Math.ceil(textWidth(text, 14)) + 12 : tw + 10, ...(s.colHeads ?? []).map((t) => textWidth(t, 12.5) + 5))
       else if (s?.kind === 'grid') need = Math.max(snug ? 38 : 44, tw + (snug ? 14 : 18))
       else if (s?.tape) need = CHAR_W
       else if (s?.listing) need = textWidth(text, 14) + 18
       else if (s?.kind === 'filemap' && s.dense) need = Math.max(44, tw + 12)
       else if (s?.dense) need = Math.max(26, textWidth(text, 15) + 12)
+      else if (s?.kind === 'frames') need = Math.max(snug ? SNUG : CALL.cell, tw + (snug ? 12 : 16))
       else need = Math.max(s?.kind === 'stack' && !snug ? 96 : s?.kind === 'hash' ? 46 : b.group === 'io' || s?.kind === 'loop' ? 44 : snug ? SNUG : CELL, tw + (s?.kind === 'loop' ? 14 : snug ? 12 : 24))
       // A variable's box is at least as wide as its name (the caption above it).
       if ((s?.kind === 'scope' || s?.kind === 'frames') && b.caption) need = Math.max(need, textWidth(b.caption, FONT.small, true, 500) + (snug ? 6 : 14))
@@ -499,7 +501,7 @@ export function measureFrames(frames: Frame[], opts: { wrap?: boolean; tight?: b
       const g = (stacks[s.id] ??= { name: 0, levels: [], objects: [] })
       const w = (id: string) => data[`${s.id}:${f.blocks[id]?.group}`] ?? (snug ? SNUG : CELL)
       ;(s.calls ?? []).forEach((c, k) => {
-        g.name = Math.max(g.name, textWidth(c.name, CALL.name), s.rooms ? textWidth(c.note ?? '', FONT.small, false, 500) : k ? textWidth(CALL.waits, FONT.small, false, 500) : 0)
+        g.name = Math.max(g.name, textWidth(c.name, CALL.name), textWidth(c.note ?? (!s.rooms && k ? CALL.waits : ''), FONT.small, false, 500))
         const row = [...c.vars, ...(c.gives ? [c.gives] : [])].map(w)
         const rows = (g.levels[k] ??= [])
         if (!rows.some((r) => String(r) === String(row))) rows.push(row)
@@ -538,9 +540,7 @@ export function measureFrames(frames: Frame[], opts: { wrap?: boolean; tight?: b
 }
 
 /** The call stack's sizes: a card's name, the caption over a box, the box, the padding, and the gaps between boxes, cards and object cells. */
-const CALLS = { name: 14, waits: 'waiting', cap: 17, box: 42, pad: 10, gap: 12, between: 10, join: 4, bare: 48, bareMid: 29, under: 34, row: 22 }
-const SNUG_CALLS = { ...CALLS, box: 30, pad: 8, gap: 8, between: 6, bare: 36, bareMid: 21, under: 32, row: 10 }
-const callSizes = (snug: Metrics['snug']) => (snug ? SNUG_CALLS : CALLS)
+const CALL = { name: 14, waits: 'waiting', cap: 14, box: 30, pad: 7, gap: 8, cell: 38, between: 5, bare: 30, join: 4 }
 
 export function blockSize(b: Block, m: Metrics, s?: Structure): { w: number; h: number } {
   const base = baseSize(b, m, s)
@@ -566,7 +566,7 @@ function baseSize(b: Block, m: Metrics, s?: Structure): { w: number; h: number }
   // Chips (a message's words on the wire) and request tokens are pills.
   if (b.group === 'chip' || b.group === 'token') return { w: d, h: PILL_H }
   if (s?.kind === 'table') return { w: d, h: 40 }
-  if (s?.kind === 'grid' && s.dense) return { w: d, h: 31 }
+  if (s?.kind === 'grid' && s.dense) return { w: d, h: s.tight ? 31 : 34 }
   if (m.snug && s?.kind === 'grid') return { w: d, h: 32 }
   if (s?.kind === 'grid') return { w: d, h: Math.max(44, Math.min(d, 52)) }
   if (b.shape === 'record') return { w: d + refWidth(b) * Math.max(1, b.fields.filter((x) => x.ref).length), h: m.snug ? 46 : RECORD_H }
@@ -576,7 +576,7 @@ function baseSize(b: Block, m: Metrics, s?: Structure): { w: number; h: number }
   if (s?.tape) return { w: d, h: 32 }
   if (s?.listing) return { w: d, h: 26 }
   if (s?.dense) return { w: d, h: s.kind === 'filemap' ? 30 : 34 }
-  if (s?.kind === 'frames') return { w: d, h: callSizes(m.snug).box }
+  if (s?.kind === 'frames') return { w: d, h: CALL.box }
   if (s?.kind === 'loop') return { w: d, h: b.group === 'counter' ? 38 : 34 }
   return { w: d, h: m.snug ? SNUG : CELL }
 }
@@ -901,7 +901,7 @@ const tree: Builder = (s, f, m, width) => {
   const levels = Math.max(...depth.values()) + 1
   const sx = Math.max(w + (m.snug ? 0 : s.tight || s.dense ? 4 : 6), Math.min(w + 30, (width - w - (m.snug ? 8 : 0)) / Math.max(1, cols - 1)))
   const notes = m.notes?.[s.id] || [...col.keys()].some((id) => f.blocks[id].under)
-  const sy = h + (notes ? 58 : m.snug ? 30 : 44) - (s.dense ? 14 : 0)
+  const sy = h + (s.dense ? (notes ? 41 : 30) : notes ? 58 : m.snug ? 30 : 44)
   const band = tagRoom(m, s.id)
   // Packed: a subtree is as wide as its leaves or its own root, and a parent stands over the middle of its children.
   const mid = new Map<string, number>()
@@ -1053,13 +1053,14 @@ const grid: Builder = (s, f, m) => {
   const { w, h } = size(f, m, s, any)
   // Arrows between cells (a DP table's dependencies) need room to show.
   const gap = Math.max(gridGap(s, f), m.gaps?.[s.id] ?? 0)
-  const pad = s.dense ? 1 : m.snug ? 4 : 6
+  const close = s.dense && s.tight
+  const pad = close ? 1 : m.snug ? 4 : 6
   const left = s.rows?.length ? Math.max(m.heads?.[s.id] ?? 0, ...s.rows.map((t) => textWidth(t, 12.5))) + 14 : 0
   const top = s.colHeads?.length ? 24 : 0
   const out: Placed[] = []
   cells.forEach((row, r) =>
     row.forEach((id, c) => {
-      if (id && f.blocks[id]) out.push({ id, x: left + pad + c * (w + gap), y: top + pad + r * (h + gap), w, h, tagSide: 'bottom', tagless: s.dense, enter: [0, 8] })
+      if (id && f.blocks[id]) out.push({ id, x: left + pad + c * (w + gap), y: top + pad + r * (h + gap), w, h, tagSide: 'bottom', tagless: close, enter: [0, 8] })
     }),
   )
   const nc = Math.max(...cells.map((r) => r.length))
@@ -1647,8 +1648,9 @@ const loop: Builder = (s, f, m, width) => {
 const frames: Builder = (s, f, m, width) => {
   const g = m.stacks?.[s.id]
   if (!g) return { blocks: [], trays: [], w: 0, h: 0 }
-  const CALL = callSizes(m.snug)
   const { pad, gap, cap, box, between, join } = CALL
+  // From the stack down to its objects, and from one object down to the next.
+  const [UNDER, ROW] = m.snug ? [32, 10] : [34, 22]
   const least = m.snug ? SNUG : CELL
   const left = pad + g.name + (m.snug ? 12 : 16)
   const APART = m.snug ? 48 : 72
@@ -1699,17 +1701,19 @@ const frames: Builder = (s, f, m, width) => {
     const ids = [...c.vars, ...(c.gives ? [c.gives] : [])].filter((id) => f.blocks[id])
     const sizes = ids.map((id) => size(f, m, s, id))
     flow(sizes.map((z) => z.w), k).forEach(([x, line], i) => out.push({ id: ids[i], x: x + dx, y: y + pad - 4 + cap + line * (rowH + 6), w: sizes[i].w, h: box, tagSide: 'bottom', enter: [0, -10] }))
-    trays.push({ id: `${s.id}-call${k}`, x: dx, y, w: w - 2 * dx, h: s.rooms ? H - y - k * between : tallOf[k], named: true })
-    const under = s.rooms ? c.note : k < all.length - 1 ? CALL.waits : undefined
-    const mid = bare(k) ? y + CALL.bareMid : y + pad - 4 + cap + box / 2 + 5
-    marks.push({ id: `${s.id}-name${k}`, text: c.name, x: pad + dx, y: under ? mid - 8 : mid, anchor: 'start', clear: true })
-    if (under) marks.push({ id: `${s.id}-wait${k}`, text: under, x: pad + dx, y: mid + 9, anchor: 'start', sans: true, tone: 'muted' })
+    trays.push({ id: `${s.id}-call${k}`, x: dx, y, w: w - 2 * dx, h: s.rooms ? H - y - k * between : tallOf[k], named: true, refused: c.refused })
+    const under = c.note ?? (!s.rooms && k < all.length - 1 ? CALL.waits : undefined)
+    const mid = y + (bare(k) ? CALL.bare / 2 : pad - 4 + cap + box / 2) + 5
+    // A card without a variable is one line: `waiting` (or why it was refused) stands where the boxes would.
+    const line = !bare(k)
+    marks.push({ id: `${s.id}-name${k}`, text: c.name, x: pad + dx, y: under && line ? mid - 8 : mid, anchor: 'start', clear: true })
+    if (under) marks.push({ id: `${s.id}-wait${k}`, text: under, x: line ? pad + dx : left, y: line ? mid + 9 : mid, anchor: 'start', sans: true, tone: c.refused ? 'error' : 'muted' })
     y -= between
   })
   // Objects that point at objects (or stand alone): two columns when they fit, then the objects they point at.
   if (none || g.objects.some((o) => o.far || o.aims)) {
     const cols = beside || (none ? 0 : IN) + objW <= Math.max(w, width)
-    const from = beside ? 0 : none ? 0 : H + CALL.under
+    const from = beside ? 0 : none ? 0 : H + UNDER
     const start = beside ? w + APART : none ? 0 : IN
     const at = { near: from, far: from + (drops ? box / 2 + cap + 4 : 0) }
     for (const slot of g.objects) {
@@ -1725,9 +1729,9 @@ const frames: Builder = (s, f, m, width) => {
           out.push({ id, x: ox + i * (z.w + join), y: oy, w: z.w, h: box, tagSide: 'top', enter: [0, 10] })
         })
       }
-      at[col] += slot.h + CALL.row
+      at[col] += slot.h + ROW
     }
-    const objH = g.objects.length ? Math.max(at.near, at.far) - CALL.row : 0
+    const objH = g.objects.length ? Math.max(at.near, at.far) - ROW : 0
     const objSpan = cols ? objW : Math.max(nearW, farW)
     return { blocks: out, trays, marks, w: beside ? start + objW : Math.max(w, objW ? start + objSpan : 0), h: Math.max(H, objH) }
   }
@@ -1754,12 +1758,12 @@ const frames: Builder = (s, f, m, width) => {
     H2 = Math.max(H + drop, ...g.objects.slice(0, 1).map((o) => spots[0].y + o.h))
   } else {
     let x = ox
-    let y = beside ? 0 : H + CALL.under
+    let y = beside ? 0 : H + UNDER
     let row = 0
     for (const slot of g.objects) {
       if (row && (beside || x + slot.w > width)) {
         x = ox
-        y += row + CALL.row
+        y += row + ROW
         row = 0
       }
       spots.push({ x, y })

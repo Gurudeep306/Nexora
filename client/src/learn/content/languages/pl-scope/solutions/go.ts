@@ -106,6 +106,7 @@ func main() {
 	} else {
 		fmt.Println(above(speed, limit))
 	}
+	fmt.Println(limit)
 }
 `,
 }

@@ -28,6 +28,7 @@ export const stack: Page = {
         { id: 'carries-over', out: ['13\n21\n30\n', '5\n', '2\n4\n', '0\n27\n34\n'], say: 'The first answer is right, then they grow. Where does the sum start in the second call?', langs: ['c', 'cpp', 'java', 'python', 'js', 'go'] },
         { id: 'first-digit', out: ['9\n0\n0\n', '0\n', '1\n1\n', '0\n18\n0\n'], say: 'The first digit of each number is missing. When does your loop stop?' },
         { id: 'counts', out: ['3\n1\n2\n', '1\n', '2\n2\n', '0\n3\n2\n'], say: 'That is how many digits there are. The task wants them added.' },
+        { id: 'last-digit', out: ['2\n8\n0\n', '5\n', '1\n1\n', '0\n9\n0\n'], say: 'Only the last digit was added. What has to happen again and again until n is 0?' },
       ],
     },
     {
@@ -91,6 +92,8 @@ export const heap: Page = {
       slips: [
         { id: 'up', out: ['1 2 3 4 5\n', '1\n', '1 2 3\n', '1 2 3 4 5 6 7 8\n'], say: 'The right numbers, but they go up. What belongs at position 0?' },
         { id: 'to-zero', out: ['4 3 2 1 0\n', '0\n', '2 1 0\n', '7 6 5 4 3 2 1 0\n'], say: 'Every number is one too small. At position 0, what should n − i give?' },
+        { id: 'places', out: ['0 1 2 3 4\n', '0\n', '0 1 2\n', '0 1 2 3 4 5 6 7\n'], say: 'These are the positions themselves, 0, 1, 2. What should stand at position 0?' },
+        { id: 'behind', out: ['0 0 0 0 0 5 4 3 2 1\n', '0 1\n', '0 0 0 3 2 1\n', '0 0 0 0 0 0 0 0 8 7 6 5 4 3 2 1\n'], say: 'The zeros are still there. Did you fill the places you have, or add new ones behind them?', langs: ['cpp', 'python', 'js', 'go', 'rust'] },
       ],
     },
     {
@@ -149,6 +152,7 @@ export const objects: Page = {
       slips: [
         { id: 'shared', out: ['80 90 100\n80 90 100\n', '15\n15\n', '10 0 43 12\n10 0 43 12\n'], say: 'The old list changed too. Is the one you hand back a list of its own?' },
         { id: 'copy-only', out: ['70 80 90\n70 80 90\n', '5\n5\n', '0 -10 33 2\n0 -10 33 2\n'], say: 'Both lines are the same. The copy is there, but nobody added anything.' },
+        { id: 'wrong-list', out: ['80 90 100\n70 80 90\n', '15\n5\n', '10 0 43 12\n0 -10 33 2\n'], say: 'The two lists are the wrong way round: the old one got the 10. Which list do you change?' },
       ],
     },
     {

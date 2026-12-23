@@ -1,5 +1,7 @@
 import type { PackSlips } from '../../pack'
 import { prog } from '../../prog'
+import { swap } from '../../swap'
+import solutions from '../solutions/rust'
 
 /** Wrong programs with a reply of their own (pages.ts, `slips`). Only the checker reads them. */
 const slips: PackSlips = {
@@ -58,6 +60,7 @@ fn main() {
     println!("{low} {high}");
 }
 `,
+    sign: swap(solutions.order, ['a < b', 'a * a < b * b']),
   },
   four: {
     'first-two': prog`
@@ -93,6 +96,7 @@ fn main() {
     println!("{}", max4(n[0], n[1], n[2], n[3]));
 }
 `,
+    'last-two': swap(solutions.four, ['max2(max2(a, b), max2(c, d))', 'max2(c, d)']),
   },
   area: {
     side: prog`
@@ -135,6 +139,7 @@ fn main() {
     }
 }
 `,
+    twice: swap(solutions.area, ['area_rect(side, side)', '2 * side']),
   },
   total: {
     rupees: prog`
@@ -163,6 +168,7 @@ fn main() {
     println!("{}", total(numbers[0], numbers.get(1).copied()));
 }
 `,
+    early: swap(solutions.total, ['price * percent / 100', 'price / 100 * percent']),
   },
 }
 export default slips

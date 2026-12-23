@@ -12,7 +12,8 @@ fn grow(mut n: i32) -> i32 {
 // in main
 let mut x = {=x};                // @start
 grow(x);                         // @call1,ret1
-x = grow(x);                     // @call2,ret2`,
+x = grow(x);                     // @call2,ret2
+println!("{x}");                 // @done`,
     'pl-pass-swap': prog`
 fn swap(p: &mut i32,             // @call
         q: &mut i32) {
@@ -40,7 +41,7 @@ fn total(xs: &[i32]) -> i32 {    // @call
     sum                          // @give
 }
 // in main
-let sum = total(&nums);          // @start,done`,
+println!("{}", total(&nums));    // @start,done`,
     'pl-pass-string': prog`
 fn shout(s: &str) {              // @call
     let s = format!("{s}!");     // @add

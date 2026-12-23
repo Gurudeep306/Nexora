@@ -11,10 +11,12 @@ import type { PlLang } from '../langs'
 
 /** Errors are ordinary values here: nothing is thrown. */
 const byValue = (lang: PlLang) => lang === 'c' || lang === 'go' || lang === 'rust'
-const isNum = (w: string) => /^-?\d{1,4}$/.test(w)
+const isNum = (w: string) => /^-?\d+$/.test(w)
+/** What this language calls the part that deals with an error. */
+const catcher = (lang: PlLang) => (lang === 'python' ? 'except' : 'catch')
 const split = (v: unknown, d: string) => {
   const ws = String(v ?? '').trim().split(/\s+/).filter(Boolean).slice(0, 4)
-  return ws.length ? ws.map((w) => w.slice(0, 5)) : d.split(' ')
+  return ws.length ? ws.map((w) => w.slice(0, 6)) : d.split(' ')
 }
 const oneBad = (lo: number, hi: number) => {
   const ws = Array.from({ length: 3 }, () => String(rint(lo, hi)))
@@ -56,7 +58,8 @@ export const parse: Algorithm = {
         W.role(i, 'removed')
         if (!asked) t.ask({ q: `${w} is not a number. What is total after this?`, answer: String(total), wrong: ['nothing', String(total + 1)] })
         asked = true
-        t.step('fail', value ? `The call says: this failed. The adding is skipped.` : `The call fails. The rest of try is skipped, and the catch runs.`)
+        t.print(`skip ${w}`)
+        t.step('fail', value ? `The call says: this failed. The adding is skipped.` : `The call fails. The rest of try is skipped, and ${catcher(lang)} runs.`)
       })
       W.clear()
       T.clear()
@@ -112,7 +115,7 @@ export const way: Algorithm = {
         S.clear().pop()
         S.pop()
         t.print('no bill')
-        t.step('catch', 'bill has no catch, so its call ends too. main has one: no bill.')
+        t.step('catch', `bill has no ${catcher(lang)}, so its call ends too. main has one: no bill.`)
       }
     })
   },
@@ -176,9 +179,13 @@ export const hide: Algorithm = {
     const good = words.filter(isNum).map(Number)
     const sum = good.reduce((a, b) => a + b, 0)
     const low = Math.floor(sum / words.length)
-    const right = good.length ? String(Math.floor(sum / good.length)) : 'none'
+    const right = String(Math.floor(sum / (good.length || 1)))
     return trace((t) => {
       const G = t.grid('g', [...words.map((w) => [w, '', '']), ['', '', '']], { rowLabels: [...words.map(() => ''), 'average'], colLabels: ['word', 'hide it', 'say it'] })
+      if (!good.length) {
+        t.step('start', 'No number here, so there is no average. Put a mark in and run again.')
+        return
+      }
       t.step('start', 'Two programs read the same marks.')
       words.forEach((w, i) => {
         G.clear()
@@ -191,10 +198,11 @@ export const hide: Algorithm = {
       G.clear()
       G.set(words.length, 1, low)
       if (good.length < words.length) t.ask({ q: 'The first program counted a 0. What average does it get?', answer: String(low), wrong: [right, String(right === String(low + 10) ? low + 5 : low + 10)] })
+      t.print(String(low))
       t.step('hide', good.length < words.length ? `${low}. It looks like an answer, and nobody will ask.` : `${low}. Nothing had to be hidden.`)
       G.set(words.length, 2, right)
       G.role(words.length, 2, 'active')
-      t.print(good.length < words.length ? `${right}, ${words.length - good.length} skipped` : right)
+      t.print(`${right} ${words.length - good.length}`)
       t.step('say', good.length < words.length ? `${right}, with a word about what is missing.` : 'Both agree when all is well.')
     })
   },

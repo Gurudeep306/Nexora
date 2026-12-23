@@ -337,7 +337,8 @@ function Bar({ d }: { d: DrawBlock }) {
 
 function captionSpot(d: DrawBlock, side: 'top' | 'bottom' | 'right') {
   // Identifier on the side away from pointer tags.
-  if (side === 'bottom') return { x: d.w / 2, y: -9 }
+  // In the call stack it stays close to its box, inside the card's edge.
+  if (side === 'bottom') return { x: d.w / 2, y: d.block.halo ? -6 : -9 }
   return { x: d.w / 2, y: d.h + 17 }
 }
 
@@ -603,7 +604,7 @@ function StageBody({ pic, view, label, selected, onPick, ink = false }: StagePro
       {L.trays
         .filter((t) => !ink || t.named)
         .map((t) => (
-          <rect key={t.id} className="nm-tray" x={t.x} y={t.y} width={t.w} height={t.h} rx={ink ? R_BOX : 12} />
+          <rect key={t.id} className="nm-tray" data-refused={t.refused || undefined} x={t.x} y={t.y} width={t.w} height={t.h} rx={ink ? R_BOX : 12} />
         ))}
       {L.shapes.filter((c) => c.kind === 'set').map((c) => (
         <circle key={c.id} className="nm-set" cx={c.cx} cy={c.cy} r={c.r} opacity={pic.fresh.has(c.id) ? pic.fade : 1} />

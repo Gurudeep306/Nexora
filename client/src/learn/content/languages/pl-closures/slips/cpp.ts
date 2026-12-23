@@ -1,5 +1,7 @@
 import type { PackSlips } from '../../pack'
 import { prog } from '../../prog'
+import { swap } from '../../swap'
+import solutions from '../solutions/cpp'
 
 /** Wrong programs with a reply of their own (pages.ts, `slips`). Only the checker reads them. */
 const slips: PackSlips = {
@@ -36,6 +38,7 @@ int main() {
     std::cout << apply_times(add_three, n, x) << "\n";
 }
 `,
+    lost: swap(solutions.times, ['i < n; i++) x = f(x);', 'i < n; i++) f(x);']),
   },
   big: {
     zero: prog`
@@ -62,6 +65,7 @@ int main() {
     std::cout << std::count_if(xs.begin(), xs.end(), [](int k) { return k >= 10; }) << "\n";
 }
 `,
+    small: swap(solutions.big, ['k > 10', 'k < 10']),
   },
   running: {
     echo: prog`
@@ -118,6 +122,8 @@ int main() {
     for (auto& times : all) std::cout << times(x) << "\n";
 }
 `,
+    'two-only': swap(solutions.table, ['k <= 3', 'k < 3']),
+    plus: swap(solutions.table, ['n * k', 'n + k']),
   },
   evens: {
     all: prog`
@@ -153,6 +159,8 @@ int main() {
     std::cout << total << "\n";
 }
 `,
+    odd: swap(solutions.evens, ['n % 2 == 0', 'n % 2 != 0']),
+    'how-many': swap(solutions.evens, ['total += n', 'total++']),
   },
 }
 export default slips

@@ -31,16 +31,16 @@ print(a[0], b[0])                # @read`,
     'pl-mem-free': prog`
 def work(r):
     xs = [r, r]                  # @make
-                                 # @end
+    # its last line is done      # @end
 for r in range(1, rounds + 1):   # @start
     work(r)
 # the program goes on            # @done`,
     'pl-mem-depth': prog`
-def sum(n):                      # @call,full
+def add_up(n):                   # @call,full
     if n == 0:
         return 0                 # @base
-    return n + sum(n - 1)        # @ret
-print(sum(n))                    # @start,done`,
+    return n + add_up(n - 1)     # @ret
+print(add_up(n))                 # @start,done`,
   },
   syntax: {
     stack: [
@@ -70,12 +70,12 @@ print(sum(n))                    # @start,done`,
       ['None', 'points nowhere now: one arrow fewer'],
     ],
     depth: [
-      'def sum(n):\n    if n == 0:\n        ',
+      'def add_up(n):\n    if n == 0:\n        ',
       ['return 0', 'the stop: no further call'],
       '\n    return ',
       ['n +', 'still to do, so this frame waits'],
       ' ',
-      ['sum(n - 1)', 'one more frame'],
+      ['add_up(n - 1)', 'one more frame'],
     ],
   },
   bridge: {
@@ -128,10 +128,10 @@ work()`,
     },
     depth: {
       code: prog`
-def sum(n):
+def add_up(n):
     if n == 0:
         return 0
-    return n + sum(n - 1)`,
+    return n + add_up(n - 1)`,
       rows: {
         says: { code: 'RecursionError', look: 'RecursionError' },
         room: { code: '1000 calls', look: '1000 calls', note: 'A counter, not the real end of the stack.' },
@@ -193,9 +193,9 @@ print(*c)
     cleanup: {
       code: prog`
 kept = []
-for round in range(1, 5):
-    block = [round] * 1000
-    if round % 2 == 0:
+for turn in range(1, 5):
+    block = [turn] * 1000
+    if turn % 2 == 0:
         kept.append(block)   # another arrow: this one stays
 block = None
 print(len(kept))

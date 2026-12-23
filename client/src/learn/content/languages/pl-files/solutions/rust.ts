@@ -91,7 +91,7 @@ fn main() -> io::Result<()> {
 
     let best: i32 = match fs::read_to_string("best.txt") {
         Ok(text) => text.trim().parse().unwrap(),
-        Err(_) => 0,
+        Err(_) => -1,                       // lower than any score
     };
     if score > best {
         fs::write("best.txt", format!("{score}\n"))?;

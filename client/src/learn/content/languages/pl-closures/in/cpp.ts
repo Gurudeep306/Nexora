@@ -5,6 +5,9 @@ const pack: LangPack = {
   lang: 'cpp',
   animations: {
     'pl-fn-value': prog`
+int add_step(int n) {
+    return n + {=step};
+}
 int twice(int (*f)(int), int x) { // @call
     int once = f(x);             // @run1
     return f(once);              // @run2
@@ -29,12 +32,12 @@ auto make_counter(int count) {   // @make
 }
 // in main
 auto a = make_counter({=start});
-a();                             // @call1
-a();                             // @call2
+std::cout << a() << "\n";        // @call1
+std::cout << a() << "\n";        // @call2
 auto b = make_counter({=start}); // @second
-b();                             // @call3,done`,
+std::cout << b() << "\n";        // @call3,done`,
     'pl-fn-binding': prog`
-int n = first;                   // @start
+int n = {=n};                    // @start
 auto show = [n]() {              // @make
     return n;                    // @call
 };
@@ -536,6 +539,28 @@ std::cout << a(10) + b(10);` },
     'cl-lam-js': { answer: 1, explain: 'A lambda in C++ always has braces, so it needs return.' },
     'cl-bind-js': { answer: 0, explain: '[n] copied the number when the lambda was made. [&n] would give 7.' },
     'cl-hof-lazy': { answer: 0, explain: 'A view works only when somebody walks through it.' },
+    'cl-val-type': { options: ['`int apply(int f, int x)`', '`int apply(int (*f)(int), int x)`', '`int apply(f(int), int x)`'], answer: 1, miss: ['Then f is a number, and a number cannot be called.', '', 'f needs a type for what it gives back.'], explain: 'Read it from the name outwards: f is a pointer to a function that takes an int and gives an int.' },
+    'cl-lam-syntax': { options: ['`[](int k) { k * 2; }`', '`(int k) { return k * 2; }`', '`[](int k) { return k * 2; }`'], answer: 2, miss: ['It works the number out and throws it away. return is missing.', 'Without [] in front it is not a lambda.', ''], explain: '[] starts the lambda, and return hands the value back.' },
+    'cl-lam-fill': { code: prog`
+count_if(xs, [](int k) { return k > 4; });` },
+    'cl-cap-nonlocal': { code: prog`
+auto make_counter() {
+    return []() {
+        int count = 0;
+        return ++count;
+    };
+}` },
+    'cl-cap-java': { explain: '[count = 0] put it into the lambda itself. Whoever holds the lambda holds the count.' },
+    'cl-bind-py': { explain: '[k] copies the number of that round.', code: prog`
+std::vector<std::function<int()>> fs;
+for (int k = 0; k < 4; k++) fs.push_back([k]() { return k; });
+std::cout << fs[0]() << " " << fs[3]();` },
+    'cl-bind-cpp': { accept: ['10 20'], explain: '[n] copied the 10. [&n] uses the variable itself, and it is 20 by then.', code: prog`
+int n = 10;
+auto a = [n]() { return n; };
+auto b = [&n]() { return n; };
+n = 20;
+std::cout << a() << " " << b();` },
   },
 }
 export default pack

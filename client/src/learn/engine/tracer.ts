@@ -870,7 +870,12 @@ export class TCalls {
     this.s.calls.push({ id: nextId(), name, vars: Object.entries(vars).map(([n, v]) => ({ id: nextId(), name: n, v })) })
     return this
   }
-  /** Rooms: a word under a room's name ("not here"), 0 being the innermost room. */
+  /** A call that finds no room: drawn as a dashed card that never became a frame. */
+  refuse(name: string, note?: string) {
+    this.s.calls.push({ id: nextId(), name, vars: [], note, refused: true })
+    return this
+  }
+  /** A word under a room's or a call's name ("not here"), 0 being the innermost one. An empty word hides a call's "waiting". */
   note(text: string | undefined, up = 0) {
     const c = this.call(up)
     if (c) c.note = text
