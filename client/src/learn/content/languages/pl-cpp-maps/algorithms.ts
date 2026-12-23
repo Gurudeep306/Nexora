@@ -75,7 +75,7 @@ export const search: Algorithm = {
       }
       t.print('not there')
       t.step('miss', `${x} would have to be here. find hands back end. Only ${looks} of ${keys.length} keys were looked at.`)
-    })
+    }, { snug: true })
   },
 }
 
@@ -86,11 +86,11 @@ export const count: Algorithm = {
   title: 'Counting with one line',
   blurb: 'freq[w] hands you the number stored for w. If there is none, it makes one first, with 0 in it.',
   legend: { active: 'changed now', window: 'made just now', dim: 'counted' },
-  inputs: [{ name: 's', label: 'Words', type: 'string', default: 'tea milk tea egg tea' }],
+  inputs: [{ name: 's', label: 'Words', type: 'string', default: 'tea milk tea tea' }],
   random: () => ({ s: Array.from({ length: 5 }, () => ['tea', 'milk', 'egg', 'rice'][rint(0, 3)]).join(' ') }),
   code: {},
   run: (inp) => {
-    const w = words(inp.s, 'tea milk tea egg tea', 6)
+    const w = words(inp.s, 'tea milk tea tea', 6)
     const room = new Set(w).size
     return trace((t) => {
       const W = t.array('w', w, { label: 'words', index: false })
@@ -124,7 +124,7 @@ export const count: Algorithm = {
       W.clear().ptr('w', null)
       for (const [k, n] of [...freq].sort((a, b) => (a[0] < b[0] ? -1 : 1))) t.print(`${k} ${n}`)
       t.step('after', 'Printed in the order of the keys, not the order they came in.')
-    })
+    }, { snug: true })
   },
 }
 
@@ -165,7 +165,7 @@ export const bound: Algorithm = {
       }
       t.print(best ? String(T.v(best)) : 'no bus')
       t.step('after', best ? `Nothing below. The last possible one, ${T.v(best)}, is the answer.` : 'None was possible, so the answer is end.')
-    })
+    }, { snug: true })
   },
 }
 
@@ -177,32 +177,32 @@ export const buckets: Algorithm = {
   blurb: 'A hash turns the key into a bucket number. No comparing on the way, and no order either.',
   legend: { active: 'the new key', found: 'found', dim: 'its bucket' },
   inputs: [
-    { name: 'a', label: 'Keys', type: 'array', default: '12 7 22 9', maxLen: 6 },
-    { name: 'x', label: 'Then find', type: 'number', default: '22', min: 0, max: 99 },
+    { name: 'a', label: 'Keys', type: 'array', default: '12 7 23 9', maxLen: 6 },
+    { name: 'x', label: 'Then find', type: 'number', default: '23', min: 0, max: 99 },
   ],
   random: () => {
-    const a = [...new Set(rarr(5, 1, 60))]
+    const a = [...new Set(rarr(4, 1, 60))]
     return { a: a.join(' '), x: String(a[rint(0, a.length - 1)]) }
   },
   code: {},
   run: (inp) => {
-    const keys = [...new Set(list(inp, [12, 7, 22, 9], 6))].map((k) => Math.abs(k))
-    const x = num(inp.x, 22, 0, 99)
-    const m = 5
+    const keys = [...new Set(list(inp, [12, 7, 23, 9], 6))].map((k) => Math.abs(k))
+    const x = num(inp.x, 23, 0, 99)
+    const m = 4
     return trace((t) => {
       const H = t.hash('s', m, { label: 's' })
-      t.step('start', 'Five buckets. For a whole number, the bucket is the remainder after dividing by 5.')
+      t.step('start', 'Four buckets. For a whole number, the bucket is the remainder after dividing by 4.')
       keys.forEach((k, i) => {
         const b = k % m
         const crowd = H.buckets[b].length
-        if (i === 1) t.ask({ q: `Which bucket will ${k} go to?`, answer: String(b), wrong: [String((b + 1) % m), String((b + 3) % m)], why: `${k} divided by 5 leaves ${b}.` })
+        if (i === 1) t.ask({ q: `Which bucket will ${k} go to?`, answer: String(b), wrong: [String((b + 1) % m), String((b + 3) % m)], why: `${k} divided by 4 leaves ${b}.` })
         const at = H.insert(b, k)
         H.clear().role(b, at, 'active')
-        t.step('insert', crowd ? `${k} leaves ${b} too. The bucket is taken, so ${k} joins the chain.` : `${k} divided by 5 leaves ${b}: bucket ${b}.`)
+        t.step('insert', crowd ? `${k} leaves ${b} too. The bucket is taken, so ${k} joins the chain.` : `${k} divided by 4 leaves ${b}: bucket ${b}.`)
       })
       const b = x % m
       H.clear().role(b, null, 'active')
-      t.step('find', `Find ${x}: bucket ${b}, at once. The other four are never opened.`)
+      t.step('find', `Find ${x}: bucket ${b}, at once. The other three are never opened.`)
       const at = H.find(b, x)
       H.clear()
       if (at >= 0) H.role(b, at, 'found')
@@ -210,7 +210,7 @@ export const buckets: Algorithm = {
       t.step('find', at >= 0 ? `Then walk its short chain: ${at + 1} look${at ? 's' : ''}.` : `${x} is not in this chain, so it is nowhere.`)
       H.clear()
       t.step('after', 'When the chains get long, the container takes more buckets and puts every key in again.')
-    })
+    }, { snug: true })
   },
 }
 
@@ -256,7 +256,7 @@ export const same: Algorithm = {
       N.clear().set(0, '')
       t.print(String(S.length))
       t.step('after', S.length < w.length ? 'To keep both, the order must tell them apart: length first, then the alphabet.' : 'All lengths were different, so everyone got in.')
-    })
+    }, { snug: true })
   },
 }
 

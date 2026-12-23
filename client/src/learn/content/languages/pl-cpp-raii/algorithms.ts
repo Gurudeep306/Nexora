@@ -43,7 +43,7 @@ export const scope: Algorithm = {
       t.step('free', 'The brace destroys p, u and n. u frees its block on the way.')
       S.clear()
       t.step('after', way === 'end' ? 'Nothing is lost, this time. Try 0, or a number below 0.' : 'The block of p is still there, and nobody knows its address any more: a leak.')
-    })
+    }, { snug: true })
   },
 }
 
@@ -76,7 +76,7 @@ export const unique: Algorithm = {
       S.pop().drop('o')
       t.step('end', 'take ends, p is destroyed, and the int with it.')
       t.step('after', 'main has two empty pointers left. Nobody ever wrote delete.')
-    })
+    }, { snug: true })
   },
 }
 
@@ -110,7 +110,7 @@ export const shared: Algorithm = {
       }
       S.clear().drop('o')
       t.step('after', 'Whoever brings the count to 0 deletes the song. It does not matter who that is.')
-    })
+    }, { snug: true })
   },
 }
 
@@ -154,7 +154,7 @@ export const ring: Algorithm = {
         S.clear()
         t.step('after', 'A leak, without a single new in sight. Now try weak.')
       }
-    })
+    }, { snug: true })
   },
 }
 

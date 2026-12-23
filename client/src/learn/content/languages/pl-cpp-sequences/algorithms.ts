@@ -26,7 +26,7 @@ export const grow: Algorithm = {
   run: (inp) => {
     const n = num(inp.n, 5, 1, 9)
     return trace((t) => {
-      const block = (id: string, values: number[], cap: number) => t.array(id, values, { label: `block with room for ${cap}`, capacity: cap, index: false })
+      const block = (id: string, values: number[], cap: number) => t.array(id, values, { label: `block with room for ${cap}`, capacity: cap, index: false, dense: true })
       let id = 'a'
       let asked = false
       let cap = 1
@@ -66,7 +66,7 @@ export const grow: Algorithm = {
       A.clear()
       t.print(`${v.length} ${cap}`)
       t.step('after', `${n} push${n === 1 ? '' : 'es'}, and only ${moved} move${moved === 1 ? '' : 's'}. Doubling keeps the moves below 2 for each push.`, vars())
-    })
+    }, { snug: true })
   },
 }
 
@@ -107,7 +107,7 @@ export const shift: Algorithm = {
       t.step('insert', a.length - k ? `Now position ${k} is free for 99.` : 'Nothing is in the way. 99 goes at the end.')
       A.clear()
       t.step('after', a.length - k ? `One insert, ${items(a.length - k)} moved. At the front it is always all of them.` : 'No moves at all. That is why push_back is the fast one.')
-    })
+    }, { snug: true })
   },
 }
 
@@ -146,7 +146,7 @@ export const blocks: Algorithm = {
       D.clear().role(r, c, 'found')
       t.print(String(D.rows[r][c]))
       t.step('read', `Then the place inside it: ${D.rows[r][c]}. Two steps, however long the deque is.`)
-    })
+    }, { snug: true })
   },
 }
 
@@ -186,7 +186,7 @@ export const link: Algorithm = {
       t.step('insert', `A new box for ${x}. ${at ? 'Its two neighbours now point to it' : 'Its neighbour now points to it'}. Nobody else notices.`)
       L.clear()
       t.step('after', 'The insert was cheap. Walking to the place was not.')
-    })
+    }, { snug: true })
   },
 }
 
@@ -204,10 +204,10 @@ export const cost: Algorithm = {
     const n = num(inp.n, 1000, 10, 100000)
     const half = Math.floor(n / 2)
     const rows: { name: string; step: string; cells: [number, number, number]; note: string }[] = [
-      { name: 'add at the back', step: 'back', cells: [1, 1, 1], note: 'Adding at the back is cheap everywhere. The vector sometimes moves house, but rarely.' },
-      { name: 'add at the front', step: 'front', cells: [n + 1, 1, 1], note: `At the front the vector shifts all ${n} items.` },
-      { name: 'read the middle', step: 'read', cells: [1, 1, half + 1], note: `The list has to walk ${half} boxes to get there.` },
-      { name: 'insert in the middle', step: 'insert', cells: [half + 1, half + 1, half + 1], note: 'In the middle nobody wins: two of them shift, and the list walks.' },
+      { name: 'add at back', step: 'back', cells: [1, 1, 1], note: 'Adding at the back is cheap everywhere. The vector sometimes moves house, but rarely.' },
+      { name: 'add at front', step: 'front', cells: [n + 1, 1, 1], note: `At the front the vector shifts all ${n} items.` },
+      { name: 'read middle', step: 'read', cells: [1, 1, half + 1], note: `The list has to walk ${half} boxes to get there.` },
+      { name: 'insert middle', step: 'insert', cells: [half + 1, half + 1, half + 1], note: 'In the middle nobody wins: two of them shift, and the list walks.' },
     ]
     return trace((t) => {
       const G = t.grid('g', rows.map(() => [null, null, null]), { label: `Items touched, with ${n} in the container`, rowLabels: rows.map((r) => r.name), colLabels: ['vector', 'deque', 'list'] })
@@ -224,7 +224,7 @@ export const cost: Algorithm = {
       })
       G.clear()
       t.step('after', 'The vector is good at what programs do most: add at the back, read anywhere. Start with it.')
-    })
+    }, { snug: true })
   },
 }
 

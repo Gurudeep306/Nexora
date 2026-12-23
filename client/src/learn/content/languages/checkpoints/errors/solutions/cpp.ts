@@ -20,7 +20,9 @@ int main() {
         std::string name, text;
         std::cin >> name >> text;
         try {
-            int amount = std::stoi(text);
+            std::size_t used = 0;
+            int amount = std::stoi(text, &used);
+            if (used < text.size()) throw std::invalid_argument("letters left over");
             good.push_back(name + " " + std::to_string(amount));
         } catch (const std::invalid_argument&) {
             std::cout << "Line " << i << ": not a number\n";
@@ -32,18 +34,20 @@ int main() {
 const check = swap(
   read,
   [MAIN, `int to_amount(const std::string& text) {
+    std::size_t used = 0;
     int amount;
     try {
-        amount = std::stoi(text);
+        amount = std::stoi(text, &used);
     } catch (const std::invalid_argument&) {
         throw std::invalid_argument("not a number");
     }
+    if (used < text.size()) throw std::invalid_argument("not a number");
     if (amount <= 0) throw std::invalid_argument("not above 0");
     return amount;
 }
 
 ${MAIN}`],
-  ['int amount = std::stoi(text);\n            good', 'int amount = to_amount(text);\n            good'],
+  ['std::size_t used = 0;\n            int amount = std::stoi(text, &used);\n            if (used < text.size()) throw std::invalid_argument("letters left over");\n            good', 'int amount = to_amount(text);\n            good'],
   [String.raw`catch (const std::invalid_argument&) {
             std::cout << "Line " << i << ": not a number\n";`, String.raw`catch (const std::invalid_argument& e) {
             std::cout << "Line " << i << ": " << e.what() << "\n";`],

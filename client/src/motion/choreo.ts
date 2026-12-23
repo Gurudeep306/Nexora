@@ -74,7 +74,7 @@ export function wiresOf(f: Frame): Wire[] {
 /** Rectangle of a block's reference compartment (where its arrow starts). */
 export function refCell(b: Block, r: Rect, key: string): Rect {
   if (b.shape === 'record') {
-    const w = refWidth
+    const w = refWidth(b)
     const lefts = b.fields.filter((f) => f.ref && f.left)
     const rights = b.fields.filter((f) => f.ref && !f.left)
     const l = lefts.findIndex((f) => f.key === key)
@@ -89,7 +89,7 @@ export function refCell(b: Block, r: Rect, key: string): Rect {
 export function dataCell(b: Block, r: Rect): Rect {
   const lefts = b.fields.filter((f) => f.ref && f.left).length
   const rights = b.fields.filter((f) => f.ref && !f.left).length
-  return { x: r.x + lefts * refWidth, y: r.y, w: r.w - (lefts + rights) * refWidth, h: r.h }
+  return { x: r.x + lefts * refWidth(b), y: r.y, w: r.w - (lefts + rights) * refWidth(b), h: r.h }
 }
 
 /** Height of a reference's dot. With references on both sides, the two lines run apart (next above, prev below). */

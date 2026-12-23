@@ -25,6 +25,7 @@ const slips: PackSlips = {
   top: {
     smallest: swap(s.top, ['sold[b].cmp(&sold[a])', 'sold[a].cmp(&sold[b])']),
     all: swap(s.top, ['.take(3)', '']),
+    turned: swap(s.top, ['sold[b].cmp(&sold[a]));\n', 'sold[a].cmp(&sold[b]));\n    names.reverse();\n']),
   },
   seats: {
     apart: swap(s.seats, ['row.contains(&wanted)', "row.matches('.').count() >= wanted.len()"]),
