@@ -581,7 +581,8 @@
       "pitfalls": [
         "Thinking the parser recognises keywords because grammar rules mention them — the grammar uses token names produced by the scanner."
       ],
-      "verification": "Tools like lex/flex list keywords as patterns (or table lookups) in the scanner specification, confirming they are recognised there."
+      "verification": "Tools like lex/flex list keywords as patterns (or table lookups) in the scanner specification, confirming they are recognised there.",
+      "shortcut": "Keywords are whole words, and only one phase makes words out of characters: the lexical analysis. That is C.\n\n- **Works when:** a question asks who first **recognises** a word, a number or an operator.\n- **Fails when:** it asks who finds a keyword at a **wrong place**. `else` without `if` is found by the parser."
     },
     "cse-2011-cs-2": {
       "approach": "A layer-4 firewall sees only IP and TCP/UDP/ICMP headers (addresses, ports, protocol numbers) plus the time. Check which rule needs information that is not in those headers.",
@@ -1658,7 +1659,8 @@
       "pitfalls": [
         "Confusing lexical analysis with parsing, which needs a PDA."
       ],
-      "verification": "lex/flex compile token regular expressions into a DFA table."
+      "verification": "lex/flex compile token regular expressions into a DFA table.",
+      "shortcut": "Tokens are regular, and the machine for regular languages is the finite automaton. “Necessary and sufficient” asks for the weakest one: A.\n\n- **Works when:** the question is about words, numbers and operators.\n- **Fails when:** comments may be **nested** inside each other. Then the scanner must count, and a finite automaton is too weak."
     },
     "cse-2011-cs-20": {
       "approach": "Effective access time = normal access time + (page-fault rate) × (fault service time); convert 10 ms to ns before combining.",

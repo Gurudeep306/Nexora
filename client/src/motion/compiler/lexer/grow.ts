@@ -15,7 +15,7 @@ export function growsTo(piece: string, lang: Language): string | null {
   if (lang === 'pascal' && piece === '(') return '(*'
   if (lang === 'c' && piece === '.') return '.5'
   // 'it''s' is one Pascal string: a closing quote may be the first half of a doubled one.
-  if (lang === 'pascal' && piece[0] === "'") return `${piece}s'`
+  if (lang === 'pascal' && piece[0] === "'") return `${piece}'s'`
   return null
 }
 

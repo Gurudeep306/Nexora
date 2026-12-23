@@ -718,7 +718,8 @@
           "reason": "Front-end information can be passed down; it is not unusable elsewhere."
         }
       ],
-      "verification": "Standard motivation for IR-level optimisation in compiler texts."
+      "verification": "Standard motivation for IR-level optimisation in compiler texts.",
+      "shortcut": "Intermediate code knows no machine. What is done on it is done for every machine: portability, A.\n\n- **Works when:** the optimization needs no fact about the machine.\n- **Fails when:** it does, such as choosing registers or cheaper instructions. That is done on machine code, in the back end."
     },
     "cse-2008-cs-13": {
       "approach": "Run the recognisers of $L$ and $\\overline{L}$ in parallel; one of them must accept, so membership is always decided.",

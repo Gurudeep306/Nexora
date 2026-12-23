@@ -100,10 +100,12 @@ export function throughPhases(line: string): Phases {
     const a = value.get(l.a) ?? l.a
     const b = l.b === undefined ? undefined : (value.get(l.b) ?? l.b)
     if (l.op === 'real' && constant(a)) value.set(l.to, real(a))
-    else if (b !== undefined && constant(a) && constant(b) && !(l.op === '/' && Number(b) === 0)) {
+    else if (b !== undefined && constant(a) && constant(b) && !(l.op === '/' && Number(b) === 0 && b.includes('.'))) {
       const whole = !a.includes('.') && !b.includes('.')
       const [x, y] = [Number(a), Number(b)]
+      if (whole && l.op === '/' && y === 0) throw new Error('A division by 0 has no value.')
       const v = l.op === '+' ? x + y : l.op === '-' ? x - y : l.op === '*' ? x * y : whole ? Math.trunc(x / y) : x / y
+      if (whole && (v < 0 || String(v).length > 7)) throw new Error('Use smaller constants, and none that give a negative number.')
       if (v < 0 || String(v).length > 7) kept.push({ ...l, a, b })
       else value.set(l.to, whole ? String(v) : real(String(v)))
     } else kept.push({ ...l, a, b })
@@ -129,7 +131,7 @@ export function throughPhases(line: string): Phases {
   const load = (t: string) => {
     if (reg.has(t)) return reg.get(t)!
     const to = `R${++r}`
-    machine.push(`LDF ${to}, ${constant(t) ? `#${t}` : t}`)
+    machine.push(`LDF ${to}, ${constant(t) ? `#${real(t)}` : t}`)
     return to
   }
   const operand = (t: string) => (constant(t) ? `#${real(t)}` : load(t))

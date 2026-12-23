@@ -880,7 +880,8 @@
       "pitfalls": [
         "Matching BNF with LL(1) — BNF can express any CFG, not just LL(1) ones."
       ],
-      "verification": "Lex ↔ regular expressions and YACC ↔ LALR(1) are the standard tool pairs; the remaining two fall into place."
+      "verification": "Lex ↔ regular expressions and YACC ↔ LALR(1) are the standard tool pairs; the remaining two fall into place.",
+      "shortcut": "Begin with the two tools: Yacc takes LALR(1), recursive descent needs LL(1). Lexical analysis takes regular expressions, and BNF gets what is left: (i)–(d), (ii)–(a), (iii)–(b), (iv)–(c).\n\n- **Works when:** each item is used once, so the last pair comes free.\n- **Fails when:** an item may be used twice. Then LL(1) and LALR(1) grammars could both go with BNF, because it can write any context-free grammar."
     },
     "cse-1994-a-3-6": {
       "approach": "BCNF guarantees a lossless decomposition but not dependency preservation; a single counterexample shows the statement is false.",
@@ -1501,7 +1502,8 @@
           "reason": "False: compilers can and do generate target code directly from source."
         }
       ],
-      "verification": "Standard textbook motivation for intermediate code (retargeting)."
+      "verification": "Standard textbook motivation for intermediate code (retargeting).",
+      "shortcut": "“Abstract machine” means: no real machine is meant yet. So only the back end changes for a new machine. The word for this is portability: C.\n\n- **Works when:** a question asks why there is a code in between.\n- **Fails when:** it asks for the **price** of that code. It is one translation more, so compiling takes longer."
     },
     "cse-1994-a-13": {
       "approach": "Ask which policy looks only at *load time*: FIFO evicts the oldest-loaded page regardless of how often it is used.",

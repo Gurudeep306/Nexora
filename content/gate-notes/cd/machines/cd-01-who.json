@@ -3,6 +3,6 @@
   "view": "pipeline/who",
   "title": "Which phase reports it?",
   "data": {
-    "line": "int x; x = 08 + y;"
+    "line": "int x; x = 8 + y;"
   }
 }

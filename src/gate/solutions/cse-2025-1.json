@@ -1112,7 +1112,7 @@
           "reason": "True: the lexical analyser installs identifiers in the symbol table as it creates tokens."
         }
       ],
-      "shortcut": "Code generation must know each variable's address/size — that comes from the symbol table, so it is definitely needed after parsing.",
+      "shortcut": "Code generation needs the offset of every variable, and it comes after parsing. So “not required after parsing” is false: C.\n\n- **Works when:** a statement ends the life of the table before the last phase.\n- **Fails when:** it says “not required at **run time**”. That is true for a normal compiled program.",
       "pitfalls": [
         "Rejecting (D) because the table is also filled by later phases — it is still created in lexical analysis.",
         "Thinking only the parser uses the symbol table."

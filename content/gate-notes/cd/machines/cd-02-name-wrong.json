@@ -1,6 +1,7 @@
 {
   "kind": "versus",
   "title": "Two loops are not one loop",
+  "hint": "Both machines read the same string. L is a letter, D a digit.",
   "machines": [
     {
       "name": "One loop",

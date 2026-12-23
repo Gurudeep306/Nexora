@@ -1467,7 +1467,8 @@
           "reason": "The compiler is an ordinary program loaded on demand."
         }
       ],
-      "verification": "Classic resident-monitor design keeps the loader (with the job-sequencing control) permanently in memory."
+      "verification": "Classic resident-monitor design keeps the loader (with the job-sequencing control) permanently in memory.",
+      "shortcut": "Each of the others is a program that must first be brought into memory. The loader brings them, so it must be there already: C.\n\n- **Works when:** one program is needed before every other one can start.\n- **Fails when:** the question asks what must be in memory while a program is **translated**. Then it is the compiler or the assembler."
     },
     "cse-1998-a-26": {
       "approach": "Use the known power hierarchy of LR parsers: $\\text{LR}(0)\\subset\\text{SLR}(1)\\subset\\text{LALR}(1)\\subset\\text{CLR}(1)$.",

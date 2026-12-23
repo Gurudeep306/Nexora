@@ -4145,7 +4145,7 @@
         "number": 13,
         "matchesKey": true
       },
-      "shortcut": "$9$ chunks, plus one extra token for every chunk that starts with a digit and contains a letter ($23mm$, $7z$, $14A$, $8H$): $9 + 4 = 13$.",
+      "shortcut": "There are 9 chunks. Four of them start with a digit and contain a letter: `23mm`, `7z`, `14A`, `8H`. $9 + 4 = 13$.\n\n- **Works when:** a number is digits only, and a name may contain digits.\n- **Fails when:** a name is letters only. Then `x1` and `zz5` are cut in two as well.",
       "pitfalls": [
         "Splitting $x1$ or $zz5$ — an $id$ may contain digits after its first letter.",
         "Treating $23mm$ as one token or as an error — longest match gives $number$ then $id$.",

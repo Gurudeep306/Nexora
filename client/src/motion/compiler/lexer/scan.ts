@@ -55,13 +55,15 @@ function comment(s: string, i: number, lang: Language): string | null | 'open' {
 /** A quoted piece that starts at i, or 'open' when its line ends first. */
 function quoted(s: string, i: number, lang: Language): string | 'open' {
   const q = s[i]
+  /** In Pascal '' may be a whole string or the first half of a doubled quote: kept in case the longer reading fails. */
+  let whole = 0
   for (let j = i + 1; j < s.length && s[j] !== '\n'; j++) {
     if (lang === 'c' && s[j] === '\\') j++
     // Pascal writes a quote inside a string twice: 'it''s'.
-    else if (lang === 'pascal' && s[j] === q && s[j + 1] === q) j++
+    else if (lang === 'pascal' && s[j] === q && s[j + 1] === q) whole = ++j
     else if (s[j] === q) return s.slice(i, j + 1)
   }
-  return 'open'
+  return whole ? s.slice(i, whole) : 'open'
 }
 
 export function scan(s: string, lang: Language = 'c'): Scan {

@@ -1509,7 +1509,8 @@
           "reason": "The linker works on the compiler's output modules, not as an interface between compiler and user."
         }
       ],
-      "verification": "Standard system-software definition (link editor = linkage editor)."
+      "verification": "Standard system-software definition (link editor = linkage editor).",
+      "shortcut": "Take the definition literally: a linker joins files, so it matches **external names** with their places. Only B says that.\n\n- **Works when:** an option names something that crosses the border of a file.\n- **Fails when:** parameters are matched. For macros the preprocessor does it, and for calls the compiler."
     },
     "cse-1991-a-3-v": {
       "approach": "The 8085 multiplexes A7–A0 with D7–D0 on AD7–AD0. ALE (Address Latch Enable) is pulsed high in T1 of each machine cycle so that an external latch (e.g. 74LS373) captures the low address byte.",

@@ -614,7 +614,8 @@
           "reason": "The loader relocates addresses of an already linked program; static cross-module references are already resolved."
         }
       ],
-      "verification": "Compiling M1 with `cc -c` succeeds; the \"undefined reference\" error appears only at the `ld` step if M2 is missing."
+      "verification": "Compiling M1 with `cc -c` succeeds; the \"undefined reference\" error appears only at the `ld` step if M2 is missing.",
+      "shortcut": "Which stage is the first to see both files? The linker: C.\n\n- **Works when:** both modules are linked statically.\n- **Fails when:** $M_2$ is a shared library. Then the reference is resolved at load time or at run time."
     },
     "cse-2004-cs-10": {
       "approach": "With one register and the left operand required in it, evaluate E2 first and park it in memory; then E1 ends in the register and SUB can use E2 straight from memory — no extra store/reload of E1.",

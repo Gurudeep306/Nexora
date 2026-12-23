@@ -758,7 +758,8 @@
       "pitfalls": [
         "Real compilers merge parsing with typedef lookup (the \"lexer hack\"), which makes the error look syntactic, but in the textbook seven-phase model it is semantic."
       ],
-      "verification": "The official GATE key is (C)."
+      "verification": "The official GATE key is (C).",
+      "shortcut": "Put `id` for every name: `id id;` is the form of a declaration. The parser accepts it, so an unknown type name is a semantic error: C.\n\n- **Works when:** an unknown word stands where a **type name** may stand.\n- **Fails when:** it stands where no name may stand. `int Integer x;` is a syntax error."
     },
     "cse-2021-2-cs-4": {
       "approach": "Concept tested: **the smallest normalised number**. Normalised values need an exponent field from 1 to 254; the smallest is field 1 with fraction 0, i.e. $1.0 \\times 2^{-126}$.",
