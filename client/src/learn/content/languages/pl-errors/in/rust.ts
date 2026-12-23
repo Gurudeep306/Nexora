@@ -7,11 +7,11 @@ const pack: LangPack = {
     'pl-err-parse': prog`
 let mut total = 0;               // @start
 for word in words {
-    match word.parse::<i32>() {  // @try
-        Ok(n) => total += n,     // @add
-        Err(_) =>                // @fail
-            println!("skip {word}"),
-    }
+  match word.parse::<i32>() {    // @try
+    Ok(n) => total += n,         // @add
+    Err(_) =>                    // @fail
+      println!("skip {word}"),
+  }
 }
 println!("{total}");             // @done`,
     'pl-err-way': prog`

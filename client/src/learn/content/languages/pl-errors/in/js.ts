@@ -49,7 +49,8 @@ average = total / words.length;
 console.log(floor(average));     // @hide
 // say it
 average = total / count;
-console.log(floor(average), skipped); // @say`,
+console.log(                     // @say
+  floor(average), skipped);`,
   },
   syntax: {
     catch: [

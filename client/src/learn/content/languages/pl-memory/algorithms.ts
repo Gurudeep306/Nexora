@@ -173,6 +173,7 @@ export const memFree: Algorithm = {
       for (let r = 1; r <= rounds; r++) {
         const id = `b${r}`
         S.clear().push('work', {}).object(id, `Block ${r}`, [r, r]).ref('xs', id).role('xs', 'active')
+        if (collected) for (let k = 1; k < r; k++) S.put(`b${k}`, 0, k, 'dim').put(`b${k}`, 1, k, 'dim')
         t.step('make', r === 1 ? 'work makes a block. xs is the only arrow to it.' : `Call ${r} makes a block of its own.`)
         if (lang === 'c') {
           S.clear().drop(id).set('xs', 'old address')
