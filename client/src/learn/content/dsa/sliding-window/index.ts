@@ -2,6 +2,7 @@ import { assembleTopic } from '../../assemble'
 import { algorithms } from './algorithms'
 import { fixedWindow, variableWindow, windowMap } from './pages1'
 import { chapterTest, cheatsheet, countingWindows, matchWindow, windowMaximum } from './pages2'
+import { codeQuestions } from './problems'
 import { questions } from './questions'
 
 export default assembleTopic({
@@ -20,4 +21,5 @@ export default assembleTopic({
   ],
   questions,
   algorithms,
+  codeQuestions,
 })
