@@ -10,11 +10,11 @@ Part 27 of [PARTS.md](../PARTS.md). Whoever writes here wrote none of the lesson
 | [04.md](04.md) | conditions, if and patterns | PR 699, `05eee7a`; again at `0b1cecbc` and `bd7de09b` |
 | [05.md](05.md) | functions, scope, passing, recursion and closures | `75afb82d` |
 | [06.md](06.md) | arrays, grids, strings, maps and iteration | `fcabd7b8` |
-| [07.md](07.md) | memory, records, debugging, errors and files | PR 714, `a13c7ce8` |
+| [07.md](07.md) | memory, records, debugging, errors and files | PR 714, `a13c7ce8`; again at PR 774, `15848455` |
 
 ## Where it stands (2026-12-23)
 
-**Seven stops have twelve yeses: Loops and the six of Start and Values**, the six once PR 771 is in the launch branch. Twenty-five stops have been read. The shared faults
+**Twelve stops have twelve yeses: Loops, the six of Start and Values** once PR 771 is in the launch branch, **and memory, records, debugging, errors and files** once PR 774 is. Twenty-five stops have been read. The shared faults
 E1 to E10 and E12 ([01.md](01.md)) are fixed in the format, so line 11 is now each stop's own: some pictures still have words that are too small, and `first-screen.cjs`
 measures them. Stops marked * were read before that fix, and their line 11 is judged at the next look. Numbers in the tables are the lines of the quality bar, PLAN §9.
 
@@ -40,15 +40,15 @@ measures them. Stops marked * were read before that fix, and their line 11 is ju
 | `pl-strings` | 1, 3 to 9, 12 | 2, 10, 11 | |
 | `pl-maps-sets` | 1, 3, 7 to 9, 12 | 2, 4, 5, 6, 10, 11 | |
 | `pl-iteration` | 1, 5, 7 to 9, 12 | 2, 3, 4, 6, 10, 11 | |
-| `pl-memory` * | 1, 3 to 6, 8 to 10, 12 | 2, 7, 11 | |
-| `pl-structs` * | 1, 3 to 10, 12 | 2, 11 | |
-| `pl-debugging` * | 1, 2, 4 to 10, 12 | 3, 11 | |
-| `pl-errors` * | 1, 3 to 5, 7 to 10, 12 | 2, 6, 11 | |
-| `pl-files` * | 1, 4 to 10, 12 | 2, 3, 11 | |
+| `pl-memory` (second look) | 1 to 12 | | |
+| `pl-structs` (second look) | 1 to 12 | | |
+| `pl-debugging` (second look) | 1 to 12 | | |
+| `pl-errors` (second look) | 1 to 12 | | |
+| `pl-files` (second look) | 1 to 12 | | |
 
 ## What was done, and what was not
 
-This is the first look at the first ten stops. [05.md](05.md), [06.md](06.md) and [07.md](07.md) say what was done for theirs. What the later looks did is in [01.md](01.md), [03.md](03.md) and [04.md](04.md).
+This is the first look at the first ten stops. [05.md](05.md), [06.md](06.md) and [07.md](07.md) say what was done for theirs. What the later looks did is in [01.md](01.md), [03.md](03.md), [04.md](04.md) and [07.md](07.md).
 
 Done:
 
