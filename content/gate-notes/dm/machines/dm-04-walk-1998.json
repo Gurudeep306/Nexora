@@ -1,0 +1,11 @@
+{
+ "kind": "discrete",
+ "view": "relations/walk",
+ "title": "The digraph of the question",
+ "hint": "Only ticks at which someone is back are shown.",
+ "data": {
+  "tries": [
+   "ab bc ca de ef fg gh hd"
+  ]
+ }
+}

@@ -1546,6 +1546,7 @@
           "reason": "Wrong direction: e.g. $(0,1) \\in S$ but $1 \\le 0$ is false."
         }
       ],
+      "shortcut": "Test two pairs. $(0,0)$ must be in, because the closure is reflexive: A and C are out. $(0,1)$ is in $S$ itself, and $y \\le x$ does not contain it: D is out. B is left.\n\n- **Works when:** the options are inequalities. One loop and one given pair separate all four.\n- **Fails when:** only the **transitive** closure is asked. Then $(0,0)$ is not in it, and the answer is $y>x$.",
       "pitfalls": [
         "Forgetting the zero-step (reflexive) pairs and choosing $y > x$."
       ],

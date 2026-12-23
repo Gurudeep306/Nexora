@@ -246,6 +246,7 @@
         "value": "Symmetry only",
         "matchesKey": true
       },
+      "shortcut": "“$\\ne$” reads the same from both sides, so it is symmetric. Now take one step and come back: $1 \\ne 2$ and $2 \\ne 1$. This one trip breaks transitive ($1 \\ne 1$ is false) and antisymmetric together. No element differs from itself, so reflexive goes too.\n\n- **Works when:** a relation is symmetric and has no loops, but at least one pair.\n- **Fails when:** the set has one element. Then $\\ne$ is empty, so it is also transitive and antisymmetric.",
       "pitfalls": [
         "Calling it irreflexive-therefore-antisymmetric — antisymmetry fails on any pair $(a,b),(b,a)$ with $a\\ne b$."
       ],

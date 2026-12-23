@@ -2463,7 +2463,7 @@
           "reason": "4 counts only the possible numbers of blocks $k=1..4$."
         }
       ],
-      "shortcut": "Bell numbers: $1,1,2,5,15,52$ for $n=0..5$ — recall $B_4=15$ directly.",
+      "shortcut": "Count partitions, not relations. From memory 1, 2, 5, **15**, or by sizes: one block 1, $3+1$ gives 4, $2+2$ gives 3, $2+1+1$ gives 6, all single 1. The sum is 15, option A.\n\n- **Works when:** all equivalence relations are asked. Each partition is exactly one of them.\n- **Fails when:** the classes have names, such as rooms. Then there are more: into 2 named rooms $2^4=16$ ways.",
       "pitfalls": [
         "Counting reflexive/symmetric relations instead of partitions.",
         "For the $2+2$ split, forgetting to divide $\\binom42$ by 2."
@@ -3660,6 +3660,7 @@
         "value": "Proof: $E$ is reflexive (from $R$ reflexive), symmetric (its definition is symmetric in $a,b$) and transitive (apply transitivity of $R$ in both directions).",
         "matchesKey": true
       },
+      "shortcut": "Match the givens to the goals. Reflexive of $E$ comes from reflexive of $R$, transitive from transitive, each used twice. Symmetric is free: the condition “$(a,b)$ and $(b,a)$” reads the same when $a$ and $b$ change places.\n\n- **Works when:** the new relation is $R$ together with its mirror image, joined by “and”.\n- **Fails when:** it is joined by “or”. Then $a\\,E\\,b$ and $b\\,E\\,c$ may use arrows in opposite directions, and transitive is lost.",
       "pitfalls": [
         "Transitivity must be shown for both $(a,c)$ and $(c,a)$ — it needs transitivity of $R$ twice."
       ],

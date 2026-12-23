@@ -1,0 +1,10 @@
+{
+ "kind": "discrete",
+ "view": "relations/blocks",
+ "title": "Two blocks on three elements",
+ "data": {
+  "tries": [
+   "12|3"
+  ]
+ }
+}

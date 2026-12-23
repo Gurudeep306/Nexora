@@ -212,6 +212,7 @@
           "reason": "Contains odd z values (1, 3), which cannot occur, and misses (1,2)."
         }
       ],
+      "shortcut": "Follow the start 1 only. $1+y$ is divisible by 3 for $y=2$ and $8$. From 2 and from 8, an even sum not divisible by 3 leads only to 2. So 1 has the single pair $(1,2)$. A and B have a second pair with 1, D has none: C.\n\n- **Works when:** the options are lists of pairs and differ at this start.\n- **Fails when:** you apply the rules in the wrong order. $R_1R_2$ starts in $A$, so $R_1$ comes first.",
       "pitfalls": [
         "R₂ only produces even z, because y ∈ B is even and y + z must be even."
       ],

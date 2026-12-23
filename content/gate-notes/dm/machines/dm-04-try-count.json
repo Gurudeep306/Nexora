@@ -1,0 +1,16 @@
+{
+ "kind": "discrete",
+ "view": "relations/fillChoices",
+ "title": "Count them yourself",
+ "data": {
+  "kind": "ref-anti",
+  "n": 4,
+  "ask": "How many relations on 4 elements are reflexive and antisymmetric? First give the choices of one diagonal cell and of one mirrored pair.",
+  "answer": {
+   "d": "1",
+   "p": "3",
+   "t": "729"
+  },
+  "clue": "Reflexive settles the diagonal. Of 00, 01, 10 and 11, antisymmetric forbids one."
+ }
+}

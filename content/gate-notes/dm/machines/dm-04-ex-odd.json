@@ -1,0 +1,11 @@
+{
+ "kind": "discrete",
+ "view": "relations/rule",
+ "title": "Different parity",
+ "data": {
+  "tries": [
+   "x + y is odd"
+  ],
+  "set": "1 2 3 4"
+ }
+}

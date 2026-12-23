@@ -341,6 +341,7 @@
           "reason": "$n+1$ pairs has no special meaning here."
         }
       ],
+      "shortcut": "The largest relation is the one with a single class: everyone is related to everyone. For $n=2$ it has 4 pairs. Of $n$, $n^2$, 1 and $n+1$ only $n^2$ gives 4.\n\n- **Works when:** “elements of the relation” means ordered pairs.\n- **Fails when:** the question asks for the number of **classes**. The largest relation has only 1.",
       "pitfalls": [
         "Confusing largest with smallest (identity, $n$ pairs)."
       ],
@@ -395,6 +396,7 @@
           "reason": "(ii) always holds."
         }
       ],
+      "shortcut": "Three elements are enough. $R_1$ joins 1 and 2, $R_2$ joins 2 and 3. The union has $(1,2)$ and $(2,3)$, but not $(1,3)$: (i) is false. The intersection keeps whatever both have, so (ii) is true: C.\n\n- **Works when:** an assertion is about all equivalence relations. A chain across the two refutes the union.\n- **Fails when:** you test with $R_1=R_2$. Then the union is an equivalence, and (i) looks true.",
       "pitfalls": [
         "Checking only reflexivity and symmetry for the union; transitivity is what breaks."
       ],
@@ -2171,6 +2173,7 @@
           "reason": "Not irreflexive ((1,1) ∈ R) and not antisymmetric ((2,3),(3,2) both in R)."
         }
       ],
+      "shortcut": "Check the diagonal first. $(4,4)$ is missing and $(1,1)$ is there: neither reflexive nor irreflexive. This drops A, C and D at once, and B is left without any work on transitive.\n\n- **Works when:** the options differ in reflexive or irreflexive, the two cheapest checks.\n- **Fails when:** two options agree on the diagonal. Then compare rows for transitive: here row 1 $=\\{1\\}$ lies inside rows 2 and 3.",
       "pitfalls": [
         "Antisymmetry fails because both (2,3) and (3,2) are present."
       ],
@@ -3921,6 +3924,7 @@
         "value": "$m = 1,\\ n = 16$ (since $\\operatorname{lcm}(3,5) = 15$)",
         "matchesKey": true
       },
+      "shortcut": "Read the drawing, compute no power. Every vertex has one arrow out, and all vertices lie on cycles of length 3 and 5. No tail: $m=1$. All walkers are home after $\\operatorname{lcm}(3,5)=15$ steps: $n=1+15=16$.\n\n- **Works when:** each vertex has exactly one arrow out.\n- **Fails when:** a vertex has two arrows out, or a tail leads into a cycle. A tail of length $t \\ge 1$ makes $m=t$.",
       "pitfalls": [
         "Adding the cycle lengths ($3 + 5 = 8$) instead of taking their lcm."
       ],
@@ -3954,6 +3958,7 @@
         "value": "$\\{(a,a),(a,b),(a,c),(b,a),(b,b),(b,c),(c,a),(c,b),(c,c),(d,d)\\}$",
         "matchesKey": true
       },
+      "shortcut": "Know the number before you list: $3^2+1^2=10$ pairs. Then write row by row: $a$, $b$ and $c$ each with $a$, $b$, $c$, and at the end $(d,d)$. If you have fewer than 10, a loop or a way back is missing.\n\n- **Works when:** the relation is given by its blocks. Add the squares of their sizes.\n- **Fails when:** you count only pairs of different elements. That gives 6 and forgets the 4 loops.",
       "verification": "Count $= \\sum |B|^2 = 9 + 1 = 10$."
     },
     "cse-1998-b-63-b": {
@@ -4000,6 +4005,7 @@
         "value": "Loops at $a, b, c, d$; arcs both ways between each pair of $a, b, c$; $d$ joined to nothing else (10 arcs, two components $\\{a,b,c\\}$ and $\\{d\\}$).",
         "matchesKey": true
       },
+      "shortcut": "Draw block by block: 4 loops, then both arrows between every two of $a$, $b$, $c$. That is $4+3 \\cdot 2=10$ arcs. $d$ keeps only its loop. No arc joins two blocks.\n\n- **Works when:** you compare with the number of ordered pairs, $3^2+1^2=10$. Each pair is one arc.\n- **Fails when:** you draw simple lines without loops. That is a short form with 3 lines, and it must be said.",
       "animation": {
         "kind": "graph",
         "directed": true,

@@ -1,0 +1,18 @@
+{
+ "kind": "discrete",
+ "view": "relations/tapPairs",
+ "title": "Make one that is neither",
+ "data": {
+  "set": "abc",
+  "holds": [
+   "irreflexive"
+  ],
+  "fails": [
+   "symmetric",
+   "antisymmetric"
+  ],
+  "most": 3,
+  "answer": "ab,ac,ba",
+  "clue": "One arrow with a way back breaks one of the two. One arrow without a way back breaks the other."
+ }
+}

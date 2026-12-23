@@ -1,0 +1,17 @@
+{
+ "kind": "discrete",
+ "view": "relations/rule",
+ "title": "“Divides” as arrows and as a matrix",
+ "hint": "Row x, column y: a 1 means x R y.",
+ "data": {
+  "tries": [
+   "x divides y"
+  ],
+  "set": "1 2 3 4",
+  "props": [
+   "symmetric",
+   "antisymmetric",
+   "transitive"
+  ]
+ }
+}

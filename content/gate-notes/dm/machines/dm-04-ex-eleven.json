@@ -1,0 +1,11 @@
+{
+ "kind": "discrete",
+ "view": "relations/blocks",
+ "title": "Eleven pairs on five elements",
+ "data": {
+  "tries": [
+   "abc|d|e",
+   "ab|cd|e"
+  ]
+ }
+}

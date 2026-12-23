@@ -1,0 +1,16 @@
+{
+ "kind": "discrete",
+ "view": "relations/props",
+ "title": "All but reflexive",
+ "data": {
+  "tries": [
+   "aa ab ba bb c"
+  ],
+  "props": [
+   "reflexive",
+   "symmetric",
+   "transitive",
+   "circular"
+  ]
+ }
+}

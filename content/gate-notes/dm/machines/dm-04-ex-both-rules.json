@@ -1,0 +1,11 @@
+{
+ "kind": "discrete",
+ "view": "relations/classes",
+ "title": "Two conditions at once",
+ "data": {
+  "tries": [
+   "x + y is even and x - y is a multiple of 3"
+  ],
+  "set": "1 2 3 4 5 6 7 8"
+ }
+}

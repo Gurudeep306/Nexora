@@ -1,0 +1,16 @@
+{
+ "kind": "discrete",
+ "view": "relations/fibres",
+ "title": "Constant, then one-to-one",
+ "data": {
+  "B": [
+   "p",
+   "q",
+   "r"
+  ],
+  "tries": [
+   "1p 2p 3p",
+   "1p 2q 3r"
+  ]
+ }
+}

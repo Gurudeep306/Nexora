@@ -1,0 +1,12 @@
+{
+ "kind": "discrete",
+ "view": "relations/classes",
+ "title": "Same remainder, same group",
+ "hint": "Type another rule: related elements pull together only if all three properties hold.",
+ "data": {
+  "tries": [
+   "x % 3 = y % 3"
+  ],
+  "set": "1 2 3 4 5 6 7"
+ }
+}

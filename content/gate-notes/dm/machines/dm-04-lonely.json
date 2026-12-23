@@ -1,0 +1,13 @@
+{
+ "kind": "discrete",
+ "view": "relations/lonely",
+ "title": "The proof needs a first arrow",
+ "hint": "Try it on your own relation: any symmetric and transitive one.",
+ "data": {
+  "tries": [
+   "aa ab ba bb c",
+   "aa bb ab ba cc",
+   "a b c"
+  ]
+ }
+}

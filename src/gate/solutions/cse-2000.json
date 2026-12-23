@@ -2825,6 +2825,7 @@
           "reason": "Every integer is even or odd, so there is no third class."
         }
       ],
+      "shortcut": "“$x+y$ is even” says “the same parity”. “The same …” is always an equivalence relation, and its classes are the values: even and odd. So 2 classes, C.\n\n- **Works when:** the rule can be said as “the same …”. Count the values that occur.\n- **Fails when:** the sum must be **odd**. That says “different parity”, and no number differs from itself.",
       "verification": "$1R3$ (sum 4), $2R4$ (sum 6), not $1R2$ (sum 3): two classes, matching the residues mod 2."
     },
     "cse-2000-a-2-6": {

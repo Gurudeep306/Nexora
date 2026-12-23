@@ -1,0 +1,12 @@
+{
+ "kind": "discrete",
+ "view": "relations/closure",
+ "title": "Only the pairs that are forced",
+ "hint": "Choose which property the relation must get.",
+ "data": {
+  "tries": [
+   "ab bc cd",
+   "ab ca d"
+  ]
+ }
+}

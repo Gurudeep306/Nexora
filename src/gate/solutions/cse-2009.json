@@ -215,6 +215,7 @@
           "reason": "Correct — $(x,y)$ breaks symmetry and $\\{(x,z),(z,x)\\}$ breaks antisymmetry."
         }
       ],
+      "shortcut": "Look only for ways back. $(x,z)$ has $(z,x)$, so $R$ is not antisymmetric. $(x,y)$ has no $(y,x)$, so it is not symmetric. One arrow with and one without settles D.\n\n- **Works when:** the question is only about symmetric and antisymmetric. Two arrows can decide it.\n- **Fails when:** the only arrow with a way back is a loop. A loop breaks neither property.",
       "verification": "Both witnesses read directly from $R$."
     },
     "cse-2009-cs-5": {

@@ -1,0 +1,10 @@
+{
+ "kind": "discrete",
+ "view": "relations/mutual",
+ "title": "How many classes?",
+ "data": {
+  "tries": [
+   "ab bc ca cd de ed"
+  ]
+ }
+}

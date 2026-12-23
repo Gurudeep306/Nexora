@@ -1,0 +1,11 @@
+{
+ "kind": "discrete",
+ "view": "relations/cells",
+ "title": "Antisymmetric on three elements",
+ "data": {
+  "kinds": [
+   "antisymmetric"
+  ],
+  "n": 3
+ }
+}

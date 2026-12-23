@@ -1,0 +1,16 @@
+{
+ "kind": "discrete",
+ "view": "relations/overlay",
+ "title": "The classes of R ∩ S",
+ "data": {
+  "tries": [
+   "abc|def"
+  ],
+  "seconds": [
+   "ad|be|cf"
+  ],
+  "ops": [
+   "and"
+  ]
+ }
+}

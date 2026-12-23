@@ -2722,6 +2722,7 @@
           "reason": "$R\\cap S$ always is one."
         }
       ],
+      "shortcut": "Ask who brings the new pair. In $R \\cap S$ both relations have the two arrows, so both bring the shortcut. In $R \\cup S$ one arrow may be from $R$ and one from $S$, and nobody brings it. So only the intersection is sure: C.\n\n- **Works when:** “any two” relations are meant. One counterexample is enough against the union.\n- **Fails when:** one relation contains the other. Then the union is simply the larger one, an equivalence relation.",
       "verification": "Counter-example checked explicitly on {1,2,3}."
     },
     "cse-2005-cs-43": {

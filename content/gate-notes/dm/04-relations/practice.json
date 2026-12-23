@@ -1,0 +1,1050 @@
+[
+  {
+    "id": "nx-dm-04-01-q01",
+    "type": "MSQ",
+    "marks": 2,
+    "text": "$R=\\{(1,2),(2,3),(1,3),(3,3)\\}$ is a relation on $\\{1,2,3\\}$. Which properties does $R$ have?",
+    "options": [
+      {
+        "l": "A",
+        "t": "Irreflexive"
+      },
+      {
+        "l": "B",
+        "t": "Antisymmetric"
+      },
+      {
+        "l": "C",
+        "t": "Transitive"
+      },
+      {
+        "l": "D",
+        "t": "Asymmetric"
+      }
+    ],
+    "answer": [
+      "B",
+      "C"
+    ],
+    "solution": [
+      "The diagonal has $(3,3)$ but not $(1,1)$: neither reflexive nor irreflexive.",
+      "No two different elements are related both ways: antisymmetric.",
+      "The chain $1 \\to 2 \\to 3$ has its shortcut $(1,3)$. Chains through the loop at 3 ask for nothing new: transitive.",
+      "Asymmetric also forbids loops, and $(3,3)$ is one."
+    ],
+    "concept": "Checking a list of pairs",
+    "common_wrong": [
+      {
+        "answer": [
+          "B",
+          "C",
+          "D"
+        ],
+        "why": "Asymmetric is antisymmetric and irreflexive. The loop at 3 breaks it."
+      },
+      {
+        "answer": [
+          "A",
+          "B",
+          "C"
+        ],
+        "why": "Irreflexive allows no loop at all."
+      }
+    ],
+    "blocks": [
+      "fig-props",
+      "trap-anti",
+      "trick-rows"
+    ],
+    "source": "nexora"
+  },
+  {
+    "id": "nx-dm-04-01-q02",
+    "type": "NAT",
+    "marks": 1,
+    "text": "A relation on a set of 4 elements is symmetric and antisymmetric. What is the largest number of pairs it can have?",
+    "answer": 4,
+    "solution": [
+      "A pair $(a,b)$ with $a \\ne b$ needs $(b,a)$ for symmetric, and may not have it for antisymmetric. So there is no such pair.",
+      "Only the 4 loops are left, and all of them may be there."
+    ],
+    "concept": "Symmetric and antisymmetric together",
+    "common_wrong": [
+      {
+        "answer": 16,
+        "why": "All pairs together are symmetric, but far from antisymmetric."
+      },
+      {
+        "answer": 0,
+        "why": "Loops break neither of the two properties."
+      }
+    ],
+    "blocks": [
+      "trick-both",
+      "ex-loops"
+    ],
+    "source": "nexora"
+  },
+  {
+    "id": "nx-dm-04-01-q03",
+    "type": "MCQ",
+    "marks": 1,
+    "text": "On the positive integers, $a\\,R\\,b$ when $ab$ is even. Which statement is true?",
+    "options": [
+      {
+        "l": "A",
+        "t": "$R$ is reflexive and symmetric, but not transitive"
+      },
+      {
+        "l": "B",
+        "t": "$R$ is an equivalence relation"
+      },
+      {
+        "l": "C",
+        "t": "$R$ is symmetric, but neither reflexive nor transitive"
+      },
+      {
+        "l": "D",
+        "t": "$R$ is symmetric and transitive, but not reflexive"
+      }
+    ],
+    "answer": "C",
+    "solution": [
+      "Put $a$ for $b$: $1 \\cdot 1$ is odd, so $R$ is not reflexive.",
+      "$ab=ba$: symmetric.",
+      "The even number 2 is related to everyone: $1\\,R\\,2$ and $2\\,R\\,3$, but $1 \\cdot 3$ is odd. Not transitive."
+    ],
+    "concept": "Checking a rule",
+    "common_wrong": [
+      {
+        "answer": "D",
+        "why": "The middle element 2 is related to 1 and to 3, and 1 is not related to 3."
+      },
+      {
+        "answer": "A",
+        "why": "2·2 is even, but 1·1 is odd: one element is enough to lose reflexive."
+      }
+    ],
+    "blocks": [
+      "fig-rule",
+      "trick-put-same"
+    ],
+    "source": "nexora"
+  },
+  {
+    "id": "nx-dm-04-01-q04",
+    "type": "MSQ",
+    "marks": 2,
+    "text": "On all strings over $\\{a,b\\}$, $x\\,R\\,y$ when $x$ is a prefix of $y$ (the empty string and $y$ itself are prefixes of $y$). Which properties does $R$ have?",
+    "options": [
+      {
+        "l": "A",
+        "t": "Reflexive"
+      },
+      {
+        "l": "B",
+        "t": "Symmetric"
+      },
+      {
+        "l": "C",
+        "t": "Antisymmetric"
+      },
+      {
+        "l": "D",
+        "t": "Transitive"
+      }
+    ],
+    "answer": [
+      "A",
+      "C",
+      "D"
+    ],
+    "solution": [
+      "Every string is a prefix of itself: reflexive.",
+      "$a$ is a prefix of $ab$, but $ab$ is not a prefix of $a$: not symmetric.",
+      "If each is a prefix of the other, they have the same length and are equal: antisymmetric.",
+      "A beginning of a beginning is a beginning: transitive."
+    ],
+    "concept": "Checking a rule on strings",
+    "common_wrong": [
+      {
+        "answer": [
+          "A",
+          "D"
+        ],
+        "why": "Two different strings cannot each begin the other, because the prefix is never longer."
+      },
+      {
+        "answer": [
+          "A",
+          "B",
+          "D"
+        ],
+        "why": "The rule treats the two sides differently."
+      }
+    ],
+    "blocks": [
+      "trick-put-same",
+      "ex-minus"
+    ],
+    "source": "nexora"
+  },
+  {
+    "id": "nx-dm-04-01-q05",
+    "type": "MSQ",
+    "marks": 2,
+    "text": "$R$ is a symmetric and transitive relation on $\\{1,2,3,4\\}$, and it contains $(1,2)$ and $(2,3)$. Which pairs must be in $R$?",
+    "options": [
+      {
+        "l": "A",
+        "t": "$(1,3)$"
+      },
+      {
+        "l": "B",
+        "t": "$(3,1)$"
+      },
+      {
+        "l": "C",
+        "t": "$(3,3)$"
+      },
+      {
+        "l": "D",
+        "t": "$(4,4)$"
+      }
+    ],
+    "answer": [
+      "A",
+      "B",
+      "C"
+    ],
+    "solution": [
+      "$1 \\to 2 \\to 3$ gives $(1,3)$, and symmetric gives $(3,1)$.",
+      "3 is in a pair, so there and back gives $(3,3)$.",
+      "4 is in no given pair. Nothing forces its loop."
+    ],
+    "concept": "Forced pairs",
+    "common_wrong": [
+      {
+        "answer": [
+          "A",
+          "B"
+        ],
+        "why": "Element 3 is in a pair, so 3 to 2 and back forces the loop."
+      },
+      {
+        "answer": [
+          "A",
+          "B",
+          "C",
+          "D"
+        ],
+        "why": "Symmetric and transitive do not give reflexive: 4 may be in no pair."
+      }
+    ],
+    "blocks": [
+      "fig-lonely",
+      "ex-every"
+    ],
+    "source": "nexora"
+  },
+  {
+    "id": "nx-dm-04-01-q06",
+    "type": "MSQ",
+    "marks": 2,
+    "text": "Which statements hold for every relation $R$ on a non-empty set?",
+    "options": [
+      {
+        "l": "A",
+        "t": "If $R$ is symmetric and antisymmetric, then $R$ is transitive."
+      },
+      {
+        "l": "B",
+        "t": "If $R$ is irreflexive and transitive, then $R$ is antisymmetric."
+      },
+      {
+        "l": "C",
+        "t": "If $R$ is reflexive and antisymmetric, then $R$ is transitive."
+      },
+      {
+        "l": "D",
+        "t": "If $R$ is not symmetric, then $R$ is antisymmetric."
+      }
+    ],
+    "answer": [
+      "A",
+      "B"
+    ],
+    "solution": [
+      "A: symmetric and antisymmetric leave only loops. Two loops never form a chain that asks for a new pair. True.",
+      "B: two arrows there and back would give a loop, which is forbidden. True.",
+      "C: all loops with $(1,2)$ and $(2,3)$ on $\\{1,2,3\\}$, without $(1,3)$. False.",
+      "D: $\\{(1,2),(2,1),(1,3)\\}$ is neither symmetric nor antisymmetric. False."
+    ],
+    "concept": "Claims about all relations",
+    "common_wrong": [
+      {
+        "answer": [
+          "A",
+          "B",
+          "D"
+        ],
+        "why": "Antisymmetric is not “not symmetric”. A relation can be neither."
+      },
+      {
+        "answer": [
+          "B"
+        ],
+        "why": "Only loops are left in A, and loops ask for no new pair."
+      }
+    ],
+    "blocks": [
+      "trick-both",
+      "ex-asym",
+      "trap-anti",
+      "trick-empty"
+    ],
+    "source": "nexora"
+  },
+  {
+    "id": "nx-dm-04-02-q01",
+    "type": "MCQ",
+    "marks": 1,
+    "text": "On $\\{1,2,3,4\\}$ let $a\\,R\\,b$ when $b=a+1$, and $a\\,S\\,b$ when $b=2a$. What is $S \\circ R$ ($R$ first, then $S$)?",
+    "options": [
+      {
+        "l": "A",
+        "t": "$\\{(1,4)\\}$"
+      },
+      {
+        "l": "B",
+        "t": "$\\{(1,3)\\}$"
+      },
+      {
+        "l": "C",
+        "t": "$\\{(1,3),(1,4)\\}$"
+      },
+      {
+        "l": "D",
+        "t": "$\\emptyset$"
+      }
+    ],
+    "answer": "A",
+    "solution": [
+      "Add one, then double: $a \\to a+1 \\to 2a+2$.",
+      "From 1: 2, then 4. This gives $(1,4)$.",
+      "From 2: 3, then 6, which is not in the set. From 3: 4, then 8. No more pairs."
+    ],
+    "concept": "Composition",
+    "common_wrong": [
+      {
+        "answer": "B",
+        "why": "That is $R \\circ S$: double first, then add one."
+      },
+      {
+        "answer": "C",
+        "why": "Both orders at once. A composition has one order."
+      }
+    ],
+    "blocks": [
+      "fig-compose",
+      "ex-order"
+    ],
+    "source": "nexora"
+  },
+  {
+    "id": "nx-dm-04-02-q02",
+    "type": "NAT",
+    "marks": 2,
+    "text": "$R$ is the relation “less than” on $\\{1,2,3,4,5\\}$. How many pairs has $R \\circ R$?",
+    "answer": 6,
+    "solution": [
+      "$(a,c)$ is in $R \\circ R$ when some number lies strictly between $a$ and $c$, so when $c-a \\ge 2$.",
+      "There are $\\binom{5}{2}=10$ pairs with $a<c$, and 4 of them are neighbours.",
+      "$10-4=6$."
+    ],
+    "concept": "Composition of an order with itself",
+    "common_wrong": [
+      {
+        "answer": 10,
+        "why": "10 counts the journeys $a<b<c$. The pair $(1,5)$ has three of them, but it is one pair. 10 is also the size of $R$ itself."
+      },
+      {
+        "answer": 4,
+        "why": "The 4 pairs of neighbours are the ones that drop out."
+      }
+    ],
+    "blocks": [
+      "ex-bool",
+      "trick-in-out",
+      "ex-less"
+    ],
+    "source": "nexora"
+  },
+  {
+    "id": "nx-dm-04-02-q03",
+    "type": "NAT",
+    "marks": 1,
+    "text": "A permutation of 9 elements has one cycle of length 2, one of length 3 and one of length 4. What is the smallest $k \\ge 1$ for which its $k$-th power is the identity?",
+    "answer": 12,
+    "solution": [
+      "Each element is home after a multiple of its cycle length.",
+      "All are home together after $\\operatorname{lcm}(2,3,4)=12$ steps."
+    ],
+    "concept": "Powers of a permutation",
+    "common_wrong": [
+      {
+        "answer": 24,
+        "why": "24 is the product. 12 is a multiple of 2, 3 and 4 already."
+      },
+      {
+        "answer": 9,
+        "why": "9 is the number of elements. It is not a multiple of 2."
+      }
+    ],
+    "blocks": [
+      "trick-lcm",
+      "ex-perm"
+    ],
+    "source": "nexora"
+  },
+  {
+    "id": "nx-dm-04-02-q04",
+    "type": "NAT",
+    "marks": 2,
+    "text": "$R=\\{(1,2),(2,3),(3,4),(4,5),(5,3),(6,7),(7,6)\\}$. Let $1 \\le m<n$ be the smallest integers with $R^m=R^n$. What is $m+n$?",
+    "answer": 10,
+    "solution": [
+      "Every element has exactly one arrow out, so tail and lcm give the answer.",
+      "The tail $1 \\to 2 \\to 3$ has 2 arrows before it meets the cycle $3 \\to 4 \\to 5$. So $m=2$.",
+      "The cycles have lengths 3 and 2: $n=2+6=8$.",
+      "$m+n=10$."
+    ],
+    "concept": "When the powers repeat",
+    "common_wrong": [
+      {
+        "answer": 8,
+        "why": "With $m=1$ and $n=7$ element 1 stands at 2 after one step, and never comes back there."
+      },
+      {
+        "answer": 6,
+        "why": "6 is $n-m$."
+      }
+    ],
+    "blocks": [
+      "fig-walk",
+      "ex-tail",
+      "trick-lcm"
+    ],
+    "source": "nexora"
+  },
+  {
+    "id": "nx-dm-04-02-q05",
+    "type": "NAT",
+    "marks": 2,
+    "text": "How many pairs has the transitive closure of $\\{(1,2),(2,3),(3,4),(4,2)\\}$?",
+    "answer": 12,
+    "solution": [
+      "For each element count who can be reached with one arrow or more.",
+      "From 1: 2, 3 and 4. That is 3 pairs.",
+      "2, 3 and 4 form a cycle. Each reaches all three, itself included: 9 pairs.",
+      "$3+9=12$."
+    ],
+    "concept": "Transitive closure",
+    "common_wrong": [
+      {
+        "answer": 9,
+        "why": "The pairs that begin at 1 are missing."
+      },
+      {
+        "answer": 13,
+        "why": "No arrow leads back to 1, so $(1,1)$ is not forced."
+      }
+    ],
+    "blocks": [
+      "trick-reach",
+      "ex-cycle"
+    ],
+    "source": "nexora"
+  },
+  {
+    "id": "nx-dm-04-02-q06",
+    "type": "MSQ",
+    "marks": 2,
+    "text": "Which statements hold for every relation $R$ on a finite set?",
+    "options": [
+      {
+        "l": "A",
+        "t": "If $R$ is transitive, its symmetric closure is transitive."
+      },
+      {
+        "l": "B",
+        "t": "If $R$ is symmetric, its transitive closure is symmetric."
+      },
+      {
+        "l": "C",
+        "t": "If $R$ is transitive, its reflexive closure is transitive."
+      },
+      {
+        "l": "D",
+        "t": "If $R$ is irreflexive, its transitive closure is irreflexive."
+      }
+    ],
+    "answer": [
+      "B",
+      "C"
+    ],
+    "solution": [
+      "A: $\\{(a,b),(c,b)\\}$ is transitive. With the ways back, $a \\to b \\to c$ lacks its shortcut. False.",
+      "B: turn a walk round. With symmetric arrows it is a walk again. True.",
+      "C: loops ask for no new shortcut. True.",
+      "D: $\\{(1,2),(2,1)\\}$ has no loop, but its closure has two. False."
+    ],
+    "concept": "What a closure keeps",
+    "common_wrong": [
+      {
+        "answer": [
+          "A",
+          "B",
+          "C"
+        ],
+        "why": "The ways back can make new chains, so shortcuts come last."
+      },
+      {
+        "answer": [
+          "B",
+          "C",
+          "D"
+        ],
+        "why": "A cycle gives every element on it a loop."
+      }
+    ],
+    "blocks": [
+      "ex-when",
+      "ex-cycle",
+      "fig-closure"
+    ],
+    "source": "nexora"
+  },
+  {
+    "id": "nx-dm-04-03-q01",
+    "type": "NAT",
+    "marks": 2,
+    "text": "On $\\{1,2,\\dots,20\\}$, $x\\,R\\,y$ when $xy$ is the square of an integer. How many equivalence classes has $R$?",
+    "answer": 13,
+    "solution": [
+      "Take out of each number its largest square factor. $xy$ is a square exactly when the same number remains for $x$ and $y$.",
+      "So there is one class for each number without a square factor larger than 1.",
+      "Up to 20 these are 1, 2, 3, 5, 6, 7, 10, 11, 13, 14, 15, 17, 19.",
+      "13 classes. For example $[2]=\\{2,8,18\\}$ and $[1]=\\{1,4,9,16\\}$."
+    ],
+    "concept": "Same something",
+    "common_wrong": [
+      {
+        "answer": 4,
+        "why": "4 is the number of squares up to 20. They form only one class, $[1]$."
+      },
+      {
+        "answer": 20,
+        "why": "$2 \\cdot 8=16$: different numbers can be related."
+      }
+    ],
+    "blocks": [
+      "trick-same",
+      "fig-is-it"
+    ],
+    "source": "nexora"
+  },
+  {
+    "id": "nx-dm-04-03-q02",
+    "type": "MSQ",
+    "marks": 2,
+    "text": "Which of these are equivalence relations?",
+    "options": [
+      {
+        "l": "A",
+        "t": "$|x|=|y|$ on the integers"
+      },
+      {
+        "l": "B",
+        "t": "$x-y \\ge 0$ on the integers"
+      },
+      {
+        "l": "C",
+        "t": "$x$ and $y$ have the same first decimal digit, on the positive integers"
+      },
+      {
+        "l": "D",
+        "t": "$\\gcd(x,y)>1$ on the integers from 2 on"
+      }
+    ],
+    "answer": [
+      "A",
+      "C"
+    ],
+    "solution": [
+      "A says “the same absolute value”: yes.",
+      "B is not symmetric: $3\\,R\\,1$, but not $1\\,R\\,3$.",
+      "C says “the same first digit”: yes, with 9 classes.",
+      "D: 2 and 6 share a divisor, 6 and 3 too, but 2 and 3 do not."
+    ],
+    "concept": "Same, or only close",
+    "common_wrong": [
+      {
+        "answer": [
+          "A",
+          "C",
+          "D"
+        ],
+        "why": "“Share a divisor” is not “same”. Go over 6 from 2 to 3."
+      },
+      {
+        "answer": [
+          "A",
+          "B",
+          "C"
+        ],
+        "why": "$x \\ge y$ goes one way only."
+      }
+    ],
+    "blocks": [
+      "trick-same",
+      "trick-edge"
+    ],
+    "source": "nexora"
+  },
+  {
+    "id": "nx-dm-04-03-q03",
+    "type": "NAT",
+    "marks": 1,
+    "text": "On all functions from $\\{1,2,3,4\\}$ to $\\{1,2,3\\}$ let $f \\sim g$ when $f(1)=g(1)$ and $f(2)=g(2)$. How many equivalence classes are there?",
+    "answer": 9,
+    "solution": [
+      "The class is decided by the pair $(f(1),f(2))$.",
+      "This pair has $3 \\cdot 3=9$ values, and all of them occur.",
+      "Check: each class has $3^2=9$ functions, and $9 \\cdot 9=3^4=81$."
+    ],
+    "concept": "Count the outputs",
+    "common_wrong": [
+      {
+        "answer": 81,
+        "why": "81 is the number of functions, not of classes."
+      },
+      {
+        "answer": 6,
+        "why": "The two values are chosen one after the other: $3 \\cdot 3$, not $3+3$."
+      }
+    ],
+    "blocks": [
+      "trick-outputs",
+      "ex-size"
+    ],
+    "source": "nexora"
+  },
+  {
+    "id": "nx-dm-04-03-q04",
+    "type": "MSQ",
+    "marks": 2,
+    "text": "$[x]$ is the class of the integer $x$ under “same remainder modulo 6”. Which rules give a well-defined function of $[x]$?",
+    "options": [
+      {
+        "l": "A",
+        "t": "$x \\bmod 3$"
+      },
+      {
+        "l": "B",
+        "t": "$x \\bmod 4$"
+      },
+      {
+        "l": "C",
+        "t": "$x^2 \\bmod 12$"
+      },
+      {
+        "l": "D",
+        "t": "$\\lfloor x/6 \\rfloor$"
+      }
+    ],
+    "answer": [
+      "A",
+      "C"
+    ],
+    "solution": [
+      "Another member of $[x]$ is $x+6k$. Does the result change?",
+      "A: $6k$ is a multiple of 3. No change.",
+      "B: 0 and 6 give 0 and 2. Changed.",
+      "C: $(x+6k)^2=x^2+12kx+36k^2$, and both new terms are multiples of 12. No change.",
+      "D: 0 and 6 give 0 and 1. Changed."
+    ],
+    "concept": "Well-defined on classes",
+    "common_wrong": [
+      {
+        "answer": [
+          "A"
+        ],
+        "why": "In C the added terms $12kx$ and $36k^2$ are both multiples of 12."
+      },
+      {
+        "answer": [
+          "A",
+          "B",
+          "C"
+        ],
+        "why": "0 and 6 are in one class, but their remainders modulo 4 are 0 and 2."
+      }
+    ],
+    "blocks": [
+      "trick-choice",
+      "fig-fibres"
+    ],
+    "source": "nexora"
+  },
+  {
+    "id": "nx-dm-04-03-q05",
+    "type": "NAT",
+    "marks": 2,
+    "text": "An equivalence relation on 7 elements has exactly 3 classes. What is the smallest number of ordered pairs it can have?",
+    "answer": 17,
+    "solution": [
+      "The number of pairs is the sum of the squares of the class sizes.",
+      "With the number of classes fixed, equal sizes give the fewest: $3+2+2$.",
+      "$9+4+4=17$."
+    ],
+    "concept": "Fewest pairs with the classes fixed",
+    "common_wrong": [
+      {
+        "answer": 27,
+        "why": "27 comes from $5+1+1$: that is the most, not the fewest."
+      },
+      {
+        "answer": 7,
+        "why": "7 needs seven classes of one element."
+      }
+    ],
+    "blocks": [
+      "trick-equal",
+      "ex-extremes"
+    ],
+    "source": "nexora"
+  },
+  {
+    "id": "nx-dm-04-03-q06",
+    "type": "NAT",
+    "marks": 2,
+    "text": "On $\\{1,2,\\dots,24\\}$, $R$ is “same remainder modulo 4” and $S$ is “same remainder modulo 6”. How many ordered pairs has $R \\cap S$?",
+    "answer": 48,
+    "solution": [
+      "Both hold when $x-y$ is a multiple of $\\operatorname{lcm}(4,6)=12$.",
+      "So there are 12 classes, and each has $24/12=2$ elements.",
+      "$12 \\cdot 2^2=48$."
+    ],
+    "concept": "Classes of an intersection",
+    "common_wrong": [
+      {
+        "answer": 24,
+        "why": "$4 \\cdot 6=24$ classes of one element would be right if no piece were empty. Modulo 4 and modulo 6 leave empty pieces."
+      },
+      {
+        "answer": 144,
+        "why": "That is the number of pairs of $R$ alone: 4 classes of 6 elements."
+      }
+    ],
+    "blocks": [
+      "trick-common",
+      "ex-mod"
+    ],
+    "source": "nexora"
+  },
+  {
+    "id": "nx-dm-04-03-q07",
+    "type": "MSQ",
+    "marks": 2,
+    "text": "$R$ is called Euclidean if $a\\,R\\,b$ and $a\\,R\\,c$ give $b\\,R\\,c$. Which statements hold for every relation $R$?",
+    "options": [
+      {
+        "l": "A",
+        "t": "If $R$ is symmetric and Euclidean, then $R$ is transitive."
+      },
+      {
+        "l": "B",
+        "t": "If $R$ is reflexive and Euclidean, then $R$ is an equivalence relation."
+      },
+      {
+        "l": "C",
+        "t": "If $R$ is Euclidean, then $R$ is reflexive."
+      },
+      {
+        "l": "D",
+        "t": "If $R$ is symmetric and transitive, then $R$ is Euclidean."
+      }
+    ],
+    "answer": [
+      "A",
+      "B",
+      "D"
+    ],
+    "solution": [
+      "A: from $a\\,R\\,b$ and $b\\,R\\,c$, symmetric gives $b\\,R\\,a$. With $b\\,R\\,c$ the property gives $a\\,R\\,c$. True.",
+      "B: the loop $a\\,R\\,a$ gives symmetric, and then A gives transitive. True.",
+      "C: the empty relation is Euclidean and has no loop. False.",
+      "D: from $a\\,R\\,b$ and $a\\,R\\,c$: $b\\,R\\,a$ and $a\\,R\\,c$ give $b\\,R\\,c$. True."
+    ],
+    "concept": "A new property",
+    "common_wrong": [
+      {
+        "answer": [
+          "A",
+          "B",
+          "C",
+          "D"
+        ],
+        "why": "An if-then property never creates the first pair of an element."
+      },
+      {
+        "answer": [
+          "B",
+          "D"
+        ],
+        "why": "A uses the way back: $b\\,R\\,a$ and $b\\,R\\,c$ begin at the same element."
+      }
+    ],
+    "blocks": [
+      "trick-feed",
+      "trick-lone",
+      "ex-euclid"
+    ],
+    "source": "nexora"
+  },
+  {
+    "id": "nx-dm-04-03-q08",
+    "type": "MCQ",
+    "marks": 2,
+    "text": "$R$ is called *atransitive* if $a\\,R\\,b$ and $b\\,R\\,c$ together always exclude $a\\,R\\,c$. Which statement holds for every atransitive relation?",
+    "options": [
+      {
+        "l": "A",
+        "t": "It has no two arrows that follow each other."
+      },
+      {
+        "l": "B",
+        "t": "It is irreflexive."
+      },
+      {
+        "l": "C",
+        "t": "It is antisymmetric."
+      },
+      {
+        "l": "D",
+        "t": "It is not symmetric."
+      }
+    ],
+    "answer": "B",
+    "solution": [
+      "Feed it a loop: $a\\,R\\,a$ and $a\\,R\\,a$ would exclude $a\\,R\\,a$ itself. So no loop can be there: irreflexive.",
+      "$\\{(1,2),(2,1)\\}$ is atransitive and symmetric. So neither C nor D holds always.",
+      "A fails with the same relation, or with $\\{(1,2),(2,3)\\}$."
+    ],
+    "concept": "A new property",
+    "common_wrong": [
+      {
+        "answer": "C",
+        "why": "$1 \\to 2 \\to 1$ excludes only $(1,1)$. So $\\{(1,2),(2,1)\\}$ is allowed, and it is symmetric."
+      },
+      {
+        "answer": "A",
+        "why": "A chain is allowed. Only its shortcut is forbidden."
+      }
+    ],
+    "blocks": [
+      "trick-feed",
+      "ex-dense"
+    ],
+    "source": "nexora"
+  },
+  {
+    "id": "nx-dm-04-04-q01",
+    "type": "NAT",
+    "marks": 1,
+    "text": "How many symmetric relations are there on a set of 5 elements?",
+    "answer": 32768,
+    "solution": [
+      "Diagonal: 5 free cells.",
+      "Mirrored pairs: $\\frac{5 \\cdot 4}{2}=10$, each 00 or 11.",
+      "$2^5 \\cdot 2^{10}=2^{15}=32768$."
+    ],
+    "concept": "Free cells",
+    "common_wrong": [
+      {
+        "answer": 1024,
+        "why": "$2^{10}$ forgets that the loops are free. It counts the relations that are also reflexive."
+      },
+      {
+        "answer": 33554432,
+        "why": "$2^{25}$ counts all relations."
+      }
+    ],
+    "blocks": [
+      "fig-cells",
+      "ex-two"
+    ],
+    "source": "nexora"
+  },
+  {
+    "id": "nx-dm-04-04-q02",
+    "type": "NAT",
+    "marks": 2,
+    "text": "A relation on $\\{1,2\\}$ is chosen at random, all being equally likely. What is the probability that it is antisymmetric? (two decimal places)",
+    "answer": 0.75,
+    "solution": [
+      "Loops do not matter for antisymmetric.",
+      "The one mirrored pair is 00, 01, 10 or 11, each with chance ¼. Only 11 is forbidden.",
+      "$\\frac34=0.75$. Check: $2^2 \\cdot 3=12$ of 16 relations."
+    ],
+    "concept": "Probability cell by cell",
+    "common_wrong": [
+      {
+        "answer": 0.5,
+        "why": "½ is the chance of symmetric: 00 or 11."
+      },
+      {
+        "answer": 0.19,
+        "why": "3 of 16 leaves out the 4 ways to fill the diagonal."
+      }
+    ],
+    "blocks": [
+      "trick-cell-chance",
+      "trap-three"
+    ],
+    "source": "nexora"
+  },
+  {
+    "id": "nx-dm-04-04-q03",
+    "type": "NAT",
+    "marks": 2,
+    "text": "How many relations on 3 elements are symmetric or antisymmetric (or both)?",
+    "answer": 272,
+    "solution": [
+      "Symmetric: $2^3 \\cdot 2^3=64$.",
+      "Antisymmetric: $2^3 \\cdot 3^3=216$.",
+      "Both: only loops, $2^3=8$. They were counted twice.",
+      "$64+216-8=272$."
+    ],
+    "concept": "Inclusion and exclusion",
+    "common_wrong": [
+      {
+        "answer": 280,
+        "why": "The 8 relations made of loops only have both properties and are counted twice."
+      },
+      {
+        "answer": 240,
+        "why": "The other $512-272=240$ relations are neither."
+      }
+    ],
+    "blocks": [
+      "trick-neither",
+      "ex-anti",
+      "ex-both-kinds"
+    ],
+    "source": "nexora"
+  },
+  {
+    "id": "nx-dm-04-04-q04",
+    "type": "NAT",
+    "marks": 2,
+    "text": "How many equivalence relations on 5 elements have exactly 3 classes?",
+    "answer": 25,
+    "solution": [
+      "The sizes are $3+1+1$ or $2+2+1$.",
+      "$3+1+1$: choose the class of three, $\\binom{5}{3}=10$.",
+      "$2+2+1$: choose the single one, 5 ways, and pair the other four, 3 ways: 15.",
+      "$10+15=25$."
+    ],
+    "concept": "Classes of given sizes",
+    "common_wrong": [
+      {
+        "answer": 40,
+        "why": "$10+30$ counts each $2+2+1$ twice. The two pairs have no order, so there are 15, not 30."
+      },
+      {
+        "answer": 52,
+        "why": "52 counts all equivalence relations on 5 elements."
+      }
+    ],
+    "blocks": [
+      "ex-by-blocks",
+      "ex-teams"
+    ],
+    "source": "nexora"
+  },
+  {
+    "id": "nx-dm-04-04-q05",
+    "type": "NAT",
+    "marks": 2,
+    "text": "How many equivalence relations on $\\{1,2,3,4,5\\}$ contain $(1,2)$ but not $(1,3)$?",
+    "answer": 10,
+    "solution": [
+      "Glue 1 and 2. Four things are left: $\\{12\\}$, 3, 4, 5, with $B_4=15$ partitions.",
+      "Take away those in which 3 is with $\\{12\\}$: glue again, $B_3=5$.",
+      "$15-5=10$."
+    ],
+    "concept": "Glue and subtract",
+    "common_wrong": [
+      {
+        "answer": 15,
+        "why": "15 still includes the relations in which 1 and 3 are related."
+      },
+      {
+        "answer": 37,
+        "why": "$52-15=37$ answers another question: 1 and 2 not related."
+      }
+    ],
+    "blocks": [
+      "trick-glue",
+      "ex-apart"
+    ],
+    "source": "nexora"
+  },
+  {
+    "id": "nx-dm-04-04-q06",
+    "type": "MCQ",
+    "marks": 2,
+    "text": "How many equivalence relations on $n \\ge 1$ elements have **at most** 2 classes?",
+    "options": [
+      {
+        "l": "A",
+        "t": "$2^{n-1}-1$"
+      },
+      {
+        "l": "B",
+        "t": "$2^{n-1}$"
+      },
+      {
+        "l": "C",
+        "t": "$2^n$"
+      },
+      {
+        "l": "D",
+        "t": "$2^n-2$"
+      }
+    ],
+    "answer": "B",
+    "solution": [
+      "Decide for each of the other $n-1$ elements: in the class of element 1, or not. That is $2^{n-1}$ choices.",
+      "The choice “all with element 1” gives one class, and it is allowed here.",
+      "So nothing is taken away. Check $n=3$: 1 with one class and 3 with two classes, $4=2^2$."
+    ],
+    "concept": "At most two classes",
+    "common_wrong": [
+      {
+        "answer": "A",
+        "why": "That is for **exactly** two classes."
+      },
+      {
+        "answer": "C",
+        "why": "$2^n$ counts each split twice, once from each side."
+      }
+    ],
+    "blocks": [
+      "ex-half"
+    ],
+    "source": "nexora"
+  }
+]

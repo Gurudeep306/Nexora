@@ -1,0 +1,25 @@
+{
+ "kind": "discrete",
+ "view": "relations/compose",
+ "title": "Two ways are still one pair",
+ "data": {
+  "R": [
+   "1p 1q 2q"
+  ],
+  "S": [
+   "px qx qy"
+  ],
+  "A": [
+   "1",
+   "2"
+  ],
+  "B": [
+   "p",
+   "q"
+  ],
+  "C": [
+   "x",
+   "y"
+  ]
+ }
+}

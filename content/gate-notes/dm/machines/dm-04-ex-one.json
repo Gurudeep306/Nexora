@@ -1,0 +1,10 @@
+{
+ "kind": "discrete",
+ "view": "relations/props",
+ "title": "A single arrow",
+ "data": {
+  "tries": [
+   "ab"
+  ]
+ }
+}

@@ -1,0 +1,15 @@
+{
+ "kind": "discrete",
+ "view": "relations/props",
+ "title": "Three arrows in a ring",
+ "data": {
+  "tries": [
+   "ab bc ca"
+  ],
+  "props": [
+   "symmetric",
+   "transitive",
+   "circular"
+  ]
+ }
+}

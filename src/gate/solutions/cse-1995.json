@@ -1053,6 +1053,7 @@
           "reason": "No one of the statements is always true. Correct."
         }
       ],
+      "shortcut": "Test each “hence” with a tiny relation on $\\{1,2\\}$. The empty relation is symmetric and transitive but not reflexive: A and B fall. All four pairs are symmetric, transitive and reflexive: C falls. D is left.\n\n- **Works when:** the options claim something about **every** symmetric and transitive relation. One example drops an option.\n- **Fails when:** an option says “need not be reflexive”. That would be true, and “None of the above” would be wrong.",
       "pitfalls": [
         "The \"proof\" $aRb \\wedge bRa \\Rightarrow aRa$ needs some $b$ with $aRb$; it fails for isolated elements."
       ],

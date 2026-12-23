@@ -1,0 +1,18 @@
+{
+ "kind": "discrete",
+ "view": "relations/tapPairs",
+ "title": "Break Mr. X’s claim yourself",
+ "data": {
+  "set": "abc",
+  "holds": [
+   "symmetric",
+   "transitive"
+  ],
+  "fails": [
+   "reflexive",
+   "antisymmetric"
+  ],
+  "answer": "aa,ab,ba,bb",
+  "clue": "Leave one element without any arrow. Let the other two be related in every way."
+ }
+}

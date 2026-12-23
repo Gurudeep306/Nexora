@@ -1,0 +1,37 @@
+{
+ "kind": "discrete",
+ "view": "relations/derive",
+ "title": "Feed it what you have",
+ "hint": "Choose what to prove.",
+ "data": {
+  "cases": [
+   {
+    "name": "Reflexive and circular: the way back",
+    "start": "ab",
+    "rules": [
+     "reflexive",
+     "circular"
+    ],
+    "goal": "ba"
+   },
+   {
+    "name": "Reflexive and circular: the shortcut",
+    "start": "ab bc",
+    "rules": [
+     "reflexive",
+     "circular"
+    ],
+    "goal": "ac"
+   },
+   {
+    "name": "Symmetric and circular: every loop?",
+    "start": "ab",
+    "rules": [
+     "symmetric",
+     "circular"
+    ],
+    "goal": "cc"
+   }
+  ]
+ }
+}

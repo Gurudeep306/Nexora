@@ -1,0 +1,10 @@
+{
+ "kind": "discrete",
+ "view": "relations/props",
+ "title": "Reflexive and transitive",
+ "data": {
+  "tries": [
+   "11 22 33 12 13 23"
+  ]
+ }
+}

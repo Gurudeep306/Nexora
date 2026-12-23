@@ -1840,6 +1840,7 @@
           "reason": "Correct."
         }
       ],
+      "shortcut": "“Distinct” kills reflexive, which drops A and B. The rule does not change when $a$ and $b$ change places, so C goes too. Check D with a middle number that has two prime factors: $2\\,R\\,6$ and $6\\,R\\,3$, but 2 and 3 share nothing.\n\n- **Works when:** the rule treats both sides alike and excludes equal elements.\n- **Fails when:** “distinct” is not said. Then every number except 1 is related to itself.",
       "pitfalls": [
         "Ignoring the word \"distinct\" and calling $R$ reflexive."
       ],

@@ -1,0 +1,9 @@
+{
+ "kind": "discrete",
+ "view": "relations/grown",
+ "title": "1 and 2 must not be related",
+ "data": {
+  "n": 4,
+  "keep": "apart"
+ }
+}

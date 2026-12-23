@@ -1,0 +1,10 @@
+{
+ "kind": "discrete",
+ "view": "relations/powers",
+ "title": "The powers of “less than”",
+ "data": {
+  "tries": [
+   "12 13 14 23 24 34"
+  ]
+ }
+}

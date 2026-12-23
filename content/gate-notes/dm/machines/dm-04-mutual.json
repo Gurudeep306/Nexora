@@ -1,0 +1,12 @@
+{
+ "kind": "discrete",
+ "view": "relations/mutual",
+ "title": "Both ways makes a class",
+ "hint": "The number beside a dot is its class.",
+ "data": {
+  "tries": [
+   "ab bc cb cd de ed",
+   "ab bc cd"
+  ]
+ }
+}

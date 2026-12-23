@@ -1,0 +1,13 @@
+{
+ "kind": "discrete",
+ "view": "relations/closure",
+ "title": "The closure of a cycle",
+ "data": {
+  "tries": [
+   "ab bc ca"
+  ],
+  "kinds": [
+   "t"
+  ]
+ }
+}

@@ -1,0 +1,11 @@
+{
+ "kind": "discrete",
+ "view": "relations/classes",
+ "title": "A remainder in disguise",
+ "data": {
+  "tries": [
+   "x + 2 * y is a multiple of 3"
+  ],
+  "set": "1 2 3 4 5 6"
+ }
+}

@@ -1,0 +1,30 @@
+{
+ "kind": "discrete",
+ "view": "relations/compose",
+ "title": "First R, then S",
+ "hint": "A row of the matrix is one start; a 1 is a full journey.",
+ "data": {
+  "R": [
+   "1p 1q 2q 3r",
+   "1p 2p 3p"
+  ],
+  "S": [
+   "px qx qy",
+   "px py"
+  ],
+  "A": [
+   "1",
+   "2",
+   "3"
+  ],
+  "B": [
+   "p",
+   "q",
+   "r"
+  ],
+  "C": [
+   "x",
+   "y"
+  ]
+ }
+}

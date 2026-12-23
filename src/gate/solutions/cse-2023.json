@@ -7010,7 +7010,7 @@
           "reason": "Onto (B) and one-to-one (C) together make $F$ a bijection."
         }
       ],
-      "shortcut": "Grouping $A$ into the fibres $f^{-1}(b)$ of a surjection gives exactly one class per $b \\in B$, so $\\lvert \\mathcal{E} \\rvert = \\lvert B \\rvert$ and $F$ matches them one to one.",
+      "shortcut": "Draw boxes, one for each output that is used. $F$ reads the output off the box. Each box has one output, so $F$ is well-defined and A is out. Different boxes have different outputs: one-to-one. $f$ is onto, so every element of $B$ has a box: B, C and D.\n\n- **Works when:** $\\sim$ is made from the same $f$ that defines $F$.\n- **Fails when:** $f$ is not onto. Then $F$ stays one-to-one, but B and D are false.",
       "pitfalls": [
         "Thinking $F$ inherits the non-injectivity of $f$: collapsing each fibre to one class removes it.",
         "Ticking A because $F$ is defined via a representative; it is well-defined precisely because $\\sim$ is defined by $f$."

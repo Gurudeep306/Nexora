@@ -1878,6 +1878,7 @@
           "reason": "R is symmetric, so the statement is false."
         }
       ],
+      "shortcut": "$A \\cap B$ does not change when the sets change places, so $R$ is symmetric and D is out. For the rest go there and back: $\\{1\\}\\,R\\,\\{2\\}$ and $\\{2\\}\\,R\\,\\{1\\}$, but $\\{1\\}$ meets itself. Not reflexive, not transitive: B.\n\n- **Works when:** a non-empty set is related to something. Then there and back asks for a loop it cannot have.\n- **Fails when:** the only set in the collection is $\\emptyset$. It is disjoint from itself, and the relation is even an equivalence.",
       "pitfalls": [
         "Forgetting that symmetry holds automatically because $\\cap$ is commutative."
       ],
@@ -4041,6 +4042,7 @@
         "value": "(a) 3 equivalence classes; (b) 9 functions in each class.",
         "matchesKey": true
       },
+      "shortcut": "Ask what decides the class: only the value $f(3)$. It has 3 possible values, so 3 classes. All values are equally frequent, so each class has $3^3/3=9$ functions.\n\n- **Works when:** the relation says “the same value at some places”. Count the values at these places.\n- **Fails when:** the functions must be one-to-one. There are still 3 classes, but each has $6/3=2$ functions.",
       "verification": "Classes partition the 27 functions: $3\\times9=27$."
     },
     "cse-1996-b-57": {

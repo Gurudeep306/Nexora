@@ -1,0 +1,28 @@
+{
+ "kind": "discrete",
+ "view": "relations/compose",
+ "title": "There by R, back by its inverse",
+ "data": {
+  "R": [
+   "1p 2p 2q 3r"
+  ],
+  "S": [
+   "p1 p2 q2 r3"
+  ],
+  "A": [
+   "1",
+   "2",
+   "3"
+  ],
+  "B": [
+   "p",
+   "q",
+   "r"
+  ],
+  "C": [
+   "1",
+   "2",
+   "3"
+  ]
+ }
+}

@@ -1,0 +1,10 @@
+{
+ "kind": "discrete",
+ "view": "relations/walk",
+ "title": "A permutation of five elements",
+ "data": {
+  "tries": [
+   "12 21 34 45 53"
+  ]
+ }
+}

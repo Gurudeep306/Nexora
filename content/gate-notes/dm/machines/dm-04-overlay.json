@@ -1,0 +1,19 @@
+{
+ "kind": "discrete",
+ "view": "relations/overlay",
+ "title": "Two partitions on one set",
+ "hint": "Solid lines are R, dashed lines are S.",
+ "data": {
+  "tries": [
+   "ab|cd"
+  ],
+  "seconds": [
+   "bc|a|d",
+   "abcd"
+  ],
+  "ops": [
+   "and",
+   "or"
+  ]
+ }
+}

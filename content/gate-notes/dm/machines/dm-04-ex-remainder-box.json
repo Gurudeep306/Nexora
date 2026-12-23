@@ -1,0 +1,14 @@
+{
+ "kind": "discrete",
+ "view": "relations/fibres",
+ "title": "Six inputs, two outputs",
+ "data": {
+  "B": [
+   "e",
+   "o"
+  ],
+  "tries": [
+   "1o 2e 3o 4e 5o 6e"
+  ]
+ }
+}

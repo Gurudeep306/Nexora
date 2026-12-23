@@ -1,0 +1,10 @@
+{
+ "kind": "discrete",
+ "view": "relations/lonely",
+ "title": "One pair of partners, two loners",
+ "data": {
+  "tries": [
+   "11 12 21 22 3 4"
+  ]
+ }
+}

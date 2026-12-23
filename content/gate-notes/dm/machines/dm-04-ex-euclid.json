@@ -1,0 +1,27 @@
+{
+ "kind": "discrete",
+ "view": "relations/derive",
+ "title": "Two arrows from one element",
+ "data": {
+  "cases": [
+   {
+    "name": "The way back",
+    "start": "ab",
+    "rules": [
+     "reflexive",
+     "euclidean"
+    ],
+    "goal": "ba"
+   },
+   {
+    "name": "The shortcut",
+    "start": "ab bc",
+    "rules": [
+     "reflexive",
+     "euclidean"
+    ],
+    "goal": "ac"
+   }
+  ]
+ }
+}

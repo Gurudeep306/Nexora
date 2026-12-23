@@ -3626,6 +3626,7 @@
           "reason": "Symmetry holds, as shown."
         }
       ],
+      "shortcut": "Write the same pair twice: $r=p$, $s=q$ gives $p-q=q-p$, which is false for $(1,2)$. Swap the pairs: $r-q=s-p$ is the same equation again. Not reflexive, but symmetric: C.\n\n- **Works when:** the relation is given by an equation. Two substitutions are enough.\n- **Fails when:** you test reflexive only with $(1,1)$. There $p=q$, and the equation holds by accident.",
       "verification": "Example: $((3,1),(2,4))$: $3-4=-1=1-2$ ✓; reverse $((2,4),(3,1))$: $2-1=1=4-3$ ✓."
     },
     "cse-2015-3-cs-42": {

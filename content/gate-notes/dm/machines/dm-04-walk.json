@@ -1,0 +1,13 @@
+{
+ "kind": "discrete",
+ "view": "relations/walk",
+ "title": "Walkers meet again after the lcm",
+ "hint": "The letter beside a dot says who stands there.",
+ "data": {
+  "tries": [
+   "ab bc ca de ed",
+   "ab bc cd de ec fg gf",
+   "ab bc ca de ef fg gd"
+  ]
+ }
+}

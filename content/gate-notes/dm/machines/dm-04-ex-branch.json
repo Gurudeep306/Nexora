@@ -1,0 +1,10 @@
+{
+ "kind": "discrete",
+ "view": "relations/powers",
+ "title": "Two cycles that share a dot",
+ "data": {
+  "tries": [
+   "ab ba bc ca"
+  ]
+ }
+}

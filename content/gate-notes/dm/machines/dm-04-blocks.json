@@ -1,0 +1,13 @@
+{
+ "kind": "discrete",
+ "view": "relations/blocks",
+ "title": "Each block is a full square",
+ "hint": "The names change places; the relation does not.",
+ "data": {
+  "tries": [
+   "ac|b|de",
+   "abcd",
+   "a|b|c|d"
+  ]
+ }
+}

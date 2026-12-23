@@ -1,0 +1,9 @@
+{
+ "kind": "discrete",
+ "view": "relations/bell",
+ "title": "Each row starts where the last one ended",
+ "hint": "The last number of a row counts the partitions.",
+ "data": {
+  "n": 4
+ }
+}

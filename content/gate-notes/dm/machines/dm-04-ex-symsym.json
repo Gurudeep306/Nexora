@@ -1,0 +1,28 @@
+{
+ "kind": "discrete",
+ "view": "relations/compose",
+ "title": "Two symmetric relations",
+ "data": {
+  "R": [
+   "12 21"
+  ],
+  "S": [
+   "23 32"
+  ],
+  "A": [
+   "1",
+   "2",
+   "3"
+  ],
+  "B": [
+   "1",
+   "2",
+   "3"
+  ],
+  "C": [
+   "1",
+   "2",
+   "3"
+  ]
+ }
+}

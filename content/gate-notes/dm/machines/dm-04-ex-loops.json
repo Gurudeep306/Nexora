@@ -1,0 +1,10 @@
+{
+ "kind": "discrete",
+ "view": "relations/props",
+ "title": "Loops and nothing else",
+ "data": {
+  "tries": [
+   "11 22 3"
+  ]
+ }
+}

@@ -1,0 +1,13 @@
+{
+ "kind": "discrete",
+ "view": "relations/closure",
+ "title": "Pass by pass along a chain",
+ "data": {
+  "tries": [
+   "ab bc cd de"
+  ],
+  "kinds": [
+   "p"
+  ]
+ }
+}

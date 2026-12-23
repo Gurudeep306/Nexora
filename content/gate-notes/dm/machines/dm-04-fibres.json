@@ -1,0 +1,17 @@
+{
+ "kind": "discrete",
+ "view": "relations/fibres",
+ "title": "Same output, same box",
+ "hint": "Each box is one class; F reads the output off the box.",
+ "data": {
+  "B": [
+   "p",
+   "q",
+   "r"
+  ],
+  "tries": [
+   "1p 2q 3p 4r 5q",
+   "1p 2q 3p"
+  ]
+ }
+}

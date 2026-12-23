@@ -1,0 +1,12 @@
+{
+ "kind": "discrete",
+ "view": "relations/props",
+ "title": "Which pair spoils it?",
+ "hint": "Pick Transitive, then compare the two relations.",
+ "data": {
+  "tries": [
+   "ab ba bc ac cc",
+   "ab bc ac cc"
+  ]
+ }
+}

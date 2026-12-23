@@ -2512,6 +2512,7 @@
           "reason": "Both hold vacuously."
         }
       ],
+      "shortcut": "Only “reflexive” demands that a pair exists. The empty relation on $\\{1,2,3\\}$ lacks $(1,1)$, so drop every option with “reflexive”. Symmetric and transitive hold, because no pair makes a demand. That leaves D.\n\n- **Works when:** the set has at least one element.\n- **Fails when:** the set itself is empty. Then the empty relation is reflexive as well.",
       "verification": "Empty relation on a non-empty set: irreflexive, symmetric, antisymmetric, transitive."
     },
     "cse-2002-a-43": {
@@ -2989,6 +2990,7 @@
         "value": "$N_r = 2^{n^2}$",
         "matchesKey": true
       },
+      "shortcut": "Draw the $n \\times n$ matrix. Each of its $n^2$ cells is 0 or 1 on its own, so $N_r=2^{n^2}$. Check with $n=1$: the empty relation and the loop, $2^1=2$.\n\n- **Works when:** every set of pairs is allowed.\n- **Fails when:** each row must have exactly one 1. These are the functions, $N_f=n^n$.",
       "pitfalls": [
         "Writing $2^{2n}$ or $2^n$ — the relation chooses among $n^2$ pairs, not $n$ or $2n$ elements."
       ],
@@ -3082,6 +3084,7 @@
         "value": "Yes, $S$ is irreflexive. Add $\\langle1,1\\rangle,\\langle2,2\\rangle,\\langle3,3\\rangle$: $S=\\{\\langle1,1\\rangle,\\langle2,2\\rangle,\\langle3,3\\rangle,\\langle1,2\\rangle,\\langle2,1\\rangle\\}$",
         "matchesKey": true
       },
+      "shortcut": "Rub out the arrowheads and read the pieces: $\\{1,2\\}$ and $\\{3\\}$. Full squares give $2^2+1^2=5$ pairs. Two are there, so 3 are new: the loops $(1,1)$, $(2,2)$, $(3,3)$. No loop was there before, so $S$ is irreflexive.\n\n- **Works when:** reflexive, symmetric and transitive are all demanded.\n- **Fails when:** you forget 3 because it is in no pair. It is still a piece and needs its loop.",
       "pitfalls": [
         "Forgetting $\\langle3,3\\rangle$ — reflexivity is required for every element of $A$, even one not mentioned in $S$.",
         "Confusing irreflexive with \"not reflexive\"."

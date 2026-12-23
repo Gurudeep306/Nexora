@@ -1,0 +1,13 @@
+{
+ "kind": "discrete",
+ "view": "relations/props",
+ "title": "Six properties, six places to look",
+ "hint": "Pick one property to see it checked cell by cell.",
+ "data": {
+  "tries": [
+   "aa ab ba bc",
+   "ab bc ac",
+   "aa bb cc ab"
+  ]
+ }
+}

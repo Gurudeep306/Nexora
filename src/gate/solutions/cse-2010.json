@@ -683,6 +683,7 @@
           "reason": "$2^{25}$ counts all relations, reflexive or not."
         }
       ],
+      "shortcut": "Count the free cells. $5 \\times 5=25$ cells, and the 5 on the diagonal must be 1. So $25-5=20$ cells are free: $2^{20}$, option C.\n\n- **Works when:** the property only fixes cells. The exponent is the number of free cells.\n- **Fails when:** a property couples cells. For symmetric the exponent is $10+5=15$, which is option B.",
       "verification": "Small case $n=2$: formula gives $2^2=4$ — the diagonal plus any subset of $\\{(a,b),(b,a)\\}$. Correct."
     },
     "cse-2010-cs-4": {

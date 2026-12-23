@@ -1,0 +1,14 @@
+{
+ "kind": "discrete",
+ "view": "relations/closure",
+ "title": "Shortcuts first or last?",
+ "data": {
+  "tries": [
+   "ab cb"
+  ],
+  "kinds": [
+   "ts",
+   "rst"
+  ]
+ }
+}

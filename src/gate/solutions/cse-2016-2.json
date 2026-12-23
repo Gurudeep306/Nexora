@@ -1797,6 +1797,7 @@
           "reason": "P is true."
         }
       ],
+      "shortcut": "The word is “or”, so choose a middle pair that is large in one half and small in the other: $(2,2)\\,R\\,(3,1)$ by the first half, $(3,1)\\,R\\,(1,1)$ by the second, but $(2,2)$ is not related to $(1,1)$. So $Q$ is false, and $a \\le a$ makes $P$ true: B.\n\n- **Works when:** neither half of the “or” follows from the other.\n- **Fails when:** the word is “and”. Then both halves hold at every step, and the relation is transitive.",
       "pitfalls": [
         "With \"and\" instead of \"or\" the relation would be transitive (product order) — the \"or\" breaks it."
       ],

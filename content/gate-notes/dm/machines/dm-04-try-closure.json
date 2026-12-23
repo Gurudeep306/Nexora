@@ -1,0 +1,11 @@
+{
+ "kind": "discrete",
+ "view": "relations/tapClosure",
+ "title": "Close it yourself",
+ "data": {
+  "r": "ab bc cb d",
+  "kind": "t",
+  "answer": "ac,bb,cc",
+  "clue": "Start at a, then b, then c. Where can you get with one arrow or more?"
+ }
+}

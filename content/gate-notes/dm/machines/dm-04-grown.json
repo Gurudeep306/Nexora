@@ -1,0 +1,9 @@
+{
+ "kind": "discrete",
+ "view": "relations/grown",
+ "title": "Into a block, or alone",
+ "hint": "Choose how many elements.",
+ "data": {
+  "n": 3
+ }
+}

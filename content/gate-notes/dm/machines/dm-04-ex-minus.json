@@ -1,0 +1,11 @@
+{
+ "kind": "discrete",
+ "view": "relations/rule",
+ "title": "“Divides” with negative numbers",
+ "data": {
+  "tries": [
+   "x divides y"
+  ],
+  "set": "-2 -1 1 2"
+ }
+}

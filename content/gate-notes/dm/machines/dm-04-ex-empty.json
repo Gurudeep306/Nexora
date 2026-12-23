@@ -1,0 +1,10 @@
+{
+ "kind": "discrete",
+ "view": "relations/props",
+ "title": "The empty relation",
+ "data": {
+  "tries": [
+   "1 2 3"
+  ]
+ }
+}

@@ -109,6 +109,7 @@
           "reason": "Wrong because C is correct."
         }
       ],
+      "shortcut": "List the case $n=1$: the empty relation and $\\{(1,1)\\}$, so 2. That drops $n^2=1$. For $n=2$ there are 4 cells, so 16. $2^n=4$ drops out too, and $2^{n^2}=16$ fits: C.\n\n- **Works when:** the options are formulas in $n$. Two small cases separate them.\n- **Fails when:** you stop at $n=1$. $2^n$ and $2^{n^2}$ are both 2 there.",
       "verification": "n = 2: 2^4 = 16 relations on {a, b}."
     },
     "cse-1999-a-3": {
@@ -3357,6 +3358,7 @@
         "value": "The proof assumes every x is related to some y; an element related to nothing never gets xRx.",
         "matchesKey": true
       },
+      "shortcut": "Read the first word of the proof: “From $xRy$…”. Ask where this pair comes from. If $x$ is in no pair, the proof has nothing to start with. That is the flaw: some $y$ with $xRy$ is assumed.\n\n- **Works when:** a proof about **every** element begins with a pair that was not given.\n- **Fails when:** the question adds that each $x$ is related to some $y$. Then Mr. X's proof is right.",
       "pitfalls": [
         "Symmetry and transitivity do not ensure that every element appears in the relation."
       ],
@@ -3390,6 +3392,7 @@
         "value": "E.g. on A = {1, 2}, R = {(1,1)} (or the empty relation on a non-empty set).",
         "matchesKey": true
       },
+      "shortcut": "Leave one element alone. On $\\{1,2\\}$ take only $(1,1)$: symmetric, transitive, and $(2,2)$ is missing. The empty relation works too.\n\n- **Works when:** you may choose the set. One element without any pair is enough.\n- **Fails when:** you name the relation without its set. $\\{(1,1)\\}$ on $\\{1\\}$ **is** reflexive.",
       "verification": "Checked all pair combinations by hand. There is only one pair, so both properties hold trivially."
     },
     "cse-1999-b-52-a": {

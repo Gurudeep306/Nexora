@@ -1,0 +1,12 @@
+{
+ "kind": "discrete",
+ "view": "relations/rule",
+ "title": "Sets that share an element",
+ "data": {
+  "tries": [
+   "share(x, y)"
+  ],
+  "set": "a ab b ∅",
+  "domain": "words"
+ }
+}

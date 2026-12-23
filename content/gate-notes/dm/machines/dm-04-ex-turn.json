@@ -1,0 +1,11 @@
+{
+ "kind": "discrete",
+ "view": "relations/props",
+ "title": "All arrows turned round",
+ "data": {
+  "tries": [
+   "aa ab bc ac",
+   "aa ba cb ca"
+  ]
+ }
+}

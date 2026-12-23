@@ -1,0 +1,13 @@
+{
+ "kind": "discrete",
+ "view": "relations/cells",
+ "title": "Two properties at once",
+ "data": {
+  "kinds": [
+   "ref-sym",
+   "ref-anti",
+   "sym-anti"
+  ],
+  "n": 3
+ }
+}

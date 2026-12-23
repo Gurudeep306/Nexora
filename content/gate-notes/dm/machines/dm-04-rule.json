@@ -1,0 +1,18 @@
+{
+ "kind": "discrete",
+ "view": "relations/rule",
+ "title": "The rule fills the matrix",
+ "hint": "Look at the diagonal first, then at the mirror image.",
+ "data": {
+  "tries": [
+   "x + y is odd",
+   "|x - y| <= 1",
+   "x * y is even"
+  ],
+  "set": "1 2 3 4",
+  "sets": [
+   "1 2 3 4",
+   "2 4 6"
+  ]
+ }
+}

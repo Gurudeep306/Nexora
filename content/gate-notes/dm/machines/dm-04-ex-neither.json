@@ -1,0 +1,13 @@
+{
+ "kind": "discrete",
+ "view": "relations/cells",
+ "title": "Take away the two extremes",
+ "data": {
+  "kinds": [
+   "any",
+   "reflexive",
+   "irreflexive"
+  ],
+  "n": 3
+ }
+}

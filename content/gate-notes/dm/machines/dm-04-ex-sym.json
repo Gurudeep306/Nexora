@@ -1,0 +1,13 @@
+{
+ "kind": "discrete",
+ "view": "relations/closure",
+ "title": "Add the ways back",
+ "data": {
+  "tries": [
+   "11 12 23 32"
+  ],
+  "kinds": [
+   "s"
+  ]
+ }
+}

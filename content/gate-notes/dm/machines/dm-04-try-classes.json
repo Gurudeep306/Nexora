@@ -1,0 +1,13 @@
+{
+ "kind": "discrete",
+ "view": "relations/paintClasses",
+ "title": "Sort them into classes",
+ "data": {
+  "rule": "x * x - y * y is a multiple of 5",
+  "say": "Two numbers are related when x² − y² is a multiple of 5.",
+  "set": "1 2 3 4 5 6",
+  "colours": 3,
+  "answer": "1=1,2=2,3=2,4=1,5=3,6=1",
+  "clue": "Write the last remainder of each square: 1, 4, 4, 1, 0, 1."
+ }
+}

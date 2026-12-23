@@ -1,0 +1,18 @@
+{
+ "kind": "discrete",
+ "view": "relations/derive",
+ "title": "Going there and back makes a loop",
+ "data": {
+  "cases": [
+   {
+    "name": "Transitive with both ways",
+    "start": "ab ba",
+    "rules": [
+     "transitive"
+    ],
+    "goal": "aa",
+    "say": "A loop. If the relation is irreflexive, it may not be there. So the two arrows cannot both be there either: asymmetric."
+   }
+  ]
+ }
+}

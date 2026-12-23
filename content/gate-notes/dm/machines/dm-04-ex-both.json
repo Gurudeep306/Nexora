@@ -1,0 +1,13 @@
+{
+ "kind": "discrete",
+ "view": "relations/rule",
+ "title": "Both coordinates at once",
+ "data": {
+  "tries": [
+   "a <= c and b <= d",
+   "a < c and b < d"
+  ],
+  "set": "11 12 21 22",
+  "domain": "pairs"
+ }
+}

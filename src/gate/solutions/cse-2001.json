@@ -107,6 +107,7 @@
           "reason": "R2 and R4 both fail."
         }
       ],
+      "shortcut": "Every option except B calls R2 or R4 an equivalence, so test these two. R2: $1+1$ is even, so 1 is not related to itself. R4: $1\\,R\\,3\\,R\\,5$, but 1 and 5 are 4 apart. Both are out, and only B has neither.\n\n- **Works when:** the options are combinations. The two quickest refutations decide.\n- **Fails when:** you refute too fast on a small set: $|a-b| \\le 2$ on $\\{1,2,3\\}$ is an equivalence relation.",
       "pitfalls": [
         "R3 is over **non-zero** rationals — that is what makes it reflexive ($a^2>0$)."
       ],

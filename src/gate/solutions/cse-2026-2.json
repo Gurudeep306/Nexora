@@ -2828,7 +2828,7 @@
           "reason": "Fails: $(2, 8)$ and $(8, 2)$ are both in $R$ (product 16) but $2 \\ne 8$."
         }
       ],
-      "shortcut": "$xy$ is a square ⇔ same square-free part ⇒ $R$ is an equivalence relation; a two-element class ({2, 8} or {1, 4, 9}) kills antisymmetry.",
+      "shortcut": "Say it as “the same …”. $xy$ is a square exactly when $x$ and $y$ keep the same number after all square factors are taken out. “The same” gives A, B and C at once. For D, two different numbers with a square product suffice: $1 \\cdot 4=4$, so it is out.\n\n- **Works when:** each side can be computed from one number alone.\n- **Fails when:** 0 is in the set. $0 \\cdot y=0$ is a square for every $y$, so $1\\,R\\,0\\,R\\,2$ but not $1\\,R\\,2$.",
       "pitfalls": [
         "Thinking reflexive + symmetric + antisymmetric can all hold: that forces $R$ to be (a subset of) equality, but $(1, 4) \\in R$.",
         "Checking transitivity only on a few pairs; prove it generally (or via the square-free-part characterisation)."

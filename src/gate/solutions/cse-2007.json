@@ -106,6 +106,7 @@
           "reason": "Largest has $n^2$ pairs, and one pair cannot cover reflexivity for $n>1$ elements."
         }
       ],
+      "shortcut": "Take $n=2$ and draw both. Largest: all 4 pairs, which is $n^2$. Smallest: the 2 loops, which is $n$, as reflexive cannot do without them. Only B gives 4 and 2.\n\n- **Works when:** the options are formulas in $n$. A small $n$ separates them.\n- **Fails when:** you take $n=1$. Then $n$, $n^2$ and 1 are all 1, and A, B and D look alike.",
       "pitfalls": [
         "The empty relation is symmetric and transitive but **not reflexive**."
       ],

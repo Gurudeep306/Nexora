@@ -3097,6 +3097,7 @@
         "value": "Five classes: [0], [1], [2], [3], [4] where [r] = {5k + r : k ∈ ℤ}",
         "matchesKey": true
       },
+      "shortcut": "Say it as “the same remainder on division by $n$”. All three properties are then clear in one line, and there is one class for each remainder: 0, 1, 2, 3, 4 for $n=5$.\n\n- **Works when:** you still write the three short steps in a proof question: $0$, $-(a-b)$ and $(a-b)+(b-c)$ are multiples of $n$.\n- **Fails when:** you leave out negative numbers. $-1$ belongs to $[4]$, as $-1=5 \\cdot (-1)+4$.",
       "verification": "The five classes are disjoint and cover ℤ (division algorithm), as an equivalence relation's classes must."
     },
     "cse-1992-b-16": {

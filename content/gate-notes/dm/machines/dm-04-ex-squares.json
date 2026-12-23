@@ -1,0 +1,11 @@
+{
+ "kind": "discrete",
+ "view": "relations/classes",
+ "title": "Squares that differ by a multiple of 3",
+ "data": {
+  "tries": [
+   "x * x - y * y is a multiple of 3"
+  ],
+  "set": "1 2 3 4 5 6"
+ }
+}

@@ -1,0 +1,16 @@
+{
+ "kind": "discrete",
+ "view": "relations/overlay",
+ "title": "One partition inside the other",
+ "data": {
+  "tries": [
+   "ab|cd|e"
+  ],
+  "seconds": [
+   "abcd|e"
+  ],
+  "ops": [
+   "or"
+  ]
+ }
+}

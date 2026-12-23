@@ -1,0 +1,10 @@
+{
+ "kind": "discrete",
+ "view": "relations/powers",
+ "title": "A chain runs out",
+ "data": {
+  "tries": [
+   "ab bc cd"
+  ]
+ }
+}

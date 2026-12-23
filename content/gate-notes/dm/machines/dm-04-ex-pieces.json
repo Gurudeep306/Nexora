@@ -1,0 +1,13 @@
+{
+ "kind": "discrete",
+ "view": "relations/closure",
+ "title": "Three separate pieces",
+ "data": {
+  "tries": [
+   "12 32 45 6"
+  ],
+  "kinds": [
+   "rst"
+  ]
+ }
+}

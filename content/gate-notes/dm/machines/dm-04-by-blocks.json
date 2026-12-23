@@ -1,0 +1,8 @@
+{
+ "kind": "discrete",
+ "view": "relations/byBlocks",
+ "title": "Sorted by the number of classes",
+ "data": {
+  "n": 4
+ }
+}

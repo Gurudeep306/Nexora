@@ -1847,7 +1847,7 @@
         "number": 0.125,
         "matchesKey": true
       },
-      "shortcut": "Each diagonal pair is in with probability $1/2$ independently: $(1/2)^3 = 0.125$.",
+      "shortcut": "Do not count relations. Reflexive asks for 3 loops, and each is there with chance ½: $(\\frac12)^3=0.125$. The other 6 cells are free and drop out.\n\n- **Works when:** every relation is equally likely, so the cells are independent.\n- **Fails when:** the relation is chosen from the symmetric ones. For reflexive the result is again $\\frac18$, but for antisymmetric you may no longer multiply $\\frac34$ per pair.",
       "pitfalls": [
         "Counting reflexive relations as 2^3 instead of 2^(n²−n)."
       ],

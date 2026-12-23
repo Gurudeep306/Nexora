@@ -3386,6 +3386,7 @@
           "reason": "The empty relation is transitive and circular but not reflexive."
         }
       ],
+      "shortcut": "Is “reflexive” among the givens? “If … then” properties cannot create a first pair, so the empty relation on $\\{1\\}$ refutes B and D. A has no rule for shortcuts: “at most 1 apart” refutes it. C is left, and one step confirms it: $a\\,R\\,a$, $a\\,R\\,b$ give $b\\,R\\,a$.\n\n- **Works when:** all given properties except reflexive have the form “if pairs, then a pair”.\n- **Fails when:** an option adds “every element is related to some element”. Then B would be true.",
       "pitfalls": [
         "Forgetting vacuous truth: the empty relation satisfies every \"if … then\" property."
       ],

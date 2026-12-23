@@ -1,0 +1,11 @@
+{
+ "kind": "discrete",
+ "view": "relations/classes",
+ "title": "Remainders of negative numbers",
+ "data": {
+  "tries": [
+   "x - y is a multiple of 3"
+  ],
+  "set": "-3 -2 -1 0 1 2 3"
+ }
+}
