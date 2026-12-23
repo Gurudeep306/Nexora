@@ -44,3 +44,26 @@ test('foresight: a structure that appears later already has its place, and pictu
   const slots = L.planSlots(lesson.frames, met, 880);
   assert.ok(slots.has('S') && slots.has('A'));
 });
+
+test('a titled row whose cells carry addresses above them keeps the title clear of them, all run', async () => {
+  const { mods } = await H.loadRuns([]);
+  const path = require('node:path');
+  const { pathToFileURL } = require('node:url');
+  const R = await import(pathToFileURL(path.join(__dirname, '..', 'client', 'src', 'motion', 'record.ts')).href);
+  const m = R.motion({ id: 't', eyebrow: 'x', title: 'x' });
+  m.array('arr', [12, 7, 30], { title: 'arr (int, 4 bytes each)' });
+  m.step('plain');
+  m.step('with addresses');
+  const lesson = m.done();
+  // Addresses only in the second frame, the way a trace adds them.
+  const f1 = lesson.frames[1];
+  f1.structures[0].order.forEach((id, i) => (f1.blocks[id] = { ...f1.blocks[id], caption: String(4096 + 4 * i) }));
+  const { L } = mods;
+  const met = L.measureFrames(lesson.frames);
+  const lays = L.layoutRun(lesson.frames, met, 880, { foresight: true });
+  const id = f1.structures[0].order[0];
+  const title = lays[1].titles.find((t) => t.id === f1.structures[0].id);
+  // The caption's baseline sits 9px over the cell; its capitals reach about 10px higher.
+  assert.ok(lays[1].blocks[id].y - 9 - 10 >= title.y + 3, 'the address line sits under the title, not on it');
+  assert.equal(lays[0].blocks[id].y, lays[1].blocks[id].y, 'the row does not move when the addresses appear');
+});
