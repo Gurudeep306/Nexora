@@ -758,7 +758,8 @@
       {
        "id": "segment-trees",
        "title": "Segment trees, Fenwick & sparse tables",
-       "href": "/courses/dsa/segment-trees"
+       "href": "/courses/dsa/segment-trees",
+       "pages": 8
       }
      ],
      "at": [

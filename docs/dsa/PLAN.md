@@ -234,7 +234,7 @@ lessons keep their old page id where the lesson still exists.
 | 22 | Binary search trees | done: 12 lessons, 19 animations, 75 checks, 32 judged problems (5 languages each) |
 | 23 | Heaps | done: 11 lessons, 18 animations, 80 checks, 40 judged problems (5 languages each) |
 | 24 | Tries | done: 7 lessons, 12 animations, 57 checks, 25 judged problems (5 languages each) |
-| 25 | Range queries | planned |
+| 25 | Range queries | done: 8 lessons, 16 animations, 73 checks, 30 judged problems (5 languages each) |
 | 26 | Graphs, BFS and DFS | planned |
 | 27 | Topological sort | planned |
 | 28 | Shortest paths | planned |
