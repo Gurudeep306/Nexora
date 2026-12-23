@@ -37,7 +37,7 @@ const collect: Page = {
       slips: [
         { id: 'counts', out: ['agra 1\npune 2\n', 'delhi 2\n', 'agra 1\ngoa 1\npune 1\n'], say: 'This is the number of sales. Add up their amounts instead of counting them.' },
         { id: 'last-one', out: ['agra 5\npune 7\n', 'delhi 1\n', 'agra 4\ngoa 5\npune 3\n'], say: 'Only the last sale of each city is left. They need to be added.' },
-        { id: 'hash-order', out: ['agra 5\npune 17\n', 'delhi 2\n', 'pune 3\nagra 4\ngoa 5\n'], say: 'The sums are right, the order is not. Without a kind of map, groupingBy makes a HashMap, and that has no order.' },
+        { id: 'hash-order', out: ['agra 5\npune 17\n', 'delhi 2\n', 'goa 5\nagra 4\npune 3\n'], say: 'The sums are right, the order is not. Without a kind of map, groupingBy makes a HashMap, and that has no order.' },
       ],
     },
     { t: 'check', ids: ['st-co-match', 'st-co-two', 'st-co-list'] },

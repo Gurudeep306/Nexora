@@ -158,7 +158,7 @@ const update: Page = {
       slips: [
         { id: 'last-amount', out: ['asha 20\nravi 5\n', 'zoya 1\n', 'asha 1\ndev 9\nmeera 7\n'], say: 'Only the last amount is kept: `put` replaces. Use a call that adds to the old value.' },
         { id: 'counted', out: ['asha 1\nravi 2\n', 'zoya 3\n', 'asha 1\ndev 1\nmeera 1\n'], say: 'This is how often each name came. Add the amounts instead.' },
-        { id: 'hash-order', out: ['asha 20\nravi 55\n', 'zoya 3\n', 'dev 9\nasha 1\nmeera 7\n'], say: 'The sums are right. The order came out right before only by luck: a HashMap promises none.' },
+        { id: 'hash-order', out: ['asha 20\nravi 55\n', 'zoya 3\n', 'meera 7\ndev 9\nasha 1\n'], say: 'The sums are right. The order came out right before only by luck: a HashMap promises none.' },
       ],
     },
     { t: 'check', ids: ['map-up-which', 'map-up-list', 'map-up-remove'] },
