@@ -1,0 +1,540 @@
+import type { Page } from '../../../types'
+import { fold } from './lessons1'
+import { amortized as oldAmortized, cases as oldCases, hiddenCosts, recurrences as oldRecurrences, space as oldSpace } from './pages2'
+import { estimatingRuntime as oldEstimating } from './pages4'
+import { amortizedMethods, expectedAnalysis } from './pages5'
+import { lowerBounds, recurrenceMethods, recursiveAlgorithms } from './pages6'
+
+/* Complexity, lesson format 2, lessons 5–9, the cheatsheet and the chapter test. */
+
+/* ───────────────────────── 5. Reading constraints ───────────────────────── */
+
+export const estimatingRuntime: Page = {
+  id: 'estimating-runtime',
+  title: 'Reading constraints',
+  summary: 'The input limits tell you which running time will pass, before you write any code.',
+  minutes: 8,
+  blocks: [
+    {
+      t: 'md',
+      md: 'A problem says $n \\le 2 \\cdot 10^5$. Before you write a line, that number already tells you: an $O(n^2)$ solution will time out and $O(n \\log n)$ will pass. Here is how to read it.',
+    },
+    {
+      t: 'viz',
+      algo: 'cx-budget',
+      caption: 'For each n, running times are tried from the slowest down until one fits in about 10⁸ steps.',
+      ask: [{ at: 'try', nth: 5, q: 'cx-q-ask-budget-5000' }],
+    },
+    {
+      t: 'md',
+      md: 'A judge’s one second is roughly **$10^8$ simple steps** in C++ or Java. Put the largest n into your running time and compare with that budget. The table below is the result for the usual limits; learn it by heart.',
+    },
+    {
+      t: 'complexity',
+      title: 'The limit tells you the target',
+      rows: [
+        { op: 'n ≤ 10', time: 'O(n!)', note: 'try every ordering' },
+        { op: 'n ≤ 20', time: 'O(2ⁿ)', note: 'try every subset' },
+        { op: 'n ≤ 500', time: 'O(n³)' },
+        { op: 'n ≤ 5,000', time: 'O(n²)' },
+        { op: 'n ≤ 10⁶', time: 'O(n log n)', note: 'sort, binary search, heap' },
+        { op: 'n ≤ 10⁸', time: 'O(n)' },
+        { op: 'n ≤ 10¹⁸', time: 'O(log n) or O(1)', note: 'a formula, fast power, binary search' },
+      ],
+    },
+    {
+      t: 'idea',
+      md: '**About 10⁸ simple steps run in one second.** The constraint names the running time the setter expects.',
+      points: ['Several test cases: use the sum of n over all tests', 'Python manages about 10⁷ simple steps a second, so keep a margin', 'Memory: 10⁷ ints are 40 MB'],
+    },
+    {
+      t: 'callout',
+      kind: 'pitfall',
+      md: 'A line can hide a loop: `x in list`, `list.pop(0)`, `s = s + c` on strings, `substr` and passing a vector by value are all O(n), not O(1).',
+    },
+    { t: 'check', title: 'Check yourself', ids: ['cx-q-constraint-2e5', 'cx-q-constraint-20', 'cx-q-constraint-1e12', 'cx-q-match-constraints', 'cx-q-est-python', 'cx-q-est-sum-n'] },
+    fold('From constraints to running time: budgets, languages, test cases and the doubling test', oldEstimating),
+    fold('Hidden costs in real code', hiddenCosts),
+  ],
+}
+
+/* ───────────────────────── 6. Best, worst, average ───────────────────────── */
+
+export const cases: Page = {
+  id: 'cases',
+  title: 'Best, worst and average case',
+  summary: 'One algorithm and one n can cost very different amounts. Which case a bound describes, and which to quote.',
+  minutes: 8,
+  blocks: [
+    {
+      t: 'md',
+      md: 'You look for a friend’s name in an unsorted class list of 60. Sometimes it is the first name. Sometimes it is not there at all. Same list, same method: how long does it take?',
+    },
+    {
+      t: 'viz',
+      algo: 'cx-three-cases',
+      caption: 'The same search runs three times: on the first value, on a middle value, and on a value that is missing.',
+      ask: [{ at: 'start', nth: 3, q: 'cx-q-ask-worst' }],
+    },
+    {
+      t: 'md',
+      md: 'The **best case** is the luckiest input of size n, the **worst case** the unluckiest. The **average case** assumes how inputs are spread out: if the target is equally likely to be anywhere, linear search makes about $n/2$ comparisons. When nobody says which, **a bound means the worst case**.',
+    },
+    {
+      t: 'complexity',
+      title: 'Famous gaps between the cases',
+      rows: [
+        { op: 'Linear search', time: 'best 1 · worst n' },
+        { op: 'Insertion sort', time: 'best O(n) · worst O(n²)', note: 'best when already sorted' },
+        { op: 'Quick sort', time: 'average O(n log n) · worst O(n²)', note: 'a random pivot makes the worst case unlikely' },
+        { op: 'Hash table lookup', time: 'average O(1) · worst O(n)', note: 'when every key collides' },
+      ],
+    },
+    {
+      t: 'idea',
+      md: '**Quote the worst case unless told otherwise**: it is a promise for every input.',
+      points: ['The best case is rarely useful', 'An average needs an assumption about the inputs', 'Expected time is averaged over the algorithm’s own random choices'],
+    },
+    {
+      t: 'code',
+      title: 'Linear search, counting its comparisons',
+      code: {
+        cpp: `int search(const vector<int>& a, int x, int& comparisons) {
+    for (int i = 0; i < (int)a.size(); i++) {
+        comparisons++;
+        if (a[i] == x) return i;      // best case: i = 0
+    }
+    return -1;                        // worst case: n comparisons
+}`,
+        java: `static int comparisons = 0;
+static int search(int[] a, int x) {
+    for (int i = 0; i < a.length; i++) {
+        comparisons++;
+        if (a[i] == x) return i;      // best case: i = 0
+    }
+    return -1;                        // worst case: n comparisons
+}`,
+        python: `def search(a, x):
+    comparisons = 0
+    for i, v in enumerate(a):
+        comparisons += 1
+        if v == x:
+            return i, comparisons     # best case: 1
+    return -1, comparisons            # worst case: n`,
+        js: `function search(a, x) {
+  let comparisons = 0;
+  for (let i = 0; i < a.length; i++) {
+    comparisons++;
+    if (a[i] === x) return [i, comparisons];   // best case: 1
+  }
+  return [-1, comparisons];                    // worst case: n
+}`,
+        c: `int search(const int *a, int n, int x, int *comparisons) {
+    for (int i = 0; i < n; i++) {
+        (*comparisons)++;
+        if (a[i] == x) return i;      /* best case: i = 0 */
+    }
+    return -1;                        /* worst case: n comparisons */
+}`,
+      },
+    },
+    { t: 'check', title: 'Check yourself', ids: ['cx-q-case-default', 'cx-q-linear-avg', 'cx-q-insertion-best', 'cx-q-quick-worst', 'cx-q-match-cases'] },
+    fold('The cases in full, and why the worst case is the default', oldCases),
+    fold('Expected running time and randomised algorithms', expectedAnalysis),
+    fold('Lower bounds: proving no algorithm can be faster', lowerBounds),
+  ],
+}
+
+/* ───────────────────────── 7. Space ───────────────────────── */
+
+export const space: Page = {
+  id: 'space',
+  title: 'Space',
+  summary: 'Memory is a resource too: the extra memory an algorithm needs at its peak, call stack included.',
+  minutes: 7,
+  blocks: [
+    {
+      t: 'md',
+      md: 'This function creates no array, yet for a million numbers it crashes with a “stack overflow”. Where did the memory go?',
+    },
+    {
+      t: 'viz',
+      algo: 'cx-rec-space',
+      initial: { arr: '3 1 4 1 5 9 2 6' },
+      caption: 'Every call that is still waiting keeps a frame on the stack. Watch how tall the stack gets.',
+      ask: [{ at: 'call', nth: 2, q: 'cx-q-ask-frames' }],
+    },
+    {
+      t: 'md',
+      md: '**Space complexity** counts the extra memory an algorithm uses at its peak, as a function of n: new arrays, maps, strings, and **one stack frame for every call that has not returned yet**. The input itself is usually not counted. The recursive sum uses $O(n)$ space; the same sum with a loop uses $O(1)$.',
+    },
+    {
+      t: 'complexity',
+      title: 'Typical space costs',
+      rows: [
+        { op: 'A few variables', time: '', space: 'O(1)' },
+        { op: 'A copy of the input, a prefix-sum array, a hash map of n keys', time: '', space: 'O(n)' },
+        { op: 'An n × n table', time: '', space: 'O(n²)' },
+        { op: 'Recursion of depth d', time: '', space: 'O(d)', note: 'binary search: O(log n); a chain of n calls: O(n)' },
+      ],
+    },
+    {
+      t: 'idea',
+      md: '**Space is the extra memory at its peak, and the call stack counts.**',
+      points: ['Recursion depth d costs O(d) memory', 'Deep recursion (about 10⁵ calls or more) can overflow the stack: use a loop', 'Memory is freed when a call returns, so the peak matters, not the total'],
+    },
+    {
+      t: 'code',
+      title: 'The same sum: O(n) space and O(1) space',
+      code: {
+        cpp: `long long sumRec(const vector<int>& a, int i) {   // O(n) stack frames
+    if (i == (int)a.size()) return 0;
+    return a[i] + sumRec(a, i + 1);
+}
+long long sumLoop(const vector<int>& a) {          // O(1) extra space
+    long long s = 0;
+    for (int x : a) s += x;
+    return s;
+}`,
+        java: `static long sumRec(int[] a, int i) {             // O(n) stack frames
+    if (i == a.length) return 0;
+    return a[i] + sumRec(a, i + 1);
+}
+static long sumLoop(int[] a) {                    // O(1) extra space
+    long s = 0;
+    for (int x : a) s += x;
+    return s;
+}`,
+        python: `def sum_rec(a, i=0):          # O(n) stack frames
+    if i == len(a):
+        return 0
+    return a[i] + sum_rec(a, i + 1)
+
+def sum_loop(a):              # O(1) extra space
+    s = 0
+    for x in a:
+        s += x
+    return s`,
+        js: `function sumRec(a, i = 0) {                      // O(n) stack frames
+  if (i === a.length) return 0;
+  return a[i] + sumRec(a, i + 1);
+}
+function sumLoop(a) {                             // O(1) extra space
+  let s = 0;
+  for (const x of a) s += x;
+  return s;
+}`,
+        c: `long long sum_rec(const int *a, int n, int i) {   /* O(n) stack frames */
+    if (i == n) return 0;
+    return a[i] + sum_rec(a, n, i + 1);
+}
+long long sum_loop(const int *a, int n) {          /* O(1) extra space */
+    long long s = 0;
+    for (int i = 0; i < n; i++) s += a[i];
+    return s;
+}`,
+      },
+    },
+    { t: 'check', title: 'Check yourself', ids: ['cx-q-aux', 'cx-q-rec-depth', 'cx-q-space-matrix', 'cx-q-tree-depth', 'cx-q-fill-space'] },
+    fold('Space in full: input, auxiliary and stack space', oldSpace),
+  ],
+}
+
+/* ───────────────────────── 8. Amortised cost ───────────────────────── */
+
+export const amortized: Page = {
+  id: 'amortized',
+  title: 'Amortised cost',
+  summary: 'Usually cheap, sometimes expensive: average the cost over a whole sequence. The honest cost of push_back.',
+  minutes: 8,
+  blocks: [
+    {
+      t: 'md',
+      md: 'A growing array (C++ `vector`, Java `ArrayList`, a Python list) sometimes copies everything it holds into a bigger block. Yet everyone says adding to the end is O(1). Both are true. Watch why.',
+    },
+    {
+      t: 'viz',
+      algo: 'cx-amortized',
+      caption: 'Each push costs 1, plus a copy of every value when the array is full. Watch the cost per push.',
+      ask: [{ at: 'full', nth: 9, q: 'cx-q-ask-copies' }],
+    },
+    {
+      t: 'md',
+      md: 'Copies happen only when the size reaches 1, 2, 4, 8, …, so after n pushes the copying adds up to $1 + 2 + 4 + \\dots < 2n$. With the n writes, **the whole sequence costs under 3n**: about 3 per push, even though one push can cost n.',
+    },
+    {
+      t: 'idea',
+      md: '**Amortised cost is the total cost of a sequence divided by its length.** Doubling the capacity makes push O(1) amortised.',
+      points: ['It is a worst-case promise about any sequence, not a guess about inputs', 'Growing by a fixed +k instead gives O(n²) for n pushes', 'One push can still be slow: not for hard real-time code'],
+    },
+    {
+      t: 'code',
+      title: 'A growing array, doubling when full',
+      code: {
+        cpp: `struct DynArray {
+    int* data = new int[1];
+    int size = 0, cap = 1;
+    void push(int x) {
+        if (size == cap) {                         // full: copy into twice the space
+            int* bigger = new int[2 * cap];
+            for (int i = 0; i < size; i++) bigger[i] = data[i];
+            delete[] data;
+            data = bigger;
+            cap *= 2;
+        }
+        data[size++] = x;                          // the usual O(1) case
+    }
+};`,
+        java: `class DynArray {
+    int[] data = new int[1];
+    int size = 0;
+    void push(int x) {
+        if (size == data.length) {                 // full: copy into twice the space
+            int[] bigger = new int[2 * data.length];
+            for (int i = 0; i < size; i++) bigger[i] = data[i];
+            data = bigger;
+        }
+        data[size++] = x;                          // the usual O(1) case
+    }
+}`,
+        python: `class DynArray:
+    def __init__(self):
+        self.data, self.size = [None], 0
+    def push(self, x):
+        if self.size == len(self.data):            # full: copy into twice the space
+            bigger = [None] * (2 * len(self.data))
+            for i in range(self.size):
+                bigger[i] = self.data[i]
+            self.data = bigger
+        self.data[self.size] = x                   # the usual O(1) case
+        self.size += 1`,
+        js: `class DynArray {
+  constructor() { this.data = new Array(1); this.size = 0; }
+  push(x) {
+    if (this.size === this.data.length) {          // full: copy into twice the space
+      const bigger = new Array(2 * this.data.length);
+      for (let i = 0; i < this.size; i++) bigger[i] = this.data[i];
+      this.data = bigger;
+    }
+    this.data[this.size++] = x;                    // the usual O(1) case
+  }
+}`,
+        c: `typedef struct { int *data; int size, cap; } DynArray;   /* start: data = malloc(sizeof(int)), cap = 1 */
+
+void push(DynArray *v, int x) {
+    if (v->size == v->cap) {                       /* full: copy into twice the space */
+        v->cap *= 2;
+        v->data = realloc(v->data, v->cap * sizeof(int));
+    }
+    v->data[v->size++] = x;                        /* the usual O(1) case */
+}`,
+      },
+    },
+    { t: 'check', title: 'Check yourself', ids: ['cx-q-amort-def', 'cx-q-amort-total', 'cx-q-amort-plus-c', 'cx-q-amort-vs-avg', 'cx-q-am-multipop'] },
+    fold('Amortised analysis in full', oldAmortized),
+    fold('Three proofs: aggregate, accounting and potential', amortizedMethods),
+  ],
+}
+
+/* ───────────────────────── 9. Recurrences ───────────────────────── */
+
+export const recurrences: Page = {
+  id: 'recurrences',
+  title: 'Recurrences and the Master theorem',
+  summary: 'A recursive algorithm’s cost is written in terms of itself. Draw the recursion tree and add up its levels.',
+  minutes: 10,
+  blocks: [
+    {
+      t: 'md',
+      md: 'Merge sort splits the array in half, sorts each half, then merges them. Its cost is written in terms of itself: $T(n) = 2T(n/2) + n$. How do you turn that into a number?',
+    },
+    {
+      t: 'viz',
+      algo: 'cx-merge-levels',
+      caption: 'Splitting goes down; merging comes back up. Look at how much merging each level does.',
+      ask: [{ at: 'base', q: 'cx-q-ask-merge-work' }],
+    },
+    {
+      t: 'md',
+      md: 'Draw the **recursion tree**: one box per call, holding the work that call does itself. Then add the work level by level. For merge sort every level adds up to n and there are $\\log_2 n$ levels, so $T(n) = \\Theta(n \\log n)$.',
+    },
+    { t: 'viz', algo: 'cx-rec-tree', caption: 'The same method for any T(n) = a·T(n/b) + nᵏ: the work per level grows, stays level, or shrinks.' },
+    {
+      t: 'md',
+      md: 'The **Master theorem** reads the answer off $T(n) = a\\,T(n/b) + n^k$. Compare $a$ (how many calls) with $b^k$ (how much smaller the work gets): if $a < b^k$ the top level wins, $\\Theta(n^k)$; if $a = b^k$ every level ties, $\\Theta(n^k \\log n)$; if $a > b^k$ the leaves win, $\\Theta(n^{\\log_b a})$.',
+    },
+    {
+      t: 'complexity',
+      title: 'Recurrences to know by heart',
+      rows: [
+        { op: 'T(n) = T(n/2) + 1', time: 'O(log n)', note: 'binary search' },
+        { op: 'T(n) = T(n − 1) + 1', time: 'O(n)', note: 'recursion over a list' },
+        { op: 'T(n) = 2T(n/2) + n', time: 'O(n log n)', note: 'merge sort' },
+        { op: 'T(n) = T(n − 1) + n', time: 'O(n²)', note: 'selection sort, bad quick sort' },
+        { op: 'T(n) = 2T(n/2) + 1', time: 'O(n)', note: 'visiting every node of a tree' },
+        { op: 'T(n) = 2T(n − 1) + 1', time: 'O(2ⁿ)', note: 'naive Fibonacci, Tower of Hanoi' },
+      ],
+    },
+    {
+      t: 'idea',
+      md: '**Draw the recursion tree and add the work level by level.**',
+      points: ['Levels × work per level when every level costs the same', 'Halving the input gives log n levels; subtracting 1 gives n levels', 'The Master theorem is a shortcut for T(n) = a·T(n/b) + nᵏ'],
+    },
+    {
+      t: 'code',
+      title: 'Binary search, written recursively: T(n) = T(n/2) + 1',
+      code: {
+        cpp: `int find(const vector<int>& a, int lo, int hi, int x) {   // searches a[lo..hi)
+    if (lo >= hi) return -1;                     // empty range: O(1)
+    int mid = lo + (hi - lo) / 2;
+    if (a[mid] == x) return mid;
+    if (a[mid] < x) return find(a, mid + 1, hi, x);   // one call on half the range
+    return find(a, lo, mid, x);
+}`,
+        java: `static int find(int[] a, int lo, int hi, int x) {   // searches a[lo..hi)
+    if (lo >= hi) return -1;                     // empty range: O(1)
+    int mid = lo + (hi - lo) / 2;
+    if (a[mid] == x) return mid;
+    if (a[mid] < x) return find(a, mid + 1, hi, x);   // one call on half the range
+    return find(a, lo, mid, x);
+}`,
+        python: `def find(a, lo, hi, x):          # searches a[lo:hi]
+    if lo >= hi:
+        return -1                    # empty range: O(1)
+    mid = (lo + hi) // 2
+    if a[mid] == x:
+        return mid
+    if a[mid] < x:
+        return find(a, mid + 1, hi, x)   # one call on half the range
+    return find(a, lo, mid, x)`,
+        js: `function find(a, lo, hi, x) {                   // searches a[lo..hi)
+  if (lo >= hi) return -1;                       // empty range: O(1)
+  const mid = (lo + hi) >> 1;
+  if (a[mid] === x) return mid;
+  if (a[mid] < x) return find(a, mid + 1, hi, x);   // one call on half the range
+  return find(a, lo, mid, x);
+}`,
+        c: `int find(const int *a, int lo, int hi, int x) {  /* searches a[lo..hi) */
+    if (lo >= hi) return -1;                     /* empty range: O(1) */
+    int mid = lo + (hi - lo) / 2;
+    if (a[mid] == x) return mid;
+    if (a[mid] < x) return find(a, mid + 1, hi, x);   /* one call on half the range */
+    return find(a, lo, mid, x);
+}`,
+      },
+    },
+    { t: 'check', title: 'Check yourself', ids: ['cx-q-rec-binary', 'cx-q-rec-linear', 'cx-q-rec-merge-levels', 'cx-q-master-case', 'cx-q-rec-2n', 'cx-q-match-recurrence'] },
+    fold('Recurrences and the recursion tree in full', oldRecurrences),
+    fold('Solving recurrences: substitution, trees and the Master theorem, proved', recurrenceMethods),
+    fold('Analysing recursive algorithms: binary search, Karatsuba, quick sort', recursiveAlgorithms),
+  ],
+}
+
+/* ───────────────────────── Cheatsheet ───────────────────────── */
+
+export const cheatsheet: Page = {
+  id: 'cheatsheet',
+  title: 'Cheatsheet',
+  summary: 'The whole chapter on one page: notation, loop shapes, constraints, cases and recurrences.',
+  minutes: 5,
+  blocks: [
+    { t: 'md', md: 'Everything from this chapter on one page. If a line looks unfamiliar, open its lesson again.' },
+    {
+      t: 'complexity',
+      title: 'Notation',
+      rows: [
+        { op: 'f = O(g)', time: 'f ≤ c·g for n ≥ n₀', note: 'ceiling' },
+        { op: 'f = Ω(g)', time: 'f ≥ c·g for n ≥ n₀', note: 'floor' },
+        { op: 'f = Θ(g)', time: 'both', note: 'exact growth' },
+        { op: 'Simplify', time: 'biggest term, no constant', note: 'log bases do not matter; exponent bases do' },
+      ],
+    },
+    {
+      t: 'complexity',
+      title: 'Read the cost off the code',
+      rows: [
+        { op: 'one loop to n', time: 'O(n)' },
+        { op: 'loop, then another loop', time: 'O(n + m)' },
+        { op: 'loop inside a loop', time: 'O(n · m)' },
+        { op: 'j from i + 1', time: 'O(n²)' },
+        { op: 'n /= 2 or i *= 2', time: 'O(log n)' },
+        { op: 'j += i for every i', time: 'O(n log n)' },
+        { op: 'i * i ≤ n', time: 'O(√n)' },
+        { op: 'all subsets / all orderings', time: 'O(2ⁿ) / O(n!)' },
+      ],
+    },
+    {
+      t: 'complexity',
+      title: 'Constraint → target (about 10⁸ steps a second)',
+      rows: [
+        { op: 'n ≤ 10 / 20', time: 'O(n!) / O(2ⁿ)' },
+        { op: 'n ≤ 500 / 5,000', time: 'O(n³) / O(n²)' },
+        { op: 'n ≤ 10⁶', time: 'O(n log n)' },
+        { op: 'n ≤ 10⁸', time: 'O(n)' },
+        { op: 'n ≤ 10¹⁸', time: 'O(log n) or O(1)' },
+      ],
+    },
+    {
+      t: 'complexity',
+      title: 'Recurrences',
+      rows: [
+        { op: 'T(n/2) + 1', time: 'O(log n)' },
+        { op: 'T(n − 1) + 1', time: 'O(n)' },
+        { op: '2T(n/2) + n', time: 'O(n log n)' },
+        { op: 'T(n − 1) + n', time: 'O(n²)' },
+        { op: '2T(n − 1) + 1', time: 'O(2ⁿ)' },
+        { op: 'a·T(n/b) + nᵏ', time: 'compare a with bᵏ', note: '<: nᵏ · =: nᵏ log n · >: n^(log_b a)' },
+      ],
+    },
+    {
+      t: 'steps',
+      title: 'If the question says…',
+      items: [
+        { title: '“What is the complexity?”', md: 'Give time and space, name n, point at the line that dominates.' },
+        { title: '“Is this fast enough?”', md: 'Put the largest n into your bound and compare with 10⁸.' },
+        { title: '“It is usually fast”', md: 'Ask: average, expected or amortised? Then quote the worst case too.' },
+        { title: 'A recursive function', md: 'Write T(n) from the code, draw the tree, add the levels.' },
+        { title: 'Hidden costs', md: '`pop(0)`, `in list`, string `+` in a loop, slices and copies are O(n).' },
+      ],
+    },
+    { t: 'check', title: 'Mixed review', ids: ['cx-q-review-1', 'cx-q-review-2', 'cx-q-review-3', 'cx-q-review-4', 'cx-q-review-5', 'cx-q-review-6'] },
+  ],
+}
+
+/* ───────────────────────── Chapter test ───────────────────────── */
+
+export const chapterTest: Page = {
+  id: 'chapter-test',
+  title: 'Chapter test',
+  summary: 'Twenty mixed questions from the whole chapter. Aim for 16 or more before moving on.',
+  minutes: 20,
+  blocks: [
+    { t: 'md', md: 'Twenty questions from every lesson of this chapter, mixed. Work each one out on paper first. If you score under 16, reopen the lessons where you slipped.' },
+    {
+      t: 'check',
+      title: 'Chapter test',
+      ids: [
+        'cx-q-count-ops',
+        'cx-q-ram-not-o1',
+        'cx-q-ladder',
+        'cx-q-constraint-2e5',
+        'cx-q-loose',
+        'cx-q-log-base',
+        'cx-q-lim-poly-exp',
+        'cx-q-fill-triangle',
+        'cx-q-loop-order',
+        'cx-q-while-div3',
+        'cx-q-frag-sqrt',
+        'cx-q-est-budget',
+        'cx-q-string-concat',
+        'cx-q-case-vs-bound',
+        'cx-q-lb-max',
+        'cx-q-space-prefix',
+        'cx-q-amort-copies',
+        'cx-q-fib-calls',
+        'cx-q-master-karatsuba',
+        'cx-q-rm-match',
+      ],
+    },
+  ],
+}
