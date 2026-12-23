@@ -1,0 +1,18 @@
+{
+  "kind": "compiler",
+  "view": "ll/pairs",
+  "title": "Two choices that can both vanish",
+  "rest": "last",
+  "data": {
+    "tries": [
+      {
+        "name": "This grammar",
+        "lines": [
+          "S → A | B",
+          "A → a A | ε",
+          "B → b B | ε"
+        ]
+      }
+    ]
+  }
+}

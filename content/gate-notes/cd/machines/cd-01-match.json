@@ -1,0 +1,27 @@
+{
+  "kind": "compiler",
+  "view": "pipeline/match",
+  "title": "Test each pair of a claim",
+  "data": {
+    "left": [
+      "Scanner",
+      "Parser",
+      "Type checker",
+      "Code generator"
+    ],
+    "claims": {
+      "A": [
+        "Finite automaton",
+        "Registers",
+        "Tree with types",
+        "Stack"
+      ],
+      "B": [
+        "Finite automaton",
+        "Stack",
+        "Tree with types",
+        "Registers"
+      ]
+    }
+  }
+}

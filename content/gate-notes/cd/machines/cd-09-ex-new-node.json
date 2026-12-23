@@ -1,0 +1,20 @@
+{
+  "kind": "compiler",
+  "view": "runtime/run",
+  "title": "The cell outlives the call",
+  "data": {
+    "focus": "memory",
+    "areas": true,
+    "fixed": true,
+    "program": [
+      "int *make(v) {",
+      "  return new(v);",
+      "}",
+      "void main() {",
+      "  int *a = make(4);",
+      "  int *b = make(9);",
+      "  print(*a, *b);",
+      "}"
+    ]
+  }
+}

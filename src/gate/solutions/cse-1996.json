@@ -3034,7 +3034,8 @@
           "reason": "Correct."
         }
       ],
-      "verification": "Each list II item is used exactly once."
+      "verification": "Each list II item is used exactly once.",
+      "shortcut": "Activation record belongs to a call: A–3. That leaves A and D. Reference counts belong to garbage collection, C–2: D.\n\n- **Works when:** a word names a thing that only one tool has.\n- **Fails when:** “address relocation” is offered with both a linker and a loader. Both move addresses, so settle that pair last."
     },
     "cse-1996-a-43": {
       "approach": "A request is denied when no single hole is big enough. The worst placement of the two partitions splits the free 540 KB into three equal holes.",
@@ -4699,6 +4700,7 @@
         "value": "(i) point 1: 5 5; point 2: 10 10; point3: 10. (ii) point 1: 5 3; point 2: 5 10; point3: 5.",
         "matchesKey": true
       },
+      "shortcut": "By reference a and b are one cell, so each line prints two equal numbers: 5 5 and 10 10. By value-result b keeps 3 until `test2` sets 10, and the return puts 5 back.\n\n- **Works when:** the global is also the argument.\n- **Fails when:** you forget the copy at the return. Then point 3 seems to be 10; it is 5.",
       "pitfalls": [
         "With value-result the copy-back on return overwrites the 10 written by test2."
       ],
@@ -4733,6 +4735,7 @@
         "value": "Translation: a b + c d + * (postfix of (a+b)*(c+d)).",
         "matchesKey": true
       },
+      "shortcut": "Write postfix. Each name prints itself, each operator prints after its two sides, brackets print nothing: `a b + c d + *`.\n\n- **Works when:** the brackets of the input fix the grouping. This grammar is ambiguous, but this input has one tree.\n- **Fails when:** the input is `a + b * c`. This grammar gives it two trees and two outputs.",
       "pitfalls": [
         "The rule $E\\to(E)$ has no action, so parentheses never appear in the output."
       ],

@@ -1,0 +1,7 @@
+{
+  "kind": "compiler",
+  "view": "lr0/whole",
+  "title": "One item in two sets",
+  "rest": "last",
+  "data": {"rules": ["S → a S | a a b"]}
+}

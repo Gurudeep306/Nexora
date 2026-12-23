@@ -1,0 +1,14 @@
+{
+ "kind": "compiler",
+ "view": "blocks/count",
+ "title": "Count the nodes and edges",
+ "data": {
+  "lines": [
+   "u = a + b",
+   "v = u * c",
+   "b = v - a",
+   "w = a + b",
+   "x = u * c"
+  ]
+ }
+}

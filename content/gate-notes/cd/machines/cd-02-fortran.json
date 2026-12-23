@@ -1,0 +1,12 @@
+{
+  "kind": "compiler",
+  "view": "lexer/fortran",
+  "title": "Where does the first token end?",
+  "hint": "The blanks go first. Then only the comma or the dot decides.",
+  "data": {
+    "tries": [
+      "DO 10 I = 1.25",
+      "DO 10 I = 1,25"
+    ]
+  }
+}

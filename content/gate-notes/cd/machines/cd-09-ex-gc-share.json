@@ -1,0 +1,19 @@
+{
+  "kind": "compiler",
+  "view": "runtime/gc",
+  "title": "Two names, one object",
+  "data": {
+    "tries": [
+      {
+        "name": "This program",
+        "lines": [
+          "a = new",
+          "b = a",
+          "a = null",
+          "a = new",
+          "b = a"
+        ]
+      }
+    ]
+  }
+}

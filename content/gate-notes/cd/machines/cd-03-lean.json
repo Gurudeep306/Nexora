@@ -1,0 +1,33 @@
+{
+  "kind": "compiler",
+  "view": "repair/lean",
+  "title": "The ending comes first",
+  "hint": "Each node is one rule, written by the tokens it adds. Its children are its variables.",
+  "data": {
+    "grammars": [
+      {
+        "name": "One tail",
+        "rules": [
+          "L → L - id | id"
+        ]
+      },
+      {
+        "name": "With T",
+        "rules": [
+          "E → E - T | T",
+          "T → id"
+        ]
+      },
+      {
+        "name": "Two tails",
+        "rules": [
+          "E → E - id | E + id | id"
+        ]
+      }
+    ],
+    "tries": [
+      "id - id - id",
+      "id - id"
+    ]
+  }
+}

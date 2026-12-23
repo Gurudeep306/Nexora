@@ -1,0 +1,61 @@
+{
+  "kind": "compiler",
+  "view": "pipeline/linking",
+  "title": "Two files define it",
+  "data": {
+    "files": [
+      {
+        "name": "main.o",
+        "defines": {
+          "main": 0
+        },
+        "code": [
+          {
+            "op": "LOAD",
+            "arg": "#5"
+          },
+          {
+            "op": "CALL",
+            "ref": "sq"
+          },
+          {
+            "op": "JUMP",
+            "own": 3
+          },
+          {
+            "op": "HALT"
+          }
+        ]
+      },
+      {
+        "name": "sq.o",
+        "defines": {
+          "sq": 0
+        },
+        "code": [
+          {
+            "op": "MUL",
+            "arg": "R1"
+          },
+          {
+            "op": "RET"
+          }
+        ]
+      },
+      {
+        "name": "old.o",
+        "defines": {
+          "sq": 0
+        },
+        "code": [
+          {
+            "op": "RET"
+          }
+        ]
+      }
+    ],
+    "bases": [
+      0
+    ]
+  }
+}

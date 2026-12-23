@@ -1,0 +1,480 @@
+[
+ {
+  "id": "nx-cd-02-01-q01",
+  "type": "NAT",
+  "marks": 1,
+  "text": "How many tokens has this C statement?\n\n```c\nif (*p >= &a[2]) p->n--; // back\n```",
+  "answer": 16,
+  "solution": [
+   "The comment gives no token.",
+   "`if`, `(`, `*`, `p`, `>=`, `&`, `a`, `[`, `2`, `]`, `)`: 11 tokens.",
+   "`p`, `->`, `n`, `--`, `;`: 5 more, so 16."
+  ],
+  "concept": "Pairs of signs that form one operator count once.",
+  "common_wrong": [
+   {
+    "answer": 19,
+    "why": "This cuts >=, -> and -- into single signs."
+   },
+   {
+    "answer": 17,
+    "why": "This counts the comment."
+   }
+  ],
+  "blocks": [
+   "trick-strings-first",
+   "fig-count"
+  ],
+  "source": "nexora"
+ },
+ {
+  "id": "nx-cd-02-01-q02",
+  "type": "MSQ",
+  "marks": 2,
+  "text": "Which of these C lines have exactly 5 tokens?",
+  "options": [
+   {
+    "l": "A",
+    "t": "`x=y++;`"
+   },
+   {
+    "l": "B",
+    "t": "`s=\"a, b\";`"
+   },
+   {
+    "l": "C",
+    "t": "`a<<=2;`"
+   },
+   {
+    "l": "D",
+    "t": "`x=-1;`"
+   }
+  ],
+  "answer": [
+   "A",
+   "D"
+  ],
+  "solution": [
+   "(A) `x`, `=`, `y`, `++`, `;`: 5.",
+   "(B) `s`, `=`, the string, `;`: 4. The comma and the blank are inside the string.",
+   "(C) `a`, `<<=`, `2`, `;`: 4, because `<<=` is one operator.",
+   "(D) `x`, `=`, `-`, `1`, `;`: 5. C has no operator `=-`, and a number has no sign of its own."
+  ],
+  "concept": "Cut the longest piece, and know which signs form an operator.",
+  "common_wrong": [
+   {
+    "answer": [
+     "A",
+     "B",
+     "D"
+    ],
+    "why": "The string in (B) is one token, so there are only 4."
+   },
+   {
+    "answer": [
+     "A"
+    ],
+    "why": "In (D), = and - are two tokens, and 1 is a third."
+   }
+  ],
+  "blocks": [
+   "trick-strings-first",
+   "ex-plus",
+   "ex-text"
+  ],
+  "source": "nexora"
+ },
+ {
+  "id": "nx-cd-02-01-q03",
+  "type": "MSQ",
+  "marks": 1,
+  "text": "Which of these C tokens can the scanner hand over **without** a look at the next character?",
+  "options": [
+   {
+    "l": "A",
+    "t": "`>=`"
+   },
+   {
+    "l": "B",
+    "t": "`-`"
+   },
+   {
+    "l": "C",
+    "t": "`]`"
+   },
+   {
+    "l": "D",
+    "t": "`while`"
+   }
+  ],
+  "answer": [
+   "A",
+   "C"
+  ],
+  "solution": [
+   "(A) No longer C token starts with `>=`.",
+   "(B) `-` could become `--`, `-=` or `->`.",
+   "(C) Nothing longer starts with `]`.",
+   "(D) `while` could become a name such as `whiles`."
+  ],
+  "concept": "Could the piece still grow?",
+  "common_wrong": [
+   {
+    "answer": [
+     "A",
+     "C",
+     "D"
+    ],
+    "why": "A keyword is never sure: a letter or a digit may follow."
+   },
+   {
+    "answer": [
+     "C"
+    ],
+    "why": "Try to write a longer operator that starts with >=. There is none."
+   }
+  ],
+  "blocks": [
+   "trick-one-longer",
+   "ex-never-grow"
+  ],
+  "source": "nexora"
+ },
+ {
+  "id": "nx-cd-02-01-q04",
+  "type": "MSQ",
+  "marks": 1,
+  "text": "Which of these C lines cause a **lexical** error?",
+  "options": [
+   {
+    "l": "A",
+    "t": "`forr (i = 0; i < 3; i++) x = i;`"
+   },
+   {
+    "l": "B",
+    "t": "`x = 3 @ 4;`"
+   },
+   {
+    "l": "C",
+    "t": "`s = \"it's;`"
+   },
+   {
+    "l": "D",
+    "t": "`x = = 3;`"
+   }
+  ],
+  "answer": [
+   "B",
+   "C"
+  ],
+  "solution": [
+   "(A) `forr` is a good name. The parser will complain.",
+   "(B) No token starts with `@`: lexical error.",
+   "(C) The string is never closed. The single quote inside it closes nothing: lexical error.",
+   "(D) Two tokens `=` stand side by side. That is a syntax error."
+  ],
+  "concept": "Strange character, open quote, open comment: nothing else stops a scanner.",
+  "common_wrong": [
+   {
+    "answer": [
+     "A",
+     "B",
+     "C"
+    ],
+    "why": "A misspelt keyword is a name for the scanner."
+   },
+   {
+    "answer": [
+     "B",
+     "C",
+     "D"
+    ],
+    "why": "Both = signs are good tokens. Only their order is wrong."
+   }
+  ],
+  "blocks": [
+   "trick-three-only",
+   "ex-stuck",
+   "ex-open-quote"
+  ],
+  "source": "nexora"
+ },
+ {
+  "id": "nx-cd-02-01-q05",
+  "type": "NAT",
+  "marks": 2,
+  "text": "How many tokens have the FORTRAN 77 statements `DO 20 K = 5.10` and `DO 20 K = 5,10` **together**?",
+  "answer": 10,
+  "solution": [
+   "With a dot: `DO20K`, `=`, `5.10`. 3 tokens.",
+   "With a comma: `DO`, `20`, `K`, `=`, `5`, `,`, `10`. 7 tokens.",
+   "$3 + 7 = 10$"
+  ],
+  "concept": "Strike the blanks, then look for the comma.",
+  "common_wrong": [
+   {
+    "answer": 14,
+    "why": "This treats both lines as loops. The first one has no comma."
+   },
+   {
+    "answer": 12,
+    "why": "This cuts DO, 20 and K apart in the first line. Without a loop they are one name."
+   }
+  ],
+  "blocks": [
+   "trick-comma",
+   "ex-fortran"
+  ],
+  "source": "nexora"
+ },
+ {
+  "id": "nx-cd-02-02-q01",
+  "type": "MCQ",
+  "marks": 2,
+  "text": "A scanner takes the longest match, and in a tie the rule listed first.\n\n- $T_1$: $a^*b$\n- $T_2$: $ab^*$\n- $T_3$: $c(a|b)^*$\n\nWhich tokens does it output for `aabbcab`?",
+  "options": [
+   {
+    "l": "A",
+    "t": "$T_2\\,T_2\\,T_3$"
+   },
+   {
+    "l": "B",
+    "t": "$T_1\\,T_2\\,T_3$"
+   },
+   {
+    "l": "C",
+    "t": "$T_1\\,T_1\\,T_3$"
+   },
+   {
+    "l": "D",
+    "t": "$T_1\\,T_3$"
+   }
+  ],
+  "answer": "C",
+  "solution": [
+   "At the start: $T_1$ matches `aab` (3), $T_2$ only `a` (1). Cut `aab`: $T_1$.",
+   "Next is `b`: $T_1$ matches it with no a, and $T_2$ needs an a. Cut `b`: $T_1$.",
+   "Next is `cab`: only $T_3$ can begin with c, and it reads to the end: $T_3$."
+  ],
+  "concept": "Run all rules from the same place, cut the longest, start again.",
+  "common_wrong": [
+   {
+    "answer": "A",
+    "why": "This takes the shortest first match. The longest one from the start is aab."
+   },
+   {
+    "answer": "B",
+    "why": "T2 cannot match b alone: it must begin with an a."
+   },
+   {
+    "answer": "D",
+    "why": "T1 ends at its first b, so it cannot take aabb."
+   }
+  ],
+  "blocks": [
+   "fig-longest",
+   "ex-longest"
+  ],
+  "source": "nexora"
+ },
+ {
+  "id": "nx-cd-02-02-q02",
+  "type": "NAT",
+  "marks": 1,
+  "text": "id is letter(letter | digit)*, number is digit+, and blanks only separate. How many tokens other than blanks are in `a1b2 3c 44 5x6y z 7`?",
+  "answer": 8,
+  "solution": [
+   "There are 6 chunks between the blanks.",
+   "Two of them start with a digit and contain a letter: `3c` is 3, c, and `5x6y` is 5, x6y.",
+   "$6 + 2 = 8$"
+  ],
+  "concept": "One extra token for each chunk that starts with a digit and contains a letter.",
+  "common_wrong": [
+   {
+    "answer": 10,
+    "why": "This cuts 5x6y into four pieces. A name may contain digits, so x6y is one token."
+   },
+   {
+    "answer": 6,
+    "why": "This counts chunks. A number ends where a letter begins."
+   }
+  ],
+  "blocks": [
+   "trick-digit-start",
+   "ex-no-blank"
+  ],
+  "source": "nexora"
+ },
+ {
+  "id": "nx-cd-02-02-q03",
+  "type": "MSQ",
+  "marks": 2,
+  "text": "A Lex-like scanner has these rules in this order: 1. the keyword `if`, 2. letter(letter | digit)*, 3. digit+. Which statements are TRUE?",
+  "options": [
+   {
+    "l": "A",
+    "t": "`if2` is one name."
+   },
+   {
+    "l": "B",
+    "t": "If rules 1 and 2 trade places, `if` is never a keyword."
+   },
+   {
+    "l": "C",
+    "t": "`iff` gives the keyword `if` and the name `f`."
+   },
+   {
+    "l": "D",
+    "t": "Moving rule 3 to the first place changes no output."
+   }
+  ],
+  "answer": [
+   "A",
+   "B",
+   "D"
+  ],
+  "solution": [
+   "`if2` is matched by rule 2 with length 3 and by rule 1 with length 2: a name. (A) is true.",
+   "If rule 2 stands first, it wins the tie for `if`: (B) is true.",
+   "`iff` is read by rule 2 to its end, so it is one name: (C) is false.",
+   "Rule 3 never matches the same text as rules 1 and 2, so its place does not matter: (D) is true."
+  ],
+  "concept": "Length first. The order decides only a tie.",
+  "common_wrong": [
+   {
+    "answer": [
+     "A",
+     "B",
+     "C",
+     "D"
+    ],
+    "why": "The scanner does not stop at if. It reads on, because a longer match may come."
+   },
+   {
+    "answer": [
+     "A",
+     "B"
+    ],
+    "why": "For (D), ask for a text that two rules match with equal length. Rule 3 has none."
+   }
+  ],
+  "blocks": [
+   "trick-length-first",
+   "ex-order",
+   "ex-order-late"
+  ],
+  "source": "nexora"
+ },
+ {
+  "id": "nx-cd-02-02-q04",
+  "type": "MSQ",
+  "marks": 2,
+  "text": "A language defines a name as L(L | D)* ( _ (L | D)(L | D)* )*, where L is a letter and D a digit. Which strings are names?",
+  "options": [
+   {
+    "l": "A",
+    "t": "`a_1`"
+   },
+   {
+    "l": "B",
+    "t": "`a__b`"
+   },
+   {
+    "l": "C",
+    "t": "`a1_b2`"
+   },
+   {
+    "l": "D",
+    "t": "`a_`"
+   }
+  ],
+  "answer": [
+   "A",
+   "C"
+  ],
+  "solution": [
+   "Behind each `_` at least one letter or digit must come.",
+   "`a_1` and `a1_b2` fit: (A) and (C).",
+   "In `a__b` a second `_` stands where a letter or a digit is needed. `a_` ends too early."
+  ],
+  "concept": "Feed the pattern short probes: two signs in a row, a sign at the end.",
+  "common_wrong": [
+   {
+    "answer": [
+     "A",
+     "C",
+     "D"
+    ],
+    "why": "Behind the _ of a_ nothing follows, but the pattern demands one more character."
+   },
+   {
+    "answer": [
+     "C"
+    ],
+    "why": "Behind _ a digit is allowed too, so a_1 is a name."
+   }
+  ],
+  "blocks": [
+   "trick-three-probes",
+   "fig-name"
+  ],
+  "source": "nexora"
+ },
+ {
+  "id": "nx-cd-02-02-q05",
+  "type": "NAT",
+  "marks": 2,
+  "text": "An integer constant is an optional sign (+ or −) and then one or more digits. How many states has the smallest **complete** DFA over the alphabet {sign, digit}?",
+  "answer": 4,
+  "solution": [
+   "Start: a sign or a digit may come.",
+   "After the sign: only a digit may come. After a digit: accepting, only digits may follow.",
+   "Everything else goes to a dead state. No two of these 4 states can be merged."
+  ],
+  "concept": "One state for each different answer to: what may still come?",
+  "common_wrong": [
+   {
+    "answer": 3,
+    "why": "This leaves out the dead state, but the DFA must be complete."
+   },
+   {
+    "answer": 5,
+    "why": "After + 1 and after 1 the same strings may follow, so these are one state."
+   }
+  ],
+  "blocks": [
+   "ex-number",
+   "fig-ex-number",
+   "ex-name-dfa"
+  ],
+  "source": "nexora"
+ },
+ {
+  "id": "nx-cd-02-02-q06",
+  "type": "NAT",
+  "marks": 2,
+  "text": "A buffer has two halves of 500 characters, each closed by a sentinel. Reading a character costs 1 test. When a sentinel is met, 2 tests are needed: one to see it and one to ask whether it ends a half or the program. How many tests does a program of 1900 characters need?",
+  "answer": 1908,
+  "solution": [
+   "The characters cost 1900 tests.",
+   "Halves end after 500, 1000 and 1500 characters: 3 sentinels, 6 tests.",
+   "The end of the program costs 2: $1900 + 6 + 2 = 1908$."
+  ],
+  "concept": "One test for each character, two for each sentinel.",
+  "common_wrong": [
+   {
+    "answer": 1906,
+    "why": "This forgets the end of the program."
+   },
+   {
+    "answer": 3802,
+    "why": "This is the count without sentinels: two tests for each character and for the end."
+   }
+  ],
+  "blocks": [
+   "trick-sentinel",
+   "ex-buffer"
+  ],
+  "source": "nexora"
+ }
+]

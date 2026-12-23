@@ -1,0 +1,27 @@
+{
+  "kind": "compiler",
+  "view": "repair/two-trees",
+  "title": "Two repairs, two meanings",
+  "hint": "Each node is one rule, written by the tokens it adds. Its children are its variables.",
+  "data": {
+    "grammars": [
+      {
+        "name": "From the left",
+        "rules": [
+          "E → E - N | N",
+          "N → 7 | 3 | 1"
+        ]
+      },
+      {
+        "name": "From the right",
+        "rules": [
+          "E → N - E | N",
+          "N → 7 | 3 | 1"
+        ]
+      }
+    ],
+    "tries": [
+      "7 - 3 - 1"
+    ]
+  }
+}

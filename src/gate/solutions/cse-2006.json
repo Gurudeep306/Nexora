@@ -440,7 +440,7 @@
           "reason": "Correct: no pair can share a canonical set."
         }
       ],
-      "shortcut": "In an LR(0) automaton all kernel items of a state have the same grammar symbol right before the dot.",
+      "shortcut": "Look at the symbol before each dot: `*`, F and `+`. All three differ, and a set is entered by one symbol. So no two items meet: (D).\n\n- **Works when:** every dot has a symbol before it.\n- **Fails when:** a dot stands in front. `E → . F + E` has no symbol before its dot, and it is in one set with item 1.",
       "verification": "Built the three relevant item sets explicitly; none contains two of the given items."
     },
     "cse-2006-cs-8": {
@@ -3896,6 +3896,7 @@
         ],
         "matchesKey": true
       },
+      "shortcut": "Make the two places equal: j = i + 2, and let `a[j]` be 5. The store makes it 6. work1 reads again: 6 − 3 = 3. work2 uses the old 5: 2. So S1 is false. S2 says “always”, and an extra variable can cost a register. **A**.\n\n- **Works when:** the store writes a value different from the one read, here x + 1.\n- **Fails when:** it writes back x itself. Then both return the same, and the equal case proves nothing.",
       "optionAnalysis": [
         {
           "option": "A",
@@ -3972,6 +3973,7 @@
           "reason": "ib is never modified (the swap writes the temporary), so −2 is impossible."
         }
       ],
+      "shortcut": "`ib+5` is an expression, so it gets a temporary cell with 13. `ia` becomes 13, and `ib` itself is never touched: 13 and 8. So S1 and S4.\n\n- **Works when:** one argument of the swap is not a variable.\n- **Fails when:** both arguments are variables. Then both change, and it prints the swapped pair.",
       "verification": "Values after the call: ia = 13, T = 3, ib = 8."
     },
     "cse-2006-cs-57": {
@@ -4078,7 +4080,8 @@
           "reason": "$F \\to id$ belongs to row $F$, not row $S$."
         }
       ],
-      "verification": "Parsing \"id $\": S → FR, F → id, then R sees $ and uses R → ε — accepted."
+      "verification": "Parsing \"id $\": S → FR, F → id, then R sees $ and uses R → ε — accepted.",
+      "shortcut": "`M[S, id]` can hold only a rule of **S**: D is out. `M[R, $]` cannot hold `* S`, because its token is `*`: C is out. R ends S, so `$` follows R and ε goes there: **A**, not B.\n\n- **Works when:** you check the row first: a cell in row S holds rules of S only.\n- **Fails when:** the row is right in every option. Then only FIRST and FOLLOW decide, as between A and B here."
     },
     "cse-2006-cs-59": {
       "approach": "Build the parse tree that the grammar gives for 2 * 3 + 4 and execute the embedded actions in left-to-right (depth-first) order. Note `+` binds tighter here: E → F + E sits below R → * E.",
@@ -4134,6 +4137,7 @@
           "reason": "Postfix of 2 * (3 + 4) as the grammar groups it."
         }
       ],
+      "shortcut": "Cross out the tokens and keep the prints: E is `F E +`, R is `E * R`. So 2, then for E `3 4 +`, then `*`: D.\n\n- **Works when:** you take the grouping from the grammar: + is made in E, below the *.\n- **Fails when:** you write postfix with school rules. That is `2 3 * 4 +`, option C.",
       "verification": "Postfix 2 3 4 + * evaluates to 2 × 7 = 14, consistent with + binding tighter in this grammar."
     },
     "cse-2006-cs-60": {
@@ -4173,6 +4177,7 @@
         ],
         "matchesKey": true
       },
+      "shortcut": "Find one witness for each chance. `5*i` does not change in the inner loop. `4*j` stands twice. `4*j` can become + 4. For dead code, ask whether every result is read: x and y both collect results. So **D** is false.\n\n- **Works when:** an option claims that a chance exists.\n- **Fails when:** x or y were set again after the loop without being read. Then the whole loop would be dead, and D would be true.",
       "optionAnalysis": [
         {
           "option": "A",

@@ -1,0 +1,25 @@
+{
+  "kind": "compiler",
+  "view": "scope/all",
+  "title": "One program, five outputs",
+  "data": {
+    "tries": [
+      {
+        "name": "This program",
+        "lines": [
+          "int a = 1;",
+          "void f(x, y) {",
+          "  x = x + 2;",
+          "  a = a + y;",
+          "  y = y + x;",
+          "}",
+          "void main() {",
+          "  int b = 3;",
+          "  f(a, b);",
+          "  print(a, b);",
+          "}"
+        ]
+      }
+    ]
+  }
+}

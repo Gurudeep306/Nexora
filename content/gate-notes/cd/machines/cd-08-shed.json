@@ -1,0 +1,13 @@
+{
+ "kind": "compiler",
+ "view": "code/shed",
+ "title": "A parse tree becomes a syntax tree",
+ "hint": "Brackets go, operators move up, chains disappear.",
+ "data": {
+  "tries": [
+   "( a + b )",
+   "a + b",
+   "a * b + c"
+  ]
+ }
+}

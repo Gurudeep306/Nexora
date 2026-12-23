@@ -1,0 +1,19 @@
+{
+  "kind": "compiler",
+  "view": "repair/lean",
+  "title": "A list of parameters",
+  "hint": "Each node is one rule, written by the tokens it adds. Its children are its variables.",
+  "data": {
+    "grammars": [
+      {
+        "name": "Grammar",
+        "rules": [
+          "P → P ; id | id"
+        ]
+      }
+    ],
+    "tries": [
+      "id ; id ; id"
+    ]
+  }
+}

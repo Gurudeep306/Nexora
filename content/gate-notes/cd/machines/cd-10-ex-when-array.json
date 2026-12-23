@@ -1,0 +1,19 @@
+{
+  "kind": "compiler",
+  "view": "scope/when",
+  "title": "The same array, two answers",
+  "data": {
+    "items": [
+      {
+        "what": "int A[100]",
+        "when": 1,
+        "why": "The size stands in the text."
+      },
+      {
+        "what": "int A[n], n is read",
+        "when": 3,
+        "why": "n has a value only after the input has been read."
+      }
+    ]
+  }
+}

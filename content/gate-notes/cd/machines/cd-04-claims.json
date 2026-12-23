@@ -1,0 +1,94 @@
+{
+  "kind": "compiler",
+  "view": "ll/claims",
+  "title": "Test a claim on small grammars",
+  "hint": "A false claim stops at the grammar that breaks it.",
+  "data": {
+    "claims": [
+      {
+        "name": "ε can be in FIRST",
+        "test": "eps-in-first",
+        "grammars": [
+          [
+            "S → A b",
+            "A → a | ε"
+          ]
+        ],
+        "why": "FIRST holds ε exactly when the variable can vanish."
+      },
+      {
+        "name": "ε can be in FOLLOW",
+        "test": "eps-in-follow",
+        "grammars": [
+          [
+            "S → A b",
+            "A → a | ε"
+          ]
+        ],
+        "why": "FOLLOW holds tokens and $, and nothing else."
+      },
+      {
+        "name": "$ can be in FIRST",
+        "test": "end-in-first",
+        "grammars": [
+          [
+            "S → A b",
+            "A → a | ε"
+          ]
+        ],
+        "why": "$ is added after the input. No variable makes it."
+      },
+      {
+        "name": "A → …B: FOLLOW(A) goes into FOLLOW(B)",
+        "test": "follow-down",
+        "grammars": [
+          [
+            "S → A c",
+            "A → b B",
+            "B → d"
+          ],
+          [
+            "S → A",
+            "A → b B",
+            "B → d"
+          ]
+        ],
+        "why": "Where A ends, B ends too. So whatever stands after A stands after B."
+      },
+      {
+        "name": "A → …B: FOLLOW(B) goes into FOLLOW(A)",
+        "test": "follow-up",
+        "grammars": [
+          [
+            "S → A c",
+            "A → b B",
+            "B → d"
+          ],
+          [
+            "S → A c | B",
+            "A → b B",
+            "B → d"
+          ]
+        ],
+        "why": "B may also stand somewhere else. Symbols flow from the left side of a rule to its last variable, not back."
+      },
+      {
+        "name": "S → AB: FIRST(S) = FIRST(A)",
+        "test": "first-is-first",
+        "grammars": [
+          [
+            "S → A B",
+            "A → a",
+            "B → b"
+          ],
+          [
+            "S → A B",
+            "A → a | ε",
+            "B → b"
+          ]
+        ],
+        "why": "It holds only while A cannot vanish."
+      }
+    ]
+  }
+}

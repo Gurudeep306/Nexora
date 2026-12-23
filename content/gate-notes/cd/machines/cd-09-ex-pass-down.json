@@ -1,0 +1,26 @@
+{
+  "kind": "compiler",
+  "view": "runtime/run",
+  "title": "A function passed down finds its record",
+  "data": {
+    "focus": "calls",
+    "links": [
+      "access"
+    ],
+    "fixed": true,
+    "program": [
+      "void twice(f) {",
+      "  f();",
+      "  f();",
+      "}",
+      "void main() {",
+      "  int n = 5;",
+      "  void show() {",
+      "    n++;",
+      "    print(n);",
+      "  }",
+      "  twice(show);",
+      "}"
+    ]
+  }
+}

@@ -1,0 +1,28 @@
+{
+  "kind": "compiler",
+  "view": "repair/both",
+  "title": "One declaration, two grammars",
+  "hint": "Try the smallest declaration, then a longer one.",
+  "data": {
+    "left": {
+      "name": "G1",
+      "rules": [
+        "D → int L ;",
+        "L → id , L | id"
+      ]
+    },
+    "right": {
+      "name": "G2",
+      "rules": [
+        "D → int id R ;",
+        "R → , id | ε"
+      ]
+    },
+    "tries": [
+      "int id , id ;",
+      "int id , id , id ;",
+      "int id ;",
+      "int ;"
+    ]
+  }
+}

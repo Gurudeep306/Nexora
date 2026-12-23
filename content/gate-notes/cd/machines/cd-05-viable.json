@@ -1,0 +1,7 @@
+{
+  "kind": "compiler",
+  "view": "lr0/viable",
+  "title": "Every stack is a path",
+  "hint": "Type a stack from its bottom, with spaces: E + n.",
+  "data": {"rules": ["E → E + T | T", "T → n"], "tries": ["E + T", "E +", "E + E", "T +"]}
+}
