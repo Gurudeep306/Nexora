@@ -231,10 +231,10 @@ lessons keep their old page id where the lesson still exists.
 | 19 | Queues and deques | done: 9 lessons (8 + chapter test), 24 animations, 74 quiz questions, 30 judged problems |
 | 20 | Design problems | done: 9 lessons (8 + chapter test), 23 animations, 71 quiz questions, 30 judged problems |
 | 21 | Binary trees | done: 14 lessons, 21 animations, 96 checks, 48 judged problems (5 languages each) |
-| 22 | Binary search trees | planned |
-| 23 | Heaps | planned |
-| 24 | Tries | planned |
-| 25 | Range queries | planned |
+| 22 | Binary search trees | done: 12 lessons, 19 animations, 75 checks, 32 judged problems (5 languages each) |
+| 23 | Heaps | done: 11 lessons, 18 animations, 80 checks, 40 judged problems (5 languages each) |
+| 24 | Tries | done: 7 lessons, 12 animations, 57 checks, 25 judged problems (5 languages each) |
+| 25 | Range queries | done: 8 lessons, 16 animations, 73 checks, 30 judged problems (5 languages each) |
 | 26 | Graphs, BFS and DFS | built: 11 lessons, 22 animations, 83 quiz questions, 51 judged problems |
 | 27 | Topological sort | built: 7 lessons, 13 animations, 58 quiz questions, 25 judged problems |
 | 28 | Shortest paths | built: 9 lessons, 18 animations, 70 quiz questions, 40 judged problems |
