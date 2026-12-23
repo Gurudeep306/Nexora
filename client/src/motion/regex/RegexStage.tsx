@@ -10,6 +10,7 @@ import type { MachineFrame } from '../automata/frames.ts'
 import type { Machine } from '../automata/machine.ts'
 import { ArrowStage } from './ArrowStage.tsx'
 import type { Line } from './eliminate.ts'
+import { Room } from '../Room.tsx'
 import { ruleText } from './grammar.ts'
 import type { Piece, RegexFrame, View } from './frames.ts'
 import { print, type Token } from './regex.ts'
@@ -62,25 +63,26 @@ export function RegexStage({ frames, index, speed, still, label, onSettled, mach
         </div>
       )
     case 'list':
-      return <List view={view} label={label} />
+      return (
+        <Room most={<List view={tallest(frames, 'list', (v) => v.rows.length)} label="" />}>
+          <List view={view} label={label} />
+        </Room>
+      )
     case 'arrows':
       return <ArrowStage machine={machine!} frames={frames} view={view} label={label} />
     case 'lines':
       return (
         <div className="rx-stage" role="img" aria-label={label}>
-          <Lines lines={view.lines} now={view.now} used={view.used} />
+          <Room most={<Lines lines={tallest(frames, 'lines', (v) => v.lines.length).lines} />}>
+            <Lines lines={view.lines} now={view.now} used={view.used} />
+          </Room>
         </div>
       )
     case 'unroll':
       return (
-        <div className="rx-stage rx-unroll" role="img" aria-label={label}>
-          {view.rows.map((r, i) => (
-            <p key={r.text} data-now={(i === view.rows.length - 1 && !view.result) || undefined}>
-              {r.text}
-            </p>
-          ))}
-          {view.result && <p data-result>X = {view.result}</p>}
-        </div>
+        <Room most={<Unroll view={tallest(frames, 'unroll', (v) => v.rows.length + (v.result ? 1 : 0))} label="" />}>
+          <Unroll view={view} label={label} />
+        </Room>
       )
     case 'form':
       return <Form frames={frames} view={view} at={at} speed={speed} still={still} label={label} onSettled={onSettled} machine={machine!} />
@@ -107,6 +109,25 @@ export function RegexStage({ frames, index, speed, still, label, onSettled, mach
     case 'options':
       return <Options frames={frames} view={view} label={label} options={options!} />
   }
+}
+
+/** The step of this kind that takes the most room (the first of equals). */
+function tallest<K extends View['k']>(frames: RegexFrame[], k: K, size: (v: Extract<View, { k: K }>) => number): Extract<View, { k: K }> {
+  const views = frames.map((f) => f.view).filter((v): v is Extract<View, { k: K }> => v.k === k)
+  return views.reduce((a, b) => (size(b) > size(a) ? b : a))
+}
+
+function Unroll({ view, label }: { view: Extract<View, { k: 'unroll' }>; label: string }) {
+  return (
+    <div className="rx-stage rx-unroll" role="img" aria-label={label}>
+      {view.rows.map((r, i) => (
+        <p key={r.text} data-now={(i === view.rows.length - 1 && !view.result) || undefined}>
+          {r.text}
+        </p>
+      ))}
+      {view.result && <p data-result>X = {view.result}</p>}
+    </div>
+  )
 }
 
 const exprLabel = (v: Extract<View, { k: 'expr' }>) => `${v.tokens.map((t) => t.t).join('')}${v.pieces ? `: ${v.pieces.map((p) => `${p.part} makes ${p.w || 'ε'}`).join(', ')}` : ''}`
@@ -235,38 +256,47 @@ function Form({ frames, view, at, speed, still, label, onSettled, machine }: { f
   )
 }
 
-/** The table a student writes in the exam, and the machine that grows from it. */
+/** The table a student writes in the exam. */
+function Future({ view, label }: { view: Extract<View, { k: 'direct' }>; label: string }) {
+  return (
+    <table className="rx-future" aria-label={label}>
+      <thead>
+        <tr>
+          <th scope="col">State</th>
+          <th scope="col">May still come</th>
+          {view.alphabet.map((c) => (
+            <th key={c} scope="col">
+              {c}
+            </th>
+          ))}
+        </tr>
+      </thead>
+      <tbody>
+        {view.rows.map((r) => (
+          <tr key={r.id} data-now={r.id === view.now || undefined}>
+            <th scope="row">
+              {r.id}
+              {r.accepts && <span className="rx-stop">accepts</span>}
+            </th>
+            <td>{r.still === '∅' ? <span className="rx-none">nothing</span> : r.still}</td>
+            {view.alphabet.map((c) => (
+              <td key={c}>{r.to[c] ?? ''}</td>
+            ))}
+          </tr>
+        ))}
+      </tbody>
+    </table>
+  )
+}
+
+/** The table, and the machine that grows from it. */
 function Direct({ frames, view, at, speed, still, label, onSettled, machine }: { frames: RegexFrame[]; view: Extract<View, { k: 'direct' }>; at: number; speed: number; still: boolean; label: string; onSettled: () => void; machine: Machine }) {
   const run = useMemo(() => frames.map((f): MachineFrame => (f.view.k === 'direct' ? f.view.machine : { title: '' })), [frames])
   return (
     <div className="rx-stage">
-      <table className="rx-future" aria-label={label}>
-        <thead>
-          <tr>
-            <th scope="col">State</th>
-            <th scope="col">May still come</th>
-            {view.alphabet.map((c) => (
-              <th key={c} scope="col">
-                {c}
-              </th>
-            ))}
-          </tr>
-        </thead>
-        <tbody>
-          {view.rows.map((r) => (
-            <tr key={r.id} data-now={r.id === view.now || undefined}>
-              <th scope="row">
-                {r.id}
-                {r.accepts && <span className="rx-stop">accepts</span>}
-              </th>
-              <td>{r.still === '∅' ? <span className="rx-none">nothing</span> : r.still}</td>
-              {view.alphabet.map((c) => (
-                <td key={c}>{r.to[c] ?? ''}</td>
-              ))}
-            </tr>
-          ))}
-        </tbody>
-      </table>
+      <Room most={<Future view={tallest(frames, 'direct', (v) => v.rows.length)} label="" />}>
+        <Future view={view} label={label} />
+      </Room>
       <MachineStage machine={machine} frames={run} index={at} speed={speed} still={still} label={label} onSettled={onSettled} />
     </div>
   )
