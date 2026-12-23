@@ -3,6 +3,7 @@ import { algorithms1 } from './algorithms1'
 import { algorithms2 } from './algorithms2'
 import { buildHeap, heapRule, heapsort, priorityQueues, sift } from './pages1'
 import { chapterTest, cheatsheet, kWayMerge, runningMedian, scheduling, topK } from './pages2'
+import { codeQuestions } from './problems'
 import { questions1 } from './questions1'
 import { questions2 } from './questions2'
 
@@ -24,5 +25,6 @@ export default assembleTopic({
     chapterTest,
   ],
   questions: [...questions1, ...questions2],
+  codeQuestions,
   algorithms: [...algorithms1, ...algorithms2],
 })

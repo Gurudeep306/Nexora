@@ -746,7 +746,8 @@
       {
        "id": "heaps",
        "title": "Heaps & priority queues",
-       "href": "/courses/dsa/heaps"
+       "href": "/courses/dsa/heaps",
+       "pages": 11
       },
       {
        "id": "tries",

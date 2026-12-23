@@ -232,7 +232,7 @@ lessons keep their old page id where the lesson still exists.
 | 20 | Design problems | planned |
 | 21 | Binary trees | done: 14 lessons, 21 animations, 96 checks, 48 judged problems (5 languages each) |
 | 22 | Binary search trees | done: 12 lessons, 19 animations, 75 checks, 32 judged problems (5 languages each) |
-| 23 | Heaps | planned |
+| 23 | Heaps | done: 11 lessons, 18 animations, 80 checks, 40 judged problems (5 languages each) |
 | 24 | Tries | planned |
 | 25 | Range queries | planned |
 | 26 | Graphs, BFS and DFS | planned |
