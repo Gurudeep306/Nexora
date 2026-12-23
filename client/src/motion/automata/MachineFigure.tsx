@@ -51,7 +51,7 @@ function Shown({ spec }: { spec: MachineSpec }) {
   const tries = useMemo(() => (own && spec.tries ? spec.tries : samples(machine)), [own, spec, machine])
   const [input, setInput] = useState<string | null>(null)
   const word = input !== null && [...input].every((c) => machine.alphabet.includes(c)) ? input : (tries[0] ?? '')
-  // The figure plays by itself only after the reader has asked for something.
+  // The reader asked for this run: it plays at once, even where figures do not start by themselves (../inView.ts).
   const [asked, setAsked] = useState(false)
   const id = useId()
 
@@ -113,7 +113,7 @@ function Shown({ spec }: { spec: MachineSpec }) {
           lesson={lesson}
           caption={spec.hint ?? ''}
           width="wide"
-          // At rest a build shows the finished machine; Play draws it from nothing.
+          // A build draws the machine from nothing and ends on it whole; at rest (reduced motion, print) it is whole.
           start={tab === 'build' ? frames.length - 1 : 0}
           autoplay={asked && tab === 'run'}
           dwell={tab === 'run' ? 850 : undefined}
