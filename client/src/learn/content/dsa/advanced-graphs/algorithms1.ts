@@ -2,6 +2,7 @@ import { trace } from '../../../engine/tracer'
 import type { Algorithm } from '../../../engine/types'
 import { rint } from '../../../algorithms/util'
 import { adjacency, byName } from '../graph-basics/kit'
+import { circle } from '../shortest-paths/kit'
 import { ARROW_HINT, ROAD_HINT, randomBridgy, randomScc, readArrows, readRoads, reversed, sccOf } from './kit'
 
 /*
@@ -21,7 +22,7 @@ export const agKosaraju: Algorithm = {
   id: 'ag-kosaraju',
   title: 'Kosaraju: finish order, then walk arrows backwards',
   blurb: 'Pass 1 is a plain DFS that writes down the order nodes finish. Pass 2 starts from the last to finish and walks arrows backwards: everything it reaches is one strongly connected group.',
-  legend: { active: 'current node', found: 'on the DFS path / in the group being built', done: 'finished (pass 1) / in a finished group (pass 2)', dim: 'arrow not walked yet', new: 'just finished' },
+  legend: { active: 'current node', found: 'on the DFS path (pass 1) / the group being built (pass 2)', dim: 'finished (pass 1) / an earlier group (pass 2) / arrow not walked yet', new: 'just finished' },
   inputs: [{ name: 'edges', label: 'Arrows', type: 'string', default: SCC_G, hint: ARROW_HINT }],
   random: () => ({ edges: randomScc() }),
   code: {
@@ -167,10 +168,10 @@ int kosaraju(int n) {
         F.clear()
         for (const e of E) G.edgeRole(e.from, e.to, used.has(ek(e.from, e.to)) ? null : 'dim')
         if (pass === 1) {
-          for (const x of fin) G.role(x, 'done')
+          for (const x of fin) G.role(x, 'dim')
           for (const x of path) G.role(x, 'found')
         } else {
-          for (const x of Object.keys(comp)) G.role(x, group.includes(x) ? 'found' : 'done')
+          for (const x of Object.keys(comp)) G.role(x, group.includes(x) ? 'found' : 'dim')
           fin.forEach((x, i) => comp[x] !== undefined && !group.includes(x) && F.role(i, 'done'))
         }
         if (u) G.role(u, 'active')
@@ -237,7 +238,7 @@ export const agTarjan: Algorithm = {
   id: 'ag-tarjan',
   title: 'Tarjan: one DFS with low-links',
   blurb: 'Each node gets an entry time. low = the earliest entry time it can climb back to through nodes still on the stack. A node whose low equals its own time is the top of a group: pop the group off the stack.',
-  legend: { active: 'current node', compare: 'the arrow\'s far end', found: 'on the stack', done: 'in a finished group', dim: 'arrow not walked yet' },
+  legend: { active: 'current node', compare: 'the arrow\'s far end', found: 'on the stack', dim: 'in a closed group / arrow not walked yet' },
   inputs: [{ name: 'edges', label: 'Arrows', type: 'string', default: SCC_G, hint: ARROW_HINT }],
   random: () => ({ edges: randomScc() }),
   code: {
@@ -384,7 +385,7 @@ static void dfs(int u) {
         G.clear()
         S.clear()
         for (const e of E) G.edgeRole(e.from, e.to, used.has(ek(e.from, e.to)) ? null : 'dim')
-        for (const x of Object.keys(comp)) G.role(x, 'done')
+        for (const x of Object.keys(comp)) G.role(x, 'dim')
         for (const x of st) G.role(x, 'found')
         if (u) G.role(u, 'active')
       }
@@ -404,7 +405,7 @@ static void dfs(int u) {
             low[u] = Math.min(low[u], low[v])
             badge(u)
             paint(u)
-            G.edgeRole(u, v, 'active').role(v, comp[v] !== undefined ? 'done' : 'compare')
+            G.edgeRole(u, v, 'active').role(v, comp[v] !== undefined ? 'dim' : 'compare')
             t.step('tree', `Back from ${v} (low ${low[v]}). low[${u}] = min(${before}, ${low[v]}) = ${low[u]}${low[u] < before ? `: ${u} can climb back to time ${low[u]} through ${v}` : ''}.`, { u, 'low[u]': low[u] })
           } else if (st.includes(v)) {
             const before = low[u]
@@ -447,7 +448,7 @@ export const agCondense: Algorithm = {
   id: 'ag-condense',
   title: 'Shrink each group to a dot',
   blurb: 'Squash every strongly connected group into one node. What is left has no cycles. Count groups with no arrow in (sources) and no arrow out (sinks): max(sources, sinks) new arrows make everything reach everything.',
-  legend: { active: 'the group being counted', compare: 'arrows into or out of it', done: 'counted', dim: 'arrow inside a group' },
+  legend: { compare: 'the group counted now: its arrows in and out', done: 'counted', dim: 'arrow inside a group' },
   inputs: [{ name: 'edges', label: 'Arrows', type: 'string', default: SCC_G, hint: ARROW_HINT }],
   random: () => ({ edges: randomScc() }),
   code: {
@@ -547,11 +548,11 @@ function arrowsToAdd(n, adj)
           R.role(0, j, 'done')
           R.role(1, j, 'done')
         }
-        for (const v of nodes) if (comp[v] === g) G.role(v, 'active')
         for (const e of [...ins, ...outs]) G.edgeRole(e.from, e.to, 'compare')
         R.set(0, i, hasIn[g] ? 'yes' : 'no')
         R.set(1, i, hasOut[g] ? 'yes' : 'no')
-        R.role(0, i, 'write')
+        R.role(0, i, 'compare')
+        R.role(1, i, 'compare')
         t.step('count', `G${i + 1} {${nodes.filter((v) => comp[v] === g).join(', ')}}: ${ins.length} arrow${ins.length === 1 ? '' : 's'} in, ${outs.length} out.${!hasIn[g] ? ' Nothing comes in: a source.' : ''}${!hasOut[g] ? ' Nothing goes out: a sink.' : ''}`, { group: `G${i + 1}`, sources: src, sinks: snk })
       })
       paint()
@@ -686,7 +687,7 @@ static void dfs(int u, int parent) {
     const { nodes, edges: E, adj } = readRoads(edges)
     const roots = [...nodes].sort(byName)
     return trace((t) => {
-      const G = t.graph('g', nodes, E, { label: 'tin/low on each town' })
+      const G = t.graph('g', circle(nodes, 36), E, { label: 'tin/low on each town' })
       const tin: Record<string, number> = {}
       const low: Record<string, number> = {}
       const tree = new Set<string>()
@@ -869,7 +870,7 @@ static void dfs(int u, int parent) {
     const { nodes, edges: E, adj } = readRoads(edges)
     const roots = [...nodes].sort(byName)
     return trace((t) => {
-      const G = t.graph('g', nodes, E, { label: 'tin/low on each town' })
+      const G = t.graph('g', circle(nodes, 36), E, { label: 'tin/low on each town' })
       const tin: Record<string, number> = {}
       const low: Record<string, number> = {}
       const tree = new Set<string>()

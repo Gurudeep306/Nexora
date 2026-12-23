@@ -473,8 +473,13 @@ function dinic(s, t)
     while (d ← dfs(s, ∞)) > 0: flow += d // @push
   return flow                            // @done
 
-function dfs(u, f)    // only moves to level[u] + 1, each move tried once per round
-  ...
+function dfs(u, f)
+  if u = t: return f
+  for each move u→v from it[u] on, with room r and level[v] = level[u] + 1
+    d ← dfs(v, min(f, r))
+    if d > 0: push d along u→v; return d
+    it[u] moves past u→v: it is a dead end this round
+  return 0
 // no route left in the layered graph: a blocking flow   // @block`,
     cpp: `bool bfs(int s, int t) {
     level.assign(n, -1); level[s] = 0;

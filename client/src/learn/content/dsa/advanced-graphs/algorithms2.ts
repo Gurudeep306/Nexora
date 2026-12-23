@@ -2,6 +2,7 @@ import { trace } from '../../../engine/tracer'
 import type { Algorithm, GraphNode } from '../../../engine/types'
 import { rint } from '../../../algorithms/util'
 import { byName, parseEdges } from '../graph-basics/kit'
+import { circle } from '../shortest-paths/kit'
 import { ARROW_HINT, ROAD_HINT, readArrows, readRoads } from './kit'
 
 /*
@@ -94,10 +95,15 @@ function eulerKind(n, edges)
     const withRoads = nodes.filter((v) => deg[v] > 0)
     const seen = new Set<string>(withRoads.slice(0, 1))
     const st = [...seen]
-    while (st.length) for (const w of adj.get(st.pop()!)!) if (!seen.has(w)) (seen.add(w), st.push(w))
+    while (st.length)
+      for (const w of adj.get(st.pop()!)!)
+        if (!seen.has(w)) {
+          seen.add(w)
+          st.push(w)
+        }
     const joined = withRoads.every((v) => seen.has(v))
     return trace((t) => {
-      const G = t.graph('g', nodes, E, { label: 'roads; each town shows its degree' })
+      const G = t.graph('g', circle(nodes, 36), E, { label: 'roads; each town shows its degree' })
       const counted: string[] = []
       const paint = () => {
         G.clear()
