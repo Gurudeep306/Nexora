@@ -710,17 +710,20 @@
       {
        "id": "stacks",
        "title": "Stacks",
-       "href": "/courses/dsa/stacks"
+       "href": "/courses/dsa/stacks",
+       "pages": 10
       },
       {
        "id": "queues",
        "title": "Queues & deques",
-       "href": "/courses/dsa/queues"
+       "href": "/courses/dsa/queues",
+       "pages": 9
       },
       {
        "id": "design",
        "title": "Design problems",
-       "href": "/courses/dsa/design"
+       "href": "/courses/dsa/design",
+       "pages": 9
       }
      ],
      "at": [

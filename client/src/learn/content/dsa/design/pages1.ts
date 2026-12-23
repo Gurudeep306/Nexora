@@ -1,0 +1,612 @@
+import type { Page } from '../../../types'
+
+/* ═══════════════════════════════ 1. Thinking in APIs ═══════════════════════════════ */
+
+export const thinkingInApis: Page = {
+  id: 'thinking-in-apis',
+  title: 'Thinking in APIs',
+  summary: 'A design problem is a class with a few methods. Decide what each call promises, pick the state that makes every call cheap, and check before you change anything.',
+  minutes: 10,
+  blocks: [
+    {
+      t: 'md',
+      md: `
+        "Design a bank", "design browser history", "design a parking lot": these are classes, not algorithms. The interviewer gives you method names. Your job is to choose the **state** behind them so that every call is correct and fast.
+      `,
+    },
+    {
+      t: 'viz',
+      algo: 'des-bank',
+      caption: 'Every call checks all of its rules first. Only when they all pass does it write. A refused call leaves no trace.',
+    },
+    {
+      t: 'idea',
+      md: '**Design = state + one rule per method.** Write down what each call returns and when it refuses. Then pick the smallest state that answers every call in O(1) or O(log n).',
+      points: ['List the calls and their limits first', 'Check every rule, then write', 'Count the cost of each call separately'],
+    },
+    {
+      t: 'code',
+      title: 'A class in each language',
+      code: {
+        cpp: `class Bank {
+    vector<long long> bal;                       // bal[1..n]
+    bool ok(int a) { return 1 <= a && a < (int)bal.size(); }
+public:
+    Bank(vector<long long> b) : bal(b) { bal.insert(bal.begin(), 0); }
+    bool withdraw(int a, long long x) {
+        if (!ok(a) || bal[a] < x) return false;  // check first
+        bal[a] -= x; return true;                // then write
+    }
+};`,
+        java: `class Bank {
+    long[] bal;                                  // bal[1..n]
+    Bank(long[] b) { bal = new long[b.length + 1]; System.arraycopy(b, 0, bal, 1, b.length); }
+    boolean ok(int a) { return 1 <= a && a < bal.length; }
+    boolean withdraw(int a, long x) {
+        if (!ok(a) || bal[a] < x) return false;  // check first
+        bal[a] -= x; return true;                // then write
+    }
+}`,
+        python: `class Bank:
+    def __init__(self, balance):
+        self.bal = [0] + balance                 # bal[1..n]
+    def ok(self, a):
+        return 1 <= a < len(self.bal)
+    def withdraw(self, a, x):
+        if not self.ok(a) or self.bal[a] < x:    # check first
+            return False
+        self.bal[a] -= x                         # then write
+        return True`,
+        js: `class Bank {
+  constructor(balance) { this.bal = [0, ...balance]; }   // bal[1..n]
+  ok(a) { return a >= 1 && a < this.bal.length; }
+  withdraw(a, x) {
+    if (!this.ok(a) || this.bal[a] < x) return false;    // check first
+    this.bal[a] -= x; return true;                       // then write
+  }
+}`,
+        c: `/* C has no classes: a struct holds the state, functions take it */
+typedef struct { long long *bal; int n; } Bank;
+int ok(Bank *b, int a) { return 1 <= a && a <= b->n; }
+int withdraw(Bank *b, int a, long long x) {
+    if (!ok(b, a) || b->bal[a] < x) return 0;    /* check first */
+    b->bal[a] -= x; return 1;                    /* then write */
+}`,
+      },
+    },
+    {
+      t: 'md',
+      md: `
+        ## The state decides the cost
+
+        Browser history with two stacks makes \`back k\` pop k times. One array and a cursor make it a single subtraction. Same calls, cheaper state.
+      `,
+    },
+    {
+      t: 'viz',
+      algo: 'des-browser',
+      ask: [{ at: 'visit', nth: 5, q: 'des-q-ask-forward' }],
+      caption: 'last marks the end of the reachable history. A visit sets last = cur, so old forward pages are cut off without deleting anything.',
+    },
+    {
+      t: 'md',
+      md: `
+        ## A pointer that only moves forward
+
+        Values arrive in any order but must leave in id order. Store each in its own slot and let one pointer release every filled slot in front of it.
+      `,
+    },
+    {
+      t: 'viz',
+      algo: 'des-ordered-stream',
+      caption: 'The pointer moves at most n times in total, so n arrivals cost O(n) together, even if one arrival releases many values.',
+    },
+    {
+      t: 'check',
+      ids: ['des-q-ask-forward', 'des-q-api-order', 'des-q-api-atomic', 'des-q-api-browser-cost', 'des-q-api-stream', 'des-q-api-parking', 'des-q-api-questions'],
+    },
+    {
+      t: 'deeper',
+      title: 'How to run a design round',
+      blocks: [
+        {
+          t: 'md',
+          md: `
+            **1. Pin down the calls.** Write each method's signature, its return value and its refusals. Ask about limits: how many calls, how many keys, which call is most frequent.
+
+            **2. Choose the state.** Start from the calls: "get by key" wants a hash map, "oldest first" wants a queue or a list, "largest" wants a heap or a sorted structure.
+
+            **3. Say each call's cost.** Different calls may have different costs, and that is fine if it matches how often they are made.
+
+            **4. Name the edge cases.** Empty, full, missing key, a repeat of the same key, an operation on yourself (a transfer to the same account).
+          `,
+        },
+        {
+          t: 'md',
+          md: `
+            **Atomic changes.** "All or nothing" is the same idea as a database transaction. In one thread, checking first is enough. With many threads, check-then-write is a race: two withdrawals can both see enough money. Real systems lock the account or use compare-and-set.
+
+            **Amortised cost.** The ordered stream's pointer, a queue's head, a hit counter's front: each element is passed once in total. Say this argument out loud in interviews.
+          `,
+        },
+      ],
+    },
+  ],
+}
+
+/* ═══════════════════════════════ 2. LRU cache ═══════════════════════════════ */
+
+export const lruCache: Page = {
+  id: 'lru-cache',
+  title: 'LRU cache',
+  summary: 'The most asked design question: a hash map for lookup plus a doubly linked list for recency. Every get and put is O(1).',
+  minutes: 12,
+  blocks: [
+    {
+      t: 'md',
+      md: `
+        A cache holds a few items close by. When it is full, which item goes? **Least recently used** throws out the one untouched for longest. Browsers, databases and CPUs all use it, and interviewers love it.
+      `,
+    },
+    {
+      t: 'viz',
+      algo: 'des-lru',
+      ask: [{ at: 'put', nth: 4, q: 'des-q-ask-evict' }],
+      caption: 'The map jumps to a key’s node; the list keeps nodes in order of use. A used node is cut out and moved to the back; the front is evicted.',
+    },
+    {
+      t: 'idea',
+      md: '**Hash map: key → list node. Doubly linked list: nodes in order of last use.** Both get and put are a lookup plus a few pointer changes.',
+      points: ['Use = move the node to the back', 'Evict = remove the front node and its key', 'Doubly linked: unlinking needs the previous node'],
+    },
+    {
+      t: 'code',
+      title: 'LRU cache',
+      code: {
+        cpp: `class LRUCache {
+    int cap;
+    list<pair<int,int>> order;                         // front = least recent
+    unordered_map<int, list<pair<int,int>>::iterator> where;
+public:
+    LRUCache(int c) : cap(c) {}
+    int get(int k) {
+        auto it = where.find(k);
+        if (it == where.end()) return -1;
+        order.splice(order.end(), order, it->second);  // move to the back
+        return it->second->second;
+    }
+    void put(int k, int v) {
+        auto it = where.find(k);
+        if (it != where.end()) { it->second->second = v; order.splice(order.end(), order, it->second); return; }
+        order.push_back({k, v}); where[k] = prev(order.end());
+        if ((int)order.size() > cap) { where.erase(order.front().first); order.pop_front(); }
+    }
+};`,
+        java: `class LRUCache {
+    class Node { int k, v; Node prev, next; }
+    final int cap; final Node head = new Node();       // sentinel: head.next = least recent
+    final HashMap<Integer, Node> where = new HashMap<>();
+    LRUCache(int cap) { this.cap = cap; head.prev = head.next = head; }
+    void unlink(Node x) { x.prev.next = x.next; x.next.prev = x.prev; }
+    void pushBack(Node x) { x.prev = head.prev; x.next = head; head.prev.next = x; head.prev = x; }
+    int get(int k) {
+        Node x = where.get(k);
+        if (x == null) return -1;
+        unlink(x); pushBack(x); return x.v;
+    }
+    void put(int k, int v) {
+        Node x = where.get(k);
+        if (x != null) { x.v = v; unlink(x); pushBack(x); return; }
+        x = new Node(); x.k = k; x.v = v; pushBack(x); where.put(k, x);
+        if (where.size() > cap) { Node old = head.next; unlink(old); where.remove(old.k); }
+    }
+}`,
+        python: `from collections import OrderedDict
+
+class LRUCache:
+    def __init__(self, cap):
+        self.cap, self.d = cap, OrderedDict()    # dict + doubly linked list inside
+    def get(self, k):
+        if k not in self.d:
+            return -1
+        self.d.move_to_end(k)
+        return self.d[k]
+    def put(self, k, v):
+        if k in self.d:
+            self.d.move_to_end(k)
+        self.d[k] = v
+        if len(self.d) > self.cap:
+            self.d.popitem(last=False)           # the least recent`,
+        js: `class LRUCache {
+  constructor(cap) { this.cap = cap; this.m = new Map(); }   // a Map keeps insertion order
+  get(k) {
+    if (!this.m.has(k)) return -1;
+    const v = this.m.get(k);
+    this.m.delete(k); this.m.set(k, v);                     // move to the back
+    return v;
+  }
+  put(k, v) {
+    this.m.delete(k);
+    this.m.set(k, v);
+    if (this.m.size > this.cap) this.m.delete(this.m.keys().next().value);
+  }
+}`,
+        c: `/* nodes by key id (a small hash map gives the id); HEAD is a sentinel */
+int prv[MAXK + 1], nxt[MAXK + 1], val[MAXK], in[MAXK], size = 0;
+void unlink_(int x) { nxt[prv[x]] = nxt[x]; prv[nxt[x]] = prv[x]; }
+void push_back(int x) { prv[x] = prv[HEAD]; nxt[x] = HEAD; nxt[prv[HEAD]] = x; prv[HEAD] = x; }
+int get(int x) {
+    if (!in[x]) return -1;
+    unlink_(x); push_back(x); return val[x];
+}
+void put(int x, int v) {
+    val[x] = v;
+    if (in[x]) { unlink_(x); push_back(x); return; }
+    in[x] = 1; size++; push_back(x);
+    if (size > cap) { int old = nxt[HEAD]; unlink_(old); in[old] = 0; size--; }
+}`,
+      },
+    },
+    {
+      t: 'md',
+      md: `
+        ## The same pair, another job
+
+        "First number seen exactly once" keeps the unique numbers in a linked list, in arrival order, with a map from number to node. A repeat unlinks its node in O(1). The answer is the head.
+      `,
+    },
+    {
+      t: 'viz',
+      algo: 'des-first-unique-num',
+      caption: 'A number joins at count 1 and leaves at count 2, and never comes back. A third copy changes nothing.',
+    },
+    {
+      t: 'check',
+      ids: ['des-q-ask-evict', 'des-q-lru-trace', 'des-q-lru-doubly', 'des-q-lru-update', 'des-q-lru-faults', 'des-q-lru-unique', 'des-q-lru-map'],
+    },
+    {
+      t: 'deeper',
+      title: 'Sentinels, library shortcuts and real caches',
+      blocks: [
+        {
+          t: 'md',
+          md: `
+            **Sentinel nodes.** A dummy head (and tail) node means the list is never empty, so unlink and insert need no "is this the first node?" checks. Most bugs in hand-written LRU caches are missing null checks that a sentinel removes.
+
+            **Library shortcuts.** Java's \`LinkedHashMap(cap, 0.75f, true)\` with \`removeEldestEntry\`, Python's \`OrderedDict\` and \`functools.lru_cache\`, and JavaScript's insertion-ordered \`Map\` are all a hash map threaded with a linked list. Interviewers usually want you to build it once by hand, then accept the shortcut.
+          `,
+        },
+        {
+          t: 'md',
+          md: `
+            **Real caches.** Strict LRU needs a pointer move on every read, which is costly when many threads read at once. Operating systems use the **clock** algorithm (one "used" bit per page and a hand that sweeps round); Redis samples a few keys and evicts the oldest of them.
+
+            **Belady's bound.** The best possible policy evicts the item used furthest in the future. It cannot be built (it needs the future), but it measures how good LRU is on a trace.
+          `,
+        },
+      ],
+    },
+  ],
+}
+
+/* ═══════════════════════════════ 3. LFU cache ═══════════════════════════════ */
+
+export const lfuCache: Page = {
+  id: 'lfu-cache',
+  title: 'LFU cache and O(1) counts',
+  summary: 'Evict the least frequently used key, breaking ties by recency: one LRU list per use count, plus the smallest count. And max and min counts in O(1) with a list of buckets.',
+  minutes: 12,
+  blocks: [
+    {
+      t: 'md',
+      md: `
+        LRU forgets that a key was popular yesterday. **Least frequently used** evicts the key with the fewest uses; among equals, the least recently used. The trick is to keep that order without ever sorting.
+      `,
+    },
+    {
+      t: 'viz',
+      algo: 'des-lfu',
+      ask: [{ at: 'full', nth: 1, q: 'des-q-ask-lfu' }],
+      caption: 'Bucket c holds the keys used c times, least recent first. A use moves a key up one bucket; eviction takes the front of the smallest non-empty bucket.',
+    },
+    {
+      t: 'idea',
+      md: '**Group keys by count; keep each group in recency order; remember minf, the smallest count.** A use moves a key from f to f + 1; minf only grows when its bucket empties, and an insert resets it to 1.',
+      points: ['val[k], freq[k], bucket[f]', 'touch: move k from bucket f to f + 1', 'evict the front of bucket[minf], then insert with count 1'],
+    },
+    {
+      t: 'code',
+      title: 'LFU cache',
+      code: {
+        cpp: `class LFUCache {
+    int cap, minf = 0;
+    unordered_map<int, int> val, freq;
+    unordered_map<int, list<int>> bucket;              // count -> keys, front = least recent
+    unordered_map<int, list<int>::iterator> where;
+    void touch(int k) {
+        int f = freq[k]; bucket[f].erase(where[k]);
+        if (bucket[f].empty() && minf == f) minf++;
+        freq[k] = f + 1; bucket[f + 1].push_back(k); where[k] = prev(bucket[f + 1].end());
+    }
+public:
+    LFUCache(int c) : cap(c) {}
+    int get(int k) { if (!val.count(k)) return -1; touch(k); return val[k]; }
+    void put(int k, int v) {
+        if (val.count(k)) { val[k] = v; touch(k); return; }
+        if ((int)val.size() == cap) {
+            int old = bucket[minf].front(); bucket[minf].pop_front();
+            val.erase(old); freq.erase(old); where.erase(old);
+        }
+        val[k] = v; freq[k] = 1; bucket[1].push_back(k); where[k] = prev(bucket[1].end()); minf = 1;
+    }
+};`,
+        java: `class LFUCache {
+    int cap, minf = 0;
+    HashMap<Integer, Integer> val = new HashMap<>(), freq = new HashMap<>();
+    HashMap<Integer, LinkedHashSet<Integer>> bucket = new HashMap<>();
+    LFUCache(int cap) { this.cap = cap; }
+    void touch(int k) {
+        int f = freq.get(k); bucket.get(f).remove(k);
+        if (bucket.get(f).isEmpty() && minf == f) minf++;
+        freq.put(k, f + 1); bucket.computeIfAbsent(f + 1, z -> new LinkedHashSet<>()).add(k);
+    }
+    int get(int k) { if (!val.containsKey(k)) return -1; touch(k); return val.get(k); }
+    void put(int k, int v) {
+        if (val.containsKey(k)) { val.put(k, v); touch(k); return; }
+        if (val.size() == cap) {
+            int old = bucket.get(minf).iterator().next();
+            bucket.get(minf).remove(old); val.remove(old); freq.remove(old);
+        }
+        val.put(k, v); freq.put(k, 1);
+        bucket.computeIfAbsent(1, z -> new LinkedHashSet<>()).add(k); minf = 1;
+    }
+}`,
+        python: `class LFUCache:
+    def __init__(self, cap):
+        self.cap, self.minf = cap, 0
+        self.val, self.freq = {}, {}
+        self.bucket = defaultdict(OrderedDict)   # count -> keys by recency
+    def touch(self, k):
+        f = self.freq[k]
+        del self.bucket[f][k]
+        if not self.bucket[f] and self.minf == f:
+            self.minf += 1
+        self.freq[k] = f + 1
+        self.bucket[f + 1][k] = True
+    def get(self, k):
+        if k not in self.val: return -1
+        self.touch(k); return self.val[k]
+    def put(self, k, v):
+        if k in self.val:
+            self.val[k] = v; self.touch(k); return
+        if len(self.val) == self.cap:
+            old, _ = self.bucket[self.minf].popitem(last=False)
+            del self.val[old], self.freq[old]
+        self.val[k], self.freq[k] = v, 1
+        self.bucket[1][k] = True; self.minf = 1`,
+        js: `class LFUCache {
+  constructor(cap) { this.cap = cap; this.minf = 0; this.val = new Map(); this.freq = new Map(); this.bucket = new Map(); }
+  add(f, k) { if (!this.bucket.has(f)) this.bucket.set(f, new Set()); this.bucket.get(f).add(k); }
+  touch(k) {
+    const f = this.freq.get(k), b = this.bucket.get(f);
+    b.delete(k);
+    if (b.size === 0 && this.minf === f) this.minf++;
+    this.freq.set(k, f + 1); this.add(f + 1, k);
+  }
+  get(k) { if (!this.val.has(k)) return -1; this.touch(k); return this.val.get(k); }
+  put(k, v) {
+    if (this.val.has(k)) { this.val.set(k, v); this.touch(k); return; }
+    if (this.val.size === this.cap) {
+      const b = this.bucket.get(this.minf), old = b.values().next().value;
+      b.delete(old); this.val.delete(old); this.freq.delete(old);
+    }
+    this.val.set(k, v); this.freq.set(k, 1); this.add(1, k); this.minf = 1;
+  }
+}`,
+        c: `/* keys are node ids 0..MAXK-1; node MAXK + f is the sentinel of the list for count f */
+void touch(int x) {
+    int f = freq[x];
+    unlink_(x);
+    if (nxt[MAXK + f] == MAXK + f && minf == f) minf = f + 1;   /* bucket f emptied */
+    freq[x] = f + 1;
+    push_back(MAXK + f + 1, x);
+}
+void put(int x, int v) {
+    if (in[x]) { val[x] = v; touch(x); return; }
+    if (size == cap) { int old = nxt[MAXK + minf]; unlink_(old); in[old] = 0; size--; }
+    in[x] = 1; size++; val[x] = v; freq[x] = 1; push_back(MAXK + 1, x); minf = 1;
+}`,
+      },
+    },
+    {
+      t: 'md',
+      md: `
+        ## Counts that move by one
+
+        The same bucket idea answers "largest and smallest count" in O(1). Keep a sorted linked list of the counts present. A key's new count is always right next to its old one, so the list stays sorted without a search.
+      `,
+    },
+    {
+      t: 'viz',
+      algo: 'des-all-one',
+      caption: 'Max is the last bucket and min the first. A new bucket is made beside the old one, and an empty bucket is unlinked.',
+    },
+    {
+      t: 'check',
+      ids: ['des-q-ask-lfu', 'des-q-lfu-minf', 'des-q-lfu-tie', 'des-q-lfu-trace', 'des-q-lfu-vs-lru', 'des-q-allone-why', 'des-q-freq-tracker'],
+    },
+    {
+      t: 'deeper',
+      title: 'Why minf never needs a search, and cache policies in practice',
+      blocks: [
+        {
+          t: 'md',
+          md: `
+            **The minf argument.** Only two things change counts: a touch (f → f + 1) and an insert (a new key with count 1). After a touch, the only count that can disappear is f, and then f + 1 exists (the touched key is there), so the new minimum is f + 1. After an insert, 1 is the smallest count possible. Eviction happens just before an insert, so whatever it empties does not matter.
+
+            **Frequency tracker.** "Does any number occur exactly f times?" uses counts of counts: fc[f]. One more level of counting turns a scan into an array read.
+          `,
+        },
+        {
+          t: 'md',
+          md: `
+            **Pure LFU has a flaw:** a key that was hot an hour ago keeps a big count forever and never leaves. Real systems age the counts (halve them now and then) or combine recency and frequency: TinyLFU in the Caffeine Java cache, LFU with decay in Redis, ARC in ZFS.
+
+            **Interview tip.** Say the tie rule before coding: "fewest uses, and among those the least recently used". Then the bucket-of-LRU-lists design follows.
+          `,
+        },
+      ],
+    },
+  ],
+}
+
+/* ═══════════════════════════════ 4. Iterators ═══════════════════════════════ */
+
+export const iterators: Page = {
+  id: 'iterators',
+  title: 'Iterators',
+  summary: 'hasNext and next over something that is not a flat array: a cache for peek, a stack for nested lists and trees, a queue for taking turns, and a pointer for run-length data.',
+  minutes: 12,
+  blocks: [
+    {
+      t: 'md',
+      md: `
+        An iterator hands out values one at a time with \`next()\` and says whether more remain with \`hasNext()\`. Copying everything into an array first defeats the point: an iterator should do only the work each call needs.
+      `,
+    },
+    {
+      t: 'viz',
+      algo: 'des-peeking',
+      caption: 'Read one value ahead. peek reads the cache; next returns it and refills it. The inner iterator is called exactly once per value.',
+    },
+    {
+      t: 'idea',
+      md: '**An iterator keeps the minimum state needed to produce the next value.** A cache for look-ahead, a stack for depth (nesting, trees), a queue for taking turns, a pointer and a remainder for compressed data.',
+      points: ['Peek: one cached value', 'Nested or tree: a stack of positions', 'k lists in turns: a queue of iterators'],
+    },
+    {
+      t: 'code',
+      title: 'An in-order iterator over a BST',
+      code: {
+        cpp: `class BSTIterator {
+    stack<TreeNode*> st;
+    void pushLeft(TreeNode* x) { while (x) { st.push(x); x = x->left; } }
+public:
+    BSTIterator(TreeNode* root) { pushLeft(root); }
+    int next() {
+        TreeNode* x = st.top(); st.pop();
+        pushLeft(x->right);                      // the right subtree comes next
+        return x->val;
+    }
+    bool hasNext() { return !st.empty(); }
+};`,
+        java: `class BSTIterator {
+    Deque<TreeNode> st = new ArrayDeque<>();
+    BSTIterator(TreeNode root) { pushLeft(root); }
+    void pushLeft(TreeNode x) { while (x != null) { st.push(x); x = x.left; } }
+    int next() {
+        TreeNode x = st.pop();
+        pushLeft(x.right);                       // the right subtree comes next
+        return x.val;
+    }
+    boolean hasNext() { return !st.isEmpty(); }
+}`,
+        python: `class BSTIterator:
+    def __init__(self, root):
+        self.st = []
+        self.push_left(root)
+    def push_left(self, x):
+        while x:
+            self.st.append(x); x = x.left
+    def next(self):
+        x = self.st.pop()
+        self.push_left(x.right)                  # the right subtree comes next
+        return x.val
+    def hasNext(self):
+        return bool(self.st)`,
+        js: `class BSTIterator {
+  constructor(root) { this.st = []; this.pushLeft(root); }
+  pushLeft(x) { while (x) { this.st.push(x); x = x.left; } }
+  next() {
+    const x = this.st.pop();
+    this.pushLeft(x.right);                      // the right subtree comes next
+    return x.val;
+  }
+  hasNext() { return this.st.length > 0; }
+}`,
+        c: `TreeNode *st[MAXH]; int sp = 0;
+void push_left(TreeNode *x) { while (x) { st[sp++] = x; x = x->left; } }
+void init(TreeNode *root) { sp = 0; push_left(root); }
+int next(void) {
+    TreeNode *x = st[--sp];
+    push_left(x->right);                         /* the right subtree comes next */
+    return x->val;
+}
+int has_next(void) { return sp > 0; }`,
+      },
+    },
+    {
+      t: 'md',
+      md: `
+        ## A stack replaces recursion
+
+        A nested list like [1,[4,[6]],[],7] is a tree. Walking it recursively uses the call stack; an iterator must pause between values, so it keeps that stack itself: (list, next index) pairs.
+      `,
+    },
+    {
+      t: 'viz',
+      algo: 'des-flatten',
+      caption: 'A sub-list is pushed, a finished list is popped. Empty lists are pushed and popped at once, giving nothing.',
+    },
+    {
+      t: 'viz',
+      algo: 'des-bst-iter',
+      ask: [{ at: 'next', nth: 1, q: 'des-q-ask-bst' }],
+      caption: 'The stack holds the path of left children still to visit. After popping a node, go right once, then all the way left.',
+    },
+    {
+      t: 'md',
+      md: `
+        ## Turns, and compressed data
+
+        Taking turns over k lists is round-robin: a queue of iterators. Run-length data (3 × 8, 2 × 5) must never be expanded: keep the current run and how many copies are left.
+      `,
+    },
+    {
+      t: 'viz',
+      algo: 'des-zigzag',
+      caption: 'An iterator that still has elements goes to the back of the queue; one that has run out simply leaves.',
+    },
+    {
+      t: 'viz',
+      algo: 'des-rle',
+      caption: 'next n eats whole runs while n is bigger, then takes the rest from one run. The pointer only moves forward.',
+    },
+    {
+      t: 'check',
+      ids: ['des-q-ask-bst', 'des-q-it-peek', 'des-q-it-flatten', 'des-q-it-bst-memory', 'des-q-it-zigzag', 'des-q-it-rle', 'des-q-it-amortised'],
+    },
+    {
+      t: 'deeper',
+      title: 'Lazy iteration everywhere',
+      blocks: [
+        {
+          t: 'md',
+          md: `
+            **Generators.** Python's \`yield\`, JavaScript's \`function*\` and C#'s \`yield return\` write iterators as ordinary loops: the language saves the paused state for you. A recursive generator for a nested list is three lines, but each value climbs back through every level, and deep nesting can hit the recursion limit. The explicit stack has neither problem.
+
+            **Amortised O(1).** The BST iterator's \`next\` can push h nodes once, but each node is pushed and popped only once over the whole walk: n calls cost O(n) in total.
+          `,
+        },
+        {
+          t: 'md',
+          md: `
+            **Morris traversal** walks a tree in order with O(1) extra memory by temporarily threading right pointers back to ancestors (the binary trees chapter). It is a good answer to "can you do it without the stack?", but it changes the tree while it runs.
+
+            **Iterator rules.** Do not change a collection while iterating it (Java throws ConcurrentModificationException). Decide what \`next\` does when nothing is left: throw, or return a marker.
+          `,
+        },
+      ],
+    },
+  ],
+}
