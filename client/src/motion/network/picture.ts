@@ -1,0 +1,260 @@
+/*
+  Nexora Motion, network: what one step of a network figure shows. A step is a
+  list of panels: the network map, a space-time picture, a header, rows of bits,
+  a wrapped unit, a table, a formula, a curve. Panels hold data, never pixels;
+  panels/<kind>.ts places each one for the width there is. The guide is
+  docs/ui/network-figures.md. No React here: the notes build loads it in Node.
+
+  Ids carry the movement: the same id on the next step glides to its new place,
+  a new id fades in. A panel keeps its id, kind and place through a run.
+*/
+import type { Lesson } from '../model.ts'
+import { motion } from '../record.ts'
+
+/** now: the one thing this step is about. seen: used on the way. done: settled. bad: wrong or lost. gone: no longer there. */
+export type Tone = 'now' | 'seen' | 'done' | 'bad' | 'gone'
+
+/** One colour for each layer in the whole course (network.css). */
+export type Layer = 'app' | 'transport' | 'network' | 'link' | 'physical'
+
+interface Base {
+  id: string
+  title?: string
+  /** Stand to the right of the panel before it when there is room (640 px and more). */
+  beside?: boolean
+}
+
+/** A piece of a unit on its way: a header, the data, a trailer. */
+export interface Seg {
+  id: string
+  layer: Layer
+  /** "TCP", "IP", "GET /". */
+  name: string
+  /** A few small words under the name: "20 B". */
+  note?: string
+  /** Its share of the width; all the same when left out. */
+  size?: number
+  tone?: Tone
+}
+
+/* ------------------------------------------------------------------- map */
+
+export type Part = 'laptop' | 'phone' | 'host' | 'server' | 'dns' | 'router' | 'switch' | 'hub' | 'bridge' | 'access' | 'cloud'
+export interface MapNode {
+  id: string
+  part: Part
+  name: string
+  /** One small line under the name: an address, a counter. */
+  note?: string
+  /** Column and row; on a phone the map turns, unless `turn: false`. */
+  at: [col: number, row: number]
+  tone?: Tone
+}
+export interface MapLink {
+  a: string
+  b: string
+  /** "10 Mbps · 1 ms", or a cost. */
+  label?: string
+  /** Port numbers at the two ends (switches, bridges). */
+  ports?: [string | number | undefined, string | number | undefined]
+  tone?: Tone
+  /** wireless: dotted. cut: broken in the middle. blocked: dashed, closed by the spanning tree. */
+  state?: 'wireless' | 'cut' | 'blocked'
+}
+export interface MapPacket {
+  id: string
+  /** At a node, or on a link: 0 is at a, 1 at b. */
+  at: string | [a: string, b: string, t: number]
+  /** The nodes it passes on the way here, when it is more than one link away. */
+  via?: string[]
+  /** New on this step: the packet it was copied or cut from, whose place it starts at (a flood, fragments). */
+  from?: string
+  /** One word on it; or its headers, the outermost first. */
+  name?: string
+  segs?: Pick<Seg, 'layer' | 'name'>[]
+  tone?: Tone
+}
+export interface MapPanel extends Base {
+  kind: 'map'
+  nodes: MapNode[]
+  links: MapLink[]
+  packets?: MapPacket[]
+  turn?: false
+  /** The camera moves in on these machines; the whole map when left out. */
+  focus?: string[]
+}
+
+/* ------------------------------------------------------------ space-time */
+
+/** One lifeline: a machine, at its distance along the path (any unit; only the proportions count). */
+export interface Lane {
+  id: string
+  name: string
+  x: number
+  /** What it is doing at this step: "SYN-SENT", "cwnd 4". */
+  note?: string
+  tone?: Tone
+}
+/** A frame sent from one lane towards another: a slanted band, `tt` thick, that arrives `tp` later. */
+export interface Send {
+  id: string
+  from: string
+  to: string
+  /** When its first bit leaves. */
+  at: number
+  tt: number
+  tp: number
+  name?: string
+  layer?: Layer
+  tone?: Tone
+  /** It ends on the way, at this share of the distance. */
+  lost?: number
+}
+/** A length of time beside a lane, with a bracket and its name: Tt, 2 Tp, a timer. */
+export interface Brace {
+  id: string
+  lane: string
+  from: number
+  to: number
+  label: string
+  side?: 'left' | 'right'
+  tone?: Tone
+}
+/** A point on a lane: "timer runs out". */
+export interface Moment {
+  id: string
+  lane: string
+  at: number
+  label: string
+  side?: 'left' | 'right'
+  tone?: Tone
+}
+/** Distance across, time down, both true to scale. */
+export interface TimePanel extends Base {
+  kind: 'time'
+  lanes: Lane[]
+  /** The time from the top to the bottom; the same on every step of a run. */
+  span: number
+  unit?: string
+  sends: Send[]
+  braces?: Brace[]
+  moments?: Moment[]
+  /** A line across: the present moment. Nothing below it has happened. */
+  now?: number
+}
+
+/* ------------------------------------------------- headers, bits, units */
+
+export interface HeaderField {
+  id: string
+  name: string
+  bits: number
+  value?: string
+  /** What stood here before this step: shown beside the new value. */
+  was?: string
+  tone?: Tone
+}
+/** A header as the books draw it: `width` bits to a row, fields in order. */
+export interface HeaderPanel extends Base {
+  kind: 'header'
+  layer: Layer
+  /** 32 when left out. */
+  width?: number
+  fields: HeaderField[]
+}
+
+export interface Cell {
+  /** Give one to a cell that moves or stays while others come and go. */
+  id?: string
+  v: string
+  tone?: Tone
+}
+export interface BitRow {
+  id: string
+  name?: string
+  cells: Cell[]
+  /** Columns this row starts from the left (a division, a window). */
+  shift?: number
+  /** A line above it: the sum of the rows before. */
+  rule?: boolean
+}
+/** Bits, numbered frames, slots: rows of equal cells under each other, with named ranges. */
+export interface BitsPanel extends Base {
+  kind: 'bits'
+  rows: BitRow[]
+  /** A bracket with a name over some columns: "network", "window". `to` is included. */
+  ranges?: { id: string; row: string; from: number; to: number; label: string; tone?: Tone; side?: 'over' | 'under' }[]
+  /** Small numbers over the columns of the first row. */
+  heads?: string[]
+  /** Leave a gap after every n cells (octets, nibbles). */
+  group?: number
+}
+
+/** Units as bars cut into their headers and data, one row for each layer or fragment. */
+export interface UnitPanel extends Base {
+  kind: 'unit'
+  rows: { id: string; name: string; segs: Seg[] }[]
+}
+
+export interface TablePanel extends Base {
+  kind: 'table'
+  cols: string[]
+  rows: { id: string; cells: string[]; tone?: Tone; tones?: (Tone | undefined)[] }[]
+}
+
+/* ------------------------------------------------------ formula and curve */
+
+/** KaTeX lines. `\now{…}` lights the term this step is about. A line that changes keeps its id. */
+export interface FormulaPanel extends Base {
+  kind: 'formula'
+  lines: { id: string; tex: string; tone?: Tone }[]
+}
+
+export interface Axis {
+  label: string
+  min: number
+  max: number
+  ticks?: number[]
+}
+export interface PlotPanel extends Base {
+  kind: 'plot'
+  x: Axis
+  y: Axis
+  lines: { id: string; name?: string; points: [number, number][]; tone?: Tone; dash?: boolean }[]
+  /** `drag`: the key of a `number` control; the reader pulls the point along x to change it. */
+  points?: { id: string; x: number; y: number; label?: string; tone?: Tone; drag?: string }[]
+  /** A named line across or down: a threshold, a best value. */
+  marks?: { id: string; axis: 'x' | 'y'; at: number; label: string; tone?: Tone }[]
+}
+
+export type Panel = MapPanel | TimePanel | HeaderPanel | BitsPanel | UnitPanel | TablePanel | FormulaPanel | PlotPanel
+export type PanelKind = Panel['kind']
+
+/** A lesson of the library whose steps are drawn as panels: one list for each frame. */
+export interface NetLesson extends Lesson {
+  panels: Panel[][]
+}
+export const isNet = (l: Lesson): l is NetLesson => 'panels' in l
+
+/**
+ * Writes a run.
+ *
+ *   const n = net('CRC division')
+ *   n.step('Append three zeros', 'The generator has degree 3.', [bits, formula])
+ *   return n.done()
+ */
+export function net(title: string) {
+  const m = motion({ id: 'network', eyebrow: 'Computer Networks', title })
+  const panels: Panel[][] = []
+  return {
+    /** The title names the move, `why` gives the reason; `result` is what the step has found. */
+    step(name: string, why: string, show: Panel[], o: { result?: string } = {}) {
+      m.step(name, why, o)
+      panels.push(structuredClone(show))
+      return this
+    },
+    done(): NetLesson {
+      return { ...m.done(), panels }
+    },
+  }
+}
