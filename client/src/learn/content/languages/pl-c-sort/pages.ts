@@ -163,7 +163,7 @@ If the old order of equal items matters, put it into the compare function: give 
 
 In C++, \`std::sort\` is often faster, because the compiler can put the comparison right into the loop. qsort has to call it through a pointer every time.
 
-Read more: King, 17.7 and 26.2. Bentley and McIlroy, "[Engineering a Sort Function](https://cs.fit.edu/~pkc/classes/writing/papers/bentley93engineering.pdf)". [qsort](https://en.cppreference.com/w/c/algorithm/qsort) on cppreference.`,
+Read more: King, 17.7 and 26.2. Bentley and McIlroy, "[Engineering a Sort Function](https://doi.org/10.1002/spe.4380231105)". [qsort](https://en.cppreference.com/w/c/algorithm/qsort) on cppreference.`,
         },
       ],
     },
