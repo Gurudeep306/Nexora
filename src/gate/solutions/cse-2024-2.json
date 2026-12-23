@@ -2102,7 +2102,7 @@
           "reason": "P – 4 and S – 1 are both wrong."
         }
       ],
-      "shortcut": "P–2 and S–4 are certain; only (B) and (C) remain, and \"Syntax analyzer → Parse tree\" picks (B).",
+      "shortcut": "Scanner with token (P–2) and optimizer with constant folding (S–4) leave B and C. The parser writes the **parse** tree, Q–3: B.\n\n- **Works when:** both trees are in the list.\n- **Fails when:** only one tree is in the list. Then the abstract syntax tree is the output of the parser.",
       "pitfalls": [
         "Treating parse tree and AST as interchangeable; the matching needs the parser ↔ parse tree pairing."
       ],

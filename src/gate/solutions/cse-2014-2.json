@@ -1637,7 +1637,8 @@
           "reason": "Inline expansion is a compile-time optimisation."
         }
       ],
-      "verification": "Each of B, C, D appears in the standard compiler-phase diagram; heap allocation does not."
+      "verification": "Each of B, C, D appears in the standard compiler-phase diagram; heap allocation does not.",
+      "shortcut": "One option holds the word **dynamic**. Dynamic means while the program runs, so it is not done by the compiler: A.\n\n- **Works when:** exactly one option needs a value that only the running program has.\n- **Fails when:** the question speaks of **static** allocation. The compiler does plan that."
     },
     "cse-2014-2-cs-19": {
       "approach": "Recall the requirements-engineering basics: the SRS states *what*, not *how*; completeness/consistency is hard to achieve; validation techniques include reviews, prototyping and test-case generation.",

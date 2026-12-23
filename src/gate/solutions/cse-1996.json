@@ -3034,7 +3034,8 @@
           "reason": "Correct."
         }
       ],
-      "verification": "Each list II item is used exactly once."
+      "verification": "Each list II item is used exactly once.",
+      "shortcut": "Activation record belongs to a call: A–3. That leaves A and D. Reference counts belong to garbage collection, C–2: D.\n\n- **Works when:** a word names a thing that only one tool has.\n- **Fails when:** “address relocation” is offered with both a linker and a loader. Both move addresses, so settle that pair last."
     },
     "cse-1996-a-43": {
       "approach": "A request is denied when no single hole is big enough. The worst placement of the two partitions splits the free 540 KB into three equal holes.",

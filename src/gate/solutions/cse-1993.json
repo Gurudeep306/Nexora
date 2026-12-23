@@ -240,7 +240,8 @@
       "pitfalls": [
         "Assuming DO, READ and GO TO are reserved words — in FORTRAN they are not."
       ],
-      "verification": "Each valid name has at most 6 alphanumeric characters and begins with a letter, as FORTRAN 77 requires."
+      "verification": "Each valid name has at most 6 alphanumeric characters and begins with a letter, as FORTRAN 77 requires.",
+      "shortcut": "Strike the blanks and read each start as one name: `DO13I=1`, `READ=15.0` and `GOTO3=10` are assignments. `DIM***7` has two operators in a row. So A, C and D.\n\n- **Works when:** one = sign follows a run of letters and digits that begins with a letter.\n- **Fails when:** a comma follows outside brackets. `DO 13 I = 1, 9` is a loop, no assignment."
     },
     "cse-1993-a-1-5": {
       "approach": "At $x=\\pi$ the function jumps, so the Fourier series converges to the average $\\tfrac12[f(\\pi^-)+f(-\\pi^+)]=\\pi/2$; substituting $x=\\pi$ leaves only the odd-$n$ cosine terms.",

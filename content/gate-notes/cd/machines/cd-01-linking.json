@@ -1,0 +1,53 @@
+{
+  "kind": "compiler",
+  "view": "pipeline/linking",
+  "title": "From two files to a running program",
+  "hint": "A ? is a hole. Watch who fills it, and who changes the numbers later.",
+  "data": {
+    "files": [
+      {
+        "name": "main.o",
+        "defines": {
+          "main": 0
+        },
+        "code": [
+          {
+            "op": "LOAD",
+            "arg": "#5"
+          },
+          {
+            "op": "CALL",
+            "ref": "sq"
+          },
+          {
+            "op": "JUMP",
+            "own": 3
+          },
+          {
+            "op": "HALT"
+          }
+        ]
+      },
+      {
+        "name": "sq.o",
+        "defines": {
+          "sq": 0
+        },
+        "code": [
+          {
+            "op": "MUL",
+            "arg": "R1"
+          },
+          {
+            "op": "RET"
+          }
+        ]
+      }
+    ],
+    "bases": [
+      500,
+      0,
+      1000
+    ]
+  }
+}

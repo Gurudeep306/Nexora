@@ -731,7 +731,8 @@
       "pitfalls": [
         "Note that `<` alone does need lookahead (could be `<=` or `<>`), but `<>` does not."
       ],
-      "verification": "Pascal operators starting with `<` are `<`, `<=`, `<>` — none extends `<>`."
+      "verification": "Pascal operators starting with `<` are `<`, `<=`, `<>` — none extends `<>`.",
+      "shortcut": "Write a longer token: `beginner` and `programs` are names. Nothing longer starts with `<>`. So III only: C.\n\n- **Works when:** the language is Pascal, where `<>` is one operator.\n- **Fails when:** the piece is `<` or `:`. They can grow to `<=` and `:=`, so operators are not safe in general."
     },
     "cse-1995-a-14": {
       "approach": "Separately compiled modules are relocated by the linker, so final absolute addresses of internal symbols are not known at compile time and are not stored.",
@@ -3689,7 +3690,8 @@
       "pitfalls": [
         "Calling every visible mistake a lexical error — the scanner only rejects character sequences that form no token."
       ],
-      "verification": "Matched each lexeme against the Pascal token classes (keywords, identifiers, unsigned numbers, special symbols); all match."
+      "verification": "Matched each lexeme against the Pascal token classes (keywords, identifiers, unsigned numbers, special symbols); all match.",
+      "shortcut": "Look for the three stoppers: strange character, open quote, open comment. There is none, so there is no lexical error.\n\n- **Works when:** a number may be followed directly by a name, so `2.5A` is `2.5` and `A`.\n- **Fails when:** the rule of standard Pascal is used, which wants a blank between them. Then `2.5A` is the one lexical error."
     },
     "cse-1995-b-59": {
       "approach": "Build a nondeterministic poly-time machine for $L^C$: on input x of length n, guess the unique string y of length n in L together with an NP certificate that $y\\in L$, verify it, and accept iff $y\\ne x$.",

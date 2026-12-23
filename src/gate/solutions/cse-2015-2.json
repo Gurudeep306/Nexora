@@ -1994,7 +1994,8 @@
       "pitfalls": [
         "Pairing parsing with post-order traversal (it builds the tree; evaluation traverses it)."
       ],
-      "verification": "R-1 alone eliminates B and D; S-3 eliminates A."
+      "verification": "R-1 alone eliminates B and D; S-3 eliminates A.",
+      "shortcut": "Register allocation is graph colouring, R–1. That leaves A and C. An expression needs its operands first, post-order, S–3: C.\n\n- **Works when:** one sure pair halves the options.\n- **Fails when:** the list asks for the **prefix** form of an expression. That is pre-order, not post-order."
     },
     "cse-2015-2-cs-20": {
       "approach": "Follow the server lifecycle of a TCP socket: create, name it, make it passive, wait for a client, then talk.",

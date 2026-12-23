@@ -1410,7 +1410,8 @@
           "reason": "Lexical analysis is not about activation records; runtime environments are not regular expressions."
         }
       ],
-      "verification": "Only (B) has Q–i and R–ii together with P–iii."
+      "verification": "Only (B) has Q–i and R–ii together with P–iii.",
+      "shortcut": "Runtime environments go with activation records, S–iv. That leaves B and C. Lexical analysis goes with regular expressions, P–iii: B.\n\n- **Works when:** two sure pairs name a single option.\n- **Fails when:** the item is bottom-up parsing. It goes with the **rightmost** derivation in reverse, not with the leftmost one."
     },
     "cse-2016-2-cs-20": {
       "approach": "Increasing frames can increase faults (Belady’s anomaly) only for algorithms that are not stack algorithms; FIFO is the classic one.",

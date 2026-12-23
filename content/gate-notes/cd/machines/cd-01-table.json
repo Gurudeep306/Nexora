@@ -1,0 +1,33 @@
+{
+  "kind": "compiler",
+  "view": "pipeline/table",
+  "title": "The table while a program is compiled",
+  "hint": "Watch which phase writes and which one only reads.",
+  "data": {
+    "tries": [
+      {
+        "name": "Two lines",
+        "lines": [
+          "int a, b;",
+          "b = a + 1;"
+        ]
+      },
+      {
+        "name": "Three types",
+        "lines": [
+          "char c;",
+          "int n;",
+          "double d;",
+          "d = n + c;"
+        ]
+      },
+      {
+        "name": "One is missing",
+        "lines": [
+          "int a;",
+          "a = c + 1;"
+        ]
+      }
+    ]
+  }
+}

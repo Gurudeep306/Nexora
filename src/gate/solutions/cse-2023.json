@@ -1058,7 +1058,7 @@
           "reason": "Swaps the roles: it accepts S3 (false) and rejects S2 (true)."
         }
       ],
-      "shortcut": "Front-end ↔ source language; back-end ↔ target machine. S3 pairs the back-end with the source language, so it is the odd one out.",
+      "shortcut": "Front end: source language. Back end: target machine. S3 ties the back end to the source language, so it is false: B.\n\n- **Works when:** a statement says what an end of the compiler depends on.\n- **Fails when:** it says “every phase of the front end is independent of the source language”. The front end is independent of the **machine** only.",
       "pitfalls": [
         "Mixing up the two dependencies: the front-end is the language-dependent part, the back-end the machine-dependent part."
       ],

@@ -989,7 +989,8 @@
           "reason": "Symbol resolution binds external names, not load addresses."
         }
       ],
-      "verification": "Levine, *Linkers and Loaders*: relocation = assigning load addresses and adjusting code/data."
+      "verification": "Levine, *Linkers and Loaders*: relocation = assigning load addresses and adjusting code/data.",
+      "shortcut": "Addresses are assigned and then adjusted: the program is moved. Moving is relocation: C.\n\n- **Works when:** the text speaks about **adjusting** addresses.\n- **Fails when:** it speaks about finding the definition of a name. That is symbol resolution."
     },
     "cse-2001-a-18": {
       "approach": "For an unambiguous grammar each string has one parse tree, but its leftmost and rightmost derivations still expand non-terminals in different orders.",

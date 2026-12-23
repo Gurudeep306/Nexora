@@ -1,0 +1,35 @@
+{
+  "kind": "compiler",
+  "view": "pipeline/scopes",
+  "title": "Which x is meant?",
+  "hint": "Each block has its own table. The search goes from the newest table to the oldest.",
+  "data": {
+    "tries": [
+      {
+        "name": "x three times",
+        "lines": [
+          "int x;",
+          "{",
+          "int x;",
+          "x = 1;",
+          "{",
+          "int y;",
+          "y = x;",
+          "}",
+          "}",
+          "x = 2;"
+        ]
+      },
+      {
+        "name": "Not declared",
+        "lines": [
+          "int a;",
+          "{",
+          "int b;",
+          "}",
+          "a = b;"
+        ]
+      }
+    ]
+  }
+}

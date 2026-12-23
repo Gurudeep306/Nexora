@@ -1,0 +1,27 @@
+{
+  "kind": "compiler",
+  "view": "lexer/longest",
+  "title": "Numbers and names without a blank",
+  "data": {
+    "rules": [
+      {
+        "name": "number",
+        "pattern": "digit+"
+      },
+      {
+        "name": "id",
+        "pattern": "letter(letter|digit)*"
+      },
+      {
+        "name": "blank",
+        "pattern": "blank+",
+        "skip": true
+      }
+    ],
+    "tries": [
+      "12ab3",
+      "a1 2b",
+      "7x7"
+    ]
+  }
+}

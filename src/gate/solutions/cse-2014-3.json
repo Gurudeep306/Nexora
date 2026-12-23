@@ -1937,7 +1937,8 @@
           "reason": "Register allocation depends on the machine and is done in the back end."
         }
       ],
-      "verification": "Standard compiler-structure argument (Aho et al., Dragon book)."
+      "verification": "Standard compiler-structure argument (Aho et al., Dragon book).",
+      "shortcut": "Parsing, types and error messages come before the intermediate code. Registers come after it. Only the reuse of the optimizer is left: C.\n\n- **Works when:** options can be dropped because their phase comes earlier or later.\n- **Fails when:** the question asks what intermediate code makes **possible**, not simpler. Then a new machine for an old front end is also right."
     },
     "cse-2014-3-cs-18": {
       "approach": "Recursion needs a fresh activation record for each active call, so purely static allocation cannot support it. A run-time stack is enough: neither a heap nor garbage collection is needed.",

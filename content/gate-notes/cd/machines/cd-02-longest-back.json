@@ -1,0 +1,21 @@
+{
+  "kind": "compiler",
+  "view": "lexer/longest",
+  "title": "Reading far, and going back",
+  "data": {
+    "rules": [
+      {
+        "name": "S",
+        "pattern": "a"
+      },
+      {
+        "name": "T",
+        "pattern": "a*b"
+      }
+    ],
+    "tries": [
+      "aaa",
+      "aab"
+    ]
+  }
+}

@@ -2522,7 +2522,8 @@
       "pitfalls": [
         "This is the classic Fortran lookahead example: the lexer must scan to the comma/period to decide."
       ],
-      "verification": "Matches the textbook (Dragon Book) example `DO 5 I = 1.25`."
+      "verification": "Matches the textbook (Dragon Book) example `DO 5 I = 1.25`.",
+      "shortcut": "Behind = there is a dot and no comma, so this is no loop. Everything before = is one name: `DO10I`, `=`, `1.25`. 3 tokens, A.\n\n- **Works when:** you search for the comma before you count.\n- **Fails when:** the line is `DO 10 I = 1,25`. The comma makes it a loop with 7 tokens."
     },
     "cse-1999-a-40": {
       "approach": "If a non-terminal is useful and both left and right recursive, some string has two parse trees; but if the grammar may contain useless symbols, a left-and-right recursive non-terminal can generate nothing, so ambiguity cannot be decided from that fact alone.",

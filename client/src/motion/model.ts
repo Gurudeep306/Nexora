@@ -152,6 +152,10 @@ export interface Structure {
   dense?: boolean
   /** array: each cell as wide as its own text (words of a program), rows close together; for a line without pointers. */
   fitted?: boolean
+  /** array: a line of program text. The characters stand close together without frames, and a range is a solid piece cut out of the line (a token). */
+  tape?: boolean
+  /** array: lines of code, one under the other, each starting at the same edge and without a frame; a range is a lit line. */
+  listing?: boolean
   /** array: lay the cells top to bottom (memory, registers). */
   vertical?: boolean
   /** table and tree: closer together, for a phone. A tight table or vertical array keeps no room for pointers beside its rows. */

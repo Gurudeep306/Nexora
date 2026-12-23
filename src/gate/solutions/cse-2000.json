@@ -565,7 +565,8 @@
       "pitfalls": [
         "Splitting the string literal into separate tokens."
       ],
-      "verification": "Recount by kind: 3 identifiers + 5 punctuators + 1 operator + 1 literal $= 10$."
+      "verification": "Recount by kind: 3 identifiers + 5 punctuators + 1 operator + 1 literal $= 10$.",
+      "shortcut": "Box the string: 1. Then add `printf`, `(`, `,`, `i`, `,`, `&`, `i`, `)`, `;`: 9 more, 10 in all. That is C.\n\n- **Works when:** you box each string before you count.\n- **Fails when:** a quote inside the string has a backslash. In `\"a\\\"b\"` the second quote sign does not end the string."
     },
     "cse-2000-a-1-19": {
       "approach": "A top-down parser starts at the start symbol and always expands the leftmost non-terminal as it reads input left to right, which is a leftmost derivation.",

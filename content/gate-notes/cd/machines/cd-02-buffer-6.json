@@ -1,0 +1,12 @@
+{
+  "kind": "compiler",
+  "view": "lexer/buffer",
+  "title": "Halves of three characters",
+  "data": {
+    "tries": [
+      "sum=a",
+      "a=b"
+    ],
+    "half": 3
+  }
+}

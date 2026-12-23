@@ -1,0 +1,25 @@
+{
+  "kind": "compiler",
+  "view": "pipeline/table",
+  "title": "Where does each variable live?",
+  "data": {
+    "tries": [
+      {
+        "name": "char, int, double",
+        "lines": [
+          "char c;",
+          "int n;",
+          "double d;"
+        ]
+      },
+      {
+        "name": "Another order",
+        "lines": [
+          "double d;",
+          "int n;",
+          "char c;"
+        ]
+      }
+    ]
+  }
+}

@@ -3251,7 +3251,7 @@
           "reason": "Half right: S3 is semantic, but S1 is caught by the lexer (the parser never gets a complete token stream), so it is not classed as syntactic."
         }
       ],
-      "shortcut": "Unterminated literal / illegal character ⇒ lexical; misplaced or missing tokens ⇒ syntax; type mismatch / undeclared name ⇒ semantic. S1 lexical, S2 fine, S3 semantic ⇒ (C).",
+      "shortcut": "S1 has one quote only: lexical. S2 has two quotes, and its `;` is inside: fine. S3 stores a string in an `int *`: semantic. That is C.\n\n- **Works when:** you count the quotes before anything else.\n- **Fails when:** a quote follows a backslash. In `\"ab\\\";` there are two quote signs, and the string is still open.",
       "pitfalls": [
         "Reading `/* Statement S1 */` in S1 as a comment — it is swallowed by the open string literal.",
         "Thinking `\"Hello;\"` in S2 is odd because of the `;` inside — characters inside quotes are just data.",

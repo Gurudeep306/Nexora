@@ -1393,7 +1393,8 @@
           "reason": "The parse table (LL/LR) encodes parser actions only."
         }
       ],
-      "verification": "Standard textbook definition (Aho et al., ch. 1–2)."
+      "verification": "Standard textbook definition (Aho et al., ch. 1–2).",
+      "shortcut": "“Variables and their attributes” is the definition of the symbol table: B.\n\n- **Works when:** the question asks where facts about **names** are kept while compiling.\n- **Fails when:** it asks where the **values** of variables are at run time. They are in activation records and in static memory."
     },
     "cse-2010-cs-14": {
       "approach": "Heap allocation is needed when data must outlive the activation that creates it or has size unknown at compile time — i.e. dynamic data structures. Recursion needs only a stack; dynamic scoping and globals do not need a heap.",

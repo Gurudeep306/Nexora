@@ -1,0 +1,22 @@
+{
+  "kind": "compiler",
+  "view": "pipeline/scopes",
+  "title": "Two blocks side by side",
+  "data": {
+    "tries": [
+      {
+        "name": "Side by side",
+        "lines": [
+          "int n;",
+          "{",
+          "int t;",
+          "t = n;",
+          "}",
+          "{",
+          "n = t;",
+          "}"
+        ]
+      }
+    ]
+  }
+}
