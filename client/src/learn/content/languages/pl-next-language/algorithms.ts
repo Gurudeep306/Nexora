@@ -67,6 +67,7 @@ export const groups: Algorithm = {
       const same = ALL.filter((l) => l !== lang && EXACT.includes(l) === mine)
       const rest = ALL.filter((l) => EXACT.includes(l) !== mine)
       G.keep('dim')
+      tell(lang, 'active')
       for (const l of same) tell(l, 'compare')
       t.step('group', `${named(same)} ${same.length > 1 ? 'do' : 'does'} the same.`)
       G.keep('dim')
@@ -174,7 +175,7 @@ export const missing: Algorithm = {
   id: 'pl-next-missing',
   title: 'Asking for what is not there',
   blurb: 'Tea and pens are in stock. Ask for something else.',
-  legend: { active: 'just asked', compare: 'the others', dim: 'empty' },
+  legend: { active: 'your language', compare: 'the others', dim: 'empty' },
   inputs: [{ name: 'key', label: 'Ask for', type: 'string', default: 'bus', hint: 'tea and pen are in stock' }],
   random: () => ({ key: pick(['bus', 'cup', 'ink', 'tea', 'pen']) }),
   code: {},
@@ -204,7 +205,7 @@ export const missing: Algorithm = {
       if (!stops) t.print(says)
       t.step('answer', count !== undefined ? `${name(lang)} finds it: ${says}.` : stops ? `${name(lang)} stops the program at once.` : byPlace ? 'Place 2 is behind the last one: not found.' : `${name(lang)} goes on, with ${says}.`)
       G.keep('dim')
-      for (const l of ALL) if (l !== lang) tell(l, 'compare')
+      for (const l of ALL) tell(l, l === lang ? 'active' : 'compare')
       t.step('group', count === undefined ? 'Stop, say 0, or hand back a sign for “nothing”: three ways.' : 'When the key is there, all seven agree.')
     })
   },
