@@ -41,6 +41,7 @@ const whileLoop: Page = {
       slips: [
         { id: 'one-more', out: ['4\n', '4\n', '1\n', '10\n'], say: 'Right, except when the money lands exactly on the goal: then it is one day too many. Look at your test.' },
         { id: 'prints-money', out: ['16\n', '8\n', '1\n', '1024\n'], say: 'That is the money at the end. The task asks how many days it took.' },
+        { id: 'no-update', out: [null, null, '0\n', null], say: 'It never stops, except when the goal is 1. Does the money grow inside your loop?' },
       ],
     },
     {
@@ -112,6 +113,7 @@ const forLoop: Page = {
       slips: [
         { id: 'stops-early', out: ['3\n6\n9\n12\n', '7\n14\n21\n28\n', '0\n0\n0\n0\n'], say: 'Four lines, not five. What is the last number `i` gets?' },
         { id: 'from-zero', out: ['0\n3\n6\n9\n12\n', '0\n7\n14\n21\n28\n', '0\n0\n0\n0\n0\n'], say: 'Your table begins at 0 times the number. Where should `i` begin?' },
+        { id: 'six-lines', out: ['0\n3\n6\n9\n12\n15\n', '0\n7\n14\n21\n28\n35\n', '0\n0\n0\n0\n0\n0\n'], say: 'Six lines, and the first is 0 times the number. The table starts at 1.' },
       ],
     },
     {
@@ -249,6 +251,8 @@ const breakContinue: Page = {
         { id: 'value', out: ['-2\n', '-1\n', 'none\n'], say: 'That is the number itself. The task asks for its position.' },
         { id: 'last', out: ['3\n', '1\n', 'none\n'], say: 'With two negative numbers you print the later one. What should happen as soon as you find the first?' },
         { id: 'from-one', out: ['4\n', '1\n', 'none\n'], say: 'One too many every time. The first position is 0.' },
+        { id: 'none-each', out: ['none\nnone\nnone\n3\n', '0\n', 'none\nnone\nnone\n'], say: 'You print `none` for every number that is not negative. When do you know that there is none at all?' },
+        { id: 'none-after', out: ['3\nnone\n', '0\nnone\n', 'none\n'], say: 'The position is right, but `none` comes after it. Print it only if you found nothing.' },
       ],
     },
     {

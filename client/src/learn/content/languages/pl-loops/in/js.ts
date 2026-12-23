@@ -301,7 +301,8 @@ while (n > 0) {
 }
 console.log("go!");
 `,
-      line: [2, 3],
+      line: 3,
+      missing: true,
       kind: 'forever',
       shows: '3\n3\n3\n3\n3\n3\n3\n3\n',
       why: 'n is 3 for ever, so the test is always true. Something in the body has to change n.',

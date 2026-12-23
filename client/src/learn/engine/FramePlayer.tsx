@@ -1,4 +1,4 @@
-import { useEffect, useLayoutEffect, useMemo, useRef, useState, type ReactNode } from 'react'
+import { useEffect, useLayoutEffect, useMemo, useRef, useState, type ReactElement, type ReactNode } from 'react'
 import { SPEEDS, nudgeVizSpeed, useVizSpeed } from '@/viz/speed'
 import { createPortal } from 'react-dom'
 import { AnimatePresence, motion, useReducedMotion } from 'motion/react'
@@ -177,7 +177,8 @@ export interface FramePlayerProps {
   /** Under the stage: a banner such as "showing the first 3000 steps". */
   footnote?: ReactNode
   /** Full-width panel under the controls (Mirror Run). */
-  after?: ReactNode
+  /** An element, never a bare number: a condition such as `list.length && …` would print its 0 or its count. */
+  after?: ReactElement
   /** No head: the figure's own caption names it (the languages course, where the animation is the first thing on the page). */
   compact?: boolean
   className?: string
@@ -564,7 +565,7 @@ export function FramePlayer({ id, title, blurb, frames, error, header, code, cod
                   <div className="mt-2 flex flex-wrap gap-x-3 gap-y-1 pl-10">
                     {roles.map((r) => (
                       <span key={r} className="vzi-legend">
-                        <span className="nm-swatch" data-tone={ROLE_TONE[r]} /> {legend?.[r] ?? ROLE_LABEL[r]}
+                        <span className="nm-swatch" data-tone={r === 'window' ? 'visited' : ROLE_TONE[r]} /> {legend?.[r] ?? ROLE_LABEL[r]}
                       </span>
                     ))}
                   </div>

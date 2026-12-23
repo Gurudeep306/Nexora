@@ -182,7 +182,7 @@ export function VizPlayer({
       syncTo={syncTo}
       className={className}
       after={
-        own ? algo.inputs.length : frames.length ? (
+        (own ? algo.inputs.length > 0 : frames.length > 0) ? (
           <>
             {own && algo.inputs.length > 0 && header}
             {frames.length > 0 && (!own || algo.approach) && <MirrorRun sceneId={algo.id} title={algo.title} inputs={parsedInputs} frames={frames} />}

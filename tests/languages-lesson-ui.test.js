@@ -40,3 +40,38 @@ test('a trace asks once, on the step that shows the answer', async () => {
   })
   assert.deepEqual(frames.map((f) => !!f.ask), [false, true, false])
 })
+
+test('the course words: one simple line each in English and Hindi, and no form in two of them', async () => {
+  const { WORDS } = await import('../client/src/learn/content/languages/words.ts')
+  const forms = new Map()
+  for (const w of WORDS) {
+    assert.ok(w.en.split(/\s+/).length <= 20, `${w.term}: the English line is over 20 words`)
+    assert.ok(w.hi.split(/\s+/).length <= 25, `${w.term}: the Hindi line is over 25 words`)
+    assert.match(w.hi, /[\u0900-\u097f]/, `${w.term}: the Hindi line is not in Hindi`)
+    assert.ok(w.forms.length, `${w.term} has no form`)
+    for (const f of w.forms) {
+      assert.equal(f, f.toLowerCase(), `${w.term}: write "${f}" in small letters`)
+      assert.ok(!forms.has(f), `"${f}" belongs to ${forms.get(f)} and ${w.term}`)
+      forms.set(f, w.term)
+    }
+  }
+})
+
+test('a page underlines each course word once, where it first stands outside code', async () => {
+  const { wordPlan } = await import('../client/src/learn/wordPlan.ts')
+  const words = [
+    { term: 'loop', forms: ['loop', 'loops'], en: 'x', hi: 'x' },
+    { term: 'list', forms: ['list'], en: 'x', hi: 'x' },
+  ]
+  const plan = wordPlan(
+    [
+      { t: 'viz', algo: 'a', caption: 'A `loop` is code here. Looping, and a do-loop are not it. A **list of loops** is.' },
+      { t: 'deeper', title: 'more', blocks: [{ t: 'arrange', id: 'x', title: 'x', goal: 'A list in a fold.' }] },
+      { t: 'arrange', id: 'y', title: 'y', goal: 'A list, and the loop again.' },
+    ],
+    words,
+  )
+  const found = [...plan].flatMap(([s, spots]) => spots.map((x) => [x.word.term, s.slice(0, 3)]))
+  assert.deepEqual(found, [['list', 'lis'], ['loop', 'lis']])
+  assert.equal(plan.get('A list, and the loop again.').length, 0)
+})

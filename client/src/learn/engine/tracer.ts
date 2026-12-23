@@ -753,11 +753,13 @@ export class TLoop {
     this.s.at = part
     this.s.role = role
     if (this.s.counter) this.s.counter.was = undefined
+    // Outside the ring there is no pass to count.
+    if (part === 'in' || part === 'out') this.s.pass = undefined
     return this
   }
-  /** The marker reads "pass n". */
-  pass(n: number) {
-    this.s.pass = n
+  /** The marker reads "pass n"; null when a test may end the loop, so no pass has begun. */
+  pass(n: number | null) {
+    this.s.pass = n ?? undefined
     return this
   }
   /** The counter's new value; the old one shows under it on this step. */
