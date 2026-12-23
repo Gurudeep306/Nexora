@@ -123,7 +123,7 @@
 
 /* Picture, sentence and buttons share the first screen: the drawing takes the height that is left (it is never stretched). */
 :root[data-ui='ink'] .vzi .vzi-fit { padding-block: var(--s2); }
-:root[data-ui='ink'] .vzi .vzi-fit .nm-svg { max-block-size: max(220px, calc(100svh - 470px)); }
+:root[data-ui='ink'] .vzi .vzi-fit .nm-svg { max-block-size: max(220px, calc(100svh - 474px)); }
 :root[data-ui='ink'] .vzi[data-compact] .viz-controls { padding: var(--s2) var(--s3); }
 :root[data-ui='ink'] .vzi[data-compact] .viz-note { padding: var(--s3); }
 @media (width < 40rem) {

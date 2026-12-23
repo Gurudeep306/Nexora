@@ -25,6 +25,7 @@ export const ROLE_TONE: Record<Role, Tone> = {
   best: 'done',
   pivot: 'warn',
   found: 'done',
+  pick: 'named',
   done: 'done',
   removed: 'error',
   dim: 'muted',
