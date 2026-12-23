@@ -1,7 +1,7 @@
 import { PageLoading } from '@/components/page/Loading'
 import { Suspense, lazy, useState, type ComponentType } from 'react'
 import { Navigate, useLocation, useNavigate, useParams } from 'react-router-dom'
-import { Activity, Bell, Bug, Bot, Briefcase, Code2, Database, Flag, Globe, KeyRound, LayoutDashboard, ListChecks, Map as MapIcon, Mic, Radio, Server, Users } from '@/components/icon/lucide'
+import { Activity, Bell, Bug, Bot, Briefcase, Code2, Database, Flag, GraduationCap, Globe, KeyRound, LayoutDashboard, ListChecks, Map as MapIcon, Mic, Radio, Server, Users } from '@/components/icon/lucide'
 import '@/components/site/brand.css'
 import '@/components/admin/desk.css'
 import { useApi } from '@/hooks/useApi'
@@ -35,6 +35,7 @@ const load = {
   runners: () => import('@/components/admin/console/ink/RunnersInk'),
   ai: () => import('@/components/admin/console/ink/AiInk'),
   voice: () => import('@/components/admin/console/ink/VoiceInk'),
+  lessons: () => import('@/components/admin/console/ink/LessonsInk'),
   errors: () => import('@/components/admin/console/ink/ErrorsInk'),
   system: () => import('@/components/admin/console/ink/SystemInk'),
   audit: () => import('@/components/admin/console/ink/AuditInk'),
@@ -55,11 +56,12 @@ const LiveInk = part(load.live, (m) => m.LiveInk)
 const RunnersInk = part(load.runners, (m) => m.RunnersInk)
 const AiInk = part(load.ai, (m) => m.AiInk)
 const VoiceInk = part(load.voice, (m) => m.VoiceInk)
+const LessonsInk = part(load.lessons, (m) => m.LessonsInk)
 const ErrorsInk = part(load.errors, (m) => m.ErrorsInk)
 const SystemInk = part(load.system, (m) => m.SystemInk)
 const AuditInk = part(load.audit, (m) => m.AuditInk)
 
-type SectionId = 'overview' | 'users' | 'staff' | 'moderation' | 'site' | 'sitemap' | 'ai' | 'voice' | 'live' | 'runners' | 'sources' | 'authored' | 'announcements' | 'jobs' | 'errors' | 'system' | 'audit'
+type SectionId = 'overview' | 'users' | 'staff' | 'moderation' | 'site' | 'sitemap' | 'ai' | 'voice' | 'live' | 'runners' | 'sources' | 'authored' | 'announcements' | 'jobs' | 'lessons' | 'errors' | 'system' | 'audit'
 
 /* The console's sections, grouped as in Shadcn Admin's sidebar (MIT). Each has
    the permission that opens it; the server decides the final level per person. */
@@ -95,6 +97,7 @@ const SECTIONS: { id: string; group: string; items: SectionDef[] }[] = [
     items: [
       { id: 'sources', label: 'Problem sources', icon: Database, perm: 'problems.manage', blurb: 'Which judges problems come from, kept in sync and tested live.', sentence: 'The judges problems come from, kept in sync and tested live.', width: 'default' },
       { id: 'authored', label: 'Authored problems', icon: Code2, perm: 'problems.author', blurb: 'Coding problems we write ourselves: statement, tests, checker, editorial and solutions in five languages.', sentence: 'Problems we write ourselves, with tests, a checker and five solutions.', width: 'default' },
+      { id: 'lessons', label: 'Lesson health', icon: GraduationCap, perm: 'analytics.view', blurb: 'Where students of the languages course answer wrong, need many tries or stop. Counts only, no names.', sentence: 'Where students of the languages course answer wrong, need many tries or stop.', width: 'default' },
       { id: 'jobs', label: 'Jobs', icon: Briefcase, perm: 'jobs.manage', blurb: 'Where openings come from, each company feed’s health, the review queue, board companies and reports.', sentence: 'Where openings come from, feed health, the review queue and reports.', width: 'default' },
       { id: 'announcements', label: 'Announcements', icon: Bell, perm: 'announcements.post', blurb: 'The bar above every page, and notifications to everyone.', sentence: 'The bar above every page, and notifications to everyone.', width: 'default' },
     ],
@@ -154,7 +157,7 @@ export default function AdminPage() {
   const can = (p: string) => me.isOwner || me.permissions.includes(p)
   // Each section's level comes from the server (role, permissions and Staff access).
   const levelOf = (id: SectionId) =>
-    id === 'staff' ? (me.canStaff ? 'edit' : 'none') : id === 'system' || id === 'errors' ? (can('analytics.view') ? 'edit' : 'none') : (me.sections?.[id] ?? (can(ALL.find((s) => s.id === id)!.perm) ? 'edit' : 'none'))
+    id === 'staff' ? (me.canStaff ? 'edit' : 'none') : id === 'system' || id === 'errors' || id === 'lessons' ? (can('analytics.view') ? 'edit' : 'none') : (me.sections?.[id] ?? (can(ALL.find((s) => s.id === id)!.perm) ? 'edit' : 'none'))
   const shown = (s: { id: SectionId }) => levelOf(s.id) !== 'none'
   const visible = ALL.filter(shown)
   const requested = sectionOf(slug) as SectionId
@@ -197,6 +200,7 @@ export default function AdminPage() {
       {current?.id === 'authored' && <AuthoredInk />}
       {current?.id === 'announcements' && <AnnouncementsInk me={me} />}
       {current?.id === 'moderation' && <ModerationInk me={me} onOpenUser={setUser} onChanged={() => { refetch(); refreshAttention() }} />}
+      {current?.id === 'lessons' && <LessonsInk />}
       {current?.id === 'errors' && <ErrorsInk onChanged={refreshAttention} />}
       {current?.id === 'system' && <SystemInk me={me} />}
       {current?.id === 'audit' && <AuditInk />}
