@@ -1,0 +1,17 @@
+{
+  "kind": "compiler",
+  "view": "ll/run",
+  "title": "What we want: the next token decides",
+  "hint": "This grammar is E → E - T | T, T → id after its repair.",
+  "data": {
+    "rules": [
+      "E → T E'",
+      "E' → - T E' | ε",
+      "T → id"
+    ],
+    "tries": [
+      "id - id",
+      "id"
+    ]
+  }
+}

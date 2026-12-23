@@ -1,0 +1,21 @@
+{
+  "kind": "compiler",
+  "view": "attributes/run",
+  "title": "A plus that multiplies",
+  "rest": "last",
+  "data": {
+    "scheme": [
+      "E → E1 + T { E.val = E1.val * T.val }",
+      "E → T { E.val = T.val }",
+      "T → T1 * F { T.val = T1.val + F.val }",
+      "T → F { T.val = F.val }",
+      "F → num { F.val = num.val }"
+    ],
+    "tries": [
+      "2 + 3 * 4"
+    ],
+    "show": [
+      "val"
+    ]
+  }
+}

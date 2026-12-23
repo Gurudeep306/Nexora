@@ -1,0 +1,28 @@
+{
+  "kind": "compiler",
+  "view": "repair/assemble",
+  "title": "repeat and until",
+  "data": {
+    "stages": [
+      {
+        "title": "One statement",
+        "why": "s stands for a simple statement.",
+        "rules": [
+          "S → s"
+        ]
+      },
+      {
+        "title": "The loop holds a list",
+        "why": "repeat and until already work as brackets, so the list needs no begin and end.",
+        "rules": [
+          "S → s | repeat L until e",
+          "L → L ; S | S"
+        ]
+      }
+    ],
+    "tries": [
+      "repeat s ; s until e",
+      "repeat repeat s until e until e"
+    ]
+  }
+}

@@ -1,0 +1,708 @@
+[
+ {
+  "id": "nx-cd-12-01-q01",
+  "type": "MSQ",
+  "marks": 2,
+  "text": "Which of these are **live**?\n\nB1: `n = 5; t = 0` → B2\n\nB2: `t = t + n; u = t * 2` → B3, B4\n\nB3: `n = n - 1; t = u` → B2\n\nB4: `print u`",
+  "options": [
+   {
+    "l": "A",
+    "t": "n after B2"
+   },
+   {
+    "l": "B",
+    "t": "t after B2"
+   },
+   {
+    "l": "C",
+    "t": "u after B2"
+   },
+   {
+    "l": "D",
+    "t": "u after B3"
+   }
+  ],
+  "answer": [
+   "A",
+   "C"
+  ],
+  "solution": [
+   "After B2 two blocks can follow. B3 reads n first, so n is live.",
+   "Nobody reads t before writing it: B3 writes it, and B4 ends without it.",
+   "u is read by both B3 and B4.",
+   "After B3 comes B2, which writes u before anyone reads it."
+  ],
+  "concept": "On each path only the first touch of the name counts.",
+  "common_wrong": [
+   {
+    "answer": "B",
+    "why": "B2 reads t, but on the way from B2 back to B2 the block B3 writes t first."
+   }
+  ],
+  "blocks": [
+   "fig-walk",
+   "trick-first-touch"
+  ],
+  "source": "nexora"
+ },
+ {
+  "id": "nx-cd-12-01-q02",
+  "type": "NAT",
+  "marks": 2,
+  "text": "How many variables are live at the **exit of B3**?\n\nB1: `a = 1; b = 2` → B2\n\nB2: `c = a + b; d = c - a` → B3, B4\n\nB3: `b = d * b; e = c` → B2, B4\n\nB4: `print e + b`",
+  "answer": 3,
+  "solution": [
+   "`IN[B4]` = {b, e}.",
+   "`IN[B2]` = {a, b} ∪ (`OUT[B2]` − {c, d}). B4 can follow B2, so e is in `OUT[B2]` and passes through.",
+   "`OUT[B3]` = `IN[B2]` ∪ `IN[B4]` = {a, b, e} ∪ {b, e}, so **3**."
+  ],
+  "concept": "OUT is the union of the INs of all blocks after B.",
+  "common_wrong": [
+   {
+    "answer": 2,
+    "why": "This takes only B4. The arrow back to B2 brings a as well."
+   },
+   {
+    "answer": 4,
+    "why": "c is written by B2 before it is read again, so it is dead at the exit of B3."
+   }
+  ],
+  "blocks": [
+   "fig-rounds",
+   "ex-rounds-loop"
+  ],
+  "source": "nexora"
+ },
+ {
+  "id": "nx-cd-12-01-q03",
+  "type": "MCQ",
+  "marks": 2,
+  "text": "What are `OUT[B1]` and `OUT[B2]` for live variables?\n\nB1: `x = m + n` → B2, B3\n\nB2: `m = x - y` → B1\n\nB3: `y = x * m` → B4\n\nB4: `z = y + n`",
+  "options": [
+   {
+    "l": "A",
+    "t": "{m, n, x, y} and {m, n, y}"
+   },
+   {
+    "l": "B",
+    "t": "{m, n, x} and {m, n}"
+   },
+   {
+    "l": "C",
+    "t": "{m, n, x, y} and {m, n}"
+   },
+   {
+    "l": "D",
+    "t": "{n, x, y} and {m, n, y}"
+   }
+  ],
+  "answer": "A",
+  "solution": [
+   "`IN[B4]` = {n, y}, and `IN[B3]` = {m, n, x}.",
+   "B2 reads x and y, so both are in `OUT[B1]`. D lacks m and B lacks y.",
+   "B1 does not write y, so y is in `IN[B1]` = `OUT[B2]`. That strikes C."
+  ],
+  "concept": "Every name of USE[B] is in OUT of each block before B.",
+  "common_wrong": [
+   {
+    "answer": "C",
+    "why": "After B2 the loop comes round to B1 and then B2, which reads y again."
+   }
+  ],
+  "blocks": [
+   "trick-one-name",
+   "trick-use-inside"
+  ],
+  "source": "nexora"
+ },
+ {
+  "id": "nx-cd-12-01-q04",
+  "type": "MSQ",
+  "marks": 1,
+  "text": "S is any one statement. Which relations hold for live variables **whatever** S is and whatever is live after it?",
+  "options": [
+   {
+    "l": "A",
+    "t": "USE(S) ⊆ IN(S)"
+   },
+   {
+    "l": "B",
+    "t": "IN(S) ⊆ OUT(S)"
+   },
+   {
+    "l": "C",
+    "t": "OUT(S) ⊆ IN(S)"
+   },
+   {
+    "l": "D",
+    "t": "OUT(S) − DEF(S) ⊆ IN(S)"
+   }
+  ],
+  "answer": [
+   "A",
+   "D"
+  ],
+  "solution": [
+   "IN(S) = USE(S) ∪ (OUT(S) − DEF(S)). Both parts are inside IN(S), which gives A and D.",
+   "B fails for `x = y`: y may be dead after S.",
+   "C fails for `x = 1` with x live after it: x is not in IN(S)."
+  ],
+  "concept": "Read the relations straight from the equation.",
+  "common_wrong": [
+   {
+    "answer": "C",
+    "why": "A name that S writes is needed after S, not before it."
+   }
+  ],
+  "blocks": [
+   "fig-two",
+   "trick-break"
+  ],
+  "source": "nexora"
+ },
+ {
+  "id": "nx-cd-12-01-q05",
+  "type": "NAT",
+  "marks": 1,
+  "text": "After the three lines `p = q + r` · `q = p * s` · `r = q - p` the names p, r and t are live. How many names are live **before** the first line?",
+  "answer": 4,
+  "solution": [
+   "Past line 3: remove r, add p and q. Now {p, q, t}.",
+   "Past line 2: remove q, add p and s. Now {p, s, t}.",
+   "Past line 1: remove p, add q and r. Now {q, r, s, t}: **4**."
+  ],
+  "concept": "One set, walked from the last line to the first: remove, then add.",
+  "common_wrong": [
+   {
+    "answer": 3,
+    "why": "t is never touched, so it stays in the set all the way."
+   },
+   {
+    "answer": 5,
+    "why": "p is written by line 1, so it is not live before it."
+   }
+  ],
+  "blocks": [
+   "ex-eq",
+   "trick-gap"
+  ],
+  "source": "nexora"
+ },
+ {
+  "id": "nx-cd-12-01-q06",
+  "type": "NAT",
+  "marks": 2,
+  "text": "Dead lines are removed until none is left. How many of the seven lines remain?\n\n`a = 2`\n\n`b = a * a`\n\n`c = b + 1`\n\n`a = b - 3`\n\n`d = c * c`\n\n`b = a + 1`\n\n`print b`",
+  "answer": 5,
+  "solution": [
+   "d is read by nobody, so line 5 goes.",
+   "Line 5 was the only reader of c, so line 3 goes too.",
+   "b of line 6 needs a of line 4, which needs b of line 2, which needs a of line 1. These stay, with the print: **5**."
+  ],
+  "concept": "After each removal ask again for the lines that fed it.",
+  "common_wrong": [
+   {
+    "answer": 6,
+    "why": "This removes line 5 and does not look again. c has lost its only reader."
+   },
+   {
+    "answer": 3,
+    "why": "Line 4 reads b of line 2, so lines 1 and 2 are needed."
+   }
+  ],
+  "blocks": [
+   "fig-sweep",
+   "ex-use-chain"
+  ],
+  "source": "nexora"
+ },
+ {
+  "id": "nx-cd-12-01-q07",
+  "type": "MSQ",
+  "marks": 1,
+  "text": "Which statements are true?",
+  "options": [
+   {
+    "l": "A",
+    "t": "If x is not live right after `x = y + z`, the line can be removed."
+   },
+   {
+    "l": "B",
+    "t": "If x is live right after `x = y + z`, the line changes what the program prints."
+   },
+   {
+    "l": "C",
+    "t": "Two variables with different values that are live at the same place need different registers."
+   },
+   {
+    "l": "D",
+    "t": "Visiting the blocks from first to last gives other live sets at the end than from last to first."
+   }
+  ],
+  "answer": [
+   "A",
+   "C"
+  ],
+  "solution": [
+   "A is the rule for dead code.",
+   "B: `i = i + 1` in a loop can keep only itself alive.",
+   "C: one register cannot hold two different values that are both still needed.",
+   "D: the order changes the number of rounds, not the sets at the end."
+  ],
+  "concept": "Not live means useless; live does not mean useful.",
+  "common_wrong": [
+   {
+    "answer": "B",
+    "why": "A line can be read only by itself in the next pass of a loop."
+   }
+  ],
+  "blocks": [
+   "ex-use-loop",
+   "fig-bars"
+  ],
+  "source": "nexora"
+ },
+ {
+  "id": "nx-cd-12-02-q01",
+  "type": "MSQ",
+  "marks": 2,
+  "text": "Which of these are **redundant**?\n\nB1: `a = p + q; b = q * r` → B2, B3\n\nB2: `p = 3; c = q * r` → B4\n\nB3: `d = p + q; q = 1; e = q * r` → B4\n\nB4: `f = p + q; g = q * r`",
+  "options": [
+   {
+    "l": "A",
+    "t": "`p + q` in B3"
+   },
+   {
+    "l": "B",
+    "t": "`p + q` in B4"
+   },
+   {
+    "l": "C",
+    "t": "`q * r` in B4"
+   },
+   {
+    "l": "D",
+    "t": "`q * r` in B3"
+   }
+  ],
+  "answer": [
+   "A",
+   "C"
+  ],
+  "solution": [
+   "B3 receives both expressions from B1, and p + q comes before the write to q.",
+   "B2 writes p and B3 writes q, so p + q does not reach B4 on either path.",
+   "q * r passes through B2. B3 kills it and computes it again, so it reaches B4 on both paths.",
+   "In B3, `e = q * r` comes after the write to q."
+  ],
+  "concept": "On every path, and no operand written since.",
+  "common_wrong": [
+   {
+    "answer": "D",
+    "why": "B1 has computed q * r, but B3 writes q just before it."
+   }
+  ],
+  "blocks": [
+   "fig-follow",
+   "ex-red-again"
+  ],
+  "source": "nexora"
+ },
+ {
+  "id": "nx-cd-12-02-q02",
+  "type": "NAT",
+  "marks": 2,
+  "text": "How many lines compute an expression that is **available** just before them?\n\nB1: `s = x + y; t = x * y` → B2\n\nB2: `u = x + y; x = u - 1; v = x * y` → B2, B3\n\nB3: `w = x * y; z = u - 1`",
+  "answer": 2,
+  "solution": [
+   "`x + y` in B2: on the arrow back x has been written, so it is not available.",
+   "`u - 1` in B2: u was written one line before. `x * y` in B2: x was written one line before.",
+   "In B3 both `x * y` and `u - 1` arrive from B2 with no write since. So **2**."
+  ],
+  "concept": "Take the arrow back into account before you say yes.",
+  "common_wrong": [
+   {
+    "answer": 3,
+    "why": "This counts x + y in B2. It is good in the first pass only."
+   }
+  ],
+  "blocks": [
+   "ex-red-loop",
+   "trick-two-questions"
+  ],
+  "source": "nexora"
+ },
+ {
+  "id": "nx-cd-12-02-q03",
+  "type": "MSQ",
+  "marks": 2,
+  "text": "Which expressions are in `IN[B4]` for available expressions?\n\nB1: `a = i + j; e = j - k` → B2, B3\n\nB2: `b = i * 2; c = j - k` → B4\n\nB3: `k = 7; d = i * 2; f = k + 1` → B4\n\nB4: `g = i + j`",
+  "options": [
+   {
+    "l": "A",
+    "t": "`i + j`"
+   },
+   {
+    "l": "B",
+    "t": "`i * 2`"
+   },
+   {
+    "l": "C",
+    "t": "`j - k`"
+   },
+   {
+    "l": "D",
+    "t": "`k + 1`"
+   }
+  ],
+  "answer": [
+   "A",
+   "B"
+  ],
+  "solution": [
+   "`OUT[B2]` = {i+j, j−k, i*2}. `OUT[B3]` = {i+j, i*2, k+1}.",
+   "The intersection is {i+j, i*2}."
+  ],
+  "concept": "IN is the intersection of the OUTs before the block.",
+  "common_wrong": [
+   {
+    "answer": "C",
+    "why": "B3 writes k, so the old j - k is useless on that path."
+   },
+   {
+    "answer": "D",
+    "why": "k + 1 is computed only in B3."
+   }
+  ],
+  "blocks": [
+   "fig-avail",
+   "trick-smallest"
+  ],
+  "source": "nexora"
+ },
+ {
+  "id": "nx-cd-12-02-q04",
+  "type": "MCQ",
+  "marks": 2,
+  "text": "What is `IN[B2]` for available expressions?\n\nB1: `a = m * n; b = n - 2` → B2\n\nB2: `c = m * n; m = m + 1` → B2, B3\n\nB3: `d = n - 2`",
+  "options": [
+   {
+    "l": "A",
+    "t": "{m*n, n−2}"
+   },
+   {
+    "l": "B",
+    "t": "{n−2}"
+   },
+   {
+    "l": "C",
+    "t": "∅"
+   },
+   {
+    "l": "D",
+    "t": "{m*n}"
+   }
+  ],
+  "answer": "B",
+  "solution": [
+   "`OUT[B1]` = {m*n, n−2}.",
+   "B2 writes m, so m*n and m+1 do not leave it. n−2 passes.",
+   "`IN[B2]` = `OUT[B1]` ∩ `OUT[B2]` = {n−2}."
+  ],
+  "concept": "A loop block is one of its own predecessors.",
+  "common_wrong": [
+   {
+    "answer": "A",
+    "why": "This takes only the arrow from B1. The arrow back brings no m * n."
+   },
+   {
+    "answer": "C",
+    "why": "With empty start sets n − 2 would be lost. The start must be full."
+   }
+  ],
+  "blocks": [
+   "ex-sets",
+   "ex-sets-full"
+  ],
+  "source": "nexora"
+ },
+ {
+  "id": "nx-cd-12-02-q05",
+  "type": "MSQ",
+  "marks": 1,
+  "text": "Which statements about available expressions are true?",
+  "options": [
+   {
+    "l": "A",
+    "t": "If e is in `IN[B]`, it is in `OUT[P]` for every block P that leads to B."
+   },
+   {
+    "l": "B",
+    "t": "If every path to B computes e, then e is in `IN[B]`."
+   },
+   {
+    "l": "C",
+    "t": "If e is available at a place, its value is the same in every run."
+   },
+   {
+    "l": "D",
+    "t": "Starting all sets empty can miss a redundant expression, but never reports a wrong one."
+   }
+  ],
+  "answer": [
+   "A",
+   "D"
+  ],
+  "solution": [
+   "A: IN[B] is an intersection, so it lies inside every OUT before B.",
+   "B: an operand may have been written after the computation.",
+   "C: available means that the value is known to be **stored**, not that it is a constant.",
+   "D: empty start sets only make the result smaller. A smaller set misses chances and is still safe."
+  ],
+  "concept": "Every path, and untouched since.",
+  "common_wrong": [
+   {
+    "answer": "B",
+    "why": "Computed on every path is only half of the condition."
+   }
+  ],
+  "blocks": [
+   "trick-two-questions",
+   "ex-sets-full"
+  ],
+  "source": "nexora"
+ },
+ {
+  "id": "nx-cd-12-03-q01",
+  "type": "NAT",
+  "marks": 1,
+  "text": "How many definitions reach the **start of B4**?\n\nB1: d1 `a = 1`; d2 `b = 2`; d3 `c = 3` → B2, B3\n\nB2: d4 `a = b`; d5 `b = 4` → B4\n\nB3: d6 `c = a` → B4\n\nB4: d7 `e = a + c`",
+  "answer": 6,
+  "solution": [
+   "`OUT[B2]` = {d3, d4, d5}: d1 and d2 are replaced.",
+   "`OUT[B3]` = {d1, d2, d6}: d3 is replaced.",
+   "The union has **6** members."
+  ],
+  "concept": "Union over the paths; only the last write of a variable leaves a block.",
+  "common_wrong": [
+   {
+    "answer": 3,
+    "why": "This counts one definition for each variable. Different paths can bring different ones."
+   },
+   {
+    "answer": 7,
+    "why": "d7 stands in B4 itself, and there is no loop back to its start."
+   }
+  ],
+  "blocks": [
+   "fig-reach",
+   "trick-last-write"
+  ],
+  "source": "nexora"
+ },
+ {
+  "id": "nx-cd-12-03-q02",
+  "type": "MSQ",
+  "marks": 2,
+  "text": "Which definitions can supply the value of x in `print x`?\n\nB1: d1 `x = 0`; d2 `y = 1` → B2\n\nB2: d3 `y = x + y` → B3, B4\n\nB3: d4 `x = y`; d5 `x = x + 1` → B2\n\nB4: `print x`",
+  "options": [
+   {
+    "l": "A",
+    "t": "d1"
+   },
+   {
+    "l": "B",
+    "t": "d3"
+   },
+   {
+    "l": "C",
+    "t": "d4"
+   },
+   {
+    "l": "D",
+    "t": "d5"
+   }
+  ],
+  "answer": [
+   "A",
+   "D"
+  ],
+  "solution": [
+   "B4 comes only after B2, and B2 does not write x.",
+   "Into B2 come d1 from B1 and, from B3, only the last write of x: d5."
+  ],
+  "concept": "Follow the read back to the last write on each path.",
+  "common_wrong": [
+   {
+    "answer": "C",
+    "why": "d5 writes x right after d4, so d4 never leaves B3."
+   }
+  ],
+  "blocks": [
+   "trick-last-write",
+   "ex-reach-loop"
+  ],
+  "source": "nexora"
+ },
+ {
+  "id": "nx-cd-12-03-q03",
+  "type": "NAT",
+  "marks": 2,
+  "text": "Constant propagation is run on this program. How many of j, k, m, r, s are constants at the **end of B4**?\n\nB1: `k = 3; m = 6` → B2, B3\n\nB2: `m = k * 2; j = 1` → B4\n\nB3: `j = 2` → B4\n\nB4: `r = m - k; s = r + j`",
+  "answer": 3,
+  "solution": [
+   "m is 6 on both paths, k is 3, and j is 1 or 2.",
+   "r = 6 − 3 = 3 is a constant. s = r + j is not, because j is not.",
+   "So k, m and r: **3**."
+  ],
+  "concept": "Equal numbers stay at a join, different numbers become ✕.",
+  "common_wrong": [
+   {
+    "answer": 2,
+    "why": "m is written twice, but both writes give 6."
+   },
+   {
+    "answer": 4,
+    "why": "s reads j, which is not a constant."
+   }
+  ],
+  "blocks": [
+   "fig-values",
+   "trick-meet-first"
+  ],
+  "source": "nexora"
+ },
+ {
+  "id": "nx-cd-12-03-q04",
+  "type": "MSQ",
+  "marks": 2,
+  "text": "Which variables does constant propagation find constant at the **end of B3**?\n\nB1: `a = 2; b = 2; c = 0` → B2\n\nB2: `a = b; b = 4 - a; c = c + a` → B2, B3\n\nB3: `d = a + b`",
+  "options": [
+   {
+    "l": "A",
+    "t": "a"
+   },
+   {
+    "l": "B",
+    "t": "b"
+   },
+   {
+    "l": "C",
+    "t": "c"
+   },
+   {
+    "l": "D",
+    "t": "d"
+   }
+  ],
+  "answer": [
+   "A",
+   "B",
+   "D"
+  ],
+  "solution": [
+   "Round 1: a = 2, b = 4 − 2 = 2, c = 2.",
+   "Round 2: a and b meet equal numbers. c meets 0 and 2, so it becomes ✕.",
+   "d = 2 + 2 = 4."
+  ],
+  "concept": "In the first round the arrow back says ?, which gives way to a number.",
+  "common_wrong": [
+   {
+    "answer": "C",
+    "why": "c grows by 2 in every pass."
+   }
+  ],
+  "blocks": [
+   "ex-const-loop"
+  ],
+  "source": "nexora"
+ },
+ {
+  "id": "nx-cd-12-03-q05",
+  "type": "MCQ",
+  "marks": 1,
+  "text": "An analysis asks at each place: “Which variables **will be written before they are read, on every path** from here?” Which direction and which meet does it need?",
+  "options": [
+   {
+    "l": "A",
+    "t": "Forward, ∪"
+   },
+   {
+    "l": "B",
+    "t": "Forward, ∩"
+   },
+   {
+    "l": "C",
+    "t": "Backward, ∪"
+   },
+   {
+    "l": "D",
+    "t": "Backward, ∩"
+   }
+  ],
+  "answer": "D",
+  "solution": [
+   "“Will be” speaks about the future, so the sets flow backward.",
+   "“On every path” allows no exception, so the meet is ∩."
+  ],
+  "concept": "The tense gives the direction, some or every gives the meet.",
+  "common_wrong": [
+   {
+    "answer": "C",
+    "why": "Backward with ∪ answers “on some path”, as live variables does."
+   }
+  ],
+  "blocks": [
+   "trick-two-words",
+   "fig-four"
+  ],
+  "source": "nexora"
+ },
+ {
+  "id": "nx-cd-12-03-q06",
+  "type": "MSQ",
+  "marks": 2,
+  "text": "Which statements are true for this program?\n\nB1: `a = 1; t = a + b` → B2, B3\n\nB2: `b = t` → B4\n\nB3: `u = a + b` → B4\n\nB4: `v = a + b`",
+  "options": [
+   {
+    "l": "A",
+    "t": "b is live after B2."
+   },
+   {
+    "l": "B",
+    "t": "`a + b` is available before B4."
+   },
+   {
+    "l": "C",
+    "t": "The definition of t in B1 reaches the start of B4."
+   },
+   {
+    "l": "D",
+    "t": "Constant propagation finds a = 1 before B4."
+   }
+  ],
+  "answer": [
+   "A",
+   "C",
+   "D"
+  ],
+  "solution": [
+   "B4 reads b, so b is live after B2.",
+   "B2 writes b, so on that path a + b is not available.",
+   "Nobody writes t again, so its definition reaches B4.",
+   "a is written only in B1, so it is 1 everywhere after it."
+  ],
+  "concept": "The same graph, one question at a time.",
+  "common_wrong": [
+   {
+    "answer": "B",
+    "why": "B1 and B3 compute it, but the path through B2 gives b a new value."
+   }
+  ],
+  "blocks": [
+   "fig-four",
+   "ex-four"
+  ],
+  "source": "nexora"
+ }
+]

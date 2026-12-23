@@ -1,0 +1,17 @@
+{
+  "kind": "compiler",
+  "view": "lr/state",
+  "title": "A rule from far away",
+  "data": {
+    "grammars": [
+      {
+        "name": "Three choices",
+        "rules": [
+          "S → Aa | Bb | cAb",
+          "A → d",
+          "B → d"
+        ]
+      }
+    ]
+  }
+}

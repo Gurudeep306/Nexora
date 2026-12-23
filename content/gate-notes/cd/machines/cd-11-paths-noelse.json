@@ -1,0 +1,17 @@
+{
+ "kind": "compiler",
+ "view": "blocks/paths",
+ "title": "An if without an else",
+ "data": {
+  "tries": [
+   {
+    "name": "No else",
+    "lines": [
+     "if a < b goto 3",
+     "x = 1",
+     "print x"
+    ]
+   }
+  ]
+ }
+}

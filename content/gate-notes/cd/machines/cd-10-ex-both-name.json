@@ -1,0 +1,27 @@
+{
+  "kind": "compiler",
+  "view": "scope/run",
+  "title": "Name under dynamic scope",
+  "data": {
+    "focus": "passing",
+    "scoping": "dynamic",
+    "passing": "name",
+    "choose": [
+      "scoping"
+    ],
+    "compare": "scoping",
+    "fixed": true,
+    "program": [
+      "int a = 3;",
+      "void f(x) {",
+      "  int a = 20;",
+      "  print(x + 1);",
+      "  a = 40;",
+      "  print(x);",
+      "}",
+      "void main() {",
+      "  f(a * 2);",
+      "}"
+    ]
+  }
+}

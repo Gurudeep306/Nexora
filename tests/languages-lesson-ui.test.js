@@ -75,3 +75,28 @@ test('a page underlines each course word once, where it first stands outside cod
   assert.deepEqual(found, [['list', 'lis'], ['loop', 'lis']])
   assert.equal(plan.get('A list, and the loop again.').length, 0)
 })
+
+test('a known mistake is told from what the program did: printed, never ended, or stopped with an error', async () => {
+  const { slipOf } = await import('../client/src/learn/ui/pl/slips.ts')
+  const say = 'x'
+  const b = {
+    tests: [{ input: '1', output: '1' }, { input: '2', output: '2' }],
+    slips: [
+      { id: 'printed', out: ['0', '0'], say },
+      { id: 'forever', out: ['1', null], say },
+      { id: 'undeclared', langs: ['python'], out: [{ stops: 'UnboundLocalError' }, { stops: 'UnboundLocalError' }], say },
+      { id: 'deep', out: ['1', { stops: { python: 'RecursionError', js: 'call stack' } }], say },
+    ],
+  }
+  const wa = (actual) => ({ verdict: 'WA', actual })
+  const re = (stderr) => ({ verdict: 'RE', actual: '', stderr })
+  const told = (lang, ...results) => slipOf(b, lang, { verdict: '', results })?.id
+  assert.equal(told('python', wa('0\n'), wa('0\n')), 'printed')
+  assert.equal(told('python', wa('1\n'), { verdict: 'TLE', actual: '' }), 'forever')
+  const unbound = re("UnboundLocalError: cannot access local variable 'total'")
+  assert.equal(told('python', unbound, unbound), 'undeclared')
+  assert.equal(told('js', unbound, unbound), undefined, 'only in its own languages')
+  assert.equal(told('js', wa('1'), re('RangeError: Maximum call stack size exceeded')), 'deep')
+  assert.equal(told('python', wa('1'), re('ZeroDivisionError')), undefined, 'another error is not this mistake')
+  assert.equal(told('go', wa('1'), re('stack overflow')), undefined, 'no word for this language, so nothing is said')
+})

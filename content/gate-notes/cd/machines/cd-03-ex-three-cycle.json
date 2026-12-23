@@ -1,0 +1,18 @@
+{
+  "kind": "compiler",
+  "view": "repair/repair",
+  "title": "A loop of three",
+  "data": {
+    "how": "recursion",
+    "grammars": [
+      {
+        "name": "Grammar",
+        "rules": [
+          "S → A a | d",
+          "A → B b",
+          "B → S c"
+        ]
+      }
+    ]
+  }
+}

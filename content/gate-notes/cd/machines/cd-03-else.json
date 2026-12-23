@@ -1,0 +1,14 @@
+{
+  "kind": "compiler",
+  "view": "repair/else",
+  "title": "Whose else is it?",
+  "hint": "x stands for any simple statement. The conditions are left out.",
+  "data": {
+    "tries": [
+      "if if x else x",
+      "if x else x",
+      "if if x else x else x",
+      "if if if x else x"
+    ]
+  }
+}

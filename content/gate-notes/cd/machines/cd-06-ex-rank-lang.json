@@ -1,0 +1,32 @@
+{
+  "kind": "compiler",
+  "view": "lr/ladder",
+  "title": "One language, two grammars",
+  "data": {
+    "methods": [
+      "lr0",
+      "slr",
+      "lalr",
+      "lr1"
+    ],
+    "grammars": [
+      {
+        "name": "1",
+        "rules": [
+          "S → aAd | bBd | aBe | bAe",
+          "A → c",
+          "B → c"
+        ],
+        "why": "It makes the four words acd, bcd, ace and bce."
+      },
+      {
+        "name": "2",
+        "rules": [
+          "S → acd | bcd | ace | bce"
+        ],
+        "why": "It makes the same four words."
+      }
+    ],
+    "last": "The language did not change. Only the grammar did."
+  }
+}

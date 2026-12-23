@@ -1,0 +1,21 @@
+{
+ "kind": "compiler",
+ "view": "blocks/rebuild",
+ "title": "A name that is still in use",
+ "data": {
+  "tries": [
+   {
+    "name": "a is still read",
+    "lines": [
+     "t = a",
+     "a = b + c",
+     "d = t + 1"
+    ]
+   }
+  ],
+  "need": [
+   "a, d",
+   "d"
+  ]
+ }
+}

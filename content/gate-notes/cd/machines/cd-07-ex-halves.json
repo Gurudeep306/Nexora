@@ -1,0 +1,21 @@
+{
+  "kind": "compiler",
+  "view": "attributes/run",
+  "title": "Halving from the far end",
+  "rest": "last",
+  "data": {
+    "scheme": [
+      "F → B F1 { F.val = (B.val + F1.val) / 2 }",
+      "F → B { F.val = B.val / 2 }",
+      "B → 0 { B.val = 0 }",
+      "B → 1 { B.val = 1 }"
+    ],
+    "tries": [
+      "101",
+      "011"
+    ],
+    "show": [
+      "val"
+    ]
+  }
+}

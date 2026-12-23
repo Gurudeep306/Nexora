@@ -1,0 +1,27 @@
+{
+  "kind": "compiler",
+  "view": "attributes/run",
+  "title": "Every node gets a type",
+  "hint": "Under each node: its type. The names ask the symbol table: a is int, b is bool.",
+  "data": {
+    "scheme": [
+      "E → E1 + T { E.type = E1.type == int and T.type == int ? int : error }",
+      "E → T { E.type = T.type }",
+      "T → ! T1 { T.type = T1.type == bool ? bool : error }",
+      "T → num { T.type = int }",
+      "T → id { T.type = type(id.name) }"
+    ],
+    "tries": [
+      "a + 1",
+      "! b",
+      "a + b"
+    ],
+    "show": [
+      "type"
+    ],
+    "names": {
+      "a": "int",
+      "b": "bool"
+    }
+  }
+}

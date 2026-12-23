@@ -1,0 +1,21 @@
+{
+  "kind": "compiler",
+  "view": "repair/two-trees",
+  "title": "Two sides on one level",
+  "hint": "Each node is one rule, written by the tokens it adds. Its children are its variables.",
+  "data": {
+    "grammars": [
+      {
+        "name": "Grammar",
+        "rules": [
+          "E → E + T | T - E | T",
+          "T → id"
+        ]
+      }
+    ],
+    "tries": [
+      "id - id + id",
+      "id + id - id"
+    ]
+  }
+}

@@ -1,0 +1,13 @@
+{
+  "kind": "compiler",
+  "view": "ll/order",
+  "title": "One long line",
+  "data": {
+    "rules": [
+      "S → a S | b"
+    ],
+    "tries": [
+      "a a b"
+    ]
+  }
+}

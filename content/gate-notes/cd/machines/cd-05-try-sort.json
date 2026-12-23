@@ -1,0 +1,6 @@
+{
+  "kind": "compiler",
+  "view": "lr0/sort",
+  "title": "Name the conflict",
+  "data": {"rules": ["S → A b | c B", "A → a A | a", "B → D | F", "D → x", "F → x"], "at": ["a", "A", "c x", "a A"]}
+}

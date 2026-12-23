@@ -1,0 +1,21 @@
+{
+  "kind": "compiler",
+  "view": "lr/lookaheads",
+  "title": "When the rest can vanish",
+  "data": {
+    "grammars": [
+      {
+        "name": "An optional b",
+        "rules": [
+          "S → AB",
+          "A → a",
+          "B → b | ε"
+        ]
+      }
+    ],
+    "after": [
+      "",
+      "A"
+    ]
+  }
+}

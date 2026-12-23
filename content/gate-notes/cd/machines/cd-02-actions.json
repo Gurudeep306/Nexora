@@ -1,0 +1,27 @@
+{
+  "kind": "compiler",
+  "view": "lexer/longest",
+  "title": "Which rule fires?",
+  "data": {
+    "rules": [
+      {
+        "name": "num",
+        "pattern": "digit+"
+      },
+      {
+        "name": "abc",
+        "pattern": "letter+"
+      },
+      {
+        "name": "ws",
+        "pattern": "blank+",
+        "skip": true
+      }
+    ],
+    "tries": [
+      "12ab3 45",
+      "a1 2b",
+      "7x7"
+    ]
+  }
+}

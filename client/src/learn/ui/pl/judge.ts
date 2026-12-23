@@ -1,19 +1,13 @@
 import { api, ApiError } from '@/lib/api'
 import { plInfo, type PlLang } from '../../content/languages/langs'
-import type { Block, Slip } from '../../types'
+import { tidy, type Judged, type JudgeReply } from './slips'
+
+export { slipOf, tidy, type Judged, type JudgeReply, type Make } from './slips'
 
 /*
   A task's program on the site's judge, and the draft kept on this device. For
   a lesson's Make and for the checkpoints (content/languages/checkpoints).
 */
-
-export type Make = Extract<Block, { t: 'make' }>
-export type Judged = Pick<Make, 'tests' | 'exact' | 'slips'>
-export interface JudgeReply {
-  verdict: string
-  compileError?: string | null
-  results: { input: string; expected: string; actual: string; stderr?: string; verdict: string; passed: boolean }[]
-}
 
 export const draftKey = (topic: string, id: string, lang: PlLang) => `nexora:pl:draft:${topic}/${id}/${lang}`
 export function readDraft(key: string): string | null {
@@ -30,30 +24,6 @@ export function writeDraft(key: string, code: string | null) {
   } catch {
     /* the draft lasts for this visit */
   }
-}
-
-export const tidy = (s: string, exact?: boolean) =>
-  exact
-    ? s.replace(/\n+$/, '')
-    : s
-        .split('\n')
-        .map((l) => l.trimEnd())
-        .join('\n')
-        .trim()
-
-/** The known mistake that prints exactly what this program printed, on every test. */
-export function slipOf(b: Judged, lang: PlLang, reply: JudgeReply): Slip | undefined {
-  return b.slips?.find(
-    (s) =>
-      (!s.langs || s.langs.includes(lang)) &&
-      b.tests.every((_, i) => {
-        const r = reply.results[i]
-        const out = s.out[i]
-        if (!r) return false
-        const ended = r.verdict === 'AC' || r.verdict === 'WA'
-        return out === null ? r.verdict === 'TLE' : ended && tidy(r.actual, b.exact) === tidy(out, b.exact)
-      }),
-  )
 }
 
 export interface Verdict {

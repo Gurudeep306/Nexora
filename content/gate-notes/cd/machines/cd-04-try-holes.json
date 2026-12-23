@@ -1,0 +1,45 @@
+{
+  "kind": "compiler",
+  "view": "ll/holes",
+  "title": "Fill the holes",
+  "data": {
+    "rules": [
+      "S → a S | (1)",
+      "B → b B | (2)"
+    ],
+    "sets": [
+      [
+        "FIRST(S)",
+        "a b c"
+      ],
+      [
+        "FIRST(B)",
+        "b ε"
+      ],
+      [
+        "FOLLOW(B)",
+        "c"
+      ]
+    ],
+    "ask": "FIRST(S) = {a, b, c}, FIRST(B) = {b, ε}, FOLLOW(B) = {c}. The rules are S → a S | (1) and B → b B | (2). Fill the holes.",
+    "clue": "Which set has ε, and which rule can bring both b and c into FIRST(S)?",
+    "holes": [
+      {
+        "options": [
+          "c B",
+          "B c",
+          "B"
+        ],
+        "right": 1
+      },
+      {
+        "options": [
+          "ε",
+          "c",
+          "c B"
+        ],
+        "right": 0
+      }
+    ]
+  }
+}

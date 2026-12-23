@@ -1,0 +1,26 @@
+{
+  "kind": "compiler",
+  "view": "lexer/order",
+  "title": "The keyword rule comes too late",
+  "data": {
+    "rules": [
+      {
+        "name": "id",
+        "pattern": "letter+"
+      },
+      {
+        "name": "do",
+        "pattern": "do"
+      },
+      {
+        "name": "num",
+        "pattern": "digit+"
+      }
+    ],
+    "tries": [
+      "do",
+      "do5",
+      "dog"
+    ]
+  }
+}
