@@ -120,10 +120,10 @@ change(nums)`,
     readonly: {
       code: prog`
 def total(xs):
-    sum = 0
+    result = 0
     for x in xs:
-        sum += x
-    return sum`,
+        result += x
+    return result`,
       rows: {
         promise: { none: true, instead: 'Pass a tuple, or trust the function.' },
         fixed: { code: 'nums = (1, 2)', look: 'tuple', note: 'A tuple never changes.' },
