@@ -819,7 +819,10 @@ the model farm.
   unless it ran; `node --experimental-strip-types scripts/languages/compare/verify.mjs`
   runs them all and writes the fixture its test reads.
   A language's cheat sheet (`?view=sheet`) is made from the lessons' syntax cards; never write one by hand.
-  Checkpoints and the Keep it card show on the home when their files exist (`languages/parts.ts`).
+  Checkpoints show on the home when their files exist (`languages/parts.ts`). **Keep it** (`src/learn/keep.js`, card
+  `languages/keep/`) brings back up to five missed things a day; **Lesson health** (Admin, `src/learn/health.js`) shows
+  staff where students go wrong, as counts, never names, and only from ten students on. Both read `learn_answers`: a
+  block that asks something reports it with `useAnswered()` (`learn/ui/pl/packs.tsx`).
 - **Jobs (phase 1 being built, pull request 660):** `/jobs` (one centred
   column, filter pills with counts, rows with highlights), each opening on
   its own page (the description in reading order, Apply in a side panel),
