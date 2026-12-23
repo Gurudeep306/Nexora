@@ -1,0 +1,138 @@
+import type { Question } from '../../../questions/types'
+
+const T = 'advanced-ds'
+const P = 'chapter-test'
+
+/** The chapter test: questions from every lesson. */
+export const questions4: Question[] = [
+  {
+    id: 'ads-q-t-pick-lca', topic: T, page: P, kind: 'mcq', difficulty: 'easy',
+    title: 'Many ancestor questions',
+    prompt: 'A fixed tree of 2·10⁵ nodes and 2·10⁵ questions: "the k-th ancestor of v" and "the distance between u and v". What do you build?',
+    options: ['A binary lifting table', 'Mo’s algorithm', 'A treap', 'Square-root blocks'],
+    answer: 0,
+    explain: 'Binary lifting answers both in O(log n) after O(n log n) work, and distance comes from the LCA. Mo and blocks work on arrays; a treap is an ordered set.',
+  },
+  {
+    id: 'ads-q-t-pick-offline', topic: T, page: P, kind: 'mcq', difficulty: 'medium',
+    title: 'Distinct values, all queries known',
+    prompt: 'An array that never changes and 10⁵ queries "how many different values in a[l..r]", all given at the start. Which is the simplest fast method?',
+    options: ['Mo’s algorithm with a count per value', 'Square-root blocks with a set per block', 'A treap', 'Binary lifting'],
+    answer: 0,
+    explain: 'Distinct counts do not merge from blocks or halves, but they do update in O(1) when one cell enters or leaves a window. With all queries known, Mo needs O((n + q)·√n) moves. Blocks with sets would need costly set unions.',
+  },
+  {
+    id: 'ads-q-t-pick-kth', topic: T, page: P, kind: 'mcq', difficulty: 'medium',
+    title: 'K-th smallest, answered at once',
+    prompt: '"The k-th smallest value in a[l..r]", where each query must be answered before the next arrives. Which structure?',
+    options: ['A persistent segment tree over values', 'Mo’s algorithm', 'Binary lifting', 'Heavy-light decomposition'],
+    answer: 0,
+    explain: 'Version r + 1 minus version l counts the values of a[l..r], and a walk down both finds the k-th in O(log n), online. Mo would need all queries first.',
+  },
+  {
+    id: 'ads-q-t-pick-path', topic: T, page: P, kind: 'mcq', difficulty: 'medium',
+    title: 'Path sums with changes',
+    prompt: 'A tree where node values change one at a time, and queries ask for the sum on the path u–v. Which method?',
+    options: ['Heavy-light decomposition with a segment tree', 'A binary lifting table of sums', 'Mo’s algorithm', 'Centroid decomposition with a count array'],
+    answer: 0,
+    explain: 'Heavy-light turns a path into O(log n) array ranges, and the segment tree handles both changes and sums: O(log² n). A lifting table of sums would need O(n) entries rebuilt after one change.',
+  },
+  {
+    id: 'ads-q-t-pick-seq', topic: T, page: P, kind: 'mcq', difficulty: 'medium',
+    title: 'Reversing pieces',
+    prompt: 'A sequence of 2·10⁵ numbers and 2·10⁵ operations "reverse a[l..r]", then print the final sequence. Which structure?',
+    options: ['An implicit treap with a lazy reverse flag', 'A persistent segment tree', 'Square-root blocks of sums', 'A binary lifting table'],
+    answer: 0,
+    explain: 'Split out the middle piece, flip its flag, merge back: O(log n) expected each. Reversing a plain array costs O(n) per operation.',
+  },
+  {
+    id: 'ads-q-t-lift', topic: T, page: P, kind: 'numeric', difficulty: 'easy',
+    title: 'Jumps for 100',
+    prompt: 'How many table jumps does kth(v, 100) make?',
+    answer: 3,
+    explain: '100 = 1100100₂ = 64 + 32 + 4: three 1-bits, so three jumps.',
+  },
+  {
+    id: 'ads-q-t-sqrt', topic: T, page: P, kind: 'numeric', difficulty: 'medium',
+    title: 'Counting the reads',
+    prompt: 'n = 12 and blocks of B = 4 (cells 0–3, 4–7, 8–11). How many items (single cells plus block sums) does sum(2, 9) read?',
+    answer: 5,
+    explain: 'Loose cells 2 and 3, then block 1 (cells 4–7) as one stored sum, then loose cells 8 and 9: 2 + 1 + 2 = 5.',
+  },
+  {
+    id: 'ads-q-t-mo-order', topic: T, page: P, kind: 'order', difficulty: 'hard',
+    title: 'Mo’s order',
+    prompt: 'B = 3. Even blocks sort r upwards, odd blocks downwards. Put the queries in Mo’s order.',
+    items: ['[1, 2]', '[0, 5]', '[4, 8]', '[3, 4]'],
+    explain: '[1, 2] and [0, 5] have l in block 0, sorted by r upwards. [4, 8] and [3, 4] have l in block 1, which is odd, so r goes downwards: 8 before 4.',
+  },
+  {
+    id: 'ads-q-t-persist', topic: T, page: P, kind: 'numeric', difficulty: 'medium',
+    title: 'Total nodes',
+    prompt: 'A segment tree over 8 cells has 15 nodes. After 5 persistent point updates, how many nodes exist in total?',
+    answer: 35,
+    explain: 'A root-to-leaf path over 8 cells has 4 nodes (8, 4, 2, 1 cells), so each update adds 4: 15 + 5 × 4 = 35. Full copies would need 6 × 15 = 90.',
+  },
+  {
+    id: 'ads-q-t-treap-shape', topic: T, page: P, kind: 'array', difficulty: 'hard',
+    title: 'Draw the treap',
+    prompt: 'Keys with priorities: 1 (5), 2 (9), 3 (1), 4 (7), 5 (3). Write the keys of the treap in pre-order (root, then left subtree, then right subtree).',
+    answer: [2, 1, 4, 3, 5],
+    explain: '2 has the highest priority, so it is the root, with 1 on its left. Among 3, 4, 5 the highest priority is 4, so 4 roots the right side, with 3 on its left and 5 on its right.',
+  },
+  {
+    id: 'ads-q-t-hld-chains', topic: T, page: P, kind: 'numeric', difficulty: 'easy',
+    title: 'Chains of a line',
+    prompt: 'A tree is a single line of 50 nodes, rooted at one end. How many chains does heavy-light decomposition make?',
+    answer: 1,
+    explain: 'Each node has one child, which is its heavy child, so the heavy edges run the whole length: one chain, and any path is one range.',
+  },
+  {
+    id: 'ads-q-t-centroid', topic: T, page: P, kind: 'numeric', difficulty: 'medium',
+    title: 'A star',
+    prompt: 'A star: one centre joined to 10 leaves. How many levels does its centroid tree have?',
+    answer: 2,
+    explain: 'The centre is the centroid (every piece left is a single leaf). Each leaf is then its own centroid one level down: 2 levels.',
+  },
+  {
+    id: 'ads-q-t-costs', topic: T, page: P, kind: 'match', difficulty: 'medium',
+    title: 'Match the cost',
+    prompt: 'Match each operation with its cost.',
+    left: ['LCA with binary lifting', 'Range query with square-root blocks', 'Path query with heavy-light', 'All queries with Mo’s algorithm'],
+    right: ['O(log n)', 'O(√n)', 'O(log² n)', 'O((n + q)·√n)'],
+    explain: 'Lifting makes O(log n) jumps; blocks read O(√n) items; heavy-light does O(log n) range queries of O(log n) each; Mo moves its window O((n + q)·√n) times in total.',
+  },
+  {
+    id: 'ads-q-t-bug-lift', topic: T, page: P, kind: 'mcq', difficulty: 'hard',
+    title: 'Find the bug',
+    prompt: 'After levelling the depths, an LCA loop tries b = 0, 1, 2, … upwards, jumping whenever up[b][u] ≠ up[b][v]. What goes wrong?',
+    options: [
+      'Small jumps first can leave a gap that no remaining jump fits, so it can stop too low',
+      'Nothing: the order of the jumps never matters',
+      'It runs in O(n) instead of O(log n)',
+      'It can jump above the root',
+    ],
+    answer: 0,
+    explain: 'For the k-th ancestor any order works, because k is fixed. Here the distance is unknown and found greedily: biggest first is reading it in binary. Upwards, a jump of 1 then 2 cannot make a distance of 4, for example, and the loop ends below the right place.',
+  },
+  {
+    id: 'ads-q-t-bug-mo', topic: T, page: P, kind: 'mcq', difficulty: 'medium',
+    title: 'Counts below zero',
+    prompt: 'A Mo solution sometimes makes a count negative and prints wrong answers. The loops shrink R and L before growing them. What is the fix?',
+    options: [
+      'Grow the window (R up, L down) before shrinking it',
+      'Use B = n instead of √n',
+      'Sort queries by r only',
+      'Reset the counts before each query',
+    ],
+    answer: 0,
+    explain: 'Shrinking first can push L past R for a moment, removing cells that were never added. Growing first keeps the window valid. Resetting counts would be correct but O(n) per query.',
+  },
+  {
+    id: 'ads-q-t-term', topic: T, page: P, kind: 'text', difficulty: 'easy',
+    title: 'Name it',
+    prompt: 'A node whose removal leaves pieces of at most n / 2 nodes each is called a ____ of the tree.',
+    accept: ['centroid', 'a centroid'],
+    explain: 'A centroid. Every tree has one, and splitting there recursively gives a centroid tree of depth O(log n).',
+  },
+]

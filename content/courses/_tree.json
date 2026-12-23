@@ -591,7 +591,8 @@
       {
        "id": "start",
        "title": "Start here",
-       "href": "/courses/dsa/start"
+       "href": "/courses/dsa/start",
+       "pages": 11
       }
      ],
      "at": [
@@ -608,7 +609,7 @@
        "id": "complexity",
        "title": "Complexity & Big-O",
        "href": "/courses/dsa/complexity",
-       "pages": 23
+       "pages": 11
       },
       {
        "id": "arrays",
@@ -651,7 +652,8 @@
       {
        "id": "hashing",
        "title": "Hashing",
-       "href": "/courses/dsa/hashing"
+       "href": "/courses/dsa/hashing",
+       "pages": 11
       },
       {
        "id": "prefix-sums",
@@ -703,7 +705,7 @@
        "id": "linked-lists",
        "title": "Linked lists",
        "href": "/courses/dsa/linked-lists",
-       "pages": 13
+       "pages": 14
       },
       {
        "id": "stacks",
@@ -734,7 +736,8 @@
       {
        "id": "binary-trees",
        "title": "Binary trees",
-       "href": "/courses/dsa/binary-trees"
+       "href": "/courses/dsa/binary-trees",
+       "pages": 14
       },
       {
        "id": "bst",
@@ -770,27 +773,32 @@
       {
        "id": "graph-basics",
        "title": "Graphs, BFS & DFS",
-       "href": "/courses/dsa/graph-basics"
+       "href": "/courses/dsa/graph-basics",
+       "pages": 11
       },
       {
        "id": "topo",
        "title": "Topological sort",
-       "href": "/courses/dsa/topo"
+       "href": "/courses/dsa/topo",
+       "pages": 7
       },
       {
        "id": "shortest-paths",
        "title": "Shortest paths",
-       "href": "/courses/dsa/shortest-paths"
+       "href": "/courses/dsa/shortest-paths",
+       "pages": 9
       },
       {
        "id": "mst-dsu",
        "title": "MST & union-find",
-       "href": "/courses/dsa/mst-dsu"
+       "href": "/courses/dsa/mst-dsu",
+       "pages": 8
       },
       {
        "id": "advanced-graphs",
        "title": "Advanced graphs",
-       "href": "/courses/dsa/advanced-graphs"
+       "href": "/courses/dsa/advanced-graphs",
+       "pages": 9
       }
      ],
      "at": [
@@ -806,27 +814,32 @@
       {
        "id": "greedy",
        "title": "Greedy algorithms",
-       "href": "/courses/dsa/greedy"
+       "href": "/courses/dsa/greedy",
+       "pages": 9
       },
       {
        "id": "backtracking",
        "title": "Backtracking",
-       "href": "/courses/dsa/backtracking"
+       "href": "/courses/dsa/backtracking",
+       "pages": 10
       },
       {
        "id": "dp-1",
        "title": "Dynamic programming I",
-       "href": "/courses/dsa/dp-1"
+       "href": "/courses/dsa/dp-1",
+       "pages": 10
       },
       {
        "id": "dp-2",
        "title": "Dynamic programming II",
-       "href": "/courses/dsa/dp-2"
+       "href": "/courses/dsa/dp-2",
+       "pages": 9
       },
       {
        "id": "dp-3",
        "title": "Dynamic programming III",
-       "href": "/courses/dsa/dp-3"
+       "href": "/courses/dsa/dp-3",
+       "pages": 11
       }
      ],
      "at": [
@@ -842,17 +855,20 @@
       {
        "id": "string-algorithms",
        "title": "String algorithms",
-       "href": "/courses/dsa/string-algorithms"
+       "href": "/courses/dsa/string-algorithms",
+       "pages": 9
       },
       {
        "id": "advanced-ds",
        "title": "Advanced data structures",
-       "href": "/courses/dsa/advanced-ds"
+       "href": "/courses/dsa/advanced-ds",
+       "pages": 9
       },
       {
        "id": "geometry",
        "title": "Geometry",
-       "href": "/courses/dsa/geometry"
+       "href": "/courses/dsa/geometry",
+       "pages": 8
       }
      ],
      "at": [
