@@ -1,0 +1,22 @@
+{
+  "kind": "compiler",
+  "view": "attributes/run",
+  "title": "Base 3",
+  "rest": "last",
+  "data": {
+    "scheme": [
+      "N → N1 D { N.val = 3 * N1.val + D.val }",
+      "N → D { N.val = D.val }",
+      "D → 0 { D.val = 0 }",
+      "D → 1 { D.val = 1 }",
+      "D → 2 { D.val = 2 }"
+    ],
+    "tries": [
+      "120",
+      "21"
+    ],
+    "show": [
+      "val"
+    ]
+  }
+}

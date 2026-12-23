@@ -1,0 +1,6 @@
+{
+  "kind": "compiler",
+  "view": "lr0/table",
+  "title": "Reduce first, notice later",
+  "data": {"rules": ["L → L , n | n"], "tries": ["n n", "n , ,"]}
+}

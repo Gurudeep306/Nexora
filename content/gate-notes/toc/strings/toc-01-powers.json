@@ -1,0 +1,10 @@
+{
+  "title": "Powers that settle",
+  "hint": "A dot at n means the string of n zeros is in the set.",
+  "kind": "powers",
+  "lengths": {
+    "first": 1,
+    "every": 3,
+    "eps": true
+  }
+}

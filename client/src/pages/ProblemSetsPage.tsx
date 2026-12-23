@@ -1,4 +1,5 @@
-import { lazy, Suspense, useState } from 'react'
+import { Suspense, useState } from 'react'
+import { pageLazy } from '@/lib/pageLazy'
 import { useInk } from '@/lib/ink'
 import { IndexTemplate as InkIndexTemplate } from '@/components/page/templates'
 import { Link, useSearchParams } from 'react-router-dom'
@@ -180,7 +181,7 @@ function SetCardView({ s }: { s: SetCard }) {
   )
 }
 
-const ProblemSetsInk = lazy(() => import('./problems/ProblemSetsInk'))
+const ProblemSetsInk = pageLazy(() => import('./problems/ProblemSetsInk'), { withParent: true })
 
 /** Problem sets: Nexora Ink (04 §2.2) or today's look, by the site switch. */
 export default function ProblemSetsPage() {

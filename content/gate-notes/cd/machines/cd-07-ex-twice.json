@@ -1,0 +1,25 @@
+{
+  "kind": "compiler",
+  "view": "attributes/names",
+  "title": "One name, two lines",
+  "data": {
+    "programs": [
+      {
+        "name": "twice",
+        "lines": [
+          "int a",
+          "int b",
+          "bool a"
+        ]
+      },
+      {
+        "name": "once",
+        "lines": [
+          "int a",
+          "int b",
+          "bool c"
+        ]
+      }
+    ]
+  }
+}

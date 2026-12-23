@@ -1,0 +1,19 @@
+{
+  "kind": "compiler",
+  "view": "lr/trace",
+  "title": "LL(1), yet not LALR(1)",
+  "data": {
+    "grammars": [
+      {
+        "name": "Two kinds of bracket",
+        "rules": [
+          "S → (X | E] | F)",
+          "X → E) | F]",
+          "E → A",
+          "F → A",
+          "A → ε"
+        ]
+      }
+    ]
+  }
+}

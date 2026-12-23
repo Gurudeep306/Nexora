@@ -1,0 +1,14 @@
+{
+  "kind": "grammar",
+  "view": "derive",
+  "title": "Left or right makes no difference",
+  "hint": "Only the length matters.",
+  "rules": [
+    "S → aSa | ε"
+  ],
+  "tries": [
+    "aaaa",
+    "aa",
+    "aaa"
+  ]
+}

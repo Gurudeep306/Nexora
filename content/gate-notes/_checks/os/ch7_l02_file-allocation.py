@@ -93,10 +93,10 @@ p = F.pyq2012_cs41()
 assert key("cse-2012-cs-41") == "B" and p["blocks"] == 280 and p["bytes"] == 35840  # 35 KB
 p = F.pyq2014_2_cs20()
 ans14 = key("cse-2014-2-cs-20")
-assert ans14 == "99.6:99.61" and p["in_1e6"] == 99.6
+assert ans14 == "99.55 to 99.65" and p["in_1e6"] == 99.6
 assert key("cse-2017-2-cs-8") == "D"                       # linked + indexed: no external fragmentation
 p = F.pyq2019_cs42()
-assert key("cse-2019-cs-42") == "4.0" and p["blocks"] == 1049612 and round(p["gb"], 1) == 4.0
+assert key("cse-2019-cs-42") == "3.7 to 3.8 or 4.0 to 4.1" and p["blocks"] == 1049612 and round(p["gb"], 1) == 4.0
 p = F.pyq2022_cs53()
 assert key("cse-2022-cs-53") == "153 to 153" and (p["n_A"], p["n_B"], p["sum"]) == (101, 52, 153)
 p = F.pyq2025_1_cs41()

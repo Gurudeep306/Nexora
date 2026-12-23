@@ -1,0 +1,26 @@
+{
+  "kind": "compiler",
+  "view": "repair/both",
+  "title": "Between, or after each",
+  "data": {
+    "left": {
+      "name": "Between",
+      "rules": [
+        "B → { L }",
+        "L → L ; s | s"
+      ]
+    },
+    "right": {
+      "name": "After each",
+      "rules": [
+        "B → { L }",
+        "L → L s ; | s ;"
+      ]
+    },
+    "tries": [
+      "{ s ; s }",
+      "{ s ; s ; }",
+      "{ s }"
+    ]
+  }
+}

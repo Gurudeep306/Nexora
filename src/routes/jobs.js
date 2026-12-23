@@ -94,6 +94,7 @@ function createJobsRouter({ runCompany = (...a) => require('../jobs/run').runCom
   const router = express.Router();
   const ready = (req, res, next) => ensureJobsSchema().then(() => next(), next);
   const readLimit = limiter(240, 60e3, (req) => getSessionUser(req)?.username || req.ip);
+  const suggestLimit = limiter(300, 60e3, (req) => getSessionUser(req)?.username || req.ip);
   const logoLimit = limiter(600, 60e3, (req) => req.ip);
   const writeLimit = limiter(60, 60e3, (req) => req.sessionUser?.username || getSessionUser(req)?.username || req.ip);
   const staff = (req, res, next) => (getSessionUser(req)?.username && can(req, 'jobs.manage') ? next() : res.status(404).json({ error: 'Not found' }));
@@ -111,6 +112,15 @@ function createJobsRouter({ runCompany = (...a) => require('../jobs/run').runCom
       const out = await feed.search(req.query, { limit: req.query.limit, offset: req.query.offset, withFacets: req.query.facets !== '0' });
       // Kept by the browser but always checked: an unchanged list comes back as an empty 304.
       res.set('Cache-Control', 'private, no-cache');
+      res.json(out);
+    } catch (e) { next(e); }
+  });
+
+  // While someone types: roles, skills, companies, cities and (for the site search) openings.
+  router.get('/api/jobs/suggest', suggestLimit, async (req, res, next) => {
+    try {
+      const out = await require('../jobs/suggest').suggest(req.query.q, { openings: Number(req.query.openings) || 0 });
+      res.set('Cache-Control', 'private, max-age=60');
       res.json(out);
     } catch (e) { next(e); }
   });
@@ -400,9 +410,9 @@ function createJobsRouter({ runCompany = (...a) => require('../jobs/run').runCom
     }
   };
   const small = express.json({ limit: '8kb' });
-  router.get('/api/jobs/me', auth, readLimit, mine(async (me) => ({ searches: await M().searches(me), skills: await M().skillsOf(me) })));
+  router.get('/api/jobs/me', auth, readLimit, mine(async (me) => ({ searches: await M().searches(me), skills: await M().skillsOf(me), weekly: await M().weeklyOf(me) })));
   router.get('/api/jobs/me/skill-list', auth, readLimit, mine(async () => M().skillList()));
-  router.put('/api/jobs/me/skills', auth, writeLimit, small, mine(async (me, req) => ({ skills: await M().setSkills(me, req.body?.skills) })));
+  router.put('/api/jobs/me/skills', auth, writeLimit, small, mine(async (me, req) => ({ skills: await M().setSkills(me, req.body?.skills, req.body?.weekly), weekly: await M().weeklyOf(me) })));
   router.post('/api/jobs/me/searches', auth, writeLimit, small, mine(async (me, req) => ({ search: await M().addSearch(me, req.body) })));
   router.patch('/api/jobs/me/searches/:id', auth, writeLimit, small, mine((me, req) => M().changeSearch(me, Number(req.params.id) || 0, req.body)));
   router.delete('/api/jobs/me/searches/:id', auth, writeLimit, mine((me, req) => M().removeSearch(me, Number(req.params.id) || 0)));

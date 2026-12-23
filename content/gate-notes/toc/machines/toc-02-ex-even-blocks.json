@@ -1,0 +1,119 @@
+{
+ "title": "Every block of a’s is even",
+ "hint": "A block is judged when it ends.",
+ "tabs": [
+  "build",
+  "run"
+ ],
+ "tries": [
+  "aabaa",
+  "aba",
+  "aaa"
+ ],
+ "machine": {
+  "alphabet": [
+   "a",
+   "b"
+  ],
+  "start": "E",
+  "accept": [
+   "E"
+  ],
+  "states": [
+   {
+    "id": "E",
+    "label": "even",
+    "at": [
+     0,
+     0
+    ],
+    "means": "every block so far is even"
+   },
+   {
+    "id": "O",
+    "label": "odd",
+    "at": [
+     1.5,
+     0
+    ],
+    "means": "the open block is odd"
+   },
+   {
+    "id": "x",
+    "label": "✕",
+    "at": [
+     3,
+     0
+    ],
+    "means": "an odd block was closed",
+    "dead": true
+   }
+  ],
+  "delta": {
+   "E": {
+    "a": "O",
+    "b": "E"
+   },
+   "O": {
+    "a": "E",
+    "b": "x"
+   },
+   "x": {
+    "a": "x",
+    "b": "x"
+   }
+  }
+ },
+ "steps": [
+  {
+   "title": "Inside a block",
+   "text": "Only odd or even matters. No a’s yet counts as even.",
+   "states": [
+    "E",
+    "O"
+   ],
+   "arcs": [
+    [
+     "E",
+     "a"
+    ],
+    [
+     "O",
+     "a"
+    ]
+   ]
+  },
+  {
+   "title": "b closes the block",
+   "text": "After an even block, all is well. After an odd one, nothing can repair it.",
+   "states": [
+    "x"
+   ],
+   "arcs": [
+    [
+     "E",
+     "b"
+    ],
+    [
+     "O",
+     "b"
+    ],
+    [
+     "x",
+     "a"
+    ],
+    [
+     "x",
+     "b"
+    ]
+   ]
+  },
+  {
+   "title": "The end closes it too",
+   "text": "So odd must reject: a string may not stop there. Total: 3 states, one accepting.",
+   "accept": [
+    "E"
+   ]
+  }
+ ]
+}

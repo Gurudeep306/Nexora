@@ -106,6 +106,7 @@
           "reason": "Correct: call by value means the changes never reach x and y."
         }
       ],
+      "shortcut": "The function receives two ints, so it can only swap copies. `&x` is an address and does not fit an `int` parameter. The reason is call by value, D.\n\n- **Works when:** the parameters are plain types, not pointers.\n- **Fails when:** the function takes `int *`. Then `swap(&x, &y)` is right.",
       "pitfalls": [
         "Thinking `&x` alone makes it call-by-reference — the callee must also dereference pointers."
       ],
@@ -406,12 +407,20 @@
       ],
       "steps": [
         {
-          "title": "BFS from the root",
-          "body": "Enqueue the root. Repeatedly dequeue a node, visit it, and enqueue its children left to right. All depth-$d$ nodes are dequeued before any depth-$(d+1)$ node."
+          "title": "What level order means",
+          "body": "First the root, then all its children from left to right, then all nodes of the next level."
         },
         {
-          "title": "Compare with DFS-type traversals",
-          "body": "Preorder, inorder and DFS go deep along one branch before returning, so they mix levels: for root A with children B, C and grandchild D under B, preorder is A B D C, while level order is A B C D."
+          "title": "Breadth first search",
+          "body": "It uses a queue. Nodes that were found first are visited first, so it finishes one level before the next begins. This is level order."
+        },
+        {
+          "title": "The others",
+          "body": "They go deep into one branch first. For A with the children B, C, and D below B: preorder gives A B D C, level order gives A B C D."
+        },
+        {
+          "title": "Answer",
+          "body": "Option (D)."
         }
       ],
       "answer": {
@@ -455,12 +464,20 @@
       "given": "| Key | 4322 | 1334 | 1471 | 9679 | 1989 | 6171 | 6173 | 4199 |\n|---|---|---|---|---|---|---|---|---|\n| mod 10 | 2 | 4 | 1 | 9 | 9 | 1 | 3 | 9 |",
       "steps": [
         {
-          "title": "Hash values",
-          "body": "Last digits: 4322→2, 1334→4, 1471→1, 9679→9, 1989→9, 6171→1, 6173→3, 4199→9."
+          "title": "What the hash is",
+          "body": "$x \\bmod 10$ is the last digit."
         },
         {
-          "title": "Check each statement",
-          "body": "1. 9679, 1989, 4199 → 9, 9, 9: **true**.\n2. 1471, 6171 → 1, 1: **true**.\n3. Values {1, 2, 3, 4, 9} differ: false.\n4. There are collisions: false.\n\nSo 1 and 2 only."
+          "title": "Hash every key",
+          "body": "$4322 \\to 2$, $1334 \\to 4$, $1471 \\to 1$, $9679 \\to 9$, $1989 \\to 9$, $6171 \\to 1$, $6173 \\to 3$, $4199 \\to 9$."
+        },
+        {
+          "title": "Check the statements",
+          "body": "1: all three go to $9$, true. 2: both go to $1$, true. 3: the values are not all the same, false. 4: there are collisions, false."
+        },
+        {
+          "title": "Answer",
+          "body": "1 and 2 only: option (C)."
         }
       ],
       "answer": {
@@ -502,12 +519,16 @@
       ],
       "steps": [
         {
-          "title": "The two conditions",
-          "body": "A grammar is an operator grammar if no production has (a) an $\\varepsilon$ right-hand side, or (b) two **adjacent non-terminals** on the right-hand side."
+          "title": "The two rules",
+          "body": "In an operator grammar no right side is empty, and no two variables stand directly next to each other."
         },
         {
-          "title": "Check each rule",
-          "body": "(i) $P\\to QR$: Q and R adjacent → **violates**.\n(ii) $P\\to QsR$: terminal s separates them → fine.\n(iii) $P\\to\\varepsilon$: ε-production → **violates**.\n(iv) $P\\to QtRr$: Q, t, R, r — no two non-terminals adjacent → fine."
+          "title": "Check",
+          "body": "- (i) $QR$: two variables together, not allowed\n- (ii) $QsR$: $s$ stands between them, fine\n- (iii) $\\varepsilon$: empty, not allowed\n- (iv) $QtRr$: fine"
+        },
+        {
+          "title": "Answer",
+          "body": "(i) and (iii): option (B)."
         }
       ],
       "answer": {
@@ -539,10 +560,11 @@
           "reason": "(iv) is valid; Q t R r has no adjacent non-terminals."
         }
       ],
+      "verification": "Rule (ii) is the canonical E → E + E shape, which is the model operator-grammar production.",
+      "shortcut": "Read only the right sides. Two capitals side by side: (i). Empty: (iii). In (ii) and (iv) a small letter stands between the capitals. So (B).\n\n- **Works when:** the question says “operator grammar”.\n- **Fails when:** it says “operator precedence grammar”. `E → E + E | n` passes this test, but `+` before `+` gets two relations.",
       "pitfalls": [
         "Forgetting the ε rule, or treating a trailing terminal (r in iv) as a problem."
-      ],
-      "verification": "Rule (ii) is the canonical E → E + E shape, which is the model operator-grammar production."
+      ]
     },
     "cse-2004-cs-9": {
       "approach": "Each module is compiled separately, so a call into another file leaves an unresolved external symbol in the object file; the linker resolves it when combining the object files.",
@@ -553,12 +575,16 @@
       ],
       "steps": [
         {
-          "title": "Compile-time",
-          "body": "Compiling $M_1$ alone, the compiler only knows the function's declaration. It emits a call with an **unresolved external reference** in $M_1$'s symbol/relocation table."
+          "title": "While compiling M1",
+          "body": "The compiler sees only M1. It does not know where the function is, and leaves a mark: \"still open\"."
         },
         {
-          "title": "Link-time",
-          "body": "The linker combines the object files of $M_1$ and $M_2$, finds the definition exported by $M_2$, and patches the reference. Hence **link-time**. (Load-time fixes only relocation of addresses; dynamic linking is not implied here.)"
+          "title": "While linking",
+          "body": "The linker has both files. It finds the function in M2 and puts in its address."
+        },
+        {
+          "title": "Answer",
+          "body": "Link-time: option (C). At load time the addresses are at most moved together."
         }
       ],
       "answer": {
@@ -590,9 +616,11 @@
           "reason": "The loader relocates addresses of an already linked program; static cross-module references are already resolved."
         }
       ],
-      "verification": "Compiling M1 with `cc -c` succeeds; the \"undefined reference\" error appears only at the `ld` step if M2 is missing."
+      "verification": "Compiling M1 with `cc -c` succeeds; the \"undefined reference\" error appears only at the `ld` step if M2 is missing.",
+      "shortcut": "Which stage is the first to see both files? The linker: C.\n\n- **Works when:** both modules are linked statically.\n- **Fails when:** $M_2$ is a shared library. Then the reference is resolved at load time or at run time."
     },
     "cse-2004-cs-10": {
+      "shortcut": "What is computed last stays in the register. The subtraction wants $E_1$ there, so $E_1$ goes last and $E_2$ first: option B.\n\n- **Works when:** there is one register and the second operand can be read from memory.\n- **Fails when:** the operation needs its **second** operand in the register. Then $E_1$ goes first.",
       "approach": "With one register and the left operand required in it, evaluate E2 first and park it in memory; then E1 ends in the register and SUB can use E2 straight from memory — no extra store/reload of E1.",
       "concepts": [
         "Code generation",
@@ -653,12 +681,24 @@
       ],
       "steps": [
         {
-          "title": "Check each statement",
-          "body": "1. Kernel-thread switches need a trap into the kernel; user-level switches are just library calls → kernel switches are **slower**. **False.**\n2. The kernel sees one process; a blocking system call by one user thread blocks the whole process. **True.**\n3. The kernel schedules each kernel thread separately (even on different CPUs). **True.**\n4. The kernel is unaware of user-level threads — they are transparent to it. **True.**"
+          "title": "Statement 1",
+          "body": "Changing between kernel threads needs a visit to the kernel. This is slower, not faster. False."
         },
         {
-          "title": "Result",
-          "body": "True statements: 2, 3 and 4."
+          "title": "Statement 2",
+          "body": "The kernel sees only one process. If one user thread waits in the kernel, the whole process waits. True."
+        },
+        {
+          "title": "Statement 3",
+          "body": "The kernel knows each of its threads and schedules them one by one. True."
+        },
+        {
+          "title": "Statement 4",
+          "body": "\"Transparent\" means here: the kernel does not notice them. True."
+        },
+        {
+          "title": "Answer",
+          "body": "2, 3 and 4: option (A)."
         }
       ],
       "answer": {
@@ -701,12 +741,16 @@
       ],
       "steps": [
         {
-          "title": "Queue length",
-          "body": "A single sequential process issues an I/O request and waits for it to complete before issuing the next. The disk queue therefore never holds more than **one** request."
+          "title": "How many requests wait?",
+          "body": "Only one process runs. It asks, waits for the answer, and asks again. So never more than **one** request is waiting."
         },
         {
-          "title": "Effect of SSTF",
-          "body": "SSTF only helps by choosing the closest among several pending requests. With one request, FCFS and SSTF pick the same one, so the seek sequence is identical: improvement **0%**. (The vendor's 50% came from a multi-request benchmark.)"
+          "title": "What can SSTF choose?",
+          "body": "Nothing: with one request both methods take the same one."
+        },
+        {
+          "title": "Answer",
+          "body": "$0\\%$, option (D). The test of the vendor had many requests at the same time."
         }
       ],
       "answer": {
@@ -749,12 +793,20 @@
       ],
       "steps": [
         {
-          "title": "Translate the constraint",
-          "body": "C is a foreign key referencing primary key D: for every tuple $t\\in r_1$ (with non-null C), $t.C\\in\\Pi_D(r_2)$. Hence $\\Pi_C(r_1)\\subseteq\\Pi_D(r_2)$."
+          "title": "What the foreign key promises",
+          "body": "Every value of C in $r_1$ also appears as D in $r_2$."
         },
         {
-          "title": "Evaluate the options",
-          "body": "$\\Pi_C(r_1)-\\Pi_D(r_2)$: subset minus superset $=\\varnothing$ always. The other expressions can be non-empty, e.g. $r_2=\\{(1,x),(2,y)\\}$, $r_1=\\{(a,b,1)\\}$: $\\Pi_D(r_2)-\\Pi_C(r_1)=\\{2\\}$, $\\Pi_D(r_1\\bowtie_{C\\ne D}r_2)=\\{2\\}$, $\\Pi_C(r_1\\bowtie_{C=D}r_2)=\\{1\\}$."
+          "title": "As sets",
+          "body": "$\\Pi_C(r_1)$ is a part of $\\Pi_D(r_2)$."
+        },
+        {
+          "title": "Part minus whole",
+          "body": "$\\Pi_C(r_1) - \\Pi_D(r_2)$ is always empty: option (B)."
+        },
+        {
+          "title": "The others",
+          "body": "(A) is the opposite: keys to which nobody refers. It need not be empty. (C) and (D) are joins and can have rows as well."
         }
       ],
       "answer": {
@@ -851,12 +903,20 @@
       ],
       "steps": [
         {
-          "title": "Match",
-          "body": "| Layer | Function |\n|---|---|\n| P. Data link | 1. reliable transport over a point-to-point link (framing, error control) |\n| Q. Network | 4. routes data node to node |\n| R. Transport | 3. end-to-end communication between processes |"
+          "title": "P. Data link layer",
+          "body": "It works between two neighbours on one physical link and makes this link reliable: 1."
         },
         {
-          "title": "The left-over item",
-          "body": "Item 2 (encode/decode for physical transmission) belongs to the **physical** layer, which is not in Group 1."
+          "title": "Q. Network layer",
+          "body": "It finds the way from node to node: 4."
+        },
+        {
+          "title": "R. Transport layer",
+          "body": "It connects two **processes**, end to end: 3."
+        },
+        {
+          "title": "Answer",
+          "body": "P–1, Q–4, R–3: option (A). Item 2, turning data into signals, belongs to the physical layer."
         }
       ],
       "answer": {
@@ -899,12 +959,20 @@
       ],
       "steps": [
         {
-          "title": "Check each statement",
-          "body": "A. Both forward selectively — a bridge filters by destination MAC, a router by destination IP: **true**.\nB. Reversed: a bridge uses **MAC**, a router uses **IP** addresses: **false**.\nC. A transparent bridge learns its forwarding table from the source MAC addresses of incoming frames (backward learning): **true**.\nD. Routers interconnect different networks, e.g. a LAN to a WAN: **true**."
+          "title": "A bridge",
+          "body": "It works in the data link layer. It looks at **MAC** addresses and learns from the frames that come in where each computer is."
+        },
+        {
+          "title": "A router",
+          "body": "It works in the network layer. It looks at **IP** addresses and can connect different networks, such as a LAN and a WAN."
+        },
+        {
+          "title": "Compare",
+          "body": "(B) has exchanged the two. (A), (C) and (D) are right."
         },
         {
           "title": "Answer",
-          "body": "The statement that is NOT true is B."
+          "body": "Option (B)."
         }
       ],
       "answer": {
@@ -1164,12 +1232,28 @@
       ],
       "steps": [
         {
-          "title": "Check each mode",
-          "body": "(i) **Absolute**: the instruction holds the final address; moving the program breaks it → unsuitable.\n(ii) **Based**: EA = base register + offset; relocating only needs a new base value → suitable.\n(iii) **Relative** (PC-relative): EA = PC + offset; the offset is unchanged wherever the code sits → suitable.\n(iv) **Indirect**: the pointer stored in memory is an absolute address that would also have to be patched → unsuitable."
+          "title": "Question",
+          "body": "Does the instruction still work when the program is moved while it runs?"
         },
         {
-          "title": "Result",
-          "body": "Suitable modes: (ii) and (iii)."
+          "title": "(i) Absolute",
+          "body": "The full address stands in the instruction. It becomes wrong. No."
+        },
+        {
+          "title": "(ii) Based",
+          "body": "Only the base register gets a new value. Yes."
+        },
+        {
+          "title": "(iii) Relative",
+          "body": "The distance to the present instruction stays the same. Yes."
+        },
+        {
+          "title": "(iv) Indirect",
+          "body": "The full address stands in memory. It becomes wrong as well. No."
+        },
+        {
+          "title": "Answer",
+          "body": "(ii) and (iii): option (C)."
         }
       ],
       "answer": {
@@ -1212,12 +1296,20 @@
       ],
       "steps": [
         {
-          "title": "Why there is a minimum",
-          "body": "If an instruction faults part-way, it is restarted. All pages it needs (the instruction itself, possibly spanning two pages, plus each operand, plus indirect pointers) must be resident at the same time, or it would fault forever."
+          "title": "Why there is a smallest number",
+          "body": "One instruction may need several pages at the same time: for itself and for each operand. If they do not all fit into memory, it can never be finished."
         },
         {
-          "title": "What fixes it",
-          "body": "That worst case depends on instruction length and the addressing modes allowed — i.e. the **ISA**. E.g. a memory-to-memory move with indirect operands can need 6 pages, while a load/store ISA needs fewer."
+          "title": "What decides it",
+          "body": "How long an instruction can be and how many operands in memory it can have. This is fixed by the instruction set."
+        },
+        {
+          "title": "The others",
+          "body": "The size of the memory decides the **largest** number, not the smallest."
+        },
+        {
+          "title": "Answer",
+          "body": "Option (A)."
         }
       ],
       "answer": {
@@ -1260,12 +1352,16 @@
       ],
       "steps": [
         {
-          "title": "Bits per character",
-          "body": "$1\\ (\\text{start}) + 8\\ (\\text{data}) + 1\\ (\\text{parity}) + 2\\ (\\text{stop}) = 12$ bits."
+          "title": "Bits sent per character",
+          "body": "$1$ start $+ 8$ data $+ 1$ parity $+ 2$ stop $= 12$ bits."
+        },
+        {
+          "title": "Speed of the line",
+          "body": "One bit per baud gives $9600$ bits per second."
         },
         {
           "title": "Characters per second",
-          "body": "Taking 1 bit per baud: $\\dfrac{9600}{12} = 800$ characters/s."
+          "body": "$9600 / 12 = 800$, option (B). Counting only the $8$ data bits gives the wrong $1200$."
         }
       ],
       "answer": {
@@ -1405,12 +1501,20 @@
       ],
       "steps": [
         {
-          "title": "Transitive closure",
-          "body": "From $(x,x+1),(x+1,x+2),\\ldots,(y-1,y)$ we get $(x,y)$ for every $y > x$, and nothing else, since every edge increases the value. So $S^+ = \\{(x,y) \\mid y > x\\}$."
+          "title": "What S does",
+          "body": "It goes from $x$ to the next number."
         },
         {
-          "title": "Add reflexivity",
-          "body": "Reflexive closure adds $(x,x)$ for every $x$: $S^* = S^+ \\cup \\{(x,x)\\} = \\{(x,y) \\mid y \\ge x\\}$."
+          "title": "Transitive closure",
+          "body": "Several steps lead from $x$ to every larger number: all pairs with $y > x$."
+        },
+        {
+          "title": "Reflexive",
+          "body": "Zero steps are allowed too: add the pairs with $y = x$."
+        },
+        {
+          "title": "Answer",
+          "body": "$\\{(x, y) \\mid y \\ge x\\}$, option (B). Option (A) forgets the reflexive part."
         }
       ],
       "answer": {
@@ -1454,12 +1558,16 @@
       ],
       "steps": [
         {
-          "title": "Favourable outcomes",
-          "body": "$\\binom{4}{2} = \\dfrac{4 \\times 3}{2} = 6$ sequences (HHTT, HTHT, HTTH, THHT, THTH, TTHH)."
+          "title": "Count all outcomes",
+          "body": "Four tosses give $2^4 = 16$ equally likely sequences."
+        },
+        {
+          "title": "Count the good outcomes",
+          "body": "Choose which $2$ of the $4$ tosses are heads: $\\binom42 = 6$ (HHTT, HTHT, HTTH, THHT, THTH, TTHH)."
         },
         {
           "title": "Probability",
-          "body": "$P = \\dfrac{6}{2^4} = \\dfrac{6}{16} = \\dfrac{3}{8}$."
+          "body": "$\\dfrac{6}{16} = \\dfrac38$, option (A)."
         }
       ],
       "answer": {
@@ -1501,12 +1609,20 @@
       ],
       "steps": [
         {
-          "title": "Free entries",
-          "body": "Diagonal: $n$ entries. Strictly upper triangle: $\\dfrac{n(n-1)}{2}$ entries (the lower triangle copies them). Total $n + \\dfrac{n^2-n}{2} = \\dfrac{n^2+n}{2}$."
+          "title": "What symmetric means",
+          "body": "The entry at $(i, j)$ equals the entry at $(j, i)$. So only the diagonal and the part above it can be chosen freely."
         },
         {
-          "title": "Count",
-          "body": "Each free entry has 2 choices: $2^{(n^2+n)/2}$ matrices."
+          "title": "Count the free entries",
+          "body": "Diagonal: $n$. Above it: $\\dfrac{n(n-1)}{2}$. Together $\\dfrac{n^2 + n}{2}$."
+        },
+        {
+          "title": "Count the matrices",
+          "body": "Each free entry is $0$ or $1$: $2^{(n^2+n)/2}$, option (C)."
+        },
+        {
+          "title": "Check",
+          "body": "For $n = 1$ there are $2$ matrices, and $2^{(1+1)/2} = 2$."
         }
       ],
       "answer": {
@@ -1548,12 +1664,16 @@
       ],
       "steps": [
         {
-          "title": "Remove A",
-          "body": "$ABCD = I \\Rightarrow BCD = A^{-1}$ (left-multiply by $A^{-1}$, which exists since $\\det A \\ne 0$)."
+          "title": "Remove A from the left",
+          "body": "Multiply $ABCD = I$ by $A^{-1}$ on the left: $BCD = A^{-1}$. The inverse exists because $\\det A \\ne 0$."
         },
         {
           "title": "Bring A to the right",
-          "body": "Right-multiply by $A$: $BCDA = A^{-1}A = I$. Hence $B(CDA) = I$, so $B^{-1} = CDA$."
+          "body": "Multiply by $A$ on the right: $BCDA = I$."
+        },
+        {
+          "title": "Read off the inverse",
+          "body": "$B \\cdot (CDA) = I$, so $B^{-1} = CDA$, option (B). The order matters, because matrices do not commute."
         }
       ],
       "answer": {
@@ -1652,12 +1772,20 @@
       ],
       "steps": [
         {
-          "title": "Leaves needed",
-          "body": "A binary decision tree of height $h$ has at most $2^h$ leaves, and needs $n!$ leaves: $h \\ge \\log_2 n!$."
+          "title": "Think of a decision tree",
+          "body": "Each comparison has two results. A sorting method is a binary tree of comparisons, and each of the $n!$ orders needs its own leaf."
         },
         {
-          "title": "Order",
-          "body": "$\\log_2 n! \\ge \\log_2 (n/2)^{n/2} = \\tfrac{n}{2}\\log_2\\tfrac{n}{2} = \\Omega(n\\log n)$, and merge sort achieves $O(n \\log n)$, so the bound is tight."
+          "title": "Height",
+          "body": "A tree of height $h$ has at most $2^h$ leaves, so $h \\ge \\log_2(n!)$."
+        },
+        {
+          "title": "Size of this number",
+          "body": "$n! \\ge \\left(\\frac n2\\right)^{n/2}$, so $\\log_2(n!) \\ge \\frac n2 \\log_2 \\frac n2$, which is of the order $n \\log n$."
+        },
+        {
+          "title": "Answer",
+          "body": "$n \\log n$, option (C). Merge sort reaches it, so no higher lower bound is possible."
         }
       ],
       "answer": {
@@ -1700,11 +1828,15 @@
       "steps": [
         {
           "title": "3-SAT",
-          "body": "SAT reduces to 3-SAT (split long clauses), and 3-SAT is in NP, so it is NP-complete."
+          "body": "It is in NP, because a given assignment is easy to check. And every SAT problem can be rewritten with clauses of three. So it is NP-complete."
         },
         {
           "title": "2-SAT",
-          "body": "Each clause $(a \\lor b)$ gives implications $\\lnot a \\to b$, $\\lnot b \\to a$. The formula is unsatisfiable iff some $x$ and $\\lnot x$ lie in the same SCC — checkable in $O(n+m)$, so 2-SAT $\\in$ P."
+          "body": "A clause $(a \\lor b)$ says: if not $a$ then $b$, and if not $b$ then $a$. Draw these as arrows in a graph. The formula fails only if some $x$ and not $x$ can reach each other. This is tested in linear time, so 2-SAT is in P."
+        },
+        {
+          "title": "Answer",
+          "body": "Option (C)."
         }
       ],
       "answer": {
@@ -1882,12 +2014,20 @@
       ],
       "steps": [
         {
-          "title": "One iteration",
-          "body": "\\`rev = rev*10 + n%10\\` appends the last digit of n to rev; \\`n = n/10\\` deletes it from n."
+          "title": "One round",
+          "body": "`rev * 10 + n % 10` puts the last digit of $n$ at the end of `rev`. `n / 10` removes this digit from $n$."
         },
         {
-          "title": "After j iterations",
-          "body": "Digits $d_m, d_{m-1}, \\ldots, d_{m-j+1}$ (j digits) have moved, in that order: $n = d_1 d_2 \\ldots d_{m-j}$ **and** $rev = d_m d_{m-1} \\ldots d_{m-j+1}$."
+          "title": "After j rounds",
+          "body": "$j$ digits have moved. $n$ has lost its last $j$ digits: $n = d_1 \\dots d_{m-j}$. `rev` has them in reverse: $d_m d_{m-1} \\dots d_{m-j+1}$."
+        },
+        {
+          "title": "Answer",
+          "body": "Both facts hold together (\"and\"): option (A)."
+        },
+        {
+          "title": "Check",
+          "body": "$n = 123$, $j = 1$: $n = 12$ and `rev` $= 3$."
         }
       ],
       "answer": {
@@ -2035,12 +2175,16 @@
       ],
       "steps": [
         {
-          "title": "Counterexample",
-          "body": "Tree 1: root A with left child B. Tree 2: root A with right child B. Preorder AB, postorder BA, level order AB for **both** trees — so (i) and (iv) fail."
+          "title": "A small test",
+          "body": "Tree 1: root A with B as the **left** child. Tree 2: root A with B as the **right** child. Both have preorder AB, postorder BA and level order AB. So the pairs (i) and (iv) cannot tell them apart."
         },
         {
-          "title": "Pairs with inorder",
-          "body": "Preorder (or postorder) gives the root; its position in inorder splits the remaining labels into left and right subtrees; recurse. So (ii) and (iii) identify the tree."
+          "title": "Why inorder helps",
+          "body": "Preorder or postorder gives the root. In the inorder sequence everything before the root is in the left part and everything after it is in the right part. Repeat this for each part."
+        },
+        {
+          "title": "Answer",
+          "body": "(ii) and (iii): option (B)."
         }
       ],
       "answer": {
@@ -2082,12 +2226,24 @@
       ],
       "steps": [
         {
-          "title": "enQueue in O(1)",
-          "body": "New node $x$: \\`x->next = p->next; p->next = x; p = x;\\` — inserted after rear and becomes the new rear."
+          "title": "What a queue needs",
+          "body": "enQueue works at the rear and deQueue works at the front. We need both nodes quickly."
         },
         {
-          "title": "deQueue in O(1)",
-          "body": "\\`f = p->next; p->next = f->next; free(f);\\` — front is removed without traversal."
+          "title": "Let p point to the rear",
+          "body": "The list is circular, so the front is simply `p->next`: one step away."
+        },
+        {
+          "title": "enQueue",
+          "body": "Put the new node after `p` and move `p` to it: `x->next = p->next; p->next = x; p = x;`"
+        },
+        {
+          "title": "deQueue",
+          "body": "Remove the node after `p`: `f = p->next; p->next = f->next; free(f);`"
+        },
+        {
+          "title": "Why not the front",
+          "body": "From the front node, the rear can be reached only by walking round the whole list. So the answer is (A), the rear node."
         }
       ],
       "answer": {
@@ -2333,12 +2489,20 @@
       ],
       "steps": [
         {
-          "title": "Parenthesise",
-          "body": "$x$ binds before $+$, $+$ before $-$, and $\\wedge$ is right associative: $\\big(a + (b \\times c)\\big) - \\big(d \\wedge (e \\wedge f)\\big)$."
+          "title": "Put in the brackets",
+          "body": "`^` is first and right associative: $d \\wedge (e \\wedge f)$. Then $b \\times c$. Then the `+`, and the `-` last: $\\big(a + (b \\times c)\\big) - \\big(d \\wedge (e \\wedge f)\\big)$."
         },
         {
-          "title": "Convert",
-          "body": "Left operand: \\`a b c x +\\`. Right operand: \\`d e f ^ ^\\`. Whole: \\`a b c x + d e f ^ ^ -\\`."
+          "title": "Convert the left part",
+          "body": "$b \\times c$ becomes `b c x`, so the part is `a b c x +`."
+        },
+        {
+          "title": "Convert the right part",
+          "body": "$e \\wedge f$ becomes `e f ^`, so the part is `d e f ^ ^`."
+        },
+        {
+          "title": "Join",
+          "body": "`a b c x + d e f ^ ^ -`, option (A). Option (B) treats `^` as left associative."
         }
       ],
       "answer": {
@@ -2370,7 +2534,8 @@
           "reason": "That is a prefix-like (not postfix) form."
         }
       ],
-      "verification": "Evaluating the postfix with a stack rebuilds (a + b·c) − d^(e^f)."
+      "verification": "Evaluating the postfix with a stack rebuilds (a + b·c) − d^(e^f).",
+      "shortcut": "The operands stay in the order a, b, c, d, e, f, and `x` is done first, so the form starts `a b c x +`. That leaves (A) and (B). `^` is right associative, so all of d, e, f come before the first `^`: (A).\n\n- **Works when:** the options keep the operands in order.\n- **Fails when:** `^` is left associative. Then `d e ^ f ^` is right, and (B) is the answer."
     },
     "cse-2004-cs-39": {
       "approach": "Standard multiplication does $n^3$ multiply-adds whatever the layout; storage order changes only constant factors (cache behaviour), not the asymptotic time complexity.",
@@ -2380,12 +2545,20 @@
       ],
       "steps": [
         {
-          "title": "Address arithmetic",
-          "body": "In either order, element $(i,j)$ is at a computable address ($base + i\\cdot n + j$ or $base + j \\cdot n + i$): $O(1)$ access."
+          "title": "Reaching an element",
+          "body": "In both orders the address of $(i, j)$ comes from one small formula. So every access takes $O(1)$ time."
         },
         {
-          "title": "Operation count",
-          "body": "$C_{ij} = \\sum_k A_{ik}B_{kj}$ needs $n$ products for each of $n^2$ entries: $\\Theta(n^3)$ in every storage combination."
+          "title": "Number of operations",
+          "body": "The usual method needs $n^3$ multiplications, and that does not change with the storage."
+        },
+        {
+          "title": "Answer",
+          "body": "The time complexity is independent of the storage: option (D)."
+        },
+        {
+          "title": "Remark",
+          "body": "On a real machine (A) can run faster because of the cache. But this changes only a constant, not the complexity."
         }
       ],
       "answer": {
@@ -2430,12 +2603,20 @@
       ],
       "steps": [
         {
-          "title": "Cheap operations",
-          "body": "Membership: one scan, $O(n)$. Cardinality: count nodes, $O(n)$ (or $O(1)$ if a count is kept)."
+          "title": "Membership and cardinality",
+          "body": "One walk through the list is enough: $O(n)$."
         },
         {
-          "title": "Expensive operations",
-          "body": "Intersection: for each of $m$ elements search the other list: $O(mn)$. Union: to avoid duplicates, also check each element against the other list: $O(mn)$."
+          "title": "Intersection",
+          "body": "For each element of the first list, search the whole second list, because there is no order: $O(mn)$."
+        },
+        {
+          "title": "Union",
+          "body": "Elements that are in both lists must appear only once. So here too each element is searched in the other list: $O(mn)$."
+        },
+        {
+          "title": "Answer",
+          "body": "Union and intersection: option (D)."
         }
       ],
       "answer": {
@@ -2477,12 +2658,20 @@
       ],
       "steps": [
         {
-          "title": "Invariant",
-          "body": "$\\gcd(m, n) = \\gcd(m - n, n)$ when $m > n$, so $\\gcd(m,n) = \\gcd(x,y)$ throughout. Values stay positive and decrease, so the loop ends."
+          "title": "What the loop does",
+          "body": "It takes the smaller number away from the larger one until both are equal."
         },
         {
-          "title": "Exit",
-          "body": "At exit $m = n$, and $\\gcd(n,n) = n$, so it prints $\\gcd(x,y)$. Example $x=12, y=18$: $(12,18) \\to (12,6) \\to (6,6)$, prints 6."
+          "title": "What stays the same",
+          "body": "Every number that divides $m$ and $n$ also divides $m - n$. So the greatest common divisor never changes."
+        },
+        {
+          "title": "At the end",
+          "body": "$m = n$, and the greatest common divisor of two equal numbers is the number itself."
+        },
+        {
+          "title": "Answer",
+          "body": "The gcd: option (C). Example: $(12, 18) \\to (12, 6) \\to (6, 6)$ prints $6$."
         }
       ],
       "answer": {
@@ -2524,12 +2713,20 @@
       ],
       "steps": [
         {
-          "title": "Invariant",
-          "body": "After each iteration $y = m/x$, so $xy = m$; by AM–GM $x = \\frac{x_{old}+y_{old}}{2} \\ge \\sqrt{x_{old}y_{old}} = \\sqrt m$. The gap $x - y$ shrinks to below $\\epsilon$."
+          "title": "What stays true",
+          "body": "After each round $y = m / x$, so $x \\times y = m$."
         },
         {
-          "title": "Limit",
-          "body": "$x = y = m/x \\Rightarrow x^2 = m \\Rightarrow x \\to \\sqrt m = m^{1/2}$. Example $m = 4$: $x = 4 \\to 2.5 \\to 2.05 \\to 2.0006$."
+          "title": "What changes",
+          "body": "$x$ becomes the mean of $x$ and $y$. The two come closer and closer, and the loop stops when they are almost equal."
+        },
+        {
+          "title": "At the end",
+          "body": "$x \\approx y$ and $x \\times y = m$, so $x \\approx \\sqrt m$."
+        },
+        {
+          "title": "Answer",
+          "body": "Option (C). Example with $m = 4$: $4, 2.5, 2.05, 2.0006$."
         }
       ],
       "answer": {
@@ -2571,12 +2768,20 @@
       ],
       "steps": [
         {
-          "title": "Base case",
-          "body": "A leaf has no children, so `value` stays 0."
+          "title": "A leaf",
+          "body": "Neither child exists, so `value` stays $0$."
         },
         {
-          "title": "Recursive case",
-          "body": "With children, value $= \\max(1 + h(\\text{left}), 1 + h(\\text{right}))$ over the existing children — the longest root-to-leaf path in edges."
+          "title": "A node with children",
+          "body": "It takes $1 +$ the result of each child that exists and keeps the larger. So it finds the longest way down, counted in edges."
+        },
+        {
+          "title": "What this is",
+          "body": "The longest path from the root to a leaf is the height of the tree: option (D)."
+        },
+        {
+          "title": "Example",
+          "body": "A root with one leaf child returns $1$, although it has $2$ nodes and $1$ leaf."
         }
       ],
       "answer": {
@@ -2875,12 +3080,20 @@
       ],
       "steps": [
         {
-          "title": "Grouping",
-          "body": "$2 \\# 3 \\& 5 \\# 6 \\& 4$ parses as $(2 \\# (3 \\& 5)) \\# (6 \\& 4)$."
+          "title": "What each operator does",
+          "body": "The rule for `#` multiplies and the rule for `&` adds."
         },
         {
-          "title": "Evaluate",
-          "body": "$3 \\& 5 = 3 + 5 = 8$, $6 \\& 4 = 6 + 4 = 10$. Then $2 \\# 8 = 16$, $16 \\# 10 = 160$."
+          "title": "Which is done first",
+          "body": "`&` comes from T, which is lower in the grammar than E, so `&` binds tighter than `#`. `#` is left-recursive, so it groups from the left: $(2 \\# (3 \\& 5)) \\# (6 \\& 4)$."
+        },
+        {
+          "title": "Evaluate the & parts",
+          "body": "$3 \\& 5 = 3 + 5 = 8$ and $6 \\& 4 = 6 + 4 = 10$."
+        },
+        {
+          "title": "Evaluate the # parts",
+          "body": "$2 \\times 8 = 16$, then $16 \\times 10 = 160$: option (C)."
         }
       ],
       "answer": {
@@ -2912,6 +3125,7 @@
           "reason": "40 is what you get by giving \\# higher precedence: $(2\\cdot3) + (5\\cdot6) + 4$."
         }
       ],
+      "shortcut": "Brackets first: `&` is lower in the grammar and adds, `#` multiplies. So $2\\cdot(3+5)\\cdot(6+4)=2\\cdot 8\\cdot 10=160$: C.\n\n- **Works when:** each unit rule only copies a value.\n- **Fails when:** you trust the symbols. `#` first, with the same operations, gives $6+30+4=40$, which is option D.",
       "pitfalls": [
         "Using the usual meaning of the symbols or swapping their precedence."
       ],
@@ -3280,12 +3494,20 @@
       ],
       "steps": [
         {
-          "title": "The join",
-          "body": "After renaming, the copy has attributes $(n, x, m)$. The condition keeps pairs (girl $g$, boy $b$) with $marks_g \\le m_b$ — i.e. girls for whom **some** boy has marks $\\ge$ hers."
+          "title": "The second part",
+          "body": "It finds the girls for whom **some** boy has at least as many marks."
         },
         {
           "title": "The difference",
-          "body": "All girls minus those girls = girls for whom **no** boy has marks $\\ge$ hers, i.e. girls with **more marks than all the boys**."
+          "body": "All girls without these. So for the girls who are left, no boy has as many marks or more."
+        },
+        {
+          "title": "Answer",
+          "body": "Girls with more marks than all the boys: option (D)."
+        },
+        {
+          "title": "Lesson",
+          "body": "\"All\" is expressed as \"not (some that fails)\"."
         }
       ],
       "answer": {
@@ -3330,12 +3552,20 @@
       ],
       "steps": [
         {
-          "title": "Inequality",
-          "body": "$$6p + 14(p-1) \\le 512 \\;\\Rightarrow\\; 20p - 14 \\le 512 \\;\\Rightarrow\\; 20p \\le 526$$"
+          "title": "What a node holds",
+          "body": "With order $p$: $p$ child pointers and $p - 1$ search values."
         },
         {
-          "title": "Solve",
-          "body": "$$p \\le 26.3 \\;\\Rightarrow\\; p = 26$$ Check: $26\\times6 + 25\\times14 = 156 + 350 = 506 \\le 512$; $p=27$ needs $162+364 = 526 > 512$."
+          "title": "Fit it in the block",
+          "body": "$6p + 14(p - 1) \\le 512$, so $20p \\le 526$ and $p \\le 26.3$."
+        },
+        {
+          "title": "Answer",
+          "body": "$p = 26$, option (C)."
+        },
+        {
+          "title": "Check",
+          "body": "$26 \\times 6 + 25 \\times 14 = 506 \\le 512$, while $p = 27$ needs $526$."
         }
       ],
       "answer": {
@@ -3489,12 +3719,20 @@
       ],
       "steps": [
         {
-          "title": "128.75.43.16",
-          "body": "With /24: network 128.75.43.0 ✓. With /25 (mask .128): $16 \\,\\&\\, 128 = 0$ → 128.75.43.0 ✓. Longest match is /25 → **Eth1**."
+          "title": "Rule",
+          "body": "If several entries match, the router uses the one with the longest mask."
         },
         {
-          "title": "192.12.17.10",
-          "body": "The /32 entry matches only 192.12.17.5, not .10. No other entry matches → **default → Eth2**."
+          "title": "First address, 128.75.43.16",
+          "body": "With $255.255.255.0$ it gives $128.75.43.0$: matches Eth0. With $255.255.255.128$ it also gives $128.75.43.0$: matches Eth1. The second mask is longer, so **Eth1**."
+        },
+        {
+          "title": "Second address, 192.12.17.10",
+          "body": "The entry $192.12.17.5$ has a mask of all ones, so it matches only that one address. Nothing else matches, so the default is used: **Eth2**."
+        },
+        {
+          "title": "Answer",
+          "body": "Eth1 and Eth2: option (A)."
         }
       ],
       "answer": {
@@ -3595,25 +3833,24 @@
       ],
       "steps": [
         {
-          "title": "Bottleneck link",
-          "body": "A–B (1 Mbps) carries 220 bytes per message; B–C (512 Kbps) carries 260 bytes per message. Time per message on B–C: $\\frac{260\\times8}{512\\,000}$ s vs. $\\frac{220\\times8}{10^6}$ s on A–B, so B–C limits the rate."
+          "title": "Bytes on the B–C link per message",
+          "body": "The TCP segment is $180 + 20 = 200$ bytes. Network B allows $100 - 20 = 80$ data bytes per packet, so the segment becomes fragments of $80$, $80$ and $40$ bytes. Each carries a $20$-byte IP header:\n\n$$(80+20) + (80+20) + (40+20) = 260\\text{ bytes}$$"
+        },
+        {
+          "title": "Find the slower link",
+          "body": "Time per message on A–B: $\\frac{220 \\times 8}{10^6}\\text{ s} = 1.76$ ms. Time per message on B–C: $\\frac{260 \\times 8}{512 \\times 10^3}\\text{ s} = 4.06$ ms. The B–C link is the bottleneck, so it sets the rate."
         },
         {
           "title": "Application data rate",
-          "body": "$$512 \\times \\frac{180}{260} = \\frac{92\\,160}{260} \\approx 354.46\\text{ Kbps} \\approx 354.5\\text{ Kbps}$$"
-        },
-        {
-          "title": "About the stored key",
-          "body": "409.6 Kbps $= 512 \\times \\frac{160}{200}$ does not correspond to the fragment sizes actually sent; with the 260 bytes established in Q.56 the rate is 354.5 Kbps."
+          "body": "Of every $260$ bytes on B–C only $180$ are application data:\n\n$$512 \\times \\frac{180}{260} = \\frac{92160}{260} \\approx 354.5\\text{ Kbps}$$"
         }
       ],
       "answer": {
-        "value": "354.5 Kbps",
+        "value": "**354.5 Kbps** — option (B)",
         "choice": [
           "B"
         ],
-        "matchesKey": false,
-        "keyNote": "Stored key C (409.6 Kbps) is an unofficial solved key; with 260 bytes on the 512 Kbps link per 180-byte message the rate is 512 × 180/260 ≈ 354.5 Kbps (B). Flagged needsReview."
+        "matchesKey": true
       },
       "optionAnalysis": [
         {
@@ -4133,12 +4370,20 @@
       ],
       "steps": [
         {
-          "title": "Address layout",
-          "body": "| Instruction | Words | Bytes | Addresses |\n|---|---|---|---|\n| MOV R1,5000 | 2 | 8 | 1000–1007 |\n| MOV R2,(R1) | 1 | 4 | 1008–1011 |\n| ADD R2,R3 | 1 | 4 | 1012–1015 |\n| MOV 6000,R2 | 2 | 8 | 1016–1023 |\n| HALT | 1 | 4 | 1024–1027 |"
+          "title": "Size of the instructions",
+          "body": "A word has $4$ bytes. The program starts at $1000$."
         },
         {
-          "title": "Return address",
-          "body": "HALT has been executed, so PC = $1024 + 4 = 1028$. The interrupt saves **1028**."
+          "title": "Addresses",
+          "body": "MOV R1: $1000$ to $1007$. MOV R2: $1008$ to $1011$. ADD: $1012$ to $1015$. MOV 6000: $1016$ to $1023$. HALT: $1024$ to $1027$."
+        },
+        {
+          "title": "What is saved",
+          "body": "The interrupt comes after HALT has been fetched. The PC already points to the next instruction: $1028$."
+        },
+        {
+          "title": "Answer",
+          "body": "Option (D)."
         }
       ],
       "answer": {
@@ -4492,16 +4737,16 @@
       ],
       "steps": [
         {
-          "title": "Y field",
-          "body": "8 MUX inputs ⇒ $Y = \\log_2 8 = 3$ bits."
+          "title": "The Y field",
+          "body": "The MUX has $8$ status inputs. To pick one of $8$ you need $\\log_2 8 = 3$ bits, so $Y = 3$."
         },
         {
-          "title": "X field",
-          "body": "$X = 26 - 13 - 3 = 10$ bits."
+          "title": "The X field",
+          "body": "The three fields fill the whole microinstruction: $X = 26 - 13 - 3 = 10$ bits."
         },
         {
-          "title": "Control memory",
-          "body": "X addresses it ⇒ $2^{10} = 1024$ words."
+          "title": "Size of the control memory",
+          "body": "$X$ holds the address of the next microinstruction, so it can name $2^{10} = 1024$ words. The answer is $10, 3, 1024$: option (A)."
         }
       ],
       "answer": {
@@ -4767,12 +5012,20 @@
       ],
       "steps": [
         {
-          "title": "Read off the generator",
-          "body": "From row $a$: $a^2 = b$, $a^3 = a\\cdot b = c$, $a^4 = a\\cdot c = e$. So $G = \\langle a \\rangle \\cong \\mathbb{Z}_4$ with $e,a,b,c = a^0,a^1,a^2,a^3$."
+          "title": "Use the row of a",
+          "body": "$a \\cdot a = b$, $a \\cdot b = c$, $a \\cdot c = e$. So $a^2 = b$, $a^3 = c$, $a^4 = e$: everything is a power of $a$."
         },
         {
-          "title": "Compute row c",
-          "body": "| $c\\cdot x$ | exponent | result |\n|---|---|---|\n| $c\\cdot e$ | $3+0=3$ | $c$ |\n| $c\\cdot a$ | $3+1=4\\equiv0$ | $e$ |\n| $c\\cdot b$ | $3+2=5\\equiv1$ | $a$ |\n| $c\\cdot c$ | $3+3=6\\equiv2$ | $b$ |\n\nLast row: **c e a b**."
+          "title": "Row of c",
+          "body": "$c = a^3$. Add the exponents and take the rest modulo $4$:\n- $c \\cdot e = a^3 = c$\n- $c \\cdot a = a^4 = e$\n- $c \\cdot b = a^5 = a$\n- $c \\cdot c = a^6 = b$"
+        },
+        {
+          "title": "Answer",
+          "body": "c e a b, option (D)."
+        },
+        {
+          "title": "Check",
+          "body": "Each element appears exactly once in the row, as it must in a group."
         }
       ],
       "answer": {
@@ -4872,11 +5125,19 @@
       "steps": [
         {
           "title": "One question",
+          "body": "A random guess is right with probability $\\frac14$ (gain $1$) and wrong with probability $\\frac34$ (lose $0.25$)."
+        },
+        {
+          "title": "Expected mark per question",
           "body": "$E = \\tfrac14(1) + \\tfrac34(-0.25) = 0.25 - 0.1875 = 0.0625$."
         },
         {
-          "title": "Scale up",
-          "body": "$0.0625 \\times 150 = 9.375$ per student; $9.375 \\times 1000 = 9375$."
+          "title": "One student",
+          "body": "Expected values add, so for $150$ questions: $150 \\times 0.0625 = 9.375$."
+        },
+        {
+          "title": "All students",
+          "body": "$1000 \\times 9.375 = 9375$, option (D)."
         }
       ],
       "answer": {
@@ -4918,12 +5179,20 @@
       ],
       "steps": [
         {
-          "title": "Count colour pairs",
-          "body": "Pairs of distinct colours: $\\binom{k}{2}$; same colour twice: $k$. Total $\\binom{k}{2} + k = \\dfrac{k(k+1)}{2}$."
+          "title": "What each letter needs",
+          "body": "There are $26$ letters, and each needs its own pair of colours. The two colours may be the same."
         },
         {
-          "title": "Smallest k with ≥ 26",
-          "body": "$k = 6$: $\\tfrac{6\\cdot7}{2} = 21 < 26$. $k = 7$: $\\tfrac{7\\cdot8}{2} = 28 \\geq 26$. So $k_{\\min} = 7$."
+          "title": "Pairs from k colours",
+          "body": "Two different colours: $\\binom k2$. The same colour twice: $k$. Together $\\dfrac{k(k+1)}{2}$."
+        },
+        {
+          "title": "Find the smallest k",
+          "body": "$k = 6$ gives $21$: too few. $k = 7$ gives $28 \\ge 26$: enough."
+        },
+        {
+          "title": "Answer",
+          "body": "$7$, option (C)."
         }
       ],
       "answer": {
@@ -5243,12 +5512,20 @@
       ],
       "steps": [
         {
-          "title": "Count",
-          "body": "For a fixed $S_1$, choose the $d$ positions where $S_2$ differs: $\\binom{n}{d}$ strings $S_2$. Over all pairs: $2^n\\binom{n}{d}$ favourable pairs out of $2^n\\cdot 2^n$."
+          "title": "Fix the first string",
+          "body": "Whatever $S_1$ is, $S_2$ is one of $2^n$ equally likely strings."
+        },
+        {
+          "title": "Count the good strings",
+          "body": "$S_2$ must differ in exactly $d$ places. Choose the places: $\\binom nd$. The bits are then fixed."
         },
         {
           "title": "Probability",
-          "body": "$P = \\dfrac{2^n\\binom{n}{d}}{4^n} = \\dfrac{\\binom{n}{d}}{2^n}$."
+          "body": "$\\dfrac{\\binom nd}{2^n}$, option (A)."
+        },
+        {
+          "title": "Check",
+          "body": "Adding over all $d$ gives $\\frac{2^n}{2^n} = 1$."
         }
       ],
       "answer": {
@@ -5291,12 +5568,20 @@
       ],
       "steps": [
         {
-          "title": "Rewrite the threshold",
-          "body": "Possible edges $N = \\binom{n}{2} = \\dfrac{n^2-n}{2}$. Then $\\dfrac{n^2-3n}{2} = \\dfrac{n^2-n}{2} - n = N - n$."
+          "title": "All possible edges",
+          "body": "$N = \\dfrac{n(n-1)}{2} = \\dfrac{n^2 - n}{2}$."
+        },
+        {
+          "title": "Rewrite the condition",
+          "body": "$\\dfrac{n^2 - 3n}{2} = N - n$. So a good graph has at most $n$ edges **missing**."
         },
         {
           "title": "Count by missing edges",
-          "body": "A graph with $\\geq N-n$ edges omits $k \\leq n$ edges; choose them in $\\binom{N}{k}$ ways:\n$$\\sum_{k=0}^{n} \\binom{(n^2-n)/2}{k}.$$"
+          "body": "Choose which $k$ edges are missing: $\\binom Nk$ ways, for $k = 0, 1, \\dots, n$."
+        },
+        {
+          "title": "Answer",
+          "body": "$\\displaystyle\\sum_{k=0}^{n} \\binom{(n^2-n)/2}{k}$, option (D)."
         }
       ],
       "answer": {
@@ -5338,12 +5623,20 @@
       ],
       "steps": [
         {
-          "title": "Each coordinate",
-          "body": "$E[x^2] = \\int_0^1 x^2\\,dx = \\tfrac13$. $E[y^2] = \\tfrac12\\int_0^2 y^2\\,dy = \\tfrac12\\cdot\\tfrac83 = \\tfrac43$."
+          "title": "Split the expected value",
+          "body": "$p^2 = x^2 + y^2$, so $E[p^2] = E[x^2] + E[y^2]$. Here $x$ is uniform on $[0,1]$ and $y$ is uniform on $[0,2]$."
+        },
+        {
+          "title": "Find E[x²]",
+          "body": "$\\int_0^1 x^2\\,dx = \\frac13$."
+        },
+        {
+          "title": "Find E[y²]",
+          "body": "The density of $y$ is $\\frac12$: $\\frac12\\int_0^2 y^2\\,dy = \\frac12 \\cdot \\frac83 = \\frac43$."
         },
         {
           "title": "Add",
-          "body": "$E[p^2] = \\tfrac13 + \\tfrac43 = \\tfrac53$."
+          "body": "$\\frac13 + \\frac43 = \\frac53$, option (D)."
         }
       ],
       "answer": {
@@ -5492,11 +5785,15 @@
       "steps": [
         {
           "title": "Recurrence",
-          "body": "$T(1) = c$, $T(n) = 2T(n-1) + c$."
+          "body": "Each call with $n > 1$ makes two calls with $n - 1$ and does constant extra work: $T(n) = 2T(n-1) + c$, $T(1) = c$."
         },
         {
-          "title": "Unroll",
-          "body": "$T(n) = c(1 + 2 + 4 + \\cdots + 2^{n-1}) = c(2^n - 1) = \\Theta(2^n)$. The recursion tree is a full binary tree of depth $n-1$."
+          "title": "Count the calls level by level",
+          "body": "$1$ call, then $2$, then $4$, up to $2^{n-1}$ calls at the last level."
+        },
+        {
+          "title": "Add",
+          "body": "$1 + 2 + 4 + \\dots + 2^{n-1} = 2^n - 1$ calls with constant work each: $O(2^n)$, option (D)."
         }
       ],
       "answer": {
@@ -5686,6 +5983,7 @@
           "body": "Accept iff $\\#1 \\equiv 0 \\pmod 3$ and $\\#0 \\equiv 0 \\pmod 2$: number of 1s divisible by 3 and of 0s divisible by 2."
         }
       ],
+      "shortcut": "The start state accepts, so zero 1s and zero 0s must be allowed: B and C ask for an odd count and are out. `11` is rejected, so “1s divisible by 2” is out as well. A is left.\n\n- **Works when:** the start state has the double ring. Then every option that rejects $\\varepsilon$ goes at once.\n- **Fails when:** the start state has no double ring. Then it is the other way round: options that accept $\\varepsilon$ go.",
       "animation": {
         "kind": "automaton",
         "states": [
@@ -5839,12 +6137,20 @@
       ],
       "steps": [
         {
+          "title": "Rewrite",
+          "body": "$a^m b^n c^{m+n} = a^m\\, b^n c^n\\, c^m$. The parts lie inside each other like brackets."
+        },
+        {
           "title": "Context-free",
-          "body": "Grammar: $S \\to aSc \\mid aXc$, $X \\to bXc \\mid bc$. It generates $a^m b^n c^n c^m = a^m b^n c^{m+n}$ with $m, n \\geq 1$."
+          "body": "$S \\to aSc \\mid aXc$ and $X \\to bXc \\mid bc$ generate it. A stack does the same: push for every $a$ and $b$, pop for every $c$."
         },
         {
           "title": "Not regular",
-          "body": "Pump $a^p b c^{p+1}$ with $|xy| \\leq p$: $y = a^k$, $k \\geq 1$. Then $xy^2z = a^{p+k} b c^{p+1}$ needs $p+k+1 = p+1$, false. So it is not regular."
+          "body": "The number of $c$'s must equal a number that can be as large as we like. A finite automaton cannot count that far."
+        },
+        {
+          "title": "Answer",
+          "body": "Context-free but not regular: option (B)."
         }
       ],
       "answer": {
@@ -5876,6 +6182,7 @@
           "reason": "Every CFL is context-sensitive."
         }
       ],
+      "shortcut": "$m + n$ in the exponent is one balance: push for every a and b, pop for every c. So it is context-free. The c's must match without limit, so it is not regular: B.\n\n- **Works when:** the last exponent is the **sum** of the earlier ones.\n- **Fails when:** it is their product. $a^mb^nc^{mn}$ looks the same but is not context-free.",
       "verification": "Derivation for $m=1,n=2$: $S \\Rightarrow aXc \\Rightarrow abXcc \\Rightarrow abbccc$ = $a^1b^2c^3$ ✓."
     },
     "cse-2004-cs-88": {
@@ -5991,6 +6298,7 @@
           "reason": "$b \\in L(G)$ has $N_b = 1$."
         }
       ],
+      "shortcut": "b never changes the variable, and a moves S, A, B in a ring of three. So only the number of a's counts, modulo 3. S stops with a b, and B stops with the third a, so the remainder is 0: C.\n\n- **Works when:** one symbol loops at every variable and the other walks the ring.\n- **Fails when:** you forget to look where it stops. With $A \\to \\varepsilon$ as the only stop, the same ring means remainder 1.",
       "verification": "Derived $b$, $aaa$, $abaa$ (3 a’s); $a$, $ab$ cannot terminate."
     },
     "cse-2004-cs-89": {
@@ -6043,6 +6351,7 @@
           "reason": "Both are true."
         }
       ],
+      "shortcut": "Give every word the same partner. A word w is in $L_1$ exactly when $w = w_1$ or $w_1\\#w$ is in $L_2$, so $S_2$ is true. For $S_1$, test both words, then run the list until both have come and see which came first. So A.\n\n- **Works when:** the first word $w_1$ is known and stands before all others.\n- **Fails when:** $L_2$ is only RE. The same test then shows only that $L_1$ is RE.",
       "pitfalls": [
         "In S1, searching the enumeration without first deciding membership could run forever — the recursiveness of $L_1$ is what makes it halt."
       ],
@@ -6055,12 +6364,24 @@
       ],
       "steps": [
         {
-          "title": "Match",
-          "body": "| Style | Characteristic |\n|---|---|\n| P. Functional | 3. side-effect free, declarative, expression evaluation |\n| Q. Logic | 4. declarative, clausal representation, theorem proving |\n| R. Object-oriented | 2. imperative, abstract data types |\n| S. Imperative | 1. command-based, procedural |"
+          "title": "Functional",
+          "body": "A program is an expression that is evaluated, without side effects: P–3."
         },
         {
-          "title": "Pick the option",
-          "body": "P-3, Q-4, R-2, S-1 is option D."
+          "title": "Logic",
+          "body": "A program is a set of clauses, and running it is like proving a theorem: Q–4."
+        },
+        {
+          "title": "Object-oriented",
+          "body": "Data types together with their operations: R–2."
+        },
+        {
+          "title": "Imperative",
+          "body": "A list of commands: S–1."
+        },
+        {
+          "title": "Answer",
+          "body": "Option (D)."
         }
       ],
       "answer": {

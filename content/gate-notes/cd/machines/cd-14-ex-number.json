@@ -1,0 +1,18 @@
+{
+  "kind": "compiler",
+  "view": "revision/block",
+  "title": "Numbers are nodes, not names",
+  "data": {
+    "programs": [
+      {
+        "name": "With numbers",
+        "lines": [
+          "x = a + 1",
+          "y = x * 2",
+          "x = a + 1",
+          "return x + y"
+        ]
+      }
+    ]
+  }
+}

@@ -1,0 +1,18 @@
+{
+  "title": "Test a pumping length",
+  "hint": "Hollow lengths are shorter than p, so they are not tested. Red ones are stuck.",
+  "scene": "lengths",
+  "loops": [
+    {
+      "letter": "a",
+      "first": 1,
+      "loop": 2
+    },
+    {
+      "letter": "b",
+      "first": 5,
+      "loop": 4
+    }
+  ],
+  "p": 5
+}

@@ -1,0 +1,6 @@
+{
+  "title": "Keep or leave a, b, c",
+  "hint": "One of these strings is not a substring of abc.",
+  "kind": "choose",
+  "word": "abc"
+}

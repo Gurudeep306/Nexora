@@ -1,0 +1,21 @@
+{
+  "title": "One free symbol behind the fixed 0",
+  "kind": "expression",
+  "expr": "(0+1)*0(0+1)",
+  "tabs": [
+    "make",
+    "match"
+  ],
+  "samples": [
+    "00",
+    "01",
+    "1100",
+    "0101"
+  ],
+  "tries": [
+    "1101",
+    "110",
+    "0"
+  ],
+  "means": "Exactly one symbol stands behind the fixed 0."
+}

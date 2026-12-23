@@ -1,0 +1,4 @@
+{
+  "title": "The compiler, end to end",
+  "summary": "One statement travels through every phase, the symbol table remembers its names, and linker and loader turn the result into a running program."
+}

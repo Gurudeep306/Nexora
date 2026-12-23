@@ -1,0 +1,7 @@
+{
+  "kind": "turing",
+  "show": "subsets",
+  "title": "When every certificate fails",
+  "hint": "Change the sum to 9: the search stops early with a yes.",
+  "goal": 10
+}

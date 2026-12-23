@@ -1,0 +1,29 @@
+{
+ "kind": "pushdown",
+ "title": "When one letter may be worth more",
+ "hint": "Under Run, each column is one way to choose the pushes.",
+ "show": "machine",
+ "tabs": [
+  "build",
+  "run"
+ ],
+ "view": "branches",
+ "vary": true,
+ "guess": "this 0 is worth a different number of X’s",
+ "longest": 8,
+ "picks": [
+  {
+   "tries": [
+    "00111",
+    "0011",
+    "001",
+    "0011111"
+   ],
+   "range": {
+    "kind": "range",
+    "least": 1,
+    "most": 2
+   }
+  }
+ ]
+}

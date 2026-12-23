@@ -1,0 +1,10 @@
+{
+  "title": "Not regular, and yet it survives",
+  "hint": "Language: aⁱbʲcᵏ, where exactly one a forces j = k.",
+  "scene": "survive",
+  "tries": [
+    "abbcc",
+    "aabbc",
+    "bbbc"
+  ]
+}

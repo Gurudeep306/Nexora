@@ -1,0 +1,16 @@
+{
+  "kind": "compiler",
+  "view": "lr/table",
+  "title": "A table with four states",
+  "hint": "sN shifts to state N, rN reduces by rule N.",
+  "data": {
+    "grammars": [
+      {
+        "name": "Left recursion",
+        "rules": [
+          "S → Sa | b"
+        ]
+      }
+    ]
+  }
+}

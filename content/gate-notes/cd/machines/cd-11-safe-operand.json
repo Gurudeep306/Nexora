@@ -1,0 +1,20 @@
+{
+ "kind": "compiler",
+ "view": "blocks/optimise",
+ "title": "An operand changes in between",
+ "data": {
+  "tries": [
+   {
+    "name": "a changes",
+    "lines": [
+     "x = a + b",
+     "a = a + 1",
+     "y = a + b"
+    ]
+   }
+  ],
+  "need": [
+   "x, y"
+  ]
+ }
+}

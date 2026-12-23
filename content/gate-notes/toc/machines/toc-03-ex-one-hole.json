@@ -1,0 +1,35 @@
+{
+ "kind": "change",
+ "title": "Cut a hole",
+ "hint": "Remove the string a and compare the two machines.",
+ "how": "remove",
+ "w": "a",
+ "machines": [
+  {
+   "name": "a*",
+   "machine": {
+    "alphabet": [
+     "a"
+    ],
+    "start": "0",
+    "accept": [
+     "0"
+    ],
+    "states": [
+     {
+      "id": "0",
+      "at": [
+       0.0,
+       0
+      ]
+     }
+    ],
+    "delta": {
+     "0": {
+      "a": "0"
+     }
+    }
+   }
+  }
+ ]
+}

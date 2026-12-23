@@ -1,0 +1,97 @@
+{
+ "kind": "equal",
+ "title": "Three pairs, no difference",
+ "hint": "y in M is paired with y and with z.",
+ "machines": [
+  {
+   "name": "Ends in b",
+   "machine": {
+    "alphabet": [
+     "a",
+     "b"
+    ],
+    "start": "x",
+    "accept": [
+     "y"
+    ],
+    "states": [
+     {
+      "id": "x",
+      "at": [
+       0.0,
+       0
+      ]
+     },
+     {
+      "id": "y",
+      "at": [
+       1.6,
+       0
+      ]
+     }
+    ],
+    "delta": {
+     "x": {
+      "a": "x",
+      "b": "y"
+     },
+     "y": {
+      "a": "x",
+      "b": "y"
+     }
+    }
+   }
+  },
+  {
+   "name": "With a copy",
+   "machine": {
+    "alphabet": [
+     "a",
+     "b"
+    ],
+    "start": "x",
+    "accept": [
+     "y",
+     "z"
+    ],
+    "states": [
+     {
+      "id": "x",
+      "at": [
+       0,
+       0
+      ]
+     },
+     {
+      "id": "y",
+      "at": [
+       1.3,
+       -0.6
+      ]
+     },
+     {
+      "id": "z",
+      "at": [
+       1.3,
+       0.6
+      ]
+     }
+    ],
+    "delta": {
+     "x": {
+      "a": "x",
+      "b": "y"
+     },
+     "y": {
+      "a": "x",
+      "b": "z"
+     },
+     "z": {
+      "a": "x",
+      "b": "y"
+     }
+    }
+   }
+  }
+ ]
+}

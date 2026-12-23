@@ -1,0 +1,7 @@
+{
+  "kind": "compiler",
+  "view": "lr0/precedence",
+  "title": "Parse with the relations",
+  "hint": "Row: the last terminal on the stack. Column: the next token.",
+  "data": {"rules": ["E → E + T | T", "T → T * F | F", "F → n"], "tries": ["n + n * n", "n * n + n", "n n"]}
+}

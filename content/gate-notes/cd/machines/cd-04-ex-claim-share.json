@@ -1,0 +1,24 @@
+{
+  "kind": "compiler",
+  "view": "ll/claims",
+  "title": "May FIRST(A) and FOLLOW(A) share a symbol?",
+  "data": {
+    "claims": [
+      {
+        "name": "FIRST(A) and FOLLOW(A) never share",
+        "test": "first-off-follow",
+        "grammars": [
+          [
+            "S → A b",
+            "A → a"
+          ],
+          [
+            "S → A a",
+            "A → a | b"
+          ]
+        ],
+        "why": "They may share. It harms an LL(1) parser only when A can also vanish."
+      }
+    ]
+  }
+}

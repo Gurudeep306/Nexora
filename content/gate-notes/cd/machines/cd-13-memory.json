@@ -1,0 +1,18 @@
+{
+  "kind": "compiler",
+  "view": "registers/label",
+  "title": "One tree, three machines",
+  "hint": "Choose the machine and watch the numbers at the leaves change.",
+  "rest": "last",
+  "data": {
+    "tries": [
+      "a * b - c / d",
+      "(a + b) * c"
+    ],
+    "machines": [
+      "right",
+      "load",
+      "left"
+    ]
+  }
+}

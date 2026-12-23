@@ -1,0 +1,47 @@
+{
+  "title": "Loop, then the way out",
+  "kind": "equations",
+  "loop": "a",
+  "rest": "b",
+  "cases": [
+    {
+      "name": "X = aX + b",
+      "machine": {
+        "alphabet": [
+          "a",
+          "b"
+        ],
+        "states": [
+          {
+            "id": "X",
+            "at": [
+              0.0,
+              0
+            ]
+          },
+          {
+            "id": "F",
+            "at": [
+              1.5,
+              0
+            ]
+          }
+        ],
+        "start": "X",
+        "accept": [
+          "F"
+        ],
+        "delta": {
+          "X": {
+            "a": "X",
+            "b": "F"
+          },
+          "F": {}
+        }
+      },
+      "order": [
+        "F"
+      ]
+    }
+  ]
+}

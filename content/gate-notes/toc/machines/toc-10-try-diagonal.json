@@ -1,0 +1,7 @@
+{
+  "kind": "decide",
+  "title": "Try to put D in the list",
+  "ask": "Set the four languages as you like. A tick means the string is in the language. Can you make one row equal to D?",
+  "hint": "Watch the outlined cells: D is built from them.",
+  "make": "diagonal"
+}

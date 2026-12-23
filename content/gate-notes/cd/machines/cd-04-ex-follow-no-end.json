@@ -1,0 +1,18 @@
+{
+  "kind": "compiler",
+  "view": "ll/follow",
+  "title": "A FOLLOW set without $",
+  "rest": "last",
+  "data": {
+    "tries": [
+      {
+        "name": "This grammar",
+        "lines": [
+          "S → B A x",
+          "A → B y | ε",
+          "B → b | ε"
+        ]
+      }
+    ]
+  }
+}

@@ -1,0 +1,23 @@
+{
+  "kind": "compiler",
+  "view": "repair/repair",
+  "title": "The start is hidden in a variable",
+  "data": {
+    "how": "factor",
+    "grammars": [
+      {
+        "name": "After putting A in",
+        "rules": [
+          "S → a c b | d b | a e"
+        ]
+      },
+      {
+        "name": "As given",
+        "rules": [
+          "S → A b | a e",
+          "A → a c | d"
+        ]
+      }
+    ]
+  }
+}

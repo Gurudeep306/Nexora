@@ -1,0 +1,4 @@
+{
+  "title": "Lexical analysis",
+  "summary": "How a scanner cuts characters into tokens: counting them, longest match, rule order, the automaton behind a token, and the input buffer."
+}

@@ -13,24 +13,48 @@ import { Link } from 'react-router-dom'
 import katex from 'katex'
 import 'katex/dist/katex.min.css'
 import { Icon, type IconName } from '@/components/icon/Icon'
+import { ChevronDown } from '@/components/icon/lucide'
 import { cn } from '@/lib/utils'
 import { VizBlock } from '@/viz/VizBlock'
 import type { VizSpec } from '@/viz/schema'
+import { FigureByKind } from '@/motion/FigureByKind'
+import type { FigureSpec } from '@/motion/figures'
+import type { StringsSpec } from '@/motion/strings/spec'
+import type { PatternSpec } from '@/motion/regular/spec'
+import type { RegexSpec } from '@/motion/regex/spec'
 import { mathLabelled } from '@/learn/mathLabelled'
-import type { BlockName, DirectiveNode, Inline, Node, NotesSubject, PracticeQuestion } from '../types'
+import type { BlockName, DirectiveNode, Inline, Node, NotesSubject, PracticeQuestion, PyqLink } from '../types'
 import { PracticeEmbed } from './PracticeEmbed'
 import { RelatedQuestions } from '../RelatedQuestions'
 import { LABS, type LabName } from '../labs'
+import { useTest, type TestState } from './testContext'
+import './question-row.css'
+import '../../trick.css'
+import { isTrick } from '../../trick'
 import { domId } from './ids'
 
 const PyqEmbed = lazy(() => import('./PyqEmbed'))
+const TimedTest = lazy(() => import('./TimedTest').then((m) => ({ default: m.TimedTest })))
+const StringsFigure = lazy(() => import('@/motion/strings/StringsFigure').then((m) => ({ default: m.StringsFigure })))
+const PatternFigure = lazy(() => import('@/motion/regular/PatternFigure').then((m) => ({ default: m.PatternFigure })))
+const RegexFigure = lazy(() => import('@/motion/regex/RegexFigure').then((m) => ({ default: m.RegexFigure })))
 
 export interface NotesContext {
   subject: NotesSubject
   lessonId: string
   practice: Record<string, PracticeQuestion>
   viz: Record<string, VizSpec>
+  /** Automata figures by name (:::machine). */
+  machines?: Record<string, FigureSpec>
+  /** Strings and languages by name (:::strings). */
+  strings?: Record<string, StringsSpec>
+  /** Regular-or-not figures by name (:::pattern). */
+  patterns?: Record<string, PatternSpec>
+  /** Regular expression figures by name (:::regex). */
+  regex?: Record<string, RegexSpec>
   pyqTopics: string[]
+  /** Year, marks and type of each past question, for the folded rows. */
+  pyqLinks?: PyqLink[]
   /** Prefix for DOM ids when one page shows a lesson more than once (the font samples). */
   idPrefix?: string
   /** Start worked examples with every step shown (the font samples). */
@@ -98,7 +122,8 @@ function InlineNode({ n, header }: { n: Inline; header?: boolean }) {
     case 'key':
       return <mark className="notes-key">{<Inlines nodes={n.c} />}</mark>
     case 'code':
-      return <code className="notes-code">{n.v}</code>
+      // A short piece stays on one line: `a b - c -` cut in two reads as two things.
+      return <code className={n.v.length <= 18 ? 'notes-code whitespace-nowrap' : 'notes-code'}>{n.v}</code>
     case 'im':
       return <span className="nm" dangerouslySetInnerHTML={{ __html: header ? mathLabelled(n.v) : tex(n.v, false) }} />
     case 'br':
@@ -392,7 +417,7 @@ const BLOCK_RENDERERS: Record<BlockName, (p: BlockProps) => ReactNode> = {
     </Frame>
   ),
   trick: ({ node, children }) => (
-    <Frame node={node} as="aside" icon="sparkles" kicker="Trick" title={label(node, 'title')}>
+    <Frame node={node} as="aside" icon="sparkles" kicker="Trick" title={label(node, 'title')} className={isTrick(JSON.stringify(node.c)) ? 'is-trick' : undefined}>
       {children}
     </Frame>
   ),
@@ -401,7 +426,7 @@ const BLOCK_RENDERERS: Record<BlockName, (p: BlockProps) => ReactNode> = {
       {children}
     </Frame>
   ),
-  pyq: ({ node }) => (
+  pyq: ({ node }) => node.attrs.view === 'row' ? <PyqRow node={node} /> : (
     <Frame node={node} as="div" icon="gate" kicker="Previous-year question" className="nb-bare">
       <ConceptChips tests={node.attrs.tests} />
       <Suspense fallback={<div className="nb-loading" aria-busy="true" />}>
@@ -411,6 +436,11 @@ const BLOCK_RENDERERS: Record<BlockName, (p: BlockProps) => ReactNode> = {
   ),
   practice: ({ node }) => <PracticeSlot node={node} />,
   viz: ({ node }) => <VizSlot node={node} />,
+  machine: ({ node }) => <MachineSlot node={node} />,
+  strings: ({ node }) => <StringsSlot node={node} />,
+  mock: ({ node, children }) => <MockSlot node={node}>{children}</MockSlot>,
+  pattern: ({ node }) => <PatternSlot node={node} />,
+  regex: ({ node }) => <RegexSlot node={node} />,
   lab: ({ node }) => <LabSlot node={node} />,
   table: ({ node, children }) => (
     <Frame node={node} as="figure" icon="grid" kicker="Table" title={label(node, 'title')}>
@@ -495,7 +525,9 @@ function Example({ node }: { node: DirectiveNode }) {
   const isStep = (c: Node): c is DirectiveNode => c.t === 'block' && c.name === 'step'
   const steps = node.c.filter(isStep)
   const answer = node.c.find((c): c is DirectiveNode => c.t === 'block' && c.name === 'answer')
-  const problem = node.c.filter((c) => c !== answer && !isStep(c))
+  // A folded example (view="row") may end with a figure that shows its answer.
+  const ending = answer ? node.c.slice(node.c.indexOf(answer) + 1) : []
+  const problem = node.c.filter((c) => c !== answer && !isStep(c) && !ending.includes(c))
   const [shown, setShown] = useState(useNotes()?.expandExamples ? steps.length : 0)
   const listId = useId()
   const all = shown >= steps.length
@@ -520,8 +552,8 @@ function Example({ node }: { node: DirectiveNode }) {
         <ExampleRelated node={node} />
       </Frame>
     )
-  return (
-    <Frame node={node} icon="edit" kicker="Worked example" title={title} className="nb-example--steps">
+  const card = (
+    <>
       <div className="nb-ex-problem">
         <span className="nb-ex-problem-label">Problem</span>
         <Nodes nodes={problem} />
@@ -542,7 +574,7 @@ function Example({ node }: { node: DirectiveNode }) {
               <Nodes nodes={st.c} />
               {st.attrs.why && (
                 <p className="nb-ex-why">
-                  <span className="nb-ex-why-label">Why:</span> {st.attrs.why}
+                  <span className="nb-ex-why-label">Why:</span> {st.why ? <Inlines nodes={st.why} /> : st.attrs.why}
                 </p>
               )}
             </div>
@@ -556,6 +588,12 @@ function Example({ node }: { node: DirectiveNode }) {
             <Nodes nodes={answer.c} />
           </div>
         </div>
+      )}
+      {all && ending.length > 0 && <Nodes nodes={ending} />}
+      {all && node.attrs.adds && (
+        <p className="nb-ex-adds">
+          <b>New here:</b> {node.attrs.adds}
+        </p>
       )}
       <div className="nb-ex-controls">
         {!all ? (
@@ -577,6 +615,17 @@ function Example({ node }: { node: DirectiveNode }) {
         )}
       </div>
       {all && <ExampleRelated node={node} />}
+    </>
+  )
+  if (node.attrs.view === 'row')
+    return (
+      <QuestionRow node={node} tag="Example" facts={LEVEL[node.attrs.level!]}>
+        <div className="nb nb-example nb-example--steps nb-example--row">{card}</div>
+      </QuestionRow>
+    )
+  return (
+    <Frame node={node} icon="edit" kicker="Worked example" title={title} className="nb-example--steps">
+      {card}
     </Frame>
   )
 }
@@ -608,10 +657,141 @@ function PyqEmbedSlot({ id }: { id: string }) {
   return <PyqEmbed id={id} topics={ctx?.pyqTopics ?? []} />
 }
 
+/** A question folded to one line; the full card (answer checking and solution) opens in place. */
+function QuestionRow({ node, tag, facts, children }: { node: DirectiveNode; tag: string; facts: string; children: ReactNode }) {
+  const did = useDomId()
+  const [open, setOpen] = useState(false)
+  const panel = `${did(node.id)}-q`
+  return (
+    <div id={did(node.id)} data-block={node.name} data-block-id={node.id} data-depth={node.depth} className="nb-qrow" data-open={open || undefined}>
+      <button type="button" className="nb-qrow-btn" aria-expanded={open} aria-controls={panel} onClick={() => setOpen((o) => !o)}>
+        <span className="nb-qrow-tag">{tag}</span>
+        <span className="nb-qrow-title">{node.attrs.title}</span>
+        <span className="nb-qrow-facts">{facts}</span>
+        <ChevronDown size={16} className="nb-qrow-icon" aria-hidden="true" />
+      </button>
+      <div id={panel} className="nb-qrow-body" hidden={!open}>
+        {open && children}
+      </div>
+    </div>
+  )
+}
+
+const factsOf = (marks: number | null | undefined, type: string) => [marks ? `${marks} mark${marks === 1 ? '' : 's'}` : null, TYPE_WORD[type] ?? type].filter(Boolean).join(' · ')
+
+function PyqRow({ node }: { node: DirectiveNode }) {
+  const link = useNotes()?.pyqLinks?.find((l) => l.id === node.attrs.id)
+  return (
+    <QuestionRow node={node} tag={`GATE ${link?.year ?? ''}`} facts={link ? factsOf(link.marks, link.type) : ''}>
+      <Suspense fallback={<div className="nb-loading" aria-busy="true" />}>
+        <PyqEmbed id={node.attrs.id!} />
+      </Suspense>
+    </QuestionRow>
+  )
+}
+const TYPE_WORD: Record<string, string> = { DESC: 'written answer', TF: 'true or false', FILL: 'fill in' }
+
+function MachineSlot({ node }: { node: DirectiveNode }) {
+  const ctx = useNotes()
+  const did = useDomId()
+  const spec = ctx?.machines?.[node.attrs.spec!]
+  if (!spec) return null
+  return (
+    <div id={did(node.id)} data-block="machine" data-block-id={node.id} data-depth={node.depth} className="nb nb-viz nr-figure nb-machine">
+      <p className="nr-figure-label">
+        <span className="nr-fig-no" />
+        {spec.title}
+      </p>
+      <Suspense fallback={<div className="nb-machine-wait" aria-busy="true" />}>
+        <FigureByKind spec={spec} />
+      </Suspense>
+    </div>
+  )
+}
+
+function StringsSlot({ node }: { node: DirectiveNode }) {
+  const ctx = useNotes()
+  const did = useDomId()
+  const spec = ctx?.strings?.[node.attrs.spec!]
+  if (!spec) return null
+  return (
+    <div id={did(node.id)} data-block="strings" data-block-id={node.id} data-depth={node.depth} className="nb nb-viz nr-figure nb-machine">
+      <p className="nr-figure-label">
+        <span className="nr-fig-no" />
+        {spec.title}
+      </p>
+      <Suspense fallback={<div className="nb-machine-wait" aria-busy="true" />}>
+        <StringsFigure spec={spec} />
+      </Suspense>
+    </div>
+  )
+}
+
+function MockSlot({ node, children }: { node: DirectiveNode; children: ReactNode }) {
+  const did = useDomId()
+  return (
+    <Suspense fallback={<div className="nb-loading" aria-busy="true" />}>
+      <TimedTest node={node} domId={did(node.id)}>
+        {children}
+      </TimedTest>
+    </Suspense>
+  )
+}
+
+const TEST_WORD = { right: 'Right', wrong: 'Wrong', skipped: 'Not answered' }
+/** What the row of a question in a timed test says at its left. */
+function testTag(test: TestState, id: string) {
+  if (test.phase === 'open') return 'Practice'
+  return test.phase === 'done' ? TEST_WORD[test.outcomes[id]] : test.outcomes[id] === 'skipped' ? 'Open' : 'Answered'
+}
+
+function PatternSlot({ node }: { node: DirectiveNode }) {
+  const ctx = useNotes()
+  const did = useDomId()
+  const spec = ctx?.patterns?.[node.attrs.spec!]
+  if (!spec) return null
+  return (
+    <div id={did(node.id)} data-block="pattern" data-block-id={node.id} data-depth={node.depth} className="nb nb-viz nr-figure nb-machine">
+      <p className="nr-figure-label">
+        <span className="nr-fig-no" />
+        {spec.title}
+      </p>
+      <Suspense fallback={<div className="nb-machine-wait" aria-busy="true" />}>
+        <PatternFigure spec={spec} />
+      </Suspense>
+    </div>
+  )
+}
+
+function RegexSlot({ node }: { node: DirectiveNode }) {
+  const ctx = useNotes()
+  const did = useDomId()
+  const spec = ctx?.regex?.[node.attrs.spec!]
+  if (!spec) return null
+  return (
+    <div id={did(node.id)} data-block="regex" data-block-id={node.id} data-depth={node.depth} className="nb nb-viz nr-figure nb-machine">
+      <p className="nr-figure-label">
+        <span className="nr-fig-no" />
+        {spec.title}
+      </p>
+      <Suspense fallback={<div className="nb-machine-wait" aria-busy="true" />}>
+        <RegexFigure spec={spec} />
+      </Suspense>
+    </div>
+  )
+}
+
 function PracticeSlot({ node }: { node: DirectiveNode }) {
   const ctx = useNotes()
   const q = ctx?.practice[node.attrs.id!]
   const did = useDomId()
+  const test = useTest()
+  if (q && node.attrs.view === 'row')
+    return (
+      <QuestionRow node={node} tag={test ? testTag(test, q.id) : 'Practice'} facts={factsOf(q.marks, q.type)}>
+        <PracticeEmbed q={q} />
+      </QuestionRow>
+    )
   // The shared question card brings its own masthead, so no frame header here.
   return (
     <div id={did(node.id)} data-block={node.name} data-block-id={node.id} data-depth={node.depth} className="nb nb-practice nb-bare">

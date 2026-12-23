@@ -1,0 +1,7 @@
+{
+ "kind": "adder",
+ "title": "One pair of zeros more",
+ "hint": "The last step only empties the carry.",
+ "a": "011",
+ "b": "001"
+}

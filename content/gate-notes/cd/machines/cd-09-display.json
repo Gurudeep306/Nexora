@@ -1,0 +1,42 @@
+{
+  "kind": "compiler",
+  "view": "runtime/display",
+  "title": "One pointer for each level",
+  "hint": "d[1] is for main, d[2] for procedures written in main, and so on.",
+  "data": {
+    "tries": [
+      {
+        "name": "Same level",
+        "lines": [
+          "void main() {",
+          "  int x = 1;",
+          "  void r() {",
+          "    print(x);",
+          "  }",
+          "  void q(n) {",
+          "    if (n == 0) r();",
+          "    else q(n - 1);",
+          "  }",
+          "  q(1);",
+          "}"
+        ]
+      },
+      {
+        "name": "Three levels",
+        "lines": [
+          "void main() {",
+          "  int x = 1;",
+          "  void p() {",
+          "    int y = 2;",
+          "    void q() {",
+          "      print(x, y);",
+          "    }",
+          "    q();",
+          "  }",
+          "  p();",
+          "}"
+        ]
+      }
+    ]
+  }
+}

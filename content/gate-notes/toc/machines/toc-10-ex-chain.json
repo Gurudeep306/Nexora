@@ -1,0 +1,12 @@
+{
+  "kind": "decide",
+  "title": "One fact along two arrows",
+  "scene": "chain",
+  "names": [
+    "A",
+    "B",
+    "C"
+  ],
+  "known": 2,
+  "fact": "RE"
+}

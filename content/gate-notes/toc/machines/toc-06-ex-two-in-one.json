@@ -1,0 +1,15 @@
+{
+  "kind": "grammar",
+  "view": "cyk",
+  "title": "Four pairs, one rule",
+  "hint": "For aaa the B is used.",
+  "rules": [
+    "S → AB | a",
+    "A → a",
+    "B → AS | b"
+  ],
+  "tries": [
+    "aa",
+    "aaa"
+  ]
+}

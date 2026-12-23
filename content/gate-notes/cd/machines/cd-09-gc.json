@@ -1,0 +1,34 @@
+{
+  "kind": "compiler",
+  "view": "runtime/gc",
+  "title": "Which objects can be thrown away?",
+  "hint": "Run the cycle with counts first, then with mark and sweep.",
+  "data": {
+    "tries": [
+      {
+        "name": "A cycle",
+        "lines": [
+          "a = new",
+          "b = new",
+          "a.next = b",
+          "b.next = a",
+          "a = null",
+          "b = null"
+        ]
+      },
+      {
+        "name": "A list",
+        "lines": [
+          "a = new",
+          "b = new",
+          "a.next = b",
+          "c = new",
+          "b.next = c",
+          "c = null",
+          "b = null",
+          "a = null"
+        ]
+      }
+    ]
+  }
+}

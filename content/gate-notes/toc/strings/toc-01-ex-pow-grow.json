@@ -1,0 +1,10 @@
+{
+  "title": "ε and one zero",
+  "hint": "Each power reaches one length further.",
+  "kind": "powers",
+  "lengths": {
+    "first": 1,
+    "every": 0,
+    "eps": true
+  }
+}

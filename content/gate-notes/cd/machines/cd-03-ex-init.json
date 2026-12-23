@@ -1,0 +1,26 @@
+{
+  "kind": "compiler",
+  "view": "repair/both",
+  "title": "An optional value",
+  "data": {
+    "left": {
+      "name": "G1",
+      "rules": [
+        "D → int id V ;",
+        "V → = num | ε"
+      ]
+    },
+    "right": {
+      "name": "G2",
+      "rules": [
+        "D → int id = V ;",
+        "V → num | ε"
+      ]
+    },
+    "tries": [
+      "int id ;",
+      "int id = num ;",
+      "int id = ;"
+    ]
+  }
+}
