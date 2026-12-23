@@ -15,38 +15,38 @@ const DOT = '·'
 
 /**
  * The two counters and the paper they print on. Everything printed goes
- * through it. `inner` names the inner counter where the program gives it no
- * name (Rust's `for _ in`).
+ * through it. `counters` names them, the outer one first; the inner one is a
+ * plain "star" where the program gives it no name (Rust's `for _ in`).
  */
-function press(t: Tracer, rows: number, cols: number, inner = 'column c', outer = 'row r') {
-  const hands = t.grid('hands', [['', '']], { label: 'The two counters', colLabels: [outer, inner] })
-  const paper = t.grid('paper', Array.from({ length: rows }, () => Array<string>(cols).fill('')), { label: 'The screen' })
+function press(t: Tracer, rows: number, cols: number, counters = 'row r, column c') {
+  const hands = t.array('hands', ['', ''], { label: counters, inline: true })
+  const paper = t.grid('paper', Array.from({ length: rows }, () => Array<string>(cols).fill('')), { label: 'The screen', dense: true })
   // What isn't printed yet is a ghost, so the shape is what stands out.
   for (let r = 0; r < rows; r++) for (let c = 0; c < cols; c++) paper.role(r, c, 'dim')
   let line = ''
   return {
     /** The outer counter moves; the inner one has not started. */
     row(r: number) {
-      hands.clear().set(0, 0, r)
-      hands.set(0, 1, '')
-      hands.role(0, 0, 'active')
+      hands.clear().role(0, 'active')
+      hands.set(0, r)
+      hands.set(1, '')
       line = ''
     },
     /** The inner loop starts again at 1. */
     again() {
-      hands.clear().set(0, 1, 1)
-      hands.role(0, 1, 'active')
+      hands.clear().role(1, 'active')
+      hands.set(1, 1)
     },
     /** The inner counter is at `c`, and that cell is looked at before anything is printed in it. */
     look(r: number, c: number) {
-      hands.clear().set(0, 1, c)
-      hands.role(0, 1, 'active')
+      hands.clear().role(1, 'active')
+      hands.set(1, c)
       paper.keep('dim')
       paper.role(r - 1, c - 1, 'active')
     },
     /** One print. `at` is where it lands on the paper; `c` is what the inner counter shows. */
     put(r: number, at: number, c: number, text: string, shown = text) {
-      hands.clear().set(0, 1, c)
+      hands.clear().set(1, c)
       paper.keep('dim')
       paper.set(r - 1, at - 1, shown)
       paper.role(r - 1, at - 1, 'active')
@@ -54,7 +54,7 @@ function press(t: Tracer, rows: number, cols: number, inner = 'column c', outer 
     },
     /** Several prints shown as one step: `texts` go in from `at` on, and the counter ends at `c`. */
     run(r: number, at: number, c: number, texts: string[], shown = texts) {
-      hands.clear().set(0, 1, c)
+      hands.clear().set(1, c)
       paper.keep('dim')
       texts.forEach((x, i) => {
         paper.set(r - 1, at - 1 + i, shown[i])
@@ -93,7 +93,7 @@ export const rect: Algorithm = {
     const named = lang !== 'rust'
     const at = (r: number, c?: number): Record<string, number> => (named ? (c === undefined ? { r } : { r, c }) : {})
     return trace((t) => {
-      const p = named ? press(t, rows, cols) : press(t, rows, cols, 'star', 'row')
+      const p = named ? press(t, rows, cols) : press(t, rows, cols, 'row, star')
       const stars = (n: number) => Array<string>(n).fill('*')
       t.step('start', `${s(rows, 'row')} of ${s(cols, 'star')}: one loop inside another.`, {})
       for (let r = 1; r <= rows; r++) {
@@ -143,7 +143,7 @@ export const triangle: Algorithm = {
     const named = lang !== 'rust'
     const at = (r: number, c?: number): Record<string, number> => (named && c !== undefined ? { n, r, c } : { n, r })
     return trace((t) => {
-      const p = press(t, n, n, named ? undefined : 'star')
+      const p = press(t, n, n, named ? undefined : 'row r, star')
       t.step('start', 'The same two loops, but the inner one stops earlier.', { n })
       for (let r = 1; r <= n; r++) {
         p.row(r)
@@ -185,7 +185,7 @@ export const pyramid: Algorithm = {
     const named = lang !== 'rust'
     const at = (r: number, c?: number): Record<string, number> => (named && c !== undefined ? { n, r, c } : { n, r })
     return trace((t) => {
-      const p = press(t, n, 2 * n - 1, named ? undefined : 'print')
+      const p = press(t, n, 2 * n - 1, named ? undefined : 'row r, print')
       t.step('start', 'Printing starts at the left. To move in, print spaces first.', { n })
       for (let r = 1; r <= n; r++) {
         const gap = n - r
