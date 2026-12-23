@@ -6,6 +6,7 @@
   :root[data-ui='ink'], and :is(.rf-prose, body) beats the reader's resets.
 */
 :root[data-ui='ink'] .plb { min-inline-size: 0; margin-block: var(--s7) 0; }
+:root[data-ui='ink'] :is(.rf-prose, body) .plb + .nr-check { margin-block-start: var(--s7); }
 :root[data-ui='ink'] .plb-head { display: flex; align-items: baseline; justify-content: space-between; gap: var(--s3); margin-block-end: var(--s2); }
 :root[data-ui='ink'] :is(.rf-prose, body) .plb-h { margin: 0; color: var(--text); font: var(--w-label) var(--t-h3, 1.125rem) / var(--lh-sm) var(--font-ui); }
 :root[data-ui='ink'] :is(.rf-prose, body) .plb-say { max-inline-size: 68ch; margin: 0 0 var(--s3); color: var(--text); font: var(--w-ui) var(--t-ui) / var(--lh-read) var(--font-ui); }
