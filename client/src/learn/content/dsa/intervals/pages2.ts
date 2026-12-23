@@ -1,0 +1,311 @@
+import type { Page } from '../../../types'
+
+/* Intervals, lessons 4–6: meeting rooms, the sweep line with difference arrays, and coordinate compression. */
+
+export const rooms: Page = {
+  id: 'rooms',
+  title: 'Meeting rooms and maximum overlap',
+  summary: 'The fewest rooms for a set of meetings equals the most meetings running at one moment. A min-heap of end times or a sweep over start and end events finds it in O(n log n).',
+  minutes: 10,
+  blocks: [
+    {
+      t: 'md',
+      md: `A college has seven lectures today, with times. How many classrooms does it need? Booking a new room for every lecture wastes rooms. Reuse a room as soon as it is **free**, and open a new one only when every room is busy.`,
+    },
+    {
+      t: 'md',
+      md: `Sort lectures by start. For each room, remember **when it becomes free**. A new lecture checks the room that frees **earliest**: if that room is already free, take it; if not, no room is free, so open one. A **min-heap** of end times gives the earliest in O(log n).`,
+    },
+    {
+      t: 'viz',
+      algo: 'iv-rooms',
+      caption: 'Each cell shows the room its lecture got. Pause and predict which room the next lecture takes.',
+      ask: [{ at: 'reuse', nth: 1, q: 'iv-q-rooms-which' }],
+    },
+    {
+      t: 'code',
+      title: 'Minimum rooms with a min-heap',
+      code: {
+        cpp: `int minRooms(vector<array<int,2>> v) {          // half-open [s, e)
+    sort(v.begin(), v.end());
+    priority_queue<int, vector<int>, greater<int>> ends;
+    for (auto& [s, e] : v) {
+        if (!ends.empty() && ends.top() <= s) ends.pop();   // reuse that room
+        ends.push(e);
+    }
+    return ends.size();
+}`,
+        java: `static int minRooms(int[][] v) {
+    Arrays.sort(v, (x, y) -> Integer.compare(x[0], y[0]));
+    PriorityQueue<Integer> ends = new PriorityQueue<>();
+    for (int[] m : v) {
+        if (!ends.isEmpty() && ends.peek() <= m[0]) ends.poll();
+        ends.add(m[1]);
+    }
+    return ends.size();
+}`,
+        python: `import heapq
+def min_rooms(v):
+    v.sort()
+    ends = []
+    for s, e in v:
+        if ends and ends[0] <= s:
+            heapq.heapreplace(ends, e)   # reuse: pop, then push
+        else:
+            heapq.heappush(ends, e)      # open a room
+    return len(ends)`,
+        js: `// JavaScript has no heap; the sweep below is shorter. Or sort starts and ends:
+function minRooms(v) {
+  const S = v.map((m) => m[0]).sort((a, b) => a - b);
+  const E = v.map((m) => m[1]).sort((a, b) => a - b);
+  let rooms = 0, j = 0;
+  for (let i = 0; i < S.length; i++) {
+    if (E[j] <= S[i]) j++;     // a room was freed in time
+    else rooms++;              // every room is busy
+  }
+  return rooms;
+}`,
+        c: `int cmp_int(const void *p, const void *q) {
+    int x = *(const int *)p, y = *(const int *)q;
+    return (x > y) - (x < y);
+}
+/* starts and ends sorted separately: the two-pointer form of the heap */
+int min_rooms(int *S, int *E, int n) {
+    qsort(S, n, sizeof(int), cmp_int);
+    qsort(E, n, sizeof(int), cmp_int);
+    int rooms = 0, j = 0;
+    for (int i = 0; i < n; i++) {
+        if (E[j] <= S[i]) j++;
+        else rooms++;
+    }
+    return rooms;
+}`,
+      },
+    },
+    {
+      t: 'md',
+      md: `Another view of the same answer: split each meeting into two **events**, +1 at its start and −1 at its end. Sort them by time and walk, keeping a running **count**. The largest count is the most meetings at one moment, which is exactly the number of rooms.`,
+    },
+    {
+      t: 'viz',
+      algo: 'iv-sweep',
+      caption: 'A vertical line sweeps left to right and stops only at events. Pause and predict the count.',
+      ask: [{ at: 'event', nth: 4, q: 'iv-q-sweep-count' }],
+    },
+    {
+      t: 'idea',
+      md: '**Rooms needed = maximum overlap.** At the busiest moment k meetings run, so k rooms are necessary; the heap never opens a room unless every room is busy, so k are also enough.',
+      points: ['Heap of end times: O(n log n)', 'Events +1 / −1, sorted: O(n log n)', 'At equal times, process ends first for half-open meetings'],
+    },
+    {
+      t: 'callout',
+      kind: 'pitfall',
+      title: 'The tie at equal times',
+      md: 'With half-open meetings, [1, 3) and [3, 5) share no moment. Sort an end at time 3 **before** a start at time 3, or the count briefly reads 2. For closed intervals that touch, it is the other way round: starts first.',
+    },
+    { t: 'check', ids: ['iv-q-rooms-count', 'iv-q-rooms-why', 'iv-q-can-attend', 'iv-q-sweep-tie', 'iv-q-sweep-max', 'iv-q-rooms-match', 'iv-q-heap-top'] },
+  ],
+}
+
+export const sweep: Page = {
+  id: 'sweep',
+  title: 'Events, difference arrays and the sweep line',
+  summary: 'When times are small whole numbers, a difference array marks each interval in O(1) and one prefix sum gives the load at every point. For queries, sorted starts and ends answer "how many contain x?" in O(log n).',
+  minutes: 10,
+  blocks: [
+    {
+      t: 'md',
+      md: `A bus with 5 seats runs from stop 0 to stop 10. Booking 1 carries 2 people from stop 1 to 5, booking 2 carries 3 people from 3 to 7. Does the bus ever overflow? Adding each booking to every stop is slow for long trips.`,
+    },
+    {
+      t: 'md',
+      md: `Mark only the **changes**: d[s] += p where people board and d[e] −= p where they leave. The running sum of d at stop x is exactly the load at x. Each booking costs two writes, whatever its length. This is the prefix-sum chapter's **difference array**, now on a timeline.`,
+    },
+    {
+      t: 'viz',
+      algo: 'iv-diff',
+      caption: 'Two writes per booking, then one sweep. Pause and predict the load at the next stop.',
+      ask: [{ at: 'sum', nth: 4, q: 'iv-q-diff-load' }],
+    },
+    {
+      t: 'code',
+      title: 'Load at every stop with a difference array',
+      code: {
+        cpp: `bool fits(const vector<array<int,3>>& trips, int cap, int stops) {
+    vector<long long> d(stops + 2, 0);
+    for (auto& [p, s, e] : trips) { d[s] += p; d[e] -= p; }
+    long long load = 0;
+    for (int x = 0; x <= stops; x++) {
+        load += d[x];
+        if (load > cap) return false;
+    }
+    return true;
+}`,
+        java: `static boolean fits(int[][] trips, int cap, int stops) {
+    long[] d = new long[stops + 2];
+    for (int[] t : trips) { d[t[1]] += t[0]; d[t[2]] -= t[0]; }
+    long load = 0;
+    for (int x = 0; x <= stops; x++) {
+        load += d[x];
+        if (load > cap) return false;
+    }
+    return true;
+}`,
+        python: `def fits(trips, cap, stops):
+    d = [0] * (stops + 2)
+    for p, s, e in trips:
+        d[s] += p
+        d[e] -= p
+    load = 0
+    for x in range(stops + 1):
+        load += d[x]
+        if load > cap:
+            return False
+    return True`,
+        js: `function fits(trips, cap, stops) {
+  const d = new Array(stops + 2).fill(0);
+  for (const [p, s, e] of trips) { d[s] += p; d[e] -= p; }
+  let load = 0;
+  for (let x = 0; x <= stops; x++) {
+    load += d[x];
+    if (load > cap) return false;
+  }
+  return true;
+}`,
+        c: `int fits(int (*trips)[3], int n, int cap, int stops, long long *d) {
+    for (int x = 0; x <= stops + 1; x++) d[x] = 0;
+    for (int i = 0; i < n; i++) { d[trips[i][1]] += trips[i][0]; d[trips[i][2]] -= trips[i][0]; }
+    long long load = 0;
+    for (int x = 0; x <= stops; x++) {
+        load += d[x];
+        if (load > cap) return 0;
+    }
+    return 1;
+}`,
+      },
+    },
+    {
+      t: 'callout',
+      kind: 'note',
+      title: 'Closed intervals in a difference array',
+      md: 'For [s, e] with both ends included, subtract at **e + 1**, not e. Size the array one larger so e + 1 always fits.',
+    },
+    {
+      t: 'md',
+      md: `Now the times are huge, and many questions ask "how many intervals contain x?". Sort all **starts** in one array and all **ends** in another. The intervals containing x are those that have started (s ≤ x) minus those already over (e < x). Two binary searches per question.`,
+    },
+    {
+      t: 'viz',
+      algo: 'iv-stab',
+      caption: 'Starts and ends are sorted apart; pairs no longer matter. Pause and predict how many ends come before x.',
+      ask: [{ at: 'starts', nth: 2, q: 'iv-q-stab-ends' }],
+    },
+    {
+      t: 'idea',
+      md: '**Sweep line**: only the moments where something starts or ends matter. Small coordinates: a difference array. Huge coordinates: sort the events, or sort starts and ends and binary search.',
+      points: ['Difference array: O(n + T)', 'Events sorted: O(n log n)', 'Point queries: O(log n) each after sorting'],
+    },
+    {
+      t: 'complexity',
+      rows: [
+        { op: 'mark n intervals, then prefix sum', time: 'O(n + T)', space: 'O(T)', note: 'T = largest time' },
+        { op: 'sweep over 2n sorted events', time: 'O(n log n)', space: 'O(n)' },
+        { op: 'q point queries with sorted starts and ends', time: 'O((n + q) log n)', space: 'O(n)' },
+      ],
+    },
+    { t: 'check', ids: ['iv-q-diff-why', 'iv-q-diff-closed', 'iv-q-diff-result', 'iv-q-stab-formula', 'iv-q-stab-value', 'iv-q-diff-fill', 'iv-q-sweep-choose'] },
+  ],
+}
+
+export const compress: Page = {
+  id: 'compress',
+  title: 'Coordinate compression',
+  summary: 'When values are huge but few, replace each by its rank among the distinct values. Arrays, difference arrays and later Fenwick trees then work on indices 0 to n − 1.',
+  minutes: 9,
+  blocks: [
+    {
+      t: 'md',
+      md: `Intervals span times up to 10⁹, but there are only 10⁵ of them. A difference array of size 10⁹ will not fit in memory. Yet only **2 × 10⁵ endpoints** exist, and between two neighbouring endpoints nothing changes.`,
+    },
+    {
+      t: 'md',
+      md: `**Compress**: sort the values, drop repeats, and replace each value by its index in that list. 1,000,000 → 3, 7 → 0, 300 → 2. Order and equality survive, which is all most algorithms use. Finding each index is one binary search.`,
+    },
+    {
+      t: 'viz',
+      algo: 'iv-compress',
+      caption: 'Huge values become small indices with the same order. Pause and predict the next compressed value.',
+      ask: [{ at: 'unique', nth: 1, q: 'iv-q-compress-rank' }],
+    },
+    {
+      t: 'code',
+      title: 'Compress values to 0 … m − 1',
+      code: {
+        cpp: `vector<int> compress(const vector<long long>& a) {
+    vector<long long> u(a);
+    sort(u.begin(), u.end());
+    u.erase(unique(u.begin(), u.end()), u.end());
+    vector<int> c(a.size());
+    for (size_t i = 0; i < a.size(); i++)
+        c[i] = lower_bound(u.begin(), u.end(), a[i]) - u.begin();
+    return c;
+}`,
+        java: `static int[] compress(long[] a) {
+    long[] u = Arrays.stream(a).sorted().distinct().toArray();
+    int[] c = new int[a.length];
+    for (int i = 0; i < a.length; i++) c[i] = Arrays.binarySearch(u, a[i]);
+    return c;
+}`,
+        python: `from bisect import bisect_left
+def compress(a):
+    u = sorted(set(a))
+    return [bisect_left(u, x) for x in a]
+# or: rank = {x: i for i, x in enumerate(u)}; [rank[x] for x in a]`,
+        js: `function compress(a) {
+  const u = [...new Set(a)].sort((x, y) => x - y);
+  const rank = new Map(u.map((x, i) => [x, i]));
+  return a.map((x) => rank.get(x));
+}`,
+        c: `int cmp_ll(const void *p, const void *q) {
+    long long x = *(const long long *)p, y = *(const long long *)q;
+    return (x > y) - (x < y);
+}
+/* u: scratch of size n; c: output ranks. Returns the number of distinct values. */
+int compress(const long long *a, int n, long long *u, int *c) {
+    for (int i = 0; i < n; i++) u[i] = a[i];
+    qsort(u, n, sizeof u[0], cmp_ll);
+    int m = 0;
+    for (int i = 0; i < n; i++) if (i == 0 || u[i] != u[i - 1]) u[m++] = u[i];
+    for (int i = 0; i < n; i++) {
+        int lo = 0, hi = m;
+        while (lo < hi) { int md = (lo + hi) / 2; if (u[md] < a[i]) lo = md + 1; else hi = md; }
+        c[i] = lo;
+    }
+    return m;
+}`,
+      },
+    },
+    {
+      t: 'md',
+      md: `Put it together: the total length covered by intervals with huge ends. Compress all endpoints. Mark +1 and −1 at the compressed start and end, take the prefix sum, and for each gap between neighbouring endpoints add its **real length** when the count is above zero.`,
+    },
+    {
+      t: 'viz',
+      algo: 'iv-union',
+      caption: 'Indices do the counting; the real values only measure the gaps. Pause and predict the total.',
+      ask: [{ at: 'gap', nth: 3, q: 'iv-q-union-total' }],
+    },
+    {
+      t: 'idea',
+      md: '**Only order matters → compress.** Sort, remove repeats, map each value to its index. Keep the sorted list: it turns an index back into the real value when you need lengths or answers.',
+      points: ['O(n log n) to build', 'Equal values share an index', 'Gaps keep their real lengths: x[k+1] − x[k]'],
+    },
+    {
+      t: 'callout',
+      kind: 'warn',
+      title: 'Compress the queries too',
+      md: 'If later questions ask about values that were not in the input, either add them to the list before compressing, or use lower_bound and treat "not found" with care. A missing value silently maps to its neighbour.',
+    },
+    { t: 'check', ids: ['iv-q-compress-why', 'iv-q-compress-result', 'iv-q-compress-equal', 'iv-q-compress-size', 'iv-q-union-value', 'iv-q-compress-fill', 'iv-q-compress-query'] },
+  ],
+}

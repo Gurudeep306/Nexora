@@ -1,0 +1,18 @@
+{
+  "kind": "compiler",
+  "view": "ll/table",
+  "title": "A declaration",
+  "rest": "last",
+  "data": {
+    "tries": [
+      {
+        "name": "This grammar",
+        "lines": [
+          "D → int L",
+          "L → id R",
+          "R → ; id R | ε"
+        ]
+      }
+    ]
+  }
+}

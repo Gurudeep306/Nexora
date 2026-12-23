@@ -11,6 +11,7 @@ import type { Frame, Lang, Role, Structure } from './types'
 import { CallsView, OutputView, VarsView } from './views/Side'
 import { ROLE_LABEL, rolesIn } from './views/stage'
 import { MotionStage } from '@/motion/MotionStage'
+import { useInView } from '@/motion/inView'
 import { ROLE_TONE, onStageOf, traceFrames } from '@/motion/adapt/trace'
 import { registerScene, touchScene } from '@/voice/scene/active'
 import type { WhatIf } from '@/voice/scene/parse'
@@ -186,6 +187,12 @@ export interface FramePlayerProps {
   onWhatIf?: (input: WhatIf) => { say: string } | { error: string }
   /** The question the animation stops for was answered. */
   onAnswer?: (right: boolean) => void
+  /**
+   * Pause and predict: on each of these frames the player stops and shows the
+   * question under the stage; playing goes on once `resume` is called (a right
+   * answer, or Skip). Stepping by hand is never blocked.
+   */
+  stops?: { frame: number; render: (resume: () => void) => ReactNode }[]
 }
 
 const GUESS_STOP = new Set(['the', 'a', 'an', 'is', 'it', 'will', 'to', 'of', 'and', 'then', 'so', 'now', 'next', 'hoga', 'hogi', 'ho', 'ga', 'ki', 'ka', 'ke', 'se', 'aur', 'phir', 'woh', 'yeh', 'i', 'think', 'we', 'karenge', 'karega', 'karegi', 'jayega', 'jayegi', 'wala', 'wali', 'with', 'at', 'in', 'on'])
@@ -206,7 +213,7 @@ function guessScore(guess: string, frame: Frame): number {
   return hit / said.length
 }
 
-export function FramePlayer({ id, title, blurb, frames, error, header, code, codeTabs, legend, resetKey, syncTo, autoplay = true, marks, footnote, after, compact, className, onWhatIf, onAnswer }: FramePlayerProps) {
+export function FramePlayer({ id, title, blurb, frames, error, header, code, codeTabs, legend, resetKey, syncTo, autoplay = true, marks, footnote, after, compact, className, onWhatIf, onAnswer, stops }: FramePlayerProps) {
   const [idx, setIdx] = useState(0)
   const [playing, setPlaying] = useState(false)
   // One speed shared with every lesson animation (viz/speed.ts).
@@ -222,9 +229,11 @@ export function FramePlayer({ id, title, blurb, frames, error, header, code, cod
   const [voiceHit, setVoiceHit] = useState(0)
   const stageRef = useRef<HTMLDivElement>(null)
   const rootRef = useRef<HTMLDivElement>(null)
-  // Figures play by themselves once they are in view, and hold still while the
-  // reader hovers or focuses them, scrolls away, asks for less motion, or takes
-  // the controls (after which only the controls move it).
+  // Figures play by themselves whenever they come on screen (motion/inView.ts),
+  // from the start again if they had finished, and hold still while focused by
+  // keyboard, scrolled away, under reduced motion, or once the reader takes the
+  // controls. Hovering never holds one: the pointer usually rests on the figure
+  // as the page scrolls.
   const still = useReducedMotion()
   const [hold, setHold] = useState(false)
   // A question recorded in the trace (Tracer.ask): the player stops once before that step.
@@ -235,9 +244,12 @@ export function FramePlayer({ id, title, blurb, frames, error, header, code, cod
 
   // A new input or a new run starts from the first step (adjusted during
   // render, not in an effect).
+  // Pause and predict: the questions already answered or skipped (by frame).
+  const [cleared, setCleared] = useState<ReadonlySet<number>>(() => new Set())
   const [seenKey, setSeenKey] = useState(resetKey)
   if (resetKey !== seenKey) {
     setSeenKey(resetKey)
+    setCleared(new Set())
     setIdx(0)
     setPlaying(false)
     setTouched(true)
@@ -249,7 +261,15 @@ export function FramePlayer({ id, title, blurb, frames, error, header, code, cod
   const last = frames.length - 1
   const at = Math.max(0, Math.min(idx, last))
   const frame = frames[at]
-  const running = playing && at < last && !asking && !(hold && !touched)
+  // The question on this frame, until it is answered or skipped.
+  const pending = stops?.find((a) => a.frame === at && !cleared.has(a.frame))
+  const resume = (f: number) => () => {
+    setCleared((c) => new Set(c).add(f))
+    setTouched(true)
+    setPlaying(true)
+  }
+  const { seen: inView, on: onScreen } = useInView(stageRef)
+  const running = playing && onScreen && at < last && !asking && !(hold && !touched) && !pending
   const askAt = useMemo(() => frames.findIndex((f) => f.ask), [frames])
   const ask = askAt > 0 ? frames[askAt].ask! : null
   const due = !!ask && !asked && at + 1 === askAt
@@ -257,12 +277,10 @@ export function FramePlayer({ id, title, blurb, frames, error, header, code, cod
   const verdict = ask && picked !== null && at === askAt ? (picked === ask.answer ? 'right' : 'wrong') : null
 
   useEffect(() => {
-    const el = rootRef.current
-    if (!el || still || touched || typeof IntersectionObserver === 'undefined') return
-    const io = new IntersectionObserver(([e]) => setPlaying(e.isIntersecting), { threshold: 0.45 })
-    io.observe(el)
-    return () => io.disconnect()
-  }, [still, touched])
+    if (still || touched) return
+    if (inView) setIdx((i) => (i >= last ? 0 : i))
+    setPlaying(inView)
+  }, [inView, still, touched, last])
 
   // Scroll-sync: the paragraph in the middle of the screen picks the step.
   const [seen, setSeen] = useState<number | null | undefined>(syncTo)
@@ -509,9 +527,7 @@ export function FramePlayer({ id, title, blurb, frames, error, header, code, cod
       onKeyDown={onKey}
       onPointerDown={() => touchScene(id)}
       onFocusCapture={() => touchScene(id)}
-      onMouseEnter={() => setHold(true)}
-      onMouseLeave={() => setHold(false)}
-      onFocus={() => setHold(true)}
+      onFocus={(e) => e.currentTarget.matches(':focus-visible, :has(:focus-visible)') && setHold(true)}
       onBlur={(e) => !e.currentTarget.contains(e.relatedTarget as Node | null) && setHold(false)}
       className={cn('viz-player vzi outline-none', focus && 'viz-focus', className)}
       data-compact={compact || undefined}
@@ -589,6 +605,17 @@ export function FramePlayer({ id, title, blurb, frames, error, header, code, cod
                   </div>
                 </div>
               )}
+            </div>
+          )}
+          {pending && frame && (
+            <div className="viz-ask border-t border-border px-4 py-3" role="group" aria-label="Predict the next step">
+              <p className="vzi-predict-q">Paused. Predict before you go on.</p>
+              {pending.render(resume(pending.frame))}
+              <div className="mt-2 flex flex-wrap gap-2">
+                <button type="button" className="vzi-btn vzi-btn-quiet" onClick={resume(pending.frame)}>
+                  Skip and keep playing
+                </button>
+              </div>
             </div>
           )}
           {waiting && frame && at < last && (

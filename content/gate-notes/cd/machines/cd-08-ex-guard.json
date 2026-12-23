@@ -1,0 +1,17 @@
+{
+ "kind": "compiler",
+ "view": "code/condition",
+ "title": "The guard comes first",
+ "hint": "v stands for the element x[i]. Stop early never reads it here.",
+ "rest": "last",
+ "data": {
+  "tries": [
+   "i < n and v > 0"
+  ],
+  "values": [
+   "i=10 n=10 v=7",
+   "i=2 n=10 v=7"
+  ],
+  "mode": "short"
+ }
+}

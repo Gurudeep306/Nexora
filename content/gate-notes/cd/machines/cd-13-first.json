@@ -1,0 +1,12 @@
+{
+  "kind": "compiler",
+  "view": "registers/code",
+  "title": "Two values at the last line",
+  "hint": "i is initial and r is rate. The name under a node is the register that holds it.",
+  "data": {
+    "tries": [
+      "i + r * 60",
+      "i * r + 60"
+    ]
+  }
+}

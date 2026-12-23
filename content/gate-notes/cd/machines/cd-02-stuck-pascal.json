@@ -1,0 +1,12 @@
+{
+  "kind": "compiler",
+  "view": "lexer/stuck",
+  "title": "The same line in Pascal",
+  "data": {
+    "lang": "pascal",
+    "tries": [
+      "if a > 1, then b = 2",
+      "a := b & c"
+    ]
+  }
+}

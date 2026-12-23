@@ -1,0 +1,30 @@
+{
+ "kind": "compiler",
+ "view": "code/ask-ssa",
+ "title": "Rename the block",
+ "hint": "One line reads the variable it writes.",
+ "data": {
+  "lines": [
+   "a = b + c",
+   "b = a - b",
+   "a = a * b"
+  ],
+  "options": [
+   [
+    "a1 = b0 + c",
+    "a1 = b1 + c",
+    "a0 = b0 + c"
+   ],
+   [
+    "b1 = a1 - b0",
+    "b1 = a1 - b1",
+    "b1 = a0 - b0"
+   ],
+   [
+    "a2 = a1 * b1",
+    "a2 = a2 * b1",
+    "a1 = a1 * b1"
+   ]
+  ]
+ }
+}

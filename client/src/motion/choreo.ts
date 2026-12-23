@@ -18,6 +18,7 @@
 */
 import type { Arc, Block, Field, Frame, Tone } from './model.ts'
 import { FONT, refWidth, rowLift, textWidth, union, type FrameLayout, type Placed, type Rect, type Zone } from './layout.ts'
+import { allPlaces, flowPaths } from './flow.ts'
 import { easeEnter, easeExit, easeExpressive } from './bezier.ts'
 import { INK_BEATS, VALUE_FADE_MS, slideMs } from './grammar.ts'
 import { HEAD_LEN, orthoPath, pointAt, portsOf, routeOrtho, routeArc, routeStraight, slice, toD, tracksOf, type Exit, type Path, type Pt, type Track } from './route.ts'
@@ -161,6 +162,9 @@ export function routeWires(f: Frame, wires: Wire[], rects: Record<string, Rect>,
     const room = gx - left
     srcs.forEach((s, k) => lanes.set(`${s}>${gx}`, left + (room * (k + 1)) / (srcs.length + 1)))
   }
+  // Flow graphs: every arrow keeps the way worked out for the whole run (flow.ts).
+  const flows = new Map<string, Path>()
+  for (const s of f.structures) if (s.kind === 'flow' && s.flow?.length) for (const [id, p] of flowPaths(allPlaces(s, Object.fromEntries((s.order ?? []).filter((x): x is string => !!x && !!rects[x]).map((x) => [x, rects[x]]))), s.flow)) flows.set(id, p)
   // Arcs over a row stack upward so two never share a height.
   const arcs: { x0: number; x1: number; y: number }[] = []
   // Short, simple references first; long ones then find their way around them.
@@ -171,6 +175,12 @@ export function routeWires(f: Frame, wires: Wire[], rects: Record<string, Rect>,
     if (!ra || !rb) continue
     const ba = f.blocks[w.from]
     const bb = f.blocks[w.to]
+    const way = flows.get(w.id)
+    if (way) {
+      // Its words sit by the start, where the reader chooses between two arrows.
+      out.push({ ...w, path: way, labelAt: w.label ? pointAt(way.pts, Math.min(way.len / 2, 20)).p : undefined })
+      continue
+    }
     if (w.kind === 'ref') {
       const key = w.id.slice(w.from.length + 1)
       const cell = refCell(ba, ra, key)
@@ -259,15 +269,33 @@ export function routeWires(f: Frame, wires: Wire[], rects: Record<string, Rect>,
       if (path.len < 26) path = routeStraight(ra, rb, ba.shape === 'circle', bb.shape === 'circle', 20, w.directed)
       let best = path
       let bestCost = cost(path.pts)
-      for (const extra of [24, -24, 44, -44, 66, -66, 90, -90, 120, -120, 150, -150]) {
-        if (!bestCost) break
-        const alt = routeStraight(ra, rb, ba.shape === 'circle', bb.shape === 'circle', base + (two ? Math.abs(extra) : extra), w.directed)
-        const c = cost(alt.pts)
-        if (c < bestCost) {
-          best = alt
-          bestCost = c
+      const bow = (extras: number[]) => {
+        for (const extra of extras) {
+          if (!bestCost) break
+          const alt = routeStraight(ra, rb, ba.shape === 'circle', bb.shape === 'circle', base + (two ? Math.abs(extra) : extra), w.directed)
+          const c = cost(alt.pts)
+          if (c < bestCost) {
+            best = alt
+            bestCost = c
+          }
         }
       }
+      // Past a file in between, beside a lesson's code: out of one side and back into it. A wide bow would take the drawing's width.
+      const home = f.structures.find((x) => x.id === ba.of)
+      if (home?.kind === 'filemap' && home.dense) {
+        if (Math.abs(ra.x - rb.x) >= 4) bow([24, -24, 44, -44])
+        for (const turn of [-20, 20, -32, 32]) {
+          if (!bestCost) break
+          const side = turn < 0 ? 0 : 1
+          const alt = routeArc(ra, rb, { from: [side, 0.5], to: [side, 0.5], turn }, w.directed)
+          const c = cost(alt.pts)
+          if (c < bestCost) {
+            best = alt
+            bestCost = c
+          }
+        }
+      }
+      bow([24, -24, 44, -44, 66, -66, 90, -90, 120, -120, 150, -150])
       path = best
       // No curve clears them (a crowded phone layout): go round at right angles.
       if (bestCost) {

@@ -14,7 +14,7 @@ const s = "aéन🙂";   // @start,char
 console.log(s.length);   // @count
 `,
     'pl-text-escape': prog`
-const s = "a\t\"b";   // @start,plain,pair
+const s = "a\t\"";   // @start,plain,pair
 console.log(s);   // @print
 `,
     'pl-text-join': prog`

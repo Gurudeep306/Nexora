@@ -1188,7 +1188,8 @@
           "reason": "Uses the un-renamed $p$ and $q$, so it is not clear which definition is meant."
         }
       ],
-      "verification": "Data-flow: final $q_5 = (u v) + (a-b)c$, same as the original $q = uv + (a-b)c$."
+      "verification": "Data-flow: final $q_5 = (u v) + (a-b)c$, same as the original $q = uv + (a-b)c$.",
+      "shortcut": "Look only at the names before `=`. (A) writes p1 twice and is out. Then look for names that are read and never written: p2 in (C), p and q in (D). (B) is left.\n\n- **Works when:** the code is one block without jumps.\n- **Fails when:** you strike (B) for its numbers. p3, q4, p4, q5 are four different names, and that is all that counts."
     },
     "cse-2017-1-cs-13": {
       "approach": "Follow the pointer `x`: the first heap block is overwritten by the second `malloc` without being freed.",
@@ -1457,7 +1458,8 @@
           "reason": "\\$ would need $RS$ to be nullable, but $S\\to y$ always produces $y$."
         }
       ],
-      "verification": "Strings: $xzwy$ (Q followed by $w$) and $xzy$ (Q followed by $y$) are both derivable."
+      "verification": "Strings: $xzwy$ (Q followed by $w$) and $xzy$ (Q followed by $y$) are both derivable.",
+      "shortcut": "Write the shortest strings with Q marked: `x Q w y` and, with R empty, `x Q y`. The tokens right after Q are w and y: **C**.\n\n- **Works when:** Q stands at one place and the symbols after it make few strings.\n- **Fails when:** you leave out the empty choice of R. Then y is missed and you mark B."
     },
     "cse-2017-1-cs-18": {
       "approach": "Threads of one process share its address space (code, data/globals, heap, open files); each has its own stack and registers.",
@@ -3147,6 +3149,7 @@
         "number": 1024,
         "matchesKey": true
       },
+      "shortcut": "After `then` and `else` the grammar allows only an expression, so the ten `if`s stand **in a row**. In a row multiply: $2^{10}$ = **1024**.\n\n- **Works when:** no `if` can stand inside another, which you read off the grammar.\n- **Fails when:** the `then` part may be a statement. Ten `if`s, each inside the one before, have only 11 paths.",
       "pitfalls": [
         "Counting 2 × 10 = 20 (adding instead of multiplying).",
         "Assuming nested ifs — the then/else parts are expressions, not statements."
@@ -3757,6 +3760,7 @@
       }
     },
     "cse-2017-1-cs-52": {
+      "shortcut": "Cross out the numbers: they need no register. What is left is a chain, $((b + c) + d)$, joined with a single a. A chain needs 2.\n\n- **Works when:** numbers may sit inside the instruction (“immediate operands”).\n- **Fails when:** numbers must be loaded. Then $a - 1$ needs 2 as well, both sides are equal, and the answer is 3.",
       "approach": "Draw the expression tree and use Sethi–Ullman-style ordering: evaluate the deeper right subtree first with 2 registers, then the left. Constants are immediates, so they need no register.",
       "concepts": [
         "Register allocation",

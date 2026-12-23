@@ -1,0 +1,7 @@
+{
+  "kind": "compiler",
+  "view": "lr0/operator",
+  "title": "Scan every right side",
+  "hint": "Write your own grammar. Capital letters on the left are its variables.",
+  "data": {"grammars": [{"name": "Hidden operator", "rules": ["E → E A E | ( E ) | n", "A → + | *"]}, {"name": "Operators inside", "rules": ["E → E + E | E * E | ( E ) | n"]}, {"name": "With ε", "rules": ["S → a S b | ε"]}]}
+}

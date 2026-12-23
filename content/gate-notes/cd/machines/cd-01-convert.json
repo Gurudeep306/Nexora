@@ -1,0 +1,11 @@
+{
+  "kind": "compiler",
+  "view": "pipeline/phases",
+  "title": "Where does the conversion appear?",
+  "data": {
+    "tries": [
+      "area = side * 4",
+      "area = side * side"
+    ]
+  }
+}

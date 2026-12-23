@@ -16,9 +16,9 @@ const ASK_OPTION_CHARS = 32
 const GIVEAWAY = /\b(missing|forgot\w*|never (ends|stops)|forever|too (few|many|early|late|far|short)|off by one|endless|infinite|skipp(ed|ing)|swapped)\b/i
 
 /** Things to look at or do: they break up the words. */
-const BEATS = new Set(['viz', 'syntax', 'bridge', 'lab', 'breakit', 'project', 'arrange', 'make', 'check', 'compare'])
+const BEATS = new Set(['viz', 'syntax', 'bridge', 'lab', 'breakit', 'project', 'arrange', 'make', 'review', 'move', 'check', 'compare'])
 /** Which part of a pack a block's id names. */
-const PART = { syntax: 'syntax', bridge: 'bridge', lab: 'labs', breakit: 'breaks', project: 'projects', arrange: 'arrange', make: 'makes' }
+const PART = { syntax: 'syntax', bridge: 'bridge', lab: 'labs', breakit: 'breaks', project: 'projects', arrange: 'arrange', make: 'makes', review: 'reviews', move: 'moves' }
 const LANG_NAME = { python: 'Python', js: 'JavaScript' }
 
 /** Words a reader sees: a fenced block is code, a link is its text. */
@@ -44,6 +44,7 @@ function prose(b) {
     case 'lab':
       return [0, words(b.note)]
     case 'breakit':
+    case 'move':
     case 'project':
       return [words(b.say), 0]
     case 'arrange':
@@ -104,6 +105,15 @@ function changedLines(a, b) {
     } else out.add(++i)
   }
   return new Set([...out].sort((x, y) => x - y))
+}
+
+/** A mistake that ends in an error: the word its message holds, the same in every language or one for each. */
+export const stopWord = (want, l) => (typeof want.stops === 'string' ? want.stops : want.stops?.[l])
+export const stopped = (r, want, l) => r.status !== 0 && !!stopWord(want, l) && r.said.includes(stopWord(want, l))
+export function stopFaults(s, langs) {
+  const mine = langs.filter((l) => !s.langs || s.langs.includes(l))
+  const silent = (s.out ?? []).filter((o) => o && typeof o === 'object').flatMap((o) => mine.filter((l) => !stopWord(o, l)?.trim()))
+  return silent.length ? [`no word of the error message for ${[...new Set(silent)].join(', ')}; without one, any crash would get this reply`] : []
 }
 
 export function checkStop({ T, topic, second, covered, packs, solutions, slips, format, err, warn, runs, checks, record, runProgram, runProject, strict, faultOf, defaultsOf, FOREVER }) {
@@ -174,6 +184,7 @@ export function checkStop({ T, topic, second, covered, packs, solutions, slips, 
       if (b.t === 'make') {
         if (b.hints?.length !== 3) err(where, `make "${b.id}" needs three hints`)
         if (!b.tests?.length) err(where, `make "${b.id}" has no tests`)
+        if (b.from && !named.has(`makes/${b.from}`)) err(where, `make "${b.id}" goes on from "${b.from}", which is no make before it`)
       }
       if (second && b.t === 'breakit') for (const k of ['title', 'say']) if (GIVEAWAY.test(b[k] ?? '')) err(where, `breakit "${b.id}": its ${k} gives the mistake away ("${b[k].match(GIVEAWAY)[0]}"). Say what it should print instead`)
       if (second && b.t === 'make') {
@@ -184,7 +195,8 @@ export function checkStop({ T, topic, second, covered, packs, solutions, slips, 
         for (const s of list) {
           const name = `make "${b.id}" slip "${s.id}"`
           if (s.out?.length !== b.tests.length) err(where, `${name}: ${s.out?.length ?? 0} outputs for ${b.tests.length} tests`)
-          else if (s.out.every((o, i) => o !== null && tidy(o, b.exact) === tidy(b.tests[i].output, b.exact))) err(where, `${name} passes every test: it is not a mistake`)
+          else if (s.out.every((o, i) => typeof o === 'string' && tidy(o, b.exact) === tidy(b.tests[i].output, b.exact))) err(where, `${name} passes every test: it is not a mistake`)
+          for (const p of stopFaults(s, mine)) err(where, `${name}: ${p}`)
           if (!s.say?.trim() || words(s.say) > SAY_WORDS) err(where, `${name}: its reply has ${words(s.say)} words; from 1 to ${SAY_WORDS}`)
           for (const o of list) if (o !== s && o.id === s.id) err(where, `${name} is there twice`)
           const twin = list.find((o) => o !== s && JSON.stringify(o.out) === JSON.stringify(s.out) && mine.some((l) => (!o.langs || o.langs.includes(l)) && (!s.langs || s.langs.includes(l))))
@@ -261,7 +273,8 @@ export function checkStop({ T, topic, second, covered, packs, solutions, slips, 
           if (q.options.length < 2) bad.add(`"${q.q}" has no wrong option for some input`)
           if (words(q.q) > ASK_Q_WORDS) bad.add(`"${q.q}": ${words(q.q)} words; a question has at most ${ASK_Q_WORDS}`)
           for (const o of q.options) if (o.length > ASK_OPTION_CHARS) bad.add(`option "${o}" is longer than ${ASK_OPTION_CHARS} characters`)
-          for (const o of [q.q, ...q.options]) if (/undefined|NaN/.test(o)) bad.add(`"${o}" says undefined or NaN`)
+          // In JavaScript the word itself can be the answer; the other languages run the same code and still catch a slip.
+          for (const o of [q.q, ...q.options]) if (/undefined|NaN/.test(o) && !(l === 'js' && o === 'undefined')) bad.add(`"${o}" says undefined or NaN`)
         }
       }
       for (const b of bad) err(where, b)
@@ -302,6 +315,54 @@ export function checkStop({ T, topic, second, covered, packs, solutions, slips, 
       if (isNotHere(it)) {
         if (!it.instead?.trim()) err(where, `${l} says it is not here, but not what to do instead`)
         continue
+      }
+
+      if (part === 'moves') {
+        const ids = b.pieces.map((p) => p.id)
+        for (const p of ids) if (!it.pieces[p]) err(where, `${l} has no piece "${p}"`)
+        for (const p of Object.keys(it.pieces)) if (!ids.includes(p)) err(where, `${l} has a piece "${p}" the page does not show`)
+        if (ids.some((p) => !it.pieces[p])) continue
+        const lines = ids.map((p) => it.pieces[p].says).filter((s) => s !== undefined)
+        if (`${lines.join('\n')}\n` !== it.out) err(where, `${l} the lines its pieces say are not what \`out\` says`)
+        for (const p of b.pieces) {
+          const can = mine.some((o) => packs[o].moves?.[id]?.pieces?.[p.id] && format.moveLabel(it.pieces[p.id], packs[o].moves[id].pieces[p.id]) === 'trap')
+          if (can && !p.ask) err(where, `piece "${p.id}" is a trap from ${l} to another language: ask about it`)
+        }
+        const program = `${ids.map((p) => it.pieces[p].code.replace(/\n+$/, '')).join('\n')}\n`
+        later(l, where, async () => {
+          const r = await runProgram(l, program, '')
+          if (record) console.log(`--- ${where} [${l}]\n${r.stdout}${r.refused ?? ''}`)
+          return faultOf(r, it.out, { tidy: second })
+        })
+      }
+
+      if (part === 'reviews') {
+        const make = named.get(`makes/${b.make}`)?.b
+        const done = solutions[l]?.[b.make]
+        if (!make || !done) {
+          err(where, `make "${b.make}" is not a make of this stop with a solution in ${l}`)
+          continue
+        }
+        for (const id of Object.keys(it)) if (!b.points.some((p) => p.id === id)) err(where, `${l} has a point "${id}" the page does not ask`)
+        for (const { id } of b.points) {
+          const point = it[id]
+          if (!point) {
+            err(where, `${l} has nothing for "${id}"`)
+            continue
+          }
+          const [before, after] = [point.before.trimEnd(), point.after.trimEnd()]
+          if (done.split(after).length !== 2) {
+            err(where, `${l} "${id}": \`after\` must stand once, word for word, in the solution of "${b.make}"`)
+            continue
+          }
+          make.tests.forEach((t, n) =>
+            later(l, `${where} "${id}" before`, async () => {
+              const r = await runProgram(l, done.replace(after, () => before), t.input)
+              const bad = r.refused || r.ended || r.status !== 0 || tidy(r.stdout, make.exact) !== tidy(t.output, make.exact)
+              return bad ? `test ${n + 1}: the way before must work too: ${faultOf(r, t.output, { tidy: false }) ?? 'wrong spaces'}` : null
+            }),
+          )
+        }
       }
 
       if (part === 'syntax') {
@@ -434,6 +495,7 @@ export function checkStop({ T, topic, second, covered, packs, solutions, slips, 
                 if (r.refused) return `does not compile:\n${r.refused}`
                 if (want === null) return r.ended ? null : `test ${n + 1}: should never stop, but it ends`
                 if (r.ended) return `test ${n + 1}: never stops (say null for that test)`
+                if (typeof want === 'object') return stopped(r, want, l) ? null : `test ${n + 1}: should stop with ${JSON.stringify(stopWord(want, l))}, but it ${r.status ? `says:\n${r.said}` : `prints ${JSON.stringify(r.stdout.slice(0, 300))}`}`
                 if (r.status !== 0) return `test ${n + 1}: exited with ${r.status}:\n${r.said}`
                 return tidy(r.stdout, b.exact) === tidy(want, b.exact) ? null : `test ${n + 1}: prints ${JSON.stringify(r.stdout.slice(0, 300))}, not ${JSON.stringify(want)}`
               })

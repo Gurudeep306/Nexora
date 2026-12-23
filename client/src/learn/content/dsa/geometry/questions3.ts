@@ -1,0 +1,162 @@
+import type { Question } from '../../../questions/types'
+
+const T = 'geometry'
+const P = 'chapter-test'
+
+/** The chapter test: questions from every lesson. */
+export const questions3: Question[] = [
+  {
+    id: 'geo-q-t-dot', topic: T, page: P, kind: 'numeric', difficulty: 'easy',
+    title: 'A dot product',
+    prompt: 'a = (3, −2) and b = (4, 6). What is a·b?',
+    answer: 0,
+    explain: '3·4 + (−2)·6 = 12 − 12 = 0. The vectors are at a right angle.',
+  },
+  {
+    id: 'geo-q-t-cross', topic: T, page: P, kind: 'mcq', difficulty: 'easy',
+    title: 'Which way round?',
+    prompt: 'a = (1, 2) and b = (−2, 1). Which is true?',
+    options: [
+      'a × b = 5, so b is counter-clockwise from a',
+      'a × b = −5, so b is clockwise from a',
+      'a × b = 0, so they are parallel',
+      'a × b = 3',
+    ],
+    answer: 0,
+    explain: '1·1 − 2·(−2) = 1 + 4 = 5. Positive: turning from a to b goes counter-clockwise (here by exactly 90°, since a·b = 0 too).',
+  },
+  {
+    id: 'geo-q-t-orient', topic: T, page: P, kind: 'numeric', difficulty: 'easy',
+    title: 'An orientation',
+    prompt: 'A = (1, 1), B = (4, 2), C = (2, 5). What is orient(A, B, C)?',
+    answer: 11,
+    explain: 'B − A = (3, 1), C − A = (1, 4): 3·4 − 1·1 = 11. Positive, so C is left of A → B.',
+  },
+  {
+    id: 'geo-q-t-area', topic: T, page: P, kind: 'numeric', difficulty: 'medium',
+    title: 'A quadrilateral',
+    prompt: 'What is the area of the polygon (1, 0), (4, 1), (3, 4), (0, 3)?',
+    answer: 10,
+    explain: 'Terms: 1·1 − 4·0 = 1; 4·4 − 3·1 = 13; 3·3 − 0·4 = 9; 0·0 − 1·3 = −3. Sum 20, area 10. (It is a square of side √10.)',
+  },
+  {
+    id: 'geo-q-t-tri', topic: T, page: P, kind: 'numeric', difficulty: 'easy',
+    title: 'A triangle',
+    prompt: 'What is the area of the triangle (0, 0), (6, 0), (2, 5)?',
+    answer: 15,
+    explain: 'orient = 6·5 − 0·2 = 30, twice the area, so 15. Base 6 times height 5, halved, agrees.',
+  },
+  {
+    id: 'geo-q-t-seg', topic: T, page: P, kind: 'mcq', difficulty: 'medium',
+    title: 'On one line',
+    prompt: 'Do the segments (0, 0)–(2, 2) and (3, 3)–(5, 5) meet?',
+    options: [
+      'No: they lie on one line, but their ranges do not overlap',
+      'Yes: every orientation is 0',
+      'Yes, at (2.5, 2.5)',
+      'Yes: their lines are the same',
+    ],
+    answer: 0,
+    explain: 'All four orientations are 0, so the box check decides: 3 > 2, so the second starts after the first ends. The lines are the same, but the segments are apart.',
+  },
+  {
+    id: 'geo-q-t-pip', topic: T, page: P, kind: 'mcq', difficulty: 'easy',
+    title: 'Three crossings',
+    prompt: 'A ray from Q crosses a polygon’s edges 3 times. Where is Q?',
+    options: ['Inside', 'Outside', 'On the boundary', 'It cannot be told'],
+    answer: 0,
+    explain: 'Odd: inside. The ray ends outside, and each crossing switches sides, so an odd count means it started inside.',
+  },
+  {
+    id: 'geo-q-t-pick', topic: T, page: P, kind: 'numeric', difficulty: 'medium',
+    title: 'Points inside a rectangle',
+    prompt: 'The rectangle (0, 0), (4, 0), (4, 3), (0, 3) has area 12 and 14 lattice points on its boundary. How many are strictly inside?',
+    answer: 6,
+    explain: 'Pick: I = 12 − 14/2 + 1 = 6. Directly: x = 1..3 and y = 1..2 give 3·2 = 6.',
+  },
+  {
+    id: 'geo-q-t-hull', topic: T, page: P, kind: 'multi', difficulty: 'medium',
+    title: 'The hull’s corners',
+    prompt: 'Which of these points are corners of the convex hull, with collinear points dropped?',
+    options: ['(0, 0)', '(4, 0)', '(4, 4)', '(0, 4)', '(2, 2)', '(2, 0)'],
+    answers: [0, 1, 2, 3],
+    explain: 'The square’s four corners. (2, 2) is inside, and (2, 0) lies on the edge from (0, 0) to (4, 0): a straight turn, dropped.',
+  },
+  {
+    id: 'geo-q-t-hull-size', topic: T, page: P, kind: 'mcq', difficulty: 'hard',
+    title: 'Hulls can sort',
+    prompt: 'Each number x is turned into the point (x, x²) and the hull is built. Why does this show that no comparison-based hull algorithm beats O(n log n)?',
+    options: [
+      'All the points are hull corners, in sorted order of x, so the hull sorts the numbers',
+      'The parabola makes the hull have only 3 corners',
+      'Squares are slow to compute',
+      'The hull of a parabola needs n² comparisons',
+    ],
+    answer: 0,
+    explain: 'The parabola is convex, so every point is a corner, and going round the hull lists them by x. A fast hull would give a fast comparison sort, and sorting needs Ω(n log n) comparisons.',
+  },
+  {
+    id: 'geo-q-t-pick-algo', topic: T, page: P, kind: 'match', difficulty: 'easy',
+    title: 'Which algorithm?',
+    prompt: 'Match each question with the method that answers it.',
+    left: ['Is Q inside the polygon?', 'The polygon’s area', 'The two nearest points', 'The two farthest points'],
+    right: ['Ray casting', 'Shoelace formula', 'Divide and conquer with a strip', 'Hull, then rotating calipers'],
+    explain: 'Each is the chapter’s method for that question: crossings for inside, cross products round the polygon for area, the strip for nearest, and the hull with a moving pointer for farthest.',
+  },
+  {
+    id: 'geo-q-t-closest', topic: T, page: P, kind: 'mcq', difficulty: 'medium',
+    title: 'Why only the strip?',
+    prompt: 'After both halves return with best distance d, why does the merge look only at points within d of the split line?',
+    options: [
+      'A pair closer than d must cross the line, and both its points are then less than d from it',
+      'Points far from the line are already sorted',
+      'It is a guess that works on random input',
+      'Points far from the line were deleted',
+    ],
+    answer: 0,
+    explain: 'Pairs within one half are already covered by d. A closer pair has one point on each side, and a point d or more from the line is at least d from anything on the other side.',
+  },
+  {
+    id: 'geo-q-t-far', topic: T, page: P, kind: 'numeric', difficulty: 'easy',
+    title: 'Farthest squared',
+    prompt: 'The hull is the rectangle (0, 0), (5, 0), (5, 2), (0, 2). What is the largest squared distance between two of the points?',
+    answer: 29,
+    explain: 'The diagonal: 5² + 2² = 29. The farthest pair is always two hull corners; here the opposite corners.',
+  },
+  {
+    id: 'geo-q-t-bug-int', topic: T, page: P, kind: 'mcq', difficulty: 'medium',
+    title: 'Wrong answers on big inputs',
+    prompt: 'Coordinates go up to 10⁹ and the code stores cross products in a 32-bit int. Small tests pass, large ones fail. Why?',
+    options: [
+      'Each product can reach about 4·10¹⁸ and overflows 32 bits; use 64-bit integers',
+      'Cross products need floating point',
+      'The sort is unstable',
+      'Large inputs need recursion',
+    ],
+    answer: 0,
+    explain: 'Differences reach 2·10⁹ and their products 4·10¹⁸, far past 2³¹ ≈ 2.1·10⁹. A 64-bit integer holds up to about 9.2·10¹⁸, enough for the difference of two such products. Floating point would bring rounding errors instead.',
+  },
+  {
+    id: 'geo-q-t-bug-ray', topic: T, page: P, kind: 'mcq', difficulty: 'hard',
+    title: 'A ray through a corner',
+    prompt: 'A point-in-polygon test counts an edge when Q’s height is between its ends, inclusive. A point clearly inside is reported outside. Why?',
+    options: [
+      'The ray passes through a corner, which is shared by two edges and counted twice',
+      'The polygon is clockwise',
+      'The cross product overflowed',
+      'The ray should go left, not right',
+    ],
+    answer: 0,
+    explain: 'With both ends included, a corner exactly at Q’s height belongs to two edges and adds 2 crossings, flipping inside to outside. Counting an edge only when exactly one end is strictly above Q fixes it. Direction of the polygon does not matter to ray casting.',
+  },
+  {
+    id: 'geo-q-t-term', topic: T, page: P, kind: 'fill', difficulty: 'easy',
+    title: 'Finish orient',
+    prompt: 'Fill in the blank so the function returns (B − A) × (C − A).',
+    lang: 'python',
+    code: `def orient(a, b, c):
+    return (b[0] - a[0]) * (c[1] - a[1]) - (b[1] - a[1]) * [[0]]`,
+    blanks: [['(c[0] - a[0])', '(c[0]-a[0])', '(-a[0] + c[0])']],
+    explain: 'The cross product u.x·v.y − u.y·v.x with u = B − A and v = C − A. The missing factor is v.x = c[0] − a[0].',
+  },
+]

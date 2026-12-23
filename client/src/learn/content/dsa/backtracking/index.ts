@@ -1,10 +1,18 @@
 import { assembleTopic } from '../../assemble'
+import { algorithms1 } from './algorithms1'
+import { algorithms2 } from './algorithms2'
+import { algorithms3 } from './algorithms3'
+import { chooseExplore, combinations, permutations, subsets } from './pages1'
+import { chapterTest, cheatsheet, gridsAndStrings, nQueens, pruning, sudoku } from './pages2'
+import { codeQuestions } from './problems'
+import { questions } from './questions'
 
-// Placeholder until this topic is written — see client/src/learn/AUTHORING.md.
 export default assembleTopic({
   id: 'backtracking',
   title: 'Backtracking',
-  blurb: 'Subsets, permutations, combinations, N-queens, Sudoku, word search, and pruning the search tree.',
-  pages: [],
-  questions: [],
+  blurb: 'Choose, explore, un-choose: subsets, permutations, combinations and target sums, N-queens, Sudoku, word search, and pruning the search tree.',
+  pages: [chooseExplore, subsets, permutations, combinations, nQueens, sudoku, gridsAndStrings, pruning, cheatsheet, chapterTest],
+  questions,
+  codeQuestions,
+  algorithms: [...algorithms1, ...algorithms2, ...algorithms3],
 })

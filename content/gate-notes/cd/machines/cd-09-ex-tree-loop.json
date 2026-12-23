@@ -1,0 +1,22 @@
+{
+  "kind": "compiler",
+  "view": "runtime/tree",
+  "title": "A loop makes brothers",
+  "data": {
+    "tries": [
+      {
+        "name": "This program",
+        "lines": [
+          "void g(i) { }",
+          "void main() {",
+          "  int i = 0;",
+          "  while (i < 3) {",
+          "    g(i);",
+          "    i++;",
+          "  }",
+          "}"
+        ]
+      }
+    ]
+  }
+}

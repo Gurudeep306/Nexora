@@ -542,16 +542,20 @@
     1452,
     535
    ],
-   "lessons": 30,
-   "written": 7,
+   "lessons": 39,
+   "written": 9,
    "size": {
-    "w": 1896,
+    "w": 2444,
     "h": 130
    },
    "links": [
     [
+     "advanced",
+     "interview"
+    ],
+    [
      "foundations",
-     "searching-sorting"
+     "techniques"
     ],
     [
      "graphs",
@@ -566,7 +570,11 @@
      "advanced"
     ],
     [
-     "searching-sorting",
+     "start",
+     "foundations"
+    ],
+    [
+     "techniques",
      "linear"
     ],
     [
@@ -576,42 +584,15 @@
    ],
    "chapters": [
     {
-     "id": "foundations",
-     "title": "Foundations",
+     "id": "start",
+     "title": "Start here",
      "written": true,
      "lessons": [
       {
-       "id": "arrays",
-       "title": "Arrays",
-       "href": "/courses/dsa/arrays",
-       "pages": 24
-      },
-      {
-       "id": "complexity",
-       "title": "Complexity & Big-O",
-       "href": "/courses/dsa/complexity",
-       "pages": 23
-      },
-      {
-       "id": "math",
-       "title": "Math for DSA",
-       "href": "/courses/dsa/math",
-       "pages": 16
-      },
-      {
-       "id": "recursion",
-       "title": "Recursion",
-       "href": "/courses/dsa/recursion"
-      },
-      {
-       "id": "bits",
-       "title": "Bit manipulation",
-       "href": "/courses/dsa/bits"
-      },
-      {
-       "id": "strings",
-       "title": "Strings",
-       "href": "/courses/dsa/strings"
+       "id": "start",
+       "title": "Start here",
+       "href": "/courses/dsa/start",
+       "pages": 11
       }
      ],
      "at": [
@@ -620,33 +601,108 @@
      ]
     },
     {
-     "id": "searching-sorting",
-     "title": "Searching & sorting",
+     "id": "foundations",
+     "title": "Foundations",
      "written": true,
      "lessons": [
       {
-       "id": "binary-search",
-       "title": "Binary search",
-       "href": "/courses/dsa/binary-search"
+       "id": "complexity",
+       "title": "Complexity & Big-O",
+       "href": "/courses/dsa/complexity",
+       "pages": 11
       },
       {
-       "id": "sorting-basic",
-       "title": "Elementary sorts",
-       "href": "/courses/dsa/sorting-basic"
+       "id": "arrays",
+       "title": "Arrays",
+       "href": "/courses/dsa/arrays",
+       "pages": 12
       },
       {
-       "id": "sorting-advanced",
-       "title": "Merge, quick & counting sort",
-       "href": "/courses/dsa/sorting-advanced"
+       "id": "strings",
+       "title": "Strings",
+       "href": "/courses/dsa/strings",
+       "pages": 9
       },
       {
-       "id": "hashing",
-       "title": "Hashing",
-       "href": "/courses/dsa/hashing"
+       "id": "math",
+       "title": "Math for DSA",
+       "href": "/courses/dsa/math",
+       "pages": 14
+      },
+      {
+       "id": "recursion",
+       "title": "Recursion",
+       "href": "/courses/dsa/recursion",
+       "pages": 10
+      },
+      {
+       "id": "bits",
+       "title": "Bit manipulation",
+       "href": "/courses/dsa/bits",
+       "pages": 10
       }
      ],
      "at": [
       400,
+      65
+     ]
+    },
+    {
+     "id": "techniques",
+     "title": "Core techniques",
+     "written": true,
+     "lessons": [
+      {
+       "id": "hashing",
+       "title": "Hashing",
+       "href": "/courses/dsa/hashing",
+       "pages": 11
+      },
+      {
+       "id": "prefix-sums",
+       "title": "Prefix sums",
+       "href": "/courses/dsa/prefix-sums",
+       "pages": 9
+      },
+      {
+       "id": "two-pointers",
+       "title": "Two pointers",
+       "href": "/courses/dsa/two-pointers",
+       "pages": 9
+      },
+      {
+       "id": "sliding-window",
+       "title": "Sliding window",
+       "href": "/courses/dsa/sliding-window",
+       "pages": 8
+      },
+      {
+       "id": "sorting-basic",
+       "title": "Elementary sorts",
+       "href": "/courses/dsa/sorting-basic",
+       "pages": 8
+      },
+      {
+       "id": "sorting-advanced",
+       "title": "Merge, quick & counting sort",
+       "href": "/courses/dsa/sorting-advanced",
+       "pages": 11
+      },
+      {
+       "id": "binary-search",
+       "title": "Binary search",
+       "href": "/courses/dsa/binary-search",
+       "pages": 10
+      },
+      {
+       "id": "intervals",
+       "title": "Intervals & sweep line",
+       "href": "/courses/dsa/intervals",
+       "pages": 8
+      }
+     ],
+     "at": [
+      674,
       65
      ]
     },
@@ -659,33 +715,42 @@
        "id": "linked-lists",
        "title": "Linked lists",
        "href": "/courses/dsa/linked-lists",
-       "pages": 13
+       "pages": 14
       },
       {
        "id": "stacks",
        "title": "Stacks",
-       "href": "/courses/dsa/stacks"
+       "href": "/courses/dsa/stacks",
+       "pages": 10
       },
       {
        "id": "queues",
        "title": "Queues & deques",
-       "href": "/courses/dsa/queues"
+       "href": "/courses/dsa/queues",
+       "pages": 9
+      },
+      {
+       "id": "design",
+       "title": "Design problems",
+       "href": "/courses/dsa/design",
+       "pages": 9
       }
      ],
      "at": [
-      674,
+      948,
       65
      ]
     },
     {
      "id": "trees",
-     "title": "Trees & heaps",
+     "title": "Trees",
      "written": true,
      "lessons": [
       {
        "id": "binary-trees",
        "title": "Binary trees",
-       "href": "/courses/dsa/binary-trees"
+       "href": "/courses/dsa/binary-trees",
+       "pages": 14
       },
       {
        "id": "bst",
@@ -709,7 +774,7 @@
       }
      ],
      "at": [
-      948,
+      1222,
       65
      ]
     },
@@ -721,31 +786,36 @@
       {
        "id": "graph-basics",
        "title": "Graphs, BFS & DFS",
-       "href": "/courses/dsa/graph-basics"
-      },
-      {
-       "id": "shortest-paths",
-       "title": "Shortest paths",
-       "href": "/courses/dsa/shortest-paths"
-      },
-      {
-       "id": "mst-dsu",
-       "title": "MST & union-find",
-       "href": "/courses/dsa/mst-dsu"
+       "href": "/courses/dsa/graph-basics",
+       "pages": 11
       },
       {
        "id": "topo",
        "title": "Topological sort",
-       "href": "/courses/dsa/topo"
+       "href": "/courses/dsa/topo",
+       "pages": 7
+      },
+      {
+       "id": "shortest-paths",
+       "title": "Shortest paths",
+       "href": "/courses/dsa/shortest-paths",
+       "pages": 9
+      },
+      {
+       "id": "mst-dsu",
+       "title": "MST & union-find",
+       "href": "/courses/dsa/mst-dsu",
+       "pages": 8
       },
       {
        "id": "advanced-graphs",
        "title": "Advanced graphs",
-       "href": "/courses/dsa/advanced-graphs"
+       "href": "/courses/dsa/advanced-graphs",
+       "pages": 9
       }
      ],
      "at": [
-      1222,
+      1496,
       65
      ]
     },
@@ -757,52 +827,88 @@
       {
        "id": "greedy",
        "title": "Greedy algorithms",
-       "href": "/courses/dsa/greedy"
+       "href": "/courses/dsa/greedy",
+       "pages": 9
       },
       {
        "id": "backtracking",
        "title": "Backtracking",
-       "href": "/courses/dsa/backtracking"
+       "href": "/courses/dsa/backtracking",
+       "pages": 10
       },
       {
        "id": "dp-1",
        "title": "Dynamic programming I",
-       "href": "/courses/dsa/dp-1"
+       "href": "/courses/dsa/dp-1",
+       "pages": 10
       },
       {
        "id": "dp-2",
        "title": "Dynamic programming II",
-       "href": "/courses/dsa/dp-2"
+       "href": "/courses/dsa/dp-2",
+       "pages": 9
       },
       {
        "id": "dp-3",
        "title": "Dynamic programming III",
-       "href": "/courses/dsa/dp-3"
+       "href": "/courses/dsa/dp-3",
+       "pages": 11
       }
      ],
      "at": [
-      1496,
+      1770,
       65
      ]
     },
     {
      "id": "advanced",
-     "title": "Advanced & interviews",
+     "title": "Advanced",
      "written": true,
      "lessons": [
       {
        "id": "string-algorithms",
        "title": "String algorithms",
-       "href": "/courses/dsa/string-algorithms"
+       "href": "/courses/dsa/string-algorithms",
+       "pages": 9
       },
       {
-       "id": "interview",
-       "title": "Interview playbook",
-       "href": "/courses/dsa/interview"
+       "id": "advanced-ds",
+       "title": "Advanced data structures",
+       "href": "/courses/dsa/advanced-ds",
+       "pages": 9
+      },
+      {
+       "id": "geometry",
+       "title": "Geometry",
+       "href": "/courses/dsa/geometry",
+       "pages": 8
       }
      ],
      "at": [
-      1770,
+      2044,
+      65
+     ]
+    },
+    {
+     "id": "interview",
+     "title": "Interview ready",
+     "written": true,
+     "lessons": [
+      {
+       "id": "interview",
+       "title": "Interview playbook",
+       "href": "/courses/dsa/interview",
+       "pages": 9
+      },
+      {
+       "id": "companies",
+       "title": "Company rounds",
+       "href": "/courses/dsa/companies",
+       "pages": 8
+      }
+     ],
+     "at": [
+      2318,
       65
      ]
     }
@@ -3087,233 +3193,670 @@
    "short": "CD",
    "stream": "core-cs",
    "color": "#f59e0b",
+   "gate": true,
    "at": [
     1756,
     535
    ],
-   "lessons": 25,
-   "written": 0,
+   "lessons": 43,
+   "pyqs": 235,
+   "written": 14,
    "size": {
-    "w": 1348,
-    "h": 240
+    "w": 2718,
+    "h": 295
    },
    "links": [
     [
-     "z1",
-     "z2"
+     "01-compiler-pipeline",
+     "02-lexical-analysis"
     ],
     [
-     "z2",
-     "z3"
+     "02-lexical-analysis",
+     "03-grammars-for-parsing"
     ],
     [
-     "z2",
-     "z4"
+     "03-grammars-for-parsing",
+     "04-top-down-parsing"
     ],
     [
-     "z4",
-     "z5"
+     "04-top-down-parsing",
+     "05-bottom-up-parsing"
     ],
     [
-     "z5",
-     "z6"
+     "04-top-down-parsing",
+     "07-syntax-directed-translation"
+    ],
+    [
+     "05-bottom-up-parsing",
+     "06-lr-parsers"
+    ],
+    [
+     "07-syntax-directed-translation",
+     "08-intermediate-code"
+    ],
+    [
+     "08-intermediate-code",
+     "09-runtime-environments"
+    ],
+    [
+     "08-intermediate-code",
+     "13-registers"
+    ],
+    [
+     "09-runtime-environments",
+     "10-scope-and-parameters"
+    ],
+    [
+     "10-scope-and-parameters",
+     "11-local-optimisation"
+    ],
+    [
+     "11-local-optimisation",
+     "12-data-flow-analysis"
+    ],
+    [
+     "13-registers",
+     "14-revision"
     ]
    ],
    "chapters": [
     {
-     "id": "z1",
-     "title": "Compiler front end",
-     "written": false,
+     "id": "01-compiler-pipeline",
+     "title": "The compiler, end to end",
+     "written": true,
      "lessons": [
       {
-       "id": "compiler-phases",
-       "title": "Compiler phases",
-       "href": "/courses/cd/skill/compiler-phases"
-      },
-      {
-       "id": "lexical-analysis",
-       "title": "Lexical analysis",
-       "href": "/courses/cd/skill/lexical-analysis"
-      },
-      {
-       "id": "tokenizing",
-       "title": "Counting tokens",
-       "href": "/courses/cd/skill/tokenizing"
+       "id": "phases",
+       "title": "One statement through every phase",
+       "href": "/courses/cd/phases",
+       "minutes": 40,
+       "pyq": [
+        "cd/lexical",
+        "cd/icg",
+        "cd/sdt"
+       ],
+       "pyqs": 16
       },
       {
        "id": "symbol-table",
-       "title": "Symbol table",
-       "href": "/courses/cd/skill/symbol-table"
+       "title": "The symbol table",
+       "href": "/courses/cd/symbol-table",
+       "minutes": 25,
+       "pyq": [
+        "cd/runtime",
+        "cd/lexical"
+       ],
+       "pyqs": 3
+      },
+      {
+       "id": "after-the-compiler",
+       "title": "Assembler, linker, loader",
+       "href": "/courses/cd/after-the-compiler",
+       "minutes": 20,
+       "pyq": [
+        "cd/runtime"
+       ],
+       "pyqs": 6
       }
      ],
      "zone": 1,
      "at": [
       126,
-      120
+      175
      ]
     },
     {
-     "id": "z2",
-     "title": "Top-down parsing",
-     "written": false,
+     "id": "02-lexical-analysis",
+     "title": "Lexical analysis",
+     "written": true,
      "lessons": [
       {
-       "id": "parsing",
-       "title": "Parsing",
-       "href": "/courses/cd/skill/parsing"
+       "id": "tokens",
+       "title": "Tokens, lexemes and counting them",
+       "href": "/courses/cd/tokens",
+       "minutes": 35,
+       "pyq": [
+        "cd/lexical"
+       ],
+       "pyqs": 5
       },
       {
-       "id": "grammar-transformations",
-       "title": "Grammar rewriting",
-       "href": "/courses/cd/skill/grammar-transformations"
+       "id": "scanner",
+       "title": "How a scanner is built",
+       "href": "/courses/cd/scanner",
+       "minutes": 40,
+       "pyq": [
+        "cd/lexical"
+       ],
+       "pyqs": 5
+      }
+     ],
+     "zone": 1,
+     "at": [
+      400,
+      175
+     ]
+    },
+    {
+     "id": "03-grammars-for-parsing",
+     "title": "Grammars a parser can use",
+     "written": true,
+     "lessons": [
+      {
+       "id": "ambiguity",
+       "title": "Ambiguous grammars and the dangling else",
+       "href": "/courses/cd/ambiguity",
+       "minutes": 40,
+       "pyq": [
+        "cd/parsing"
+       ],
+       "pyqs": 11
       },
       {
-       "id": "first-follow",
-       "title": "FIRST & FOLLOW",
-       "href": "/courses/cd/skill/first-follow"
+       "id": "precedence",
+       "title": "Precedence and associativity",
+       "href": "/courses/cd/precedence",
+       "minutes": 45,
+       "pyq": [
+        "cd/parsing"
+       ],
+       "pyqs": 10
       },
       {
-       "id": "ll-parsing",
-       "title": "LL(1) parsing",
-       "href": "/courses/cd/skill/ll-parsing"
+       "id": "grammar-repair",
+       "title": "Left recursion and left factoring",
+       "href": "/courses/cd/grammar-repair",
+       "minutes": 45,
+       "pyq": [
+        "cd/parsing"
+       ],
+       "pyqs": 6
+      },
+      {
+       "id": "write-a-grammar",
+       "title": "Write a grammar for a language construct",
+       "href": "/courses/cd/write-a-grammar",
+       "minutes": 35,
+       "pyq": [
+        "cd/parsing"
+       ],
+       "pyqs": 4
       }
      ],
      "zone": 2,
-     "at": [
-      400,
-      120
-     ]
-    },
-    {
-     "id": "z3",
-     "title": "Bottom-up parsing",
-     "written": false,
-     "lessons": [
-      {
-       "id": "lr-parsing",
-       "title": "LR parsing",
-       "href": "/courses/cd/skill/lr-parsing"
-      },
-      {
-       "id": "slr",
-       "title": "LR(0) & SLR",
-       "href": "/courses/cd/skill/slr"
-      },
-      {
-       "id": "clr-lalr",
-       "title": "CLR & LALR",
-       "href": "/courses/cd/skill/clr-lalr"
-      },
-      {
-       "id": "operator-precedence",
-       "title": "Precedence parsing",
-       "href": "/courses/cd/skill/operator-precedence"
-      }
-     ],
-     "zone": 3,
      "at": [
       674,
       175
      ]
     },
     {
-     "id": "z4",
-     "title": "Semantic analysis",
-     "written": false,
+     "id": "04-top-down-parsing",
+     "title": "Top-down parsing",
+     "written": true,
      "lessons": [
       {
-       "id": "sdt",
-       "title": "Syntax-directed",
-       "href": "/courses/cd/skill/sdt"
+       "id": "first-follow",
+       "title": "FIRST and FOLLOW",
+       "href": "/courses/cd/first-follow",
+       "minutes": 40,
+       "pyq": [
+        "cd/parsing"
+       ],
+       "pyqs": 7
       },
+      {
+       "id": "ll1-table",
+       "title": "The LL(1) table",
+       "href": "/courses/cd/ll1-table",
+       "minutes": 35,
+       "pyq": [
+        "cd/parsing"
+       ],
+       "pyqs": 8
+      },
+      {
+       "id": "is-it-ll1",
+       "title": "Is this grammar LL(1)?",
+       "href": "/courses/cd/is-it-ll1",
+       "minutes": 40,
+       "pyq": [
+        "cd/parsing"
+       ],
+       "pyqs": 11
+      },
+      {
+       "id": "recursive-descent",
+       "title": "Recursive descent and the family of parsers",
+       "href": "/courses/cd/recursive-descent",
+       "minutes": 25,
+       "pyq": [
+        "cd/parsing",
+        "cd/runtime"
+       ],
+       "pyqs": 3
+      }
+     ],
+     "zone": 2,
+     "at": [
+      948,
+      175
+     ]
+    },
+    {
+     "id": "05-bottom-up-parsing",
+     "title": "Bottom-up parsing",
+     "written": true,
+     "lessons": [
+      {
+       "id": "shift-reduce",
+       "title": "Shift, reduce and the handle",
+       "href": "/courses/cd/shift-reduce",
+       "minutes": 30,
+       "pyq": [
+        "cd/parsing"
+       ],
+       "pyqs": 7
+      },
+      {
+       "id": "lr0-items",
+       "title": "LR(0) items, closure and goto",
+       "href": "/courses/cd/lr0-items",
+       "minutes": 30,
+       "pyq": [
+        "cd/parsing"
+       ],
+       "pyqs": 5
+      },
+      {
+       "id": "lr0-conflicts",
+       "title": "LR(0) tables and conflicts",
+       "href": "/courses/cd/lr0-conflicts",
+       "minutes": 30,
+       "pyq": [
+        "cd/parsing"
+       ],
+       "pyqs": 2
+      },
+      {
+       "id": "operator-precedence",
+       "title": "Operator precedence parsing",
+       "href": "/courses/cd/operator-precedence",
+       "minutes": 25,
+       "pyq": [
+        "cd/parsing"
+       ],
+       "pyqs": 1
+      }
+     ],
+     "zone": 3,
+     "at": [
+      1222,
+      230
+     ]
+    },
+    {
+     "id": "06-lr-parsers",
+     "title": "SLR, LALR and CLR",
+     "written": true,
+     "lessons": [
+      {
+       "id": "slr",
+       "title": "SLR(1): reduce only on FOLLOW",
+       "href": "/courses/cd/slr",
+       "minutes": 30,
+       "pyq": [
+        "cd/parsing"
+       ]
+      },
+      {
+       "id": "clr-lalr",
+       "title": "LR(1) items and merging to LALR(1)",
+       "href": "/courses/cd/clr-lalr",
+       "minutes": 45,
+       "pyq": [
+        "cd/parsing"
+       ],
+       "pyqs": 5
+      },
+      {
+       "id": "parser-power",
+       "title": "Which parsers accept this grammar?",
+       "href": "/courses/cd/parser-power",
+       "minutes": 45,
+       "pyq": [
+        "cd/parsing"
+       ],
+       "pyqs": 9
+      }
+     ],
+     "zone": 3,
+     "at": [
+      1496,
+      230
+     ]
+    },
+    {
+     "id": "07-syntax-directed-translation",
+     "title": "Syntax-directed translation",
+     "written": true,
+     "lessons": [
       {
        "id": "attributes",
-       "title": "Attribute grammars",
-       "href": "/courses/cd/skill/attributes"
+       "title": "Attributes on a parse tree",
+       "href": "/courses/cd/attributes",
+       "minutes": 50,
+       "pyq": [
+        "cd/sdt"
+       ],
+       "pyqs": 8
       },
       {
-       "id": "translation-schemes",
-       "title": "Translation schemes",
-       "href": "/courses/cd/skill/translation-schemes"
+       "id": "translation-order",
+       "title": "Actions that print",
+       "href": "/courses/cd/translation-order",
+       "minutes": 45,
+       "pyq": [
+        "cd/sdt"
+       ],
+       "pyqs": 5
+      },
+      {
+       "id": "s-and-l-attributed",
+       "title": "S-attributed and L-attributed",
+       "href": "/courses/cd/s-and-l-attributed",
+       "minutes": 60,
+       "pyq": [
+        "cd/sdt",
+        "cd/parsing"
+       ],
+       "pyqs": 8
       },
       {
        "id": "type-checking",
-       "title": "Semantic checks",
-       "href": "/courses/cd/skill/type-checking"
+       "title": "Type checking and semantic rules",
+       "href": "/courses/cd/type-checking",
+       "minutes": 40,
+       "pyq": [
+        "cd/sdt"
+       ],
+       "pyqs": 4
       }
      ],
      "zone": 4,
      "at": [
-      674,
-      65
+      1222,
+      120
      ]
     },
     {
-     "id": "z5",
+     "id": "08-intermediate-code",
      "title": "Intermediate code",
-     "written": false,
+     "written": true,
      "lessons": [
       {
-       "id": "intermediate-code",
-       "title": "Intermediate code",
-       "href": "/courses/cd/skill/intermediate-code"
+       "id": "trees-and-postfix",
+       "title": "Syntax trees and postfix",
+       "href": "/courses/cd/trees-and-postfix",
+       "minutes": 35,
+       "pyq": [
+        "cd/icg",
+        "cd/sdt"
+       ],
+       "pyqs": 8
       },
       {
        "id": "three-address-code",
-       "title": "Three-address code",
-       "href": "/courses/cd/skill/three-address-code"
+       "title": "Three-address code, quadruples and triples",
+       "href": "/courses/cd/three-address-code",
+       "minutes": 40,
+       "pyq": [
+        "cd/icg",
+        "cd/sdt"
+       ],
+       "pyqs": 4
       },
       {
-       "id": "register-allocation",
-       "title": "Code generation",
-       "href": "/courses/cd/skill/register-allocation"
+       "id": "control-flow-code",
+       "title": "Conditions, loops and backpatching",
+       "href": "/courses/cd/control-flow-code",
+       "minutes": 40,
+       "pyq": [
+        "cd/icg",
+        "cd/sdt"
+       ],
+       "pyqs": 3
+      },
+      {
+       "id": "ssa",
+       "title": "Static single assignment and counting names",
+       "href": "/courses/cd/ssa",
+       "minutes": 35,
+       "pyq": [
+        "cd/icg",
+        "cd/optimization"
+       ],
+       "pyqs": 3
       }
      ],
      "zone": 5,
      "at": [
-      948,
-      65
+      1496,
+      120
      ]
     },
     {
-     "id": "z6",
-     "title": "Runtime & optimisation",
-     "written": false,
+     "id": "09-runtime-environments",
+     "title": "Runtime environments",
+     "written": true,
      "lessons": [
       {
-       "id": "runtime-environments",
-       "title": "Runtime environments",
-       "href": "/courses/cd/skill/runtime-environments"
+       "id": "storage",
+       "title": "Static, stack or heap?",
+       "href": "/courses/cd/storage",
+       "minutes": 30,
+       "pyq": [
+        "cd/runtime"
+       ],
+       "pyqs": 6
       },
       {
        "id": "activation-records",
-       "title": "Activation records",
-       "href": "/courses/cd/skill/activation-records"
+       "title": "Activation trees and the call stack",
+       "href": "/courses/cd/activation-records",
+       "minutes": 30,
+       "pyq": [
+        "cd/runtime"
+       ],
+       "pyqs": 3
       },
       {
-       "id": "scoping-parameters",
-       "title": "Scoping & parameters",
-       "href": "/courses/cd/skill/scoping-parameters"
-      },
-      {
-       "id": "code-optimization",
-       "title": "Code optimisation",
-       "href": "/courses/cd/skill/code-optimization"
-      },
-      {
-       "id": "local-optimizations",
-       "title": "Local optimisations",
-       "href": "/courses/cd/skill/local-optimizations"
-      },
-      {
-       "id": "data-flow-analysis",
-       "title": "Data-flow analysis",
-       "href": "/courses/cd/skill/data-flow-analysis"
+       "id": "access-links",
+       "title": "Access links and displays",
+       "href": "/courses/cd/access-links",
+       "minutes": 35,
+       "pyq": [
+        "cd/runtime"
+       ],
+       "pyqs": 5
       }
      ],
      "zone": 6,
      "at": [
-      1222,
+      1770,
+      175
+     ]
+    },
+    {
+     "id": "10-scope-and-parameters",
+     "title": "Scope and parameter passing",
+     "written": true,
+     "lessons": [
+      {
+       "id": "scoping",
+       "title": "Static and dynamic scoping",
+       "href": "/courses/cd/scoping",
+       "minutes": 35,
+       "pyq": [
+        "cd/runtime"
+       ],
+       "pyqs": 9
+      },
+      {
+       "id": "parameter-passing",
+       "title": "Value, reference, value-result, name, need",
+       "href": "/courses/cd/parameter-passing",
+       "minutes": 50,
+       "pyq": [
+        "cd/runtime"
+       ],
+       "pyqs": 20
+      }
+     ],
+     "zone": 6,
+     "at": [
+      2044,
+      175
+     ]
+    },
+    {
+     "id": "11-local-optimisation",
+     "title": "Basic blocks and local optimisation",
+     "written": true,
+     "lessons": [
+      {
+       "id": "basic-blocks",
+       "title": "Leaders, basic blocks and the flow graph",
+       "href": "/courses/cd/basic-blocks",
+       "minutes": 35,
+       "pyq": [
+        "cd/icg",
+        "cd/optimization"
+       ],
+       "pyqs": 5
+      },
+      {
+       "id": "block-dag",
+       "title": "The DAG of a basic block",
+       "href": "/courses/cd/block-dag",
+       "minutes": 30,
+       "pyq": [
+        "cd/optimization",
+        "cd/icg"
+       ],
+       "pyqs": 2
+      },
+      {
+       "id": "local-optimisations",
+       "title": "The optimisations by name",
+       "href": "/courses/cd/local-optimisations",
+       "minutes": 40,
+       "pyq": [
+        "cd/optimization"
+       ],
+       "pyqs": 4
+      }
+     ],
+     "zone": 6,
+     "at": [
+      2318,
+      175
+     ]
+    },
+    {
+     "id": "12-data-flow-analysis",
+     "title": "Data-flow analysis",
+     "written": true,
+     "lessons": [
+      {
+       "id": "liveness",
+       "title": "Live variables",
+       "href": "/courses/cd/liveness",
+       "minutes": 50,
+       "pyq": [
+        "cd/optimization"
+       ],
+       "pyqs": 5
+      },
+      {
+       "id": "available-expressions",
+       "title": "Available expressions",
+       "href": "/courses/cd/available-expressions",
+       "minutes": 40,
+       "pyq": [
+        "cd/optimization"
+       ],
+       "pyqs": 1
+      },
+      {
+       "id": "reaching-and-constants",
+       "title": "Reaching definitions and constants",
+       "href": "/courses/cd/reaching-and-constants",
+       "minutes": 45,
+       "pyq": [
+        "cd/optimization"
+       ]
+      }
+     ],
+     "zone": 6,
+     "at": [
+      2592,
+      175
+     ]
+    },
+    {
+     "id": "13-registers",
+     "title": "Registers and code generation",
+     "written": true,
+     "lessons": [
+      {
+       "id": "expression-registers",
+       "title": "Registers for one expression",
+       "href": "/courses/cd/expression-registers",
+       "minutes": 35,
+       "pyq": [
+        "cd/icg",
+        "cd/optimization"
+       ],
+       "pyqs": 5
+      },
+      {
+       "id": "register-allocation",
+       "title": "Registers for a block of code",
+       "href": "/courses/cd/register-allocation",
+       "minutes": 40,
+       "pyq": [
+        "cd/icg",
+        "cd/optimization"
+       ],
+       "pyqs": 3
+      }
+     ],
+     "zone": 5,
+     "at": [
+      1770,
+      65
+     ]
+    },
+    {
+     "id": "14-revision",
+     "title": "Revision",
+     "written": true,
+     "lessons": [
+      {
+       "id": "cd-revision",
+       "title": "The whole subject on one page",
+       "href": "/courses/cd/cd-revision",
+       "minutes": 100
+      },
+      {
+       "id": "cd-tricks",
+       "title": "Every trick on one page",
+       "href": "/courses/cd/cd-tricks",
+       "minutes": 50
+      }
+     ],
+     "at": [
+      2044,
       65
      ]
     }

@@ -1,0 +1,20 @@
+{
+  "kind": "compiler",
+  "view": "repair/evaluate",
+  "title": "The tree from the table",
+  "data": {
+    "tables": [
+      {
+        "name": "Table",
+        "table": [
+          "^ right",
+          "+ left"
+        ]
+      }
+    ],
+    "tries": [
+      "a ^ b ^ c + d"
+    ],
+    "tree": true
+  }
+}

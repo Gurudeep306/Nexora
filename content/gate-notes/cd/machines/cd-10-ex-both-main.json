@@ -1,0 +1,27 @@
+{
+  "kind": "compiler",
+  "view": "scope/run",
+  "title": "The argument first, then the body",
+  "data": {
+    "focus": "passing",
+    "scoping": "dynamic",
+    "passing": "reference",
+    "choose": [
+      "scoping",
+      "passing"
+    ],
+    "fixed": true,
+    "program": [
+      "int a = 2;",
+      "void f(x) {",
+      "  x = x + a;",
+      "  print(x);",
+      "}",
+      "void main() {",
+      "  int a = 7;",
+      "  f(a);",
+      "  print(a);",
+      "}"
+    ]
+  }
+}

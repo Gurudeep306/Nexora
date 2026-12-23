@@ -1,0 +1,15 @@
+{
+  "kind": "compiler",
+  "view": "lr/cell",
+  "title": "Fill one cell",
+  "data": {
+    "rules": [
+      "S → L = R | R",
+      "L → * R | id",
+      "R → L"
+    ],
+    "method": "slr",
+    "read": "L",
+    "on": "="
+  }
+}

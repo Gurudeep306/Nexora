@@ -1,0 +1,20 @@
+{
+  "kind": "compiler",
+  "view": "pipeline/scopes",
+  "title": "A name hides another one",
+  "data": {
+    "tries": [
+      {
+        "name": "Hidden",
+        "lines": [
+          "int a;",
+          "{",
+          "int a;",
+          "a = 1;",
+          "}",
+          "a = 2;"
+        ]
+      }
+    ]
+  }
+}

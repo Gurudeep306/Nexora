@@ -1,0 +1,17 @@
+{
+  "kind": "compiler",
+  "view": "repair/repair",
+  "title": "Two tails and two ends",
+  "rest": "last",
+  "data": {
+    "how": "recursion",
+    "grammars": [
+      {
+        "name": "Grammar",
+        "rules": [
+          "S → S a b | S c | d | e"
+        ]
+      }
+    ]
+  }
+}

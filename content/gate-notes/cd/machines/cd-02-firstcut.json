@@ -1,0 +1,22 @@
+{
+  "kind": "compiler",
+  "view": "lexer/firstcut",
+  "title": "Cut it yourself",
+  "data": {
+    "rules": [
+      {
+        "name": "X",
+        "pattern": "ab*"
+      },
+      {
+        "name": "Y",
+        "pattern": "b*a"
+      },
+      {
+        "name": "Z",
+        "pattern": "(a|b)c"
+      }
+    ],
+    "input": "abbabbac"
+  }
+}

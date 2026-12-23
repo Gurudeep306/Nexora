@@ -1,0 +1,28 @@
+{
+  "kind": "compiler",
+  "view": "repair/both",
+  "title": "A grammar that refuses needless brackets",
+  "data": {
+    "left": {
+      "name": "Any",
+      "rules": [
+        "E → E + T | T",
+        "T → T * F | F",
+        "F → ( E ) | id"
+      ]
+    },
+    "right": {
+      "name": "Needed",
+      "rules": [
+        "E → E + T | T * F | id",
+        "T → T * F | ( E + T ) | id",
+        "F → ( E + T ) | ( T * F ) | id"
+      ]
+    },
+    "tries": [
+      "( id + id ) * id",
+      "id + ( id * id )",
+      "( id )"
+    ]
+  }
+}
