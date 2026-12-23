@@ -104,7 +104,7 @@ export const lambdas: Page = {
       title: 'When a name is better',
       blocks: [
         { t: 'md', md: 'A name explains. If the function is longer than a line or two, or needed in two places, give it one.' },
-        { t: 'only', langs: ['python'], blocks: [{ t: 'md', md: 'PEP 8 says it outright: don\'t write `f = lambda x: 2 * x`. If it gets a name anyway, `def` is the better way, and error messages then show that name.' }] },
+        { t: 'only', langs: ['python'], blocks: [{ t: 'md', md: 'PEP 8 says it outright: don\'t write `f = lambda x: 2 * x`. If it gets a name anyway, `def` is the better way, and error messages then show that name. A lambda that only calls another function isn\'t needed either: `key=len` does the same as `key=lambda word: len(word)`.' }] },
         { t: 'only', langs: ['js'], blocks: [{ t: 'md', md: 'To hand back an object from an arrow function, wrap it: `(x) => ({ value: x })`. Without the round brackets, the braces are read as a body.' }] },
         { t: 'only', langs: ['java'], blocks: [{ t: 'md', md: 'If a lambda only calls one method, a method reference is often clearer: `String::length` for `s -> s.length()`.' }] },
         { t: 'only', langs: ['cpp'], blocks: [{ t: 'md', md: 'Behind each lambda the compiler makes a small class of its own, with a call operator. So `auto` is the only way to write its type.' }] },

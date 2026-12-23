@@ -6,7 +6,7 @@ const pack: LangPack = {
   animations: {
     'pl-scope-blocks': prog`
 total := 0                       // @start
-for i := 1; i <= n; i++ {        // @loop
+for i := 1; i <= {=n}; i++ {     // @loop
 	square := i * i              // @square
 	total += square              // @add
 }                                // @close
@@ -17,8 +17,8 @@ func sell(price int) {           // @call
 	till += price                // @add
 }
 // in main
-sell(a)                          // @sale1
-sell(b)                          // @sale2
+sell({=a})                       // @sale1
+sell({=b})                       // @sale2
 fmt.Println(till)                // @done`,
     'pl-scope-shadow': prog`
 x := {=outer}                    // @outer

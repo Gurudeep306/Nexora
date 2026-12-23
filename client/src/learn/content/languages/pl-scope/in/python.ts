@@ -6,7 +6,7 @@ const pack: LangPack = {
   animations: {
     'pl-scope-blocks': prog`
 total = 0                        # @start
-for i in range(1, n + 1):        # @loop
+for i in range(1, {=n} + 1):     # @loop
     square = i * i               # @square
     total += square              # @add
 print(total)                     # @done`,
@@ -17,8 +17,8 @@ def sell(price):                 # @call
     global till
     till += price                # @add
 
-sell(a)                          # @sale1
-sell(b)                          # @sale2
+sell({=a})                       # @sale1
+sell({=b})                       # @sale2
 print(till)                      # @done`,
     'pl-scope-shadow': prog`
 x = {=outer}                     # @outer
@@ -495,7 +495,7 @@ for word in input().split():
       starter: prog`
 pupils = int(input())
 total = 0
-for p in range(pupils):
+for _ in range(pupils):
     for word in input().split():
         mark = int(word)
         total += mark

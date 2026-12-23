@@ -16,7 +16,7 @@ function divide(total, size) {   // @bind
   const q = (total - r) / size;  // @work1
   return [q, r];                 // @pack
 }
-const [q, r] = divide(a, b);     // @start,call,unpack
+const [q, r] = divide({=a}, {=b}); // @start,call,unpack
 console.log(q, r);               // @done`,
     'pl-fn-stack': prog`
 function max2(a, b) {
@@ -42,8 +42,8 @@ function total(price,            // @bind
   return price
     + Math.trunc(tax / 100);
 }
-total(a);                        // @call1,done1
-total(a, b);                     // @call2,done2`,
+total({=a});                     // @call1,done1
+total({=a}, {=b});               // @call2,done2`,
   },
   syntax: {
     define: [

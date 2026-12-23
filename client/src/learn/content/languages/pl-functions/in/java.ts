@@ -19,7 +19,7 @@ static Parts divide(             // @bind
         total / size,            // @work1
         total % size);           // @work2
 }
-Parts p = divide(a, b);          // @start,call,unpack
+Parts p = divide({=a}, {=b});    // @start,call,unpack
 System.out.println(              // @done
     p.q() + " " + p.r());`,
     'pl-fn-stack': prog`
@@ -47,8 +47,8 @@ static int total(int price,      // @bind
 static int total(int price) {
     return total(price, 18);     // @fill
 }
-total(a);                        // @call1,done1
-total(a, b);                     // @call2,done2`,
+total({=a});                     // @call1,done1
+total({=a}, {=b});               // @call2,done2`,
   },
   syntax: {
     define: [

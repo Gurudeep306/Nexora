@@ -28,16 +28,17 @@ auto make_counter(int count) {   // @make
     };
 }
 // in main
+auto a = make_counter({=start});
 a();                             // @call1
 a();                             // @call2
-auto b = make_counter(start);    // @second
+auto b = make_counter({=start}); // @second
 b();                             // @call3,done`,
     'pl-fn-binding': prog`
 int n = first;                   // @start
 auto show = [n]() {              // @make
     return n;                    // @call
 };
-n = later;                       // @change
+n = {=m};                        // @change
 std::cout << show();             // @done`,
     'pl-fn-pipeline': prog`
 auto squares = xs                // @start

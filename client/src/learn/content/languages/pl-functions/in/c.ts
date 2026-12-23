@@ -21,7 +21,7 @@ struct parts divide(int total,   // @bind
     p.r = total % size;          // @work2
     return p;                    // @pack
 }
-struct parts p = divide(a, b);   // @start,call,unpack
+struct parts p = divide({=a}, {=b}); // @start,call,unpack
 printf("%d %d\n", p.q, p.r);     // @done`,
     'pl-fn-stack': prog`
 int max2(int a, int b) {
@@ -48,8 +48,8 @@ int total_with(int price,        // @bind
 int total(int price) {
     return total_with(price, 18); // @fill
 }
-total(a);                        // @call1,done1
-total_with(a, b);                // @call2,done2`,
+total({=a});                     // @call1,done1
+total_with({=a}, {=b});          // @call2,done2`,
   },
   syntax: {
     define: [

@@ -16,7 +16,7 @@ fn divide(total: i32, size: i32) // @bind
     (total / size,               // @work1,pack
      total % size)               // @work2
 }
-let (q, r) = divide(a, b);       // @start,call,unpack
+let (q, r) = divide({=a}, {=b}); // @start,call,unpack
 println!("{q} {r}");             // @done`,
     'pl-fn-stack': prog`
 fn max2(a: i32, b: i32) -> i32 {
@@ -41,8 +41,8 @@ fn total(price: i32,             // @bind
     let p = percent.unwrap_or(18); // @fill
     price + price * p / 100      // @work
 }
-total(a, None);                  // @call1,done1
-total(a, Some(b));               // @call2,done2`,
+total({=a}, None);               // @call1,done1
+total({=a}, Some({=b}));         // @call2,done2`,
   },
   syntax: {
     define: [

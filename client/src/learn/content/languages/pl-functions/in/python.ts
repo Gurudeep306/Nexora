@@ -16,7 +16,7 @@ def divide(total, size):         # @bind
     r = total % size             # @work2
     return q, r                  # @pack
 
-q, r = divide(a, b)              # @start,call,unpack
+q, r = divide({=a}, {=b})        # @start,call,unpack
 print(q, r)                      # @done`,
     'pl-fn-stack': prog`
 def max2(a, b):
@@ -40,8 +40,8 @@ def total(price, percent=18):    # @bind,fill
     tax = price * percent // 100 # @work
     return price + tax
 
-total(a)                         # @call1,done1
-total(a, b)                      # @call2,done2`,
+total({=a})                      # @call1,done1
+total({=a}, {=b})                # @call2,done2`,
   },
   syntax: {
     define: [

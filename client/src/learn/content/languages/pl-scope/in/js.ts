@@ -6,7 +6,7 @@ const pack: LangPack = {
   animations: {
     'pl-scope-blocks': prog`
 let total = 0;                   // @start
-for (let i = 1; i <= n; i++) {   // @loop
+for (let i = 1; i <= {=n}; i++) { // @loop
   const square = i * i;          // @square
   total += square;               // @add
 }                                // @close
@@ -16,8 +16,8 @@ let till = 0;                    // @start
 function sell(price) {           // @call
   till += price;                 // @add
 }
-sell(a);                         // @sale1
-sell(b);                         // @sale2
+sell({=a});                      // @sale1
+sell({=b});                      // @sale2
 console.log(till);               // @done`,
     'pl-scope-shadow': prog`
 const x = {=outer};              // @outer

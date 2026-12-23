@@ -19,8 +19,8 @@ fn sell(price: i32) {            // @call
         price, Relaxed);
 }
 // in main
-sell(a);                         // @sale1
-sell(b);                         // @sale2
+sell({=a});                      // @sale1
+sell({=b});                      // @sale2
 let till = TILL.load(Relaxed);
 println!("{till}");              // @done`,
     'pl-scope-shadow': prog`

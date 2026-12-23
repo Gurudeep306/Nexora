@@ -242,7 +242,7 @@ export const limits: Page = {
       t: 'make',
       id: 'loop',
       title: 'A million without a pile',
-      task: 'The comment says what `up_to` works out. Write it as a loop, so that a million is no problem.',
+      task: 'The comment says what the function works out. Write it as a loop, so that a million is no problem.',
       tests: [
         { input: '10\n', output: '55\n' },
         { input: '1\n', output: '1\n' },

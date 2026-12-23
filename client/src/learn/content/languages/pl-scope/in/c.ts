@@ -6,7 +6,7 @@ const pack: LangPack = {
   animations: {
     'pl-scope-blocks': prog`
 int total = 0;                   // @start
-for (int i = 1; i <= n; i++) {   // @loop
+for (int i = 1; i <= {=n}; i++) { // @loop
     int square = i * i;          // @square
     total += square;             // @add
 }                                // @close
@@ -16,8 +16,8 @@ int till = 0;                    // @start
 void sell(int price) {           // @call
     till += price;               // @add
 }
-sell(a);                         // @sale1
-sell(b);                         // @sale2
+sell({=a});                      // @sale1
+sell({=b});                      // @sale2
 printf("%d\n", till);            // @done`,
     'pl-scope-shadow': prog`
 int x = {=outer};                // @outer

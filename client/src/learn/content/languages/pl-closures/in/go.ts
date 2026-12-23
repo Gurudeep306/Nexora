@@ -35,16 +35,17 @@ func makeCounter(                // @make
 	}
 }
 // in main
+a := makeCounter({=start})
 a()                              // @call1
 a()                              // @call2
-b := makeCounter(start)          // @second
+b := makeCounter({=start})       // @second
 b()                              // @call3,done`,
     'pl-fn-binding': prog`
 n := first                       // @start
 show := func() int {             // @make
 	return n                     // @call
 }
-n = later                        // @change
+n = {=m}                         // @change
 fmt.Println(show())              // @done`,
     'pl-fn-pipeline': prog`
 total := 0                       // @start

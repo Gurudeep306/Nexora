@@ -16,7 +16,7 @@ func divide(total, size int) (   // @bind
 	return total / size,         // @work1,pack
 		total % size             // @work2
 }
-q, r := divide(a, b)             // @start,call,unpack
+q, r := divide({=a}, {=b})       // @start,call,unpack
 fmt.Println(q, r)                // @done`,
     'pl-fn-stack': prog`
 func max2(a, b int) int {
@@ -44,8 +44,8 @@ func totalWith(price,            // @bind
 func total(price int) int {
 	return totalWith(price, 18)  // @fill
 }
-total(a)                         // @call1,done1
-totalWith(a, b)                  // @call2,done2`,
+total({=a})                      // @call1,done1
+totalWith({=a}, {=b})            // @call2,done2`,
   },
   syntax: {
     define: [

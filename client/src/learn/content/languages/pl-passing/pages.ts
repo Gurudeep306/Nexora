@@ -143,7 +143,7 @@ export const sharingPage: Page = {
       t: 'make',
       id: 'raise',
       title: 'Raise every number',
-      task: 'Finish `raise_all` so it adds k to every number of the caller\'s list.',
+      task: 'Finish the function so it adds k to every number of the caller\'s list.',
       tests: [
         { input: '10\n1 2 3\n', output: '11 12 13\n' },
         { input: '-1\n5 5\n', output: '4 4\n' },

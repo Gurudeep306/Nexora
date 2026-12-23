@@ -7,7 +7,7 @@ const slips: PackSlips = {
     keeps: prog`
 pupils = int(input())
 total = 0
-for p in range(pupils):
+for _ in range(pupils):
     for word in input().split():
         mark = int(word)
         total += mark
@@ -15,7 +15,7 @@ for p in range(pupils):
 `,
     last: prog`
 pupils = int(input())
-for p in range(pupils):
+for _ in range(pupils):
     total = 0
     for word in input().split():
         mark = int(word)

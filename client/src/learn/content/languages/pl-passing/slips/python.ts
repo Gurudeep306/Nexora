@@ -104,7 +104,7 @@ def shout(s):
 
 
 word, n = input().split()
-for i in range(int(n)):
+for _ in range(int(n)):
     shout(word)
 print(word)
 `,

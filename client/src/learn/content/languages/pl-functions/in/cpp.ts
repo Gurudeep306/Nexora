@@ -16,7 +16,7 @@ divide(int total, int size) {    // @bind
     return {total / size,        // @work1,pack
             total % size};       // @work2
 }
-auto [q, r] = divide(a, b);      // @start,call,unpack
+auto [q, r] = divide({=a}, {=b}); // @start,call,unpack
 std::cout << q << " " << r;      // @done`,
     'pl-fn-stack': prog`
 int max2(int a, int b) {
@@ -39,8 +39,8 @@ int total(int price,             // @bind
     return price                 // @work
         + price * percent / 100;
 }
-total(a);                        // @call1,done1
-total(a, b);                     // @call2,done2`,
+total({=a});                     // @call1,done1
+total({=a}, {=b});               // @call2,done2`,
   },
   syntax: {
     define: [

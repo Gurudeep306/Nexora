@@ -41,7 +41,7 @@ for word in input().split():
 `,
   marks: prog`
 pupils = int(input())
-for p in range(pupils):
+for _ in range(pupils):
     total = 0
     for word in input().split():
         mark = int(word)
