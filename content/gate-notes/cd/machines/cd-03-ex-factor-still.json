@@ -1,0 +1,16 @@
+{
+  "kind": "compiler",
+  "view": "repair/promise",
+  "title": "Factored, and still ambiguous",
+  "data": {
+    "grammars": [
+      {
+        "name": "If and else",
+        "rules": [
+          "S → if S | if S else S | x"
+        ]
+      }
+    ],
+    "how": "factor"
+  }
+}

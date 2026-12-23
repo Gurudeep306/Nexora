@@ -1,0 +1,17 @@
+{
+  "kind": "compiler",
+  "view": "repair/repair",
+  "title": "One start, three endings",
+  "rest": "last",
+  "data": {
+    "how": "factor",
+    "grammars": [
+      {
+        "name": "Grammar",
+        "rules": [
+          "S → a b | a c S | a"
+        ]
+      }
+    ]
+  }
+}

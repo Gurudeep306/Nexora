@@ -1,0 +1,20 @@
+{
+  "kind": "compiler",
+  "view": "repair/two-trees",
+  "title": "Two trees, two values",
+  "hint": "Each node is one rule, written by the tokens it adds. Its children are its variables.",
+  "data": {
+    "grammars": [
+      {
+        "name": "Minus",
+        "rules": [
+          "E → E - E | 9 | 4 | 2"
+        ]
+      }
+    ],
+    "tries": [
+      "9 - 4 - 2",
+      "9 - 4"
+    ]
+  }
+}

@@ -1,0 +1,29 @@
+{
+  "kind": "compiler",
+  "view": "repair/two-trees",
+  "title": "Grow both trees at once",
+  "hint": "Each node is one rule, written by the tokens it adds. Its children are its variables.",
+  "data": {
+    "grammars": [
+      {
+        "name": "Equal a and b",
+        "rules": [
+          "S → a S b S | b S a S | ε"
+        ]
+      },
+      {
+        "name": "Repaired",
+        "rules": [
+          "S → a B S | b A S | ε",
+          "A → a | b A A",
+          "B → b | a B B"
+        ]
+      }
+    ],
+    "tries": [
+      "a b b a",
+      "a b",
+      "b a a b"
+    ]
+  }
+}
