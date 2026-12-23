@@ -1,0 +1,16 @@
+{
+  "title": "One variable for the star",
+  "kind": "grammar",
+  "grammars": [
+    {
+      "name": "Grammar",
+      "rules": "S -> aA\nA -> aA | bA | eps"
+    }
+  ],
+  "tries": [
+    "aba",
+    "a",
+    "abb"
+  ],
+  "open": "build"
+}

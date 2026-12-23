@@ -1,0 +1,100 @@
+{
+ "title": "Building one of the 64",
+ "hint": "Every step is a free choice. Multiply the choices.",
+ "tabs": [
+  "build",
+  "run"
+ ],
+ "tries": [
+  "01",
+  "110",
+  "0"
+ ],
+ "machine": {
+  "alphabet": [
+   "0",
+   "1"
+  ],
+  "start": "A",
+  "accept": [
+   "B"
+  ],
+  "states": [
+   {
+    "id": "A",
+    "at": [
+     0,
+     0
+    ]
+   },
+   {
+    "id": "B",
+    "at": [
+     1.6,
+     0
+    ]
+   }
+  ],
+  "delta": {
+   "A": {
+    "0": "B",
+    "1": "A"
+   },
+   "B": {
+    "0": "B",
+    "1": "A"
+   }
+  }
+ },
+ "steps": [
+  {
+   "title": "Two named states",
+   "text": "The question fixes the states A and B and the start A. Nothing to choose yet, so the count is 1.",
+   "states": [
+    "A",
+    "B"
+   ]
+  },
+  {
+   "title": "A on 0: two choices",
+   "text": "This arrow may go to A or to B. Here it goes to B. Count so far: 2.",
+   "arcs": [
+    [
+     "A",
+     "0"
+    ]
+   ]
+  },
+  {
+   "title": "A on 1: two choices",
+   "text": "Again A or B, whatever the first arrow did. Here it loops. Count so far: 2 · 2 = 4.",
+   "arcs": [
+    [
+     "A",
+     "1"
+    ]
+   ]
+  },
+  {
+   "title": "B on 0 and on 1",
+   "text": "Two more arrows with two choices each. All four arrows together: 2 · 2 · 2 · 2 = 16.",
+   "arcs": [
+    [
+     "B",
+     "0"
+    ],
+    [
+     "B",
+     "1"
+    ]
+   ]
+  },
+  {
+   "title": "Which states accept?",
+   "text": "Each state either has a double ring or not: 2 · 2 = 4 ways. Total: 16 · 4 = 64 machines.",
+   "accept": [
+    "B"
+   ]
+  }
+ ]
+}

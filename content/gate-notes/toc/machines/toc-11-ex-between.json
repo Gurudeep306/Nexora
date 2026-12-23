@@ -1,0 +1,19 @@
+{
+  "kind": "grammar",
+  "view": "plane",
+  "title": "One or two b for each a",
+  "hint": "Try aabb, aabbb and aabbbb.",
+  "rules": [
+    "S → aSb | aSbb | ε"
+  ],
+  "plane": {
+    "x": "a",
+    "y": "b",
+    "claim": "Every a brings at least one b, so there are never fewer b’s than a’s."
+  },
+  "tries": [
+    "aabbb",
+    "aabb",
+    "abbb"
+  ]
+}

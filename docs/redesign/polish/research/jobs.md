@@ -57,6 +57,22 @@ the feed has a column with your searches, quick picks, your skills and recently
 viewed (one row of chips on phones); rows carry the skills asked for; the
 opening's page steps through the list it came from.
 
+## The second pass: suggestions while typing (2026-12-22)
+
+- **Few and grouped.** Baymard's testing: at most 10 suggestions on a computer
+  and 4–8 on a phone, before people skip them or read them all. Hence at most
+  9 (3 roles, 2 skills, 3 companies, 1 city), each group named.
+  - https://baymard.com/blog/autocomplete-design
+- **Never a dead end.** Nielsen Norman Group: a suggestion that leads to
+  nothing is worse than none. Every one comes from openings on Nexora now;
+  roles are titles that at least two openings use, and words found anywhere
+  in a phrase are the ones marked.
+  - https://www.nngroup.com/articles/site-search-suggestions/
+- **Keyboard.** The WAI-ARIA combobox pattern: nothing is picked by itself,
+  so Enter keeps the typed words; arrows pick; Escape closes.
+  - https://www.w3.org/WAI/ARIA/apg/patterns/combobox/examples/combobox-autocomplete-list/
+- **Component:** Base UI `Autocomplete` 1.x (MIT) with the kit's combobox parts.
+
 ## What was built
 
 | Part | Choice |

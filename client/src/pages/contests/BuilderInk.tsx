@@ -14,6 +14,7 @@
   extended by 15 minutes or ended now (typed confirm). Keys: ⌘S saves now,
   ⌘↵ publishes (after a confirm naming the start and the code).
 */
+import { PageLoading } from '@/components/page/Loading'
 import { useCallback, useEffect, useId, useMemo, useRef, useState, type DragEvent } from 'react'
 import { Link, useNavigate, useParams, useSearchParams } from 'react-router-dom'
 import { PageHeader } from '@/components/page/PageHeader'
@@ -254,7 +255,7 @@ export default function BuilderInk() {
       </div>
     )
   }
-  if (!view || !form || !c || !user) return <div className="ibd-page ibd-loading" aria-busy="true" />
+  if (!view || !form || !c || !user) return <PageLoading label="Loading the contest" />
 
   const locked = !!view.locked
   const set = (patch: Partial<Form>) => setForm((f) => (f ? { ...f, ...patch } : f))

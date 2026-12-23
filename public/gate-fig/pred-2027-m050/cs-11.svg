@@ -1,0 +1,14 @@
+<svg xmlns="http://www.w3.org/2000/svg" viewBox="0 0 350 145" role="img" aria-label="ER diagram with rectangles for entity sets and diamonds for relationship sets" fill="none" stroke="currentColor" stroke-width="1.6" font-family="Arial, Helvetica, sans-serif" font-size="16">
+<title>ER diagram with rectangles for entity sets and diamonds for relationship sets</title>
+<defs><marker id="ah" viewBox="0 0 10 10" refX="9" refY="5" markerWidth="7" markerHeight="7" orient="auto"><path d="M0,0.8 L10,5 L0,9.2 z" fill="currentColor" stroke="none"/></marker></defs>
+<rect x="20" y="80" width="80" height="40"/><text x="60" y="105" fill="currentColor" stroke="none" text-anchor="middle" >Part</text>
+<rect x="250" y="80" width="80" height="40"/><text x="290" y="105" fill="currentColor" stroke="none" text-anchor="middle" >Plant</text>
+<path d="M131,100 L175,72 L219,100 L175,128 z"/><text x="175" y="105" fill="currentColor" stroke="none" text-anchor="middle" font-size="14">R1</text>
+<line x1="100" y1="100" x2="131" y2="100"/>
+<path d="M219,97 H250 M219,103 H250"/>
+<text x="114" y="90" fill="currentColor" stroke="none" text-anchor="middle" >1</text>
+<text x="236" y="90" fill="currentColor" stroke="none" text-anchor="middle" >N</text>
+<ellipse cx="60" cy="28" rx="38" ry="20"/><ellipse cx="60" cy="28" rx="33" ry="15"/>
+<text x="60" y="33" fill="currentColor" stroke="none" text-anchor="middle" font-size="14">A</text>
+<line x1="60" y1="48" x2="60" y2="80"/>
+</svg>

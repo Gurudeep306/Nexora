@@ -68,18 +68,18 @@
     {
       "id": "cse-2002-b-58-a",
       "field": "needsReview",
-      "before": false,
-      "after": true,
-      "reason": "Stored key does not answer the question; provable answer is that no element conflicts with A[0].",
-      "source": "Independent derivation"
+      "before": true,
+      "after": false,
+      "reason": "Settled by the derivation",
+      "source": "Derivation"
     },
     {
       "id": "cse-2002-b-58-a",
       "field": "reviewNote",
-      "before": "The PDF prints 'size S Kbytes' (typo for 8 Kbytes in the original paper).",
-      "after": "The PDF prints 'size S Kbytes' (typo for 8 Kbytes in the original paper). Stored key ('Base address + 4 * 2048 = 8192 bytes = 2 pages of 4 KB each') names no element; derivation: 512 lines of 16 B, A[i] is in block floor(i/4) -> line floor(i/4) mod 512; the array spans exactly blocks 0-511, so NO element conflicts with A[0] (A[1..3] share its block). Proposed key: 'None (array size = cache size; A[1]-A[3] share A[0]'s block)'.",
-      "reason": "Stored key is not an answer; flag for review",
-      "source": "Independent derivation"
+      "before": "The PDF prints 'size S Kbytes' (typo for 8 Kbytes in the original paper). Stored key ('Base address + 4 * 2048 = 8192 bytes = 2 pages of 4 KB each') names no element; derivation: 512 lines of 16 B, A[i] is in block floor(i/4) -> line floor(i/4) mod 512; the array spans exactly blocks 0-511, so NO element conflicts with A[0] (A[1..3] share its block). Proposed key: 'None (array size = cache size; A[1]-A[3] share A[0]'s block)'.",
+      "after": "The PDF prints \"size S Kbytes\" (typo for 8 Kbytes in the original paper).",
+      "reason": "The key part of the note is settled",
+      "source": "GATE 2002 paper (PDF)"
     },
     {
       "id": "cse-2002-b-61-a",
@@ -144,6 +144,14 @@
       "after": "$\\pi_{\\text{srollno, sname}}(\\text{STUDENT} \\bowtie (\\pi_{\\text{srollno}}(\\text{INTERVIEW}) - \\pi_{\\text{srollno}}(\\pi_{\\text{cname, srollno}}(\\text{INTERVIEW}) - \\pi_{\\text{cname, srollno}}(\\text{OFFER}))))$",
       "reason": "Maths in the answer was written without $…$, so superscripts and subscripts showed as raw LaTeX.",
       "source": "rendering audit (scripts/gate/audit-render.mjs)"
+    },
+    {
+      "id": "cse-2002-b-58-a",
+      "field": "answer",
+      "before": "Base address + 4 * 2048 = 8192 bytes = 2 pages of 4 KB each",
+      "after": "None: the array is exactly as large as the cache, so every block has its own line. A[1], A[2] and A[3] share A[0]'s block and do not conflict with it",
+      "reason": "The stored text named no element and spoke of pages; the array covers blocks 0 to 511, one per line",
+      "source": "Derivation: 2048 x 4 B = 8192 B = 512 lines x 16 B"
     }
   ]
 }

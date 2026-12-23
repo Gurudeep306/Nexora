@@ -1,0 +1,93 @@
+{
+ "kind": "pushdown",
+ "title": "Guess where the middle is",
+ "hint": "Each column is one branch. push is still storing. pop has guessed that the middle has passed.",
+ "show": "machine",
+ "tabs": [
+  "run"
+ ],
+ "view": "branches",
+ "guess": "it guesses that the middle is here",
+ "longest": 8,
+ "picks": [
+  {
+   "tries": [
+    "abba",
+    "abab",
+    "aaaa",
+    "babbab"
+   ],
+   "says": "even palindromes over a and b",
+   "machine": {
+    "alphabet": [
+     "a",
+     "b"
+    ],
+    "states": [
+     {
+      "id": "push",
+      "means": "store the first half"
+     },
+     {
+      "id": "pop",
+      "means": "match the second half against the stack"
+     },
+     {
+      "id": "end",
+      "means": "only Z is left"
+     }
+    ],
+    "start": "push",
+    "bottom": "Z",
+    "accept": [
+     "end"
+    ],
+    "by": "final",
+    "moves": [
+     [
+      "push",
+      "a",
+      "",
+      "push",
+      "a"
+     ],
+     [
+      "push",
+      "b",
+      "",
+      "push",
+      "b"
+     ],
+     [
+      "push",
+      "",
+      "",
+      "pop",
+      ""
+     ],
+     [
+      "pop",
+      "a",
+      "a",
+      "pop",
+      ""
+     ],
+     [
+      "pop",
+      "b",
+      "b",
+      "pop",
+      ""
+     ],
+     [
+      "pop",
+      "",
+      "Z",
+      "end",
+      "Z"
+     ]
+    ]
+   }
+  }
+ ]
+}

@@ -1,0 +1,7 @@
+{
+  "kind": "turing",
+  "show": "graph",
+  "title": "A function and the test for its graph",
+  "hint": "Here f swaps 0 and 1. Each direction uses only the machine it is given.",
+  "tries": ["01", "10"]
+}

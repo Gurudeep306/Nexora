@@ -1,0 +1,83 @@
+{
+ "kind": "pushdown",
+ "title": "Where does a language stand?",
+ "hint": "Each class holds every class drawn inside it. Pick a language to test it from the inside out.",
+ "show": "rings",
+ "rings": [
+  {
+   "name": "Regular",
+   "also": "a DFA is enough",
+   "witness": "a*b*",
+   "why": "A finite memory is enough. The witness only needs to know whether a b has been seen."
+  },
+  {
+   "name": "Has an LL(k) grammar",
+   "also": "the next k letters pick the rule",
+   "witness": "aⁿbⁿ",
+   "why": "S → aSb | ε is LL(1): the next letter alone picks the rule. The language is not regular, so this class is larger."
+  },
+  {
+   "name": "Deterministic context-free",
+   "also": "DPDA = LR(k) grammar",
+   "witness": "aⁿ or aⁿbⁿ",
+   "why": "A DPDA stores the a’s and pops if b’s come. But an LL parser must pick a rule at the first a, before it knows whether b’s will come. No fixed k is enough."
+  },
+  {
+   "name": "Has an unambiguous grammar",
+   "also": "one parse tree per string",
+   "witness": "wwᴿ",
+   "why": "S → aSa | bSb | ε gives every string one tree. But a machine that reads from the left must guess the middle."
+  },
+  {
+   "name": "Context-free",
+   "also": "any PDA, any grammar",
+   "witness": "i = j or j = k",
+   "why": "For aⁱbʲcᵏ with i = j or j = k, both rules cover aⁿbⁿcⁿ. In every grammar, some of these strings have two trees."
+  }
+ ],
+ "picks": [
+  {
+   "name": "wcwᴿ",
+   "why": [
+    "A finite memory cannot store w.",
+    "S → aSa | bSb | c is LL(1). The next letter picks the rule."
+   ]
+  },
+  {
+   "name": "aⁿ or aⁿbⁿ",
+   "why": [
+    "aⁿbⁿ needs counting.",
+    "At the first a, the grammar must choose between a’s alone and pairs. The answer can be any distance away, so no k is enough.",
+    "Store the a’s. Accept if the string ends, or if the b’s pop exactly to Z. No guess is needed."
+   ]
+  },
+  {
+   "name": "aⁿbⁿ or aⁿb²ⁿ",
+   "why": [
+    "It needs counting.",
+    "Every LL language is deterministic, and the next step shows that this one is not.",
+    "After n b’s the machine must know whether n more will come. No letter tells it.",
+    "With n ≥ 1, use one grammar for each part. No string is in both parts, so each has one tree."
+   ]
+  },
+  {
+   "name": "wwᴿ",
+   "why": [
+    "A finite memory cannot store w.",
+    "Every LL language is deterministic, and the next step shows that this one is not.",
+    "No letter marks the middle, so the machine must guess it.",
+    "S → aSa | bSb | ε has one tree for each string."
+   ]
+  },
+  {
+   "name": "i = j or j = k",
+   "why": [
+    "It needs counting.",
+    "It is not even unambiguous, as the later tests show.",
+    "A DCFL always has an unambiguous grammar. This language has none.",
+    "The strings aⁿbⁿcⁿ obey both rules. In every grammar, some string gets two trees.",
+    "S → XC | AY with one part for each rule. A PDA guesses which rule to check."
+   ]
+  }
+ ]
+}

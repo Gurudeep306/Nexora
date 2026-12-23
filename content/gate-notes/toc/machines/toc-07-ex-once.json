@@ -1,0 +1,107 @@
+{
+ "kind": "pushdown",
+ "title": "Choose once, not for every letter",
+ "show": "machine",
+ "tabs": [
+  "run"
+ ],
+ "view": "branches",
+ "longest": 8,
+ "picks": [
+  {
+   "says": "aⁿbⁿ or aⁿb²ⁿ, n ≥ 1",
+   "tries": [
+    "aabb",
+    "aabbbb",
+    "aabbb"
+   ],
+   "machine": {
+    "alphabet": [
+     "a",
+     "b"
+    ],
+    "states": [
+     {
+      "id": "s"
+     },
+     {
+      "id": "o"
+     },
+     {
+      "id": "t"
+     },
+     {
+      "id": "q"
+     },
+     {
+      "id": "f"
+     }
+    ],
+    "start": "s",
+    "bottom": "Z",
+    "accept": [
+     "f"
+    ],
+    "by": "final",
+    "moves": [
+     [
+      "s",
+      "a",
+      "Z",
+      "o",
+      "XZ"
+     ],
+     [
+      "s",
+      "a",
+      "Z",
+      "t",
+      "XXZ"
+     ],
+     [
+      "o",
+      "a",
+      "X",
+      "o",
+      "XX"
+     ],
+     [
+      "t",
+      "a",
+      "X",
+      "t",
+      "XXX"
+     ],
+     [
+      "o",
+      "b",
+      "X",
+      "q",
+      ""
+     ],
+     [
+      "t",
+      "b",
+      "X",
+      "q",
+      ""
+     ],
+     [
+      "q",
+      "b",
+      "X",
+      "q",
+      ""
+     ],
+     [
+      "q",
+      "",
+      "Z",
+      "f",
+      "Z"
+     ]
+    ]
+   }
+  }
+ ]
+}

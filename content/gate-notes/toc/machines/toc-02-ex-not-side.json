@@ -1,0 +1,65 @@
+{
+ "title": "Two states accept, one does not",
+ "hint": "Ask what the strings in the dashed state have in common.",
+ "tabs": [
+  "run"
+ ],
+ "tries": [
+  "baa",
+  "abb",
+  "b"
+ ],
+ "machine": {
+  "alphabet": [
+   "a",
+   "b"
+  ],
+  "start": "S",
+  "accept": [
+   "S",
+   "A"
+  ],
+  "states": [
+   {
+    "id": "S",
+    "at": [
+     0,
+     0
+    ],
+    "means": "nothing has been read"
+   },
+   {
+    "id": "A",
+    "at": [
+     1.5,
+     0
+    ],
+    "means": "the first symbol was a"
+   },
+   {
+    "id": "x",
+    "label": "✕",
+    "at": [
+     0.75,
+     1.2
+    ],
+    "means": "the first symbol was b",
+    "dead": true
+   }
+  ],
+  "delta": {
+   "S": {
+    "a": "A",
+    "b": "x"
+   },
+   "A": {
+    "a": "A",
+    "b": "A"
+   },
+   "x": {
+    "a": "x",
+    "b": "x"
+   }
+  }
+ }
+}

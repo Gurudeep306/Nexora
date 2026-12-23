@@ -277,6 +277,38 @@
       ],
       "reason": "Alt text tidied; SVG redrawn from the PDF (old SVG showed a generic A–G binary tree).",
       "source": "pdf"
+    },
+    {
+      "id": "cse-2018-cs-15",
+      "field": "answer",
+      "before": 0.023,
+      "after": "0.021 to 0.024",
+      "reason": "The official key accepts this whole range",
+      "source": "https://media.geeksforgeeks.org/wp-content/cdn-uploads/20211005205031/Keys2018.pdf"
+    },
+    {
+      "id": "cse-2018-cs-16",
+      "field": "answer",
+      "before": 0.289,
+      "after": "0.27 to 0.30",
+      "reason": "The official key accepts this whole range",
+      "source": "https://media.geeksforgeeks.org/wp-content/cdn-uploads/20211005205031/Keys2018.pdf"
+    },
+    {
+      "id": "cse-2018-cs-23",
+      "field": "answer",
+      "before": 59,
+      "after": "59 to 60",
+      "reason": "The official key accepts this whole range",
+      "source": "https://media.geeksforgeeks.org/wp-content/cdn-uploads/20211005205031/Keys2018.pdf"
+    },
+    {
+      "id": "cse-2018-cs-44",
+      "field": "answer",
+      "before": 0.6,
+      "after": "0.60 to 0.62",
+      "reason": "The official key accepts this whole range",
+      "source": "https://media.geeksforgeeks.org/wp-content/cdn-uploads/20211005205031/Keys2018.pdf"
     }
   ]
 }

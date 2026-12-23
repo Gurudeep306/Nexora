@@ -1,0 +1,7 @@
+{
+  "title": "Every legal cut of one string",
+  "hint": "y is the coloured part. “in” and “out” say whether the new string is in the language.",
+  "scene": "game",
+  "language": "anbn",
+  "p": 3
+}

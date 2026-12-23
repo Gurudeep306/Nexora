@@ -1,0 +1,51 @@
+{
+  "title": "Only a’s land in (01)*",
+  "hint": "Each state is named after the shortest string that leads to it.",
+  "tabs": [
+    "run"
+  ],
+  "tries": [
+    "aaa",
+    "ab",
+    "b"
+  ],
+  "machine": {
+    "alphabet": [
+      "a",
+      "b"
+    ],
+    "start": "e",
+    "accept": [
+      "e"
+    ],
+    "states": [
+      {
+        "id": "e",
+        "label": "ε",
+        "at": [
+          0,
+          0
+        ]
+      },
+      {
+        "id": "b",
+        "label": "dead",
+        "dead": true,
+        "at": [
+          1.5,
+          0
+        ]
+      }
+    ],
+    "delta": {
+      "e": {
+        "a": "e",
+        "b": "b"
+      },
+      "b": {
+        "a": "b",
+        "b": "b"
+      }
+    }
+  }
+}

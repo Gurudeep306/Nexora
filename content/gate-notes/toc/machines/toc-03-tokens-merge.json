@@ -1,0 +1,71 @@
+{
+ "kind": "merge",
+ "title": "Bring every token together",
+ "hint": "Tokens that meet stay together for ever.",
+ "tries": [
+  "0",
+  "11",
+  "010"
+ ],
+ "machines": [
+  {
+   "name": "Unknown start",
+   "machine": {
+    "alphabet": [
+     "0",
+     "1"
+    ],
+    "start": "A",
+    "accept": [],
+    "states": [
+     {
+      "id": "A",
+      "at": [
+       0,
+       0
+      ]
+     },
+     {
+      "id": "B",
+      "at": [
+       1.4,
+       0
+      ]
+     },
+     {
+      "id": "C",
+      "at": [
+       2.8,
+       0
+      ]
+     },
+     {
+      "id": "D",
+      "at": [
+       1.4,
+       1.35
+      ]
+     }
+    ],
+    "delta": {
+     "A": {
+      "0": "B",
+      "1": "A"
+     },
+     "B": {
+      "0": "C",
+      "1": "A"
+     },
+     "C": {
+      "0": "C",
+      "1": "D"
+     },
+     "D": {
+      "0": "B",
+      "1": "D"
+     }
+    }
+   }
+  }
+ ]
+}

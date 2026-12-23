@@ -1,0 +1,7 @@
+{
+  "kind": "turing",
+  "show": "printers",
+  "title": "Two printers for one language: the palindromes",
+  "hint": "Type a string and see which printer can ever say no.",
+  "tries": ["aab", "aba"]
+}

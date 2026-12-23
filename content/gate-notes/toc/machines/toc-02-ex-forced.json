@@ -1,0 +1,119 @@
+{
+ "title": "One string forces two arrows",
+ "hint": "Forced arrows count 1. Each free arrow counts 3.",
+ "tabs": [
+  "build",
+  "run"
+ ],
+ "tries": [
+  "01",
+  "0110",
+  "1"
+ ],
+ "machine": {
+  "alphabet": [
+   "0",
+   "1"
+  ],
+  "start": "A",
+  "accept": [
+   "C"
+  ],
+  "states": [
+   {
+    "id": "A",
+    "at": [
+     0,
+     0
+    ],
+    "means": "start"
+   },
+   {
+    "id": "B",
+    "at": [
+     1.4,
+     0
+    ],
+    "means": "after 0"
+   },
+   {
+    "id": "C",
+    "at": [
+     2.8,
+     0
+    ],
+    "means": "after 01"
+   }
+  ],
+  "delta": {
+   "A": {
+    "0": "B",
+    "1": "A"
+   },
+   "B": {
+    "0": "A",
+    "1": "C"
+   },
+   "C": {
+    "0": "C",
+    "1": "B"
+   }
+  }
+ },
+ "steps": [
+  {
+   "title": "The states are given",
+   "text": "Start A, and only C accepts. Nothing to choose yet, so the count is 1.",
+   "states": [
+    "A",
+    "B",
+    "C"
+   ],
+   "accept": [
+    "C"
+   ]
+  },
+  {
+   "title": "0 is already drawn",
+   "text": "The question gives A to B on 0. No choice: the count stays 1.",
+   "arcs": [
+    [
+     "A",
+     "0"
+    ]
+   ]
+  },
+  {
+   "title": "01 must be accepted",
+   "text": "After 0 the machine is in B. The 1 has to end in C, the only double ring. No choice again.",
+   "arcs": [
+    [
+     "B",
+     "1"
+    ]
+   ]
+  },
+  {
+   "title": "Four arrows are free",
+   "text": "The string 01 never uses them, so each may go to A, B or C. Here is one way. Count: 3 · 3 · 3 · 3 = 81.",
+   "arcs": [
+    [
+     "A",
+     "1"
+    ],
+    [
+     "B",
+     "0"
+    ],
+    [
+     "C",
+     "0"
+    ],
+    [
+     "C",
+     "1"
+    ]
+   ]
+  }
+ ]
+}

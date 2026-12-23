@@ -1,0 +1,23 @@
+{
+ "title": "Half of all strings",
+ "hint": "From length 1 on, the two numbers are always equal.",
+ "tabs": [
+  "count",
+  "run"
+ ],
+ "length": 6,
+ "tries": [
+  "10110"
+ ],
+ "family": {
+  "kind": "count",
+  "of": "1",
+  "op": "mod",
+  "n": 2,
+  "r": 0,
+  "alphabet": [
+   "0",
+   "1"
+  ]
+ }
+}

@@ -1,0 +1,65 @@
+{
+ "kind": "pushdown",
+ "title": "The symbol at the bottom",
+ "show": "bricks",
+ "machine": {
+  "alphabet": [
+   "a",
+   "b"
+  ],
+  "states": [
+   {
+    "id": "p"
+   },
+   {
+    "id": "q"
+   }
+  ],
+  "start": "p",
+  "bottom": "Z",
+  "accept": [],
+  "by": "empty",
+  "moves": [
+   [
+    "p",
+    "a",
+    "Z",
+    "p",
+    "XZ"
+   ],
+   [
+    "p",
+    "a",
+    "X",
+    "p",
+    "XX"
+   ],
+   [
+    "p",
+    "b",
+    "X",
+    "q",
+    ""
+   ],
+   [
+    "q",
+    "b",
+    "X",
+    "q",
+    ""
+   ],
+   [
+    "q",
+    "",
+    "Z",
+    "q",
+    ""
+   ]
+  ]
+ },
+ "tries": [
+  "ab",
+  "aabb",
+  "aaabbb"
+ ]
+}

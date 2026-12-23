@@ -165,10 +165,10 @@
     {
       "id": "cse-2015-1-cs-29",
       "field": "answer",
-      "before": 0.4404,
-      "after": "0.42 to 0.46",
-      "reason": "Official NAT key is a range (0.44 ± 0.02); exact value 0.4404.",
-      "source": "https://www.trygateai.com/pyq (official IIT answer key, GATE CSE 2015 Set 1) Q29"
+      "before": "0.42 to 0.46",
+      "after": "0.40 to 0.46",
+      "reason": "The official key accepts this whole range",
+      "source": "https://media.geeksforgeeks.org/wp-content/cdn-uploads/20211005205446/2015CS_S05_compressed.pdf"
     },
     {
       "id": "cse-2015-1-cs-30",
@@ -273,6 +273,14 @@
       "after": "A 4-bit Johnson counter shifts right and feeds the complement of the last bit into the first: 0000 → 1000 → 1100 → 1110 → 1111 → 0111 → 0011 → 0001 → 0000, i.e. 0, 8, 12, 14, 15, 7, 3, 1, 0. Answer: (D). (Option A is the same counter shifting left.)",
       "reason": "The legacy free-text solution contradicts the key or the circuit; replaced with a short correct solution (the full teacher-style v2 solution is in src/gate/solutions).",
       "source": "Re-derived by seqlib simulation in content/gate-notes/_checks/dl/l6_*.py (Chapter 6 key audit)"
+    },
+    {
+      "id": "cse-2015-1-cs-8",
+      "field": "answer",
+      "before": "D",
+      "after": "A",
+      "reason": "An address field names a memory operand or a processor register; an implied accumulator is by definition not named in a field",
+      "source": "https://testbook.com/question-answer/for-computers-based-on-three-address-instruction-f--58db7853995a2d7425fd4b38"
     }
   ]
 }

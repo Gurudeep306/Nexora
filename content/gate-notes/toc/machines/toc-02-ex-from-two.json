@@ -1,0 +1,15 @@
+{
+ "title": "The same arrows, another start",
+ "hint": "After 10 the machine is in state 2. Watch what 101 does from there.",
+ "tabs": [
+  "run"
+ ],
+ "tries": [
+  "10101",
+  "101"
+ ],
+ "family": {
+  "kind": "divisible",
+  "n": 3
+ }
+}
