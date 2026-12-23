@@ -1,7 +1,7 @@
 # Computer Networks: framing, error control, flow control
 
 The outline of one part of the `cn` course: how a link turns bits into frames, notices or repairs damage, and never runs
-ahead of the receiver. The quality bar is [`docs/gate/toc/BENCHMARK.md`](../toc/BENCHMARK.md). Folder numbers and the
+ahead of the receiver. The quality bar is [`docs/gate/toc/BENCHMARK.md`](../../toc/BENCHMARK.md). Folder numbers and the
 shared figure pieces come from the course base; this file only says what is taught, how each formula is made, and what each
 figure shows.
 
@@ -9,13 +9,14 @@ All 54 past questions (PYQs) of this part are placed below once. Their keys are 
 `content/gate-notes/_checks/cn/link_pyqs.py`; the protocols there are run event by event, so a formula is never checked
 against itself.
 
-**Scope:** the syllabus names framing, error detection and flow control. Error correction and Hamming codes are asked under
-error detection. Serial lines and line coding are not named; they have 12 PYQs, the last in 2008, so they get
-one short lesson.
+**Scope:** error detection is named in the syllabus, and error correction and Hamming codes are asked under it. The course base
+confirms how the 2027 syllabus words framing and link-level flow control and gives each lesson its mark (“GATE 2027” or “GATE
+support”). Sliding windows stay a full topic either way: they were asked twice in 2026, and TCP needs them.
+Serial lines and line coding have 12 PYQs, the last in 2008, so they get one short lesson.
 
 **The other parts own:** transmission and propagation delay as such, and switching (layers); CSMA, ALOHA and Ethernet (medium
 access); the IP header checksum in use (IP); TCP's byte window and advertised window (transport). This part uses
-$T_t = L/B$ and $T_p = d/v$ and links back for them.
+$T_t = L/R$ and $T_p = d/v$ and links back for them.
 
 **One running example.** The two letters `HI` go out as `01001000 01001001`. They are framed, protected by a CRC, damaged,
 refused, sent again and numbered. Every lesson picks the message up where the last one left it.
@@ -135,8 +136,8 @@ data; kilo is 1000 for rates; a faster line makes Stop-and-Wait **less** efficie
 | Category | The figure | The rule and why | PYQs |
 |---|---|---|---|
 | One frame, one wait | A space-time diagram and, over it, the wire itself: the frame as a bar with a length, moving from A to B, the acknowledgement coming back. Sliders for size, rate, distance. The busy part of the cycle is shaded | $\eta = \dfrac{T_t}{T_t + 2T_p} = \dfrac{1}{1 + 2a}$ with $a = T_p/T_t$: useful time over the whole cycle | **`cse-2017-1-cs-45`** **`cse-2023-cs-7`** **`cse-2025-2-cs-26`** `cse-2015-2-cs-8` |
-| Throughput | The same diagram counts bytes: one frame in each cycle, nothing else | throughput = $L \div$ cycle $= \eta B$ | **`cse-2016-1-cs-55`** |
-| The smallest frame for an efficiency | The frame grows until the shaded part is half of the cycle | $\eta \ge \tfrac12$ means $T_t \ge 2T_p$, so $L \ge 2 T_p B$ | `cse-2015-1-cs-53` `it-2005-cs-72` |
+| Throughput | The same diagram counts bytes: one frame in each cycle, nothing else | throughput = $L \div$ cycle $= \eta R$ | **`cse-2016-1-cs-55`** |
+| The smallest frame for an efficiency | The frame grows until the shaded part is half of the cycle | $\eta \ge \tfrac12$ means $T_t \ge 2T_p$, so $L \ge 2 T_p R$ | `cse-2015-1-cs-53` `it-2005-cs-72` |
 | Lost frame, lost answer, late answer | The reader picks what is lost. The timer fires. Without numbers the receiver takes the copy for new data; with one bit it knows. Then a late answer shows why answers need the number too | One bit is enough: only two neighbouring frames can be confused. Tries for one frame: $1/(1-p)$ | `it-2006-cs-68` |
 
 ## 8. Sliding windows
@@ -194,7 +195,7 @@ random inputs by a test.
 | Quantity | Formula |
 |---|---|
 | Bits added by bit stuffing | at most $\lfloor n/5 \rfloor$ |
-| Characters a second | $B \div (\text{start} + \text{data} + \text{parity} + \text{stop})$ |
+| Characters a second | $R \div (\text{start} + \text{data} + \text{parity} + \text{stop})$ |
 | Detect, correct | $d \ge t + 1$, $d \ge 2t + 1$ |
 | Hamming check bits | $2^r \ge m + r + 1$ |
 | CRC frame | $M x^r + (M x^r \bmod G)$ |
@@ -209,3 +210,14 @@ random inputs by a test.
 Facts are checked against, and never copied from: Tanenbaum and Wetherall, *Computer Networks* (chapter 3); Kurose and Ross,
 *Computer Networking* (chapters 3 and 6); Peterson and Davie, *Computer Networks: A Systems Approach*; RFC 1071 (checksum) and
 RFC 1662 (byte and bit stuffing in PPP). Page and section numbers are added to a lesson only after they have been looked up.
+
+## The engines, for the scenes and for the finale
+
+Plain TypeScript functions with no drawing, in `client/src/motion/network/link/`; `tests/network-link.test.js` checks them against
+brute force, the formulas and the Python twin (`_checks/cn/_liblink.py`).
+
+| File | Holds |
+|---|---|
+| `codes.ts` | `stuff`, `unstuff`, `byteStuff`; `distance`, `closest`; `twoWay`, `badLines`; `checksum`; `divide`, `crc`, `crcPasses`; `hammingEncode`, `hammingCheck`; `waveform`, `character`. Those with a procedure return its steps |
+| `arq.ts` | `run(setup)`: Stop-and-Wait, Go-Back-N and Selective Repeat as one machine. It returns every sending with the times of its first and last bit, what each end does, both windows at each moment, and what was delivered. Any sending can be lost. Ends see only numbers modulo $2^k$, so a window that is too large fails by itself |
+| `arq.ts` | `cycle`, `efficiency`, `windowFor`, `bitsFor` (the formulas) and `measured` (the same share, read off a run) |

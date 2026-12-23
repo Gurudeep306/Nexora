@@ -3,7 +3,6 @@
 Every number in those lessons comes from here. The protocols are run event by event, so each formula is compared
 with a run and never with itself. Times are Fractions: no rounding hides a mistake.
 """
-import heapq
 import itertools
 from fractions import Fraction as F
 from math import ceil, log2
@@ -167,35 +166,33 @@ def busy(window, tt, tp, ack=0, frames=400):
 
 def go_back_n(frames, window, lost, tt=1, tp=1):
     """Every transmission of a Go-Back-N sender as (frame, lost?). lost(k) tells whether the k-th one is lost.
-    A frame out of order is dropped without an answer; the timer of the oldest frame then sends the window again."""
-    tt, tp, sent, base, nxt, want, now = F(tt), F(tp), [], 0, 0, 0, F(0)
-    acks, arrivals, out, order = [], [], tt * window + 2 * tp + tt, itertools.count()
-    timer = None
-    while base < frames:
-        while acks and acks[0][0] <= now:
-            _, _, n = heapq.heappop(acks)
-            if n > base:
-                base, timer = n, (now + out if n < nxt else None)
+    The timer of the oldest frame runs from the end of its last sending for one round trip; then the window goes again.
+    Written as a loop over the sender's turns, not over events, so that it shares nothing with arq.ts."""
+    tt, tp, sent, now = F(tt), F(tp), [], F(0)
+    heard = []          # (time at the sender, everything before this frame has arrived)
+    want = base = nxt = 0
+    ended = {}
+    while True:
+        base = max([base] + [w for t, w in heard if t <= now])
         nxt = max(nxt, base)
-        if base >= frames:
-            break
-        if timer is not None and now >= timer:
-            nxt, timer = base, None
+        if base == frames:
+            return sent
+        due = ended.get(base)
+        if due is not None and due + 2 * tp <= now and nxt > base:
+            nxt = base  # the timer of the oldest frame
+            for f in range(base, frames):
+                ended.pop(f, None)
         if nxt < min(base + window, frames):
             gone = lost(len(sent) + 1)
             sent.append((nxt, gone))
             now += tt
-            if timer is None:
-                timer = now + out
-            if not gone and nxt == want:
-                want += 1
-                heapq.heappush(acks, (now + 2 * tp, next(order), want))
-            elif not gone and nxt < want:
-                heapq.heappush(acks, (now + 2 * tp, next(order), want))
+            ended[nxt] = now
+            if not gone:
+                want += nxt == want
+                heard.append((now + 2 * tp, want))
             nxt += 1
-            continue
-        now = min([a[0] for a in acks[:1]] + ([timer] if timer is not None else []))
-    return sent
+        else:
+            now = min([t for t, w in heard if t > now and w > base] + ([due + 2 * tp] if due is not None and due + 2 * tp > now else []))
 
 
 def confusion(numbers, sender, receiver):
