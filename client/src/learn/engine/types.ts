@@ -15,6 +15,7 @@ export type Role =
   | 'active' // the element being looked at right now
   | 'compare' // being compared
   | 'swap' // being moved / swapped
+  | 'pick' // the one to watch: the frame's single accent
   | 'write' // just written
   | 'found' // a match / answer
   | 'done' // finished, final position
@@ -314,6 +315,20 @@ export interface FrameVar {
   role?: Role
 }
 
+/**
+ * Code in its files: a band per file, and in it a box per function. A box can
+ * move to another file, and an arrow says that one uses the other.
+ */
+export interface FilesState {
+  kind: 'files'
+  id: string
+  label?: string
+  /** Top to bottom. A file with nothing in it is not drawn. */
+  files: { id: string; name: string }[]
+  parts: { id: string; text: string; file: string; role?: Role }[]
+  uses: { from: string; to: string; label?: string; role?: Role }[]
+}
+
 export interface OutputState {
   kind: 'output'
   id: string
@@ -337,6 +352,7 @@ export type Structure =
   | CallsState
   | LoopState
   | FramesState
+  | FilesState
 
 export interface Frame {
   /** Step id; code lines tagged `@step` light up. */

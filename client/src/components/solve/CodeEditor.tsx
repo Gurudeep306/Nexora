@@ -35,6 +35,7 @@ import { Select, Tooltip } from '@/components/ui'
 /** Monaco has a real formatter for these; other languages show no Format button. */
 const FORMATTABLE = new Set(['javascript', 'typescript', 'json', 'css', 'html'])
 import { entryFor, intelFor, signatureFor, type IntelEntry } from '@/lib/langIntel'
+import { opensMembers } from './suggestRules'
 import type { Diag } from '@/lib/diagnostics'
 import type { ReplayEvent } from '@/components/submissions/replay'
 
@@ -355,6 +356,7 @@ function registerLangIntel(monaco: Parameters<BeforeMount>[0], getLang: () => st
     provideCompletionItems: (
       model: { getWordUntilPosition(p: EditorPosition): { word: string }; getLineContent(n: number): string },
       position: EditorPosition,
+      context: { triggerKind: number },
     ) => {
       const lang = getLang()
       // JavaScript and TypeScript already have Monaco's full IntelliSense.
@@ -363,6 +365,7 @@ function registerLangIntel(monaco: Parameters<BeforeMount>[0], getLang: () => st
       if (!intel) return { suggestions: [] }
       const word = model.getWordUntilPosition(position)
       const before = model.getLineContent(position.lineNumber).slice(0, position.column - 1 - word.word.length)
+      if (context.triggerKind === monaco.languages.CompletionTriggerKind.TriggerCharacter && !opensMembers(before)) return { suggestions: [] }
       const range = {
         startLineNumber: position.lineNumber,
         startColumn: position.column - word.word.length,
@@ -381,7 +384,7 @@ function registerLangIntel(monaco: Parameters<BeforeMount>[0], getLang: () => st
       }
       // After "x." (or "->" / "::" in C++): methods — and, after a library
       // name ("Integer.", "fmt.", "Console."), that library's own functions first.
-      if (/(\.|->|::)$/.test(before)) {
+      if (opensMembers(before)) {
         const qual = /([A-Za-z_][\w.]*(?:\.|::))$/.exec(before)?.[1] ?? ''
         const qualified = qual
           ? intel.globals
@@ -447,7 +450,7 @@ function registerHoverDocs(monaco: Parameters<BeforeMount>[0], getLang: () => st
       const before = line.slice(0, w.startColumn - 1)
       // "Math.max", "std::sort", "Enum.map": try the qualified name first.
       const qual = /([A-Za-z_][\w.]*(?:::|\.|\/))$/.exec(before)?.[1] ?? ''
-      const e = (qual && entryFor(lang, qual + w.word)) || entryFor(lang, w.word, /(\.|->|::)$/.test(before))
+      const e = (qual && entryFor(lang, qual + w.word)) || entryFor(lang, w.word, opensMembers(before))
       if (!e) return null
       return {
         range: { startLineNumber: position.lineNumber, startColumn: w.startColumn, endLineNumber: position.lineNumber, endColumn: w.endColumn },

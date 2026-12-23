@@ -38,6 +38,22 @@ public class Main {
     }
 }
 `,
+    'no-update': prog`
+import java.util.Scanner;
+
+public class Main {
+    public static void main(String[] args) {
+        int goal = new Scanner(System.in).nextInt();
+
+        int money = 1;
+        int days = 0;
+        while (money < goal) {
+            days++;
+        }
+        System.out.println(days);
+    }
+}
+`,
   },
   table: {
     'stops-early': prog`
@@ -61,6 +77,19 @@ public class Main {
         int n = new Scanner(System.in).nextInt();
 
         for (int i = 0; i <= 4; i++) {
+            System.out.println(n * i);
+        }
+    }
+}
+`,
+    'six-lines': prog`
+import java.util.Scanner;
+
+public class Main {
+    public static void main(String[] args) {
+        int n = new Scanner(System.in).nextInt();
+
+        for (int i = 0; i <= 5; i++) {
             System.out.println(n * i);
         }
     }
@@ -202,6 +231,49 @@ public class Main {
         } else {
             System.out.println("none");
         }
+    }
+}
+`,
+    'none-each': prog`
+import java.util.ArrayList;
+import java.util.List;
+import java.util.Scanner;
+
+public class Main {
+    public static void main(String[] args) {
+        Scanner in = new Scanner(System.in);
+        List<Integer> xs = new ArrayList<>();
+        while (in.hasNextInt()) xs.add(in.nextInt());
+
+        for (int i = 0; i < xs.size(); i++) {
+            if (xs.get(i) < 0) {
+                System.out.println(i);
+                break;
+            } else {
+                System.out.println("none");
+            }
+        }
+    }
+}
+`,
+    'none-after': prog`
+import java.util.ArrayList;
+import java.util.List;
+import java.util.Scanner;
+
+public class Main {
+    public static void main(String[] args) {
+        Scanner in = new Scanner(System.in);
+        List<Integer> xs = new ArrayList<>();
+        while (in.hasNextInt()) xs.add(in.nextInt());
+
+        for (int i = 0; i < xs.size(); i++) {
+            if (xs.get(i) < 0) {
+                System.out.println(i);
+                break;
+            }
+        }
+        System.out.println("none");
     }
 }
 `,

@@ -11,12 +11,16 @@
       ],
       "steps": [
         {
-          "title": "S1: singular + singular",
-          "body": "$A=\\begin{bmatrix}1&0\\\\0&0\\end{bmatrix}$ and $B=\\begin{bmatrix}0&0\\\\0&1\\end{bmatrix}$ both have determinant $0$, but $A+B=I$ has $\\det(I)=1\\neq 0$. So **S1 is true**."
+          "title": "Statement S1",
+          "body": "$\\begin{bmatrix}1&0\\\\0&0\\end{bmatrix} + \\begin{bmatrix}0&0\\\\0&1\\end{bmatrix} = \\begin{bmatrix}1&0\\\\0&1\\end{bmatrix}$. Both matrices are singular, but the sum is not. S1 is true."
         },
         {
-          "title": "S2: non-singular + non-singular",
-          "body": "$I$ and $-I$ are both non-singular ($\\det = 1$ and $(-1)^n$), but $I+(-I)=0$ has determinant $0$. So **S2 is true**."
+          "title": "Statement S2",
+          "body": "$I + (-I) = 0$. Both are non-singular, but the zero matrix is singular. S2 is true."
+        },
+        {
+          "title": "Answer",
+          "body": "Both: option (A). The determinant of a sum is not the sum of the determinants."
         }
       ],
       "answer": {
@@ -174,12 +178,16 @@
       ],
       "steps": [
         {
-          "title": "S1 is regular",
-          "body": "$\\{0^{2n}\\mid n\\ge 1\\} = 00(00)^*$ — a regular expression, so it is regular."
+          "title": "Statement S1",
+          "body": "An even number of zeros, at least two: $00(00)^*$. This is a regular expression, so S1 is true."
         },
         {
-          "title": "S2 is not regular",
-          "body": "Take $w=0^p1\\,0^{p+1}$ (with $m=p$, $n=1$). Pumping $y=0^k$ ($k\\ge 1$) inside the first $p$ symbols gives $0^{p+k}1\\,0^{p+1}$, but the last block would have to be $p+k+1$ long. So S2 is **not regular** (it needs unbounded counting)."
+          "title": "Statement S2",
+          "body": "The number of zeros at the end must be the sum of the two numbers before. These can be as large as we like, and a finite automaton cannot remember them. So the language is not regular, and S2 is false."
+        },
+        {
+          "title": "Answer",
+          "body": "Only S1: option (A)."
         }
       ],
       "answer": {
@@ -221,12 +229,24 @@
       ],
       "steps": [
         {
-          "title": "Union is closed",
-          "body": "For grammars $G_1,G_2$ with start symbols $S_1,S_2$ (disjoint variables), add $S\\to S_1\\mid S_2$. So the union of two CFLs is context-free."
+          "title": "(B)",
+          "body": "Put the two grammars together with a new start symbol: $S \\to S_1 \\mid S_2$. True."
         },
         {
-          "title": "The others fail",
-          "body": "$\\{a^nb^nc^m\\}\\cap\\{a^mb^nc^n\\}=\\{a^nb^nc^n\\}$ is not context-free, so intersection is not closed; by De Morgan complement is not closed either. $\\{ww^R\\}$ is a CFL that no DPDA accepts."
+          "title": "(A)",
+          "body": "A deterministic pushdown automaton cannot accept every context-free language, for example not $ww^R$. False."
+        },
+        {
+          "title": "(C)",
+          "body": "$\\{a^n b^n c^m\\} \\cap \\{a^m b^n c^n\\} = \\{a^n b^n c^n\\}$ is not context-free. False."
+        },
+        {
+          "title": "(D)",
+          "body": "With union and complement we could build the intersection. So the complement fails too. False."
+        },
+        {
+          "title": "Answer",
+          "body": "Option (B)."
         }
       ],
       "answer": {
@@ -268,12 +288,20 @@
       ],
       "steps": [
         {
-          "title": "Upper bound",
-          "body": "Each DFA state of the subset construction is a subset of the $N$ NFA states, so there are at most $2^N$ of them."
+          "title": "From NFA to DFA",
+          "body": "Each state of the DFA is a set of states of the NFA. $N$ states have $2^N$ subsets. So more than $2^N$ are never needed."
         },
         {
-          "title": "Bound is reached",
-          "body": "There are NFAs with $N$ states whose minimal DFA has exactly $2^N$ states (e.g. the classic Moore/Meyer–Fischer families; \"the $k$-th symbol from the end is $a$\" already needs $2^k$ states from a $(k+1)$-state NFA). So in the worst case the minimal DFA has $2^N$ states."
+          "title": "Is this number really reached?",
+          "body": "Yes, for every $N$ there are NFAs whose smallest DFA has all $2^N$ states."
+        },
+        {
+          "title": "Answer",
+          "body": "$2^N$, option (B)."
+        },
+        {
+          "title": "A feeling for it",
+          "body": "\"The $k$-th letter from the end is $a$\" needs $k + 1$ states as an NFA, but $2^k$ as a DFA, because the DFA must remember the last $k$ letters."
         }
       ],
       "answer": {
@@ -315,12 +343,20 @@
       ],
       "steps": [
         {
-          "title": "What a larger block does",
-          "body": "On a miss the whole block (several consecutive words) is loaded. Later accesses to nearby addresses (arrays, sequential code) then hit."
+          "title": "What happens at a miss",
+          "body": "The whole block is loaded, also the words **next to** the one we wanted."
         },
         {
-          "title": "Name the locality",
-          "body": "Accessing addresses **near** a recently accessed one is **spatial** locality; re-accessing the **same** word is temporal locality, which a one-word block already exploits."
+          "title": "When this helps",
+          "body": "A program often uses neighbours soon: the next instruction or the next element of an array. This is spatial locality."
+        },
+        {
+          "title": "Answer",
+          "body": "Option (B)."
+        },
+        {
+          "title": "The others",
+          "body": "Using the **same** word again is temporal locality; that works with one word per block too. A larger block makes the miss penalty larger, not smaller."
         }
       ],
       "answer": {
@@ -362,12 +398,16 @@
       ],
       "steps": [
         {
-          "title": "True claims",
-          "body": "VM maps virtual to physical addresses (A), lets a program be larger than RAM via demand paging (B), and allows more processes to be partially resident, raising multiprogramming (C)."
+          "title": "(A), (B), (C)",
+          "body": "Virtual memory translates addresses, lets a program be larger than main memory, and lets more programs be in memory at the same time, because each has only some pages there. All true."
         },
         {
-          "title": "The false one",
-          "body": "A context switch must now also switch page tables (and often flush the TLB), so VM **adds** context-switch overhead. D is false."
+          "title": "(D)",
+          "body": "At a context switch the page tables must be changed too, and the stored translations are lost. So the switch costs **more**. False."
+        },
+        {
+          "title": "Answer",
+          "body": "Option (D)."
         }
       ],
       "answer": {
@@ -410,12 +450,20 @@
       ],
       "steps": [
         {
-          "title": "READY pin",
-          "body": "During a read/write cycle the 8085 samples READY; if it is low the CPU inserts wait states ($T_W$) until the device raises READY."
+          "title": "The problem",
+          "body": "The memory is slower than the processor. The processor must wait for it."
         },
         {
-          "title": "Other pins",
-          "body": "INTR is an interrupt request, $\\overline{\\text{RESET IN}}$ resets the CPU, HOLD hands the bus to a DMA controller — none stretch a memory cycle."
+          "title": "The pin for this",
+          "body": "The memory holds READY low until the data is there. The 8085 adds wait states meanwhile."
+        },
+        {
+          "title": "Answer",
+          "body": "READY: option (D)."
+        },
+        {
+          "title": "The others",
+          "body": "INTR asks for an interrupt, RESET IN restarts the processor, and HOLD asks for the buses (DMA)."
         }
       ],
       "answer": {
@@ -458,12 +506,20 @@
       ],
       "steps": [
         {
-          "title": "Calls without SP",
-          "body": "A call can save the return address in a register (link register) or memory. To nest calls, software pushes that saved address onto a stack kept in memory, using any general-purpose register (or memory word) as the stack pointer — as on MIPS, which has no dedicated SP register."
+          "title": "Is the register necessary?",
+          "body": "No. A stack is only an area in memory. Any other register, or even a place in memory, can hold the address of its top."
         },
         {
-          "title": "Interrupts too",
-          "body": "An interrupt can save the PC in a fixed location or shadow register, and the handler then moves it onto the software stack. So arbitrary nesting of calls and interrupts is still possible."
+          "title": "Calls inside calls",
+          "body": "The program itself puts the return address on this stack. MIPS works like this."
+        },
+        {
+          "title": "Interrupts",
+          "body": "The hardware puts the PC in a fixed place. The interrupt routine then saves it on the stack itself."
+        },
+        {
+          "title": "Answer",
+          "body": "Everything is still possible: option (D)."
         }
       ],
       "answer": {
@@ -619,12 +675,20 @@
       ],
       "steps": [
         {
-          "title": "Why a trap",
-          "body": "User code cannot execute privileged instructions. A trap/`INT` instruction switches to privileged mode and jumps to a fixed OS entry point, so the OS can do the privileged work safely."
+          "title": "What user programs may not do",
+          "body": "Use privileged instructions, for example to work with a disk."
         },
         {
-          "title": "Other options",
-          "body": "Co-routines and subroutine return are ordinary control transfers; testing the interrupt hardware is not why the facility exists."
+          "title": "How they get it done",
+          "body": "A software interrupt changes the processor to privileged mode and jumps to a fixed place in the operating system. That does the work."
+        },
+        {
+          "title": "Answer",
+          "body": "To obtain system services: option (C)."
+        },
+        {
+          "title": "The others",
+          "body": "Returning from a subroutine and co-routines need only normal jumps."
         }
       ],
       "answer": {
@@ -667,12 +731,16 @@
       ],
       "steps": [
         {
-          "title": "Direction matters",
-          "body": "Entering privileged mode must be controlled (trap/interrupt to a fixed OS entry), otherwise user code could seize the machine. Leaving privileged mode only gives up power, so it cannot be abused."
+          "title": "From non-privileged to privileged",
+          "body": "This must be guarded, because otherwise any program could take over the machine. It needs an interrupt or a trap."
         },
         {
-          "title": "What is needed",
-          "body": "Hence no interrupt (A, B) is required, and the instruction that drops to user mode need not itself be restricted: a non-privileged instruction that does not cause an interrupt suffices (D)."
+          "title": "From privileged to non-privileged",
+          "body": "Here rights are only **given up**. This is harmless and needs no guard."
+        },
+        {
+          "title": "Answer",
+          "body": "An instruction that is not privileged and makes no interrupt is enough: option (D)."
         }
       ],
       "answer": {
@@ -717,12 +785,16 @@
       ],
       "steps": [
         {
-          "title": "Unlucky pivots",
-          "body": "If every random pivot happens to be the minimum (or maximum), partitions have sizes $n-1$ and $0$: $T(n)=T(n-1)+\\Theta(n)$."
+          "title": "What random pivots change",
+          "body": "A bad case is now very **unlikely**, and no fixed input is always bad."
         },
         {
-          "title": "Solve",
-          "body": "$T(n)=\\Theta(n)+\\Theta(n-1)+\\dots+\\Theta(1)=\\Theta\\!\\left(\\frac{n(n+1)}{2}\\right)=\\Theta(n^2)$. The expected time is $O(n\\lg n)$, but the worst case is $O(n^2)$."
+          "title": "Is it impossible?",
+          "body": "No. By bad luck every pivot can be the smallest element. Then the sizes are $n - 1, n - 2, \\dots$"
+        },
+        {
+          "title": "Cost",
+          "body": "$n + (n - 1) + \\dots + 1 = O(n^2)$, option (C). The **expected** time is $O(n \\lg n)$, which is option (B)."
         }
       ],
       "answer": {
@@ -764,12 +836,20 @@
       ],
       "steps": [
         {
-          "title": "Children formula",
-          "body": "Node $k$ has children at $2k$ and $2k+1$."
+          "title": "Where the children are",
+          "body": "In an array that starts at index $1$, node $k$ has its children at $2k$ and $2k + 1$."
         },
         {
-          "title": "Invert it",
-          "body": "If $i=2k$ then $k=i/2$; if $i=2k+1$ then $k=(i-1)/2=\\lfloor i/2\\rfloor$. Both cases: parent $=\\lfloor i/2\\rfloor$. E.g. $i=5$: $\\lfloor 5/2\\rfloor = 2$, and node 2's children are 4 and 5."
+          "title": "Go back to the parent",
+          "body": "If $i = 2k$, then $k = i/2$. If $i = 2k + 1$, then $k = (i - 1)/2$. Both are $\\lfloor i/2 \\rfloor$."
+        },
+        {
+          "title": "Answer",
+          "body": "Option (B)."
+        },
+        {
+          "title": "Check",
+          "body": "$i = 5$: $\\lfloor 5/2 \\rfloor = 2$, and node $2$ has the children $4$ and $5$."
         }
       ],
       "answer": {
@@ -811,12 +891,16 @@
       ],
       "steps": [
         {
-          "title": "Ratio",
-          "body": "$\\dfrac{f(n)}{g(n)}=\\dfrac{n^2\\lg n}{n(\\lg n)^{10}}=\\dfrac{n}{(\\lg n)^9}$."
+          "title": "Divide one by the other",
+          "body": "$$\\frac{f(n)}{g(n)} = \\frac{n^2 \\lg n}{n(\\lg n)^{10}} = \\frac{n}{(\\lg n)^9}$$"
         },
         {
-          "title": "Limit",
-          "body": "Any positive power of $n$ beats any power of $\\lg n$, so $\\dfrac{n}{(\\lg n)^9}\\to\\infty$. Hence $g(n)=O(f(n))$ and $f(n)\\neq O(g(n))$."
+          "title": "See where it goes",
+          "body": "Any power of $n$ grows faster than any power of $\\lg n$, so the ratio goes to infinity."
+        },
+        {
+          "title": "Conclude",
+          "body": "$f$ grows strictly faster. So $g(n) = O(f(n))$, but $f(n)$ is not $O(g(n))$: option (B)."
         }
       ],
       "answer": {
@@ -861,12 +945,16 @@
       ],
       "steps": [
         {
-          "title": "Match the definition",
-          "body": "Relocation assigns load-time addresses to program sections and adjusts address-dependent code and data accordingly."
+          "title": "Read the description",
+          "body": "It has two parts: assign load addresses, and adjust the code and data to these addresses."
         },
         {
-          "title": "Rule out others",
-          "body": "Assembly translates mnemonics; parsing checks syntax; symbol resolution links references to definitions across modules."
+          "title": "Name it",
+          "body": "This is **relocation**: option (C)."
+        },
+        {
+          "title": "Rule out the others",
+          "body": "Assembly turns mnemonics into machine code. Parsing checks the grammar. Symbol resolution connects each use of a name with its definition."
         }
       ],
       "answer": {
@@ -910,12 +998,20 @@
       ],
       "steps": [
         {
-          "title": "Check A",
-          "body": "For $S\\to AB,\\ A\\to a,\\ B\\to b$ (unambiguous): leftmost $S\\Rightarrow AB\\Rightarrow aB\\Rightarrow ab$; rightmost $S\\Rightarrow AB\\Rightarrow Ab\\Rightarrow ab$. The derivations differ, so **A is false**."
+          "title": "(A)",
+          "body": "Take $S \\to AB$, $A \\to a$, $B \\to b$. It is unambiguous. Leftmost: $S, AB, aB, ab$. Rightmost: $S, AB, Ab, ab$. They are different, so (A) is false."
         },
         {
-          "title": "Check B, C, D",
-          "body": "LL(1) is top-down (true). LALR uses lookaheads and handles strictly more grammars than SLR (true). LR(k) grammars are always unambiguous (true)."
+          "title": "What is true instead",
+          "body": "Each word has only one leftmost derivation, one rightmost derivation and one **parse tree**."
+        },
+        {
+          "title": "The others",
+          "body": "LL(1) works top-down. LALR uses better lookaheads than SLR. An LR(k) grammar is never ambiguous."
+        },
+        {
+          "title": "Answer",
+          "body": "Option (A)."
         }
       ],
       "answer": {
@@ -957,12 +1053,20 @@
       ],
       "steps": [
         {
-          "title": "Throughput",
-          "body": "Throughput = jobs completed per unit time. Finishing short jobs first means that at every moment the number of completed jobs is the largest possible."
+          "title": "What throughput means",
+          "body": "The number of tasks that are finished in a given time."
         },
         {
-          "title": "Compare",
-          "body": "RR adds context-switch overhead and delays all completions; FCFS can be stuck behind a long job; HRRN is a compromise favouring long-waiting jobs. SJF is optimal."
+          "title": "Short tasks first",
+          "body": "They end soon, so at every moment as many tasks as possible are finished."
+        },
+        {
+          "title": "Answer",
+          "body": "Shortest-Job-First: option (B)."
+        },
+        {
+          "title": "The others",
+          "body": "FCFS may start with a long task. Round robin delays all of them and loses time with switching."
         }
       ],
       "answer": {
@@ -1004,12 +1108,16 @@
       ],
       "steps": [
         {
-          "title": "Purpose",
-          "body": "Swapping moves pages or whole processes out of main memory to make room — they need large backing storage."
+          "title": "What swap space is for",
+          "body": "When main memory (RAM) is full, the operating system moves pages or whole processes out of it. Swap space is where they are kept."
         },
         {
-          "title": "Location",
-          "body": "That storage is the disk (a swap partition or swap file)."
+          "title": "So where can it be?",
+          "body": "It must be outside RAM, writable and large. ROM cannot be written and the on-chip cache is tiny."
+        },
+        {
+          "title": "Answer",
+          "body": "It is on the **disk**, option (B), as a swap partition or a swap file."
         }
       ],
       "answer": {
@@ -1051,12 +1159,16 @@
       ],
       "steps": [
         {
-          "title": "Classic string",
-          "body": "Reference string 1 2 3 4 1 2 5 1 2 3 4 5 under FIFO: 3 frames give **9** faults, 4 frames give **10** faults."
+          "title": "What we expect",
+          "body": "More frames usually mean fewer page faults."
         },
         {
-          "title": "Conclusion",
-          "body": "For most strings more frames reduce faults, so the effect is \"sometimes increase\"."
+          "title": "A case where FIFO does worse",
+          "body": "Take the pages $1\\,2\\,3\\,4\\,1\\,2\\,5\\,1\\,2\\,3\\,4\\,5$. With $3$ frames FIFO has $9$ faults. With $4$ frames it has $10$."
+        },
+        {
+          "title": "Conclude",
+          "body": "So \"always decrease\" is false, but it does not always increase either. It **sometimes** increases: option (C). This is Belady's anomaly."
         }
       ],
       "answer": {
@@ -1098,12 +1210,16 @@
       ],
       "steps": [
         {
-          "title": "What needs a driver",
-          "body": "A device driver translates OS requests into device-controller commands. Only I/O devices need one."
+          "title": "What a driver is",
+          "body": "A program that lets the operating system talk to an input/output device through its controller."
         },
         {
-          "title": "Classify options",
-          "body": "Register, cache and main memory are part of the CPU/memory hierarchy and are used directly by instructions. The disk is an I/O device behind a controller."
+          "title": "Test the options",
+          "body": "Registers, cache and main memory are used directly by the machine instructions. No driver is needed."
+        },
+        {
+          "title": "Answer",
+          "body": "The disk is an I/O device: option (D)."
         }
       ],
       "answer": {
@@ -1145,12 +1261,20 @@
       ],
       "steps": [
         {
-          "title": "Dependency preserving",
-          "body": "$A\\to B$ lies in $R_1(AB)$ and $C\\to D$ lies in $R_2(CD)$, so both FDs are preserved."
+          "title": "Dependencies",
+          "body": "$A \\to B$ can be checked in $R_1$ and $C \\to D$ in $R_2$. Both are preserved."
         },
         {
-          "title": "Lossless?",
-          "body": "$R_1\\cap R_2=\\varnothing$, so the natural join is a Cartesian product. E.g. $r=\\{(a_1,b_1,c_1,d_1),(a_2,b_2,c_2,d_2)\\}$ projects and rejoins to $2\\times 2=4$ tuples, including the spurious $(a_1,b_1,c_2,d_2)$. **Lossy.**"
+          "title": "Join",
+          "body": "$R_1$ and $R_2$ have **no** common attribute. So the join pairs every row with every row and makes rows that were never there."
+        },
+        {
+          "title": "Example",
+          "body": "$(a_1, b_1, c_1, d_1)$ and $(a_2, b_2, c_2, d_2)$ give $4$ rows after the join. So it is lossy."
+        },
+        {
+          "title": "Answer",
+          "body": "Option (C)."
         }
       ],
       "answer": {
@@ -1192,12 +1316,20 @@
       ],
       "steps": [
         {
-          "title": "Expressible ones",
-          "body": "A: $\\pi_Y(\\sigma_{X=v}(Adj))$. B: $\\pi_X(\\sigma_{X=Y}(Adj))$. C: self-loops plus 2-cycles via one self-join of $Adj$ with $X,Y$ swapped — constant length."
+          "title": "Constant length",
+          "body": "The expression may not grow with the graph. So it can use only a fixed number of joins."
         },
         {
-          "title": "Reachability",
-          "body": "Reaching a vertex may need paths of any length up to $|V|-1$; an expression with $k$ joins captures only paths of length $\\le k+1$. Transitive closure is not expressible in relational algebra."
+          "title": "(A), (B), (C)",
+          "body": "A selection for the neighbours, a selection $X = Y$ for loops, and one join of Adj with itself for cycles of length two."
+        },
+        {
+          "title": "(D)",
+          "body": "A path can have any length. With $k$ joins we only find paths up to length $k + 1$, and a longer one is always possible."
+        },
+        {
+          "title": "Answer",
+          "body": "Option (D). Reachability needs recursion."
         }
       ],
       "answer": {
@@ -1239,12 +1371,16 @@
       ],
       "steps": [
         {
-          "title": "Push selection",
-          "body": "A tuple of $r\\bowtie s$ has $A=a$ iff its $r$-part has $A=a$. So $\\sigma_{A=a}(r\\bowtie s)=\\sigma_{A=a}(r)\\bowtie s$. (If $A$ is also in $S$, joined tuples agree on $A$ anyway.)"
+          "title": "What the selection tests",
+          "body": "Only $A$, an attribute of $r$. The part from $s$ plays no role."
         },
         {
-          "title": "Others fail",
-          "body": "Options A and B drop $s$ entirely, so their schema and contents differ from the join result."
+          "title": "So it can be done earlier",
+          "body": "First pick the tuples of $r$ with $A = a$ and then join: $\\sigma_{A=a}(r) \\bowtie s$. The result is the same."
+        },
+        {
+          "title": "Answer",
+          "body": "Option (C). This is a standard way to make queries faster. (A) and (B) lose the attributes of $s$."
         }
       ],
       "answer": {
@@ -1342,12 +1478,20 @@
       ],
       "steps": [
         {
-          "title": "S1 by example",
-          "body": "Take $A = $ even integers, $B = C = $ odd integers. All three are infinite, but $A \\cap (B \\cup C) = \\varnothing$, which is finite. S1 is true."
+          "title": "What \"there exist\" needs",
+          "body": "One example is enough to make each statement true."
         },
         {
-          "title": "S2 by example",
-          "body": "$x = \\sqrt2$, $y = -\\sqrt2$ are irrational, and $x + y = 0$ is rational. S2 is true."
+          "title": "Statement S1",
+          "body": "Let $A$ be the even integers and $B = C$ the odd integers. All are infinite, but $A \\cap (B \\cup C)$ is empty, and the empty set is finite. S1 is true."
+        },
+        {
+          "title": "Statement S2",
+          "body": "$\\sqrt2$ and $-\\sqrt2$ are irrational, and their sum is $0$, which is rational. S2 is true."
+        },
+        {
+          "title": "Answer",
+          "body": "Both are correct: option (C)."
         }
       ],
       "answer": {
@@ -1392,12 +1536,20 @@
       ],
       "steps": [
         {
-          "title": "S1 holds",
-          "body": "$y \\in f(E\\cup F) \\iff y = f(a)$ with $a \\in E$ or $a \\in F \\iff y \\in f(E) \\cup f(F)$."
+          "title": "Statement S1",
+          "body": "$y$ is in $f(E \\cup F)$ when $y = f(a)$ for some $a$ in $E$ or in $F$. This is the same as $y \\in f(E)$ or $y \\in f(F)$. True."
         },
         {
-          "title": "S2 fails",
-          "body": "Let $A = \\{1,2\\}$, $B = \\{0\\}$, $f(1) = f(2) = 0$, $E = \\{1\\}$, $F = \\{2\\}$.\n\n$f(E \\cap F) = f(\\varnothing) = \\varnothing$ but $f(E) \\cap f(F) = \\{0\\}$."
+          "title": "S2: where it can fail",
+          "body": "Two different elements, one in $E$ and one in $F$, may have the same image."
+        },
+        {
+          "title": "Counterexample",
+          "body": "$f(1) = f(2) = 0$, $E = \\{1\\}$, $F = \\{2\\}$. Then $E \\cap F$ is empty, so its image is empty, but $f(E) \\cap f(F) = \\{0\\}$."
+        },
+        {
+          "title": "Answer",
+          "body": "Only S1: option (A). S2 is true when $f$ is one-to-one."
         }
       ],
       "answer": {
@@ -1442,12 +1594,16 @@
       ],
       "steps": [
         {
-          "title": "Count outcomes",
-          "body": "Total assignments of 7 distinct accidents to 7 days: $7^7$. All on the same day: 7 ways (choose the day)."
+          "title": "Count all outcomes",
+          "body": "Each of the $7$ different accidents can fall on any of $7$ days: $7^7$ equally likely ways."
+        },
+        {
+          "title": "Count the good outcomes",
+          "body": "All on one day: just choose the day, $7$ ways."
         },
         {
           "title": "Probability",
-          "body": "$$P = \\frac{7}{7^7} = \\frac{1}{7^6}$$"
+          "body": "$$\\frac{7}{7^7} = \\frac{1}{7^6}$$ This is option (B). Option (A) is the chance for one named day, for example all on Monday."
         }
       ],
       "answer": {
@@ -1492,12 +1648,20 @@
       ],
       "steps": [
         {
-          "title": "Product DFA",
-          "body": "State $(i, j)$ with $i = \\#a \\bmod 6$, $j = \\#b \\bmod 8$; accept only $(0,0)$. That is $6 \\times 8 = 48$ states."
+          "title": "What must be remembered",
+          "body": "The number of $a$'s modulo $6$ and the number of $b$'s modulo $8$."
         },
         {
-          "title": "Minimality",
-          "body": "For $(i,j) \\ne (i',j')$ append $a^{6-i}b^{8-j}$: it leads $(i,j)$ to $(0,0)$ (accept) but $(i',j')$ elsewhere (reject). So all 48 states are distinguishable."
+          "title": "Count the states",
+          "body": "$6 \\times 8 = 48$ pairs."
+        },
+        {
+          "title": "Are all needed?",
+          "body": "Yes. From two different pairs there is a string that brings the first to $(0, 0)$ but not the second. So no two states can be merged."
+        },
+        {
+          "title": "Answer",
+          "body": "$48$, option (D). Option (B), $6 + 8$, adds where we must multiply."
         }
       ],
       "answer": {
@@ -1597,11 +1761,15 @@
       "steps": [
         {
           "title": "Undecidable",
-          "body": "Given $(M, w)$, modify $M$ so every halting configuration first moves to a fresh state $q$. Then $M$ halts on $w$ iff the new machine visits $q$. A decider for X would decide halting."
+          "body": "Change the machine so that it goes to a new state $q$ whenever it would stop. Then \"does it visit $q$?\" is the same as \"does it stop?\". That is the halting problem."
         },
         {
           "title": "Partially decidable",
-          "body": "Simulate $M$ on $w$ step by step; if $q$ is entered, answer yes. This halts on every yes-instance, so X is recursively enumerable."
+          "body": "Let the machine run and watch. If it reaches $q$, say yes. If it never does, we may wait for ever, but every yes is found."
+        },
+        {
+          "title": "Answer",
+          "body": "Option (B)."
         }
       ],
       "answer": {
@@ -1762,12 +1930,20 @@
       ],
       "steps": [
         {
-          "title": "Indirect and indexed",
-          "body": "- Indirect: the parameter holds the address of the array, and the callee reaches the data through it → **passing array as parameter (III)**.\n- Indexed: base address of the array + index register → **array implementation (I)**."
+          "title": "X. Indirect addressing",
+          "body": "The operand is found through a stored address. When an array is passed, only its address is passed: III."
         },
         {
-          "title": "Base register",
-          "body": "Addresses are offsets from a base register that the loader sets, so the program runs wherever it is loaded → **writing relocatable code (II)**."
+          "title": "Y. Indexed addressing",
+          "body": "Start address plus index: exactly how `A[i]` is found: I."
+        },
+        {
+          "title": "Z. Base register addressing",
+          "body": "If the program is moved, only the base register changes: relocatable code, II."
+        },
+        {
+          "title": "Answer",
+          "body": "Option (A)."
         }
       ],
       "answer": {
@@ -2110,8 +2286,7 @@
         "choice": [
           "D"
         ],
-        "matchesKey": false,
-        "keyNote": "Stored key is B (3), but with an 8-bit bus the 16-bit SP needs 2 transfers to MAR, MDR ← r needs a third bus cycle, and the write itself takes 2 cycles: 5. Flagged for review."
+        "matchesKey": true
       },
       "optionAnalysis": [
         {
@@ -2149,12 +2324,20 @@
       ],
       "steps": [
         {
-          "title": "Order property",
-          "body": "BFS finishes all vertices at distance $k$ before any at distance $k+1$, so visiting u before v implies $d(r,u) \\le d(r,v)$."
+          "title": "Order of BFS",
+          "body": "It visits all vertices at distance $1$, then all at distance $2$, and so on."
         },
         {
-          "title": "Why not strict",
-          "body": "Two neighbours of r both have distance 1; one is visited first. So $<$ is not guaranteed."
+          "title": "Use it",
+          "body": "If $u$ is visited before $v$, then $u$ cannot be farther away: $d(r,u) \\le d(r,v)$."
+        },
+        {
+          "title": "Can they be equal?",
+          "body": "Yes. Two neighbours of $r$ both have distance $1$, and one of them is visited first. So \"$<$\" is not always true."
+        },
+        {
+          "title": "Answer",
+          "body": "Option (C)."
         }
       ],
       "answer": {
@@ -2199,12 +2382,20 @@
       ],
       "steps": [
         {
-          "title": "Possible edges",
-          "body": "An undirected simple graph on the labelled set V is determined by its edge set, chosen from the $\\binom n2 = \\frac{n(n-1)}{2}$ unordered vertex pairs."
+          "title": "Pairs of vertices",
+          "body": "$\\dfrac{n(n-1)}{2}$."
         },
         {
-          "title": "Count subsets",
-          "body": "Each pair is present or absent independently: $2^{n(n-1)/2}$ graphs (the empty graph included, since connectivity is not required)."
+          "title": "For each pair",
+          "body": "There is an edge or not: $2$ choices, free from the other pairs."
+        },
+        {
+          "title": "Answer",
+          "body": "$2^{n(n-1)/2}$, option (D)."
+        },
+        {
+          "title": "Check",
+          "body": "$n = 2$: one pair, so $2$ graphs. Option (B) would give $4$."
         }
       ],
       "answer": {
@@ -2249,12 +2440,20 @@
       ],
       "steps": [
         {
-          "title": "Construction",
-          "body": "Enqueue: push onto S1. Dequeue: if S2 is empty, pop everything from S1 and push onto S2; then pop S2. Elements leave in arrival order."
+          "title": "Is one stack enough?",
+          "body": "No. A stack gives only the newest element, but a queue must give the oldest."
         },
         {
-          "title": "One is not enough",
-          "body": "With one stack only the most recent element is accessible, but a queue must remove the oldest."
+          "title": "Two stacks",
+          "body": "Push new elements on stack S1. To remove, use S2: if S2 is empty, move everything from S1 to S2 one by one, then pop S2."
+        },
+        {
+          "title": "Why it works",
+          "body": "Moving reverses the order, so the oldest element is now on top of S2."
+        },
+        {
+          "title": "Answer",
+          "body": "Two: option (B)."
         }
       ],
       "answer": {
@@ -2408,12 +2607,20 @@
       ],
       "steps": [
         {
-          "title": "Trace",
-          "body": "Main sets global `n = 10`, calls `D`. D declares a local `n = 3` and calls `W(n)` — the argument is D's local n."
+          "title": "Start",
+          "body": "The main program sets the global `n` to $10$ and calls D."
+        },
+        {
+          "title": "Inside D",
+          "body": "D declares its own `n` and sets it to $3$. Then it calls `W(n)` with this local `n`."
         },
         {
           "title": "Inside W",
-          "body": "`x` aliases D's n: `x = 3 + 1 = 4`; `print x` prints **4**. 4 is not among 10, 11, 3."
+          "body": "`x` is a reference to D's `n`, so `x = x + 1` makes it $4$, and `print x` prints $4$."
+        },
+        {
+          "title": "Answer",
+          "body": "$4$ is not in the list: option (D). W uses only its parameter, so static and dynamic scoping give the same result here."
         }
       ],
       "answer": {
@@ -2458,12 +2665,20 @@
       ],
       "steps": [
         {
-          "title": "Hardware sources",
-          "body": "Devices raise I/O-completion interrupts; the timer raises the time-slice interrupt; power failure raises a high-priority (non-maskable) interrupt. All three are asynchronous signals to the CPU."
+          "title": "Device and timer",
+          "body": "A device reports that it has finished. The timer reports that the time slice is over. Both are interrupts."
         },
         {
-          "title": "The scheduler",
-          "body": "The scheduler is kernel code that runs only after an interrupt or system call has already stopped the process. It is a consequence of an interrupt, not a source of one."
+          "title": "Power failure",
+          "body": "An urgent interrupt that cannot be switched off."
+        },
+        {
+          "title": "Scheduler",
+          "body": "It is a part of the operating system and only runs **after** an interrupt has already stopped the process. It then chooses the next one."
+        },
+        {
+          "title": "Answer",
+          "body": "Option (C)."
         }
       ],
       "answer": {
@@ -2562,12 +2777,20 @@
       ],
       "steps": [
         {
-          "title": "Condition",
-          "body": "i sets `turn = j` politely. It must wait while `flag[j] == true` **and** `turn == j`."
+          "title": "The two variables",
+          "body": "`flag[j] = true` says that j wants to enter. `turn = j` says that j may go first."
         },
         {
-          "title": "Why it works",
-          "body": "If both try, `turn` ends as whichever was written last; that process waits, the other enters. If j is not interested (`flag[j] = false`), i enters at once."
+          "title": "When must i wait?",
+          "body": "Only if both are true. If j does not want to enter, i need not wait. If it is the turn of i, i can go."
+        },
+        {
+          "title": "Both arrive together",
+          "body": "Each writes `turn`, and the last write stays. That process waits and the other enters, so there is never more than one inside."
+        },
+        {
+          "title": "Answer",
+          "body": "$P$ is `flag[j] = true and turn = j`: option (B)."
         }
       ],
       "answer": {
@@ -2612,12 +2835,24 @@
       ],
       "steps": [
         {
-          "title": "Option (C)",
-          "body": "$AB \\to C$, $C \\to AD$. Keys: $AB$ and $BC$. $C \\to AD$ violates BCNF (C is not a superkey). Any BCNF decomposition must separate $C$ from $AB$ (as $CAD$ and $CB$), losing $AB \\to C$ — no lossless, dependency-preserving BCNF decomposition."
+          "title": "Look at (C)",
+          "body": "$AB \\to C$ and $C \\to AD$. The keys are $AB$ and $BC$. $C$ alone is no key, so $C \\to AD$ breaks BCNF."
         },
         {
-          "title": "Others work",
-          "body": "(A) $AB$, $BCD$. (B) $AB$, $BC$, $CD$. (D) $A$ is a key; R is already BCNF. All lossless and preserving."
+          "title": "Try to split",
+          "body": "We get $(C, A, D)$ and $(C, B)$. Now $A$, $B$ and $C$ are in no table together, and $AB \\to C$ is lost."
+        },
+        {
+          "title": "(A) and (B)",
+          "body": "They are chains. $(A, B), (B, C, D)$ and $(A, B), (B, C), (C, D)$ keep everything."
+        },
+        {
+          "title": "(D)",
+          "body": "$A$ is the key, and the table is in BCNF already."
+        },
+        {
+          "title": "Answer",
+          "body": "Option (C)."
         }
       ],
       "answer": {
@@ -2662,12 +2897,24 @@
       ],
       "steps": [
         {
-          "title": "Option (C)",
-          "body": "$\\{t \\mid \\neg(t \\in R_1)\\}$ returns every tuple not in $R_1$ — infinitely many. Unsafe."
+          "title": "What safe means",
+          "body": "The result is always finite and uses only values from the database."
         },
         {
-          "title": "Others",
-          "body": "(A) and (D) bind $t[A]$ to a value of $R_1$ (and of $R_2$ in D), so their results are finite. In (B), whenever $R_1$ has a tuple with $A = \\text{\"x\"}$, $t[A]$ is forced to equal a value of $R_2$. (C) is unbounded for **every** database state — the intended unsafe expression."
+          "title": "(C)",
+          "body": "It asks for all tuples that are **not** in $R_1$. There are infinitely many. Not safe."
+        },
+        {
+          "title": "(A) and (D)",
+          "body": "The value of $t$ must appear in $R_1$. So the result is finite."
+        },
+        {
+          "title": "(B)",
+          "body": "Here $t$ is tied to values of $R_2$ whenever $R_1$ has a tuple with $A = $ \"x\". (Strictly it can be unsafe if there is none, but (C) is unsafe for **every** database.)"
+        },
+        {
+          "title": "Answer",
+          "body": "Option (C)."
         }
       ],
       "answer": {
@@ -3213,12 +3460,16 @@
       "given": "| item | value |\n|---|---|\n| surfaces | 20 |\n| tracks/surface | 1000 |\n| sectors/track | 16 |\n| sector size | 1 KB |\n| speed | 3000 rpm |",
       "steps": [
         {
-          "title": "Multiply",
-          "body": "$$20 \\times 1000 \\times 16 \\times 1\\text{ KB} = 320\\,000\\text{ KB}$$"
+          "title": "Number of sectors",
+          "body": "$20$ surfaces $\\times\\ 1000$ tracks $\\times\\ 16$ sectors $= 320000$ sectors."
         },
         {
-          "title": "Convert",
-          "body": "$320\\,000\\text{ KB} = 320\\,000/1024\\text{ MB} = 312.5\\text{ MB}$ ($= 327\\,680\\,000$ bytes)."
+          "title": "Capacity",
+          "body": "Each sector holds $1$ KB: $320000$ KB."
+        },
+        {
+          "title": "In megabytes",
+          "body": "$320000 / 1024 = 312.5$ MB. The rotation speed is not needed here."
         }
       ],
       "answer": {
@@ -3239,12 +3490,16 @@
       "given": "| item | value |\n|---|---|\n| surfaces | 20 |\n| tracks/surface | 1000 |\n| sectors/track | 16 |\n| sector size | 1 KB |\n| speed | 3000 rpm |",
       "steps": [
         {
-          "title": "Revolutions per second",
-          "body": "$3000\\text{ rpm} = 3000/60 = 50$ rev/s (one revolution = 20 ms)."
+          "title": "Turns per second",
+          "body": "$3000$ rpm $= 3000 / 60 = 50$ turns each second."
         },
         {
-          "title": "Rate",
-          "body": "Track capacity $= 16 \\times 1\\text{ KB} = 16$ KB. Rate $= 16\\text{ KB} \\times 50 = 800$ KB/s $= 800 \\times 1024 = 819\\,200$ bytes/s."
+          "title": "Data in one turn",
+          "body": "The head reads one whole track: $16$ sectors $\\times\\ 1$ KB $= 16$ KB."
+        },
+        {
+          "title": "Transfer rate",
+          "body": "$16 \\times 50 = 800$ KB per second."
         }
       ],
       "answer": {
@@ -3294,12 +3549,16 @@
       ],
       "steps": [
         {
-          "title": "Stolen time per byte",
-          "body": "The DMA controller steals one memory cycle per byte: $0.1\\ \\mu s$. Initialisation/termination overhead is negligible (given)."
+          "title": "Time between bytes",
+          "body": "From part (c) one byte arrives every $1.22\\ \\mu s$."
+        },
+        {
+          "title": "Time taken from the CPU",
+          "body": "For each byte the DMA controller uses the memory for one cycle: $0.1\\ \\mu s$."
         },
         {
           "title": "Percentage",
-          "body": "Byte time $= 1.2207\\ \\mu s$ (part c):\n$$\\frac{0.1}{1.2207}\\times 100 \\approx 8.19\\% \\approx 8.2\\%$$"
+          "body": "$\\dfrac{0.1}{1.22} \\times 100 \\approx 8.2\\%$. The time to start and end the transfer is ignored, as the question says."
         }
       ],
       "answer": {
@@ -3320,12 +3579,16 @@
       "given": "| item | value |\n|---|---|\n| address | 32 bits |\n| cache | 256 KB $=2^{18}$ B |\n| block | 16 B $=2^4$ |\n| associativity | 4-way |",
       "steps": [
         {
-          "title": "Blocks",
-          "body": "$2^{18} / 2^4 = 2^{14} = 16384$ blocks (lines)."
+          "title": "Blocks in the cache",
+          "body": "The cache holds $256$ KB $= 2^{18}$ bytes and each block is $16 = 2^4$ bytes: $$\\frac{2^{18}}{2^4} = 2^{14} = 16384 \\text{ blocks}$$"
         },
         {
-          "title": "Sets",
-          "body": "$2^{14} / 4 = 2^{12} = 4096$ sets."
+          "title": "Group the blocks into sets",
+          "body": "In a 4-way cache every set holds $4 = 2^2$ blocks."
+        },
+        {
+          "title": "Number of sets",
+          "body": "$$\\frac{2^{14}}{2^2} = 2^{12} = 4096 \\text{ sets}$$"
         }
       ],
       "answer": {
@@ -3346,12 +3609,16 @@
       "given": "| item | value |\n|---|---|\n| address | 32 bits |\n| cache | 256 KB $=2^{18}$ B |\n| block | 16 B $=2^4$ |\n| associativity | 4-way |",
       "steps": [
         {
-          "title": "Index and offset",
-          "body": "Offset $= \\log_2 16 = 4$ bits; set index $= \\log_2 4096 = 12$ bits."
+          "title": "Block offset",
+          "body": "A block has $16 = 2^4$ bytes: $4$ bits."
+        },
+        {
+          "title": "Set index",
+          "body": "The cache has $256 \\text{ KB} / 16 \\text{ B} = 2^{14}$ blocks. In groups of $4$ that is $2^{12}$ sets: $12$ bits."
         },
         {
           "title": "Tag",
-          "body": "$32 - 12 - 4 = 16$ bits. Address split (tag, set, offset) $= 16 + 12 + 4$ bits."
+          "body": "$32 - 12 - 4 = 16$ bits."
         }
       ],
       "answer": {
@@ -3372,12 +3639,16 @@
       "given": "| item | value |\n|---|---|\n| address | 32 bits |\n| cache | 256 KB $=2^{18}$ B |\n| block | 16 B $=2^4$ |\n| associativity | 4-way |",
       "steps": [
         {
-          "title": "Number",
-          "body": "The set index selects one set of 4 lines; their tags are compared simultaneously → 4 comparators."
+          "title": "Which lines must be checked",
+          "body": "The set index selects one set, and the block may be in any of its $4$ lines. To be fast, all $4$ tags are compared at the same time."
         },
         {
-          "title": "Width",
-          "body": "Each compares the 16-bit tag (part b) → 16-bit comparators."
+          "title": "Number of comparators",
+          "body": "One for each way: $4$."
+        },
+        {
+          "title": "Size of each",
+          "body": "It compares the tag of the address with the stored tag. The tag has $32 - 12 - 4 = 16$ bits (part b), so each comparator has $16$ bits."
         }
       ],
       "answer": {
@@ -3396,12 +3667,16 @@
       ],
       "steps": [
         {
+          "title": "What the offset does",
+          "body": "It picks one byte inside a block, so it needs enough bits to name every byte of the block."
+        },
+        {
           "title": "Compute",
-          "body": "Block $= 16 = 2^4$ bytes, so $\\log_2 16 = 4$ bits select a byte within the block."
+          "body": "A block has $16 = 2^4$ bytes, so the offset is $\\log_2 16 = 4$ bits."
         },
         {
           "title": "Place in the address",
-          "body": "Address split (tag, set, offset) $= 16 + 12 + 4$ bits."
+          "body": "The $32$ bits split into tag $16$, set $12$ and offset $4$: $16 + 12 + 4 = 32$ ✓."
         }
       ],
       "answer": {
@@ -3421,12 +3696,16 @@
       "given": "| item | value |\n|---|---|\n| address | 32 bits |\n| cache | 256 KB $=2^{18}$ B |\n| block | 16 B $=2^4$ |\n| associativity | 4-way |",
       "steps": [
         {
-          "title": "Lines",
-          "body": "$2^{18}/2^4 = 2^{14} = 16384$ lines."
+          "title": "Tags to store",
+          "body": "The cache keeps one tag for every block. There are $2^{18} / 2^4 = 2^{14} = 16384$ blocks."
         },
         {
-          "title": "Tag bits",
-          "body": "$2^{14} \\times 16 = 2^{18}$ bits $= 2^{18}/8 = 2^{15} = 32768$ bytes $= 32$ KB."
+          "title": "Bits per tag",
+          "body": "Part (b) gave a tag of $32 - 12 - 4 = 16$ bits."
+        },
+        {
+          "title": "Total",
+          "body": "$2^{14} \\times 16 = 2^{18}$ bits. Divide by $8$: $2^{15} = 32768$ bytes $= 32$ KB."
         }
       ],
       "answer": {
@@ -3974,8 +4253,8 @@
       ],
       "steps": [
         {
-          "title": "Forwarding paths",
-          "body": "- I1→I2 (r2): I1 result ready end of cycle 3, I2 EX in cycle 4 → EX/MEM → EX forward.\n- I1→I3 (r2): I3 EX in cycle 5 (and it needs the store data only in MEM, cycle 6) → MEM/WB → EX forward.\n- I2→I4 (r4): I2 result end of cycle 4, I4 EX in cycle 6 → MEM/WB → EX forward.",
+          "title": "Which values are passed on?",
+          "body": "- I2 needs r2 from I1, one instruction later\n- I3 needs r2 from I1, two instructions later\n- I4 needs r4 from I2, two instructions later",
           "scene": {
             "forwards": [
               {
@@ -4013,8 +4292,43 @@
           }
         },
         {
-          "title": "Verdict",
-          "body": "No instruction is a load, so no value is produced later than the end of EX; all hazards are removed by forwarding with zero stalls. **Yes.**"
+          "title": "When are they ready?",
+          "body": "All are results of the ALU, ready at the end of EX. The next instruction needs them at the beginning of its own EX, which comes right after. So forwarding is always in time.",
+          "scene": {
+            "kind": "table",
+            "title": "Ready before it is needed",
+            "cols": [
+              "value",
+              "ready at the end of cycle",
+              "needed in cycle"
+            ],
+            "rows": [
+              [
+                "r2: I1 to I2",
+                3,
+                4
+              ],
+              [
+                "r2: I1 to I3",
+                3,
+                5
+              ],
+              [
+                "r4: I2 to I4",
+                4,
+                6
+              ]
+            ],
+            "caption": "Every value is ready in time, so no instruction waits."
+          }
+        },
+        {
+          "title": "What would be different",
+          "body": "Only a load gives its value later, after MEM. There is none that is used at once."
+        },
+        {
+          "title": "Answer",
+          "body": "**Yes**, forwarding removes all the hazards, without any waiting."
         }
       ],
       "answer": {
@@ -5202,7 +5516,8 @@
         "matchesKey": true
       },
       "pitfalls": [
-        "Test-and-set is not atomic here, which tempts one to claim a violation; but each process sets its first resource busy before testing the second, and the two tests cannot both succeed."
+        "Test-and-set is not atomic here, which tempts one to claim a violation; but each process sets its first resource busy before testing the second, and the two tests cannot both succeed.",
+        "The proof is for one run of each program, as printed. If both ran in an endless loop, P1 could release R1, let P2 pass its test of R1, and then come round again, so the order $Q3 < S2$ would have to be checked for every round."
       ],
       "verification": "Tried the natural attack S1, Q1, S2, Q2: then S3 sees R2 busy and Q3 sees R1 busy — they block (deadlock, part b) rather than both entering."
     },
@@ -5214,12 +5529,20 @@
       ],
       "steps": [
         {
-          "title": "Interleaving",
-          "body": "| Step | Statement | R1 | R2 |\n|---|---|---|---|\n| 1 | S1 (R1 free) | free | free |\n| 2 | S2 | busy (P1) | free |\n| 3 | Q1 (R2 free) | busy | free |\n| 4 | Q2 | busy | busy (P2) |\n| 5 | S3: R2 busy, spin | busy | busy |\n| 6 | Q3: R1 busy, spin | busy | busy |"
+          "title": "What to look for",
+          "body": "Each process takes one resource and then waits for the other: P1 takes R1 first, P2 takes R2 first."
+        },
+        {
+          "title": "Such an order",
+          "body": "- S1, S2: P1 has R1\n- Q1, Q2: P2 has R2\n- S3: P1 waits for R2\n- Q3: P2 waits for R1"
         },
         {
           "title": "Why it never ends",
-          "body": "P1 frees R1 only at S6, after it gets R2; P2 frees R2 only at Q6, after it gets R1. Each waits for the other: circular wait, so neither progresses."
+          "body": "P1 gives R1 back only after it has used both, and so does P2 with R2. Each waits for the other."
+        },
+        {
+          "title": "Answer",
+          "body": "**Yes**, a deadlock is possible. If both took R1 first, it could not happen."
         }
       ],
       "answer": {
@@ -5432,11 +5755,15 @@
       ],
       "steps": [
         {
-          "title": "Average",
-          "body": "`SELECT AVG(score) FROM examinee` returns a single value."
+          "title": "Find the average first",
+          "body": "`SELECT AVG(score) FROM examinee` returns one number."
         },
         {
-          "title": "Query",
+          "title": "Compare each row with it",
+          "body": "An aggregate cannot be written directly in `WHERE` (`WHERE score > AVG(score)` is an error). So put the average in a subquery."
+        },
+        {
+          "title": "Write the query",
           "body": "```sql\nSELECT regno\nFROM examinee\nWHERE score > (SELECT AVG(score) FROM examinee);\n```"
         }
       ],
@@ -5457,12 +5784,20 @@
       ],
       "steps": [
         {
-          "title": "Join and filter",
-          "body": "Match each appearance with its examinee (`a.regno = e.regno`) and keep rows with `e.score > 80`."
+          "title": "Which tables?",
+          "body": "The score is in `examinee` and the centre in `appears`. Join them on `regno`."
+        },
+        {
+          "title": "Which rows?",
+          "body": "Those with a score above $80$."
         },
         {
           "title": "Query",
-          "body": "```sql\nSELECT DISTINCT a.centr_code\nFROM appears a, examinee e\nWHERE a.regno = e.regno AND e.score > 80;\n```\nDISTINCT lists each centre once even if several of its examinees qualify."
+          "body": "```sql\nSELECT DISTINCT a.centr_code\nFROM appears a, examinee e\nWHERE a.regno = e.regno AND e.score > 80;\n```"
+        },
+        {
+          "title": "Why DISTINCT",
+          "body": "A centre may have several such examinees, but it should be listed once."
         }
       ],
       "answer": {

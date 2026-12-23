@@ -16,9 +16,9 @@ const ASK_OPTION_CHARS = 32
 const GIVEAWAY = /\b(missing|forgot\w*|never (ends|stops)|forever|too (few|many|early|late|far|short)|off by one|endless|infinite|skipp(ed|ing)|swapped)\b/i
 
 /** Things to look at or do: they break up the words. */
-const BEATS = new Set(['viz', 'syntax', 'bridge', 'lab', 'breakit', 'arrange', 'make', 'check', 'compare'])
+const BEATS = new Set(['viz', 'syntax', 'bridge', 'lab', 'breakit', 'project', 'arrange', 'make', 'check', 'compare'])
 /** Which part of a pack a block's id names. */
-const PART = { syntax: 'syntax', bridge: 'bridge', lab: 'labs', breakit: 'breaks', arrange: 'arrange', make: 'makes' }
+const PART = { syntax: 'syntax', bridge: 'bridge', lab: 'labs', breakit: 'breaks', project: 'projects', arrange: 'arrange', make: 'makes' }
 const LANG_NAME = { python: 'Python', js: 'JavaScript' }
 
 /** Words a reader sees: a fenced block is code, a link is its text. */
@@ -44,6 +44,7 @@ function prose(b) {
     case 'lab':
       return [0, words(b.note)]
     case 'breakit':
+    case 'project':
       return [words(b.say), 0]
     case 'arrange':
       return [words(b.goal), 0]
@@ -72,6 +73,18 @@ const tidy = (s, exact) =>
         .join('\n')
         .trim()
 
+/** What a project's commands may start: the toolchains the checker has, or a program just built. */
+const PROJECT_TOOLS = new Set(['gcc', 'g++', 'javac', 'java', 'python3', 'node', 'go', 'rustc'])
+const insideFolder = (name) => /^[\w.-]+(\/[\w.-]+)*$/.test(name) && !name.split('/').some((p) => p === '..' || p === '.')
+
+/** Does `got` say what the page says? `…` is any text in a line; a line of only `…` is any lines. */
+export function saysTheSame(said, got) {
+  const escape = (s) => s.replace(/[.*+?^${}()|[\]\\]/g, '\\$&')
+  const line = (l) => (l === '…' ? '(?:.*\\n)*?' : `${l.split('…').map(escape).join('[^\\n]*?')}\\n`)
+  const lines = said.replace(/\n+$/, '').split('\n')
+  return new RegExp(`^${said.trim() ? lines.map(line).join('') : ''}$`).test(got.trim() ? `${got.replace(/\n+$/, '')}\n` : '')
+}
+
 /** The lines of `a` (from 1) that `b` changes, or that sit next to something it adds. */
 function changedLines(a, b) {
   const n = a.length
@@ -93,8 +106,14 @@ function changedLines(a, b) {
   return new Set([...out].sort((x, y) => x - y))
 }
 
-export function checkStop({ T, topic, second, covered, packs, solutions, slips, format, err, warn, runs, checks, record, runProgram, faultOf, defaultsOf, FOREVER }) {
+export function checkStop({ T, topic, second, covered, packs, solutions, slips, format, err, warn, runs, checks, record, runProgram, runProject, strict, faultOf, defaultsOf, FOREVER }) {
   const { isNotHere, animationOf, fillInputs, arrangeLine, arrangePieces, arrangeProgram, arrangeWrong, questionIn } = format
+  // The rules of the first review came after some stops had joined. A stop that has not started on them gets one
+  // warning with the count; one that has, and every stop under --strict (the launch), gets each as an error.
+  const asks = topic.pages.flatMap((p) => [...walk(p.blocks, Object.keys(packs))]).map(({ b }) => b.ask)
+  const began = strict || [...topic.questions, ...asks].some((q) => q?.miss)
+  let owed = 0
+  const owes = (where, msg) => (began ? err(where, msg) : owed++)
   let labs = 0
   for (const l of covered) if (!packs[l]) err(T, `no in/${l}.ts`)
   const langs = covered.filter((l) => packs[l])
@@ -108,7 +127,7 @@ export function checkStop({ T, topic, second, covered, packs, solutions, slips, 
   const named = new Map()
   const seen = { make: 0, arrange: 0 }
   const algo = new Map((topic.algorithms ?? []).map((a) => [a.id, a]))
-  if (!second) warn(T, 'is still in the first lesson format: bring it up to the second, then say format: 2 in meta.ts')
+  if (!second) (strict ? err : warn)(T, 'is still in the first lesson format: bring it up to the second, then say format: 2 in meta.ts')
   /** The words with an input's values in them, as the player gives them to the animation. */
   const filled = (words, inputs) => Object.fromEntries(Object.entries(words).map(([k, w]) => [k, fillInputs(w, inputs)]))
   /** Every run of an animation the reader can meet: its own input, and some random ones. */
@@ -159,7 +178,7 @@ export function checkStop({ T, topic, second, covered, packs, solutions, slips, 
       if (second && b.t === 'breakit') for (const k of ['title', 'say']) if (GIVEAWAY.test(b[k] ?? '')) err(where, `breakit "${b.id}": its ${k} gives the mistake away ("${b[k].match(GIVEAWAY)[0]}"). Say what it should print instead`)
       if (second && b.t === 'make') {
         // Otherwise a program that only prints the answer passes.
-        if (!b.noInput && new Set(b.tests.map((t) => t.output)).size < 2) err(where, `make "${b.id}": every test has the same answer, so printing it passes. Read input and use tests with different answers (noInput: true only where reading is not taught yet)`)
+        if (!b.noInput && new Set(b.tests.map((t) => t.output)).size < 2) owes(where, `make "${b.id}": every test has the same answer, so printing it passes. Read input and use tests with different answers (noInput: true only where reading is not taught yet)`)
         const list = b.slips ?? []
         if (list.length < 2) err(where, `make "${b.id}" needs two slips or more; it has ${list.length}`)
         for (const s of list) {
@@ -210,8 +229,9 @@ export function checkStop({ T, topic, second, covered, packs, solutions, slips, 
           const v = f.type === 'array' ? f.default.trim().split(/[\s,]+/).join(', ') : f.default
           const typed = v.replace(/[.*+?^${}()|[\]\\]/g, '\\$&')
           // A number counts only where the input's own name gets it: a 0 elsewhere may be a real 0.
-          const fixed = f.type === 'number' ? new RegExp(`\\b${f.name}\\b[^\\n=]*=\\s*${typed}\\b`) : new RegExp(typed)
-          if (fixed.test(code)) err(where, `the code says ${v}, whatever the reader types: write {=${f.name}}`)
+          const fixed = f.type === 'number' ? new RegExp(`\\b${f.name}\\b[^\\n=]*(?<![<>!=])=\\s*${typed}\\b`) : new RegExp(typed)
+          // Text that is filled in somewhere may also stand as a name of its own (look up `total`, in code that has a total).
+          if (fixed.test(code) && !(f.type === 'text' && code.includes(`{=${f.name}}`))) owes(where, `the code says ${v}, whatever the reader types: write {=${f.name}}`)
         }
       try {
         const frames = a.run(defaultsOf(a), l, filled(w, defaultsOf(a)))
@@ -252,7 +272,7 @@ export function checkStop({ T, topic, second, covered, packs, solutions, slips, 
   /* ── The questions, as each language asks them ── */
   /** A wrong choice is answered with why that choice is wrong. */
   const missing = (where, name, q) => {
-    if (q.miss?.length !== q.options.length) err(where, `${name}: \`miss\` needs one line per option ('' for the right one); it has ${q.miss?.length ?? 0} for ${q.options.length}`)
+    if (q.miss?.length !== q.options.length) owes(where, `${name}: \`miss\` needs one line per option ('' for the right one); it has ${q.miss?.length ?? 0} for ${q.options.length}`)
     else q.miss.forEach((m, i) => i !== q.answer && !m?.trim() && err(where, `${name}: \`miss\` does not say why "${q.options[i]}" is wrong`))
   }
   if (second) for (const q of topic.questions) if (q.kind === 'mcq') missing(T, `question ${q.id}`, q)
@@ -345,6 +365,30 @@ export function checkStop({ T, topic, second, covered, packs, solutions, slips, 
         later(l, `${where} fix`, async () => faultOf(await runProgram(l, it.fix, b.stdin), it.out, { tidy: second }))
       }
 
+      if (part === 'projects') {
+        const names = it.files.map((f) => f.name)
+        if (new Set(names).size !== names.length) err(where, `${l} has two files with one name`)
+        for (const n of names) if (!insideFolder(n)) err(where, `${l} "${n}" is not a name inside the project's folder`)
+        if (!it.run.length) err(where, `${l} has no command to run`)
+        for (const { cmd } of it.run) {
+          const [tool] = cmd.split(' ')
+          if (!PROJECT_TOOLS.has(tool) && !/^\.\/[\w-]+$/.test(tool)) err(where, `${l} "${cmd}": a project runs ${[...PROJECT_TOOLS].join(', ')} or its own program`)
+          if (/["'`$&|;<>*\\]/.test(cmd)) err(where, `${l} "${cmd}": plain words only, no shell`)
+        }
+        if (names.every(insideFolder))
+          later(l, where, async () => {
+            const said = await runProject(it)
+            for (const [i, r] of said.entries()) {
+              const { cmd, out, fails } = it.run[i]
+              if (record) console.log(`--- ${where} [${l}] $ ${cmd}\n${r.said}`)
+              if (r.ended) return `"${cmd}" never stops`
+              if ((r.status !== 0) !== !!fails) return `"${cmd}" ${fails ? 'should fail, but it ends well' : `exited with ${r.status}`}:\n${r.said}`
+              if (!saysTheSame(out, r.said)) return `"${cmd}" says something else\n      expected ${JSON.stringify(out)}\n      got      ${JSON.stringify(r.said.slice(0, 3000))}`
+            }
+            return null
+          })
+      }
+
       if (part === 'arrange') {
         later(l, where, async () => {
           const bad = faultOf(await runProgram(l, arrangeProgram(it) + '\n', b.stdin), it.out)
@@ -412,5 +456,6 @@ export function checkStop({ T, topic, second, covered, packs, solutions, slips, 
       }
     }
   }
+  if (owed) warn(T, `${owed} things from the first review still to do (--strict lists them): why each wrong option is wrong, code that follows the input, tests with different answers`)
   return labs
 }

@@ -7,6 +7,7 @@ export const ROLE_LABEL: Record<Role, string> = {
   swap: 'moving',
   write: 'written',
   found: 'found',
+  pick: 'the one to watch',
   done: 'final',
   window: 'in range',
   pivot: 'pivot',
@@ -28,6 +29,6 @@ export function rolesIn(structures: Structure[]): Role[] {
     else if (s.kind === 'tree' || s.kind === 'graph') [...Object.values(s.roles ?? {}), ...Object.values(s.edgeRoles ?? {})].forEach((r) => seen.add(r))
     else if (s.kind === 'meter' && s.role) seen.add(s.role)
   }
-  const order: Role[] = ['active', 'compare', 'swap', 'write', 'new', 'window', 'best', 'pivot', 'found', 'done', 'removed', 'dim']
+  const order: Role[] = ['active', 'compare', 'swap', 'write', 'new', 'window', 'pick', 'best', 'pivot', 'found', 'done', 'removed', 'dim']
   return order.filter((r) => seen.has(r))
 }

@@ -1,4 +1,5 @@
 import { useEffect, useState } from 'react'
+import { POINTS } from './points'
 import { useReducedMotion } from 'motion/react'
 import { Check, X } from '@/components/icon/lucide'
 import { Icon } from '@/components/icon/Icon'
@@ -49,10 +50,10 @@ function BreakIt({ b, lang, title, say, stdin }: { b: PackBreak; lang: PlLang; t
           <>
             {at === 'code' && (
               <p className="plb-ask">
-                One line is wrong. Tap it, then run the program.
+                {b.missing ? 'A line is missing. Tap the line it should come after, then run the program.' : 'One line is wrong. Tap it, then run the program.'}
               </p>
             )}
-            {at !== 'fixed' && <Lines code={b.code} lang={lang} label={title} tapped={tapped} wrong={at === 'broken' ? wrong : null} onTap={setTapped} />}
+            {at !== 'fixed' && <Lines code={b.code} lang={lang} label={title} tapped={tapped} wrong={at === 'broken' ? wrong : null} missing={b.missing} onTap={setTapped} />}
             <div className="plb-gutter" hidden={at !== 'fixed'}>
               <CodeMorph code={at === 'fixed' ? b.fix : b.code} lang={lang} />
             </div>
@@ -91,12 +92,12 @@ function BreakIt({ b, lang, title, say, stdin }: { b: PackBreak; lang: PlLang; t
                   <Icon icon={at === 'fixed' ? Check : X} size={16} /> {at === 'fixed' ? 'Fixed' : WHAT[b.kind]}
                 </p>
               )}
-              <pre className="plb-out" tabIndex={0} aria-label={at === 'fixed' ? 'Output' : 'What it says'}>
+              <pre className="plb-out" data-points={POINTS.test(shown.join('\n')) || undefined} tabIndex={0} aria-label={at === 'fixed' ? 'Output' : 'What it says'}>
                 {shown.join('\n') || (over ? '(nothing printed)' : ' ')}
               </pre>
               {over && at === 'broken' && (
                 <p className="plb-say">
-                  {wrong && tapped !== null && <span className="plb-strong">{wrong.includes(tapped) ? 'You found the line.' : `Look at line ${wrong[0]}.`}</span>} <Inline text={b.why} />
+                  {wrong && tapped !== null && <span className="plb-strong">{wrong.includes(tapped) ? (b.missing ? 'You found the place.' : 'You found the line.') : b.missing ? `It belongs after line ${wrong[0]}.` : `Look at line ${wrong[0]}.`}</span>} <Inline text={b.why} />
                 </p>
               )}
             </>
@@ -108,15 +109,15 @@ function BreakIt({ b, lang, title, say, stdin }: { b: PackBreak; lang: PlLang; t
 }
 
 /** The program with every line a button: one is tapped, and after the run the wrong one is marked. */
-function Lines({ code: source, lang, label, tapped, wrong, onTap }: { code: string; lang: PlLang; label: string; tapped: number | null; wrong: number[] | null; onTap: (line: number) => void }) {
+function Lines({ code: source, lang, label, tapped, wrong, missing, onTap }: { code: string; lang: PlLang; label: string; tapped: number | null; wrong: number[] | null; missing?: boolean; onTap: (line: number) => void }) {
   const code = source.trimEnd()
   const tokens = useTokens(code, lang)
   return (
-    <div className="plb-taps" role="group" aria-label={`Which line is wrong? ${label}`}>
+    <div className="plb-taps" role="group" aria-label={`${missing ? 'Which line should the missing one come after?' : 'Which line is wrong?'} ${label}`}>
       <div>
         {code.split('\n').map((l, i) => {
           const n = i + 1
-          const state = wrong ? (wrong.includes(n) && (tapped === n || n === wrong[0]) ? 'wrong' : tapped === n ? 'other' : undefined) : tapped === n ? 'on' : undefined
+          const state = wrong ? (wrong.includes(n) && (tapped === n || n === wrong[0]) ? (missing ? 'place' : 'wrong') : tapped === n ? 'other' : undefined) : tapped === n ? 'on' : undefined
           const body = (
             <>
               <span className="plb-tap-n">{n}</span>

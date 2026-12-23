@@ -18,6 +18,15 @@
 :root[data-ui='ink'] .plb-link { padding: 0; border: 0; background: none; color: var(--link); font: inherit; cursor: pointer; text-decoration: underline; text-underline-offset: 3px; }
 :root[data-ui='ink'] .plb-done { display: inline-flex; align-items: center; gap: var(--s1); color: var(--ok); font: var(--w-label) var(--t-sm) / var(--lh-sm) var(--font-ui); }
 
+/* ── A word of the course: a dotted line, and its meaning on a tap ── */
+:root[data-ui='ink'] .plb-word { display: inline; padding: 0; border: 0; background: none; color: inherit; font: inherit; letter-spacing: inherit; text-align: inherit; cursor: pointer; text-decoration: underline dotted 1px var(--text-2); text-underline-offset: 4px; }
+:root[data-ui='ink'] .plb-word:is(:hover, [data-popup-open]) { text-decoration-color: var(--text); text-decoration-style: solid; }
+:root[data-ui='ink'] .plb-word:focus-visible { outline: 2px solid var(--link); outline-offset: 2px; border-radius: var(--r-xs); }
+:root[data-ui='ink'] .plb-meaning { inline-size: min(20rem, calc(100vw - 2 * var(--s4))); gap: var(--s1); padding: var(--s3) var(--s4); }
+:root[data-ui='ink'] .plb-meaning-t { margin: 0; color: var(--text); font: var(--w-label) var(--t-ui) / var(--lh-sm) var(--font-ui); }
+:root[data-ui='ink'] .plb-meaning-d { margin: 0; color: var(--text); font: var(--w-ui) var(--t-ui) / var(--lh-read) var(--font-ui); }
+:root[data-ui='ink'] .plb-meaning-d[lang='hi'] { color: var(--text-2); }
+
 /* ── Code ── */
 :root[data-ui='ink'] :is(.rf-prose, body) .plb-code {
   min-inline-size: 0; margin: 0; padding: var(--s3) var(--s4); border: 0; border-radius: var(--r-sm); background-color: var(--surface-2); box-shadow: none;
@@ -101,6 +110,18 @@
 }
 :root[data-ui='ink'] .plb-result :is(.plb-say) { margin-block: 0; }
 
+/* ── Project: its files as tabs, then each command with what it said ── */
+:root[data-ui='ink'] .plb-files { min-inline-size: 0; }
+:root[data-ui='ink'] .plb-files-list { max-inline-size: 100%; overflow-x: auto; justify-content: flex-start; scrollbar-width: none; }
+:root[data-ui='ink'] .plb-files-list > [data-slot='tabs-trigger'] { flex: none; padding-inline: var(--s3); font-family: var(--font-code); }
+:root[data-ui='ink'] :is(.rf-prose, body) .plb-run { display: grid; grid-template-columns: minmax(0, 1fr); gap: var(--s3); margin: 0; padding: 0; list-style: none; }
+:root[data-ui='ink'] :is(.rf-prose, body) .plb-run > li { display: grid; grid-template-columns: minmax(0, 1fr); gap: var(--s1); margin: 0; }
+:root[data-ui='ink'] .plb-run > li::marker { content: none; }
+:root[data-ui='ink'] :is(.rf-prose, body) .plb-cmd { display: flex; flex-wrap: wrap; align-items: baseline; gap: 0 var(--s2); margin: 0; color: var(--text-2); font: var(--w-ui) var(--t-sm) / var(--lh-sm) var(--font-ui); }
+:root[data-ui='ink'] :is(.rf-prose, body) .plb-cmd code { padding: 0; border: 0; box-shadow: none; background: none; color: var(--text); font: var(--w-label) var(--t-sm) / var(--lh-sm) var(--font-code); overflow-wrap: anywhere; }
+:root[data-ui='ink'] .plb-cmd > svg { flex: none; align-self: center; color: var(--err); }
+:root[data-ui='ink'] :is(.rf-prose, body) .plb-out[data-points] { white-space: pre; overflow-wrap: normal; overflow-x: auto; }
+
 /* ── Break it: tap the wrong line ── */
 :root[data-ui='ink'] :is(.rf-prose, body) .plb-ask { margin: 0; color: var(--text); font: var(--w-label) var(--t-ui) / var(--lh-sm) var(--font-ui); }
 :root[data-ui='ink'] .plb-taps { padding-block: var(--s2); border-radius: var(--r-sm); background-color: var(--surface-2); overflow-x: auto; }
@@ -112,6 +133,7 @@
 :root[data-ui='ink'] button.plb-tap:focus-visible { outline: 2px solid var(--link); outline-offset: -2px; }
 :root[data-ui='ink'] .plb-tap[data-state] { background-color: var(--surface-3); box-shadow: inset 3px 0 0 var(--text); }
 :root[data-ui='ink'] .plb-tap[data-state='wrong'] { box-shadow: inset 3px 0 0 var(--err); }
+:root[data-ui='ink'] .plb-tap[data-state='place'] { box-shadow: inset 0 -2px 0 var(--link); }
 :root[data-ui='ink'] .plb-tap[data-state='other'] { background: none; box-shadow: inset 3px 0 0 var(--text-3); }
 :root[data-ui='ink'] :is(.rf-prose, body) .plb-gutter .plb-code { padding-inline-start: calc(2ch + var(--s2) + var(--s3)); }
 

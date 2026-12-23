@@ -1,0 +1,5 @@
+<svg xmlns="http://www.w3.org/2000/svg" viewBox="0 0 370 245" role="img" aria-label="Triangle PQR with S on PQ, T on PR and ST parallel to QR" fill="none" stroke="currentColor" stroke-width="1.6" font-family="Arial, Helvetica, sans-serif" font-size="16">
+<title>Triangle PQR with S on PQ, T on PR and ST parallel to QR</title>
+<defs><marker id="ah" viewBox="0 0 10 10" refX="9" refY="5" markerWidth="7" markerHeight="7" orient="auto"><path d="M0,0.8 L10,5 L0,9.2 z" fill="currentColor" stroke="none"/></marker></defs>
+<polygon points="170,25 40,215 330,215" /><line x1="144" y1="63" x2="202" y2="63" /><text x="170" y="18" fill="currentColor" stroke="none" text-anchor="middle" >P</text><text x="26" y="222" fill="currentColor" stroke="none" text-anchor="middle" >Q</text><text x="345" y="222" fill="currentColor" stroke="none" text-anchor="middle" >R</text><text x="130" y="67" fill="currentColor" stroke="none" text-anchor="middle" >S</text><text x="216" y="67" fill="currentColor" stroke="none" text-anchor="middle" >T</text>
+</svg>

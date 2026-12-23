@@ -64,6 +64,8 @@ export interface PackBreak {
   kind: 'compile' | 'runtime' | 'wrong' | 'forever'
   /** The wrong line of `code`, counted from 1 (several, when each is a fair answer). The reader taps it before running. */
   line?: number | number[]
+  /** No line is wrong, one is missing: `line` is the one it should come after. */
+  missing?: true
   /** What the reader sees: the real message (paths trimmed) or the output. */
   shows: string
   /** Words the real message must contain, on any compiler version (compile and runtime). */
@@ -88,6 +90,27 @@ export interface PackArrange {
   out: string
   /** Groups of line numbers (from 0) whose order doesn't matter. */
   free?: number[][]
+}
+
+/**
+ * A program of several files, and the commands that build and run it. The
+ * checker writes the files into an empty folder and runs every command there.
+ */
+export interface PackProject {
+  /** In the order of the tabs. `name` may hold folders ("shop/prices.py"). */
+  files: { name: string; code: string }[]
+  run: PackCommand[]
+}
+export interface PackCommand {
+  /** A toolchain the course already uses, or the program just built (`./shop`). */
+  cmd: string
+  /**
+   * Everything it says, from a real run. `…` stands for text that differs from
+   * run to run (a time); a line of only `…` stands for any number of lines.
+   */
+  out: string
+  /** It is meant to fail: it must end with an error. */
+  fails?: true
 }
 
 export interface PackMake {
@@ -125,6 +148,7 @@ export interface LangPack {
   breaks: Record<string, PackBreak | NotHere>
   arrange: Record<string, PackArrange | NotHere>
   makes: Record<string, PackMake | NotHere>
+  projects?: Record<string, PackProject | NotHere>
   /** Question id → what it says in this language, over the shared question. `code` is shown under the prompt. */
   questions?: Record<string, QuestionIn>
 }
