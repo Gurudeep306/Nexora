@@ -34,7 +34,7 @@ func main() {
 	// your code here
 }
 `,
-      idiom: 'Counting from 0, the second diagonal is `r + c == n - 1`. Check a corner by hand and you know which.',
+      idiom: '`strings.Builder` collects a row piece by piece, and prints it once.',
     },
     bars: {
       starter: prog`

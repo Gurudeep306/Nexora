@@ -63,7 +63,7 @@ fn main() {
     println!("{}", if overlap { "yes" } else { "no" });
 }
 `,
-      idiom: 'This one line sits in every calendar app: each starts before the other ends.',
+      idiom: 'Another way, much used: `start1.max(start2) < end1.min(end2)`.',
     },
   },
 }

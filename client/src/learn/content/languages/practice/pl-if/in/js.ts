@@ -11,7 +11,7 @@ const level = Number(require("fs").readFileSync(0, "utf8"));
 
 // your code here
 `,
-      idiom: 'Two borders instead of one keep a pump from switching on and off all day.',
+      idiom: 'Give the borders names: `const LOW = 20;` and `const HIGH = 90;`.',
     },
     month: {
       starter: prog`
@@ -29,7 +29,7 @@ const [hour, minute] = require("fs").readFileSync(0, "utf8").trim().split(/\s+/)
 
 // your code here
 `,
-      idiom: 'Do the sum once, give it a name, then ask about it. That beats a chain of hours and minutes.',
+      idiom: 'A `Date` counts in milliseconds, so there you would divide by 60000.',
     },
     'ride-home': {
       starter: prog`

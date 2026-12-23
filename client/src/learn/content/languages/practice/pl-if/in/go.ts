@@ -18,7 +18,7 @@ func main() {
 	// your code here
 }
 `,
-      idiom: 'Two borders instead of one keep a pump from switching on and off all day.',
+      idiom: 'Common in Go: `switch { case level < 20: … case level > 90: … default: … }`.',
     },
     month: {
       starter: prog`
@@ -50,7 +50,7 @@ func main() {
 	// your code here
 }
 `,
-      idiom: 'Do the sum once, give it a name, then ask about it. That beats a chain of hours and minutes.',
+      idiom: 'Go can do the sum: `lastBus.Sub(now).Minutes()`, with two `time.Time`.',
     },
     'ride-home': {
       starter: prog`

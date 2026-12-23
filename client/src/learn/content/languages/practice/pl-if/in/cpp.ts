@@ -16,7 +16,7 @@ int main() {
     // your code here
 }
 `,
-      idiom: 'Two borders instead of one keep a pump from switching on and off all day.',
+      idiom: 'Give the borders names: `constexpr int low = 20;` and `constexpr int high = 90;`.',
     },
     month: {
       starter: prog`
@@ -44,7 +44,7 @@ int main() {
     // your code here
 }
 `,
-      idiom: 'Do the sum once, give it a name, then ask about it. That beats a chain of hours and minutes.',
+      idiom: '`std::chrono` knows times: `21h + 30min` is real C++.',
     },
     'ride-home': {
       starter: prog`

@@ -56,7 +56,7 @@ public class Main {
     }
 }
 `,
-      idiom: 'A number that means something else, like -1 here, is called a sentinel. Test for it first.',
+      idiom: 'Give the sign a name: `static final int WICKET = -1;`. Then `ball == WICKET` explains itself.',
     },
     'runner-up': {
       starter: prog`

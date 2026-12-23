@@ -23,7 +23,7 @@ func main() {
 	}
 }
 `,
-      idiom: 'gofmt writes `hour >= 6 && hour < 10 || …` without brackets. Both are fine.',
+      idiom: 'Go programs often leave the brackets out: `hour >= 6 && hour < 10 || …`. Both are fine.',
     },
     ride: {
       starter: prog`
@@ -86,7 +86,7 @@ func main() {
 	}
 }
 `,
-      idiom: 'This one line sits in every calendar app: each starts before the other ends.',
+      idiom: 'Another way, much used: `max(start1, start2) < min(end1, end2)`.',
     },
   },
 }

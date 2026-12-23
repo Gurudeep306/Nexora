@@ -17,7 +17,7 @@ int main(void) {
     return 0;
 }
 `,
-      idiom: 'Two borders instead of one keep a pump from switching on and off all day.',
+      idiom: 'Give the borders names at the top: `#define LOW 20` and `#define HIGH 90`.',
     },
     month: {
       starter: prog`
@@ -47,7 +47,7 @@ int main(void) {
     return 0;
 }
 `,
-      idiom: 'Do the sum once, give it a name, then ask about it. That beats a chain of hours and minutes.',
+      idiom: '`#define MINUTES(h, m) ((h) * 60 + (m))` is seen in older code. A small function is safer.',
     },
     'ride-home': {
       starter: prog`

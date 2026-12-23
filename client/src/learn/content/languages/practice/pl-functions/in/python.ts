@@ -42,7 +42,7 @@ n = int(input())
 # your code here
 print(n)
 `,
-      idiom: 'It is enough to try while `d * d <= k`. For a million that is 1,000 steps, not a million.',
+      idiom: '`k > 1 and all(k % d for d in range(2, k))` says it in one line.',
     },
     'day-number': {
       starter: prog`

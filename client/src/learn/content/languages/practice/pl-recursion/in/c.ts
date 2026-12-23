@@ -21,7 +21,7 @@ int main(void) {
     return 0;
 }
 `,
-      idiom: '`(n + 1) / 2` is how whole division rounds up. You will use it for pages, buses and boxes.',
+      idiom: '`(n + 1) / 2` is how whole division rounds up in C.',
     },
     brackets: {
       starter: prog`
@@ -41,7 +41,7 @@ int main(void) {
     return 0;
 }
 `,
-      idiom: 'What stands before the call happens on the way in, what stands after it on the way out.',
+      idiom: "`putchar('(')` is enough for a single character.",
     },
     mirror: {
       starter: prog`
@@ -86,7 +86,7 @@ int main(void) {
     return 0;
 }
 `,
-      idiom: 'This is the subset sum problem. Every further note can double the number of choices.',
+      idiom: 'Many C programs pass `notes + 1` and `n - 1` instead of a position: the rest of the array.',
     },
   },
 }

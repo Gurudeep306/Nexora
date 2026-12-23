@@ -42,7 +42,7 @@ const [start1, end1, start2, end2] = require("fs").readFileSync(0, "utf8").trim(
 const overlap = false;   // change this
 console.log(overlap ? "yes" : "no");
 `,
-      idiom: 'This one line sits in every calendar app: each starts before the other ends.',
+      idiom: 'Another way, much used: `Math.max(start1, start2) < Math.min(end1, end2)`.',
     },
   },
 }

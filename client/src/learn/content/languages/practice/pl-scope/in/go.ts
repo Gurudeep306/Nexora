@@ -23,7 +23,7 @@ func main() {
 	// your code here
 }
 `,
-      idiom: 'Make a name just outside the loop that needs it, and not one block further out.',
+      idiom: '`for i, count := range customers` hands you the position too: `last = i + 1`.',
     },
     cinema: {
       starter: prog`

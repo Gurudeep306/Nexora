@@ -20,7 +20,7 @@ int main() {
     std::cout << rounds(n) << "\n";
 }
 `,
-      idiom: '`(n + 1) / 2` is how whole division rounds up. You will use it for pages, buses and boxes.',
+      idiom: '`std::bit_width(n - 1u)` from C++20 gives the answer at once: it counts binary digits.',
     },
     brackets: {
       starter: prog`
@@ -39,7 +39,7 @@ int main() {
     std::cout << "\n";
 }
 `,
-      idiom: 'What stands before the call happens on the way in, what stands after it on the way out.',
+      idiom: 'It can also hand back a text: `return "(" + draw(n - 1) + ")";`, with `std::string`.',
     },
     mirror: {
       starter: prog`
@@ -80,7 +80,7 @@ int main() {
     std::cout << (paid ? "yes" : "no") << "\n";
 }
 `,
-      idiom: 'This is the subset sum problem. Every further note can double the number of choices.',
+      idiom: 'The `&` in the first line matters: without it, every call would copy all notes.',
     },
   },
 }

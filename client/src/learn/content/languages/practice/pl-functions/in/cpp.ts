@@ -57,7 +57,7 @@ int main() {
     std::cout << n << "\n";
 }
 `,
-      idiom: 'It is enough to try while `d * d <= k`. For a million that is 1,000 steps, not a million.',
+      idiom: '`for (int d = 2; d * d <= k; d++)` is enough: 1,000 steps for a million, not a million.',
     },
     'day-number': {
       starter: prog`
@@ -76,7 +76,7 @@ int main() {
     std::cout << day + days_in(month, year) << "\n";
 }
 `,
-      idiom: 'Small functions can be tried one by one. That makes the hard part easy to check.',
+      idiom: 'C++20 can take dates apart: `sys_days{…} - sys_days{…}` counts the days between two of them.',
     },
   },
 }

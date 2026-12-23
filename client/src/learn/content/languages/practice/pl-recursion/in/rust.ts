@@ -18,7 +18,7 @@ fn main() {
     println!("{}", rounds(n));
 }
 `,
-      idiom: '`(n + 1) / 2` is how whole division rounds up. You will use it for pages, buses and boxes.',
+      idiom: 'Unsigned numbers have it ready: `n.div_ceil(2)`.',
     },
     brackets: {
       starter: prog`
@@ -35,7 +35,7 @@ fn main() {
     println!();
 }
 `,
-      idiom: 'What stands before the call happens on the way in, what stands after it on the way out.',
+      idiom: 'Without recursion: `"(".repeat(n) + &")".repeat(n)`, with `n` as a `usize`.',
     },
     mirror: {
       starter: prog`
@@ -70,7 +70,7 @@ fn main() {
     println!("{}", if paid { "yes" } else { "no" });
 }
 `,
-      idiom: 'This is the subset sum problem. Every further note can double the number of choices.',
+      idiom: '`match notes { [] => …, [first, rest @ ..] => … }` splits off the first note without a position.',
     },
   },
 }

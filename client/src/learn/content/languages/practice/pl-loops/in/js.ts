@@ -29,7 +29,7 @@ const balls = require("fs").readFileSync(0, "utf8").trim().split(/\s+/).map(Numb
 
 // your code here
 `,
-      idiom: 'A number that means something else, like -1 here, is called a sentinel. Test for it first.',
+      idiom: '`balls.filter((ball) => ball === -1).length` gives the wickets without a loop of your own.',
     },
     'runner-up': {
       starter: prog`

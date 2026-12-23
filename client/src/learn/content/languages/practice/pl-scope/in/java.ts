@@ -21,7 +21,7 @@ public class Main {
     }
 }
 `,
-      idiom: 'Make a name just outside the loop that needs it, and not one block further out.',
+      idiom: 'The library can search from the end: `customers.lastIndexOf(0) + 1` is the whole answer.',
     },
     cinema: {
       starter: prog`

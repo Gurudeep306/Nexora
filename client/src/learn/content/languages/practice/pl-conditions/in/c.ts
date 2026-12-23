@@ -70,7 +70,7 @@ int main(void) {
     return 0;
 }
 `,
-      idiom: 'This one line sits in every calendar app: each starts before the other ends.',
+      idiom: 'C programs keep such a test in a small function: `bool overlap(int s1, int e1, int s2, int e2)`.',
     },
   },
 }

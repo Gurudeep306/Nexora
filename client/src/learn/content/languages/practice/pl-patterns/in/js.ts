@@ -20,7 +20,7 @@ const n = Number(require("fs").readFileSync(0, "utf8"));
 
 // your code here
 `,
-      idiom: 'Counting from 0, the second diagonal is `r + c == n - 1`. Check a corner by hand and you know which.',
+      idiom: 'Many collect the row in a text first, `line += "*"`, and print it once.',
     },
     bars: {
       starter: prog`

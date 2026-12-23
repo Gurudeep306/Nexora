@@ -60,7 +60,7 @@ func main() {
 	// your code here
 }
 `,
-      idiom: 'A number that means something else, like -1 here, is called a sentinel. Test for it first.',
+      idiom: 'Give the sign a name: `const wicket = -1`. Then `ball == wicket` explains itself.',
     },
     'runner-up': {
       starter: prog`

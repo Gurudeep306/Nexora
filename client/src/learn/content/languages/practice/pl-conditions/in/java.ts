@@ -76,7 +76,7 @@ public class Main {
     }
 }
 `,
-      idiom: 'This one line sits in every calendar app: each starts before the other ends.',
+      idiom: 'With `LocalTime` it is the same line: `s1.isBefore(e2) && s2.isBefore(e1)`.',
     },
   },
 }

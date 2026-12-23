@@ -20,7 +20,7 @@ n = int(input())
 
 # your code here
 `,
-      idiom: 'Counting from 0, the second diagonal is `r + c == n - 1`. Check a corner by hand and you know which.',
+      idiom: 'A row can be built in one go: `"".join("*" if … else "." for c in range(n))`.',
     },
     bars: {
       starter: prog`

@@ -62,7 +62,7 @@ int main() {
     std::cout << (overlap ? "yes" : "no") << "\n";
 }
 `,
-      idiom: 'This one line sits in every calendar app: each starts before the other ends.',
+      idiom: 'With a small struct it reads better: `a.start < b.end && b.start < a.end`.',
     },
   },
 }

@@ -11,6 +11,8 @@
 :root[data-ui='ink'] .ps-wait { block-size: 232px; }
 :root[data-ui='ink'] .ps-item:last-child { border-block-end: 0; }
 :root[data-ui='ink'] .ps-row[data-slot='accordion-trigger'] { align-items: center; gap: var(--s3); min-block-size: 56px; }
+/* The kit's focus style draws an empty ::after here, which would take a gap and move the row. */
+:root[data-ui='ink'] .ps-row[data-slot='accordion-trigger']::after { content: none; }
 :root[data-ui='ink'] .ps-n { display: grid; flex: none; place-items: center; inline-size: 28px; block-size: 28px; border-radius: var(--r-full); background-color: var(--surface-2); color: var(--text-2); font: var(--w-label) var(--t-sm) / 1 var(--font-ui); }
 :root[data-ui='ink'] .ps-n[data-done] { background-color: var(--area-tint); color: var(--area-text); }
 :root[data-ui='ink'] .ps-row .ps-n svg { color: inherit; transform: none; }

@@ -32,7 +32,7 @@ int main(void) {
     return 0;
 }
 `,
-      idiom: 'Counting from 0, the second diagonal is `r + c == n - 1`. Check a corner by hand and you know which.',
+      idiom: "One line prints either: `putchar(r == c || r + c == n + 1 ? '*' : '.')`.",
     },
     bars: {
       starter: prog`

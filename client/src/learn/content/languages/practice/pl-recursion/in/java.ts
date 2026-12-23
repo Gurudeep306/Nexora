@@ -22,7 +22,7 @@ public class Main {
     }
 }
 `,
-      idiom: '`(n + 1) / 2` is how whole division rounds up. You will use it for pages, buses and boxes.',
+      idiom: '`Math.ceilDiv(n, 2)`, since Java 18, is a division that rounds up.',
     },
     brackets: {
       starter: prog`
@@ -43,7 +43,7 @@ public class Main {
     }
 }
 `,
-      idiom: 'What stands before the call happens on the way in, what stands after it on the way out.',
+      idiom: 'Without recursion: `"(".repeat(n) + ")".repeat(n)`.',
     },
     mirror: {
       starter: prog`
@@ -88,7 +88,7 @@ public class Main {
     }
 }
 `,
-      idiom: 'This is the subset sum problem. Every further note can double the number of choices.',
+      idiom: 'Only the reference to the list travels from call to call, never the notes.',
     },
   },
 }

@@ -15,7 +15,7 @@ n = int(input())
 
 print(rounds(n))
 `,
-      idiom: '`(n + 1) // 2` is how whole division rounds up. You will use it for pages, buses and boxes.',
+      idiom: '`-(-n // 2)` is a well-known trick to round up. `math.ceil(n / 2)` says it in words.',
     },
     brackets: {
       starter: prog`
@@ -29,7 +29,7 @@ n = int(input())
 draw(n)
 print()
 `,
-      idiom: 'What stands before the call happens on the way in, what stands after it on the way out.',
+      idiom: 'Without recursion: `"(" * n + ")" * n`.',
     },
     mirror: {
       starter: prog`
@@ -57,7 +57,7 @@ notes = [int(word) for word in input().split()]
 paid = can_pay(notes, 0, price)
 print("yes" if paid else "no")
 `,
-      idiom: 'This is the subset sum problem. Every further note can double the number of choices.',
+      idiom: '`itertools.combinations` can list every choice of notes. For many notes that takes long.',
     },
   },
 }

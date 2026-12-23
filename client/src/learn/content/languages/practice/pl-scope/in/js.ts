@@ -11,7 +11,7 @@ const customers = require("fs").readFileSync(0, "utf8").trim().split(/\s+/).map(
 
 // your code here
 `,
-      idiom: 'Make a name just outside the loop that needs it, and not one block further out.',
+      idiom: 'The library can search from the end: `customers.lastIndexOf(0) + 1` is the whole answer.',
     },
     cinema: {
       starter: prog`

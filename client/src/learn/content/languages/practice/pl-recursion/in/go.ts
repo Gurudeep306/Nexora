@@ -22,7 +22,7 @@ func main() {
 	fmt.Println(rounds(n))
 }
 `,
-      idiom: '`(n + 1) / 2` is how whole division rounds up. You will use it for pages, buses and boxes.',
+      idiom: '`bits.Len(uint(n - 1))` from `math/bits` gives the answer at once: it counts binary digits.',
     },
     brackets: {
       starter: prog`
@@ -43,7 +43,7 @@ func main() {
 	fmt.Println()
 }
 `,
-      idiom: 'What stands before the call happens on the way in, what stands after it on the way out.',
+      idiom: 'Without recursion: `strings.Repeat("(", n) + strings.Repeat(")", n)`.',
     },
     mirror: {
       starter: prog`
@@ -99,7 +99,7 @@ func main() {
 	}
 }
 `,
-      idiom: 'This is the subset sum problem. Every further note can double the number of choices.',
+      idiom: 'Go programmers would pass `notes[1:]`: the rest of the list, with nothing copied.',
     },
   },
 }

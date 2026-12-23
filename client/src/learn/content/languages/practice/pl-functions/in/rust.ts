@@ -57,7 +57,7 @@ fn main() {
     println!("{}", n);
 }
 `,
-      idiom: 'It is enough to try while `d * d <= k`. For a million that is 1,000 steps, not a million.',
+      idiom: '`k > 1 && (2..k).all(|d| k % d != 0)` says it in one line.',
     },
     'day-number': {
       starter: prog`
@@ -77,7 +77,7 @@ fn main() {
     println!("{}", day + days_in(month, year));
 }
 `,
-      idiom: 'Small functions can be tried one by one. That makes the hard part easy to check.',
+      idiom: '`match month { 2 => …, 4 | 6 | 9 | 11 => 30, _ => 31 }` is how Rust programs write `days_in`.',
     },
   },
 }

@@ -18,7 +18,7 @@ int main(void) {
     return 0;
 }
 `,
-      idiom: 'Make a name just outside the loop that needs it, and not one block further out.',
+      idiom: 'A loop over positions hands you the hour for free: `last = i + 1;`.',
     },
     cinema: {
       starter: prog`

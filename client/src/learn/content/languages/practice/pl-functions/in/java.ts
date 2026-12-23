@@ -67,7 +67,7 @@ public class Main {
     }
 }
 `,
-      idiom: 'It is enough to try while `d * d <= k`. For a million that is 1,000 steps, not a million.',
+      idiom: '`for (int d = 2; d * d <= k; d++)` is enough: 1,000 steps for a million, not a million.',
     },
     'day-number': {
       starter: prog`

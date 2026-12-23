@@ -61,7 +61,7 @@ int main(void) {
     return 0;
 }
 `,
-      idiom: 'It is enough to try while `d * d <= k`. For a million that is 1,000 steps, not a million.',
+      idiom: '`for (int d = 2; d * d <= k; d++)` is enough: 1,000 steps for a million, not a million.',
     },
     'day-number': {
       starter: prog`
@@ -82,7 +82,7 @@ int main(void) {
     return 0;
 }
 `,
-      idiom: 'Small functions can be tried one by one. That makes the hard part easy to check.',
+      idiom: '`mktime` fills in `tm_yday`, the day of the year, counted from 0.',
     },
   },
 }

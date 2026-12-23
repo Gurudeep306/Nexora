@@ -18,7 +18,7 @@ public class Main {
     }
 }
 `,
-      idiom: 'Two borders instead of one keep a pump from switching on and off all day.',
+      idiom: 'Give the borders names at the top of the class: `static final int LOW = 20;`.',
     },
     month: {
       starter: prog`
@@ -51,7 +51,7 @@ public class Main {
     }
 }
 `,
-      idiom: 'Do the sum once, give it a name, then ask about it. That beats a chain of hours and minutes.',
+      idiom: 'Java can do the sum: `Duration.between(now, lastBus).toMinutes()`, with two `LocalTime`.',
     },
     'ride-home': {
       starter: prog`

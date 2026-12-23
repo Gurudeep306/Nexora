@@ -14,7 +14,7 @@ fn main() {
     // your code here
 }
 `,
-      idiom: 'Two borders instead of one keep a pump from switching on and off all day.',
+      idiom: 'A `match` with ranges fits: `..20 => …`, `91.. => …`, `_ => …`.',
     },
     month: {
       starter: prog`
@@ -40,7 +40,7 @@ fn main() {
     // your code here
 }
 `,
-      idiom: 'Do the sum once, give it a name, then ask about it. That beats a chain of hours and minutes.',
+      idiom: 'A `match` on `left.cmp(&0)` has exactly three cases: `Greater`, `Equal`, `Less`.',
     },
     'ride-home': {
       starter: prog`

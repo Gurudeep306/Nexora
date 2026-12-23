@@ -38,7 +38,7 @@ fn main() {
     // your code here
 }
 `,
-      idiom: 'A number that means something else, like -1 here, is called a sentinel. Test for it first.',
+      idiom: 'Rust programmers would rather use an `enum` with `Runs(i32)` and `Wicket` than a -1.',
     },
     'runner-up': {
       starter: prog`

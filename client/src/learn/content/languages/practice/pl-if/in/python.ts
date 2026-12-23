@@ -11,7 +11,7 @@ level = int(input())
 
 # your code here
 `,
-      idiom: 'Two borders instead of one keep a pump from switching on and off all day.',
+      idiom: 'Constants get names in capitals, at the top of the file: `LOW = 20`.',
     },
     month: {
       starter: prog`
@@ -29,7 +29,7 @@ hour, minute = map(int, input().split())
 
 # your code here
 `,
-      idiom: 'Do the sum once, give it a name, then ask about it. That beats a chain of hours and minutes.',
+      idiom: 'Python can do the sum: take one `datetime` from another and you get a `timedelta`.',
     },
     'ride-home': {
       starter: prog`

@@ -42,7 +42,7 @@ start1, end1, start2, end2 = map(int, input().split())
 overlap = False   # change this
 print("yes" if overlap else "no")
 `,
-      idiom: 'This one line sits in every calendar app: each starts before the other ends.',
+      idiom: 'Another way, much used: `max(start1, start2) < min(end1, end2)`.',
     },
   },
 }

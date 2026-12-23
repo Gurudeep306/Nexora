@@ -15,7 +15,7 @@ const n = Number(require("fs").readFileSync(0, "utf8"));
 
 console.log(rounds(n));
 `,
-      idiom: '`(n + 1) / 2` is how whole division rounds up. You will use it for pages, buses and boxes.',
+      idiom: '`Math.ceil(n / 2)` rounds up and says so.',
     },
     brackets: {
       starter: prog`
@@ -29,7 +29,7 @@ const n = Number(require("fs").readFileSync(0, "utf8"));
 draw(n);
 console.log();
 `,
-      idiom: 'What stands before the call happens on the way in, what stands after it on the way out.',
+      idiom: 'Without recursion: `"(".repeat(n) + ")".repeat(n)`.',
     },
     mirror: {
       starter: prog`
@@ -56,7 +56,7 @@ const [price, ...notes] = require("fs").readFileSync(0, "utf8").trim().split(/\s
 const paid = canPay(notes, 0, price);
 console.log(paid ? "yes" : "no");
 `,
-      idiom: 'This is the subset sum problem. Every further note can double the number of choices.',
+      idiom: '`notes.slice(i + 1)` would work too, but it copies the rest of the list at every call.',
     },
   },
 }
