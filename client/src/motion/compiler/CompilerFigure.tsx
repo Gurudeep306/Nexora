@@ -28,7 +28,7 @@ function Shown({ spec, view }: { spec: CompilerSpec; view: View }) {
   const data = useMemo(() => spec.data ?? {}, [spec])
   const controls = useMemo(() => view.controls?.(data) ?? [], [view, data])
   const [input, setInput] = useState<Input>(() => firstInput(controls))
-  // It plays by itself only after the reader has asked for something.
+  // The reader asked for this run: it plays at once, even where figures do not start by themselves (../inView.ts).
   const [asked, setAsked] = useState(false)
   const lesson = useMemo(() => view.make!(data, input), [view, data, input])
   /** The reader's own value; the sentence that says what is wrong with it, or ''. */
