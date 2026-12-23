@@ -20,6 +20,7 @@ const slips: PackSlips = {
     'from-zero': swap(s['runner-up'], ['        if score < highest && (!found || score > second) {', '        if score < highest && score > second {']),
     'not-kept': swap(s['runner-up'], ['    let mut highest = scores[0];\n    for &score in &scores {\n        if score > highest {\n            highest = score;\n        }\n    }\n    let mut second = 0;\n    let mut found = false;\n    for &score in &scores {\n        if score < highest && (!found || score > second) {', '    let mut highest = scores[0];\n    let mut second = 0;\n    let mut found = false;\n    for &score in &scores {\n        if score > highest {\n            highest = score;\n        } else if score < highest && (!found || score > second) {']),
     places: swap(s['runner-up'], ['    let mut found = false;', '    let mut found = false;\n    let mut skipped = false;'], ['        if score < highest && (!found || score > second) {', '        if score == highest && !skipped {\n            skipped = true;\n        } else if !found || score > second {']),
+    'first-below': swap(s['runner-up'], ['        if score < highest && (!found || score > second) {', '        if score < highest && !found {']),
   },
 }
 export default slips

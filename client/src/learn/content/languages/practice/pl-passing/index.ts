@@ -13,6 +13,7 @@ const set: PracticeSet = {
         { input: '23 30 45\n', output: '0 15\n' },
         { input: '5 0 0\n', output: '5 0\n' },
         { input: '8 15 44\n', output: '8 59\n' },
+        { input: '7 40 20\n', output: '8 0\n' },
       ],
       hints: [
         'The call is in place. What is missing are the sums inside the function.',
@@ -20,8 +21,9 @@ const set: PracticeSet = {
         '60 minutes make one hour, and `% 24` turns 24 into 0.',
       ],
       slips: [
-        { id: 'untouched', out: ['10 50\n', '23 30\n', '5 0\n', '8 15\n'], say: 'The clock still shows the old time. Did the new one ever reach the caller?' },
-        { id: 'seventy', out: ['10 70\n', '23 75\n', '5 0\n', '8 59\n'], say: 'No clock shows 70 minutes. From 60 on, an hour is full.' },
+        { id: 'untouched', out: ['10 50\n', '23 30\n', '5 0\n', '8 15\n', '7 40\n'], say: 'The clock still shows the old time. Did the new one ever reach the caller?' },
+        { id: 'seventy', out: ['10 70\n', '23 75\n', '5 0\n', '8 59\n', '7 60\n'], say: 'No clock shows 70 minutes. From 60 on, an hour is full.' },
+        { id: 'sixty', out: ['11 10\n', '0 15\n', '5 0\n', '8 59\n', '7 60\n'], say: 'No clock shows 60 minutes. That is the moment when the next hour begins.' },
       ],
     },
     {

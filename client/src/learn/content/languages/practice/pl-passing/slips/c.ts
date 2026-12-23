@@ -7,6 +7,7 @@ const slips: PackSlips = {
   'clock-on': {
     untouched: swap(s['clock-on'], ['    *minute += passed;\n    if (*minute >= 60) {\n        *minute -= 60;\n        *hour = (*hour + 1) % 24;', '    int h = *hour, m = *minute + passed;\n    if (m >= 60) {\n        m -= 60;\n        h = (h + 1) % 24;']),
     seventy: swap(s['clock-on'], ['    *minute += passed;\n    if (*minute >= 60) {\n        *minute -= 60;\n        *hour = (*hour + 1) % 24;\n    }', '    *minute += passed;']),
+    sixty: swap(s['clock-on'], ['    if (*minute >= 60) {', '    if (*minute > 60) {']),
   },
   'back-of-queue': {
     lost: swap(s['back-of-queue'], ['    int first = queue[0];\n    for (int i = 1; i < n; i++) {\n        queue[i - 1] = queue[i];\n    }\n    int last = n - 1;\n    queue[last] = first;', '    for (int i = 1; i < n; i++) {\n        queue[i - 1] = queue[i];\n    }\n    int last = n - 1;\n    queue[last] = queue[0];']),

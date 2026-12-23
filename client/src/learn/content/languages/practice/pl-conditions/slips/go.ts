@@ -7,6 +7,7 @@ const slips: PackSlips = {
     closing: swap(s.pool, ['\topen := (hour >= 6 && hour < 10) || (hour >= 16 && hour < 20)', '\topen := (hour >= 6 && hour <= 10) || (hour >= 16 && hour <= 20)']),
     both: swap(s.pool, ['\topen := (hour >= 6 && hour < 10) || (hour >= 16 && hour < 20)', '\topen := (hour >= 6 && hour < 10) && (hour >= 16 && hour < 20)']),
     opening: swap(s.pool, ['\topen := (hour >= 6 && hour < 10) || (hour >= 16 && hour < 20)', '\topen := (hour > 6 && hour < 10) || (hour > 16 && hour < 20)']),
+    early: swap(s.pool, ['\topen := (hour >= 6 && hour < 10) || (hour >= 16 && hour < 20)', '\topen := hour < 10 || (hour >= 16 && hour < 20)']),
   },
   ride: {
     loose: swap(s.ride, ['\tmay := (height >= 120 || parent == 1) && age >= 4', '\tmay := height >= 120 || (parent == 1 && age >= 4)']),

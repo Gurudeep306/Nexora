@@ -80,6 +80,7 @@ const set: PracticeSet = {
         { input: '31 12 2024\n', output: '366\n' },
         { input: '1 3 1900\n', output: '60\n' },
         { input: '1 3 2000\n', output: '61\n' },
+        { input: '1 9 2026\n', output: '244\n' },
       ],
       hints: [
         'One function for the leap year, one for the days in a month. The second can call the first.',
@@ -87,10 +88,11 @@ const set: PracticeSet = {
         'A leap year divides by 4, but not by 100, unless it divides by 400.',
       ],
       slips: [
-        { id: 'no-leap', out: ['1\n', '60\n', '60\n', '365\n', '60\n', '60\n'], say: 'February has 29 days in a leap year. 2024 is one.' },
-        { id: 'this-month', out: ['32\n', '92\n', '91\n', '397\n', '91\n', '92\n'], say: 'You added the whole month of the date as well. Only the months before it are over.' },
-        { id: 'every-four', out: ['1\n', '61\n', '60\n', '366\n', '61\n', '61\n'], say: '1900 was no leap year, although it divides by 4. The full hundreds have a rule of their own.' },
-        { id: 'no-400', out: ['1\n', '61\n', '60\n', '366\n', '60\n', '60\n'], say: '2000 was a leap year, although it divides by 100. There is one more rule, for 400.' },
+        { id: 'no-leap', out: ['1\n', '60\n', '60\n', '365\n', '60\n', '60\n', '244\n'], say: 'February has 29 days in a leap year. 2024 is one.' },
+        { id: 'this-month', out: ['32\n', '92\n', '91\n', '397\n', '91\n', '92\n', '274\n'], say: 'You added the whole month of the date as well. Only the months before it are over.' },
+        { id: 'every-four', out: ['1\n', '61\n', '60\n', '366\n', '61\n', '61\n', '244\n'], say: '1900 was no leap year, although it divides by 4. The full hundreds have a rule of their own.' },
+        { id: 'no-400', out: ['1\n', '61\n', '60\n', '366\n', '60\n', '60\n', '244\n'], say: '2000 was a leap year, although it divides by 100. There is one more rule, for 400.' },
+        { id: 'odd-even', out: ['1\n', '61\n', '60\n', '366\n', '60\n', '61\n', '243\n'], say: 'It does not go odd, even all year. July and August both have 31 days.' },
       ],
     },
   ],

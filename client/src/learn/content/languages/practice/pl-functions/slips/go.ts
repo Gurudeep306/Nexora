@@ -21,6 +21,7 @@ const slips: PackSlips = {
     'this-month': swap(s['day-number'], ['\tfor m := 1; m < month; m++ {', '\tfor m := 1; m <= month; m++ {']),
     'every-four': swap(s['day-number'], ['\treturn (year%4 == 0 && year%100 != 0) || year%400 == 0', '\treturn year%4 == 0']),
     'no-400': swap(s['day-number'], ['\treturn (year%4 == 0 && year%100 != 0) || year%400 == 0', '\treturn year%4 == 0 && year%100 != 0']),
+    'odd-even': swap(s['day-number'], ['\tif month == 4 || month == 6 || month == 9 || month == 11 {', '\tif month%2 == 0 {']),
   },
 }
 export default slips

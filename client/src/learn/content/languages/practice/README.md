@@ -27,12 +27,15 @@ topic, Lesson health and the checker find it by themselves. `pl-loops/` is a goo
 - The first one is the example on the page. A learner should be able to work it out by hand.
 - Then the edges: zero, one, equal, just before and just after a border, the first and the last.
 - Every known mistake must fail at least one test, and a program that prints the example must fail too.
+- For every edge the task or a hint names, one test that needs it. Then try to pass with that edge wrong: `<` for `<=`, one half of an
+  `and` left out, one of four months only, a start at 0 when everything is 0, the first found instead of the best.
 
 ## Hints and slips
 
 - Three hints: what kind of thing is needed, which one, where it goes.
 - Two slips or more per language. Each is a **belief** ("nobody ever has 0", "the first letter is number 1"), not a typing error. The
   reply says what went wrong in at most 25 words. It does not give the line to write.
+- A mistake that ends in an error has `{ stops: 'ZeroDivisionError' }` in `out` for that test (see AUTHORING.md).
 - If a mistake can't happen in a language, name the others in `langs` and give this one a different second slip.
 
 ## Check it

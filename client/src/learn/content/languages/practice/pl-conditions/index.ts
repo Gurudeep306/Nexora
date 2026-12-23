@@ -16,6 +16,7 @@ const set: PracticeSet = {
         { input: '12\n', output: 'no\n' },
         { input: '23\n', output: 'no\n' },
         { input: '16\n', output: 'yes\n' },
+        { input: '3\n', output: 'no\n' },
       ],
       hints: [
         'Start with the morning alone: which two questions must both have the answer yes?',
@@ -23,9 +24,10 @@ const set: PracticeSet = {
         'Test the edges by hand: 6 is open, 10 is not.',
       ],
       slips: [
-        { id: 'closing', out: ['yes\n', 'yes\n', 'yes\n', 'yes\n', 'no\n', 'no\n', 'yes\n'], say: "At 10 and at 20 the pool closes. Those two hours don't belong to it any more." },
-        { id: 'both', out: ['no\n', 'no\n', 'no\n', 'no\n', 'no\n', 'no\n', 'no\n'], say: 'No hour is in the morning and in the evening. One of them is enough.' },
-        { id: 'opening', out: ['no\n', 'no\n', 'yes\n', 'no\n', 'no\n', 'no\n', 'no\n'], say: 'At 6 and at 16 the pool opens. Those two hours belong to it already.' },
+        { id: 'closing', out: ['yes\n', 'yes\n', 'yes\n', 'yes\n', 'no\n', 'no\n', 'yes\n', 'no\n'], say: "At 10 and at 20 the pool closes. Those two hours don't belong to it any more." },
+        { id: 'both', out: ['no\n', 'no\n', 'no\n', 'no\n', 'no\n', 'no\n', 'no\n', 'no\n'], say: 'No hour is in the morning and in the evening. One of them is enough.' },
+        { id: 'opening', out: ['no\n', 'no\n', 'yes\n', 'no\n', 'no\n', 'no\n', 'no\n', 'no\n'], say: 'At 6 and at 16 the pool opens. Those two hours belong to it already.' },
+        { id: 'early', out: ['yes\n', 'no\n', 'yes\n', 'no\n', 'no\n', 'no\n', 'yes\n', 'yes\n'], say: 'At 3 at night the pool is closed. The morning needs its start as well as its end.' },
       ],
     },
     {

@@ -79,6 +79,7 @@ const set: PracticeSet = {
         { input: '3 4\n', output: '1\n' },
         { input: '10 15 19 20\n', output: '3\n' },
         { input: '1 2 3 4 5 6 7\n', output: '2\n' },
+        { input: '0 4 8\n', output: '2\n' },
       ],
       hints: [
         'The function has to remember one thing from call to call. What is it?',
@@ -86,9 +87,9 @@ const set: PracticeSet = {
         'Before the first press there was no ring. Start with a time so early that 0 is fine too.',
       ],
       slips: [
-        { id: 'press', out: ['1\n', '1\n', '2\n', '1\n'], say: "You measure from the last press. A press that stayed silent doesn't count." },
-        { id: 'forgets', out: ['5\n', '2\n', '4\n', '7\n'], say: "Every press rings. The function doesn't remember when it last rang." },
-        { id: 'first', out: ['2\n', '0\n', '3\n', '1\n'], say: 'The first press must ring. Your memory starts as if the bell had rung at second 0.' },
+        { id: 'press', out: ['1\n', '1\n', '2\n', '1\n', '1\n'], say: "You measure from the last press. A press that stayed silent doesn't count." },
+        { id: 'forgets', out: ['5\n', '2\n', '4\n', '7\n', '3\n'], say: "Every press rings. The function doesn't remember when it last rang." },
+        { id: 'first', out: ['2\n', '0\n', '3\n', '1\n', '1\n'], say: 'The first press must ring. Your memory starts as if the bell had rung at second 0.' },
       ],
     },
   ],

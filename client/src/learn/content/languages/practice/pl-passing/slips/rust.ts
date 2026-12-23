@@ -29,6 +29,7 @@ fn main() {
 }
 `,
     seventy: swap(s['clock-on'], ['fn move_on(hour: &mut i32, minute: &mut i32, passed: i32) {\n    *minute += passed;\n    if *minute >= 60 {\n        *minute -= 60;\n        *hour = (*hour + 1) % 24;\n    }', 'fn move_on(_hour: &mut i32, minute: &mut i32, passed: i32) {\n    *minute += passed;']),
+    sixty: swap(s['clock-on'], ['    if *minute >= 60 {', '    if *minute > 60 {']),
   },
   'back-of-queue': {
     lost: swap(s['back-of-queue'], ['    let first = queue[0];\n    for i in 1..queue.len() {\n        queue[i - 1] = queue[i];\n    }\n    let last = queue.len() - 1;\n    queue[last] = first;', '    for i in 1..queue.len() {\n        queue[i - 1] = queue[i];\n    }\n    let last = queue.len() - 1;\n    queue[last] = queue[0];']),

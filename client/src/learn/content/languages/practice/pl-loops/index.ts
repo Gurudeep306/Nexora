@@ -77,6 +77,7 @@ const set: PracticeSet = {
         { input: '8 3\n', output: '3\n' },
         { input: '-5 -2 -9\n', output: '-5\n' },
         { input: '4\n', output: 'none\n' },
+        { input: '20 90 50\n', output: '50\n' },
       ],
       hints: [
         'First find the highest, in a loop of its own.',
@@ -84,10 +85,11 @@ const set: PracticeSet = {
         'What if nobody is below it? Remember in a variable whether you found anyone.',
       ],
       slips: [
-        { id: 'highest', out: ['90\n', '50\n', '8\n', '-2\n', '4\n'], say: 'That is the winner. The runner-up has to be below the highest score.' },
-        { id: 'from-zero', out: ['72\n', 'none\n', '3\n', 'none\n', 'none\n'], say: 'Scores can be below 0 in this quiz. Start from the first one you find, not from 0.' },
-        { id: 'not-kept', out: ['58\n', 'none\n', '3\n', '-9\n', 'none\n'], say: 'Whenever a new highest score comes, the old one falls to second place. Yours is lost there.' },
-        { id: 'places', out: ['90\n', '50\n', '3\n', '-5\n', 'none\n'], say: 'Two equal scores took first and second place here. They share one place, so look for a score below them.' },
+        { id: 'highest', out: ['90\n', '50\n', '8\n', '-2\n', '4\n', '90\n'], say: 'That is the winner. The runner-up has to be below the highest score.' },
+        { id: 'from-zero', out: ['72\n', 'none\n', '3\n', 'none\n', 'none\n', '50\n'], say: 'Scores can be below 0 in this quiz. Start from the first one you find, not from 0.' },
+        { id: 'not-kept', out: ['58\n', 'none\n', '3\n', '-9\n', 'none\n', '50\n'], say: 'Whenever a new highest score comes, the old one falls to second place. Yours is lost there.' },
+        { id: 'places', out: ['90\n', '50\n', '3\n', '-5\n', 'none\n', '50\n'], say: 'Two equal scores took first and second place here. They share one place, so look for a score below them.' },
+        { id: 'first-below', out: ['72\n', 'none\n', '3\n', '-5\n', 'none\n', '20\n'], say: 'That is the first score below the highest. A better one may still follow.' },
       ],
     },
   ],

@@ -7,6 +7,7 @@ const slips: PackSlips = {
     closing: swap(s.pool, ['    bool open = (hour >= 6 && hour < 10) || (hour >= 16 && hour < 20);', '    bool open = (hour >= 6 && hour <= 10) || (hour >= 16 && hour <= 20);']),
     both: swap(s.pool, ['    bool open = (hour >= 6 && hour < 10) || (hour >= 16 && hour < 20);', '    bool open = (hour >= 6 && hour < 10) && (hour >= 16 && hour < 20);']),
     opening: swap(s.pool, ['    bool open = (hour >= 6 && hour < 10) || (hour >= 16 && hour < 20);', '    bool open = (hour > 6 && hour < 10) || (hour > 16 && hour < 20);']),
+    early: swap(s.pool, ['    bool open = (hour >= 6 && hour < 10) || (hour >= 16 && hour < 20);', '    bool open = hour < 10 || (hour >= 16 && hour < 20);']),
   },
   ride: {
     loose: swap(s.ride, ['    bool may = (height >= 120 || parent == 1) && age >= 4;', '    bool may = height >= 120 || (parent == 1 && age >= 4);']),
