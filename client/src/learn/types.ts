@@ -7,7 +7,15 @@ export type CalloutKind = 'note' | 'tip' | 'warn' | 'insight' | 'interview' | 'p
 
 export type Block =
   | { t: 'md'; md: string }
-  | { t: 'viz'; algo: string; initial?: Record<string, string>; caption?: string }
+  /**
+   * An animation. `ask` pauses it on the nth frame with step id `at` (1-based,
+   * default 1) and asks quiz question `q` before it plays on (docs/dsa/LESSON-FORMAT.md §2).
+   */
+  | { t: 'viz'; algo: string; initial?: Record<string, string>; caption?: string; ask?: { at: string; nth?: number; q: string }[] }
+  /** The one thing to remember: a sentence (inline Markdown) and up to three short points. */
+  | { t: 'idea'; md: string; points?: string[] }
+  /** Folded under a "Go deeper" row: proofs, derivations, edge cases and variants. */
+  | { t: 'deeper'; title: string; blocks: Block[] }
   | { t: 'code'; title?: string; code: Partial<Record<Lang, string>>; note?: string }
   | { t: 'callout'; kind: CalloutKind; title?: string; md: string }
   | { t: 'complexity'; title?: string; rows: { op: string; time: string; space?: string; note?: string }[] }
@@ -63,6 +71,8 @@ export interface Topic {
 export interface TopicMeta {
   ready: boolean
   pages: number
+  /** 2: rebuilt in the short, animation-first lesson format (docs/dsa/LESSON-FORMAT.md), with its text budget checked. */
+  format?: 2
 }
 
 export interface SyllabusEntry {

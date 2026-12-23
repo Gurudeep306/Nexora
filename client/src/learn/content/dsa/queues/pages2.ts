@@ -1,0 +1,535 @@
+import type { Page } from '../../../types'
+
+/* ═══════════════════════════════ 5. Sliding window maximum ═══════════════════════════════ */
+
+export const slidingWindowMax: Page = {
+  id: 'sliding-window-max',
+  title: 'Sliding window maximum',
+  summary: 'The maximum of every window of size k in O(n): a deque of candidates whose values fall from front to back. Also the first negative and the spread of every window.',
+  minutes: 12,
+  blocks: [
+    {
+      t: 'md',
+      md: `
+        A window of 3 slides over 1 3 −1 −3 5 3 6 7. What is the largest value in each window? Recomputing costs O(k) per window, a heap O(log n). A deque does it in **O(1) amortised**: a favourite interview question.
+      `,
+    },
+    {
+      t: 'viz',
+      algo: 'que-window-max',
+      ask: [{ at: 'max', nth: 2, q: 'que-q-ask-beat' }],
+      caption: 'A new value pops every older value it beats from the back. The front leaves when it falls out of the window. The front is the maximum.',
+    },
+    {
+      t: 'idea',
+      md: '**An older value that is not bigger than a newer one can never be a maximum again.** Throw it away. The survivors fall from front to back, so the front is the answer.',
+      points: ['store indices, to know when the front leaves', 'back: pop while a[back] ≤ a[i]', 'front: pop when it is ≤ i − k'],
+    },
+    {
+      t: 'code',
+      title: 'Sliding window maximum',
+      code: {
+        cpp: `vector<int> windowMax(const vector<int>& a, int k) {
+    deque<int> d; vector<int> out;
+    for (int i = 0; i < (int)a.size(); i++) {
+        while (!d.empty() && a[d.back()] <= a[i]) d.pop_back();
+        d.push_back(i);
+        if (d.front() <= i - k) d.pop_front();
+        if (i >= k - 1) out.push_back(a[d.front()]);
+    }
+    return out;
+}`,
+        java: `List<Integer> windowMax(int[] a, int k) {
+    ArrayDeque<Integer> d = new ArrayDeque<>(); List<Integer> out = new ArrayList<>();
+    for (int i = 0; i < a.length; i++) {
+        while (!d.isEmpty() && a[d.peekLast()] <= a[i]) d.pollLast();
+        d.addLast(i);
+        if (d.peekFirst() <= i - k) d.pollFirst();
+        if (i >= k - 1) out.add(a[d.peekFirst()]);
+    }
+    return out;
+}`,
+        python: `def window_max(a, k):
+    d, out = deque(), []
+    for i, x in enumerate(a):
+        while d and a[d[-1]] <= x: d.pop()
+        d.append(i)
+        if d[0] <= i - k: d.popleft()
+        if i >= k - 1: out.append(a[d[0]])
+    return out`,
+        js: `function windowMax(a, k) {
+  const d = new Int32Array(a.length), out = [];
+  let h = 0, t = 0;
+  for (let i = 0; i < a.length; i++) {
+    while (h < t && a[d[t - 1]] <= a[i]) t--;
+    d[t++] = i;
+    if (d[h] <= i - k) h++;
+    if (i >= k - 1) out.push(a[d[h]]);
+  }
+  return out;
+}`,
+        c: `int window_max(const int *a, int n, int k, int *out, int *d) {
+    int h = 0, t = 0, m = 0;
+    for (int i = 0; i < n; i++) {
+        while (h < t && a[d[t - 1]] <= a[i]) t--;
+        d[t++] = i;
+        if (d[h] <= i - k) h++;
+        if (i >= k - 1) out[m++] = a[d[h]];
+    }
+    return m;
+}`,
+      },
+    },
+    {
+      t: 'md',
+      md: `
+        ## A simpler window queue
+
+        The first negative of every window needs no pops from the back: queue only the negatives, and drop the front when it slides out.
+      `,
+    },
+    {
+      t: 'viz',
+      algo: 'que-first-negative',
+      caption: 'Indices join in increasing order, so the leftmost negative in the window is always the front.',
+    },
+    {
+      t: 'md',
+      md: `
+        For the **minimum** of every window, flip the rule: pop while a[back] ≥ a[i]. Run both deques side by side and you get max − min of every window in one pass.
+      `,
+    },
+    {
+      t: 'check',
+      ids: ['que-q-ask-beat', 'que-q-wmax-trace', 'que-q-wmax-indices', 'que-q-wmax-cost', 'que-q-wmin-rule', 'que-q-first-neg', 'que-q-deque-size'],
+    },
+    {
+      t: 'deeper',
+      title: 'Other ways, and why the deque wins',
+      blocks: [
+        {
+          t: 'md',
+          md: `
+            **Four solutions, four costs.** Recompute: O(nk). Max-heap of (value, index) with lazy deletion of expired tops: O(n log n). Balanced tree / multiset with real deletion: O(n log k). Monotonic deque: O(n), and the deque never holds more than k indices.
+
+            **Blocks of k.** Another O(n) method: split the array into blocks of k, compute prefix maximums inside each block from the left and suffix maximums from the right. A window [i, i + k − 1] spans at most two blocks, so its maximum is max(suffix[i], prefix[i + k − 1]). No deque, and easy to vectorise.
+
+            **≤ or <?** Popping on ≤ keeps only strictly falling values; popping on < keeps equal values too. Both give correct maximums because the front is always checked by index. ≤ keeps the deque smaller.
+
+            **The 2D version.** For the maximum of every k × k square, run the 1D method on each row (giving row maxima of width k), then on each column of that result: O(rows × cols).
+
+            **Streams.** Because every value is handled once in arrival order, the method works on an endless stream: memory is O(k), not O(n).
+          `,
+        },
+      ],
+    },
+  ],
+}
+
+/* ═══════════════════════════════ 6. The monotonic queue ═══════════════════════════════ */
+
+export const monotonicQueue: Page = {
+  id: 'monotonic-queue',
+  title: 'The monotonic queue',
+  summary: 'The sliding-window deque as a general tool: shortest subarray with sum at least k (negatives allowed), the longest window within a limit, and DP whose transition is a window maximum.',
+  minutes: 14,
+  blocks: [
+    {
+      t: 'md',
+      md: `
+        The window-maximum deque is a **monotonic queue**: values only rise (or only fall) from front to back. It shines whenever the best candidate for a range changes as the range slides. Here it answers three harder questions.
+      `,
+    },
+    {
+      t: 'md',
+      md: `
+        ## Shortest subarray with sum ≥ k
+
+        With negative numbers, the plain two-pointer window fails: growing a window can lower its sum. Use prefix sums. A subarray (s, j] has sum P[j] − P[s]; for each end j, find the latest start s with P[s] ≤ P[j] − k.
+      `,
+    },
+    {
+      t: 'viz',
+      algo: 'que-shortest-sum',
+      ask: [{ at: 'push', nth: 4, q: 'que-q-ask-shortest' }],
+      caption: 'Front: a start that found its partner is finished. Back: a start beaten by a later start with a smaller prefix sum can never win.',
+    },
+    {
+      t: 'idea',
+      md: '**Remove a candidate the moment it can no longer be the answer.** From the front when it is used up, from the back when a newer candidate beats it. Every index then enters and leaves once: O(n).',
+      points: ['shortest sum ≥ k: prefix sums rising', 'window max − min ≤ limit: a falling and a rising deque', 'DP over the last k states: the window maximum of the DP'],
+    },
+    {
+      t: 'code',
+      title: 'Shortest subarray with sum at least k',
+      code: {
+        cpp: `int shortest(const vector<long long>& a, long long k) {
+    int n = a.size(); vector<long long> P(n + 1, 0);
+    for (int i = 0; i < n; i++) P[i + 1] = P[i] + a[i];
+    deque<int> d; int best = n + 1;
+    for (int j = 0; j <= n; j++) {
+        while (!d.empty() && P[j] - P[d.front()] >= k) { best = min(best, j - d.front()); d.pop_front(); }
+        while (!d.empty() && P[d.back()] >= P[j]) d.pop_back();
+        d.push_back(j);
+    }
+    return best <= n ? best : -1;
+}`,
+        java: `int shortest(long[] a, long k) {
+    int n = a.length; long[] P = new long[n + 1];
+    for (int i = 0; i < n; i++) P[i + 1] = P[i] + a[i];
+    ArrayDeque<Integer> d = new ArrayDeque<>(); int best = n + 1;
+    for (int j = 0; j <= n; j++) {
+        while (!d.isEmpty() && P[j] - P[d.peekFirst()] >= k) best = Math.min(best, j - d.pollFirst());
+        while (!d.isEmpty() && P[d.peekLast()] >= P[j]) d.pollLast();
+        d.addLast(j);
+    }
+    return best <= n ? best : -1;
+}`,
+        python: `def shortest(a, k):
+    P = [0]
+    for x in a: P.append(P[-1] + x)
+    d, best = deque(), len(a) + 1
+    for j, pj in enumerate(P):
+        while d and pj - P[d[0]] >= k: best = min(best, j - d.popleft())
+        while d and P[d[-1]] >= pj: d.pop()
+        d.append(j)
+    return best if best <= len(a) else -1`,
+        js: `function shortest(a, k) {
+  const n = a.length, P = [0];
+  for (const x of a) P.push(P[P.length - 1] + x);
+  const d = []; let h = 0, best = n + 1;
+  for (let j = 0; j <= n; j++) {
+    while (h < d.length && P[j] - P[d[h]] >= k) best = Math.min(best, j - d[h++]);
+    while (h < d.length && P[d[d.length - 1]] >= P[j]) d.pop();
+    d.push(j);
+  }
+  return best <= n ? best : -1;
+}`,
+        c: `int shortest(const long long *P, int n, long long k, int *d) {   /* P has n + 1 sums */
+    int h = 0, t = 0, best = n + 1;
+    for (int j = 0; j <= n; j++) {
+        while (h < t && P[j] - P[d[h]] >= k) { if (j - d[h] < best) best = j - d[h]; h++; }
+        while (h < t && P[d[t - 1]] >= P[j]) t--;
+        d[t++] = j;
+    }
+    return best <= n ? best : -1;
+}`,
+      },
+    },
+    {
+      t: 'md',
+      md: `
+        ## Two deques at once
+
+        The longest window whose max − min is at most a limit: keep a falling deque for the maximum and a rising one for the minimum. When they drift too far apart, step the left end in.
+      `,
+    },
+    {
+      t: 'viz',
+      algo: 'que-limit',
+      caption: 'Counting windows instead of measuring the longest uses the same loop: add hi − lo + 1 at every hi.',
+    },
+    {
+      t: 'md',
+      md: `
+        ## A deque inside a DP
+
+        best[i] = a[i] + max(best[i − k … i − 1]). That inner maximum is a sliding window over the DP itself, so the deque turns O(nk) into O(n).
+      `,
+    },
+    {
+      t: 'viz',
+      algo: 'que-jump',
+      caption: 'The deque holds DP values falling from front to back; the front is the best cell to jump from.',
+    },
+    {
+      t: 'check',
+      ids: ['que-q-ask-shortest', 'que-q-negatives', 'que-q-short-why-back', 'que-q-limit-trace', 'que-q-count-windows', 'que-q-jump', 'que-q-constrained'],
+    },
+    {
+      t: 'deeper',
+      title: 'Monotonic queue optimisation of DP',
+      blocks: [
+        {
+          t: 'md',
+          md: `
+            **The pattern.** Any recurrence dp[i] = cost(i) + min or max of (dp[j] + f(j)) over a window i − k ≤ j < i, where f depends only on j, is a sliding window extremum of g(j) = dp[j] + f(j). Push g(j) into a monotonic deque, expire j < i − k, read the front. That is O(n) instead of O(nk). Bounded knapsack (each item at most c copies) uses it per remainder class to get O(n·W).
+
+            **When the window is not a range.** If the allowed j depend on i in a non-monotone way, the deque no longer works; segment trees or other DP optimisations (divide and conquer, convex hull trick, in Dynamic programming III) take over.
+
+            **Why shortest-sum pops from the front for good.** Once start s pairs with end j, any later end j′ > j gives a longer subarray from s, so s can never improve the best. Removing it is safe even though P[j′] − P[s] might also be ≥ k.
+
+            **Counting subarrays.** For "count subarrays with max − min ≤ limit", for each hi the valid starts are exactly lo … hi, so add hi − lo + 1. The total fits in 64 bits: at most n(n + 1)/2.
+          `,
+        },
+      ],
+    },
+  ],
+}
+
+/* ═══════════════════════════════ 7. Queue simulations ═══════════════════════════════ */
+
+export const queueSimulations: Page = {
+  id: 'queue-simulations',
+  title: 'Queue simulations',
+  summary: 'When the rules say "go to the back of the line": tickets, round-robin scheduling, two parties banning each other, priorities at a printer, and rot spreading in waves.',
+  minutes: 13,
+  blocks: [
+    {
+      t: 'md',
+      md: `
+        Many problems describe a line of people or jobs: "the front one does something, then goes to the back". **Simulate it with a queue exactly as written**. Then ask whether counting can replace the simulation.
+      `,
+    },
+    {
+      t: 'viz',
+      algo: 'que-round-robin',
+      ask: [{ at: 'back', nth: 2, q: 'que-q-ask-rr' }],
+      caption: 'Each turn runs the front for at most q units. Unfinished processes wait again behind everyone else.',
+    },
+    {
+      t: 'idea',
+      md: '**Write the rule as queue moves: take the front, act, maybe put it back.** Then check the cost: if it is one step per ticket, per unit or per second, look for a formula.',
+      points: ['round-robin: a turn uses min(q, left)', 'tickets: count min(t[i], t[k]) instead of simulating', 'many waves at once: start the queue with every source'],
+    },
+    {
+      t: 'code',
+      title: 'Round-robin finish times',
+      code: {
+        cpp: `vector<long long> roundRobin(const vector<int>& burst, int q) {
+    queue<pair<int, int>> ready; vector<long long> fin(burst.size());
+    for (int i = 0; i < (int)burst.size(); i++) ready.push({i, burst[i]});
+    long long clock = 0;
+    while (!ready.empty()) {
+        auto [i, left] = ready.front(); ready.pop();
+        int r = min(q, left); clock += r;
+        if (left > r) ready.push({i, left - r}); else fin[i] = clock;
+    }
+    return fin;
+}`,
+        java: `long[] roundRobin(int[] burst, int q) {
+    ArrayDeque<int[]> ready = new ArrayDeque<>(); long[] fin = new long[burst.length];
+    for (int i = 0; i < burst.length; i++) ready.addLast(new int[]{i, burst[i]});
+    long clock = 0;
+    while (!ready.isEmpty()) {
+        int[] p = ready.pollFirst(); int r = Math.min(q, p[1]); clock += r;
+        if (p[1] > r) { p[1] -= r; ready.addLast(p); } else fin[p[0]] = clock;
+    }
+    return fin;
+}`,
+        python: `def round_robin(burst, q):
+    ready, fin, clock = deque(enumerate(burst)), [0] * len(burst), 0
+    while ready:
+        i, left = ready.popleft()
+        r = min(q, left); clock += r
+        if left > r: ready.append((i, left - r))
+        else: fin[i] = clock
+    return fin`,
+        js: `function roundRobin(burst, q) {
+  const id = burst.map((_, i) => i), left = [...burst], fin = [];
+  let head = 0, clock = 0;
+  while (head < id.length) {
+    const i = id[head], l = left[head++], r = Math.min(q, l);
+    clock += r;
+    if (l > r) { id.push(i); left.push(l - r); } else fin[i] = clock;
+  }
+  return fin;
+}`,
+        c: `/* id[] and left[] form a ring of n cells */
+while (size) {
+    int i = id[head], l = left[head]; head = (head + 1) % n; size--;
+    int r = l < q ? l : q; clock += r;
+    if (l > r) { int b = (head + size++) % n; id[b] = i; left[b] = l - r; }
+    else fin[i] = clock;
+}`,
+      },
+    },
+    {
+      t: 'md',
+      md: `
+        ## Simulate, then count
+
+        Buying tickets one at a time is a queue, but the answer comes from rounds: person k finishes in round t[k].
+      `,
+    },
+    {
+      t: 'viz',
+      algo: 'que-tickets',
+      caption: 'Leaving never changes the order of the others, so the line goes round in rounds. Count per person instead of per ticket.',
+    },
+    {
+      t: 'md',
+      md: `
+        ## Two queues, one duel at a time
+
+        Senators of two parties act in turn and ban opponents. The one who acts first bans the opponent who would act soonest, then waits for the next round.
+      `,
+    },
+    {
+      t: 'viz',
+      algo: 'que-senate',
+      caption: 'Re-queue the winner at position + n: its turn in the next round, behind everyone of this round.',
+    },
+    {
+      t: 'md',
+      md: `
+        ## Waves from many sources
+
+        Rot spreads one step per minute from every rotten orange at once. Put all of them in the queue first: the queue then serves minute 0, minute 1, and so on.
+      `,
+    },
+    {
+      t: 'viz',
+      algo: 'que-rotting',
+      caption: 'Multi-source BFS. Mark an orange rotten when it is enqueued, so it enters only once.',
+    },
+    {
+      t: 'viz',
+      algo: 'que-printer',
+      caption: 'A job goes to the back if a more urgent one waits. With priorities 1 to 9, counts make the check O(1).',
+    },
+    {
+      t: 'check',
+      ids: ['que-q-ask-rr', 'que-q-tickets', 'que-q-tickets-why', 'que-q-senate', 'que-q-rotting', 'que-q-multi-source', 'que-q-printer', 'que-q-rr-quantum'],
+    },
+    {
+      t: 'deeper',
+      title: 'Schedulers, BFS and when simulation is too slow',
+      blocks: [
+        {
+          t: 'md',
+          md: `
+            **Real schedulers.** Round-robin bounds how long any ready process waits: at most (n − 1) × q before its next turn. A big q behaves like first-come-first-served; a tiny q wastes time on context switches. Linux's CFS replaced plain queues with a red-black tree ordered by virtual runtime, but the time slice idea remains.
+
+            **Multi-source BFS** is the rotting-oranges trick in general: distance to the nearest of many sources (nearest hospital, nearest gate, nearest 0 in a matrix). One BFS from all sources together is O(V + E); one BFS per source is O(S·(V + E)).
+
+            **When to stop simulating.** Count the steps of the simulation with the largest inputs. Tickets: up to Σ t[i] ≈ 2·10¹⁴ steps: count instead. Round-robin: Σ ⌈b/q⌉ turns, fine when that is a few million. Printer: with priorities 1 to 9, each priority level is printed within one trip round the queue: about 9n steps. Senate: every duel bans one senator: n steps.
+
+            **The senate's greedy.** Banning the next opponent to act is never worse than banning a later one: the next one would act first and could ban one of yours. An exchange argument makes this precise.
+          `,
+        },
+      ],
+    },
+  ],
+}
+
+/* ═══════════════════════════════ 8. Cheatsheet ═══════════════════════════════ */
+
+export const cheatsheet: Page = {
+  id: 'cheatsheet',
+  title: 'Queues and deques cheatsheet',
+  summary: 'How to spot a queue or deque problem, the templates to write from memory, and the costs.',
+  minutes: 6,
+  blocks: [
+    {
+      t: 'md',
+      md: `
+        ## If the problem says X, think Y
+
+        | the problem says | think |
+        |---|---|
+        | serve in arrival order, oldest first | a queue |
+        | the last k items, recent requests | a queue or ring, drop from the front |
+        | fixed capacity, reuse forever | circular buffer, head and size |
+        | go to the back of the line, take turns | simulate with a queue, then try to count |
+        | spreads one step at a time, from many places | multi-source BFS |
+      `,
+    },
+    {
+      t: 'md',
+      md: `
+        | the problem says | think |
+        |---|---|
+        | both ends: front or back | a deque |
+        | max or min of every window | monotonic deque of indices |
+        | shortest subarray with sum ≥ k, negatives | deque of prefix sums, rising |
+        | longest window with max − min ≤ limit | two deques, falling and rising |
+        | dp[i] from the best of the last k | DP plus a window maximum |
+        | edge weights 0 and 1 | 0-1 BFS: front for 0, back for 1 |
+      `,
+    },
+    {
+      t: 'md',
+      md: `
+        ## Templates
+
+        1. **Array queue**: enqueue a[tail++] = x; dequeue a[head++]; size tail − head.
+        2. **Ring**: back (head + size) mod k; head = (head + 1) mod k; full when size = k.
+        3. **Two stacks**: push to in; pour into out only when out is empty.
+        4. **Window max**: pop back while a[back] ≤ a[i]; push i; pop front if ≤ i − k.
+        5. **0-1 BFS**: relax; weight 0 → front, weight 1 → back.
+      `,
+    },
+    {
+      t: 'complexity',
+      title: 'The whole chapter, one ledger',
+      rows: [
+        { op: 'enqueue / dequeue / front', time: 'O(1)', space: 'O(n)', note: 'array with head and tail, or a ring' },
+        { op: 'circular queue and deque', time: 'O(1)', space: 'O(k)' },
+        { op: 'queue from two stacks', time: 'O(1) amortised', space: 'O(n)', note: 'one dequeue can be O(n)' },
+        { op: 'stack from one queue', time: 'push O(n), pop O(1)', space: 'O(n)' },
+        { op: 'recent requests, first unique', time: 'O(n) total', space: 'O(n)' },
+        { op: 'sliding window max / min', time: 'O(n)', space: 'O(k)' },
+        { op: 'shortest subarray with sum ≥ k', time: 'O(n)', space: 'O(n)' },
+        { op: 'longest / count windows within a limit', time: 'O(n)', space: 'O(n)' },
+        { op: 'DP over the last k states', time: 'O(n)', space: 'O(n)' },
+        { op: 'petrol pumps on a circle', time: 'O(n)', space: 'O(1)' },
+        { op: '0-1 BFS', time: 'O(V + E)', space: 'O(V)' },
+        { op: 'multi-source BFS on a grid', time: 'O(r·c)', space: 'O(r·c)' },
+        { op: 'round-robin', time: 'O(n + Σ b/q)', space: 'O(n)' },
+      ],
+    },
+    {
+      t: 'check',
+      ids: ['que-q-cheat-match', 'que-q-cheat-window', 'que-q-cheat-shift', 'que-q-cheat-ring', 'que-q-cheat-bfs', 'que-q-cheat-amortised'],
+    },
+    {
+      t: 'deeper',
+      title: 'The interview checklist',
+      blocks: [
+        {
+          t: 'md',
+          md: `
+            Before you say "done" on a queue problem:
+
+            - **Empty queue**: every dequeue and front is guarded.
+            - **JavaScript**: no shift() on a big array; keep a head index or a ring.
+            - **Python**: collections.deque, never list.pop(0).
+            - **Indices, not values**, in a window deque: the front's index says when it expires.
+            - **Full versus empty** in a ring: keep size, or leave one cell unused.
+            - **Negative mod** in C, C++, Java and JavaScript: (i − 1 + k) % k.
+            - **64-bit totals**: window sums, counts of subarrays, ticket times.
+            - **Say the amortised argument**: each index enters once and leaves once.
+          `,
+        },
+      ],
+    },
+  ],
+}
+
+/* ═══════════════════════════════ 9. Chapter test ═══════════════════════════════ */
+
+export const chapterTest: Page = {
+  id: 'chapter-test',
+  title: 'Queues and deques: chapter test',
+  summary: 'Seventeen mixed questions from the whole chapter: traces, rings, amortised costs, window deques and simulations.',
+  minutes: 15,
+  blocks: [
+    {
+      t: 'md',
+      md: `
+        Seventeen questions from every lesson, mixed. Answer from memory first, then read the explanation of any you miss and go back to that lesson.
+      `,
+    },
+    {
+      t: 'check',
+      title: 'Chapter test',
+      ids: [
+        'que-q-test-fifo', 'que-q-test-ring', 'que-q-test-ring-full', 'que-q-test-two-stacks', 'que-q-test-stack-queue',
+        'que-q-test-deque', 'que-q-test-wmax', 'que-q-test-wmin', 'que-q-test-window-why', 'que-q-test-shortest',
+        'que-q-test-limit', 'que-q-test-zero-one', 'que-q-test-tickets', 'que-q-test-rr', 'que-q-test-bfs',
+        'que-q-test-pattern', 'que-q-test-cost',
+      ],
+    },
+  ],
+}

@@ -6,14 +6,14 @@ const T = 'complexity'
 export const questions3: Question[] = [
   // ── Summations
   {
-    id: 'cx-q-sum-squares', topic: T, page: 'summations', kind: 'numeric', difficulty: 'easy',
+    id: 'cx-q-sum-squares', topic: T, page: 'loops', kind: 'numeric', difficulty: 'easy',
     title: 'Sum of squares',
     prompt: 'Compute $1^2 + 2^2 + \\cdots + 10^2$ using $\\frac{n(n+1)(2n+1)}{6}$.',
     answer: 385,
     explain: '10·11·21/6 = 2310/6 = 385.',
   },
   {
-    id: 'cx-q-sum-geo-loop', topic: T, page: 'summations', kind: 'mcq', difficulty: 'medium',
+    id: 'cx-q-sum-geo-loop', topic: T, page: 'loops', kind: 'mcq', difficulty: 'medium',
     title: 'The doubling trap',
     prompt: 'What is the complexity of\n```\nfor (i = 1; i < n; i *= 2)\n    for (j = 0; j < i; j++) work();\n```',
     options: ['Θ(log n)', 'Θ(n)', 'Θ(n log n)', 'Θ(n²)'],
@@ -21,14 +21,14 @@ export const questions3: Question[] = [
     explain: 'The inner loop runs 1, 2, 4, … , 2^⌊log₂(n−1)⌋ times. A geometric series is Θ of its largest term, which is < n, and the whole sum is < 2n. Multiplying "log n outer × n inner" overcounts because the inner count depends on i.',
   },
   {
-    id: 'cx-q-sum-geo-bound', topic: T, page: 'summations', kind: 'numeric', difficulty: 'easy',
+    id: 'cx-q-sum-geo-bound', topic: T, page: 'loops', kind: 'numeric', difficulty: 'easy',
     title: 'Powers of two',
     prompt: 'Compute $1 + 2 + 4 + \\cdots + 512$.',
     answer: 1023,
     explain: 'Σ_{k=0}^{9} 2ᵏ = 2¹⁰ − 1 = 1023 — just under twice the last term, as the geometric-series rule promises.',
   },
   {
-    id: 'cx-q-sum-harmonic-bound', topic: T, page: 'summations', kind: 'mcq', difficulty: 'medium',
+    id: 'cx-q-sum-harmonic-bound', topic: T, page: 'loops', kind: 'mcq', difficulty: 'medium',
     title: 'Bounding Hₙ',
     prompt: 'Which bound on $H_n = 1 + \\frac12 + \\cdots + \\frac1n$ follows from comparing with $\\int dx/x$?',
     options: ['ln(n+1) ≤ Hₙ ≤ 1 + ln n', 'n/2 ≤ Hₙ ≤ n', 'Hₙ ≤ 2 for all n', 'log₂ n ≤ Hₙ ≤ log₂ n + 1'],
@@ -36,7 +36,7 @@ export const questions3: Question[] = [
     explain: 'Each 1/k lies between the area under 1/x on [k, k+1] and on [k−1, k]. Summing gives ln(n+1) ≤ Hₙ ≤ 1 + ln n, so Hₙ = Θ(log n). (log₂ n is too big: log₂ n ≈ 1.44 ln n.)',
   },
   {
-    id: 'cx-q-sum-triple', topic: T, page: 'summations', kind: 'numeric', difficulty: 'medium',
+    id: 'cx-q-sum-triple', topic: T, page: 'loops', kind: 'numeric', difficulty: 'medium',
     title: 'Three dependent loops',
     prompt: 'How many times does `work()` run?\n```\nfor (i = 0; i < 10; i++)\n    for (j = 0; j < i; j++)\n        for (k = 0; k < j; k++) work();\n```',
     answer: 120,
@@ -44,14 +44,14 @@ export const questions3: Question[] = [
     explain: 'Every triple k < j < i of distinct numbers from {0…9} is visited exactly once, so the count is C(10, 3) = 120. In general C(n, 3) = n(n−1)(n−2)/6 = Θ(n³).',
   },
   {
-    id: 'cx-q-sum-k2k', topic: T, page: 'summations', kind: 'numeric', difficulty: 'hard',
+    id: 'cx-q-sum-k2k', topic: T, page: 'loops', kind: 'numeric', difficulty: 'hard',
     title: 'Σ k / 2ᵏ',
     prompt: 'What is $\\sum_{k=0}^{\\infty} \\dfrac{k}{2^k}$?',
     answer: 2,
     explain: 'Σ k xᵏ = x/(1−x)² (differentiate the geometric series and multiply by x). At x = ½: (½)/(¼) = 2. This bounds the sift-down work when building a heap: Σ (n/2^(h+1))·h ≤ n.',
   },
   {
-    id: 'cx-q-sum-sqrt-loop', topic: T, page: 'summations', kind: 'mcq', difficulty: 'medium',
+    id: 'cx-q-sum-sqrt-loop', topic: T, page: 'loops', kind: 'mcq', difficulty: 'medium',
     title: 'A square-root inner loop',
     prompt: 'What is the complexity of\n```\nfor (i = 1; i <= n; i++)\n    for (j = 1; j * j <= i; j++) work();\n```',
     options: ['Θ(n)', 'Θ(n log n)', 'Θ(n^1.5)', 'Θ(n²)'],
@@ -59,7 +59,7 @@ export const questions3: Question[] = [
     explain: 'The inner loop runs ⌊√i⌋ times. Σ √i lies between ∫₀ⁿ √x dx = (2/3)n^1.5 and (2/3)(n+1)^1.5, so Θ(n^1.5).',
   },
   {
-    id: 'cx-q-sum-match', topic: T, page: 'summations', kind: 'match', difficulty: 'medium',
+    id: 'cx-q-sum-match', topic: T, page: 'loops', kind: 'match', difficulty: 'medium',
     title: 'Sum to growth',
     prompt: 'Match each sum with its order of growth.',
     left: ['1 + 2 + … + n', '1 + ½ + ⅓ + … + 1/n', 'n + n/2 + n/4 + …', 'log 1 + log 2 + … + log n'],
@@ -69,14 +69,14 @@ export const questions3: Question[] = [
 
   // ── Code fragments
   {
-    id: 'cx-q-frag-sqrt', topic: T, page: 'code-fragments', kind: 'numeric', difficulty: 'easy',
+    id: 'cx-q-frag-sqrt', topic: T, page: 'loops', kind: 'numeric', difficulty: 'easy',
     title: 'Count the iterations',
     prompt: 'How many times does the body of `for (i = 1; i * i <= 1000; i++)` run?',
     answer: 31,
     explain: '31² = 961 ≤ 1000 but 32² = 1024 > 1000, so i = 1…31: ⌊√1000⌋ = 31 iterations.',
   },
   {
-    id: 'cx-q-frag-halving-inner', topic: T, page: 'code-fragments', kind: 'mcq', difficulty: 'medium',
+    id: 'cx-q-frag-halving-inner', topic: T, page: 'loops', kind: 'mcq', difficulty: 'medium',
     title: 'Shrinking inner loop',
     prompt: 'Complexity of\n```\nfor (i = n; i > 0; i /= 2)\n    for (j = 0; j < i; j++) work();\n```',
     options: ['Θ(log n)', 'Θ(n)', 'Θ(n log n)', 'Θ(n²)'],
@@ -84,7 +84,7 @@ export const questions3: Question[] = [
     explain: 'Inner counts n, n/2, n/4, … — a decreasing geometric series summing to < 2n. Θ(n).',
   },
   {
-    id: 'cx-q-frag-n4', topic: T, page: 'code-fragments', kind: 'mcq', difficulty: 'hard',
+    id: 'cx-q-frag-n4', topic: T, page: 'loops', kind: 'mcq', difficulty: 'hard',
     title: 'The filtered triple loop',
     prompt: 'Complexity of\n```\nfor (i = 1; i < n; i++)\n  for (j = 1; j < i * i; j++)\n    if (j % i == 0)\n      for (k = 0; k < j; k++) work();\n```',
     options: ['Θ(n³)', 'Θ(n⁴)', 'Θ(n⁵)', 'Θ(n² log n)'],
@@ -92,7 +92,7 @@ export const questions3: Question[] = [
     explain: 'The innermost loop runs only for j = i, 2i, …, (i−1)i, costing j each time: i·(1 + 2 + … + (i−1)) ≈ i³/2 for each i. Σ i³/2 ≈ n⁴/8. The middle loop’s Σ i² = Θ(n³) tests are dominated. Θ(n⁴).',
   },
   {
-    id: 'cx-q-frag-j-reset', topic: T, page: 'code-fragments', kind: 'multi', difficulty: 'medium',
+    id: 'cx-q-frag-j-reset', topic: T, page: 'loops', kind: 'multi', difficulty: 'medium',
     title: 'Where j lives',
     prompt: 'In `for i in 0..n-1: while j < n and ok(i, j): j += 1`, select every true statement (assume `ok` is O(1)).',
     options: [
@@ -105,14 +105,14 @@ export const questions3: Question[] = [
     explain: 'j only moves forward and is capped at n, so over the whole run its while body executes ≤ n times: Θ(n) total (amortized). Resetting j each iteration allows n steps per i: Θ(n²). Indentation alone decides nothing.',
   },
   {
-    id: 'cx-q-frag-popcount', topic: T, page: 'code-fragments', kind: 'numeric', difficulty: 'medium',
+    id: 'cx-q-frag-popcount', topic: T, page: 'loops', kind: 'numeric', difficulty: 'medium',
     title: 'Clearing low bits',
     prompt: 'How many iterations does `while (x) x &= x - 1;` make for x = 45?',
     answer: 4,
     explain: '45 = 101101₂ has four 1-bits. x & (x − 1) clears the lowest set bit, so the loop runs popcount(x) = 4 times — at most log₂ x + 1 for any x.',
   },
   {
-    id: 'cx-q-frag-match-rec', topic: T, page: 'code-fragments', kind: 'match', difficulty: 'medium',
+    id: 'cx-q-frag-match-rec', topic: T, page: 'loops', kind: 'match', difficulty: 'medium',
     title: 'Recursion shapes',
     prompt: 'Match each recursive function with its running time.',
     left: ['f(n): f(n/2)', 'f(n): f(n/2); f(n/2)', 'f(n): loop n; f(n/2)', 'f(n): f(n−1); f(n−1)', 'f(n): for i < n: f(n−1)'],
@@ -120,7 +120,7 @@ export const questions3: Question[] = [
     explain: 'T(n/2)+1 → log n; 2T(n/2)+1 → a full binary tree with n leaves; T(n/2)+n → n + n/2 + … < 2n; 2T(n−1)+1 → 2ⁿ; n·T(n−1) → n!.',
   },
   {
-    id: 'cx-q-frag-euclid', topic: T, page: 'code-fragments', kind: 'mcq', difficulty: 'medium',
+    id: 'cx-q-frag-euclid', topic: T, page: 'loops', kind: 'mcq', difficulty: 'medium',
     title: 'Why Euclid is fast',
     prompt: 'Which fact gives Euclid’s algorithm its O(log a) iteration bound?',
     options: [
@@ -133,14 +133,14 @@ export const questions3: Question[] = [
     explain: 'If b ≤ a/2 then a mod b < b ≤ a/2; otherwise a mod b = a − b < a/2. Two iterations replace a by a mod b, so a halves at least every two steps: ≤ 2 log₂ a + 1 iterations. b need not halve in one step (Fibonacci inputs).',
   },
   {
-    id: 'cx-q-frag-blocks', topic: T, page: 'code-fragments', kind: 'numeric', difficulty: 'hard',
+    id: 'cx-q-frag-blocks', topic: T, page: 'loops', kind: 'numeric', difficulty: 'hard',
     title: 'Distinct quotients',
     prompt: 'How many **distinct** values does $\\lfloor 30 / i \\rfloor$ take for $i = 1, 2, \\ldots, 30$?',
     answer: 10,
     explain: 'The values are 30, 15, 10, 7, 6, 5, 4, 3, 2, 1 — ten of them, below 2√30 ≈ 10.95. The block loop makes one iteration per distinct value.',
   },
   {
-    id: 'cx-q-frag-fill-loglog', topic: T, page: 'code-fragments', kind: 'fill', difficulty: 'medium',
+    id: 'cx-q-frag-fill-loglog', topic: T, page: 'loops', kind: 'fill', difficulty: 'medium',
     title: 'Make it log log n',
     prompt: 'Fill the update so the loop runs Θ(log log n) times.',
     code: `

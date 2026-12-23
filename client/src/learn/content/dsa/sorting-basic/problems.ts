@@ -1,0 +1,42 @@
+import { codeQ } from '../../assemble'
+
+const T = 'sorting-basic'
+
+/** Judged coding problems, one per problem in scripts/learn/problems/sorting-basic.py. */
+export const codeQuestions = [
+  codeQ(T, 'sb-c-sort-ints', 'why-sort', 'Sort the numbers', 'easy', 'Sort n integers with your language’s library sort.'),
+  codeQ(T, 'sb-c-distinct', 'why-sort', 'Count the distinct values', 'easy', 'Count different values: after sorting, count where the value changes.'),
+  codeQ(T, 'sb-c-min-gap', 'why-sort', 'Smallest gap', 'easy', 'The smallest difference between two values: after sorting, check neighbours.'),
+  codeQ(T, 'sb-c-is-sorted', 'why-sort', 'Is it sorted?', 'easy', 'Is the array non-decreasing? One pass over neighbour pairs.'),
+  codeQ(T, 'sb-c-median', 'why-sort', 'The median', 'easy', 'The middle value of an odd-length array.'),
+  codeQ(T, 'sb-c-same-multiset', 'why-sort', 'Same values, any order?', 'easy', 'Do two arrays hold the same values with the same counts?'),
+  codeQ(T, 'sb-c-kth', 'why-sort', 'The k-th smallest', 'easy', 'The k-th smallest value, repeats counted separately.'),
+  codeQ(T, 'sb-c-max-product3', 'why-sort', 'Largest product of three', 'medium', 'The largest product of three values, negatives included.'),
+  codeQ(T, 'sb-c-bubble-swaps', 'bubble-sort', 'How many swaps does bubble sort make?', 'medium', 'Count bubble sort’s swaps without running it: count inversions.'),
+  codeQ(T, 'sb-c-bubble-passes', 'bubble-sort', 'Passes of bubble sort', 'medium', 'How many passes bubble sort with the early exit runs, for n up to 2·10⁵.'),
+  codeQ(T, 'sb-c-bubble-k', 'bubble-sort', 'Bubble sort, k passes', 'easy', 'The array after exactly k passes of bubble sort.'),
+  codeQ(T, 'sb-c-adjacent-target', 'bubble-sort', 'Neighbour swaps to reach a word', 'medium', 'Fewest neighbour swaps that turn one word into a rearrangement of it.'),
+  codeQ(T, 'sb-c-selection-swaps', 'selection-sort', 'Swaps made by selection sort', 'medium', 'Count the swaps selection sort makes.'),
+  codeQ(T, 'sb-c-min-swaps', 'selection-sort', 'Fewest swaps to sort', 'medium', 'Fewest swaps of any two values that sort distinct values: count cycles.'),
+  codeQ(T, 'sb-c-k-smallest', 'selection-sort', 'The k smallest, in order', 'easy', 'Print the k smallest values in order.'),
+  codeQ(T, 'sb-c-one-swap', 'selection-sort', 'Sorted with one swap?', 'medium', 'Can one swap of two values sort the array?'),
+  codeQ(T, 'sb-c-third-max', 'selection-sort', 'The third largest distinct value', 'easy', 'The third largest distinct value, or the largest if there is none.'),
+  codeQ(T, 'sb-c-insertion-steps', 'insertion-sort', 'Insertion sort, step by step', 'easy', 'Print the array after every insertion of insertion sort.'),
+  codeQ(T, 'sb-c-online-rank', 'insertion-sort', 'Rank on arrival', 'medium', 'Where each new score lands in the sorted list so far.'),
+  codeQ(T, 'sb-c-nearly-sorted', 'insertion-sort', 'Sort a nearly sorted array', 'easy', 'Sort an array where every value is at most k cells from home.'),
+  codeQ(T, 'sb-c-running-median', 'insertion-sort', 'Median after every arrival', 'medium', 'The median after every arrival, kept sorted by insertion.'),
+  codeQ(T, 'sb-c-insertion-comparisons', 'insertion-sort', 'Comparisons made by insertion sort', 'medium', 'Count insertion sort’s comparisons from inversions and running minima.'),
+  codeQ(T, 'sb-c-stable-marks', 'stability', 'Sort by marks, keep the input order', 'easy', 'Sort by marks, highest first, keeping ties in input order.'),
+  codeQ(T, 'sb-c-rank-students', 'stability', 'Rank by marks, ties by name', 'easy', 'Rank by marks, ties in alphabetical order.'),
+  codeQ(T, 'sb-c-sort-by-frequency', 'stability', 'Sort by frequency', 'medium', 'Most frequent values first, ties by smaller value.'),
+  codeQ(T, 'sb-c-letters-by-frequency', 'stability', 'Letters by frequency, ties by first appearance', 'medium', 'Rearrange letters by count, ties by first appearance.'),
+  codeQ(T, 'sb-c-relative-sort', 'stability', 'Sort by another list’s order', 'medium', 'Sort one list by the order of another, the rest at the end.'),
+  codeQ(T, 'sb-c-largest-number', 'comparators', 'The largest number', 'medium', 'Arrange numbers to form the largest number: compare x + y with y + x.'),
+  codeQ(T, 'sb-c-smallest-join', 'comparators', 'The smallest join', 'medium', 'Arrange numbers so their digits join into the smallest string.'),
+  codeQ(T, 'sb-c-length-then-alpha', 'comparators', 'Shorter words first', 'easy', 'Sort words by length, ties in dictionary order.'),
+  codeQ(T, 'sb-c-evens-then-odds', 'comparators', 'Evens up, odds down', 'easy', 'Evens in increasing order, then odds in decreasing order.'),
+  codeQ(T, 'sb-c-sort-by-bits', 'comparators', 'Sort by the number of 1 bits', 'easy', 'Sort by the number of 1 bits, ties by value.'),
+  codeQ(T, 'sb-c-sort-by-abs', 'comparators', 'Closest to zero first', 'easy', 'Sort by absolute value, the negative first on a tie.'),
+  codeQ(T, 'sb-c-points-by-distance', 'comparators', 'Points by distance from the origin', 'medium', 'Sort points by distance from the origin with exact integers.'),
+  codeQ(T, 'sb-c-version-sort', 'comparators', 'Sort version numbers', 'medium', 'Sort version numbers part by part, as numbers.'),
+]
