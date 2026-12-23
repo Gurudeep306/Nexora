@@ -991,7 +991,8 @@
           "reason": "The relationship is fixed: equality."
         }
       ],
-      "verification": "For the expression grammar $E \\to E+T \\mid T$, … both SLR and LALR tables have 12 states."
+      "verification": "For the expression grammar $E \\to E+T \\mid T$, … both SLR and LALR tables have 12 states.",
+      "shortcut": "Drop the lookaheads. LALR(1) unites all LR(1) sets that then look alike, and SLR(1) starts from the sets without lookaheads. Both end with the LR(0) sets: $n_1 = n_2$, option B.\n\n- **Works when:** the question counts states of SLR(1) and LALR(1).\n- **Fails when:** one of the two is CLR(1). For `S → CC, C → cC | d` it has 10 states against 7, so “necessarily equal” would be wrong."
     },
     "cse-2003-cs-18": {
       "approach": "During bottom-up (LR) parsing, inherited attributes can be handled only when they depend on information to the left — i.e. for L-attributed definitions, using marker non-terminals and the value stack.",

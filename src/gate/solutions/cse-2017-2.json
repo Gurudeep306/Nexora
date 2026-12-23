@@ -859,7 +859,8 @@
           "reason": "Both II and III are false."
         }
       ],
-      "verification": "The grammar $S \\to L{=}R \\mid R,\\ L \\to {*}R \\mid \\text{id},\\ R \\to L$ is LALR(1) and CLR(1) but not SLR(1), so the inclusions are proper."
+      "verification": "The grammar $S \\to L{=}R \\mid R,\\ L \\to {*}R \\mid \\text{id},\\ R \\to L$ is LALR(1) and CLR(1) but not SLR(1), so the inclusions are proper.",
+      "shortcut": "Write SLR < LALR < canonical LR once and read the three claims from it. I goes up the line: true. II and III go down: false. Option A.\n\n- **Works when:** each claim compares two of these three.\n- **Fails when:** LL(1) is one of the two. It is weaker than canonical LR, but it cannot be ranked against SLR or LALR."
     },
     "cse-2017-2-cs-7": {
       "approach": "Threads of one process share the code, data, heap, open files, that is the address space, but each needs its own execution context.",

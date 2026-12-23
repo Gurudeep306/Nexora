@@ -1645,7 +1645,8 @@
       "pitfalls": [
         "Confusing \"most practical\" (LALR, used by yacc) with \"most powerful\"."
       ],
-      "verification": "Standard hierarchy SLR(1) ⊂ LALR(1) ⊂ LR(1)."
+      "verification": "Standard hierarchy SLR(1) ⊂ LALR(1) ⊂ LR(1).",
+      "shortcut": "Easy and powerful sit at the two ends of one line: SLR, LALR, canonical LR. The easiest is the first and the most powerful is the last: option C.\n\n- **Works when:** the question asks for the ends of the line.\n- **Fails when:** it asks which is used most in practice. That is LALR, the middle: small tables, nearly all the power."
     },
     "cse-2015-3-cs-17": {
       "approach": "Load factor is elements per slot: $\\alpha = n/m$.",

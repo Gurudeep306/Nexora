@@ -1523,7 +1523,8 @@
       "pitfalls": [
         "LALR and SLR have the same number of states as LR(0), but LALR is still more powerful because of its lookaheads."
       ],
-      "verification": "Standard grammar $S\\to aAd\\mid bBd\\mid aBe\\mid bAe,\\;A\\to c,\\;B\\to c$ is CLR(1) but not LALR(1)."
+      "verification": "Standard grammar $S\\to aAd\\mid bBd\\mid aBe\\mid bAe,\\;A\\to c,\\;B\\to c$ is CLR(1) but not LALR(1).",
+      "shortcut": "Read “more powerful” as “knows better when to reduce”: FOLLOW, then united lookaheads, then exact ones. So SLR < LALR < canonical LR, and only C keeps this order.\n\n- **Works when:** power means the set of grammars a method takes.\n- **Fails when:** the question counts states of the parser. There SLR and LALR are equal, and D's “the same” would be half right."
     },
     "cse-1998-a-27": {
       "approach": "Type checking is a semantic check implemented by semantic actions attached to grammar rules, i.e. during syntax-directed translation.",

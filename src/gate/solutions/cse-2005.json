@@ -4051,7 +4051,7 @@
           "reason": "$n_3\\ge n_2$ fails: $6<10$; in general CLR has at least as many states as LALR."
         }
       ],
-      "shortcut": "Always n(SLR) = n(LALR) ≤ n(CLR); only B or C can be right, and nesting of parentheses forces lookahead splitting.",
+      "shortcut": "Strike every option that separates $n_1$ and $n_3$: SLR(1) and LALR(1) have equal numbers. That leaves B and C. The $S$ stands at the end of the input and also before a bracket, so CLR(1) splits states: B.\n\n- **Works when:** the variable is used in two places that end differently.\n- **Fails when:** there is only one ending. For `S → aS | b` nothing is split and all three are equal, option C.",
       "verification": "Every LALR state is a merge of CLR states with identical cores; merging the 4 pairs reduces 10 → 6."
     },
     "cse-2005-cs-61": {
@@ -5804,7 +5804,8 @@
           "reason": "Reduce is yacc's default only for reduce-reduce conflicts (earlier rule), not shift-reduce."
         }
       ],
-      "verification": "Running yacc/bison on this grammar reports \"4 shift/reduce conflicts\" and the y.output file shows them resolved as shift."
+      "verification": "Running yacc/bison on this grammar reports \"4 shift/reduce conflicts\" and the y.output file shows them resolved as shift.",
+      "shortcut": "Stand after `E + E` with `×` coming next. One rule is finished and one operator can be shifted: shift-reduce. Yacc's default is shift: option C.\n\n- **Works when:** every rule has the form `E → E op E` and no precedence is declared.\n- **Fails when:** two rules are finished at once. That is reduce-reduce, and Yacc takes the rule written first."
     },
     "cse-2005-cs-83b": {
       "approach": "Always shifting means the parser keeps reading operators before reducing, so the rightmost operator is applied first: both operators get equal precedence and right associativity.",
@@ -5862,7 +5863,8 @@
       "pitfalls": [
         "The reprint prints \"evaluated to Y\" for 9 and \"evaluated 107\" for 7."
       ],
-      "verification": "1 + 2 × 3 under the same rule gives 1 + (2 × 3) = 7, consistent with pure right grouping (not × higher precedence, since 3 × 2 + 1 ≠ 7)."
+      "verification": "1 + 2 × 3 under the same rule gives 1 + (2 × 3) = 7, consistent with pure right grouping (not × higher precedence, since 3 × 2 + 1 ≠ 7).",
+      "shortcut": "With the default shift, work from the end: `3 × (2 + 1)` = 9. Only B and D give 9. Every conflict went the same way, so no operator ranks higher: B.\n\n- **Works when:** every conflict is settled by shift.\n- **Fails when:** precedence is declared. With `×` higher the parser reduces `3 × 2` first and the value is 7."
     },
     "cse-2005-cs-84a": {
       "approach": "Unit-time jobs with deadlines: the greedy exchange-optimal algorithm takes jobs in decreasing profit and puts each in the latest free slot before its deadline.",

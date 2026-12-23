@@ -1160,7 +1160,8 @@
           "reason": "Weaker than canonical LR (state merging)."
         }
       ],
-      "verification": "Standard result on the LR parser hierarchy."
+      "verification": "Standard result on the LR parser hierarchy.",
+      "shortcut": "Take the method with the most exact lookahead that never merges: canonical LR, option B. All the others lie inside it, LL(1) too.\n\n- **Works when:** all methods look at one token.\n- **Fails when:** you extend the list to rank LL(1) and SLR. Neither contains the other: `S → Sa | b` is only SLR, `S → AaAb | BbBa` with empty A and B is only LL(1)."
     },
     "cse-1999-a-18": {
       "approach": "A join is a filtered Cartesian product, so its size lies between 0 and $mn$.",
