@@ -14,7 +14,7 @@ s := "aéन🙂"   // @start,char
 fmt.Println(len(s))   // @count
 `,
     'pl-text-escape': prog`
-s := "a\t\"b"   // @start,plain,pair
+s := "a\t\""   // @start,plain,pair
 fmt.Println(s)   // @print
 `,
     'pl-text-join': prog`

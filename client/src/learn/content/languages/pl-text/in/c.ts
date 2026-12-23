@@ -14,7 +14,7 @@ const char *s = "aéन🙂";   // @start,char
 printf("%zu\n", strlen(s));   // @count
 `,
     'pl-text-escape': prog`
-const char *s = "a\t\"b";   // @start,plain,pair
+const char *s = "a\t\"";   // @start,plain,pair
 printf("%s\n", s);   // @print
 `,
     'pl-text-join': prog`
